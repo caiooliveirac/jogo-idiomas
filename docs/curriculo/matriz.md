@@ -206,11 +206,11 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `irodori-a1` | 178 | 83 | 29 | 40 | 26 |
+| `irodori-a1` | 178 | 86 | 28 | 38 | 26 |
 | `irodori-a2-1` | 148 | 13 | 22 | 74 | 39 |
 | `jlpt-n5` | 2 | 0 | 0 | 0 | 2 |
 | `jlpt-2026-2` | 2 | 0 | 0 | 0 | 2 |
-| `jogo-kyoto` | 13 | 5 | 7 | 1 | 0 |
+| `jogo-kyoto` | 13 | 6 | 6 | 1 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -227,7 +227,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | Lição | Nível | Itens | No jogo | Cenas e moradores |
 |---|---|---:|---:|---|
 | `ja.licao.irodori-a1-01` irodori-a1 · Lesson 1 | A1 | 7 | 6 | kyoto/haruto_oi, kyoto/tanaka_pago |
-| `ja.licao.irodori-a1-02` irodori-a1 · Lesson 2 | A1 | 4 | 2 | — |
+| `ja.licao.irodori-a1-02` irodori-a1 · Lesson 2 | A1 | 4 | 4 | kyoto/sakura_oi, kyoto/morador:sakura, kyoto/sakura_lingua, kyoto/sakura_kana |
 | `ja.licao.irodori-a1-03` irodori-a1 · Lesson 3 | A1 | 11 | 6 | kyoto/haruto_oi, kyoto/mei_oi |
 | `ja.licao.irodori-a1-04` irodori-a1 · Lesson 4 | A1 | 10 | 8 | kyoto/yuki_foto, kyoto/yuki_post, kyoto/morador:yuki, kyoto/yuki_idade |
 | `ja.licao.irodori-a1-05` irodori-a1 · Lesson 5 | A1 | 13 | 11 | kyoto/fumiko_gostos, kyoto/morador:tanaka, kyoto/morador:fumiko, kyoto/tanaka_oi, kyoto/fumiko_nomimono, kyoto/fumiko_asagohan |
@@ -268,35 +268,35 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
-| `ja.can.cumprimentar` Cumprimentar quem encontra (manhã, tarde, noite) | A1 | irodori-a1 · Lesson 1 · Can-do 1 | JLPT N5 聴解* | kyoto/fumiko_gostos, kyoto/haruto_oi, kyoto/kazuo_casa +3 | kyoto/haruto_oi | ouve e diz |
+| `ja.can.cumprimentar` Cumprimentar quem encontra (manhã, tarde, noite) | A1 | irodori-a1 · Lesson 1 · Can-do 1 | JLPT N5 聴解* | kyoto/fumiko_gostos, kyoto/haruto_oi, kyoto/kazuo_casa +4 | kyoto/haruto_oi | ouve e diz |
 | `ja.can.despedir-se` Despedir-se ao sair de um lugar | A1 | irodori-a1 · Lesson 1 · Can-do 2 | JLPT N5 聴解* | kyoto/ajuda | — | ouve e diz |
-| `ja.can.agradecer-e-desculpar` Agradecer e pedir desculpas | A1 | irodori-a1 · Lesson 1 · Can-do 3 | JLPT N5 聴解* | kyoto/fumiko_asagohan, kyoto/fumiko_nomimono, kyoto/haruto_oi +8 | kyoto/haruto_oi, kyoto/tanaka_pago | ouve e diz |
+| `ja.can.agradecer-e-desculpar` Agradecer e pedir desculpas | A1 | irodori-a1 · Lesson 1 · Can-do 3 | JLPT N5 聴解* | kyoto/fumiko_asagohan, kyoto/fumiko_nomimono, kyoto/haruto_oi +9 | kyoto/haruto_oi, kyoto/tanaka_pago | ouve e diz |
 | `ja.can.entender-figurinhas` Entender figurinhas de mensagem com cumprimento ou agradecimento | A1 | irodori-a1 · Lesson 1 · Can-do 4 | JLPT N5 言語知識（文法）・読解 › 読解* | kyoto/fumiko_asagohan, kyoto/haruto_oi, kyoto/kazuo_casa +7 | — | ouve e diz |
 | `ja.esc.hiragana` Ler e escrever hiragana | A1 | irodori-a1 · Lesson 1 · escrita | JLPT N5 言語知識（文字・語彙）* | — | — | falta |
-| `ja.can.pedir-para-repetir` Pedir para repetir quando não entendeu | A1 | irodori-a1 · Lesson 2 · Can-do 1 | JLPT N5 聴解* | kyoto/ajuda | — | ouve e diz |
-| `ja.can.dizer-que-linguas-fala` Dizer se fala japonês e perguntar que línguas o outro fala | A1 | irodori-a1 · Lesson 2 · Can-do 2 | JLPT N5 聴解* | — | — | falta |
-| `ja.can.perguntar-como-se-diz` Perguntar como se diz algo em japonês | A1 | irodori-a1 · Lesson 2 · Can-do 3 | JLPT N5 聴解* | — | — | falta |
-| `ja.esc.katakana` Ler e escrever katakana (palavras estrangeiras, nomes) | A1 | irodori-a1 · Lesson 2 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/fumiko_nomimono | — | ouve e diz |
-| `ja.can.apresentar-se` Apresentar-se com nome e país ou cidade de origem | A1 | irodori-a1 · Lesson 3 · Can-do 1 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +4 | kyoto/haruto_oi, kyoto/mei_oi | ouve e diz |
+| `ja.can.pedir-para-repetir` Pedir para repetir quando não entendeu | A1 | irodori-a1 · Lesson 2 · Can-do 1 | JLPT N5 聴解* | kyoto/ajuda, kyoto/sakura_oi | kyoto/sakura_oi, kyoto/morador:sakura | ouve e diz |
+| `ja.can.dizer-que-linguas-fala` Dizer se fala japonês e perguntar que línguas o outro fala | A1 | irodori-a1 · Lesson 2 · Can-do 2 | JLPT N5 聴解* | kyoto/sakura_lingua | kyoto/sakura_lingua, kyoto/morador:sakura | ouve e diz |
+| `ja.can.perguntar-como-se-diz` Perguntar como se diz algo em japonês | A1 | irodori-a1 · Lesson 2 · Can-do 3 | JLPT N5 聴解* | kyoto/sakura_kana | kyoto/sakura_kana, kyoto/morador:sakura | ouve e diz |
+| `ja.esc.katakana` Ler e escrever katakana (palavras estrangeiras, nomes) | A1 | irodori-a1 · Lesson 2 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/fumiko_nomimono, kyoto/sakura_kana, kyoto/sakura_oi | kyoto/sakura_kana, kyoto/morador:sakura | ouve e diz |
+| `ja.can.apresentar-se` Apresentar-se com nome e país ou cidade de origem | A1 | irodori-a1 · Lesson 3 · Can-do 1 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +6 | kyoto/haruto_oi, kyoto/mei_oi | ouve e diz |
 | `ja.can.escrever-nome-em-cracha` Escrever nome e país num crachá | A1 | irodori-a1 · Lesson 3 · Can-do 2 | — | — | — | sem forma |
 | `ja.can.perguntar-origem` Perguntar e responder nome e origem ao conhecer alguém | A1 | irodori-a1 · Lesson 3 · Can-do 3 | JLPT N5 聴解* | — | — | falta |
 | `ja.can.preencher-formulario` Preencher formulário com nome, nacionalidade e data de nascimento | A1 | irodori-a1 · Lesson 3 · Can-do 4 | — | — | — | sem forma |
-| `ja.gram.desu` N です / N1 は N2 です: dizer o que algo ou alguém é | A1 | irodori-a1 · Lesson 3 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +21 | kyoto/haruto_oi, kyoto/mei_oi | ouve e diz |
+| `ja.gram.desu` N です / N1 は N2 です: dizer o que algo ou alguém é | A1 | irodori-a1 · Lesson 3 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +24 | kyoto/haruto_oi, kyoto/mei_oi | ouve e diz |
 | `ja.gram.kara-kimashita` [lugar] から来ました: dizer de onde veio | A1 | irodori-a1 · Lesson 3 · gramática 2 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
-| `ja.gram.n-wa-pergunta` N は？: perguntar só com o tema | A1 | irodori-a1 · Lesson 3 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +22 ≈ | — | ouve e diz |
+| `ja.gram.n-wa-pergunta` N は？: perguntar só com o tema | A1 | irodori-a1 · Lesson 3 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +25 ≈ | — | ouve e diz |
 | `ja.gram.ka-pergunta` Frase + か: pergunta de sim ou não | A1 | irodori-a1 · Lesson 3 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/haruto_oficina +13 | — | ouve e diz |
-| `ja.gram.mo` N も: "também" | A1 | irodori-a1 · Lesson 3 · gramática 5 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +10 ≈ | — | ouve e diz |
+| `ja.gram.mo` N も: "também" | A1 | irodori-a1 · Lesson 3 · gramática 5 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +13 ≈ | — | ouve e diz |
 | `ja.gram.ja-nai-desu` N じゃないです: negar com substantivo | A1 | irodori-a1 · Lesson 3 · gramática 6 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_gostos, kyoto/kazuo_sumai, kyoto/kenji_kazu +1 | — | ouve e diz |
 | `ja.esc.kanji-a1-l03` Kanji: nome, país, eu | A1 | irodori-a1 · Lesson 3 · escrita | JLPT N5 言語知識（文字・語彙）* | — | — | falta |
 | `ja.can.entender-apresentacao-da-familia` Ouvir uma família sendo apresentada e saber quem é quem | A1 | irodori-a1 · Lesson 4 · Can-do 1 | JLPT N5 聴解* | — | kyoto/yuki_foto, kyoto/yuki_post, kyoto/morador:yuki | sem forma |
 | `ja.can.dizer-onde-mora-e-idade` Perguntar e dizer onde mora e quantos anos tem | A1 | irodori-a1 · Lesson 4 · Can-do 2 | JLPT N5 聴解* | kyoto/yuki_idade, kyoto/yuki_post | kyoto/yuki_idade, kyoto/morador:yuki | ouve e diz |
 | `ja.can.perguntar-sobre-foto` Perguntar e responder sobre uma foto ("quem é?") | A1 | irodori-a1 · Lesson 4 · Can-do 3 | JLPT N5 聴解* | kyoto/yuki_foto | kyoto/yuki_foto, kyoto/morador:yuki | ouve e diz |
 | `ja.can.ler-post-de-amigo` Ler post curto de amigo em rede social, com ajuda da foto | A1 | irodori-a1 · Lesson 4 · Can-do 4 | JLPT N5 言語知識（文法）・読解 › 読解* | — | kyoto/yuki_post, kyoto/morador:yuki | sem forma |
-| `ja.gram.to-e` N1 と N2: "e" entre substantivos | A1 | irodori-a1 · Lesson 4 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +20 ≈ | kyoto/yuki_foto | ouve e diz |
+| `ja.gram.to-e` N1 と N2: "e" entre substantivos | A1 | irodori-a1 · Lesson 4 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +21 ≈ | kyoto/yuki_foto | ouve e diz |
 | `ja.gram.interrogativos` Palavra interrogativa + ですか (何、だれ、どこ、何歳) | A1 | irodori-a1 · Lesson 4 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_nomimono, kyoto/haruto_oficina +10 | kyoto/yuki_idade | ouve e diz |
 | `ja.gram.ni-sunde-imasu` [lugar] に住んでいます: onde mora | A1 | irodori-a1 · Lesson 4 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/yuki_idade, kyoto/yuki_post | kyoto/yuki_idade, kyoto/yuki_post | ouve e diz |
-| `ja.gram.no-posse` N1 の N2: posse e relação | A1 | irodori-a1 · Lesson 4 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_gostos, kyoto/fumiko_nomimono, kyoto/haruto_oficina +15 ≈ | kyoto/yuki_foto, kyoto/yuki_idade, kyoto/yuki_post | ouve e diz |
-| `ja.esc.kanji-a1-l04` Kanji: pai, mãe, filho, Japão | A1 | irodori-a1 · Lesson 4 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kenji_caixa, kyoto/kenji_konbini, kyoto/sato_loja +3 | kyoto/yuki_foto, kyoto/yuki_post | ouve e diz |
+| `ja.gram.no-posse` N1 の N2: posse e relação | A1 | irodori-a1 · Lesson 4 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_gostos, kyoto/fumiko_nomimono, kyoto/haruto_oficina +17 ≈ | kyoto/yuki_foto, kyoto/yuki_idade, kyoto/yuki_post | ouve e diz |
+| `ja.esc.kanji-a1-l04` Kanji: pai, mãe, filho, Japão | A1 | irodori-a1 · Lesson 4 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kenji_caixa, kyoto/kenji_konbini, kyoto/sakura_kana +5 | kyoto/yuki_foto, kyoto/yuki_post | ouve e diz |
 | `ja.can.falar-de-gostos` Dizer de que comidas gosta e não gosta | A1 | irodori-a1 · Lesson 5 · Can-do 1 | JLPT N5 聴解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos | kyoto/fumiko_gostos, kyoto/morador:tanaka, kyoto/morador:fumiko | ouve e diz |
 | `ja.can.gostos-comida-japonesa` Perguntar e responder sobre comida japonesa de que gosta ou não, recusando com educação | A1 | irodori-a1 · Lesson 5 · Can-do 2 | JLPT N5 聴解* | kyoto/fumiko_gostos, kyoto/kazuo_sumai, kyoto/yuki_post | kyoto/fumiko_gostos, kyoto/morador:fumiko | ouve e diz |
 | `ja.can.aceitar-bebida` Responder quando oferecem bebida, dizendo o que quer | A1 | irodori-a1 · Lesson 5 · Can-do 3 | JLPT N5 聴解* | kyoto/fumiko_nomimono, kyoto/sato_kaimono, kyoto/tanaka_oi +1 | kyoto/tanaka_oi, kyoto/fumiko_nomimono, kyoto/morador:fumiko | ouve e diz |
@@ -304,17 +304,17 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.postar-foto-de-comida` Escrever legenda simples para foto de comida | A1 | irodori-a1 · Lesson 5 · Can-do 5 | — | — | — | sem forma |
 | `ja.gram.ga-suki` N が好きです / N は好きじゃないです: gostar e não gostar | A1 | irodori-a1 · Lesson 5 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos | kyoto/fumiko_gostos | ouve e diz |
 | `ja.gram.wa-chotto` N はちょっと…: recusar sem dizer "não" | A1 | irodori-a1 · Lesson 5 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_gostos | kyoto/fumiko_gostos | ouve e diz |
-| `ja.gram.masu` V-ます e forma de dicionário em perguntas | A1 | irodori-a1 · Lesson 5 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +21 | kyoto/fumiko_nomimono | ouve e diz |
-| `ja.gram.wo-objeto` N を V-ます: objeto direto | A1 | irodori-a1 · Lesson 5 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +15 ≈ | kyoto/fumiko_nomimono, kyoto/fumiko_asagohan | ouve e diz |
-| `ja.gram.masen` V-ません / V-ないです: negação do verbo | A1 | irodori-a1 · Lesson 5 · gramática 5 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +7 | kyoto/fumiko_asagohan | ouve e diz |
+| `ja.gram.masu` V-ます e forma de dicionário em perguntas | A1 | irodori-a1 · Lesson 5 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +24 | kyoto/fumiko_nomimono | ouve e diz |
+| `ja.gram.wo-objeto` N を V-ます: objeto direto | A1 | irodori-a1 · Lesson 5 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +16 ≈ | kyoto/fumiko_nomimono, kyoto/fumiko_asagohan | ouve e diz |
+| `ja.gram.masen` V-ません / V-ないです: negação do verbo | A1 | irodori-a1 · Lesson 5 · gramática 5 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +8 | kyoto/fumiko_asagohan | ouve e diz |
 | `ja.gram.frequencia-basica` いつも / よく / あまり〜ません: frequência | A1 | irodori-a1 · Lesson 5 · gramática 6 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +3 | kyoto/fumiko_asagohan | ouve e diz |
 | `ja.esc.kanji-a1-l05` Kanji: água, comer, beber | A1 | irodori-a1 · Lesson 5 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/fumiko_asagohan, kyoto/fumiko_nomimono | kyoto/fumiko_nomimono, kyoto/fumiko_asagohan | ouve e diz |
 | `ja.can.ler-cardapio-fast-food` Ler cardápio de lanchonete e ver o que tem | A1 | irodori-a1 · Lesson 6 · Can-do 1 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
 | `ja.can.pedir-em-lanchonete` Fazer pedido em lanchonete (comer aqui ou levar) | A1 | irodori-a1 · Lesson 6 · Can-do 2 | JLPT N5 聴解* | — | — | falta |
 | `ja.can.escolher-prato` Dizer o que vai comer quando come com outras pessoas | A1 | irodori-a1 · Lesson 6 · Can-do 3 | JLPT N5 聴解* | kyoto/kenji_kazu | — | só ouve |
-| `ja.can.pedir-comida` Pedir comida em restaurante e pedir prato ou copo | A1 | irodori-a1 · Lesson 6 · Can-do 4 | JLPT N5 聴解* | kyoto/ajuda, kyoto/fumiko_nomimono, kyoto/kenji_atatame +7 | kyoto/morador:tanaka | ouve e diz |
+| `ja.can.pedir-comida` Pedir comida em restaurante e pedir prato ou copo | A1 | irodori-a1 · Lesson 6 · Can-do 4 | JLPT N5 聴解* | kyoto/ajuda, kyoto/fumiko_nomimono, kyoto/kenji_atatame +9 | kyoto/morador:tanaka | ouve e diz |
 | `ja.can.ler-letreiros-de-restaurante` Ler letreiros e entender que tipo de restaurante é | A1 | irodori-a1 · Lesson 6 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
-| `ja.gram.onegaishimasu-kudasai` N、おねがいします / N、ください: pedir | A1 | irodori-a1 · Lesson 6 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +16 | kyoto/tanaka_oi | ouve e diz |
+| `ja.gram.onegaishimasu-kudasai` N、おねがいします / N、ください: pedir | A1 | irodori-a1 · Lesson 6 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +18 | kyoto/tanaka_oi | ouve e diz |
 | `ja.gram.ni-shimasu` N にします: escolher | A1 | irodori-a1 · Lesson 6 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/kenji_kazu | — | só ouve |
 | `ja.gram.contar-no-pedido` N、[número] ください: pedir quantidade (ひとつ、ふたつ…) | A1 | irodori-a1 · Lesson 6 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/kenji_kazu, kyoto/kenji_preco | — | ouve e diz |
 | `ja.gram.arimasu-ka` N（は）ありますか: perguntar se tem | A1 | irodori-a1 · Lesson 6 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/kazuo_heya | — | ouve e diz |
@@ -332,12 +332,12 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.esc.kanji-a1-l07` Kanji: casa, novo, amplo, velho | A1 | irodori-a1 · Lesson 7 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/fumiko_gostos, kyoto/kazuo_casa, kyoto/kazuo_heya +2 | kyoto/kazuo_casa, kyoto/kazuo_sumai | ouve e diz |
 | `ja.can.entender-salas-do-trabalho` Entender explicação de que sala é qual ao conhecer um local | A1 | irodori-a1 · Lesson 8 · Can-do 1 | JLPT N5 聴解* | — | — | sem forma |
 | `ja.can.perguntar-onde-alguem-esta` Perguntar e dizer onde alguém está | A1 | irodori-a1 · Lesson 8 · Can-do 2 | JLPT N5 聴解* | kyoto/mei_oi | kyoto/mei_oi | ouve e diz |
-| `ja.can.perguntar-onde-objeto-esta` Perguntar e dizer onde um objeto está | A1 | irodori-a1 · Lesson 8 · Can-do 3 | JLPT N5 聴解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +2 | kyoto/haruto_oficina | só ouve |
+| `ja.can.perguntar-onde-objeto-esta` Perguntar e dizer onde um objeto está | A1 | irodori-a1 · Lesson 8 · Can-do 3 | JLPT N5 聴解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +3 | kyoto/haruto_oficina | só ouve |
 | `ja.can.ler-placa-de-sala` Ler placa na porta e saber que sala é | A1 | irodori-a1 · Lesson 8 · Can-do 4 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
-| `ja.gram.de-lugar-de-acao` [lugar] で V-ます: onde a ação acontece | A1 | irodori-a1 · Lesson 8 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +21 ≈ | — | ouve e diz |
+| `ja.gram.de-lugar-de-acao` [lugar] で V-ます: onde a ação acontece | A1 | irodori-a1 · Lesson 8 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +24 ≈ | — | ouve e diz |
 | `ja.gram.ni-imasu` [pessoa] は [lugar] にいます: onde alguém está | A1 | irodori-a1 · Lesson 8 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/mei_oi | — | só ouve |
 | `ja.gram.imasen` （pessoa は）いません / いないです | A1 | irodori-a1 · Lesson 8 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/haruto_oficina | — | só ouve |
-| `ja.gram.koko-soko-asoko` ここ / そこ / あそこ: aqui, aí, ali | A1 | irodori-a1 · Lesson 8 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/haruto_oficina, kyoto/haruto_oi, kyoto/kazuo_casa +6 | kyoto/haruto_oficina | ouve e diz |
+| `ja.gram.koko-soko-asoko` ここ / そこ / あそこ: aqui, aí, ali | A1 | irodori-a1 · Lesson 8 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/haruto_oficina, kyoto/haruto_oi, kyoto/kazuo_casa +7 | kyoto/haruto_oficina | ouve e diz |
 | `ja.gram.no-posicao` N の [posição] にあります: em cima, embaixo, dentro | A1 | irodori-a1 · Lesson 8 · gramática 5 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
 | `ja.esc.kanji-a1-l08` Kanji: em cima, embaixo, dentro | A1 | irodori-a1 · Lesson 8 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kazuo_casa, kyoto/yuki_foto ≈ | — | só ouve |
 | `ja.can.falar-horario-de-dormir-e-acordar` Perguntar e dizer a que horas acorda e dorme | A1 | irodori-a1 · Lesson 9 · Can-do 1 | JLPT N5 聴解* | — | — | falta |
@@ -353,7 +353,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.ler-bilhete` Ler bilhete escrito à mão com instruções | A1 | irodori-a1 · Lesson 10 · Can-do 3 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
 | `ja.can.pedir-emprestado` Pedir algo emprestado | A1 | irodori-a1 · Lesson 10 · Can-do 4 | JLPT N5 聴解* | — | — | falta |
 | `ja.can.conferir-lista` Conferir uma lista de itens | A1 | irodori-a1 · Lesson 10 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
-| `ja.gram.te-kudasai` V-てください / V-て / V-てくれる？: pedir ação | A1 | irodori-a1 · Lesson 10 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/kazuo_casa +7 | — | ouve e diz |
+| `ja.gram.te-kudasai` V-てください / V-て / V-てくれる？: pedir ação | A1 | irodori-a1 · Lesson 10 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/kazuo_casa +8 | — | ouve e diz |
 | `ja.gram.desu-ne-confirmar` N ですね: confirmar | A1 | irodori-a1 · Lesson 10 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/haruto_oficina +12 | — | ouve e diz |
 | `ja.gram.pedir-emprestado` N、かしてください / かりてもいいですか / いいですか | A1 | irodori-a1 · Lesson 10 · gramática 3 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
 | `ja.esc.kanji-a1-l10` Kanji: manhã, meio-dia, noite, horas, minutos, meia | A1 | irodori-a1 · Lesson 10 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/fumiko_asagohan, kyoto/fumiko_nomimono, kyoto/kazuo_heya +2 ≈ | — | ouve e diz |
@@ -365,7 +365,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.gram.donna` どんな N: que tipo de | A1 | irodori-a1 · Lesson 11 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/kazuo_sumai | — | só ouve |
 | `ja.gram.amari-grau` あまり + adjetivo negativo: "não muito" | A1 | irodori-a1 · Lesson 11 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/kazuo_sumai | — | ouve e diz |
 | `ja.gram.frequencia-ampliada` いつも / たいてい / よく / ときどき; あまり / ぜんぜん + negativo | A1 | irodori-a1 · Lesson 11 · gramática 4 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
-| `ja.gram.to-de-companhia` [pessoa] と [lugar] で V-ます: com quem e onde | A1 | irodori-a1 · Lesson 11 · gramática 5 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +22 ≈ | — | ouve e diz |
+| `ja.gram.to-de-companhia` [pessoa] と [lugar] で V-ます: com quem e onde | A1 | irodori-a1 · Lesson 11 · gramática 5 | JLPT N5 言語知識（文法）・読解* | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +25 ≈ | — | ouve e diz |
 | `ja.esc.kanji-a1-l11` Kanji: ler, ouvir, ver, livro, amigo, o quê | A1 | irodori-a1 · Lesson 11 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kazuo_casa, kyoto/yuki_post | — | ouve e diz |
 | `ja.can.ler-aviso-de-evento` Ler aviso de evento e achar data, hora e lugar | A1 | irodori-a1 · Lesson 12 · Can-do 1 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma |
 | `ja.can.perguntar-se-vai-ao-evento` Perguntar e responder se vai a um evento | A1 | irodori-a1 · Lesson 12 · Can-do 2 | JLPT N5 聴解* | — | — | falta |
@@ -425,7 +425,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.gram.adjetivo-passado` ナA でした / イA かったです | A1 | irodori-a1 · Lesson 17 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/yuki_foto, kyoto/yuki_idade, kyoto/yuki_post | — | só ouve |
 | `ja.gram.deshita` N でした: passado do substantivo | A1 | irodori-a1 · Lesson 17 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/yuki_idade, kyoto/yuki_post | — | só ouve |
 | `ja.gram.passado-negativo` じゃなかったです / くなかったです | A1 | irodori-a1 · Lesson 17 · gramática 5 | JLPT N5 言語知識（文法）・読解* | — | — | falta |
-| `ja.esc.kanji-a1-l17` Kanji: cem, mil, dez mil, iene, folga, filme, japonês, estudar, comprar | A1 | irodori-a1 · Lesson 17 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kenji_caixa, kyoto/kenji_konbini, kyoto/sato_loja +2 | — | só ouve |
+| `ja.esc.kanji-a1-l17` Kanji: cem, mil, dez mil, iene, folga, filme, japonês, estudar, comprar | A1 | irodori-a1 · Lesson 17 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kenji_caixa, kyoto/kenji_konbini, kyoto/sakura_kana +4 | — | ouve e diz |
 | `ja.can.falar-de-planos` Perguntar e dizer o que quer fazer nas folgas | A1 | irodori-a1 · Lesson 18 · Can-do 1 | JLPT N5 聴解* | — | — | falta |
 | `ja.can.dizer-o-que-quer-fazer-no-japao` Dizer o que quer fazer no Japão | A1 | irodori-a1 · Lesson 18 · Can-do 2 | JLPT N5 聴解* | — | — | falta |
 | `ja.can.escrever-post-de-passeio` Escrever post curto sobre o que fez na folga | A1 | irodori-a1 · Lesson 18 · Can-do 3 | — | — | — | sem forma |
@@ -450,9 +450,9 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.escrever-autoapresentacao` Escrever sobre hobbies e folgas para se apresentar | A2 | irodori-a2-1 · Lesson 2 · Can-do 07 | — | — | — | sem forma |
 | `ja.gram.koto-desu` V-ることです: o hobby é fazer | A2 | irodori-a2-1 · Lesson 2 · gramática 1 | — | — | — | falta |
 | `ja.gram.no-ga-suki` V-るのが好きです: gostar de fazer | A2 | irodori-a2-1 · Lesson 2 · gramática 2 | — | — | — | falta |
-| `ja.gram.te-forma-sequencia` V1-て、V2: encadear ações | A2 | irodori-a2-1 · Lesson 2 · gramática 3 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/haruto_oficina +13 ≈ | — | ouve e diz |
+| `ja.gram.te-forma-sequencia` V1-て、V2: encadear ações | A2 | irodori-a2-1 · Lesson 2 · gramática 3 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/haruto_oficina +14 ≈ | — | ouve e diz |
 | `ja.gram.ga-dekimasu` N ができます: saber fazer | A2 | irodori-a2-1 · Lesson 2 · gramática 4 | — | — | — | falta |
-| `ja.esc.kanji-a2-l02` Kanji: pessoa, cachorro, família, fim de tarde, inglês, música, aprender, falar, sair | A2 | irodori-a2-1 · Lesson 2 · escrita | — | kyoto/yuki_foto, kyoto/yuki_post | — | ouve e diz |
+| `ja.esc.kanji-a2-l02` Kanji: pessoa, cachorro, família, fim de tarde, inglês, música, aprender, falar, sair | A2 | irodori-a2-1 · Lesson 2 · escrita | — | kyoto/sakura_lingua, kyoto/yuki_foto, kyoto/yuki_post | — | ouve e diz |
 | `ja.can.entender-video-sobre-estacoes` Entender vídeo curto sobre as estações no Japão | A2 | irodori-a2-1 · Lesson 3 · Can-do 08 | — | — | — | sem forma |
 | `ja.can.descrever-estacoes-do-seu-pais` Descrever as estações do seu país | A2 | irodori-a2-1 · Lesson 3 · Can-do 09 | — | — | — | sem forma |
 | `ja.can.dizer-estacao-preferida` Dizer a estação de que mais gosta e por quê | A2 | irodori-a2-1 · Lesson 3 · Can-do 10 | — | — | — | falta |
@@ -464,7 +464,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.comentar-o-tempo` Cumprimentar comentando o tempo | A2 | irodori-a2-1 · Lesson 4 · Can-do 11 | — | — | — | falta |
 | `ja.can.entender-previsao-do-tempo` Entender a previsão do tempo | A2 | irodori-a2-1 · Lesson 4 · Can-do 12 | — | kyoto/kazuo_casa, kyoto/sato_kaimono | — | só ouve |
 | `ja.can.ler-aviso-de-tufao` Ler posts simples sobre o tempo (tufão, chuva forte) | A2 | irodori-a2-1 · Lesson 4 · Can-do 13 | — | — | — | sem forma |
-| `ja.gram.ne-simpatia` S ね: buscar concordância | A2 | irodori-a2-1 · Lesson 4 · gramática 1 | — | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +20 ≈ | — | ouve e diz |
+| `ja.gram.ne-simpatia` S ね: buscar concordância | A2 | irodori-a2-1 · Lesson 4 · gramática 1 | — | kyoto/ajuda, kyoto/fumiko_asagohan, kyoto/fumiko_gostos +21 ≈ | — | ouve e diz |
 | `ja.gram.deshou` 〜でしょう: provavelmente | A2 | irodori-a2-1 · Lesson 4 · gramática 2 | — | kyoto/kazuo_casa, kyoto/sato_kaimono | — | só ouve |
 | `ja.esc.kanji-a2-l04` Kanji do tempo: tempo, sol, chuva, neve, vento, ontem, amanhã | A2 | irodori-a2-1 · Lesson 4 · escrita | — | kyoto/fumiko_asagohan, kyoto/yuki_post | — | só ouve |
 | `ja.can.dar-impressoes-da-cidade` Dizer como é a cidade onde mora | A2 | irodori-a2-1 · Lesson 5 · Can-do 14 | — | — | — | sem forma |
@@ -478,16 +478,16 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.pedir-direcoes-por-telefone` Pedir direções por telefone | A2 | irodori-a2-1 · Lesson 6 · Can-do 18 | — | — | — | falta |
 | `ja.can.dar-direcoes` Explicar o caminho com pontos de referência | A2 | irodori-a2-1 · Lesson 6 · Can-do 19 | — | — | — | sem forma |
 | `ja.gram.ikitai-n-desu-ga` N に行きたいんですが…: pedir ajuda com educação | A2 | irodori-a2-1 · Lesson 6 · gramática 1 | — | — | — | falta |
-| `ja.gram.te-direcoes` V-て、〜: encadear passos do caminho | A2 | irodori-a2-1 · Lesson 6 · gramática 2 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/haruto_oficina +13 ≈ | — | ouve e diz |
+| `ja.gram.te-direcoes` V-て、〜: encadear passos do caminho | A2 | irodori-a2-1 · Lesson 6 · gramática 2 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/haruto_oficina +14 ≈ | — | ouve e diz |
 | `ja.gram.ja-nakute` N1 じゃなくて、N2: não é… é… | A2 | irodori-a2-1 · Lesson 6 · gramática 3 | — | — | — | falta |
-| `ja.esc.kanji-a2-l06` Kanji do caminho: rua, parque, banco, templo, santuário, direita, esquerda | A2 | irodori-a2-1 · Lesson 6 · escrita | — | kyoto/haruto_oficina, kyoto/haruto_oi, kyoto/kazuo_casa +6 | — | ouve e diz |
+| `ja.esc.kanji-a2-l06` Kanji do caminho: rua, parque, banco, templo, santuário, direita, esquerda | A2 | irodori-a2-1 · Lesson 6 · escrita | — | kyoto/haruto_oficina, kyoto/haruto_oi, kyoto/kazuo_casa +8 | — | ouve e diz |
 | `ja.can.perguntar-hora-e-lugar-do-encontro` Perguntar e entender hora e lugar de um encontro | A2 | irodori-a2-1 · Lesson 7 · Can-do 20 | — | — | — | sem forma |
 | `ja.can.marcar-encontro` Combinar hora e lugar | A2 | irodori-a2-1 · Lesson 7 · Can-do 21 | — | kyoto/kazuo_casa, kyoto/sato_kaimono | — | só ouve |
 | `ja.can.ler-aviso-de-atraso` Ler mensagem de que alguém vai se atrasar | A2 | irodori-a2-1 · Lesson 7 · Can-do 22 | — | — | — | falta |
 | `ja.can.escrever-aviso-de-atraso` Escrever mensagem avisando atraso | A2 | irodori-a2-1 · Lesson 7 · Can-do 23 | — | — | — | sem forma |
 | `ja.gram.wa-dou-desu-ka` N はどうですか: sugerir | A2 | irodori-a2-1 · Lesson 7 · gramática 1 | — | kyoto/kazuo_casa, kyoto/sato_kaimono | — | só ouve |
 | `ja.gram.demo-ii-desu-ka` N でもいいですか: pode ser…? | A2 | irodori-a2-1 · Lesson 7 · gramática 2 | — | — | — | falta |
-| `ja.gram.te-causa` N で / V-て: causa | A2 | irodori-a2-1 · Lesson 7 · gramática 3 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +21 ≈ | — | ouve e diz |
+| `ja.gram.te-causa` N で / V-て: causa | A2 | irodori-a2-1 · Lesson 7 · gramática 3 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +24 ≈ | — | ouve e diz |
 | `ja.esc.kanji-a2-l07` Kanji do encontro: hora, lugar, estação, portão, trem, esperar, chegar | A2 | irodori-a2-1 · Lesson 7 · escrita | — | kyoto/mei_oi | — | só ouve |
 | `ja.can.convidar-por-experiencia` Convidar perguntando se a pessoa já foi | A2 | irodori-a2-1 · Lesson 8 · Can-do 24 | — | — | — | falta |
 | `ja.can.decidir-o-que-fazer-depois` Combinar o que fazer em seguida | A2 | irodori-a2-1 · Lesson 8 · Can-do 25 | — | — | — | sem forma |
@@ -499,7 +499,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.comentar-o-proprio-japones` Dizer em que é bom ou fraco no japonês | A2 | irodori-a2-1 · Lesson 9 · Can-do 28 | — | — | — | falta |
 | `ja.can.pedir-ajuda-com-japones` Pedir ajuda com o japonês | A2 | irodori-a2-1 · Lesson 9 · Can-do 29 | — | — | — | falta |
 | `ja.can.ler-dicas-de-estudo` Entender dicas de estudo num fórum | A2 | irodori-a2-1 · Lesson 9 · Can-do 30 | — | — | — | sem forma |
-| `ja.gram.de-meio` N で: meio, instrumento | A2 | irodori-a2-1 · Lesson 9 · gramática 1 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +21 ≈ | — | ouve e diz |
+| `ja.gram.de-meio` N で: meio, instrumento | A2 | irodori-a2-1 · Lesson 9 · gramática 1 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +24 ≈ | — | ouve e diz |
 | `ja.gram.tokui-nigate` N は N が 得意 / 苦手 です | A2 | irodori-a2-1 · Lesson 9 · gramática 2 | — | — | — | falta |
 | `ja.gram.te-moraemasen-ka` V-てもらえませんか: pedir favor | A2 | irodori-a2-1 · Lesson 9 · gramática 3 | — | — | — | falta |
 | `ja.gram.kata` V-方: modo de fazer | A2 | irodori-a2-1 · Lesson 9 · gramática 4 | — | — | — | falta |
@@ -536,7 +536,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.can.ler-email-de-aviso` Ler e-mail simples de aviso no trabalho | A2 | irodori-a2-1 · Lesson 13 · Can-do 47 | — | — | — | sem forma |
 | `ja.gram.n-desu-ga` 〜んですが…: introduzir um problema ou pedido | A2 | irodori-a2-1 · Lesson 13 · gramática 1 | — | kyoto/sato_loja | — | ouve e diz |
 | `ja.gram.sou-previsao` V-そうです: parece que vai | A2 | irodori-a2-1 · Lesson 13 · gramática 2 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/kazuo_sumai +1 | — | só ouve |
-| `ja.gram.to-condicional` V-ると、〜: sempre que, quando | A2 | irodori-a2-1 · Lesson 13 · gramática 3 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +20 ≈ | — | ouve e diz |
+| `ja.gram.to-condicional` V-ると、〜: sempre que, quando | A2 | irodori-a2-1 · Lesson 13 · gramática 3 | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +21 ≈ | — | ouve e diz |
 | `ja.esc.kanji-a2-l13` Kanji do escritório: número, eletricidade, som, mesa, mexer, usar, terminar | A2 | irodori-a2-1 · Lesson 13 · escrita | — | — | — | falta |
 | `ja.can.avisar-atraso-ou-falta` Telefonar avisando atraso ou falta | A2 | irodori-a2-1 · Lesson 14 · Can-do 48 | — | — | — | sem forma |
 | `ja.can.pedir-licenca-rapida` Pedir licença para sair um instante | A2 | irodori-a2-1 · Lesson 14 · Can-do 49 | — | — | — | falta |
@@ -587,22 +587,22 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.hab.ler-placas-reais` Ler placas, cardápios e avisos reais em kana e kanji básico | A1 | jlpt-n5 · 認定の目安 · 読む<br>irodori-a1 · Lesson 13 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | — | — | sem forma · fora do chat |
 | `ja.hab.digitar-em-kana` Digitar japonês no celular (teclado kana ou romaji → kanji) | A1 | irodori-a1 · Lesson 5 · Can-do 5 | — | — | — | sem forma · fora do chat |
 | `ja.hab.prova-cronometrada` Fazer as três seções do N5 no tempo da prova (20 + 40 + 30 min) | A1 | jlpt-2026-2 · N5 試験科目と時間 | JLPT N5 prova inteira | — | — | sem forma · fora do chat |
-| `ja.lex.こんにちは` olá | A1 | irodori-a1 · Lesson 1 · Can-do 1 | — | kyoto/fumiko_gostos, kyoto/haruto_oi, kyoto/kazuo_casa +3 | — | ouve e diz |
+| `ja.lex.こんにちは` olá | A1 | irodori-a1 · Lesson 1 · Can-do 1 | — | kyoto/fumiko_gostos, kyoto/haruto_oi, kyoto/kazuo_casa +4 | — | ouve e diz |
 | `ja.lex.ありがとう` obrigado | A1 | irodori-a1 · Lesson 1 · Can-do 3 | — | kyoto/fumiko_asagohan, kyoto/haruto_oi, kyoto/kazuo_casa +7 | — | ouve e diz |
-| `ja.lex.おねがいします` por favor | A1 | irodori-a1 · Lesson 6 · gramática 1 | — | kyoto/ajuda, kyoto/fumiko_nomimono, kyoto/kenji_atatame +7 | — | ouve e diz |
+| `ja.lex.おねがいします` por favor | A1 | irodori-a1 · Lesson 6 · gramática 1 | — | kyoto/ajuda, kyoto/fumiko_nomimono, kyoto/kenji_atatame +8 | — | ouve e diz |
 | `ja.lex.どこ` onde | A1 | irodori-a1 · Lesson 4 · gramática 2 | — | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +7 | — | ouve e diz |
-| `ja.lex.あそこ` ali | A1 | irodori-a1 · Lesson 8 · gramática 4 | — | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +3 | — | só ouve |
+| `ja.lex.あそこ` ali | A1 | irodori-a1 · Lesson 8 · gramática 4 | — | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +4 | — | só ouve |
 | `ja.lex.木` madeira, árvore | A1 | irodori-a1 · Lesson 9 · escrita | — | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +3 ≈ | kyoto/haruto_oficina | só ouve |
-| `ja.lex.お寺` templo | A1 | irodori-a2-1 · Lesson 6 · escrita | — | kyoto/haruto_oficina, kyoto/haruto_oi, kyoto/kazuo_casa +5 | kyoto/haruto_oficina | ouve e diz |
-| `ja.lex.おちゃ` chá | A1 | irodori-a2-1 · Lesson 11 · escrita | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +8 | kyoto/tanaka_oi | ouve e diz |
+| `ja.lex.お寺` templo | A1 | irodori-a2-1 · Lesson 6 · escrita | — | kyoto/haruto_oficina, kyoto/haruto_oi, kyoto/kazuo_casa +7 | kyoto/haruto_oficina | ouve e diz |
+| `ja.lex.おちゃ` chá | A1 | irodori-a2-1 · Lesson 11 · escrita | — | kyoto/fumiko_asagohan, kyoto/fumiko_gostos, kyoto/fumiko_nomimono +9 | kyoto/tanaka_oi | ouve e diz |
 | `ja.lex.ようこそ` bem-vindo | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/kenji_konbini, kyoto/lexicon +1 | kyoto/haruto_oi | só ouve |
 | `ja.lex.いらっしゃいませ` seja bem-vindo (na loja) | A1 | jogo-kyoto · tanaka_oi | — | kyoto/kenji_konbini, kyoto/lexicon, kyoto/sato_loja +1 | kyoto/tanaka_oi | só ouve |
 | `ja.lex.めいし` cartão de visita | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/kazuo_casa, kyoto/lexicon | kyoto/haruto_oi | só ouve |
 | `ja.lex.くぎ` prego | A1 | jogo-kyoto · haruto_oficina | — | kyoto/haruto_oficina, kyoto/lexicon | kyoto/haruto_oficina | ouve e diz |
 | `ja.lex.こうぼう` oficina | A1 | jogo-kyoto · haruto_oficina | — | kyoto/haruto_oficina, kyoto/kazuo_heya, kyoto/kazuo_sumai +2 | kyoto/haruto_oficina | só ouve |
-| `ja.lex.だんご` bolinho de arroz | A1 | jogo-kyoto · tanaka_oi | — | kyoto/fumiko_gostos, kyoto/kenji_kazu, kyoto/kenji_preco +5 | kyoto/tanaka_oi | ouve e diz |
+| `ja.lex.だんご` bolinho de arroz | A1 | jogo-kyoto · tanaka_oi | — | kyoto/fumiko_gostos, kyoto/kenji_kazu, kyoto/kenji_preco +6 | kyoto/tanaka_oi | ouve e diz |
 | `ja.lex.大工` carpinteiro | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | kyoto/haruto_oi | só ouve |
-| `ja.lex.ドイツ語` alemão (língua) | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | — | só ouve |
+| `ja.lex.ドイツ語` alemão (língua) | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon, kyoto/sakura_lingua | — | ouve e diz |
 | `ja.lex.これ` isto | A1 | irodori-a1 · Lesson 16 · gramática 1 | — | kyoto/kenji_konbini, kyoto/yuki_foto | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
 | `ja.lex.かんな` plaina | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | kyoto/sato_andares | — | só ouve |
 | `ja.lex.ひのき` cipreste japonês | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | — | — | falta |
