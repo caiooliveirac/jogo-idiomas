@@ -8,7 +8,7 @@ import { rouxInterior } from './interiores.ts'
 const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
 
 export const strasbourgMapa: MapData = {
-  bounds: { minX: -40, maxX: 65, minZ: -84, maxZ: 34 },
+  bounds: { minX: -40, maxX: 65, minZ: -112, maxZ: 34 },
   ground: '#cbbfa6',
   // Casario alsaciano do motor visual (kit próprio, nunca o de Freiburg): enxaimel, rebocos rosa e verde, vitrines.
   kitCasas: ['strasbourg-casa1', 'strasbourg-casa2', 'strasbourg-casa3', 'strasbourg-casa4', 'strasbourg-casa5', 'strasbourg-casa6'],
@@ -51,6 +51,13 @@ export const strasbourgMapa: MapData = {
     // do lado sul, o quarteirão sudeste à beira do Ill (deixa a descida x 24–31 para o cais).
     { x: 53.5, z: -1.5, w: 23, d: 9, floors: 3, color: '#e6c79a', roof: TELHA, kind: 'casa', frente: '+z' },
     { x: 48, z: 23.5, w: 34, d: 21, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-z' },
+    // Norte (07/12, área 15330 m², meta final): também no fim da lista. A rua leste (x 35–42) segue até a borda norte;
+    // atrás do chevet da Cathédrale (z -79) abre-se a rua do chevet (z -91..-79, 12 m), que dá a volta completa na catedral.
+    // Fileira norte de frente para essa rua, costas na borda (o casario do horizonte continua atrás).
+    { x: -20, z: -101.5, w: 40, d: 21, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 17.5, z: -101.5, w: 35, d: 21, floors: 4, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+z' },
+    // A fileira leste continua até a borda norte, de frente para a rua leste.
+    { x: 53.5, z: -98, w: 23, d: 28, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '-x' },
   ],
   props: [
     { x: -10, z: -18, kind: 'arvore', r: 0.8 },

@@ -30,7 +30,7 @@ describe('proporção da cidade', () => {
       expect(h / heroi, v.modelo).toBeLessThanOrEqual(15)
     }
   }, 120_000)
-  it('Strasbourg: casario (inclusive os quarteirões do leste) entre 5,5 e 12 alturas de gente (3–4 andares)', async () => {
+  it('Strasbourg: casario (inclusive os quarteirões do leste e do norte) entre 5,5 e 12 alturas de gente (3–4 andares)', async () => {
     // mesma conta da vaga do Freiburg (casaNaVaga): a altura é ditada pela largura da fachada (~5,7–6 m)
     for (const v of casario(strasbourgMapa)) {
       const s = await tamanho(v.modelo)
