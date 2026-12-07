@@ -55,7 +55,7 @@ function cenas(n: Level): Dialog {
       },
       { // certa: pede um prato de kushari (عايز طبق كشري، لو سمحت); a variante feminina عايزة dá produção própria
         de: 'عايز طبق كشري، لو سمحت.', pt: por('«ʿĀyiz ṭabaʾ kušari, law samaḥt.» Quero um prato de kushari, por favor.', 'Quero um prato de kushari, por favor.', 'Quero um prato de kushari, por favor.'),
-        ok: true, producoes: ['عايز طبق كشري، لو سمحت.', 'عايز طبق كشري', 'عايزة طبق كشري', 'طبق كشري لو سمحت', 'عايز طبق كشري يا هدى', 'لو سمحت، عايز طبق كشري'], next: 'hoda_kushari_hisab',
+        ok: true, producoes: ['عايز طبق كشري، لو سمحت.', 'عايز طبق كشري', 'عايزة طبق كشري', 'طبق كشري لو سمحت', 'عايز طبق كشري يا هدى', 'لو سمحت، عايز طبق كشري', 'كشري لو سمحت', 'واحد كشري لو سمحت', 'عايز كشري لو سمحت'], next: 'hoda_kushari_hisab',
         reply: [diz('hoda', {
           A1: ['اتفضل! طبق كشري سخن. بالعافية!', '«Itfaḍḍal! Ṭabaʾ kušari suxun. Bil-ʿāfya!» Aqui está! Um prato de kushari quente. Bom apetite!'],
           A2: ['اتفضل يا حبيبي! طبق كشري سخن. بالعافية!', 'Aqui está, meu querido! Um prato de kushari quente. Bom apetite!'],
@@ -64,7 +64,7 @@ function cenas(n: Level): Dialog {
       },
       { // curiosidade: o que é o kushari — arroz, lentilha, macarrão e cebola, prato egípcio
         de: 'الكشري ده إيه؟', pt: por('«Il-kušari da ʾē?» O que é este kushari?', 'O que é este kushari?', 'O que é este kushari?'), ok: true, info: true,
-        producoes: ['الكشري ده إيه', 'الكشري ده إيه؟', 'إيه الكشري ده'],
+        producoes: ['الكشري ده إيه', 'الكشري ده إيه؟', 'إيه الكشري ده', 'يعني إيه كشري', 'يعني إيه الكشري'],
         reply: [diz('hoda', {
           A1: ['رز وعدس ومكرونة وبصل. طبق مصري!', '«Ruzz w-ʿadas w-makrūna w-baṣal. Ṭabaʾ maṣri!» Arroz, lentilha, macarrão e cebola. Um prato egípcio!'],
           A2: ['رز وعدس ومكرونة وبصل. طبق مصري مشهور!', 'Arroz, lentilha, macarrão e cebola. Um prato egípcio famoso!'],
@@ -93,6 +93,8 @@ function cenas(n: Level): Dialog {
     choices: [
       { // errada: dizer que gosta de chá (a Hoda perguntou do kushari); reformula com a forma certa
         de: 'بحب شاي.', pt: por('«Baḥibb šāy.» Gosto de chá.', 'Gosto de chá.', 'Gosto de chá.'), ok: false,
+        // #572: «بحب الشاي. الحساب لو سمحت» sequestrava a certa (2 de 3 palavras) e «أنا بحب الشاي» não casava com nada
+        producoes: ['بحب الشاي', 'أنا بحب الشاي', 'بحب الشاي. الحساب لو سمحت', 'بحب شاي. الحساب لو سمحت'],
         reply: [
           diz('hoda', {
             A1: ['الشاي عند عم سيد! هنا كشري يا حبيبي.', '«Iš-šāy ʿand ʿAmm Sayyid! Hina kušari ya ḥabībi.» O chá é com o ʿAmm Sayyid! Aqui é kushari, meu querido.'],
@@ -108,13 +110,15 @@ function cenas(n: Level): Dialog {
       },
       { // certa: diz que gosta e pede a conta (بحب الكشري. الحساب لو سمحت); grava a flag, fecha com xp + amiga + cultura
         de: 'بحب الكشري. الحساب لو سمحت.', pt: por('«Baḥibb il-kušari. Il-ḥisāb law samaḥt.» Gosto de kushari. A conta, por favor.', 'Gosto de kushari. A conta, por favor.', 'Gosto de kushari. A conta, por favor.'),
-        ok: true, producoes: ['بحب الكشري. الحساب لو سمحت.', 'بحب الكشري', 'الحساب لو سمحت', 'أنا بحب الكشري. الحساب لو سمحت', 'بحب الكشري يا هدى. الحساب لو سمحت'],
+        ok: true, producoes: ['بحب الكشري. الحساب لو سمحت.', 'بحب الكشري', 'الحساب لو سمحت', 'أنا بحب الكشري. الحساب لو سمحت', 'بحب الكشري يا هدى. الحساب لو سمحت',
+          // #572: a resposta natural a «بتحب الكشري؟» é «أيوه، بحبه» — antes caía na errada do chá (o prefixo بحب)
+          'بحبه', 'أيوه بحبه', 'آه بحبه', 'بحبه أوي', 'أيوه بحبه أوي', 'آه بحبه أوي', 'أيوه بحب', 'آه بحب', 'أيوه بحب الكشري', 'الكشري حلو', 'الكشري حلو أوي', 'الحساب كام', 'كام الحساب', 'الحساب كام لو سمحت'],
         set: ['hoda:kushari'], reward: { xp: 10, friend: 'Hoda', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('hoda', {
-            A1: ['الحساب عشرين جنيه. شكرا يا حبيبي!', '«Il-ḥisāb ʿišrīn ginēh. Šukran ya ḥabībi!» A conta são vinte libras. Obrigado, meu querido!'],
-            A2: ['الحساب عشرين جنيه بس. شكرا يا حبيبي!', 'A conta são só vinte libras. Obrigado, meu querido!'],
-            B1: ['الحساب عشرين جنيه بس، رخيص! شكرا يا حبيبي!', 'A conta são só vinte libras, barato! Obrigado, meu querido!'],
+            A1: ['الحساب عشرين جنيه. شكرا يا حبيبي!', '«Il-ḥisāb ʿišrīn ginēh. Šukran ya ḥabībi!» A conta são vinte libras. Obrigada, meu querido!'],
+            A2: ['الحساب عشرين جنيه بس. شكرا يا حبيبي!', 'A conta são só vinte libras. Obrigada, meu querido!'],
+            B1: ['الحساب عشرين جنيه بس، رخيص! شكرا يا حبيبي!', 'A conta são só vinte libras, barato! Obrigada, meu querido!'],
           }),
           diz('hoda', {
             A1: ['تعالى تاني! الكشري مستنيك.', '«Taʿāla tāni! Il-kušari mistannīk.» Venha de novo! O kushari te espera.'],

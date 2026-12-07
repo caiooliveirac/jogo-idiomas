@@ -395,7 +395,7 @@ const DICIONARIO: Record<string, string> = {
   'قدامك': 'ʾuddāmak', 'قدام': 'ʾuddām', 'على': 'ʿala', 'يمينك': 'yimīnak', 'يمين': 'yimīn', 'جنب': 'gamb', 'القوس': 'il-ʾōs',
   'الصيدلية': 'iṣ-ṣaydaliyya', 'ورا': 'wara', 'بتاعة': 'bitāʿit', 'الدكتور': 'id-doktōr', 'طارق': 'ṭāriʾ', 'دوا': 'dawa', 'للبرد': 'lil-bard',
   'تروح': 'tirūḥ', 'طريق': 'ṭarīʾ', 'المحطة': 'il-maḥaṭṭa', 'بعيدة': 'baʿīda', 'شوية': 'šuwayya', 'بس': 'bass', 'سهلة': 'sahla',
-  'إنت': 'inta', 'المكان': 'il-makān', 'أروح': 'arūḥ', 'إزاي': 'izzāy', 'امشي': 'imši', 'طول': 'ṭūl', 'وماتلفش': 'w-mā-tliff-š',
+  'إنت': 'inta', 'المكان': 'il-makān', 'أروح': 'arūḥ', 'إزاي': 'izzāy', 'امشي': 'imši', 'طول': 'ṭūl', 'وماتلفش': 'w-ma-tliffiš', 'قبل': 'ʾabl', 'بفلوس': 'bi-fulūs',
   'ولا': 'wala', 'شمال': 'šimāl', 'آخر': 'āxir', 'مع السلامة': 'maʿa s-salāma', 'السلامة': 's-salāma',
   // consequências
   'سمعت': 'simiʿt', 'إنك': 'innak', 'زرت': 'zurt', 'عنده': 'ʿandu', 'كلت': 'kalt', 'كشري': 'kušari', 'الكشري': 'il-kušari',
@@ -427,3 +427,103 @@ const SONDAS: Sonda[] = [
     erradas: ['بحب شاي.', 'بحب شاي', 'بحب شاي يا هدى'],
     info: ['الكشري ده حار؟', 'الكشري ده حار', 'الكشري حار'] },
 ]
+
+// ── #572 (parte t2 da #559): revisão adversarial da entrega da t1. Cada teste abaixo falhava antes da correção. ──
+describe('Cairo: revisão adversarial dos 2 novos moradores (#572)', () => {
+  const tipo = (c: Choice | null) => (!c ? 'nada' : !c.ok ? 'errada' : c.info ? 'info' : 'certa')
+
+  it('gênero: a Hoda e a Zeinab são mulheres, a glosa PT agradece no feminino (Obrigada), nunca "Obrigado"', () => {
+    for (const m of NOVOS) for (const n of LEVELS) for (const l of linhas(m.cenas[n])) {
+      expect(l.pt, `${n} ${m.id}: ${l.de}`).not.toMatch(/\bObrigado\b/)
+    }
+    for (const n of LEVELS) {
+      const fim = KUSHARI[n].hoda_kushari_hisab.choices.find(c => c.ok && !c.info)!.reply![0]
+      expect(fim.de, n).toContain('شكرا')
+      expect(fim.pt, n).toMatch(/\bObrigada\b/)
+    }
+  })
+
+  it('romanização cairotina: ماتلفش = ma-tliffiš (negação curta, vogal epentética), sem «mā-tliff-š»', () => {
+    const l = linhas(SABIL.A1).find(x => x.de.includes('ماتلفش'))!
+    expect(l.pt).toContain('w-ma-tliffiš')
+    expect(l.pt).not.toMatch(/mā-tliff|tliff-š/)
+    // e a errada do sabil diz «مش بفلوس» (não é pago), não o truncado «مش فلوس» (não é dinheiro)
+    for (const n of LEVELS) for (const x of linhas(SABIL[n])) expect(x.de, n).not.toMatch(/مش فلوس/)
+  })
+
+  it('geografia: a farmácia do Dr. Tarek fica ao sul do sabil, na mesma calçada; a Zeinab diz «ورا، قبل السبيل», não «ورا السبيل»', () => {
+    const tarek = cairo.npcs.find(n => n.id === 'tarek')!.at
+    const sabil = cairoMapa.boxes.find(b => b.name?.includes('Katkhuda'))!
+    expect(tarek.z, 'Dr. Tarek ao sul (z maior) do sabil').toBeGreaterThan(sabil.z + sabil.d / 2)
+    expect(Math.sign(tarek.x), 'mesma calçada (leste) do sabil').toBe(Math.sign(sabil.x))
+    for (const n of LEVELS) {
+      const info = SABIL[n].zeinab_sabil.choices.find(c => c.ok && c.info)!
+      const fala = info.reply!.map(l => l.de).join(' ')
+      expect(fala, n).not.toMatch(/ورا السبيل/)
+      expect(fala, n).toMatch(/ورا، قبل السبيل/)
+    }
+  })
+
+  it('sayFree adversarial nos 3 níveis: respostas naturais caem na certa; erradas/info não sequestram a certa', () => {
+    const CASOS: { npc: string; no: string; frases: [string, 'certa' | 'errada' | 'info'][] }[] = [
+      { npc: 'zeinab', no: 'zeinab_sabil', frases: [
+        ['السبيل فين يا حاجة', 'certa'], ['هو السبيل فين', 'certa'], ['يا ست زينب فين السبيل', 'certa'], ['فين السبيل يا ستي', 'certa'],
+        ['السبيل بكام', 'errada'], ['بكم السبيل', 'errada'], ['السبيل ده بكام', 'errada'],
+        ['الصيدليه فين', 'info'], ['فين الصيدلية يا ست زينب', 'info'],
+        // a forma que o Dr. Tarek ensina (فيه صيدلية هنا؟) caía em "não entendi"
+        ['فيه صيدلية هنا؟', 'info'], ['فيه صيدليه هنا', 'info'],
+      ] },
+      { npc: 'zeinab', no: 'zeinab_sabil_tariq', frases: [
+        ['ازاي اروح المحطه', 'certa'], ['إزاي أروح للمحطة', 'certa'], ['عايزة أروح المحطة', 'certa'], ['الطريق للمحطة إزاي', 'certa'],
+        ['فين المحطة', 'errada'], ['هي المحطة فين', 'errada'], ['المحطه فين لو سمحت', 'errada'],
+        // "é perto?" é a mesma curiosidade que "é longe?" — caía na errada
+        ['المحطة قريبة؟', 'info'], ['المحطه قريبه', 'info'], ['المحطة بعيدة ولا قريبة', 'info'],
+      ] },
+      { npc: 'hoda', no: 'hoda_kushari', frases: [
+        ['عايز كشري', 'certa'], ['عاوز طبق كشري', 'certa'], ['عايزة كشري', 'certa'],
+        // pedir só o prato (كشري، لو سمحت / واحد كشري) era "não entendi"
+        ['كشري، لو سمحت', 'certa'], ['كشري', 'certa'], ['واحد كشري لو سمحت', 'certa'], ['عايز كشري لو سمحت يا هدى', 'certa'],
+        ['عاوز شاي', 'errada'], ['شاي لو سمحت', 'errada'], ['عايزة شاي', 'errada'], ['عايز قهوة', 'errada'],
+        ['إيه هو الكشري', 'info'], ['يعني إيه كشري؟', 'info'],
+      ] },
+      { npc: 'hoda', no: 'hoda_kushari_hisab', frases: [
+        // «بتحب الكشري؟» → «أيوه، بحبه» caía na errada do chá ("o chá é com o ʿAmm Sayyid!")
+        ['أيوه، بحبه', 'certa'], ['بحبه', 'certa'], ['آه بحبه أوي', 'certa'], ['أيوه بحب', 'certa'], ['آه، بحب الكشري', 'certa'],
+        ['الكشري حلو', 'certa'], ['الحساب كام؟', 'certa'], ['كام الحساب', 'certa'], ['بحب الكشري يا هدى', 'certa'],
+        // a errada com a conta no fim sequestrava a certa (2 de 3 palavras); «أنا بحب الشاي» não casava com nada
+        ['بحب الشاي', 'errada'], ['أنا بحب الشاي', 'errada'], ['بحب الشاي. الحساب لو سمحت', 'errada'], ['بحب شاي، الحساب لو سمحت', 'errada'],
+        ['الكشري ده حار أوي؟', 'info'], ['الكشري حار', 'info'],
+      ] },
+    ]
+    let casos = 0
+    for (const n of LEVELS) for (const c of CASOS) for (const [frase, esperado] of c.frases) {
+      const g = noNo(n, c.npc, c.no)
+      const r = sayFree(g, frase)
+      expect(tipo(r), `${n} ${c.no} "${frase}"`).toBe(esperado)
+      if (esperado === 'certa') expect(g.state.nodeMistakes, `${n} ${c.no} "${frase}"`).toBe(0)
+      casos++
+    }
+    expect(casos).toBeGreaterThanOrEqual(3 * 49)
+  })
+
+  it('produção própria real em cada cena (os 4 nós, 3 níveis): uma producoes não exibida rende producaoPropria', () => {
+    for (const m of NOVOS) for (const id of [m.node, m.node2]) for (const n of LEVELS) {
+      const certa = m.cenas[n][id].choices.find(c => c.ok && !c.info)!
+      const propria = (certa.producoes ?? []).some(p => {
+        const g = noNo(n, m.id, id)
+        return sayFree(g, p) === certa && g.state.evidence.at(-1)!.producaoPropria === true
+      })
+      expect(propria, `${n} ${id}`).toBe(true)
+    }
+  })
+
+  it('caminhabilidade ida e volta entre vizinhos (walkingRoute) sem atravessar parede', () => {
+    const at = (id: string) => cairo.npcs.find(n => n.id === id)!.at
+    const pares: [string, string][] = [['zeinab', 'tarek'], ['zeinab', 'hoda'], ['hoda', 'sayyid'], ['hoda', 'hasan'], ['zeinab', 'karim'], ['hoda', 'salma']]
+    for (const [a, b] of pares) for (const [de, para] of [[a, b], [b, a]]) {
+      const rota = walkingRoute(cairoMapa, at(de), at(para))
+      expect(dist(rota[rota.length - 1], at(para)), `${de} → ${para}`).toBeLessThan(0.25)
+      for (const p of rota) expect(isBlocked(cairoMapa, p), `${de} → ${para} passa em ${p.x},${p.z}`).toBe(false)
+    }
+  })
+})

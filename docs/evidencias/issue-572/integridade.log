@@ -1,0 +1,13 @@
+# git diff --stat c7e1425 HEAD -- (arquivos dos 6 anteriores; vazio = intactos)
+# diff de cairo.ts: só linhas acrescentadas aos npcs [0..5]?
+-  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek' },
+-  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:'],
+-    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1 }, 'A1'),
+-    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2 }, 'A2'),
+-    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1 }, 'B1'),
+# elenco.ts: linhas removidas
+0
+# .glb novos
+0
+# diff da revisão em game.ts/.glb
+0

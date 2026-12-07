@@ -76,4 +76,4 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
-}, 15000)
+}, 60000) // ~10 execuções do CLI em cópia temporária: 15 s estourava com o servidor carregado (#572)
