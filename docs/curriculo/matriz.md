@@ -657,14 +657,14 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.定休日` folga regular | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kyoto_l14_loja, kyoto/lexicon | kyoto/kyoto_l14_loja | ouve e diz |
 | `ja.lex.もしもし` alô | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kyoto_l14_telefone, kyoto/lexicon | kyoto/kyoto_l14_telefone | ouve e diz |
 
-## zh · versão zh-2026.12.3 · cidade: xian
+## zh · versão zh-2026.12.4 · cidade: xian
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
 | `gf0025-2021` | 8 | 3 | 0 | 0 | 5 |
 | `hsk30-2025` | 3 | 0 | 0 | 0 | 3 |
 | `tiyan-shenghuo` | 53 | 47 | 3 | 0 | 3 |
-| `jogo-xian` | 14 | 8 | 0 | 6 | 0 |
+| `jogo-xian` | 22 | 10 | 1 | 11 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -697,7 +697,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.licao.gf0025-2021-100` gf0025-2021 · 一级 · 手写汉字 (100) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-01-300` hsk30-2025 · HSK1 词汇 (300) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-02-200-500` hsk30-2025 · HSK2 词汇 (+200, total 500) | A2 | 1 | 0 | — |
-| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 14 | 8 | xian/laoma_paomo, xian/laobai_roujiamo, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao |
+| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 22 | 11 | xian/laoma_paomo, xian/laobai_roujiamo, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao |
 | `zh.licao.hsk30-2025-01` hsk30-2025 · HSK1 · 听力 | A1 | 1 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
@@ -778,6 +778,14 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.lex.牛皮` couro de boi | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | — | — | falta |
 | `zh.lex.刻刀` faca de entalhe | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | — | — | falta |
 | `zh.lex.清真寺` mesquita | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | xian/hejie_yaodian, xian/laobai_dabao, xian/lexicon +1 | — | ouve e diz |
+| `zh.lex.大鼓` tambor grande | A1 | jogo-xian · conversa livre · praça da Torre do Tambor com o Lǎo Zhōu | — | — | — | falta |
+| `zh.lex.热茶` chá quente | A1 | jogo-xian · conversa livre · praça da Torre do Tambor com o Lǎo Zhōu | — | xian/laozhou_gulou | — | só ouve |
+| `zh.lex.围巾` cachecol | A1 | jogo-xian · conversa livre · praça da Torre do Tambor com o Lǎo Zhōu | — | — | — | falta |
+| `zh.lex.钟楼` Torre do Sino | A1 | jogo-xian · conversa livre · praça da Torre do Tambor com o Lǎo Zhōu | — | — | — | falta |
+| `zh.lex.药店` farmácia | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | xian/hejie_yaodian, xian/laozhou_meitian, xian/lexicon +1 | — | ouve e diz |
+| `zh.lex.热水` água quente | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | xian/hejie_meitian, xian/hejie_yaodian, xian/laozhou_meitian +3 | — | ouve e diz |
+| `zh.lex.感冒药` remédio para resfriado | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | — | — | falta |
+| `zh.lex.体温计` termômetro | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | — | — | falta |
 
 ## arz · versão arz-2026.12.1 · cidade: cairo
 

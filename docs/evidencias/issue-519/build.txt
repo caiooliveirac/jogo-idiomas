@@ -1,0 +1,9 @@
+# npm run build (issue #519) — exit 0
+✓ 371 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:   0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
+dist-server/conversa.mjs             1,574.44 kB │ gzip: 345.44 kB
+
+[32m✓ built in 172ms[39m

@@ -1,0 +1,15 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  7 passed (7)
+      Tests  245 passed (245)
+   Start at  10:43:25
+   Duration  4.68s (tests 68%, import 26%, transform 5%, worker 1%)
+
+    Isolate  7 workers spawned · ~117ms startup each (spawn + environment, per file)
+             at least ~700ms faster with isolate: false — reuses workers across files instead of one per file
+

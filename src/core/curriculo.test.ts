@@ -429,13 +429,13 @@ describe('japonês na conversa livre de Kyoto (#476)', () => {
 })
 
 import { FICHAS_XIAN, PERCURSO_ZH } from '../content/conversa/xian.ts'
-describe("mandarim na conversa livre de Xi'an (#461)", () => {
-  const NOVOS = ['xiaoyun', 'laobai', 'yangayi']
-  it('versão zh-2026.12.3; objetos das 3 fichas novas viram itens zh.lex (fonte jogo-xian, ordem 6001+, pinyin junto e separado)', () => {
-    expect(CURRICULOS.zh.versao).toBe('zh-2026.12.3')
+describe("mandarim na conversa livre de Xi'an (#461, #519)", () => {
+  const NOVOS = ['xiaoyun', 'laobai', 'yangayi', 'laozhou', 'hejie']
+  it('versão zh-2026.12.4; objetos das 5 fichas novas viram itens zh.lex (fonte jogo-xian, ordem 6001+, pinyin junto e separado)', () => {
+    expect(CURRICULOS.zh.versao).toBe('zh-2026.12.4')
     expect(validarCurriculo(CURRICULOS.zh)).toEqual([])
     const lex = CURRICULOS.zh.itens.filter(i => i.id.startsWith('zh.lex.'))
-    expect(lex.length).toBe(12)
+    expect(lex.length).toBe(20)
     for (const f of NOVOS.map(id => FICHAS_XIAN[id])) for (const o of f.objetos) {
       const it = itemCurriculo(`zh.lex.${o.orig}`)
       expect(it?.formas, `${f.id}: ${o.orig}`).toEqual([o.orig])
@@ -456,7 +456,7 @@ describe("mandarim na conversa livre de Xi'an (#461)", () => {
     const fontes = new Set(CURRICULOS.zh.fontes.map(x => x.id))
     expect(PERCURSO_ZH.unidades.flatMap(u => u.fontes).filter(x => !fontes.has(x.fonte))).toEqual([])
     expect(PERCURSO_ZH.unidades[0].id).toBe('zh-a1-01')
-    expect(PERCURSO_ZH.unidades.length).toBe(7)
+    expect(PERCURSO_ZH.unidades.length).toBe(11)
   })
   it('todos os zh.lex e os itens jogo-xian caem numa lição só: zh.licao.jogo-xian-00', () => {
     const ls = licoesDe(CURRICULOS.zh).filter(l => l.fonte === 'jogo-xian')

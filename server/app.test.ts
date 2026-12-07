@@ -213,7 +213,7 @@ describe('Kyoto (japonês) pela API — #476: Fumiko, Kazuo-san e Kōsei', () =>
   })
 })
 
-describe("Xi'an (mandarim) pela API (#461)", () => {
+describe("Xi'an (mandarim) pela API (#461, #519)", () => {
   const xa = (id: string, entrada: string, npc = 'xiaoyun') => ({ turno: id, cidade: 'xian', npc, entrada, nivel: 'A1', hora: 9, tJogo: 1, dinheiro: 500 })
   it('abertura e turno local com os 3 novos moradores, em mandarim, sem erro 500', async () => {
     const ap = (await subir())()
@@ -264,5 +264,49 @@ describe("Xi'an (mandarim) pela API (#461)", () => {
     const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
     expect(ids.every((id: string) => id.startsWith('zh.'))).toBe(true)
     expect(ids).toEqual(expect.arrayContaining(['zh.lex.肉夹馍', 'zh.can.perguntar-preco', 'zh.lex.鼓楼']))
+  })
+  it('#519: abertura e agradecimento com Lǎo Zhōu e Hé Jiě, em mandarim, sem erro 500', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const esperado: Record<string, RegExp> = { laozhou: /你好|今天很冷/, hejie: /你好|药店/ }
+    for (const [npc, re] of Object.entries(esperado)) {
+      const a = await ap('POST', '/conversa/turno', xa(`t-519-${npc}-0`, '', npc))
+      expect(a.status, npc).toBe(200)
+      expect(a.corpo.resultado.metricas.origem).toBe('local')
+      expect(a.corpo.resultado.resposta.fala[0].orig, npc).toMatch(re)
+      const b = await ap('POST', '/conversa/turno', xa(`t-519-${npc}-1`, 'xiexie', npc))
+      expect(b.status, npc).toBe(200)
+      expect(b.corpo.resultado.resposta.sentido, npc).toBe('agradeceu')
+    }
+  })
+  it('#519: objeto perguntado é ensinado (hanzi e pinyin) e os 2 novos não vendem', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    const a = await ap('POST', '/conversa/turno', xa('t-519-obj-1', '大鼓是什么？', 'laozhou'))
+    expect(a.status).toBe(200)
+    expect(a.corpo.resultado.resposta.fala[0].orig).toBe('这是大鼓。')
+    expect(a.corpo.resultado.venda).toBeNull()
+    const b = await ap('POST', '/conversa/turno', xa('t-519-obj-2', 'tiwenji shi shenme?', 'hejie'))
+    expect(b.corpo.resultado.resposta.fala[0].orig).toBe('这是体温计。')
+    expect(b.corpo.resultado.venda).toBeNull()
+    const c = await ap('POST', '/conversa/turno', xa('t-519-obj-3', 're cha shi shenme?', 'laozhou'))
+    expect(c.corpo.resultado.resposta.fala[0].orig).toBe('这是热茶。')
+    expect(c.corpo.resultado.venda).toBeNull()
+    for (const npc of ['laozhou', 'hejie']) {
+      const d = await ap('POST', '/conversa/turno', xa(`t-519-nv-${npc}`, '我要这个', npc))
+      expect(d.status, npc).toBe(200)
+      expect(d.corpo.resultado.venda, npc).toBeNull()
+    }
+  })
+  it('#519: GET /conta/caderno?lang=zh registra a evidência do Lǎo Zhōu e da Hé Jiě', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    await ap('POST', '/conversa/turno', xa('t-519-cad-1', '大鼓是什么？', 'laozhou'))
+    await ap('POST', '/conversa/turno', xa('t-519-cad-2', 'tiwenji shi shenme?', 'hejie'))
+    const c = await ap('GET', '/conta/caderno?lang=zh')
+    expect(c.status).toBe(200)
+    const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
+    expect(ids.every((id: string) => id.startsWith('zh.'))).toBe(true)
+    expect(ids).toEqual(expect.arrayContaining(['zh.lex.大鼓', 'zh.lex.体温计']))
   })
 })
