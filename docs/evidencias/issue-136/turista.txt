@@ -1,0 +1,69 @@
+
+> turista
+> node scripts/turista.mjs
+
+Turista do primeiro botão — diagnóstico determinístico (main + cenários curados + prova por dados + descobertas)
+Mede: o que acontece ao clicar sempre no 1º botão visível vs seguir pistas sem gabarito, e qual evidência pedagógica é concedida (regra 3).
+
+cidade | nivel | npc | estrategia | resultado | evidencia | erros | classificacao
+freiburg | A1 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A1 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A2 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | B1 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | ok
+freiburg | B1 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | observacao-editorial
+strasbourg | A1 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A2 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | B1 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A1 | lena | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | ok
+freiburg | A2 | lena | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | B1 | lena | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | A1 | hug | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A2 | hug | segue-pista | cumpriu-objetivo | demonstrada (escrita:2) | 0 | ok
+freiburg | B1 | hug | segue-pista | cumpriu-objetivo | demonstrada (escrita:2) | 0 | ok
+prova-dados | B1 | kiosk_maca | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+prova-dados | B1 | kiosk_maca | segue-pista | cumpriu-objetivo | demonstrada (escrita:1) | 0 | ok
+prova-dados | B1 | kiosk_laranja | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+prova-dados | B1 | kiosk_laranja | segue-pista | cumpriu-objetivo | demonstrada (escrita:1) | 0 | ok
+prova-dados | B1 | vizinho_cortesia | primeiro-botao | terminou-conversa | nenhuma (0 dem) | 0 | ok
+prova-dados | B1 | vizinho_cortesia | segue-pista | terminou-conversa | nenhuma (0 dem) | 0 | ok
+freiburg | A1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | klara | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | klara | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A1 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A1 | klara | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A2 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | A2 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | A2 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A2 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | B1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | B1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | B1 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | B1 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | A1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | camille | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | camille | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A1 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A1 | camille | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A2 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | A2 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | A2 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A2 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+
+Resumo: 57 execuções · 51 ok · 6 observacao-editorial · 0 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.
+turista exit=0

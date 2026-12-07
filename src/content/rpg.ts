@@ -79,6 +79,8 @@ export const rpg: RpgCatalog = {
     { id: 'medalha-stempelkarte', name: 'Medaille · Volle Karte', pt: 'medalha: o cartão de carimbos da padaria cheio', kind: 'lembranca' },
     { id: 'medalha-gemerkt', name: 'Medaille · Gut zugehört', pt: 'medalha: você lembrou do que um morador gosta', kind: 'lembranca' },
     { id: 'stempelkarte-hug', name: 'Stempelkarte · Bäckerei Hug', pt: 'cartão-fidelidade da Bäckerei Hug', kind: 'lembranca' },
+    { id: 'mapa-praca', name: 'Platzkarte Münsterplatz', pt: 'mapa comentado da Münsterplatz', kind: 'ferramenta' },
+    { id: 'roteiro-camille', name: 'Plan de Camille', pt: 'roteiro anotado de Strasbourg da Camille', kind: 'ferramenta' },
   ],
   // Medalhas de surpresa (vault specs/elos-e-conquistas.md): nunca anunciadas antes; a condição é o que o herói fez.
   medalhas: [

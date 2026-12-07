@@ -141,7 +141,7 @@ export interface PainelOpts {
   getGame(): Game | null
   /** direção para onde a câmera olha (mesma do minimapa) */
   frente(): Vec
-  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde'>
+  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta'>
   /** manda o herói até um ponto da rua (sai do interior se for preciso) */
   andarAte(p: Vec): void
   pontosEncomenda: readonly Vec[]
