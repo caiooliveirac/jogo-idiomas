@@ -11,6 +11,7 @@ import { ECOS_PONTS, ENTRADA_THEO_PONTS, FIO_PONTS, PONTS, SPOT_PONTS } from './
 import { ECOS_GRAVURE, FIO_GRAVURE, GRAVURE, SPOT_GRAVURE, VOLTAM_GRAVURE } from './strasbourg-gravure.ts'
 import { ECOS_FENETRES, ENTRADA_THEO_FENETRES, FENETRES, FIO_FENETRES, SPOT_FENETRES, VOLTAM_FENETRES } from './strasbourg-fenetres.ts'
 import { ECOS_HORLOGE, ENTRADA_THEO_HORLOGE, FIO_HORLOGE, HORLOGE, SPOT_HORLOGE, VOLTAM_HORLOGE } from './strasbourg-horloge.ts'
+import { CURRICULO_MATHIS, ECOS_MATHIS, WINSTUB } from './strasbourg-winstub.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -766,6 +767,17 @@ const comFiosCaderno = (n: Level, d: Dialog): Dialog => ({
   henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_FENETRES[n].henri, ECOS_HORLOGE[n].henri] },
 })
 
+/**
+ * Mathis, garçom da winstub (issue #453): a cena dele e quem lembra dele, no fim dos nós antigos (Madame Roux no
+ * balcão; Henri no recado e no ofício). Não edita nenhuma linha antiga.
+ */
+const comMathis = (n: Level, d: Dialog): Dialog => ({
+  ...d, ...WINSTUB[n],
+  roux_oi: { ...d.roux_oi, lines: [...d.roux_oi.lines, ECOS_MATHIS[n].roux] },
+  henri_c2: { ...d.henri_c2, lines: [...d.henri_c2.lines, ECOS_MATHIS[n].henri] },
+  henri_metier: { ...d.henri_metier, lines: [...d.henri_metier.lines, ECOS_MATHIS[n].henri] },
+})
+
 const bark = { wie_bitte: { who: 'roux' as const, de: 'Pardon ? Je n’ai pas compris.', pt: 'Como? Não entendi.' } }
 
 export const strasbourg: CityContent = {
@@ -775,7 +787,7 @@ export const strasbourg: CityContent = {
   challenges: [DESAFIO_ROUX, DESAFIO_THEO_BIS],
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
   npcs: [{
-    id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true,
+    id: 'roux', who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
     // A dedicatória do bis do Théo (strasbourg-dedicace.ts) passa na frente do croissant: comprar encerra o dia
     // ("fim") e a visita nova só guarda as flags `theo:*` (resetCityVisit), por isso o fio usa `theo:roux:*`.
     capitulos: [
@@ -798,8 +810,11 @@ export const strasbourg: CityContent = {
     { node: 'henri_fenetres', if: 'fenetres:placa', done: 'fenetres:henri' },
     { node: 'henri_c2', if: 'henri:lettre', done: 'henri:c2' },
     // strasbourg-aprendiz.ts: depois do recado, o Henri propõe o ofício ("agora não" deixa a proposta de pé)
-    { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a' },
+    { node: 'henri_metier', if: 'henri:c2', done: 'henri:apprenti' }], at: { x: -17, z: 11.5 }, color: '#5a4a6a', modelo: 'base_old' },
   { id: 'joris', who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
+  // Morador de bairro (strasbourg-winstub.ts, #453): Mathis, garçom da winstub na Rue du Vieux-Marché-aux-Poissons.
+  // `opcional`: conversa quando o jogador chega perto, mas não rouba a seta nem a dica do enredo (Roux → Estojo → Gare).
+  { id: 'mathis', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS },
   ],
   spots: [
     {
@@ -828,8 +843,8 @@ export const strasbourg: CityContent = {
     SPOT_FENETRES,
     SPOT_HORLOGE,
   ],
-  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', plaque: 'Plaque' },
-  memoria: ['horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:'],
+  speakers: { roux: 'Madame Roux', theo: 'Théo', henri: 'Henri', joris: 'Joris', plaque: 'Plaque', mathis: 'Mathis' },
+  memoria: ['horloge:', 'fenetres:', 'gravure:', 'ponts:', 'henri:', 'joris:', 'mathis:'],
   provaElo: { npc: 'Henri', onde: 'na banca de livros' },
   fios: [
     ...FIOS_APRENDIZ,
@@ -843,7 +858,7 @@ export const strasbourg: CityContent = {
     FIO_FENETRES,
     FIO_HORLOGE,
   ],
-  dialog: { A1: comOpcoesExtras(comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, ...FENETRES.A1, ...HORLOGE.A1 })), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, ...FENETRES.A2, ...HORLOGE.A2 })), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, ...FENETRES.B1, ...HORLOGE.B1 })), 'B1', EXTRAS_STRASBOURG) },
+  dialog: { A1: comOpcoesExtras(comMathis('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, ...FENETRES.A1, ...HORLOGE.A1 }))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMathis('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, ...FENETRES.A2, ...HORLOGE.A2 }))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMathis('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, ...FENETRES.B1, ...HORLOGE.B1 }))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
     A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
@@ -892,6 +907,7 @@ export const strasbourg: CityContent = {
     { de: 'l’horloge', pt: 'o relógio (de torre)', re: '\\bhorloges?\\b' },
     { de: 'l’apôtre', pt: 'o apóstolo', re: '\\bapôtres?\\b' },
     { de: 'midi et demi', pt: 'meio-dia e meia', re: '\\bmidi et demi\\b' },
+    { de: 'la tarte flambée', pt: 'a tarte flambée (massa fina com creme e cebola, da Alsácia)', re: '\\btartes? flambées?(?![a-zà-ÿ])' },
     { de: 'le kougelhopf', pt: 'o kougelhopf (bolo da Alsácia)', re: '\\b[Kk]ougelhopfs?\\b' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
