@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ehFeira, multidao, ondeEsta, quantos } from './multidao.ts'
+import { ehFeira, multidao, ondeEsta, quantos, PALETAS_N, type Figurante } from './multidao.ts'
 import { isBlocked, type MapData } from './map.ts'
 import { multidaoFreiburg as c } from '../content/multidao-freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
@@ -87,6 +87,137 @@ describe('figurantes reagem ao herói', () => {
     expect(a.gesto).toBe('acenar'); expect(a.acenou).toBe(100)
     expect(reagir({ corpo: 'idoso', pos: { x: 1, z: 1 }, ultimoAceno: 100 }, heroi({}), 110).gesto).toBeNull()
     expect(reagir({ corpo: 'idoso', pos: { x: 1, z: 1 }, ultimoAceno: 100 }, heroi({}), 131).gesto).toBe('acenar')
+  })
+})
+
+describe('aparência, fase e paradas dos figurantes (#592)', () => {
+  const aPe = (ms: number) => multidao(c, mapa, ms).filter(f => f.papel !== 'ciclista')
+  /** ponto da cidade mais próximo da parada (o desloca sorteia até ~1,6 m em volta do ponto) */
+  const pontoDe = (f: Figurante, tr: Figurante['trechos'][number]) => {
+    let melhor = c.pontos[0], d = Infinity
+    for (const p of c.pontos) {
+      const q = Math.hypot(p.at.x - tr.parada.at.x, p.at.z - tr.parada.at.z)
+      if (q < d) { d = q; melhor = p }
+    }
+    return melhor
+  }
+
+  it('vizinhos consecutivos não clonam modelo+paleta+jeito; quem compartilha ponto veste paletas distintas', () => {
+    for (const h of [9, 10, 12, 15, 18]) {
+      const fs = aPe(em(7, h))
+      expect(fs.length).toBeGreaterThan(4)
+      for (let i = 1; i < fs.length; i++) {
+        const a = fs[i - 1].aparencia, b = fs[i].aparencia
+        expect(a.modeloIdx === b.modeloIdx && a.paletaIdx === b.paletaIdx, `${fs[i - 1].id} × ${fs[i].id}`).toBe(false)
+        expect(a.jeito === b.jeito && a.modeloIdx === b.modeloIdx && a.paletaIdx === b.paletaIdx).toBe(false)
+      }
+      const porPonto = new Map<string, Map<string, number>>()
+      for (const f of fs) for (const tr of f.trechos) {
+        const id = pontoDe(f, tr).id
+        if (!porPonto.has(id)) porPonto.set(id, new Map())
+        porPonto.get(id)!.set(f.id, f.aparencia.paletaIdx)
+      }
+      for (const [id, porFig] of porPonto) {
+        const ps = [...porFig.values()]
+        if (ps.length <= PALETAS_N) expect(new Set(ps).size, `paletas em ${id}: ${ps}`).toBe(ps.length)
+      }
+    }
+  })
+
+  it('silhuetas, ritmos e jeitos variam dentro de faixas seguras; criança tem jeito de criança', () => {
+    const fs = aPe(em(7, 10))
+    const paletas = new Set(fs.map(f => f.aparencia.paletaIdx))
+    expect(paletas.size).toBeGreaterThanOrEqual(5)
+    const alturas = fs.map(f => f.aparencia.escalaAltura), larguras = fs.map(f => f.aparencia.escalaLargura)
+    for (const a of alturas) { expect(a).toBeGreaterThanOrEqual(0.94); expect(a).toBeLessThanOrEqual(1.06) }
+    for (const l of larguras) { expect(l).toBeGreaterThanOrEqual(0.92); expect(l).toBeLessThanOrEqual(1.08) }
+    expect(Math.max(...alturas) - Math.min(...alturas)).toBeGreaterThan(0.05)
+    expect(Math.max(...larguras) - Math.min(...larguras)).toBeGreaterThan(0.06)
+    const ritmos = fs.map(f => f.aparencia.ritmo)
+    expect(Math.max(...ritmos) - Math.min(...ritmos)).toBeGreaterThan(0.1)
+    const jeitos = new Set(fs.filter(f => f.corpo !== 'crianca').map(f => f.aparencia.jeito))
+    expect(jeitos.size).toBeGreaterThanOrEqual(2)
+    for (const f of fs) if (f.corpo === 'crianca') expect(f.aparencia.jeito).toBe('crianca')
+    for (const f of fs) { expect(f.aparencia.fase).toBeGreaterThanOrEqual(0); expect(f.aparencia.fase).toBeLessThan(1) }
+  })
+
+  it('a aparência é determinística na mesma hora e desacoplada do matiz', () => {
+    const a = multidao(c, mapa, em(7, 10)), b = multidao(c, mapa, em(7, 10))
+    expect(a.map(f => JSON.stringify(f.aparencia))).toEqual(b.map(f => JSON.stringify(f.aparencia)))
+    // o sorteio da aparência não perturba rotas nem elenco: mesmas pessoas, mesmos caminhos
+    expect(a.map(f => f.id + f.corpo + f.papel + f.ciclo.toFixed(3))).toEqual(b.map(f => f.id + f.corpo + f.papel + f.ciclo.toFixed(3)))
+  })
+
+  it('entradas em instantes diferentes do relógio do mundo (mesma hora) dão posições/fases diferentes', () => {
+    const fs = aPe(em(7, 10))
+    const base1 = 20 * 60, base2 = 30 * 60 // :20 e :30 da mesma hora, como agoraJogo entrega
+    let diferentes = 0
+    for (const f of fs) {
+      const p1 = ondeEsta(f, base1), p2 = ondeEsta(f, base2)
+      if (Math.hypot(p1.pos.x - p2.pos.x, p1.pos.z - p2.pos.z) > 0.5 || p1.gesto !== p2.gesto) diferentes++
+    }
+    // ciclos que dividem o intervalo podem cair na mesma fase; a maioria tem de estar em outra
+    expect(diferentes).toBeGreaterThanOrEqual(Math.ceil(fs.length * 0.7))
+    // a fase não acelera ninguém: o deslocamento em 1 s continua ≤ velocidade
+    for (const f of fs) {
+      const p1 = ondeEsta(f, base1), p2 = ondeEsta(f, base1 + 1)
+      expect(Math.hypot(p2.pos.x - p1.pos.x, p2.pos.z - p1.pos.z)).toBeLessThanOrEqual(f.velocidade + 0.05)
+    }
+  })
+
+  it('paradas longas alternam gestos, miram o olharPara do lugar e devolvem o lugar', () => {
+    const fs = aPe(em(7, 10))
+    let longas = 0, alternaram = 0, miraram = 0, comLugar = 0
+    for (const f of fs) {
+      const porParada = new Map<string, { gestos: Set<string>; dirs: { x: number; z: number }[]; tr: Figurante['trechos'][number] }>()
+      for (let t = 0; t < f.ciclo; t += 0.5) {
+        const e = ondeEsta(f, t)
+        if (e.v !== 0 || !e.gesto) continue
+        const chave = `${e.pos.x.toFixed(2)},${e.pos.z.toFixed(2)}`
+        if (!porParada.has(chave)) {
+          const tr = f.trechos.find(q => Math.hypot(q.parada.at.x - e.pos.x, q.parada.at.z - e.pos.z) < 0.01)!
+          porParada.set(chave, { gestos: new Set(), dirs: [], tr })
+        }
+        const reg = porParada.get(chave)!
+        reg.gestos.add(e.gesto)
+        reg.dirs.push(e.dir)
+        if (e.lugar) comLugar++
+      }
+      for (const { gestos, dirs, tr } of porParada.values()) {
+        if (tr.parada.dur >= 12 && (tr.parada.gestos?.length ?? 0) > 1) {
+          longas++
+          if (gestos.size >= 2) alternaram++
+        }
+        if (tr.parada.olharPara) {
+          const dx = tr.parada.olharPara.x - tr.parada.at.x, dz = tr.parada.olharPara.z - tr.parada.at.z
+          const L = Math.hypot(dx, dz) || 1
+          if (dirs.every(d => (d.x * dx + d.z * dz) / L > 0.99)) miraram++
+        }
+      }
+    }
+    expect(longas).toBeGreaterThan(0)
+    expect(alternaram).toBe(longas)
+    expect(miraram).toBeGreaterThan(0)
+    expect(comLugar).toBeGreaterThan(0)
+    // todo ponto de Freiburg declara lugar e alvo de olhar
+    for (const p of c.pontos) { expect(p.lugar, p.id).toBeTruthy(); expect(p.olharPara, p.id).toBeTruthy() }
+  })
+})
+
+import { multidaoCairo } from '../content/multidao-cairo.ts'
+import { cairoMapa } from '../content/cairo-mapa.ts'
+describe('multidão do Cairo continua compatível (#592)', () => {
+  it('gera figurantes caminháveis com aparência própria, sem lugar nem olharPara declarados', () => {
+    for (const h of [9, 14, 19]) {
+      const ms = em(7, h)
+      const fs = multidao(multidaoCairo, cairoMapa, ms)
+      // rua estreita: mais rotas bloqueadas que na praça de Freiburg; o contrato aqui é compatibilidade
+      expect(fs.length).toBeGreaterThanOrEqual(quantos(multidaoCairo, ms) * 0.6)
+      for (const f of fs) {
+        expect(f.aparencia.paletaIdx).toBeLessThan(PALETAS_N)
+        for (let t = 0; t < f.ciclo; t += 0.5) expect(isBlocked(cairoMapa, ondeEsta(f, t).pos), `${f.id} em ${t}s`).toBe(false)
+      }
+    }
   })
 })
 

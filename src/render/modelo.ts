@@ -7,6 +7,7 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { retargetar } from './clipe.ts'
 import { montarRosto } from './rosto.ts'
 import { rostos } from '../content/rostos.ts'
+import { sorteador } from '../core/comportamento.ts'
 
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
@@ -148,7 +149,7 @@ function materialSombraContato() {
   return sombraMat
 }
 
-export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[]): Promise<Ator | null> {
+export async function ator(nome: string, altura: number, mao?: { nome: string; tamanho: number; offset: [number, number, number] }, clipsDe: string | string[] = [], so?: string[], semente?: number): Promise<Ator | null> {
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
   const [g, ...outras] = await Promise.all([carregar(nome), ...fontes.map(carregar)])
   if (!g) return null
@@ -204,10 +205,17 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
     acoes.set(nomeClip, a)
     passos.delete(nomeClip)
   }
-  // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
-  const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
+  // variação por personagem: ritmo dos gestos (±8%), transição e fases. Com `semente`, tudo é
+  // determinístico (figurantes); sem ela, aleatório por carregamento (herói e moradores).
+  const rnd = semente === undefined ? Math.random : sorteador(semente)
+  const proprio = 0.92 + rnd() * 0.16, transicao = 0.25 + rnd() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
-  acoes.get(cur)?.play()
+  const inicial = acoes.get(cur)
+  if (inicial) {
+    // o clipe inicial não começa em time = 0: dois personagens lado a lado não respiram em uníssono
+    if (inicial.loop === THREE.LoopRepeat) inicial.time = rnd() * inicial.getClip().duration
+    inicial.play()
+  }
   // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
   const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
   return {
@@ -237,8 +245,9 @@ export async function ator(nome: string, altura: number, mao?: { nome: string; t
       if (cur === clipe) return
       const prev = acoes.get(cur)
       a.reset()
-      // parado em laço começa em ponto aleatório: dois personagens com o mesmo clipe não ficam em sincronia
-      if (!anda && a.loop === THREE.LoopRepeat) a.time = Math.random() * a.getClip().duration
+      // fase própria em todo clipe em laço — parado E andando: vizinhos com o mesmo clipe não
+      // gesticulam nem marcham em uníssono (a fase não muda o ritmo, então o pé não patina)
+      if (a.loop === THREE.LoopRepeat) a.time = rnd() * a.getClip().duration
       a.fadeIn(transicao).play()
       prev?.fadeOut(transicao)
       cur = clipe
