@@ -98,5 +98,9 @@ export const strasbourgMapa: MapData = {
   ruas: [
     { nome: 'Rue Mercière', de: { x: 0, z: 5 }, ate: { x: 0, z: -23 }, largura: 6 },
     { nome: 'Rue du Vieux-Marché-aux-Poissons', de: { x: -17, z: 8.5 }, ate: { x: 34, z: 8.5 }, largura: 4 },
+    // Lote 3 (#447): a Rue des Moulins (real: Petite France, junto aos moinhos do Ill, rumo às Ponts Couverts) desce do
+    // cais, ao lado da Gare, até a placa e a torre das Ponts Couverts: eixo x = −36, z 5 → 20,5, 4 m (x −38..−34).
+    // 2 m das casas (z 3 e x −32), 1,5 m da torre (z 22), 2 m da borda oeste; passa pela Plaque · Ponts Couverts (−35, 19).
+    { nome: 'Rue des Moulins', de: { x: -36, z: 5 }, ate: { x: -36, z: 20.5 }, largura: 4 },
   ],
 }
