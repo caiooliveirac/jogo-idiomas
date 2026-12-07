@@ -634,14 +634,14 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.時` hora, horas | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/aoi_hobby, kyoto/kosei_agenda, kyoto/kosei_neru +9 ≈ | — | ouve e diz |
 | `ja.lex.枚` contador de coisas finas (folhas) | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/lexicon, kyoto/ren_lista ≈ | — | ouve e diz |
 
-## zh · versão zh-2026.12.1 · cidade: xian
+## zh · versão zh-2026.12.2 · cidade: xian
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
 | `gf0025-2021` | 8 | 2 | 0 | 1 | 5 |
 | `hsk30-2025` | 3 | 0 | 0 | 0 | 3 |
 | `tiyan-shenghuo` | 53 | 41 | 8 | 1 | 3 |
-| `jogo-xian` | 2 | 2 | 0 | 0 | 0 |
+| `jogo-xian` | 14 | 8 | 0 | 6 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -674,7 +674,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.licao.gf0025-2021-100` gf0025-2021 · 一级 · 手写汉字 (100) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-01-300` hsk30-2025 · HSK1 词汇 (300) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-02-200-500` hsk30-2025 · HSK2 词汇 (+200, total 500) | A2 | 1 | 0 | — |
-| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 2 | 2 | xian/laoma_paomo, xian/laobai_roujiamo, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao |
+| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 14 | 8 | xian/laoma_paomo, xian/laobai_roujiamo, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao |
 | `zh.licao.hsk30-2025-01` hsk30-2025 · HSK1 · 听力 | A1 | 1 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
@@ -743,6 +743,18 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.hab.escuta-sem-legenda` Entender fala curta sem pinyin nem legenda (balcão, metrô, preço) | A1 | hsk30-2025 · HSK1 · 听力 | HSK HSK 1 (3.0) 听力 | — | — | sem forma · fora do chat |
 | `zh.hab.digitar-pinyin` Digitar chinês no celular por pinyin e escolher o hanzi certo | A1 | gf0025-2021 · 一级 · 汉字 (300) (leitura nossa: reconhecer o hanzi é o que permite escolher no teclado) | — | — | — | sem forma · fora do chat |
 | `zh.hab.apps-do-dia-a-dia` Usar os apps do dia a dia (pagamento por QR, mapa, delivery) lendo o essencial em chinês | A2 | tiyan-shenghuo · Lição 3 (How much does the sweater cost) (leitura nossa: a lição trata de compras; o pagamento por QR é atualização nossa) | — | — | — | sem forma · fora do chat |
+| `zh.lex.手机` celular | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | xian/fangli_shouji, xian/laobai_roujiamo, xian/laozhou_gulou +1 | — | ouve e diz |
+| `zh.lex.二维码` QR code | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | — | — | falta |
+| `zh.lex.鼓楼` Torre do Tambor | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | xian/aqiang_dagu, xian/fangli_shouji, xian/hejie_yaodian +5 | — | ouve e diz |
+| `zh.lex.地图` mapa | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | — | — | falta |
+| `zh.lex.肉夹馍` pão recheado de carne (ròujiāmó) | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | xian/laobai_dabao, xian/laobai_roujiamo, xian/laoma_paomo +1 | — | ouve e diz |
+| `zh.lex.凉皮` macarrão frio (liángpí) | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | xian/laobai_dabao, xian/laobai_roujiamo | — | ouve e diz |
+| `zh.lex.牛肉` carne de boi | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | — | — | falta |
+| `zh.lex.辣子` pimenta (óleo de pimenta de Xi'an) | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | — | — | falta |
+| `zh.lex.皮影` teatro de sombras (figura de couro) | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | xian/laobai_dabao, xian/laozhou_gulou, xian/yangayi_piying | — | ouve e diz |
+| `zh.lex.牛皮` couro de boi | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | — | — | falta |
+| `zh.lex.刻刀` faca de entalhe | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | — | — | falta |
+| `zh.lex.清真寺` mesquita | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | xian/hejie_yaodian, xian/laobai_dabao, xian/lexicon +1 | — | ouve e diz |
 
 ## arz · versão arz-2026.12.1 · cidade: nenhuma ainda (planejada: cairo)
 

@@ -111,9 +111,27 @@ const topicosNivel1: [string, string, string, string[], string[]][] = [
   ['falar-de-hobbies', 'fe', 'Falar de hobbies e do fim de semana', ['周末', '爱好'], ['zhōumò', 'àihào']],
 ]
 
+/** Objetos à vista na conversa livre de Xi'an (src/content/conversa/xian.ts), amarrados ao currículo (#461).
+ *  Seção sem números: todos caem na lição `zh.licao.jogo-xian-00`. Pinyin com < 6 letras vai junto e separado
+ *  (o motor só casa pinyin colado a partir de 6 letras). */
+const lexXian: [string, string[], string, number, string][] = [
+  ['手机', ['shǒujī', 'shǒu jī'], 'celular', 1, 'conversa livre · entrada sul com a Xiǎo Yún'],
+  ['二维码', ['èrwéimǎ', 'èr wéi mǎ'], 'QR code', 2, 'conversa livre · entrada sul com a Xiǎo Yún'],
+  ['鼓楼', ['gǔlóu', 'gǔ lóu'], 'Torre do Tambor', 3, 'conversa livre · entrada sul com a Xiǎo Yún'],
+  ['地图', ['dìtú', 'dì tú'], 'mapa', 4, 'conversa livre · entrada sul com a Xiǎo Yún'],
+  ['肉夹馍', ['ròujiāmó', 'ròu jiā mó'], 'pão recheado de carne (ròujiāmó)', 5, 'conversa livre · barraca do Lǎo Bái'],
+  ['凉皮', ['liángpí', 'liáng pí'], 'macarrão frio (liángpí)', 6, 'conversa livre · barraca do Lǎo Bái'],
+  ['牛肉', ['niúròu', 'niú ròu'], 'carne de boi', 7, 'conversa livre · barraca do Lǎo Bái'],
+  ['辣子', ['làzi', 'là zi'], 'pimenta (óleo de pimenta de Xi\'an)', 8, 'conversa livre · barraca do Lǎo Bái'],
+  ['皮影', ['píyǐng', 'pí yǐng'], 'teatro de sombras (figura de couro)', 9, 'conversa livre · loja de 皮影 da Yáng Āyí'],
+  ['牛皮', ['niúpí', 'niú pí'], 'couro de boi', 10, 'conversa livre · loja de 皮影 da Yáng Āyí'],
+  ['刻刀', ['kèdāo', 'kè dāo'], 'faca de entalhe', 11, 'conversa livre · loja de 皮影 da Yáng Āyí'],
+  ['清真寺', ['qīngzhēnsì', 'qīngzhēn sì'], 'mesquita', 12, 'conversa livre · loja de 皮影 da Yáng Āyí'],
+]
+
 export const curriculoZh: CurriculoIdioma = {
   lang: 'zh',
-  versao: 'zh-2026.12.1',
+  versao: 'zh-2026.12.2',
   cidade: 'xian',
   fontes: [
     { id: 'gf0025-2021', obra: '国际中文教育中文水平等级标准 (Chinese Proficiency Grading Standards for International Chinese Language Education)', edicao: 'GF0025-2021, em vigor desde 01/07/2021', editora: '教育部 / 国家语言文字工作委员会', ano: 2021, url: 'https://www.bjnews.com.cn/detail/161717372515395.html', papel: 'programa oficial: 三等九级; nível 1 = 269 sílabas, 300 hanzi, 500 palavras, 48 pontos de gramática, 100 hanzi de escrita à mão' },
@@ -136,5 +154,6 @@ export const curriculoZh: CurriculoIdioma = {
     item('zh', 'hab', 'escuta-sem-legenda', { titulo: 'Entender fala curta sem pinyin nem legenda (balcão, metrô, preço)', nivel: 'A1', ordem: 5000, habilidades: ['escuta'], fontes: [{ fonte: 'hsk30-2025', secao: 'HSK1 · 听力' }], exames: [{ exame: 'HSK', nivel: 'HSK 1 (3.0)', secao: '听力', interpretacao: false }], viagem: true, foraDoChat: true }),
     item('zh', 'hab', 'digitar-pinyin', { titulo: 'Digitar chinês no celular por pinyin e escolher o hanzi certo', nivel: 'A1', ordem: 5001, habilidades: ['escrita'], fontes: [{ fonte: 'gf0025-2021', secao: '一级 · 汉字 (300)', nota: 'leitura nossa: reconhecer o hanzi é o que permite escolher no teclado' }], viagem: true, foraDoChat: true }),
     item('zh', 'hab', 'apps-do-dia-a-dia', { titulo: 'Usar os apps do dia a dia (pagamento por QR, mapa, delivery) lendo o essencial em chinês', nivel: 'A2', ordem: 5002, habilidades: ['leitura'], fontes: [{ fonte: 'tiyan-shenghuo', secao: 'Lição 3 (How much does the sweater cost)', nota: 'leitura nossa: a lição trata de compras; o pagamento por QR é atualização nossa' }], viagem: true, foraDoChat: true }),
+    ...lexXian.map(([lema, rom, pt, n, secao]) => item('zh', 'lex', lema, { titulo: pt, nivel: 'A1', ordem: 6000 + n, habilidades: ['vocabulario'], fontes: [{ fonte: 'jogo-xian', secao }], formas: [lema], romanizacao: rom, pt })),
   ],
 }
