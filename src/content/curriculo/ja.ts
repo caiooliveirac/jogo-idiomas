@@ -434,6 +434,10 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['すごい', 'sugoi', 'incrível', 20, { fonte: 'jogo-kyoto', secao: 'conversa livre · reações' }],
   ['きれい', 'kirei', 'bonito, limpo', 21, { fonte: 'jogo-kyoto', secao: 'conversa livre · reações' }],
   ['おいしい', 'oishii', 'gostoso', 22, { fonte: 'jogo-kyoto', secao: 'conversa livre · casa de chá da Tanaka' }],
+  // Lições 9 e 10 (kyoto-licoes/): o segmentador corta 何時/時に/時半, 曜日 e 二枚/三枚 como palavras raras; glosar é o remédio da régua.
+  ['曜日', 'yōbi', 'dia da semana', 23, { fonte: 'irodori-a1', secao: 'Lesson 9 · escrita' }],
+  ['時', 'ji', 'hora, horas', 24, { fonte: 'irodori-a1', secao: 'Lesson 10 · escrita' }],
+  ['枚', 'mai', 'contador de coisas finas (folhas)', 25, { fonte: 'irodori-a1', secao: 'Lesson 10 · escrita' }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {

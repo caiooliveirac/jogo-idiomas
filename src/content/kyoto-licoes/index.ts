@@ -2,6 +2,8 @@
 // mexer no mesmo arquivo. Cada uma exporta `LicaoKyoto`: cenas por nível (com `curriculo: [ids]`) e moradores novos.
 // Registrar aqui com UMA linha (import + entrada na lista). Regras: skill `jogo-curso`, `conferirNorte` no check.
 import type { Dialog, Level, NpcDef } from '../../core/types.ts'
+import { licao09 } from './licao-09.ts'
+import { licao10 } from './licao-10.ts'
 
 export interface LicaoKyoto {
   /** Id da lição do currículo (`ja.licao.irodori-a1-10`). */
@@ -14,4 +16,6 @@ export interface LicaoKyoto {
 }
 
 export const LICOES_KYOTO: LicaoKyoto[] = [
+  licao09,
+  licao10,
 ]
