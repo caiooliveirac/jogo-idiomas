@@ -12,11 +12,11 @@ não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENT
 
  Test Files  130 passed (130)
       Tests  1819 passed (1819)
-   Start at  10:00:56
-   Duration  167.94s (tests 85%, import 14%, transform 1%)
+   Start at  10:08:31
+   Duration  180.13s (tests 86%, import 13%, transform 1%)
 
-    Isolate  130 workers spawned · ~123ms startup each (spawn + environment, per file)
-             at least ~15.81s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  130 workers spawned · ~129ms startup each (spawn + environment, per file)
+             at least ~16.67s faster with isolate: false — reuses workers across files instead of one per file
 
 OK  CLAUDE.md: 1023 B / 1024 B
 OK  docs/constituicao.md: 6024 B / 6144 B
