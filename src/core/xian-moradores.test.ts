@@ -31,7 +31,8 @@ function distSegmento(p: Vec, a: Vec, b: Vec) {
 
 describe("Xi'an: três moradores novos (#349)", () => {
   it('Xiǎo Yún e Lǎo Mǎ continuam nas duas primeiras posições; os novos vêm depois, cada um com o próprio nó', () => {
-    expect(xian.npcs.map(n => n.id)).toEqual(['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou'])
+    // (#384) mais três depois destes cinco: as cinco primeiras posições não mudam
+    expect(xian.npcs.slice(0, 5).map(n => n.id)).toEqual(['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou'])
     for (const m of NOVOS) {
       const n = xian.npcs.find(x => x.id === m.id)!
       expect(n.node).toBe(m.node)
@@ -121,11 +122,12 @@ describe("Xi'an: três moradores novos (#349)", () => {
   it('consequências: lembram Lǎo Mǎ e Xiǎo Yún, e as flags novas são lembradas por outro morador', () => {
     for (const n of LEVELS) {
       expect(reagem('laoma:paomo', n)).toEqual(expect.arrayContaining(['laobai_roujiamo', 'laozhou_gulou']))
+      // (#384) os moradores novos também lembram flags destes; aqui só se exige que os de #349 continuem reagindo
       expect(reagem('!laoma:paomo', n)).toContain('laobai_roujiamo')
       expect(reagem('xiaoyun:beiyuanmen', n)).toContain('yangayi_piying')
-      expect(reagem('laobai:roujiamo', n)).toEqual(['yangayi_piying'])
-      expect(reagem('yangayi:piying', n)).toEqual(['laozhou_gulou'])
-      expect(reagem('laozhou:gulou', n)).toEqual(['laobai_roujiamo'])
+      expect(reagem('laobai:roujiamo', n)).toContain('yangayi_piying')
+      expect(reagem('yangayi:piying', n)).toContain('laozhou_gulou')
+      expect(reagem('laozhou:gulou', n)).toContain('laobai_roujiamo')
     }
   })
 
@@ -157,9 +159,9 @@ describe("Xi'an: três moradores novos (#349)", () => {
     expect(conferidas).toBeGreaterThan(20)
   })
 
-  it('metas: Xi\'an passa a ter exatamente 5 moradores com corpo do elenco', () => {
+  it('metas: os 5 moradores de #349 seguem contados (a partir de #384 são 8)', () => {
     const r = medir(xianMapa, xian)
-    expect(r.npcs).toBe(5)
-    expect(r.nomes.npcs).toEqual(['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou'])
+    expect(r.npcs).toBeGreaterThanOrEqual(5)
+    expect(r.nomes.npcs?.slice(0, 5)).toEqual(['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou'])
   })
 })
