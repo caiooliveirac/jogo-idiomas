@@ -33,11 +33,11 @@ describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    expect(resultados).toHaveLength(54) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo)
+    expect(resultados).toHaveLength(57) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + Haruto (Kyoto)
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri'].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }

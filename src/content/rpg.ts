@@ -49,6 +49,7 @@ export const rpg: RpgCatalog = {
     { id: 'mein-schiffle', name: 'Mein eigenes Schiffle', pt: 'o seu próprio barquinho, feito na oficina da Sommer', kind: 'lembranca' },
     { id: 'kaffee', name: 'Kaffee vom Fahrrad', pt: 'café da bicicleta do Nico', kind: 'comida' },
     { id: 'birne', name: 'Birne', pt: 'pera', kind: 'comida' },
+    { id: 'karte-haruto', name: 'Meishi · Haruto', pt: 'cartão de visita do Haruto, carpinteiro de Kyoto', kind: 'bilhete' },
     { id: 'apfel', name: 'Apfel', pt: 'maçã', kind: 'comida' },
     { id: 'bergkaese', name: 'Bergkäse', pt: 'queijo da montanha', kind: 'comida' },
     { id: 'medalha-barco-salvo', name: 'Medaille · Das gerettete Boot', pt: 'medalha: o barquinho salvo do Bächle', kind: 'lembranca' },
