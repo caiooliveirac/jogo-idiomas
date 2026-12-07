@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { LICOES_KYOTO } from '../content/kyoto-licoes/index.ts'
 import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { CENARIOS_CURADOS } from '../content/turista-cenarios.ts'
@@ -33,11 +34,12 @@ describe('turista do primeiro botão — varredura da main', () => {
   const resultados = varrerMundoPrimeiroBotao(world, LEVELS, { rpg })
 
   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática', () => {
-    expect(resultados).toHaveLength(66) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + Haruto (Kyoto) + 3 moradores de Kyoto × 3 níveis
+    const npcsLicoesKyoto = LICOES_KYOTO.flatMap(l => l.npcs ?? []).filter(n => n.node).length
+    expect(resultados).toHaveLength(72 + npcsLicoesKyoto * LEVELS.length) // + 12 moradores do enredo em Freiburg e 2 em Strasbourg (capítulos 1 a 5) + Jonas (crocodilo) + 3 moradores base de Kyoto (Haruto, Tanaka, Mei) + lições de Kyoto + 2 de Xi'an (Xiǎo Yún, Lǎo Mǎ) × 3 níveis
     expect(temRegressao(resultados)).toBe(false)
 
     // Moradores do capítulo 1: o erro plausível vem primeiro, então o clique às cegas não conclui.
-    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto'].includes(r.npc))) {
+    for (const r of resultados.filter(r => ['mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'vogt', 'nico', 'selin', 'ana', 'henri', 'haruto', 'xiaoyun', 'laoma'].includes(r.npc))) {
       expect(r.resultado).toBe('errou-sem-concluir')
       expect(r.classificacao).toBe('ok')
     }

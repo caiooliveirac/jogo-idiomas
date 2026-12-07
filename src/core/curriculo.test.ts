@@ -157,12 +157,30 @@ describe('norte: o conteúdo declara o currículo que segue', () => {
     expect(s.get('ja.can.falar-do-trabalho')).toContain('kyoto/morador:haruto')
   })
   it('Freiburg: cenas e moradores servem compras, placas, profissões, tratamento du/Sie e prova de elo', () => {
+    expect(NORTE_COBRADO).toContain('freiburg')
     const s = servidoPor(world.cities.freiburg!.content)
-    expect(s.get('de.can.fazer-compras-de-alimentos')).toEqual(expect.arrayContaining(['freiburg/hug_oi', 'freiburg/hug_tuete', 'freiburg/yilmaz_oi', 'freiburg/hug_prova', 'freiburg/morador:hug']))
-    expect(s.get('de.can.falar-de-trabalho-e-profissao')).toEqual(expect.arrayContaining(['freiburg/joris_oi', 'freiburg/sommer_oi', 'freiburg/morador:joris']))
-    expect(s.get('de.can.ler-avisos-e-placas-locais')).toEqual(expect.arrayContaining(['freiburg/kroko_schild', 'freiburg/lenz_oi', 'freiburg/morador:jonas']))
+    expect(s.get('de.can.fazer-compras-de-alimentos')).toEqual(expect.arrayContaining(['freiburg/hug_oi', 'freiburg/hug_tuete', 'freiburg/yilmaz_oi', 'freiburg/hug_prova', 'freiburg/placa_markt', 'freiburg/morador:hug']))
+    expect(s.get('de.can.falar-de-trabalho-e-profissao')).toEqual(expect.arrayContaining(['freiburg/joris_oi', 'freiburg/sommer_oi', 'freiburg/placa_kornhaus', 'freiburg/morador:joris']))
+    expect(s.get('de.can.ler-avisos-e-placas-locais')).toEqual(expect.arrayContaining(['freiburg/kroko_schild', 'freiburg/lenz_oi', 'freiburg/placa_kaufhaus', 'freiburg/morador:jonas']))
+    expect(s.get('de.can.falar-de-cultura-e-historia')).toEqual(expect.arrayContaining(['freiburg/placa_archiv', 'freiburg/morador:lenz']))
+    expect(s.get('de.can.dizer-dias-da-semana')).toEqual(expect.arrayContaining(['freiburg/passant_dia', 'freiburg/placa_markt']))
     expect(s.get('de.can.tratar-por-du-ou-sie')).toEqual(expect.arrayContaining(['freiburg/hug_du', 'freiburg/morador:hug']))
     expect(s.get('de.can.falar-do-tempo-e-clima')).toEqual(expect.arrayContaining(['freiburg/meier_dia', 'freiburg/seidel_qui', 'freiburg/morador:meier']))
     expect(s.get('de.can.falar-de-arte-e-imagens')).toEqual(expect.arrayContaining(['freiburg/jonas_mosaik', 'freiburg/mosaik_schluessel', 'freiburg/mosaik_buch', 'freiburg/mosaik_traube']))
+  })
+  it("Xi'an: norte cobrado, Lições 1, 4 e 7 + comida de Xi'an servidas e ditas pelo jogador", () => {
+    const xian = world.cities.xian!.content
+    expect(NORTE_COBRADO).toContain('xian')
+    expect(conferirNorte(xian, CURRICULOS.zh)).toEqual([])
+    const s = servidoPor(xian)
+    expect(s.get('zh.can.cumprimentar')).toContain('xian/xiaoyun_beiyuanmen')
+    expect(s.get('zh.can.perguntar-caminho')).toContain('xian/xiaoyun_caminho')
+    expect(s.get('zh.can.pedir-comida')).toContain('xian/laoma_paomo')
+    expect(s.get('zh.can.comer-comida-de-xian')).toContain('xian/morador:laoma')
+    expect(s.get('zh.can.pagar-com-celular')).toContain('xian/laoma_pago')
+    const cob = cobertura(CURRICULOS.zh, trechosDaCidade(xian))
+    for (const id of ['zh.can.apresentar-se', 'zh.can.perguntar-caminho', 'zh.can.pedir-comida', 'zh.can.pagar-com-celular']) {
+      expect(cob.find(c => c.item === id)?.jogadorDiz, id).toBe(true)
+    }
   })
 })

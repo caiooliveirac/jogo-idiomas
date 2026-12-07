@@ -24,8 +24,11 @@ export const strasbourgMapa: MapData = {
     { x: -9, z: -10, w: 10, d: 8, floors: 4, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '+x' },
     { x: 9, z: -10, w: 10, d: 8, floors: 4, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '-x' },
     // Rua do cais (leste-oeste), onde se chega da Gare: fileira norte com a boca da Rue Mercière no meio.
-    { x: -19, z: -1.5, w: 30, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+z' },
-    { x: 13, z: -1.5, w: 18, d: 9, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '+z' },
+    // Esquinas da Rue Mercière: a casa da ponta vira a fachada para a rua (sem empena lisa no eixo da catedral).
+    { x: -22, z: -1.5, w: 24, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: -7, z: -1.5, w: 6, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+x' },
+    { x: 16, z: -1.5, w: 12, d: 9, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 7, z: -1.5, w: 6, d: 9, floors: 3, color: '#b9c6a8', roof: TELHA, kind: 'casa', frente: '-x' },
     // Fileira sul, com a Boulangerie Roux; o vão x 10–16 desce para o Quai de l’Ill.
     { x: 4, z: 16, w: 8, d: 6, floors: 3, color: '#e6c79a', roof: TELHA, name: 'Boulangerie Roux', entry: 'north', kind: 'casa', modelo: { nome: 'strasbourg-roux', giro: Math.PI / 2 } },
     { x: -25, z: 17, w: 14, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
@@ -33,6 +36,11 @@ export const strasbourgMapa: MapData = {
     { x: 20, z: 17, w: 8, d: 8, floors: 3, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-z' },
     // Ponts Couverts: torre medieval com a ponte sobre o Ill, no fim oeste do cais (~22 m); a torre olha para a cidade (-z).
     { x: -31, z: 27.5, w: 18, d: 11, h: 22, color: '#c98c7a', roof: TELHA, name: 'Ponts Couverts', kind: 'casa', modelo: { nome: 'strasbourg-ponts-couverts', giro: Math.PI / 2 } },
+    // Flancos da Cathédrale e pontas da fileira norte do cais (fachadas figurantes do lote 24).
+    { x: -23, z: -41, w: 8, d: 18, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+x' },
+    { x: 23, z: -41, w: 8, d: 18, floors: 4, color: '#d9a89a', roof: TELHA, kind: 'casa', frente: '-x' },
+    { x: -37, z: -1.5, w: 6, d: 9, floors: 3, color: '#e6c79a', roof: TELHA, kind: 'casa', frente: '+z' },
+    { x: 25, z: -1.5, w: 6, d: 9, floors: 3, color: ENXAIMEL, roof: TELHA, kind: 'casa', frente: '+z' },
   ],
   props: [
     { x: -10, z: -18, kind: 'arvore', r: 0.8 },

@@ -1,0 +1,7 @@
+$ npm run check
+ Test Files  61 passed (61)
+      Tests  626 passed (626)
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+exit 0
+$ npm run build → exit 0
+$ npm run turista → 66 execuções · 60 ok · 6 observacao-editorial · 0 regressao (exit 0)

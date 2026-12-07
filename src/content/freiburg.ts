@@ -1,7 +1,7 @@
 // Conteúdo da fatia vertical de Freiburg (T-06). Só dados: o motor não tem frase alemã.
 // Mesmos nós nos três níveis; o que muda é o que o jogador precisa entender para agir (T-09).
 // Ao mudar uma fala, rode `node scripts/vozes.mjs` para atualizar o manifesto de áudio.
-import type { Barks, CityContent, Dialog } from '../core/types.ts'
+import type { Barks, CityContent, Dialog, Level } from '../core/types.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import { MORADORES } from './freiburg-moradores.ts'
 import { KROKODIL } from './freiburg-krokodil.ts'
@@ -18,6 +18,8 @@ import { comOpcoesExtras, EXTRAS_FREIBURG } from './opcoes-extras.ts'
 import { HARUTO } from './freiburg-haruto.ts'
 import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
+import { PLACAS_FREIBURG, SPOTS_PLACAS } from './freiburg-placas.ts'
+import { VOLTAM_FREIBURG } from './freiburg-voltam.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -255,6 +257,24 @@ const B1: Dialog = {
 
 const barks = (b: Barks) => b
 
+const rankEscolha = (c: { ok: boolean; info?: boolean }) => (!c.ok ? 0 : c.info ? 1 : 2)
+/** Mescla placas/passante e acréscimos (`rev:` e ecos rotativos) nos nós repetíveis sem alterar falas existentes. */
+const comVoltam = (n: Level, d: Dialog): Dialog => {
+  const out: Dialog = { ...d, ...PLACAS_FREIBURG[n] }
+  for (const [id, extra] of Object.entries(VOLTAM_FREIBURG[n])) {
+    const node = out[id]
+    if (!node) continue
+    out[id] = {
+      ...node,
+      lines: [...node.lines, ...extra.lines],
+      choices: extra.choices?.length
+        ? [...node.choices, ...extra.choices].sort((a, b) => rankEscolha(a) - rankEscolha(b))
+        : node.choices,
+    }
+  }
+  return out
+}
+
 export const freiburg: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
@@ -270,7 +290,7 @@ export const freiburg: CityContent = {
         // freiburg-mosaik.ts: depois do crocodilo, "Ich sehe was" com os mosaicos do chão
         { node: 'jonas_mosaik', if: 'kroko:c2', done: 'mosaik:c1' },
         { node: 'jonas_mosaik2', if: ['mosaik:schluessel', 'mosaik:buch', 'mosaik:traube'], done: 'mosaik:c2' }] },
-    { id: 'passant', curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.dar-e-entender-rotas-detalhadas', 'de.can.ler-avisos-e-placas-locais'], who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a', capitulos: [{ node: 'passant_kroko', if: 'kroko:gesehen', done: 'kroko:c3' }] },
+    { id: 'passant', curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.dar-e-entender-rotas-detalhadas', 'de.can.ler-avisos-e-placas-locais'], who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a', capitulos: [{ node: 'passant_kroko', if: 'kroko:gesehen', done: 'kroko:c3' }, { node: 'passant_dia', if: ['padaria', '!kroko:wette'], done: 'passant:dia', diario: true }, { node: 'passant_dia', if: ['padaria', 'kroko:c3'], done: 'passant:dia', diario: true }] },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
     { id: 'mia', curriculo: ['de.can.falar-de-hobbys', 'de.can.falar-da-familia', 'de.can.falar-de-preferencias-alimentares', 'de.can.falar-de-esporte-e-competicoes'], who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }, { node: 'mia_apfel', if: ['tem:apfel', 'mia:c1'], done: 'mia:apfel-c', outroDia: true }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia_diorama' },
@@ -302,10 +322,14 @@ export const freiburg: CityContent = {
   // O que os moradores lembram entre visitas: o enredo (capítulos, fios, carimbos e prêmios já dados) não volta a zero.
   // A placa do canal (freiburg-krokodil.ts): só abre para quem apostou com o Jonas.
   spots: [{ id: 'krokodil-schild', at: { x: -14.5, z: 62.25 }, label: 'Schild am Kanal', kind: 'placa', speaker: 'schild',
-    entries: [{ node: 'kroko_schild', if: ['kroko:wette', '!kroko:gesehen'] }] }, ...SPOTS_MOSAIK],
+    entries: [{ node: 'kroko_schild', if: ['kroko:wette', '!kroko:gesehen'] }] }, ...SPOTS_MOSAIK, ...SPOTS_PLACAS],
   memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
     'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:', 'haruto:', 'kroko:', 'mosaik:'],
-  dialog: { A1: comOpcoesExtras({ ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...HARUTO.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, 'A1', EXTRAS_FREIBURG), A2: comOpcoesExtras({ ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...HARUTO.A2, ...KROKODIL.A2, ...MOSAIK.A2 }, 'A2', EXTRAS_FREIBURG), B1: comOpcoesExtras({ ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...HARUTO.B1, ...KROKODIL.B1, ...MOSAIK.B1 }, 'B1', EXTRAS_FREIBURG) },
+  dialog: {
+    A1: comVoltam('A1', comOpcoesExtras({ ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...HARUTO.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, 'A1', EXTRAS_FREIBURG)),
+    A2: comVoltam('A2', comOpcoesExtras({ ...A2, ...MORADORES.A2, ...CAPITULO2.A2, ...CAPITULO3.A2, ...CAPITULO4.A2, ...CAPITULO6.A2, ...PROVA_HUG.A2, ...CAPITULO7.A2, ...CAPITULO8.A2, ...CAPITULO9.A2, ...HARUTO.A2, ...KROKODIL.A2, ...MOSAIK.A2 }, 'A2', EXTRAS_FREIBURG)),
+    B1: comVoltam('B1', comOpcoesExtras({ ...B1, ...MORADORES.B1, ...CAPITULO2.B1, ...CAPITULO3.B1, ...CAPITULO4.B1, ...CAPITULO6.B1, ...PROVA_HUG.B1, ...CAPITULO7.B1, ...CAPITULO8.B1, ...CAPITULO9.B1, ...HARUTO.B1, ...KROKODIL.B1, ...MOSAIK.B1 }, 'B1', EXTRAS_FREIBURG)),
+  },
   barks: {
     A1: barks({
       grito: { who: 'lena', de: 'Mein Boot!', pt: 'Meu barco!' },
