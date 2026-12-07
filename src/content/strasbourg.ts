@@ -1076,6 +1076,8 @@ export const strasbourg: CityContent = {
     { de: 'la pharmacie', pt: 'a farmácia', re: '\\bpharmacies?(?![a-zà-ÿ])' },
     { de: 'la pomme', pt: 'a maçã', re: '\\bpommes?(?![a-zà-ÿ])' },
     { de: 'le kilo', pt: 'o quilo', re: '\\bkilos?(?![a-zà-ÿ])' },
+    // #548: « comique » (fr.can.cinema-artes: un film comique) fora da faixa A1/A2; ganha glosa e entra na revisão.
+    { de: 'comique', pt: 'cômico / de comédia', re: '\\bcomiques?(?![a-zà-ÿ])' },
   ],
   helpers: { repeat: 'Encore une fois, s’il vous plaît.', slow: 'Plus lentement, s’il vous plaît.', bye: 'Au revoir, à plus tard !', byePt: 'Tchau, até mais!' },
 }
