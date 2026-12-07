@@ -585,7 +585,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.usedInfo = []
   s.nodeText = []
   s.nodeMistakes = 0
-  s.nodePriorAttempt = s.attemptedNodes.includes(`${s.level}:${id}`)
+  s.nodePriorAttempt = priorAttempt(s, id)
   s.purchaseError = null
   s.nodeAssists = []
   if (glossAgora(g) === 'sempre') {
@@ -661,9 +661,20 @@ export function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string 
   expandClueAliases(g.city, g.state.flags)
 }
 
+/**
+ * Tentativa anterior do mesmo nó vale por dia real: no dia seguinte o ritual volta a contar
+ * (elos da main: teto diário e intervalo 1/3/7/14 d). Chave simples `nível:nó` continua gravada
+ * (saves antigos e Théo); `nível:nó@dia` marca o dia. Sem marca de dia, vale a chave simples.
+ */
+function priorAttempt(s: State, node: string): boolean {
+  const plain = `${s.level}:${node}`
+  if (s.attemptedNodes.includes(`${plain}@${diaDe(clock(s))}`)) return true
+  return s.attemptedNodes.includes(plain) && !s.attemptedNodes.some(k => k.startsWith(`${plain}@`))
+}
 function rememberAttempt(s: State) {
-  const key = `${s.level}:${s.node}`
-  if (s.node && !s.attemptedNodes.includes(key)) s.attemptedNodes.push(key)
+  if (!s.node) return
+  const plain = `${s.level}:${s.node}`
+  for (const key of [plain, `${plain}@${diaDe(clock(s))}`]) if (!s.attemptedNodes.includes(key)) s.attemptedNodes.push(key)
 }
 
 /**

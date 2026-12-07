@@ -121,7 +121,9 @@ it('save legado do PR46: diálogo real antes da encomenda não paga os mesmos ef
   const before = structuredClone(g.state.hero)
   inspectOption(g, order, order.options[0].id)
   expect(chooseOption(g, order, order.options[0].id).rewardGranted).toBe(false)
-  expect(g.state.hero).toEqual(before)
+  // main: o elo soma pela evidência da encomenda (não é recompensa); o resto do herói não pode mudar.
+  const { elo: _elo, ...semElo } = g.state.hero
+  expect(semElo).toEqual(before)
 
   g = hop(g, mem, 'freiburg')
   focus(g, 'weber')
