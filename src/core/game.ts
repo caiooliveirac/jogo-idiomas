@@ -1195,7 +1195,7 @@ export function objectivePos(g: Game): Vec | null {
     return { ...interior.exit.at }
   }
   if (!g.city.lostItem) {
-    return g.city.npcs.find(n => capituloAtual(s, n))?.at
+    return g.city.npcs.find(n => !n.opcional && capituloAtual(s, n))?.at
       ?? g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
       ?? m.stations?.[0]?.at
       ?? null
@@ -1224,7 +1224,7 @@ export function hint(g: Game): string {
   if (s.atStation) return 'Estação de trem: escolha o destino'
   if (!g.city.lostItem) {
     if (s.phase === 'fim') return 'Fim por hoje'
-    const pendingNpc = g.city.npcs.some(n => capituloAtual(s, n))
+    const pendingNpc = g.city.npcs.some(n => !n.opcional && capituloAtual(s, n))
     if (pendingNpc) return objetivo(g) ?? g.city.intro
     const pendingSpot = g.city.spots?.find(sp => !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))
     if (pendingSpot) return `Explore: ${pendingSpot.label}`
