@@ -4,6 +4,7 @@ import { world } from '../content/world.ts'
 import { duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, temExcecaoFrequencia, type Base, type Freq } from './lexico.ts'
 import type { CityContent, Dialog } from './types.ts'
 import { revSemPalavra } from './rev.ts'
+import { lerRegua } from '../../scripts/dados/regua.mjs'
 
 const freq: Freq = new Map([['das', 1], ['boot', 900], ['ist', 2], ['rot', 400], ['danke', 150], ['ja', 30], ['hier', 60], ['ich', 5], ['nehme', 300]])
 const vazio: Base = { antigos: {}, nomes: {}, excecoes: [] }
@@ -69,7 +70,7 @@ describe('régua de autoria', () => {
     expect(lZh.lema.length).toBe(3000)
     expect(lZh.classe.length).toBe(3000)
     expect(postoDe(fZh, '的')).toBe(1)
-    const base = JSON.parse(ler('regua-base.json')) as Base
+    const base = lerRegua() as Base
     for (const n of ['西安', '鼓楼', '北院门', '化觉巷', '省心楼', '老马', '小云', '巴西', '哈哈']) expect(base.nomes.zh).toContain(n)
     expect(Object.keys((base as Base & { referencia: Record<string, unknown> }).referencia)).toContain('zh')
     const cZh: CityContent = {
@@ -87,7 +88,7 @@ describe('régua de autoria', () => {
   })
   it('conteúdo real: todo nó novo de toda cidade respeita a régua', () => {
     const ler = (f: string) => readFileSync(new URL(`../../scripts/dados/${f}`, import.meta.url), 'utf8')
-    const base = JSON.parse(ler('regua-base.json')) as Base
+    const base = lerRegua() as Base
     const cidades = Object.values(world.cities).map(c => c.content)
     const freqs: Record<string, Freq> = {}
     for (const l of new Set(cidades.map(c => c.lang))) {

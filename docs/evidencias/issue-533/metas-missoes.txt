@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs kyoto --eixo missoes --minimo 2
+
+Kyoto · rua do templo · missões (fios do caderno): 2 / 2 ✓ bateu, pare aqui
+exit 0

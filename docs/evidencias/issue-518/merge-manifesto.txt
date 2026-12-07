@@ -1,0 +1,70 @@
+== Resolução de conflitos de merge (origin/main d3c39576 → mission/518) ==
+data: 2026-12-07T18:13:20.693Z
+HEAD de entrada: 9b30f9312d4f17c83aaed5a7aafcbe59a5b2526c
+base mesclada (main): d3c39576cfe5728936558b4c3399afa87f3ae4ba
+commit de merge: 1241f1a64b1f48ef5be5b61144bf35d5a7467edd
+d3c39576 é ancestral de HEAD: sim
+
+-- manifesto offline --
+main (d3c39576): 6209 clipes · {"freiburg":2342,"strasbourg":1984,"kyoto":1090,"cairo":181,"xian":612}
+HEAD após merge: 6343 clipes · {"freiburg":2342,"strasbourg":1984,"kyoto":1224,"cairo":181,"xian":612}
+clipes da main perdidos: 0
+clipes da main alterados: 0
+clipes novos adicionados: 134 · por voz: {"sakura":29,"yuki":19,"sota":21,"sora":26,"daiki":17,"kenji":22}
+sakura-1t03pcb: {"id":"sakura-1t03pcb","file":"sakura-1t03pcb.mp3","voice":"sakura","scene":"A1 sakura_kara","city":"kyoto","lang":"ja","de":"こんにちは！ようこそ！","pt":"«Konnichiwa! Yōkoso!» Olá! Bem-vindo!"}
+
+-- MP3s reais em public/voz/ (bytes e sha256) --
+hug-zjgggl.mp3: bytes=51034 (manifest=51034, ok=true) sha256=6597d7140aa7e324bed7c5c6574035bdc6b7f90b558ac9d0e2bd6cffc1124065 (ok=true)
+yilmaz-7qsvv6.mp3: bytes=103278 (manifest=103278, ok=true) sha256=4d58c6077f5893ccaca80b26f473a05bd0ff35d576988d44093a8a3e1d80f8f3 (ok=true)
+yilmaz-za7y3t.mp3: bytes=48526 (manifest=48526, ok=true) sha256=806c5fd0f53eb731d671a18849d6b20e9fa324abe6db1730945e07310c246ffd (ok=true)
+passant-100m2cr.mp3: bytes=71921 (manifest=71921, ok=true) sha256=ca6616701994bd4723590c614fa477f9f6f6cf0af75ba22804a7ca3bc30844a6 (ok=true)
+passant-19j0422.mp3: bytes=88640 (manifest=88640, ok=true) sha256=65fa2d38e27a09129f12627c1c1cfdb78a2d78796e7c7902873571b4f25f616b (ok=true)
+passant-1c78hmr.mp3: bytes=82370 (manifest=82370, ok=true) sha256=e3f99269e12d6b1ba2ecc7bbcea92be9bd9b351c244366f2da18e561f7ba62d0 (ok=true)
+
+-- integridade do escopo --
+diff nos 10 arquivos/pastas de Kyoto (fc4ad570..HEAD): vazio (intacto)
+diff em src/core/mundo-integridade.test.ts (d3c39576..HEAD): vazio (intacto)
+diff nos 6 arquivos de conversa/currículo resolvidos contra main (d3c39576..HEAD): vazio (alinhado com main)
+
+-- git diff --stat d3c39576..HEAD --
+docs/curriculo/matriz.md                           |  272 ++--
+ docs/evidencias/issue-518/build.txt                |   39 +
+ docs/evidencias/issue-518/check.txt                |  254 ++++
+ docs/evidencias/issue-518/consequencias-fios.txt   |   29 +
+ docs/evidencias/issue-518/curriculo-checar.txt     |    5 +
+ .../issue-518/gate-mundo-integridade.txt           |    9 +
+ docs/evidencias/issue-518/lexico.txt               |   23 +
+ docs/evidencias/issue-518/merge-manifesto.txt      |  596 ++++++++
+ docs/evidencias/issue-518/metas-kyoto.txt          |   28 +
+ .../evidencias/issue-518/metas-missoes-minimo2.txt |    5 +
+ docs/evidencias/issue-520/consequencias-fios.txt   |   26 +
+ .../issue-520/curriculo-lacunas-fechadas.txt       |   12 +
+ docs/evidencias/issue-520/lexico.txt               |   24 +
+ docs/evidencias/issue-520/metas-kyoto.txt          |   28 +
+ docs/evidencias/issue-520/missoes-2-de-2.txt       |    6 +
+ docs/evidencias/issue-520/testes-fios.txt          |   13 +
+ docs/evidencias/issue-520/verificacao-final.txt    |    5 +
+ docs/evidencias/issue-533/consequencias-fios.txt   |   29 +
+ docs/evidencias/issue-533/curriculo-checar.txt     |    1 +
+ docs/evidencias/issue-533/lexico.txt               |   13 +
+ docs/evidencias/issue-533/metas-missoes.txt        |    6 +
+ docs/evidencias/issue-533/testes-revisao.txt       |    5 +
+ docs/evidencias/issue-533/verificacao-final.txt    |    6 +
+ docs/evidencias/issue-560/build.txt                |   39 +
+ docs/evidencias/issue-560/check.txt                |  254 ++++
+ docs/evidencias/issue-560/consequencias-fios.txt   |   29 +
+ docs/evidencias/issue-560/curriculo-checar.txt     |    5 +
+ .../issue-560/gate-mundo-integridade.txt           |    9 +
+ docs/evidencias/issue-560/lexico.txt               |   23 +
+ docs/evidencias/issue-560/merge-manifesto.txt      |  596 ++++++++
+ docs/evidencias/issue-560/metas-kyoto.txt          |   28 +
+ .../evidencias/issue-560/metas-missoes-minimo2.txt |    5 +
+ public/voz/manifest.json                           | 1416 +++++++++++++++++++-
+ src/content/kyoto-kara.ts                          |  244 ++++
+ src/content/kyoto-matsuri.ts                       |  258 ++++
+ src/content/kyoto.ts                               |   32 +-
+ src/core/kara.test.ts                              |  307 +++++
+ src/core/kyoto-fios-revisao.test.ts                |  395 ++++++
+ src/core/kyoto-mapa.test.ts                        |    2 +-
+ src/core/matsuri.test.ts                           |  306 +++++
+ 40 files changed, 5203 insertions(+), 179 deletions(-)

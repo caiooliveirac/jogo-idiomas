@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "lang": "de",
+  "model": "eleven_v4",
+  "flow_id": "22mDiyMMi4E3MUnzCRh0",
+  "voices": {
+    "hug": {
+      "id": "2u6kiLUHZQyWv9FSjahn",
+      "name": "Bärbel, Seniorin mit warmer Stimme",
+      "role": "Frau Hug, padeira, ~60 anos"
+    },
+    "lena": {
+      "id": "N6qqKFFNwjlxdW6BXD71",
+      "name": "(biblioteca, jovem, personagem animado)",
+      "role": "Lena, ~7 anos"
+    },
+    "passant": {
+      "id": "Seca2SXp7hIZ3wdrjhWc",
+      "name": "Alexander Stein – Prime E-Learning Voice",
+      "role": "passante adulto"
+    },
+    "kind": {
+      "id": "jNcIGmn4T3ZFrZDsIroj",
+      "name": "(biblioteca, Alex Vox, jovem)",
+      "role": "menino"
+    },
+    "yilmaz": {
+      "id": "otF9rqKzRHFgfwf6serQ",
+      "name": "(voz da Frau Yilmaz no jogo antigo)",
+      "role": "Frau Yilmaz, feirante de frutas, ~40 anos"
+    }
+  }
+}

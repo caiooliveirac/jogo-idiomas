@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/mundo-integridade.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 6154[2mms[22m[39m
+   [32m✓[39m gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR [2m(5)[22m
+     [33m[2m✓[22m[39m manifesto offline cobre todas as falas das cidades e metadados de MP3 batem com o arquivo real[33m 882[2mms[22m[39m
+     [33m[2m✓[22m[39m provas negativas: rejeita nó ausente/ciclo, skill obrigatória, reply vazio, flag circular, áudio fictício e NPC bloqueado[33m 1192[2mms[22m[39m
+   [32m✓[39m rede canônica #7: todos os moradores, todas as intenções e os três níveis [2m(2)[22m
+     [33m[2m✓[22m[39m cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente[33m 3684[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 15:12:58
+[2m   Duration [22m 7.08s[2m (tests 90%, import 5%, transform 5%)[22m
+

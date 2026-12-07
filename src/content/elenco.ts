@@ -4,6 +4,11 @@
 // esqueleto por src/render/clipe.ts e conferidos em src/render/elenco.test.ts.
 import type { Gesto, Perfil } from '../core/comportamento.ts'
 import { escala } from './escala.ts'
+import { elencoCairo } from './cairo-elenco.ts'
+import { elencoFreiburg } from './freiburg-elenco.ts'
+import { elencoKyoto } from './kyoto-elenco.ts'
+import { elencoStrasbourg } from './strasbourg-elenco.ts'
+import { elencoXian } from './xian-elenco.ts'
 
 export interface Papel {
   modelo: string
@@ -18,7 +23,13 @@ export interface Papel {
   jeito?: 'normal' | 'idoso' | 'ereto' | 'agitado' | 'crianca'
 }
 
-export const elenco = {
+/**
+ * Elenco ANTIGO, congelado em 07/12/2026 (zonas). Morador novo NÃO entra aqui: vai em
+ * `src/content/<cidade>-elenco.ts`, que só a missão daquela cidade edita. Antes toda missão de
+ * cidade acrescentava o seu morador no fim deste objeto e as cidades colidiam na mesma linha.
+ * A ordem importa (`Object.values(elenco).find(...modelo)` pega o primeiro): base antes das cidades.
+ */
+export const ELENCO_BASE = {
   heroi: {
     modelo: 'heroi_ele',
     altura: escala.adulto.altura,
@@ -1470,6 +1481,15 @@ export const elenco = {
       intervaloCumprimento: 30,
     },
   },
+} satisfies Record<string, Papel>
+
+export const elenco = {
+  ...ELENCO_BASE,
+  ...elencoFreiburg,
+  ...elencoStrasbourg,
+  ...elencoKyoto,
+  ...elencoXian,
+  ...elencoCairo,
 } satisfies Record<string, Papel>
 
 /**

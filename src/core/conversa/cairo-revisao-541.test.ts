@@ -211,11 +211,11 @@ describe('#552 eixo 4 · currículo arz: evidência sem falso positivo e percurs
     expect(vistos).toEqual(UNIDADES_ARZ.map(u => u.id))
     expect(unidadeAtual(PERCURSO_ARZ, reg, 'A1')).toBeNull()
   })
-  it('matriz e README na versão do currículo', () => {
+  it('matriz do árabe egípcio na versão do currículo', () => {
     const v = curriculoDe('arz')!.versao
     expect(v).toBe('arz-2026.12.4')
-    expect(readFileSync(new URL('../../../docs/curriculo/matriz.md', import.meta.url), 'utf8')).toContain(`versão ${v}`)
-    expect(readFileSync(new URL('../../../docs/curriculo/README.md', import.meta.url), 'utf8')).toContain(v)
+    // Zonas (07/12/2026): a versão mora só em matriz-arz.md; o README deixou de repetir a versão de cada idioma.
+    expect(readFileSync(new URL('../../../docs/curriculo/matriz-arz.md', import.meta.url), 'utf8')).toContain(`versão ${v}`)
   })
 })
 

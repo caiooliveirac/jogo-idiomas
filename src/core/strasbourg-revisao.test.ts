@@ -18,9 +18,10 @@ import { DAY_MS, emptyVocabStore, saveWord, vocabKey } from './vocab.ts'
 import { noteHeard } from './lexicon.ts'
 import { tokenizeVocabText } from '../ui/vocab.ts'
 import { captureMemory, loadSavedMemory, resetCityVisit, serializeSavedMemory } from '../ui/pedagogia-bridge.ts'
+import { lerRegua } from '../../scripts/dados/regua.mjs'
 
 const now = new Date(2026, 11, 7, 9).getTime()
-const base = JSON.parse(readFileSync('scripts/dados/regua-base.json', 'utf8')) as Base
+const base = lerRegua() as Base
 const freq = lerFreq(readFileSync('scripts/dados/freq-fr.txt', 'utf8'))
 // As 23 palavras-alvo da missão #202 (lista explícita: a main também soma palavras próprias, como la flèche e la baguette).
 const ALVOS_202 = [
