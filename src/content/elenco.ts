@@ -757,6 +757,68 @@ export const elenco = {
       intervaloCumprimento: 20,
     },
   },
+  fangli: {
+    // Fāng Lì, consertadora de celular no 北广济街: mexe nas peças da banca, atende o telefone, explica com as mãos
+    modelo: 'player_f',
+    altura: 1.63,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      arrumar: ['Female_Stand_Pick_Fruit_Basket'],
+      cobrar: ['Checkout_Gesture'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      ouvir: ['Listening_Gesture'],
+      ombros: ['Shrug'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'arrumar', dur: [4, 6], peso: 4 },
+        { gesto: 'cobrar', dur: [3, 5], peso: 1 },
+        { gesto: 'olhar', dur: [3, 5], peso: 1 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'ombros'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
+  sujing: {
+    // Sū Jìng, entregadora de encomendas (快递) no 莲湖路: celular na mão, liga para quem não atende, apressada
+    modelo: 'base_young',
+    jeito: 'agitado',
+    altura: 1.65,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      telefone: ['Phone_Conversation'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      andar: ['Walking_Woman', 'Texting_Walk_inplace'],
+      apressado: ['Texting_Walk_inplace'],
+      acenar: ['Wave_One_Hand'],
+      concordar: ['Agree_Gesture'],
+      ombros: ['Shrug'],
+      falar: ['Talk_with_Hands_Open'],
+      ouvir: ['Listening_Gesture'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'telefone', dur: [3, 5], peso: 4 },
+        { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'ocioso', dur: [3, 5], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'falar', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar', 'apressado'],
+      raioNotar: 4,
+      intervaloCumprimento: 25,
+    },
+  },
   nico: {
     // Nico, entregador de bicicleta: pressa, telefone, fôlego curto nas paradas
     modelo: 'player_m',

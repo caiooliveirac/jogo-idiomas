@@ -39,9 +39,11 @@ export const freiburgMapa: MapData = {
   // ruas nomeadas (core/ruas.ts): Konviktstraße sai da Münsterplatz, passa diante do Antiquariat Weber e da
   // Uhrmacherwerkstatt Sommer e segue atrás do coro do Münster rumo ao quarteirão leste
   // Fischerau: começa na saída sul do arco do Martinstor e margeia o canal até a ponte e o crocodilo
+  // Salzstraße: continua a linha do Bächle (que nasce no Schwabentor) e leva o calçamento até o arco do portão
   ruas: [
     { nome: 'Konviktstraße', de: { x: 39.5, z: 10 }, ate: { x: 39.5, z: -18 }, largura: 7 },
     { nome: 'Fischerau', de: { x: -18.25, z: 50.5 }, ate: { x: -18.25, z: 66 }, largura: 6 },
+    { nome: 'Salzstraße', de: { x: 47.5, z: 16.5 }, ate: { x: 58.5, z: 16.5 }, largura: 6 },
   ],
   boxes: [
     // Münster: nave, torre oeste, coro

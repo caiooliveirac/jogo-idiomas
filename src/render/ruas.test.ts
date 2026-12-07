@@ -99,12 +99,12 @@ describe('montarRuas', () => {
 
   it('guias baixas por dentro da largura de cada rua, rentes ao chão; material da guia compartilhado', () => {
     const g = montarRuas(freiburgMapa, new THREE.Group())!
-    expect(freiburgMapa.ruas).toHaveLength(2)
-    expect(malhas(g, 'rua-guia')).toHaveLength(4)
+    expect(freiburgMapa.ruas).toHaveLength(3)
+    expect(malhas(g, 'rua-guia')).toHaveLength(6)
     const todas: THREE.Mesh[] = []
     g.traverse(c => { if ((c as THREE.Mesh).isMesh) todas.push(c as THREE.Mesh) })
-    expect(todas).toHaveLength(6)
-    expect(new Set(todas.map(m => m.material)).size).toBe(3)
+    expect(todas).toHaveLength(9)
+    expect(new Set(todas.map(m => m.material)).size).toBe(4)
     expect(new Set(malhas(g, 'rua-guia').map(m => m.material)).size).toBe(1)
     freiburgMapa.ruas!.forEach((r, i) => {
       const guias = malhas(g.children[i], 'rua-guia')
@@ -114,12 +114,15 @@ describe('montarRuas', () => {
         const b = caixa(guia)
         expect(b.min.y).toBeCloseTo(0, 6)
         expect(b.max.y).toBeCloseTo(GUIA.altura, 6)
-        // ambas as ruas de Freiburg são norte-sul: a guia é fina em x e fica dentro da largura
-        expect(b.max.x - b.min.x).toBeCloseTo(GUIA.largura, 3)
-        expect(b.min.x).toBeGreaterThanOrEqual(r.de.x - r.largura / 2 - 1e-6)
-        expect(b.max.x).toBeLessThanOrEqual(r.de.x + r.largura / 2 + 1e-6)
-        expect(b.min.z).toBeGreaterThanOrEqual(Math.min(r.de.z, r.ate.z) - 1e-6)
-        expect(b.max.z).toBeLessThanOrEqual(Math.max(r.de.z, r.ate.z) + 1e-6)
+        // no referencial da rua (eixo u, normal n): a guia é fina em n e fica dentro da largura e do comprimento
+        const gr = geometriaRua(r)
+        const cantos = [b.min.x, b.max.x].flatMap(x => [b.min.z, b.max.z].map(z => ({ x: x - gr.centro.x, z: z - gr.centro.z })))
+        const us = cantos.map(p => p.x * gr.ux + p.z * gr.uz), ns = cantos.map(p => p.x * gr.nx + p.z * gr.nz)
+        expect(Math.max(...ns) - Math.min(...ns), r.nome).toBeCloseTo(GUIA.largura, 3)
+        expect(Math.min(...ns)).toBeGreaterThanOrEqual(-r.largura / 2 - 1e-6)
+        expect(Math.max(...ns)).toBeLessThanOrEqual(r.largura / 2 + 1e-6)
+        expect(Math.min(...us)).toBeGreaterThanOrEqual(-gr.comprimento / 2 - 1e-6)
+        expect(Math.max(...us)).toBeLessThanOrEqual(gr.comprimento / 2 + 1e-6)
       }
     })
   })
