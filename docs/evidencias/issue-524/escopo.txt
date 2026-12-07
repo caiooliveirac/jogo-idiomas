@@ -1,0 +1,21 @@
+# escopo da t1 (#519) contra a base 98e25ca
+ docs/curriculo/README.md             |   2 +-
+ docs/curriculo/matriz.md             |  14 ++-
+ docs/evidencias/issue-519/build.txt  |   9 ++
+ docs/evidencias/issue-519/check.txt  |   9 ++
+ docs/evidencias/issue-519/metas.txt  |  34 +++++++
+ docs/evidencias/issue-519/testes.txt |  15 +++
+ server/app.test.ts                   |  46 ++++++++-
+ src/content/conversa/xian.ts         | 130 +++++++++++++++++++++++-
+ src/content/curriculo/zh.ts          |  11 +-
+ src/core/conversa/xian.test.ts       | 190 ++++++++++++++++++++++++++++++-----
+ src/core/curriculo.test.ts           |  12 +--
+ 11 files changed, 431 insertions(+), 41 deletions(-)
+
+# src/content e prompt.ts alterados pela t1:
+src/content/conversa/xian.ts
+src/content/curriculo/zh.ts
+
+# linhas removidas em conversa/xian.ts (só cabeçalho e registro FICHAS_XIAN):
+-// Xi'an (mandarim): fichas e unidades da conversa livre (Lǎo Mǎ; #461: Xiǎo Yún, Lǎo Bái, Yáng Āyí). Ids do currículo zh (src/content/curriculo/zh.ts).
+-export const FICHAS_XIAN: Record<string, Ficha> = { laoma: LAO_MA, xiaoyun: XIAO_YUN, laobai: LAO_BAI, yangayi: YANG_AYI }
