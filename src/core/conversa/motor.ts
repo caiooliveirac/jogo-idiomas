@@ -7,7 +7,7 @@ import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
 import { normalizar } from './escrita.ts'
-import type { Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
+import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
 export interface RegistroAprendizado {
   v: 1
@@ -18,6 +18,8 @@ export interface RegistroAprendizado {
   dispensadas: string[]
   /** Lição que o jogador escolheu seguir, por idioma (lida pelo progresso de lições do currículo). */
   licaoFoco?: Record<string, string>
+  /** Erros corrigidos pelos moradores, como itens de revisão (erros.ts). */
+  erros?: ErroRegistrado[]
 }
 
 export const registroVazio = (): RegistroAprendizado => ({ v: 1, evidencias: [], segundos: {}, dispensadas: [] })
@@ -26,7 +28,7 @@ const TETO_EVIDENCIAS = 4000
 export function normalizarRegistro(raw: unknown): RegistroAprendizado {
   const r = raw as Partial<RegistroAprendizado> | null
   if (!r || r.v !== 1 || !Array.isArray(r.evidencias)) return registroVazio()
-  return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])], ...(r.licaoFoco ? { licaoFoco: { ...r.licaoFoco } } : {}) }
+  return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])], ...(r.licaoFoco ? { licaoFoco: { ...r.licaoFoco } } : {}), erros: Array.isArray(r.erros) ? r.erros.slice(-300) : [] }
 }
 
 /** Partes comparáveis de cada forma: "わたしは〜です" vira ["わたしは", "です"] (todas precisam aparecer). */

@@ -141,3 +141,39 @@ describe('mapa de vocabulário', () => {
     expect(duplicadas(c)).toEqual(['"das Boot" aparece duas vezes', '"der Opa" e "der Papa / der Opa" casam a mesma palavra'])
   })
 })
+
+// Missão #200: a meta de dose de Freiburg (8+ encontros escritos) não pode regredir em nenhum nível.
+describe('dose de encontros de Freiburg (missão #200)', () => {
+  const freqDe = lerFreq(readFileSync(new URL('../../scripts/dados/freq-de.txt', import.meta.url), 'utf8'))
+  const freiburg = world.cities.freiburg.content
+  const META = { A1: 25, A2: 28, B1: 30 } as const
+  for (const nivel of ['A1', 'A2', 'B1'] as const) {
+    it(`${nivel}: semente <= 12, firme >= ${META[nivel]}, nada preso numa voz só e tudo volta com rev:`, () => {
+      const m = mapa(freiburg, nivel, freqDe)
+      const dose = (d: string) => m.filter(p => p.dose === d).length
+      expect(dose('semente')).toBeLessThanOrEqual(12)
+      expect(dose('firme')).toBeGreaterThanOrEqual(META[nivel])
+      // Palavra vista uma vez só neste nível (ex.: vazada de outro nível sem reencontro): não pode.
+      expect(m.filter(p => p.encontros === 1).map(p => p.palavra)).toEqual([])
+      expect(m.filter(p => p.encontros >= 2 && p.vozes < 2).map(p => p.palavra)).toEqual([])
+      expect(m.filter(p => !p.volta).map(p => p.palavra)).toEqual([])
+    })
+  }
+})
+
+describe('Wanderbuch e mural do quarto (missão #200)', () => {
+  it('textDe base e de toda variante casam com 2+ palavras-alvo de freiburg.lexicon', () => {
+    const freiburg = world.cities.freiburg.content
+    const quarto = world.cities.freiburg.map.interiors?.find(i => i.id === 'quarto-heroi')
+    expect(quarto).toBeDefined()
+    for (const id of ['quarto-wanderbuch', 'quarto-mural']) {
+      const f = quarto!.fixtures.find(x => x.interaction?.kind === 'inspect' && x.interaction.id === id)
+      const p = (f?.interaction as { payload?: { textDe?: string; variants?: { textDe?: string }[] } } | undefined)?.payload
+      expect(p?.textDe, id).toBeTruthy()
+      for (const texto of [p!.textDe!, ...(p!.variants ?? []).map(v => v.textDe ?? '')]) {
+        const achadas = freiburg.lexicon.filter(w => new RegExp(w.re, 'i').test(texto))
+        expect(achadas.length, `${id}: ${texto}`).toBeGreaterThanOrEqual(2)
+      }
+    }
+  })
+})

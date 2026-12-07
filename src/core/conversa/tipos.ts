@@ -157,7 +157,7 @@ export interface Contexto {
   nivel: Level
   repertorio: Repertorio
   /** Visitas, apelido, resumo e só as lembranças pertinentes (com id para o modelo citar). */
-  relacao: { visitas: number; primeiraVez: boolean; apelido: string; resumo: string; improvisos: string[]; assuntos: string[] }
+  relacao: { visitas: number; primeiraVez: boolean; apelido: string; resumo: string; improvisos: string[]; assuntos: string[]; perfil: string[]; desde: string }
   lembrancas: Lembranca[]
   /** O que está acontecendo no mundo agora para o jogador (missão aberta, item na mão). */
   missao: string
@@ -165,9 +165,37 @@ export interface Contexto {
   unidade: { titulo: string; objetivo: string; alvos: string[] } | null
   /** Itens que pedem revisão (revisão espaçada), para o morador reusar se couber. */
   revisar: string[]
+  /** Erros do jogador que vencem hoje: o morador cria chance de ele usar a forma certa. */
+  erros: { natural: Fala; porque: string; vezes: number }[]
 }
 
 export interface Turno { quem: 'jogador' | 'npc'; texto: string; t: number }
+
+export type TipoErro = 'gramatica' | 'vocabulario' | 'escrita' | 'registro' | 'sentido'
+/** O jogador disse X; o natural é Y, por quê. O motor guarda e faz voltar (revisão espaçada de erros). */
+export interface Correcao { disse: string; natural: Fala; porque: string; tipo: TipoErro }
+
+/** Erro guardado na partida: volta na boca dos moradores até o jogador acertar sozinho algumas vezes. */
+export interface ErroRegistrado {
+  id: string
+  /** Forma natural, normalizada (chave de deduplicação). */
+  chave: string
+  lang: string
+  natural: Fala
+  /** O que o jogador escreveu (últimas versões). */
+  disse: string[]
+  porque: string
+  tipo: TipoErro
+  /** Itens do currículo que a forma natural pratica. */
+  itens: string[]
+  npc: string
+  vezes: number
+  acertos: number
+  t: number
+  /** Próxima reexposição (tempo real, ms) e intervalo atual (dias). */
+  proxima: number
+  intervalo: number
+}
 
 export interface NovaLembranca { tipo: 'contou' | 'presenciou' | 'prometeu'; texto: string; importancia: 1 | 2 | 3; privada: boolean; quem: 'jogador' | 'npc' | ''; corrige: string }
 
@@ -182,6 +210,8 @@ export interface RespostaNpc {
   reformulacao: Fala[]
   /** Uma novidade ensinada de propósito, quando houve oportunidade. */
   ensino: (Fala & { nota: string })[]
+  /** Avaliação explícita do que o jogador escreveu: erro, forma natural e porquê (vira item de revisão). */
+  correcao: Correcao[]
   sugestoes: Fala[]
   lembrar: NovaLembranca[]
   /** Ids de lembranças que o morador usou nesta fala. */
@@ -234,6 +264,8 @@ export interface ResultadoTurno {
   evidencias: Evidencia[]
   venda: { item: string; preco: number; pt: string } | null
   metricas: Metricas
+  /** Erros novos ou repetidos neste turno e formas antes erradas que ele acertou agora. */
+  erros: { novos: ErroRegistrado[]; acertou: ErroRegistrado[] }
   /** O turno já tinha sido salvo (tentativa repetida). */
   repetido: boolean
 }

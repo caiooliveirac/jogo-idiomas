@@ -34,6 +34,23 @@ export function aplicarEvidencias(g: Game, evs: readonly Evidencia[], itens: rea
   s.memoryRevision++
 }
 
+/**
+ * Erros também entram na revisão espaçada do jogo: a forma natural vira palavra salva com "errou" (volta logo);
+ * quando ele acerta sozinho depois, "recuperou" (o intervalo cresce). É o mesmo vocab.ts, nada paralelo.
+ */
+export function aplicarErros(g: Game, r: ResultadoTurno, agora: number) {
+  const s = g.state
+  for (const e of r.erros?.novos ?? []) {
+    const v = saveWord(s.vocab, { lang: e.lang, termo: e.natural.orig, pt: e.natural.pt, contexto: `você disse "${e.disse[0] ?? ''}" · ${e.porque}`.slice(0, 160), fonte: 'dialogo', now: agora, saved: true, heard: false })
+    review(s.vocab, v.key, 'errou', { now: agora })
+  }
+  for (const e of r.erros?.acertou ?? []) {
+    const v = saveWord(s.vocab, { lang: e.lang, termo: e.natural.orig, pt: e.natural.pt, contexto: `acertou sozinho conversando`, fonte: 'dialogo', now: agora, saved: true, heard: false })
+    review(s.vocab, v.key, 'recuperou', { now: agora })
+  }
+  s.memoryRevision++
+}
+
 /** Venda validada pelo motor: paga e entrega o item (com eventos de RPG para a interface). */
 export function aplicarVenda(g: Game, r: ResultadoTurno, npcNome: string) {
   if (!r.venda) return
