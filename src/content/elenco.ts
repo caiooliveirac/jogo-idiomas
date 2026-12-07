@@ -557,6 +557,7 @@ export const elenco = {
     gestos: {
       ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
       olhar: ['Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
       andar: ['Casual_Walk'],
       concordar: ['Agree_Gesture'],
       ouvir: ['Listening_Gesture'],
@@ -566,6 +567,7 @@ export const elenco = {
       ocioso: [
         { gesto: 'ocioso', dur: [4, 7], peso: 2 },
         { gesto: 'olhar', dur: [3, 5], peso: 2 },
+        { gesto: 'cintura', dur: [2, 4], peso: 1 },
       ],
       conversa: ['ouvir', 'falar', 'concordar', 'falar'],
       cumprimento: ['concordar'],

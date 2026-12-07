@@ -1,0 +1,82 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:5:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 /work/repo
+
+ ❯ src/core/turista.test.ts (19 tests | 1 failed) 7275ms
+   ❯ turista do primeiro botão — varredura da main (1)
+     × cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática 14ms
+ ❯ src/core/validar-conteudo.test.ts (20 tests | 1 failed) 567ms
+   ❯ validador executável de conteúdo, quests e cidades (13)
+     × aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria 45ms
+ ❯ src/core/comportamento.test.ts (6 tests | 1 failed) 43ms
+   ❯ motor de comportamento dos personagens (6)
+     × parado 2 min, ninguém fica sempre do mesmo jeito: ≥ 3 gestos, nunca o mesmo duas vezes seguidas, nenhum trecho > 10 s 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/comportamento.test.ts > motor de comportamento dos personagens > parado 2 min, ninguém fica sempre do mesmo jeito: ≥ 3 gestos, nunca o mesmo duas vezes seguidas, nenhum trecho > 10 s
+AssertionError: hasan: expected 2 to be greater than or equal to 3
+ ❯ src/core/comportamento.test.ts:25:42
+     23|       const { linha } = rodar(papel, papel, 120)
+     24|       const t = trechos(linha)
+     25|       expect(new Set(linha).size, papel).toBeGreaterThanOrEqual(3)
+       |                                          ^
+     26|       expect(t.length, papel).toBeGreaterThanOrEqual(12)
+     27|       expect(Math.max(...t.map(x => x.s)), papel).toBeLessThanOrEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/core/turista.test.ts > turista do primeiro botão — varredura da main > cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática
+AssertionError: expected [ …(75) ] to have a length of 66 but got 75
+
+- Expected
++ Received
+
+- 66
++ 75
+
+ ❯ src/core/turista.test.ts:36:24
+     34|
+     35|   it('cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem …
+     36|     expect(resultados).toHaveLength(66) // + 12 moradores do enredo em…
+       |                        ^
+     37|     expect(temRegressao(resultados)).toBe(false)
+     38|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/core/validar-conteudo.test.ts > validador executável de conteúdo, quests e cidades > aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ src/core/validar-conteudo.test.ts:45:31
+     43|     expect(res.errors).toEqual([])
+     44|     expect(res.ok).toBe(true)
+     45|     expect(res.totals.cities).toBe(3)
+       |                               ^
+     46|     expect(res.totals.quests).toBe(QUESTS.length)
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 74 passed (77)
+      Tests  3 failed | 854 passed (857)
+   Start at  01:24:20
+   Duration  104.11s (tests 86%, import 12%, transform 2%)
+
+    Isolate  77 workers spawned · ~118ms startup each (spawn + environment, per file)
+             at least ~8.94s faster with isolate: false — reuses workers across files instead of one per file
+
+EXIT 1
