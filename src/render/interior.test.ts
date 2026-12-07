@@ -15,6 +15,8 @@ import { enterInterior, exitApproachPoint, exitInterior, interiorNpcPosition, is
 import type { Vec } from '../core/types.ts'
 import { streetCamera } from './camera.ts'
 import {
+  boardTexture,
+  INTERIOR_THEMES,
   buildInteriorScene,
   createInteriorManager,
   extractInteriorSession,
@@ -1072,4 +1074,57 @@ it('tema e estoque independem do ID; falha parcial de GLTF mantém apenas os pã
   expect(loaf.visible).toBe(true)
   shop.dispose()
   other.dispose()
+})
+
+describe('placas 3D e quadros com escrita árabe (RTL)', () => {
+  /** Canvas falso que registra a direção vigente em cada fillText. */
+  function canvasEspiao(comSetter = true) {
+    const escritos: { texto: string; dir: string }[] = []
+    const estado: Record<string, unknown> = { direction: 'ltr' }
+    const ctx = new Proxy(estado, {
+      get: (alvo, k) => k === 'fillText' ? (t: string) => { escritos.push({ texto: t, dir: String(alvo.direction) }) } : k in alvo ? alvo[k as string] : () => {},
+      set: (alvo, k, v) => {
+        if (k === 'direction' && !comSetter) throw new TypeError('sem setter')
+        alvo[k as string] = v; return true
+      },
+    })
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+    return escritos
+  }
+  const tema = INTERIOR_THEMES.padaria
+
+  it('quadro de cardápio: linha em árabe sai RTL, linha latina continua LTR', () => {
+    const escritos = canvasEspiao()
+    boardTexture('قهوة · شاي\nKaffee · Tee\nقهوة مظبوط', false, tema)
+    expect(escritos).toEqual([
+      { texto: 'قهوة · شاي', dir: 'rtl' },
+      { texto: 'Kaffee · Tee', dir: 'ltr' },
+      { texto: 'قهوة مظبوط', dir: 'rtl' },
+    ])
+    vi.unstubAllGlobals()
+  })
+
+  it('quadro-mapa: legenda árabe RTL; Freiburg/Straßburg e legenda alemã LTR', () => {
+    let escritos = canvasEspiao()
+    boardTexture('القاهرة', true, tema)
+    expect(escritos.at(-1)).toEqual({ texto: 'القاهرة', dir: 'rtl' })
+    expect(escritos.filter(e => e.texto === 'Freiburg').map(e => e.dir)).toEqual(['ltr'])
+    escritos = canvasEspiao()
+    boardTexture('Oberrhein', true, tema)
+    expect(escritos.every(e => e.dir === 'ltr')).toBe(true)
+    vi.unstubAllGlobals()
+  })
+
+  it('placa de fachada/entrada (textSign) com árabe sai RTL; latina LTR; mock sem setter não quebra', async () => {
+    const { textSign } = await import('./scene.ts')
+    let escritos = canvasEspiao()
+    textSign('قهوة الفيشاوي', 2, 0.4, '#3b2a1e', '#f5dca0')
+    textSign('Bäckerei Hug', 2, 0.4, '#3b2a1e', '#f5dca0')
+    expect(escritos).toEqual([{ texto: 'قهوة الفيشاوي', dir: 'rtl' }, { texto: 'Bäckerei Hug', dir: 'ltr' }])
+    escritos = canvasEspiao(false)
+    expect(() => textSign('قهوة', 2, 0.4, '#000', '#fff')).not.toThrow()
+    expect(() => boardTexture('قهوة', false, tema)).not.toThrow()
+    expect(escritos.map(e => e.texto)).toEqual(['قهوة', 'قهوة'])
+    vi.unstubAllGlobals()
+  })
 })

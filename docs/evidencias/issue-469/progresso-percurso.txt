@@ -1,0 +1,40 @@
+=== matchability por alvo (hanzi / pinyin) ===
+
+zh-a1-02 (xiaoyun) alvos:
+  zh.can.apresentar-se: hanzi(我叫卡伊奥，我是巴西人)=true pinyin(wo jiao Caio wo shi Baxi ren)=true 
+  zh.lex.鼓楼: hanzi(鼓楼)=true pinyin(gulou)=true 
+
+zh-a1-03 (xiaoyun) alvos:
+  zh.can.pagar-com-celular: hanzi(可以扫码吗)=true pinyin(keyi saoma ma)=true 
+  zh.lex.手机: hanzi(手机)=true pinyin(shouji)=true 
+  zh.lex.二维码: hanzi(二维码)=true pinyin(erweima)=true 
+
+zh-a1-04 (laobai) alvos:
+  zh.can.perguntar-preco: hanzi(多少钱)=true pinyin(duoshao qian)=true 
+  zh.lex.肉夹馍: hanzi(肉夹馍)=true pinyin(roujiamo)=true 
+  zh.lex.凉皮: hanzi(凉皮)=true pinyin(liangpi)=true 
+
+zh-a1-05 (laobai) alvos:
+  zh.can.dizer-restricao-alimentar: hanzi(不要辣的)=true pinyin(bu yao la de)=true 
+  zh.can.pedir-a-conta: hanzi(打包)=true pinyin(dabao)=true 
+  zh.lex.辣子: hanzi(辣子)=true pinyin(lazi)=true 
+
+zh-a1-06 (yangayi) alvos:
+  zh.can.falar-do-trabalho: hanzi(我是医生)=true pinyin(wo shi yisheng)=true 
+  zh.can.falar-de-gostos: hanzi(我喜欢皮影)=true pinyin(wo xihuan piying)=true 
+  zh.lex.皮影: hanzi(皮影)=true pinyin(piying)=true 
+
+zh-a1-07 (yangayi) alvos:
+  zh.can.localizar-coisas: hanzi(清真寺在旁边)=true pinyin(qingzhensi zai pangbian)=true 
+  zh.lex.清真寺: hanzi(清真寺)=true pinyin(qingzhensi)=true 
+  zh.lex.牛皮: hanzi(牛皮)=true pinyin(niupi)=true 
+
+=== progresso real do percurso (jogador digita HANZI) ===
+passo 0: foco=zh-a1-01 alvosUsados=2/2 CONCLUI (faltam: )
+passo 1: foco=zh-a1-02 alvosUsados=2/2 CONCLUI (faltam: )
+passo 2: foco=zh-a1-03 alvosUsados=3/3 CONCLUI (faltam: )
+passo 3: foco=zh-a1-04 alvosUsados=3/3 CONCLUI (faltam: )
+passo 4: foco=zh-a1-05 alvosUsados=3/3 CONCLUI (faltam: )
+passo 5: foco=zh-a1-06 alvosUsados=3/3 CONCLUI (faltam: )
+passo 6: foco=zh-a1-07 alvosUsados=3/3 CONCLUI (faltam: )
+percurso completo

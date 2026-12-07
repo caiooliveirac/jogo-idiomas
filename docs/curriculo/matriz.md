@@ -634,14 +634,14 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ja.lex.時` hora, horas | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/aoi_hobby, kyoto/kosei_agenda, kyoto/kosei_neru +9 ≈ | — | ouve e diz |
 | `ja.lex.枚` contador de coisas finas (folhas) | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/lexicon, kyoto/ren_lista ≈ | — | ouve e diz |
 
-## zh · versão zh-2026.12.1 · cidade: xian
+## zh · versão zh-2026.12.3 · cidade: xian
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
 | `gf0025-2021` | 8 | 2 | 0 | 1 | 5 |
 | `hsk30-2025` | 3 | 0 | 0 | 0 | 3 |
 | `tiyan-shenghuo` | 53 | 41 | 8 | 1 | 3 |
-| `jogo-xian` | 2 | 2 | 0 | 0 | 0 |
+| `jogo-xian` | 14 | 8 | 0 | 6 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -674,7 +674,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.licao.gf0025-2021-100` gf0025-2021 · 一级 · 手写汉字 (100) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-01-300` hsk30-2025 · HSK1 词汇 (300) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-02-200-500` hsk30-2025 · HSK2 词汇 (+200, total 500) | A2 | 1 | 0 | — |
-| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 2 | 2 | xian/laoma_paomo, xian/laobai_roujiamo, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao |
+| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 14 | 8 | xian/laoma_paomo, xian/laobai_roujiamo, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao |
 | `zh.licao.hsk30-2025-01` hsk30-2025 · HSK1 · 听力 | A1 | 1 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
@@ -717,7 +717,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.gram.wang-direcao` 往 + direção + verbo (往前走) | A1 | tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 2 | HSK HSK 1 (3.0) 阅读* | xian/hejie_yaodian, xian/laoma_pago, xian/laozhou_gulou +3 ≈ | xian/xiaoyun_caminho | ouve e diz |
 | `zh.gram.zenme` 怎么 + verbo: como (fazer) | A1 | tiyan-shenghuo · Lição 7 (Go straight ahead) · gramática 3 | HSK HSK 1 (3.0) 阅读* | xian/fangli_shouji, xian/hejie_yaodian, xian/xiaoyun_caminho | — | ouve e diz |
 | `zh.can.descrever-onde-mora` Dizer onde mora e como é a casa | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/sujing_kuaidi | xian/sujing_kuaidi, xian/morador:sujing | ouve e diz |
-| `zh.can.localizar-coisas` Dizer onde fica algo em relação a outra coisa | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/fangli_shouji, xian/hejie_yaodian, xian/laobai_dabao +6 ≈ | xian/yangayi_piying, xian/morador:yangayi | ouve e diz |
+| `zh.can.localizar-coisas` Dizer onde fica algo em relação a outra coisa | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/laobai_dabao, xian/yangayi_piying | xian/yangayi_piying, xian/morador:yangayi | ouve e diz |
 | `zh.gram.localizadores` Localizadores: 上、下、里、旁边、对面 | A1 | tiyan-shenghuo · Lição 8 (Where is your new house) · gramática 1 | HSK HSK 1 (3.0) 阅读* | xian/hejie_yaodian, xian/laobai_dabao, xian/lexicon +2 | xian/yangayi_piying, xian/morador:yangayi | ouve e diz |
 | `zh.can.explicar-sintomas` Dizer o que sente ao médico ou na farmácia | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 1 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/hejie_yaodian | xian/hejie_yaodian, xian/morador:hejie | ouve e diz |
 | `zh.can.comprar-remedio` Pedir remédio e entender como tomar | A1 | tiyan-shenghuo · Lição 9 (What's the matter with you) · objetivo 2 (desdobrado por nós a partir do título da lição) | HSK HSK 1 (3.0) 听力* | xian/hejie_yaodian | xian/hejie_yaodian, xian/morador:hejie | só ouve |
@@ -743,12 +743,24 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.hab.escuta-sem-legenda` Entender fala curta sem pinyin nem legenda (balcão, metrô, preço) | A1 | hsk30-2025 · HSK1 · 听力 | HSK HSK 1 (3.0) 听力 | — | — | sem forma · fora do chat |
 | `zh.hab.digitar-pinyin` Digitar chinês no celular por pinyin e escolher o hanzi certo | A1 | gf0025-2021 · 一级 · 汉字 (300) (leitura nossa: reconhecer o hanzi é o que permite escolher no teclado) | — | — | — | sem forma · fora do chat |
 | `zh.hab.apps-do-dia-a-dia` Usar os apps do dia a dia (pagamento por QR, mapa, delivery) lendo o essencial em chinês | A2 | tiyan-shenghuo · Lição 3 (How much does the sweater cost) (leitura nossa: a lição trata de compras; o pagamento por QR é atualização nossa) | — | — | — | sem forma · fora do chat |
+| `zh.lex.手机` celular | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | xian/fangli_shouji, xian/laobai_roujiamo, xian/laozhou_gulou +1 | — | ouve e diz |
+| `zh.lex.二维码` QR code | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | — | — | falta |
+| `zh.lex.鼓楼` Torre do Tambor | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | xian/aqiang_dagu, xian/fangli_shouji, xian/hejie_yaodian +5 | — | ouve e diz |
+| `zh.lex.地图` mapa | A1 | jogo-xian · conversa livre · entrada sul com a Xiǎo Yún | — | — | — | falta |
+| `zh.lex.肉夹馍` pão recheado de carne (ròujiāmó) | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | xian/laobai_dabao, xian/laobai_roujiamo, xian/laoma_paomo +1 | — | ouve e diz |
+| `zh.lex.凉皮` macarrão frio (liángpí) | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | xian/laobai_dabao, xian/laobai_roujiamo | — | ouve e diz |
+| `zh.lex.牛肉` carne de boi | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | — | — | falta |
+| `zh.lex.辣子` pimenta (óleo de pimenta de Xi'an) | A1 | jogo-xian · conversa livre · barraca do Lǎo Bái | — | — | — | falta |
+| `zh.lex.皮影` teatro de sombras (figura de couro) | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | xian/laobai_dabao, xian/laozhou_gulou, xian/yangayi_piying | — | ouve e diz |
+| `zh.lex.牛皮` couro de boi | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | — | — | falta |
+| `zh.lex.刻刀` faca de entalhe | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | — | — | falta |
+| `zh.lex.清真寺` mesquita | A1 | jogo-xian · conversa livre · loja de 皮影 da Yáng Āyí | — | xian/hejie_yaodian, xian/laobai_dabao, xian/lexicon +1 | — | ouve e diz |
 
-## arz · versão arz-2026.12.1 · cidade: nenhuma ainda (planejada: cairo)
+## arz · versão arz-2026.12.1 · cidade: cairo
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `kallimni-bishweesh` | 35 | 0 | 0 | 34 | 1 |
+| `kallimni-bishweesh` | 35 | 8 | 6 | 20 | 1 |
 | `actfl-2024` | 3 | 0 | 0 | 0 | 3 |
 | `jogo-cairo` | 1 | 0 | 0 | 1 | 0 |
 
@@ -756,7 +768,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 - `kallimni-bishweesh`: Kallimni 'Arabi Bishweesh: A Beginners' Course in Spoken Egyptian Arabic 1 (Samia Louis). ISBN 978-977-416-220-6, fev. 2011 (página da editora). The American University in Cairo Press. <https://aucpress.com/9789774162206/kallimni-arabi-bishweesh/> Papel: progressão do egípcio falado: 10 módulos × 2 tópicos; série segue para Kallimni ʿArabi e níveis acima.
 - `actfl-2024`: ACTFL Proficiency Guidelines 2024 · Speaking. 4ª edição, 2024 (pp. 15–18: Novice e Intermediate). ACTFL, Inc.. <https://www.isbe.net/Documents/ACTFL-Proficiency-Guidelines-2024.pdf> Papel: referência explícita de proficiência oral (base do OPI).
-- `jogo-cairo`: Conteúdo original do jogo para o Cairo. planejado (cidade ainda não existe). jogo-idiomas. Papel: situações locais que as fontes não cobrem.
+- `jogo-cairo`: Conteúdo original do jogo para o Cairo. Shari' al-Muizz (Bayn al-Qasrayn) com a ahwa do ʿAmm Sayyid, greybox de 07/12/2026 (src/content/cairo.ts). jogo-idiomas. Papel: situações locais que as fontes não cobrem.
 
 </details>
 
@@ -764,48 +776,48 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 
 | Lição | Nível | Itens | No jogo | Cenas e moradores |
 |---|---|---:|---:|---|
-| `arz.licao.kallimni-bishweesh-01-01` kallimni-bishweesh · Módulo 1 · tópico 1 | A1 | 3 | 0 | — |
-| `arz.licao.kallimni-bishweesh-01-02` kallimni-bishweesh · Módulo 1 · tópico 2 | A1 | 3 | 0 | — |
-| `arz.licao.kallimni-bishweesh-02-01` kallimni-bishweesh · Módulo 2 · tópico 1 | A1 | 2 | 0 | — |
+| `arz.licao.kallimni-bishweesh-01-01` kallimni-bishweesh · Módulo 1 · tópico 1 | A1 | 3 | 3 | cairo/sayyid_ahwa, cairo/sayyid_ahwa_shai, cairo/sayyid_ahwa_talab, cairo/hasan_minen_abuya, cairo/morador:hasan, cairo/hasan_minen |
+| `arz.licao.kallimni-bishweesh-01-02` kallimni-bishweesh · Módulo 1 · tópico 2 | A1 | 3 | 3 | cairo/hasan_minen, cairo/morador:hasan, cairo/hasan_minen_abuya |
+| `arz.licao.kallimni-bishweesh-02-01` kallimni-bishweesh · Módulo 2 · tópico 1 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-02-02` kallimni-bishweesh · Módulo 2 · tópico 2 | A1 | 2 | 0 | — |
 | `arz.licao.kallimni-bishweesh-03-01` kallimni-bishweesh · Módulo 3 · tópico 1 | A1 | 1 | 0 | — |
 | `arz.licao.kallimni-bishweesh-03-02` kallimni-bishweesh · Módulo 3 · tópico 2 | A1 | 2 | 0 | — |
-| `arz.licao.kallimni-bishweesh-04-01` kallimni-bishweesh · Módulo 4 · tópico 1 | A1 | 1 | 0 | — |
-| `arz.licao.kallimni-bishweesh-04-02` kallimni-bishweesh · Módulo 4 · tópico 2 | A1 | 2 | 0 | — |
+| `arz.licao.kallimni-bishweesh-04-01` kallimni-bishweesh · Módulo 4 · tópico 1 | A1 | 1 | 0 | cairo/morador:sayyid |
+| `arz.licao.kallimni-bishweesh-04-02` kallimni-bishweesh · Módulo 4 · tópico 2 | A1 | 2 | 2 | — |
 | `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 0 | — |
 | `arz.licao.kallimni-bishweesh-05-02` kallimni-bishweesh · Módulo 5 · tópico 2 | A1 | 1 | 0 | — |
 | `arz.licao.kallimni-bishweesh-06-01` kallimni-bishweesh · Módulo 6 · tópico 1 | A1 | 2 | 0 | — |
 | `arz.licao.kallimni-bishweesh-06-02` kallimni-bishweesh · Módulo 6 · tópico 2 | A1 | 2 | 0 | — |
-| `arz.licao.kallimni-bishweesh-07-01` kallimni-bishweesh · Módulo 7 · tópico 1 | A1 | 2 | 0 | — |
-| `arz.licao.kallimni-bishweesh-07-02` kallimni-bishweesh · Módulo 7 · tópico 2 | A1 | 2 | 0 | — |
+| `arz.licao.kallimni-bishweesh-07-01` kallimni-bishweesh · Módulo 7 · tópico 1 | A1 | 2 | 1 | — |
+| `arz.licao.kallimni-bishweesh-07-02` kallimni-bishweesh · Módulo 7 · tópico 2 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-08-01` kallimni-bishweesh · Módulo 8 · tópico 1 | A1 | 1 | 0 | — |
-| `arz.licao.kallimni-bishweesh-08-02` kallimni-bishweesh · Módulo 8 · tópico 2 | A1 | 1 | 0 | — |
-| `arz.licao.kallimni-bishweesh-09-01` kallimni-bishweesh · Módulo 9 · tópico 1 | A1 | 1 | 0 | — |
+| `arz.licao.kallimni-bishweesh-08-02` kallimni-bishweesh · Módulo 8 · tópico 2 | A1 | 1 | 1 | — |
+| `arz.licao.kallimni-bishweesh-09-01` kallimni-bishweesh · Módulo 9 · tópico 1 | A1 | 1 | 1 | cairo/morador:sayyid |
 | `arz.licao.kallimni-bishweesh-09-02` kallimni-bishweesh · Módulo 9 · tópico 2 | A1 | 1 | 0 | — |
-| `arz.licao.kallimni-bishweesh-10-01` kallimni-bishweesh · Módulo 10 · tópico 1 | A1 | 2 | 0 | — |
-| `arz.licao.kallimni-bishweesh-10-02` kallimni-bishweesh · Módulo 10 · tópico 2 | A1 | 1 | 0 | — |
+| `arz.licao.kallimni-bishweesh-10-01` kallimni-bishweesh · Módulo 10 · tópico 1 | A1 | 2 | 1 | — |
+| `arz.licao.kallimni-bishweesh-10-02` kallimni-bishweesh · Módulo 10 · tópico 2 | A1 | 1 | 0 | cairo/morador:sayyid |
 | `arz.licao.actfl-2024-17` actfl-2024 · Speaking · Intermediate Low (p. 17) | A2 | 1 | 0 | — |
 | `arz.licao.jogo-cairo-00` jogo-cairo · mercado (planejado) | A2 | 1 | 0 | — |
 | `arz.licao.actfl-2024-00` actfl-2024 · Listening · Novice/Intermediate | A1 | 2 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
-| `arz.pron.sons-faringais` Ouvir e dizer ʿayn (ع) e ḥāʾ (ح) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa: os sons aparecem desde o primeiro cumprimento) | — | — | — | falta |
-| `arz.pron.g-e-hamza-do-cairo` Pronúncia do Cairo: ج = g e ق = hamza (ʾ) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa) | — | — | — | falta |
-| `arz.can.cumprimentar` Cumprimentar, responder e pedir desculpas | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
-| `arz.can.apresentar-se` Dizer o nome e a nacionalidade | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
-| `arz.gram.nisba` Nacionalidade com -i / -iyya (برازيلي / برازيلية) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1 | — | — | — | falta |
-| `arz.gram.pronomes` Pronomes pessoais (أنا، إنت، إنتي، هو، هي) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2 | — | — | — | falta |
+| `arz.pron.sons-faringais` Ouvir e dizer ʿayn (ع) e ḥāʾ (ح) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa: os sons aparecem desde o primeiro cumprimento) | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | cairo/sayyid_ahwa, cairo/sayyid_ahwa_shai | ouve e diz |
+| `arz.pron.g-e-hamza-do-cairo` Pronúncia do Cairo: ج = g e ق = hamza (ʾ) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa) | — | cairo/hasan_minen_abuya, cairo/lexicon, cairo/sayyid_ahwa +2 | cairo/sayyid_ahwa_talab, cairo/sayyid_ahwa_shai, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
+| `arz.can.cumprimentar` Cumprimentar, responder e pedir desculpas | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen, cairo/lexicon, cairo/sayyid_ahwa | cairo/sayyid_ahwa, cairo/hasan_minen, cairo/morador:hasan | só ouve |
+| `arz.can.apresentar-se` Dizer o nome e a nacionalidade | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen | cairo/hasan_minen, cairo/morador:hasan | ouve e diz |
+| `arz.gram.nisba` Nacionalidade com -i / -iyya (برازيلي / برازيلية) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
+| `arz.gram.pronomes` Pronomes pessoais (أنا، إنت، إنتي، هو، هي) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/lexicon +3 | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
 | `arz.can.nomear-objetos` Perguntar e dizer o que é um objeto | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
-| `arz.gram.da-di` Demonstrativos depois do nome (الكتاب ده، الشنطة دي) | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · gramática 1 | — | — | — | falta |
+| `arz.gram.da-di` Demonstrativos depois do nome (الكتاب ده، الشنطة دي) | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/sayyid_ahwa, cairo/sayyid_ahwa_talab | — | só ouve |
 | `arz.can.falar-de-pertences` Perguntar de quem é algo e falar dos seus objetos | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.gram.bitaa` Posse com بتاع / بتاعة (e sufixos -i, -ak) | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · gramática 1 | — | — | — | falta |
 | `arz.can.dar-numeros` Dar e entender números de telefone, passaporte, quarto | A1 | kallimni-bishweesh · Módulo 3 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.can.marcar-horario` Perguntar as horas e marcar compromisso | A1 | kallimni-bishweesh · Módulo 3 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.gram.kam` كام: quanto, quantos (preço, hora) | A1 | kallimni-bishweesh · Módulo 3 · tópico 2 · gramática 1 | — | — | — | falta |
-| `arz.can.perguntar-preco` Perguntar o preço e falar de dinheiro | A1 | kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
-| `arz.can.fazer-compras-no-mercado` Comprar no supermercado (quantidade, embalagem) | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
-| `arz.gram.aayiz` عايز / عايزة + nome ou verbo: querer | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1 | — | — | — | falta |
+| `arz.can.perguntar-preco` Perguntar o preço e falar de dinheiro | A1 | kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | cairo/morador:sayyid | falta |
+| `arz.can.fazer-compras-no-mercado` Comprar no supermercado (quantidade, embalagem) | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/sayyid_ahwa_talab | — | só ouve |
+| `arz.gram.aayiz` عايز / عايزة + nome ou verbo: querer | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1 | — | cairo/sayyid_ahwa_talab | — | só ouve |
 | `arz.can.perguntar-onde-fica` Perguntar onde fica uma coisa | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.gram.fen` فين: onde (no fim da frase) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1 | — | — | — | falta |
 | `arz.gram.preposicoes-de-lugar` Preposições de lugar (جنب، قدام، ورا، فوق، تحت) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 2 | — | — | — | falta |
@@ -815,26 +827,26 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.can.perguntar-por-servicos` Perguntar por lugares e serviços (banco, farmácia, correio) | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
 | `arz.gram.fih` فيه / مفيش: há, não há | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · gramática 1 | — | — | — | falta |
 | `arz.can.falar-de-habitos` Falar de hábitos e rotina | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
-| `arz.gram.bi-presente` بـ + presente: hábito e ação em curso | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1 | — | — | — | falta |
+| `arz.gram.bi-presente` بـ + presente: hábito e ação em curso | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/lexicon +3 ≈ | — | ouve e diz |
 | `arz.can.contar-o-dia` Contar o programa do dia | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | sem forma |
-| `arz.gram.negacao-ma-sh` Negação ما…ش do verbo (مابشربش) | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · gramática 1 | — | — | — | falta |
+| `arz.gram.negacao-ma-sh` Negação ما…ش do verbo (مابشربش) | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/sayyid_ahwa | — | ouve e diz |
 | `arz.can.falar-do-trabalho` Perguntar e dizer a profissão | A1 | kallimni-bishweesh · Módulo 8 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
-| `arz.can.visitar-e-convidar` Fazer e receber visitas e convites | A1 | kallimni-bishweesh · Módulo 8 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
-| `arz.can.oferecer-e-aceitar` Oferecer, convidar, aceitar desculpas e sugerir presente | A1 | kallimni-bishweesh · Módulo 9 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
+| `arz.can.visitar-e-convidar` Fazer e receber visitas e convites | A1 | kallimni-bishweesh · Módulo 8 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/sayyid_ahwa_shai | — | só ouve |
+| `arz.can.oferecer-e-aceitar` Oferecer, convidar, aceitar desculpas e sugerir presente | A1 | kallimni-bishweesh · Módulo 9 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/sayyid_ahwa_talab | cairo/morador:sayyid | só ouve |
 | `arz.can.falar-de-gostos` Dar presentes e dizer do que gosta ou não | A1 | kallimni-bishweesh · Módulo 9 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
 | `arz.can.pedir-servico` Pedir serviço: táxi, reserva de trem | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
-| `arz.gram.futuro-ha` حـ + presente: futuro (حروح) | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · gramática 1 | — | — | — | falta |
-| `arz.can.pedir-comida` Pedir comida no restaurante | A1 | kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
+| `arz.gram.futuro-ha` حـ + presente: futuro (حروح) | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | — | ouve e diz |
+| `arz.can.pedir-comida` Pedir comida no restaurante | A1 | kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | cairo/morador:sayyid | falta |
 | `arz.can.conversa-simples-sobre-si` Sustentar conversa curta sobre si, família e necessidades do dia, criando frases próprias | A2 | actfl-2024 · Speaking · Intermediate Low (p. 17) | ACTFL Intermediate Low Speaking | — | — | sem forma |
 | `arz.can.negociar-no-khan` Pechinchar com bom humor no Khan el-Khalili | A2 | jogo-cairo · mercado (planejado) | ACTFL Intermediate Low Speaking* | — | — | falta |
 | `arz.hab.escuta-sem-legenda` Entender fala egípcia natural sem legenda nem transliteração (táxi, balcão, vizinho) | A1 | actfl-2024 · Listening · Novice/Intermediate | — | — | — | sem forma · fora do chat |
 | `arz.hab.entrevista-oral` Fazer uma entrevista oral cronometrada no formato OPI (aquecimento, sondagem, fechamento) | A2 | actfl-2024 · Speaking | ACTFL Novice High → Intermediate Low OPI | — | — | sem forma · fora do chat |
 
-## ar · versão ar-2026.12.1 · cidade: nenhuma ainda (planejada: cairo)
+## ar · versão ar-2026.12.1 · cidade: cairo
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `alif-baa-3` | 11 | 0 | 0 | 9 | 2 |
+| `alif-baa-3` | 11 | 8 | 1 | 0 | 2 |
 | `al-kitaab-1-3` | 19 | 0 | 0 | 0 | 19 |
 
 <details><summary>Fontes (obra, edição)</summary>
@@ -850,15 +862,15 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | Lição | Nível | Itens | No jogo | Cenas e moradores |
 |---|---|---:|---:|---|
 | `ar.licao.alif-baa-3-01` alif-baa-3 · Unidade 1 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-02` alif-baa-3 · Unidade 2 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-03` alif-baa-3 · Unidade 3 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-04` alif-baa-3 · Unidade 4 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-05` alif-baa-3 · Unidade 5 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-06` alif-baa-3 · Unidade 6 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-07` alif-baa-3 · Unidade 7 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-08` alif-baa-3 · Unidade 8 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-09` alif-baa-3 · Unidade 9 | A1 | 1 | 0 | — |
-| `ar.licao.alif-baa-3-10` alif-baa-3 · Unidade 10 | A1 | 1 | 0 | — |
+| `ar.licao.alif-baa-3-02` alif-baa-3 · Unidade 2 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-03` alif-baa-3 · Unidade 3 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-04` alif-baa-3 · Unidade 4 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-05` alif-baa-3 · Unidade 5 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-06` alif-baa-3 · Unidade 6 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-07` alif-baa-3 · Unidade 7 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-08` alif-baa-3 · Unidade 8 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-09` alif-baa-3 · Unidade 9 | A1 | 1 | 1 | — |
+| `ar.licao.alif-baa-3-10` alif-baa-3 · Unidade 10 | A1 | 1 | 1 | — |
 | `ar.licao.al-kitaab-1-3-01` al-kitaab-1-3 · Lição 1 · tema (gramática: gênero, nisba, interrogativos, artigo definido) | A1 | 2 | 0 | — |
 | `ar.licao.al-kitaab-1-3-02` al-kitaab-1-3 · Lição 2 · tema (gramática: pronomes, conjugação no plural, plurais) | A1 | 1 | 0 | — |
 | `ar.licao.al-kitaab-1-3-03` al-kitaab-1-3 · Lição 3 · tema (gramática: iḍāfa, pronomes possessivos, plurais femininos) | A1 | 2 | 0 | — |
@@ -877,15 +889,15 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
 | `ar.esc.alfabeto-visao-geral` Como funciona a escrita árabe (direita para a esquerda, letras ligadas, falado × formal) | A1 | alif-baa-3 · Unidade 1 | — | — | — | sem forma |
-| `ar.esc.alif-baa-u02` Ler e escrever: alif, bāʾ, tāʾ, thāʾ, vogais longas e curtas | A1 | alif-baa-3 · Unidade 2 | — | — | — | falta |
-| `ar.esc.alif-baa-u03` Ler e escrever: jīm (g no Cairo), ḥāʾ, khāʾ, sukūn | A1 | alif-baa-3 · Unidade 3 | — | — | — | falta |
-| `ar.esc.alif-baa-u04` Ler e escrever: hamza, dāl, dhāl, rāʾ, zāy e algarismos | A1 | alif-baa-3 · Unidade 4 | — | — | — | falta |
-| `ar.esc.alif-baa-u05` Ler e escrever: shadda, sīn, shīn, ṣād, ḍād | A1 | alif-baa-3 · Unidade 5 | — | — | — | falta |
-| `ar.esc.alif-baa-u06` Ler e escrever: tāʾ marbūṭa, ṭāʾ, ẓāʾ, ʿayn, ghayn | A1 | alif-baa-3 · Unidade 6 | — | — | — | falta |
-| `ar.esc.alif-baa-u07` Ler e escrever: fāʾ, qāf, kāf, lām, lām-alif | A1 | alif-baa-3 · Unidade 7 | — | — | — | falta |
-| `ar.esc.alif-baa-u08` Ler e escrever: mīm, nūn, hāʾ e formas da hamza | A1 | alif-baa-3 · Unidade 8 | — | — | — | falta |
-| `ar.esc.alif-baa-u09` Ler e escrever: artigo definido e hamzat al-waṣl | A1 | alif-baa-3 · Unidade 9 | — | — | — | falta |
-| `ar.esc.alif-baa-u10` Ler e escrever: alif maqṣūra e alif curto | A1 | alif-baa-3 · Unidade 10 | — | — | — | falta |
+| `ar.esc.alif-baa-u02` Ler e escrever: alif, bāʾ, tāʾ, thāʾ, vogais longas e curtas | A1 | alif-baa-3 · Unidade 2 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u03` Ler e escrever: jīm (g no Cairo), ḥāʾ, khāʾ, sukūn | A1 | alif-baa-3 · Unidade 3 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u04` Ler e escrever: hamza, dāl, dhāl, rāʾ, zāy e algarismos | A1 | alif-baa-3 · Unidade 4 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/lexicon +3 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u05` Ler e escrever: shadda, sīn, shīn, ṣād, ḍād | A1 | alif-baa-3 · Unidade 5 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u06` Ler e escrever: tāʾ marbūṭa, ṭāʾ, ẓāʾ, ʿayn, ghayn | A1 | alif-baa-3 · Unidade 6 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u07` Ler e escrever: fāʾ, qāf, kāf, lām, lām-alif | A1 | alif-baa-3 · Unidade 7 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +3 | — | ouve e diz |
+| `ar.esc.alif-baa-u08` Ler e escrever: mīm, nūn, hāʾ e formas da hamza | A1 | alif-baa-3 · Unidade 8 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u09` Ler e escrever: artigo definido e hamzat al-waṣl | A1 | alif-baa-3 · Unidade 9 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +4 | — | ouve e diz |
+| `ar.esc.alif-baa-u10` Ler e escrever: alif maqṣūra e alif curto | A1 | alif-baa-3 · Unidade 10 | — | cairo/hasan_minen ≈ | — | só ouve |
 | `ar.can.dizer-onde-mora` Dizer onde mora e de onde é (fuṣḥā, reconhecendo o egípcio) | A1 | al-kitaab-1-3 · Lição 1 · tema (gramática: gênero, nisba, interrogativos, artigo definido) | ACTFL Novice High Speaking* | — | — | sem forma |
 | `ar.gram.genero-e-nisba` Gênero do substantivo e adjetivo de origem (nisba) | A1 | al-kitaab-1-3 · Lição 1 · gramática | — | — | — | sem forma |
 | `ar.can.falar-de-si-e-da-casa` Falar de si e das tarefas de casa (fuṣḥā, reconhecendo o egípcio) | A1 | al-kitaab-1-3 · Lição 2 · tema (gramática: pronomes, conjugação no plural, plurais) | ACTFL Novice High Speaking* | — | — | sem forma |
