@@ -42,7 +42,8 @@ export function rondaDoMorador(def: Pick<NpcDef, 'id' | 'ronda'>): Ronda | null 
 
 /** Deslocamento de fase da rotina numa entrada: cada visita começa noutro ponto do laço (às vezes já andando). */
 export function faseDaEntrada(id: string, semente: number, ciclo: number): number {
-  if (!(ciclo > 0)) return 0
+  // semente 0 = fase canônica: todo mundo começa no primeiro ponto da ronda (robô, testes de história)
+  if (!(ciclo > 0) || !semente) return 0
   return sorteador((sementeDe(id) ^ Math.imul(semente >>> 0, 2654435761)) >>> 0)() * ciclo
 }
 

@@ -295,8 +295,9 @@ const freiburgBase: CityContent = {
         { node: 'jonas_mosaik', if: 'kroko:c2', done: 'mosaik:c1' },
         { node: 'jonas_mosaik2', if: ['mosaik:schluessel', 'mosaik:buch', 'mosaik:traube'], done: 'mosaik:c2' }] },
     { id: 'passant', curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.dar-e-entender-rotas-detalhadas', 'de.can.ler-avisos-e-placas-locais'], who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a', 
-      // passante de verdade (boneco simples, sem .glb): descansa no banco, vai olhar a barraca vermelha e volta
-      ronda: { pontos: [{ x: -40.5, z: 13.5 }, { x: -30, z: 4.5 }], velocidade: 1.0, parada: 9, paradas: [{ lugar: 'banco', olhar: { x: -36, z: 13 } }, { lugar: 'barraca', olhar: { x: -30, z: 0 }, dur: 7 }] },
+      // passante de verdade (boneco simples, sem .glb): olha o banco, vai até a grade do canal ver a água e volta
+      // (longe do start: não intercepta quem acabou de chegar à praça)
+      ronda: { pontos: [{ x: -40.5, z: 13.5 }, { x: -46, z: 16 }], velocidade: 1.0, parada: 9, paradas: [{ lugar: 'banco', olhar: { x: -36, z: 13 } }, { lugar: 'bachle', olhar: { x: -48.9, z: 16.5 }, dur: 7 }] },
       capitulos: [{ node: 'passant_kroko', if: 'kroko:gesehen', done: 'kroko:c3' }, { node: 'passant_dia', if: ['padaria', '!kroko:wette'], done: 'passant:dia', diario: true }, { node: 'passant_dia', if: ['padaria', 'kroko:c3'], done: 'passant:dia', diario: true }] },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
@@ -315,7 +316,9 @@ const freiburgBase: CityContent = {
     // Capítulo 4 (freiburg-cap4.ts): Nico (entregas de bicicleta), Selin (turno diário no café), Ana (fim da temporada).
     { id: 'nico', curriculo: ['de.can.falar-de-transporte', 'de.can.perguntar-e-dar-caminho', 'de.can.pedir-comida-e-bebida', 'de.can.falar-de-mobilidade-e-trajetos'], who: 'nico', node: 'nico_oi', done: 'nico:c1', capitulos: [{ node: 'nico_c2', if: 'nico:weg', done: 'nico:c2' }, { node: 'nico_c3', if: 'nico:sommer', done: 'nico:c3', outroDia: true }, { node: 'nico_c4', if: 'vogt:kiste', done: 'nico:c4', outroDia: true }, { node: 'nico_dia', if: ['nico:kaffeerad', '!periodo:noite'], done: 'nico:dia', diario: true }], at: { x: 12, z: 13 }, color: '#2f7a5a', modelo: 'player_m',
       // entregador: roda a cidade de bicicleta e para em cada ponto (padaria, Bächle, Fischbrunnen, feira)
-      ronda: { pontos: [{ x: -6, z: 19.5 }, { x: 0, z: 11 }, { x: 30, z: 11 }, { x: 42, z: 4 }, { x: 30, z: -1.5 }, { x: -20, z: -1.5 }, { x: -27, z: -3 }, { x: -35, z: -3 }, { x: -35, z: 6 }, { x: -20, z: 11 }], velocidade: 3.4, parada: 8 }, bicicleta: true },
+      // (começa no ponto dele, junto ao Fischbrunnen; para na porta da padaria olhando a vitrine da Hug)
+      ronda: { pontos: [{ x: 12, z: 13 }, { x: 30, z: 11 }, { x: 42, z: 4 }, { x: 30, z: -1.5 }, { x: -20, z: -1.5 }, { x: -27, z: -3 }, { x: -35, z: -3 }, { x: -35, z: 6 }, { x: -20, z: 11 }, { x: -6, z: 19.5 }, { x: 0, z: 11 }], velocidade: 3.4, parada: 8,
+        paradas: [{}, {}, {}, {}, {}, {}, {}, {}, {}, { lugar: 'entrega', olhar: { x: -6.6, z: 21.5 } }, {}] }, bicicleta: true },
     { id: 'selin', curriculo: ['de.can.pedir-comida-e-bebida', 'de.can.falar-de-trabalho-e-profissao', 'de.can.pedir-favor-e-resolver-mal-entendido', 'de.can.apresentar-lugar-ou-restaurante'], who: 'selin', node: 'selin_oi', done: 'selin:c1', capitulos: [{ node: 'selin_dia', if: ['selin:turno', '!periodo:noite'], done: 'selin:dia', diario: true }], at: { x: -2, z: -31 }, color: '#b0573a', modelo: 'player_f' },
     { id: 'ana', curriculo: ['de.can.falar-de-paises-e-linguas', 'de.can.perguntar-e-dar-caminho', 'de.can.pedir-informacao-e-ajuda', 'de.can.falar-de-festas-e-tradicoes'], who: 'ana', node: 'ana_oi', done: 'ana:c1', if: 'joris:abschied', capitulos: [{ node: 'ana_c2', if: 'ana:weg', done: 'ana:c2' }], at: { x: -19, z: 14 }, color: '#3a6ab0', modelo: 'base_young',
       // recém-chegada: anda devagar pela praça olhando o celular e os marcos

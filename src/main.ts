@@ -7,7 +7,7 @@ import { ORDERS } from './content/encomendas/index.ts'
 import { stationPanel } from './ui/trem.ts'
 import {
   CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, consultWord, useGloss, saveWordInGame, navigateToReference,
-  newGame, npcPos, nudge, setNpcFocus, setTarget, walkTo, step, grab, TALK_RADIUS, type Game,
+  newGame, npcPos, nudge, sementeDaEntrada, setNpcFocus, setTarget, walkTo, step, grab, TALK_RADIUS, type Game,
 } from './core/game.ts'
 import { emptyDiary } from './core/diario.ts'
 import { dist } from './core/map.ts'
@@ -720,7 +720,9 @@ function start(level: Level) {
   )
   // cada entrada encontra os moradores noutra fase da rotina; o robô (?bot=1) e `?semente=N` fixam a semente
   const sementeUrl = Number(new URLSearchParams(location.search).get('semente'))
-  if (bot || Number.isFinite(sementeUrl) && new URLSearchParams(location.search).has('semente')) ref.current.state.rotinaSemente = bot ? 0 : sementeUrl >>> 0
+  ref.current.state.rotinaSemente = bot ? 0
+    : new URLSearchParams(location.search).has('semente') && Number.isFinite(sementeUrl) ? sementeUrl >>> 0
+    : sementeDaEntrada(Date.now())
   const flags = ref.current.state.flags
   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
     if (!flags.includes(flag)) flags.push(flag)

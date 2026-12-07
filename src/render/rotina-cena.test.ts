@@ -8,7 +8,7 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { elenco } from '../content/elenco.ts'
 import { ORDERS } from '../content/encomendas/index.ts'
 import { cityOrderProps } from '../core/encomendas.ts'
-import { encerrarConversa, newGame, npcPos, npcRotina, step, type Game } from '../core/game.ts'
+import { encerrarConversa, newGame, npcPos, npcRotina, setNpcFocus, step, type Game } from '../core/game.ts'
 import { isBlocked } from '../core/map.ts'
 import type { Vec } from '../core/types.ts'
 import { createView, type View } from './scene.ts'
@@ -171,9 +171,9 @@ describe('rotina viva dos moradores na cena (#593)', () => {
     }
     expect(achou, 'Joris: parada com troca de gesto e caminhada até outro ponto').not.toBeNull()
     expect(achou!.parada).toBeGreaterThan(3)
-    // o passante não tem .glb: anda (mais de 8 m), vira e mexe o braço em vez de ficar estátua
+    // o passante não tem .glb: anda (mais de 4 m), vira e mexe o braço em vez de ficar estátua
     const xs = passantPos.map(p => p.x)
-    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(8)
+    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(4)
     expect(Math.max(...passantRumo) - Math.min(...passantRumo)).toBeGreaterThan(1)
     expect(Math.max(...passantBraco) - Math.min(...passantBraco)).toBeGreaterThan(0.1)
     expect(pior).toBeLessThan(0.05)
@@ -193,6 +193,8 @@ describe('rotina viva dos moradores na cena (#593)', () => {
     // o jogador chega ao lado dele (1,5 m, perpendicular ao trecho) e o núcleo abre a conversa onde ele está
     const lado = { x: r.pos.x - r.dir.z * 1.5, z: r.pos.z + r.dir.x * 1.5 }
     g.state.player = lado
+    // o jogador escolhe o Joris (toque nele / quadro de moradores) e o núcleo abre a conversa onde ele está
+    setNpcFocus(g, 'joris', false)
     step(g, dt); view.draw(g, dt)
     expect(g.state.phase).toBe('dialogo')
     expect(g.state.talking).toBe('joris')

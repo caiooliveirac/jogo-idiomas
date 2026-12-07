@@ -195,6 +195,8 @@ export interface Memory {
   interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
   now?: number
+  /** Semente da rotina viva desta entrada (main.ts sorteia por visita); 0/ausente = fase canônica (cada um no seu `at`). */
+  rotinaSemente?: number
   /** Relógio do mundo salvo (ms de calendário do jogo); sem ele, começa em `now`. */
   relogio?: number
   /** Instante real da sessão anterior (para as boas-vindas de quem sumiu). */
@@ -316,7 +318,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     state: {
       level, phase: 'explorar', t: 0,
       player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], lena, hugWork: 0,
-      rotinaSemente: sementeDaEntrada(memory.now), npcPausa: {}, conversaCom: null,
+      rotinaSemente: memory.rotinaSemente ?? 0, npcPausa: {}, conversaCom: null,
       boat, node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
       boats: [], carrying: boatCaught, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
@@ -559,6 +561,7 @@ export function npcPos(g: Game, id: string): Vec {
   }
   if (g.city.lostItem && id === 'lena') return g.state.lena
   const npc = g.city.npcs.find(n => n.id === id)
+  // quem trabalha no balcão (Frau Hug na rua) está onde a circulação de trabalho o põe agora
   if (npc) return npc.ronda ? npcRotina(g, id)!.pos : npc.work ? trabalho(npc.at, g.state.hugWork).pos : npc.at
   return g.city.spots?.find(sp => sp.id === id)?.at
     ?? g.state.player
@@ -1510,6 +1513,14 @@ function exploreStep(g: Game, dt: number) {
     if (s.convite) break
     // posição viva (rotina): dá para abordar quem está andando, onde ele está desenhado
     if (s.closedNear === n.id || !near(npcPos(g, n.id))) continue
+    // longe do seu ponto de sempre (andando ou parado noutra parada da rotina), o morador só para se o jogador
+    // o escolheu (toque/quadro) ou vai até onde ele está: cruzar o caminho de alguém não abre conversa sozinho
+    const viva = n.ronda ? npcRotina(g, n.id) : null
+    if (viva && (viva.andando || dist(viva.pos, n.at) > 0.5) && s.activeNpcFocus !== n.id) {
+      const destino = s.route.at(-1) ?? s.target
+      // tocar nele (destino a menos de 1,2 m de onde ele está) conta como escolher
+      if (!destino || dist(destino, viva.pos) >= 1.2) continue
+    }
     if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
     // Perseguindo ou devolvendo o barquinho da Lena: ninguém mais interrompe (só quem o jogador escolheu).
     if (s.activeNpcFocus !== n.id && (s.carrying || (s.boat === 'fugindo' && s.flags.includes('ajudando')))) continue
