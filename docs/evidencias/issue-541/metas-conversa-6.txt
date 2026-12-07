@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs cairo --eixo conversa --minimo 6
+
+Cairo · Shari' al-Muizz · moradores na conversa livre: 6 / 6 ✓ bateu, pare aqui

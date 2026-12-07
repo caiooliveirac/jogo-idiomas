@@ -1,0 +1,29 @@
+
+> metas
+> node scripts/metas.mjs cairo
+
+
+Cairo · Shari' al-Muizz (cairo): 1/11 metas batidas
+  · céu, luz e chão próprios                              0 / 3
+  · ruas nomeadas                                         0 / 3
+  · área caminhável (m²)                               4416 / 15000
+  · fachadas figurantes (casario com o kit da cidade)      0 / 24
+  · moradores com corpo do elenco                         6 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek
+  ✓ moradores na conversa livre                           6 / 6
+  · missões (fios do caderno)                             0 / 8
+  · prédios realistas (modelo próprio)                    0 / 8  (motor visual)
+  · variações do kit de casario                           0 / 12  (motor visual)
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: ahwa-sayyid
+  → próximo: cairo-npcs-9 [mission, grupo cairo:gente]
+  → próximo: cairo-interiores-2 [motor, grupo cairo:motor]
+  → próximo: cairo-area-8416 [mission, grupo cairo:mapa]
+  → próximo: cairo-ambiente-3 [mission, grupo ambiente]
+  → próximo: cairo-ruas-1 [mission, grupo cairo:mapa]
+  → próximo: cairo-fachadas-8 [mission, grupo cairo:mapa]
+  → próximo: cairo-missoes-2 [mission, grupo cairo:gente]
+  → próximo: cairo-marcos-2 [motor, grupo cairo:motor]
+  → próximo: cairo-kit-6 [motor, grupo cairo:motor]
+  → próximo: cairo-enfeites-3 [motor, grupo cairo:motor]
