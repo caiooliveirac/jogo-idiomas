@@ -634,7 +634,7 @@ const listas: Record<string, ListaAlvo | null | 'carregando'> = {}
 function listaDe(lang: string): ListaAlvo | null {
   if (!temLista(lang)) return null
   const l = listas[lang]
-  if (l === undefined) { listas[lang] = 'carregando'; void carregarLista(lang).then(x => { listas[lang] = x }) }
+  if (l === undefined) { listas[lang] = 'carregando'; void carregarLista(lang).then(x => { listas[lang] = x; painel.redesenhar() }) }
   return l && l !== 'carregando' ? l : null
 }
 const praticaEl = document.querySelector('#pratica-painel') as HTMLElement

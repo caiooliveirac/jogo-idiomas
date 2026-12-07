@@ -171,6 +171,8 @@ export interface Painel {
   fechar(): boolean
   aberto(): boolean
   abrirMenu(aba?: Aba): void
+  /** Redesenha a aba aberta (ex.: a lista-alvo terminou de baixar). */
+  redesenhar(): void
 }
 
 export function createPainel(o: PainelOpts): Painel {
@@ -307,6 +309,7 @@ export function createPainel(o: PainelOpts): Painel {
 
   return {
     aberto, fechar, abrirMenu,
+    redesenhar() { const g = o.getGame(); if (g && !menu.hidden) desenharAba(g) },
     tecla(e) {
       const k = e.key.toLowerCase()
       const g = o.getGame()
