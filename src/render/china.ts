@@ -15,6 +15,14 @@ const VERMELHO = '#a92c24', MADEIRA_ESCURA = '#47251d', MADEIRA = '#7b4d2f'
 const TELHA = '#343a40', CUME = '#22262b', DOURADO = '#c99a3b', PAPEL = '#efe5cf'
 const LANTERNA = '#d63327'
 
+/** Lado da fachada (0 = +z, 1 = +x, 2 = −z, 3 = −x): a `frente` explícita do mapa manda;
+ * senão, o lado da rua (entrada.ts). Sem isto, a fileira contínua da Beiyuanmen (w > d) cairia no
+ * palpite norte/sul de `streetSide` e esconderia placa, treliça e lanternas entre os vizinhos. */
+function ladoDaFrente(b: Box): number {
+  if (b.frente) return { '+z': 0, '+x': 1, '-z': 2, '-x': 3 }[b.frente]
+  return (4 + Math.round(sideAngle[streetSide(b)] / (Math.PI / 2))) % 4
+}
+
 function instanciar(group: THREE.Group, partes: { m: THREE.Matrix4; c: string }[]) {
   if (!partes.length) return
   const mesh = new THREE.InstancedMesh(unit, new THREE.MeshStandardMaterial({ roughness: 0.85 }), partes.length)
@@ -268,7 +276,7 @@ export function lojaXian(b: Box, group: THREE.Group) {
   const partes: { m: THREE.Matrix4; c: string }[] = []
   const pose = new THREE.Object3D()
   const altura = wallHeight(b)
-  const lado = (4 + Math.round(sideAngle[streetSide(b)] / (Math.PI / 2))) % 4
+  const lado = ladoDaFrente(b)
   const angulo = lado * Math.PI / 2, nx = Math.sin(angulo), nz = Math.cos(angulo)
   const largura = lado % 2 ? b.d : b.w, fundo = lado % 2 ? b.w : b.d
   const posMundo = (x: number, y: number, fora: number) =>
@@ -363,7 +371,7 @@ export function quiosque(b: Box, group: THREE.Group) {
   }
   p(b.x, altura - 0.18, b.z, b.w, 0.22, b.d, MADEIRA_ESCURA)
 
-  const lado = (4 + Math.round(sideAngle[streetSide(b)] / (Math.PI / 2))) % 4
+  const lado = ladoDaFrente(b)
   const angulo = lado * Math.PI / 2, nx = Math.sin(angulo), nz = Math.cos(angulo)
   const largura = lado % 2 ? b.d : b.w, fundo = lado % 2 ? b.w : b.d
   pose.rotation.set(0, angulo, 0)
@@ -446,7 +454,7 @@ export function mesquitaXian(b: Box, group: THREE.Group) {
   p(b.x, 0.3, b.z, b.w + 0.3, 0.6, b.d + 0.3, PEDRA)
 
   // portal na fachada da rua
-  const lado = (4 + Math.round(sideAngle[streetSide(b)] / (Math.PI / 2))) % 4
+  const lado = ladoDaFrente(b)
   const angulo = lado * Math.PI / 2, nx = Math.sin(angulo), nz = Math.cos(angulo)
   const largura = lado % 2 ? b.d : b.w, fundo = lado % 2 ? b.w : b.d
   const naFrente = (x: number, fora: number) => ({ x: b.x + x * nz + (fundo / 2 + fora) * nx, z: b.z - x * nx + (fundo / 2 + fora) * nz })

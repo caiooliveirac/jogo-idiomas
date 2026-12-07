@@ -24,4 +24,18 @@ describe('missão paomo', () => {
     expect(m).toBeDefined()
     expect([m!.node, ...(m!.capitulos ?? []).map(c => c.node)]).toContain('laoma_paomo')
   })
+  it('pinyin do A1 bate com o hanzi: 二十块 é èrshí kuài (20), nunca èrshíwǔ (二十五, 25)', () => {
+    const pares: Array<[de: string, pt: string]> = []
+    for (const id of Object.keys(PAOMO.A1)) {
+      const n = PAOMO.A1[id]
+      pares.push(...n.lines.map(l => [l.de, l.pt] as [string, string]))
+      for (const c of n.choices) pares.push([c.de, c.pt], ...(c.reply ?? []).map(l => [l.de, l.pt] as [string, string]))
+    }
+    const vinte = pares.filter(([de]) => de.includes('二十块'))
+    expect(vinte.length).toBeGreaterThan(0)
+    for (const [de, pt] of vinte) {
+      expect(pt, de).toMatch(/èrshí kuài/i)
+      expect(pt, de).not.toMatch(/èrshíwǔ/i)
+    }
+  })
 })

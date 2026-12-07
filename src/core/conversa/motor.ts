@@ -5,6 +5,7 @@
 import type { EvidenciaNivel, ItemCurriculo } from '../curriculo.ts'
 import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
+import { segmentar } from '../segmentar.ts'
 import { normalizar } from './escrita.ts'
 import type { Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 
@@ -229,7 +230,20 @@ function juntar(lista: string[], novos: string[], teto: number) {
 }
 
 const TETO_LEMBRANCAS = 40
-const palavras = (t: string) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9\u3040-\u9fff]+/).filter(w => w.length >= 3))
+/** Palavras-chave para a pertin\u00eancia de lembran\u00e7as. Em mandarim (`lang: 'zh'`), o bloco CJK inteiro
+ * n\u00e3o \u00e9 palavra: o Intl.Segmenter('zh') separa (\u6211\u8981|\u4e00\u4e2a|\u7f8a\u8089|\u6ce1|\u998d) e o peda\u00e7o de 1 hanzi \u00e9 gram\u00e1tica.
+ * Sem o idioma, fica o comportamento antigo (blocos de \u22653 letras), que vale para de/fr/ja. */
+const palavras = (t: string, lang?: string) => {
+  const norm = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const out = new Set<string>()
+  for (const run of norm.split(/[^a-z0-9\u3040-\u9fff]+/)) {
+    if (!run) continue
+    if (lang === 'zh' && /[\u4e00-\u9fff]/.test(run)) {
+      for (const w of segmentar(run, 'zh')) if (w.length >= 2) out.add(w)
+    } else if (run.length >= 3) out.add(run)
+  }
+  return out
+}
 
 /**
  * Aplica o que o turno trouxe para a relação: lembranças novas (com origem), correções, promessas cumpridas,
@@ -280,11 +294,11 @@ export function resumoRelacao(m: MemoriaNpc): string {
  * Só as lembranças pertinentes para este turno: importância, assunto que o jogador acabou de puxar,
  * promessa aberta e se já foi mencionada há pouco (para não repetir). Teto pequeno: contexto curto.
  */
-export function lembrancasPertinentes(lembrancas: readonly Lembranca[], entrada: string, assunto: string, turnoAtual: number, teto = 6): Lembranca[] {
-  const chave = palavras(`${entrada} ${assunto}`)
+export function lembrancasPertinentes(lembrancas: readonly Lembranca[], entrada: string, assunto: string, turnoAtual: number, teto = 6, lang?: string): Lembranca[] {
+  const chave = palavras(`${entrada} ${assunto}`, lang)
   const nota = (l: Lembranca) => {
     let n = l.importancia * 2
-    for (const w of palavras(l.texto)) if (chave.has(w)) n += 3
+    for (const w of palavras(l.texto, lang)) if (chave.has(w)) n += 3
     if (l.tipo === 'prometeu' && l.estado === 'aberta') n += 3
     if (turnoAtual - l.mencionadaEm <= 3) n -= 4
     return n

@@ -134,4 +134,34 @@ describe("arquitetura chinesa de Xi'an (greybox)", () => {
     expect(Math.min(...geos.map(g => g.parameters.radiusTop))).toBeLessThan(0.1)
     expect(geos.every(g => g.parameters.radialSegments === 8)).toBe(true)
   })
+
+  it('frente explícita manda na fachada: fileira oeste da Beiyuanmen olha para a rua (+x), não para o vizinho', () => {
+    // w > d e z > 0 fariam streetSide palpitar 'north'; a frente '+x' do mapa é que vale
+    const b: Box = { x: -8.5, z: 25.5, w: 8, d: 7, floors: 2, color: '#7d807d', kind: 'loja-xian', frente: '+x' }
+    expect(streetSide(b)).toBe('north') // o palpite que escondia a fachada entre os vizinhos
+    const g = montar(lojaXian, b)
+    const lanternas = g.children.filter(o => o.type === 'Group')
+    expect(lanternas).toHaveLength(2)
+    for (const l of lanternas) {
+      expect(l.position.x).toBeGreaterThan(b.x + b.w / 2) // além da face leste, que dá para a rua
+      expect(Math.abs(l.position.z - b.z)).toBeLessThan(b.d / 2)
+    }
+  })
+
+  it('casario e bocas da viela em xian-mapa: toda frente explícita tem lanternas desse lado', async () => {
+    const { xianMapa } = await import('../content/xian-mapa.ts')
+    const comFrente = xianMapa.boxes.filter(b => b.kind === 'loja-xian' && !b.name && b.frente)
+    expect(comFrente.length).toBeGreaterThanOrEqual(15) // 7 oeste + 6 leste + 2 bocas da viela
+    const n = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] } as const
+    for (const b of comFrente) {
+      const [nx, nz] = n[b.frente!]
+      const g = montar(lojaXian, b)
+      const lanternas = g.children.filter(o => o.type === 'Group')
+      expect(lanternas, JSON.stringify(b)).toHaveLength(2)
+      for (const l of lanternas) {
+        const proj = (l.position.x - b.x) * nx + (l.position.z - b.z) * nz
+        expect(proj, `${b.frente} em (${b.x}, ${b.z})`).toBeGreaterThan(0)
+      }
+    }
+  })
 })

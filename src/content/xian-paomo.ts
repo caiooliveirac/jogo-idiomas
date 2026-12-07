@@ -70,7 +70,7 @@ function cenas(n: Level): Dialog {
       { // errada: acha caro sem motivo; ele reformula mostrando o QR
         de: '太贵了！', pt: por('«Tài guì le!» Caro demais!', 'Caro demais!', 'Caro demais!'), ok: false,
         reply: [diz('laoma', {
-          A1: ['不贵！二十块。你扫码吧！', '«Bú guì! Èrshíwǔ kuài. Nǐ sǎo mǎ ba!» Não é caro! 20 yuan. Escaneia o QR!'],
+          A1: ['不贵！二十块。你扫码吧！', '«Bú guì! Èrshí kuài. Nǐ sǎo mǎ ba!» Não é caro! 20 yuan. Escaneia o QR!'],
           A2: ['不贵不贵！肉很多，二十块。你扫码吧！', 'Não é caro, não! Tem muita carne, 20 yuan. Escaneia o QR!'],
           B1: ['哈哈，不贵！肉多，汤也好，二十块很便宜了。你扫码吧！', 'Haha, não é caro! Muita carne, caldo bom: 20 yuan é barato. Escaneia o QR!'],
         })],
