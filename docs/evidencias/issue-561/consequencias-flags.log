@@ -1,0 +1,12 @@
+== tarek:saydaliyya ==
+tarek:saydaliyya
+  grava: cairo/A1/tarek_saydaliyya_shughl (tarek), cairo/A2/tarek_saydaliyya_shughl (tarek), cairo/B1/tarek_saydaliyya_shughl (tarek)
+  reage: cairo/A1/zeinab_sabil (zeinab), cairo/A2/zeinab_sabil (zeinab), cairo/B1/zeinab_sabil (zeinab)
+== zeinab:sabil ==
+zeinab:sabil
+  grava: cairo/A1/zeinab_sabil_tariq (zeinab), cairo/A2/zeinab_sabil_tariq (zeinab), cairo/B1/zeinab_sabil_tariq (zeinab)
+  reage: cairo/A1/hoda_kushari (hoda), cairo/A2/hoda_kushari (hoda), cairo/B1/hoda_kushari (hoda)
+== hoda:kushari ==
+hoda:kushari
+  grava: cairo/A1/hoda_kushari_hisab (hoda), cairo/A2/hoda_kushari_hisab (hoda), cairo/B1/hoda_kushari_hisab (hoda)
+  reage: cairo/A1/zeinab_sabil (zeinab), cairo/A2/zeinab_sabil (zeinab), cairo/B1/zeinab_sabil (zeinab)

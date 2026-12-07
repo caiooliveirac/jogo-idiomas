@@ -19,9 +19,9 @@ describe('Cairo: telemetria do validador de conteúdo', () => {
     expect(c).toBeDefined()
   })
 
-  // Cairo (#309): Ḥasan e ʿAmm Sayyid; (#483) + Salma, Nadia e Karim; (#544) + Dr. Tarek = 6 moradores, sem figurante parado e ainda sem voz gravada
+  // Cairo (#309): Ḥasan e ʿAmm Sayyid; (#483) + Salma, Nadia e Karim; (#544) + Dr. Tarek; (#561) + Zeinab e Hoda = 8 moradores, sem figurante parado e ainda sem voz gravada
   it('moradores, figurantes e clipes', () => {
-    expect(c!.npcsUteis).toBe(6)
+    expect(c!.npcsUteis).toBe(8)
     expect(c!.figurantes).toBe(0)
     expect(c!.clipesTotais).toBeGreaterThan(0)
     expect(c!.clipesComMp3).toBe(0)

@@ -185,9 +185,10 @@ describe('missão saydaliyya: o 6º morador do Cairo (#544)', () => {
     expect(papeis[NPC].altura).toBe(1.72)
     expect(papeis[NPC].jeito).toBe('idoso')
     expect(readFileSync(new URL('../../public/modelos/base_old.glb', import.meta.url)).byteLength).toBeGreaterThan(0)
-    // distinto dos outros 5 moradores do Cairo
+    // distinto dos outros moradores do Cairo (#561: agora 8 corpos distintos, os 6 primeiros seguem distintos)
     const modelos = cairo.npcs.map(n => n.modelo!)
-    expect(new Set(modelos).size).toBe(6)
+    expect(new Set(modelos.slice(0, 6)).size).toBe(6)
+    expect(new Set(modelos).size).toBe(cairo.npcs.length)
     expect(modelos.filter(m => m === 'base_old').length).toBe(1)
   })
 
@@ -307,12 +308,13 @@ describe('missão saydaliyya: o 6º morador do Cairo (#544)', () => {
     expect(casos).toBeGreaterThanOrEqual(3 * 2 * 9 * 6)
   })
 
-  it('ficha de conversa livre do Dr. Tarek existe e é do mapa; metas npcs = 6 e conversa = 6', () => {
+  it('ficha de conversa livre do Dr. Tarek existe e é do mapa; metas npcs ≥ 6 e conversa = 6', () => {
     expect(FICHAS.cairo[NPC]).toBeDefined()
     expect(FICHAS.cairo[NPC].cadencia).toBe('lacônico')
     expect(FICHAS.cairo[NPC].encontros).toEqual([{ com: 'hasan', hora: 10 }])
     const r = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
-    expect(r.npcs).toBe(6)
+    // #561: o eixo npcs subiu para 8 (Zeinab e Hoda); a conversa livre segue 6 (sem ficha nova).
+    expect(r.npcs).toBeGreaterThanOrEqual(6)
     expect(r.conversa).toBe(6)
     expect(r.nomes.npcs).toContain(NPC)
   })

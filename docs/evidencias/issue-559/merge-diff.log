@@ -1,0 +1,19 @@
+HEAD: 091057330e3c650713eb9f93b62e1aeaa9b9e52d
+BASE: cba3455286f02eabf8064951ecf986a1530fab21
+is-ancestor: 0 (ok)
+ docs/curriculo/matriz-ar.md                 |  18 +-
+ docs/curriculo/matriz-arz.md                |  82 +--
+ public/voz/manifest/cairo.json              | 820 ++++++++++++++++++++++++++++
+ scripts/dados/regua/arz.json                |   4 +-
+ src/content/cairo-elenco.ts                 |  61 +++
+ src/content/cairo-kushari.ts                | 145 +++++
+ src/content/cairo-sabil.ts                  | 156 ++++++
+ src/content/cairo.ts                        |  33 +-
+ src/core/cairo-conteudo.test.ts             |   4 +-
+ src/core/cairo-mapa.test.ts                 |   4 +-
+ src/core/cairo-moradores-8.test.ts          | 529 ++++++++++++++++++
+ src/core/conversa/cairo-revisao-541.test.ts |  10 +-
+ src/core/conversa/cairo.test.ts             |   5 +-
+ src/core/saydaliyya.test.ts                 |  10 +-
+ src/core/validar-entrega.test.ts            |   2 +-
+ 15 files changed, 1812 insertions(+), 71 deletions(-)

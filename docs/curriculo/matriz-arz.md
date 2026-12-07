@@ -6,9 +6,9 @@ Legenda e regras: [matriz.md](matriz.md).
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `kallimni-bishweesh` | 35 | 23 | 7 | 4 | 1 |
+| `kallimni-bishweesh` | 35 | 27 | 5 | 2 | 1 |
 | `actfl-2024` | 3 | 0 | 0 | 0 | 3 |
-| `jogo-cairo` | 20 | 10 | 7 | 3 | 0 |
+| `jogo-cairo` | 20 | 12 | 7 | 1 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -30,59 +30,59 @@ Legenda e regras: [matriz.md](matriz.md).
 | `arz.licao.kallimni-bishweesh-03-02` kallimni-bishweesh · Módulo 3 · tópico 2 | A1 | 2 | 2 | cairo/karim_raqam_waqt, cairo/morador:karim, cairo/karim_raqam |
 | `arz.licao.kallimni-bishweesh-04-01` kallimni-bishweesh · Módulo 4 · tópico 1 | A1 | 1 | 1 | cairo/nadia_souk_hisab, cairo/morador:sayyid, cairo/morador:nadia |
 | `arz.licao.kallimni-bishweesh-04-02` kallimni-bishweesh · Módulo 4 · tópico 2 | A1 | 2 | 2 | cairo/nadia_souk, cairo/morador:nadia |
-| `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 3 | — |
+| `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 3 | cairo/zeinab_sabil, cairo/morador:zeinab |
 | `arz.licao.kallimni-bishweesh-05-02` kallimni-bishweesh · Módulo 5 · tópico 2 | A1 | 1 | 0 | — |
-| `arz.licao.kallimni-bishweesh-06-01` kallimni-bishweesh · Módulo 6 · tópico 1 | A1 | 2 | 1 | — |
+| `arz.licao.kallimni-bishweesh-06-01` kallimni-bishweesh · Módulo 6 · tópico 1 | A1 | 2 | 2 | cairo/zeinab_sabil_tariq, cairo/morador:zeinab |
 | `arz.licao.kallimni-bishweesh-06-02` kallimni-bishweesh · Módulo 6 · tópico 2 | A1 | 2 | 2 | cairo/tarek_saydaliyya, cairo/morador:tarek |
 | `arz.licao.kallimni-bishweesh-07-01` kallimni-bishweesh · Módulo 7 · tópico 1 | A1 | 2 | 2 | — |
-| `arz.licao.kallimni-bishweesh-07-02` kallimni-bishweesh · Módulo 7 · tópico 2 | A1 | 2 | 1 | — |
+| `arz.licao.kallimni-bishweesh-07-02` kallimni-bishweesh · Módulo 7 · tópico 2 | A1 | 2 | 1 | cairo/hoda_kushari_hisab, cairo/morador:hoda |
 | `arz.licao.kallimni-bishweesh-08-01` kallimni-bishweesh · Módulo 8 · tópico 1 | A1 | 1 | 1 | cairo/tarek_saydaliyya_shughl, cairo/morador:tarek |
 | `arz.licao.kallimni-bishweesh-08-02` kallimni-bishweesh · Módulo 8 · tópico 2 | A1 | 1 | 1 | — |
 | `arz.licao.kallimni-bishweesh-09-01` kallimni-bishweesh · Módulo 9 · tópico 1 | A1 | 1 | 1 | cairo/morador:sayyid |
-| `arz.licao.kallimni-bishweesh-09-02` kallimni-bishweesh · Módulo 9 · tópico 2 | A1 | 1 | 1 | — |
+| `arz.licao.kallimni-bishweesh-09-02` kallimni-bishweesh · Módulo 9 · tópico 2 | A1 | 1 | 1 | cairo/hoda_kushari_hisab, cairo/morador:hoda |
 | `arz.licao.kallimni-bishweesh-10-01` kallimni-bishweesh · Módulo 10 · tópico 1 | A1 | 2 | 1 | — |
-| `arz.licao.kallimni-bishweesh-10-02` kallimni-bishweesh · Módulo 10 · tópico 2 | A1 | 1 | 0 | cairo/morador:sayyid |
+| `arz.licao.kallimni-bishweesh-10-02` kallimni-bishweesh · Módulo 10 · tópico 2 | A1 | 1 | 1 | cairo/hoda_kushari, cairo/hoda_kushari_hisab, cairo/morador:sayyid, cairo/morador:hoda |
 | `arz.licao.actfl-2024-17` actfl-2024 · Speaking · Intermediate Low (p. 17) | A2 | 1 | 0 | — |
-| `arz.licao.jogo-cairo-00` jogo-cairo · mercado (planejado) | A2 | 20 | 17 | — |
+| `arz.licao.jogo-cairo-00` jogo-cairo · mercado (planejado) | A2 | 20 | 19 | — |
 | `arz.licao.actfl-2024-00` actfl-2024 · Listening · Novice/Intermediate | A1 | 2 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
-| `arz.pron.sons-faringais` Ouvir e dizer ʿayn (ع) e ḥāʾ (ح) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa: os sons aparecem desde o primeiro cumprimento) | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +12 ≈ | cairo/sayyid_ahwa, cairo/sayyid_ahwa_shai | ouve e diz |
-| `arz.pron.g-e-hamza-do-cairo` Pronúncia do Cairo: ج = g e ق = hamza (ʾ) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa) | — | cairo/hasan_minen_abuya, cairo/lexicon, cairo/nadia_souk +7 | cairo/sayyid_ahwa_talab, cairo/sayyid_ahwa_shai, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
+| `arz.pron.sons-faringais` Ouvir e dizer ʿayn (ع) e ḥāʾ (ح) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa: os sons aparecem desde o primeiro cumprimento) | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +16 ≈ | cairo/sayyid_ahwa, cairo/sayyid_ahwa_shai | ouve e diz |
+| `arz.pron.g-e-hamza-do-cairo` Pronúncia do Cairo: ج = g e ق = hamza (ʾ) | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 (leitura nossa) | — | cairo/hasan_minen_abuya, cairo/hoda_kushari, cairo/hoda_kushari_hisab +10 | cairo/sayyid_ahwa_talab, cairo/sayyid_ahwa_shai, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
 | `arz.can.cumprimentar` Cumprimentar, responder e pedir desculpas | A1 | kallimni-bishweesh · Módulo 1 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen, cairo/lexicon, cairo/sayyid_ahwa | cairo/sayyid_ahwa, cairo/hasan_minen, cairo/morador:hasan | só ouve |
 | `arz.can.apresentar-se` Dizer o nome e a nacionalidade | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hasan_minen, cairo/tarek_saydaliyya_shughl | cairo/hasan_minen, cairo/morador:hasan | ouve e diz |
-| `arz.gram.nisba` Nacionalidade com -i / -iyya (برازيلي / برازيلية) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +5 | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
-| `arz.gram.pronomes` Pronomes pessoais (أنا، إنت، إنتي، هو، هي) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/karim_raqam +9 | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
+| `arz.gram.nisba` Nacionalidade com -i / -iyya (برازيلي / برازيلية) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +9 | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
+| `arz.gram.pronomes` Pronomes pessoais (أنا، إنت، إنتي، هو، هي) | A1 | kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/hoda_kushari +13 | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/morador:hasan | ouve e diz |
 | `arz.can.nomear-objetos` Perguntar e dizer o que é um objeto | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/lexicon, cairo/nadia_souk, cairo/salma_shanta +1 | cairo/salma_shanta_kitab, cairo/morador:salma | ouve e diz |
-| `arz.gram.da-di` Demonstrativos depois do nome (الكتاب ده، الشنطة دي) | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/karim_raqam, cairo/karim_raqam_waqt +9 | cairo/salma_shanta_kitab, cairo/morador:salma | ouve e diz |
-| `arz.can.falar-de-pertences` Perguntar de quem é algo e falar dos seus objetos | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/salma_shanta, cairo/salma_shanta_kitab | cairo/salma_shanta, cairo/salma_shanta_kitab, cairo/morador:salma | ouve e diz |
-| `arz.gram.bitaa` Posse com بتاع / بتاعة (e sufixos -i, -ak) | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · gramática 1 | — | cairo/lexicon, cairo/salma_shanta, cairo/salma_shanta_kitab +2 | cairo/salma_shanta, cairo/salma_shanta_kitab, cairo/morador:salma | ouve e diz |
-| `arz.can.dar-numeros` Dar e entender números de telefone, passaporte, quarto | A1 | kallimni-bishweesh · Módulo 3 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/lexicon | cairo/karim_raqam, cairo/morador:karim | ouve e diz |
+| `arz.gram.da-di` Demonstrativos depois do nome (الكتاب ده، الشنطة دي) | A1 | kallimni-bishweesh · Módulo 2 · tópico 1 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/hoda_kushari, cairo/hoda_kushari_hisab +12 | cairo/salma_shanta_kitab, cairo/morador:salma | ouve e diz |
+| `arz.can.falar-de-pertences` Perguntar de quem é algo e falar dos seus objetos | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hoda_kushari, cairo/salma_shanta, cairo/salma_shanta_kitab | cairo/salma_shanta, cairo/salma_shanta_kitab, cairo/morador:salma | ouve e diz |
+| `arz.gram.bitaa` Posse com بتاع / بتاعة (e sufixos -i, -ak) | A1 | kallimni-bishweesh · Módulo 2 · tópico 2 · gramática 1 | — | cairo/hoda_kushari, cairo/lexicon, cairo/salma_shanta +4 | cairo/salma_shanta, cairo/salma_shanta_kitab, cairo/morador:salma | ouve e diz |
+| `arz.can.dar-numeros` Dar e entender números de telefone, passaporte, quarto | A1 | kallimni-bishweesh · Módulo 3 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/lexicon +1 | cairo/karim_raqam, cairo/morador:karim | ouve e diz |
 | `arz.can.marcar-horario` Perguntar as horas e marcar compromisso | A1 | kallimni-bishweesh · Módulo 3 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/karim_raqam, cairo/karim_raqam_waqt | cairo/karim_raqam_waqt, cairo/morador:karim | ouve e diz |
-| `arz.gram.kam` كام: quanto, quantos (preço, hora) | A1 | kallimni-bishweesh · Módulo 3 · tópico 2 · gramática 1 | — | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/lexicon +1 | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/morador:karim | ouve e diz |
-| `arz.can.perguntar-preco` Perguntar o preço e falar de dinheiro | A1 | kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/lexicon, cairo/nadia_souk_hisab | cairo/nadia_souk_hisab, cairo/morador:sayyid, cairo/morador:nadia | ouve e diz |
-| `arz.can.fazer-compras-no-mercado` Comprar no supermercado (quantidade, embalagem) | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/karim_raqam, cairo/lexicon, cairo/nadia_souk +5 | cairo/nadia_souk, cairo/morador:nadia | ouve e diz |
-| `arz.gram.aayiz` عايز / عايزة + nome ou verbo: querer | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1 | — | cairo/karim_raqam, cairo/lexicon, cairo/nadia_souk +4 | cairo/nadia_souk, cairo/morador:nadia | ouve e diz |
-| `arz.can.perguntar-onde-fica` Perguntar onde fica uma coisa | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/tarek_saydaliyya | — | ouve e diz |
-| `arz.gram.fen` فين: onde (no fim da frase) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1 | — | cairo/tarek_saydaliyya | — | ouve e diz |
-| `arz.gram.preposicoes-de-lugar` Preposições de lugar (جنب، قدام، ورا، فوق، تحت) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 2 | — | cairo/karim_raqam, cairo/salma_shanta, cairo/tarek_saydaliyya | — | só ouve |
+| `arz.gram.kam` كام: quanto, quantos (preço, hora) | A1 | kallimni-bishweesh · Módulo 3 · tópico 2 · gramática 1 | — | cairo/hoda_kushari_hisab, cairo/karim_raqam, cairo/karim_raqam_waqt +3 | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/morador:karim | ouve e diz |
+| `arz.can.perguntar-preco` Perguntar o preço e falar de dinheiro | A1 | kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hoda_kushari_hisab, cairo/lexicon, cairo/nadia_souk_hisab +1 | cairo/nadia_souk_hisab, cairo/morador:sayyid, cairo/morador:nadia | ouve e diz |
+| `arz.can.fazer-compras-no-mercado` Comprar no supermercado (quantidade, embalagem) | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/hoda_kushari, cairo/karim_raqam, cairo/lexicon +8 | cairo/nadia_souk, cairo/morador:nadia | ouve e diz |
+| `arz.gram.aayiz` عايز / عايزة + nome ou verbo: querer | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1 | — | cairo/hoda_kushari, cairo/karim_raqam, cairo/lexicon +7 | cairo/nadia_souk, cairo/morador:nadia | ouve e diz |
+| `arz.can.perguntar-onde-fica` Perguntar onde fica uma coisa | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/lexicon, cairo/tarek_saydaliyya, cairo/zeinab_sabil +1 | cairo/zeinab_sabil, cairo/morador:zeinab | ouve e diz |
+| `arz.gram.fen` فين: onde (no fim da frase) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1 | — | cairo/lexicon, cairo/tarek_saydaliyya, cairo/zeinab_sabil +1 | cairo/zeinab_sabil, cairo/morador:zeinab | ouve e diz |
+| `arz.gram.preposicoes-de-lugar` Preposições de lugar (جنب، قدام، ورا، فوق، تحت) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 2 | — | cairo/hoda_kushari, cairo/hoda_kushari_hisab, cairo/karim_raqam +5 | cairo/zeinab_sabil, cairo/morador:zeinab | só ouve |
 | `arz.can.localizar-na-casa` Dizer onde estão as coisas em casa ou no escritório | A1 | kallimni-bishweesh · Módulo 5 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
-| `arz.can.perguntar-caminho` Perguntar e entender direções | A1 | kallimni-bishweesh · Módulo 6 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
-| `arz.gram.imperativo` Imperativo para direções (امشي، خش، لف) | A1 | kallimni-bishweesh · Módulo 6 · tópico 1 · gramática 1 | — | cairo/tarek_saydaliyya | — | só ouve |
-| `arz.can.perguntar-por-servicos` Perguntar por lugares e serviços (banco, farmácia, correio) | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/tarek_saydaliyya | cairo/tarek_saydaliyya, cairo/morador:tarek | ouve e diz |
-| `arz.gram.fih` فيه / مفيش: há, não há | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · gramática 1 | — | cairo/salma_shanta, cairo/salma_shanta_kitab, cairo/tarek_saydaliyya | cairo/tarek_saydaliyya, cairo/morador:tarek | ouve e diz |
-| `arz.can.falar-de-habitos` Falar de hábitos e rotina | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/salma_shanta_kitab, cairo/tarek_saydaliyya_shughl | — | só ouve |
-| `arz.gram.bi-presente` بـ + presente: hábito e ação em curso | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/karim_raqam +11 ≈ | — | ouve e diz |
+| `arz.can.perguntar-caminho` Perguntar e entender direções | A1 | kallimni-bishweesh · Módulo 6 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/lexicon, cairo/zeinab_sabil, cairo/zeinab_sabil_tariq | cairo/zeinab_sabil_tariq, cairo/morador:zeinab | ouve e diz |
+| `arz.gram.imperativo` Imperativo para direções (امشي، خش، لف) | A1 | kallimni-bishweesh · Módulo 6 · tópico 1 · gramática 1 | — | cairo/lexicon, cairo/tarek_saydaliyya, cairo/zeinab_sabil +1 | cairo/zeinab_sabil_tariq, cairo/morador:zeinab | ouve e diz |
+| `arz.can.perguntar-por-servicos` Perguntar por lugares e serviços (banco, farmácia, correio) | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/tarek_saydaliyya, cairo/zeinab_sabil | cairo/tarek_saydaliyya, cairo/morador:tarek | ouve e diz |
+| `arz.gram.fih` فيه / مفيش: há, não há | A1 | kallimni-bishweesh · Módulo 6 · tópico 2 · gramática 1 | — | cairo/salma_shanta, cairo/salma_shanta_kitab, cairo/tarek_saydaliyya +2 | cairo/tarek_saydaliyya, cairo/morador:tarek | ouve e diz |
+| `arz.can.falar-de-habitos` Falar de hábitos e rotina | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/hoda_kushari_hisab, cairo/salma_shanta_kitab, cairo/tarek_saydaliyya_shughl | — | só ouve |
+| `arz.gram.bi-presente` بـ + presente: hábito e ação em curso | A1 | kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1 | — | cairo/hasan_minen, cairo/hasan_minen_abuya, cairo/hoda_kushari +15 ≈ | — | ouve e diz |
 | `arz.can.contar-o-dia` Contar o programa do dia | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | sem forma |
-| `arz.gram.negacao-ma-sh` Negação ما…ش do verbo (مابشربش) | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/karim_raqam, cairo/karim_raqam_waqt +6 | — | ouve e diz |
+| `arz.gram.negacao-ma-sh` Negação ما…ش do verbo (مابشربش) | A1 | kallimni-bishweesh · Módulo 7 · tópico 2 · gramática 1 | — | cairo/hasan_minen_abuya, cairo/hoda_kushari, cairo/hoda_kushari_hisab +11 | cairo/hoda_kushari_hisab, cairo/morador:hoda | ouve e diz |
 | `arz.can.falar-do-trabalho` Perguntar e dizer a profissão | A1 | kallimni-bishweesh · Módulo 8 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/tarek_saydaliyya_shughl | cairo/tarek_saydaliyya_shughl, cairo/morador:tarek | ouve e diz |
-| `arz.can.visitar-e-convidar` Fazer e receber visitas e convites | A1 | kallimni-bishweesh · Módulo 8 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/sayyid_ahwa_shai | — | só ouve |
+| `arz.can.visitar-e-convidar` Fazer e receber visitas e convites | A1 | kallimni-bishweesh · Módulo 8 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/hoda_kushari, cairo/sayyid_ahwa_shai | — | só ouve |
 | `arz.can.oferecer-e-aceitar` Oferecer, convidar, aceitar desculpas e sugerir presente | A1 | kallimni-bishweesh · Módulo 9 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/sayyid_ahwa_talab | cairo/morador:sayyid | só ouve |
-| `arz.can.falar-de-gostos` Dar presentes e dizer do que gosta ou não | A1 | kallimni-bishweesh · Módulo 9 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/tarek_saydaliyya_shughl | — | só ouve |
+| `arz.can.falar-de-gostos` Dar presentes e dizer do que gosta ou não | A1 | kallimni-bishweesh · Módulo 9 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/hoda_kushari_hisab, cairo/lexicon, cairo/tarek_saydaliyya_shughl | cairo/hoda_kushari_hisab, cairo/morador:hoda | ouve e diz |
 | `arz.can.pedir-servico` Pedir serviço: táxi, reserva de trem | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
-| `arz.gram.futuro-ha` حـ + presente: futuro (حروح) | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +12 ≈ | — | ouve e diz |
-| `arz.can.pedir-comida` Pedir comida no restaurante | A1 | kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | — | cairo/morador:sayyid | falta |
+| `arz.gram.futuro-ha` حـ + presente: futuro (حروح) | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +16 ≈ | — | ouve e diz |
+| `arz.can.pedir-comida` Pedir comida no restaurante | A1 | kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/hoda_kushari, cairo/hoda_kushari_hisab | cairo/hoda_kushari, cairo/hoda_kushari_hisab, cairo/morador:sayyid, cairo/morador:hoda | ouve e diz |
 | `arz.can.conversa-simples-sobre-si` Sustentar conversa curta sobre si, família e necessidades do dia, criando frases próprias | A2 | actfl-2024 · Speaking · Intermediate Low (p. 17) | ACTFL Intermediate Low Speaking | — | — | sem forma |
 | `arz.can.negociar-no-khan` Pechinchar com bom humor no Khan el-Khalili | A2 | jogo-cairo · mercado (planejado) | ACTFL Intermediate Low Speaking* | cairo/nadia_souk_hisab | — | ouve e diz |
 | `arz.hab.escuta-sem-legenda` Entender fala egípcia natural sem legenda nem transliteração (táxi, balcão, vizinho) | A1 | actfl-2024 · Listening · Novice/Intermediate | — | — | — | sem forma · fora do chat |
@@ -94,16 +94,16 @@ Legenda e regras: [matriz.md](matriz.md).
 | `arz.lex.موز` bananas | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab, cairo/salma_shanta +1 | — | ouve e diz |
 | `arz.lex.بلح` tâmaras | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab | — | ouve e diz |
 | `arz.lex.كيلو` quilo | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab | — | ouve e diz |
-| `arz.lex.جنيه` libra egípcia | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/lexicon, cairo/nadia_souk_hisab | — | só ouve |
+| `arz.lex.جنيه` libra egípcia | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/hoda_kushari_hisab, cairo/lexicon, cairo/nadia_souk_hisab | — | só ouve |
 | `arz.lex.تليفون` celular | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/nadia_souk | — | ouve e diz |
 | `arz.lex.ساعة` relógio, hora | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam, cairo/karim_raqam_waqt | — | ouve e diz |
-| `arz.lex.سبيل` sabil (fonte pública de água) | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam | — | só ouve |
-| `arz.lex.محطة` estação | A1 | jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação | — | — | — | falta |
-| `arz.lex.شارع` rua | A1 | jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação | — | — | — | falta |
+| `arz.lex.سبيل` sabil (fonte pública de água) | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam, cairo/zeinab_sabil | — | ouve e diz |
+| `arz.lex.محطة` estação | A1 | jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação | — | cairo/zeinab_sabil_tariq | — | ouve e diz |
+| `arz.lex.شارع` rua | A1 | jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação | — | cairo/hoda_kushari, cairo/zeinab_sabil, cairo/zeinab_sabil_tariq | — | só ouve |
 | `arz.lex.كورة` bola (futebol) | A1 | jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação | — | cairo/hasan_minen_abuya, cairo/tarek_saydaliyya | — | só ouve |
 | `arz.lex.جامع` mesquita | A1 | jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação | — | — | — | falta |
-| `arz.lex.صيدلية` farmácia | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/lexicon, cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl | — | ouve e diz |
-| `arz.lex.دوا` remédio | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/lexicon, cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl | — | ouve e diz |
+| `arz.lex.صيدلية` farmácia | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/lexicon, cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl +1 | — | ouve e diz |
+| `arz.lex.دوا` remédio | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/lexicon, cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl +1 | — | ouve e diz |
 | `arz.lex.روشتة` receita | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/tarek_saydaliyya_shughl | — | só ouve |
-| `arz.lex.مية` água | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl | — | só ouve |
+| `arz.lex.مية` água | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl, cairo/zeinab_sabil | — | só ouve |
 

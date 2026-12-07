@@ -41,8 +41,8 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     expect(md.marcos).toBe(0)
     expect(md.enfeites).toBe(0)
     expect(md.interiores).toBe(1)
-    // base atual da main: 6 moradores com corpo e 6 fichas de conversa (#532, #558); este lote não toca gente
-    expect(md.npcs).toBe(6)
+    // 8 moradores com corpo (#559, #561, #572: Zeinab e Hoda somam aos 6 anteriores); a conversa livre segue em 6 (sem ficha nova)
+    expect(md.npcs).toBe(8)
     expect(md.conversa).toBe(6)
     expect(md.missoes).toBe(0)
     expect(m.estilo).toBe('egito')
