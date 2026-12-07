@@ -1,0 +1,6 @@
+
+> metas
+> node scripts/metas.mjs freiburg --eixo ruas --minimo 3
+
+Freiburg · Münsterplatz · ruas nomeadas: 3 / 3 ✓ bateu, pare aqui
+exit 0

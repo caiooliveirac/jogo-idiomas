@@ -98,10 +98,10 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   expect((scene.background as THREE.Color).getHexString()).toBe('c6d8da')
   const street = scene.getObjectByName('street-root')!
   const [bakery, antique] = freiburgInteriors
-  // ruas nomeadas (MapData.ruas): calçamento da Konviktstraße e da Fischerau mora sob streetRoot
+  // ruas nomeadas (MapData.ruas): calçamento da Konviktstraße, da Fischerau e da Salzstraße mora sob streetRoot
   const ruas = scene.getObjectByName('ruas')!
   expect(ruas.parent).toBe(street)
-  expect(ruas.children.map(o => o.userData.nome)).toEqual(['Konviktstraße', 'Fischerau'])
+  expect(ruas.children.map(o => o.userData.nome)).toEqual(['Konviktstraße', 'Fischerau', 'Salzstraße'])
   const roots = () => scene.children.filter(o => o.name.startsWith('interior:'))
   expect(roots()).toEqual([])
   const residentIds = ['mia', 'hoffmann', 'yilmaz', 'meier', 'sommer', 'lenz', 'seidel', 'joris'] as const
