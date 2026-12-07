@@ -1,0 +1,97 @@
+#252 Kyoto · lição Irodori A1-02 — saídas medidas em 07/12/2026
+Sem navegador. WebGL do container é software (sem GPU); FPS não foi medido.
+
+## npm run lexico
+exit 0. Nós novos: dentro da régua.
+
+kyoto A1: 8 cenas, 26 falas, 4.6 palavras/fala, 100% na faixa do nível
+kyoto A2: 8 cenas, 26 falas, 6.7 palavras/fala, 100% na faixa do nível
+kyoto B1: 8 cenas, 26 falas, 8.2 palavras/fala, 100% na faixa do nível
+
+Sem fala-longa, rara-sem-glosa, novas-demais, sem-reencontro nem sem-fala-propria nos nós da Sakura.
+
+## npm run curriculo -- ja --ate 300
+exit 0.
+
+  200 ja.can.pedir-para-repetir                    ouve e diz
+  201 ja.can.dizer-que-linguas-fala                ouve e diz
+  202 ja.can.perguntar-como-se-diz                 ouve e diz
+  290 ja.esc.katakana                              ouve e diz
+  300 ja.can.apresentar-se                         ouve e diz
+
+## npm run curriculo
+exit 0. Regenerou docs/curriculo/matriz.md.
+
+Linha da lição:
+ja.licao.irodori-a1-02 | A1 | 4 | 4 | kyoto/sakura_oi, kyoto/morador:sakura, kyoto/sakura_lingua, kyoto/sakura_kana
+
+Edição irodori-a1: ouve e diz 33 → 39, só ouve 16 → 15, falta 103 → 98.
+Edição jogo-kyoto: ouve e diz 4 → 5, só ouve 6 → 5 (ja.lex.ドイツ語 passou a ouve e diz porque a escolha errada da Sakura diz ドイツ語).
+
+## npm run consequencias -- sakura:l02
+exit 0.
+
+sakura:l02
+  grava: kyoto/A1/sakura_oi (sakura)
+  reage: —
+
+## npm run check
+exit 0. Cadeia: tsc -p . && vitest run && peso.mjs && curriculo.mjs --checar && validar-entrega.mjs && escala.mjs
+
+Test Files  74 passed (74)
+Tests       814 passed (814)
+Duration    111.20s
+
+curriculo.mjs --checar: "matriz do currículo em dia"
+validar-entrega.mjs: "Encomendas validadas: 2 · variantes: 4" e "Descobertas validadas: 2 · variantes: 6"
+escala.mjs: OK em 1280×720 e 390×844 (altura, porta, via, corpo, margem, passo, giro, apoio, deslizamento, velocidade, circuito)
+
+Inclui curriculo.test.ts (norte + lexicon), lexico.test.ts, world.test.ts (Kyoto A1/A2/B1 ainda chega ao fim na Tanaka), kyoto-licao-02.test.ts e turista.test.ts (66 → 69 encontros; temRegressao === false).
+
+## npm run build
+exit 0.
+cliente: 160 modules, built in 1.03s (main-Ey0Jyqi4.js 732.01 kB)
+servidor: 366 modules, built in 257ms
+Aviso pré-existente de chunk > 900 kB (input-ChzfLNF4.js 1,341.02 kB) e de configLoader nativo do Vite. Não vem da lição 2.
+
+## Merge com a main (e5c44e6) — 07/12/2026
+
+Conflitos em `docs/curriculo/matriz.md`, `src/content/kyoto-licoes/index.ts` e `src/core/turista.test.ts`.
+A lista de lições ficou `licao02, licao04, licao05, licao07, licao15, licao16`.
+A matriz foi regenerada por `npm run curriculo` (não editada à mão).
+A varredura do turista usa a fórmula da main: `81 + npcsComNode * 3` (a Sakura entra porque tem `node`).
+A rota do teste da lição 4 começa em `(-15, -2)`, fora do raio de fala (2,6 m) da Sakura em `(-10, -2)`.
+A meta de moradores com corpo do elenco em Kyoto passou de 8 para 9 (os 6 antigos + Fumiko + Kazuo-san + Sakura).
+
+### npm run lexico
+exit 0. Nós novos: dentro da régua. Kyoto 100% na faixa.
+kyoto A1: 27 cenas, 143 falas, 5.7 palavras/fala
+kyoto A2: 27 cenas, 143 falas, 8.5 palavras/fala
+kyoto B1: 27 cenas, 143 falas, 11.2 palavras/fala
+
+### npm run curriculo -- ja --ate 300
+exit 0.
+  200 ja.can.pedir-para-repetir                    ouve e diz
+  201 ja.can.dizer-que-linguas-fala                ouve e diz
+  202 ja.can.perguntar-como-se-diz                 ouve e diz
+  290 ja.esc.katakana                              ouve e diz
+
+Lição 2: 4 de 4. Cenas `kyoto/sakura_oi`, `kyoto/morador:sakura`, `kyoto/sakura_lingua`, `kyoto/sakura_kana`.
+`irodori-a1`: ouve e diz 86, só ouve 28, falta 38 (na main, antes deste merge: 83 / 29 / 40).
+`jogo-kyoto`: ouve e diz 6, só ouve 6, falta 1 (`ja.lex.ドイツ語` segue ouve e diz pela escolha errada da Sakura).
+
+### npm run consequencias -- sakura:l02
+exit 0.
+sakura:l02
+  grava: kyoto/A1/sakura_oi (sakura)
+  reage: —
+
+### npm run check && npm run build
+exit 0.
+Test Files  88 passed (88)
+Tests       1017 passed (1017)
+Duration    128.14s
+curriculo.mjs --checar: "matriz do currículo em dia"
+validar-entrega: Kyoto 9 NPCs úteis. escala.mjs OK em 1280×720 e 390×844.
+cliente: built in 1.11s (180 modules). servidor: built in 173ms.
+Sem navegador. WebGL do container é software (sem GPU); FPS não foi medido.
