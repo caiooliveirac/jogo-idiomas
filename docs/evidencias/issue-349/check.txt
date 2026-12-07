@@ -8,12 +8,78 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
 
  RUN  v5.1.2 /work/repo
 
- ❯ src/core/descobertas-casos.test.ts (11 tests | 1 failed) 7646ms
+ ❯ src/core/descobertas-casos.test.ts (11 tests | 1 failed) 7297ms
    ❯ auditoria anti-clique-cego e integração CLI nos casos reais (3)
-     × CLI scripts/turista.mjs inclui as descobertas no modo padrão sem alterar o modo --dados 7146ms
- ❯ src/core/turista.test.ts (19 tests | 1 failed) 7378ms
+     × CLI scripts/turista.mjs inclui as descobertas no modo padrão sem alterar o modo --dados 6832ms
+ ❯ src/core/turista.test.ts (19 tests | 1 failed) 7203ms
    ❯ turista do primeiro botão — varredura da main (1)
-     × cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática 11ms
- ❯ src/core/validar-conteudo.test.ts (20 tests | 1 failed) 721ms
-   ❯ validador executável de conteúdo, quests e cidades (13)
-     × aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria 77ms
+     × cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática 14ms
+não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/descobertas-casos.test.ts > auditoria anti-clique-cego e integração CLI nos casos reais > CLI scripts/turista.mjs inclui as descobertas no modo padrão sem alterar o modo --dados
+SyntaxError: Unexpected end of JSON input
+ ❯ src/core/descobertas-casos.test.ts:562:25
+    560|       encoding: 'utf8',
+    561|     })
+    562|     const padrao = JSON.parse(padraoOut) as {
+       |                         ^
+    563|       regressao: boolean
+    564|       resumo: { total: number; regressao: number }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/core/turista.test.ts > turista do primeiro botão — varredura da main > cobre Freiburg (lena, hug) e Strasbourg (roux) nos 3 níveis sem regressão automática
+AssertionError: expected [ …(90) ] to have a length of 81 but got 90
+
+- Expected
++ Received
+
+- 81
++ 90
+
+ ❯ src/core/turista.test.ts:38:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 82 passed (84)
+      Tests  2 failed | 926 passed (928)
+   Start at  03:29:26
+   Duration  115.51s (tests 87%, import 12%, transform 1%)
+
+    Isolate  84 workers spawned · ~124ms startup each (spawn + environment, per file)
+             at least ~10.33s faster with isolate: false — reuses workers across files instead of one per file
+
+reiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria
+AssertionError: expected 5 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 5
+
+ ❯ src/core/validar-conteudo.test.ts:65:27
+     63|     expect(xa).toBeDefined()
+     64|     expect(xa!.lang).toBe('zh')
+     65|     expect(xa!.npcsUteis).toBe(5)
+       |                           ^
+     66|     expect(xa!.locaisNomeados).toBeGreaterThanOrEqual(3)
+     67|     expect(xa!.clipesTotais).toBeGreaterThan(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 81 passed (84)
+      Tests  3 failed | 925 passed (928)
+   Start at  03:28:18
+   Duration  124.86s (tests 86%, import 12%, transform 2%)
+
+    Isolate  84 workers spawned · ~133ms startup each (spawn + environment, per file)
+             at least ~11.08s faster with isolate: false — reuses workers across files instead of one per file
+
+check exit 1
+check exit 1
