@@ -16,10 +16,10 @@ const bishweesh: Licao[] = [
     gram: [['nisba', 'Nacionalidade com -i / -iyya (برازيلي / برازيلية)', ['ي', 'ية'], ['-i', '-iyya']], ['pronomes', 'Pronomes pessoais (أنا، إنت، إنتي، هو، هي)', ['أنا', 'إنت', 'إنتي', 'هو', 'هي'], ['ana', 'inta', 'inti', 'huwwa', 'hiyya']]] },
   { secao: modulo(2, 1), can: [['nomear-objetos', 'fe', 'Perguntar e dizer o que é um objeto', ['إيه ده', 'ده كتاب'], ['ʾē da', 'da kitāb']]],
     gram: [['da-di', 'Demonstrativos depois do nome (الكتاب ده، الشنطة دي)', ['ده', 'دي'], ['da', 'di']]] },
-  { secao: modulo(2, 2), can: [['falar-de-pertences', 'fe', 'Perguntar de quem é algo e falar dos seus objetos', ['بتاع مين', 'بتاعي'], ['bitāʿ mīn', 'bitāʿi']]],
+  { secao: modulo(2, 2), can: [['falar-de-pertences', 'fe', 'Perguntar de quem é algo e falar dos seus objetos', ['بتاع مين', 'بتاعي'], ['bitāʿ mīn', 'bitāʿi', 'bitaa min', 'bitaai']]],
     gram: [['bitaa', 'Posse com بتاع / بتاعة (e sufixos -i, -ak)', ['بتاع', 'بتاعة'], ['bitāʿ', 'bitāʿit']]] },
   { secao: modulo(3, 1), can: [['dar-numeros', 'fe', 'Dar e entender números de telefone, passaporte, quarto', ['رقم', 'واحد اتنين تلاتة'], ['raʾam', 'wāḥid itnēn talāta'], true]] },
-  { secao: modulo(3, 2), can: [['marcar-horario', 'fe', 'Perguntar as horas e marcar compromisso', ['الساعة كام', 'الساعة تلاتة ونص'], ['issāʿa kām', 'issāʿa talāta w nuṣṣ'], true]],
+  { secao: modulo(3, 2), can: [['marcar-horario', 'fe', 'Perguntar as horas e marcar compromisso', ['الساعة كام', 'الساعة تلاتة ونص'], ['issāʿa kām', 'issāʿa talāta w nuṣṣ', 'issaa kam', 'issaa talata w nuss'], true]],
     gram: [['kam', 'كام: quanto, quantos (preço, hora)', ['كام'], ['kām']]] },
   { secao: modulo(4, 1), can: [['perguntar-preco', 'fe', 'Perguntar o preço e falar de dinheiro', ['بكام', 'غالي', 'جنيه'], ['bikām', 'ġāli', 'ginēh'], true]] },
   { secao: modulo(4, 2), can: [['fazer-compras-no-mercado', 'fe', 'Comprar no supermercado (quantidade, embalagem)', ['عايز…', 'كيلو'], ['ʿāyiz…', 'kīlu'], true]],
@@ -74,9 +74,28 @@ const alKitaab: [number, string, string, string][] = [
   [13, 'explicar-escolhas', 'Explicar por que decidiu algo', 'أنّ/إنّ, negação com لم'],
 ]
 
+// Objetos à vista na conversa livre do Cairo (src/content/conversa/cairo.ts: Salma, Nadia, Karim), amarrados ao
+// currículo (#517). Seção sem números: todos caem na lição `arz.licao.jogo-cairo-00`. A transliteração latina
+// realista (shanta, kitab, mooz…) vai junto da forma cairotina com diacríticos: o motor casa latim por palavra
+// inteira e `latim()` troca ʿ/ʾ por espaço — sem a variante simples, "kitab" não casava "kitāb". Variantes que
+// normalizariam para palavra portuguesa (šanṭa → "santa") ficam de fora: sem falso positivo em português.
+const lexCairo: [string, string[], string, number, string][] = [
+  ['شنطة', ['shanta', 'shanṭa'], 'bolsa', 1, 'conversa livre · banco ao norte da ahwa com a Salma'],
+  ['كتاب', ['kitāb', 'kitab'], 'livro', 2, 'conversa livre · banco ao norte da ahwa com a Salma'],
+  ['كراسة', ['karrāsa', 'karrasa'], 'caderno', 3, 'conversa livre · banco ao norte da ahwa com a Salma'],
+  ['دكة', ['dikka'], 'banco (de madeira, na rua)', 4, 'conversa livre · banco ao norte da ahwa com a Salma'],
+  ['موز', ['mōz', 'mooz'], 'bananas', 5, 'conversa livre · banca de frutas da Nadia em frente ao Qalawun'],
+  ['بلح', ['balaḥ', 'balah'], 'tâmaras', 6, 'conversa livre · banca de frutas da Nadia em frente ao Qalawun'],
+  ['كيلو', ['kīlu', 'kilu'], 'quilo', 7, 'conversa livre · banca de frutas da Nadia em frente ao Qalawun'],
+  ['جنيه', ['ginēh', 'gineh', 'geneh'], 'libra egípcia', 8, 'conversa livre · banca de frutas da Nadia em frente ao Qalawun'],
+  ['تليفون', ['tilifōn', 'tilifon'], 'celular', 9, 'conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda'],
+  ['ساعة', ['sāʿa', 'saa3a'], 'relógio, hora', 10, 'conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda'],
+  ['سبيل', ['sabīl', 'sabil'], 'sabil (fonte pública de água)', 11, 'conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda'],
+]
+
 export const curriculoArz: CurriculoIdioma = {
   lang: 'arz',
-  versao: 'arz-2026.12.1',
+  versao: 'arz-2026.12.2',
   cidade: 'cairo',
   fontes: [
     { id: 'kallimni-bishweesh', obra: "Kallimni 'Arabi Bishweesh: A Beginners' Course in Spoken Egyptian Arabic 1 (Samia Louis)", edicao: 'ISBN 978-977-416-220-6, fev. 2011 (página da editora)', editora: 'The American University in Cairo Press', ano: 2011, url: 'https://aucpress.com/9789774162206/kallimni-arabi-bishweesh/', papel: 'progressão do egípcio falado: 10 módulos × 2 tópicos; série segue para Kallimni ʿArabi e níveis acima' },
@@ -92,6 +111,7 @@ export const curriculoArz: CurriculoIdioma = {
     item('arz', 'can', 'negociar-no-khan', { titulo: 'Pechinchar com bom humor no Khan el-Khalili', nivel: 'A2', ordem: 3000, habilidades: ['fala', 'escuta'], fontes: [{ fonte: 'jogo-cairo', secao: 'mercado (planejado)' }], exames: [actfl('Intermediate Low')], formas: ['غالي أوي', 'آخر كلام'], romanizacao: ['ġāli ʾawi', 'āxir kalām'], viagem: true }),
     item('arz', 'hab', 'escuta-sem-legenda', { titulo: 'Entender fala egípcia natural sem legenda nem transliteração (táxi, balcão, vizinho)', nivel: 'A1', ordem: 5000, habilidades: ['escuta'], fontes: [{ fonte: 'actfl-2024', secao: 'Listening · Novice/Intermediate' }], viagem: true, foraDoChat: true }),
     item('arz', 'hab', 'entrevista-oral', { titulo: 'Fazer uma entrevista oral cronometrada no formato OPI (aquecimento, sondagem, fechamento)', nivel: 'A2', ordem: 5001, habilidades: ['fala'], fontes: [{ fonte: 'actfl-2024', secao: 'Speaking' }], exames: [{ exame: 'ACTFL', nivel: 'Novice High → Intermediate Low', secao: 'OPI', interpretacao: false }], foraDoChat: true }),
+    ...lexCairo.map(([lema, rom, pt, n, secao]) => item('arz', 'lex', lema, { titulo: pt, nivel: 'A1', ordem: 6000 + n, habilidades: ['vocabulario'], fontes: [{ fonte: 'jogo-cairo', secao }], formas: [lema], romanizacao: rom, pt })),
   ],
 }
 

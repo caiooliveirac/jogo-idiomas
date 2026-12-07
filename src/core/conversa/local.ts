@@ -28,29 +28,41 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const diz = (...xs: string[]) => latino && xs.some(x => contemPalavras(t, x))
   // #461: pinyin (sem tom, junto ou separado: "ni hao" = "nihao") só em mandarim; em outra língua "xiexie" não é nada.
   const pinyin = (...xs: string[]) => lang === 'zh' && xs.some(x => t.includes(x))
+  // #517: árabe egípcio. A escrita árabe casa por `t` (normalizarAr, sem harakat/espaços); a transliteração
+  // latina realista (shanta, kitab, bikam, sa3a…) casa por palavra inteira, estritamente isolada a `arz`.
+  const arz = lang === 'arz'
+  const dizAr = (...xs: string[]) => arz && xs.some(x => contemPalavras(e.entrada, x))
+  // Objeto à vista citado em latim via romanização do item `arz.lex.<lema>` (shanta, mooz, gineh…).
+  const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => contemPalavras(e.entrada, r)))
+  // Despedida: مع السلامة / سلام (tchau), mas nunca السلام عليكم (saudação) nem o latim "salam aleikum".
+  const arTchau = arz && ((t.includes('سلام') && !t.includes('السلام') && !t.includes('عليكم'))
+    || dizAr('maasalama', 'ma3a salama') || (dizAr('salam', 'salaam') && !dizAr('aleikum', 'alaykum', 'aleykum', 'issalamu', 'assalamu')))
+  const arOi = arz && (dizAr('ahlan', 'ahlan ya basha', 'ahlan ya habibi') || dizAr('issalamu aleikum', 'salam aleikum', 'assalamu alaykum')
+    || (dizAr('salam', 'salaam', 'issalamu', 'assalamu') && dizAr('aleikum', 'alaykum', 'aleykum')))
 
-  if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
+  if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if (tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) {
+  if (tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || dizAr('shukran', 'shokran') || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍', 'مش فاهم')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
-    || diz('Wie bitte', 'Ich verstehe nicht', 'Ich verstehe das nicht', 'Noch einmal', 'Nochmal', 'Langsamer', 'Was bedeutet')) {
+    || dizAr('mish fahim', 'msh fahim', 'mish fahma') || diz('Wie bitte', 'Ich verstehe nicht', 'Ich verstehe das nicht', 'Noch einmal', 'Nochmal', 'Langsamer', 'Was bedeutet')) {
     return base({ fala: [sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
   // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
   // nominativo com artigo ("die Brezel"): casar o orig inteiro deixava a pergunta sem objeto e o sorteio respondia outro.
-  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? citaObjetoLatino(t, o, lang, e.itens) : t.includes(normalizar(lang, o.orig))) || (o.rom && t.includes(normalizar(lang, o.rom))))
+  const obj = f.objetos.find(o => citaEmPortugues(crua, o.pt) || (latino ? citaObjetoLatino(t, o, lang, e.itens) : t.includes(normalizar(lang, o.orig))) || casaLexArz(o) || (o.rom && t.includes(normalizar(lang, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
-  if (!pedido && (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || pinyin('shenme') || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
+  if (!pedido && (obj || tem(t, ...kana('なんですか', '什么', 'ايه')) || pinyin('shenme') || dizAr('eh da', 'eh de', 'ey da') || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
         : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
           : latino ? { orig: `${o.orig}.`, rom: '', pt: `É ${o.pt}.` }
-            : { orig: `ده ${o.orig}.`, rom: `Da ${o.rom}.`, pt: `Isto é ${o.pt}.` }
+            // #517: demonstrativo concorda com o gênero: feminino (terminado em ة) leva دي/Di, masculino ده/Da.
+            : { orig: `${o.orig.endsWith('ة') ? 'دي' : 'ده'} ${o.orig}.`, rom: `${o.orig.endsWith('ة') ? 'Di' : 'Da'} ${o.rom}.`, pt: `Isto é ${o.pt}.` }
     return base({ fala: [fala], ensino: [{ ...fala, nota: o.nota }], sentido: `perguntou sobre ${o.pt}`, assunto: o.pt, sugestoes: sug })
   }
   // "Ich bin Caio" só vale com nome próprio (maiúscula). Profissão/origem/estado capitalizado não é nome
@@ -59,12 +71,16 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // #461: "wo jiao Caio" (pinyin, com ou sem tom) só em mandarim; "我叫卡伊奥" já casa abaixo.
   // #469: também com número de tom ("wo3 jiao4 Caio"): tira o dígito da sílaba antes de casar, como o resto do motor.
   const nomeZh = lang === 'zh' ? e.entrada.replace(/([a-zü])[1-5]/gi, '$1').match(/\bw[oǒóòō] ?ji[aàáǎā]o\s+([^\s、。.,!?，！？]+)/i)?.[1] : undefined
-  const nome = nomeZh ?? e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي|ich hei(?:ß|ss|s)e|mein name ist|je m'appelle)\s*([^\s、。.,!?]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
+  // #517: "ismi Caio" (transliteração de اسمي) só em árabe egípcio; "اسمي …" já casa na regex compartilhada.
+  const nomeAr = arz ? e.entrada.match(/\bismi\s+([^\s.,!?]+)/i)?.[1] : undefined
+  const nome = nomeZh ?? nomeAr ?? e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي|ich hei(?:ß|ss|s)e|mein name ist|je m'appelle)\s*([^\s、。.,!?]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
     ?? (nomeBin && !NAO_NOME_DE.has(normalizarLatino(nomeBin).trim()) ? nomeBin : undefined)
   if (nome) {
     const f2: Fala = lang === 'ja' ? { orig: `${nome}さん！よろしくおねがいします。`, rom: `${nome}-san! Yoroshiku onegai shimasu.`, pt: `${nome}! Muito prazer.` }
       : lang === 'de' ? { orig: `Hallo ${nome}! Freut mich!`, rom: '', pt: `Oi, ${nome}! Prazer!` }
-        : { orig: `${nome}！`, rom: latino ? '' : `${nome}!`, pt: `${nome}!` }
+        // #517: saudação egípcia ao nome, sem o ！ fullwidth do padrão.
+        : lang === 'arz' ? { orig: `أهلا يا ${nome}!`, rom: `Ahlan ya ${nome}!`, pt: `Olá, ${nome}!` }
+          : { orig: `${nome}！`, rom: latino ? '' : `${nome}!`, pt: `${nome}!` }
     return base({ fala: [f2], lembrar: [{ tipo: 'contou', texto: `o jogador se chama ${nome}`, importancia: 3, privada: false, quem: '', corrige: '' }], sentido: 'disse o nome', assunto: 'apresentação', sugestoes: sug })
   }
   if (pedido) {
@@ -74,7 +90,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
-  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || tem(crua, 'oi', 'olá', 'ola', 'bom dia')
+  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || tem(crua, 'oi', 'olá', 'ola', 'bom dia')
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }

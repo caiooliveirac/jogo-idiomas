@@ -410,7 +410,8 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
   it('#335: morador sem ficha de conversa livre só declara o que as cenas dele (alcançáveis do nó) ensinam, com a forma na cena', () => {
     const porId = new Map(CURRICULOS.arz.itens.map(i => [i.id, i]))
     for (const m of NOVOS) {
-      expect(FICHAS.cairo?.[m.id], `${m.id} não tem ficha de conversa livre`).toBeUndefined()
+      // #517: os 3 agora têm ficha de conversa livre; a verificação #335 de cena × npc.curriculo segue intacta.
+      expect(FICHAS.cairo?.[m.id], `${m.id} tem ficha de conversa livre`).toBeTruthy()
       const npc = cairo.npcs.find(x => x.id === m.id)!
       for (const n of LEVELS) {
         const nos = alcance(n, m.node)
