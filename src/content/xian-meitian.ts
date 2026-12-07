@@ -235,7 +235,7 @@ function cenas(n: Level): Dialog {
         producoes: por(
           ['我头疼。', '我头疼，有药吗？', '我头很疼，有药吗？'],
           ['我头疼。', '我头疼，有药吗？', '我头很疼，有药吗？'],
-          ['我头疼。', '我头疼，有药吗？', '我头疼，一晚上没睡，有药吗？'],
+          ['我头疼。', '我头疼，有药吗？', '我头很疼，有药吗？', '我头很疼，一晚上没睡。'],
         ),
         set: ['meitian:hejie'], reward: { xp: 20, friend: 'Hé Jiě', stat: { cultura: 1 } }, rewardOnce: 'meitian:hejie:xp', effect: 'fechar',
         reply: [
