@@ -33,6 +33,12 @@ function cenas(n: Level): Dialog {
         A2: ['你还没吃泡馍？老马的店在后面，不远。', 'Ainda não comeu paomo? A loja do Lǎo Mǎ fica lá atrás, não é longe.'],
         B1: ['你还没吃老马的泡馍？他的店就在后面，吃完再来我这儿！', 'Ainda não comeu o paomo do Lǎo Mǎ? A loja dele fica logo atrás; depois de comer, volte aqui!'],
       }, '!laoma:paomo'),
+      // consequência: o herói voltou da Torre do Tambor, onde o Lǎo Zhōu pediu a hora (laozhou_gulou)
+      diz('laobai', {
+        A1: ['老周问你几点了吧？', '«Lǎo Zhōu wèn nǐ jǐ diǎn le ba?» O Lǎo Zhōu perguntou as horas para você, né?'],
+        A2: ['老周又问你几点了吧？他没有手机！', 'O Lǎo Zhōu perguntou as horas de novo, né? Ele não tem celular!'],
+        B1: ['老周是不是又问你几点了？他一直不用手机，天天问别人！', 'O Lǎo Zhōu perguntou as horas de novo, né? Ele nunca usou celular, pergunta para os outros todo dia!'],
+      }, 'laozhou:gulou'),
     ],
     choices: [
       { // errada: pergunta a hora no lugar do preço; ele reformula com 多少钱
@@ -47,7 +53,7 @@ function cenas(n: Level): Dialog {
         de: por('肉夹馍多少钱？', '老板，一个肉夹馍多少钱？', '老板你好！一个肉夹馍多少钱？'),
         pt: por('«Ròujiāmó duōshao qián?» Quanto custa o ròujiāmó?', 'Patrão, quanto custa um ròujiāmó?', 'Olá, patrão! Quanto custa um ròujiāmó?'),
         ok: true, producoes: ['多少钱？', '肉夹馍多少钱？', '这个多少钱？'],
-        set: ['laobai:preco'], next: 'laobai_dabao',
+        next: 'laobai_dabao',
       },
       { // curiosidade: o que é 凉皮
         de: '凉皮是什么？', pt: por('«Liángpí shì shénme?» O que é liángpí?', 'O que é liángpí?', 'O que é liángpí?'), ok: true, info: true,

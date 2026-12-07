@@ -25,7 +25,7 @@ export const xian: CityContent = {
     // barraca de 肉夹馍 e 凉皮 do Lǎo Bái, rival e amigo do Lǎo Mǎ, no lado oeste junto à boca da viela 化觉巷
     { id: 'laobai', who: 'laobai', curriculo: ['zh.can.comer-comida-de-xian', 'zh.can.perguntar-preco', 'zh.can.dizer-restricao-alimentar', 'zh.can.pedir-a-conta'], at: { x: -2.8, z: -2.5 }, node: 'laobai_roujiamo', done: 'laobai:roujiamo', color: '#3f5a6e', apron: '#e6dcc8', modelo: 'base_m' },
     // loja de 皮影 da Yáng Āyí (irmã do Lǎo Bái) na viela 化觉巷, junto à parede sul, a caminho da Mesquita
-    { id: 'yangayi', who: 'yangayi', curriculo: ['zh.can.falar-do-trabalho', 'zh.can.localizar-coisas', 'zh.gram.localizadores', 'zh.can.falar-de-gostos'], at: { x: -13, z: -6.9 }, node: 'yangayi_piying', done: 'yangayi:piying', color: '#7a3b5c', modelo: 'fig_senhora' },
+    { id: 'yangayi', who: 'yangayi', curriculo: ['zh.can.falar-do-trabalho', 'zh.can.localizar-coisas', 'zh.gram.localizadores', 'zh.can.falar-de-gostos'], at: { x: -13, z: -7.4 }, node: 'yangayi_piying', done: 'yangayi:piying', color: '#7a3b5c', modelo: 'fig_senhora' },
     // Lǎo Zhōu, aposentado na praça da Torre do Tambor (longe das árvores)
     { id: 'laozhou', who: 'laozhou', curriculo: ['zh.can.dizer-as-horas', 'zh.gram.ji-quantos', 'zh.can.falar-do-tempo'], at: { x: 2.4, z: -19.5 }, node: 'laozhou_gulou', done: 'laozhou:gulou', color: '#3d4a3a', modelo: 'base_old' },
   ],

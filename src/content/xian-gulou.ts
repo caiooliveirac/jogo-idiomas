@@ -48,21 +48,21 @@ function cenas(n: Level): Dialog {
           A2: ['二十块？哈哈，我不买东西！我问几点。', '20 yuan? Haha, não estou comprando nada! Perguntei as horas.'],
           B1: ['二十块？哈哈，我不是问钱，是问几点！', '20 yuan? Haha, não perguntei de dinheiro, perguntei as horas!'],
         }), diz('laozhou', {
-          A1: ['你说：现在五点半。', '«Nǐ shuō: xiànzài wǔ diǎn bàn.» Diga: agora são cinco e meia.'],
-          A2: ['你看手机，说：现在五点半。', 'Olhe o celular e diga: agora são cinco e meia.'],
-          B1: ['你看看手机，再说：现在五点半。', 'Olhe o celular e diga: agora são cinco e meia.'],
+          A1: ['你说：现在三点半。', '«Nǐ shuō: xiànzài sān diǎn bàn.» Diga: agora são três e meia.'],
+          A2: ['你看手机，说：现在三点半。', 'Olhe o celular e diga: agora são três e meia.'],
+          B1: ['你看看手机，再说：现在三点半。', 'Olhe o celular e diga: agora são três e meia.'],
         })],
       },
       { // certa: diz a hora; ele conta do tambor e grava a flag
-        de: por('现在五点半。', '现在是五点半。', '我看看……现在是五点半。'),
-        pt: por('«Xiànzài wǔ diǎn bàn.» São cinco e meia.', 'Agora são cinco e meia.', 'Deixa eu ver… agora são cinco e meia.'),
-        ok: true, producoes: ['现在五点半。', '五点半。', '现在是五点半。'],
+        de: por('现在三点半。', '现在是三点半。', '我看看……现在是三点半。'),
+        pt: por('«Xiànzài sān diǎn bàn.» São três e meia.', 'Agora são três e meia.', 'Deixa eu ver… agora são três e meia.'),
+        ok: true, producoes: ['现在三点半。', '三点半。', '现在是三点半。'],
         set: ['laozhou:gulou'], reward: { xp: 10, friend: 'Lǎo Zhōu', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('laozhou', {
-            A1: ['五点半？好！六点打鼓！', '«Wǔ diǎn bàn? Hǎo! Liù diǎn dǎ gǔ!» Cinco e meia? Ótimo! Às seis tocam o tambor!'],
-            A2: ['五点半？太好了！六点鼓楼上面打鼓。', 'Cinco e meia? Que ótimo! Às seis tocam o tambor lá em cima da torre.'],
-            B1: ['五点半？太好了！以前鼓楼每天晚上打鼓，告诉大家时间。', 'Cinco e meia? Que ótimo! Antigamente a torre tocava o tambor toda noite, para avisar a hora a todos.'],
+            A1: ['三点半？好！六点打鼓！', '«Sān diǎn bàn? Hǎo! Liù diǎn dǎ gǔ!» Três e meia? Ótimo! Às seis tocam o tambor!'],
+            A2: ['三点半？太好了！六点鼓楼上面打鼓。', 'Três e meia? Que ótimo! Às seis tocam o tambor lá em cima da torre.'],
+            B1: ['三点半？太好了！以前鼓楼每天晚上打鼓，告诉大家时间。', 'Três e meia? Que ótimo! Antigamente a torre tocava o tambor toda noite, para avisar a hora a todos.'],
           }),
           diz('laozhou', {
             A1: ['谢谢你！明天也打鼓！', '«Xièxie nǐ! Míngtiān yě dǎ gǔ!» Obrigado! Amanhã tem tambor de novo!'],
