@@ -62,7 +62,7 @@ describe('geometriaRua e cantosRua', () => {
 const vazio = (ruas: MapData['ruas']): MapData => ({ ...freiburgMapa, ruas })
 
 describe('validarRuas', () => {
-  it('Konviktstraße é válida', () => expect(validarRuas(freiburgMapa)).toEqual([]))
+  it('Konviktstraße e Fischerau são válidas', () => expect(validarRuas(freiburgMapa)).toEqual([]))
 
   it('recusa nome vazio, duplicado (sem caixa), números inválidos, curta e estreita', () => {
     const ok = freiburgMapa.ruas![0]
@@ -97,11 +97,11 @@ describe('validarRuas', () => {
 describe('Konviktstraße em Freiburg', () => {
   const rua = freiburgMapa.ruas![0]
 
-  it('meta de ruas: Freiburg 1, outras cidades intactas em 0', () => {
+  it('meta de ruas: Freiburg 2 (Konviktstraße + Fischerau), outras cidades intactas em 0', () => {
     expect(world.cities.freiburg.map).toBe(freiburgMapa)
     const m = medir(world.cities.freiburg.map, world.cities.freiburg.content)
-    expect(m.ruas).toBe(1)
-    expect(m.nomes.ruas).toEqual(['Konviktstraße'])
+    expect(m.ruas).toBe(2)
+    expect(m.nomes.ruas).toEqual(['Konviktstraße', 'Fischerau'])
     for (const id of ['strasbourg', 'kyoto', 'xian'] as const) expect(medir(world.cities[id].map, world.cities[id].content).ruas).toBe(0)
   })
 
@@ -225,5 +225,89 @@ describe('Konviktstraße: folga real de tudo que já existe na praça (issue #38
         }
       }
     }
+  })
+})
+
+describe('Fischerau em Freiburg (2ª rua, saída sul do Martinstor)', () => {
+  const rua = freiburgMapa.ruas![1]
+  const g = geometriaRua(rua)
+  const FOLGA = 0.3
+  const infla = (s: { x: number; z: number; w: number; d: number }) => ({ x: s.x, z: s.z, w: s.w + 2 * FOLGA, d: s.d + 2 * FOLGA })
+
+  it('Konviktstraße continua intacta no índice 0 e a Fischerau vem depois', () => {
+    expect(freiburgMapa.ruas).toHaveLength(2)
+    expect(freiburgMapa.ruas![0]).toEqual({ nome: 'Konviktstraße', de: { x: 39.5, z: 10 }, ate: { x: 39.5, z: -18 }, largura: 7 })
+    expect(rua.nome).toBe('Fischerau')
+  })
+
+  it('toda a faixa é caminhável (eixo e bordas a cada 0,25 m)', () => {
+    const pts = amostrasRua(rua, 0.25, [-0.5, -0.4, -0.2, 0, 0.2, 0.4, 0.5])
+    expect(pts.length).toBeGreaterThan(400)
+    expect(pts.filter(p => isBlocked(freiburgMapa, p))).toEqual([])
+  })
+
+  it('o vão do arco do Martinstor desemboca inteiro dentro da faixa', () => {
+    const pilares = freiburgMapa.boxes.filter(b => b.name === 'Martinstor' || b.parteDe === 'Martinstor')
+    expect(pilares).toHaveLength(2)
+    const vaoMin = Math.min(...pilares.map(b => b.x + b.w / 2)), vaoMax = Math.max(...pilares.map(b => b.x - b.w / 2))
+    const sulDoArco = Math.max(...pilares.map(b => b.z + b.d / 2))
+    expect(vaoMin).toBeGreaterThanOrEqual(rua.de.x - rua.largura / 2)
+    expect(vaoMax).toBeLessThanOrEqual(rua.de.x + rua.largura / 2)
+    // a rua começa logo depois dos pilares, sem encostar neles
+    expect(rua.de.z - sulDoArco).toBeGreaterThan(FOLGA)
+    expect(rua.de.z - sulDoArco).toBeLessThan(2)
+  })
+
+  it('anda-se do início da praça, pelo arco do Martinstor, até as pontas da rua e a placa do crocodilo', () => {
+    const spot = world.cities.freiburg.content.spots!.find(s => s.id === 'krokodil-schild')!
+    const destinos = { de: rua.de, ate: rua.ate, 'krokodil-schild': spot.at }
+    for (const [nome, alvo] of Object.entries(destinos)) {
+      const rota = walkingRoute(freiburgMapa, freiburgMapa.anchors.start, alvo)
+      expect(dist(rota.at(-1)!, alvo), nome).toBeLessThan(0.01)
+    }
+    // a placa fica a poucos passos da borda leste do calçamento
+    expect(distanciaFaixa(g, spot.at)).toBeLessThan(1.5)
+  })
+
+  it('prédios, barracas, bancos, árvores e fonte ficam a ≥ 30 cm da faixa inteira', () => {
+    for (const s of freiburgMapa.boxes.flatMap(buildingSolids)) {
+      expect(faixaTocaRetangulo(g, infla(s)), `sólido em (${s.x}, ${s.z})`).toBe(false)
+    }
+    for (const b of freiburgMapa.props.filter(p => p.kind === 'banco')) {
+      expect(faixaTocaRetangulo(g, infla(benchSeat(b))), `banco em (${b.x}, ${b.z})`).toBe(false)
+    }
+    for (const p of freiburgMapa.props.filter(p => p.kind === 'arvore' || p.kind === 'fonte')) {
+      expect(distanciaFaixa(g, p), `${p.kind} em (${p.x}, ${p.z})`).toBeGreaterThan((p.r ?? 0.6) + FOLGA)
+    }
+  })
+
+  it('mosaicos, canal da Fischerau e portais não encostam na faixa', () => {
+    for (const m of freiburgMapa.mosaicos ?? []) {
+      const lado = m.lado ?? 1.2
+      expect(faixaTocaRetangulo(g, infla({ x: m.at.x, z: m.at.z, w: lado, d: lado })), `mosaico ${m.tipo}`).toBe(false)
+    }
+    expect((freiburgMapa.canais ?? []).length).toBeGreaterThan(0)
+    for (const c of freiburgMapa.canais ?? []) expect(faixaTocaRetangulo(g, infla(c))).toBe(false)
+    for (const i of freiburgInteriors) {
+      expect(distanciaFaixa(g, i.portal.at), `portal ${i.id}`).toBeGreaterThan(0.6 + FOLGA)
+    }
+  })
+
+  it('Bächle e braços passam a ≥ 30 cm da faixa', () => {
+    for (const path of [freiburgMapa.water, freiburgMapa.branchOk, freiburgMapa.branchWrong]) {
+      for (let i = 1; i < path.length; i++) {
+        const a = path[i - 1], b = path[i], n = Math.ceil(dist(a, b) / 0.1)
+        for (let j = 0; j <= n; j++) {
+          const p = { x: a.x + (b.x - a.x) * j / n, z: a.z + (b.z - a.z) * j / n }
+          expect(distanciaFaixa(g, p), `água em (${p.x}, ${p.z})`).toBeGreaterThan(FOLGA)
+        }
+      }
+    }
+  })
+
+  it('não se sobrepõe à Konviktstraße', () => {
+    const k = geometriaRua(freiburgMapa.ruas![0])
+    for (const c of cantosRua(rua)) expect(distanciaFaixa(k, c)).toBeGreaterThan(FOLGA)
+    for (const c of cantosRua(freiburgMapa.ruas![0])) expect(distanciaFaixa(g, c)).toBeGreaterThan(FOLGA)
   })
 })
