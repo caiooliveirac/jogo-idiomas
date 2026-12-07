@@ -3,7 +3,8 @@
 // - Sky (three.js, MIT) → céu e, via PMREM, a luz ambiente que reflete na água e nos materiais
 // - N8AO (n8ao, ISC) → oclusão de ambiente em tela, meia resolução no celular
 // - normal maps de água do repositório do three.js (MIT), em public/texturas/agua_normal*.jpg
-// - chão pintado do acervo do jogo (public/texturas/chao_paralelepipedo.jpg)
+// - chão pintado do acervo do jogo (public/texturas/chao_paralelepipedo.jpg) ou o da cidade (MapData.ambiente.chao)
+// Cada cidade pode trazer céu, luz e chão próprios em `MapData.ambiente`; sem isso, o padrão abaixo.
 // Registro e licenças: vault specs/ambiente-render.md e public/texturas/CREDITOS.md.
 import * as THREE from 'three'
 import { Sky } from 'three/examples/jsm/objects/Sky.js'
@@ -11,7 +12,8 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
-import { horaAtual, luzDaHora, type Luz } from '../core/luz.ts'
+import { horaAtual, luzDaHora, type AmbienteLuz, type Luz } from '../core/luz.ts'
+import type { AmbienteMapa } from '../core/map.ts'
 import { N8AOPass } from 'n8ao'
 
 const BASE = import.meta.env.BASE_URL + 'texturas/'
@@ -26,32 +28,70 @@ function direcaoSol() {
   return new THREE.Vector3().setFromSphericalCoords(1, phi, theta)
 }
 
-export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene, rua: THREE.Object3D, camera: THREE.Camera, nevoa?: THREE.FogExp2, fundo?: THREE.Color) {
+/** Ambiente padrão (o de sempre): vale para toda cidade sem `MapData.ambiente`. */
+export const AMBIENTE_PADRAO = {
+  ceu: { turbidity: 6, rayleigh: 1.6, mieCoefficient: 0.006, mieDirectionalG: 0.82, fundoDia: '#b8d4dc', fundoNoite: '#1d2c4e', intensidadeAmbiente: 0.3 },
+  ao: { cor: '#3b2e40', intensidade: 2.4 },
+  chao: 'chao_paralelepipedo.jpg',
+}
+
+/** Resolve o ambiente da cidade sobre o padrão (puro: os testes inspecionam sem WebGL). */
+export function resolverAmbiente(ambiente?: AmbienteMapa) {
+  const c = ambiente?.ceu ?? {}, p = AMBIENTE_PADRAO.ceu
+  return {
+    ceu: {
+      turbidity: c.turbidity ?? p.turbidity, rayleigh: c.rayleigh ?? p.rayleigh,
+      mieCoefficient: c.mieCoefficient ?? p.mieCoefficient, mieDirectionalG: c.mieDirectionalG ?? p.mieDirectionalG,
+      fundoDia: c.fundoDia ?? p.fundoDia, fundoNoite: c.fundoNoite ?? p.fundoNoite,
+      intensidadeAmbiente: c.intensidadeAmbiente ?? p.intensidadeAmbiente,
+    },
+    luz: ambiente?.luz as AmbienteLuz | undefined,
+    ao: { cor: ambiente?.luz?.corAO ?? AMBIENTE_PADRAO.ao.cor, intensidade: ambiente?.luz?.intensidadeAO ?? AMBIENTE_PADRAO.ao.intensidade },
+    chao: urlChao(ambiente?.chao),
+  }
+}
+
+/** URL da textura de chão: `chao` com ou sem barra inicial, relativo a public/texturas/. */
+export function urlChao(chao?: string) {
+  return BASE + (chao?.replace(/^\/+/, '').replace(/^texturas\//, '') || AMBIENTE_PADRAO.chao)
+}
+
+export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene, rua: THREE.Object3D, camera: THREE.Camera, nevoa?: THREE.FogExp2, fundo?: THREE.Color, ambiente?: AmbienteMapa) {
+  const cfg = resolverAmbiente(ambiente)
+  const perfil = cfg.luz
   renderer.shadowMap.type = THREE.PCFShadowMap // PCF com raio (o PCFSoft saiu do three r18x)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.88
+  renderer.toneMappingExposure = 0.88 * (perfil?.exposicao ?? 1)
   renderer.info.autoReset = false // contamos o quadro inteiro (sombra + AO + passes) para a trava de desempenho
 
   // céu físico quente de fim de tarde
   const sky = new Sky()
+  sky.name = 'sky'
   sky.scale.setScalar(4000)
   const u = sky.material.uniforms
-  u.turbidity.value = 6; u.rayleigh.value = 1.6; u.mieCoefficient.value = 0.006; u.mieDirectionalG.value = 0.82
+  u.turbidity.value = cfg.ceu.turbidity; u.rayleigh.value = cfg.ceu.rayleigh
+  u.mieCoefficient.value = cfg.ceu.mieCoefficient; u.mieDirectionalG.value = cfg.ceu.mieDirectionalG
   const dir = direcaoSol()
   u.sunPosition.value.copy(dir)
   rua.add(sky)
   // o mesmo céu vira luz ambiente/reflexo (uma vez, barato)
   const pmrem = new THREE.PMREMGenerator(renderer)
-  const cenaCeu = new THREE.Scene(); const ceu2 = new Sky(); ceu2.scale.setScalar(4000)
+  const cenaCeu = new THREE.Scene(); const ceu2 = new Sky(); ceu2.name = 'sky-ibl'; ceu2.scale.setScalar(4000)
   ceu2.material.uniforms.sunPosition.value.copy(dir)
   for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG'] as const) ceu2.material.uniforms[k].value = u[k].value
   cenaCeu.add(ceu2)
   scene.environment = pmrem.fromScene(cenaCeu as unknown as THREE.Scene, 0.02).texture
-  scene.environmentIntensity = 0.3
+  scene.environmentIntensity = cfg.ceu.intensidadeAmbiente
 
-  const hemi = new THREE.HemisphereLight('#bfd8e8', '#8a6a50', 0.55)
+  // valores iniciais = a luz das 15h (a da Art Bible) com o perfil da cidade; tempo() refaz pela hora
+  const l15 = luzDaHora(15, perfil)
+  const hemi = new THREE.HemisphereLight(l15.ceuHemi, l15.chaoHemi, l15.intensidadeHemi)
+  hemi.name = 'hemi'
   rua.add(hemi)
-  const sun = new THREE.DirectionalLight(SOL.cor, 2.3)
+  const sun = new THREE.DirectionalLight(perfil ? l15.corSol : SOL.cor, l15.intensidadeSol)
+  sun.name = 'sun'
+  if (fundo) fundo.set(cfg.ceu.fundoDia)
+  if (nevoa && perfil) { nevoa.color.set(l15.corNevoa); nevoa.density = l15.densidadeNevoa }
   sun.castShadow = true
   const celular = Math.min(window.innerWidth, window.innerHeight) < 700
   sun.shadow.mapSize.set(celular ? 2048 : 4096, celular ? 2048 : 4096)
@@ -75,7 +115,7 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     u.sunPosition.value.copy(sol)
     // sol abaixo do horizonte: o Sky físico fica preto; a noite vira um azul pintado com a névoa por cima
     sky.visible = l.elevacao > 0.5
-    if (fundo) fundo.set(l.elevacao > 0.5 ? '#b8d4dc' : '#1d2c4e')
+    if (fundo) fundo.set(l.elevacao > 0.5 ? cfg.ceu.fundoDia : cfg.ceu.fundoNoite)
     // de noite quem projeta sombra é a lua (fria e fraca); de dia, o sol
     dir.copy(l.elevacao > 1 ? sol : lua)
     sun.color.set(l.corSol); sun.intensity = l.intensidadeSol
@@ -88,7 +128,7 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     matNuvem.color.set(l.noite > 0.6 ? '#4a5878' : l.corSol).lerp(new THREE.Color('#ffffff'), 0.55 * (1 - l.noite))
     matNuvem.opacity = 0.55 + 0.35 * (1 - l.noite)
     poeira.visible = l.elevacao > 2
-    scene.environmentIntensity = 0.3 * (1 - 0.7 * l.noite)
+    scene.environmentIntensity = cfg.ceu.intensidadeAmbiente * (1 - 0.7 * l.noite)
     // luz ambiente refeita só quando o sol anda o bastante (PMREM custa)
     if (Math.abs(l.elevacao - ultimaElevacaoIBL) > 2) {
       ultimaElevacaoIBL = l.elevacao
@@ -126,8 +166,8 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   const ao = new N8AOPass(scene, camera, 1, 1)
   ao.configuration.aoRadius = 2.2
   ao.configuration.distanceFalloff = 1.2
-  ao.configuration.intensity = 2.4
-  ao.configuration.color = new THREE.Color('#3b2e40')
+  ao.configuration.intensity = cfg.ao.intensidade
+  ao.configuration.color = new THREE.Color(cfg.ao.cor)
   ao.configuration.gammaCorrection = false // quem converte para sRGB é o OutputPass (senão clareia tudo)
   ao.setQualityMode(celular ? 'Performance' : 'Medium')
   if (celular) ao.configuration.halfRes = true
@@ -175,14 +215,14 @@ export function montarAmbiente(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       const h = horaAtual(agora, busca)
       if (Math.abs(h - relogioHora) < 1 / 60) return
       relogioHora = h
-      aplicarLuz(luzDaHora(h))
+      aplicarLuz(luzDaHora(h, perfil))
     },
   }
 }
 
-/** Chão pintado de paralelepípedo do acervo (cada pedra ~25 cm). */
-export function texturaChao(renderer: THREE.WebGLRenderer, largura: number, profundidade: number) {
-  const t = carregador.load(BASE + 'chao_paralelepipedo.jpg')
+/** Chão da cidade (`MapData.ambiente.chao`) ou o paralelepípedo pintado do acervo (cada pedra ~25 cm). */
+export function texturaChao(renderer: THREE.WebGLRenderer, largura: number, profundidade: number, chao?: string) {
+  const t = carregador.load(urlChao(chao))
   t.wrapS = t.wrapT = THREE.RepeatWrapping
   t.colorSpace = THREE.SRGBColorSpace
   t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
