@@ -1,0 +1,18 @@
+> consequencias
+> node scripts/consequencias.mjs hejie:yaodian
+
+hejie:yaodian
+  grava: xian/A1/hejie_yaodian (hejie), xian/A2/hejie_yaodian (hejie), xian/B1/hejie_yaodian (hejie)
+  reage: xian/A1/liushifu_chuzuche (liushifu), xian/A2/liushifu_chuzuche (liushifu), xian/B1/liushifu_chuzuche (liushifu)
+> consequencias
+> node scripts/consequencias.mjs liushifu:chuzuche
+
+liushifu:chuzuche
+  grava: xian/A1/liushifu_chuzuche (liushifu), xian/A2/liushifu_chuzuche (liushifu), xian/B1/liushifu_chuzuche (liushifu)
+  reage: xian/A1/aqiang_dagu (aqiang), xian/A2/aqiang_dagu (aqiang), xian/B1/aqiang_dagu (aqiang)
+> consequencias
+> node scripts/consequencias.mjs aqiang:dagu
+
+aqiang:dagu
+  grava: xian/A1/aqiang_dagu (aqiang), xian/A2/aqiang_dagu (aqiang), xian/B1/aqiang_dagu (aqiang)
+  reage: xian/A1/hejie_yaodian (hejie), xian/A2/hejie_yaodian (hejie), xian/B1/hejie_yaodian (hejie)

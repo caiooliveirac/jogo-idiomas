@@ -162,6 +162,6 @@ describe("Xi'an: três moradores novos (#349)", () => {
   it('metas: os 5 moradores de #349 seguem contados (a partir de #384 são 8)', () => {
     const r = medir(xianMapa, xian)
     expect(r.npcs).toBeGreaterThanOrEqual(5)
-    expect(r.nomes.npcs.slice(0, 5)).toEqual(['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou'])
+    expect(r.nomes.npcs?.slice(0, 5)).toEqual(['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou'])
   })
 })
