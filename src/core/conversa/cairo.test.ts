@@ -43,7 +43,7 @@ const LATIM_OBJ: Record<string, string> = {
   'موز': 'mooz', 'بلح': 'balah', 'كيلو': 'kilu', 'جنيه': 'gineh',
   'تليفون': 'tilifon', 'ساعة': 'saa3a', 'سبيل': 'sabil',
   // #544: objetos do Ḥasan (estação, rua, bola, mesquita) e do Dr. Tarek (farmácia, remédio, receita, água).
-  'محطة': 'mahatta', 'شارع': 'shari3', 'كورة': 'kora', 'جامع': 'game3',
+  'محطة': 'mahatta', 'شارع': 'shari3', 'كورة': 'kora', 'جامع': 'gami3',
   'صيدلية': 'saydaliyya', 'دوا': 'dawa', 'روشتة': 'roshitta', 'مية': 'mayya',
 }
 const fem = (orig: string) => orig.endsWith('ة')
@@ -247,7 +247,7 @@ describe('Cairo: casar o que o jogador escreveu (árabe e transliteração)', ()
     'arz.lex.محطة': ['محطة', 'mahatta'],
     'arz.lex.شارع': ['شارع', 'shari3'],
     'arz.can.perguntar-caminho': ['على طول', 'ala tul'],
-    'arz.lex.جامع': ['جامع', 'game3'],
+    'arz.lex.جامع': ['جامع', 'gami3'],
     'arz.can.perguntar-por-servicos': ['فيه صيدلية هنا', 'fi saydaliyya hina'],
     'arz.lex.صيدلية': ['صيدلية', 'saydaliyya'],
     'arz.lex.دوا': ['دوا', 'dawa'],
@@ -444,7 +444,7 @@ describe('Cairo: percurso avançável em árabe e latim (#517)', () => {
     'arz-a1-06': ['bikam', 'gineh'],
     'arz-a1-07': ['aayiz kilu', 'mooz', 'balah'],
     'arz-a1-08': ['mahatta fein', 'shari3'],
-    'arz-a1-09': ['ala tul', 'game3'],
+    'arz-a1-09': ['ala tul', 'gami3'],
     'arz-a1-10': ['fi saydaliyya hina', 'dawa'],
     'arz-a1-11': ['bitishtagal eh', 'roshitta', 'mayya'],
   }

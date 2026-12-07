@@ -787,11 +787,11 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `zh.lex.感冒药` remédio para resfriado | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | — | — | falta |
 | `zh.lex.体温计` termômetro | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | — | — | falta |
 
-## arz · versão arz-2026.12.3 · cidade: cairo
+## arz · versão arz-2026.12.4 · cidade: cairo
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
-| `kallimni-bishweesh` | 35 | 21 | 7 | 6 | 1 |
+| `kallimni-bishweesh` | 35 | 23 | 7 | 4 | 1 |
 | `actfl-2024` | 3 | 0 | 0 | 0 | 3 |
 | `jogo-cairo` | 20 | 10 | 7 | 3 | 0 |
 
@@ -815,7 +815,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.licao.kallimni-bishweesh-03-02` kallimni-bishweesh · Módulo 3 · tópico 2 | A1 | 2 | 2 | cairo/karim_raqam_waqt, cairo/morador:karim, cairo/karim_raqam |
 | `arz.licao.kallimni-bishweesh-04-01` kallimni-bishweesh · Módulo 4 · tópico 1 | A1 | 1 | 1 | cairo/nadia_souk_hisab, cairo/morador:sayyid, cairo/morador:nadia |
 | `arz.licao.kallimni-bishweesh-04-02` kallimni-bishweesh · Módulo 4 · tópico 2 | A1 | 2 | 2 | cairo/nadia_souk, cairo/morador:nadia |
-| `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 1 | — |
+| `arz.licao.kallimni-bishweesh-05-01` kallimni-bishweesh · Módulo 5 · tópico 1 | A1 | 3 | 3 | — |
 | `arz.licao.kallimni-bishweesh-05-02` kallimni-bishweesh · Módulo 5 · tópico 2 | A1 | 1 | 0 | — |
 | `arz.licao.kallimni-bishweesh-06-01` kallimni-bishweesh · Módulo 6 · tópico 1 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-06-02` kallimni-bishweesh · Módulo 6 · tópico 2 | A1 | 2 | 2 | cairo/tarek_saydaliyya, cairo/morador:tarek |
@@ -849,8 +849,8 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.can.perguntar-preco` Perguntar o preço e falar de dinheiro | A1 | kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/lexicon, cairo/nadia_souk_hisab | cairo/nadia_souk_hisab, cairo/morador:sayyid, cairo/morador:nadia | ouve e diz |
 | `arz.can.fazer-compras-no-mercado` Comprar no supermercado (quantidade, embalagem) | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/karim_raqam, cairo/lexicon, cairo/nadia_souk +5 | cairo/nadia_souk, cairo/morador:nadia | ouve e diz |
 | `arz.gram.aayiz` عايز / عايزة + nome ou verbo: querer | A1 | kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1 | — | cairo/karim_raqam, cairo/lexicon, cairo/nadia_souk +4 | cairo/nadia_souk, cairo/morador:nadia | ouve e diz |
-| `arz.can.perguntar-onde-fica` Perguntar onde fica uma coisa | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
-| `arz.gram.fen` فين: onde (no fim da frase) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1 | — | — | — | falta |
+| `arz.can.perguntar-onde-fica` Perguntar onde fica uma coisa | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico | ACTFL Novice Mid Speaking* | cairo/tarek_saydaliyya | — | ouve e diz |
+| `arz.gram.fen` فين: onde (no fim da frase) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1 | — | cairo/tarek_saydaliyya | — | ouve e diz |
 | `arz.gram.preposicoes-de-lugar` Preposições de lugar (جنب، قدام، ورا، فوق، تحت) | A1 | kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 2 | — | cairo/karim_raqam, cairo/salma_shanta, cairo/tarek_saydaliyya | — | só ouve |
 | `arz.can.localizar-na-casa` Dizer onde estão as coisas em casa ou no escritório | A1 | kallimni-bishweesh · Módulo 5 · tópico 2 · objetivo do tópico | ACTFL Novice Mid Speaking* | — | — | falta |
 | `arz.can.perguntar-caminho` Perguntar e entender direções | A1 | kallimni-bishweesh · Módulo 6 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
@@ -878,7 +878,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `arz.lex.دكة` banco (de madeira, na rua) | A1 | jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma | — | cairo/salma_shanta, cairo/tarek_saydaliyya | — | só ouve |
 | `arz.lex.موز` bananas | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab, cairo/salma_shanta +1 | — | ouve e diz |
 | `arz.lex.بلح` tâmaras | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab | — | ouve e diz |
-| `arz.lex.كيلو` quilo | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab, cairo/tarek_saydaliyya | — | ouve e diz |
+| `arz.lex.كيلو` quilo | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/nadia_souk, cairo/nadia_souk_hisab | — | ouve e diz |
 | `arz.lex.جنيه` libra egípcia | A1 | jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun | — | cairo/lexicon, cairo/nadia_souk_hisab | — | só ouve |
 | `arz.lex.تليفون` celular | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam, cairo/karim_raqam_waqt, cairo/nadia_souk | — | ouve e diz |
 | `arz.lex.ساعة` relógio, hora | A1 | jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda | — | cairo/karim_raqam, cairo/karim_raqam_waqt | — | ouve e diz |

@@ -471,8 +471,8 @@ import { FICHAS_CAIRO, PERCURSO_ARZ } from '../content/conversa/cairo.ts'
 describe('árabe egípcio na conversa livre do Cairo (#517/#544)', () => {
   // #544: hasan e tarek ganham ficha; os objetos deles (8 lemas novos) viram itens arz.lex (ordem 6012+).
   const NOVOS = ['salma', 'nadia', 'karim', 'hasan', 'tarek']
-  it('versão arz-2026.12.3; objetos das fichas viram itens arz.lex (fonte jogo-cairo, ordem 6001+, latim realista)', () => {
-    expect(CURRICULOS.arz.versao).toBe('arz-2026.12.3')
+  it('versão arz-2026.12.4; objetos das fichas viram itens arz.lex (fonte jogo-cairo, ordem 6001+, latim realista)', () => {
+    expect(CURRICULOS.arz.versao).toBe('arz-2026.12.4')
     expect(validarCurriculo(CURRICULOS.arz)).toEqual([])
     const lex = CURRICULOS.arz.itens.filter(i => i.id.startsWith('arz.lex.'))
     expect(lex.length).toBe(19)
