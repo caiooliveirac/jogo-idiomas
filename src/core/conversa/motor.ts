@@ -230,9 +230,9 @@ function juntar(lista: string[], novos: string[], teto: number) {
 }
 
 const TETO_LEMBRANCAS = 40
-/** Palavras-chave para a pertin\u00eancia de lembran\u00e7as. Em mandarim (`lang: 'zh'`), o bloco CJK inteiro
- * n\u00e3o \u00e9 palavra: o Intl.Segmenter('zh') separa (\u6211\u8981|\u4e00\u4e2a|\u7f8a\u8089|\u6ce1|\u998d) e o peda\u00e7o de 1 hanzi \u00e9 gram\u00e1tica.
- * Sem o idioma, fica o comportamento antigo (blocos de \u22653 letras), que vale para de/fr/ja. */
+/** Palavras-chave para a pertinência de lembranças. Em mandarim (`lang: 'zh'`), o bloco CJK inteiro
+ * não é palavra: o Intl.Segmenter('zh') separa (我要|一个|羊肉|泡|馍) e o pedaço de 1 hanzi é gramática.
+ * Sem o idioma, fica o comportamento antigo (blocos de 3+ letras), que vale para de/fr/ja. */
 const palavras = (t: string, lang?: string) => {
   const norm = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   const out = new Set<string>()
