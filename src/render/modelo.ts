@@ -7,10 +7,13 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { retargetar } from './clipe.ts'
 import { montarRosto } from './rosto.ts'
 import { rostos } from '../content/rostos.ts'
+import { perfilLeve, reduzirTexturas } from './gpu.ts'
 
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map<string, Promise<GLTF | null>>()
+/** Perfil leve (celular, ver gpu.ts): texturas a 1024, sem sombra projetada e com recorte do que está fora da tela. */
+const LEVE = perfilLeve()
 
 /** Preparo na GPU antes de o modelo ser entregue (só no celular, ligado por scene.ts; ver gpu.ts). */
 let preparoGpu: ((o: THREE.Object3D) => Promise<void>) | null = null
@@ -19,7 +22,7 @@ export function usarPreparoGpu(fn: ((o: THREE.Object3D) => Promise<void>) | null
 export function carregar(nome: string): Promise<GLTF | null> {
   const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
   if (!cache.has(url)) cache.set(url, loader.loadAsync(url)
-    .then(async g => { if (preparoGpu) await preparoGpu(g.scene); return g })
+    .then(async g => { if (LEVE) reduzirTexturas(g.scene); if (preparoGpu) await preparoGpu(g.scene); return g })
     .catch(err => { console.warn('modelo', nome, err); return null }))
   return cache.get(url)!
 }
@@ -46,7 +49,7 @@ function prepara(o: THREE.Object3D) {
   o.traverse(x => {
     const m = x as THREE.Mesh
     if (!m.isMesh) return
-    m.castShadow = true
+    m.castShadow = !LEVE // perfil leve (celular): sem mapa de sombra; a sombra de contato continua
     m.frustumCulled = recorte
     if (recorte && (m as THREE.SkinnedMesh).isSkinnedMesh) {
       const sk = m as THREE.SkinnedMesh

@@ -10,6 +10,62 @@ export function ehCelular(): boolean {
   return toque || Math.min(window.innerWidth, window.innerHeight) < 700
 }
 
+/**
+ * Perfil leve (celular): texturas reduzidas a 1024, sem mapa de sombra nem oclusão de ambiente, e o que está fora
+ * da tela deixa de ser desenhado. `?leve=1` força no desktop (comparar); `?leve=0` desliga no celular.
+ * Motivo (07/12): 115 das 128 texturas dos modelos são 2048² e só Freiburg pedia ~1,3 GB de memória de vídeo;
+ * o celular derrubava o WebGL ou desistia dos modelos e ficava o greybox com bonecos simples.
+ */
+export function perfilLeve(busca: string = typeof location !== 'undefined' ? location.search : ''): boolean {
+  const v = new URLSearchParams(busca).get('leve')
+  if (v === '1') return true
+  if (v === '0') return false
+  return ehCelular()
+}
+
+/** Lado máximo das texturas no perfil leve. */
+export const TEXTURA_LEVE = 1024
+
+/** Tamanho reduzido mantendo a proporção; `null` se já cabe. Lados viram potência de 2 (mipmap). */
+export function tamanhoReduzido(w: number, h: number, max = TEXTURA_LEVE): { w: number; h: number } | null {
+  if (!(w > 0 && h > 0) || Math.max(w, h) <= max) return null
+  const f = max / Math.max(w, h)
+  const pot = (x: number) => 2 ** Math.max(0, Math.round(Math.log2(Math.max(1, x * f))))
+  return { w: Math.min(max, pot(w)), h: Math.min(max, pot(h)) }
+}
+
+type Fonte = { width: number; height: number; close?: () => void }
+
+/**
+ * Reduz as texturas grandes de um modelo antes de subirem para a GPU (perfil leve). A imagem 2048² vira 1024²:
+ * 1/4 da memória de vídeo, mesma aparência na tela de celular. Sem canvas (teste/servidor) não faz nada.
+ */
+export function reduzirTexturas(o: THREE.Object3D, max = TEXTURA_LEVE,
+  criar: (w: number, h: number) => { canvas: unknown; ctx: { drawImage: (i: never, x: number, y: number, w: number, h: number) => void } } | null = criarCanvas): number {
+  let n = 0
+  for (const t of texturasDe(o)) {
+    const img = t.image as Fonte | undefined
+    const alvo = img && tamanhoReduzido(img.width, img.height, max)
+    if (!alvo) continue
+    const c = criar(alvo.w, alvo.h)
+    if (!c) return n
+    c.ctx.drawImage(img as never, 0, 0, alvo.w, alvo.h)
+    try { img.close?.() } catch { /* ImageBitmap já liberado */ }
+    t.image = c.canvas
+    t.needsUpdate = true
+    n++
+  }
+  return n
+}
+
+function criarCanvas(w: number, h: number) {
+  if (typeof document === 'undefined') return null
+  const canvas = document.createElement('canvas')
+  canvas.width = w; canvas.height = h
+  const ctx = canvas.getContext('2d')
+  return ctx ? { canvas, ctx: ctx as unknown as { drawImage: (i: never, x: number, y: number, w: number, h: number) => void } } : null
+}
+
 const quadro = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 16)))
 
 /** Texturas usadas pelos materiais de um objeto, sem repetir. */
