@@ -3,6 +3,7 @@
 import rawKnowledge from '../content/data/conhecimento.json' with { type: 'json' }
 import type { Level } from './types.ts'
 import type { DiaryEntryInput, DiaryKind } from './diario.ts'
+import { ehFormaAr, grafiaAr, hiragana, normalizarJa, normalizarZh, romajiParaKana } from './conversa/escrita.ts'
 
 export const KNOWLEDGE_TOPICS = [
   'lugar',
@@ -16,22 +17,31 @@ export const KNOWLEDGE_TOPICS = [
 ] as const
 export type KnowledgeTopic = (typeof KNOWLEDGE_TOPICS)[number]
 
-/** Fronteira estrita: `mundo` (dentro do universo, respondido por NPCs) vs `interface` (FAQ do jogo, só o Guia). */
-export type KnowledgeScope = 'mundo' | 'interface'
-
-/** Destaque real que o Guia pode acionar na cena: mapa, missão, objeto do mundo ou elemento de HUD. */
-export type KnowledgeHighlight =
-  | { kind: 'mapa'; place: string }
-  | { kind: 'quest'; questId: string }
-  | { kind: 'objeto'; objectKind: string; objectId: string; place?: string }
-  | { kind: 'ui'; selector: string; panel?: string }
-
 export interface BilingualText {
   target: string
   pt: string
 }
 
 export type LeveledText = Record<Level, BilingualText>
+
+/** `world` = fato do universo (Guia e moradores); `interface` = ajuda do jogo (só o Guia responde). */
+export type KnowledgeScope = 'world' | 'interface'
+/** Cidade das intenções de interface: valem em qualquer cidade. */
+export const INTERFACE_CITY = 'global'
+
+export type GuideHighlightObjectKind = 'spot' | 'interior' | 'station' | 'order' | 'discovery' | 'lostItem'
+export type GuideHighlightPanel = 'mapa' | 'missoes' | 'caderno' | 'atalhos' | 'diario' | 'menu' | 'guia'
+
+/** Destaque estruturado que o Guia pede ao núcleo (mapa, quest, objeto do mundo ou elemento da HUD). */
+export type GuideHighlight =
+  | { kind: 'mapa'; label: string; place?: string; npcId?: string; city?: string }
+  | { kind: 'quest'; label: string; challengeId?: string; npcId?: string }
+  | { kind: 'objeto'; label: string; objectId: string; objectKind: GuideHighlightObjectKind; place?: string }
+  | { kind: 'ui'; label: string; selector: string; panel?: GuideHighlightPanel }
+
+export const GUIDE_HIGHLIGHT_KINDS = ['mapa', 'quest', 'objeto', 'ui'] as const
+export const GUIDE_HIGHLIGHT_OBJECT_KINDS: readonly GuideHighlightObjectKind[] = ['spot', 'interior', 'station', 'order', 'discovery', 'lostItem']
+export const GUIDE_HIGHLIGHT_PANELS: readonly GuideHighlightPanel[] = ['mapa', 'missoes', 'caderno', 'atalhos', 'diario', 'menu', 'guia']
 
 export interface KnowledgeReferral {
   npcId?: string
@@ -56,9 +66,9 @@ export interface KnowledgeIntent {
   intentId: string
   city: string
   topic: KnowledgeTopic
-  /** `mundo` (padrão) ou `interface` (FAQ global, city 'global', owners []). */
-  scope?: KnowledgeScope
   suggestedQuestion: BilingualText
+  /** Padrão `'world'`. Intenção `'interface'` exige `city: 'global'`, `owners: []` e `topic: 'interface'`. */
+  scope?: KnowledgeScope
   aliases: {
     pt: string[]
     de?: string[]
@@ -66,7 +76,7 @@ export interface KnowledgeIntent {
     ja?: string[]
     zh?: string[]
     arz?: string[]
-    /** Romanização: romaji (ja), pinyin (zh), transliteração cairotina (arz). */
+    /** Romanização (romaji, pinyin sem tom ou árabe "franco"). */
     rom?: string[]
   }
   fact: {
@@ -75,9 +85,9 @@ export interface KnowledgeIntent {
     text: LeveledText
   }
   owners: string[]
-  /** Ausente nas intenções de interface (não há morador nem lugar do mundo a encaminhar). */
+  /** Obrigatório no mundo; opcional (e ignorado pelos moradores) em intenções de interface. */
   referral?: KnowledgeReferral
-  highlight?: KnowledgeHighlight
+  highlight?: GuideHighlight
   unlocksClue?: KnowledgeClueDef
   ifFlag?: string
 }
@@ -88,14 +98,14 @@ export interface NpcKnowledgeProfile {
   city: string
   place: string
   tone: string
-  /** Ofício/profissão do morador (em português, para a ficha e o Guia). */
-  profession: string
-  /** Recortes e limites: o que o morador não sabe / não responde (nunca inventa). */
-  limits: string[]
   knownTopics: KnowledgeTopic[]
   knownIntents: string[]
   intro: LeveledText
   dontKnowLine: LeveledText
+  /** Profissão no universo (padeira, barqueiro…). */
+  profession?: string
+  /** O que este morador não sabe ou não diz (limites próprios, dentro do universo): texto ou lista de recortes. */
+  limits?: string | string[]
 }
 
 export interface CityKnowledgeMeta {
@@ -104,13 +114,13 @@ export interface CityKnowledgeMeta {
   lang: string
   notUnderstood: LeveledText
   referralTemplate: LeveledText
-  /** Resposta do morador quando a pergunta é sobre a interface do jogo (fora do universo). */
-  interfaceRefusal: LeveledText
+  /** Recusa em personagem quando perguntam a um morador sobre a interface do jogo. */
+  interfaceRefusal?: LeveledText
 }
 
 export interface KnowledgeBase {
   v: 1
-  schemaVersion: string
+  schemaVersion?: string
   cities: Record<string, CityKnowledgeMeta>
   npcs: Record<string, NpcKnowledgeProfile>
   intents: KnowledgeIntent[]
@@ -135,12 +145,13 @@ export interface GuideAnswer {
   matched: boolean
   intentId?: string
   topic?: KnowledgeTopic
+  scope?: KnowledgeScope
   factId?: string
   canonicalFact?: BilingualText
   factData?: Record<string, string | number | boolean>
   reply: BilingualText
   referral?: KnowledgeReferral
-  highlight?: KnowledgeHighlight
+  highlight?: GuideHighlight
   clue?: DiaryEntryInput
   diaryEntry?: DiaryEntryInput
   suggestions: SuggestedQuestion[]
@@ -155,6 +166,8 @@ export interface NpcAnswer {
   npcId: string
   npcName: string
   npcTone: string
+  npcProfession?: string
+  npcLimits?: string | string[]
   query: string
   matched: boolean
   known: boolean
@@ -165,12 +178,11 @@ export interface NpcAnswer {
   factData?: Record<string, string | number | boolean>
   reply: BilingualText
   referral?: KnowledgeReferral
-  highlight?: KnowledgeHighlight
-  /** true quando a pergunta é sobre a interface do jogo: o morador não responde (fora do universo). */
-  outOfUniverse?: boolean
   clue?: DiaryEntryInput
   referralEntry?: DiaryEntryInput
   diaryEntry?: DiaryEntryInput
+  /** Pergunta sobre a interface do jogo feita a um morador: recusa dentro do universo. */
+  outOfUniverse?: boolean
   suggestions: SuggestedQuestion[]
   score: number
 }
@@ -206,41 +218,61 @@ const STOPWORDS = new Set([
 
 const MIN_MATCH_SCORE = 42
 
+/** Palavras vazias por idioma de cidade (só valem na cidade daquele idioma; o latim original não muda). */
+const LANG_STOPWORDS: Record<string, ReadonlySet<string>> = {
+  ja: new Set(['wa', 'ga', 'wo', 'ni', 'de', 'desu', 'ka', 'doko', 'nani', 'nan', 'dare', 'itsu', 'ikura', 'arimasu',
+    'kudasai', 'sumimasen', 'ano', 'kore', 'sore', 'are', 'koko', 'soko', 'asoko', 'masu', 'mo', 'to']),
+  zh: new Set(['zai', 'nar', 'nali', 'shi', 'de', 'ma', 'ne', 'wo', 'ni', 'ta', 'zenme', 'shenme', 'na', 'zhe',
+    'you', 'qing', 'wen', 'duoshao', 'ji', 'le', 'ge', 'hen', 'yao', 'qu']),
+  arz: new Set([
+    'فين', 'ايه', 'في', 'هو', 'هي', 'انا', 'انت', 'انتي', 'ده', 'دي', 'دا', 'عايز', 'عايزه', 'ممكن', 'لو', 'من',
+    'على', 'علي', 'مين', 'امتي', 'ازاي', 'كام', 'فيه', 'يا', 'و', 'ال', 'هنا', 'هناك', 'بتاع', 'بتاعه', 'مع',
+    'fein', 'fen', 'feen', 'eh', 'eih', 'fe', 'fi', 'ana', 'enta', 'enti', 'da', 'di', '3ayez', '3ayza', 'momken',
+    'men', 'meen', 'emta', 'ezzay', 'ezay', 'kam', 'el', 'il', 'ya', 'w', 'hena', 'ma3', 'beta3',
+  ]),
+}
+
 const CITY_SELF_TOKENS: Record<string, ReadonlySet<string>> = {
   freiburg: new Set(['freiburg', 'fribourg']),
   strasbourg: new Set(['strasbourg', 'strassburg']),
-  kyoto: new Set(['kyoto', 'quioto', '京都']),
-  xian: new Set(['xian', 'xi an', '西安']),
-  cairo: new Set(['cairo', 'kairo', 'qahira', 'القاهرة', 'قاهرة']),
+  kyoto: new Set(['kyoto', 'kyouto', 'quioto', '京都', 'きょうと']),
+  xian: new Set(['xian', '西安']),
+  cairo: new Set(['cairo', 'qahira', 'alqahira', 'القاهره', 'masr', 'مصر']),
 }
 
-/** Escrita CJK (hiragana, katakana, kanji): sem espaço entre palavras → casa por substring. */
-const CJK_RE = /[぀-ヿ㐀-䶿一-鿿]/
-export function hasCJK(s: string): boolean {
-  return CJK_RE.test(s)
+/** Idioma das cidades conhecidas quando a base ainda não tem metadados delas (nunca cair em alemão por engano). */
+const CITY_LANG_FALLBACK: Record<string, string> = {
+  freiburg: 'de', strasbourg: 'fr', kyoto: 'ja', xian: 'zh', cairo: 'arz',
 }
+
+/** Idioma de uma cidade na base (ou pelo id conhecido); `'pt'` quando não há como saber. */
+export function cityLangOf(base: KnowledgeBase, cityId: string): string {
+  return base.cities[cityId]?.lang ?? CITY_LANG_FALLBACK[cityId] ?? 'pt'
+}
+
+const NATIVE_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u
+const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u
+const ARABIC = /\p{Script=Arabic}/u
 
 /**
  * Normalização determinística multilíngue (`pt`, `de`, `fr`, `ja`, `zh`, `arz`):
- * - caixa baixa; `ß -> ss`, ligaduras `œ -> oe`, `æ -> ae`
- * - remoção de diacríticos latinos (NFD) e de harakat/tatweel árabes; variantes de alef unificadas
- * - recompõe em NFC para não quebrar kana sonoro japonês (で = て + ゙) nem sílabas compostas
- * - ʿ/ʾ e apóstrofos viram separadores; preserva letras/números Unicode (CJK e árabe)
- * - pontuação vira espaço simples
+ * - latim: caixa baixa, `ß -> ss`, `œ -> oe`, `æ -> ae`, sem diacríticos (NFD), pontuação/apóstrofo/hífen = espaço
+ *   (saída idêntica à versão só-latina: `'  Zug nach STRAßBURG?!  ' -> 'zug nach strassburg'`);
+ * - japonês/mandarim: kana e hanzi preservados (largura normalizada por NFKC, dakuten recomposto);
+ * - árabe: preservado sem harakat/tatweel e com hamza/ة/ى unificados (`grafiaAr` de `conversa/escrita.ts`).
  */
 export function normalizeText(input: string): string {
-  return input
+  return grafiaAr(input.normalize('NFKC'))
     .toLowerCase()
     .replace(/ß/g, 'ss')
     .replace(/œ/g, 'oe')
     .replace(/æ/g, 'ae')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[ً-ٰٟـ]/g, '')
-    .replace(/[أإآ]/g, 'ا')
     .normalize('NFC')
-    .replace(/['’`ʿʾ-]+/g, ' ')
-    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/['’`-]+/g, ' ')
+    .replace(/[^a-z0-9\s\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Arabic}ー]/gu, ' ')
+    .replace(/[\u060c\u061b\u061f\u06d4]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -256,33 +288,25 @@ function foldGermanDigraphs(token: string): string {
   return token.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
 }
 
-/** Dobra dígrafos alemães e o artigo árabe `ال` (الشاي → شاي) para casar variações naturais. */
-function foldToken(token: string): string {
-  let t = foldGermanDigraphs(token)
-  if (t.length > 4 && t.startsWith('ال')) t = t.slice(2)
-  return t
-}
-
-function extractContentTokens(tokens: readonly string[]): string[] {
+function extractContentTokens(tokens: readonly string[], extraStop?: ReadonlySet<string>): string[] {
   const out: string[] = []
   for (const t of tokens) {
-    if (t.length >= 2 && !STOPWORDS.has(t)) out.push(t)
+    if (t.length >= 2 && !STOPWORDS.has(t) && !extraStop?.has(t)) out.push(t)
   }
   return out
 }
 
 function tokenMatchStrength(a: string, b: string): number {
   if (a === b) return 1
-  // CJK sem espaços: casa por contenção de substring (mínimo 2 caracteres para evitar ruído).
-  if (hasCJK(a) || hasCJK(b)) {
-    const minLen = Math.min(a.length, b.length)
-    if (minLen >= 2 && (a.includes(b) || b.includes(a))) return 0.95
-    return 0
+  if (ARABIC.test(a) || ARABIC.test(b)) {
+    // Árabe: mesma palavra com clíticos do egípcio (ال، و، ب، posse, plural), nunca prefixo solto.
+    if (!ARABIC.test(a) || !ARABIC.test(b)) return 0
+    return ehFormaAr({ w: a, ta: false }, b) || ehFormaAr({ w: b, ta: false }, a) ? 0.9 : 0
   }
-  const fa = foldToken(a)
-  const fb = foldToken(b)
-  if (fa === fb) return 0.95
-  if (fa.length >= 4 && fb.length >= 4) {
+  if (a.length >= 4 && b.length >= 4) {
+    const fa = foldGermanDigraphs(a)
+    const fb = foldGermanDigraphs(b)
+    if (fa === fb) return 0.95
     const minLen = Math.min(fa.length, fb.length)
     const maxLen = Math.max(fa.length, fb.length)
     if (minLen >= 4 && minLen / maxLen >= 0.72 && (fa.startsWith(fb) || fb.startsWith(fa))) {
@@ -295,8 +319,6 @@ function tokenMatchStrength(a: string, b: string): number {
 function containsWholePhrase(haystack: string, needle: string): boolean {
   if (!haystack || !needle) return false
   if (haystack === needle) return true
-  // CJK: não há fronteira de palavra, então a contenção é por substring.
-  if (hasCJK(haystack) || hasCJK(needle)) return haystack.includes(needle)
   return ` ${haystack} `.includes(` ${needle} `)
 }
 
@@ -322,9 +344,6 @@ export function parseKnowledgeBase(raw: unknown): KnowledgeBase {
   if (obj.v !== 1 || !obj.cities || !obj.npcs || !Array.isArray(obj.intents)) {
     throw new Error('Base de conhecimento inválida: campos obrigatórios (v=1, cities, npcs, intents) ausentes.')
   }
-  if (typeof obj.schemaVersion !== 'string' || !obj.schemaVersion) {
-    throw new Error('Base de conhecimento inválida: schemaVersion ausente.')
-  }
   return obj as unknown as KnowledgeBase
 }
 
@@ -335,9 +354,9 @@ function collectIntentAliases(intent: KnowledgeIntent): string[] {
     ...intent.aliases.pt,
     ...(intent.aliases.de ?? []),
     ...(intent.aliases.fr ?? []),
+    ...(intent.aliases.arz ?? []),
     ...(intent.aliases.ja ?? []),
     ...(intent.aliases.zh ?? []),
-    ...(intent.aliases.arz ?? []),
     ...(intent.aliases.rom ?? []),
     intent.suggestedQuestion.pt,
     intent.suggestedQuestion.target,
@@ -354,24 +373,121 @@ function collectIntentAliases(intent: KnowledgeIntent): string[] {
   return out
 }
 
-/** Intenções de interface (FAQ global) valem em qualquer cidade; as de mundo só na própria. */
+/** A intenção é ajuda da interface do jogo (só o Guia responde)? */
 export function isInterfaceIntent(intent: KnowledgeIntent): boolean {
   return intent.scope === 'interface'
 }
 
 function activeCityIntents(base: KnowledgeBase, cityId: string, flags: WorldFlags): KnowledgeIntent[] {
-  return base.intents.filter(i =>
-    (i.city === cityId || (isInterfaceIntent(i) && i.city === 'global')) &&
-    matchesFlag(i.ifFlag, flags))
+  return base.intents.filter(i => i.city === cityId && !isInterfaceIntent(i) && matchesFlag(i.ifFlag, flags))
 }
 
-/** Verifica se o NPC domina a intenção canônica (nunca domina intenções de interface). */
+function activeInterfaceIntents(base: KnowledgeBase, flags: WorldFlags): KnowledgeIntent[] {
+  return base.intents.filter(i => isInterfaceIntent(i) && matchesFlag(i.ifFlag, flags))
+}
+
+// ---------------------------------------------------------------------------------------------
+// Escrita sem espaço (japonês e mandarim): comparação por chave compacta, reaproveitando
+// `normalizarJa` (kana/kanji/romaji → hiragana) e `normalizarZh` (hanzi/pinyin sem tom).
+// ---------------------------------------------------------------------------------------------
+
+type ScriptLang = 'ja' | 'zh'
+
+/** Peso de uma chave compacta: ideograma carrega mais informação que kana/letra. */
+function keyWeight(key: string): number {
+  let w = 0
+  for (const ch of key) w += /\p{Script=Han}/u.test(ch) ? 2 : 1
+  return w
+}
+
+function scriptKey(raw: string, lang: ScriptLang): string {
+  return lang === 'ja' ? normalizarJa(raw) : normalizarZh(raw)
+}
+
+/** Aliases que viram chave compacta no idioma: nativos (`ja`/`zh`), romanização e a pergunta-alvo da cidade. */
+function scriptAliasKeys(intent: KnowledgeIntent, lang: ScriptLang, cityLang: string): { key: string; native: boolean }[] {
+  const raws = [
+    ...((lang === 'ja' ? intent.aliases.ja : intent.aliases.zh) ?? []),
+    ...(cityLang === lang ? intent.aliases.rom ?? [] : []),
+    ...(cityLang === lang && !isInterfaceIntent(intent) ? [intent.suggestedQuestion.target] : []),
+  ]
+  const seen = new Set<string>()
+  const out: { key: string; native: boolean }[] = []
+  for (const raw of raws) {
+    const native = NATIVE_SCRIPT.test(raw)
+    // Alias latino só serve como romanização (romaji/pinyin) se não tiver nada além de letras e espaços.
+    if (!native && !/^[\p{Script=Latin}\s'’0-9-]+$/u.test(raw)) continue
+    const key = scriptKey(raw, lang)
+    if (key && !seen.has(key)) {
+      seen.add(key)
+      out.push({ key, native })
+    }
+  }
+  return out
+}
+
+/**
+ * Pontuação na escrita nativa ou romanizada (0 = sem sinal). Nativa: alias contido na pergunta (ou o contrário),
+ * ponderado pela cobertura. Romanizada: o alias tem de ser igual a uma sequência de palavras inteiras da pergunta
+ * (nada de casar sílabas que atravessam palavras, ex.: "que kilo" ≠ "eki").
+ */
+function scriptScore(
+  intent: KnowledgeIntent,
+  query: string,
+  normQuery: string,
+  cityLang: string,
+): number {
+  const hasNative = NATIVE_SCRIPT.test(query)
+  const lang: ScriptLang | null = hasNative
+    ? (KANA.test(query) || cityLang === 'ja' ? 'ja' : 'zh')
+    : cityLang === 'ja' || cityLang === 'zh' ? cityLang : null
+  if (!lang) return 0
+  const aliases = scriptAliasKeys(intent, lang, cityLang)
+  if (!aliases.length) return 0
+  let best = 0
+
+  if (hasNative) {
+    const qKey = scriptKey(query, lang)
+    const qW = keyWeight(qKey)
+    if (!qKey) return 0
+    for (const { key, native } of aliases) {
+      // Em mandarim, pinyin não casa com hanzi (não há tabela de leitura); em japonês o romaji já virou kana.
+      if (!native && lang === 'zh') continue
+      if (key === qKey) return 100
+      const aW = keyWeight(key)
+      if (aW >= 2 && qKey.includes(key)) best = Math.max(best, 50 + 46 * (aW / qW))
+      else if (qW >= 2 && key.includes(qKey)) best = Math.max(best, 46 + 40 * (qW / aW))
+    }
+    return Math.min(96, best)
+  }
+
+  const tokens = normQuery.split(' ').filter(t => /^[a-z0-9]+$/.test(t))
+  if (!tokens.length) return 0
+  const join = (ts: readonly string[]) => scriptKey(ts.join(' '), lang)
+  const total = join(tokens)
+  if (!total) return 0
+  for (const { key } of aliases) {
+    if (key === total) return 100
+  }
+  for (let i = 0; i < tokens.length; i++) {
+    for (let j = i + 1; j <= Math.min(tokens.length, i + 6); j++) {
+      const run = tokens.slice(i, j)
+      if (run.join('').length < 3) continue
+      const runKey = join(run)
+      for (const { key } of aliases) {
+        if (key === runKey) best = Math.max(best, 52 + 40 * Math.min(1, key.length / total.length))
+      }
+    }
+  }
+  return Math.min(94, best)
+}
+
+/** Verifica se o NPC domina a intenção canônica. */
 export function npcKnowsIntent(
   base: KnowledgeBase,
   npcId: string,
   intent: KnowledgeIntent,
 ): boolean {
-  if (isInterfaceIntent(intent)) return false
   if (intent.owners.includes(npcId)) return true
   const profile = base.npcs[npcId]
   return Boolean(profile && profile.knownIntents.includes(intent.intentId))
@@ -386,21 +502,40 @@ export function matchIntent(
   cityId: string,
   query: string,
   flags?: WorldFlags,
+  opts: { scope?: KnowledgeScope | 'all' } = {},
+): MatchCandidate | null {
+  const scope = opts.scope ?? 'all'
+  const world = scope === 'interface' ? null : scorePool(base, activeCityIntents(base, cityId, flags), cityId, query)
+  if (scope === 'world') return world
+  const iface = scorePool(base, activeInterfaceIntents(base, flags), cityId, query)
+  if (scope === 'interface') return iface
+  // Empate fica com o mundo: a ajuda da interface só ganha com sinal estritamente mais forte.
+  if (iface && (!world || iface.score > world.score)) return iface
+  return world
+}
+
+/** Pontua um conjunto fechado de intenções (IDF calculado só dentro dele). */
+function scorePool(
+  base: KnowledgeBase,
+  candidates: KnowledgeIntent[],
+  cityId: string,
+  query: string,
 ): MatchCandidate | null {
   const normQuery = normalizeText(query)
-  if (normQuery.length < 2) return null
-
-  const queryAllTokens = normQuery.split(' ')
-  const queryContent = extractContentTokens(queryAllTokens)
-  const candidates = activeCityIntents(base, cityId, flags)
+  if (normQuery.length < 2 && !NATIVE_SCRIPT.test(normQuery)) return null
   if (!candidates.length) return null
+
+  const cityLang = cityLangOf(base, cityId)
+  const extraStop = LANG_STOPWORDS[cityLang]
+  const queryAllTokens = normQuery.split(' ')
+  const queryContent = extractContentTokens(queryAllTokens, extraStop)
 
   // Calcula frequência documental (IDF) dos tokens de conteúdo nesta cidade.
   const prepared = candidates.map(intent => {
     const aliases = collectIntentAliases(intent)
     const bagSet = new Set<string>()
     for (const alias of aliases) {
-      for (const tok of extractContentTokens(alias.split(' '))) bagSet.add(tok)
+      for (const tok of extractContentTokens(alias.split(' '), extraStop)) bagSet.add(tok)
     }
     return { intent, aliases, bag: [...bagSet] }
   })
@@ -409,7 +544,7 @@ export function matchIntent(
   for (const item of prepared) {
     const seenFolded = new Set<string>()
     for (const tok of item.bag) {
-      const key = foldToken(tok)
+      const key = foldGermanDigraphs(tok)
       if (seenFolded.has(key)) continue
       seenFolded.add(key)
       docFreq.set(key, (docFreq.get(key) ?? 0) + 1)
@@ -420,7 +555,7 @@ export function matchIntent(
   const selfTokens = CITY_SELF_TOKENS[cityId]
   const tokenIdf = (tok: string): number => {
     if (selfTokens?.has(tok)) return 0.25
-    const df = docFreq.get(foldToken(tok)) ?? 0
+    const df = docFreq.get(foldGermanDigraphs(tok)) ?? 0
     return Math.log((totalDocs + 1) / (df + 0.5)) + 1
   }
 
@@ -438,7 +573,7 @@ export function matchIntent(
       }
 
       const aliasTokens = alias.split(' ')
-      const aliasContent = extractContentTokens(aliasTokens)
+      const aliasContent = extractContentTokens(aliasTokens, extraStop)
       if (!aliasContent.length) continue
 
       const aliasHasSubstantive = aliasContent.some(t => t.length >= 3 && !selfTokens?.has(t))
@@ -545,6 +680,13 @@ export function matchIntent(
       }
     }
 
+    // Japonês e mandarim: escrita nativa (kana/kanji/hanzi) ou romanização por palavras inteiras.
+    const script = scriptScore(intent, query, normQuery, cityLang)
+    if (script > bestScore) {
+      bestScore = script
+      bestMatchedTokens = Math.max(bestMatchedTokens, 1)
+    }
+
     if (bestScore < MIN_MATCH_SCORE) continue
 
     // Intenções específicas de estado do mundo (`ifFlag` ativo) ganham pequeno desempate quando relevantes.
@@ -602,6 +744,20 @@ function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral): Know
   }
 }
 
+/** Destaque do Guia: o declarado na intenção ou, no mundo, um destaque de mapa derivado do encaminhamento. */
+export function intentHighlight(base: KnowledgeBase, intent: KnowledgeIntent): GuideHighlight | undefined {
+  if (intent.highlight) return { ...intent.highlight }
+  if (isInterfaceIntent(intent) || !intent.referral) return undefined
+  const r = resolveReferral(base, intent.referral)
+  return {
+    kind: 'mapa',
+    label: r.npcName ? `${r.npcName} · ${r.place}` : r.place,
+    place: r.place,
+    ...(r.npcId ? { npcId: r.npcId } : {}),
+    ...(r.city ? { city: r.city } : {}),
+  }
+}
+
 function formatReferralLine(
   cityMeta: CityKnowledgeMeta,
   level: Level,
@@ -623,19 +779,61 @@ function combineSentences(a: BilingualText, b: BilingualText): BilingualText {
   }
 }
 
-function fallbackNotUnderstood(level: Level): BilingualText {
-  const map: Record<Level, BilingualText> = {
-    A1: { target: 'Das weiß ich leider nicht.', pt: 'Infelizmente não entendi e não sei responder.' },
-    A2: { target: 'Entschuldigung, dazu habe ich keine sichere Antwort.', pt: 'Desculpe, não tenho uma resposta segura para isso.' },
-    B1: { target: 'Dazu liegen mir keine verlässlichen Informationen vor.', pt: 'Não tenho informações confiáveis sobre isso.' },
+const NOT_UNDERSTOOD_PT: Record<Level, string> = {
+  A1: 'Infelizmente não entendi e não sei responder.',
+  A2: 'Desculpe, não tenho uma resposta segura para isso.',
+  B1: 'Não tenho informações confiáveis sobre isso.',
+}
+
+const NOT_UNDERSTOOD_TARGET: Record<string, Record<Level, string>> = {
+  de: { A1: 'Das weiß ich leider nicht.', A2: 'Entschuldigung, dazu habe ich keine sichere Antwort.', B1: 'Dazu liegen mir keine verlässlichen Informationen vor.' },
+  fr: { A1: 'Je ne sais pas, désolé.', A2: 'Pardon, je n’ai pas de réponse sûre.', B1: 'Je n’ai pas d’information fiable à ce sujet.' },
+  ja: { A1: 'すみません、わかりません。', A2: 'すみません、それはよくわかりません。', B1: '申し訳ありませんが、確かな情報がありません。' },
+  zh: { A1: '对不起，我不知道。', A2: '不好意思，这个我不太清楚。', B1: '抱歉，关于这个我没有可靠的信息。' },
+  arz: { A1: 'آسف، مش عارف.', A2: 'معلش، مش متأكد من الإجابة.', B1: 'للأسف معنديش معلومة أكيدة عن ده.' },
+}
+
+/** "Não entendi" honesto no idioma da cidade (`pt` quando o idioma é desconhecido; nunca alemão por padrão). */
+export function fallbackNotUnderstood(level: Level, lang?: string): BilingualText {
+  const target = lang ? (NOT_UNDERSTOOD_TARGET[lang] ?? (lang === 'ar' ? NOT_UNDERSTOOD_TARGET.arz : undefined))?.[level] : undefined
+  return { target: target ?? NOT_UNDERSTOOD_PT[level], pt: NOT_UNDERSTOOD_PT[level] }
+}
+
+const REFUSAL_PT: Record<Level, string> = {
+  A1: 'Disso eu não entendo. Pergunte sobre a cidade.',
+  A2: 'Disso eu não sei nada. Me pergunte sobre a cidade ou sobre o meu trabalho.',
+  B1: 'Isso foge do que eu conheço. Posso falar da cidade, das pessoas daqui e do meu ofício.',
+}
+
+const REFUSAL_TARGET: Record<string, Record<Level, string>> = {
+  de: { A1: 'Davon verstehe ich nichts. Frag mich etwas über die Stadt.', A2: 'Davon weiß ich nichts. Frag mich lieber etwas über die Stadt oder meine Arbeit.', B1: 'Das liegt außerhalb dessen, was ich kenne. Über die Stadt, die Leute hier und mein Handwerk erzähle ich gern.' },
+  fr: { A1: 'Je n’y connais rien. Demande-moi quelque chose sur la ville.', A2: 'Je n’en sais rien. Demande-moi plutôt quelque chose sur la ville ou mon métier.', B1: 'Ça dépasse ce que je connais. Je parle volontiers de la ville, des gens d’ici et de mon métier.' },
+  ja: { A1: 'それはわかりません。町のことを聞いてください。', A2: 'それは知りません。町か私の仕事のことを聞いてください。', B1: 'それは私にはわかりません。町や人や私の仕事のことなら話せます。' },
+  zh: { A1: '这个我不懂。问我城里的事吧。', A2: '这个我不知道。问我城里的事或者我的工作吧。', B1: '这超出了我知道的范围。城里的事、这里的人和我的手艺，我都可以聊。' },
+  arz: { A1: 'مش فاهم في ده. اسألني عن البلد.', A2: 'معرفش حاجة عن ده. اسألني عن البلد أو عن شغلي.', B1: 'ده بعيد عن اللي أعرفه. أقدر أحكيلك عن البلد والناس وصنعتي.' },
+}
+
+/** Recusa neutra em personagem (nunca cita botões, teclas, HUD nem o jogo). */
+export function inUniverseRefusal(level: Level, lang?: string): BilingualText {
+  const target = lang ? (REFUSAL_TARGET[lang] ?? (lang === 'ar' ? REFUSAL_TARGET.arz : undefined))?.[level] : undefined
+  return { target: target ?? REFUSAL_PT[level], pt: REFUSAL_PT[level] }
+}
+
+function toSuggestion(intent: KnowledgeIntent, npcKnown?: boolean): SuggestedQuestion {
+  return {
+    intentId: intent.intentId,
+    topic: intent.topic,
+    target: intent.suggestedQuestion.target,
+    pt: intent.suggestedQuestion.pt,
+    ...(npcKnown === undefined ? {} : { npcKnown }),
   }
-  return map[level]
 }
 
 /**
  * Devolve perguntas clicáveis úteis fora de missão (para celular e desktop, evitando digitação obrigatória).
  * - Quando `npcId` é informado, prioriza intenções que o NPC domina (`npcKnown: true`) e inclui opções
  *   adicionais da cidade (`npcKnown: false`) para que o jogador também possa descobrir encaminhamentos.
+ * - Nunca devolve intenções de interface (essas ficam em `suggestedInterfaceQuestions`).
  */
 export function suggestedQuestions(
   base: KnowledgeBase,
@@ -644,9 +842,7 @@ export function suggestedQuestions(
   flags?: WorldFlags,
   limit = 6,
 ): SuggestedQuestion[] {
-  const all = activeCityIntents(base, cityId, flags)
-  // Moradores não respondem sobre a interface: as sugestões deles são só do mundo.
-  const active = npcId ? all.filter(i => !isInterfaceIntent(i)) : all
+  const active = activeCityIntents(base, cityId, flags)
   if (!active.length || limit <= 0) return []
 
   if (npcId) {
@@ -654,15 +850,8 @@ export function suggestedQuestions(
     const other: SuggestedQuestion[] = []
     for (const intent of active) {
       const isKnown = npcKnowsIntent(base, npcId, intent)
-      const item: SuggestedQuestion = {
-        intentId: intent.intentId,
-        topic: intent.topic,
-        target: intent.suggestedQuestion.target,
-        pt: intent.suggestedQuestion.pt,
-        npcKnown: isKnown,
-      }
-      if (isKnown) known.push(item)
-      else other.push(item)
+      if (isKnown) known.push(toSuggestion(intent, true))
+      else other.push(toSuggestion(intent, false))
     }
     return [...known, ...other].slice(0, limit)
   }
@@ -677,32 +866,30 @@ export function suggestedQuestions(
     if (seenTopics.has(intent.topic)) continue
     seenTopics.add(intent.topic)
     usedIds.add(intent.intentId)
-    picked.push({
-      intentId: intent.intentId,
-      topic: intent.topic,
-      target: intent.suggestedQuestion.target,
-      pt: intent.suggestedQuestion.pt,
-    })
+    picked.push(toSuggestion(intent))
   }
 
   for (const intent of active) {
     if (picked.length >= limit) break
     if (usedIds.has(intent.intentId)) continue
     usedIds.add(intent.intentId)
-    picked.push({
-      intentId: intent.intentId,
-      topic: intent.topic,
-      target: intent.suggestedQuestion.target,
-      pt: intent.suggestedQuestion.pt,
-    })
+    picked.push(toSuggestion(intent))
   }
 
   return picked
 }
 
+/** Atalhos de ajuda da interface para o Guia (mapa, missões, caderno, atalhos…), válidos em qualquer cidade. */
+export function suggestedInterfaceQuestions(base: KnowledgeBase, limit = 6, flags?: WorldFlags): SuggestedQuestion[] {
+  if (limit <= 0) return []
+  return activeInterfaceIntents(base, flags).slice(0, limit).map(i => toSuggestion(i))
+}
+
 /**
  * Consulta a base canônica no modo Guia / FAQ flutuante.
- * Responde diretamente a partir do fato canônico (mesma fonte dos NPCs) e devolve sugestões rápidas da cidade.
+ * Responde diretamente a partir do fato canônico (mesma fonte dos NPCs), inclusive sobre a interface do jogo
+ * (intenções `scope: 'interface'`, válidas em qualquer cidade), devolve o destaque (mapa/quest/objeto/HUD)
+ * e sugestões rápidas da cidade. Intenção de interface nunca grava encaminhamento nem pista no diário.
  */
 export function askGuide(
   base: KnowledgeBase,
@@ -712,11 +899,11 @@ export function askGuide(
   flags?: WorldFlags,
 ): GuideAnswer {
   const cityMeta = base.cities[cityId]
-  const lang = cityMeta?.lang ?? 'de'
+  const lang = cityLangOf(base, cityId)
   const match = matchIntent(base, cityId, query, flags)
 
   if (!match) {
-    const reply = cityMeta ? cityMeta.notUnderstood[level] : fallbackNotUnderstood(level)
+    const reply = cityMeta ? cityMeta.notUnderstood[level] : fallbackNotUnderstood(level, lang)
     return {
       mode: 'guide',
       cityId,
@@ -732,11 +919,11 @@ export function askGuide(
 
   const { intent, score } = match
   const canonicalFact = intent.fact.text[level]
+  const highlight = intentHighlight(base, intent)
   const suggestions = suggestedQuestions(base, cityId, undefined, flags, 5).filter(
     s => s.intentId !== intent.intentId,
   )
 
-  // FAQ de interface: o Guia responde em português e aciona um destaque real; não há morador/lugar do mundo.
   if (isInterfaceIntent(intent)) {
     return {
       mode: 'guide',
@@ -747,11 +934,12 @@ export function askGuide(
       matched: true,
       intentId: intent.intentId,
       topic: intent.topic,
+      scope: 'interface',
       factId: intent.fact.id,
       canonicalFact: { ...canonicalFact },
       factData: intent.fact.data ? { ...intent.fact.data } : undefined,
       reply: { ...canonicalFact },
-      highlight: intent.highlight,
+      highlight,
       suggestions: suggestions.slice(0, 4),
       score,
     }
@@ -769,12 +957,13 @@ export function askGuide(
     matched: true,
     intentId: intent.intentId,
     topic: intent.topic,
+    scope: 'world',
     factId: intent.fact.id,
     canonicalFact: { ...canonicalFact },
     factData: intent.fact.data ? { ...intent.fact.data } : undefined,
     reply: { ...canonicalFact },
     referral,
-    highlight: intent.highlight,
+    highlight,
     clue,
     diaryEntry: clue ?? buildFactEntry(intent, query, level),
     suggestions: suggestions.slice(0, 4),
@@ -788,6 +977,8 @@ export function askGuide(
  *   e retorna `clue` quando houver pista desbloqueada.
  * - Se NÃO domina: retorna `known: false`, admite honestamente que não sabe, encaminha para `referral` e
  *   gera entrada de `'encaminhamento'` pronta para o diário (nunca inventa informação).
+ * - Se a pergunta é sobre a interface do jogo: recusa dentro do universo (`outOfUniverse: true`), sem fato,
+ *   encaminhamento nem diário, e sugere 3 perguntas da cidade.
  * - Se a pergunta não casa com nenhuma intenção da base: retorna `matched: false`, resposta honesta de
  *   não entendimento e 3 perguntas sugeridas da cidade.
  */
@@ -800,14 +991,18 @@ export function askNpc(
   flags?: WorldFlags,
 ): NpcAnswer {
   const cityMeta = base.cities[cityId]
-  const lang = cityMeta?.lang ?? 'de'
+  const lang = cityLangOf(base, cityId)
   const npc = base.npcs[npcId]?.city === cityId ? base.npcs[npcId] : undefined
   const npcName = npc?.name ?? npcId
   const npcTone = npc?.tone ?? 'local'
+  const persona = {
+    ...(npc?.profession ? { npcProfession: npc.profession } : {}),
+    ...(npc?.limits ? { npcLimits: npc.limits } : {}),
+  }
   const match = matchIntent(base, cityId, query, flags)
 
   if (!match) {
-    const reply = cityMeta ? cityMeta.notUnderstood[level] : fallbackNotUnderstood(level)
+    const reply = cityMeta ? cityMeta.notUnderstood[level] : fallbackNotUnderstood(level, lang)
     return {
       mode: 'npc',
       cityId,
@@ -816,6 +1011,7 @@ export function askNpc(
       npcId,
       npcName,
       npcTone,
+      ...persona,
       query,
       matched: false,
       known: false,
@@ -827,10 +1023,10 @@ export function askNpc(
 
   const { intent, score } = match
 
-  // Pergunta sobre a interface do jogo: fora do universo do morador. Ele não responde nem inventa;
-  // admite que isso é com o Guia (botão flutuante) e devolve sugestões do mundo da cidade.
   if (isInterfaceIntent(intent)) {
-    const reply = cityMeta?.interfaceRefusal?.[level] ?? cityMeta?.notUnderstood[level] ?? fallbackNotUnderstood(level)
+    // Fronteira estrita: moradores vivem no mundo e não sabem de botões, teclas nem painéis.
+    const refusal = cityMeta?.interfaceRefusal?.[level] ?? inUniverseRefusal(level, lang)
+    const reply = npc ? combineSentences(npc.dontKnowLine[level], refusal) : refusal
     return {
       mode: 'npc',
       cityId,
@@ -839,6 +1035,7 @@ export function askNpc(
       npcId,
       npcName,
       npcTone,
+      ...persona,
       query,
       matched: true,
       known: false,
@@ -846,6 +1043,9 @@ export function askNpc(
       intentId: intent.intentId,
       topic: intent.topic,
       reply,
+      canonicalFact: undefined,
+      referral: undefined,
+      diaryEntry: undefined,
       suggestions: suggestedQuestions(base, cityId, npcId, flags, 3),
       score,
     }
@@ -867,6 +1067,7 @@ export function askNpc(
       npcId,
       npcName,
       npcTone,
+      ...persona,
       query,
       matched: true,
       known: true,
@@ -876,7 +1077,6 @@ export function askNpc(
       canonicalFact: { ...canonicalFact },
       factData: intent.fact.data ? { ...intent.fact.data } : undefined,
       reply,
-      highlight: intent.highlight,
       clue,
       diaryEntry: clue ?? buildFactEntry(intent, query, level),
       suggestions: suggestions.slice(0, 3),
@@ -885,13 +1085,20 @@ export function askNpc(
   }
 
   // NPC fora do recorte: admite honestamente que não sabe e encaminha para quem sabe.
-  // Intenções de mundo sempre têm referral (garantido pelo validador); as de interface já retornaram acima.
-  const referral = resolveReferral(base, intent.referral!)
   const dontKnow = npc
     ? npc.dontKnowLine[level]
     : cityMeta
       ? cityMeta.notUnderstood[level]
-      : fallbackNotUnderstood(level)
+      : fallbackNotUnderstood(level, lang)
+  const referral = intent.referral ? resolveReferral(base, intent.referral) : undefined
+  if (!referral) {
+    // Intenção de mundo sem encaminhamento (dado incompleto): admite que não sabe, sem inventar destino.
+    return {
+      mode: 'npc', cityId, lang, level, npcId, npcName, npcTone, ...persona, query,
+      matched: true, known: false, intentId: intent.intentId, topic: intent.topic, reply: { ...dontKnow },
+      suggestions: suggestedQuestions(base, cityId, npcId, flags, 3), score,
+    }
+  }
   const referralLine = cityMeta
     ? formatReferralLine(cityMeta, level, referral)
     : {
@@ -922,6 +1129,7 @@ export function askNpc(
     npcId,
     npcName,
     npcTone,
+    ...persona,
     query,
     matched: true,
     known: false,
@@ -929,7 +1137,6 @@ export function askNpc(
     topic: intent.topic,
     reply,
     referral,
-    highlight: intent.highlight,
     referralEntry,
     diaryEntry: referralEntry,
     suggestions: suggestedQuestions(base, cityId, npcId, flags, 3),

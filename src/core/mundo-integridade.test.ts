@@ -270,7 +270,7 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
               expect(ans.intentId).toBe(intent.intentId)
               expect(ans.canonicalFact).toBeUndefined()
               expect(ans.referral).toBeUndefined()
-              expect(ans.reply.target).toContain(CANONICAL_KNOWLEDGE.cities[cityId].interfaceRefusal[level].target)
+              expect(ans.reply.target).toContain(CANONICAL_KNOWLEDGE.cities[cityId].interfaceRefusal![level].target)
             }
           }
         }

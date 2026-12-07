@@ -32,7 +32,7 @@ describe('base canônica das 5 cidades (#617)', () => {
     for (const id of cityIds) {
       expect(base.cities[id], id).toBeDefined()
       expect(base.cities[id].lang).toBe(world.cities[id].content.lang)
-      expect(base.cities[id].interfaceRefusal.A1.target.length).toBeGreaterThan(0)
+      expect(base.cities[id].interfaceRefusal!.A1.target.length).toBeGreaterThan(0)
       const npcs = Object.values(base.npcs).filter(n => n.city === id)
       expect(npcs.length, id).toBeGreaterThanOrEqual(6)
       for (const npc of npcs) expect(worldNpcExists(world, id, npc.id), `${id}/${npc.id}`).toBe(true)
@@ -101,9 +101,10 @@ describe('base canônica das 5 cidades (#617)', () => {
 
   it('todos os NPCs têm profissão e limites; lugares e encaminhamentos existem no mundo', () => {
     for (const npc of Object.values(base.npcs)) {
-      expect(npc.profession.trim().length, npc.id).toBeGreaterThan(0)
-      expect(npc.limits.length, npc.id).toBeGreaterThan(0)
-      expect(npc.limits.every(l => l.trim().length > 0), npc.id).toBe(true)
+      expect(npc.profession?.trim().length ?? 0, npc.id).toBeGreaterThan(0)
+      const limits = Array.isArray(npc.limits) ? npc.limits : npc.limits ? [npc.limits] : []
+      expect(limits.length, npc.id).toBeGreaterThan(0)
+      expect(limits.every(l => l.trim().length > 0), npc.id).toBe(true)
       expect(placeExists(world, npc.city, npc.place), `${npc.city}/${npc.place}`).toBe(true)
     }
     for (const i of base.intents) {
@@ -115,7 +116,7 @@ describe('base canônica das 5 cidades (#617)', () => {
         expect(i.owners).toContain(i.referral!.npcId)
       }
       for (const owner of i.owners) expect(worldNpcExists(world, i.city, owner), `${i.intentId}/${owner}`).toBe(true)
-      if (i.highlight?.kind === 'mapa') expect(placeExists(world, i.city, i.highlight.place), i.intentId).toBe(true)
+      if (i.highlight?.kind === 'mapa') expect(placeExists(world, i.city, i.highlight.place!), i.intentId).toBe(true)
     }
   })
 

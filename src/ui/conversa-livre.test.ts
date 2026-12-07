@@ -1,6 +1,6 @@
 // Interface da conversa livre (sem navegador): camadas por idioma; alemão não tem romanização.
 import { describe, expect, it } from 'vitest'
-import { placeholderDe, renderFala, temRomanizacao, vozDe } from './conversa-livre.ts'
+import { placeholderDe, renderClFormHtml, renderFala, renderPerguntarCidadeHtml, temRomanizacao, vozDe } from './conversa-livre.ts'
 
 const tudo = { orig: true, rom: true, pt: true }
 describe('conversa livre: camadas por idioma', () => {
@@ -40,5 +40,29 @@ describe('conversa livre: camadas por idioma', () => {
     }
     expect(placeholderDe('ar')).toBe('Escreva em árabe, transliteração ou português…')
     expect(placeholderDe('xx')).toBe('Escreva em outro idioma ou português…')
+  })
+})
+
+describe('conversa livre: 🎤 e "Perguntar sobre a cidade" (#612)', () => {
+  it('o formulário ganha 🎤 (idioma da cidade ou PT) sem mudar placeholder nem direção', () => {
+    for (const lang of ['ja', 'zh', 'arz', 'de', 'fr']) {
+      const html = renderClFormHtml(lang)
+      expect(html).toContain(`placeholder="${placeholderDe(lang)}"`)
+      expect(html).toContain('class="cl-mic alvo-toque" data-voz-mic aria-pressed="false"')
+      expect(html).toContain('/<span lang="pt">PT</span>')
+      expect(html).toContain('<button type="submit" aria-label="enviar">➤</button>')
+    }
+    expect(renderClFormHtml('arz')).toContain('lang="arz" dir="rtl"')
+    const sem = renderClFormHtml('de', { suportado: false, idioma: 'alvo' })
+    expect(sem).toContain('Voz indisponível neste navegador')
+    expect(sem).not.toContain('cl-voz-idioma')
+  })
+
+  it('bloco retrátil com perguntas canônicas, escapando o perfil', () => {
+    const html = renderPerguntarCidadeHtml({ npcId: 'k', npcName: '<b>x</b>', npcTone: 'calma', npcLimits: 'chá', lang: 'ja', level: 'A1', suggestions: [] }, true)
+    expect(html).toContain('<details class="cl-perguntar" open>')
+    expect(html).toContain('&lt;b&gt;x&lt;/b&gt;')
+    expect(html).toContain('<b>Sabe</b> chá')
+    expect(html).toContain('class="npc-ask-mic alvo-toque"')
   })
 })

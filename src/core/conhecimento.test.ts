@@ -65,8 +65,9 @@ describe('integridade da base canônica (src/content/data/conhecimento.json)', (
     }
 
     for (const npc of Object.values(base.npcs)) {
-      expect(npc.profession.trim().length).toBeGreaterThan(0)
-      expect(npc.limits.length).toBeGreaterThan(0)
+      expect(npc.profession?.trim().length ?? 0).toBeGreaterThan(0)
+      const limits = Array.isArray(npc.limits) ? npc.limits : npc.limits ? [npc.limits] : []
+      expect(limits.length).toBeGreaterThan(0)
       for (const intentId of npc.knownIntents) {
         const intent = base.intents.find(i => i.intentId === intentId)
         expect(intent).toBeDefined()

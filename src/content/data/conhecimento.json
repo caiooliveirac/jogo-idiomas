@@ -35,16 +35,16 @@
       },
       "interfaceRefusal": {
         "A1": {
-          "target": "Das ist eine Frage zum Spiel, nicht zur Stadt. Frag den Guide (den schwebenden Knopf).",
-          "pt": "Isso é sobre o jogo, não sobre a cidade. Pergunte ao Guia (o botão flutuante)."
+          "target": "Das weiß ich nicht. Frag mich etwas über die Stadt.",
+          "pt": "Isso eu não sei. Pergunte sobre a cidade."
         },
         "A2": {
-          "target": "Entschuldigung, das betrifft den Bildschirm des Spiels. Ich kenne nur die Stadt. Frag bitte den Guide.",
-          "pt": "Desculpe, isso é sobre a tela do jogo. Só conheço a cidade. Pergunte ao Guia."
+          "target": "Entschuldigung, davon verstehe ich nichts. Frag mich lieber über die Stadt oder meine Arbeit.",
+          "pt": "Desculpe, disso eu não entendo. Pergunte sobre a cidade ou o meu trabalho."
         },
         "B1": {
-          "target": "Das ist eine Frage zur Steuerung des Spiels, dazu kann ich nichts sagen. Frag den schwebenden Guide-Knopf.",
-          "pt": "Isso é sobre os controles do jogo, não posso responder. Pergunte ao botão flutuante do Guia."
+          "target": "Das liegt außerhalb dessen, was ich kenne. Über die Stadt, die Leute hier und mein Handwerk erzähle ich gern.",
+          "pt": "Isso foge do que eu conheço. Sobre a cidade, as pessoas daqui e o meu ofício eu falo com gosto."
         }
       }
     },
@@ -82,16 +82,16 @@
       },
       "interfaceRefusal": {
         "A1": {
-          "target": "Ça, c’est une question sur le jeu, pas sur la ville. Demande au Guide (le bouton flottant).",
-          "pt": "Isso é sobre o jogo, não sobre a cidade. Pergunte ao Guia (o botão flutuante)."
+          "target": "Je n’y connais rien. Demande-moi quelque chose sur la ville.",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
         },
         "A2": {
-          "target": "Pardon, ça concerne l’écran du jeu. Moi, je connais la ville. Demande au Guide.",
-          "pt": "Desculpe, isso é sobre a tela do jogo. Só conheço a cidade. Pergunte ao Guia."
+          "target": "Pardon, je n’en sais rien. Demande-moi plutôt quelque chose sur la ville ou mon métier.",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu ofício."
         },
         "B1": {
-          "target": "C’est une question sur les commandes du jeu, je ne peux pas y répondre. Demande au bouton flottant du Guide.",
-          "pt": "Isso é sobre os controles do jogo, não posso responder. Pergunte ao botão flutuante do Guia."
+          "target": "Ça dépasse ce que je connais. Je parle volontiers de la ville, des gens d’ici et de mon métier.",
+          "pt": "Isso foge do que eu conheço. Falo com gosto da cidade, das pessoas daqui e do meu ofício."
         }
       }
     },
@@ -129,16 +129,16 @@
       },
       "interfaceRefusal": {
         "A1": {
-          "target": "それはゲームのことです。町のことではありません。ガイド（浮いているボタン）に聞いてください。",
-          "pt": "Isso é sobre o jogo, não sobre a cidade. Pergunte ao Guia (o botão flutuante)."
+          "target": "それはわかりません。町のことを聞いてください。",
+          "pt": "Isso eu não sei. Pergunte sobre a cidade."
         },
         "A2": {
-          "target": "すみません、それはゲームの画面のことですね。私は町のことしか答えられません。ガイドに聞いてください。",
-          "pt": "Desculpe, isso é sobre a tela do jogo. Só sei responder sobre a cidade. Pergunte ao Guia."
+          "target": "すみません、それは知りません。町か私の仕事のことを聞いてください。",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
         },
         "B1": {
-          "target": "残念ながら、それはゲームの操作のことなので、私には答えられません。浮いているガイドのボタンに聞いてください。",
-          "pt": "Infelizmente isso é sobre os controles do jogo, não posso responder. Pergunte ao botão flutuante do Guia."
+          "target": "それは私にはわかりません。町や人や私の仕事のことなら話せます。",
+          "pt": "Isso eu não sei. Sobre a cidade, as pessoas e o meu ofício eu posso falar."
         }
       }
     },
@@ -176,16 +176,16 @@
       },
       "interfaceRefusal": {
         "A1": {
-          "target": "这是游戏的事，不是街上的事。去问导游（浮着的按钮）。",
-          "pt": "Isso é sobre o jogo, não sobre a rua. Pergunte ao Guia (o botão flutuante)."
+          "target": "这个我不懂。问我城里的事吧。",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
         },
         "A2": {
-          "target": "抱歉，这是游戏屏幕的事。我只知道这条街的事。去问导游吧。",
-          "pt": "Desculpe, isso é sobre a tela do jogo. Só sei sobre a rua. Pergunte ao Guia."
+          "target": "不好意思，这个我不知道。问我城里的事或者我的工作吧。",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
         },
         "B1": {
-          "target": "不好意思，这是游戏操作的事，我答不了。去问那个浮着的导游按钮吧。",
-          "pt": "Infelizmente isso é sobre os controles do jogo, não posso responder. Pergunte ao botão flutuante do Guia."
+          "target": "这超出了我知道的范围。城里的事、这里的人和我的手艺，我都可以聊。",
+          "pt": "Isso foge do que eu conheço. Sobre a cidade, as pessoas daqui e o meu ofício eu posso conversar."
         }
       }
     },
@@ -223,16 +223,16 @@
       },
       "interfaceRefusal": {
         "A1": {
-          "target": "دي حاجة في اللعبة، مش في الشارع. اسأل الدليل (الزرار العائم).",
-          "pt": "Isso é sobre o jogo, não sobre a rua. Pergunte ao Guia (o botão flutuante)."
+          "target": "مش فاهم في ده. اسألني عن البلد.",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
         },
         "A2": {
-          "target": "آسف يا حبيبي، دي حاجة في شاشة اللعبة. أنا أعرف الشارع بس. اسأل الدليل.",
-          "pt": "Desculpe, meu querido, isso é sobre a tela do jogo. Só sei sobre a rua. Pergunte ao Guia."
+          "target": "معلش، معرفش حاجة عن ده. اسألني عن البلد أو عن شغلي.",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
         },
         "B1": {
-          "target": "يا باشا، دي حاجة في تحكم اللعبة، ما أقدرش أجاوب. اسأل زرار الدليل العائم.",
-          "pt": "Chefe, isso é sobre os controles do jogo, não posso responder. Pergunte ao botão flutuante do Guia."
+          "target": "ده بعيد عن اللي أعرفه. أقدر أحكيلك عن البلد والناس وصنعتي.",
+          "pt": "Isso foge do que eu conheço. Posso contar sobre a cidade, as pessoas e o meu ofício."
         }
       }
     }
@@ -2321,7 +2321,9 @@
       },
       "highlight": {
         "kind": "quest",
-        "questId": "freiburg-manha"
+        "label": "Manhã na Münsterplatz · pedido na padaria",
+        "challengeId": "freiburg-padaria-pedido",
+        "npcId": "hug"
       }
     },
     {
@@ -2397,7 +2399,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Bächle"
+        "place": "Bächle",
+        "label": "Bächle"
       }
     },
     {
@@ -2476,7 +2479,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Werkstatt"
+        "place": "Werkstatt",
+        "label": "Werkstatt"
       }
     },
     {
@@ -2544,7 +2548,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Historisches Kaufhaus"
+        "place": "Historisches Kaufhaus",
+        "label": "Historisches Kaufhaus"
       }
     },
     {
@@ -2610,7 +2615,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Kornhaus"
+        "place": "Kornhaus",
+        "label": "Kornhaus"
       }
     },
     {
@@ -2684,7 +2690,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Marktstand"
+        "place": "Marktstand",
+        "label": "Marktstand"
       }
     },
     {
@@ -2768,7 +2775,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Buchhandlung Weber"
+        "place": "Buchhandlung Weber",
+        "label": "Buchhandlung Weber"
       }
     },
     {
@@ -2852,7 +2860,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Hauptbahnhof"
+        "place": "Hauptbahnhof",
+        "label": "Hauptbahnhof"
       }
     },
     {
@@ -3338,7 +3347,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Boulangerie Roux"
+        "place": "Boulangerie Roux",
+        "label": "Boulangerie Roux"
       }
     },
     {
@@ -3407,7 +3417,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Maison Kammerzell"
+        "place": "Maison Kammerzell",
+        "label": "Maison Kammerzell"
       }
     },
     {
@@ -3489,7 +3500,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Gare"
+        "place": "Gare",
+        "label": "Gare"
       }
     },
     {
@@ -3557,7 +3569,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Cathédrale"
+        "place": "Cathédrale",
+        "label": "Cathédrale"
       }
     },
     {
@@ -3627,7 +3640,9 @@
       },
       "highlight": {
         "kind": "quest",
-        "questId": "strasbourg-theo-bis"
+        "label": "O bis à beira do Ill",
+        "challengeId": "strasbourg-theo-bis",
+        "npcId": "theo"
       }
     },
     {
@@ -3706,7 +3721,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Maison Kammerzell"
+        "place": "Maison Kammerzell",
+        "label": "Maison Kammerzell"
       }
     },
     {
@@ -3909,7 +3925,8 @@
       "highlight": {
         "kind": "objeto",
         "objectKind": "spot",
-        "objectId": "krokodil-schild"
+        "objectId": "krokodil-schild",
+        "label": "Schild am Kanal"
       }
     },
     {
@@ -3985,7 +4002,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "たなかの おちゃや"
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
       }
     },
     {
@@ -4061,7 +4079,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "はるとの こうぼう"
+        "place": "はるとの こうぼう",
+        "label": "はるとの こうぼう"
       }
     },
     {
@@ -4140,7 +4159,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "お寺"
+        "place": "お寺",
+        "label": "お寺"
       }
     },
     {
@@ -4218,7 +4238,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "rua do templo"
+        "place": "rua do templo",
+        "label": "rua do templo"
       }
     },
     {
@@ -4290,7 +4311,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "京都駅"
+        "place": "京都駅",
+        "label": "京都駅"
       }
     },
     {
@@ -4370,7 +4392,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "たなかの おちゃや"
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
       }
     },
     {
@@ -4445,7 +4468,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "rua do templo"
+        "place": "rua do templo",
+        "label": "rua do templo"
       }
     },
     {
@@ -4517,7 +4541,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "老马泡馍馆"
+        "place": "老马泡馍馆",
+        "label": "老马泡馍馆"
       }
     },
     {
@@ -4598,7 +4623,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "化觉巷"
+        "place": "化觉巷",
+        "label": "化觉巷"
       }
     },
     {
@@ -4672,7 +4698,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "化觉巷"
+        "place": "化觉巷",
+        "label": "化觉巷"
       }
     },
     {
@@ -4749,7 +4776,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "鼓楼"
+        "place": "鼓楼",
+        "label": "鼓楼"
       }
     },
     {
@@ -4828,7 +4856,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "大皮院"
+        "place": "大皮院",
+        "label": "大皮院"
       }
     },
     {
@@ -4900,7 +4929,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "西安站"
+        "place": "西安站",
+        "label": "西安站"
       }
     },
     {
@@ -4970,7 +5000,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "老马泡馍馆"
+        "place": "老马泡馍馆",
+        "label": "老马泡馍馆"
       }
     },
     {
@@ -5047,7 +5078,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "ahwa do ʿAmm Sayyid"
+        "place": "ahwa do ʿAmm Sayyid",
+        "label": "ahwa do ʿAmm Sayyid"
       }
     },
     {
@@ -5123,7 +5155,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Complexo de Qalawun"
+        "place": "Complexo de Qalawun",
+        "label": "Complexo de Qalawun"
       }
     },
     {
@@ -5206,7 +5239,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Complexo de Qalawun"
+        "place": "Complexo de Qalawun",
+        "label": "Complexo de Qalawun"
       }
     },
     {
@@ -5284,7 +5318,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Sabil-Kuttab de Katkhuda"
+        "place": "Sabil-Kuttab de Katkhuda",
+        "label": "Sabil-Kuttab de Katkhuda"
       }
     },
     {
@@ -5365,7 +5400,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Shari' al-Muizz"
+        "place": "Shari' al-Muizz",
+        "label": "Shari' al-Muizz"
       }
     },
     {
@@ -5439,7 +5475,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "محطة مصر"
+        "place": "محطة مصر",
+        "label": "محطة مصر"
       }
     },
     {
@@ -5525,7 +5562,8 @@
       },
       "highlight": {
         "kind": "mapa",
-        "place": "Shari' al-Muizz"
+        "place": "Shari' al-Muizz",
+        "label": "Shari' al-Muizz"
       }
     },
     {
@@ -5570,7 +5608,8 @@
       "highlight": {
         "kind": "ui",
         "selector": "#mapaMini",
-        "panel": "mapa"
+        "panel": "mapa",
+        "label": "Mapa e minimapa"
       }
     },
     {
@@ -5619,7 +5658,8 @@
       "highlight": {
         "kind": "ui",
         "selector": "#acoesHeroi",
-        "panel": "atalhos"
+        "panel": "atalhos",
+        "label": "Ações do herói"
       }
     },
     {
@@ -5665,7 +5705,8 @@
       "highlight": {
         "kind": "ui",
         "selector": "#quadro",
-        "panel": "missoes"
+        "panel": "missoes",
+        "label": "Quadro de missões"
       }
     },
     {
@@ -5713,7 +5754,8 @@
       "highlight": {
         "kind": "ui",
         "selector": "#quadro",
-        "panel": "caderno"
+        "panel": "caderno",
+        "label": "Vocabulário no caderno"
       }
     },
     {
@@ -5759,7 +5801,8 @@
       "highlight": {
         "kind": "objeto",
         "objectKind": "station",
-        "objectId": "station"
+        "objectId": "station",
+        "label": "Estação de trem"
       }
     },
     {
@@ -5809,7 +5852,8 @@
       "highlight": {
         "kind": "ui",
         "selector": "#quadro",
-        "panel": "caderno"
+        "panel": "caderno",
+        "label": "Níveis e tradução"
       }
     },
     {
@@ -5856,7 +5900,8 @@
       "highlight": {
         "kind": "ui",
         "selector": "#guiaFab",
-        "panel": "guia"
+        "panel": "guia",
+        "label": "Perguntar por voz ou texto"
       }
     },
     {
@@ -5901,7 +5946,8 @@
       "highlight": {
         "kind": "ui",
         "selector": "#guiaFab",
-        "panel": "diario"
+        "panel": "diario",
+        "label": "Diário de pistas"
       }
     }
   ],

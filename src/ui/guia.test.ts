@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import rawBase from '../content/data/conhecimento.json'
 import { askGuide, askNpc, parseKnowledgeBase, suggestedQuestions } from '../core/conhecimento.ts'
 import { addDiaryEntry, emptyDiary, type DiaryStore } from '../core/diario.ts'
-import { createGuideController, renderGuidePanelHtml, renderNpcAskHtml } from './guia.ts'
+import { answerGuideQuestion, createGuideController, renderGuidePanelHtml, renderNpcAskHtml } from './guia.ts'
 
 const base = parseKnowledgeBase(rawBase)
 
@@ -227,5 +227,28 @@ describe('UI do Guia/FAQ, Diário e Perguntar fora de missão (src/ui/guia.ts)',
     expect(unknownHtml).toContain('Não entendeu')
     expect(unknownHtml).toContain('data-npc-suggest=')
     expect(unknownHtml.match(/data-npc-suggest=/g)?.length).toBe(3)
+  })
+})
+
+describe('Guia #612: cartão, voz, interface e destaque (Freiburg/Strasbourg reais)', () => {
+  it('cartão com .card, placeholder em alemão/francês, 🎤 e atalhos de Ajuda / Interface', () => {
+    const view = (cityId: string, lang: string) => renderGuidePanelHtml({
+      cityId, cityName: cityId, lang, level: 'A2', tab: 'guia', suggestions: suggestedQuestions(base, cityId, undefined, [], 3),
+      diary: emptyDiary(), interfaceSuggestions: [{ intentId: 'ui:mapa', topic: 'costume', target: 'Como abro o mapa da cidade?', pt: 'Como abro o mapa da cidade?' }],
+    })
+    const de = view('freiburg', 'de')
+    expect(de).toContain('class="card guia-card"')
+    expect(de).toContain('placeholder="Pergunte em português ou em alemão…"')
+    expect(de).toContain('class="guia-mic alvo-toque"')
+    expect(de).toContain('Ajuda / Interface')
+    expect(de).not.toContain('dir="rtl"')
+    expect(view('strasbourg', 'fr')).toContain('placeholder="Pergunte em português ou em francês…"')
+  })
+
+  it('pergunta de interface em Freiburg vira resposta de Ajuda com botão "Mostrar na tela"', () => {
+    const ans = answerGuideQuestion(base, 'freiburg', 'como abro o mapa', 'A2', [])
+    const html = renderGuidePanelHtml({ cityId: 'freiburg', cityName: 'Freiburg', lang: 'de', level: 'A2', tab: 'guia', suggestions: [], lastAnswer: ans, diary: emptyDiary() })
+    expect(html).toContain('✨ Mostrar na tela')
+    expect(html).toContain('data-guia-highlight="ui"')
   })
 })

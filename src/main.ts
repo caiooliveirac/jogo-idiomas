@@ -57,7 +57,10 @@ import {
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { renderCityBoardHtml, renderEvidenceCard, renderForecastCard, type CityBoardFilterMode } from './ui/missao.ts'
-import { createGuideController, type GuideTab } from './ui/guia.ts'
+import { createGuideController, fabBadgeText, npcLimitsOf, npcProfessionOf, type GuideTab } from './ui/guia.ts'
+import { destaqueExpirou, resolverPontoDestaque, rotuloDestaque, type GuideHighlight, type GuideHighlightOpts } from './ui/guia-destaque.ts'
+import { askNpcOutOfQuest } from './core/game.ts'
+import { suggestedQuestions as sugestoesDoMorador } from './core/conhecimento.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
@@ -293,7 +296,96 @@ const guideCtrl = createGuideController({
     navigateToReference(g, target)
   },
   onOpen: () => stopAudio(),
+  onHighlight: (h, o) => applyGuideHighlight(h, o),
 })
+
+// ---------------------------------------------------------------------------------------------------------------
+// Destaques do Guia (#612): mapa (minimapa + mapa grande + anel 3D), missão, objeto e controle do HUD
+// ---------------------------------------------------------------------------------------------------------------
+const DESTAQUE_MS = 45_000
+let destaqueGuia: { at: { x: number; z: number }; rotulo?: string; ate: number } | null = null
+
+function pontoDoDestaque(g: Game, h: GuideHighlight) {
+  const vivos = view.moradores()
+  return resolverPontoDestaque(h, {
+    cityId: g.city.id,
+    npcs: g.city.npcs,
+    labels: g.map.labels,
+    stations: g.map.stations,
+    spots: g.city.spots,
+    onde: id => vivos.find(m => m.id === id)?.pos,
+  })
+}
+
+function marcarNoMundo(g: Game, h: GuideHighlight) {
+  const at = pontoDoDestaque(g, h)
+  destaqueGuia = at ? { at, rotulo: rotuloDestaque(h), ate: Date.now() + DESTAQUE_MS } : null
+  view.destaqueGuia = destaqueGuia?.at ?? null
+  return at
+}
+
+/** Pulsa um controle do HUD; se ele não está à vista (dentro do caderno, por exemplo), abre o painel indicado. */
+function pulsarControle(h: GuideHighlight) {
+  const el = h.selector ? document.querySelector<HTMLElement>(h.selector) : null
+  const visivel = !!el && !el.hidden && el.getClientRects().length > 0 && !el.closest('[hidden]')
+  const dentroDoGuia = !!el && !!el.closest('#guia')
+  if (!dentroDoGuia) guideCtrl.close()
+  if (!visivel) {
+    if (h.panel === 'mapa') painel.abrirMapa()
+    else if (h.panel === 'atalhos') painel.abrirAtalhos()
+    else if (h.panel === 'missoes') showForecast()
+    else if (h.panel === 'diario') guideCtrl.open('diario')
+    else if (h.panel === 'menu' || h.panel === 'caderno') painel.abrirMenu()
+    else if (h.panel === 'guia') guideCtrl.open()
+  }
+  // depois de abrir o painel, o controle pode ter aparecido
+  const alvo = h.selector ? document.querySelector<HTMLElement>(h.selector) : null
+  if (!alvo || alvo.getClientRects().length === 0) return
+  alvo.classList.remove('guia-destaque-ui')
+  void alvo.offsetWidth
+  alvo.classList.add('guia-destaque-ui')
+  alvo.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  setTimeout(() => alvo.classList.remove('guia-destaque-ui'), 4200)
+}
+
+function applyGuideHighlight(h: GuideHighlight, o: GuideHighlightOpts = {}) {
+  const g = ref.current
+  if (h.kind === 'ui') { pulsarControle(h); return }
+  if (!g) return
+  guideCtrl.close()
+  if (conversa?.aberta()) document.querySelector<HTMLButtonElement>('#conversaLivre .cl-fechar')?.click()
+  if (activeInterior(g) && h.kind !== 'quest') {
+    interiorCtrl.close()
+    if (exitInterior(g)) saveState(g)
+  }
+  if (h.kind === 'quest') {
+    marcarNoMundo(g, h)
+    if (h.challengeId) showForecast(h.challengeId)
+    else showCityBoard()
+    return
+  }
+  const at = marcarNoMundo(g, h)
+  if (!at) {
+    // sem ponto no mapa: ao menos leva até a referência
+    navigateToReference(g, { npcId: h.npcId, place: h.place, city: h.city })
+    return
+  }
+  if (h.kind === 'mapa' && o.abrirMapa) painel.abrirMapa()
+  if (h.kind === 'objeto' && o.andar) routeToStreetPoint(g, at)
+}
+
+/** Badge do botão flutuante: pistas e encaminhamentos pendentes no Diário da cidade. */
+const guiaFab = document.querySelector('#guiaFab') as HTMLButtonElement
+const guiaFabBadge = guiaFab.querySelector('.guiaFab-badge') as HTMLElement
+let ultimoBadge = '-'
+function atualizarBadgeGuia() {
+  const t = fabBadgeText(guideCtrl.pendingCount())
+  if (t === ultimoBadge) return
+  ultimoBadge = t
+  guiaFabBadge.textContent = t
+  guiaFabBadge.hidden = !t
+  guiaFab.setAttribute('aria-label', `Guia de ajuda (G): perguntas sobre a cidade e o jogo${t ? ` · ${t} pista${t === '1' ? '' : 's'} pendente${t === '1' ? '' : 's'} no Diário` : ''}`)
+}
 
 function focusStreetNpc(g: Game | null, npcId: string) {
   if (!g) return
@@ -547,8 +639,16 @@ const hud = createHud(ref, persist, {
   onPersist: () => saveState(ref.current),
   onOpenVocab: openVocab,
   onShowEvidence: cid => showEvidence(cid),
-  onDiaryChanged: () => { if (guideCtrl.isOpen()) guideCtrl.render() },
+  onDiaryChanged: () => { if (guideCtrl.isOpen()) guideCtrl.render(); ultimoBadge = '-' },
   onNewVisit: g => startNewVisit(g.state.level),
+  onOpenGuide: q => {
+    const g = ref.current
+    if (g) encerrarConversa(g)
+    painel.fechar()
+    if (q.trim()) guideCtrl.openWithQuery(q)
+    else guideCtrl.open('guia')
+  },
+  onHighlight: (h, o) => applyGuideHighlight(h, o),
   orders: ORDERS,
   onOpenOrder: match => orderCtrl.openOrder(match.order, match.point, match.mode),
   discoveries: DISCOVERIES,
@@ -585,6 +685,7 @@ const extraMapa = (g: Game | null = ref.current) => {
     bicicleta: view.acaoHeroi.estado.estacionada?.pos ?? null,
     onde: (id: string) => vivos.find(m => m.id === id)?.pos,
     pontosDescoberta: currentDiscoveryPoints,
+    destaque: destaqueGuia ? { at: destaqueGuia.at, rotulo: destaqueGuia.rotulo } : null,
     destinosDescoberta: g
       ? DISCOVERIES.flatMap(d => {
           const dest = activeDiscoveryDestination(d, g.state.discoveries[d.id])
@@ -623,6 +724,33 @@ const conversa = fichasDaCidade && !bot ? criarConversaLivre({
   aoFechar: () => saveState(ref.current),
   vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
   aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } },
+  pararAudio: () => stopAudio(),
+  // 💬 Perguntar sobre a cidade: só em cidade que já tem base canônica (as outras ganham sozinhas quando tiverem)
+  conhecimento: npc => {
+    const g = ref.current
+    if (!g || !CANONICAL_KNOWLEDGE.cities[g.city.id]) return null
+    const perfil = CANONICAL_KNOWLEDGE.npcs[npc]
+    const ficha = fichasDaCidade?.[npc]
+    return {
+      perfil: {
+        npcName: perfil?.name ?? ficha?.nome ?? npc,
+        npcTone: perfil?.tone ?? 'morador local',
+        npcProfession: npcProfessionOf(perfil),
+        npcLimits: npcLimitsOf(perfil) ?? 'o dia a dia do lugar dele. Fora disso, encaminha para quem sabe.',
+      },
+      sugestoes: () => sugestoesDoMorador(CANONICAL_KNOWLEDGE, g.city.id, npc, g.state.flags, 4),
+      perguntar: q => {
+        const ans = askNpcOutOfQuest(g, npc, q)
+        saveState(g)
+        if (guideCtrl.isOpen()) guideCtrl.render()
+        ultimoBadge = '-'
+        return ans
+      },
+      irPara: alvo => { navigateToReference(g, alvo) },
+      abrirGuia: q => { if (q.trim()) guideCtrl.openWithQuery(q); else guideCtrl.open('guia') },
+      destacar: (h, o) => applyGuideHighlight(h, o),
+    }
+  },
 }) : null
 ;(window as unknown as { conversaLivre?: typeof conversa }).conversaLivre = conversa
 const keys = new Set<string>()
@@ -736,6 +864,7 @@ function start(level: Level) {
   ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#encomendasBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#guiaBtn') as HTMLElement).hidden = false
+  guiaFab.hidden = bot
   document.body.dataset.fase = 'explorar'
   if (!bot) showForecast()
 }
@@ -808,6 +937,8 @@ addEventListener('keydown', e => {
     return
   }
   const digitando = e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')
+  // G com o Guia aberto fecha (o caderno não abre por cima: outroAberto() já é verdadeiro)
+  if (!digitando && e.key.toLowerCase() === 'g' && !e.ctrlKey && !e.metaKey && !e.altKey && guideCtrl.isOpen()) { guideCtrl.close(); keys.clear(); return }
   if (!digitando && ref.current?.state.phase === 'explorar' && painel.tecla(e)) { keys.clear(); return }
   if (!digitando && !overlayOpen() && ref.current?.state.phase === 'dialogo' && !e.ctrlKey && !e.metaKey && !e.altKey && hud.teclaDialogo(e.key)) { e.preventDefault(); return }
   if (overlayOpen() || digitando) return
@@ -856,6 +987,12 @@ addEventListener('resize', () => view.resize())
 
 ;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => orderCtrl.openList()
 ;(document.querySelector('#guiaBtn') as HTMLButtonElement).onclick = () => { painel.fechar(); guideCtrl.open('guia') }
+// botão flutuante do Guia: 1 toque abre; com o Guia aberto, fecha
+guiaFab.onclick = () => {
+  if (guideCtrl.isOpen()) { guideCtrl.close(); return }
+  painel.fechar()
+  guideCtrl.open('guia')
+}
 ;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
 // #fichaBtn é a guia Herói do caderno (src/ui/painel.ts liga o clique)
 const som = document.querySelector('#som') as HTMLButtonElement
@@ -919,6 +1056,8 @@ function frame(now: number) {
     stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen() || Boolean(g.state.interior), DISCOVERIES)
     const nEv = g.state.events.length
     toasts(g)
+    if (destaqueGuia && destaqueExpirou(destaqueGuia, Date.now(), g.state.player)) { destaqueGuia = null; view.destaqueGuia = null }
+    if (window.__fb.frames % 30 === 0) atualizarBadgeGuia()
     if (window.__fb.frames % 3 === 0) minimap(g)
     painel.update(g, window.__fb.frames)
     if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
