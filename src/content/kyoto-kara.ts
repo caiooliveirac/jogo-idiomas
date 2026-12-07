@@ -142,8 +142,8 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: o herói diz a própria origem e pergunta a do Yūki; grava a flag e manda à estação
-        de: por('わたしはブラジルから来ました。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。いまは、京都に住んでいます。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。いまは京都に住んでいます。ユウキさんは、どちらから来ましたか？'),
-        pt: por('«Watashi wa Burajiru kara kimashita. Yūki-san wa, dochira kara desu ka?» Eu vim do Brasil. De onde você vem, Yūki?', 'Eu vim do Brasil. Agora moro em Kyoto. De onde você vem, Yūki?', 'Eu vim do Brasil. Agora moro em Kyoto. De onde você veio, Yūki?'), ok: true,
+        de: por('わたしはブラジルから来ました。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。いまは、ここに住んでいます。ユウキさんは、どちらからですか？', 'わたしはブラジルから来ました。いまは、ここに住んでいます。ユウキさんは、どちらから来ましたか？'),
+        pt: por('«Watashi wa Burajiru kara kimashita. Yūki-san wa, dochira kara desu ka?» Eu vim do Brasil. De onde você vem, Yūki?', 'Eu vim do Brasil. Agora moro aqui. De onde você vem, Yūki?', 'Eu vim do Brasil. Agora moro aqui. De onde você veio, Yūki?'), ok: true,
         producoes: por(
           ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'どちらからですか？', 'ブラジルからきました。', 'ユウキさんは、どちらからきましたか？'],
           ['ブラジルから来ましたよ。', 'わたしはブラジルから来ました。', 'どちらからですか？', 'ブラジルからきました。', 'ユウキさんは、どちらからきましたか？'],
