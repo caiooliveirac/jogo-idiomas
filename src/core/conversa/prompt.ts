@@ -22,7 +22,7 @@ const ESCRITA: Record<string, string> = {
   fr: 'francês padrão natural, com acentos corretos; vous com quem acabou de conhecer',
 }
 
-export const REGRAS_VERSAO = 'conversa-2026.12.10'
+export const REGRAS_VERSAO = 'conversa-2026.12.11'
 
 /** Trechos das regras que dependem do idioma. Sem entrada = o texto original (escrito para o japonês), igual para ja/ar. */
 interface Dicas { troca: string; intencao: string; regraEx: string; naoErros: string; cena: string; convite: string; ajuda: string; trabalhoEx: string; escreve: string; perderEx: string }
@@ -77,6 +77,20 @@ const DICAS: Record<string, Partial<Dicas>> = {
     escreve: 'em alemão (com ou sem trema/ß) ou em português',
     perderEx: 'Ich verstehe nicht',
   },
+  // #555: francês de Strasbourg. Sem isto o prompt de fr herdava o japonês (だんごを ください, wakarimasen).
+  // #563: o exemplo de correção não pode tratar acento omitido como erro (naoErros diz o contrário): corrige gênero.
+  fr: {
+    troca: '"troque a coisa pedida: un croissant, s’il vous plaît → un pain, s’il vous plaît"',
+    intencao: '(ex.: "combien... le jus?" logo depois de falar do suco de maçã = "quanto custa o suco?", não uma pergunta solta)',
+    regraEx: '(ex.: "depois de je voudrais vem o artigo certo: un croissant, une tarte flambée; un café é masculino, une pomme é feminina")',
+    naoErros: 'acento digitado sem o sinal ("cafe" = "café", "a bientot" = "à bientôt"); œ digitado oe ("soeur" = "sœur"); pontuação; usar vous ou tu (a escolha é dele, salvo grosseria clara)',
+    cena: 'em francês simples ou português',
+    convite: 'Dites-le ! (com tu: Dis-le !)',
+    ajuda: 'Je ne comprends pas / Encore une fois, s’il vous plaît / Plus lentement',
+    trabalhoEx: 'ex.: "Vous êtes professeur, c’est ça ?"',
+    escreve: 'em francês (com ou sem acentos) ou em português',
+    perderEx: 'Je ne comprends pas',
+  },
 }
 const dicas = (lang: string): Dicas => ({ ...DICAS_PADRAO, ...DICAS[lang] })
 
@@ -127,6 +141,17 @@ Jogador: "Ist sie da?"
 → analise: pergunta se alguém (a Lena) está aqui; frase certa, é alemão, não português. fala: Lena? Nein, sie ist nicht da. Sie ist am Bächle. · correcao: [] · ensino: nicht da — "nicht vem depois do verbo: Sie ist nicht da; Er arbeitet nicht."
 Jogador: "lembra meu nome?"
 → analise: testa a memória; perfil diz Caio. fala: Natürlich! Sie sind Caio. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
+
+`,
+  fr: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
+Jogador: "je voudrais un croissant"
+→ analise: pede um croissant; frase certa, é francês. fala: *montre la vitrine* Un croissant ? Voilà, tout frais ! · correcao: [] · ensino: un croissant — "un = um (masculino); troque: un pain, un café."
+Jogador: "je voudrais un tarte flambee"
+→ analise: pede uma tarte flambée; erro: tarte é feminino (une); "flambee" sem acento não é erro. fala: Une tarte flambée ? Avec plaisir ! Elle sort du four dans deux minutes. · correcao: {disse: "je voudrais un tarte flambee", natural: Je voudrais une tarte flambée., porque: "tarte é feminino (la tarte): o artigo indefinido é une; un é para o masculino (un pain, un café)."} · ensino: Ça fait combien ? — "ça fait = dá (a conta); troque: Ça fait neuf euros."
+Jogador: "como eu digo que estou com fome?"
+→ analise: pedido de lição; é português, não erro. fala: Dites : « J’ai faim ». Allez, dites-le ! · correcao: [] · ensino: J’ai faim — "avoir faim = ter fome; j’ai = eu tenho. Troque: j’ai soif (sede)."
+Jogador: "lembra meu nome?"
+→ analise: testa a memória; perfil diz Caio. fala: Bien sûr ! Vous êtes Caio. · correcao: [] · ensino: [] (responda o fato exato; não devolva a pergunta)
 
 `,
 }

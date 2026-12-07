@@ -31,7 +31,8 @@ import { arcoCairo, casaCairo, mesquita } from './egito.ts'
 import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
-import { ator, casaNaVaga, marco, objeto, type Ator } from './modelo.ts'
+import { ajustarMateriais, ator, casaNaVaga, marco, objeto, usarPreparoGpu, usarRecorte, type Ator } from './modelo.ts'
+import { ehCelular, filaGpu } from './gpu.ts'
 import { casario, giroPara } from '../core/casario.ts'
 import { trabalho } from '../core/trabalho.ts'
 import {
@@ -588,6 +589,9 @@ export function createView(
   const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg, map.ambiente)
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
+  // celular: cada modelo sobe para a GPU e compila o shader num quadro só dele, antes de entrar (gpu.ts)
+  // e o que está fora da tela não é desenhado (modelo.ts, usarRecorte)
+  if (ehCelular()) { usarPreparoGpu(filaGpu(renderer, rig.camera, scene, ajustarMateriais)); usarRecorte(true) }
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
   const horizonte = montarHorizonte(map, streetRoot, city.id === 'freiburg')
   amb.aoMudarLuz(l => horizonte.aplicar(l.corNevoa, l.noite))
@@ -601,7 +605,10 @@ export function createView(
   ground.receiveShadow = true
   streetRoot.add(ground)
 
-  if (map.street) {
+  // Rua lisa só quando a cidade não tem chão próprio: este plano em y = 0,002 cobriria a textura
+  // de `ambiente.chao` no corredor caminhável (Cairo, #481). Com chão próprio, a textura já é a rua;
+  // `map.street` continua declarado para o minimapa (ui/minimapa.ts) e a calibração (content/calibracao.ts).
+  if (map.street && !map.ambiente?.chao) {
     const street = map.street
     const paving = new THREE.Mesh(new THREE.PlaneGeometry(street.w, street.d), new THREE.MeshStandardMaterial({ color: '#a99a83', roughness: 1 }))
     paving.rotation.x = -Math.PI / 2

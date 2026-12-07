@@ -1,0 +1,43 @@
+# base 334cf2cd · node docs/evidencias/issue-479/medidas.mjs
+bounds: {"minX":-24,"maxX":72,"minZ":-60,"maxZ":32}
+area: 8832 m²  (antes 4416; meta lote 8416; meta final 15000)
+caixas: 72 total = 15 antigas + 57 novas (55 casas cairo + 2 arcos)
+parede: 6.45–9.5 m = 3.71–5.46× o herói de 1.74 m
+fachada: 6–8 m · profundidade: 6.5–8 m
+sobreposições entre caixas: 0
+ruas N-S (largura livre entre paredes, m):
+  Suq al-Sagha (x=22): 6.92, 6.92, 6.92, 6.92, 6.92
+  Darb al-Asfar (x=42): 6.92, 6.92, 6.92, 6.92, 6.92
+  Khan el-Khalili (x=62): 6.92, 6.92, 6.92, 6.92, 6.92
+travessas L-O (m):
+  x=30: norte(z=-13)=5.92  sul(z=11)=5.92
+  x=50: norte(z=-13)=5.92  sul(z=11)=5.92
+vão dos arcos: x=22 → 5.12 m (2 pilares) · x=42 → 5.12 m (2 pilares)
+conectividade walkingRoute desde anchors.start (0,24):
+  OK  Suq al-Sagha sul: 3 pontos, erro 0.000 m
+  OK  Suq al-Sagha norte: 3 pontos, erro 0.000 m
+  OK  Darb al-Asfar: 3 pontos, erro 0.000 m
+  OK  Khan el-Khalili: 3 pontos, erro 0.000 m
+  OK  travessa norte: 4 pontos, erro 0.000 m
+  OK  travessa sul: 4 pontos, erro 0.000 m
+  OK  largo do Khan: 4 pontos, erro 0.000 m
+  OK  faixa sul leste: 3 pontos, erro 0.000 m
+  OK  passagem norte (Katkhuda): 4 pontos, erro 0.000 m
+  OK  borda leste: 3 pontos, erro 0.000 m
+  OK  arco al-Muizz: 1 pontos, erro 0.000 m
+  OK  Qalawun: 1 pontos, erro 0.000 m
+  OK  estação: 1 pontos, erro 0.000 m
+destinos alcançados: 13/13
+eixo x=0 livre de ponta a ponta: true
+casario sem kit: 0 vagas (fachadas=0)
+casario com kit futuro: 67 vagas; casas comuns: 66
+faixa sul (z=29.5, largura em z sobre as fileiras, m):
+  x=10: 4.92
+  x=15: 4.92
+  x=30: 4.92
+  x=50: 4.92
+  x=68: 4.92
+largo do Khan (z=-44.5, fundo em z, m):
+  x=30: 14.92
+  x=50: 14.92
+  x=68: 14.92

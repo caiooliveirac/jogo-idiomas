@@ -969,7 +969,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `ar.can.explicar-escolhas` Explicar por que decidiu algo (fuṣḥā, reconhecendo o egípcio) | A2 | al-kitaab-1-3 · Lição 13 · tema (gramática: أنّ/إنّ, negação com لم) | ACTFL Intermediate Low Speaking* | — | — | sem forma |
 | `ar.hab.ler-placas-do-cairo` Ler placas, cardápios e nomes de estação do metrô do Cairo em árabe | A1 | alif-baa-3 · Unidades 2–10 | — | — | — | sem forma · fora do chat |
 
-## fr · versão fr-2026.12.1 · cidade: strasbourg
+## fr · versão fr-2026.12.2 · cidade: strasbourg
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
@@ -977,7 +977,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `referentiel-a1` | 26 | 22 | 2 | 2 | 0 |
 | `inventaire-cecr` | 26 | 22 | 2 | 2 | 0 |
 | `delf-a1` | 7 | 0 | 0 | 0 | 7 |
-| `jogo-strasbourg` | 7 | 7 | 0 | 0 | 0 |
+| `jogo-strasbourg` | 19 | 19 | 0 | 0 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -985,7 +985,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 - `referentiel-a1`: Niveau A1 pour le français (Beacco e Porquier). 2007, ISBN impresso 978-2-278-05642-5 (o dígito verificador não confere; ISBN-10 2-278-05642-5), conforme a página de créditos do sumário público e a bibliografia do Conselho da Europa; só o sumário (cap. 3 Fonctions, cap. 6 Notions spécifiques) foi consultado, não o conteúdo. Didier. <https://www.coe.int/fr/web/common-european-framework-reference-languages/reference-level-descriptions-rlds-developed-so-far> Papel: referência de nível A1, não lista de exame.
 - `inventaire-cecr`: Inventaire linguistique des contenus clés des niveaux du CECRL. PDF oficial, ano e número de edição não confirmados. Disponibilizado por France Éducation international. <https://www.france-education-international.fr/document/cecrl> Papel: conferência de funções e temas A1 (annexe E, p. 56; compras, p. 22).
 - `delf-a1`: Manuel du candidat DELF A1. Versão de julho de 2026 (Sèvres; versões tout public, scolaire e junior), a que o link entrega em 07/12/2026; §2.4.1, p. 6. France Éducation international. <https://france-education-international.fr/document/manuel-candidat-delf-a1> Papel: quatro provas oficiais (3 coletivas + produção oral individual).
-- `jogo-strasbourg`: Strasbourg · cenas do jogo. fr-2026.12.1. jogo-idiomas. Papel: objetivos locais e leitura de mensagens.
+- `jogo-strasbourg`: Strasbourg · cenas do jogo. fr-2026.12.2. jogo-idiomas. Papel: objetivos locais, leitura de mensagens e léxico da conversa livre.
 
 </details>
 
@@ -1007,6 +1007,7 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `fr.licao.jogo-strasbourg-02` jogo-strasbourg · Percurso local 2 · bis | A2 | 3 | 3 | strasbourg/theo_bis_retorno, strasbourg/roux_dedicace_mot, strasbourg/theo_surprise, strasbourg/theo_mot_lu, strasbourg/roux_apres |
 | `fr.licao.jogo-strasbourg-03` jogo-strasbourg · Percurso local 3 · banca | A1 | 1 | 1 | strasbourg/henri_essai, strasbourg/morador:henri |
 | `fr.licao.delf-a1-02-04-01` delf-a1 · 2.4.1 · Compréhension de l’oral | A1 | 7 | 0 | — |
+| `fr.licao.jogo-strasbourg-00` jogo-strasbourg · conversa livre · balcão da Madame Roux | A1 | 12 | 12 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
@@ -1072,4 +1073,16 @@ A cobertura por forma escrita é indício, não prova: confirma que a expressão
 | `fr.hab.delf-escrita` Treinar formulário e mensagem no formato DELF A1 | A1 | delf-a1 · 2.4.1 · Production écrite | DELF A1 Production écrite | — | — | sem forma · fora do chat |
 | `fr.hab.delf-fala` Treinar entrevista e interação oral no formato DELF A1 | A1 | delf-a1 · 2.4.1 · Production orale | DELF A1 Production orale | — | — | sem forma · fora do chat |
 | `fr.hab.simulado-delf` Realizar simulado DELF A1 cronometrado nas quatro modalidades | A1 | delf-a1 · 2.4.1 | DELF A1 Compréhension de l’oral*; DELF A1 Compréhension des écrits*; DELF A1 Production écrite*; DELF A1 Production orale* | — | — | sem forma · fora do chat |
+| `fr.lex.croissant` croissant | A1 | jogo-strasbourg · conversa livre · balcão da Madame Roux | — | strasbourg/henri_oi, strasbourg/henri_prova, strasbourg/henri_sans_aide +14 | — | ouve e diz |
+| `fr.lex.pain` pão | A1 | jogo-strasbourg · conversa livre · balcão da Madame Roux | — | strasbourg/bastien_ecole, strasbourg/henri_colis, strasbourg/henri_dia +21 | — | ouve e diz |
+| `fr.lex.café` café | A1 | jogo-strasbourg · conversa livre · balcão da Madame Roux | — | strasbourg/henri_dia, strasbourg/henri_oi, strasbourg/lucie_repas +3 | — | ouve e diz |
+| `fr.lex.four` forno | A1 | jogo-strasbourg · conversa livre · balcão da Madame Roux | — | strasbourg/bastien_dia, strasbourg/lexicon, strasbourg/lucie_dia +11 | — | ouve e diz |
+| `fr.lex.tarte-flambée` tarte flambée (massa fina com creme e cebola, da Alsácia) | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/henri_c2, strasbourg/henri_metier +15 | — | ouve e diz |
+| `fr.lex.jus-de-pomme` suco de maçã | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/lexicon, strasbourg/lucie_dia +3 | — | ouve e diz |
+| `fr.lex.dîner` jantar | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/lexicon, strasbourg/lucie_dia +3 | — | ouve e diz |
+| `fr.lex.table` mesa | A1 | jogo-strasbourg · conversa livre · winstub da Lucie | — | strasbourg/bastien_dia, strasbourg/henri_dia, strasbourg/henri_sans_aide +13 | — | ouve e diz |
+| `fr.lex.horloge` relógio (de torre) | A1 | jogo-strasbourg · conversa livre · diante da Cathédrale com Bastien | — | strasbourg/bastien_dia, strasbourg/bastien_oi, strasbourg/bastien_touriste +11 | — | ouve e diz |
+| `fr.lex.tram` bonde | A1 | jogo-strasbourg · conversa livre · diante da Cathédrale com Bastien | — | strasbourg/bastien_dia, strasbourg/bastien_ecole, strasbourg/bastien_frontiere +6 | — | ouve e diz |
+| `fr.lex.cathédrale` catedral | A1 | jogo-strasbourg · conversa livre · diante da Cathédrale com Bastien | — | strasbourg/bastien_dia, strasbourg/bastien_oi, strasbourg/bastien_quartiers +26 | — | ouve e diz |
+| `fr.lex.apôtres` apóstolos | A1 | jogo-strasbourg · conversa livre · diante da Cathédrale com Bastien | — | strasbourg/bastien_oi, strasbourg/bastien_touriste, strasbourg/henri_c2 +10 | — | ouve e diz |
 

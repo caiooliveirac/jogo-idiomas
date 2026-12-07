@@ -12,23 +12,49 @@ const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map<string, Promise<GLTF | null>>()
 
+/** Preparo na GPU antes de o modelo ser entregue (só no celular, ligado por scene.ts; ver gpu.ts). */
+let preparoGpu: ((o: THREE.Object3D) => Promise<void>) | null = null
+export function usarPreparoGpu(fn: ((o: THREE.Object3D) => Promise<void>) | null) { preparoGpu = fn }
+
 export function carregar(nome: string): Promise<GLTF | null> {
   const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
-  if (!cache.has(url)) cache.set(url, loader.loadAsync(url).catch(err => { console.warn('modelo', nome, err); return null }))
+  if (!cache.has(url)) cache.set(url, loader.loadAsync(url)
+    .then(async g => { if (preparoGpu) await preparoGpu(g.scene); return g })
+    .catch(err => { console.warn('modelo', nome, err); return null }))
   return cache.get(url)!
 }
 
+/** Textura pintada: nada de metal; anisotropia para o tecido não borrar em ângulo. */
+export function ajustarMateriais(o: THREE.Object3D) {
+  o.traverse(x => {
+    const m = x as THREE.Mesh
+    if (!m.isMesh) return
+    for (const mt of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) {
+      if (mt.isMeshStandardMaterial) { mt.metalness = 0; if (mt.map) mt.map.anisotropy = 8 }
+    }
+  })
+}
+
+/** Celular: não desenhar (nem na sombra nem na oclusão) o modelo que está fora da tela. Ligado por scene.ts. */
+let recorte = false
+export function usarRecorte(v: boolean) { recorte = v }
+/** Folga da esfera de um personagem animado: o gesto não pode tirar braço ou perna da esfera medida em repouso. */
+export const FOLGA_ESFERA_ANIMADA = 1.6
+
 function prepara(o: THREE.Object3D) {
+  if (recorte) o.updateMatrixWorld(true)
   o.traverse(x => {
     const m = x as THREE.Mesh
     if (!m.isMesh) return
     m.castShadow = true
-    m.frustumCulled = false
-    for (const mt of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) {
-      // textura pintada: nada de metal; anisotropia para o tecido não borrar em ângulo
-      if (mt.isMeshStandardMaterial) { mt.metalness = 0; if (mt.map) mt.map.anisotropy = 8 }
+    m.frustumCulled = recorte
+    if (recorte && (m as THREE.SkinnedMesh).isSkinnedMesh) {
+      const sk = m as THREE.SkinnedMesh
+      sk.computeBoundingSphere()
+      if (sk.boundingSphere) sk.boundingSphere.radius *= FOLGA_ESFERA_ANIMADA
     }
   })
+  ajustarMateriais(o)
 }
 
 /** Objeto parado com o maior lado em `tamanho` metros, apoiado no chão (y = 0) e centrado em x/z. */

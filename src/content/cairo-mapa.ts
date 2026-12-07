@@ -8,10 +8,64 @@
 // Rua livre entre x = -5 e x = 5 (10 m); o arco deixa 8,2 m entre os pilares. Fachadas da rua: casas a oeste
 // (x < 0, d > w) olham para +x; a leste (x > 0, d > w) para -x (streetSide).
 // Coordenadas: desenho fiel ao pedido da #309; arte/cidades/cairo/rua.json (vault) não estava acessível no sandbox.
-import type { MapData } from '../core/map.ts'
+import type { Box, MapData } from '../core/map.ts'
 import { cairoInteriors } from './cairo-interiores.ts'
 
 const ARENITO = '#d9c29a', OCRE = '#c99a5b', CAL = '#e8dcc4', POEIRA = '#bfa882', PEDRA = '#cbb48a'
+const PALETA = [ARENITO, OCRE, CAL, POEIRA, PEDRA]
+
+/** Fileira ao longo de uma rua N-S (fachada no comprimento z): centro x, profundidade `w`, trechos [z, d]. */
+const fileiraNS = (x: number, w: number, frente: '+x' | '-x', zs: [number, number][], par = 0): Box[] =>
+  zs.map(([z, d], i) => ({ x, z, w, d, floors: (i + par) % 2 ? 3 : 2, color: PALETA[(i + par) % PALETA.length], kind: 'cairo', frente }))
+
+/** Fileira ao longo de uma rua L-O (fachada no comprimento x): centro z, profundidade `d`, trechos [x, w]. */
+const fileiraLO = (z: number, d: number, frente: '+z' | '-z', xs: [number, number][], par = 0): Box[] =>
+  xs.map(([x, w], i) => ({ x, z, w, d, floors: (i + par) % 2 ? 3 : 2, color: PALETA[(i + par) % PALETA.length], kind: 'cairo', frente }))
+
+/** Trechos contíguos de `de` até `ate` com fachadas de ~`passo` m (o último absorve a sobra). */
+const trechos = (de: number, ate: number, passo: number): [number, number][] => {
+  const n = Math.max(1, Math.floor((ate - de) / passo)), larg = (ate - de) / n
+  return Array.from({ length: n }, (_, i) => [de + larg * (i + 0.5), larg])
+}
+
+/**
+ * Quarteirões a leste da Shari' al-Muizz (lote cairo-area-8416, #479), anexados sem mexer no traçado antigo:
+ * o bairro de Suq al-Sagha / Khan el-Khalili / Harat al-Darb al-Asfar, em escala real contra o herói de 1,74 m.
+ * - costas com costas atrás da fileira leste antiga (x 12–18.5, frente '+x'), preservando as aberturas ao sul
+ *   (z 27–32), na travessa junto a Katkhuda (z −40.75…−37) e ao norte (z −60…−47.25); Katkhuda fica solto;
+ * - três ruas N-S de 7 m entre paredes — سوق الصاغة (x 18.5–25.5), حارة الدرب الأصفر (x 38.5–45.5) e
+ *   خان الخليلي (x 58.5–65.5) — margeadas por pares de fileiras geminadas (costas com costas em x 32 e 52);
+ * - duas travessas L-O de 6 m (z −16…−10 e z 8…14) cortam as fileiras do miolo e ligam as três ruas;
+ * - ao norte, a ساحة الخان (largo do Khan, z −52…−37) recebe as ruas e a passagem norte da al-Muizz, fechada
+ *   ao norte por uma fileira contínua (z −60…−52, frente '+z'); a borda leste (x 65.5–72) olha para dentro ('-x');
+ * - dois arcos (kind 'arco', só pilares colidem) marcam as bocas sul do Suq al-Sagha e do Darb al-Asfar.
+ * Entradas: pela faixa sul (z 27–32), pela travessa junto a Katkhuda e pela passagem norte (z ≈ −50).
+ */
+const QUARTEIROES_LESTE: Box[] = [
+  // A: de costas para a fileira leste antiga, fachada para o Suq al-Sagha
+  ...fileiraNS(15.25, 6.5, '+x', trechos(-37, 27, 8)),
+  // B/C: quarteirão entre o Suq al-Sagha e o Darb al-Asfar, cortado pelas duas travessas
+  ...fileiraNS(28.75, 6.5, '-x', trechos(-37, -16, 7)),
+  ...fileiraNS(28.75, 6.5, '-x', trechos(-10, 8, 6), 1),
+  ...fileiraNS(28.75, 6.5, '-x', trechos(14, 27, 6.5)),
+  ...fileiraNS(35.25, 6.5, '+x', trechos(-37, -16, 7), 1),
+  ...fileiraNS(35.25, 6.5, '+x', trechos(-10, 8, 6)),
+  ...fileiraNS(35.25, 6.5, '+x', trechos(14, 27, 6.5), 1),
+  // D/E: quarteirão entre o Darb al-Asfar e o Khan el-Khalili, cortado pelas mesmas travessas
+  ...fileiraNS(48.75, 6.5, '-x', trechos(-37, -16, 7)),
+  ...fileiraNS(48.75, 6.5, '-x', trechos(-10, 8, 6), 1),
+  ...fileiraNS(48.75, 6.5, '-x', trechos(14, 27, 6.5)),
+  ...fileiraNS(55.25, 6.5, '+x', trechos(-37, -16, 7), 1),
+  ...fileiraNS(55.25, 6.5, '+x', trechos(-10, 8, 6)),
+  ...fileiraNS(55.25, 6.5, '+x', trechos(14, 27, 6.5), 1),
+  // F: borda leste do bairro, olhando para dentro (para o Khan el-Khalili)
+  ...fileiraNS(68.75, 6.5, '-x', trechos(-37, 27, 8), 1),
+  // fecho norte do largo do Khan: fileira contínua de frente para a praça
+  ...fileiraLO(-56, 8, '+z', trechos(18.5, 72, 7.6)),
+  // arcos nas bocas sul das ruas novas, na faixa junto à estação (vão central livre, só os pilares colidem)
+  { x: 22, z: 29.5, w: 7, d: 0.9, h: 7, color: OCRE, kind: 'arco' },
+  { x: 42, z: 29.5, w: 7, d: 0.9, h: 7, color: OCRE, kind: 'arco' },
+]
 
 /** Nomes estáveis dos marcos (testes e motor visual usam estes textos). */
 export const CAIRO_NOMES = {
@@ -23,7 +77,7 @@ export const CAIRO_NOMES = {
 
 export const cairoMapa: MapData = {
   estilo: 'egito',
-  bounds: { minX: -24, maxX: 24, minZ: -60, maxZ: 32 },
+  bounds: { minX: -24, maxX: 72, minZ: -60, maxZ: 32 },
   ground: '#cdb994',
   street: { x: 0, z: -14, w: 10, d: 88 },
   boxes: [
@@ -48,11 +102,17 @@ export const cairoMapa: MapData = {
     { x: 8, z: -44, w: 6, d: 6.5, h: 10, color: PEDRA, name: CAIRO_NOMES.katkhuda, kind: 'mesquita' },
     // arco pontudo atravessando a rua no fim do trecho: só os pilares bloqueiam
     { x: 0, z: -52, w: 10, d: 0.9, h: 7, color: OCRE, name: CAIRO_NOMES.arco, kind: 'arco' },
+    ...QUARTEIROES_LESTE,
   ],
   props: [
     // mesa da ahwa na calçada, encostada na fachada (longe do eixo da rua)
     { x: -4.3, z: 10.5, kind: 'banco' },
     { x: 4.3, z: -2, kind: 'banco' },
+    // largo do Khan: bancos e árvores no meio da praça, longe do caminho das fachadas
+    { x: 28, z: -44.5, kind: 'banco' },
+    { x: 40, z: -44.5, kind: 'arvore', r: 0.6 },
+    { x: 52, z: -44.5, kind: 'banco' },
+    { x: 64, z: -44.5, kind: 'arvore', r: 0.6 },
   ],
   water: [],
   branchOk: [],
@@ -64,7 +124,25 @@ export const cairoMapa: MapData = {
     { text: 'مجموعة قلاوون · Complexo de Qalawun', at: { x: -4.4, z: -20 } },
     { text: 'سبيل كتخدا · Sabil-Kuttab de Katkhuda', at: { x: 4.4, z: -44 } },
     { text: 'محطة مصر · estação', at: { x: 2.5, z: 28 } },
+    { text: 'سوق الصاغة · Suq al-Sagha', at: { x: 22, z: 10 } },
+    { text: 'حارة الدرب الأصفر · Harat al-Darb al-Asfar', at: { x: 42, z: 0 } },
+    { text: 'خان الخليلي · Khan el-Khalili', at: { x: 62, z: 0 } },
+    { text: 'ساحة الخان · Largo do Khan', at: { x: 45, z: -44.5 } },
   ],
   stations: [{ id: 'cairo', at: { x: 0, z: 28 }, label: 'محطة مصر' }],
   interiors: cairoInteriors,
+  // Céu, luz e chão próprios (Art Bible §4, #481): vale do Nilo / Muqattam (~30°N, sol de inverno mais
+  // alto que em Freiburg/Strasbourg/Kyoto/Xi'an), ar seco luminoso com poeira fina (céu pálido e turvo,
+  // Mie largo), sol direto intenso e rebote quente de arenito; névoa dourada discreta que casa com o
+  // horizonte ocre do Muqattam (PALETA_HORIZONTE.egito), AO quente de pedra e lajes de arenito claro.
+  // A noite e os lampiões seguem o ciclo comum (core/luz.ts pesa o perfil por `1 - noite`).
+  ambiente: {
+    ceu: { turbidity: 9, rayleigh: 1.15, mieCoefficient: 0.013, mieDirectionalG: 0.88, fundoDia: '#d6d8ca', fundoNoite: '#1f1b34', intensidadeAmbiente: 0.38 },
+    luz: {
+      corSol: '#ffe6b8', intensidadeSol: 1.18, ceuHemi: '#c3d2d6', chaoHemi: '#b08a5e', intensidadeHemi: 0.9,
+      corNevoa: '#dcc49a', densidadeNevoa: 1.15, exposicao: 0.99, peso: 0.52, corAO: '#362a20', intensidadeAO: 2.8,
+      elevacao: 16, azimute: -14,
+    },
+    chao: 'chao_cairo.jpg', // Poly Haven sandstone_blocks_08 (CC0), ver public/texturas/CREDITOS.md
+  },
 }
