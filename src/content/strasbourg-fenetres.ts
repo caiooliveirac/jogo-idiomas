@@ -51,7 +51,7 @@ function cenas(n: Level): Dialog {
       { // certa: abre o fio
         de: por('Il y a 75 fenêtres !', 'Il y a 75 fenêtres, avec des musiciens !', 'C’est une vieille maison avec 75 fenêtres et des musiciens en bois !'),
         pt: por('Há 75 janelas!', 'Há 75 janelas, com músicos!', 'É uma casa velha com 75 janelas e músicos de madeira!'), ok: true,
-        producoes: ['75 fenêtres.', 'Soixante-quinze fenêtres.', 'Il y a soixante-quinze fenêtres.', 'Une vieille maison avec des musiciens.'],
+        producoes: ['75 fenêtres.', 'Soixante-quinze fenêtres.', 'Il y a soixante-quinze fenêtres.', 'Une vieille maison avec 75 fenêtres et des musiciens.'],
         set: ['fenetres:placa'], effect: 'fechar',
         reply: [diz('plaque', {
           A1: ['Vieilles cartes de la maison : chez le bouquiniste.', 'Cartões antigos da casa: no bouquiniste.'],

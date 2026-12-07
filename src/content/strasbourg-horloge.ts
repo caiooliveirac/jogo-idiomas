@@ -43,9 +43,9 @@ function cenas(n: Level): Dialog {
       {
         de: 'Quelle heure est-il ?', pt: 'Que horas são?', ok: true, info: true,
         reply: [diz('plaque', {
-          A1: ['Regardez l’horloge : il est huit heures.', 'Olhe o relógio: são oito horas.'],
-          A2: ['Regardez l’horloge : il est huit heures. Les apôtres passent à midi et demi.', 'Olhe o relógio: são oito horas. Os apóstolos passam ao meio-dia e meia.'],
-          B1: ['Regardez l’horloge de la tour : il est huit heures. Vous avez le temps avant les apôtres, à midi et demi.', 'Olhe o relógio da torre: são oito horas. Dá tempo antes dos apóstolos, ao meio-dia e meia.'],
+          A1: ['Sur la plaque : il est huit heures.', 'Na placa: são oito horas.'],
+          A2: ['Sur la plaque : il est huit heures. Les apôtres passent à midi et demi.', 'Na placa: são oito horas. Os apóstolos passam ao meio-dia e meia.'],
+          B1: ['Sur la plaque, il est huit heures : vous avez le temps avant les apôtres, à midi et demi.', 'Na placa, são oito horas: dá tempo antes dos apóstolos, ao meio-dia e meia.'],
         })],
       },
       { // certa: abre o fio
@@ -72,9 +72,9 @@ function cenas(n: Level): Dialog {
         B1: ['Bonjour ! Je vous ai vu lire la plaque de l’horloge. Vous allez voir les apôtres ?', 'Bom dia! Vi você lendo a placa do relógio. Vai ver os apóstolos?'],
       }),
       diz('roux', {
-        A1: ['Théo dit toujours « à midi » : trop tard !', 'O Théo sempre diz « ao meio-dia »: tarde demais!'],
-        A2: ['Théo veut voir les apôtres. Chaque matin, il dit « à midi » : trop tard !', 'O Théo quer ver os apóstolos. Toda manhã ele diz « ao meio-dia »: tarde demais!'],
-        B1: ['Théo veut voir les apôtres depuis un mois. Chaque matin, il me dit « à midi », et chaque fois il arrive trop tard !', 'O Théo quer ver os apóstolos há um mês. Toda manhã ele me diz « ao meio-dia », e toda vez chega tarde demais!'],
+        A1: ['Théo dit toujours « à midi » : trop tôt !', 'O Théo sempre diz « ao meio-dia »: cedo demais!'],
+        A2: ['Théo veut voir les apôtres. Chaque matin, il dit « à midi » : trop tôt !', 'O Théo quer ver os apóstolos. Toda manhã ele diz « ao meio-dia »: cedo demais!'],
+        B1: ['Théo veut voir les apôtres depuis un mois. Chaque matin, il me dit « à midi », et chaque fois il arrive trop tôt !', 'O Théo quer ver os apóstolos há um mês. Toda manhã ele me diz « ao meio-dia », e toda vez chega cedo demais!'],
       }),
       diz('roux', {
         A1: ['Les apôtres, c’est à quelle heure ?', 'Os apóstolos, é a que horas?'],
@@ -157,7 +157,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('theo', {
           A1: ['D’accord ! Midi et demi. Merci !', 'Combinado! Meio-dia e meia. Obrigado!'],
           A2: ['D’accord : midi et demi, devant l’horloge. Et on partage le kougelhopf !', 'Combinado: meio-dia e meia, diante do relógio. E a gente divide o kougelhopf!'],
-          B1: ['D’accord : midi et demi, devant l’horloge. Pour une fois, je vais voir les apôtres ! On partage le kougelhopf après ?', 'Combinado: meio-dia e meia, diante do relógio. Pela primeira vez vou ver os apóstolos! Dividimos o kougelhopf depois?'],
+          B1: ['D’accord : midi et demi, devant l’horloge. Pour une fois, je n’attends pas trente minutes ! On partage le kougelhopf après ?', 'Combinado: meio-dia e meia, diante do relógio. Pela primeira vez não espero trinta minutos! Dividimos o kougelhopf depois?'],
         })],
       },
     ],
@@ -192,11 +192,11 @@ export const ECOS_HORLOGE: Record<Level, { roux: Line; henri: Line }> = {
     henri: { who: 'henri', de: 'Tu as vu les apôtres avec Théo ?', pt: 'Você viu os apóstolos com o Théo?', if: 'horloge:theo' },
   },
   A2: {
-    roux: { who: 'roux', de: 'Théo a enfin vu les apôtres ! Il est arrivé à midi et demi, grâce à vous.', pt: 'O Théo finalmente viu os apóstolos! Chegou ao meio-dia e meia, graças a você.', if: 'horloge:theo' },
+    roux: { who: 'roux', de: 'Théo a vu les apôtres sans attendre ! Il est arrivé à midi et demi, grâce à vous.', pt: 'O Théo viu os apóstolos sem esperar! Chegou ao meio-dia e meia, graças a você.', if: 'horloge:theo' },
     henri: { who: 'henri', de: 'Les apôtres avec Théo ? Moi, j’y vais chaque samedi, à midi et demi.', pt: 'Os apóstolos com o Théo? Eu vou todo sábado, ao meio-dia e meia.', if: 'horloge:theo' },
   },
   B1: {
-    roux: { who: 'roux', de: 'Théo a enfin vu les apôtres ! Pour une fois, il est arrivé à midi et demi, et il a partagé mon kougelhopf.', pt: 'O Théo finalmente viu os apóstolos! Pela primeira vez chegou ao meio-dia e meia, e dividiu o meu kougelhopf.', if: 'horloge:theo' },
+    roux: { who: 'roux', de: 'Théo a vu les apôtres sans attendre ! Pour une fois, il est arrivé à midi et demi, et il a partagé mon kougelhopf.', pt: 'O Théo viu os apóstolos sem esperar! Pela primeira vez chegou ao meio-dia e meia, e dividiu o meu kougelhopf.', if: 'horloge:theo' },
     henri: { who: 'henri', de: 'Théo m’a raconté les apôtres devant le Christ : tu l’as fait venir à midi et demi, bravo !', pt: 'O Théo me contou dos apóstolos diante do Cristo: você fez ele vir ao meio-dia e meia, bravo!', if: 'horloge:theo' },
   },
 }
