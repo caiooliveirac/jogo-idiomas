@@ -145,4 +145,13 @@ export const cairoMapa: MapData = {
     },
     chao: 'chao_cairo.jpg', // Poly Haven sandstone_blocks_08 (CC0), ver public/texturas/CREDITOS.md
   },
+  // ruas nomeadas (core/ruas.ts), lote 1 (#575): a شارع المعز · Shari' al-Muizz sai 2 m ao norte da estação
+  // محطة مصر (z 28), engloba o anchors.start (z 24) e sobe o eixo sul → norte diante da ahwa do ʿAmm Sayyid
+  // (oeste, z 4), do Complexo de Qalawun (oeste, z −20) e do Sabil-Kuttab de Katkhuda (leste, z −44), atravessa
+  // o vão livre do arco da al-Muizz (z −52, pilares em x ±4,55) e para 1,55 m ao norte dele (6 m antes de minZ).
+  // Faixa x ∈ [−2, 2] (4 m): fachadas em x = ±5 (calçadas de 3 m), bancos (−4,3, 10,5) e (4,3, −2) a 1,525 m,
+  // pilares do arco a 2,1 m, returnAt da ahwa (−3,8, 4) a 1,8 m. Textura repetida 40 × 2 (LADO_TEXTURA = 2).
+  ruas: [
+    { nome: "شارع المعز · Shari' al-Muizz", de: { x: 0, z: 26 }, ate: { x: 0, z: -54 }, largura: 4 },
+  ],
 }
