@@ -1,0 +1,46 @@
+# Resolução do merge com main (3dfd70ac) — missão #537
+
+HEAD de entrada: 310bb6c60b3362f7514419a4df1f9c882b87e3b4
+Base (main):     3dfd70ac948204264ebd96cefcf877150db50aed (inclui #46/#21 e #532)
+Commit de merge: 6f0c220f
+
+## Conflitos resolvidos preservando as duas intenções (4 arquivos)
+1. docs/curriculo/matriz.md
+   - Regenerado via `npm run curriculo` sobre o estado mesclado (inclui Freiburg/Strasbourg/Kyoto/Xi'an/Cairo da main e Marguerite da #537).
+   - `node scripts/curriculo.mjs --checar` sai 0 ("matriz do currículo em dia").
+   - `fr.can.cinema-artes` e `fr.can.justificar-opiniao` permanecem "ouve e diz".
+2. src/core/strasbourg-moradores-7.test.ts
+   - Preservados os 9 moradores com corpo do #505 em `[0..8]`, a Marguerite (#540) como 10º morador com corpo em `[9]` e Camille/Théo (#21) sem `modelo` ao final de `strasbourg.npcs`.
+   - Verificação de corpos distintos restrita a `comCorpo = strasbourg.npcs.filter(n => n.modelo)` (como em `strasbourg-moradores.test.ts` na main), cobrando `>= 9` e garantindo que apenas `['camille', 'theo']` ficam sem `modelo`.
+3. src/core/turista.test.ts
+   - Contagem combinada: `+ 3` (Marguerite × 3 níveis, #540) + `(STORYLETS_21.length + ERRO_PRIMEIRO_21.length) * LEVELS.length` (#21).
+   - Lista de moradores cujo 1º botão erra sem concluir inclui `'marguerite'` e `...ERRO_PRIMEIRO_21`.
+4. src/core/validar-conteudo.test.ts
+   - `st!.npcsUteis` atualizado para `12` (10 com corpo incluindo Marguerite #540 + Camille e Théo #21).
+
+## Auto-merges verificados (2 arquivos)
+- scripts/dados/regua-base.json: preserva `"Marguerite"` em `nomes.fr` e todas as listas `antigos`/`palavrasAntigas` da #21 na main.
+- src/content/strasbourg.ts: preserva `comMorador10`, `marguerite` em `npcs[9]`, `speakers.marguerite`, `memoria 'marguerite:'`, `comique` no `lexicon` e o empacotamento `loadStoryletPack(strasbourgBase, strasbourgExtras)` da #21.
+
+## Alinhamentos pós-merge exigidos pelos gates novos da main (#46/#21) (6 arquivos)
+1. public/voz/manifest.json
+   - Regenerado offline via `node scripts/vozes.mjs` (sem chamar ElevenLabs; preservando `bytes`/`sha256` dos MP3 existentes) para cobrir as falas da Marguerite e o eco `marguerite:cinema` no Théo (gate `#44/#14` em `src/core/mundo-integridade.test.ts`).
+2. src/core/strasbourg-moradores-10.test.ts
+   - Ajustado para reconhecer `['camille', 'theo']` (#21) após os 10 moradores com corpo em `strasbourg.npcs`, mantendo `r.npcs === 10` e 10 corpos distintos em `comCorpo`.
+3. src/core/mundo-integridade.test.ts
+   - `metrics.strasbourg`: `{ npcsUteis: 12, opcoesSimultaneas: 11 }`.
+4. src/core/world.test.ts
+   - Lista de `npcs` e `speakers` de Strasbourg inclui `marguerite`; `cityDensityMetrics` atualizado para `npcsUteis: 12`, `opcoesSimultaneas: 11` e `referenciaRegra9.npcsUteis` em `'na-faixa'` (`faltamParaMinimo: 0`).
+5. src/core/theo-bis.test.ts
+   - Lista esperada de `strasbourg.npcs` inclui `'marguerite'` antes de `'camille'` e `'theo'` (2 asserções).
+6. src/ui/missao.test.ts
+   - Quadro não linear de Strasbourg atualizado de 10 para 11 opções simultâneas abertas, incluindo `'Ir até Marguerite'`.
+
+## Verificação pós-merge (saída 0 em todos)
+- `npm run metas -- strasbourg --eixo npcs --minimo 10`: exit 0 (`10 / 10 ✓ bateu, pare aqui`).
+- `npm run metas -- strasbourg`: `npcs 10/10`, `missoes 13/8`, `ruas 3/3`, `conversa 0/6`.
+- `npm run lexico`: exit 0 (`Nós novos: dentro da régua.`).
+- `npm run consequencias`: exit 0 (`marguerite:cinema` lembrada por `theo_pos_bis`; `theo:bis-repetir`/`theo:bis-surpreender` fora de solitárias).
+- `npm run curriculo -- fr`: `fr.can.cinema-artes` e `fr.can.justificar-opiniao` = `ouve e diz`.
+- `npm run check`: exit 0 (`tsc -p .` + 159 arquivos / 2761 testes verdes + `peso` 7253 B + `curriculo --checar` + `validar-entrega` PASS + `escala` OK).
+- `npm run build`: exit 0 (client + `dist/escala.json` + `dist/metas.json` + `dist-server/conversa.mjs`).

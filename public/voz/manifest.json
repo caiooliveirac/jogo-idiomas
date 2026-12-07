@@ -24332,6 +24332,16 @@
       "pt": "O Mathis diz: você partilhou a tarte flambée!"
     },
     {
+      "id": "theo-l9ug1p",
+      "file": "theo-l9ug1p.mp3",
+      "voice": "theo",
+      "scene": "A1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Marguerite m’a dit : tu aimes son film comique. Super !",
+      "pt": "A Marguerite me disse: você gosta do filme de comédia dela. Legal!"
+    },
+    {
       "id": "theo-19ih0rz",
       "file": "theo-19ih0rz.mp3",
       "voice": "theo",
@@ -29782,6 +29792,126 @@
       "pt": "Legal! Eu venho de Colmar. Até logo!"
     },
     {
+      "id": "marguerite-9oq284",
+      "file": "marguerite-9oq284.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Je suis Marguerite. J’aime les films comiques.",
+      "pt": "Oi! Sou a Marguerite. Gosto de filmes de comédia."
+    },
+    {
+      "id": "marguerite-6tadwa",
+      "file": "marguerite-6tadwa.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Théo m’a dit : encore la même musique !",
+      "pt": "O Théo me disse: de novo a mesma música!"
+    },
+    {
+      "id": "marguerite-1t3ympb",
+      "file": "marguerite-1t3ympb.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Théo m’a dit : tu aimes les surprises !",
+      "pt": "O Théo me disse: você gosta de surpresas!"
+    },
+    {
+      "id": "marguerite-dht2xj",
+      "file": "marguerite-dht2xj.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Étienne m’a dit : tu viens de Fribourg. Bienvenue !",
+      "pt": "O Étienne me disse: você vem de Friburgo. Bem-vindo!"
+    },
+    {
+      "id": "marguerite-q0lv0e",
+      "file": "marguerite-q0lv0e.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "J’ai travaillé au cinéma.",
+      "pt": "Eu trabalhei no cinema."
+    },
+    {
+      "id": "marguerite-6g7ead",
+      "file": "marguerite-6g7ead.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je vais voir une exposition de peinture.",
+      "pt": "Vou ver uma exposição de pintura."
+    },
+    {
+      "id": "marguerite-qmy8hr",
+      "file": "marguerite-qmy8hr.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Regarde l’affiche : c’est un film comique.",
+      "pt": "Olha o cartaz: é um filme de comédia."
+    },
+    {
+      "id": "marguerite-1c63io",
+      "file": "marguerite-1c63io.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je trouve que ce film est drôle.",
+      "pt": "Acho que este filme é engraçado."
+    },
+    {
+      "id": "marguerite-1vcnwyg",
+      "file": "marguerite-1vcnwyg.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Et toi, tu aimes ce film ?",
+      "pt": "E você, gosta deste filme?"
+    },
+    {
+      "id": "marguerite-ug5v3o",
+      "file": "marguerite-ug5v3o.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "On dit « j’aime ce film », sans « de » !",
+      "pt": "Diz-se « j’aime ce film », sem « de »!"
+    },
+    {
+      "id": "marguerite-1648ldy",
+      "file": "marguerite-1648ldy.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Au bord de l’Ill ! Il a ouvert en 1998.",
+      "pt": "À beira do Ill! Abriu em 1998."
+    },
+    {
+      "id": "marguerite-83tvvu",
+      "file": "marguerite-83tvvu.mp3",
+      "voice": "marguerite",
+      "scene": "A1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Super ! Moi aussi, j’aime ce film. À bientôt !",
+      "pt": "Legal! Eu também gosto deste filme. Até logo!"
+    },
+    {
       "id": "henri-g4jrru",
       "file": "henri-g4jrru.mp3",
       "voice": "henri",
@@ -30840,6 +30970,16 @@
       "lang": "fr",
       "de": "J’ai entendu : tu as partagé la tarte flambée de Mathis à midi !",
       "pt": "Eu ouvi: você partilhou a tarte flambée do Mathis ao meio-dia!"
+    },
+    {
+      "id": "theo-10f6flh",
+      "file": "theo-10f6flh.mp3",
+      "voice": "theo",
+      "scene": "A2 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Marguerite m’a dit que tu aimes son vieux film comique. Moi, j’aime la musique des films !",
+      "pt": "A Marguerite me disse que você gosta do filme de comédia antigo dela. Eu gosto da música dos filmes!"
     },
     {
       "id": "theo-gdiuym",
@@ -36202,6 +36342,126 @@
       "pt": "Legal! Eu estudo história. A gente se vê perto do cais, até logo!"
     },
     {
+      "id": "marguerite-gt0ldf",
+      "file": "marguerite-gt0ldf.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Moi, c’est Marguerite, je suis à la retraite. J’adore les films comiques.",
+      "pt": "Oi! Eu sou a Marguerite, sou aposentada. Adoro filmes de comédia."
+    },
+    {
+      "id": "marguerite-1vhhk82",
+      "file": "marguerite-1vhhk82.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Théo m’a parlé de ton bis : tu as demandé la même musique !",
+      "pt": "O Théo me falou do teu bis: você pediu a mesma música!"
+    },
+    {
+      "id": "marguerite-kyj7p6",
+      "file": "marguerite-kyj7p6.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Théo m’a parlé de ton bis : tu as choisi la surprise !",
+      "pt": "O Théo me falou do teu bis: você escolheu a surpresa!"
+    },
+    {
+      "id": "marguerite-syc3oc",
+      "file": "marguerite-syc3oc.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Étienne m’a dit que tu viens de Fribourg, en train. Bienvenue ici !",
+      "pt": "O Étienne me disse que você vem de Friburgo, de trem. Bem-vindo aqui!"
+    },
+    {
+      "id": "marguerite-1g7kf4b",
+      "file": "marguerite-1g7kf4b.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "J’ai passé des films au cinéma pendant trente ans.",
+      "pt": "Eu passei filmes no cinema durante trinta anos."
+    },
+    {
+      "id": "marguerite-1guwfc0",
+      "file": "marguerite-1guwfc0.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je vais voir une exposition de peinture au musée d’art moderne.",
+      "pt": "Vou ver uma exposição de pintura no museu de arte moderna."
+    },
+    {
+      "id": "marguerite-1gpp13g",
+      "file": "marguerite-1gpp13g.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Regarde cette affiche : c’est un vieux film comique.",
+      "pt": "Olha este cartaz: é um filme de comédia antigo."
+    },
+    {
+      "id": "marguerite-1x197tx",
+      "file": "marguerite-1x197tx.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je trouve que ce film est drôle, et la musique est belle.",
+      "pt": "Acho que este filme é engraçado, e a música é bonita."
+    },
+    {
+      "id": "marguerite-633bl",
+      "file": "marguerite-633bl.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Et toi, tu aimes ce film ? Pourquoi ?",
+      "pt": "E você, gosta deste filme? Por quê?"
+    },
+    {
+      "id": "marguerite-12izo9y",
+      "file": "marguerite-12izo9y.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "On dit « j’aime ce film », sans « de ». Pas « j’aime de ce film » !",
+      "pt": "Diz-se « j’aime ce film », sem « de ». Não « j’aime de ce film »!"
+    },
+    {
+      "id": "marguerite-1pluqeb",
+      "file": "marguerite-1pluqeb.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Il a ouvert en 1998, au bord de l’Ill. C’est un grand musée moderne.",
+      "pt": "Abriu em 1998, à beira do Ill. É um grande museu moderno."
+    },
+    {
+      "id": "marguerite-1llrhi0",
+      "file": "marguerite-1llrhi0.mp3",
+      "voice": "marguerite",
+      "scene": "A2 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Super ! Moi aussi, j’aime ce film parce qu’il est drôle. À bientôt !",
+      "pt": "Legal! Eu também gosto deste filme porque ele é engraçado. Até logo!"
+    },
+    {
       "id": "henri-1s5vwdt",
       "file": "henri-1s5vwdt.mp3",
       "voice": "henri",
@@ -37230,6 +37490,16 @@
       "lang": "fr",
       "de": "Mathis m’a dit que tu as partagé la tarte flambée à midi : il m’a gardé une part, merci !",
       "pt": "O Mathis me disse que você partilhou a tarte flambée ao meio-dia: ele me guardou uma parte, obrigado!"
+    },
+    {
+      "id": "theo-1exxc6q",
+      "file": "theo-1exxc6q.mp3",
+      "voice": "theo",
+      "scene": "B1 theo_pos_bis",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Marguerite m’a dit que tu aimes son vieux film comique : elle a enfin trouvé quelqu’un qui a les mêmes goûts qu’elle !",
+      "pt": "A Marguerite me disse que você gosta do filme de comédia antigo dela: ela finalmente achou alguém com os mesmos gostos que ela!"
     },
     {
       "id": "theo-1fzs0w1",
@@ -42640,6 +42910,126 @@
       "lang": "fr",
       "de": "Super ! Ma sœur, elle, travaille : elle est infirmière ici. Viens nous voir près du quai, à bientôt !",
       "pt": "Legal! Minha irmã trabalha: é enfermeira aqui. Venha nos ver perto do cais, até logo!"
+    },
+    {
+      "id": "marguerite-78c5n9",
+      "file": "marguerite-78c5n9.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Bonjour ! Moi, c’est Marguerite : je suis à la retraite et j’adore le cinéma, les films comiques et les musées.",
+      "pt": "Oi! Eu sou a Marguerite: sou aposentada e adoro cinema, os filmes de comédia e os museus."
+    },
+    {
+      "id": "marguerite-14vw44n",
+      "file": "marguerite-14vw44n.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Théo m’a raconté ton bis : tu as demandé la même musique, tu restes fidèle à ton air préféré.",
+      "pt": "O Théo me contou do teu bis: você pediu a mesma música, continua fiel à tua melodia preferida."
+    },
+    {
+      "id": "marguerite-10qjm3z",
+      "file": "marguerite-10qjm3z.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Théo m’a raconté ton bis : tu as préféré la surprise à la répétition, tu aimes changer d’ambiance.",
+      "pt": "O Théo me contou do teu bis: você preferiu a surpresa à repetição, gosta de mudar de clima."
+    },
+    {
+      "id": "marguerite-1s29eho",
+      "file": "marguerite-1s29eho.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Étienne m’a dit que tu viens de Fribourg en train ; moi, je suis de Strasbourg, née derrière la cathédrale.",
+      "pt": "O Étienne me disse que você vem de Friburgo de trem; eu sou de Strasbourg, nascida atrás da catedral."
+    },
+    {
+      "id": "marguerite-1rkc8fm",
+      "file": "marguerite-1rkc8fm.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Pendant trente ans, tous les soirs, j’ai passé des films au cinéma de la ville.",
+      "pt": "Durante trinta anos, todas as noites, eu passei filmes no cinema da cidade."
+    },
+    {
+      "id": "marguerite-1jx4862",
+      "file": "marguerite-1jx4862.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je vais voir une exposition de peinture au musée d’art moderne et contemporain.",
+      "pt": "Vou ver uma exposição de pintura no museu de arte moderna e contemporânea."
+    },
+    {
+      "id": "marguerite-vgpmqp",
+      "file": "marguerite-vgpmqp.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Regarde cette vieille affiche : c’est un film comique que j’ai passé des centaines de fois.",
+      "pt": "Olha este cartaz antigo: é um filme de comédia que eu passei centenas de vezes."
+    },
+    {
+      "id": "marguerite-1f8sfub",
+      "file": "marguerite-1f8sfub.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je trouve que ce film est très drôle, et en plus, la musique est vraiment belle.",
+      "pt": "Acho que este filme é muito engraçado e, além disso, a música é realmente bonita."
+    },
+    {
+      "id": "marguerite-1m8yhnl",
+      "file": "marguerite-1m8yhnl.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Et toi, qu’est-ce que tu penses de ce film ? Pourquoi tu l’aimes ?",
+      "pt": "E você, o que acha deste filme? Por que gosta dele?"
+    },
+    {
+      "id": "marguerite-1v7wo90",
+      "file": "marguerite-1v7wo90.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "On dit « j’aime ce film », sans « de ». Aimer ne prend pas « de » : j’aime ce film, j’aime la musique.",
+      "pt": "Diz-se « j’aime ce film », sem « de ». Aimer não leva « de »: j’aime ce film, j’aime la musique."
+    },
+    {
+      "id": "marguerite-ila2mb",
+      "file": "marguerite-ila2mb.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Des œuvres d’art moderne et contemporain, depuis 1998 ; le musée est au bord de l’Ill, près de la vieille ville.",
+      "pt": "Obras de arte moderna e contemporânea, desde 1998; o museu fica à beira do Ill, perto da cidade velha."
+    },
+    {
+      "id": "marguerite-1q1z2az",
+      "file": "marguerite-1q1z2az.mp3",
+      "voice": "marguerite",
+      "scene": "B1 marguerite_chevet",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Super ! On a les mêmes goûts, toi et moi. Viens me voir au musée, à bientôt !",
+      "pt": "Legal! Temos os mesmos gostos, você e eu. Venha me ver no museu, até logo!"
     },
     {
       "id": "henri-ptb3fj",

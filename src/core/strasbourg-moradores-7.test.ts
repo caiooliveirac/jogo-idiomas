@@ -66,14 +66,16 @@ function textoDoNo(no: string, n: Level) {
 const contem = (texto: { junto: string; palavras: string }, f: string) => f.startsWith(' ') ? texto.palavras.includes(f) : texto.junto.includes(f)
 
 describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 9 com a main)', () => {
-  it('meta: exatamente 9 (6 antigos + 3 novos, ≥ 7), todos com corpo do elenco, sem boneco simples', () => {
+  it('meta: ≥ 9 (6 antigos + 3 novos do #505; o 10º da #540 tem teste próprio), todos com corpo do elenco, sem boneco simples', () => {
     const r = medir(strasbourgMapa, strasbourg)
-    expect(r.npcs).toBe(9)
+    // #540: a cidade soma o 10º morador (Marguerite); aqui os 9 do #505 seguem cobrados intactos.
+    expect(r.npcs).toBeGreaterThanOrEqual(9)
     expect(r.npcs).toBeGreaterThanOrEqual(7)
-    expect(r.nomes.npcs).toEqual(IDS)
-    // (#21) Camille e Théo (storylets) entram depois dos 9 moradores com corpo, sem modelo próprio.
-    expect(strasbourg.npcs.map(n => n.id)).toEqual([...IDS, 'camille', 'theo'])
-    expect(strasbourg.npcs.filter(n => n.modelo).map(n => n.id)).toEqual(IDS)
+    expect((r.nomes.npcs ?? []).slice(0, 9)).toEqual(IDS)
+    // (#21) Camille e Théo (storylets) entram depois dos moradores com corpo (os 9 do #505 + #540 Marguerite), sem modelo próprio.
+    expect(strasbourg.npcs.map(n => n.id).slice(0, 9)).toEqual(IDS)
+    expect(strasbourg.npcs.filter(n => n.modelo).slice(0, 9).map(n => n.id)).toEqual(IDS)
+    expect(strasbourg.npcs.filter(n => !n.modelo).map(n => n.id)).toEqual(['camille', 'theo'])
     // os outros eixos não mudam: 13 fios da main, 3 ruas, 0 conversa livre
     expect(r.missoes).toBe(13)
     expect(r.ruas).toBe(3)
@@ -81,11 +83,12 @@ describe('Strasbourg: +3 moradores com corpo do elenco (#505, meta ≥ 7, 6 → 
     expect(strasbourg.fios!.length).toBe(13)
   })
 
-  it('9 corpos distintos, cada um no elenco sob a mesma chave do id, adulto, .glb no acervo; ocioso em pé sem lugar e ≥ 3 gestos', () => {
+  it('corpos distintos (todos os moradores da cidade), cada um no elenco sob a mesma chave do id, adulto, .glb no acervo; ocioso em pé sem lugar e ≥ 3 gestos', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; clipes: string[]; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: unknown }[] }; gestos: Record<string, string[]> }>
     const comCorpo = strasbourg.npcs.filter(n => n.modelo)
-    expect(comCorpo.map(n => n.id)).toEqual(IDS)
-    expect(new Set(comCorpo.map(n => n.modelo)).size).toBe(9)
+    expect(comCorpo.length).toBeGreaterThanOrEqual(9)
+    expect(comCorpo.slice(0, 9).map(n => n.id)).toEqual(IDS)
+    expect(new Set(comCorpo.map(n => n.modelo)).size).toBe(comCorpo.length)
     for (const n of comCorpo) {
       const p = papeis[n.id]
       expect(p, n.id).toBeDefined()
