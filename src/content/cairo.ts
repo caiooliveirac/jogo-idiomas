@@ -12,6 +12,7 @@ import { MINEN } from './cairo-minen.ts'
 import { SHANTA } from './cairo-shanta.ts'
 import { SOUK } from './cairo-souk.ts'
 import { RAQAM } from './cairo-raqam.ts'
+import { SAYDALIYYA } from './cairo-saydaliyya.ts'
 
 /** Nós que não são de morador (por enquanto nenhum): os moradores somam os seus por spread, um por nível. */
 const BASE: Record<Level, Dialog> = { A1: {}, A2: {}, B1: {} }
@@ -27,21 +28,25 @@ export const cairo: CityContent = {
   intro: "Cairo! Agora a língua é o árabe egípcio, escrito da direita para a esquerda. Você está na Shari' al-Muizz, a rua velha dos sultões: ao norte, o Complexo de Qalawun e o sabil-kuttab de Katkhuda. O Ḥasan está na calçada e o pai dele, o ʿAmm Sayyid, serve chá na porta da ahwa (o café).",
   npcs: [
     // Ordem = ordem do robô: o Ḥasan apresenta; o Sayyid fecha o dia com o chá da ahwa (effect 'fim').
-    // Só o que as cenas dele ensinam de fato (a trilha aponta "onde praticar" por esta lista; ele não tem ficha de conversa livre).
+    // Só o que as cenas dele ensinam de fato (a trilha aponta "onde praticar" por esta lista; #335).
+    // #544: o Ḥasan ganhou ficha de conversa livre, mas a lista curriculo continua só o que as cenas dele ensinam.
     { id: 'hasan', curriculo: ['arz.can.apresentar-se', 'arz.can.cumprimentar', 'arz.gram.pronomes', 'arz.gram.nisba', 'arz.pron.g-e-hamza-do-cairo'], who: 'hasan', at: { x: 2, z: 13 }, node: 'hasan_minen', done: 'hasan:minen', color: '#3f5a6a', modelo: 'fig_estudante' },
     { id: 'sayyid', curriculo: ['arz.can.pedir-comida', 'arz.can.perguntar-preco', 'arz.can.oferecer-e-aceitar'], who: 'sayyid', at: { x: -3.4, z: 7.4 }, node: 'sayyid_ahwa', done: 'sayyid:ahwa', color: '#5a4a3a', apron: '#efe6d6', modelo: 'fig_trabalhador' },
     // #483: três moradores novos ao norte da ahwa (fora da reta start → hasan → sayyid → fim do robô).
-    // Cada um lista só o que as suas cenas ensinam (#335; não têm ficha de conversa livre).
+    // Cada um lista só o que as suas cenas ensinam (#335). #517: ganharam ficha de conversa livre.
     { id: 'salma', curriculo: ['arz.can.nomear-objetos', 'arz.gram.da-di', 'arz.can.falar-de-pertences', 'arz.gram.bitaa'], who: 'salma', at: { x: -3.2, z: -7.5 }, node: 'salma_shanta', done: 'salma:shanta', color: '#6a5a7a', modelo: 'base_young' },
     { id: 'nadia', curriculo: ['arz.can.fazer-compras-no-mercado', 'arz.gram.aayiz', 'arz.can.perguntar-preco'], who: 'nadia', at: { x: 3.2, z: -21 }, node: 'nadia_souk', done: 'nadia:souk', color: '#7a5a3a', modelo: 'player_f' },
     { id: 'karim', curriculo: ['arz.can.dar-numeros', 'arz.can.marcar-horario', 'arz.gram.kam'], who: 'karim', at: { x: -3.2, z: -35 }, node: 'karim_raqam', done: 'karim:raqam', color: '#3a6a5a', modelo: 'player_m' },
+    // #544: 6º morador, farmacêutico na calçada leste entre a banca da Nadia e o Sabil-Kuttab de Katkhuda.
+    // Corpo base_old (idoso, distinto dos outros 5); fora da reta start → hasan → sayyid do robô.
+    { id: 'tarek', curriculo: ['arz.can.perguntar-por-servicos', 'arz.gram.fih', 'arz.can.falar-do-trabalho'], who: 'tarek', at: { x: 3.2, z: -32 }, node: 'tarek_saydaliyya', done: 'tarek:saydaliyya', color: '#4a6a5a', modelo: 'base_old' },
   ],
-  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim' },
-  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:'],
+  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek' },
+  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:'],
   dialog: {
-    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1 }, 'A1'),
-    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2 }, 'A2'),
-    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1 }, 'B1'),
+    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1 }, 'A1'),
+    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2 }, 'A2'),
+    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1 }, 'B1'),
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -72,6 +77,10 @@ export const cairo: CityContent = {
     { de: 'كام', pt: 'quanto? (kām; بكام = por quanto?; الساعة كام = que horas?)', re: 'كام' },
     { de: 'رقم', pt: 'número (raʾam; رقمي = meu número)', re: 'رقم' },
     { de: 'جنيه', pt: 'libra egípcia (ginēh), a moeda do Egito', re: 'جنيه' },
+    // #544: termos do Módulo 6.2 (serviços) e do objeto à vista do Dr. Tarek (farmácia, remédio, banco de dinheiro).
+    { de: 'صيدلية', pt: 'farmácia (ṣaydaliyya); صيدلي = farmacêutico', re: 'صيدلي' },
+    { de: 'دوا', pt: 'remédio (dawa)', re: 'دوا' },
+    { de: 'بنك', pt: 'banco de dinheiro (bank; il-bank); o banco de sentar é دكة', re: 'بنك' },
   ],
   helpers: { repeat: 'تاني، لو سمحت.', slow: 'شوية شوية، لو سمحت.', bye: 'مع السلامة!', byePt: 'Tchau! (vai em paz)' },
 }

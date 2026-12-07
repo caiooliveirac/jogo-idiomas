@@ -1,0 +1,1171 @@
+
+> check
+> tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/descobertas.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m src/ui/descobertas.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m src/core/theo-bis.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 1019[2mms[22m[39m
+[90mstdout[2m | src/render/interior.test.ts[2m > [22m[2mintegração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena[2m > [22m[2mcircuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg
+[22m[39mcircuito real padaria-hug 1280×720: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.3159505991358173,"maxCamTurn":0.12165848623672362,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real padaria-hug 390×844: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.35667530904988975,"maxCamTurn":0.1204356961555365,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real antiquario-weber 1280×720: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.2777978549292055,"maxCamTurn":0.12001156973739587,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+circuito real antiquario-weber 390×844: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.31821878824404576,"maxCamTurn":0.12002092180979675,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+
+ [32m✓[39m src/render/interior.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 297[2mms[22m[39m
+ [32m✓[39m src/core/interiores.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 811[2mms[22m[39m
+   [32m✓[39m auditoria #133: transições e navegação reais [2m(6)[22m
+     [33m[2m✓[22m[39m caminha da âncora inicial aos dois portais na praça ×1,5 e entra pelo ponto real[33m 326[2mms[22m[39m
+ [32m✓[39m src/core/elos.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 263[2mms[22m[39m
+[90mstdout[2m | src/ui/interior.test.ts[2m > [22m[2msimulação de desempenho: 300 ticks nos dois interiores sem vazamento de estado[2m > [22m[2mexecuta 300 ticks de navegação, colisão, entrada, inspeção e saída abaixo do orçamento
+[22m[39mnúcleo 300 ticks: 6.004 ms (sem WebGL)
+
+ [32m✓[39m src/ui/interior.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m src/core/conversa/freiburg.test.ts [2m([22m[2m54 tests[22m[2m)[22m[33m 428[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-fios-novos.test.ts [2m([22m[2m94 tests[22m[2m)[22m[33m 393[2mms[22m[39m
+ [32m✓[39m src/core/conversa/xian.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m src/core/curriculo.test.ts [2m([22m[2m63 tests[22m[2m)[22m[33m 984[2mms[22m[39m
+   [32m✓[39m currículo versionado [2m(23)[22m
+     [33m[2m✓[22m[39m cobertura acha em Freiburg cumprimento, pedido e preço ditos pelo jogador[33m 367[2mms[22m[39m
+ [32m✓[39m src/ui/descobertas-revisao.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 2194[2mms[22m[39m
+   [32m✓[39m QA real: klara-mapa-kaufhaus (de) [2m(15)[22m
+     [33m[2m✓[22m[39m 3 variantes caminham e recuperam, rótulos/minimapa/estação refletem estado; replay e reload não pagam de novo[33m 981[2mms[22m[39m
+   [33m[2m✓[22m[39m dois idiomas, um #vocab-painel/VocabStore e o mesmo save de ida e volta[33m 327[2mms[22m[39m
+ [32m✓[39m src/core/conversa/cairo.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 329[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 393[2mms[22m[39m
+ [32m✓[39m scripts/inventario-legado.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1301[2mms[22m[39m
+   [32m✓[39m regressões da auditoria independente [2m(6)[22m
+     [33m[2m✓[22m[39m clone de repo local (file://) limpa TMPDIR em sucesso, divergência, falha de clone e erro após clone[33m 710[2mms[22m[39m
+ [32m✓[39m src/core/conversa/kyoto.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 410[2mms[22m[39m
+ [32m✓[39m src/ui/hud.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 417[2mms[22m[39m
+ [32m✓[39m src/ui/theo-bis-ui.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 306[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-moradores-10.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 384[2mms[22m[39m
+ [32m✓[39m src/core/cairo-moradores-5.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 705[2mms[22m[39m
+   [32m✓[39m Cairo: revisão adversarial dos 3 moradores novos (#500) [2m(8)[22m
+     [33m[2m✓[22m[39m sonda sayFree: variações naturais da certa avançam nos 3 níveis sem reply de erro; erros plausíveis seguem no erro[33m 598[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-moradores-7.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 471[2mms[22m[39m
+ [32m✓[39m src/core/descobertas-casos.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 10105[2mms[22m[39m
+   [32m✓[39m auditoria anti-clique-cego e integração CLI nos casos reais [2m(3)[22m
+     [33m[2m✓[22m[39m CLI scripts/turista.mjs inclui as descobertas no modo padrão sem alterar o modo --dados[33m 9619[2mms[22m[39m
+ [32m✓[39m src/core/turista.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 8578[2mms[22m[39m
+   [32m✓[39m cenários curados (segue-pista) e isolamento de gabarito [2m(2)[22m
+     [33m[2m✓[22m[39m resolve Lena e Frau Hug sem gabarito, com evidência demonstrada onde aplicável e persistência real[33m 4956[2mms[22m[39m
+   [32m✓[39m pureza e formato do relatório [2m(3)[22m
+     [33m[2m✓[22m[39m CLI scripts/turista.mjs executa com --json (exit 0) e retorna exit 1 em regressão[33m 1562[2mms[22m[39m
+   [32m✓[39m revisão adversarial #57 [2m(7)[22m
+     [33m[2m✓[22m[39m a direção B1 da Lena precisa existir no texto efetivamente lido[33m 1976[2mms[22m[39m
+ [32m✓[39m src/core/encomendas.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m server/app.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 831[2mms[22m[39m
+ [32m✓[39m src/render/ambiente.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 265[2mms[22m[39m
+ [32m✓[39m src/core/moradores.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 221[2mms[22m[39m
+ [32m✓[39m src/core/save-v3-compat.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m src/core/encomendas-hug.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m src/core/ruas.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 646[2mms[22m[39m
+ [32m✓[39m src/core/profissoes.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m src/core/validar-conteudo.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 3096[2mms[22m[39m
+   [32m✓[39m validador executável de conteúdo, quests e cidades [2m(15)[22m
+     [33m[2m✓[22m[39m bloqueia nó travado sem saída ou preso atrás de skill[33m 342[2mms[22m[39m
+ [32m✓[39m src/core/conversa/cairo-revisao-541.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 323[2mms[22m[39m
+ [32m✓[39m src/audio-motivos.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/core/casario.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 345[2mms[22m[39m
+ [32m✓[39m src/ui/encomendas-revisao.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 442[2mms[22m[39m
+   [32m✓[39m revisão adversarial: weber-alsacia [2m(12)[22m
+     [33m[2m✓[22m[39m percorre as duas variantes pela praça, callbacks, trem e save; fixa posições e recompensa única[33m 351[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-moradores.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m src/core/fournee.test.ts [2m([22m[2m44 tests[22m[2m)[22m[32m 224[2mms[22m[39m
+ [32m✓[39m src/core/saydaliyya.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licao-06.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 478[2mms[22m[39m
+ [32m✓[39m src/render/scene-interiores.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1127[2mms[22m[39m
+   [33m[2m✓[22m[39m createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; só monta interiores ao entrar[33m 331[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-mapa.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 806[2mms[22m[39m
+   [32m✓[39m Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000) [2m(13)[22m
+     [33m[2m✓[22m[39m do ponto de partida se chega a pé aos moradores, às portas antigas e a cada rua nova[33m 446[2mms[22m[39m
+ [32m✓[39m src/core/world.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 164[2mms[22m[39m
+ [32m✓[39m src/core/xian-mapa.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1012[2mms[22m[39m
+   [32m✓[39m Xi'an · Beiyuanmen: área caminhável (lote 15000) [2m(13)[22m
+     [33m[2m✓[22m[39m do ponto de partida se chega a pé a cada quarteirão, rua e largo novo[33m 834[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-moradores-05-07.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 254[2mms[22m[39m
+ [32m✓[39m src/core/cairo.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integridade.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 4926[2mms[22m[39m
+   [32m✓[39m gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR [2m(5)[22m
+     [33m[2m✓[22m[39m manifesto offline cobre todas as falas das cidades e metadados de MP3 batem com o arquivo real[33m 735[2mms[22m[39m
+     [33m[2m✓[22m[39m provas negativas: rejeita nó ausente/ciclo, skill obrigatória, reply vazio, flag circular, áudio fictício e NPC bloqueado[33m 731[2mms[22m[39m
+   [32m✓[39m rede canônica #7: todos os moradores, todas as intenções e os três níveis [2m(2)[22m
+     [33m[2m✓[22m[39m cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente[33m 3205[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licoes-11-12.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 214[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-revisao.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 577[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 535[2mms[22m[39m
+ [32m✓[39m src/core/xian-fios-revisao.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m src/core/mundo-integrado.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 34902[2mms[22m[39m
+   [32m✓[39m revisão #44: escolhas reais e persistência #18 [2m(17)[22m
+     [33m[2m✓[22m[39m A1: todos os moradores podem ser a primeira escolha e o percurso não força Lena[33m 398[2mms[22m[39m
+     [33m[2m✓[22m[39m A1: todo par ordenado de moradores é acessível pelo quadro[33m 10116[2mms[22m[39m
+     [33m[2m✓[22m[39m A1: atravessa Freiburg visitando os 18 moradores em ordens opostas[33m 532[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: todos os moradores podem ser a primeira escolha e o percurso não força Lena[33m 327[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: todo par ordenado de moradores é acessível pelo quadro[33m 10265[2mms[22m[39m
+     [33m[2m✓[22m[39m A2: atravessa Freiburg visitando os 18 moradores em ordens opostas[33m 545[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: todos os moradores podem ser a primeira escolha e o percurso não força Lena[33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: todo par ordenado de moradores é acessível pelo quadro[33m 10589[2mms[22m[39m
+     [33m[2m✓[22m[39m B1: atravessa Freiburg visitando os 18 moradores em ordens opostas[33m 555[2mms[22m[39m
+ [32m✓[39m src/core/jiaren.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 132[2mms[22m[39m
+ [32m✓[39m src/core/storylets.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 132[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-ruas.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 480[2mms[22m[39m
+ [32m✓[39m src/core/meitian.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-roux-theo.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 215[2mms[22m[39m
+ [32m✓[39m src/core/lexico.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 822[2mms[22m[39m
+   [32m✓[39m régua de autoria [2m(9)[22m
+     [33m[2m✓[22m[39m conteúdo real: todo nó novo de toda cidade respeita a régua[33m 638[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-praca.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 205[2mms[22m[39m
+ [32m✓[39m src/core/xian-ruas.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 559[2mms[22m[39m
+ [32m✓[39m src/core/vocab.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/core/conversa/xian-revisao-524.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 245[2mms[22m[39m
+ [32m✓[39m src/render/xian-ruas.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+ [32m✓[39m src/core/xian-moradores-10.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+ [32m✓[39m src/ui/missao.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 133[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-ruas.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 335[2mms[22m[39m
+ [32m✓[39m src/core/sem-glosa.test.ts [2m([22m[2m37 tests[22m[2m)[22m[33m 517[2mms[22m[39m
+   [32m✓[39m cena sem tradução: um morador por vez (11 com capítulos) [2m(32)[22m
+     [33m[2m✓[22m[39m toda variante de produção de toda cena conta como fala própria nos três níveis[33m 354[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 252[2mms[22m[39m
+ [32m✓[39m src/core/xian-moradores-8.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/core/luz.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 504[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licoes-13-14.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 619[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licoes-15-16.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 322[2mms[22m[39m
+ [32m✓[39m src/core/horloge.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m src/core/strasbourg-henri-joris.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [32m✓[39m src/render/kyoto-ruas.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m src/core/fenetres.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m src/ui/encomendas.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licoes-09-10.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 206[2mms[22m[39m
+ [32m✓[39m src/core/xian-moradores.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+ [32m✓[39m src/core/conversa/cairo-revisao.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m src/render/ruas.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/core/game.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 562[2mms[22m[39m
+ [32m✓[39m src/ui/minimapa.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m src/render/china.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+ [32m✓[39m src/ui/cairo-rtl.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/core/gravure.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m src/render/elenco.test.ts [2m([22m[2m53 tests[22m[2m)[22m[33m 74507[2mms[22m[39m
+   [32m✓[39m elenco: escala, passo e gestos [2m(53)[22m
+     [33m[2m✓[22m[39m andar padrão do herói rebola menos que o antigo (Quick_Walk): bacia e giro de tronco menores[33m 844[2mms[22m[39m
+     [33m[2m✓[22m[39m multidão: todo corpo tem os clipes citados, fica em pé no parado e anda sem patinar a 0,9–1,5 m/s[33m 4168[2mms[22m[39m
+     [33m[2m✓[22m[39m todo clipe citado no elenco existe no modelo ou nos pacotes dele[33m 20273[2mms[22m[39m
+     [33m[2m✓[22m[39m todo jeito de ficar parado em rodízio é em pé: topo da cabeça a até 4,5% da altura (nada de agachar ou abrir as pernas)[33m 3565[2mms[22m[39m
+     [33m[2m✓[22m[39m altura em pé (topo da cabeça, parado) igual à do elenco ±3%, abaixo da porta, e proporção entre eles[33m 1571[2mms[22m[39m
+     [33m[2m✓[22m[39m heroi: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 2508[2mms[22m[39m
+     [33m[2m✓[22m[39m hug: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 719[2mms[22m[39m
+     [33m[2m✓[22m[39m lena: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1133[2mms[22m[39m
+     [33m[2m✓[22m[39m mia: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1059[2mms[22m[39m
+     [33m[2m✓[22m[39m hoffmann: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1078[2mms[22m[39m
+     [33m[2m✓[22m[39m yilmaz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 653[2mms[22m[39m
+     [33m[2m✓[22m[39m meier: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1121[2mms[22m[39m
+     [33m[2m✓[22m[39m joris: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1287[2mms[22m[39m
+     [33m[2m✓[22m[39m sommer: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 690[2mms[22m[39m
+     [33m[2m✓[22m[39m lenz: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1195[2mms[22m[39m
+     [33m[2m✓[22m[39m seidel: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 881[2mms[22m[39m
+     [33m[2m✓[22m[39m vogt: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1095[2mms[22m[39m
+     [33m[2m✓[22m[39m haruto: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 641[2mms[22m[39m
+     [33m[2m✓[22m[39m tanaka: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 559[2mms[22m[39m
+     [33m[2m✓[22m[39m mei: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 564[2mms[22m[39m
+     [33m[2m✓[22m[39m laoma: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 671[2mms[22m[39m
+     [33m[2m✓[22m[39m xiaoyun: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 557[2mms[22m[39m
+     [33m[2m✓[22m[39m laobai: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 752[2mms[22m[39m
+     [33m[2m✓[22m[39m yangayi: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 564[2mms[22m[39m
+     [33m[2m✓[22m[39m laozhou: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1044[2mms[22m[39m
+     [33m[2m✓[22m[39m hejie: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 670[2mms[22m[39m
+     [33m[2m✓[22m[39m liushifu: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1344[2mms[22m[39m
+     [33m[2m✓[22m[39m aqiang: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1003[2mms[22m[39m
+     [33m[2m✓[22m[39m fangli: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1437[2mms[22m[39m
+     [33m[2m✓[22m[39m sujing: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 667[2mms[22m[39m
+     [33m[2m✓[22m[39m sayyid: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 670[2mms[22m[39m
+     [33m[2m✓[22m[39m hasan: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 774[2mms[22m[39m
+     [33m[2m✓[22m[39m salma: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 553[2mms[22m[39m
+     [33m[2m✓[22m[39m nadia: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1551[2mms[22m[39m
+     [33m[2m✓[22m[39m karim: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1193[2mms[22m[39m
+     [33m[2m✓[22m[39m tarek: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1049[2mms[22m[39m
+     [33m[2m✓[22m[39m nico: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1681[2mms[22m[39m
+     [33m[2m✓[22m[39m selin: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1557[2mms[22m[39m
+     [33m[2m✓[22m[39m fumiko: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1365[2mms[22m[39m
+     [33m[2m✓[22m[39m kazuo: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 826[2mms[22m[39m
+     [33m[2m✓[22m[39m daiki: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 828[2mms[22m[39m
+     [33m[2m✓[22m[39m ana: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 777[2mms[22m[39m
+     [33m[2m✓[22m[39m roux: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 550[2mms[22m[39m
+     [33m[2m✓[22m[39m henri: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 934[2mms[22m[39m
+     [33m[2m✓[22m[39m mathis: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 703[2mms[22m[39m
+     [33m[2m✓[22m[39m lucie: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 1423[2mms[22m[39m
+     [33m[2m✓[22m[39m bastien: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 836[2mms[22m[39m
+     [33m[2m✓[22m[39m odile: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 634[2mms[22m[39m
+     [33m[2m✓[22m[39m colette: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 703[2mms[22m[39m
+     [33m[2m✓[22m[39m etienne: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 808[2mms[22m[39m
+     [33m[2m✓[22m[39m marguerite: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original[33m 724[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licoes-17-18.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 747[2mms[22m[39m
+ [32m✓[39m src/core/ponts.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m src/ui/guia.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/core/dedicatoria-roux.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m src/ui/acoes-heroi.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/ui/painel-ui.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m src/render/egito.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/ui/encomendas-hug.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/core/segmentar.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/core/rev.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 790[2mms[22m[39m
+   [32m✓[39m palavras que voltam em Freiburg (missão #200) [2m(4)[22m
+     [33m[2m✓[22m[39m em todo dia da semana e período, com 2 rev: ativas, os rituais diários não viram paredão de texto[33m 726[2mms[22m[39m
+ [32m✓[39m src/render/strasbourg-ruas.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 220[2mms[22m[39m
+ [32m✓[39m src/core/encomendas-pr46.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 149[2mms[22m[39m
+ [32m✓[39m src/core/diario.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/multidao.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2749[2mms[22m[39m
+   [32m✓[39m multidão da cidade [2m(6)[22m
+     [33m[2m✓[22m[39m quem não tem rota livre fica em casa, mas a rua não esvazia: ≥ 80% do previsto sai[33m 716[2mms[22m[39m
+     [33m[2m✓[22m[39m a mesma hora dá as mesmas pessoas; a hora seguinte troca o elenco[33m 497[2mms[22m[39m
+     [33m[2m✓[22m[39m variedade: na feira há passantes, clientes, crianças brincando e ciclistas, de corpos diferentes[33m 573[2mms[22m[39m
+     [33m[2m✓[22m[39m todos andam só por chão livre e param em lugares livres, cada um num ponto próprio[33m 627[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licao-04.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 206[2mms[22m[39m
+ [32m✓[39m src/core/revisao-merge.test.ts [2m([22m[2m393 tests[22m[2m)[22m[33m 6604[2mms[22m[39m
+   [32m✓[39m revisão independente do merge [2m(391)[22m
+     [33m[2m✓[22m[39m rotas reais e móveis: freiburg[33m 582[2mms[22m[39m
+ [32m✓[39m src/ui/ficha.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m src/core/mosaik.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m src/render/scene-egito.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+ [32m✓[39m src/render/horizonte.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 559[2mms[22m[39m
+ [32m✓[39m src/core/krokodil.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m src/ui/trem.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/ui/kyoto-ruas-minimapa.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/render/proporcao.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 190[2mms[22m[39m
+ [32m✓[39m src/core/rpg.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m src/ui/seguranca-paineis.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m src/ui/xian-ruas-minimapa.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+[90mstdout[2m | src/core/descobertas-convivencia.test.ts[2m > [22m[2mconvivência de descobertas após merge[2m > [22m[2mklara-mapa-kaufhaus: ciclo integral e percursos físicos
+[22m[39mklara-mapa-kaufhaus { x: [33m-30[39m, z: [33m19.2[39m } joris periodo [33m105.77676509655343[39m amostras [33m2117[39m distancia [33m10.63202708800161[39m
+klara-mapa-kaufhaus { x: [33m-30[39m, z: [33m19.2[39m } nico periodo [33m131.13111381819868[39m amostras [33m2624[39m distancia [33m10.941503252420414[39m
+klara-mapa-kaufhaus { x: [33m-30[39m, z: [33m19.2[39m } ana periodo [33m85.45476308566303[39m amostras [33m1711[39m distancia [33m11.455154965974101[39m
+klara-mapa-kaufhaus { x: [33m27[39m, z: [33m3.5[39m } joris periodo [33m105.77676509655343[39m amostras [33m2117[39m distancia [33m6.264982043070834[39m
+klara-mapa-kaufhaus { x: [33m27[39m, z: [33m3.5[39m } nico periodo [33m131.13111381819868[39m amostras [33m2624[39m distancia [33m5.000004058761899[39m
+klara-mapa-kaufhaus { x: [33m27[39m, z: [33m3.5[39m } ana periodo [33m85.45476308566303[39m amostras [33m1711[39m distancia [33m23.53720459187964[39m
+klara-mapa-kaufhaus { x: [33m-12[39m, z: [33m-35.25[39m } joris periodo [33m105.77676509655343[39m amostras [33m2117[39m distancia [33m44.64944454299272[39m
+klara-mapa-kaufhaus { x: [33m-12[39m, z: [33m-35.25[39m } nico periodo [33m131.13111381819868[39m amostras [33m2624[39m distancia [33m33.750011066393135[39m
+klara-mapa-kaufhaus { x: [33m-12[39m, z: [33m-35.25[39m } ana periodo [33m85.45476308566303[39m amostras [33m1711[39m distancia [33m40.05699065082148[39m
+klara-mapa-kaufhaus { x: [33m-17.25[39m, z: [33m37.5[39m } joris periodo [33m105.77676509655343[39m amostras [33m2117[39m distancia [33m27.591864377948742[39m
+klara-mapa-kaufhaus { x: [33m-17.25[39m, z: [33m37.5[39m } nico periodo [33m131.13111381819868[39m amostras [33m2624[39m distancia [33m21.2246977548841[39m
+klara-mapa-kaufhaus { x: [33m-17.25[39m, z: [33m37.5[39m } ana periodo [33m85.45476308566303[39m amostras [33m1711[39m distancia [33m23.565069488545966[39m
+klara-mapa-kaufhaus rota { x: [33m-30[39m, z: [33m19.2[39m } passos [33m226[39m minimas {
+  hug: [33m23.57647573967506[39m,
+  jonas: [33m57.28056074069172[39m,
+  passant: [33m6.762538946074876[39m,
+  mia: [33m70.66652629668229[39m,
+  hoffmann: [33m73.15272468244159[39m,
+  yilmaz: [33m50.89127639333016[39m,
+  meier: [33m39.638347982704246[39m,
+  joris: [33m7.3078873287883495[39m,
+  sommer: [33m83.51905608917416[39m,
+  lenz: [33m29.93862740055818[39m,
+  seidel: [33m20.862808760130303[39m,
+  nico: [33m42.492914723458185[39m,
+  selin: [33m50.22699539978959[39m,
+  ana: [33m12.171290861499292[39m,
+  haruto: [33m64.11077454096626[39m,
+  vogt: [33m17.713510147112036[39m,
+  hanna: [33m40.97396136818393[39m,
+  opa: [33m49.969258779256855[39m,
+  klara: [33m3.817562510725902[39m,
+  lukas: [33m39.97635597010026[39m,
+  weber: [33m69.18977403622824[39m,
+  flanierer: [33m27.10431223386033[39m,
+  [32m'joris-ciclo'[39m: [33m7.3078873287883495[39m,
+  [32m'ana-ciclo'[39m: [33m9.980170642959463[39m,
+  [32m'joris-vivo'[39m: [33m7.308267809688808[39m,
+  [32m'nico-vivo'[39m: [33m26.503505485883046[39m,
+  [32m'ana-vivo'[39m: [33m13.60226088793475[39m
+}
+klara-mapa-kaufhaus rota { x: [33m27[39m, z: [33m3.5[39m } passos [33m1003[39m minimas {
+  hug: [33m21.065452815927394[39m,
+  jonas: [33m10.533584292521867[39m,
+  passant: [33m10.469312740716092[39m,
+  mia: [33m17.82909043825646[39m,
+  hoffmann: [33m18.917540107531508[39m,
+  yilmaz: [33m4.49819223500942[39m,
+  meier: [33m4.495234440995201[39m,
+  joris: [33m3.012381743962349[39m,
+  sommer: [33m24.939377082553754[39m,
+  lenz: [33m19.891887543825277[39m,
+  seidel: [33m20.910978459147387[39m,
+  nico: [33m12.996475328835945[39m,
+  selin: [33m31.208774789946556[39m,
+  ana: [33m11.032596302174925[39m,
+  haruto: [33m7.2385819711503085[39m,
+  vogt: [33m17.76004955996692[39m,
+  hanna: [33m8.39583411581447[39m,
+  opa: [33m24.77036922630777[39m,
+  klara: [33m3.5479192528673145[39m,
+  lukas: [33m26.860309242931006[39m,
+  weber: [33m10.087672353002498[39m,
+  flanierer: [33m26.871007201676957[39m,
+  [32m'joris-ciclo'[39m: [33m3.012381743962349[39m,
+  [32m'ana-ciclo'[39m: [33m3.687863057258171[39m,
+  [32m'joris-vivo'[39m: [33m7.04366309543767[39m,
+  [32m'nico-vivo'[39m: [33m3.9967996097963883[39m,
+  [32m'ana-vivo'[39m: [33m6.890280011341109[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-12[39m, z: [33m-35.25[39m } passos [33m356[39m minimas {
+  hug: [33m38.34782741361912[39m,
+  jonas: [33m10.663016783503048[39m,
+  passant: [33m47.519081344749374[39m,
+  mia: [33m17.2539201396888[39m,
+  hoffmann: [33m17.50833932893502[39m,
+  yilmaz: [33m8.553674928823048[39m,
+  meier: [33m20.407521384214192[39m,
+  joris: [33m35.89034792131425[39m,
+  sommer: [33m14.804514860442078[39m,
+  lenz: [33m10.527217242498153[39m,
+  seidel: [33m51.15240485055114[39m,
+  nico: [33m17.989158511079815[39m,
+  selin: [33m7.287672854345352[39m,
+  ana: [33m37.38476639383645[39m,
+  haruto: [33m6.736992852892423[39m,
+  vogt: [33m51.43158869900048[39m,
+  hanna: [33m18.38492252875377[39m,
+  opa: [33m3.150174705243028[39m,
+  klara: [33m43.42018342064346[39m,
+  lukas: [33m3.0357688026872953[39m,
+  weber: [33m4.013948199539651[39m,
+  flanierer: [33m27.082746732580933[39m,
+  [32m'joris-ciclo'[39m: [33m6.490812226194212[39m,
+  [32m'ana-ciclo'[39m: [33m23.742293258919435[39m,
+  [32m'joris-vivo'[39m: [33m7.2874695083897105[39m,
+  [32m'nico-vivo'[39m: [33m4.0194009463680915[39m,
+  [32m'ana-vivo'[39m: [33m34.4756059694546[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-17.25[39m, z: [33m37.5[39m } passos [33m454[39m minimas {
+  hug: [33m14.72044814265913[39m,
+  jonas: [33m48.9905144376174[39m,
+  passant: [33m5.1478150704935[39m,
+  mia: [33m61.94208989047754[39m,
+  hoffmann: [33m64.6874214975369[39m,
+  yilmaz: [33m42.401181739336806[39m,
+  meier: [33m31.109065360103013[39m,
+  joris: [33m4.409260555981849[39m,
+  sommer: [33m62.84958348522851[39m,
+  lenz: [33m14.440415023307267[39m,
+  seidel: [33m4.676666139475653[39m,
+  nico: [33m34.22958291423488[39m,
+  selin: [33m11.05067011355531[39m,
+  ana: [33m3.6826051340362054[39m,
+  haruto: [33m55.7705452406426[39m,
+  vogt: [33m3.783105596996099[39m,
+  hanna: [33m32.51489189551665[39m,
+  opa: [33m18.464047893743285[39m,
+  klara: [33m3.361943413418637[39m,
+  lukas: [33m8.803713779504097[39m,
+  weber: [33m58.830982494989904[39m,
+  flanierer: [33m1.388331051675266[39m,
+  [32m'joris-ciclo'[39m: [33m4.409260555981849[39m,
+  [32m'nico-ciclo'[39m: [33m2.9964651571324548[39m,
+  [32m'ana-ciclo'[39m: [33m3.5863213097297444[39m,
+  [32m'joris-vivo'[39m: [33m7.8552588077186325[39m,
+  [32m'nico-vivo'[39m: [33m10.996981160470657[39m,
+  [32m'ana-vivo'[39m: [33m8.82575356701096[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-30[39m, z: [33m19.2[39m } passos [33m149[39m minimas {
+  hug: [33m15.357001711142594[39m,
+  jonas: [33m49.37476173908382[39m,
+  passant: [33m10.82097076135941[39m,
+  mia: [33m61.91102114298152[39m,
+  hoffmann: [33m64.63960919931415[39m,
+  yilmaz: [33m43.261197813704605[39m,
+  meier: [33m31.961395981153693[39m,
+  joris: [33m5.033502313828707[39m,
+  sommer: [33m75.84096050975863[39m,
+  lenz: [33m33.97343064918443[39m,
+  seidel: [33m4.087911469316678[39m,
+  nico: [33m34.728238819917024[39m,
+  selin: [33m51.469371810682745[39m,
+  ana: [33m4.507634025723306[39m,
+  haruto: [33m56.419243234697504[39m,
+  vogt: [33m3.031313383283936[39m,
+  hanna: [33m33.37480376983283[39m,
+  opa: [33m48.44156275336209[39m,
+  klara: [33m3.033443616428718[39m,
+  lukas: [33m42.96352608117341[39m,
+  weber: [33m61.54796361305402[39m,
+  flanierer: [33m37.64032134969217[39m,
+  [32m'joris-ciclo'[39m: [33m5.010562112331424[39m,
+  [32m'nico-ciclo'[39m: [33m5.071552918864112[39m,
+  [32m'ana-ciclo'[39m: [33m4.320270966046219[39m,
+  [32m'joris-vivo'[39m: [33m5.033502313828707[39m,
+  [32m'nico-vivo'[39m: [33m11.116101510781219[39m,
+  [32m'ana-vivo'[39m: [33m15.52788873355243[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-30[39m, z: [33m19.2[39m } passos [33m226[39m minimas {
+  hug: [33m23.57647573967506[39m,
+  jonas: [33m57.28056074069172[39m,
+  passant: [33m6.762538946074876[39m,
+  mia: [33m70.66652629668229[39m,
+  hoffmann: [33m73.15272468244159[39m,
+  yilmaz: [33m50.89127639333016[39m,
+  meier: [33m39.638347982704246[39m,
+  joris: [33m7.3078873287883495[39m,
+  sommer: [33m83.51905608917416[39m,
+  lenz: [33m29.93862740055818[39m,
+  seidel: [33m20.862808760130303[39m,
+  nico: [33m42.492914723458185[39m,
+  selin: [33m50.22699539978959[39m,
+  ana: [33m12.171290861499292[39m,
+  haruto: [33m64.11077454096626[39m,
+  vogt: [33m17.713510147112036[39m,
+  hanna: [33m40.97396136818393[39m,
+  opa: [33m49.969258779256855[39m,
+  klara: [33m3.817562510725902[39m,
+  lukas: [33m39.97635597010026[39m,
+  weber: [33m69.18977403622824[39m,
+  flanierer: [33m27.10431223386033[39m,
+  [32m'joris-ciclo'[39m: [33m7.3078873287883495[39m,
+  [32m'ana-ciclo'[39m: [33m9.980170642959463[39m,
+  [32m'joris-vivo'[39m: [33m7.308267809688808[39m,
+  [32m'nico-vivo'[39m: [33m26.503505485883046[39m,
+  [32m'ana-vivo'[39m: [33m13.60226088793475[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-12[39m, z: [33m-35.25[39m } passos [33m958[39m minimas {
+  hug: [33m23.647664715020028[39m,
+  jonas: [33m57.3478413377965[39m,
+  passant: [33m3.178947419274926[39m,
+  mia: [33m70.73464763538716[39m,
+  hoffmann: [33m72.93430866954384[39m,
+  yilmaz: [33m47.7563238748111[39m,
+  meier: [33m38.410661868464615[39m,
+  joris: [33m10.547135332608017[39m,
+  sommer: [33m62.692109149335955[39m,
+  lenz: [33m3.535978488687809[39m,
+  seidel: [33m20.928531600499642[39m,
+  nico: [33m42.5586166532499[39m,
+  selin: [33m10.892863465479303[39m,
+  ana: [33m12.225658428769687[39m,
+  haruto: [33m61.26191973214294[39m,
+  vogt: [33m17.780122746977906[39m,
+  hanna: [33m41.035519955152324[39m,
+  opa: [33m18.308435197412813[39m,
+  klara: [33m3.8747817260175803[39m,
+  lukas: [33m5.06935806270413[39m,
+  weber: [33m58.67144923680482[39m,
+  flanierer: [33m10.827470968617881[39m,
+  [32m'joris-ciclo'[39m: [33m10.547135332608017[39m,
+  [32m'nico-ciclo'[39m: [33m2.9856774150107244[39m,
+  [32m'ana-ciclo'[39m: [33m11.453110628472784[39m,
+  [32m'joris-vivo'[39m: [33m12.329487082031804[39m,
+  [32m'nico-vivo'[39m: [33m31.186257917899844[39m,
+  [32m'ana-vivo'[39m: [33m17.1517954696036[39m
+}
+klara-mapa-kaufhaus rota { x: [33m27[39m, z: [33m3.5[39m } passos [33m1079[39m minimas {
+  hug: [33m38.117712418244615[39m,
+  jonas: [33m10.5[39m,
+  passant: [33m56.36673652768043[39m,
+  mia: [33m17.799157283422158[39m,
+  hoffmann: [33m18.890473789717397[39m,
+  yilmaz: [33m8.360023923410745[39m,
+  meier: [33m20.224737328331358[39m,
+  joris: [33m46.61132137987374[39m,
+  sommer: [33m14.848628592456715[39m,
+  lenz: [33m17.584740198685978[39m,
+  seidel: [33m50.91659847240387[39m,
+  nico: [33m17.755280904564707[39m,
+  selin: [33m3.413351931558943[39m,
+  ana: [33m47.18315377335432[39m,
+  haruto: [33m7.211102550927979[39m,
+  vogt: [33m51.198144497628036[39m,
+  hanna: [33m18.173056980046038[39m,
+  opa: [33m9.293009156922466[39m,
+  klara: [33m54.78572074860819[39m,
+  lukas: [33m8.860487864003595[39m,
+  weber: [33m5.372533903555181[39m,
+  flanierer: [33m27.11844498626975[39m,
+  [32m'joris-ciclo'[39m: [33m6.264982043070834[39m,
+  [32m'ana-ciclo'[39m: [33m23.53720459187964[39m,
+  [32m'joris-vivo'[39m: [33m44.520080715981386[39m,
+  [32m'nico-vivo'[39m: [33m32.7246276142289[39m,
+  [32m'ana-vivo'[39m: [33m31.254491328441855[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-17.25[39m, z: [33m37.5[39m } passos [33m394[39m minimas {
+  hug: [33m3.5050922921969687[39m,
+  jonas: [33m3.4829654314711833[39m,
+  passant: [33m21.060502660640203[39m,
+  mia: [33m7.965864329654741[39m,
+  hoffmann: [33m10.049972907150588[39m,
+  yilmaz: [33m8.487029239303565[39m,
+  meier: [33m13.490589726375438[39m,
+  joris: [33m11.447397349687535[39m,
+  sommer: [33m26.163802350149876[39m,
+  lenz: [33m36.9996643733494[39m,
+  seidel: [33m4.693396525525874[39m,
+  nico: [33m4.988727609238789[39m,
+  selin: [33m45.29438056950687[39m,
+  ana: [33m3.9997389673536934[39m,
+  haruto: [33m3.0571725635451834[39m,
+  vogt: [33m3.4892717045212467[39m,
+  hanna: [33m9.589670808908224[39m,
+  opa: [33m37.29334687837622[39m,
+  klara: [33m6.580974702633343[39m,
+  lukas: [33m44.24721667946357[39m,
+  weber: [33m10.087329955713123[39m,
+  flanierer: [33m43.573221979659586[39m,
+  [32m'joris-ciclo'[39m: [33m5.857182141022627[39m,
+  [32m'ana-ciclo'[39m: [33m3.9997389673536934[39m,
+  [32m'joris-vivo'[39m: [33m8.464886918923293[39m,
+  [32m'nico-vivo'[39m: [33m5.055452047516385[39m,
+  [32m'ana-vivo'[39m: [33m9.491838379565905[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-30[39m, z: [33m19.2[39m } passos [33m149[39m minimas {
+  hug: [33m15.360754182845492[39m,
+  jonas: [33m49.36598018878994[39m,
+  passant: [33m10.804014472256782[39m,
+  mia: [33m61.928866324487636[39m,
+  hoffmann: [33m64.65668406938214[39m,
+  yilmaz: [33m43.25850007354025[39m,
+  meier: [33m31.951053499301537[39m,
+  joris: [33m5.009219393433288[39m,
+  sommer: [33m75.82828476420057[39m,
+  lenz: [33m33.960588826693936[39m,
+  seidel: [33m4.104620962738102[39m,
+  nico: [33m34.713109915419565[39m,
+  selin: [33m51.45314522713785[39m,
+  ana: [33m4.488562150769409[39m,
+  haruto: [33m56.402570863392384[39m,
+  vogt: [33m3.0425967865560524[39m,
+  hanna: [33m33.372904850283895[39m,
+  opa: [33m48.38828433959688[39m,
+  klara: [33m3.0611915132648626[39m,
+  lukas: [33m42.95658003977314[39m,
+  weber: [33m61.54384957281889[39m,
+  flanierer: [33m37.60640833340808[39m,
+  [32m'joris-ciclo'[39m: [33m4.990420941308273[39m,
+  [32m'nico-ciclo'[39m: [33m5.062727134351532[39m,
+  [32m'ana-ciclo'[39m: [33m4.280253221199147[39m,
+  [32m'joris-vivo'[39m: [33m23.835661671262837[39m,
+  [32m'nico-vivo'[39m: [33m16.00781059358212[39m,
+  [32m'ana-vivo'[39m: [33m22.49519340017912[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-30[39m, z: [33m19.2[39m } passos [33m226[39m minimas {
+  hug: [33m23.57647573967506[39m,
+  jonas: [33m57.28056074069172[39m,
+  passant: [33m6.762538946074876[39m,
+  mia: [33m70.66652629668229[39m,
+  hoffmann: [33m73.15272468244159[39m,
+  yilmaz: [33m50.89127639333016[39m,
+  meier: [33m39.638347982704246[39m,
+  joris: [33m7.3078873287883495[39m,
+  sommer: [33m83.51905608917416[39m,
+  lenz: [33m29.93862740055818[39m,
+  seidel: [33m20.862808760130303[39m,
+  nico: [33m42.492914723458185[39m,
+  selin: [33m50.22699539978959[39m,
+  ana: [33m12.171290861499292[39m,
+  haruto: [33m64.11077454096626[39m,
+  vogt: [33m17.713510147112036[39m,
+  hanna: [33m40.97396136818393[39m,
+  opa: [33m49.969258779256855[39m,
+  klara: [33m3.817562510725902[39m,
+  lukas: [33m39.97635597010026[39m,
+  weber: [33m69.18977403622824[39m,
+  flanierer: [33m27.10431223386033[39m,
+  [32m'joris-ciclo'[39m: [33m7.3078873287883495[39m,
+  [32m'ana-ciclo'[39m: [33m9.980170642959463[39m,
+  [32m'joris-vivo'[39m: [33m7.308267809688808[39m,
+  [32m'nico-vivo'[39m: [33m26.503505485883046[39m,
+  [32m'ana-vivo'[39m: [33m13.60226088793475[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-17.25[39m, z: [33m37.5[39m } passos [33m474[39m minimas {
+  hug: [33m13.459670985273434[39m,
+  jonas: [33m47.331718477843545[39m,
+  passant: [33m10.820621987603817[39m,
+  mia: [33m60.694789673700576[39m,
+  hoffmann: [33m63.19084043784785[39m,
+  yilmaz: [33m41.37497433648757[39m,
+  meier: [33m30.507333079276254[39m,
+  joris: [33m5.130949476504613[39m,
+  sommer: [33m74.37008466226384[39m,
+  lenz: [33m33.803597361416244[39m,
+  seidel: [33m4.660508546597923[39m,
+  nico: [33m32.618676631844885[39m,
+  selin: [33m51.08950369224981[39m,
+  ana: [33m4.511994984462101[39m,
+  haruto: [33m54.29223890957349[39m,
+  vogt: [33m3.5130308400765826[39m,
+  hanna: [33m31.395473672593685[39m,
+  opa: [33m48.497639040222644[39m,
+  klara: [33m3.0344450554803664[39m,
+  lukas: [33m42.694417151120575[39m,
+  weber: [33m59.682634648008865[39m,
+  flanierer: [33m37.86880580424902[39m,
+  [32m'joris-ciclo'[39m: [33m4.957988397106116[39m,
+  [32m'nico-ciclo'[39m: [33m4.822889752906901[39m,
+  [32m'ana-ciclo'[39m: [33m4.511994984462101[39m,
+  [32m'joris-vivo'[39m: [33m12.067129359058658[39m,
+  [32m'nico-vivo'[39m: [33m23.567302130952534[39m,
+  [32m'ana-vivo'[39m: [33m13.925982523481155[39m
+}
+klara-mapa-kaufhaus rota { x: [33m27[39m, z: [33m3.5[39m } passos [33m1337[39m minimas {
+  hug: [33m15.360617489681061[39m,
+  jonas: [33m10.60066663953014[39m,
+  passant: [33m10.847408270949794[39m,
+  mia: [33m17.88911515749671[39m,
+  hoffmann: [33m18.971886531370075[39m,
+  yilmaz: [33m4.498962146784971[39m,
+  meier: [33m4.497287027151212[39m,
+  joris: [33m2.9572010821973636[39m,
+  sommer: [33m24.947340940241062[39m,
+  lenz: [33m19.89746955106905[39m,
+  seidel: [33m4.1030469990385665[39m,
+  nico: [33m12.998033563878245[39m,
+  selin: [33m31.208744361440374[39m,
+  ana: [33m4.505178790668334[39m,
+  haruto: [33m7.293868479598514[39m,
+  vogt: [33m3.0420057764394044[39m,
+  hanna: [33m8.397634893032263[39m,
+  opa: [33m24.770188224532156[39m,
+  klara: [33m3.035782999609689[39m,
+  lukas: [33m26.864048728956263[39m,
+  weber: [33m10.092761293807554[39m,
+  flanierer: [33m26.872830866669467[39m,
+  [32m'joris-ciclo'[39m: [33m2.9572010821973636[39m,
+  [32m'ana-ciclo'[39m: [33m3.6878492849500915[39m,
+  [32m'joris-vivo'[39m: [33m11.086987524518154[39m,
+  [32m'nico-vivo'[39m: [33m2.2358977967112907[39m,
+  [32m'ana-vivo'[39m: [33m6.9913297317939165[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-12[39m, z: [33m-35.25[39m } passos [33m350[39m minimas {
+  hug: [33m38.330689004506[39m,
+  jonas: [33m10.793954821842851[39m,
+  passant: [33m47.519081344749374[39m,
+  mia: [33m17.92925821933011[39m,
+  hoffmann: [33m18.98090783797933[39m,
+  yilmaz: [33m8.482817842596475[39m,
+  meier: [33m20.32480832413222[39m,
+  joris: [33m35.89034792131425[39m,
+  sommer: [33m14.822776852741159[39m,
+  lenz: [33m10.527217242498153[39m,
+  seidel: [33m51.15521561490248[39m,
+  nico: [33m17.98416363427542[39m,
+  selin: [33m7.287672854345352[39m,
+  ana: [33m37.38476639383645[39m,
+  haruto: [33m7.3102037808187115[39m,
+  vogt: [33m51.42443311873687[39m,
+  hanna: [33m18.33457733727761[39m,
+  opa: [33m3.150174705243028[39m,
+  klara: [33m43.42018342064346[39m,
+  lukas: [33m3.0357688026872953[39m,
+  weber: [33m5.2305421716074845[39m,
+  flanierer: [33m27.082746732580933[39m,
+  [32m'joris-ciclo'[39m: [33m6.56313480294665[39m,
+  [32m'ana-ciclo'[39m: [33m23.682800330451474[39m,
+  [32m'joris-vivo'[39m: [33m34.553769217720955[39m,
+  [32m'nico-vivo'[39m: [33m35.4437708144489[39m,
+  [32m'ana-vivo'[39m: [33m31.670473715838344[39m
+}
+klara-mapa-kaufhaus rota { x: [33m-30[39m, z: [33m19.2[39m } passos [33m336[39m minimas {
+  hug: [33m23.512762491889376[39m,
+  jonas: [33m57.23670151222902[39m,
+  passant: [33m4.950163975222689[39m,
+  mia: [33m70.61911922418744[39m,
+  hoffmann: [33m73.1071815897727[39m,
+  yilmaz: [33m50.32294025621614[39m,
+  meier: [33m39.509573539246006[39m,
+  joris: [33m7.778777227780132[39m,
+  sommer: [33m62.84958348522851[39m,
+  lenz: [33m14.440415023307267[39m,
+  seidel: [33m20.753072061745463[39m,
+  nico: [33m42.45515280858144[39m,
+  selin: [33m11.05067011355531[39m,
+  ana: [33m12.05068687341439[39m,
+  haruto: [33m62.196641058147165[39m,
+  vogt: [33m17.605112893702216[39m,
+  hanna: [33m40.94984737456295[39m,
+  opa: [33m18.464047893743285[39m,
+  klara: [33m3.788302050277648[39m,
+  lukas: [33m8.803713779504097[39m,
+  weber: [33m58.830982494989904[39m,
+  flanierer: [33m1.388331051675266[39m,
+  [32m'joris-ciclo'[39m: [33m7.778777227780132[39m,
+  [32m'nico-ciclo'[39m: [33m2.9964651571324548[39m,
+  [32m'ana-ciclo'[39m: [33m9.899494936611665[39m,
+  [32m'joris-vivo'[39m: [33m31.453179489520615[39m,
+  [32m'nico-vivo'[39m: [33m24.001874926763534[39m,
+  [32m'ana-vivo'[39m: [33m29.546573405388315[39m
+}
+
+[90mstdout[2m | src/core/descobertas-convivencia.test.ts[2m > [22m[2mconvivência de descobertas após merge[2m > [22m[2mcamille-orientacao-gare: ciclo integral e percursos físicos
+[22m[39mcamille-orientacao-gare rota { x: [33m-21[39m, z: [33m4[39m } passos [33m67[39m minimas {
+  roux: [33m27.63549359519385[39m,
+  henri: [33m7.700032873306441[39m,
+  joris: [33m31.142660551886063[39m,
+  mathis: [33m47.24558504506004[39m,
+  lucie: [33m39.60375368888662[39m,
+  bastien: [33m27.34542569151193[39m,
+  odile: [33m67.68855742479671[39m,
+  colette: [33m89.12061100693823[39m,
+  etienne: [33m50.530899519501936[39m,
+  marguerite: [33m100.788636791307[39m,
+  camille: [33m3.2000156249618588[39m,
+  theo: [33m16.1534286221223[39m
+}
+camille-orientacao-gare rota { x: [33m0[39m, z: [33m-26[39m } passos [33m701[39m minimas {
+  roux: [33m8.30478016536236[39m,
+  henri: [33m7.407994401787227[39m,
+  joris: [33m10.328650087145927[39m,
+  mathis: [33m26.4375477088239[39m,
+  lucie: [33m19.262850922015193[39m,
+  bastien: [33m4.96441655998247[39m,
+  odile: [33m38.559513146449376[39m,
+  colette: [33m62.42158056372889[39m,
+  etienne: [33m30.977079154868317[39m,
+  marguerite: [33m64.59494778013945[39m,
+  camille: [33m3.988617220956051[39m,
+  theo: [33m17.913238544061738[39m
+}
+camille-orientacao-gare rota { x: [33m10[39m, z: [33m-21[39m } passos [33m152[39m minimas {
+  roux: [33m30.893153181204553[39m,
+  henri: [33m41.03983570223355[39m,
+  joris: [33m27.045197172812735[39m,
+  mathis: [33m33.20516638535405[39m,
+  lucie: [33m32.56651892884875[39m,
+  bastien: [33m9.331272893841332[39m,
+  odile: [33m29.42622891191252[39m,
+  colette: [33m62.47255004837478[39m,
+  etienne: [33m42.82535902234752[39m,
+  marguerite: [33m64.59780240396019[39m,
+  camille: [33m38.96787989967753[39m,
+  theo: [33m50.042640130330845[39m
+}
+camille-orientacao-gare rota { x: [33m5[39m, z: [33m20[39m } passos [33m707[39m minimas {
+  roux: [33m6.980395229199223[39m,
+  henri: [33m16.015994714134017[39m,
+  joris: [33m10.97361431134484[39m,
+  mathis: [33m24.297090548752[39m,
+  lucie: [33m16.203615009313854[39m,
+  bastien: [33m8.46743496752778[39m,
+  odile: [33m29.48794553261246[39m,
+  colette: [33m70.62755523598854[39m,
+  etienne: [33m22.716356446501706[39m,
+  marguerite: [33m66.01097617232901[39m,
+  camille: [33m24.03012595398583[39m,
+  theo: [33m15.14857320387352[39m
+}
+camille-orientacao-gare rota { x: [33m-21[39m, z: [33m4[39m } passos [33m487[39m minimas {
+  roux: [33m9.33895662133944[39m,
+  henri: [33m5.198809429523753[39m,
+  joris: [33m14.358009194100223[39m,
+  mathis: [33m24.360172837407738[39m,
+  lucie: [33m16.26242410478732[39m,
+  bastien: [33m26.627525000527225[39m,
+  odile: [33m57.70619354532726[39m,
+  colette: [33m89.04230041079254[39m,
+  etienne: [33m22.78857847565189[39m,
+  marguerite: [33m100.44746395223055[39m,
+  camille: [33m4.083717406512508[39m,
+  theo: [33m13.26577628261034[39m
+}
+camille-orientacao-gare rota { x: [33m-21[39m, z: [33m4[39m } passos [33m67[39m minimas {
+  roux: [33m27.63549359519385[39m,
+  henri: [33m7.700032873306441[39m,
+  joris: [33m31.142660551886063[39m,
+  mathis: [33m47.24558504506004[39m,
+  lucie: [33m39.60375368888662[39m,
+  bastien: [33m27.34542569151193[39m,
+  odile: [33m67.68855742479671[39m,
+  colette: [33m89.12061100693823[39m,
+  etienne: [33m50.530899519501936[39m,
+  marguerite: [33m100.788636791307[39m,
+  camille: [33m3.2000156249618588[39m,
+  theo: [33m16.1534286221223[39m
+}
+camille-orientacao-gare rota { x: [33m10[39m, z: [33m-21[39m } passos [33m718[39m minimas {
+  roux: [33m6.39474198986249[39m,
+  henri: [33m7.405260387295458[39m,
+  joris: [33m7.364908932412055[39m,
+  mathis: [33m23.43213208365215[39m,
+  lucie: [33m16.428646452622488[39m,
+  bastien: [33m8.571407598893614[39m,
+  odile: [33m29.467988927805116[39m,
+  colette: [33m70.7196156907641[39m,
+  etienne: [33m28.294368072342834[39m,
+  marguerite: [33m66.08102083837497[39m,
+  camille: [33m3.9886188592448497[39m,
+  theo: [33m17.909869843529517[39m
+}
+camille-orientacao-gare rota { x: [33m0[39m, z: [33m-26[39m } passos [33m152[39m minimas {
+  roux: [33m30.78364395950711[39m,
+  henri: [33m41.12339210905735[39m,
+  joris: [33m26.944605175386357[39m,
+  mathis: [33m33.153187812763285[39m,
+  lucie: [33m32.48740396260282[39m,
+  bastien: [33m9.443727664397693[39m,
+  odile: [33m29.522634623042517[39m,
+  colette: [33m62.37613672397152[39m,
+  etienne: [33m42.764082752714216[39m,
+  marguerite: [33m64.48142114500725[39m,
+  camille: [33m39.075188636434184[39m,
+  theo: [33m50.004022687341184[39m
+}
+camille-orientacao-gare rota { x: [33m5[39m, z: [33m20[39m } passos [33m713[39m minimas {
+  roux: [33m6.749805071628701[39m,
+  henri: [33m16.19832049364404[39m,
+  joris: [33m10.662736569804915[39m,
+  mathis: [33m24.294556577579023[39m,
+  lucie: [33m16.201185494805884[39m,
+  bastien: [33m4.905895629723275[39m,
+  odile: [33m38.46327922932464[39m,
+  colette: [33m62.44419854728114[39m,
+  etienne: [33m22.713713581410975[39m,
+  marguerite: [33m64.5484962828257[39m,
+  camille: [33m24.375058318878636[39m,
+  theo: [33m15.155713113182598[39m
+}
+camille-orientacao-gare rota { x: [33m-21[39m, z: [33m4[39m } passos [33m487[39m minimas {
+  roux: [33m9.338932946358515[39m,
+  henri: [33m5.1988049196830834[39m,
+  joris: [33m14.357991850083623[39m,
+  mathis: [33m24.35764013590972[39m,
+  lucie: [33m16.25999468045725[39m,
+  bastien: [33m26.627528596063428[39m,
+  odile: [33m57.70618987125154[39m,
+  colette: [33m89.04231696214829[39m,
+  etienne: [33m22.785936134445702[39m,
+  marguerite: [33m100.4474679411852[39m,
+  camille: [33m4.083755071361285[39m,
+  theo: [33m13.268353154335577[39m
+}
+camille-orientacao-gare rota { x: [33m-21[39m, z: [33m4[39m } passos [33m67[39m minimas {
+  roux: [33m27.63549359519385[39m,
+  henri: [33m7.700032873306441[39m,
+  joris: [33m31.142660551886063[39m,
+  mathis: [33m47.24558504506004[39m,
+  lucie: [33m39.60375368888662[39m,
+  bastien: [33m27.34542569151193[39m,
+  odile: [33m67.68855742479671[39m,
+  colette: [33m89.12061100693823[39m,
+  etienne: [33m50.530899519501936[39m,
+  marguerite: [33m100.788636791307[39m,
+  camille: [33m3.2000156249618588[39m,
+  theo: [33m16.1534286221223[39m
+}
+camille-orientacao-gare rota { x: [33m5[39m, z: [33m20[39m } passos [33m478[39m minimas {
+  roux: [33m7.8737245952118835[39m,
+  henri: [33m5.101612565409804[39m,
+  joris: [33m13.116998861092343[39m,
+  mathis: [33m24.29874634667552[39m,
+  lucie: [33m16.20519950216985[39m,
+  bastien: [33m26.73122684305156[39m,
+  odile: [33m56.98045650433733[39m,
+  colette: [33m89.14915847724173[39m,
+  etienne: [33m22.71809503759323[39m,
+  marguerite: [33m100.54486581426237[39m,
+  camille: [33m3.983380901611717[39m,
+  theo: [33m14.299259850135575[39m
+}
+camille-orientacao-gare rota { x: [33m0[39m, z: [33m-26[39m } passos [33m712[39m minimas {
+  roux: [33m6.930394759450437[39m,
+  henri: [33m16.011985605475033[39m,
+  joris: [33m10.834730295313896[39m,
+  mathis: [33m24.361831242551343[39m,
+  lucie: [33m16.264012638296503[39m,
+  bastien: [33m4.7888477798184494[39m,
+  odile: [33m38.5616048222679[39m,
+  colette: [33m62.41195298099942[39m,
+  etienne: [33m22.790317333924342[39m,
+  marguerite: [33m64.58750126475755[39m,
+  camille: [33m24.205647836870142[39m,
+  theo: [33m15.273939195264257[39m
+}
+camille-orientacao-gare rota { x: [33m10[39m, z: [33m-21[39m } passos [33m152[39m minimas {
+  roux: [33m30.895275100176658[39m,
+  henri: [33m41.04633372851029[39m,
+  joris: [33m27.048086730056955[39m,
+  mathis: [33m33.21045434554523[39m,
+  lucie: [33m32.57072297453918[39m,
+  bastien: [33m9.337609287060246[39m,
+  odile: [33m29.43112050055441[39m,
+  colette: [33m62.462956232554184[39m,
+  etienne: [33m42.830329924535526[39m,
+  marguerite: [33m64.59039591423966[39m,
+  camille: [33m38.97326473767138[39m,
+  theo: [33m50.04557018114033[39m
+}
+camille-orientacao-gare rota { x: [33m-21[39m, z: [33m4[39m } passos [33m664[39m minimas {
+  roux: [33m10.649667487377917[39m,
+  henri: [33m7.520859118824808[39m,
+  joris: [33m13.167159621636584[39m,
+  mathis: [33m29.287142292206937[39m,
+  lucie: [33m22.01055209612901[39m,
+  bastien: [33m8.453341136299652[39m,
+  odile: [33m29.492855840768495[39m,
+  colette: [33m70.62248884988595[39m,
+  etienne: [33m33.59863490440814[39m,
+  marguerite: [33m66.00957269116138[39m,
+  camille: [33m4.0931812993225325[39m,
+  theo: [33m18.025924985652576[39m
+}
+
+ [32m✓[39m src/core/descobertas-convivencia.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6812[2mms[22m[39m
+   [32m✓[39m convivência de descobertas após merge [2m(2)[22m
+     [33m[2m✓[22m[39m klara-mapa-kaufhaus: ciclo integral e percursos físicos[33m 6374[2mms[22m[39m
+     [33m[2m✓[22m[39m camille-orientacao-gare: ciclo integral e percursos físicos[33m 436[2mms[22m[39m
+ [32m✓[39m src/core/henri-aprendiz.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m src/core/consequencias.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m src/core/painel.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/validar-entrega.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 7876[2mms[22m[39m
+   [33m[2m✓[22m[39m CLI aceita repo válido e rejeita mutações reais com status não zero[33m 7874[2mms[22m[39m
+ [32m✓[39m src/ui/trilha.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+[90mstderr[2m | src/render/bicicleta.test.ts[2m > [22m[2mbicicleta: pose de quem pedala[2m > [22m[2mheroi: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando
+[22m[39mmodelo baker_basket TypeError: Failed to parse URL from /modelos/baker_basket.glb
+[90m    at new Request (node:internal/deps/undici/undici:12199:19)[39m
+    at FileLoader.load [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45612:15[90m)[39m
+[90m    ... 6 lines matching cause stack trace ...[39m
+    at [90m/work/repo/[39msrc/render/bicicleta.ts:136:49 {
+  [cause]: TypeError: Invalid URL
+  [90m    at new URL (node:internal/url:907:25)[39m
+  [90m    at new Request (node:internal/deps/undici/undici:12197:25)[39m
+      at FileLoader.load [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45612:15[90m)[39m
+      at GLTFLoader.load [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/examples/jsm/loaders/GLTFLoader.js:329:10[90m)[39m
+      at [90mfile:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45332:10
+      at new Promise (<anonymous>)
+      at GLTFLoader.loadAsync [90m(file:///work/repo/[39mnode_modules/[4mthree[24m/build/three.core.js:45330:10[90m)[39m
+      at carregar [90m(/work/repo/[39msrc/render/modelo.ts:17:46[90m)[39m
+      at Module.objeto [90m(/work/repo/[39msrc/render/modelo.ts:36:19[90m)[39m
+      at [90m/work/repo/[39msrc/render/bicicleta.ts:136:49 {
+    code: [32m'ERR_INVALID_URL'[39m,
+    input: [32m'/modelos/baker_basket.glb'[39m
+  }
+}
+
+ [32m✓[39m src/render/bicicleta.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3057[2mms[22m[39m
+   [32m✓[39m bicicleta: pose de quem pedala [2m(3)[22m
+     [33m[2m✓[22m[39m heroi: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando[33m 896[2mms[22m[39m
+     [33m[2m✓[22m[39m joris: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando[33m 770[2mms[22m[39m
+     [33m[2m✓[22m[39m lena: pé ≤ 4 cm do pedal, mão ≤ 6 cm do guidão e quadril no selim em toda a volta, virando e inclinando[33m 533[2mms[22m[39m
+   [32m✓[39m sentado no banco (mesmo IK) [2m(1)[22m
+     [33m[2m✓[22m[39m herói: quadril no assento, pés no chão à frente e joelho dobrado[33m 855[2mms[22m[39m
+ [32m✓[39m src/ui/strasbourg-ruas-minimapa.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-licao-02.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+ [32m✓[39m src/render/vivacidade.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2144[2mms[22m[39m
+   [32m✓[39m vivacidade: olhar, respiração e postura sobre o clipe [2m(5)[22m
+     [33m[2m✓[22m[39m heroi: a cabeça vira para o alvo (erro ≤ 12° dentro dos limites), trava atrás das costas e os pés não mexem[33m 833[2mms[22m[39m
+     [33m[2m✓[22m[39m meier: a cabeça vira para o alvo (erro ≤ 12° dentro dos limites), trava atrás das costas e os pés não mexem[33m 611[2mms[22m[39m
+ [32m✓[39m src/core/comportamento.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
+ [32m✓[39m src/core/novo.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 251[2mms[22m[39m
+ [32m✓[39m src/core/nivelamento.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/core/trabalho.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 399[2mms[22m[39m
+ [32m✓[39m src/core/pedal.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/render/marcos.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m src/core/conversa.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/ui/enredo-memoria.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/ui/direcao-texto.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/core/shanta.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/raqam.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/souk.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/acao.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/ui/conversa-livre.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/tempo.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/ao-passar.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m src/core/paomo.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/render/casario.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 101[2mms[22m[39m
+ [32m✓[39m src/render/scene.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/metas.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/ronda.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m src/core/minen.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/ahwa.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/render/postura.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 503[2mms[22m[39m
+ [32m✓[39m src/core/assentos.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/beiyuanmen.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/chuzuche.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/roujiamo.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/yaodian.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/piying.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/kuaidi.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/shouji.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/gulou.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/dagu.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/ui/caderno.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m161 passed[39m[22m[90m (161)[39m
+[2m      Tests [22m [1m[32m2806 passed[39m[22m[90m (2806)[39m
+[2m   Start at [22m 13:28:16
+[2m   Duration [22m 259.33s[2m (tests 85%, import 13%, transform 2%)[22m
+
+[2m    Isolate [22m [33m161 workers spawned[39m[2m · ~121ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~19.30s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 5632 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+OK  docs/vault-patch.md: 4037 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2560 B / 2560 B
+OK  .claude/skills/jogo-cidade-visual/SKILL.md: 2377 B / 2560 B
+OK  .claude/skills/jogo-curso/SKILL.md: 2438 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2520 B / 2560 B
+OK  .claude/skills/jogo-motor-npc/SKILL.md: 2519 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2377 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2095 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2551 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 433 B / 2662 B
+OK  patch/inicio.md: 139 B / 2048 B
+OK  patch/01-pendentes.md: 854 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 285 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 216 B / 1024 B
+OK  patch/handoffs/2026-12-06-codex-revisao-descobertas.md: 432 B / 1024 B
+OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+matriz do currículo em dia
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 5632 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+OK  docs/vault-patch.md: 4037 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2447 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2368 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2553 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2560 B / 2560 B
+OK  .claude/skills/jogo-cidade-visual/SKILL.md: 2377 B / 2560 B
+OK  .claude/skills/jogo-curso/SKILL.md: 2438 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2520 B / 2560 B
+OK  .claude/skills/jogo-motor-npc/SKILL.md: 2519 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2377 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2095 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2551 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1280 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 433 B / 2662 B
+OK  patch/inicio.md: 139 B / 2048 B
+OK  patch/01-pendentes.md: 854 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/handoffs/2026-12-06-2-bis-ill-main.md: 285 B / 1024 B
+OK  patch/handoffs/2026-12-06-1-encomendas.md: 216 B / 1024 B
+OK  patch/handoffs/2026-12-06-codex-revisao-descobertas.md: 432 B / 1024 B
+OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 5 · Quests: 13 · Desafios: 14
+  [PASS] freiburg (de) — densidade: 22 NPCs úteis (meta 12–16), 1 figurantes (meta 2–3), 17 locais nomeados / 14 placas (meta 6–8) · áudio: 1/2337 MP3 (0%), 116111 chars pendentes
+  [PASS] strasbourg (fr) — densidade: 12 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 8 locais nomeados / 6 placas (meta 6–8) · áudio: 0/1984 MP3 (0%), 123181 chars pendentes
+  [PASS] kyoto (ja) — densidade: 18 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 9 locais nomeados / 4 placas (meta 6–8) · áudio: 0/1090 MP3 (0%), 18760 chars pendentes
+  [PASS] cairo (arz) — densidade: 6 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 9 locais nomeados / 5 placas (meta 6–8) · áudio: 0/181 MP3 (0%), 6264 chars pendentes
+  [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/427 MP3 (0%), 7135 chars pendentes
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/6024 marcados com bytes · total mundo: 1/6019 MP3, 271451 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (374 arquivos)
+Constituição: 42 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+Oclusão geométrica testa três pontos do corpo contra volumes sólidos a 30 Hz. A copa é aproximada por um volume.
+Tamanho e espaço livre são projeções de câmera. Contraste, beleza, compreensão e FPS em aparelho físico exigem avaliação visual.
+OK    janelaAlturaM (vidro da fachada) 1.4200 [1.05, 1.65]
+OK    peitorilM (base do vidro) 0.8600 [0.75, 1.05]
+OK    calcadaM (malha da calçada) 1.6500 [1.2, 2.5]
+OK    andarM (térreo até primeiro pavimento) 3.4000 [2.8, 3.6]
+OK    andarM (primeiro até segundo pavimento) 3.0500 [2.8, 3.6]
+OK    macanetaM (centro da maçaneta) 1.0300 [0.85, 1.15]
+OK    bancoM (superfície do assento) 0.4600 [0.4, 0.52]
+OK    balcaoM (superfície do balcão) 0.9500 [0.85, 1.1]
+OK    ruaM (seção transversal da rua) 6.0000 [4, 9]
+OK    portaAlturaM (verga) 2.1200 [2, 2.3]
+OK    portaLarguraM (batentes) 1.0400 [0.9, 1.2]
+OK    corredorLivreM (centro caminhável no vão) 0.3200 [0.2, 0.6]
+OK    obstaculoBloqueia (avanço contra obstáculo) 1.0000 [1, 1]
+OK    batentesBloqueiam (dois lados do vão) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · undefined) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Weinstube am Bächle) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Stadtarchiv) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Uhrmacherwerkstatt Sommer) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · はるとの こうぼう) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · たなかの おちゃや) 1.0000 [1, 1]
+OK    entradaJogavel (cairo · قهوة عم سيد · ahwa do ʿAmm Sayyid) 1.0000 [1, 1]
+OK    entradaJogavel (xian · 老马泡馍馆 · Loja de Paomo) 1.0000 [1, 1]
+OK    alturaM (ator em repouso) 1.7400 [1.69, 1.8]
+OK    larguraM (ator em repouso) 0.5752 [0.4, 0.66]
+OK    atorCabeNoVao (corpo e arquitetura) 1.0000 [1, 1]
+OK    velocidadeMps (teclado, reta de 10 m) 1.4500 [1.4, 1.5]
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]

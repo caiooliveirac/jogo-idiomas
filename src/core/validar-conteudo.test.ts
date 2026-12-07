@@ -59,10 +59,10 @@ describe('validador executável de conteúdo, quests e cidades', () => {
     expect(st!.clipesComMp3).toBe(0)
     expect(res.totals.caracteresFaltando).toBeGreaterThan(0)
 
-    // Cairo (#309): Ḥasan e ʿAmm Sayyid; (#483) + Salma, Nadia e Karim = 5 moradores, sem figurante parado e ainda sem voz gravada
+    // Cairo (#309): Ḥasan e ʿAmm Sayyid; (#483) + Salma, Nadia e Karim; (#544) + Dr. Tarek = 6 moradores, sem figurante parado e ainda sem voz gravada
     const ca = res.cities.find(c => c.cityId === 'cairo')
     expect(ca).toBeDefined()
-    expect(ca!.npcsUteis).toBe(5)
+    expect(ca!.npcsUteis).toBe(6)
     expect(ca!.figurantes).toBe(0)
     expect(ca!.clipesTotais).toBeGreaterThan(0)
     expect(ca!.clipesComMp3).toBe(0)

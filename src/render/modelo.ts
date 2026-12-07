@@ -12,10 +12,27 @@ const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map<string, Promise<GLTF | null>>()
 
+/** Preparo na GPU antes de o modelo ser entregue (só no celular, ligado por scene.ts; ver gpu.ts). */
+let preparoGpu: ((o: THREE.Object3D) => Promise<void>) | null = null
+export function usarPreparoGpu(fn: ((o: THREE.Object3D) => Promise<void>) | null) { preparoGpu = fn }
+
 export function carregar(nome: string): Promise<GLTF | null> {
   const url = `${import.meta.env.BASE_URL}modelos/${nome}.glb`
-  if (!cache.has(url)) cache.set(url, loader.loadAsync(url).catch(err => { console.warn('modelo', nome, err); return null }))
+  if (!cache.has(url)) cache.set(url, loader.loadAsync(url)
+    .then(async g => { if (preparoGpu) await preparoGpu(g.scene); return g })
+    .catch(err => { console.warn('modelo', nome, err); return null }))
   return cache.get(url)!
+}
+
+/** Textura pintada: nada de metal; anisotropia para o tecido não borrar em ângulo. */
+export function ajustarMateriais(o: THREE.Object3D) {
+  o.traverse(x => {
+    const m = x as THREE.Mesh
+    if (!m.isMesh) return
+    for (const mt of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) {
+      if (mt.isMeshStandardMaterial) { mt.metalness = 0; if (mt.map) mt.map.anisotropy = 8 }
+    }
+  })
 }
 
 function prepara(o: THREE.Object3D) {
@@ -24,11 +41,8 @@ function prepara(o: THREE.Object3D) {
     if (!m.isMesh) return
     m.castShadow = true
     m.frustumCulled = false
-    for (const mt of (Array.isArray(m.material) ? m.material : [m.material]) as THREE.MeshStandardMaterial[]) {
-      // textura pintada: nada de metal; anisotropia para o tecido não borrar em ângulo
-      if (mt.isMeshStandardMaterial) { mt.metalness = 0; if (mt.map) mt.map.anisotropy = 8 }
-    }
   })
+  ajustarMateriais(o)
 }
 
 /** Objeto parado com o maior lado em `tamanho` metros, apoiado no chão (y = 0) e centrado em x/z. */

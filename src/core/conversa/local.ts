@@ -1,7 +1,7 @@
 // Conversa local: quando a API não responde (sem rede, teto de gasto, erro), o morador continua conversando
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
-import { contemPalavras, ehLatino, grafiaAr, normalizar, normalizarLatino, parecePortuguesBr, pinyinCompativel } from './escrita.ts'
+import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel } from './escrita.ts'
 import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
@@ -42,9 +42,12 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // Objeto à vista citado em latim via romanização do item `arz.lex.<lema>` (shanta, mooz, gineh…).
   const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => contemPalavras(e.entrada, r)))
   // Objeto em escrita árabe dentro de UMA palavra (com artigo/preposição: الشنطة، بالكيلو; com sufixo: شنطتي، كراستك).
+  // #552: por palavra com clíticos (ehFormaAr), não por substring: "الجامعة" não é جامع, "أهمية"/"كمية" não são مية.
+  const palavrasEntrada = arz ? palavrasAr(e.entrada) : []
   const citaObjetoAr = (o: Ficha['objetos'][number]) => {
     const g = grafiaAr(o.orig)
-    return arEsp.split(' ').some(w => w.includes(g) || (g.endsWith('ه') && w.includes(`${g.slice(0, -1)}ت`)))
+    if (g.includes(' ')) return arEsp.includes(` ${g} `)
+    return palavrasEntrada.some(p => ehFormaAr(p, g))
   }
   // "Ismi Salam" / "اسمي سلام": nome próprio, não tchau.
   const nomeArDito = arz && /(?:^|\s)(?:ismi|esmi|اسمي)\s/i.test(e.entrada)
@@ -202,10 +205,14 @@ function citaEmPortugues(crua: string, pt: string): boolean {
   if (palavra && NUCLEO_AMBIGUO.has(palavra) && /^d[aeo]s?$/.test(palavras[k + 1] ?? '') && palavras[k + 2]) {
     return semAcento(crua).includes(semAcento(palavras.slice(k, k + 3).join(' ')))
   }
-  const chave = palavra && palavra.length > 4 && palavra.endsWith('s') ? palavra.slice(0, -1) : palavra
-  if (!chave) return false
-  const i = crua.indexOf(chave)
-  return i >= 0 && !/\p{L}/u.test(crua[i - 1] ?? '') && (chave.length >= 4 || !/\p{L}/u.test(crua[i + chave.length] ?? ''))
+  const chave0 = palavra && palavra.length > 4 && palavra.endsWith('s') ? palavra.slice(0, -1) : palavra
+  if (!chave0) return false
+  // #552: brasileiro digita sem acento ("farmacia", "remedio", "estacao", "agua"): compara sem acento dos dois lados.
+  // A troca é 1 por 1 (NFD sem a marca, depois NFC), então os índices de letra continuam alinhados.
+  const sem = (x: string) => semAcento(x).normalize('NFC')
+  const chave = sem(chave0), cr = sem(crua)
+  const i = cr.indexOf(chave)
+  return i >= 0 && !/\p{L}/u.test(cr[i - 1] ?? '') && (chave.length >= 4 || !/\p{L}/u.test(cr[i + chave.length] ?? ''))
 }
 
 /** O nome composto em português ("Torre do Tambor", "água quente") aparece inteiro, como palavras inteiras, sem acento? */
