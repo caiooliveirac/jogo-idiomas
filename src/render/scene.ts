@@ -34,6 +34,7 @@ import { machiya, telhadoJapones, templo, torii } from './japao.ts'
 import { arcoCairo, casaCairo, mesquita } from './egito.ts'
 import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
+import { casaGeorgiana, galeriaDublin, ponteDublin, porticoDublin, pubDublin, torreDublin } from './irlanda.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import * as modeloMod from './modelo.ts'
 import {
@@ -789,6 +790,8 @@ export function createView(
       paifang(o, g) // arco: só os pilares (entrada.ts), sem parede
     } else if (o.kind === 'quiosque') {
       quiosque(o, g) // balcão e pilares abertos, sem parede
+    } else if (o.kind === 'ponte-dublin') {
+      ponteDublin(o, g) // Ha'penny Bridge: só os guarda-corpos bloqueiam (entrada.ts), tabuleiro livre
     } else if (o.kind === 'barraca') {
       const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
@@ -821,6 +824,16 @@ export function createView(
         const telhado = telhadoChines(o.w, o.d, Math.min(o.w, o.d) * 0.24, o.roof ?? '#343a40', 0.85)
         telhado.position.set(o.x, height, o.z); g.add(telhado)
         if (o.kind === 'loja-xian') lojaXian(o, g)
+      } else if (o.kind === 'georgiana') {
+        casaGeorgiana(o, g)
+      } else if (o.kind === 'pub-dublin') {
+        pubDublin(o, g)
+      } else if (o.kind === 'portico-dublin') {
+        porticoDublin(o, g)
+      } else if (o.kind === 'torre-dublin') {
+        torreDublin(o, g)
+      } else if (o.kind === 'galeria-dublin') {
+        galeriaDublin(o, g)
       } else if (o.kind === 'muenster' && height > 20) {
         const spire = new THREE.Mesh(new THREE.ConeGeometry(o.w * 0.55, 14, 8), new THREE.MeshStandardMaterial({ color: o.color, flatShading: true }))
         spire.position.set(o.x, height + 7, o.z); spire.castShadow = true; g.add(spire)

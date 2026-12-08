@@ -11,7 +11,7 @@ import type { Vec } from './types.ts'
 /** Modelo pintado (public/modelos/<nome>.glb) que substitui o desenho simples; a colisão continua a da caixa.
  * `giro` em radianos sobre y (0 = frente do modelo para +x, a convenção do Tripo, medida nos .glb); `area` ocupa outra pegada (ex.: o Münster inteiro). */
 export interface Marco { nome: string; giro?: number; area?: { x: number; z: number; w: number; d: number } }
-export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' | 'machiya' | 'templo' | 'torii' | 'cairo' | 'mesquita' | 'arco' | 'torre-tambor' | 'loja-xian' | 'paifang' | 'quiosque'; modelo?: Marco; parteDe?: string
+export type Box = ({ h: number; floors?: never } | { floors: number; h?: never }) & { x: number; z: number; w: number; d: number; color: string; entry?: Side; roof?: string; name?: string; kind?: 'casa' | 'muenster' | 'barraca' | 'machiya' | 'templo' | 'torii' | 'cairo' | 'mesquita' | 'arco' | 'torre-tambor' | 'loja-xian' | 'paifang' | 'quiosque' | 'georgiana' | 'pub-dublin' | 'ponte-dublin' | 'portico-dublin' | 'torre-dublin' | 'galeria-dublin'; modelo?: Marco; parteDe?: string
   /** Casario: lado da fachada (senão, o voltado para o centro) e kit próprio (senão, o do mapa). */
   frente?: '+x' | '-x' | '+z' | '-z'; kit?: string[]
   /** Balcão de rua (loja com balcão e prateleiras dentro da porta): gera a colisão do balcão (core/ambiente.ts). */
