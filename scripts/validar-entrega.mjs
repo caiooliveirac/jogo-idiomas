@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { inspecionarGeometriaGlbArquivo } from './assets-mobile.mjs'
 import {
   findPaidApiReferences,
   validateContentPurity,
@@ -164,6 +165,12 @@ for (const [nome, sources] of [...archModels.entries()].sort(([a], [b]) => a.loc
   }
   if (!registered.includes(sha)) {
     failures.push(`[modelos] ${relGlb} com SHA256 divergente em public/modelos/CREDITOS.md (esperado ${sha})`)
+    continue
+  }
+  try {
+    if (inspecionarGeometriaGlbArquivo(absGlb).triangulos <= 0) throw new Error('sem triângulos')
+  } catch (err) {
+    failures.push(`[modelos] ${relGlb} GLB inválido ou sem geometria: ${err.message}`)
     continue
   }
   archModelsOk++

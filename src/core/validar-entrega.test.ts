@@ -1,5 +1,6 @@
 // Prova ponta a ponta dos gates em cópia temporária, sem tocar no conteúdo real.
 import { cpSync, mkdtempSync, rmSync, appendFileSync, readFileSync, writeFileSync, mkdirSync, symlinkSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -98,6 +99,15 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
     expect(badSha.status, badSha.stdout + badSha.stderr).toBe(1)
     expect(badSha.stdout).toContain('[modelos] kaufhaus.glb com SHA256 divergente')
     writeFileSync(creditosTmp, originalCreditos)
+
+    // Um arquivo falso com hash correto NÃO é um GLB arquitetônico.
+    const falso = Buffer.from('placeholder com SHA correto')
+    writeFileSync(join(modelosTmp, 'kyoto-estacao-inexistente.glb'), falso)
+    appendFileSync(creditosTmp, `\n| kyoto-estacao-inexistente.glb | teste | teste | ${createHash('sha256').update(falso).digest('hex')} |\n`)
+    writeFileSync(estacoesPath, originalEstacoes.replace("id: 'kyoto',", "id: 'kyoto', modelo: 'kyoto-estacao-inexistente',"))
+    const fakeGlb = run()
+    expect(fakeGlb.status, fakeGlb.stdout + fakeGlb.stderr).toBe(1)
+    expect(fakeGlb.stdout).toContain('[modelos] kyoto-estacao-inexistente.glb GLB inválido')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

@@ -4,7 +4,7 @@
  "idioma": "en (ga nas placas bilíngues)",
  "rua": {
   "nome": "River Liffey quays, Temple Bar and Trinity College, Dublin",
-  "trecho": "Bachelors Walk → Ha'penny Bridge → Temple Bar → Trinity College → Dublin Castle / Christ Church; Connolly Station ao norte; Guinness Storehouse (oeste) e Samuel Beckett Bridge (leste) como silhuetas de expansão"
+  "trecho": "Bachelors Walk → Ha'penny Bridge → Temple Bar → Trinity College → Dublin Castle / Christ Church; Connolly Station ao norte; Guinness Storehouse (oeste) e Samuel Beckett Bridge (leste) no recorte jogável (fallback procedural desde #806)"
  },
  "paleta": "Dublin red-brown brick, Wicklow granite and Portland stone greys, bottle green and cream cast iron, Georgian door colours (red, yellow, cobalt blue, racing green), grey-green Liffey water, warm lamp light",
  "minimoReferencias": 12,
@@ -27,7 +27,8 @@
     "one shallow elliptical cast-iron arch painted white/cream over the Liffey",
     "three ornate lamp standards on arched iron gantries across the deck",
     "ribbed lattice balustrade on both sides, low granite quay abutments"
-   ]
+   ],
+   "modeloEsperado": "dublin-hapenny-bridge"
   },
   {
    "id": "trinity",
@@ -45,7 +46,8 @@
     "granite campanile: open four-arch base, belfry with paired columns and balustrade, small dome with lantern",
     "pale grey Portland stone and granite, no colour except green lead dome",
     "Palladian West Front behind: central temple portico with four Corinthian columns and pediment"
-   ]
+   ],
+   "modeloEsperado": "dublin-trinity-campanile"
   },
   {
    "id": "templebar",
@@ -63,7 +65,8 @@
     "bright red painted ground-floor pub front with a deep fascia signboard (BLANK: the game writes the name)",
     "hanging flower baskets and cast-iron lanterns over the corner doors",
     "brick upper storeys with white sash windows on a cobbled corner"
-   ]
+   ],
+   "modeloEsperado": "dublin-temple-bar"
   },
   {
    "id": "christchurch",
@@ -81,7 +84,8 @@
     "grey limestone Gothic nave with flying buttresses and lancet windows",
     "square crenellated central tower over the crossing",
     "covered Gothic footbridge arching over the street to the Synod Hall tower"
-   ]
+   ],
+   "modeloEsperado": "dublin-christ-church"
   },
   {
    "id": "castelo",
@@ -99,7 +103,8 @@
     "squat round medieval granite tower with battlements and small slit windows",
     "dark wet-grey rubble stone contrasting with the pale ashlar Gothic-revival Chapel Royal beside it",
     "Chapel Royal: pinnacles, pointed windows and carved heads along the walls"
-   ]
+   ],
+   "modeloEsperado": "dublin-record-tower"
   },
   {
    "id": "connolly",
@@ -119,13 +124,14 @@
     "Italianate granite facade with a tall central campanile tower and clock",
     "arcaded ground floor with round-headed arches",
     "symmetrical low wings with balustraded parapet"
-   ]
+   ],
+   "modeloEsperado": "dublin-estacao"
   },
   {
    "id": "guinness",
    "tipo": "marco",
    "nome": "Guinness Storehouse and St James's Gate",
-   "noMapa": "fora do recorte atual: silhueta de expansão a oeste (decisão de posição em t2 #806)",
+   "noMapa": "boxes Guinness Storehouse (-48,59) · recorte jogável · fallback procedural desde #806",
    "busca": [
     "Guinness Storehouse Dublin",
     "St James's Gate Guinness brewery",
@@ -137,13 +143,14 @@
     "seven-storey red-brick and cast-iron Chicago-school block with rows of iron-framed windows",
     "round glass Gravity Bar crowning the roof",
     "St James's Gate: stone archway with large dark gates in the brewery wall"
-   ]
+   ],
+   "modeloEsperado": "dublin-guinness-storehouse"
   },
   {
    "id": "beckett",
    "tipo": "marco",
    "nome": "Samuel Beckett Bridge",
-   "noMapa": "fora do recorte atual: silhueta de expansão a leste no Liffey (decisão de posição em t2 #806)",
+   "noMapa": "boxes Samuel Beckett Bridge (46.5,0) · recorte jogável · fallback procedural desde #806",
    "busca": [
     "Samuel Beckett Bridge Dublin",
     "Samuel Beckett Bridge Liffey",
@@ -155,7 +162,8 @@
     "white curved steel pylon leaning back like an Irish harp",
     "fan of thin white stay cables like harp strings",
     "low flat deck over grey-green water with the Convention Centre behind"
-   ]
+   ],
+   "modeloEsperado": "dublin-samuel-beckett-bridge"
   },
   {
    "id": "casas",

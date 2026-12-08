@@ -84,9 +84,11 @@ Princípio: **reconhecer Dublin sem placa**. Cada marco tem três traços que so
 
 **Orçamento por peça (meta mobile):** ≤ 10 k triângulos por marco (exceção medida e justificada só para Christ Church/Trinity se a silhueta pedir), textura ≤ 1024 px no jogo (Tripo gera 2K; `integrar.mjs`/t2 reduz), frente medida por `scripts/frente.mjs`.
 
-## 5. Roteiro para o executor com Tripo (VPS) — 9 gerações no máximo
+**Revisão t4 (#818):** a tabela acima é a fotografia de t1. Guinness e Samuel já têm fallback no recorte após t2; nenhum GLB foi entregue. Consulte [status consolidado e nomes canônicos](revisao-e-pos-deploy.md) antes de integrar.
 
-Pré-requisito, nesta ordem, **sem pular**: (a) `node ~/.config/tripo/tripo.mjs` responde e o **saldo** cobre 8 marcos + 1 kit pelo custo lido na conta (anotar em `rua.json.tripo.saldoVerificado`); (b) o Caio olhou as pranchas (§2); (c) cada conceito `beauty` foi aprovado pelo Caio (AGENTS.md §5: gasto pago só com conceito aprovado).
+## 5. Roteiro para o executor com Tripo (VPS) — 8 gerações autorizadas no máximo
+
+Pré-requisito, nesta ordem, **sem pular**: (a) `node ~/.config/tripo/tripo.mjs` responde e o **saldo** cobre os até 8 marcos autorizados pelo custo lido na conta (anotar em `rua.json.tripo.saldoVerificado`); (b) o Caio olhou as pranchas (§2); (c) cada conceito `beauty` foi aprovado pelo Caio (AGENTS.md §5: gasto pago só com conceito aprovado).
 
 ```sh
 # 0. copiar o espelho para o vault (uma vez)
@@ -99,13 +101,13 @@ python3 -I scripts/visual/vistas.py ...   # frente|esquerda|costas a partir do s
 scripts/visual/subir.sh <png> <upload_url> <owner_id>         # 3 vistas
 #    multivista HD v3.5, 20–50k faces, textura 2K → anotar task_id em rua.json.tripo.gerado ANTES de pedir a próxima
 node scripts/visual/baixar-tripo.mjs <vault> dublin <peca> <model_id>
-# 3. kit: grade.py + imagem única HD v3.1, 20k  (1 geração para as 6 casas)
+# 3. kit: somente curadoria/conceito por enquanto; geração paga exige autorização separada.
 # 4. integrar (frente medida, sha256, CREDITOS.md com task → model, créditos reais, autor/licença das refs)
-node scripts/visual/integrar.mjs <vault>/arte/cidades/dublin/tripo/<peca>.glb dublin-<peca> "Tripo multivista a partir de conceito diorama (refs Commons: ver rua.json)" "<task_id> → <model_id>" <créditos lidos na conta>
+node scripts/visual/integrar.mjs <vault>/arte/cidades/dublin/tripo/<peca>.glb <slug-canônico-da-tabela-de-revisão> "Tripo multivista a partir de conceito diorama (refs Commons: ver rua.json)" "<task_id> → <model_id>" <créditos lidos na conta>
 #    → JSON com bytes, sha, triângulos (scripts/visual/triangulos.mjs), créditos, frente e tamanho: copiar para a tabela §1
 ```
 
-Regras de parada: **1 geração por marco** (resultado ruim = volta ao conceito, não regenera em série), **zero compra**; saldo insuficiente para o próximo marco = parar e registrar em `01-pendentes.md` do vault. Depois de integrar, t2 (#806) liga `modelo: { nome, giro }` no mapa, e a tabela §1 é preenchida com frente, dimensões, triângulos, disco e SHA256 de cada GLB.
+Regras de parada: **1 geração por marco** (resultado ruim = volta ao conceito, não regenera em série), **zero compra**; saldo insuficiente para o próximo marco = parar e registrar em `01-pendentes.md` do vault. Depois de integrar, a etapa de retomada liga `modelo: { nome, giro }` no mapa, e a tabela §1 é preenchida com frente, dimensões, triângulos, disco e SHA256 de cada GLB.
 
 ## 6. Referências escolhidas (autor e licença)
 

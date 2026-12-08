@@ -258,7 +258,7 @@ describe('mapa de Dublin (recorte espacial, ruas, Liffey, portas e caminhabilida
         expect(box, m.nome).toBeDefined()
         expect(m.modeloAtivo).toBe(box!.modelo?.nome ?? null)
       }
-      expect(m.status).toBe(m.modeloAtivo ? 'glb-integrado' : 'fallback-procedural-pendente-t1')
+      expect(m.status).toBe(m.modeloAtivo ? 'glb-declarado' : 'fallback-procedural-bloqueio-artistico')
     }
   })
 

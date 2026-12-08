@@ -2,7 +2,7 @@
 // kit procedural irlandês/georgiano (fallback explícito dos 8 marcos + casario + Connolly Station),
 // contagem real de triângulos (<= 10.000/marco), LOD, textura de chão <= 1024 px com sha256,
 // manifesto mobile `public/perfis-assets.json` (<= 1024 px), rastreabilidade SHA256 em CREDITOS.md,
-// montagem real em cena via `createView`/`montarEstacoes` ocultando cascas procedurais preservando apoio/lanternas
+// montagem simulada (loader mockado) via `createView`/`montarEstacoes` ocultando cascas procedurais preservando apoio/lanternas
 // e `dispose()` limpo.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -516,16 +516,21 @@ describe('ambiente, textura de chão, horizonte, createView/dispose e zero 404 d
       .map(f => f.replace(/\.glb$/, ''))
     for (const m of MARCOS_DUBLIN) {
       const existe = existsSync(`public/modelos/${m.modeloEsperado}.glb`)
-      expect(Boolean(m.modeloAtivo), `marco ${m.id}: declarado ⇔ arquivo em disco`).toBe(existe)
+      expect(m.modeloAtivo, `marco ${m.id}: slug canônico declarado ⇔ arquivo em disco`).toBe(existe ? m.modeloEsperado : null)
     }
-    for (const nome of new Set([...arquitetonicos, ...glbsDublinEmDisco])) {
+    for (const nome of glbsDublinEmDisco) {
+      expect(arquitetonicos.has(nome), `GLB Dublin órfão: ${nome}`).toBe(true)
+    }
+    for (const nome of arquitetonicos) {
       const arq = `public/modelos/${nome}.glb`
       expect(existsSync(arq), `GLB arquitetônico ausente: ${arq}`).toBe(true)
       const sha = createHash('sha256').update(readFileSync(arq)).digest('hex')
-      expect(creditos, `${nome}.glb sem sha256 ${sha} em CREDITOS.md`).toContain(sha)
+      const linha = creditos.split('\n').find(l => l.startsWith(`| ${nome}.glb |`))
+      expect(linha, `${nome}.glb sem linha própria e sha256 ${sha}`).toContain(sha)
       const geo = inspecionarGeometriaGlbArquivo(arq) as { triangulos: number; drawCalls: number; maxPx: number }
       expect(geo.triangulos, `${nome}.glb sem triângulos`).toBeGreaterThan(0)
       expect(geo.drawCalls, `${nome}.glb sem draw calls`).toBeGreaterThan(0)
+      if (nome.startsWith('dublin-')) expect(geo.maxPx, `${nome}.glb sem textura embutida`).toBeGreaterThan(0)
       expect(geo.triangulos, `${nome}.glb acima de 10.000 triângulos`).toBeLessThanOrEqual(MAX_TRIS_MARCO)
       const entry = porChave.get(`modelo:${nome}`)
       expect(entry, `${nome}.glb ausente no manifesto mobile`).toBeDefined()
@@ -533,7 +538,7 @@ describe('ambiente, textura de chão, horizonte, createView/dispose e zero 404 d
     }
   })
 
-  it('createView monta dublinMapa real, solicita GLBs declarados, registra lanternas e faz dispose() limpo', async () => {
+  it('createView com loader simulado monta dublinMapa, solicita apenas GLBs declarados e descarta a cena', async () => {
     const ctx = new Proxy({}, { get: () => () => {} })
     vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
     vi.stubGlobal('window', { devicePixelRatio: 1, innerWidth: 1280, innerHeight: 720 })
@@ -566,14 +571,14 @@ describe('ambiente, textura de chão, horizonte, createView/dispose e zero 404 d
     expect(regs.disposeAmbiente).toBe(1)
   })
 
-  it('troca GLB completa dos 8 marcos + kitCasas georgiano em createView/montarEstacoes oculta cascas e preserva água, lanternas e fallback', async () => {
+  it('SIMULAÇÃO (sem GLBs reais): 8 marcos + kitCasas ocultam cascas e preservam água, lanternas e fallback', async () => {
     const ctx = new Proxy({}, { get: () => () => {} })
     vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
     vi.stubGlobal('window', { devicePixelRatio: 1, innerWidth: 1280, innerHeight: 720 })
     const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
 
     const porNome = new Map(MARCOS_DUBLIN.filter(m => m.origem === 'box').map(m => [m.nome, m.modeloEsperado]))
-    const mapaComGlbs: MapData = {
+    const mapaSimulado: MapData = {
       ...dublinMapa,
       kitCasas: ['dublin-casa1', 'dublin-casa2'],
       boxes: dublinMapa.boxes.map(box => (box.name && porNome.has(box.name)
@@ -581,19 +586,21 @@ describe('ambiente, textura de chão, horizonte, createView/dispose e zero 404 d
         : box)),
     }
 
+    expect(porNome.size).toBe(7)
+    expect(mapaSimulado.boxes.filter(b => b.modelo && porNome.has(b.name ?? ''))).toHaveLength(7)
     const modeloEstAnterior = ESTACAO_VISUAL_DUBLIN.modelo
     const frenteEstAnterior = ESTACAO_VISUAL_DUBLIN.frenteModelo
     try {
       ESTACAO_VISUAL_DUBLIN.modelo = 'dublin-estacao'
       ESTACAO_VISUAL_DUBLIN.frenteModelo = '+x'
 
-      const view = createView(canvas, mapaComGlbs, dublin, [], { ondas: false, aguardarCriticos: false })
+      const view = createView(canvas, mapaSimulado, dublin, [], { ondas: false, aguardarCriticos: false })
       await view.ready
-      const g = newGame(dublin, mapaComGlbs, 'A1', { now: 1000 })
+      const g = newGame(dublin, mapaSimulado, 'A1', { now: 1000 })
       view.draw(g, 1 / 30)
 
       const streetRoot = regs.scene!.getObjectByName('street-root')!
-      // 1) Todos os 7 marcos de caixa foram carregados via `marco`, adicionados ao grafo 3D e ocultaram sua casca procedural
+      // 1) Os 7 grupos sintéticos retornados pelo mock de marco ocultam a casca procedural.
       for (const [nomeBox, slugGlb] of porNome.entries()) {
         expect(regs.marcosPedidos.some(p => p.nome === slugGlb), `pedido ${slugGlb}`).toBe(true)
         expect(streetRoot.getObjectByName(`marco-modelo:${slugGlb}`), `montado ${slugGlb}`).toBeTruthy()
@@ -636,7 +643,7 @@ describe('ambiente, textura de chão, horizonte, createView/dispose e zero 404 d
       expect(estGrupo.getObjectByName('placa-estacao')!.visible).toBe(true)
 
       // 3) Casario georgiano (`kitCasas`): todas as caixas georgianas sem nome receberam modelos e ocultaram a casca procedural
-      const comuns = casasComuns(mapaComGlbs)
+      const comuns = casasComuns(mapaSimulado)
       expect(regs.casasPedidas.length).toBeGreaterThanOrEqual(comuns.length)
       for (const c of comuns) {
         const cascaCasa = streetRoot.getObjectByName(`casca:${c.kind}@${c.x},${c.z}`)!
@@ -645,14 +652,22 @@ describe('ambiente, textura de chão, horizonte, createView/dispose e zero 404 d
         cascaCasa.traverse(o => { if (o !== cascaCasa && !(o as THREE.Group).isGroup && o.visible) visiveis++ })
         expect(visiveis, `casca georgiana ainda visível em (${c.x},${c.z})`).toBe(0)
       }
+      const amostra = streetRoot.getObjectByName('malha-glb:dublin-hapenny-bridge') as THREE.Mesh
+      const descartarGeo = vi.spyOn(amostra.geometry, 'dispose')
+      const descartarMat = vi.spyOn(amostra.material as THREE.Material, 'dispose')
       expect(() => view.dispose()).not.toThrow()
+      expect(streetRoot.children).toHaveLength(0)
+      expect(descartarGeo).toHaveBeenCalledTimes(1)
+      expect(descartarMat).toHaveBeenCalledTimes(1)
+      view.dispose()
+      expect(descartarGeo).toHaveBeenCalledTimes(1)
 
       // 4) Fallback explícito: se um GLB falhar/retornar null, a casca procedural permanece visível (sem buraco na cena)
       regs.marcosPedidos = []
       regs.casasPedidas = []
       regs.falharMarcos.add('dublin-hapenny-bridge')
       regs.falharMarcos.add('dublin-estacao')
-      const viewFallback = createView(canvas, mapaComGlbs, dublin, [], { ondas: false, aguardarCriticos: false })
+      const viewFallback = createView(canvas, mapaSimulado, dublin, [], { ondas: false, aguardarCriticos: false })
       await viewFallback.ready
       viewFallback.draw(g, 1 / 30)
       const rootFb = regs.scene!.getObjectByName('street-root')!
