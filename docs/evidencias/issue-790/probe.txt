@@ -1,0 +1,28 @@
+# #790 — Sonda direta: AM_SAYYID (local e API)
+versao: arz-2026.12.5 exige: arz.can.pedir-comida, arz.lex.شاي
+
+## Pedidos que devem vender (shai, 150)
+PASS "عايز شاي" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "عايزة شاي" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "عايز كوباية شاي" itens= ["arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "شاي لو سمحت" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "واحد شاي" itens= ["arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "عايز شاي، شكرا" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "ayiz shay" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "3ayiz shai" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "3ayiz shay" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "shai law samaht" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "shai law sama7t" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+PASS "ʿāyiz šāy" itens= ["arz.can.pedir-comida"] local= {"item":"shai","preco":150,"pt":"copo de chá"} api= {"item":"shai","preco":150,"pt":"copo de chá"}
+Total vendas OK: 12/12
+
+## Recusas no modo local (venda: null)
+PASS "عايز" itens= [] local.acao= oferecer_item local.sentido= "pediu copo de chá" venda= null
+PASS "مش عايز شاي" itens= ["arz.can.pedir-comida","arz.lex.شاي"] local.acao= nenhuma local.sentido= "perguntou sobre chá" venda= null
+PASS "إيه ده؟ شاي؟" itens= ["arz.lex.شاي"] local.acao= nenhuma local.sentido= "perguntou sobre chá" venda= null
+PASS "بكام الشاي؟" itens= ["arz.lex.شاي"] local.acao= nenhuma local.sentido= "perguntou sobre chá" venda= null
+PASS "quero um chá" itens= [] local.acao= nenhuma local.sentido= "perguntou sobre chá" venda= null
+PASS "عايز قهوة" itens= [] local.acao= nenhuma local.sentido= "perguntou sobre café (a bebida e o lugar)" venda= null
+PASS "I say hello" itens= [] local.acao= nenhuma local.sentido= "algo que o modo local não entende" venda= null
+PASS "شايف" itens= [] local.acao= nenhuma local.sentido= "algo que o modo local não entende" venda= null
+Total recusas OK: 8/8
