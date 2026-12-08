@@ -20,4 +20,5 @@ export const CARTOES_CHEGADA: Record<string, CartaoChegada> = {
   kyoto: { cityId: 'kyoto', cidade: 'Kyoto · rua do templo', lang: 'ja', estacao: '京都駅', estacaoPt: 'estação de Kyoto (Kyōto-eki)' },
   cairo: { cityId: 'cairo', cidade: "Cairo · Shari' al-Muizz", lang: 'arz', estacao: 'محطة مصر', estacaoPt: 'estação Ramsés (Maḥaṭṭet Maṣr)' },
   xian: { cityId: 'xian', cidade: "Xi'an · Beiyuanmen", lang: 'zh', estacao: '西安站', estacaoPt: "estação de Xi'an (Xī'ān zhàn)" },
+  dublin: { cityId: 'dublin', cidade: 'Dublin · Liffey', lang: 'en', estacao: 'Connolly Station', estacaoPt: 'estação Connolly de Dublin' },
 }

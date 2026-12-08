@@ -4,6 +4,7 @@
 // `audioLine` só é declarado quando casa com fala real gravada; aqui nenhuma dica o declara,
 // então a UI nunca habilita áudio sem clipe real no manifesto.
 import type { DicaViagem } from '../core/dicas-viagem.ts'
+import { DICAS_VIAGEM_DUBLIN } from './dublin-dicas.ts'
 
 export const DICAS_VIAGEM: readonly DicaViagem[] = [
   // ── Freiburg · alemão (de) ─────────────────────────────────────────────
@@ -75,4 +76,6 @@ export const DICAS_VIAGEM: readonly DicaViagem[] = [
   { id: 'zh-b1-chengqiang', cityId: 'xian', lang: 'zh', level: 'B1', phrase: '西安站对面就是古城墙，出站就能看见。', reading: 'Xī’ān zhàn duìmiàn jiù shì gǔ chéngqiáng, chū zhàn jiù néng kànjiàn.', pt: 'Em frente à estação de Xi’an fica a antiga muralha; ao sair já dá para ver.', context: 'Descrever a muralha em frente à 西安站.' },
   { id: 'zh-b1-pingmu', cityId: 'xian', lang: 'zh', level: 'B1', phrase: '看发车屏幕就能知道下一班车什么时候开。', reading: 'Kàn fāchē píngmù jiù néng zhīdào xià yì bān chē shénme shíhou kāi.', pt: 'Olhando a tela de partidas dá para saber quando sai o próximo trem.', context: 'Ler o painel da estação.', vocab: { term: '发车屏幕', pt: 'tela de partidas' } },
   { id: 'zh-b1-yanse', cityId: 'xian', lang: 'zh', level: 'B1', phrase: '站内换乘按颜色分区，跟着指示走就不会迷路。', reading: 'Zhàn nèi huànchéng àn yánsè fēnqū, gēnzhe zhǐshì zǒu jiù bú huì mílù.', pt: 'As transferências dentro da estação são divididas por cores; seguindo as indicações você não se perde.', context: 'Seguir a sinalização por cores.' },
+  // Dublin (#674/#683): 12 dicas em inglês da Connolly Station.
+  ...DICAS_VIAGEM_DUBLIN,
 ]

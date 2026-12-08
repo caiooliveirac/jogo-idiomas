@@ -114,6 +114,32 @@
         "scripts/dados/lemas-zh.txt"
       ]
     },
+    "cidade:dublin": {
+      "paralelo": true,
+      "idiomas": [
+        "en"
+      ],
+      "arquivos": [
+        "src/content/dublin.ts",
+        "src/content/dublin-*",
+        "src/content/dublin-*/**",
+        "src/content/conversa/dublin.ts",
+        "src/content/data/dublin-*",
+        "src/content/multidao-dublin.ts",
+        "src/**/dublin.test.ts",
+        "src/**/dublin-*.test.ts",
+        "server/dublin-*.test.ts",
+        "public/voz/manifest/dublin.json",
+        "public/modelos/dublin-*",
+        "public/modelos/dublin/**",
+        "public/texturas/chao_dublin.*",
+        "src/content/curriculo/en.ts",
+        "src/core/conversa/idiomas/en.ts",
+        "docs/curriculo/matriz-en.md",
+        "scripts/dados/regua/en.json",
+        "scripts/dados/freq-en.txt"
+      ]
+    },
     "cidade:cairo": {
       "paralelo": true,
       "idiomas": [
