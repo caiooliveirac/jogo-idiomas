@@ -95,7 +95,7 @@ dist/assets/three-zOK7ew-1.js            793.18 kB │ gzip: 224.40 kB
 dist/assets/input-I7pEnQmI.js          1,170.95 kB │ gzip: 378.08 kB
 dist/assets/main-B72cO8jF.js           1,589.52 kB │ gzip: 448.91 kB
 
-[plugin builtin:vite-reporter] 
+[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 900 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
