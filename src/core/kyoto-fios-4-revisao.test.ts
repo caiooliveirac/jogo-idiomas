@@ -99,7 +99,7 @@ describe('Kyoto: quatro fios, invariantes', () => {
           expect(r!.at(-1)).toBe(({ '。': '.', '！': '!', '？': '?' } as Record<string, string>)[de.at(-1)!])
         }
         for (const id of d.curriculo!.filter(i => !i.startsWith('ja.lex.'))) {
-          const fs = CURRICULOS.ja.itens.find(i => i.id === id)!.formas.flatMap(f => f.split(/[〜~…]+/u)).filter(Boolean)
+          const fs = CURRICULOS.ja.itens.find(i => i.id === id)!.formas!.flatMap(f => f.split(/[〜~…]+/u)).filter(Boolean)
           expect(d.choices.filter(c => c.ok).some(c => [c.de, ...(c.producoes ?? [])].some(t => fs.some(f => contemFragmento(t, f)))), `${level} ${node} ${id}`).toBe(true)
         }
       }
