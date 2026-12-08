@@ -448,4 +448,3 @@ describe('voz E2E #761 — HTTP local, provedores e hardware SIMULADOS', () => {
     for (const npc of ['lena', 'hug']) expect(rotaConversaDaUrl(new URLSearchParams(`cidade=freiburg&nivel=A1&conversa=${npc}&voz=1&teste=1`), MUNDO.fichas.freiburg)).toEqual({ npc, nivel: 'A1', voz: true, teste: true })
   })
 })
-
