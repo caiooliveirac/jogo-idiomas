@@ -3,7 +3,7 @@
 // contrato declarativo de interações por interface, persistência sanitizada e validação estrutural.
 import { escala } from './escala.ts'
 import type { Side, Solid } from './entrada.ts'
-import { capituloAtual, type Game, type State } from './game.ts'
+import { capituloAtual, npcPos, type Game, type State } from './game.ts'
 import { dist, isBlocked, walkingRoute, type MapData } from './map.ts'
 import { ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
@@ -485,14 +485,16 @@ export function interiorNpcPosition(npc: InteriorNpcDef, workClock: number): Int
     : { x: npc.at.x + offset, z: npc.at.z }
   const velocidade = w.velocidade * scale
   const atNegative = offset < 0
-  const place = npc.work.places
+  // parada no meio do balcão (vitrine): olha para a frente da loja, rótulo próprio para o gesto
+  const noMeio = w.posto === 'vitrine'
+  const place = noMeio ? 'vitrine' : npc.work.places
     ? (atNegative ? npc.work.places.negative : npc.work.places.positive)
     : undefined
   const moving = w.sentido !== 0 && velocidade > 0.12
   const moveFacing = npc.work.axis === 'z'
     ? Math.atan2(0, w.sentido)
     : Math.atan2(w.sentido, 0)
-  const idleFacing = atNegative
+  const idleFacing = noMeio ? npc.facing : atNegative
     ? (npc.work.facingNegative ?? npc.facing)
     : (npc.work.facingPositive ?? npc.facing)
   return {
@@ -677,7 +679,7 @@ function nearestStreetTriggerId(g: Game, at: Vec): string | null {
       if (d < STREET_TALK_RADIUS && (!bestAny || d < bestAny.d)) bestAny = { id: npc.id, d }
       continue
     }
-    const d = dist(at, npc.at)
+    const d = dist(at, npcPos(g, npc.id))
     if (d >= STREET_TALK_RADIUS) continue
     const activeFirst = Boolean(npc.node && !(npc.done && s.flags.includes(npc.done)))
     const activeChapter = Boolean(npc.capitulos?.some(c => matchesFlag(s, c.if) && !s.flags.includes(c.done)))

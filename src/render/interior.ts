@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { comportamento, sementeDe, type Comportamento, type Gesto } from '../core/comportamento.ts'
 import { sideAngle, type Side, type Solid } from '../core/entrada.ts'
 import { escala } from '../core/escala.ts'
-import { rotina, trabalho } from '../core/trabalho.ts'
+import { interiorNpcPosition, type InteriorNpcDef as NpcInternoNucleo } from '../core/interiores.ts'
 import type { NpcDef, Vec } from '../core/types.ts'
 import { elenco, type Papel } from '../content/elenco.ts'
 import { animador, type Animar } from './animador.ts'
@@ -128,6 +128,8 @@ export interface InteriorUpdateContext {
   player: Vec
   phase: string
   talking: string | null
+  /** morador na conversa livre aberta (main.ts → State.conversaCom) */
+  conversaCom?: string | null
 }
 
 export interface InteriorBuildOptions {
@@ -1246,12 +1248,15 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     bread: THREE.Mesh | null
     defaultFacing: number
     shelfLeft: boolean
+    /** o mesmo NPC no formato do núcleo (`interiorNpcPosition`), para a pose sair idêntica à de npcPos */
+    nucleo: NpcInternoNucleo
   }[] = []
 
   for (const n of def.npcs) {
     const npcGroup = new THREE.Group()
     npcGroup.name = `interior-npc:${n.id}`
-    const actor = person(n.color, n.scale ?? 1, n.apron)
+    const semente = sementeDe(`${def.id}:${n.id}`)
+    const actor = person(n.color, n.scale ?? 1, n.apron, semente)
     const defaultFacing = n.facing ?? Math.atan2(room.cx - n.at.x, room.cz - n.at.z)
     npcGroup.position.set(n.at.x, 0, n.at.z)
     npcGroup.rotation.y = defaultFacing
@@ -1288,11 +1293,13 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
       const dRight = Math.hypot((n.at.x + 1.2) - shelfFixture.solid.x, n.at.z - shelfFixture.solid.z)
       shelfLeft = dLeft <= dRight
     }
-    npcControllers.push({ runtime, stride: actor.stride, bread, defaultFacing, shelfLeft })
+    const nucleo: NpcInternoNucleo = { id: n.id, who: n.who, name: n.id, at: n.at, facing: n.facing ?? defaultFacing, color: n.color,
+      work: typeof n.work === 'object' ? n.work : { axis: 'x' } }
+    npcControllers.push({ runtime, stride: actor.stride, bread, defaultFacing, shelfLeft, nucleo })
 
     if (n.modelo) {
       const mao = objetoMaoDe(n)
-      const loadNpc = loadActor(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [])
+      const loadNpc = loadActor(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], undefined, semente)
         .then(a => {
           if (!a) return
           if (disposed) { disposeActorSkeletons(a); return }
@@ -1312,32 +1319,33 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     for (const ctrl of npcControllers) {
       const { runtime, stride, bread, defaultFacing, shelfLeft } = ctrl
       const n = runtime.def
-      const talking = ctx.phase === 'dialogo' && ctx.talking === n.id
+      // diálogo de cena ou conversa livre: para, vira para o jogador e retoma do mesmo ponto (workClock não corre)
+      const talking = (ctx.phase === 'dialogo' && ctx.talking === n.id) || ctx.conversaCom === n.id
       if (n.work) {
         const workCfg = typeof n.work === 'object' ? n.work : null
-        const w = trabalho(n.at, ctx.workClock)
-        const scale = workCfg?.span && Number.isFinite(workCfg.span) && workCfg.span > 0
-          ? workCfg.span / rotina.meiaVolta
-          : 1
-        const offset = (w.pos.x - n.at.x) * scale
-        const wx = workCfg?.axis === 'z' ? n.at.x : n.at.x + offset
-        const wz = workCfg?.axis === 'z' ? n.at.z + offset : n.at.z
-        const velocidade = w.velocidade * scale
+        // circulação de trabalho do núcleo (estante → vitrine → balcão): a mesma posição que npcPos usa para abordar
+        const pose = interiorNpcPosition(ctrl.nucleo, ctx.workClock)
+        const w = { sentido: pose.sentido }
+        const wx = pose.pos.x, wz = pose.pos.z
+        const velocidade = pose.velocidade
+        const offset = workCfg?.axis === 'z' ? wz - n.at.z : wx - n.at.x
         const delta = Math.hypot(wx - runtime.group.position.x, wz - runtime.group.position.z)
         runtime.group.position.set(wx, 0, wz)
         const andando = !talking && w.sentido !== 0 && velocidade > 0.12
         const atNegative = offset < 0
-        const atShelf = workCfg?.places
+        const noMeio = pose.place === 'vitrine'
+        const atShelf = !noMeio && (workCfg?.places
           ? (atNegative ? workCfg.places.negative === 'estante' : workCfg.places.positive === 'estante')
-          : (shelfLeft ? offset < 0 : offset > 0)
-        const lugar = workCfg?.places
-          ? (atNegative ? workCfg.places.negative : workCfg.places.positive)
-          : (atShelf ? 'estante' : 'balcao')
+          : (shelfLeft ? offset < 0 : offset > 0))
+        const lugar = pose.place ?? (atShelf ? 'estante' : 'balcao')
         let alvo: number
         if (talking) {
           alvo = Math.atan2(ctx.player.x - wx, ctx.player.z - wz)
         } else if (andando) {
           alvo = workCfg?.axis === 'z' ? Math.atan2(0, w.sentido) : Math.atan2(w.sentido, 0)
+        } else if (noMeio) {
+          // parada rápida no meio: confere a vitrine/o balcão de frente para a loja
+          alvo = counterFixture ? Math.atan2(counterFixture.solid.x - wx, counterFixture.solid.z - wz) : pose.facing
         } else if (workCfg && atNegative && workCfg.facingNegative !== undefined) {
           alvo = workCfg.facingNegative
         } else if (workCfg && !atNegative && workCfg.facingPositive !== undefined) {

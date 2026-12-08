@@ -81,7 +81,8 @@ function escolher(g: Game, trecho: string) {
 }
 function sair(g: Game) {
   if (activeInterior(g)) exitInterior(g)
-  g.state.player = { x: 0, z: -10.5 }
+  // ponto neutro fora das rondas (Colin pedala em z = -10.5 entre x = -24 e 38)
+  g.state.player = { x: -35, z: -10.5 }
   for (let i = 0; i < 40; i++) step(g, 0.1)
 }
 

@@ -1,6 +1,6 @@
 // Enredo de Freiburg, capítulo 1 (vault roteiro/enredo-freiburg.md): moradores que se lembram uns dos outros.
 import { describe, expect, it } from 'vitest'
-import { choose, has, newGame, openDialogNode, setTarget, step, visibleChoices, type Game } from './game.ts'
+import { choose, has, newGame, npcPos, openDialogNode, setTarget, step, visibleChoices, type Game } from './game.ts'
 import { enterInterior, executeInteriorAction, exitInterior, interiorNpcPosition, nearbyInteriorAction, activeInterior } from './interiores.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
@@ -15,7 +15,8 @@ function irAte(g: Game, p: Vec) {
 }
 /** Chega ao lado do morador (sem cruzar a Lena do barquinho, que tem prioridade no motor). */
 function chegar(g: Game, id: string) {
-  const p = at(id)
+  // quem faz ronda ou circula no trabalho está onde a rotina viva diz (núcleo), não na âncora `at`
+  const p = npcPos(g, id)
   g.state.player = { x: p.x + 1.2, z: p.z }
   g.state.target = null
   g.state.closedNear = null // como quem se afastou e voltou

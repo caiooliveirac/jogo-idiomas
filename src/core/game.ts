@@ -11,6 +11,9 @@ import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, LevelTuning, Line, MotifCue, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, trilhaDoMapa, walkingRoute, type MapData } from './map.ts'
+import { misturar, rotinaRonda, type EstadoRotina } from './ronda.ts'
+import { trabalhoRotina } from './trabalho.ts'
+import { sementeDe } from './comportamento.ts'
 import { atividadesDe, FASES_ATIVIDADE, type AtividadeDef, type AtividadeRuntime, type BarraAtividade, type HostAtividade, type InteracaoAtividade, type PoseAtividadeNpc, type ProgressoAtividade, type StatusNpcAtividade, type VisualAtividade } from './atividades/index.ts'
 import { dicaGuiada } from './atividades/correnteza.ts'
 import { comercioDoEfeito, concluirCompra, limparPedidoParcial, logDoItem, precoComercio } from './comercio.ts'
@@ -70,8 +73,14 @@ export interface State {
   route: Vec[]
   /** Posição viva dos moradores conduzidos por atividades (id → ponto). */
   posAtividade: Record<string, Vec>
-  /** Relógio de trabalho (não corre durante o diálogo): rotinas `work` e interiores (core/trabalho.ts). */
+  /** Relógio de trabalho (não corre durante o diálogo nem na conversa livre): rotinas `work` e interiores (core/trabalho.ts). */
   workClock: number
+  /** Fase da rotina dos moradores nesta entrada (derivada de `clockBase`/`jogoBase`; não vai para o save). */
+  rotinaFase?: number
+  /** Segundos que cada morador passou parado conversando (o relógio da rotina dele não corre nesse tempo). */
+  npcPausa?: Record<string, number>
+  /** Morador na conversa livre aberta agora (main.ts): para, olha para o jogador e retoma depois do mesmo ponto. */
+  conversaCom?: string | null
   boat: BoatEvent
   node: string | null
   shown: Line[]
@@ -319,6 +328,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     state: {
       level, phase: 'explorar', t: 0,
       player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], posAtividade: {}, workClock: 0,
+      rotinaFase: faseDeEntrada(clockBase, memory.relogio ?? clockBase), npcPausa: {}, conversaCom: null,
       boat: 'antes', node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
       boats: [], carrying: false, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
@@ -573,7 +583,49 @@ export function consultWord(g: Game, termo: string, fonte: VocabSource, contexto
   return e
 }
 
-/** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, posição viva da atividade ou `at`). */
+/** Fase (s) da rotina numa entrada: relógios diferentes põem os moradores em pontos e fases diferentes. */
+export function faseDeEntrada(clockBase: number, jogoBase: number): number {
+  return 1 + misturar(Math.floor(clockBase / 1000), Math.floor(jogoBase / 1000), clockBase % 1000) % 86_400
+}
+
+/** Relógio da rotina de um morador: tempo de jogo, menos o tempo conversando, mais a fase da entrada. */
+export function relogioRotina(s: Pick<State, 't' | 'rotinaFase' | 'npcPausa'>, id: string): number {
+  const semente = sementeDe(id)
+  const fase = s.rotinaFase ? misturar(s.rotinaFase, semente) % 3_600 : 0
+  return s.t - (s.npcPausa?.[id] ?? 0) + semente % 97 + fase
+}
+
+/**
+ * Rotina viva de um morador (fonte única: `npcPos`, painel, HUD, descobertas e cena leem daqui).
+ * null = morador plantado (sem `ronda` nem circulação de trabalho) ou fora da cidade/interior atual.
+ */
+export function npcRotina(g: Game, id: string): EstadoRotina | null {
+  const s = g.state
+  const interior = activeInterior(g)
+  if (interior) {
+    const inpc = interior.npcs.find(n => n.id === id)
+    if (!inpc?.work) return null
+    const p = interiorNpcPosition(inpc, s.workClock)
+    const olhar = { x: Math.sin(p.facing), z: Math.cos(p.facing) }
+    const andando = p.velocidade > 0.12
+    return {
+      pos: p.pos, velocidade: p.velocidade, dir: andando ? olhar : { x: 0, z: 0 }, olhar, lugar: p.place,
+      parado: andando ? 0 : 1, resta: 0, andando, ponto: 0, destino: 0, fase: 0,
+    }
+  }
+  const n = g.city.npcs.find(x => x.id === id)
+  if (!n) return null
+  if (n.ronda) return rotinaRonda(n.ronda, relogioRotina(s, id), sementeDe(id))
+  if (n.work && n.rotinaTrabalho) return trabalhoRotina(n.rotinaTrabalho, relogioRotina(s, id), sementeDe(id))
+  return null
+}
+
+/** Quem está conversando com o jogador agora (diálogo de cena ou conversa livre aberta em main.ts). */
+export function interlocutor(s: State): string | null {
+  return s.phase === 'dialogo' && s.talking ? s.talking : s.conversaCom ?? null
+}
+
+/** Onde está um morador ou ponto de exploração agora (no interior devolve o NPC/alvo interno; na rua, posição viva da atividade, rotina ou `at`). */
 export function npcPos(g: Game, id: string): Vec {
   const interior = activeInterior(g)
   if (interior) {
@@ -584,8 +636,10 @@ export function npcPos(g: Game, id: string): Vec {
     return g.state.player
   }
   const a = atividadeDe(g, id)
-  const viva = a?.rt.npcPos(g, a.def, id)
-  if (viva) return viva
+  const vivaAtiv = a?.rt.npcPos(g, a.def, id)
+  if (vivaAtiv) return vivaAtiv
+  const viva = npcRotina(g, id)
+  if (viva) return viva.pos
   return g.city.npcs.find(n => n.id === id)?.at
     ?? g.city.spots?.find(sp => sp.id === id)?.at
     ?? g.state.player
@@ -741,7 +795,9 @@ function rememberAttempt(s: State) {
 function conversar(g: Game, node: string, quem: string, flags: string[] = []): boolean {
   const s = g.state
   const destino = s.route.at(-1) ?? s.target // destino final da rota, não o próximo ponto do caminho
-  const indo = Boolean(destino) && dist(destino!, npcPos(g, quem)) < TALK_RADIUS
+  // Quem anda (ronda) cruza destinos alheios: só conta como "indo até ele" o foco ou o toque em cima dele.
+  const anda = s.activeNpcFocus !== quem && Boolean(g.city.npcs.find(n => n.id === quem)?.ronda) && !activeInterior(g)
+  const indo = Boolean(destino) && dist(destino!, npcPos(g, quem)) < (anda ? 1.6 : TALK_RADIUS)
   if (destino && !indo) return false // passando a caminho de outro lugar: não para ninguém
   if (!s.modoConvite || indo) {
     for (const f of flags) flag(s, f)
@@ -1505,7 +1561,12 @@ export function step(g: Game, dt: number) {
   const interior = activeInterior(g)
   const navMap = interior ? interiorMapData(interior) : m
   s.t += dt
-  if (s.phase !== 'dialogo') s.workClock += dt
+  // relógio do trabalho (interior): não corre no diálogo de cena nem na conversa livre (sem salto ao retomar)
+  if (s.phase !== 'dialogo' && !s.conversaCom) s.workClock += dt
+  // Quem conversa (diálogo de cena ou conversa livre) para com o jogador: só o relógio da rotina dele
+  // fica parado (retoma do mesmo ponto).
+  const pausado = interlocutor(s)
+  if (pausado) { const p = s.npcPausa ??= {}; p[pausado] = (p[pausado] ?? 0) + dt }
   passo(g, dt, interior, navMap)
 }
 
@@ -1592,21 +1653,63 @@ export function ambientStep(g: Game): boolean {
   return true
 }
 
+// Perseguição suave (só sessão): indo ao encontro de um morador que anda, a rota acompanha a posição viva dele.
+const perseguicao = new WeakMap<Game, { id: string | null; destino: Vec | null; ate: number }>()
+const PERSEGUIR_A_CADA = 0.8
+
+/** Morador em movimento que o jogador está indo encontrar (foco ou destino tocado nele), ou null. */
+export function npcPerseguido(g: Game): string | null {
+  return perseguicao.get(g)?.id ?? null
+}
+
+function perseguirStep(g: Game) {
+  const s = g.state
+  if (s.pilotando) return
+  const destino = s.route.at(-1) ?? s.target
+  const p = perseguicao.get(g) ?? { id: null, destino: null, ate: 0 }
+  perseguicao.set(g, p)
+  const anda = (id: string) => Boolean(npcRotina(g, id))
+  if (destino && destino !== p.destino) {
+    // Destino novo: vale perseguir se é o morador em foco ou se o toque caiu em cima de quem anda.
+    const foco = s.activeNpcFocus && anda(s.activeNpcFocus) && dist(destino, npcPos(g, s.activeNpcFocus)) < TALK_RADIUS ? s.activeNpcFocus : null
+    // Sem foco, só quem anda de verdade (ronda) e só com o toque em cima dele (não um destino vizinho).
+    p.id = foco ?? g.city.npcs.find(n => n.ronda && dist(destino, npcPos(g, n.id)) < 1.0)?.id ?? null
+    p.destino = destino
+  }
+  if (!p.id) return
+  // Já conversou, trocou de foco ou largou a rota (andando à mão): para de perseguir.
+  if (s.closedNear === p.id || (s.activeNpcFocus && s.activeNpcFocus !== p.id) || (!destino && s.activeNpcFocus !== p.id)) { p.id = null; return }
+  const alvo = npcPos(g, p.id)
+  if (dist(s.player, alvo) < TALK_RADIUS * 0.8) return
+  if (destino && dist(destino, alvo) < 1.5) return
+  if (s.t < p.ate) return
+  p.ate = s.t + PERSEGUIR_A_CADA
+  walkTo(g, alvo)
+  p.destino = s.route.at(-1) ?? s.target
+}
+
 function exploreStep(g: Game, dt: number) {
   const s = g.state, m = g.map
   const near = (p: Vec) => dist(s.player, p) < TALK_RADIUS
   s.atStation = (m.stations ?? []).find(st => near(st.at))?.id ?? null
   ambientStep(g)
+  perseguirStep(g)
   s.convite = null
   const host = hostAtividade(g)
   for (const { def, rt } of ativs(g)) if (rt.explorar(host, def, dt)) return
   // Moradores genéricos (storylets declarativos ou `node`/`done` legados): chegar perto oferece a
   // conversa (convite); quem só passa a caminho de outro lugar não é parado.
-  for (const n of g.city.npcs) {
+  // Quem está mais perto do jogador tem a vez (com rondas, dois moradores podem cruzar o mesmo ponto).
+  const pertos = g.city.npcs
+    .map(n => ({ n, d: dist(s.player, npcPos(g, n.id)) }))
+    .filter(x => x.d < TALK_RADIUS)
+    .sort((a, b) => a.d - b.d)
+    .map(x => x.n)
+  for (const n of pertos) {
     if (s.convite) break
     // Morador conduzido por atividade: a atividade decide quando conversa.
     if (atividadeDe(g, n.id)) continue
-    if (s.closedNear === n.id || !near(n.at)) continue
+    if (s.closedNear === n.id) continue
     if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
     // Atividade em curso (perseguição, devolução): ninguém mais interrompe (só quem o jogador escolheu).
     if (s.activeNpcFocus !== n.id && atividadeOcupada(g)) continue
@@ -1615,7 +1718,8 @@ function exploreStep(g: Game, dt: number) {
       // Quem também mora num interior (ex.: o vendedor atrás do balcão) vive os capítulos seguintes lá dentro.
       if (n.capitulos?.length && nodeId !== n.node && g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))) continue
       if (conversar(g, nodeId, n.id)) return
-      break
+      // quem só passou perto (ronda) não tira a vez de quem o jogador ia encontrar
+      continue
     }
     // Conversa sem missão (base de conhecimento) só quando o jogador escolheu ir até o morador.
     if (s.freeExplore && s.activeNpcFocus === n.id && npcHasKnowledge(g, n.id)) {
@@ -1664,6 +1768,8 @@ const guidedNpcObjective = (g: Game, n: Game['city']['npcs'][number]) => {
   return !pureStorylet && pendingNpcObjective(g, n)
 }
 
+const withNpcPos = (g: Game, n: { id: string } | undefined): Vec | undefined => (n ? npcPos(g, n.id) : undefined)
+
 /** Onde está o que importa agora (seta de A1, câmera do robô, foco do quadro de escolhas). */
 export function objectivePos(g: Game): Vec | null {
   const s = g.state, m = g.map
@@ -1672,7 +1778,7 @@ export function objectivePos(g: Game): Vec | null {
     const pendingNpc = interior.npcs.find(n =>
       n.interaction?.kind === 'dialog' && !(n.interaction.doneFlag && has(s, n.interaction.doneFlag)),
     )
-    if (pendingNpc) return interiorNpcPosition(pendingNpc, s.workClock).pos
+    if (pendingNpc) return npcPos(g, pendingNpc.id)
     return { ...interior.exit.at }
   }
   const lista = ativs(g)
@@ -1686,7 +1792,7 @@ export function objectivePos(g: Game): Vec | null {
   if (s.freeExplore) return null
   // Cidade com atividade guiada: a atividade conduz o começo (ex.: o pedido de ajuda e a missão parceira).
   if (lista.length) return lista[0].rt.objetivo(g, lista[0].def) ?? null
-  return g.city.npcs.find(n => guidedNpcObjective(g, n))?.at
+  return withNpcPos(g, g.city.npcs.find(n => guidedNpcObjective(g, n)))
     ?? g.city.spots?.find(sp => !sp.opcional && !(sp.doneFlag && s.flags.includes(sp.doneFlag)) && sp.entries.some(e => has(s, e.if)))?.at
     ?? m.stations?.[0]?.at
     ?? null

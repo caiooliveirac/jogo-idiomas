@@ -1,9 +1,8 @@
 // Motor declarativo de desafios de descoberta de informação (sem DOM, three.js, áudio ou rede).
 // Regras 2, 3, 4, 9, 10 e 12: zero hardcoding de personagem, cidade ou ID de descoberta.
 // Modalidades não intercambiáveis, ajuda graduada = exposição, efeito físico no mundo e auditoria sem gabarito.
-import { award, zonasDeAtividade, newGame, walkTo, TALK_RADIUS, type Game } from './game.ts'
+import { award, zonasDeAtividade, newGame, npcPos, walkTo, TALK_RADIUS, type Game } from './game.ts'
 import { dist, distToPath, isBlocked, moveToward, walkingRoute, type MapData } from './map.ts'
-import { ronda } from './ronda.ts'
 import {
   applyEvidenceByLang,
   CHALLENGE_SCHEMA,
@@ -716,7 +715,7 @@ export function walkToDiscovery(g: Game, dest: Vec): void {
   const hitsCycle = (n: CityContent['npcs'][number], p: Vec) =>
     Boolean(n.ronda && distToPath(p, [...n.ronda.pontos, n.ronda.pontos[0]]) < clearanceOf(n))
   const hitsLive = (n: CityContent['npcs'][number], p: Vec) =>
-    Boolean(n.ronda && dist(p, ronda(n.ronda, g.state.t).pos) < clearanceOf(n))
+    Boolean(n.ronda && dist(p, npcPos(g, n.id)) < clearanceOf(n))
 
   // 1. Tenta evitar moradores estáticos + todos os circuitos inteiros de ronda.
   walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n => hitsCycle(n, p)))

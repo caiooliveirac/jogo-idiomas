@@ -859,11 +859,11 @@ describe('descarte completo (CPU + GPU + cache), reuso de WebGLRenderer e evicç
     const chamadasAntesDispose = mocks.gltfCalls.length
     expect(chamadasAntesDispose).toBeGreaterThan(0)
 
-    // Espiona o material clonado pelo `tingir()` no figurante montado.
+    // Espiona o material clonado pelo `tingir()` no figurante montado (`sombra-contato` usa singleton compartilhado).
     const matsClonados: THREE.Material[] = []
     rua.traverse(o => {
       const m = o as THREE.Mesh
-      if (m.isMesh && m.material && !Array.isArray(m.material)) {
+      if (m.isMesh && m.name !== 'sombra-contato' && m.material && !Array.isArray(m.material)) {
         const ehCache = [...recursos.values()].some(r => r.mat === m.material)
         if (!ehCache && (m.material as THREE.MeshStandardMaterial).map) {
           vi.spyOn(m.material, 'dispose')

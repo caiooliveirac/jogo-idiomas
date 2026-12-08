@@ -809,6 +809,7 @@ conta?.ligar(window, document)
 conta?.aoAbrir()
 // Conversa livre (07/12): moradores com ficha conversam pelo servidor (Haiku 5.5); o robô segue o roteiro.
 // Uma por cidade visitada nesta aba (cada uma tem seu painel no body); a da cidade atual fica em `conversa`.
+let conversaQuem: string | null = null
 const conversas = new Map<string, ReturnType<typeof criarConversaLivre> | null>()
 const conversaDe = (id: string) => {
   if (!conversas.has(id)) conversas.set(id, novaConversa(id))
@@ -844,7 +845,7 @@ const novaConversa = (id: string) => {
       if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
       return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
     },
-    aoFechar: () => saveState(ref.current),
+    aoFechar: () => { conversaQuem = null; saveState(ref.current) },
     pararAudio: () => stopAudio(),
     voz: vozNpc ?? undefined,
     medir: params.get('medir') === '1',
@@ -1093,6 +1094,11 @@ function start(level: Level) {
     },
     rpg,
   )
+  // cada entrada encontra os moradores noutra fase da rotina (newGame → faseDeEntrada); o robô (?bot=1) usa a
+  // fase canônica (0) e `?semente=N` fixa a fase para reproduzir uma entrada
+  const sementeUrl = Number(new URLSearchParams(location.search).get('semente'))
+  if (bot) ref.current.state.rotinaFase = 0
+  else if (new URLSearchParams(location.search).has('semente') && Number.isFinite(sementeUrl)) ref.current.state.rotinaFase = sementeUrl >>> 0
   const flags = ref.current.state.flags
   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
     if (!flags.includes(flag)) flags.push(flag)
@@ -1204,6 +1210,7 @@ const viagem = createViagem<CenaCidade>({
   montar: montarCidade,
   aoSair: () => {
     cenaViva = false
+    conversaQuem = null
     ref.current = null
   },
   aoChegar: (id, cena) => {
@@ -1448,6 +1455,7 @@ function frame(now: number) {
       encerrarConversa(g)
       g.state.bubble = null
       stopAudio()
+      conversaQuem = quem
       void conversa.abrir(quem)
     }
     // Morador com história (Freiburg): conversa livre só quando nenhum capítulo dele está pendente na rua.
@@ -1462,8 +1470,12 @@ function frame(now: number) {
       g.state.closedNear = abrirCom
       g.state.convite = null
       stopAudio()
+      conversaQuem = abrirCom
       void conversa.abrir(abrirCom)
     }
+    // conversa livre aberta: o morador abordado para (relógio da rotina pausado) e fica de frente para o jogador;
+    // ao fechar, retoma do mesmo ponto (npcPausa em game.ts)
+    g.state.conversaCom = conversa?.aberta() ? conversaQuem : null
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)

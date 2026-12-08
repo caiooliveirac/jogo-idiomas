@@ -3,6 +3,8 @@ import { agoraJogo } from '../core/tempo.ts'
 import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game, State as GameState } from '../core/game.ts'
+import { interlocutor, npcRotina } from '../core/game.ts'
+import type { EstadoRotina } from '../core/ronda.ts'
 import { isBlocked, type MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
@@ -16,14 +18,14 @@ import { person, updatePlayer } from './person.ts'
 import { animador, type Animar } from './animador.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { novaAcao, type EstadoAcao } from '../core/acao.ts'
-import { cenaMultidao } from './multidao.ts'
+import { alcance, cenaMultidao } from './multidao.ts'
 import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
 import { criarCorrenteza, type PoseAtividadeNpc } from './atividade-correnteza.ts'
 import {
   atividadeVisual, detalheFachadaDe, multidaoDoMapa, npcsVisuais, objetoMaoDe,
   orientacaoInicial, poseAtividadeNpc, workClock,
 } from './pacote.ts'
-import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
+import { comportamento, sementeDe, type Gesto, type Perfil } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import * as ambienteMod from './ambiente.ts'
@@ -78,7 +80,6 @@ import {
   type InteriorBuildOptions,
   type InteriorDef,
 } from './interior.ts'
-import { ronda } from '../core/ronda.ts'
 
 /** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
 function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
@@ -249,6 +250,8 @@ export interface View {
   duracaoGesto(g: Gesto): number | undefined
   /** quantos figurantes estão animando agora */
   multidao(): number
+  /** personagens com pose/animação rodando no último quadro da rua (recorte mobile por distância) */
+  animando(): { moradores: number; figurantes: number; total: number }
   /** onde cada morador com fala está desenhado agora (para minimapa e HUD) */
   moradores(): { id: string; pos: Vec }[]
   /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
@@ -273,6 +276,19 @@ function solidMesh(v: Solid, mat: THREE.Material) {
 
 /** Esconde todo o desenho simples (greybox) de um prédio quando o modelo pintado (.glb) chega pelo `name`:
  * malhas, instâncias (muxarabi, platibanda) e subgrupos (minarete). Os objetos continuam na cena (picking/oclusão). */
+/** Perfil de quem não tem papel no elenco (boneco simples): respira, olha em volta, cumprimenta, conversa. */
+const PERFIL_SIMPLES: Perfil = {
+  ocioso: [
+    { gesto: 'ocioso', dur: [3, 6], peso: 3 }, { gesto: 'olhar', dur: [2, 4], peso: 2 },
+    { gesto: 'cocar', dur: [1.5, 2.5], peso: 1 }, { gesto: 'telefone', dur: [3, 5], peso: 1 },
+  ],
+  conversa: ['falar', 'ouvir', 'concordar'],
+  cumprimento: ['acenar'],
+  andar: ['andar'],
+  raioNotar: 4,
+  intervaloCumprimento: 25,
+}
+
 export function esconderDesenho(grupo: THREE.Object3D) {
   grupo.traverse(x => { if (x !== grupo && !(x as THREE.Group).isGroup) x.visible = false })
 }
@@ -1339,40 +1355,59 @@ export function createView(
   })
   registrarTarefa('personagens', pHeroi)
   // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
-  // Morador sem balcão: parado no lugar dele ou de ronda pela cidade; o motor escolhe o gesto.
+  // Morador sem balcão: segue a rotina viva do núcleo (npcRotina: ronda com fase da entrada, paradas com lugar
+  // e olhar, pausa na conversa), na mesma posição que o núcleo usa para abordar; o motor escolhe o gesto.
+  // Sem `.glb` (boneco simples) também anda, vira, respira e gesticula — ninguém fica estátua.
   function moradorParado(n: (typeof npcs)[number], dt: number) {
-    if (!n.ator || !n.animar || !n.mente || !estadoAtual) return
+    if (!estadoAtual || !jogoAtual) return
     const s = estadoAtual
-    const talking = s.phase === 'dialogo' && s.talking === n.def.id
-    // relógio da ronda = relógio do jogo menos o tempo conversando: ninguém salta de lugar ao fim da conversa
-    if (talking) n.pausado += dt
-    const r = n.def.ronda ? ronda(n.def.ronda, s.t - n.pausado + sementeDe(n.def.id) % 97) : null
-    if (r && talking) r.velocidade = 0
-    const pos = r ? r.pos : n.def.at
+    const talking = interlocutor(s) === n.def.id
+    // posição viva = a do núcleo (o relógio dele já desconta o tempo conversando: retoma sem salto)
+    const r: Pick<EstadoRotina, 'pos' | 'velocidade' | 'dir' | 'andando' | 'lugar' | 'olharPara'> = npcRotina(jogoAtual, n.def.id) ?? { pos: n.def.at, velocidade: 0, dir: { x: 0, z: 1 }, andando: false }
+    // npcRotina → rotinaRonda (src/core/ronda.ts): pura do relógio, já com a fase da entrada e a pausa da conversa
+    const pos = r.pos
+    const delta = Math.hypot(pos.x - n.mesh.position.x, pos.z - n.mesh.position.z)
     n.mesh.position.set(pos.x, 0, pos.z)
+    const velocidade = talking ? 0 : r.velocidade
     const dist = Math.hypot(s.player.x - pos.x, s.player.z - pos.z)
-    const d = n.mente.decidir({ t: s.t, velocidade: r?.velocidade ?? 0, conversando: talking, distJogador: dist })
-    const andando = (r?.velocidade ?? 0) > 0.2
-    if (andando) virar(n.mesh, Math.atan2(r!.dir.x, r!.dir.z), dt, 8)
-    else if (d.olharJogador) virar(n.mesh, Math.atan2(s.player.x - pos.x, s.player.z - pos.z), dt, 4)
+    const mente = menteDe(n, s)
+    const d = mente.decidir({ t: s.t, velocidade, conversando: talking, distJogador: dist, lugar: r.lugar })
+    const andando = velocidade > 0.2
+    const paraJogador = Math.atan2(s.player.x - pos.x, s.player.z - pos.z)
+    if (talking) virar(n.mesh, paraJogador, dt, 6)
+    else if (andando) virar(n.mesh, Math.atan2(r.dir.x, r.dir.z), dt, 8)
+    else if (d.olharJogador) virar(n.mesh, paraJogador, dt, 4)
+    else if (r.olharPara) virar(n.mesh, Math.atan2(r.olharPara.x - pos.x, r.olharPara.z - pos.z), dt, 3)
+    // recorte mobile: longe (fora do alcance dos figurantes) só anda; a pose só roda perto, na conversa
+    // ou uma vez ao carregar (nunca fica em T-pose ao longe)
+    const anima = talking || dist < alcance.animar || !n.posado
+    if (!n.ator || !n.animar) {
+      if (!anima) return
+      moradoresAnimando++
+      n.posado = true
+      bonecoVivo(n, s.t, delta, andando, d.gesto, dt)
+      return
+    }
     // de bicicleta (o entregador): pedala nos trechos, desce e deixa a bicicleta ao lado nas paradas
     if (n.def.bicicleta) {
       const a = n.ator
       if (!n.bike) { n.bike = { b: bicicleta(medidas(a.root)), rider: ciclista(a.root), rodado: 0, rumo: 0, incl: 0 }; streetRoot.add(n.bike.b.grupo) }
       const k = n.bike, pedalando = andando && !talking
-      const rumoAlvo = r ? Math.atan2(r.dir.x, r.dir.z) : k.rumo
+      const rumoAlvo = r.andando ? Math.atan2(r.dir.x, r.dir.z) : k.rumo
       let dr = Math.atan2(Math.sin(rumoAlvo - k.rumo), Math.cos(rumoAlvo - k.rumo))
       const giro = Math.max(-2.5 * dt, Math.min(2.5 * dt, dr))
       k.rumo += giro
-      const v = r?.velocidade ?? 0
+      const v = velocidade
       k.incl += (Math.max(-0.4, Math.min(0.4, Math.atan((v * -giro / Math.max(dt, 1e-3)) / 9.81))) - k.incl) * Math.min(1, dt * 5)
       k.rodado += v * dt
       if (pedalando) {
         k.b.estacionar(false)
         k.b.grupo.position.set(pos.x, 0, pos.z); k.b.grupo.rotation.set(0, k.rumo, 0)
+        a.root.position.set(pos.x, 0, pos.z); a.root.rotation.set(0, k.rumo, k.incl, 'YXZ')
+        if (!anima) return
+        moradoresAnimando++; n.posado = true
         k.b.atualizar({ rodado: k.rodado, pedalando: 1, guidao: Math.max(-0.5, Math.min(0.5, dr)), inclinacao: k.incl })
         n.animar('ocioso', 0); n.ator.update(dt)
-        a.root.position.set(pos.x, 0, pos.z); a.root.rotation.set(0, k.rumo, k.incl, 'YXZ')
         k.b.grupo.updateMatrixWorld(true)
         const L = (q: THREE.Vector3) => k.b.grupo.localToWorld(q.clone())
         const [pE, pD] = k.b.pedais().map(L), [gE, gD] = k.b.punhos().map(L)
@@ -1385,12 +1420,39 @@ export function createView(
       k.b.atualizar({ rodado: k.rodado, pedalando: 0, guidao: 0.3, inclinacao: 0 }); k.b.estacionar(true)
       a.root.rotation.set(0, n.mesh.rotation.y, 0)
     }
-    n.animar(d.gesto, r?.velocidade ?? 0)
+    if (!anima) return
+    moradoresAnimando++
+    n.posado = true
+    n.animar(d.gesto, velocidade)
     n.ator.update(dt)
     // olha para o herói quando ele chega ou conversa; acena com a cabeça falando
     viver(n, dt, talking || d.olharJogador ? cabecaHeroi() : null, talking)
   }
-  // NPC cuja posição/gesto a atividade controla (ex.: Lena): aponta o barco que foge, acena no reencontro,
+  /** Boneco simples (sem `.glb`): passo pelo que andou, respiração e um gesto de braço conforme o motor. */
+  function bonecoVivo(n: (typeof npcs)[number], t: number, delta: number, andando: boolean, gesto: Gesto, dt: number) {
+    n.stride(andando ? delta : 0, dt)
+    const fase = n.semente % 1000 / 159
+    const corpo = n.placeholder.children[0]
+    if (corpo) corpo.scale.y = 1 + Math.sin(t * 1.7 + fase) * 0.012
+    const braco = n.placeholder.getObjectByName('arm')
+    if (!braco || andando) return
+    const alvo = gesto === 'acenar' || gesto === 'comemorar' ? Math.PI + Math.sin(t * 8 + fase) * 0.45
+      : gesto === 'falar' || gesto === 'apregoar' || gesto === 'cobrar' ? -0.6 + Math.sin(t * 3 + fase) * 0.35
+      : gesto === 'inspecionar' || gesto === 'arrumar' || gesto === 'pegar' ? -1.0 + Math.sin(t * 2 + fase) * 0.15
+      : gesto === 'telefone' || gesto === 'cocar' ? -2.4
+      : Math.sin(t * 1.1 + fase) * 0.08
+    braco.rotation.x += (alvo - braco.rotation.x) * Math.min(1, dt * 6)
+  }
+  /** Motor de gesto do morador, refeito a cada entrada na cidade (semente da visita): outra sequência a cada visita. */
+  function menteDe(n: (typeof npcs)[number], s: GameState) {
+    const sem = s.rotinaFase ?? 0
+    if (!n.mente || n.menteSemente !== sem) {
+      n.mente = comportamento(n.def.id, n.papel?.perfil ?? PERFIL_SIMPLES, sem)
+      n.menteSemente = sem
+    }
+    return n.mente
+  }
+  // NPC cuja posição/gesto a atividade controla (ex.: resgate/corrida): aponta o objeto que foge, acena no reencontro,
   // comemora no fim. O snapshot genérico dá a pose; o render só desenha (pintado ou boneco simples).
   function npcAtividade(n: (typeof npcs)[number], pose: PoseAtividadeNpc, dt: number, s: GameState) {
     const antes = n.mesh.position.clone()
@@ -1398,16 +1460,21 @@ export function createView(
     const lm = n.mesh.position.clone().sub(antes)
     const parado = lm.lengthSq() < 1e-6
     const v = lm.length() / Math.max(dt, 1e-3)
-    const talking = s.phase === 'dialogo' && s.talking === n.def.id
+    const talking = interlocutor(s) === n.def.id
     const dist = Math.hypot(s.player.x - pose.pos.x, s.player.z - pose.pos.z)
-    if (parado && pose.olharParado) n.mesh.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
+    if (talking) virar(n.mesh, Math.atan2(s.player.x - pose.pos.x, s.player.z - pose.pos.z), dt, 6)
+    else if (parado && pose.olharParado) n.mesh.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
     else if (!parado) n.mesh.rotation.y = Math.atan2(lm.x, lm.z)
-    let gesto: Gesto = n.mente?.decidir({ t: s.t, velocidade: v, conversando: talking, distJogador: dist }).gesto ?? 'ocioso'
+    let gesto: Gesto = menteDe(n, s).decidir({ t: s.t, velocidade: v, conversando: talking, distJogador: dist }).gesto
     if (parado && pose.gestoParado) gesto = pose.gestoParado
+    const anima = talking || dist < alcance.animar || !n.posado
+    if (!anima) return
+    moradoresAnimando++
+    n.posado = true
     if (n.ator && n.animar) {
       n.animar(gesto, v)
       n.ator.update(dt)
-      viver(n, dt, dist < 4 || s.talking === n.def.id ? cabecaHeroi() : null, talking)
+      viver(n, dt, dist < 4 || talking ? cabecaHeroi() : null, talking)
     } else {
       n.stride(lm.length(), dt)
       const arm = n.mesh.getObjectByName('arm')
@@ -1423,12 +1490,15 @@ export function createView(
     if (!n.ator) return
     if (!vidas.has(n.ator)) {
       const papel = (elenco as Record<string, Papel>)[n.def.id]
-      vidas.set(n.ator, vivacidade(n.ator.root, jeitos[papel?.jeito ?? 'normal']))
+      vidas.set(n.ator, vivacidade(n.ator.root, jeitos[papel?.jeito ?? 'normal'], sementeDe(n.def.id) % 1000))
     }
     vidas.get(n.ator)?.update(dt, alvo, falando)
   }
   const cabecaHeroi = () => new THREE.Vector3(player.position.x, escala.adulto.altura - 0.12, player.position.z)
   let estadoAtual: GameState | null = null
+  let jogoAtual: Game | null = null
+  /** moradores com pose rodando no último quadro (recorte mobile) */
+  let moradoresAnimando = 0
   /**
    * O `.glb` de um morador não veio (rede caiu, arquivo faltando). Sem modelo, o boneco simples volta a aparecer:
    * morador invisível mas falante (ex.: morador de atividade no corredor) é pior que um boneco simples.
@@ -1440,8 +1510,10 @@ export function createView(
     if (incremental) throw new Error(`${id}: modelo indisponível; boneco simples no lugar`)
   }
   const npcs = npcsVisuais(city, map).map(n => {
-    const actor = person(n.color, n.scale ?? 1, n.apron)
+    const semente = sementeDe(n.id)
+    const actor = person(n.color, n.scale ?? 1, n.apron, semente)
     const p = actor.mesh
+    p.name = `morador:${n.id}`
     p.position.set(n.at.x, 0, n.at.z)
     p.rotation.y = Math.PI
     // Zero bonecos provisórios: moradores com `.glb` nunca exibem o boneco geométrico enquanto aguardam carga.
@@ -1453,30 +1525,43 @@ export function createView(
     }
     streetRoot.add(p)
     const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
-    const entry: { def: typeof n; mesh: THREE.Group; placeholder: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null;
-      pausado: number; bike?: { b: Bicicleta; rider: Ciclista | null; rodado: number; rumo: number; incl: number } } =
-      { def: n, mesh: p, placeholder: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null, pausado: 0 }
+    const entry: {
+      def: typeof n; mesh: THREE.Group; placeholder: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride;
+      ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null; menteSemente: number;
+      papel: Papel | undefined; semente: number; posado: boolean;
+      bike?: { b: Bicicleta; rider: Ciclista | null; rodado: number; rumo: number; incl: number }
+    } = {
+      def: n, mesh: p, placeholder: p, bread, stride: actor.stride, ator: null, animar: null,
+      mente: null, menteSemente: -1, papel, semente, posado: false,
+    }
     if (n.modelo) {
       // Morador pintado (Meshy) com o objeto declarado na mão (`objetoMao`); o boneco simples sai quando ele chega
       const mao = objetoMaoDe(n)
       const soNpc = clipesDoPapel(papel)
       const carregarNpc = (cfg: OpcoesCarregar, incremental: boolean) =>
-        ator(papel?.modelo ?? n.modelo!, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], soNpc, cfg).then(async a => {
+        ator(papel?.modelo ?? n.modelo!, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], soNpc, semente, cfg).then(async a => {
           if (!a) return semModelo(() => { p.visible = true }, `npc:${n.id}`, incremental)
           if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
-          if (n.work || n.ronda || n.atividade) a.aquecerPassos?.(clipesLocomocaoDoPapel(papel))
-          const anim = papel ? animador(a, papel.gestos, sementeDe(n.id)) : null
+          if (n.work || n.ronda || n.atividade || n.rotinaTrabalho) a.aquecerPassos?.(clipesLocomocaoDoPapel(papel))
+          const anim = papel ? animador(a, papel.gestos, semente) : null
           if (anim) { anim('ocioso', 0); a.update(0) }
           if (incremental) {
             await prepararIncrementalGpu(a.root)
             if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
           }
-          if (estadoAtual && n.ronda) {
-            const r = ronda(n.ronda, estadoAtual.t - entry.pausado + sementeDe(n.id) % 97)
-            p.position.set(r.pos.x, 0, r.pos.z)
-            if (r.velocidade > 0.2) p.rotation.y = Math.atan2(r.dir.x, r.dir.z)
+          if (jogoAtual) {
+            const pose = poseAtividadeNpc(jogoAtual, n.id)
+            const viva = pose ? null : npcRotina(jogoAtual, n.id)
+            if (pose) {
+              p.position.set(pose.pos.x, 0, pose.pos.z)
+              if (pose.olharParado) p.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
+            } else if (viva) {
+              p.position.set(viva.pos.x, 0, viva.pos.z)
+              if (viva.andando) p.rotation.y = Math.atan2(viva.dir.x, viva.dir.z)
+              else if (viva.olharPara) p.rotation.y = Math.atan2(viva.olharPara.x - viva.pos.x, viva.olharPara.z - viva.pos.z)
+            }
           }
-          a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
+          a.root.position.copy(entry.mesh.position); a.root.rotation.copy(entry.mesh.rotation)
           streetRoot.remove(p); streetRoot.add(a.root)
           if (entry.bread) {
             entry.bread.removeFromParent()
@@ -1485,6 +1570,8 @@ export function createView(
             entry.bread = null
           }
           entry.mesh = a.root; entry.ator = a; entry.animar = anim
+          // pose inicial garantida no próximo quadro, mesmo longe (sem T-pose)
+          entry.posado = false
         })
       const ondaNpc = planoOndas.npc.get(n.id) ?? 'inicial'
       if (ondaNpc === 'inicial') registrarTarefa('personagens', carregarNpc(opcoesCarga, false))
@@ -1708,6 +1795,7 @@ export function createView(
       if (disposed) return Promise.resolve()
       const s = g.state
       estadoAtual = s
+      jogoAtual = g
       if (canvas.clientWidth > 0 && canvas.clientHeight > 0) view.resize()
       const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
       const { entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
@@ -1738,21 +1826,27 @@ export function createView(
       const relogio = workClock(g)
       for (const n of npcs) {
         const pose = poseAtividadeNpc(g, n.def.id)
+        const viva = pose ? null : npcRotina(g, n.def.id)
         if (pose) {
           n.mesh.position.set(pose.pos.x, 0, pose.pos.z)
           if (pose.olharParado) n.mesh.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
+        } else if (viva) {
+          n.mesh.position.set(viva.pos.x, 0, viva.pos.z)
+          if (viva.andando) n.mesh.rotation.y = Math.atan2(viva.dir.x, viva.dir.z)
+          else if (viva.olharPara) n.mesh.rotation.y = Math.atan2(viva.olharPara.x - viva.pos.x, viva.olharPara.z - viva.pos.z)
         } else if (n.def.work) {
           const w = trabalho(n.def.at, relogio)
           n.mesh.position.set(w.pos.x, 0, w.pos.z)
           n.mesh.rotation.y = w.pos.x < n.def.at.x ? 0 : Math.PI
-        } else if (n.def.ronda) {
-          const r = ronda(n.def.ronda, s.t - n.pausado + sementeDe(n.def.id) % 97)
-          n.mesh.position.set(r.pos.x, 0, r.pos.z)
-          if (r.velocidade > 0.2) n.mesh.rotation.y = Math.atan2(r.dir.x, r.dir.z)
         } else {
           n.mesh.position.set(n.def.at.x, 0, n.def.at.z)
         }
-        if (n.ator && n.animar) { n.animar('ocioso', 0); n.ator.update(0) }
+        if (n.ator && n.animar) {
+          const gestoInicial: Gesto = pose?.gestoParado ?? (viva?.andando ? 'andar' : 'ocioso')
+          n.animar(gestoInicial, viva?.andando ? viva.velocidade : 0)
+          n.ator.update(0)
+          n.posado = true
+        }
       }
       ring.visible = !!s.target
       if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
@@ -1862,6 +1956,7 @@ export function createView(
       npcs.length = 0
       tarefasIncrementais.length = 0
       estadoAtual = null
+      jogoAtual = null
 
       // Evicta do cache global os modelos exclusivos da cidade anterior, mantendo apenas o conjunto compartilhado + destino.
       let descartados: string[] = []
@@ -1883,6 +1978,10 @@ export function createView(
       return descartados
     },
     multidao: () => multidaoCidade?.animados ?? 0,
+    animando: () => {
+      const figurantes = multidaoCidade && !semMultidao ? multidaoCidade.animados : 0
+      return { moradores: moradoresAnimando, figurantes, total: moradoresAnimando + figurantes }
+    },
     moradores: () => npcs.map(n => ({ id: n.def.id, pos: { x: n.mesh.position.x, z: n.mesh.position.z } })),
     acaoHeroi,
     frente: () => ({ x: Math.sin(player.rotation.y), z: Math.cos(player.rotation.y) }),
@@ -1923,6 +2022,7 @@ export function createView(
       if (disposed) return
       const s = g.state
       estadoAtual = s
+      jogoAtual = g
       posJogadorAtual = { x: s.player.x, z: s.player.z }
       frenteJogadorAtual = { x: Math.sin(player.rotation.y), z: Math.cos(player.rotation.y) }
       if (prontoResolvido && !cargaIncrementalIniciada) iniciarCargaIncremental(posJogadorAtual, frenteJogadorAtual)
@@ -2013,7 +2113,7 @@ export function createView(
       if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
 
       if (entry) {
-        entry.scene.update({ t: s.t, workClock: workClock(g), player: s.player, phase: s.phase, talking: s.talking }, dt)
+        entry.scene.update({ t: s.t, workClock: workClock(g), player: s.player, phase: s.phase, talking: s.talking, conversaCom: s.conversaCom ?? null }, dt)
         renderer.render(scene, entry.rig.camera)
         return
       }
@@ -2034,29 +2134,41 @@ export function createView(
         const ac = acaoHeroi.estado
         multidaoCidade.update(agoraJogo(s), s.t, dt, { pos: s.player, bicicleta: ac.bicicleta, v: ac.pedal?.v ?? 0, rumo: ac.pedal?.rumo ?? 0, campainhaEm: acaoHeroi.campainhaEm })
       }
-      // Moradores: a atividade controla a pose de quem participa (ex.: Lena no resgate);
-      // os demais seguem a rotina de trabalho ou ficam parados/ronda.
+      // Moradores: a atividade controla a pose de quem participa (ex.: resgate/corrida);
+      // os demais seguem a rotina viva (ronda, trabalho ou parados) com recorte mobile.
+      moradoresAnimando = 0
       const relogio = workClock(g)
       for (const n of npcs) {
         const pose = poseAtividadeNpc(g, n.def.id)
         if (pose) { npcAtividade(n, pose, dt, s); continue }
         if (!n.def.work) { moradorParado(n, dt); continue }
-        const talking = s.phase === 'dialogo' && s.talking === n.def.id
-        const w = trabalho(n.def.at, relogio)
+        const talking = interlocutor(s) === n.def.id
+        // circulação no trabalho do núcleo (npcRotina → rotinaTrabalho: estante → balcão → vitrine), relógio
+        // parado na conversa: sem salto, na mesma posição em que o núcleo a aborda; sem postos, o vai e vem antigo
+        const viva = jogoAtual ? npcRotina(jogoAtual, n.def.id) : null
+        const antigo = viva ? null : trabalho(n.def.at, relogio)
+        const w = viva
+          ? { pos: viva.pos, velocidade: viva.velocidade, sentido: viva.andando ? 1 : 0 }
+          : antigo!
         const delta = Math.hypot(w.pos.x - n.mesh.position.x, w.pos.z - n.mesh.position.z)
         n.mesh.position.set(w.pos.x, 0, w.pos.z)
         const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
-        // de frente para quem fala com ela; andando, para onde vai; parada, para a rua
+        const lugar = viva?.lugar ?? antigo?.posto ?? (w.pos.x < n.def.at.x ? 'estante' : 'balcao')
+        // de frente para quem fala com ela; andando, para onde vai; parada, para o que faz no posto
         const alvo = talking ? Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z)
-          : andando ? Math.atan2(w.sentido, 0)
-          // parada: na ponta da vitrine arruma a estante (de costas para a rua); na do balcão, atende
-          : w.pos.x < n.def.at.x ? 0 : Math.PI
+          : andando ? (viva ? Math.atan2(viva.dir.x, viva.dir.z) : Math.atan2(antigo!.sentido, 0))
+          : viva?.olharPara ? Math.atan2(viva.olharPara.x - w.pos.x, viva.olharPara.z - w.pos.z)
+          // parada: na ponta da vitrine arruma a estante (de costas para a rua); no meio e no balcão, atende
+          : lugar === 'estante' ? 0 : Math.PI
         virar(n.mesh, alvo, dt, talking ? 6 : 9)
-        if (n.ator && n.animar && n.mente) {
-          const d = n.mente.decidir({ t: s.t, velocidade: andando ? w.velocidade : 0, conversando: talking,
-            distJogador: Math.hypot(s.player.x - w.pos.x, s.player.z - w.pos.z), lugar: w.pos.x < n.def.at.x ? 'estante' : 'balcao' })
-          // notou o jogador chegando: cumprimenta de frente para ele
-          if (!talking && !andando && d.gesto === 'acenar') virar(n.mesh, Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z), dt, 6)
+        const distJ = Math.hypot(s.player.x - w.pos.x, s.player.z - w.pos.z)
+        const d = menteDe(n, s).decidir({ t: s.t, velocidade: andando ? w.velocidade : 0, conversando: talking, distJogador: distJ, lugar })
+        // notou o jogador chegando: cumprimenta de frente para ele
+        if (!talking && !andando && d.gesto === 'acenar') virar(n.mesh, Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z), dt, 6)
+        if (!(talking || distJ < alcance.animar || !n.posado)) continue
+        moradoresAnimando++
+        n.posado = true
+        if (n.ator && n.animar) {
           n.animar(d.gesto, w.velocidade)
           n.ator.update(dt)
           viver(n, dt, talking || d.olharJogador ? cabecaHeroi() : null, talking)

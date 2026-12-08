@@ -2,6 +2,7 @@
 // Suporta carga crítica (propaga falha de rede/aborto e limpa cache para retry), carga suave (fallback),
 // detecção de cache quente (`emCache`) e descarte seletivo/total de memória GPU + clipes retargetados.
 import * as THREE from 'three'
+import { sorteador } from '../core/comportamento.ts'
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
@@ -361,6 +362,11 @@ function materialSombraContato() {
   return sombraMat
 }
 
+export interface OpcoesAtor extends OpcoesCarregar {
+  /** Variação repetível por personagem (ritmo, transição e fases); sem ela, sorteio livre. */
+  semente?: number
+}
+
 /**
  * Evicta e descarta da GPU/CPU todos os GLTFs que NÃO estão em `manter`,
  * limpando também os clipes retargetados associados aos modelos evictados.
@@ -436,6 +442,9 @@ export function estatisticasCache(): EstatisticasCacheModelos {
  * Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz.
  * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
  * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
+ * `sementeOuOpcoes`: semente numérica repetível por personagem (ritmo, transição e fases), ou `OpcoesAtor`
+ * (combinando carga obrigatória/AbortSignal e `semente` opcional). `opcoes` aceita `OpcoesCarregar` quando
+ * o 6º argumento é a semente numérica.
  */
 export async function ator(
   nome: string,
@@ -443,12 +452,17 @@ export async function ator(
   mao?: { nome: string; tamanho: number; offset: [number, number, number] },
   clipsDe: string | string[] = [],
   so?: string[],
+  sementeOuOpcoes?: number | OpcoesAtor,
   opcoes?: OpcoesCarregar,
 ): Promise<Ator | null> {
+  const semente = typeof sementeOuOpcoes === 'number' ? sementeOuOpcoes : sementeOuOpcoes?.semente
+  const opcoesCarga: OpcoesCarregar | undefined = typeof sementeOuOpcoes === 'object' && sementeOuOpcoes !== null
+    ? sementeOuOpcoes
+    : opcoes
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
-  const [g, ...outras] = await Promise.all([carregar(nome, opcoes), ...fontes.map(f => carregar(f, opcoes))])
-  if (opcoes?.signal?.aborted) {
-    if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+  const [g, ...outras] = await Promise.all([carregar(nome, opcoesCarga), ...fontes.map(f => carregar(f, opcoesCarga))])
+  if (opcoesCarga?.signal?.aborted) {
+    if (opcoesCarga.obrigatorio) throw criarErroAborto(nome, opcoesCarga.signal.reason)
     return null
   }
   if (!g) return null
@@ -472,16 +486,16 @@ export async function ator(
     o.traverse(x => { if (!bone && (x as THREE.Bone).isBone && x.name.replace(/[:_]/g, '').toLowerCase().endsWith('righthand')) bone = x as THREE.Bone })
     let item: THREE.Group | null
     try {
-      item = await objeto(mao.nome, 1, opcoes)
+      item = await objeto(mao.nome, 1, opcoesCarga)
     } catch (err) {
       blobGeo.dispose()
       descartarEsqueletos(o)
       throw err
     }
-    if (opcoes?.signal?.aborted) {
+    if (opcoesCarga?.signal?.aborted) {
       blobGeo.dispose()
       descartarEsqueletos(o)
-      if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+      if (opcoesCarga.obrigatorio) throw criarErroAborto(nome, opcoesCarga.signal.reason)
       return null
     }
     if (bone && item) {
@@ -515,9 +529,9 @@ export async function ator(
       const chave = `${nomeNorm}|${altura}|${fonte}|${clip.name}`
       let pronto = clipesProntos.get(chave)
       if (!pronto) {
-        if (opcoes?.fatiarRetarget && retargetados > 0) {
+        if (opcoesCarga?.fatiarRetarget && retargetados > 0) {
           await cederEventLoop()
-          if (opcoes?.signal?.aborted) {
+          if (opcoesCarga?.signal?.aborted) {
             abortouNoRetarget = true
             return
           }
@@ -554,18 +568,25 @@ export async function ator(
   } finally {
     descartarEsqueletos(origemPropria)
   }
-  if (abortouNoRetarget || opcoes?.signal?.aborted) {
+  if (abortouNoRetarget || opcoesCarga?.signal?.aborted) {
     mixer.stopAllAction()
     mixer.uncacheRoot(o)
     blobGeo.dispose()
     descartarEsqueletos(o)
-    if (opcoes?.obrigatorio && opcoes.signal) throw criarErroAborto(nome, opcoes.signal.reason)
+    if (opcoesCarga?.obrigatorio && opcoesCarga.signal) throw criarErroAborto(nome, opcoesCarga.signal.reason)
     return null
   }
-  // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
-  const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
+  // variação por personagem: ritmo dos gestos (±8%), transição e fases. Com `semente`, tudo é
+  // determinístico (figurantes e moradores); sem ela, aleatório por carregamento.
+  const rnd = semente === undefined ? Math.random : sorteador(semente)
+  const proprio = 0.92 + rnd() * 0.16, transicao = 0.25 + rnd() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
-  acoes.get(cur)?.play()
+  const inicial = acoes.get(cur)
+  if (inicial) {
+    // o clipe inicial não começa em time = 0: dois personagens lado a lado não respiram em uníssono
+    if (inicial.loop === THREE.LoopRepeat) inicial.time = rnd() * inicial.getClip().duration
+    inicial.play()
+  }
   // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
   const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
   let descartado = false
@@ -608,8 +629,9 @@ export async function ator(
       if (cur === clipe) return
       const prev = acoes.get(cur)
       a.reset()
-      // parado em laço começa em ponto aleatório: dois personagens com o mesmo clipe não ficam em sincronia
-      if (!anda && a.loop === THREE.LoopRepeat) a.time = Math.random() * a.getClip().duration
+      // fase própria em todo clipe em laço — parado E andando: vizinhos com o mesmo clipe não
+      // gesticulam nem marcham em uníssono (a fase não muda o ritmo, então o pé não patina)
+      if (a.loop === THREE.LoopRepeat) a.time = rnd() * a.getClip().duration
       a.fadeIn(transicao).play()
       prev?.fadeOut(transicao)
       cur = clipe
