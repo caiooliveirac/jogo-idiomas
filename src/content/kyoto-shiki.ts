@@ -49,7 +49,7 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       { // errada: responde sobre beber chá ontem em vez de dizer o hobby; Aoi reformula com ことです / のが好きです
-        de: por('きのう、おちゃを飲みました。', 'きのう、たなかさんの店でおちゃを飲みました。', 'きのう、たなかさんの店でだんごとおちゃを飲みました。'),
+        de: por('きのう、おちゃを飲みました。', 'きのう、たなかさんの店でおちゃを飲みました。', 'きのう、たなかさんの店でだんごを食べて、おちゃを飲みました。'),
         pt: por('«Kinō, ocha o nomimashita.» Ontem eu tomei chá.', 'Ontem eu tomei chá na loja da Tanaka.', 'Ontem eu comi dango e tomei chá na loja da Tanaka.'), ok: false,
         reply: [diz('aoi', {
           A1: ['おちゃ！でも、いまは趣味の話です。', '«Ocha! Demo, ima wa shumi no hanashi desu.» Chá! Mas agora estamos falando de hobbies.'],
@@ -60,18 +60,18 @@ function cenas(n: Level): Dialog {
           A2: ['「趣味は本を読むことです」と言いますよ。', 'A gente diz: “Meu hobby é ler livros”.'],
           B1: ['「趣味は写真を撮ることです」「お寺を見るのが好きです」のように言ってみてください。', 'Tente dizer algo como: “Meu hobby é tirar fotos” ou “Gosto de ver o templo”.'],
         }), diz('aoi', {
-          A1: ['見るのが好きです、ですね。', '«Miru no ga suki desu, desu ne.» É “gosto de ver”, né?'],
+          A1: ['「見るのが好きです」と言います。', '«"Miru no ga suki desu" to iimasu.» Dizemos “gosto de ver”.'],
           A2: ['「お寺を見るのが好きです」もいいですよ。', '“Gosto de ver o templo” também fica ótimo.'],
           B1: ['できることも、ぜひ教えてください。', 'Conte também o que você sabe fazer, por favor.'],
         })],
       },
-      { // curiosidade: ができます + のが好きです na boca do jogador
-        de: por('あおいさんは、音楽ができますか？本を読むのが好きですか？', 'あおいさんは、音楽ができますか？毎日、本を読むのが好きですか？', 'あおいさんは、何か音楽ができますか？お寺で本を読むのが好きですか？'),
-        pt: por('«Aoi-san wa, ongaku ga dekimasu ka? Hon o yomu no ga suki desu ka?» Aoi, você sabe música? Você gosta de ler livros?', 'Aoi, você sabe música? Gosta de ler livros todo dia?', 'Aoi, você toca ou faz alguma música? Gosta de ler livros no templo?'), ok: true, info: true,
+      { // curiosidade: capacidade (potencial) + のが好きです na boca do jogador
+        de: por('あおいさんは、歌が歌えますか？本を読むのが好きですか？', 'あおいさんは、歌が歌えますか？毎日、本を読むのが好きですか？', 'あおいさんは、何か歌えますか？お寺で本を読むのが好きですか？'),
+        pt: por('«Aoi-san wa, uta ga utaemasu ka? Hon o yomu no ga suki desu ka?» Aoi, você sabe cantar? Você gosta de ler livros?', 'Aoi, você sabe cantar? Gosta de ler livros todo dia?', 'Aoi, você sabe cantar alguma música? Gosta de ler livros no templo?'), ok: true, info: true,
         reply: [diz('aoi', {
-          A1: ['はい、音楽が少しできます。', '«Hai, ongaku ga sukoshi dekimasu.» Sim, sei um pouco de música.'],
-          A2: ['少しだけできます。本を読むのが好きです。', 'Sei só um pouquinho. Gosto de ler livros.'],
-          B1: ['少しだけできますよ。でも、やっぱりお寺の前で本を読むのが好きですね。', 'Sei só um pouquinho. Mas, no fim das contas, gosto mesmo é de ler em frente ao templo.'],
+          A1: ['はい、歌が少し歌えます。', '«Hai, uta ga sukoshi utaemasu.» Sim, sei cantar um pouco.'],
+          A2: ['少しだけ歌えます。本を読むのが好きです。', 'Sei só um pouquinho. Gosto de ler livros.'],
+          B1: ['少しだけ歌えますよ。でも、やっぱりお寺の前で本を読むのが好きですね。', 'Sei só um pouquinho. Mas, no fim das contas, gosto mesmo é de ler em frente ao templo.'],
         }), diz('aoi', {
           A1: ['本を読むのが好きです。', '«Hon o yomu no ga suki desu.» Eu gosto de ler livros.'],
           A2: ['静かな時間が好きなんです。', 'Eu gosto do tempo silencioso.'],
@@ -79,12 +79,12 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: 趣味は〜することです + ことです + のが好きです + ができます na boca do jogador; grava shiki:aoi e manda ao Yamada
-        de: por('趣味は写真を撮ることです。お寺を見るのが好きです。日本語ができます。', 'わたしの趣味は写真を撮ることです。お寺を見るのが好きです。日本語が少しできます。', 'わたしの趣味は京都の写真を撮ることです。お寺を見るのが好きで、日本語も少しできます。'),
-        pt: por('«Shumi wa shashin o toru koto desu. Otera o miru no ga suki desu. Nihongo ga dekimasu.» Meu hobby é tirar fotos. Gosto de ver o templo. Sei japonês.', 'Meu hobby é tirar fotos. Gosto de ver o templo. Sei um pouco de japonês.', 'Meu hobby é tirar fotos de Kyoto. Gosto de ver o templo e também sei um pouco de japonês.'), ok: true,
+        de: por('趣味は写真を撮ることです。お寺を見るのが好きです。日本語ができます。', 'わたしの趣味は写真を撮ることです。お寺を見るのが好きです。少し日本語ができます。', 'わたしの趣味は京都の写真を撮ることです。お寺を見るのが好きで、少し日本語ができます。'),
+        pt: por('«Shumi wa shashin o toru koto desu. Otera o miru no ga suki desu. Nihongo ga dekimasu.» Meu hobby é tirar fotos. Gosto de ver o templo. Sei japonês.', 'Meu hobby é tirar fotos. Gosto de ver o templo. Sei um pouco de japonês.', 'Meu hobby é tirar fotos de Kyoto. Gosto de ver o templo e sei um pouco de japonês.'), ok: true,
         producoes: por(
-          ['趣味は写真を撮ることです。', 'お寺を見るのが好きです。', '日本語ができます。', 'しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。'],
-          ['趣味は写真を撮ることです。', 'お寺を見るのが好きです。', '日本語が少しできます。', 'しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。'],
-          ['趣味は写真を撮ることです。', 'お寺を見るのが好きです。', '日本語も少しできます。', 'しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。'],
+          ['しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。', 'すこしにほんごができます。'],
+          ['しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。', 'すこしにほんごができます。'],
+          ['しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。', 'すこしにほんごができます。'],
         ),
         set: ['shiki:aoi'], reward: { xp: 10, friend: 'Aoi', stat: { cultura: 1 } }, rewardOnce: 'shiki:aoi:xp', effect: 'fechar',
         reply: [diz('aoi', {
@@ -104,8 +104,8 @@ function cenas(n: Level): Dialog {
     lines: [
       diz('yamada', {
         A1: ['こんにちは！あおいさんから聞きました。', '«Konnichiwa! Aoi-san kara kikimashita.» Olá! A Aoi me contou.'],
-        A2: ['こんにちは！あおいさんから、写真のことを聞きましたよ。', 'Olá! A Aoi me contou sobre as suas fotos.'],
-        B1: ['こんにちは！あおいさんから、お寺の写真を見るのが好きだと聞きましたよ。', 'Olá! A Aoi me contou que você gosta de ver fotos do templo.'],
+        A2: ['こんにちは！あおいさんから、趣味のことを聞きましたよ。', 'Olá! A Aoi me contou sobre os seus hobbies.'],
+        B1: ['こんにちは！あおいさんから、趣味の話をしたと聞きましたよ。', 'Olá! A Aoi me contou que vocês conversaram sobre hobbies.'],
       }),
       diz('yamada', {
         A1: ['京都は、春と秋がきれいです。', '«Kyōto wa, haru to aki ga kirei desu.» Em Kyoto, a primavera e o outono são bonitos.'],
@@ -113,9 +113,9 @@ function cenas(n: Level): Dialog {
         B1: ['京都のお寺は、春になると花が咲いて、とてもきれいになりますし、にぎやかになります。', 'No templo de Kyoto, quando chega a primavera, as flores abrem e tudo fica muito bonito e animado.'],
       }),
       diz('yamada', {
-        A1: ['あしたは、雨じゃないでしょう。', '«Ashita wa, ame ja nai deshō.» Amanhã não deve chover.'],
+        A1: ['あしたは、晴れでしょう。', '«Ashita wa, hare deshō.» Amanhã deve fazer sol.'],
         A2: ['あしたは雨じゃなくて、いい天気でしょう。', 'Amanhã não deve chover, o tempo deve ficar bom.'],
-        B1: ['さっき見たテレビでは、あしたは雨じゃなくて、朝からいい晴れでしょう。', 'Pelo que vi há pouco na TV, amanhã não deve chover, deve fazer um belo sol desde cedo.'],
+        B1: ['さっき見たテレビでは、あしたは雨じゃなくて、朝から晴れるでしょう。', 'Pelo que vi há pouco na TV, amanhã não deve chover, deve fazer um belo sol desde cedo.'],
       }),
       diz('yamada', {
         A1: ['春と秋、どちらがいちばん好きですか？', '«Haru to aki, dochira ga ichiban suki desu ka?» Primavera ou outono, de qual você mais gosta?'],
@@ -134,11 +134,11 @@ function cenas(n: Level): Dialog {
         de: por('あしたは、雪です。', 'あしたは、朝から雪が降りますよ。', '天気はわかりませんが、あしたはきっと雪です。'),
         pt: por('«Ashita wa, yuki desu.» Amanhã vai nevar.', 'Amanhã vai nevar desde cedo.', 'Não sei o tempo, mas amanhã com certeza vai nevar.'), ok: false,
         reply: [diz('yamada', {
-          A1: ['雪？いいえ、雨じゃないでしょう。', '«Yuki? Iie, ame ja nai deshō.» Neve? Não, não deve chover.'],
+          A1: ['雪？いいえ、晴れでしょう。', '«Yuki? Iie, hare deshō.» Neve? Não, deve fazer sol.'],
           A2: ['雪じゃありませんよ。あしたはいい天気でしょう。', 'Não vai nevar. Amanhã o tempo deve ficar bom.'],
           B1: ['いいえ、雪は降りませんよ。あしたは晴れでしょう。', 'Não, não vai nevar. Amanhã deve fazer sol.'],
         }), diz('yamada', {
-          A1: ['どの時がいちばん好きですか？', '«Dono toki ga ichiban suki desu ka?» De que época você mais gosta?'],
+          A1: ['どの季節がいちばん好きですか？', '«Dono kisetsu ga ichiban suki desu ka?» De qual estação você mais gosta?'],
           A2: ['「春がいちばん好きです」と教えてくれますか？', 'Pode me dizer “Gosto mais da primavera”?'],
           B1: ['「春がいちばん好きです。きれいになりますから」のように教えてください。', 'Me conte algo como “Gosto mais da primavera, porque fica bonito”.'],
         })],
@@ -160,9 +160,9 @@ function cenas(n: Level): Dialog {
         de: por('春がいちばん好きです。きれいになりますから。', 'わたしは春がいちばん好きです。お寺がきれいになりますから。', 'わたしは春がいちばん好きです。花が咲いて、お寺がとてもきれいになりますから。'),
         pt: por('«Haru ga ichiban suki desu. Kirei ni narimasu kara.» Eu gosto mais da primavera. Porque fica bonito.', 'Eu gosto mais da primavera. Porque o templo fica bonito.', 'Eu gosto mais da primavera. Porque as flores abrem e o templo fica muito bonito.'), ok: true,
         producoes: por(
-          ['春がいちばん好きです。', 'きれいになりますから。', '秋がいちばん好きです。', 'はるがいちばんすきです。', 'はるがいちばんすきです。きれいになりますから。'],
-          ['春がいちばん好きです。', 'きれいになりますから。', '秋がいちばん好きです。', 'はるがいちばんすきです。', 'はるがいちばんすきです。きれいになりますから。'],
-          ['春がいちばん好きです。', 'きれいになりますから。', '秋がいちばん好きです。', 'はるがいちばんすきです。', 'はるがいちばんすきです。きれいになりますから。'],
+          ['はるがいちばんすきです。', 'あきがいちばんすきです。', 'あきがいちばんすきです。きれいになりますから。'],
+          ['はるがいちばんすきです。', 'あきがいちばんすきです。', 'あきがいちばんすきです。きれいになりますから。'],
+          ['はるがいちばんすきです。', 'あきがいちばんすきです。', 'あきがいちばんすきです。きれいになりますから。'],
         ),
         set: ['shiki:yamada'], reward: { xp: 10, friend: 'Yamada', stat: { cultura: 1 } }, rewardOnce: 'shiki:yamada:xp', effect: 'fechar',
         reply: [diz('yamada', {
@@ -183,7 +183,7 @@ function cenas(n: Level): Dialog {
       diz('mika', {
         A1: ['こんにちは！やまださんから聞きました。', '«Konnichiwa! Yamada-san kara kikimashita.» Olá! O Yamada-san me contou.'],
         A2: ['こんにちは！やまださんから、季節のことを聞きましたよ。', 'Olá! O Yamada-san me contou sobre as estações.'],
-        B1: ['こんにちは！やまださんから、春は京都がいちばん好きだと聞きましたよ。', 'Olá! O Yamada-san me contou que na primavera você gosta mais de Kyoto.'],
+        B1: ['こんにちは！やまださんから、お寺の話をしたと聞きましたよ。', 'Olá! O Yamada-san me contou que vocês conversaram sobre o templo.'],
       }),
       diz('mika', {
         A1: ['お寺の庭に、もう行きましたか？', '«Otera no niwa ni, mō ikimashita ka?» Você já foi ao jardim do templo?'],
@@ -220,14 +220,14 @@ function cenas(n: Level): Dialog {
           A2: ['「温泉に入ったことがあります」と言いますよ。', 'A gente diz: “Já entrei em uma fonte termal”.'],
           B1: ['「お寺を見たことがあります。こんど温泉に入ってみたいです」のように言ってみてください。', 'Tente dizer: “Já vi o templo. Da próxima vez quero experimentar entrar numa fonte termal”.'],
         }), diz('mika', {
-          A1: ['入ってみたいです、ですね。', '«Haitte mitai desu, desu ne.» E “quero experimentar entrar”, né?'],
+          A1: ['「入ってみたいです」と言います。', '«"Haitte mitai desu" to iimasu.» Dizemos “quero experimentar entrar”.'],
           A2: ['「入ってみたいです」も言ってみましょう。', 'Experimente dizer também “quero experimentar entrar”.'],
           B1: ['やってみたいことも、ぜひ教えてください。', 'Conte também o que você quer experimentar, por favor.'],
         })],
       },
       { // curiosidade: もう行きましたか + たことがあります + おちゃ na boca do jogador
-        de: por('みかさんは、もう行きましたか？そこでおちゃを飲んだことがありますか？', 'みかさんは、その温泉にもう行きましたか？おちゃも飲んだことがありますか？', 'みかさんは、春のお寺にもう行きましたか？庭でおちゃを飲んだことがありますか？'),
-        pt: por('«Mika-san wa, mō ikimashita ka? Soko de ocha o nonda koto ga arimasu ka?» Mika, você já foi? Já tomou chá lá?', 'Mika, você já foi a essa fonte termal? Já tomou chá lá também?', 'Mika, você já foi ao templo na primavera? Já tomou chá no jardim?'), ok: true, info: true,
+        de: por('みかさんは、その温泉にもう行きましたか？そこでおちゃを飲んだことがありますか？', 'みかさんは、その温泉にもう行きましたか？おちゃも飲んだことがありますか？', 'みかさんは、春のお寺にもう行きましたか？庭でおちゃを飲んだことがありますか？'),
+        pt: por('«Mika-san wa, sono onsen ni mō ikimashita ka? Soko de ocha o nonda koto ga arimasu ka?» Mika, você já foi a essa fonte termal? Já tomou chá lá?', 'Mika, você já foi a essa fonte termal? Já tomou chá lá também?', 'Mika, você já foi ao templo na primavera? Já tomou chá no jardim?'), ok: true, info: true,
         reply: [diz('mika', {
           A1: ['はい、もう行きました。', '«Hai, mō ikimashita.» Sim, já fui.'],
           A2: ['はい、もう行きましたよ。とてもよかったです。', 'Sim, já fui. Foi muito bom.'],
@@ -242,15 +242,15 @@ function cenas(n: Level): Dialog {
         de: por('お寺を見たことがあります。こんど、温泉に入ってみたいです。', '京都のお寺を見たことがあります。こんど、温泉に入ってみたいです。', 'お寺の庭は見たことがあります。こんどは、温泉に入って、おちゃも飲んでみたいです。'),
         pt: por('«Otera o mita koto ga arimasu. Kondo, onsen ni haitte mitai desu.» Já vi o templo. Da próxima vez, quero experimentar entrar numa fonte termal.', 'Já vi o templo de Kyoto. Da próxima vez, quero experimentar entrar numa fonte termal.', 'Já vi o jardim do templo. Da próxima vez, quero experimentar entrar numa fonte termal e tomar chá também.'), ok: true,
         producoes: por(
-          ['お寺を見たことがあります。', '温泉に入ってみたいです。', 'お寺に行ったことがあります。', 'おてらをみたことがあります。', 'おんせんにはいってみたいです。'],
-          ['お寺を見たことがあります。', '温泉に入ってみたいです。', 'お寺に行ったことがあります。', 'おてらをみたことがあります。', 'おんせんにはいってみたいです。'],
-          ['お寺を見たことがあります。', '温泉に入ってみたいです。', 'お寺の庭を見たことがあります。', 'おてらをみたことがあります。', 'おんせんにはいってみたいです。'],
+          ['おてらをみたことがあります。', 'おんせんにはいってみたいです。', 'おてらにいったことがあります。こんどおんせんにはいってみたいです。'],
+          ['おてらをみたことがあります。', 'おんせんにはいってみたいです。', 'おてらにいったことがあります。こんどおんせんにはいってみたいです。'],
+          ['おてらをみたことがあります。', 'おんせんにはいってみたいです。', 'おてらにいったことがあります。こんどおんせんにはいってみたいです。'],
         ),
         set: ['shiki:mika'], reward: { xp: 20, friend: 'Mika', stat: { cultura: 1 } }, rewardOnce: 'shiki:mika:xp', effect: 'fechar',
         reply: [diz('mika', {
           A1: ['いいですね！こんど、いっしょに行きましょう！', '«Ii desu ne! Kondo, issho ni ikimashō!» Que legal! Vamos juntos da próxima vez!'],
           A2: ['いいですね！こんど、いっしょに温泉に行きましょう！', 'Que legal! Vamos juntos à fonte termal da próxima vez!'],
-          B1: ['すてきですね！春は京都のあと、いっしょに温泉とおちゃを楽しみましょう！', 'Maravilha! Na primavera, depois de Kyoto, vamos curtir juntos a fonte termal e o chá!'],
+          B1: ['すてきですね！こんどは、いっしょに温泉とおちゃを楽しみましょう！', 'Maravilha! Da próxima vez, vamos curtir juntos a fonte termal e o chá!'],
         })],
       },
     ],
