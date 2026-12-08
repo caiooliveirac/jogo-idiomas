@@ -1,0 +1,29 @@
+$ npx vitest run src/core/conversa/strasbourg-revisao.test.ts src/core/strasbourg-curriculo.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  2 passed (2)
+      Tests  62 passed (62)
+   Start at  17:31:00
+   Duration  3.35s (tests 42%, import 30%, transform 28%)
+
+$ npx vitest run src/core/conversa/strasbourg-revisao.test.ts src/core/conhecimento-cidades.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+   Start at  17:32:56
+   Duration  5.37s (tests 63%, transform 20%, import 17%)
+
+Primeiro check integrado: 4008 passaram, 1 falhou, 1 pulado; manifesto da fala A1 corrigida ainda com ID antigo. Corrigido no commit b900a1e.
+ Test Files  1 failed | 251 passed (252)
+      Tests  1 failed | 4008 passed | 1 skipped (4010)
+   Start at  17:33:16
+   Duration  735.56s (tests 86%, import 12%, transform 2%)
+
+    Isolate  252 workers spawned · ~175ms startup each (spawn + environment, per file)
+             at least ~43.85s faster with isolate: false — reuses workers across files instead of one per file
+
