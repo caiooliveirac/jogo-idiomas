@@ -18,7 +18,7 @@ function cenas(n: Level): Dialog {
 
   // 1. Ren (道具屋, loja de ferramentas): pedir ajuda com a leitura/modo de usar da plaina (〜てもらえませんか / 方).
   const ren_michi: DialogNode = {
-    curriculo: ['ja.can.pedir-ajuda-com-japones', 'ja.gram.te-moraemasen-ka', 'ja.gram.kata', 'ja.lex.かんな', 'ja.lex.準備中'],
+    curriculo: ['ja.can.pedir-ajuda-com-japones', 'ja.gram.te-moraemasen-ka', 'ja.gram.kata', 'ja.lex.かんな', 'ja.lex.準備中', 'ja.lex.けずる'],
     lines: [
       diz('ren', {
         A1: ['こんにちは！かんな、ありがとう。', '«Konnichiwa! Kanna, arigatō.» Olá! Obrigado pelas plainas.'],
@@ -73,16 +73,12 @@ function cenas(n: Level): Dialog {
       { // certa: pede ajuda com o modo de usar/leitura (方 + てもらえませんか); grava michi:ren e manda ao Sato-san
         de: por('かんなの使い方を教えてもらえませんか？', 'すみません、かんなの使い方を教えてもらえませんか？', 'れんさん、このかんなの使い方を教えてもらえませんか？'),
         pt: por('«Kanna no tsukaikata o oshiete moraemasen ka?» Pode me ensinar como usar a plaina?', 'Com licença, pode me ensinar como usar a plaina?', 'Ren, você poderia me ensinar como usar esta plaina?'), ok: true,
-        producoes: por(
-          ['使い方を教えてもらえませんか？', '読み方を教えてもらえませんか？', 'これはどう読みますか？', 'つかい方を教えてもらえませんか？', 'かんなのつかいかたをおしえてもらえませんか？', 'よみかたをおしえてもらえませんか？'],
-          ['使い方を教えてもらえませんか？', '読み方を教えてもらえませんか？', 'これはどう読みますか？', 'かんなの使い方を教えてもらえませんか？', 'かんなのつかいかたをおしえてもらえませんか？', 'よみかたをおしえてもらえませんか？'],
-          ['使い方を教えてもらえませんか？', '読み方を教えてもらえませんか？', 'これはどう読みますか？', 'かんなの使い方を教えてもらえませんか？', 'かんなのつかいかたをおしえてもらえませんか？', 'おしえてもらえませんか？'],
-        ),
+        producoes: ['かんなのつかいかたをおしえてもらえませんか？', 'よみかたをおしえてもらえませんか？', 'この道具の使い方を教えてもらえませんか？'],
         set: ['michi:ren'], reward: { xp: 10, friend: 'Ren', stat: { leitura: 1 } }, rewardOnce: 'michi:ren:xp', effect: 'fechar',
         reply: [diz('ren', {
-          A1: ['いいですよ！つぎは、さとうさんです。', '«Ii desu yo! Tsugi wa, Satō-san desu.» Claro! O próximo é o Sato-san.'],
-          A2: ['いいですよ！さとうさんの店にも行ってください。', 'Claro! Passe também na loja do Sato-san, por favor.'],
-          B1: ['もちろんです！この紙は、さとうさんにも見せてください。', 'Claro! Mostre este papel para o Sato-san também, por favor.'],
+          A1: ['木をけずります。つぎはさとうさん。', '«Ki o kezurimasu. Tsugi wa Satō-san.» Com a plaina, a gente desbasta a madeira. O próximo é o Sato-san.'],
+          A2: ['木をけずります。さとうさんに聞いてください。', 'Com a plaina, a gente desbasta a madeira. Pergunte também ao Sato-san, por favor.'],
+          B1: ['かんなは木をけずる道具です。この紙は、さとうさんにも見せてください。', 'A plaina é uma ferramenta para desbastar madeira. Mostre este papel para o Sato-san também, por favor.'],
         })],
       },
     ],
@@ -90,7 +86,7 @@ function cenas(n: Level): Dialog {
 
   // 2. Sato-san (loja de ferramentas): pedir e entender direções a pé até a parada de ônibus e o ATM.
   const sato_michi: DialogNode = {
-    curriculo: ['ja.can.pedir-direcoes-a-pe', 'ja.gram.ikitai-n-desu-ga', 'ja.gram.te-direcoes', 'ja.lex.ATM', 'ja.lex.定休日'],
+    curriculo: ['ja.can.pedir-direcoes-a-pe', 'ja.gram.ikitai-n-desu-ga', 'ja.gram.te-direcoes', 'ja.lex.ATM', 'ja.lex.定休日', 'ja.lex.バス停'],
     lines: [
       diz('sato', {
         A1: ['こんにちは！さとうです。', '«Konnichiwa! Satō desu.» Olá! Sou o Sato.'],
@@ -104,13 +100,13 @@ function cenas(n: Level): Dialog {
       }),
       diz('sato', {
         A1: ['この道を行って、左です。', '«Kono michi o itte, hidari desu.» Siga esta rua e vire à esquerda.'],
-        A2: ['この道を行って、左にバスがあります。', 'Siga esta rua e à esquerda passam os ônibus.'],
-        B1: ['この道をずっと行って、左のところにバスの場所とATMがあります。', 'Seguindo sempre por esta rua, à esquerda ficam o ponto de ônibus e o caixa eletrônico.'],
+        A2: ['この道を行って、左にバス停があります。', 'Siga esta rua e à esquerda fica o ponto de ônibus.'],
+        B1: ['この道をずっと行って、左にバス停とATMがあります。', 'Seguindo sempre por esta rua, à esquerda ficam o ponto de ônibus e o caixa eletrônico.'],
       }),
       diz('sato', {
         A1: ['どこへ行きたいですか？', '«Doko e ikitai desu ka?» Para onde você quer ir?'],
-        A2: ['あなたも、バスかATMへ行きたいですか？', 'Você também quer ir ao ônibus ou ao caixa eletrônico?'],
-        B1: ['あなたも、バスの場所や駅のATMへ行きたいのですか？', 'Você também quer ir ao ponto de ônibus ou ao caixa eletrônico da estação?'],
+        A2: ['あなたも、バス停かATMへ行きたいですか？', 'Você também quer ir ao ponto de ônibus ou ao caixa eletrônico?'],
+        B1: ['あなたも、バス停や駅のATMへ行きたいのですか？', 'Você também quer ir ao ponto de ônibus ou ao caixa eletrônico da estação?'],
       }),
       // eco cruzado do fio shiki: hobby da Aoi (cânone: 3º andar da loja do Sato tem livros!)
       diz('sato', {
@@ -126,7 +122,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('sato', {
           A1: ['いいえ、2階はかばんです！', '«Iie, nikai wa kaban desu!» Não, no 2º andar ficam as bolsas!'],
           A2: ['ちがいますよ、2階はかばんと服です！', 'Está errado, o 2º andar é de bolsas e roupas!'],
-          B1: ['はは、2階はかばんと服ですよ。バスの場所は外です。', 'Haha, o 2º andar é de bolsas e roupas. O ponto de ônibus fica lá fora.'],
+          B1: ['はは、2階はかばんと服ですよ。バス停は外です。', 'Haha, o 2º andar é de bolsas e roupas. O ponto de ônibus fica lá fora.'],
         }), diz('sato', {
           A1: ['この道を行って、左ですよ。', '«Kono michi o itte, hidari desu yo.» Siga esta rua e vire à esquerda.'],
           A2: ['「行きたいんですが」と聞いてみてください。', 'Tente perguntar: “Eu queria ir…”.'],
@@ -149,11 +145,7 @@ function cenas(n: Level): Dialog {
       { // certa: たいんですが + まっすぐ行って + て na boca do jogador; grava michi:sato e manda à Naoko
         de: por('バス停に行きたいんですが。まっすぐ行って、左ですね。', 'すみません、バス停に行きたいんですが。まっすぐ行って、左ですね。', 'さとうさん、バス停に行きたいんですが、まっすぐ行って左ですね。'),
         pt: por('«Basutei ni ikitai n desu ga. Massugu itte, hidari desu ne.» Eu queria ir ao ponto de ônibus. Vou reto e à esquerda, certo?', 'Com licença, eu queria ir ao ponto de ônibus. Vou reto e à esquerda, certo?', 'Sato-san, eu queria ir ao ponto de ônibus; é ir reto e virar à esquerda, certo?'), ok: true,
-        producoes: por(
-          ['バス停に行きたいんですが。', 'まっすぐ行って、左ですね。', 'バス停はどこですか？', 'バスていにいきたいんですが。', 'まっすぐいって、ひだりですね。'],
-          ['バス停に行きたいんですが。', 'まっすぐ行って、左ですね。', 'バス停はどこですか？', 'バスていにいきたいんですが。', 'まっすぐいって、ひだりですね。'],
-          ['バス停に行きたいんですが。', 'まっすぐ行って、左ですね。', 'バス停はどこですか？', 'バスていにいきたいんですが。', 'まっすぐいって、ひだりですね。'],
-        ),
+        producoes: ['バスていにいきたいんですが。', 'まっすぐいって、ひだりですね。', 'バス停までの道を教えてください。'],
         set: ['michi:sato'], reward: { xp: 10, friend: 'Sato', stat: { cultura: 1 } }, rewardOnce: 'michi:sato:xp', effect: 'fechar',
         reply: [diz('sato', {
           A1: ['はい！つぎは、なおこさんです。', '«Hai! Tsugi wa, Naoko-san desu.» Isso! A próxima é a Naoko.'],
@@ -169,8 +161,8 @@ function cenas(n: Level): Dialog {
     curriculo: ['ja.can.pedir-direcoes-por-telefone', 'ja.gram.ikitai-n-desu-ga', 'ja.gram.ja-nakute', 'ja.lex.もしもし', 'ja.lex.ATM'],
     lines: [
       diz('naoko', {
-        A1: ['もしもし！なおこです。', '«Moshi moshi! Naoko desu.» Alô! Sou a Naoko.'],
-        A2: ['もしもし、なおこです。さとうさんから聞きましたよ。', 'Alô, sou a Naoko. O Sato-san me contou.'],
+        A1: ['電話の練習です。もしもし、なおこです。', '«Denwa no renshū desu. Moshi moshi, Naoko desu.» É um treino de telefonema. Alô, sou a Naoko.'],
+        A2: ['電話の練習ですね。もしもし、なおこです。', 'Vamos treinar o telefonema. Alô, sou a Naoko.'],
         B1: ['もしもし、なおこです。さとうさんから電話の練習のことを聞きましたよ。', 'Alô, sou a Naoko. O Sato-san me falou do treino de telefonema.'],
       }),
       diz('naoko', {
@@ -221,16 +213,12 @@ function cenas(n: Level): Dialog {
       { // certa: もしもし + に行きたいんですが + たいんですが + ATM na boca do jogador; fecha o fio michi
         de: por('もしもし、ATMに行きたいんですが。', 'もしもし、すみません。駅のATMに行きたいんですが。', 'もしもし、なおこさんですか？駅の横のATMに行きたいんですが。'),
         pt: por('«Moshi moshi, Ētīemu ni ikitai n desu ga.» Alô, eu queria ir ao caixa eletrônico.', 'Alô, com licença. Eu queria ir ao caixa eletrônico da estação.', 'Alô, é a Naoko? Eu queria ir ao caixa eletrônico ao lado da estação.'), ok: true,
-        producoes: por(
-          ['もしもし、ATMに行きたいんですが。', 'ATMに行きたいんですが。', '駅のATMに行きたいんですが。', 'もしもし、えきのよこにいきたいんですが。', 'えきにいきたいんですが。'],
-          ['もしもし、ATMに行きたいんですが。', 'ATMに行きたいんですが。', '駅のATMに行きたいんですが。', 'もしもし、えきのよこにいきたいんですが。', 'えきにいきたいんですが。'],
-          ['もしもし、ATMに行きたいんですが。', 'ATMに行きたいんですが。', '駅の横のATMに行きたいんですが。', 'もしもし、えきのよこにいきたいんですが。', 'えきにいきたいんですが。'],
-        ),
+        producoes: ['もしもし、えーてぃーえむにいきたいんですが。', 'もしもし、ATMまでの道を教えてください。', '駅の横のATMに行きたいんですが、どこですか？'],
         set: ['michi:naoko'], reward: { xp: 20, friend: 'Naoko', stat: { cultura: 1 } }, rewardOnce: 'michi:naoko:xp', effect: 'fechar',
         reply: [diz('naoko', {
-          A1: ['はい！いいですね。すぐわかりますよ。', '«Hai! Ii desu ne. Sugu wakarimasu yo.» Sim! Muito bem. Você vai achar logo.'],
-          A2: ['はい、とてもいいですね！この道を行けばわかりますよ。', 'Sim, muito bem! Se seguir esta rua, vai achar logo.'],
-          B1: ['とても丁寧で上手ですね！これで京都の道はもう安心ですよ。', 'Muito educado e bem falado! Com isso você já pode andar tranquilo por Kyoto.'],
+          A1: ['はい！駅の横ですよ。', '«Hai! Eki no yoko desu yo.» Sim! Fica ao lado da estação.'],
+          A2: ['はい、駅の横にありますよ。', 'Sim, fica ao lado da estação.'],
+          B1: ['ATMは駅の横にありますよ。気をつけて来てくださいね。', 'O caixa eletrônico fica ao lado da estação. Venha com cuidado.'],
         })],
       },
     ],

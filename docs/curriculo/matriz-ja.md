@@ -10,7 +10,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `irodori-a2-1` | 148 | 58 | 12 | 39 | 39 |
 | `jlpt-n5` | 2 | 0 | 0 | 0 | 2 |
 | `jlpt-2026-2` | 2 | 0 | 0 | 0 | 2 |
-| `jogo-kyoto` | 34 | 27 | 4 | 3 | 0 |
+| `jogo-kyoto` | 38 | 29 | 6 | 3 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -64,7 +64,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.licao.irodori-a2-1-18` irodori-a2-1 · Lesson 18 | A2 | 10 | 2 | — |
 | `ja.licao.jlpt-n5-00` jlpt-n5 · 認定の目安 · 聞く | A1 | 2 | 0 | — |
 | `ja.licao.jlpt-2026-2-05` jlpt-2026-2 · N5 試験科目と時間 | A1 | 1 | 0 | — |
-| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 24 | 21 | kyoto/haruto_oi, kyoto/sakura_kara, kyoto/tanaka_oi, kyoto/daiki_matsuri, kyoto/haruto_oficina, kyoto/sora_matsuri, kyoto/ren_michi |
+| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 28 | 25 | kyoto/haruto_oi, kyoto/sakura_kara, kyoto/tanaka_oi, kyoto/daiki_matsuri, kyoto/haruto_oficina, kyoto/sora_matsuri, kyoto/ren_michi, kyoto/sato_michi, kyoto/yamada_shiki |
 | `ja.licao.jogo-kyoto-13` jogo-kyoto · lição 13 · vocabulário | A1 | 4 | 4 | kyoto/kyoto_l13_trem, kyoto/kyoto_l13_placas, kyoto/sota_kara |
 | `ja.licao.jogo-kyoto-14` jogo-kyoto · lição 14 · vocabulário | A1 | 6 | 6 | kyoto/kyoto_l14_banheiro, kyoto/sato_michi, kyoto/naoko_michi, kyoto/kyoto_l14_cidade, kyoto/yamada_shiki, kyoto/kyoto_l14_loja, kyoto/kenji_matsuri, kyoto/ren_michi, kyoto/kyoto_l14_telefone |
 
@@ -120,7 +120,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.gram.ni-shimasu` N にします: escolher | A1 | irodori-a1 · Lesson 6 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/daiki_tennai +2 | kyoto/daiki_menu, kyoto/morador:daiki | ouve e diz |
 | `ja.gram.contar-no-pedido` N、[número] ください: pedir quantidade (ひとつ、ふたつ…) | A1 | irodori-a1 · Lesson 6 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_tennai, kyoto/kenji_kazu +6 | kyoto/daiki_tennai, kyoto/morador:daiki | ouve e diz |
 | `ja.gram.arimasu-ka` N（は）ありますか: perguntar se tem | A1 | irodori-a1 · Lesson 6 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/daiki_sara +9 | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/daiki_sara, kyoto/morador:daiki | ouve e diz |
-| `ja.esc.kanji-a1-l06` Kanji: peixe, carne, gostar | A1 | irodori-a1 · Lesson 6 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_perfil +13 | kyoto/daiki_menu, kyoto/morador:daiki | ouve e diz |
+| `ja.esc.kanji-a1-l06` Kanji: peixe, carne, gostar | A1 | irodori-a1 · Lesson 6 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_perfil +12 | kyoto/daiki_menu, kyoto/morador:daiki | ouve e diz |
 | `ja.can.entender-tour-pela-casa` Entender explicação simples ao conhecer uma casa | A1 | irodori-a1 · Lesson 7 · Can-do 1 | JLPT N5 聴解* | — | kyoto/kazuo_casa, kyoto/kazuo_heya, kyoto/morador:kazuo | sem forma |
 | `ja.can.perguntar-o-que-a-casa-tem` Perguntar se a casa ou quarto tem o que precisa | A1 | irodori-a1 · Lesson 7 · Can-do 2 | JLPT N5 聴解* | kyoto/daiki_menu, kyoto/daiki_sara, kyoto/daiki_tennai +2 | kyoto/kazuo_heya, kyoto/morador:kazuo | ouve e diz |
 | `ja.can.descrever-casa` Dizer onde mora e como é a casa | A1 | irodori-a1 · Lesson 7 · Can-do 3 | JLPT N5 聴解* | kyoto/kazuo_casa, kyoto/kazuo_sumai | kyoto/kazuo_sumai, kyoto/morador:kazuo | ouve e diz |
@@ -182,7 +182,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.can.perguntar-se-o-trem-vai` Perguntar se o trem ou ônibus vai para onde quer e entender a resposta | A1 | irodori-a1 · Lesson 13 · Can-do 1 | JLPT N5 聴解* | kyoto/kyoto_l13_trem, kyoto/mika_plano, kyoto/ren_fim +1 | kyoto/kyoto_l13_trem, kyoto/morador:sota | ouve e diz |
 | `ja.can.entender-anuncio-da-estacao` Ouvir o nome da estação no anúncio do trem e perguntar se não entendeu | A1 | irodori-a1 · Lesson 13 · Can-do 2 | JLPT N5 聴解* | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_perfil +50 | kyoto/kyoto_l13_anuncio, kyoto/morador:sota | ouve e diz |
 | `ja.can.dizer-como-vai-e-quanto-demora` Dizer como vai ao trabalho e quanto tempo leva | A1 | irodori-a1 · Lesson 13 · Can-do 3 | JLPT N5 聴解* | kyoto/kyoto_l13_trajeto, kyoto/sota_kara | kyoto/kyoto_l13_trajeto, kyoto/morador:sota | ouve e diz |
-| `ja.can.perguntar-caminho` Perguntar como chegar a um lugar e entender a resposta | A1 | irodori-a1 · Lesson 13 · Can-do 4 | JLPT N5 聴解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kyoto_l13_caminho +9 | kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/morador:sota | ouve e diz |
+| `ja.can.perguntar-caminho` Perguntar como chegar a um lugar e entender a resposta | A1 | irodori-a1 · Lesson 13 · Can-do 4 | JLPT N5 聴解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kyoto_l13_caminho +10 | kyoto/kyoto_l13_caminho, kyoto/morador:mei, kyoto/morador:sota | ouve e diz |
 | `ja.can.ler-placas-da-estacao` Ler placas comuns de estação | A1 | irodori-a1 · Lesson 13 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | kyoto/kyoto_l13_caminho, kyoto/kyoto_l13_placas, kyoto/lexicon | kyoto/kyoto_l13_placas, kyoto/morador:mei, kyoto/morador:sota | ouve e diz |
 | `ja.gram.kono-ikimasu-ka` この [veículo] は [lugar] に行きますか | A1 | irodori-a1 · Lesson 13 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/kyoto_l13_trem, kyoto/mika_plano, kyoto/ren_fim +1 | kyoto/kyoto_l13_trem, kyoto/morador:sota | ouve e diz |
 | `ja.gram.koko-wa-desu-ka` ここは [lugar] ですか: confirmar onde está | A1 | irodori-a1 · Lesson 13 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/haruto_oficina, kyoto/kazuo_casa, kyoto/kazuo_heya +3 | kyoto/kyoto_l13_anuncio, kyoto/morador:sota | ouve e diz |
@@ -214,7 +214,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.can.responder-no-caixa` Responder às perguntas do caixa da loja de conveniência (sacola, hashi, esquentar) | A1 | irodori-a1 · Lesson 16 · Can-do 4 | JLPT N5 聴解* | kyoto/kenji_atatame, kyoto/kenji_caixa, kyoto/kenji_hashi +2 | kyoto/kenji_caixa, kyoto/kenji_atatame, kyoto/kenji_hashi, kyoto/morador:kenji | ouve e diz |
 | `ja.can.ler-desconto` Ler placa de desconto e entender o preço | A1 | irodori-a1 · Lesson 16 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | kyoto/kenji_preco ≈ | kyoto/kenji_preco, kyoto/morador:kenji | ouve e diz |
 | `ja.gram.kore-ikura` これ / それ / あれ（は）いくらですか | A1 | irodori-a1 · Lesson 16 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/aoi_folga, kyoto/daiki_matsuri, kyoto/daiki_menu +23 | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
-| `ja.gram.kono-sono-ano` この / その / あの + N | A1 | irodori-a1 · Lesson 16 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/fumiko_gostos +27 | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
+| `ja.gram.kono-sono-ano` この / その / あの + N | A1 | irodori-a1 · Lesson 16 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/fumiko_gostos +26 | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
 | `ja.gram.zutsu` [quantidade] ずつ: cada | A1 | irodori-a1 · Lesson 16 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/kenji_kazu | kyoto/kenji_kazu, kyoto/morador:kenji | ouve e diz |
 | `ja.esc.kanji-a1-l16` Kanji dos números de um a dez | A1 | irodori-a1 · Lesson 16 · escrita | JLPT N5 言語知識（文字・語彙）* | kyoto/kenji_preco, kyoto/kyoto_l13_anuncio, kyoto/kyoto_l13_placas +6 ≈ | kyoto/kenji_preco, kyoto/morador:kenji | ouve e diz |
 | `ja.can.dizer-o-que-fez` Dizer o que fez no dia de folga | A1 | irodori-a1 · Lesson 17 · Can-do 1 | JLPT N5 聴解* | kyoto/aoi_shiki, kyoto/kenji_konbini, kyoto/kyoto_l13_trem +6 | kyoto/yamada_oi, kyoto/yamada_semglosa, kyoto/morador:yamada | ouve e diz |
@@ -254,21 +254,21 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.gram.no-ga-suki` V-るのが好きです: gostar de fazer | A2 | irodori-a2-1 · Lesson 2 · gramática 2 | — | kyoto/aoi_perfil, kyoto/aoi_shiki | kyoto/aoi_shiki | ouve e diz |
 | `ja.gram.te-forma-sequencia` V1-て、V2: encadear ações | A2 | irodori-a2-1 · Lesson 2 · gramática 3 | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_perfil +59 ≈ | — | ouve e diz |
 | `ja.gram.ga-dekimasu` N ができます: saber fazer | A2 | irodori-a2-1 · Lesson 2 · gramática 4 | — | kyoto/aoi_shiki | kyoto/aoi_shiki | ouve e diz |
-| `ja.esc.kanji-a2-l02` Kanji: pessoa, cachorro, família, fim de tarde, inglês, música, aprender, falar, sair | A2 | irodori-a2-1 · Lesson 2 · escrita | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_shiki +8 | — | ouve e diz |
+| `ja.esc.kanji-a2-l02` Kanji: pessoa, cachorro, família, fim de tarde, inglês, música, aprender, falar, sair | A2 | irodori-a2-1 · Lesson 2 · escrita | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/daiki_matsuri +7 | — | ouve e diz |
 | `ja.can.entender-video-sobre-estacoes` Entender vídeo curto sobre as estações no Japão | A2 | irodori-a2-1 · Lesson 3 · Can-do 08 | — | — | — | sem forma |
 | `ja.can.descrever-estacoes-do-seu-pais` Descrever as estações do seu país | A2 | irodori-a2-1 · Lesson 3 · Can-do 09 | — | — | — | sem forma |
-| `ja.can.dizer-estacao-preferida` Dizer a estação de que mais gosta e por quê | A2 | irodori-a2-1 · Lesson 3 · Can-do 10 | — | kyoto/aoi_shiki, kyoto/mika_shiki, kyoto/yamada_shiki | kyoto/yamada_shiki | ouve e diz |
+| `ja.can.dizer-estacao-preferida` Dizer a estação de que mais gosta e por quê | A2 | irodori-a2-1 · Lesson 3 · Can-do 10 | — | kyoto/aoi_shiki, kyoto/yamada_shiki | kyoto/yamada_shiki | ouve e diz |
 | `ja.gram.ni-naru` N に / ナA に / イA く なります: tornar-se | A2 | irodori-a2-1 · Lesson 3 · gramática 1 | — | kyoto/yamada_shiki | kyoto/yamada_shiki | ouve e diz |
-| `ja.gram.ichiban` いちばん: o mais | A2 | irodori-a2-1 · Lesson 3 · gramática 2 | — | kyoto/aoi_shiki, kyoto/mika_shiki, kyoto/yamada_shiki | kyoto/yamada_shiki | ouve e diz |
+| `ja.gram.ichiban` いちばん: o mais | A2 | irodori-a2-1 · Lesson 3 · gramática 2 | — | kyoto/aoi_shiki, kyoto/yamada_shiki | kyoto/yamada_shiki | ouve e diz |
 | `ja.gram.kara-motivo` S1 から、S2: porque | A2 | irodori-a2-1 · Lesson 3 · gramática 3 | — | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/fumiko_gostos +26 | — | ouve e diz |
 | `ja.gram.ya-toka` N1 や N2 / N1 とか: exemplos | A2 | irodori-a2-1 · Lesson 3 · gramática 4 | — | kyoto/sato_andares, kyoto/yamada_shiki | — | só ouve |
-| `ja.esc.kanji-a2-l03` Kanji das estações e do clima | A2 | irodori-a2-1 · Lesson 3 · escrita | — | kyoto/aoi_shiki, kyoto/mika_shiki, kyoto/sora_matsuri +1 | — | ouve e diz |
+| `ja.esc.kanji-a2-l03` Kanji das estações e do clima | A2 | irodori-a2-1 · Lesson 3 · escrita | — | kyoto/aoi_shiki, kyoto/lexicon, kyoto/mika_shiki +2 | — | ouve e diz |
 | `ja.can.comentar-o-tempo` Cumprimentar comentando o tempo | A2 | irodori-a2-1 · Lesson 4 · Can-do 11 | — | kyoto/sora_matsuri | kyoto/sora_matsuri | ouve e diz |
 | `ja.can.entender-previsao-do-tempo` Entender a previsão do tempo | A2 | irodori-a2-1 · Lesson 4 · Can-do 12 | — | kyoto/kazuo_casa, kyoto/kosei_oi, kyoto/ren_michi +4 | kyoto/yamada_shiki | ouve e diz |
 | `ja.can.ler-aviso-de-tufao` Ler posts simples sobre o tempo (tufão, chuva forte) | A2 | irodori-a2-1 · Lesson 4 · Can-do 13 | — | — | — | sem forma |
 | `ja.gram.ne-simpatia` S ね: buscar concordância | A2 | irodori-a2-1 · Lesson 4 · gramática 1 | — | kyoto/ajuda, kyoto/aoi_folga, kyoto/aoi_perfil +66 ≈ | — | ouve e diz |
 | `ja.gram.deshou` 〜でしょう: provavelmente | A2 | irodori-a2-1 · Lesson 4 · gramática 2 | — | kyoto/kazuo_casa, kyoto/kosei_oi, kyoto/ren_michi +4 | kyoto/yamada_shiki | ouve e diz |
-| `ja.esc.kanji-a2-l04` Kanji do tempo: tempo, sol, chuva, neve, vento, ontem, amanhã | A2 | irodori-a2-1 · Lesson 4 · escrita | — | kyoto/aoi_shiki, kyoto/fumiko_asagohan, kyoto/kyoto_l13_trajeto +11 | — | ouve e diz |
+| `ja.esc.kanji-a2-l04` Kanji do tempo: tempo, sol, chuva, neve, vento, ontem, amanhã | A2 | irodori-a2-1 · Lesson 4 · escrita | — | kyoto/aoi_shiki, kyoto/fumiko_asagohan, kyoto/kyoto_l13_trajeto +12 | — | ouve e diz |
 | `ja.can.dar-impressoes-da-cidade` Dizer como é a cidade onde mora | A2 | irodori-a2-1 · Lesson 5 · Can-do 14 | — | — | — | sem forma |
 | `ja.can.perguntar-lugares-recomendados` Perguntar por lugares recomendados | A2 | irodori-a2-1 · Lesson 5 · Can-do 15 | — | kyoto/daiki_matsuri | kyoto/daiki_matsuri | ouve e diz |
 | `ja.can.ler-mapa-da-cidade` Tirar informação de um mapa do bairro | A2 | irodori-a2-1 · Lesson 5 · Can-do 16 | — | — | — | sem forma |
@@ -290,7 +290,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.gram.wa-dou-desu-ka` N はどうですか: sugerir | A2 | irodori-a2-1 · Lesson 7 · gramática 1 | — | kyoto/daiki_menu, kyoto/kazuo_casa, kyoto/kyoto_l14_cidade +4 | kyoto/sora_matsuri | ouve e diz |
 | `ja.gram.demo-ii-desu-ka` N でもいいですか: pode ser…? | A2 | irodori-a2-1 · Lesson 7 · gramática 2 | — | kyoto/sora_matsuri | kyoto/sora_matsuri | ouve e diz |
 | `ja.gram.te-causa` N で / V-て: causa | A2 | irodori-a2-1 · Lesson 7 · gramática 3 | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_perfil +76 ≈ | — | ouve e diz |
-| `ja.esc.kanji-a2-l07` Kanji do encontro: hora, lugar, estação, portão, trem, esperar, chegar | A2 | irodori-a2-1 · Lesson 7 · escrita | — | kyoto/aoi_hobby, kyoto/aoi_shiki, kyoto/kosei_agenda +14 | — | ouve e diz |
+| `ja.esc.kanji-a2-l07` Kanji do encontro: hora, lugar, estação, portão, trem, esperar, chegar | A2 | irodori-a2-1 · Lesson 7 · escrita | — | kyoto/aoi_hobby, kyoto/aoi_shiki, kyoto/kosei_agenda +13 | — | ouve e diz |
 | `ja.can.convidar-por-experiencia` Convidar perguntando se a pessoa já foi | A2 | irodori-a2-1 · Lesson 8 · Can-do 24 | — | kyoto/mika_shiki | kyoto/mika_shiki | ouve e diz |
 | `ja.can.decidir-o-que-fazer-depois` Combinar o que fazer em seguida | A2 | irodori-a2-1 · Lesson 8 · Can-do 25 | — | — | — | sem forma |
 | `ja.can.contar-impressoes-de-evento` Contar o que achou de um passeio | A2 | irodori-a2-1 · Lesson 8 · Can-do 26 | — | — | — | sem forma |
@@ -353,7 +353,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.can.preencher-ficha-medica` Preencher a ficha do hospital | A2 | irodori-a2-1 · Lesson 15 · Can-do 54 | — | — | — | sem forma |
 | `ja.can.entender-remedio` Entender explicação sobre o remédio | A2 | irodori-a2-1 · Lesson 15 · Can-do 55 | — | — | — | sem forma |
 | `ja.can.ler-bula` Ler instruções e dose do remédio | A2 | irodori-a2-1 · Lesson 15 · Can-do 56 | — | — | — | falta |
-| `ja.gram.n-desu-explicar` 〜んです ②: explicar a situação | A2 | irodori-a2-1 · Lesson 15 · gramática 1 | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_shiki +35 | — | ouve e diz |
+| `ja.gram.n-desu-explicar` 〜んです ②: explicar a situação | A2 | irodori-a2-1 · Lesson 15 · gramática 1 | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_shiki +34 | — | ouve e diz |
 | `ja.gram.naide-kudasai` V-ないでください: pedir para não fazer | A2 | irodori-a2-1 · Lesson 15 · gramática 2 | — | — | — | falta |
 | `ja.gram.oracao-relativa` Verbo (forma simples) + N: oração que qualifica | A2 | irodori-a2-1 · Lesson 15 · gramática 3 | — | — | — | sem forma |
 | `ja.gram.mae-ni-ta-ato` V-る前に / V-たあと: antes, depois de fazer | A2 | irodori-a2-1 · Lesson 15 · gramática 4 | — | kyoto/aoi_perfil, kyoto/kyoto_l13_trem, kyoto/kyoto_l14_telefone +2 | — | ouve e diz |
@@ -405,14 +405,14 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.lex.だんご` bolinho de arroz | A1 | jogo-kyoto · tanaka_oi | — | kyoto/aoi_folga, kyoto/aoi_perfil, kyoto/aoi_shiki +18 | kyoto/tanaka_oi, kyoto/sora_matsuri, kyoto/daiki_matsuri | ouve e diz |
 | `ja.lex.大工` carpinteiro | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | kyoto/haruto_oi | só ouve |
 | `ja.lex.ドイツ語` alemão (língua) | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon, kyoto/sakura_lingua | — | ouve e diz |
-| `ja.lex.これ` isto | A1 | irodori-a1 · Lesson 16 · gramática 1 | — | kyoto/kenji_konbini, kyoto/kosei_quadro, kyoto/mika_oi +6 | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
+| `ja.lex.これ` isto | A1 | irodori-a1 · Lesson 16 · gramática 1 | — | kyoto/kenji_konbini, kyoto/kosei_quadro, kyoto/mika_oi +5 | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
 | `ja.lex.かんな` plaina | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | kyoto/kosei_oi, kyoto/lexicon, kyoto/ren_kazu +6 | kyoto/ren_michi | ouve e diz |
 | `ja.lex.ひのき` cipreste japonês | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | — | — | falta |
 | `ja.lex.すごい` incrível | A1 | jogo-kyoto · conversa livre · reações | — | kyoto/aoi_shiki, kyoto/haruto_oficina, kyoto/yuki_post | — | ouve e diz |
 | `ja.lex.きれい` bonito, limpo | A1 | jogo-kyoto · conversa livre · reações | — | kyoto/aoi_folga, kyoto/aoi_shiki, kyoto/haruto_oficina +8 | — | ouve e diz |
 | `ja.lex.おいしい` gostoso | A1 | jogo-kyoto · conversa livre · casa de chá da Tanaka | — | kyoto/aoi_shiki, kyoto/daiki_matsuri, kyoto/daiki_menu +5 | — | ouve e diz |
 | `ja.lex.曜日` dia da semana | A1 | irodori-a1 · Lesson 9 · escrita | — | kyoto/kosei_neru, kyoto/kosei_oi, kyoto/kosei_quadro +3 | — | ouve e diz |
-| `ja.lex.時` hora, horas | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/aoi_hobby, kyoto/aoi_shiki, kyoto/kosei_agenda +13 ≈ | — | ouve e diz |
+| `ja.lex.時` hora, horas | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/aoi_hobby, kyoto/aoi_shiki, kyoto/kosei_agenda +12 ≈ | — | ouve e diz |
 | `ja.lex.枚` contador de coisas finas (folhas) | A1 | irodori-a1 · Lesson 10 · escrita | — | kyoto/lexicon, kyoto/ren_lista ≈ | — | ouve e diz |
 | `ja.lex.さかな` peixe | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/daiki_menu, kyoto/fumiko_asagohan, kyoto/fumiko_gostos | — | ouve e diz |
 | `ja.lex.ごはん` arroz | A1 | jogo-kyoto · conversa livre · objetos da Fumiko | — | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/fumiko_asagohan +2 | — | ouve e diz |
@@ -435,4 +435,8 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.lex.準備中` em preparação | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kenji_matsuri, kyoto/kyoto_l14_loja, kyoto/lexicon +1 | kyoto/kyoto_l14_loja, kyoto/ren_michi | ouve e diz |
 | `ja.lex.定休日` folga regular | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kyoto_l14_loja, kyoto/lexicon, kyoto/sato_michi | kyoto/kyoto_l14_loja, kyoto/sato_michi | ouve e diz |
 | `ja.lex.もしもし` alô | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kyoto_l14_telefone, kyoto/lexicon, kyoto/naoko_michi | kyoto/kyoto_l14_telefone, kyoto/naoko_michi | ouve e diz |
+| `ja.lex.けずる` desbastar, aplainar | A1 | jogo-kyoto · ren_michi | — | kyoto/lexicon, kyoto/ren_michi | kyoto/ren_michi | só ouve |
+| `ja.lex.バス停` ponto de ônibus | A1 | jogo-kyoto · sato_michi | — | kyoto/lexicon, kyoto/sato_michi | kyoto/sato_michi | ouve e diz |
+| `ja.lex.晴れ` tempo ensolarado | A1 | jogo-kyoto · yamada_shiki | — | kyoto/lexicon, kyoto/sato_michi, kyoto/yamada_shiki | kyoto/yamada_shiki | ouve e diz |
+| `ja.lex.季節` estação do ano | A1 | jogo-kyoto · yamada_shiki | — | kyoto/aoi_shiki, kyoto/lexicon, kyoto/mika_shiki +1 | kyoto/yamada_shiki | só ouve |
 
