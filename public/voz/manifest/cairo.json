@@ -1178,7 +1178,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "اتفضل يا حبيبي! نورت الأوضة.",
-      "pt": "«Itfaḍḍal ya ḥabībi! Nawwart il-ʾōḍa.» Entre, meu querido! Você iluminou a sala."
+      "pt": "«Itfaḍḍal ya ḥabībi! Nawwart il-ʾōḍa.» Entre, meu querido! Que bom que você veio."
     },
     {
       "id": "amira-19n5xp5",
@@ -1211,14 +1211,14 @@
       "pt": "«ʾŪl: mafīš muškila! Itfaḍḍali l-kitāb, w-ʿāyiz šāy.» Diga: sem problema! Aqui está o livro, e quero chá."
     },
     {
-      "id": "amira-1gvx1ih",
-      "file": "amira-1gvx1ih.mp3",
+      "id": "amira-1tp5oc1",
+      "file": "amira-1tp5oc1.mp3",
       "voice": "amira",
       "scene": "A1 amira_oda_diyafa",
       "city": "cairo",
       "lang": "arz",
-      "de": "شكرا يا حبيبي! اتفضل الشاي السخن.",
-      "pt": "«Šukran ya ḥabībi! Itfaḍḍal iš-šāy is-suxun.» Obrigada, meu querido! Aqui está o chá quente."
+      "de": "شكرا يا حبيبي! اتفضل.",
+      "pt": "«Šukran ya ḥabībi! Itfaḍḍal.» Obrigada, meu querido! Fique à vontade."
     },
     {
       "id": "amira-18e9rkw",
@@ -1228,7 +1228,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "نورت الأوضة! تعالى تاني، مع السلامة!",
-      "pt": "«Nawwart il-ʾōḍa! Taʿāla tāni, maʿa s-salāma!» Você iluminou a sala! Venha de novo, vá em paz!"
+      "pt": "«Nawwart il-ʾōḍa! Taʿāla tāni, maʿa s-salāma!» Que bom que você veio! Venha de novo, vá em paz!"
     },
     {
       "id": "amira-1eid0so",
@@ -2298,7 +2298,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "اتفضل يا حبيبي، اقعد! نورت الأوضة والله.",
-      "pt": "Entre, meu querido, sente-se! Você iluminou a sala, de verdade."
+      "pt": "Entre, meu querido, sente-se! Que bom que você veio, de verdade."
     },
     {
       "id": "amira-13wl5dz",
@@ -2321,14 +2321,14 @@
       "pt": "Não tem café aqui, meu querido, o café é com o ʿAmm Sayyid! Tenho chá e água."
     },
     {
-      "id": "amira-7oplge",
-      "file": "amira-7oplge.mp3",
+      "id": "amira-h0nhdu",
+      "file": "amira-h0nhdu.mp3",
       "voice": "amira",
       "scene": "A2 amira_oda_diyafa",
       "city": "cairo",
       "lang": "arz",
-      "de": "شكرا يا حبيبي! أنا مبسوطة أوي، اتفضل الشاي السخن.",
-      "pt": "Obrigada, meu querido! Estou muito feliz, aqui está o chá quente."
+      "de": "شكرا يا حبيبي! أنا مبسوطة أوي، اتفضل يا حبيبي.",
+      "pt": "Obrigada, meu querido! Estou muito feliz, fique à vontade."
     },
     {
       "id": "amira-ms1ww1",
@@ -2338,7 +2338,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "نورت الأوضة يا حبيبي! تعالى تاني أي وقت، مع السلامة!",
-      "pt": "Você iluminou a sala, meu querido! Venha de novo qualquer hora, vá em paz!"
+      "pt": "Que bom que você veio, meu querido! Venha de novo qualquer hora, vá em paz!"
     },
     {
       "id": "amira-tltvry",
@@ -3398,7 +3398,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "اتفضل يا حبيبي، اقعد واستريح شوية! نورت الأوضة وساحة الخان كلها.",
-      "pt": "Entre, meu querido, sente-se e descanse um pouco! Você iluminou a sala e o Largo do Khan inteiro."
+      "pt": "Entre, meu querido, sente-se e descanse um pouco! Que bom que você veio ao Largo do Khan."
     },
     {
       "id": "amira-1ej79s",
@@ -3421,14 +3421,14 @@
       "pt": "Não tem café aqui, meu querido, o café é com o ʿAmm Sayyid na rua al-Muizz! Eu só tenho chá e água."
     },
     {
-      "id": "amira-x22u5c",
-      "file": "amira-x22u5c.mp3",
+      "id": "amira-162bpjq",
+      "file": "amira-162bpjq.mp3",
       "voice": "amira",
       "scene": "B1 amira_oda_diyafa",
       "city": "cairo",
       "lang": "arz",
-      "de": "شكرا يا حبيبي على الكتاب! أنا مبسوطة أوي بزيارتك، اتفضل الشاي السخن بالنعناع.",
-      "pt": "Obrigada, meu querido, pelo livro! Estou muito feliz com a sua visita, aqui está o chá quente com hortelã."
+      "de": "شكرا يا حبيبي! أنا مبسوطة أوي بزيارتك، اتفضل واستريح شوية.",
+      "pt": "Obrigada, meu querido! Estou muito feliz com a sua visita, fique à vontade e descanse um pouco."
     },
     {
       "id": "amira-b9zupe",
@@ -3438,7 +3438,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "نورت الأوضة وساحة الخان يا حبيبي! تعالى تاني أي وقت، باب الأوضة مفتوح، مع السلامة!",
-      "pt": "Você iluminou a sala e o Largo do Khan, meu querido! Venha de novo qualquer hora, a porta da sala está aberta, vá em paz!"
+      "pt": "Que bom que você veio ao Largo do Khan, meu querido! Venha de novo qualquer hora, a porta da sala está aberta, vá em paz!"
     },
     {
       "id": "amira-wkscf",

@@ -49,7 +49,7 @@ function cenas(n: Level): Dialog {
     choices: [
       { // errada: pedir comida a um motorista de táxi (o kushari é com a Hoda); reformula com a forma certa
         de: 'عايز طبق كشري، لو سمحت.', pt: por('«ʿĀyiz ṭabaʾ kušari, law samaḥt.» Quero um prato de kushari, por favor.', 'Quero um prato de kushari, por favor.', 'Quero um prato de kushari, por favor.'), ok: false,
-        producoes: ['عايز طبق كشري', 'عايزة طبق كشري', 'عايز كشري', 'عايز شاي', 'طبق كشري لو سمحت', 'كشري لو سمحت'],
+        producoes: ['عايز طبق كشري', 'عايزة طبق كشري', 'عايز كشري', 'عايز شاي', 'طبق كشري لو سمحت', 'كشري لو سمحت', 'ayez taba koshari', 'ayez koshari', 'koshari law samaht'],
         reply: [
           diz('omar', {
             A1: ['أنا سواق تاكسي يا باشا! الكشري عند هدى.', '«Ana sawwāʾ taksi ya bāša! Il-kušari ʿand Hoda.» Eu sou motorista de táxi, chefe! O kushari é com a Hoda.'],
@@ -88,6 +88,8 @@ function cenas(n: Level): Dialog {
           'عايزة تاكسي',
           'لو سمحت، عايز أروح المحطة',
           'عايز أروح المحطة يا عمر',
+          'ayez arooh el mahatta', 'ayza arooh el mahatta', 'ayez arooh el mahatta we tazkara law samaht',
+          'ayez tazkara', 'ayez taxi', 'harooh el mahatta',
         ],
         next: 'omar_taksi_yom',
         reply: [diz('omar', {
@@ -98,7 +100,7 @@ function cenas(n: Level): Dialog {
       },
       { // curiosidade: quanto custa a passagem e o táxi para a estação
         de: 'التذكرة بكام؟', pt: por('«It-tazkara bikām?» Quanto custa a passagem?', 'Quanto custa a passagem?', 'Quanto custa a passagem?'), ok: true, info: true,
-        producoes: ['التذكرة بكام', 'التذكرة بكام؟', 'بكام التذكرة', 'بكام التاكسي', 'التاكسي بكام'],
+        producoes: ['التذكرة بكام', 'التذكرة بكام؟', 'بكام التذكرة', 'بكام التاكسي', 'التاكسي بكام', 'el tazkara bekam', 'bekam el tazkara'],
         reply: [diz('omar', {
           A1: ['التذكرة بخمسين جنيه. والتاكسي للمحطة رخيص.', '«It-tazkara bi-xamsīn ginēh. Wit-taksi lil-maḥaṭṭa raxīṣ.» A passagem custa cinquenta libras. E o táxi para a estação é barato.'],
           A2: ['التذكرة بخمسين جنيه بس، والتاكسي للمحطة قريب ورخيص.', 'A passagem custa só cinquenta libras, e o táxi para a estação é perto e barato.'],
@@ -127,7 +129,7 @@ function cenas(n: Level): Dialog {
     choices: [
       { // errada: perguntar as horas em vez de falar da rotina; reformula com a forma certa
         de: 'الساعة كام دلوقتي؟', pt: por('«Is-sāʿa kām dilwaʾti?» Que horas são agora?', 'Que horas são agora?', 'Que horas são agora?'), ok: false,
-        producoes: ['الساعة كام', 'الساعة كام دلوقتي', 'كام الساعة', 'دلوقتي الساعة كام'],
+        producoes: ['الساعة كام', 'الساعة كام دلوقتي', 'كام الساعة', 'دلوقتي الساعة كام', 'el saa kam', 'el saa kam delwaati'],
         reply: [
           diz('omar', {
             A1: ['بسألك عن يومك يا باشا، مش الساعة!', '«Basʾalak ʿan yōmak ya bāša, miš is-sāʿa!» Estou te perguntando sobre o seu dia, chefe, não as horas!'],
@@ -163,8 +165,10 @@ function cenas(n: Level): Dialog {
           'أنا كل يوم بشرب قهوة',
           'أنا كل يوم باصحى بدري',
           'باصحى بدري',
+          'kol yom bas-ha badri', 'kol yom bashrab shay', 'kol yom bas-ha badri we bashrab shay',
+          'kol yom bas7a badri', 'bashrab shay kol yom',
         ],
-        set: ['omar:taksi'], reward: { xp: 10, friend: 'Omar', stat: { cultura: 1 } }, effect: 'fechar',
+        set: ['omar:taksi'], rewardOnce: 'omar:taksi', reward: { xp: 10, friend: 'Omar', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('omar', {
             A1: ['جميل! الصبح بدري أحلى وقت في القاهرة.', '«Gamīl! Iṣ-ṣubḥ badri ʾaḥla waʾt fi l-ʾāhira.» Legal! De manhã cedo é a melhor hora no Cairo.'],
@@ -180,7 +184,7 @@ function cenas(n: Level): Dialog {
       },
       { // curiosidade: para onde vai o trem que sai da estação Masr
         de: 'القطر بيروح فين؟', pt: por('«Il-ʾaṭr birūḥ fēn?» Para onde vai o trem?', 'Para onde vai o trem?', 'Para onde vai o trem?'), ok: true, info: true,
-        producoes: ['القطر بيروح فين', 'القطر بيروح فين؟', 'فين القطر', 'القطر رايح فين', 'بتروح فين بالتاكسي'],
+        producoes: ['القطر بيروح فين', 'القطر بيروح فين؟', 'فين القطر', 'القطر رايح فين', 'بتروح فين بالتاكسي', 'el atr biyrooh fein', 'el atr rayeh fein'],
         reply: [diz('omar', {
           A1: ['بيروح إسكندرية والأقصر كل يوم من المحطة.', '«Birūḥ Iskindiriyya wil-ʾuʾṣur kull yōm min il-maḥaṭṭa.» Vai para Alexandria e Luxor todo dia a partir da estação.'],
           A2: ['القطر بيروح إسكندرية والأقصر كل يوم الصبح من محطة مصر.', 'O trem vai para Alexandria e Luxor todo dia de manhã a partir da estação Masr.'],
