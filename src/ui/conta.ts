@@ -7,41 +7,17 @@
 import { juntarEpisodios, langDe, normalizarLivro, registrarNoLivro, resumoPeriodo, tentativaDe, type Amostras, type DetalheItem, type Episodio, type Habilidade, type Livro, type Marco, type NomeMarco, type ResumoPeriodo } from '../core/conversa/livro.ts'
 import { registrar as registrarNoMotor } from '../core/conversa/motor.ts'
 import type { ErroRegistrado, Evidencia } from '../core/conversa/tipos.ts'
-import { normalizarPartida, type Partida } from '../core/conversa/turno.ts'
-import { normalizeDiary, type DiaryEntry, type DiaryStore } from '../core/diario.ts'
+import { juntarPartidas, normalizarPartida, type Partida } from '../core/conversa/turno.ts'
 import { discoveryRewardFlags, restoreDiscoveries, type DiscoveryDef } from '../core/descobertas.ts'
-import { normalizeEloHero, type EloCena, type EloHero } from '../core/elos.ts'
 import { orderRewardFlags, restoreOrders, type OrderDef } from '../core/encomendas.ts'
 import type { Game } from '../core/game.ts'
-import { normalizeInteriorsMap, type SavedCityInteriors } from '../core/interiores.ts'
-import type { Lex } from '../core/lexicon.ts'
-import {
-  emptyLangProfile,
-  hasCityProgressData,
-  migrate,
-  normalizeDiscoveriesMap,
-  normalizeOrdersMap,
-  sanitizeCityProgress,
-  sanitizeTheoFlags,
-  SAVE_VERSION,
-  SKILLS,
-  type Assist,
-  type CityProgress,
-  type DiscoveryProgress,
-  type DiscoveryStage,
-  type Evidence,
-  type OrderProgress,
-  type OrderStage,
-  type ProfileByLang,
-  type SavedState,
-} from '../core/pedagogia.ts'
-import { normalizeHero, STATS, type Hero, type ItemProvenance } from '../core/rpg.ts'
-import { expandClueAliases, normalizeWorldProgress, type CityProgress as StoryletCityProgress, type NpcMemory } from '../core/storylets.ts'
+import { emptyLangProfile, sanitizeTheoFlags, type SavedState } from '../core/pedagogia.ts'
+import { expandClueAliases } from '../core/storylets.ts'
 import { agoraJogo, ESCALA_TEMPO } from '../core/tempo.ts'
 import { LEVELS } from '../core/types.ts'
 import { mergeVocab, normalizeVocabStore, vocabToLex, type VocabStore } from '../core/vocab.ts'
 import { lerAmbienteApp } from './app-ambiente.ts'
-import { ehChaveDadoLocal, gravarDadoLocal, type PonteDadosLocais, type PreferenciasLocais } from './dados-locais.ts'
+import { ehChaveDadoLocal, gravarDadoLocal, type PonteDadosLocais } from './dados-locais.ts'
 
 const CHAVE_PARTIDA = 'jogo-idiomas:conversa' as const
 const CHAVE_FILA = 'jogo-idiomas:fila' as const
@@ -59,13 +35,8 @@ export const INTERVALO_PULL_PADRAO_MS = 60_000
 const TETO_PEDIDO = 44_000
 /** Margem segura abaixo do teto de 64 KB imposto pelo navegador em `fetch(..., { keepalive: true })`. */
 const TETO_KEEPALIVE = 56_000
-const TETO_FILA = 4000
-const CHAVES_PROIBIDAS = new Set(['__proto__', 'constructor', 'prototype'])
-const ORDEM_ORDER: Record<OrderStage, number> = { 'nao-iniciada': 0, 'pista-lida': 1, entregue: 2, concluida: 3 }
-const ORDEM_DISCOVERY: Record<DiscoveryStage, number> = { 'nao-iniciada': 0, 'fonte-aberta': 1, 'destino-descoberto': 2, concluida: 3 }
 
 const bytes = (x: unknown) => new TextEncoder().encode(JSON.stringify(x)).length
-const ehObjeto = (x: unknown): x is Record<string, unknown> => Boolean(x) && typeof x === 'object' && !Array.isArray(x)
 const inteiroNaoNegativo = (x: unknown): number | null =>
   typeof x === 'number' && Number.isSafeInteger(x) && x >= 0 ? x : null
 const uniao = (a: readonly string[] = [], b: readonly string[] = []): string[] => [...new Set([...a, ...b])]
@@ -83,62 +54,14 @@ function fatiar<T>(itens: readonly T[], teto = TETO_PEDIDO): T[][] {
   return out
 }
 
-export type PreferenciasConta = PreferenciasLocais
-
-/** Contrato de save completo sincronizado com a conta (`server/save-conta.ts`). */
-export interface SaveConta {
-  v: 1
-  atualizadoEm: number
-  aparelho?: string
-  memoria: SavedState
-  preferencias: PreferenciasConta
-}
+export { normalizarSaveConta, type SaveConta, type PreferenciasConta } from '../core/save-conta.ts'
+import { instanteDaEdicao, normalizarSaveConta, mesclarSaveConta as mesclarNucleo, type SaveConta } from '../core/save-conta.ts'
 
 export interface InfoSaveConta {
   /** `true` quando o save recebido da conta traz diferenças em relação ao estado local. */
   mudou: boolean
   /** Nome do aparelho de origem que gerou o save, quando informado pela conta. */
   origem?: string
-}
-
-function normalizarPreferenciasConta(raw: unknown): PreferenciasConta {
-  if (!ehObjeto(raw)) return {}
-  const out: PreferenciasConta = {}
-  if (ehObjeto(raw.camadas)) {
-    const c = raw.camadas
-    if (typeof c.orig === 'boolean' && typeof c.rom === 'boolean' && typeof c.pt === 'boolean') {
-      out.camadas = { orig: c.orig, rom: c.rom, pt: c.pt }
-    }
-  }
-  const estilo = inteiroNaoNegativo(raw.estiloAndar)
-  if (estilo !== null) out.estiloAndar = estilo
-  if (typeof raw.conversaContinua === 'boolean') out.conversaContinua = raw.conversaContinua
-  if (ehObjeto(raw.carimbosVistos)) {
-    const carimbos: Record<string, number> = {}
-    for (const [k, v] of Object.entries(raw.carimbosVistos)) {
-      const chave = k.trim()
-      const n = inteiroNaoNegativo(v)
-      if (chave && !CHAVES_PROIBIDAS.has(chave) && n !== null) carimbos[chave] = n
-    }
-    if (Object.keys(carimbos).length > 0) out.carimbosVistos = carimbos
-  }
-  return out
-}
-
-/** Valida e normaliza um `SaveConta` vindo da rede ou do aparelho; devolve `null` se malformado. */
-export function normalizarSaveConta(raw: unknown): SaveConta | null {
-  if (!ehObjeto(raw)) return null
-  if (raw.v !== undefined && raw.v !== 1) return null
-  const temMemoria = raw.memoria !== undefined
-  const temPrefs = raw.preferencias !== undefined
-  if (!temMemoria && !temPrefs) return null
-  if (temMemoria && !ehObjeto(raw.memoria) && typeof raw.memoria !== 'string') return null
-  if (temPrefs && !ehObjeto(raw.preferencias)) return null
-  const memoria = temMemoria ? migrate(raw.memoria) : migrate(null)
-  const preferencias = normalizarPreferenciasConta(raw.preferencias)
-  const atualizadoEm = inteiroNaoNegativo(raw.atualizadoEm) ?? 0
-  const aparelho = typeof raw.aparelho === 'string' && raw.aparelho.trim() ? raw.aparelho.trim().slice(0, 40) : undefined
-  return { v: 1, atualizadoEm, ...(aparelho ? { aparelho } : {}), memoria, preferencias }
 }
 
 /** Diz se um `SaveConta` está virgem (sem progresso nem preferências gravadas). */
@@ -159,6 +82,7 @@ export function ehSaveVazio(s: SaveConta): boolean {
     || (m.orders && Object.keys(m.orders).length > 0)
     || (m.discoveries && Object.keys(m.discoveries).length > 0)
     || (m.interiors && Object.keys(m.interiors).length > 0)
+    || m.posicao !== undefined
     || m.relogio !== undefined
     || (m.ultimaSessao !== undefined && m.ultimaSessao > 0)
   ) return false
@@ -169,501 +93,65 @@ export function ehSaveVazio(s: SaveConta): boolean {
     && (!p.carimbosVistos || Object.keys(p.carimbosVistos).length === 0)
 }
 
-function mesclarRegistroElo(a?: Record<string, EloCena>, b?: Record<string, EloCena>): Record<string, EloCena> | undefined {
-  const out: Record<string, EloCena> = {}
-  for (const k of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
-    if (CHAVES_PROIBIDAS.has(k)) continue
-    const ea = a?.[k], eb = b?.[k]
-    if (!ea && eb) { out[k] = { ...eb }; continue }
-    if (ea && !eb) { out[k] = { ...ea }; continue }
-    if (!ea || !eb) continue
-    const dia = ea.dia >= eb.dia ? ea.dia : eb.dia
-    const vezes = Math.max(ea.vezes, eb.vezes)
-    const ultimo = ea.ultimo && eb.ultimo ? (ea.ultimo >= eb.ultimo ? ea.ultimo : eb.ultimo) : (ea.ultimo ?? eb.ultimo)
-    out[k] = ultimo && ultimo > dia ? { dia, vezes, ultimo } : { dia, vezes }
-  }
-  return Object.keys(out).length ? out : undefined
-}
-
-function mesclarElo(a?: EloHero, b?: EloHero): EloHero | undefined {
-  if (!a && !b) return undefined
-  if (!a) return normalizeEloHero(b)
-  if (!b) return normalizeEloHero(a)
-  const pontos: Record<string, number> = {}
-  for (const k of new Set([...Object.keys(a.pontos), ...Object.keys(b.pontos)])) {
-    if (!CHAVES_PROIBIDAS.has(k)) pontos[k] = Math.max(a.pontos[k] ?? 0, b.pontos[k] ?? 0)
-  }
-  const dia = a.dia && b.dia ? (a.dia >= b.dia ? a.dia : b.dia) : (a.dia ?? b.dia)
-  let pares: string[] | undefined
-  if (dia) {
-    if (a.dia === dia && b.dia === dia) pares = uniao(a.pares, b.pares)
-    else if (a.dia === dia) pares = a.pares ? [...a.pares] : undefined
-    else if (b.dia === dia) pares = b.pares ? [...b.pares] : undefined
-  }
-  const historico = mesclarRegistroElo(a.historico, b.historico)
-  const frases = mesclarRegistroElo(a.frases, b.frases)
-  const palavras = uniao(a.palavras, b.palavras)
-  return normalizeEloHero({
-    pontos,
-    ...(dia ? { dia } : {}),
-    ...(pares?.length ? { pares } : {}),
-    ...(historico ? { historico } : {}),
-    ...(palavras.length ? { palavras } : {}),
-    ...(frases ? { frases } : {}),
-  })
-}
-
-function mesclarProcedencia(a?: Record<string, ItemProvenance[]>, b?: Record<string, ItemProvenance[]>): Record<string, ItemProvenance[]> | undefined {
-  const out: Record<string, ItemProvenance[]> = {}
-  for (const k of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
-    if (CHAVES_PROIBIDAS.has(k)) continue
-    const lista: ItemProvenance[] = []
-    for (const entry of [...(a?.[k] ?? []), ...(b?.[k] ?? [])]) {
-      if (!lista.some(e => e.city === entry.city && e.story === entry.story && (e.npc ?? '') === (entry.npc ?? '') && (e.note ?? '') === (entry.note ?? ''))) {
-        lista.push({ ...entry })
-      }
-    }
-    if (lista.length) out[k] = lista
-  }
-  return Object.keys(out).length ? out : undefined
-}
-
-function mesclarHeroi(a: Hero | undefined, b: Hero | undefined, bMaisRecente: boolean): Hero | undefined {
-  if (!a && !b) return undefined
-  if (!a) return normalizeHero(b, b!.city)
-  if (!b) return normalizeHero(a, a.city)
-  const level = Math.max(a.level, b.level)
-  const xp = a.level > b.level ? a.xp : b.level > a.level ? b.xp : Math.max(a.xp, b.xp)
-  const stats = { ...a.stats }
-  for (const s of STATS) stats[s] = Math.max(a.stats[s] ?? 0, b.stats[s] ?? 0)
-  const jobs: Record<string, number> = {}
-  for (const k of new Set([...Object.keys(a.jobs), ...Object.keys(b.jobs)])) {
-    if (!CHAVES_PROIBIDAS.has(k)) jobs[k] = Math.max(a.jobs[k] ?? 0, b.jobs[k] ?? 0)
-  }
-  const items: Record<string, number> = {}
-  for (const k of new Set([...Object.keys(a.items), ...Object.keys(b.items)])) {
-    if (!CHAVES_PROIBIDAS.has(k)) { const n = Math.max(a.items[k] ?? 0, b.items[k] ?? 0); if (n > 0) items[k] = n }
-  }
-  const friends: Record<string, number> = {}
-  for (const k of new Set([...Object.keys(a.friends), ...Object.keys(b.friends)])) {
-    if (!CHAVES_PROIBIDAS.has(k)) { const n = Math.max(a.friends[k] ?? 0, b.friends[k] ?? 0); if (n > 0) friends[k] = n }
-  }
-  const itemProvenance = mesclarProcedencia(a.itemProvenance, b.itemProvenance)
-  const elo = mesclarElo(a.elo, b.elo)
-  const city = bMaisRecente ? (b.city || a.city) : (a.city || b.city)
-  const job = bMaisRecente ? (b.job || a.job) : (a.job || b.job)
-  const money = bMaisRecente ? b.money : a.money
-  return normalizeHero({
-    level, xp, money, stats, job, jobs, skills: uniao(a.skills, b.skills), items,
-    ...(itemProvenance ? { itemProvenance } : {}),
-    collection: uniao(a.collection, b.collection), friends, city,
-    ...(elo ? { elo } : {}),
-  }, city)
-}
-
-function mesclarProfile(a: ProfileByLang, b: ProfileByLang): ProfileByLang {
-  const out: ProfileByLang = {}
-  for (const lang of new Set([...Object.keys(a), ...Object.keys(b)])) {
-    if (CHAVES_PROIBIDAS.has(lang)) continue
-    const pa = a[lang], pb = b[lang]
-    if (!pa && pb) { out[lang] = structuredClone(pb); continue }
-    if (pa && !pb) { out[lang] = structuredClone(pa); continue }
-    if (!pa || !pb) continue
-    const merged = {} as ProfileByLang[string]
-    for (const sk of SKILLS) {
-      merged[sk] = {
-        demonstrado: Math.max(pa[sk].demonstrado, pb[sk].demonstrado),
-        exposicao: Math.max(pa[sk].exposicao, pb[sk].exposicao),
-        ultimo: Math.max(pa[sk].ultimo, pb[sk].ultimo),
-      }
-    }
-    out[lang] = merged
-  }
-  return out
-}
-
-function mesclarLex(a: Lex, b: Lex, doVocab: Lex): Lex {
-  const out: Lex = {}
-  for (const src of [a, b, doVocab]) {
-    for (const [termo, l] of Object.entries(src)) {
-      if (CHAVES_PROIBIDAS.has(termo) || !l) continue
-      const prev = out[termo]
-      out[termo] = prev
-        ? { heard: Math.max(prev.heard, l.heard), understood: Math.max(prev.understood, l.understood), said: Math.max(prev.said, l.said), last: Math.max(prev.last, l.last) }
-        : { ...l }
-    }
-  }
-  return out
-}
-
-function mesclarEvidencias(a: readonly Evidence[], b: readonly Evidence[]): Evidence[] {
-  const seen = new Set<string>()
-  const out: Evidence[] = []
-  for (const e of [...a, ...b]) {
-    const key = `${e.challengeId}|${e.lang}|${e.skill}|${e.t}|${e.ok ? 1 : 0}|${e.firstTry ? 1 : 0}|${e.modalidade ?? ''}`
-    if (seen.has(key)) continue
-    seen.add(key)
-    out.push({ ...e, assists: [...e.assists] })
-  }
-  return out.sort((x, y) => x.t - y.t)
-}
-
-function mesclarAssisteMapa(a?: Record<string, Assist[]>, b?: Record<string, Assist[]>): Record<string, Assist[]> | undefined {
-  const out: Record<string, Assist[]> = {}
-  for (const k of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
-    if (CHAVES_PROIBIDAS.has(k)) continue
-    const lista = [...new Set([...(a?.[k] ?? []), ...(b?.[k] ?? [])])]
-    if (lista.length) out[k] = lista
-  }
-  return Object.keys(out).length ? out : undefined
-}
-
-function mesclarProgresso(a: Record<string, CityProgress>, b: Record<string, CityProgress>, bMaisRecente: boolean): Record<string, CityProgress> {
-  const out: Record<string, CityProgress> = {}
-  for (const city of new Set([...Object.keys(a), ...Object.keys(b)])) {
-    if (CHAVES_PROIBIDAS.has(city)) continue
-    const pa = a[city], pb = b[city]
-    if (!pa && pb) { out[city] = sanitizeCityProgress(pb); continue }
-    if (pa && !pb) { out[city] = sanitizeCityProgress(pa); continue }
-    if (!pa || !pb) continue
-    const savedByChallenge: Record<string, string[]> = {}
-    for (const cid of new Set([...Object.keys(pa.savedByChallenge), ...Object.keys(pb.savedByChallenge)])) {
-      if (CHAVES_PROIBIDAS.has(cid)) continue
-      const termos = uniao(pa.savedByChallenge[cid], pb.savedByChallenge[cid])
-      if (termos.length) savedByChallenge[cid] = termos
-    }
-    const choiceReasons = bMaisRecente ? { ...pa.choiceReasons, ...pb.choiceReasons } : { ...pb.choiceReasons, ...pa.choiceReasons }
-    const challengeAssists = mesclarAssisteMapa(pa.challengeAssists, pb.challengeAssists)
-    const clean = sanitizeCityProgress({
-      flags: uniao(pa.flags, pb.flags),
-      boat: pa.boat === 'devolvido' || pb.boat === 'devolvido' ? 'devolvido' : 'antes',
-      evidence: mesclarEvidencias(pa.evidence, pb.evidence),
-      savedByChallenge,
-      choiceReasons,
-      ...(challengeAssists ? { challengeAssists } : {}),
-    })
-    if (hasCityProgressData(clean)) out[city] = clean
-  }
-  return out
-}
-
-function mesclarNpcMemory(a: NpcMemory, b: NpcMemory): NpcMemory {
-  return {
-    affinity: Math.max(a.affinity, b.affinity),
-    tags: uniao(a.tags, b.tags),
-    priceDelta: Math.min(a.priceDelta, b.priceDelta),
-    clues: uniao(a.clues, b.clues),
-    completed: uniao(a.completed, b.completed),
-    interactions: Math.max(a.interactions, b.interactions),
-  }
-}
-
-function mesclarWorld(a?: Record<string, StoryletCityProgress>, b?: Record<string, StoryletCityProgress>): Record<string, StoryletCityProgress> | undefined {
-  if (!a && !b) return undefined
-  const out: Record<string, StoryletCityProgress> = {}
-  for (const city of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
-    if (CHAVES_PROIBIDAS.has(city)) continue
-    const wa = a?.[city], wb = b?.[city]
-    if (!wa && wb) { out[city] = structuredClone(wb); continue }
-    if (wa && !wb) { out[city] = structuredClone(wa); continue }
-    if (!wa || !wb) continue
-    const npcMemory: Record<string, NpcMemory> = {}
-    for (const npc of new Set([...Object.keys(wa.npcMemory), ...Object.keys(wb.npcMemory)])) {
-      if (CHAVES_PROIBIDAS.has(npc)) continue
-      const ma = wa.npcMemory[npc], mb = wb.npcMemory[npc]
-      npcMemory[npc] = ma && mb ? mesclarNpcMemory(ma, mb) : structuredClone((ma ?? mb)!)
-    }
-    const attemptedNodes = uniao(wa.attemptedNodes, wb.attemptedNodes)
-    const challengeAssists = mesclarAssisteMapa(wa.challengeAssists, wb.challengeAssists)
-    out[city] = {
-      flags: uniao(wa.flags, wb.flags),
-      completedStorylets: uniao(wa.completedStorylets, wb.completedStorylets),
-      npcMemory,
-      ...(attemptedNodes.length ? { attemptedNodes } : {}),
-      ...(challengeAssists ? { challengeAssists } : {}),
-    }
-  }
-  const norm = normalizeWorldProgress(out)
-  return Object.keys(norm).length ? norm : undefined
-}
-
-function mesclarDiary(a?: DiaryStore, b?: DiaryStore): DiaryStore | undefined {
-  if (!a && !b) return undefined
-  const porId = new Map<string, DiaryEntry>()
-  for (const e of [...(a?.entries ?? []), ...(b?.entries ?? [])]) {
-    const prev = porId.get(e.id)
-    if (!prev) { porId.set(e.id, { ...e }); continue }
-    const base = e.t >= prev.t ? e : prev
-    porId.set(e.id, { ...base, t: Math.max(prev.t, e.t), ...(prev.resolved || e.resolved ? { resolved: true } : {}) })
-  }
-  const norm = normalizeDiary({ v: 1, entries: [...porId.values()] })
-  return norm.entries.length > 0 ? norm : undefined
-}
-
-function mesclarOrders(a?: Record<string, OrderProgress>, b?: Record<string, OrderProgress>): Record<string, OrderProgress> | undefined {
-  if (!a && !b) return undefined
-  const out: Record<string, OrderProgress> = {}
-  for (const id of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
-    if (CHAVES_PROIBIDAS.has(id)) continue
-    const oa = a?.[id], ob = b?.[id]
-    if (!oa && ob) { out[id] = structuredClone(ob); continue }
-    if (oa && !ob) { out[id] = structuredClone(oa); continue }
-    if (!oa || !ob) continue
-    const bVence = ORDEM_ORDER[ob.stage] !== ORDEM_ORDER[oa.stage]
-      ? ORDEM_ORDER[ob.stage] > ORDEM_ORDER[oa.stage]
-      : ob.updatedAt >= oa.updatedAt
-    const prim = bVence ? ob : oa
-    const sec = bVence ? oa : ob
-    out[id] = {
-      ...structuredClone(prim),
-      inspectedOptions: uniao(oa.inspectedOptions, ob.inspectedOptions),
-      clueConsultCount: Math.max(oa.clueConsultCount, ob.clueConsultCount),
-      wrongAttempts: Math.max(oa.wrongAttempts, ob.wrongAttempts),
-      mistakes: Math.max(oa.mistakes, ob.mistakes),
-      firstTry: oa.firstTry && ob.firstTry,
-      deliveredFirstTry: oa.deliveredFirstTry && ob.deliveredFirstTry,
-      clueAssists: [...new Set([...oa.clueAssists, ...ob.clueAssists])],
-      counterAssists: [...new Set([...oa.counterAssists, ...ob.counterAssists])],
-      audioVerified: {
-        ...(prim.audioVerified.clue ?? sec.audioVerified.clue ? { clue: prim.audioVerified.clue ?? sec.audioVerified.clue } : {}),
-        ...(prim.audioVerified.counter ?? sec.audioVerified.counter ? { counter: prim.audioVerified.counter ?? sec.audioVerified.counter } : {}),
-      },
-      rewarded: {
-        ...(oa.rewarded.clue || ob.rewarded.clue ? { clue: true } : {}),
-        ...(oa.rewarded.counter || ob.rewarded.counter ? { counter: true } : {}),
-        ...(oa.rewarded.return || ob.rewarded.return ? { return: true } : {}),
-      },
-      completedVariants: uniao(oa.completedVariants, ob.completedVariants),
-      updatedAt: Math.max(oa.updatedAt, ob.updatedAt),
-    }
-  }
-  const norm = normalizeOrdersMap(out)
-  return Object.keys(norm).length ? norm : undefined
-}
-
-function mesclarDiscoveries(a?: Record<string, DiscoveryProgress>, b?: Record<string, DiscoveryProgress>): Record<string, DiscoveryProgress> | undefined {
-  if (!a && !b) return undefined
-  const out: Record<string, DiscoveryProgress> = {}
-  for (const id of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
-    if (CHAVES_PROIBIDAS.has(id)) continue
-    const da = a?.[id], db = b?.[id]
-    if (!da && db) { out[id] = structuredClone(db); continue }
-    if (da && !db) { out[id] = structuredClone(da); continue }
-    if (!da || !db) continue
-    const bVence = ORDEM_DISCOVERY[db.stage] !== ORDEM_DISCOVERY[da.stage]
-      ? ORDEM_DISCOVERY[db.stage] > ORDEM_DISCOVERY[da.stage]
-      : db.updatedAt >= da.updatedAt
-    const prim = bVence ? db : da
-    out[id] = {
-      ...structuredClone(prim),
-      inspectedSource: da.inspectedSource || db.inspectedSource,
-      inspectedTargets: uniao(da.inspectedTargets, db.inspectedTargets),
-      hintUsed: da.hintUsed || db.hintUsed,
-      wrongAttempts: Math.max(da.wrongAttempts, db.wrongAttempts),
-      wrongArrivals: Math.max(da.wrongArrivals, db.wrongArrivals),
-      firstTry: da.firstTry && db.firstTry,
-      resolvedFirstTry: da.resolvedFirstTry && db.resolvedFirstTry,
-      assists: [...new Set([...da.assists, ...db.assists])],
-      rewarded: {
-        ...(da.rewarded.discover || db.rewarded.discover ? { discover: true } : {}),
-        ...(da.rewarded.arrival || db.rewarded.arrival ? { arrival: true } : {}),
-      },
-      completedVariants: uniao(da.completedVariants, db.completedVariants),
-      updatedAt: Math.max(da.updatedAt, db.updatedAt),
-    }
-  }
-  const norm = normalizeDiscoveriesMap(out)
-  return Object.keys(norm).length ? norm : undefined
-}
-
-function mesclarInteriors(a: Record<string, SavedCityInteriors> | undefined, b: Record<string, SavedCityInteriors> | undefined, bMaisRecente: boolean): Record<string, SavedCityInteriors> | undefined {
-  if (!a && !b) return undefined
-  const out: Record<string, SavedCityInteriors> = {}
-  for (const city of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
-    if (CHAVES_PROIBIDAS.has(city)) continue
-    const ia = a?.[city], ib = b?.[city]
-    if (!ia && ib) { out[city] = structuredClone(ib); continue }
-    if (ia && !ib) { out[city] = structuredClone(ia); continue }
-    if (!ia || !ib) continue
-    const active = bMaisRecente ? ib.active : ia.active
-    out[city] = { ...(active ? { active: structuredClone(active) } : {}), visited: uniao(ia.visited, ib.visited), inspected: uniao(ia.inspected, ib.inspected) }
-  }
-  const norm = normalizeInteriorsMap(out)
-  return Object.keys(norm).length ? norm : undefined
-}
-
-function mesclarPreferencias(a: PreferenciasConta, b: PreferenciasConta, bMaisRecente: boolean): PreferenciasConta {
-  const out: PreferenciasConta = {}
-  const camadas = bMaisRecente ? (b.camadas ?? a.camadas) : (a.camadas ?? b.camadas)
-  if (camadas) out.camadas = { ...camadas }
-  const estiloAndar = bMaisRecente ? (b.estiloAndar ?? a.estiloAndar) : (a.estiloAndar ?? b.estiloAndar)
-  if (estiloAndar !== undefined) out.estiloAndar = estiloAndar
-  const conversaContinua = bMaisRecente ? (b.conversaContinua ?? a.conversaContinua) : (a.conversaContinua ?? b.conversaContinua)
-  if (conversaContinua !== undefined) out.conversaContinua = conversaContinua
-  if (a.carimbosVistos || b.carimbosVistos) {
-    const carimbos: Record<string, number> = {}
-    for (const k of new Set([...Object.keys(a.carimbosVistos ?? {}), ...Object.keys(b.carimbosVistos ?? {})])) {
-      if (!CHAVES_PROIBIDAS.has(k)) carimbos[k] = Math.max(a.carimbosVistos?.[k] ?? 0, b.carimbosVistos?.[k] ?? 0)
-    }
-    if (Object.keys(carimbos).length > 0) out.carimbosVistos = carimbos
-  }
-  return out
-}
-
-/**
- * Mescla determinística no cliente entre o save local e o save vindo da conta (mesma regra de `server/save-conta.ts`):
- * união/máximo para progresso, diário, encomendas, descobertas, coleção, vocabulário, perfil, elos e carimbos;
- * mais recente para cidade, dinheiro, nível, profissão, relógio e preferências.
- */
 export function mesclarSaveConta(local: SaveConta | null | undefined, remoto: SaveConta): SaveConta {
-  const b = normalizarSaveConta(remoto) ?? { v: 1 as const, atualizadoEm: 0, memoria: migrate(null), preferencias: {} }
-  const a = local ? normalizarSaveConta(local) : null
-  if (!a || ehSaveVazio(a)) return structuredClone(b)
-  if (ehSaveVazio(b)) return structuredClone(a)
-  const tA = a.atualizadoEm || a.memoria.ultimaSessao || 0
-  const tB = b.atualizadoEm || b.memoria.ultimaSessao || 0
-  const bMaisRecente = tB >= tA
-  const vocab = mergeVocab(a.memoria.vocab, b.memoria.vocab)
-  const lex = mesclarLex(a.memoria.lex, b.memoria.lex, vocabToLex(vocab))
-  const hero = mesclarHeroi(a.memoria.hero, b.memoria.hero, bMaisRecente)
-  const level = bMaisRecente ? (b.memoria.level ?? a.memoria.level) : (a.memoria.level ?? b.memoria.level)
-  const profile = mesclarProfile(a.memoria.profile, b.memoria.profile)
-  const progresso = mesclarProgresso(a.memoria.progresso, b.memoria.progresso, bMaisRecente)
-  const world = mesclarWorld(a.memoria.world, b.memoria.world)
-  const diary = mesclarDiary(a.memoria.diary, b.memoria.diary)
-  const orders = mesclarOrders(a.memoria.orders, b.memoria.orders)
-  const discoveries = mesclarDiscoveries(a.memoria.discoveries, b.memoria.discoveries)
-  const interiors = mesclarInteriors(a.memoria.interiors, b.memoria.interiors, bMaisRecente)
-  const relogio = bMaisRecente ? (b.memoria.relogio ?? a.memoria.relogio) : (a.memoria.relogio ?? b.memoria.relogio)
-  const ultimaSessao = Math.max(a.memoria.ultimaSessao ?? 0, b.memoria.ultimaSessao ?? 0)
-  const memoria: SavedState = {
-    v: SAVE_VERSION,
-    visitas: Math.max(a.memoria.visitas, b.memoria.visitas),
-    lenaAmiga: a.memoria.lenaAmiga || b.memoria.lenaAmiga,
-    lex,
-    ...(hero ? { hero } : {}),
-    ...(level ? { level } : {}),
-    profile,
-    vocab,
-    interesses: uniao(a.memoria.interesses, b.memoria.interesses),
-    progresso,
-    ...(world ? { world } : {}),
-    ...(diary ? { diary } : {}),
-    ...(orders ? { orders } : {}),
-    ...(discoveries ? { discoveries } : {}),
-    ...(interiors ? { interiors } : {}),
-    ...(relogio !== undefined ? { relogio } : {}),
-    ...(ultimaSessao > 0 ? { ultimaSessao } : {}),
-  }
-  const aparelho = bMaisRecente ? (b.aparelho ?? a.aparelho) : (a.aparelho ?? b.aparelho)
-  return {
-    v: 1,
-    atualizadoEm: Math.max(a.atualizadoEm, b.atualizadoEm),
-    ...(aparelho ? { aparelho } : {}),
-    memoria,
-    preferencias: mesclarPreferencias(a.preferencias, b.preferencias, bMaisRecente),
-  }
+  if (!local || ehSaveVazio(local)) return mesclarNucleo(null, remoto)
+  if (ehSaveVazio(remoto)) return structuredClone(local)
+  return mesclarNucleo(local, remoto)
 }
 
-/**
- * Aplica um `SavedState` vindo da conta no `Game` em memória sem interromper uma cena, conversa ou atividade em curso.
- * Atualiza herói/dinheiro, flags/progresso, storylets/NPCs, diário, encomendas, descobertas, histórico de interiores,
- * perfil e vocabulário; nível CEFR e relógio só mudam fora de cena/conversa (devolve `adiado: true` para aplicar depois).
- */
+/** Aplica o snapshot já mesclado somente em ponto seguro. Não muda condições,
+ * dinheiro ou recompensas de uma escolha/atividade que o jogador ainda está resolvendo. */
 export function aplicarSaveNoJogo(
   g: Game,
   mem: SavedState,
   opts: { emConversa?: boolean; orders?: readonly OrderDef[]; discoveries?: readonly DiscoveryDef[] } = {},
 ): { adiado: boolean } {
   const s = g.state
+  if (opts.emConversa || s.phase === 'dialogo' || s.node !== null || s.phase === 'regata') return { adiado: true }
   const cityKey = g.city.id.trim().toLowerCase()
   const lang = g.city.lang.trim().toLowerCase()
-  const emCurso = Boolean(opts.emConversa) || s.phase === 'dialogo' || s.node !== null || s.phase === 'regata'
-
-  // Vocabulário, lex e perfil pedagógico
   s.vocab = mergeVocab(s.vocab, normalizeVocabStore(mem.vocab))
   s.lex = vocabToLex(s.vocab, lang)
-  const perfilMesclado = mesclarProfile(s.profile, mem.profile)
-  perfilMesclado[lang] ??= emptyLangProfile()
-  s.profile = perfilMesclado
+  s.profile = structuredClone(mem.profile)
+  s.profile[lang] ??= emptyLangProfile()
+  if (mem.hero) s.hero = { ...structuredClone(mem.hero), city: g.city.id }
+  if (mem.orders) s.orders = opts.orders ? restoreOrders(mem.orders, opts.orders) : structuredClone(mem.orders)
+  if (mem.discoveries) s.discoveries = opts.discoveries ? restoreDiscoveries(mem.discoveries, opts.discoveries) : structuredClone(mem.discoveries)
+  if (mem.diary) s.diary = structuredClone(mem.diary)
 
-  // Herói (dinheiro, nível RPG, XP, atributos, profissão, bolsa, coleção, amigos, elo) mantendo a cidade aberta
-  if (mem.hero) {
-    const h = mesclarHeroi(s.hero, mem.hero, true)
-    if (h) s.hero = { ...h, city: g.city.id }
-  }
-
-  // Encomendas e descobertas (antes das flags para propagar reward flags)
-  if (mem.orders) {
-    const mescladas = mesclarOrders(s.orders, mem.orders)
-    if (mescladas) s.orders = opts.orders ? restoreOrders(mescladas, opts.orders) : mescladas
-  }
-  if (mem.discoveries) {
-    const mescladas = mesclarDiscoveries(s.discoveries, mem.discoveries)
-    if (mescladas) s.discoveries = opts.discoveries ? restoreDiscoveries(mescladas, opts.discoveries) : mescladas
-  }
-
-  // Diário
-  if (mem.diary) {
-    const d = mesclarDiary(s.diary, mem.diary)
-    if (d) s.diary = d
-  }
-
-  // Progresso e storylets da cidade atual (união aditiva: nunca remove estado transitório da cena atual)
   const prog = mem.progresso[cityKey]
   const worldCity = mem.world?.[cityKey]
-  const novasFlags = new Set<string>()
-  for (const f of sanitizeTheoFlags([...(prog?.flags ?? []), ...(worldCity?.flags ?? [])])) novasFlags.add(f)
+  const novasFlags = new Set(sanitizeTheoFlags([...(prog?.flags ?? []), ...(worldCity?.flags ?? [])]))
   for (const [otherId, p] of Object.entries(mem.progresso)) {
-    if (otherId.trim().toLowerCase() === cityKey) continue
-    for (const f of p.flags) if (f.startsWith('pista:')) novasFlags.add(f)
+    if (otherId !== cityKey) for (const f of p.flags) if (f.startsWith('pista:')) novasFlags.add(f)
   }
   for (const [otherId, w] of Object.entries(mem.world ?? {})) {
-    if (otherId.trim().toLowerCase() === cityKey) continue
-    for (const f of w.flags) if (f.startsWith('pista:')) novasFlags.add(f)
+    if (otherId !== cityKey) for (const f of w.flags) if (f.startsWith('pista:')) novasFlags.add(f)
   }
-  for (const e of s.diary.entries) {
-    if ((e.city === g.city.id || e.targetCity === g.city.id) && e.id.startsWith('pista:')) novasFlags.add(e.id)
-  }
-  if (opts.orders) {
-    for (const f of orderRewardFlags(opts.orders, s.orders, g.city.id)) novasFlags.add(f)
-  }
-  if (opts.discoveries) {
-    for (const f of discoveryRewardFlags(opts.discoveries, s.discoveries, g.city.id)) novasFlags.add(f)
-  }
+  for (const e of s.diary.entries) if ((e.city === g.city.id || e.targetCity === g.city.id) && e.id.startsWith('pista:')) novasFlags.add(e.id)
+  if (opts.orders) for (const f of orderRewardFlags(opts.orders, s.orders, g.city.id)) novasFlags.add(f)
+  if (opts.discoveries) for (const f of discoveryRewardFlags(opts.discoveries, s.discoveries, g.city.id)) novasFlags.add(f)
   for (const f of novasFlags) if (!s.flags.includes(f)) s.flags.push(f)
   expandClueAliases(g.city, s.flags)
-
   if (prog?.boat === 'devolvido' || s.flags.includes('devolvido')) s.boat = 'devolvido'
-  if (prog?.evidence.length) s.evidence = mesclarEvidencias(s.evidence, prog.evidence)
-  if (prog?.savedByChallenge) {
-    for (const [cid, termos] of Object.entries(prog.savedByChallenge)) {
-      s.savedByChallenge[cid] = uniao(s.savedByChallenge[cid], termos)
-    }
+  if (prog) {
+    s.evidence = structuredClone(prog.evidence)
+    for (const [cid, termos] of Object.entries(prog.savedByChallenge)) s.savedByChallenge[cid] = uniao(s.savedByChallenge[cid], termos)
   }
-  const assists = mesclarAssisteMapa(mesclarAssisteMapa(s.challengeAssists, prog?.challengeAssists), worldCity?.challengeAssists)
-  if (assists) s.challengeAssists = assists
-
+  for (const mapa of [prog?.challengeAssists, worldCity?.challengeAssists]) {
+    for (const [cid, assist] of Object.entries(mapa ?? {}))
+      s.challengeAssists[cid] = [...new Set([...(s.challengeAssists[cid] ?? []), ...assist])]
+  }
   if (worldCity) {
-    for (const id of worldCity.completedStorylets) if (!s.completedStorylets.includes(id)) s.completedStorylets.push(id)
-    for (const id of worldCity.attemptedNodes ?? []) if (!s.attemptedNodes.includes(id)) s.attemptedNodes.push(id)
-    for (const [npcId, nm] of Object.entries(worldCity.npcMemory)) {
-      if (CHAVES_PROIBIDAS.has(npcId)) continue
-      s.npcMemory[npcId] = s.npcMemory[npcId] ? mesclarNpcMemory(s.npcMemory[npcId], nm) : structuredClone(nm)
-    }
+    s.completedStorylets = uniao(s.completedStorylets, worldCity.completedStorylets)
+    s.attemptedNodes = uniao(s.attemptedNodes, worldCity.attemptedNodes)
+    s.npcMemory = { ...s.npcMemory, ...structuredClone(worldCity.npcMemory) }
   }
-
-  // Histórico de interiores (nunca teleporta o jogador para fora/dentro de um interior no meio da sessão)
   const intCidade = mem.interiors?.[cityKey]
-  if (intCidade) {
-    s.interiorHistory = {
-      visited: uniao(s.interiorHistory.visited, intCidade.visited),
-      inspected: uniao(s.interiorHistory.inspected, intCidade.inspected),
-    }
+  if (intCidade) s.interiorHistory = {
+    visited: uniao(s.interiorHistory.visited, intCidade.visited),
+    inspected: uniao(s.interiorHistory.inspected, intCidade.inspected),
   }
-
-  // Nível CEFR e relógio do mundo: só muda fora de cena/conversa/atividade para não alterar falas em curso
-  if (emCurso) return { adiado: true }
   if (mem.level && LEVELS.includes(mem.level)) s.level = mem.level
   if (typeof mem.relogio === 'number' && Number.isFinite(mem.relogio) && mem.relogio > 0 && mem.relogio !== agoraJogo(s)) {
     s.jogoBase = mem.relogio - Math.round(s.t * 1000 * ESCALA_TEMPO)
@@ -751,6 +239,7 @@ interface MetaConta {
   saveAssinatura: string
   saveSujo: boolean
   saveAtualizadoEm: number
+  saveEditadoEm: number
 }
 
 interface RespostaConta {
@@ -793,13 +282,19 @@ export function criarConta(d: DepsConta) {
   // Short-circuit offline só com o fetch do navegador: testes que injetam `d.fetch` seguem como antes.
   const semRede = d.semRede ?? (() => !d.fetch && typeof navigator !== 'undefined' && navigator.onLine === false)
   const fetchBase = d.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
-  const f: typeof fetch = (url, init) => {
+  // O prazo cobre o JSON inteiro, não só a chegada dos headers.
+  const receber = async (url: string, init: RequestInit) => {
+    const r = await fetchBase(url, init)
+    const dados = await r.json().catch(() => null)
+    return { status: r.status, ok: r.ok, json: async () => dados }
+  }
+  const f = (url: string, init: RequestInit) => {
     if (semRede()) return Promise.reject(new Error('sem rede'))
-    if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return fetchBase(url, init)
+    if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return receber(url, init)
     const ctl = new AbortController()
     let timer: ReturnType<typeof setTimeout> | undefined
     const limite = new Promise<never>((_, rej) => { timer = setTimeout(() => { ctl.abort(); rej(new Error('tempo esgotado')) }, timeoutMs) })
-    return Promise.race([fetchBase(url, { ...init, signal: ctl.signal }), limite]).finally(() => clearTimeout(timer))
+    return Promise.race([receber(url, { ...init, signal: ctl.signal }), limite]).finally(() => clearTimeout(timer))
   }
   const agora = d.agora ?? Date.now
   const ponte = d.ponteDados
@@ -825,14 +320,23 @@ export function criarConta(d: DepsConta) {
     saveAssinatura: typeof metaSalva.saveAssinatura === 'string' ? metaSalva.saveAssinatura : '',
     saveSujo: Boolean(metaSalva.saveSujo),
     saveAtualizadoEm: inteiroNaoNegativo(metaSalva.saveAtualizadoEm) ?? 0,
+    saveEditadoEm: inteiroNaoNegativo(metaSalva.saveEditadoEm) ?? 0,
   }
   const livros = new Map<string, Livro>()
   const paineis = new Map<string, PainelConta>()
   const detalhes = new Map<string, DetalheItem | null>()
   let vocabSujo = false
   let versaoSaveLocal = 0
-  let ligando: Promise<boolean> | null = null
-  let enviando: Promise<boolean> | null = null
+  let adotandoSave = false
+  let versaoPartida = 0
+  let turnosLocaisEmCurso = 0
+  let operacao: Promise<boolean> | null = null
+  let falhaSinc = false
+  let conflitoConta = false
+  let saveGrande = false
+  let assinaturaLocalObservada = d.saveLocal ? assinaturaSaveConteudo(normalizarSaveConta(d.saveLocal()) ?? d.saveLocal()) : ''
+  // Uma queda entre a gravação da memória e a marca de pendência também é detectada ao reabrir.
+  if (meta.saveAssinatura && assinaturaLocalObservada !== meta.saveAssinatura) meta.saveSujo = true
   let relogio: ReturnType<typeof setTimeout> | null = null
   let relogioSave: ReturnType<typeof setTimeout> | null = null
   let limparListeners: (() => void) | null = null
@@ -867,7 +371,7 @@ export function criarConta(d: DepsConta) {
     for (const e of evs) detalhes.delete(`${langDe(e)}|${e.item}`)
     if (o.fila) {
       fila.push(...evs)
-      if (fila.length > TETO_FILA) fila = fila.slice(-TETO_FILA)
+      // Não descartar tentativas ainda não confirmadas pela conta só porque ficou muito tempo offline.
       salvarFila()
       agendar()
     }
@@ -878,39 +382,44 @@ export function criarConta(d: DepsConta) {
   const tirarDaFila = (tentativas: Iterable<string>) => { const fora = new Set(tentativas); fila = fila.filter(e => !fora.has(tentativaDe(e))); salvarFila() }
   /** Primeiras tentativas da fila, inteiras (uma tentativa nunca viaja pela metade), até o teto do pedido. */
   function lote(): Evidencia[] {
-    const out: Evidencia[] = []
-    const dentro = new Set<string>()
-    let peso = 0
+    const grupos = new Map<string, Evidencia[]>()
     for (const e of fila) {
       const k = tentativaDe(e)
-      if (!dentro.has(k) && out.length && peso > TETO_PEDIDO * 0.7) break
-      dentro.add(k)
-      out.push(e)
-      peso += bytes(e) + 1
+      const grupo = grupos.get(k) ?? []
+      grupo.push(e)
+      grupos.set(k, grupo)
+    }
+    const out: Evidencia[] = []
+    let peso = 32 // envelope JSON
+    for (const grupo of grupos.values()) {
+      const tamanho = bytes(grupo)
+      if (out.length && (out.length + grupo.length > 400 || peso + tamanho > TETO_PEDIDO)) break
+      if (grupo.length > 400 || peso + tamanho > 256 * 1024) break
+      out.push(...grupo)
+      peso += tamanho
     }
     return out
   }
-  /** O vocabulário mudou desde a última vez que subiu? (quantas entradas, última revisão e contadores) */
   function assinaturaDoVocab(): string {
-    const es = Object.values(d.vocabLocal().entries)
-    return `${es.length}:${es.reduce((m, e) => Math.max(m, e.ultimo), 0)}:${es.reduce((n, e) => n + e.reconhecimentos + e.recuperacoes + e.erros + e.encontros.length, 0)}`
+    return hashCurto(canonico(d.vocabLocal()))
   }
-  /** Remove do save a parte de `vocab` já enviada em fatias via `PUT /conta/vocab`, evitando duplicar o corpo. */
-  function prepararSaveParaEnvio(s: SaveConta, vocabJaSubiu: boolean): SaveConta {
-    const norm = normalizarSaveConta(s) ?? s
-    if (!vocabJaSubiu) return norm
-    const locais = d.vocabLocal().entries
-    const extras: VocabStore['entries'] = {}
-    for (const [k, v] of Object.entries(norm.memoria.vocab.entries)) {
-      if (!(k in locais)) extras[k] = v
-    }
-    return {
-      ...norm,
-      memoria: { ...norm.memoria, vocab: { v: norm.memoria.vocab.v, entries: extras } },
-    }
+  function saveLocal(): SaveConta | null {
+    const s = d.saveLocal ? normalizarSaveConta(d.saveLocal()) : null
+    return s && meta.saveEditadoEm ? { ...s, alteradoEm: meta.saveEditadoEm } : s
   }
-  const pedir = (rota: string, corpo?: unknown, metodo = 'POST', extra: RequestInit = {}) =>
-    f(API + rota, { method: metodo, credentials: 'same-origin', ...(corpo !== undefined ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) } : {}), ...extra }).catch(() => null)
+  /** O vocabulário vai em pedidos separados; não se replica no upload do snapshot. */
+  function prepararSaveParaEnvio(s: SaveConta): SaveConta {
+    return { ...s, memoria: { ...s.memoria, vocab: { v: s.memoria.vocab.v, entries: {} } } }
+  }
+  async function pedir(rota: string, corpo?: unknown, metodo = 'POST', extra: RequestInit = {}, descoberta = false) {
+    const headers: Record<string, string> = {}
+    if (corpo !== undefined) headers['content-type'] = 'application/json'
+    if (!descoberta && meta.id) headers['x-jogo-conta'] = meta.id
+    const r = await f(API + rota, { method: metodo, credentials: 'same-origin', redirect: 'error',
+      headers, ...(corpo !== undefined ? { body: JSON.stringify(corpo) } : {}), ...extra }).catch(() => null)
+    if (r?.status === 409) { conflitoConta = true; falhaSinc = true }
+    return r
+  }
 
   const semEvidencias = (extra: Partial<Partida>): Partida => ({ v: 1, registro: { v: 1, evidencias: [], segundos: {}, dispensadas: [] }, relacoes: {}, conversas: [], turnos: {}, ...extra })
   /**
@@ -924,77 +433,82 @@ export function criarConta(d: DepsConta) {
     for (const grupo of fatiar(partida.conversas)) out.push(semEvidencias({ conversas: grupo }))
     const reg = partida.registro
     out.push(semEvidencias({ registro: { v: 1, evidencias: [], segundos: reg.segundos, dispensadas: reg.dispensadas, ...(reg.licaoFoco ? { licaoFoco: reg.licaoFoco } : {}), erros: (reg.erros ?? []).slice(-60) } }))
-    if (!meta.legadoEnviado) for (const grupo of fatiar(reg.evidencias.filter(e => !e.tentativa).slice(-1500))) out.push(semEvidencias({ registro: { v: 1, evidencias: grupo, segundos: {}, dispensadas: [] } }))
+    if (!meta.legadoEnviado) for (const grupo of fatiar(reg.evidencias.filter(e => !e.tentativa))) out.push(semEvidencias({ registro: { v: 1, evidencias: grupo, segundos: {}, dispensadas: [] } }))
     return out
   }
 
   function adotarSave(rawSave: unknown, ultimoAparelho?: string | null) {
-    if (!rawSave) return
     const save = normalizarSaveConta(rawSave)
     if (!save) return
-    const assinaturaNova = assinaturaSaveCompleta(save)
-    const localBruto = d.saveLocal?.()
-    const localNorm = localBruto ? (normalizarSaveConta(localBruto) ?? localBruto) : null
-    const assinaturaLocal = localNorm ? assinaturaSaveCompleta(localNorm) : ''
-    const houveMudanca = assinaturaNova !== assinaturaLocal
-    if (!meta.saveSujo) meta.saveAssinatura = assinaturaSaveConteudo(save)
-    if (save.atualizadoEm > meta.saveAtualizadoEm) meta.saveAtualizadoEm = save.atualizadoEm
-    const origem = save.aparelho ?? (typeof ultimoAparelho === 'string' && ultimoAparelho ? ultimoAparelho : undefined)
-    d.aoSaveDaConta?.(save, { mudou: houveMudanca, ...(origem ? { origem } : {}) })
+    const local = saveLocal()
+    // Alteração ocorrida durante o pedido não pode ser substituída por seu próprio ACK antigo.
+    const recebido = meta.saveSujo && local ? mesclarNucleo(save, local, true) : save
+    const houveMudanca = !local || assinaturaSaveCompleta(recebido) !== assinaturaSaveCompleta(local)
+    const origem = save.aparelho ?? ultimoAparelho ?? undefined
+    if (!meta.saveSujo) meta.saveEditadoEm = instanteDaEdicao(save)
+    adotandoSave = true
+    try { d.aoSaveDaConta?.(recebido, { mudou: houveMudanca, ...(origem ? { origem } : {}) }) }
+    finally { adotandoSave = false }
+    const aplicado = saveLocal()
+    if (aplicado) {
+      assinaturaLocalObservada = assinaturaSaveConteudo(aplicado)
+      if (!meta.saveSujo) meta.saveAssinatura = assinaturaLocalObservada
+    }
   }
 
-  const tudoEmDia = () => !fila.length && !vocabSujo && !meta.partidaSuja && !meta.saveSujo
+  const tudoEmDia = () => !falhaSinc && !turnosLocaisEmCurso && !fila.length && !vocabSujo &&
+    assinaturaDoVocab() === meta.vocab && !meta.partidaSuja && !meta.saveSujo
 
   function adotar(b: RespostaConta) {
+    if (!b.conta || b.conta !== meta.id) return false
     atualizarMetaResposta(b)
     let algo = false
-    if (b.partida) {
-      partida = normalizarPartida(b.partida)
-      // O que ainda está na fila continua valendo na tela até a conta confirmar.
+    if (b.partida && !turnosLocaisEmCurso) {
+      const espelho = normalizarPartida(b.partida)
+      if (meta.partidaSuja) juntarPartidas(espelho, partida)
+      // Mantém a referência do motor para um turno local que estiver em andamento.
+      Object.assign(partida, espelho)
       registrarNoMotor(partida.registro, fila)
       salvar()
       algo = true
     }
-    if (b.vocab) {
-      d.aoVocabDaConta(mergeVocab(d.vocabLocal(), normalizeVocabStore(b.vocab)))
-      meta.vocab = assinaturaDoVocab()
+    const vocabRemoto = b.vocab ?? normalizarSaveConta(b.save)?.memoria.vocab
+    if (vocabRemoto) {
+      const tinhaVocabPendente = vocabSujo || assinaturaDoVocab() !== meta.vocab
+      d.aoVocabDaConta(mergeVocab(d.vocabLocal(), normalizeVocabStore(vocabRemoto)))
+      // Uma revisão feita enquanto o GET/PUT estava em voo continua pendente.
+      if (!tinhaVocabPendente) meta.vocab = assinaturaDoVocab()
       algo = true
     }
-    if (b.save) {
-      adotarSave(b.save, b.ultimoAparelho)
-      // Em respostas só de save (`PUT /conta/save`), sincroniza também o vocab embutido quando veio sem `b.vocab`.
-      if (!b.vocab) {
-        const sn = normalizarSaveConta(b.save)
-        if (sn && Object.keys(sn.memoria.vocab.entries).length > 0) {
-          d.aoVocabDaConta(mergeVocab(d.vocabLocal(), sn.memoria.vocab))
-          meta.vocab = assinaturaDoVocab()
-        }
-      }
-      algo = true
-    }
-    if (tudoEmDia()) meta.sincronizadoEm = agora()
+    if (b.save) { adotarSave(b.save, b.ultimoAparelho); algo = true }
     gravar(CHAVE_CONTA, meta)
     if (algo) { paineis.clear(); detalhes.clear() }
     mudou()
+    return true
   }
 
   /** Manda à conta a fila de tentativas: `rede` se a conexão caiu no meio, `sessao` se a conta pede nova ligação. */
   async function subirFila(): Promise<'ok' | 'rede' | 'sessao'> {
     for (let voltas = 0; fila.length && voltas < 400; voltas++) {
       const enviadas = lote()
+      if (!enviadas.length) return 'rede'
       const r = await pedir('/conta/progresso/evidencias', { evidencias: enviadas })
       if (r?.status === 401) return 'sessao'
       if (!r?.ok) return 'rede'
-      await r.json().catch(() => null)
-      tirarDaFila(enviadas.map(tentativaDe))
+      const ack = await r.json().catch(() => null) as { aceitas?: string[]; repetidas?: string[] } | null
+      if (!ack || !Array.isArray(ack.aceitas) || !Array.isArray(ack.repetidas)) return 'rede'
+      const enviadasIds = new Set(enviadas.map(tentativaDe))
+      const confirmadas = new Set([...ack.aceitas, ...ack.repetidas].filter(id => enviadasIds.has(id)))
+      if (!confirmadas.size) return 'rede'
+      tirarDaFila(confirmadas)
     }
-    return 'ok'
+    return fila.length ? 'rede' : 'ok'
   }
   /** Manda o vocabulário (revisão espaçada), se mudou desde a última vez. `enviou` = houve pedido. */
   async function subirVocab(): Promise<{ ok: boolean; enviou: boolean; sessao?: boolean }> {
     const assinatura = assinaturaDoVocab()
     if (assinatura === meta.vocab && !vocabSujo) return { ok: true, enviou: false }
-    const v = d.vocabLocal()
+    const v = structuredClone(d.vocabLocal())
     const fatias = fatiar(Object.entries(v.entries))
     for (const grupo of fatias) {
       const r = await pedir('/conta/vocab', { vocab: { v: v.v, entries: Object.fromEntries(grupo) } }, 'PUT')
@@ -1002,14 +516,14 @@ export function criarConta(d: DepsConta) {
       if (!r?.ok) return { ok: false, enviou: true }
     }
     meta.vocab = assinatura
-    vocabSujo = false
+    vocabSujo = assinaturaDoVocab() !== assinatura
     gravar(CHAVE_CONTA, meta)
     return { ok: true, enviou: fatias.length > 0 }
   }
   /** Sobe o save inteiro do aparelho via `PUT /conta/save` (sem duplicar `vocab`) e adota o save mesclado. */
   async function subirSave(opts: { forcar?: boolean } = {}): Promise<{ ok: boolean; enviou: boolean; sessao?: boolean; resposta?: RespostaConta }> {
     if (!d.saveLocal) return { ok: true, enviou: false }
-    const bruto = normalizarSaveConta(d.saveLocal())
+    const bruto = saveLocal()
     if (!bruto) return { ok: true, enviou: false }
     const vazio = ehSaveVazio(bruto)
     const assinatura = assinaturaSaveConteudo(bruto)
@@ -1021,33 +535,39 @@ export function criarConta(d: DepsConta) {
     const vEnvio = versaoSaveLocal
     const v = await subirVocab()
     if (!v.ok) return { ok: false, enviou: v.enviou, sessao: v.sessao }
-    const payload = prepararSaveParaEnvio(bruto, true)
-    const r = await pedir('/conta/save', { aparelho: nomeAparelho, save: payload }, 'PUT')
+    const corpo = { aparelho: nomeAparelho, save: prepararSaveParaEnvio(bruto) }
+    saveGrande = bytes(corpo) > 512 * 1024
+    if (saveGrande) return { ok: false, enviou: false }
+    const r = await pedir('/conta/save', corpo, 'PUT')
     if (r?.status === 401) return { ok: false, enviou: true, sessao: true }
     if (!r?.ok) return { ok: false, enviou: true }
     const b = await r.json().catch(() => null) as RespostaConta | null
+    if (!b || b.conta !== meta.id || !normalizarSaveConta(b.save)) return { ok: false, enviou: true }
     if (versaoSaveLocal === vEnvio) {
       meta.saveSujo = false
       meta.saveAssinatura = assinatura
     } else {
       agendarSave()
     }
-    if (b) adotar(b)
-    else gravar(CHAVE_CONTA, meta)
-    return { ok: true, enviou: true, resposta: b ?? undefined }
+    adotar(b)
+    return { ok: true, enviou: true, resposta: b }
   }
   /** Sobe o que o aparelho tem e a conta não. `subiu` diz se algo foi enviado (então o espelho precisa ser relido). */
   async function subirTudo(opts: { forcarSave?: boolean } = {}): Promise<{ ok: boolean; subiu: boolean; sessao?: boolean }> {
     let subiu = false
+    if (turnosLocaisEmCurso) return { ok: false, subiu }
     if (meta.partidaSuja || !meta.legadoEnviado) {
-      const temAlgo = Object.keys(partida.relacoes).length > 0 || partida.conversas.length > 0 || partida.registro.evidencias.some(e => !e.tentativa)
+      const versaoEnvio = versaoPartida
+      const reg = partida.registro
+      const temAlgo = Object.keys(partida.relacoes).length > 0 || partida.conversas.length > 0 || reg.evidencias.some(e => !e.tentativa) ||
+        Object.keys(reg.segundos).length > 0 || reg.dispensadas.length > 0 || !!reg.licaoFoco || !!reg.erros?.length
       if (temAlgo) for (const fatia of fatiasDaPartida()) {
         const r = await pedir('/conta', { aparelho: nomeAparelho, partida: fatia })
         if (r?.status === 401) return { ok: false, subiu, sessao: true }
         if (!r?.ok) return { ok: false, subiu }
         subiu = true
       }
-      meta.partidaSuja = false
+      if (versaoPartida === versaoEnvio) meta.partidaSuja = false
       meta.legadoEnviado = true
       gravar(CHAVE_CONTA, meta)
     }
@@ -1071,68 +591,70 @@ export function criarConta(d: DepsConta) {
     if (g?.status === 401) return 'sessao'
     if (!g?.ok) return 'rede'
     const b = await g.json().catch(() => null) as RespostaConta | null
-    if (b) adotar(b)
-    return 'ok'
+    return b && adotar(b) ? 'ok' : 'rede'
   }
 
   /**
    * Liga o aparelho à conta (cria ou recupera via identidade Access / cookie): sobe o que foi feito sem rede e
    * adota o espelho da conta. Nada do aparelho é trocado pelo espelho antes de ter subido.
    */
-  function conectar(): Promise<boolean> {
-    if (!ligando && semRede()) return Promise.resolve(false)
-    ligando ??= (async () => {
-      const r = await pedir('/conta', { aparelho: nomeAparelho })
-      if (!r?.ok) return false
-      const b = await r.json().catch(() => null) as RespostaConta | null
-      if (!b || typeof b.conta !== 'string' || !b.conta) return false
-      const idAnterior = meta.id
-      atualizarMetaResposta(b)
-      if (idAnterior && idAnterior !== meta.id) {
-        meta.partidaSuja = true
-        meta.vocab = ''
-        meta.saveAssinatura = ''
-        if (d.saveLocal) {
-          const local = normalizarSaveConta(d.saveLocal())
-          if (local && !ehSaveVazio(local)) meta.saveSujo = true
-        }
-      }
-      gravar(CHAVE_CONTA, meta)
-      const s = await subirTudo()
-      if (!s.ok) { mudou(); return true }
-      if (!s.subiu) { adotar(b); return true }
-      const pr = await puxar()
-      if (pr !== 'ok') mudou()
-      return true
-    })().finally(() => { ligando = null })
-    return ligando
+  async function ligarConta(): Promise<boolean> {
+    const r = await pedir('/conta', { aparelho: nomeAparelho }, 'POST', {}, true)
+    if (!r?.ok) return false
+    const b = await r.json().catch(() => null) as RespostaConta | null
+    if (!b || typeof b.conta !== 'string' || !b.conta) return false
+    if (meta.id && meta.id !== b.conta) {
+      // A conta do navegador mudou: não transferir silenciosamente dados privados para outra identidade.
+      // A única exceção é recuperação do fluxo anônimo sem Access, historicamente suportado.
+      if (meta.identidadeAtiva || b.identidadeAtiva) { conflitoConta = true; return false }
+      meta.partidaSuja = true
+      meta.legadoEnviado = false
+      meta.vocab = ''
+      meta.saveAssinatura = ''
+      const local = saveLocal()
+      meta.saveSujo = !!local && !ehSaveVazio(local)
+    }
+    atualizarMetaResposta(b)
+    conflitoConta = false
+    gravar(CHAVE_CONTA, meta)
+    const s = await subirTudo()
+    if (!s.ok) return false
+    return !s.subiu ? adotar(b) : (await puxar()) === 'ok'
   }
 
-  /** Sincronização bidirecional: sobe pendências (partida, fila, vocab, save) e baixa novidades de outros aparelhos. */
+  function executar(fn: () => Promise<boolean>): Promise<boolean> {
+    if (operacao) return operacao
+    if (semRede()) return Promise.resolve(false)
+    operacao = (async () => {
+      let ok = false
+      try { ok = await fn() }
+      catch { /* falha de rede ou resposta incompleta: manter pendências */ }
+      falhaSinc = !ok
+      if (ok && tudoEmDia()) {
+        meta.sincronizadoEm = agora()
+        gravar(CHAVE_CONTA, meta)
+      }
+      mudou()
+      return ok
+    })().finally(() => { operacao = null })
+    return operacao
+  }
+
+  function conectar(): Promise<boolean> {
+    return executar(ligarConta)
+  }
+
   function sincronizar(): Promise<boolean> {
+    if (operacao) return operacao
     if (relogio) { clearTimeout(relogio); relogio = null }
     if (relogioSave) { clearTimeout(relogioSave); relogioSave = null }
-    if (!enviando && semRede()) return Promise.resolve(false)
-    enviando ??= (async () => {
-      if (!meta.id) {
-        if (!(await conectar())) return false
-      } else {
-        const s = await subirTudo()
-        if (!s.ok) {
-          // Sessão perdida (cookie expirou): religar renova sessão/cookie, sobe o que falta e relê o espelho.
-          if (s.sessao) { if (!(await conectar())) return false }
-          else { mudou(); return false }
-        } else {
-          const pr = await puxar()
-          if (pr === 'sessao') { if (!(await conectar())) return false }
-          else if (pr === 'rede') { mudou(); return false }
-        }
-      }
-      if (tudoEmDia()) { meta.sincronizadoEm = agora(); gravar(CHAVE_CONTA, meta) }
-      mudou()
-      return tudoEmDia()
-    })().finally(() => { enviando = null })
-    return enviando
+    return executar(async () => {
+      if (!meta.id || conflitoConta) return ligarConta()
+      const s = await subirTudo()
+      if (!s.ok) return s.sessao ? ligarConta() : false
+      const pr = await puxar()
+      return pr === 'sessao' ? ligarConta() : pr === 'ok'
+    }).then(ok => ok && tudoEmDia())
   }
   function agendar() {
     if (relogio) clearTimeout(relogio)
@@ -1144,9 +666,11 @@ export function criarConta(d: DepsConta) {
   }
 
   async function carregarProgressoDaConta(lang: string): Promise<boolean> {
+    const idConta = meta.id
     const r = await pedir(`/conta/progresso?lang=${encodeURIComponent(lang)}`, undefined, 'GET')
     if (!r?.ok) return false
     const b = await r.json() as { indice: Record<string, never>; resumo: Record<7 | 30, ResumoPeriodo>; hab: Record<Habilidade, Amostras>; tentativas: number; erros: ErroRegistrado[] }
+    if (meta.id !== idConta) return false
     ;(partida.registro.indice ??= {})[lang] = b.indice
     partida.registro.erros = [...(partida.registro.erros ?? []).filter(e => e.lang !== lang), ...b.erros]
     paineis.set(lang, { resumo: b.resumo, hab: b.hab, tentativas: b.tentativas, origem: 'conta', em: agora() })
@@ -1156,30 +680,32 @@ export function criarConta(d: DepsConta) {
   }
 
   async function carregarHistorico(lang: string, antes?: number): Promise<{ vieram: number; proximo: number | null }> {
-    if (!meta.id) return { vieram: 0, proximo: null }
+    const idConta = meta.id
+    if (!idConta) return { vieram: 0, proximo: null }
     const r = await pedir(`/conta/progresso/historico?lang=${encodeURIComponent(lang)}&limite=40${antes ? `&antes=${antes}` : ''}`, undefined, 'GET')
     if (!r?.ok) return { vieram: 0, proximo: null }
     const b = await r.json() as { episodios: Episodio[]; proximo: number | null }
+    if (meta.id !== idConta) return { vieram: 0, proximo: null }
     juntarEpisodios(livro(lang), b.episodios, 1200)
     gravar(chaveLivro(lang), livro(lang))
     return { vieram: b.episodios.length, proximo: b.proximo }
   }
 
   function despachar() {
-    if (!meta.id || semRede()) return
+    if (!meta.id || semRede() || operacao || conflitoConta) return
     let restante = TETO_KEEPALIVE
     if (fila.length) {
       const corpoFila = { evidencias: lote() }
       const pesoFila = bytes(corpoFila)
-      if (pesoFila <= restante) {
+      if (corpoFila.evidencias.length && pesoFila <= restante) {
         restante -= pesoFila
         void pedir('/conta/progresso/evidencias', corpoFila, 'POST', { keepalive: true })
       }
     }
-    if (meta.saveSujo && d.saveLocal) {
-      const bruto = normalizarSaveConta(d.saveLocal())
+    if (meta.saveSujo && d.saveLocal && !vocabSujo && assinaturaDoVocab() === meta.vocab) {
+      const bruto = saveLocal()
       if (bruto && !ehSaveVazio(bruto)) {
-        const corpoSave = { aparelho: nomeAparelho, save: prepararSaveParaEnvio(bruto, !vocabSujo) }
+        const corpoSave = { aparelho: nomeAparelho, save: prepararSaveParaEnvio(bruto) }
         if (bytes(corpoSave) <= restante) {
           void pedir('/conta/save', corpoSave, 'PUT', { keepalive: true })
         }
@@ -1220,14 +746,33 @@ export function criarConta(d: DepsConta) {
     vocabMudou() { vocabSujo = true; agendar() },
     /** O save do jogo (memória ou preferências) mudou no aparelho: marca pendência e agenda `PUT /conta/save`. */
     saveMudou() {
+      if (adotandoSave) return
+      const local = d.saveLocal ? normalizarSaveConta(d.saveLocal()) : null
+      if (!local) return
+      const assinatura = assinaturaSaveConteudo(local)
+      if (assinatura === assinaturaLocalObservada) return
+      assinaturaLocalObservada = assinatura
       versaoSaveLocal++
       meta.saveSujo = true
+      meta.saveEditadoEm = instanteDaEdicao(local) || agora()
       gravar(CHAVE_CONTA, meta)
       agendarSave()
       mudou()
     },
+    /** Aplicação diferida de um snapshot remoto, sem transformá-la em edição local. */
+    saveAplicado() {
+      const local = saveLocal()
+      if (!local) return
+      assinaturaLocalObservada = assinaturaSaveConteudo(local)
+      if (!meta.saveSujo) meta.saveAssinatura = assinaturaLocalObservada
+      gravar(CHAVE_CONTA, meta)
+    },
+    erroSinc: () => conflitoConta ? 'Conta diferente: progresso mantido neste aparelho. Confira o acesso ou use o código da conta certa.' :
+      saveGrande ? 'Save grande demais para envio. O progresso continua neste aparelho.' : null,
     /** Houve turno de conversa sem rede: a memória do morador mudou só aqui e sobe na próxima ligação. */
-    partidaMudouSemRede() { meta.partidaSuja = true; gravar(CHAVE_CONTA, meta) },
+    partidaMudouSemRede() { versaoPartida++; meta.partidaSuja = true; gravar(CHAVE_CONTA, meta) },
+    inicioTurnoLocal() { turnosLocaisEmCurso++; versaoPartida++; meta.partidaSuja = true; gravar(CHAVE_CONTA, meta) },
+    fimTurnoLocal() { turnosLocaisEmCurso = Math.max(0, turnosLocaisEmCurso - 1); versaoPartida++; meta.partidaSuja = true; gravar(CHAVE_CONTA, meta); agendar() },
     temPartidaParaSubir: () => meta.partidaSuja,
     /** Ao sair da página: fila e save pendente partem via `keepalive` quando cabem no teto do navegador. */
     despachar,
@@ -1251,10 +796,12 @@ export function criarConta(d: DepsConta) {
       const k = `${lang}|${id}`
       const local = livro(lang).itens[id] ?? null
       if (detalhes.has(k)) return juntarDetalhe(detalhes.get(k) ?? null, local)
-      if (!meta.id) return local
+      const idConta = meta.id
+      if (!idConta) return local
       const r = await pedir(`/conta/progresso/item?lang=${encodeURIComponent(lang)}&id=${encodeURIComponent(id)}`, undefined, 'GET')
       if (!r?.ok) return local
       const b = await r.json() as { detalhe: DetalheItem | null }
+      if (meta.id !== idConta) return local
       detalhes.set(k, b.detalhe)
       return juntarDetalhe(b.detalhe, local)
     },
@@ -1268,41 +815,49 @@ export function criarConta(d: DepsConta) {
       return r?.ok ? ((await r.json()) as { codigo: string }).codigo : null
     },
     async vincular(codigo: string): Promise<boolean> {
-      const r = await pedir('/conta/vincular', { codigo, aparelho: nomeAparelho })
-      if (!r?.ok) return false
-      const b = await r.json().catch(() => null) as RespostaConta | null
-      if (!b || typeof b.conta !== 'string' || !b.conta) return false
-      const idiomas = new Set<string>(livros.keys())
-      for (const lang of Object.keys(partida.registro.indice ?? {})) idiomas.add(lang)
-      atualizarMetaResposta(b)
-      // Tudo que este aparelho tinha (relações, vocabulário, save e evidências) sobe para mesclar na conta ligada.
-      meta.partidaSuja = true
-      meta.vocab = ''
-      if (d.saveLocal) {
-        const local = normalizarSaveConta(d.saveLocal())
-        if (local && !ehSaveVazio(local)) {
-          meta.saveSujo = true
-          meta.saveAssinatura = ''
+      while (operacao) await operacao
+      if (semRede()) return false
+      let vinculou = false
+      await executar(async () => {
+        const r = await pedir('/conta/vincular', { codigo, aparelho: nomeAparelho }, 'POST', {}, true)
+        if (!r?.ok) return false
+        const b = await r.json().catch(() => null) as RespostaConta | null
+        if (!b || typeof b.conta !== 'string' || !b.conta) return false
+        const idiomas = new Set<string>(livros.keys())
+        for (const lang of Object.keys(partida.registro.indice ?? {})) idiomas.add(lang)
+        atualizarMetaResposta(b)
+        vinculou = true
+        conflitoConta = false
+        // Tudo que este aparelho tinha (relações, vocabulário, save e evidências) sobe para mesclar na conta ligada.
+        meta.partidaSuja = true
+        meta.legadoEnviado = false
+        meta.vocab = ''
+        if (d.saveLocal) {
+          const local = normalizarSaveConta(d.saveLocal())
+          if (local && !ehSaveVazio(local)) {
+            meta.saveSujo = true
+            meta.saveAssinatura = ''
+          }
         }
-      }
-      const naFila = new Set(fila.map(tentativaDe))
-      fila = [...partida.registro.evidencias.filter(e => e.tentativa && !naFila.has(e.tentativa)), ...fila]
-      salvarFila()
-      gravar(CHAVE_CONTA, meta)
-      const s = await subirTudo({ forcarSave: meta.saveSujo })
-      if (!s.ok) {
-        // Sem apagar livros/evidências locais quando parte do envio falhou: o que falta sobe na próxima sincronização.
-        mudou()
+        const naFila = new Set(fila.map(tentativaDe))
+        fila = [...partida.registro.evidencias.filter(e => e.tentativa && !naFila.has(e.tentativa)), ...fila]
+        salvarFila()
+        gravar(CHAVE_CONTA, meta)
+        const s = await subirTudo({ forcarSave: meta.saveSujo })
+        if (!s.ok) {
+          // Sem apagar livros/evidências locais quando parte do envio falhou: o que falta sobe na próxima sincronização.
+          mudou()
+          return false
+        }
+        if ((await puxar()) !== 'ok') return false
+        for (const lang of Object.keys(partida.registro.indice ?? {})) idiomas.add(lang)
+        for (const lang of idiomas) {
+          await carregarProgressoDaConta(lang)
+          await carregarHistorico(lang)
+        }
         return true
-      }
-      const g = await pedir('/conta/partida', undefined, 'GET')
-      adotar(g?.ok ? ((await g.json().catch(() => null) as RespostaConta | null) ?? b) : b)
-      for (const lang of Object.keys(partida.registro.indice ?? {})) idiomas.add(lang)
-      for (const lang of idiomas) {
-        await carregarProgressoDaConta(lang)
-        await carregarHistorico(lang)
-      }
-      return true
+      })
+      return vinculou
     },
     /**
      * Ao abrir o jogo: tenta ligar/recuperar a conta sempre que estiver online (mesmo sem `meta.id` local),

@@ -138,6 +138,7 @@ function guardarSetCookies(jar, setCookies) {
     const eq = partes[0].indexOf('=')
     if (eq <= 0) continue
     const nome = partes[0].slice(0, eq).trim()
+    if (nome !== 'jogo_sessao') continue
     const valor = partes[0].slice(eq + 1).trim()
     let path = '/'
     for (const atr of partes.slice(1)) {
@@ -247,7 +248,7 @@ export async function criarServidorBundle(bundleDir, opcoes = {}) {
         const respBuf = Buffer.from(await upstream.arrayBuffer())
         const respHeaders = {}
         upstream.headers.forEach((value, key) => {
-          if (!CABECALHOS_RESP_IGNORADOS.has(key.toLowerCase())) respHeaders[key] = value
+          if (!CABECALHOS_RESP_IGNORADOS.has(key.toLowerCase()) && !key.toLowerCase().startsWith('cf-access-')) respHeaders[key] = value
         })
         respHeaders['content-length'] = String(respBuf.length)
         if (!respHeaders['cache-control']) respHeaders['cache-control'] = 'no-store'

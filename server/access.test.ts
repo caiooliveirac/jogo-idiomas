@@ -227,6 +227,34 @@ describe('verificador Cloudflare Access (server/access.ts)', () => {
     expect(chamadas).toBe(3)
   })
 
+  it('não estende a confiança do JWKS além do TTL durante indisponibilidade', async () => {
+    const k = parRsa('kid-disponivel')
+    let tempo = T0
+    let online = true
+    let chamadas = 0
+    const ver = criarVerificadorAccess({
+      teamDomain: TEAM, aud: AUD, agora: () => tempo, cacheTtlMs: 1000,
+      minRecargaMs: 100,
+      buscarChaves: async () => {
+        chamadas++
+        if (!online) throw new Error('rede indisponível')
+        return { keys: [k.jwk] }
+      },
+    })
+    const jwt = assinarRsa({ alg: 'RS256', kid: k.kid }, claimsPadrao(), k.privateKey)
+    expect(await ver.verificarToken(jwt)).not.toBeNull()
+    online = false
+    tempo += 500
+    expect(await ver.verificarToken(jwt)).not.toBeNull()
+    tempo += 600
+    expect(await ver.verificarToken(jwt)).toBeNull()
+    expect(await ver.verificarToken(jwt)).toBeNull()
+    expect(chamadas).toBe(2)
+    online = true
+    tempo += 101
+    expect(await ver.verificarToken(jwt)).not.toBeNull()
+  })
+
   it('fica inativo e ignora qualquer Cf-Access-Jwt-Assertion quando teamDomain ou aud estão ausentes', async () => {
     const k1 = parRsa('kid-inativo')
     let chamadas = 0

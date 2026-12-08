@@ -184,7 +184,7 @@ describe('a conta no aparelho', () => {
         pedidos.push({ rota, corpo })
         const novas = [...new Set<string>((corpo?.evidencias ?? []).map((e: Evidencia) => e.tentativa))].filter(t => !vistas.has(t))
         for (const t of novas) vistas.add(t)
-        const resposta = rota === '/conta' ? { conta: 'c1', partida: null, vocab: null, aceitas: novas } : { ok: true, aceitas: novas, repetidas: [] }
+        const resposta = rota === '/conta' ? { conta: 'c1', partida: null, vocab: null, aceitas: novas } : { conta: 'c1', ok: true, aceitas: novas, repetidas: [] }
         return { ok: true, status: 200, json: async () => resposta } as Response
       }) as typeof fetch,
     })
@@ -234,7 +234,7 @@ describe('a conta no aparelho', () => {
         if (!rede.ligada) throw new Error('sem rede')
         const corpo = init?.body ? String(init.body) : ''
         pedidos.push({ rota: String(url).replace('/jogo/api', ''), corpo: new TextEncoder().encode(corpo).length })
-        return { ok: true, status: 200, json: async () => ({ conta: 'c1', aceitas: [], repetidas: [] }) } as Response
+        return { ok: true, status: 200, json: async () => ({ conta: 'c1', aceitas: [...new Set<string>((JSON.parse(corpo || '{}').evidencias ?? []).map((e: Evidencia) => e.tentativa!))], repetidas: [] }) } as Response
       }) as typeof fetch,
     })
     // 300 tentativas com frases longas em japonês (3 bytes por letra) + uma relação feita sem rede
