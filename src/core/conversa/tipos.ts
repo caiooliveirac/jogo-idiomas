@@ -269,6 +269,14 @@ export interface Metricas {
   origem: 'api' | 'local'
 }
 
+/** Ajudas do assistente usadas antes de enviar este turno (retrocompatível: ausente = só `sugestoesMostradas`). */
+export interface AjudasDoTurno {
+  /** Exposições à forma linguística (traduzir, falta_palavra, comeco, parecido, ensaiar, naturalidade). */
+  exposicoes: { funcao: string; texto: string }[]
+  /** Consultas apenas de intenção em português (entender, ideias): nunca bloqueiam recuperação autônoma. */
+  intencoesConsultadas?: string[]
+}
+
 /** Pedido de um turno ao servidor. O servidor identifica a conta pela sessão e monta o resto. */
 export interface PedidoTurno {
   /** Id único do turno (gerado no aparelho); repetir o mesmo id devolve o mesmo resultado, sem novo registro. */
@@ -288,6 +296,8 @@ export interface PedidoTurno {
   camadas: { rom: boolean; pt: boolean }
   /** Sugestões que o jogador abriu antes de escrever ([] = não pediu ajuda). */
   sugestoesMostradas: Fala[]
+  /** Ajudas usadas neste turno: separa consulta de intenção de exposição à forma linguística. */
+  ajudasDoTurno?: AjudasDoTurno
   /** Como a frase foi produzida (padrão: escrita; voz só quando o aparelho de fato ouviu). */
   canal?: 'escrita' | 'fala'
   /** Enredo do morador com este jogador (enredo.ts), montado pelo jogo a partir dos capítulos e fios. */
