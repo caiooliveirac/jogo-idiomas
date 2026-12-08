@@ -986,6 +986,13 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
     expect(schemeSrc).toContain('matchesCloudAPIBase(targetURL)')
     expect(schemeSrc).toContain('HTTPCookie.cookies(withResponseHeaderFields:')
     expect(schemeSrc).toContain('HTTPCookie.requestHeaderFields(with:')
+    expect(schemeSrc).toContain('configuration.httpShouldSetCookies = false')
+    expect(schemeSrc).toContain('configuration.urlCache = nil')
+    expect(schemeSrc).toContain('targetHost == baseHost')
+    expect(schemeSrc).toContain('targetURL.port == baseURL.port')
+    expect(schemeSrc).toContain('self.matchesCloudAPIBase(responseURL)')
+    expect(schemeSrc).toContain('$0.name == "jogo_sessao"')
+    expect(schemeSrc).toContain('!key.lowercased().hasPrefix("cf-access-")')
 
     // GameWebView e JogoIdiomasApp: passam credenciais ao handler e notificam retorno ao primeiro plano
     expect(webViewSrc).toContain('accessClientId: appConfig.accessClientId')

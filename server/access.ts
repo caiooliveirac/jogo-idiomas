@@ -140,6 +140,7 @@ function converterJwk(raw: unknown): ChaveCache | null {
   const jwk = raw as Jwk & { use?: unknown; alg?: unknown; kid?: unknown }
   if (typeof jwk.use === 'string' && jwk.use !== 'sig') return null
   if (jwk.kty !== 'RSA' && jwk.kty !== 'EC') return null
+  if (jwk.key_ops !== undefined && (!Array.isArray(jwk.key_ops) || !jwk.key_ops.includes('verify'))) return null
   // Copia apenas os campos públicos antes de importar (ignora qualquer campo privado/extra).
   const publica: Jwk = jwk.kty === 'RSA'
     ? { kty: 'RSA', n: jwk.n, e: jwk.e }
@@ -212,6 +213,13 @@ export function criarVerificadorAccess(opts: OpcoesAccess = {}): VerificadorAcce
 
   const expectedIss = `https://${teamDomain}`
   const certsUrl = (opts.certsUrl?.trim() || `${expectedIss}/cdn-cgi/access/certs`)
+  // A configuração não pode delegar a confiança dos certificados a transporte sem TLS.
+  const certsSeguros = (() => {
+    try {
+      const u = new URL(certsUrl)
+      return u.protocol === 'https:' && !u.username && !u.password && !u.hash
+    } catch { return false }
+  })()
   const serviceTokens = analisarServiceTokens(opts.serviceTokens)
   const agora = opts.agora ?? Date.now
   const cacheTtlMs = opts.cacheTtlMs ?? CACHE_TTL_PADRAO_MS
@@ -223,7 +231,7 @@ export function criarVerificadorAccess(opts: OpcoesAccess = {}): VerificadorAcce
     const ctl = new AbortController()
     const timer = setTimeout(() => ctl.abort(), timeoutMs)
     try {
-      const r = await fetch(url, { headers: { accept: 'application/json' }, signal: ctl.signal })
+      const r = await fetch(url, { headers: { accept: 'application/json' }, signal: ctl.signal, redirect: 'error' })
       if (!r.ok) throw new Error(`jwks http ${r.status}`)
       return await r.json() as RespostaJwks
     } finally {
@@ -234,24 +242,28 @@ export function criarVerificadorAccess(opts: OpcoesAccess = {}): VerificadorAcce
   let cache: ChaveCache[] = []
   let obtidoEm = -Infinity
   let ultimaRecargaForcada = -Infinity
+  let ultimaFalha = -Infinity
   let emAndamento: Promise<ChaveCache[]> | null = null
 
   async function carregarChaves(forcar: boolean): Promise<ChaveCache[]> {
     const t = agora()
-    if (!forcar && cache.length > 0 && t - obtidoEm < cacheTtlMs) return cache
-    if (forcar && t - ultimaRecargaForcada < minRecargaMs) return cache
+    const vigente = () => agora() - obtidoEm < cacheTtlMs ? cache : []
+    if (!forcar && vigente().length > 0) return vigente()
     if (emAndamento) return emAndamento
+    if (!certsSeguros || t - ultimaFalha < minRecargaMs) return vigente()
+    if (forcar && t - ultimaRecargaForcada < minRecargaMs) return vigente()
     if (forcar) ultimaRecargaForcada = t
     emAndamento = (async () => {
       try {
-        const novas = extrairListaJwks(await buscarChaves(certsUrl))
-        if (novas.length > 0) {
-          cache = novas
-          obtidoEm = agora()
-        }
+        const novas = extrairListaJwks(await Promise.resolve().then(() => buscarChaves(certsUrl)))
+        // Uma resposta válida vazia também substitui o conjunto anterior.
+        cache = novas
+        obtidoEm = agora()
+        ultimaFalha = novas.length ? -Infinity : agora()
         return cache
       } catch {
-        return cache
+        ultimaFalha = agora()
+        return vigente()
       } finally {
         emAndamento = null
       }
@@ -278,7 +290,8 @@ export function criarVerificadorAccess(opts: OpcoesAccess = {}): VerificadorAcce
 
     const header = decodificarParteJson(hdrB64)
     const payload = decodificarParteJson(payB64)
-    if (!header || !payload) return null
+    if (!header || !payload || header.crit !== undefined || header.b64 === false) return null
+    if (payload.type !== undefined && payload.type !== 'app') return null
 
     const alg = typeof header.alg === 'string' ? header.alg : ''
     const spec = Object.prototype.hasOwnProperty.call(ALGS_SUPORTADOS, alg) ? ALGS_SUPORTADOS[alg] : undefined
@@ -304,13 +317,13 @@ export function criarVerificadorAccess(opts: OpcoesAccess = {}): VerificadorAcce
 
     let identidadeCanonica = ''
     let viaServiceToken = false
-    if (email) {
-      identidadeCanonica = email
-    } else if (commonName) {
+    if (commonName) {
       const mapeada = serviceTokens.get(commonName)
       if (!mapeada) return null
       identidadeCanonica = mapeada
       viaServiceToken = true
+    } else if (email) {
+      identidadeCanonica = email
     } else if (sub) {
       identidadeCanonica = sub
     } else {
@@ -326,7 +339,7 @@ export function criarVerificadorAccess(opts: OpcoesAccess = {}): VerificadorAcce
     if (assinatura.length === 0) return null
 
     const valida = candidatas.some(c => verificarAssinatura(spec, dados, c.key, assinatura))
-    if (!valida) return null
+    if (!valida || payload.exp + toleranciaS <= agora() / 1000) return null
 
     return { hashIdentidade: hashIdentidadeAccess(identidadeCanonica), viaServiceToken }
   }

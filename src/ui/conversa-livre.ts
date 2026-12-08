@@ -152,11 +152,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     try {
       if (semRede()) throw new Error('sem rede')
       // Houve turno sem rede: antes do próximo, a memória do morador feita aqui sobe para a conta.
-      if (conta.temPartidaParaSubir()) await conectar()
+      if ((!conta.contaId() || conta.temPartidaParaSubir() || conta.erroSinc()) && !await conectar()) throw new Error('conta indisponível')
       // Mesmo id de turno em nova tentativa: o servidor devolve o mesmo resultado (um só registro).
       for (let tentativa = 0; tentativa < 2; tentativa++) {
-        const r = await f(`${API}/conversa/turno`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ped) }).catch(() => null)
-        if (r?.status === 401) { await conectar(); continue }
+        const r = await f(`${API}/conversa/turno`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'x-jogo-conta': conta.contaId() }, redirect: 'error', body: JSON.stringify(ped) }).catch(() => null)
+        if (r?.status === 401) { if (!await conectar()) break; continue }
         if (r?.ok) {
           const b = await r.json() as { resultado: ResultadoTurno }
           // A conta já guardou o turno; o aparelho atualiza o espelho (índice e livro) para o Caderno ver na hora.
@@ -167,11 +167,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     } catch { /* cai no local */ }
     // Sem servidor: conversa local na partida do aparelho; as evidências entram na fila de envio e as relações
     // se juntam à conta na próxima conexão.
-    conta.partidaMudouSemRede()
-    const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
-    conta.enfileirar(res.evidencias)
-    conta.salvar()
-    return res
+    conta.inicioTurnoLocal()
+    try {
+      const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
+      conta.enfileirar(res.evidencias)
+      conta.salvar()
+      return res
+    } finally { conta.fimTurnoLocal() }
   }
 
   let el: HTMLElement | null = null

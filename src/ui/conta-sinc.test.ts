@@ -14,6 +14,9 @@ import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import type { Evidencia } from '../core/conversa/tipos.ts'
 import { newGame } from '../core/game.ts'
+import { isBlocked } from '../core/map.ts'
+import { captureMemory } from './pedagogia-bridge.ts'
+import { saveV } from '../core/pedagogia.ts'
 import { migrate, type SavedState } from '../core/pedagogia.ts'
 import { newHero } from '../core/rpg.ts'
 import { agoraJogo } from '../core/tempo.ts'
@@ -113,6 +116,8 @@ function criarNavegador(opts: {
   debounceSaveMs?: number
   storageInicial?: ReturnType<typeof armazenamentoMemoria>
   savedInicial?: SavedState
+  ecoSave?: boolean
+  antesDaResposta?: (metodo: string, rota: string) => Promise<void>
 }): NavegadorSimulado {
   const storage = opts.storageInicial ?? armazenamentoMemoria()
   let saved: SavedState = opts.savedInicial ? structuredClone(opts.savedInicial) : migrate(null)
@@ -139,6 +144,7 @@ function criarNavegador(opts: {
     const r = await fetch(url, { method: metodo, headers, body: init?.body })
     const sc = r.headers.get('set-cookie')
     if (sc) cookie = sc.split(';')[0]
+    await opts.antesDaResposta?.(metodo, rota)
     return r
   }
 
@@ -166,17 +172,11 @@ function criarNavegador(opts: {
     aoSaveDaConta: (remoto, info) => {
       eventosSave.push({ save: remoto, mudou: info.mudou, origem: info.origem })
       if (!info.mudou) return
-      const local: SaveConta = {
-        v: 1,
-        atualizadoEm,
-        aparelho: opts.aparelho,
-        memoria: structuredClone(saved),
-        preferencias: lerPreferenciasLocais(storage),
-      }
-      const mesclado = mesclarSaveConta(local, remoto)
+      const mesclado = remoto
       saved = mesclado.memoria
-      atualizadoEm = Math.max(atualizadoEm, mesclado.atualizadoEm)
+      atualizadoEm = mesclado.alteradoEm ?? mesclado.atualizadoEm
       gravarPreferenciasLocais(storage, mesclado.preferencias, null)
+      if (opts.ecoSave) conta.saveMudou()
     },
   })
   contasParaDesligar.push(conta)
@@ -326,7 +326,7 @@ describe('sincronização bidirecional de conta e save inteiro (#747)', () => {
     expect(navB.conta.aparelhos()).toBe(2)
     expect(navB.conta.ultimoAparelho()).toBe('Chrome Mac')
     expect(navB.saved().hero).toMatchObject({ city: 'kyoto', level: 3, xp: 140, money: 3450, items: { brezel: 2 }, friends: { lena: 4, haruto: 2 } })
-    expect(navB.saved().hero?.collection).toEqual(['schiffle', 'omamori'])
+    expect(navB.saved().hero?.collection).toEqual(['omamori', 'schiffle'])
     expect(navB.saved().level).toBe('A2')
     expect(navB.saved().visitas).toBe(4)
     expect(navB.saved().lenaAmiga).toBe(true)
@@ -584,6 +584,79 @@ describe('sincronização bidirecional de conta e save inteiro (#747)', () => {
     expect((putsDepois.at(-1)!.corpo as { save: SaveConta }).save.memoria.hero?.money).toBe(300)
   })
 
+  it('adotar um save remoto e observar a gravação local não gera outro upload', async () => {
+    const srv = await subirServidor()
+    const a = criarNavegador({ apiBase: srv.base, aparelho: 'A', agora: srv.agora })
+    const b = criarNavegador({ apiBase: srv.base, aparelho: 'B', agora: srv.agora, ecoSave: true })
+    expect(await a.conta.conectar()).toBe(true)
+    expect(await b.conta.vincular((await a.conta.codigo())!)).toBe(true)
+    a.definirSaved(s => { s.hero = { ...newHero('kyoto'), money: 1050 } })
+    a.definirPrefs({ estiloAndar: 2, conversaContinua: true })
+    expect(await a.conta.sincronizar()).toBe(true)
+    const total = b.pedidos.filter(p => p.rota === '/conta/save').length
+    for (let k = 0; k < 3; k++) {
+      expect(await b.conta.sincronizar()).toBe(true)
+      b.conta.saveMudou() // captura idêntica do snapshot já adotado
+    }
+    expect(b.saved().hero?.city).toBe('kyoto')
+    expect(b.prefs().estiloAndar).toBe(2)
+    expect(b.pedidos.filter(p => p.rota === '/conta/save')).toHaveLength(total)
+    expect(b.conta.estado()).toBe('sincronizado')
+  })
+
+  it('uma segunda edição durante o PUT fica pendente até que o servidor a confirme', async () => {
+    const srv = await subirServidor()
+    let liberar!: () => void
+    let iniciou!: () => void
+    const esperando = new Promise<void>(r => { iniciou = r })
+    const pausa = new Promise<void>(r => { liberar = r })
+    let pausar = true
+    const a = criarNavegador({
+      apiBase: srv.base, aparelho: 'Mac', agora: srv.agora,
+      antesDaResposta: async (metodo, rota) => {
+        if (pausar && metodo === 'PUT' && rota === '/conta/save') {
+          pausar = false
+          iniciou()
+          await pausa
+        }
+      },
+    })
+    expect(await a.conta.conectar()).toBe(true)
+    a.definirSaved(s => { s.hero = { ...newHero('freiburg'), money: 321, collection: ['schiffle'] } })
+    const primeira = a.conta.sincronizar()
+    await esperando
+    srv.avancar(1000)
+    a.definirSaved(s => { s.hero!.money = 654; s.hero!.collection.push('omamori') })
+    a.definirPrefs({ estiloAndar: 3 })
+    liberar()
+    expect(await primeira).toBe(false)
+    expect(a.saved().hero?.money).toBe(654)
+    expect(a.conta.estado()).toBe('aguardando')
+    expect(await a.conta.sincronizar()).toBe(true)
+    const disco = await srv.armazem.ler(a.conta.contaId())
+    expect(disco?.save?.memoria.hero).toMatchObject({ money: 654, collection: ['omamori', 'schiffle'] })
+    expect(disco?.save?.preferencias.estiloAndar).toBe(3)
+  })
+
+  it('prazo de cinco segundos cobre inclusive resposta sem corpo completo; a fila permanece local', async () => {
+    vi.useFakeTimers()
+    const storage = armazenamentoMemoria()
+    const conta = criarConta({
+      armazenamento: storage, agora: () => T0, ponteDados: null,
+      vocabLocal: emptyVocabStore, aoVocabDaConta: () => undefined,
+      fetch: (async () => ({
+        ok: true, status: 200, json: () => new Promise(() => {}),
+      } as Response)) as typeof fetch,
+    })
+    contasParaDesligar.push(conta)
+    conta.registrar(evidenciaPratica('p-prazo0001'))
+    const espera = conta.sincronizar()
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(await espera).toBe(false)
+    expect(conta.pendentes()).toBe(1)
+    expect(JSON.parse(storage.getItem('jogo-idiomas:fila')!)).toHaveLength(1)
+  })
+
   it('vincular(codigo) sobe tentativas, vocab, partida e save locais sem apagar livros locais e recarrega progresso da conta', async () => {
     const srv = await subirServidor()
     // Sem Access: dois aparelhos anônimos que se ligam pelo código de 6 caracteres
@@ -693,6 +766,24 @@ describe('sincronização bidirecional de conta e save inteiro (#747)', () => {
     expect(conta503.pendentes()).toBe(1)
   })
 
+  it('posição externa viaja no save e é restaurada só na cidade e em coordenada ainda transitável', () => {
+    const { content, map } = world.cities.freiburg
+    const g = newGame(content, map, 'A1', { now: T0 }, rpg)
+    const p = { x: map.anchors.start.x + 0.1, z: map.anchors.start.z }
+    expect(isBlocked(map, p)).toBe(false)
+    g.state.player = p
+    const mem = migrate(null)
+    captureMemory(mem, g)
+    const persistido = migrate(saveV(mem))
+    expect(persistido.posicao).toEqual({ cidade: 'freiburg', ...p })
+    const s = mesclarSaveConta(null, { v: 1, atualizadoEm: T0, memoria: persistido, preferencias: {} })
+    expect(newGame(content, map, 'A1', s.memoria, rpg).state.player).toEqual(p)
+    const fora = { ...s.memoria, posicao: { cidade: 'freiburg', x: map.bounds.maxX + 10, z: p.z } }
+    expect(newGame(content, map, 'A1', fora, rpg).state.player).toEqual(map.anchors.start)
+    const outra = { ...s.memoria, posicao: { cidade: 'kyoto', ...p } }
+    expect(newGame(content, map, 'A1', outra, rpg).state.player).toEqual(map.anchors.start)
+  })
+
   it('aplicarSaveNoJogo atualiza estado em memória sem interromper cena/conversa em curso', () => {
     const { content, map } = world.cities.freiburg
     const g = newGame(content, map, 'A1', { now: T0, freeExplore: true }, rpg)
@@ -746,7 +837,15 @@ describe('sincronização bidirecional de conta e save inteiro (#747)', () => {
     expect(g.state.talking).toBe('lena')
     expect(g.state.level).toBe('A1')
     expect(agoraJogo(g.state)).toBe(relogioAntes)
-    // Mas dinheiro, herói, flags, diário, encomendas, descobertas, interiores e vocabulário já se atualizaram
+    // Nenhuma condição ou recurso em uso pelo diálogo muda antes de concluir a atividade.
+    expect(g.state.hero.money).not.toBe(2500)
+    expect(g.state.flags).not.toContain('devolvido')
+    g.state.phase = 'explorar'
+    g.state.node = null
+    g.state.talking = null
+    const r2 = aplicarSaveNoJogo(g, remoto, { emConversa: false, orders: ORDERS, discoveries: DISCOVERIES })
+    expect(r2.adiado).toBe(false)
+    // O snapshot inteiro é aplicado num ponto seguro.
     expect(g.state.hero.money).toBe(2500)
     expect(g.state.hero.level).toBe(4)
     expect(g.state.hero.collection).toContain('schiffle')
@@ -758,12 +857,6 @@ describe('sincronização bidirecional de conta e save inteiro (#747)', () => {
     expect(g.state.interiorHistory.visited).toContain('padaria')
     expect(g.state.vocab.entries[vocabKey('de', 'die Brezel')]?.pt).toBe('pretzel')
 
-    // Ao sair da cena: aplica level e relógio adiados
-    g.state.phase = 'explorar'
-    g.state.node = null
-    g.state.talking = null
-    const r2 = aplicarSaveNoJogo(g, remoto, { emConversa: false, orders: ORDERS, discoveries: DISCOVERIES })
-    expect(r2.adiado).toBe(false)
     expect(g.state.level).toBe('B1')
     expect(agoraJogo(g.state)).toBe(T0 + 3_600_000)
   })

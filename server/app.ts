@@ -42,7 +42,7 @@ export interface DepsApp {
 const COOKIE = 'jogo_sessao'
 const MAX_CORPO = 64 * 1024
 /** Conta e vínculo trazem a partida feita sem rede (relações, conversas, save); evidências vêm em lotes pequenos. */
-const MAX_CORPO_CONTA = 768 * 1024
+const MAX_CORPO_CONTA = 512 * 1024
 const MAX_CORPO_SAVE = 512 * 1024
 const MAX_CORPO_EVIDENCIAS = 256 * 1024
 /** Evidências cruas por idioma que o aparelho espelha (o índice vai inteiro; o detalhe ele pede por item). */
@@ -185,14 +185,26 @@ function ultimoAparelhoDe(c: Conta): string | null {
 }
 
 export function criarApp(d: DepsApp) {
+  let vinculosRecentes: number[] = []
   const ritmo = new Map<string, number[]>()
   const limite = d.turnosPorMinuto ?? 30
   const ritmoVoz = new Map<string, number[]>()
   const limiteVoz = d.falasPorMinuto ?? 90
   const setCookie = (token: string) => `${COOKIE}=${token}; Path=/jogo/; HttpOnly; SameSite=Lax; Max-Age=${400 * 86400}${d.cookieSeguro === false ? '' : '; Secure'}`
 
-  const verificarIdentidade = (req: IncomingMessage): Promise<IdentidadeAccess | null> =>
-    d.access?.ativo() ? d.access.verificarRequisicao(req) : Promise.resolve(null)
+  const verificarIdentidade = async (req: IncomingMessage): Promise<IdentidadeAccess | null> => {
+    if (!d.access?.ativo()) return null
+    const identidade = await d.access.verificarRequisicao(req)
+    if (!identidade && req.headers['cf-access-jwt-assertion'] !== undefined)
+      throw new ErroHttp(401, 'identidade indisponível')
+    return identidade
+  }
+
+  // O ID esperado é uma guarda de consistência, nunca uma credencial.
+  const conferirConta = (req: IncomingMessage, conta: string) => {
+    const esperada = req.headers['x-jogo-conta']
+    if (esperada !== undefined && esperada !== conta) throw new ErroHttp(409, 'conta diferente neste aparelho')
+  }
 
   const contaTemIdentidade = async (contaId: string, identidade: IdentidadeAccess | null): Promise<boolean> =>
     Boolean(identidade) || Boolean(await d.armazem.identidadeDaConta(contaId))
@@ -249,7 +261,9 @@ export function criarApp(d: DepsApp) {
         const b = await corpo(req, MAX_CORPO_CONTA)
         const nomeAparelho = texto(b.aparelho, 40).trim()
         const [identidade, sessaoCookie] = await Promise.all([verificarIdentidade(req), d.armazem.sessao(cookie(req))])
+        if (!identidade && !sessaoCookie && req.headers['x-jogo-conta'] !== undefined) return json(res, 401, { erro: 'sem sessão' })
         const { sessao, novoCookie } = await sessaoOuNova(nomeAparelho || 'aparelho', identidade, sessaoCookie)
+        conferirConta(req, sessao.conta)
         let sinc = { aceitas: [] as string[], repetidas: [] as string[] }
         const conta = await d.armazem.alterar(sessao.conta, c => {
           const agora = d.agora()
@@ -279,7 +293,13 @@ export function criarApp(d: DepsApp) {
 
       if (rota === '/conta/vincular' && req.method === 'POST') {
         const b = await corpo(req, MAX_CORPO_CONTA)
-        const conta = await d.armazem.usarCodigo(texto(b.codigo, 12), d.agora())
+        // Teto global no serviço privado, inclusive quando o aparelho não tem sessão.
+        const agora = d.agora()
+        vinculosRecentes = vinculosRecentes.filter(t => agora - t < 60_000)
+        if (vinculosRecentes.length >= 60) return json(res, 429, { erro: 'devagar' })
+        vinculosRecentes.push(agora)
+        const identidade = await verificarIdentidade(req)
+        const conta = await d.armazem.usarCodigo(texto(b.codigo, 12), agora, identidade?.hashIdentidade)
         if (!conta) return json(res, 404, { erro: 'código inválido ou vencido' })
         const nomeAparelho = texto(b.aparelho, 40).trim() || 'aparelho'
         const { token, sessao: novaSessao } = await d.armazem.criarSessao(conta, nomeAparelho)
@@ -291,7 +311,7 @@ export function criarApp(d: DepsApp) {
           sinc = juntar(c, b, nomeAparelho, agora)
           return c
         })
-        const identidadeAtiva = await contaTemIdentidade(conta, null)
+        const identidadeAtiva = await contaTemIdentidade(conta, identidade)
         return json(res, 200, {
           conta,
           aparelho: novaSessao.aparelho,
@@ -318,6 +338,7 @@ export function criarApp(d: DepsApp) {
         const { sessao, novoCookie } = identidade
           ? await resolverComIdentidade(identidade, sessaoCookie, nomeAparelho || recebido.aparelho || '')
           : { sessao: sessaoCookie!, novoCookie: null }
+        conferirConta(req, sessao.conta)
         const conta = await d.armazem.alterar(sessao.conta, c => {
           const agora = d.agora()
           const ap = c.aparelhos.find(a => a.id === sessao.aparelho)
@@ -347,6 +368,7 @@ export function criarApp(d: DepsApp) {
         const { sessao, novoCookie } = identidade
           ? await resolverComIdentidade(identidade, sessaoCookie, '')
           : { sessao: sessaoCookie!, novoCookie: null }
+        conferirConta(req, sessao.conta)
         const extraCookie: Record<string, string> = novoCookie ? { 'set-cookie': novoCookie } : {}
         return { sessao, extraCookie }
       }
@@ -483,7 +505,7 @@ export function criarApp(d: DepsApp) {
       return json(res, 404, { erro: 'rota desconhecida' })
     } catch (e) {
       if (e instanceof ErroHttp) return json(res, e.status, { erro: e.message })
-      return json(res, 500, { erro: String(e).slice(0, 200) })
+      return json(res, 500, { erro: 'serviço indisponível' })
     }
   }
 }

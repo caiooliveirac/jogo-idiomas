@@ -77,6 +77,7 @@ export interface InfoSincronia {
   origem?: 'conta' | 'aparelho'
   /** Conta reconhecida automaticamente pelo Cloudflare Access. */
   identidadeAtiva?: boolean
+  erro?: string | null
 }
 
 function tempoRelativoSinc(t: number, agora: number): string {
@@ -132,6 +133,7 @@ export function renderSincronia(
     partes.push('progresso deste aparelho')
     partes.push('ainda sem ligação com a conta')
   }
+  if (info?.erro) partes.push(info.erro)
   const detalhe = `${partes.join(' · ')}${acesso}`
   return `<i aria-hidden="true"></i><b>${ESTADO_ROTULO[estado]}</b><small>${esc(detalhe)}</small><button type="button" class="pg-mini alvo-toque" data-acao="sincronizar">Sincronizar agora</button>`
 }
@@ -437,6 +439,7 @@ export function criarProgresso(d: DepsProgresso) {
       esteAparelho: d.conta.aparelho(),
       origem: painel.origem,
       identidadeAtiva: d.conta.identidadeAtiva(),
+      erro: d.conta.erroSinc(),
     })
   }
 

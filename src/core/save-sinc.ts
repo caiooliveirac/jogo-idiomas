@@ -16,7 +16,7 @@ import {
 import type { Lex, WordLog } from './lexicon.ts'
 import {
   ASSISTS, DISCOVERY_STAGES, ORDER_STAGES, SAVE_VERSION, SKILLS,
-  emptyCityProgress, emptyLangProfile, hasCityProgressData, migrate,
+  emptyCityProgress, emptyLangProfile, hasCityProgressData, migrate, normalizarPosicaoSalva,
   normalizeDiscoveriesMap, normalizeDiscoveryProgress, normalizeLangProfile,
   normalizeOrderProgress, normalizeOrdersMap, normalizeProfiles, normalizeProgressMap,
   reatribuirEscritaDaConversa, sanitizeCityProgress, sanitizeTheoFlags,
@@ -78,7 +78,7 @@ const PROTOTYPE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const CAMPOS_SAVED_STATE = [
   'visitas', 'lenaAmiga', 'lex', 'hero', 'level', 'profile', 'vocab',
   'interesses', 'progresso', 'world', 'diary', 'orders', 'discoveries',
-  'interiors', 'relogio', 'ultimaSessao', 'pedagogia',
+  'interiors', 'relogio', 'posicao', 'ultimaSessao', 'pedagogia',
 ] as const
 
 const cmpStr = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
@@ -633,6 +633,8 @@ function normalizarJogoSemVocab(raw: unknown): SaveJogoSemVocab {
   if (isPlainObject(obj.interiors)) pre.interiors = stripUnsafeRecord(obj.interiors)
   const relogio = cleanPositiveTimestamp(obj.relogio)
   if (relogio !== undefined) pre.relogio = relogio
+  const posicao = normalizarPosicaoSalva(obj.posicao)
+  if (posicao) pre.posicao = posicao
   const ultimaSessao = cleanPositiveTimestamp(obj.ultimaSessao)
   if (ultimaSessao !== undefined) pre.ultimaSessao = ultimaSessao
   if (isPlainObject(obj.pedagogia)) pre.pedagogia = obj.pedagogia
@@ -704,6 +706,7 @@ function normalizarJogoSemVocab(raw: unknown): SaveJogoSemVocab {
     ...(Object.keys(discoveries).length > 0 ? { discoveries } : {}),
     ...(Object.keys(interiors).length > 0 ? { interiors } : {}),
     ...(migrated.relogio !== undefined ? { relogio: cleanPositiveTimestamp(migrated.relogio) } : {}),
+    ...(migrated.posicao ? { posicao: migrated.posicao } : {}),
     ...(migrated.ultimaSessao !== undefined ? { ultimaSessao: cleanPositiveTimestamp(migrated.ultimaSessao) } : {}),
   }
 }
@@ -1609,6 +1612,9 @@ export function mesclarSaves(
   const relogio = recebidoVence && presenca.temRelogio
     ? b.relogio
     : (a.relogio ?? b.relogio)
+  // A coordenada não pode pertencer a uma cidade diferente da cidade vencedora.
+  const posicao = (recebidoVence ? [b.posicao, a.posicao] : [a.posicao, b.posicao])
+    .find(p => p && (!hero || p.cidade === hero.city))
   const ultimaSessao = recebidoVence && presenca.temUltimaSessao
     ? b.ultimaSessao
     : (a.ultimaSessao ?? b.ultimaSessao)
@@ -1629,6 +1635,7 @@ export function mesclarSaves(
     ...(Object.keys(discoveries).length > 0 ? { discoveries } : {}),
     ...(Object.keys(interiors).length > 0 ? { interiors } : {}),
     ...(relogio !== undefined ? { relogio } : {}),
+    ...(posicao ? { posicao } : {}),
     ...(ultimaSessao !== undefined ? { ultimaSessao } : {}),
   }
 

@@ -77,7 +77,8 @@ describe('host simulado do E2E Apple', () => {
       if (req.method === 'POST' && req.url === '/jogo/api/conta') {
         res.writeHead(200, {
           'content-type': 'application/json; charset=utf-8',
-          'set-cookie': 'jogo_sessao=sessao-741; Path=/jogo/; HttpOnly; SameSite=Lax',
+          'set-cookie': ['jogo_sessao=sessao-741; Path=/jogo/; HttpOnly; SameSite=Lax', 'CF_Authorization=fixture; Path=/; HttpOnly'],
+          'cf-access-jwt-assertion': 'fixture-resposta',
         })
         return res.end(JSON.stringify({ conta: 'c-741', aparelhos: 1 }))
       }
@@ -123,6 +124,7 @@ describe('host simulado do E2E Apple', () => {
       })
       expect(rConta.status).toBe(200)
       expect(rConta.headers.get('set-cookie')).toBeNull()
+      expect(rConta.headers.get('cf-access-jwt-assertion')).toBeNull()
       expect(await rConta.json()).toEqual({ conta: 'c-741', aparelhos: 1 })
 
       // 2) GET /conta/partida seguinte envia automaticamente jogo_sessao + Service Token.
@@ -135,7 +137,7 @@ describe('host simulado do E2E Apple', () => {
       expect(pedidosNuvem[0].headers['cf-access-client-secret']).toBe(expectedSecret)
       expect(pedidosNuvem[0].headers['cf-access-jwt-assertion']).toBeUndefined()
       expect(pedidosNuvem[0].headers.cookie).toBeUndefined()
-      expect(String(pedidosNuvem[1].headers.cookie)).toContain('jogo_sessao=sessao-741')
+      expect(String(pedidosNuvem[1].headers.cookie)).toBe('jogo_sessao=sessao-741')
 
       // 3) Sem Service Token válido -> Access responde 302 -> app devolve 503 offline sem seguir redirect nem gravar cookie.
       const rBloqueado = await fetch(hostSemToken.base + 'api/conta/partida', {

@@ -115,6 +115,7 @@ export function valorValido(chave: string, valor: unknown): valor is string {
         && (o.saveAssinatura === undefined || typeof o.saveAssinatura === 'string')
         && (o.saveSujo === undefined || typeof o.saveSujo === 'boolean')
         && (o.saveAtualizadoEm === undefined || contador(o.saveAtualizadoEm))
+        && (o.saveEditadoEm === undefined || contador(o.saveEditadoEm))
     default: return false
   }
 }

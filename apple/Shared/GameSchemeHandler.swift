@@ -134,10 +134,12 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
             configuration.waitsForConnectivity = false
             configuration.timeoutIntervalForRequest = 5
             configuration.timeoutIntervalForResource = 15
-            configuration.httpShouldSetCookies = true
             configuration.httpCookieAcceptPolicy = .always
             configuration.httpCookieStorage = HTTPCookieStorage.shared
         }
+        // Cookies são tratados somente após resposta não redirecionada do destino fixo.
+        configuration.httpShouldSetCookies = false
+        configuration.urlCache = nil
         self.cookieStorage = configuration.httpCookieStorage
         self.cloudSession = URLSession(configuration: configuration, delegate: CloudDelegate(), delegateQueue: nil)
 
@@ -614,7 +616,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         request: URLRequest,
         localURL: URL
     ) {
-        guard let targetURL = resolveCloudAPIURL(for: localURL) else {
+        guard let targetURL = resolveCloudAPIURL(for: localURL), matchesCloudAPIBase(targetURL) else {
             deliverOfflineAPIResponse(to: task, taskId: taskId, url: localURL)
             return
         }
@@ -634,7 +636,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         }
 
         if let storage = cookieStorage,
-           let cookies = storage.cookies(for: targetURL),
+           let cookies = storage.cookies(for: targetURL)?.filter({ $0.name == "jogo_sessao" }),
            !cookies.isEmpty {
             let cookieHeaders = HTTPCookie.requestHeaderFields(with: cookies)
             for (name, value) in cookieHeaders {
@@ -669,7 +671,8 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
             guard self.isTaskActive(taskId) else { return }
 
             guard error == nil, let httpResponse = response as? HTTPURLResponse,
-                  !(300..<400).contains(httpResponse.statusCode) else {
+                  !(300..<400).contains(httpResponse.statusCode),
+                  let responseURL = httpResponse.url, self.matchesCloudAPIBase(responseURL) else {
                 self.deliverOfflineAPIResponse(to: task, taskId: taskId, url: localURL)
                 return
             }
@@ -681,13 +684,14 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
                 guard let key = rawKey as? String else { continue }
                 let value = String(describing: rawValue)
                 rawResponseHeaders[key] = value
-                if !Self.skippedResponseHeaders.contains(key.lowercased()) {
+                if !Self.skippedResponseHeaders.contains(key.lowercased()) && !key.lowercased().hasPrefix("cf-access-") {
                     responseHeaders[key] = value
                 }
             }
             if let storage = self.cookieStorage {
                 let cookieURL = httpResponse.url ?? targetURL
                 let cookies = HTTPCookie.cookies(withResponseHeaderFields: rawResponseHeaders, for: cookieURL)
+                    .filter { $0.name == "jogo_sessao" }
                 if !cookies.isEmpty {
                     storage.setCookies(cookies, for: cookieURL, mainDocumentURL: cookieURL)
                 }
