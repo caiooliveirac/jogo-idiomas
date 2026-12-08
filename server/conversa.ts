@@ -11,6 +11,7 @@ import { fichasDaCidade } from '../src/core/conversa/ficha-derivada.ts'
 import { CURRICULOS } from '../src/content/curriculo/index.ts'
 import { REGRAS_VERSAO } from '../src/core/conversa/prompt.ts'
 import { PRECO_HAIKU_55 } from '../src/core/conversa/resposta.ts'
+import { criarVerificadorAccess } from './access.ts'
 import { criarApp } from './app.ts'
 import { criarArmazem } from './armazem.ts'
 import { criarAssistenteModelo, criarModelo, type ConfigModelo } from './modelo.ts'
@@ -48,6 +49,13 @@ const registrar = (linha: Record<string, unknown>) => {
   try { appendFileSync(join(LOG, `${hoje()}.jsonl`), JSON.stringify({ t: Date.now(), ...linha }) + '\n') } catch { /* log não derruba */ }
 }
 
+// Identidade Cloudflare Access (opcional): sem ACCESS_TEAM_DOMAIN ou ACCESS_AUD, fica inativo e ignora o header.
+const access = criarVerificadorAccess({
+  teamDomain: env.ACCESS_TEAM_DOMAIN,
+  aud: env.ACCESS_AUD,
+  certsUrl: env.ACCESS_CERTS_URL,
+  serviceTokens: env.ACCESS_SERVICE_TOKENS,
+})
 const apiKey = env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY
 const clienteAnthropic = apiKey ? new Anthropic({ apiKey, ...(env.CONVERSA_BASE_URL ? { baseURL: env.CONVERSA_BASE_URL } : {}) }) : null
 const cfgModelo: ConfigModelo = {
@@ -61,10 +69,11 @@ const cfgModelo: ConfigModelo = {
 
 const app = criarApp({
   armazem: criarArmazem(DADOS),
+  access,
   // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (as mesmas que o jogo monta).
   mundo: { fichas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, fichasDaCidade(c.content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs)])), percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
   agora: Date.now,
-  info: { modelo, raciocinio, esforco: env.CONVERSA_ESFORCO ?? 'low', pensamento: env.CONVERSA_PENSAMENTO ?? (raciocinio ? 'adaptive' : 'disabled'), regras: REGRAS_VERSAO, apiConfigurada: Boolean(apiKey), base: env.CONVERSA_BASE_URL ? 'compatível' : 'anthropic' },
+  info: { modelo, raciocinio, esforco: env.CONVERSA_ESFORCO ?? 'low', pensamento: env.CONVERSA_PENSAMENTO ?? (raciocinio ? 'adaptive' : 'disabled'), regras: REGRAS_VERSAO, apiConfigurada: Boolean(apiKey), base: env.CONVERSA_BASE_URL ? 'compatível' : 'anthropic', accessAtivo: access.ativo() },
   modelo: clienteAnthropic ? criarModelo(cfgModelo, clienteAnthropic) : async () => null,
   assistenteModelo: clienteAnthropic ? criarAssistenteModelo(cfgModelo, clienteAnthropic) : async () => null,
   // Voz dos moradores: ELEVENLABS_API_KEY no mesmo arquivo de ambiente (só permissão de Text to Speech).

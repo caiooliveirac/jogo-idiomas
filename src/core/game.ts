@@ -10,7 +10,7 @@ import { ELO_NOME, ELOS, eloConfirmado, eloDe, ehFlagDeElo, flagDeElo, pontosDem
 import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, LevelTuning, Line, MotifCue, Vec, Word } from './types.ts'
-import { dist, distToPath, moveToward, trilhaDoMapa, walkingRoute, type MapData } from './map.ts'
+import { dist, distToPath, isBlocked, moveToward, trilhaDoMapa, walkingRoute, type MapData } from './map.ts'
 import { misturar, rotinaRonda, type EstadoRotina } from './ronda.ts'
 import { trabalhoRotina } from './trabalho.ts'
 import { sementeDe } from './comportamento.ts'
@@ -27,7 +27,7 @@ import {
 } from './vocab.ts'
 import {
   applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, sanitizeTheoFlags, scoreEvidence,
-  type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
+  normalizarPosicaoSalva, type PosicaoSalva, type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
   applyStoryletConsequences, cloneNpcMemoryMap, effectiveChoiceCost, emptyNpcMemory, expandClueAliases,
@@ -239,6 +239,7 @@ export interface Memory {
   now?: number
   /** Relógio do mundo salvo (ms de calendário do jogo); sem ele, começa em `now`. */
   relogio?: number
+  posicao?: PosicaoSalva
   /** Instante real da sessão anterior (para as boas-vindas de quem sumiu). */
   ultimaSessao?: number
 }
@@ -321,13 +322,16 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
         ?? (memory.interiors as Record<string, SavedCityInteriors>)[city.id.trim().toLowerCase()]
     : undefined
   const restoredInterior = restoreInteriorSession(map, rawCityInteriors)
+  const posicao = normalizarPosicaoSalva(memory.posicao)
+  const exterior = posicao?.cidade === cityKey && !isBlocked(map, posicao)
+    ? { x: posicao.x, z: posicao.z } : { ...map.anchors.start }
   const g: Game = {
     city, map, rpg,
     path: [],
     racePath: [],
     state: {
       level, phase: 'explorar', t: 0,
-      player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], posAtividade: {}, workClock: 0,
+      player: restoredInterior.player ?? exterior, target: null, route: [], posAtividade: {}, workClock: 0,
       rotinaFase: faseDeEntrada(clockBase, memory.relogio ?? clockBase), npcPausa: {}, conversaCom: null,
       boat: 'antes', node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
       boats: [], carrying: false, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,

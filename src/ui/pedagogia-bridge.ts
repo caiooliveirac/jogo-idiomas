@@ -297,6 +297,8 @@ export function captureMemory(
   choiceReasons?: ReadonlyMap<string, ChoiceReason>,
 ) {
   mem.hero = g.state.hero
+  const exterior = g.state.interior?.returnAt ?? g.state.player
+  mem.posicao = { cidade: g.city.id, x: exterior.x, z: exterior.z }
   mem.level = g.state.level
   mem.profile = g.state.profile
   mem.vocab = g.state.vocab
@@ -397,6 +399,7 @@ export function resetCityVisit(
 ): SavedState {
   const next = migrate(saveV(mem))
   const key = cityId.trim().toLowerCase()
+  if (next.posicao?.cidade === key) delete next.posicao
   const previous = next.progresso[key]
   const prevWorld = next.world?.[key]
   const content = Object.values(world.cities).find(c => c.content.id === key)?.content

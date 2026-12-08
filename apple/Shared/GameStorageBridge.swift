@@ -12,10 +12,52 @@ struct GameAppConfig {
     let versao: String
     let bundleId: String
     let cloudAPIBase: String?
+    let accessClientId: String?
+    let accessClientSecret: String?
+
+    init(
+        plataforma: String,
+        perfil: String,
+        versao: String,
+        bundleId: String,
+        cloudAPIBase: String? = nil,
+        accessClientId: String? = nil,
+        accessClientSecret: String? = nil
+    ) {
+        self.plataforma = plataforma
+        self.perfil = perfil
+        self.versao = versao
+        self.bundleId = bundleId
+        self.cloudAPIBase = Self.parseOptionalInfoValue(cloudAPIBase)
+        self.accessClientId = Self.parseOptionalInfoValue(accessClientId)
+        self.accessClientSecret = Self.parseOptionalInfoValue(accessClientSecret)
+    }
+
+    /// Normaliza valores do Info.plist, ignorando vazios, quebras de linha e placeholders `$(...)` não expandidos.
+    static func parseOptionalInfoValue(_ raw: String?) -> String? {
+        guard let value = raw else { return nil }
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              !trimmed.contains("\r"),
+              !trimmed.contains("\n"),
+              !trimmed.contains("$("),
+              !trimmed.contains("${") else {
+            return nil
+        }
+        return trimmed
+    }
 
     static func fromMainBundle() -> GameAppConfig {
-        let info = Bundle.main.infoDictionary ?? [:]
+        fromInfoDictionary(
+            Bundle.main.infoDictionary ?? [:],
+            bundleIdentifier: Bundle.main.bundleIdentifier
+        )
+    }
 
+    static func fromInfoDictionary(
+        _ info: [String: Any],
+        bundleIdentifier: String? = nil
+    ) -> GameAppConfig {
         #if os(macOS)
         let defaultPlatform = "macos"
         let defaultProfile = "desktop"
@@ -26,23 +68,22 @@ struct GameAppConfig {
         let defaultBundleId = "br.com.mnrs.idiomas.jogo.ios"
         #endif
 
-        let plataforma = (info["JOGO_PLATFORM"] as? String)
-            .flatMap { $0.isEmpty ? nil : $0 } ?? defaultPlatform
-        let perfil = (info["JOGO_PROFILE"] as? String)
-            .flatMap { $0.isEmpty ? nil : $0 } ?? defaultProfile
-        let versao = (info["CFBundleShortVersionString"] as? String)
-            .flatMap { $0.isEmpty ? nil : $0 } ?? "1.0.0"
-        let bundleId = Bundle.main.bundleIdentifier
-            .flatMap { $0.isEmpty ? nil : $0 } ?? defaultBundleId
-        let cloudAPIBase = (info["JOGO_CLOUD_API_BASE"] as? String)
-            .flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+        let plataforma = Self.parseOptionalInfoValue(info["JOGO_PLATFORM"] as? String) ?? defaultPlatform
+        let perfil = Self.parseOptionalInfoValue(info["JOGO_PROFILE"] as? String) ?? defaultProfile
+        let versao = Self.parseOptionalInfoValue(info["CFBundleShortVersionString"] as? String) ?? "1.0.0"
+        let bundleId = Self.parseOptionalInfoValue(bundleIdentifier) ?? defaultBundleId
+        let cloudAPIBase = Self.parseOptionalInfoValue(info["JOGO_CLOUD_API_BASE"] as? String)
+        let accessClientId = Self.parseOptionalInfoValue(info["JOGO_ACCESS_CLIENT_ID"] as? String)
+        let accessClientSecret = Self.parseOptionalInfoValue(info["JOGO_ACCESS_CLIENT_SECRET"] as? String)
 
         return GameAppConfig(
             plataforma: plataforma,
             perfil: perfil,
             versao: versao,
             bundleId: bundleId,
-            cloudAPIBase: cloudAPIBase
+            cloudAPIBase: cloudAPIBase,
+            accessClientId: accessClientId,
+            accessClientSecret: accessClientSecret
         )
     }
 }
@@ -56,6 +97,7 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
     static let schemeName = GameSchemeHandler.scheme
     static let apiBasePath = GameSchemeHandler.apiPathPrefix
     static let flushEventName = "jogo:flush-dados"
+    static let appActiveEventName = "jogo:app-ativo"
     static let fileName = "dados-locais-v1.json"
     static let schemaVersion = 1
 
@@ -190,6 +232,7 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
     }
 
     func makeBootstrapUserScript() -> WKUserScript {
+        // Segurança: nunca incluir accessClientId nem accessClientSecret em window.__JOGO_APP__.
         let appInfo: [String: Any] = [
             "plataforma": config.plataforma,
             "perfil": config.perfil,
