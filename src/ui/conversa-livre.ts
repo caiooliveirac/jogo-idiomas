@@ -37,8 +37,11 @@ export interface DepsConversaLivre {
   enredo?(npc: string): string
   assuntos?(npc: string): string[]
   revisar(lang: string): string[]
-  /** Aplica no jogo (vocab, elo, itens) e persiste o save local. */
-  aoResultado(r: ResultadoTurno, ficha: Ficha): void
+  /**
+   * Aplica no jogo (vocab, elo, itens, cena que a conversa fechou) e persiste o save local. Recebe o que o
+   * jogador disse e por onde; pode devolver uma linha para mostrar na conversa ("a cena aconteceu").
+   */
+  aoResultado(r: ResultadoTurno, ficha: Ficha, turno: { entrada: string; canal: 'escrita' | 'fala' }): string | void
   aoFechar(): void
   /** A conta no aparelho (ui/conta.ts): espelho da partida, fila de envio e sincronia. */
   conta: Conta
@@ -226,7 +229,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       })
     }
 
-    const mostrar = (r: ResultadoTurno, enviadoEm?: number) => {
+    const mostrar = (r: ResultadoTurno, entrada = '', falado = false, enviadoEm?: number) => {
       const rp = r.resposta
       const bloco = document.createElement('div')
       bloco.className = 'cl-npc'
@@ -244,7 +247,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       ajudaAberta = false
       sugEl.hidden = true
       status.textContent = r.metricas.origem === 'local' ? 'sem conexão: conversa local (fica guardada)' : ''
-      d.aoResultado(r, ficha)
+      const aviso = d.aoResultado(r, ficha, { entrada, canal: falado ? 'fala' : 'escrita' })
+      if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p); falas.scrollTop = falas.scrollHeight }
       if (rp.acao === 'despedir') status.textContent = 'a conversa terminou (pode continuar se quiser)'
     }
 
@@ -284,7 +288,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.append(meu)
       input.value = ''
       status.textContent = '…'
-      try { mostrar(await turno(pedido(t, falado)), enviadoEm) } finally { ocupado = false; if (!continua) input.focus() }
+      try { mostrar(await turno(pedido(t, falado)), t, falado, enviadoEm) } finally { ocupado = false; if (!continua) input.focus() }
     })
     // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
     const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!

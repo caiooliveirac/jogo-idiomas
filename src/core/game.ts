@@ -131,6 +131,8 @@ export interface State {
   memoryRevision: number
   /** Respostas dadas em cenas desde a última coleta (não persiste): o Caderno as lê contra o currículo. */
   cenas?: CenaRegistrada[]
+  /** Passo em que está a cena que a conversa livre vem fechando, por morador (conversa/cena.ts; não persiste). */
+  cenaLivre?: Record<string, string>
   /** Palavras explicitamente salvas por desafio nesta sessão. */
   savedByChallenge: Record<string, string[]>
   /** Memória persistível por NPC (afinidade, tags, desconto/preço, pistas, concluídos). */

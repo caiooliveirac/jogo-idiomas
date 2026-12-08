@@ -4,9 +4,10 @@
 // Nada aqui é roteiro: é contexto. Quem escreve a fala é o modelo; quem fecha capítulo continua sendo o jogo.
 import { lerCaderno } from '../caderno.ts'
 import { has, type Game } from '../game.ts'
+import { cenaPendente } from './cena.ts'
 
 /** Texto curto (português) para o contexto do turno; '' quando o morador não tem história com o jogador. */
-export function enredoDoMorador(g: Game, npcId: string, teto = 380): string {
+export function enredoDoMorador(g: Game, npcId: string, teto = 400): string {
   const s = g.state, city = g.city
   const npc = city.npcs.find(n => n.id === npcId)
   if (!npc) return ''
@@ -21,6 +22,9 @@ export function enredoDoMorador(g: Game, npcId: string, teto = 380): string {
   if (caps.length > 1 || vividos.length) partes.push(`Capítulos da história dele já vividos com o jogador: ${vividos.length} de ${caps.length}.`)
   const falas = vividos.slice(-2).map(c => gist(c.node)).filter(Boolean)
   if (falas.length) partes.push(`Cenas vividas (o que ele disse nelas): ${falas.map(f => `«${f}»`).join('; ')}.`)
+  // Cena pendente que a conversa pode fechar (cena.ts): o modelo cria a situação; a frase é do jogador.
+  const pendente = cenaPendente(g, npcId)
+  if (pendente) partes.push(`Cena que ainda não aconteceu entre vocês: o jogo espera que ele consiga dizer algo como ${pendente.certas.slice(0, 2).map(c => `«${c.pt}»`).join(' ou ')}. Crie a situação para isso; não dê a frase pronta.`)
   // Fios abertos do caderno: primeiro os que falam deste morador.
   const citado = (t: string) => t.toLowerCase().includes(nome.toLowerCase())
   const abertos = lerCaderno(city.fios ?? [], c => has(s, c)).filter(f => f.atual)
