@@ -41,7 +41,9 @@ const bishweesh: Licao[] = [
   { secao: modulo(9, 2), can: [['falar-de-gostos', 'fe', 'Dar presentes e dizer do que gosta ou não', ['بحب…', 'مابحبش…'], ['baḥibb…', 'mabaḥibbiš…']]] },
   { secao: modulo(10, 1), can: [['pedir-servico', 'fe', 'Pedir serviço: táxi, reserva de trem', ['عايز أروح…', 'تذكرة'], ['ʿāyiz arūḥ…', 'tazkara'], true]],
     gram: [['futuro-ha', 'حـ + presente: futuro (حروح)', ['ح'], ['ḥa-']]] },
-  { secao: modulo(10, 2), can: [['pedir-comida', 'fe', 'Pedir comida no restaurante', ['عايز طبق كشري', 'الحساب لو سمحت'], ['ʿāyiz ṭabaʾ kušari', 'il-ḥisāb law samaḥt'], true]] },
+  { secao: modulo(10, 2), can: [['pedir-comida', 'fe', 'Pedir comida no restaurante',
+    ['عايز طبق كشري', 'الحساب لو سمحت', 'عايز شاي', 'عايزة شاي', '… لو سمحت'],
+    ['ʿāyiz ṭabaʾ kušari', 'il-ḥisāb law samaḥt', 'ʿāyiz šāy', 'ayiz shay', 'ayiz shai', 'aayiz shay', 'aayiz shai', 'ayza shay', 'ayza shai', '… law samaḥt', '… law samaht', '… law sama7t'], true]] },
 ]
 
 // Alif Baa 3ª ed.: letras por unidade, conforme o sumário.
@@ -103,11 +105,14 @@ const lexCairo: [string, string[], string, number, string][] = [
   ['دوا', ['dawa'], 'remédio', 17, 'conversa livre · farmácia do Dr. Tarek na calçada leste'],
   ['روشتة', ['rōšitta', 'roshitta', 'roshetta', 'rosheta', 'roshita'], 'receita', 18, 'conversa livre · farmácia do Dr. Tarek na calçada leste'],
   ['مية', ['mayya', 'maiya'], 'água', 19, 'conversa livre · farmácia do Dr. Tarek na calçada leste'],
+  // #790: chá vendido na ahwa do ʿAmm Sayyid. 'šāy' normaliza para 'say' (3 letras, descartado pelo piso 4 do motor);
+  // 'shay' e 'shai' (4 letras) cobrem a transliteração realista sem colisão com palavras portuguesas ou inglesas.
+  ['شاي', ['šāy', 'shay', 'shai'], 'chá', 20, 'conversa livre · ahwa do ʿAmm Sayyid'],
 ]
 
 export const curriculoArz: CurriculoIdioma = {
   lang: 'arz',
-  versao: 'arz-2026.12.4',
+  versao: 'arz-2026.12.5',
   cidade: 'cairo',
   fontes: [
     { id: 'kallimni-bishweesh', obra: "Kallimni 'Arabi Bishweesh: A Beginners' Course in Spoken Egyptian Arabic 1 (Samia Louis)", edicao: 'ISBN 978-977-416-220-6, fev. 2011 (página da editora)', editora: 'The American University in Cairo Press', ano: 2011, url: 'https://aucpress.com/9789774162206/kallimni-arabi-bishweesh/', papel: 'progressão do egípcio falado: 10 módulos × 2 tópicos; série segue para Kallimni ʿArabi e níveis acima' },

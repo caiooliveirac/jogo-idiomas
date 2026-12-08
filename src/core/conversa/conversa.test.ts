@@ -431,10 +431,14 @@ describe('#789: casamento de formas em mandarim, pedido local não latino e reso
       r: resp({ acao: 'oferecer_item', item: 'shai', resolveu: ['arz.can.pedir-comida'] }),
       m: { modelo: 'x', latenciaMs: 1, entrada: 10, saida: 5, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' },
     })
-    // Em escrita árabe nativa (sem forma literal de arz.can.pedir-comida no currículo atual), resolveu valida a venda.
+    // Em escrita árabe nativa sem nenhuma forma literal exigida pela oferta, é o resolveu do modelo que valida a venda.
+    const fraseSemForma = 'ممكن كوباية من فضلك'
+    const achados = acharItens('arz', itensArz, fraseSemForma)
+    expect(achados).not.toContain('arz.can.pedir-comida')
+    expect(achados).not.toContain('arz.lex.شاي')
     const ok = await processarTurno(
       partidaVazia(),
-      ped('t-789-res-ok', 'ممكن كوباية شاي من فضلك', { cidade: 'cairo', npc: 'sayyid', dinheiro: 500 }),
+      ped('t-789-res-ok', fraseSemForma, { cidade: 'cairo', npc: 'sayyid', dinheiro: 500 }),
       { fichas: FICHAS.cairo, percurso: PERCURSOS.arz, itens: itensArz, agora: 1_800_000_000_000, modelo: modeloResolve },
     )
     expect(ok.venda).toEqual({ item: 'shai', preco: 150, pt: 'copo de chá' })

@@ -45,7 +45,8 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const lat = arz ? normalizarLatino(e.entrada) : ''
   const latRe = (re: RegExp) => arz && re.test(lat)
   // Objeto à vista citado em latim via romanização do item `arz.lex.<lema>` (shanta, mooz, gineh…).
-  const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => contemPalavras(e.entrada, r)))
+  // #790: piso de 4 letras (como `formasDe` no motor) evita que 'šāy' → 'say' case a palavra inglesa 'say'.
+  const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => normalizarLatino(r).trim().length >= 4 && contemPalavras(e.entrada, r)))
   // Objeto em escrita árabe dentro de UMA palavra (com artigo/preposição: الشنطة، بالكيلو; com sufixo: شنطتي، كراستك).
   // #552: por palavra com clíticos (ehFormaAr), não por substring: "الجامعة" não é جامع, "أهمية"/"كمية" não são مية.
   const palavrasEntrada = arz ? palavrasAr(e.entrada) : []
@@ -85,7 +86,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // #563, #680, #789: pedido (latino e não latino) avaliado antes do agradecimento e do ramo de objetos,
   // para que pedidos com cortesia ("Un croissant, merci", "我要一碗泡馍，谢谢", "عايز شاي، شكرا", "だんごをください、ありがとう")
   // e pedidos citando o item ("我要一碗泡馍", "عايز شاي", "だんごをください") proponham a venda.
-  const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, e.entrada, latino, e.itens) : null
+  const pedido = f.oferece?.length && !arNaoEntendi ? pedidoLocal(f, t, crua, e.entrada, latino, e.itens) : null
   const frOi = fr && diz('Bonsoir', 'Coucou')
   // #680/#683: inglês de Dublin, estritamente isolado a `en` (não toca de/fr/ja/zh/arz).
   // "Cheers" funciona como agradecimento sem pedido ativo e como despedida com marcador de saída ("Cheers, bye", "Cheers then").
@@ -314,10 +315,12 @@ function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string
     if (t.includes('什么') || t.includes('多少钱') || / (?:shen ?me|duo ?shao) /.test(zhLat)) return null
     if (t.includes('不要') || / bu ?yao /.test(zhLat) || /你要.*吗/.test(t) || / ni ?yao .* ma /.test(zhLat)) return null
   } else if (lang === 'arz') {
-    if (palavraAr('ايه', 'ايش', 'بكام', 'كام')
-      || ['eh da', 'eh de', 'ey da', 'eih da', 'eh di', 'da eh', 'di eh', 'bikam', 'bekam', 'bkam', 'kam'].some(x => contemPalavras(entrada, x))) return null
-    if (palavraAr('مش عايز', 'مش عايزه', 'مش عاوز', 'مش عاوزه')
-      || arLatRe(/ m[aei]?sh? 3?(?:a+y[ie]?z|aw[ie]?z)(?:a|ah|eh)? /)) return null
+    if ((/[?؟]/.test(entrada) && !palavraAr('ممكن') && !arLatRe(/ m[ou]mk[ie]n /))
+      || palavraAr('ايه', 'ايش', 'بكام', 'كام', 'فين', 'مين', 'ليه', 'امتى')
+      || ['eh da', 'eh de', 'ey da', 'eih da', 'eh di', 'da eh', 'di eh', 'bikam', 'bekam', 'bkam', 'kam'].some(x => contemPalavras(entrada, x))
+      || arLatRe(/ (?:b[ie]?kam|kam|f[ei]+n|m[ie]+n|leh) /)) return null
+    if (palavraAr('مش', 'مفيش', 'بلاش', 'لا')
+      || arLatRe(/ (?:m[aei]?sh?|maf[ie]+sh|balash|la2?) /)) return null
   } else {
     if (t.includes('なんですか') || t.includes('何ですか') || t.includes('ですか') || t.includes('いくら')) return null
     if (t.includes('ないで') || t.includes('いりません') || t.includes('要りません') || t.includes('いらない') || t.includes('要らない')
@@ -328,8 +331,10 @@ function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string
     if (lang === 'arz') {
       const g = grafiaAr(ob.orig)
       if (g.includes(' ') ? arEsp.includes(` ${g} `) : arPalavras.some(p => ehFormaAr(p, g))) return true
-      if (itens.find(i => i.id === `arz.lex.${ob.orig}`)?.romanizacao?.some(r => contemPalavras(entrada, r))) return true
-      return Boolean(ob.rom && (contemPalavras(entrada, ob.rom) || contemPalavras(entrada, romArz(ob.rom))))
+      // #790: piso de 4 letras (como `formasDe` no motor) evita que 'šāy' → 'say' case a palavra inglesa 'say'.
+      if (itens.find(i => i.id === `arz.lex.${ob.orig}`)?.romanizacao?.some(r => normalizarLatino(r).trim().length >= 4 && contemPalavras(entrada, r))) return true
+      return Boolean(ob.rom && ((normalizarLatino(ob.rom).trim().length >= 4 && contemPalavras(entrada, ob.rom))
+        || (romArz(ob.rom).length >= 4 && contemPalavras(entrada, romArz(ob.rom)))))
     }
     if (lang === 'zh') {
       return citaObjetoNativo(t, entrada, ob, 'zh', itens)
@@ -359,7 +364,7 @@ function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string
     for (const lx of itens.filter(i => i.id.includes('.lex.') && o.exige.includes(i.id))) {
       if (lang === 'arz') {
         if (lx.formas?.some(x => { const g = grafiaAr(x); return g.includes(' ') ? arEsp.includes(` ${g} `) : arPalavras.some(p => ehFormaAr(p, g)) })) return true
-        if (lx.romanizacao?.some(r => contemPalavras(entrada, r))) return true
+        if (lx.romanizacao?.some(r => normalizarLatino(r).trim().length >= 4 && contemPalavras(entrada, r))) return true
       } else if (lang === 'zh') {
         if (lx.formas?.some(x => [...x].length === 1 ? entrada.includes(x) : t.includes(normalizar('zh', x)))) return true
         if (lx.romanizacao?.some(r => t.includes(normalizar('zh', r)) && (!tonsZh || pinyinCompativel(entrada, r)))) return true
@@ -396,12 +401,12 @@ function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string
       || casaPinyin(/ yi ?ge /, 'yí gè')
       || casaPinyin(/ yi ?fen /, 'yí fèn')
   } else if (lang === 'arz') {
-    pedeDireto = palavraAr('عايز', 'عايزه', 'عاوز', 'عاوزه', 'لو سمحت', 'لو سمحتي', 'من فضلك', 'من فضلكي')
+    pedeDireto = palavraAr('عايز', 'عايزه', 'عاوز', 'عاوزه', 'لو سمحت', 'لو سمحتي', 'من فضلك', 'من فضلكي', 'هات', 'هاتلي', 'اديني')
       || arLatRe(/ 3?(?:a+y[ie]?z|aw[ie]?z)(?:a|ah|eh)? /)
       || arLatRe(/ l[ao]?w sama[7h]t[iy]? /)
       || arLatRe(/ m[ie]n fadl[aei]k /)
-    pedeComItem = palavraAr('ممكن', 'واحد', 'اتنين', 'كوبايه')
-      || arLatRe(/ (?:m[ou]mk[ie]n|wa[7h][ei]d|[ei]tn[aei]+n|k[ou]b+ay+(?:a|ah|et|at)) /)
+    pedeComItem = palavraAr('ممكن', 'واحد', 'واحده', 'اتنين', 'كوبايه')
+      || arLatRe(/ (?:m[ou]mk[ie]n|wa[7h][ei]d[ae]?|[ei]tn[aei]+n|k[ou]b+a+y+(?:a|ah|et|at)) /)
   } else {
     pedeDireto = t.includes('ください') || t.includes('下さい')
       || t.includes('おねがいします') || t.includes('お願いします')

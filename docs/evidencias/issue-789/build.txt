@@ -3,7 +3,7 @@
 > node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs && vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts
 
 manifesto de vozes: 6808 clipes de 6 cidades → public/voz/manifest.json
-assets mobile: 147 ativos (115 geradas, 0 em cache, 0 removidas, encoder=convert, 13356 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
+assets mobile: 147 ativos (0 geradas, 115 em cache, 0 removidas, 752 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
 [36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
 transforming...
 ✓ 371 modules transformed.
@@ -11,8 +11,8 @@ rendering chunks...
 computing gzip size...
 dist/index.html                           52.80 kB │ gzip:  12.57 kB
 dist/assets/main-DbNtXWvC.css             41.22 kB │ gzip:   9.63 kB
-dist/assets/calibracao-ui-Bld4oE06.js      2.47 kB │ gzip:   1.41 kB
-dist/assets/index-BrXXst0e.js              8.22 kB │ gzip:   3.74 kB
+dist/assets/calibracao-ui-DiYA9yvL.js      2.47 kB │ gzip:   1.41 kB
+dist/assets/index-B3nUCC8L.js              8.22 kB │ gzip:   3.74 kB
 dist/assets/zh-a1-v9TBZzuT.js             35.06 kB │ gzip:  14.07 kB
 dist/assets/vi-a1-BpYEkI8z.js             39.05 kB │ gzip:  14.51 kB
 dist/assets/vi-a2-CWZEYPN5.js             41.37 kB │ gzip:  15.94 kB
@@ -64,8 +64,8 @@ dist/assets/de-a1-BZ4E3Rb9.js             78.84 kB │ gzip:  27.84 kB
 dist/assets/es-a2-CD_zdA1U.js             79.03 kB │ gzip:  27.75 kB
 dist/assets/ru-a1-uJYzmfAG.js             83.28 kB │ gzip:  27.53 kB
 dist/assets/three-Pv4ajw7Y.js            794.93 kB │ gzip: 224.93 kB
-dist/assets/input-D2hpfUAW.js          1,457.78 kB │ gzip: 465.44 kB
-dist/assets/main-BoJnfFK5.js           2,046.46 kB │ gzip: 597.27 kB
+dist/assets/input-B3R-roz4.js          1,457.78 kB │ gzip: 465.44 kB
+dist/assets/main-CVJnSfGb.js           2,047.04 kB │ gzip: 597.51 kB
 
 [33m[plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 900 kB after minification. Consider:
@@ -74,7 +74,7 @@ dist/assets/main-BoJnfFK5.js           2,046.46 kB │ gzip: 597.27 kB
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
 [39m
-[32m✓ built in 1.32s[39m
+[32m✓ built in 1.63s[39m
 [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
   - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
@@ -85,6 +85,6 @@ rendering chunks...
 computing gzip size...
 dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:     0.39 kB
 dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:    34.90 kB
-dist-server/conversa.mjs             4,331.19 kB │ gzip: 1,023.12 kB
+dist-server/conversa.mjs             4,332.03 kB │ gzip: 1,023.35 kB
 
-[32m✓ built in 429ms[39m
+[32m✓ built in 450ms[39m
