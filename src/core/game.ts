@@ -124,6 +124,8 @@ export interface State {
   boatCue: boolean
   /** Mudanças persistíveis, inclusive quando não há eventos de XP. */
   memoryRevision: number
+  /** Respostas dadas em cenas desde a última coleta (não persiste): o Caderno as lê contra o currículo. */
+  cenas?: CenaRegistrada[]
   /** Palavras explicitamente salvas por desafio nesta sessão. */
   savedByChallenge: Record<string, string[]>
   /** Memória persistível por NPC (afinidade, tags, desconto/preço, pistas, concluídos). */
@@ -412,7 +414,23 @@ function recordAssist(g: Game, assist: Assist, challengeId = activeChallenge(g)?
   if (challengeId) addAssist(g.state.challengeAssists[challengeId] ??= [], assist)
 }
 
+/** Uma resposta do jogador numa cena: o texto, como entrou (toque, teclado, voz) e com que ajuda. */
+export interface CenaRegistrada {
+  t: number
+  cena: string
+  npc: string
+  texto: string
+  entrada: 'escolha' | 'escrita' | 'fala'
+  /** Variante autoral não exibida, escrita ou dita pelo jogador (produção própria). */
+  producao: boolean
+  ok: boolean
+  assists: string[]
+}
+
 export interface RecordEvidenceMeta {
+  /** O que o jogador escolheu ou produziu, e por onde entrou; com isso a resposta vai para `state.cenas`. */
+  texto?: string
+  entrada?: CenaRegistrada['entrada']
   /** Palavra-alvo (`vocab:de:tüte`), nó (`freiburg:hug_dia`) ou desafio (`ev.challengeId`). */
   alvo?: string
   /** Cena/nó associado para o controle de intervalo por cena (`historico`); omitido em vocabulário e desafios fora de diálogo. */
@@ -437,6 +455,13 @@ function nomeIdioma(lang: string): string {
 export function recordEvidence(g: Game, ev: Evidence, meta?: RecordEvidenceMeta): boolean {
   const s = g.state
   s.evidence.push(ev)
+  if (meta?.texto) {
+    if ((s.cenas ??= []).length >= 50) s.cenas.shift()
+    s.cenas.push({
+      t: ev.t, cena: meta.cena ?? s.node ?? '', npc: s.talking ?? '', texto: meta.texto, entrada: meta.entrada ?? 'escolha',
+      producao: Boolean(ev.producaoPropria), ok: ev.ok, assists: ev.assists.filter(a => a !== 'nenhuma'),
+    })
+  }
   const sc = scoreEvidence(ev)
   const lang = ev.lang.trim().toLowerCase()
   let contouElo = false
@@ -844,6 +869,8 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     cena: nodeId ?? '?',
     frase: ownWords,
     palavras: ownWords ? palavrasAlvo(g, ownWords) : undefined,
+    texto: ownWords ?? choice.de,
+    entrada: ownWords ? input : 'escolha',
   }
   if (!choice.ok) {
     s.stats.mistakes++
@@ -1042,7 +1069,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
       ok: false, firstTry: s.nodeMistakes === 0 && !s.nodePriorAttempt, assists: [...s.nodeAssists], t: clock(s),
       modalidade: input === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: true,
       detalhe: `Resposta não reconhecida: "${text}"`,
-    })
+    }, { texto: text, entrada: input, cena: s.node ?? undefined })
     rememberAttempt(s)
     s.nodeMistakes++
     s.stats.mistakes++
