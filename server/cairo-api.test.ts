@@ -42,14 +42,22 @@ describe('Cairo (árabe egípcio) pela API (#517)', () => {
       expect(d.corpo.resultado.venda, npc).toBeNull()
     }
   })
-  it('só o ʿAmm Sayyid vende shai (150) pela API; sem a forma de pedir-comida o motor não confirma', async () => {
+  it('só o ʿAmm Sayyid vende shai (150) pela API (#790): pedidos citando chá confirmam; عايز isolado, negação, pergunta, português e saldo insuficiente recusam', async () => {
     const ap = (await subir())()
     await ap('POST', '/conta', {})
-    const a = await ap('POST', '/conversa/turno', ca('t-ca-sy-1', 'عايز', 'sayyid'))
-    expect(a.status).toBe(200)
-    expect(a.corpo.resultado.venda).toBeNull()
-    const b = await ap('POST', '/conversa/turno', ca('t-ca-sy-2', 'عايز طبق كشري', 'sayyid'))
-    expect(b.corpo.resultado.venda).toMatchObject({ item: 'shai', preco: 150 })
+    for (const [i, txt] of ['عايز شاي', 'عايزة شاي', 'شاي لو سمحت', 'واحد شاي', '3ayiz shay', 'عايز طبق كشري'].entries()) {
+      const r = await ap('POST', '/conversa/turno', ca(`t-ca-sy-ok-${i}`, txt, 'sayyid'))
+      expect(r.status, txt).toBe(200)
+      expect(r.corpo.resultado.venda, txt).toEqual({ item: 'shai', preco: 150, pt: 'copo de chá' })
+    }
+    for (const [i, txt] of ['عايز', 'مش عايز شاي', 'إيه ده؟ شاي؟', 'بكام الشاي؟', 'quero um chá'].entries()) {
+      const r = await ap('POST', '/conversa/turno', ca(`t-ca-sy-no-${i}`, txt, 'sayyid'))
+      expect(r.status, txt).toBe(200)
+      expect(r.corpo.resultado.venda, txt).toBeNull()
+    }
+    const pobre = await ap('POST', '/conversa/turno', { ...ca('t-ca-sy-pobre', 'عايز شاي', 'sayyid'), dinheiro: 100 })
+    expect(pobre.status).toBe(200)
+    expect(pobre.corpo.resultado.venda).toBeNull()
   })
   it('GET /conta/caderno?lang=arz devolve 200 com evidências arz.*', async () => {
     const ap = (await subir())()

@@ -45,7 +45,8 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const lat = arz ? normalizarLatino(e.entrada) : ''
   const latRe = (re: RegExp) => arz && re.test(lat)
   // Objeto à vista citado em latim via romanização do item `arz.lex.<lema>` (shanta, mooz, gineh…).
-  const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => contemPalavras(e.entrada, r)))
+  // #790: piso de 4 letras (como `formasDe` no motor) evita que 'šāy' → 'say' case a palavra inglesa 'say'.
+  const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => normalizarLatino(r).trim().length >= 4 && contemPalavras(e.entrada, r)))
   // Objeto em escrita árabe dentro de UMA palavra (com artigo/preposição: الشنطة، بالكيلو; com sufixo: شنطتي، كراستك).
   // #552: por palavra com clíticos (ehFormaAr), não por substring: "الجامعة" não é جامع, "أهمية"/"كمية" não são مية.
   const palavrasEntrada = arz ? palavrasAr(e.entrada) : []
@@ -92,6 +93,12 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // #791: japonês de Kyoto — pedido citando o item vende antes do ramo de objetos (mesmo regime do fr/en).
   // Sem direção própria era ensinado "だんごです。" e a venda nunca confirmava no modo local.
   const jaPedido = lang === 'ja' && f.oferece?.length ? pedidoLocalJa(f, t, crua, e.itens) : null
+  // #790: árabe egípcio do Cairo — pedido citando o item vende antes do ramo de objetos (indispensável sem t1).
+  const arNegacao = arz && (palavraAr('مش', 'مفيش', 'بلاش', 'لا') || latRe(/ (?:m[iea]?sh|maf[ie]+sh|balash|la2?) /))
+  const arPergunta = arz && (/[?؟]/.test(e.entrada) || arOque || palavraAr('بكام', 'كام', 'فين', 'مين', 'ليه', 'امتى') || latRe(/ (?:b[ie]kam|kam|f[ei]+n|m[ie]+n|leh) /))
+  const arPedido = arz && f.oferece?.length && !arNaoEntendi && !arNegacao && !arPergunta
+    ? pedidoLocalArz(f, arEsp, lat, citaObjetoAr, casaLexArz)
+    : null
   const enOque = en && diz('What is', "What's", 'Whats', 'What are', 'How do you say', 'What do you call')
   const enTchau = en && (diz('Goodbye', 'Bye', 'Bye bye', 'See you', 'See you later', 'See you soon', 'See ya', 'Take care', 'Have a good day', 'Have a nice day', 'Have a lovely day', 'Good night', 'Goodnight', 'Slán')
     || (diz('Cheers') && diz('then', 'later', 'mate', 'folks', 'off', 'gotta go', 'leaving')))
@@ -105,7 +112,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || enTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido && !jaPedido) {
+  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido && !jaPedido && !arPedido) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
@@ -127,7 +134,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || (latino ? citaObjetoLatino(t, o, lang, e.itens) : arz ? citaObjetoAr(o) : citaObjetoNativo(t, e.entrada, o, lang, e.itens))
     || casaLexArz(o)
     || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
-  const pedido = f.oferece?.length ? (pedidoLocal(f, t, crua, latino, e.itens) ?? jaPedido) : null
+  const pedido = f.oferece?.length ? (pedidoLocal(f, t, crua, latino, e.itens) ?? jaPedido ?? arPedido) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || enOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
@@ -179,7 +186,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
         : sorteio(L.obrigado, e.turno)
     return base({ fala: [fala], sentido: `pediu ${pedido.pt}`, assunto: 'pedido', acao: 'oferecer_item', item: pedido.item, sugestoes: sug })
   }
-  if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
+  if (f.oferece?.length && !arNegacao && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
   if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
@@ -294,6 +301,36 @@ function pedidoLocalJa(f: Ficha, t: string, crua: string, itens: readonly ItemCu
   if (citado) return { item: citado.item, nome: citado.item, pt: citado.pt }
   if (citados.length) return null
   if (f.oferece.length === 1) {
+    const o = f.oferece[0]
+    return { item: o.item, nome: o.item, pt: o.pt }
+  }
+  return null
+}
+
+/** Pedido árabe egípcio (só `arz`, #790): marcador de pedido (عايز/عايزة/لو سمحت/هات/اديني ou transliteração realista;
+ *  ou quantidade واحد/كوباية junto do item oferecido) vende antes do ramo de objetos. Negação, pergunta e português
+ *  nunca vendem; objeto diverso (ex.: عايز قهوة) não vende shai. */
+function pedidoLocalArz(
+  f: Ficha,
+  arEsp: string,
+  lat: string,
+  citaObjetoAr: (o: Ficha['objetos'][number]) => boolean,
+  casaLexArz: (o: Ficha['objetos'][number]) => boolean,
+): { item: string; nome: string; pt: string } | null {
+  if (f.lang !== 'arz' || !f.oferece?.length) return null
+  const temAr = (...xs: string[]) => xs.some(x => arEsp.includes(` ${grafiaAr(x)} `))
+  const pedeGeral = temAr('عايز', 'عايزه', 'لو سمحت', 'لو سمحتي', 'من فضلك', 'هات', 'هاتلي', 'اديني')
+    || / (?:3|ʿ)?a+y[ie]?z(?:a|ah|eh)? /.test(lat)
+    || / (?:law|lw) sama[7h]t[iy]? /.test(lat)
+    || / min fadl[aei]k /.test(lat)
+  const pedeComItem = temAr('واحد', 'واحده', 'اتنين', 'كوبايه')
+    || / (?:wa[7h][ie]d[ae]?|itn[ei]+n|kobb?a+y[ae]h?) /.test(lat)
+  if (!pedeGeral && !pedeComItem) return null
+  const citados = f.objetos.filter(o => citaObjetoAr(o) || casaLexArz(o))
+  const citado = f.oferece.find(o => citados.some(obj => o.exige.includes(`arz.lex.${obj.orig}`)))
+  if (citado) return { item: citado.item, nome: citado.item, pt: citado.pt }
+  if (citados.length) return null
+  if (pedeGeral && f.oferece.length === 1) {
     const o = f.oferece[0]
     return { item: o.item, nome: o.item, pt: o.pt }
   }

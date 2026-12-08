@@ -2,13 +2,13 @@
 
 Legenda e regras: [matriz.md](matriz.md).
 
-## arz · versão arz-2026.12.4 · cidade: cairo
+## arz · versão arz-2026.12.5 · cidade: cairo
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
 | `kallimni-bishweesh` | 35 | 27 | 5 | 2 | 1 |
 | `actfl-2024` | 3 | 0 | 0 | 0 | 3 |
-| `jogo-cairo` | 20 | 12 | 7 | 1 | 0 |
+| `jogo-cairo` | 21 | 13 | 7 | 1 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -43,7 +43,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `arz.licao.kallimni-bishweesh-10-01` kallimni-bishweesh · Módulo 10 · tópico 1 | A1 | 2 | 1 | — |
 | `arz.licao.kallimni-bishweesh-10-02` kallimni-bishweesh · Módulo 10 · tópico 2 | A1 | 1 | 1 | cairo/hoda_kushari, cairo/hoda_kushari_hisab, cairo/morador:sayyid, cairo/morador:hoda |
 | `arz.licao.actfl-2024-17` actfl-2024 · Speaking · Intermediate Low (p. 17) | A2 | 1 | 0 | — |
-| `arz.licao.jogo-cairo-00` jogo-cairo · mercado (planejado) | A2 | 20 | 19 | — |
+| `arz.licao.jogo-cairo-00` jogo-cairo · mercado (planejado) | A2 | 21 | 20 | — |
 | `arz.licao.actfl-2024-00` actfl-2024 · Listening · Novice/Intermediate | A1 | 2 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
@@ -82,7 +82,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `arz.can.falar-de-gostos` Dar presentes e dizer do que gosta ou não | A1 | kallimni-bishweesh · Módulo 9 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/hoda_kushari_hisab, cairo/lexicon, cairo/tarek_saydaliyya_shughl | cairo/hoda_kushari_hisab, cairo/morador:hoda | ouve e diz |
 | `arz.can.pedir-servico` Pedir serviço: táxi, reserva de trem | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · objetivo do tópico | ACTFL Novice High Speaking* | — | — | falta |
 | `arz.gram.futuro-ha` حـ + presente: futuro (حروح) | A1 | kallimni-bishweesh · Módulo 10 · tópico 1 · gramática 1 | — | cairo/ajuda, cairo/hasan_minen, cairo/hasan_minen_abuya +16 ≈ | — | ouve e diz |
-| `arz.can.pedir-comida` Pedir comida no restaurante | A1 | kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/hoda_kushari, cairo/hoda_kushari_hisab | cairo/hoda_kushari, cairo/hoda_kushari_hisab, cairo/morador:sayyid, cairo/morador:hoda | ouve e diz |
+| `arz.can.pedir-comida` Pedir comida no restaurante | A1 | kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico | ACTFL Novice High Speaking* | cairo/ajuda, cairo/hoda_kushari, cairo/hoda_kushari_hisab +8 | cairo/hoda_kushari, cairo/hoda_kushari_hisab, cairo/morador:sayyid, cairo/morador:hoda | ouve e diz |
 | `arz.can.conversa-simples-sobre-si` Sustentar conversa curta sobre si, família e necessidades do dia, criando frases próprias | A2 | actfl-2024 · Speaking · Intermediate Low (p. 17) | ACTFL Intermediate Low Speaking | — | — | sem forma |
 | `arz.can.negociar-no-khan` Pechinchar com bom humor no Khan el-Khalili | A2 | jogo-cairo · mercado (planejado) | ACTFL Intermediate Low Speaking* | cairo/nadia_souk_hisab | — | ouve e diz |
 | `arz.hab.escuta-sem-legenda` Entender fala egípcia natural sem legenda nem transliteração (táxi, balcão, vizinho) | A1 | actfl-2024 · Listening · Novice/Intermediate | — | — | — | sem forma · fora do chat |
@@ -106,4 +106,5 @@ Legenda e regras: [matriz.md](matriz.md).
 | `arz.lex.دوا` remédio | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/lexicon, cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl +1 | — | ouve e diz |
 | `arz.lex.روشتة` receita | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/tarek_saydaliyya_shughl | — | só ouve |
 | `arz.lex.مية` água | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/tarek_saydaliyya, cairo/tarek_saydaliyya_shughl, cairo/zeinab_sabil | — | só ouve |
+| `arz.lex.شاي` chá | A1 | jogo-cairo · conversa livre · ahwa do ʿAmm Sayyid | — | cairo/hasan_minen_abuya, cairo/hoda_kushari, cairo/hoda_kushari_hisab +3 | — | ouve e diz |
 

@@ -25,7 +25,7 @@ export const AM_SAYYID: Ficha = {
   ],
   encontros: [],
   // preco na moeda do jogo (centavos, como o dango de Kyoto): o mesmo copo de chá da missão sayyid_ahwa_shai (cost 150).
-  oferece: [{ item: 'shai', preco: 150, pt: 'copo de chá', exige: ['arz.can.pedir-comida'] }],
+  oferece: [{ item: 'shai', preco: 150, pt: 'copo de chá', exige: ['arz.can.pedir-comida', 'arz.lex.شاي'] }],
   local: {
     saudacao: [{ orig: 'أهلا يا باشا!', rom: 'Ahlan ya bāša!', pt: 'Olá, chefe!' }],
     retorno: [{ orig: 'إنت رجعت! أهلا أهلا!', rom: 'Inta rigiʿt! Ahlan ahlan!', pt: 'Você voltou! Seja bem-vindo!' }],
