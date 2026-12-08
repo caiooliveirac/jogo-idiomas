@@ -53,7 +53,7 @@ import { curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
 import { moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
-import { criarConversaLivre } from './ui/conversa-livre.ts'
+import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
 import { criarConta } from './ui/conta.ts'
 import { criarProgresso } from './ui/progresso.ts'
 import './ui/progresso.css'
@@ -130,6 +130,8 @@ let cityId = cidadeDaUrl(params) ?? (() => {
   return !bot && c && world.cities[c] ? c : 'freiburg'
 })()
 let { content: city, map: cityMap } = world.cities[cityId]
+// Rota jogável direta (#678): ?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1 pula a tela inicial e abre a conversa.
+const rotaConversa = bot ? null : rotaConversaDaUrl(params, FICHAS[cityId])
 document.title = city.name
 
 const cityNames = Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content.name]))
@@ -1064,6 +1066,12 @@ function start(level: Level) {
 
 void loadVoices()
 function telaInicialOuJogo() {
+  if (rotaConversa) {
+    ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+    start(rotaConversa.nivel)
+    void conversa?.abrir(rotaConversa.npc, { voz: rotaConversa.voz, modoTeste: rotaConversa.teste })
+    return
+  }
   if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1'); return }
   const summary = cityProgressSummary(cityId, saved.progresso[cityId], saved.world?.[cityId])
   startScreen({
@@ -1185,6 +1193,10 @@ async function viajarPara(to: string, opts: { push?: boolean } = {}): Promise<bo
   empurrarUrl = opts.push !== false
   return viagem.ir(to)
 }
+
+// Sair da página ou ir para o fundo: microfone e geração da conversa por voz param (o iOS não deixa o mic aberto à toa).
+addEventListener('pagehide', () => { conversa?.encerrarVoz(); conversa?.fechar() })
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') conversa?.encerrarVoz() })
 
 addEventListener('popstate', () => {
   const alvo = cidadeDaUrl(new URLSearchParams(location.search))
