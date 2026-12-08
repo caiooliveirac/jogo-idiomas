@@ -879,13 +879,17 @@ const novaConversa = (id: string) => {
       // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
       // o passo pago da cena acontece sem cobrar nem entregar de novo.
       aplicarVenda(g, r, ficha.nome)
-      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda) }) : null
+      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda), assistida: turno.porSugestao }) : null
       aplicarErros(g, r, Date.now())
       saveState(g)
       if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
       return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
     },
-    aoFechar: () => { conversaQuem = null; saveState(ref.current) },
+    aoFechar: () => { vocabCtrl.close(); conversaQuem = null; saveState(ref.current) },
+    lexicon: world.cities[id]?.content.lexicon ?? [],
+    gloss: () => (ref.current ? ref.current.city.tuning[ref.current.state.level].gloss : 'sempre'),
+    onOpenVocab: openVocab,
+    onCloseVocab: () => vocabCtrl.close(),
     pararAudio: () => stopAudio(),
     voz: vozNpc ?? undefined,
     medir: params.get('medir') === '1',

@@ -1,58 +1,90 @@
-/* Conversa livre: painel lateral no desktop, folha inteira no celular. */
+/* Conversa livre: painel lateral no desktop, folha de baixo expansível no celular. */
 .cl { position: fixed; z-index: 60; right: 12px; bottom: 12px; top: 12px; width: min(430px, calc(100vw - 24px)); display: flex; flex-direction: column;
   background: #fbf7ef; color: #2b2420; border-radius: 14px; box-shadow: 0 10px 40px #0006; font: 15px/1.4 system-ui, sans-serif; overflow: hidden }
-.cl header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #efe4d2; flex-wrap: wrap }
-.cl header b { flex: 1; font-size: 16px }
-.cl-camadas { display: flex; gap: 4px }
-.cl-camadas button { font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid #b9a789; background: #fff; color: #6b5d4c; cursor: pointer }
+.cl [hidden] { display: none !important }
+.cl header { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #efe4d2; flex-wrap: wrap }
+.cl header b { flex: 1; min-width: 80px; font-size: 16px }
+.cl-camadas { display: flex; gap: 4px; flex-wrap: wrap }
+.cl-camadas button { font-size: 13px; padding: 6px 10px; min-height: 44px; border-radius: 999px; border: 1px solid #b9a789; background: #fff; color: #6b5d4c; cursor: pointer }
 .cl-camadas button[aria-pressed="true"] { background: #6a3d2a; color: #fff; border-color: #6a3d2a }
-.cl-fechar { border: 0; background: none; font-size: 18px; cursor: pointer; padding: 4px 8px }
-.cl-falas { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px }
+.cl-fechar, .cl-expandir, .cl-caderno-btn { border: 0; background: none; font-size: 18px; cursor: pointer; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; color: #2b2420 }
+.cl-caderno-btn[aria-expanded="true"], .cl-expandir[aria-expanded="true"] { background: #dfd1b8 }
+@media (min-width: 641px) { .cl-expandir { display: none } }
+.cl-falas { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px }
 .cl-npc { align-self: flex-start; max-width: 92% }
-.cl-balao { margin: 0 0 4px; padding: 8px 10px; background: #fff; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 2px #0002; display: flex; flex-direction: column; position: relative; padding-left: 36px }
-.cl-ouvir { position: absolute; left: 6px; top: 6px; border: 0; background: none; cursor: pointer; font-size: 15px }
+.cl-balao { margin: 0 0 4px; padding: 8px 10px 8px 46px; background: #fff; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 2px #0002; display: flex; flex-direction: column; position: relative }
+.cl-ouvir { position: absolute; left: 2px; top: 2px; border: 0; background: none; cursor: pointer; font-size: 16px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center }
 .cl-orig { font-size: 18px }
-.cl-rom { color: #7a6a58; font-size: 13px; font-style: italic }
-.cl-pt { color: #4a5b4a; font-size: 13px }
-.cl-reform, .cl-ensino, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: 8px; font-size: 13px; display: flex; flex-direction: column }
+.cl-rom { color: #7a6a58; font-size: 14px; font-style: italic }
+.cl-pt { color: #4a5b4a; font-size: 14px }
+.cl .vocab-alvo { cursor: pointer }
+.cl-reform, .cl-ensino, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: 8px; font-size: 14px; display: flex; flex-direction: column }
 .cl-reform { background: #eef3ea }
 .cl-ensino { background: #eaf0f7 }
 .cl-ensino small { color: #44556a; margin-top: 2px }
 .cl-evento { background: #f7efd9 }
 .cl-jogador { align-self: flex-end; max-width: 85%; margin: 0; padding: 8px 10px; background: #6a3d2a; color: #fff; border-radius: 12px 4px 12px 12px }
-.cl-ajuda { padding: 0 12px }
-.cl-ajuda-btn { border: 0; background: none; color: #6a3d2a; cursor: pointer; font-size: 13px; padding: 6px 0; text-decoration: underline }
-.cl-sugestoes { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px }
-.cl-sugestoes button { text-align: left; border: 1px dashed #b9a789; background: #fff; border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; cursor: pointer }
-.cl-sugestoes .cl-orig { font-size: 15px }
-.cl-form { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid #e4d8c4 }
-.cl-form input { flex: 1; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid #c9b99f }
-.cl-form button { border: 0; border-radius: 10px; background: #6a3d2a; color: #fff; padding: 0 14px; font-size: 18px; cursor: pointer; min-width: 44px; min-height: 44px }
-.cl-status { margin: 0; padding: 0 12px 8px; font-size: 12px; color: #8a7a66; min-height: 1em }
-@media (max-width: 640px) { .cl { inset: 0; width: auto; border-radius: 0 } }
 
-.cl-caderno-btn { background: none; border: 0; font-size: 1.2rem; cursor: pointer; }
-.cl-caderno { max-height: 55vh; overflow: auto; padding: .5rem .8rem; background: rgba(255, 250, 240, .97); border-bottom: 1px solid #d9c7a7; font-size: .9rem; }
-.cl-caderno h3 { margin: .2rem 0; } .cl-caderno h4 { margin: .6rem 0 .2rem; }
-.cl-caderno ul { margin: 0; padding-left: 1.1rem; } .cl-caderno small { opacity: .7; }
-.cl-ap-form { display: flex; gap: .4rem; margin-top: .4rem; } .cl-ap-form input { flex: 1; text-transform: uppercase; }
+/* Chips de resposta rápida em A1 (1 toque envia direto como apoio) */
+.cl-chips { display: flex; flex-wrap: nowrap; gap: 6px; padding: 6px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid #e4d8c4; background: #f7efe1; flex-shrink: 0 }
+.cl-chips .cl-sugestao { flex: 0 0 auto; max-width: min(240px, 76vw) }
+.cl-sugestao { text-align: left; border: 1px dashed #b9a789; background: #fff; color: #2b2420; border-radius: 10px; padding: 6px 10px; min-height: 44px; display: flex; flex-direction: column; justify-content: center; cursor: pointer }
+.cl-sugestao .cl-orig { font-size: 15px; line-height: 1.25 }
+.cl-sugestao .cl-rom, .cl-sugestao .cl-pt { font-size: 13px }
 
-.cl [dir="rtl"] { unicode-bidi: isolate; text-align: right; }
-.cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left; }
+/* Sub-painéis exclusivos (nunca mais de um aberto: ajuda, cidade, caderno) */
+.cl[data-subpainel="cidade"] .cl-falas, .cl[data-subpainel="caderno"] .cl-falas { display: none }
+.cl-subpainel-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px }
+.cl-subpainel-acoes { display: flex; align-items: center; gap: 4px }
+.cl-subpainel-fechar, .cl-voltar-ajuda { border: 1px solid #c9b99f; background: #fff; color: #2b2420; border-radius: 10px; min-width: 44px; min-height: 44px; padding: 0 10px; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center }
+.cl-painel-ajuda { padding: 8px 10px; border-top: 1px solid #d9c7a7; background: #f7efe1; max-height: 44%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0 }
+.cl-sugestoes { display: flex; flex-direction: column; gap: 6px }
+.cl-ajuda-vazio { font-size: 14px; color: #6b5d4c }
+.cl-abrir-cidade { width: 100%; text-align: left; border: 1px solid #b9a789; background: #fff; color: #3a2c22; border-radius: 10px; padding: 8px 12px; min-height: 44px; font-size: 14px; font-weight: 700; cursor: pointer }
+.cl-ajuda-slot:empty { display: none }
+
+/* Barra única na base: ajuda (💡), campo, 🎤 e enviar (➤) */
+.cl-form { display: flex; align-items: center; gap: 6px; padding: 8px 10px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #e4d8c4; background: #fbf7ef; flex-shrink: 0 }
+.cl-form input { flex: 1; min-width: 0; font-size: 16px; padding: 10px; min-height: 44px; border-radius: 10px; border: 1px solid #c9b99f }
+.cl-form button { border: 0; border-radius: 10px; background: #6a3d2a; color: #fff; padding: 0 12px; font-size: 18px; cursor: pointer; min-width: 44px; min-height: 44px }
+.cl-form .cl-ajuda-btn { background: #fff; color: #3a2c22; border: 1px solid #c9b99f; padding: 0 10px }
+.cl-form .cl-ajuda-btn[aria-expanded="true"] { background: #efe4d2; border-color: #6a3d2a }
+.cl-status { margin: 0; padding: 0 12px max(6px, env(safe-area-inset-bottom)); font-size: 13px; color: #6e5d4c; min-height: 1em; flex-shrink: 0 }
+.cl-status:empty { display: none }
+
+/* Celular (≤ 640 px): folha de baixo (~60% da tela, morador visível acima) com botão para expandir a tela cheia. */
+@media (max-width: 640px) {
+  .cl { left: 0; right: 0; top: auto; bottom: var(--cl-fundo, 0px); width: auto; height: min(60dvh, var(--cl-altura, 60dvh)); max-height: var(--cl-altura, 100dvh); border-radius: 18px 18px 0 0 }
+  .cl.cl-expandida { top: auto; bottom: var(--cl-fundo, 0px); height: var(--cl-altura, 100dvh); max-height: var(--cl-altura, 100dvh); border-radius: 0 }
+  .cl.cl-expandida header { padding-top: max(10px, env(safe-area-inset-top)) }
+}
+
+/* Painel único de vocabulário acima da conversa livre quando uma palavra da fala é tocada */
+body:has(#conversaLivre) #vocab-painel { z-index: 70 }
+
+.cl-caderno { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 10px 12px; background: rgba(255, 250, 240, .97); border-bottom: 1px solid #d9c7a7; font-size: 14px }
+.cl-caderno h3 { margin: .2rem 0 } .cl-caderno h4 { margin: .6rem 0 .2rem }
+.cl-caderno ul { margin: 0; padding-left: 1.1rem } .cl-caderno small { opacity: .75 }
+.cl-ap-gerar { min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid #b9a789; background: #fff; cursor: pointer }
+.cl-ap-form { display: flex; gap: .4rem; margin-top: .4rem } .cl-ap-form input { flex: 1; min-height: 44px; padding: 8px 10px; font-size: 16px; text-transform: uppercase; border-radius: 10px; border: 1px solid #c9b99f }
+.cl-ap-form button { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 0; background: #6a3d2a; color: #fff; cursor: pointer }
+
+.cl [dir="rtl"] { unicode-bidi: isolate; text-align: right }
+.cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left }
 /* placeholder em português no campo RTL: lê-se da esquerda para a direita, encostado à direita (como no .livre do HUD) */
-.cl-form input[dir="rtl"]::placeholder { direction: ltr; text-align: right; }
-.cl-correcao { margin: .2rem 0 .4rem 1.6rem; font-size: .88rem; color: #7a3b16; } .cl-correcao s { opacity: .7; } .cl-correcao small { display: block; opacity: .8; }
+.cl-form input[dir="rtl"]::placeholder { direction: ltr; text-align: right }
+.cl-correcao { margin: .2rem 0 .4rem 1.6rem; font-size: 14px; color: #7a3b16 } .cl-correcao s { opacity: .7 } .cl-correcao small { display: block; opacity: .85 }
 
 /* 🎤 e seletor de idioma da voz (#612): fundo claro para não parecer o botão de enviar */
-.cl-form .cl-mic, .cl-form .cl-voz-idioma { background: #fff; color: #3a2c22; border: 1px solid #c9b99f; min-width: 44px; min-height: 44px; padding: 0 8px; }
-.cl-form .cl-voz-idioma { font-size: 12px; }
-.cl-form .cl-mic.on { background: #b8432f; color: #fff; border-color: #b8432f; }
-.cl-form .cl-mic[disabled] { opacity: .45; cursor: not-allowed; }
-/* 💬 Perguntar sobre a cidade: bloco retrátil com a base canônica */
-.cl-cidade { padding: 0 12px 10px; max-height: 40vh; overflow: auto; }
-.cl-perguntar summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: #3a2c22; }
+.cl-form .cl-mic, .cl-form .cl-voz-idioma { background: #fff; color: #3a2c22; border: 1px solid #c9b99f; min-width: 44px; min-height: 44px; padding: 0 8px }
+.cl-form .cl-voz-idioma { font-size: 13px }
+.cl-form .cl-mic.on { background: #b8432f; color: #fff; border-color: #b8432f }
+.cl-form .cl-mic[disabled] { opacity: .45; cursor: not-allowed }
+/* 💬 Perguntar sobre a cidade: sub-painel exclusivo com a base canônica */
+.cl-cidade { flex: 1; min-height: 0; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; background: #fbf7ef; border-bottom: 1px solid #d9c7a7 }
+.cl-perguntar summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: #3a2c22 }
 
 /* Voz dos moradores (08/12): conversa contínua e, na opção de teste (?medir=1), os tempos de cada turno. */
-.cl-continua { min-width: 36px; min-height: 36px; padding: 2px 6px; border: 2px solid var(--borda); border-radius: 18px; background: #fff; font-size: 16px; cursor: pointer; }
-.cl-continua[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
-.cl-medida { margin: 2px 0; font: 11px/1.3 ui-monospace, monospace; color: #6e5d4c; }
+.cl-continua { min-width: 44px; min-height: 44px; padding: 2px 6px; border: 2px solid var(--borda); border-radius: 22px; background: #fff; font-size: 16px; cursor: pointer }
+.cl-continua[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel) }
+.cl-medida { margin: 2px 0; font: 12px/1.3 ui-monospace, monospace; color: #6e5d4c }
