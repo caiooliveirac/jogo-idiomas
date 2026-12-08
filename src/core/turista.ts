@@ -13,6 +13,7 @@ import {
   TALK_RADIUS,
   atividadeEmAndamento,
   boatVisible,
+  bubbleLines,
   catchable,
   choose,
   grab,
@@ -606,7 +607,7 @@ function registrarFalasHistorico(g: Game, historico: FalaVisivel[], vistos: Set<
     historico.push(toFalaVisivel(g, l, comTraducao))
   }
   for (const l of g.state.shown) add(l)
-  if (g.state.bubble) add(g.state.bubble.line)
+  for (const l of bubbleLines(g.state.bubble)) add(l)
 }
 
 /**

@@ -15,6 +15,8 @@ import { RAQAM } from './cairo-raqam.ts'
 import { SAYDALIYYA } from './cairo-saydaliyya.ts'
 import { SABIL } from './cairo-sabil.ts'
 import { KUSHARI } from './cairo-kushari.ts'
+import { TAKSI } from './cairo-taksi.ts'
+import { ODA } from './cairo-oda.ts'
 
 /** Nós que não são de morador (por enquanto nenhum): os moradores somam os seus por spread, um por nível. */
 const BASE: Record<Level, Dialog> = { A1: {}, A2: {}, B1: {} }
@@ -60,13 +62,19 @@ export const cairo: CityContent = {
     // #561: 8ª moradora, a Hoda da barraca de kushari na calçada leste em frente à ahwa (o Sayyid só serve chá/café).
     // Corpo keller (mulher, distinto dos outros 7); equilibra a cidade em 4 mulheres e 4 homens.
     { id: 'hoda', role: 'Dona da barraca de kushari', summary: 'Serve kushari quente na calçada, em frente à ahwa do ʿAmm Sayyid; calorosa, ama o próprio prato, não gosta de chá e diz que a Zeinab sabe de tudo.', curriculo: ['arz.can.pedir-comida', 'arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh'], who: 'hoda', at: { x: 3.2, z: 3 }, node: 'hoda_kushari', done: 'hoda:kushari', color: '#6a4a3a', modelo: 'keller' },
+    // #628: 9º morador, o Omar (motorista de táxi e passagens de trem) na calçada oeste do Suq al-Sagha, perto da
+    // entrada sul junto à estação Masr. Corpo base_m (homem adulto, distinto dos outros 8).
+    { id: 'omar', role: 'Motorista de táxi e vendedor de passagens', summary: 'Fica perto do arco sul do Suq al-Sagha; chama o visitante de ya basha, começa cedo e conhece os trajetos até a estação Masr.', curriculo: ['arz.can.pedir-servico', 'arz.gram.futuro-ha', 'arz.can.falar-de-habitos', 'arz.gram.bi-presente'], who: 'omar', at: { x: 20.3, z: 21 }, node: 'omar_taksi', done: 'omar:taksi', color: '#4a5a6a', modelo: 'base_m' },
+    // #628: 10ª moradora, a Amira (artesã de lanternas) na calçada norte do Largo do Khan. Corpo fig_turista (mulher
+    // adulta, distinto dos outros 9); fecha o Cairo em 10 corpos distintos (5 homens e 5 mulheres).
+    { id: 'amira', role: 'Artesã de lanternas', summary: 'Trabalha na calçada norte do Largo do Khan, faz lanternas de cobre, recebe visitas com carinho e oferece chá ou água; é amiga de Zeinab.', curriculo: ['arz.can.localizar-na-casa', 'arz.can.visitar-e-convidar', 'arz.can.oferecer-e-aceitar'], who: 'amira', at: { x: 34, z: -49.5 }, node: 'amira_oda', done: 'amira:oda', color: '#7a5a6a', modelo: 'fig_turista' },
   ],
-  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek', zeinab: 'Zeinab', hoda: 'Hoda' },
-  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:'],
+  speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek', zeinab: 'Zeinab', hoda: 'Hoda', omar: 'Omar', amira: 'Amira' },
+  memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:', 'omar:', 'amira:'],
   dialog: {
-    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1, ...SABIL.A1, ...KUSHARI.A1 }, 'A1'),
-    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2, ...SABIL.A2, ...KUSHARI.A2 }, 'A2'),
-    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1, ...SABIL.B1, ...KUSHARI.B1 }, 'B1'),
+    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1, ...SABIL.A1, ...KUSHARI.A1, ...TAKSI.A1, ...ODA.A1 }, 'A1'),
+    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2, ...SABIL.A2, ...KUSHARI.A2, ...TAKSI.A2, ...ODA.A2 }, 'A2'),
+    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1, ...SABIL.B1, ...KUSHARI.B1, ...TAKSI.B1, ...ODA.B1 }, 'B1'),
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -116,6 +124,23 @@ export const cairo: CityContent = {
     { de: 'بحب', pt: 'eu gosto (baḥibb); بحب الكشري = gosto de kushari', re: 'بحب' },
     { de: 'مابحبش', pt: 'eu não gosto (mabaḥibbiš), negação ما…ش do verbo حب', re: 'مابحبش' },
     { de: 'الحساب', pt: 'a conta (il-ḥisāb); الحساب لو سمحت = a conta, por favor', re: 'الحساب' },
+    // #628: termos dos Módulos 10.1/7.1 (pedir serviço, futuro com حـ e rotina diária: تذكرة، تاكسي، قطر، حروح، كل يوم،
+    // باصحى، بشرب، بدري) do Omar, e dos Módulos 5.2/8.2/9.1 (localizar em casa, visitar e aceitar: ترابيزة، أوضة، اتفضل،
+    // نورت، مفيش مشكلة، فانوس) da Amira.
+    { de: 'تذكرة', pt: 'passagem, bilhete (tazkara)', re: 'تذكر' },
+    { de: 'تاكسي', pt: 'táxi (taksi)', re: 'تاكسي' },
+    { de: 'قطر', pt: 'trem (ʾaṭr; no Cairo ق vira hamza)', re: 'قطر' },
+    { de: 'حروح', pt: 'eu vou (ḥarūḥ), futuro com حـ + presente', re: 'حروح' },
+    { de: 'كل يوم', pt: 'todo dia (kull yōm)', re: 'كل يوم' },
+    { de: 'باصحى', pt: 'eu acordo (baṣḥa), rotina com بـ + presente', re: 'باصحى' },
+    { de: 'بشرب', pt: 'eu bebo (bašrab), rotina com بـ + presente', re: 'بشرب' },
+    { de: 'بدري', pt: 'cedo (badri)', re: 'بدري' },
+    { de: 'ترابيزة', pt: 'mesa (tarabēza; على الترابيزة = sobre a mesa)', re: 'ترابيزة' },
+    { de: 'أوضة', pt: 'quarto, sala (ʾōḍa; في الأوضة = na sala)', re: 'أوضة' },
+    { de: 'اتفضل', pt: 'entre, fique à vontade, aqui está (itfaḍḍal; fem. اتفضلي)', re: 'اتفضل' },
+    { de: 'نورت', pt: 'você iluminou, bem-vindo (nawwart)', re: 'نورت' },
+    { de: 'مفيش مشكلة', pt: 'sem problema (mafīš muškila)', re: 'مفيش مشكلة' },
+    { de: 'فانوس', pt: 'lanterna tradicional egípcia (fānūs; pl. فوانيس)', re: 'فانوس|فوانيس' },
   ],
   helpers: { repeat: 'تاني، لو سمحت.', slow: 'شوية شوية، لو سمحت.', bye: 'مع السلامة!', byePt: 'Tchau! (vai em paz)' },
 }

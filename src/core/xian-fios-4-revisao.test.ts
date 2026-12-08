@@ -236,16 +236,17 @@ describe.each(LEVELS)('revisão #543: os 4 fios intercalados (%s)', level => {
   it('abrir os 4, avançar intercalado, conversa livre do Lǎo Zhōu e da Hé Jiě, reset no meio e no fim', () => {
     let mem = loadSavedMemory(null, 10_000)
     const g = jogo(level, [...INICIO, ...BASE], mem)
-    // os 4 fios abertos na etapa 1
+    // os 4 fios originais abertos na etapa 1 (outros fios posteriores podem abrir em paralelo)
+    const QUATRO = ['jiaren', 'meitian', 'zhonglou', 'bangmang']
     let cad = caderno(g)
-    expect([...cad.keys()]).toEqual(['jiaren', 'meitian', 'zhonglou', 'bangmang'])
-    expect([...cad.values()].every(f => !f.fechado && f.etapas.every(e => !e.feita))).toBe(true)
+    expect([...cad.keys()]).toEqual(expect.arrayContaining(QUATRO))
+    expect(QUATRO.every(id => !cad.get(id)?.fechado && cad.get(id)!.etapas.every(e => !e.feita))).toBe(true)
     expect(cap(g, 'sujing')).toBe('sujing_jiaren')
     expect(cap(g, 'aqiang')).toBe('aqiang_meitian')
     expect(cap(g, 'liushifu')).toBe('liushifu_zhonglou')
     expect(cap(g, 'fangli')).toBe('fangli_bangmang')
     expect(proximoObjetivo(xian.fios!, tem(g))).toMatch(/^A encomenda da mãe: /)
-    const pendentes = () => xian.npcs.filter(n => capituloAtual(g.state, n) && n.capitulos?.length).map(n => n.at)
+    const pendentes = (x = g) => xian.npcs.filter(n => capituloAtual(x.state, n) && n.capitulos?.length).map(n => n.at)
     expect(pendentes()).toContainEqual(objectivePos(g))
     // sem capítulo pendente, a conversa livre do Lǎo Zhōu e da Hé Jiě abre
     expect(livre(g, 'laozhou')).toBe('laozhou')
@@ -294,12 +295,11 @@ describe.each(LEVELS)('revisão #543: os 4 fios intercalados (%s)', level => {
     fazer(h, 'sujing', 'sujing_bangmang')
     fazer(h, 'fangli', 'fangli_jiaren')
     expect(proximoObjetivo(xian.fios!, tem(h))).toMatch(/^A encomenda da mãe: .*Liú Shīfu/)
-    expect(objectivePos(h)).toEqual(NPC('liushifu').at)
+    expect(pendentes(h)).toContainEqual(objectivePos(h))
     fazer(h, 'liushifu', 'liushifu_jiaren')
-    expect([...caderno(h).values()].every(f => f.fechado)).toBe(true)
-    expect(proximoObjetivo(xian.fios!, tem(h))).toBeNull()
+    expect(QUATRO.every(id => caderno(h).get(id)?.fechado)).toBe(true)
 
-    // reset no fim: tudo fechado, ninguém reabre, XP e amigos iguais, conversa livre aberta
+    // reset no fim: os 4 fios fechados, ninguém reabre capítulo dos 4, XP e amigos iguais, conversa livre aberta
     const xpFim = h.state.hero.xp
     const amigos = { ...h.state.hero.friends }
     for (const f of ['Liú Shīfu', 'Lǎo Zhōu', 'Ā Qiáng', 'Fāng Lì', 'Hé Jiě', 'Sū Jìng']) expect(Object.keys(amigos), f).toContain(f)
@@ -308,8 +308,11 @@ describe.each(LEVELS)('revisão #543: os 4 fios intercalados (%s)', level => {
     const k = jogo(level, [], mem)
     expect(k.state.hero.xp).toBe(xpFim)
     expect(k.state.hero.friends).toEqual(amigos)
-    expect([...caderno(k).values()].every(f => f.fechado)).toBe(true)
+    expect(QUATRO.every(id => caderno(k).get(id)?.fechado)).toBe(true)
     for (const id of ['sujing', 'fangli', 'liushifu', 'aqiang', 'laozhou', 'hejie']) {
+      expect(cap(k, id) ?? '', id).not.toMatch(/_(jiaren|meitian|zhonglou|bangmang)$/)
+    }
+    for (const id of ['fangli', 'liushifu', 'laozhou', 'hejie']) {
       expect(cap(k, id), id).toBeNull()
       chegar(k, NPC(id).at)
       expect(k.state.node, id).toBeNull()
@@ -333,18 +336,18 @@ describe.each(LEVELS)('revisão #543: os 4 fios intercalados (%s)', level => {
 })
 
 describe('revisão #543: integridade', () => {
-  it('metas: missoes 4 (nem 3, nem 5), npcs 10, conversa 6', () => {
+  it('metas: missoes >= 4, npcs 10, conversa 6', () => {
     const m = medir(xianMapa, xian)
-    expect(m.missoes).toBe(4)
+    expect(m.missoes).toBeGreaterThanOrEqual(4)
     expect(m.npcs).toBe(10)
     expect(Object.keys(FICHAS_XIAN)).toHaveLength(6)
-    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian', 'zhonglou', 'bangmang'])
+    expect(xian.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['jiaren', 'meitian', 'zhonglou', 'bangmang']))
     expect(xian.memoria).toEqual(expect.arrayContaining(['jiaren:', 'meitian:', 'zhonglou:', 'bangmang:']))
   })
-  it('cada morador de rua dos fios tem o capítulo original antes do novo; os 4 com ficha seguem de nó único', () => {
+  it('cada morador de rua dos fios tem o capítulo original antes do segundo lote; os 4 com ficha seguem de nó único', () => {
     for (const id of ['liushifu', 'laozhou', 'aqiang', 'fangli', 'hejie', 'sujing']) {
       const c = NPC(id).capitulos!.map(x => x.node)
-      expect(c, id).toHaveLength(2)
+      expect(c.length, id).toBeGreaterThanOrEqual(2)
       expect(c[0], id).toMatch(/_(jiaren|meitian)$/)
       expect(c[1], id).toMatch(/_(zhonglou|bangmang)$/)
     }
