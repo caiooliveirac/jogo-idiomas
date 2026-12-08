@@ -71,7 +71,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         case notFound
     }
 
-    private enum ByteRangeParseResult {
+    enum ByteRangeParseResult: Equatable {
         case none
         case range(start: Int64, end: Int64)
         case unsatisfiable
@@ -118,6 +118,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
     // MARK: - WKURLSchemeHandler
 
     func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
+        dispatchPrecondition(condition: .onQueue(.main))
         let taskId = ObjectIdentifier(urlSchemeTask)
         registerTask(taskId)
 
@@ -134,7 +135,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         }
 
         guard url.scheme?.lowercased() == Self.scheme,
-              url.host?.lowercased() == Self.host else {
+              url.host?.lowercased() == Self.host, url.user == nil, url.password == nil, url.port == nil else {
             deliverTextError(
                 to: urlSchemeTask,
                 taskId: taskId,
@@ -145,14 +146,22 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
             return
         }
 
+        guard Self.isSafePath(url) else {
+            deliverTextError(to: urlSchemeTask, taskId: taskId, url: url, statusCode: 403, message: "Acesso negado")
+            return
+        }
         if Self.isAPIPath(url.path) {
-            handleAPIRequest(urlSchemeTask, taskId: taskId, request: request, localURL: url)
+            fileQueue.async { [weak self] in
+                guard let self = self, self.isTaskActive(taskId) else { return }
+                self.handleAPIRequest(urlSchemeTask, taskId: taskId, request: request, localURL: url)
+            }
         } else {
             handleBundleRequest(urlSchemeTask, taskId: taskId, request: request, localURL: url)
         }
     }
 
     func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {
+        dispatchPrecondition(condition: .onQueue(.main))
         let taskId = ObjectIdentifier(urlSchemeTask)
         let networkTask: URLSessionDataTask?
 
@@ -173,6 +182,10 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         localURL: URL
     ) {
         let method = (request.httpMethod ?? "GET").uppercased()
+        guard method == "GET" || method == "HEAD" else {
+            deliverTextError(to: task, taskId: taskId, url: localURL, statusCode: 405, message: "Metodo nao suportado")
+            return
+        }
         let rangeHeader = request.value(forHTTPHeaderField: "Range")
 
         fileQueue.async { [weak self] in
@@ -313,27 +326,8 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
             return .missingBundle
         }
 
-        // Bloqueia qualquer tentativa de path traversal antes e depois do percent-decoding.
-        if let rawEncodedPath = URLComponents(url: localURL, resolvingAgainstBaseURL: false)?.percentEncodedPath {
-            let lowered = rawEncodedPath.lowercased()
-            if lowered.contains("..") || lowered.contains("%2e%2e") || lowered.contains("%5c") || lowered.contains("%00") {
-                return .forbidden
-            }
-        }
-
-        let decodedPath = localURL.path
-        if decodedPath.contains("\0") || decodedPath.contains("\\") {
-            return .forbidden
-        }
-
-        for component in localURL.pathComponents where component == ".." {
-            return .forbidden
-        }
-
-        let relativePath = Self.normalizeBundleRelativePath(decodedPath)
-        for segment in relativePath.split(separator: "/") where segment == ".." {
-            return .forbidden
-        }
+        guard Self.isSafePath(localURL) else { return .forbidden }
+        let relativePath = Self.normalizeBundleRelativePath(localURL.path)
 
         let canonicalRoot = bundleRoot.resolvingSymlinksInPath().standardizedFileURL
         let rootPrefix = canonicalRoot.path.hasSuffix("/")
@@ -371,6 +365,15 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         return .file(canonicalCandidate)
     }
 
+    static func isSafePath(_ url: URL) -> Bool {
+        guard let encoded = URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedPath,
+              let decoded = encoded.removingPercentEncoding else { return false }
+        // Não normalizar '..' antes de validar. Rejeitar também escapes residuais.
+        let lowered = encoded.lowercased()
+        return !lowered.contains("%2e%2e") && !decoded.contains("\0") && !decoded.contains("\\")
+            && !decoded.contains("%") && !decoded.split(separator: "/").contains("..")
+    }
+
     private static func normalizeBundleRelativePath(_ path: String) -> String {
         if path.isEmpty || path == "/" || path == "/jogo" || path == "/jogo/" {
             return "index.html"
@@ -401,11 +404,9 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         return mimeTypes[ext] ?? "application/octet-stream"
     }
 
-    private static func parseByteRange(header: String?, totalSize: Int64) -> ByteRangeParseResult {
-        guard let rawHeader = header?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !rawHeader.isEmpty else {
-            return .none
-        }
+    static func parseByteRange(header: String?, totalSize: Int64) -> ByteRangeParseResult {
+        guard let header = header else { return .none }
+        let rawHeader = header.trimmingCharacters(in: .whitespacesAndNewlines)
 
         let lowered = rawHeader.lowercased()
         guard lowered.hasPrefix("bytes=") else {
@@ -414,8 +415,8 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
 
         let spec = String(rawHeader.dropFirst("bytes=".count)).trimmingCharacters(in: .whitespaces)
         if spec.contains(",") {
-            // Multi-range nao e necessario para audio; RFC 9110 permite responder 200 completo.
-            return .none
+            // Multi-range não é implementado; não confundir um intervalo inválido com resposta completa.
+            return .unsatisfiable
         }
 
         guard totalSize > 0 else {
@@ -429,6 +430,10 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
 
         let startText = parts[0].trimmingCharacters(in: .whitespaces)
         let endText = parts[1].trimmingCharacters(in: .whitespaces)
+
+        guard [startText, endText].allSatisfy({ $0.utf8.allSatisfy { $0 >= 48 && $0 <= 57 } }) else {
+            return .unsatisfiable
+        }
 
         if startText.isEmpty && !endText.isEmpty {
             guard let suffixLength = Int64(endText), suffixLength > 0 else {
@@ -505,7 +510,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         }
 
         let localPath = localURL.path
-        if localPath.contains("..") || localPath.contains("\\") || localPath.contains("\0") {
+        if !Self.isSafePath(localURL) {
             return nil
         }
 
@@ -547,9 +552,17 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         }
 
         if let body = request.httpBody {
+            guard body.count <= Self.maxForwardedBodyBytes else {
+                deliverTextError(to: task, taskId: taskId, url: localURL, statusCode: 413, message: "Corpo muito grande")
+                return
+            }
             forwarded.httpBody = body
         } else if let stream = request.httpBodyStream {
-            forwarded.httpBody = Self.readBodyStream(stream, maxBytes: Self.maxForwardedBodyBytes)
+            guard let body = Self.readBodyStream(stream, maxBytes: Self.maxForwardedBodyBytes) else {
+                deliverTextError(to: task, taskId: taskId, url: localURL, statusCode: 400, message: "Corpo invalido")
+                return
+            }
+            forwarded.httpBody = body
         }
 
         let dataTask = cloudSession.dataTask(with: forwarded) { [weak self] data, response, error in
@@ -604,7 +617,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         let chunkSize = 16 * 1024
         var buffer = [UInt8](repeating: 0, count: chunkSize)
 
-        while stream.hasBytesAvailable {
+        while true {
             let bytesRead = stream.read(&buffer, maxLength: chunkSize)
             if bytesRead < 0 {
                 return nil
@@ -667,6 +680,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         data: Data
     ) {
         let work = { [weak self] in
+            dispatchPrecondition(condition: .onQueue(.main))
             guard let self = self else { return }
             guard self.isTaskActive(taskId) else { return }
             task.didReceive(response)

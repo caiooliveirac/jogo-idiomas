@@ -13,16 +13,10 @@ import { dirname, extname, isAbsolute, join, normalize, posix, relative, resolve
 import { fileURLToPath } from 'node:url'
 import { world } from '../src/content/world.ts'
 import { corposFigurantes, elenco } from '../src/content/elenco.ts'
+import { CHAVES_DADOS_LOCAIS } from '../src/ui/dados-locais.ts'
+export { CHAVES_DADOS_LOCAIS }
 
 export const ORIGEM_FALLBACK_653 = 'fallback-dist-perfil-leve-aguardando-653'
-export const CHAVES_DADOS_LOCAIS = [
-  'freiburg-memoria-v1',
-  'jogo-idiomas:conversa',
-  'jogo-idiomas:camadas',
-  'jogo-idiomas:carimbosVistos',
-  'jogo-idiomas:estiloAndar',
-]
-
 export const CANDIDATOS_PACOTE_LEVE_653 = [
   'dist-leve/manifest.json',
   'dist-leve/arquivos.json',
@@ -50,7 +44,7 @@ export function normalizarCaminhoRelativo(raw) {
   const limpo = paraPosix(String(raw ?? '').trim())
     .replace(/^\/jogo\//, '')
     .replace(/^\.\//, '')
-    .replace(/^\/+/, '')
+  if (limpo.startsWith('/') || limpo.split('/').includes('..') || /^[A-Za-z]:/.test(limpo)) throw new Error('Caminho fora do bundle')
   const norm = posix.normalize(limpo)
   if (!norm || norm === '.' || norm === '..' || norm.startsWith('../') || norm.includes('/../') || isAbsolute(norm)) {
     throw new Error(`Caminho relativo inválido no bundle: ${JSON.stringify(raw)}`)
@@ -222,6 +216,8 @@ function extrairEntradasManifesto653(json, manifestDir) {
     throw new Error('Manifesto JSON da #653 sem lista de arquivos reconhecida (esperado array ou campo arquivos/files/entries/assets/overrides).')
   }
 
+  if (entradas.length === 0) throw new Error('Manifesto #653 vazio')
+  if (new Set(entradas.map(e => e.caminho)).size !== entradas.length) throw new Error('Manifesto #653 com destinos duplicados')
   const ausentes = entradas.filter(e => !existsSync(e.origemAbs) || !statSync(e.origemAbs).isFile())
   if (ausentes.length > 0) {
     throw new Error(`Arquivos declarados no pacote leve #653 ausentes em disco: ${ausentes.map(a => `${a.caminho} (${a.origemAbs})`).join(', ')}`)
@@ -299,7 +295,7 @@ export function resolverPacoteLeve653({
     for (const nomeMan of ['manifest.json', 'arquivos.json', 'pacote-leve.json']) {
       const manPath = join(alvo, nomeMan)
       if (existsSync(manPath) && statSync(manPath).isFile()) {
-        try {
+        {
           const json = JSON.parse(readFileSync(manPath, 'utf8'))
           const { baseDir, entradas } = extrairEntradasManifesto653(json, alvo)
           const temIndex = entradas.some(e => e.caminho === 'index.html')
@@ -317,13 +313,12 @@ export function resolverPacoteLeve653({
               ? { versao: json.versao ?? json.version ?? null, perfil: json.perfil ?? json.profile ?? 'leve' }
               : null,
           }
-        } catch {
-          // Se o JSON não for manifesto de lista de arquivos, cai para varredura direta do diretório.
         }
       }
     }
 
     const lista = listarArquivosRecursivo(alvo)
+    if (!lista.length) throw new Error('Pacote leve #653 vazio')
     const entradas = lista.map(rel => ({ caminho: normalizarCaminhoRelativo(rel), origemAbs: join(alvo, rel) }))
     const temIndex = entradas.some(e => e.caminho === 'index.html')
     const relFonte = paraPosix(relative(rootDir, alvo))
@@ -503,6 +498,8 @@ export function auditarBundleOffline(bundleDir, opts = {}) {
           if (!existsSync(abs) || statSync(abs).size === 0) {
             ausentes.push(rel)
             falhas.push(`Áudio pré-gravado declarado no manifesto ausente no bundle: ${rel}`)
+          } else if (statSync(abs).size !== clip.bytes || sha256Arquivo(abs) !== clip.sha256) {
+            falhas.push(`Áudio pré-gravado diverge dos bytes/sha256 do manifesto: ${rel}`)
           } else {
             arquivosVozVerificados.push(rel)
           }
@@ -534,77 +531,50 @@ export function auditarBundleOffline(bundleDir, opts = {}) {
 }
 
 /**
- * Classificação rigorosa e honesta de build iOS:
- * NUNCA classifica simulador (`iphonesimulator`) nem IPA/app sem assinatura como instalável no iPhone.
+ * Inspeciona o produto real: arquivo Mach-O, plataforma inscrita no binário,
+ * manifesto embutido igual ao atual, assinatura válida. Nunca certifica instalação
+ * no aparelho (provisionamento/UDID/validade só são confirmados com instalação).
  */
+export function inspecionarApp(appPath, plataforma, bundleDir, executar = spawnSync) {
+  const vazio = { compilado: false, assinaturaVerificada: false, provisionamentoPresente: false }
+  if (!appPath?.endsWith('.app') || !existsSync(appPath)) return vazio
+  const mac = plataforma === 'macos'
+  const plist = join(appPath, mac ? 'Contents/Info.plist' : 'Info.plist')
+  const lerPlist = key => {
+    const r = executar('plutil', ['-extract', key, 'raw', '-o', '-', plist], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    return r.status === 0 ? String(r.stdout).trim() : ''
+  }
+  if (!existsSync(plist)) return vazio
+  const nome = lerPlist('CFBundleExecutable')
+  if (!nome || !/^[\w.-]+$/.test(nome) || nome === '.' || nome === '..') return vazio
+  const bin = join(appPath, mac ? 'Contents/MacOS' : '', nome)
+  if (!existsSync(bin) || !statSync(bin).isFile()) return vazio
+  const magic = readFileSync(bin).subarray(0, 4).toString('hex')
+  if (!['feedface', 'feedfacf', 'cefaedfe', 'cffaedfe', 'cafebabe', 'cafebabf', 'bebafeca', 'bfbafeca'].includes(magic)) return vazio
+  const r = executar('xcrun', ['vtool', '-show-build', bin], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+  const platforms = [...String(r.stdout ?? '').matchAll(/\bplatform\s+(\w+)/g)].map(m => m[1])
+  if (r.status !== 0 || platforms.length === 0 || !platforms.every(x => x === (mac ? 'MACOS' : 'IOS'))) return vazio
+  const embutido = join(appPath, mac ? 'Contents/Resources' : '', 'WebBundle/apple-bundle-manifest.json')
+  const esperado = join(bundleDir, 'apple-bundle-manifest.json')
+  if (!existsSync(embutido) || !existsSync(esperado) || sha256Arquivo(embutido) !== sha256Arquivo(esperado)) return vazio
+  const assinaturaVerificada = executar('codesign', ['--verify', '--deep', '--strict', appPath], { stdio: 'ignore' }).status === 0
+  return { compilado: true, assinaturaVerificada, provisionamentoPresente: !mac && existsSync(join(appPath, 'embedded.mobileprovision')) }
+}
+
+/** Não confunde codesign com autorização de instalação em um dispositivo. */
 export function classificarBuildIOS({
-  platform = process.platform,
-  temXcodebuild = false,
-  teamId = null,
-  identidadesCodesign = [],
-  sdk = null,
-  assinada = false,
-  artefatoPath = null,
+  platform = process.platform, temXcodebuild = false, sdk = null,
+  assinada = false, artefatoPath = null, inspecao = null, instalado = false,
 } = {}) {
-  if (platform !== 'darwin') {
-    const rotulo = platform === 'linux' ? 'ambiente Linux' : `ambiente ${platform}`
-    return {
-      buildAssinadaInstalavel: false,
-      tipoBuild: 'nenhuma',
-      simuladorOuSemAssinatura: false,
-      motivo: `${rotulo} sem macOS/Xcode/identidade Apple`,
-    }
+  const base = { buildAssinadaInstalavel: false, buildAssinadaVerificada: false, simuladorOuSemAssinatura: false }
+  if (platform !== 'darwin') return { ...base, tipoBuild: 'nenhuma', motivo: `${platform === 'linux' ? 'ambiente Linux' : 'ambiente ' + platform} sem macOS/Xcode/identidade Apple` }
+  if (!temXcodebuild) return { ...base, tipoBuild: 'nenhuma', motivo: 'macOS sem Xcode/xcodebuild instalado' }
+  if (sdk === 'iphonesimulator') return { ...base, tipoBuild: 'simulador', simuladorOuSemAssinatura: true, motivo: 'build de simulador não é instalável em iPhone físico' }
+  if (artefatoPath && (!assinada || !inspecao?.assinaturaVerificada)) return { ...base, tipoBuild: 'nao-assinada', simuladorOuSemAssinatura: true, motivo: 'build/IPA sem assinatura verificada não é instalável em iPhone físico' }
+  if (sdk === 'iphoneos' && artefatoPath?.endsWith('.app') && inspecao?.compilado && inspecao.assinaturaVerificada && inspecao.provisionamentoPresente) {
+    return { ...base, buildAssinadaVerificada: true, buildAssinadaInstalavel: instalado, tipoBuild: instalado ? 'dispositivo-instalacao-confirmada' : 'dispositivo-assinada', motivo: instalado ? 'instalação confirmada por devicectl' : 'build iphoneos assinada; instalação no aparelho ainda não confirmada' }
   }
-  if (!temXcodebuild) {
-    return {
-      buildAssinadaInstalavel: false,
-      tipoBuild: 'nenhuma',
-      simuladorOuSemAssinatura: false,
-      motivo: 'macOS sem Xcode/xcodebuild instalado',
-    }
-  }
-  if (sdk === 'iphonesimulator') {
-    return {
-      buildAssinadaInstalavel: false,
-      tipoBuild: 'simulador',
-      simuladorOuSemAssinatura: true,
-      motivo: 'build de simulador (iphonesimulator) não é instalável em iPhone físico',
-    }
-  }
-  if (artefatoPath && !assinada) {
-    return {
-      buildAssinadaInstalavel: false,
-      tipoBuild: 'nao-assinada',
-      simuladorOuSemAssinatura: true,
-      motivo: 'build/IPA sem assinatura válida não é instalável em iPhone físico',
-    }
-  }
-  const temTeam = Boolean(teamId && String(teamId).trim())
-  const temIdentidade = Array.isArray(identidadesCodesign) && identidadesCodesign.length > 0
-  if (!temTeam || !temIdentidade) {
-    return {
-      buildAssinadaInstalavel: false,
-      tipoBuild: 'nenhuma',
-      simuladorOuSemAssinatura: false,
-      motivo: !temTeam
-        ? 'DEVELOPMENT_TEAM não configurado para assinatura pessoal no iPhone'
-        : 'nenhuma identidade válida de codesigning encontrada em security find-identity',
-    }
-  }
-  if (sdk === 'iphoneos' && assinada && artefatoPath) {
-    return {
-      buildAssinadaInstalavel: true,
-      tipoBuild: 'dispositivo-assinada',
-      simuladorOuSemAssinatura: false,
-      motivo: 'build iphoneos assinada para dispositivo físico com identidade Apple autorizada',
-    }
-  }
-  return {
-    buildAssinadaInstalavel: false,
-    tipoBuild: 'pronto-para-compilar-no-mac',
-    simuladorOuSemAssinatura: false,
-    motivo: 'identidade Apple disponível; execute ./apple/instalar-mac-iphone.sh no MacBook para gerar a build assinada e instalar no iPhone',
-  }
+  return { ...base, tipoBuild: 'pronto-para-compilar-no-mac', motivo: 'execute ./apple/instalar-mac-iphone.sh para compilar e instalar com assinatura pessoal' }
 }
 
 function sondarXcodePadrao(platform) {
@@ -650,6 +620,7 @@ export function detectarAmbienteApple({
   teamId = null,
   probes = null,
   iosBuildInfo = null,
+  instalado = false,
 } = {}) {
   const sonda = probes ?? sondarXcodePadrao(platform)
   const teamEfetivo = teamId || env?.DEVELOPMENT_TEAM || lerTeamDeXcconfig(rootDir) || null
@@ -664,15 +635,20 @@ export function detectarAmbienteApple({
   const syncMacDir = join(rootDir, 'apple/WebBundles/macos')
   const syncIosDir = join(rootDir, 'apple/WebBundles/ios')
 
-  const macAppGerado = platform === 'darwin' && existsSync(macAppPath)
+  const macInspecao = platform === 'darwin' && sonda.temXcodebuild ? inspecionarApp(macAppPath, 'macos', macWebDir) : null
+  const macAppGerado = Boolean(macInspecao?.compilado)
+  const iosAppPath = iosBuildInfo?.artefatoPath ?? join(outDir, 'ios/JogoIdiomas.app')
+  const iosInspecao = platform === 'darwin' && sonda.temXcodebuild ? inspecionarApp(iosAppPath, 'ios', iosWebDir) : null
   const iosClassif = classificarBuildIOS({
     platform,
     temXcodebuild: sonda.temXcodebuild,
     teamId: teamEfetivo,
     identidadesCodesign: sonda.identidadesCodesign,
-    sdk: iosBuildInfo?.sdk ?? null,
-    assinada: Boolean(iosBuildInfo?.assinada),
-    artefatoPath: iosBuildInfo?.artefatoPath ?? null,
+    sdk: iosBuildInfo?.sdk ?? (iosInspecao?.compilado ? 'iphoneos' : null),
+    assinada: Boolean(iosInspecao?.assinaturaVerificada),
+    artefatoPath: iosInspecao?.compilado ? iosAppPath : null,
+    inspecao: iosInspecao,
+    instalado,
   })
 
   const candidatosGerados = [
@@ -684,7 +660,7 @@ export function detectarAmbienteApple({
     scriptInstalador,
     readmeApple,
     macAppGerado ? macAppPath : null,
-    iosClassif.buildAssinadaInstalavel ? iosBuildInfo?.artefatoPath : null,
+    iosClassif.buildAssinadaVerificada ? iosAppPath : null,
   ].filter(Boolean)
 
   const artefatosGerados = []
@@ -698,7 +674,7 @@ export function detectarAmbienteApple({
     ? (platform === 'linux' ? 'ambiente Linux sem macOS/Xcode/identidade Apple' : `ambiente ${platform} sem macOS/Xcode/identidade Apple`)
     : (!sonda.temXcodebuild
       ? 'macOS sem Xcode/xcodebuild instalado'
-      : (!iosClassif.buildAssinadaInstalavel ? iosClassif.motivo : 'builds nativas macOS e iOS assinadas geradas'))
+      : (!iosClassif.buildAssinadaInstalavel ? iosClassif.motivo : 'instalação iOS confirmada'))
 
   return {
     versao: 1,
@@ -722,7 +698,7 @@ export function detectarAmbienteApple({
       bundleWebCaminho: existsSync(join(macWebDir, 'index.html')) ? paraPosix(relative(rootDir, macWebDir)) : null,
       appGerado: macAppGerado,
       caminhoApp: macAppGerado ? paraPosix(relative(rootDir, macAppPath)) : null,
-      instalavelNoMac: macAppGerado,
+      instalavelNoMac: macAppGerado && Boolean(macInspecao?.assinaturaVerificada),
       motivo: macAppGerado
         ? 'JogoIdiomas.app compilado em macOS com Xcode'
         : (platform !== 'darwin' ? motivoGeral : 'execute ./apple/instalar-mac-iphone.sh no MacBook para compilar JogoIdiomas.app'),
@@ -732,10 +708,11 @@ export function detectarAmbienteApple({
       bundleWebGerado: existsSync(join(iosWebDir, 'index.html')),
       bundleWebCaminho: existsSync(join(iosWebDir, 'index.html')) ? paraPosix(relative(rootDir, iosWebDir)) : null,
       buildAssinadaInstalavel: iosClassif.buildAssinadaInstalavel,
+      buildAssinadaVerificada: iosClassif.buildAssinadaVerificada,
       tipoBuild: iosClassif.tipoBuild,
       simuladorOuSemAssinatura: iosClassif.simuladorOuSemAssinatura,
-      caminhoArtefato: iosClassif.buildAssinadaInstalavel && iosBuildInfo?.artefatoPath
-        ? paraPosix(relative(rootDir, iosBuildInfo.artefatoPath))
+      caminhoArtefato: iosClassif.buildAssinadaVerificada
+        ? paraPosix(relative(rootDir, iosAppPath))
         : null,
       motivo: iosClassif.motivo,
     },
@@ -743,8 +720,8 @@ export function detectarAmbienteApple({
     dadosLocais: {
       chaves: [...CHAVES_DADOS_LOCAIS],
       arquivoNativo: 'dados-locais-v1.json',
-      macosApplicationSupport: '~/Library/Application Support/JogoIdiomas/dados-locais-v1.json',
-      iosApplicationSupport: '<Container do app>/Library/Application Support/JogoIdiomas/dados-locais-v1.json',
+      macosApplicationSupport: '~/Library/Containers/br.com.mnrs.idiomas.jogo.macos/Data/Library/Application Support/br.com.mnrs.idiomas.jogo.macos/dados-locais-v1.json',
+      iosApplicationSupport: '<Container do app>/Library/Application Support/br.com.mnrs.idiomas.jogo.ios/dados-locais-v1.json',
     },
   }
 }
@@ -1006,17 +983,20 @@ export function empacotarApple({
       const macBuild = spawnSync('xcodebuild', [
         '-project', xcodeprojPath,
         '-scheme', 'JogoIdiomasMac',
+        '-sdk', 'macosx',
+        'CODE_SIGN_STYLE=Manual', 'DEVELOPMENT_TEAM=', 'CODE_SIGN_IDENTITY=-', 'CODE_SIGNING_REQUIRED=NO',
         '-configuration', 'Release',
         '-derivedDataPath', derived,
         'build',
       ], { cwd: rootDir, stdio: 'inherit' })
-      if (macBuild.status === 0) {
-        const builtApp = join(derived, 'Build/Products/Release/JogoIdiomas.app')
+      if (macBuild.status !== 0) throw new Error('xcodebuild macOS falhou')
+      {
+        const builtApp = join(derived, 'Build/Products/Release/JogoIdiomasMac.app')
         if (existsSync(builtApp)) {
           const destinoApp = join(outDir, 'macos/JogoIdiomas.app')
           rmSync(destinoApp, { recursive: true, force: true })
-          spawnSync('cp', ['-R', builtApp, destinoApp], { stdio: 'inherit' })
-        }
+          if (spawnSync('cp', ['-R', builtApp, destinoApp], { stdio: 'inherit' }).status !== 0) throw new Error('Cópia macOS falhou')
+        } else throw new Error('Produto macOS não encontrado')
       }
       const teamEfetivo = teamId || env?.DEVELOPMENT_TEAM || lerTeamDeXcconfig(rootDir) || null
       if (teamEfetivo && sonda.identidadesCodesign.length > 0) {
@@ -1031,11 +1011,12 @@ export function empacotarApple({
           '-allowProvisioningUpdates',
           'build',
         ], { cwd: rootDir, stdio: 'inherit' })
-        const builtIosApp = join(derived, 'Build/Products/Release-iphoneos/JogoIdiomas.app')
-        if (iosBuild.status === 0 && existsSync(builtIosApp)) {
+        const builtIosApp = join(derived, 'Build/Products/Release-iphoneos/JogoIdiomasIOS.app')
+        if (iosBuild.status !== 0 || !existsSync(builtIosApp)) throw new Error('xcodebuild iphoneos falhou ou produto ausente')
+        {
           const destinoIosApp = join(outDir, 'ios/JogoIdiomas.app')
           rmSync(destinoIosApp, { recursive: true, force: true })
-          spawnSync('cp', ['-R', builtIosApp, destinoIosApp], { stdio: 'inherit' })
+          if (spawnSync('cp', ['-R', builtIosApp, destinoIosApp], { stdio: 'inherit' }).status !== 0) throw new Error('Cópia iOS falhou')
           const verifySign = spawnSync('codesign', ['--verify', '--deep', '--strict', destinoIosApp], { stdio: 'ignore' })
           iosBuildInfo = {
             sdk: 'iphoneos',
@@ -1122,7 +1103,13 @@ function parseCliArgs(argv) {
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const cli = parseCliArgs(process.argv.slice(2))
-  if (cli.xcodeproj) {
+  if (cli.extra.includes('--relatorio-local')) {
+    const outDir = join(ROOT_PADRAO, 'dist-apple')
+    const relatorio = detectarAmbienteApple({ instalado: cli.extra.includes('--instalado-ios') })
+    relatorio.bundles = Object.fromEntries(['macos', 'ios'].map(p => [p, resumirManifestoBundle(JSON.parse(readFileSync(join(outDir, p, 'web/apple-bundle-manifest.json'), 'utf8')))]))
+    writeFileSync(join(outDir, 'relatorio-artefatos.json'), JSON.stringify(relatorio, null, 2) + '\n')
+    console.log(JSON.stringify({ macos: relatorio.macos, ios: relatorio.ios }, null, 2))
+  } else if (cli.xcodeproj) {
     executarGeradorXcodeproj(ROOT_PADRAO, cli.extra)
   } else {
     try {

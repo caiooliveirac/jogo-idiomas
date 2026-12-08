@@ -199,9 +199,8 @@ final class GameWebViewController: NSObject, ObservableObject, WKNavigationDeleg
         }
 
         let scheme = url.scheme?.lowercased() ?? ""
-        if scheme == GameSchemeHandler.scheme && url.host?.lowercased() == GameSchemeHandler.host {
-            if navigationAction.navigationType == .reload,
-               navigationAction.targetFrame?.isMainFrame == true {
+        if GameStorageBridge.isGameDocument(url) {
+            if navigationAction.targetFrame?.isMainFrame == true {
                 refreshBootstrapUserScript()
             }
             decisionHandler(.allow)
@@ -215,8 +214,7 @@ final class GameWebViewController: NSObject, ObservableObject, WKNavigationDeleg
 
         if scheme == "http" || scheme == "https" || scheme == "mailto" {
             let isUserActivated = navigationAction.navigationType == .linkActivated
-            let isMainFrame = navigationAction.targetFrame?.isMainFrame ?? true
-            if isUserActivated || isMainFrame {
+            if isUserActivated {
                 openExternally(url)
             }
             decisionHandler(.cancel)
@@ -249,9 +247,9 @@ final class GameWebViewController: NSObject, ObservableObject, WKNavigationDeleg
         guard let url = navigationAction.request.url else { return nil }
         let scheme = url.scheme?.lowercased() ?? ""
 
-        if scheme == GameSchemeHandler.scheme && url.host?.lowercased() == GameSchemeHandler.host {
+        if GameStorageBridge.isGameDocument(url) {
             webView.load(navigationAction.request)
-        } else if scheme == "http" || scheme == "https" || scheme == "mailto" {
+        } else if navigationAction.navigationType == .linkActivated && ["http", "https", "mailto"].contains(scheme) {
             openExternally(url)
         }
         return nil

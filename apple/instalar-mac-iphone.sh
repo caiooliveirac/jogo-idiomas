@@ -90,12 +90,16 @@ if [[ -z "$TEAM_ID" && -f "$LOCAL_XCCONFIG" ]]; then
   TEAM_ID="$(sed -nE 's/^[[:space:]]*DEVELOPMENT_TEAM[[:space:]]*=[[:space:]]*([A-Z0-9]+)[[:space:]]*$/\1/p' "$LOCAL_XCCONFIG" | head -n 1)"
 fi
 
-if [[ -n "$TEAM_ID" ]]; then
-  cat > "$LOCAL_XCCONFIG" <<EOF
-// Configuração local do MacBook (ignorada no git; sem chaves privadas).
-DEVELOPMENT_TEAM = $TEAM_ID
-CODE_SIGN_STYLE = Automatic
-EOF
+if [[ -n "$TEAM_ID" && ! "$TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then
+  echo "Erro: Team ID deve ter 10 caracteres alfanuméricos maiúsculos." >&2
+  exit 1
+fi
+# Preserve configurações locais existentes. Flags de assinatura valem só para este build.
+if [[ -n "$TEAM_ID" && ! -f "$LOCAL_XCCONFIG" ]]; then
+  printf 'DEVELOPMENT_TEAM = %s\n' "$TEAM_ID" > "$LOCAL_XCCONFIG"
+fi
+if [[ ! -d node_modules ]]; then
+  npm ci
 fi
 
 # 1) Garante projeto Xcode reproduzível (gerado pela parte t2 / #658)
@@ -110,10 +114,7 @@ if [[ ! -f "$XCODEPROJ/project.pbxproj" ]]; then
 fi
 
 # 2) Empacota e audita os bundles offline macOS (desktop) e iPhone (leve / #653)
-PACOTE_ARGS=()
-if [[ ! -f "$REPO_ROOT/dist/index.html" ]]; then
-  PACOTE_ARGS+=(--build)
-fi
+PACOTE_ARGS=(--build)
 if [[ -n "$PACOTE_LEVE" ]]; then
   PACOTE_ARGS+=(--pacote-leve "$PACOTE_LEVE")
 fi
@@ -126,22 +127,18 @@ mkdir -p "$DERIVED_DATA" "$REPO_ROOT/dist-apple/macos"
 # 3) Compilação macOS (dist-apple/macos/JogoIdiomas.app)
 if [[ "$FAZER_MAC" -eq 1 ]]; then
   echo "==> Compilando JogoIdiomasMac (macOS perfil desktop)..."
-  MAC_SIGN_ARGS=()
-  if [[ -n "$TEAM_ID" ]]; then
-    MAC_SIGN_ARGS+=(DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic)
-  else
-    MAC_SIGN_ARGS+=(CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO)
-  fi
+  MAC_SIGN_ARGS=(CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO)
 
   xcodebuild \
     -project "$XCODEPROJ" \
     -scheme JogoIdiomasMac \
+    -sdk macosx \
     -configuration Release \
     -derivedDataPath "$DERIVED_DATA" \
     "${MAC_SIGN_ARGS[@]}" \
     build
 
-  BUILT_MAC_APP="$(find "$DERIVED_DATA/Build/Products/Release" -maxdepth 1 -name '*.app' -print -quit 2>/dev/null || true)"
+  BUILT_MAC_APP="$DERIVED_DATA/Build/Products/Release/JogoIdiomasMac.app"
   if [[ -z "$BUILT_MAC_APP" || ! -d "$BUILT_MAC_APP" ]]; then
     echo "Erro: compilação macOS concluiu sem produzir .app em $DERIVED_DATA/Build/Products/Release." >&2
     exit 1
@@ -150,6 +147,8 @@ if [[ "$FAZER_MAC" -eq 1 ]]; then
   DEST_MAC_APP="$REPO_ROOT/dist-apple/macos/JogoIdiomas.app"
   rm -rf "$DEST_MAC_APP"
   cp -R "$BUILT_MAC_APP" "$DEST_MAC_APP"
+  node scripts/empacotar-apple.mjs --relatorio-local
+  node -e 'const r = require("./dist-apple/relatorio-artefatos.json"); if (!r.macos.appGerado || !r.macos.instalavelNoMac) process.exit(1)'
   echo ""
   echo "macOS pronto: $DEST_MAC_APP"
   echo "  Abrir agora:            open \"$DEST_MAC_APP\""
@@ -184,7 +183,7 @@ if [[ "$FAZER_IOS" -eq 1 ]]; then
       -allowProvisioningUpdates \
       build
 
-    BUILT_IOS_APP="$(find "$DERIVED_DATA/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' -print -quit 2>/dev/null || true)"
+    BUILT_IOS_APP="$DERIVED_DATA/Build/Products/Release-iphoneos/JogoIdiomasIOS.app"
     if [[ -z "$BUILT_IOS_APP" || ! -d "$BUILT_IOS_APP" ]]; then
       echo "Erro: compilação iphoneos não gerou .app em $DERIVED_DATA/Build/Products/Release-iphoneos." >&2
       exit 1
@@ -193,8 +192,14 @@ if [[ "$FAZER_IOS" -eq 1 ]]; then
     echo "==> Conferindo assinatura da build iOS (codesign --verify)..."
     codesign --verify --deep --strict "$BUILT_IOS_APP"
 
+    DEST_IOS_APP="$REPO_ROOT/dist-apple/ios/JogoIdiomas.app"
+    rm -rf "$DEST_IOS_APP"
+    cp -R "$BUILT_IOS_APP" "$DEST_IOS_APP"
+    node scripts/empacotar-apple.mjs --relatorio-local
+    node -e 'const r = require("./dist-apple/relatorio-artefatos.json"); if (!r.ios.buildAssinadaVerificada) process.exit(1)'
     echo "==> Instalando no iPhone conectado ($IPHONE_ID)..."
-    xcrun devicectl device install app --device "$IPHONE_ID" "$BUILT_IOS_APP"
+    xcrun devicectl device install app --device "$IPHONE_ID" "$DEST_IOS_APP"
+    node scripts/empacotar-apple.mjs --relatorio-local --instalado-ios
     echo ""
     echo "iPhone instalado com build assinada (iphoneos)!"
     echo "Na primeira abertura com assinatura pessoal, autorize em: Ajustes → Geral → Gestão de VPN e Dispositivo."

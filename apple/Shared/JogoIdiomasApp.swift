@@ -41,7 +41,7 @@ struct JogoIdiomasApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        WindowGroup("Jogo de Idiomas") {
+        Window("Jogo de Idiomas", id: "jogo") {
             GameWebView(controller: controller)
                 .background(paperBackground)
                 .frame(minWidth: 960, minHeight: 640)
@@ -86,8 +86,7 @@ struct JogoIdiomasApp: App {
             .onReceive(
                 NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)
             ) { _ in
-                controller.flushLocalData()
-                controller.storageBridge.flushPendingWrites()
+                controller.flushLocalDataBeforeTerminate()
             }
         }
         #endif

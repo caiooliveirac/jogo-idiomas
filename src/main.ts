@@ -1152,7 +1152,7 @@ bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => {
   if (!bot && encerrarConversa(g)) stopAudio()
   setTarget(g, p)
 })
-const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
+const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen(), bot)
 const painel = createPainel({
   getGame: () => ref.current,
   frente: () => view.movement(0, 1),

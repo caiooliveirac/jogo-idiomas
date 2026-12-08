@@ -17,7 +17,7 @@ import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type Fa
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
 import { lerAmbienteApp } from './app-ambiente.ts'
-import { gravarDadoLocal, type PonteDadosLocais } from './dados-locais.ts'
+import { gravarDadoLocal, valorValido, type PonteDadosLocais } from './dados-locais.ts'
 
 const CHAVE_PARTIDA = 'jogo-idiomas:conversa' as const
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas' as const
@@ -109,7 +109,10 @@ export const vozDe = (lang: string) => VOZ[lang] ?? 'ar-EG'
 export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'outro idioma'} ou português…`
 
 export function criarConversaLivre(d: DepsConversaLivre) {
-  const st = d.armazenamento ?? localStorage
+  // Em modo privado/sem armazenamento o motor continua jogável nesta sessão.
+  const st = d.armazenamento ?? (() => {
+    try { return localStorage } catch { return { getItem: () => null, setItem: () => {} } }
+  })()
   const API = (d.apiBase ?? lerAmbienteApp().apiBase).replace(/\/+$/, '')
   const timeoutMs = d.timeoutMs ?? TIMEOUT_CONVERSA_MS
   // Short-circuit offline só com o fetch do navegador: testes que injetam `d.fetch` seguem como antes.
@@ -131,7 +134,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
   let pendenteSync = false
   let contaPronta: Promise<void> | null = null
   const salvarLocal = () => { gravar(CHAVE_PARTIDA, JSON.stringify(partidaLocal)) }
-  const camadasSalvas = (() => { try { return JSON.parse(st.getItem(CHAVE_CAMADAS) ?? 'null') as Camadas | null } catch { return null } })()
+  const camadasSalvas = (() => { try { const raw = st.getItem(CHAVE_CAMADAS); return valorValido(CHAVE_CAMADAS, raw) ? JSON.parse(raw) as Camadas : null } catch { return null } })()
   let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
 
   /** Liga o aparelho à conta: manda o save local (para não perder nada) e recebe a partida da conta. */
