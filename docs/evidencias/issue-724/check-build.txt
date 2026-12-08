@@ -1,0 +1,7 @@
+# npm run check && npm run build (#724)
+
+ Test Files  248 passed (248)
+      Tests  3912 passed | 1 skipped (3913)
+✓ built in 1.49s
+✓ built in 341ms
+EXIT=0
