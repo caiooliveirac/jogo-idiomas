@@ -4611,6 +4611,586 @@
       "pt": "«Hai! Ocha, dōzo.» Sim! O chá, aqui está."
     },
     {
+      "id": "ren-e9j2r7",
+      "file": "ren-e9j2r7.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！かんな、ありがとう。",
+      "pt": "«Konnichiwa! Kanna, arigatō.» Olá! Obrigado pelas plainas."
+    },
+    {
+      "id": "ren-1rzvjff",
+      "file": "ren-1rzvjff.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いま、店は準備中です。",
+      "pt": "«Ima, mise wa junbichū desu.» Agora a loja está em preparação."
+    },
+    {
+      "id": "ren-1rxx142",
+      "file": "ren-1rxx142.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "古い紙です。かんなの言葉です。",
+      "pt": "«Furui kami desu. Kanna no kotoba desu.» É um papel antigo. São palavras da plaina."
+    },
+    {
+      "id": "ren-7qlxki",
+      "file": "ren-7qlxki.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんじ、わかりますか？",
+      "pt": "«Kanji, wakarimasu ka?» Você entende os kanji?"
+    },
+    {
+      "id": "ren-t0k8ix",
+      "file": "ren-t0k8ix.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "やまださんに、会いましたね。",
+      "pt": "«Yamada-san ni, aimashita ne.» Você encontrou o Yamada, né?"
+    },
+    {
+      "id": "ren-1jpz2zm",
+      "file": "ren-1jpz2zm.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "くぎ？ちがいます。かんなです。",
+      "pt": "«Kugi? Chigaimasu. Kanna desu.» Prego? Não. É a plaina."
+    },
+    {
+      "id": "ren-1a009mw",
+      "file": "ren-1a009mw.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "教えてもらえませんか？",
+      "pt": "«Oshiete moraemasen ka?» Você poderia me ensinar?"
+    },
+    {
+      "id": "ren-15wrlko",
+      "file": "ren-15wrlko.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "これは「かんな」と読みます。",
+      "pt": "«Kore wa \"kanna\" to yomimasu.» Isto se lê “kanna”."
+    },
+    {
+      "id": "ren-nzhhjy",
+      "file": "ren-nzhhjy.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ！つぎは、さとうさんです。",
+      "pt": "«Ii desu yo! Tsugi wa, Satō-san desu.» Claro! O próximo é o Sato-san."
+    },
+    {
+      "id": "sato-1xl31vv",
+      "file": "sato-1xl31vv.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！さとうです。",
+      "pt": "«Konnichiwa! Satō desu.» Olá! Sou o Sato."
+    },
+    {
+      "id": "sato-1ur0rwf",
+      "file": "sato-1ur0rwf.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたは、店の定休日です。",
+      "pt": "«Ashita wa, mise no teikyūbi desu.» Amanhã é a folga regular da loja."
+    },
+    {
+      "id": "sato-441h8c",
+      "file": "sato-441h8c.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この道を行って、左です。",
+      "pt": "«Kono michi o itte, hidari desu.» Siga esta rua e vire à esquerda."
+    },
+    {
+      "id": "sato-oez8z6",
+      "file": "sato-oez8z6.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どこへ行きたいですか？",
+      "pt": "«Doko e ikitai desu ka?» Para onde você quer ir?"
+    },
+    {
+      "id": "sato-1w0dx19",
+      "file": "sato-1w0dx19.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんは、本が好きですね。",
+      "pt": "«Aoi-san wa, hon ga suki desu ne.» A Aoi gosta de livros, né?"
+    },
+    {
+      "id": "sato-1l45heb",
+      "file": "sato-1l45heb.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、2階はかばんです！",
+      "pt": "«Iie, nikai wa kaban desu!» Não, no 2º andar ficam as bolsas!"
+    },
+    {
+      "id": "sato-l1gwx4",
+      "file": "sato-l1gwx4.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この道を行って、左ですよ。",
+      "pt": "«Kono michi o itte, hidari desu yo.» Siga esta rua e vire à esquerda."
+    },
+    {
+      "id": "sato-1al39bt",
+      "file": "sato-1al39bt.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ATMもありますよ。",
+      "pt": "«Ētīemu mo arimasu yo.» Também tem caixa eletrônico."
+    },
+    {
+      "id": "sato-1hiw4bd",
+      "file": "sato-1hiw4bd.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！つぎは、なおこさんです。",
+      "pt": "«Hai! Tsugi wa, Naoko-san desu.» Isso! A próxima é a Naoko."
+    },
+    {
+      "id": "naoko-deutnl",
+      "file": "naoko-deutnl.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もしもし！なおこです。",
+      "pt": "«Moshi moshi! Naoko desu.» Alô! Sou a Naoko."
+    },
+    {
+      "id": "naoko-1ucd6u4",
+      "file": "naoko-1ucd6u4.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いま、どこへ行きたいですか？",
+      "pt": "«Ima, doko e ikitai desu ka?» Aonde você quer ir agora?"
+    },
+    {
+      "id": "naoko-1l50fnw",
+      "file": "naoko-1l50fnw.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ATMは、駅の横です。",
+      "pt": "«Ētīemu wa, eki no yoko desu.» O caixa eletrônico é ao lado da estação."
+    },
+    {
+      "id": "naoko-trc4m9",
+      "file": "naoko-trc4m9.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "電話で言ってください。",
+      "pt": "«Denwa de itte kudasai.» Diga ao telefone, por favor."
+    },
+    {
+      "id": "naoko-s7chdv",
+      "file": "naoko-s7chdv.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "みかさんも、元気ですね。",
+      "pt": "«Mika-san mo, genki desu ne.» A Mika também está animada, né?"
+    },
+    {
+      "id": "naoko-18xn9ae",
+      "file": "naoko-18xn9ae.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ、もう終わり？",
+      "pt": "«Are, mō owari?» Ué, já acabou?"
+    },
+    {
+      "id": "naoko-1bkfpss",
+      "file": "naoko-1bkfpss.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もしもし、ATMに行きたいんですが。",
+      "pt": "«Moshi moshi, Ētīemu ni ikitai n desu ga.» Alô, eu queria ir ao caixa eletrônico…"
+    },
+    {
+      "id": "naoko-4zr50f",
+      "file": "naoko-4zr50f.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、中じゃなくて、横です。",
+      "pt": "«Hai, naka ja nakute, yoko desu.» Sim, não é dentro, é ao lado."
+    },
+    {
+      "id": "naoko-1xc5wkm",
+      "file": "naoko-1xc5wkm.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！いいですね。すぐわかりますよ。",
+      "pt": "«Hai! Ii desu ne. Sugu wakarimasu yo.» Sim! Muito bem. Você vai achar logo."
+    },
+    {
+      "id": "aoi-1loiita",
+      "file": "aoi-1loiita.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！また会いましたね。",
+      "pt": "«Konnichiwa! Mata aimashita ne.» Olá! Nos encontramos de novo."
+    },
+    {
+      "id": "aoi-u36o7t",
+      "file": "aoi-u36o7t.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしの趣味は、本を読むことです。",
+      "pt": "«Watashi no shumi wa, hon o yomu koto desu.» Meu hobby é ler livros."
+    },
+    {
+      "id": "aoi-1s97u3q",
+      "file": "aoi-1s97u3q.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺を見るのが好きです。",
+      "pt": "«Otera o miru no ga suki desu.» Eu gosto de ver o templo."
+    },
+    {
+      "id": "aoi-1igf5uc",
+      "file": "aoi-1igf5uc.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、何が好きですか？",
+      "pt": "«Anata wa, nani ga suki desu ka?» De que você gosta?"
+    },
+    {
+      "id": "aoi-1vxr9b4",
+      "file": "aoi-1vxr9b4.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さとうさんの店に、本がありますね。",
+      "pt": "«Satō-san no mise ni, hon ga arimasu ne.» Na loja do Sato tem livros, né?"
+    },
+    {
+      "id": "aoi-f4qavx",
+      "file": "aoi-f4qavx.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃ！でも、いまは趣味の話です。",
+      "pt": "«Ocha! Demo, ima wa shumi no hanashi desu.» Chá! Mas agora estamos falando de hobbies."
+    },
+    {
+      "id": "aoi-144bolg",
+      "file": "aoi-144bolg.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "趣味は、本を読むことです。",
+      "pt": "«Shumi wa, hon o yomu koto desu.» Meu hobby é ler livros."
+    },
+    {
+      "id": "aoi-74voim",
+      "file": "aoi-74voim.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "見るのが好きです、ですね。",
+      "pt": "«Miru no ga suki desu, desu ne.» É “gosto de ver”, né?"
+    },
+    {
+      "id": "aoi-ujd5eb",
+      "file": "aoi-ujd5eb.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、音楽が少しできます。",
+      "pt": "«Hai, ongaku ga sukoshi dekimasu.» Sim, sei um pouco de música."
+    },
+    {
+      "id": "aoi-168douv",
+      "file": "aoi-168douv.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "本を読むのが好きです。",
+      "pt": "«Hon o yomu no ga suki desu.» Eu gosto de ler livros."
+    },
+    {
+      "id": "aoi-1ai5600",
+      "file": "aoi-1ai5600.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すごい！つぎは、やまださんです。",
+      "pt": "«Sugoi! Tsugi wa, Yamada-san desu.» Incrível! O próximo é o Yamada-san."
+    },
+    {
+      "id": "yamada-uy4dy3",
+      "file": "yamada-uy4dy3.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！あおいさんから聞きました。",
+      "pt": "«Konnichiwa! Aoi-san kara kikimashita.» Olá! A Aoi me contou."
+    },
+    {
+      "id": "yamada-1v0pknc",
+      "file": "yamada-1v0pknc.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "京都は、春と秋がきれいです。",
+      "pt": "«Kyōto wa, haru to aki ga kirei desu.» Em Kyoto, a primavera e o outono são bonitos."
+    },
+    {
+      "id": "yamada-frwgh8",
+      "file": "yamada-frwgh8.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたは、雨じゃないでしょう。",
+      "pt": "«Ashita wa, ame ja nai deshō.» Amanhã não deve chover."
+    },
+    {
+      "id": "yamada-8o1ism",
+      "file": "yamada-8o1ism.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "春と秋、どちらがいちばん好きですか？",
+      "pt": "«Haru to aki, dochira ga ichiban suki desu ka?» Primavera ou outono, de qual você mais gosta?"
+    },
+    {
+      "id": "yamada-16lawog",
+      "file": "yamada-16lawog.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんさんと話しましたね。",
+      "pt": "«Ren-san to hanashimashita ne.» Você conversou com o Ren, né?"
+    },
+    {
+      "id": "yamada-vby4vs",
+      "file": "yamada-vby4vs.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "雪？いいえ、雨じゃないでしょう。",
+      "pt": "«Yuki? Iie, ame ja nai deshō.» Neve? Não, não deve chover."
+    },
+    {
+      "id": "yamada-pr6p5",
+      "file": "yamada-pr6p5.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どの時がいちばん好きですか？",
+      "pt": "«Dono toki ga ichiban suki desu ka?» De que época você mais gosta?"
+    },
+    {
+      "id": "yamada-6cix1m",
+      "file": "yamada-6cix1m.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、雨じゃないでしょう。",
+      "pt": "«Hai, ame ja nai deshō.» Sim, não deve chover."
+    },
+    {
+      "id": "yamada-1lwulmo",
+      "file": "yamada-1lwulmo.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺は、にぎやかになりますよ。",
+      "pt": "«Otera wa, nigiyaka ni narimasu yo.» O templo fica animado."
+    },
+    {
+      "id": "yamada-421gmm",
+      "file": "yamada-421gmm.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！つぎは、みかさんです。",
+      "pt": "«Ii desu ne! Tsugi wa, Mika-san desu.» Que bom! A próxima é a Mika."
+    },
+    {
+      "id": "mika-lbhm8g",
+      "file": "mika-lbhm8g.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！やまださんから聞きました。",
+      "pt": "«Konnichiwa! Yamada-san kara kikimashita.» Olá! O Yamada-san me contou."
+    },
+    {
+      "id": "mika-ao5dwz",
+      "file": "mika-ao5dwz.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の庭に、もう行きましたか？",
+      "pt": "«Otera no niwa ni, mō ikimashita ka?» Você já foi ao jardim do templo?"
+    },
+    {
+      "id": "mika-zeliyv",
+      "file": "mika-zeliyv.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "温泉に入ったことがあります。",
+      "pt": "«Onsen ni haitta koto ga arimasu.» Eu já entrei em uma fonte termal."
+    },
+    {
+      "id": "mika-by1fhl",
+      "file": "mika-by1fhl.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんど、何をしてみたいですか？",
+      "pt": "«Kondo, nani o shite mitai desu ka?» O que você quer experimentar da próxima vez?"
+    },
+    {
+      "id": "mika-11wqswh",
+      "file": "mika-11wqswh.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "なおこさんと話しましたね。",
+      "pt": "«Naoko-san to hanashimashita ne.» Você falou com a Naoko, né?"
+    },
+    {
+      "id": "mika-jzg4sb",
+      "file": "mika-jzg4sb.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ？温泉は食べませんよ！",
+      "pt": "«E? Onsen wa tabemasen yo!» Hã? Fonte termal não se come!"
+    },
+    {
+      "id": "mika-xs3iyv",
+      "file": "mika-xs3iyv.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "入ってみたいです、ですね。",
+      "pt": "«Haitte mitai desu, desu ne.» E “quero experimentar entrar”, né?"
+    },
+    {
+      "id": "mika-qllwok",
+      "file": "mika-qllwok.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、もう行きました。",
+      "pt": "«Hai, mō ikimashita.» Sim, já fui."
+    },
+    {
+      "id": "mika-mixlmw",
+      "file": "mika-mixlmw.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "飲んだことがあります。",
+      "pt": "«Nonda koto ga arimasu.» Já tomei lá."
+    },
+    {
+      "id": "mika-14dttd7",
+      "file": "mika-14dttd7.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！こんど、いっしょに行きましょう！",
+      "pt": "«Ii desu ne! Kondo, issho ni ikimashō!» Que legal! Vamos juntos da próxima vez!"
+    },
+    {
       "id": "tanaka-me0yaz",
       "file": "tanaka-me0yaz.mp3",
       "voice": "tanaka",
@@ -8279,6 +8859,606 @@
       "lang": "ja",
       "de": "はい！おちゃ、どうぞ。はるとさんの、こうぼうですね。",
       "pt": "Sim! O chá, aqui está. A oficina do Haruto, né?"
+    },
+    {
+      "id": "ren-1ytpphj",
+      "file": "ren-1ytpphj.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！かんなを運んでくれて、ありがとう。",
+      "pt": "Olá! Obrigado por levar as plainas."
+    },
+    {
+      "id": "ren-12x2573",
+      "file": "ren-12x2573.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いまは準備中ですが、少し話せますよ。",
+      "pt": "Agora estamos em preparação, mas podemos conversar um pouco."
+    },
+    {
+      "id": "ren-h9yfwg",
+      "file": "ren-h9yfwg.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "古い紙があります。かんなの言葉が書いてあります。",
+      "pt": "Tem um papel antigo. Estão escritas palavras sobre a plaina."
+    },
+    {
+      "id": "ren-18v0sdv",
+      "file": "ren-18v0sdv.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんじ、わかりますか？聞いてくださいね。",
+      "pt": "Você entende os kanji? Pode perguntar, tá?"
+    },
+    {
+      "id": "ren-5v4gq2",
+      "file": "ren-5v4gq2.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "やまださんに会いましたね。いい天気でしょう？",
+      "pt": "Você encontrou o Yamada, né? O tempo deve ficar bom, né?"
+    },
+    {
+      "id": "ren-dnkr0p",
+      "file": "ren-dnkr0p.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "くぎじゃありませんよ。かんなの話です。",
+      "pt": "Não é prego. Estamos falando da plaina."
+    },
+    {
+      "id": "ren-l6eowc",
+      "file": "ren-l6eowc.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「教えてもらえませんか」と言ってみましょう。",
+      "pt": "Experimente dizer: “Você poderia me ensinar?”."
+    },
+    {
+      "id": "ren-ubkwru",
+      "file": "ren-ubkwru.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "これは「かんな」、こちらは「木」と読みますよ。",
+      "pt": "Isto se lê “kanna”, e este aqui se lê “ki”."
+    },
+    {
+      "id": "ren-llatnn",
+      "file": "ren-llatnn.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ！さとうさんの店にも行ってください。",
+      "pt": "Claro! Passe também na loja do Sato-san, por favor."
+    },
+    {
+      "id": "sato-1im2vuc",
+      "file": "sato-1im2vuc.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！れんさんから聞きましたよ。",
+      "pt": "Olá! O Ren me contou."
+    },
+    {
+      "id": "sato-1yganxu",
+      "file": "sato-1yganxu.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたは定休日です。今日、駅の近くへ行きます。",
+      "pt": "Amanhã é folga regular. Hoje vou até perto da estação."
+    },
+    {
+      "id": "sato-1d99rrp",
+      "file": "sato-1d99rrp.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この道を行って、左にバスがあります。",
+      "pt": "Siga esta rua e à esquerda passam os ônibus."
+    },
+    {
+      "id": "sato-204tii",
+      "file": "sato-204tii.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたも、バスかATMへ行きたいですか？",
+      "pt": "Você também quer ir ao ônibus ou ao caixa eletrônico?"
+    },
+    {
+      "id": "sato-z6vu4",
+      "file": "sato-z6vu4.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんと話しましたね。3階に本がありますよ。",
+      "pt": "Você falou com a Aoi, né? Tem livros no 3º andar."
+    },
+    {
+      "id": "sato-1v4cnmw",
+      "file": "sato-1v4cnmw.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ、2階はかばんと服です！",
+      "pt": "Está errado, o 2º andar é de bolsas e roupas!"
+    },
+    {
+      "id": "sato-2mejdp",
+      "file": "sato-2mejdp.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「行きたいんですが」と聞いてみてください。",
+      "pt": "Tente perguntar: “Eu queria ir…”."
+    },
+    {
+      "id": "sato-cc7iae",
+      "file": "sato-cc7iae.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この道を行って、左です。ATMは駅の横ですよ。",
+      "pt": "Siga esta rua e vire à esquerda. O caixa eletrônico fica ao lado da estação."
+    },
+    {
+      "id": "sato-lkd7d4",
+      "file": "sato-lkd7d4.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すぐわかりますよ。",
+      "pt": "Você vai achar logo."
+    },
+    {
+      "id": "sato-451cuk",
+      "file": "sato-451cuk.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、そうです！なおこさんにも電話してみてください。",
+      "pt": "Isso mesmo! Experimente ligar para a Naoko também."
+    },
+    {
+      "id": "naoko-1thnpvb",
+      "file": "naoko-1thnpvb.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もしもし、なおこです。さとうさんから聞きましたよ。",
+      "pt": "Alô, sou a Naoko. O Sato-san me contou."
+    },
+    {
+      "id": "naoko-o13ixn",
+      "file": "naoko-o13ixn.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いま、駅のATMへ行きたいですか？",
+      "pt": "Você quer ir ao caixa eletrônico da estação agora?"
+    },
+    {
+      "id": "naoko-1ilj28i",
+      "file": "naoko-1ilj28i.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ATMは、中じゃなくて、駅の横にありますよ。",
+      "pt": "O caixa eletrônico não é dentro, fica ao lado da estação."
+    },
+    {
+      "id": "naoko-121uvje",
+      "file": "naoko-121uvje.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さあ、「もしもし」から言ってみてください。",
+      "pt": "Vamos lá, tente falar começando por “alô”."
+    },
+    {
+      "id": "naoko-1n9e3in",
+      "file": "naoko-1n9e3in.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "みかさんに会いましたね。旅行の話、楽しいですね。",
+      "pt": "Você encontrou a Mika, né? As histórias de viagem são divertidas, né?"
+    },
+    {
+      "id": "naoko-5fog2t",
+      "file": "naoko-5fog2t.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ、まだ道を聞いていませんよ。",
+      "pt": "Ué, você ainda não perguntou o caminho."
+    },
+    {
+      "id": "naoko-1klt869",
+      "file": "naoko-1klt869.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「もしもし、ATMに行きたいんですが」と言ってみてください。",
+      "pt": "Tente dizer: “Alô, eu queria ir ao caixa eletrônico…”."
+    },
+    {
+      "id": "naoko-1mmjoh1",
+      "file": "naoko-1mmjoh1.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、駅の中じゃなくて、駅の横にありますよ。",
+      "pt": "Sim, não fica dentro da estação, mas ao lado da estação."
+    },
+    {
+      "id": "naoko-phgv3t",
+      "file": "naoko-phgv3t.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、とてもいいですね！この道を行けばわかりますよ。",
+      "pt": "Sim, muito bem! Se seguir esta rua, vai achar logo."
+    },
+    {
+      "id": "aoi-1oyso5p",
+      "file": "aoi-1oyso5p.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！お寺の前で、また会いましたね。",
+      "pt": "Olá! Nos encontramos de novo na frente do templo."
+    },
+    {
+      "id": "aoi-1f8ycfi",
+      "file": "aoi-1f8ycfi.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしの趣味は、京都の本を読むことです。",
+      "pt": "Meu hobby é ler livros sobre Kyoto."
+    },
+    {
+      "id": "aoi-a8tu9a",
+      "file": "aoi-a8tu9a.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "休みの日に、お寺の庭を見るのが好きです。",
+      "pt": "Nos dias de folga, gosto de observar o jardim do templo."
+    },
+    {
+      "id": "aoi-1yjks2g",
+      "file": "aoi-1yjks2g.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、何をするのが好きですか？",
+      "pt": "O que você gosta de fazer?"
+    },
+    {
+      "id": "aoi-9lhjtj",
+      "file": "aoi-9lhjtj.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さとうさんの店、3階に本がありますね。",
+      "pt": "Na loja do Sato tem livros no 3º andar, né?"
+    },
+    {
+      "id": "aoi-1mqljba",
+      "file": "aoi-1mqljba.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃはおいしいですね。でも、趣味の話ですよ。",
+      "pt": "Chá é gostoso, né? Mas estamos falando de hobbies."
+    },
+    {
+      "id": "aoi-2hr4o9",
+      "file": "aoi-2hr4o9.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「趣味は本を読むことです」と言いますよ。",
+      "pt": "A gente diz: “Meu hobby é ler livros”."
+    },
+    {
+      "id": "aoi-1n2iifx",
+      "file": "aoi-1n2iifx.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「お寺を見るのが好きです」もいいですよ。",
+      "pt": "“Gosto de ver o templo” também fica ótimo."
+    },
+    {
+      "id": "aoi-93brw3",
+      "file": "aoi-93brw3.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "少しだけできます。本を読むのが好きです。",
+      "pt": "Sei só um pouquinho. Gosto de ler livros."
+    },
+    {
+      "id": "aoi-mw9vdo",
+      "file": "aoi-mw9vdo.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "静かな時間が好きなんです。",
+      "pt": "Eu gosto do tempo silencioso."
+    },
+    {
+      "id": "aoi-qf3scj",
+      "file": "aoi-qf3scj.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！つぎは、やまださんに聞いてください。",
+      "pt": "Que legal! A seguir, pergunte ao Yamada-san."
+    },
+    {
+      "id": "yamada-1n8wo8j",
+      "file": "yamada-1n8wo8j.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！あおいさんから、写真のことを聞きましたよ。",
+      "pt": "Olá! A Aoi me contou sobre as suas fotos."
+    },
+    {
+      "id": "yamada-3gj49i",
+      "file": "yamada-3gj49i.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "京都のお寺は、春になると花がとてもきれいになります。",
+      "pt": "No templo de Kyoto, quando chega a primavera, as flores ficam muito bonitas."
+    },
+    {
+      "id": "yamada-1h6jp4l",
+      "file": "yamada-1h6jp4l.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたは雨じゃなくて、いい天気でしょう。",
+      "pt": "Amanhã não deve chover, o tempo deve ficar bom."
+    },
+    {
+      "id": "yamada-q7gsit",
+      "file": "yamada-q7gsit.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "春、夏、秋、冬の中で、どの季節がいちばん好きですか？",
+      "pt": "Entre primavera, verão, outono e inverno, de qual estação você mais gosta?"
+    },
+    {
+      "id": "yamada-uf067p",
+      "file": "yamada-uf067p.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんさんと、かんなの話をしましたね。",
+      "pt": "Você conversou com o Ren sobre a plaina, né?"
+    },
+    {
+      "id": "yamada-17wey1r",
+      "file": "yamada-17wey1r.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "雪じゃありませんよ。あしたはいい天気でしょう。",
+      "pt": "Não vai nevar. Amanhã o tempo deve ficar bom."
+    },
+    {
+      "id": "yamada-39wfzj",
+      "file": "yamada-39wfzj.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「春がいちばん好きです」と教えてくれますか？",
+      "pt": "Pode me dizer “Gosto mais da primavera”?"
+    },
+    {
+      "id": "yamada-y4oyeo",
+      "file": "yamada-y4oyeo.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ええ、いい天気でしょう。お寺もにぎやかになりますよ。",
+      "pt": "Sim, o tempo deve ficar bom. O templo também fica animado."
+    },
+    {
+      "id": "yamada-obzqcw",
+      "file": "yamada-obzqcw.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "みんな、花を見に来ますよ。",
+      "pt": "Todo mundo vem ver as flores."
+    },
+    {
+      "id": "yamada-1wnv0y2",
+      "file": "yamada-1wnv0y2.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！つぎは、みかさんと話してください。",
+      "pt": "Que bom! A seguir, converse com a Mika."
+    },
+    {
+      "id": "mika-16fhjox",
+      "file": "mika-16fhjox.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！やまださんから、季節のことを聞きましたよ。",
+      "pt": "Olá! O Yamada-san me contou sobre as estações."
+    },
+    {
+      "id": "mika-80799z",
+      "file": "mika-80799z.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "春、お寺の庭にもう行きましたか？きれいですよ。",
+      "pt": "Na primavera, você já foi ao jardim do templo? É bonito."
+    },
+    {
+      "id": "mika-9hepzs",
+      "file": "mika-9hepzs.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "京都の近くの温泉に入ったことがあります。",
+      "pt": "Eu já entrei em uma fonte termal perto de Kyoto."
+    },
+    {
+      "id": "mika-1b3k54g",
+      "file": "mika-1b3k54g.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、日本でどんなことをしてみたいですか？",
+      "pt": "Que tipo de coisa você quer experimentar no Japão?"
+    },
+    {
+      "id": "mika-sqwhu8",
+      "file": "mika-sqwhu8.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "なおこさんから聞きました。電話できましたね。",
+      "pt": "A Naoko me contou. Você conseguiu ligar, né?"
+    },
+    {
+      "id": "mika-11pz25v",
+      "file": "mika-11pz25v.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ？温泉は食べ物じゃありませんよ！入ります。",
+      "pt": "Hã? Fonte termal não é comida! A gente entra nela."
+    },
+    {
+      "id": "mika-1rszmlz",
+      "file": "mika-1rszmlz.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「温泉に入ったことがあります」と言いますよ。",
+      "pt": "A gente diz: “Já entrei em uma fonte termal”."
+    },
+    {
+      "id": "mika-89vpia",
+      "file": "mika-89vpia.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「入ってみたいです」も言ってみましょう。",
+      "pt": "Experimente dizer também “quero experimentar entrar”."
+    },
+    {
+      "id": "mika-156iean",
+      "file": "mika-156iean.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、もう行きましたよ。とてもよかったです。",
+      "pt": "Sim, já fui. Foi muito bom."
+    },
+    {
+      "id": "mika-13mkuw1",
+      "file": "mika-13mkuw1.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "温泉のあとのおちゃは最高でした。",
+      "pt": "O chá depois da fonte termal foi ótimo."
+    },
+    {
+      "id": "mika-rdxf4",
+      "file": "mika-rdxf4.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！こんど、いっしょに温泉に行きましょう！",
+      "pt": "Que legal! Vamos juntos à fonte termal da próxima vez!"
     },
     {
       "id": "haruto-mpww8x",
@@ -12239,6 +13419,606 @@
       "lang": "ja",
       "de": "はい！おちゃ、どうぞ。はるとさんの、こうぼうですね。祭り、楽しみですね。",
       "pt": "Sim! O chá, aqui está. A oficina do Haruto, né? O festival vai ser divertido, né?"
+    },
+    {
+      "id": "ren-xi3mtz",
+      "file": "ren-xi3mtz.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！かんなを運んでくれて、本当にありがとう。",
+      "pt": "Olá! Muito obrigado por levar as plainas."
+    },
+    {
+      "id": "ren-1g32w1t",
+      "file": "ren-1g32w1t.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いまは準備中ですが、道具のことなら少し話せますよ。",
+      "pt": "Agora estamos em preparação, mas sobre ferramentas podemos conversar um pouco."
+    },
+    {
+      "id": "ren-wd6j52",
+      "file": "ren-wd6j52.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "古い紙を見つけました。かんなの使い方が、かんじで書いてあります。",
+      "pt": "Encontrei um papel antigo. O modo de usar a plaina está escrito em kanji."
+    },
+    {
+      "id": "ren-1v2qhpt",
+      "file": "ren-1v2qhpt.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "かんじや使い方がわからなければ、いつでも聞いてくださいね。",
+      "pt": "Se não souber os kanji ou o modo de usar, pergunte quando quiser."
+    },
+    {
+      "id": "ren-1f46zoh",
+      "file": "ren-1f46zoh.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "やまださんに会いましたね。あしたはいい天気でしょう？",
+      "pt": "Você encontrou o Yamada, né? Amanhã o tempo deve ficar bom, né?"
+    },
+    {
+      "id": "ren-gjv43z",
+      "file": "ren-gjv43z.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "くぎは使いませんよ。いまはかんなの紙を見ています。",
+      "pt": "Não usamos pregos. Agora estamos vendo o papel da plaina."
+    },
+    {
+      "id": "ren-1yc4xmo",
+      "file": "ren-1yc4xmo.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「かんなの使い方を教えてもらえませんか」と言ってみてください。",
+      "pt": "Tente dizer: “Você poderia me ensinar como usar a plaina?”."
+    },
+    {
+      "id": "ren-qujjiy",
+      "file": "ren-qujjiy.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "これは「かんな」、こちらは「使い方」と読みます。やさしいですよ。",
+      "pt": "Isto se lê “kanna”, e este aqui se lê “tsukaikata”. É fácil."
+    },
+    {
+      "id": "ren-1rt10i6",
+      "file": "ren-1rt10i6.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もちろんです！この紙は、さとうさんにも見せてください。",
+      "pt": "Claro! Mostre este papel para o Sato-san também, por favor."
+    },
+    {
+      "id": "sato-vdsgzb",
+      "file": "sato-vdsgzb.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！れんさんから、かんなの紙のことを聞きましたよ。",
+      "pt": "Olá! O Ren me contou sobre o papel da plaina."
+    },
+    {
+      "id": "sato-rdodnm",
+      "file": "sato-rdodnm.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あしたは店の定休日なので、今日のうちに駅の近くへ行きます。",
+      "pt": "Como amanhã é a folga regular da loja, hoje mesmo vou até perto da estação."
+    },
+    {
+      "id": "sato-1kc1mwm",
+      "file": "sato-1kc1mwm.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この道をずっと行って、左のところにバスの場所とATMがあります。",
+      "pt": "Seguindo sempre por esta rua, à esquerda ficam o ponto de ônibus e o caixa eletrônico."
+    },
+    {
+      "id": "sato-1uktq9m",
+      "file": "sato-1uktq9m.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたも、バスの場所や駅のATMへ行きたいのですか？",
+      "pt": "Você também quer ir ao ponto de ônibus ou ao caixa eletrônico da estação?"
+    },
+    {
+      "id": "sato-nrryyp",
+      "file": "sato-nrryyp.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんと趣味の話をしましたね。3階に京都の本がありますよ。",
+      "pt": "Você conversou de hobbies com a Aoi, né? Há livros de Kyoto no 3º andar."
+    },
+    {
+      "id": "sato-7b400j",
+      "file": "sato-7b400j.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、2階はかばんと服ですよ。バスの場所は外です。",
+      "pt": "Haha, o 2º andar é de bolsas e roupas. O ponto de ônibus fica lá fora."
+    },
+    {
+      "id": "sato-1s1w7q5",
+      "file": "sato-1s1w7q5.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「行きたいんですが、どこですか」と聞いてみてください。この道を行って、左です。",
+      "pt": "Tente perguntar: “Eu queria ir lá, onde fica?”. Siga esta rua e vire à esquerda."
+    },
+    {
+      "id": "sato-1ktt9zv",
+      "file": "sato-1ktt9zv.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この道をずっと行って、左です。ATMは駅の横にありますよ。",
+      "pt": "Siga sempre por esta rua e vire à esquerda. O caixa eletrônico fica ao lado da estação."
+    },
+    {
+      "id": "sato-14ku0h0",
+      "file": "sato-14ku0h0.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "駅の近くだから、すぐわかりますよ。",
+      "pt": "Como é perto da estação, você vai achar logo."
+    },
+    {
+      "id": "sato-17urcm",
+      "file": "sato-17urcm.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうです！なおこさんが二寧坂で待っていますよ。",
+      "pt": "Exatamente! A Naoko está esperando na Ninenzaka."
+    },
+    {
+      "id": "naoko-py3zfg",
+      "file": "naoko-py3zfg.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もしもし、なおこです。さとうさんから電話の練習のことを聞きましたよ。",
+      "pt": "Alô, sou a Naoko. O Sato-san me falou do treino de telefonema."
+    },
+    {
+      "id": "naoko-1l5rfv7",
+      "file": "naoko-1l5rfv7.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いま、駅の横のATMへ行きたいのですか？電話で聞いてみましょう。",
+      "pt": "Você quer ir ao caixa eletrônico ao lado da estação agora? Vamos perguntar por telefone."
+    },
+    {
+      "id": "naoko-1a0wz4n",
+      "file": "naoko-1a0wz4n.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ATMは、駅の中じゃなくて、駅の横にあります。間違えやすいですね。",
+      "pt": "O caixa eletrônico não fica dentro da estação, mas ao lado. É fácil confundir, né?"
+    },
+    {
+      "id": "naoko-q00gib",
+      "file": "naoko-q00gib.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さあ、「もしもし」と言って、行きたい場所を聞いてみてください。",
+      "pt": "Vamos lá, diga “alô” e pergunte sobre o lugar aonde quer ir."
+    },
+    {
+      "id": "naoko-zl9z31",
+      "file": "naoko-zl9z31.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "みかさんに会いましたね。お寺や温泉の話をしていましたよ。",
+      "pt": "Você encontrou a Mika, né? Ela estava falando do templo e de fontes termais."
+    },
+    {
+      "id": "naoko-xgu9im",
+      "file": "naoko-xgu9im.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あら、まだ道を聞いていませんよ。もういちど電話してみましょう。",
+      "pt": "Ora, você ainda não perguntou o caminho. Vamos tentar ligar de novo."
+    },
+    {
+      "id": "naoko-1ivrs6g",
+      "file": "naoko-1ivrs6g.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「もしもし、ATMに行きたいんですが」と丁寧に言ってみましょう。",
+      "pt": "Experimente dizer com educação: “Alô, eu queria ir ao caixa eletrônico…”."
+    },
+    {
+      "id": "naoko-18b9ib1",
+      "file": "naoko-18b9ib1.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうです、トイレは中ですが、ATMは中じゃなくて駅の横ですよ。",
+      "pt": "Isso mesmo: o banheiro fica dentro, mas o caixa eletrônico não é dentro, é ao lado da estação."
+    },
+    {
+      "id": "naoko-3nib4e",
+      "file": "naoko-3nib4e.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_michi",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "とても丁寧で上手ですね！これで京都の道はもう安心ですよ。",
+      "pt": "Muito educado e bem falado! Com isso você já pode andar tranquilo por Kyoto."
+    },
+    {
+      "id": "aoi-18lmaog",
+      "file": "aoi-18lmaog.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！お寺の前で、またお会いしましたね。",
+      "pt": "Olá! Nos encontramos de novo na frente do templo."
+    },
+    {
+      "id": "aoi-s87lkp",
+      "file": "aoi-s87lkp.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしの趣味は、古い京都の本を静かに読むことです。",
+      "pt": "Meu hobby é ler livros sobre a antiga Kyoto com calma."
+    },
+    {
+      "id": "aoi-1u9hkgy",
+      "file": "aoi-1u9hkgy.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "休みの日に、お寺の庭を歩きながら見るのが好きなんです。",
+      "pt": "Nos dias de folga, eu gosto de caminhar observando o jardim do templo."
+    },
+    {
+      "id": "aoi-pp4j31",
+      "file": "aoi-pp4j31.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたの趣味は何ですか？お寺のあたりで、何をするのが好きですか？",
+      "pt": "Qual é o seu hobby? O que você gosta de fazer por aqui perto do templo?"
+    },
+    {
+      "id": "aoi-ntunmu",
+      "file": "aoi-ntunmu.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さとうさんの店に行きましたね。3階の本を、こんど見に行きたいです。",
+      "pt": "Você foi à loja do Sato, né? Quero ir ver os livros do 3º andar da próxima vez."
+    },
+    {
+      "id": "aoi-gxg9wj",
+      "file": "aoi-gxg9wj.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "たなかさんのおちゃはおいしいですよね。でも、いまは趣味の話をしていますよ。",
+      "pt": "O chá da Tanaka é uma delícia, né? Mas agora estamos falando de hobbies."
+    },
+    {
+      "id": "aoi-1kmth8s",
+      "file": "aoi-1kmth8s.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「趣味は写真を撮ることです」「お寺を見るのが好きです」のように言ってみてください。",
+      "pt": "Tente dizer algo como: “Meu hobby é tirar fotos” ou “Gosto de ver o templo”."
+    },
+    {
+      "id": "aoi-1pjtylm",
+      "file": "aoi-1pjtylm.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "できることも、ぜひ教えてください。",
+      "pt": "Conte também o que você sabe fazer, por favor."
+    },
+    {
+      "id": "aoi-1h0lgu0",
+      "file": "aoi-1h0lgu0.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "少しだけできますよ。でも、やっぱりお寺の前で本を読むのが好きですね。",
+      "pt": "Sei só um pouquinho. Mas, no fim das contas, gosto mesmo é de ler em frente ao templo."
+    },
+    {
+      "id": "aoi-18zz42o",
+      "file": "aoi-18zz42o.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の前は、静かでいいですよ。",
+      "pt": "A frente do templo é silenciosa e agradável."
+    },
+    {
+      "id": "aoi-117an57",
+      "file": "aoi-117an57.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すてきですね！お寺がいちばんきれいな季節を、やまださんに聞いてみてください。",
+      "pt": "Que legal! Pergunte ao Yamada-san em que estação o templo fica mais bonito."
+    },
+    {
+      "id": "yamada-18cc57m",
+      "file": "yamada-18cc57m.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！あおいさんから、お寺の写真を見るのが好きだと聞きましたよ。",
+      "pt": "Olá! A Aoi me contou que você gosta de ver fotos do templo."
+    },
+    {
+      "id": "yamada-de6f2n",
+      "file": "yamada-de6f2n.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "京都のお寺は、春になると花が咲いて、とてもきれいになりますし、にぎやかになります。",
+      "pt": "No templo de Kyoto, quando chega a primavera, as flores abrem e tudo fica muito bonito e animado."
+    },
+    {
+      "id": "yamada-yynnoz",
+      "file": "yamada-yynnoz.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さっき見たテレビでは、あしたは雨じゃなくて、朝からいい晴れでしょう。",
+      "pt": "Pelo que vi há pouco na TV, amanhã não deve chover, deve fazer um belo sol desde cedo."
+    },
+    {
+      "id": "yamada-15n6agk",
+      "file": "yamada-15n6agk.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺を見るなら、あなたはどの季節がいちばん好きですか？理由も教えてください。",
+      "pt": "Para visitar o templo, de qual estação você mais gosta? Conte também o motivo, por favor."
+    },
+    {
+      "id": "yamada-145rkqd",
+      "file": "yamada-145rkqd.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんさんと古い紙の話をしましたね。お寺の木にも、いいかんなが大事ですよ。",
+      "pt": "Você conversou com o Ren sobre o papel antigo, né? Uma boa plaina é essencial para a madeira do templo também."
+    },
+    {
+      "id": "yamada-akmfeb",
+      "file": "yamada-akmfeb.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、雪は降りませんよ。あしたは晴れでしょう。",
+      "pt": "Não, não vai nevar. Amanhã deve fazer sol."
+    },
+    {
+      "id": "yamada-11a6mdj",
+      "file": "yamada-11a6mdj.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「春がいちばん好きです。きれいになりますから」のように教えてください。",
+      "pt": "Me conte algo como “Gosto mais da primavera, porque fica bonito”."
+    },
+    {
+      "id": "yamada-akv34w",
+      "file": "yamada-akv34w.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ええ、雨は降らずに晴れでしょう。晴れの日は人が多くて、にぎやかになりますよ。",
+      "pt": "Sim, não deve chover e vai fazer sol. Em dias de sol vem muita gente e fica bem animado."
+    },
+    {
+      "id": "yamada-18w6t4h",
+      "file": "yamada-18w6t4h.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "カメラを持って来る人も、たくさんいますよ。",
+      "pt": "Também vem muita gente trazendo câmera."
+    },
+    {
+      "id": "yamada-1ukoooa",
+      "file": "yamada-1ukoooa.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！旅行や温泉が好きなみかさんにも、ぜひ話してみてください。",
+      "pt": "Que bom! Conte isso para a Mika também, que adora viagens e fontes termais."
+    },
+    {
+      "id": "mika-5gd8m0",
+      "file": "mika-5gd8m0.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！やまださんから、春は京都がいちばん好きだと聞きましたよ。",
+      "pt": "Olá! O Yamada-san me contou que na primavera você gosta mais de Kyoto."
+    },
+    {
+      "id": "mika-11ucayj",
+      "file": "mika-11ucayj.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "春は、お寺の庭にもう行きましたか？写真を撮ったことがありますか？",
+      "pt": "Na primavera, você já foi ao jardim do templo? Já tirou fotos lá?"
+    },
+    {
+      "id": "mika-1ungjqa",
+      "file": "mika-1ungjqa.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "京都の近くの温泉に入ったことがあります。あとでおちゃも飲みましたよ。",
+      "pt": "Eu já entrei em uma fonte termal perto de Kyoto. Depois tomei chá também."
+    },
+    {
+      "id": "mika-1ek35hl",
+      "file": "mika-1ek35hl.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、京都や日本で、こんどどんなことをしてみたいですか？いっしょに話しましょう。",
+      "pt": "E você, que tipo de coisa quer experimentar em Kyoto ou no Japão? Vamos conversar."
+    },
+    {
+      "id": "mika-upj94k",
+      "file": "mika-upj94k.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "なおこさんから聞きましたよ。電話で上手にATMの道を聞いたんですね。",
+      "pt": "A Naoko me contou. Você pediu o caminho do caixa eletrônico muito bem por telefone, né?"
+    },
+    {
+      "id": "mika-1k4bfso",
+      "file": "mika-1k4bfso.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、温泉は食べ物じゃありませんよ！ゆっくり入るものです。",
+      "pt": "Haha, fonte termal não é comida! É um lugar onde a gente entra para relaxar."
+    },
+    {
+      "id": "mika-1uxlyiv",
+      "file": "mika-1uxlyiv.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「お寺を見たことがあります。こんど温泉に入ってみたいです」のように言ってみてください。",
+      "pt": "Tente dizer: “Já vi o templo. Da próxima vez quero experimentar entrar numa fonte termal”."
+    },
+    {
+      "id": "mika-1x4g8c3",
+      "file": "mika-1x4g8c3.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "やってみたいことも、ぜひ教えてください。",
+      "pt": "Conte também o que você quer experimentar, por favor."
+    },
+    {
+      "id": "mika-n6xvne",
+      "file": "mika-n6xvne.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ええ、もう何度か行きましたよ。花を見ながら飲んだおちゃが忘れられません。",
+      "pt": "Sim, já fui várias vezes. Não esqueço o chá que tomei olhando as flores."
+    },
+    {
+      "id": "mika-73ot21",
+      "file": "mika-73ot21.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたも、こんどぜひ飲んでみてください。",
+      "pt": "Da próxima vez, experimente tomar você também."
+    },
+    {
+      "id": "mika-1jg0mlj",
+      "file": "mika-1jg0mlj.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_shiki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すてきですね！春は京都のあと、いっしょに温泉とおちゃを楽しみましょう！",
+      "pt": "Maravilha! Na primavera, depois de Kyoto, vamos curtir juntos a fonte termal e o chá!"
     }
   ]
 }
