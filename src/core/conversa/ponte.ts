@@ -5,6 +5,7 @@ import { recordEvidence, type Game } from '../game.ts'
 import { applyReward } from '../rpg.ts'
 import { dueWords, review, saveWord } from '../vocab.ts'
 import type { Evidencia, ResultadoTurno } from './tipos.ts'
+import { langDe } from './livro.ts'
 
 /** Formas que a revisão espaçada pede hoje neste idioma (para o morador reusar, se couber). */
 export function revisarHoje(g: Game, lang: string, agora: number, teto = 3): string[] {
@@ -18,16 +19,23 @@ export function revisarHoje(g: Game, lang: string, agora: number, teto = 3): str
 export function aplicarEvidencias(g: Game, evs: readonly Evidencia[], itens: readonly ItemCurriculo[], agora: number) {
   const s = g.state
   for (const e of evs) {
+    // Palavra do vocabulário praticada no Caderno (`v:<chave>`): mesma fila de revisão, sem item de currículo.
+    if (e.item.startsWith('v:') && e.iniciativa === 'jogador') {
+      const chave = e.item.slice(2)
+      if (s.vocab.entries[chave] && e.modo !== 'exposicao') review(s.vocab, chave, e.modo === 'autonoma' ? 'recuperou' : 'reconheceu-assistido', { now: agora })
+      continue
+    }
     const it = itens.find(i => i.id === e.item)
     if (!it || !it.formas?.length || it.tipo === 'can') continue
-    const lang = e.item.split('.')[0]
+    const lang = langDe(e)
     const entrada = saveWord(s.vocab, { lang, termo: it.formas[0], pt: it.pt ?? it.titulo, contexto: `conversa com ${e.npc}: ${e.trecho.slice(0, 80)}`, fonte: 'dialogo', now: agora, saved: false, heard: e.iniciativa === 'npc' })
     if (e.modo === 'assistida' || (e.modo === 'exposicao' && e.nivel === 'entendido')) review(s.vocab, entrada.key, 'reconheceu-assistido', { now: agora })
     if (e.modo === 'autonoma') {
       review(s.vocab, entrada.key, 'recuperou', { now: agora })
       recordEvidence(g, {
-        challengeId: `conversa:${e.item}`, lang, skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: agora,
-        modalidade: 'escrita-curta', producaoPropria: true, detalhe: `${e.nivel === 'reutilizado' ? 'Reutilizou' : 'Recuperou'} ${it.formas[0]} conversando com ${e.npc}.`,
+        // Modalidade real: digitar na conversa é escrita; só conta como fala quando o aparelho de fato ouviu.
+        challengeId: `conversa:${e.item}`, lang, skill: e.canal === 'fala' ? 'fala' : 'escrita', ok: true, firstTry: true, assists: ['nenhuma'], t: agora,
+        modalidade: e.canal === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: true, detalhe: `${e.nivel === 'reutilizado' ? 'Reutilizou' : 'Recuperou'} ${it.formas[0]} conversando com ${e.npc}.`,
       }, { alvo: `vocab:${entrada.key}`, cena: `conversa:${e.npc}`, frase: e.trecho, palavras: [entrada.key] })
     }
   }
@@ -48,6 +56,14 @@ export function aplicarErros(g: Game, r: ResultadoTurno, agora: number) {
     const v = saveWord(s.vocab, { lang: e.lang, termo: e.natural.orig, pt: e.natural.pt, contexto: `acertou sozinho conversando`, fonte: 'dialogo', now: agora, saved: true, heard: false })
     review(s.vocab, v.key, 'recuperou', { now: agora })
   }
+  s.memoryRevision++
+}
+
+/** Prática do Caderno que não saiu: a forma volta logo na revisão espaçada (o mesmo "errou" dos moradores). */
+export function aplicarErroDePratica(g: Game, o: { lang: string; termo: string; pt: string; item: string }, agora: number) {
+  const s = g.state
+  const chave = o.item.startsWith('v:') ? o.item.slice(2) : saveWord(s.vocab, { lang: o.lang, termo: o.termo, pt: o.pt, contexto: 'prática do Caderno: ainda não saiu', fonte: 'desafio', now: agora, saved: true, heard: false }).key
+  if (s.vocab.entries[chave]) review(s.vocab, chave, 'errou', { now: agora })
   s.memoryRevision++
 }
 

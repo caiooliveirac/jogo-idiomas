@@ -38,7 +38,7 @@ import { DICAS_ESTACAO, ESTACOES } from './content/dicas-estacao.ts'
 import type { Vec } from './core/types.ts'
 import { acoesHeroi } from './ui/acoes-heroi.ts'
 import { createHud, startScreen } from './ui/hud.ts'
-import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
+import { dueWords, lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
@@ -53,7 +53,12 @@ import { renderTrilhaHtml } from './ui/trilha.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
 import { moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
-import { aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { criarConta } from './ui/conta.ts'
+import { criarProgresso } from './ui/progresso.ts'
+import './ui/progresso.css'
+import { langDisplayName } from './ui/direcao-texto.ts'
+import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
+import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
@@ -772,6 +777,16 @@ const minimap = createMinimap(
   orderPoints,
   g => extraMapa(g),
 )
+// A conta no aparelho (07/12): tudo que o jogador faz com o idioma (turno, cena, prática do Caderno, revisão)
+// entra aqui e sincroniza ao abrir o jogo, ao voltar a rede e ao sair, sem depender de abrir um morador.
+const conta = bot ? null : criarConta({
+  vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
+  aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } else { saved.vocab = v; saveState() } },
+  aparelho: navigator.userAgent.slice(0, 40),
+  aoMudar: () => progresso?.atualizar(),
+})
+conta?.ligar(window, document)
+conta?.aoAbrir()
 // Conversa livre (07/12): moradores com ficha conversam pelo servidor (Haiku 5.5); o robô segue o roteiro.
 // Uma por cidade visitada nesta aba (cada uma tem seu painel no body); a da cidade atual fica em `conversa`.
 const conversas = new Map<string, ReturnType<typeof criarConversaLivre> | null>()
@@ -782,7 +797,8 @@ const conversaDe = (id: string) => {
 const novaConversa = (id: string) => {
   const fichasDaCidade = FICHAS[id]
   const langConversa = fichasDaCidade ? Object.values(fichasDaCidade)[0].lang : ''
-  return fichasDaCidade && !bot ? criarConversaLivre({
+  return fichasDaCidade && conta ? criarConversaLivre({
+    conta,
     fichas: fichasDaCidade, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
     nivel: () => ref.current?.state.level ?? 'A1',
     hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
@@ -799,8 +815,6 @@ const novaConversa = (id: string) => {
       saveState(g)
     },
     aoFechar: () => saveState(ref.current),
-    vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
-    aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } },
     pararAudio: () => stopAudio(),
     // 💬 Perguntar sobre a cidade: só em cidade que já tem base canônica (as outras ganham sozinhas quando tiverem)
     conhecimento: npc => {
@@ -831,6 +845,32 @@ const novaConversa = (id: string) => {
   }) : null
 }
 let conversa = conversaDe(cityId)
+// 📒 Meu progresso: o Caderno do idioma da cidade em que o herói está (entrada pelo menu principal).
+const progresso = conta ? criarProgresso({
+  raiz: document.querySelector('#progresso') as HTMLElement,
+  conta,
+  lang: () => city.lang,
+  nomeIdioma: () => langDisplayName(city.lang),
+  curriculo: () => curriculoDe(city.lang),
+  city: () => city,
+  fichas: () => FICHAS[cityId],
+  nivel: () => ref.current?.state.level ?? saved.level ?? 'A1',
+  vencidas: () => ref.current ? dueWords(ref.current.state.vocab, { lang: city.lang, now: Date.now(), limit: 30 }) : [],
+  agora: Date.now,
+  aoPraticar: (evs, r, sit) => {
+    const g = ref.current
+    if (!g) return
+    // A prática alimenta a mesma revisão espaçada e o mesmo perfil do jogo (ponte.ts): nada paralelo.
+    aplicarEvidencias(g, evs, curriculoDe(city.lang)?.itens ?? [], Date.now())
+    if (r.veredito === 'nao-reconheci' && sit.aceitas[0]) aplicarErroDePratica(g, { lang: city.lang, termo: sit.aceitas[0].orig, pt: sit.aceitas[0].pt, item: sit.alvo }, Date.now())
+    saveState(g)
+  },
+  temAudio: l => hasAudio(l),
+  tocar: l => { playLine(l) },
+  irAteMorador: npcId => { if (!ref.current || !city.npcs.some(n => n.id === npcId)) return false; focusStreetNpc(ref.current, npcId); return true },
+}) : null
+;(window as unknown as { progresso?: typeof progresso }).progresso = progresso
+;(document.querySelector('#progressoBtn') as HTMLButtonElement).onclick = () => { painel.fechar(); progresso?.abrir() }
 ;(window as unknown as { conversaLivre?: typeof conversa }).conversaLivre = conversa
 const keys = new Set<string>()
 // Lista-alvo do nível (core/lista-alvo.ts): carregada sob demanda na 1ª vez que o caderno abre.
@@ -856,7 +896,13 @@ function abrirPratica(g: Game) {
     registrar: (item, ok) => {
       const jogo = ref.current
       if (!jogo) return
-      registrarPratica(jogo.state.vocab, lista, item.palavra, item.tipo, ok, Date.now())
+      const agora = Date.now()
+      const e = registrarPratica(jogo.state.vocab, lista, item.palavra, item.tipo, ok, agora)
+      // A prática de palavras também entra no perfil da conta ("já sei" sozinho não prova nada: não registra).
+      if (e && conta && !(item.tipo === 'conhecer' && ok)) {
+        conta.registrar(evidenciaDePalavra(conta.partida().registro, { lang: lista.lang, chave: e.key, termo: e.termo, pt: e.pt, tipo: item.tipo, acertou: ok, t: agora, tentativa: `r-${agora.toString(36)}-${Math.random().toString(36).slice(2, 8)}` }))
+        conta.vocabMudou()
+      }
       saveState(jogo)
     },
   })
@@ -864,6 +910,7 @@ function abrirPratica(g: Game) {
 }
 const outroAberto = () => vocabCtrl.isOpen()
   || Boolean(pratica?.aberta())
+  || Boolean(progresso?.aberta())
   || Boolean(conversa?.aberta())
   || orderCtrl.isOpen()
   || discoveryCtrl.isOpen()
@@ -873,6 +920,23 @@ const outroAberto = () => vocabCtrl.isOpen()
 const overlayOpen = () => outroAberto() || transicao.cobrindo() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
+/** Respostas dadas em cenas e capítulos concluídos viram evidência da conta (core/conversa/fontes.ts). */
+let capitulosVistos = 0
+let jogoColetado: Game | null = null
+function coletarAprendizado(g: Game) {
+  const feitos = g.state.completedStorylets
+  // A viagem troca de cidade sem recarregar a página: a base dos capítulos é a do jogo em curso.
+  if (g !== jogoColetado) { jogoColetado = g; capitulosVistos = feitos.length }
+  if (!conta) { if (g.state.cenas?.length) g.state.cenas = []; return }
+  const itens = curriculoDe(g.city.lang)?.itens ?? []
+  for (const c of g.state.cenas?.splice(0) ?? []) {
+    conta.registrar(evidenciasDeCena(conta.partida().registro, c, {
+      lang: g.city.lang, itens, cidade: g.city.id, objetivos: g.city.dialog[g.state.level]?.[c.cena]?.curriculo ?? [], tentativa: `c-${g.city.id}-${c.cena}-${c.t}`,
+    }))
+  }
+  for (const id of feitos.slice(capitulosVistos)) conta.registrar(evidenciaDeMissao({ lang: g.city.lang, cidade: g.city.id, missao: id, titulo: id, t: Date.now() }))
+  capitulosVistos = feitos.length
+}
 
 declare global {
   interface Window {
@@ -1148,7 +1212,7 @@ const painel = createPainel({
     irAteMorador: npcId => focusStreetNpc(ref.current, npcId),
   },
   trilha: g => {
-    const reg = conversa?.partida().registro
+    const reg = conta?.partida().registro
     return renderTrilhaHtml(curriculoDe(g.city.lang), reg ? niveisPorItem(reg, g.city.lang) : {}, g.city)
   },
   listaAlvo: g => { const l = listaDe(g.city.lang); return l ? renderResumoListaHtml(l, progressoLista(l, g.state.vocab)) : '' },
@@ -1157,6 +1221,8 @@ const painel = createPainel({
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    // Meu progresso: Esc volta uma tela (e fecha no índice)
+    if (progresso?.aberta()) { progresso.voltar(); keys.clear(); return }
     // Esc fecha o que estiver aberto (inclusive a conversa); sem nada aberto, abre o caderno (menu)
     if (!overlayOpen() && ref.current && encerrarConversa(ref.current)) { stopAudio(); keys.clear(); return }
     const havia = overlayOpen()
@@ -1299,6 +1365,7 @@ function frame(now: number) {
     hud.update(g, view)
     stationPanel(g, world, to => { stopAudio(); saveHero(g); void viajarPara(to) }, ORDERS, overlayOpen() || Boolean(g.state.interior), DISCOVERIES)
     const nEv = g.state.events.length
+    coletarAprendizado(g)
     toasts(g)
     view.destaqueGuia = g.state.guideHighlight?.at ?? null
     if (window.__fb.frames % 30 === 0) atualizarBadgeGuia()

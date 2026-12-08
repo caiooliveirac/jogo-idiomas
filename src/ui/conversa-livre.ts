@@ -4,11 +4,11 @@
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
 import { rtlAttr } from './direcao-texto.ts'
 import type { Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
-import { normalizarPartida, partidaVazia, processarTurno, type Partida } from '../core/conversa/turno.ts'
+import { processarTurno } from '../core/conversa/turno.ts'
+import type { Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../core/curriculo.ts'
 import type { Level } from '../core/types.ts'
-import { mergeVocab, normalizeVocabStore, type VocabStore } from '../core/vocab.ts'
 import { esc } from './vocab.ts'
 import { caderno } from '../core/conversa/caderno.ts'
 import { ehLatino } from '../core/conversa/escrita.ts'
@@ -17,7 +17,6 @@ import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type Fa
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
 
-const CHAVE_PARTIDA = 'jogo-idiomas:conversa'
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
 const API = '/jogo/api'
 
@@ -36,8 +35,8 @@ export interface DepsConversaLivre {
   /** Aplica no jogo (vocab, elo, itens) e persiste o save local. */
   aoResultado(r: ResultadoTurno, ficha: Ficha): void
   aoFechar(): void
-  vocabLocal(): VocabStore
-  aoVocabDaConta(v: VocabStore): void
+  /** A conta no aparelho (ui/conta.ts): espelho da partida, fila de envio e sincronia. */
+  conta: Conta
   armazenamento?: Pick<Storage, 'getItem' | 'setItem'>
   fetch?: typeof fetch
   /** reconhecimento de voz do navegador (padrão) ou fábrica de teste; `null` desliga o 🎤 */
@@ -100,46 +99,35 @@ export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?
 export function criarConversaLivre(d: DepsConversaLivre) {
   const st = d.armazenamento ?? localStorage
   const f = d.fetch ?? fetch.bind(globalThis)
-  let partidaLocal: Partida = (() => { try { return normalizarPartida(JSON.parse(st.getItem(CHAVE_PARTIDA) ?? 'null')) } catch { return partidaVazia() } })()
-  let pendenteSync = false
-  let contaPronta: Promise<void> | null = null
-  const salvarLocal = () => { try { st.setItem(CHAVE_PARTIDA, JSON.stringify(partidaLocal)) } catch { /* cheio */ } }
+  const conta = d.conta
   const camadasSalvas = (() => { try { return JSON.parse(st.getItem(CHAVE_CAMADAS) ?? 'null') as Camadas | null } catch { return null } })()
   let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
 
-  /** Liga o aparelho à conta: manda o save local (para não perder nada) e recebe a partida da conta. */
-  function conectar(): Promise<void> {
-    contaPronta ??= (async () => {
-      try {
-        const r = await f(`${API}/conta`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ aparelho: navigator.userAgent.slice(0, 40), partida: partidaLocal, vocab: d.vocabLocal() }) })
-        if (!r.ok) throw new Error(String(r.status))
-        const b = await r.json() as { partida: unknown; vocab: unknown }
-        partidaLocal = normalizarPartida(b.partida)
-        salvarLocal()
-        d.aoVocabDaConta(mergeVocab(d.vocabLocal(), normalizeVocabStore(b.vocab)))
-        pendenteSync = false
-      } catch { contaPronta = null }
-    })()
-    return contaPronta
-  }
+  /** Liga o aparelho à conta: manda o que foi feito sem rede e recebe o espelho da conta. */
+  const conectar = () => conta.conectar()
 
   async function turno(ped: PedidoTurno): Promise<ResultadoTurno> {
     try {
-      if (pendenteSync) { contaPronta = null; await conectar() }
+      // Houve turno sem rede: antes do próximo, a memória do morador feita aqui sobe para a conta.
+      if (conta.temPartidaParaSubir()) await conectar()
       // Mesmo id de turno em nova tentativa: o servidor devolve o mesmo resultado (um só registro).
       for (let tentativa = 0; tentativa < 2; tentativa++) {
         const r = await f(`${API}/conversa/turno`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ped) }).catch(() => null)
-        if (r?.status === 401) { contaPronta = null; await conectar(); continue }
+        if (r?.status === 401) { await conectar(); continue }
         if (r?.ok) {
           const b = await r.json() as { resultado: ResultadoTurno }
+          // A conta já guardou o turno; o aparelho atualiza o espelho (índice e livro) para o Caderno ver na hora.
+          if (!b.resultado.repetido) conta.espelhar(b.resultado.evidencias)
           return b.resultado
         }
       }
     } catch { /* cai no local */ }
-    // Sem servidor: conversa local na partida do aparelho; juntada à conta na próxima conexão.
-    pendenteSync = true
-    const res = await processarTurno(partidaLocal, ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
-    salvarLocal()
+    // Sem servidor: conversa local na partida do aparelho; as evidências entram na fila de envio e as relações
+    // se juntam à conta na próxima conexão.
+    conta.partidaMudouSemRede()
+    const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
+    conta.enfileirar(res.evidencias)
+    conta.salvar()
     return res
   }
 
@@ -232,10 +220,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (rp.acao === 'despedir') status.textContent = 'a conversa terminou (pode continuar se quiser)'
     }
 
-    const pedido = (entrada: string): PedidoTurno => ({
+    // Modalidade real do turno: a frase que o 🎤 transcreveu foi falada; a digitada, escrita.
+    let veioDaVoz = false
+    const pedido = (entrada: string, falado = false): PedidoTurno => ({
       turno: novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
       dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
       camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
+      ...(falado ? { canal: 'fala' as const } : {}),
     })
 
     raiz.querySelector<HTMLButtonElement>('.cl-ajuda-btn')!.onclick = () => {
@@ -247,6 +238,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     raiz.querySelector('form')!.addEventListener('submit', async ev => {
       ev.preventDefault()
       const t = input.value.trim()
+      const falado = veioDaVoz
+      veioDaVoz = false
       if (!t || ocupado) return
       ocupado = true
       const meu = document.createElement('p')
@@ -255,7 +248,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.append(meu)
       input.value = ''
       status.textContent = '…'
-      try { mostrar(await turno(pedido(t))) } finally { ocupado = false; input.focus() }
+      try { mostrar(await turno(pedido(t, falado))) } finally { ocupado = false; input.focus() }
     })
     // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
     const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
@@ -265,7 +258,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       lang: () => ficha.lang,
       estado: vozEstado,
       pararAudio: () => { vozCidadeCtrl?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
-      aoTexto: texto => { input.value = texto; formEl.requestSubmit() },
+      aoTexto: texto => { input.value = texto; veioDaVoz = true; formEl.requestSubmit() },
       aoEstado: ouvindo => { if (ouvindo) status.textContent = '🎤 ouvindo…'; else if (status.textContent === '🎤 ouvindo…') status.textContent = '' },
       aoErro: msg => { status.textContent = msg },
     })
@@ -354,7 +347,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
   /** 📒 Caderno: evidência por item, unidades, lacunas, viagem, prova e prática fora do chat; ligar outro aparelho. */
   function htmlCaderno(lang: string): string {
-    const c = caderno(partidaLocal.registro, d.itens, lang, d.percurso)
+    const c = caderno(conta.partida().registro, d.itens, lang, d.percurso)
     const n = c.porNivel
     const li = (x: string) => `<li>${x}</li>`
     return `<h3>📒 Caderno</h3>
@@ -372,21 +365,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
   }
 
   /** Ligar outro aparelho: este mostra um código; o outro digita. */
-  async function codigoParaOutroAparelho(): Promise<string | null> {
-    await conectar()
-    const r = await f(`${API}/conta/codigo`, { method: 'POST', credentials: 'same-origin' }).catch(() => null)
-    return r?.ok ? ((await r.json()) as { codigo: string }).codigo : null
-  }
-  async function vincular(codigo: string): Promise<boolean> {
-    const r = await f(`${API}/conta/vincular`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo, aparelho: navigator.userAgent.slice(0, 40), partida: partidaLocal, vocab: d.vocabLocal() }) }).catch(() => null)
-    if (!r?.ok) return false
-    const b = await r.json() as { partida: unknown; vocab: unknown }
-    partidaLocal = normalizarPartida(b.partida)
-    salvarLocal()
-    d.aoVocabDaConta(mergeVocab(d.vocabLocal(), normalizeVocabStore(b.vocab)))
-    contaPronta = Promise.resolve()
-    return true
-  }
+  const codigoParaOutroAparelho = () => conta.codigo()
+  const vincular = (codigo: string) => conta.vincular(codigo)
 
-  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => partidaLocal, temFicha: (npc: string) => Boolean(d.fichas[npc]) }
+  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]) }
 }
