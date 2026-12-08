@@ -28,4 +28,3 @@ Na rodada anterior das 5 suítes, 4 passaram (107 testes); o único caso vermelh
       Tests  1 failed | 125 passed (126)
    Start at  16:39:47
    Duration  106.97s (tests 98%, import 1%, transform 1%)
-

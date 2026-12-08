@@ -25,7 +25,7 @@ src/content/cairo.ts
 src/core/cairo-moradores-10.test.ts
 Simulação de aplicação do patch da missão sobre origin/main (worktree descartável):
 <stdin>:178: trailing whitespace.
-Branch: `agente/628-adicionar-2-moradores-com-corpo-do-elenc`  
+Branch: `agente/628-adicionar-2-moradores-com-corpo-do-elenc`
 Applied patch to 'docs/curriculo/matriz-ar.md' cleanly.
 Applied patch to 'docs/curriculo/matriz-arz.md' cleanly.
 Falling back to direct application...
