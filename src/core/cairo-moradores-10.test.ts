@@ -62,8 +62,8 @@ const COBERTOS_NOVOS = [
   'arz.can.visitar-e-convidar',
   'arz.can.oferecer-e-aceitar',
 ]
-/** Hash dos 8 moradores anteriores (npcs, speakers, elenco e as 8 cenas) — qualquer edição neles quebra este teste. */
-const HASH_ANTIGOS_8 = 'b01410fdd1a35ddd6ff51fd7a2f3388372658d25d6d2c0f29f9614430546a34e'
+/** Hash dos 8 moradores anteriores após a correção autorizada da cena da Hoda (#645/#788). */
+const HASH_ANTIGOS_8 = '7cd402e78bdc0d2dea9d7bf23fbf95b07b911239073c6874c6a5619e1413cd80'
 
 const linhas = (d: Dialog): Line[] => Object.values(d).flatMap(n => [...n.lines, ...n.choices.flatMap(c => c.reply ?? [])])
 const reagem = (flag: string, n: Level) => Object.entries(cairo.dialog[n]).filter(([, no]) =>
@@ -115,11 +115,11 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
     }
   })
 
-  it('os 8 moradores anteriores estão inalterados (hash SHA-256 de npcs, speakers, elenco e das 8 cenas)', () => {
+  it('os 8 moradores anteriores preservam o cânone após #788 (hash SHA-256 de npcs, speakers, elenco e das 8 cenas)', () => {
     const e = elenco as Record<string, unknown>
     const obj = {
       // #715 (main) acrescenta apenas metadados de ficha a Zeinab e Hoda.
-      // O hash de identidade/cena continua o da base da missão; os metadados
+      // O hash de identidade/cena inclui a correção da Hoda (#788); os metadados
       // de #715 são conferidos separadamente na prova de compatibilidade.
       npcs: cairo.npcs.slice(0, 8).map(n => {
         if (n.id !== 'zeinab' && n.id !== 'hoda') return n
