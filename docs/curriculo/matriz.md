@@ -13,3 +13,4 @@ Um arquivo por idioma (cada cidade só mexe no do seu idioma):
 - [`arz`](matriz-arz.md)
 - [`ar`](matriz-ar.md)
 - [`fr`](matriz-fr.md)
+- [`en`](matriz-en.md)

@@ -1,0 +1,233 @@
+{
+  "v": 1,
+  "cityId": "dublin",
+  "storylets": [
+    {
+      "id": "ciaran-mala",
+      "npcId": "ciaran",
+      "title": "A mala da plataforma 2",
+      "summary": "Ler a etiqueta com o Ciarán e escolher: procurar o dono ou registrar no Lost & Found.",
+      "entryNode": "ciaran_mala",
+      "nodes": [
+        "ciaran_etiqueta",
+        "ciaran_achados",
+        "ciaran_busca",
+        "ciaran_eco"
+      ],
+      "skills": [
+        "leitura",
+        "fala"
+      ],
+      "professionAction": "investigar",
+      "challengeId": "dublin-mala-etiqueta"
+    },
+    {
+      "id": "eoin-mala",
+      "npcId": "eoin",
+      "title": "O dono da mala verde",
+      "summary": "Conferir com o Eoin a descrição, o trem e o recibo; devolver em mãos ou ouvir o agradecimento depois do Lost & Found.",
+      "entryNode": "eoin_oi",
+      "nodes": [
+        "eoin_devolver",
+        "eoin_retirou"
+      ],
+      "skills": [
+        "fala",
+        "escuta"
+      ],
+      "challengeId": "dublin-mala-devolver"
+    },
+    {
+      "id": "siobhan-ponte",
+      "npcId": "siobhan",
+      "title": "Ha'penny Bridge",
+      "summary": "Perguntar caminho e separar fato de história na ponte de 1816; dar a pista do dono da mala.",
+      "entryNode": "siobhan_ponte",
+      "nodes": [
+        "siobhan_mala"
+      ],
+      "skills": [
+        "fala",
+        "escuta"
+      ]
+    },
+    {
+      "id": "niamh-moore",
+      "npcId": "niamh",
+      "title": "Soda bread na Moore Street",
+      "summary": "Comprar soda bread no preço de referência; na volta, freguês ganha desconto lembrado.",
+      "entryNode": "niamh_moore",
+      "nodes": [
+        "niamh_fregues"
+      ],
+      "skills": [
+        "fala",
+        "vocabulario"
+      ],
+      "professionAction": "negociar"
+    },
+    {
+      "id": "niamh-fregues",
+      "npcId": "niamh",
+      "title": "Preço de freguês",
+      "summary": "Voltar à banca da Niamh e pedir, com educação, o preço de freguês.",
+      "entryNode": "niamh_fregues",
+      "skills": [
+        "fala"
+      ],
+      "professionAction": "negociar"
+    },
+    {
+      "id": "padraig-moore",
+      "npcId": "padraig",
+      "title": "Legumes do Pádraig",
+      "summary": "Comparar preço, ficar no orçamento e negociar desconto para a próxima compra.",
+      "entryNode": "padraig_moore",
+      "skills": [
+        "fala",
+        "vocabulario"
+      ],
+      "professionAction": "negociar",
+      "challengeId": "dublin-mercado"
+    },
+    {
+      "id": "aoife-jantar",
+      "npcId": "aoife",
+      "title": "Jantar comunitário no Liffey Lantern",
+      "summary": "Aceitar os dez euros da Aoife e levar pão e legumes ao jantar no pub.",
+      "entryNode": "aoife_lantern",
+      "nodes": [
+        "aoife_jantar",
+        "aoife_mala"
+      ],
+      "skills": [
+        "fala",
+        "escuta"
+      ]
+    },
+    {
+      "id": "seamus-jantar",
+      "npcId": "seamus",
+      "title": "Jantar no tea room",
+      "summary": "Levar pão e legumes ao Séamus em vez do pub; ele lembra.",
+      "entryNode": "seamus_jantar",
+      "skills": [
+        "fala"
+      ]
+    },
+    {
+      "id": "seamus-recado",
+      "npcId": "seamus",
+      "title": "Recado para a porta azul",
+      "summary": "Pegar o recado do Séamus e achar o nº 18 de porta azul em Merrion Square.",
+      "entryNode": "seamus_livraria",
+      "nodes": [
+        "seamus_medalhao",
+        "portas_merrion"
+      ],
+      "skills": [
+        "leitura",
+        "fala"
+      ],
+      "challengeId": "dublin-portas"
+    },
+    {
+      "id": "declan-sessao",
+      "npcId": "declan",
+      "title": "Sessão de folk",
+      "summary": "Escolher slow air ou jig, combinar o horário e voltar para ouvir.",
+      "entryNode": "declan_sessao",
+      "nodes": [
+        "declan_apresentacao"
+      ],
+      "skills": [
+        "fala",
+        "escuta"
+      ],
+      "challengeId": "dublin-sessao"
+    },
+    {
+      "id": "aisling-grafton",
+      "npcId": "aisling",
+      "title": "Voz em Grafton Street",
+      "summary": "Convidar a Aisling para cantar com o Declan na sessão.",
+      "entryNode": "aisling_grafton",
+      "skills": [
+        "fala"
+      ]
+    },
+    {
+      "id": "orla-medalhao",
+      "npcId": "orla",
+      "title": "O medalhão da Arcade",
+      "summary": "Separar o fato (Dublin, 1894) do boato de turista e ganhar desconto da Orla.",
+      "entryNode": "orla_arcade",
+      "nodes": [
+        "orla_procedencia"
+      ],
+      "skills": [
+        "leitura",
+        "fala"
+      ],
+      "professionAction": "investigar",
+      "challengeId": "dublin-medalhao"
+    },
+    {
+      "id": "maeve-trinity",
+      "npcId": "maeve",
+      "title": "Convite para o Book of Kells",
+      "summary": "Ler o aviso da palestra e separar fato de ficção sobre o Book of Kells.",
+      "entryNode": "maeve_trinity",
+      "nodes": [
+        "maeve_kells",
+        "maeve_medalhao",
+        "maeve_mala",
+        "maeve_eco"
+      ],
+      "skills": [
+        "leitura",
+        "fala"
+      ],
+      "challengeId": "dublin-trinity"
+    },
+    {
+      "id": "fiona-green",
+      "npcId": "fiona",
+      "title": "A coleira do Biscuit",
+      "summary": "Achar a coleira com preposições de lugar no St Stephen's Green.",
+      "entryNode": "fiona_green",
+      "nodes": [
+        "fiona_coleira"
+      ],
+      "skills": [
+        "fala",
+        "escuta"
+      ],
+      "challengeId": "dublin-green"
+    },
+    {
+      "id": "ronan-green",
+      "npcId": "ronan",
+      "title": "O guarda do lago",
+      "summary": "Ouvir do Rónán onde está a coleira (atrás do banco, ao lado do lago).",
+      "entryNode": "ronan_green",
+      "skills": [
+        "escuta",
+        "fala"
+      ]
+    },
+    {
+      "id": "colin-recado",
+      "npcId": "colin",
+      "title": "Bicicleta nas quays",
+      "summary": "Pedir caminho ao Colin; depois do recado, ganhar o trem grátis por Connolly.",
+      "entryNode": "colin_quays",
+      "nodes": [
+        "colin_recado"
+      ],
+      "skills": [
+        "fala"
+      ]
+    }
+  ]
+}

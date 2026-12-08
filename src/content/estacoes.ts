@@ -11,8 +11,9 @@ export type CoberturaEstacao =
   | 'trelica-vidro'        // Kyoto: grelha espacial de aço e vidro, pórtico geométrico
   | 'arcos-cupula'         // Cairo: arcos pontudos, faixas ablaq, torre de relógio com cúpula
   | 'beiral-duplo'         // Xi'an: telhado duplo de beiral curvo (飞檐) sobre colunas vermelhas
+  | 'frontao-vitoriano'    // Dublin (Connolly Station, 1844): fachada italianate em granito, duas torres e frontão vitoriano
 
-export type EntradaEstacao = 'portico-largo' | 'arcos-redondos' | 'portico-vidro' | 'arcos-pontudos' | 'arcos-simetricos'
+export type EntradaEstacao = 'portico-largo' | 'arcos-redondos' | 'portico-vidro' | 'arcos-pontudos' | 'arcos-simetricos' | 'arcos-italianate'
 
 /** Peças do kit modular usadas por cada estação. */
 export type PecaKit = 'plataforma' | 'banco' | 'relogio' | 'quadro-partidas' | 'lampiao' | 'lanterna-vermelha' | 'muxarabi' | 'bilheteria' | 'bicicletario'
