@@ -183,16 +183,19 @@ function tentarResolverT1(
   const tentativas: unknown[][] = [
     [chave, perfil, base],
     [chave, { perfil, base }],
+    [{ nome: chave, perfil, base }],
   ]
+  let primeiroValido: string | null = null
   for (const args of tentativas) {
     try {
       const r = fn(...args)
       if (typeof r === 'string' && r.length > 0 && r.includes(sufixoEsperado)) {
-        return r
+        if (perfil === 'mobile' && r.includes('mobile/')) return r
+        primeiroValido ??= r
       }
     } catch { /* tenta assinatura seguinte ou cai no fallback */ }
   }
-  return null
+  return primeiroValido
 }
 
 /**

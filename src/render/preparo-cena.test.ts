@@ -12,16 +12,19 @@ import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { multidaoFreiburg } from '../content/multidao-freiburg.ts'
 import { ESTACOES_VISUAIS } from '../content/estacoes.ts'
 import {
+  ator,
   carregar,
   carregarCritico,
   descartarModelosExceto,
   emCache,
   estatisticasCache,
+  estatisticasReducaoTexturas,
   evictarModelos,
   limparCacheModelos,
   usarPreparoGpu,
   usarRecorte,
 } from './modelo.ts'
+import { definirIndicePerfisTeste, definirPerfilAssetsTeste } from './perfis-bridge.ts'
 import { limparCacheTexturas, montarAmbiente, texturaEmCache, urlChao } from './ambiente.ts'
 import { montarHorizonte } from './horizonte.ts'
 import { cenaMultidao } from './multidao.ts'
@@ -47,12 +50,16 @@ function deferred<T>(): Deferred<T> {
   return { promise, resolve, reject }
 }
 
-/** Cria um GLTF sintético com geometria, material, textura e (opcionalmente) esqueleto + clipe de animação. */
-function criarGltfSintetico(nome: string, opcoes: { animado?: boolean; clipe?: string } = {}) {
+/** Cria um GLTF sintético com geometria, material, textura e (opcionalmente) esqueleto + clipes de animação. */
+function criarGltfSintetico(
+  nome: string,
+  opcoes: { animado?: boolean; clipe?: string; clipes?: string[]; comPes?: boolean; tamanhoTex?: number } = {},
+) {
   const scene = new THREE.Group()
   scene.name = `gltf:${nome}`
   const geo = new THREE.BoxGeometry(1, 1.7, 1)
-  const tex = new THREE.Texture()
+  const tam = opcoes.tamanhoTex ?? 512
+  const tex = new THREE.Texture({ width: tam, height: tam } as unknown as HTMLImageElement)
   tex.name = `tex:${nome}`
   const mat = new THREE.MeshStandardMaterial({ map: tex, color: '#cccccc' })
   const animations: THREE.AnimationClip[] = []
@@ -69,16 +76,34 @@ function criarGltfSintetico(nome: string, opcoes: { animado?: boolean; clipe?: s
     const spine = new THREE.Bone(); spine.name = 'mixamorigSpine'; spine.position.set(0, 0.3, 0)
     const head = new THREE.Bone(); head.name = 'mixamorigHead'; head.position.set(0, 0.4, 0)
     hips.add(spine); spine.add(head)
-    const skeleton = new THREE.Skeleton([hips, spine, head])
+    const ossos: THREE.Bone[] = [hips, spine, head]
+    if (opcoes.comPes) {
+      const peE = new THREE.Bone(); peE.name = 'mixamorigLeftToeBase'; peE.position.set(-0.15, -0.9, 0.1)
+      const peD = new THREE.Bone(); peD.name = 'mixamorigRightToeBase'; peD.position.set(0.15, -0.9, -0.1)
+      hips.add(peE, peD)
+      ossos.push(peE, peD)
+    }
+    const skeleton = new THREE.Skeleton(ossos)
     skMesh.add(hips)
     skMesh.bind(skeleton)
     mesh = skMesh
-    const track = new THREE.QuaternionKeyframeTrack(
-      'mixamorigHips.quaternion',
-      [0, 0.5, 1],
-      [0, 0, 0, 1, 0, 0.05, 0, 0.998, 0, 0, 0, 1],
-    )
-    animations.push(new THREE.AnimationClip(opcoes.clipe ?? 'Idle', 1, [track]))
+    const nomesClipes = opcoes.clipes ?? [opcoes.clipe ?? 'Idle']
+    for (const cNome of nomesClipes) {
+      const tracks: THREE.KeyframeTrack[] = [
+        new THREE.QuaternionKeyframeTrack(
+          'mixamorigHips.quaternion',
+          [0, 0.5, 1],
+          [0, 0, 0, 1, 0, 0.05, 0, 0.998, 0, 0, 0, 1],
+        ),
+      ]
+      if (opcoes.comPes && /walk|run|skip|strut/i.test(cNome)) {
+        tracks.push(
+          new THREE.VectorKeyframeTrack('mixamorigLeftToeBase.position', [0, 0.5, 1], [-0.15, -0.9, 0.3, -0.15, -0.88, -0.3, -0.15, -0.9, 0.3]),
+          new THREE.VectorKeyframeTrack('mixamorigRightToeBase.position', [0, 0.5, 1], [0.15, -0.88, -0.3, 0.15, -0.9, 0.3, 0.15, -0.88, -0.3]),
+        )
+      }
+      animations.push(new THREE.AnimationClip(cNome, 1, tracks))
+    }
   } else {
     mesh = new THREE.Mesh(geo, mat)
   }
@@ -89,6 +114,7 @@ function criarGltfSintetico(nome: string, opcoes: { animado?: boolean; clipe?: s
 }
 
 const mocks = vi.hoisted(() => ({
+  skeletonClones: 0,
   gltfHandler: null as null | ((url: string) => Promise<GLTF>),
   gltfCalls: [] as string[],
   texHandler: null as null | ((url: string, onLoad?: (t: THREE.Texture) => void, onError?: (e: unknown) => void) => THREE.Texture),
@@ -201,6 +227,16 @@ vi.mock('n8ao', () => ({
 vi.mock('./clipe.ts', () => ({
   retargetar: (clip: THREE.AnimationClip) => clip.clone(),
 }))
+vi.mock('three/examples/jsm/utils/SkeletonUtils.js', async importOriginal => {
+  const mod = await importOriginal<typeof import('three/examples/jsm/utils/SkeletonUtils.js')>()
+  return {
+    ...mod,
+    clone: (source: THREE.Object3D) => {
+      mocks.skeletonClones++
+      return mod.clone(source)
+    },
+  }
+})
 vi.mock('./bicicleta.ts', async importOriginal => {
   const mod = await importOriginal<typeof import('./bicicleta.ts')>()
   return { ...mod, medidas: () => ({ perna: 0.82, braco: 0.55 }), ciclista: () => ({ posar() {} }) }
@@ -297,10 +333,13 @@ function nomeDoUrl(url: string): string {
 }
 
 beforeEach(() => {
+  definirIndicePerfisTeste(null)
+  definirPerfilAssetsTeste(null)
   limparCacheModelos()
   limparCacheTexturas()
   usarPreparoGpu(null)
   usarRecorte(false)
+  mocks.skeletonClones = 0
   mocks.gltfHandler = null
   mocks.gltfCalls.length = 0
   mocks.texHandler = null
@@ -316,6 +355,8 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  definirIndicePerfisTeste(null)
+  definirPerfilAssetsTeste(null)
   limparCacheModelos()
   limparCacheTexturas()
   usarPreparoGpu(null)
@@ -982,5 +1023,268 @@ describe('descarte completo (CPU + GPU + cache), reuso de WebGLRenderer e evicç
     expect(viewB.dispose()).toEqual(expect.arrayContaining(['fig_trabalhador']))
     expect(viewB.dispose()).toEqual([]) // segunda chamada é segura e devolve []
     expect(rendererCompartilhado.dispose).not.toHaveBeenCalled()
+  })
+})
+
+describe('variantes mobile pré-pedido, entrada em ondas de Freiburg, zero bonecos provisórios e aquecimento de passo (#664)', () => {
+  it('perfil mobile (?perfil=mobile / ?leve=1) só requisita mobile/modelos/*.glb para ativos >1024 sem baixar desktop; desktop só pede desktop e zero mobile/', async () => {
+    const modelosComVarianteMobile = ['muenster', 'casa1', 'bonde', 'fischbrunnen', 'heroi_ele', 'frau_hug', 'hug_brezel']
+    definirIndicePerfisTeste({
+      modelos: modelosComVarianteMobile,
+      texturas: ['chao_freiburg.jpg'],
+    })
+    mocks.gltfHandler = async url => {
+      const nome = nomeDoUrl(url)
+      const animado = !['muenster', 'casa1', 'bonde', 'fischbrunnen', 'hug_brezel'].includes(nome)
+      const ehPacoteAnim = nome.startsWith('anim/')
+      // Variantes mobile já chegam com texturas ≤ 1024 px (e pacotes anim/* não trazem texturas 2K) → fallback deve ser 0!
+      const tamanhoTex = ehPacoteAnim ? 256 : (url.includes('/mobile/') ? 1024 : 2048)
+      return criarGltfSintetico(nome, { animado, clipe: 'Idle', tamanhoTex }).gltf
+    }
+    mocks.texHandler = (_url, onLoad) => { const t = new THREE.Texture(); onLoad?.(t); return t }
+
+    const { map, city } = cidadeTesteA()
+    const { canvas } = criarCanvasFake()
+    const renderer = new THREE.WebGLRenderer({ canvas })
+
+    // 1) Perfil mobile via ?perfil=mobile
+    vi.stubGlobal('location', { search: '?perfil=mobile', href: 'https://idiomas.mnrs.com.br/jogo/?perfil=mobile' })
+    const viewMob = createView(canvas, map, city, [], { renderer })
+    await viewMob.ready
+    const pedidosMob = mocks.gltfCalls.slice()
+    const texMob = mocks.texCalls.slice()
+    for (const m of modelosComVarianteMobile) {
+      expect(pedidosMob.some(u => u.endsWith(`mobile/modelos/${m}.glb`)), `mobile faltou: ${m}`).toBe(true)
+      expect(pedidosMob.some(u => u.endsWith(`/modelos/${m}.glb`) && !u.includes('/mobile/')), `desktop vazou no mobile: ${m}`).toBe(false)
+    }
+    // Pacotes somente-animação (sem textura >1024) seguem no caminho compartilhado sem duplicar pedido
+    expect(pedidosMob.some(u => u.endsWith('/modelos/anim/heroi.glb') && !u.includes('/mobile/'))).toBe(true)
+    expect(texMob.some(u => u.endsWith('mobile/texturas/chao_freiburg.jpg'))).toBe(true)
+    expect(texMob.some(u => u.endsWith('/texturas/chao_freiburg.jpg') && !u.includes('/mobile/'))).toBe(false)
+    // Variantes mobile já têm texturas ≤ 1024 px: zero reduções defensivas via canvas!
+    expect(estatisticasReducaoTexturas().total).toBe(0)
+    viewMob.dispose()
+
+    // 2) Perfil mobile via ?leve=1
+    limparCacheModelos()
+    limparCacheTexturas()
+    mocks.gltfCalls.length = 0
+    vi.stubGlobal('location', { search: '?leve=1', href: 'https://idiomas.mnrs.com.br/jogo/?leve=1' })
+    const viewLeve = createView(canvas, map, city, [], { renderer })
+    await viewLeve.ready
+    for (const m of modelosComVarianteMobile) {
+      expect(mocks.gltfCalls.some(u => u.endsWith(`mobile/modelos/${m}.glb`)), `?leve=1 faltou: ${m}`).toBe(true)
+      expect(mocks.gltfCalls.some(u => u.endsWith(`/modelos/${m}.glb`) && !u.includes('/mobile/')), `?leve=1 vazou desktop: ${m}`).toBe(false)
+    }
+    viewLeve.dispose()
+
+    // 3) Perfil desktop via ?perfil=desktop e ?leve=0: ZERO pedidos mobile/
+    for (const busca of ['?perfil=desktop', '?leve=0']) {
+      limparCacheModelos()
+      limparCacheTexturas()
+      mocks.gltfCalls.length = 0
+      mocks.texCalls.length = 0
+      vi.stubGlobal('location', { search: busca, href: `https://idiomas.mnrs.com.br/jogo/${busca}` })
+      const viewDesk = createView(canvas, map, city, [], { renderer })
+      await viewDesk.ready
+      expect(mocks.gltfCalls.filter(u => u.includes('/mobile/')), busca).toEqual([])
+      expect(mocks.texCalls.filter(u => u.includes('/mobile/')), busca).toEqual([])
+      for (const m of modelosComVarianteMobile) {
+        expect(mocks.gltfCalls.some(u => u.endsWith(`/modelos/${m}.glb`) && !u.includes('/mobile/')), `${busca} desktop: ${m}`).toBe(true)
+      }
+      viewDesk.dispose()
+    }
+  })
+
+  it('Freiburg real: view.ready resolve só com a onda inicial (muito abaixo dos 69 modelos), sem bonecos provisórios visíveis e sem aguardar Fischerau/norte/leste/multidão', async () => {
+    const pendentes = new Map<string, Deferred<GLTF>>()
+    mocks.gltfHandler = url => {
+      const nome = nomeDoUrl(url)
+      if (!pendentes.has(nome)) pendentes.set(nome, deferred<GLTF>())
+      return pendentes.get(nome)!.promise
+    }
+    mocks.texHandler = (_url, onLoad) => { const t = new THREE.Texture(); onLoad?.(t); return t }
+
+    const { canvas } = criarCanvasFake()
+    const renderer = new THREE.WebGLRenderer({ canvas })
+    const view = createView(canvas, freiburgMapa, freiburg, [], { renderer })
+
+    const drenar = async (n = 12) => { for (let i = 0; i < n; i++) await Promise.resolve() }
+    await drenar(4)
+
+    // Antes da revelação: zero bonecos provisórios de personagens .glb visíveis!
+    expect(view.estadoOndas().provisoriosVisiveis).toBe(0)
+    expect(view.estadoOndas().multidaoIniciada).toBe(false)
+
+    // Apenas a onda inicial foi pedida (muito menos que os ~69 modelos da cidade inteira).
+    const pedidosIniciais = new Set(mocks.gltfCalls.map(nomeDoUrl))
+    expect(pedidosIniciais.size).toBeLessThan(25)
+    for (const esperado of [elenco.heroi.modelo, 'muenster', 'kaufhaus', 'mercado1', 'mercado2', 'mercado6', 'frau_hug', 'joris']) {
+      expect(pedidosIniciais.has(esperado), `faltou na onda inicial: ${esperado}`).toBe(true)
+    }
+    // Fischerau, norte atrás do Münster, leste distante, corredor Bächle e multidão NÃO são aguardados na entrada!
+    for (const fora of ['martinstor', 'weinstube', 'canal_ponte', 'crocodilo', 'kornhaus', 'archiv', 'werkstatt', 'schwabentor', 'mercado5', 'bonde', 'sommer', 'lenz', 'seidel', 'lena', 'fischbrunnen', 'mia_diorama', 'fig_estudante', 'fig_senhora', 'fig_turista', 'kid_boy']) {
+      expect(pedidosIniciais.has(fora), `não deveria bloquear onda inicial: ${fora}`).toBe(false)
+    }
+
+    // Resolve apenas os modelos da onda inicial (incluindo hug_brezel pedido pela mão da Frau Hug).
+    for (const [nome, d] of pendentes) {
+      d.resolve(criarGltfSintetico(nome, { animado: true, clipe: 'Idle' }).gltf)
+    }
+    await drenar(12)
+    for (const [nome, d] of pendentes) {
+      d.resolve(criarGltfSintetico(nome, { animado: true, clipe: 'Idle' }).gltf)
+    }
+
+    const info = await view.ready
+    expect(info.cityId).toBe('freiburg')
+    expect(info.modelos.length).toBeLessThan(25)
+    const stPosReady = view.estadoOndas()
+    expect(stPosReady.inicial.concluida).toBe(true)
+    expect(stPosReady.corredor.total).toBeGreaterThan(0)
+    expect(stPosReady.corredor.prontos).toBe(0)
+    expect(stPosReady.resto.total).toBeGreaterThan(0)
+    expect(stPosReady.resto.prontos).toBe(0)
+    expect(stPosReady.provisoriosVisiveis).toBe(0)
+    expect(stPosReady.multidaoIniciada).toBe(false)
+
+    // Prepara o 1º quadro: dispara incrementalmente a onda 'corredor' (Frau Hug → Bächle), mantendo zero provisórios.
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
+    await view.prepararPrimeiroQuadro(g)
+    expect(view.estadoOndas().provisoriosVisiveis).toBe(0)
+
+    // Libera os modelos conforme a fila incremental (concorrência 2 + fatiarRetarget) vai pedindo a onda 'corredor'.
+    const pedidosCorredor = new Set<string>()
+    for (let passo = 0; passo < 80; passo++) {
+      await drenar(6)
+      await new Promise(r => setTimeout(r, 0))
+      for (const [nome, d] of pendentes) {
+        if (!pedidosIniciais.has(nome)) pedidosCorredor.add(nome)
+        d.resolve(criarGltfSintetico(nome, { animado: true, clipe: 'Idle' }).gltf)
+      }
+      expect(view.estadoOndas().provisoriosVisiveis).toBe(0)
+      if (view.estadoOndas().corredor.concluida) break
+    }
+    expect(view.estadoOndas().corredor.concluida).toBe(true)
+    expect(view.estadoOndas().provisoriosVisiveis).toBe(0)
+    // Itens-chave do corredor Frau Hug → Bächle foram preparados incrementalmente antes do resto.
+    for (const itemCorredor of ['lena', 'fischbrunnen', 'mercado3', 'mercado4', 'meier', 'yilmaz', 'cucos', 'gargula']) {
+      expect(pedidosCorredor.has(itemCorredor), `faltou no corredor: ${itemCorredor}`).toBe(true)
+    }
+    // Multidão só inicia depois de o corredor terminar!
+    expect(view.estadoOndas().multidaoIniciada).toBe(true)
+
+    view.dispose()
+  })
+
+  it('avatar.passo() já está aquecido após prepararPrimeiroQuadro() (zero SkeletonUtils.clone extra ao 1º passo) e `so` filtra clipes não usados', async () => {
+    mocks.gltfHandler = async url => {
+      const nome = nomeDoUrl(url)
+      if (nome === elenco.heroi.modelo || elenco.heroi.clipes.includes(nome)) {
+        return criarGltfSintetico(nome, {
+          animado: true,
+          comPes: true,
+          clipes: ['Idle_02', 'walking_2', 'Run_02', 'ClipeNaoUsadoA', 'ClipeNaoUsadoB'],
+        }).gltf
+      }
+      return criarGltfSintetico(nome, { animado: nome === 'frau_hug' || nome === 'anim/hug', comPes: true, clipes: ['Idle', 'Walk', 'ClipeInutil'] }).gltf
+    }
+    mocks.texHandler = (_url, onLoad) => { const t = new THREE.Texture(); onLoad?.(t); return t }
+
+    const { map, city } = cidadeTesteA()
+    const { canvas } = criarCanvasFake()
+    const renderer = new THREE.WebGLRenderer({ canvas })
+    const view = createView(canvas, map, city, [], { renderer })
+    await view.ready
+
+    const g = newGame(city, map, 'A1', { now: 1000 })
+    await view.prepararPrimeiroQuadro(g)
+
+    // Clipes de locomoção já estão medidos no cache de módulo antes do primeiro passo.
+    expect(estatisticasCache().passos).toBeGreaterThanOrEqual(2)
+
+    // Clipes não usados declarados no GLB foram ignorados pelo filtro `so`.
+    const aTeste = await ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes, ['Idle_02', 'walking_2', 'Run_02'])
+    expect(aTeste).toBeTruthy()
+    expect(aTeste!.tem('walking_2')).toBe(true)
+    expect(aTeste!.tem('ClipeNaoUsadoA')).toBe(false)
+    expect(aTeste!.tem('ClipeNaoUsadoB')).toBe(false)
+
+    // Mede `SkeletonUtils.clone` após prepararPrimeiroQuadro: o 1º passo NÃO faz clone nem medição síncrona!
+    const clonesAntesDoPrimeiroPasso = mocks.skeletonClones
+    const passoWalk = aTeste!.passo('walking_2')
+    const passoRun = aTeste!.passo('Run_02')
+    expect(passoWalk).toBeGreaterThan(0)
+    expect(passoRun).toBeGreaterThan(0)
+    // Simula deslocamento real do jogador no 1º quadro de caminhada.
+    g.state.player.x += 0.35
+    g.state.t += 1 / 30
+    view.draw(g, 1 / 30)
+    expect(mocks.skeletonClones).toBe(clonesAntesDoPrimeiroPasso)
+
+    aTeste!.dispose?.()
+    view.dispose()
+  })
+
+  it('view.dispose() no meio da onda corredor aborta cargas pendentes e descarta sem vazamento', async () => {
+    const pendentes = new Map<string, Deferred<GLTF>>()
+    const descartesTardios: { geo: ReturnType<typeof vi.spyOn>; tex: ReturnType<typeof vi.spyOn> }[] = []
+    mocks.gltfHandler = url => {
+      const nome = nomeDoUrl(url)
+      if (!pendentes.has(nome)) pendentes.set(nome, deferred<GLTF>())
+      return pendentes.get(nome)!.promise
+    }
+    mocks.texHandler = (_url, onLoad) => { const t = new THREE.Texture(); onLoad?.(t); return t }
+
+    const { canvas } = criarCanvasFake()
+    const renderer = new THREE.WebGLRenderer({ canvas })
+    let cenaMontada: THREE.Scene | null = null
+    vi.mocked(renderer.compileAsync).mockImplementation(async (s: THREE.Object3D) => {
+      if (s instanceof THREE.Scene) cenaMontada = s
+      return s
+    })
+
+    const view = createView(canvas, freiburgMapa, freiburg, [], { renderer })
+    const drenar = async (n = 12) => { for (let i = 0; i < n; i++) await Promise.resolve() }
+    await drenar(4)
+    const nomesIniciais = new Set(pendentes.keys())
+    for (const [nome, d] of pendentes) d.resolve(criarGltfSintetico(nome, { animado: true, clipe: 'Idle' }).gltf)
+    await drenar(10)
+    for (const [nome, d] of pendentes) {
+      nomesIniciais.add(nome)
+      d.resolve(criarGltfSintetico(nome, { animado: true, clipe: 'Idle' }).gltf)
+    }
+    await view.ready
+
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
+    await view.prepararPrimeiroQuadro(g)
+    await drenar(6)
+
+    // Onda 'corredor' já colocou pedidos em voo (ainda não resolvidos).
+    const emVooCorredor = [...pendentes.entries()].filter(([n]) => !nomesIniciais.has(n))
+    expect(emVooCorredor.length).toBeGreaterThan(0)
+    expect(view.estadoOndas().corredor.concluida).toBe(false)
+
+    // Descarta a cena no meio do carregamento incremental!
+    view.dispose()
+    const chamadasAposDispose = mocks.gltfCalls.length
+
+    // Resolve tardiamente as promessas que estavam em voo no corredor: devem ser descartadas sem vazar.
+    for (const [nome, d] of emVooCorredor) {
+      const built = criarGltfSintetico(nome, { animado: true, clipe: 'Idle' })
+      descartesTardios.push({ geo: vi.spyOn(built.geo, 'dispose'), tex: vi.spyOn(built.tex, 'dispose') })
+      d.resolve(built.gltf)
+    }
+    await drenar(20)
+
+    expect(mocks.gltfCalls.length).toBe(chamadasAposDispose)
+    expect(cenaMontada!.children).toHaveLength(0)
+    for (const r of descartesTardios) {
+      expect(r.geo).toHaveBeenCalled()
+      expect(r.tex).toHaveBeenCalled()
+    }
+    for (const [nome] of emVooCorredor) {
+      if (!MODELOS_COMPARTILHADOS.has(nome)) expect(emCache(nome), `${nome} vazou no cache`).toBe(false)
+    }
   })
 })
