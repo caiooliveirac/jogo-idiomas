@@ -83,11 +83,7 @@ function makeTestMap(): MapData {
     branchWrong: [],
     anchors: {
       start: { x: 0, z: 0 },
-      hug: { x: 10, z: 10 },
-      lena: { x: -10, z: 10 },
-      lenaWait: { x: -10, z: 10 },
-      decoys: [],
-      clumps: [],
+      lookAt: { x: 10, z: 10 },
     },
     labels: [
       { text: 'Markt', at: { x: 0, z: 0 } },
@@ -113,9 +109,9 @@ function makeTestCity(id: string, lang: string): CityContent {
       B1: { wie_bitte: { who: 'guia', de: 'Entschuldigung?', pt: 'Desculpe?' } },
     },
     tuning: {
-      A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-      A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-      B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+      A1: { marker: true, gloss: 'sempre' },
+      A2: { marker: false, gloss: 'toque' },
+      B1: { marker: false, gloss: 'ajuda' },
     },
     lexicon: lang === 'de'
       ? [{ de: 'der Turm', pt: 'a torre', re: '\\bTurm\\b' }]

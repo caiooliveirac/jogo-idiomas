@@ -70,18 +70,23 @@ describe('conversa livre: 🎤 e "Perguntar sobre a cidade" (#612)', () => {
 describe('conversa livre offline (#657): sem rede não espera o servidor e preserva o progresso local', () => {
   const base = async (over: Partial<import('./conversa-livre.ts').DepsConversaLivre>) => {
     const { criarConversaLivre } = await import('./conversa-livre.ts')
+    const { criarConta } = await import('./conta.ts')
     const { FICHAS_KYOTO, PERCURSO_JA } = await import('../content/conversa/kyoto.ts')
     const { curriculoDe } = await import('../content/curriculo/index.ts')
     const { emptyVocabStore } = await import('../core/vocab.ts')
     const mapa = new Map<string, string>()
     const armazenamento = { getItem: (k: string) => mapa.get(k) ?? null, setItem: (k: string, v: string) => { mapa.set(k, v) } }
+    const conta = over.conta ?? criarConta({
+      vocabLocal: () => emptyVocabStore(), aoVocabDaConta: () => {}, armazenamento,
+      fetch: over.fetch, apiBase: over.apiBase, timeoutMs: over.timeoutMs, semRede: over.semRede, ponteDados: over.ponteDados ?? null,
+    })
     const cl = criarConversaLivre({
-      fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: curriculoDe('ja')!.itens,
+      conta, fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: curriculoDe('ja')!.itens,
       nivel: () => 'A1', hora: () => 10, tJogo: () => Date.UTC(2026, 11, 7, 10), dinheiro: () => 1000, missao: () => '', revisar: () => [],
-      aoResultado: () => {}, aoFechar: () => {}, vocabLocal: () => emptyVocabStore(), aoVocabDaConta: () => {},
+      aoResultado: () => {}, aoFechar: () => {},
       armazenamento, fabricaVoz: null, ponteDados: null, ...over,
     })
-    return { cl, mapa }
+    return { cl, conta, mapa }
   }
   const ped = (turno: string, entrada: string) => ({ turno, cidade: 'kyoto', npc: 'haruto', entrada, nivel: 'A1' as const, hora: 10, tJogo: Date.UTC(2026, 11, 7, 10), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [] })
 
@@ -103,6 +108,8 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
       const salvo = JSON.parse(mapa.get('jogo-idiomas:conversa') ?? 'null')
       expect(salvo).toBeTruthy()
       expect(JSON.stringify(salvo)).toContain('haruto')
+      expect(JSON.parse(mapa.get('jogo-idiomas:conta') ?? 'null')?.partidaSuja).toBe(true)
+      expect(Array.isArray(JSON.parse(mapa.get('jogo-idiomas:fila') ?? 'null'))).toBe(true)
       expect(Number(mapa.get('jogo-idiomas:dadosLocais:marca'))).toBeGreaterThan(0)
     } finally {
       globalThis.fetch = original

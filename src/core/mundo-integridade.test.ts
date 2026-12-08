@@ -8,6 +8,7 @@ import { world } from '../content/world.ts'
 import { QUESTS } from '../content/desafios.ts'
 import { rpg } from '../content/rpg.ts'
 import { CANONICAL_KNOWLEDGE, askGuide, askNpc, parseKnowledgeBase } from './conhecimento.ts'
+import { DEFAULT_PROFESSION_CATALOG } from './profissoes.ts'
 import { LEVELS } from './types.ts'
 import type { CityPackJson, StoryletPackJson } from './storylets.ts'
 import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
@@ -35,12 +36,17 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
 
   it('varre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição', () => {
     const rawNodes = new Set<string>(), rawNpcs = new Set<string>(), rawStories = new Set<string>()
-    let knowledgeFiles = 0, packs = 0, fixtureFiles = 0
+    let knowledgeFiles = 0, professionFiles = 0, packs = 0, fixtureFiles = 0
     for (const file of dataPaths) {
       const raw = JSON.parse(readFileSync(file, 'utf8'))
       if ('intents' in raw) {
         expect(parseKnowledgeBase(raw)).toEqual(CANONICAL_KNOWLEDGE)
         knowledgeFiles++
+        continue
+      }
+      if ('actions' in raw) {
+        expect(raw).toEqual(DEFAULT_PROFESSION_CATALOG)
+        professionFiles++
         continue
       }
       if ('cenas' in raw) {
@@ -102,9 +108,11 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
           v: _version, tuning, dialog: _d, npcs: _n, storylets: _s, challenges: _c,
           travelLeads: _t, clueNotes: _cn, clueAliases: _ca, speakers: _sp, lexicon, ...rest
         } = pack
-        expect(city.tuning, file).toEqual(
-          Object.fromEntries(LEVELS.map(l => [l, { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
-        )
+        // Tuning limpo (#620/#652): sem campos fantasmas de Freiburg.
+        expect(city.tuning, file).toEqual(tuning)
+        for (const lv of LEVELS) {
+          expect(Object.keys(city.tuning[lv]).sort(), `${file}.${lv}`).toEqual(['gloss', 'marker'])
+        }
         for (const [key, value] of Object.entries(rest)) {
           if (id === 'strasbourg' && (key === 'intro' || key === 'barks')) continue
           expect(city[key as keyof typeof city], `${file}.${key}`).toEqual(value)
@@ -116,7 +124,8 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       }
     }
     expect(knowledgeFiles).toBe(1)
-    expect(packs + knowledgeFiles + fixtureFiles).toBe(dataPaths.length)
+    expect(professionFiles).toBe(1)
+    expect(packs + knowledgeFiles + professionFiles + fixtureFiles).toBe(dataPaths.length)
     expect(packs).toBeGreaterThanOrEqual(3)
   })
 

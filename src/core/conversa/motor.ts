@@ -8,6 +8,7 @@ import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
 import { ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, pinyinCompativel, temTomPinyin, variantesLatinas } from './escrita.ts'
 import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
+import { indexar, jaDisseEmOutroContexto, langDe, nivelDoIndice, type Indice } from './livro.ts'
 
 export interface RegistroAprendizado {
   v: 1
@@ -20,15 +21,38 @@ export interface RegistroAprendizado {
   licaoFoco?: Record<string, string>
   /** Erros corrigidos pelos moradores, como itens de revisão (erros.ts). */
   erros?: ErroRegistrado[]
+  /**
+   * Índice permanente por idioma e item (livro.ts): contagens por grau, primeira e última vez,
+   * canais e intervalo vencido. `evidencias` é só a janela recente de cada idioma; o que saiu dela continua aqui.
+   */
+  indice?: Record<string, Indice>
 }
 
-export const registroVazio = (): RegistroAprendizado => ({ v: 1, evidencias: [], segundos: {}, dispensadas: [] })
-const TETO_EVIDENCIAS = 4000
+export const registroVazio = (): RegistroAprendizado => ({ v: 1, evidencias: [], segundos: {}, dispensadas: [], indice: {} })
+/** Janela de evidências cruas POR IDIOMA (antes: 4000 somando todos, e um idioma novo apagava o antigo). */
+export const TETO_EVIDENCIAS_IDIOMA = 2000
+
+/** Corta a janela por idioma, do mais antigo: o índice já guardou o que sai. */
+function aparar(evs: Evidencia[]): Evidencia[] {
+  const total = new Map<string, number>()
+  for (const e of evs) total.set(langDe(e), (total.get(langDe(e)) ?? 0) + 1)
+  if (![...total.values()].some(n => n > TETO_EVIDENCIAS_IDIOMA)) return evs
+  const sobra = new Map([...total].map(([l, n]) => [l, n - TETO_EVIDENCIAS_IDIOMA]))
+  return evs.filter(e => { const l = langDe(e), n = sobra.get(l) ?? 0; if (n > 0) { sobra.set(l, n - 1); return false } return true })
+}
+
+/** Índice de um idioma (cria se faltar). */
+export const indiceDe = (reg: RegistroAprendizado, lang: string): Indice => ((reg.indice ??= {})[lang] ??= {})
 
 export function normalizarRegistro(raw: unknown): RegistroAprendizado {
   const r = raw as Partial<RegistroAprendizado> | null
   if (!r || r.v !== 1 || !Array.isArray(r.evidencias)) return registroVazio()
-  return { v: 1, evidencias: r.evidencias.slice(-TETO_EVIDENCIAS), segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])], ...(r.licaoFoco ? { licaoFoco: { ...r.licaoFoco } } : {}), erros: Array.isArray(r.erros) ? r.erros.slice(-300) : [] }
+  const reg: RegistroAprendizado = { v: 1, evidencias: r.evidencias, segundos: { ...(r.segundos ?? {}) }, dispensadas: [...(r.dispensadas ?? [])], ...(r.licaoFoco ? { licaoFoco: { ...r.licaoFoco } } : {}), erros: Array.isArray(r.erros) ? r.erros.slice(-300) : [] }
+  if (r.indice && typeof r.indice === 'object') reg.indice = r.indice
+  // Conta ou save de antes do índice: tudo que a janela guardada prova entra nele (antes de aparar).
+  else for (const e of reg.evidencias) indexar(indiceDe(reg, langDe(e)), e)
+  reg.evidencias = aparar(reg.evidencias)
+  return reg
 }
 
 /** Partes comparáveis de cada forma: "わたしは〜です" vira ["わたしは", "です"] (todas precisam aparecer). */
@@ -120,9 +144,13 @@ export function acharItens(lang: string, itens: readonly ItemCurriculo[], texto:
 
 export const nivelIndex = (n: EvidenciaNivel) => EVIDENCIA_NIVEIS.indexOf(n)
 
-/** Maior nível alcançado por item. */
+/** Maior nível alcançado por item: o índice (tudo que a conta já provou) e a janela recente. */
 export function niveisPorItem(reg: RegistroAprendizado, lang?: string): Map<string, EvidenciaNivel> {
   const m = new Map<string, EvidenciaNivel>()
+  for (const [l, ind] of Object.entries(reg.indice ?? {})) {
+    if (lang && l !== lang) continue
+    for (const [id, it] of Object.entries(ind)) if (!lang || id.startsWith(lang + '.')) m.set(id, nivelDoIndice(it))
+  }
   for (const e of reg.evidencias) {
     if (lang && !e.item.startsWith(lang + '.')) continue
     const atual = m.get(e.item)
@@ -154,6 +182,17 @@ export interface ObservarTurno {
 }
 
 /**
+ * Disse sozinho: recuperado, ou reutilizado se já tinha recuperado com outro morador ou sobre outro assunto.
+ * Vale o que a janela mostra e o que o índice lembra (recuperação antiga que já saiu da janela).
+ */
+export function nivelAutonomo(reg: RegistroAprendizado, lang: string, id: string, npc: string, onde: string): 'recuperado' | 'reutilizado' {
+  const prev = reg.evidencias.filter(e => e.item === id && e.modo === 'autonoma')
+  const outroContexto = (prev.length > 0 && prev.every(e => e.npc !== npc || e.onde !== onde))
+    || (prev.length === 0 && jaDisseEmOutroContexto(reg.indice?.[lang]?.[id], npc, onde))
+  return outroContexto ? 'reutilizado' : 'recuperado'
+}
+
+/**
  * Evidências de um turno, em ordem: o que o jogador produziu, o que entendeu da fala anterior e o que viu agora.
  * Regra honesta: item na sugestão aberta ou na fala anterior do morador = resposta assistida (eco), nunca recuperação.
  */
@@ -163,17 +202,13 @@ export function observarTurno(reg: RegistroAprendizado, o: ObservarTurno): Evide
   const naEntrada = acharItens(o.lang, o.itens, o.entrada)
   const naSugestao = new Set(acharItens(o.lang, o.itens, o.sugestoesMostradas.map(s => s.orig).join(' ')))
   const naFalaAnterior = new Set(acharItens(o.lang, o.itens, o.falasAnteriores.map(f => f.orig).join(' ')))
-  const antes = reg.evidencias
   for (const id of naEntrada) {
     if (naSugestao.has(id)) {
       out.push({ ...base, item: id, nivel: 'entendido', iniciativa: 'jogador', apoios: ['sugestao'], modo: 'assistida', trecho: o.entrada })
     } else if (naFalaAnterior.has(id)) {
       out.push({ ...base, item: id, nivel: 'entendido', iniciativa: 'jogador', apoios: ['eco'], modo: 'assistida', trecho: o.entrada })
     } else {
-      // Reutilizado: já tinha recuperado sozinho, mas com outro morador ou sobre outro assunto.
-      const prev = antes.filter(e => e.item === id && e.modo === 'autonoma')
-      const outroContexto = prev.length > 0 && prev.every(e => e.npc !== o.npc || e.onde !== base.onde)
-      out.push({ ...base, item: id, nivel: outroContexto ? 'reutilizado' : 'recuperado', iniciativa: 'jogador', apoios: [], modo: 'autonoma', trecho: o.entrada })
+      out.push({ ...base, item: id, nivel: nivelAutonomo(reg, o.lang, id, o.npc, base.onde), iniciativa: 'jogador', apoios: [], modo: 'autonoma', trecho: o.entrada })
     }
   }
   // Entendeu a fala anterior: respondeu ao sentido, sem pedir explicação em português.
@@ -190,9 +225,11 @@ export function observarTurno(reg: RegistroAprendizado, o: ObservarTurno): Evide
   return out
 }
 
-export function registrar(reg: RegistroAprendizado, evs: Evidencia[]) {
+/** Guarda evidências novas: soma ao índice permanente do idioma e mantém a janela recente de cada idioma. */
+export function registrar(reg: RegistroAprendizado, evs: readonly Evidencia[]) {
+  for (const e of evs) indexar(indiceDe(reg, langDe(e)), e)
   reg.evidencias.push(...evs)
-  if (reg.evidencias.length > TETO_EVIDENCIAS) reg.evidencias.splice(0, reg.evidencias.length - TETO_EVIDENCIAS)
+  reg.evidencias = aparar(reg.evidencias)
 }
 
 const ESTAGIOS: Record<Estagio, { palavras: number; novidades: number }> = {
@@ -228,7 +265,9 @@ export function repertorio(reg: RegistroAprendizado, itens: readonly ItemCurricu
 /** Alvo usado pelo jogador (assistido ou sozinho) conta para concluir a unidade. */
 export function alvosUsados(reg: RegistroAprendizado, u: Unidade): string[] {
   const usados = new Set(reg.evidencias.filter(e => e.iniciativa === 'jogador').map(e => e.item))
-  return u.alvos.filter(a => usados.has(a))
+  // Uso antigo que já saiu da janela continua valendo (apoio, recuperação ou reutilização no índice).
+  const ind = reg.indice?.[u.lang] ?? {}
+  return u.alvos.filter(a => usados.has(a) || (ind[a] ? ind[a].n[1] + ind[a].n[2] + ind[a].n[3] > 0 : false))
 }
 export const unidadeConcluida = (reg: RegistroAprendizado, u: Unidade) => alvosUsados(reg, u).length === u.alvos.length
 
@@ -382,12 +421,15 @@ export interface ResumoItem { id: string; nivel: EvidenciaNivel | null; exposica
 export function resumoItens(reg: RegistroAprendizado, ids: readonly string[]): ResumoItem[] {
   return ids.map(id => {
     const evs = reg.evidencias.filter(e => e.item === id)
-    const niv = evs.reduce<EvidenciaNivel | null>((a, e) => !a || nivelIndex(e.nivel) > nivelIndex(a) ? e.nivel : a, null)
+    const it = reg.indice?.[langDe({ item: id })]?.[id]
+    const daJanela = evs.reduce<EvidenciaNivel | null>((a, e) => !a || nivelIndex(e.nivel) > nivelIndex(a) ? e.nivel : a, null)
+    const doIndice = it ? nivelDoIndice(it) : null
+    const niv = daJanela && doIndice ? (nivelIndex(daJanela) > nivelIndex(doIndice) ? daJanela : doIndice) : daJanela ?? doIndice
     return {
       id, nivel: niv,
-      exposicao: evs.filter(e => e.modo === 'exposicao').length,
-      assistida: evs.filter(e => e.modo === 'assistida').length,
-      autonoma: evs.filter(e => e.modo === 'autonoma').length,
+      exposicao: Math.max(it?.n[0] ?? 0, evs.filter(e => e.modo === 'exposicao').length),
+      assistida: Math.max(it?.n[1] ?? 0, evs.filter(e => e.modo === 'assistida').length),
+      autonoma: Math.max(it ? it.n[2] + it.n[3] : 0, evs.filter(e => e.modo === 'autonoma').length),
       apoios: [...new Set(evs.flatMap(e => e.apoios))],
       npcs: [...new Set(evs.map(e => e.npc))],
     }

@@ -1,7 +1,8 @@
 // Chamada ao Claude (Haiku 5.5 por padrão) para a fala do morador. Só no servidor: a chave nunca vai ao aparelho.
-// Ficha + regras = prefixo estável com cache; contexto curto e a fala do jogador no fim.
+// Prefixo estável em dois blocos com cache: regras comuns do idioma (iguais para todos os moradores) e ficha.
+// Contexto curto e a fala do jogador no fim.
 import Anthropic from '@anthropic-ai/sdk'
-import { ESQUEMA_RESPOSTA, contextoCurto, sistemaEstavel } from '../src/core/conversa/prompt.ts'
+import { ESQUEMA_RESPOSTA, contextoCurto, fichaDoMorador, regrasComuns } from '../src/core/conversa/prompt.ts'
 import { custo, lerResposta, type Precos } from '../src/core/conversa/resposta.ts'
 import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
 
@@ -53,6 +54,14 @@ export function mensagens(c: ChamadaModelo): Msg[] {
   return out
 }
 
+/** Blocos de sistema: regras comuns primeiro (prefixo compartilhado entre moradores), ficha depois. */
+export function sistema(c: ChamadaModelo): Anthropic.TextBlockParam[] {
+  return [
+    { type: 'text', text: regrasComuns(c.ficha.lang), cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: fichaDoMorador(c.ficha), cache_control: { type: 'ephemeral' } },
+  ]
+}
+
 export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo {
   return async (c) => {
     if (!cfg.podeGastar()) { cfg.registrar({ npc: c.ficha.id, erro: 'teto-diario' }); return null }
@@ -66,7 +75,8 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
         ...(cfg.formato === 'texto' ? {} : {
           output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
         }),
-        system: [{ type: 'text', text: sistemaEstavel(c.ficha), cache_control: { type: 'ephemeral' } }],
+        // Dois pontos de cache: o das regras é lido por qualquer morador do mesmo idioma; o da ficha, pelo mesmo morador.
+        system: sistema(c),
         messages: mensagens(c),
       })
       const latenciaMs = Date.now() - t0

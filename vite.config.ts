@@ -13,6 +13,10 @@ export default defineConfig({
   server: { port: 4170 },
   // O magalu roda vários checks ao mesmo tempo: sob carga os testes que jogam a aventura inteira passam de 5 s
   // (limite padrão) e derrubavam a publicação sem erro de verdade. Lentidão não é falha; travar de vez ainda é.
+  // 07/12: com 70 moradores, os testes que percorrem todo par de moradores levam ~28 s no magalu e passaram de
+  // 30 s com carga 10 em 8 núcleos (3541 de 3542 verdes, publicação parada em dois commits seguidos). Teto: 120 s.
+  // 07/12 (noite): com carga 33 em 8 núcleos, um teste de render com teto próprio de 60 s levou 61 s (3565 de 3566
+  // verdes) e a publicação parou de novo. Teto por teste nunca abaixo do global: os de 60 s passaram a 240 s.
   // globalSetup: junta o manifesto de vozes por cidade em public/voz/manifest.json (gerado, fora do git).
-  test: { testTimeout: 30_000, globalSetup: ['./scripts/vitest-voz.mjs'] },
+  test: { testTimeout: 120_000, globalSetup: ['./scripts/vitest-voz.mjs'] },
 })

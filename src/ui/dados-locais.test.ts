@@ -1,10 +1,10 @@
-// Dados locais (#657): inventário das 5 chaves, hidratação a partir do espelho nativo do app Apple
-// e espelho via webkit.messageHandlers.jogoDadosLocais — sem navegador.
+// Dados locais (#657): inventário das chaves oficiais (e livros por idioma), hidratação a partir do espelho
+// nativo do app Apple e espelho via webkit.messageHandlers.jogoDadosLocais — sem navegador.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  CHAVES_DADOS_LOCAIS, CHAVE_MARCA_LOCAL, descarregarEspelho, espelharDadosLocais, gravarDadoLocal, hidratarDadosLocais,
+  CHAVES_DADOS_LOCAIS, CHAVE_MARCA_LOCAL, descarregarEspelho, ehChaveDadoLocal, espelharDadosLocais, gravarDadoLocal, hidratarDadosLocais,
   montarSnapshot, ponteNativa, armazenamentoDaSessao, valorValido, type SnapshotDadosLocais,
 } from './dados-locais.ts'
 import { memoryStorage } from './memoria.ts'
@@ -22,15 +22,20 @@ const ponte = () => { const msgs: SnapshotDadosLocais[] = []; return { msgs, pos
 afterEach(() => { vi.useRealTimers() })
 
 describe('dados locais: inventário', () => {
-  it('as 5 chaves oficiais, imutáveis', () => {
+  it('as chaves fixas oficiais são imutáveis e livros por idioma são reconhecidos', () => {
     expect([...CHAVES_DADOS_LOCAIS]).toEqual([
-      'freiburg-memoria-v1', 'jogo-idiomas:conversa', 'jogo-idiomas:camadas', 'jogo-idiomas:carimbosVistos', 'jogo-idiomas:estiloAndar',
+      'freiburg-memoria-v1', 'jogo-idiomas:conversa', 'jogo-idiomas:camadas', 'jogo-idiomas:carimbosVistos',
+      'jogo-idiomas:estiloAndar', 'jogo-idiomas:conversa-continua', 'jogo-idiomas:fila', 'jogo-idiomas:conta',
     ])
     expect(Object.isFrozen(CHAVES_DADOS_LOCAIS)).toBe(true)
+    expect(ehChaveDadoLocal('jogo-idiomas:livro:de')).toBe(true)
+    expect(ehChaveDadoLocal('jogo-idiomas:livro:arz')).toBe(true)
+    expect(ehChaveDadoLocal('jogo-idiomas:livro:DE')).toBe(false)
+    expect(ehChaveDadoLocal('jogo-idiomas:livro:../x')).toBe(false)
   })
 
   it('nenhuma chave de localStorage fora do catálogo no código de src/ (fora testes)', () => {
-    const arquivos = ['ui/memoria.ts', 'ui/conversa-livre.ts', 'ui/painel.ts', 'ui/acoes-heroi.ts']
+    const arquivos = ['ui/memoria.ts', 'ui/conta.ts', 'ui/conversa-livre.ts', 'ui/painel.ts', 'ui/acoes-heroi.ts']
     for (const a of arquivos) {
       const s = readFileSync(join(__dirname, '..', a), 'utf8')
       const chaves = [...s.matchAll(/const (?:KEY|VISTO|ESTILO|CHAVE_\w+) = '([^']+)'/g)].map(x => x[1])
@@ -42,15 +47,19 @@ describe('dados locais: inventário', () => {
 })
 
 describe('dados locais: hidratação na abertura', () => {
-  it('1ª abertura após atualização (WebKit limpou o localStorage): restaura as 5 chaves válidas', () => {
+  it('1ª abertura após atualização (WebKit limpou o localStorage): restaura todas as chaves válidas e livros', () => {
     const st = armazenamento()
     const chaves = {
       'freiburg-memoria-v1': memoria(4), 'jogo-idiomas:conversa': JSON.stringify({ v: 1, conversas: [], registro: {}, relacoes: {}, turnos: {} }),
       'jogo-idiomas:camadas': JSON.stringify({ orig: true, rom: false, pt: true }),
       'jogo-idiomas:carimbosVistos': JSON.stringify({ freiburg: 3 }), 'jogo-idiomas:estiloAndar': '2',
+      'jogo-idiomas:conversa-continua': '1',
+      'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
+      'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
+      'jogo-idiomas:livro:de': JSON.stringify({ v: 1, lang: 'de', itens: {}, dias: {}, episodios: [], vistos: [], hab: {}, evidencias: 0, tentativas: 0 }),
     }
     const r = hidratarDadosLocais(st, snap(chaves))
-    expect(r.restauradas.sort()).toEqual([...CHAVES_DADOS_LOCAIS].sort())
+    expect(r.restauradas.sort()).toEqual([...Object.keys(chaves)].sort())
     for (const [k, v] of Object.entries(chaves)) expect(st.m.get(k)).toBe(v)
     expect(Number(st.m.get(CHAVE_MARCA_LOCAL))).toBe(2_000)
   })
@@ -145,12 +154,24 @@ describe('dados locais: espelho nativo', () => {
     expect(p.msgs[1].chaves['jogo-idiomas:estiloAndar']).toBe('3')
   })
 
-  it('o snapshot montado volta pela hidratação idêntico (ida e volta)', () => {
-    const origem = armazenamento({ 'freiburg-memoria-v1': memoria(7), 'jogo-idiomas:carimbosVistos': JSON.stringify({ kyoto: 2 }) })
+  it('o snapshot montado volta pela hidratação idêntico (ida e volta, incluindo conta, fila e livro)', () => {
+    const livroDe = JSON.stringify({ v: 1, lang: 'de', itens: {}, dias: {}, episodios: [], vistos: [], hab: {}, evidencias: 1, tentativas: 1 })
+    const origem = armazenamento({
+      'freiburg-memoria-v1': memoria(7),
+      'jogo-idiomas:carimbosVistos': JSON.stringify({ kyoto: 2 }),
+      'jogo-idiomas:conversa-continua': '1',
+      'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
+      'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
+      'jogo-idiomas:livro:de': livroDe,
+    })
     const destino = armazenamento()
     hidratarDadosLocais(destino, JSON.parse(JSON.stringify(montarSnapshot(origem))))
     expect(destino.m.get('freiburg-memoria-v1')).toBe(memoria(7))
     expect(destino.m.get('jogo-idiomas:carimbosVistos')).toBe(JSON.stringify({ kyoto: 2 }))
+    expect(destino.m.get('jogo-idiomas:conversa-continua')).toBe('1')
+    expect(destino.m.get('jogo-idiomas:fila')).toBe(JSON.stringify([{ item: 'de.lex.Brezel' }]))
+    expect(destino.m.get('jogo-idiomas:conta')).toBe(JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }))
+    expect(destino.m.get('jogo-idiomas:livro:de')).toBe(livroDe)
   })
 })
 
@@ -199,6 +220,10 @@ describe('regressões da auditoria Apple #685', () => {
       'jogo-idiomas:camadas': '{"orig":"true","rom":false,"pt":true}',
       'jogo-idiomas:carimbosVistos': '{"freiburg":-1}',
       'jogo-idiomas:estiloAndar': '1e99',
+      'jogo-idiomas:conversa-continua': '2',
+      'jogo-idiomas:fila': '{"nao":"array"}',
+      'jogo-idiomas:conta': '{"id":123}',
+      'jogo-idiomas:livro:de': '{"v":1,"lang":"fr","itens":{},"dias":{},"episodios":[],"vistos":[],"hab":{},"evidencias":0,"tentativas":0}',
     }
     for (const [k, v] of Object.entries(ruins)) expect(valorValido(k, v)).toBe(false)
     expect(montarSnapshot(armazenamento(ruins)).chaves).toEqual({})
@@ -229,6 +254,7 @@ describe('regressões da auditoria Apple #685', () => {
     expect(ler('ui/acoes-heroi.ts')).toContain('armazenamentoDaSessao(bot, () => localStorage)')
     expect(ler('ui/painel.ts')).toContain('armazenamentoDaSessao(o.bot, () => localStorage)')
     expect(ler('main.ts')).toContain('acoesHeroi(view, keys, () => !!ref.current && !overlayOpen(), bot)')
-    expect(ler('main.ts')).toContain('fichasDaCidade && !bot ? criarConversaLivre')
+    expect(ler('main.ts')).toContain('const conta = bot ? null : criarConta(')
+    expect(ler('main.ts')).toContain('Object.keys(fichas).length && conta ? criarConversaLivre')
   })
 })

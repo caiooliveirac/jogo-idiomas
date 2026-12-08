@@ -5,6 +5,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { normalizarPartida, partidaVazia, type Partida } from '../src/core/conversa/turno.ts'
 import { emptyVocabStore, normalizeVocabStore, type VocabStore } from '../src/core/vocab.ts'
+import { langDe, livroVazio, normalizarLivro, registrarNoLivro, type Livro } from '../src/core/conversa/livro.ts'
 
 export interface Conta {
   v: 1
@@ -14,7 +15,15 @@ export interface Conta {
   partida: Partida
   /** Vocabulário e revisão espaçada (vocab.ts do jogo), juntados entre aparelhos. */
   vocab: VocabStore
+  /**
+   * Livro de aprendizado por idioma (core/conversa/livro.ts): marcos, exemplos, dias, episódios e as tentativas já
+   * aplicadas. Fica só na conta; o aparelho recebe o índice (na partida) e pede o detalhe quando abre uma ficha.
+   */
+  livros: Record<string, Livro>
 }
+
+/** Livro de um idioma da conta (cria se faltar). */
+export const livroDaConta = (c: Conta, lang: string): Livro => (c.livros[lang] ??= livroVazio(lang))
 
 export interface Sessao { conta: string; aparelho: string; criada: number }
 
@@ -32,11 +41,20 @@ export interface Armazem {
 
 export const hash = (s: string) => createHash('sha256').update(s).digest('hex')
 const novoId = (n = 9) => randomBytes(n).toString('base64url')
-const contaVazia = (id: string, agora: number): Conta => ({ v: 1, id, criada: agora, aparelhos: [], partida: partidaVazia(), vocab: emptyVocabStore() })
-function normalizarConta(raw: unknown): Conta | null {
+const contaVazia = (id: string, agora: number): Conta => ({ v: 1, id, criada: agora, aparelhos: [], partida: partidaVazia(), vocab: emptyVocabStore(), livros: {} })
+export function normalizarConta(raw: unknown): Conta | null {
   const o = raw as Partial<Conta> | null
   if (!o || o.v !== 1 || typeof o.id !== 'string') return null
-  return { v: 1, id: o.id, criada: o.criada ?? 0, aparelhos: [...(o.aparelhos ?? [])], partida: normalizarPartida(o.partida), vocab: normalizeVocabStore(o.vocab) }
+  // Conta de antes do livro: o índice e o livro nascem de tudo que o histórico guardado prova, ANTES de a
+  // janela ser aparada (normalizarPartida apara por idioma).
+  const cruas = !o.livros && Array.isArray(o.partida?.registro?.evidencias) ? [...o.partida.registro.evidencias] : []
+  const c: Conta = { v: 1, id: o.id, criada: o.criada ?? 0, aparelhos: [...(o.aparelhos ?? [])], partida: normalizarPartida(o.partida), vocab: normalizeVocabStore(o.vocab), livros: {} }
+  for (const [lang, l] of Object.entries(o.livros ?? {})) c.livros[lang] = normalizarLivro(l, lang)
+  if (cruas.length) {
+    cruas.sort((a, b) => a.t - b.t)
+    for (const lang of new Set(cruas.map(langDe))) registrarNoLivro(livroDaConta(c, lang), cruas)
+  }
+  return c
 }
 
 /** Fila por chave: cada alteração espera a anterior da mesma conta. */

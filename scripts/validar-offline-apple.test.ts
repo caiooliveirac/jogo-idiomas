@@ -53,7 +53,7 @@ describe('host simulado do E2E Apple', () => {
     expect(audioReproduzido({ tentativas: [a], erros: [] }, 'hug-zjgggl.mp3')).toBe(false)
     expect(audioReproduzido({ tentativas: [{ ...a, played: true }], erros: [] }, 'hug-zjgggl.mp3')).toBe(true)
   })
-  it('grava envelope real v1 e hidrata as 5 chaves, preservando parciais e rejeitando dados inválidos', () => {
+  it('grava envelope real v1 e hidrata as chaves oficiais e livros, preservando parciais e rejeitando dados inválidos', () => {
     const dir = mkdtempSync(join(tmpdir(), 'apple-685-'))
     const arq = join(dir, 'dados-locais-v1.json')
     try {
@@ -63,6 +63,10 @@ describe('host simulado do E2E Apple', () => {
         'jogo-idiomas:camadas': '{"orig":true,"rom":false,"pt":false}',
         'jogo-idiomas:carimbosVistos': '{"freiburg":2}',
         'jogo-idiomas:estiloAndar': '2',
+        'jogo-idiomas:conversa-continua': '1',
+        'jogo-idiomas:fila': '[{"item":"de.lex.Brezel"}]',
+        'jogo-idiomas:conta': '{"id":"","sincronizadoEm":0,"legadoEnviado":false,"partidaSuja":true,"vocab":""}',
+        'jogo-idiomas:livro:de': '{"v":1,"lang":"de","itens":{},"dias":{},"episodios":[],"vistos":[],"hab":{},"evidencias":0,"tentativas":0}',
       }
       expect(aplicarMensagemBridge({ v: 1, atualizadoEm: 1, chaves }, arq)).toBe(true)
       expect(aplicarMensagemBridge({ v: 1, atualizadoEm: 2, chaves: { 'jogo-idiomas:estiloAndar': '3' } }, arq)).toBe(true)
@@ -70,6 +74,8 @@ describe('host simulado do E2E Apple', () => {
       for (const msg of [
         { v: 1, atualizadoEm: 3, chaves: {} },
         { v: 1, atualizadoEm: 3, chaves: { 'freiburg-memoria-v1': '{}' } },
+        { v: 1, atualizadoEm: 3, chaves: { 'jogo-idiomas:fila': '{}' } },
+        { v: 1, atualizadoEm: 3, chaves: { 'jogo-idiomas:livro:de': '{"v":1,"lang":"fr"}' } },
         { v: 1, atualizadoEm: 1, chaves },
         { v: 2, atualizadoEm: 3, chaves },
         { chaves },
@@ -79,8 +85,8 @@ describe('host simulado do E2E Apple', () => {
       expect(disk).toEqual({ v: 1, atualizadoEm: 2, chaves: { ...chaves, 'jogo-idiomas:estiloAndar': '3' } })
       const m = new Map<string, string>()
       const st = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v) } }
-      expect(hidratarDadosLocais(st, disk).restauradas).toEqual([...CHAVES_DADOS_LOCAIS])
-      for (const k of CHAVES_DADOS_LOCAIS) expect(m.get(k)).toBe(disk.chaves[k])
+      expect(hidratarDadosLocais(st, disk).restauradas.sort()).toEqual([...CHAVES_DADOS_LOCAIS, 'jogo-idiomas:livro:de'].sort())
+      for (const k of [...CHAVES_DADOS_LOCAIS, 'jogo-idiomas:livro:de']) expect(m.get(k)).toBe(disk.chaves[k])
     } finally { rmSync(dir, { recursive: true, force: true }) }
   })
 })

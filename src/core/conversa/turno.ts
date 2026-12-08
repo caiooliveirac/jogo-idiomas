@@ -11,7 +11,10 @@ import {
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
   type RegistroAprendizado,
 } from './motor.ts'
-import type { Contexto, Fala, Ficha, MemoriaNpc, Metricas, PedidoTurno, Percurso, RespostaNpc, ResultadoTurno } from './tipos.ts'
+import type { Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoTurno, Percurso, RespostaNpc, ResultadoTurno } from './tipos.ts'
+import { adaptacaoPara, avaliarOportunidades, contemFrase, idVariante } from './adaptacao.ts'
+import { idEvidencia, langDe } from './livro.ts'
+import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
 
 export interface ResumoConversa {
   id: string
@@ -104,6 +107,10 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     unidade: u ? { titulo: u.titulo, objetivo: u.objetivo, alvos: u.alvos.map(forma) } : null,
     revisar: [...new Set([...ped.revisar, ...lacunas(p.registro, f.lang).map(forma)])].slice(0, 4),
     erros: errosParaRever(p.registro, f.lang, deps.agora ?? 0).map(e => ({ natural: e.natural, porque: e.porque, vezes: e.vezes })),
+    // Perfil do idioma da conta (comum a todos os moradores): só formas, apoios e dias; nada de lembrança pessoal.
+    adaptacao: adaptacaoPara(f, p.registro.indice?.[f.lang] ?? {}, deps.itens, { agora: deps.agora ?? 0, percurso: deps.percurso, assuntos: ped.assuntos }),
+    // Enredo com este jogador (capítulos vividos, fios abertos): vem do jogo, como fato; o modelo cita, não inventa.
+    ...(ped.enredo ? { enredo: ped.enredo } : {}),
   }
 }
 
@@ -127,7 +134,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens }),
+    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens, pergunta: perguntaLocal(contexto) }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
 
@@ -140,6 +147,22 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
     entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: r.fala,
+  })
+  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps))
+  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps))
+  // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida.
+  const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
+  evidencias.forEach((e, k) => {
+    e.tentativa = ped.turno
+    e.id = `${ped.turno}#${k}`
+    e.origem = 'conversa'
+    e.canal = e.iniciativa === 'jogador' ? (ped.canal ?? 'escrita') : 'leitura'
+    if (e.iniciativa === 'jogador') {
+      e.acao = e.canal === 'fala' ? 'falou' : 'escreveu'
+      if (e.apoios.includes('sugestao')) e.pista = ped.sugestoesMostradas.map(s => s.orig).join(' · ').slice(0, 160)
+      else if (e.apoios.includes('eco')) e.pista = m.ultimasFalas.map(x => x.orig).join(' ').slice(0, 160)
+      if (natural && natural !== entrada) e.natural = natural
+    }
   })
   // Erros: acerto do que antes errou (sozinho) e correções novas deste turno.
   const corrigidoAgora = r.correcao.map(c => normalizar(f.lang, c.natural.orig))
@@ -186,10 +209,85 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   return resultado
 }
 
+/**
+ * A frase resolveu a intenção de uma oportunidade do morador? Então o objetivo ganha evidência própria
+ * (o `can`), separada da expressão empregada: "Schwarz, bitte" resolve "pedir uma bebida" e vira variante do
+ * jogador, sem tocar na evidência de "ohne", que ele não usou.
+ */
+function evidenciasDeOportunidade(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], ped: PedidoTurno, deps: DepsTurno): Evidencia[] {
+  const out: Evidencia[] = []
+  const doJogador = doTurno.filter(e => e.iniciativa === 'jogador')
+  const m = relacao(p, f.cidade, f.id)
+  for (const a of avaliarOportunidades(f, entrada, doJogador.map(e => e.item))) {
+    for (const e of doJogador) if (e.item === a.op.objetivo || a.expressoes.includes(e.item)) { e.objetivo = a.op.objetivo; e.resolveu = true }
+    const base = doJogador[0] ?? doTurno[0]
+    const onde = base?.onde ?? `conversa:${f.id}:livre`
+    // Apoio da frase inteira: estava numa sugestão aberta ou na fala anterior do morador?
+    const alvo = a.alternativa?.orig ?? ''
+    const apoios = !alvo ? [] : ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, alvo)) ? ['sugestao']
+      : m.ultimasFalas.some(x => contemFrase(f.lang, x.orig, alvo)) ? ['eco'] : []
+    const assistida = a.alternativa ? apoios.length > 0 : a.expressoes.every(id => doJogador.find(e => e.item === id)?.modo === 'assistida')
+    const novo = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
+      item, iniciativa: 'jogador', t: deps.agora, onde, npc: f.id, conversa: '', trecho: entrada, objetivo: a.op.objetivo, resolveu: true,
+      ...(assistida
+        ? { nivel: 'entendido' as const, modo: 'assistida' as const, apoios: apoios.length ? apoios : ['sugestao'] }
+        : { nivel: nivelAutonomo(p.registro, f.lang, item, f.id, onde), modo: 'autonoma' as const, apoios: [] }),
+      ...extra,
+    })
+    if (!doJogador.some(e => e.item === a.op.objetivo)) out.push(novo(a.op.objetivo))
+    if (a.alternativa) out.push(novo(idVariante(f.lang, a.alternativa.orig), { lang: f.lang, rotulo: a.alternativa.orig, pt: a.alternativa.pt }))
+  }
+  return out
+}
+
+/** Conversa local (sem modelo): só há pergunta pronta quando a ficha declara as falas. */
+function perguntaLocal(c: Contexto) {
+  const q = c.adaptacao?.pergunta
+  return q?.fala ? { fala: q.fala, simples: q.simples ?? q.fala } : undefined
+}
+
+/**
+ * Intenção julgada pelo modelo: o morador entendeu que a mensagem cumpriu um objetivo do contexto, mesmo sem a
+ * frase-modelo. O motor aceita como objetivo resolvido (nunca como domínio de forma) e guarda a frase do jogador
+ * como variante dele. Só vale id que o contexto ofereceu, frase no idioma da cidade e que não seja cópia de uma
+ * sugestão aberta (aí é apoio).
+ */
+function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], r: RespostaNpc, c: Contexto, ped: PedidoTurno, deps: DepsTurno): Evidencia[] {
+  const oferecidos = new Set((c.adaptacao?.objetivos ?? []).map(o => o.id))
+  const ja = new Set(doTurno.filter(e => e.iniciativa === 'jogador').map(e => e.item))
+  const out: Evidencia[] = []
+  if (!r.entendeu || fracaoNativa(f.lang, entrada) < 0.5) return out
+  const onde = doTurno[0]?.onde ?? `conversa:${f.id}:livre`
+  const copiou = ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, entrada) || contemFrase(f.lang, entrada, s.orig))
+  // Um objetivo por turno: nas conversas reais (07/12) o modelo marcava dois por assunto parecido.
+  for (const id of [...new Set(r.resolveu ?? [])].filter(x => oferecidos.has(x) && !ja.has(x)).slice(0, 1)) {
+    const novo = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
+      item, iniciativa: 'jogador', t: deps.agora, onde, npc: f.id, conversa: '', trecho: entrada, objetivo: id, resolveu: true, juiz: 'modelo',
+      ...(copiou
+        ? { nivel: 'entendido' as const, modo: 'assistida' as const, apoios: ['sugestao'] }
+        : { nivel: nivelAutonomo(p.registro, f.lang, item, f.id, onde), modo: 'autonoma' as const, apoios: [] }),
+      ...extra,
+    })
+    out.push(novo(id))
+    // Frase curta vira variante própria do objetivo (com o que o morador entendeu, em português); frase inteira
+    // de conversa não entra no repertório como se fosse expressão.
+    if (entrada.length <= 40 && entrada.trim().split(/\s+/).length <= 4) out.push(novo(idVariante(f.lang, entrada), { lang: f.lang, rotulo: entrada, pt: r.sentido.slice(0, 120) }))
+  }
+  return out
+}
+
 /** Junta a partida feita sem rede (aparelho) na da conta: evidências e conversas por id, lembranças por texto. */
-export function juntarPartidas(conta: Partida, local: Partida): Partida {
-  const visto = new Set(conta.registro.evidencias.map(e => `${e.t}|${e.item}|${e.nivel}|${e.npc}`))
-  for (const e of local.registro.evidencias) if (!visto.has(`${e.t}|${e.item}|${e.nivel}|${e.npc}`)) conta.registro.evidencias.push(e)
+export function juntarPartidas(conta: Partida, local: Partida, aoNovas?: (evs: Evidencia[]) => void): Partida {
+  // Evidência com `tentativa` (aparelho novo) chega pela fila de envio, que não conta duas vezes; aqui só entra
+  // o registro antigo (sem identidade), pela mesma chave de sempre, e já passa pelo índice.
+  const visto = new Set(conta.registro.evidencias.map(idEvidencia))
+  // Janela cheia: o que é mais antigo que ela já foi contado e saiu; um espelho velho não o traz de volta.
+  const janela = new Map<string, { n: number; min: number }>()
+  for (const e of conta.registro.evidencias) { const j = janela.get(langDe(e)) ?? { n: 0, min: Infinity }; j.n++; j.min = Math.min(j.min, e.t); janela.set(langDe(e), j) }
+  const antiga = (e: Evidencia) => { const j = janela.get(langDe(e)); return Boolean(j && j.n >= TETO_EVIDENCIAS_IDIOMA && e.t < j.min) }
+  const novas = local.registro.evidencias.filter(e => !e.tentativa && !visto.has(idEvidencia(e)) && !antiga(e))
+  registrar(conta.registro, novas)
+  aoNovas?.(novas)
   conta.registro.evidencias.sort((a, b) => a.t - b.t)
   for (const [lang, s] of Object.entries(local.registro.segundos)) conta.registro.segundos[lang] = Math.max(conta.registro.segundos[lang] ?? 0, s)
   for (const d of local.registro.dispensadas) if (!conta.registro.dispensadas.includes(d)) conta.registro.dispensadas.push(d)

@@ -39,17 +39,21 @@ O relatório local é atualizado após a cópia do produto e após a instalaçã
 
 ## 3. Dados locais e atualização
 
-As cinco chaves de dados do jogador:
+As chaves oficiais de dados do jogador (e os livros locais por idioma):
 
 | Chave | Conteúdo |
 | --- | --- |
 | `freiburg-memoria-v1` | Progresso, herói, cidade, nível, vocabulário, diário, encomendas, descobertas, interiores e relógio |
-| `jogo-idiomas:conversa` | Partida/registro da conversa livre e relações |
+| `jogo-idiomas:conversa` | Partida/registro da conversa livre, índice e relações |
+| `jogo-idiomas:fila` | Fila offline de evidências aguardando sincronização com a conta |
+| `jogo-idiomas:conta` | Estado da conta no aparelho (`id`, última sincronia e pendências) |
+| `jogo-idiomas:livro:<lang>` | Livro local do Caderno "Meu progresso" por idioma (`de`, `fr`, `ja`, `zh`, `arz`, `ar`) |
 | `jogo-idiomas:camadas` | Original, romanização, tradução |
+| `jogo-idiomas:conversa-continua` | Preferência de conversa contínua (microfone automático) |
 | `jogo-idiomas:carimbosVistos` | Contagem vista por cidade |
 | `jogo-idiomas:estiloAndar` | Estilo de caminhada |
 
-Também há `jogo-idiomas:dadosLocais:marca` no localStorage, **metadado** de última gravação (não é uma sexta chave de progresso). O espelho nativo contém `{v:1, atualizadoEm, chaves}`, com valores string no mesmo formato que o jogo grava. Localizações para os Bundle IDs padrão:
+Também há `jogo-idiomas:dadosLocais:marca` no localStorage, **metadado** de última gravação (não é uma chave de progresso). O espelho nativo contém `{v:1, atualizadoEm, chaves}`, com valores string no mesmo formato que o jogo grava. Localizações para os Bundle IDs padrão:
 
 - macOS com App Sandbox: `~/Library/Containers/br.com.mnrs.idiomas.jogo.macos/Data/Library/Application Support/br.com.mnrs.idiomas.jogo.macos/dados-locais-v1.json`.
 - iOS: `<container do app>/Library/Application Support/br.com.mnrs.idiomas.jogo.ios/dados-locais-v1.json`.

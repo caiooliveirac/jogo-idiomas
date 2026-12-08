@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "geradoEm": "2026-12-08T02:24:05.489Z",
+  "geradoEm": "2026-12-08T03:14:26.797Z",
   "ambiente": {
     "sistemaOperacional": "linux",
     "xcodeDisponivel": false,
@@ -49,8 +49,12 @@
       "jogo-idiomas:conversa",
       "jogo-idiomas:camadas",
       "jogo-idiomas:carimbosVistos",
-      "jogo-idiomas:estiloAndar"
+      "jogo-idiomas:estiloAndar",
+      "jogo-idiomas:conversa-continua",
+      "jogo-idiomas:fila",
+      "jogo-idiomas:conta"
     ],
+    "prefixoLivro": "jogo-idiomas:livro:",
     "arquivoNativo": "dados-locais-v1.json",
     "macosApplicationSupport": "~/Library/Containers/br.com.mnrs.idiomas.jogo.macos/Data/Library/Application Support/br.com.mnrs.idiomas.jogo.macos/dados-locais-v1.json",
     "iosApplicationSupport": "<Container do app>/Library/Application Support/br.com.mnrs.idiomas.jogo.ios/dados-locais-v1.json"
@@ -58,7 +62,7 @@
   "bundles": {
     "macos": {
       "versao": 1,
-      "geradoEm": "2026-12-08T02:24:04.518Z",
+      "geradoEm": "2026-12-08T03:14:25.902Z",
       "plataforma": "macos",
       "perfil": "desktop",
       "origemPacoteLeve": "desktop-dist",
@@ -74,26 +78,40 @@
         "fontesLocais": [],
         "fontesRemotas": 0,
         "familiasDeclaradas": [
+          "11px/1.3 ui-monospace,monospace",
           "15px/1.35 system-ui,-apple-system,Segoe UI,sans-serif",
           "15px/1.4 system-ui,sans-serif",
+          "17px/1.3 system-ui,sans-serif",
+          "400 12px/1.3 system-ui,sans-serif",
           "600 10px system-ui",
           "600 10px/1.5 system-ui,sans-serif",
           "600 11px/1.4 system-ui,sans-serif",
           "600 11px/1.5 system-ui,sans-serif",
           "600 12px/1.5 system-ui,sans-serif",
+          "600 15px/1.35 system-ui,sans-serif",
+          "600 16px/1.35 Georgia,serif",
           "600 9px system-ui",
+          "700 11px/1.4 system-ui,sans-serif",
           "700 12px/1 Georgia,serif",
           "700 12px/1 system-ui,sans-serif",
           "700 13px/1 Georgia,serif",
           "700 14px/1 Georgia,serif",
+          "700 14px/1.2 Georgia,serif",
+          "700 16px/1.2 Georgia,serif",
+          "700 17px Georgia,serif",
+          "700 19px/1.2 Georgia,serif",
           "700 20px/1.2 Georgia,serif",
           "700 22px/1 Georgia,serif",
           "700 22px/1.2 Georgia,serif",
+          "700 24px/1.2 Georgia,serif!important",
           "700 clamp(22px,5.6vw,28px)/1.15 Georgia,Iowan Old Style,Times New Roman,serif",
+          "Geeza Pro,Noto Naskh Arabic,Segoe UI,system-ui,sans-serif",
           "Georgia,serif",
+          "Hiragino Sans,Noto Sans JP,Noto Sans SC,Yu Gothic,system-ui,sans-serif",
           "Hiragino Sans,Noto Sans JP,Yu Gothic,Meiryo,system-ui,sans-serif",
           "Noto Naskh Arabic,Geeza Pro,Segoe UI,system-ui,sans-serif",
-          "PingFang SC,Noto Sans SC,Microsoft YaHei,system-ui,sans-serif"
+          "PingFang SC,Noto Sans SC,Microsoft YaHei,system-ui,sans-serif",
+          "italic 400 13px/1 Georgia,serif"
         ]
       },
       "auditoria": {
@@ -114,8 +132,8 @@
       },
       "totais": {
         "arquivos": 220,
-        "bytes": 156381612,
-        "sha256": "d8bbb5c519d6c8a7592de262cfd86cdc4263d54f971ba3ed87f293de32e95e96"
+        "bytes": 156500795,
+        "sha256": "ddd883997a17f9cbbceb84cae26147ba3b6b313289a077d93ec58586d16945c7"
       },
       "categorias": {
         "cidades": {
@@ -152,7 +170,7 @@
         },
         "dadosJs": {
           "arquivos": 59,
-          "bytes": 6942396
+          "bytes": 7061579
         },
         "audioPreGravado": {
           "arquivos": 7,
@@ -170,7 +188,7 @@
     },
     "ios": {
       "versao": 1,
-      "geradoEm": "2026-12-08T02:24:04.799Z",
+      "geradoEm": "2026-12-08T03:14:26.152Z",
       "plataforma": "ios",
       "perfil": "leve",
       "origemPacoteLeve": "fallback-dist-perfil-leve-aguardando-653",
@@ -192,26 +210,40 @@
         "fontesLocais": [],
         "fontesRemotas": 0,
         "familiasDeclaradas": [
+          "11px/1.3 ui-monospace,monospace",
           "15px/1.35 system-ui,-apple-system,Segoe UI,sans-serif",
           "15px/1.4 system-ui,sans-serif",
+          "17px/1.3 system-ui,sans-serif",
+          "400 12px/1.3 system-ui,sans-serif",
           "600 10px system-ui",
           "600 10px/1.5 system-ui,sans-serif",
           "600 11px/1.4 system-ui,sans-serif",
           "600 11px/1.5 system-ui,sans-serif",
           "600 12px/1.5 system-ui,sans-serif",
+          "600 15px/1.35 system-ui,sans-serif",
+          "600 16px/1.35 Georgia,serif",
           "600 9px system-ui",
+          "700 11px/1.4 system-ui,sans-serif",
           "700 12px/1 Georgia,serif",
           "700 12px/1 system-ui,sans-serif",
           "700 13px/1 Georgia,serif",
           "700 14px/1 Georgia,serif",
+          "700 14px/1.2 Georgia,serif",
+          "700 16px/1.2 Georgia,serif",
+          "700 17px Georgia,serif",
+          "700 19px/1.2 Georgia,serif",
           "700 20px/1.2 Georgia,serif",
           "700 22px/1 Georgia,serif",
           "700 22px/1.2 Georgia,serif",
+          "700 24px/1.2 Georgia,serif!important",
           "700 clamp(22px,5.6vw,28px)/1.15 Georgia,Iowan Old Style,Times New Roman,serif",
+          "Geeza Pro,Noto Naskh Arabic,Segoe UI,system-ui,sans-serif",
           "Georgia,serif",
+          "Hiragino Sans,Noto Sans JP,Noto Sans SC,Yu Gothic,system-ui,sans-serif",
           "Hiragino Sans,Noto Sans JP,Yu Gothic,Meiryo,system-ui,sans-serif",
           "Noto Naskh Arabic,Geeza Pro,Segoe UI,system-ui,sans-serif",
-          "PingFang SC,Noto Sans SC,Microsoft YaHei,system-ui,sans-serif"
+          "PingFang SC,Noto Sans SC,Microsoft YaHei,system-ui,sans-serif",
+          "italic 400 13px/1 Georgia,serif"
         ]
       },
       "auditoria": {
@@ -232,8 +264,8 @@
       },
       "totais": {
         "arquivos": 220,
-        "bytes": 156381612,
-        "sha256": "d8bbb5c519d6c8a7592de262cfd86cdc4263d54f971ba3ed87f293de32e95e96"
+        "bytes": 156500795,
+        "sha256": "ddd883997a17f9cbbceb84cae26147ba3b6b313289a077d93ec58586d16945c7"
       },
       "categorias": {
         "cidades": {
@@ -270,7 +302,7 @@
         },
         "dadosJs": {
           "arquivos": 59,
-          "bytes": 6942396
+          "bytes": 7061579
         },
         "audioPreGravado": {
           "arquivos": 7,

@@ -8,10 +8,14 @@ const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
 const sorteio = <T>(xs: T[], semente: number) => xs[Math.abs(semente) % xs.length]
 
 function base(over: Partial<RespostaNpc>): RespostaNpc {
-  return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', ...over }
+  return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', resolveu: [], ...over }
 }
 
-export interface EntradaLocal { ficha: Ficha; memoria: MemoriaNpc; entrada: string; turno: number; sugestoes: Fala[]; itens: readonly ItemCurriculo[] }
+export interface EntradaLocal {
+  ficha: Ficha; memoria: MemoriaNpc; entrada: string; turno: number; sugestoes: Fala[]; itens: readonly ItemCurriculo[]
+  /** Pergunta na medida do perfil do idioma (adaptacao.ts): a mesma regra do contexto do modelo. */
+  pergunta?: { fala: Fala; simples: Fala }
+}
 
 /** Resposta sem modelo. `sugestoes` vem da unidade em foco (itens do currículo). */
 export function respostaLocal(e: EntradaLocal): RespostaNpc {
@@ -89,7 +93,9 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
     || arNaoEntendi || frNaoEntendi || diz('Wie bitte', 'Ich verstehe nicht', 'Ich verstehe das nicht', 'Noch einmal', 'Nochmal', 'Langsamer', 'Was bedeutet')) {
-    return base({ fala: [sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
+    // Pediu para repetir a pergunta do morador: a MESMA ideia, mais simples (a pergunta fechada), sem assunto novo.
+    const repetia = e.pergunta && m.ultimasFalas.some(x => x.orig === e.pergunta!.fala.orig || x.orig === e.pergunta!.simples.orig)
+    return base({ fala: [repetia ? e.pergunta!.simples : sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
   // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
@@ -152,10 +158,10 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   }
   if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || OI_PT.test(crua)
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
-    return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
+    return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }
   return base({
-    fala: [sorteio(L.outro, e.turno), sorteio(L.pergunta, e.turno + 1)],
+    fala: [sorteio(L.outro, e.turno), e.pergunta?.fala ?? sorteio(L.pergunta, e.turno + 1)],
     entendeu: !pt, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
   })
 }

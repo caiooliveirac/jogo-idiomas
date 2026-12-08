@@ -1,18 +1,27 @@
 // Inventário único dos dados locais do jogo (#657) e espelho opcional no armazenamento nativo do app Apple.
 // Na web não há ponte: tudo continua só no localStorage, sem custo extra. No app, cada gravação agenda um
-// snapshot das 5 chaves para `webkit.messageHandlers.jogoDadosLocais` (o Swift grava em Application Support)
-// e, na abertura, `hidratarDadosLocais` devolve ao localStorage o que o WebKit tiver perdido.
+// snapshot das chaves oficiais (e dos livros por idioma) para `webkit.messageHandlers.jogoDadosLocais`
+// (o Swift grava em Application Support) e, na abertura, `hidratarDadosLocais` devolve ao localStorage o que
+// o WebKit tiver perdido.
 
-/** As 5 chaves oficiais de dados locais. Chave nova de progresso entra aqui (e no teste). */
+/** Chaves fixas oficiais de dados locais. Chave nova de progresso entra aqui (e no teste). */
 export const CHAVES_DADOS_LOCAIS = Object.freeze([
   'freiburg-memoria-v1',
   'jogo-idiomas:conversa',
   'jogo-idiomas:camadas',
   'jogo-idiomas:carimbosVistos',
   'jogo-idiomas:estiloAndar',
+  'jogo-idiomas:conversa-continua',
+  'jogo-idiomas:fila',
+  'jogo-idiomas:conta',
 ] as const)
 
-export type ChaveDadoLocal = (typeof CHAVES_DADOS_LOCAIS)[number]
+/** Prefixo das chaves dinâmicas do livro local do Caderno por idioma (`jogo-idiomas:livro:<lang>`). */
+export const PREFIXO_LIVRO_LOCAL = 'jogo-idiomas:livro:' as const
+const IDIOMAS_LIVRO_PADRAO = ['de', 'fr', 'ja', 'zh', 'arz', 'ar'] as const
+const CHAVE_LIVRO_RE = /^jogo-idiomas:livro:[a-z]{2,3}$/
+
+export type ChaveDadoLocal = (typeof CHAVES_DADOS_LOCAIS)[number] | `${typeof PREFIXO_LIVRO_LOCAL}${string}`
 
 /** Formato versionado trocado com o app nativo. */
 export interface SnapshotDadosLocais {
@@ -29,7 +38,7 @@ type Escrita = Pick<Storage, 'getItem' | 'setItem'>
 export interface PonteDadosLocais { postMessage(msg: SnapshotDadosLocais): void }
 
 const CATALOGO: ReadonlySet<string> = new Set(CHAVES_DADOS_LOCAIS)
-export const ehChaveDadoLocal = (k: string): k is ChaveDadoLocal => CATALOGO.has(k)
+export const ehChaveDadoLocal = (k: string): k is ChaveDadoLocal => CATALOGO.has(k) || CHAVE_LIVRO_RE.test(k)
 
 function json(v: string): unknown {
   try { return JSON.parse(v) } catch { return undefined }
@@ -42,8 +51,16 @@ const contador = (n: unknown): n is number => typeof n === 'number' && Number.is
 export function valorValido(chave: string, valor: unknown): valor is string {
   if (typeof valor !== 'string' || !valor.trim()) return false
   if (chave === 'jogo-idiomas:estiloAndar') return /^\d+$/.test(valor) && contador(Number(valor))
+  if (chave === 'jogo-idiomas:conversa-continua') return valor === '0' || valor === '1'
   const o = json(valor)
+  if (chave === 'jogo-idiomas:fila') return Array.isArray(o) && o.every(objeto)
   if (!objeto(o)) return false
+  if (CHAVE_LIVRO_RE.test(chave)) {
+    return o.v === 1 && o.lang === chave.slice(PREFIXO_LIVRO_LOCAL.length)
+      && objeto(o.itens) && objeto(o.dias)
+      && Array.isArray(o.episodios) && Array.isArray(o.vistos)
+      && objeto(o.hab) && contador(o.evidencias) && contador(o.tentativas)
+  }
   switch (chave) {
     case 'freiburg-memoria-v1':
       return (o.v === undefined || (contador(o.v) && o.v >= 1 && o.v <= 3))
@@ -60,6 +77,10 @@ export function valorValido(chave: string, valor: unknown): valor is string {
       return ['orig', 'rom', 'pt'].every(k => typeof o[k] === 'boolean')
     case 'jogo-idiomas:carimbosVistos':
       return Object.keys(o).length > 0 && Object.values(o).every(contador)
+    case 'jogo-idiomas:conta':
+      return typeof o.id === 'string' && contador(o.sincronizadoEm)
+        && typeof o.legadoEnviado === 'boolean' && typeof o.partidaSuja === 'boolean'
+        && typeof o.vocab === 'string'
     default: return false
   }
 }
@@ -100,7 +121,8 @@ export function hidratarDadosLocais(storage: Escrita, snapshotInicial: unknown):
   const snap = normalizarSnapshot(snapshotInicial)
   if (!snap) return res
   const marca = marcaLocal(storage)
-  for (const chave of CHAVES_DADOS_LOCAIS) {
+  const chaves = [...CHAVES_DADOS_LOCAIS, ...Object.keys(snap.chaves).filter(k => CHAVE_LIVRO_RE.test(k)).sort()]
+  for (const chave of chaves) {
     const nativo = snap.chaves[chave]
     if (nativo === undefined) continue
     let local: string | null
@@ -118,10 +140,27 @@ export function hidratarDadosLocais(storage: Escrita, snapshotInicial: unknown):
   return res
 }
 
+function chavesParaSnapshot(storage: Leitura): string[] {
+  const out = new Set<string>([
+    ...CHAVES_DADOS_LOCAIS,
+    ...IDIOMAS_LIVRO_PADRAO.map(l => `${PREFIXO_LIVRO_LOCAL}${l}`),
+  ])
+  try {
+    const s = storage as Partial<Storage>
+    if (typeof s.length === 'number' && typeof s.key === 'function') {
+      for (let i = 0; i < s.length; i++) {
+        const k = s.key(i)
+        if (k && ehChaveDadoLocal(k)) out.add(k)
+      }
+    }
+  } catch { /* sem enumeração */ }
+  return [...out]
+}
+
 /** Snapshot das chaves do catálogo presentes e válidas no localStorage. */
 export function montarSnapshot(storage: Leitura, agora = marcaLocal(storage)): SnapshotDadosLocais {
   const chaves: Record<string, string> = {}
-  for (const chave of CHAVES_DADOS_LOCAIS) {
+  for (const chave of chavesParaSnapshot(storage)) {
     try {
       const v = storage.getItem(chave)
       if (valorValido(chave, v)) chaves[chave] = v

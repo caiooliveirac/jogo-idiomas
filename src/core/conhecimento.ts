@@ -29,7 +29,7 @@ export type KnowledgeScope = 'world' | 'interface'
 /** Cidade das intenções de interface: valem em qualquer cidade. */
 export const INTERFACE_CITY = 'global'
 
-export type GuideHighlightObjectKind = 'spot' | 'interior' | 'station' | 'order' | 'discovery' | 'lostItem'
+export type GuideHighlightObjectKind = 'spot' | 'interior' | 'station' | 'order' | 'discovery' | 'atividade'
 export type GuideHighlightPanel = 'mapa' | 'missoes' | 'caderno' | 'atalhos' | 'diario' | 'menu' | 'guia'
 
 /** Destaque estruturado que o Guia pede ao núcleo (mapa, quest, objeto do mundo ou elemento da HUD). */
@@ -40,7 +40,7 @@ export type GuideHighlight =
   | { kind: 'ui'; label: string; selector: string; panel?: GuideHighlightPanel }
 
 export const GUIDE_HIGHLIGHT_KINDS = ['mapa', 'quest', 'objeto', 'ui'] as const
-export const GUIDE_HIGHLIGHT_OBJECT_KINDS: readonly GuideHighlightObjectKind[] = ['spot', 'interior', 'station', 'order', 'discovery', 'lostItem']
+export const GUIDE_HIGHLIGHT_OBJECT_KINDS: readonly GuideHighlightObjectKind[] = ['spot', 'interior', 'station', 'order', 'discovery', 'atividade']
 export const GUIDE_HIGHLIGHT_PANELS: readonly GuideHighlightPanel[] = ['mapa', 'missoes', 'caderno', 'atalhos', 'diario', 'menu', 'guia']
 
 export interface KnowledgeReferral {

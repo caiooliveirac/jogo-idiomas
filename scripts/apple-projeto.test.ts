@@ -748,7 +748,7 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
     expect(src).not.toContain('allowFileAccessFromFileURLs')
   })
 
-  it('GameStorageBridge.swift respeita contrato v1, escape JS, escrita atômica e as 5 chaves reais do jogo', () => {
+  it('GameStorageBridge.swift respeita contrato v1, escape JS, escrita atômica e as chaves reais do jogo', () => {
     const src = readFileSync(join(APPLE_DIR, 'Shared/GameStorageBridge.swift'), 'utf8')
 
     expect(src).toContain('WKScriptMessageHandler')
@@ -789,9 +789,10 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
     expect(src).not.toContain('removeItem(')
     expect(src).not.toContain('limparSeNecessario')
 
-    // Conferência cruzada com as 5 chaves reais usadas em src/ui/*.ts
+    // Conferência cruzada com as chaves reais usadas em src/ui/*.ts
     const fontesUi = [
       readFileSync(join(REPO_ROOT, 'src/ui/memoria.ts'), 'utf8'),
+      readFileSync(join(REPO_ROOT, 'src/ui/conta.ts'), 'utf8'),
       readFileSync(join(REPO_ROOT, 'src/ui/conversa-livre.ts'), 'utf8'),
       readFileSync(join(REPO_ROOT, 'src/ui/painel.ts'), 'utf8'),
       readFileSync(join(REPO_ROOT, 'src/ui/acoes-heroi.ts'), 'utf8'),
@@ -803,11 +804,16 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
       'jogo-idiomas:camadas',
       'jogo-idiomas:carimbosVistos',
       'jogo-idiomas:estiloAndar',
+      'jogo-idiomas:conversa-continua',
+      'jogo-idiomas:fila',
+      'jogo-idiomas:conta',
     ]
     for (const chave of chavesContrato) {
       expect(fontesUi, `chave ${chave} deve existir no código web`).toContain(`'${chave}'`)
       expect(src, `chave ${chave} deve estar na allowlist Swift`).toContain(`"${chave}"`)
     }
+    expect(fontesUi).toContain('jogo-idiomas:livro:')
+    expect(src).toContain('"jogo-idiomas:livro:"')
   })
 
   it('GameWebView.swift e JogoIdiomasApp.swift configuram macOS, iOS, áudio, foco, links externos e flush', () => {

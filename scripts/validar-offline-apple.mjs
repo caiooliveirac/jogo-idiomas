@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { dirname, extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
-import { CHAVES_DADOS_LOCAIS, valorValido } from '../src/ui/dados-locais.ts'
+import { CHAVES_DADOS_LOCAIS, PREFIXO_LIVRO_LOCAL, ehChaveDadoLocal, valorValido } from '../src/ui/dados-locais.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const TYPES = {
@@ -192,7 +192,7 @@ export function aplicarMensagemBridge(msg, arquivoDisco) {
   if (!msg || msg.v !== 1 || !Number.isSafeInteger(msg.atualizadoEm) || msg.atualizadoEm < 0
     || !msg.chaves || typeof msg.chaves !== 'object' || Array.isArray(msg.chaves)) return false
   const entradas = Object.entries(msg.chaves)
-  if (!entradas.length || entradas.some(([k, v]) => !CHAVES_DADOS_LOCAIS.includes(k)
+  if (!entradas.length || entradas.some(([k, v]) => !ehChaveDadoLocal(k)
     || !valorValido(k, v) || Buffer.byteLength(v) > 2 * 1024 * 1024)) return false
   if (Buffer.byteLength(JSON.stringify(msg)) > 4 * 1024 * 1024) return false
   let anterior = null
@@ -201,7 +201,7 @@ export function aplicarMensagemBridge(msg, arquivoDisco) {
     if (anterior?.v !== 1 || !Number.isSafeInteger(anterior.atualizadoEm) || anterior.atualizadoEm < 0
       || !anterior.chaves || typeof anterior.chaves !== 'object' || Array.isArray(anterior.chaves)) return false
     anterior.chaves = Object.fromEntries(Object.entries(anterior.chaves).filter(([k, v]) =>
-      CHAVES_DADOS_LOCAIS.includes(k) && valorValido(k, v) && Buffer.byteLength(v) <= 2 * 1024 * 1024))
+      ehChaveDadoLocal(k) && valorValido(k, v) && Buffer.byteLength(v) <= 2 * 1024 * 1024))
   }
   if (anterior && msg.atualizadoEm < anterior.atualizadoEm) return false
   const estado = { v: 1, atualizadoEm: msg.atualizadoEm, chaves: { ...anterior?.chaves, ...msg.chaves } }
@@ -368,10 +368,11 @@ async function lerEstadoJogo(page) {
 }
 
 async function descarregarBridge(page, arquivo) {
-  const esperado = await page.evaluate(chaves => {
+  const esperado = await page.evaluate(({ chaves, prefixoLivro }) => {
     window.dispatchEvent(new CustomEvent('jogo:flush-dados'))
-    return Object.fromEntries(chaves.map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null))
-  }, CHAVES_DADOS_LOCAIS)
+    const todas = [...chaves, ...Object.keys(localStorage).filter(k => k.startsWith(prefixoLivro))]
+    return Object.fromEntries(todas.map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null))
+  }, { chaves: CHAVES_DADOS_LOCAIS, prefixoLivro: PREFIXO_LIVRO_LOCAL })
   const limite = Date.now() + 15_000
   do {
     if (existsSync(arquivo)) {
@@ -639,6 +640,16 @@ async function validarPerfil(browser, spec) {
     const dadosDiscoAgora = existsSync(arquivoDadosLocais) ? JSON.parse(readFileSync(arquivoDadosLocais, 'utf8')) : null
     const temMemoriaEmDisco = Boolean(dadosDiscoAgora && typeof dadosDiscoAgora.chaves?.['freiburg-memoria-v1'] === 'string')
 
+    const chavesEsperadasFluxo = [
+      'freiburg-memoria-v1',
+      'jogo-idiomas:conversa',
+      'jogo-idiomas:camadas',
+      'jogo-idiomas:carimbosVistos',
+      'jogo-idiomas:estiloAndar',
+      'jogo-idiomas:fila',
+      'jogo-idiomas:conta',
+      'jogo-idiomas:livro:de',
+    ]
     passos.progressoESaveOffline = {
       ok: stDepoisProgresso.savedVocabCount >= 1
         && stDepoisProgresso.flags.includes('item:Brezel')
@@ -646,7 +657,9 @@ async function validarPerfil(browser, spec) {
         && srv.stats.apiOffline503 >= 1
         && /sem conexão|local|offline/i.test(statusConversa)
         && stDepoisProgresso.hasConversaStorage
-        && temMemoriaEmDisco && CHAVES_DADOS_LOCAIS.every(k => valorValido(k, dadosDiscoAgora.chaves[k])),
+        && temMemoriaEmDisco
+        && chavesEsperadasFluxo.every(k => valorValido(k, dadosDiscoAgora.chaves[k]))
+        && Object.entries(dadosDiscoAgora.chaves).every(([k, v]) => ehChaveDadoLocal(k) && valorValido(k, v)),
       savedVocabCount: stDepoisProgresso.savedVocabCount,
       savedVocabTerms: stDepoisProgresso.savedVocabTerms,
       flags: stDepoisProgresso.flags,
@@ -750,7 +763,7 @@ async function validarPerfil(browser, spec) {
 
     const chavesRecuperadas = await pageReabrirB.evaluate(chaves =>
       Object.fromEntries(Object.keys(chaves).map(k => [k, localStorage.getItem(k) === chaves[k]])), dadosDoDisco.chaves)
-    const preferenciasEConversa = CHAVES_DADOS_LOCAIS.filter(k => k !== 'freiburg-memoria-v1')
+    const preferenciasEConversa = Object.keys(dadosDoDisco.chaves).filter(k => k !== 'freiburg-memoria-v1').sort()
     passos.reaberturaPosAtualizacaoB = {
       ok: trB.estado === 'pronto'
         && stB.cityId === 'strasbourg'

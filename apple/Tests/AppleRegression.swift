@@ -89,6 +89,10 @@ struct AppleRegression {
             "jogo-idiomas:camadas": "{\"orig\":true,\"rom\":true,\"pt\":false}",
             "jogo-idiomas:carimbosVistos": "{\"freiburg\":2}",
             "jogo-idiomas:estiloAndar": "1",
+            "jogo-idiomas:conversa-continua": "1",
+            "jogo-idiomas:fila": "[{\"item\":\"de.lex.Brezel\"}]",
+            "jogo-idiomas:conta": "{\"id\":\"\",\"sincronizadoEm\":0,\"legadoEnviado\":false,\"partidaSuja\":true,\"vocab\":\"\"}",
+            "jogo-idiomas:livro:de": "{\"v\":1,\"lang\":\"de\",\"itens\":{},\"dias\":{},\"episodios\":[],\"vistos\":[],\"hab\":{},\"evidencias\":0,\"tentativas\":0}",
         ]
         func message(_ timestamp: Double, _ keys: [String: String]) -> [String: Any] {
             ["v": 1, "atualizadoEm": timestamp, "chaves": keys]
@@ -101,7 +105,9 @@ struct AppleRegression {
         let saved = try Data(contentsOf: bridge.fileURL)
         for bad in [
             message(102, [:]), message(99, chaves), message(102, ["freiburg-memoria-v1": "{}"]),
-            message(102, ["jogo-idiomas:camadas": "{\"orig\":\"true\"}"]), message(Double.greatestFiniteMagnitude, chaves),
+            message(102, ["jogo-idiomas:camadas": "{\"orig\":\"true\"}"]), message(102, ["jogo-idiomas:conversa-continua": "2"]),
+            message(102, ["jogo-idiomas:fila": "{}"]), message(102, ["jogo-idiomas:livro:de": "{\"v\":1,\"lang\":\"fr\"}"]),
+            message(102, ["jogo-idiomas:livro:INVALIDO": "{}"]), message(Double.greatestFiniteMagnitude, chaves),
         ] {
             bridge.persist(bad)
             bridge.flushPendingWrites()

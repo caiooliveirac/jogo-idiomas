@@ -208,10 +208,10 @@ describe('caminhabilidade real, distâncias seguras e rotas pedestres em Freibur
       }
       // Lena (inclusive passeio ±4 em x) e lenaWait
       for (const lenaPos of [
-        map.anchors.lena,
-        { x: map.anchors.lena.x - 4, z: map.anchors.lena.z },
-        { x: map.anchors.lena.x + 4, z: map.anchors.lena.z },
-        map.anchors.lenaWait,
+        map.anchors.lena!,
+        { x: map.anchors.lena!.x - 4, z: map.anchors.lena!.z },
+        { x: map.anchors.lena!.x + 4, z: map.anchors.lena!.z },
+        map.anchors.lenaWait!,
       ]) {
         expect(dist(pt.at, lenaPos), `${pt.id} próximo de Lena`).toBeGreaterThan(safeDist)
       }

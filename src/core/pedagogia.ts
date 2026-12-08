@@ -1,6 +1,7 @@
 // Núcleo pedagógico (sem DOM, three.js ou áudio). Constituição e decisões: docs/pedagogia.md.
 // Duas progressões separadas: XP/nível do Hero (RPG) continua em rpg.ts;
 // proficiência demonstrada por idioma vive aqui e só sobe com evidência observável.
+import { inferLegacyProgressRaw, RACE_DONE_FLAGS, TRANSIENT_BOAT_FLAGS } from './save-legado.ts'
 import { LEVELS, type Level, type Word } from './types.ts'
 import { normalizeHero, type Hero } from './rpg.ts'
 import type { Lex } from './lexicon.ts'
@@ -89,6 +90,8 @@ export interface ChallengeDef {
   vocabAlvo?: string[]
   oportunidades?: Partial<Record<Skill, number>>
   interesse?: { id: string; titulo: string; detalhe: string }
+  /** Espera declarativa (#620): o desafio só começa quando a flag existir; `texto` é o aviso curto no cartão. */
+  aguardando?: { flag: string; texto: string }
 }
 
 export interface QuestDef {
@@ -692,14 +695,13 @@ export function rankQuests(quests: QuestDef[], prio: Priorities, level: Level): 
     .sort((a, b) => (b.scoreInteresse + b.scoreFraqueza) - (a.scoreInteresse + a.scoreFraqueza))
 }
 
-const TRANSIENT_BOAT_FLAGS = new Set(['barco_iniciado', 'falou_lena', 'reabriu', 'ajudando', 'ignorou', 'saudou'])
 const TRANSIENT_THEO_BIS_FLAGS = new Set([
   'theo:bis-repetir',
   'theo:bis-surpreender',
   'theo:bis-tocou-valsa',
   'theo:bis-tocou-alegre',
 ])
-export const RACE_DONE_FLAGS = ['venceu', 'perdeu', 'rennen:nein', 'rennen:concluido']
+export { RACE_DONE_FLAGS }
 
 /** Sanitiza flags da memória única de Théo (#48): descarta flags transitórias de bis sem conclusão e impede estilos duplicados. */
 export function sanitizeTheoFlags(rawFlags: readonly string[]): string[] {
@@ -1047,38 +1049,10 @@ export function normalizeDiscoveriesMap(raw: unknown): Record<string, DiscoveryP
   return out
 }
 
+/** Saves v1/v2: a dedução vive em save-legado.ts; aqui só se sanitiza no formato v3. */
 function inferLegacyProgress(lenaAmiga: boolean, hero?: Hero): Record<string, CityProgress> {
-  const out: Record<string, CityProgress> = {}
-  const items = hero?.items ?? {}
-  const freiburgFlags: string[] = []
-  if (lenaAmiga) freiburgFlags.push('devolvido', 'amiga')
-  const bakeryItems: [string, string][] = [
-    ['brezel', 'item:Brezel'],
-    ['laugenstange', 'item:Laugenstange'],
-    ['nusszopf', 'item:Nusszopf'],
-  ]
-  const foundBakery = bakeryItems.find(([id]) => (items[id] ?? 0) > 0)
-  if (foundBakery) freiburgFlags.push('padaria', foundBakery[1])
-  if (lenaAmiga && foundBakery && (items.schiffle ?? 0) > 0) freiburgFlags.push('rennen:concluido')
-  if (freiburgFlags.length) {
-    out.freiburg = sanitizeCityProgress({
-      flags: freiburgFlags,
-      boat: lenaAmiga ? 'devolvido' : 'antes',
-      evidence: [],
-      savedByChallenge: {},
-      choiceReasons: {},
-    })
-  }
-  if ((items.croissant ?? 0) > 0) {
-    out.strasbourg = sanitizeCityProgress({
-      flags: ['roux'],
-      boat: 'antes',
-      evidence: [],
-      savedByChallenge: {},
-      choiceReasons: {},
-    })
-  }
-  return out
+  return Object.fromEntries(Object.entries(inferLegacyProgressRaw(lenaAmiga, hero)).map(([id, p]) =>
+    [id, sanitizeCityProgress({ ...p, evidence: [], savedByChallenge: {}, choiceReasons: {} })]))
 }
 
 function syncWorldToProgress(
@@ -1178,6 +1152,26 @@ function interiorsField(raw: unknown): Pick<SavedState, 'interiors'> {
  * para `SavedState` (`v = SAVE_VERSION`), sem tocar em `localStorage`.
  * Regra invariável: XP, stats do `Hero` e flags inferidas nunca são convertidos em proficiência demonstrada.
  */
+/**
+ * Correção de atribuição (07/12): a conversa livre só tinha teclado, mas gravava a recuperação escrita como
+ * `fala`. O histórico prova a modalidade (`conversa:*` + `escrita-curta`): essas evidências passam a `escrita`
+ * e o crédito delas sai de Fala e vai para Escrita, nunca mais do que Fala tinha. Idempotente.
+ */
+export function reatribuirEscritaDaConversa(profile: ProfileByLang, progresso: Record<string, CityProgress>): ProfileByLang {
+  const out = normalizeProfiles(profile)
+  for (const prog of Object.values(progresso)) for (const ev of prog.evidence) {
+    if (ev.skill !== 'fala' || ev.modalidade !== 'escrita-curta' || !ev.challengeId.startsWith('conversa:')) continue
+    ev.skill = 'escrita'
+    const p = out[ev.lang.trim().toLowerCase()]
+    if (!p) continue
+    const sc = scoreEvidence(ev)
+    const dem = Math.min(p.fala.demonstrado, sc.demonstrado), exp = Math.min(p.fala.exposicao, sc.exposicao)
+    p.fala = { ...p.fala, demonstrado: round2(p.fala.demonstrado - dem), exposicao: round2(p.fala.exposicao - exp) }
+    p.escrita = { demonstrado: round2(p.escrita.demonstrado + dem), exposicao: round2(p.escrita.exposicao + exp), ultimo: Math.max(p.escrita.ultimo, ev.t) }
+  }
+  return out
+}
+
 export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const defaultLang = (opts.defaultLang ?? 'de').trim().toLowerCase()
   const empty: SavedState = {
@@ -1289,7 +1283,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const vocab = obj.vocab
     ? cloneVocabStore(normalizeVocabStore(obj.vocab))
     : lexToVocab(rawLex, defaultLang, opts.lexicon, opts.now ?? 0)
-  const profile = normalizeProfiles(obj.profile)
+  const profile = reatribuirEscritaDaConversa(normalizeProfiles(obj.profile), progresso)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
   return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...diaryPart, ...ordersField, ...discoveriesField, ...persistedInteriorsField }

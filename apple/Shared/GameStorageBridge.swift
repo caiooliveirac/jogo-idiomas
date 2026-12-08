@@ -62,14 +62,29 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
     static let maxPayloadBytes = 4 * 1024 * 1024
     static let maxValueBytes = 2 * 1024 * 1024
 
-    /// Conjunto fechado das 5 chaves locais usadas pelo jogo web.
+    /// Conjunto fechado das chaves fixas locais usadas pelo jogo web.
     static let allowedKeys: Set<String> = [
         "freiburg-memoria-v1",
         "jogo-idiomas:conversa",
         "jogo-idiomas:camadas",
         "jogo-idiomas:carimbosVistos",
         "jogo-idiomas:estiloAndar",
+        "jogo-idiomas:conversa-continua",
+        "jogo-idiomas:fila",
+        "jogo-idiomas:conta",
     ]
+
+    /// Prefixo das chaves dinâmicas do livro local do Caderno por idioma (`jogo-idiomas:livro:<lang>`).
+    static let livroKeyPrefix = "jogo-idiomas:livro:"
+
+    static func isAllowedKey(_ key: String) -> Bool {
+        if allowedKeys.contains(key) {
+            return true
+        }
+        guard key.hasPrefix(livroKeyPrefix) else { return false }
+        let lang = key.dropFirst(livroKeyPrefix.count)
+        return (2...3).contains(lang.count) && lang.utf8.allSatisfy { $0 >= 97 && $0 <= 122 }
+    }
 
     let config: GameAppConfig
     let directoryURL: URL
@@ -322,7 +337,7 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
 
         var validatedKeys: [String: String] = [:]
         for (key, value) in rawKeys {
-            if !allowedKeys.contains(key) {
+            if !isAllowedKey(key) {
                 if allowUnknownKeysFiltered {
                     continue
                 }
@@ -361,8 +376,27 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
                   let n = Int64(value) else { return false }
             return n <= 9_007_199_254_740_991
         }
+        if key == "jogo-idiomas:conversa-continua" {
+            return value == "0" || value == "1"
+        }
         guard let data = value.data(using: .utf8),
-              let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return false }
+              let rawJSON = try? JSONSerialization.jsonObject(with: data) else { return false }
+        if key == "jogo-idiomas:fila" {
+            guard let arr = rawJSON as? [Any] else { return false }
+            return arr.allSatisfy { $0 is [String: Any] }
+        }
+        guard let o = rawJSON as? [String: Any] else { return false }
+        if key.hasPrefix(livroKeyPrefix) {
+            let lang = String(key.dropFirst(livroKeyPrefix.count))
+            guard (2...3).contains(lang.count),
+                  lang.utf8.allSatisfy({ $0 >= 97 && $0 <= 122 }) else { return false }
+            return counter(o["v"]) && (o["v"] as? NSNumber)?.intValue == 1
+                && (o["lang"] as? String) == lang
+                && o["itens"] is [String: Any] && o["dias"] is [String: Any]
+                && o["episodios"] is [Any] && o["vistos"] is [Any]
+                && o["hab"] is [String: Any]
+                && counter(o["evidencias"]) && counter(o["tentativas"])
+        }
         switch key {
         case "freiburg-memoria-v1":
             if let v = o["v"] {
@@ -381,6 +415,10 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
             return ["orig", "rom", "pt"].allSatisfy { boolean(o[$0]) }
         case "jogo-idiomas:carimbosVistos":
             return !o.isEmpty && o.values.allSatisfy { counter($0) }
+        case "jogo-idiomas:conta":
+            return o["id"] is String && counter(o["sincronizadoEm"])
+                && boolean(o["legadoEnviado"]) && boolean(o["partidaSuja"])
+                && o["vocab"] is String
         default: return false
         }
     }

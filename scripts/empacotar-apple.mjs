@@ -13,7 +13,7 @@ import { dirname, extname, isAbsolute, join, normalize, posix, relative, resolve
 import { fileURLToPath } from 'node:url'
 import { world } from '../src/content/world.ts'
 import { corposFigurantes, elenco } from '../src/content/elenco.ts'
-import { CHAVES_DADOS_LOCAIS } from '../src/ui/dados-locais.ts'
+import { CHAVES_DADOS_LOCAIS, PREFIXO_LIVRO_LOCAL } from '../src/ui/dados-locais.ts'
 export { CHAVES_DADOS_LOCAIS }
 
 export const ORIGEM_FALLBACK_653 = 'fallback-dist-perfil-leve-aguardando-653'
@@ -730,6 +730,7 @@ export function detectarAmbienteApple({
     artefatosGerados: [...new Set(artefatosGerados)].sort(),
     dadosLocais: {
       chaves: [...CHAVES_DADOS_LOCAIS],
+      prefixoLivro: PREFIXO_LIVRO_LOCAL,
       arquivoNativo: 'dados-locais-v1.json',
       macosApplicationSupport: '~/Library/Containers/br.com.mnrs.idiomas.jogo.macos/Data/Library/Application Support/br.com.mnrs.idiomas.jogo.macos/dados-locais-v1.json',
       iosApplicationSupport: '<Container do app>/Library/Application Support/br.com.mnrs.idiomas.jogo.ios/dados-locais-v1.json',
