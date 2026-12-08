@@ -7,6 +7,7 @@ import { validarDicasViagem, type CidadeDica } from './dicas-viagem.ts'
 const CIDADES: CidadeDica[] = [
   { cityId: 'freiburg', lang: 'de' }, { cityId: 'strasbourg', lang: 'fr' }, { cityId: 'kyoto', lang: 'ja' },
   { cityId: 'cairo', lang: 'arz' }, { cityId: 'xian', lang: 'zh' },
+  { cityId: 'dublin', lang: 'en' },
 ]
 
 describe('revisão das dicas de estação (#611)', () => {
@@ -30,7 +31,7 @@ describe('revisão das dicas de estação (#611)', () => {
   })
 
   it('cada cidade tem uma dica A1 de viagem gratuita no idioma local (substitui o pedido de bilhete)', () => {
-    const gratuito: Record<string, RegExp> = { de: /kostenlos/i, fr: /gratuit/i, ja: /無料/, arz: /ببلاش/, zh: /免费/ }
+    const gratuito: Record<string, RegExp> = { de: /kostenlos/i, fr: /gratuit/i, ja: /無料/, arz: /ببلاش/, zh: /免费/, en: /\bfree\b/i }
     for (const c of CIDADES) {
       const achou = DICAS_VIAGEM.some(d => d.cityId === c.cityId && d.level === 'A1' && gratuito[c.lang].test(d.phrase))
       expect(achou, `${c.cityId}: dica A1 de gratuidade em ${c.lang}`).toBe(true)

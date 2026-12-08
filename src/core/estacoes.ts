@@ -34,6 +34,8 @@ export const PAVILHOES: Record<string, PavilhaoEstacao> = {
   // Xi'an: borda sul do 站前街, deixando o corredor z ∈ [29, 34.2] e um beco de 1,6 m até as portas
   // das lojas do sul (z = 38); frente para -z (Beiyuanmen).
   xian: { centro: { x: -3, z: 35.3 }, w: 7, d: 2.2, h: 4.4, topo: 6.6, frente: '-z', marquise: 0.9 },
+  // Dublin: Connolly Station ao norte do Liffey (mesmos valores de PAVILHAO_DUBLIN em content/dublin-mapa.ts).
+  dublin: { centro: { x: 32, z: -48 }, w: 9.2, d: 5.0, h: 5.0, topo: 8.2, frente: '+z', marquise: 1.1 },
 }
 
 /** Rotação em y que leva a frente padrão de um modelo (+z) para a frente do pavilhão. */

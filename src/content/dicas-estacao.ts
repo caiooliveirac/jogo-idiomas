@@ -12,6 +12,7 @@ export const ESTACOES: Record<string, { local: string; pt: string }> = {
   kyoto: { local: '京都駅', pt: 'estação de Kyoto (Kyōto-eki)' },
   cairo: { local: 'محطة مصر', pt: 'estação Ramsés (Maḥaṭṭet Maṣr)' },
   xian: { local: '西安站', pt: "estação de Xi'an (Xī'ān zhàn)" },
+  dublin: { local: 'Connolly Station', pt: 'estação Connolly de Dublin' },
 }
 
 export const DICAS_ESTACAO: readonly DicaEstacao[] = DICAS_VIAGEM.map(d => ({

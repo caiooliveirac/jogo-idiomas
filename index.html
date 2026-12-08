@@ -582,7 +582,8 @@
     strasbourg: ['Strasbourg · Place de la Cathédrale', 'fr', 'francês', 'Gare de Strasbourg', 'estação de Strasbourg'],
     kyoto: ['Kyoto · rua do templo', 'ja', 'japonês', '京都駅', 'estação de Kyoto (Kyōto-eki)'],
     cairo: ["Cairo · Shari' al-Muizz", 'arz', 'árabe egípcio', 'محطة مصر', 'estação Ramsés (Maḥaṭṭet Maṣr)'],
-    xian: ["Xi'an · Beiyuanmen", 'zh', 'mandarim', '西安站', "estação de Xi'an (Xī'ān zhàn)"] }
+    xian: ["Xi'an · Beiyuanmen", 'zh', 'mandarim', '西安站', "estação de Xi'an (Xī'ān zhàn)"],
+    dublin: ['Dublin · Liffey', 'en', 'inglês', 'Connolly Station', 'estação Connolly de Dublin'] }
   var tem = function (k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(C, k) }, id = q.get('cidade')
   if (!tem(id) && q.get('bot') !== '1') try { id = (JSON.parse(localStorage.getItem('freiburg-memoria-v1') || '{}').hero || {}).city } catch (e) { id = null }
   if (!tem(id) || id === 'freiburg') return

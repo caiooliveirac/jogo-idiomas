@@ -12,7 +12,7 @@ const conversa: { cumprimento: Gesto[]; andar: Gesto[] } = { cumprimento: ['acen
 export const elencoDublin = {
   // Ciarán Byrne, funcionário da Irish Rail em Connolly Station: ereto, olha a plataforma, atende o rádio (base_m como o Lǎo Bái)
   ciaran: {
-    modelo: 'base_m', jeito: 'ereto', altura: 1.8, clipes: HOMEM,
+    modelo: 'base_m', jeito: 'ereto', altura: 1.76, clipes: HOMEM,
     gestos: {
       ocioso: ['Idle_02', 'Idle_3', 'Idle_7'], olhar: ['Short_Breathe_and_Look_Around'], telefone: ['Phone_Call_Gesture'],
       cintura: ['Hand_on_Hip_Gesture'], andar: ['Casual_Walk'], acenar: ['Big_Wave_Hello'], concordar: ['Agree_Gesture'],
@@ -52,12 +52,12 @@ export const elencoDublin = {
   padraig: {
     modelo: 'fig_trabalhador', jeito: 'ereto', altura: 1.78, clipes: HOMEM,
     gestos: {
-      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'], olhar: ['Short_Breathe_and_Look_Around'], pegar: ['Collect_Object'],
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'], olhar: ['Short_Breathe_and_Look_Around'],
       cobrar: ['Checkout_Gesture'], cintura: ['Hand_on_Hip_Gesture'], andar: ['Casual_Walk'], acenar: ['Big_Wave_Hello'],
       concordar: ['Agree_Gesture'], ouvir: ['Listening_Gesture'], falar: ['Talk_with_Hands_Open'],
     },
     perfil: {
-      ocioso: [{ gesto: 'pegar', dur: [2, 4], peso: 3 }, { gesto: 'cobrar', dur: [2, 3], peso: 2 }, { gesto: 'cintura', dur: [3, 5], peso: 1 }, { gesto: 'ocioso', dur: [3, 6], peso: 2 }],
+      ocioso: [{ gesto: 'olhar', dur: [2, 4], peso: 2 }, { gesto: 'cobrar', dur: [2, 3], peso: 3 }, { gesto: 'cintura', dur: [3, 5], peso: 1 }, { gesto: 'ocioso', dur: [3, 6], peso: 2 }],
       conversa: ['falar', 'ouvir', 'falar', 'concordar'], ...conversa, raioNotar: 5, intervaloCumprimento: 25,
     },
   },
@@ -69,7 +69,7 @@ export const elencoDublin = {
       concordar: ['Agree_Gesture'], falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'], ouvir: ['Listening_Gesture'], ombros: ['Shrug'],
     },
     perfil: {
-      ocioso: [{ gesto: 'olhar', dur: [3, 5], peso: 2 }, { gesto: 'ocioso', dur: [3, 5], peso: 3 }],
+      ocioso: [{ gesto: 'olhar', dur: [3, 5], peso: 2 }, { gesto: 'ocioso', dur: [3, 5], peso: 3 }, { gesto: 'ombros', dur: [2, 3], peso: 1 }],
       conversa: ['falar', 'ouvir', 'falar', 'concordar'], ...conversa, raioNotar: 4, intervaloCumprimento: 25,
     },
   },

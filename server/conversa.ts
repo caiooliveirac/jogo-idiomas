@@ -13,7 +13,7 @@ import { REGRAS_VERSAO } from '../src/core/conversa/prompt.ts'
 import { PRECO_HAIKU_55 } from '../src/core/conversa/resposta.ts'
 import { criarApp } from './app.ts'
 import { criarArmazem } from './armazem.ts'
-import { criarModelo } from './modelo.ts'
+import { criarAssistenteModelo, criarModelo, type ConfigModelo } from './modelo.ts'
 import { criarVoz } from './voz.ts'
 
 const env = process.env
@@ -48,20 +48,25 @@ const registrar = (linha: Record<string, unknown>) => {
   try { appendFileSync(join(LOG, `${hoje()}.jsonl`), JSON.stringify({ t: Date.now(), ...linha }) + '\n') } catch { /* log não derruba */ }
 }
 
+const apiKey = env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY
+const clienteAnthropic = apiKey ? new Anthropic({ apiKey, ...(env.CONVERSA_BASE_URL ? { baseURL: env.CONVERSA_BASE_URL } : {}) }) : null
+const cfgModelo: ConfigModelo = {
+  modelo, raciocinio, maxTokens: Number(env.CONVERSA_MAX_TOKENS ?? '1200'), precos, registrar,
+  podeGastar: () => { if (gasto.dia !== hoje()) { gasto.dia = hoje(); gasto.usd = 0 } return gasto.usd < teto },
+  gastou: usd => { gasto.usd += usd },
+  formato: env.CONVERSA_FORMATO === 'texto' ? 'texto' : 'schema',
+  esforco: (['low', 'medium', 'high', 'xhigh', 'max'] as const).find(e => e === env.CONVERSA_ESFORCO),
+  pensamento: (['disabled', 'adaptive', 'between_tools', 'omitir'] as const).find(e => e === env.CONVERSA_PENSAMENTO),
+}
+
 const app = criarApp({
   armazem: criarArmazem(DADOS),
   // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (as mesmas que o jogo monta).
   mundo: { fichas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, fichasDaCidade(c.content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs)])), percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
   agora: Date.now,
-  info: { modelo, raciocinio, esforco: env.CONVERSA_ESFORCO ?? 'low', pensamento: env.CONVERSA_PENSAMENTO ?? (raciocinio ? 'adaptive' : 'disabled'), regras: REGRAS_VERSAO, apiConfigurada: Boolean(env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY), base: env.CONVERSA_BASE_URL ? 'compatível' : 'anthropic' },
-  modelo: (env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY) ? criarModelo({
-    modelo, raciocinio, maxTokens: Number(env.CONVERSA_MAX_TOKENS ?? '1200'), precos, registrar,
-    podeGastar: () => { if (gasto.dia !== hoje()) { gasto.dia = hoje(); gasto.usd = 0 } return gasto.usd < teto },
-    gastou: usd => { gasto.usd += usd },
-    formato: env.CONVERSA_FORMATO === 'texto' ? 'texto' : 'schema',
-    esforco: (['low', 'medium', 'high', 'xhigh', 'max'] as const).find(e => e === env.CONVERSA_ESFORCO),
-    pensamento: (['disabled', 'adaptive', 'between_tools', 'omitir'] as const).find(e => e === env.CONVERSA_PENSAMENTO),
-  }, new Anthropic({ apiKey: env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY, ...(env.CONVERSA_BASE_URL ? { baseURL: env.CONVERSA_BASE_URL } : {}) })) : async () => null,
+  info: { modelo, raciocinio, esforco: env.CONVERSA_ESFORCO ?? 'low', pensamento: env.CONVERSA_PENSAMENTO ?? (raciocinio ? 'adaptive' : 'disabled'), regras: REGRAS_VERSAO, apiConfigurada: Boolean(apiKey), base: env.CONVERSA_BASE_URL ? 'compatível' : 'anthropic' },
+  modelo: clienteAnthropic ? criarModelo(cfgModelo, clienteAnthropic) : async () => null,
+  assistenteModelo: clienteAnthropic ? criarAssistenteModelo(cfgModelo, clienteAnthropic) : async () => null,
   // Voz dos moradores: ELEVENLABS_API_KEY no mesmo arquivo de ambiente (só permissão de Text to Speech).
   // Opcionais: VOZ_MODELO, VOZ_MODELO_RESERVA, VOZ_FORMATO, VOZ_TETO_CARACTERES_DIA, VOZ_BASE_URL. Sem chave, só texto.
   voz: criarVoz({

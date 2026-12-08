@@ -146,7 +146,7 @@ describe('mapa de Dublin (recorte espacial, ruas, Liffey, portas e caminhabilida
     expect(p.h / escala.adulto.altura).toBeGreaterThan(2.4)
     expect(p.h / escala.adulto.altura).toBeLessThan(4.0)
     expect(p.topo).toBeGreaterThanOrEqual(p.h)
-    const chavesExistentes = Object.values(PAVILHOES).map(v => `${v.w}x${v.d}x${v.h}x${v.topo}`)
+    const chavesExistentes = Object.entries(PAVILHOES).filter(([id]) => id !== 'dublin').map(([, v]) => `${v.w}x${v.d}x${v.h}x${v.topo}`)
     expect(chavesExistentes).not.toContain(`${p.w}x${p.d}x${p.h}x${p.topo}`)
 
     // Frente aponta para o ponto da estação
