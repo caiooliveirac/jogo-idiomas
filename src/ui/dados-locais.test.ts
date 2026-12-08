@@ -26,7 +26,7 @@ describe('dados locais: inventário', () => {
     expect([...CHAVES_DADOS_LOCAIS]).toEqual([
       'freiburg-memoria-v1', 'jogo-idiomas:conversa', 'jogo-idiomas:camadas', 'jogo-idiomas:carimbosVistos',
       'jogo-idiomas:estiloAndar', 'jogo-idiomas:conversa-continua', 'jogo-idiomas:fila', 'jogo-idiomas:conta',
-      'jogo-idiomas:ajudas', 'jogo-idiomas:fila-ajudas',
+      'jogo-idiomas:ajudas', 'jogo-idiomas:fila-ajudas', 'jogo-idiomas:voz-teste',
     ])
     expect(Object.isFrozen(CHAVES_DADOS_LOCAIS)).toBe(true)
     expect(ehChaveDadoLocal('jogo-idiomas:livro:de')).toBe(true)
@@ -59,6 +59,7 @@ describe('dados locais: hidratação na abertura', () => {
       'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
       'jogo-idiomas:ajudas': JSON.stringify({ v: 1, eventos: [{ id: 'ev-1', funcao: 'ideias' }], turnosElegiveis: [{ turno: 't-1' }], vistos: ['ev-1'] }),
       'jogo-idiomas:fila-ajudas': JSON.stringify({ eventos: [{ id: 'ev-1' }], turnosElegiveis: [] }),
+      'jogo-idiomas:voz-teste': JSON.stringify({ perfil: 'alto-falante', pausa: 1500 }),
       'jogo-idiomas:livro:de': JSON.stringify({ v: 1, lang: 'de', itens: {}, dias: {}, episodios: [], vistos: [], hab: {}, evidencias: 0, tentativas: 0 }),
     }
     const r = hidratarDadosLocais(st, snap(chaves))

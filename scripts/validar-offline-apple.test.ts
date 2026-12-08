@@ -183,6 +183,7 @@ describe('host simulado do E2E Apple', () => {
         'jogo-idiomas:conta': '{"id":"","sincronizadoEm":0,"legadoEnviado":false,"partidaSuja":true,"vocab":""}',
         'jogo-idiomas:ajudas': '{"v":1,"eventos":[],"turnosElegiveis":[],"vistos":[]}',
         'jogo-idiomas:fila-ajudas': '{"eventos":[],"turnosElegiveis":[]}',
+        'jogo-idiomas:voz-teste': '{"perfil":"alto-falante","pausa":1500}',
         'jogo-idiomas:livro:de': '{"v":1,"lang":"de","itens":{},"dias":{},"episodios":[],"vistos":[],"hab":{},"evidencias":0,"tentativas":0}',
       }
       expect(aplicarMensagemBridge({ v: 1, atualizadoEm: 1, chaves }, arq)).toBe(true)
