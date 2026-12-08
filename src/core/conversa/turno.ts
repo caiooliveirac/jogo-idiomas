@@ -142,14 +142,31 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
   if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
 
+  const ajudasForma = abrir ? [] : (ped.ajudasDoTurno ?? []).filter(a => a.exposicaoLinguistica && a.desfecho !== 'descartou')
+  const pistasDeAjuda: Fala[] = ajudasForma.filter(a => a.pista).map(a => ({ orig: a.pista!, rom: '', pt: '' }))
+  const sugestoesEfetivas: Fala[] = abrir ? [] : [...ped.sugestoesMostradas, ...pistasDeAjuda]
+  const pedEfetivo: PedidoTurno = pistasDeAjuda.length ? { ...ped, sugestoesMostradas: sugestoesEfetivas } : ped
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const evidencias = observarTurno(p.registro, {
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
-    entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
+    entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: sugestoesEfetivas,
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: r.fala,
   })
-  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps))
-  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps))
+  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, pedEfetivo, deps))
+  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, pedEfetivo, deps))
+  // Honestidade pedagógica: frase traduzida/simplificada/revelada inteira enviada pelo jogador é produção assistida, nunca domínio autônomo.
+  const ajudaFraseInteira = ajudasForma.find(a => a.funcao === 'traduzir' || a.funcao === 'simplificar' || (a.funcao === 'comeco' && a.subacao === 'comeco_frase_inteira'))
+  if (ajudaFraseInteira) {
+    const tag = `ajuda:${ajudaFraseInteira.funcao}`
+    for (const e of evidencias) {
+      if (e.iniciativa !== 'jogador') continue
+      if (e.modo === 'autonoma') {
+        e.modo = 'assistida'
+        e.nivel = 'entendido'
+      }
+      if (!e.apoios.includes(tag)) e.apoios.push(tag)
+    }
+  }
   // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida.
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
@@ -159,7 +176,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     e.canal = e.iniciativa === 'jogador' ? (ped.canal ?? 'escrita') : 'leitura'
     if (e.iniciativa === 'jogador') {
       e.acao = e.canal === 'fala' ? 'falou' : 'escreveu'
-      if (e.apoios.includes('sugestao')) e.pista = ped.sugestoesMostradas.map(s => s.orig).join(' · ').slice(0, 160)
+      if (e.apoios.includes('sugestao')) e.pista = sugestoesEfetivas.map(s => s.orig).join(' · ').slice(0, 160)
       else if (e.apoios.includes('eco')) e.pista = m.ultimasFalas.map(x => x.orig).join(' ').slice(0, 160)
       if (natural && natural !== entrada) e.natural = natural
     }

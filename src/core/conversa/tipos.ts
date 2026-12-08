@@ -2,6 +2,7 @@
 // O modelo escreve as falas; o motor (motor.ts) decide evidência, itens, memória e avanço de percurso.
 import type { EvidenciaCurriculo, ItemCurriculo } from '../curriculo.ts'
 import type { Level } from '../types.ts'
+import type { AjudaNoTurno } from './memoria-ajudas.ts'
 
 /** Uma fala em três camadas; a interface deixa ocultar cada uma. */
 export interface Fala { orig: string; rom: string; pt: string }
@@ -296,6 +297,8 @@ export interface PedidoTurno {
   assuntos?: string[]
   /** O aparelho vai tocar a voz do morador (som ligado): o servidor adianta o áudio das falas. */
   voz?: boolean
+  /** Ajudas usadas antes de enviar este turno (honestidade pedagógica: forma sugerida não conta como domínio). */
+  ajudasDoTurno?: AjudaNoTurno[]
 }
 
 export interface ResultadoTurno {
