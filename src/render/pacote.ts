@@ -6,8 +6,7 @@
 // Este arquivo só CONVERTE os tipos do núcleo para os snapshots do render — nenhum nome de cidade,
 // morador ou modelo específico vive aqui. Nenhum outro arquivo de `src/render/` conhece cidade
 // alguma: scene.ts, horizonte.ts, interior.ts e atividade-correnteza.ts só leem o pacote e os
-// snapshots genéricos. t5 (#623) remove os aliases @deprecated do núcleo; este arquivo continua
-// como conversão de tipos (ou some, se os snapshots do render passarem a ser os do núcleo).
+// snapshots genéricos do núcleo.
 import type { Game } from '../core/game.ts'
 import {
   atividadeVisual as visualNucleo, faseExploravel, npcStatusAtividade,

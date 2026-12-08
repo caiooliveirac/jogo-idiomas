@@ -11,7 +11,7 @@ import { ehRev, sortearRev } from './rev.ts'
 import { escala } from './escala.ts'
 import type { BarkKey, Choice, CityContent, DialogNode, FlagCond, Level, LevelTuning, Line, MotifCue, Vec, Word } from './types.ts'
 import { dist, distToPath, moveToward, trilhaDoMapa, walkingRoute, type MapData } from './map.ts'
-import { atividadesDe, FASES_ATIVIDADE, type AtividadeDef, type AtividadeRuntime, type HostAtividade, type InteracaoAtividade, type PoseAtividadeNpc, type ProgressoAtividade, type StatusNpcAtividade, type VisualAtividade } from './atividades/index.ts'
+import { atividadesDe, FASES_ATIVIDADE, type AtividadeDef, type AtividadeRuntime, type BarraAtividade, type HostAtividade, type InteracaoAtividade, type PoseAtividadeNpc, type ProgressoAtividade, type StatusNpcAtividade, type VisualAtividade } from './atividades/index.ts'
 import { dicaGuiada } from './atividades/correnteza.ts'
 import { comercioDoEfeito, concluirCompra, limparPedidoParcial, logDoItem, precoComercio } from './comercio.ts'
 import { nomeIdioma as nomeIdiomaPacote } from './pacote-cidade.ts'
@@ -68,12 +68,8 @@ export interface State {
   route: Vec[]
   /** Posição viva dos moradores conduzidos por atividades (id → ponto). */
   posAtividade: Record<string, Vec>
-  /** @deprecated (t5 remove) espelho da posição do 1º morador de atividade, lido por render/ui até t3/t4. */
-  lena: Vec
   /** Relógio de trabalho (não corre durante o diálogo): rotinas `work` e interiores (core/trabalho.ts). */
   workClock: number
-  /** @deprecated (t5 remove) espelho de `workClock`, lido por render/ui até t3/t4. */
-  hugWork: number
   boat: BoatEvent
   node: string | null
   shown: Line[]
@@ -287,7 +283,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     racePath: [],
     state: {
       level, phase: 'explorar', t: 0,
-      player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], posAtividade: {}, lena: { ...map.anchors.start }, workClock: 0, hugWork: 0,
+      player: restoredInterior.player ?? { ...map.anchors.start }, target: null, route: [], posAtividade: {}, workClock: 0,
       boat: 'antes', node: null, shown: [], usedInfo: [], nodeMistakes: 0, nodePriorAttempt: false, attemptedNodes: [...(savedCity?.attemptedNodes ?? [])], nodeText: [],
       boats: [], carrying: false, race: null, flags, closedNear: null, convite: null, modoConvite: Boolean(memory.convite), talking: null, atStation: null, bubble: null,
       stats: { mistakes: 0, info: 0, glossUsed: 0, helpers: 0, freeText: 0, raceTime: 0, wrongBoat: 0, wrongBranch: false },
@@ -303,17 +299,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
   }
   const host = hostAtividade(g)
   for (const { def, rt } of atividadesDe(city)) rt.iniciar(host, def, { amiga: memory.lenaAmiga })
-  sincronizarAliases(g)
   return g
-}
-
-/** Mantém os espelhos @deprecated (`lena`, `hugWork`) iguais ao estado genérico até t3/t4 migrarem. */
-function sincronizarAliases(g: Game) {
-  const s = g.state
-  const primeira = g.city.atividades?.[0]
-  const p = primeira ? s.posAtividade[primeira.npcId] : undefined
-  if (p) s.lena = p
-  s.hugWork = s.workClock
 }
 
 /** Ferramentas do núcleo emprestadas às atividades (core/atividades). */
@@ -1074,9 +1060,7 @@ export function grab(g: Game) {
   const host = hostAtividade(g)
   for (const { def, rt } of ativs(g)) {
     if (!rt.interacao(g, def)) continue
-    const ok = rt.agarrar(host, def)
-    sincronizarAliases(g)
-    return ok
+    return rt.agarrar(host, def)
   }
   return false
 }
@@ -1102,12 +1086,35 @@ export function progressoAtividade(g: Game): ProgressoAtividade[] {
   return ativs(g).flatMap(({ def, rt }) => rt.panelEntries(g, def))
 }
 
-/** A atividade do morador está em curso (fuga, devolução ou corrida). */
+/** Barra de progresso ao vivo para o HUD (null quando nenhuma atividade exibe barra). */
+export function barraAtividade(g: Game): BarraAtividade | null {
+  for (const { def, rt } of ativs(g)) {
+    const b = rt.barra?.(g, def)
+    if (b) return b
+  }
+  return null
+}
+
+/** Subtítulo da tela de fim de visita: resultado da atividade ou convite neutro. */
+export function subtituloFim(g: Game): string {
+  for (const { def, rt } of ativs(g)) {
+    const sub = rt.subtituloFim?.(g, def)
+    if (sub) return sub
+  }
+  return 'A praça ainda tem histórias abertas.'
+}
+
+/** Verdadeiro quando `challengeId` pertence a uma atividade atualmente em curso (assist de retomada). */
+export function desafioDeAtividadeEmCurso(g: Game, challengeId: string): boolean {
+  return ativs(g).some(({ def, rt }) => Boolean(rt.desafioEmCurso?.(g, def, challengeId)))
+}
+
+/** A atividade do morador está em curso (fuga, devolução ou fase própria). */
 export function atividadeEmAndamento(g: Game, npcId: string): boolean {
   const a = atividadeDe(g, npcId)
   if (!a) return false
-  const s = g.state
-  return s.phase === 'regata' || s.boat === 'fugindo' || s.boat === 'pego' || a.rt.ocupado(g, a.def)
+  const etapa = a.rt.status(g, a.def).etapa
+  return a.rt.fases.includes(g.state.phase) || a.rt.ocupado(g, a.def) || etapa === 'fuga' || etapa === 'devolver'
 }
 
 /** Situação do morador conduzido por atividade (null se for morador comum). */
@@ -1122,9 +1129,9 @@ export function poseAtividadeNpc(g: Game, npcId: string): PoseAtividadeNpc | nul
   return a ? a.rt.pose(g, a.def, npcId) : null
 }
 
-/** Resumo do fim da partida: o que mudou e as atividades. */
-export function resumoFim(g: Game): { log: string[]; atividades: ProgressoAtividade[]; stats: Stats } {
-  return { log: [...g.state.log], atividades: progressoAtividade(g), stats: { ...g.state.stats } }
+/** Resumo do fim da partida: subtítulo, o que mudou e as atividades. */
+export function resumoFim(g: Game): { subtitulo: string; log: string[]; atividades: ProgressoAtividade[]; stats: Stats } {
+  return { subtitulo: subtituloFim(g), log: [...g.state.log], atividades: progressoAtividade(g), stats: { ...g.state.stats } }
 }
 
 export function setTarget(g: Game, p: Vec | null) {
@@ -1272,12 +1279,6 @@ export function zonasDeAtividade(g: Game): { npcId: string; pos: Vec; band?: [Ve
   return ativs(g).flatMap(({ def, rt }) => { const z = rt.npcZone(g, def); return z ? [{ npcId: def.npcId, ...z }] : [] })
 }
 
-/** @deprecated (t5 remove) zona do 1º morador de atividade; use `zonasDeAtividade`. */
-export function lostItemPersonZone(g: Game): { pos: Vec; band?: [Vec, Vec] } | null {
-  const z = zonasDeAtividade(g)[0]
-  return z ? { pos: z.pos, ...(z.band ? { band: z.band } : {}) } : null
-}
-
 // A perseguição e a regata mantêm o ritmo necessário para alcançar os barcos em todos os níveis.
 function travelSpeed(g: Game) {
   const s = g.state
@@ -1309,7 +1310,7 @@ export function step(g: Game, dt: number) {
   const navMap = interior ? interiorMapData(interior) : m
   s.t += dt
   if (s.phase !== 'dialogo') s.workClock += dt
-  try { passo(g, dt, interior, navMap) } finally { sincronizarAliases(g) }
+  passo(g, dt, interior, navMap)
 }
 
 function passo(g: Game, dt: number, interior: ReturnType<typeof activeInterior>, navMap: MapData) {

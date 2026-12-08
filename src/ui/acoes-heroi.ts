@@ -1,6 +1,6 @@
 // Teclas e botões das ações do herói: correr, pular, rolar, gestos, bicicleta e jeito de andar.
 // Só liga entrada ao núcleo (src/core/acao.ts); a pose fica na cena. Regras: skill `jogo-movimento`.
-import { walkTo, type Game } from '../core/game.ts'
+import { faseExploravel, walkTo, type Game } from '../core/game.ts'
 import { iniciarAcao, moveu, sentar, novaAcao, passoAcao, ritmoAcao, alternarBicicleta, type Acao } from '../core/acao.ts'
 import { moveToward } from '../core/map.ts'
 import { assentoPerto, assentos, comoSentar, type Assento } from '../core/assentos.ts'
@@ -9,7 +9,6 @@ import { campainha, somBicicleta } from './som-bicicleta.ts'
 import type { View } from '../render/scene.ts'
 import { estilosAndar, gestosHeroi } from '../content/elenco.ts'
 import type { Gesto } from '../core/comportamento.ts'
-import { faseExploravel } from './cidade-compat.ts'
 
 const ESTILO = 'jogo-idiomas:estiloAndar'
 

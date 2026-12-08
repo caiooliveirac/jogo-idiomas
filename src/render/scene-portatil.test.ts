@@ -68,7 +68,7 @@ it('createView monta uma cidade sintética mínima: sem water, multidão, anchor
     water: undefined, branchOk: undefined, branchWrong: undefined, multidao: undefined,
     anchors: { start: { x: 0, z: 0 } },
   } as unknown as MapData
-  const cidade = { ...strasbourg, npcs: [], spots: [], lostItem: undefined }
+  const cidade = { ...strasbourg, npcs: [], spots: [] }
   const view = createView(canvas, mapa, cidade, [])
   view.resize()
   expect(view.moradores()).toEqual([])

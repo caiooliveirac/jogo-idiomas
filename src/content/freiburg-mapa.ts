@@ -7,7 +7,7 @@ import { multidaoFreiburg } from './multidao-freiburg.ts'
 
 /** Mapa de Freiburg: além de `start`/`lookAt`, declara os pontos nomeados que a atividade do Bächle usa. */
 export type MapaFreiburg = MapData & { water: Vec[]; branchOk: Vec[]; branchWrong: Vec[]
-  anchors: MapData['anchors'] & { hug: Vec; lena: Vec; lenaWait: Vec; decoys: number[]; clumps: number[] } }
+  anchors: MapData['anchors'] & { hug: Vec; lena: Vec; lenaWait: Vec } }
 import { freiburgInteriors } from './interiores.ts'
 
 const ARENITO = '#b0563f', OCRE = '#d9a85b', CREME = '#e9dcc0', ROSA = '#d99a8a', VERDE = '#9fb48a', AZUL = '#9db3c8'
@@ -151,8 +151,6 @@ export const freiburgMapa: MapaFreiburg = {
     hug: { x: -6, z: 20.4 },
     lena: { x: 30, z: 14.1 },
     lenaWait: { x: -3.3, z: 19.2 },
-    decoys: [13.5, 25.5],
-    clumps: [10, 22],
   },
   labels: [
     { text: 'Münster', at: { x: 3, z: -12 } },

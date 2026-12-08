@@ -23,7 +23,7 @@ import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 import { PLACAS_FREIBURG, SPOTS_PLACAS } from './freiburg-placas.ts'
 import { VOLTAM_FREIBURG } from './freiburg-voltam.ts'
-import { atividadeBaechle, comercioHug, espelhoTuningBaechle, gatilhosFreiburg, PRECOS_HUG } from './freiburg-atividade.ts'
+import { atividadeBaechle, comercioHug, gatilhosFreiburg, PRECOS_HUG } from './freiburg-atividade.ts'
 
 const A1: Dialog = {
   lena_oi: {
@@ -283,13 +283,11 @@ const freiburgBase: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
   lang: 'de',
-  /** @deprecated (t5 remove) lido só por render/ui até t3/t4; o núcleo usa `atividades`. */
-  lostItem: true,
   atividades: [atividadeBaechle],
   comercio: comercioHug,
   gatilhosTrilha: gatilhosFreiburg,
   pacote: {
-    idioma: { nomeIdioma: 'alemão', escrita: 'latina', direcao: 'ltr', subtituloInicio: 'Freiburg im Breisgau · Münsterplatz' },
+    idioma: { nomeIdioma: 'alemão', escrita: 'latina', direcao: 'ltr', subtituloInicio: 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.' },
     marcos: [
       { nome: 'Freiburger Münster', at: { x: 3, z: -12 } },
       { nome: 'Historisches Kaufhaus', at: { x: -31.5, z: 21.75 } },
@@ -390,9 +388,9 @@ const freiburgBase: CityContent = {
   },
   // Proposta de ritmo, pendente do Caio (P-03). Jogador corre a 4,5 m/s.
   tuning: {
-    A1: { ...espelhoTuningBaechle('A1'), marker: true, gloss: 'sempre' },
-    A2: { ...espelhoTuningBaechle('A2'), marker: false, gloss: 'toque' },
-    B1: { ...espelhoTuningBaechle('B1'), marker: false, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   lexicon: [
     { de: 'das Boot', pt: 'o barco', re: 'Boot|Schiffle' },

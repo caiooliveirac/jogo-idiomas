@@ -307,8 +307,11 @@ function validateCity(
   if (city.id !== cityId) {
     errors.push({ scope, code: 'city-id-mismatch', message: `chave do mundo "${cityId}" difere de content.id "${city.id}"` })
   }
+  if (!city.name?.trim() || !city.lang?.trim() || !city.intro?.trim()) {
+    errors.push({ scope, code: 'city-package-incomplete', message: 'campos obrigatórios de pacote ausentes (`name`, `lang` ou `intro`)' })
+  }
 
-  // Estações, helpers e barks.wie_bitte obrigatórios
+  // Estações, helpers, tuning e barks.wie_bitte obrigatórios
   if (!map.stations?.length) {
     errors.push({ scope, code: 'city-no-stations', message: 'mapa sem estações de trem (`stations`)' })
   }
@@ -316,6 +319,10 @@ function validateCity(
     errors.push({ scope, code: 'city-no-helpers', message: 'cidade sem frases de apoio (`helpers.repeat` / `helpers.slow`)' })
   }
   for (const level of LEVELS) {
+    const tu = city.tuning?.[level]
+    if (!tu || typeof tu.marker !== 'boolean' || !['sempre', 'toque', 'ajuda'].includes(tu.gloss)) {
+      errors.push({ scope, code: 'city-tuning-incomplete', message: `tuning de ${level} incompleto (exige \`marker\` booleano e \`gloss\` válido)` })
+    }
     const wb = city.barks?.[level]?.wie_bitte
     if (!wb || !wb.de?.trim() || !wb.pt?.trim()) {
       errors.push({ scope, code: 'city-no-wie-bitte', message: `falta \`barks.${level}.wie_bitte\` com texto e tradução` })
@@ -345,7 +352,10 @@ function validateCity(
   }
 
   // Âncoras caminháveis e NPCs alcançáveis
-  if (isBlocked(map, map.anchors.start)) {
+  const start = map.anchors?.start
+  if (!start || typeof start.x !== 'number' || typeof start.z !== 'number') {
+    errors.push({ scope, code: 'anchor-start-missing', message: 'âncora obrigatória `anchors.start` ausente no mapa' })
+  } else if (isBlocked(map, start)) {
     errors.push({ scope, code: 'anchor-blocked', message: `âncora \`start\` está bloqueada por obstáculo/limite do mapa` })
   }
   for (const st of map.stations ?? []) {
@@ -435,8 +445,14 @@ function validateCity(
   }
 
   // Dados das atividades e do comércio (nós, âncoras, trilhas, NPC real) e do pacote.
-  for (const { def, rt } of atividadesDe(city)) {
+  const ativs = atividadesDe(city)
+  for (const { def, rt } of ativs) {
     for (const message of rt.validate(def, city, map)) errors.push({ scope, code: 'atividade-invalida', message })
+  }
+  for (const a of city.atividades ?? []) {
+    if (!ativs.some(x => x.def === a)) {
+      errors.push({ scope, code: 'atividade-invalida', message: `atividade ${a.id} com tipo desconhecido ${a.tipo}` })
+    }
   }
   for (const message of validarComercio(city)) errors.push({ scope, code: 'comercio-invalido', message })
 

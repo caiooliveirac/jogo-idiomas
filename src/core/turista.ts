@@ -1171,7 +1171,7 @@ function montarCidadeParaCenaDados(cena: CenaDados): { city: CityContent; map: M
     A2: cena.dialog.A2 ?? dialogBase,
     B1: cena.dialog.B1 ?? dialogBase,
   }
-  const speaker: Speaker = 'hug'
+  const speaker: Speaker = cena.npc
   const wieBitte: Line = { who: speaker, de: 'Wie bitte?', pt: 'Como?' }
   const city: CityContent = {
     id: cena.cidade,

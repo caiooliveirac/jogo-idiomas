@@ -27,6 +27,16 @@ export type AtividadeDef = CorrentezaDef
 /** O que a UI mostra como ação disponível (botão "pegar"/"empurrar"). */
 export interface InteracaoAtividade { atividadeId: string; acao: string; rotulo: string; at: Vec }
 
+/** Barra de progresso ao vivo (HUD) durante uma atividade de percurso; null quando oculta. */
+export interface BarraAtividade {
+  /** Fração 0..1 do percurso principal. */
+  progresso: number
+  /** Fração 0..1 do marcador secundário (competidor), ou null quando não há. */
+  secundario: number | null
+  /** Rótulo curto do fim do percurso (ex.: marco ou grade). */
+  fim: string
+}
+
 /** Progresso de uma atividade para HUD/painel. */
 export interface ProgressoAtividade { atividadeId: string; npcId: string; titulo: string; feitos: number; total: number; etapa: string; concluida: boolean; aberta: boolean }
 
@@ -52,8 +62,24 @@ export interface VisualAtividade {
 /** Pose do NPC da atividade: posição e para onde olha. */
 export interface PoseAtividadeNpc { pos: Vec; olhaPara: Vec | null; andando: boolean; gesto?: 'aponta' | 'acena' }
 
-/** Situação do NPC da atividade para HUD/minimapa/painel. */
-export interface StatusNpcAtividade { npcId: string; conhecido: boolean; visivelNoMapa: boolean; aberto: boolean; etapa: string }
+/** Situação do NPC da atividade para HUD/minimapa/painel/quadro de escolhas. */
+export interface StatusNpcAtividade {
+  npcId: string
+  conhecido: boolean
+  visivelNoMapa: boolean
+  aberto: boolean
+  etapa: string
+  /** Etapa principal da atividade concluída (ex.: objeto devolvido). */
+  feito: boolean
+  /** Disponível para interação no quadro de escolhas. */
+  disponivel: boolean
+  /** Afinidade efetiva do morador da atividade. */
+  afinidade: number
+  /** Desafio pedagógico mais relevante para o estado atual do morador. */
+  desafioId?: string
+  /** Resumo contextual atualizado (substitui `npc.summary` quando presente). */
+  resumo?: string
+}
 
 /** Marca de mapa vinda de uma atividade. */
 export interface MarcaAtividade { at: Vec; nome: string; tipo: 'morador' }
@@ -115,6 +141,12 @@ export interface AtividadeRuntime<D extends AtividadeBase = AtividadeDef> {
   dicaLivre(g: Game, def: D): string | undefined
   dica(g: Game, def: D): string | undefined
   visual(g: Game, def: D): VisualAtividade
+  /** Barra de progresso ao vivo para o HUD (null quando a atividade não exibe barra). */
+  barra?(g: Game, def: D): BarraAtividade | null
+  /** Subtítulo da tela de fim da visita vindo da atividade (undefined = fallback neutro). */
+  subtituloFim?(g: Game, def: D): string | undefined
+  /** Verdadeiro se o desafio está em curso nesta atividade (evita reiniciar 1ª tentativa ao recarregar). */
+  desafioEmCurso?(g: Game, def: D, challengeId: string): boolean
   progresso(g: Game, def: D): ProgressoAtividade
   status(g: Game, def: D): StatusNpcAtividade
   /** Oferece conversa logo no começo (conta como opção simultânea na densidade). */

@@ -7,7 +7,6 @@ import { marcasDoMapa, type Marca, type Onde } from '../core/painel.ts'
 import { activeInterior, interiorBounds, interiorNpcPosition } from '../core/interiores.ts'
 import type { Vec } from '../core/types.ts'
 import { cantosRua, geometriaRua } from '../core/ruas.ts'
-import { workClock } from './cidade-compat.ts'
 
 /** Raio (m) que o minimapa mostra em volta do herói. */
 export const RAIO_MINIMAPA = 46
@@ -258,7 +257,7 @@ function desenharInterior(ctx: CanvasRenderingContext2D, g: Game, inside: Interi
   }
   bola(inside.exit.at, 5.2, '#2f7d49')
   for (const fx of inside.fixtures) if (fx.interaction) bola({ x: fx.x, z: fx.z }, 4, fx.interaction.kind === 'order' ? '#5d478b' : '#d98a24')
-  for (const npc of inside.npcs) bola(interiorNpcPosition(npc, workClock(g)).pos, 4.6, npc.color || '#7a4e7e')
+  for (const npc of inside.npcs) bola(interiorNpcPosition(npc, g.state.workClock).pos, 4.6, npc.color || '#7a4e7e')
   bola(g.state.player, 4.6, '#3d6fb0')
   ctx.restore()
 }

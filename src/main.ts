@@ -31,7 +31,7 @@ import { bindStreetPointer } from './render/input.ts'
 import { createView } from './render/scene.ts'
 import { acoesHeroi } from './ui/acoes-heroi.ts'
 import { createHud, startScreen } from './ui/hud.ts'
-import { memoriaCidade, subtituloDaCidade } from './ui/cidade-compat.ts'
+import { subtituloDaCidade } from './core/pacote-cidade.ts'
 import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
@@ -53,7 +53,7 @@ import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted
 import './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
-  highlightedChallengeIds, nextPendingChallenge,
+  highlightedChallengeIds, memoriaCidade, nextPendingChallenge,
   priorities, questEvidence, resetCityVisit, suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'

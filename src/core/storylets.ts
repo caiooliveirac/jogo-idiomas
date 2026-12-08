@@ -302,14 +302,11 @@ export function loadStoryletPack(baseCity: CityContent, pack: StoryletPackJson):
   }
 }
 
-/** Pacote completo: a única adaptação de representação é null → Infinity (só quando o campo existe). */
-export type CityPackJson = Omit<CityContent, 'tuning'> & {
-  v: number
-  tuning: Record<Level, Omit<LevelTuning, 'boatVisible'> & { boatVisible?: number | null }>
-}
+/** Pacote completo de cidade em JSON (schema v1). */
+export type CityPackJson = CityContent & { v: number }
 
 export function loadCityPack(raw: CityPackJson): CityContent {
-  const { v, tuning, ...city } = structuredClone(raw)
+  const { v, ...city } = structuredClone(raw)
   if (v !== 1 || !city.id?.trim() || !city.name?.trim() || !city.lang?.trim()) throw new Error('pacote de cidade inválido')
   const ids = Object.keys(city.dialog.A1 ?? {}).sort()
   if (!ids.length) throw new Error('dialog.A1 vazio')
@@ -317,11 +314,8 @@ export function loadCityPack(raw: CityPackJson): CityContent {
     if (!city.speakers[n.who]) throw new Error(`speaker desconhecido: ${n.who}`)
     if (n.node && !ids.includes(n.node)) throw new Error(`nó inexistente: ${n.node}`)
   }
-  const levels = {} as CityContent['tuning']
   for (const level of LEVELS) {
     if (Object.keys(city.dialog[level] ?? {}).sort().join('|') !== ids.join('|')) throw new Error(`nós de ${level} diferem de A1`)
-    const { boatVisible, ...tuningLimpo } = tuning[level]
-    levels[level] = boatVisible === undefined ? tuningLimpo : { ...tuningLimpo, boatVisible: boatVisible ?? Infinity }
     for (const [id, node] of Object.entries(city.dialog[level])) {
       for (const l of [...node.lines, ...node.choices.flatMap(c => c.reply ?? [])]) {
         if (!city.speakers[l.who]) throw new Error(`speaker desconhecido: ${l.who}`)
@@ -332,7 +326,7 @@ export function loadCityPack(raw: CityPackJson): CityContent {
       }
     }
   }
-  return { ...city, tuning: levels }
+  return city
 }
 
 /** Expande aliases declarados de pistas (inclusive saves de versões anteriores). */
