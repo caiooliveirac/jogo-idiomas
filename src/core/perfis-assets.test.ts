@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { crc32, deflateSync } from 'node:zlib'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
@@ -55,16 +56,58 @@ afterEach(() => {
   }
 })
 
-function criarImagemSintetica(largura: number, altura: number, formato: 'jpeg' | 'png' | 'webp', comAlfa = false): Buffer {
-  const encoders = detectarEncodersDisponiveis() as string[]
-  if (encoders.includes('magick') || encoders.includes('convert')) {
-    const cmd = encoders.includes('magick') ? 'magick' : 'convert'
-    const cor = comAlfa ? 'xc:rgba(210,95,40,0.5)' : 'gradient:#2d5a88-#e8b44c'
-    const res = spawnSync(cmd, ['-size', `${largura}x${altura}`, cor, `${formato}:-`], { maxBuffer: 50e6 })
-    if (res.status !== 0) throw new Error(`Falha ao gerar imagem sintética: ${res.stderr.toString('utf8')}`)
-    return res.stdout
+/** PNG escrito em Node puro: cor chapada meio transparente (RGBA) ou degradê vertical opaco (RGB). */
+function pngSintetico(largura: number, altura: number, comAlfa: boolean): Buffer {
+  const canais = comAlfa ? 4 : 3
+  const passo = 1 + largura * canais // 1 byte de filtro (0) por linha
+  const bruto = Buffer.alloc(passo * altura)
+  for (let y = 0; y < altura; y++) {
+    const t = y / Math.max(1, altura - 1)
+    const cor = comAlfa
+      ? [210, 95, 40, 128]
+      : [Math.round(0x2d + (0xe8 - 0x2d) * t), Math.round(0x5a + (0xb4 - 0x5a) * t), Math.round(0x88 + (0x4c - 0x88) * t)]
+    for (let x = 0; x < largura; x++) bruto.set(cor, y * passo + 1 + x * canais)
   }
-  throw new Error('ImageMagick necessário para gerar imagem sintética no teste')
+  const bloco = (tipo: string, dados: Buffer) => {
+    const corpo = Buffer.concat([Buffer.from(tipo, 'ascii'), dados])
+    const b = Buffer.alloc(8 + corpo.length)
+    b.writeUInt32BE(dados.length, 0)
+    corpo.copy(b, 4)
+    b.writeUInt32BE(crc32(corpo), 4 + corpo.length)
+    return b
+  }
+  const ihdr = Buffer.alloc(13)
+  ihdr.writeUInt32BE(largura, 0)
+  ihdr.writeUInt32BE(altura, 4)
+  ihdr[8] = 8
+  ihdr[9] = comAlfa ? 6 : 2
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    bloco('IHDR', ihdr),
+    bloco('IDAT', deflateSync(bruto)),
+    bloco('IEND', Buffer.alloc(0)),
+  ])
+}
+
+/**
+ * Imagem de teste sem exigir mais do que o pipeline exige: o PNG nasce em Node puro e o JPEG é
+ * convertido pelo mesmo encoder que o pipeline escolheria (magick, convert, ffmpeg ou sips).
+ * Antes só ImageMagick servia, e o check ficava vermelho onde o build funcionava (magalu: ffmpeg).
+ */
+function criarImagemSintetica(largura: number, altura: number, formato: 'jpeg' | 'png', comAlfa = false): Buffer {
+  const png = pngSintetico(largura, altura, comAlfa)
+  if (formato === 'png') return png
+  const dir = criarDirTemp('imagem-sintetica-')
+  const ent = join(dir, 'in.png')
+  const sai = join(dir, 'out.jpg')
+  writeFileSync(ent, png)
+  const enc = (detectarEncodersDisponiveis() as string[])[0]
+  const args = enc === 'ffmpeg' ? ['-y', '-v', 'error', '-i', ent, '-pix_fmt', 'yuvj420p', '-q:v', '4', sai]
+    : enc === 'sips' ? ['-s', 'format', 'jpeg', ent, '--out', sai]
+    : [ent, sai]
+  const res = spawnSync(enc ?? 'magick', args, { maxBuffer: 50e6 })
+  if (res.status !== 0) throw new Error(`Falha ao converter imagem sintética com ${enc ?? 'nenhum encoder'}: ${res.stderr?.toString('utf8') ?? res.error}`)
+  return readFileSync(sai)
 }
 
 function montarGlbSinteticoComDuasImagens(imgGrande: Buffer, mimeGrande: string, imgPequena: Buffer, mimePequena: string): Buffer {
