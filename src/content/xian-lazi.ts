@@ -250,8 +250,8 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       { // errada: recusa o QR dizendo que o celular quebrou (contrasta com 买单 / 打包)
-        de: por('我的手机坏了，不要扫码。', '我的手机坏了，我不要二维码。', '我的手机坏了，今天不要二维码。'),
-        pt: por('«Wǒ de shǒujī huài le, bú yào sǎo mǎ.» Meu celular quebrou, não quero escanear o QR.', 'Meu celular quebrou, não quero o QR code.', 'Meu celular quebrou; hoje não quero QR code.'), ok: false,
+        de: por('我的手机坏了，不要扫码。', '我的手机坏了，我不要二维码。', '我的手机坏了，今天不扫码。'),
+        pt: por('«Wǒ de shǒujī huài le, bú yào sǎo mǎ.» Meu celular quebrou, não quero escanear o QR.', 'Meu celular quebrou, não quero o QR code.', 'Meu celular quebrou; hoje não vou pagar escaneando o QR code.'), ok: false,
         reply: [
           diz('fangli', {
             A1: ['你可以给我十块！', '«Nǐ kěyǐ gěi wǒ shí kuài!» Você pode me dar dez yuan!'],

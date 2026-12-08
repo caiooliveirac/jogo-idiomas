@@ -84,7 +84,10 @@ describe('revisão #772: sayFree nos 6 nós × 3 níveis', () => {
       const errada = erradaDe(g0), ok = certaDe(g0)
       expect(sayFree(g0, errada.de)).toBe(errada)
       expect(g0.state.flags.some(f => (ok.set ?? []).includes(f))).toBe(false)
-      expect(ok.producoes!.map(p => p.replace(/[，。！？\s]/g, ''))).not.toContain(errada.de.replace(/[，。！？\s]/g, ''))
+      const saco = (t: string) => [...t.replace(/[，。！？、：\s的了吗呢吧啊呀哦]/g, '')].sort().join('')
+      for (const c of visibleChoices(abrir(level, npc, node, antes)).filter(c => c.ok)) {
+        for (const t of [c.de, ...(c.producoes ?? [])]) expect(saco(errada.de), t).not.toBe(saco(t))
+      }
       let direto = 0, depois = 0
       for (const p of ok.producoes!) {
         const a = abrir(level, npc, node, antes)
@@ -297,4 +300,22 @@ it.each(LEVELS)('%s: cânone das fichas e continuidade dos nós', level => {
   expect(FICHAS_XIAN.hejie.fatos.join(' ')).toContain('二十块')
   expect(pares({ hejie_lazi: LAZI[level].hejie_lazi }).map(([de]) => de).join(' ')).toMatch(/感冒药.*二十块/)
   expect(pares({ fangli_lazi: LAZI[level].fangli_lazi }).map(([de]) => de).join(' ')).not.toMatch(/你的手机没坏|你的手机不是已经好/)
+})
+
+describe.each(LEVELS)('formas negativas adversariais (%s)', level => {
+  const erradas: Record<string, string[]> = {
+    sujing_lazi: ['不贵，我给你二十块', '二十块不贵'],
+    hejie_lazi: ['我要辣子和牛肉', '我喜欢牛肉，也要辣子'],
+    fangli_lazi: ['手机坏了，不扫码', '我的手机坏了'],
+    aqiang_ditu: ['我会用刻刀做大鼓', '我会用刻刀'],
+    laozhou_ditu: ['我不要地图，用手机看', '我用手机，不要地图'],
+    liushifu_ditu: ['现在七点半，我要睡觉', '七点半，我要回家睡觉'],
+  }
+  for (const {npc, node, antes} of NOS) it(node, () => {
+    for (const t of erradas[node]) {
+      const g = abrir(level, npc, node, antes)
+      const r = sayFree(g, t)
+      expect(r?.ok && !r.info, t + ' → ' + r?.de).not.toBe(true)
+    }
+  })
 })
