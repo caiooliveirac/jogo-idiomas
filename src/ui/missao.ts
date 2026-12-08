@@ -49,11 +49,22 @@ const INTEREST_PT: Record<string, string> = {
 
 export type CityBoardFilterMode = 'todos' | 'interesse' | 'habilidade' | 'npc'
 
+/** Lote inicial do Quadro da Cidade (contrato narrativa-estado: 6–7 opções simultâneas). */
+export const CITY_BOARD_PAGE_SIZE = 6
+
+/** Texto compacto do selo de novidade no botão de Missões (vazio quando não há novidades). */
+export function missionBadgeText(count: number): string {
+  if (count <= 0) return ''
+  return count > 9 ? '9+' : String(count)
+}
+
 export interface CityBoardOpts {
   game: Game
   filterMode?: CityBoardFilterMode
   filterValue?: string
   highlightedChallengeIds?: ReadonlySet<string>
+  /** Quantas opções exibir neste lote (padrão: CITY_BOARD_PAGE_SIZE). */
+  visibleCount?: number
   ordersHtml?: string
   discoveriesHtml?: string
 }
@@ -199,7 +210,20 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
   })()
 
   const filtered = all.filter(item => matchesBoardFilter(item, filterMode, filterValue))
-  const cards = filtered.map(item => {
+  const priorityRank = (item: BoardOption): number => {
+    const highlighted = Boolean(item.challenge && highlightedChallengeIds.has(item.challenge.id))
+    if (item.focused) return 0
+    if (item.status === 'em-andamento') return 1
+    if (highlighted && item.status !== 'concluido') return 2
+    if (item.status === 'disponivel' && item.ready) return 3
+    if (item.status === 'disponivel') return 4
+    return 5
+  }
+  const ordered = [...filtered].sort((a, b) => priorityRank(a) - priorityRank(b))
+  const limit = Math.max(1, Math.floor(opts.visibleCount ?? CITY_BOARD_PAGE_SIZE))
+  const visible = ordered.slice(0, limit)
+  const remaining = Math.max(0, ordered.length - visible.length)
+  const cards = visible.map(item => {
     const highlighted = Boolean(item.challenge && highlightedChallengeIds.has(item.challenge.id))
     const dots = formatForecastDots(item.forecast)
     const affTxt = item.affinity > 0 ? ` · ♥${item.affinity}` : ''
@@ -248,6 +272,19 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     </article>`
   }).join('')
 
+  const paginationHtml = ordered.length > CITY_BOARD_PAGE_SIZE
+    ? (remaining > 0
+      ? `<div class="quadro-paginacao" role="region" aria-label="Mais opções do quadro">
+          <span class="quadro-contagem">Mostrando ${visible.length} de ${ordered.length} opções</span>
+          <button type="button" class="missao-sec alvo-toque" data-board-more="${Math.min(ordered.length, visible.length + CITY_BOARD_PAGE_SIZE)}">Mostrar mais (+${Math.min(CITY_BOARD_PAGE_SIZE, remaining)})</button>
+          ${remaining > CITY_BOARD_PAGE_SIZE ? `<button type="button" class="missao-sec alvo-toque" data-board-more="${ordered.length}">Ver todas (${ordered.length})</button>` : ''}
+        </div>`
+      : `<div class="quadro-paginacao" role="region" aria-label="Opções do quadro">
+          <span class="quadro-contagem">Mostrando todas as ${ordered.length} opções</span>
+          <button type="button" class="missao-sec alvo-toque" data-board-more="${CITY_BOARD_PAGE_SIZE}">Mostrar menos</button>
+        </div>`)
+    : ''
+
   return `<div class="card quadro-card" role="dialog" aria-modal="false" aria-label="${esc(`Quadro da Cidade: ${g.city.name}`)}">
     <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar quadro da cidade">✕</button>
     <p class="missao-kicker">Quadro da Cidade · escolha livre em ${esc(langName)} (${esc(g.state.level)})</p>
@@ -261,6 +298,7 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     </div>
     ${subFilterChips}
     <div class="quadro-grid">${cards || (spotCards ? '' : '<p class="hint">Nenhuma opção corresponde a este filtro. Toque em "Todos" para ver a praça inteira.</p>')}</div>
+    ${paginationHtml}
     ${spotCards ? `<h3>Pontos de exploração</h3><div class="quadro-grid">${spotCards}</div>` : ''}
     <div class="missao-acoes">
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
@@ -485,6 +523,7 @@ export function renderEvidenceCard(opts: EvidenceCardOpts): string {
   const footer = standalone
     ? `<div class="missao-acoes">
         ${nextChallenge ? `<button type="button" class="missao-ir alvo-toque" data-missao-action="preview" data-challenge="${esc(nextChallenge.id)}">Ver previsão: ${esc(nextChallenge.titulo)}</button>` : ''}
+        <button type="button" class="missao-sec alvo-toque" data-missao-action="board">Ver missões</button>
         <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Continuar na praça</button>
       </div>`
     : ''

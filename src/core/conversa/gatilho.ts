@@ -34,37 +34,75 @@ export function substituiCena(g: Game, npc: string, derivada = false): boolean {
   return Boolean(n?.node && !n.done && s.node === n.node && respondidaHoje(g, n.node))
 }
 
+/** Resultado do gatilho de conversa livre: `abrir` = jogador ia até o morador ou modo convite desligado. */
+export interface GatilhoConversaLivre {
+  npc: string
+  abrir: boolean
+}
+
+function intencaoDeFalar(g: Game, n: Game['city']['npcs'][number], onde: { x: number; z: number }): { passando: boolean; indo: boolean } {
+  const s = g.state
+  const destino = s.route.at(-1) ?? s.target
+  const anda = s.activeNpcFocus !== n.id && Boolean(n.ronda) && !s.interior
+  const raio = anda ? 1.6 : TALK_RADIUS
+  const indo = (Boolean(destino) && dist(destino!, onde) < raio) || (!destino && s.activeNpcFocus === n.id)
+  return { passando: Boolean(destino) && !indo, indo }
+}
+
 /**
  * Morador de ficha derivada, perto e sem cena para abrir agora: conversa livre.
  * `abrir` = o jogador ia até ele (ou o modo convite está desligado); senão a interface só convida.
  */
-export function conversaLivreDerivada(g: Game, derivada: (npc: string) => boolean): { npc: string; abrir: boolean } | null {
+export function conversaLivreDerivada(g: Game, derivada: (npc: string) => boolean): GatilhoConversaLivre | null {
   const s = g.state
   if (s.phase !== 'explorar' || s.interior || (s.convite && !s.convite.livre)) return null
-  const destino = s.route.at(-1) ?? s.target
   for (const n of g.city.npcs) {
     if (!derivada(n.id) || n.atividade || s.closedNear === n.id || !has(s, n.if)) continue
     if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
     const onde = npcPos(g, n.id)
     if (dist(s.player, onde) >= TALK_RADIUS || resolveNpcNode(s, g.city, n.id)) continue
-    const indo = Boolean(destino) && dist(destino!, onde) < TALK_RADIUS
-    if (destino && !indo) return null
+    const { passando, indo } = intencaoDeFalar(g, n, onde)
+    if (passando) continue
     return { npc: n.id, abrir: !s.modoConvite || indo }
   }
   return null
 }
 
-/** Morador com ficha, perto e sem capítulo pendente na rua: abre a conversa livre (null = nenhum). */
-export function moradorParaConversaLivre(g: Game, temFicha: (npc: string) => boolean): string | null {
+/**
+ * Morador de ficha autoral com capítulos, perto e sem capítulo pendente na rua: conversa livre.
+ * Aplica o mesmo contrato de convite de `conversaLivreDerivada`: quem só passa a caminho de outro lugar
+ * não é parado; com `modoConvite` ativo, só abre direto se o jogador ia até ele.
+ */
+export function conversaLivreAutoral(g: Game, temFicha: (npc: string) => boolean): GatilhoConversaLivre | null {
   const s = g.state
-  if (s.phase !== 'explorar' || s.interior || s.convite) return null
+  if (s.phase !== 'explorar' || s.interior || (s.convite && !s.convite.livre)) return null
   for (const n of g.city.npcs) {
     if (!n.capitulos?.length || !temFicha(n.id) || s.closedNear === n.id || !has(s, n.if)) continue
-    if (dist(s.player, npcPos(g, n.id)) >= TALK_RADIUS) continue
+    if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
+    const onde = npcPos(g, n.id)
+    if (dist(s.player, onde) >= TALK_RADIUS) continue
     const cap = capituloAtual(s, n)
     // Mesma regra do exploreStep: capítulo seguinte de quem mora num interior acontece lá dentro, não na rua.
     const moraDentro = g.map.interiors?.some(i => i.npcs.some(x => x.id === n.id))
-    if (!cap || (cap.node !== n.node && moraDentro)) return n.id
+    if (cap && !(cap.node !== n.node && moraDentro)) continue
+    const { passando, indo } = intencaoDeFalar(g, n, onde)
+    if (passando) continue
+    return { npc: n.id, abrir: !s.modoConvite || indo }
   }
   return null
+}
+
+/**
+ * Morador com ficha autoral, perto e sem capítulo pendente na rua que deve abrir a conversa livre agora
+ * (null = nenhum). Quando `!modoConvite` (robô/testes legados) devolve o id do morador; com `modoConvite`
+ * ativo, chegar perto sem ir até ele apenas emite `g.state.convite` (`livre: true`) e devolve null.
+ */
+export function moradorParaConversaLivre(g: Game, temFicha: (npc: string) => boolean): string | null {
+  const res = conversaLivreAutoral(g, temFicha)
+  if (!res) return null
+  if (!res.abrir) {
+    g.state.convite ??= { quem: res.npc, node: '', flags: [], livre: true }
+    return null
+  }
+  return res.npc
 }

@@ -643,6 +643,8 @@ describe('tela inicial e HUD portáteis: Strasbourg e cidade sintética sem camp
     style: Record<string, string> = {}
     children: ElementStub[] = []
     dataset: Record<string, string> = {}
+    classes = new Set<string>()
+    classList = { toggle: (c: string, force?: boolean) => { if (force === undefined) { if (this.classes.has(c)) this.classes.delete(c); else this.classes.add(c) } else if (force) this.classes.add(c); else this.classes.delete(c) } }
     onclick: (() => void) | null = null
     appendChild(child: ElementStub) { this.children.push(child) }
     querySelector() { return null }
@@ -715,6 +717,65 @@ describe('tela inicial e HUD portáteis: Strasbourg e cidade sintética sem camp
       g.state.flags.push('venceu')
       hud.update(g, view)
       expect(get('#fim').innerHTML).toContain('Você ganhou a corrida de barquinhos!')
+    } finally { vi.unstubAllGlobals() }
+  })
+
+  it('concluir desafio emite aviso de novidade sem reabrir evidência automaticamente (#743)', () => {
+    const get = montarDom()
+    try {
+      const shownEvidence: string[] = []
+      const notices: string[] = []
+      let persisted = 0
+      const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000, convite: true }, rpg)
+      const hud = createHud({ current: g }, () => ({}), {
+        choiceReasons: new Map(),
+        bot: false,
+        isBlocked: () => false,
+        onPersist: () => { persisted++ },
+        onOpenVocab() {},
+        onShowEvidence: cid => { shownEvidence.push(cid) },
+        onMissionNotice: cid => { notices.push(cid) },
+      })
+      hud.syncInitialChallenges(g)
+      hud.update(g, view)
+      expect(notices).toEqual([])
+      expect(shownEvidence).toEqual([])
+
+      // Concluir desafio da padaria: persiste e sinaliza selo de novidade, sem abrir painel sozinho
+      g.state.flags.push('padaria')
+      hud.update(g, view)
+      expect(persisted).toBe(1)
+      expect(notices).toEqual(['freiburg-padaria-pedido'])
+      expect(shownEvidence).toEqual([])
+
+      // Novo frame não duplica a notificação
+      hud.update(g, view)
+      expect(notices).toEqual(['freiburg-padaria-pedido'])
+
+      // Convite de conversa livre mostra botão 💬 e aceita só no toque
+      g.state.convite = { quem: 'nico', node: '', flags: [], livre: true }
+      hud.update(g, view)
+      expect(get('#acao').hidden).toBe(false)
+      expect(get('#acao').textContent).toBe('💬 Nico')
+      get('#acao').onclick?.()
+      expect(g.state.conviteLivreAceito).toBe('nico')
+      expect(g.state.convite).toBeNull()
+
+      // Modo robô (?bot=1): persiste sem disparar aviso de novidade
+      const botNotices: string[] = []
+      const gBot = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+      const hudBot = createHud({ current: gBot }, () => ({}), {
+        choiceReasons: new Map(),
+        bot: true,
+        isBlocked: () => false,
+        onPersist() {},
+        onOpenVocab() {},
+        onMissionNotice: cid => { botNotices.push(cid) },
+      })
+      hudBot.syncInitialChallenges(gBot)
+      gBot.state.flags.push('padaria')
+      hudBot.update(gBot, view)
+      expect(botNotices).toEqual([])
     } finally { vi.unstubAllGlobals() }
   })
 })

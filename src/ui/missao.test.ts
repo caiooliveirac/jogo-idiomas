@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   askNpcOutOfQuest, newGame, step, sayFree, choose, visibleChoices, saveWordInGame, consultWord, focusNpc,
@@ -23,7 +24,7 @@ import {
 } from './pedagogia-bridge.ts'
 import { cidadeSintetica, desafioSintetico, mapaSintetico } from './cidade-sintetica.fixture.ts'
 import {
-  formatForecastDots, renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
+  CITY_BOARD_PAGE_SIZE, formatForecastDots, missionBadgeText, renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
   renderSessionEvidenceSummary,
 } from './missao.ts'
 
@@ -155,27 +156,40 @@ it('quadro de escolha livre lista todos os NPCs simultâneos com status, afinida
   expect(html).not.toContain('disabled')
 })
 
-describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () => {
-  it('Freiburg exibe >= 7 opções simultâneas com progresso por NPC e filtros por interesse, habilidade e NPC sem trancar nada', () => {
+describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28 e #743)', () => {
+  it('Freiburg exibe 6–7 opções na visão inicial priorizando andamento/foco, expande sob demanda e preserva filtros', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true }, rpg)
     askNpcOutOfQuest(g, 'weber', 'Qual livro o Herr Weber procura em Strasbourg?')
 
-    const allHtml = renderCityBoardHtml({ game: g, filterMode: 'todos' })
-    const optionMatches = allHtml.match(/class="quadro-opcao /g) ?? []
-    expect(optionMatches.length).toBeGreaterThanOrEqual(7)
-    expect(allHtml).toContain('19 opções abertas agora') // 18 da #21 + Haruto (main)
-    expect(allHtml).toContain('Todos (19)')
-    expect(allHtml).toContain('Por interesse')
-    expect(allHtml).toContain('Por habilidade')
-    expect(allHtml).toContain('Por NPC')
-    expect(allHtml).toContain('Ir até Opa Schreiner')
-    expect(allHtml).toContain('Ir até Klara')
-    expect(allHtml).toContain('Ir até Lukas')
-    expect(allHtml).toContain('Ir até Herr Weber')
-    expect(allHtml).toContain('Ir até Hanna')
-    expect(allHtml).toContain('Em andamento')
-    expect(allHtml).not.toContain('disabled')
+    const initialHtml = renderCityBoardHtml({ game: g, filterMode: 'todos' })
+    const initialOptions = initialHtml.match(/class="quadro-opcao /g) ?? []
+    expect(initialOptions.length).toBeGreaterThanOrEqual(6)
+    expect(initialOptions.length).toBeLessThanOrEqual(7)
+    expect(initialOptions).toHaveLength(CITY_BOARD_PAGE_SIZE)
+    expect(initialHtml).toContain('19 opções abertas agora') // 18 da #21 + Haruto (main)
+    expect(initialHtml).toContain('Todos (19)')
+    expect(initialHtml).toContain('Mostrando 6 de 19 opções')
+    expect(initialHtml).toContain('data-board-more="12"')
+    expect(initialHtml).toContain('Mostrar mais (+6)')
+    expect(initialHtml).toContain('data-board-more="19"')
+    expect(initialHtml).toContain('Por interesse')
+    expect(initialHtml).toContain('Por habilidade')
+    expect(initialHtml).toContain('Por NPC')
+    // Herr Weber está em andamento (no fim da lista original), então sobe para o 1º lote
+    expect(initialHtml).toContain('Ir até Herr Weber')
+    expect(initialHtml).toContain('Em andamento')
+    expect(initialHtml).not.toContain('disabled')
 
+    // Expansão mostra as demais opções e oferece recolher
+    const expandedHtml = renderCityBoardHtml({ game: g, filterMode: 'todos', visibleCount: 19 })
+    expect(expandedHtml.match(/class="quadro-opcao /g) ?? []).toHaveLength(19)
+    expect(expandedHtml).toContain('Ir até Opa Schreiner')
+    expect(expandedHtml).toContain('Ir até Klara')
+    expect(expandedHtml).toContain('Ir até Lukas')
+    expect(expandedHtml).toContain('Ir até Hanna')
+    expect(expandedHtml).toContain('Mostrar menos')
+
+    // Filtros continuam buscando em todas as 19 opções da cidade
     const byInterest = renderCityBoardHtml({ game: g, filterMode: 'interesse', filterValue: 'viagem' })
     expect(byInterest).toContain('Encomenda rara do Herr Weber')
     expect(byInterest).not.toContain('Placas do Historisches Kaufhaus')
@@ -193,12 +207,37 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () 
     expect(g.state.activeNpcFocus).toBe('weber')
   })
 
-  it('Strasbourg mostra 11 opções simultâneas (9 abertos da main + Camille e Théo da #21) com progresso por NPC e botões Ir até <NPC>', () => {
+  it('prioriza foco, em andamento e destacadas antes de disponíveis e concluídas no 1º lote', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true }, rpg)
+    g.state.flags.push('devolvido', 'padaria')
+    g.state.activeNpcFocus = 'opa'
+    askNpcOutOfQuest(g, 'weber', 'Onde fica o livro?')
+    const klaraChallenge = freiburg.challenges!.find(c => c.contexto.npc === 'klara')!
+
+    const html = renderCityBoardHtml({
+      game: g,
+      highlightedChallengeIds: new Set([klaraChallenge.id]),
+    })
+    const npcs = [...html.matchAll(/<article class="quadro-opcao [^"]*" data-npc="([^"]+)"/g)].map(m => m[1])
+    expect(npcs).toHaveLength(CITY_BOARD_PAGE_SIZE)
+    expect(npcs[0]).toBe('opa') // foco ativo
+    expect(npcs[1]).toBe('weber') // em andamento
+    expect(npcs[2]).toBe('klara') // destacada
+    expect(npcs).not.toContain('lena') // concluída fica atrás das abertas
+  })
+
+  it('Strasbourg mostra 6 opções de moradores na visão inicial (+1 ponto de exploração = 7) e expande até 11', () => {
     const g = newGame(strasbourg, strasbourgMapa, 'A1', { freeExplore: true }, rpg)
-    const html = renderCityBoardHtml({ game: g, filterMode: 'todos' })
+    const initial = renderCityBoardHtml({ game: g, filterMode: 'todos' })
+    const initialOptions = initial.match(/class="quadro-opcao /g) ?? []
+    expect(initialOptions).toHaveLength(CITY_BOARD_PAGE_SIZE)
+    expect(initial).toContain('11 opções abertas agora')
+    expect(initial).toContain('Mostrando 6 de 11 opções')
+    expect(initial).toContain('Mostrar mais (+5)')
+
+    const html = renderCityBoardHtml({ game: g, filterMode: 'todos', visibleCount: 11 })
     const optionMatches = html.match(/class="quadro-opcao /g) ?? []
     expect(optionMatches).toHaveLength(11)
-    expect(html).toContain('11 opções abertas agora')
     expect(html).toContain('Ir até Mathis')
     expect(html).toContain('Ir até Lucie')
     expect(html).toContain('Ir até Bastien')
@@ -215,7 +254,7 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () 
 
   it('o bis aparece como ponto de exploração próprio, não como segundo Théo, e tem previsão/rota nos filtros', () => {
     const g = newGame(strasbourg, strasbourgMapa, 'A2', { freeExplore: true }, rpg)
-    const all = renderCityBoardHtml({ game: g })
+    const all = renderCityBoardHtml({ game: g, visibleCount: 20 })
     expect(all.match(/<article[^>]*data-npc="theo"/g)).toHaveLength(1)
     expect(all.match(/<article[^>]*data-spot="estojo-ill"/g)).toHaveLength(1)
     expect(all).toContain('data-board-preview="strasbourg-theo-bis"')
@@ -226,6 +265,24 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28)', () 
     expect(focusNpc(g, 'estojo-ill')).toEqual(strasbourg.spots![0].at)
     for (let i = 0; i < 3600 && g.state.phase === 'explorar'; i++) step(g, 1 / 30)
     expect(g.state.talking).toBe('estojo-ill')
+  })
+
+  it('selo de novidade formata contagem e entrada na cidade não abre #missao sozinho (#743)', () => {
+    expect(missionBadgeText(0)).toBe('')
+    expect(missionBadgeText(1)).toBe('1')
+    expect(missionBadgeText(9)).toBe('9')
+    expect(missionBadgeText(10)).toBe('9+')
+
+    const html = readFileSync('index.html', 'utf8')
+    expect(html).toContain('id="missaoHud" class="alvo-toque"')
+    expect(html).toContain('id="missaoBtn" class="alvo-toque"')
+    expect(html.match(/class="missao-badge" hidden/g)).toHaveLength(2)
+
+    const main = readFileSync('src/main.ts', 'utf8')
+    expect(main).not.toContain('if (!bot) showForecast()')
+    expect(main).toContain('onMissionNotice:')
+    expect(main).toContain('limparNovidadeMissao()')
+    expect(main).toContain('conversaLivreAutoral(')
   })
 })
 

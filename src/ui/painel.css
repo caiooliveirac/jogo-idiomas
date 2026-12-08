@@ -21,6 +21,13 @@
 
 #objetivo { flex: 0 1 auto; min-width: 0; margin: 9px auto 0; max-width: min(460px, 100%); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--borda); background: rgba(251,245,234,.92); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
 
+/* botão compacto de missões no HUD (#743): acesso sob demanda com selo de novidade, sem abrir painel sozinho */
+#missaoHud { position: relative; display: flex; align-items: center; gap: 5px; flex: none; margin-top: 4px; padding: 0 10px; min-height: 44px; min-width: 44px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--papel); box-shadow: var(--sombra); font-size: 13px; font-weight: 600; color: var(--tinta); }
+#missaoHud svg { width: 18px; height: 18px; fill: none; stroke: var(--tinta); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#missaoHud.tem-novidade, #missaoBtn.tem-novidade { border-color: var(--acento); }
+.missao-badge { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--acento); color: #fff; border: 2px solid var(--papel); font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
+body:not([data-fase]) #missaoHud, body[data-fase='dialogo'] #missaoHud, body[data-fase='fim'] #missaoHud, body:has(#conversaLivre) #missaoHud, body:has(#inicio:not([hidden])) #missaoHud, body:has(#fim:not([hidden])) #missaoHud { display: none; }
+
 /* relógio da cidade: dia no idioma, hora, sol ou lua, toldo quando a feira está aberta */
 #relogio { display: flex; align-items: center; gap: 5px; flex: none; margin-top: 4px; padding: 0 10px; min-height: 44px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--papel); box-shadow: var(--sombra); font-variant-numeric: tabular-nums; font-size: 13px; }
 #relogio b { font: 700 14px/1 Georgia, serif; color: var(--acento); }
@@ -128,7 +135,8 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 @media (max-width: 560px) {
   #topo { flex-wrap: wrap; row-gap: 6px; }
   #objetivo { order: 3; flex: 1 1 100%; margin: 0; font-size: 13px; padding: 4px 10px; }
-  #relogio { margin-left: auto; }
+  #missaoHud { margin-left: auto; }
+  #relogio { margin-left: 0; }
   #chamados { top: calc(var(--topo) + 94px); }
   #corrida:not([hidden]) ~ #chamados { top: calc(var(--topo) + 114px); }
   body #corrida { top: calc(var(--topo) + 92px); }
@@ -148,6 +156,10 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
   .livro .stats { grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .carimbos { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; } .carimbos .selo { width: 42px; height: 42px; }
   .teclas li { grid-template-columns: 96px 1fr; } .teclas small { display: none; }
+}
+@media (max-width: 420px) {
+  #missaoHud .missaoHud-rotulo { display: none; }
+  #missaoHud { padding: 0; justify-content: center; }
 }
 
 /* fios do enredo (ui/ficha.ts) dentro do caderno */
