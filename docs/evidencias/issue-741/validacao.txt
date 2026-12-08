@@ -37,3 +37,14 @@ Artefatos:       macOS .app=false · iOS assinada instalável=false (ambiente Li
 --- 4. Auditoria de ausência de segredos em dist/, apple/WebBundles/, dist-apple/ e apple/Local.xcconfig ---
 apple/Local.xcconfig: ausente (OK)
 dist/, apple/WebBundles/ e dist-apple/: 0 referências a credenciais Access (OK)
+
+--- 5. npm run check && npm run build (após npm run curriculo em docs/curriculo/matriz-en.md) ---
+Test Files  246 passed (246)
+     Tests  3896 passed | 1 skipped (3897)
+matriz do currículo em dia
+lista-alvo de A1: em dia
+lista-alvo de A2: em dia
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+vite build (web): built in 1.48s
+vite build (server): built in 383ms
+check && build: OK (exit 0)
