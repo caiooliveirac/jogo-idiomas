@@ -1,5 +1,7 @@
 // API da conversa livre: Strasbourg. Arquivo da zona da cidade (ajudante em server/teste-api.ts).
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { VOZ_POR_MORADOR } from './vozes.ts'
 import { subir } from './teste-api.ts'
 
 describe('Strasbourg (francês) pela API (#555)', () => {
@@ -79,7 +81,7 @@ describe('Strasbourg (francês) pela API (#555)', () => {
       const b = await ap('POST', '/conversa/turno', st(`t-632-${npc}-1`, 'Merci', npc))
       expect(b.status, npc).toBe(200)
       expect(b.corpo.resultado.resposta.sentido, npc).toBe('agradeceu')
-      const nv = await ap('POST', '/conversa/turno', st(`t-632-${npc}-nv`, 'Un croissant, s’il vous plaît', npc))
+      const nv = await ap('POST', '/conversa/turno', st(`t-632-${npc}-nv`, ({ odile: 'Un médicament, s’il vous plaît', colette: 'Je voudrais un kilo de pommes', etienne: 'Je voudrais un café' } as Record<string, string>)[npc], npc))
       expect(nv.status, npc).toBe(200)
       expect(nv.corpo.resultado.venda, npc).toBeNull()
     }
@@ -103,4 +105,14 @@ describe('Strasbourg (francês) pela API (#555)', () => {
     expect(ids.every((id: string) => id.startsWith('fr.'))).toBe(true)
     expect(ids).toEqual(expect.arrayContaining(['fr.lex.croix-verte', 'fr.lex.fruits', 'fr.lex.université', 'fr.lex.kilo', 'fr.lex.pomme', 'fr.lex.médicament', 'fr.lex.eau']))
   })
+})
+
+it('#777: três vozes constam do catálogo legado francês e são exclusivas', () => {
+  const catalogo = JSON.parse(readFileSync(new URL('../acervo/legado-idiomas/voz/vozes-candidatas.json', import.meta.url), 'utf8'))
+  const ids = Object.values(VOZ_POR_MORADOR).flatMap(c => Object.values(c).map(v => v.id))
+  for (const npc of ['odile', 'colette', 'etienne']) {
+    const voz = VOZ_POR_MORADOR.strasbourg[npc]
+    expect(catalogo.langs.fr.candidates).toContainEqual(expect.objectContaining({ id: voz.id, name: voz.nome }))
+    expect(ids.filter(id => id === voz.id)).toHaveLength(1)
+  }
 })
