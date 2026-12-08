@@ -1,5 +1,6 @@
 // Validador CLI de entrega (regras 1–12): roda em `npm run validar` e dentro de `npm run check`.
 // Read-only: nunca chama APIs pagas, nunca muta public/voz/manifest.json nem grava arquivos.
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -70,6 +71,7 @@ const { QUESTS } = await import('../src/content/desafios.ts')
 const { rpg } = await import('../src/content/rpg.ts')
 const { world } = await import('../src/content/world.ts')
 const { ORDERS } = await import('../src/content/encomendas/index.ts')
+const { ESTACOES_VISUAIS } = await import('../src/content/estacoes.ts')
 
 // 2. Validação determinística de cidades, quests, modalidades, escolhas, áudio e catálogo RPG
 const result = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: mp3Files, orders: ORDERS })
@@ -111,8 +113,64 @@ for (const discovery of DISCOVERIES) {
 }
 console.log(`Descobertas validadas: ${DISCOVERIES.length} · variantes: ${DISCOVERIES.reduce((n, d) => n + d.variants.length, 0)}`)
 
+// 3b. Rastreabilidade de modelos arquitetônicos declarados (anti-placeholder, 25 cidades)
+const modelosDir = join(root, 'public/modelos')
+const creditosPath = join(modelosDir, 'CREDITOS.md')
+const creditosByFile = new Map()
+if (!existsSync(creditosPath)) {
+  failures.push('[modelos] public/modelos/CREDITOS.md ausente')
+} else {
+  for (const line of readFileSync(creditosPath, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\|\s*([^\s|]+\.glb)\s*\|(.*)$/)
+    if (!m) continue
+    const shas = [...m[2].matchAll(/\b[0-9a-f]{64}\b/gi)].map(x => x[0].toLowerCase())
+    const prev = creditosByFile.get(m[1]) ?? []
+    creditosByFile.set(m[1], [...prev, ...shas])
+  }
+}
+const archModels = new Map()
+const addArchModel = (nome, source) => {
+  if (!nome) return
+  if (!archModels.has(nome)) archModels.set(nome, [])
+  archModels.get(nome).push(source)
+}
+for (const [cityId, city] of Object.entries(world.cities)) {
+  for (const box of city.map.boxes ?? []) {
+    if (box.modelo?.nome) addArchModel(box.modelo.nome, `${cityId}:boxes.modelo`)
+    for (const k of box.kit ?? []) addArchModel(k, `${cityId}:boxes.kit`)
+  }
+  for (const k of city.map.kitCasas ?? []) addArchModel(k, `${cityId}:kitCasas`)
+  for (const enf of city.map.enfeites ?? []) addArchModel(enf.nome, `${cityId}:enfeites`)
+  for (const prop of city.map.props ?? []) {
+    if (prop.modelo?.nome) addArchModel(prop.modelo.nome, `${cityId}:props.modelo`)
+  }
+}
+for (const [cityId, est] of Object.entries(ESTACOES_VISUAIS)) {
+  if (est?.modelo) addArchModel(est.modelo, `${cityId}:ESTACOES_VISUAIS`)
+}
+let archModelsOk = 0
+for (const [nome, sources] of [...archModels.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+  const relGlb = `${nome}.glb`
+  const absGlb = join(modelosDir, relGlb)
+  if (!existsSync(absGlb) || statSync(absGlb).size === 0) {
+    failures.push(`[modelos] ${relGlb} ausente ou vazio (declarado em ${sources.join(', ')})`)
+    continue
+  }
+  const sha = createHash('sha256').update(readFileSync(absGlb)).digest('hex')
+  const registered = creditosByFile.get(relGlb)
+  if (!registered?.length) {
+    failures.push(`[modelos] ${relGlb} sem entrada com SHA256 em public/modelos/CREDITOS.md (declarado em ${sources.join(', ')})`)
+    continue
+  }
+  if (!registered.includes(sha)) {
+    failures.push(`[modelos] ${relGlb} com SHA256 divergente em public/modelos/CREDITOS.md (esperado ${sha})`)
+    continue
+  }
+  archModelsOk++
+}
+
 // 4. Integridade dos links relativos da constituição e contratos
-const constitutionDocs = ['docs/constituicao.md', 'docs/pedagogia.md', 'docs/direcao.md', 'docs/vault-patch.md', 'README.md']
+const constitutionDocs = ['docs/constituicao.md', 'docs/pedagogia.md', 'docs/direcao.md', 'docs/oficina-visual.md', 'docs/vault-patch.md', 'README.md']
 const contractsDir = join(root, 'docs/contratos')
 if (existsSync(contractsDir)) {
   for (const f of readdirSync(contractsDir).filter(x => x.endsWith('.md')).sort()) {
@@ -169,6 +227,7 @@ console.log(
   `total mundo: ${result.totals.clipesComMp3}/${result.totals.clipesTotais} MP3, ${result.totals.caracteresFaltando} chars pendentes`,
 )
 console.log(`Custos / fronteira: ${paidHits} referências a APIs pagas em src/ (${srcFiles.length} arquivos)`)
+console.log(`Modelos arquitetônicos: ${archModelsOk}/${archModels.size} GLBs verificados com SHA256 em CREDITOS.md`)
 console.log(`Constituição: ${checkedLinks} links relativos verificados (${brokenLinks} quebrados)`)
 
 
