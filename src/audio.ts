@@ -25,15 +25,38 @@ export function onAudioStop(listener: AudioStopListener): () => void {
   return () => { stopListeners.delete(listener) }
 }
 
-export async function loadVoices() {
-  try {
-    const r = await fetch(BASE + 'manifest.json', { cache: 'no-cache' })
-    if (!r.ok) throw new Error(String(r.status))
-    const m = await r.json() as { clips: { id: string; bytes?: number; sha256?: string }[] }
-    // Só considera disponíveis os clipes que já têm mp3 gerado (bytes/sha256 no manifesto).
-    known = new Set(m.clips.filter(c => (c.bytes ?? 0) > 0 && Boolean(c.sha256)).map(c => c.id))
-  } catch { known = new Set() }
+let carregando: Promise<void> | null = null
+let carregouOk = false
+
+/**
+ * Lê o manifesto das vozes (arquivo local do bundle: na web em /jogo/voz/, no app Apple pelo esquema próprio).
+ * Erro transitório (fetch recusado, JSON incompleto) tenta de novo uma vez; se ainda falhar, o jogo segue em
+ * texto e a próxima chamada (ex.: primeira fala) tenta outra vez enquanto nada tiver sido carregado (#657).
+ */
+export function loadVoices(tentativas = 2, lerFetch: typeof fetch = (...a) => fetch(...a)): Promise<void> {
+  if (carregouOk) return Promise.resolve()
+  carregando ??= (async () => {
+    for (let i = 0; i < tentativas; i++) {
+      try {
+        const r = await lerFetch(BASE + 'manifest.json', { cache: 'no-cache' })
+        // Esquemas locais (file:, esquema próprio) podem devolver status 0 com corpo válido.
+        if (!r.ok && r.status !== 0) throw new Error(String(r.status))
+        const m = await r.json() as { clips: { id: string; bytes?: number; sha256?: string }[] }
+        // Só considera disponíveis os clipes que já têm mp3 gerado (bytes/sha256 no manifesto).
+        known = new Set(m.clips.filter(c => (c.bytes ?? 0) > 0 && Boolean(c.sha256)).map(c => c.id))
+        carregouOk = true
+        return
+      } catch {
+        if (i + 1 < tentativas) await new Promise(res => setTimeout(res, 300))
+      }
+    }
+    known ??= new Set()
+  })().finally(() => { carregando = null })
+  return carregando
 }
+
+/** Só para testes: volta ao estado antes de carregar o manifesto. */
+export function _reiniciarVozes() { known = null; carregando = null; carregouOk = false }
 
 /** Confere se a fala tem áudio pré-gravado disponível no manifesto. */
 export const availableVoiceIds = (): ReadonlySet<string> => known ?? new Set()
@@ -44,6 +67,8 @@ export function hasAudio(line: Pick<Line, 'who' | 'de'>): boolean {
 
 /** Toca uma única fala se houver áudio pré-gravado disponível; devolve false se não houver. */
 export function playLine(line: Line, r = 1): boolean {
+  // Manifesto ainda não chegou (falha transitória): tenta de novo para as próximas falas.
+  if (!carregouOk) void loadVoices()
   if (!hasAudio(line)) return false
   speak([line], r)
   return true

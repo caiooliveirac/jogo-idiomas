@@ -1,0 +1,458 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3C5D901F0A4D98788AD31E38 /* Assets.xcassets in Resources (macOS) */ = {isa = PBXBuildFile; fileRef = 7703A9FC35B3338AF7CC0F58 /* Assets.xcassets */; };
+		44162ACDCA5E84B607C43DBA /* GameWebView.swift in Sources (macOS) */ = {isa = PBXBuildFile; fileRef = 3016CBED5C9FA207F7E8B339 /* GameWebView.swift */; };
+		48144B2997FDACA8889F8970 /* GameWebView.swift in Sources (iOS) */ = {isa = PBXBuildFile; fileRef = 3016CBED5C9FA207F7E8B339 /* GameWebView.swift */; };
+		6121FA4857FC2242FEDBD998 /* Assets.xcassets in Resources (iOS) */ = {isa = PBXBuildFile; fileRef = 7703A9FC35B3338AF7CC0F58 /* Assets.xcassets */; };
+		61D2B151A4B33916F0599D5E /* JogoIdiomasApp.swift in Sources (macOS) */ = {isa = PBXBuildFile; fileRef = 81F5A1707CFF5C1AF5FBAD81 /* JogoIdiomasApp.swift */; };
+		642462B5F8F81CA76E17DD05 /* JogoIdiomasApp.swift in Sources (iOS) */ = {isa = PBXBuildFile; fileRef = 81F5A1707CFF5C1AF5FBAD81 /* JogoIdiomasApp.swift */; };
+		7A9F502E5C8E14590DE9F638 /* GameStorageBridge.swift in Sources (macOS) */ = {isa = PBXBuildFile; fileRef = CB9971F068F4409A5CCEC844 /* GameStorageBridge.swift */; };
+		7E7B073A27D374B370075564 /* GameSchemeHandler.swift in Sources (macOS) */ = {isa = PBXBuildFile; fileRef = 7FC81826B745AC60D5964D47 /* GameSchemeHandler.swift */; };
+		E85CEBB0CD5997C7C1AE75BF /* GameSchemeHandler.swift in Sources (iOS) */ = {isa = PBXBuildFile; fileRef = 7FC81826B745AC60D5964D47 /* GameSchemeHandler.swift */; };
+		F9CFA14E01B036F4404FD28F /* GameStorageBridge.swift in Sources (iOS) */ = {isa = PBXBuildFile; fileRef = CB9971F068F4409A5CCEC844 /* GameStorageBridge.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1120AAD70E96A0960FFF6EA2 /* Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig.example; sourceTree = "<group>"; };
+		1F173143EFFE56CA4A2B32D8 /* iOS/JogoIdiomasIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JogoIdiomasIOS.entitlements; sourceTree = "<group>"; };
+		3016CBED5C9FA207F7E8B339 /* GameWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameWebView.swift; sourceTree = "<group>"; };
+		32538C41A461A36C59EF7347 /* macOS/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7175617952EF5769EB710123 /* macOS/JogoIdiomasMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JogoIdiomasMac.entitlements; sourceTree = "<group>"; };
+		7703A9FC35B3338AF7CC0F58 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		79E46C5C8F8D409A02AD5E0A /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		7FC81826B745AC60D5964D47 /* GameSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSchemeHandler.swift; sourceTree = "<group>"; };
+		81F5A1707CFF5C1AF5FBAD81 /* JogoIdiomasApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JogoIdiomasApp.swift; sourceTree = "<group>"; };
+		820E7B098E7846E0DC8F46E1 /* iOS/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A592F9F6145A51290C96303C /* JogoIdiomasMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JogoIdiomasMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A71653184C2010A8DDE7E38F /* JogoIdiomasIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JogoIdiomasIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB9971F068F4409A5CCEC844 /* GameStorageBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStorageBridge.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B9DC9E753DFDF2CB0CF3DCB5 /* Frameworks (macOS) */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		163A81CDB82681B00E110A88 /* Frameworks (iOS) */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4B44685F60D757E9DE576758 = {
+			isa = PBXGroup;
+			children = (
+				1F1C21AFAC907B3988D2DFA1 /* Shared */,
+				7A13A145519B5E0897BB5D0A /* macOS */,
+				17846E98EB4CDCD0E2B192D0 /* iOS */,
+				7703A9FC35B3338AF7CC0F58 /* Assets.xcassets */,
+				79E46C5C8F8D409A02AD5E0A /* Base.xcconfig */,
+				1120AAD70E96A0960FFF6EA2 /* Local.xcconfig.example */,
+				5476A1478DCD602DBAD680CA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1F1C21AFAC907B3988D2DFA1 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7FC81826B745AC60D5964D47 /* GameSchemeHandler.swift */,
+				CB9971F068F4409A5CCEC844 /* GameStorageBridge.swift */,
+				3016CBED5C9FA207F7E8B339 /* GameWebView.swift */,
+				81F5A1707CFF5C1AF5FBAD81 /* JogoIdiomasApp.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7A13A145519B5E0897BB5D0A /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				32538C41A461A36C59EF7347 /* macOS/Info.plist */,
+				7175617952EF5769EB710123 /* macOS/JogoIdiomasMac.entitlements */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		17846E98EB4CDCD0E2B192D0 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				820E7B098E7846E0DC8F46E1 /* iOS/Info.plist */,
+				1F173143EFFE56CA4A2B32D8 /* iOS/JogoIdiomasIOS.entitlements */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		5476A1478DCD602DBAD680CA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A592F9F6145A51290C96303C /* JogoIdiomasMac.app */,
+				A71653184C2010A8DDE7E38F /* JogoIdiomasIOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D103B172C7335AAED3EC860E /* JogoIdiomasMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E00F5EB3D8C83C3B6A394E0 /* Build configuration list for PBXNativeTarget "JogoIdiomasMac" */;
+			buildPhases = (
+				86ACB1445671CA188BF3AFDC /* Sources */,
+				B9DC9E753DFDF2CB0CF3DCB5 /* Frameworks */,
+				D45CA42E897AF6EA7437305B /* Resources */,
+				A5DA3C5F6B743B74A2BAD513 /* Copiar WebBundle (macOS) */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JogoIdiomasMac;
+			productName = JogoIdiomasMac;
+			productReference = A592F9F6145A51290C96303C /* JogoIdiomasMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		77037E9ABF2FD354363C4A29 /* JogoIdiomasIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3D46F7CBDF21783CCFEFA579 /* Build configuration list for PBXNativeTarget "JogoIdiomasIOS" */;
+			buildPhases = (
+				5C9E8F227D97CCF3BBE69CCA /* Sources */,
+				163A81CDB82681B00E110A88 /* Frameworks */,
+				728830B1FBDA1B4EEABA2217 /* Resources */,
+				DDE5CA6AF9B8956BF9E0E3EA /* Copiar WebBundle (iOS) */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JogoIdiomasIOS;
+			productName = JogoIdiomasIOS;
+			productReference = A71653184C2010A8DDE7E38F /* JogoIdiomasIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D5EF3D99D258F29F6224575C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D103B172C7335AAED3EC860E = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+					};
+					77037E9ABF2FD354363C4A29 = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 6FFB1F6D3C9484F7D5B89ECF /* Build configuration list for PBXProject "JogoIdiomas" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "pt-BR";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"pt-BR",
+				Base,
+			);
+			mainGroup = 4B44685F60D757E9DE576758;
+			productRefGroup = 5476A1478DCD602DBAD680CA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D103B172C7335AAED3EC860E /* JogoIdiomasMac */,
+				77037E9ABF2FD354363C4A29 /* JogoIdiomasIOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D45CA42E897AF6EA7437305B /* Resources (macOS) */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C5D901F0A4D98788AD31E38 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		728830B1FBDA1B4EEABA2217 /* Resources (iOS) */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6121FA4857FC2242FEDBD998 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A5DA3C5F6B743B74A2BAD513 /* Copiar WebBundle (macOS) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copiar WebBundle (macOS)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nBUNDLE_SRC=\"${SRCROOT}/WebBundles/macos\"\nBUNDLE_DST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/WebBundle\"\n\nif [ ! -d \"${BUNDLE_SRC}\" ] || [ ! -f \"${BUNDLE_SRC}/index.html\" ]; then\n  echo \"error: WebBundle ausente em ${BUNDLE_SRC} (index.html nao encontrado). Rode 'npm run apple:pacote' na raiz do repositorio antes de compilar este target no Xcode.\" >&2\n  exit 1\nfi\n\nmkdir -p \"${BUNDLE_DST}\"\nrsync -a --delete --exclude \".DS_Store\" \"${BUNDLE_SRC}/\" \"${BUNDLE_DST}/\"\n";
+		};
+		DDE5CA6AF9B8956BF9E0E3EA /* Copiar WebBundle (iOS) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copiar WebBundle (iOS)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nBUNDLE_SRC=\"${SRCROOT}/WebBundles/ios\"\nBUNDLE_DST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/WebBundle\"\n\nif [ ! -d \"${BUNDLE_SRC}\" ] || [ ! -f \"${BUNDLE_SRC}/index.html\" ]; then\n  echo \"error: WebBundle ausente em ${BUNDLE_SRC} (index.html nao encontrado). Rode 'npm run apple:pacote' na raiz do repositorio antes de compilar este target no Xcode.\" >&2\n  exit 1\nfi\n\nmkdir -p \"${BUNDLE_DST}\"\nrsync -a --delete --exclude \".DS_Store\" \"${BUNDLE_SRC}/\" \"${BUNDLE_DST}/\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		86ACB1445671CA188BF3AFDC /* Sources (macOS) */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E7B073A27D374B370075564 /* GameSchemeHandler.swift in Sources */,
+				7A9F502E5C8E14590DE9F638 /* GameStorageBridge.swift in Sources */,
+				44162ACDCA5E84B607C43DBA /* GameWebView.swift in Sources */,
+				61D2B151A4B33916F0599D5E /* JogoIdiomasApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C9E8F227D97CCF3BBE69CCA /* Sources (iOS) */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E85CEBB0CD5997C7C1AE75BF /* GameSchemeHandler.swift in Sources */,
+				F9CFA14E01B036F4404FD28F /* GameStorageBridge.swift in Sources */,
+				48144B2997FDACA8889F8970 /* GameWebView.swift in Sources */,
+				642462B5F8F81CA76E17DD05 /* JogoIdiomasApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C7C7A8DF77D623CBB825FB9D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 79E46C5C8F8D409A02AD5E0A /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		715A040F530F6F4A864A271D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 79E46C5C8F8D409A02AD5E0A /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		00293592D5DD65546EF48463 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/JogoIdiomasMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).macos";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Debug;
+		};
+		42A468EA12508ACA611F2BEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/JogoIdiomasMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).macos";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Release;
+		};
+		9848AEB205E474A9092E88FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iOS/JogoIdiomasIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4F96EDD7243A4DB2491816D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iOS/JogoIdiomasIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOS/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6FFB1F6D3C9484F7D5B89ECF /* Build configuration list for PBXProject "JogoIdiomas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7C7A8DF77D623CBB825FB9D /* Debug */,
+				715A040F530F6F4A864A271D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E00F5EB3D8C83C3B6A394E0 /* Build configuration list for PBXNativeTarget "JogoIdiomasMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00293592D5DD65546EF48463 /* Debug */,
+				42A468EA12508ACA611F2BEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3D46F7CBDF21783CCFEFA579 /* Build configuration list for PBXNativeTarget "JogoIdiomasIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9848AEB205E474A9092E88FF /* Debug */,
+				4F96EDD7243A4DB2491816D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D5EF3D99D258F29F6224575C /* Project object */;
+}

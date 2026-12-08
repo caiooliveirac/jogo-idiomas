@@ -87,7 +87,7 @@ export const licao14: LicaoKyoto = {
   npcs: [{
     // Ao norte da machiya leste, na alameda da Ninenzaka (#485): o Sato da lição 15 ficou em (18,5; −3,5)
     // e a posição original (18; −4) sobreporia os dois (0,71 m < TALK_RADIUS). Aqui todos os moradores ficam a > 4 m.
-    id: 'naoko', who: 'naoko', at: { x: 18, z: -16 }, node: 'kyoto_l14_banheiro',
+    id: 'naoko', role: 'Vizinha do bairro', summary: 'Sabe onde fica tudo (banheiro, caixa eletrônico, loja de chá); observadora, acha Kyoto animada e ensina a ler as placas de aberto e fechado.', who: 'naoko', at: { x: 18, z: -16 }, node: 'kyoto_l14_banheiro',
     color: '#586e75', modelo: 'fig_senhora',
     curriculo: ['ja.can.perguntar-onde-fica-o-banheiro', 'ja.gram.ni-arimasu-ka-lugar', 'ja.can.dizer-onde-esta-ao-telefone', 'ja.gram.no-mae-ni-imasu', 'ja.can.comentar-a-cidade', 'ja.gram.adjetivo-mais-substantivo', 'ja.esc.kanji-a1-l14', 'ja.can.ler-horario-de-funcionamento'],
   }],

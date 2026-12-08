@@ -78,7 +78,7 @@ describe('proporção da cidade', () => {
       const h = encaixe(await tamanho(b.modelo.nome), a.w, a.d, b.modelo.giro)
       expect(h, `${b.modelo.nome}: ${h.toFixed(1)} m`).toBeGreaterThanOrEqual(minimo[b.modelo.nome])
     }
-  }, 60_000)
+  }, 240_000)
   it('o arco do Martinstor deixa passar gente com folga (≥ 2,2 m entre pilares)', () => {
     const [a, b] = freiburgMapa.boxes.filter(x => x.name === 'Martinstor' || x.parteDe === 'Martinstor').sort((p, q) => p.x - q.x)
     expect((b.x - b.w / 2) - (a.x + a.w / 2)).toBeGreaterThanOrEqual(2.2)

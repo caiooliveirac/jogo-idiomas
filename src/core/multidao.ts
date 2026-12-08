@@ -17,6 +17,10 @@ export interface PontoCidade {
   serve: Partial<Record<Papel, Gesto[]>>
   /** só existe na feira (Münstermarkt, seg–sáb 7–14h) */
   feira?: boolean
+  /** para onde quem para aqui olha (a barraca, a fonte, o marco); sem isso, olha em frente */
+  olharPara?: Vec
+  /** que lugar é este para as atividades do comportamento ('barraca', 'padaria', 'fonte'…) */
+  lugar?: string
 }
 
 export interface ConteudoMultidao {
@@ -33,13 +37,50 @@ export interface ConteudoMultidao {
   teto: number
 }
 
-export interface Parada { at: Vec; gesto: Gesto; dur: number }
+export interface Parada {
+  at: Vec
+  gesto: Gesto
+  dur: number
+  /** gestos da parada em rodízio (o primeiro é `gesto`); sem isso, só `gesto` */
+  gestos?: Gesto[]
+  /** para onde olhar durante a parada (a barraca, a fonte, o marco) */
+  olharPara?: Vec
+  /** lugar para as atividades do comportamento */
+  lugar?: string
+}
+
+/** Perfil visual e de ritmo de um figurante, sorteado uma vez por hora, independente do matiz. */
+export interface Aparencia {
+  /** índice no pool de modelos do corpo (render/multidao.ts › corposFigurantes) */
+  modeloIdx: number
+  /** índice na paleta de roupas (render/multidao.ts › paletas) */
+  paletaIdx: number
+  /** multiplicador da altura (0,94–1,06): pés continuam no chão */
+  escalaAltura: number
+  /** multiplicador da largura (0,92–1,08): silhueta mais larga ou mais estreita */
+  escalaLargura: number
+  /** postura/respiração/atenção (render/vivacidade.ts › jeitos) */
+  jeito: JeitoFigurante
+  /** ritmo das atividades e da troca de gesto na parada (0,85–1,15) */
+  ritmo: number
+  /** índice do jeito de andar inicial no perfil */
+  estiloAndar: number
+  /** fase inicial na volta (0–1 do ciclo): entrar na mesma hora em instantes diferentes dá posições diferentes */
+  fase: number
+}
+
+export type JeitoFigurante = 'normal' | 'idoso' | 'ereto' | 'agitado' | 'crianca'
+
+/** Nº de paletas de roupa que o render oferece (render/multidao.ts › paletas). */
+export const PALETAS_N = 8
+/** Nº máximo de modelos por corpo em corposFigurantes. */
+export const MODELOS_N = 3
 
 export interface Figurante {
   id: string
   corpo: Corpo
   papel: Papel
-  /** variação de cor da roupa, 0–1 */
+  /** variação de cor da roupa, 0–1 (legado; a aparência vem de `aparencia`) */
   matiz: number
   /** m/s andando */
   velocidade: number
@@ -47,6 +88,8 @@ export interface Figurante {
   trechos: { de: Vec; caminho: Vec[]; parada: Parada }[]
   /** segundos que leva uma volta inteira */
   ciclo: number
+  /** aparência, silhueta, postura e ritmo próprios (anti-clonagem entre vizinhos) */
+  aparencia: Aparencia
 }
 
 const PAPEIS_A_PE: { papel: Papel; peso: number; corpos: Corpo[] }[] = [
@@ -104,6 +147,49 @@ export function multidao(c: ConteudoMultidao, mapa: MapData, ms: number): Figura
   const out: Figurante[] = []
   const n = quantos(c, ms)
   const total = PAPEIS_A_PE.reduce((s, x) => s + x.peso, 0)
+  // anti-clonagem: os últimos figurantes gerados e as paletas já usadas em cada ponto.
+  // Vizinhos (consecutivos na lista) e quem compartilha barraca/praça não vestem a mesma combinação.
+  const recentes: { modeloIdx: number; paletaIdx: number; jeito: JeitoFigurante }[] = []
+  const paletaNoPonto = new Map<string, Set<number>>()
+  function aparenciaDe(i: number, corpo: Corpo, pontosIds: string[]): Aparencia {
+    // gerador próprio por figurante: não perturba o sorteio das rotas (o elenco da hora não muda)
+    const ra = sorteador(((dia * 24 + hora) * 104729 + i * 613 + 11) >>> 0)
+    const jeitosOk: JeitoFigurante[] = corpo === 'crianca' ? ['crianca']
+      : corpo === 'idoso' ? ['idoso', 'idoso', 'normal', 'ereto']
+      : ['normal', 'normal', 'ereto', 'agitado']
+    // paletas ainda não usadas nos pontos deste figurante: quem compartilha barraca/praça
+    // veste cores distintas por construção (enquanto houver paleta disponível)
+    const usadas = new Set<number>()
+    for (const id of pontosIds) for (const p of paletaNoPonto.get(id) ?? []) usadas.add(p)
+    const todas = Array.from({ length: PALETAS_N }, (_, k) => k)
+    const livres = todas.filter(k => !usadas.has(k))
+    const opcoesPaleta = livres.length ? livres : todas
+    let ap: Aparencia | null = null
+    for (let tent = 0; tent < 12 && !ap; tent++) {
+      const modeloIdx = Math.floor(ra() * MODELOS_N)
+      const paletaIdx = opcoesPaleta[Math.floor(ra() * opcoesPaleta.length)]
+      const jeito = jeitosOk[Math.floor(ra() * jeitosOk.length)]
+      const clone = recentes.some(x => x.modeloIdx === modeloIdx && x.paletaIdx === paletaIdx)
+      const mesmoJeito = jeitosOk.length > 1 && recentes.at(-1)?.jeito === jeito
+      if ((clone || mesmoJeito) && tent < 11) continue
+      ap = {
+        modeloIdx, paletaIdx, jeito,
+        escalaAltura: 0.94 + ra() * 0.12,
+        escalaLargura: 0.92 + ra() * 0.16,
+        ritmo: 0.85 + ra() * 0.3,
+        estiloAndar: Math.floor(ra() * MODELOS_N),
+        fase: ra(),
+      }
+    }
+    const a = ap!
+    recentes.push({ modeloIdx: a.modeloIdx, paletaIdx: a.paletaIdx, jeito: a.jeito })
+    if (recentes.length > 3) recentes.shift()
+    for (const id of pontosIds) {
+      if (!paletaNoPonto.has(id)) paletaNoPonto.set(id, new Set())
+      paletaNoPonto.get(id)!.add(a.paletaIdx)
+    }
+    return a
+  }
   for (let i = 0; i < n; i++) {
     let x = r() * total
     const tipo = PAPEIS_A_PE.find(t => (x -= t.peso) < 0) ?? PAPEIS_A_PE[0]
@@ -132,27 +218,47 @@ export function multidao(c: ConteudoMultidao, mapa: MapData, ms: number): Figura
     const trechos = alvos.map((a, j) => {
       const de = alvos[(j + alvos.length - 1) % alvos.length].at
       const caminho = walkingRoute(mapa, de, a.at)
-      const gestos = a.ponto.serve[tipo.papel]!
-      const gesto = gestos[Math.floor(r() * gestos.length)]
+      const lista = a.ponto.serve[tipo.papel]!
+      const gesto = lista[Math.floor(r() * lista.length)]
+      // a parada alterna os gestos do lugar em vez de repetir um só por 4–45 s
+      const gestos = [gesto, ...lista.filter(g => g !== gesto)]
       const dur = tipo.papel === 'brincando' || tipo.papel === 'pombos' ? 20 + r() * 25 : 4 + r() * 10
-      return { de, caminho, parada: { at: a.at, gesto, dur } }
+      return { de, caminho, parada: { at: a.at, gesto, gestos, dur, olharPara: a.ponto.olharPara, lugar: a.ponto.lugar } }
     })
     // rota que o desvio não resolveu (atravessaria prédio ou água): essa pessoa não sai hoje
     if (!trechos.every(t => caminhoLivre(mapa, t.de, t.caminho))) continue
     const ciclo = trechos.reduce((s, t) => s + comprimento(t.de, t.caminho) / vel + t.parada.dur, 0)
-    out.push({ id: `f${dia}-${hora}-${i}`, corpo, papel: tipo.papel, matiz: r(), velocidade: vel, trechos, ciclo })
+    const aparencia = aparenciaDe(i, corpo, escolhidos.map(p => p.id))
+    out.push({ id: `f${dia}-${hora}-${i}`, corpo, papel: tipo.papel, matiz: r(), velocidade: vel, trechos, ciclo, aparencia })
   }
   for (let i = 0; i < c.ciclistas && quantos(c, ms) > 2; i++) {
-    out.push({ id: `c${dia}-${hora}-${i}`, corpo: r() < 0.5 ? 'homem' : 'mulher', papel: 'ciclista', matiz: r(), velocidade: 3.6 + r() * 1.2,
-      trechos: [], ciclo: 0 })
+    const corpo: Corpo = r() < 0.5 ? 'homem' : 'mulher'
+    out.push({ id: `c${dia}-${hora}-${i}`, corpo, papel: 'ciclista', matiz: r(), velocidade: 3.6 + r() * 1.2,
+      trechos: [], ciclo: 0, aparencia: aparenciaDe(n + i, corpo, []) })
   }
   return out
 }
 
+/** Estado de uma parada no instante u (s desde o início dela): gesto em rodízio e olhar para o lugar. */
+function naParada(f: Figurante, p: Parada, u: number): { pos: Vec; dir: Vec; v: number; gesto: Gesto; olharPara?: Vec; lugar?: string; gestos: Gesto[] } {
+  const gestos = p.gestos?.length ? p.gestos : [p.gesto]
+  // cada gesto fica ~5 s (ajustado pelo ritmo próprio): uma parada de 20–45 s alterna atividades
+  const seg = 5 / f.aparencia.ritmo
+  const gesto = gestos[Math.floor(u / seg) % gestos.length]
+  let dir = { x: 0, z: 1 }
+  if (p.olharPara) {
+    const dx = p.olharPara.x - p.at.x, dz = p.olharPara.z - p.at.z, L = Math.hypot(dx, dz) || 1
+    dir = { x: dx / L, z: dz / L }
+  }
+  return { pos: p.at, dir, v: 0, gesto, olharPara: p.olharPara, lugar: p.lugar, gestos }
+}
+
+export interface EstadoFigurante { pos: Vec; dir: Vec; v: number; gesto: Gesto | null; olharPara?: Vec; lugar?: string; gestos?: Gesto[] }
+
 /** Onde o figurante a pé está no instante t (s), indo ou parado, e o gesto. Começa em fase própria. */
-export function ondeEsta(f: Figurante, t: number): { pos: Vec; dir: Vec; v: number; gesto: Gesto | null } {
+export function ondeEsta(f: Figurante, t: number): EstadoFigurante {
   if (!f.trechos.length || f.ciclo <= 0) return { pos: { x: 0, z: 0 }, dir: { x: 0, z: 1 }, v: 0, gesto: null }
-  let u = ((t + f.matiz * f.ciclo) % f.ciclo + f.ciclo) % f.ciclo
+  let u = ((t + f.aparencia.fase * f.ciclo) % f.ciclo + f.ciclo) % f.ciclo
   for (const tr of f.trechos) {
     const L = comprimento(tr.de, tr.caminho), dur = L / f.velocidade
     if (u < dur) {
@@ -168,11 +274,11 @@ export function ondeEsta(f: Figurante, t: number): { pos: Vec; dir: Vec; v: numb
       return { pos: a, dir: { x: 0, z: 1 }, v: 0, gesto: null }
     }
     u -= dur
-    if (u < tr.parada.dur) return { pos: tr.parada.at, dir: { x: 0, z: 1 }, v: 0, gesto: tr.parada.gesto }
+    if (u < tr.parada.dur) return naParada(f, tr.parada, u)
     u -= tr.parada.dur
   }
   const ult = f.trechos.at(-1)!
-  return { pos: ult.parada.at, dir: { x: 0, z: 1 }, v: 0, gesto: ult.parada.gesto }
+  return naParada(f, ult.parada, ult.parada.dur * 0.999)
 }
 
 export const nomeDia = (ms: number) => DIAS[quando(ms).dia]

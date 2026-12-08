@@ -73,6 +73,8 @@ export interface KnowledgeIntent {
     pt: string[]
     de?: string[]
     fr?: string[]
+    /** Inglês (Dublin). */
+    en?: string[]
     ja?: string[]
     zh?: string[]
     arz?: string[]
@@ -223,6 +225,12 @@ const MIN_MATCH_SCORE = 42
 
 /** Palavras vazias por idioma de cidade (só valem na cidade daquele idioma; o latim original não muda). */
 const LANG_STOPWORDS: Record<string, ReadonlySet<string>> = {
+  // #683: inglês (Dublin). Só vale na cidade em inglês: em Freiburg/Strasbourg "in", "an", "do" seguem como antes.
+  en: new Set(['the', 'a', 'an', 'is', 'are', 'was', 'be', 'where', 'what', 'whats', 'when', 'who', 'which', 'how', 'much',
+    'many', 'does', 'do', 'did', 'can', 'could', 'would', 'to', 'in', 'at', 'on', 'of', 'for', 'from', 'with', 'and', 'or',
+    'this', 'that', 'there', 'here', 'it', 'its', 'i', 'im', 'me', 'my', 'you', 'your', 'we', 'they', 'he', 'she', 'his', 'her',
+    'please', 'cost', 'costs', 'price', 'get', 'find', 'go', 'have', 'has', 'any', 'some', 'about', 'tell', 'know', 'like',
+    'want', 'need', 'excuse', 'sorry', 'hi', 'hello', 'one', 'by']),
   ja: new Set(['wa', 'ga', 'wo', 'ni', 'de', 'desu', 'ka', 'doko', 'nani', 'nan', 'dare', 'itsu', 'ikura', 'arimasu',
     'kudasai', 'sumimasen', 'ano', 'kore', 'sore', 'are', 'koko', 'soko', 'asoko', 'masu', 'mo', 'to']),
   zh: new Set(['zai', 'nar', 'nali', 'shi', 'de', 'ma', 'ne', 'wo', 'ni', 'ta', 'zenme', 'shenme', 'na', 'zhe',
@@ -241,11 +249,12 @@ const CITY_SELF_TOKENS: Record<string, ReadonlySet<string>> = {
   kyoto: new Set(['kyoto', 'kyouto', 'quioto', '京都', 'きょうと']),
   xian: new Set(['xian', '西安']),
   cairo: new Set(['cairo', 'qahira', 'alqahira', 'القاهره', 'masr', 'مصر']),
+  dublin: new Set(['dublin', 'baile', 'atha', 'cliath']),
 }
 
 /** Idioma das cidades conhecidas quando a base ainda não tem metadados delas (nunca cair em alemão por engano). */
 const CITY_LANG_FALLBACK: Record<string, string> = {
-  freiburg: 'de', strasbourg: 'fr', kyoto: 'ja', xian: 'zh', cairo: 'arz',
+  freiburg: 'de', strasbourg: 'fr', kyoto: 'ja', xian: 'zh', cairo: 'arz', dublin: 'en',
 }
 
 /** Idioma de uma cidade na base (ou pelo id conhecido); `'pt'` quando não há como saber. */
@@ -258,7 +267,7 @@ const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u
 const ARABIC = /\p{Script=Arabic}/u
 
 /**
- * Normalização determinística multilíngue (`pt`, `de`, `fr`, `ja`, `zh`, `arz`):
+ * Normalização determinística multilíngue (`pt`, `de`, `fr`, `en`, `ja`, `zh`, `arz`):
  * - latim: caixa baixa, `ß -> ss`, `œ -> oe`, `æ -> ae`, sem diacríticos (NFD), pontuação/apóstrofo/hífen = espaço
  *   (saída idêntica à versão só-latina: `'  Zug nach STRAßBURG?!  ' -> 'zug nach strassburg'`);
  * - japonês/mandarim: kana e hanzi preservados (largura normalizada por NFKC, dakuten recomposto);
@@ -357,6 +366,7 @@ function collectIntentAliases(intent: KnowledgeIntent): string[] {
     ...intent.aliases.pt,
     ...(intent.aliases.de ?? []),
     ...(intent.aliases.fr ?? []),
+    ...(intent.aliases.en ?? []),
     ...(intent.aliases.arz ?? []),
     ...(intent.aliases.ja ?? []),
     ...(intent.aliases.zh ?? []),
@@ -793,7 +803,7 @@ const NOT_UNDERSTOOD_TARGET: Record<string, Record<Level, string>> = {
   fr: { A1: 'Je ne sais pas, désolé.', A2: 'Pardon, je n’ai pas de réponse sûre.', B1: 'Je n’ai pas d’information fiable à ce sujet.' },
   ja: { A1: 'すみません、わかりません。', A2: 'すみません、それはよくわかりません。', B1: '申し訳ありませんが、確かな情報がありません。' },
   zh: { A1: '对不起，我不知道。', A2: '不好意思，这个我不太清楚。', B1: '抱歉，关于这个我没有可靠的信息。' },
-  arz: { A1: 'آسف، مش عارف.', A2: 'معلش، مش متأكد من الإجابة.', B1: 'للأسف معنديش معلومة أكيدة عن ده.' },
+  arz: { A1: 'آسف، مش عارف.', A2: 'معلش، مش متأكد من الإجابة.', B1: 'للأسف معنديش معلومة أكيدة عن ده.' },  en: { A1: 'Sorry, I don’t know.', A2: 'Sorry, I don’t have a sure answer to that.', B1: 'I’m afraid I don’t have reliable information about that.' },
 }
 
 /** "Não entendi" honesto no idioma da cidade (`pt` quando o idioma é desconhecido; nunca alemão por padrão). */
@@ -813,7 +823,7 @@ const REFUSAL_TARGET: Record<string, Record<Level, string>> = {
   fr: { A1: 'Je n’y connais rien. Demande-moi quelque chose sur la ville.', A2: 'Je n’en sais rien. Demande-moi plutôt quelque chose sur la ville ou mon métier.', B1: 'Ça dépasse ce que je connais. Je parle volontiers de la ville, des gens d’ici et de mon métier.' },
   ja: { A1: 'それはわかりません。町のことを聞いてください。', A2: 'それは知りません。町か私の仕事のことを聞いてください。', B1: 'それは私にはわかりません。町や人や私の仕事のことなら話せます。' },
   zh: { A1: '这个我不懂。问我城里的事吧。', A2: '这个我不知道。问我城里的事或者我的工作吧。', B1: '这超出了我知道的范围。城里的事、这里的人和我的手艺，我都可以聊。' },
-  arz: { A1: 'مش فاهم في ده. اسألني عن البلد.', A2: 'معرفش حاجة عن ده. اسألني عن البلد أو عن شغلي.', B1: 'ده بعيد عن اللي أعرفه. أقدر أحكيلك عن البلد والناس وصنعتي.' },
+  arz: { A1: 'مش فاهم في ده. اسألني عن البلد.', A2: 'معرفش حاجة عن ده. اسألني عن البلد أو عن شغلي.', B1: 'ده بعيد عن اللي أعرفه. أقدر أحكيلك عن البلد والناس وصنعتي.' },  en: { A1: 'I don’t know about that. Ask me about the city.', A2: 'I know nothing about that. Ask me about the city or my work instead.', B1: 'That’s beyond what I know. I’m happy to talk about the city, the people here and my work.' },
 }
 
 /** Recusa neutra em personagem (nunca cita botões, teclas, HUD nem o jogo). */

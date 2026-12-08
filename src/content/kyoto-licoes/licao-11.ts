@@ -518,7 +518,7 @@ export const licao11: LicaoKyoto = {
   speakers: { aoi: 'Aoi' },
   npcs: [
     {
-      id: 'aoi',
+      id: 'aoi', role: 'Amiga da Mei', summary: 'Fica perto do banco do templo; tranquila, lê muito (adora livros sobre Kyoto), ouve música e não liga para jogos.',
       who: 'aoi',
       at: { x: -6.5, z: -5.5 },
       node: 'aoi_hobby',

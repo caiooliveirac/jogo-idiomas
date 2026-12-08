@@ -40,7 +40,7 @@ describe('painel da estação (renderStationHtml e requestStationTravel)', () =>
     const deKyoto = renderStationHtml(newGame(world.cities.kyoto.content, world.cities.kyoto.map, 'A1', {}, rpg), world)
     expect(deKyoto).toContain('árabe egípcio (arz)')
     const destinos = [...html.matchAll(/data-to="([^"]+)"/g)].map(m => m[1])
-    expect(destinos.sort()).toEqual(['freiburg', 'kyoto', 'strasbourg', 'xian'])
+    expect(destinos.sort()).toEqual(['dublin', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
     expect(html).toContain('sem saldo, sem nível, sem passagem')
     expect(html).not.toContain('retorno de cortesia')
     expect(html).not.toContain('passagem de prática')

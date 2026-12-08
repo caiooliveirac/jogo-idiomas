@@ -1,0 +1,7 @@
+
+> apple:pacote
+> node scripts/empacotar-apple.mjs --evidencias docs/evidencias/issue-654
+
+macOS (desktop): 220 arquivos · 149.14 MB · auditoria OK
+iOS   (leve):    220 arquivos · 149.14 MB · origem=fallback-dist-perfil-leve-aguardando-653 · auditoria OK
+Artefatos:       macOS .app=false · iOS assinada instalável=false (ambiente Linux sem macOS/Xcode/identidade Apple)

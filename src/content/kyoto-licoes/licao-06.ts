@@ -379,7 +379,7 @@ function dialogo(n: Level): Dialog {
 }
 
 const daiki: NpcDef = {
-  id: 'daiki',
+  id: 'daiki', role: 'Dono da barraca de comida', summary: 'Serve peixe, carne e dango na barraca do largo sul; falante, prefere carne e conhece os fregueses, como o Haruto, que come ali depois do trabalho.',
   curriculo: ITENS_06,
   who: 'daiki',
   // Largo sul, entre a oficina do Haruto e a casa de chá da Tanaka.

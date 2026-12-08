@@ -6,8 +6,9 @@ import { curriculoZh } from './zh.ts'
 import { curriculoAr, curriculoArz } from './arz.ts'
 
 import { curriculoFr } from './fr.ts'
+import { curriculoEn } from './en.ts'
 
-export const CURRICULOS: Record<IdiomaCurriculo, CurriculoIdioma> = { de: curriculoAlem, ja: curriculoJa, zh: curriculoZh, arz: curriculoArz, ar: curriculoAr, fr: curriculoFr }
+export const CURRICULOS: Record<IdiomaCurriculo, CurriculoIdioma> = { de: curriculoAlem, ja: curriculoJa, zh: curriculoZh, arz: curriculoArz, ar: curriculoAr, fr: curriculoFr, en: curriculoEn }
 
 export const curriculoDe = (lang: string): CurriculoIdioma | undefined => CURRICULOS[lang as IdiomaCurriculo]
 

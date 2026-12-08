@@ -19,6 +19,11 @@ export function buildingSolids(b: Box): Solid[] {
     // arco de passagem do Cairo: só os dois pilares bloqueiam; o vão central fica livre
     return pilaresDoArco(b).map(p => ({ ...p, bottom: 0, top: height }))
   }
+  if (b.kind === 'ponte-dublin') {
+    // Ha'penny Bridge: só os dois guarda-corpos laterais bloqueiam; o tabuleiro central é transitável
+    const altoGuarda = Math.min(height, 1.35)
+    return guardaCorposDaPonte(b).map(g => ({ ...g, bottom: 0, top: altoGuarda }))
+  }
   if (!b.entry) return [{ x: b.x, z: b.z, w: b.w, d: b.d, bottom: 0, top: height }]
   const alongX = b.entry === 'north' || b.entry === 'south'
   const width = alongX ? b.w : b.d, depth = alongX ? b.d : b.w
@@ -47,5 +52,17 @@ export function pilaresDoArco(b: Box): { x: number; z: number; w: number; d: num
   return [-1, 1].map(s => ({
     x: b.x + (ao ? s * off : 0), z: b.z + (ao ? 0 : s * off),
     w: ao ? PILAR_ARCO : fundo, d: ao ? fundo : PILAR_ARCO,
+  }))
+}
+
+/** Guarda-corpos laterais de uma ponte pedestre (`kind: 'ponte-dublin'`): mesma geometria para colisão e render. */
+export const GUARDA_CORPO_PONTE = 0.36
+export function guardaCorposDaPonte(b: Box): { x: number; z: number; w: number; d: number }[] {
+  const aoZ = b.d >= b.w
+  const largura = aoZ ? b.w : b.d
+  const off = largura / 2 - GUARDA_CORPO_PONTE / 2
+  return [-1, 1].map(s => ({
+    x: b.x + (aoZ ? s * off : 0), z: b.z + (aoZ ? 0 : s * off),
+    w: aoZ ? GUARDA_CORPO_PONTE : b.w, d: aoZ ? b.d : GUARDA_CORPO_PONTE,
   }))
 }

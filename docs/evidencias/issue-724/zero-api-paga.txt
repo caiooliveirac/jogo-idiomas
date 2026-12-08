@@ -1,0 +1,25 @@
+# Zero API paga no cliente (#724)
+
+$ grep -nEi "anthropic|elevenlabs|openai|api\.(eleven|anthropic|openai)|x-api-key|\bsk-[a-z0-9]" src/ui/conversa-livre-ajudas.ts src/ui/conversa-livre.ts
+(nenhuma ocorrência)
+
+$ grep -n "fetch\|/conversa/assistente" src/ui/conversa-livre-ajudas.ts src/ui/conversa-livre.ts
+src/ui/conversa-livre-ajudas.ts:2:// privado, adaptação ao rascunho e registro de cada uso na conta. Sem DOM direto: o campo de texto, o fetch,
+src/ui/conversa-livre-ajudas.ts:4:// Contrato do servidor (t3): POST /conversa/assistente → { ok, resultado }, POST /conversa/assistente/voz → áudio.
+src/ui/conversa-livre-ajudas.ts:18:// ───────────────────────── Contrato com /conversa/assistente (subconjunto estável do t3) ─────────────────────────
+src/ui/conversa-livre-ajudas.ts:155:export function criarClienteAssistente(o: { fetch: typeof fetch; api: string }): ClienteAssistente {
+src/ui/conversa-livre-ajudas.ts:157:    o.fetch(`${o.api}${rota}`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
+src/ui/conversa-livre-ajudas.ts:161:        const r = await post('/conversa/assistente', p)
+src/ui/conversa-livre-ajudas.ts:168:        const r = await post('/conversa/assistente/voz', { texto: texto.slice(0, 220), finalidade, ...ctx })
+src/ui/conversa-livre.ts:57:  fetch?: typeof fetch
+src/ui/conversa-livre.ts:62:  /** Diz se o aparelho está sem rede (padrão: `navigator.onLine === false`, só com o fetch do navegador). */
+src/ui/conversa-livre.ts:135:  // Short-circuit offline só com o fetch do navegador: testes que injetam `d.fetch` seguem como antes.
+src/ui/conversa-livre.ts:136:  const semRede = d.semRede ?? (() => !d.fetch && typeof navigator !== 'undefined' && navigator.onLine === false)
+src/ui/conversa-livre.ts:137:  const fetchBase = d.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
+src/ui/conversa-livre.ts:138:  /** fetch com tempo máximo: aborta e rejeita, quem chama cai no modo local. */
+src/ui/conversa-livre.ts:139:  const f: typeof fetch = (url, init) => {
+src/ui/conversa-livre.ts:141:    if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return fetchBase(url, init)
+src/ui/conversa-livre.ts:145:    return Promise.race([fetchBase(url, { ...init, signal: ctl.signal }), limite]).finally(() => clearTimeout(timer))
+src/ui/conversa-livre.ts:319:    const cliente = criarClienteAssistente({ fetch: f, api: API })
+
+Todas as chamadas vão ao servidor do próprio jogo (${API}/conversa/assistente e /voz). Falha, 204, 429 ou 503 → null → assistenteLocal (offline, sem rede).

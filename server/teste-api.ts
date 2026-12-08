@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net'
 import { afterEach } from 'vitest'
 import { FICHAS, PERCURSOS } from '../src/content/conversa/index.ts'
 import { CURRICULOS } from '../src/content/curriculo/index.ts'
-import { criarApp } from './app.ts'
+import { criarApp, type DepsApp } from './app.ts'
 import { criarArmazem, type Armazem } from './armazem.ts'
 import type { ModeloComSinal } from './modelo.ts'
 import type { ServicoStt } from './stt.ts'
@@ -15,7 +15,7 @@ import type { CatalogoVozes } from './voz-compat.ts'
 
 export const MUNDO = { fichas: FICHAS, percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) }
 
-export interface OpcoesSubir {
+export interface OpcoesSubir extends Partial<DepsApp> {
   modelo?: ModeloComSinal
   tts?: ServicoTts
   stt?: ServicoStt
@@ -28,6 +28,7 @@ export interface OpcoesSubir {
 export interface AparelhoTeste {
   (metodo: string, rota: string, corpo?: unknown): Promise<{ status: number; corpo: Record<string, any>; headers: Headers }>
   raw(metodo: string, rota: string, init?: RequestInit): Promise<Response>
+  fetch: typeof fetch
   cookie(): string
 }
 
@@ -42,9 +43,9 @@ afterEach(() => { srv?.close(); srv = null })
 
 export async function subir(
   modeloOuOpts: ModeloComSinal | OpcoesSubir = async () => null,
-  extra: Omit<OpcoesSubir, 'modelo'> = {},
+  extra: Partial<DepsApp> = {},
 ): Promise<ServidorTeste> {
-  const opts: OpcoesSubir = typeof modeloOuOpts === 'function' ? { modelo: modeloOuOpts, ...extra } : modeloOuOpts
+  const opts: OpcoesSubir = typeof modeloOuOpts === 'function' ? { modelo: modeloOuOpts, ...extra } : { ...modeloOuOpts, ...extra }
   let t = Date.UTC(2026, 11, 7, 12)
   const armazem = opts.armazem ?? criarArmazem('/tmp/nao-usado', { memoria: true, agora: () => t })
   srv = createServer(criarApp({
@@ -53,11 +54,8 @@ export async function subir(
     mundo: MUNDO,
     agora: () => (t += 1000),
     info: opts.info ?? {},
-    tts: opts.tts,
-    stt: opts.stt,
-    catalogoVozes: opts.catalogoVozes,
-    turnosPorMinuto: opts.turnosPorMinuto,
     cookieSeguro: false,
+    ...opts,
   }))
   await new Promise<void>(r => srv!.listen(0, '127.0.0.1', r))
   const base = `http://127.0.0.1:${(srv!.address() as AddressInfo).port}/jogo/api`
@@ -72,6 +70,10 @@ export async function subir(
       if (sc) cookieAtual = sc.split(';')[0]
       return r
     }
+    const requisitar: typeof fetch = async (url, init) => {
+      const rota = String(url).replace(/^.*\/jogo\/api/, '')
+      return raw(init?.method ?? 'GET', rota, init)
+    }
     const ap = (async (metodo: string, rota: string, corpo?: unknown) => {
       const r = await raw(metodo, rota, {
         headers: { 'content-type': 'application/json' },
@@ -80,6 +82,7 @@ export async function subir(
       return { status: r.status, corpo: await r.json() as Record<string, any>, headers: r.headers }
     }) as AparelhoTeste
     ap.raw = raw
+    ap.fetch = requisitar
     ap.cookie = () => cookieAtual
     return ap
   }) as ServidorTeste

@@ -93,6 +93,7 @@ export interface PacoteCidade {
 const IDIOMAS: Record<string, { nome: string; escrita: PacoteIdioma['escrita']; direcao: PacoteIdioma['direcao'] }> = {
   de: { nome: 'alemão', escrita: 'latina', direcao: 'ltr' },
   fr: { nome: 'francês', escrita: 'latina', direcao: 'ltr' },
+  en: { nome: 'inglês', escrita: 'latina', direcao: 'ltr' },
   ja: { nome: 'japonês', escrita: 'kana-kanji', direcao: 'ltr' },
   zh: { nome: 'mandarim', escrita: 'hanzi', direcao: 'ltr' },
   arz: { nome: 'árabe egípcio', escrita: 'arabe', direcao: 'rtl' },

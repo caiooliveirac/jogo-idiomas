@@ -284,7 +284,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
   it('travelMotives destaca pista:strasbourg-livro quando ativa (via flags ou diário) e mantém viagem livre sem pista', () => {
     // Sem pista: convite livre, nunca bloqueado por CEFR
     const livre = travelMotives(world, 'freiburg', [])
-    expect(livre.map(m => m.to)).toEqual(['strasbourg', 'kyoto', 'cairo', 'xian']) // todas as cidades exceto a de origem (#597)
+    expect(livre.map(m => m.to)).toEqual(['strasbourg', 'kyoto', 'cairo', 'xian', 'dublin']) // todas as cidades exceto a de origem (#597)
     expect(livre.every(m => m.price === 0 && m.minutes === 0)).toBe(true)
     expect(livre.every(m => !m.temPista && !m.bloqueadaPorNivel)).toBe(true)
     expect(livre[0]).toMatchObject({
@@ -325,7 +325,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
 
   it('cityDensityMetrics reporta métricas reais e consistentes comparadas à regra 9', () => {
     const metrics = cityDensityMetrics(world)
-    expect(Object.keys(metrics).sort()).toEqual(['cairo', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
+    expect(Object.keys(metrics).sort()).toEqual(['cairo', 'dublin', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
 
     const fb = metrics.freiburg
     expect(fb.idioma).toBe('de')

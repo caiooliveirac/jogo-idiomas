@@ -213,7 +213,7 @@ describe('auditoria estática anti-regressão: zero hardcodes de Freiburg e zero
     expect('hugWork' in g.state).toBe(false)
     expect('lena' in g.state).toBe(false)
 
-    expect(Object.keys(world.cities).sort()).toEqual(['cairo', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
+    expect(Object.keys(world.cities).sort()).toEqual(['cairo', 'dublin', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
     for (const [id, entry] of Object.entries(world.cities)) {
       expect(validarPacoteCidade(id, entry, world, rpg), id).toEqual([])
       expect('lostItem' in entry.content, id).toBe(false)

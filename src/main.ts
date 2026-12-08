@@ -10,7 +10,7 @@ import {
   newGame, npcPos, nudge, setNpcFocus, setTarget, walkTo, step, grab, TALK_RADIUS, type Game,
 } from './core/game.ts'
 import { emptyDiary } from './core/diario.ts'
-import { dist } from './core/map.ts'
+import { dist, distToPath } from './core/map.ts'
 import {
   activeDiscoveryDestination, activeDiscoveryPointInCity, discoveryPointPosition, discoveryTargetPosition,
   discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint,
@@ -29,7 +29,9 @@ import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
 import { criarRenderer, createView, type View } from './render/scene.ts'
-import { evictarModelos } from './render/modelo.ts'
+import { estatisticasReducaoTexturas, evictarModelos } from './render/modelo.ts'
+import { selecionarPerfilAssets } from './render/perfis-bridge.ts'
+import { createMedicaoMobile, type RelatorioPerfMobile } from './ui/medicao-bridge.ts'
 import { novaAcao } from './core/acao.ts'
 import { createViagem, type CenaMontada } from './ui/viagem.ts'
 import { createTransicao } from './ui/transicao.ts'
@@ -37,9 +39,10 @@ import { dicasPara, dicaSalva, proximaDica, salvarPalavraDaDica } from './core/d
 import { DICAS_ESTACAO, ESTACOES } from './content/dicas-estacao.ts'
 import type { Vec } from './core/types.ts'
 import { acoesHeroi } from './ui/acoes-heroi.ts'
+import { estilosAndar } from './content/elenco.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { subtituloDaCidade } from './core/pacote-cidade.ts'
-import { dueWords, lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
+import { dueWords, lookup, mergeVocab, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
@@ -49,19 +52,25 @@ import { createPainel } from './ui/painel.ts'
 import './ui/painel.css'
 import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
-import { curriculoDe } from './content/curriculo/index.ts'
+import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
+import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
-import { moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
+import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
+import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
 import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
-import { criarConta } from './ui/conta.ts'
+import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
+import { instanteDaEdicao } from './core/save-conta.ts'
+import { criarVozNpc } from './ui/voz-npc.ts'
 import { criarProgresso } from './ui/progresso.ts'
 import './ui/progresso.css'
 import { langDisplayName } from './ui/direcao-texto.ts'
 import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
+import { enredoDoMorador } from './core/conversa/enredo.ts'
+import { cenaPendente, fecharCenaPelaConversa } from './core/conversa/cena.ts'
 import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
-import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
+import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, onAudioMute, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
@@ -81,6 +90,9 @@ import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
 import { memoryStorage } from './ui/memoria.ts'
+import { CHAVES_DADOS_LOCAIS, gravarPreferenciasLocais, lerPreferenciasLocais, observarPreferenciasLocais } from './ui/dados-locais.ts'
+import { lerAmbienteApp, type AmbienteApp } from './ui/app-ambiente.ts'
+import { perfilLeve } from './render/gpu.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
 
 // Guarda contra eventual Service Worker residual sob /jogo/ (nunca toca em SW da raiz /).
@@ -97,15 +109,37 @@ const bot = params.get('bot') === '1'
 const pre = params.get('nivel') as Level | null
 const canvas = document.querySelector('#cena') as HTMLCanvasElement
 const ref: { current: Game | null } = { current: null }
+// App Apple (#657): antes de qualquer leitura, devolve ao armazenamento do navegador o que o espelho nativo guardou
+// (o WebKit pode limpar o armazenamento entre atualizações). Na web, `__JOGO_DADOS_INICIAIS__` não existe.
 const storage = memoryStorage(bot, () => localStorage)
+storage.hidratar((window as { __JOGO_DADOS_INICIAIS__?: unknown }).__JOGO_DADOS_INICIAIS__ ?? null)
 let saved = storage.load()
+const stPrefs = storage.armazenamento()
+let contaRef: Conta | null = null
+let aplicandoDaConta = false
+let haviaSaveInicial = !bot && !ehSaveVazio({ v: 1, atualizadoEm: 0, memoria: saved, preferencias: lerPreferenciasLocais(stPrefs) })
+let saveAlteradoEm = bot ? 0 : (saved.ultimaSessao ?? (haviaSaveInicial ? Date.now() : 0))
+let jogadorInteragiu = false
+let cidadeAlvoDaConta: string | null = null
+let manterTelaInicial = false
+let saveRemotoPendente: SaveConta | null = null
 
 const choiceReasons = new Map<string, ChoiceReason>()
 
 const saveState = (g?: Game | null) => {
   if (bot) return
-  if (g) captureMemory(saved, g, false, choiceReasons)
+  if (g) {
+    captureMemory(saved, g, false, choiceReasons)
+    // captureMemory aproveita referências do Game; o snapshot para a conta não pode
+    // mudar a cada frame (relógio andando) sem uma gravação real.
+    saved = structuredClone(saved)
+  }
   storage.save(saved)
+  if (!aplicandoDaConta) {
+    haviaSaveInicial = true
+    saveAlteradoEm = Date.now()
+    contaRef?.saveMudou()
+  }
 }
 let finished = false
 let lastEv = 0
@@ -131,7 +165,7 @@ let cityId = cidadeDaUrl(params) ?? (() => {
 })()
 let { content: city, map: cityMap } = world.cities[cityId]
 // Rota jogável direta (#678): ?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1 pula a tela inicial e abre a conversa.
-const rotaConversa = bot ? null : rotaConversaDaUrl(params, FICHAS[cityId])
+const rotaConversa = bot ? null : rotaConversaDaUrl(params, fichasDaCidade(city, FICHAS[cityId], CANONICAL_KNOWLEDGE.npcs))
 document.title = city.name
 
 const cityNames = Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content.name]))
@@ -179,7 +213,11 @@ const transicao = createTransicao({
     if (r.duplicate || !r.entry) return
     // persiste só o vocabulário (o jogo pode não existir no meio da troca); sem Evidence, sem profile
     saved.vocab = store
-    if (!bot) storage.save(saved)
+    if (!bot) {
+      storage.save(saved)
+      contaRef?.vocabMudou()
+      if (!aplicandoDaConta) { saveAlteradoEm = Date.now(); contaRef?.saveMudou() }
+    }
   },
   tentar: () => { void viagem.tentarDeNovo() },
   voltar: () => { void viagem.voltar() },
@@ -782,49 +820,207 @@ const minimap = createMinimap(
 )
 // A conta no aparelho (07/12): tudo que o jogador faz com o idioma (turno, cena, prática do Caderno, revisão)
 // entra aqui e sincroniza ao abrir o jogo, ao voltar a rede e ao sair, sem depender de abrir um morador.
+// Voz de nativo dos moradores na conversa livre (o áudio vem do servidor). O primeiro toque ou tecla do jogador
+// destrava o áudio (iPhone); desligar o som do jogo cala o morador na hora.
+const vozNpc = bot ? null : criarVozNpc({ mudo: () => muted })
+if (vozNpc) {
+  for (const gesto of ['pointerdown', 'keydown'] as const) addEventListener(gesto, () => vozNpc.destravar(), { capture: true, passive: true })
+  onAudioMute(mudo => { if (mudo) vozNpc.parar() })
+}
+const nomeAparelhoConta = navigator.userAgent.slice(0, 40)
+const lerSaveLocal = (): SaveConta => {
+  const memoria = structuredClone(saved)
+  return {
+    v: 1,
+    atualizadoEm: saveAlteradoEm,
+    aparelho: nomeAparelhoConta,
+    memoria,
+    preferencias: lerPreferenciasLocais(stPrefs),
+  }
+}
+const aplicarSaveDaConta = (saveRemoto: SaveConta, info: { mudou: boolean; origem?: string }) => {
+  if (bot || !info.mudou) return
+  const g = ref.current
+  if (g && (g.state.phase === 'dialogo' || g.state.node !== null || g.state.phase === 'regata' ||
+      overlayOpen())) {
+    // Não mudar condições, bolsa, recompensa, nível ou relógio de uma atividade em andamento.
+    saveRemotoPendente = saveRemoto
+    return
+  }
+  saveRemotoPendente = null
+  aplicandoDaConta = true
+  try {
+    saved = structuredClone(saveRemoto.memoria)
+    // Vocab é sincronizado em trilha própria, inclusive enquanto uma cena está aberta.
+    if (g) saved.vocab = mergeVocab(g.state.vocab, saved.vocab)
+    saved.lex = vocabToLex(saved.vocab)
+    haviaSaveInicial = true
+    saveAlteradoEm = instanteDaEdicao(saveRemoto)
+    storage.save(saved)
+    gravarPreferenciasLocais(stPrefs, saveRemoto.preferencias)
+    if (saveRemoto.preferencias.estiloAndar !== undefined) {
+      view.acaoHeroi.estado.estiloAndar = saveRemoto.preferencias.estiloAndar % estilosAndar.length
+    }
+  } finally {
+    aplicandoDaConta = false
+  }
+  const cidadeConta = saved.hero?.city && world.cities[saved.hero.city] ? saved.hero.city : null
+  const forcouUrl = Boolean(cidadeDaUrl(params))
+  if (!g) {
+    if (!forcouUrl && cidadeConta && cidadeConta !== cityId) {
+      if (viagem.estado() === 'carregando') {
+        cidadeAlvoDaConta = cidadeConta
+      } else {
+        manterTelaInicial = true
+        void viajarPara(cidadeConta, { push: false, daConta: true })
+      }
+    } else if (cenaViva && !(document.querySelector('#inicio') as HTMLElement).hidden) {
+      telaInicialOuJogo()
+    }
+    return
+  }
+  const emConversa = Boolean(conversa?.aberta())
+  if (!jogadorInteragiu && !forcouUrl && cidadeConta && cidadeConta !== cityId && g.state.phase === 'explorar' && !emConversa) {
+    nivelDaViagem = (saved.level as Level | undefined) ?? g.state.level
+    void viajarPara(cidadeConta, { push: false, daConta: true })
+    return
+  }
+  aplicarSaveNoJogo(g, saved, { emConversa, orders: ORDERS, discoveries: DISCOVERIES })
+  choiceReasons.clear()
+  for (const [id, reason] of Object.entries(saved.progresso[g.city.id]?.choiceReasons ?? {})) choiceReasons.set(id, reason)
+  document.body.dataset.nivel = g.state.level
+  hud.syncInitialChallenges(g)
+  lastEv = g.state.events.length
+  lastMemoryRevision = g.state.memoryRevision
+  ultimoBadge = '-'
+  atualizarBadgeGuia()
+  painel.redesenhar()
+  if (guideCtrl.isOpen()) guideCtrl.render()
+  progresso?.atualizar()
+}
+const aplicarPendenteDaConta = () => {
+  const pendente = saveRemotoPendente
+  const g = ref.current
+  if (!pendente || !g || g.state.phase === 'dialogo' || g.state.node !== null || g.state.phase === 'regata' ||
+      overlayOpen()) return
+  // O jogador pôde concluir a atividade enquanto o save esperava. Une esse resultado antes de aplicar.
+  aplicarSaveDaConta(mesclarSaveConta(lerSaveLocal(), pendente), { mudou: true })
+  contaRef?.saveAplicado()
+}
 const conta = bot ? null : criarConta({
   vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
-  aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } else { saved.vocab = v; saveState() } },
-  aparelho: navigator.userAgent.slice(0, 40),
+  aoVocabDaConta: v => {
+    aplicandoDaConta = true
+    try {
+      saved.vocab = structuredClone(v)
+      saved.lex = vocabToLex(saved.vocab)
+      if (ref.current) {
+        ref.current.state.vocab = v
+        ref.current.state.lex = vocabToLex(v, ref.current.city.lang)
+      }
+      // Um pull de vocabulário não captura a cena, nem cria o herói de um aparelho virgem.
+      storage.save(saved)
+    } finally {
+      aplicandoDaConta = false
+    }
+  },
+  saveLocal: lerSaveLocal,
+  aoSaveDaConta: aplicarSaveDaConta,
+  aparelho: nomeAparelhoConta,
   aoMudar: () => progresso?.atualizar(),
 })
+contaRef = conta
+if (!bot && conta) {
+  observarPreferenciasLocais(() => {
+    if (aplicandoDaConta) return
+    haviaSaveInicial = true
+    saveAlteradoEm = Date.now()
+    conta.saveMudou()
+  })
+}
 conta?.ligar(window, document)
-conta?.aoAbrir()
 // Conversa livre (07/12): moradores com ficha conversam pelo servidor (Haiku 5.5); o robô segue o roteiro.
 // Uma por cidade visitada nesta aba (cada uma tem seu painel no body); a da cidade atual fica em `conversa`.
+let conversaQuem: string | null = null
 const conversas = new Map<string, ReturnType<typeof criarConversaLivre> | null>()
 const conversaDe = (id: string) => {
   if (!conversas.has(id)) conversas.set(id, novaConversa(id))
   return conversas.get(id) ?? null
 }
+const fichasCache = new Map<string, ReturnType<typeof fichasDaCidade>>()
+const fichasCompletasDaCidade = (cid: string) => {
+  if (!world.cities[cid]) return undefined
+  let cached = fichasCache.get(cid)
+  if (!cached) {
+    cached = fichasDaCidade(world.cities[cid].content, FICHAS[cid], CANONICAL_KNOWLEDGE.npcs)
+    fichasCache.set(cid, cached)
+  }
+  return cached
+}
+const cidadeIdParaLang = (l: string, cidadePreferida?: string): string | undefined => {
+  if (cidadePreferida && world.cities[cidadePreferida]) return cidadePreferida
+  return Object.entries(world.cities).find(([, c]) => c.content.lang === l)?.[0]
+}
+const idiomasSuportadosProgresso = [
+  ...new Set([
+    ...Object.values(world.cities).map(c => c.content.lang),
+    ...Object.keys(CURRICULOS).filter(l => l !== 'ar'),
+  ]),
+]
+
 const novaConversa = (id: string) => {
-  const fichasDaCidade = FICHAS[id]
-  const langConversa = fichasDaCidade ? Object.values(fichasDaCidade)[0].lang : ''
-  return fichasDaCidade && conta ? criarConversaLivre({
+  // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (o servidor monta as mesmas).
+  const fichas = fichasCompletasDaCidade(id) ?? {}
+  const langConversa = world.cities[id]?.content.lang ?? ''
+  return Object.keys(fichas).length && conta ? criarConversaLivre({
     conta,
-    fichas: fichasDaCidade, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
+    fichas, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
     nivel: () => ref.current?.state.level ?? 'A1',
     hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
     tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
     dinheiro: () => ref.current?.state.hero.money ?? 0,
-    missao: () => '',
+    missao: npc => {
+      const g = ref.current
+      if (!g) return ''
+      const pend = cenaPendente(g, npc)
+      if (pend) return pend.node
+      const ch = cityChallenges(g.city.id).find(c => c.contexto.npc === npc && !c.contexto.fimFlags?.some(f => g.state.flags.includes(f)))
+      if (ch) return ch.titulo
+      if (g.state.phase === 'dialogo' && g.state.talking === npc && g.state.node) return g.state.node
+      return ''
+    },
+    // O morador sabe o que já viveu com o jogador e quais objetivos a cidade declara para ele.
+    enredo: npc => (ref.current ? enredoDoMorador(ref.current, npc) : ''),
+    assuntos: npc => ref.current?.city.npcs.find(n => n.id === npc)?.curriculo?.filter(id => id.includes('.can.')) ?? [],
     revisar: lang => ref.current ? revisarHoje(ref.current, lang, Date.now()) : [],
-    aoResultado: (r, ficha) => {
+    aoResultado: (r, ficha, turno) => {
       const g = ref.current
       if (!g) return
       aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
+      // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
+      // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
+      // o passo pago da cena acontece sem cobrar nem entregar de novo.
       aplicarVenda(g, r, ficha.nome)
+      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda) }) : null
       aplicarErros(g, r, Date.now())
       saveState(g)
+      if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
+      return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
     },
-    aoFechar: () => saveState(ref.current),
+    aoFechar: () => {
+      conversaQuem = null
+      saveState(ref.current)
+      aplicarPendenteDaConta()
+    },
     pararAudio: () => stopAudio(),
+    voz: vozNpc ?? undefined,
+    medir: params.get('medir') === '1',
     // 💬 Perguntar sobre a cidade: só em cidade que já tem base canônica (as outras ganham sozinhas quando tiverem)
     conhecimento: npc => {
       const g = ref.current
       if (!g || !CANONICAL_KNOWLEDGE.cities[g.city.id]) return null
       const perfil = CANONICAL_KNOWLEDGE.npcs[npc]
-      const ficha = fichasDaCidade?.[npc]
+      const ficha = fichas[npc]
       return {
         perfil: {
           npcName: perfil?.name ?? ficha?.nome ?? npc,
@@ -863,10 +1059,22 @@ const progresso = conta ? criarProgresso({
   aoPraticar: (evs, r, sit) => {
     const g = ref.current
     if (!g) return
+    const pratLang = evs[0] ? langDe(evs[0]) : city.lang
     // A prática alimenta a mesma revisão espaçada e o mesmo perfil do jogo (ponte.ts): nada paralelo.
-    aplicarEvidencias(g, evs, curriculoDe(city.lang)?.itens ?? [], Date.now())
-    if (r.veredito === 'nao-reconheci' && sit.aceitas[0]) aplicarErroDePratica(g, { lang: city.lang, termo: sit.aceitas[0].orig, pt: sit.aceitas[0].pt, item: sit.alvo }, Date.now())
+    aplicarEvidencias(g, evs, curriculoDe(pratLang)?.itens ?? [], Date.now())
+    if (r.veredito === 'nao-reconheci' && sit.aceitas[0]) aplicarErroDePratica(g, { lang: pratLang, termo: sit.aceitas[0].orig, pt: sit.aceitas[0].pt, item: sit.alvo }, Date.now())
     saveState(g)
+  },
+  idiomasSuportados: () => idiomasSuportadosProgresso,
+  nomeIdiomaPorLang: l => langDisplayName(l),
+  curriculoPorLang: l => curriculoDe(l),
+  cityPorLang: (l, cidadePreferida) => {
+    const cid = cidadeIdParaLang(l, cidadePreferida)
+    return cid ? world.cities[cid]?.content : undefined
+  },
+  fichasPorLang: (l, cidadePreferida) => {
+    const cid = cidadeIdParaLang(l, cidadePreferida)
+    return cid ? fichasCompletasDaCidade(cid) : undefined
   },
   temAudio: l => hasAudio(l),
   tocar: l => { playLine(l) },
@@ -921,8 +1129,22 @@ const outroAberto = () => vocabCtrl.isOpen()
   || guideCtrl.isOpen()
   || ['#missao', '#ficha', '#guia', '#fim', '#encomenda', '#descoberta', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 const overlayOpen = () => outroAberto() || transicao.cobrindo() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
-bindAudioLifecycle(window, document, () => saveState(ref.current))
+bindAudioLifecycle(window, document, () => { if (jogadorInteragiu) saveState(ref.current) })
+/** Salva e manda o espelho nativo já (o app Apple dispara `jogo:flush-dados` antes de suspender/fechar). */
+const descarregarDados = () => {
+  if (bot) return
+  if (jogadorInteragiu) saveState(ref.current)
+  storage.espelhar()
+  conta?.despachar()
+}
+window.addEventListener('jogo:flush-dados', descarregarDados)
+const descarregarEspelhoJa = () => storage.espelhar()
+// Depois do save do ciclo de vida do áudio (registrado antes): o espelho sai antes de o WebKit congelar os timers.
+window.addEventListener('pagehide', descarregarEspelhoJa)
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') descarregarEspelhoJa() })
 let dialogSince = 0
+/** Com quem a cena estava aberta no quadro anterior (para saber quando uma cena acabou de abrir). */
+let cenaAnterior: string | null = null
 /** Respostas dadas em cenas e capítulos concluídos viram evidência da conta (core/conversa/fontes.ts). */
 let capitulosVistos = 0
 let jogoColetado: Game | null = null
@@ -954,13 +1176,28 @@ declare global {
       openGuide: (tab?: GuideTab) => void
       /** Medição (#595): memória da GPU/cache e heap JS (quando o navegador expõe). */
       memory: () => { geometries: number; textures: number; programs: number; cacheModelos: number; heap: number | null; cenasVivas: number } | null
+      /** Telemetria mobile (#653/#664): ambiente, perfil de ativos, marcas, recursos/bytes, pausas, memória e ondas. */
+      perf: () => RelatorioPerfMobile
       /** Estado da tela de transição e da viagem (medição e testes automatizados). */
       transitionState: () => { estado: string; cidade: string | null; destino: string | null; visivel: boolean; medicoes: ReturnType<ReturnType<typeof createViagem>['medicoes']> }
       /** Viaja pelo fluxo real (mesmo caminho do painel da estação). */
       travelTo: (cityId: string) => Promise<boolean>
+      /** Ambiente do app Apple (#657): plataforma, perfil efetivo e inventário dos dados locais. */
+      appInfo: () => AmbienteApp & { perfilLeve: boolean; chavesLocais: string[] }
     }
   }
 }
+const lerMemoria = () => {
+  if (!activeView || !cenaViva) return null
+  const heap = (performance as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null
+  return { ...activeView.metricasMemoria(), heap, cenasVivas: viagem.cenasVivas() }
+}
+const medicao = createMedicaoMobile({
+  obterPerfilAssets: () => selecionarPerfilAssets(),
+  obterMemoria: lerMemoria,
+  obterOndas: () => (activeView && cenaViva ? activeView.estadoOndas() : null),
+  obterFallbackTexturas: () => estatisticasReducaoTexturas().total,
+})
 window.__fb = {
   game: () => ref.current,
   interior: () => ref.current?.state.interior ?? null,
@@ -970,25 +1207,26 @@ window.__fb = {
   showForecast,
   showEvidence,
   openGuide: tab => guideCtrl.open(tab),
-  memory: () => {
-    if (!activeView || !cenaViva) return null
-    const heap = (performance as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null
-    return { ...activeView.metricasMemoria(), heap, cenasVivas: viagem.cenasVivas() }
-  },
+  memory: lerMemoria,
+  perf: () => medicao.relatorio(),
   transitionState: () => ({
     estado: viagem.estado(), cidade: viagem.cidade(), destino: viagem.destino(),
     visivel: transicao.cobrindo(), medicoes: viagem.medicoes(),
   }),
   travelTo: to => viajarPara(to),
+  appInfo: () => ({ ...lerAmbienteApp(), perfilLeve: perfilLeve(), chavesLocais: [...CHAVES_DADOS_LOCAIS] }),
 }
 
 function startNewVisit(level: Level) {
   stopAudio()
+  jogadorInteragiu = true
   if (!bot) {
     saveState(ref.current)
     saved = resetCityVisit(saved, cityId)
     saved.level = level
     storage.save(saved)
+    saveAlteradoEm = Date.now()
+    conta?.saveMudou()
   }
   choiceReasons.clear()
   vocabCtrl.close()
@@ -1032,12 +1270,18 @@ function start(level: Level) {
       discoveries: bot ? undefined : saved.discoveries,
       interiors: bot ? undefined : saved.interiors?.[cityId],
       relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
+      posicao: bot ? undefined : saved.posicao,
       ultimaSessao: bot ? undefined : saved.ultimaSessao,
       now: Date.now(),
       convite: !bot,
     },
     rpg,
   )
+  // cada entrada encontra os moradores noutra fase da rotina (newGame → faseDeEntrada); o robô (?bot=1) usa a
+  // fase canônica (0) e `?semente=N` fixa a fase para reproduzir uma entrada
+  const sementeUrl = Number(new URLSearchParams(location.search).get('semente'))
+  if (bot) ref.current.state.rotinaFase = 0
+  else if (new URLSearchParams(location.search).has('semente') && Number.isFinite(sementeUrl)) ref.current.state.rotinaFase = sementeUrl >>> 0
   const flags = ref.current.state.flags
   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
     if (!flags.includes(flag)) flags.push(flag)
@@ -1048,7 +1292,7 @@ function start(level: Level) {
   hud.syncInitialChallenges(ref.current)
   lastEv = ref.current.state.events.length
   lastMemoryRevision = ref.current.state.memoryRevision
-  if (!bot) {
+  if (!bot && jogadorInteragiu) {
     saved.level = level
     saveState(ref.current)
   }
@@ -1064,7 +1308,13 @@ function start(level: Level) {
   if (!bot) showForecast()
 }
 
-void loadVoices()
+// Vozes online só sobem após a revelação da 1ª cena (nunca competem com a onda inicial nem bloqueiam entrada/offline).
+let vozesIniciadas = false
+function iniciarVozesPosRevelacao() {
+  if (vozesIniciadas) return
+  vozesIniciadas = true
+  setTimeout(() => { void loadVoices().catch(() => {}) }, 0)
+}
 function telaInicialOuJogo() {
   if (rotaConversa) {
     ;(document.querySelector('#inicio') as HTMLElement).hidden = true
@@ -1086,7 +1336,7 @@ function telaInicialOuJogo() {
     allDone: summary.allDone,
     hasProgress: summary.hasProgress,
     nextDestinationName: summary.destinations[0]?.name.split('·')[0].trim(),
-    onStart: start,
+    onStart: level => { jogadorInteragiu ||= !haviaSaveInicial || saved.level !== level; start(level) },
     onNewVisit: level => startNewVisit(level),
   })
 }
@@ -1149,6 +1399,7 @@ const viagem = createViagem<CenaCidade>({
   montar: montarCidade,
   aoSair: () => {
     cenaViva = false
+    conversaQuem = null
     ref.current = null
   },
   aoChegar: (id, cena) => {
@@ -1159,8 +1410,10 @@ const viagem = createViagem<CenaCidade>({
     document.title = city.name
     idle = newGame(city, cityMap, 'A1')
     resetStationPanel()
-    if (primeiraCena) telaInicialOuJogo()
-    else {
+    if (primeiraCena || manterTelaInicial) {
+      manterTelaInicial = false
+      telaInicialOuJogo()
+    } else {
       finished = false
       ;(document.querySelector('#inicio') as HTMLElement).hidden = true
       start(nivelDaViagem)
@@ -1169,29 +1422,45 @@ const viagem = createViagem<CenaCidade>({
       const u = new URL(location.href)
       u.searchParams.set('cidade', id)
       u.searchParams.set('nivel', nivelDaViagem)
-      history.pushState({ cidade: id }, '', u.toString())
+      // WebView com esquema próprio pode recusar pushState: a viagem segue sem mexer no endereço.
+      try { history.pushState({ cidade: id }, '', u.toString()) } catch { /* sem histórico */ }
     }
     empurrarUrl = true
     primeiraCena = false
     cena.view.resize()
     cenaViva = true
   },
-  tela: { mostrar: (d, o) => transicao.mostrar(d, o), progresso: p => transicao.progresso(p), erro: (m, o) => transicao.erro(m, o), esconder: () => transicao.esconder() },
+  tela: {
+    mostrar: (d, o) => transicao.mostrar(d, o),
+    progresso: p => transicao.progresso(p),
+    erro: (m, o) => transicao.erro(m, o),
+    esconder: () => {
+      transicao.esconder()
+      medicao.registrarRevelacao(cityId)
+      iniciarVozesPosRevelacao()
+    },
+  },
   limiteMs: 45_000,
 })
 
 /** Viagem pelo fluxo real; o relógio do jogo segue do ponto salvo (nenhum minuto a mais). */
-async function viajarPara(to: string, opts: { push?: boolean } = {}): Promise<boolean> {
+async function viajarPara(to: string, opts: { push?: boolean; daConta?: boolean } = {}): Promise<boolean> {
   if (!world.cities[to] || viagem.estado() === 'carregando') return false
   const g = ref.current
   if (g && to === g.city.id && cenaViva) return false
-  if (g) {
+  if (g && !opts.daConta) {
+    jogadorInteragiu = true
     nivelDaViagem = g.state.level
     saveState(g)
   }
   fecharTudo()
   empurrarUrl = opts.push !== false
-  return viagem.ir(to)
+  const ok = await viagem.ir(to)
+  if (ok) {
+    const m = viagem.medicoes().at(-1)
+    if (m) medicao.atualizarMedicaoViagem(m.destino, m.prontaMs, m.interacaoMs)
+  }
+  return ok
 }
 
 // Sair da página ou ir para o fundo: microfone e geração da conversa por voz param (o iOS não deixa o mic aberto à toa).
@@ -1209,7 +1478,7 @@ bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => {
   if (!bot && encerrarConversa(g)) stopAudio()
   setTarget(g, p)
 })
-const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
+const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen(), bot)
 const painel = createPainel({
   getGame: () => ref.current,
   frente: () => view.movement(0, 1),
@@ -1328,7 +1597,8 @@ som.onclick = () => {
 
 let last = performance.now()
 function frame(now: number) {
-  const frameDt = Math.min(0.25, Math.max(0, (now - last) / 1000))
+  const rawFrameMs = Math.max(0, now - last)
+  const frameDt = Math.min(0.25, rawFrameMs / 1000)
   last = now
   const g = ref.current
   // entre descartar uma cidade e o 1º quadro da outra não há cena: a transição cobre e o jogo espera
@@ -1337,7 +1607,10 @@ function frame(now: number) {
     requestAnimationFrame(frame)
     return
   }
+  medicao.registrarQuadro(rawFrameMs)
   if (g) {
+    const posAntesX = g.state.player.x
+    const posAntesZ = g.state.player.z
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
     // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
@@ -1360,20 +1633,46 @@ function frame(now: number) {
       step(g, dt)
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
-    if (conversa && g.state.phase === 'dialogo' && g.state.talking && conversa.temFicha(g.state.talking) && substituiCena(g, g.state.talking) && !conversa.aberta()) {
-      const quem = g.state.talking
+    if (Math.hypot(g.state.player.x - posAntesX, g.state.player.z - posAntesZ) > 1e-4) {
+      jogadorInteragiu = true
+      medicao.registrarPrimeiroPasso(g.city.id)
+    }
+    const pontoHug = g.map.anchors.hug
+    const pontoLena = g.map.anchors.lena
+    if (pontoHug && dist(g.state.player, pontoHug) <= 6) medicao.registrarRegiao('frau-hug')
+    if (pontoLena && g.map.water && g.map.water.length >= 2 && (distToPath(g.state.player, g.map.water) <= 3.5 || dist(g.state.player, pontoLena) <= 6)) {
+      medicao.registrarRegiao('baechle')
+    }
+    // Ficha derivada decide só na abertura da cena (depois da primeira resposta ela já conta como respondida hoje).
+    const emCena = g.state.phase === 'dialogo' ? g.state.talking : null
+    const abriuAgora = emCena !== cenaAnterior
+    cenaAnterior = emCena
+    if (conversa && emCena && conversa.temFicha(emCena) && (abriuAgora || !conversa.derivada(emCena)) && substituiCena(g, emCena, conversa.derivada(emCena)) && !conversa.aberta()) {
+      const quem = emCena
       encerrarConversa(g)
       g.state.bubble = null
       stopAudio()
+      conversaQuem = quem
       void conversa.abrir(quem)
     }
     // Morador com história (Freiburg): conversa livre só quando nenhum capítulo dele está pendente na rua.
-    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, conversa.temFicha) : null
-    if (conversa && livre) {
-      g.state.closedNear = livre
+    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, npc => Boolean(conversa?.temFicha(npc)) && !conversa?.derivada(npc)) : null
+    // Ficha derivada: a cena vem primeiro; sem cena, a conversa livre convida (💬) como as cenas, ou abre se o jogador ia até ele.
+    const derivado = conversa && !livre && !conversa.aberta() && !overlayOpen() ? conversaLivreDerivada(g, conversa.derivada) : null
+    if (derivado && !derivado.abrir) g.state.convite ??= { quem: derivado.npc, node: '', flags: [], livre: true }
+    const aceito = g.state.conviteLivreAceito
+    g.state.conviteLivreAceito = null
+    const abrirCom = livre ?? (derivado?.abrir ? derivado.npc : null) ?? (aceito && conversa?.temFicha(aceito) ? aceito : null)
+    if (conversa && abrirCom) {
+      g.state.closedNear = abrirCom
+      g.state.convite = null
       stopAudio()
-      void conversa.abrir(livre)
+      conversaQuem = abrirCom
+      void conversa.abrir(abrirCom)
     }
+    // conversa livre aberta: o morador abordado para (relógio da rotina pausado) e fica de frente para o jogador;
+    // ao fechar, retoma do mesmo ponto (npcPausa em game.ts)
+    g.state.conversaCom = conversa?.aberta() ? conversaQuem : null
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)
@@ -1385,11 +1684,23 @@ function frame(now: number) {
     if (window.__fb.frames % 30 === 0) atualizarBadgeGuia()
     if (window.__fb.frames % 3 === 0) minimap(g)
     painel.update(g, window.__fb.frames)
-    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { jogadorInteragiu = true; lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+    aplicarPendenteDaConta()
   } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
 // 1ª cena também passa pelo preparo: nada aparece antes de pronta + 1º quadro
-void viagem.ir(cityId, null)
+conta?.aoAbrir()
+void viagem.ir(cityId, null).then(ok => {
+  if (!ok) return
+  const m = viagem.medicoes().at(-1)
+  if (m) medicao.atualizarMedicaoViagem(m.destino, m.prontaMs, m.interacaoMs)
+  if (cidadeAlvoDaConta && cidadeAlvoDaConta !== cityId && !ref.current && !cidadeDaUrl(params)) {
+    const alvo = cidadeAlvoDaConta
+    cidadeAlvoDaConta = null
+    manterTelaInicial = true
+    void viajarPara(alvo, { push: false, daConta: true })
+  }
+})

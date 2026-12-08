@@ -49,6 +49,7 @@ export function lerResposta(texto: string): RespostaNpc | null {
     assunto: str(o.assunto, 40),
     acao: o.acao === 'oferecer_item' || o.acao === 'despedir' ? o.acao : 'nenhuma',
     item: str(o.item, 40),
+    resolveu: textos(o.resolveu, 4),
   }
   return r.fala.length ? r : null
 }

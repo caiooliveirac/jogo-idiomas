@@ -3,6 +3,8 @@ import { agoraJogo } from '../core/tempo.ts'
 import * as THREE from 'three'
 import type { OrderSceneProp } from '../core/encomendas.ts'
 import type { Game, State as GameState } from '../core/game.ts'
+import { interlocutor, npcRotina } from '../core/game.ts'
+import type { EstadoRotina } from '../core/ronda.ts'
 import { isBlocked, type MapData } from '../core/map.ts'
 import type { CityContent, Vec } from '../core/types.ts'
 
@@ -16,14 +18,14 @@ import { person, updatePlayer } from './person.ts'
 import { animador, type Animar } from './animador.ts'
 import { bicicleta, ciclista, medidas, type Bicicleta, type Ciclista } from './bicicleta.ts'
 import { novaAcao, type EstadoAcao } from '../core/acao.ts'
-import { cenaMultidao } from './multidao.ts'
+import { alcance, cenaMultidao } from './multidao.ts'
 import { vivacidade, jeitos, type Vivacidade } from './vivacidade.ts'
 import { criarCorrenteza, type PoseAtividadeNpc } from './atividade-correnteza.ts'
 import {
   atividadeVisual, detalheFachadaDe, multidaoDoMapa, npcsVisuais, objetoMaoDe,
   orientacaoInicial, poseAtividadeNpc, workClock,
 } from './pacote.ts'
-import { comportamento, sementeDe, type Gesto } from '../core/comportamento.ts'
+import { comportamento, sementeDe, type Gesto, type Perfil } from '../core/comportamento.ts'
 import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
 import { streetCamera } from './camera.ts'
 import * as ambienteMod from './ambiente.ts'
@@ -34,6 +36,7 @@ import { machiya, telhadoJapones, templo, torii } from './japao.ts'
 import { arcoCairo, casaCairo, mesquita } from './egito.ts'
 import { aplicarDirecao } from './rtl.ts'
 import { lojaXian, mesquitaXian, paifang, quiosque, telhadoChines, torreTambor } from './china.ts'
+import { casaGeorgiana, galeriaDublin, ponteDublin, porticoDublin, pubDublin, torreDublin } from './irlanda.ts'
 import { bordasDaAgua, espumaBordas } from './espuma.ts'
 import * as modeloMod from './modelo.ts'
 import {
@@ -48,8 +51,14 @@ import {
   type OpcoesCarregar,
 } from './modelo.ts'
 import { montarEstacoes } from './estacao.ts'
-import { filaGpu, perfilLeve, texturasDe } from './gpu.ts'
+import { filaGpu, perfilLeve, texturasDe, type FilaGpu } from './gpu.ts'
 import { criarErroAborto, descartarArvore, ehErroAborto } from './descarte.ts'
+import {
+  planejarOndasCidade,
+  candidatasIncrementais,
+  priorizarPendentes,
+  type OpcoesOndasCarga,
+} from '../core/ondas-carga.ts'
 
 /** Lê um export opcional sem disparar erro em mocks enxutos de testes antigos (Vitest lança no trap `get`). */
 function exportOpcional<T>(mod: object, chave: string): T | undefined {
@@ -71,7 +80,6 @@ import {
   type InteriorBuildOptions,
   type InteriorDef,
 } from './interior.ts'
-import { ronda } from '../core/ronda.ts'
 
 /** Gira devagar até o ângulo alvo pelo menor caminho (sem estalo de 180°). */
 function virar(o: THREE.Object3D, alvo: number, dt: number, taxa = 8) {
@@ -105,6 +113,23 @@ export interface SceneMemoryMetrics {
   cacheModelos: number
 }
 
+export interface ContagemOnda {
+  prontos: number
+  total: number
+  carregando: number
+  falhas: number
+  concluida: boolean
+}
+
+export interface EstadoOndasView {
+  inicial: ContagemOnda
+  corredor: ContagemOnda
+  resto: ContagemOnda
+  /** Bonecos geométricos provisórios de personagens com `.glb` atualmente visíveis (sempre 0). */
+  provisoriosVisiveis: number
+  multidaoIniciada: boolean
+}
+
 export interface CreateViewOptions {
   /** Reutiliza um WebGLRenderer único entre cidades (não descartado por `view.dispose()`). */
   renderer?: THREE.WebGLRenderer
@@ -116,6 +141,8 @@ export interface CreateViewOptions {
   signal?: AbortSignal
   /** Quando true (padrão), falhas de rede em assets críticos rejeitam `view.ready`. */
   aguardarCriticos?: boolean
+  /** Quando false, desativa o fatiamento em ondas e carrega toda a cidade na onda inicial (padrão: true). */
+  ondas?: boolean
   /** Modelos extras a manter no cache ao descartar esta cidade (ex.: assets já conhecidos do destino). */
   manterNoCacheAoDescartar?: Iterable<string>
 }
@@ -134,6 +161,40 @@ export const MODELOS_COMPARTILHADOS: ReadonlySet<string> = new Set([
 
 /** Texturas já inicializadas por instância de WebGLRenderer (evita re-upload redundante em recarga quente). */
 const texturasNaGpuPorRenderer = new WeakMap<THREE.WebGLRenderer, WeakSet<THREE.Texture>>()
+
+/** Clipes efetivamente usados por um papel (evita transferir dezenas de clipes ociosos por NPC). */
+function clipesDoPapel(papel?: Papel, extras?: readonly string[]): string[] | undefined {
+  if (!papel) return undefined
+  const lista = [...Object.values(papel.gestos).flat(), ...(extras ?? [])]
+  return lista.length ? [...new Set(lista)] : undefined
+}
+
+const GESTOS_LOCOMOCAO: readonly Gesto[] = ['andar', 'correr', 'apressado', 'saltitar', 'carregar']
+function clipesLocomocaoDoPapel(papel?: Papel): string[] {
+  if (!papel) return []
+  return [...new Set(GESTOS_LOCOMOCAO.flatMap(g => papel.gestos[g] ?? []))]
+}
+
+function opcoesPlanoOndas(forcarTudoInicial = false): OpcoesOndasCarga {
+  return {
+    forcarTudoInicial,
+    modelosHeroi: [elenco.heroi.modelo, ...elenco.heroi.clipes],
+    resolverModeloEstacao: id => ESTACOES_VISUAIS[id]?.modelo,
+    resolverModelosNpc: n => {
+      if (!n.modelo) return []
+      const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
+      const out = [papel?.modelo ?? n.modelo, ...(papel?.clipes ?? [])]
+      const mao = objetoMaoDe(n)
+      if (mao) out.push(mao.nome)
+      return out
+    },
+  }
+}
+
+/** Modelos .glb necessários apenas para a onda inicial (1º enquadramento) de uma cidade. */
+export function modelosIniciaisDaCidade(map: MapData, city: CityContent): Set<string> {
+  return new Set(planejarOndasCidade(map, city, opcoesPlanoOndas(false)).modelosPorOnda.inicial)
+}
 
 /** Lista determinística de todos os modelos .glb críticos necessários para exibir uma cidade sem pop-in. */
 export function modelosCriticosDaCidade(map: MapData, city: CityContent): Set<string> {
@@ -174,6 +235,8 @@ export interface View {
   dispose(manterModelos?: ReadonlySet<string>, manterTexturas?: ReadonlySet<string>): string[]
   /** Métricas instantâneas de GPU (`renderer.info.memory`) e cache de modelos GLB. */
   metricasMemoria(): SceneMemoryMetrics
+  /** Estado leve das 3 ondas de carregamento e auditoria de bonecos provisórios visíveis (sempre 0). */
+  estadoOndas(): EstadoOndasView
   draw(g: Game, dt: number): void
   referenceFrame(): { fraction: number; visible: boolean }
   orbit(dx: number, dy: number): void
@@ -187,6 +250,8 @@ export interface View {
   duracaoGesto(g: Gesto): number | undefined
   /** quantos figurantes estão animando agora */
   multidao(): number
+  /** personagens com pose/animação rodando no último quadro da rua (recorte mobile por distância) */
+  animando(): { moradores: number; figurantes: number; total: number }
   /** onde cada morador com fala está desenhado agora (para minimapa e HUD) */
   moradores(): { id: string; pos: Vec }[]
   /** ações do herói (src/core/acao.ts), atualizadas pelo main antes de desenhar */
@@ -211,6 +276,19 @@ function solidMesh(v: Solid, mat: THREE.Material) {
 
 /** Esconde todo o desenho simples (greybox) de um prédio quando o modelo pintado (.glb) chega pelo `name`:
  * malhas, instâncias (muxarabi, platibanda) e subgrupos (minarete). Os objetos continuam na cena (picking/oclusão). */
+/** Perfil de quem não tem papel no elenco (boneco simples): respira, olha em volta, cumprimenta, conversa. */
+const PERFIL_SIMPLES: Perfil = {
+  ocioso: [
+    { gesto: 'ocioso', dur: [3, 6], peso: 3 }, { gesto: 'olhar', dur: [2, 4], peso: 2 },
+    { gesto: 'cocar', dur: [1.5, 2.5], peso: 1 }, { gesto: 'telefone', dur: [3, 5], peso: 1 },
+  ],
+  conversa: ['falar', 'ouvir', 'concordar'],
+  cumprimento: ['acenar'],
+  andar: ['andar'],
+  raioNotar: 4,
+  intervaloCumprimento: 25,
+}
+
 export function esconderDesenho(grupo: THREE.Object3D) {
   grupo.traverse(x => { if (x !== grupo && !(x as THREE.Group).isGroup) x.visible = false })
 }
@@ -675,6 +753,8 @@ export function createView(
   const aguardarCriticos = opts?.aguardarCriticos ?? true
   const opcoesCarga: OpcoesCarregar = { obrigatorio: aguardarCriticos, signal: internoCtrl.signal }
   const opcoesTextura = { obrigatorio: aguardarCriticos, signal: internoCtrl.signal }
+  const opcoesIncremental: OpcoesCarregar = { obrigatorio: false, signal: internoCtrl.signal, fatiarRetarget: true }
+  const opcoesTexturaIncremental = { obrigatorio: false, signal: internoCtrl.signal }
 
   const emCacheFn = exportOpcional<typeof modeloMod.emCache>(modeloMod, 'emCache')
   const estatisticasCacheFn = exportOpcional<typeof modeloMod.estatisticasCache>(modeloMod, 'estatisticasCache')
@@ -685,10 +765,14 @@ export function createView(
   const prepararMaterialAguaFn = exportOpcional<typeof ambienteMod.prepararMaterialAgua>(ambienteMod, 'prepararMaterialAgua')
   const descartarTexturasExcetoFn = exportOpcional<typeof ambienteMod.descartarTexturasExceto>(ambienteMod, 'descartarTexturasExceto')
   const texturasAguaConst = exportOpcional<typeof ambienteMod.TEXTURAS_AGUA>(ambienteMod, 'TEXTURAS_AGUA')
+  const urlsTexturasAguaFn = exportOpcional<typeof ambienteMod.urlsTexturasAgua>(ambienteMod, 'urlsTexturasAgua')
 
-  // Verifica cache quente ANTES de disparar qualquer carregamento assíncrono.
-  const modelosCriticos = [...modelosCriticosDaCidade(map, city)]
-  const modelosQuentes = typeof emCacheFn === 'function' ? modelosCriticos.every(n => emCacheFn(n)) : false
+  // Planejamento espacial em 3 ondas ('inicial' | 'corredor' | 'resto'): apenas a onda 'inicial' bloqueia `view.ready`.
+  const planoOndas = planejarOndasCidade(map, city, opcoesPlanoOndas(opts.ondas === false))
+  const modelosIniciais = [...planoOndas.modelosPorOnda.inicial]
+
+  // Verifica cache quente da onda inicial ANTES de disparar qualquer carregamento assíncrono.
+  const modelosQuentes = typeof emCacheFn === 'function' ? modelosIniciais.every(n => emCacheFn(n)) : false
   let todasTexturasQuentes = true
 
   type EtapaRastreada = 'mapa' | 'texturas' | 'geometria' | 'personagens' | 'gpu'
@@ -697,6 +781,18 @@ export function createView(
   const registrarTarefa = (etapa: EtapaRastreada, promessa: Promise<unknown>) => {
     pendentes[etapa]++
     tarefas.push({ etapa, promessa })
+  }
+
+  interface TarefaIncremental {
+    id: string
+    onda: 'corredor' | 'resto'
+    pos: Vec
+    estado: 'pendente' | 'carregando' | 'pronta' | 'falha'
+    executar: () => Promise<void>
+  }
+  const tarefasIncrementais: TarefaIncremental[] = []
+  const registrarIncremental = (id: string, onda: 'corredor' | 'resto', pos: Vec, executar: () => Promise<void>) => {
+    tarefasIncrementais.push({ id, onda, pos, estado: 'pendente', executar })
   }
 
   let disposed = false
@@ -727,13 +823,32 @@ export function createView(
   const amb = montarAmbiente(renderer, scene, streetRoot, rig.camera, streetFog, streetBg, map.ambiente)
   // medição de nitidez (scripts/nitidez.mjs): resolução real do alvo e passes em uso
   ;(globalThis as { __ambiente?: unknown }).__ambiente = amb
-  // celular: cada modelo sobe para a GPU e compila o shader num quadro só dele, antes de entrar (gpu.ts)
-  // e o que está fora da tela não é desenhado (modelo.ts, usarRecorte)
-  let preparoGpuLocal: ((o: THREE.Object3D) => Promise<void>) | null = null
+  // celular: enquanto #transicao cobre a tela (onda inicial), prepara em modo 'lote' sem dormir rAF por textura;
+  // após a revelação, alterna para 'suave' (1 textura + 1 compileAsync por quadro) nas ondas incrementais.
+  let preparoGpuLocal: FilaGpu | null = null
   if (leve) {
-    preparoGpuLocal = filaGpu(renderer, rig.camera, scene, ajustarMateriais)
+    preparoGpuLocal = filaGpu(renderer, rig.camera, scene, ajustarMateriais, { modoInicial: 'lote' })
     if (typeof usarPreparoGpu === 'function') usarPreparoGpu(preparoGpuLocal)
     if (typeof usarRecorte === 'function') usarRecorte(true)
+  }
+
+  const subirTexturaGpu = (t: THREE.Texture) => {
+    if (typeof renderer.initTexture !== 'function') return
+    let vistas = texturasNaGpuPorRenderer.get(renderer)
+    if (!vistas) { vistas = new WeakSet(); texturasNaGpuPorRenderer.set(renderer, vistas) }
+    if (vistas.has(t)) return
+    renderer.initTexture(t)
+    vistas.add(t)
+  }
+
+  const prepararIncrementalGpu = async (obj: THREE.Object3D) => {
+    if (disposed || internoCtrl.signal.aborted) return
+    // No perfil mobile, `preparoGpuLocal` (em modo 'suave') já fez initTexture + compileAsync dentro de modelo.ts.
+    if (leve) return
+    for (const t of texturasDe(obj)) subirTexturaGpu(t)
+    if (typeof renderer.compileAsync === 'function') {
+      await renderer.compileAsync(obj, rig.camera, scene).catch(() => {})
+    }
   }
   // a cidade não acaba na borda: casario ao longe, campo, morros pintados e estrelas (horizonte.ts)
   const horizonte = montarHorizonte(map, streetRoot)
@@ -789,6 +904,8 @@ export function createView(
       paifang(o, g) // arco: só os pilares (entrada.ts), sem parede
     } else if (o.kind === 'quiosque') {
       quiosque(o, g) // balcão e pilares abertos, sem parede
+    } else if (o.kind === 'ponte-dublin') {
+      ponteDublin(o, g) // Ha'penny Bridge: só os guarda-corpos bloqueiam (entrada.ts), tabuleiro livre
     } else if (o.kind === 'barraca') {
       const table = new THREE.Mesh(new THREE.BoxGeometry(o.w, 0.9, o.d * 0.7), new THREE.MeshStandardMaterial({ color: '#8b6a4a' }))
       table.position.set(o.x, 0.45, o.z); table.castShadow = true; g.add(table)
@@ -821,6 +938,16 @@ export function createView(
         const telhado = telhadoChines(o.w, o.d, Math.min(o.w, o.d) * 0.24, o.roof ?? '#343a40', 0.85)
         telhado.position.set(o.x, height, o.z); g.add(telhado)
         if (o.kind === 'loja-xian') lojaXian(o, g)
+      } else if (o.kind === 'georgiana') {
+        casaGeorgiana(o, g)
+      } else if (o.kind === 'pub-dublin') {
+        pubDublin(o, g)
+      } else if (o.kind === 'portico-dublin') {
+        porticoDublin(o, g)
+      } else if (o.kind === 'torre-dublin') {
+        torreDublin(o, g)
+      } else if (o.kind === 'galeria-dublin') {
+        galeriaDublin(o, g)
       } else if (o.kind === 'muenster' && height > 20) {
         const spire = new THREE.Mesh(new THREE.ConeGeometry(o.w * 0.55, 14, 8), new THREE.MeshStandardMaterial({ color: o.color, flatShading: true }))
         spire.position.set(o.x, height + 7, o.z); spire.castShadow = true; g.add(spire)
@@ -868,12 +995,28 @@ export function createView(
         }
         const pretzel = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.12, 8, 20), new THREE.MeshStandardMaterial({ color: '#c08a2a', metalness: 0.4 }))
         pretzel.position.set(o.x + o.w / 2 - 0.3, 3.9, front - 0.6); pretzel.rotation.y = Math.PI / 2; g.add(pretzel)
-        const pHug = Promise.all([
-          objeto('hug_brezel', 0.3, opcoesCarga),
-          objeto('baker_basket', 0.6, opcoesCarga),
-          objeto('hug_brezel', 0.95, opcoesCarga),
-        ]).then(([brezel, cesto, emblema]) => {
-          if (disposed || internoCtrl.signal.aborted || !brezel || !cesto || !emblema) return
+        const carregarPropsHug = (cfg: OpcoesCarregar, incremental: boolean) => Promise.all([
+          objeto('hug_brezel', 0.3, cfg),
+          objeto('baker_basket', 0.6, cfg),
+          objeto('hug_brezel', 0.95, cfg),
+        ]).then(async ([brezel, cesto, emblema]) => {
+          if (disposed || internoCtrl.signal.aborted || !brezel || !cesto || !emblema) {
+            if (brezel) descartarArvore(brezel, { ignorarCompartilhados: true })
+            if (cesto) descartarArvore(cesto, { ignorarCompartilhados: true })
+            if (emblema) descartarArvore(emblema, { ignorarCompartilhados: true })
+            return
+          }
+          if (incremental) {
+            await prepararIncrementalGpu(brezel)
+            await prepararIncrementalGpu(cesto)
+            await prepararIncrementalGpu(emblema)
+            if (disposed || internoCtrl.signal.aborted) {
+              descartarArvore(brezel, { ignorarCompartilhados: true })
+              descartarArvore(cesto, { ignorarCompartilhados: true })
+              descartarArvore(emblema, { ignorarCompartilhados: true })
+              return
+            }
+          }
           for (const p of provisorio) p.visible = false
           pretzel.visible = false
           // Brezeln de pé nas prateleiras da vitrine, de frente para a rua, cada uma um pouco girada
@@ -890,7 +1033,9 @@ export function createView(
           // Brezel dourada pendurada como emblema da padaria
           emblema.position.set(o.x + o.w / 2 - 0.3, 3.45, front - 0.6); emblema.rotation.y = Math.PI / 2; g.add(emblema)
         })
-        registrarTarefa('geometria', pHug)
+        const ondaHug = planoOndas.hugProps.get(o) ?? 'inicial'
+        if (ondaHug === 'inicial') registrarTarefa('geometria', carregarPropsHug(opcoesCarga, false))
+        else registrarIncremental(`hug-props:${o.x},${o.z}`, ondaHug, { x: o.x, z: o.z }, () => carregarPropsHug(opcoesIncremental, true))
       }
       if (detalhe === 'arcadas') {
         for (let i = 0; i < 4; i++) {
@@ -905,34 +1050,65 @@ export function createView(
   for (const o of map.boxes) {
     if (!o.modelo) continue
     const a = o.modelo.area ?? o
-    const pMarco = marco(o.modelo.nome, a.x, a.z, a.w, a.d, o.modelo.giro, opcoesCarga).then(m => {
-      if (disposed || internoCtrl.signal.aborted || !m) return
-      const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
-      for (const grupo of grupos) esconderDesenho(grupo)
-      streetRoot.add(m)
-    })
-    registrarTarefa('geometria', pMarco)
+    const modeloBox = o.modelo
+    const carregarMarco = (cfg: OpcoesCarregar, incremental: boolean) =>
+      marco(modeloBox.nome, a.x, a.z, a.w, a.d, modeloBox.giro, cfg).then(async m => {
+        if (disposed || internoCtrl.signal.aborted || !m) {
+          if (m) descartarArvore(m, { ignorarCompartilhados: true })
+          return
+        }
+        if (incremental) {
+          await prepararIncrementalGpu(m)
+          if (disposed || internoCtrl.signal.aborted) { descartarArvore(m, { ignorarCompartilhados: true }); return }
+        }
+        const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
+        for (const grupo of grupos) esconderDesenho(grupo)
+        streetRoot.add(m)
+      })
+    const ondaBox = planoOndas.boxModelo.get(o) ?? 'inicial'
+    if (ondaBox === 'inicial') registrarTarefa('geometria', carregarMarco(opcoesCarga, false))
+    else registrarIncremental(`box:${modeloBox.nome}:${a.x},${a.z}`, ondaBox, { x: a.x, z: a.z }, () => carregarMarco(opcoesIncremental, true))
   }
 
   // Mosaicos de seixos no chão diante das lojas (textura plana, sem custo de modelo)
   const carregaTex = new THREE.TextureLoader()
   for (const m of map.mosaicos ?? []) {
     const url = `${import.meta.env.BASE_URL}texturas/mosaico_${m.tipo}.jpg`
-    let texMosaico: THREE.Texture
-    if (typeof carregarTexturaComCargaFn === 'function') {
-      const r = carregarTexturaComCargaFn(url, { ...opcoesTextura, carregador: carregaTex })
-      texMosaico = r.textura
-      if (!r.emCache) todasTexturasQuentes = false
-      registrarTarefa('texturas', r.pronto)
-    } else {
-      texMosaico = carregaTex.load(url)
-      registrarTarefa('texturas', Promise.resolve(texMosaico))
-    }
-    texMosaico.colorSpace = THREE.SRGBColorSpace; texMosaico.anisotropy = 8
     const lado = m.lado ?? 1.2
-    const placa = new THREE.Mesh(new THREE.PlaneGeometry(lado, lado), new THREE.MeshStandardMaterial({ map: texMosaico, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
-    placa.rotation.x = -Math.PI / 2; placa.position.set(m.at.x, 0.012, m.at.z); placa.receiveShadow = true
-    streetRoot.add(placa)
+    const ondaMosaico = planoOndas.mosaico.get(m) ?? 'inicial'
+    const montarPlaca = (texMosaico: THREE.Texture) => {
+      texMosaico.colorSpace = THREE.SRGBColorSpace; texMosaico.anisotropy = 8
+      const placa = new THREE.Mesh(new THREE.PlaneGeometry(lado, lado), new THREE.MeshStandardMaterial({ map: texMosaico, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }))
+      placa.rotation.x = -Math.PI / 2; placa.position.set(m.at.x, 0.012, m.at.z); placa.receiveShadow = true
+      streetRoot.add(placa)
+    }
+    if (ondaMosaico === 'inicial') {
+      let texMosaico: THREE.Texture
+      if (typeof carregarTexturaComCargaFn === 'function') {
+        const r = carregarTexturaComCargaFn(url, { ...opcoesTextura, carregador: carregaTex })
+        texMosaico = r.textura
+        if (!r.emCache) todasTexturasQuentes = false
+        registrarTarefa('texturas', r.pronto)
+      } else {
+        texMosaico = carregaTex.load(url)
+        registrarTarefa('texturas', Promise.resolve(texMosaico))
+      }
+      montarPlaca(texMosaico)
+    } else {
+      registrarIncremental(`mosaico:${m.tipo}:${m.at.x},${m.at.z}`, ondaMosaico, m.at, async () => {
+        if (disposed || internoCtrl.signal.aborted) return
+        let texMosaico: THREE.Texture
+        if (typeof carregarTexturaComCargaFn === 'function') {
+          const r = carregarTexturaComCargaFn(url, { ...opcoesTexturaIncremental, carregador: carregaTex })
+          texMosaico = await r.pronto
+        } else {
+          texMosaico = carregaTex.load(url)
+        }
+        if (disposed || internoCtrl.signal.aborted) { texMosaico.dispose?.(); return }
+        subirTexturaGpu(texMosaico)
+        montarPlaca(texMosaico)
+      })
+    }
   }
 
   const promessasAgua: Promise<unknown>[] = []
@@ -981,30 +1157,61 @@ export function createView(
   }
   // Enfeites pintados (letreiros, ponte, crocodilo, bonde, cucos, gárgula)
   for (const e of map.enfeites ?? []) {
-    const pEnfeite = marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro, opcoesCarga).then(m => {
-      if (disposed || internoCtrl.signal.aborted || !m) return
-      m.position.y = e.y ?? 0; streetRoot.add(m)
-    })
-    registrarTarefa('geometria', pEnfeite)
+    const carregarEnfeite = (cfg: OpcoesCarregar, incremental: boolean) =>
+      marco(e.nome, e.at.x, e.at.z, e.tamanho, e.tamanho, e.giro, cfg).then(async m => {
+        if (disposed || internoCtrl.signal.aborted || !m) {
+          if (m) descartarArvore(m, { ignorarCompartilhados: true })
+          return
+        }
+        if (incremental) {
+          await prepararIncrementalGpu(m)
+          if (disposed || internoCtrl.signal.aborted) { descartarArvore(m, { ignorarCompartilhados: true }); return }
+        }
+        m.position.y = e.y ?? 0; streetRoot.add(m)
+      })
+    const ondaEnfeite = planoOndas.enfeite.get(e) ?? 'inicial'
+    if (ondaEnfeite === 'inicial') registrarTarefa('geometria', carregarEnfeite(opcoesCarga, false))
+    else registrarIncremental(`enfeite:${e.nome}:${e.at.x},${e.at.z}`, ondaEnfeite, e.at, () => carregarEnfeite(opcoesIncremental, true))
   }
 
   // Casario do kit: a caixa simples só some quando TODAS as casas da fileira chegaram
-  const porCaixa = new Map<object, ReturnType<typeof casario>>()
+  const porCaixa = new Map<MapData['boxes'][number], ReturnType<typeof casario>>()
   const acoplamentosCasario: Promise<void>[] = []
   for (const v of casario(map)) porCaixa.set(v.box, [...(porCaixa.get(v.box) ?? []), v])
   for (const [caixa, vagas] of porCaixa) {
-    const promessasVagas = vagas.map(v => {
-      const pCasa = casaNaVaga(v, giroPara(v.frente), opcoesCarga)
-      registrarTarefa('geometria', pCasa)
-      return pCasa
-    })
-    const pAcoplar = Promise.all(promessasVagas).then(casas => {
-      if (disposed || internoCtrl.signal.aborted || casas.some(c => !c)) return
-      desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
-      for (const c of casas) streetRoot.add(c!)
-    })
-    pAcoplar.catch(() => { /* rejeição já tratada em `ready` via `promessasVagas` */ })
-    acoplamentosCasario.push(pAcoplar)
+    const ondaCasario = planoOndas.casarioCaixa.get(caixa) ?? 'inicial'
+    if (ondaCasario === 'inicial') {
+      const promessasVagas = vagas.map(v => {
+        const pCasa = casaNaVaga(v, giroPara(v.frente), opcoesCarga)
+        registrarTarefa('geometria', pCasa)
+        return pCasa
+      })
+      const pAcoplar = Promise.all(promessasVagas).then(casas => {
+        if (disposed || internoCtrl.signal.aborted || casas.some(c => !c)) {
+          for (const c of casas) if (c) descartarArvore(c, { ignorarCompartilhados: true })
+          return
+        }
+        desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+        for (const c of casas) streetRoot.add(c!)
+      })
+      pAcoplar.catch(() => { /* rejeição já tratada em `ready` via `promessasVagas` */ })
+      acoplamentosCasario.push(pAcoplar)
+    } else {
+      registrarIncremental(`casario:${caixa.x},${caixa.z}`, ondaCasario, { x: caixa.x, z: caixa.z }, async () => {
+        const casas = await Promise.all(vagas.map(v => casaNaVaga(v, giroPara(v.frente), opcoesIncremental)))
+        if (disposed || internoCtrl.signal.aborted || casas.some(c => !c)) {
+          for (const c of casas) if (c) descartarArvore(c, { ignorarCompartilhados: true })
+          return
+        }
+        for (const c of casas) await prepararIncrementalGpu(c!)
+        if (disposed || internoCtrl.signal.aborted) {
+          for (const c of casas) descartarArvore(c!, { ignorarCompartilhados: true })
+          return
+        }
+        desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
+        for (const c of casas) streetRoot.add(c!)
+      })
+    }
   }
 
   for (const p of map.props) {
@@ -1020,11 +1227,22 @@ export function createView(
       col.position.set(p.x, 1.3, p.z); col.castShadow = true; streetRoot.add(col)
       if (p.modelo) {
         const r = (p.r ?? 1) + 0.6
-        const pFonte = marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro, opcoesCarga).then(m => {
-          if (disposed || internoCtrl.signal.aborted || !m) return
-          basin.visible = col.visible = false; streetRoot.add(m)
-        })
-        registrarTarefa('geometria', pFonte)
+        const modFonte = p.modelo
+        const carregarFonte = (cfg: OpcoesCarregar, incremental: boolean) =>
+          marco(modFonte.nome, p.x, p.z, r * 2, r * 2, modFonte.giro, cfg).then(async m => {
+            if (disposed || internoCtrl.signal.aborted || !m) {
+              if (m) descartarArvore(m, { ignorarCompartilhados: true })
+              return
+            }
+            if (incremental) {
+              await prepararIncrementalGpu(m)
+              if (disposed || internoCtrl.signal.aborted) { descartarArvore(m, { ignorarCompartilhados: true }); return }
+            }
+            basin.visible = col.visible = false; streetRoot.add(m)
+          })
+        const ondaFonte = planoOndas.propModelo.get(p) ?? 'inicial'
+        if (ondaFonte === 'inicial') registrarTarefa('geometria', carregarFonte(opcoesCarga, false))
+        else registrarIncremental(`prop:${modFonte.nome}:${p.x},${p.z}`, ondaFonte, { x: p.x, z: p.z }, () => carregarFonte(opcoesIncremental, true))
       }
     } else if (p.kind === 'banco') {
       const wood = new THREE.MeshStandardMaterial({ color: '#84603e' })
@@ -1040,19 +1258,42 @@ export function createView(
     }
     if (p.kind !== 'fonte' && p.modelo) {
       const r = (p.r ?? 1) + 0.6
-      const pProp = marco(p.modelo.nome, p.x, p.z, r * 2, r * 2, p.modelo.giro, opcoesCarga).then(m => {
-        if (disposed || internoCtrl.signal.aborted || !m) return
-        streetRoot.add(m)
-      })
-      registrarTarefa('geometria', pProp)
+      const modProp = p.modelo
+      const carregarProp = (cfg: OpcoesCarregar, incremental: boolean) =>
+        marco(modProp.nome, p.x, p.z, r * 2, r * 2, modProp.giro, cfg).then(async m => {
+          if (disposed || internoCtrl.signal.aborted || !m) {
+            if (m) descartarArvore(m, { ignorarCompartilhados: true })
+            return
+          }
+          if (incremental) {
+            await prepararIncrementalGpu(m)
+            if (disposed || internoCtrl.signal.aborted) { descartarArvore(m, { ignorarCompartilhados: true }); return }
+          }
+          streetRoot.add(m)
+        })
+      const ondaProp = planoOndas.propModelo.get(p) ?? 'inicial'
+      if (ondaProp === 'inicial') registrarTarefa('geometria', carregarProp(opcoesCarga, false))
+      else registrarIncremental(`prop:${modProp.nome}:${p.x},${p.z}`, ondaProp, { x: p.x, z: p.z }, () => carregarProp(opcoesIncremental, true))
     }
   }
   for (const p of accordionCasePositions(map, city)) streetRoot.add(accordionCase(p.x, p.z))
 
-  // Estações: kit modular + silhueta de cada cidade (render/estacao.ts); `carregamentos` = modelos pintados pendentes.
-  const estacoes = montarEstacoes(map, streetRoot, marco, { signal: internoCtrl.signal, obrigatorio: aguardarCriticos })
+  // Estações: kit modular + silhueta de cada cidade (render/estacao.ts); modelos fora da onda inicial entram nas ondas incrementais.
+  const estacoes = montarEstacoes(map, streetRoot, marco, {
+    signal: internoCtrl.signal,
+    obrigatorio: aguardarCriticos,
+    filtrarModelo: id => (planoOndas.estacao.get(id) ?? 'inicial') === 'inicial',
+  })
   for (const pPlaca of estacoes.placasProntas) registrarTarefa('texturas', pPlaca)
   for (const pEst of estacoes.carregamentos) registrarTarefa('geometria', pEst)
+  for (const { id, pav } of pavilhoes(map)) {
+    const ondaEst = planoOndas.estacao.get(id) ?? 'inicial'
+    if (ondaEst !== 'inicial' && ESTACOES_VISUAIS[id]?.modelo) {
+      registrarIncremental(`estacao:${id}`, ondaEst, pav.centro, async () => {
+        await estacoes.carregarModeloAdiado(id, opcoesIncremental)
+      })
+    }
+  }
 
   // Objetos consultáveis de encomendas gerados puramente a partir de dados.
   for (const prop of orderProps) {
@@ -1079,14 +1320,15 @@ export function createView(
   streetRoot.add(espuma.malha)
 
   // Herói e anel de toque ficam direto na `scene`, compartilhados entre rua e interiores (zero recarregamento).
+  // Zero bonecos provisórios: as malhas geométricas do placeholder do herói já nascem invisíveis;
+  // o grupo `player` continua ditando posição, câmera e medidas enquanto o `.glb` carrega na onda inicial.
   const hero = person('#386d88')
   const player = hero.mesh
+  player.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
   player.position.set(map.anchors.start.x, 0, map.anchors.start.z)
   const initialHeading = orientacaoInicial(map, city)
   player.rotation.y = initialHeading
   scene.add(player)
-  // Avatar do Caio (Tripo, esqueleto Mixamo) com os clipes da Frau Hug; o boneco segue por baixo
-  // ditando posição, câmera e medidas, só fica invisível quando o modelo chega.
   let avatar: Ator | null = null
   let animarHeroi: Animar | null = null
   let estiloAtual = -1
@@ -1095,51 +1337,77 @@ export function createView(
   let bike: Bicicleta | null = null, pedalador: Ciclista | null = null, sentador: Ciclista | null = null
   // gente sem fala andando pela cidade, conforme a hora do aparelho (src/core/multidao.ts)
   // O pacote da cidade declara `map.multidao`; o render não conhece cidade nenhuma.
+  // Multidão começa pausada quando há ondas incrementais: nunca compete com a entrada nem com o corredor.
   const conteudoMultidao = multidaoDoMapa(map, city)
-  const multidaoCidade = conteudoMultidao ? cenaMultidao(streetRoot, map, conteudoMultidao) : null
-  const pHeroi = ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes, undefined, opcoesCarga).then(a => {
+  const temOndasIncrementais = planoOndas.porOnda.corredor.length > 0 || planoOndas.porOnda.resto.length > 0
+  const multidaoCidade = conteudoMultidao
+    ? cenaMultidao(streetRoot, map, conteudoMultidao, { pausado: temOndasIncrementais })
+    : null
+  const soHeroi = clipesDoPapel(elenco.heroi, estilosAndar.map(e => e.clipe))
+  const pHeroi = ator(elenco.heroi.modelo, elenco.heroi.altura, undefined, elenco.heroi.clipes, soHeroi, opcoesCarga).then(a => {
     if (!a) return
     if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
     avatar = a; scene.add(a.root)
     animarHeroi = null // criado no primeiro quadro com o jeito de andar escolhido
+    const estiloAtivo = estilosAndar[acaoHeroi.estado.estiloAndar % estilosAndar.length]
+    a.aquecerPassos?.([estiloAtivo.clipe, ...(elenco.heroi.gestos.correr ?? [])])
     player.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
   })
   registrarTarefa('personagens', pHeroi)
   // Moradores genéricos vindos do conteúdo; quem tem `work` anda trabalhando com um pão na mão.
-  // Morador sem balcão: parado no lugar dele ou de ronda pela cidade; o motor escolhe o gesto.
+  // Morador sem balcão: segue a rotina viva do núcleo (npcRotina: ronda com fase da entrada, paradas com lugar
+  // e olhar, pausa na conversa), na mesma posição que o núcleo usa para abordar; o motor escolhe o gesto.
+  // Sem `.glb` (boneco simples) também anda, vira, respira e gesticula — ninguém fica estátua.
   function moradorParado(n: (typeof npcs)[number], dt: number) {
-    if (!n.ator || !n.animar || !n.mente || !estadoAtual) return
+    if (!estadoAtual || !jogoAtual) return
     const s = estadoAtual
-    const talking = s.phase === 'dialogo' && s.talking === n.def.id
-    // relógio da ronda = relógio do jogo menos o tempo conversando: ninguém salta de lugar ao fim da conversa
-    if (talking) n.pausado += dt
-    const r = n.def.ronda ? ronda(n.def.ronda, s.t - n.pausado + sementeDe(n.def.id) % 97) : null
-    if (r && talking) r.velocidade = 0
-    const pos = r ? r.pos : n.def.at
+    const talking = interlocutor(s) === n.def.id
+    // posição viva = a do núcleo (o relógio dele já desconta o tempo conversando: retoma sem salto)
+    const r: Pick<EstadoRotina, 'pos' | 'velocidade' | 'dir' | 'andando' | 'lugar' | 'olharPara'> = npcRotina(jogoAtual, n.def.id) ?? { pos: n.def.at, velocidade: 0, dir: { x: 0, z: 1 }, andando: false }
+    // npcRotina → rotinaRonda (src/core/ronda.ts): pura do relógio, já com a fase da entrada e a pausa da conversa
+    const pos = r.pos
+    const delta = Math.hypot(pos.x - n.mesh.position.x, pos.z - n.mesh.position.z)
     n.mesh.position.set(pos.x, 0, pos.z)
+    const velocidade = talking ? 0 : r.velocidade
     const dist = Math.hypot(s.player.x - pos.x, s.player.z - pos.z)
-    const d = n.mente.decidir({ t: s.t, velocidade: r?.velocidade ?? 0, conversando: talking, distJogador: dist })
-    const andando = (r?.velocidade ?? 0) > 0.2
-    if (andando) virar(n.mesh, Math.atan2(r!.dir.x, r!.dir.z), dt, 8)
-    else if (d.olharJogador) virar(n.mesh, Math.atan2(s.player.x - pos.x, s.player.z - pos.z), dt, 4)
+    const mente = menteDe(n, s)
+    const d = mente.decidir({ t: s.t, velocidade, conversando: talking, distJogador: dist, lugar: r.lugar })
+    const andando = velocidade > 0.2
+    const paraJogador = Math.atan2(s.player.x - pos.x, s.player.z - pos.z)
+    if (talking) virar(n.mesh, paraJogador, dt, 6)
+    else if (andando) virar(n.mesh, Math.atan2(r.dir.x, r.dir.z), dt, 8)
+    else if (d.olharJogador) virar(n.mesh, paraJogador, dt, 4)
+    else if (r.olharPara) virar(n.mesh, Math.atan2(r.olharPara.x - pos.x, r.olharPara.z - pos.z), dt, 3)
+    // recorte mobile: longe (fora do alcance dos figurantes) só anda; a pose só roda perto, na conversa
+    // ou uma vez ao carregar (nunca fica em T-pose ao longe)
+    const anima = talking || dist < alcance.animar || !n.posado
+    if (!n.ator || !n.animar) {
+      if (!anima) return
+      moradoresAnimando++
+      n.posado = true
+      bonecoVivo(n, s.t, delta, andando, d.gesto, dt)
+      return
+    }
     // de bicicleta (o entregador): pedala nos trechos, desce e deixa a bicicleta ao lado nas paradas
     if (n.def.bicicleta) {
       const a = n.ator
       if (!n.bike) { n.bike = { b: bicicleta(medidas(a.root)), rider: ciclista(a.root), rodado: 0, rumo: 0, incl: 0 }; streetRoot.add(n.bike.b.grupo) }
       const k = n.bike, pedalando = andando && !talking
-      const rumoAlvo = r ? Math.atan2(r.dir.x, r.dir.z) : k.rumo
+      const rumoAlvo = r.andando ? Math.atan2(r.dir.x, r.dir.z) : k.rumo
       let dr = Math.atan2(Math.sin(rumoAlvo - k.rumo), Math.cos(rumoAlvo - k.rumo))
       const giro = Math.max(-2.5 * dt, Math.min(2.5 * dt, dr))
       k.rumo += giro
-      const v = r?.velocidade ?? 0
+      const v = velocidade
       k.incl += (Math.max(-0.4, Math.min(0.4, Math.atan((v * -giro / Math.max(dt, 1e-3)) / 9.81))) - k.incl) * Math.min(1, dt * 5)
       k.rodado += v * dt
       if (pedalando) {
         k.b.estacionar(false)
         k.b.grupo.position.set(pos.x, 0, pos.z); k.b.grupo.rotation.set(0, k.rumo, 0)
+        a.root.position.set(pos.x, 0, pos.z); a.root.rotation.set(0, k.rumo, k.incl, 'YXZ')
+        if (!anima) return
+        moradoresAnimando++; n.posado = true
         k.b.atualizar({ rodado: k.rodado, pedalando: 1, guidao: Math.max(-0.5, Math.min(0.5, dr)), inclinacao: k.incl })
         n.animar('ocioso', 0); n.ator.update(dt)
-        a.root.position.set(pos.x, 0, pos.z); a.root.rotation.set(0, k.rumo, k.incl, 'YXZ')
         k.b.grupo.updateMatrixWorld(true)
         const L = (q: THREE.Vector3) => k.b.grupo.localToWorld(q.clone())
         const [pE, pD] = k.b.pedais().map(L), [gE, gD] = k.b.punhos().map(L)
@@ -1152,12 +1420,39 @@ export function createView(
       k.b.atualizar({ rodado: k.rodado, pedalando: 0, guidao: 0.3, inclinacao: 0 }); k.b.estacionar(true)
       a.root.rotation.set(0, n.mesh.rotation.y, 0)
     }
-    n.animar(d.gesto, r?.velocidade ?? 0)
+    if (!anima) return
+    moradoresAnimando++
+    n.posado = true
+    n.animar(d.gesto, velocidade)
     n.ator.update(dt)
     // olha para o herói quando ele chega ou conversa; acena com a cabeça falando
     viver(n, dt, talking || d.olharJogador ? cabecaHeroi() : null, talking)
   }
-  // NPC cuja posição/gesto a atividade controla (ex.: Lena): aponta o barco que foge, acena no reencontro,
+  /** Boneco simples (sem `.glb`): passo pelo que andou, respiração e um gesto de braço conforme o motor. */
+  function bonecoVivo(n: (typeof npcs)[number], t: number, delta: number, andando: boolean, gesto: Gesto, dt: number) {
+    n.stride(andando ? delta : 0, dt)
+    const fase = n.semente % 1000 / 159
+    const corpo = n.placeholder.children[0]
+    if (corpo) corpo.scale.y = 1 + Math.sin(t * 1.7 + fase) * 0.012
+    const braco = n.placeholder.getObjectByName('arm')
+    if (!braco || andando) return
+    const alvo = gesto === 'acenar' || gesto === 'comemorar' ? Math.PI + Math.sin(t * 8 + fase) * 0.45
+      : gesto === 'falar' || gesto === 'apregoar' || gesto === 'cobrar' ? -0.6 + Math.sin(t * 3 + fase) * 0.35
+      : gesto === 'inspecionar' || gesto === 'arrumar' || gesto === 'pegar' ? -1.0 + Math.sin(t * 2 + fase) * 0.15
+      : gesto === 'telefone' || gesto === 'cocar' ? -2.4
+      : Math.sin(t * 1.1 + fase) * 0.08
+    braco.rotation.x += (alvo - braco.rotation.x) * Math.min(1, dt * 6)
+  }
+  /** Motor de gesto do morador, refeito a cada entrada na cidade (semente da visita): outra sequência a cada visita. */
+  function menteDe(n: (typeof npcs)[number], s: GameState) {
+    const sem = s.rotinaFase ?? 0
+    if (!n.mente || n.menteSemente !== sem) {
+      n.mente = comportamento(n.def.id, n.papel?.perfil ?? PERFIL_SIMPLES, sem)
+      n.menteSemente = sem
+    }
+    return n.mente
+  }
+  // NPC cuja posição/gesto a atividade controla (ex.: resgate/corrida): aponta o objeto que foge, acena no reencontro,
   // comemora no fim. O snapshot genérico dá a pose; o render só desenha (pintado ou boneco simples).
   function npcAtividade(n: (typeof npcs)[number], pose: PoseAtividadeNpc, dt: number, s: GameState) {
     const antes = n.mesh.position.clone()
@@ -1165,16 +1460,21 @@ export function createView(
     const lm = n.mesh.position.clone().sub(antes)
     const parado = lm.lengthSq() < 1e-6
     const v = lm.length() / Math.max(dt, 1e-3)
-    const talking = s.phase === 'dialogo' && s.talking === n.def.id
+    const talking = interlocutor(s) === n.def.id
     const dist = Math.hypot(s.player.x - pose.pos.x, s.player.z - pose.pos.z)
-    if (parado && pose.olharParado) n.mesh.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
+    if (talking) virar(n.mesh, Math.atan2(s.player.x - pose.pos.x, s.player.z - pose.pos.z), dt, 6)
+    else if (parado && pose.olharParado) n.mesh.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
     else if (!parado) n.mesh.rotation.y = Math.atan2(lm.x, lm.z)
-    let gesto: Gesto = n.mente?.decidir({ t: s.t, velocidade: v, conversando: talking, distJogador: dist }).gesto ?? 'ocioso'
+    let gesto: Gesto = menteDe(n, s).decidir({ t: s.t, velocidade: v, conversando: talking, distJogador: dist }).gesto
     if (parado && pose.gestoParado) gesto = pose.gestoParado
+    const anima = talking || dist < alcance.animar || !n.posado
+    if (!anima) return
+    moradoresAnimando++
+    n.posado = true
     if (n.ator && n.animar) {
       n.animar(gesto, v)
       n.ator.update(dt)
-      viver(n, dt, dist < 4 || s.talking === n.def.id ? cabecaHeroi() : null, talking)
+      viver(n, dt, dist < 4 || talking ? cabecaHeroi() : null, talking)
     } else {
       n.stride(lm.length(), dt)
       const arm = n.mesh.getObjectByName('arm')
@@ -1190,17 +1490,34 @@ export function createView(
     if (!n.ator) return
     if (!vidas.has(n.ator)) {
       const papel = (elenco as Record<string, Papel>)[n.def.id]
-      vidas.set(n.ator, vivacidade(n.ator.root, jeitos[papel?.jeito ?? 'normal']))
+      vidas.set(n.ator, vivacidade(n.ator.root, jeitos[papel?.jeito ?? 'normal'], sementeDe(n.def.id) % 1000))
     }
     vidas.get(n.ator)?.update(dt, alvo, falando)
   }
   const cabecaHeroi = () => new THREE.Vector3(player.position.x, escala.adulto.altura - 0.12, player.position.z)
   let estadoAtual: GameState | null = null
+  let jogoAtual: Game | null = null
+  /** moradores com pose rodando no último quadro (recorte mobile) */
+  let moradoresAnimando = 0
+  /**
+   * O `.glb` de um morador não veio (rede caiu, arquivo faltando). Sem modelo, o boneco simples volta a aparecer:
+   * morador invisível mas falante (ex.: morador de atividade no corredor) é pior que um boneco simples.
+   * Nas ondas incrementais a tarefa vira `falha` em `estadoOndas()` em vez de `pronta` (#689).
+   */
+  const semModelo = (mostrarBoneco: () => void, id: string, incremental: boolean): void => {
+    if (disposed || internoCtrl.signal.aborted) return
+    mostrarBoneco()
+    if (incremental) throw new Error(`${id}: modelo indisponível; boneco simples no lugar`)
+  }
   const npcs = npcsVisuais(city, map).map(n => {
-    const actor = person(n.color, n.scale ?? 1, n.apron)
+    const semente = sementeDe(n.id)
+    const actor = person(n.color, n.scale ?? 1, n.apron, semente)
     const p = actor.mesh
+    p.name = `morador:${n.id}`
     p.position.set(n.at.x, 0, n.at.z)
     p.rotation.y = Math.PI
+    // Zero bonecos provisórios: moradores com `.glb` nunca exibem o boneco geométrico enquanto aguardam carga.
+    if (n.modelo) p.visible = false
     let bread: THREE.Mesh | null = null
     if (n.work) {
       bread = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshStandardMaterial({ color: '#b5702f' }))
@@ -1208,27 +1525,57 @@ export function createView(
     }
     streetRoot.add(p)
     const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
-    const entry: { def: typeof n; mesh: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride; ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null;
-      pausado: number; bike?: { b: Bicicleta; rider: Ciclista | null; rodado: number; rumo: number; incl: number } } =
-      { def: n, mesh: p, bread, stride: actor.stride, ator: null, animar: null, mente: papel ? comportamento(n.id, papel.perfil) : null, pausado: 0 }
+    const entry: {
+      def: typeof n; mesh: THREE.Group; placeholder: THREE.Group; bread: THREE.Mesh | null; stride: typeof actor.stride;
+      ator: Ator | null; animar: Animar | null; mente: ReturnType<typeof comportamento> | null; menteSemente: number;
+      papel: Papel | undefined; semente: number; posado: boolean;
+      bike?: { b: Bicicleta; rider: Ciclista | null; rodado: number; rumo: number; incl: number }
+    } = {
+      def: n, mesh: p, placeholder: p, bread, stride: actor.stride, ator: null, animar: null,
+      mente: null, menteSemente: -1, papel, semente, posado: false,
+    }
     if (n.modelo) {
       // Morador pintado (Meshy) com o objeto declarado na mão (`objetoMao`); o boneco simples sai quando ele chega
       const mao = objetoMaoDe(n)
-      const pNpc = ator(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], undefined, opcoesCarga).then(a => {
-        if (!a) return
-        if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
-        a.root.position.copy(p.position); a.root.rotation.copy(p.rotation)
-        streetRoot.remove(p); streetRoot.add(a.root)
-        if (entry.bread) {
-          entry.bread.removeFromParent()
-          entry.bread.geometry.dispose()
-          ;(entry.bread.material as THREE.Material).dispose()
-          entry.bread = null
-        }
-        entry.mesh = a.root; entry.ator = a
-        if (papel) entry.animar = animador(a, papel.gestos, sementeDe(n.id))
-      })
-      registrarTarefa('personagens', pNpc)
+      const soNpc = clipesDoPapel(papel)
+      const carregarNpc = (cfg: OpcoesCarregar, incremental: boolean) =>
+        ator(papel?.modelo ?? n.modelo!, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], soNpc, semente, cfg).then(async a => {
+          if (!a) return semModelo(() => { p.visible = true }, `npc:${n.id}`, incremental)
+          if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
+          if (n.work || n.ronda || n.atividade || n.rotinaTrabalho) a.aquecerPassos?.(clipesLocomocaoDoPapel(papel))
+          const anim = papel ? animador(a, papel.gestos, semente) : null
+          if (anim) { anim('ocioso', 0); a.update(0) }
+          if (incremental) {
+            await prepararIncrementalGpu(a.root)
+            if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
+          }
+          if (jogoAtual) {
+            const pose = poseAtividadeNpc(jogoAtual, n.id)
+            const viva = pose ? null : npcRotina(jogoAtual, n.id)
+            if (pose) {
+              p.position.set(pose.pos.x, 0, pose.pos.z)
+              if (pose.olharParado) p.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
+            } else if (viva) {
+              p.position.set(viva.pos.x, 0, viva.pos.z)
+              if (viva.andando) p.rotation.y = Math.atan2(viva.dir.x, viva.dir.z)
+              else if (viva.olharPara) p.rotation.y = Math.atan2(viva.olharPara.x - viva.pos.x, viva.olharPara.z - viva.pos.z)
+            }
+          }
+          a.root.position.copy(entry.mesh.position); a.root.rotation.copy(entry.mesh.rotation)
+          streetRoot.remove(p); streetRoot.add(a.root)
+          if (entry.bread) {
+            entry.bread.removeFromParent()
+            entry.bread.geometry.dispose()
+            ;(entry.bread.material as THREE.Material).dispose()
+            entry.bread = null
+          }
+          entry.mesh = a.root; entry.ator = a; entry.animar = anim
+          // pose inicial garantida no próximo quadro, mesmo longe (sem T-pose)
+          entry.posado = false
+        })
+      const ondaNpc = planoOndas.npc.get(n.id) ?? 'inicial'
+      if (ondaNpc === 'inicial') registrarTarefa('personagens', carregarNpc(opcoesCarga, false))
+      else registrarIncremental(`npc:${n.id}`, ondaNpc, n.at, () => carregarNpc(opcoesIncremental, true))
     }
     return entry
   })
@@ -1330,14 +1677,8 @@ export function createView(
       scene.updateMatrixWorld(true)
 
       if (typeof renderer.initTexture === 'function') {
-        let vistas = texturasNaGpuPorRenderer.get(renderer)
-        if (!vistas) { vistas = new WeakSet(); texturasNaGpuPorRenderer.set(renderer, vistas) }
         const todasTex = new Set<THREE.Texture>([...texturasDe(scene), ...estacoes.texturasPlaca])
-        for (const t of todasTex) {
-          if (vistas.has(t)) continue
-          renderer.initTexture(t)
-          vistas.add(t)
-        }
+        for (const t of todasTex) subirTexturaGpu(t)
       }
       if (typeof renderer.compileAsync === 'function') {
         await renderer.compileAsync(scene, rig.camera)
@@ -1356,7 +1697,7 @@ export function createView(
         total,
         warm,
         elapsedMs: Math.max(0, (typeof performance !== 'undefined' ? performance.now() : Date.now()) - inicioMs),
-        modelos: modelosCriticos,
+        modelos: modelosIniciais,
       }
     } catch (err) {
       falhou = true
@@ -1369,6 +1710,75 @@ export function createView(
 
   // Evita unhandledRejection quando a cena é descartada sem que o chamador aguarde `view.ready`.
   ready.catch(() => {})
+
+  // ── Fila incremental pós-revelação: Onda 1 ('corredor') → Onda 2 ('resto') + multidão ──
+  let cargaIncrementalIniciada = false
+  let emVooIncremental = 0
+  let posJogadorAtual: Vec = { ...map.anchors.start }
+  let frenteJogadorAtual: Vec = { ...planoOndas.frenteInicial }
+  const MAX_CONCORRENCIA_INCREMENTAL = 2
+
+  const contarOndaIncremental = (onda: 'corredor' | 'resto'): ContagemOnda => {
+    let prontos = 0, totalOnda = 0, carregando = 0, falhas = 0
+    for (const t of tarefasIncrementais) {
+      if (t.onda !== onda) continue
+      totalOnda++
+      if (t.estado === 'pronta') prontos++
+      else if (t.estado === 'carregando') carregando++
+      else if (t.estado === 'falha') falhas++
+    }
+    return { prontos, total: totalOnda, carregando, falhas, concluida: prontos + falhas === totalOnda }
+  }
+
+  const contarProvisoriosVisiveis = (): number => {
+    let n = 0
+    if (player.visible) {
+      let algumMesh = false
+      player.traverse(x => { if ((x as THREE.Mesh).isMesh && x.visible) algumMesh = true })
+      if (algumMesh) n++
+    }
+    for (const npc of npcs) {
+      if (!npc.def.modelo || npc.ator) continue
+      if (npc.placeholder.parent && npc.placeholder.visible) n++
+    }
+    return n
+  }
+
+  const liberarMultidaoSeCorredorConcluido = () => {
+    if (disposed || internoCtrl.signal.aborted) return
+    if (contarOndaIncremental('corredor').concluida) {
+      multidaoCidade?.iniciar?.()
+    }
+  }
+
+  const bombearIncremental = () => {
+    if (disposed || internoCtrl.signal.aborted) return
+    liberarMultidaoSeCorredorConcluido()
+    while (emVooIncremental < MAX_CONCORRENCIA_INCREMENTAL) {
+      const candidatas = candidatasIncrementais(tarefasIncrementais, posJogadorAtual)
+      if (!candidatas.length) break
+      const escolhida = priorizarPendentes(candidatas, posJogadorAtual, frenteJogadorAtual)[0]
+      escolhida.estado = 'carregando'
+      emVooIncremental++
+      void escolhida.executar().then(
+        () => { escolhida.estado = 'pronta' },
+        () => { escolhida.estado = 'falha' },
+      ).finally(() => {
+        emVooIncremental--
+        if (!disposed && !internoCtrl.signal.aborted) bombearIncremental()
+      })
+    }
+  }
+
+  const iniciarCargaIncremental = (pos?: Vec, frente?: Vec) => {
+    if (disposed || internoCtrl.signal.aborted || cargaIncrementalIniciada) return
+    cargaIncrementalIniciada = true
+    if (pos) posJogadorAtual = { x: pos.x, z: pos.z }
+    if (frente) frenteJogadorAtual = { x: frente.x, z: frente.z }
+    // Alterna a fila GPU para fatiamento 1 textura / 1 compileAsync por quadro antes das ondas incrementais.
+    preparoGpuLocal?.definirModo('suave')
+    bombearIncremental()
+  }
 
   const semMultidao = typeof location !== 'undefined' && new URLSearchParams(location.search).get('multidao') === '0'
   const view: View = {
@@ -1385,6 +1795,7 @@ export function createView(
       if (disposed) return Promise.resolve()
       const s = g.state
       estadoAtual = s
+      jogoAtual = g
       if (canvas.clientWidth > 0 && canvas.clientHeight > 0) view.resize()
       const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
       const { entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
@@ -1401,6 +1812,8 @@ export function createView(
             const e = estilosAndar[estiloAtual % estilosAndar.length]
             animarHeroi = animador(avatar, { ...elenco.heroi.gestos, andar: [e.clipe] }, sementeDe('heroi'))
           }
+          const eAtivo = estilosAndar[estiloAtual % estilosAndar.length]
+          avatar.aquecerPassos?.([eAtivo.clipe, ...(elenco.heroi.gestos.correr ?? [])])
           animarHeroi('ocioso', 0)
           avatar.update(0)
         }
@@ -1413,21 +1826,27 @@ export function createView(
       const relogio = workClock(g)
       for (const n of npcs) {
         const pose = poseAtividadeNpc(g, n.def.id)
+        const viva = pose ? null : npcRotina(g, n.def.id)
         if (pose) {
           n.mesh.position.set(pose.pos.x, 0, pose.pos.z)
           if (pose.olharParado) n.mesh.rotation.y = Math.atan2(pose.olharParado.x - pose.pos.x, pose.olharParado.z - pose.pos.z)
+        } else if (viva) {
+          n.mesh.position.set(viva.pos.x, 0, viva.pos.z)
+          if (viva.andando) n.mesh.rotation.y = Math.atan2(viva.dir.x, viva.dir.z)
+          else if (viva.olharPara) n.mesh.rotation.y = Math.atan2(viva.olharPara.x - viva.pos.x, viva.olharPara.z - viva.pos.z)
         } else if (n.def.work) {
           const w = trabalho(n.def.at, relogio)
           n.mesh.position.set(w.pos.x, 0, w.pos.z)
           n.mesh.rotation.y = w.pos.x < n.def.at.x ? 0 : Math.PI
-        } else if (n.def.ronda) {
-          const r = ronda(n.def.ronda, s.t - n.pausado + sementeDe(n.def.id) % 97)
-          n.mesh.position.set(r.pos.x, 0, r.pos.z)
-          if (r.velocidade > 0.2) n.mesh.rotation.y = Math.atan2(r.dir.x, r.dir.z)
         } else {
           n.mesh.position.set(n.def.at.x, 0, n.def.at.z)
         }
-        if (n.ator && n.animar) { n.animar('ocioso', 0); n.ator.update(0) }
+        if (n.ator && n.animar) {
+          const gestoInicial: Gesto = pose?.gestoParado ?? (viva?.andando ? 'andar' : 'ocioso')
+          n.animar(gestoInicial, viva?.andando ? viva.velocidade : 0)
+          n.ator.update(0)
+          n.posado = true
+        }
       }
       ring.visible = !!s.target
       if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
@@ -1438,6 +1857,8 @@ export function createView(
       scene.updateMatrixWorld(true)
       if (entry) renderer.render(scene, entry.rig.camera)
       else amb.render()
+      // Dispara as ondas incrementais ('corredor' → 'resto' + multidão) logo após o 1º quadro desenhado.
+      iniciarCargaIncremental(s.player, { x: Math.sin(player.rotation.y), z: Math.cos(player.rotation.y) })
       return Promise.resolve()
     },
     metricasMemoria() {
@@ -1450,12 +1871,28 @@ export function createView(
         cacheModelos: typeof estatisticasCacheFn === 'function' ? estatisticasCacheFn().total : 0,
       }
     },
+    estadoOndas() {
+      const inicial: ContagemOnda = {
+        prontos: Math.min(loaded, total),
+        total,
+        carregando: prontoResolvido || falhou ? 0 : Math.max(0, total - loaded),
+        falhas: falhou ? 1 : 0,
+        concluida: prontoResolvido,
+      }
+      return {
+        inicial,
+        corredor: contarOndaIncremental('corredor'),
+        resto: contarOndaIncremental('resto'),
+        provisoriosVisiveis: contarProvisoriosVisiveis(),
+        multidaoIniciada: multidaoCidade?.iniciada?.() ?? false,
+      }
+    },
     dispose(manterModelos, manterTexturas) {
       if (disposed) return []
       disposed = true
       ouvintesProgresso.clear()
       if (signalExterno) signalExterno.removeEventListener('abort', aoAbortarExterno)
-      if (!prontoResolvido && !internoCtrl.signal.aborted) {
+      if (!internoCtrl.signal.aborted) {
         internoCtrl.abort(criarErroAborto(city.id, 'cena descartada'))
       }
       if (typeof canvas.removeEventListener === 'function') {
@@ -1479,6 +1916,10 @@ export function createView(
       correntezaAtividade.dispose()
       for (const n of npcs) {
         n.ator?.dispose?.(); n.ator = null; n.animar = null; n.mente = null
+        if (!n.placeholder.parent) {
+          descartarArvore(n.placeholder, { ignorarCompartilhados: true })
+          n.placeholder.clear()
+        }
         if (n.bread) {
           n.bread.removeFromParent()
           n.bread.geometry.dispose()
@@ -1513,7 +1954,9 @@ export function createView(
       waterMats.length = 0
       aguasCanal.length = 0
       npcs.length = 0
+      tarefasIncrementais.length = 0
       estadoAtual = null
+      jogoAtual = null
 
       // Evicta do cache global os modelos exclusivos da cidade anterior, mantendo apenas o conjunto compartilhado + destino.
       let descartados: string[] = []
@@ -1525,6 +1968,7 @@ export function createView(
       }
       if (typeof descartarTexturasExcetoFn === 'function') {
         const manterTex = new Set<string>(Array.isArray(texturasAguaConst) ? texturasAguaConst : [])
+        if (typeof urlsTexturasAguaFn === 'function') for (const u of urlsTexturasAguaFn()) manterTex.add(u)
         if (manterTexturas) for (const t of manterTexturas) manterTex.add(t)
         descartarTexturasExcetoFn(manterTex)
       }
@@ -1534,6 +1978,10 @@ export function createView(
       return descartados
     },
     multidao: () => multidaoCidade?.animados ?? 0,
+    animando: () => {
+      const figurantes = multidaoCidade && !semMultidao ? multidaoCidade.animados : 0
+      return { moradores: moradoresAnimando, figurantes, total: moradoresAnimando + figurantes }
+    },
     moradores: () => npcs.map(n => ({ id: n.def.id, pos: { x: n.mesh.position.x, z: n.mesh.position.z } })),
     acaoHeroi,
     frente: () => ({ x: Math.sin(player.rotation.y), z: Math.cos(player.rotation.y) }),
@@ -1574,6 +2022,10 @@ export function createView(
       if (disposed) return
       const s = g.state
       estadoAtual = s
+      jogoAtual = g
+      posJogadorAtual = { x: s.player.x, z: s.player.z }
+      frenteJogadorAtual = { x: Math.sin(player.rotation.y), z: Math.cos(player.rotation.y) }
+      if (prontoResolvido && !cargaIncrementalIniciada) iniciarCargaIncremental(posJogadorAtual, frenteJogadorAtual)
       const aspect = canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : bridge.activeCamera().aspect
       const { switched, entry } = bridge.sync(s, s.player, aspect, player, avatar?.root)
       const activeRig = bridge.activeRig()
@@ -1601,6 +2053,7 @@ export function createView(
         if (estilo !== estiloAtual || !animarHeroi) {
           estiloAtual = estilo
           const e = estilosAndar[estiloAtual % estilosAndar.length]
+          avatar.aquecerPassos?.([e.clipe])
           animarHeroi = animador(avatar, { ...elenco.heroi.gestos, andar: [e.clipe] }, sementeDe('heroi'))
         }
         // andar, correr e, parado, o motor varia o gesto (respira, olha, coça a cabeça; na conversa, ouve e responde)
@@ -1660,7 +2113,7 @@ export function createView(
       if (s.target) ring.position.set(s.target.x, 0.05, s.target.z)
 
       if (entry) {
-        entry.scene.update({ t: s.t, workClock: workClock(g), player: s.player, phase: s.phase, talking: s.talking }, dt)
+        entry.scene.update({ t: s.t, workClock: workClock(g), player: s.player, phase: s.phase, talking: s.talking, conversaCom: s.conversaCom ?? null }, dt)
         renderer.render(scene, entry.rig.camera)
         return
       }
@@ -1681,29 +2134,41 @@ export function createView(
         const ac = acaoHeroi.estado
         multidaoCidade.update(agoraJogo(s), s.t, dt, { pos: s.player, bicicleta: ac.bicicleta, v: ac.pedal?.v ?? 0, rumo: ac.pedal?.rumo ?? 0, campainhaEm: acaoHeroi.campainhaEm })
       }
-      // Moradores: a atividade controla a pose de quem participa (ex.: Lena no resgate);
-      // os demais seguem a rotina de trabalho ou ficam parados/ronda.
+      // Moradores: a atividade controla a pose de quem participa (ex.: resgate/corrida);
+      // os demais seguem a rotina viva (ronda, trabalho ou parados) com recorte mobile.
+      moradoresAnimando = 0
       const relogio = workClock(g)
       for (const n of npcs) {
         const pose = poseAtividadeNpc(g, n.def.id)
         if (pose) { npcAtividade(n, pose, dt, s); continue }
         if (!n.def.work) { moradorParado(n, dt); continue }
-        const talking = s.phase === 'dialogo' && s.talking === n.def.id
-        const w = trabalho(n.def.at, relogio)
+        const talking = interlocutor(s) === n.def.id
+        // circulação no trabalho do núcleo (npcRotina → rotinaTrabalho: estante → balcão → vitrine), relógio
+        // parado na conversa: sem salto, na mesma posição em que o núcleo a aborda; sem postos, o vai e vem antigo
+        const viva = jogoAtual ? npcRotina(jogoAtual, n.def.id) : null
+        const antigo = viva ? null : trabalho(n.def.at, relogio)
+        const w = viva
+          ? { pos: viva.pos, velocidade: viva.velocidade, sentido: viva.andando ? 1 : 0 }
+          : antigo!
         const delta = Math.hypot(w.pos.x - n.mesh.position.x, w.pos.z - n.mesh.position.z)
         n.mesh.position.set(w.pos.x, 0, w.pos.z)
         const andando = !talking && w.sentido !== 0 && w.velocidade > 0.12
-        // de frente para quem fala com ela; andando, para onde vai; parada, para a rua
+        const lugar = viva?.lugar ?? antigo?.posto ?? (w.pos.x < n.def.at.x ? 'estante' : 'balcao')
+        // de frente para quem fala com ela; andando, para onde vai; parada, para o que faz no posto
         const alvo = talking ? Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z)
-          : andando ? Math.atan2(w.sentido, 0)
-          // parada: na ponta da vitrine arruma a estante (de costas para a rua); na do balcão, atende
-          : w.pos.x < n.def.at.x ? 0 : Math.PI
+          : andando ? (viva ? Math.atan2(viva.dir.x, viva.dir.z) : Math.atan2(antigo!.sentido, 0))
+          : viva?.olharPara ? Math.atan2(viva.olharPara.x - w.pos.x, viva.olharPara.z - w.pos.z)
+          // parada: na ponta da vitrine arruma a estante (de costas para a rua); no meio e no balcão, atende
+          : lugar === 'estante' ? 0 : Math.PI
         virar(n.mesh, alvo, dt, talking ? 6 : 9)
-        if (n.ator && n.animar && n.mente) {
-          const d = n.mente.decidir({ t: s.t, velocidade: andando ? w.velocidade : 0, conversando: talking,
-            distJogador: Math.hypot(s.player.x - w.pos.x, s.player.z - w.pos.z), lugar: w.pos.x < n.def.at.x ? 'estante' : 'balcao' })
-          // notou o jogador chegando: cumprimenta de frente para ele
-          if (!talking && !andando && d.gesto === 'acenar') virar(n.mesh, Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z), dt, 6)
+        const distJ = Math.hypot(s.player.x - w.pos.x, s.player.z - w.pos.z)
+        const d = menteDe(n, s).decidir({ t: s.t, velocidade: andando ? w.velocidade : 0, conversando: talking, distJogador: distJ, lugar })
+        // notou o jogador chegando: cumprimenta de frente para ele
+        if (!talking && !andando && d.gesto === 'acenar') virar(n.mesh, Math.atan2(s.player.x - w.pos.x, s.player.z - w.pos.z), dt, 6)
+        if (!(talking || distJ < alcance.animar || !n.posado)) continue
+        moradoresAnimando++
+        n.posado = true
+        if (n.ator && n.animar) {
           n.animar(d.gesto, w.velocidade)
           n.ator.update(dt)
           viver(n, dt, talking || d.olharJogador ? cabecaHeroi() : null, talking)

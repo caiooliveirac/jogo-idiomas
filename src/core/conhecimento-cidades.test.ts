@@ -28,7 +28,7 @@ function dialogHasLine(cityId: string, needle: string): boolean {
 describe('base canônica das 5 cidades (#617)', () => {
   it('cobre as 5 cidades jogáveis com o idioma real do mundo e moradores com corpo', () => {
     const cityIds = Object.keys(world.cities)
-    expect(cityIds.sort()).toEqual(['cairo', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
+    expect(cityIds.sort()).toEqual(['cairo', 'dublin', 'freiburg', 'kyoto', 'strasbourg', 'xian'])
     for (const id of cityIds) {
       expect(base.cities[id], id).toBeDefined()
       expect(base.cities[id].lang).toBe(world.cities[id].content.lang)

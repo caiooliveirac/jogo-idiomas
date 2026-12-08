@@ -2,13 +2,15 @@
 // Suporta carga crítica (propaga falha de rede/aborto e limpa cache para retry), carga suave (fallback),
 // detecção de cache quente (`emCache`) e descarte seletivo/total de memória GPU + clipes retargetados.
 import * as THREE from 'three'
+import { sorteador } from '../core/comportamento.ts'
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { retargetar } from './clipe.ts'
 import { montarRosto } from './rosto.ts'
 import { rostos } from '../content/rostos.ts'
-import { perfilLeve, reduzirTexturas } from './gpu.ts'
+import { reduzirTexturas } from './gpu.ts'
+import { resolverUrlModelo, selecionarPerfilAssets } from './perfis-bridge.ts'
 import {
   criarErroAborto,
   descartarArvore,
@@ -24,6 +26,8 @@ export interface OpcoesCarregar {
   obrigatorio?: boolean
   /** Permite cancelar a espera de carregamento (rejeita com AbortError se obrigatorio). */
   signal?: AbortSignal
+  /** Em `ator()`, cede ao event loop entre clipes retargetados pesados (ondas incrementais/multidão). */
+  fatiarRetarget?: boolean
 }
 
 export interface EstatisticasCacheModelos {
@@ -31,7 +35,13 @@ export interface EstatisticasCacheModelos {
   prontos: number
   emVoo: number
   clipes: number
+  passos: number
   nomes: string[]
+}
+
+export interface EstatisticasReducaoTexturas {
+  total: number
+  modelos: Record<string, number>
 }
 
 export interface ResumoEviccaoModelos {
@@ -50,8 +60,18 @@ interface EntradaCache {
 const loader = new GLTFLoader()
 loader.setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map<string, EntradaCache>()
-/** Perfil leve (celular, ver gpu.ts): texturas a 1024, sem sombra projetada e com recorte do que está fora da tela. */
-const LEVE = perfilLeve()
+let texturasReduzidasFallback = 0
+const reducoesPorModelo = new Map<string, number>()
+
+const ehMobile = () => selecionarPerfilAssets() === 'mobile'
+
+/** Quantas texturas precisaram do fallback defensivo `reduzirTexturas` (deve ser 0 com variantes mobile ≤ 1024 px). */
+export function estatisticasReducaoTexturas(): EstatisticasReducaoTexturas {
+  return {
+    total: texturasReduzidasFallback,
+    modelos: Object.fromEntries(reducoesPorModelo.entries()),
+  }
+}
 
 /** Preparo na GPU antes de o modelo ser entregue (só no celular, ligado por scene.ts; ver gpu.ts). */
 let preparoGpu: ((o: THREE.Object3D) => Promise<void>) | null = null
@@ -65,8 +85,10 @@ function normalizarNome(nome: string): string {
   return idx >= 0 ? limpo.slice(idx + 'modelos/'.length) : limpo
 }
 
-function urlModelo(nome: string): string {
-  return `${import.meta.env.BASE_URL}modelos/${nome}.glb`
+/** Resolve a URL do modelo antes do pedido de rede usando o contrato de perfis (mobile ≤ 1024 px vs desktop 2K). */
+export function urlModelo(nome: string): string {
+  const chave = normalizarNome(nome)
+  return resolverUrlModelo(chave, { perfil: selecionarPerfilAssets(), base: import.meta.env.BASE_URL })
 }
 
 function descartarGltf(gltf: GLTF): void {
@@ -89,11 +111,11 @@ function comAborto<T>(promessa: Promise<T>, nome: string, signal?: AbortSignal):
   })
 }
 
-/** Indica se o modelo já está carregado e pronto em cache quente (sem espera de rede). */
+/** Indica se o modelo já está carregado e pronto em cache quente para o perfil ativo (sem espera de rede). */
 export function emCache(nome: string): boolean {
   const chave = normalizarNome(nome)
   const entrada = cache.get(chave)
-  return Boolean(entrada && !entrada.evictado && entrada.gltf !== null)
+  return Boolean(entrada && !entrada.evictado && entrada.gltf !== null && entrada.url === urlModelo(chave))
 }
 
 /**
@@ -103,12 +125,16 @@ export function emCache(nome: string): boolean {
 export function carregarCritico(nome: string, signal?: AbortSignal): Promise<GLTF> {
   const chave = normalizarNome(nome)
   if (signal?.aborted) return Promise.reject(criarErroAborto(chave, signal.reason))
+  const url = urlModelo(chave)
   const existente = cache.get(chave)
   if (existente && !existente.evictado) {
-    if (existente.gltf) return Promise.resolve(existente.gltf)
-    return comAborto(existente.promessa, chave, signal)
+    if (existente.url === url) {
+      if (existente.gltf) return Promise.resolve(existente.gltf)
+      return comAborto(existente.promessa, chave, signal)
+    }
+    // Perfil de ativos mudou dinamicamente (ex.: testes alternando mobile/desktop): evicta a variante anterior.
+    evictarModelos([chave])
   }
-  const url = urlModelo(chave)
   const entrada: EntradaCache = {
     nome: chave,
     url,
@@ -130,7 +156,14 @@ export function carregarCritico(nome: string, signal?: AbortSignal): Promise<GLT
       }
       if (g.scene) marcarArvoreCompartilhada(g.scene)
       for (const s of g.scenes ?? []) if (s && s !== g.scene) marcarArvoreCompartilhada(s)
-      if (LEVE) reduzirTexturas(g.scene)
+      // Rede de segurança defensiva no perfil mobile: não toca nem cria canvas em texturas já ≤ 1024 px.
+      if (ehMobile()) {
+        const reduzidas = reduzirTexturas(g.scene)
+        if (reduzidas > 0) {
+          texturasReduzidasFallback += reduzidas
+          reducoesPorModelo.set(chave, (reducoesPorModelo.get(chave) ?? 0) + reduzidas)
+        }
+      }
       if (preparoGpu) await preparoGpu(g.scene)
       if (entrada.evictado) {
         descartarGltf(g)
@@ -184,6 +217,14 @@ export function evictarModelos(nomes: Iterable<string>): number {
       clipesProntos.delete(chave)
     }
   }
+  for (const chave of [...passosProntos.keys()]) {
+    const partes = chave.split('|')
+    const nomeModelo = normalizarNome(partes[0] ?? '')
+    const fonteModelo = normalizarNome(partes[2] ?? '')
+    if (remover.has(nomeModelo) || remover.has(fonteModelo)) {
+      passosProntos.delete(chave)
+    }
+  }
   return n
 }
 
@@ -206,11 +247,12 @@ export function usarRecorte(v: boolean) { recorte = v }
 export const FOLGA_ESFERA_ANIMADA = 1.6
 
 function prepara(o: THREE.Object3D) {
+  const mobile = ehMobile()
   if (recorte) o.updateMatrixWorld(true)
   o.traverse(x => {
     const m = x as THREE.Mesh
     if (!m.isMesh) return
-    m.castShadow = !LEVE // perfil leve (celular): sem mapa de sombra; a sombra de contato continua
+    m.castShadow = !mobile // perfil leve (celular): sem mapa de sombra; a sombra de contato continua
     m.frustumCulled = recorte
     if (recorte && (m as THREE.SkinnedMesh).isSkinnedMesh) {
       const sk = m as THREE.SkinnedMesh
@@ -254,6 +296,8 @@ export interface Ator {
   duracao(clipe: string): number | undefined
   /** Velocidade (m/s) em que o pé de apoio não patina no clipe de locomoção, medida no próprio modelo. */
   passo(clipe: string): number | undefined
+  /** Pré-mede e coloca em cache de módulo os clipes de locomoção antes do 1º passo (evita engasgo no quadro). */
+  aquecerPassos?(clipes?: readonly string[]): void
   update(dt: number): void
   /** Libera AnimationMixer, esqueletos clonados, plano de sombra local e malhas do rosto (sem tocar no cache GLTF). */
   dispose?(): void
@@ -295,6 +339,10 @@ export function medirPasso(o: THREE.Object3D, mixer: THREE.AnimationMixer, acao:
 
 /** Clipes já transferidos, por modelo/altura/fonte/clipe: clones do mesmo modelo reusam (figurantes). */
 const clipesProntos = new Map<string, THREE.AnimationClip>()
+/** Velocidades de passo medidas por `${nomeNorm}|${altura}|${fonte}|${clip.name}`: compartilhadas entre instâncias. */
+const passosProntos = new Map<string, number | undefined>()
+
+const cederEventLoop = () => new Promise<void>(r => setTimeout(r, 0))
 
 let sombraMat: THREE.MeshBasicMaterial | null = null
 /** Gradiente radial escuro e transparente, compartilhado por todos os personagens. */
@@ -312,6 +360,11 @@ function materialSombraContato() {
   marcarCompartilhado(tex)
   sombraMat = marcarCompartilhado(new THREE.MeshBasicMaterial({ map: tex, color: '#2a2030', transparent: true, opacity: 0.55, depthWrite: false }))
   return sombraMat
+}
+
+export interface OpcoesAtor extends OpcoesCarregar {
+  /** Variação repetível por personagem (ritmo, transição e fases); sem ela, sorteio livre. */
+  semente?: number
 }
 
 /**
@@ -342,12 +395,22 @@ export function descartarModelosExceto(manter: ReadonlySet<string>): ResumoEvicc
       clipesRemovidos++
     }
   }
+  for (const chave of [...passosProntos.keys()]) {
+    const partes = chave.split('|')
+    const nomeModelo = normalizarNome(partes[0] ?? '')
+    const fonteModelo = normalizarNome(partes[2] ?? '')
+    if (!manterNorm.has(nomeModelo) || !manterNorm.has(fonteModelo)) {
+      passosProntos.delete(chave)
+    }
+  }
   return { descartados, clipesRemovidos }
 }
 
 /** Evicta todos os modelos do cache e libera recursos compartilhados auxiliares (como a sombra de contato). */
 export function limparCacheModelos(): ResumoEviccaoModelos {
   const res = descartarModelosExceto(new Set())
+  texturasReduzidasFallback = 0
+  reducoesPorModelo.clear()
   if (sombraMat) {
     if (sombraMat.map) { desmarcarCompartilhado(sombraMat.map); sombraMat.map.dispose?.() }
     desmarcarCompartilhado(sombraMat)
@@ -370,6 +433,7 @@ export function estatisticasCache(): EstatisticasCacheModelos {
     prontos,
     emVoo,
     clipes: clipesProntos.size,
+    passos: passosProntos.size,
     nomes: [...cache.keys()],
   }
 }
@@ -378,6 +442,9 @@ export function estatisticasCache(): EstatisticasCacheModelos {
  * Personagem com esqueleto: altura em metros, frente em +Z, clipes sem deslocar a raiz.
  * `clipsDe`: modelos ou pacotes de animação (só esqueleto + clipes, em public/modelos/anim/) cujos clipes
  * este personagem também usa; o mesmo nome em mais de uma fonte fica com a última.
+ * `sementeOuOpcoes`: semente numérica repetível por personagem (ritmo, transição e fases), ou `OpcoesAtor`
+ * (combinando carga obrigatória/AbortSignal e `semente` opcional). `opcoes` aceita `OpcoesCarregar` quando
+ * o 6º argumento é a semente numérica.
  */
 export async function ator(
   nome: string,
@@ -385,12 +452,17 @@ export async function ator(
   mao?: { nome: string; tamanho: number; offset: [number, number, number] },
   clipsDe: string | string[] = [],
   so?: string[],
+  sementeOuOpcoes?: number | OpcoesAtor,
   opcoes?: OpcoesCarregar,
 ): Promise<Ator | null> {
+  const semente = typeof sementeOuOpcoes === 'number' ? sementeOuOpcoes : sementeOuOpcoes?.semente
+  const opcoesCarga: OpcoesCarregar | undefined = typeof sementeOuOpcoes === 'object' && sementeOuOpcoes !== null
+    ? sementeOuOpcoes
+    : opcoes
   const fontes = Array.isArray(clipsDe) ? clipsDe : [clipsDe]
-  const [g, ...outras] = await Promise.all([carregar(nome, opcoes), ...fontes.map(f => carregar(f, opcoes))])
-  if (opcoes?.signal?.aborted) {
-    if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+  const [g, ...outras] = await Promise.all([carregar(nome, opcoesCarga), ...fontes.map(f => carregar(f, opcoesCarga))])
+  if (opcoesCarga?.signal?.aborted) {
+    if (opcoesCarga.obrigatorio) throw criarErroAborto(nome, opcoesCarga.signal.reason)
     return null
   }
   if (!g) return null
@@ -414,16 +486,16 @@ export async function ator(
     o.traverse(x => { if (!bone && (x as THREE.Bone).isBone && x.name.replace(/[:_]/g, '').toLowerCase().endsWith('righthand')) bone = x as THREE.Bone })
     let item: THREE.Group | null
     try {
-      item = await objeto(mao.nome, 1, opcoes)
+      item = await objeto(mao.nome, 1, opcoesCarga)
     } catch (err) {
       blobGeo.dispose()
       descartarEsqueletos(o)
       throw err
     }
-    if (opcoes?.signal?.aborted) {
+    if (opcoesCarga?.signal?.aborted) {
       blobGeo.dispose()
       descartarEsqueletos(o)
-      if (opcoes.obrigatorio) throw criarErroAborto(nome, opcoes.signal.reason)
+      if (opcoesCarga.obrigatorio) throw criarErroAborto(nome, opcoesCarga.signal.reason)
       return null
     }
     if (bone && item) {
@@ -444,52 +516,108 @@ export async function ator(
   // entre esqueletos e assenta o pé no chão. Ver clipe.ts e a prova em scripts/postura.mjs.
   const mixer = new THREE.AnimationMixer(o)
   const acoes = new Map<string, THREE.AnimationAction>()
-  const passos = new Map<string, number | undefined>()
+  const chavePorClipe = new Map<string, string>()
+  const soSet = so && so.length > 0 ? new Set(so) : null
   const origemPropria = SkeletonUtils.clone(g.scene)
   const origens: [THREE.AnimationClip[], THREE.Object3D, string][] = [[g.animations, origemPropria, normalizarNome(nome)]]
   outras.forEach((f, i) => { if (f) origens.push([f.animations, f.scene, normalizarNome(fontes[i])]) })
   const nomeNorm = normalizarNome(nome)
+  let abortouNoRetarget = false
+  let retargetados = 0
   try {
-    for (const [clips, origem, fonte] of origens) for (const clip of clips) {
-      if (clip.duration < 0.05) continue
-      const nomeClip = clip.name.split('|').pop()!
-      if (so && !so.includes(nomeClip)) continue
+    const registrarClipe = async (clip: THREE.AnimationClip, origem: THREE.Object3D, fonte: string, nomeClip: string) => {
       const chave = `${nomeNorm}|${altura}|${fonte}|${clip.name}`
       let pronto = clipesProntos.get(chave)
-      if (!pronto) { pronto = retargetar(clip, origem, o); clipesProntos.set(chave, pronto) }
+      if (!pronto) {
+        if (opcoesCarga?.fatiarRetarget && retargetados > 0) {
+          await cederEventLoop()
+          if (opcoesCarga?.signal?.aborted) {
+            abortouNoRetarget = true
+            return
+          }
+        }
+        pronto = retargetar(clip, origem, o)
+        clipesProntos.set(chave, pronto)
+        retargetados++
+      }
       const a = mixer.clipAction(pronto)
       if (nomeClip === 'Wave') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true }
       acoes.get(nomeClip)?.stop()
       acoes.set(nomeClip, a)
-      passos.delete(nomeClip)
+      chavePorClipe.set(nomeClip, chave)
+    }
+
+    for (const [clips, origem, fonte] of origens) {
+      for (const clip of clips) {
+        if (clip.duration < 0.05) continue
+        const nomeClip = clip.name.split('|').pop()!
+        if (soSet && !soSet.has(nomeClip)) continue
+        await registrarClipe(clip, origem, fonte, nomeClip)
+        if (abortouNoRetarget) break
+      }
+      if (abortouNoRetarget) break
+    }
+    // Fallback para modelos sintéticos de teste que só trazem um clipe base (ex.: 'Idle') fora da lista `so`.
+    if (!abortouNoRetarget && soSet && acoes.size === 0) {
+      const baseClip = g.animations.find(c => c.duration >= 0.05 && c.name.split('|').pop() === 'Idle')
+        ?? g.animations.find(c => c.duration >= 0.05)
+      if (baseClip) {
+        await registrarClipe(baseClip, origemPropria, nomeNorm, baseClip.name.split('|').pop()!)
+      }
     }
   } finally {
     descartarEsqueletos(origemPropria)
   }
-  // variação por personagem: ritmo dos gestos (±8%) e duração da transição entre clipes
-  const proprio = 0.92 + Math.random() * 0.16, transicao = 0.25 + Math.random() * 0.2
+  if (abortouNoRetarget || opcoesCarga?.signal?.aborted) {
+    mixer.stopAllAction()
+    mixer.uncacheRoot(o)
+    blobGeo.dispose()
+    descartarEsqueletos(o)
+    if (opcoesCarga?.obrigatorio && opcoesCarga.signal) throw criarErroAborto(nome, opcoesCarga.signal.reason)
+    return null
+  }
+  // variação por personagem: ritmo dos gestos (±8%), transição e fases. Com `semente`, tudo é
+  // determinístico (figurantes e moradores); sem ela, aleatório por carregamento.
+  const rnd = semente === undefined ? Math.random : sorteador(semente)
+  const proprio = 0.92 + rnd() * 0.16, transicao = 0.25 + rnd() * 0.2
   let cur = acoes.has('Idle') ? 'Idle' : [...acoes.keys()][0] ?? 'Idle'
-  acoes.get(cur)?.play()
+  const inicial = acoes.get(cur)
+  if (inicial) {
+    // o clipe inicial não começa em time = 0: dois personagens lado a lado não respiram em uníssono
+    if (inicial.loop === THREE.LoopRepeat) inicial.time = rnd() * inicial.getClip().duration
+    inicial.play()
+  }
   // rosto animável (pálpebras e boca) para quem tem medidas em content/rostos.ts
   const rosto = rostos[nome] ? montarRosto(o, rostos[nome]) : null
   let descartado = false
+
+  function obterPasso(c: string): number | undefined {
+    if (descartado || !LOCOMOCAO.test(c) || !acoes.has(c)) return undefined
+    const chave = chavePorClipe.get(c)
+    if (chave && passosProntos.has(chave)) return passosProntos.get(chave)
+    // mede num clone para não interromper o que está tocando
+    const copia = SkeletonUtils.clone(o)
+    const m = new THREE.AnimationMixer(copia)
+    root.add(copia); root.updateMatrixWorld(true)
+    const medido = medirPasso(copia, m, m.clipAction(acoes.get(c)!.getClip()))
+    root.remove(copia); m.uncacheRoot(copia); descartarEsqueletos(copia)
+    if (chave) passosProntos.set(chave, medido)
+    return medido
+  }
+
   return {
     root,
     atual: () => cur,
     tem: c => acoes.has(c),
     clipes: () => [...acoes.keys()],
     duracao: c => acoes.get(c)?.getClip().duration,
-    passo(c) {
-      if (!LOCOMOCAO.test(c) || !acoes.has(c)) return undefined
-      if (!passos.has(c)) {
-        // mede num clone para não interromper o que está tocando
-        const copia = SkeletonUtils.clone(o)
-        const m = new THREE.AnimationMixer(copia)
-        root.add(copia); root.updateMatrixWorld(true)
-        passos.set(c, medirPasso(copia, m, m.clipAction(acoes.get(c)!.getClip())))
-        root.remove(copia); m.uncacheRoot(copia); descartarEsqueletos(copia)
+    passo: obterPasso,
+    aquecerPassos(clipes) {
+      if (descartado) return
+      const lista = clipes ? [...new Set(clipes)] : [...acoes.keys()]
+      for (const c of lista) {
+        if (LOCOMOCAO.test(c) && acoes.has(c)) obterPasso(c)
       }
-      return passos.get(c)
     },
     gesto(clipe, ritmo = 1) {
       if (descartado) return
@@ -501,8 +629,9 @@ export async function ator(
       if (cur === clipe) return
       const prev = acoes.get(cur)
       a.reset()
-      // parado em laço começa em ponto aleatório: dois personagens com o mesmo clipe não ficam em sincronia
-      if (!anda && a.loop === THREE.LoopRepeat) a.time = Math.random() * a.getClip().duration
+      // fase própria em todo clipe em laço — parado E andando: vizinhos com o mesmo clipe não
+      // gesticulam nem marcham em uníssono (a fase não muda o ritmo, então o pé não patina)
+      if (a.loop === THREE.LoopRepeat) a.time = rnd() * a.getClip().duration
       a.fadeIn(transicao).play()
       prev?.fadeOut(transicao)
       cur = clipe
@@ -514,7 +643,7 @@ export async function ator(
       mixer.stopAllAction()
       mixer.uncacheRoot(o)
       acoes.clear()
-      passos.clear()
+      chavePorClipe.clear()
       // Libera esqueletos clonados, plano local da sombra e malhas locais do rosto sem tocar nos recursos do cache GLTF.
       descartarArvore(root, { ignorarCompartilhados: true })
       root.removeFromParent()

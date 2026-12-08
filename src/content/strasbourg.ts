@@ -976,14 +976,14 @@ const strasbourgBase: CityContent = {
     { node: 'henri_colis', if: ['henri:cadeau', '!periodo:noite'], done: 'henri:colis', outroDia: true },
     { node: 'henri_dia', if: ['henri:apprenti', '!periodo:noite'], done: 'henri:dia', diario: true }], at: { x: -17, z: 11.5 }, color: '#5a4a6a', modelo: 'base_old' },
   // strasbourg-joris.ts: o telhado de perto no mesmo sábado, o aprendiz do Henri e a estrada para Colmar noutro sábado.
-  { id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], capitulos: [
+  { id: 'joris', role: 'Carpinteiro viajante (Walz)', summary: 'Aos sábados troca a madeira de um telhado de trezentos anos diante da catedral; aprende francês como você e segue para Colmar.', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], capitulos: [
     { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },
     { node: 'joris_apprenti', if: ['joris:bois', 'henri:apprenti'], done: 'joris:apprenti' },
     { node: 'joris_route', if: ['joris:bois', 'pista:colmar'], done: 'joris:depart', outroDia: true },
   ], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
   // Morador de bairro (strasbourg-winstub.ts, #453): Mathis, garçom da winstub na Rue du Vieux-Marché-aux-Poissons.
   // `opcional`: conversa quando o jogador chega perto, mas não rouba a seta nem a dica do enredo (Roux → Estojo → Gare).
-  { id: 'mathis', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS,
+  { id: 'mathis', role: 'Garçom da winstub', summary: 'Põe as mesas na calçada e escreve o prato do dia na lousa, a tarte flambée; acolhedor, é amigo do Henri e gosta do acordeão do Théo.', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS,
     // Fio `fournee` (strasbourg-fournee.ts): depois do prato do dia, a fornada compartilhada; e a partilha do midi.
     capitulos: [
       { node: 'mathis_fournee', if: 'mathis:winstub', done: 'fournee:mathis' },
@@ -1007,13 +1007,13 @@ const strasbourgBase: CityContent = {
   ] },
   // Moradores de bairro (#505): três corpos distintos do acervo, todos `opcional` (conversam ao chegar perto, mas a
   // seta e a dica do enredo seguem Roux → Estojo → Gare). Posições 6, 7 e 8; os seis anteriores ficam intactos.
-  { id: 'odile', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
-  { id: 'colette', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
-  { id: 'etienne', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
+  { id: 'odile', role: 'Farmacêutica', summary: 'Atende no balcão da pharmacie da cruz verde; cuidadosa, manda beber água com o remédio e sabe as novidades do Henri e do Étienne.', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
+  { id: 'colette', role: 'Vendedora de frutas', summary: 'Vende maçãs da Alsácia numa banca junto à catedral; simpática e orgulhosa da cidade, fala do relógio da catedral e do mercado de Natal de 1570.', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
+  { id: 'etienne', role: 'Estudante, veio de Colmar', summary: 'Estuda em Strasbourg e fica no Quai de l’Ill; sociável, gosta do acordeão alegre do Théo e tem irmã e irmão morando na cidade.', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
   // Moradora de bairro (#540): o 10º corpo do elenco (meta final 10), fig_turista (5 mulheres / 5 homens).
   // `opcional`: conversa ao chegar perto, mas a seta e a dica do enredo seguem Roux → Estojo → Gare. Posição 9;
   // os nove anteriores ficam intactos. Metade leste da rua do chevet, atrás da Cathédrale.
-  { id: 'marguerite', who: 'marguerite', at: { x: 26, z: -85 }, node: 'marguerite_chevet', done: 'marguerite:cinema', color: '#6b4a7a', modelo: 'fig_turista', opcional: true, curriculo: CURRICULO_MARGUERITE },
+  { id: 'marguerite', role: 'Projecionista aposentada', summary: 'Trabalhou no cinema e hoje vive entre filmes e pintura; bem-humorada, adora comédias e vai ver uma exposição no museu à beira do Ill.', who: 'marguerite', at: { x: 26, z: -85 }, node: 'marguerite_chevet', done: 'marguerite:cinema', color: '#6b4a7a', modelo: 'fig_turista', opcional: true, curriculo: CURRICULO_MARGUERITE },
   ],
   spots: [
     {

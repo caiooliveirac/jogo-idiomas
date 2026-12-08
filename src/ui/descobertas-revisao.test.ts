@@ -178,8 +178,9 @@ function harness(def: DiscoveryDef, level: Level = 'B1', initialRaw: string | nu
   const el = documentStub()
   const panel = el('#descoberta')
   const vocabPanel = el('#vocab-painel')
-  let raw = initialRaw
-  const storage = memoryStorage(false, () => ({ getItem: () => raw, setItem: (_, value) => { raw = value } }))
+  const dados = new Map<string, string>()
+  if (initialRaw !== null) dados.set('freiburg-memoria-v1', initialRaw)
+  const storage = memoryStorage(false, () => ({ getItem: k => dados.get(k) ?? null, setItem: (k, value) => { dados.set(k, value) } }))
   let mem = storage.load()
   let now = 1000
   function game(cityId: string, lv: Level): Game {

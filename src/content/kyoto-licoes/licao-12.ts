@@ -570,7 +570,7 @@ export const licao12: LicaoKyoto = {
   speakers: { sora: 'Sora' },
   npcs: [
     {
-      id: 'sora',
+      id: 'sora', role: 'Voluntário do festival do templo', summary: 'Prepara o festival do templo de 8 de maio, a leste do torii; animado, chama você para ir junto ouvir música e comer dango.',
       who: 'sora',
       at: { x: 11.5, z: -4.5 },
       node: 'sora_aviso',

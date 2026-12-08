@@ -4,6 +4,7 @@ import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/peda
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
+import { QUESTS_DUBLIN } from './dublin-desafios.ts'
 
 export const DESAFIO_BARCO: ChallengeDef = {
   // ID estável da proposta original; sem mp3 do barco a modalidade entregue é textual.
@@ -227,4 +228,6 @@ export const QUESTS: QuestDef[] = [
   ...QUESTS_FREIBURG,
   ...(strasbourgPack.challenges as ChallengeDef[]).map(ch => questFor('strasbourg', ch)),
   questFor('strasbourg', DESAFIO_THEO_BIS),
+  // Dublin (#674): 7 quests das atividades.
+  ...QUESTS_DUBLIN,
 ]
