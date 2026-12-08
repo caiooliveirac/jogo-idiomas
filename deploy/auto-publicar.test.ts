@@ -139,10 +139,11 @@ interface AmbienteTeste {
   commitar: (opts?: {
     mensagem?: string
     marcadorAutoPublicar?: string
+    autoPublicarScript?: string
     activateScript?: string
     conversaScript?: string
   }) => string
-  executar: (envExtra?: Record<string, string | undefined>) => {
+  executar: (envExtra?: Record<string, string | undefined>, script?: string) => {
     status: number | null
     stdout: string
     stderr: string
@@ -332,7 +333,7 @@ process.exit(Number(process.env.STUB_CURL_EXIT || '0'))
     criarExecutavel(join(work, 'deploy', 'conversa-ativar.sh'), cOpts.conversaScript ?? CONVERSA_STUB_PADRAO)
     criarExecutavel(
       join(work, 'deploy', 'auto-publicar.sh'),
-      `#!/usr/bin/env bash\n# marcador: ${cOpts.marcadorAutoPublicar ?? `versao-${contadorCommit}`}\n`,
+      cOpts.autoPublicarScript ?? `#!/usr/bin/env bash\n# marcador: ${cOpts.marcadorAutoPublicar ?? `versao-${contadorCommit}`}\n`,
     )
     rodarGit(work, ['add', '.'], home)
     rodarGit(work, ['commit', '-m', cOpts.mensagem ?? `commit ${contadorCommit}`], home)
@@ -340,7 +341,7 @@ process.exit(Number(process.env.STUB_CURL_EXIT || '0'))
     return rodarGit(work, ['rev-parse', 'HEAD'], home)
   }
 
-  const executar: AmbienteTeste['executar'] = (envExtra = {}) => {
+  const executar: AmbienteTeste['executar'] = (envExtra = {}, script = SCRIPT_REAL) => {
     const env: NodeJS.ProcessEnv = {
       ...envBaseLimpo(bin, home),
       TMPDIR: tmp,
@@ -358,7 +359,7 @@ process.exit(Number(process.env.STUB_CURL_EXIT || '0'))
       if (v === undefined) delete env[k]
       else env[k] = v
     }
-    const r = spawnSync('bash', [SCRIPT_REAL], {
+    const r = spawnSync('bash', [script], {
       cwd: base,
       env,
       encoding: 'utf8',
@@ -411,6 +412,10 @@ describe('deploy/auto-publicar.sh', () => {
     const publico = amb.lerDeployStatusPublico()
     expect(publico).toEqual(estado)
 
+    expect(Object.keys(estado).sort()).toEqual([
+      'versao', 'status', 'sha', 'sha_curto', 'em_producao', 'etapa',
+      'resumo', 'trecho_log', 'conversa', 'atualizado_em',
+    ].sort())
     expect(estado.versao).toBe(1)
     expect(estado.status).toBe('ok')
     expect(estado.sha).toBe(sha)
@@ -608,7 +613,7 @@ describe('deploy/auto-publicar.sh', () => {
       `JWT: ${jwtFalso}`,
       `Authorization: Bearer ${bearerSegredo}`,
       `URL: https://usuario:${senhaUrl}@github.com/caiooliveirac/jogo-idiomas.git`,
-      `ANTHROPIC_API_KEY=${chaveEnvLinha}`,
+      `Erro ANTHROPIC_API_KEY=${chaveEnvLinha}`,
       `//registry.npmjs.org/:_authToken=${npmAuth}`,
       `password: ${yamlPassword}`,
       `token: "${yamlToken}"`,
@@ -859,6 +864,132 @@ exec "${gitReal}" "$@"
     expect(estado.trecho_log).not.toContain('senha_git_clone_999')
     expect(estado.resumo).not.toContain('senha_git_clone_999')
     expect(estado.trecho_log).toContain('https://[REDACTED]@github.com/caiooliveirac/jogo-idiomas.git/')
+  })
+
+  it('instala o script autocontido e reporta clone falho na primeira execução instalada', () => {
+    const amb = criarAmbiente()
+    const primeiro = amb.commitar({ autoPublicarScript: readFileSync(SCRIPT_REAL, 'utf8') })
+    expect(amb.executar().status).toBe(0)
+    const instalado = join(amb.root, 'auto-publicar.sh')
+    expect(readFileSync(instalado, 'utf8')).toBe(readFileSync(SCRIPT_REAL, 'utf8'))
+    const segundo = amb.commitar()
+    const git = spawnSync('bash', ['-c', 'command -v git'], { encoding: 'utf8' }).stdout.trim()
+    criarExecutavel(join(amb.bin, 'git'), `#!/usr/bin/env bash
+if [ "$1" = clone ]; then echo 'fatal: clone indisponível' >&2; exit 128; fi
+exec "${git}" "$@"
+`)
+    expect(amb.executar({}, instalado).status).toBe(1)
+    expect(amb.lerEstado()).toMatchObject({ sha: segundo, etapa: 'clone', em_producao: primeiro })
+    expect(amb.lerEstado().trecho_log).toContain('clone indisponível')
+    expect(readFileSync(join(amb.estado, 'falhou'), 'utf8').trim()).toBe(segundo)
+    expect(amb.executar({}, instalado).status).toBe(0)
+  })
+
+  it.each(['env', 'process.env', 'gigante'])('oculta log de ambiente ou leitura insegura: %s', modo => {
+    const amb = criarAmbiente()
+    amb.commitar()
+    const valor = 'valor arbitrário de teste'
+    const log = modo === 'env' ? `CONFIG_LOCAL=${valor}\ncontinuação privada`
+      : modo === 'process.env' ? `process.env = { CONFIG_LOCAL: "${valor}" }`
+      : `Error: ${valor}` + 'x'.repeat(110_000)
+    expect(amb.executar({ STUB_NPM_FAIL_STEP: 'check', STUB_NPM_FAIL_LOG: log }).status).toBe(1)
+    expect(amb.lerEstado().trecho_log).toContain('[REDACTED]')
+    for (const texto of [JSON.stringify(amb.lerEstado()), JSON.stringify(amb.lerDeployStatusPublico()), amb.lerChamadasGh()[0].stdin]) {
+      expect(texto).not.toContain(valor)
+      expect(texto).not.toContain('continuação privada')
+    }
+  })
+
+  it('redige valores especiais e múltiplos pares sem comprometer escape JSON', () => {
+    const amb = criarAmbiente()
+    amb.commitar()
+    const valor = 'segredo-fictício "aspas" \\ barra'
+    const log = [
+      `Error: ${JSON.stringify(valor)}`,
+      'Erro: password="valor especial fictício" token=outro-valor-fictício',
+      'Error: diagnóstico "entre aspas" \\ literal \x01\x1b[31mtexto\x1b[0m',
+    ].join('\n')
+    expect(amb.executar({ STUB_NPM_FAIL_STEP: 'check', STUB_NPM_FAIL_LOG: log, MINHA_SENHA: valor }).status).toBe(1)
+    const estado = amb.lerEstado()
+    expect(amb.lerDeployStatusPublico()).toEqual(estado)
+    expect(JSON.parse(amb.lerChamadasGh()[0].stdin).description).toBe(estado.resumo)
+    expect(estado.trecho_log).toContain('diagnóstico "entre aspas" \\ literal texto')
+    for (const campo of [estado.resumo, estado.trecho_log]) {
+      expect(campo).not.toContain('segredo-fictício')
+      expect(campo).not.toContain('valor especial fictício')
+      expect(campo).not.toContain('outro-valor-fictício')
+      expect(campo).not.toContain('\x01')
+      expect(campo).not.toContain('\x1b')
+    }
+  })
+
+  it.each(['vazio', 'ausente'])('reporte de clone com ultimo.log %s preserva marcador de falha', modo => {
+    const amb = criarAmbiente()
+    const sha = amb.commitar()
+    const git = spawnSync('bash', ['-c', 'command -v git'], { encoding: 'utf8' }).stdout.trim()
+    const acao = modo === 'vazio' ? ': >' : 'rm -f'
+    criarExecutavel(join(amb.bin, 'git'), `#!/usr/bin/env bash
+if [ "$1" = clone ]; then ${acao} "$AUTO_PUBLICAR_ESTADO/ultimo.log"; exit 128; fi
+exec "${git}" "$@"
+`)
+    expect(amb.executar().status).toBe(1)
+    expect(amb.lerEstado()).toMatchObject({ sha, etapa: 'clone', resumo: 'Falha em clone', trecho_log: '' })
+    expect(readFileSync(join(amb.estado, 'falhou'), 'utf8').trim()).toBe(sha)
+    expect(readFileSync(join(amb.root, 'current', 'healthz'), 'utf8')).toBe(amb.shaAnterior)
+  })
+
+  it('erro do Node no reporte não impede sucesso nem altera o marcador de falha', () => {
+    const amb = criarAmbiente()
+    const sha = amb.commitar()
+    criarExecutavel(join(amb.bin, 'node'), `#!/usr/bin/env bash
+if [ "$1" = --input-type=module ]; then exit 17; fi
+exec "${process.execPath}" "$@"
+`)
+    mkdirSync(amb.estado, { recursive: true })
+    writeFileSync(join(amb.estado, 'falhou'), amb.shaAnterior)
+    expect(amb.executar().status).toBe(0)
+    expect(readFileSync(join(amb.root, 'current', 'healthz'), 'utf8')).toBe(sha)
+    expect(existsSync(join(amb.root, 'auto-publicar.sh'))).toBe(true)
+    expect(readFileSync(join(amb.estado, 'falhou'), 'utf8')).toBe(amb.shaAnterior)
+    const falha = amb.commitar()
+    expect(amb.executar({ STUB_NPM_FAIL_STEP: 'check' }).status).toBe(1)
+    expect(readFileSync(join(amb.estado, 'falhou'), 'utf8').trim()).toBe(falha)
+    expect(amb.executar().status).toBe(0)
+  })
+
+  it.each(['22', '28'])('curl indisponível (%s) e gh sem autorização não impedem atualização', codigo => {
+    const amb = criarAmbiente()
+    const sha = amb.commitar()
+    expect(amb.executar({ GH_TOKEN: 'valor-ficticio', STUB_CURL_EXIT: codigo, STUB_GH_EXIT: '1' }).status).toBe(0)
+    expect(amb.lerChamadasCurl()).toHaveLength(1)
+    expect(amb.lerChamadasGh()).toHaveLength(1)
+    expect(amb.lerEstado().sha).toBe(sha)
+    expect(existsSync(join(amb.root, 'auto-publicar.sh'))).toBe(true)
+  })
+
+  it('log acima do limite de leitura é omitido sem perder o estado de falha', () => {
+    const amb = criarAmbiente()
+    const sha = amb.commitar()
+    expect(amb.executar({ STUB_NPM_FAIL_STEP: 'build', STUB_NPM_FAIL_LINES: '5000' }).status).toBe(1)
+    expect(statSync(join(amb.estado, 'ultimo.log')).size).toBeGreaterThan(256 * 1024)
+    expect(amb.lerEstado()).toMatchObject({ sha, etapa: 'build', status: 'falhou' })
+    expect(amb.lerEstado().trecho_log).toContain('limite de leitura segura')
+    expect(amb.lerEstado().trecho_log.length).toBeLessThanOrEqual(3500)
+  })
+
+  it('gh inexistente no PATH não impede um deploy nem sua auto-atualização', () => {
+    const amb = criarAmbiente()
+    const sha = amb.commitar()
+    const minimo = join(amb.base, 'bin-minimo')
+    mkdirSync(minimo)
+    for (const cmd of ['bash', 'node', 'git', 'cut', 'cat', 'mkdir', 'rmdir', 'flock', 'mktemp', 'chmod', 'rm', 'cp', 'mv', 'ln', 'tar', 'gzip', 'timeout']) {
+      const caminho = spawnSync('bash', ['-c', 'command -v "$1"', '--', cmd], { encoding: 'utf8' }).stdout.trim()
+      if (caminho) symlinkSync(caminho, join(minimo, cmd))
+    }
+    rmSync(join(amb.bin, 'gh'))
+    expect(amb.executar({ PATH: `${amb.bin}:${minimo}` }).status).toBe(0)
+    expect(amb.lerEstado()).toMatchObject({ sha, status: 'ok' })
+    expect(existsSync(join(amb.root, 'auto-publicar.sh'))).toBe(true)
   })
 
   it('portabilidade sem flock (ex.: macOS) e com TMPDIR terminando em /: usa lock atômico via mkdir, publica e limpa lock.d', () => {
