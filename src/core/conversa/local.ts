@@ -129,7 +129,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
           // #563: plural concorda ("Ce sont les apôtres." / "São os apóstolos."), nunca "C’est les …".
           : lang === 'fr' ? (/^les\s/i.test(o.orig) ? { orig: `Ce sont ${o.orig}.`, rom: '', pt: `São ${o.pt}.` } : { orig: `C’est ${o.orig}.`, rom: '', pt: `É ${o.pt}.` })
           // #683: inglês: "This is the soda bread." (plural: "These are the postcards.").
-          : en ? (/s$/i.test(enCore(o.orig)) && !/(ss|us)$/i.test(enCore(o.orig)) ? { orig: `These are ${o.orig}.`, rom: '', pt: `São ${o.pt}.` } : { orig: `This is ${o.orig}.`, rom: '', pt: `É ${o.pt}.` })
+          : en ? (enPlural(o.orig) ? { orig: `These are ${o.orig}.`, rom: '', pt: `São ${o.pt}.` } : { orig: `This is ${o.orig}.`, rom: '', pt: `É ${o.pt}.` })
           : latino ? { orig: `${o.orig}.`, rom: '', pt: `É ${o.pt}.` }
             // #517: demonstrativo concorda com o gênero: feminino (terminado em ة) leva دي/Di, masculino ده/Da.
             : { orig: `${o.orig.endsWith('ة') ? 'دي' : 'ده'} ${o.orig}.`, rom: `${o.orig.endsWith('ة') ? 'Di' : 'Da'} ${o.rom}.`, pt: `Isto é ${o.pt}.` }
@@ -288,6 +288,8 @@ function umDoItemFr(f: Ficha, o: NonNullable<Ficha['oferece']>[number]): string 
 export function enCore(orig: string): string {
   return orig.replace(/^(?:the|a|an|some)\s+/i, '').trim()
 }
+/** #683: núcleo no plural ("vegetables", "the postcards"); nome próprio ou "X of Y" ("Book of Kells") não conta. */
+const enPlural = (orig: string) => { const c = enCore(orig); return !/ of /i.test(c) && /^[a-z]+[^s]s$/.test(c.split(' ').at(-1) ?? '') }
 /** #683: slug do id lex inglês: núcleo em minúsculas com hífen ("soda bread" → "soda-bread"). */
 export const enSlug = (s: string) => enCore(s).toLowerCase().replace(/\s+/g, '-')
 /** #683: nome de entrega com artigo indefinido ("a pot of tea", "an Irish stew"); casa o objeto pelo id lex exigido. */
@@ -295,7 +297,7 @@ function umDoItemEn(f: Ficha, o: NonNullable<Ficha['oferece']>[number]): string 
   const ob = f.objetos.find(x => o.exige.includes(`en.lex.${enSlug(x.orig)}`))
   if (!ob) return o.item
   const core = enCore(ob.orig)
-  if (/[^s]s$/i.test(core)) return `some ${core}`
+  if (enPlural(core)) return `some ${core}`
   return `${/^[aeiou]/i.test(core) ? 'an' : 'a'} ${core}`
 }
 /** #683: o que vem capitalizado depois de "I'm"/"I am" e não é nome próprio (origem, profissão, estado). */

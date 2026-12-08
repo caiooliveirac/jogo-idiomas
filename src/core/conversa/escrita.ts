@@ -195,13 +195,20 @@ const PALAVRAS_FR = new Set(('je moi toi lui eux elle elles nous vous on il ils 
   + 'bresilien bresilienne francais francaise allemand allemande anglais anglaise americain americaine italien italienne espagnol espagnole suisse belge canadien canadienne japonais japonaise chinois '
   + 'professeure boulangere patissiere cuisinier cuisiniere serveur serveuse vendeur vendeuse medecin docteur avocat avocate ingenieur etudiante elevee').split(' '))
 
+/** #683: palavras inequivocamente inglesas (nenhuma é palavra-função do português: fica de fora "a", "do", "me", "no"). */
+const PALAVRAS_EN = new Set(('i im you he she it we they my your his her our their the an is are was were am be been does did dont doesnt '
+  + 'have has had can could would will should what where when who why how which this that these those there here please thanks thank '
+  + 'hello hi hiya bye goodbye yes yeah sorry excuse like want need much many some any with from to of in on at for and or but not '
+  + 'tea stew bread soda vegetables map postcard guidebook suitcase platform train station library book study read go going'
+  ).split(' '))
+
 /** Proporção do texto na escrita do idioma (para saber se o jogador escreveu no idioma ou em português).
  *  Alfabeto latino: proporção de palavras inequivocamente do idioma (alemão e francês: listas acima). */
 export function fracaoNativa(lang: string, texto: string): number {
   if (ehLatino(lang)) {
-    if (lang !== 'de' && lang !== 'fr') return 0
+    if (lang !== 'de' && lang !== 'fr' && lang !== 'en') return 0
     const ps = normalizarLatino(texto).trim().split(' ').filter(Boolean)
-    const palavras = lang === 'de' ? PALAVRAS_DE : PALAVRAS_FR
+    const palavras = lang === 'de' ? PALAVRAS_DE : lang === 'en' ? PALAVRAS_EN : PALAVRAS_FR
     return ps.length ? ps.filter(p => palavras.has(p)).length / ps.length : 0
   }
   const re = lang === 'ja' ? /[぀-ヿ一-鿿]/ : lang === 'zh' ? /[一-鿿]/ : /[؀-ۿ]/

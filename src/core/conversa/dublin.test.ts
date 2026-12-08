@@ -1,0 +1,265 @@
+// Conversa livre em Dublin (#683): seis fichas, motor local em inglês (sem API), venda com o preço da tabela canônica
+// da missão #674 e evidência `en.*`, recusa de venda em quem não vende, encontros simétricos e percurso A1 → A2 → B1.
+// Sem navegador. O currículo de inglês (src/content/curriculo/en.ts) é da parte t1: quando ele existe, os testes usam
+// os itens reais (e cobram que todo id citado exista lá); enquanto não existe, usam o mínimo abaixo, o mesmo contrato.
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import type { ItemCurriculo } from '../curriculo.ts'
+import { AOIFE, FICHAS_DUBLIN, PERCURSO_EN, UNIDADES_EN } from '../../content/conversa/dublin.ts'
+import { LEX_DUBLIN } from '../../content/dublin-lexico.ts'
+import { validateContentPurity } from '../validar-conteudo.ts'
+import { acharItens, memoriaVazia } from './motor.ts'
+import { parecePortuguesBr } from './escrita.ts'
+import { respostaLocal } from './local.ts'
+import type { PedidoTurno } from './tipos.ts'
+import { partidaVazia, processarTurno, type Modelo } from './turno.ts'
+
+// ── Itens do currículo ──────────────────────────────────────────────────────────────────────────
+const CAMINHO_EN = fileURLToPath(new URL('../../content/curriculo/en.ts', import.meta.url))
+const TEM_CURRICULO_EN = existsSync(CAMINHO_EN)
+const caminhoDinamico = '../../content/curriculo/en.ts'
+const modEn = TEM_CURRICULO_EN ? await import(/* @vite-ignore */ caminhoDinamico) as Record<string, unknown> : undefined
+const curriculoEn = modEn ? Object.values(modEn).find((v): v is { lang: string; itens: ItemCurriculo[] } =>
+  Boolean(v && typeof v === 'object' && (v as { lang?: string }).lang === 'en' && Array.isArray((v as { itens?: unknown }).itens))) : undefined
+
+/** Contrato mínimo `en.can.*`/`en.gram.*` que as fichas e o percurso citam (mesmos slugs de fr.ts / Le français pour tous). */
+const can = (slug: string, formas: string[], tipo: 'can' | 'gram' = 'can'): ItemCurriculo => ({
+  id: `en.${tipo}.${slug}`, tipo, titulo: slug, nivel: 'A1', ordem: 1, habilidades: ['fala'], fontes: [{ fonte: 'fixture', secao: '683' }], formas,
+})
+const FIXTURE_CAN: ItemCurriculo[] = [
+  can('cumprimentar', ['hello', 'hiya', 'good morning', 'goodbye', 'bye']),
+  can('apresentar-se', ['my name is', 'nice to meet you']),
+  can('nacionalidade', ['i am from', "i'm from", 'brazil', 'brazilian']),
+  can('pedir-comida', ['please', "i'd like", 'i would like', 'can i have', 'could i have']),
+  can('comprar-alimentos', ["i'll take", 'i will take', 'i want to buy', 'a bag of']),
+  can('escolher-prato', ["i'll have", 'i will have']),
+  can('preco', ['how much', 'how much is']),
+  can('localizar', ['where is', "where's"]),
+  can('horas', ['what time', "o'clock"]),
+  can('descrever', ['it is blue', "it's blue", 'it is old', "it's old", 'it is from']),
+  can('relacoes', ['neighbour', 'neighbours', 'my friend']),
+  can('contar-passado', ['yesterday', 'last night', 'i left', 'i went', 'i was']),
+  can('opiniao', ['i think', 'in my opinion']),
+  can('justificar-opiniao', ['because']),
+  can('viagem', ['day trip', 'i am going to', "i'm going to"]),
+  can('transporte', ['by train', 'the dart', 'by bus']),
+]
+const ITENS: readonly ItemCurriculo[] = curriculoEn?.itens ?? [...FIXTURE_CAN, ...LEX_DUBLIN]
+const IDS = new Set(ITENS.map(i => i.id))
+
+const F = FICHAS_DUBLIN
+const semApi: Modelo = async () => null
+const T0 = Date.UTC(2026, 11, 7, 9)
+const deps = (agora = T0) => ({ fichas: F, percurso: PERCURSO_EN, itens: ITENS, agora, modelo: semApi })
+const ped = (turno: string, npc: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({
+  turno, cidade: 'dublin', npc, entrada, nivel: 'A1', hora: 10, tJogo: T0, dinheiro: 2000, missao: '', revisar: [], camadas: { rom: false, pt: true }, sugestoesMostradas: [], ...over,
+})
+const local = (npc: string, entrada: string, turno = 0) => respostaLocal({ ficha: F[npc], memoria: memoriaVazia(), entrada, turno, sugestoes: [], itens: ITENS })
+
+/** Ids do currículo citados pelas fichas e pelo percurso. */
+function idsCitados(): string[] {
+  const out = new Set<string>()
+  for (const f of Object.values(F)) {
+    for (const o of f.oferece ?? []) for (const id of o.exige) out.add(id)
+    for (const op of f.oportunidades ?? []) for (const id of [op.objetivo, ...op.expressoes]) out.add(id)
+  }
+  for (const u of UNIDADES_EN) for (const id of [...u.can, ...u.requer, ...u.alvos]) out.add(id)
+  return [...out].sort()
+}
+
+describe('Dublin: fichas canônicas', () => {
+  it('exatamente 6 moradores (meta conversa: 6), todos dublin/en, cadências 2/2/2', () => {
+    expect(Object.keys(F).sort()).toEqual(['aoife', 'ciaran', 'maeve', 'niamh', 'orla', 'seamus'])
+    const cad: Record<string, number> = {}
+    for (const [id, f] of Object.entries(F)) {
+      expect(f).toMatchObject({ id, cidade: 'dublin', lang: 'en' })
+      cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
+      for (const campo of ['quem', 'personalidade', 'jeitoDeFalar', 'humor', 'motivo'] as const) expect(f[campo].length, `${id}.${campo}`).toBeGreaterThan(20)
+      for (const campo of ['gostos', 'opinioes', 'relacoes', 'fatos', 'improvisavel', 'desconhece', 'curiosidades'] as const) expect(f[campo].length, `${id}.${campo}`).toBeGreaterThanOrEqual(3)
+      expect(Object.keys(f.rotina).sort()).toEqual(['manha', 'noite', 'tarde'])
+      expect(f.objetos.length, id).toBeGreaterThanOrEqual(3)
+      for (const [k, falas] of Object.entries(f.local)) {
+        expect(falas.length, `${id}.local.${k}`).toBeGreaterThan(0)
+        for (const x of falas) {
+          expect(x.orig.trim(), `${id}.${k}`).not.toBe('')
+          expect(x.pt.trim(), `${id}.${k}`).not.toBe('')
+          expect(x.rom, `${id}.${k}`).toBe('')
+        }
+      }
+      expect(f.oportunidades?.length, id).toBeGreaterThan(0)
+    }
+    expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
+  })
+
+  it('preços da tabela canônica (centavos) e quem não vende', () => {
+    const tabela = Object.fromEntries(Object.values(F).map(f => [f.id, (f.oferece ?? []).map(o => [o.item, o.preco])]))
+    expect(tabela).toEqual({
+      ciaran: [], maeve: [],
+      aoife: [['dublin-tea', 250], ['dublin-irish-stew', 850]],
+      niamh: [['dublin-soda-bread', 300], ['dublin-stew-veg', 450]],
+      orla: [['dublin-postcard', 200], ['dublin-vintage-map', 500]],
+      seamus: [['dublin-tea', 250], ['dublin-pocket-guide', 400]],
+    })
+    // os fatos dizem o mesmo preço em euro
+    expect(F.aoife.fatos.join(' ')).toMatch(/2,50 €.*8,50 €/)
+    expect(F.niamh.fatos.join(' ')).toMatch(/3,00 €.*4,50 €/)
+    expect(F.orla.fatos.join(' ')).toMatch(/2,00 €.*5,00 €/)
+    expect(F.seamus.fatos.join(' ')).toMatch(/2,50 €.*4,00 €/)
+    expect(F.ciaran.fatos.join(' ')).toMatch(/Não vende nada/)
+    expect(F.maeve.fatos.join(' ')).toMatch(/Não vende nada/)
+    // viagem do portal: gratuita e instantânea
+    expect(F.ciaran.fatos.join(' ')).toMatch(/gratuita e instantânea: zero euro, zero minuto/)
+  })
+
+  it('inglês irlandês sem caricatura e sem português nas falas em inglês', () => {
+    const todas = Object.values(F).flatMap(f => Object.values(f.local).flat().map(x => x.orig)).join(' \n ')
+    expect(todas).not.toMatch(/top o[’']? the mornin|begorrah|leprechaun|shamrock|faith and/i)
+    for (const f of Object.values(F)) for (const x of Object.values(f.local).flat()) expect(parecePortuguesBr(x.orig, 'en'), x.orig).toBe(false)
+  })
+
+  it('encontros simétricos, só entre os 6, e cada morador cita os outros nas relações', () => {
+    for (const f of Object.values(F)) for (const e of f.encontros) {
+      expect(F[e.com], `${f.id} → ${e.com}`).toBeDefined()
+      expect(F[e.com].encontros, `${e.com} ↔ ${f.id}`).toContainEqual({ com: f.id, hora: e.hora })
+      expect(f.relacoes.some(r => r.startsWith(F[e.com].nome.split(' ')[0])), `${f.id} relaciona ${e.com}`).toBe(true)
+    }
+  })
+
+  it('todo objeto à vista tem item en.lex.* com o slug do núcleo, e o léxico casa as formas', () => {
+    const lexIds = new Set(LEX_DUBLIN.map(i => i.id))
+    for (const f of Object.values(F)) for (const o of f.objetos) {
+      const slug = o.orig.replace(/^(?:the|a|an)\s+/i, '').toLowerCase().replace(/\s+/g, '-')
+      expect(lexIds.has(`en.lex.${slug}`), `${f.id}: ${o.orig}`).toBe(true)
+    }
+    expect(acharItens('en', ITENS, 'A cup of tea, please.')).toEqual(expect.arrayContaining(['en.lex.tea', 'en.can.pedir-comida']))
+    expect(acharItens('en', ITENS, 'Could I have an Irish stew?')).toContain('en.lex.irish-stew')
+    expect(acharItens('en', ITENS, 'Where is the Book of Kells?')).toEqual(expect.arrayContaining(['en.lex.book-of-kells', 'en.can.localizar']))
+    // português não gera evidência falsa de en.lex
+    for (const t of ['quero um chá', 'quanto custa o mapa?', 'onde fica a biblioteca?', 'o que é isso?']) {
+      expect(acharItens('en', ITENS, t).filter(id => id.startsWith('en.lex.')), t).toEqual([])
+    }
+  })
+
+  it('conteúdo puro (sem DOM, sem API paga, sem ElevenLabs)', () => {
+    for (const arq of ['content/conversa/dublin.ts', 'content/dublin-lexico.ts']) {
+      expect(validateContentPurity(arq, readFileSync(fileURLToPath(new URL(`../../${arq}`, import.meta.url)), 'utf8')), arq).toEqual([])
+    }
+    expect(JSON.stringify(F)).not.toMatch(/elevenlabs|api[_-]?key|anthropic/i)
+  })
+})
+
+describe('Dublin: currículo (ids reais)', () => {
+  it('todo id citado pelas 6 fichas e por PERCURSO_EN existe no currículo de inglês', () => {
+    const faltam = idsCitados().filter(id => !IDS.has(id))
+    expect(faltam, TEM_CURRICULO_EN ? 'ids ausentes de src/content/curriculo/en.ts (espalhar LEX_DUBLIN e conferir os can)' : 'fixture').toEqual([])
+    expect(idsCitados().every(id => id.startsWith('en.'))).toBe(true)
+  })
+  it.runIf(TEM_CURRICULO_EN)('com o currículo real: os en.lex.* de Dublin estão lá, com as mesmas formas', () => {
+    for (const lex of LEX_DUBLIN) expect(ITENS.find(i => i.id === lex.id)?.formas, lex.id).toEqual(expect.arrayContaining(lex.formas!))
+  })
+  it('percurso A1 → A2 → B1, ordenado, cada unidade aberta por um dos 6 e requisitos já vistos antes', () => {
+    expect(PERCURSO_EN.lang).toBe('en')
+    const niveis = UNIDADES_EN.map(u => u.nivel)
+    expect(niveis.filter(n => n === 'A1').length).toBeGreaterThanOrEqual(6)
+    expect(niveis.filter(n => n === 'A2').length).toBeGreaterThanOrEqual(3)
+    expect(niveis.filter(n => n === 'B1').length).toBeGreaterThanOrEqual(3)
+    expect([...niveis].sort()).toEqual(niveis)
+    const ordens = UNIDADES_EN.map(u => u.ordem)
+    expect([...ordens].sort((a, b) => a - b)).toEqual(ordens)
+    const vistos = new Set<string>()
+    for (const u of UNIDADES_EN) {
+      expect(F[u.npc], u.id).toBeDefined()
+      for (const r of u.requer) expect(vistos.has(r), `${u.id} requer ${r}`).toBe(true)
+      for (const c of u.can) expect(u.alvos.includes(c) || u.can.length > 1, `${u.id}: ${c}`).toBe(true)
+      for (const id of [...u.can, ...u.alvos]) vistos.add(id)
+    }
+    expect(new Set(UNIDADES_EN.map(u => u.npc))).toEqual(new Set(Object.keys(F)))
+  })
+})
+
+describe('Dublin: modo local (sem API) em inglês', () => {
+  it('saudação, nome, objeto, agradecimento, não entendi e despedida', () => {
+    for (const npc of Object.keys(F)) {
+      expect(local(npc, 'Hello!').sentido, npc).toBe('cumprimentou')
+      expect(local(npc, 'Good morning').sentido, npc).toBe('cumprimentou')
+      expect(local(npc, 'Thank you!').sentido, npc).toBe('agradeceu')
+      expect(local(npc, 'Cheers').sentido, npc).toBe('agradeceu')
+      expect(local(npc, "Sorry, I don't understand").sentido, npc).toBe('não entendeu')
+      expect(local(npc, 'Sorry?').sentido, npc).toBe('não entendeu')
+      expect(local(npc, 'Bye!').acao, npc).toBe('despedir')
+      expect(local(npc, 'See you later').acao, npc).toBe('despedir')
+      const r = local(npc, 'xyz')
+      expect(r.sentido).toBe('algo que o modo local não entende')
+      expect(r.fala.map(f => f.orig).join(' ')).not.toMatch(/[぀-ヿ一-鿿؀-ۿ]/u)
+    }
+    expect(local('ciaran', 'Hello!').fala[0]).toEqual(F.ciaran.local.saudacao[0])
+    expect(local('ciaran', 'Bye!').fala[0]).toEqual(F.ciaran.local.despedida[0])
+  })
+  it('nome: "My name is Caio" e "I\'m Caio"; origem e estado não são nome', () => {
+    const r = local('maeve', 'My name is Caio')
+    expect(r).toMatchObject({ sentido: 'disse o nome', assunto: 'apresentação' })
+    expect(r.fala[0].orig).toBe('Nice to meet you, Caio!')
+    expect(r.lembrar[0].texto).toBe('o jogador se chama Caio')
+    expect(local('aoife', "Hi, I'm Caio").fala[0].orig).toBe('Nice to meet you, Caio!')
+    expect(local('aoife', "I'm Brazilian").sentido).not.toBe('disse o nome')
+    expect(local('aoife', "I'm Hungry").sentido).not.toBe('disse o nome')
+  })
+  it('pergunta de objeto: "What is the soda bread?" ensina o objeto certo (singular e plural)', () => {
+    const r = local('niamh', 'What is the soda bread?')
+    expect(r.fala[0]).toEqual({ orig: 'This is the soda bread.', rom: '', pt: 'É o pão de soda.' })
+    expect(r.ensino[0].nota).toMatch(/3,00 €/)
+    expect(local('niamh', 'vegetables?').fala[0].orig).toBe('These are the vegetables.')
+    expect(local('maeve', "What's the Book of Kells?").fala[0].orig).toBe('This is the Book of Kells.')
+    expect(local('ciaran', 'o que é a mala?').fala[0].orig).toBe('This is the suitcase.')
+  })
+  it('pedido: entrega o item certo com artigo inglês e a oferta da ficha', () => {
+    expect(local('aoife', 'A cup of tea, please')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-tea' })
+    expect(local('aoife', 'A cup of tea, please').fala[0].orig).toBe('Here you go: a tea. Enjoy!')
+    expect(local('aoife', "I'd like an Irish stew")).toMatchObject({ acao: 'oferecer_item', item: 'dublin-irish-stew' })
+    expect(local('aoife', "I'd like an Irish stew").fala[0].orig).toBe('Here you go: an Irish stew. Enjoy!')
+    expect(local('niamh', 'Can I have a bag of vegetables?')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-stew-veg' })
+    expect(local('niamh', 'Can I have a bag of vegetables?').fala[0].orig).toBe('Here you go: some vegetables. Enjoy!')
+    expect(local('niamh', 'A soda bread, thanks')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-soda-bread' })
+    expect(local('orla', 'Two postcards, please')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-postcard' })
+    expect(local('orla', 'Could I have an old map?')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-vintage-map' })
+    expect(local('seamus', 'A guidebook, please')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-pocket-guide' })
+    expect(local('seamus', 'A pot of tea, please')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-tea' })
+  })
+  it('recusa de venda: Ciarán e Maeve não vendem nada, nem com pedido explícito', () => {
+    for (const npc of ['ciaran', 'maeve']) for (const t of ['A cup of tea, please', "I'd like a guidebook", 'Can I have a map, please?']) {
+      const r = local(npc, t)
+      expect(r.acao, `${npc}: ${t}`).not.toBe('oferecer_item')
+      expect(r.item, `${npc}: ${t}`).toBe('')
+    }
+  })
+})
+
+describe('Dublin: turno completo (processarTurno) com venda e evidência en.*', () => {
+  it('abre com a saudação em inglês, vende o chá da Aoife por 250 e registra evidência en.lex.tea do jogador', async () => {
+    const p = partidaVazia()
+    const abre = await processarTurno(p, ped('t-dub-00001', 'aoife', ''), deps())
+    expect(abre.resposta.fala[0].orig).toMatch(/^(Hello! Come in!|Hiya!)/)
+    const r = await processarTurno(p, ped('t-dub-00002', 'aoife', 'A cup of tea, please!'), deps(T0 + 60_000))
+    expect(r.venda).toMatchObject({ item: 'dublin-tea', preco: 250 })
+    expect(r.evidencias.some(e => e.item === 'en.lex.tea' && e.iniciativa === 'jogador')).toBe(true)
+    expect(r.evidencias.some(e => e.item === 'en.can.pedir-comida' && e.iniciativa === 'jogador')).toBe(true)
+    expect(r.evidencias.every(e => e.item.startsWith('en.') || e.item.startsWith('x:en:'))).toBe(true)
+  })
+  it('sem dinheiro não vende; Ciarán nunca vende, nem se o modelo tentar', async () => {
+    const pobre = await processarTurno(partidaVazia(), ped('t-dub-00003', 'aoife', "I'd like an Irish stew", { dinheiro: 100 }), deps())
+    expect(pobre.venda).toBeFalsy()
+    const modelo: Modelo = async () => ({
+      r: { ...local('aoife', 'A cup of tea, please'), acao: 'oferecer_item', item: 'dublin-tea' },
+      m: { modelo: 'x', latenciaMs: 1, entrada: 1, saida: 1, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' },
+    })
+    const r = await processarTurno(partidaVazia(), ped('t-dub-00004', 'ciaran', 'A cup of tea, please'), { ...deps(), modelo })
+    expect(r.venda).toBeFalsy()
+  })
+  it('a ficha da Aoife declara "Pedir uma bebida" com objetivo e expressões do currículo', () => {
+    const op = AOIFE.oportunidades![0]
+    expect(op.situacao).toBe('Pedir uma bebida')
+    for (const id of [op.objetivo, ...op.expressoes]) expect(IDS.has(id), id).toBe(true)
+    expect(op.fechada.orig).not.toMatch(/\btea\b/i)
+  })
+})
