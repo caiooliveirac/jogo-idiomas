@@ -112,7 +112,7 @@ function dialogo(level: Level): Dialog {
 export const licao17: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-17',
   dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
-  npcs: [{ id: 'yamada', who: 'yamada', at: { x: 9, z: -11 }, node: 'yamada_oi', done: 'yamada:c1', color: '#665d49', modelo: 'base_old', curriculo,
+  npcs: [{ id: 'yamada', role: 'Zelador do templo', summary: 'Recebe quem entra no templo (adulto 100 ienes, criança grátis); calmo, conta a folga de ontem com foto do templo e do chá e é amigo da Mika.', who: 'yamada', at: { x: 9, z: -11 }, node: 'yamada_oi', done: 'yamada:c1', color: '#665d49', modelo: 'base_old', curriculo,
     capitulos: [{ node: 'yamada_volta', if: 'yamada:c1', done: 'yamada:c2', outroDia: true }] }],
   speakers: { yamada: 'Yamada-san (やまだ)' },
 }
