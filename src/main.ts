@@ -51,8 +51,9 @@ import { createPainel } from './ui/painel.ts'
 import './ui/painel.css'
 import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
-import { curriculoDe } from './content/curriculo/index.ts'
+import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
+import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
 import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
 import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
@@ -64,7 +65,7 @@ import './ui/progresso.css'
 import { langDisplayName } from './ui/direcao-texto.ts'
 import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
 import { enredoDoMorador } from './core/conversa/enredo.ts'
-import { fecharCenaPelaConversa } from './core/conversa/cena.ts'
+import { cenaPendente, fecharCenaPelaConversa } from './core/conversa/cena.ts'
 import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, onAudioMute, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
@@ -815,9 +816,30 @@ const conversaDe = (id: string) => {
   if (!conversas.has(id)) conversas.set(id, novaConversa(id))
   return conversas.get(id) ?? null
 }
+const fichasCache = new Map<string, ReturnType<typeof fichasDaCidade>>()
+const fichasCompletasDaCidade = (cid: string) => {
+  if (!world.cities[cid]) return undefined
+  let cached = fichasCache.get(cid)
+  if (!cached) {
+    cached = fichasDaCidade(world.cities[cid].content, FICHAS[cid], CANONICAL_KNOWLEDGE.npcs)
+    fichasCache.set(cid, cached)
+  }
+  return cached
+}
+const cidadeIdParaLang = (l: string, cidadePreferida?: string): string | undefined => {
+  if (cidadePreferida && world.cities[cidadePreferida]) return cidadePreferida
+  return Object.entries(world.cities).find(([, c]) => c.content.lang === l)?.[0]
+}
+const idiomasSuportadosProgresso = [
+  ...new Set([
+    ...Object.values(world.cities).map(c => c.content.lang),
+    ...Object.keys(CURRICULOS).filter(l => l !== 'ar'),
+  ]),
+]
+
 const novaConversa = (id: string) => {
   // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (o servidor monta as mesmas).
-  const fichas = world.cities[id] ? fichasDaCidade(world.cities[id].content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs) : {}
+  const fichas = fichasCompletasDaCidade(id) ?? {}
   const langConversa = world.cities[id]?.content.lang ?? ''
   return Object.keys(fichas).length && conta ? criarConversaLivre({
     conta,
@@ -826,7 +848,16 @@ const novaConversa = (id: string) => {
     hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
     tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
     dinheiro: () => ref.current?.state.hero.money ?? 0,
-    missao: () => '',
+    missao: npc => {
+      const g = ref.current
+      if (!g) return ''
+      const pend = cenaPendente(g, npc)
+      if (pend) return pend.node
+      const ch = cityChallenges(g.city.id).find(c => c.contexto.npc === npc && !c.contexto.fimFlags?.some(f => g.state.flags.includes(f)))
+      if (ch) return ch.titulo
+      if (g.state.phase === 'dialogo' && g.state.talking === npc && g.state.node) return g.state.node
+      return ''
+    },
     // O morador sabe o que já viveu com o jogador e quais objetivos a cidade declara para ele.
     enredo: npc => (ref.current ? enredoDoMorador(ref.current, npc) : ''),
     assuntos: npc => ref.current?.city.npcs.find(n => n.id === npc)?.curriculo?.filter(id => id.includes('.can.')) ?? [],
@@ -893,10 +924,22 @@ const progresso = conta ? criarProgresso({
   aoPraticar: (evs, r, sit) => {
     const g = ref.current
     if (!g) return
+    const pratLang = evs[0] ? langDe(evs[0]) : city.lang
     // A prática alimenta a mesma revisão espaçada e o mesmo perfil do jogo (ponte.ts): nada paralelo.
-    aplicarEvidencias(g, evs, curriculoDe(city.lang)?.itens ?? [], Date.now())
-    if (r.veredito === 'nao-reconheci' && sit.aceitas[0]) aplicarErroDePratica(g, { lang: city.lang, termo: sit.aceitas[0].orig, pt: sit.aceitas[0].pt, item: sit.alvo }, Date.now())
+    aplicarEvidencias(g, evs, curriculoDe(pratLang)?.itens ?? [], Date.now())
+    if (r.veredito === 'nao-reconheci' && sit.aceitas[0]) aplicarErroDePratica(g, { lang: pratLang, termo: sit.aceitas[0].orig, pt: sit.aceitas[0].pt, item: sit.alvo }, Date.now())
     saveState(g)
+  },
+  idiomasSuportados: () => idiomasSuportadosProgresso,
+  nomeIdiomaPorLang: l => langDisplayName(l),
+  curriculoPorLang: l => curriculoDe(l),
+  cityPorLang: (l, cidadePreferida) => {
+    const cid = cidadeIdParaLang(l, cidadePreferida)
+    return cid ? world.cities[cid]?.content : undefined
+  },
+  fichasPorLang: (l, cidadePreferida) => {
+    const cid = cidadeIdParaLang(l, cidadePreferida)
+    return cid ? fichasCompletasDaCidade(cid) : undefined
   },
   temAudio: l => hasAudio(l),
   tocar: l => { playLine(l) },
