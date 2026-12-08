@@ -477,7 +477,9 @@ export interface HudPedagogyHooks {
   isBlocked(): boolean
   onPersist(): void
   onOpenVocab(req: OpenVocabRequest): void
-  onShowEvidence(challengeId: string): void
+  onShowEvidence?(challengeId: string): void
+  /** Aviso não bloqueante de desafio concluído (selo de novidade no botão de Missões, sem abrir painel). */
+  onMissionNotice?(challengeId: string): void
   onDiaryChanged?(): void
   onNewVisit?: (g: Game) => void
   orders?: readonly OrderDef[]
@@ -800,7 +802,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     }
     if (newlyDone.length) {
       ped.onPersist()
-      if (!ped.bot && !ped.isBlocked() && g.state.phase === 'explorar') ped.onShowEvidence(newlyDone[0])
+      if (!ped.bot) for (const id of newlyDone) ped.onMissionNotice?.(id)
     }
   }
 
