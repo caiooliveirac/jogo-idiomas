@@ -2,6 +2,10 @@
 // Prefixo estável em dois blocos com cache: regras comuns do idioma (iguais para todos os moradores) e ficha.
 // Contexto curto e a fala do jogador no fim.
 import Anthropic from '@anthropic-ai/sdk'
+import {
+  ESQUEMA_ASSISTENTE, lerRespostaAssistente, mensagemAssistente, sistemaAssistente,
+  type AssistenteModelo, type ChamadaAssistenteModelo,
+} from '../src/core/conversa/assistente-api.ts'
 import { ESQUEMA_RESPOSTA, contextoCurto, fichaDoMorador, regrasComuns } from '../src/core/conversa/prompt.ts'
 import { custo, lerResposta, type Precos } from '../src/core/conversa/resposta.ts'
 import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
@@ -91,6 +95,57 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
     } catch (e) {
       cfg.registrar({ npc: c.ficha.id, erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200), latenciaMs: Date.now() - t0 })
+      return null
+    }
+  }
+}
+
+/** Blocos estáveis do assistente em cache: regras do idioma + ficha do morador. */
+export function sistemaDoAssistente(c: ChamadaAssistenteModelo): Anthropic.TextBlockParam[] {
+  const [regras, ficha] = sistemaAssistente(c.ficha)
+  return [
+    { type: 'text', text: regras, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: ficha, cache_control: { type: 'ephemeral' } },
+  ]
+}
+
+/**
+ * Chamada server-side ao modelo para o assistente (tradutor + 6 ajudas + naturalidade).
+ * Compartilha o teto diário (`podeGastar`/`gastou`) e o log JSONL com a conversa; em falha ou teto devolve `null`
+ * para o servidor cair sem erro em `executarAssistenteLocal`.
+ */
+export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic()): AssistenteModelo {
+  return async (c) => {
+    if (!cfg.podeGastar()) { cfg.registrar({ assistente: c.pedido.tipo, npc: c.ficha.id, erro: 'teto-diario' }); return null }
+    const t0 = Date.now()
+    try {
+      const resp = await client.messages.create({
+        model: cfg.modelo,
+        max_tokens: Math.min(cfg.maxTokens, 900),
+        ...pensamento(cfg),
+        ...(cfg.formato === 'texto' ? {} : {
+          output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: ESQUEMA_ASSISTENTE as unknown as Record<string, unknown> } },
+        }),
+        system: sistemaDoAssistente(c),
+        messages: [{ role: 'user', content: mensagemAssistente(c.ficha, c.pedido, c.contextoExtra) }],
+      })
+      const latenciaMs = Date.now() - t0
+      const texto = resp.content.map(b => (b.type === 'text' ? b.text : '')).join('')
+      const u = resp.usage
+      const uso = { entrada: u.input_tokens, saida: u.output_tokens, cacheEscrita: u.cache_creation_input_tokens ?? 0, cacheLeitura: u.cache_read_input_tokens ?? 0 }
+      const usd = custo(uso, cfg.precos)
+      cfg.gastou(usd)
+      const r = resp.stop_reason === 'refusal' ? null : lerRespostaAssistente(texto, c.pedido, c.ficha.lang)
+      cfg.registrar({ assistente: c.pedido.tipo, npc: c.ficha.id, modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
+      if (!r) return null
+      return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
+    } catch (e) {
+      cfg.registrar({
+        assistente: c.pedido.tipo,
+        npc: c.ficha.id,
+        erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        latenciaMs: Date.now() - t0,
+      })
       return null
     }
   }
