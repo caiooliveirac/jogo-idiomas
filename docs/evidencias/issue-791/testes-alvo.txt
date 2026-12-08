@@ -1,0 +1,20 @@
+# #791 — testes do que mudou (vitest, 3 arquivos)
+
+npx vitest run src/core/kyoto-curriculo.test.ts src/core/conversa/kyoto.test.ts server/kyoto-api.test.ts
+
+ Test Files  3 passed (3)
+      Tests  53 passed (53)
+  - src/core/conversa/kyoto.test.ts (42 tests)
+  - src/core/kyoto-curriculo.test.ts (7 tests)
+  - server/kyoto-api.test.ts (4 tests)
+
+Cidades vizinhas sem regressão (209 testes):
+npx vitest run src/core/conversa/cairo.test.ts src/core/conversa/xian.test.ts src/core/conversa/strasbourg.test.ts src/core/conversa/dublin.test.ts src/core/conversa/freiburg.test.ts src/core/conversa/conversa.test.ts
+ Test Files  6 passed (6)
+      Tests  209 passed (209)
+
+Tipo:
+npx tsc -p .  => EXIT:0
+
+Currículo:
+node scripts/curriculo.mjs --checar => matriz do currículo em dia (EXIT:0)
