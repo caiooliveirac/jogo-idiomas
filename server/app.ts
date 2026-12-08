@@ -72,6 +72,8 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurno | string {
     camadas: { rom: camadas.rom !== false, pt: camadas.pt !== false },
     sugestoesMostradas: sug.map(s => ({ orig: texto((s as Record<string, unknown>)?.orig, 120), rom: texto((s as Record<string, unknown>)?.rom, 160), pt: texto((s as Record<string, unknown>)?.pt, 160) })),
     ...(o.canal === 'fala' ? { canal: 'fala' as const } : {}),
+    ...(texto(o.enredo, 400) ? { enredo: texto(o.enredo, 400) } : {}),
+    assuntos: (Array.isArray(o.assuntos) ? o.assuntos : []).slice(0, 8).map(x => texto(x, 100)).filter(id => /^[a-z]{2,3}\.can\.[a-z0-9-]+$/.test(id)),
   }
 }
 

@@ -108,7 +108,9 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     revisar: [...new Set([...ped.revisar, ...lacunas(p.registro, f.lang).map(forma)])].slice(0, 4),
     erros: errosParaRever(p.registro, f.lang, deps.agora ?? 0).map(e => ({ natural: e.natural, porque: e.porque, vezes: e.vezes })),
     // Perfil do idioma da conta (comum a todos os moradores): só formas, apoios e dias; nada de lembrança pessoal.
-    adaptacao: adaptacaoPara(f, p.registro.indice?.[f.lang] ?? {}, deps.itens, { agora: deps.agora ?? 0, percurso: deps.percurso }),
+    adaptacao: adaptacaoPara(f, p.registro.indice?.[f.lang] ?? {}, deps.itens, { agora: deps.agora ?? 0, percurso: deps.percurso, assuntos: ped.assuntos }),
+    // Enredo com este jogador (capítulos vividos, fios abertos): vem do jogo, como fato; o modelo cita, não inventa.
+    ...(ped.enredo ? { enredo: ped.enredo } : {}),
   }
 }
 
@@ -132,7 +134,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens, pergunta: contexto.adaptacao?.pergunta ?? undefined }),
+    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens, pergunta: perguntaLocal(contexto) }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
 
@@ -147,6 +149,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: r.fala,
   })
   if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps))
+  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps))
   // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida.
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
@@ -233,6 +236,40 @@ function evidenciasDeOportunidade(p: Partida, f: Ficha, entrada: string, doTurno
     })
     if (!doJogador.some(e => e.item === a.op.objetivo)) out.push(novo(a.op.objetivo))
     if (a.alternativa) out.push(novo(idVariante(f.lang, a.alternativa.orig), { lang: f.lang, rotulo: a.alternativa.orig, pt: a.alternativa.pt }))
+  }
+  return out
+}
+
+/** Conversa local (sem modelo): só há pergunta pronta quando a ficha declara as falas. */
+function perguntaLocal(c: Contexto) {
+  const q = c.adaptacao?.pergunta
+  return q?.fala ? { fala: q.fala, simples: q.simples ?? q.fala } : undefined
+}
+
+/**
+ * Intenção julgada pelo modelo: o morador entendeu que a mensagem cumpriu um objetivo do contexto, mesmo sem a
+ * frase-modelo. O motor aceita como objetivo resolvido (nunca como domínio de forma) e guarda a frase do jogador
+ * como variante dele. Só vale id que o contexto ofereceu, frase no idioma da cidade e que não seja cópia de uma
+ * sugestão aberta (aí é apoio).
+ */
+function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], r: RespostaNpc, c: Contexto, ped: PedidoTurno, deps: DepsTurno): Evidencia[] {
+  const oferecidos = new Set((c.adaptacao?.objetivos ?? []).map(o => o.id))
+  const ja = new Set(doTurno.filter(e => e.iniciativa === 'jogador').map(e => e.item))
+  const out: Evidencia[] = []
+  if (!r.entendeu || fracaoNativa(f.lang, entrada) < 0.5) return out
+  const onde = doTurno[0]?.onde ?? `conversa:${f.id}:livre`
+  const copiou = ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, entrada) || contemFrase(f.lang, entrada, s.orig))
+  for (const id of [...new Set(r.resolveu ?? [])].filter(x => oferecidos.has(x) && !ja.has(x)).slice(0, 2)) {
+    const novo = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
+      item, iniciativa: 'jogador', t: deps.agora, onde, npc: f.id, conversa: '', trecho: entrada, objetivo: id, resolveu: true, juiz: 'modelo',
+      ...(copiou
+        ? { nivel: 'entendido' as const, modo: 'assistida' as const, apoios: ['sugestao'] }
+        : { nivel: nivelAutonomo(p.registro, f.lang, item, f.id, onde), modo: 'autonoma' as const, apoios: [] }),
+      ...extra,
+    })
+    out.push(novo(id))
+    // A frase dele vira variante própria do objetivo (com o que o morador entendeu, em português).
+    if (entrada.length <= 60) out.push(novo(idVariante(f.lang, entrada), { lang: f.lang, rotulo: entrada, pt: r.sentido.slice(0, 120) }))
   }
   return out
 }

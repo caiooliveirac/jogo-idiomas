@@ -107,6 +107,8 @@ export interface Marco {
   apoios: string[]
   /** Para `lembrou7`: intervalo vencido, em dias. */
   dias?: number
+  /** 'modelo' = o morador reconheceu a intenção sem a frase-modelo (não prova forma nenhuma). */
+  juiz?: 'modelo'
 }
 export type NomeMarco = Grau | 'lembrou7'
 export const MARCOS: readonly NomeMarco[] = ['contato', 'apoio', 'recuperacao', 'reutilizacao', 'lembrou7']
@@ -127,6 +129,7 @@ export interface Exemplo {
   objetivo?: string
   resolveu?: boolean
   acao?: string
+  juiz?: 'modelo'
 }
 export interface DetalheItem {
   /** Último encontro (para medir o intervalo vencido pela recuperação seguinte). */
@@ -209,11 +212,12 @@ function exemploDe(e: Evidencia): Exemplo {
     trecho: cortar(e.trecho, 200), apoios: e.apoios.slice(0, 6),
     ...(e.natural ? { natural: cortar(e.natural, 200) } : {}), ...(e.pista ? { pista: cortar(e.pista, 160) } : {}),
     ...(e.objetivo ? { objetivo: e.objetivo } : {}), ...(e.resolveu !== undefined ? { resolveu: e.resolveu } : {}), ...(e.acao ? { acao: e.acao } : {}),
+    ...(e.juiz ? { juiz: e.juiz } : {}),
   }
 }
 const marcoDe = (e: Evidencia, dias?: number): Marco => ({
   t: e.t, ev: idEvidencia(e), trecho: cortar(e.trecho, 200), onde: e.onde, npc: e.npc, canal: canalDe(e), origem: origemDe(e), apoios: e.apoios.slice(0, 6),
-  ...(dias !== undefined ? { dias } : {}),
+  ...(dias !== undefined ? { dias } : {}), ...(e.juiz ? { juiz: e.juiz } : {}),
 })
 
 /** Que habilidade a tentativa amostrou, e com que força (0 contato, 1 apoio, 2 sozinho). */
