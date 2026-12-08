@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { strasbourg } from '../content/strasbourg.ts'
+import { BASTIEN as FICHA_BASTIEN } from '../content/conversa/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { lerCaderno } from './caderno.ts'
@@ -274,6 +275,20 @@ describe.each(LEVELS)('consequências cruzadas da praça (%s)', level => {
     expect(g2.state.flags).toEqual(expect.arrayContaining(keep))
     expect(capituloAtual(g2.state, LUCIE)?.node).toBe('lucie_famille')
     expect(capituloAtual(g2.state, BASTIEN)?.node).toBe('bastien_ecole')
+  })
+})
+
+describe('cânone #645/#787: tradução de bastien_ecole', () => {
+  it('traduz "pendant vingt ans" por "durante vinte anos" em A1, A2 e B1, sem "quarenta anos", alinhado à ficha do Bastien', () => {
+    expect(FICHA_BASTIEN.fatos.join(' ')).toMatch(/vinte anos/)
+    expect(FICHA_BASTIEN.fatos.join(' ')).not.toMatch(/quarenta anos/)
+    for (const n of LEVELS) {
+      const linha = strasbourg.dialog[n].bastien_ecole.lines[0]
+      expect(linha.who, n).toBe('bastien')
+      expect(linha.de, n).toMatch(/pendant vingt ans/i)
+      expect(linha.pt, n).toMatch(/durante vinte anos/i)
+      expect(linha.pt, n).not.toMatch(/quarenta anos/i)
+    }
   })
 })
 

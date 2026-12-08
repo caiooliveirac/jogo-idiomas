@@ -1,5 +1,5 @@
 // Missão "Os apóstolos do meio-dia e meia" (fio `horloge` do caderno; issue #427).
-// Gancho: a área em volta da Cathédrale e o Kougelhopf da Boulangerie Roux (prateleira e horário « Ouvert de 7 h à 19 h.
+// Gancho: a área em volta da Cathédrale e o Kougelhopf da Boulangerie Roux (prateleira e horário « Ouvert de 6 h à 19 h.
 // Fermé le lundi », interiores.ts). Fato real: o relógio astronômico da Cathédrale de Strasbourg anda pela hora solar
 // local, meia hora atrás do relógio oficial; por isso o desfile dos apóstolos é às 12h30, não ao meio-dia.
 // Percurso: placa do relógio → Madame Roux (vous), que diz que o Théo sempre erra a hora e manda um kougelhopf →
