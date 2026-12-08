@@ -1,0 +1,12 @@
+$ npm run metas -- dublin
+SHA: 3112eace0ec7b798093a2516fca8ac198eb8a20b
+Início: 2026-12-08T02:52:09Z
+
+
+> metas
+> node scripts/metas.mjs dublin
+
+cidade desconhecida: dublin
+
+Fim: 2026-12-08T02:52:09Z
+Saída: 2 (0s)
