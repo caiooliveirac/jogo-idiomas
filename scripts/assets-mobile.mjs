@@ -372,6 +372,114 @@ export function inspecionarCabecalhoGlbArquivo(caminho) {
   }
 }
 
+function contarGeometriaGltfJson(json) {
+  const meshes = Array.isArray(json.meshes) ? json.meshes : []
+  const accessors = Array.isArray(json.accessors) ? json.accessors : []
+  const nodes = Array.isArray(json.nodes) ? json.nodes : []
+  const meshStats = meshes.map(mesh => {
+    const prims = Array.isArray(mesh?.primitives) ? mesh.primitives : []
+    let triangulos = 0
+    for (const p of prims) {
+      const modo = p?.mode ?? 4
+      const accIdx = p?.indices != null ? p.indices : p?.attributes?.POSITION
+      const count = accIdx != null ? (accessors[accIdx]?.count ?? 0) : 0
+      if (modo === 4) triangulos += Math.floor(count / 3)
+      else if (modo === 5 || modo === 6) triangulos += Math.max(0, count - 2)
+    }
+    return { triangulos, drawCalls: prims.length }
+  })
+
+  // Conta referências de nós na cena padrão (ou em todos os nós se `scenes` estiver ausente)
+  const usosPorMalha = new Map()
+  let nosComMalha = 0
+  if (nodes.length > 0) {
+    const cenaPadrao = Array.isArray(json.scenes) ? json.scenes[json.scene ?? 0] : null
+    const raizes = Array.isArray(cenaPadrao?.nodes) ? cenaPadrao.nodes : nodes.map((_, i) => i)
+    const pilha = [...raizes]
+    const visitados = new Set()
+    while (pilha.length > 0) {
+      const idx = pilha.pop()
+      if (visitados.has(idx)) continue
+      visitados.add(idx)
+      const n = nodes[idx]
+      if (!n) continue
+      if (typeof n.mesh === 'number' && n.mesh >= 0 && n.mesh < meshStats.length) {
+        usosPorMalha.set(n.mesh, (usosPorMalha.get(n.mesh) ?? 0) + 1)
+        nosComMalha++
+      }
+      if (Array.isArray(n.children)) {
+        for (const ch of n.children) pilha.push(ch)
+      }
+    }
+  }
+
+  let triangulos = 0
+  let drawCalls = 0
+  if (usosPorMalha.size > 0) {
+    for (const [mIdx, usos] of usosPorMalha.entries()) {
+      triangulos += meshStats[mIdx].triangulos * usos
+      drawCalls += meshStats[mIdx].drawCalls * usos
+    }
+  } else {
+    for (const st of meshStats) {
+      triangulos += st.triangulos
+      drawCalls += st.drawCalls
+    }
+  }
+
+  return {
+    triangulos,
+    drawCalls,
+    malhas: meshes.length,
+    nosComMalha,
+  }
+}
+
+/** Inspeciona triângulos, draw calls (primitivas), bytes e imagens embutidas de um GLB em memória. */
+export function inspecionarGeometriaGlbBuffer(buf) {
+  const { json, maxPx, imagens } = inspecionarImagensGlbBuffer(buf)
+  const geo = contarGeometriaGltfJson(json)
+  return {
+    ...geo,
+    bytes: buf.length,
+    maxPx,
+    imagens: imagens.map(({ bytes: _bytes, ...meta }) => meta),
+  }
+}
+
+/** Inspeciona triângulos, draw calls, bytes e imagens embutidas de um GLB em disco (lê só cabeçalhos + JSON). */
+export function inspecionarGeometriaGlbArquivo(caminho) {
+  const tamanho = statSync(caminho).size
+  if (tamanho < 20) throw new Error(`GLB inválido (muito pequeno): ${caminho}`)
+  const fd = openSync(caminho, 'r')
+  let json
+  try {
+    const hdr = Buffer.alloc(20)
+    readSync(fd, hdr, 0, 20, 0)
+    const magic = hdr.readUInt32LE(0)
+    const version = hdr.readUInt32LE(4)
+    const totalLength = hdr.readUInt32LE(8)
+    const jsonLen = hdr.readUInt32LE(12)
+    const jsonType = hdr.readUInt32LE(16)
+    if (magic !== GLB_MAGIC || version !== GLB_VERSION || jsonType !== CHUNK_JSON || totalLength > tamanho) {
+      throw new Error(`Cabeçalho GLB inválido em ${caminho}`)
+    }
+    const jsonBuf = Buffer.alloc(jsonLen)
+    readSync(fd, jsonBuf, 0, jsonLen, 20)
+    json = JSON.parse(jsonBuf.toString('utf8'))
+  } finally {
+    closeSync(fd)
+  }
+  const { maxPx, imagens } = inspecionarCabecalhoGlbArquivo(caminho)
+  const geo = contarGeometriaGltfJson(json)
+  return {
+    ...geo,
+    bytes: tamanho,
+    maxPx,
+    imagens,
+  }
+}
+
 /** Inspeciona imagens embutidas em um GLB já carregado em memória. */
 export function inspecionarImagensGlbBuffer(buf) {
   const { json, bin } = lerGlb(buf)

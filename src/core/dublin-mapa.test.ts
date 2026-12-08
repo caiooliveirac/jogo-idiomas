@@ -2,15 +2,18 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { dublinInteriors } from '../content/dublin-interiores.ts'
-import { dublinMapa, ESTACAO_VISUAL_DUBLIN, PAVILHAO_DUBLIN } from '../content/dublin-mapa.ts'
+import { dublinMapa, ESTACAO_VISUAL_DUBLIN, MARCOS_DUBLIN, PAVILHAO_DUBLIN } from '../content/dublin-mapa.ts'
+import { dublin } from '../content/dublin.ts'
 import { FIGURANTES_DUBLIN, multidaoDublin } from '../content/multidao-dublin.ts'
 import { furnishings } from './ambiente.ts'
+import { casario, casasComuns } from './casario.ts'
 import { buildingSolids, sideAngle, type Solid } from './entrada.ts'
 import { escala } from './escala.ts'
 import { giroEstacao, PAVILHOES } from './estacoes.ts'
 import { validateInteriorDef } from './interiores.ts'
 import { dist, isBlocked, moveToward, walkingRoute, type MapData } from './map.ts'
 import { multidao } from './multidao.ts'
+import { planejarOndasCidade } from './ondas-carga.ts'
 import { validarRuas } from './ruas.ts'
 import type { Vec } from './types.ts'
 import { validateContentPurity } from './validar-conteudo.ts'
@@ -26,6 +29,7 @@ const LOCAIS_DUBLIN = [
   'connollyStation', 'mooreStreet', 'hapennyBridge', 'templeBar',
   'trinityCollege', 'graftonStreet', 'georgesArcade', 'stStephensGreen',
   'merrionSquare', 'dublinCastle', 'christChurch',
+  'guinnessStorehouse', 'samuelBeckettBridge',
 ] as const
 
 /** Mapa de Dublin com o sólido do pavilhão da Connolly Station já ativo (como ficará após t5). */
@@ -56,11 +60,17 @@ describe('mapa de Dublin (recorte espacial, ruas, Liffey, portas e caminhabilida
     expect(validarRuas(mapa)).toEqual([])
   })
 
-  it('Rio Liffey bloqueia a travessia fora da ponte; Ha\'penny Bridge é 100% transitável a pé', () => {
-    // Margens do Liffey fora da ponte são água bloqueada
+  it('Rio Liffey bloqueia a travessia fora das pontes; Ha\'penny Bridge e Samuel Beckett Bridge são 100% transitáveis a pé', () => {
+    // Margens do Liffey nos 3 trechos de canal (oeste, centro-leste e leste/Docklands) são água bloqueada
+    expect(dublinMapa.canais).toHaveLength(3)
+    for (const c of dublinMapa.canais!) {
+      expect(c.w, `canal (${c.x},${c.z}) deve manter w > d para muretas L-O`).toBeGreaterThan(c.d)
+    }
     expect(isBlocked(mapa, { x: -20, z: 0 })).toBe(true)
     expect(isBlocked(mapa, { x: 20, z: 0 })).toBe(true)
-    // Guarda-corpos laterais da ponte bloqueiam, mas o centro é livre
+    expect(isBlocked(mapa, { x: 55, z: 0 })).toBe(true)
+
+    // Ha'penny Bridge (x = 0): guarda-corpos bloqueiam, centro livre
     expect(isBlocked(mapa, { x: -2.85, z: 0 })).toBe(true)
     expect(isBlocked(mapa, { x: 2.85, z: 0 })).toBe(true)
     for (let z = -8; z <= 8; z += 1) {
@@ -69,6 +79,16 @@ describe('mapa de Dublin (recorte espacial, ruas, Liffey, portas e caminhabilida
     const travessia = walkingRoute(mapa, { x: 0, z: -10 }, { x: 0, z: 10 })
     expect(travessia.length).toBeGreaterThan(0)
     expect(dist(travessia[travessia.length - 1], { x: 0, z: 10 })).toBeLessThan(1e-6)
+
+    // Samuel Beckett Bridge (x = 46.5): guarda-corpos bloqueiam, centro livre
+    expect(isBlocked(mapa, { x: 43.65, z: 0 })).toBe(true)
+    expect(isBlocked(mapa, { x: 49.35, z: 0 })).toBe(true)
+    for (let z = -8; z <= 8; z += 1) {
+      expect(isBlocked(mapa, { x: 46.5, z }), `centro da Samuel Beckett Bridge em z=${z}`).toBe(false)
+    }
+    const travessiaBeckett = walkingRoute(mapa, { x: 46.5, z: -10 }, { x: 46.5, z: 10 })
+    expect(travessiaBeckett.length).toBeGreaterThan(0)
+    expect(dist(travessiaBeckett[travessiaBeckett.length - 1], { x: 46.5, z: 10 })).toBeLessThan(1e-6)
   })
 
   it('todos os 3 interiores passam em validateInteriorDef com NPCs canônicos aoife, orla e seamus', () => {
@@ -204,5 +224,94 @@ describe('mapa de Dublin (recorte espacial, ruas, Liffey, portas e caminhabilida
       const src = readFileSync(arq, 'utf8')
       expect(validateContentPurity(arq, src), arq).toEqual([])
     }
+  })
+
+  it('Guinness Storehouse e Samuel Beckett Bridge integrados nos mesmos 120 × 125 m sem sobreposição nem fachadas vazias', () => {
+    const guinness = dublinMapa.boxes.find(b => b.name === 'Guinness Storehouse')
+    const beckett = dublinMapa.boxes.find(b => b.name === 'Samuel Beckett Bridge')
+    expect(guinness).toBeDefined()
+    expect(beckett).toBeDefined()
+    const b = dublinMapa.bounds
+    for (const marco of [guinness!, beckett!]) {
+      expect(marco.x - marco.w / 2).toBeGreaterThanOrEqual(b.minX)
+      expect(marco.x + marco.w / 2).toBeLessThanOrEqual(b.maxX)
+      expect(marco.z - marco.d / 2).toBeGreaterThanOrEqual(b.minZ)
+      expect(marco.z + marco.d / 2).toBeLessThanOrEqual(b.maxZ)
+      for (const outra of dublinMapa.boxes) {
+        if (outra === marco) continue
+        expect(toca(marco, outra), `${marco.name} × ${outra.name ?? outra.kind}`).toBe(false)
+      }
+    }
+    // Fachada leste (+x) da Guinness Storehouse dá para chão caminhável amplo no eixo Liberties
+    expect(guinness!.frente).toBe('+x')
+    expect(isBlocked(mapa, { x: guinness!.x + guinness!.w / 2 + 2, z: guinness!.z })).toBe(false)
+    // Catálogo dos 8 marcos aprovados consistente com boxes e ESTACAO_VISUAL_DUBLIN
+    expect(MARCOS_DUBLIN).toHaveLength(8)
+    for (const m of MARCOS_DUBLIN) {
+      const anc = dublinMapa.anchors[m.ancora]
+      expect(anc, m.id).toBeDefined()
+      expect(isBlocked(mapa, anc!), `âncora ${m.ancora}`).toBe(false)
+      if (m.origem === 'estacao') {
+        expect(m.modeloAtivo).toBe(ESTACAO_VISUAL_DUBLIN.modelo ?? null)
+      } else {
+        const box = dublinMapa.boxes.find(x => x.name === m.nome)
+        expect(box, m.nome).toBeDefined()
+        expect(m.modeloAtivo).toBe(box!.modelo?.nome ?? null)
+      }
+      expect(m.status).toBe(m.modeloAtivo ? 'glb-integrado' : 'fallback-procedural-pendente-t1')
+    }
+  })
+
+  it('casario suporta kind "georgiana" com fallback limpo sem kitCasas e preenchimento coerente com kit futuro', () => {
+    const comuns = casasComuns(dublinMapa)
+    expect(comuns.length).toBeGreaterThanOrEqual(5)
+    for (const c of comuns) {
+      expect(c.kind).toBe('georgiana')
+      expect(c.frente).toBeDefined()
+      const f = c.frente!
+      const diante = f === '+x' ? { x: c.x + c.w / 2 + 2, z: c.z }
+        : f === '-x' ? { x: c.x - c.w / 2 - 2, z: c.z }
+        : f === '+z' ? { x: c.x, z: c.z + c.d / 2 + 2 }
+        : { x: c.x, z: c.z - c.d / 2 - 2 }
+      expect(isBlocked(mapa, diante), `fachada georgiana em (${c.x},${c.z})`).toBe(false)
+    }
+    // Sem kitCasas declarado, nenhuma vaga é gerada (mantém casaGeorgiana como fallback)
+    expect(casario(dublinMapa)).toEqual(dublinMapa.kitCasas?.length ? casario(dublinMapa) : [])
+    // Com kit georgiano futuro, cada casa comum vira fileira sem vizinhos repetidos e sem tocar marcos nomeados
+    const vagas = casario({ ...dublinMapa, kitCasas: ['dublin-casa1', 'dublin-casa2', 'dublin-casa3'] })
+    expect(vagas.length).toBeGreaterThanOrEqual(comuns.length)
+    expect(vagas.some(v => v.box.name)).toBe(false)
+    for (const c of comuns) {
+      const minhas = vagas.filter(v => v.box === c)
+      expect(minhas.length).toBeGreaterThan(0)
+      const esperado = c.frente === '+z' || c.frente === '-z' ? c.w : c.d
+      expect(minhas.reduce((s, v) => s + v.largura, 0)).toBeCloseTo(esperado, 6)
+      for (let i = 1; i < minhas.length; i++) expect(minhas[i].modelo).not.toBe(minhas[i - 1].modelo)
+    }
+  })
+
+  it('planejarOndasCidade classifica Connolly Station na onda inicial e distribui marcos distantes sem bloquear boot', () => {
+    const planoAtual = planejarOndasCidade(dublinMapa, dublin, {
+      resolverModeloEstacao: () => ESTACAO_VISUAL_DUBLIN.modelo,
+    })
+    expect(planoAtual.pequeno).toBe(false)
+    expect(planoAtual.estacao.get('dublin')).toBe('inicial')
+    expect(planoAtual.npc.get('ciaran')).toBe('inicial')
+
+    // Simulação com os 8 GLBs + kit georgiano: mantém boot inicial enxuto (Connolly + Ciarán + casario frontal)
+    const porNome = new Map(MARCOS_DUBLIN.filter(m => m.origem === 'box').map(m => [m.nome, m.modeloEsperado]))
+    const mapaComGlbs: MapData = {
+      ...dublinMapa,
+      kitCasas: ['dublin-casa1', 'dublin-casa2'],
+      boxes: dublinMapa.boxes.map(box => (box.name && porNome.has(box.name)
+        ? { ...box, modelo: { nome: porNome.get(box.name)!, giro: 0 } }
+        : box)),
+    }
+    const planoGlb = planejarOndasCidade(mapaComGlbs, dublin, {
+      resolverModeloEstacao: () => 'dublin-estacao',
+    })
+    expect(planoGlb.estacao.get('dublin')).toBe('inicial')
+    expect(planoGlb.modelosPorOnda.inicial.has('dublin-estacao')).toBe(true)
+    expect(planoGlb.porOnda.resto.length).toBeGreaterThanOrEqual(7)
   })
 })
