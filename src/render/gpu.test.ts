@@ -35,11 +35,48 @@ describe('gpu: preparo no celular', () => {
     await fila(modelo(1).g)
     await expect(fila(new THREE.Group())).resolves.toBeUndefined()
   })
+
+  it('modo lote prepara a onda inicial sem dormir rAF por textura e alterna para modo suave após a revelação', async () => {
+    const log: string[] = []
+    let quadrosEsperados = 0
+    const renderer = {
+      initTexture: (t: THREE.Texture) => log.push('tex ' + t.id),
+      compileAsync: async (o: THREE.Object3D) => { log.push('compila ' + o.name) },
+    } as unknown as THREE.WebGLRenderer
+    const fila = filaGpu(renderer, new THREE.PerspectiveCamera(), new THREE.Scene(), o => log.push('ajusta ' + o.name), {
+      modoInicial: 'lote',
+      aguardarQuadro: async () => { quadrosEsperados++; log.push('quadro') },
+    })
+    expect(fila.modo()).toBe('lote')
+    const a = modelo(2)
+    a.g.name = 'inicial'
+    await fila(a.g)
+    // Em modo 'lote' (tela de transição cobrindo): zero esperas de quadro.
+    expect(quadrosEsperados).toBe(0)
+    expect(log).toEqual(['ajusta inicial', `tex ${a.tex[0].id}`, `tex ${a.tex[1].id}`, 'compila inicial'])
+
+    // Após a revelação: alterna para 'suave' (1 textura por quadro + 1 quadro para compileAsync).
+    log.length = 0
+    fila.definirModo('suave')
+    expect(fila.modo()).toBe('suave')
+    const b = modelo(2)
+    b.g.name = 'corredor'
+    await fila(b.g)
+    expect(quadrosEsperados).toBe(3)
+    expect(log).toEqual([
+      'ajusta corredor',
+      'quadro', `tex ${b.tex[0].id}`,
+      'quadro', `tex ${b.tex[1].id}`,
+      'quadro', 'compila corredor',
+    ])
+  })
 })
 
 describe('gpu: perfil leve (celular)', () => {
-  it('?leve=1 força, ?leve=0 desliga, sem parâmetro segue o aparelho (aqui, sem janela: desktop)', async () => {
+  it('?perfil=mobile|desktop e ?leve=1|0 selecionam o perfil; sem parâmetro segue o aparelho (aqui, sem janela: desktop)', async () => {
     const { perfilLeve } = await import('./gpu.ts')
+    expect(perfilLeve('?perfil=mobile')).toBe(true)
+    expect(perfilLeve('?perfil=desktop')).toBe(false)
     expect(perfilLeve('?leve=1')).toBe(true)
     expect(perfilLeve('?x=2&leve=0')).toBe(false)
     expect(perfilLeve('')).toBe(false)

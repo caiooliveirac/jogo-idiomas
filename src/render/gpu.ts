@@ -17,7 +17,11 @@ export function ehCelular(): boolean {
  * o celular derrubava o WebGL ou desistia dos modelos e ficava o greybox com bonecos simples.
  */
 export function perfilLeve(busca: string = typeof location !== 'undefined' ? location.search : '', app: unknown = perfilDoApp()): boolean {
-  const v = new URLSearchParams(busca).get('leve')
+  const params = new URLSearchParams(busca)
+  const perfil = params.get('perfil')?.toLowerCase()
+  if (perfil === 'mobile' || perfil === 'celular' || perfil === 'leve') return true
+  if (perfil === 'desktop' || perfil === 'alto' || perfil === 'high') return false
+  const v = params.get('leve')
   if (v === '1') return true
   if (v === '0') return false
   // App Apple (#657): o perfil vem do wrapper. Mac em janela pequena continua desktop; iPhone é sempre leve.
@@ -94,20 +98,51 @@ export function texturasDe(o: THREE.Object3D): THREE.Texture[] {
   return [...vistas]
 }
 
+export type ModoFilaGpu = 'lote' | 'suave'
+
+export interface OpcoesFilaGpu {
+  /** 'lote': sobe texturas e compila sem dormir rAF entre cada textura (enquanto #transicao cobre a tela).
+   *  'suave': fatiamento 1 textura + 1 compileAsync por quadro (durante caminhada/ondas incrementais). */
+  modoInicial?: ModoFilaGpu
+  aguardarQuadro?: () => Promise<void>
+}
+
+export interface FilaGpu {
+  (o: THREE.Object3D): Promise<void>
+  definirModo(modo: ModoFilaGpu): void
+  modo(): ModoFilaGpu
+}
+
 /**
  * Fila que prepara um modelo por vez: `ajustar` (os mesmos ajustes de material que o jogo faz depois),
- * uma textura por quadro e o shader compilado em paralelo (`compileAsync`) antes de o modelo entrar na cena.
+ * upload das texturas (`initTexture`) e compilação de shaders (`compileAsync`) antes de o modelo entrar na cena.
+ * Em modo `'lote'` (tela de transição cobrindo), evita desperdiçar quadros rAF por textura;
+ * em modo `'suave'` (após a revelação), fatia 1 textura e 1 compilação por quadro para zero engasgo na caminhada.
  */
-export function filaGpu(renderer: THREE.WebGLRenderer, camera: THREE.Camera, cena: THREE.Scene, ajustar: (o: THREE.Object3D) => void) {
+export function filaGpu(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.Camera,
+  cena: THREE.Scene,
+  ajustar: (o: THREE.Object3D) => void,
+  opcoes: OpcoesFilaGpu = {},
+): FilaGpu {
   let anterior: Promise<void> = Promise.resolve()
-  return (o: THREE.Object3D): Promise<void> => {
+  let modoAtual: ModoFilaGpu = opcoes.modoInicial ?? 'suave'
+  const esperar = opcoes.aguardarQuadro ?? quadro
+  const preparar = ((o: THREE.Object3D): Promise<void> => {
     const vez = anterior.then(async () => {
       ajustar(o)
-      for (const t of texturasDe(o)) { await quadro(); renderer.initTexture(t) }
-      await quadro()
+      for (const t of texturasDe(o)) {
+        if (modoAtual === 'suave') await esperar()
+        renderer.initTexture(t)
+      }
+      if (modoAtual === 'suave') await esperar()
       await renderer.compileAsync(o, camera, cena)
     }).catch(err => { console.warn('gpu: preparo', err) })
     anterior = vez
     return vez
-  }
+  }) as FilaGpu
+  preparar.definirModo = (modo: ModoFilaGpu) => { modoAtual = modo }
+  preparar.modo = () => modoAtual
+  return preparar
 }

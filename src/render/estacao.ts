@@ -397,12 +397,14 @@ export interface OpcoesMontarEstacoes {
   signal?: AbortSignal
   /** Quando true, falha de rede/aborto no .glb da estação rejeita a promessa em `carregamentos`. */
   obrigatorio?: boolean
+  /** Decide quais estações têm o `.glb` carregado imediatamente na onda inicial (padrão: todas). */
+  filtrarModelo?: (id: string) => boolean
   aoProgresso?: (item: { tipo: 'modelo' | 'placa'; id: string; nome: string; ok: boolean }) => void
 }
 
 export interface EstacoesMontadas {
   grupos: THREE.Group[]
-  /** Uma promessa por modelo pintado pedido (true = chegou e trocou a casca). O pré-carregador de cena espera estas. */
+  /** Uma promessa por modelo pintado pedido na onda inicial (true = chegou e trocou a casca). */
   carregamentos: Promise<boolean>[]
   /** Nomes dos modelos .glb declarados para as estações deste mapa. */
   modelos: string[]
@@ -410,6 +412,8 @@ export interface EstacoesMontadas {
   texturasPlaca: THREE.Texture[]
   /** Promessas de preparo das placas (resolvem com o canvas pronto ou rejeitam se abortado em modo obrigatório). */
   placasProntas: Promise<void>[]
+  /** Carrega sob demanda o `.glb` de uma estação adiada para onda incremental. */
+  carregarModeloAdiado(id: string, opcoesAdiado?: OpcoesCarregar): Promise<boolean>
   /** Cancela acoplamentos pendentes e libera geometrias, materiais e CanvasTextures das estações. */
   dispose(): void
 }
@@ -440,6 +444,7 @@ export function montarEstacoes(
   const texturasPlaca: THREE.Texture[] = []
   const placasProntas: Promise<void>[] = []
   const acoplados: THREE.Object3D[] = []
+  const adiadas = new Map<string, () => (opcoesAdiado?: OpcoesCarregar) => Promise<boolean>>()
   let descartado = false
 
   for (const { id, pav } of pavilhoes(map)) {
@@ -466,35 +471,44 @@ export function montarEstacoes(
       modelos.push(modeloNome)
       const casca = g.getObjectByName('estacao-casca')!
       const giro = giroEstacao(pav.frente) - giroEstacao(vis.frenteModelo ?? '+z')
-      const req = comAbortoEstacao(
-        Promise.resolve().then(() => carregarModelo(modeloNome, pav.centro.x, pav.centro.z, pav.w, pav.d, giro, {
-          obrigatorio: opcoes.obrigatorio,
-          signal: opcoes.signal,
-        })),
-        modeloNome,
-        opcoes.signal,
-      )
-      carregamentos.push(req.then(o => {
-        if (descartado || opcoes.signal?.aborted) {
-          if (o) descartarArvore(o, { ignorarCompartilhados: true })
-          if (opcoes.obrigatorio && opcoes.signal?.aborted) throw criarErroAborto(modeloNome, opcoes.signal.reason)
-          return false
-        }
-        if (!o) {
+      const iniciarCarga = (cfg: OpcoesCarregar = {}): Promise<boolean> => {
+        const sig = cfg.signal ?? opcoes.signal
+        const obg = cfg.obrigatorio ?? false
+        const req = comAbortoEstacao(
+          Promise.resolve().then(() => carregarModelo(modeloNome, pav.centro.x, pav.centro.z, pav.w, pav.d, giro, {
+            obrigatorio: obg,
+            signal: sig,
+          })),
+          modeloNome,
+          sig,
+        )
+        return req.then(o => {
+          if (descartado || sig?.aborted) {
+            if (o) descartarArvore(o, { ignorarCompartilhados: true })
+            if (obg && sig?.aborted) throw criarErroAborto(modeloNome, sig.reason)
+            return false
+          }
+          if (!o) {
+            opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
+            return false
+          }
+          casca.visible = false
+          o.name = `estacao-modelo:${id}`
+          root.add(o)
+          acoplados.push(o)
+          opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: true })
+          return true
+        }, err => {
           opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
+          if (obg) throw err
           return false
-        }
-        casca.visible = false
-        o.name = `estacao-modelo:${id}`
-        root.add(o)
-        acoplados.push(o)
-        opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: true })
-        return true
-      }, err => {
-        opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
-        if (opcoes.obrigatorio) throw err
-        return false
-      }))
+        })
+      }
+      if (!opcoes.filtrarModelo || opcoes.filtrarModelo(id)) {
+        carregamentos.push(iniciarCarga({ obrigatorio: opcoes.obrigatorio, signal: opcoes.signal }))
+      } else {
+        adiadas.set(id, () => iniciarCarga)
+      }
     }
   }
   return {
@@ -503,9 +517,16 @@ export function montarEstacoes(
     modelos,
     texturasPlaca,
     placasProntas,
+    carregarModeloAdiado(id, opcoesAdiado = {}) {
+      const fab = adiadas.get(id)
+      if (!fab || descartado) return Promise.resolve(false)
+      adiadas.delete(id)
+      return fab()(opcoesAdiado)
+    },
     dispose() {
       if (descartado) return
       descartado = true
+      adiadas.clear()
       for (const g of grupos) {
         g.removeFromParent()
         descartarArvore(g, { ignorarCompartilhados: true })

@@ -47,10 +47,17 @@ const tingir = (o: THREE.Object3D, matiz: number): THREE.Material[] => {
   return clonados
 }
 
+export interface OpcoesMultidao {
+  /** Quando true, não dispara carregamento de figurantes até `iniciar()` ser chamado (evita competir com a entrada/corredor). */
+  pausado?: boolean
+}
+
 /** `scene` é o grupo da rua (streetRoot): entrar num interior esconde a multidão junto. */
-export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: ConteudoMultidao) {
+export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: ConteudoMultidao, opcoes: OpcoesMultidao = {}) {
   let horaAtual = -1
   let vivos: Vivo[] = []
+  let ativo = !opcoes.pausado
+  let ultimoMs: number | null = null
   // Troca de cidade em página (#595): a cadeia de figurantes (um a cada 350 ms) não pode sobreviver à
   // cena — senão carrega modelos para o rastreio da cidade nova e pendura malha na cena já descartada.
   // `dispose()` cancela imediatamente timer, carga em voo (AbortSignal) e geração da cadeia.
@@ -112,7 +119,7 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
     const corpo = corposFigurantes[f.corpo]
     const modelo = corpo.modelos[Math.floor(f.matiz * 997) % corpo.modelos.length]
     const so = [...new Set(Object.values(corpo.gestos).flat())] as string[]
-    const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so, { signal })
+    const a = await ator(modelo, corpo.altura, undefined, [...corpo.clipes], so, { signal, fatiarRetarget: true })
     if (!a) return null
     // cena descartada durante a carga: não pendura malha na streetRoot morta (libera o ator recém-carregado)
     if (cancelado || minhaGeracao !== geracao || signal.aborted) {
@@ -166,11 +173,24 @@ export function cenaMultidao(scene: THREE.Object3D, mapa: MapData, conteudo: Con
   return {
     /** quantos estão animando agora (para medir o custo no celular) */
     animados: 0,
+    /** Libera o carregamento da multidão quando criada com `{ pausado: true }`. */
+    iniciar() {
+      if (cancelado || ativo) return
+      ativo = true
+      if (ultimoMs !== null && horaAtual === -1) {
+        horaAtual = Math.floor(ultimoMs / 3_600_000)
+        trocarHora(ultimoMs)
+      }
+    },
+    iniciada: () => ativo && !cancelado,
     update(ms: number, t: number, dt: number, heroi: Heroi) {
       if (cancelado) return
+      ultimoMs = ms
       const jogador = heroi.pos
-      const hora = Math.floor(ms / 3_600_000)
-      if (hora !== horaAtual) { horaAtual = hora; trocarHora(ms) }
+      if (ativo) {
+        const hora = Math.floor(ms / 3_600_000)
+        if (hora !== horaAtual) { horaAtual = hora; trocarHora(ms) }
+      }
       let n = 0
       for (const v of vivos) {
         const a = v.ator

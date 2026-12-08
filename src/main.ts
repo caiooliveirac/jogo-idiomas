@@ -10,7 +10,7 @@ import {
   newGame, npcPos, nudge, setNpcFocus, setTarget, walkTo, step, grab, TALK_RADIUS, type Game,
 } from './core/game.ts'
 import { emptyDiary } from './core/diario.ts'
-import { dist } from './core/map.ts'
+import { dist, distToPath } from './core/map.ts'
 import {
   activeDiscoveryDestination, activeDiscoveryPointInCity, discoveryPointPosition, discoveryTargetPosition,
   discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint,
@@ -29,7 +29,9 @@ import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
 import { criarRenderer, createView, type View } from './render/scene.ts'
-import { evictarModelos } from './render/modelo.ts'
+import { estatisticasReducaoTexturas, evictarModelos } from './render/modelo.ts'
+import { selecionarPerfilAssets } from './render/perfis-bridge.ts'
+import { createMedicaoMobile, type RelatorioPerfMobile } from './ui/medicao-bridge.ts'
 import { novaAcao } from './core/acao.ts'
 import { createViagem, type CenaMontada } from './ui/viagem.ts'
 import { createTransicao } from './ui/transicao.ts'
@@ -994,6 +996,8 @@ declare global {
       openGuide: (tab?: GuideTab) => void
       /** Medição (#595): memória da GPU/cache e heap JS (quando o navegador expõe). */
       memory: () => { geometries: number; textures: number; programs: number; cacheModelos: number; heap: number | null; cenasVivas: number } | null
+      /** Telemetria mobile (#653/#664): ambiente, perfil de ativos, marcas, recursos/bytes, pausas, memória e ondas. */
+      perf: () => RelatorioPerfMobile
       /** Estado da tela de transição e da viagem (medição e testes automatizados). */
       transitionState: () => { estado: string; cidade: string | null; destino: string | null; visivel: boolean; medicoes: ReturnType<ReturnType<typeof createViagem>['medicoes']> }
       /** Viaja pelo fluxo real (mesmo caminho do painel da estação). */
@@ -1003,6 +1007,17 @@ declare global {
     }
   }
 }
+const lerMemoria = () => {
+  if (!activeView || !cenaViva) return null
+  const heap = (performance as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null
+  return { ...activeView.metricasMemoria(), heap, cenasVivas: viagem.cenasVivas() }
+}
+const medicao = createMedicaoMobile({
+  obterPerfilAssets: () => selecionarPerfilAssets(),
+  obterMemoria: lerMemoria,
+  obterOndas: () => (activeView && cenaViva ? activeView.estadoOndas() : null),
+  obterFallbackTexturas: () => estatisticasReducaoTexturas().total,
+})
 window.__fb = {
   game: () => ref.current,
   interior: () => ref.current?.state.interior ?? null,
@@ -1012,11 +1027,8 @@ window.__fb = {
   showForecast,
   showEvidence,
   openGuide: tab => guideCtrl.open(tab),
-  memory: () => {
-    if (!activeView || !cenaViva) return null
-    const heap = (performance as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null
-    return { ...activeView.metricasMemoria(), heap, cenasVivas: viagem.cenasVivas() }
-  },
+  memory: lerMemoria,
+  perf: () => medicao.relatorio(),
   transitionState: () => ({
     estado: viagem.estado(), cidade: viagem.cidade(), destino: viagem.destino(),
     visivel: transicao.cobrindo(), medicoes: viagem.medicoes(),
@@ -1107,7 +1119,13 @@ function start(level: Level) {
   if (!bot) showForecast()
 }
 
-void loadVoices()
+// Vozes online só sobem após a revelação da 1ª cena (nunca competem com a onda inicial nem bloqueiam entrada/offline).
+let vozesIniciadas = false
+function iniciarVozesPosRevelacao() {
+  if (vozesIniciadas) return
+  vozesIniciadas = true
+  setTimeout(() => { void loadVoices().catch(() => {}) }, 0)
+}
 function telaInicialOuJogo() {
   if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1'); return }
   const summary = cityProgressSummary(cityId, saved.progresso[cityId], saved.world?.[cityId])
@@ -1214,7 +1232,16 @@ const viagem = createViagem<CenaCidade>({
     cena.view.resize()
     cenaViva = true
   },
-  tela: { mostrar: (d, o) => transicao.mostrar(d, o), progresso: p => transicao.progresso(p), erro: (m, o) => transicao.erro(m, o), esconder: () => transicao.esconder() },
+  tela: {
+    mostrar: (d, o) => transicao.mostrar(d, o),
+    progresso: p => transicao.progresso(p),
+    erro: (m, o) => transicao.erro(m, o),
+    esconder: () => {
+      transicao.esconder()
+      medicao.registrarRevelacao(cityId)
+      iniciarVozesPosRevelacao()
+    },
+  },
   limiteMs: 45_000,
 })
 
@@ -1229,7 +1256,12 @@ async function viajarPara(to: string, opts: { push?: boolean } = {}): Promise<bo
   }
   fecharTudo()
   empurrarUrl = opts.push !== false
-  return viagem.ir(to)
+  const ok = await viagem.ir(to)
+  if (ok) {
+    const m = viagem.medicoes().at(-1)
+    if (m) medicao.atualizarMedicaoViagem(m.destino, m.prontaMs, m.interacaoMs)
+  }
+  return ok
 }
 
 addEventListener('popstate', () => {
@@ -1362,7 +1394,8 @@ som.onclick = () => {
 
 let last = performance.now()
 function frame(now: number) {
-  const frameDt = Math.min(0.25, Math.max(0, (now - last) / 1000))
+  const rawFrameMs = Math.max(0, now - last)
+  const frameDt = Math.min(0.25, rawFrameMs / 1000)
   last = now
   const g = ref.current
   // entre descartar uma cidade e o 1º quadro da outra não há cena: a transição cobre e o jogo espera
@@ -1371,7 +1404,10 @@ function frame(now: number) {
     requestAnimationFrame(frame)
     return
   }
+  medicao.registrarQuadro(rawFrameMs)
   if (g) {
+    const posAntesX = g.state.player.x
+    const posAntesZ = g.state.player.z
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
     // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
@@ -1393,6 +1429,15 @@ function frame(now: number) {
       }
       step(g, dt)
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
+    }
+    if (Math.hypot(g.state.player.x - posAntesX, g.state.player.z - posAntesZ) > 1e-4) {
+      medicao.registrarPrimeiroPasso(g.city.id)
+    }
+    const pontoHug = g.map.anchors.hug
+    const pontoLena = g.map.anchors.lena
+    if (pontoHug && dist(g.state.player, pontoHug) <= 6) medicao.registrarRegiao('frau-hug')
+    if (pontoLena && g.map.water && g.map.water.length >= 2 && (distToPath(g.state.player, g.map.water) <= 3.5 || dist(g.state.player, pontoLena) <= 6)) {
+      medicao.registrarRegiao('baechle')
     }
     // Ficha derivada decide só na abertura da cena (depois da primeira resposta ela já conta como respondida hoje).
     const emCena = g.state.phase === 'dialogo' ? g.state.talking : null
@@ -1437,4 +1482,8 @@ function frame(now: number) {
 }
 requestAnimationFrame(frame)
 // 1ª cena também passa pelo preparo: nada aparece antes de pronta + 1º quadro
-void viagem.ir(cityId, null)
+void viagem.ir(cityId, null).then(ok => {
+  if (!ok) return
+  const m = viagem.medicoes().at(-1)
+  if (m) medicao.atualizarMedicaoViagem(m.destino, m.prontaMs, m.interacaoMs)
+})

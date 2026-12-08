@@ -66,7 +66,8 @@ function montar(): THREE.Object3D {
   vi.stubGlobal('window', { devicePixelRatio: 1 })
   const mapa: MapData = { ...freiburgMapa, boxes: [...freiburgMapa.boxes, casa, qalawun, sabil, arco] }
   const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
-  const view = createView(canvas, mapa, freiburg, [])
+  // Caixas sintéticas de teste ficam em (400, 400) longe de Freiburg: desativa fatiamento por ondas neste teste isolado.
+  const view = createView(canvas, mapa, freiburg, [], { ondas: false })
   view.draw(newGame(freiburg, mapa, 'A1', { now: 1000 }), 1 / 30)
   return loads.scene!.getObjectByName('street-root')!
 }
