@@ -17,6 +17,13 @@ Dados brutos:
 >    ```
 >    para validar `exit 0` com todos os 11 invariantes verdes e atualizar a coluna **Depois** abaixo.
 
+> **Atualização da revisão t5 (#689), depois do merge de t1–t4:** as tabelas abaixo são do estado **pré-t3** (`49f07590`) e continuam valendo como registro histórico. Os números atuais estão em [`../issue-689/verificacao.md`](../issue-689/verificacao.md), com o JSON bruto em `../issue-689/`.
+>
+> A revisão achou um defeito que só aparece com o t3 integrado. A ponte `perfis-bridge.ts` devolvia `desktop` para todo celular sem `?perfil=`. Depois da correção, na mesma emulação iPhone 13, a abertura fria de Freiburg ficou assim:
+> - **47 pedidos / 22,99 MB** (antes: 88 / 76,34 MB), sendo **17,37 MB** na onda inicial;
+> - **0 `exclusivosDesktop`** e 0 duplicados;
+> - na abertura repetida, só **2,06 MB** pela rede.
+
 ---
 
 ## 1. Ambiente da medição (emulação ≠ iPhone físico)

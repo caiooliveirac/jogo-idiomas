@@ -6,7 +6,7 @@ import { elenco, type Papel } from '../content/elenco.ts'
 import { ESTACOES_VISUAIS } from '../content/estacoes.ts'
 import type { MapData } from './map.ts'
 import type { CityContent } from './types.ts'
-import { planejarOndasCidade, priorizarPendentes, type ItemPendentePriorizavel, type OndaCarga } from './ondas-carga.ts'
+import { candidatasIncrementais, planejarOndasCidade, priorizarPendentes, type ItemPendentePriorizavel, type OndaCarga } from './ondas-carga.ts'
 
 function opcoesComElenco() {
   return {
@@ -69,7 +69,8 @@ describe('ondas-carga: planejamento espacial determinístico e portável', () =>
     expect(plano.lena).toBe('corredor')
     expect(ondaProp('fischbrunnen')).toBe('corredor')
     for (const m of ['mercado3', 'mercado4']) expect(ondaBox(m), `box ${m}`).toBe('corredor')
-    for (const npcId of ['meier', 'yilmaz', 'nico', 'haruto', 'mia', 'hoffmann']) {
+    // nico (ronda) passa pelo início: vai para 'inicial' (#689, teste próprio abaixo)
+    for (const npcId of ['meier', 'yilmaz', 'haruto', 'mia', 'hoffmann']) {
       expect(plano.npc.get(npcId), `npc ${npcId}`).toBe('corredor')
     }
     for (const e of ['cucos', 'gargula', 'placa_brezel', 'placa_uva']) {
@@ -158,5 +159,32 @@ describe('ondas-carga: planejamento espacial determinístico e portável', () =>
     // Jogador caminhou para o sul (rumo à Fischerau): item próximo de 'resto' fura a fila antes do corredor distante!
     const ordemSul = priorizarPendentes(pendentes, { x: -14, z: 26 }, { x: 0, z: 1 })
     expect(ordemSul[0].id).toBe('fischerau-perto')
+  })
+})
+
+describe('ondas-carga: moradores de ronda (#689)', () => {
+  it('Nico (ronda de bicicleta) entra na onda inicial porque a rota passa pelo 1º enquadramento, não pelo ponto `at`', () => {
+    const nico = freiburg.npcs.find(n => n.id === 'nico')!
+    expect(nico.ronda?.pontos.length).toBeGreaterThan(0)
+    const plano = planejarOndasCidade(freiburgMapa, freiburg, opcoesComElenco())
+    expect(plano.npc.get('nico')).toBe('inicial')
+    // a mesma cidade sem a ronda volta a classificar só pelo `at` (longe do início)
+    const semRonda = { ...freiburg, npcs: freiburg.npcs.map(n => (n.id === 'nico' ? { ...n, ronda: undefined } : n)) }
+    expect(planejarOndasCidade(freiburgMapa, semRonda, opcoesComElenco()).npc.get('nico')).not.toBe('inicial')
+  })
+})
+
+describe('candidatasIncrementais (#689)', () => {
+  const t = (id: string, onda: OndaCarga, x: number, estado: 'pendente' | 'carregando' | 'pronta' | 'falha' = 'pendente') =>
+    ({ id, onda, pos: { x, z: 0 }, estado })
+  it('item de resto perto do início não rouba vaga enquanto houver corredor pendente (medição: corredor 2/21 ao chegar na Frau Hug)', () => {
+    const tarefas = [t('atras-muenster', 'resto', 1), t('hug-banca', 'corredor', 40), t('lena', 'corredor', 60)]
+    expect(candidatasIncrementais(tarefas, { x: 0, z: 0 }).map(x => x.id)).toEqual(['hug-banca', 'lena'])
+  })
+  it('corredor todo em voo: só resto próximo antecipa; corredor encerrado: todo o resto concorre', () => {
+    const emVoo = [t('c1', 'corredor', 40, 'carregando'), t('perto', 'resto', 5), t('longe', 'resto', 200)]
+    expect(candidatasIncrementais(emVoo, { x: 0, z: 0 }).map(x => x.id)).toEqual(['perto'])
+    const fim = [t('c1', 'corredor', 40, 'pronta'), t('perto', 'resto', 5), t('longe', 'resto', 200), t('x', 'resto', 9, 'falha')]
+    expect(candidatasIncrementais(fim, { x: 0, z: 0 }).map(x => x.id)).toEqual(['perto', 'longe'])
   })
 })

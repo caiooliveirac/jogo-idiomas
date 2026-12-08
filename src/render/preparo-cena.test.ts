@@ -1177,6 +1177,30 @@ describe('variantes mobile pré-pedido, entrada em ondas de Freiburg, zero bonec
     view.dispose()
   })
 
+  it('#689: .glb da Lena falha no corredor → boneco simples volta a aparecer (nunca morador invisível) e a tarefa conta como falha', async () => {
+    mocks.gltfHandler = async url => {
+      const nome = nomeDoUrl(url)
+      if (nome === elenco.lena.modelo) throw new Error('rede caiu: lena.glb')
+      return criarGltfSintetico(nome, { animado: true, clipe: 'Idle' }).gltf
+    }
+    mocks.texHandler = (_url, onLoad) => { const t = new THREE.Texture(); onLoad?.(t); return t }
+    const { canvas } = criarCanvasFake()
+    const renderer = new THREE.WebGLRenderer({ canvas })
+    const view = createView(canvas, freiburgMapa, freiburg, [], { renderer })
+    await view.ready
+    expect(view.estadoOndas().provisoriosVisiveis).toBe(0)
+    await view.prepararPrimeiroQuadro(newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }))
+    for (let i = 0; i < 200 && !view.estadoOndas().corredor.concluida; i++) {
+      for (let j = 0; j < 6; j++) await Promise.resolve()
+      await new Promise(r => setTimeout(r, 0))
+    }
+    const st = view.estadoOndas()
+    expect(st.corredor.concluida).toBe(true)
+    expect(st.corredor.falhas).toBe(1)
+    expect(st.provisoriosVisiveis).toBe(1) // a Lena aparece como boneco simples em vez de sumir da missão
+    view.dispose()
+  })
+
   it('avatar.passo() já está aquecido após prepararPrimeiroQuadro() (zero SkeletonUtils.clone extra ao 1º passo) e `so` filtra clipes não usados', async () => {
     mocks.gltfHandler = async url => {
       const nome = nomeDoUrl(url)

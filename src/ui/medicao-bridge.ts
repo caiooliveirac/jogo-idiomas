@@ -1,8 +1,11 @@
-// Ponte resiliente para a telemetria mobile (t2: src/ui/medicao-mobile.ts, `?medir=1`) e `window.__fb.perf()`.
-// Quando t2 estiver integrado na branch, delega automaticamente para `src/ui/medicao-mobile.ts` via import.meta.glob;
-// enquanto roda isolado, fornece o controlador completo com ambiente, perfil, marcas, recursos/bytes, quadros, memória e ondas.
+// Ponte entre o main.ts e a telemetria mobile (t2: src/ui/medicao-mobile.ts, `?medir=1`) + `window.__fb.perf()`.
+// Revisão #689: a versão anterior achava o t2 por import.meta.glob e chamava métodos que ele não tem
+// (`registrarRegiao`, `atualizarMedicaoViagem`, `marcar('revelacao')`), não passava o perfil e nunca chamava
+// `montar()` — no iPhone, `?medir=1` não mostrava painel nem "Copiar JSON", e o JSON do t2 saía sem marcos
+// Frau Hug/Bächle, sem `prontaMs`/`interacaoMs` e sem `desktopEmMobile`. Agora o t2 é importado direto.
 import type { PerfilAssets } from '../render/perfis-bridge.ts'
 import type { EstadoOndasView } from '../render/scene.ts'
+import { createMedicaoMobile as criarMedicaoT2, type MedicaoMobile, type RelatorioMedicao } from './medicao-mobile.ts'
 
 export interface MemoriaPerf {
   geometries: number
@@ -80,7 +83,8 @@ export interface RelatorioPerfMobile {
   memoria: MemoriaPerf | null
   ondas: EstadoOndasView | null
   fallbackTexturasReduzidas: number
-  telemetriaT2?: unknown
+  /** relatório do t2 (o mesmo do "Copiar JSON" do painel `?medir=1`) */
+  telemetriaT2?: RelatorioMedicao
 }
 
 export interface OpcoesMedicaoMobile {
@@ -90,6 +94,10 @@ export interface OpcoesMedicaoMobile {
   obterFallbackTexturas?: () => number
   busca?: string
   agora?: () => number
+  /** onde montar o painel `?medir=1` (padrão: document.body; null = sem painel) */
+  raiz?: HTMLElement | null
+  /** armazenamento do histórico do t2 (padrão: localStorage) */
+  armazenamento?: Pick<Storage, 'getItem' | 'setItem'> | null
 }
 
 export interface ControladorMedicaoMobile {
@@ -102,14 +110,6 @@ export interface ControladorMedicaoMobile {
   relatorio(): RelatorioPerfMobile
   dispose(): void
 }
-
-interface ModuloMedicaoT2 {
-  createMedicaoMobile?: (opcoes?: Record<string, unknown>) => Record<string, unknown>
-}
-
-// Descoberta em tempo de build/teste sem erro quando `src/ui/medicao-mobile.ts` ainda não existe na branch.
-const modulosT2 = import.meta.glob<ModuloMedicaoT2>('./medicao-mobile.ts', { eager: true })
-const moduloT2: ModuloMedicaoT2 | null = Object.values(modulosT2)[0] ?? null
 
 const MAX_AMOSTRAS_QUADRO = 600
 
@@ -187,17 +187,6 @@ function resumirRecursos(perfil: PerfilAssets): RecursosPerf {
   return base
 }
 
-function chamarSeFuncao(obj: Record<string, unknown> | null, nome: string, ...args: unknown[]): unknown {
-  if (!obj) return undefined
-  const fn = obj[nome]
-  if (typeof fn !== 'function') return undefined
-  try {
-    return (fn as (...a: unknown[]) => unknown).apply(obj, args)
-  } catch {
-    return undefined
-  }
-}
-
 export function createMedicaoMobile(opcoes: OpcoesMedicaoMobile): ControladorMedicaoMobile {
   const agora = opcoes.agora ?? (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()))
   const busca = opcoes.busca ?? (typeof location !== 'undefined' ? location.search : '')
@@ -219,23 +208,23 @@ export function createMedicaoMobile(opcoes: OpcoesMedicaoMobile): ControladorMed
   let somaQuadroMs = 0
   const amostrasQuadros: number[] = []
 
-  // Delega para t2 (`src/ui/medicao-mobile.ts`) automaticamente quando presente na branch.
-  let ctrlT2: Record<string, unknown> | null = null
-  if (typeof moduloT2?.createMedicaoMobile === 'function') {
-    try {
-      ctrlT2 = moduloT2.createMedicaoMobile({
-        ativo: ambiente.modoMedir,
-        obterPerfilAssets: opcoes.obterPerfilAssets,
-        obterMemoria: opcoes.obterMemoria,
-        obterOndas: opcoes.obterOndas,
-      }) ?? null
-    } catch {
-      ctrlT2 = null
-    }
+  // t2 é o dono do painel `?medir=1`, do histórico fria × repetida e do JSON copiado no iPhone.
+  const t2: MedicaoMobile = criarMedicaoT2({
+    busca,
+    agora,
+    perfil: () => opcoes.obterPerfilAssets(),
+    ...(opcoes.raiz !== undefined ? { raiz: opcoes.raiz } : {}),
+    ...(opcoes.armazenamento !== undefined ? { armazenamento: opcoes.armazenamento } : {}),
+  })
+  /** Estado das ondas, memória e fallback entram no JSON do t2 a cada marco (o painel copia o relatório do t2). */
+  const anotarEstado = (rotulo: string) => {
+    if (!t2.ativa) return
+    t2.anotar(`ondas:${rotulo}`, opcoes.obterOndas())
+    t2.anotar(`memoria:${rotulo}`, opcoes.obterMemoria())
+    t2.anotar('fallbackTexturasReduzidas', opcoes.obterFallbackTexturas?.() ?? 0)
   }
-
-  let painelEl: HTMLElement | null = null
-  let timerPainel: ReturnType<typeof setInterval> | null = null
+  let viagensMedidas = 0
+  t2.montar()
 
   const resumirQuadros = (): QuadrosPerf => {
     const ordenadas = amostrasQuadros.slice().sort((a, b) => a - b)
@@ -253,9 +242,7 @@ export function createMedicaoMobile(opcoes: OpcoesMedicaoMobile): ControladorMed
 
   const montarRelatorio = (): RelatorioPerfMobile => {
     const perfil = opcoes.obterPerfilAssets()
-    const telemetriaT2 = ctrlT2
-      ? (chamarSeFuncao(ctrlT2, 'relatorio') ?? chamarSeFuncao(ctrlT2, 'resumo') ?? chamarSeFuncao(ctrlT2, 'perf') ?? chamarSeFuncao(ctrlT2, 'snapshot'))
-      : undefined
+    const telemetriaT2 = t2.ativa ? t2.relatorio() : undefined
     return {
       ambiente,
       perfilAssets: perfil,
@@ -279,34 +266,12 @@ export function createMedicaoMobile(opcoes: OpcoesMedicaoMobile): ControladorMed
     }
   }
 
-  // Painel enxuto `?medir=1` quando t2 ainda não montou o seu próprio cartão de telemetria.
-  if (ambiente.modoMedir && !ctrlT2 && typeof document !== 'undefined' && document.body) {
-    const el = document.createElement('aside')
-    el.id = 'medicao-mobile'
-    el.dataset.medir = '1'
-    el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:40;max-width:300px;background:rgba(32,27,24,.92);color:#fbf5ea;font:12px/1.35 ui-monospace,monospace;padding:8px 10px;border-radius:10px;border:1px solid #d8c6a8;pointer-events:auto;'
-    document.body.appendChild(el)
-    painelEl = el
-    const atualizarPainel = () => {
-      if (!painelEl) return
-      const r = montarRelatorio()
-      const o = r.ondas
-      const ondasTxt = o
-        ? `O0 ${o.inicial.prontos}/${o.inicial.total} · O1 ${o.corredor.prontos}/${o.corredor.total} · O2 ${o.resto.prontos}/${o.resto.total}`
-        : '—'
-      painelEl.textContent =
-        `[${r.perfilAssets}] rev:${r.marcos.revelacaoMs ?? '—'}ms · 1ºpasso:${r.marcos.primeiroPassoMs ?? '—'}ms · ` +
-        `fps:${r.quadros.fpsMedio} (p50:${r.quadros.pausas50ms} p100:${r.quadros.pausas100ms}) · ${ondasTxt}`
-    }
-    atualizarPainel()
-    timerPainel = setInterval(atualizarPainel, 500)
-  }
-
   return {
     marcar(nome, valorMs = agora()) {
       const v = Math.round(valorMs)
       extras[nome] = v
-      chamarSeFuncao(ctrlT2, 'marcar', nome, v)
+      if (nome === 'prontaMs' || nome === 'interacaoMs') t2.marcar(nome, v)
+      else t2.anotar(nome, v)
     },
     registrarRevelacao(cidadeId, prontaMs, interacaoMs) {
       cidadeAtual = cidadeId
@@ -317,21 +282,31 @@ export function createMedicaoMobile(opcoes: OpcoesMedicaoMobile): ControladorMed
       }
       extras[`revelacao:${cidadeId}`] = t
       if (typeof interacaoMs === 'number' && interacaoMs >= 0) extras[`interacao:${cidadeId}`] = Math.round(interacaoMs)
-      chamarSeFuncao(ctrlT2, 'registrarRevelacao', cidadeId, prontaMs, interacaoMs)
-      chamarSeFuncao(ctrlT2, 'marcar', 'revelacao', t)
+      t2.anotar(`revelacao:${cidadeId}`, t)
+      anotarEstado('revelacao')
     },
     atualizarMedicaoViagem(cidadeId, prontaMs, interacaoMs) {
       cidadeAtual = cidadeId
       if (primeiraCenaProntaMs === null && prontaMs >= 0) primeiraCenaProntaMs = Math.round(prontaMs)
       if (prontaMs >= 0) extras[`pronta:${cidadeId}`] = Math.round(prontaMs)
       if (interacaoMs >= 0) extras[`interacao:${cidadeId}`] = Math.round(interacaoMs)
-      chamarSeFuncao(ctrlT2, 'atualizarMedicaoViagem', cidadeId, prontaMs, interacaoMs)
+      // viagem.medicoes() traz durações desde o início da viagem; o t2 quer ms desde a navegação.
+      // Só a 1ª chegada (abertura do jogo) define prontaMs/interacaoMs do t2; as viagens seguintes viram anotação.
+      if (viagensMedidas++ === 0 && interacaoMs >= 0) {
+        const fim = agora()
+        const inicio = fim - interacaoMs
+        if (prontaMs >= 0) t2.marcar('prontaMs', inicio + prontaMs)
+        t2.marcar('interacaoMs', fim)
+      } else {
+        t2.anotar(`viagem:${cidadeId}`, { prontaMs: Math.round(prontaMs), interacaoMs: Math.round(interacaoMs) })
+      }
     },
     registrarPrimeiroPasso(cidadeId) {
       if (primeiroPassoMs !== null) return
       primeiroPassoMs = Math.round(agora())
       if (cidadeId) extras[`primeiro-passo:${cidadeId}`] = primeiroPassoMs
-      chamarSeFuncao(ctrlT2, 'registrarPrimeiroPasso', cidadeId ?? cidadeAtual ?? undefined)
+      anotarEstado('primeiro-passo')
+      t2.registrarPrimeiroPasso()
     },
     registrarRegiao(regiao) {
       const t = Math.round(agora())
@@ -343,8 +318,8 @@ export function createMedicaoMobile(opcoes: OpcoesMedicaoMobile): ControladorMed
         baechleMs = t
       }
       extras[regiao] = t
-      chamarSeFuncao(ctrlT2, 'registrarRegiao', regiao)
-      chamarSeFuncao(ctrlT2, 'marcar', regiao, t)
+      t2.registrarMarco(regiao)
+      anotarEstado(regiao)
     },
     registrarQuadro(dtMs) {
       if (!Number.isFinite(dtMs) || dtMs <= 0) return
@@ -355,13 +330,10 @@ export function createMedicaoMobile(opcoes: OpcoesMedicaoMobile): ControladorMed
       if (dtMs >= 100) pausas100ms++
       if (amostrasQuadros.length < MAX_AMOSTRAS_QUADRO) amostrasQuadros.push(dtMs)
       else amostrasQuadros[totalQuadros % MAX_AMOSTRAS_QUADRO] = dtMs
-      chamarSeFuncao(ctrlT2, 'registrarQuadro', dtMs)
+      t2.registrarQuadro(dtMs)
     },
     relatorio: montarRelatorio,
     dispose() {
-      if (timerPainel !== null) { clearInterval(timerPainel); timerPainel = null }
-      if (painelEl) { painelEl.remove(); painelEl = null }
-      chamarSeFuncao(ctrlT2, 'dispose')
     },
   }
 }

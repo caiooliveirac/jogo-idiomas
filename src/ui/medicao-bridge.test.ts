@@ -60,4 +60,76 @@ describe('medicao-bridge: telemetria mobile (?medir=1) e relatório window.__fb.
 
     ctrl.dispose()
   })
+
+  it('#689: liga o t2 de verdade — monta o painel ?medir=1, repassa perfil, marcos Frau Hug/Bächle e prontaMs/interacaoMs em ms desde a navegação', () => {
+    vi.useFakeTimers()
+    const criados: { id?: string; innerHTML: string }[] = []
+    const el = () => {
+      const e = { id: '', innerHTML: '', textContent: '', append: () => {}, addEventListener: () => {}, querySelector: () => null }
+      criados.push(e)
+      return e
+    }
+    const raiz = { ownerDocument: { createElement: el }, append: () => {} } as unknown as HTMLElement
+    const guardado = new Map<string, string>()
+    let relogio = 300
+    const ondas = {
+      inicial: { prontos: 19, total: 19, carregando: 0, falhas: 0, concluida: true },
+      corredor: { prontos: 21, total: 21, carregando: 0, falhas: 0, concluida: true },
+      resto: { prontos: 3, total: 37, carregando: 2, falhas: 0, concluida: false },
+      provisoriosVisiveis: 0,
+      multidaoIniciada: true,
+    }
+    const ctrl = createMedicaoMobile({
+      busca: '?medir=1',
+      agora: () => relogio,
+      raiz,
+      armazenamento: { getItem: k => guardado.get(k) ?? null, setItem: (k, v) => { guardado.set(k, v) } },
+      obterPerfilAssets: () => 'mobile',
+      obterMemoria: () => null,
+      obterOndas: () => ondas,
+      obterFallbackTexturas: () => 0,
+    })
+    // painel do t2 montado (pill "📏 andar …") — antes ficava sem painel nenhum no iPhone
+    expect(criados.find(e => e.id === 'medir')).toBeTruthy()
+    expect(criados.some(e => e.innerHTML.includes('med-pill'))).toBe(true)
+
+    relogio = 2300 // viagem.ir resolve: pronta 1500 ms e interativa 1800 ms depois de começar (t0 = 500)
+    ctrl.registrarRevelacao('freiburg')
+    ctrl.atualizarMedicaoViagem('freiburg', 1500, 1800)
+    relogio = 2600
+    ctrl.registrarPrimeiroPasso('freiburg')
+    for (const dt of [16, 17, 120, 16]) ctrl.registrarQuadro(dt)
+    relogio = 5000
+    ctrl.registrarRegiao('frau-hug')
+    relogio = 9000
+    ctrl.registrarRegiao('baechle')
+    relogio = 20000
+    ctrl.atualizarMedicaoViagem('strasbourg', 900, 1000) // viagem seguinte não sobrescreve a abertura
+
+    const t2 = ctrl.relatorio().telemetriaT2!
+    expect(t2.perfil).toBe('mobile')
+    expect(t2.marcas.prontaMs).toBe(2000)
+    expect(t2.marcas.interacaoMs).toBe(2300)
+    expect(t2.marcas.tempoAteAndarMs).toBe(2600)
+    expect(t2.andarAposInteracaoMs).toBe(300)
+    expect(t2.marcos.map(m => m.id)).toEqual(['frau-hug', 'baechle'])
+    expect(t2.quadros.percurso.quadros).toBe(4)
+    expect(t2.quadros.percurso.pausas100ms).toBe(1)
+    expect(t2.extras['ondas:baechle']).toEqual(ondas)
+    expect(t2.extras.fallbackTexturasReduzidas).toBe(0)
+    expect(t2.extras['viagem:strasbourg']).toEqual({ prontaMs: 900, interacaoMs: 1000 })
+    expect(JSON.parse(guardado.get('fb-medir-historico-v1')!)).toHaveLength(1)
+    vi.useRealTimers()
+  })
+
+  it('sem ?medir=1 o t2 fica inerte: nada de painel nem telemetriaT2', () => {
+    const criados: unknown[] = []
+    const raiz = { ownerDocument: { createElement: () => { criados.push(1); return {} } }, append: () => {} } as unknown as HTMLElement
+    const ctrl = createMedicaoMobile({
+      busca: '', raiz, obterPerfilAssets: () => 'desktop', obterMemoria: () => null, obterOndas: () => null,
+    })
+    ctrl.registrarRegiao('frau-hug')
+    expect(criados).toHaveLength(0)
+    expect(ctrl.relatorio().telemetriaT2).toBeUndefined()
+  })
 })
