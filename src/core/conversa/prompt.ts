@@ -28,7 +28,8 @@ const dicas = (lang: string): Dicas => ({ ...DICAS_PADRAO, ...IDIOMAS_CONVERSA[l
 /** Preço como o morador pensa nele: iene, centavo de euro (110 = 1,10 €) ou moeda do jogo. */
 function preco(lang: string, valor: number): string {
   if (lang === 'ja') return `${valor} ienes`
-  if (lang === 'de' || lang === 'fr') return `${valor} centavos de euro = ${(valor / 100).toFixed(2).replace('.', ',')} €`
+  // Alemanha (Freiburg), França (Strasbourg) e Irlanda (Dublin) usam euro (€).
+  if (lang === 'de' || lang === 'fr' || lang === 'en') return `${valor} centavos de euro = ${(valor / 100).toFixed(2).replace('.', ',')} €`
   return `${valor} moedas do jogo`
 }
 
