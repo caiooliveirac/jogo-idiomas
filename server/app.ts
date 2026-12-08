@@ -3,17 +3,16 @@
 // publicada, a partida da conta e monta o contexto curto; o aparelho só manda o turno.
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import {
-  executarAssistenteLocal, TIPOS_ASSISTENTE, TONS_AJUSTE,
-  type AssistenteModelo, type LembrancaReal, type PedidoAssistente, type TipoAssistente, type TomAjuste,
+  executarAssistenteLocal, IDIOMAS_ORIGEM_MANUAIS,
+  type ContextoCenaAssistente, type FuncaoAssistente, type IdiomaOrigem, type PedidoAssistente, type TomResposta,
 } from '../src/core/conversa/assistente.ts'
-import { normalizar } from '../src/core/conversa/escrita.ts'
 import {
   estatisticasAjudas, FUNCOES_AJUDA, juntarMemoriasAjudas, memoriaAjudasVazia,
   normalizarMemoriaAjudas, registrarEventosAjuda, registrarTurnosElegiveis,
   type EventoAjuda, type FiltroAjudas, type MemoriaAjudas, type TurnoElegivel,
 } from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, type Modelo } from '../src/core/conversa/turno.ts'
-import type { AjudasDoTurno, Ficha, Percurso, PedidoTurno } from '../src/core/conversa/tipos.ts'
+import type { AjudasDoTurno, Fala, Ficha, Percurso, PedidoTurno } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
 import { mergeVocab, normalizeVocabStore } from '../src/core/vocab.ts'
@@ -23,6 +22,7 @@ import { APOIO_POR_FUNCAO_AJUDA, nivelAutonomo, registrar } from '../src/core/co
 import type { CanalEvidencia, Evidencia, ModoEvidencia, OrigemEvidencia } from '../src/core/conversa/tipos.ts'
 import type { Partida } from '../src/core/conversa/turno.ts'
 import { langDe, livroVazio, ORIGENS, paginaDoHistorico, registrarNoLivro, resumoPeriodo, tentativaDe, tentativasNovas } from '../src/core/conversa/livro.ts'
+import type { AssistenteModelo } from './modelo.ts'
 import type { Voz } from './voz.ts'
 import { vozDoMorador } from './vozes.ts'
 
@@ -124,202 +124,230 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurno | string {
 
 const MAX_TEXTO_VOZ_ASSISTENTE = 220
 
-/** Valida o pedido de `/conversa/assistente` (tipos, limites e campos opcionais). */
-export function lerPedidoAssistente(o: Record<string, unknown>): PedidoAssistente | string {
-  const tipo = TIPOS_ASSISTENTE.find(t => t === o.tipo) as TipoAssistente | undefined
+export const TIPOS_ASSISTENTE_API = [
+  'traduzir', 'simplificar', 'entender', 'ideias', 'falta_palavra', 'comeco', 'parecido', 'ensaiar', 'naturalidade',
+] as const
+export type TipoAssistenteApi = (typeof TIPOS_ASSISTENTE_API)[number]
+
+export interface EntradaPedidoAssistente {
+  tipo: TipoAssistenteApi
+  acao: FuncaoAssistente
+  cidade: string
+  npc: string
+  nivel: Level
+  rascunho: string
+  simplificar: boolean
+  idiomaOrigem: IdiomaOrigem
+  selInicio?: number
+  selFim?: number
+  ultimaFala?: Fala
+  traducaoAnterior?: Fala
+  falaEnsaio?: Fala
+  transcricao?: string
+  microfoneDisponivel?: boolean
+  historico?: { quem: 'jogador' | 'npc'; texto: string }[]
+  intencao?: string
+  tom?: TomResposta
+  situacao?: string
+  periodo?: 'manha' | 'tarde' | 'noite'
+}
+
+const ALIAS_TOM: Record<string, TomResposta> = {
+  casual: 'casual', 'mais-casual': 'casual',
+  educado: 'educado', 'mais-educado': 'educado',
+  direto: 'direto', 'mais-direto': 'direto',
+}
+
+function lerFalaOpcional(x: unknown): Fala | undefined {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return undefined
+  const u = x as Record<string, unknown>
+  const orig = texto(u.orig, 240)
+  return orig ? { orig, rom: texto(u.rom, 260), pt: texto(u.pt, 260) } : undefined
+}
+
+/** Valida o pedido de `/conversa/assistente` (aceita tanto `tipo`/campos HTTP quanto `acao`/campos de `PedidoAssistente`). */
+export function lerPedidoAssistente(o: Record<string, unknown>): EntradaPedidoAssistente | string {
+  const brutoTipo = o.tipo ?? o.acao
+  const tipo = TIPOS_ASSISTENTE_API.find(t => t === brutoTipo) as TipoAssistenteApi | undefined
   if (!tipo) return 'tipo de assistente inválido'
+  const acao: FuncaoAssistente = tipo === 'simplificar' ? 'traduzir' : tipo
+  const simplificar = tipo === 'simplificar' || o.simplificar === true
   const cidade = texto(o.cidade, 20), npc = texto(o.npc, 20)
   if (!cidade || !npc) return 'cidade e morador obrigatórios'
   if (o.nivel !== undefined && !(LEVELS as readonly string[]).includes(o.nivel as string)) return 'nível inválido'
   const nivel = (LEVELS as readonly string[]).includes(o.nivel as string) ? (o.nivel as Level) : 'A1'
-  const rascunho = texto(o.rascunho, 400)
-  if ((tipo === 'traduzir' || tipo === 'simplificar' || tipo === 'naturalidade') && !rascunho.trim()) return 'rascunho obrigatório'
-  const origRaw = texto(o.origemIdioma, 8)
-  const origemIdioma = !origRaw || origRaw === 'auto' ? 'auto' : (/^[a-z]{2,3}$/.test(origRaw) ? origRaw : '')
-  if (!origemIdioma) return 'idioma de origem inválido'
-  let selecao: PedidoAssistente['selecao']
+  const rascunho = acao === 'traduzir'
+    ? (texto(o.texto, 400) || texto(o.rascunho, 400))
+    : acao === 'naturalidade'
+      ? (texto(o.frase, 400) || texto(o.rascunho, 400) || texto(o.texto, 400))
+      : (texto(o.rascunho, 400) || texto(o.texto, 400) || texto(o.frase, 400))
+  if ((acao === 'traduzir' || acao === 'naturalidade') && !rascunho.trim()) return 'rascunho obrigatório'
+  const origRaw = texto(o.idiomaOrigem ?? o.origemIdioma, 8)
+  const idiomaOrigem: IdiomaOrigem | '' = !origRaw || origRaw === 'auto'
+    ? 'auto'
+    : ((IDIOMAS_ORIGEM_MANUAIS as readonly string[]).includes(origRaw) ? (origRaw as IdiomaOrigem) : '')
+  if (!idiomaOrigem) return 'idioma de origem inválido'
+  let selInicio: number | undefined
+  let selFim: number | undefined
   if (o.selecao && typeof o.selecao === 'object' && !Array.isArray(o.selecao)) {
     const s = o.selecao as Record<string, unknown>
-    const inicio = Math.floor(num(s.inicio, 0, rascunho.length, 0))
-    const fim = Math.floor(num(s.fim, inicio, rascunho.length, inicio))
-    if (fim > inicio) selecao = { inicio, fim, ...(texto(s.texto, 160) ? { texto: texto(s.texto, 160) } : {}) }
+    const ini = Math.floor(num(s.inicio, 0, rascunho.length, 0))
+    const fim = Math.floor(num(s.fim, ini, rascunho.length, ini))
+    if (fim > ini) { selInicio = ini; selFim = fim }
+  } else if (o.selInicio !== undefined && o.selFim !== undefined) {
+    const ini = Math.floor(num(o.selInicio, 0, rascunho.length, 0))
+    const fim = Math.floor(num(o.selFim, ini, rascunho.length, ini))
+    if (fim > ini) { selInicio = ini; selFim = fim }
   }
-  let ultimaFala: PedidoAssistente['ultimaFala']
-  if (o.ultimaFala && typeof o.ultimaFala === 'object' && !Array.isArray(o.ultimaFala)) {
-    const u = o.ultimaFala as Record<string, unknown>
-    const orig = texto(u.orig, 240)
-    if (orig) ultimaFala = { orig, rom: texto(u.rom, 260), pt: texto(u.pt, 260) }
-  }
-  const historico = Array.isArray(o.historico)
-    ? o.historico.slice(-8).map(h => {
+  const ultimaFala = lerFalaOpcional(o.ultimaFalaNpc ?? o.ultimaFala)
+  const traducaoAnterior = lerFalaOpcional(o.traducaoAnterior)
+  const falaEnsaio = lerFalaOpcional(o.fala)
+  const transcricao = typeof o.transcricao === 'string' ? o.transcricao.slice(0, 400) : undefined
+  const microfoneDisponivel = typeof o.microfoneDisponivel === 'boolean' ? o.microfoneDisponivel : undefined
+  const histRaw = Array.isArray(o.historicoRecente) ? o.historicoRecente : (Array.isArray(o.historico) ? o.historico : undefined)
+  const historico = histRaw
+    ? histRaw.slice(-8).map(h => {
         const x = (h ?? {}) as Record<string, unknown>
         const quem = x.quem === 'jogador' || x.quem === 'npc' ? x.quem : null
         const t = texto(x.texto, 240)
         return quem && t ? { quem, texto: t } : null
       }).filter((x): x is { quem: 'jogador' | 'npc'; texto: string } => x !== null)
     : undefined
-  const passoNum = Number(o.passoComeco)
-  const passoComeco = passoNum === 1 || passoNum === 2 || passoNum === 3 ? passoNum : undefined
-  const tom = TONS_AJUSTE.find(t => t === o.tom) as TomAjuste | undefined
-  const intencao = texto(o.intencao, 240)
-  const cena = texto(o.cena, 160)
+  const tomRaw = o.tomDesejado ?? o.tom
+  const tom = typeof tomRaw === 'string' ? ALIAS_TOM[tomRaw] : undefined
+  const intencao = texto(o.intencaoPt, 240) || texto(o.intencao, 240)
+  const situacao = texto(o.situacao, 160) || texto(o.cena, 160)
+  const periodo = o.periodo === 'manha' || o.periodo === 'tarde' || o.periodo === 'noite' ? o.periodo : undefined
   return {
-    tipo, cidade, npc, nivel,
-    ...(rascunho ? { rascunho } : {}),
-    origemIdioma,
-    ...(selecao ? { selecao } : {}),
+    tipo, acao, cidade, npc, nivel, rascunho, simplificar, idiomaOrigem,
+    ...(selInicio !== undefined && selFim !== undefined ? { selInicio, selFim } : {}),
     ...(ultimaFala ? { ultimaFala } : {}),
+    ...(traducaoAnterior ? { traducaoAnterior } : {}),
+    ...(falaEnsaio ? { falaEnsaio } : {}),
+    ...(transcricao !== undefined ? { transcricao } : {}),
+    ...(microfoneDisponivel !== undefined ? { microfoneDisponivel } : {}),
     ...(historico?.length ? { historico } : {}),
     ...(intencao ? { intencao } : {}),
-    ...(passoComeco ? { passoComeco } : {}),
     ...(tom ? { tom } : {}),
-    ...(cena ? { cena } : {}),
+    ...(situacao ? { situacao } : {}),
+    ...(periodo ? { periodo } : {}),
   }
 }
 
-/**
- * Pesquisa lembranças REAIS da conta para a ação "Já sei dizer algo parecido?"
- * nas quatro fontes persistidas: `partida.registro`, `livros[lang]`, `vocab` e `partida.relacoes`.
- * Nunca devolve registros de outra conta nem fabrica lembranças inexistentes.
- */
-export function buscarLembrancasReais(c: Conta, lang: string, mundo: Mundo, consulta: string): LembrancaReal[] {
-  const itens = mundo.itens[lang] ?? []
-  const porItem = new Map(itens.map(i => [i.id, i]))
-  const nomeNpc = (npcId?: string): string | undefined => {
-    if (!npcId) return undefined
-    for (const cid of Object.values(mundo.fichas)) if (cid[npcId]) return cid[npcId].nome
-    return undefined
+/** Monta o `PedidoAssistente` oficial (t1) usando exclusivamente a memória real da conta autenticada. */
+function montarPedidoAssistenteConta(
+  ped: EntradaPedidoAssistente,
+  ficha: Ficha,
+  c: Conta | null,
+  mundo: Mundo,
+  agora: number,
+): PedidoAssistente {
+  const rel = c?.partida.relacoes[`${ped.cidade}:${ped.npc}`]
+  const ultimaFalaNpc = ped.ultimaFala ?? (rel?.ultimasFalas.length ? rel.ultimasFalas[rel.ultimasFalas.length - 1] : undefined)
+  const historicoRecente = ped.historico?.length ? ped.historico : (rel?.recentes.length ? rel.recentes.slice(-6) : undefined)
+  const itens = mundo.itens[ficha.lang] ?? []
+  const contexto: ContextoCenaAssistente = {
+    ficha,
+    npcId: ficha.id,
+    npcNome: ficha.nome,
+    cidade: ped.cidade,
+    ...(ultimaFalaNpc ? { ultimaFalaNpc } : {}),
+    ...(historicoRecente?.length ? { historicoRecente } : {}),
+    ...(ped.periodo ? { periodo: ped.periodo } : {}),
+    ...(ped.situacao ? { situacao: ped.situacao } : {}),
+    itens,
   }
-  const candidatos: LembrancaReal[] = []
-  const vistos = new Set<string>()
-  const add = (l: LembrancaReal) => {
-    const chave = `${normalizar(lang, l.orig)}|${l.npc ?? ''}`
-    if (!l.orig.trim() || vistos.has(chave)) return
-    vistos.add(chave)
-    candidatos.push(l)
-  }
-
-  // 1. Livro da conta (sobrevive à janela de evidências)
-  const livro = c.livros[lang]
-  if (livro) {
-    for (const ep of [...livro.episodios].reverse().slice(0, 80)) {
-      if (!ep.trecho) continue
-      const primeiroItem = ep.itens[0]?.[0]
-      const it = primeiroItem ? porItem.get(primeiroItem) : undefined
-      add({
-        id: `livro:${ep.id}`,
-        fonte: 'livro',
-        orig: ep.trecho,
-        ...(it?.romanizacao?.[0] ? { rom: it.romanizacao[0] } : {}),
-        ...(it?.pt || it?.titulo ? { pt: it.pt ?? it.titulo } : {}),
-        ...(ep.npc ? { npc: ep.npc, npcNome: nomeNpc(ep.npc) } : {}),
-        ...(ep.onde ? { onde: ep.onde, situacao: ep.onde.replace(/^conversa:[^:]+:/, '') } : {}),
-        t: ep.t,
-        ...(primeiroItem ? { itemId: primeiroItem } : {}),
-      })
+  switch (ped.acao) {
+    case 'traduzir':
+      return {
+        acao: 'traduzir',
+        texto: ped.rascunho,
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        idiomaOrigem: ped.idiomaOrigem,
+        simplificar: ped.simplificar,
+        ...(ped.tom ? { tom: ped.tom } : {}),
+        ...(ped.traducaoAnterior ? { traducaoAnterior: ped.traducaoAnterior } : {}),
+        contexto,
+      }
+    case 'entender':
+      return {
+        acao: 'entender',
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        ultimaFalaNpc: ultimaFalaNpc ?? { orig: ped.rascunho, rom: '', pt: '' },
+        contexto,
+      }
+    case 'ideias':
+      return {
+        acao: 'ideias',
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        ...(ultimaFalaNpc ? { ultimaFalaNpc } : {}),
+        contexto,
+      }
+    case 'falta_palavra':
+      return {
+        acao: 'falta_palavra',
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        rascunho: ped.rascunho,
+        ...(ped.selInicio !== undefined && ped.selFim !== undefined ? { selInicio: ped.selInicio, selFim: ped.selFim } : {}),
+        contexto,
+      }
+    case 'comeco':
+      return {
+        acao: 'comeco',
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        intencaoPt: ped.intencao ?? ped.rascunho,
+        ...(ped.rascunho ? { rascunho: ped.rascunho } : {}),
+        contexto,
+      }
+    case 'parecido': {
+      const nomesNpc: Record<string, string> = {}
+      for (const cidFichas of Object.values(mundo.fichas)) {
+        for (const [idNpc, fNpc] of Object.entries(cidFichas)) nomesNpc[idNpc] = fNpc.nome
+      }
+      return {
+        acao: 'parecido',
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        ...(ped.intencao ? { intencaoPt: ped.intencao } : {}),
+        ...(ped.rascunho ? { rascunho: ped.rascunho } : {}),
+        fontes: {
+          registro: c?.partida.registro ?? null,
+          livro: c?.livros[ficha.lang] ?? null,
+          vocab: c?.vocab ?? null,
+          relacoes: c?.partida.relacoes ?? null,
+          itens,
+          lang: ficha.lang,
+          nomesNpc,
+          agora,
+        },
+        contexto,
+      }
     }
-    for (const [itemId, det] of Object.entries(livro.itens)) {
-      const ex = det.exemplos[det.exemplos.length - 1]
-      const m = det.marcos.reutilizacao ?? det.marcos.recuperacao ?? det.marcos.apoio ?? det.marcos.contato
-      const trecho = ex?.trecho || m?.trecho || ''
-      if (!trecho) continue
-      const it = porItem.get(itemId)
-      const npc = ex?.npc || m?.npc
-      const onde = ex?.onde || m?.onde
-      add({
-        id: `livro-item:${itemId}`,
-        fonte: 'livro',
-        orig: trecho,
-        ...(it?.romanizacao?.[0] ? { rom: it.romanizacao[0] } : {}),
-        ...(it?.pt || it?.titulo ? { pt: it.pt ?? it.titulo } : {}),
-        ...(npc ? { npc, npcNome: nomeNpc(npc) } : {}),
-        ...(onde ? { onde, situacao: onde.replace(/^conversa:[^:]+:/, '') } : {}),
-        t: ex?.t ?? m?.t ?? det.u,
-        itemId,
-      })
-    }
+    case 'naturalidade':
+      return {
+        acao: 'naturalidade',
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        frase: ped.rascunho,
+        ...(ped.tom ? { tomDesejado: ped.tom } : {}),
+        contexto,
+      }
+    case 'ensaiar':
+      return {
+        acao: 'ensaiar',
+        langAlvo: ficha.lang,
+        nivel: ped.nivel,
+        fala: ped.falaEnsaio ?? { orig: ped.rascunho, rom: '', pt: '' },
+        ...(ped.transcricao !== undefined ? { transcricao: ped.transcricao } : {}),
+        ...(ped.microfoneDisponivel !== undefined ? { microfoneDisponivel: ped.microfoneDisponivel } : {}),
+        contexto,
+      }
   }
-
-  // 2. Registro de evidências da partida
-  for (const e of [...c.partida.registro.evidencias].reverse().slice(0, 120)) {
-    if (langDe(e) !== lang || !e.trecho) continue
-    const it = porItem.get(e.item)
-    add({
-      id: `reg:${e.id ?? `${e.t}:${e.item}`}`,
-      fonte: 'registro',
-      orig: e.trecho,
-      ...(it?.romanizacao?.[0] ? { rom: it.romanizacao[0] } : {}),
-      ...(e.pt || it?.pt || it?.titulo ? { pt: e.pt ?? it?.pt ?? it?.titulo } : {}),
-      ...(e.npc ? { npc: e.npc, npcNome: nomeNpc(e.npc) } : {}),
-      ...(e.onde ? { onde: e.onde, situacao: e.onde.replace(/^conversa:[^:]+:/, '') } : {}),
-      t: e.t,
-      itemId: e.item,
-    })
-  }
-
-  // 3. Vocabulário da conta (Caderno)
-  for (const v of Object.values(c.vocab.entries)) {
-    if (v.lang !== lang || !v.termo.trim()) continue
-    if (!v.saved && !v.heard && !v.understood && !v.said && !v.encontros.length) continue
-    const enc = v.encontros[v.encontros.length - 1]
-    add({
-      id: `vocab:${v.key}`,
-      fonte: 'vocab',
-      orig: v.termo,
-      ...(v.pt ? { pt: v.pt } : {}),
-      ...(enc?.contexto ? { situacao: enc.contexto } : {}),
-      t: v.ultimo || enc?.t,
-    })
-  }
-
-  // 4. Relações com moradores deste idioma
-  for (const [chaveRel, mem] of Object.entries(c.partida.relacoes)) {
-    const [cid, npcId] = chaveRel.split(':')
-    const f = mundo.fichas[cid]?.[npcId]
-    if (!f || f.lang !== lang) continue
-    const assunto = mem.assuntos[0] || mem.resumo || ''
-    for (let i = mem.recentes.length - 1; i >= 0; i--) {
-      const r = mem.recentes[i]
-      if (!r.texto.trim()) continue
-      add({
-        id: `rel:${chaveRel}:rec:${i}`,
-        fonte: 'relacao',
-        orig: r.texto,
-        npc: npcId,
-        npcNome: f.nome,
-        ...(assunto ? { situacao: assunto } : {}),
-        t: mem.ultimoTurno,
-      })
-    }
-    for (let i = mem.ultimasFalas.length - 1; i >= 0; i--) {
-      const uf = mem.ultimasFalas[i]
-      if (!uf.orig.trim()) continue
-      add({
-        id: `rel:${chaveRel}:uf:${i}`,
-        fonte: 'relacao',
-        orig: uf.orig,
-        ...(uf.rom ? { rom: uf.rom } : {}),
-        ...(uf.pt ? { pt: uf.pt } : {}),
-        npc: npcId,
-        npcNome: f.nome,
-        ...(assunto ? { situacao: assunto } : {}),
-        t: mem.ultimoTurno,
-      })
-    }
-  }
-
-  if (!candidatos.length) return []
-  const tokens = consulta.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .split(/[^a-z0-9\u4e00-\u9fff\u3040-\u30ff\u0600-\u06ff]+/).filter(w => w.length >= 2)
-  const scoreDe = (l: LembrancaReal) => {
-    const corpo = `${l.orig} ${l.rom ?? ''} ${l.pt ?? ''} ${l.situacao ?? ''} ${l.onde ?? ''}`
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    let s = 0
-    for (const tk of tokens) if (corpo.includes(tk)) s += 3
-    if (l.fonte === 'livro' || l.fonte === 'registro') s += 1
-    return s
-  }
-  return candidatos.sort((a, b) => scoreDe(b) - scoreDe(a) || (b.t ?? 0) - (a.t ?? 0)).slice(0, 8)
 }
 
 const ITEM_VALIDO = /^(?:[a-z]{2,3}\.(?:can|gram|voc|esc|pron|hab|lex)\.\S{1,90}|[vxm]:[a-z]{2,3}:.{1,90})$/u
@@ -658,24 +686,13 @@ export function criarApp(d: DepsApp) {
         if (janela.length >= limiteAssistente) return json(res, 429, { erro: 'devagar' })
         ritmoAssistente.set(sessao.conta, [...janela, agora])
         const c = await d.armazem.ler(sessao.conta)
-        const rel = c?.partida.relacoes[`${ped.cidade}:${ped.npc}`]
-        const pedidoCompleto: PedidoAssistente = {
-          ...ped,
-          ...(!ped.ultimaFala && rel?.ultimasFalas.length ? { ultimaFala: rel.ultimasFalas[rel.ultimasFalas.length - 1] } : {}),
-          ...(!ped.historico?.length && rel?.recentes.length ? { historico: rel.recentes.slice(-6) } : {}),
-          ...(ped.tipo === 'parecido'
-            ? {
-                lembrancasReais: c
-                  ? buscarLembrancasReais(c, ficha.lang, d.mundo, [ped.intencao, ped.rascunho, ped.ultimaFala?.pt, ped.ultimaFala?.orig].filter(Boolean).join(' '))
-                  : [],
-              }
-            : {}),
-        }
-        const itens = d.mundo.itens[ficha.lang] ?? []
+        const pedido = montarPedidoAssistenteConta(ped, ficha, c, d.mundo, agora)
         const t0 = Date.now()
-        const doModelo = d.assistenteModelo ? await d.assistenteModelo({ ficha, pedido: pedidoCompleto, itens }).catch(() => null) : null
+        const doModelo = pedido.acao !== 'ensaiar' && d.assistenteModelo
+          ? await d.assistenteModelo(pedido).catch(() => null)
+          : null
         if (doModelo) return json(res, 200, { ok: true, resultado: doModelo.r, metricas: doModelo.m })
-        const resultado = executarAssistenteLocal({ ficha, pedido: pedidoCompleto, itens })
+        const resultado = executarAssistenteLocal(pedido)
         return json(res, 200, {
           ok: true,
           resultado,

@@ -3,11 +3,12 @@
 // Contexto curto e a fala do jogador no fim.
 import Anthropic from '@anthropic-ai/sdk'
 import {
-  ESQUEMA_ASSISTENTE, lerRespostaAssistente, mensagemAssistente, sistemaAssistente,
-  type AssistenteModelo, type ChamadaAssistenteModelo,
+  lerRespostaAssistente, montarPromptAssistente,
+  type PedidoAssistente, type PromptAssistente, type ResultadoAssistente,
 } from '../src/core/conversa/assistente.ts'
 import { ESQUEMA_RESPOSTA, contextoCurto, fichaDoMorador, regrasComuns } from '../src/core/conversa/prompt.ts'
 import { custo, lerResposta, type Precos } from '../src/core/conversa/resposta.ts'
+import type { Metricas } from '../src/core/conversa/tipos.ts'
 import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
 
 export interface ConfigModelo {
@@ -100,13 +101,17 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
   }
 }
 
-/** Blocos estáveis do assistente em cache: regras do idioma + ficha do morador. */
-export function sistemaDoAssistente(c: ChamadaAssistenteModelo): Anthropic.TextBlockParam[] {
-  const [regras, ficha] = sistemaAssistente(c.ficha)
-  return [
-    { type: 'text', text: regras, cache_control: { type: 'ephemeral' } },
-    { type: 'text', text: ficha, cache_control: { type: 'ephemeral' } },
-  ]
+/** Pedido do assistente que pode ir ao modelo no servidor (`ensaiar` é sempre local/privado). */
+export type PedidoAssistenteLlm = Exclude<PedidoAssistente, { acao: 'ensaiar' }>
+
+/** Contrato da chamada server-side ao LLM para o assistente; `null` aciona fallback local. */
+export type AssistenteModelo = (
+  pedido: PedidoAssistenteLlm,
+) => Promise<{ r: ResultadoAssistente; m: Metricas } | null>
+
+/** Bloco estável do assistente em cache: regras do idioma + instruções da ação. */
+export function sistemaDoAssistente(prompt: PromptAssistente): Anthropic.TextBlockParam[] {
+  return [{ type: 'text', text: prompt.sistema, cache_control: { type: 'ephemeral' } }]
 }
 
 /**
@@ -115,8 +120,10 @@ export function sistemaDoAssistente(c: ChamadaAssistenteModelo): Anthropic.TextB
  * para o servidor cair sem erro em `executarAssistenteLocal`.
  */
 export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic()): AssistenteModelo {
-  return async (c) => {
-    if (!cfg.podeGastar()) { cfg.registrar({ assistente: c.pedido.tipo, npc: c.ficha.id, erro: 'teto-diario' }); return null }
+  return async (pedido) => {
+    const npcId = pedido.contexto?.ficha?.id ?? pedido.contexto?.npcId ?? ''
+    if (!cfg.podeGastar()) { cfg.registrar({ assistente: pedido.acao, npc: npcId, erro: 'teto-diario' }); return null }
+    const prompt = montarPromptAssistente(pedido)
     const t0 = Date.now()
     try {
       const resp = await client.messages.create({
@@ -124,10 +131,10 @@ export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic(
         max_tokens: Math.min(cfg.maxTokens, 900),
         ...pensamento(cfg),
         ...(cfg.formato === 'texto' ? {} : {
-          output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: ESQUEMA_ASSISTENTE as unknown as Record<string, unknown> } },
+          output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: prompt.esquema } },
         }),
-        system: sistemaDoAssistente(c),
-        messages: [{ role: 'user', content: mensagemAssistente(c.ficha, c.pedido, c.contextoExtra) }],
+        system: sistemaDoAssistente(prompt),
+        messages: [{ role: 'user', content: prompt.usuario }],
       })
       const latenciaMs = Date.now() - t0
       const texto = resp.content.map(b => (b.type === 'text' ? b.text : '')).join('')
@@ -135,14 +142,14 @@ export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic(
       const uso = { entrada: u.input_tokens, saida: u.output_tokens, cacheEscrita: u.cache_creation_input_tokens ?? 0, cacheLeitura: u.cache_read_input_tokens ?? 0 }
       const usd = custo(uso, cfg.precos)
       cfg.gastou(usd)
-      const r = resp.stop_reason === 'refusal' ? null : lerRespostaAssistente(texto, c.pedido, c.ficha.lang)
-      cfg.registrar({ assistente: c.pedido.tipo, npc: c.ficha.id, modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
+      const r = resp.stop_reason === 'refusal' ? null : lerRespostaAssistente(texto, pedido)
+      cfg.registrar({ assistente: pedido.acao, npc: npcId, modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
       if (!r) return null
       return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
     } catch (e) {
       cfg.registrar({
-        assistente: c.pedido.tipo,
-        npc: c.ficha.id,
+        assistente: pedido.acao,
+        npc: npcId,
         erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
         latenciaMs: Date.now() - t0,
       })

@@ -151,30 +151,39 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     })
     expect(auto.status).toBe(200)
     expect(auto.corpo.resultado).toMatchObject({
-      tipo: 'traduzir', lang: 'zh', idiomaDetectado: 'pt', origemUsada: 'auto',
-      original: 'Eu também gosto de tirar fotos da Torre do Tambor à noite',
-      exposicaoLinguistica: true,
+      acao: 'traduzir', langAlvo: 'zh', idiomaOrigemDetectado: 'pt', idiomaOrigemEfetivo: 'pt', origemManual: false,
+      textoOriginal: 'Eu também gosto de tirar fotos da Torre do Tambor à noite',
+      simplificado: false,
     })
     expect(auto.corpo.resultado.fala.orig).toMatch(/[\u4e00-\u9fff]/)
     expect(auto.corpo.resultado.fala.rom).toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔù]/)
-    expect(auto.corpo.resultado.textoAudio.length).toBeGreaterThan(0)
+    expect(auto.corpo.resultado.apoioEscrita.rotuloRomanizacao).toBe('pinyin tonal')
 
     const manual = await ap.json('POST', '/conversa/assistente', {
       tipo: 'traduzir', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1',
       origemIdioma: 'en', rascunho: 'I want to take photos there',
     })
     expect(manual.status).toBe(200)
-    expect(manual.corpo.resultado.idiomaDetectado).toBe('en')
-    expect(manual.corpo.resultado.origemUsada).toBe('en')
-    expect(manual.corpo.resultado.original).toBe('I want to take photos there')
+    expect(manual.corpo.resultado.idiomaOrigemEfetivo).toBe('en')
+    expect(manual.corpo.resultado.origemManual).toBe(true)
+    expect(manual.corpo.resultado.textoOriginal).toBe('I want to take photos there')
 
     const simp = await ap.json('POST', '/conversa/assistente', {
       tipo: 'simplificar', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1',
-      rascunho: 'Eu também gosto de tirar fotos da Torre do Tambor à noite, pode me mostrar o ponto?',
+      rascunho: 'Eu também gosto de tirar fotos da Torre do Tambor à noite',
     })
     expect(simp.status).toBe(200)
-    expect(simp.corpo.resultado.tipo).toBe('simplificar')
+    expect(simp.corpo.resultado.acao).toBe('traduzir')
+    expect(simp.corpo.resultado.simplificado).toBe(true)
     expect(simp.corpo.resultado.fala.orig.length).toBeLessThanOrEqual(auto.corpo.resultado.fala.orig.length)
+
+    // Também aceita o contrato direto de PedidoAssistente (`acao` + `texto` + `simplificar: true`)
+    const simpContrato = await ap.json('POST', '/conversa/assistente', {
+      acao: 'traduzir', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1',
+      simplificar: true, texto: 'Eu também gosto de tirar fotos da Torre do Tambor à noite',
+    })
+    expect(simpContrato.status).toBe(200)
+    expect(simpContrato.corpo.resultado.simplificado).toBe(true)
 
     // Validação de entrada
     expect((await ap.json('POST', '/conversa/assistente', { tipo: 'invalida', cidade: 'xian', npc: 'xiaoyun' })).status).toBe(400)
@@ -196,9 +205,10 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
       ultimaFala: { orig: '你看我晚上拍的鼓楼照片！好看吧？', rom: 'Nǐ kàn wǒ wǎnshang pāi de Gǔlóu zhàopiàn! Hǎokàn ba?', pt: 'Olha a foto da Torre do Tambor que tirei à noite! Bonita, né?' },
     })
     expect(ent.status).toBe(200)
-    expect(ent.corpo.resultado.exposicaoLinguistica).toBe(false)
-    expect(ent.corpo.resultado.intencaoSocial).toContain('Xiǎo Yún')
-    expect(ent.corpo.resultado.leituras.length).toBeGreaterThan(0)
+    expect(ent.corpo.resultado.acao).toBe('entender')
+    expect(ent.corpo.resultado.tipoIntencao).toBe('ambiguo')
+    expect(ent.corpo.resultado.intencaoPt).toContain('Xiǎo Yún')
+    expect(ent.corpo.resultado.leiturasPlausiveis.length).toBeGreaterThanOrEqual(2)
 
     // 2. Me dá uma ideia
     const id = await ap.json('POST', '/conversa/assistente', {
@@ -206,9 +216,9 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
       ultimaFala: { orig: '你看我晚上拍的鼓楼照片！', rom: '', pt: 'Olha minha foto da Torre do Tambor!' },
     })
     expect(id.status).toBe(200)
-    expect(id.corpo.resultado.exposicaoLinguistica).toBe(false)
+    expect(id.corpo.resultado.acao).toBe('ideias')
     expect(id.corpo.resultado.ideias).toHaveLength(3)
-    expect(id.corpo.resultado.permiteAutoral).toBe(true)
+    expect(id.corpo.resultado.conviteAutoralPt).toBeTruthy()
 
     // 3. Só me falta uma palavra (lacuna marcada e inserção só no trecho escolhido)
     const fp = await ap.json('POST', '/conversa/assistente', {
@@ -216,31 +226,34 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
       rascunho: '我也喜欢 [tirar fotos]',
     })
     expect(fp.status).toBe(200)
-    expect(fp.corpo.resultado.lacuna).toBe('tirar fotos')
-    expect(fp.corpo.resultado.sugestoesPalavra[0]).toMatchObject({ orig: '拍照', rom: 'pāizhào' })
-    expect(fp.corpo.resultado.rascunhoComInsercao).toBe('我也喜欢拍照')
-    expect(fp.corpo.resultado.intervalo).toEqual({ inicio: 5, fim: 7 })
+    expect(fp.corpo.resultado.acao).toBe('falta_palavra')
+    expect(fp.corpo.resultado.alvo.consulta).toBe('tirar fotos')
+    expect(fp.corpo.resultado.sugestoes[0].fala).toMatchObject({ orig: '拍照', rom: 'pāizhào' })
+    expect(fp.corpo.resultado.sugestoes[0].previa).toMatchObject({ texto: '我也喜欢 拍照', cursor: 7 })
 
-    // 4. Me dá só o começo (passos 1, 2 e 3)
-    const c1 = await ap.json('POST', '/conversa/assistente', { tipo: 'comeco', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1', passoComeco: 1 })
-    const c2 = await ap.json('POST', '/conversa/assistente', { tipo: 'comeco', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1', passoComeco: 2 })
-    const c3 = await ap.json('POST', '/conversa/assistente', { tipo: 'comeco', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1', passoComeco: 3, intencao: 'ir ver o ponto da foto' })
-    expect(c1.corpo.resultado.abertura.orig).toBe('我们一起…')
-    expect(c1.corpo.resultado.pistaExtra).toBeUndefined()
-    expect(c1.corpo.resultado.fraseInteira).toBeUndefined()
-    expect(c2.corpo.resultado.pistaExtra.orig).toBeTruthy()
-    expect(c3.corpo.resultado.fraseInteira.orig).toBeTruthy()
+    // 4. Me dá só o começo (devolve os 3 degraus progressivos: abertura, pista extra e frase inteira)
+    const com = await ap.json('POST', '/conversa/assistente', {
+      tipo: 'comeco', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1', intencao: 'ir ver o ponto da foto',
+    })
+    expect(com.status).toBe(200)
+    expect(com.corpo.resultado.acao).toBe('comeco')
+    expect(com.corpo.resultado.comeco.orig).toBe('我们一起…')
+    expect(com.corpo.resultado.pistaExtra.orig).toBeTruthy()
+    expect(com.corpo.resultado.fraseInteira.orig).toBeTruthy()
 
-    // 5. Já sei dizer algo parecido? (histórico real já criado pelo turno acima -> testa vazio em conta nova abaixo)
-    // 6. Quero ensaiar antes de falar — não avança turno nem altera contagem da relação
+    // 5. Já sei dizer algo parecido? (histórico vazio vs real testado abaixo)
+    // 6. Quero ensaiar antes de falar — privado, nunca avança turno nem altera contagem da relação
     const antesTurnos = (await ap.json('GET', '/conta/partida')).corpo.partida.relacoes['xian:xiaoyun'].turnos
     const ens = await ap.json('POST', '/conversa/assistente', {
       tipo: 'ensaiar', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1',
-      rascunho: '我也喜欢拍照！',
+      rascunho: '我也喜欢拍照！', microfoneDisponivel: false,
     })
     expect(ens.status).toBe(200)
-    expect(ens.corpo.resultado.fala.orig).toBe('我也喜欢拍照！')
-    expect(ens.corpo.resultado.velocidades).toEqual([1, 0.75])
+    expect(ens.corpo.resultado.acao).toBe('ensaiar')
+    expect(ens.corpo.resultado.estado.privado).toBe(true)
+    expect(ens.corpo.resultado.estado.fala.orig).toBe('我也喜欢拍照！')
+    expect(ens.corpo.resultado.estado.microfoneDisponivel).toBe(false)
+    expect(ens.corpo.resultado.estado.avisoMicrofonePt).toBeTruthy()
     const depoisTurnos = (await ap.json('GET', '/conta/partida')).corpo.partida.relacoes['xian:xiaoyun'].turnos
     expect(depoisTurnos).toBe(antesTurnos)
 
@@ -250,9 +263,11 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
       rascunho: '我也喜欢拍照', tom: 'mais-educado',
     })
     expect(nat.status).toBe(200)
-    expect(nat.corpo.resultado.natural).toBe(true)
-    expect(nat.corpo.resultado.fala.orig).toContain('请问')
-    expect(nat.corpo.resultado.alternativasTom.length).toBeGreaterThanOrEqual(2)
+    expect(nat.corpo.resultado.acao).toBe('naturalidade')
+    expect(['natural', 'compreensivel', 'ajustar']).toContain(nat.corpo.resultado.veredito)
+    expect(nat.corpo.resultado.versaoRecomendada.orig).toBeTruthy()
+    expect(nat.corpo.resultado.alternativasTom).toHaveLength(3)
+    expect(nat.corpo.resultado.alternativasTom.map((a: { tom: string }) => a.tom)).toEqual(['casual', 'educado', 'direto'])
   })
 
   it('parecido: informa ausência sem inventar quando histórico está vazio e usa memória real quando há registro', async () => {
@@ -268,11 +283,13 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     })
     expect(vazio.status).toBe(200)
     expect(vazio.corpo.resultado.encontrou).toBe(false)
-    expect(vazio.corpo.resultado.lembranca).toBeUndefined()
-    expect(vazio.corpo.resultado.aviso).toBeTruthy()
-    expect(vazio.corpo.resultado.novaExpressao.orig).toBeTruthy()
+    expect(vazio.corpo.resultado.melhor).toBeNull()
+    expect(vazio.corpo.resultado.memorias).toEqual([])
+    expect(vazio.corpo.resultado.explicacaoPt).toBeTruthy()
+    expect(vazio.corpo.resultado.aprenderNova.disponivel).toBe(true)
+    expect(vazio.corpo.resultado.aprenderNova.sugestaoNova.orig).toBeTruthy()
 
-    // Conta A vive uma conversa real com Lǎo Mǎ e salva uma expressão real no vocabulário
+    // Conta A vive uma conversa real com Lǎo Mǎ
     await contaA.json('POST', '/conversa/turno', {
       turno: 't-laoma-001', cidade: 'xian', npc: 'laoma', entrada: '', nivel: 'A1', hora: 12, tJogo: 1, dinheiro: 300,
     })
@@ -285,9 +302,10 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     })
     expect(real.status).toBe(200)
     expect(real.corpo.resultado.encontrou).toBe(true)
-    expect(real.corpo.resultado.lembranca.orig).toContain('怎么走')
-    expect(real.corpo.resultado.lembranca.npc).toBe('laoma')
-    expect(real.corpo.resultado.adaptacao.orig).toBeTruthy()
+    expect(real.corpo.resultado.melhor.trechoOriginal).toContain('怎么走')
+    expect(real.corpo.resultado.melhor.npc).toBe('laoma')
+    expect(real.corpo.resultado.melhor.npcNome).toBe(FICHAS.xian.laoma.nome)
+    expect(real.corpo.resultado.melhor.adaptacao.orig).toBeTruthy()
 
     // Conta B continua com histórico vazio e NUNCA enxerga a lembrança da Conta A
     const isolada = await contaB.json('POST', '/conversa/assistente', {
@@ -295,7 +313,7 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     })
     expect(isolada.status).toBe(200)
     expect(isolada.corpo.resultado.encontrou).toBe(false)
-    expect(isolada.corpo.resultado.lembranca).toBeUndefined()
+    expect(isolada.corpo.resultado.melhor).toBeNull()
 
     // Conta B salva um item real no vocabulário (c.vocab) -> parecido encontra via vocab da própria conta
     await contaB.json('PUT', '/conta/vocab', {
@@ -316,7 +334,7 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     })
     expect(viaVocab.status).toBe(200)
     expect(viaVocab.corpo.resultado.encontrou).toBe(true)
-    expect(viaVocab.corpo.resultado.lembranca).toMatchObject({ fonte: 'vocab', orig: '拍照' })
+    expect(viaVocab.corpo.resultado.melhor).toMatchObject({ fonte: 'vocab', trechoOriginal: '拍照' })
   })
 
   it('bloqueia alucinação do modelo em parecido quando a conta não tem lembranças reais', async () => {
@@ -328,12 +346,12 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
           content: [{
             type: 'text',
             text: JSON.stringify({
-              idiomaDetectado: '', fala: [], nota: '', intencaoSocial: '', tipoAto: '', leituras: [], espacoResposta: '',
-              ideias: [], lacuna: '', sugestoesPalavra: [], abertura: [], pistaExtra: [], fraseInteira: [],
-              encontrou: true, lembrancaId: 'id-inventado', lembrancaResumo: 'Você falou isso ontem',
-              adaptacao: [{ orig: '去那儿怎么走？', rom: 'Qù nàr zěnme zǒu?', pt: 'Como chegar lá?' }],
-              novaExpressao: [{ orig: '请问，去那儿怎么走？', rom: 'Qǐngwèn, qù nàr zěnme zǒu?', pt: 'Com licença, como chego lá?' }],
-              aviso: '', dicaPronuncia: '', natural: true, avaliacao: '', alternativasTom: [],
+              refIdEscolhido: 'id-inventado',
+              explicacaoPt: 'Você falou isso ontem',
+              adaptacao: { orig: '去那儿怎么走？', rom: 'Qù nàr zěnme zǒu?', pt: 'Como chegar lá?' },
+              comoAdaptarPt: 'Troque o lugar pelo ponto da foto.',
+              sugestaoNova: { orig: '请问，去那儿怎么走？', rom: 'Qǐngwèn, qù nàr zěnme zǒu?', pt: 'Com licença, como chego lá?' },
+              notaNovaPt: 'Expressão nova para perguntar o caminho.',
             }),
           }],
           usage: { input_tokens: 50, output_tokens: 40, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 },
@@ -352,7 +370,9 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     })
     expect(r.status).toBe(200)
     expect(r.corpo.resultado.encontrou).toBe(false)
-    expect(r.corpo.resultado.lembranca).toBeUndefined()
+    expect(r.corpo.resultado.melhor).toBeNull()
+    expect(r.corpo.resultado.memorias).toEqual([])
+    expect(r.corpo.resultado.aprenderNova.disponivel).toBe(true)
   })
 
   it('usa assistenteModelo respeitando teto diário, log JSONL, rate-limit e fallback limpo para local', async () => {
@@ -367,13 +387,8 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
           content: [{
             type: 'text',
             text: JSON.stringify({
-              idiomaDetectado: 'pt',
-              fala: [{ orig: '请问，你可以带我去拍鼓楼吗？', rom: 'Qǐngwèn, nǐ kěyǐ dài wǒ qù pāi Gǔlóu ma?', pt: 'Com licença, você pode me levar para fotografar a Torre do Tambor?' }],
-              nota: 'Usa 请问 para começar com educação.',
-              intencaoSocial: '', tipoAto: '', leituras: [], espacoResposta: '',
-              ideias: [], lacuna: '', sugestoesPalavra: [], abertura: [], pistaExtra: [], fraseInteira: [],
-              encontrou: false, lembrancaId: '', lembrancaResumo: '', adaptacao: [], novaExpressao: [], aviso: '',
-              dicaPronuncia: '', natural: true, avaliacao: '', alternativasTom: [],
+              fala: { orig: '请问，你可以带我去拍鼓楼吗？', rom: 'Qǐngwèn, nǐ kěyǐ dài wǒ qù pāi Gǔlóu ma?', pt: 'Com licença, você pode me levar para fotografar a Torre do Tambor?' },
+              notas: ['Usa 请问 para começar com educação.'],
             }),
           }],
           usage: { input_tokens: 120, output_tokens: 60, cache_creation_input_tokens: 0, cache_read_input_tokens: 500 },
