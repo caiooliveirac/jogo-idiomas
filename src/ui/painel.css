@@ -79,6 +79,11 @@ body:not([data-fase]) #guiaFab, body[data-fase='dialogo'] #guiaFab, body[data-fa
 #cadernoPagina > h3:first-child, #cadernoPagina > section:first-child h3 { margin-top: 6px; }
 .card .fechar { position: absolute; right: 8px; top: 8px; background: none; border: none; min-width: 44px; min-height: 44px; font-size: 18px; z-index: 1; }
 #menuAtalhos { display: flex; gap: 6px; padding: 7px 10px; border-top: 2px solid var(--tinta); background: #efe2c8; flex: none; align-items: center; }
+.letra-controle { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--borda); background: #f6ecda; flex: none; }
+.letra-rotulo { font-size: var(--fs-leitura, 14px); font-weight: 700; color: var(--tinta); }
+.letra-opcoes { display: flex; gap: 6px; }
+.letra-btn { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--tinta); border-radius: 10px; background: #fff; color: var(--tinta); font-size: var(--fs-leitura, 14px); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.letra-btn[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
 #menuAtalhos button { position: relative; display: flex; align-items: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 0 10px; border: 1.5px solid var(--tinta); border-radius: 10px; background: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 2px 0 rgba(43,36,32,.25); }
 #menuAtalhos .fechar { position: static; margin-left: auto; background: var(--tinta); color: var(--papel); box-shadow: none; }
 #menuAtalhos button:active { transform: translateY(2px); box-shadow: none; }
@@ -205,8 +210,8 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 
 /* conversa: dá para sair sempre, e ela ocupa menos a tela */
 #dialogo { padding-top: 10px; }
-.dialogo-fechar { position: sticky; top: 0; float: right; margin: -4px -6px 0 8px; width: 40px; height: 40px; border: 1.5px solid var(--tinta); border-radius: 50%; background: var(--papel); font-size: 16px; z-index: 1; }
-.dialogo-quem { margin: 0 0 4px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
+.dialogo-fechar { position: sticky; top: 0; float: right; margin: -4px -6px 0 8px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; border: 1.5px solid var(--tinta); border-radius: 50%; background: var(--papel); font-size: calc(16px * var(--escala-letra, 1)); z-index: 1; }
+.dialogo-quem { margin: 0 0 4px; font-family: system-ui, sans-serif; font-weight: 700; font-size: var(--fs-leitura, 14px); line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
 .escolha.despedida { background: #f4ecdc; border-style: dashed; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .escolha.despedida small { margin-left: auto; }
 #acao.falar { background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); box-shadow: 0 5px 0 rgba(43,36,32,.35); animation: convida 1.8s ease-in-out infinite; }
@@ -214,9 +219,9 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 @media (prefers-reduced-motion: reduce) { #acao.falar { animation: none; } }
 @media (hover: hover) and (pointer: fine) {
   #acao.falar::after { content: 'E'; margin-left: 8px; padding: 0 5px; border: 1px solid var(--tinta); border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 11px/1.5 system-ui, sans-serif; }
-  .dialogo-fechar::after { content: 'Esc'; position: absolute; top: 42px; right: -2px; font: 600 9px system-ui; color: #7a6a5a; }
+  .dialogo-fechar::after { content: 'Esc'; position: absolute; top: 46px; right: -2px; font: 600 9px system-ui; color: #7a6a5a; }
 }
-@media (max-width: 560px) { #dialogo { max-height: 52vh; } }
+@media (max-width: 560px) { #dialogo { max-height: min(52vh, calc(var(--vv-altura, 100dvh) - 24px)); } }
 
 /* 🧭 Trilha de lições (ui/trilha.ts) */
 .trilha h3 small { font-weight: normal; opacity: .7; }

@@ -26,6 +26,7 @@ describe('dados locais: inventário', () => {
     expect([...CHAVES_DADOS_LOCAIS]).toEqual([
       'freiburg-memoria-v1', 'jogo-idiomas:conversa', 'jogo-idiomas:camadas', 'jogo-idiomas:carimbosVistos',
       'jogo-idiomas:estiloAndar', 'jogo-idiomas:conversa-continua', 'jogo-idiomas:fila', 'jogo-idiomas:conta',
+      'jogo-idiomas:tamanhoLetra',
     ])
     expect(Object.isFrozen(CHAVES_DADOS_LOCAIS)).toBe(true)
     expect(ehChaveDadoLocal('jogo-idiomas:livro:de')).toBe(true)
@@ -54,6 +55,7 @@ describe('dados locais: hidratação na abertura', () => {
       'jogo-idiomas:camadas': JSON.stringify({ orig: true, rom: false, pt: true }),
       'jogo-idiomas:carimbosVistos': JSON.stringify({ freiburg: 3 }), 'jogo-idiomas:estiloAndar': '2',
       'jogo-idiomas:conversa-continua': '1',
+      'jogo-idiomas:tamanhoLetra': 'grande',
       'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
       'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
       'jogo-idiomas:livro:de': JSON.stringify({ v: 1, lang: 'de', itens: {}, dias: {}, episodios: [], vistos: [], hab: {}, evidencias: 0, tentativas: 0 }),
@@ -160,6 +162,7 @@ describe('dados locais: espelho nativo', () => {
       'freiburg-memoria-v1': memoria(7),
       'jogo-idiomas:carimbosVistos': JSON.stringify({ kyoto: 2 }),
       'jogo-idiomas:conversa-continua': '1',
+      'jogo-idiomas:tamanhoLetra': 'maior',
       'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
       'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
       'jogo-idiomas:livro:de': livroDe,
@@ -169,6 +172,7 @@ describe('dados locais: espelho nativo', () => {
     expect(destino.m.get('freiburg-memoria-v1')).toBe(memoria(7))
     expect(destino.m.get('jogo-idiomas:carimbosVistos')).toBe(JSON.stringify({ kyoto: 2 }))
     expect(destino.m.get('jogo-idiomas:conversa-continua')).toBe('1')
+    expect(destino.m.get('jogo-idiomas:tamanhoLetra')).toBe('maior')
     expect(destino.m.get('jogo-idiomas:fila')).toBe(JSON.stringify([{ item: 'de.lex.Brezel' }]))
     expect(destino.m.get('jogo-idiomas:conta')).toBe(JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }))
     expect(destino.m.get('jogo-idiomas:livro:de')).toBe(livroDe)
@@ -221,6 +225,7 @@ describe('regressões da auditoria Apple #685', () => {
       'jogo-idiomas:carimbosVistos': '{"freiburg":-1}',
       'jogo-idiomas:estiloAndar': '1e99',
       'jogo-idiomas:conversa-continua': '2',
+      'jogo-idiomas:tamanhoLetra': 'gigante',
       'jogo-idiomas:fila': '{"nao":"array"}',
       'jogo-idiomas:conta': '{"id":123}',
       'jogo-idiomas:livro:de': '{"v":1,"lang":"fr","itens":{},"dias":{},"episodios":[],"vistos":[],"hab":{},"evidencias":0,"tentativas":0}',
@@ -246,6 +251,8 @@ describe('regressões da auditoria Apple #685', () => {
     expect(st.getItem(CHAVE_MARCA_LOCAL)).toBe('42')
   })
   it('bot não toca nas preferências nem nos dados do jogador; os donos usam a fronteira', () => {
+    for (const v of ['padrao', 'grande', 'maior']) expect(valorValido('jogo-idiomas:tamanhoLetra', v)).toBe(true)
+    for (const v of ['', 'pequeno', '1.12', null, 1]) expect(valorValido('jogo-idiomas:tamanhoLetra', v)).toBe(false)
     const real = vi.fn(() => armazenamento({ 'jogo-idiomas:estiloAndar': '3' }))
     expect(armazenamentoDaSessao(true, real)).toBeNull()
     expect(real).not.toHaveBeenCalled()
