@@ -19,6 +19,12 @@ export type { IndicePerfisAssets, PerfilAssets }
 
 let indiceOverrideTeste: IndicePerfisAssets | null = null
 let perfilOverrideTeste: PerfilAssets | null = null
+/**
+ * Perfil decidido na 1ª consulta da página (por `location.search`). Sem isso, redimensionar a janela no meio
+ * da carga (lado menor cruzando 700 px) trocava o perfil entre dois pedidos e `modelo.ts` evictava e baixava
+ * a outra variante do mesmo GLB — as duas versões no mesmo aparelho (#689).
+ */
+const perfilDaPagina = new Map<string, PerfilAssets>()
 
 /** Fixa um índice de variantes mobile em testes (`null` volta ao índice injetado no build). */
 export function definirIndicePerfisTeste(indice: IndicePerfisAssets | null): void {
@@ -28,6 +34,7 @@ export function definirIndicePerfisTeste(indice: IndicePerfisAssets | null): voi
 /** Fixa o perfil de ativos em testes (`null` volta à leitura da URL/aparelho). */
 export function definirPerfilAssetsTeste(perfil: PerfilAssets | null): void {
   perfilOverrideTeste = perfil
+  perfilDaPagina.clear()
 }
 
 /** Índice de variantes mobile efetivo (override de teste → `__PERFIS_ASSETS__` do build). */
@@ -38,13 +45,19 @@ export function obterIndicePerfisAssets(): IndicePerfisAssets {
 /**
  * Perfil de ativos (`'mobile' | 'desktop'`) decidido antes de qualquer pedido de rede.
  * Precedência: override de teste → `?perfil=mobile|desktop` → `?leve=1|0` → `celular` explícito → `ehCelular()`.
+ * Sem argumentos lê a página e memoriza a decisão (a variante não troca no meio da sessão).
  */
-export function selecionarPerfilAssets(
-  busca: string = typeof location !== 'undefined' ? location.search : '',
-  celular?: boolean,
-): PerfilAssets {
+export function selecionarPerfilAssets(busca?: string, celular?: boolean): PerfilAssets {
   if (perfilOverrideTeste) return perfilOverrideTeste
-  return selecionarNucleo({ busca, ehCelular: celular ?? ehCelular() })
+  if (busca !== undefined || celular !== undefined) return selecionarNucleo({ busca: busca ?? '', ehCelular: celular ?? ehCelular() })
+  // consulta da página (render, main.ts): decide uma vez por URL e não muda com o tamanho da janela
+  const daPagina = typeof location !== 'undefined' ? location.search : ''
+  let perfil = perfilDaPagina.get(daPagina)
+  if (!perfil) {
+    perfil = selecionarNucleo({ busca: daPagina, ehCelular: ehCelular() })
+    perfilDaPagina.set(daPagina, perfil)
+  }
+  return perfil
 }
 
 function baseDe(base?: string): string {

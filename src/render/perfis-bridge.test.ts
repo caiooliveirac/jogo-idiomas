@@ -34,6 +34,17 @@ describe('perfis-bridge (#689)', () => {
     expect(selecionarPerfilAssets('', true)).toBe('mobile')
   })
 
+  it('sem argumentos o perfil da página é decidido uma vez: redimensionar a janela não troca a variante (nem baixa as duas)', () => {
+    vi.stubGlobal('location', { search: '?cidade=freiburg' })
+    celular()
+    expect(selecionarPerfilAssets()).toBe('mobile')
+    desktop() // janela cresceu no meio da carga
+    expect(selecionarPerfilAssets()).toBe('mobile')
+    expect(resolverUrlModelo('frau_hug', { base: '/jogo/' })).toBe('/jogo/mobile/modelos/frau_hug.glb')
+    vi.stubGlobal('location', { search: '?perfil=desktop' }) // outra URL (navegação) decide de novo
+    expect(selecionarPerfilAssets()).toBe('desktop')
+  })
+
   it('o índice injetado no build lista as variantes reais (frau_hug) e não lista pacotes sem textura (anim/heroi)', () => {
     const indice = obterIndicePerfisAssets()
     expect(indice.modelos).toContain('frau_hug')
