@@ -31,16 +31,21 @@ else
 fi
 
 SHA="$(git ls-remote "$REPO" refs/heads/main | cut -f1)"
-[ -n "$SHA" ] || { echo "sem acesso à main"; exit 1; }
+[[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "sem acesso à main"; exit 1; }
 [ "$(cat "$ROOT/current/healthz" 2>/dev/null || true)" = "$SHA" ] && exit 0
 [ "$(cat "$ESTADO/falhou" 2>/dev/null || true)" = "$SHA" ] && exit 0
 
 log() { printf '[auto-publicar %s] %s\n' "${SHA:0:7}" "$*"; }
 
 # Função autocontida: sanitiza log, grava estado.json + current/deploy-status.json (atomicamente)
-# e envia commit status ao GitHub (best-effort, timeout <= 10s). Nunca falha nem derruba a publicação.
+# e envia commit status ao GitHub (best-effort, timeout de 10s por tentativa). Nunca falha nem derruba a publicação.
 reportar_estado() {
   local status="$1" etapa="$2" conversa="$3"
+  local -a executor=(node)
+  # GNU timeout está disponível no magalu; também limita falhas dentro do próprio Node.
+  if command -v timeout >/dev/null 2>&1; then
+    executor=(timeout -k 1s 25s node)
+  fi
   AP_STATUS="$status" \
   AP_ETAPA="$etapa" \
   AP_CONVERSA="$conversa" \
@@ -52,7 +57,7 @@ reportar_estado() {
   AP_GITHUB_REPO="$GITHUB_REPO" \
   AP_STATUS_URL="$STATUS_URL" \
   AP_SEM_GITHUB="$SEM_GITHUB" \
-  node --input-type=module <<'NODE' >/dev/null 2>&1 || true
+  "${executor[@]}" --input-type=module <<'NODE' >/dev/null 2>&1 || true
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -95,22 +100,24 @@ const VARS_NAO_SENSIVEIS_ENV = /^(?:GIT_CONFIG_KEY_\d+|GIT_AUTHOR_.*|GIT_COMMITT
 
 function lerTextoSeguro(caminho) {
   try {
+    if (fs.statSync(caminho).size > 128) return ''
     return fs.readFileSync(caminho, 'utf8').trim()
   } catch {
     return ''
   }
 }
 
-function lerFinalDoArquivo(caminho, maxBytes = 256 * 1024) {
+function lerLogSeguro(caminho, maxBytes = 256 * 1024) {
   try {
     const st = fs.statSync(caminho)
-    if (st.size <= 0) return ''
-    const ler = Math.min(st.size, maxBytes)
-    const inicio = st.size - ler
+    if (!st.isFile() || st.size <= 0) return ''
+    // Não começar no meio de uma credencial, bloco PEM ou dump multilinha.
+    if (st.size > maxBytes) return '[REDACTED] log excede limite de leitura segura'
     const fd = fs.openSync(caminho, 'r')
     try {
-      const buf = Buffer.alloc(ler)
-      const lidos = fs.readSync(fd, buf, 0, ler, inicio)
+      const buf = Buffer.alloc(maxBytes + 1)
+      const lidos = fs.readSync(fd, buf, 0, buf.length, 0)
+      if (lidos > maxBytes) return '[REDACTED] log excede limite de leitura segura'
       return buf.subarray(0, lidos).toString('utf8')
     } finally {
       fs.closeSync(fd)
@@ -128,23 +135,26 @@ function coletarSegredosEnv() {
     if (!NOME_ENV_SENSIVEL.test(k)) continue
     if (typeof v !== 'string') continue
     const limpo = v.trim()
-    if (limpo.length >= 6) {
+    if (limpo.length > 0) {
       valores.add(limpo)
+      valores.add(JSON.stringify(limpo).slice(1, -1))
+      valores.add(v)
+      valores.add(limpo.replace(/[\x00-\x1f\x7f-\x9f]/g, ''))
       try {
         const enc = encodeURIComponent(limpo)
-        if (enc !== limpo && enc.length >= 6) valores.add(enc)
+        if (enc !== limpo && enc.length > 0) valores.add(enc)
       } catch {
         // Ignora valor que não puder ser codificado.
       }
       if (limpo.includes('\n')) {
         for (const linha of limpo.split(/\r?\n/)) {
           const l = linha.trim()
-          if (l.length >= 12) valores.add(l)
+          if (l.length > 0) valores.add(l)
         }
       }
     }
   }
-  return [...valores].sort((a, b) => b.length - a.length)
+  return [...valores].filter(Boolean).sort((a, b) => b.length - a.length)
 }
 
 function normalizarCaminhosTmp(texto) {
@@ -212,36 +222,55 @@ function sanitizar(entrada) {
   if (!entrada) return ''
   let t = String(entrada)
 
+  // Dumps de ambiente podem conter credenciais sem nomes reconhecíveis,
+  // valores multilinha ou objetos aninhados. Não publicar fragmentos deles.
+  if (t.split('\n').some(linha => linha.length > 8192)) {
+    return '[REDACTED] log contém linha extensa demais para revisão segura'
+  }
+
   // 1. Códigos ANSI, retornos de carro e caracteres de controle invisíveis.
   t = t.replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, '')
   t = t.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '')
   t = t.replace(/\x9b[0-?]*[ -/]*[@-~]/g, '')
   t = t.replace(/\x1b[@-Z\\-_]/g, '')
   t = t.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
-  t = t.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '')
+  t = t.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/g, '')
+
+  // Um dump explícito ou uma atribuição de ambiente fora da lista de
+  // segredos conhecidos não é material apropriado para um endpoint público.
+  if (/\b(?:process\.env|printenv|[Ee]nvironment variables|[Vv]ariáveis de ambiente)\b|^[ \t]*(?:export[ \t]+)?[A-Za-z_][A-Za-z0-9_]*[ \t]*=|(?:^|[{,])[ \t]*["'][A-Z_][A-Z0-9_]*["'][ \t]*:/m.test(t)) {
+    // Atribuições isoladas também são ocultadas: não há como saber se o
+    // valor é uma credencial, nem onde termina um valor multilinha.
+    return '[REDACTED] log contém dados de ambiente'
+  }
+
+  if (/(?:token|secret|key|password|senha|authorization|cookie|credential)[A-Za-z0-9_.-]*["']?[ \t]*[:=][ \t]*(?:[|>][-+]?|["'])?[ \t]*$/im.test(t)) {
+    return '[REDACTED] log contém possível segredo multilinha'
+  }
 
   // 2. Blocos PRIVATE KEY (completos ou truncados).
+  if (/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[^\n]*\\[nr]/.test(t)) {
+    return '[REDACTED] log contém chave privada serializada'
+  }
   t = t.replace(/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/g, '[REDACTED]')
   t = t.replace(/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]*/g, '[REDACTED]')
-  t = t.replace(/(?:^[A-Za-z0-9+/=]{1,76}\n)?(?:[A-Za-z0-9+/=]{20,}\n)*-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/g, '[REDACTED]')
-
-  // 3. Valores literais de variáveis sensíveis presentes em process.env.
-  for (const segredo of SEGREDOS_ENV) {
-    if (t.includes(segredo)) {
-      t = t.split(segredo).join('[REDACTED]')
-    }
+  if (/-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/.test(t)) {
+    return '[REDACTED] log contém final de chave privada sem início'
   }
+
+  // 3. Valores conhecidos: ocultar a linha inteira evita deixar fragmentos
+  // após substituições sobrepostas ou alterar os delimitadores da credencial.
+  t = t.split('\n').map(linha => SEGREDOS_ENV.some(segredo => linha.includes(segredo))
+    ? '[REDACTED]' : linha).join('\n')
 
   // 4. Credenciais em URLs (user:pass@ ou token@).
   t = t.replace(/\b([a-z][a-z0-9+.-]*:\/\/)([^\s/@"'<>]+:[^\s/@"'<>]*)@/gi, '$1[REDACTED]@')
   t = t.replace(/\b(https?:\/\/)([^\s/@"'<>]+)@/gi, '$1[REDACTED]@')
 
-  // 5. Headers HTTP sensíveis e esquemas Bearer/Basic.
-  t = t.replace(/((?:Proxy-)?Authorization\s*:\s*)(?:(?:Bearer|Basic|Token|Digest|AWS4-HMAC-SHA256)\s+)?(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\r\n"';,]+)/gi, '$1[REDACTED]')
-  t = t.replace(/((?:Set-)?Cookie\s*:\s*)[^\r\n]+/gi, '$1[REDACTED]')
-  t = t.replace(/((?:x-api-key|xi-api-key|api-key)\s*:\s*)(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\r\n"';,]+)/gi, '$1[REDACTED]')
-  t = t.replace(/\b(Bearer\s+)[A-Za-z0-9._~+/=-]{6,}/gi, '$1[REDACTED]')
-  t = t.replace(/\b(Basic\s+)[A-Za-z0-9+/=]{8,}/gi, '$1[REDACTED]')
+  t = t.split('\n').map(linha => /[a-z][a-z0-9+.-]*:\/\/[^\s]*@/i.test(linha.replace(/\[REDACTED\]@/g, '')) ? '[REDACTED]' : linha).join('\n')
+
+  // 5. Headers e esquemas de autenticação: ocultar a linha inteira.
+  t = t.split('\n').map(linha => /\b(?:(?:proxy-)?authorization|(?:set-)?cookie|x-api-key|xi-api-key|api-key)\s*:|\b(?:Bearer|Basic)\s+/i.test(linha) ? '[REDACTED]' : linha).join('\n')
 
   // 6. Tokens e chaves conhecidas.
   t = t.replace(/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{6,}/g, '[REDACTED]')
@@ -255,10 +284,14 @@ function sanitizar(entrada) {
   t = t.replace(/\bnpm_[A-Za-z0-9]{16,}/g, '[REDACTED]')
   t = t.replace(/\beyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}(?:\.[A-Za-z0-9_-]*)?/g, '[REDACTED]')
 
-  // 7. Pares chave/valor de variáveis sensíveis (env, query string, JSON, YAML, flags).
-  t = t.replace(/((?:["']?[A-Za-z0-9_.:/-]*(?:token|secret|key|(?<!by|com)pass(?!ed\b|ing\b)|senha|auth(?!or\b)|cookie|credential|chave|_authtoken)[A-Za-z0-9_.-]*["']?)\s*=\s*)(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\s&;,\r\n"']+)/gi, '$1[REDACTED]')
-  t = t.replace(/((?:["'][A-Za-z0-9_.-]*(?:token|secret|key|(?<!by|com)pass(?!ed\b|ing\b)|senha|auth(?!or\b)|cookie|credential|chave|_authtoken)[A-Za-z0-9_.-]*["']|(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]*(?:token|secret|key|(?<!by|com)pass(?!ed\b|ing\b)|senha|auth(?!or\b)|cookie|credential|chave|_authtoken)[A-Za-z0-9_.-]*)\s*:\s*)(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\s,}\]\r\n"']+)/gi, '$1[REDACTED]')
-  t = t.replace(/(--(?:token|secret|password|passwd|api-key|apikey|auth-token|access-token)\s+)(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\s\r\n"']+)/gi, '$1[REDACTED]')
+  // 7. A linha inteira é ocultada quando há pares/flags sensíveis:
+  // aspas escapadas, vários valores e delimitadores em senhas não são
+  // analisáveis de modo confiável por uma expressão regular de valor.
+  t = t.split('\n').map(linha => {
+    const chave = /(?:token|secret|key|(?<!by|com)pass(?!ed\b|ing\b)|senha|auth(?!or\b)|cookie|credential|chave|private|jwt|bearer)[A-Za-z0-9_.-]*["']?\s*[:=]/i
+    const flag = /--(?:token|secret|password|passwd|api-key|apikey|auth-token|access-token)\b/i
+    return chave.test(linha) || flag.test(linha) ? '[REDACTED]' : linha
+  }).join('\n')
 
   // 8. Normalização do diretório temporário $TMP/src/ -> <repo>/ (antes de mascarar caminhos).
   t = normalizarCaminhosTmp(t)
@@ -272,7 +305,7 @@ function sanitizar(entrada) {
 function truncarUmaLinha(texto, max = 140) {
   const limpa = texto.replace(/\s+/g, ' ').trim()
   if (limpa.length <= max) return limpa
-  return limpa.slice(0, max - 3).trimEnd() + '...'
+  return limpa.slice(0, max - 3).replace(/[\uD800-\uDBFF]$/, '').trimEnd() + '...'
 }
 
 function extrairResumoFalha(logSanitizado, nomeEtapa) {
@@ -303,7 +336,7 @@ function extrairResumoFalha(logSanitizado, nomeEtapa) {
     }
   }
   const base = escolhida ? `Falha em ${nomeEtapa}: ${escolhida}` : `Falha em ${nomeEtapa}`
-  return truncarUmaLinha(sanitizar(base), 140)
+  return truncarUmaLinha(base, 140)
 }
 
 function extrairTrechoLog(logSanitizado) {
@@ -343,7 +376,8 @@ function gravarAtomico(destino, conteudo) {
   }
 }
 
-const emProducao = lerTextoSeguro(path.join(rootDir, 'current', 'healthz'))
+const healthz = lerTextoSeguro(path.join(rootDir, 'current', 'healthz'))
+const emProducao = /^[a-f0-9]{40}$/.test(healthz) ? healthz : ''
 let resumo = ''
 let trechoLog = ''
 
@@ -354,7 +388,7 @@ if (status === 'ok') {
   resumo = truncarUmaLinha(sanitizar(baseOk), 140)
   trechoLog = ''
 } else {
-  const logSanitizado = sanitizar(lerFinalDoArquivo(logPath))
+  const logSanitizado = sanitizar(lerLogSeguro(logPath))
   trechoLog = extrairTrechoLog(logSanitizado)
   resumo = extrairResumoFalha(logSanitizado, etapa)
 }
@@ -392,14 +426,22 @@ try {
   // Não-bloqueante: current/ ausente ou sem permissão de escrita não pode interromper a publicação.
 }
 
-// 3. Status de commit no GitHub (best-effort, timeout <= 10s, falhas silenciadas).
-if (!semGithub && githubRepo && sha) {
+function urlPublica(valor) {
+  try {
+    const url = new URL(valor)
+    if (url.protocol === 'https:' && !url.username && !url.password && !url.search && !url.hash) return url.href
+  } catch { /* configuração inválida */ }
+  return 'https://idiomas.mnrs.com.br/jogo/deploy-status.json'
+}
+
+// 3. Status de commit no GitHub (best-effort, timeout de 10s por tentativa, falhas silenciadas).
+if (!semGithub && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(githubRepo) && sha) {
   try {
     const payload = JSON.stringify({
       state: status === 'ok' ? 'success' : 'failure',
       context: 'magalu/auto-publicar',
       description: resumo,
-      target_url: statusUrl,
+      target_url: urlPublica(statusUrl),
     })
     const token = (process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '').trim()
     let enviado = false
@@ -408,7 +450,7 @@ if (!semGithub && githubRepo && sha) {
       const r = spawnSync(
         'curl',
         [
-          '-fsS',
+          '-q', '-fsS',
           '--connect-timeout', '5',
           '--max-time', '10',
           '-X', 'POST',
@@ -422,10 +464,11 @@ if (!semGithub && githubRepo && sha) {
         {
           input: `header = "Authorization: Bearer ${tokenEscapado}"\n`,
           timeout: 10_000,
+          killSignal: 'SIGKILL',
           stdio: ['pipe', 'ignore', 'ignore'],
         },
       )
-      enviado = !(r.error && r.error.code === 'ENOENT')
+      enviado = r.status === 0
     }
     if (!enviado) {
       spawnSync(
@@ -434,6 +477,7 @@ if (!semGithub && githubRepo && sha) {
         {
           input: payload,
           timeout: 10_000,
+          killSignal: 'SIGKILL',
           stdio: ['pipe', 'ignore', 'ignore'],
         },
       )
@@ -494,7 +538,8 @@ TMP_BASE="${TMPDIR:-/tmp}"
 TMP_BASE="${TMP_BASE%/}"
 TMP="$(mktemp -d "${TMP_BASE:-/tmp}/auto-publicar.XXXXXX")"
 
-: > "$LOG"
+(umask 077; : > "$LOG")
+chmod 600 "$LOG" 2>/dev/null || true
 log "build"
 
 rodar_etapa "clone" etapa_clone
@@ -512,9 +557,13 @@ if ! bash "$ROOT/conversa-ativar.sh" "$SHA" "$TMP/src/dist-server" >> "$LOG" 2>&
   log "conversa: falhou (site no ar)"
 fi
 
-reportar_estado "ok" "no_ar" "$CONVERSA_ESTADO"
-
-# O próprio publicador se atualiza por último (mv = inode novo; o bash em execução não é afetado).
-cp "$TMP/src/deploy/auto-publicar.sh" "$ROOT/auto-publicar.sh.novo" \
+# A atualização precede o reporte externo; a falha de um não mascara a do outro.
+# mv = inode novo; o bash em execução não é afetado.
+ATUALIZACAO_OK=0
+if cp "$TMP/src/deploy/auto-publicar.sh" "$ROOT/auto-publicar.sh.novo" \
   && chmod +x "$ROOT/auto-publicar.sh.novo" \
-  && mv -f "$ROOT/auto-publicar.sh.novo" "$ROOT/auto-publicar.sh"
+  && mv -f "$ROOT/auto-publicar.sh.novo" "$ROOT/auto-publicar.sh"; then
+  ATUALIZACAO_OK=1
+fi
+reportar_estado "ok" "no_ar" "$CONVERSA_ESTADO"
+[ "$ATUALIZACAO_OK" = 1 ]
