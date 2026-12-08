@@ -1,0 +1,6 @@
+hora 9h: 12 figurantes | paletas distintas 7/8 | jeitos 4 | clones consecutivos 0 | altura Δ0.113 largura Δ0.129 ritmo Δ0.254 | fase 10:20≠10:45: 11/12 | paradas longas 13 (alternam 13) | trechos com olharPara 31
+hora 10h: 13 figurantes | paletas distintas 7/8 | jeitos 4 | clones consecutivos 0 | altura Δ0.111 largura Δ0.134 ritmo Δ0.267 | fase 10:20≠10:45: 11/13 | paradas longas 14 (alternam 14) | trechos com olharPara 37
+hora 12h: 14 figurantes | paletas distintas 8/8 | jeitos 5 | clones consecutivos 0 | altura Δ0.098 largura Δ0.144 ritmo Δ0.275 | fase 10:20≠10:45: 11/14 | paradas longas 9 (alternam 9) | trechos com olharPara 38
+hora 15h: 8 figurantes | paletas distintas 7/8 | jeitos 3 | clones consecutivos 0 | altura Δ0.102 largura Δ0.127 ritmo Δ0.269 | fase 10:20≠10:45: 5/8 | paradas longas 5 (alternam 5) | trechos com olharPara 21
+hora 18h: 8 figurantes | paletas distintas 7/8 | jeitos 4 | clones consecutivos 0 | altura Δ0.104 largura Δ0.158 ritmo Δ0.220 | fase 10:20≠10:45: 8/8 | paradas longas 3 (alternam 3) | trechos com olharPara 24
+determinismo: OK (mesma hora, mesmas pessoas/rotas/aparências)

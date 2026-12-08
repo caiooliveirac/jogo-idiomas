@@ -1,5 +1,7 @@
 // Mapa-múndi do jogo: cidades, linhas de trem e motivos narrativos de travessia (regras 4 e 9).
-// Preço e tempo são proposta (P-24); viagem nunca bloqueia por nível CEFR.
+// Diretriz de viagem (issue #597): gratuita e instantânea (price 0, minutes 0), todos-para-todos —
+// o motor liga qualquer cidade a qualquer outra; os trilhos abaixo guardam os motivos narrativos.
+// Viagem nunca bloqueia por nível CEFR.
 import type { WorldDef } from '../core/world.ts'
 import { freiburg } from './freiburg.ts'
 import { freiburgMapa } from './freiburg-mapa.ts'
@@ -11,6 +13,8 @@ import { cairo } from './cairo.ts'
 import { cairoMapa } from './cairo-mapa.ts'
 import { xian } from './xian.ts'
 import { xianMapa } from './xian-mapa.ts'
+import { dublin } from './dublin.ts'
+import { dublinMapa } from './dublin-mapa.ts'
 
 export const world: WorldDef = {
   cities: {
@@ -19,14 +23,14 @@ export const world: WorldDef = {
     kyoto: { content: kyoto, map: kyotoMapa, country: 'Japão' },
     cairo: { content: cairo, map: cairoMapa, country: 'Egito' },
     xian: { content: xian, map: xianMapa, country: 'China' },
+    dublin: { content: dublin, map: dublinMapa, country: 'Irlanda' },
   },
   rails: [
     {
       a: 'freiburg',
       b: 'strasbourg',
-      minutes: 80,
-      price: 1990,
-      returnIfBroke: true,
+      minutes: 0,
+      price: 0,
       motives: [
         {
           id: 'freiburg-strasbourg-livro-weber',
@@ -58,11 +62,13 @@ export const world: WorldDef = {
         },
       ],
     },
-    // Kyoto (07/12, teste do pipeline): ligação direta de jogo; tempo e preço são proposta (P-45).
-    { a: 'freiburg', b: 'kyoto', minutes: 840, price: 1990, returnIfBroke: true },
-    // Cairo (07/12, missão #309): ligação direta de jogo; tempo e preço são proposta como a de Kyoto.
-    { a: 'freiburg', b: 'cairo', minutes: 360, price: 1990, returnIfBroke: true },
-    // Xi'an (07/12, missão #308): ligação direta de jogo até a estação 西安站; tempo e preço são proposta como Kyoto.
-    { a: 'freiburg', b: 'xian', minutes: 900, price: 1990, returnIfBroke: true },
+    // Kyoto (07/12, teste do pipeline): ligação direta de jogo, gratuita e instantânea (#597).
+    { a: 'freiburg', b: 'kyoto', minutes: 0, price: 0 },
+    // Cairo (07/12, missão #309): ligação direta de jogo, gratuita e instantânea (#597).
+    { a: 'freiburg', b: 'cairo', minutes: 0, price: 0 },
+    // Xi'an (07/12, missão #308): ligação direta de jogo até a estação 西安站, gratuita e instantânea (#597).
+    { a: 'freiburg', b: 'xian', minutes: 0, price: 0 },
+    // Dublin (08/12, missão #674): Connolly Station, gratuita e instantânea (#597).
+    { a: 'freiburg', b: 'dublin', minutes: 0, price: 0 },
   ],
 }

@@ -2,6 +2,12 @@
 // Inspiração: docs/research/freiburg-viva/01-cidade-osm-desempenho.md (catedral no meio,
 // Kaufhaus vermelho ao sul, Kornhaus ao norte, Bächle rente às casas).
 import type { MapData } from '../core/map.ts'
+import type { Vec } from '../core/types.ts'
+import { multidaoFreiburg } from './multidao-freiburg.ts'
+
+/** Mapa de Freiburg: além de `start`/`lookAt`, declara os pontos nomeados que a atividade do Bächle usa. */
+export type MapaFreiburg = MapData & { water: Vec[]; branchOk: Vec[]; branchWrong: Vec[]
+  anchors: MapData['anchors'] & { hug: Vec; lena: Vec; lenaWait: Vec } }
 import { freiburgInteriors } from './interiores.ts'
 
 const ARENITO = '#b0563f', OCRE = '#d9a85b', CREME = '#e9dcc0', ROSA = '#d99a8a', VERDE = '#9fb48a', AZUL = '#9db3c8'
@@ -10,7 +16,19 @@ const TELHA = '#8e3b2c', ARDOSIA = '#55606b'
 // Escala da cidade ×1,5 em 06/12 (Caio jogou: portas e andares pequenos perto de gente de 1,65–1,74 m).
 // Distâncias e pegadas de prédio cresceram; barracas, letreiros, ponte, mosaicos e a largura do canal
 // e do Bächle ficaram do tamanho de gente. O teste de proporção (src/render/proporcao.test.ts) trava isso.
-export const freiburgMapa: MapData = {
+export const freiburgMapa: MapaFreiburg = {
+  multidao: multidaoFreiburg,
+  // Horizonte em dados: Schlossberg com a torre colado a leste, Floresta Negra alta a leste/sudeste,
+  // planície do Reno baixa a oeste (render/horizonte.ts desenha as cristas).
+  horizonte: {
+    cristas: [
+      { distancia: 260, cor: '#4d5e45', perfil: [{ azimute: -40, altura: 0.25 }, { azimute: 0, altura: 0.9 }, { azimute: 25, altura: 0.7 }, { azimute: 60, altura: 0.3 }] },
+      { distancia: 520, cor: '#64745f', perfil: [{ azimute: -70, altura: 0.45 }, { azimute: -20, altura: 1 }, { azimute: 40, altura: 0.8 }, { azimute: 110, altura: 0.35 }] },
+      { distancia: 900, cor: '#8a9aa6', perfil: [{ azimute: -110, altura: 0.5 }, { azimute: -45, altura: 1 }, { azimute: 30, altura: 0.9 }, { azimute: 150, altura: 0.2 }] },
+    ],
+    marco: { nome: 'Schlossberg', azimute: 5, altura: 0.9, torre: true },
+    planicie: { nome: 'Oberrheinische Tiefebene', azimute: 180 },
+  },
   escala: 1.5,
   bounds: { minX: -60, maxX: 73.5, minZ: -49.5, maxZ: 67.5 },
   // Casario pintado (Tripo, conceito do vault arte/casas/): enche as casas comuns em fileira geminada
@@ -51,8 +69,8 @@ export const freiburgMapa: MapData = {
     { x: -21, z: -12, w: 9, d: 9, h: 33, color: ARENITO, roof: ARENITO, kind: 'muenster', parteDe: 'Münster' },
     { x: 27, z: -12, w: 9, d: 12, h: 16.5, color: ARENITO, roof: ARDOSIA, kind: 'muenster', parteDe: 'Münster' },
     // Lado sul: Kaufhaus, padaria, casas
-    { x: -31.5, z: 25.5, w: 18, d: 9, floors: 4, color: '#b8432f', roof: TELHA, name: 'Historisches Kaufhaus', kind: 'casa', modelo: { nome: 'kaufhaus', giro: Math.PI / 2 } },
-    { x: -6, z: 27, w: 15, d: 9, floors: 3, color: OCRE, roof: TELHA, name: 'Bäckerei Hug', entry: 'north', kind: 'casa' },
+    { x: -31.5, z: 25.5, w: 18, d: 9, floors: 4, color: '#b8432f', roof: TELHA, name: 'Historisches Kaufhaus', detalheFachada: 'arcadas', kind: 'casa', modelo: { nome: 'kaufhaus', giro: Math.PI / 2 } },
+    { x: -6, z: 27, w: 15, d: 9, floors: 3, color: OCRE, roof: TELHA, name: 'Bäckerei Hug', balcaoRua: true, detalheFachada: 'padaria-vitrine', entry: 'north', kind: 'casa' },
     // Pension Sonne: o quarto do herói (porta no meio da fileira)
     { x: 12, z: 27, w: 19.5, d: 9, floors: 3, color: CREME, roof: TELHA, entry: 'north', kind: 'casa' },
     { x: 33, z: 27, w: 18, d: 9, floors: 3, color: ROSA, roof: TELHA, kind: 'casa' },
@@ -128,11 +146,11 @@ export const freiburgMapa: MapData = {
   branchWrong: [{ x: -21, z: 16.5 }, { x: -48, z: 16.5 }],
   anchors: {
     start: { x: -37.5, z: 4.5 },
+    // Ao chegar, a câmera olha para a padaria (a mesma direção de antes, agora declarada).
+    lookAt: { x: -6, z: 20.4 },
     hug: { x: -6, z: 20.4 },
     lena: { x: 30, z: 14.1 },
     lenaWait: { x: -3.3, z: 19.2 },
-    decoys: [13.5, 25.5],
-    clumps: [10, 22],
   },
   labels: [
     { text: 'Münster', at: { x: 3, z: -12 } },

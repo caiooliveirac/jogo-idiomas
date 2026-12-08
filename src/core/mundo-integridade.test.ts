@@ -8,6 +8,7 @@ import { world } from '../content/world.ts'
 import { QUESTS } from '../content/desafios.ts'
 import { rpg } from '../content/rpg.ts'
 import { CANONICAL_KNOWLEDGE, askGuide, askNpc, parseKnowledgeBase } from './conhecimento.ts'
+import { DEFAULT_PROFESSION_CATALOG } from './profissoes.ts'
 import { LEVELS } from './types.ts'
 import type { CityPackJson, StoryletPackJson } from './storylets.ts'
 import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
@@ -35,12 +36,17 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
 
   it('varre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição', () => {
     const rawNodes = new Set<string>(), rawNpcs = new Set<string>(), rawStories = new Set<string>()
-    let knowledgeFiles = 0, packs = 0, fixtureFiles = 0
+    let knowledgeFiles = 0, professionFiles = 0, packs = 0, fixtureFiles = 0
     for (const file of dataPaths) {
       const raw = JSON.parse(readFileSync(file, 'utf8'))
       if ('intents' in raw) {
         expect(parseKnowledgeBase(raw)).toEqual(CANONICAL_KNOWLEDGE)
         knowledgeFiles++
+        continue
+      }
+      if ('actions' in raw) {
+        expect(raw).toEqual(DEFAULT_PROFESSION_CATALOG)
+        professionFiles++
         continue
       }
       if ('cenas' in raw) {
@@ -102,9 +108,11 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
           v: _version, tuning, dialog: _d, npcs: _n, storylets: _s, challenges: _c,
           travelLeads: _t, clueNotes: _cn, clueAliases: _ca, speakers: _sp, lexicon, ...rest
         } = pack
-        expect(city.tuning, file).toEqual(
-          Object.fromEntries(LEVELS.map(l => [l, { ...tuning[l], boatVisible: tuning[l].boatVisible ?? Infinity }])),
-        )
+        // Tuning limpo (#620/#652): sem campos fantasmas de Freiburg.
+        expect(city.tuning, file).toEqual(tuning)
+        for (const lv of LEVELS) {
+          expect(Object.keys(city.tuning[lv]).sort(), `${file}.${lv}`).toEqual(['gloss', 'marker'])
+        }
         for (const [key, value] of Object.entries(rest)) {
           if (id === 'strasbourg' && (key === 'intro' || key === 'barks')) continue
           expect(city[key as keyof typeof city], `${file}.${key}`).toEqual(value)
@@ -116,7 +124,8 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       }
     }
     expect(knowledgeFiles).toBe(1)
-    expect(packs + knowledgeFiles + fixtureFiles).toBe(dataPaths.length)
+    expect(professionFiles).toBe(1)
+    expect(packs + knowledgeFiles + professionFiles + fixtureFiles).toBe(dataPaths.length)
     expect(packs).toBeGreaterThanOrEqual(3)
   })
 
@@ -192,24 +201,29 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
     Reflect.deleteProperty(badQuest[0], 'bloqueadaPorNivel')
     expect(validateStoryletWorld(world, badQuest, rpg, audioFiles()).some(e => e.code === 'cefr-lock-forbidden')).toBe(true)
     const badKnowledge = structuredClone(CANONICAL_KNOWLEDGE)
-    badKnowledge.intents[0].referral.npcId = 'morador-inexistente'
+    badKnowledge.intents[0].referral!.npcId = 'morador-inexistente'
     expect(validateStoryletWorld(world, QUESTS, rpg, audioFiles(), badKnowledge).some(e => e.code === 'unknown-npc')).toBe(true)
   })
 })
 
 describe('rede canônica #7: todos os moradores, todas as intenções e os três níveis', () => {
   it('cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente', () => {
+    // Intenções de mundo (as de interface são globais e testadas à parte, em todas as cidades).
+    const worldIntents = CANONICAL_KNOWLEDGE.intents.filter(i => i.scope !== 'interface')
+    const npcsByCity = (city: string) => Object.values(CANONICAL_KNOWLEDGE.npcs).filter(n => n.city === city)
+    // Contagem derivada da base canônica (regra do AGENTS.md: nunca escrever a soma à mão).
+    const expectedComparisons = worldIntents.reduce((n, i) => n + npcsByCity(i.city).length, 0) * 2 * LEVELS.length
     let comparisons = 0
     for (const level of LEVELS) {
       const flags = worldProducedFlags(world, level)
-      for (const intent of CANONICAL_KNOWLEDGE.intents) {
+      for (const intent of worldIntents) {
         // Todos os produtores ativos, mais o estado inicial sem as intenções condicionais.
         const local = [...flags[intent.city]]
         for (const query of [intent.suggestedQuestion.pt, intent.suggestedQuestion.target]) {
           const guide = askGuide(CANONICAL_KNOWLEDGE, intent.city, query, level, local)
           expect(guide.intentId, `${intent.intentId}/${query}`).toBe(intent.intentId)
           expect(guide.diaryEntry).toBeDefined()
-          for (const npc of Object.values(CANONICAL_KNOWLEDGE.npcs).filter(n => n.city === intent.city)) {
+          for (const npc of npcsByCity(intent.city)) {
             comparisons++
             const ans = askNpc(CANONICAL_KNOWLEDGE, intent.city, npc.id, query, level, local)
             expect(ans.intentId).toBe(guide.intentId)
@@ -227,14 +241,50 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
               expect(ans.reply.pt).toContain(npc.dontKnowLine[level].pt)
               expect(ans.diaryEntry?.kind).toBe('encaminhamento')
               if (ans.referral?.npcId) expect(worldNpcExists(world, ans.referral.city ?? intent.city, ans.referral.npcId)).toBe(true)
-              expect(ans.referral?.place).toBe(intent.referral.place)
+              expect(ans.referral?.place).toBe(intent.referral!.place)
               expect(ans.clue).toBeUndefined()
             }
           }
         }
       }
     }
-    expect(comparisons).toBe(948) // (14*9 + 8*4) * 3 níveis * 2 idiomas da pergunta
+    expect(comparisons).toBe(expectedComparisons)
+  })
+
+  it('FAQ de interface: o Guia responde em todas as 5 cidades e todo morador recusa (fora do universo)', () => {
+    const interfaceIntents = CANONICAL_KNOWLEDGE.intents.filter(i => i.scope === 'interface')
+    expect(interfaceIntents.length).toBeGreaterThanOrEqual(8)
+    const cityIds = Object.keys(world.cities)
+    expect(cityIds).toHaveLength(6)
+    for (const level of LEVELS) {
+      for (const cityId of cityIds) {
+        const npcs = Object.values(CANONICAL_KNOWLEDGE.npcs).filter(n => n.city === cityId)
+        expect(npcs.length, cityId).toBeGreaterThan(0)
+        for (const intent of interfaceIntents) {
+          expect(intent.city).toBe('global')
+          expect(intent.owners).toEqual([])
+          expect(intent.highlight).toBeDefined()
+          for (const query of [intent.suggestedQuestion.pt, intent.suggestedQuestion.target]) {
+            const guide = askGuide(CANONICAL_KNOWLEDGE, cityId, query, level)
+            expect(guide.matched, `${cityId}/${intent.intentId}/${query}`).toBe(true)
+            expect(guide.intentId).toBe(intent.intentId)
+            expect(guide.topic).toBe('interface')
+            expect(guide.highlight).toEqual(intent.highlight)
+            expect(guide.referral).toBeUndefined()
+            for (const npc of npcs) {
+              const ans = askNpc(CANONICAL_KNOWLEDGE, cityId, npc.id, query, level)
+              expect(ans.matched, `${cityId}/${npc.id}/${intent.intentId}`).toBe(true)
+              expect(ans.known).toBe(false)
+              expect(ans.outOfUniverse).toBe(true)
+              expect(ans.intentId).toBe(intent.intentId)
+              expect(ans.canonicalFact).toBeUndefined()
+              expect(ans.referral).toBeUndefined()
+              expect(ans.reply.target).toContain(CANONICAL_KNOWLEDGE.cities[cityId].interfaceRefusal![level].target)
+            }
+          }
+        }
+      }
+    }
   })
 
   it('preços, duração, idiomas e frases de apoio do Guia correspondem às compras e ao trem reais', () => {

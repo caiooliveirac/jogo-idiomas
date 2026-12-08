@@ -3,6 +3,15 @@
 #                        sudo systemctl enable --now jogo-conversa
 # A chave fica em /etc/jogo-idiomas/conversa.env (root, 600): ANTHROPIC_API_KEY=...  (opcional: CONVERSA_MODELO,
 # CONVERSA_TETO_USD_DIA, CONVERSA_RACIOCINIO=on). Sem chave o serviço sobe e responde com o motor local.
+# Voz dos moradores (ElevenLabs), no mesmo arquivo: ELEVENLABS_API_KEY=...  (opcional: VOZ_MODELO, VOZ_MODELO_RESERVA,
+# VOZ_TETO_CARACTERES_DIA, padrão 20000). Sem chave ou sem crédito a conversa segue em texto. Áudios gerados ficam em
+# /var/www/jogo/dados/voz (cada fala é gerada uma vez).
+# Identidade Cloudflare Access (opcional, no mesmo /etc/jogo-idiomas/conversa.env):
+#   ACCESS_TEAM_DOMAIN=<seu-time>.cloudflareaccess.com
+#   ACCESS_AUD=<aud-tag-1>[,<aud-tag-2>]
+#   ACCESS_CERTS_URL=https://<seu-time>.cloudflareaccess.com/cdn-cgi/access/certs  (opcional)
+#   ACCESS_SERVICE_TOKENS=<client-id>=<identidade-canonica>[,...]                  (opcional, apps Apple)
+# Sem ACCESS_TEAM_DOMAIN ou ACCESS_AUD o verificador fica inativo e ignora Cf-Access-Jwt-Assertion (fluxo só por cookie/código).
 [Unit]
 Description=Jogo de idiomas: conversa livre com moradores
 After=network-online.target

@@ -112,7 +112,7 @@ function dialogo(level: Level): Dialog {
 export const licao18: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-18',
   dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
-  npcs: [{ id: 'mika', who: 'mika', at: { x: 9.5, z: -17.5 }, node: 'mika_oi', done: 'mika:c1', color: '#526e77', modelo: 'base_young', curriculo,
+  npcs: [{ id: 'mika', role: 'Amiga do Yamada-san, adora viajar', summary: 'Escreve sobre os passeios que faz; curiosa, foi pela primeira vez a uma fonte termal e já planeja voltar, comer dango e rever uma amiga.', who: 'mika', at: { x: 9.5, z: -17.5 }, node: 'mika_oi', done: 'mika:c1', color: '#526e77', modelo: 'base_young', curriculo,
     capitulos: [{ node: 'mika_volta', if: 'mika:c1', done: 'mika:c2', outroDia: true }] }],
   speakers: { mika: 'Mika (みか)' },
 }

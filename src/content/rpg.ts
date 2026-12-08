@@ -5,6 +5,7 @@ import { itensFreiburg } from './freiburg-itens.ts'
 import { itensKyoto } from './kyoto-itens.ts'
 import { itensStrasbourg } from './strasbourg-itens.ts'
 import { itensXian } from './xian-itens.ts'
+import { itensDublin } from './dublin-itens.ts'
 
 // Itens ANTIGOS, congelados em 07/12/2026 (zonas). Item novo NÃO entra aqui: vai em
 // `src/content/<cidade>-itens.ts`, que só a missão daquela cidade edita. Antes toda missão de cidade
@@ -65,8 +66,8 @@ export const ITENS_BASE: readonly ItemDef[] = Object.freeze([
     },
     {
       id: 'bilhete-trem', name: 'Zugticket', pt: 'bilhete de trem', kind: 'bilhete',
-      utility: 'Passagem ferroviária entre Freiburg (Hauptbahnhof) e Strasbourg (Gare), sem bloqueio por nível.',
-      routes: ['Compra na estação Hauptbahnhof em Freiburg', 'Compra na estação Gare em Strasbourg'],
+      utility: 'Registro da viagem ferroviária entre todas as cidades (Freiburg, Strasbourg, Kyoto, Cairo e Xi’an): gratuita, instantânea no tempo do jogo e sem bloqueio por nível.',
+      routes: ['Embarque gratuito na estação de qualquer cidade', 'Escolha de qualquer destino na estação, sem saldo nem passagem'],
     },
     {
       id: 'carta-weber', name: 'Empfehlungsschreiben von Weber', pt: 'carta de recomendação do Herr Weber', kind: 'bilhete',
@@ -195,7 +196,7 @@ export const rpg: RpgCatalog = {
     { id: 'versoes', job: 'investigador', level: 1, name: 'Nachfragen', pt: 'Perguntar a versão de cada um' },
     { id: 'contradicao', job: 'investigador', level: 2, name: 'Widerspruch', pt: 'Perceber contradição' },
   ],
-  items: [...ITENS_BASE, ...itensFreiburg, ...itensStrasbourg, ...itensKyoto, ...itensXian, ...itensCairo],
+  items: [...ITENS_BASE, ...itensFreiburg, ...itensStrasbourg, ...itensKyoto, ...itensXian, ...itensCairo, ...itensDublin],
   // Medalhas de surpresa (vault specs/elos-e-conquistas.md): nunca anunciadas antes; a condição é o que o herói fez.
   medalhas: [
     { id: 'barco-salvo', nome: 'Das gerettete Boot', pt: 'o barquinho salvo do Bächle', quando: 'devolvido' },

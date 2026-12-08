@@ -1,0 +1,731 @@
+bien que|quoique
+donc|c'est pourquoi
+pourtant|cependant
+pendant que
+dès que
+si
+pour que|afin que
+au lieu de
+sauf|excepté
+les deux
+ou bien|soit
+ni
+presque
+à peine
+probablement
+sûrement|certainement
+surtout|spécialement
+enfin|finalement
+soudain|tout à coup
+immédiatement|tout de suite
+entre-temps
+récemment
+à l'avenir
+avant
+après|ensuite
+d'abord
+enfin|finalement
+une fois
+deux fois
+de toute façon
+partout
+quelque part
+nulle part
+quelqu'un
+personne
+l'un l'autre
+moi-même|même
+assez
+trop
+un peu
+le passé
+l'avenir|le futur
+le présent
+le siècle
+la décennie
+le calendrier
+le délai
+le début|le commencement
+la fin
+le milieu
+quotidien
+hebdomadaire
+mensuel
+annuel
+la dernière fois
+la prochaine fois
+minuit
+l'aube
+la saison
+la durée
+les meubles
+l'étagère
+le tapis
+le rideau
+le miroir
+l'oreiller
+la couverture
+la serviette
+le savon
+le shampooing
+la brosse à dents
+le chauffage
+l'électricité
+les ordures|la poubelle
+la machine à laver|le lave-linge
+le réfrigérateur|le frigo
+la cuisinière
+le four
+le lave-vaisselle
+le micro-ondes
+le mur
+le sol
+le plafond
+le toit
+la cave|le sous-sol
+le rez-de-chaussée
+le propriétaire
+le locataire
+le quartier
+la caution
+le contrat
+l'annonce
+le mètre carré
+emménager
+déménager
+ranger
+repasser
+accrocher|suspendre
+allumer
+éteindre
+la recette
+l'ingrédient
+le repas
+le casse-croûte|l'en-cas
+le dessert
+l'entrée
+le plat principal
+le bœuf
+le porc
+le jambon
+l'oignon
+l'ail
+la carotte
+le concombre
+le citron
+la fraise
+le raisin
+la cerise
+l'huile
+le vinaigre
+le poivre
+la farine
+le miel
+la confiture
+le yaourt
+la crème
+la cuillère
+la fourchette
+le couteau
+la casserole
+la poêle
+le bol
+la serviette de table
+le pourboire
+végétarien
+épicé|piquant
+acide|aigre
+salé
+amer
+goûter
+le client
+le vendeur
+le reçu|le ticket de caisse
+la monnaie
+la pièce
+le billet
+la carte de crédit|la carte bancaire
+le compte
+la réduction|la remise
+la qualité
+la marque
+le produit
+la livraison
+la commande
+la garantie
+la réclamation|la plainte
+échanger
+essayer
+économiser|épargner
+dépenser
+emprunter
+prêter
+livrer
+comparer
+choisir
+compter
+peser
+emballer|faire ses bagages
+déballer|défaire ses bagages
+envelopper|emballer
+le pull
+le t-shirt|le tee-shirt
+le jean
+la chaussette
+la botte
+le chapeau
+la casquette|le bonnet
+l'écharpe
+le gant
+la ceinture
+les lunettes
+le parapluie
+la bague
+la montre
+le costume
+la poche
+le bouton
+la mode
+le style
+le motif
+serré
+large|ample
+confortable
+élégant
+moderne
+joli
+laid|moche
+mince
+gros
+grand
+la santé
+la maladie
+le médicament
+l'ordonnance
+le patient
+l'infirmier
+le dentiste
+l'urgence
+l'ambulance
+l'accident
+la blessure
+le sang
+le cœur
+la peau
+l'os
+le genou
+l'épaule
+le visage
+le menton
+la toux
+le mal de tête
+la grippe
+l'allergie
+l'assurance
+le régime
+tousser
+se reposer
+se rétablir|guérir
+examiner
+le sentiment
+la peur
+la joie
+la colère
+le souci|l'inquiétude
+la chance|le bonheur
+l'amour
+l'espoir
+la surprise
+l'ennui
+fâché|en colère
+nerveux
+effrayé|qui a peur
+fier
+seul|solitaire
+ennuyé|qui s'ennuie
+satisfait|content
+déçu
+surpris
+excité|enthousiaste
+poli
+impoli
+honnête
+patient
+paresseux
+travailleur
+timide
+curieux
+sévère|strict
+généreux
+la relation
+le couple
+le mari
+la femme|l'épouse
+le partenaire|le compagnon
+le bébé
+la jeunesse
+l'adulte
+le retraité
+la connaissance
+le parent
+la visite
+la rencontre
+la conversation
+la dispute
+le divorce
+la naissance
+la mort
+l'enterrement|les funérailles
+les félicitations
+se séparer
+faire la connaissance de|rencontrer
+inviter
+féliciter
+se disputer
+embrasser
+serrer dans ses bras
+faire confiance
+manquer
+le poste
+la candidature
+l'entretien d'embauche|l'entretien
+le salaire
+l'employé
+l'employeur
+l'équipe
+le service client
+la réunion
+le projet
+la tâche
+l'expérience
+la compétence
+la formation
+le stage
+au chômage|chômeur
+la retraite
+les heures supplémentaires
+le service|l'équipe de travail
+l'usine
+l'industrie
+l'ingénieur
+l'avocat
+le policier
+le cuisinier
+le serveur
+le mécanicien
+l'agriculteur
+l'artisan
+le journaliste
+l'artiste
+le musicien
+le secrétaire
+le directeur|le manager
+gagner
+postuler|poser sa candidature
+embaucher
+licencier
+réussir
+l'éducation|la formation
+la matière
+le cours|la leçon
+les devoirs
+la note
+le certificat|le bulletin
+le diplôme
+la bibliothèque
+le dictionnaire
+la grammaire
+le vocabulaire
+la faute|l'erreur
+le savoir|la connaissance
+les mathématiques|les maths
+l'histoire
+la géographie
+la science
+la salle de classe
+le tableau
+le crayon
+réussir|être reçu
+échouer|rater
+pratiquer|s'exercer
+traduire
+prononcer
+corriger
+préparer
+se souvenir|se rappeler
+noter
+décrire
+le voyage
+l'agence de voyages
+le touriste
+la curiosité|le site touristique
+le guide
+le souvenir
+la réservation
+la chambre simple|la chambre individuelle
+la chambre double
+la réception
+la frontière
+la douane
+le visa
+l'étranger
+l'étranger
+le retard
+la correspondance
+l'horaire
+la place|le siège
+le vol
+l'autoroute
+la circulation
+l'embouteillage|le bouchon
+la station-service
+le parking
+le conducteur
+le permis de conduire
+la moto
+le camion
+le port
+la tente
+le camping
+la plage
+l'île
+la côte
+atterrir
+décoller
+traverser
+se perdre
+la mairie
+la police
+les pompiers
+l'ambassade
+le bureau|l'administration
+l'inscription
+la queue|la file d'attente
+le voisinage
+le bâtiment|l'immeuble
+la tour
+le château
+le monument
+la fontaine
+le trottoir
+le passage piéton
+le piéton
+le zoo
+la piscine
+le stade
+le coiffeur
+la laverie
+le kiosque
+la galerie
+l'exposition
+l'événement
+l'entrée
+les horaires d'ouverture
+la banlieue
+la capitale
+l'environnement
+le climat
+la température
+la tempête
+l'orage
+le brouillard
+la glace
+le ciel
+l'étoile
+la lune
+la terre
+le monde
+le paysage
+le champ
+le pré|la prairie
+la colline
+la vallée
+la pierre
+le sable
+l'herbe
+la feuille
+la plante
+l'oiseau
+le cheval
+la vache
+le cochon
+le mouton
+l'insecte
+le recyclage
+l'énergie
+la pollution
+protéger
+jeter
+trier
+pousser|grandir
+neiger
+souffler
+ensoleillé
+nuageux
+mouillé
+les médias
+les informations|les nouvelles
+l'émission
+la publicité
+l'article
+le magazine|la revue
+le titre
+l'écran
+le clavier
+le mot de passe
+le site web|le site internet
+l'application|l'appli
+le fichier
+les données
+la batterie
+le chargeur
+l'appareil photo|la caméra
+la vidéo
+l'appel
+le répondeur
+l'enveloppe
+le timbre
+le colis|le paquet
+l'expéditeur
+le destinataire
+télécharger
+mettre en ligne|télécharger vers
+enregistrer|sauvegarder
+supprimer|effacer
+imprimer
+cliquer
+taper
+se connecter
+chatter|discuter en ligne
+envoyer|poster
+recevoir
+répondre
+informer
+raconter|faire un rapport
+discuter|débattre
+les loisirs|le temps libre
+le club|l'association
+l'équipe
+le match
+le but
+le joueur
+le fan|le supporter
+le ballon|la balle
+le tennis
+le basket
+la salle de sport|le fitness
+la randonnée
+la balade à vélo
+l'art
+la culture
+la littérature
+le roman
+le poème
+la peinture
+l'instrument
+la guitare
+le piano
+le groupe
+la danse
+le billet|l'entrée
+la représentation|le spectacle
+l'acteur
+le public
+faire de la randonnée|randonner
+faire du vélo
+faire du jogging|courir
+skier|faire du ski
+grimper|escalader
+s'entraîner
+collectionner
+tricoter
+se détendre
+profiter
+applaudir
+participer
+le jour férié
+Noël
+Pâques
+le Nouvel An
+la tradition
+la coutume
+la religion
+la bougie
+la décoration
+la fête|la célébration
+accepter
+refuser
+être d'accord
+permettre
+interdire
+décider
+planifier|prévoir
+organiser
+promettre
+proposer|suggérer
+recommander|conseiller
+conseiller
+avertir|prévenir
+se plaindre
+s'excuser
+remercier
+saluer
+présenter
+imaginer
+douter
+se demander
+remarquer
+reconnaître
+changer
+améliorer
+augmenter|monter
+baisser|diminuer
+développer
+produire|fabriquer
+créer
+détruire
+casser
+tomber
+laisser tomber
+jeter|lancer
+attraper
+tirer
+pousser
+porter
+soulever
+tenir
+cacher
+sauver
+se battre|lutter
+tuer
+mourir
+naître
+grandir
+élever
+nourrir
+s'occuper de
+vérifier
+contrôler
+mesurer
+aller|convenir
+aller bien
+mélanger
+couper
+bouillir
+faire frire|frire
+geler|congeler
+fondre
+brûler
+sentir
+toucher
+frapper
+sonner
+chuchoter
+crier
+sourire
+rêver
+attendre
+se dépêcher
+être en retard
+s'habituer
+s'intéresser
+se réjouir
+avoir peur
+avoir raison
+dépendre
+nécessaire
+utile
+dangereux
+sûr|en sécurité
+propre
+sale
+sec
+mou|doux
+dur
+lourd
+léger
+épais
+mince|fin
+large
+étroit
+profond
+haut
+bas
+rond
+tranchant|aiguisé
+fort
+faible
+riche
+pauvre
+célèbre
+populaire|apprécié
+normal
+bizarre|étrange
+typique
+privé
+public
+étranger
+international
+national
+simple
+compliqué
+passionnant
+ennuyeux
+terrible|affreux
+merveilleux
+parfait
+vrai|authentique
+faux
+semblable|similaire
+même|pareil
+entier
+seul|unique
+principal
+vivant
+mort
+enceinte
+divorcé
+calme|silencieux
+bruyant
+bondé|plein
+pratique
+gratuit
+la raison
+le résultat
+l'effet
+le but|l'objectif
+le plan|le projet
+l'opinion|l'avis
+le conseil
+la décision
+la possibilité
+la chance|l'occasion
+le danger
+la différence
+l'avantage
+l'inconvénient
+la règle
+la loi
+le droit
+le devoir
+la liberté
+la paix
+la guerre
+la politique
+le gouvernement
+la société
+la population
+l'économie
+le succès
+la vérité
+le secret
+le rêve
+le souvenir
+le fait
+la situation
+l'état
+la partie
+la sorte|le genre
+la manière|la façon
+la quantité
+pour cent

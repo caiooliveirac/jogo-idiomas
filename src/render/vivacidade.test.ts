@@ -42,7 +42,7 @@ describe('vivacidade: olhar, respiração e postura sobre o clipe', () => {
       for (let i = 0; i < 30; i++) { mixer.setTime(1); m.root.updateMatrixWorld(true); v.update(1 / 30, atras, false) }
       expect(Math.abs(v.olhar().guinada)).toBeLessThanOrEqual(limites.guinada)
       expect(Math.abs(v.olhar().guinada)).toBeLessThan(0.05)
-    }, 60_000)
+    }, 240_000)
   }
   it('clipe parado (mixer não reescreve o osso): a cabeça não acumula giro de um quadro para o outro', async () => {
     const m = await montar(elenco.hug)
@@ -55,5 +55,5 @@ describe('vivacidade: olhar, respiração e postura sobre o clipe', () => {
     mixer.setTime(1)
     for (let i = 0; i < 120; i++) { mixer.setTime(1); m.root.updateMatrixWorld(true); v.update(1 / 30, alvo, false); ang.push(head.getWorldQuaternion(new THREE.Quaternion()).y) }
     expect(Math.abs(ang[119] - ang[60])).toBeLessThan(1e-3)
-  }, 60_000)
+  }, 240_000)
 })

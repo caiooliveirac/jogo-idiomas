@@ -23,6 +23,15 @@ import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 import { PLACAS_FREIBURG, SPOTS_PLACAS } from './freiburg-placas.ts'
 import { VOLTAM_FREIBURG } from './freiburg-voltam.ts'
+import { atividadeBaechle, comercioHug, gatilhosFreiburg, PRECOS_HUG } from './freiburg-atividade.ts'
+
+// Marcos da praça para onde quem passeia se vira ao parar (mesmas coordenadas dos rótulos do mapa).
+const MUENSTER = { x: 3, z: -12 }
+const FISCHBRUNNEN = { x: 27, z: 6 }
+const MARKTSTAND = { x: 9, z: 4.5 }
+const BAECKEREI = { x: -6, z: 23.25 }
+const KAUFHAUS = { x: -31.5, z: 21.75 }
+const RATHAUS = { x: -45, z: 13.5 }
 
 const A1: Dialog = {
   lena_oi: {
@@ -282,27 +291,49 @@ const freiburgBase: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
   lang: 'de',
-  lostItem: true,
+  atividades: [atividadeBaechle],
+  comercio: comercioHug,
+  gatilhosTrilha: gatilhosFreiburg,
+  pacote: {
+    idioma: { nomeIdioma: 'alemão', escrita: 'latina', direcao: 'ltr', subtituloInicio: 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.' },
+    marcos: [
+      { nome: 'Freiburger Münster', at: { x: 3, z: -12 } },
+      { nome: 'Historisches Kaufhaus', at: { x: -31.5, z: 21.75 } },
+      { nome: 'Fischbrunnen', at: { x: 30, z: 14.1 } },
+      { nome: 'Bächle' },
+    ],
+    conexoes: { ligacoes: ['strasbourg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_freiburg.jpg'],
+  },
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
+    // Lena: morador real (ID persistente 'lena'), conduzido pela atividade do Bächle (freiburg-atividade.ts).
+    { id: 'lena', who: 'lena', at: { x: 30, z: 14.1 }, color: '#e0a020', modelo: 'lena', atividade: 'lena-barco',
+      role: 'Neta da Frau Hug', summary: 'Brinca com o barquinho vermelho no Bächle, perto do Fischbrunnen.' },
     { id: 'hug', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.pagar-e-pedir-a-conta', 'de.can.falar-da-rotina-diaria', 'de.can.tratar-por-du-ou-sie'], who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
-      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug',
-      role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.' },
+      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug', objetoMao: 'hug_brezel',
+      role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
+      rotinaTrabalho: { postos: [{ x: -7.6, z: 21.3, lugar: 'estante', olharPara: { x: -7.6, z: 23.25 }, parada: [3, 6], gestos: ['arrumar'] }, { x: -5.75, z: 21, lugar: 'balcao', olharPara: { x: -6, z: 20.4 }, parada: [4, 7], gestos: ['cobrar', 'ocioso'] }, { x: -6, z: 21.85, lugar: 'vitrine', olharPara: BAECKEREI, parada: [2, 4], gestos: ['arrumar'] }] } },
     // Missão "Bitte nicht füttern!" (freiburg-krokodil.ts): o Jonas jura que há um crocodilo no canal; o turista pede o caminho.
     { id: 'jonas', curriculo: ['de.can.ler-avisos-e-placas-locais', 'de.can.falar-de-vizinhos-e-animais', 'de.can.falar-de-arte-e-imagens'], who: 'kind', at: { x: 27, z: 14 }, /* brinca junto ao Fischbrunnen, longe do Nico */ color: '#4a7fd0', scale: 0.62, node: 'jonas_kroko', done: 'kroko:c1',
       capitulos: [{ node: 'jonas_kroko2', if: 'kroko:gesehen', done: 'kroko:c2' },
         // freiburg-mosaik.ts: depois do crocodilo, "Ich sehe was" com os mosaicos do chão
         { node: 'jonas_mosaik', if: 'kroko:c2', done: 'mosaik:c1' },
         { node: 'jonas_mosaik2', if: ['mosaik:schluessel', 'mosaik:buch', 'mosaik:traube'], done: 'mosaik:c2' }] },
-    { id: 'passant', curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.dar-e-entender-rotas-detalhadas', 'de.can.ler-avisos-e-placas-locais'], who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a', capitulos: [{ node: 'passant_kroko', if: 'kroko:gesehen', done: 'kroko:c3' }, { node: 'passant_dia', if: ['padaria', '!kroko:wette'], done: 'passant:dia', diario: true }, { node: 'passant_dia', if: ['padaria', 'kroko:c3'], done: 'passant:dia', diario: true }] },
+    { id: 'passant', curriculo: ['de.can.perguntar-e-dar-caminho', 'de.can.dar-e-entender-rotas-detalhadas', 'de.can.ler-avisos-e-placas-locais'], who: 'passant', at: { x: -40.5, z: 13.5 }, color: '#5a7a5a', capitulos: [{ node: 'passant_kroko', if: 'kroko:gesehen', done: 'kroko:c3' }, { node: 'passant_dia', if: ['padaria', '!kroko:wette'], done: 'passant:dia', diario: true }, { node: 'passant_dia', if: ['padaria', 'kroko:c3'], done: 'passant:dia', diario: true }],
+      ronda: { pontos: [{ x: -40.5, z: 13.5, lugar: 'praca', olharPara: RATHAUS, parada: [6, 12] }, { x: -42, z: 11.5, lugar: 'praca', parada: [3, 6] }, { x: -38.8, z: 15.2, lugar: 'banco', olharPara: { x: -36, z: 13 }, parada: [4, 8] }], velocidade: 1.0, parada: 6 } },
     // Moradores da fila do roteiro: capítulo 1 em freiburg-moradores.ts (enredo no vault roteiro/enredo-freiburg.md).
     // Posições já na escala ×1,5 da cidade (06/12), ao lado das mesmas barracas e do Bächle de antes.
-    { id: 'mia', curriculo: ['de.can.falar-de-hobbys', 'de.can.falar-da-familia', 'de.can.falar-de-preferencias-alimentares', 'de.can.falar-de-esporte-e-competicoes'], who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }, { node: 'mia_apfel', if: ['tem:apfel', 'mia:c1'], done: 'mia:apfel-c', outroDia: true }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia_diorama' },
-    { id: 'hoffmann', curriculo: ['de.can.apresentar-se', 'de.can.falar-da-familia', 'de.can.comprar-e-escolher-itens', 'de.can.falar-de-escola-e-experiencias'], who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', capitulos: [{ node: 'hoffmann_c2', if: 'pao:gemessen', done: 'hoffmann:c2' }, { node: 'hoffmann_dia', if: ['hoffmann:c1', 'feira'], done: 'hoffmann:dia', diario: true }], at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann' },
-    { id: 'yilmaz', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.contar-ate-vinte', 'de.can.falar-de-preferencias-alimentares', 'de.can.perguntar-e-dar-caminho'], who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', capitulos: [{ node: 'yilmaz_c2', if: 'pao:gemessen', done: 'yilmaz:c2' }, { node: 'yilmaz_dia', if: ['yilmaz:c1', 'feira'], done: 'yilmaz:dia', diario: true }], at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz' },
-    { id: 'meier', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.falar-do-tempo-e-clima', 'de.can.dizer-dias-da-semana', 'de.can.dar-opiniao-simples'], who: 'meier', node: 'meier_oi', done: 'meier:c1', capitulos: [{ node: 'meier_c2', if: 'pao:gemessen', done: 'meier:c2' }, { node: 'meier_dia', if: ['meier:c1', 'feira'], done: 'meier:dia', diario: true }], at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier' },
-    { id: 'joris', curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.apresentar-se', 'de.can.falar-de-viagem-e-destinos', 'de.can.falar-de-planos-profissionais'], who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }, { node: 'joris_c3', if: 'rennen:mia', done: 'joris:c3' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
-      ronda: { pontos: [{ x: -27, z: 9 }, { x: 0, z: 9.75 }, { x: 24, z: 9 }, { x: 0, z: 11.25 }], velocidade: 1.25, parada: 6 } },
+    { id: 'mia', role: 'Filha do Herr Hoffmann', summary: 'Constrói barquinhos para a corrida de sábado no Bächle e chama todos de Freitag; decidida, ama maçã e pede madeira ao Joris.', curriculo: ['de.can.falar-de-hobbys', 'de.can.falar-da-familia', 'de.can.falar-de-preferencias-alimentares', 'de.can.falar-de-esporte-e-competicoes'], who: 'mia', node: 'mia_oi', done: 'mia:c1', capitulos: [{ node: 'mia_c2', if: 'joris:werkstatt', done: 'mia:c2' }, { node: 'mia_c3', if: ['rennen:zusage', 'dia:sab'], done: 'mia:c3' }, { node: 'mia_apfel', if: ['tem:apfel', 'mia:c1'], done: 'mia:apfel-c', outroDia: true }], at: { x: 40.5, z: 15.1 }, color: '#e05a7a', modelo: 'mia_diorama',
+      ronda: { pontos: [{ x: 40.5, z: 15.1, lugar: 'praca', olharPara: { x: 42.9, z: 13.7 }, parada: [3, 7] }, { x: 38.5, z: 17, lugar: 'brincar', parada: [2, 5] }, { x: 41.5, z: 17.5, lugar: 'praca', olharPara: FISCHBRUNNEN, parada: [3, 6] }], velocidade: 0.9, parada: 4 } },
+    { id: 'hoffmann', role: 'Padeiro da feira, pai da Mia', summary: 'Faz Brezeln na feira da manhã e busca a Mia à uma; filho de padeiro, acha que pedir desculpas é sempre certo.', curriculo: ['de.can.apresentar-se', 'de.can.falar-da-familia', 'de.can.comprar-e-escolher-itens', 'de.can.falar-de-escola-e-experiencias'], who: 'hoffmann', node: 'hoffmann_oi', done: 'hoffmann:c1', capitulos: [{ node: 'hoffmann_c2', if: 'pao:gemessen', done: 'hoffmann:c2' }, { node: 'hoffmann_dia', if: ['hoffmann:c1', 'feira'], done: 'hoffmann:dia', diario: true }], at: { x: 42.9, z: 13.7 }, color: '#4a6a8a', modelo: 'jonas_hoffmann',
+      ronda: { pontos: [{ x: 42.9, z: 13.7, lugar: 'praca', olharPara: { x: 40.5, z: 15.1 }, parada: [6, 12] }, { x: 45, z: 12, lugar: 'praca', parada: [3, 6] }, { x: 44.5, z: 15.5, lugar: 'praca', olharPara: FISCHBRUNNEN, parada: [4, 8] }], velocidade: 1.0, parada: 6 } },
+    { id: 'yilmaz', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.contar-ate-vinte', 'de.can.falar-de-preferencias-alimentares', 'de.can.perguntar-e-dar-caminho'], who: 'yilmaz', node: 'yilmaz_oi', done: 'yilmaz:c1', capitulos: [{ node: 'yilmaz_c2', if: 'pao:gemessen', done: 'yilmaz:c2' }, { node: 'yilmaz_dia', if: ['yilmaz:c1', 'feira'], done: 'yilmaz:dia', diario: true }], at: { x: 18.7, z: 4.5 }, color: '#c9703d', modelo: 'yilmaz',
+      ronda: { pontos: [{ x: 18.7, z: 4.5, lugar: 'barraca', olharPara: { x: 16.2, z: 5.5 }, parada: [8, 14], gestos: ['arrumar', 'cobrar'] }, { x: 19.6, z: 2.6, lugar: 'praca', olharPara: MUENSTER, parada: [3, 6] }, { x: 20.3, z: 6.8, lugar: 'barraca', olharPara: { x: 16.2, z: 5.5 }, parada: [4, 8], gestos: ['arrumar'] }], velocidade: 1.35, parada: 6 } },
+    { id: 'meier', role: 'Queijeiro da feira (Bergkäse)', summary: 'Vende queijo da montanha ao lado da Frau Yilmaz; palpiteiro do tempo e do SC Freiburg, é do Stammtisch de quinta na Weinstube.', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.falar-do-tempo-e-clima', 'de.can.dizer-dias-da-semana', 'de.can.dar-opiniao-simples'], who: 'meier', node: 'meier_oi', done: 'meier:c1', capitulos: [{ node: 'meier_c2', if: 'pao:gemessen', done: 'meier:c2' }, { node: 'meier_dia', if: ['meier:c1', 'feira'], done: 'meier:dia', diario: true }], at: { x: 6.8, z: 4.5 }, color: '#8a7a4a', modelo: 'meier',
+      ronda: { pontos: [{ x: 6.8, z: 4.5, lugar: 'barraca', olharPara: { x: 9.3, z: 5.5 }, parada: [8, 14], gestos: ['arrumar', 'cobrar'] }, { x: 5.2, z: 2.6, lugar: 'praca', olharPara: MUENSTER, parada: [3, 6] }, { x: 5.4, z: 6.8, lugar: 'barraca', olharPara: { x: 9.3, z: 5.5 }, parada: [4, 8], gestos: ['arrumar'] }], velocidade: 1.0, parada: 6 } },
+    { id: 'joris', role: 'Carpinteiro viajante (Walz)', summary: 'Recém-chegado, procura uma oficina; generoso, dá o Wanderbuch com o primeiro carimbo e separa madeira para o barco da Mia.', curriculo: ['de.can.falar-de-trabalho-e-profissao', 'de.can.apresentar-se', 'de.can.falar-de-viagem-e-destinos', 'de.can.falar-de-planos-profissionais'], who: 'joris', node: 'joris_oi', done: 'joris:c1', capitulos: [{ node: 'joris_c2', if: 'sommer:platz', done: 'joris:c2' }, { node: 'joris_c3', if: 'rennen:mia', done: 'joris:c3' }], at: { x: -27, z: 9 }, color: '#2f2f2f', modelo: 'joris',
+      ronda: { pontos: [{ x: -27, z: 9, lugar: 'praca', olharPara: RATHAUS, parada: [5, 9] }, { x: 0, z: 9.75, lugar: 'munster', olharPara: MUENSTER, parada: [3, 6], gestos: ['olhar'] }, { x: 24, z: 9, lugar: 'fonte', olharPara: FISCHBRUNNEN, parada: [6, 11], gestos: ['olhar', 'ocioso'] }, { x: 0, z: 11.25, lugar: 'barraca', olharPara: MARKTSTAND, parada: [4, 8] }], velocidade: 1.25, parada: 6 } },
     // Capítulo 2 (freiburg-cap2.ts): oficina atrás do Münster, medidas de pão no contraforte, Weinstube no Bächle.
     { id: 'sommer', curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.can.dar-e-entender-instrucoes', 'de.can.falar-do-dia-de-trabalho', 'de.can.nomear-cores'], who: 'sommer', node: 'sommer_oi', done: 'sommer:c1', capitulos: [{ node: 'sommer_c2', if: 'sommer:lektion', done: 'sommer:c2', outroDia: true }, { node: 'sommer_c3', if: 'boot:gemessen', done: 'sommer:c3', outroDia: true }, { node: 'sommer_c4', if: 'boot:gesaegt', done: 'sommer:c4', outroDia: true }, { node: 'sommer_kaffee', if: ['tem:kaffee', 'sommer:c2'], done: 'sommer:kaffee-c', outroDia: true }, { node: 'sommer_auftrag', if: ['sommer:lektion', 'periodo:tarde'], done: 'sommer:auftrag', diario: true }], at: { x: 46.8, z: -13.6 }, color: '#6a5a8a', modelo: 'sommer' },
     { id: 'lenz', curriculo: ['de.can.falar-de-cultura-e-historia', 'de.can.descrever-a-cidade', 'de.can.contar-o-que-fez-no-passado', 'de.can.ler-avisos-e-placas-locais'], who: 'lenz', node: 'lenz_oi', done: 'lenz:c1', capitulos: [{ node: 'lenz_c2', if: 'pao:gemessen', done: 'lenz:c2' }, { node: 'lenz_sonntag', if: ['lenz:c1', 'dia:dom', '!periodo:noite'], done: 'lenz:domingo', diario: true }], at: { x: -19, z: -19 }, color: '#4a5a4a', modelo: 'lenz' },
@@ -310,15 +341,16 @@ const freiburgBase: CityContent = {
     // Capítulo 4 (freiburg-cap4.ts): Nico (entregas de bicicleta), Selin (turno diário no café), Ana (fim da temporada).
     { id: 'nico', curriculo: ['de.can.falar-de-transporte', 'de.can.perguntar-e-dar-caminho', 'de.can.pedir-comida-e-bebida', 'de.can.falar-de-mobilidade-e-trajetos'], who: 'nico', node: 'nico_oi', done: 'nico:c1', capitulos: [{ node: 'nico_c2', if: 'nico:weg', done: 'nico:c2' }, { node: 'nico_c3', if: 'nico:sommer', done: 'nico:c3', outroDia: true }, { node: 'nico_c4', if: 'vogt:kiste', done: 'nico:c4', outroDia: true }, { node: 'nico_dia', if: ['nico:kaffeerad', '!periodo:noite'], done: 'nico:dia', diario: true }], at: { x: 12, z: 13 }, color: '#2f7a5a', modelo: 'player_m',
       // entregador: roda a cidade de bicicleta e para em cada ponto (padaria, Bächle, Fischbrunnen, feira)
-      ronda: { pontos: [{ x: -6, z: 19.5 }, { x: 0, z: 11 }, { x: 30, z: 11 }, { x: 42, z: 4 }, { x: 30, z: -1.5 }, { x: -20, z: -1.5 }, { x: -27, z: -3 }, { x: -35, z: -3 }, { x: -35, z: 6 }, { x: -20, z: 11 }], velocidade: 3.4, parada: 8 }, bicicleta: true },
-    { id: 'selin', curriculo: ['de.can.pedir-comida-e-bebida', 'de.can.falar-de-trabalho-e-profissao', 'de.can.pedir-favor-e-resolver-mal-entendido', 'de.can.apresentar-lugar-ou-restaurante'], who: 'selin', node: 'selin_oi', done: 'selin:c1', capitulos: [{ node: 'selin_dia', if: ['selin:turno', '!periodo:noite'], done: 'selin:dia', diario: true }], at: { x: -2, z: -31 }, color: '#b0573a', modelo: 'player_f' },
-    { id: 'ana', curriculo: ['de.can.falar-de-paises-e-linguas', 'de.can.perguntar-e-dar-caminho', 'de.can.pedir-informacao-e-ajuda', 'de.can.falar-de-festas-e-tradicoes'], who: 'ana', node: 'ana_oi', done: 'ana:c1', if: 'joris:abschied', capitulos: [{ node: 'ana_c2', if: 'ana:weg', done: 'ana:c2' }], at: { x: -19, z: 14 }, color: '#3a6ab0', modelo: 'base_young',
+      ronda: { pontos: [{ x: -1, z: 17.5, lugar: 'padaria', olharPara: BAECKEREI, parada: [8, 14] }, { x: 0, z: 11, parada: [1, 3] }, { x: 30, z: 11, lugar: 'fonte', olharPara: FISCHBRUNNEN, parada: [4, 8] }, { x: 42, z: 4, parada: [1, 3] }, { x: 30, z: -1.5, parada: [2, 5] }, { x: -20, z: -1.5, parada: [1, 3] }, { x: -27, z: -3, parada: [2, 4] }, { x: -33, z: -3, lugar: 'entrega', parada: [6, 12] }, { x: -33, z: 6, parada: [1, 3] }, { x: -20, z: 11, lugar: 'praca', olharPara: KAUFHAUS, parada: [3, 7] }], velocidade: 3.4, parada: 8 }, bicicleta: true },
+    { id: 'selin', role: 'Atendente do café', summary: 'Atende sozinha no café e paga quatro euros a quem ajuda a ouvir os pedidos; bem-humorada, acha que trabalhar junto é mais divertido.', curriculo: ['de.can.pedir-comida-e-bebida', 'de.can.falar-de-trabalho-e-profissao', 'de.can.pedir-favor-e-resolver-mal-entendido', 'de.can.apresentar-lugar-ou-restaurante'], who: 'selin', node: 'selin_oi', done: 'selin:c1', capitulos: [{ node: 'selin_dia', if: ['selin:turno', '!periodo:noite'], done: 'selin:dia', diario: true }], at: { x: -2, z: -31 }, color: '#b0573a', modelo: 'player_f' },
+    { id: 'ana', role: 'Estudante brasileira recém-chegada', summary: 'Veio do Brasil para estudar um ano em Freiburg; ainda se perde procurando a padaria, ri dos próprios tropeços e agradece cada ajuda.', curriculo: ['de.can.falar-de-paises-e-linguas', 'de.can.perguntar-e-dar-caminho', 'de.can.pedir-informacao-e-ajuda', 'de.can.falar-de-festas-e-tradicoes'], who: 'ana', node: 'ana_oi', done: 'ana:c1', if: 'joris:abschied', capitulos: [{ node: 'ana_c2', if: 'ana:weg', done: 'ana:c2' }], at: { x: -19, z: 14 }, color: '#3a6ab0', modelo: 'base_young',
       // recém-chegada: anda devagar pela praça olhando o celular e os marcos
-      ronda: { pontos: [{ x: -19, z: 14 }, { x: -8, z: 12 }, { x: 4, z: 8.5 }, { x: -4, z: 4 }, { x: -24, z: 9 }], velocidade: 1.2, parada: 7 } },
+      ronda: { pontos: [{ x: -19, z: 14, lugar: 'praca', olharPara: KAUFHAUS, parada: [5, 10] }, { x: -8, z: 12, lugar: 'padaria', olharPara: BAECKEREI, parada: [3, 6] }, { x: 4, z: 8.5, lugar: 'barraca', olharPara: MARKTSTAND, parada: [6, 12], gestos: ['olhar'] }, { x: -4, z: 4, lugar: 'munster', olharPara: MUENSTER, parada: [4, 8] }, { x: -24, z: 9, parada: [2, 5] }], velocidade: 1.2, parada: 7 } },
     // O Japão entra na trama (freiburg-haruto.ts): Haruto, carpinteiro de Kyoto, perto do Fischbrunnen.
-    { id: 'haruto', curriculo: ['de.can.falar-de-paises-e-linguas', 'de.can.falar-de-oficina-e-conserto', 'de.can.telefonar-e-confirmar-detalhes', 'de.can.falar-de-viagem-e-destinos'], who: 'haruto', node: 'haruto_oi', done: 'haruto:c1', capitulos: [{ node: 'haruto_c2', if: 'haruto:vogt', done: 'haruto:c2', outroDia: true }, { node: 'haruto_c3', if: ['haruto:sommer', 'sommer:c1'], done: 'haruto:c3', outroDia: true }], at: { x: 33, z: 7.5 }, color: '#3a3a5a', modelo: 'fig_trabalhador' },
+    { id: 'haruto', role: 'Carpinteiro de templos, de Kyoto', summary: 'Constrói sem prego, só madeira; de passagem, procura o marceneiro Herr Vogt e pede que falem devagar: seu alemão ainda é pequeno.', curriculo: ['de.can.falar-de-paises-e-linguas', 'de.can.falar-de-oficina-e-conserto', 'de.can.telefonar-e-confirmar-detalhes', 'de.can.falar-de-viagem-e-destinos'], who: 'haruto', node: 'haruto_oi', done: 'haruto:c1', capitulos: [{ node: 'haruto_c2', if: 'haruto:vogt', done: 'haruto:c2', outroDia: true }, { node: 'haruto_c3', if: ['haruto:sommer', 'sommer:c1'], done: 'haruto:c3', outroDia: true }], at: { x: 33, z: 7.5 }, color: '#3a3a5a', modelo: 'fig_trabalhador',
+      ronda: { pontos: [{ x: 33, z: 7.5, lugar: 'praca', olharPara: FISCHBRUNNEN, parada: [5, 10], gestos: ['olhar'] }, { x: 35.5, z: 10, lugar: 'banco', olharPara: { x: 31, z: 12.5 }, parada: [3, 7] }, { x: 31, z: 9.5, lugar: 'fonte', olharPara: FISCHBRUNNEN, parada: [6, 12] }], velocidade: 0.72, parada: 6 } },
     // Capítulo 3 (freiburg-cap3.ts): o Opa Vogt na porta da Weinstube, sem modelo próprio ainda.
-    { id: 'vogt', curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.can.falar-da-familia', 'de.can.perguntar-sobre-trabalho-e-estudos', 'de.can.perguntar-como-esta'], who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }, { node: 'vogt_kaese', if: ['tem:bergkaese', 'vogt:c1'], done: 'vogt:kaese-c', outroDia: true }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
+    { id: 'vogt', role: 'Marceneiro aposentado, avô da Lena', summary: 'Fez a Walz até Viena quando jovem e esculpiu o Schiffle; orgulhoso da neta, adora Bergkäse e conta histórias no Stammtisch de quinta.', curriculo: ['de.can.falar-de-oficina-e-conserto', 'de.can.falar-da-familia', 'de.can.perguntar-sobre-trabalho-e-estudos', 'de.can.perguntar-como-esta'], who: 'vogt', node: 'vogt_oi', done: 'vogt:c1', capitulos: [{ node: 'vogt_c2', if: 'nico:kiste', done: 'vogt:c2' }, { node: 'vogt_kaese', if: ['tem:bergkaese', 'vogt:c1'], done: 'vogt:kaese-c', outroDia: true }], if: 'segredo:vogt', at: { x: -16.5, z: 30.5 }, color: '#5a4632', modelo: 'base_old' },
   ],
   speakers: { schild: 'Schild', mosaik: 'Mosaik', hug: 'Frau Hug', lena: 'Lena', passant: 'Passante', kind: 'Jonas', mia: 'Mia', hoffmann: 'Herr Hoffmann', yilmaz: 'Frau Yilmaz', meier: 'Herr Meier', joris: 'Joris', sommer: 'Frau Sommer', lenz: 'Dr. Lenz', seidel: 'Martina Seidel', vogt: 'Herr Vogt', nico: 'Nico', selin: 'Selin', ana: 'Ana', gast: 'Gast', haruto: 'Haruto' },
   provaElo: { npc: 'Frau Hug', onde: 'no balcão da padaria' },
@@ -371,9 +403,9 @@ const freiburgBase: CityContent = {
   },
   // Proposta de ritmo, pendente do Caio (P-03). Jogador corre a 4,5 m/s.
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3.2, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2.0, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   lexicon: [
     { de: 'das Boot', pt: 'o barco', re: 'Boot|Schiffle' },
@@ -471,7 +503,7 @@ const freiburgBase: CityContent = {
     { de: 'die Traube', pt: 'o cacho de uva', re: 'Traube' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.', bye: 'Tschüss, bis später!', byePt: 'Tchau, até mais!' },
-  shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
+  shop: PRECOS_HUG as CityContent['shop'],
   eventRewards: {
     lenda: { collect: 'lenda-baechle', xp: 5 },
     barco_pego: { xp: 15 },

@@ -103,7 +103,7 @@ export const licao13: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-13',
   dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
   npcs: [{
-    id: 'sota', who: 'sota', at: { x: -21, z: -3.5 }, node: 'kyoto_l13_trem', done: 'kyoto:l13-praticada',
+    id: 'sota', role: 'Ajuda com os trens · estação', summary: 'Fica na estação e tira dúvidas de plataforma, anúncio, placas e baldeação; prestativo, vem trabalhar de trem (uma hora) e ensaia a ida a Arashiyama.', who: 'sota', at: { x: -21, z: -3.5 }, node: 'kyoto_l13_trem', done: 'kyoto:l13-praticada',
     color: '#586e75', modelo: 'fig_trabalhador',
     curriculo: ['ja.can.perguntar-se-o-trem-vai', 'ja.gram.kono-ikimasu-ka', 'ja.can.entender-anuncio-da-estacao', 'ja.gram.koko-wa-desu-ka', 'ja.can.dizer-como-vai-e-quanto-demora', 'ja.gram.de-meio-de-transporte', 'ja.gram.kakarimasu', 'ja.can.perguntar-caminho', 'ja.gram.noru-oriru', 'ja.gram.kara-made-lugar', 'ja.can.ler-placas-da-estacao', 'ja.esc.kanji-a1-l13'],
   }],

@@ -8,6 +8,23 @@ import { esc } from './vocab.ts'
 const ICONE = { firme: '✓', 'em-curso': '✱', nova: '○' } as const
 const NOME_FONTE = (c: CurriculoIdioma, id: string) => (c.fontes.find(f => f.id === id)?.obra ?? id).split(' · ').pop()!.replace(/\s*\(.*$/, '')
 
+/** Quem atende num lugar do currículo (`cidade/nó` ou `cidade/morador:<id>`): o nome que o jogador conhece. */
+export function nomeDoLugar(city: CityContent | undefined, onde: string): string {
+  const resto = onde.split('/')[1] ?? onde
+  if (resto.startsWith('morador:')) {
+    const id = resto.slice(8)
+    const npc = city?.npcs.find(n => n.id === id)
+    return city?.speakers[npc?.who ?? id] ?? city?.speakers[id] ?? id
+  }
+  const npc = city?.npcs.find(n => n.node === resto || n.capitulos?.some(k => k.node === resto))
+  if (npc) return city?.speakers[npc.who] ?? city?.speakers[npc.id] ?? npc.id
+  const spot = city?.spots?.find(s => s.entries.some(e => e.node === resto))
+  if (spot) return (spot.speaker && city?.speakers[spot.speaker]) || spot.label
+  const prefixo = resto.split('_')[0]
+  const npcPref = city?.npcs.find(n => n.id === prefixo)
+  return city?.speakers[npcPref?.who ?? prefixo] ?? city?.speakers[prefixo] ?? prefixo
+}
+
 /** HTML da trilha. `niveis`: maior nível por item (`niveisPorItem` da conversa livre); `city` diz onde praticar. */
 export function renderTrilhaHtml(c: CurriculoIdioma | undefined, niveis: Map<string, EvidenciaNivel> | Record<string, EvidenciaNivel>, city?: CityContent): string {
   if (!c) return '<section class="trilha"><h3>🧭 Trilha</h3><p>Esta cidade ainda não tem currículo.</p></section>'
@@ -15,21 +32,7 @@ export function renderTrilhaHtml(c: CurriculoIdioma | undefined, niveis: Map<str
   const licoes = new Map(licoesDe(c).map(l => [l.id, l]))
   const porId = new Map(c.itens.map(i => [i.id, i]))
   const serve = city ? servidoPor(city) : new Map<string, string[]>()
-  const nomeNpc = (onde: string) => {
-    const [, resto] = onde.split('/')
-    if (resto.startsWith('morador:')) {
-      const id = resto.slice(8)
-      const npc = city?.npcs.find(n => n.id === id)
-      return city?.speakers[npc?.who ?? id] ?? city?.speakers[id] ?? id
-    }
-    const npc = city?.npcs.find(n => n.node === resto || n.capitulos?.some(k => k.node === resto))
-    if (npc) return city?.speakers[npc.who] ?? city?.speakers[npc.id] ?? npc.id
-    const spot = city?.spots?.find(s => s.entries.some(e => e.node === resto))
-    if (spot) return (spot.speaker && city?.speakers[spot.speaker]) || spot.label
-    const prefixo = resto.split('_')[0]
-    const npcPref = city?.npcs.find(n => n.id === prefixo)
-    return city?.speakers[npcPref?.who ?? prefixo] ?? city?.speakers[prefixo] ?? prefixo
-  }
+  const nomeNpc = (onde: string) => nomeDoLugar(city, onde)
   const firmes = prog.licoes.filter(l => l.estado === 'firme').length
   const linhas = prog.licoes.filter(l => l.medidos > 0).map(p => {
     const l = licoes.get(p.licao)!

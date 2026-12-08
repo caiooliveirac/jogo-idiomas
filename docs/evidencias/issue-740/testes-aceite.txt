@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m server/progresso.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 7446[2mms[22m[39m
+   [32m✓[39m meu progresso: a conta é a dona do aprendizado [2m(4)[22m
+     [33m[2m✓[22m[39m um marco antigo continua acessível depois de mais de 4.000 evidências; o que o aparelho manda é conferido[33m 7113[2mms[22m[39m
+ [32m✓[39m server/conta-sinc.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 595[2mms[22m[39m
+ [32m✓[39m server/access.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 386[2mms[22m[39m
+ [32m✓[39m server/app.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 194[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 14:11:57
+[2m   Duration [22m 10.65s[2m (tests 92%, import 6%, transform 2%)[22m
+

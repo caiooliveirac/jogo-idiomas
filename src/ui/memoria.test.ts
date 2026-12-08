@@ -48,7 +48,7 @@ describe('auditoria issue 31', () => {
     if ('schiffle' in items) expect(isChallengeDone(challengeById('corrida-baechle')!, g.state.flags)).toBe(true)
     expect(g.state.evidence).toEqual([])
     expect(Object.values(g.state.profile.de).every(s => s.demonstrado === 0)).toBe(true)
-    g.state.player = { ...g.state.lena }
+    g.state.player = { ...g.state.posAtividade.lena }
     step(g, 0.1)
     expect(g.state.node).not.toBe('lena_oi')
     if ('croissant' in items) {
@@ -79,11 +79,11 @@ describe('auditoria issue 31', () => {
   it('não transforma tentativa interrompida com glosa em produção autônoma ao trocar nível', () => {
     const mem = loadSavedMemory(null)
     const g = open(mem, 'freiburg', 'A2')
-    g.state.player = { ...g.map.anchors.hug }
+    g.state.player = { ...g.map.anchors.hug! }
     step(g, 0.1)
     useGloss(g)
     const next = reopen(mem, g, 'B1')
-    next.state.player = { ...next.map.anchors.hug }
+    next.state.player = { ...next.map.anchors.hug! }
     step(next, 0.1)
     sayFree(next, 'Ich hätte gern eine Laugenstange.')
     expect(next.state.evidence.at(-1)?.assists).toContain('glosa')
@@ -95,7 +95,7 @@ describe('auditoria issue 31', () => {
     const reason = new Map<string, ChoiceReason>([['freiburg-padaria-pedido', 'habilidade']])
     const word = saveWordInGame(g, 'die Brezel', 'desafio', 'padaria', 'freiburg-padaria-pedido')
     review(g.state.vocab, word.key, 'recuperou', { now: 10100 })
-    g.state.player = { ...g.map.anchors.hug }
+    g.state.player = { ...g.map.anchors.hug! }
     step(g, 0.1)
     expect(sayFree(g, 'Danke, ich hätte gern eine Brezel.')?.ok).toBe(true)
     expect(g.state.profile.de.escrita.demonstrado).toBe(1)
@@ -118,10 +118,10 @@ describe('auditoria issue 31', () => {
     captureMemory(mem, g)
     const fr = structuredClone(mem.progresso.strasbourg)
     const profileFr = structuredClone(mem.profile.fr)
-    const balance = g.state.hero.money
-    expect(balance).toBeLessThan(1990)
+    // Viagem gratuita e instantânea (#597): nem exige saldo nem debita — volta com money = 0.
+    g.state.hero.money = 0
     expect(travel(g.state.hero, world, 'freiburg').ok).toBe(true)
-    expect(g.state.hero.money).toBe(balance)
+    expect(g.state.hero.money).toBe(0)
     captureMemory(mem, g)
     for (const level of ['A1', 'A2', 'B1'] as const) {
       mem = loadSavedMemory(serializeSavedMemory(mem))
@@ -172,9 +172,9 @@ describe('auditoria issue 31', () => {
 })
 
 it('grava e lê pelo adaptador normal, sem travar quando o armazenamento falha', () => {
-  let value: string | null = null
-  const getItem = vi.fn(() => value)
-  const setItem = vi.fn((_key: string, raw: string) => { value = raw })
+  const values = new Map<string, string>()
+  const getItem = vi.fn((key: string) => values.get(key) ?? null)
+  const setItem = vi.fn((key: string, raw: string) => { values.set(key, raw) })
   const storage = memoryStorage(false, () => ({ getItem, setItem }))
   const mem = storage.load()
   const g = open(mem)
@@ -216,11 +216,11 @@ it('cache e SW ficam estritamente sob /jogo/', () => {
 it('erro anterior e reinício parcial da padaria não liberam crédito na segunda tentativa', () => {
   const mem = loadSavedMemory(null)
   const g = open(mem)
-  g.state.player = { ...g.map.anchors.hug }
+  g.state.player = { ...g.map.anchors.hug! }
   step(g, 0.1)
   expect(sayFree(g, 'xyz')).toBeNull()
   const next = reopen(mem, g)
-  next.state.player = { ...next.map.anchors.hug }
+  next.state.player = { ...next.map.anchors.hug! }
   step(next, 0.1)
   expect(sayFree(next, 'Ich hätte gern eine Laugenstange.')?.ok).toBe(true)
   expect(scoreEvidence(next.state.evidence.at(-1)!).demonstrado).toBe(0)
@@ -254,7 +254,7 @@ it('corrida recusada permanece encerrada e o cartão não força repetir', () =>
     cityName: next.city.name, destinations: cityProgressSummary(next.city.id).destinations })
   expect(doneCard).toContain('data-missao-action="station"')
   expect(doneCard).toContain('data-missao-action="new-visit"')
-  next.state.player = { ...next.state.lena }
+  next.state.player = { ...next.state.posAtividade.lena }
   step(next, 0.1)
   expect(next.state.node).toBeNull()
 })

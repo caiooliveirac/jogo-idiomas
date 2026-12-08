@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { LEVELS, type Level } from './types.ts'
-import { newGame, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, objetivo, type Memory } from './game.ts'
+import { newGame, npcPos, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, objetivo, type Memory } from './game.ts'
+import { atividadeBaechle } from '../content/freiburg-atividade.ts'
 import { runBot, type BotOptions } from './bot.ts'
 import { isBlocked, pathLength } from './map.ts'
 import { toReview } from './lexicon.ts'
@@ -120,7 +121,7 @@ describe('aventura do barquinho', () => {
     })
     expect(g.state.boat).toBe('devolvido')
     expect(g.state.flags).toEqual(expect.arrayContaining(['devolvido', 'amiga', 'pego']))
-    expect(g.state.lena).toEqual(freiburgMapa.anchors.lenaWait)
+    expect(npcPos(g, 'lena')).toEqual(freiburgMapa.anchors.lenaWait)
     expect(g.state.evidence).toHaveLength(1)
     expect(g.state.savedByChallenge['freiburg-barco-escuta']).toEqual(['de:boot'])
     expect(objectivePos(g)).toEqual(freiburgMapa.anchors.hug)
@@ -131,7 +132,7 @@ describe('aventura do barquinho', () => {
     for (let i = 0; i < 20; i++) step(g, 0.1)
     expect(g.state.boat).toBe('devolvido')
     expect(g.state.node).toBeNull()
-    g.state.player = { ...g.state.lena }
+    g.state.player = { ...npcPos(g, 'lena') }
     for (let i = 0; i < 20; i++) step(g, 0.1)
     expect(g.state.boat).toBe('devolvido')
     expect(g.state.node).not.toBe('lena_oi')
@@ -151,7 +152,7 @@ describe('aventura do barquinho', () => {
     expect(g.state.boat).toBe('devolvido')
     expect(g.state.flags).toContain('reencontro')
     expect(g.state.flags).not.toContain('rennen_aberto')
-    expect(g.state.lena).toEqual(freiburgMapa.anchors.lena)
+    expect(npcPos(g, 'lena')).toEqual(freiburgMapa.anchors.lena)
     expect(objectivePos(g)).toEqual(freiburgMapa.anchors.lena)
     expect(hint(g)).toContain('Fischbrunnen')
 
@@ -224,6 +225,6 @@ describe('conteúdo e mapa', () => {
     for (const p of [a.start, a.hug, a.lena, a.lenaWait]) expect(isBlocked(freiburgMapa, p)).toBe(false)
     const g = newGame(freiburg, freiburgMapa, 'A1')
     expect(pathLength(g.path)).toBeGreaterThan(40)
-    expect(pathLength(g.racePath)).toBeGreaterThan(a.clumps[1] + 5)
+    expect(pathLength(g.racePath)).toBeGreaterThan(atividadeBaechle.obstaculos[1] + 5)
   })
 })

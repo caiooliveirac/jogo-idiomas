@@ -3,11 +3,9 @@
 // agenda = dias da semana em que um morador conhecido tem algo próprio; barras = progresso real.
 // Regra do mapa (vault specs/minimapa.md): morador só aparece depois de conhecido; quem ainda é
 // desconhecido só aparece como "?" nos níveis com seta (tuning.marker).
-import { capituloAtual, has, objectivePos, type Game } from './game.ts'
-import { sementeDe } from './comportamento.ts'
+import { capituloAtual, has, npcPos, npcStatusAtividade, objectivePos, progressoAtividade, type Game } from './game.ts'
 import { vocabToLex } from './vocab.ts'
 import { xpToNext } from './rpg.ts'
-import { ronda } from './ronda.ts'
 import { DIAS } from './relogio.ts'
 import type { FlagCond, NpcDef, Vec } from './types.ts'
 
@@ -35,17 +33,19 @@ export interface Chamado {
   novo: boolean
 }
 
-export interface Marca { at: Vec; cor: string; tipo: 'morador' | 'aberto' | 'novo' | 'estacao' | 'objetivo'; nome: string }
+export interface Marca { at: Vec; cor: string; tipo: 'morador' | 'aberto' | 'novo' | 'estacao' | 'objetivo' | 'destaque'; nome: string }
+
+/** Cor do destaque pedido pelo Guia no minimapa. */
+export const COR_DESTAQUE = '#38c8f0'
 
 /** Posição viva de um morador vinda da cena (`view.moradores()`); sem ela, vale a conta do núcleo. */
 export type Onde = (id: string) => Vec | undefined
 
-const CORRIDA = ['venceu', 'perdeu', 'rennen:nein']
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
 
-/** Onde o morador está agora (quem faz ronda anda; a cena usa a mesma conta). */
+/** Onde o morador está agora (rotina viva do núcleo, `npcRotina`; a cena lê a mesma conta). */
 export function posMorador(g: Game, n: NpcDef, onde?: Onde): Vec {
-  return onde?.(n.id) ?? (n.ronda ? ronda(n.ronda, g.state.t + sementeDe(n.id) % 97).pos : n.at)
+  return onde?.(n.id) ?? (g.state.interior ? n.at : npcPos(g, n.id))
 }
 
 const nomeDe = (g: Game, n: NpcDef) => g.city.speakers[n.who] ?? n.id
@@ -54,11 +54,12 @@ const conhece = (g: Game, n: NpcDef) => Boolean(n.done && g.state.flags.includes
 export function carimbos(g: Game): Carimbo[] {
   const s = g.state
   const out: Carimbo[] = []
-  if (g.city.lostItem) {
-    const devolveu = s.flags.includes('devolvido') || s.flags.includes('amiga')
-    const correu = CORRIDA.some(f => s.flags.includes(f))
-    out.push({ id: 'lena', nome: g.city.speakers.lena ?? 'Lena', cor: '#e0a020', feitos: Number(devolveu) + Number(correu), total: 2,
-      conhecido: devolveu, aberto: s.flags.includes('reencontro') && !correu })
+  // Moradores conduzidos por atividade (core/atividades): o carimbo vem do progresso da atividade.
+  for (const p of progressoAtividade(g)) {
+    const n = g.city.npcs.find(x => x.id === p.npcId)
+    const st = npcStatusAtividade(g, p.npcId)
+    out.push({ id: p.npcId, nome: n ? nomeDe(g, n) : p.titulo, cor: n?.color ?? '#e0a020', feitos: p.feitos, total: p.total,
+      conhecido: Boolean(st?.conhecido), aberto: p.aberta })
   }
   for (const n of g.city.npcs) {
     if (!n.node || !n.done) continue
@@ -88,14 +89,16 @@ export function chamados(g: Game, max = 3, onde?: Onde): Chamado[] {
   return out.sort((a, b) => a.dist - b.dist).slice(0, max)
 }
 
-/** O que o mapa desenha além do chão: moradores conhecidos, quem tem conversa aberta, lugares, estação e objetivo. */
+/** O que o mapa desenha além do chão: moradores conhecidos, quem tem conversa aberta, lugares, estação, objetivo
+ *  e o destaque do Guia (quando ativo, a marca de objetivo no mesmo ponto não se repete). */
 export function marcasDoMapa(g: Game, onde?: Onde): Marca[] {
   const s = g.state
   const seta = g.city.tuning[s.level].marker
   const out: Marca[] = []
   for (const st of g.map.stations ?? []) out.push({ at: st.at, cor: '#2b2420', tipo: 'estacao', nome: st.label })
-  if (g.city.lostItem && (s.flags.includes('devolvido') || s.flags.includes('amiga') || s.hero.skills.includes('orientacao'))) {
-    out.push({ at: s.lena, cor: '#e0a020', tipo: 'morador', nome: g.city.speakers.lena ?? 'Lena' })
+  for (const n of g.city.npcs) {
+    const st = npcStatusAtividade(g, n.id)
+    if (st?.visivelNoMapa) out.push({ at: npcPos(g, n.id), cor: n.color, tipo: 'morador', nome: nomeDe(g, n) })
   }
   for (const n of g.city.npcs) {
     if (!n.node) continue
@@ -105,7 +108,10 @@ export function marcasDoMapa(g: Game, onde?: Onde): Marca[] {
     out.push({ at: posMorador(g, n, onde), cor: n.color, tipo: sabe ? (aberto ? 'aberto' : 'morador') : 'novo', nome: nomeDe(g, n) })
   }
   const op = objectivePos(g)
-  if (op && seta) out.push({ at: op, cor: '#ffcc33', tipo: 'objetivo', nome: '' })
+  const destaque = s.guideHighlight?.at
+  // O destaque foi pedido pelo jogador ao Guia: aparece em todo nível (não depende da seta de A1).
+  if (destaque) out.push({ at: { ...destaque }, cor: COR_DESTAQUE, tipo: 'destaque', nome: s.guideHighlight!.label })
+  if (op && seta && !(destaque && op.x === destaque.x && op.z === destaque.z)) out.push({ at: op, cor: '#ffcc33', tipo: 'objetivo', nome: '' })
   return out
 }
 
