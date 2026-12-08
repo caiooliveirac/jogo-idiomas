@@ -48,7 +48,7 @@ function cenas(n: Level): Dialog {
     choices: [
       { // errada: dizer que o livro está na rua; reformula com a forma certa (الكتاب على الترابيزة في الأوضة.)
         de: 'الكتاب في الشارع.', pt: por('«Il-kitāb fi š-šāriʿ.» O livro está na rua.', 'O livro está na rua.', 'O livro está na rua.'), ok: false,
-        producoes: ['الكتاب في الشارع', 'في الشارع', 'الكتاب برا', 'الكتاب في السوق'],
+        producoes: ['الكتاب في الشارع', 'في الشارع', 'الكتاب برا', 'الكتاب في السوق', 'el kitab fi el sharea', 'fel sharea'],
         reply: [
           diz('amira', {
             A1: ['لأ يا حبيبي، مش في الشارع! جوه.', '«Laʾ ya ḥabībi, miš fi š-šāriʿ! Guwwa.» Não, meu querido, não está na rua! Está lá dentro.'],
@@ -78,6 +78,7 @@ function cenas(n: Level): Dialog {
           'على الترابيزة جوه الأوضة',
           'على الترابيزة هنا في الأوضة',
           'الكتاب على الترابيزة يا أميرة',
+          'el kitab ala el tarabeza fel oda', 'el kitab ala el tarabeza', 'ala el tarabeza', 'fel oda',
         ],
         next: 'amira_oda_diyafa',
         reply: [diz('amira', {
@@ -88,7 +89,7 @@ function cenas(n: Level): Dialog {
       },
       { // curiosidade: as lanternas (فوانيس) que a Amira faz no Largo do Khan
         de: 'الفانوس ده بتاعك؟', pt: por('«Il-fānūs da bitāʿik?» Esta lanterna é sua?', 'Esta lanterna é sua?', 'Esta lanterna é sua?'), ok: true, info: true,
-        producoes: ['الفانوس ده بتاعك', 'الفانوس ده بتاعك؟', 'إيه الفانوس ده', 'الفانوس ده إيه'],
+        producoes: ['الفانوس ده بتاعك', 'الفانوس ده بتاعك؟', 'إيه الفانوس ده', 'الفانوس ده إيه', 'el fanoos da betaek', 'eh el fanoos da'],
         reply: [diz('amira', {
           A1: ['أيوه! أنا بعمل فوانيس هنا في الخان.', '«Aywa! Ana baʿmil fawānīs hina fi l-xān.» Sim! Eu faço lanternas aqui no Khan.'],
           A2: ['أيوه، ده شغلي! أنا بعمل فوانيس نحاس هنا في ساحة الخان.', 'Sim, é o meu trabalho! Eu faço lanternas de cobre aqui no Largo do Khan.'],
@@ -104,9 +105,9 @@ function cenas(n: Level): Dialog {
     curriculo: ['arz.can.visitar-e-convidar', 'arz.can.oferecer-e-aceitar'],
     lines: [
       diz('amira', {
-        A1: ['اتفضل يا حبيبي! نورت الأوضة.', '«Itfaḍḍal ya ḥabībi! Nawwart il-ʾōḍa.» Entre, meu querido! Você iluminou a sala.'],
-        A2: ['اتفضل يا حبيبي، اقعد! نورت الأوضة والله.', 'Entre, meu querido, sente-se! Você iluminou a sala, de verdade.'],
-        B1: ['اتفضل يا حبيبي، اقعد واستريح شوية! نورت الأوضة وساحة الخان كلها.', 'Entre, meu querido, sente-se e descanse um pouco! Você iluminou a sala e o Largo do Khan inteiro.'],
+        A1: ['اتفضل يا حبيبي! نورت الأوضة.', '«Itfaḍḍal ya ḥabībi! Nawwart il-ʾōḍa.» Entre, meu querido! Que bom que você veio.'],
+        A2: ['اتفضل يا حبيبي، اقعد! نورت الأوضة والله.', 'Entre, meu querido, sente-se! Que bom que você veio, de verdade.'],
+        B1: ['اتفضل يا حبيبي، اقعد واستريح شوية! نورت الأوضة وساحة الخان كلها.', 'Entre, meu querido, sente-se e descanse um pouco! Que bom que você veio ao Largo do Khan.'],
       }),
       diz('amira', {
         A1: ['آسفة، مفيش قهوة. تشرب إيه؟ شاي ولا مية؟', '«Āsfa, mafīš ʾahwa. Tišrab ʾē? Šāy wala mayya?» Desculpe, não tem café. O que você bebe? Chá ou água?'],
@@ -116,8 +117,8 @@ function cenas(n: Level): Dialog {
     ],
     choices: [
       { // errada: pedir café depois de ela dizer que acabou; reformula com a forma certa
-        de: 'عايز قهوة، لو سمحت.', pt: por('«ʿĀyiz ʾahwa, law samaḥt.» Quero café, por favor.', 'Quero café, por favor.', 'Quero café, por favor.'), ok: false,
-        producoes: ['عايز قهوة', 'عايزة قهوة', 'قهوة لو سمحت', 'عايز قهوة لو سمحت', 'عايز قهوة، لو سمحتي'],
+        de: 'عايز قهوة، لو سمحتي.', pt: por('«ʿĀyiz ʾahwa, law samaḥti.» Quero café, por favor.', 'Quero café, por favor.', 'Quero café, por favor.'), ok: false,
+        producoes: ['عايز قهوة', 'عايزة قهوة', 'قهوة لو سمحت', 'عايز قهوة لو سمحت', 'عايز قهوة، لو سمحتي', 'ayez ahwa', 'ayza ahwa', 'ahwa law samahti'],
         reply: [
           diz('amira', {
             A1: ['مفيش قهوة هنا يا حبيبي! عندي شاي ومية.', '«Mafīš ʾahwa hina ya ḥabībi! ʿAndi šāy w-mayya.» Não tem café aqui, meu querido! Tenho chá e água.'],
@@ -156,24 +157,26 @@ function cenas(n: Level): Dialog {
           'عايزة مية لو سمحتي',
           'مية لو سمحتي',
           'مية لو سمحت',
+          'mafish moshkela', 'mafish moshkela shay law samahti', 'ayez shay', 'ayza shay',
+          'ayez mayya', 'mayya law samahti',
         ],
-        set: ['amira:oda'], reward: { xp: 10, friend: 'Amira', stat: { cultura: 1 } }, effect: 'fechar',
+        set: ['amira:oda'], rewardOnce: 'amira:oda', reward: { xp: 10, friend: 'Amira', stat: { cultura: 1 } }, effect: 'fechar',
         reply: [
           diz('amira', {
-            A1: ['شكرا يا حبيبي! اتفضل الشاي السخن.', '«Šukran ya ḥabībi! Itfaḍḍal iš-šāy is-suxun.» Obrigada, meu querido! Aqui está o chá quente.'],
-            A2: ['شكرا يا حبيبي! أنا مبسوطة أوي، اتفضل الشاي السخن.', 'Obrigada, meu querido! Estou muito feliz, aqui está o chá quente.'],
-            B1: ['شكرا يا حبيبي على الكتاب! أنا مبسوطة أوي بزيارتك، اتفضل الشاي السخن بالنعناع.', 'Obrigada, meu querido, pelo livro! Estou muito feliz com a sua visita, aqui está o chá quente com hortelã.'],
+            A1: ['شكرا يا حبيبي! اتفضل.', '«Šukran ya ḥabībi! Itfaḍḍal.» Obrigada, meu querido! Fique à vontade.'],
+            A2: ['شكرا يا حبيبي! أنا مبسوطة أوي، اتفضل يا حبيبي.', 'Obrigada, meu querido! Estou muito feliz, fique à vontade.'],
+            B1: ['شكرا يا حبيبي! أنا مبسوطة أوي بزيارتك، اتفضل واستريح شوية.', 'Obrigada, meu querido! Estou muito feliz com a sua visita, fique à vontade e descanse um pouco.'],
           }),
           diz('amira', {
-            A1: ['نورت الأوضة! تعالى تاني، مع السلامة!', '«Nawwart il-ʾōḍa! Taʿāla tāni, maʿa s-salāma!» Você iluminou a sala! Venha de novo, vá em paz!'],
-            A2: ['نورت الأوضة يا حبيبي! تعالى تاني أي وقت، مع السلامة!', 'Você iluminou a sala, meu querido! Venha de novo qualquer hora, vá em paz!'],
-            B1: ['نورت الأوضة وساحة الخان يا حبيبي! تعالى تاني أي وقت، باب الأوضة مفتوح، مع السلامة!', 'Você iluminou a sala e o Largo do Khan, meu querido! Venha de novo qualquer hora, a porta da sala está aberta, vá em paz!'],
+            A1: ['نورت الأوضة! تعالى تاني، مع السلامة!', '«Nawwart il-ʾōḍa! Taʿāla tāni, maʿa s-salāma!» Que bom que você veio! Venha de novo, vá em paz!'],
+            A2: ['نورت الأوضة يا حبيبي! تعالى تاني أي وقت، مع السلامة!', 'Que bom que você veio, meu querido! Venha de novo qualquer hora, vá em paz!'],
+            B1: ['نورت الأوضة وساحة الخان يا حبيبي! تعالى تاني أي وقت، باب الأوضة مفتوح، مع السلامة!', 'Que bom que você veio ao Largo do Khan, meu querido! Venha de novo qualquer hora, a porta da sala está aberta, vá em paz!'],
           }),
         ],
       },
       { // curiosidade: como é o movimento no Largo do Khan ao longo do dia
         de: 'ساحة الخان هادية؟', pt: por('«Sāḥit il-xān hadya?» O Largo do Khan é tranquilo?', 'O Largo do Khan é tranquilo?', 'O Largo do Khan é tranquilo?'), ok: true, info: true,
-        producoes: ['ساحة الخان هادية', 'ساحة الخان هادية؟', 'الساحة هادية', 'المكان هادي', 'الخان هادي'],
+        producoes: ['ساحة الخان هادية', 'ساحة الخان هادية؟', 'الساحة هادية', 'المكان هادي', 'الخان هادي', 'sahet el khan hadya', 'el khan hadi'],
         reply: [diz('amira', {
           A1: ['الصبح هادية وجميلة. بالليل بتبقى زحمة شوية.', '«Iṣ-ṣubḥ hadya w-gamīla. Bil-lēl bitibʾa zaḥma šuwayya.» De manhã é tranquila e bonita. À noite fica um pouco movimentada.'],
           A2: ['الصبح ساحة الخان هادية وجميلة أوي. بالليل بتبقى زحمة شوية بالناس.', 'De manhã o Largo do Khan é tranquilo e muito bonito. À noite fica um pouco movimentado com gente.'],

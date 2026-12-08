@@ -12,7 +12,7 @@
 // feminino da Amira; progressão A1→A2→B1; consequências (ciclo mútuo omar↔amira + hoda:kushari + zeinab:sabil); runBot
 // inalterado. Sem navegador, sem API paga.
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS } from '../content/curriculo/index.ts'
 import { FICHAS } from '../content/conversa/index.ts'
@@ -32,6 +32,7 @@ import { ahwaSayyidInterior } from '../content/cairo-interiores.ts'
 import { cairoMapa } from '../content/cairo-mapa.ts'
 import { cairo } from '../content/cairo.ts'
 import { rpg } from '../content/rpg.ts'
+import { world } from '../content/world.ts'
 import { cobertura, conferirNorte, fragmentosDoItem, textoComparavel, trechosDaCidade } from './curriculo.ts'
 import { newGame, sayFree, step, type Game } from './game.ts'
 import { runBot } from './bot.ts'
@@ -103,6 +104,8 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
       expect(n.at, m.id).toEqual(m.at)
       expect(n.modelo, m.id).toBe(m.modelo)
       expect(n.curriculo?.length, m.id).toBeGreaterThan(0)
+      expect(n.role, m.id).toBeTruthy()
+      expect(n.summary?.length, m.id).toBeGreaterThan(40)
       expect(n.capitulos, m.id).toBeUndefined()
       expect(cairo.speakers[m.id], m.id).toBeTruthy()
       expect(cairo.memoria, m.id).toContain(`${m.id}:`)
@@ -112,7 +115,14 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
   it('os 8 moradores anteriores estão inalterados (hash SHA-256 de npcs, speakers, elenco e das 8 cenas)', () => {
     const e = elenco as Record<string, unknown>
     const obj = {
-      npcs: cairo.npcs.slice(0, 8),
+      // #715 (main) acrescenta apenas metadados de ficha a Zeinab e Hoda.
+      // O hash de identidade/cena continua o da base da missão; os metadados
+      // de #715 são conferidos separadamente na prova de compatibilidade.
+      npcs: cairo.npcs.slice(0, 8).map(n => {
+        if (n.id !== 'zeinab' && n.id !== 'hoda') return n
+        const { role: _role, summary: _summary, ...original } = n
+        return original
+      }),
       speakers: ANTIGOS.map(i => cairo.speakers[i]),
       elenco: ANTIGOS.map(i => e[i]),
       cenas: [AHWA, MINEN, SHANTA, SOUK, RAQAM, SAYDALIYYA, SABIL, KUSHARI],
@@ -121,6 +131,37 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
     for (const arq of ['cairo-ahwa.ts', 'cairo-minen.ts', 'cairo-shanta.ts', 'cairo-souk.ts', 'cairo-raqam.ts', 'cairo-saydaliyya.ts', 'cairo-sabil.ts', 'cairo-kushari.ts'])
       expect(readFileSync(new URL(`../content/${arq}`, import.meta.url), 'utf8'), arq).not.toMatch(/(?<![a-z])(omar|amira)(?![a-z])|عمر|أميرة/i)
   })
+
+  // A base de integração da #627 antecede #620/#715. A mesma suíte
+  // executa este contrato quando os módulos chegam com a main, sem stub.
+  it.skipIf(!existsSync(new URL('./pacote-cidade.ts', import.meta.url)) ||
+    !existsSync(new URL('./conversa/ficha-derivada.ts', import.meta.url)))(
+    'pacote portável preserva os dez moradores e produz fichas próprias (#620/#715)', async () => {
+      const pacotePath = './pacote-cidade.ts'
+      const fichaPath = './conversa/ficha-derivada.ts'
+      const { pacoteDe, validarPacoteCidade, preservarEmNovaVisita } = await import(/* @vite-ignore */ pacotePath)
+      const { fichaDerivada } = await import(/* @vite-ignore */ fichaPath)
+      const pacote = pacoteDe(cairo, cairoMapa)
+      expect(pacote.id).toBe('cairo')
+      expect(pacote.idioma).toMatchObject({ lang: 'arz', escrita: 'arabe', direcao: 'rtl' })
+      expect(pacote.elenco.npcs).toEqual(cairo.npcs)
+      expect(pacote.elenco.rotinas).toHaveLength(10)
+      expect(validarPacoteCidade('cairo', world.cities.cairo, world, rpg)).toEqual([])
+      const prefixos = [...ANTIGOS, ...NOVOS.map(m => m.id)].map(id => id + ':')
+      expect(preservarEmNovaVisita(cairo).flags).toEqual(prefixos)
+      expect(pacote.cultura.preservarEmNovaVisita.flags).toEqual(prefixos)
+      for (const m of NOVOS) {
+        const npc = cairo.npcs.find(n => n.id === m.id)!
+        const f = fichaDerivada(cairo, npc)
+        expect(f).toMatchObject({ id: m.id, nome: cairo.speakers[m.id], cidade: 'cairo', lang: 'arz', derivada: true })
+        expect(f.quem).toContain(npc.role)
+        expect(f.quem).toContain(npc.summary?.replace(/\.$/, ''))
+        expect(f.quem).not.toContain('Mora em Cairo')
+        expect(f.fatos.length).toBeGreaterThan(1)
+        expect(f.local.saudacao[0].rom).toBeTruthy()
+        expect(f.local.saudacao[0].pt).not.toContain('«')
+      }
+    })
 
   it('só o eixo npcs muda: tirar os 2 novos devolve npcs = 8 e os demais eixos idênticos', () => {
     const novos = new Set<string>(NOVOS.map(m => m.id))
@@ -176,8 +217,11 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
     for (const m of NOVOS) {
       const p = m.at
       expect(isBlocked(cairoMapa, p), m.id).toBe(false)
-      for (const [dx, dz] of [[0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8]])
-        expect(isBlocked(cairoMapa, { x: p.x + dx, z: p.z + dz }), `${m.id} ${dx},${dz}`).toBe(false)
+      for (let i = 0; i < 32; i++) {
+        const ang = i * 2 * Math.PI / 32
+        const q = { x: p.x + 0.8 * Math.cos(ang), z: p.z + 0.8 * Math.sin(ang) }
+        expect(isBlocked(cairoMapa, q), `${m.id} folga angular ${i}`).toBe(false)
+      }
       const rota = walkingRoute(cairoMapa, start, p)
       expect(dist(rota[rota.length - 1], p), m.id).toBeLessThan(0.25)
       for (const q of rota) expect(isBlocked(cairoMapa, q), `${m.id} passa em ${q.x},${q.z}`).toBe(false)
@@ -417,6 +461,36 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
     }
   })
 
+  it('transliteração latina simples funciona nas três intenções; português não escolhe nem ganha evidência', () => {
+    const casos = [
+      { npc: 'omar', no: 'omar_taksi', certa: 'ayez arooh el mahatta', errada: 'ayez koshari', info: 'el tazkara bekam', pt: 'quero ir à estação' },
+      { npc: 'omar', no: 'omar_taksi_yom', certa: 'kol yom bas7a badri', errada: 'el saa kam', info: 'el atr biyrooh fein', pt: 'todo dia acordo cedo' },
+      { npc: 'amira', no: 'amira_oda', certa: 'el kitab ala el tarabeza fel oda', errada: 'fel sharea', info: 'eh el fanoos da', pt: 'o livro está na mesa' },
+      { npc: 'amira', no: 'amira_oda_diyafa', certa: 'ayez mayya', errada: 'ayez ahwa', info: 'sahet el khan hadya', pt: 'quero água por favor' },
+    ]
+    for (const nivel of LEVELS) for (const c of casos) {
+      for (const tipo of ['certa', 'errada', 'info', 'pt'] as const) {
+        const g = noNo(nivel, c.npc, c.no)
+        const r = sayFree(g, c[tipo])
+        const recebido = !r ? 'pt' : !r.ok ? 'errada' : r.info ? 'info' : 'certa'
+        expect(recebido, `${nivel} ${c.no}: ${c[tipo]}`).toBe(tipo)
+      }
+    }
+  })
+
+  it('aceitar água não produz uma resposta servindo chá; a recompensa é única por morador', () => {
+    for (const n of LEVELS) {
+      const g = noNo(n, 'amira', 'amira_oda_diyafa')
+      const r = sayFree(g, 'عايز مية')
+      expect(r?.ok).toBe(true)
+      expect(r?.reply?.map(l => l.de).join(' ')).not.toContain('الشاي')
+      for (const m of NOVOS) {
+        const c = m.cenas[n][m.node2].choices.find(c => c.ok && !c.info)!
+        expect(c.rewardOnce).toBe(m.done)
+      }
+    }
+  })
+
   it('sayFree adversarial nos 3 níveis: respostas espontâneas naturais caem na escolha certa sem colisão', () => {
     const tipo = (c: Choice | null) => (!c ? 'nada' : !c.ok ? 'errada' : c.info ? 'info' : 'certa')
     const CASOS: { npc: string; no: string; frases: [string, 'certa' | 'errada' | 'info'][] }[] = [
@@ -479,7 +553,7 @@ const DICIONARIO: Record<string, string> = {
   'أيوه': 'aywa', 'شكرا': 'šukran', 'لقيته': 'laʾētu', 'الفانوس': 'il-fānūs', 'ده': 'da', 'بتاعك': 'bitāʿik', 'بعمل': 'baʿmil', 'فوانيس': 'fawānīs', 'الخان': 'l-xān',
   // visitar, convidar, oferecer e aceitar (Módulos 8.2 / 9.1)
   'اتفضل': 'itfaḍḍal', 'نورت': 'nawwart', 'آسفة': 'āsfa', 'مفيش': 'mafīš', 'تشرب': 'tišrab', 'ولا': 'wala', 'مية': 'mayya',
-  'مشكلة': 'muškila', 'اتفضلي': 'itfaḍḍali', 'الشاي': 'iš-šāy', 'السخن': 'is-suxun', 'سخن': 'suxun', 'تعالى': 'taʿāla',
+  'مشكلة': 'muškila', 'اتفضلي': 'itfaḍḍali', 'سخن': 'suxun', 'تعالى': 'taʿāla',
   'ساحة': 'sāḥit', 'هادية': 'hadya', 'بالليل': 'bil-lēl', 'بتبقى': 'bitibʾa', 'زحمة': 'zaḥma', 'شوية': 'šuwayya',
   // consequências
   'كلت': 'kalt', 'عند': 'ʿand', 'بتاعها': 'bitāʿha', 'زرت': 'zurt', 'بتاعتها': 'bitāʿitha', 'جميلة': 'gamīla',

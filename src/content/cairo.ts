@@ -52,10 +52,10 @@ export const cairo: CityContent = {
     { id: 'hoda', curriculo: ['arz.can.pedir-comida', 'arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh'], who: 'hoda', at: { x: 3.2, z: 3 }, node: 'hoda_kushari', done: 'hoda:kushari', color: '#6a4a3a', modelo: 'keller' },
     // #628: 9º morador, o Omar (motorista de táxi e passagens de trem) na calçada oeste do Suq al-Sagha, perto da
     // entrada sul junto à estação Masr. Corpo base_m (homem adulto, distinto dos outros 8).
-    { id: 'omar', curriculo: ['arz.can.pedir-servico', 'arz.gram.futuro-ha', 'arz.can.falar-de-habitos', 'arz.gram.bi-presente'], who: 'omar', at: { x: 20.3, z: 21 }, node: 'omar_taksi', done: 'omar:taksi', color: '#4a5a6a', modelo: 'base_m' },
+    { id: 'omar', role: 'Motorista de táxi e vendedor de passagens', summary: 'Fica perto do arco sul do Suq al-Sagha; chama o visitante de ya basha, começa cedo e conhece os trajetos até a estação Masr.', curriculo: ['arz.can.pedir-servico', 'arz.gram.futuro-ha', 'arz.can.falar-de-habitos', 'arz.gram.bi-presente'], who: 'omar', at: { x: 20.3, z: 21 }, node: 'omar_taksi', done: 'omar:taksi', color: '#4a5a6a', modelo: 'base_m' },
     // #628: 10ª moradora, a Amira (artesã de lanternas) na calçada norte do Largo do Khan. Corpo fig_turista (mulher
     // adulta, distinto dos outros 9); fecha o Cairo em 10 corpos distintos (5 homens e 5 mulheres).
-    { id: 'amira', curriculo: ['arz.can.localizar-na-casa', 'arz.can.visitar-e-convidar', 'arz.can.oferecer-e-aceitar'], who: 'amira', at: { x: 34, z: -49.5 }, node: 'amira_oda', done: 'amira:oda', color: '#7a5a6a', modelo: 'fig_turista' },
+    { id: 'amira', role: 'Artesã de lanternas', summary: 'Trabalha na calçada norte do Largo do Khan, faz lanternas de cobre, recebe visitas com carinho e oferece chá ou água; é amiga de Zeinab.', curriculo: ['arz.can.localizar-na-casa', 'arz.can.visitar-e-convidar', 'arz.can.oferecer-e-aceitar'], who: 'amira', at: { x: 34, z: -49.5 }, node: 'amira_oda', done: 'amira:oda', color: '#7a5a6a', modelo: 'fig_turista' },
   ],
   speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek', zeinab: 'Zeinab', hoda: 'Hoda', omar: 'Omar', amira: 'Amira' },
   memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:', 'omar:', 'amira:'],
