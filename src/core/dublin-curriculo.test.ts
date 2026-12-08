@@ -144,7 +144,7 @@ describe('currículo de inglês A1–B1 (Dublin)', () => {
     expect(cefr[9].id).toBe('en.licao.cefr-cv-2020-10')
 
     const lexLicao = ls.find(l => l.id === 'en.licao.jogo-dublin-00')
-    expect(lexLicao?.itens).toHaveLength(16)
+    expect(lexLicao?.itens).toHaveLength(21)
 
     expect(progressoLicoes(curriculoEn, {}).proxima).toBe(cefr[0].id)
     const p = progressoLicoes(curriculoEn, Object.fromEntries(cefr[0].itens.map(id => [id, 'recuperado' as const])))
@@ -242,12 +242,12 @@ describe('suporte EN no núcleo, escrita, prompt e conversa local', () => {
     const rPed0 = localEn('Could I get a cup of tea, please?', 0)
     expect(rPed0.acao).toBe('oferecer_item')
     expect(rPed0.item).toBe('tea')
-    expect(rPed0.fala[0].orig).toMatch(/^Sure! Here's /)
+    expect(rPed0.fala[0].orig).toMatch(/^Here you go: /)
 
     const rPed1 = localEn('Id like Irish stew please', 1)
     expect(rPed1.acao).toBe('oferecer_item')
     expect(rPed1.item).toBe('irish-stew')
-    expect(rPed1.fala[0].orig).toMatch(/^Here you go, /)
+    expect(rPed1.fala[0].orig).toMatch(/^Here you go: /)
 
     const rPedCheers = localEn('A cup of tea, cheers', 0)
     expect(rPedCheers.acao).toBe('oferecer_item')
@@ -259,14 +259,14 @@ describe('suporte EN no núcleo, escrita, prompt e conversa local', () => {
 
     // Pergunta de objeto (singular vs plural)
     const rObjSing = localEn("What's a suitcase?")
-    expect(rObjSing.fala[0].orig).toBe("That's a suitcase.")
+    expect(rObjSing.fala[0].orig).toBe('This is a suitcase.')
     expect(rObjSing.ensino).toHaveLength(1)
 
     const rObjPl = localEn('What are fresh vegetables?')
-    expect(rObjPl.fala[0].orig).toBe('Those are fresh vegetables.')
+    expect(rObjPl.fala[0].orig).toBe('These are fresh vegetables.')
 
     const rObjHow = localEn('How do you say Irish stew?')
-    expect(rObjHow.fala[0].orig).toBe("That's Irish stew.")
+    expect(rObjHow.fala[0].orig).toBe('This is Irish stew.')
 
     // Não entendi (com e sem apóstrofo; Sorry/Pardon curtos)
     for (const n of ["I don't understand", 'I dont understand', 'Sorry?', 'Pardon?', 'Again please', 'Slower please']) {
