@@ -132,7 +132,7 @@ describe('Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000)'
     expect(md.npcs).toBeGreaterThanOrEqual(9)
     expect(md.missoes).toBe(4) // #520/#763: fios kara, matsuri, michi e shiki no caderno (o mapa não mudou)
     expect(m.estilo).toBe('japao')
-    expect(m.water).toEqual([])
+    expect(m.water).toBeUndefined()
   })
 
   it('o traçado antigo continua idêntico e na mesma ordem', () => {
@@ -147,7 +147,7 @@ describe('Kyoto · rua do templo: área caminhável (lotes 6880, 11332 e 15000)'
       { x: 9, z: -5, kind: 'arvore', r: 0.8 },
       { x: -4, z: -6, kind: 'banco' },
     ])
-    expect(m.anchors).toEqual({ start: { x: -24, z: 2 }, hug: { x: 14, z: 6 }, lena: { x: 0, z: 4 }, lenaWait: { x: 0, z: 4 }, decoys: [], clumps: [] })
+    expect(m.anchors).toEqual({ start: { x: -24, z: 2 }, lookAt: { x: 14, z: 6 } })
     expect(m.stations).toEqual([{ id: 'kyoto', at: { x: -27, z: 2 }, label: '京都駅' }])
     expect(m.labels.slice(0, 4).map(l => l.text)).toEqual(['お寺 · templo', 'はるとの こうぼう · oficina do Haruto', 'たなかの おちゃや · casa de chá', '京都駅 · estação'])
     expect(m.interiors).toEqual([chayaInterior])

@@ -4,13 +4,13 @@ import { baseDoRelogio } from './core/tempo.ts'
 import { world } from './content/world.ts'
 import { DISCOVERIES } from './content/descobertas/index.ts'
 import { ORDERS } from './content/encomendas/index.ts'
-import { stationPanel } from './ui/trem.ts'
+import { resetStationPanel, stationPanel } from './ui/trem.ts'
 import {
   CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, consultWord, useGloss, saveWordInGame, navigateToReference,
   newGame, npcPos, nudge, setNpcFocus, setTarget, walkTo, step, grab, TALK_RADIUS, type Game,
 } from './core/game.ts'
 import { emptyDiary } from './core/diario.ts'
-import { dist } from './core/map.ts'
+import { dist, distToPath } from './core/map.ts'
 import {
   activeDiscoveryDestination, activeDiscoveryPointInCity, discoveryPointPosition, discoveryTargetPosition,
   discoveryRewardFlags, nearbyDiscoveryArrival, nearbyDiscoveryPoint,
@@ -28,10 +28,21 @@ import {
 import { botTick } from './core/bot.ts'
 import { LEVELS, type Level } from './core/types.ts'
 import { bindStreetPointer } from './render/input.ts'
-import { createView } from './render/scene.ts'
+import { criarRenderer, createView, type View } from './render/scene.ts'
+import { estatisticasReducaoTexturas, evictarModelos } from './render/modelo.ts'
+import { selecionarPerfilAssets } from './render/perfis-bridge.ts'
+import { createMedicaoMobile, type RelatorioPerfMobile } from './ui/medicao-bridge.ts'
+import { novaAcao } from './core/acao.ts'
+import { createViagem, type CenaMontada } from './ui/viagem.ts'
+import { createTransicao } from './ui/transicao.ts'
+import { dicasPara, dicaSalva, proximaDica, salvarPalavraDaDica } from './core/dicas-estacao.ts'
+import { DICAS_ESTACAO, ESTACOES } from './content/dicas-estacao.ts'
+import type { Vec } from './core/types.ts'
 import { acoesHeroi } from './ui/acoes-heroi.ts'
+import { estilosAndar } from './content/elenco.ts'
 import { createHud, startScreen } from './ui/hud.ts'
-import { lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
+import { subtituloDaCidade } from './core/pacote-cidade.ts'
+import { dueWords, lookup, mergeVocab, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
 import { normalizeHero } from './core/rpg.ts'
@@ -41,18 +52,29 @@ import { createPainel } from './ui/painel.ts'
 import './ui/painel.css'
 import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
-import { curriculoDe } from './content/curriculo/index.ts'
+import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
+import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
-import { moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
-import { criarConversaLivre } from './ui/conversa-livre.ts'
-import { aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
+import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
+import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
+import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
+import { instanteDaEdicao } from './core/save-conta.ts'
+import { criarVozNpc } from './ui/voz-npc.ts'
+import { criarProgresso } from './ui/progresso.ts'
+import './ui/progresso.css'
+import { langDisplayName } from './ui/direcao-texto.ts'
+import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
+import { enredoDoMorador } from './core/conversa/enredo.ts'
+import { cenaPendente, fecharCenaPelaConversa } from './core/conversa/cena.ts'
+import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
-import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
+import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, onAudioMute, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
-  highlightedChallengeIds, nextPendingChallenge,
+  highlightedChallengeIds, memoriaCidade, nextPendingChallenge,
   priorities, questEvidence, resetCityVisit, suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
@@ -60,11 +82,17 @@ import { createPratica, renderResumoListaHtml } from './ui/pratica.ts'
 import { filaPratica, progressoLista, registrarPratica, type ListaAlvo } from './core/lista-alvo.ts'
 import { carregarLista, temLista } from './ui/lista-alvo-carregar.ts'
 import { renderCityBoardHtml, renderEvidenceCard, renderForecastCard, type CityBoardFilterMode } from './ui/missao.ts'
-import { createGuideController, type GuideTab } from './ui/guia.ts'
+import { createGuideController, fabBadgeText, npcLimitsOf, npcProfessionOf, type GuideTab } from './ui/guia.ts'
+import { type GuideHighlight, type GuideHighlightOpts } from './ui/guia-destaque.ts'
+import { applyGuideHighlight as applyCoreGuideHighlight, askNpcOutOfQuest } from './core/game.ts'
+import { GUIDE_HIGHLIGHT_OBJECT_KINDS, suggestedQuestions as sugestoesDoMorador, type GuideHighlight as CoreGuideHighlight, type GuideHighlightObjectKind } from './core/conhecimento.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
 import { memoryStorage } from './ui/memoria.ts'
+import { CHAVES_DADOS_LOCAIS, gravarPreferenciasLocais, lerPreferenciasLocais, observarPreferenciasLocais } from './ui/dados-locais.ts'
+import { lerAmbienteApp, type AmbienteApp } from './ui/app-ambiente.ts'
+import { perfilLeve } from './render/gpu.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
 
 // Guarda contra eventual Service Worker residual sob /jogo/ (nunca toca em SW da raiz /).
@@ -78,17 +106,40 @@ if ('serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrati
 
 const params = new URLSearchParams(location.search)
 const bot = params.get('bot') === '1'
+const pre = params.get('nivel') as Level | null
 const canvas = document.querySelector('#cena') as HTMLCanvasElement
 const ref: { current: Game | null } = { current: null }
+// App Apple (#657): antes de qualquer leitura, devolve ao armazenamento do navegador o que o espelho nativo guardou
+// (o WebKit pode limpar o armazenamento entre atualizações). Na web, `__JOGO_DADOS_INICIAIS__` não existe.
 const storage = memoryStorage(bot, () => localStorage)
+storage.hidratar((window as { __JOGO_DADOS_INICIAIS__?: unknown }).__JOGO_DADOS_INICIAIS__ ?? null)
 let saved = storage.load()
+const stPrefs = storage.armazenamento()
+let contaRef: Conta | null = null
+let aplicandoDaConta = false
+let haviaSaveInicial = !bot && !ehSaveVazio({ v: 1, atualizadoEm: 0, memoria: saved, preferencias: lerPreferenciasLocais(stPrefs) })
+let saveAlteradoEm = bot ? 0 : (saved.ultimaSessao ?? (haviaSaveInicial ? Date.now() : 0))
+let jogadorInteragiu = false
+let cidadeAlvoDaConta: string | null = null
+let manterTelaInicial = false
+let saveRemotoPendente: SaveConta | null = null
 
 const choiceReasons = new Map<string, ChoiceReason>()
 
 const saveState = (g?: Game | null) => {
   if (bot) return
-  if (g) captureMemory(saved, g, false, choiceReasons)
+  if (g) {
+    captureMemory(saved, g, false, choiceReasons)
+    // captureMemory aproveita referências do Game; o snapshot para a conta não pode
+    // mudar a cada frame (relógio andando) sem uma gravação real.
+    saved = structuredClone(saved)
+  }
   storage.save(saved)
+  if (!aplicandoDaConta) {
+    haviaSaveInicial = true
+    saveAlteradoEm = Date.now()
+    contaRef?.saveMudou()
+  }
 }
 let finished = false
 let lastEv = 0
@@ -103,19 +154,79 @@ const persist = (g: Game) => {
   return vocabToLex(g.state.vocab, g.city.lang)
 }
 
-const cityId = (() => {
-  const q = params.get('cidade')
-  if (q && world.cities[q]) return q
+// Cidade viva agora. Troca em página (#595): `viajarPara` descarta a cena, monta a do destino e religa tudo.
+const cidadeDaUrl = (busca: URLSearchParams) => {
+  const q = busca.get('cidade')
+  return q && world.cities[q] ? q : null
+}
+let cityId = cidadeDaUrl(params) ?? (() => {
   const c = saved.hero?.city
   return !bot && c && world.cities[c] ? c : 'freiburg'
 })()
-const { content: city, map: cityMap } = world.cities[cityId]
+let { content: city, map: cityMap } = world.cities[cityId]
+// Rota jogável direta (#678): ?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1 pula a tela inicial e abre a conversa.
+const rotaConversa = bot ? null : rotaConversaDaUrl(params, fichasDaCidade(city, FICHAS[cityId], CANONICAL_KNOWLEDGE.npcs))
 document.title = city.name
 
 const cityNames = Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content.name]))
-const currentOrderProps = cityOrderProps(ORDERS, city, cityMap)
-const view = createView(canvas, cityMap, city, currentOrderProps)
-const idle = newGame(city, cityMap, 'A1')
+let currentOrderProps = cityOrderProps(ORDERS, city, cityMap)
+// Pontos das encomendas: o mesmo array (minimapa e painel guardam a referência) é refeito a cada cidade.
+const orderPoints: Vec[] = currentOrderProps.map(p => p.renderAt)
+// Uma View por cidade, um único WebGLRenderer para todas; `view` é a fachada estável que o resto do main usa.
+let activeView: View | null = null
+let cenaViva = false
+const acaoHeroiCompartilhada: View['acaoHeroi'] = { estado: novaAcao(), quadro: { altura: 0, avanco: 0, progresso: 0 }, campainhaEm: -99 }
+const view = new Proxy({} as View, {
+  get(_, k) {
+    if (k === 'acaoHeroi') return acaoHeroiCompartilhada
+    const v = activeView as unknown as Record<string | symbol, unknown> | null
+    if (!v) return () => undefined
+    const x = v[k]
+    return typeof x === 'function' ? (x as (...a: unknown[]) => unknown).bind(v) : x
+  },
+  set(_, k, value) {
+    if (activeView) (activeView as unknown as Record<string | symbol, unknown>)[k] = value
+    return true
+  },
+})
+let idle = newGame(city, cityMap, 'A1')
+let rendererUnico: View['renderer'] | null = null
+
+// Tela de transição (#595): dica da estação no idioma do destino; salvar palavra é só revisão (sem evidência).
+const dicasVistas: string[] = []
+const nivelAtual = (): Level => ref.current?.state.level ?? (saved.level as Level | undefined) ?? (pre && LEVELS.includes(pre) ? pre : 'A1')
+const vocabAtual = (): VocabStore => {
+  if (ref.current) return ref.current.state.vocab
+  saved.vocab ??= { v: 1, entries: {} }
+  return saved.vocab as VocabStore
+}
+const transicao = createTransicao({
+  container: document.querySelector('#transicao') as HTMLElement,
+  dica: lang => proximaDica(DICAS_ESTACAO, lang, nivelAtual(), dicasVistas),
+  temOutra: lang => dicasPara(DICAS_ESTACAO, lang, nivelAtual()).length > 1,
+  hasAudio: d => Boolean(d.audioLine && hasAudio(d.audioLine)),
+  ouvir: d => { if (d.audioLine) playLine(d.audioLine) },
+  salva: d => dicaSalva(vocabAtual(), d),
+  salvar: d => {
+    const store = vocabAtual()
+    const r = salvarPalavraDaDica(store, d)
+    if (r.duplicate || !r.entry) return
+    // persiste só o vocabulário (o jogo pode não existir no meio da troca); sem Evidence, sem profile
+    saved.vocab = store
+    if (!bot) {
+      storage.save(saved)
+      contaRef?.vocabMudou()
+      if (!aplicandoDaConta) { saveAlteradoEm = Date.now(); contaRef?.saveMudou() }
+    }
+  },
+  tentar: () => { void viagem.tentarDeNovo() },
+  voltar: () => { void viagem.voltar() },
+  nomeCidade: id => world.cities[id]?.content.name.split('·')[0].trim() ?? id,
+  destino: id => {
+    const c = world.cities[id]
+    return { cityId: id, cidade: c.content.name, lang: c.content.lang, estacao: ESTACOES[id]?.local, estacaoPt: ESTACOES[id]?.pt }
+  },
+})
 
 let activeOrderVocab: { order: OrderDef; stage: 'clue' | 'counter' } | null = null
 let activeDiscoveryVocab: ReturnType<typeof discoveryVocabCallbacks> | null = null
@@ -296,7 +407,100 @@ const guideCtrl = createGuideController({
     navigateToReference(g, target)
   },
   onOpen: () => stopAudio(),
+  onHighlight: (h, o) => applyGuideHighlight(h, o),
 })
+
+// ---------------------------------------------------------------------------------------------------------------
+// Destaques do Guia (#612): fonte única em `g.state.guideHighlight` (minimapa + mapa grande + anel 3D + seta + dica)
+// ---------------------------------------------------------------------------------------------------------------
+function toCoreHighlight(h: GuideHighlight): CoreGuideHighlight | null {
+  const label = h.label ?? h.place ?? h.challengeId ?? h.objectId ?? 'Destaque'
+  if (h.kind === 'mapa') return { kind: 'mapa', label, ...(h.place ? { place: h.place } : {}), ...(h.npcId ? { npcId: h.npcId } : {}), ...(h.city ? { city: h.city } : {}) }
+  if (h.kind === 'quest') return { kind: 'quest', label, ...(h.challengeId ? { challengeId: h.challengeId } : {}), ...(h.npcId ? { npcId: h.npcId } : {}) }
+  if (h.kind === 'objeto') {
+    const objectKind = GUIDE_HIGHLIGHT_OBJECT_KINDS.includes(h.objectKind as GuideHighlightObjectKind)
+      ? (h.objectKind as GuideHighlightObjectKind)
+      : undefined
+    if (!objectKind || !h.objectId) return null
+    return { kind: 'objeto', label, objectKind, objectId: h.objectId, ...(h.place ? { place: h.place } : {}) }
+  }
+  return h.selector ? { kind: 'ui', label, selector: h.selector, ...(h.panel ? { panel: h.panel } : {}) } : null
+}
+
+/** Pulsa um controle do HUD; se ele não está à vista (ou pede aba do Guia/Diário), abre o painel indicado. */
+function pulsarControle(h: GuideHighlight) {
+  let selector = h.selector
+  if (h.panel === 'diario') {
+    guideCtrl.open('diario')
+    selector = '[data-guia-tab="diario"]'
+  } else if (h.panel === 'guia') {
+    guideCtrl.open('guia')
+    selector = '.guia-mic'
+  } else {
+    const el = selector ? document.querySelector<HTMLElement>(selector) : null
+    const visivel = !!el && !el.hidden && el.getClientRects().length > 0 && !el.closest('[hidden]')
+    const dentroDoGuia = !!el && !!el.closest('#guia')
+    if (!dentroDoGuia) guideCtrl.close()
+    if (!visivel) {
+      if (h.panel === 'mapa') painel.abrirMapa()
+      else if (h.panel === 'atalhos') painel.abrirAtalhos()
+      else if (h.panel === 'missoes') showForecast()
+      else if (h.panel === 'menu' || h.panel === 'caderno') painel.abrirMenu()
+    }
+  }
+  const alvo = (selector ? document.querySelector<HTMLElement>(selector) : null)
+    ?? (h.selector ? document.querySelector<HTMLElement>(h.selector) : null)
+  if (!alvo || alvo.getClientRects().length === 0) return
+  alvo.classList.remove('guia-destaque-ui')
+  void alvo.offsetWidth
+  alvo.classList.add('guia-destaque-ui')
+  alvo.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  setTimeout(() => alvo.classList.remove('guia-destaque-ui'), 4200)
+}
+
+function applyGuideHighlight(h: GuideHighlight, o: GuideHighlightOpts = {}) {
+  const g = ref.current
+  const coreH = toCoreHighlight(h)
+  if (h.kind === 'ui') {
+    if (g && coreH) applyCoreGuideHighlight(g, coreH)
+    pulsarControle(h)
+    return
+  }
+  if (!g) return
+  guideCtrl.close()
+  if (conversa?.aberta()) document.querySelector<HTMLButtonElement>('#conversaLivre .cl-fechar')?.click()
+  if (activeInterior(g) && h.kind !== 'quest') {
+    interiorCtrl.close()
+    if (exitInterior(g)) saveState(g)
+  }
+  const st = coreH ? applyCoreGuideHighlight(g, coreH, { walk: Boolean(o.andar), orders: ORDERS, discoveries: DISCOVERIES }) : null
+  view.destaqueGuia = st?.at ?? null
+  if (h.kind === 'quest') {
+    if (h.challengeId) showForecast(h.challengeId)
+    else showCityBoard()
+    return
+  }
+  if (!st?.at) {
+    // sem ponto resolvido pelo destaque: ao menos leva até a referência
+    navigateToReference(g, { npcId: h.npcId, place: h.place, city: h.city })
+    return
+  }
+  if (h.kind === 'mapa' && o.abrirMapa) painel.abrirMapa()
+  if (h.kind === 'objeto' && o.andar) routeToStreetPoint(g, st.at)
+}
+
+/** Badge do botão flutuante: pistas e encaminhamentos pendentes no Diário da cidade. */
+const guiaFab = document.querySelector('#guiaFab') as HTMLButtonElement
+const guiaFabBadge = guiaFab.querySelector('.guiaFab-badge') as HTMLElement
+let ultimoBadge = '-'
+function atualizarBadgeGuia() {
+  const t = fabBadgeText(guideCtrl.pendingCount())
+  if (t === ultimoBadge) return
+  ultimoBadge = t
+  guiaFabBadge.textContent = t
+  guiaFabBadge.hidden = !t
+  guiaFab.setAttribute('aria-label', `Guia de ajuda (G): perguntas sobre a cidade e o jogo${t ? ` · ${t} pista${t === '1' ? '' : 's'} pendente${t === '1' ? '' : 's'} no Diário` : ''}`)
+}
 
 function focusStreetNpc(g: Game | null, npcId: string) {
   if (!g) return
@@ -550,8 +754,16 @@ const hud = createHud(ref, persist, {
   onPersist: () => saveState(ref.current),
   onOpenVocab: openVocab,
   onShowEvidence: cid => showEvidence(cid),
-  onDiaryChanged: () => { if (guideCtrl.isOpen()) guideCtrl.render() },
+  onDiaryChanged: () => { if (guideCtrl.isOpen()) guideCtrl.render(); ultimoBadge = '-' },
   onNewVisit: g => startNewVisit(g.state.level),
+  onOpenGuide: q => {
+    const g = ref.current
+    if (g) encerrarConversa(g)
+    painel.fechar()
+    if (q.trim()) guideCtrl.openWithQuery(q)
+    else guideCtrl.open('guia')
+  },
+  onHighlight: (h, o) => applyGuideHighlight(h, o),
   orders: ORDERS,
   onOpenOrder: match => orderCtrl.openOrder(match.order, match.point, match.mode),
   discoveries: DISCOVERIES,
@@ -577,9 +789,10 @@ const hud = createHud(ref, persist, {
   },
 })
 
-const currentDiscoveryPoints = DISCOVERIES
-  .filter(d => d.sourcePoint.cityId === cityId)
-  .map(d => discoveryPointPosition(d.sourcePoint, city, cityMap))
+const discoveryPointsDe = (id: string) => DISCOVERIES
+  .filter(d => d.sourcePoint.cityId === id)
+  .map(d => discoveryPointPosition(d.sourcePoint, world.cities[id].content, world.cities[id].map))
+let currentDiscoveryPoints = discoveryPointsDe(cityId)
 
 const extraMapa = (g: Game | null = ref.current) => {
   const vivos = view.moradores()
@@ -588,6 +801,7 @@ const extraMapa = (g: Game | null = ref.current) => {
     bicicleta: view.acaoHeroi.estado.estacionada?.pos ?? null,
     onde: (id: string) => vivos.find(m => m.id === id)?.pos,
     pontosDescoberta: currentDiscoveryPoints,
+    destaque: g?.state.guideHighlight?.at ? { at: g.state.guideHighlight.at, rotulo: g.state.guideHighlight.label } : null,
     destinosDescoberta: g
       ? DISCOVERIES.flatMap(d => {
           const dest = activeDiscoveryDestination(d, g.state.discoveries[d.id])
@@ -601,32 +815,273 @@ const minimap = createMinimap(
   document.querySelector('#minimapa') as HTMLCanvasElement,
   () => overlayOpen() ? null : ref.current,
   () => view.movement(0, 1),
-  currentOrderProps.map(p => p.renderAt),
+  orderPoints,
   g => extraMapa(g),
 )
+// A conta no aparelho (07/12): tudo que o jogador faz com o idioma (turno, cena, prática do Caderno, revisão)
+// entra aqui e sincroniza ao abrir o jogo, ao voltar a rede e ao sair, sem depender de abrir um morador.
+// Voz de nativo dos moradores na conversa livre (o áudio vem do servidor). O primeiro toque ou tecla do jogador
+// destrava o áudio (iPhone); desligar o som do jogo cala o morador na hora.
+const vozNpc = bot ? null : criarVozNpc({ mudo: () => muted })
+if (vozNpc) {
+  for (const gesto of ['pointerdown', 'keydown'] as const) addEventListener(gesto, () => vozNpc.destravar(), { capture: true, passive: true })
+  onAudioMute(mudo => { if (mudo) vozNpc.parar() })
+}
+const nomeAparelhoConta = navigator.userAgent.slice(0, 40)
+const lerSaveLocal = (): SaveConta => {
+  const memoria = structuredClone(saved)
+  return {
+    v: 1,
+    atualizadoEm: saveAlteradoEm,
+    aparelho: nomeAparelhoConta,
+    memoria,
+    preferencias: lerPreferenciasLocais(stPrefs),
+  }
+}
+const aplicarSaveDaConta = (saveRemoto: SaveConta, info: { mudou: boolean; origem?: string }) => {
+  if (bot || !info.mudou) return
+  const g = ref.current
+  if (g && (g.state.phase === 'dialogo' || g.state.node !== null || g.state.phase === 'regata' ||
+      overlayOpen())) {
+    // Não mudar condições, bolsa, recompensa, nível ou relógio de uma atividade em andamento.
+    saveRemotoPendente = saveRemoto
+    return
+  }
+  saveRemotoPendente = null
+  aplicandoDaConta = true
+  try {
+    saved = structuredClone(saveRemoto.memoria)
+    // Vocab é sincronizado em trilha própria, inclusive enquanto uma cena está aberta.
+    if (g) saved.vocab = mergeVocab(g.state.vocab, saved.vocab)
+    saved.lex = vocabToLex(saved.vocab)
+    haviaSaveInicial = true
+    saveAlteradoEm = instanteDaEdicao(saveRemoto)
+    storage.save(saved)
+    gravarPreferenciasLocais(stPrefs, saveRemoto.preferencias)
+    if (saveRemoto.preferencias.estiloAndar !== undefined) {
+      view.acaoHeroi.estado.estiloAndar = saveRemoto.preferencias.estiloAndar % estilosAndar.length
+    }
+  } finally {
+    aplicandoDaConta = false
+  }
+  const cidadeConta = saved.hero?.city && world.cities[saved.hero.city] ? saved.hero.city : null
+  const forcouUrl = Boolean(cidadeDaUrl(params))
+  if (!g) {
+    if (!forcouUrl && cidadeConta && cidadeConta !== cityId) {
+      if (viagem.estado() === 'carregando') {
+        cidadeAlvoDaConta = cidadeConta
+      } else {
+        manterTelaInicial = true
+        void viajarPara(cidadeConta, { push: false, daConta: true })
+      }
+    } else if (cenaViva && !(document.querySelector('#inicio') as HTMLElement).hidden) {
+      telaInicialOuJogo()
+    }
+    return
+  }
+  const emConversa = Boolean(conversa?.aberta())
+  if (!jogadorInteragiu && !forcouUrl && cidadeConta && cidadeConta !== cityId && g.state.phase === 'explorar' && !emConversa) {
+    nivelDaViagem = (saved.level as Level | undefined) ?? g.state.level
+    void viajarPara(cidadeConta, { push: false, daConta: true })
+    return
+  }
+  aplicarSaveNoJogo(g, saved, { emConversa, orders: ORDERS, discoveries: DISCOVERIES })
+  choiceReasons.clear()
+  for (const [id, reason] of Object.entries(saved.progresso[g.city.id]?.choiceReasons ?? {})) choiceReasons.set(id, reason)
+  document.body.dataset.nivel = g.state.level
+  hud.syncInitialChallenges(g)
+  lastEv = g.state.events.length
+  lastMemoryRevision = g.state.memoryRevision
+  ultimoBadge = '-'
+  atualizarBadgeGuia()
+  painel.redesenhar()
+  if (guideCtrl.isOpen()) guideCtrl.render()
+  progresso?.atualizar()
+}
+const aplicarPendenteDaConta = () => {
+  const pendente = saveRemotoPendente
+  const g = ref.current
+  if (!pendente || !g || g.state.phase === 'dialogo' || g.state.node !== null || g.state.phase === 'regata' ||
+      overlayOpen()) return
+  // O jogador pôde concluir a atividade enquanto o save esperava. Une esse resultado antes de aplicar.
+  aplicarSaveDaConta(mesclarSaveConta(lerSaveLocal(), pendente), { mudou: true })
+  contaRef?.saveAplicado()
+}
+const conta = bot ? null : criarConta({
+  vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
+  aoVocabDaConta: v => {
+    aplicandoDaConta = true
+    try {
+      saved.vocab = structuredClone(v)
+      saved.lex = vocabToLex(saved.vocab)
+      if (ref.current) {
+        ref.current.state.vocab = v
+        ref.current.state.lex = vocabToLex(v, ref.current.city.lang)
+      }
+      // Um pull de vocabulário não captura a cena, nem cria o herói de um aparelho virgem.
+      storage.save(saved)
+    } finally {
+      aplicandoDaConta = false
+    }
+  },
+  saveLocal: lerSaveLocal,
+  aoSaveDaConta: aplicarSaveDaConta,
+  aparelho: nomeAparelhoConta,
+  aoMudar: () => progresso?.atualizar(),
+})
+contaRef = conta
+if (!bot && conta) {
+  observarPreferenciasLocais(() => {
+    if (aplicandoDaConta) return
+    haviaSaveInicial = true
+    saveAlteradoEm = Date.now()
+    conta.saveMudou()
+  })
+}
+conta?.ligar(window, document)
 // Conversa livre (07/12): moradores com ficha conversam pelo servidor (Haiku 5.5); o robô segue o roteiro.
-const fichasDaCidade = FICHAS[cityId]
-const langConversa = fichasDaCidade ? Object.values(fichasDaCidade)[0].lang : ''
-const conversa = fichasDaCidade && !bot ? criarConversaLivre({
-  fichas: fichasDaCidade, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
-  nivel: () => ref.current?.state.level ?? 'A1',
-  hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
-  tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
-  dinheiro: () => ref.current?.state.hero.money ?? 0,
-  missao: () => '',
-  revisar: lang => ref.current ? revisarHoje(ref.current, lang, Date.now()) : [],
-  aoResultado: (r, ficha) => {
+// Uma por cidade visitada nesta aba (cada uma tem seu painel no body); a da cidade atual fica em `conversa`.
+let conversaQuem: string | null = null
+const conversas = new Map<string, ReturnType<typeof criarConversaLivre> | null>()
+const conversaDe = (id: string) => {
+  if (!conversas.has(id)) conversas.set(id, novaConversa(id))
+  return conversas.get(id) ?? null
+}
+const fichasCache = new Map<string, ReturnType<typeof fichasDaCidade>>()
+const fichasCompletasDaCidade = (cid: string) => {
+  if (!world.cities[cid]) return undefined
+  let cached = fichasCache.get(cid)
+  if (!cached) {
+    cached = fichasDaCidade(world.cities[cid].content, FICHAS[cid], CANONICAL_KNOWLEDGE.npcs)
+    fichasCache.set(cid, cached)
+  }
+  return cached
+}
+const cidadeIdParaLang = (l: string, cidadePreferida?: string): string | undefined => {
+  if (cidadePreferida && world.cities[cidadePreferida]) return cidadePreferida
+  return Object.entries(world.cities).find(([, c]) => c.content.lang === l)?.[0]
+}
+const idiomasSuportadosProgresso = [
+  ...new Set([
+    ...Object.values(world.cities).map(c => c.content.lang),
+    ...Object.keys(CURRICULOS).filter(l => l !== 'ar'),
+  ]),
+]
+
+const novaConversa = (id: string) => {
+  // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (o servidor monta as mesmas).
+  const fichas = fichasCompletasDaCidade(id) ?? {}
+  const langConversa = world.cities[id]?.content.lang ?? ''
+  return Object.keys(fichas).length && conta ? criarConversaLivre({
+    conta,
+    fichas, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
+    nivel: () => ref.current?.state.level ?? 'A1',
+    hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
+    tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
+    dinheiro: () => ref.current?.state.hero.money ?? 0,
+    missao: npc => {
+      const g = ref.current
+      if (!g) return ''
+      const pend = cenaPendente(g, npc)
+      if (pend) return pend.node
+      const ch = cityChallenges(g.city.id).find(c => c.contexto.npc === npc && !c.contexto.fimFlags?.some(f => g.state.flags.includes(f)))
+      if (ch) return ch.titulo
+      if (g.state.phase === 'dialogo' && g.state.talking === npc && g.state.node) return g.state.node
+      return ''
+    },
+    // O morador sabe o que já viveu com o jogador e quais objetivos a cidade declara para ele.
+    enredo: npc => (ref.current ? enredoDoMorador(ref.current, npc) : ''),
+    assuntos: npc => ref.current?.city.npcs.find(n => n.id === npc)?.curriculo?.filter(id => id.includes('.can.')) ?? [],
+    revisar: lang => ref.current ? revisarHoje(ref.current, lang, Date.now()) : [],
+    aoResultado: (r, ficha, turno) => {
+      const g = ref.current
+      if (!g) return
+      aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
+      // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
+      // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
+      // o passo pago da cena acontece sem cobrar nem entregar de novo.
+      aplicarVenda(g, r, ficha.nome)
+      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda) }) : null
+      aplicarErros(g, r, Date.now())
+      saveState(g)
+      if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
+      return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
+    },
+    aoFechar: () => {
+      conversaQuem = null
+      saveState(ref.current)
+      aplicarPendenteDaConta()
+    },
+    pararAudio: () => stopAudio(),
+    voz: vozNpc ?? undefined,
+    medir: params.get('medir') === '1',
+    // 💬 Perguntar sobre a cidade: só em cidade que já tem base canônica (as outras ganham sozinhas quando tiverem)
+    conhecimento: npc => {
+      const g = ref.current
+      if (!g || !CANONICAL_KNOWLEDGE.cities[g.city.id]) return null
+      const perfil = CANONICAL_KNOWLEDGE.npcs[npc]
+      const ficha = fichas[npc]
+      return {
+        perfil: {
+          npcName: perfil?.name ?? ficha?.nome ?? npc,
+          npcTone: perfil?.tone ?? 'morador local',
+          npcProfession: npcProfessionOf(perfil),
+          npcLimits: npcLimitsOf(perfil) ?? 'o dia a dia do lugar dele. Fora disso, encaminha para quem sabe.',
+        },
+        sugestoes: () => sugestoesDoMorador(CANONICAL_KNOWLEDGE, g.city.id, npc, g.state.flags, 4),
+        perguntar: q => {
+          const ans = askNpcOutOfQuest(g, npc, q)
+          saveState(g)
+          if (guideCtrl.isOpen()) guideCtrl.render()
+          ultimoBadge = '-'
+          return ans
+        },
+        irPara: alvo => { navigateToReference(g, alvo) },
+        abrirGuia: q => { if (q.trim()) guideCtrl.openWithQuery(q); else guideCtrl.open('guia') },
+        destacar: (h, o) => applyGuideHighlight(h, o),
+      }
+    },
+  }) : null
+}
+let conversa = conversaDe(cityId)
+// 📒 Meu progresso: o Caderno do idioma da cidade em que o herói está (entrada pelo menu principal).
+const progresso = conta ? criarProgresso({
+  raiz: document.querySelector('#progresso') as HTMLElement,
+  conta,
+  lang: () => city.lang,
+  nomeIdioma: () => langDisplayName(city.lang),
+  curriculo: () => curriculoDe(city.lang),
+  city: () => city,
+  fichas: () => FICHAS[cityId],
+  nivel: () => ref.current?.state.level ?? saved.level ?? 'A1',
+  vencidas: () => ref.current ? dueWords(ref.current.state.vocab, { lang: city.lang, now: Date.now(), limit: 30 }) : [],
+  agora: Date.now,
+  aoPraticar: (evs, r, sit) => {
     const g = ref.current
     if (!g) return
-    aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
-    aplicarVenda(g, r, ficha.nome)
-    aplicarErros(g, r, Date.now())
+    const pratLang = evs[0] ? langDe(evs[0]) : city.lang
+    // A prática alimenta a mesma revisão espaçada e o mesmo perfil do jogo (ponte.ts): nada paralelo.
+    aplicarEvidencias(g, evs, curriculoDe(pratLang)?.itens ?? [], Date.now())
+    if (r.veredito === 'nao-reconheci' && sit.aceitas[0]) aplicarErroDePratica(g, { lang: pratLang, termo: sit.aceitas[0].orig, pt: sit.aceitas[0].pt, item: sit.alvo }, Date.now())
     saveState(g)
   },
-  aoFechar: () => saveState(ref.current),
-  vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
-  aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } },
+  idiomasSuportados: () => idiomasSuportadosProgresso,
+  nomeIdiomaPorLang: l => langDisplayName(l),
+  curriculoPorLang: l => curriculoDe(l),
+  cityPorLang: (l, cidadePreferida) => {
+    const cid = cidadeIdParaLang(l, cidadePreferida)
+    return cid ? world.cities[cid]?.content : undefined
+  },
+  fichasPorLang: (l, cidadePreferida) => {
+    const cid = cidadeIdParaLang(l, cidadePreferida)
+    return cid ? fichasCompletasDaCidade(cid) : undefined
+  },
+  temAudio: l => hasAudio(l),
+  tocar: l => { playLine(l) },
+  irAteMorador: npcId => { if (!ref.current || !city.npcs.some(n => n.id === npcId)) return false; focusStreetNpc(ref.current, npcId); return true },
 }) : null
+;(window as unknown as { progresso?: typeof progresso }).progresso = progresso
+;(document.querySelector('#progressoBtn') as HTMLButtonElement).onclick = () => { painel.fechar(); progresso?.abrir() }
 ;(window as unknown as { conversaLivre?: typeof conversa }).conversaLivre = conversa
 const keys = new Set<string>()
 // Lista-alvo do nível (core/lista-alvo.ts): carregada sob demanda na 1ª vez que o caderno abre.
@@ -638,19 +1093,27 @@ function listaDe(lang: string): ListaAlvo | null {
   return l && l !== 'carregando' ? l : null
 }
 const praticaEl = document.querySelector('#pratica-painel') as HTMLElement
+const praticas: Record<string, ReturnType<typeof createPratica>> = {}
 let pratica: ReturnType<typeof createPratica> | null = null
 function abrirPratica(g: Game) {
   const lista = listaDe(g.city.lang)
   if (!lista) return
-  // viagem recarrega a página (T-11): um controlador basta; o jogo atual vem de ref.current
-  pratica ??= createPratica(lista, {
+  // viagem em página (#595): um controlador por idioma, reutilizando o container sem acumular listeners
+  pratica?.fechar()
+  pratica = praticas[g.city.lang] ??= createPratica(lista, {
     container: praticaEl,
     fila: () => (ref.current ? filaPratica(lista, ref.current.state.vocab, Date.now()) : []),
     progresso: () => progressoLista(lista, ref.current?.state.vocab ?? { v: 1, entries: {} }),
     registrar: (item, ok) => {
       const jogo = ref.current
       if (!jogo) return
-      registrarPratica(jogo.state.vocab, lista, item.palavra, item.tipo, ok, Date.now())
+      const agora = Date.now()
+      const e = registrarPratica(jogo.state.vocab, lista, item.palavra, item.tipo, ok, agora)
+      // A prática de palavras também entra no perfil da conta ("já sei" sozinho não prova nada: não registra).
+      if (e && conta && !(item.tipo === 'conhecer' && ok)) {
+        conta.registrar(evidenciaDePalavra(conta.partida().registro, { lang: lista.lang, chave: e.key, termo: e.termo, pt: e.pt, tipo: item.tipo, acertou: ok, t: agora, tentativa: `r-${agora.toString(36)}-${Math.random().toString(36).slice(2, 8)}` }))
+        conta.vocabMudou()
+      }
       saveState(jogo)
     },
   })
@@ -658,15 +1121,47 @@ function abrirPratica(g: Game) {
 }
 const outroAberto = () => vocabCtrl.isOpen()
   || Boolean(pratica?.aberta())
+  || Boolean(progresso?.aberta())
   || Boolean(conversa?.aberta())
   || orderCtrl.isOpen()
   || discoveryCtrl.isOpen()
   || interiorCtrl.isOpen()
   || guideCtrl.isOpen()
   || ['#missao', '#ficha', '#guia', '#fim', '#encomenda', '#descoberta', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
-const overlayOpen = () => outroAberto() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
-bindAudioLifecycle(window, document, () => saveState(ref.current))
+const overlayOpen = () => outroAberto() || transicao.cobrindo() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+bindAudioLifecycle(window, document, () => { if (jogadorInteragiu) saveState(ref.current) })
+/** Salva e manda o espelho nativo já (o app Apple dispara `jogo:flush-dados` antes de suspender/fechar). */
+const descarregarDados = () => {
+  if (bot) return
+  if (jogadorInteragiu) saveState(ref.current)
+  storage.espelhar()
+  conta?.despachar()
+}
+window.addEventListener('jogo:flush-dados', descarregarDados)
+const descarregarEspelhoJa = () => storage.espelhar()
+// Depois do save do ciclo de vida do áudio (registrado antes): o espelho sai antes de o WebKit congelar os timers.
+window.addEventListener('pagehide', descarregarEspelhoJa)
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') descarregarEspelhoJa() })
 let dialogSince = 0
+/** Com quem a cena estava aberta no quadro anterior (para saber quando uma cena acabou de abrir). */
+let cenaAnterior: string | null = null
+/** Respostas dadas em cenas e capítulos concluídos viram evidência da conta (core/conversa/fontes.ts). */
+let capitulosVistos = 0
+let jogoColetado: Game | null = null
+function coletarAprendizado(g: Game) {
+  const feitos = g.state.completedStorylets
+  // A viagem troca de cidade sem recarregar a página: a base dos capítulos é a do jogo em curso.
+  if (g !== jogoColetado) { jogoColetado = g; capitulosVistos = feitos.length }
+  if (!conta) { if (g.state.cenas?.length) g.state.cenas = []; return }
+  const itens = curriculoDe(g.city.lang)?.itens ?? []
+  for (const c of g.state.cenas?.splice(0) ?? []) {
+    conta.registrar(evidenciasDeCena(conta.partida().registro, c, {
+      lang: g.city.lang, itens, cidade: g.city.id, objetivos: g.city.dialog[g.state.level]?.[c.cena]?.curriculo ?? [], tentativa: `c-${g.city.id}-${c.cena}-${c.t}`,
+    }))
+  }
+  for (const id of feitos.slice(capitulosVistos)) conta.registrar(evidenciaDeMissao({ lang: g.city.lang, cidade: g.city.id, missao: id, titulo: id, t: Date.now() }))
+  capitulosVistos = feitos.length
+}
 
 declare global {
   interface Window {
@@ -679,9 +1174,30 @@ declare global {
       showForecast: (challengeId?: string) => void
       showEvidence: (challengeId: string) => void
       openGuide: (tab?: GuideTab) => void
+      /** Medição (#595): memória da GPU/cache e heap JS (quando o navegador expõe). */
+      memory: () => { geometries: number; textures: number; programs: number; cacheModelos: number; heap: number | null; cenasVivas: number } | null
+      /** Telemetria mobile (#653/#664): ambiente, perfil de ativos, marcas, recursos/bytes, pausas, memória e ondas. */
+      perf: () => RelatorioPerfMobile
+      /** Estado da tela de transição e da viagem (medição e testes automatizados). */
+      transitionState: () => { estado: string; cidade: string | null; destino: string | null; visivel: boolean; medicoes: ReturnType<ReturnType<typeof createViagem>['medicoes']> }
+      /** Viaja pelo fluxo real (mesmo caminho do painel da estação). */
+      travelTo: (cityId: string) => Promise<boolean>
+      /** Ambiente do app Apple (#657): plataforma, perfil efetivo e inventário dos dados locais. */
+      appInfo: () => AmbienteApp & { perfilLeve: boolean; chavesLocais: string[] }
     }
   }
 }
+const lerMemoria = () => {
+  if (!activeView || !cenaViva) return null
+  const heap = (performance as { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? null
+  return { ...activeView.metricasMemoria(), heap, cenasVivas: viagem.cenasVivas() }
+}
+const medicao = createMedicaoMobile({
+  obterPerfilAssets: () => selecionarPerfilAssets(),
+  obterMemoria: lerMemoria,
+  obterOndas: () => (activeView && cenaViva ? activeView.estadoOndas() : null),
+  obterFallbackTexturas: () => estatisticasReducaoTexturas().total,
+})
 window.__fb = {
   game: () => ref.current,
   interior: () => ref.current?.state.interior ?? null,
@@ -691,18 +1207,30 @@ window.__fb = {
   showForecast,
   showEvidence,
   openGuide: tab => guideCtrl.open(tab),
+  memory: lerMemoria,
+  perf: () => medicao.relatorio(),
+  transitionState: () => ({
+    estado: viagem.estado(), cidade: viagem.cidade(), destino: viagem.destino(),
+    visivel: transicao.cobrindo(), medicoes: viagem.medicoes(),
+  }),
+  travelTo: to => viajarPara(to),
+  appInfo: () => ({ ...lerAmbienteApp(), perfilLeve: perfilLeve(), chavesLocais: [...CHAVES_DADOS_LOCAIS] }),
 }
 
 function startNewVisit(level: Level) {
   stopAudio()
+  jogadorInteragiu = true
   if (!bot) {
     saveState(ref.current)
     saved = resetCityVisit(saved, cityId)
     saved.level = level
     storage.save(saved)
+    saveAlteradoEm = Date.now()
+    conta?.saveMudou()
   }
   choiceReasons.clear()
   vocabCtrl.close()
+  pratica?.fechar()
   orderCtrl.close()
   discoveryCtrl.close()
   interiorCtrl.close()
@@ -742,12 +1270,18 @@ function start(level: Level) {
       discoveries: bot ? undefined : saved.discoveries,
       interiors: bot ? undefined : saved.interiors?.[cityId],
       relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
+      posicao: bot ? undefined : saved.posicao,
       ultimaSessao: bot ? undefined : saved.ultimaSessao,
       now: Date.now(),
       convite: !bot,
     },
     rpg,
   )
+  // cada entrada encontra os moradores noutra fase da rotina (newGame → faseDeEntrada); o robô (?bot=1) usa a
+  // fase canônica (0) e `?semente=N` fixa a fase para reproduzir uma entrada
+  const sementeUrl = Number(new URLSearchParams(location.search).get('semente'))
+  if (bot) ref.current.state.rotinaFase = 0
+  else if (new URLSearchParams(location.search).has('semente') && Number.isFinite(sementeUrl)) ref.current.state.rotinaFase = sementeUrl >>> 0
   const flags = ref.current.state.flags
   for (const flag of orderRewardFlags(ORDERS, ref.current.state.orders, cityId)) {
     if (!flags.includes(flag)) flags.push(flag)
@@ -758,7 +1292,7 @@ function start(level: Level) {
   hud.syncInitialChallenges(ref.current)
   lastEv = ref.current.state.events.length
   lastMemoryRevision = ref.current.state.memoryRevision
-  if (!bot) {
+  if (!bot && jogadorInteragiu) {
     saved.level = level
     saveState(ref.current)
   }
@@ -767,30 +1301,176 @@ function start(level: Level) {
   ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#encomendasBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#guiaBtn') as HTMLElement).hidden = false
+  guiaFab.hidden = bot
+  ultimoBadge = '-'
+  atualizarBadgeGuia()
   document.body.dataset.fase = 'explorar'
   if (!bot) showForecast()
 }
 
-void loadVoices()
-const pre = params.get('nivel') as Level | null
-if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1') }
-else {
+// Vozes online só sobem após a revelação da 1ª cena (nunca competem com a onda inicial nem bloqueiam entrada/offline).
+let vozesIniciadas = false
+function iniciarVozesPosRevelacao() {
+  if (vozesIniciadas) return
+  vozesIniciadas = true
+  setTimeout(() => { void loadVoices().catch(() => {}) }, 0)
+}
+function telaInicialOuJogo() {
+  if (rotaConversa) {
+    ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+    start(rotaConversa.nivel)
+    void conversa?.abrir(rotaConversa.npc, { voz: rotaConversa.voz, modoTeste: rotaConversa.teste })
+    return
+  }
+  if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1'); return }
   const summary = cityProgressSummary(cityId, saved.progresso[cityId], saved.world?.[cityId])
   startScreen({
     cityName: city.name,
     lang: city.lang,
     visits: saved.visitas,
-    friend: saved.lenaAmiga,
+    subtituloInicio: subtituloDaCidade(city),
+    hasMemory: memoriaCidade(city, saved),
     savedLevel: saved.level,
     completedTitles: summary.completedChallenges.map(c => c.titulo),
     nextTitle: summary.nextChallenge?.titulo,
     allDone: summary.allDone,
     hasProgress: summary.hasProgress,
     nextDestinationName: summary.destinations[0]?.name.split('·')[0].trim(),
-    onStart: start,
+    onStart: level => { jogadorInteragiu ||= !haviaSaveInicial || saved.level !== level; start(level) },
     onNewVisit: level => startNewVisit(level),
   })
 }
+
+// ---- Viagem em página (#595) ----
+// Fluxo: parar áudio e fechar painéis → salvar → transição cobre → descartar a cidade anterior (e evictar
+// seus modelos) → montar a do destino no mesmo renderer → pronta → religar jogo, minimapa, conversa e URL
+// → 1º quadro → revelar. Falha de rede: descarta o parcial e oferece "Tentar novamente" e "Voltar".
+let primeiraCena = true
+let nivelDaViagem: Level = 'A1'
+let empurrarUrl = true
+type CenaCidade = CenaMontada & { view: View }
+
+function fecharTudo() {
+  stopAudio()
+  vocabCtrl.close()
+  pratica?.fechar()
+  orderCtrl.close()
+  discoveryCtrl.close()
+  interiorCtrl.close()
+  guideCtrl.close()
+  if (conversa?.aberta()) document.querySelector<HTMLButtonElement>('#conversaLivre .cl-fechar')?.click()
+  painel.fechar()
+  keys.clear()
+  for (const sel of ['#missao', '#ficha', '#fim', '#encomenda', '#descoberta', '#interior-painel']) (document.querySelector(sel) as HTMLElement).hidden = true
+  resetStationPanel()
+}
+
+function montarCidade(id: string): CenaCidade {
+  const { content, map } = world.cities[id]
+  const props = cityOrderProps(ORDERS, content, map)
+  rendererUnico ??= criarRenderer(canvas)
+  const v = createView(canvas, map, content, props, { renderer: rendererUnico, acaoHeroi: acaoHeroiCompartilhada })
+  activeView = v
+  cityId = id
+  city = content
+  cityMap = map
+  currentOrderProps = props
+  return {
+    view: v,
+    pronta: v.ready.then(() => undefined),
+    onProgress: cb => {
+      v.onProgress(p => cb({
+        carregados: p.loaded,
+        total: p.total,
+        fracao: p.ratio,
+        etapa: p.stage,
+      }))
+    },
+    prepararPrimeiroQuadro: () => v.prepararPrimeiroQuadro(ref.current ?? idle),
+    descartar: () => {
+      cenaViva = false
+      if (activeView === v) activeView = null
+      evictarModelos(v.dispose())
+    },
+  }
+}
+
+const viagem = createViagem<CenaCidade>({
+  montar: montarCidade,
+  aoSair: () => {
+    cenaViva = false
+    conversaQuem = null
+    ref.current = null
+  },
+  aoChegar: (id, cena) => {
+    orderPoints.splice(0, orderPoints.length, ...currentOrderProps.map(p => p.renderAt))
+    currentDiscoveryPoints = discoveryPointsDe(id)
+    conversa = conversaDe(id)
+    ;(window as unknown as { conversaLivre?: typeof conversa }).conversaLivre = conversa
+    document.title = city.name
+    idle = newGame(city, cityMap, 'A1')
+    resetStationPanel()
+    if (primeiraCena || manterTelaInicial) {
+      manterTelaInicial = false
+      telaInicialOuJogo()
+    } else {
+      finished = false
+      ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+      start(nivelDaViagem)
+    }
+    if (!primeiraCena && empurrarUrl) {
+      const u = new URL(location.href)
+      u.searchParams.set('cidade', id)
+      u.searchParams.set('nivel', nivelDaViagem)
+      // WebView com esquema próprio pode recusar pushState: a viagem segue sem mexer no endereço.
+      try { history.pushState({ cidade: id }, '', u.toString()) } catch { /* sem histórico */ }
+    }
+    empurrarUrl = true
+    primeiraCena = false
+    cena.view.resize()
+    cenaViva = true
+  },
+  tela: {
+    mostrar: (d, o) => transicao.mostrar(d, o),
+    progresso: p => transicao.progresso(p),
+    erro: (m, o) => transicao.erro(m, o),
+    esconder: () => {
+      transicao.esconder()
+      medicao.registrarRevelacao(cityId)
+      iniciarVozesPosRevelacao()
+    },
+  },
+  limiteMs: 45_000,
+})
+
+/** Viagem pelo fluxo real; o relógio do jogo segue do ponto salvo (nenhum minuto a mais). */
+async function viajarPara(to: string, opts: { push?: boolean; daConta?: boolean } = {}): Promise<boolean> {
+  if (!world.cities[to] || viagem.estado() === 'carregando') return false
+  const g = ref.current
+  if (g && to === g.city.id && cenaViva) return false
+  if (g && !opts.daConta) {
+    jogadorInteragiu = true
+    nivelDaViagem = g.state.level
+    saveState(g)
+  }
+  fecharTudo()
+  empurrarUrl = opts.push !== false
+  const ok = await viagem.ir(to)
+  if (ok) {
+    const m = viagem.medicoes().at(-1)
+    if (m) medicao.atualizarMedicaoViagem(m.destino, m.prontaMs, m.interacaoMs)
+  }
+  return ok
+}
+
+// Sair da página ou ir para o fundo: microfone e geração da conversa por voz param (o iOS não deixa o mic aberto à toa).
+addEventListener('pagehide', () => { conversa?.encerrarVoz(); conversa?.fechar() })
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') conversa?.encerrarVoz() })
+
+addEventListener('popstate', () => {
+  const alvo = cidadeDaUrl(new URLSearchParams(location.search))
+  if (alvo && alvo !== cityId && cenaViva) void viajarPara(alvo, { push: false })
+})
 
 bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => {
   const g = ref.current!
@@ -798,13 +1478,13 @@ bindStreetPointer(canvas, view, () => !!ref.current && !overlayOpen(), p => {
   if (!bot && encerrarConversa(g)) stopAudio()
   setTarget(g, p)
 })
-const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen())
+const acoesH = acoesHeroi(view, keys, () => !!ref.current && !overlayOpen(), bot)
 const painel = createPainel({
   getGame: () => ref.current,
   frente: () => view.movement(0, 1),
   extraMapa,
   andarAte: p => routeToStreetPoint(ref.current, p),
-  pontosEncomenda: currentOrderProps.map(p => p.renderAt),
+  pontosEncomenda: orderPoints,
   outroAberto,
   bot,
   ficha: {
@@ -815,7 +1495,7 @@ const painel = createPainel({
     irAteMorador: npcId => focusStreetNpc(ref.current, npcId),
   },
   trilha: g => {
-    const reg = conversa?.partida().registro
+    const reg = conta?.partida().registro
     return renderTrilhaHtml(curriculoDe(g.city.lang), reg ? niveisPorItem(reg, g.city.lang) : {}, g.city)
   },
   listaAlvo: g => { const l = listaDe(g.city.lang); return l ? renderResumoListaHtml(l, progressoLista(l, g.state.vocab)) : '' },
@@ -824,6 +1504,8 @@ const painel = createPainel({
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    // Meu progresso: Esc volta uma tela (e fecha no índice)
+    if (progresso?.aberta()) { progresso.voltar(); keys.clear(); return }
     // Esc fecha o que estiver aberto (inclusive a conversa); sem nada aberto, abre o caderno (menu)
     if (!overlayOpen() && ref.current && encerrarConversa(ref.current)) { stopAudio(); keys.clear(); return }
     const havia = overlayOpen()
@@ -842,6 +1524,8 @@ addEventListener('keydown', e => {
     return
   }
   const digitando = e.target instanceof HTMLElement && e.target.closest('input, textarea, [contenteditable]')
+  // G com o Guia aberto fecha (o caderno não abre por cima: outroAberto() já é verdadeiro)
+  if (!digitando && e.key.toLowerCase() === 'g' && !e.ctrlKey && !e.metaKey && !e.altKey && guideCtrl.isOpen()) { guideCtrl.close(); keys.clear(); return }
   if (!digitando && ref.current?.state.phase === 'explorar' && painel.tecla(e)) { keys.clear(); return }
   if (!digitando && !overlayOpen() && ref.current?.state.phase === 'dialogo' && !e.ctrlKey && !e.metaKey && !e.altKey && hud.teclaDialogo(e.key)) { e.preventDefault(); return }
   if (overlayOpen() || digitando) return
@@ -886,10 +1570,16 @@ addEventListener('keydown', e => {
   } else if (!e.repeat && ref.current) acoesH.tecla(e.key, ref.current)
 })
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase()))
-addEventListener('resize', () => view.resize())
+addEventListener('resize', () => { if (cenaViva) view.resize() })
 
 ;(document.querySelector('#encomendasBtn') as HTMLButtonElement).onclick = () => orderCtrl.openList()
 ;(document.querySelector('#guiaBtn') as HTMLButtonElement).onclick = () => { painel.fechar(); guideCtrl.open('guia') }
+// botão flutuante do Guia: 1 toque abre; com o Guia aberto, fecha
+guiaFab.onclick = () => {
+  if (guideCtrl.isOpen()) { guideCtrl.close(); return }
+  painel.fechar()
+  guideCtrl.open('guia')
+}
 ;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
 // #fichaBtn é a guia Herói do caderno (src/ui/painel.ts liga o clique)
 const som = document.querySelector('#som') as HTMLButtonElement
@@ -907,10 +1597,20 @@ som.onclick = () => {
 
 let last = performance.now()
 function frame(now: number) {
-  const frameDt = Math.min(0.25, Math.max(0, (now - last) / 1000))
+  const rawFrameMs = Math.max(0, now - last)
+  const frameDt = Math.min(0.25, rawFrameMs / 1000)
   last = now
   const g = ref.current
+  // entre descartar uma cidade e o 1º quadro da outra não há cena: a transição cobre e o jogo espera
+  if (!cenaViva) {
+    window.__fb.frames++
+    requestAnimationFrame(frame)
+    return
+  }
+  medicao.registrarQuadro(rawFrameMs)
   if (g) {
+    const posAntesX = g.state.player.x
+    const posAntesZ = g.state.player.z
     const k = (a: string, b: string) => keys.has(a) || keys.has(b) ? 1 : 0
     const dx = k('d', 'arrowright') - k('a', 'arrowleft'), dz = k('s', 'arrowdown') - k('w', 'arrowup')
     // Sub-passos de até 50 ms evitam câmera lenta em telas de baixo FPS (ex.: WebGL por software) sem perder precisão.
@@ -933,31 +1633,74 @@ function frame(now: number) {
       step(g, dt)
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
-    if (conversa && g.state.phase === 'dialogo' && g.state.talking && conversa.temFicha(g.state.talking) && substituiCena(g, g.state.talking) && !conversa.aberta()) {
-      const quem = g.state.talking
+    if (Math.hypot(g.state.player.x - posAntesX, g.state.player.z - posAntesZ) > 1e-4) {
+      jogadorInteragiu = true
+      medicao.registrarPrimeiroPasso(g.city.id)
+    }
+    const pontoHug = g.map.anchors.hug
+    const pontoLena = g.map.anchors.lena
+    if (pontoHug && dist(g.state.player, pontoHug) <= 6) medicao.registrarRegiao('frau-hug')
+    if (pontoLena && g.map.water && g.map.water.length >= 2 && (distToPath(g.state.player, g.map.water) <= 3.5 || dist(g.state.player, pontoLena) <= 6)) {
+      medicao.registrarRegiao('baechle')
+    }
+    // Ficha derivada decide só na abertura da cena (depois da primeira resposta ela já conta como respondida hoje).
+    const emCena = g.state.phase === 'dialogo' ? g.state.talking : null
+    const abriuAgora = emCena !== cenaAnterior
+    cenaAnterior = emCena
+    if (conversa && emCena && conversa.temFicha(emCena) && (abriuAgora || !conversa.derivada(emCena)) && substituiCena(g, emCena, conversa.derivada(emCena)) && !conversa.aberta()) {
+      const quem = emCena
       encerrarConversa(g)
       g.state.bubble = null
       stopAudio()
+      conversaQuem = quem
       void conversa.abrir(quem)
     }
     // Morador com história (Freiburg): conversa livre só quando nenhum capítulo dele está pendente na rua.
-    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, conversa.temFicha) : null
-    if (conversa && livre) {
-      g.state.closedNear = livre
+    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, npc => Boolean(conversa?.temFicha(npc)) && !conversa?.derivada(npc)) : null
+    // Ficha derivada: a cena vem primeiro; sem cena, a conversa livre convida (💬) como as cenas, ou abre se o jogador ia até ele.
+    const derivado = conversa && !livre && !conversa.aberta() && !overlayOpen() ? conversaLivreDerivada(g, conversa.derivada) : null
+    if (derivado && !derivado.abrir) g.state.convite ??= { quem: derivado.npc, node: '', flags: [], livre: true }
+    const aceito = g.state.conviteLivreAceito
+    g.state.conviteLivreAceito = null
+    const abrirCom = livre ?? (derivado?.abrir ? derivado.npc : null) ?? (aceito && conversa?.temFicha(aceito) ? aceito : null)
+    if (conversa && abrirCom) {
+      g.state.closedNear = abrirCom
+      g.state.convite = null
       stopAudio()
-      void conversa.abrir(livre)
+      conversaQuem = abrirCom
+      void conversa.abrir(abrirCom)
     }
+    // conversa livre aberta: o morador abordado para (relógio da rotina pausado) e fica de frente para o jogador;
+    // ao fechar, retoma do mesmo ponto (npcPausa em game.ts)
+    g.state.conversaCom = conversa?.aberta() ? conversaQuem : null
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)
     hud.update(g, view)
-    stationPanel(g, world, to => { stopAudio(); saveHero(g); const u = new URL(location.href); u.searchParams.set('cidade', to); u.searchParams.set('nivel', g.state.level); location.href = u.toString() }, ORDERS, overlayOpen() || Boolean(g.state.interior), DISCOVERIES)
+    stationPanel(g, world, to => { stopAudio(); saveHero(g); void viajarPara(to) }, ORDERS, overlayOpen() || Boolean(g.state.interior), DISCOVERIES)
     const nEv = g.state.events.length
+    coletarAprendizado(g)
     toasts(g)
+    view.destaqueGuia = g.state.guideHighlight?.at ?? null
+    if (window.__fb.frames % 30 === 0) atualizarBadgeGuia()
     if (window.__fb.frames % 3 === 0) minimap(g)
     painel.update(g, window.__fb.frames)
-    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { jogadorInteragiu = true; lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+    aplicarPendenteDaConta()
   } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
+// 1ª cena também passa pelo preparo: nada aparece antes de pronta + 1º quadro
+conta?.aoAbrir()
+void viagem.ir(cityId, null).then(ok => {
+  if (!ok) return
+  const m = viagem.medicoes().at(-1)
+  if (m) medicao.atualizarMedicaoViagem(m.destino, m.prontaMs, m.interacaoMs)
+  if (cidadeAlvoDaConta && cidadeAlvoDaConta !== cityId && !ref.current && !cidadeDaUrl(params)) {
+    const alvo = cidadeAlvoDaConta
+    cidadeAlvoDaConta = null
+    manterTelaInicial = true
+    void viajarPara(alvo, { push: false, daConta: true })
+  }
+})

@@ -1,6 +1,7 @@
 // Ruas nomeadas (MapData.ruas): geometria pura e validação. Sem DOM nem three.js: o render
 // (render/ruas.ts) e o mapa (ui/minimapa.ts) desenham a partir destes mesmos números.
 import { furnishings } from './ambiente.ts'
+import { stationSolids } from './estacoes.ts'
 import { buildingSolids, type Solid } from './entrada.ts'
 import { isBlocked, type MapData } from './map.ts'
 import type { Vec } from './types.ts'
@@ -109,7 +110,7 @@ export function validarRuas(map: MapData): ProblemaRua[] {
     if (bloqueado) add('rua-bloqueada', `ponto (${bloqueado.x.toFixed(1)}, ${bloqueado.z.toFixed(1)}) não é caminhável`)
     // Sobreposição exata (não por amostragem): um banco ou árvore no meio da faixa, entre as linhas de
     // amostra, reprova do mesmo jeito — o motor vale para qualquer largura e diagonal nas próximas cidades.
-    solidos ??= [...map.boxes.flatMap(buildingSolids), ...furnishings(map), ...(map.extraSolids ?? [])].filter(s => s.top > 0)
+    solidos ??= [...map.boxes.flatMap(buildingSolids), ...furnishings(map), ...stationSolids(map), ...(map.extraSolids ?? [])].filter(s => s.top > 0)
     const solido = solidos!.find(s => faixaTocaRetangulo(g, s))
     if (solido) add('rua-sobre-solido', `faixa passa por dentro de prédio ou móvel em (${solido.x.toFixed(1)}, ${solido.z.toFixed(1)})`)
     const verde = map.props.find(o => (o.kind === 'arvore' || o.kind === 'fonte') && distanciaFaixa(g, o) <= (o.r ?? 0.6))

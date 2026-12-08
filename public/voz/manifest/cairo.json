@@ -941,6 +941,306 @@
       "pt": "«Šuwayya ḥārr, bass gamīl! Miš ḥārr ʾawi.» Um pouco picante, mas gostoso! Não é muito picante."
     },
     {
+      "id": "omar-puxyrv",
+      "file": "omar-puxyrv.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! أنا عمر، سواق تاكسي.",
+      "pt": "«Ahlan ya bāša! Ana ʿOmar, sawwāʾ taksi.» Olá, chefe! Eu sou o Omar, motorista de táxi."
+    },
+    {
+      "id": "omar-1ykdh7f",
+      "file": "omar-1ykdh7f.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حتروح فين؟ عندي تاكسي وتذكرة قطر.",
+      "pt": "«Ḥatirūḥ fēn? ʿAndi taksi w-tazkarit ʾaṭr.» Para onde você vai? Tenho táxi e passagem de trem."
+    },
+    {
+      "id": "omar-t0mgm5",
+      "file": "omar-t0mgm5.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلت كشري عند هدى؟ الكشري بتاعها سخن وجميل!",
+      "pt": "«Kalt kušari ʿand Hoda? Il-kušari bitāʿha suxun w-gamīl!» Você comeu kushari na Hoda? O kushari dela é quente e ótimo!"
+    },
+    {
+      "id": "omar-rys0vr",
+      "file": "omar-rys0vr.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زرت أميرة في ساحة الخان؟ الأوضة بتاعتها جميلة!",
+      "pt": "«Zurt Amīra fi sāḥit il-xān? Il-ʾōḍa bitāʿitha gamīla!» Você visitou a Amira no Largo do Khan? A sala dela é bonita!"
+    },
+    {
+      "id": "omar-1h8xv7d",
+      "file": "omar-1h8xv7d.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا سواق تاكسي يا باشا! الكشري عند هدى.",
+      "pt": "«Ana sawwāʾ taksi ya bāša! Il-kušari ʿand Hoda.» Eu sou motorista de táxi, chefe! O kushari é com a Hoda."
+    },
+    {
+      "id": "omar-1amqyui",
+      "file": "omar-1amqyui.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: عايز أروح المحطة، وتذكرة لو سمحت.",
+      "pt": "«ʾŪl: ʿāyiz arūḥ il-maḥaṭṭa, w-tazkara law samaḥt.» Diga: quero ir à estação, e uma passagem, por favor."
+    },
+    {
+      "id": "omar-y4kb29",
+      "file": "omar-y4kb29.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حاضر! حروح معاك المحطة، والتذكرة جاهزة.",
+      "pt": "«Ḥāḍir! Ḥarūḥ maʿāk il-maḥaṭṭa, wit-tazkara gāhza.» Pois não! Vou com você à estação, e a passagem está pronta."
+    },
+    {
+      "id": "omar-15piz8r",
+      "file": "omar-15piz8r.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "التذكرة بخمسين جنيه. والتاكسي للمحطة رخيص.",
+      "pt": "«It-tazkara bi-xamsīn ginēh. Wit-taksi lil-maḥaṭṭa raxīṣ.» A passagem custa cinquenta libras. E o táxi para a estação é barato."
+    },
+    {
+      "id": "omar-1a2exat",
+      "file": "omar-1a2exat.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا كل يوم باصحى بدري وبشرب قهوة.",
+      "pt": "«Ana kull yōm baṣḥa badri w-bašrab ʾahwa.» Eu todo dia acordo cedo e tomo café."
+    },
+    {
+      "id": "omar-ecmvc9",
+      "file": "omar-ecmvc9.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت؟ بتعمل إيه كل يوم؟",
+      "pt": "«W-inta? Bitiʿmil ʾē kull yōm?» E você? O que você faz todo dia?"
+    },
+    {
+      "id": "omar-tcem3w",
+      "file": "omar-tcem3w.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بسألك عن يومك يا باشا، مش الساعة!",
+      "pt": "«Basʾalak ʿan yōmak ya bāša, miš is-sāʿa!» Estou te perguntando sobre o seu dia, chefe, não as horas!"
+    },
+    {
+      "id": "omar-1llz0wa",
+      "file": "omar-1llz0wa.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: كل يوم باصحى بدري وبشرب شاي.",
+      "pt": "«ʾŪl: kull yōm baṣḥa badri w-bašrab šāy.» Diga: todo dia eu acordo cedo e tomo chá."
+    },
+    {
+      "id": "omar-u90604",
+      "file": "omar-u90604.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جميل! الصبح بدري أحلى وقت في القاهرة.",
+      "pt": "«Gamīl! Iṣ-ṣubḥ badri ʾaḥla waʾt fi l-ʾāhira.» Legal! De manhã cedo é a melhor hora no Cairo."
+    },
+    {
+      "id": "omar-1vjjcds",
+      "file": "omar-1vjjcds.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حشوفك تاني يا باشا! مع السلامة!",
+      "pt": "«Ḥašūfak tāni ya bāša! Maʿa s-salāma!» Te vejo de novo, chefe! Vá em paz!"
+    },
+    {
+      "id": "omar-1syprl0",
+      "file": "omar-1syprl0.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بيروح إسكندرية والأقصر كل يوم من المحطة.",
+      "pt": "«Birūḥ Iskindiriyya wil-ʾuʾṣur kull yōm min il-maḥaṭṭa.» Vai para Alexandria e Luxor todo dia a partir da estação."
+    },
+    {
+      "id": "amira-5qnlbz",
+      "file": "amira-5qnlbz.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا أميرة.",
+      "pt": "«Ahlan ya ḥabībi! Ana Amīra.» Olá, meu querido! Eu sou a Amira."
+    },
+    {
+      "id": "amira-2vjvx7",
+      "file": "amira-2vjvx7.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نسيت الكتاب بتاعي. شفت الكتاب فين؟",
+      "pt": "«Nisīt il-kitāb bitāʿi. Šuft il-kitāb fēn?» Esqueci o meu livro. Onde você viu o livro?"
+    },
+    {
+      "id": "amira-1kn1hey",
+      "file": "amira-1kn1hey.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زينب قالت لك على الطريق؟ هي صاحبتي!",
+      "pt": "«Zēnab ʾālit lak ʿala ṭ-ṭarīʾ? Hiyya ṣaḥbiti!» A Zeinab te mostrou o caminho? Ela é minha amiga!"
+    },
+    {
+      "id": "amira-ztn4vw",
+      "file": "amira-ztn4vw.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلمت عمر في سوق الصاغة؟ هو سواق شاطر!",
+      "pt": "«Kallimt ʿOmar fi sūʾ iṣ-ṣāġa? Huwwa sawwāʾ šāṭir!» Você falou com o Omar no Suq al-Sagha? Ele é um motorista esperto!"
+    },
+    {
+      "id": "amira-x9xqn8",
+      "file": "amira-x9xqn8.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي، مش في الشارع! جوه.",
+      "pt": "«Laʾ ya ḥabībi, miš fi š-šāriʿ! Guwwa.» Não, meu querido, não está na rua! Está lá dentro."
+    },
+    {
+      "id": "amira-1p36ll4",
+      "file": "amira-1p36ll4.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: الكتاب على الترابيزة في الأوضة.",
+      "pt": "«ʾŪl: il-kitāb ʿala t-tarabēza fi l-ʾōḍa.» Diga: o livro está na mesa, na sala."
+    },
+    {
+      "id": "amira-9azwxo",
+      "file": "amira-9azwxo.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه! شكرا يا حبيبي، لقيته على الترابيزة.",
+      "pt": "«Aywa! Šukran ya ḥabībi, laʾētu ʿala t-tarabēza.» Sim! Obrigada, meu querido, achei na mesa."
+    },
+    {
+      "id": "amira-1l5se58",
+      "file": "amira-1l5se58.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه! أنا بعمل فوانيس هنا في الخان.",
+      "pt": "«Aywa! Ana baʿmil fawānīs hina fi l-xān.» Sim! Eu faço lanternas aqui no Khan."
+    },
+    {
+      "id": "amira-9h5cne",
+      "file": "amira-9h5cne.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! نورت الأوضة.",
+      "pt": "«Itfaḍḍal ya ḥabībi! Nawwart il-ʾōḍa.» Entre, meu querido! Que bom que você veio."
+    },
+    {
+      "id": "amira-19n5xp5",
+      "file": "amira-19n5xp5.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آسفة، مفيش قهوة. تشرب إيه؟ شاي ولا مية؟",
+      "pt": "«Āsfa, mafīš ʾahwa. Tišrab ʾē? Šāy wala mayya?» Desculpe, não tem café. O que você bebe? Chá ou água?"
+    },
+    {
+      "id": "amira-1tcj9bx",
+      "file": "amira-1tcj9bx.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش قهوة هنا يا حبيبي! عندي شاي ومية.",
+      "pt": "«Mafīš ʾahwa hina ya ḥabībi! ʿAndi šāy w-mayya.» Não tem café aqui, meu querido! Tenho chá e água."
+    },
+    {
+      "id": "amira-123jn7x",
+      "file": "amira-123jn7x.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: مفيش مشكلة! اتفضلي الكتاب، وعايز شاي.",
+      "pt": "«ʾŪl: mafīš muškila! Itfaḍḍali l-kitāb, w-ʿāyiz šāy.» Diga: sem problema! Aqui está o livro, e quero chá."
+    },
+    {
+      "id": "amira-1tp5oc1",
+      "file": "amira-1tp5oc1.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا يا حبيبي! اتفضل.",
+      "pt": "«Šukran ya ḥabībi! Itfaḍḍal.» Obrigada, meu querido! Fique à vontade."
+    },
+    {
+      "id": "amira-18e9rkw",
+      "file": "amira-18e9rkw.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نورت الأوضة! تعالى تاني، مع السلامة!",
+      "pt": "«Nawwart il-ʾōḍa! Taʿāla tāni, maʿa s-salāma!» Que bom que você veio! Venha de novo, vá em paz!"
+    },
+    {
+      "id": "amira-1eid0so",
+      "file": "amira-1eid0so.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصبح هادية وجميلة. بالليل بتبقى زحمة شوية.",
+      "pt": "«Iṣ-ṣubḥ hadya w-gamīla. Bil-lēl bitibʾa zaḥma šuwayya.» De manhã é tranquila e bonita. À noite fica um pouco movimentada."
+    },
+    {
       "id": "sayyid-ajw9dt",
       "file": "sayyid-ajw9dt.mp3",
       "voice": "sayyid",
@@ -1791,6 +2091,266 @@
       "pt": "Um pouco picante, mas gostoso! Não é muito picante, meu querido."
     },
     {
+      "id": "omar-11engmb",
+      "file": "omar-11engmb.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! أنا عمر، سواق تاكسي هنا في سوق الصاغة.",
+      "pt": "Olá, chefe! Eu sou o Omar, motorista de táxi aqui no Suq al-Sagha."
+    },
+    {
+      "id": "omar-1q680vh",
+      "file": "omar-1q680vh.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حتروح فين النهارده؟ عندي تاكسي وتذكرة قطر لو عايز.",
+      "pt": "Para onde você vai hoje? Tenho táxi e passagem de trem se quiser."
+    },
+    {
+      "id": "omar-1xigyyk",
+      "file": "omar-1xigyyk.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلت كشري عند هدى؟ الكشري بتاعها سخن وجميل، باكل عندها كتير.",
+      "pt": "Você comeu kushari na Hoda? O kushari dela é quente e ótimo, como lá muitas vezes."
+    },
+    {
+      "id": "omar-1mlg0q6",
+      "file": "omar-1mlg0q6.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زرت أميرة في ساحة الخان؟ الأوضة بتاعتها جميلة، عندها شاي حلو.",
+      "pt": "Você visitou a Amira no Largo do Khan? A sala dela é bonita, ela tem um chá bom."
+    },
+    {
+      "id": "omar-z0lusa",
+      "file": "omar-z0lusa.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا سواق تاكسي يا باشا، مش مطعم! الكشري عند هدى.",
+      "pt": "Eu sou motorista de táxi, chefe, não um restaurante! O kushari é com a Hoda."
+    },
+    {
+      "id": "omar-mdlx56",
+      "file": "omar-mdlx56.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حاضر يا باشا! حروح معاك المحطة بالتاكسي، والتذكرة جاهزة عندي.",
+      "pt": "Pois não, chefe! Vou com você à estação de táxi, e a passagem está pronta comigo."
+    },
+    {
+      "id": "omar-dt6wtl",
+      "file": "omar-dt6wtl.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "التذكرة بخمسين جنيه بس، والتاكسي للمحطة قريب ورخيص.",
+      "pt": "A passagem custa só cinquenta libras, e o táxi para a estação é perto e barato."
+    },
+    {
+      "id": "omar-1a1hahp",
+      "file": "omar-1a1hahp.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا كل يوم باصحى بدري الساعة ستة وبشرب قهوة في السوق.",
+      "pt": "Eu todo dia acordo cedo às seis horas e tomo café no mercado."
+    },
+    {
+      "id": "omar-1rcc0wf",
+      "file": "omar-1rcc0wf.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت يا باشا؟ بتصحى بدري وبتعمل إيه كل يوم؟",
+      "pt": "E você, chefe? Acorda cedo e o que faz todo dia?"
+    },
+    {
+      "id": "omar-bjy888",
+      "file": "omar-bjy888.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بسألك بتعمل إيه كل يوم يا باشا، مش الساعة كام!",
+      "pt": "Estou te perguntando o que você faz todo dia, chefe, não que horas são!"
+    },
+    {
+      "id": "omar-161whbh",
+      "file": "omar-161whbh.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جميل أوي! الصبح بدري أحلى وقت في القاهرة قبل الزحمة.",
+      "pt": "Muito legal! De manhã cedo é a melhor hora no Cairo antes do movimento."
+    },
+    {
+      "id": "omar-nytwsn",
+      "file": "omar-nytwsn.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حشوفك تاني في السوق يا باشا! مع السلامة!",
+      "pt": "Te vejo de novo no mercado, chefe! Vá em paz!"
+    },
+    {
+      "id": "omar-5onqe8",
+      "file": "omar-5onqe8.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "القطر بيروح إسكندرية والأقصر كل يوم الصبح من محطة مصر.",
+      "pt": "O trem vai para Alexandria e Luxor todo dia de manhã a partir da estação Masr."
+    },
+    {
+      "id": "amira-19igb4c",
+      "file": "amira-19igb4c.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا أميرة، ساكنة هنا في ساحة الخان.",
+      "pt": "Olá, meu querido! Eu sou a Amira, moro aqui no Largo do Khan."
+    },
+    {
+      "id": "amira-1p4eqnt",
+      "file": "amira-1p4eqnt.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نسيت الكتاب بتاعي وأنا برتب الأوضة. شفت الكتاب فين؟",
+      "pt": "Esqueci o meu livro enquanto arrumava a sala. Onde você viu o livro?"
+    },
+    {
+      "id": "amira-1t5pthj",
+      "file": "amira-1t5pthj.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زينب قالت لك على الطريق هنا؟ هي صاحبتي من زمان!",
+      "pt": "A Zeinab te mostrou o caminho até aqui? Ela é minha amiga há muito tempo!"
+    },
+    {
+      "id": "amira-1xzxhki",
+      "file": "amira-1xzxhki.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلمت عمر سواق التاكسي في سوق الصاغة؟ هو جاري وشاطر أوي.",
+      "pt": "Você falou com o Omar, motorista de táxi no Suq al-Sagha? Ele é meu vizinho e muito esperto."
+    },
+    {
+      "id": "amira-1ovb50g",
+      "file": "amira-1ovb50g.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي، الكتاب مش في الشارع! هو جوه هنا.",
+      "pt": "Não, meu querido, o livro não está na rua! Ele está aqui dentro."
+    },
+    {
+      "id": "amira-1706351",
+      "file": "amira-1706351.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، هو هناك! شكرا يا حبيبي، لقيته على الترابيزة جنب الشنطة.",
+      "pt": "Sim, está ali! Obrigada, meu querido, achei na mesa perto da bolsa."
+    },
+    {
+      "id": "amira-1pl3ruz",
+      "file": "amira-1pl3ruz.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، ده شغلي! أنا بعمل فوانيس نحاس هنا في ساحة الخان.",
+      "pt": "Sim, é o meu trabalho! Eu faço lanternas de cobre aqui no Largo do Khan."
+    },
+    {
+      "id": "amira-i4snjd",
+      "file": "amira-i4snjd.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي، اقعد! نورت الأوضة والله.",
+      "pt": "Entre, meu querido, sente-se! Que bom que você veio, de verdade."
+    },
+    {
+      "id": "amira-13wl5dz",
+      "file": "amira-13wl5dz.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آسفة يا حبيبي، مفيش قهوة النهارده. تشرب إيه؟ شاي ولا مية؟",
+      "pt": "Desculpe, meu querido, não tem café hoje. O que você bebe? Chá ou água?"
+    },
+    {
+      "id": "amira-149u3ha",
+      "file": "amira-149u3ha.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش قهوة هنا يا حبيبي، القهوة عند عم سيد! عندي شاي ومية.",
+      "pt": "Não tem café aqui, meu querido, o café é com o ʿAmm Sayyid! Tenho chá e água."
+    },
+    {
+      "id": "amira-h0nhdu",
+      "file": "amira-h0nhdu.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا يا حبيبي! أنا مبسوطة أوي، اتفضل يا حبيبي.",
+      "pt": "Obrigada, meu querido! Estou muito feliz, fique à vontade."
+    },
+    {
+      "id": "amira-ms1ww1",
+      "file": "amira-ms1ww1.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نورت الأوضة يا حبيبي! تعالى تاني أي وقت، مع السلامة!",
+      "pt": "Que bom que você veio, meu querido! Venha de novo qualquer hora, vá em paz!"
+    },
+    {
+      "id": "amira-tltvry",
+      "file": "amira-tltvry.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصبح ساحة الخان هادية وجميلة أوي. بالليل بتبقى زحمة شوية بالناس.",
+      "pt": "De manhã o Largo do Khan é tranquilo e muito bonito. À noite fica um pouco movimentado com gente."
+    },
+    {
       "id": "sayyid-90ub8s",
       "file": "sayyid-90ub8s.mp3",
       "voice": "sayyid",
@@ -2629,6 +3189,266 @@
       "lang": "arz",
       "de": "شوية حار، بس جميل! مش حار أوي، تقدر تاكله.",
       "pt": "Um pouco picante, mas gostoso! Não é muito picante, você consegue comer."
+    },
+    {
+      "id": "omar-6lbf3v",
+      "file": "omar-6lbf3v.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! أنا عمر، سواق تاكسي هنا في سوق الصاغة وبحجز تذاكر القطر كمان.",
+      "pt": "Olá, chefe! Eu sou o Omar, motorista de táxi aqui no Suq al-Sagha e também reservo passagens de trem."
+    },
+    {
+      "id": "omar-54vmeh",
+      "file": "omar-54vmeh.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حتروح فين النهارده يا باشا؟ لو رايح المحطة أو القطر، عندي تاكسي وتذكرة جاهزة.",
+      "pt": "Para onde você vai hoje, chefe? Se estiver indo para a estação ou para o trem, tenho táxi e passagem pronta."
+    },
+    {
+      "id": "omar-165htm",
+      "file": "omar-165htm.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلت كشري عند هدى في شارع المعز؟ الكشري بتاعها سخن وجميل، دايما باكل عندها بعد الشغل.",
+      "pt": "Você comeu kushari na Hoda na rua al-Muizz? O kushari dela é quente e ótimo, sempre como lá depois do trabalho."
+    },
+    {
+      "id": "omar-6zejnn",
+      "file": "omar-6zejnn.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زرت أميرة في ساحة الخان شمال السوق؟ الأوضة بتاعتها جميلة، وكل حاجة على الترابيزة منظمة.",
+      "pt": "Você visitou a Amira no Largo do Khan ao norte do mercado? A sala dela é bonita, e tudo na mesa é organizado."
+    },
+    {
+      "id": "omar-ssk24b",
+      "file": "omar-ssk24b.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا سواق تاكسي يا باشا، مش مطعم! الكشري عند هدى في شارع المعز.",
+      "pt": "Eu sou motorista de táxi, chefe, não um restaurante! O kushari é com a Hoda na rua al-Muizz."
+    },
+    {
+      "id": "omar-1bq76jn",
+      "file": "omar-1bq76jn.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حاضر يا باشا! حروح معاك المحطة بالتاكسي حالا، والتذكرة بتاعة القطر جاهزة عندي.",
+      "pt": "Pois não, chefe! Vou com você à estação de táxi já, e a passagem de trem está pronta comigo."
+    },
+    {
+      "id": "omar-t50vz",
+      "file": "omar-t50vz.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "التذكرة بخمسين جنيه بس، والتاكسي للمحطة قريب أوي، مش بعيد ولا غالي.",
+      "pt": "A passagem custa só cinquenta libras, e o táxi para a estação é bem perto, não é longe nem caro."
+    },
+    {
+      "id": "omar-nptumc",
+      "file": "omar-nptumc.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا كل يوم باصحى بدري الساعة ستة، بشرب قهوة في السوق وبشتغل طول اليوم بالتاكسي.",
+      "pt": "Eu todo dia acordo cedo às seis horas, tomo café no mercado e trabalho o dia inteiro de táxi."
+    },
+    {
+      "id": "omar-4l3b4o",
+      "file": "omar-4l3b4o.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وإنت يا باشا؟ بتصحى بدري زيي وبتشرب شاي ولا قهوة كل يوم؟",
+      "pt": "E você, chefe? Acorda cedo como eu e toma chá ou café todo dia?"
+    },
+    {
+      "id": "omar-i2u9b7",
+      "file": "omar-i2u9b7.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بسألك بتعمل إيه كل يوم في حياتك يا باشا، مش الساعة كام دلوقتي!",
+      "pt": "Estou te perguntando o que você faz todo dia na sua vida, chefe, não que horas são agora!"
+    },
+    {
+      "id": "omar-1afe0g0",
+      "file": "omar-1afe0g0.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جميل أوي! الصبح بدري أحلى وقت في القاهرة، الشارع بيكون فاضي قبل الزحمة.",
+      "pt": "Muito legal! De manhã cedo é a melhor hora no Cairo, a rua fica vazia antes do movimento."
+    },
+    {
+      "id": "omar-4ghqqs",
+      "file": "omar-4ghqqs.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حشوفك تاني في سوق الصاغة أي وقت تحتاج تاكسي يا باشا! مع السلامة!",
+      "pt": "Te vejo de novo no Suq al-Sagha qualquer hora que precisar de táxi, chefe! Vá em paz!"
+    },
+    {
+      "id": "omar-143wduc",
+      "file": "omar-143wduc.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_taksi_yom",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "القطر بيروح إسكندرية والأقصر وأسوان كل يوم الصبح وبالليل من محطة مصر.",
+      "pt": "O trem vai para Alexandria, Luxor e Assuã todo dia de manhã e à noite a partir da estação Masr."
+    },
+    {
+      "id": "amira-kzixtl",
+      "file": "amira-kzixtl.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أنا أميرة، ساكنة هنا في ساحة الخان وعندي أوضة صغيرة للشغل.",
+      "pt": "Olá, meu querido! Eu sou a Amira, moro aqui no Largo do Khan e tenho uma salinha para o trabalho."
+    },
+    {
+      "id": "amira-vog52q",
+      "file": "amira-vog52q.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نسيت الكتاب بتاعي وأنا برتب الأوضة قبل ما أفتح. شفت الكتاب فين يا حبيبي؟",
+      "pt": "Esqueci o meu livro enquanto arrumava a sala antes de abrir. Onde você viu o livro, meu querido?"
+    },
+    {
+      "id": "amira-1uqbbdq",
+      "file": "amira-1uqbbdq.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "زينب قالت لك على الطريق لحد ساحة الخان؟ هي صاحبتي من زمان وعارفة كل الشارع.",
+      "pt": "A Zeinab te mostrou o caminho até o Largo do Khan? Ela é minha amiga há muito tempo e conhece a rua toda."
+    },
+    {
+      "id": "amira-1yg7u47",
+      "file": "amira-1yg7u47.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "كلمت عمر سواق التاكسي في سوق الصاغة؟ هو جاري، وكل يوم بيصحى بدري ويشتغل.",
+      "pt": "Você falou com o Omar, motorista de táxi no Suq al-Sagha? Ele é meu vizinho, todo dia acorda cedo e trabalha."
+    },
+    {
+      "id": "amira-82tsa3",
+      "file": "amira-82tsa3.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي، الكتاب مش في الشارع، أنا سيبته جوه عندي!",
+      "pt": "Não, meu querido, o livro não está na rua, eu deixei ele aqui dentro comigo!"
+    },
+    {
+      "id": "amira-fwwvo6",
+      "file": "amira-fwwvo6.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، هو هناك فعلا! شكرا يا حبيبي، لقيته على الترابيزة جنب الشنطة والكراسة بتاعتي.",
+      "pt": "Sim, está ali mesmo! Obrigada, meu querido, achei na mesa perto da bolsa e do meu caderno."
+    },
+    {
+      "id": "amira-1xsl5kq",
+      "file": "amira-1xsl5kq.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، ده شغلي من زمان! أنا بعمل فوانيس نحاس ملونة هنا في ساحة الخان.",
+      "pt": "Sim, é o meu trabalho há muito tempo! Eu faço lanternas de cobre coloridas aqui no Largo do Khan."
+    },
+    {
+      "id": "amira-s5ifx9",
+      "file": "amira-s5ifx9.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي، اقعد واستريح شوية! نورت الأوضة وساحة الخان كلها.",
+      "pt": "Entre, meu querido, sente-se e descanse um pouco! Que bom que você veio ao Largo do Khan."
+    },
+    {
+      "id": "amira-1ej79s",
+      "file": "amira-1ej79s.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آسفة يا حبيبي، القهوة خلصت النهارده. تشرب إيه؟ عندي شاي سخن ومية ساقعة.",
+      "pt": "Desculpe, meu querido, o café acabou hoje. O que você bebe? Tenho chá quente e água gelada."
+    },
+    {
+      "id": "amira-rv31cy",
+      "file": "amira-rv31cy.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مفيش قهوة هنا يا حبيبي، القهوة عند عم سيد في شارع المعز! أنا عندي شاي ومية بس.",
+      "pt": "Não tem café aqui, meu querido, o café é com o ʿAmm Sayyid na rua al-Muizz! Eu só tenho chá e água."
+    },
+    {
+      "id": "amira-162bpjq",
+      "file": "amira-162bpjq.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا يا حبيبي! أنا مبسوطة أوي بزيارتك، اتفضل واستريح شوية.",
+      "pt": "Obrigada, meu querido! Estou muito feliz com a sua visita, fique à vontade e descanse um pouco."
+    },
+    {
+      "id": "amira-b9zupe",
+      "file": "amira-b9zupe.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نورت الأوضة وساحة الخان يا حبيبي! تعالى تاني أي وقت، باب الأوضة مفتوح، مع السلامة!",
+      "pt": "Que bom que você veio ao Largo do Khan, meu querido! Venha de novo qualquer hora, a porta da sala está aberta, vá em paz!"
+    },
+    {
+      "id": "amira-wkscf",
+      "file": "amira-wkscf.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_oda_diyafa",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الصبح ساحة الخان هادية وجميلة أوي، بنقعد فيها. بالليل بتبقى زحمة شوية بالناس والفوانيس.",
+      "pt": "De manhã o Largo do Khan é tranquilo e muito bonito, a gente senta lá. À noite fica um pouco movimentado com gente e lanternas."
     }
   ]
 }

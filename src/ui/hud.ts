@@ -2,8 +2,9 @@
 import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { Game } from '../core/game.ts'
 import {
-  CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, catchable, choose,
-  glossAgora, grab, hint, lockedChoices, navigateToReference, npcHasKnowledge, sayFree, triggerProfessionAction,
+  CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, barraAtividade,
+  bubbleLines, catchable, choose, glossAgora, grab, has, hint, interacaoAtividade, lockedChoices, navigateToReference,
+  npcHasKnowledge, npcPos, npcStatusAtividade, sayFree, subtituloFim, triggerProfessionAction,
   useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
@@ -25,7 +26,6 @@ import { renderInteriorBannerHtml } from './interior.ts'
 import type { CityContent, LevelTuning, Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
 import { type Lex } from '../core/lexicon.ts'
-import { pathLength } from '../core/map.ts'
 import { fmtMoney } from '../core/rpg.ts'
 import { effectiveChoiceCost, npcIsInteractive } from '../core/storylets.ts'
 import { availableProfessionActions, type ProfessionActionKind } from '../core/profissoes.ts'
@@ -37,7 +37,9 @@ import { cityChallenges, isChallengeDone, langDisplayName, speechLang, questEvid
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
-import { renderNpcAskHtml } from './guia.ts'
+import { npcLimitsOf, npcProfessionOf, renderNpcAskHtml } from './guia.ts'
+import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
+import { fabricaDoNavegador, ligarVozEm, type EntradaVoz, type IdiomaVoz } from './voz-entrada.ts'
 import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento } from '../core/nivelamento.ts'
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
@@ -90,7 +92,10 @@ export interface StartScreenOpts {
   cityName: string
   lang: string
   visits: number
-  friend: boolean
+  /** Subtítulo de primeira visita vindo do pacote da cidade (pacote.idioma.subtituloInicio). */
+  subtituloInicio?: string
+  /** A cidade lembra das escolhas do jogador (memória genérica, não um booleano por personagem). */
+  hasMemory?: boolean
   savedLevel?: Level
   completedTitles?: readonly string[]
   nextTitle?: string
@@ -120,16 +125,10 @@ export function renderStartScreenHtml(opts: StartScreenOpts): string {
     progressHtml = `<div class="inicio-progresso" aria-label="Progresso salvo">${doneLine}${nextLine}</div>`
   }
 
+  const hasMemory = opts.hasMemory ?? false
   const visitLine = opts.visits
-    ? `Visita nº ${opts.visits + 1}.${opts.friend && opts.lang === 'de' ? ' A praça lembra das suas escolhas.' : ''}`
-    : opts.lang === 'fr'
-      ? 'Uma praça viva com vários moradores disponíveis em francês.'
-      : opts.lang === 'ja'
-      ? 'Uma manhã na rua do templo, em japonês.'
-      : opts.lang === 'arz' ? 'Uma manhã no Cairo, em árabe egípcio.'
-      : opts.lang === 'zh'
-      ? 'Uma manhã perto da Torre do Tambor, em mandarim.'
-      : 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.'
+    ? `Visita nº ${opts.visits + 1}.${hasMemory ? ' A praça lembra das suas escolhas.' : ''}`
+    : opts.subtituloInicio ?? `Uma praça viva com vários moradores disponíveis em ${langName}.`
 
   const continueLabel = opts.hasProgress
     ? opts.allDone
@@ -247,8 +246,12 @@ function activeDialogNpcId(g: Game): string | null {
     if (spot) return spot.speaker ?? null
     return s.talking
   }
-  if (s.node?.startsWith('lena')) return 'lena'
-  return null
+  if (!s.node) return null
+  // Resolução genérica pelo nó: morador do pacote (node/capítulos) ou desafio ancorado no nó.
+  const n = g.city.npcs.find(x => x.node === s.node || x.capitulos?.some(c => c.node === s.node))
+  if (n) return n.id
+  const ch = (g.city.challenges ?? []).find(c => c.contexto.no === s.node || c.contexto.nos?.includes(s.node!))
+  return ch?.contexto.npc ?? null
 }
 
 function motifMeterLabel(meter: string): string {
@@ -335,11 +338,24 @@ function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
   </section>`
 }
 
-/** Balão do mundo, com glosa separada da fala. */
-export function renderBubbleHtml(line: Line, city: CityContent, gloss: LevelTuning['gloss']): string {
-  const fala = renderVocabText(line.de, city.lexicon, { source: 'dialogo' })
+/** Balão do mundo, com glosa separada da fala (suporta uma ou várias falas em sequência). */
+export function renderBubbleHtml(lineOrLines: Line | readonly Line[], city: CityContent, gloss: LevelTuning['gloss']): string {
+  const lines: readonly Line[] = Array.isArray(lineOrLines) ? lineOrLines : [lineOrLines]
+  if (!lines.length) return ''
   const dir = rtlAttr(city.lang)
-  return `<b>${esc(city.speakers[line.who] ?? line.who)}</b> ${dir ? `<span lang="${esc(city.lang)}"${dir}>${fala}</span>` : fala}${gloss === 'sempre' ? `<small>${esc(line.pt)}</small>` : ''}`
+  const renderText = (line: Line, lineIdx?: number) => {
+    const fala = renderVocabText(line.de, city.lexicon, lineIdx !== undefined ? { lineIdx, source: 'dialogo' } : { source: 'dialogo' })
+    return dir ? `<span lang="${esc(city.lang)}"${dir}>${fala}</span>` : fala
+  }
+  if (lines.length === 1) {
+    const line = lines[0]
+    return `<b>${esc(city.speakers[line.who] ?? line.who)}</b> ${renderText(line)}${gloss === 'sempre' ? `<small>${esc(line.pt)}</small>` : ''}`
+  }
+  return lines.map((line, i) => {
+    const showSpeaker = i === 0 || line.who !== lines[i - 1].who
+    const speaker = showSpeaker ? `<b>${esc(city.speakers[line.who] ?? line.who)}</b> ` : ''
+    return `<div class="balao-fala">${speaker}${renderText(line, i)}${gloss === 'sempre' ? `<small>${esc(line.pt)}</small>` : ''}</div>`
+  }).join('')
 }
 
 /**
@@ -347,6 +363,9 @@ export function renderBubbleHtml(line: Line, city: CityContent, gloss: LevelTuni
  * controles declarativos de motivos musicais (#53), respeito à regra de `gloss` (A1/A2/B1),
  * ações reais de profissão (#4) e seção retrátil "Perguntar fora de missão" (#7). Testável sem navegador.
  */
+/** Idioma escolhido para a voz no bloco "Perguntar fora de missão" (lembra entre conversas). */
+const vozNpc: { idioma: IdiomaVoz } = { idioma: 'alvo' }
+
 export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
   const gloss = glossAgora(g)
@@ -436,6 +455,9 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
       npcId,
       npcName,
       npcTone,
+      npcProfession: npcProfessionOf(npcProfile),
+      npcLimits: npcLimitsOf(npcProfile),
+      voz: { suportado: Boolean(fabricaDoNavegador()), idioma: vozNpc.idioma },
       lang: g.city.lang,
       level: s.level,
       query: askRes?.query ?? '',
@@ -480,6 +502,10 @@ export interface HudPedagogyHooks {
   onEnterInterior?: (portal: NearbyPortalMatch) => void
   onInteriorAction?: (action: NearbyInteriorAction) => void
   onExitInterior?: () => void
+  /** morador recebeu pergunta sobre a interface: abre o Guia já com ela (#612) */
+  onOpenGuide?: (query: string) => void
+  /** destaque vindo de uma resposta de morador (mapa, missão, objeto) */
+  onHighlight?: (h: GuideHighlight, opts: GuideHighlightOpts) => void
 }
 
 export interface Hud {
@@ -499,10 +525,17 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   let initializedChallenges = false
   let unsubMotif: (() => void) | null = null
   let unsubMute: (() => void) | null = null
+  let vozNpcCtrl: EntradaVoz | null = null
   const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
 
+  function stopNpcVoice() {
+    vozNpcCtrl?.parar()
+    vozNpcCtrl = null
+  }
+
   function cleanupMotifUi() {
+    stopNpcVoice()
     unsubMotif?.()
     unsubMotif = null
     unsubMute?.()
@@ -692,6 +725,41 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       stopAudio()
       navigateToReference(g, { npcId: b.dataset.npcGotoNpc, place: b.dataset.npcGotoPlace, city: b.dataset.npcGotoCity })
     })
+    // Fronteira mundo × interface: o morador não sabe de botões; o Guia abre já com a pergunta
+    box.querySelectorAll<HTMLButtonElement>('[data-npc-open-guide]').forEach(b => b.onclick = () => {
+      stopNpcVoice()
+      stopAudio()
+      ped?.onOpenGuide?.(b.dataset.npcOpenGuide ?? '')
+    })
+    box.querySelectorAll<HTMLButtonElement>('[data-npc-highlight]').forEach(b => b.onclick = () => {
+      stopNpcVoice()
+      const hl = highlightOf(s.lastNpcAsk)
+      if (hl) ped?.onHighlight?.(hl, { abrirMapa: hl.kind === 'mapa', andar: false })
+    })
+    // 🎤 no bloco do morador: idioma da cidade ou português, mesmo motor determinístico
+    if (askForm && npcId) {
+      const status = box.querySelector<HTMLElement>('.npc-ask-voz-status')
+      vozNpcCtrl = ligarVozEm(askForm, 'npc-ask', {
+        fabrica: fabricaDoNavegador(),
+        lang: () => g.city.lang,
+        estado: vozNpc,
+        pararAudio: stopAudio,
+        aoTexto: texto => {
+          if (!currentTurn()) return
+          stopAudio()
+          askNpcOutOfQuest(g, npcId, texto)
+          ped?.onPersist()
+          ped?.onDiaryChanged?.()
+          renderDialog(g)
+        },
+        aoEstado: ouvindo => {
+          if (!status) return
+          if (ouvindo) status.textContent = '🎤 Ouvindo…'
+          else if (status.textContent === '🎤 Ouvindo…') status.textContent = ''
+        },
+        aoErro: msg => { if (status) status.textContent = msg },
+      })
+    }
 
     const form = box.querySelector<HTMLFormElement>('form.livre')
     if (!form) return
@@ -764,7 +832,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
     $('#fim').innerHTML = `<div class="card">
       <h2>Fim da visita · ${esc(s.level)}</h2>
-      <p class="sub">${s.flags.includes('venceu') ? 'Você ganhou a corrida de barquinhos!' : s.flags.includes('perdeu') ? 'A Lena chegou antes — mas você ganhou um barquinho de madeira!' : 'A praça ainda tem histórias abertas.'}</p>
+      <p class="sub">${esc(subtituloFim(g))}</p>
       <p class="hint">Personagem: Nível ${esc(String(s.hero.level))} (${esc(String(s.hero.xp))} XP · progressão de RPG, separada do perfil do idioma).</p>
       ${evidenceBlock}
       <ul class="log">${s.log.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Passeio tranquilo pela praça.</li>'}</ul>
@@ -826,7 +894,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; renderDialog(g); if (!ped?.isBlocked()) speak(s.shown) }
         box.hidden = false
       } else {
-        if (lastShown !== null || unsubMotif || unsubMute) { stopAudio(); cleanupMotifUi() }
+        if (lastShown !== null || unsubMotif || unsubMute || vozNpcCtrl) { stopAudio(); cleanupMotifUi() }
         box.hidden = true
         lastShown = null
       }
@@ -849,7 +917,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const convite = !c && s.phase === 'explorar' ? s.convite : null
       btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
       btn.classList?.toggle('falar', Boolean(convite))
-      if (c) btn.textContent = s.phase === 'regata' ? 'Empurrar o barco' : 'Pegar este barco'
+      if (c) btn.textContent = interacaoAtividade(g)?.rotulo ?? 'Pegar'
       else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
       else if (nearAct) btn.textContent = nearAct.label
       else if (nearPortal) btn.textContent = nearPortal.label
@@ -875,36 +943,34 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       }
 
       const bar = $('#corrida')
-      const real = inside
-        ? undefined
-        : s.phase === 'regata' ? s.race?.mine : s.boat === 'fugindo' && s.flags.includes('ajudando') ? s.boats.find(b => !b.decoy) : undefined
-      bar.hidden = !real
-      if (real) {
-        const path = s.phase === 'regata' ? g.racePath : g.path
-        const L = pathLength(path)
-        ;($('#corrida i')).style.width = `${Math.min(100, real.s / L * 100)}%`
+      const prog = inside ? null : barraAtividade(g)
+      bar.hidden = !prog
+      if (prog) {
+        ;($('#corrida i')).style.width = `${Math.min(100, prog.progresso * 100)}%`
         const her = $('#corrida b')
-        her.hidden = s.phase !== 'regata'
-        if (s.race) her.style.left = `${Math.min(100, s.race.hers.s / L * 100)}%`
-        bar.dataset.fim = s.phase === 'regata' ? 'Kaufhaus' : 'grade'
+        her.hidden = prog.secundario == null
+        if (prog.secundario != null) her.style.left = `${Math.min(100, prog.secundario * 100)}%`
+        bar.dataset.fim = prog.fim
       }
 
       const bub = $('#balao')
       if (s.bubble) {
         const p = view.project(s.bubble.at, 2.6)
         bub.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`
-        const key = s.bubble.line.de + s.bubble.until
+        const lines = bubbleLines(s.bubble)
+        const key = `${lines.map(l => `${l.who}:${l.de}`).join('\n')}|${s.bubble.until}`
         if (key !== bubbleKey) {
           bubbleKey = key
           const gloss = g.city.tuning[s.level].gloss
-          bub.innerHTML = renderBubbleHtml(s.bubble.line, g.city, gloss)
-          const line = s.bubble.line
+          bub.innerHTML = renderBubbleHtml(lines, g.city, gloss)
           bub.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
             const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
-            if (word && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
+            const idx = Number(b.dataset.line ?? 0)
+            const line = lines[Number.isInteger(idx) && idx >= 0 && idx < lines.length ? idx : 0]
+            if (word && line && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
               line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id })
           })
-          if (!ped?.isBlocked()) speak([line])
+          if (!ped?.isBlocked() && lines.length) speak(lines)
         }
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }
@@ -914,18 +980,18 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       // Nomes de rua e setas de direção ficam só no minimapa.
       const candidatos: [string, string, { x: number; z: number }, number, boolean, string?][] = []
       if (inside) {
-        for (const lbl of interiorLabels(inside, s.hugWork)) {
+        for (const lbl of interiorLabels(inside, s.workClock)) {
           candidatos.push([lbl.key, lbl.text, lbl.at, lbl.y, lbl.kind !== 'exit'])
         }
       } else {
         const orderProps = ped?.orders?.length ? cityOrderProps(ped.orders, g.city, g.map) : []
-        for (const n of g.city.npcs.filter(x => x.node)) {
-          const t = g.city.speakers[n.who] ?? n.id
-          candidatos.push([t, (s.npcMemory[n.id]?.affinity ?? 0) > 0 ? `${t} ♥` : t, n.at, 2.3, true])
+        const rotuloMorador = (id: string, nome: string, y: number) => {
+          const aff = npcStatusAtividade(g, id)?.afinidade ?? s.npcMemory[id]?.affinity ?? 0
+          candidatos.push([nome, aff > 0 ? `${nome} ♥` : nome, npcPos(g, id), y, true])
         }
-        if (g.city.lostItem) {
-          const lenaText = s.flags.includes('devolvido') || s.flags.includes('amiga') ? 'Lena ♥' : 'Lena'
-          candidatos.push(['Lena', lenaText, s.lena, 1.6, true])
+        for (const n of g.city.npcs) {
+          if (n.if && !has(s, n.if)) continue
+          rotuloMorador(n.id, g.city.speakers[n.who] ?? n.id, 2.3)
         }
         for (const sp of g.city.spots ?? []) candidatos.push([sp.label, sp.label, sp.at, 1.6, true])
         for (const p of orderProps) candidatos.push([`📜 ${p.label}`, `📜 ${p.label}`, p.renderAt, 2.1, true])

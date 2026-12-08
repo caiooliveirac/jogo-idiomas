@@ -1,8 +1,24 @@
-# Conversa livre do jogo de idiomas (Haiku 5.5 pelo servidor). Escuta só em 127.0.0.1:4181; o nginx expõe /jogo/api/.
+# Conversa livre do jogo de idiomas (Opus 5.5 effort low + ElevenLabs v4 Turbo pelo servidor).
+# Escuta só em 127.0.0.1:4181; o nginx expõe /jogo/api/.
 # Instalação (uma vez):  sudo cp deploy/jogo-conversa.service /etc/systemd/system/ && sudo systemctl daemon-reload
 #                        sudo systemctl enable --now jogo-conversa
-# A chave fica em /etc/jogo-idiomas/conversa.env (root, 600): ANTHROPIC_API_KEY=...  (opcional: CONVERSA_MODELO,
-# CONVERSA_TETO_USD_DIA, CONVERSA_RACIOCINIO=on). Sem chave o serviço sobe e responde com o motor local.
+# As chaves ficam exclusivamente em /etc/jogo-idiomas/conversa.env (root, 600):
+#   ANTHROPIC_API_KEY=...             (sem chave, o serviço sobe e responde com o motor local)
+#   ELEVENLABS_API_KEY=...            (opcional: habilita TTS eleven_v4_turbo, STT scribe_v1 e voz dos moradores; sem chave, segue em texto / 503 limpo)
+#   CONVERSA_MODELO=claude-opus-5-5   (padrão: claude-opus-5-5; omite `thinking` automaticamente)
+#   CONVERSA_ESFORCO=low              (padrão: low)
+#   CONVERSA_RACIOCINIO=on            (opcional para modelos não-Opus)
+#   CONVERSA_TETO_USD_DIA=3           (opcional: teto diário do modelo em USD)
+#   CONVERSA_TTS_FORMATO=mp3_44100_128  (opcional: ex. mp3_44100_64 ou mp3_44100_128)
+#   CONVERSA_TTS_MAX_CHARS_DIA=100000   (opcional: teto diário de caracteres TTS)
+#   CONVERSA_STT_MODELO=scribe_v1       (opcional: modelo STT da ElevenLabs)
+#   VOZ_MODELO / VOZ_MODELO_RESERVA / VOZ_TETO_CARACTERES_DIA (opcionais da voz do assistente/texto; cache em /var/www/jogo/dados/voz)
+# Identidade Cloudflare Access (opcional, no mesmo /etc/jogo-idiomas/conversa.env):
+#   ACCESS_TEAM_DOMAIN=<seu-time>.cloudflareaccess.com
+#   ACCESS_AUD=<aud-tag-1>[,<aud-tag-2>]
+#   ACCESS_CERTS_URL=https://<seu-time>.cloudflareaccess.com/cdn-cgi/access/certs  (opcional)
+#   ACCESS_SERVICE_TOKENS=<client-id>=<identidade-canonica>[,...]                  (opcional, apps Apple)
+# Sem ACCESS_TEAM_DOMAIN ou ACCESS_AUD o verificador fica inativo e ignora Cf-Access-Jwt-Assertion (fluxo só por cookie/código).
 [Unit]
 Description=Jogo de idiomas: conversa livre com moradores
 After=network-online.target

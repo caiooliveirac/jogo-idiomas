@@ -1978,27 +1978,15 @@
   },
   "tuning": {
     "A1": {
-      "boatSpeed": 1.3,
-      "headStart": 3,
-      "boatVisible": null,
       "marker": true,
-      "lenaWait": 3,
       "gloss": "sempre"
     },
     "A2": {
-      "boatSpeed": 1.7,
-      "headStart": 6,
-      "boatVisible": null,
       "marker": false,
-      "lenaWait": 2.6,
       "gloss": "toque"
     },
     "B1": {
-      "boatSpeed": 2.3,
-      "headStart": 16,
-      "boatVisible": 7,
       "marker": false,
-      "lenaWait": 2,
       "gloss": "ajuda"
     }
   },

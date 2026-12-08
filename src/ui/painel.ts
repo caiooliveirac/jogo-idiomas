@@ -14,9 +14,10 @@ import { esc } from './vocab.ts'
 import { fichaAbas, ligarFicha, renderCadernoHtml, type AbaFicha, type SheetPedagogyState } from './ficha.ts'
 import { atalhos, type Atalho } from '../content/atalhos.ts'
 import { activeInterior } from '../core/interiores.ts'
+import { armazenamentoDaSessao, gravarDadoLocal, valorValido } from './dados-locais.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
-const VISTO = 'jogo-idiomas:carimbosVistos'
+const VISTO = 'jogo-idiomas:carimbosVistos' as const
 
 /** Teclas do painel (as do herói vêm de src/content/atalhos.ts, lista única da thread de movimento). */
 export const ATALHOS_PAINEL: readonly Atalho[] = [
@@ -32,6 +33,7 @@ export const ATALHOS_PAINEL: readonly Atalho[] = [
   { tecla: 'M', acao: 'mapa da cidade', toque: '⤢ no minimapa' },
   { tecla: 'Q', acao: 'ir até a conversa aberta mais perto', toque: 'tocar no chamado' },
   { tecla: 'H', acao: 'esta lista', toque: 'rodapé do caderno' },
+  { tecla: 'G', acao: 'abrir o Guia e Diário de ajuda', toque: 'botão Guia' },
 ]
 
 /** Teclas da conversa (src/ui/hud.ts aplica). */
@@ -141,7 +143,7 @@ export interface PainelOpts {
   getGame(): Game | null
   /** direção para onde a câmera olha (mesma do minimapa) */
   frente(): Vec
-  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta'>
+  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta' | 'destaque'>
   /** manda o herói até um ponto da rua (sai do interior se for preciso) */
   andarAte(p: Vec): void
   pontosEncomenda: readonly Vec[]
@@ -171,6 +173,10 @@ export interface Painel {
   fechar(): boolean
   aberto(): boolean
   abrirMenu(aba?: Aba): void
+  /** mapa grande da cidade (o Guia abre para mostrar um destaque) */
+  abrirMapa(): void
+  /** lista de atalhos (o Guia abre quando a pergunta é sobre teclas) */
+  abrirAtalhos(): void
   /** Redesenha a aba aberta (ex.: a lista-alvo terminou de baixar). */
   redesenhar(): void
 }
@@ -185,9 +191,14 @@ export function createPainel(o: PainelOpts): Painel {
   let jogo: Game | null = null, feitosAntes = new Map<string, number>()
   let toqueParaMundo: ((x: number, y: number) => Vec) | null = null
 
-  const vistos = (cidade: string) => { try { return Number(JSON.parse(localStorage.getItem(VISTO) ?? '{}')[cidade]) || 0 } catch { return 0 } }
+  const st = armazenamentoDaSessao(o.bot, () => localStorage)
+  const lerVistos = (): Record<string, number> => {
+    try { const raw = st?.getItem(VISTO); if (valorValido(VISTO, raw)) return JSON.parse(raw) } catch { /* sem armazenamento */ }
+    return {}
+  }
+  const vistos = (cidade: string) => lerVistos()[cidade] ?? 0
   const marcarVistos = (cidade: string, n: number) => {
-    try { const v = JSON.parse(localStorage.getItem(VISTO) ?? '{}'); v[cidade] = n; localStorage.setItem(VISTO, JSON.stringify(v)) } catch { /* sem armazenamento */ }
+    if (st) gravarDadoLocal(st, VISTO, JSON.stringify({ ...lerVistos(), [cidade]: n }))
   }
   const agora = (g: Game) => agoraJogo(g.state) // relógio do mundo (12× o real, só jogando)
   const aberto = () => !menu.hidden || !mapa.hidden || !atalhos.hidden
@@ -308,7 +319,7 @@ export function createPainel(o: PainelOpts): Painel {
   }
 
   return {
-    aberto, fechar, abrirMenu,
+    aberto, fechar, abrirMenu, abrirMapa, abrirAtalhos,
     redesenhar() { const g = o.getGame(); if (g && !menu.hidden) desenharAba(g) },
     tecla(e) {
       const k = e.key.toLowerCase()
@@ -335,7 +346,7 @@ export function createPainel(o: PainelOpts): Painel {
         if (perto && g.state.phase === 'explorar' && !activeInterior(g)) o.andarAte(perto.at)
         return true
       }
-      const outro = ({ j: '#missaoBtn', l: '#encomendasBtn' } as Record<string, string>)[k]
+      const outro = ({ j: '#missaoBtn', l: '#encomendasBtn', g: '#guiaBtn' } as Record<string, string>)[k]
       if (outro) { fechar(); $<HTMLButtonElement>(outro).click(); return true }
       return aberto()
     },

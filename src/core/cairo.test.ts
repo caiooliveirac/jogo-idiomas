@@ -28,13 +28,13 @@ function abrir(level: Level, id: string) {
 const caixa = (name: string) => cairoMapa.boxes.find(b => b.name === name)!
 
 describe('Cairo: viagem e a mesma engine em árabe egípcio', () => {
-  it('Freiburg ↔ Cairo de trem: paga o bilhete, muda a cidade e volta', () => {
+  it('Freiburg ↔ Cairo de trem: gratuito e instantâneo, muda a cidade e volta sem saldo (#597)', () => {
     expect(world.cities.cairo?.country).toBe('Egito')
     expect(destinations(world, 'freiburg').map(d => d.to)).toContain('cairo')
     expect(destinations(world, 'cairo').map(d => d.to)).toContain('freiburg')
     const rail = world.rails.find(r => (r.a === 'freiburg' && r.b === 'cairo') || (r.a === 'cairo' && r.b === 'freiburg'))!
-    expect(rail.returnIfBroke).toBe(true)
-    const h = newHero(); h.money = rail.price * 2
+    expect(rail).toMatchObject({ price: 0, minutes: 0 })
+    const h = newHero(); h.money = 0
     expect(travel(h, world, 'cairo').ok).toBe(true)
     expect(h.city).toBe('cairo')
     expect(travel(h, world, 'freiburg').ok).toBe(true)
@@ -206,6 +206,12 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
         // só as cenas do próprio morador da ficha: outro vendedor pode dar o mesmo item por outro preço (konbini do Kenji, lição 16)
         const custos = LEVELS.flatMap(l => Object.values(city.dialog[l]).filter(n => n.lines.some(x => x.who === f.id)).flatMap(n =>
           n.choices.filter(c => c.reward?.item === of.item && c.cost !== undefined).map(c => c.cost!)))
+        // comércio declarativo (core/comercio.ts, Dublin): o preço da banca do próprio morador também conta como custo
+        for (const com of Object.values(city.comercio ?? {})) if (com.npcId === f.id)
+          for (const l of LEVELS) { const p = com.precosPorNivel?.[l]?.[of.item]; if (p !== undefined) custos.push(p) }
+        // banca vizinha da mesma rua (Dublin: Niamh oferece na conversa os legumes que o Pádraig vende na cena)
+        if (!custos.length) custos.push(...LEVELS.flatMap(l => Object.values(city.dialog[l]).flatMap(n =>
+          n.choices.filter(c => c.reward?.item === of.item && c.cost !== undefined).map(c => c.cost!))))
         expect(custos.length, `${cidadeId}/${f.id}/${of.item}`).toBeGreaterThan(0)
         for (const custo of custos) expect(of.preco, `${cidadeId}/${f.id}/${of.item}`).toBe(custo)
       }
@@ -224,9 +230,9 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
 describe("Cairo: mapa da Shari' al-Muizz", () => {
   it('estilo egípcio: sem água, sem Bächle, sem telhado europeu, sem kit de casas nem mosaicos', () => {
     expect(cairoMapa.estilo).toBe('egito')
-    expect(cairoMapa.water).toEqual([])
-    expect(cairoMapa.branchOk).toEqual([])
-    expect(cairoMapa.branchWrong).toEqual([])
+    expect(cairoMapa.water).toBeUndefined()
+    expect(cairoMapa.branchOk).toBeUndefined()
+    expect(cairoMapa.branchWrong).toBeUndefined()
     expect(cairoMapa.kitCasas).toBeUndefined()
     expect(cairoMapa.mosaicos).toBeUndefined()
     expect(cairoMapa.canais).toBeUndefined()
@@ -297,7 +303,7 @@ describe("Cairo: mapa da Shari' al-Muizz", () => {
 
   it('âncoras, moradores, estação e rótulos ficam na rua livre; rótulos bilíngues', () => {
     const a = cairoMapa.anchors
-    for (const p of [a.start, a.hug, a.lena, a.lenaWait, cairoMapa.stations![0].at, ...cairo.npcs.map(n => n.at)]) {
+    for (const p of [a.start, ...(a.lookAt ? [a.lookAt] : []), cairoMapa.stations![0].at, ...cairo.npcs.map(n => n.at)]) {
       expect(isBlocked(cairoMapa, p), JSON.stringify(p)).toBe(false)
     }
     for (const l of cairoMapa.labels) expect(l.text, l.text).toMatch(/[؀-ۿ].* · .*[A-Za-z]/)

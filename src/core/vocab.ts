@@ -16,7 +16,8 @@ import type { Lex, WordLog } from './lexicon.ts'
 export const VOCAB_SCHEMA = 1 as const
 export const DAY_MS = 86_400_000
 
-export type VocabSource = 'dialogo' | 'quest' | 'desafio' | 'migracao'
+/** 'estacao': palavra salva da dica da tela de transição (#595); só exposição, nunca evidência. */
+export type VocabSource = 'dialogo' | 'quest' | 'desafio' | 'migracao' | 'estacao'
 export type ReviewOutcome = 'reconheceu-assistido' | 'recuperou' | 'errou'
 
 export interface VocabAudioRef {
@@ -46,7 +47,7 @@ export interface VocabEntry {
   pt: string
   /** Referência opcional ao áudio já existente no manifesto. */
   audio?: VocabAudioRef
-  /** Histórico de encontros (diálogo, quest, desafio, migração). */
+  /** Histórico de encontros (diálogo, quest, desafio, migração, estação). */
   encontros: VocabEncounter[]
   /** Só palavras salvas entram na fila; encontros automáticos ficam no histórico. */
   saved: boolean
@@ -103,6 +104,9 @@ const ARTICLES: Record<string, RegExp> = {
   en: /^(?:the|an|a)\s+/i,
   es: /^(?:el|la|los|las|un|una|unos|unas)\s+/i,
   pt: /^(?:o|a|os|as|um|uma|uns|umas)\s+/i,
+  it: /^(?:(?:l['’]|un['’])|(?:il|lo|la|i|gli|le|un|uno|una)\s+)/i,
+  nl: /^(?:de|het|een)\s+/i,
+  el: /^(?:ο|η|το|οι|τα|ένας|μια|ένα)\s+/i,
   // Mandarim não tem artigo: nunca tirar nada do começo (pinyin "a " ou "o " não é artigo).
   zh: /(?!)/,
 }
@@ -474,7 +478,7 @@ export function normalizeVocabStore(raw: unknown): VocabStore {
           .map(x => ({
             t: Number(x.t) || 0,
             contexto: String(x.contexto ?? ''),
-            fonte: (x.fonte === 'dialogo' || x.fonte === 'quest' || x.fonte === 'desafio' || x.fonte === 'migracao')
+            fonte: (x.fonte === 'dialogo' || x.fonte === 'quest' || x.fonte === 'desafio' || x.fonte === 'migracao' || x.fonte === 'estacao')
               ? x.fonte
               : 'dialogo' as VocabSource,
           }))

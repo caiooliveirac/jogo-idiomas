@@ -273,10 +273,10 @@ describe('jiaren: pinyin do A1 e ausência de « em A2/B1', () => {
   })
 })
 
-describe("Xi'an: 4 fios no caderno (#484, #536)", () => {
-  it('preserva os 10 moradores e soma zhonglou e bangmang a jiaren e meitian; metas missoes = 4', () => {
-    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian', 'zhonglou', 'bangmang'])
-    expect(medir(xianMapa, xian).missoes).toBe(4)
+describe("Xi'an: fios no caderno (#484, #536, #631)", () => {
+  it('preserva os 10 moradores e inclui jiaren, meitian, zhonglou e bangmang; metas missoes >= 4', () => {
+    expect(xian.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['jiaren', 'meitian', 'zhonglou', 'bangmang']))
+    expect(medir(xianMapa, xian).missoes).toBeGreaterThanOrEqual(4)
     expect(medir(xianMapa, xian).npcs).toBe(10)
   })
   it('memória da cidade guarda jiaren: e meitian:', () => {

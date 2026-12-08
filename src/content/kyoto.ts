@@ -98,6 +98,18 @@ export const kyoto: CityContent = {
   id: 'kyoto',
   name: 'Kyoto · rua do templo',
   lang: 'ja',
+  // Pacote de cidade (#620): metadados fiéis ao que já existe, sem conteúdo novo.
+  pacote: {
+    idioma: { nomeIdioma: 'japonês', escrita: 'kana-kanji', direcao: 'ltr', subtituloInicio: 'Uma manhã na rua do templo, em japonês.' },
+    marcos: [
+      { nome: 'Yasaka-no-tō · お寺', at: { x: 0, z: -14 } },
+      { nome: '鳥居 · torii', at: { x: 0, z: -2 } },
+      { nome: 'はるとの こうぼう · oficina do Haruto', at: { x: -18, z: 10 } },
+      { nome: 'たなかの おちゃや · casa de chá', at: { x: 14, z: 12 } },
+    ],
+    conexoes: { ligacoes: ['freiburg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_kyoto.jpg'],
+  },
   intro: 'Kyoto! Agora a língua é japonês. O Haruto, o carpinteiro de templos que você conheceu em Freiburg, tem a oficina perto da estação; a casa de chá da Tanaka fica do outro lado da rua.',
   npcs: [
     { id: 'haruto', curriculo: ['ja.can.falar-do-trabalho', 'ja.can.falar-de-hobbies', 'ja.can.contar-viagem'], who: 'haruto', at: { x: -18, z: 4.5 }, node: 'haruto_oi', done: 'haruto:kyoto', color: '#3d4a5c', apron: '#c9b08a', modelo: 'fig_trabalhador' },
@@ -117,9 +129,9 @@ export const kyoto: CityContent = {
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   // Sem \b: em japonês não há fronteira de palavra para a regex.
   lexicon: [

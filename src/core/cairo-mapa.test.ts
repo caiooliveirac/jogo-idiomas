@@ -41,13 +41,14 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     expect(md.marcos).toBe(0)
     expect(md.enfeites).toBe(0)
     expect(md.interiores).toBe(1)
-    // 8 moradores com corpo (#559, #561, #572: Zeinab e Hoda somam aos 6 anteriores); a conversa livre segue em 6 (sem ficha nova)
-    expect(md.npcs).toBe(8)
+    // 10 moradores com corpo (#628: Omar e Amira somam aos 8 anteriores e batem a meta 10/10); a conversa livre segue em 6 (sem ficha nova)
+    expect(md.npcs).toBe(10)
     expect(md.conversa).toBe(6)
     expect(md.missoes).toBe(0)
     expect(m.estilo).toBe('egito')
     expect(m.kitCasas).toBeUndefined()
-    expect(m.water).toEqual([])
+    expect(m.water).toBeUndefined()
+    expect(m.multidao).toBe(multidaoCairo)
   })
 
   it('o traçado antigo continua idêntico (15 caixas, âncoras, estação, interiores, multidão)', () => {
@@ -55,7 +56,7 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     const linha = (b: Box) => [r(b.x), r(b.z), r(b.w), r(b.d), b.kind, b.frente ?? null]
     expect(m.boxes.slice(0, ANTIGOS).map(linha)).toEqual(LOTE_309)
     expect(m.street).toEqual({ x: 0, z: -14, w: 10, d: 88 })
-    expect(m.anchors).toEqual({ start: { x: 0, z: 24 }, hug: { x: -3.4, z: 7.4 }, lena: { x: 2, z: 13 }, lenaWait: { x: 2, z: 13 }, decoys: [], clumps: [] })
+    expect(m.anchors).toEqual({ start: { x: 0, z: 24 }, lookAt: { x: -3.4, z: 7.4 } })
     expect(m.stations).toEqual([{ id: 'cairo', at: { x: 0, z: 28 }, label: 'محطة مصر' }])
     expect(m.interiors).toBe(cairoInteriors)
     expect(m.props.slice(0, 2)).toEqual([{ x: -4.3, z: 10.5, kind: 'banco' }, { x: 4.3, z: -2, kind: 'banco' }])

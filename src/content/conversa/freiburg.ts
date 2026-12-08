@@ -1,7 +1,8 @@
-// Conversa livre em Freiburg · Münsterplatz (07/12): fichas de 6 moradores que já existem e percurso de alemão A1 → A2.
+// Conversa livre em Freiburg · Münsterplatz (07/12): fichas de 7 moradores que já existem e percurso de alemão A1 → A2.
 // Fatos só do que o jogo já mostra (src/content/freiburg*.ts; Haruto em src/content/conversa/kyoto.ts).
-// Ids do currículo: src/content/curriculo/de.ts (Netzwerk neu A1/A2 + jogo-freiburg). Tratamento: Hug e Sommer de Sie, Nico de du.
+// Ids do currículo: src/content/curriculo/de.ts (Netzwerk neu A1/A2 + jogo-freiburg). Tratamento: Hug e Sommer de Sie, Nico e Lena de du.
 // #420: Seidel (Sie; du só no Stammtisch), Lenz (Sie sempre) e Yilmaz (Sie); fatos de freiburg-moradores/cap2/cap8/cap9 e interiores.ts.
+// #675: Lena (du; neta da Frau Hug, barquinho vermelho no Bächle perto da Fischbrunnen).
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const HUG: Ficha = {
@@ -151,6 +152,17 @@ export const NICO: Ficha = {
   ],
   encontros: [{ com: 'hug', hora: 7 }, { com: 'sommer', hora: 15 }],
   oferece: [{ item: 'kaffee', preco: 150, pt: 'um café da bicicleta', exige: ['de.can.pedir-comida-e-bebida', 'de.can.fazer-compras-de-alimentos', 'de.lex.Kaffee'] }],
+  // Contrato de oportunidade (vault specs/conversa-livre): a pergunta muda com o que a conta já provou.
+  oportunidades: [{
+    situacao: 'Pedir uma bebida',
+    objetivo: 'de.can.pedir-comida-e-bebida',
+    motivo: 'Vende café na bicicleta e quer saber como o jogador toma o dele.',
+    expressoes: ['de.gram.preposicao-ohne-acusativo', 'de.gram.dativo-com-mit-e-lugar'],
+    fechada: { orig: 'Mit Milch?', rom: '', pt: 'Com leite?' },
+    aberta: { orig: 'Wie trinkst du deinen Kaffee?', rom: '', pt: 'Como você toma o seu café?' },
+    alternativas: [{ orig: 'Schwarz, bitte', rom: '', pt: 'Preto, por favor' }],
+    reencontro: 'A Frau Hug pergunta o mesmo ao servir o café da padaria; a Selin, no café dela.',
+  }],
   local: {
     saudacao: [{ orig: 'Hallo! Einen Kaffee?', rom: '', pt: 'Oi! Um café?' }],
     retorno: [{ orig: 'Hey, du bist wieder da!', rom: '', pt: 'Ei, você voltou!' }],
@@ -322,7 +334,57 @@ export const YILMAZ: Ficha = {
   },
 }
 
-export const FICHAS_FREIBURG: Record<string, Ficha> = { hug: HUG, sommer: SOMMER, nico: NICO, seidel: SEIDEL, lenz: LENZ, yilmaz: YILMAZ }
+export const LENA: Ficha = {
+  id: 'lena', nome: 'Lena', cidade: 'freiburg', lang: 'de',
+  quem: 'Menina de uns 7 anos, neta da Frau Hug e do Opa Vogt; brinca com o barquinho vermelho (Schiffle) no Bächle, perto da Fischbrunnen.',
+  personalidade: 'Animada, curiosa, falante e cheia de energia; fica empolgada falando do barquinho e das corridas no canal, mas desacelera e ajuda com paciência quando alguém pede.',
+  jeitoDeFalar: 'Trata o jogador sempre por du desde o começo ("Du bist schnell!", "Schau mal!"). Fala animada e rápida quando está empolgada com o barquinho ou a corrida; se o jogador pedir para ir devagar ("Langsamer, bitte"), ri, pede desculpa e repete devagar, bem claro e com frases curtas em alemão A1.',
+  cadencia: 'perguntador',
+  humor: 'Ri de quem quase pisa no Bächle ("Vorsicht! Sonst heiratest du in Freiburg!"), brinca que conhece todas as curvas do canal e sempre quer revanche na corrida de barquinhos.',
+  gostos: ['brincar com o barquinho vermelho (Schiffle) no Bächle', 'apostar corrida de barquinhos até o Kaufhaus', 'as Brezeln quentinhas da padaria da Oma Hug', 'a oficina de madeira do Opa Vogt'],
+  opinioes: ['o barquinho vermelho com vela branca é o mais rápido do Bächle', 'as folhas na água são o maior perigo da corrida', 'quem pisa no Bächle casa em Freiburg', 'a Brezel da Oma Hug é a melhor da praça'],
+  relacoes: [
+    'Frau Hug: a avó (Oma) dela, dona da Bäckerei Hug na Münsterplatz; ela adora contar tudo para a Oma',
+    'Opa Vogt: o avô (Opa) marceneiro dela; construiu o Schiffle vermelho de madeira e também o barquinho verde da corrida',
+    'Jonas: menino que brinca perto da Fischbrunnen e também tem um barquinho no Bächle',
+    'Nico: o rapaz da bicicleta de café na praça; passa sempre perto do Bächle',
+  ],
+  fatos: [
+    'É neta da Frau Hug (dona da Bäckerei Hug) e do Opa Vogt (marceneiro).',
+    'Brinca no Bächle perto da Fischbrunnen com seu barquinho vermelho de vela branca (Schiffle), feito de madeira pelo Opa Vogt.',
+    'O barquinho dela quase ficou preso na grade antes do Martinstor e o jogador ajudou a resgatar.',
+    'O Opa Vogt fez também um barquinho verde para o jogador apostar corrida no Bächle até o Kaufhaus.',
+    'Na corrida de barquinhos, o barco pode prender nas folhas e precisa de um empurrãozinho — sem pisar dentro do Bächle.',
+    'Conhece a lenda de Freiburg: quem pisa no Bächle casa na cidade.',
+  ],
+  improvisavel: ['se o barquinho está rápido hoje', 'se caiu muita folha no Bächle', 'se comeu uma Brezel na padaria da Oma', 'uma corrida nova até o Kaufhaus', 'o tempo na Münsterplatz'],
+  desconhece: ['português (só sabe palavras que o jogador ensinar)', 'o Brasil além de achar que é muito longe e quente', 'história antiga de arquivo (isso é assunto de adulto)'],
+  curiosidades: ['se no Brasil existem canais de água na rua como o Bächle', 'de que cor o jogador gosta mais', 'se o jogador quer apostar outra corrida amanhã', 'como se diz "barco" em português'],
+  motivo: 'O jogador salvou o barquinho vermelho dela no Bächle e virou amigo dela na praça ("Mein Freund vom Boot!").',
+  rotina: {
+    manha: 'brincando com o Schiffle vermelho no Bächle, perto da Fischbrunnen',
+    tarde: 'apostando corridas no Bächle até o Kaufhaus e passando na padaria da Oma Hug',
+    noite: 'guardando o barquinho seco para o dia seguinte e ajudando a Oma Hug',
+  },
+  objetos: [
+    { orig: 'das Boot', rom: '', pt: 'o barquinho', nota: 'Em Freiburg também chamam de "das Schiffle". O dela é vermelho com vela branca.' },
+    { orig: 'das Segel', rom: '', pt: 'a vela do barco', nota: 'A vela branca do barquinho vermelho da Lena.' },
+    { orig: 'das Bächle', rom: '', pt: 'o canal de água', nota: 'Os canais rasos das ruas de Freiburg. "Im Bächle" = no Bächle.' },
+    { orig: 'das Wasser', rom: '', pt: 'a água', nota: '"Im Wasser" = na água. O barquinho desliza na água do Bächle.' },
+  ],
+  encontros: [],
+  local: {
+    saudacao: [{ orig: 'Hallo! Schau mal, mein rotes Boot!', rom: '', pt: 'Oi! Olha só, meu barquinho vermelho!' }, { orig: 'Hey! Spielen wir am Bächle?', rom: '', pt: 'Ei! Vamos brincar no Bächle?' }],
+    retorno: [{ orig: 'Hallo! Du bist wieder da! Noch ein Rennen?', rom: '', pt: 'Oi! Você voltou! Mais uma corrida?' }],
+    obrigado: [{ orig: 'Gern! Du bist super!', rom: '', pt: 'De nada! Você é demais!' }],
+    naoEntendi: [{ orig: 'Oh, sorry! Langsam: mein ro-tes Boot. Verstehst du?', rom: '', pt: 'Ah, desculpa! Devagar: meu bar-qui-nho ver-me-lho. Entende?' }],
+    outro: [{ orig: 'Echt? Cool! Erzähl mal!', rom: '', pt: 'Sério? Legal! Conta mais!' }],
+    despedida: [{ orig: 'Tschüss! Bis morgen am Bächle!', rom: '', pt: 'Tchau! Até amanhã no Bächle!' }],
+    pergunta: [{ orig: 'Magst du mein rotes Schiffle?', rom: '', pt: 'Você gosta do meu Schiffle vermelho?' }, { orig: 'Kommst du morgen wieder zum Rennen?', rom: '', pt: 'Você volta amanhã para a corrida?' }],
+  },
+}
+
+export const FICHAS_FREIBURG: Record<string, Ficha> = { hug: HUG, sommer: SOMMER, nico: NICO, seidel: SEIDEL, lenz: LENZ, yilmaz: YILMAZ, lena: LENA }
 
 const a1 = (secao: string) => ({ fonte: 'netzwerk-neu-a1', secao })
 const a2 = (secao: string) => ({ fonte: 'netzwerk-neu-a2', secao })

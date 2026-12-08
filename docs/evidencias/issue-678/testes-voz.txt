@@ -1,0 +1,40 @@
+ RUN  v5.1.2 /work/repo
+ ✓ src/ui/voz-sessao.test.ts > voz contínua: 1 toque, 1ª resposta e turnos seguintes > desbloqueia áudio e abre microfone no toque; turnos 1, 2 e 3 com métricas completas 46ms
+ ✓ src/ui/voz-sessao.test.ts > interrupção: "Langsamer, bitte" por cima da Lena > corta o áudio na hora, limpa a fila, aborta o que está em voo, responde UMA vez e não conta o cortado como ouvido 5ms
+ ✓ src/ui/voz-sessao.test.ts > interrupção: "Langsamer, bitte" por cima da Lena > corte no balão 1: só o balão 0 (terminado) vai para a escuta, com cortada=true 3ms
+ ✓ src/ui/voz-sessao.test.ts > interrupção: "Langsamer, bitte" por cima da Lena > fala por cima enquanto o modelo pensa: aborta o turno em voo e descarta resposta atrasada 4ms
+ ✓ src/ui/voz-sessao.test.ts > guarda anti-eco: alto-falante × fone > alto-falante: eco proporcional à saída do NPC não dispara; voz real acima da margem dispara 1ms
+ ✓ src/ui/voz-sessao.test.ts > guarda anti-eco: alto-falante × fone > cauda: logo depois que a personagem para, o eco residual ainda não dispara 0ms
+ ✓ src/ui/voz-sessao.test.ts > guarda anti-eco: alto-falante × fone > fone: margem leve e confirmação mais curta 0ms
+ ✓ src/ui/voz-sessao.test.ts > guarda anti-eco: alto-falante × fone > estalo curto (< confirmação) não interrompe 0ms
+ ✓ src/ui/voz-sessao.test.ts > guarda anti-eco: alto-falante × fone > na sessão, perfil alto-falante com eco de 0,6× não corta a Lena 1ms
+ ✓ src/ui/voz-sessao.test.ts > pausas de quem está aprendendo > silêncio de 900 ms no meio não envia; 1500 ms de silêncio envia um único turno 3ms
+ ✓ src/ui/voz-sessao.test.ts > pausas de quem está aprendendo > a pausa é configurável (1,0 s / 1,5 s / 2,0 s) 0ms
+ ✓ src/ui/voz-sessao.test.ts > métricas: bytes recebidos ≠ início da reprodução > atraso entre bytes e start() real aparece separado, com os tempos intermediários 2ms
+ ✓ src/ui/voz-sessao.test.ts > encerramento limpo > fechar/pagehide: para trilhas do microfone, fecha o AudioContext e aborta o que está em voo 2ms
+ ✓ src/ui/voz-sessao.test.ts > encerramento limpo > encerrar na sessão simulada: microfone e áudio fechados, resposta pendente nunca é desenhada 2ms
+ ✓ src/ui/voz-sessao.test.ts > fallback gracioso > TTS 503: a resposta aparece (texto/legenda) e a conversa segue ouvindo 3ms
+ ✓ src/ui/voz-sessao.test.ts > fallback gracioso > STT do servidor 503: pede para repetir e passa ao reconhecimento do navegador, agregando pausas 2ms
+ ✓ src/ui/voz-sessao.test.ts > fallback gracioso > STT que cai no meio (503 inesperado): não inventa texto nem manda turno; o próximo vai pelo navegador 3ms
+ ✓ src/ui/voz-sessao.test.ts > sinal: banda de voz, pré-roll e WAV > banda 300–3400 Hz: zumbido de 50 Hz quase some, 1 kHz passa 3ms
+ ✓ src/ui/voz-sessao.test.ts > sinal: banda de voz, pré-roll e WAV > pré-roll: o anel guarda os últimos ~800 ms em ordem 0ms
+ ✓ src/ui/voz-sessao.test.ts > sinal: banda de voz, pré-roll e WAV > a 1ª sílaba entra na gravação (pré-roll antes da confirmação) 4ms
+ ✓ src/ui/voz-sessao.test.ts > sinal: banda de voz, pré-roll e WAV > WAV compacto: 16 kHz; frase longa cai para 8 kHz; sempre abaixo do limite 36ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > renderFala omite .cl-rom quando a romanização é vazia (alemão) 3ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > japonês segue com as três camadas 0ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > francês (#555): sem romanização, placeholder e voz fr-FR; renderFala sem .cl-rom 1ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > alemão: sem botão de romanização, placeholder e voz de-DE; ja/zh/arz como antes 0ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > placeholder sem erro de português em nenhum idioma ("em no idioma" não existe) 1ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: 🎤 e "Perguntar sobre a cidade" (#612) > o formulário ganha 🎤 (idioma da cidade ou PT) sem mudar placeholder nem direção 1ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: 🎤 e "Perguntar sobre a cidade" (#612) > bloco retrátil com perguntas canônicas, escapando o perfil 1ms
+ ✓ src/ui/conversa-livre.test.ts > conversa por voz na tela existente (#678) > barra de 1 toque: botão 🎙️ (alvo ≥ 44 px pela classe), estado vivo e instrução curta quando destacada 0ms
+ ✓ src/ui/conversa-livre.test.ts > conversa por voz na tela existente (#678) > balão endereçável por índice; a marca (interrompida) é discreta 0ms
+ ✓ src/ui/conversa-livre.test.ts > conversa por voz na tela existente (#678) > rota jogável: ?conversa=<npc> só com ficha na cidade; nível da URL ou A1; voz e teste 1ms
+ ✓ src/ui/conversa-livre.test.ts > conversa por voz na tela existente (#678) > fechar a conversa (✕, Esc, troca de cidade, pagehide) encerra a sessão de voz 1ms
+ ✓ src/ui/conversa-livre.test.ts > painel ⏱️ Teste (#678) > telemetria: atualiza por turnoId e o relatório distingue bytes de reprodução e interrupção 1ms
+ ✓ src/ui/conversa-livre.test.ts > painel ⏱️ Teste (#678) > render: resumo, tabela, seletores de perfil e pausa, copiar, moradores e amostras 1ms
+ ✓ src/ui/conversa-livre.test.ts > painel ⏱️ Teste (#678) > amostras indisponíveis não quebram o painel; vozes como mapa também são lidas 1ms
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  23:02:31
+   Duration  1.08s (tests 46%, import 30%, transform 20%, worker 3%)

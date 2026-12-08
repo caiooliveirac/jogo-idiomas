@@ -5,22 +5,24 @@ import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
 import { revEscritas, revSemPalavra } from './rev.ts'
 import { LEVELS, type Choice, type Dialog, type Effect, type FlagCond, type Level } from './types.ts'
-import { isBlocked } from './map.ts'
+import { ancora, isBlocked, trilhaDoMapa } from './map.ts'
+import { atividadesDe, flagsDeAtividades, flagsDoEfeito, nosDeAtividades, npcReal } from './atividades/index.ts'
+import { validarComercio } from './comercio.ts'
 import { clipId } from './clip.ts'
 import { validateChallenge, type QuestDef } from './pedagogia.ts'
 import type { Reward, RpgCatalog } from './rpg.ts'
-import { CANONICAL_KNOWLEDGE, type KnowledgeBase } from './conhecimento.ts'
+import {
+  CANONICAL_KNOWLEDGE, GUIDE_HIGHLIGHT_OBJECT_KINDS, GUIDE_HIGHLIGHT_PANELS, INTERFACE_CITY,
+  type GuideHighlight, type KnowledgeBase, type KnowledgeIntent,
+} from './conhecimento.ts'
+
 import { DEFAULT_PROFESSION_CATALOG, type ProfessionCatalog } from './profissoes.ts'
-import type { WorldDef } from './world.ts'
+import { destinations, type WorldDef } from './world.ts'
 
 export interface WorldIssue { scope: string; code: string; message: string }
 
-const effectFlags: Record<Effect, string[]> = {
-  ajudar: ['ajudando'], ignorar: ['ignorou'], devolvido: ['devolvido', 'amiga_nova'],
-  padaria: ['padaria'], regata: ['venceu', 'perdeu'], fim: [], fechar: [],
-}
-// Estados que só o fluxo físico legado do barco (ou migração v2→v3) pode produzir.
-const boatFlags = ['amiga', 'saudou', 'barco_iniciado', 'falou_lena', 'reabriu', 'pego', 'preso', 'resgate_recompensado', 'reencontro', 'rennen_aberto', 'venceu', 'perdeu', 'rennen:concluido']
+// Flags de efeitos e do fluxo físico vêm das atividades e do comércio declarados pela cidade.
+const effectFlags = (content: WorldDef['cities'][string]['content'], effect: Effect) => flagsDoEfeito(content, effect)
 const positive = (f: string) => f.replace(/^!/, '')
 const clueFlag = (f: string) => f.startsWith('pista:') ? f : `pista:${f}`
 const flagList = (f?: FlagCond): readonly string[] => !f ? [] : typeof f === 'string' ? [f] : f
@@ -40,8 +42,8 @@ export function worldProducedFlags(
     return [id, new Set([
       ...external,
       ...revValidas,
-      ...(content.lostItem ? boatFlags : []),
-      ...(map.water.length > 1 || content.barks[level].lenda || content.eventRewards?.lenda ? ['lenda'] : []),
+      ...flagsDeAtividades(content),
+      ...(content.gatilhosTrilha ?? []).filter(gt => gt.trilhas.some(t => trilhaDoMapa(map, t).length > 1)).map(gt => gt.flag),
     ])]
   }))
   let before = -1
@@ -60,7 +62,7 @@ export function worldProducedFlags(
         if (i.city === cityId && possible(known, i.ifFlag) && i.unlocksClue?.id.startsWith('pista:') && possible(known, i.unlocksClue.ifFlag)) add([i.unlocksClue.id])
       }
       for (const action of professions.actions) {
-        if (action.city !== cityId || !action.npcIds.some(id => id === '*' || content.npcs.some(n => n.id === id) || (id === 'lena' && content.lostItem))) continue
+        if (action.city !== cityId || !action.npcIds.some(id => id === '*' || content.npcs.some(n => n.id === id))) continue
         if (action.ifFlags?.some(f => !possible(known, f))) continue
         if (action.investigation && !action.investigation.clueFlags.some(f => known.has(f))) continue
         add(action.setFlags)
@@ -89,7 +91,7 @@ export function worldProducedFlags(
           if (possible(known, e.if)) entries.push({ node: e.node })
         }
       }
-      if (content.lostItem) for (const node of ['lena_oi', 'lena_volta', 'lena_rennen', 'lena_ende']) entries.push({ node })
+      for (const node of nosDeAtividades(content)) entries.push({ node })
       for (const entry of entries) {
         const reachable = new Set([entry.node])
         for (const id of reachable) for (const c of content.dialog[level]?.[id]?.choices ?? []) {
@@ -102,7 +104,7 @@ export function worldProducedFlags(
           if (c.info) continue
           if (c.next) reachable.add(c.next)
           else if (c.effect) {
-            add(effectFlags[c.effect])
+            add(effectFlags(content, c.effect))
             if (entry.done) add([entry.done])
           }
         }
@@ -168,9 +170,7 @@ export function worldNpcExists(world: WorldDef, cityId: string, npc: string) {
   const city = world.cities[cityId]?.content
   return Boolean(
     city && (
-      city.npcs.some(n => n.id === npc) ||
-      Boolean(city.spots?.some(sp => sp.id === npc)) ||
-      (city.lostItem && npc === 'lena')
+      npcReal(city, npc)
     ),
   )
 }
@@ -183,6 +183,8 @@ export function validateStoryletWorld(
   world: WorldDef, quests: QuestDef[], rpg: RpgCatalog, audioFiles: Iterable<string>,
   base: KnowledgeBase = CANONICAL_KNOWLEDGE, professions: ProfessionCatalog = DEFAULT_PROFESSION_CATALOG,
   extraKnownFlags: Iterable<string> = [],
+  /** Catálogos de encomendas/descobertas para validar destaques `objeto` desses tipos (sem eles, só exige o id). */
+  objects: { orders?: readonly { id: string }[]; discoveries?: readonly { id: string }[] } = {},
 ): WorldIssue[] {
   const issues: WorldIssue[] = []
   const check = (ok: unknown, scope: string, code: string, message: string) => { if (!ok) issues.push({ scope, code, message }) }
@@ -223,16 +225,29 @@ export function validateStoryletWorld(
 
   for (const [id, { content: c, map }] of Object.entries(world.cities)) {
     check(c.id === id, id, 'city-id-mismatch', c.id)
+    check(nonempty(c.name) && nonempty(c.lang) && nonempty(c.intro), id, 'city-package-incomplete', 'campos obrigatórios de pacote ausentes (name/lang/intro)')
     check(ids(c.npcs).size === c.npcs.length, id, 'duplicate-npc', 'NPC duplicado')
     const stories = c.storylets ?? [], challenges = c.challenges ?? []
     const storyletNodes = new Set(stories.flatMap(s => [s.entryNode, ...(s.nodes ?? [])]))
     check(ids(stories).size === stories.length, id, 'duplicate-storylet', 'storylet duplicado')
     check(ids(challenges).size === challenges.length, id, 'duplicate-challenge-id', 'desafio duplicado')
     check(map.stations?.length, id, 'city-no-stations', 'estação ausente')
-    for (const p of [map.anchors.start, ...(c.lostItem ? [map.anchors.lena, map.anchors.lenaWait, map.anchors.hug] : []), ...(map.stations ?? []).map(st => st.at)]) {
+    const start = map.anchors?.start
+    const hasStart = Boolean(start && typeof start.x === 'number' && typeof start.z === 'number')
+    check(hasStart, id, 'anchor-start-missing', 'anchors.start ausente no mapa')
+    const pontosDeAtividade = atividadesDe(c).flatMap(({ def }) => [def.anchorInicio, def.anchorEspera, ...(def.ancoraParceira ? [def.ancoraParceira] : [])].map(k => ancora(map, k)).filter((p): p is NonNullable<typeof p> => Boolean(p)))
+    for (const p of [...(hasStart ? [start!] : []), ...pontosDeAtividade, ...(map.stations ?? []).map(st => st.at)]) {
       check(!isBlocked(map, p), id, 'anchor-blocked', JSON.stringify(p))
     }
-    check(nonempty(c.helpers.repeat) && nonempty(c.helpers.slow), id, 'city-no-helpers', 'helpers ausentes')
+    check(nonempty(c.helpers?.repeat) && nonempty(c.helpers?.slow), id, 'city-no-helpers', 'helpers ausentes')
+    for (const msg of validarComercio(c)) issues.push({ scope: id, code: 'comercio-invalido', message: msg })
+    const ativs = atividadesDe(c)
+    for (const { def, rt } of ativs) {
+      for (const msg of rt.validate(def, c, map)) issues.push({ scope: id, code: 'atividade-invalida', message: msg })
+    }
+    for (const a of c.atividades ?? []) {
+      check(ativs.some(x => x.def === a), id, 'atividade-invalida', `atividade ${a.id} com tipo desconhecido ${a.tipo}`)
+    }
     for (const w of c.lexicon) {
       try { new RegExp(w.re, 'iu'); check(nonempty(w.de) && nonempty(w.pt) && nonempty(w.re), id, 'lexicon-incomplete', w.de) }
       catch { check(false, id, 'lexicon-invalid-regex', w.de) }
@@ -253,17 +268,19 @@ export function validateStoryletWorld(
     for (const l of c.travelLeads ?? []) {
       ref(id, l.npcId, undefined, l.id)
       ref(l.toCity, l.targetNpcId, l.targetPlace, l.id)
-      check(world.rails.some(r => (r.a === id && r.b === l.toCity) || (r.b === id && r.a === l.toCity)), l.id, 'lead-route-missing', l.toCity)
+      check(destinations(world, id).some(d => d.to === l.toCity), l.id, 'lead-route-missing', l.toCity)
     }
     for (const [key, note] of Object.entries(c.clueNotes ?? {})) {
       ref(note.targetCity ?? id, note.npcId, note.place, key)
     }
     for (const ev of Object.values(c.eventRewards ?? {})) reward(ev, id)
     for (const level of LEVELS) {
-      const scope = `${id}/${level}`, d = c.dialog[level] ?? {}
+      const scope = `${id}/${level}`, d = c.dialog?.[level] ?? {}
       const keys = Object.keys(d).sort(), safe = safeDialogNodes(d)
-      check(keys.join('|') === Object.keys(c.dialog.A1).sort().join('|'), scope, 'dialog-node-divergence', 'nós diferem de A1')
-      check(nonempty(c.barks[level].wie_bitte?.de) && nonempty(c.barks[level].wie_bitte?.pt), scope, 'city-no-wie-bitte', 'reformulação ausente')
+      const tu = c.tuning?.[level]
+      check(Boolean(tu && typeof tu.marker === 'boolean' && ['sempre', 'toque', 'ajuda'].includes(tu.gloss)), scope, 'city-tuning-incomplete', 'tuning incompleto (gloss/marker)')
+      check(keys.join('|') === Object.keys(c.dialog?.A1 ?? {}).sort().join('|'), scope, 'dialog-node-divergence', 'nós diferem de A1')
+      check(nonempty(c.barks?.[level]?.wie_bitte?.de) && nonempty(c.barks?.[level]?.wie_bitte?.pt), scope, 'city-no-wie-bitte', 'reformulação ausente')
       for (const [key, node] of Object.entries(d)) {
         const where = `${scope}/${key}`
         check(safe.has(key), where, 'node-no-reachable-exit', 'nenhuma saída segura sem skill')
@@ -347,27 +364,94 @@ export function validateStoryletWorld(
   }
   for (const rail of world.rails) {
     ref(rail.a, undefined, undefined, 'rail'); ref(rail.b, undefined, undefined, 'rail')
+    check(rail.price === 0 && rail.minutes === 0, `${rail.a}-${rail.b}`, 'rail-not-free-instant', 'viagem deve ser gratuita (price 0) e instantânea (minutes 0)')
     for (const m of rail.motives ?? []) {
       check(m.bloqueadaPorNivel === false, m.id, 'cefr-lock-forbidden', 'bloqueadaPorNivel deve ser false')
       for (const level of LEVELS) checkFlags([...m.clueFlags, ...(m.notFlags ?? [])], m.from, level, m.id)
     }
   }
 
-  for (const [id, meta] of Object.entries(base.cities)) check(world.cities[id]?.content.lang === meta.lang && meta.id === id, id, 'knowledge-city', 'meta de cidade')
+  for (const [id, meta] of Object.entries(base.cities)) {
+    check(world.cities[id]?.content.lang === meta.lang && meta.id === id, id, 'knowledge-city', 'meta de cidade')
+    // #617: toda cidade tem recusa em personagem para perguntas sobre a interface (fronteira do Guia).
+    for (const level of LEVELS) check(nonempty(meta.interfaceRefusal?.[level]?.target) && nonempty(meta.interfaceRefusal?.[level]?.pt), id, 'knowledge-interface-refusal', level)
+  }
   for (const [id, npc] of Object.entries(base.npcs)) {
     ref(npc.city, id, npc.place, id)
     check(npc.id === id, id, 'knowledge-npc-id', npc.id)
+    // #617: todo morador tem ofício e limites próprios (nunca inventa fora do recorte).
+    const limits = Array.isArray(npc.limits) ? npc.limits : npc.limits ? [npc.limits] : []
+    check(nonempty(npc.profession) && limits.length > 0 && limits.every(nonempty), id, 'knowledge-npc-profile', 'profession/limits')
     for (const k of npc.knownIntents) check(base.intents.some(i => i.intentId === k && i.city === npc.city && i.owners.includes(id)), id, 'knowledge-intent', k)
   }
   check(new Set(base.intents.map(i => i.intentId)).size === base.intents.length, 'knowledge', 'duplicate-intent', 'intenção duplicada')
+  // Destaque do Guia (#615): tudo o que ele aponta existe no mundo real.
+  const highlightRefs = (h: GuideHighlight, city: string, scope: string) => {
+    check(nonempty(h.label), scope, 'knowledge-highlight', 'destaque sem rótulo')
+    const content = world.cities[city]?.content, map = world.cities[city]?.map
+    if (h.kind === 'mapa') {
+      check(h.place || h.npcId, scope, 'knowledge-highlight', 'destaque de mapa sem lugar nem morador')
+      ref(h.city ?? city, h.npcId, h.place, scope)
+    } else if (h.kind === 'quest') {
+      if (h.npcId) ref(city, h.npcId, undefined, scope)
+      if (h.challengeId) check(content?.challenges?.some(c => c.id === h.challengeId), scope, 'unknown-challenge', `${city}/${h.challengeId}`)
+      check(h.npcId || h.challengeId, scope, 'knowledge-highlight', 'destaque de quest sem desafio nem morador')
+    } else if (h.kind === 'objeto') {
+      check(GUIDE_HIGHLIGHT_OBJECT_KINDS.includes(h.objectKind), scope, 'knowledge-highlight', `objeto inválido: ${String(h.objectKind)}`)
+      const exists =
+        h.objectKind === 'spot' ? content?.spots?.some(sp => sp.id === h.objectId)
+          : h.objectKind === 'interior' ? map?.interiors?.some(x => x.id === h.objectId)
+            : h.objectKind === 'station' ? map?.stations?.some(st => st.id === h.objectId)
+              : h.objectKind === 'atividade' ? Boolean(content?.atividades?.length && (h.objectId === 'atividade' || content.atividades.some(a => a.id === h.objectId)))
+                : h.objectKind === 'order' ? (objects.orders ? objects.orders.some(o => o.id === h.objectId) : nonempty(h.objectId))
+                  : h.objectKind === 'discovery' ? (objects.discoveries ? objects.discoveries.some(d => d.id === h.objectId) : nonempty(h.objectId)) : false
+      check(exists, scope, 'unknown-object', `${city}/${h.objectKind}:${h.objectId}`)
+      if (h.place) ref(city, undefined, h.place, scope)
+    } else if (h.kind === 'ui') {
+      check(nonempty(h.selector), scope, 'knowledge-highlight', 'destaque de interface sem seletor')
+      if (h.panel) check(GUIDE_HIGHLIGHT_PANELS.includes(h.panel), scope, 'knowledge-highlight', `painel inválido: ${h.panel}`)
+    } else {
+      check(false, scope, 'knowledge-highlight', `tipo de destaque inválido: ${String((h as { kind?: unknown }).kind)}`)
+    }
+  }
+  const interfaceIntent = (i: KnowledgeIntent) => {
+    const scope = i.intentId
+    check(i.city === INTERFACE_CITY, scope, 'knowledge-interface-city', `intenção de interface deve ter city '${INTERFACE_CITY}': ${i.city}`)
+    check(i.owners.length === 0, scope, 'knowledge-interface-owner', `morador não responde interface: ${i.owners.join(', ')}`)
+    check(i.topic === 'interface', scope, 'knowledge-interface-topic', i.topic)
+    check(!i.unlocksClue, scope, 'knowledge-interface-clue', 'interface não desbloqueia pista do mundo')
+    check(!i.referral, scope, 'knowledge-interface-referral', 'interface não encaminha a morador')
+    check(Boolean(i.highlight), scope, 'knowledge-interface-highlight', 'interface precisa de highlight')
+    const h = i.highlight
+    if (h) {
+      // A HUD é o alvo normal; a estação genérica ('station') vale em qualquer cidade porque toda cidade tem estação.
+      const estacaoGlobal = h.kind === 'objeto' && h.objectKind === 'station'
+      check(h.kind === 'ui' || estacaoGlobal || (h.kind === 'mapa' && !h.npcId && !h.place) || (h.kind === 'quest' && !h.npcId && !h.challengeId),
+        scope, 'knowledge-interface-highlight', `interface só destaca a HUD ou a estação (sem apontar objeto do mundo): ${h.kind}`)
+      if (h.kind === 'ui') highlightRefs(h, i.city, scope)
+      if (estacaoGlobal) {
+        check(nonempty(h.label), scope, 'knowledge-highlight', 'destaque sem rótulo')
+        for (const [cid, c] of Object.entries(world.cities)) {
+          const ok = h.objectId === 'station' ? (c.map.stations?.length ?? 0) > 0 : c.map.stations?.some(st => st.id === h.objectId)
+          check(Boolean(ok), scope, 'unknown-object', `${cid}/station:${h.objectId}`)
+        }
+      }
+    }
+    for (const level of LEVELS) check(nonempty(i.fact.text[level]?.target) && nonempty(i.fact.text[level]?.pt), scope, 'knowledge-text', level)
+  }
   for (const i of base.intents) {
     const scope = i.intentId
+    if (i.scope === 'interface') { interfaceIntent(i); continue }
+    check(i.scope === undefined || i.scope === 'world', scope, 'knowledge-scope', String(i.scope))
+    check(i.city !== INTERFACE_CITY && i.topic !== 'interface', scope, 'knowledge-interface-scope', `intenção de mundo não pode ser global/interface: ${i.city}/${i.topic}`)
+    check(i.referral, scope, 'knowledge-referral', 'intenção de mundo sem encaminhamento')
+    if (i.highlight) highlightRefs(i.highlight, i.city, scope)
     for (const npc of i.owners) {
       ref(i.city, npc, undefined, scope)
       check(base.npcs[npc]?.knownIntents.includes(scope), scope, 'knowledge-owner', npc)
     }
-    ref(i.referral.city ?? i.city, i.referral.npcId, i.referral.place, scope)
-    if (i.referral.npcId) check(i.owners.includes(i.referral.npcId), scope, 'knowledge-referral-owner', i.referral.npcId)
+    if (i.referral) ref(i.referral.city ?? i.city, i.referral.npcId, i.referral.place, scope)
+    if (i.referral?.npcId) check(i.owners.includes(i.referral.npcId), scope, 'knowledge-referral-owner', i.referral.npcId)
     if (i.unlocksClue) ref(i.unlocksClue.targetCity ?? i.city, i.unlocksClue.npcId, i.unlocksClue.place, scope)
     const data = i.fact.data
     if (data) {

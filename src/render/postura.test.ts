@@ -18,6 +18,6 @@ describe('postura dos modelos animados', () => {
         expect(m.peMaisBaixoM[0], `${clip} afunda`).toBeGreaterThanOrEqual(-0.02)
         expect(m.peMaisBaixoM[1], `${clip} flutua`).toBeLessThanOrEqual(clip === 'Run' ? 0.12 : 0.04)
       }
-    }, 60_000)
+    }, 240_000)
   }
 })

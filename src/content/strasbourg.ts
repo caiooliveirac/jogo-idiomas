@@ -904,6 +904,26 @@ const strasbourgBase: CityContent = {
   name: 'Strasbourg · Place de la Cathédrale',
   lang: 'fr',
   challenges: [DESAFIO_ROUX],
+  // Pacote de cidade (#620): Strasbourg é a prova de portabilidade do motor — tudo que a UI e o render
+  // precisam saber desta cidade está declarado aqui, sem suposições de Freiburg.
+  pacote: {
+    idioma: { nomeIdioma: 'francês', escrita: 'latina', direcao: 'ltr', subtituloInicio: 'Uma praça viva com vários moradores disponíveis em francês.' },
+    marcos: [
+      { nome: 'Cathédrale Notre-Dame', at: { x: 0, z: -55 } },
+      { nome: 'Maison Kammerzell', at: { x: 17, z: -21 } },
+      { nome: 'Ponts Couverts', at: { x: -31, z: 27.5 } },
+      { nome: 'Boulangerie Roux', at: { x: 4, z: 16 } },
+      { nome: 'Quai de l’Ill' },
+    ],
+    conexoes: { ligacoes: ['freiburg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_strasbourg.jpg'],
+    // O bis do Théo é irrepetível (#48): desafios, flags e nós dele atravessam a nova visita.
+    preservarEmNovaVisita: {
+      desafios: ['strasbourg-theo-bis', 'strasbourg-theo-musica'],
+      flags: ['theo'],
+      nos: ['theo_'],
+    },
+  },
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
   npcs: [{
     id: 'roux', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.preferencias'], who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
@@ -956,14 +976,14 @@ const strasbourgBase: CityContent = {
     { node: 'henri_colis', if: ['henri:cadeau', '!periodo:noite'], done: 'henri:colis', outroDia: true },
     { node: 'henri_dia', if: ['henri:apprenti', '!periodo:noite'], done: 'henri:dia', diario: true }], at: { x: -17, z: 11.5 }, color: '#5a4a6a', modelo: 'base_old' },
   // strasbourg-joris.ts: o telhado de perto no mesmo sábado, o aprendiz do Henri e a estrada para Colmar noutro sábado.
-  { id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], capitulos: [
+  { id: 'joris', role: 'Carpinteiro viajante (Walz)', summary: 'Aos sábados troca a madeira de um telhado de trezentos anos diante da catedral; aprende francês como você e segue para Colmar.', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], capitulos: [
     { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },
     { node: 'joris_apprenti', if: ['joris:bois', 'henri:apprenti'], done: 'joris:apprenti' },
     { node: 'joris_route', if: ['joris:bois', 'pista:colmar'], done: 'joris:depart', outroDia: true },
   ], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris' },
   // Morador de bairro (strasbourg-winstub.ts, #453): Mathis, garçom da winstub na Rue du Vieux-Marché-aux-Poissons.
   // `opcional`: conversa quando o jogador chega perto, mas não rouba a seta nem a dica do enredo (Roux → Estojo → Gare).
-  { id: 'mathis', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS,
+  { id: 'mathis', role: 'Garçom da winstub', summary: 'Põe as mesas na calçada e escreve o prato do dia na lousa, a tarte flambée; acolhedor, é amigo do Henri e gosta do acordeão do Théo.', who: 'mathis', at: { x: 26, z: 8 }, node: 'mathis_winstub', done: 'mathis:winstub', color: '#7a2e2e', modelo: 'fig_trabalhador', opcional: true, curriculo: CURRICULO_MATHIS,
     // Fio `fournee` (strasbourg-fournee.ts): depois do prato do dia, a fornada compartilhada; e a partilha do midi.
     capitulos: [
       { node: 'mathis_fournee', if: 'mathis:winstub', done: 'fournee:mathis' },
@@ -987,13 +1007,13 @@ const strasbourgBase: CityContent = {
   ] },
   // Moradores de bairro (#505): três corpos distintos do acervo, todos `opcional` (conversam ao chegar perto, mas a
   // seta e a dica do enredo seguem Roux → Estojo → Gare). Posições 6, 7 e 8; os seis anteriores ficam intactos.
-  { id: 'odile', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
-  { id: 'colette', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
-  { id: 'etienne', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
+  { id: 'odile', role: 'Farmacêutica', summary: 'Atende no balcão da pharmacie da cruz verde; cuidadosa, manda beber água com o remédio e sabe as novidades do Henri e do Étienne.', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
+  { id: 'colette', role: 'Vendedora de frutas', summary: 'Vende maçãs da Alsácia numa banca junto à catedral; simpática e orgulhosa da cidade, fala do relógio da catedral e do mercado de Natal de 1570.', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
+  { id: 'etienne', role: 'Estudante, veio de Colmar', summary: 'Estuda em Strasbourg e fica no Quai de l’Ill; sociável, gosta do acordeão alegre do Théo e tem irmã e irmão morando na cidade.', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
   // Moradora de bairro (#540): o 10º corpo do elenco (meta final 10), fig_turista (5 mulheres / 5 homens).
   // `opcional`: conversa ao chegar perto, mas a seta e a dica do enredo seguem Roux → Estojo → Gare. Posição 9;
   // os nove anteriores ficam intactos. Metade leste da rua do chevet, atrás da Cathédrale.
-  { id: 'marguerite', who: 'marguerite', at: { x: 26, z: -85 }, node: 'marguerite_chevet', done: 'marguerite:cinema', color: '#6b4a7a', modelo: 'fig_turista', opcional: true, curriculo: CURRICULO_MARGUERITE },
+  { id: 'marguerite', role: 'Projecionista aposentada', summary: 'Trabalhou no cinema e hoje vive entre filmes e pintura; bem-humorada, adora comédias e vai ver uma exposição no museu à beira do Ill.', who: 'marguerite', at: { x: 26, z: -85 }, node: 'marguerite_chevet', done: 'marguerite:cinema', color: '#6b4a7a', modelo: 'fig_turista', opcional: true, curriculo: CURRICULO_MARGUERITE },
   ],
   spots: [
     {
@@ -1057,9 +1077,9 @@ const strasbourgBase: CityContent = {
   dialog: { A1: comOpcoesExtras(comMorador10('A1', comMoradores7('A1', comMathis('A1', comFioFournee('A1', comFiosCaderno('A1', comFiosNovos('A1', { ...comDedicatoria('A1', A1), ...HENRI.A1, ...PROVA_HENRI.A1, henri_prova: { ...PROVA_HENRI.A1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A1, ...HORLOGE.A1, ...FOURNEE.A1 })))))), 'A1', EXTRAS_STRASBOURG), A2: comOpcoesExtras(comMorador10('A2', comMoradores7('A2', comMathis('A2', comFioFournee('A2', comFiosCaderno('A2', comFiosNovos('A2', { ...comDedicatoria('A2', A2), ...HENRI.A2, ...PROVA_HENRI.A2, henri_prova: { ...PROVA_HENRI.A2.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.A2, ...HORLOGE.A2, ...FOURNEE.A2 })))))), 'A2', EXTRAS_STRASBOURG), B1: comOpcoesExtras(comMorador10('B1', comMoradores7('B1', comMathis('B1', comFioFournee('B1', comFiosCaderno('B1', comFiosNovos('B1', { ...comDedicatoria('B1', B1), ...HENRI.B1, ...PROVA_HENRI.B1, henri_prova: { ...PROVA_HENRI.B1.henri_prova, curriculo: ['fr.can.perguntar', 'fr.gram.venir-de', 'fr.can.comprar-alimentos'] }, ...FENETRES.B1, ...HORLOGE.B1, ...FOURNEE.B1 })))))), 'B1', EXTRAS_STRASBOURG) },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   lexicon: [
     { de: 'bonjour', pt: 'bom dia', re: 'bonjour' },

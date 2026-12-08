@@ -1,0 +1,32 @@
+# Auditoria de aceite — #621 (t3), pós-merge de t2 (#620)
+## Tokens proibidos em src/render/{scene,horizonte,interior}.ts:
+city.id === 'freiburg': 0
+Bäckerei Hug: 0
+Historisches Kaufhaus: 0
+frau_hug: 0
+MULTIDAO_POR_CIDADE: 0
+anchors.hug: 0
+anchors.lena: 0
+anchors.clumps: 0
+boatSpeed: 0
+lostItem: 0
+s.lena: 0
+s.boat: 0
+hugWork: 0
+
+## Tokens proibidos também em pacote.ts, camera.ts e atividade-correnteza.ts:
+frau_hug: 0
+anchors.hug: 0
+MULTIDAO: 0
+Bäckerei Hug: 0
+Oberrhein: 0
+hugWork: 0
+lostItem: 0
+boatSpeed: 0
+
+## Imports de conteúdo em src/render/ (fora testes) — só módulos compartilhados (elenco/rostos):
+src/render/interior.ts:10:import { elenco, type Papel } from '../content/elenco.ts'
+src/render/multidao.ts:12:import { corposFigurantes } from '../content/elenco.ts'
+src/render/modelo.ts:9:import { rostos } from '../content/rostos.ts'
+src/render/rosto.ts:4:import type { RostoDef } from '../content/rostos.ts'
+src/render/scene.ts:25:import { elenco, estilosAndar, type Papel } from '../content/elenco.ts'
