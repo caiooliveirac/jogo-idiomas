@@ -395,7 +395,8 @@ function procurarGlossario(lang: string, termo: string, ficha: FichaAjudas, suge
   const add = (f: Fala, nota?: string) => { if (!ja.has(f.orig)) { ja.add(f.orig); out.push({ orig: f.orig, rom: f.rom, pt: f.pt, ...(nota ? { nota } : {}) }) } }
   for (const g of GLOSSARIO_OFFLINE[lang] ?? []) if (g.pt.some(p => q.includes(p) || p.includes(q) || semAcento(g.fala.rom) === q)) add(g.fala)
   for (const o of ficha.objetos ?? []) if (semAcento(o.pt).includes(q) || q.includes(semAcento(o.pt))) add({ orig: o.orig, rom: o.rom, pt: o.pt }, 'está na cena')
-  for (const f of sugestoes) if (semAcento(f.pt).includes(q)) add(f)
+  // Frase da cena só vale se for a própria palavra (frase inteira não cabe numa lacuna).
+  for (const f of sugestoes) if (semAcento(f.pt).replace(/[.?!…]/g, '').trim() === q) add(f)
   return out.slice(0, 3)
 }
 
@@ -509,7 +510,7 @@ export function lembrancasDoRegistro(evs: readonly Evidencia[], lang: string, no
     out.push({
       id: e.id ?? `${e.item}:${e.t}`, fonte: 'registro', orig: trecho, ...(e.pt ? { pt: e.pt } : {}), npc: e.npc,
       ...(npcNome ? { npcNome } : {}), ...(e.onde ? { onde: e.onde } : {}),
-      situacao: `${e.onde ? `em ${e.onde}` : 'numa conversa'}${e.modo === 'autonoma' ? ', sozinho' : ', com apoio'}`, t: e.t,
+      situacao: `${e.npc === 'missao' || !npcNome ? 'numa conversa' : 'conversando'}${e.modo === 'autonoma' ? ', sem ajuda' : ', com apoio'}`, t: e.t,
     })
   }
   return out
