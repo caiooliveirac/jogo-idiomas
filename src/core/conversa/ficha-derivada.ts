@@ -36,7 +36,8 @@ export function fichaDerivada(city: CityContent, n: NpcDef, perfil?: NpcKnowledg
   if (n.atividade || !n.node) return null
   const falas = falasDaCena(city, n)
   if (!falas.length) return null
-  const nome = city.speakers[n.who] ?? perfil?.name ?? n.id
+  // Rótulo do falante pode trazer o papel depois de " · " ("Naoko · vizinha"): o nome é a primeira parte.
+  const [nome, ...rotulo] = (city.speakers[n.who] ?? perfil?.name ?? n.id).split(' · ')
   const limites = perfil?.limits ? [perfil.limits].flat() : []
   const texto = falas.map(l => `${l.de} ${l.pt}`).join(' ')
   const outros = Object.entries(city.speakers)
@@ -45,10 +46,11 @@ export function fichaDerivada(city: CityContent, n: NpcDef, perfil?: NpcKnowledg
   const perguntas = falas.filter(pergunta)
   const semPonto = (t: string) => t.trim().replace(/[.。]+$/, '')
   const oficio = [perfil?.profession ?? n.role, n.summary].filter((x): x is string => Boolean(x)).map(semPonto)
+  const papel = rotulo.length ? `${rotulo.join(' · ')}. ` : ''
   const bye = city.helpers.bye ? [{ orig: city.helpers.bye, rom: '', pt: city.helpers.byePt ?? '' }] : [fala(falas.at(-1)!)]
   return {
     id: n.id, nome, cidade: city.id, lang: city.lang, derivada: true,
-    quem: oficio.length ? `${oficio.join('. ')}.` : `Mora em ${city.name}; o jogador conhece este morador da cena em que diz: ${curto(falas[0].pt)}`,
+    quem: oficio.length ? `${oficio.join('. ')}.` : `${papel}Mora em ${city.name}; o jogador conhece este morador da cena em que diz: ${curto(falas[0].pt)}`,
     personalidade: perfil?.tone ? `${perfil.tone}; o mesmo temperamento das falas das cenas.` : 'A que aparece nas falas das cenas abaixo: mantenha esse temperamento, sem inventar o oposto.',
     jeitoDeFalar: 'O registro das falas das cenas (mesmo tratamento, formal ou informal, e as mesmas expressões); frases curtas.',
     cadencia: falas.length >= 6 ? 'contador' : falas.length <= 2 ? 'lacônico' : 'perguntador',
