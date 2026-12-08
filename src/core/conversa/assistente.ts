@@ -262,82 +262,21 @@ const RE_HAN_ZH_FORTE = /[我的吗呢了们这那哪儿什么喜欢拍照吗么
 
 const PINYIN_SILABA = /^(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ueng|ang|eng|ing|ong|iao|iou|uai|uei|ian|uan|van|üan|ai|ei|ao|ou|an|en|in|un|vn|ün|ia|ie|ua|uo|ve|üe|er|a|o|e|i|u|v|ü)$/
 
-const PINYIN_COMUM = new Set([
-  'ni', 'hao', 'wo', 'men', 'ta', 'ye', 'xi', 'huan', 'pai', 'zhao', 'gu', 'lou', 'xie', 'bu', 'ke', 'qi',
-  'zai', 'jian', 'nar', 'zen', 'me', 'zou', 'yi', 'zhi', 'wang', 'qian', 'shen', 'ming', 'zi', 'jiao', 'shi',
-  'duo', 'shao', 'qing', 'wen', 'dai', 'qu', 'kan', 'wan', 'shang', 'zhao', 'pian', 'hen', 'de', 'ma', 'ba',
-  'ne', 'le', 'wei', 'pao', 'mo', 'la', 'sao', 'shou', 'ji', 'di', 'tu', 'huo', 'che', 'zhan', 'tie',
-  'nihao', 'xiexie', 'xihuan', 'paizhao', 'gulou', 'women', 'yiqi', 'wanshang', 'zhaopian', 'haokan',
-  'zenme', 'duoshao', 'shenme', 'zainar', 'yizhi', 'wangqian', 'keyi', 'bukeqi', 'zaijian', 'qingwen',
-  'paomo', 'roujiamo', 'liangpi', 'piying', 'mingzi', 'baxi', 'xian', 'manman', 'tingbudong', 'weishénme',
-  'weishenme', 'difang', 'chengshi', 'dawo', 'neng', 'xiang', 'yao', 'chi', 'he', 'leng', 're', 'cha',
-])
+const PINYIN_COMUM = new Set('ni hao wo men ta ye xi huan pai zhao gu lou xie bu ke qi zai jian nar zen me zou yi zhi wang qian shen ming zi jiao shi duo shao qing wen dai qu kan wan shang zhao pian hen de ma ba ne le wei pao mo la sao shou ji di tu huo che zhan tie nihao xiexie xihuan paizhao gulou women yiqi wanshang zhaopian haokan zenme duoshao shenme zainar yizhi wangqian keyi bukeqi zaijian qingwen paomo roujiamo liangpi piying mingzi baxi xian manman tingbudong weishénme weishenme difang chengshi dawo neng xiang yao chi he leng re cha'.split(' '))
 
-const ROMAJI_COMUM = new Set([
-  'konnichiwa', 'ohayou', 'ohayo', 'konbanwa', 'arigatou', 'arigato', 'sumimasen', 'kudasai', 'onegai',
-  'shimasu', 'desu', 'masu', 'watashi', 'anata', 'kore', 'sore', 'are', 'doko', 'nani', 'ikura', 'doushite',
-  'wakarimasen', 'shashin', 'issho', 'toritai', 'toru', 'suki', 'oishii', 'eki', 'michi', 'sensei', 'sayounara',
-  'sayonara', 'matane', 'jaane', 'hai', 'iie', 'douzo', 'gomennasai', 'chotto', 'matte', 'ikimashou',
-  'yoroshiku', 'kirei', 'yoru', 'machi', 'basho', 'misete', 'oshiete', 'kyoto', 'nihon', 'burajiru',
-  'wa', 'ga', 'wo', 'ni', 'mo', 'no', 'ka', 'yo', 'ne',
-])
+const ROMAJI_COMUM = new Set('konnichiwa ohayou ohayo konbanwa arigatou arigato sumimasen kudasai onegai shimasu desu masu watashi anata kore sore are doko nani ikura doushite wakarimasen shashin issho toritai toru suki oishii eki michi sensei sayounara sayonara matane jaane hai iie douzo gomennasai chotto matte ikimashou yoroshiku kirei yoru machi basho misete oshiete kyoto nihon burajiru wa ga wo ni mo no ka yo ne'.split(' '))
 
-const FRANCO_AR_COMUM = new Set([
-  'ahlan', 'marhaba', 'marhaban', 'shukran', 'shokran', 'jazilan', 'afwan', 'yalla', 'habibi', 'ayez', '3ayez', 'ayza', '3ayza',
-  'mish', 'mesh', 'fahem', 'fayn', 'fein', 'fen', 'ayna', 'kayfa', 'haluka', 'fadlik', 'uridu', 'uhibbu', 'limadha', 'hadha',
-  'bikam', 'bekam', 'salam', 'alaikum', 'aleikum', 'izayak', 'ezayak', 'ezzayak', 'kwayes', 'tamam', 'inshallah', 'ma3a', 'sa3a',
-  '7abibi', 'samaht', 'sama7t', 'kaman', 'bahib', 'baheb', 'asawar', 'sawar', 'sura', 'sora', 'belleil', 'leil', 'mahatta',
-  'ma7atta', 'makan', 'warrini', 'leh', 'leih', 'da', 'di', 'eh', 'keda', 'shanta', 'kitab', 'shay', 'qahwa', 'ahwa',
-])
+const FRANCO_AR_COMUM = new Set('ahlan marhaba marhaban shukran shokran jazilan afwan yalla habibi ayez 3ayez ayza 3ayza mish mesh fahem fayn fein fen ayna kayfa haluka fadlik uridu uhibbu limadha hadha bikam bekam salam alaikum aleikum izayak ezayak ezzayak kwayes tamam inshallah ma3a sa3a 7abibi samaht sama7t kaman bahib baheb asawar sawar sura sora belleil leil mahatta ma7atta makan warrini leh leih da di eh keda shanta kitab shay qahwa ahwa'.split(' '))
 
-const PALAVRAS_PT_DET = new Set([
-  'eu', 'voce', 'você', 'nao', 'não', 'sim', 'que', 'para', 'pra', 'com', 'sem', 'isso', 'isto', 'aquilo',
-  'onde', 'quando', 'como', 'porque', 'por', 'quero', 'queria', 'gosto', 'gostei', 'gostaria', 'posso',
-  'pode', 'poderia', 'tirar', 'foto', 'fotos', 'fotografar', 'tambem', 'também', 'muito', 'muita', 'muitos',
-  'mais', 'menos', 'aqui', 'ali', 'agora', 'hoje', 'noite', 'dia', 'caminho', 'estacao', 'estação', 'obrigado',
-  'obrigada', 'oi', 'ola', 'olá', 'tchau', 'tudo', 'bem', 'bom', 'boa', 'mostrar', 'mostra', 'vamos', 'juntos',
-  'legal', 'bonito', 'bonita', 'lindo', 'linda', 'cidade', 'minha', 'meu', 'meus', 'minhas', 'dela', 'dele',
-  'ela', 'ele', 'nos', 'nós', 'voces', 'vocês', 'falar', 'dizer', 'perguntar', 'levar', 'lugar', 'local',
-  'ponto', 'torre', 'tambor', 'essa', 'esse', 'esta', 'este', 'uma', 'uns', 'umas', 'dos', 'das', 'pelo',
-  'pela', 'ate', 'até', 'devagar', 'desculpa', 'entendi', 'quanto', 'custa', 'pagar', 'celular', 'pimenta',
-  'comer', 'beber', 'cha', 'chá', 'cafe', 'café', 'agua', 'água', 'frio', 'quente', 'horas', 'nome', 'chamo',
-  'brasil', 'brasileiro', 'brasileira', 'sobre', 'ajuda', 'sabe', 'fazer', 'ver', 'ir', 'aqui',
-])
+const PALAVRAS_PT_DET = new Set('eu voce você nao não sim que para pra com sem isso isto aquilo onde quando como porque por quero queria gosto gostei gostaria posso pode poderia tirar foto fotos fotografar tambem também muito muita muitos mais menos aqui ali agora hoje noite dia caminho estacao estação obrigado obrigada oi ola olá tchau tudo bem bom boa mostrar mostra vamos juntos legal bonito bonita lindo linda cidade minha meu meus minhas dela dele ela ele nos nós voces vocês falar dizer perguntar levar lugar local ponto torre tambor essa esse esta este uma uns umas dos das pelo pela ate até devagar desculpa entendi quanto custa pagar celular pimenta comer beber cha chá cafe café agua água frio quente horas nome chamo brasil brasileiro brasileira sobre ajuda sabe fazer ver ir aqui'.split(' '))
 
-const PALAVRAS_ES_DET = new Set([
-  'hola', 'gracias', 'quiero', 'quiere', 'puedo', 'puedes', 'donde', 'dónde', 'como', 'cómo', 'tambien',
-  'también', 'mucho', 'mucha', 'muy', 'bueno', 'buena', 'buenos', 'buenas', 'dias', 'días', 'noches', 'noche',
-  'tomar', 'sacar', 'juntos', 'contigo', 'pero', 'estoy', 'eres', 'soy', 'tengo', 'tienes', 'gusta', 'hablar',
-  'decir', 'preguntar', 'estacion', 'estación', 'ciudad', 'bonito', 'bonita', 'hermosa', 'adios', 'adiós',
-  'hasta', 'luego', 'nosotros', 'ustedes', 'tuyo', 'mio', 'mío', 'ella', 'ellos', 'ellas', 'unos', 'unas',
-  'hacia', 'aqui', 'aquí', 'ahora', 'hoy', 'mañana', 'manana', 'ayer', 'porque', 'porqué', 'qué', 'quién',
-  'cual', 'cuál', 'cuanto', 'cuánto', 'cuesta', 'mostrar', 'ensename', 'enséñame', 'llevar', 'lugar', 'calle',
-  'agua', 'te', 'té', 'comida', 'sin', 'con', 'los', 'las', 'del', 'al', 'mi', 'mis', 'tu', 'tus', 'su',
-  'esta', 'está', 'esto', 'ese', 'esa', 'por', 'favor', 'disculpa', 'perdon', 'perdón', 'entiendo',
-])
+const PALAVRAS_ES_DET = new Set('hola gracias quiero quiere puedo puedes donde dónde como cómo tambien también mucho mucha muy bueno buena buenos buenas dias días noches noche tomar sacar juntos contigo pero estoy eres soy tengo tienes gusta hablar decir preguntar estacion estación ciudad bonito bonita hermosa adios adiós hasta luego nosotros ustedes tuyo mio mío ella ellos ellas unos unas hacia aqui aquí ahora hoy mañana manana ayer porque porqué qué quién cual cuál cuanto cuánto cuesta mostrar ensename enséñame llevar lugar calle agua te té comida sin con los las del al mi mis tu tus su esta está esto ese esa por favor disculpa perdon perdón entiendo'.split(' '))
 
-const PALAVRAS_DE_EXTRA = new Set([
-  'foto', 'fotos', 'fotografieren', 'nachts', 'nacht', 'turm', 'stadt', 'zeigen', 'weg', 'bahnhof', 'platz',
-  'stelle', 'warum', 'machen', 'gerne', 'zusammen', 'schön', 'schoen', 'bild', 'bilder', 'abend', 'heute',
-  'kannst', 'können', 'koennen', 'könnten', 'koennten', 'würde', 'wuerde', 'liebe', 'mag', 'auch', 'mein',
-  'meine', 'dein', 'deine', 'ihr', 'ihre', 'dieses', 'diese', 'dieser', 'ort', 'gehen', 'sehen', 'fragen',
-  'verstehe', 'entschuldigung', 'langsamer', 'nochmal', 'preis', 'bezahlen', 'essen', 'trinken', 'kalt', 'warm',
-])
+const PALAVRAS_DE_EXTRA = new Set('foto fotos fotografieren nachts nacht turm stadt zeigen weg bahnhof platz stelle warum machen gerne zusammen schön schoen bild bilder abend heute kannst können koennen könnten koennten würde wuerde liebe mag auch mein meine dein deine ihr ihre dieses diese dieser ort gehen sehen fragen verstehe entschuldigung langsamer nochmal preis bezahlen essen trinken kalt warm'.split(' '))
 
-const PALAVRAS_FR_EXTRA = new Set([
-  'photo', 'photos', 'photographier', 'nuit', 'soir', 'tour', 'ville', 'montrer', 'chemin', 'gare', 'endroit',
-  'pourquoi', 'prendre', 'ensemble', 'aussi', 'jolie', 'beau', 'belle', 'magnifique', 'superbe', 'image',
-  'peux', 'pouvez', 'pourrais', 'pourriez', 'voudrais', 'aime', 'adore', 'cette', 'cet', 'celui', 'celle',
-  'aller', 'voir', 'demander', 'comprends', 'lentement', 'combien', 'payer', 'manger', 'boire', 'froid', 'chaud',
-])
+const PALAVRAS_FR_EXTRA = new Set('photo photos photographier nuit soir tour ville montrer chemin gare endroit pourquoi prendre ensemble aussi jolie beau belle magnifique superbe image peux pouvez pourrais pourriez voudrais aime adore cette cet celui celle aller voir demander comprends lentement combien payer manger boire froid chaud'.split(' '))
 
-const PALAVRAS_EN_EXTRA = new Set([
-  'photo', 'photos', 'photograph', 'photography', 'picture', 'pictures', 'night', 'tonight', 'tower', 'drum',
-  'city', 'show', 'spot', 'place', 'way', 'station', 'why', 'take', 'taking', 'together', 'also', 'too',
-  'beautiful', 'pretty', 'lovely', 'nice', 'great', 'awesome', 'cool', 'like', 'love', 'want', 'would', 'could',
-  'can', 'please', 'thank', 'thanks', 'hello', 'hi', 'hey', 'bye', 'goodbye', 'sorry', 'excuse', 'where',
-  'what', 'when', 'how', 'who', 'this', 'that', 'these', 'those', 'my', 'your', 'our', 'their', 'here', 'there',
-])
+const PALAVRAS_EN_EXTRA = new Set('photo photos photograph photography picture pictures night tonight tower drum city show spot place way station why take taking together also too beautiful pretty lovely nice great awesome cool like love want would could can please thank thanks hello hi hey bye goodbye sorry excuse where what when how who this that these those my your our their here there'.split(' '))
 
 const semDiacriticos = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const tokensLatinos = (s: string) => semDiacriticos(s.toLowerCase()).replace(/['’]/g, ' ').split(/[^a-z0-9]+/).filter(Boolean)
@@ -542,14 +481,7 @@ export interface ClassificacaoRascunho {
 }
 
 const RE_INCOMPLETO_FIM = /(?:…|\.{2,}|\[[^\]]*\]|_{2,})$/
-const SAUDACOES_CURTAS_ALVO = new Set([
-  '你好', '您好', '早上好', '谢谢', '不客气', '再见', '对不起', '没关系', '好的', '是的', '不是', '拍照',
-  'こんにちは', 'おはよう', 'こんばんは', 'ありがとう', 'すみません', 'さようなら', 'はい', 'いいえ',
-  'أهلا', 'اهلا', 'شكرا', 'سلام', 'مرحبا', 'تمام', 'أيوة', 'ايوه', 'لا', 'نعم', 'آسف',
-  'hallo', 'danke', 'bitte', 'tschuss', 'tschuess', 'ja', 'nein', 'gut', 'genau', 'super', 'prima',
-  'bonjour', 'bonsoir', 'salut', 'merci', 'pardon', 'oui', 'non', 'super', 'parfait', 'voila',
-  'hello', 'hi', 'hey', 'thanks', 'cheers', 'please', 'yes', 'no', 'sorry', 'grand', 'lovely', 'great', 'bye',
-])
+const SAUDACOES_CURTAS_ALVO = new Set('你好 您好 早上好 谢谢 不客气 再见 对不起 没关系 好的 是的 不是 拍照 こんにちは おはよう こんばんは ありがとう すみません さようなら はい いいえ أهلا اهلا شكرا سلام مرحبا تمام أيوة ايوه لا نعم آسف hallo danke bitte tschuss tschuess ja nein gut genau super prima bonjour bonsoir salut merci pardon oui non super parfait voila hello hi hey thanks cheers please yes no sorry grand lovely great bye'.split(' '))
 
 const FINAIS_INCOMPLETOS_LATIM: Record<string, Set<string>> = {
   de: new Set(['ich', 'du', 'sie', 'wir', 'möchte', 'mochte', 'moechte', 'will', 'kann', 'ein', 'eine', 'einen', 'der', 'die', 'das', 'mit', 'ohne', 'und', 'oder', 'für', 'fuer', 'nach', 'zu', 'in', 'am', 'im']),
@@ -561,13 +493,7 @@ const FINAIS_INCOMPLETOS_ZH = /(?:我们一起|我想要|我喜欢|我也喜欢|
 const FINAIS_INCOMPLETOS_JA = /(?:わたしも|私も|いっしょに|一緒に|は|が|を|に|で|の|と|へ|から)$/
 const FINAIS_INCOMPLETOS_AR = /(?:في|من|على|عشان|مع|انا|أنا|عايز|عايزة|أريد|بحب|أحب)$/
 
-const PALAVRAS_PT_ESTRANGEIRAS = new Set([
-  'tirar', 'foto', 'fotos', 'fotografar', 'quero', 'queria', 'gosto', 'tambem', 'também', 'nao', 'não', 'voce',
-  'você', 'comigo', 'juntos', 'mostrar', 'mostra', 'levar', 'lugar', 'local', 'ponto', 'noite', 'torre', 'tambor',
-  'caminho', 'estacao', 'estação', 'obrigado', 'obrigada', 'desculpa', 'devagar', 'muito', 'bonito', 'bonita',
-  'lindo', 'linda', 'cidade', 'minha', 'meu', 'essa', 'esse', 'aqui', 'ali', 'onde', 'como', 'porque', 'quanto',
-  'custa', 'pagar', 'celular', 'comida', 'pimenta', 'agua', 'água', 'cha', 'chá', 'frio', 'quente', 'agora',
-])
+const PALAVRAS_PT_ESTRANGEIRAS = new Set('tirar foto fotos fotografar quero queria gosto tambem também nao não voce você comigo juntos mostrar mostra levar lugar local ponto noite torre tambor caminho estacao estação obrigado obrigada desculpa devagar muito bonito bonita lindo linda cidade minha meu essa esse aqui ali onde como porque quanto custa pagar celular comida pimenta agua água cha chá frio quente agora'.split(' '))
 
 /**
  * Classifica o rascunho atual do jogador para adaptar o destaque do painel:
@@ -842,1336 +768,265 @@ export function inserirNaLacuna(
 // ───────────────────────── 5. Base multilíngue determinística (7 idiomas) ─────────────────────────
 
 type MapaIdiomas<T> = Record<IdiomaSuportado, T>
+type ParFala = string | readonly [orig: string, rom: string] | readonly [orig: string, rom: string, pt: string]
+
+const desdobrarFala = (p: ParFala, ptPadrao: string): Fala =>
+  typeof p === 'string' ? { orig: p, rom: '', pt: ptPadrao } : { orig: p[0], rom: p[1], pt: p[2] ?? ptPadrao }
 
 interface TermoLacuna {
   id: string
-  /** Palavras/expressões em PT, EN, ES ou pinyin/romaji que disparam este termo. */
+  pt: string
   chaves: string[]
   notaPt: string
-  formas: MapaIdiomas<Fala>
+  formas: MapaIdiomas<ParFala>
 }
 
 const GLOSSARIO_LACUNAS: readonly TermoLacuna[] = [
-  {
-    id: 'tirar_fotos',
-    chaves: ['tirar fotos', 'tirar foto', 'fotografar', 'bater foto', 'paizhao', 'take photos', 'take pictures', 'sacar fotos', 'tomar fotos', 'shashin o toru'],
-    notaPt: 'Verbo/expressão natural para "tirar fotos".',
-    formas: {
-      zh: { orig: '拍照', rom: 'pāizhào', pt: 'tirar fotos' },
-      ja: { orig: '写真を撮る', rom: 'shashin o toru', pt: 'tirar fotos' },
-      de: { orig: 'fotografieren', rom: '', pt: 'fotografar / tirar fotos' },
-      fr: { orig: 'prendre des photos', rom: '', pt: 'tirar fotos' },
-      arz: { orig: 'أصوّر', rom: 'aṣawwar', pt: 'tirar fotos' },
-      ar: { orig: 'التقاط الصور', rom: 'iltiqāṭ aṣ-ṣuwar', pt: 'tirar fotos' },
-      en: { orig: 'taking photos', rom: '', pt: 'tirar fotos' },
-    },
-  },
-  {
-    id: 'foto',
-    chaves: ['foto', 'fotos', 'fotografia', 'zhaopian', 'shashin', 'photo', 'picture', 'sura'],
-    notaPt: 'Substantivo para "foto".',
-    formas: {
-      zh: { orig: '照片', rom: 'zhàopiàn', pt: 'foto' },
-      ja: { orig: '写真', rom: 'shashin', pt: 'foto' },
-      de: { orig: 'Fotos', rom: '', pt: 'fotos' },
-      fr: { orig: 'photo', rom: '', pt: 'foto' },
-      arz: { orig: 'صورة', rom: 'ṣūra', pt: 'foto' },
-      ar: { orig: 'صورة', rom: 'ṣūra', pt: 'foto' },
-      en: { orig: 'photo', rom: '', pt: 'foto' },
-    },
-  },
-  {
-    id: 'torre_do_tambor',
-    chaves: ['torre do tambor', 'torre', 'gulou', 'drum tower'],
-    notaPt: 'Nome da Torre do Tambor de Xi’an.',
-    formas: {
-      zh: { orig: '鼓楼', rom: 'Gǔlóu', pt: 'Torre do Tambor' },
-      ja: { orig: '鼓楼', rom: 'Korō', pt: 'Torre do Tambor' },
-      de: { orig: 'der Trommelturm', rom: '', pt: 'a Torre do Tambor' },
-      fr: { orig: 'la Tour du Tambour', rom: '', pt: 'a Torre do Tambour' },
-      arz: { orig: 'برج الطبل', rom: 'burg eṭ-ṭabl', pt: 'Torre do Tambor' },
-      ar: { orig: 'برج الطبل', rom: 'burj aṭ-ṭabl', pt: 'Torre do Tambor' },
-      en: { orig: 'the Drum Tower', rom: '', pt: 'a Torre do Tambor' },
-    },
-  },
-  {
-    id: 'a_noite',
-    chaves: ['à noite', 'a noite', 'noite', 'wanshang', 'yoru', 'at night', 'por la noche', 'belleil'],
-    notaPt: 'Expressão de tempo: à noite.',
-    formas: {
-      zh: { orig: '晚上', rom: 'wǎnshang', pt: 'à noite' },
-      ja: { orig: '夜に', rom: 'yoru ni', pt: 'à noite' },
-      de: { orig: 'nachts', rom: '', pt: 'à noite' },
-      fr: { orig: 'la nuit', rom: '', pt: 'à noite' },
-      arz: { orig: 'بالليل', rom: 'bel-lēl', pt: 'à noite' },
-      ar: { orig: 'في الليل', rom: 'fī l-layl', pt: 'à noite' },
-      en: { orig: 'at night', rom: '', pt: 'à noite' },
-    },
-  },
-  {
-    id: 'lugar',
-    chaves: ['lugar', 'local', 'ponto', 'ponto da foto', 'difang', 'basho', 'spot', 'place', 'makan'],
-    notaPt: 'Substantivo para "lugar / ponto".',
-    formas: {
-      zh: { orig: '地方', rom: 'dìfang', pt: 'lugar' },
-      ja: { orig: '場所', rom: 'basho', pt: 'lugar' },
-      de: { orig: 'Ort', rom: '', pt: 'lugar' },
-      fr: { orig: 'endroit', rom: '', pt: 'lugar' },
-      arz: { orig: 'مكان', rom: 'makān', pt: 'lugar' },
-      ar: { orig: 'مكان', rom: 'makān', pt: 'lugar' },
-      en: { orig: 'spot', rom: '', pt: 'ponto / lugar' },
-    },
-  },
-  {
-    id: 'mostrar',
-    chaves: ['mostrar', 'mostra', 'levar', 'indicar', 'dai wo qu', 'misete', 'show', 'zeigen', 'montrer', 'warrini'],
-    notaPt: 'Verbo para mostrar ou levar até o lugar.',
-    formas: {
-      zh: { orig: '带我去', rom: 'dài wǒ qù', pt: 'me levar até' },
-      ja: { orig: '見せて', rom: 'misete', pt: 'mostrar' },
-      de: { orig: 'zeigen', rom: '', pt: 'mostrar' },
-      fr: { orig: 'montrer', rom: '', pt: 'mostrar' },
-      arz: { orig: 'ورّيني', rom: 'warrīni', pt: 'me mostra' },
-      ar: { orig: 'تريني', rom: 'turīnī', pt: 'me mostrar' },
-      en: { orig: 'show me', rom: '', pt: 'me mostrar' },
-    },
-  },
-  {
-    id: 'juntos',
-    chaves: ['juntos', 'junto', 'comigo', 'yiqi', 'issho', 'together', 'zusammen', 'ensemble', 'sawa'],
-    notaPt: 'Advérbio para propor fazer algo juntos.',
-    formas: {
-      zh: { orig: '一起', rom: 'yìqǐ', pt: 'juntos' },
-      ja: { orig: '一緒に', rom: 'issho ni', pt: 'juntos' },
-      de: { orig: 'zusammen', rom: '', pt: 'juntos' },
-      fr: { orig: 'ensemble', rom: '', pt: 'juntos' },
-      arz: { orig: 'سوا', rom: 'sawa', pt: 'juntos' },
-      ar: { orig: 'معاً', rom: 'maʿan', pt: 'juntos' },
-      en: { orig: 'together', rom: '', pt: 'juntos' },
-    },
-  },
-  {
-    id: 'bonito',
-    chaves: ['bonito', 'bonita', 'lindo', 'linda', 'haokan', 'piaoliang', 'kirei', 'beautiful', 'schön', 'joli'],
-    notaPt: 'Adjetivo natural para elogiar foto, vista ou lugar.',
-    formas: {
-      zh: { orig: '好看', rom: 'hǎokàn', pt: 'bonito / legal de ver' },
-      ja: { orig: 'きれい', rom: 'kirei', pt: 'bonito' },
-      de: { orig: 'schön', rom: '', pt: 'bonito' },
-      fr: { orig: 'magnifique', rom: '', pt: 'lindo' },
-      arz: { orig: 'حلوة أوي', rom: 'ḥelwa awi', pt: 'muito bonita' },
-      ar: { orig: 'جميلة جداً', rom: 'jamīla jiddan', pt: 'muito bonita' },
-      en: { orig: 'beautiful', rom: '', pt: 'bonito' },
-    },
-  },
-  {
-    id: 'estacao',
-    chaves: ['estação', 'estacao', 'metrô', 'metro', 'trem', 'huochezhan', 'ditie', 'eki', 'station', 'bahnhof', 'gare', 'mahatta'],
-    notaPt: 'Substantivo para estação de trem/metrô.',
-    formas: {
-      zh: { orig: '火车站', rom: 'huǒchēzhàn', pt: 'estação de trem' },
-      ja: { orig: '駅', rom: 'eki', pt: 'estação' },
-      de: { orig: 'Bahnhof', rom: '', pt: 'estação' },
-      fr: { orig: 'gare', rom: '', pt: 'estação' },
-      arz: { orig: 'المحطة', rom: 'el-maḥaṭṭa', pt: 'a estação' },
-      ar: { orig: 'المحطة', rom: 'al-maḥaṭṭa', pt: 'a estação' },
-      en: { orig: 'station', rom: '', pt: 'estação' },
-    },
-  },
-  {
-    id: 'cidade',
-    chaves: ['cidade', 'minha cidade', 'chengshi', 'machi', 'city', 'stadt', 'ville', 'madina'],
-    notaPt: 'Substantivo para falar da sua cidade.',
-    formas: {
-      zh: { orig: '城市', rom: 'chéngshì', pt: 'cidade' },
-      ja: { orig: '町', rom: 'machi', pt: 'cidade' },
-      de: { orig: 'Stadt', rom: '', pt: 'cidade' },
-      fr: { orig: 'ville', rom: '', pt: 'cidade' },
-      arz: { orig: 'مدينتي', rom: 'madīnti', pt: 'minha cidade' },
-      ar: { orig: 'مدينتي', rom: 'madīnatī', pt: 'minha cidade' },
-      en: { orig: 'city', rom: '', pt: 'cidade' },
-    },
-  },
-  {
-    id: 'porque',
-    chaves: ['por que', 'porque', 'motivo', 'weishenme', 'doushite', 'why', 'warum', 'pourquoi', 'leh'],
-    notaPt: 'Palavra interrogativa para perguntar o motivo.',
-    formas: {
-      zh: { orig: '为什么', rom: 'wèishénme', pt: 'por quê' },
-      ja: { orig: 'どうして', rom: 'dōshite', pt: 'por quê' },
-      de: { orig: 'warum', rom: '', pt: 'por quê' },
-      fr: { orig: 'pourquoi', rom: '', pt: 'por quê' },
-      arz: { orig: 'ليه', rom: 'lēh', pt: 'por quê' },
-      ar: { orig: 'لماذا', rom: 'limādhā', pt: 'por quê' },
-      en: { orig: 'why', rom: '', pt: 'por quê' },
-    },
-  },
-  {
-    id: 'onde',
-    chaves: ['onde', 'onde fica', 'zainar', 'nar', 'doko', 'where', 'wo', 'ou', 'fein'],
-    notaPt: 'Palavra interrogativa para perguntar localização.',
-    formas: {
-      zh: { orig: '在哪儿', rom: 'zài nǎr', pt: 'onde fica' },
-      ja: { orig: 'どこ', rom: 'doko', pt: 'onde' },
-      de: { orig: 'wo', rom: '', pt: 'onde' },
-      fr: { orig: 'où', rom: '', pt: 'onde' },
-      arz: { orig: 'فين', rom: 'fēn', pt: 'onde' },
-      ar: { orig: 'أين', rom: 'ayna', pt: 'onde' },
-      en: { orig: 'where', rom: '', pt: 'onde' },
-    },
-  },
-  {
-    id: 'celular',
-    chaves: ['celular', 'telefone', 'qr', 'qr code', 'pagar com celular', 'shouji', 'saoma', 'phone'],
-    notaPt: 'Palavra útil para falar do celular.',
-    formas: {
-      zh: { orig: '手机', rom: 'shǒujī', pt: 'celular' },
-      ja: { orig: 'スマホ', rom: 'sumaho', pt: 'celular' },
-      de: { orig: 'Handy', rom: '', pt: 'celular' },
-      fr: { orig: 'téléphone', rom: '', pt: 'celular' },
-      arz: { orig: 'موبايل', rom: 'mobāyil', pt: 'celular' },
-      ar: { orig: 'هاتف', rom: 'hātif', pt: 'telefone' },
-      en: { orig: 'phone', rom: '', pt: 'celular' },
-    },
-  },
-  {
-    id: 'sem_pimenta',
-    chaves: ['sem pimenta', 'nao picante', 'pimenta', 'bu yao la', 'lazi', 'spicy'],
-    notaPt: 'Útil para pedir comida sem pimenta.',
-    formas: {
-      zh: { orig: '不要辣的', rom: 'bú yào là de', pt: 'sem pimenta' },
-      ja: { orig: '辛くないの', rom: 'karakunai no', pt: 'sem pimenta' },
-      de: { orig: 'nicht scharf', rom: '', pt: 'sem pimenta' },
-      fr: { orig: 'pas épicé', rom: '', pt: 'sem pimenta' },
-      arz: { orig: 'من غير شطة', rom: 'min ghēr shaṭṭa', pt: 'sem pimenta' },
-      ar: { orig: 'بدون حار', rom: 'bidūn ḥārr', pt: 'sem pimenta' },
-      en: { orig: 'not spicy', rom: '', pt: 'sem pimenta' },
-    },
-  },
-  {
-    id: 'cha',
-    chaves: ['chá', 'cha', 'chá quente', 'cha quente', 'recha', 'ocha', 'tea', 'tee', 'the', 'shay'],
-    notaPt: 'Bebida comum na cena.',
-    formas: {
-      zh: { orig: '热茶', rom: 'rèchá', pt: 'chá quente' },
-      ja: { orig: 'お茶', rom: 'ocha', pt: 'chá' },
-      de: { orig: 'Tee', rom: '', pt: 'chá' },
-      fr: { orig: 'thé', rom: '', pt: 'chá' },
-      arz: { orig: 'شاي', rom: 'shāy', pt: 'chá' },
-      ar: { orig: 'شاي', rom: 'shāy', pt: 'chá' },
-      en: { orig: 'tea', rom: '', pt: 'chá' },
-    },
-  },
-  {
-    id: 'cafe',
-    chaves: ['café', 'cafe', 'coffee', 'kaffee', 'qahwa', 'ahwa', 'kafei'],
-    notaPt: 'Bebida para pedir numa cafeteria ou balcão.',
-    formas: {
-      zh: { orig: '咖啡', rom: 'kāfēi', pt: 'café' },
-      ja: { orig: 'コーヒー', rom: 'kōhī', pt: 'café' },
-      de: { orig: 'Kaffee', rom: '', pt: 'café' },
-      fr: { orig: 'café', rom: '', pt: 'café' },
-      arz: { orig: 'قهوة', rom: 'ahwa', pt: 'café' },
-      ar: { orig: 'قهوة', rom: 'qahwa', pt: 'café' },
-      en: { orig: 'coffee', rom: '', pt: 'café' },
-    },
-  },
-  {
-    id: 'devagar',
-    chaves: ['devagar', 'mais devagar', 'repetir', 'manman', 'yukkuri', 'slowly', 'langsamer', 'lentement'],
-    notaPt: 'Para pedir ao morador que fale mais devagar.',
-    formas: {
-      zh: { orig: '慢一点儿', rom: 'màn yìdiǎnr', pt: 'mais devagar' },
-      ja: { orig: 'ゆっくり', rom: 'yukkuri', pt: 'devagar' },
-      de: { orig: 'langsamer', rom: '', pt: 'mais devagar' },
-      fr: { orig: 'plus lentement', rom: '', pt: 'mais devagar' },
-      arz: { orig: 'شوية شوية', rom: 'shwayya shwayya', pt: 'devagar' },
-      ar: { orig: 'ببطء أكثر', rom: 'bi-buṭʾ akthar', pt: 'mais devagar' },
-      en: { orig: 'more slowly', rom: '', pt: 'mais devagar' },
-    },
-  },
-  {
-    id: 'luzes',
-    chaves: ['luz', 'luzes', 'aceso', 'acesa', 'iluminado', 'iluminada', 'deng', 'lights'],
-    notaPt: 'Para comentar a iluminação à noite.',
-    formas: {
-      zh: { orig: '灯光', rom: 'dēngguāng', pt: 'as luzes' },
-      ja: { orig: '明かり', rom: 'akari', pt: 'as luzes' },
-      de: { orig: 'Lichter', rom: '', pt: 'as luzes' },
-      fr: { orig: 'lumières', rom: '', pt: 'as luzes' },
-      arz: { orig: 'النور', rom: 'en-nūr', pt: 'a luz' },
-      ar: { orig: 'الأضواء', rom: 'al-aḍwāʾ', pt: 'as luzes' },
-      en: { orig: 'lights', rom: '', pt: 'as luzes' },
-    },
-  },
+  { id: 'tirar_fotos', pt: 'tirar fotos', chaves: ['tirar fotos', 'tirar foto', 'fotografar', 'bater foto', 'paizhao', 'take photos', 'take pictures', 'sacar fotos', 'tomar fotos', 'shashin o toru'], notaPt: 'Verbo/expressão natural para "tirar fotos".', formas: { zh: ['拍照', 'pāizhào'], ja: ['写真を撮る', 'shashin o toru'], de: 'fotografieren', fr: 'prendre des photos', arz: ['أصوّر', 'aṣawwar'], ar: ['التقاط الصور', 'iltiqāṭ aṣ-ṣuwar'], en: 'taking photos' } },
+  { id: 'foto', pt: 'foto', chaves: ['foto', 'fotos', 'fotografia', 'zhaopian', 'shashin', 'photo', 'picture', 'sura'], notaPt: 'Substantivo para "foto".', formas: { zh: ['照片', 'zhàopiàn'], ja: ['写真', 'shashin'], de: 'Fotos', fr: 'photo', arz: ['صورة', 'ṣūra'], ar: ['صورة', 'ṣūra'], en: 'photo' } },
+  { id: 'torre_do_tambor', pt: 'Torre do Tambor', chaves: ['torre do tambor', 'torre', 'gulou', 'drum tower'], notaPt: 'Nome da Torre do Tambor de Xi’an.', formas: { zh: ['鼓楼', 'Gǔlóu'], ja: ['鼓楼', 'Korō'], de: 'der Trommelturm', fr: 'la Tour du Tambour', arz: ['برج الطبل', 'burg eṭ-ṭabl'], ar: ['برج الطبل', 'burj aṭ-ṭabl'], en: 'the Drum Tower' } },
+  { id: 'a_noite', pt: 'à noite', chaves: ['à noite', 'a noite', 'noite', 'wanshang', 'yoru', 'at night', 'por la noche', 'belleil'], notaPt: 'Expressão de tempo: à noite.', formas: { zh: ['晚上', 'wǎnshang'], ja: ['夜に', 'yoru ni'], de: 'nachts', fr: 'la nuit', arz: ['بالليل', 'bel-lēl'], ar: ['في الليل', 'fī l-layl'], en: 'at night' } },
+  { id: 'lugar', pt: 'lugar', chaves: ['lugar', 'local', 'ponto', 'ponto da foto', 'difang', 'basho', 'spot', 'place', 'makan'], notaPt: 'Substantivo para "lugar / ponto".', formas: { zh: ['地方', 'dìfang'], ja: ['場所', 'basho'], de: 'Ort', fr: 'endroit', arz: ['مكان', 'makān'], ar: ['مكان', 'makān'], en: 'spot' } },
+  { id: 'mostrar', pt: 'me levar até', chaves: ['mostrar', 'mostra', 'levar', 'indicar', 'dai wo qu', 'misete', 'show', 'zeigen', 'montrer', 'warrini'], notaPt: 'Verbo para mostrar ou levar até o lugar.', formas: { zh: ['带我去', 'dài wǒ qù'], ja: ['見せて', 'misete'], de: 'zeigen', fr: 'montrer', arz: ['ورّيني', 'warrīni'], ar: ['تريني', 'turīnī'], en: 'show me' } },
+  { id: 'juntos', pt: 'juntos', chaves: ['juntos', 'junto', 'comigo', 'yiqi', 'issho', 'together', 'zusammen', 'ensemble', 'sawa'], notaPt: 'Advérbio para propor fazer algo juntos.', formas: { zh: ['一起', 'yìqǐ'], ja: ['一緒に', 'issho ni'], de: 'zusammen', fr: 'ensemble', arz: ['سوا', 'sawa'], ar: ['معاً', 'maʿan'], en: 'together' } },
+  { id: 'bonito', pt: 'bonito / legal de ver', chaves: ['bonito', 'bonita', 'lindo', 'linda', 'haokan', 'piaoliang', 'kirei', 'beautiful', 'schön', 'joli'], notaPt: 'Adjetivo natural para elogiar foto, vista ou lugar.', formas: { zh: ['好看', 'hǎokàn'], ja: ['きれい', 'kirei'], de: 'schön', fr: 'magnifique', arz: ['حلوة أوي', 'ḥelwa awi'], ar: ['جميلة جداً', 'jamīla jiddan'], en: 'beautiful' } },
+  { id: 'estacao', pt: 'estação de trem', chaves: ['estação', 'estacao', 'metrô', 'metro', 'trem', 'huochezhan', 'ditie', 'eki', 'station', 'bahnhof', 'gare', 'mahatta'], notaPt: 'Substantivo para estação de trem/metrô.', formas: { zh: ['火车站', 'huǒchēzhàn'], ja: ['駅', 'eki'], de: 'Bahnhof', fr: 'gare', arz: ['المحطة', 'el-maḥaṭṭa'], ar: ['المحطة', 'al-maḥaṭṭa'], en: 'station' } },
+  { id: 'cidade', pt: 'cidade', chaves: ['cidade', 'minha cidade', 'chengshi', 'machi', 'city', 'stadt', 'ville', 'madina'], notaPt: 'Substantivo para falar da sua cidade.', formas: { zh: ['城市', 'chéngshì'], ja: ['町', 'machi'], de: 'Stadt', fr: 'ville', arz: ['مدينتي', 'madīnti'], ar: ['مدينتي', 'madīnatī'], en: 'city' } },
+  { id: 'porque', pt: 'por quê', chaves: ['por que', 'porque', 'motivo', 'weishenme', 'doushite', 'why', 'warum', 'pourquoi', 'leh'], notaPt: 'Palavra interrogativa para perguntar o motivo.', formas: { zh: ['为什么', 'wèishénme'], ja: ['どうして', 'dōshite'], de: 'warum', fr: 'pourquoi', arz: ['ليه', 'lēh'], ar: ['لماذا', 'limādhā'], en: 'why' } },
+  { id: 'onde', pt: 'onde fica', chaves: ['onde', 'onde fica', 'zainar', 'nar', 'doko', 'where', 'wo', 'ou', 'fein'], notaPt: 'Palavra interrogativa para perguntar localização.', formas: { zh: ['在哪儿', 'zài nǎr'], ja: ['どこ', 'doko'], de: 'wo', fr: 'où', arz: ['فين', 'fēn'], ar: ['أين', 'ayna'], en: 'where' } },
+  { id: 'celular', pt: 'celular', chaves: ['celular', 'telefone', 'qr', 'qr code', 'pagar com celular', 'shouji', 'saoma', 'phone'], notaPt: 'Palavra útil para falar do celular.', formas: { zh: ['手机', 'shǒujī'], ja: ['スマホ', 'sumaho'], de: 'Handy', fr: 'téléphone', arz: ['موبايل', 'mobāyil'], ar: ['هاتف', 'hātif'], en: 'phone' } },
+  { id: 'sem_pimenta', pt: 'sem pimenta', chaves: ['sem pimenta', 'nao picante', 'pimenta', 'bu yao la', 'lazi', 'spicy'], notaPt: 'Útil para pedir comida sem pimenta.', formas: { zh: ['不要辣的', 'bú yào là de'], ja: ['辛くないの', 'karakunai no'], de: 'nicht scharf', fr: 'pas épicé', arz: ['من غير شطة', 'min ghēr shaṭṭa'], ar: ['بدون حار', 'bidūn ḥārr'], en: 'not spicy' } },
+  { id: 'cha', pt: 'chá quente', chaves: ['chá', 'cha', 'chá quente', 'cha quente', 'recha', 'ocha', 'tea', 'tee', 'the', 'shay'], notaPt: 'Bebida comum na cena.', formas: { zh: ['热茶', 'rèchá'], ja: ['お茶', 'ocha'], de: 'Tee', fr: 'thé', arz: ['شاي', 'shāy'], ar: ['شاي', 'shāy'], en: 'tea' } },
+  { id: 'cafe', pt: 'café', chaves: ['café', 'cafe', 'coffee', 'kaffee', 'qahwa', 'ahwa', 'kafei'], notaPt: 'Bebida para pedir numa cafeteria ou balcão.', formas: { zh: ['咖啡', 'kāfēi'], ja: ['コーヒー', 'kōhī'], de: 'Kaffee', fr: 'café', arz: ['قهوة', 'ahwa'], ar: ['قهوة', 'qahwa'], en: 'coffee' } },
+  { id: 'devagar', pt: 'mais devagar', chaves: ['devagar', 'mais devagar', 'repetir', 'manman', 'yukkuri', 'slowly', 'langsamer', 'lentement'], notaPt: 'Para pedir ao morador que fale mais devagar.', formas: { zh: ['慢一点儿', 'màn yìdiǎnr'], ja: ['ゆっくり', 'yukkuri'], de: 'langsamer', fr: 'plus lentement', arz: ['شوية شوية', 'shwayya shwayya'], ar: ['ببطء أكثر', 'bi-buṭʾ akthar'], en: 'more slowly' } },
+  { id: 'luzes', pt: 'as luzes', chaves: ['luz', 'luzes', 'aceso', 'acesa', 'iluminado', 'iluminada', 'deng', 'lights'], notaPt: 'Para comentar a iluminação à noite.', formas: { zh: ['灯光', 'dēngguāng'], ja: ['明かり', 'akari'], de: 'Lichter', fr: 'lumières', arz: ['النور', 'en-nūr'], ar: ['الأضواء', 'al-aḍwāʾ'], en: 'lights' } },
 ]
+
+interface PacoteIntencaoCompacto {
+  normal: ParFala
+  simples: ParFala
+  comeco: ParFala
+  pistaExtra: ParFala
+  fraseComecoA1?: ParFala
+  fraseComecoA2?: ParFala
+  tons: readonly [casual: ParFala, educado: ParFala, direto: ParFala]
+}
 
 interface IntencaoLocal {
   id: string
-  /** Palavras-chave (sem acento, minúsculas) que casam esta intenção. */
   chaves: string[]
-  /** Exige pelo menos `minHits` palavras-chave (padrão 2) ou uma frase-chave exata. */
   frases?: string[]
   minHits?: number
-  /** Dica de construção para "Me dá só o começo". */
   dicaPt: string
-  porIdioma: MapaIdiomas<{
-    normal: Fala
-    simples: Fala
-    comeco: Fala
-    pistaExtra: Fala
-    /** Frase inteira coerente com `comeco`/`pistaExtra` quando a abertura usa outra estrutura (ex.: "我们一起…"). */
-    fraseComecoA1?: Fala
-    fraseComecoA2?: Fala
-    tons: Record<TomResposta, Fala>
-  }>
+  pt: {
+    normal: string
+    simples: string
+    comeco: string
+    pistaExtra: string
+    fraseComecoA1?: string
+    fraseComecoA2?: string
+    casual: string
+    educado: string
+    direto: string
+  }
+  porIdioma: MapaIdiomas<PacoteIntencaoCompacto>
+}
+
+interface PacoteIntencaoExpandido {
+  normal: Fala
+  simples: Fala
+  comeco: Fala
+  pistaExtra: Fala
+  fraseComecoA1?: Fala
+  fraseComecoA2?: Fala
+  tons: Record<TomResposta, Fala>
+}
+
+function pacoteIntencao(intent: IntencaoLocal, lang: IdiomaSuportado): PacoteIntencaoExpandido {
+  const p = intent.porIdioma[lang]
+  const pt = intent.pt
+  return {
+    normal: desdobrarFala(p.normal, pt.normal),
+    simples: desdobrarFala(p.simples, pt.simples),
+    comeco: desdobrarFala(p.comeco, pt.comeco),
+    pistaExtra: desdobrarFala(p.pistaExtra, pt.pistaExtra),
+    ...(p.fraseComecoA1 ? { fraseComecoA1: desdobrarFala(p.fraseComecoA1, pt.fraseComecoA1 ?? pt.simples) } : {}),
+    ...(p.fraseComecoA2 ? { fraseComecoA2: desdobrarFala(p.fraseComecoA2, pt.fraseComecoA2 ?? pt.normal) } : {}),
+    tons: {
+      casual: desdobrarFala(p.tons[0], pt.casual),
+      educado: desdobrarFala(p.tons[1], pt.educado),
+      direto: desdobrarFala(p.tons[2], pt.direto),
+    },
+  }
 }
 
 const INTENCOES_LOCAIS: readonly IntencaoLocal[] = [
   {
-    id: 'gostar_foto_noite_torre',
-    chaves: ['foto', 'fotos', 'fotografar', 'noite', 'torre', 'tambor', 'gulou', 'gosto', 'tambem', 'night', 'tower'],
-    frases: ['torre do tambor a noite', 'fotos da torre do tambor', 'fotografar a torre', 'drum tower at night'],
-    minHits: 3,
-    dicaPt: 'Comece dizendo que também gosta (ou quer), depois o horário (à noite) e a ação de fotografar a Torre.',
+    id: 'gostar_foto_noite_torre', chaves: ['foto', 'fotos', 'fotografar', 'noite', 'torre', 'tambor', 'gulou', 'gosto', 'tambem', 'night', 'tower'],
+    frases: ['torre do tambor a noite', 'fotos da torre do tambor', 'fotografar a torre', 'drum tower at night'], minHits: 3, dicaPt: 'Comece dizendo que também gosta (ou quer), depois o horário (à noite) e a ação de fotografar a Torre.',
+    pt: { normal: 'Eu também gosto de tirar fotos da Torre do Tambor à noite.', simples: 'Eu também gosto de fotografar a Torre do Tambor à noite.', comeco: 'Eu também gosto de…', pistaExtra: 'Eu também gosto, à noite, de…', casual: 'Eu também adoro fotografar a Torre do Tambor à noite!', educado: 'Eu também gosto muito de tirar fotos da Torre do Tambor à noite.', direto: 'Também gosto de fotografar a Torre do Tambor à noite.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '我也喜欢晚上拍鼓楼的照片。', rom: 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu de zhàopiàn.', pt: 'Eu também gosto de tirar fotos da Torre do Tambor à noite.' },
-        simples: { orig: '我也喜欢晚上拍鼓楼。', rom: 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu.', pt: 'Eu também gosto de fotografar a Torre do Tambor à noite.' },
-        comeco: { orig: '我也喜欢…', rom: 'Wǒ yě xǐhuan…', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: '我也喜欢晚上…', rom: 'Wǒ yě xǐhuan wǎnshang…', pt: 'Eu também gosto, à noite, de…' },
-        tons: {
-          casual: { orig: '我也超喜欢晚上拍鼓楼！', rom: 'Wǒ yě chāo xǐhuan wǎnshang pāi Gǔlóu!', pt: 'Eu também adoro fotografar a Torre do Tambor à noite!' },
-          educado: { orig: '我也很喜欢晚上拍鼓楼的照片。', rom: 'Wǒ yě hěn xǐhuan wǎnshang pāi Gǔlóu de zhàopiàn.', pt: 'Eu também gosto muito de tirar fotos da Torre do Tambor à noite.' },
-          direto: { orig: '我也喜欢晚上拍鼓楼。', rom: 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu.', pt: 'Também gosto de fotografar a Torre do Tambor à noite.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'わたしも夜に鼓楼の写真を撮るのが好きです。', rom: 'Watashi mo yoru ni Korō no shashin o toru no ga suki desu.', pt: 'Eu também gosto de tirar fotos da Torre do Tambor à noite.' },
-        simples: { orig: 'わたしも夜に写真を撮るのが好きです。', rom: 'Watashi mo yoru ni shashin o toru no ga suki desu.', pt: 'Eu também gosto de tirar fotos à noite.' },
-        comeco: { orig: 'わたしも…', rom: 'Watashi mo…', pt: 'Eu também…' },
-        pistaExtra: { orig: 'わたしも夜に写真を…', rom: 'Watashi mo yoru ni shashin o…', pt: 'Eu também, à noite, fotos…' },
-        tons: {
-          casual: { orig: 'わたしも夜に写真撮るの好き！', rom: 'Watashi mo yoru ni shashin toru no suki!', pt: 'Eu também gosto de tirar foto à noite!' },
-          educado: { orig: 'わたしも夜に鼓楼の写真を撮るのが好きです。', rom: 'Watashi mo yoru ni Korō no shashin o toru no ga suki desu.', pt: 'Eu também gosto de tirar fotos da Torre do Tambor à noite.' },
-          direto: { orig: '夜に写真を撮るのが好きです。', rom: 'Yoru ni shashin o toru no ga suki desu.', pt: 'Gosto de tirar fotos à noite.' },
-        },
-      },
-      de: {
-        normal: { orig: 'Ich fotografiere den Trommelturm nachts auch sehr gern.', rom: '', pt: 'Eu também gosto muito de fotografar a Torre do Tambor à noite.' },
-        simples: { orig: 'Ich mache nachts auch gern Fotos vom Turm.', rom: '', pt: 'Eu também gosto de tirar fotos da torre à noite.' },
-        comeco: { orig: 'Ich mache nachts auch…', rom: '', pt: 'Eu também, à noite…' },
-        pistaExtra: { orig: 'Ich mache nachts auch gern Fotos von…', rom: '', pt: 'Eu também gosto de tirar fotos à noite de…' },
-        tons: {
-          casual: { orig: 'Ich mach nachts auch total gern Fotos vom Turm!', rom: '', pt: 'Eu também adoro tirar fotos da torre à noite!' },
-          educado: { orig: 'Ich fotografiere den Trommelturm nachts ebenfalls sehr gern.', rom: '', pt: 'Eu também gosto muito de fotografar a Torre do Tambor à noite.' },
-          direto: { orig: 'Ich fotografiere nachts auch gern den Turm.', rom: '', pt: 'Também gosto de fotografar a torre à noite.' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Moi aussi, j’aime beaucoup prendre la Tour du Tambour en photo la nuit.', rom: '', pt: 'Eu também gosto muito de fotografar a Torre do Tambor à noite.' },
-        simples: { orig: 'Moi aussi, j’aime prendre des photos la nuit.', rom: '', pt: 'Eu também gosto de tirar fotos à noite.' },
-        comeco: { orig: 'Moi aussi, j’aime…', rom: '', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'Moi aussi, j’aime prendre des photos de…', rom: '', pt: 'Eu também gosto de tirar fotos de…' },
-        tons: {
-          casual: { orig: 'Moi aussi j’adore prendre la tour en photo la nuit !', rom: '', pt: 'Eu também adoro fotografar a torre à noite!' },
-          educado: { orig: 'J’aime également beaucoup photographier la Tour du Tambour la nuit.', rom: '', pt: 'Eu também gosto muito de fotografar a Torre do Tambor à noite.' },
-          direto: { orig: 'J’aime aussi prendre la tour en photo la nuit.', rom: '', pt: 'Também gosto de fotografar a torre à noite.' },
-        },
-      },
-      arz: {
-        normal: { orig: 'أنا كمان بحب أصوّر برج الطبل بالليل.', rom: 'Ana kamān baḥebb aṣawwar burg eṭ-ṭabl bel-lēl.', pt: 'Eu também gosto de fotografar a Torre do Tambor à noite.' },
-        simples: { orig: 'أنا كمان بحب أصوّر بالليل.', rom: 'Ana kamān baḥebb aṣawwar bel-lēl.', pt: 'Eu também gosto de tirar fotos à noite.' },
-        comeco: { orig: 'أنا كمان بحب…', rom: 'Ana kamān baḥebb…', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'أنا كمان بحب أصوّر … بالليل.', rom: 'Ana kamān baḥebb aṣawwar … bel-lēl.', pt: 'Eu também gosto de fotografar … à noite.' },
-        tons: {
-          casual: { orig: 'أنا كمان بحب أوي أصوّر البرج بالليل!', rom: 'Ana kamān baḥebb awi aṣawwar el-burg bel-lēl!', pt: 'Eu também amo fotografar a torre à noite!' },
-          educado: { orig: 'أنا أيضاً بحب أصوّر برج الطبل بالليل.', rom: 'Ana ayḍan baḥebb aṣawwar burg eṭ-ṭabl bel-lēl.', pt: 'Eu também gosto de fotografar a Torre do Tambor à noite.' },
-          direto: { orig: 'بحب أصوّر البرج بالليل.', rom: 'Baḥebb aṣawwar el-burg bel-lēl.', pt: 'Gosto de fotografar a torre à noite.' },
-        },
-      },
-      ar: {
-        normal: { orig: 'أنا أيضاً أحب تصوير برج الطبل في الليل.', rom: 'Anā ayḍan uḥibbu taṣwīra burji ṭ-ṭabli fī l-layl.', pt: 'Eu também gosto de fotografar a Torre do Tambor à noite.' },
-        simples: { orig: 'أنا أيضاً أحب التصوير في الليل.', rom: 'Anā ayḍan uḥibbu t-taṣwīra fī l-layl.', pt: 'Eu também gosto de fotografar à noite.' },
-        comeco: { orig: 'أنا أيضاً أحب…', rom: 'Anā ayḍan uḥibbu…', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'أنا أيضاً أحب تصوير … في الليل.', rom: 'Anā ayḍan uḥibbu taṣwīra … fī l-layl.', pt: 'Eu também gosto de fotografar … à noite.' },
-        tons: {
-          casual: { orig: 'أحب تصوير البرج ليلاً أيضاً!', rom: 'Uḥibbu taṣwīra l-burji laylan ayḍan!', pt: 'Gosto de fotografar a torre à noite também!' },
-          educado: { orig: 'أنا أيضاً أحب تصوير برج الطبل في الليل.', rom: 'Anā ayḍan uḥibbu taṣwīra burji ṭ-ṭabli fī l-layl.', pt: 'Eu também gosto de fotografar a Torre do Tambor à noite.' },
-          direto: { orig: 'أحب التصوير ليلاً.', rom: 'Uḥibbu t-taṣwīra laylan.', pt: 'Gosto de fotografar à noite.' },
-        },
-      },
-      en: {
-        normal: { orig: 'I also love taking photos of the Drum Tower at night.', rom: '', pt: 'Eu também gosto muito de tirar fotos da Torre do Tambor à noite.' },
-        simples: { orig: 'I also like taking photos at night.', rom: '', pt: 'Eu também gosto de tirar fotos à noite.' },
-        comeco: { orig: 'I also like…', rom: '', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'I also like taking photos of … at night.', rom: '', pt: 'Eu também gosto de tirar fotos de … à noite.' },
-        tons: {
-          casual: { orig: 'I love taking night photos of the tower too!', rom: '', pt: 'Eu também adoro tirar fotos da torre à noite!' },
-          educado: { orig: 'I really enjoy taking photos of the Drum Tower at night as well.', rom: '', pt: 'Eu também aprecio muito fotografar a Torre do Tambor à noite.' },
-          direto: { orig: 'I like taking photos of the Drum Tower at night too.', rom: '', pt: 'Também gosto de fotografar a Torre do Tambor à noite.' },
-        },
-      },
+      zh: { normal: ['我也喜欢晚上拍鼓楼的照片。', 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu de zhàopiàn.'], simples: ['我也喜欢晚上拍鼓楼。', 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu.'], comeco: ['我也喜欢…', 'Wǒ yě xǐhuan…'], pistaExtra: ['我也喜欢晚上…', 'Wǒ yě xǐhuan wǎnshang…'], tons: [['我也超喜欢晚上拍鼓楼！', 'Wǒ yě chāo xǐhuan wǎnshang pāi Gǔlóu!'], ['我也很喜欢晚上拍鼓楼的照片。', 'Wǒ yě hěn xǐhuan wǎnshang pāi Gǔlóu de zhàopiàn.'], ['我也喜欢晚上拍鼓楼。', 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu.']] },
+      ja: { normal: ['わたしも夜に鼓楼の写真を撮るのが好きです。', 'Watashi mo yoru ni Korō no shashin o toru no ga suki desu.'], simples: ['わたしも夜に写真を撮るのが好きです。', 'Watashi mo yoru ni shashin o toru no ga suki desu.'], comeco: ['わたしも…', 'Watashi mo…'], pistaExtra: ['わたしも夜に写真を…', 'Watashi mo yoru ni shashin o…'], tons: [['わたしも夜に写真撮るの好き！', 'Watashi mo yoru ni shashin toru no suki!'], ['わたしも夜に鼓楼の写真を撮るのが好きです。', 'Watashi mo yoru ni Korō no shashin o toru no ga suki desu.'], ['夜に写真を撮るのが好きです。', 'Yoru ni shashin o toru no ga suki desu.']] },
+      de: { normal: 'Ich fotografiere den Trommelturm nachts auch sehr gern.', simples: 'Ich mache nachts auch gern Fotos vom Turm.', comeco: 'Ich mache nachts auch…', pistaExtra: 'Ich mache nachts auch gern Fotos von…', tons: ['Ich mach nachts auch total gern Fotos vom Turm!', 'Ich fotografiere den Trommelturm nachts ebenfalls sehr gern.', 'Ich fotografiere nachts auch gern den Turm.'] },
+      fr: { normal: 'Moi aussi, j’aime beaucoup prendre la Tour du Tambour en photo la nuit.', simples: 'Moi aussi, j’aime prendre des photos la nuit.', comeco: 'Moi aussi, j’aime…', pistaExtra: 'Moi aussi, j’aime prendre des photos de…', tons: ['Moi aussi j’adore prendre la tour en photo la nuit !', 'J’aime également beaucoup photographier la Tour du Tambour la nuit.', 'J’aime aussi prendre la tour en photo la nuit.'] },
+      arz: { normal: ['أنا كمان بحب أصوّر برج الطبل بالليل.', 'Ana kamān baḥebb aṣawwar burg eṭ-ṭabl bel-lēl.'], simples: ['أنا كمان بحب أصوّر بالليل.', 'Ana kamān baḥebb aṣawwar bel-lēl.'], comeco: ['أنا كمان بحب…', 'Ana kamān baḥebb…'], pistaExtra: ['أنا كمان بحب أصوّر … بالليل.', 'Ana kamān baḥebb aṣawwar … bel-lēl.'], tons: [['أنا كمان بحب أوي أصوّر البرج بالليل!', 'Ana kamān baḥebb awi aṣawwar el-burg bel-lēl!'], ['أنا أيضاً بحب أصوّر برج الطبل بالليل.', 'Ana ayḍan baḥebb aṣawwar burg eṭ-ṭabl bel-lēl.'], ['بحب أصوّر البرج بالليل.', 'Baḥebb aṣawwar el-burg bel-lēl.']] },
+      ar: { normal: ['أنا أيضاً أحب تصوير برج الطبل في الليل.', 'Anā ayḍan uḥibbu taṣwīra burji ṭ-ṭabli fī l-layl.'], simples: ['أنا أيضاً أحب التصوير في الليل.', 'Anā ayḍan uḥibbu t-taṣwīra fī l-layl.'], comeco: ['أنا أيضاً أحب…', 'Anā ayḍan uḥibbu…'], pistaExtra: ['أنا أيضاً أحب تصوير … في الليل.', 'Anā ayḍan uḥibbu taṣwīra … fī l-layl.'], tons: [['أحب تصوير البرج ليلاً أيضاً!', 'Uḥibbu taṣwīra l-burji laylan ayḍan!'], ['أنا أيضاً أحب تصوير برج الطبل في الليل.', 'Anā ayḍan uḥibbu taṣwīra burji ṭ-ṭabli fī l-layl.'], ['أحب التصوير ليلاً.', 'Uḥibbu t-taṣwīra laylan.']] },
+      en: { normal: 'I also love taking photos of the Drum Tower at night.', simples: 'I also like taking photos at night.', comeco: 'I also like…', pistaExtra: 'I also like taking photos of … at night.', tons: ['I love taking night photos of the tower too!', 'I really enjoy taking photos of the Drum Tower at night as well.', 'I like taking photos of the Drum Tower at night too.'] },
     },
   },
   {
-    id: 'gostar_tirar_fotos',
-    chaves: ['gosto', 'gostar', 'tambem', 'tirar', 'foto', 'fotos', 'fotografar', 'like', 'love', 'taking', 'photos', 'sacar'],
-    frases: ['tambem gosto de tirar fotos', 'gosto de tirar fotos', 'gosto de fotografar', 'like taking photos', 'me gusta sacar fotos'],
-    minHits: 2,
-    dicaPt: 'Use a estrutura "Eu também gosto de…" e complete com a ação de tirar fotos.',
+    id: 'gostar_tirar_fotos', chaves: ['gosto', 'gostar', 'tambem', 'tirar', 'foto', 'fotos', 'fotografar', 'like', 'love', 'taking', 'photos', 'sacar'],
+    frases: ['tambem gosto de tirar fotos', 'gosto de tirar fotos', 'gosto de fotografar', 'like taking photos', 'me gusta sacar fotos'], minHits: 2, dicaPt: 'Use a estrutura "Eu também gosto de…" e complete com a ação de tirar fotos.',
+    pt: { normal: 'Eu também gosto de tirar fotos.', simples: 'Eu também gosto de tirar fotos.', comeco: 'Eu também gosto de…', pistaExtra: 'Eu também gosto de fotografar…', casual: 'Eu também amo tirar fotos!', educado: 'Eu também gosto muito de tirar fotos.', direto: 'Eu também gosto de tirar fotos.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '我也喜欢拍照。', rom: 'Wǒ yě xǐhuan pāizhào.', pt: 'Eu também gosto de tirar fotos.' },
-        simples: { orig: '我也喜欢拍照。', rom: 'Wǒ yě xǐhuan pāizhào.', pt: 'Eu também gosto de tirar fotos.' },
-        comeco: { orig: '我也喜欢…', rom: 'Wǒ yě xǐhuan…', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: '我也喜欢拍…', rom: 'Wǒ yě xǐhuan pāi…', pt: 'Eu também gosto de fotografar…' },
-        tons: {
-          casual: { orig: '我也超爱拍照！', rom: 'Wǒ yě chāo ài pāizhào!', pt: 'Eu também amo tirar fotos!' },
-          educado: { orig: '我也很喜欢拍照。', rom: 'Wǒ yě hěn xǐhuan pāizhào.', pt: 'Eu também gosto muito de tirar fotos.' },
-          direto: { orig: '我也喜欢拍照。', rom: 'Wǒ yě xǐhuan pāizhào.', pt: 'Eu também gosto de tirar fotos.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'わたしも写真を撮るのが好きです。', rom: 'Watashi mo shashin o toru no ga suki desu.', pt: 'Eu também gosto de tirar fotos.' },
-        simples: { orig: 'わたしも写真が好きです。', rom: 'Watashi mo shashin ga suki desu.', pt: 'Eu também gosto de fotografia.' },
-        comeco: { orig: 'わたしも…', rom: 'Watashi mo…', pt: 'Eu também…' },
-        pistaExtra: { orig: 'わたしも写真を…のが好きです。', rom: 'Watashi mo shashin o … no ga suki desu.', pt: 'Eu também gosto de … fotos.' },
-        tons: {
-          casual: { orig: 'わたしも写真撮るの好き！', rom: 'Watashi mo shashin toru no suki!', pt: 'Eu também gosto de tirar foto!' },
-          educado: { orig: 'わたしも写真を撮るのが好きです。', rom: 'Watashi mo shashin o toru no ga suki desu.', pt: 'Eu também gosto de tirar fotos.' },
-          direto: { orig: '写真が好きです。', rom: 'Shashin ga suki desu.', pt: 'Gosto de fotos.' },
-        },
-      },
-      de: {
-        normal: { orig: 'Ich mache auch sehr gern Fotos.', rom: '', pt: 'Eu também gosto muito de tirar fotos.' },
-        simples: { orig: 'Ich fotografiere auch gern.', rom: '', pt: 'Eu também gosto de fotografar.' },
-        comeco: { orig: 'Ich mache auch…', rom: '', pt: 'Eu também faço…' },
-        pistaExtra: { orig: 'Ich mache auch gern…', rom: '', pt: 'Eu também gosto de…' },
-        tons: {
-          casual: { orig: 'Ich mach auch total gern Fotos!', rom: '', pt: 'Eu também adoro tirar fotos!' },
-          educado: { orig: 'Ich fotografiere ebenfalls sehr gern.', rom: '', pt: 'Eu também gosto muito de fotografar.' },
-          direto: { orig: 'Ich fotografiere auch gern.', rom: '', pt: 'Também gosto de fotografar.' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Moi aussi, j’aime beaucoup prendre des photos.', rom: '', pt: 'Eu também gosto muito de tirar fotos.' },
-        simples: { orig: 'Moi aussi, j’aime prendre des photos.', rom: '', pt: 'Eu também gosto de tirar fotos.' },
-        comeco: { orig: 'Moi aussi, j’aime…', rom: '', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'Moi aussi, j’aime prendre…', rom: '', pt: 'Eu também gosto de tirar…' },
-        tons: {
-          casual: { orig: 'Moi aussi j’adore prendre des photos !', rom: '', pt: 'Eu também adoro tirar fotos!' },
-          educado: { orig: 'J’aime également beaucoup prendre des photos.', rom: '', pt: 'Eu também gosto muito de tirar fotos.' },
-          direto: { orig: 'J’aime aussi prendre des photos.', rom: '', pt: 'Também gosto de tirar fotos.' },
-        },
-      },
-      arz: {
-        normal: { orig: 'أنا كمان بحب أصوّر.', rom: 'Ana kamān baḥebb aṣawwar.', pt: 'Eu também gosto de tirar fotos.' },
-        simples: { orig: 'أنا كمان بحب التصوير.', rom: 'Ana kamān baḥebb et-taṣwīr.', pt: 'Eu também gosto de fotografia.' },
-        comeco: { orig: 'أنا كمان بحب…', rom: 'Ana kamān baḥebb…', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'أنا كمان بحب أ…', rom: 'Ana kamān baḥebb a…', pt: 'Eu também gosto de…' },
-        tons: {
-          casual: { orig: 'أنا كمان بحب التصوير أوي!', rom: 'Ana kamān baḥebb et-taṣwīr awi!', pt: 'Eu também amo fotografia!' },
-          educado: { orig: 'أنا أيضاً بحب أصوّر صور.', rom: 'Ana ayḍan baḥebb aṣawwar ṣuwar.', pt: 'Eu também gosto de tirar fotos.' },
-          direto: { orig: 'بحب أصوّر.', rom: 'Baḥebb aṣawwar.', pt: 'Gosto de fotografar.' },
-        },
-      },
-      ar: {
-        normal: { orig: 'أنا أيضاً أحب التقاط الصور.', rom: 'Anā ayḍan uḥibbu ltiqāṭa ṣ-ṣuwar.', pt: 'Eu também gosto de tirar fotos.' },
-        simples: { orig: 'أنا أيضاً أحب التصوير.', rom: 'Anā ayḍan uḥibbu t-taṣwīr.', pt: 'Eu também gosto de fotografia.' },
-        comeco: { orig: 'أنا أيضاً أحب…', rom: 'Anā ayḍan uḥibbu…', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'أنا أيضاً أحب التقاط…', rom: 'Anā ayḍan uḥibbu ltiqāṭa…', pt: 'Eu também gosto de tirar…' },
-        tons: {
-          casual: { orig: 'أحب التصوير أيضاً!', rom: 'Uḥibbu t-taṣwīra ayḍan!', pt: 'Gosto de fotografia também!' },
-          educado: { orig: 'أنا أيضاً أحب التقاط الصور.', rom: 'Anā ayḍan uḥibbu ltiqāṭa ṣ-ṣuwar.', pt: 'Eu também gosto de tirar fotos.' },
-          direto: { orig: 'أحب التقاط الصور.', rom: 'Uḥibbu ltiqāṭa ṣ-ṣuwar.', pt: 'Gosto de tirar fotos.' },
-        },
-      },
-      en: {
-        normal: { orig: 'I really like taking photos too.', rom: '', pt: 'Eu também gosto muito de tirar fotos.' },
-        simples: { orig: 'I like taking photos too.', rom: '', pt: 'Eu também gosto de tirar fotos.' },
-        comeco: { orig: 'I also like…', rom: '', pt: 'Eu também gosto de…' },
-        pistaExtra: { orig: 'I also like taking…', rom: '', pt: 'Eu também gosto de tirar…' },
-        tons: {
-          casual: { orig: 'I love taking photos too!', rom: '', pt: 'Eu também adoro tirar fotos!' },
-          educado: { orig: 'I enjoy taking photos as well.', rom: '', pt: 'Eu também aprecio tirar fotos.' },
-          direto: { orig: 'I like taking photos too.', rom: '', pt: 'Também gosto de tirar fotos.' },
-        },
-      },
+      zh: { normal: ['我也喜欢拍照。', 'Wǒ yě xǐhuan pāizhào.'], simples: ['我也喜欢拍照。', 'Wǒ yě xǐhuan pāizhào.'], comeco: ['我也喜欢…', 'Wǒ yě xǐhuan…'], pistaExtra: ['我也喜欢拍…', 'Wǒ yě xǐhuan pāi…'], tons: [['我也超爱拍照！', 'Wǒ yě chāo ài pāizhào!'], ['我也很喜欢拍照。', 'Wǒ yě hěn xǐhuan pāizhào.'], ['我也喜欢拍照。', 'Wǒ yě xǐhuan pāizhào.']] },
+      ja: { normal: ['わたしも写真を撮るのが好きです。', 'Watashi mo shashin o toru no ga suki desu.'], simples: ['わたしも写真が好きです。', 'Watashi mo shashin ga suki desu.'], comeco: ['わたしも…', 'Watashi mo…'], pistaExtra: ['わたしも写真を…のが好きです。', 'Watashi mo shashin o … no ga suki desu.'], tons: [['わたしも写真撮るの好き！', 'Watashi mo shashin toru no suki!'], ['わたしも写真を撮るのが好きです。', 'Watashi mo shashin o toru no ga suki desu.'], ['写真が好きです。', 'Shashin ga suki desu.']] },
+      de: { normal: 'Ich mache auch sehr gern Fotos.', simples: 'Ich fotografiere auch gern.', comeco: 'Ich mache auch…', pistaExtra: 'Ich mache auch gern…', tons: ['Ich mach auch total gern Fotos!', 'Ich fotografiere ebenfalls sehr gern.', 'Ich fotografiere auch gern.'] },
+      fr: { normal: 'Moi aussi, j’aime beaucoup prendre des photos.', simples: 'Moi aussi, j’aime prendre des photos.', comeco: 'Moi aussi, j’aime…', pistaExtra: 'Moi aussi, j’aime prendre…', tons: ['Moi aussi j’adore prendre des photos !', 'J’aime également beaucoup prendre des photos.', 'J’aime aussi prendre des photos.'] },
+      arz: { normal: ['أنا كمان بحب أصوّر.', 'Ana kamān baḥebb aṣawwar.'], simples: ['أنا كمان بحب التصوير.', 'Ana kamān baḥebb et-taṣwīr.'], comeco: ['أنا كمان بحب…', 'Ana kamān baḥebb…'], pistaExtra: ['أنا كمان بحب أ…', 'Ana kamān baḥebb a…'], tons: [['أنا كمان بحب التصوير أوي!', 'Ana kamān baḥebb et-taṣwīr awi!'], ['أنا أيضاً بحب أصوّر صور.', 'Ana ayḍan baḥebb aṣawwar ṣuwar.'], ['بحب أصوّر.', 'Baḥebb aṣawwar.']] },
+      ar: { normal: ['أنا أيضاً أحب التقاط الصور.', 'Anā ayḍan uḥibbu ltiqāṭa ṣ-ṣuwar.'], simples: ['أنا أيضاً أحب التصوير.', 'Anā ayḍan uḥibbu t-taṣwīr.'], comeco: ['أنا أيضاً أحب…', 'Anā ayḍan uḥibbu…'], pistaExtra: ['أنا أيضاً أحب التقاط…', 'Anā ayḍan uḥibbu ltiqāṭa…'], tons: [['أحب التصوير أيضاً!', 'Uḥibbu t-taṣwīra ayḍan!'], ['أنا أيضاً أحب التقاط الصور.', 'Anā ayḍan uḥibbu ltiqāṭa ṣ-ṣuwar.'], ['أحب التقاط الصور.', 'Uḥibbu ltiqāṭa ṣ-ṣuwar.']] },
+      en: { normal: 'I really like taking photos too.', simples: 'I like taking photos too.', comeco: 'I also like…', pistaExtra: 'I also like taking…', tons: ['I love taking photos too!', 'I enjoy taking photos as well.', 'I like taking photos too.'] },
     },
   },
   {
-    id: 'mostrar_ponto_foto',
-    chaves: ['mostrar', 'mostra', 'levar', 'ponto', 'lugar', 'local', 'foto', 'onde', 'juntos', 'vamos', 'show', 'spot'],
-    frases: ['mostrar o ponto da foto', 'levar ao local da foto', 'onde voce tirou essa foto', 'vamos juntos', 'show me the photo spot'],
-    minHits: 2,
-    dicaPt: 'Depois da abertura, diga a ação (ir ver / levar até o lugar da foto) e feche com um convite leve.',
+    id: 'mostrar_ponto_foto', chaves: ['mostrar', 'mostra', 'levar', 'ponto', 'lugar', 'local', 'foto', 'onde', 'juntos', 'vamos', 'show', 'spot'],
+    frases: ['mostrar o ponto da foto', 'levar ao local da foto', 'onde voce tirou essa foto', 'vamos juntos', 'show me the photo spot'], minHits: 2, dicaPt: 'Depois da abertura, diga a ação (ir ver / levar até o lugar da foto) e feche com um convite leve.',
+    pt: { normal: 'Você pode me levar ao lugar onde tirou essa foto?', simples: 'Pode me levar ao lugar da foto?', comeco: 'Vamos juntos…', pistaExtra: 'Vamos juntos a …, que tal?', fraseComecoA1: 'Vamos juntos ao lugar da foto!', fraseComecoA2: 'Vamos juntos ver o lugar de onde você fotografou a Torre do Tambor!', casual: 'Bora juntos dar uma olhada no lugar da foto!', educado: 'Com licença, você poderia me levar ao lugar onde tirou essa foto?', direto: 'Onde fica o ponto da foto? Me leva lá.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '你可以带我去拍这张照片的地方吗？', rom: 'Nǐ kěyǐ dài wǒ qù pāi zhè zhāng zhàopiàn de dìfang ma?', pt: 'Você pode me levar ao lugar onde tirou essa foto?' },
-        simples: { orig: '能带我去拍照的地方吗？', rom: 'Néng dài wǒ qù pāizhào de dìfang ma?', pt: 'Pode me levar ao lugar da foto?' },
-        comeco: { orig: '我们一起…', rom: 'Wǒmen yìqǐ…', pt: 'Vamos juntos…' },
-        pistaExtra: { orig: '我们一起去…吧？', rom: 'Wǒmen yìqǐ qù … ba?', pt: 'Vamos juntos a …, que tal?' },
-        fraseComecoA1: { orig: '我们一起去拍照的地方吧！', rom: 'Wǒmen yìqǐ qù pāizhào de dìfang ba!', pt: 'Vamos juntos ao lugar da foto!' },
-        fraseComecoA2: { orig: '我们一起去你拍鼓楼的地方看看吧！', rom: 'Wǒmen yìqǐ qù nǐ pāi Gǔlóu de dìfang kànkan ba!', pt: 'Vamos juntos ver o lugar de onde você fotografou a Torre do Tambor!' },
-        tons: {
-          casual: { orig: '我们一起去拍照的地方看看吧！', rom: 'Wǒmen yìqǐ qù pāizhào de dìfang kànkan ba!', pt: 'Bora juntos dar uma olhada no lugar da foto!' },
-          educado: { orig: '请问，你可以带我去拍这张照片的地方吗？', rom: 'Qǐngwèn, nǐ kěyǐ dài wǒ qù pāi zhè zhāng zhàopiàn de dìfang ma?', pt: 'Com licença, você poderia me levar ao lugar onde tirou essa foto?' },
-          direto: { orig: '拍照的地方在哪儿？带我去吧。', rom: 'Pāizhào de dìfang zài nǎr? Dài wǒ qù ba.', pt: 'Onde fica o ponto da foto? Me leva lá.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'その写真を撮った場所を教えてくれますか？', rom: 'Sono shashin o totta basho o oshiete kuremasu ka?', pt: 'Você pode me mostrar o lugar onde tirou essa foto?' },
-        simples: { orig: '写真を撮る場所を教えてください。', rom: 'Shashin o toru basho o oshiete kudasai.', pt: 'Por favor, me mostre o lugar da foto.' },
-        comeco: { orig: 'いっしょに…', rom: 'Issho ni…', pt: 'Vamos juntos…' },
-        pistaExtra: { orig: 'いっしょにその場所へ…ませんか？', rom: 'Issho ni sono basho e … masen ka?', pt: 'Vamos juntos até esse lugar…?' },
-        fraseComecoA1: { orig: 'いっしょに写真を撮る場所へ行きませんか？', rom: 'Issho ni shashin o toru basho e ikimasen ka?', pt: 'Vamos juntos ao lugar de tirar fotos?' },
-        fraseComecoA2: { orig: 'いっしょにその写真を撮った場所へ行きませんか？', rom: 'Issho ni sono shashin o totta basho e ikimasen ka?', pt: 'Vamos juntos até o lugar onde você tirou essa foto?' },
-        tons: {
-          casual: { orig: 'その場所、見せてくれる？', rom: 'Sono basho, misete kureru?', pt: 'Você me mostra esse lugar?' },
-          educado: { orig: 'よろしければ、その場所を教えていただけますか？', rom: 'Yoroshikereba, sono basho o oshiete itadakemasu ka?', pt: 'Se não for incômodo, poderia me mostrar esse lugar?' },
-          direto: { orig: 'その写真はどこで撮りましたか？', rom: 'Sono shashin wa doko de torimashita ka?', pt: 'Onde você tirou essa foto?' },
-        },
-      },
-      de: {
-        normal: { orig: 'Kannst du mir den Ort zeigen, wo du das Foto gemacht hast?', rom: '', pt: 'Você pode me mostrar o lugar onde tirou essa foto?' },
-        simples: { orig: 'Zeigst du mir den Fotoplatz?', rom: '', pt: 'Você me mostra o ponto da foto?' },
-        comeco: { orig: 'Wollen wir zusammen…', rom: '', pt: 'Vamos juntos…' },
-        pistaExtra: { orig: 'Wollen wir zusammen zu dem Ort …?', rom: '', pt: 'Vamos juntos até o lugar …?' },
-        fraseComecoA1: { orig: 'Wollen wir zusammen zum Fotoplatz gehen?', rom: '', pt: 'Vamos juntos até o ponto da foto?' },
-        fraseComecoA2: { orig: 'Wollen wir zusammen zu dem Ort gehen, wo du das Foto gemacht hast?', rom: '', pt: 'Vamos juntos até o lugar onde você tirou essa foto?' },
-        tons: {
-          casual: { orig: 'Zeigst du mir mal, wo du das Foto gemacht hast?', rom: '', pt: 'Me mostra onde você tirou essa foto?' },
-          educado: { orig: 'Könnten Sie mir bitte den Ort für das Foto zeigen?', rom: '', pt: 'Você poderia me mostrar o lugar da foto, por favor?' },
-          direto: { orig: 'Wo genau hast du das Foto gemacht?', rom: '', pt: 'Onde exatamente você tirou essa foto?' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Tu peux me montrer l’endroit où tu as pris cette photo ?', rom: '', pt: 'Você pode me mostrar o lugar onde tirou essa foto?' },
-        simples: { orig: 'Tu me montres l’endroit de la photo ?', rom: '', pt: 'Você me mostra o lugar da foto?' },
-        comeco: { orig: 'On y va ensemble…', rom: '', pt: 'Vamos juntos…' },
-        pistaExtra: { orig: 'On y va ensemble pour voir… ?', rom: '', pt: 'Vamos juntos para ver…?' },
-        fraseComecoA1: { orig: 'On y va ensemble voir l’endroit de la photo ?', rom: '', pt: 'Vamos juntos ver o lugar da foto?' },
-        fraseComecoA2: { orig: 'On y va ensemble pour voir l’endroit où tu as pris cette photo ?', rom: '', pt: 'Vamos juntos ver o lugar onde você tirou essa foto?' },
-        tons: {
-          casual: { orig: 'Tu me montres où tu as pris cette photo ?', rom: '', pt: 'Me mostra onde você tirou essa foto?' },
-          educado: { orig: 'Pourriez-vous me montrer l’endroit où vous avez pris cette photo ?', rom: '', pt: 'Poderia me mostrar o lugar onde tirou essa foto?' },
-          direto: { orig: 'C’est où l’endroit de la photo ?', rom: '', pt: 'Onde fica o lugar da foto?' },
-        },
-      },
-      arz: {
-        normal: { orig: 'ممكن تورّيني المكان اللي صوّرتي فيه الصورة دي؟', rom: 'Momken twarrīni el-makān elli ṣawwarti fīh eṣ-ṣūra di?', pt: 'Você pode me mostrar o lugar onde tirou essa foto?' },
-        simples: { orig: 'ممكن تورّيني مكان الصورة؟', rom: 'Momken twarrīni makān eṣ-ṣūra?', pt: 'Pode me mostrar o lugar da foto?' },
-        comeco: { orig: 'يلا نروح سوا…', rom: 'Yalla nerūḥ sawa…', pt: 'Vamos juntos…' },
-        pistaExtra: { orig: 'يلا نروح سوا مكان…؟', rom: 'Yalla nerūḥ sawa makān…?', pt: 'Vamos juntos ao lugar de…?' },
-        fraseComecoA1: { orig: 'يلا نروح سوا مكان الصورة!', rom: 'Yalla nerūḥ sawa makān eṣ-ṣūra!', pt: 'Vamos juntos ao lugar da foto!' },
-        fraseComecoA2: { orig: 'يلا نروح سوا المكان اللي صوّرتي فيه الصورة!', rom: 'Yalla nerūḥ sawa el-makān elli ṣawwarti fīh eṣ-ṣūra!', pt: 'Vamos juntos ao lugar onde você tirou a foto!' },
-        tons: {
-          casual: { orig: 'يلا ورّيني المكان اللي صوّرتي فيه!', rom: 'Yalla warrīni el-makān elli ṣawwarti fīh!', pt: 'Bora, me mostra onde você fotografou!' },
-          educado: { orig: 'لو سمحتي، ممكن تورّيني مكان الصورة دي؟', rom: 'Law samaḥti, momken twarrīni makān eṣ-ṣūra di?', pt: 'Por favor, poderia me mostrar o lugar dessa foto?' },
-          direto: { orig: 'مكان الصورة فين؟', rom: 'Makān eṣ-ṣūra fēn?', pt: 'Onde fica o lugar da foto?' },
-        },
-      },
-      ar: {
-        normal: { orig: 'هل يمكنك أن تريني المكان الذي التقطتِ فيه هذه الصورة؟', rom: 'Hal yumkinuki an turīnī l-makāna lladhī ltaqaṭti fīhi hādhihi ṣ-ṣūra?', pt: 'Você pode me mostrar o lugar onde tirou essa foto?' },
-        simples: { orig: 'هل يمكنك أن تريني مكان الصورة؟', rom: 'Hal yumkinuki an turīnī makāna ṣ-ṣūra?', pt: 'Pode me mostrar o lugar da foto?' },
-        comeco: { orig: 'هيا نذهب معاً…', rom: 'Hayyā nadhhabu maʿan…', pt: 'Vamos juntos…' },
-        pistaExtra: { orig: 'هيا نذهب معاً إلى مكان…', rom: 'Hayyā nadhhabu maʿan ilā makāni…', pt: 'Vamos juntos até o lugar de…' },
-        fraseComecoA1: { orig: 'هيا نذهب معاً إلى مكان الصورة!', rom: 'Hayyā nadhhabu maʿan ilā makāni ṣ-ṣūra!', pt: 'Vamos juntos até o lugar da foto!' },
-        fraseComecoA2: { orig: 'هيا نذهب معاً إلى المكان الذي التقطتِ فيه الصورة!', rom: 'Hayyā nadhhabu maʿan ilā l-makāni lladhī ltaqaṭti fīhi ṣ-ṣūra!', pt: 'Vamos juntos até o lugar onde você tirou a foto!' },
-        tons: {
-          casual: { orig: 'أريني مكان الصورة من فضلك!', rom: 'Arīnī makāna ṣ-ṣūrati min faḍlik!', pt: 'Me mostra o lugar da foto, por favor!' },
-          educado: { orig: 'من فضلك، هل يمكنك أن تريني مكان هذه الصورة؟', rom: 'Min faḍliki, hal yumkinuki an turīnī makāna hādhihi ṣ-ṣūra?', pt: 'Por favor, poderia me mostrar o lugar desta foto?' },
-          direto: { orig: 'أين مكان الصورة؟', rom: 'Ayna makānu ṣ-ṣūra?', pt: 'Onde fica o lugar da foto?' },
-        },
-      },
-      en: {
-        normal: { orig: 'Could you show me the spot where you took that photo?', rom: '', pt: 'Você pode me mostrar o ponto onde tirou essa foto?' },
-        simples: { orig: 'Can you show me the photo spot?', rom: '', pt: 'Pode me mostrar o ponto da foto?' },
-        comeco: { orig: 'Let’s go together…', rom: '', pt: 'Vamos juntos…' },
-        pistaExtra: { orig: 'Let’s go together to see…', rom: '', pt: 'Vamos juntos ver…' },
-        fraseComecoA1: { orig: 'Let’s go together to the photo spot!', rom: '', pt: 'Vamos juntos até o ponto da foto!' },
-        fraseComecoA2: { orig: 'Let’s go together to see where you took that photo!', rom: '', pt: 'Vamos juntos ver onde você tirou essa foto!' },
-        tons: {
-          casual: { orig: 'Wanna show me where you took that shot?', rom: '', pt: 'Quer me mostrar onde você tirou essa foto?' },
-          educado: { orig: 'Would you mind showing me where you took that photo?', rom: '', pt: 'Você se importaria de me mostrar onde tirou essa foto?' },
-          direto: { orig: 'Where did you take this photo?', rom: '', pt: 'Onde você tirou esta foto?' },
-        },
-      },
+      zh: { normal: ['你可以带我去拍这张照片的地方吗？', 'Nǐ kěyǐ dài wǒ qù pāi zhè zhāng zhàopiàn de dìfang ma?'], simples: ['能带我去拍照的地方吗？', 'Néng dài wǒ qù pāizhào de dìfang ma?'], comeco: ['我们一起…', 'Wǒmen yìqǐ…'], pistaExtra: ['我们一起去…吧？', 'Wǒmen yìqǐ qù … ba?'], fraseComecoA1: ['我们一起去拍照的地方吧！', 'Wǒmen yìqǐ qù pāizhào de dìfang ba!'], fraseComecoA2: ['我们一起去你拍鼓楼的地方看看吧！', 'Wǒmen yìqǐ qù nǐ pāi Gǔlóu de dìfang kànkan ba!'], tons: [['我们一起去拍照的地方看看吧！', 'Wǒmen yìqǐ qù pāizhào de dìfang kànkan ba!'], ['请问，你可以带我去拍这张照片的地方吗？', 'Qǐngwèn, nǐ kěyǐ dài wǒ qù pāi zhè zhāng zhàopiàn de dìfang ma?'], ['拍照的地方在哪儿？带我去吧。', 'Pāizhào de dìfang zài nǎr? Dài wǒ qù ba.']] },
+      ja: { normal: ['その写真を撮った場所を教えてくれますか？', 'Sono shashin o totta basho o oshiete kuremasu ka?'], simples: ['写真を撮る場所を教えてください。', 'Shashin o toru basho o oshiete kudasai.'], comeco: ['いっしょに…', 'Issho ni…'], pistaExtra: ['いっしょにその場所へ…ませんか？', 'Issho ni sono basho e … masen ka?'], fraseComecoA1: ['いっしょに写真を撮る場所へ行きませんか？', 'Issho ni shashin o toru basho e ikimasen ka?'], fraseComecoA2: ['いっしょにその写真を撮った場所へ行きませんか？', 'Issho ni sono shashin o totta basho e ikimasen ka?'], tons: [['その場所、見せてくれる？', 'Sono basho, misete kureru?'], ['よろしければ、その場所を教えていただけますか？', 'Yoroshikereba, sono basho o oshiete itadakemasu ka?'], ['その写真はどこで撮りましたか？', 'Sono shashin wa doko de torimashita ka?']] },
+      de: { normal: 'Kannst du mir den Ort zeigen, wo du das Foto gemacht hast?', simples: 'Zeigst du mir den Fotoplatz?', comeco: 'Wollen wir zusammen…', pistaExtra: 'Wollen wir zusammen zu dem Ort …?', fraseComecoA1: 'Wollen wir zusammen zum Fotoplatz gehen?', fraseComecoA2: 'Wollen wir zusammen zu dem Ort gehen, wo du das Foto gemacht hast?', tons: ['Zeigst du mir mal, wo du das Foto gemacht hast?', 'Könnten Sie mir bitte den Ort für das Foto zeigen?', 'Wo genau hast du das Foto gemacht?'] },
+      fr: { normal: 'Tu peux me montrer l’endroit où tu as pris cette photo ?', simples: 'Tu me montres l’endroit de la photo ?', comeco: 'On y va ensemble…', pistaExtra: 'On y va ensemble pour voir… ?', fraseComecoA1: 'On y va ensemble voir l’endroit de la photo ?', fraseComecoA2: 'On y va ensemble pour voir l’endroit où tu as pris cette photo ?', tons: ['Tu me montres où tu as pris cette photo ?', 'Pourriez-vous me montrer l’endroit où vous avez pris cette photo ?', 'C’est où l’endroit de la photo ?'] },
+      arz: { normal: ['ممكن تورّيني المكان اللي صوّرتي فيه الصورة دي؟', 'Momken twarrīni el-makān elli ṣawwarti fīh eṣ-ṣūra di?'], simples: ['ممكن تورّيني مكان الصورة؟', 'Momken twarrīni makān eṣ-ṣūra?'], comeco: ['يلا نروح سوا…', 'Yalla nerūḥ sawa…'], pistaExtra: ['يلا نروح سوا مكان…؟', 'Yalla nerūḥ sawa makān…?'], fraseComecoA1: ['يلا نروح سوا مكان الصورة!', 'Yalla nerūḥ sawa makān eṣ-ṣūra!'], fraseComecoA2: ['يلا نروح سوا المكان اللي صوّرتي فيه الصورة!', 'Yalla nerūḥ sawa el-makān elli ṣawwarti fīh eṣ-ṣūra!'], tons: [['يلا ورّيني المكان اللي صوّرتي فيه!', 'Yalla warrīni el-makān elli ṣawwarti fīh!'], ['لو سمحتي، ممكن تورّيني مكان الصورة دي؟', 'Law samaḥti, momken twarrīni makān eṣ-ṣūra di?'], ['مكان الصورة فين؟', 'Makān eṣ-ṣūra fēn?']] },
+      ar: { normal: ['هل يمكنك أن تريني المكان الذي التقطتِ فيه هذه الصورة؟', 'Hal yumkinuki an turīnī l-makāna lladhī ltaqaṭti fīhi hādhihi ṣ-ṣūra?'], simples: ['هل يمكنك أن تريني مكان الصورة؟', 'Hal yumkinuki an turīnī makāna ṣ-ṣūra?'], comeco: ['هيا نذهب معاً…', 'Hayyā nadhhabu maʿan…'], pistaExtra: ['هيا نذهب معاً إلى مكان…', 'Hayyā nadhhabu maʿan ilā makāni…'], fraseComecoA1: ['هيا نذهب معاً إلى مكان الصورة!', 'Hayyā nadhhabu maʿan ilā makāni ṣ-ṣūra!'], fraseComecoA2: ['هيا نذهب معاً إلى المكان الذي التقطتِ فيه الصورة!', 'Hayyā nadhhabu maʿan ilā l-makāni lladhī ltaqaṭti fīhi ṣ-ṣūra!'], tons: [['أريني مكان الصورة من فضلك!', 'Arīnī makāna ṣ-ṣūrati min faḍlik!'], ['من فضلك، هل يمكنك أن تريني مكان هذه الصورة؟', 'Min faḍliki, hal yumkinuki an turīnī makāna hādhihi ṣ-ṣūra?'], ['أين مكان الصورة؟', 'Ayna makānu ṣ-ṣūra?']] },
+      en: { normal: 'Could you show me the spot where you took that photo?', simples: 'Can you show me the photo spot?', comeco: 'Let’s go together…', pistaExtra: 'Let’s go together to see…', fraseComecoA1: 'Let’s go together to the photo spot!', fraseComecoA2: 'Let’s go together to see where you took that photo!', tons: ['Wanna show me where you took that shot?', 'Would you mind showing me where you took that photo?', 'Where did you take this photo?'] },
     },
   },
   {
-    id: 'porque_noite',
-    chaves: ['por', 'que', 'porque', 'noite', 'foto', 'fotos', 'fotografa', 'fotografar', 'why', 'night', 'escurece'],
-    frases: ['por que voce fotografa a noite', 'por que tira fotos a noite', 'descobrir por que fotografa a noite', 'why do you take photos at night'],
-    minHits: 2,
-    dicaPt: 'Comece com "Por quê?" e acrescente o hábito de fotografar à noite.',
+    id: 'porque_noite', chaves: ['por', 'que', 'porque', 'noite', 'foto', 'fotos', 'fotografa', 'fotografar', 'why', 'night', 'escurece'],
+    frases: ['por que voce fotografa a noite', 'por que tira fotos a noite', 'descobrir por que fotografa a noite', 'why do you take photos at night'], minHits: 2, dicaPt: 'Comece com "Por quê?" e acrescente o hábito de fotografar à noite.',
+    pt: { normal: 'Por que você gosta de tirar fotos à noite?', simples: 'Por que fotografar à noite?', comeco: 'Por que você…', pistaExtra: 'Por que você gosta, à noite, de…?', casual: 'Por que você sempre curte fotografar à noite?', educado: 'Posso perguntar por que você gosta tanto de fotografar à noite?', direto: 'Por que tirar fotos à noite?' },
     porIdioma: {
-      zh: {
-        normal: { orig: '你为什么喜欢晚上拍照？', rom: 'Nǐ wèishénme xǐhuan wǎnshang pāizhào?', pt: 'Por que você gosta de tirar fotos à noite?' },
-        simples: { orig: '为什么晚上拍照？', rom: 'Wèishénme wǎnshang pāizhào?', pt: 'Por que fotografar à noite?' },
-        comeco: { orig: '你为什么…', rom: 'Nǐ wèishénme…', pt: 'Por que você…' },
-        pistaExtra: { orig: '你为什么喜欢晚上…？', rom: 'Nǐ wèishénme xǐhuan wǎnshang…?', pt: 'Por que você gosta, à noite, de…?' },
-        tons: {
-          casual: { orig: '你干嘛总喜欢晚上拍呀？', rom: 'Nǐ gànmá zǒng xǐhuan wǎnshang pāi ya?', pt: 'Por que você sempre curte fotografar à noite?' },
-          educado: { orig: '请问，你为什么特别喜欢晚上拍照呢？', rom: 'Qǐngwèn, nǐ wèishénme tèbié xǐhuan wǎnshang pāizhào ne?', pt: 'Posso perguntar por que você gosta tanto de fotografar à noite?' },
-          direto: { orig: '为什么晚上拍照？', rom: 'Wèishénme wǎnshang pāizhào?', pt: 'Por que tirar fotos à noite?' },
-        },
-      },
-      ja: {
-        normal: { orig: 'どうして夜に写真を撮るのが好きなんですか？', rom: 'Dōshite yoru ni shashin o toru no ga suki nan desu ka?', pt: 'Por que você gosta de tirar fotos à noite?' },
-        simples: { orig: 'どうして夜に写真を撮りますか？', rom: 'Dōshite yoru ni shashin o torimasu ka?', pt: 'Por que você tira fotos à noite?' },
-        comeco: { orig: 'どうして夜に…', rom: 'Dōshite yoru ni…', pt: 'Por que à noite…' },
-        pistaExtra: { orig: 'どうして夜に写真を…ますか？', rom: 'Dōshite yoru ni shashin o … masu ka?', pt: 'Por que você … fotos à noite?' },
-        tons: {
-          casual: { orig: 'なんで夜に撮るのが好きなの？', rom: 'Nande yoru ni toru no ga suki na no?', pt: 'Por que você gosta de tirar foto à noite?' },
-          educado: { orig: 'どうして夜に写真を撮るのがお好きなんですか？', rom: 'Dōshite yoru ni shashin o toru no ga osuki nan desu ka?', pt: 'Por que a senhora gosta de fotografar à noite?' },
-          direto: { orig: 'なぜ夜に撮りますか？', rom: 'Naze yoru ni torimasu ka?', pt: 'Por que fotografar à noite?' },
-        },
-      },
-      de: {
-        normal: { orig: 'Warum fotografierst du am liebsten nachts?', rom: '', pt: 'Por que você prefere fotografar à noite?' },
-        simples: { orig: 'Warum machst du nachts Fotos?', rom: '', pt: 'Por que você tira fotos à noite?' },
-        comeco: { orig: 'Warum fotografierst du…', rom: '', pt: 'Por que você fotografa…' },
-        pistaExtra: { orig: 'Warum machst du nachts…?', rom: '', pt: 'Por que você faz à noite…?' },
-        tons: {
-          casual: { orig: 'Warum machst du eigentlich nachts Fotos?', rom: '', pt: 'Por que você tira fotos à noite?' },
-          educado: { orig: 'Darf ich fragen, warum Sie gern nachts fotografieren?', rom: '', pt: 'Posso perguntar por que você gosta de fotografar à noite?' },
-          direto: { orig: 'Warum nachts fotografieren?', rom: '', pt: 'Por que fotografar à noite?' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Pourquoi tu aimes prendre des photos la nuit ?', rom: '', pt: 'Por que você gosta de tirar fotos à noite?' },
-        simples: { orig: 'Pourquoi tu fais des photos la nuit ?', rom: '', pt: 'Por que você tira fotos à noite?' },
-        comeco: { orig: 'Pourquoi tu aimes…', rom: '', pt: 'Por que você gosta de…' },
-        pistaExtra: { orig: 'Pourquoi tu prends des photos… ?', rom: '', pt: 'Por que você tira fotos…?' },
-        tons: {
-          casual: { orig: 'Pourquoi t’aimes bien prendre des photos la nuit ?', rom: '', pt: 'Por que você curte tirar foto à noite?' },
-          educado: { orig: 'Pourquoi aimez-vous photographier la nuit ?', rom: '', pt: 'Por que o senhor/a senhora gosta de fotografar à noite?' },
-          direto: { orig: 'Pourquoi la nuit ?', rom: '', pt: 'Por que à noite?' },
-        },
-      },
-      arz: {
-        normal: { orig: 'ليه بتحبي تصوّري بالليل؟', rom: 'Lēh betḥebbi tṣawwari bel-lēl?', pt: 'Por que você gosta de fotografar à noite?' },
-        simples: { orig: 'ليه بتصوّري بالليل؟', rom: 'Lēh betṣawwari bel-lēl?', pt: 'Por que você fotografa à noite?' },
-        comeco: { orig: 'ليه بتحبي…', rom: 'Lēh betḥebbi…', pt: 'Por que você gosta de…' },
-        pistaExtra: { orig: 'ليه بتصوّري … بالليل؟', rom: 'Lēh betṣawwari … bel-lēl?', pt: 'Por que você fotografa … à noite?' },
-        tons: {
-          casual: { orig: 'ليه بتحبي التصوير بالليل كده؟', rom: 'Lēh betḥebbi et-taṣwīr bel-lēl keda?', pt: 'Por que você curte tanto fotografar à noite?' },
-          educado: { orig: 'ممكن أسألك ليه بتحبي تصوّري بالليل؟', rom: 'Momken asʾalek lēh betḥebbi tṣawwari bel-lēl?', pt: 'Posso perguntar por que você gosta de fotografar à noite?' },
-          direto: { orig: 'ليه بالليل؟', rom: 'Lēh bel-lēl?', pt: 'Por que à noite?' },
-        },
-      },
-      ar: {
-        normal: { orig: 'لماذا تحبين التصوير في الليل؟', rom: 'Limādhā tuḥibbīna t-taṣwīra fī l-layl?', pt: 'Por que você gosta de fotografar à noite?' },
-        simples: { orig: 'لماذا تصوّرين في الليل؟', rom: 'Limādhā tuṣawwirīna fī l-layl?', pt: 'Por que você fotografa à noite?' },
-        comeco: { orig: 'لماذا تحبين…', rom: 'Limādhā tuḥibbīna…', pt: 'Por que você gosta de…' },
-        pistaExtra: { orig: 'لماذا تحبين التصوير…؟', rom: 'Limādhā tuḥibbīna t-taṣwīra…?', pt: 'Por que você gosta de fotografar…?' },
-        tons: {
-          casual: { orig: 'لماذا تصوّرين ليلاً؟', rom: 'Limādhā tuṣawwirīna laylan?', pt: 'Por que fotografa à noite?' },
-          educado: { orig: 'هل لي أن أسألك لماذا تحبين التصوير في الليل؟', rom: 'Hal lī an asʾalaki limādhā tuḥibbīna t-taṣwīra fī l-layl?', pt: 'Posso perguntar por que você gosta de fotografar à noite?' },
-          direto: { orig: 'لماذا في الليل؟', rom: 'Limādhā fī l-layl?', pt: 'Por que à noite?' },
-        },
-      },
-      en: {
-        normal: { orig: 'Why do you like taking photos at night?', rom: '', pt: 'Por que você gosta de tirar fotos à noite?' },
-        simples: { orig: 'Why take photos at night?', rom: '', pt: 'Por que tirar fotos à noite?' },
-        comeco: { orig: 'Why do you like…', rom: '', pt: 'Por que você gosta de…' },
-        pistaExtra: { orig: 'Why do you take photos…?', rom: '', pt: 'Por que você tira fotos…?' },
-        tons: {
-          casual: { orig: 'How come you like taking photos at night?', rom: '', pt: 'Por que você curte tirar foto à noite?' },
-          educado: { orig: 'May I ask why you prefer taking photos at night?', rom: '', pt: 'Posso perguntar por que você prefere fotografar à noite?' },
-          direto: { orig: 'Why at night?', rom: '', pt: 'Por que à noite?' },
-        },
-      },
+      zh: { normal: ['你为什么喜欢晚上拍照？', 'Nǐ wèishénme xǐhuan wǎnshang pāizhào?'], simples: ['为什么晚上拍照？', 'Wèishénme wǎnshang pāizhào?'], comeco: ['你为什么…', 'Nǐ wèishénme…'], pistaExtra: ['你为什么喜欢晚上…？', 'Nǐ wèishénme xǐhuan wǎnshang…?'], tons: [['你干嘛总喜欢晚上拍呀？', 'Nǐ gànmá zǒng xǐhuan wǎnshang pāi ya?'], ['请问，你为什么特别喜欢晚上拍照呢？', 'Qǐngwèn, nǐ wèishénme tèbié xǐhuan wǎnshang pāizhào ne?'], ['为什么晚上拍照？', 'Wèishénme wǎnshang pāizhào?']] },
+      ja: { normal: ['どうして夜に写真を撮るのが好きなんですか？', 'Dōshite yoru ni shashin o toru no ga suki nan desu ka?'], simples: ['どうして夜に写真を撮りますか？', 'Dōshite yoru ni shashin o torimasu ka?'], comeco: ['どうして夜に…', 'Dōshite yoru ni…'], pistaExtra: ['どうして夜に写真を…ますか？', 'Dōshite yoru ni shashin o … masu ka?'], tons: [['なんで夜に撮るのが好きなの？', 'Nande yoru ni toru no ga suki na no?'], ['どうして夜に写真を撮るのがお好きなんですか？', 'Dōshite yoru ni shashin o toru no ga osuki nan desu ka?'], ['なぜ夜に撮りますか？', 'Naze yoru ni torimasu ka?']] },
+      de: { normal: 'Warum fotografierst du am liebsten nachts?', simples: 'Warum machst du nachts Fotos?', comeco: 'Warum fotografierst du…', pistaExtra: 'Warum machst du nachts…?', tons: ['Warum machst du eigentlich nachts Fotos?', 'Darf ich fragen, warum Sie gern nachts fotografieren?', 'Warum nachts fotografieren?'] },
+      fr: { normal: 'Pourquoi tu aimes prendre des photos la nuit ?', simples: 'Pourquoi tu fais des photos la nuit ?', comeco: 'Pourquoi tu aimes…', pistaExtra: 'Pourquoi tu prends des photos… ?', tons: ['Pourquoi t’aimes bien prendre des photos la nuit ?', 'Pourquoi aimez-vous photographier la nuit ?', 'Pourquoi la nuit ?'] },
+      arz: { normal: ['ليه بتحبي تصوّري بالليل؟', 'Lēh betḥebbi tṣawwari bel-lēl?'], simples: ['ليه بتصوّري بالليل؟', 'Lēh betṣawwari bel-lēl?'], comeco: ['ليه بتحبي…', 'Lēh betḥebbi…'], pistaExtra: ['ليه بتصوّري … بالليل؟', 'Lēh betṣawwari … bel-lēl?'], tons: [['ليه بتحبي التصوير بالليل كده؟', 'Lēh betḥebbi et-taṣwīr bel-lēl keda?'], ['ممكن أسألك ليه بتحبي تصوّري بالليل؟', 'Momken asʾalek lēh betḥebbi tṣawwari bel-lēl?'], ['ليه بالليل؟', 'Lēh bel-lēl?']] },
+      ar: { normal: ['لماذا تحبين التصوير في الليل؟', 'Limādhā tuḥibbīna t-taṣwīra fī l-layl?'], simples: ['لماذا تصوّرين في الليل؟', 'Limādhā tuṣawwirīna fī l-layl?'], comeco: ['لماذا تحبين…', 'Limādhā tuḥibbīna…'], pistaExtra: ['لماذا تحبين التصوير…؟', 'Limādhā tuḥibbīna t-taṣwīra…?'], tons: [['لماذا تصوّرين ليلاً؟', 'Limādhā tuṣawwirīna laylan?'], ['هل لي أن أسألك لماذا تحبين التصوير في الليل؟', 'Hal lī an asʾalaki limādhā tuḥibbīna t-taṣwīra fī l-layl?'], ['لماذا في الليل؟', 'Limādhā fī l-layl?']] },
+      en: { normal: 'Why do you like taking photos at night?', simples: 'Why take photos at night?', comeco: 'Why do you like…', pistaExtra: 'Why do you take photos…?', tons: ['How come you like taking photos at night?', 'May I ask why you prefer taking photos at night?', 'Why at night?'] },
     },
   },
   {
-    id: 'minha_cidade_foto',
-    chaves: ['minha', 'cidade', 'propria', 'brasil', 'fotografaria', 'foto', 'contar', 'hometown', 'city'],
-    frases: ['na minha cidade', 'propria cidade', 'fotografaria na minha cidade', 'in my city'],
-    minHits: 2,
-    dicaPt: 'Comece situando "Na minha cidade…" e depois conte o que você gostaria de fotografar lá.',
+    id: 'minha_cidade_foto', chaves: ['minha', 'cidade', 'propria', 'brasil', 'fotografaria', 'foto', 'contar', 'hometown', 'city'],
+    frases: ['na minha cidade', 'propria cidade', 'fotografaria na minha cidade', 'in my city'], minHits: 2, dicaPt: 'Comece situando "Na minha cidade…" e depois conte o que você gostaria de fotografar lá.',
+    pt: { normal: 'Na minha cidade, eu também gostaria de fotografar a paisagem à noite.', simples: 'Na minha cidade, eu também quero tirar fotos.', comeco: 'Na minha cidade…', pistaExtra: 'Na minha cidade, eu também quero fotografar…', casual: 'Na minha terra, o que eu mais queria fotografar é a praia!', educado: 'Na minha cidade, eu também gostaria de fotografar a paisagem à noite.', direto: 'No Brasil, eu quero fotografar as ruas.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '在我的城市，我也想拍晚上的风景。', rom: 'Zài wǒ de chéngshì, wǒ yě xiǎng pāi wǎnshang de fēngjǐng.', pt: 'Na minha cidade, eu também gostaria de fotografar a paisagem à noite.' },
-        simples: { orig: '在我的城市，我也想拍照。', rom: 'Zài wǒ de chéngshì, wǒ yě xiǎng pāizhào.', pt: 'Na minha cidade, eu também quero tirar fotos.' },
-        comeco: { orig: '在我的城市…', rom: 'Zài wǒ de chéngshì…', pt: 'Na minha cidade…' },
-        pistaExtra: { orig: '在我的城市，我也想拍…', rom: 'Zài wǒ de chéngshì, wǒ yě xiǎng pāi…', pt: 'Na minha cidade, eu também quero fotografar…' },
-        tons: {
-          casual: { orig: '在我老家，我最想拍海边！', rom: 'Zài wǒ lǎojiā, wǒ zuì xiǎng pāi hǎibiān!', pt: 'Na minha terra, o que eu mais queria fotografar é a praia!' },
-          educado: { orig: '在我的城市，我也想拍晚上的风景。', rom: 'Zài wǒ de chéngshì, wǒ yě xiǎng pāi wǎnshang de fēngjǐng.', pt: 'Na minha cidade, eu também gostaria de fotografar a paisagem à noite.' },
-          direto: { orig: '在巴西，我想拍街景。', rom: 'Zài Bāxī, wǒ xiǎng pāi jiējǐng.', pt: 'No Brasil, eu quero fotografar as ruas.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'わたしの町でも、夜の景色を撮りたいです。', rom: 'Watashi no machi demo, yoru no keshiki o toritai desu.', pt: 'Na minha cidade também, eu gostaria de fotografar a vista à noite.' },
-        simples: { orig: 'わたしの町でも写真を撮りたいです。', rom: 'Watashi no machi demo shashin o toritai desu.', pt: 'Na minha cidade também quero tirar fotos.' },
-        comeco: { orig: 'わたしの町では…', rom: 'Watashi no machi dewa…', pt: 'Na minha cidade…' },
-        pistaExtra: { orig: 'わたしの町でも…を撮りたいです。', rom: 'Watashi no machi demo … o toritai desu.', pt: 'Na minha cidade também quero fotografar…' },
-        tons: {
-          casual: { orig: 'わたしの町でも夜景撮りたいな。', rom: 'Watashi no machi demo yakei toritai na.', pt: 'Na minha cidade eu também queria fotografar a vista noturna.' },
-          educado: { orig: 'わたしの町でも、夜の景色を撮りたいです。', rom: 'Watashi no machi demo, yoru no keshiki o toritai desu.', pt: 'Na minha cidade também, eu gostaria de fotografar a vista à noite.' },
-          direto: { orig: 'わたしの町で写真を撮りたいです。', rom: 'Watashi no machi de shashin o toritai desu.', pt: 'Quero tirar fotos na minha cidade.' },
-        },
-      },
-      de: {
-        normal: { orig: 'In meiner Stadt würde ich gern die Straßen am Abend fotografieren.', rom: '', pt: 'Na minha cidade eu gostaria de fotografar as ruas à noite.' },
-        simples: { orig: 'In meiner Stadt fotografiere ich gern die Straßen.', rom: '', pt: 'Na minha cidade eu gosto de fotografar as ruas.' },
-        comeco: { orig: 'In meiner Stadt…', rom: '', pt: 'Na minha cidade…' },
-        pistaExtra: { orig: 'In meiner Stadt würde ich gern … fotografieren.', rom: '', pt: 'Na minha cidade eu gostaria de fotografar…' },
-        tons: {
-          casual: { orig: 'Bei mir zu Hause würde ich total gern die Altstadt fotografieren!', rom: '', pt: 'Na minha cidade eu adoraria fotografar o centro histórico!' },
-          educado: { orig: 'In meiner Heimatstadt würde ich gern die abendliche Stimmung fotografieren.', rom: '', pt: 'Na minha cidade natal eu gostaria de fotografar o clima da noite.' },
-          direto: { orig: 'In meiner Stadt würde ich die Straßen fotografieren.', rom: '', pt: 'Na minha cidade eu fotografaria as ruas.' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Dans ma ville, j’aimerais prendre les rues en photo le soir.', rom: '', pt: 'Na minha cidade, eu gostaria de fotografar as ruas à noite.' },
-        simples: { orig: 'Dans ma ville, je prends des photos des rues.', rom: '', pt: 'Na minha cidade, eu tiro fotos das ruas.' },
-        comeco: { orig: 'Dans ma ville…', rom: '', pt: 'Na minha cidade…' },
-        pistaExtra: { orig: 'Dans ma ville, j’aimerais photographier…', rom: '', pt: 'Na minha cidade, eu gostaria de fotografar…' },
-        tons: {
-          casual: { orig: 'Chez moi, j’aimerais trop photographier les rues le soir !', rom: '', pt: 'Lá na minha cidade eu ia amar fotografar as ruas à noite!' },
-          educado: { orig: 'Dans ma ville, j’aimerais beaucoup photographier les rues le soir.', rom: '', pt: 'Na minha cidade, eu gostaria muito de fotografar as ruas à noite.' },
-          direto: { orig: 'Dans ma ville, je photographierais les rues.', rom: '', pt: 'Na minha cidade, eu fotografaria as ruas.' },
-        },
-      },
-      arz: {
-        normal: { orig: 'في مدينتي، نفسي أصوّر الشوارع بالليل.', rom: 'Fi madīnti, nefsi aṣawwar esh-shawāreʿ bel-lēl.', pt: 'Na minha cidade, tenho vontade de fotografar as ruas à noite.' },
-        simples: { orig: 'في مدينتي، عايز أصوّر الشوارع.', rom: 'Fi madīnti, ʿāyez aṣawwar esh-shawāreʿ.', pt: 'Na minha cidade, quero fotografar as ruas.' },
-        comeco: { orig: 'في مدينتي…', rom: 'Fi madīnti…', pt: 'Na minha cidade…' },
-        pistaExtra: { orig: 'في مدينتي، عايز أصوّر…', rom: 'Fi madīnti, ʿāyez aṣawwar…', pt: 'Na minha cidade, quero fotografar…' },
-        tons: {
-          casual: { orig: 'عندنا في البلد، نفسي أصوّر البحر بالليل!', rom: 'ʿAndena fel-balad, nefsi aṣawwar el-baḥr bel-lēl!', pt: 'Lá na minha terra, queria fotografar o mar à noite!' },
-          educado: { orig: 'في مدينتي، أحب أصوّر الشوارع بالليل.', rom: 'Fi madīnti, aḥebb aṣawwar esh-shawāreʿ bel-lēl.', pt: 'Na minha cidade, gosto de fotografar as ruas à noite.' },
-          direto: { orig: 'في مدينتي أصوّر الشوارع.', rom: 'Fi madīnti aṣawwar esh-shawāreʿ.', pt: 'Na minha cidade eu fotografo as ruas.' },
-        },
-      },
-      ar: {
-        normal: { orig: 'في مدينتي، أودّ أن أصوّر الشوارع في الليل.', rom: 'Fī madīnatī, awaddu an uṣawwira sh-shawāriʿa fī l-layl.', pt: 'Na minha cidade, gostaria de fotografar as ruas à noite.' },
-        simples: { orig: 'في مدينتي، أريد أن أصوّر الشوارع.', rom: 'Fī madīnatī, urīdu an uṣawwira sh-shawāriʿ.', pt: 'Na minha cidade, quero fotografar as ruas.' },
-        comeco: { orig: 'في مدينتي…', rom: 'Fī madīnatī…', pt: 'Na minha cidade…' },
-        pistaExtra: { orig: 'في مدينتي، أريد أن أصوّر…', rom: 'Fī madīnatī, urīdu an uṣawwira…', pt: 'Na minha cidade, quero fotografar…' },
-        tons: {
-          casual: { orig: 'في مدينتي، أريد تصوير الشوارع ليلاً.', rom: 'Fī madīnatī, urīdu taṣwīra sh-shawāriʿi laylan.', pt: 'Na minha cidade, quero fotografar as ruas à noite.' },
-          educado: { orig: 'في مدينتي، أودّ أن أصوّر الشوارع في الليل.', rom: 'Fī madīnatī, awaddu an uṣawwira sh-shawāriʿa fī l-layl.', pt: 'Na minha cidade, gostaria de fotografar as ruas à noite.' },
-          direto: { orig: 'في مدينتي أصوّر الشوارع.', rom: 'Fī madīnatī uṣawwiru sh-shawāriʿ.', pt: 'Na minha cidade fotografo as ruas.' },
-        },
-      },
-      en: {
-        normal: { orig: 'In my city, I’d love to photograph the streets at night.', rom: '', pt: 'Na minha cidade, eu adoraria fotografar as ruas à noite.' },
-        simples: { orig: 'In my city, I want to take photos of the streets.', rom: '', pt: 'Na minha cidade, quero tirar fotos das ruas.' },
-        comeco: { orig: 'In my city…', rom: '', pt: 'Na minha cidade…' },
-        pistaExtra: { orig: 'In my city, I’d take photos of…', rom: '', pt: 'Na minha cidade, eu tiraria fotos de…' },
-        tons: {
-          casual: { orig: 'Back home, I’d totally shoot the streets at night!', rom: '', pt: 'Lá na minha cidade, eu com certeza fotografaria as ruas à noite!' },
-          educado: { orig: 'In my hometown, I would love to photograph the evening streets.', rom: '', pt: 'Na minha cidade natal, eu adoraria fotografar as ruas ao anoitecer.' },
-          direto: { orig: 'In my city, I would photograph the streets.', rom: '', pt: 'Na minha cidade, eu fotografaria as ruas.' },
-        },
-      },
+      zh: { normal: ['在我的城市，我也想拍晚上的风景。', 'Zài wǒ de chéngshì, wǒ yě xiǎng pāi wǎnshang de fēngjǐng.'], simples: ['在我的城市，我也想拍照。', 'Zài wǒ de chéngshì, wǒ yě xiǎng pāizhào.'], comeco: ['在我的城市…', 'Zài wǒ de chéngshì…'], pistaExtra: ['在我的城市，我也想拍…', 'Zài wǒ de chéngshì, wǒ yě xiǎng pāi…'], tons: [['在我老家，我最想拍海边！', 'Zài wǒ lǎojiā, wǒ zuì xiǎng pāi hǎibiān!'], ['在我的城市，我也想拍晚上的风景。', 'Zài wǒ de chéngshì, wǒ yě xiǎng pāi wǎnshang de fēngjǐng.'], ['在巴西，我想拍街景。', 'Zài Bāxī, wǒ xiǎng pāi jiējǐng.']] },
+      ja: { normal: ['わたしの町でも、夜の景色を撮りたいです。', 'Watashi no machi demo, yoru no keshiki o toritai desu.'], simples: ['わたしの町でも写真を撮りたいです。', 'Watashi no machi demo shashin o toritai desu.'], comeco: ['わたしの町では…', 'Watashi no machi dewa…'], pistaExtra: ['わたしの町でも…を撮りたいです。', 'Watashi no machi demo … o toritai desu.'], tons: [['わたしの町でも夜景撮りたいな。', 'Watashi no machi demo yakei toritai na.'], ['わたしの町でも、夜の景色を撮りたいです。', 'Watashi no machi demo, yoru no keshiki o toritai desu.'], ['わたしの町で写真を撮りたいです。', 'Watashi no machi de shashin o toritai desu.']] },
+      de: { normal: 'In meiner Stadt würde ich gern die Straßen am Abend fotografieren.', simples: 'In meiner Stadt fotografiere ich gern die Straßen.', comeco: 'In meiner Stadt…', pistaExtra: 'In meiner Stadt würde ich gern … fotografieren.', tons: ['Bei mir zu Hause würde ich total gern die Altstadt fotografieren!', 'In meiner Heimatstadt würde ich gern die abendliche Stimmung fotografieren.', 'In meiner Stadt würde ich die Straßen fotografieren.'] },
+      fr: { normal: 'Dans ma ville, j’aimerais prendre les rues en photo le soir.', simples: 'Dans ma ville, je prends des photos des rues.', comeco: 'Dans ma ville…', pistaExtra: 'Dans ma ville, j’aimerais photographier…', tons: ['Chez moi, j’aimerais trop photographier les rues le soir !', 'Dans ma ville, j’aimerais beaucoup photographier les rues le soir.', 'Dans ma ville, je photographierais les rues.'] },
+      arz: { normal: ['في مدينتي، نفسي أصوّر الشوارع بالليل.', 'Fi madīnti, nefsi aṣawwar esh-shawāreʿ bel-lēl.'], simples: ['في مدينتي، عايز أصوّر الشوارع.', 'Fi madīnti, ʿāyez aṣawwar esh-shawāreʿ.'], comeco: ['في مدينتي…', 'Fi madīnti…'], pistaExtra: ['في مدينتي، عايز أصوّر…', 'Fi madīnti, ʿāyez aṣawwar…'], tons: [['عندنا في البلد، نفسي أصوّر البحر بالليل!', 'ʿAndena fel-balad, nefsi aṣawwar el-baḥr bel-lēl!'], ['في مدينتي، أحب أصوّر الشوارع بالليل.', 'Fi madīnti, aḥebb aṣawwar esh-shawāreʿ bel-lēl.'], ['في مدينتي أصوّر الشوارع.', 'Fi madīnti aṣawwar esh-shawāreʿ.']] },
+      ar: { normal: ['في مدينتي، أودّ أن أصوّر الشوارع في الليل.', 'Fī madīnatī, awaddu an uṣawwira sh-shawāriʿa fī l-layl.'], simples: ['في مدينتي، أريد أن أصوّر الشوارع.', 'Fī madīnatī, urīdu an uṣawwira sh-shawāriʿ.'], comeco: ['في مدينتي…', 'Fī madīnatī…'], pistaExtra: ['في مدينتي، أريد أن أصوّر…', 'Fī madīnatī, urīdu an uṣawwira…'], tons: [['في مدينتي، أريد تصوير الشوارع ليلاً.', 'Fī madīnatī, urīdu taṣwīra sh-shawāriʿi laylan.'], ['في مدينتي، أودّ أن أصوّر الشوارع في الليل.', 'Fī madīnatī, awaddu an uṣawwira sh-shawāriʿa fī l-layl.'], ['في مدينتي أصوّر الشوارع.', 'Fī madīnatī uṣawwiru sh-shawāriʿ.']] },
+      en: { normal: 'In my city, I’d love to photograph the streets at night.', simples: 'In my city, I want to take photos of the streets.', comeco: 'In my city…', pistaExtra: 'In my city, I’d take photos of…', tons: ['Back home, I’d totally shoot the streets at night!', 'In my hometown, I would love to photograph the evening streets.', 'In my city, I would photograph the streets.'] },
     },
   },
   {
-    id: 'elogiar_foto',
-    chaves: ['linda', 'bonita', 'incrivel', 'adorei', 'foto', 'gostei', 'beautiful', 'nice', 'jolie', 'schon'],
-    frases: ['que foto linda', 'essa foto ficou muito bonita', 'adorei sua foto', 'nice photo', 'beautiful photo'],
-    minHits: 2,
-    dicaPt: 'Aponte "esta foto" e feche com um elogio curto.',
+    id: 'elogiar_foto', chaves: ['linda', 'bonita', 'incrivel', 'adorei', 'foto', 'gostei', 'beautiful', 'nice', 'jolie', 'schon'],
+    frases: ['que foto linda', 'essa foto ficou muito bonita', 'adorei sua foto', 'nice photo', 'beautiful photo'], minHits: 2, dicaPt: 'Aponte "esta foto" e feche com um elogio curto.',
+    pt: { normal: 'Essa foto ficou realmente linda!', simples: 'Essa foto está muito bonita!', comeco: 'Esta foto…', pistaExtra: 'Esta foto é realmente…!', casual: 'Uau, essa ficou boa demais!', educado: 'Essa foto ficou realmente linda!', direto: 'A foto está muito bonita.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '这张照片拍得真好看！', rom: 'Zhè zhāng zhàopiàn pāi de zhēn hǎokàn!', pt: 'Essa foto ficou realmente linda!' },
-        simples: { orig: '这张照片很好看！', rom: 'Zhè zhāng zhàopiàn hěn hǎokàn!', pt: 'Essa foto está muito bonita!' },
-        comeco: { orig: '这张照片…', rom: 'Zhè zhāng zhàopiàn…', pt: 'Esta foto…' },
-        pistaExtra: { orig: '这张照片真…！', rom: 'Zhè zhāng zhàopiàn zhēn…!', pt: 'Esta foto é realmente…!' },
-        tons: {
-          casual: { orig: '哇，这张拍得太好看了！', rom: 'Wa, zhè zhāng pāi de tài hǎokàn le!', pt: 'Uau, essa ficou boa demais!' },
-          educado: { orig: '这张照片拍得真好看！', rom: 'Zhè zhāng zhàopiàn pāi de zhēn hǎokàn!', pt: 'Essa foto ficou realmente linda!' },
-          direto: { orig: '照片很好看。', rom: 'Zhàopiàn hěn hǎokàn.', pt: 'A foto está muito bonita.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'この写真、とてもきれいですね！', rom: 'Kono shashin, totemo kirei desu ne!', pt: 'Esta foto está muito bonita!' },
-        simples: { orig: 'きれいな写真ですね！', rom: 'Kirei na shashin desu ne!', pt: 'Que foto bonita!' },
-        comeco: { orig: 'この写真は…', rom: 'Kono shashin wa…', pt: 'Esta foto…' },
-        pistaExtra: { orig: 'この写真、とても…ですね！', rom: 'Kono shashin, totemo … desu ne!', pt: 'Esta foto está muito…!' },
-        tons: {
-          casual: { orig: 'この写真、すごくきれい！', rom: 'Kono shashin, sugoku kirei!', pt: 'Essa foto tá linda demais!' },
-          educado: { orig: 'とても素敵な写真ですね。', rom: 'Totemo suteki na shashin desu ne.', pt: 'É uma foto muito encantadora.' },
-          direto: { orig: 'きれいな写真です。', rom: 'Kirei na shashin desu.', pt: 'É uma foto bonita.' },
-        },
-      },
-      de: {
-        normal: { orig: 'Das Foto ist wirklich wunderschön geworden!', rom: '', pt: 'Essa foto ficou realmente linda!' },
-        simples: { orig: 'Das Foto ist sehr schön!', rom: '', pt: 'A foto está muito bonita!' },
-        comeco: { orig: 'Das Foto ist…', rom: '', pt: 'A foto está…' },
-        pistaExtra: { orig: 'Das Foto ist wirklich…!', rom: '', pt: 'A foto está realmente…!' },
-        tons: {
-          casual: { orig: 'Wow, das Foto ist mega schön!', rom: '', pt: 'Uau, a foto ficou demais!' },
-          educado: { orig: 'Dieses Foto ist Ihnen wirklich sehr gut gelungen!', rom: '', pt: 'Esta foto ficou realmente excelente!' },
-          direto: { orig: 'Sehr schönes Foto.', rom: '', pt: 'Foto muito bonita.' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Cette photo est vraiment magnifique !', rom: '', pt: 'Esta foto está realmente linda!' },
-        simples: { orig: 'Cette photo est très jolie !', rom: '', pt: 'Esta foto é muito bonita!' },
-        comeco: { orig: 'Cette photo est…', rom: '', pt: 'Esta foto é…' },
-        pistaExtra: { orig: 'Cette photo est vraiment… !', rom: '', pt: 'Esta foto é realmente…!' },
-        tons: {
-          casual: { orig: 'Trop belle ta photo !', rom: '', pt: 'Muito linda sua foto!' },
-          educado: { orig: 'Votre photo est vraiment magnifique.', rom: '', pt: 'Sua foto é realmente magnífica.' },
-          direto: { orig: 'Très belle photo.', rom: '', pt: 'Foto muito bonita.' },
-        },
-      },
-      arz: {
-        normal: { orig: 'الصورة دي حلوة أوي بجد!', rom: 'Eṣ-ṣūra di ḥelwa awi begadd!', pt: 'Essa foto está linda demais, de verdade!' },
-        simples: { orig: 'الصورة دي حلوة أوي!', rom: 'Eṣ-ṣūra di ḥelwa awi!', pt: 'Essa foto está muito bonita!' },
-        comeco: { orig: 'الصورة دي…', rom: 'Eṣ-ṣūra di…', pt: 'Essa foto…' },
-        pistaExtra: { orig: 'الصورة دي حلوة…!', rom: 'Eṣ-ṣūra di ḥelwa…!', pt: 'Essa foto está bonita…!' },
-        tons: {
-          casual: { orig: 'الله، الصورة دي تحفة!', rom: 'Allāh, eṣ-ṣūra di toḥfa!', pt: 'Nossa, essa foto tá incrível!' },
-          educado: { orig: 'الصورة دي جميلة جداً.', rom: 'Eṣ-ṣūra di gamīla geddan.', pt: 'Esta foto está muito bonita.' },
-          direto: { orig: 'صورة حلوة.', rom: 'Ṣūra ḥelwa.', pt: 'Foto bonita.' },
-        },
-      },
-      ar: {
-        normal: { orig: 'هذه الصورة جميلة جداً حقاً!', rom: 'Hādhihi ṣ-ṣūratu jamīlatun jiddan ḥaqqan!', pt: 'Esta foto está realmente muito bonita!' },
-        simples: { orig: 'هذه الصورة جميلة جداً!', rom: 'Hādhihi ṣ-ṣūratu jamīlatun jiddan!', pt: 'Esta foto é muito bonita!' },
-        comeco: { orig: 'هذه الصورة…', rom: 'Hādhihi ṣ-ṣūratu…', pt: 'Esta foto…' },
-        pistaExtra: { orig: 'هذه الصورة جميلة…!', rom: 'Hādhihi ṣ-ṣūratu jamīlatun…!', pt: 'Esta foto é bonita…!' },
-        tons: {
-          casual: { orig: 'صورة رائعة فعلاً!', rom: 'Ṣūratun rāʾiʿatun fiʿlan!', pt: 'Foto incrível de verdade!' },
-          educado: { orig: 'هذه الصورة جميلة جداً.', rom: 'Hādhihi ṣ-ṣūratu jamīlatun jiddan.', pt: 'Esta foto é muito bonita.' },
-          direto: { orig: 'صورة جميلة.', rom: 'Ṣūratun jamīla.', pt: 'Foto bonita.' },
-        },
-      },
-      en: {
-        normal: { orig: 'That photo turned out really beautiful!', rom: '', pt: 'Essa foto ficou realmente linda!' },
-        simples: { orig: 'This photo is very nice!', rom: '', pt: 'Essa foto está muito bonita!' },
-        comeco: { orig: 'This photo is…', rom: '', pt: 'Esta foto é…' },
-        pistaExtra: { orig: 'That photo looks really…!', rom: '', pt: 'Essa foto ficou muito…!' },
-        tons: {
-          casual: { orig: 'Whoa, that shot is gorgeous!', rom: '', pt: 'Uau, essa foto tá incrível!' },
-          educado: { orig: 'That is a truly lovely photograph.', rom: '', pt: 'É uma fotografia realmente encantadora.' },
-          direto: { orig: 'Great photo!', rom: '', pt: 'Ótima foto!' },
-        },
-      },
+      zh: { normal: ['这张照片拍得真好看！', 'Zhè zhāng zhàopiàn pāi de zhēn hǎokàn!'], simples: ['这张照片很好看！', 'Zhè zhāng zhàopiàn hěn hǎokàn!'], comeco: ['这张照片…', 'Zhè zhāng zhàopiàn…'], pistaExtra: ['这张照片真…！', 'Zhè zhāng zhàopiàn zhēn…!'], tons: [['哇，这张拍得太好看了！', 'Wa, zhè zhāng pāi de tài hǎokàn le!'], ['这张照片拍得真好看！', 'Zhè zhāng zhàopiàn pāi de zhēn hǎokàn!'], ['照片很好看。', 'Zhàopiàn hěn hǎokàn.']] },
+      ja: { normal: ['この写真、とてもきれいですね！', 'Kono shashin, totemo kirei desu ne!'], simples: ['きれいな写真ですね！', 'Kirei na shashin desu ne!'], comeco: ['この写真は…', 'Kono shashin wa…'], pistaExtra: ['この写真、とても…ですね！', 'Kono shashin, totemo … desu ne!'], tons: [['この写真、すごくきれい！', 'Kono shashin, sugoku kirei!'], ['とても素敵な写真ですね。', 'Totemo suteki na shashin desu ne.'], ['きれいな写真です。', 'Kirei na shashin desu.']] },
+      de: { normal: 'Das Foto ist wirklich wunderschön geworden!', simples: 'Das Foto ist sehr schön!', comeco: 'Das Foto ist…', pistaExtra: 'Das Foto ist wirklich…!', tons: ['Wow, das Foto ist mega schön!', 'Dieses Foto ist Ihnen wirklich sehr gut gelungen!', 'Sehr schönes Foto.'] },
+      fr: { normal: 'Cette photo est vraiment magnifique !', simples: 'Cette photo est très jolie !', comeco: 'Cette photo est…', pistaExtra: 'Cette photo est vraiment… !', tons: ['Trop belle ta photo !', 'Votre photo est vraiment magnifique.', 'Très belle photo.'] },
+      arz: { normal: ['الصورة دي حلوة أوي بجد!', 'Eṣ-ṣūra di ḥelwa awi begadd!'], simples: ['الصورة دي حلوة أوي!', 'Eṣ-ṣūra di ḥelwa awi!'], comeco: ['الصورة دي…', 'Eṣ-ṣūra di…'], pistaExtra: ['الصورة دي حلوة…!', 'Eṣ-ṣūra di ḥelwa…!'], tons: [['الله، الصورة دي تحفة!', 'Allāh, eṣ-ṣūra di toḥfa!'], ['الصورة دي جميلة جداً.', 'Eṣ-ṣūra di gamīla geddan.'], ['صورة حلوة.', 'Ṣūra ḥelwa.']] },
+      ar: { normal: ['هذه الصورة جميلة جداً حقاً!', 'Hādhihi ṣ-ṣūratu jamīlatun jiddan ḥaqqan!'], simples: ['هذه الصورة جميلة جداً!', 'Hādhihi ṣ-ṣūratu jamīlatun jiddan!'], comeco: ['هذه الصورة…', 'Hādhihi ṣ-ṣūratu…'], pistaExtra: ['هذه الصورة جميلة…!', 'Hādhihi ṣ-ṣūratu jamīlatun…!'], tons: [['صورة رائعة فعلاً!', 'Ṣūratun rāʾiʿatun fiʿlan!'], ['هذه الصورة جميلة جداً.', 'Hādhihi ṣ-ṣūratu jamīlatun jiddan.'], ['صورة جميلة.', 'Ṣūratun jamīla.']] },
+      en: { normal: 'That photo turned out really beautiful!', simples: 'This photo is very nice!', comeco: 'This photo is…', pistaExtra: 'That photo looks really…!', tons: ['Whoa, that shot is gorgeous!', 'That is a truly lovely photograph.', 'Great photo!'] },
     },
   },
   {
-    id: 'perguntar_caminho',
-    chaves: ['onde', 'fica', 'caminho', 'chegar', 'estacao', 'estação', 'como', 'vou', 'where', 'station', 'way'],
-    frases: ['onde fica a estacao', 'como chego', 'where is the station', 'onde fica'],
-    minHits: 2,
-    dicaPt: 'Diga o nome do lugar primeiro e feche perguntando "onde fica?" ou "como chegar?".',
+    id: 'perguntar_caminho', chaves: ['onde', 'fica', 'caminho', 'chegar', 'estacao', 'estação', 'como', 'vou', 'where', 'station', 'way'],
+    frases: ['onde fica a estacao', 'como chego', 'where is the station', 'onde fica'], minHits: 2, dicaPt: 'Diga o nome do lugar primeiro e feche perguntando "onde fica?" ou "como chegar?".',
+    pt: { normal: 'Com licença, como chego à estação de trem?', simples: 'Onde fica a estação de trem?', comeco: 'Com licença, …', pistaExtra: 'Com licença, onde fica …?', casual: 'Onde fica a estação?', educado: 'Com licença, como vou até a estação?', direto: 'Onde fica a estação?' },
     porIdioma: {
-      zh: {
-        normal: { orig: '请问，去火车站怎么走？', rom: 'Qǐngwèn, qù huǒchēzhàn zěnme zǒu?', pt: 'Com licença, como chego à estação de trem?' },
-        simples: { orig: '火车站在哪儿？', rom: 'Huǒchēzhàn zài nǎr?', pt: 'Onde fica a estação de trem?' },
-        comeco: { orig: '请问，…', rom: 'Qǐngwèn, …', pt: 'Com licença, …' },
-        pistaExtra: { orig: '请问，…在哪儿？', rom: 'Qǐngwèn, … zài nǎr?', pt: 'Com licença, onde fica …?' },
-        tons: {
-          casual: { orig: '火车站在哪儿呀？', rom: 'Huǒchēzhàn zài nǎr ya?', pt: 'Onde fica a estação?' },
-          educado: { orig: '请问，去火车站怎么走？', rom: 'Qǐngwèn, qù huǒchēzhàn zěnme zǒu?', pt: 'Com licença, como vou até a estação?' },
-          direto: { orig: '火车站在哪儿？', rom: 'Huǒchēzhàn zài nǎr?', pt: 'Onde fica a estação?' },
-        },
-      },
-      ja: {
-        normal: { orig: 'すみません、駅はどこですか？', rom: 'Sumimasen, eki wa doko desu ka?', pt: 'Com licença, onde fica a estação?' },
-        simples: { orig: '駅はどこですか？', rom: 'Eki wa doko desu ka?', pt: 'Onde fica a estação?' },
-        comeco: { orig: 'すみません、…', rom: 'Sumimasen, …', pt: 'Com licença, …' },
-        pistaExtra: { orig: 'すみません、…はどこですか？', rom: 'Sumimasen, … wa doko desu ka?', pt: 'Com licença, onde fica …?' },
-        tons: {
-          casual: { orig: '駅ってどこ？', rom: 'Eki tte doko?', pt: 'Onde fica a estação?' },
-          educado: { orig: 'すみません、駅はどちらですか？', rom: 'Sumimasen, eki wa dochira desu ka?', pt: 'Com licença, para que lado fica a estação?' },
-          direto: { orig: '駅はどこですか？', rom: 'Eki wa doko desu ka?', pt: 'Onde fica a estação?' },
-        },
-      },
-      de: {
-        normal: { orig: 'Entschuldigung, wie komme ich zum Bahnhof?', rom: '', pt: 'Com licença, como chego à estação?' },
-        simples: { orig: 'Wo ist der Bahnhof?', rom: '', pt: 'Onde fica a estação?' },
-        comeco: { orig: 'Entschuldigung, wo…', rom: '', pt: 'Com licença, onde…' },
-        pistaExtra: { orig: 'Entschuldigung, wo ist…?', rom: '', pt: 'Com licença, onde fica…?' },
-        tons: {
-          casual: { orig: 'Hey, wo ist hier der Bahnhof?', rom: '', pt: 'Ei, onde fica a estação por aqui?' },
-          educado: { orig: 'Entschuldigung, könnten Sie mir den Weg zum Bahnhof sagen?', rom: '', pt: 'Com licença, poderia me dizer o caminho para a estação?' },
-          direto: { orig: 'Wo ist der Bahnhof?', rom: '', pt: 'Onde fica a estação?' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Excusez-moi, comment aller à la gare ?', rom: '', pt: 'Com licença, como chegar à estação?' },
-        simples: { orig: 'Où est la gare ?', rom: '', pt: 'Onde fica a estação?' },
-        comeco: { orig: 'Excusez-moi, où…', rom: '', pt: 'Com licença, onde…' },
-        pistaExtra: { orig: 'Excusez-moi, où est… ?', rom: '', pt: 'Com licença, onde fica…?' },
-        tons: {
-          casual: { orig: 'Salut, elle est où la gare ?', rom: '', pt: 'Oi, onde fica a estação?' },
-          educado: { orig: 'Excusez-moi, pourriez-vous m’indiquer la gare ?', rom: '', pt: 'Com licença, poderia me indicar a estação?' },
-          direto: { orig: 'Où est la gare ?', rom: '', pt: 'Onde fica a estação?' },
-        },
-      },
-      arz: {
-        normal: { orig: 'لو سمحت، أروح المحطة إزاي؟', rom: 'Law samaḥt, arūḥ el-maḥaṭṭa ezzāy?', pt: 'Com licença, como eu chego à estação?' },
-        simples: { orig: 'المحطة فين؟', rom: 'El-maḥaṭṭa fēn?', pt: 'Onde fica a estação?' },
-        comeco: { orig: 'لو سمحت، …', rom: 'Law samaḥt, …', pt: 'Com licença, …' },
-        pistaExtra: { orig: 'لو سمحت، … فين؟', rom: 'Law samaḥt, … fēn?', pt: 'Com licença, onde fica …?' },
-        tons: {
-          casual: { orig: 'هي المحطة فين؟', rom: 'Heyya el-maḥaṭṭa fēn?', pt: 'Onde é a estação?' },
-          educado: { orig: 'لو سمحت، ممكن أعرف المحطة فين؟', rom: 'Law samaḥt, momken aʿraf el-maḥaṭṭa fēn?', pt: 'Com licença, posso saber onde fica a estação?' },
-          direto: { orig: 'المحطة فين؟', rom: 'El-maḥaṭṭa fēn?', pt: 'Onde fica a estação?' },
-        },
-      },
-      ar: {
-        normal: { orig: 'لو سمحت، كيف أصل إلى المحطة؟', rom: 'Law samaḥta, kayfa aṣilu ilā l-maḥaṭṭa?', pt: 'Com licença, como chego à estação?' },
-        simples: { orig: 'أين المحطة؟', rom: 'Ayna l-maḥaṭṭa?', pt: 'Onde fica a estação?' },
-        comeco: { orig: 'لو سمحت، أين…', rom: 'Law samaḥta, ayna…', pt: 'Com licença, onde…' },
-        pistaExtra: { orig: 'لو سمحت، أين تقع…؟', rom: 'Law samaḥta, ayna taqaʿu…?', pt: 'Com licença, onde fica…?' },
-        tons: {
-          casual: { orig: 'أين المحطة من فضلك؟', rom: 'Ayna l-maḥaṭṭatu min faḍlik?', pt: 'Onde fica a estação, por favor?' },
-          educado: { orig: 'من فضلك، هل يمكنك إرشادي إلى المحطة؟', rom: 'Min faḍlika, hal yumkinuka irshādī ilā l-maḥaṭṭa?', pt: 'Por favor, poderia me orientar até a estação?' },
-          direto: { orig: 'أين المحطة؟', rom: 'Ayna l-maḥaṭṭa?', pt: 'Onde fica a estação?' },
-        },
-      },
-      en: {
-        normal: { orig: 'Excuse me, how do I get to the station?', rom: '', pt: 'Com licença, como eu chego à estação?' },
-        simples: { orig: 'Sorry, where is the station?', rom: '', pt: 'Com licença, onde fica a estação?' },
-        comeco: { orig: 'Sorry, where is…', rom: '', pt: 'Com licença, onde fica…' },
-        pistaExtra: { orig: 'Excuse me, how do I get to…?', rom: '', pt: 'Com licença, como chego a…?' },
-        tons: {
-          casual: { orig: 'Hey, where’s the station?', rom: '', pt: 'Ei, onde fica a estação?' },
-          educado: { orig: 'Excuse me, could you tell me the way to the station?', rom: '', pt: 'Com licença, poderia me dizer o caminho para a estação?' },
-          direto: { orig: 'Where is the station?', rom: '', pt: 'Onde fica a estação?' },
-        },
-      },
+      zh: { normal: ['请问，去火车站怎么走？', 'Qǐngwèn, qù huǒchēzhàn zěnme zǒu?'], simples: ['火车站在哪儿？', 'Huǒchēzhàn zài nǎr?'], comeco: ['请问，…', 'Qǐngwèn, …'], pistaExtra: ['请问，…在哪儿？', 'Qǐngwèn, … zài nǎr?'], tons: [['火车站在哪儿呀？', 'Huǒchēzhàn zài nǎr ya?'], ['请问，去火车站怎么走？', 'Qǐngwèn, qù huǒchēzhàn zěnme zǒu?'], ['火车站在哪儿？', 'Huǒchēzhàn zài nǎr?']] },
+      ja: { normal: ['すみません、駅はどこですか？', 'Sumimasen, eki wa doko desu ka?'], simples: ['駅はどこですか？', 'Eki wa doko desu ka?'], comeco: ['すみません、…', 'Sumimasen, …'], pistaExtra: ['すみません、…はどこですか？', 'Sumimasen, … wa doko desu ka?'], tons: [['駅ってどこ？', 'Eki tte doko?'], ['すみません、駅はどちらですか？', 'Sumimasen, eki wa dochira desu ka?'], ['駅はどこですか？', 'Eki wa doko desu ka?']] },
+      de: { normal: 'Entschuldigung, wie komme ich zum Bahnhof?', simples: 'Wo ist der Bahnhof?', comeco: 'Entschuldigung, wo…', pistaExtra: 'Entschuldigung, wo ist…?', tons: ['Hey, wo ist hier der Bahnhof?', 'Entschuldigung, könnten Sie mir den Weg zum Bahnhof sagen?', 'Wo ist der Bahnhof?'] },
+      fr: { normal: 'Excusez-moi, comment aller à la gare ?', simples: 'Où est la gare ?', comeco: 'Excusez-moi, où…', pistaExtra: 'Excusez-moi, où est… ?', tons: ['Salut, elle est où la gare ?', 'Excusez-moi, pourriez-vous m’indiquer la gare ?', 'Où est la gare ?'] },
+      arz: { normal: ['لو سمحت، أروح المحطة إزاي؟', 'Law samaḥt, arūḥ el-maḥaṭṭa ezzāy?'], simples: ['المحطة فين؟', 'El-maḥaṭṭa fēn?'], comeco: ['لو سمحت، …', 'Law samaḥt, …'], pistaExtra: ['لو سمحت، … فين؟', 'Law samaḥt, … fēn?'], tons: [['هي المحطة فين؟', 'Heyya el-maḥaṭṭa fēn?'], ['لو سمحت، ممكن أعرف المحطة فين؟', 'Law samaḥt, momken aʿraf el-maḥaṭṭa fēn?'], ['المحطة فين؟', 'El-maḥaṭṭa fēn?']] },
+      ar: { normal: ['لو سمحت، كيف أصل إلى المحطة؟', 'Law samaḥta, kayfa aṣilu ilā l-maḥaṭṭa?'], simples: ['أين المحطة؟', 'Ayna l-maḥaṭṭa?'], comeco: ['لو سمحت، أين…', 'Law samaḥta, ayna…'], pistaExtra: ['لو سمحت، أين تقع…؟', 'Law samaḥta, ayna taqaʿu…?'], tons: [['أين المحطة من فضلك؟', 'Ayna l-maḥaṭṭatu min faḍlik?'], ['من فضلك، هل يمكنك إرشادي إلى المحطة؟', 'Min faḍlika, hal yumkinuka irshādī ilā l-maḥaṭṭa?'], ['أين المحطة؟', 'Ayna l-maḥaṭṭa?']] },
+      en: { normal: 'Excuse me, how do I get to the station?', simples: 'Sorry, where is the station?', comeco: 'Sorry, where is…', pistaExtra: 'Excuse me, how do I get to…?', tons: ['Hey, where’s the station?', 'Excuse me, could you tell me the way to the station?', 'Where is the station?'] },
     },
   },
   {
-    id: 'pedir_preco',
-    chaves: ['quanto', 'custa', 'preco', 'preço', 'pagar', 'how', 'much', 'cost'],
-    frases: ['quanto custa', 'how much is it', 'cuanto cuesta'],
-    minHits: 2,
-    dicaPt: 'Aponte o item ou comece perguntando o valor.',
+    id: 'pedir_preco', chaves: ['quanto', 'custa', 'preco', 'preço', 'pagar', 'how', 'much', 'cost'],
+    frases: ['quanto custa', 'how much is it'], minHits: 2, dicaPt: 'Aponte o item ou comece perguntando o valor.',
+    pt: { normal: 'Com licença, quanto custa isto? Posso pagar com QR?', simples: 'Quanto custa isto?', comeco: 'Isto…', pistaExtra: 'Isto quanto…?', casual: 'Quanto tá esse?', educado: 'Com licença, quanto custa isto?', direto: 'Quanto custa?' },
     porIdioma: {
-      zh: {
-        normal: { orig: '请问，这个多少钱？可以扫码吗？', rom: 'Qǐngwèn, zhège duōshao qián? Kěyǐ sǎo mǎ ma?', pt: 'Com licença, quanto custa isto? Posso pagar com QR?' },
-        simples: { orig: '这个多少钱？', rom: 'Zhège duōshao qián?', pt: 'Quanto custa isto?' },
-        comeco: { orig: '这个…', rom: 'Zhège…', pt: 'Isto…' },
-        pistaExtra: { orig: '这个多少…？', rom: 'Zhège duōshao…?', pt: 'Isto quanto…?' },
-        tons: {
-          casual: { orig: '这个多少钱呀？', rom: 'Zhège duōshao qián ya?', pt: 'Quanto tá esse?' },
-          educado: { orig: '请问，这个多少钱？', rom: 'Qǐngwèn, zhège duōshao qián?', pt: 'Com licença, quanto custa isto?' },
-          direto: { orig: '多少钱？', rom: 'Duōshao qián?', pt: 'Quanto custa?' },
-        },
-      },
-      ja: {
-        normal: { orig: 'すみません、これはいくらですか？', rom: 'Sumimasen, kore wa ikura desu ka?', pt: 'Com licença, quanto custa isto?' },
-        simples: { orig: 'これはいくらですか？', rom: 'Kore wa ikura desu ka?', pt: 'Quanto custa isto?' },
-        comeco: { orig: 'これは…', rom: 'Kore wa…', pt: 'Isto…' },
-        pistaExtra: { orig: 'これはいくら…ですか？', rom: 'Kore wa ikura … desu ka?', pt: 'Quanto custa isto?' },
-        tons: {
-          casual: { orig: 'これ、いくら？', rom: 'Kore, ikura?', pt: 'Quanto é isso?' },
-          educado: { orig: 'すみません、こちらはおいくらですか？', rom: 'Sumimasen, kochira wa oikura desu ka?', pt: 'Com licença, quanto custa este item?' },
-          direto: { orig: 'いくらですか？', rom: 'Ikura desu ka?', pt: 'Quanto custa?' },
-        },
-      },
-      de: {
-        normal: { orig: 'Entschuldigung, was kostet das?', rom: '', pt: 'Com licença, quanto custa isto?' },
-        simples: { orig: 'Was kostet das?', rom: '', pt: 'Quanto custa isto?' },
-        comeco: { orig: 'Was kostet…', rom: '', pt: 'Quanto custa…' },
-        pistaExtra: { orig: 'Entschuldigung, was kostet…?', rom: '', pt: 'Com licença, quanto custa…?' },
-        tons: {
-          casual: { orig: 'Was kostet das hier?', rom: '', pt: 'Quanto tá isso aqui?' },
-          educado: { orig: 'Entschuldigung, wie viel kostet das bitte?', rom: '', pt: 'Com licença, quanto custa isto, por favor?' },
-          direto: { orig: 'Was kostet das?', rom: '', pt: 'Quanto custa?' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Excusez-moi, ça coûte combien ?', rom: '', pt: 'Com licença, quanto custa isto?' },
-        simples: { orig: 'C’est combien ?', rom: '', pt: 'Quanto é?' },
-        comeco: { orig: 'C’est combien…', rom: '', pt: 'Quanto é…' },
-        pistaExtra: { orig: 'Excusez-moi, combien coûte… ?', rom: '', pt: 'Com licença, quanto custa…?' },
-        tons: {
-          casual: { orig: 'C’est combien ça ?', rom: '', pt: 'Quanto é isso?' },
-          educado: { orig: 'Excusez-moi, quel est le prix, s’il vous plaît ?', rom: '', pt: 'Com licença, qual é o preço, por favor?' },
-          direto: { orig: 'Combien ça coûte ?', rom: '', pt: 'Quanto custa?' },
-        },
-      },
-      arz: {
-        normal: { orig: 'لو سمحت، ده بكام؟', rom: 'Law samaḥt, da bekām?', pt: 'Com licença, quanto custa isto?' },
-        simples: { orig: 'ده بكام؟', rom: 'Da bekām?', pt: 'Quanto custa isto?' },
-        comeco: { orig: 'ده…', rom: 'Da…', pt: 'Isto…' },
-        pistaExtra: { orig: 'لو سمحت، … بكام؟', rom: 'Law samaḥt, … bekām?', pt: 'Com licença, quanto é …?' },
-        tons: {
-          casual: { orig: 'بكام ده؟', rom: 'Bekām da?', pt: 'Quanto tá isso?' },
-          educado: { orig: 'لو سمحت، ده بكام؟', rom: 'Law samaḥt, da bekām?', pt: 'Com licença, quanto custa isto?' },
-          direto: { orig: 'بكام؟', rom: 'Bekām?', pt: 'Quanto custa?' },
-        },
-      },
-      ar: {
-        normal: { orig: 'من فضلك، كم سعر هذا؟', rom: 'Min faḍlika, kam siʿru hādhā?', pt: 'Por favor, qual o preço disto?' },
-        simples: { orig: 'بكم هذا؟', rom: 'Bi-kam hādhā?', pt: 'Quanto custa isto?' },
-        comeco: { orig: 'بكم…', rom: 'Bi-kam…', pt: 'Quanto custa…' },
-        pistaExtra: { orig: 'من فضلك، بكم…؟', rom: 'Min faḍlika, bi-kam…?', pt: 'Por favor, quanto custa…?' },
-        tons: {
-          casual: { orig: 'بكم هذا؟', rom: 'Bi-kam hādhā?', pt: 'Quanto custa isso?' },
-          educado: { orig: 'من فضلك، كم سعر هذا؟', rom: 'Min faḍlika, kam siʿru hādhā?', pt: 'Por favor, qual o preço disto?' },
-          direto: { orig: 'كم السعر؟', rom: 'Kam as-siʿr?', pt: 'Qual o preço?' },
-        },
-      },
-      en: {
-        normal: { orig: 'Excuse me, how much is this?', rom: '', pt: 'Com licença, quanto custa isto?' },
-        simples: { orig: 'How much is this?', rom: '', pt: 'Quanto custa isto?' },
-        comeco: { orig: 'How much is…', rom: '', pt: 'Quanto custa…' },
-        pistaExtra: { orig: 'Excuse me, how much is…?', rom: '', pt: 'Com licença, quanto custa…?' },
-        tons: {
-          casual: { orig: 'How much is this one?', rom: '', pt: 'Quanto é esse aqui?' },
-          educado: { orig: 'Excuse me, could you tell me how much this is?', rom: '', pt: 'Com licença, poderia me dizer quanto custa isto?' },
-          direto: { orig: 'How much?', rom: '', pt: 'Quanto custa?' },
-        },
-      },
+      zh: { normal: ['请问，这个多少钱？可以扫码吗？', 'Qǐngwèn, zhège duōshao qián? Kěyǐ sǎo mǎ ma?'], simples: ['这个多少钱？', 'Zhège duōshao qián?'], comeco: ['这个…', 'Zhège…'], pistaExtra: ['这个多少…？', 'Zhège duōshao…?'], tons: [['这个多少钱呀？', 'Zhège duōshao qián ya?'], ['请问，这个多少钱？', 'Qǐngwèn, zhège duōshao qián?'], ['多少钱？', 'Duōshao qián?']] },
+      ja: { normal: ['すみません、これはいくらですか？', 'Sumimasen, kore wa ikura desu ka?'], simples: ['これはいくらですか？', 'Kore wa ikura desu ka?'], comeco: ['これは…', 'Kore wa…'], pistaExtra: ['これはいくら…ですか？', 'Kore wa ikura … desu ka?'], tons: [['これ、いくら？', 'Kore, ikura?'], ['すみません、こちらはおいくらですか？', 'Sumimasen, kochira wa oikura desu ka?'], ['いくらですか？', 'Ikura desu ka?']] },
+      de: { normal: 'Entschuldigung, was kostet das?', simples: 'Was kostet das?', comeco: 'Was kostet…', pistaExtra: 'Entschuldigung, was kostet…?', tons: ['Was kostet das hier?', 'Entschuldigung, wie viel kostet das bitte?', 'Was kostet das?'] },
+      fr: { normal: 'Excusez-moi, ça coûte combien ?', simples: 'C’est combien ?', comeco: 'C’est combien…', pistaExtra: 'Excusez-moi, combien coûte… ?', tons: ['C’est combien ça ?', 'Excusez-moi, quel est le prix, s’il vous plaît ?', 'Combien ça coûte ?'] },
+      arz: { normal: ['لو سمحت، ده بكام؟', 'Law samaḥt, da bekām?'], simples: ['ده بكام؟', 'Da bekām?'], comeco: ['ده…', 'Da…'], pistaExtra: ['لو سمحت، … بكام؟', 'Law samaḥt, … bekām?'], tons: [['بكام ده؟', 'Bekām da?'], ['لو سمحت، ده بكام؟', 'Law samaḥt, da bekām?'], ['بكام؟', 'Bekām?']] },
+      ar: { normal: ['من فضلك، كم سعر هذا؟', 'Min faḍlika, kam siʿru hādhā?'], simples: ['بكم هذا؟', 'Bi-kam hādhā?'], comeco: ['بكم…', 'Bi-kam…'], pistaExtra: ['من فضلك، بكم…؟', 'Min faḍlika, bi-kam…?'], tons: [['بكم هذا؟', 'Bi-kam hādhā?'], ['من فضلك، كم سعر هذا؟', 'Min faḍlika, kam siʿru hādhā?'], ['كم السعر؟', 'Kam as-siʿr?']] },
+      en: { normal: 'Excuse me, how much is this?', simples: 'How much is this?', comeco: 'How much is…', pistaExtra: 'Excuse me, how much is…?', tons: ['How much is this one?', 'Excuse me, could you tell me how much this is?', 'How much?'] },
     },
   },
   {
-    id: 'pedir_devagar',
-    chaves: ['devagar', 'repetir', 'entendi', 'nao', 'slowly', 'again', 'repeat'],
-    frases: ['pode falar mais devagar', 'nao entendi', 'fala mais devagar', 'speak slower'],
-    minHits: 2,
-    dicaPt: 'Peça com educação para falar mais devagar ou repetir.',
+    id: 'pedir_devagar', chaves: ['devagar', 'repetir', 'entendi', 'nao', 'slowly', 'again', 'repeat'],
+    frases: ['pode falar mais devagar', 'nao entendi', 'fala mais devagar', 'speak slower'], minHits: 2, dicaPt: 'Peça com educação para falar mais devagar ou repetir.',
+    pt: { normal: 'Desculpa, pode falar mais devagar?', simples: 'Por favor, fale devagar.', comeco: 'Por favor, devagar…', pistaExtra: 'Pode … devagar?', casual: 'Fala mais devagar, não entendi direito!', educado: 'Desculpa, poderia falar mais devagar, por favor?', direto: 'Fale devagar, por favor.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '不好意思，可以慢慢说吗？', rom: 'Bù hǎoyìsi, kěyǐ mànmàn shuō ma?', pt: 'Desculpa, pode falar mais devagar?' },
-        simples: { orig: '请慢慢说。', rom: 'Qǐng mànmàn shuō.', pt: 'Por favor, fale devagar.' },
-        comeco: { orig: '请慢慢…', rom: 'Qǐng mànmàn…', pt: 'Por favor, devagar…' },
-        pistaExtra: { orig: '可以慢慢…吗？', rom: 'Kěyǐ mànmàn … ma?', pt: 'Pode … devagar?' },
-        tons: {
-          casual: { orig: '慢一点儿说吧，我没听清！', rom: 'Màn yìdiǎnr shuō ba, wǒ méi tīngqīng!', pt: 'Fala mais devagar, não entendi direito!' },
-          educado: { orig: '不好意思，请您慢慢说可以吗？', rom: 'Bù hǎoyìsi, qǐng nín mànmàn shuō kěyǐ ma?', pt: 'Desculpa, poderia falar mais devagar, por favor?' },
-          direto: { orig: '请慢慢说。', rom: 'Qǐng mànmàn shuō.', pt: 'Fale devagar, por favor.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'すみません、もう少しゆっくり話してください。', rom: 'Sumimasen, mō sukoshi yukkuri hanashite kudasai.', pt: 'Desculpa, fale um pouco mais devagar, por favor.' },
-        simples: { orig: 'ゆっくりお願いします。', rom: 'Yukkuri onegai shimasu.', pt: 'Mais devagar, por favor.' },
-        comeco: { orig: 'すみません、ゆっくり…', rom: 'Sumimasen, yukkuri…', pt: 'Desculpa, devagar…' },
-        pistaExtra: { orig: 'もう少しゆっくり…ください。', rom: 'Mō sukoshi yukkuri … kudasai.', pt: 'Um pouco mais devagar, por favor…' },
-        tons: {
-          casual: { orig: 'ごめん、もうちょっとゆっくり言って！', rom: 'Gomen, mō chotto yukkuri itte!', pt: 'Desculpa, fala um pouquinho mais devagar!' },
-          educado: { orig: 'すみませんが、もう少しゆっくり話していただけますか？', rom: 'Sumimasen ga, mō sukoshi yukkuri hanashite itadakemasu ka?', pt: 'Com licença, poderia falar um pouco mais devagar?' },
-          direto: { orig: 'ゆっくりお願いします。', rom: 'Yukkuri onegai shimasu.', pt: 'Mais devagar, por favor.' },
-        },
-      },
-      de: {
-        normal: { orig: 'Entschuldigung, kannst du bitte etwas langsamer sprechen?', rom: '', pt: 'Desculpa, você pode falar um pouco mais devagar?' },
-        simples: { orig: 'Langsamer, bitte.', rom: '', pt: 'Mais devagar, por favor.' },
-        comeco: { orig: 'Entschuldigung, bitte…', rom: '', pt: 'Desculpa, por favor…' },
-        pistaExtra: { orig: 'Kannst du bitte etwas langsamer…?', rom: '', pt: 'Pode, por favor, um pouco mais devagar…?' },
-        tons: {
-          casual: { orig: 'Sorry, kannst du kurz langsamer reden?', rom: '', pt: 'Foi mal, pode falar mais devagar?' },
-          educado: { orig: 'Entschuldigung, könnten Sie bitte etwas langsamer sprechen?', rom: '', pt: 'Com licença, poderia falar um pouco mais devagar?' },
-          direto: { orig: 'Bitte langsamer sprechen.', rom: '', pt: 'Fale mais devagar, por favor.' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Pardon, tu peux parler un peu plus lentement ?', rom: '', pt: 'Desculpa, pode falar um pouco mais devagar?' },
-        simples: { orig: 'Plus lentement, s’il te plaît.', rom: '', pt: 'Mais devagar, por favor.' },
-        comeco: { orig: 'Pardon, tu peux…', rom: '', pt: 'Desculpa, você pode…' },
-        pistaExtra: { orig: 'Pardon, plus lentement… ?', rom: '', pt: 'Desculpa, mais devagar…?' },
-        tons: {
-          casual: { orig: 'Pardon, tu peux ralentir un peu ?', rom: '', pt: 'Desculpa, pode falar um pouco mais devagar?' },
-          educado: { orig: 'Excusez-moi, pourriez-vous parler un peu plus lentement ?', rom: '', pt: 'Com licença, poderia falar um pouco mais devagar?' },
-          direto: { orig: 'Plus lentement, s’il vous plaît.', rom: '', pt: 'Mais devagar, por favor.' },
-        },
-      },
-      arz: {
-        normal: { orig: 'معلش، ممكن تتكلمي شوية شوية؟', rom: 'Maʿlesh, momken tetkallemi shwayya shwayya?', pt: 'Desculpa, pode falar mais devagar?' },
-        simples: { orig: 'شوية شوية لو سمحتي.', rom: 'Shwayya shwayya law samaḥti.', pt: 'Devagar, por favor.' },
-        comeco: { orig: 'معلش، ممكن…', rom: 'Maʿlesh, momken…', pt: 'Desculpa, pode…' },
-        pistaExtra: { orig: 'ممكن شوية شوية…؟', rom: 'Momken shwayya shwayya…?', pt: 'Pode devagar…?' },
-        tons: {
-          casual: { orig: 'استني، شوية شوية عشان أفهم!', rom: 'Estanni, shwayya shwayya ʿashān afham!', pt: 'Espera, vai devagar pra eu entender!' },
-          educado: { orig: 'لو سمحتي، ممكن تتكلمي بالراحة شوية؟', rom: 'Law samaḥti, momken tetkallemi bel-rāḥa shwayya?', pt: 'Por favor, poderia falar um pouco mais devagar?' },
-          direto: { orig: 'شوية شوية لو سمحتي.', rom: 'Shwayya shwayya law samaḥti.', pt: 'Mais devagar, por favor.' },
-        },
-      },
-      ar: {
-        normal: { orig: 'عفواً، هل يمكنك التحدث ببطء أكثر؟', rom: 'ʿAfwan, hal yumkinuki t-taḥadduthu bi-buṭʾin akthar?', pt: 'Desculpa, pode falar mais devagar?' },
-        simples: { orig: 'ببطء من فضلك.', rom: 'Bi-buṭʾin min faḍlik.', pt: 'Devagar, por favor.' },
-        comeco: { orig: 'عفواً، هل يمكنك…', rom: 'ʿAfwan, hal yumkinuki…', pt: 'Desculpa, pode…' },
-        pistaExtra: { orig: 'هل يمكنك التحدث…؟', rom: 'Hal yumkinuki t-taḥadduthu…?', pt: 'Você pode falar…?' },
-        tons: {
-          casual: { orig: 'تكلّمي ببطء من فضلك.', rom: 'Takallamī bi-buṭʾin min faḍlik.', pt: 'Fala devagar, por favor.' },
-          educado: { orig: 'عفواً، هل يمكنك التحدث ببطء أكثر من فضلك؟', rom: 'ʿAfwan, hal yumkinuki t-taḥadduthu bi-buṭʾin akthara min faḍlik?', pt: 'Com licença, poderia falar mais devagar, por favor?' },
-          direto: { orig: 'ببطء أكثر، من فضلك.', rom: 'Bi-buṭʾin akthar, min faḍlik.', pt: 'Mais devagar, por favor.' },
-        },
-      },
-      en: {
-        normal: { orig: 'Sorry, could you speak a bit more slowly?', rom: '', pt: 'Desculpa, você pode falar um pouco mais devagar?' },
-        simples: { orig: 'Slower, please.', rom: '', pt: 'Mais devagar, por favor.' },
-        comeco: { orig: 'Sorry, could you…', rom: '', pt: 'Desculpa, você pode…' },
-        pistaExtra: { orig: 'Sorry, could you speak…?', rom: '', pt: 'Desculpa, você pode falar…?' },
-        tons: {
-          casual: { orig: 'Sorry, mind slowing down a bit?', rom: '', pt: 'Foi mal, pode ir um pouquinho mais devagar?' },
-          educado: { orig: 'Excuse me, would you mind speaking a little more slowly?', rom: '', pt: 'Com licença, se importaria de falar um pouco mais devagar?' },
-          direto: { orig: 'Please speak more slowly.', rom: '', pt: 'Fale mais devagar, por favor.' },
-        },
-      },
+      zh: { normal: ['不好意思，可以慢慢说吗？', 'Bù hǎoyìsi, kěyǐ mànmàn shuō ma?'], simples: ['请慢慢说。', 'Qǐng mànmàn shuō.'], comeco: ['请慢慢…', 'Qǐng mànmàn…'], pistaExtra: ['可以慢慢…吗？', 'Kěyǐ mànmàn … ma?'], tons: [['慢一点儿说吧，我没听清！', 'Màn yìdiǎnr shuō ba, wǒ méi tīngqīng!'], ['不好意思，请您慢慢说可以吗？', 'Bù hǎoyìsi, qǐng nín mànmàn shuō kěyǐ ma?'], ['请慢慢说。', 'Qǐng mànmàn shuō.']] },
+      ja: { normal: ['すみません、もう少しゆっくり話してください。', 'Sumimasen, mō sukoshi yukkuri hanashite kudasai.'], simples: ['ゆっくりお願いします。', 'Yukkuri onegai shimasu.'], comeco: ['すみません、ゆっくり…', 'Sumimasen, yukkuri…'], pistaExtra: ['もう少しゆっくり…ください。', 'Mō sukoshi yukkuri … kudasai.'], tons: [['ごめん、もうちょっとゆっくり言って！', 'Gomen, mō chotto yukkuri itte!'], ['すみませんが、もう少しゆっくり話していただけますか？', 'Sumimasen ga, mō sukoshi yukkuri hanashite itadakemasu ka?'], ['ゆっくりお願いします。', 'Yukkuri onegai shimasu.']] },
+      de: { normal: 'Entschuldigung, kannst du bitte etwas langsamer sprechen?', simples: 'Langsamer, bitte.', comeco: 'Entschuldigung, bitte…', pistaExtra: 'Kannst du bitte etwas langsamer…?', tons: ['Sorry, kannst du kurz langsamer reden?', 'Entschuldigung, könnten Sie bitte etwas langsamer sprechen?', 'Bitte langsamer sprechen.'] },
+      fr: { normal: 'Pardon, tu peux parler un peu plus lentement ?', simples: 'Plus lentement, s’il te plaît.', comeco: 'Pardon, tu peux…', pistaExtra: 'Pardon, plus lentement… ?', tons: ['Pardon, tu peux ralentir un peu ?', 'Excusez-moi, pourriez-vous parler un peu plus lentement ?', 'Plus lentement, s’il vous plaît.'] },
+      arz: { normal: ['معلش، ممكن تتكلمي شوية شوية؟', 'Maʿlesh, momken tetkallemi shwayya shwayya?'], simples: ['شوية شوية لو سمحتي.', 'Shwayya shwayya law samaḥti.'], comeco: ['معلش، ممكن…', 'Maʿlesh, momken…'], pistaExtra: ['ممكن شوية شوية…؟', 'Momken shwayya shwayya…?'], tons: [['استني، شوية شوية عشان أفهم!', 'Estanni, shwayya shwayya ʿashān afham!'], ['لو سمحتي، ممكن تتكلمي بالراحة شوية؟', 'Law samaḥti, momken tetkallemi bel-rāḥa shwayya?'], ['شوية شوية لو سمحتي.', 'Shwayya shwayya law samaḥti.']] },
+      ar: { normal: ['عفواً، هل يمكنك التحدث ببطء أكثر؟', 'ʿAfwan, hal yumkinuki t-taḥadduthu bi-buṭʾin akthar?'], simples: ['ببطء من فضلك.', 'Bi-buṭʾin min faḍlik.'], comeco: ['عفواً، هل يمكنك…', 'ʿAfwan, hal yumkinuki…'], pistaExtra: ['هل يمكنك التحدث…؟', 'Hal yumkinuki t-taḥadduthu…?'], tons: [['تكلّمي ببطء من فضلك.', 'Takallamī bi-buṭʾin min faḍlik.'], ['عفواً، هل يمكنك التحدث ببطء أكثر من فضلك؟', 'ʿAfwan, hal yumkinuki t-taḥadduthu bi-buṭʾin akthara min faḍlik?'], ['ببطء أكثر، من فضلك.', 'Bi-buṭʾin akthar, min faḍlik.']] },
+      en: { normal: 'Sorry, could you speak a bit more slowly?', simples: 'Slower, please.', comeco: 'Sorry, could you…', pistaExtra: 'Sorry, could you speak…?', tons: ['Sorry, mind slowing down a bit?', 'Excuse me, would you mind speaking a little more slowly?', 'Please speak more slowly.'] },
     },
   },
   {
-    id: 'pedir_comida',
-    chaves: ['quero', 'comer', 'pedir', 'paomo', 'cha', 'cafe', 'comida', 'bebida', 'tigela', 'order', 'want', 'eat', 'drink'],
-    frases: ['quero comer', 'quero um cafe', 'quero um cha', 'uma tigela', 'sem pimenta'],
-    minHits: 2,
-    dicaPt: 'Use a fórmula de pedido e encaixe o nome da comida ou bebida.',
+    id: 'pedir_comida', chaves: ['quero', 'comer', 'pedir', 'paomo', 'cha', 'cafe', 'comida', 'bebida', 'tigela', 'order', 'want', 'eat', 'drink'],
+    frases: ['quero comer', 'quero um cafe', 'quero um cha', 'uma tigela', 'sem pimenta'], minHits: 2, dicaPt: 'Use a fórmula de pedido e encaixe o nome da comida ou bebida.',
+    pt: { normal: 'Quero uma tigela de paomo de carneiro, sem pimenta.', simples: 'Quero uma tigela de paomo.', comeco: 'Eu quero…', pistaExtra: 'Quero um / uma tigela de…', casual: 'Me vê uma tigela de paomo!', educado: 'Olá, por favor, eu gostaria de uma tigela de paomo.', direto: 'Uma tigela de paomo, sem pimenta.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '我要一碗羊肉泡馍，不要辣的。', rom: 'Wǒ yào yì wǎn yángròu pàomó, bú yào là de.', pt: 'Quero uma tigela de paomo de carneiro, sem pimenta.' },
-        simples: { orig: '我要一碗泡馍。', rom: 'Wǒ yào yì wǎn pàomó.', pt: 'Quero uma tigela de paomo.' },
-        comeco: { orig: '我要…', rom: 'Wǒ yào…', pt: 'Eu quero…' },
-        pistaExtra: { orig: '我要一个/一碗…', rom: 'Wǒ yào yí gè / yì wǎn…', pt: 'Quero um / uma tigela de…' },
-        tons: {
-          casual: { orig: '给我来一碗泡馍吧！', rom: 'Gěi wǒ lái yì wǎn pàomó ba!', pt: 'Me vê uma tigela de paomo!' },
-          educado: { orig: '你好，请问我要一碗泡馍。', rom: 'Nǐ hǎo, qǐngwèn wǒ yào yì wǎn pàomó.', pt: 'Olá, por favor, eu gostaria de uma tigela de paomo.' },
-          direto: { orig: '一碗泡馍，不要辣。', rom: 'Yì wǎn pàomó, bú yào là.', pt: 'Uma tigela de paomo, sem pimenta.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'すみません、お茶をひとつお願いします。', rom: 'Sumimasen, ocha o hitotsu onegai shimasu.', pt: 'Com licença, um chá, por favor.' },
-        simples: { orig: 'お茶をください。', rom: 'Ocha o kudasai.', pt: 'Um chá, por favor.' },
-        comeco: { orig: 'すみません、…', rom: 'Sumimasen, …', pt: 'Com licença, …' },
-        pistaExtra: { orig: '…をください。', rom: '… o kudasai.', pt: '… por favor.' },
-        tons: {
-          casual: { orig: 'お茶ひとつちょうだい！', rom: 'Ocha hitotsu chōdai!', pt: 'Me vê um chá!' },
-          educado: { orig: 'お茶をひとつお願いできますか？', rom: 'Ocha o hitotsu onegai dekimasu ka?', pt: 'Poderia pedir um chá, por favor?' },
-          direto: { orig: 'お茶をください。', rom: 'Ocha o kudasai.', pt: 'Um chá, por favor.' },
-        },
-      },
-      de: {
-        normal: { orig: 'Ich möchte gern einen Kaffee, bitte.', rom: '', pt: 'Eu gostaria de um café, por favor.' },
-        simples: { orig: 'Einen Kaffee, bitte.', rom: '', pt: 'Um café, por favor.' },
-        comeco: { orig: 'Ich möchte…', rom: '', pt: 'Eu gostaria de…' },
-        pistaExtra: { orig: 'Ich möchte gern …, bitte.', rom: '', pt: 'Eu gostaria de …, por favor.' },
-        tons: {
-          casual: { orig: 'Ich nehme einen Kaffee, bitte!', rom: '', pt: 'Vou querer um café, por favor!' },
-          educado: { orig: 'Ich hätte gern einen Kaffee, bitte.', rom: '', pt: 'Eu gostaria de um café, por favor.' },
-          direto: { orig: 'Einen Kaffee, bitte.', rom: '', pt: 'Um café, por favor.' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Je voudrais un café, s’il vous plaît.', rom: '', pt: 'Eu gostaria de um café, por favor.' },
-        simples: { orig: 'Un café, s’il vous plaît.', rom: '', pt: 'Um café, por favor.' },
-        comeco: { orig: 'Je voudrais…', rom: '', pt: 'Eu gostaria de…' },
-        pistaExtra: { orig: 'Je voudrais …, s’il vous plaît.', rom: '', pt: 'Eu gostaria de …, por favor.' },
-        tons: {
-          casual: { orig: 'Je vais prendre un café, merci !', rom: '', pt: 'Vou querer um café, obrigado!' },
-          educado: { orig: 'Bonjour, je voudrais un café, s’il vous plaît.', rom: '', pt: 'Olá, eu gostaria de um café, por favor.' },
-          direto: { orig: 'Un café, s’il vous plaît.', rom: '', pt: 'Um café, por favor.' },
-        },
-      },
-      arz: {
-        normal: { orig: 'عايز كوباية شاي لو سمحت.', rom: 'ʿĀyez kubbāyet shāy law samaḥt.', pt: 'Quero um copo de chá, por favor.' },
-        simples: { orig: 'شاي لو سمحت.', rom: 'Shāy law samaḥt.', pt: 'Chá, por favor.' },
-        comeco: { orig: 'عايز…', rom: 'ʿĀyez…', pt: 'Quero…' },
-        pistaExtra: { orig: 'عايز … لو سمحت.', rom: 'ʿĀyez … law samaḥt.', pt: 'Quero …, por favor.' },
-        tons: {
-          casual: { orig: 'واحد شاي يا باشا!', rom: 'Wāḥed shāy ya bāsha!', pt: 'Um chá aí, chefia!' },
-          educado: { orig: 'لو سمحت، ممكن كوباية شاي؟', rom: 'Law samaḥt, momken kubbāyet shāy?', pt: 'Por favor, poderia trazer um copo de chá?' },
-          direto: { orig: 'شاي لو سمحت.', rom: 'Shāy law samaḥt.', pt: 'Chá, por favor.' },
-        },
-      },
-      ar: {
-        normal: { orig: 'أريد كوباً من الشاي من فضلك.', rom: 'Urīdu kūban mina sh-shāyi min faḍlik.', pt: 'Quero uma xícara de chá, por favor.' },
-        simples: { orig: 'شاياً من فضلك.', rom: 'Shāyan min faḍlik.', pt: 'Chá, por favor.' },
-        comeco: { orig: 'أريد…', rom: 'Urīdu…', pt: 'Quero…' },
-        pistaExtra: { orig: 'أريد … من فضلك.', rom: 'Urīdu … min faḍlik.', pt: 'Quero …, por favor.' },
-        tons: {
-          casual: { orig: 'كوب شاي من فضلك.', rom: 'Kūb shāy min faḍlik.', pt: 'Um chá, por favor.' },
-          educado: { orig: 'من فضلك، هل يمكنني الحصول على كوب شاي؟', rom: 'Min faḍlika, hal yumkinunī l-ḥuṣūlu ʿalā kūbi shāy?', pt: 'Por favor, poderia pedir uma xícara de chá?' },
-          direto: { orig: 'أريد شاياً.', rom: 'Urīdu shāyan.', pt: 'Quero chá.' },
-        },
-      },
-      en: {
-        normal: { orig: 'Could I get a cup of tea, please?', rom: '', pt: 'Posso pedir uma xícara de chá, por favor?' },
-        simples: { orig: 'A tea, please.', rom: '', pt: 'Um chá, por favor.' },
-        comeco: { orig: 'Could I get…', rom: '', pt: 'Posso pedir…' },
-        pistaExtra: { orig: 'Could I get …, please?', rom: '', pt: 'Posso pedir …, por favor?' },
-        tons: {
-          casual: { orig: 'Can I grab a tea, please?', rom: '', pt: 'Pode me ver um chá, por favor?' },
-          educado: { orig: 'Could I please have a cup of tea?', rom: '', pt: 'Poderia me trazer uma xícara de chá, por favor?' },
-          direto: { orig: 'A cup of tea, please.', rom: '', pt: 'Uma xícara de chá, por favor.' },
-        },
-      },
+      zh: { normal: ['我要一碗羊肉泡馍，不要辣的。', 'Wǒ yào yì wǎn yángròu pàomó, bú yào là de.'], simples: ['我要一碗泡馍。', 'Wǒ yào yì wǎn pàomó.'], comeco: ['我要…', 'Wǒ yào…'], pistaExtra: ['我要一个/一碗…', 'Wǒ yào yí gè / yì wǎn…'], tons: [['给我来一碗泡馍吧！', 'Gěi wǒ lái yì wǎn pàomó ba!'], ['你好，请问我要一碗泡馍。', 'Nǐ hǎo, qǐngwèn wǒ yào yì wǎn pàomó.'], ['一碗泡馍，不要辣。', 'Yì wǎn pàomó, bú yào là.']] },
+      ja: { normal: ['すみません、お茶をひとつお願いします。', 'Sumimasen, ocha o hitotsu onegai shimasu.', 'Com licença, um chá, por favor.'], simples: ['お茶をください。', 'Ocha o kudasai.', 'Um chá, por favor.'], comeco: ['すみません、…', 'Sumimasen, …', 'Com licença, …'], pistaExtra: ['…をください。', '… o kudasai.', '… por favor.'], tons: [['お茶ひとつちょうだい！', 'Ocha hitotsu chōdai!', 'Me vê um chá!'], ['お茶をひとつお願いできますか？', 'Ocha o hitotsu onegai dekimasu ka?', 'Poderia pedir um chá, por favor?'], ['お茶をください。', 'Ocha o kudasai.', 'Um chá, por favor.']] },
+      de: { normal: ['Ich möchte gern einen Kaffee, bitte.', '', 'Eu gostaria de um café, por favor.'], simples: ['Einen Kaffee, bitte.', '', 'Um café, por favor.'], comeco: ['Ich möchte…', '', 'Eu gostaria de…'], pistaExtra: ['Ich möchte gern …, bitte.', '', 'Eu gostaria de …, por favor.'], tons: [['Ich nehme einen Kaffee, bitte!', '', 'Vou querer um café, por favor!'], ['Ich hätte gern einen Kaffee, bitte.', '', 'Eu gostaria de um café, por favor.'], ['Einen Kaffee, bitte.', '', 'Um café, por favor.']] },
+      fr: { normal: ['Je voudrais un café, s’il vous plaît.', '', 'Eu gostaria de um café, por favor.'], simples: ['Un café, s’il vous plaît.', '', 'Um café, por favor.'], comeco: ['Je voudrais…', '', 'Eu gostaria de…'], pistaExtra: ['Je voudrais …, s’il vous plaît.', '', 'Eu gostaria de …, por favor.'], tons: [['Je vais prendre un café, merci !', '', 'Vou querer um café, obrigado!'], ['Bonjour, je voudrais un café, s’il vous plaît.', '', 'Olá, eu gostaria de um café, por favor.'], ['Un café, s’il vous plaît.', '', 'Um café, por favor.']] },
+      arz: { normal: ['عايز كوباية شاي لو سمحت.', 'ʿĀyez kubbāyet shāy law samaḥt.', 'Quero um copo de chá, por favor.'], simples: ['شاي لو سمحت.', 'Shāy law samaḥt.', 'Chá, por favor.'], comeco: ['عايز…', 'ʿĀyez…', 'Quero…'], pistaExtra: ['عايز … لو سمحت.', 'ʿĀyez … law samaḥt.', 'Quero …, por favor.'], tons: [['واحد شاي يا باشا!', 'Wāḥed shāy ya bāsha!', 'Um chá aí, chefia!'], ['لو سمحت، ممكن كوباية شاي؟', 'Law samaḥt, momken kubbāyet shāy?', 'Por favor, poderia trazer um copo de chá?'], ['شاي لو سمحت.', 'Shāy law samaḥt.', 'Chá, por favor.']] },
+      ar: { normal: ['أريد كوباً من الشاي من فضلك.', 'Urīdu kūban mina sh-shāyi min faḍlik.', 'Quero uma xícara de chá, por favor.'], simples: ['شاياً من فضلك.', 'Shāyan min faḍlik.', 'Chá, por favor.'], comeco: ['أريد…', 'Urīdu…', 'Quero…'], pistaExtra: ['أريد … من فضلك.', 'Urīdu … min faḍlik.', 'Quero …, por favor.'], tons: [['كوب شاي من فضلك.', 'Kūb shāy min faḍlik.', 'Um chá, por favor.'], ['من فضلك، هل يمكنني الحصول على كوب شاي؟', 'Min faḍlika, hal yumkinunī l-ḥuṣūlu ʿalā kūbi shāy?', 'Por favor, poderia pedir uma xícara de chá?'], ['أريد شاياً.', 'Urīdu shāyan.', 'Quero chá.']] },
+      en: { normal: ['Could I get a cup of tea, please?', '', 'Posso pedir uma xícara de chá, por favor?'], simples: ['A tea, please.', '', 'Um chá, por favor.'], comeco: ['Could I get…', '', 'Posso pedir…'], pistaExtra: ['Could I get …, please?', '', 'Posso pedir …, por favor?'], tons: [['Can I grab a tea, please?', '', 'Pode me ver um chá, por favor?'], ['Could I please have a cup of tea?', '', 'Poderia me trazer uma xícara de chá, por favor?'], ['A cup of tea, please.', '', 'Uma xícara de chá, por favor.']] },
     },
   },
   {
-    id: 'agradecer',
-    chaves: ['obrigado', 'obrigada', 'valeu', 'agradeço', 'thank', 'thanks', 'gracias', 'merci', 'danke'],
-    frases: ['muito obrigado', 'muito obrigada', 'thank you', 'obrigado'],
-    minHits: 1,
-    dicaPt: 'Agradeça de forma natural para encerrar ou responder ao gesto.',
+    id: 'agradecer', chaves: ['obrigado', 'obrigada', 'valeu', 'agradeço', 'thank', 'thanks', 'gracias', 'merci', 'danke'],
+    frases: ['muito obrigado', 'muito obrigada', 'thank you', 'obrigado'], minHits: 1, dicaPt: 'Agradeça de forma natural para encerrar ou responder ao gesto.',
+    pt: { normal: 'Muito obrigado a você!', simples: 'Obrigado!', comeco: 'Obrigado…', pistaExtra: 'Muito obrigado mesmo!', casual: 'Valeu!', educado: 'Muito obrigado!', direto: 'Obrigado!' },
     porIdioma: {
-      zh: {
-        normal: { orig: '非常感谢你！', rom: 'Fēicháng gǎnxiè nǐ!', pt: 'Muito obrigado a você!' },
-        simples: { orig: '谢谢你！', rom: 'Xièxie nǐ!', pt: 'Obrigado!' },
-        comeco: { orig: '谢谢…', rom: 'Xièxie…', pt: 'Obrigado…' },
-        pistaExtra: { orig: '太谢谢你了！', rom: 'Tài xièxie nǐ le!', pt: 'Muito obrigado mesmo!' },
-        tons: {
-          casual: { orig: '谢啦！', rom: 'Xiè la!', pt: 'Valeu!' },
-          educado: { orig: '非常感谢您！', rom: 'Fēicháng gǎnxiè nín!', pt: 'Muito obrigado!' },
-          direto: { orig: '谢谢！', rom: 'Xièxie!', pt: 'Obrigado!' },
-        },
-      },
-      ja: {
-        normal: { orig: 'ありがとうございます！', rom: 'Arigatō gozaimasu!', pt: 'Muito obrigado!' },
-        simples: { orig: 'ありがとう！', rom: 'Arigatō!', pt: 'Obrigado!' },
-        comeco: { orig: 'ありがとう…', rom: 'Arigatō…', pt: 'Obrigado…' },
-        pistaExtra: { orig: '本当にありがとう…！', rom: 'Hontō ni arigatō…!', pt: 'Muito obrigado mesmo…!' },
-        tons: {
-          casual: { orig: 'ありがとう！', rom: 'Arigatō!', pt: 'Valeu!' },
-          educado: { orig: '本当にありがとうございます。', rom: 'Hontō ni arigatō gozaimasu.', pt: 'Muito obrigado mesmo.' },
-          direto: { orig: 'ありがとうございます。', rom: 'Arigatō gozaimasu.', pt: 'Obrigado.' },
-        },
-      },
-      de: {
-        normal: { orig: 'Vielen Dank für deine Hilfe!', rom: '', pt: 'Muito obrigado pela sua ajuda!' },
-        simples: { orig: 'Vielen Dank!', rom: '', pt: 'Muito obrigado!' },
-        comeco: { orig: 'Vielen Dank…', rom: '', pt: 'Muito obrigado…' },
-        pistaExtra: { orig: 'Vielen Dank für…!', rom: '', pt: 'Muito obrigado por…!' },
-        tons: {
-          casual: { orig: 'Danke dir!', rom: '', pt: 'Valeu!' },
-          educado: { orig: 'Herzlichen Dank!', rom: '', pt: 'Muitíssimo obrigado!' },
-          direto: { orig: 'Danke!', rom: '', pt: 'Obrigado!' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Merci beaucoup pour ton aide !', rom: '', pt: 'Muito obrigado pela sua ajuda!' },
-        simples: { orig: 'Merci beaucoup !', rom: '', pt: 'Muito obrigado!' },
-        comeco: { orig: 'Merci…', rom: '', pt: 'Obrigado…' },
-        pistaExtra: { orig: 'Merci beaucoup pour… !', rom: '', pt: 'Muito obrigado por…!' },
-        tons: {
-          casual: { orig: 'Merci trop !', rom: '', pt: 'Valeu demais!' },
-          educado: { orig: 'Je vous remercie beaucoup.', rom: '', pt: 'Agradeço-lhe muito.' },
-          direto: { orig: 'Merci !', rom: '', pt: 'Obrigado!' },
-        },
-      },
-      arz: {
-        normal: { orig: 'شكراً جزيلاً على مساعدتك!', rom: 'Shukran gazīlan ʿala musāʿadtek!', pt: 'Muito obrigado pela sua ajuda!' },
-        simples: { orig: 'شكراً أوي!', rom: 'Shukran awi!', pt: 'Muito obrigado!' },
-        comeco: { orig: 'شكراً…', rom: 'Shukran…', pt: 'Obrigado…' },
-        pistaExtra: { orig: 'شكراً أوي على…!', rom: 'Shukran awi ʿala…!', pt: 'Muito obrigado por…!' },
-        tons: {
-          casual: { orig: 'تسلمي، شكراً أوي!', rom: 'Teslami, shukran awi!', pt: 'Valeu demais!' },
-          educado: { orig: 'متشكر جداً لحضرتك.', rom: 'Motashakker geddan le-ḥaḍretek.', pt: 'Muito obrigado ao senhor/à senhora.' },
-          direto: { orig: 'شكراً!', rom: 'Shukran!', pt: 'Obrigado!' },
-        },
-      },
-      ar: {
-        normal: { orig: 'شكراً جزيلاً على مساعدتك!', rom: 'Shukran jazīlan ʿalā musāʿadatik!', pt: 'Muito obrigado pela sua ajuda!' },
-        simples: { orig: 'شكراً جزيلاً!', rom: 'Shukran jazīlan!', pt: 'Muito obrigado!' },
-        comeco: { orig: 'شكراً…', rom: 'Shukran…', pt: 'Obrigado…' },
-        pistaExtra: { orig: 'شكراً جزيلاً على…!', rom: 'Shukran jazīlan ʿalā…!', pt: 'Muito obrigado por…!' },
-        tons: {
-          casual: { orig: 'شكراً لك!', rom: 'Shukran lak!', pt: 'Obrigado!' },
-          educado: { orig: 'أشكرك شكراً جزيلاً.', rom: 'Ashkuruka shukran jazīlan.', pt: 'Agradeço muito.' },
-          direto: { orig: 'شكراً.', rom: 'Shukran.', pt: 'Obrigado.' },
-        },
-      },
-      en: {
-        normal: { orig: 'Thank you so much for your help!', rom: '', pt: 'Muito obrigado pela sua ajuda!' },
-        simples: { orig: 'Thank you so much!', rom: '', pt: 'Muito obrigado!' },
-        comeco: { orig: 'Thanks so much…', rom: '', pt: 'Muito obrigado…' },
-        pistaExtra: { orig: 'Thank you so much for…!', rom: '', pt: 'Muito obrigado por…!' },
-        tons: {
-          casual: { orig: 'Cheers, thanks a million!', rom: '', pt: 'Valeu demais!' },
-          educado: { orig: 'Thank you very much indeed.', rom: '', pt: 'Muitíssimo obrigado.' },
-          direto: { orig: 'Thanks!', rom: '', pt: 'Obrigado!' },
-        },
-      },
+      zh: { normal: ['非常感谢你！', 'Fēicháng gǎnxiè nǐ!'], simples: ['谢谢你！', 'Xièxie nǐ!'], comeco: ['谢谢…', 'Xièxie…'], pistaExtra: ['太谢谢你了！', 'Tài xièxie nǐ le!'], tons: [['谢啦！', 'Xiè la!'], ['非常感谢您！', 'Fēicháng gǎnxiè nín!'], ['谢谢！', 'Xièxie!']] },
+      ja: { normal: ['ありがとうございます！', 'Arigatō gozaimasu!'], simples: ['ありがとう！', 'Arigatō!'], comeco: ['ありがとう…', 'Arigatō…'], pistaExtra: ['本当にありがとう…！', 'Hontō ni arigatō…!'], tons: [['ありがとう！', 'Arigatō!'], ['本当にありがとうございます。', 'Hontō ni arigatō gozaimasu.'], ['ありがとうございます。', 'Arigatō gozaimasu.']] },
+      de: { normal: 'Vielen Dank für deine Hilfe!', simples: 'Vielen Dank!', comeco: 'Vielen Dank…', pistaExtra: 'Vielen Dank für…!', tons: ['Danke dir!', 'Herzlichen Dank!', 'Danke!'] },
+      fr: { normal: 'Merci beaucoup pour ton aide !', simples: 'Merci beaucoup !', comeco: 'Merci…', pistaExtra: 'Merci beaucoup pour… !', tons: ['Merci trop !', 'Je vous remercie beaucoup.', 'Merci !'] },
+      arz: { normal: ['شكراً جزيلاً على مساعدتك!', 'Shukran gazīlan ʿala musāʿadtek!'], simples: ['شكراً أوي!', 'Shukran awi!'], comeco: ['شكراً…', 'Shukran…'], pistaExtra: ['شكراً أوي على…!', 'Shukran awi ʿala…!'], tons: [['تسلمي، شكراً أوي!', 'Teslami, shukran awi!'], ['متشكر جداً لحضرتك.', 'Motashakker geddan le-ḥaḍretek.'], ['شكراً!', 'Shukran!']] },
+      ar: { normal: ['شكراً جزيلاً على مساعدتك!', 'Shukran jazīlan ʿalā musāʿadatik!'], simples: ['شكراً جزيلاً!', 'Shukran jazīlan!'], comeco: ['شكراً…', 'Shukran…'], pistaExtra: ['شكراً جزيلاً على…!', 'Shukran jazīlan ʿalā…!'], tons: [['شكراً لك!', 'Shukran lak!'], ['أشكرك شكراً جزيلاً.', 'Ashkuruka shukran jazīlan.'], ['شكراً.', 'Shukran.']] },
+      en: { normal: 'Thank you so much for your help!', simples: 'Thank you so much!', comeco: 'Thanks so much…', pistaExtra: 'Thank you so much for…!', tons: ['Cheers, thanks a million!', 'Thank you very much indeed.', 'Thanks!'] },
     },
   },
   {
-    id: 'saudar_apresentar',
-    chaves: ['ola', 'oi', 'bom', 'dia', 'nome', 'chamo', 'brasil', 'hello', 'hi', 'name', 'brazil'],
-    frases: ['meu nome e', 'sou do brasil', 'bom dia', 'hello my name is'],
-    minHits: 2,
-    dicaPt: 'Cumprimente primeiro e depois diga de onde você vem ou seu nome.',
+    id: 'saudar_apresentar', chaves: ['ola', 'oi', 'bom', 'dia', 'nome', 'chamo', 'brasil', 'hello', 'hi', 'name', 'brazil'],
+    frases: ['meu nome e', 'sou do brasil', 'bom dia', 'hello my name is'], minHits: 2, dicaPt: 'Cumprimente primeiro e depois diga de onde você vem ou seu nome.',
+    pt: { normal: 'Olá! Eu vim do Brasil.', simples: 'Olá! Eu sou brasileiro.', comeco: 'Olá! Eu sou…', pistaExtra: 'Olá! Eu venho de…', casual: 'Oi! Vim do Brasil!', educado: 'Olá! Muito prazer, sou brasileiro.', direto: 'Olá, sou brasileiro.' },
     porIdioma: {
-      zh: {
-        normal: { orig: '你好！我是从巴西来的。', rom: 'Nǐ hǎo! Wǒ shì cóng Bāxī lái de.', pt: 'Olá! Eu vim do Brasil.' },
-        simples: { orig: '你好！我是巴西人。', rom: 'Nǐ hǎo! Wǒ shì Bāxī rén.', pt: 'Olá! Eu sou brasileiro.' },
-        comeco: { orig: '你好！我是…', rom: 'Nǐ hǎo! Wǒ shì…', pt: 'Olá! Eu sou…' },
-        pistaExtra: { orig: '你好！我从…来。', rom: 'Nǐ hǎo! Wǒ cóng … lái.', pt: 'Olá! Eu venho de…' },
-        tons: {
-          casual: { orig: '嗨！我从巴西来的！', rom: 'Hāi! Wǒ cóng Bāxī lái de!', pt: 'Oi! Vim do Brasil!' },
-          educado: { orig: '您好！很高兴认识您，我是巴西人。', rom: 'Nín hǎo! Hěn gāoxìng rènshi nín, wǒ shì Bāxī rén.', pt: 'Olá! Muito prazer, sou brasileiro.' },
-          direto: { orig: '你好，我是巴西人。', rom: 'Nǐ hǎo, wǒ shì Bāxī rén.', pt: 'Olá, sou brasileiro.' },
-        },
-      },
-      ja: {
-        normal: { orig: 'こんにちは！ブラジルから来ました。', rom: 'Konnichiwa! Burajiru kara kimashita.', pt: 'Olá! Vim do Brasil.' },
-        simples: { orig: 'こんにちは！ブラジル人です。', rom: 'Konnichiwa! Burajirujin desu.', pt: 'Olá! Sou brasileiro.' },
-        comeco: { orig: 'こんにちは！わたしは…', rom: 'Konnichiwa! Watashi wa…', pt: 'Olá! Eu sou…' },
-        pistaExtra: { orig: 'こんにちは！…から来ました。', rom: 'Konnichiwa! … kara kimashita.', pt: 'Olá! Vim de…' },
-        tons: {
-          casual: { orig: 'こんにちは！ブラジルから来たよ！', rom: 'Konnichiwa! Burajiru kara kita yo!', pt: 'Oi! Vim do Brasil!' },
-          educado: { orig: 'はじめまして。ブラジルから参りました。', rom: 'Hajimemashite. Burajiru kara mairimashita.', pt: 'Muito prazer. Vim do Brasil.' },
-          direto: { orig: 'ブラジルから来ました。', rom: 'Burajiru kara kimashita.', pt: 'Vim do Brasil.' },
-        },
-      },
-      de: {
-        normal: { orig: 'Hallo! Ich komme aus Brasilien.', rom: '', pt: 'Olá! Eu venho do Brasil.' },
-        simples: { orig: 'Hallo! Ich bin aus Brasilien.', rom: '', pt: 'Olá! Sou do Brasil.' },
-        comeco: { orig: 'Hallo! Ich komme…', rom: '', pt: 'Olá! Eu venho…' },
-        pistaExtra: { orig: 'Hallo! Ich komme aus…', rom: '', pt: 'Olá! Eu venho de…' },
-        tons: {
-          casual: { orig: 'Hi! Ich bin aus Brasilien!', rom: '', pt: 'Oi! Sou do Brasil!' },
-          educado: { orig: 'Guten Tag! Ich komme aus Brasilien, freut mich.', rom: '', pt: 'Bom dia! Venho do Brasil, prazer.' },
-          direto: { orig: 'Hallo, ich komme aus Brasilien.', rom: '', pt: 'Olá, venho do Brasil.' },
-        },
-      },
-      fr: {
-        normal: { orig: 'Bonjour ! Je viens du Brésil.', rom: '', pt: 'Olá! Eu venho do Brasil.' },
-        simples: { orig: 'Bonjour ! Je suis brésilien.', rom: '', pt: 'Olá! Sou brasileiro.' },
-        comeco: { orig: 'Bonjour ! Je viens…', rom: '', pt: 'Olá! Eu venho…' },
-        pistaExtra: { orig: 'Bonjour ! Je viens de…', rom: '', pt: 'Olá! Eu venho de…' },
-        tons: {
-          casual: { orig: 'Salut ! Moi je viens du Brésil !', rom: '', pt: 'Oi! Eu venho do Brasil!' },
-          educado: { orig: 'Bonjour, enchanté ! Je viens du Brésil.', rom: '', pt: 'Olá, prazer! Venho do Brasil.' },
-          direto: { orig: 'Bonjour, je viens du Brésil.', rom: '', pt: 'Olá, venho do Brasil.' },
-        },
-      },
-      arz: {
-        normal: { orig: 'أهلاً! أنا من البرازيل.', rom: 'Ahlan! Ana men el-Barāzīl.', pt: 'Olá! Eu sou do Brasil.' },
-        simples: { orig: 'أهلاً! أنا برازيلي.', rom: 'Ahlan! Ana Barāzīli.', pt: 'Olá! Sou brasileiro.' },
-        comeco: { orig: 'أهلاً! أنا…', rom: 'Ahlan! Ana…', pt: 'Olá! Eu sou…' },
-        pistaExtra: { orig: 'أهلاً! أنا من…', rom: 'Ahlan! Ana men…', pt: 'Olá! Eu sou de…' },
-        tons: {
-          casual: { orig: 'أهلاً! أنا جاي من البرازيل!', rom: 'Ahlan! Ana gāy men el-Barāzīl!', pt: 'Oi! Vim do Brasil!' },
-          educado: { orig: 'أهلاً وسهلاً! تشرفنا، أنا من البرازيل.', rom: 'Ahlan wa sahlan! Tasharrafna, ana men el-Barāzīl.', pt: 'Olá! Prazer em conhecer, sou do Brasil.' },
-          direto: { orig: 'أهلاً، أنا من البرازيل.', rom: 'Ahlan, ana men el-Barāzīl.', pt: 'Olá, sou do Brasil.' },
-        },
-      },
-      ar: {
-        normal: { orig: 'مرحباً! أنا من البرازيل.', rom: 'Marḥaban! Anā mina l-Barāzīl.', pt: 'Olá! Eu sou do Brasil.' },
-        simples: { orig: 'مرحباً! أنا برازيلي.', rom: 'Marḥaban! Anā Barāzīlī.', pt: 'Olá! Sou brasileiro.' },
-        comeco: { orig: 'مرحباً! أنا…', rom: 'Marḥaban! Anā…', pt: 'Olá! Eu sou…' },
-        pistaExtra: { orig: 'مرحباً! أنا من…', rom: 'Marḥaban! Anā min…', pt: 'Olá! Eu sou de…' },
-        tons: {
-          casual: { orig: 'مرحباً! أنا من البرازيل.', rom: 'Marḥaban! Anā mina l-Barāzīl.', pt: 'Olá! Sou do Brasil.' },
-          educado: { orig: 'مرحباً، تشرّفت بمعرفتك! أنا من البرازيل.', rom: 'Marḥaban, tasharraftu bi-maʿrifatik! Anā mina l-Barāzīl.', pt: 'Olá, prazer em conhecê-lo! Sou do Brasil.' },
-          direto: { orig: 'أنا من البرازيل.', rom: 'Anā mina l-Barāzīl.', pt: 'Sou do Brasil.' },
-        },
-      },
-      en: {
-        normal: { orig: 'Hi! I’m from Brazil.', rom: '', pt: 'Oi! Eu sou do Brasil.' },
-        simples: { orig: 'Hello! I am from Brazil.', rom: '', pt: 'Olá! Sou do Brasil.' },
-        comeco: { orig: 'Hi! I’m from…', rom: '', pt: 'Oi! Sou de…' },
-        pistaExtra: { orig: 'Hi! Nice to meet you, I’m…', rom: '', pt: 'Oi! Prazer, eu sou…' },
-        tons: {
-          casual: { orig: 'Hey! I’m from Brazil!', rom: '', pt: 'Ei! Sou do Brasil!' },
-          educado: { orig: 'Hello, pleased to meet you! I’m from Brazil.', rom: '', pt: 'Olá, prazer em conhecê-lo! Sou do Brasil.' },
-          direto: { orig: 'Hi, I’m from Brazil.', rom: '', pt: 'Oi, sou do Brasil.' },
-        },
-      },
+      zh: { normal: ['你好！我是从巴西来的。', 'Nǐ hǎo! Wǒ shì cóng Bāxī lái de.'], simples: ['你好！我是巴西人。', 'Nǐ hǎo! Wǒ shì Bāxī rén.'], comeco: ['你好！我是…', 'Nǐ hǎo! Wǒ shì…'], pistaExtra: ['你好！我从…来。', 'Nǐ hǎo! Wǒ cóng … lái.'], tons: [['嗨！我从巴西来的！', 'Hāi! Wǒ cóng Bāxī lái de!'], ['您好！很高兴认识您，我是巴西人。', 'Nín hǎo! Hěn gāoxìng rènshi nín, wǒ shì Bāxī rén.'], ['你好，我是巴西人。', 'Nǐ hǎo, wǒ shì Bāxī rén.']] },
+      ja: { normal: ['こんにちは！ブラジルから来ました。', 'Konnichiwa! Burajiru kara kimashita.'], simples: ['こんにちは！ブラジル人です。', 'Konnichiwa! Burajirujin desu.'], comeco: ['こんにちは！わたしは…', 'Konnichiwa! Watashi wa…'], pistaExtra: ['こんにちは！…から来ました。', 'Konnichiwa! … kara kimashita.'], tons: [['こんにちは！ブラジルから来たよ！', 'Konnichiwa! Burajiru kara kita yo!'], ['はじめまして。ブラジルから参りました。', 'Hajimemashite. Burajiru kara mairimashita.'], ['ブラジルから来ました。', 'Burajiru kara kimashita.']] },
+      de: { normal: 'Hallo! Ich komme aus Brasilien.', simples: 'Hallo! Ich bin aus Brasilien.', comeco: 'Hallo! Ich komme…', pistaExtra: 'Hallo! Ich komme aus…', tons: ['Hi! Ich bin aus Brasilien!', 'Guten Tag! Ich komme aus Brasilien, freut mich.', 'Hallo, ich komme aus Brasilien.'] },
+      fr: { normal: 'Bonjour ! Je viens du Brésil.', simples: 'Bonjour ! Je suis brésilien.', comeco: 'Bonjour ! Je viens…', pistaExtra: 'Bonjour ! Je viens de…', tons: ['Salut ! Moi je viens du Brésil !', 'Bonjour, enchanté ! Je viens du Brésil.', 'Bonjour, je viens du Brésil.'] },
+      arz: { normal: ['أهلاً! أنا من البرازيل.', 'Ahlan! Ana men el-Barāzīl.'], simples: ['أهلاً! أنا برازيلي.', 'Ahlan! Ana Barāzīli.'], comeco: ['أهلاً! أنا…', 'Ahlan! Ana…'], pistaExtra: ['أهلاً! أنا من…', 'Ahlan! Ana men…'], tons: [['أهلاً! أنا جاي من البرازيل!', 'Ahlan! Ana gāy men el-Barāzīl!'], ['أهلاً وسهلاً! تشرفنا، أنا من البرازيل.', 'Ahlan wa sahlan! Tasharrafna, ana men el-Barāzīl.'], ['أهلاً، أنا من البرازيل.', 'Ahlan, ana men el-Barāzīl.']] },
+      ar: { normal: ['مرحباً! أنا من البرازيل.', 'Marḥaban! Anā mina l-Barāzīl.'], simples: ['مرحباً! أنا برازيلي.', 'Marḥaban! Anā Barāzīlī.'], comeco: ['مرحباً! أنا…', 'Marḥaban! Anā…'], pistaExtra: ['مرحباً! أنا من…', 'Marḥaban! Anā min…'], tons: [['مرحباً! أنا من البرازيل.', 'Marḥaban! Anā mina l-Barāzīl.'], ['مرحباً، تشرّفت بمعرفتك! أنا من البرازيل.', 'Marḥaban, tasharraftu bi-maʿrifatik! Anā mina l-Barāzīl.'], ['أنا من البرازيل.', 'Anā mina l-Barāzīl.']] },
+      en: { normal: 'Hi! I’m from Brazil.', simples: 'Hello! I am from Brazil.', comeco: 'Hi! I’m from…', pistaExtra: 'Hi! Nice to meet you, I’m…', tons: ['Hey! I’m from Brazil!', 'Hello, pleased to meet you! I’m from Brazil.', 'Hi, I’m from Brazil.'] },
     },
   },
 ]
@@ -2213,7 +1068,7 @@ function buscarTermoGlossario(consulta: string, lang: string, contexto?: Context
   // 1. Glossário multilíngue curado
   for (const t of GLOSSARIO_LACUNAS) {
     let score = 0
-    const formaAlvo = t.formas[langSup]
+    const formaAlvo = desdobrarFala(t.formas[langSup], t.pt)
     const romCompact = normalizarZh(formaAlvo.rom)
     for (const c of t.chaves) {
       const cNorm = semDiacriticos(c.toLowerCase())
@@ -2335,7 +1190,7 @@ export function traduzirLocal(pedido: PedidoTraducao): ResultadoTraducao {
   // 1. Casa intenção completa (cobre Xi'an / Torre do Tambor e atos cotidianos nos 7 idiomas)
   const intencao = casarIntencaoLocal(original)
   if (intencao) {
-    const pacote = intencao.porIdioma[langSup]
+    const pacote = pacoteIntencao(intencao, langSup)
     let escolhida: Fala
     if (simplificar) {
       escolhida = pacote.simples
@@ -2818,7 +1673,7 @@ export function faltaPalavraLocal(
     if (/(?:喜欢|foto|拍照|鼓楼|写真|photo|bild|صورة|好き|aime|like|mag)/i.test(contextoTexto)) {
       encontrados = ['tirar_fotos', 'torre_do_tambor', 'a_noite']
         .map(id => GLOSSARIO_LACUNAS.find(t => t.id === id)!)
-        .map(t => ({ fala: normalizarFalaParaIdioma(t.formas[langSup], langSup), notaPt: t.notaPt }))
+        .map(t => ({ fala: normalizarFalaParaIdioma(desdobrarFala(t.formas[langSup], t.pt), langSup), notaPt: t.notaPt }))
     } else if (opts.contexto?.ficha?.objetos.length) {
       encontrados = opts.contexto.ficha.objetos.slice(0, 3).map(o => ({
         fala: normalizarFalaParaIdioma({ orig: o.orig, rom: o.rom, pt: o.pt }, langSup),
@@ -2826,7 +1681,7 @@ export function faltaPalavraLocal(
       }))
     } else {
       encontrados = GLOSSARIO_LACUNAS.slice(0, 3).map(t => ({
-        fala: normalizarFalaParaIdioma(t.formas[langSup], langSup),
+        fala: normalizarFalaParaIdioma(desdobrarFala(t.formas[langSup], t.pt), langSup),
         notaPt: t.notaPt,
       }))
     }
@@ -2884,7 +1739,7 @@ export function comecoLocal(
       ? INTENCOES_LOCAIS.find(i => i.id === 'mostrar_ponto_foto')!
       : INTENCOES_LOCAIS.find(i => i.id === 'mostrar_ponto_foto')!)
 
-  const pacote = intencao.porIdioma[langSup]
+  const pacote = pacoteIntencao(intencao, langSup)
   const comeco = normalizarFalaParaIdioma(pacote.comeco, langSup)
   const pistaExtra = normalizarFalaParaIdioma(pacote.pistaExtra, langSup)
   const fraseBase = nivel === 'A1'
@@ -3128,7 +1983,7 @@ function adaptarMemoriaParaSituacao(
   // Outras adaptações a partir da intenção da consulta
   const intent = casarIntencaoLocal(consulta)
   if (intent) {
-    const adaptacao = normalizarFalaParaIdioma(intent.porIdioma[lang].simples, lang)
+    const adaptacao = normalizarFalaParaIdioma(pacoteIntencao(intent, lang).simples, lang)
     return {
       adaptacao,
       comoAdaptarPt: `Você já encontrou algo parecido com ${quemLembrado} (${cand.onde}, ${quando}): "${cand.trechoOriginal}". Reaproveite a mesma base mudando só o tema para esta situação.`,
@@ -3136,7 +1991,7 @@ function adaptarMemoriaParaSituacao(
   }
 
   if (sobreGosto) {
-    const base = INTENCOES_LOCAIS.find(i => i.id === 'gostar_tirar_fotos')!.porIdioma[lang].simples
+    const base = pacoteIntencao(INTENCOES_LOCAIS.find(i => i.id === 'gostar_tirar_fotos')!, lang).simples
     return {
       adaptacao: normalizarFalaParaIdioma(base, lang),
       comoAdaptarPt: `Reaproveite a expressão de gosto que você já viu com ${quemLembrado} (${cand.onde}, ${quando}): "${cand.trechoOriginal}".`,
@@ -3414,11 +2269,7 @@ export function buscarMemoriaReal(
   }
 }
 
-const STOPWORDS_BUSCA = new Set([
-  'para', 'com', 'que', 'uma', 'uns', 'umas', 'por', 'das', 'dos', 'pelo', 'pela', 'como', 'essa', 'esse',
-  'esta', 'este', 'aqui', 'voce', 'dela', 'dele', 'the', 'and', 'for', 'pedir', 'dizer', 'falar', 'responder',
-  'perguntar', 'contar', 'usar', 'fazer', 'algo', 'sobre', 'mais', 'muito', 'nao', 'sim', 'quero', 'queria',
-])
+const STOPWORDS_BUSCA = new Set('para com que uma uns umas por das dos pelo pela como essa esse esta este aqui voce dela dele the and for pedir dizer falar responder perguntar contar usar fazer algo sobre mais muito nao sim quero queria'.split(' '))
 
 function contarSobreposicaoNativa(a: string, b: string): number {
   const charsA = new Set([...a].filter(c => RE_HAN.test(c) || RE_KANA.test(c) || RE_ARABE.test(c)))
@@ -3838,7 +2689,7 @@ export function avaliarNaturalidadeLocal(
   // 2. Busca intenção próxima para gerar alternativas de tom coerentes com o sentido da frase
   const intencao = casarIntencaoPorAlvo(original, langSup) ?? casarIntencaoLocal(original)
   const tonsBase: Record<TomResposta, Fala> = intencao
-    ? intencao.porIdioma[langSup].tons
+    ? pacoteIntencao(intencao, langSup).tons
     : gerarTonsParaFrase(original, langSup)
 
   const recomendada = corrigida
@@ -3870,7 +2721,7 @@ function casarIntencaoPorAlvo(frase: string, lang: IdiomaSuportado): IntencaoLoc
   const norm = normalizarParaIdioma(lang, frase)
   if (!norm) return null
   for (const intent of INTENCOES_LOCAIS) {
-    const p = intent.porIdioma[lang]
+    const p = pacoteIntencao(intent, lang)
     const amostras = [p.normal.orig, p.simples.orig, p.tons.casual.orig, p.tons.educado.orig, p.tons.direto.orig]
     if (amostras.some(a => {
       const an = normalizarParaIdioma(lang, a)
