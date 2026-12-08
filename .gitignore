@@ -3,3 +3,17 @@ dist
 videos/*.webm
 dist-server
 public/voz/manifest.json
+dist-apple
+apple/WebBundles
+apple/Local.xcconfig
+apple/build
+*.ipa
+*.xcarchive
+*.app
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.pem
+*.key

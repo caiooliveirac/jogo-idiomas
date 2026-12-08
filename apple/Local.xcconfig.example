@@ -1,0 +1,4 @@
+// Copie este arquivo para apple/Local.xcconfig (nunca commite Local.xcconfig).
+// Preencha apenas localmente se precisar sobrescrever o Team ID ou o prefixo de Bundle ID.
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = br.com.mnrs.idiomas.jogo

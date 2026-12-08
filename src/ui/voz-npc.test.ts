@@ -125,4 +125,25 @@ describe('voz dos moradores no aparelho', () => {
       expect(fonte.includes('speechSynthesis') || fonte.includes('SpeechSynthesisUtterance'), arquivo).toBe(false)
     }
   })
+
+  it('sem rede (navigator.onLine === false) com o fetch do navegador: nenhuma chamada sai e segue em texto', async () => {
+    const chamadas: string[] = []
+    const original = globalThis.fetch
+    globalThis.fetch = (async (u: string) => { chamadas.push(String(u)); return new Promise(() => {}) }) as typeof fetch
+    const nav = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
+    Object.defineProperty(globalThis, 'navigator', { value: { onLine: false }, configurable: true })
+    try {
+      const au = audioFalso()
+      const voz = criarVozNpc({ novoAudio: () => au.a, mudo: () => false })
+      let fim: boolean | null = null
+      await voz.falar(['/jogo/api/conversa/voz?i=0'], { aoAcabar: i => { fim = i } })
+      expect(chamadas).toEqual([])
+      expect(au.tocados).toEqual([])
+      expect(fim).toBe(false)
+    } finally {
+      globalThis.fetch = original
+      if (nav) Object.defineProperty(globalThis, 'navigator', nav)
+      else delete (globalThis as { navigator?: unknown }).navigator
+    }
+  })
 })

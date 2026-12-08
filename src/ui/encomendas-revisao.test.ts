@@ -83,8 +83,8 @@ const scenarios = [
 
 describe.each(scenarios)('revisão adversarial: $order.id', ({ order, clue, detail, correction }) => {
   it('percorre as duas variantes pela praça, callbacks, trem e save; fixa posições e recompensa única', () => {
-    let raw: string | null = null
-    const storage = memoryStorage(false, () => ({ getItem: () => raw, setItem: (_, value) => { raw = value } }))
+    const dados = new Map<string, string>()
+    const storage = memoryStorage(false, () => ({ getItem: k => dados.get(k) ?? null, setItem: (k, value) => { dados.set(k, value) } }))
     let mem = storage.load()
     let g = game(order.cluePoint.cityId, 'B1', mem)
     let panel = new Panel()

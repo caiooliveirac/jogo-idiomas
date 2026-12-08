@@ -17,10 +17,13 @@ import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type Fa
 import { avisoSemVoz, type VozNpc } from './voz-npc.ts'
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
+import { lerAmbienteApp } from './app-ambiente.ts'
+import { gravarDadoLocal, valorValido, type PonteDadosLocais } from './dados-locais.ts'
 
-const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
-const CHAVE_CONTINUA = 'jogo-idiomas:conversa-continua'
-const API = '/jogo/api'
+const CHAVE_CAMADAS = 'jogo-idiomas:camadas' as const
+const CHAVE_CONTINUA = 'jogo-idiomas:conversa-continua' as const
+/** Tempo máximo de espera do servidor (#657): sem internet, a conversa cai no motor local em vez de travar. */
+export const TIMEOUT_CONVERSA_MS = 5000
 
 export interface Camadas { orig: boolean; rom: boolean; pt: boolean }
 
@@ -47,6 +50,14 @@ export interface DepsConversaLivre {
   conta: Conta
   armazenamento?: Pick<Storage, 'getItem' | 'setItem'>
   fetch?: typeof fetch
+  /** Base da API (padrão: a do ambiente, `/jogo/api` na web; o app Apple pode injetar outra). */
+  apiBase?: string
+  /** Espera máxima de cada chamada ao servidor; estourou, segue local. Padrão `TIMEOUT_CONVERSA_MS`. */
+  timeoutMs?: number
+  /** Diz se o aparelho está sem rede (padrão: `navigator.onLine === false`, só com o fetch do navegador). */
+  semRede?(): boolean
+  /** Ponte de espelho nativo (teste); padrão: a do WKWebView, se houver. */
+  ponteDados?: PonteDadosLocais | null
   /** reconhecimento de voz do navegador (padrão) ou fábrica de teste; `null` desliga o 🎤 */
   fabricaVoz?: FabricaReconhecedor | null
   /** para o áudio do jogo antes de abrir o microfone */
@@ -109,10 +120,29 @@ export const vozDe = (lang: string) => VOZ[lang] ?? 'ar-EG'
 export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'outro idioma'} ou português…`
 
 export function criarConversaLivre(d: DepsConversaLivre) {
-  const st = d.armazenamento ?? localStorage
-  const f = d.fetch ?? fetch.bind(globalThis)
+  // Em modo privado/sem armazenamento o motor continua jogável nesta sessão.
+  const st = d.armazenamento ?? (() => {
+    try { return localStorage } catch { return { getItem: () => null, setItem: () => {} } }
+  })()
+  const API = (d.apiBase ?? lerAmbienteApp().apiBase).replace(/\/+$/, '')
+  const timeoutMs = d.timeoutMs ?? TIMEOUT_CONVERSA_MS
+  // Short-circuit offline só com o fetch do navegador: testes que injetam `d.fetch` seguem como antes.
+  const semRede = d.semRede ?? (() => !d.fetch && typeof navigator !== 'undefined' && navigator.onLine === false)
+  const fetchBase = d.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
+  /** fetch com tempo máximo: aborta e rejeita, quem chama cai no modo local. */
+  const f: typeof fetch = (url, init) => {
+    if (semRede()) return Promise.reject(new Error('sem rede'))
+    if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return fetchBase(url, init)
+    const ctl = new AbortController()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const limite = new Promise<never>((_, rej) => { timer = setTimeout(() => { ctl.abort(); rej(new Error('tempo esgotado')) }, timeoutMs) })
+    return Promise.race([fetchBase(url, { ...init, signal: ctl.signal }), limite]).finally(() => clearTimeout(timer))
+  }
+  const ponte = d.ponteDados
+  const gravar = (chave: typeof CHAVE_CAMADAS | typeof CHAVE_CONTINUA, valor: string) =>
+    (ponte === undefined ? gravarDadoLocal(st, chave, valor) : gravarDadoLocal(st, chave, valor, ponte))
   const conta = d.conta
-  const camadasSalvas = (() => { try { return JSON.parse(st.getItem(CHAVE_CAMADAS) ?? 'null') as Camadas | null } catch { return null } })()
+  const camadasSalvas = (() => { try { const raw = st.getItem(CHAVE_CAMADAS); return valorValido(CHAVE_CAMADAS, raw) ? JSON.parse(raw) as Camadas : null } catch { return null } })()
   let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
 
   /** Liga o aparelho à conta: manda o que foi feito sem rede e recebe o espelho da conta. */
@@ -120,6 +150,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
   async function turno(ped: PedidoTurno): Promise<ResultadoTurno> {
     try {
+      if (semRede()) throw new Error('sem rede')
       // Houve turno sem rede: antes do próximo, a memória do morador feita aqui sobe para a conta.
       if (conta.temPartidaParaSubir()) await conectar()
       // Mesmo id de turno em nova tentativa: o servidor devolve o mesmo resultado (um só registro).
@@ -199,7 +230,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const k = b.dataset.cam as keyof Camadas
       camadas = { ...camadas, [k]: !camadas[k] }
       if (!camadas.orig && !(camadas.rom && temRomanizacao(ficha.lang)) && !camadas.pt) camadas.orig = true
-      st.setItem(CHAVE_CAMADAS, JSON.stringify(camadas))
+      gravar(CHAVE_CAMADAS, JSON.stringify(camadas))
       aplicarCamadas()
     })
 
@@ -207,13 +238,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const voz = d.voz
     const urlVoz = (turno: string, i: number) => `${API}/conversa/voz?cidade=${encodeURIComponent(ficha.cidade)}&npc=${encodeURIComponent(ficha.id)}&turno=${encodeURIComponent(turno)}&i=${i}`
     const ritmo = () => (d.nivel() === 'A1' ? 0.9 : 1)
-    const continuaSalva = (() => { try { return st.getItem(CHAVE_CONTINUA) === '1' } catch { return false } })()
+    const continuaSalva = (() => { try { const raw = st.getItem(CHAVE_CONTINUA); return valorValido(CHAVE_CONTINUA, raw) && raw === '1' } catch { return false } })()
     let continua = continuaSalva
     let vozFalaCtrl: EntradaVoz | null = null
     const medida = (texto: string) => { const p = document.createElement('p'); p.className = 'cl-medida'; p.textContent = texto; falas.append(p); falas.scrollTop = falas.scrollHeight }
     /** Toca as falas pedidas do turno. `enviadoEm`: quando o jogador enviou (para medir do envio ao som). */
     const ouvir = (r: ResultadoTurno, indices: number[], enviadoEm?: number) => {
-      if (!voz) return
+      if (!voz || r.metricas.origem === 'local') return
       void voz.falar(indices.map(i => urlVoz(r.turno, i)), {
         ritmo: ritmo(),
         aoComecar: m => {
@@ -310,7 +341,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       btnContinua.setAttribute('aria-pressed', String(continua))
       btnContinua.onclick = () => {
         continua = !continua
-        try { st.setItem(CHAVE_CONTINUA, continua ? '1' : '0') } catch { /* cheio */ }
+        gravar(CHAVE_CONTINUA, continua ? '1' : '0')
         btnContinua.setAttribute('aria-pressed', String(continua))
         voz?.destravar()
         if (continua && !voz?.falando() && !ocupado) vozFala?.iniciar()
@@ -422,5 +453,5 @@ export function criarConversaLivre(d: DepsConversaLivre) {
   const codigoParaOutroAparelho = () => conta.codigo()
   const vincular = (codigo: string) => conta.vincular(codigo)
 
-  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]), derivada: (npc: string) => Boolean(d.fichas[npc]?.derivada) }
+  return { abrir, aberta: () => aberta, conectar, turno, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]), derivada: (npc: string) => Boolean(d.fichas[npc]?.derivada) }
 }

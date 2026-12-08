@@ -24,6 +24,8 @@ export interface DepsVozNpc {
   soltar?: (endereco: string) => void
   /** Som do jogo desligado: nada toca e nada é pedido. */
   mudo(): boolean
+  /** Diz se o aparelho está sem rede (padrão: `navigator.onLine === false`, só com o fetch do navegador). */
+  semRede?(): boolean
   agora?: () => number
 }
 
@@ -63,6 +65,7 @@ function silencio(): Blob {
 
 export function criarVozNpc(d: DepsVozNpc) {
   const f = d.fetch ?? fetch.bind(globalThis)
+  const semRede = d.semRede ?? (() => !d.fetch && typeof navigator !== 'undefined' && navigator.onLine === false)
   const agora = d.agora ?? (() => performance.now())
   const enderecoDe = d.enderecoDe ?? ((b: Blob) => URL.createObjectURL(b))
   const soltar = d.soltar ?? ((u: string) => URL.revokeObjectURL(u))
@@ -94,6 +97,7 @@ export function criarVozNpc(d: DepsVozNpc) {
     const t0 = agora()
     c = (async (): Promise<Clipe> => {
       const vazio = (origem: string): Clipe => ({ endereco: null, recebido: agora() - t0, servidorMs: null, origem })
+      if (semRede()) return vazio('sem-rede')
       try {
         const r = await f(url, { credentials: 'same-origin' })
         if (r.status === 204) return vazio('sem-fala')
