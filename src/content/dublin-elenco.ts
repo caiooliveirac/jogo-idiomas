@@ -3,10 +3,11 @@
 // os clipes de um morador que já usa o mesmo modelo em `./elenco.ts` (indicado no comentário).
 // A ligação com o `elenco` global fica para a integração (t5); aqui só os dados.
 import type { Papel } from './elenco.ts'
+import type { Gesto } from '../core/comportamento.ts'
 
 const HOMEM = ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes']
 const MULHER = ['anim/mulher']
-const conversa = { cumprimento: ['acenar'], andar: ['andar'] }
+const conversa: { cumprimento: Gesto[]; andar: Gesto[] } = { cumprimento: ['acenar'], andar: ['andar'] }
 
 export const elencoDublin = {
   // Ciarán Byrne, funcionário da Irish Rail em Connolly Station: ereto, olha a plataforma, atende o rádio (base_m como o Lǎo Bái)

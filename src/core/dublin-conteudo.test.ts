@@ -25,7 +25,6 @@ import type { MapData } from './map.ts'
 import type { RpgCatalog } from './rpg.ts'
 import { LEVELS, type Level } from './types.ts'
 
-declare global { interface ImportMeta { glob<T>(p: string, o: { eager: true }): Record<string, T> } }
 const mapaReal = Object.values(import.meta.glob<{ dublinMapa?: MapData }>('../content/dublin-mapa.ts', { eager: true }))[0]?.dublinMapa
 const curriculoT1 = Object.values(import.meta.glob<{ curriculoEn?: CurriculoIdioma }>('../content/curriculo/en.ts', { eager: true }))[0]?.curriculoEn
   ?? (CURRICULOS as Record<string, CurriculoIdioma | undefined>).en
@@ -218,7 +217,7 @@ describe('Dublin: as duas rotas da mala esquecida', () => {
 
 describe('Dublin: turista do primeiro botão e régua', () => {
   it('turista A1/A2/B1 sem regressão em Dublin', () => {
-    const r = varrerMundoPrimeiroBotao(SO_DUBLIN, LEVELS, { rpg: RPG } as never)
+    const r = varrerMundoPrimeiroBotao(SO_DUBLIN, LEVELS, { rpg: RPG })
     expect(r.length).toBeGreaterThan(0)
     expect(temRegressao(r), formatarRelatorio(r)).toBe(false)
   })
