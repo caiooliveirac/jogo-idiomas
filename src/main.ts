@@ -59,6 +59,7 @@ import { criarProgresso } from './ui/progresso.ts'
 import './ui/progresso.css'
 import { langDisplayName } from './ui/direcao-texto.ts'
 import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
+import { enredoDoMorador } from './core/conversa/enredo.ts'
 import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
@@ -806,6 +807,9 @@ const novaConversa = (id: string) => {
     tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
     dinheiro: () => ref.current?.state.hero.money ?? 0,
     missao: () => '',
+    // O morador sabe o que já viveu com o jogador e quais objetivos a cidade declara para ele.
+    enredo: npc => (ref.current ? enredoDoMorador(ref.current, npc) : ''),
+    assuntos: npc => ref.current?.city.npcs.find(n => n.id === npc)?.curriculo?.filter(id => id.includes('.can.')) ?? [],
     revisar: lang => ref.current ? revisarHoje(ref.current, lang, Date.now()) : [],
     aoResultado: (r, ficha) => {
       const g = ref.current

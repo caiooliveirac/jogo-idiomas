@@ -31,6 +31,9 @@ export interface DepsConversaLivre {
   tJogo(): number
   dinheiro(): number
   missao(npc: string): string
+  /** Enredo do morador com este jogador (core/conversa/enredo.ts) e os objetivos que a cidade declara para ele. */
+  enredo?(npc: string): string
+  assuntos?(npc: string): string[]
   revisar(lang: string): string[]
   /** Aplica no jogo (vocab, elo, itens) e persiste o save local. */
   aoResultado(r: ResultadoTurno, ficha: Ficha): void
@@ -227,6 +230,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
       camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
       ...(falado ? { canal: 'fala' as const } : {}),
+      enredo: d.enredo?.(ficha.id) ?? '', assuntos: d.assuntos?.(ficha.id) ?? [],
     })
 
     raiz.querySelector<HTMLButtonElement>('.cl-ajuda-btn')!.onclick = () => {
