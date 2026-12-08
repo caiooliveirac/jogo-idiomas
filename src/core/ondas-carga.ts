@@ -497,3 +497,28 @@ export function priorizarPendentes<T extends ItemPendentePriorizavel>(
     .sort((a, b) => a.score - b.score || a.idx - b.idx)
     .map(x => x.item)
 }
+
+/** Estado mínimo de uma tarefa incremental para a escolha de candidatas (scene.ts). */
+export interface TarefaIncrementalEstado extends ItemPendentePriorizavel {
+  estado: 'pendente' | 'carregando' | 'pronta' | 'falha'
+}
+
+/**
+ * Quais tarefas pendentes podem ocupar uma vaga livre agora (#689):
+ * - enquanto houver item do corredor Frau Hug → Bächle **pendente**, só ele concorre — um item de 'resto'
+ *   perto do início (ex.: atrás do Münster, oculto no 1º enquadramento) não rouba vaga do percurso principal;
+ * - com o corredor todo em voo, 'resto' a até `raioAntecipacao` do jogador pode antecipar;
+ * - corredor encerrado: todo o 'resto' concorre (a ordem fina fica com `priorizarPendentes`).
+ */
+export function candidatasIncrementais<T extends TarefaIncrementalEstado>(
+  tarefas: readonly T[],
+  jogadorPos: Vec,
+  raioAntecipacao = 28,
+): T[] {
+  const pendentes = tarefas.filter(t => t.estado === 'pendente')
+  const corredorPendente = pendentes.filter(t => t.onda === 'corredor')
+  if (corredorPendente.length) return corredorPendente
+  const corredorEmVoo = tarefas.some(t => t.onda === 'corredor' && t.estado === 'carregando')
+  if (!corredorEmVoo) return pendentes
+  return pendentes.filter(t => Math.hypot(t.pos.x - jogadorPos.x, t.pos.z - jogadorPos.z) <= raioAntecipacao)
+}

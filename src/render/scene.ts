@@ -51,6 +51,7 @@ import { filaGpu, perfilLeve, texturasDe, type FilaGpu } from './gpu.ts'
 import { criarErroAborto, descartarArvore, ehErroAborto } from './descarte.ts'
 import {
   planejarOndasCidade,
+  candidatasIncrementais,
   priorizarPendentes,
   type OpcoesOndasCarga,
 } from '../core/ondas-carga.ts'
@@ -1682,14 +1683,7 @@ export function createView(
     if (disposed || internoCtrl.signal.aborted) return
     liberarMultidaoSeCorredorConcluido()
     while (emVooIncremental < MAX_CONCORRENCIA_INCREMENTAL) {
-      const corredorAindaAtivo = tarefasIncrementais.some(t => t.onda === 'corredor' && (t.estado === 'pendente' || t.estado === 'carregando'))
-      const candidatas = tarefasIncrementais.filter(t => {
-        if (t.estado !== 'pendente') return false
-        if (!corredorAindaAtivo) return true
-        // Enquanto o corredor carrega, só antecipa itens de 'resto' se o jogador se aproximar deles (< 28 m).
-        if (t.onda === 'corredor') return true
-        return Math.hypot(t.pos.x - posJogadorAtual.x, t.pos.z - posJogadorAtual.z) <= 28
-      })
+      const candidatas = candidatasIncrementais(tarefasIncrementais, posJogadorAtual)
       if (!candidatas.length) break
       const escolhida = priorizarPendentes(candidatas, posJogadorAtual, frenteJogadorAtual)[0]
       escolhida.estado = 'carregando'
