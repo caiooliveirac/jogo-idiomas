@@ -457,6 +457,58 @@
   .calibracao output { display: block; font-variant-numeric: tabular-nums }
   .calibracao button, .calibracao a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px }
   .calibracao button { border: 0; border-radius: 7px; background: var(--acento); color: white; cursor: pointer }
+  /* Cartão de chegada (#663): cópia literal do essencial de src/ui/transicao.css para pintar no 1º paint, antes do JS. */
+  #transicao {
+    position: fixed; inset: 0; z-index: 1000;
+    display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.55), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(120,90,50,.035) 0 2px, transparent 2px 26px),
+      #e8d9c0;
+    color: var(--tinta, #2b2420);
+    opacity: 1; transition: opacity .2s ease-out;
+    overflow: auto;
+  }
+  #transicao[hidden] { display: none; }
+  /* revelar: só a opacidade cai, e a cena já recebe toque (nada de esperar a animação) */
+  #transicao.saindo { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { #transicao { transition: none; } }
+  .tr-postal {
+    position: relative; width: min(520px, 100%);
+    background: var(--papel, #fbf5ea); border: 2px solid var(--borda, #d8c6a8); border-radius: 18px;
+    padding: 18px 20px 16px; box-shadow: 0 10px 40px rgba(60,40,20,.22);
+    display: grid; gap: 12px;
+  }
+  /* selo de correio no canto: borda serrilhada feita só com gradiente */
+  .tr-postal::after {
+    content: '🚉'; position: absolute; top: 14px; right: 16px; width: 44px; height: 52px;
+    display: grid; place-items: center; font-size: 22px; transform: rotate(4deg);
+    background: #fff; border: 2px dashed var(--borda, #d8c6a8); border-radius: 4px;
+  }
+  .tr-cab { padding-right: 56px; }
+  .tr-kicker { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #7a6650; }
+  .tr-cidade { margin: 2px 0 0; font: 700 clamp(22px, 5.6vw, 28px)/1.15 Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+  .tr-estacao { margin: 4px 0 0; font-size: 15px; }
+  .tr-estacao small, .tr-idioma { color: #6b5a48; }
+  .tr-idioma { margin: 4px 0 0; font-size: 14px; }
+  .tr-progresso { display: grid; gap: 4px; }
+  .tr-barra { height: 10px; border-radius: 6px; background: #efe3cf; border: 1px solid var(--borda, #d8c6a8); overflow: hidden; }
+  .tr-barra > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #c9873a, var(--acento, #b8432f)); transition: width .25s linear; }
+  .tr-etapa { margin: 0; display: flex; justify-content: space-between; font-size: 13px; color: #6b5a48; font-variant-numeric: tabular-nums; }
+  .tr-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .tr-btn {
+    min-height: 44px; padding: 8px 14px; font: inherit; font-size: 15px; color: var(--tinta, #2b2420);
+    background: #fff; border: 2px solid var(--borda, #d8c6a8); border-radius: 12px; cursor: pointer;
+  }
+  .tr-btn:focus-visible { outline: 3px solid var(--acento, #b8432f); outline-offset: 2px; }
+  .tr-principal { background: var(--acento, #b8432f); border-color: var(--acento, #b8432f); color: #fff; font-weight: 600; }
+  .tr-erro p { margin: 0 0 6px; }
+  .tr-falha { border-color: #d9a48f; }
+  @media (max-width: 420px) {
+    .tr-postal { padding: 14px 14px 12px; }
+    .tr-postal::after { width: 36px; height: 42px; font-size: 18px; }
+  }
+  /* fim do cartão de chegada */
   </style>
 </head>
 <body>
@@ -514,8 +566,29 @@
 <button id="acao" class="alvo-toque" hidden>Pegar</button>
 <div id="inicio" class="tela"></div>
 <div id="fim" class="tela" hidden></div>
-<!-- Tela de transição (#595): cobre a cena até o 1º quadro jogável; src/ui/transicao.ts preenche -->
-<div id="transicao" role="status" aria-live="polite" aria-busy="true"></div>
+<!-- Tela de transição (#595): cobre a cena até o 1º quadro jogável. Já vem pintada (#663) para não haver
+     tela vazia enquanto o motor 3D baixa; src/ui/transicao.ts hidrata (mesma estrutura de renderTransicaoHtml). -->
+<div id="transicao" role="status" aria-live="polite" aria-busy="true" data-pre="chegada" data-cidade="freiburg"><div class="tr-postal"><header class="tr-cab"><p class="tr-kicker">🚆 Próxima parada</p><h2 class="tr-cidade">Freiburg · Münsterplatz</h2><p class="tr-estacao"><span lang="de">Freiburg (Breisgau) Hauptbahnhof</span> <small>· estação central de Freiburg</small></p><p class="tr-idioma">Idioma: <b>alemão</b></p></header><div class="tr-progresso"><div class="tr-barra" role="progressbar" aria-label="Preparando Freiburg · Münsterplatz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><p class="tr-etapa"><span>Preparando a chegada…</span> <b>0%</b></p></div></div></div>
+<script>
+// Cartão de chegada (#663): já está pintado acima; aqui só a marca de tempo e o destino certo, sem dependências.
+(function () {
+  var d = document, t = d.getElementById('transicao'), q = new URLSearchParams(location.search)
+  window.__fbBoot = { htmlCardMs: performance.now() }
+  if (q.get('calibracao') === '1') { t.hidden = true; t.setAttribute('aria-busy', 'false'); return }
+  var C = { freiburg: ['Freiburg · Münsterplatz', 'de', 'alemão', 'Freiburg (Breisgau) Hauptbahnhof', 'estação central de Freiburg'],
+    strasbourg: ['Strasbourg · Place de la Cathédrale', 'fr', 'francês', 'Gare de Strasbourg', 'estação de Strasbourg'],
+    kyoto: ['Kyoto · rua do templo', 'ja', 'japonês', '京都駅', 'estação de Kyoto (Kyōto-eki)'],
+    cairo: ["Cairo · Shari' al-Muizz", 'arz', 'árabe egípcio', 'محطة مصر', 'estação Ramsés (Maḥaṭṭet Maṣr)'],
+    xian: ["Xi'an · Beiyuanmen", 'zh', 'mandarim', '西安站', "estação de Xi'an (Xī'ān zhàn)"] }
+  var tem = function (k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(C, k) }, id = q.get('cidade')
+  if (!tem(id) && q.get('bot') !== '1') try { id = (JSON.parse(localStorage.getItem('freiburg-memoria-v1') || '{}').hero || {}).city } catch (e) { id = null }
+  if (!tem(id) || id === 'freiburg') return
+  var c = C[id], s = function (sel) { return t.querySelector(sel) }, est = s('.tr-estacao span')
+  t.dataset.cidade = id; d.title = c[0]; s('.tr-cidade').textContent = c[0]; s('.tr-idioma b').textContent = c[2]
+  est.textContent = c[3]; est.lang = c[1]; if (c[1] === 'arz') est.dir = 'rtl'
+  s('.tr-estacao small').textContent = '· ' + c[4]; s('.tr-barra').setAttribute('aria-label', 'Preparando ' + c[0])
+})()
+</script>
 <script type="module" src="./src/entry.ts"></script>
 </body>
 </html>
