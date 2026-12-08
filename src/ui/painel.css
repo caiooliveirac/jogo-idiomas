@@ -48,6 +48,14 @@ body #interior-banner { top: calc(var(--topo) + 64px); }
 #mapaMini { position: fixed; left: 108px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 100px); width: 34px; height: 34px; min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--tinta); background: var(--papel); box-shadow: var(--sombra); }
 #mapaMini::before { content: ''; position: absolute; inset: -6px; }
 body[data-interior='true'] #mapaMini, body:not([data-fase]) #mapaMini, body:not([data-fase]) #minimapa, body[data-fase='dialogo'] #mapaMini, body[data-fase='fim'] #mapaMini { display: none; }
+/* botão flutuante do Guia (#612): logo acima do minimapa, à esquerda — longe das ações do herói (direita),
+   dos avisos (topo direito), do ⤢ do mapa (direita do minimapa) e dos chamados (topo esquerdo) */
+#guiaFab { position: fixed; left: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 162px); width: 52px; height: 52px; min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--tinta); background: #2f6fd6; color: #fff; box-shadow: var(--sombra); z-index: 4; font: 700 12px/1 system-ui, sans-serif; }
+#guiaFab .guiaFab-icone { font: 700 22px/1 Georgia, serif; }
+#guiaFab .guiaFab-rotulo { position: absolute; bottom: -15px; font-size: 11px; color: var(--tinta); background: var(--papel); border-radius: 8px; padding: 1px 5px; border: 1px solid var(--tinta); }
+#guiaFab .guiaFab-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--acento); color: #fff; border: 2px solid var(--papel); font-size: 11px; line-height: 16px; text-align: center; }
+#guiaFab:focus-visible { outline: 3px solid #f0be28; outline-offset: 2px; }
+body:not([data-fase]) #guiaFab, body[data-fase='dialogo'] #guiaFab, body[data-fase='fim'] #guiaFab, body:has(#conversaLivre) #guiaFab, body:has(#inicio:not([hidden])) #guiaFab, body:has(#fim:not([hidden])) #guiaFab { display: none; }
 
 /* menu: o caderno aberto */
 #menu, #mapaGrande, #atalhos { z-index: 9; }
@@ -132,6 +140,7 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
   #chamados { gap: 8px; }
   #minimapa { width: 104px; height: 104px; }
   #mapaMini { left: 84px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px); }
+  #guiaFab { left: 10px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 134px); width: 48px; height: 48px; }
   #cadernoPagina { padding: 6px 10px 12px 30px; background-position: -12px 0, 0 0; }
   #menuAtalhos { gap: 5px; padding: 6px 8px; } #menuAtalhos span { display: none; } #menuAtalhos button { padding: 0; justify-content: center; flex: 1; }
   #menuGuias .guia { font-size: 11px; min-height: 56px; }
@@ -208,3 +217,11 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 .trilha-barra { flex: 1 0 100%; height: 4px; background: #eadfcb; border-radius: 2px; overflow: hidden; }
 .trilha-barra i { display: block; height: 100%; background: #5c8a4a; }
 .trilha-licao p { margin: .2rem 0; font-size: .85rem; }
+
+/* tela baixa (celular deitado): o Guia vai para a direita do minimapa, na base; some sob o painel da estação */
+@media (max-height: 520px) {
+  #guiaFab { left: 152px; bottom: max(12px, env(safe-area-inset-bottom)); width: 46px; height: 46px; }
+  #guiaFab .guiaFab-rotulo { display: none; }
+  body:has(#estacao:not([hidden])) #guiaFab { display: none; }
+}
+@media (max-height: 520px) and (max-width: 560px) { #guiaFab { left: 124px; } }

@@ -32,6 +32,20 @@
           "target": "Da kann dir {npc} bei {place} viel besser weiterhelfen.",
           "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
         }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "Das weiß ich nicht. Frag mich etwas über die Stadt.",
+          "pt": "Isso eu não sei. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "Entschuldigung, davon verstehe ich nichts. Frag mich lieber über die Stadt oder meine Arbeit.",
+          "pt": "Desculpe, disso eu não entendo. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "Das liegt außerhalb dessen, was ich kenne. Über die Stadt, die Leute hier und mein Handwerk erzähle ich gern.",
+          "pt": "Isso foge do que eu conheço. Sobre a cidade, as pessoas daqui e o meu ofício eu falo com gosto."
+        }
       }
     },
     "strasbourg": {
@@ -65,6 +79,161 @@
           "target": "Le mieux est de vous adresser à {npc}, du côté de {place}.",
           "pt": "O melhor é falar com {npc}, ali em {place}."
         }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "Je n’y connais rien. Demande-moi quelque chose sur la ville.",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "Pardon, je n’en sais rien. Demande-moi plutôt quelque chose sur la ville ou mon métier.",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu ofício."
+        },
+        "B1": {
+          "target": "Ça dépasse ce que je connais. Je parle volontiers de la ville, des gens d’ici et de mon métier.",
+          "pt": "Isso foge do que eu conheço. Falo com gosto da cidade, das pessoas daqui e do meu ofício."
+        }
+      }
+    },
+    "kyoto": {
+      "id": "kyoto",
+      "name": "Kyoto · rua do templo",
+      "lang": "ja",
+      "notUnderstood": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não entendi."
+        },
+        "A2": {
+          "target": "ごめんなさい、それはわかりません。何も作りたくないです。",
+          "pt": "Desculpe, não entendi isso e não quero inventar nada."
+        },
+        "B1": {
+          "target": "すみません、それについては確かな情報がありません。町のことをほかに聞いてください。",
+          "pt": "Desculpe, não tenho informação confiável sobre isso. Pergunte outra coisa sobre a cidade."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "{place}の{npc}に聞いてください。",
+          "pt": "Pergunte a {npc} em {place}."
+        },
+        "A2": {
+          "target": "{place}の{npc}に聞くのがいいですよ。",
+          "pt": "O melhor é perguntar para {npc} em {place}."
+        },
+        "B1": {
+          "target": "{place}の{npc}なら、もっとよく教えてくれますよ。",
+          "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "それはわかりません。町のことを聞いてください。",
+          "pt": "Isso eu não sei. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "すみません、それは知りません。町か私の仕事のことを聞いてください。",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "それは私にはわかりません。町や人や私の仕事のことなら話せます。",
+          "pt": "Isso eu não sei. Sobre a cidade, as pessoas e o meu ofício eu posso falar."
+        }
+      }
+    },
+    "xian": {
+      "id": "xian",
+      "name": "Xi'an · Beiyuanmen",
+      "lang": "zh",
+      "notUnderstood": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "抱歉，这个我不清楚，我不想乱说。",
+          "pt": "Desculpe, não entendi isso e não quero inventar nada."
+        },
+        "B1": {
+          "target": "不好意思，这件事我没有可靠的消息。你可以问问别的关于这条街的事。",
+          "pt": "Desculpe, não tenho informação confiável sobre isso. Pergunte outra coisa sobre a rua."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "去{place}问{npc}。",
+          "pt": "Pergunte a {npc} em {place}."
+        },
+        "A2": {
+          "target": "最好去{place}问{npc}。",
+          "pt": "O melhor é perguntar para {npc} em {place}."
+        },
+        "B1": {
+          "target": "这件事，{place}的{npc}能帮你更多。",
+          "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "这个我不懂。问我城里的事吧。",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "不好意思，这个我不知道。问我城里的事或者我的工作吧。",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "这超出了我知道的范围。城里的事、这里的人和我的手艺，我都可以聊。",
+          "pt": "Isso foge do que eu conheço. Sobre a cidade, as pessoas daqui e o meu ofício eu posso conversar."
+        }
+      }
+    },
+    "cairo": {
+      "id": "cairo",
+      "name": "Cairo · Shari' al-Muizz",
+      "lang": "arz",
+      "notUnderstood": {
+        "A1": {
+          "target": "آسف يا باشا، ما فهمتش.",
+          "pt": "Desculpe, chefe, não entendi."
+        },
+        "A2": {
+          "target": "آسف يا حبيبي، ما فهمتش وما بحبش أخترع.",
+          "pt": "Desculpe, meu querido, não entendi e não gosto de inventar."
+        },
+        "B1": {
+          "target": "يا باشا، دي ما عنديش عنها معلومة أكيدة. اسأل عن حاجة تانية في الشارع.",
+          "pt": "Chefe, não tenho informação confiável sobre isso. Pergunte outra coisa sobre a rua."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "اسأل {npc} في {place}.",
+          "pt": "Pergunte a {npc} em {place}."
+        },
+        "A2": {
+          "target": "الأحسن تسأل {npc} في {place}.",
+          "pt": "O melhor é perguntar para {npc} em {place}."
+        },
+        "B1": {
+          "target": "يا باشا، {npc} في {place} يعرف يساعدك أكتر.",
+          "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "مش فاهم في ده. اسألني عن البلد.",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "معلش، معرفش حاجة عن ده. اسألني عن البلد أو عن شغلي.",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "ده بعيد عن اللي أعرفه. أقدر أحكيلك عن البلد والناس وصنعتي.",
+          "pt": "Isso foge do que eu conheço. Posso contar sobre a cidade, as pessoas e o meu ofício."
+        }
       }
     }
   },
@@ -75,7 +244,12 @@
       "city": "freiburg",
       "place": "Fischbrunnen",
       "tone": "animada e direta",
-      "knownTopics": ["pessoa", "costume", "lugar", "preco"],
+      "knownTopics": [
+        "pessoa",
+        "costume",
+        "lugar",
+        "preco"
+      ],
       "knownIntents": [
         "freiburg:padaria-precos",
         "freiburg:baechle-lenda",
@@ -85,15 +259,39 @@
         "freiburg:padaria-cortesia"
       ],
       "intro": {
-        "A1": { "target": "Oh, das weiß ich!", "pt": "Ah, isso eu sei!" },
-        "A2": { "target": "Klar, das kenne ich gut!", "pt": "Claro, conheço bem isso!" },
-        "B1": { "target": "Klar, da kenne ich mich super aus!", "pt": "Claro, nisso eu me garanto!" }
+        "A1": {
+          "target": "Oh, das weiß ich!",
+          "pt": "Ah, isso eu sei!"
+        },
+        "A2": {
+          "target": "Klar, das kenne ich gut!",
+          "pt": "Claro, conheço bem isso!"
+        },
+        "B1": {
+          "target": "Klar, da kenne ich mich super aus!",
+          "pt": "Claro, nisso eu me garanto!"
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Hmm, das weiß ich nicht.", "pt": "Hmm, isso eu não sei." },
-        "A2": { "target": "Ehrlich gesagt weiß ich das nicht genau.", "pt": "Pra falar a verdade, eu não sei isso direito." },
-        "B1": { "target": "Da bin ich überfragt, ich will dir keinen Quatsch erzählen.", "pt": "Aí você me pegou, não quero te falar bobagem." }
-      }
+        "A1": {
+          "target": "Hmm, das weiß ich nicht.",
+          "pt": "Hmm, isso eu não sei."
+        },
+        "A2": {
+          "target": "Ehrlich gesagt weiß ich das nicht genau.",
+          "pt": "Pra falar a verdade, eu não sei isso direito."
+        },
+        "B1": {
+          "target": "Da bin ich überfragt, ich will dir keinen Quatsch erzählen.",
+          "pt": "Aí você me pegou, não quero te falar bobagem."
+        }
+      },
+      "profession": "Criança da Münsterplatz, neta da padeira Frau Hug; brinca de barquinho no Bächle.",
+      "limits": [
+        "Não sabe os preços da padaria além do básico",
+        "Não conhece a história antiga da cidade",
+        "Não fala de assuntos fora da praça e do barco"
+      ]
     },
     "hug": {
       "id": "hug",
@@ -101,7 +299,11 @@
       "city": "freiburg",
       "place": "Bäckerei Hug",
       "tone": "acolhedora e prática",
-      "knownTopics": ["preco", "lugar", "costume"],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume"
+      ],
       "knownIntents": [
         "freiburg:padaria-precos",
         "freiburg:oficina-opa",
@@ -110,15 +312,39 @@
         "freiburg:padaria-cortesia"
       ],
       "intro": {
-        "A1": { "target": "Gern!", "pt": "Com prazer!" },
-        "A2": { "target": "Aber gern, ich erkläre es Ihnen.", "pt": "Mas com prazer, eu explico." },
-        "B1": { "target": "Natürlich, das sage ich Ihnen gern ganz genau.", "pt": "Claro, eu lhe digo isso com toda precisão." }
+        "A1": {
+          "target": "Gern!",
+          "pt": "Com prazer!"
+        },
+        "A2": {
+          "target": "Aber gern, ich erkläre es Ihnen.",
+          "pt": "Mas com prazer, eu explico."
+        },
+        "B1": {
+          "target": "Natürlich, das sage ich Ihnen gern ganz genau.",
+          "pt": "Claro, eu lhe digo isso com toda precisão."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Das weiß ich leider nicht.", "pt": "Infelizmente não sei isso." },
-        "A2": { "target": "Tut mir leid, damit kenne ich mich nicht aus.", "pt": "Desculpe, não entendo muito disso." },
-        "B1": { "target": "Da muss ich passen, ich stehe den ganzen Morgen hinter der Theke.", "pt": "Nisso vou ficar devendo, fico a manhã toda atrás do balcão." }
-      }
+        "A1": {
+          "target": "Das weiß ich leider nicht.",
+          "pt": "Infelizmente não sei isso."
+        },
+        "A2": {
+          "target": "Tut mir leid, damit kenne ich mich nicht aus.",
+          "pt": "Desculpe, não entendo muito disso."
+        },
+        "B1": {
+          "target": "Da muss ich passen, ich stehe den ganzen Morgen hinter der Theke.",
+          "pt": "Nisso vou ficar devendo, fico a manhã toda atrás do balcão."
+        }
+      },
+      "profession": "Padeira, dona da Bäckerei Hug na Münsterplatz; avó da Lena.",
+      "limits": [
+        "Não sabe consertar relógios ou barcos",
+        "Não conhece a história antiga em detalhe (isso é com o Dr. Lenz)",
+        "Não fala português"
+      ]
     },
     "jonas": {
       "id": "jonas",
@@ -126,21 +352,49 @@
       "city": "freiburg",
       "place": "Bächle",
       "tone": "curioso e brincalhão",
-      "knownTopics": ["pessoa", "pista"],
+      "knownTopics": [
+        "pessoa",
+        "pista"
+      ],
       "knownIntents": [
         "freiburg:jonas-barcos",
-        "freiburg:pista-jonas-versao"
+        "freiburg:pista-jonas-versao",
+        "freiburg:krokodil-schild"
       ],
       "intro": {
-        "A1": { "target": "Hey, hör zu!", "pt": "Ei, escuta!" },
-        "A2": { "target": "Na klar, ich war ja direkt dabei!", "pt": "Claro, eu estava bem ali!" },
-        "B1": { "target": "Warte, ich erzähle dir genau, wie es war!", "pt": "Espera, eu te conto direitinho como foi!" }
+        "A1": {
+          "target": "Hey, hör zu!",
+          "pt": "Ei, escuta!"
+        },
+        "A2": {
+          "target": "Na klar, ich war ja direkt dabei!",
+          "pt": "Claro, eu estava bem ali!"
+        },
+        "B1": {
+          "target": "Warte, ich erzähle dir genau, wie es war!",
+          "pt": "Espera, eu te conto direitinho como foi!"
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Keine Ahnung!", "pt": "Não faço ideia!" },
-        "A2": { "target": "Sorry, davon weiß ich echt nichts.", "pt": "Foi mal, disso eu não sei mesmo." },
-        "B1": { "target": "Keine Ahnung, ich kümmere mich meistens nur um die Boote im Bächle.", "pt": "Sem ideia, eu quase só cuido dos barquinhos no Bächle." }
-      }
+        "A1": {
+          "target": "Keine Ahnung!",
+          "pt": "Não faço ideia!"
+        },
+        "A2": {
+          "target": "Sorry, davon weiß ich echt nichts.",
+          "pt": "Foi mal, disso eu não sei mesmo."
+        },
+        "B1": {
+          "target": "Keine Ahnung, ich kümmere mich meistens nur um die Boote im Bächle.",
+          "pt": "Sem ideia, eu quase só cuido dos barquinhos no Bächle."
+        }
+      },
+      "profession": "Criança que brinca de barquinho no Bächle; aposta com o turista sobre o crocodilo do canal.",
+      "limits": [
+        "Só sabe dos barcos e do crocodilo do canal",
+        "Não sabe os preços da padaria",
+        "Não conhece a história da cidade"
+      ]
     },
     "passant": {
       "id": "passant",
@@ -148,7 +402,12 @@
       "city": "freiburg",
       "place": "Rathaus",
       "tone": "prestativo e observador",
-      "knownTopics": ["lugar", "costume", "viagem", "pista"],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "viagem",
+        "pista"
+      ],
       "knownIntents": [
         "freiburg:baechle-lenda",
         "freiburg:kaufhaus",
@@ -156,18 +415,43 @@
         "freiburg:hauptbahnhof-trem",
         "freiburg:vocabulario-ajuda",
         "freiburg:orientacao-muenster-fischbrunnen",
-        "freiburg:pista-jonas-versao"
+        "freiburg:pista-jonas-versao",
+        "freiburg:krokodil-schild"
       ],
       "intro": {
-        "A1": { "target": "Ja, schau mal:", "pt": "Sim, olha só:" },
-        "A2": { "target": "Gern, ich gehe hier jeden Tag vorbei.", "pt": "Claro, eu passo aqui todo dia." },
-        "B1": { "target": "Da helfe ich gern, ich kenne den Platz wie meine Westentasche.", "pt": "Ajudo com prazer, conheço a praça como a palma da mão." }
+        "A1": {
+          "target": "Ja, schau mal:",
+          "pt": "Sim, olha só:"
+        },
+        "A2": {
+          "target": "Gern, ich gehe hier jeden Tag vorbei.",
+          "pt": "Claro, eu passo aqui todo dia."
+        },
+        "B1": {
+          "target": "Da helfe ich gern, ich kenne den Platz wie meine Westentasche.",
+          "pt": "Ajudo com prazer, conheço a praça como a palma da mão."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Tut mir leid, ich weiß es nicht.", "pt": "Desculpe, eu não sei." },
-        "A2": { "target": "Das weiß ich leider nicht genau.", "pt": "Infelizmente não sei isso ao certo." },
-        "B1": { "target": "Dazu kann ich leider nichts Sicheres sagen.", "pt": "Sobre isso infelizmente não posso afirmar nada com certeza." }
-      }
+        "A1": {
+          "target": "Tut mir leid, ich weiß es nicht.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Das weiß ich leider nicht genau.",
+          "pt": "Infelizmente não sei isso ao certo."
+        },
+        "B1": {
+          "target": "Dazu kann ich leider nichts Sicheres sagen.",
+          "pt": "Sobre isso infelizmente não posso afirmar nada com certeza."
+        }
+      },
+      "profession": "Passante observador da Münsterplatz; conhece a praça como a palma da mão.",
+      "limits": [
+        "Não sabe detalhes de profissões ou oficinas",
+        "Não conhece a encomenda de livros do Weber",
+        "Não sabe os preços exatos do mercado"
+      ]
     },
     "hanna": {
       "id": "hanna",
@@ -175,22 +459,50 @@
       "city": "freiburg",
       "place": "Marktstand",
       "tone": "calorosa e energética",
-      "knownTopics": ["preco", "profissao", "lugar"],
+      "knownTopics": [
+        "preco",
+        "profissao",
+        "lugar"
+      ],
       "knownIntents": [
         "freiburg:mercado-hanna",
         "freiburg:profissoes",
         "freiburg:orientacao-muenster-fischbrunnen"
       ],
       "intro": {
-        "A1": { "target": "Hallo! Ja!", "pt": "Olá! Sim!" },
-        "A2": { "target": "Komm her, ich sage es dir gern!", "pt": "Chega mais, eu te conto com prazer!" },
-        "B1": { "target": "Immer gern, auf dem Markt bekommt man so einiges mit!", "pt": "Sempre com prazer, na feira a gente fica sabendo de muita coisa!" }
+        "A1": {
+          "target": "Hallo! Ja!",
+          "pt": "Olá! Sim!"
+        },
+        "A2": {
+          "target": "Komm her, ich sage es dir gern!",
+          "pt": "Chega mais, eu te conto com prazer!"
+        },
+        "B1": {
+          "target": "Immer gern, auf dem Markt bekommt man so einiges mit!",
+          "pt": "Sempre com prazer, na feira a gente fica sabendo de muita coisa!"
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Oh, das weiß ich nicht.", "pt": "Ah, isso eu não sei." },
-        "A2": { "target": "Tut mir leid, da kenne ich mich nicht aus.", "pt": "Desculpe, nisso não sei ajudar." },
-        "B1": { "target": "Da kann ich dir leider nichts Genaues sagen, mein Kopf steckt voller Gemüse und Blumen.", "pt": "Nisso não consigo te dar certeza, minha cabeça está cheia de legumes e flores." }
-      }
+        "A1": {
+          "target": "Oh, das weiß ich nicht.",
+          "pt": "Ah, isso eu não sei."
+        },
+        "A2": {
+          "target": "Tut mir leid, da kenne ich mich nicht aus.",
+          "pt": "Desculpe, nisso não sei ajudar."
+        },
+        "B1": {
+          "target": "Da kann ich dir leider nichts Genaues sagen, mein Kopf steckt voller Gemüse und Blumen.",
+          "pt": "Nisso não consigo te dar certeza, minha cabeça está cheia de legumes e flores."
+        }
+      },
+      "profession": "Feirante, dona da barraca de mel e maçãs no Münstermarkt.",
+      "limits": [
+        "Não sabe a história antiga da cidade",
+        "Não conhece a livraria do Weber",
+        "Não fala de oficina ou relógios"
+      ]
     },
     "opa": {
       "id": "opa",
@@ -198,22 +510,50 @@
       "city": "freiburg",
       "place": "Werkstatt",
       "tone": "calmo e experiente",
-      "knownTopics": ["lugar", "profissao", "pessoa"],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "pessoa"
+      ],
       "knownIntents": [
         "freiburg:oficina-opa",
         "freiburg:profissoes",
         "freiburg:jonas-barcos"
       ],
       "intro": {
-        "A1": { "target": "Ja, natürlich.", "pt": "Sim, claro." },
-        "A2": { "target": "Mit Ruhe, ich erkläre es dir.", "pt": "Com calma, eu te explico." },
-        "B1": { "target": "Gern, in der Werkstatt hat man Zeit für gute Fragen.", "pt": "Com prazer, na oficina a gente tem tempo para boas perguntas." }
+        "A1": {
+          "target": "Ja, natürlich.",
+          "pt": "Sim, claro."
+        },
+        "A2": {
+          "target": "Mit Ruhe, ich erkläre es dir.",
+          "pt": "Com calma, eu te explico."
+        },
+        "B1": {
+          "target": "Gern, in der Werkstatt hat man Zeit für gute Fragen.",
+          "pt": "Com prazer, na oficina a gente tem tempo para boas perguntas."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Hmm, das weiß ich nicht.", "pt": "Hmm, isso eu não sei." },
-        "A2": { "target": "Das ist nicht mein Gebiet.", "pt": "Essa não é a minha área." },
-        "B1": { "target": "Da muss ich ehrlich passen, ich bleibe lieber bei Holz und Hobel.", "pt": "Aí preciso ser sincero e passar a vez, fico melhor com madeira e plaina." }
-      }
+        "A1": {
+          "target": "Hmm, das weiß ich nicht.",
+          "pt": "Hmm, isso eu não sei."
+        },
+        "A2": {
+          "target": "Das ist nicht mein Gebiet.",
+          "pt": "Essa não é a minha área."
+        },
+        "B1": {
+          "target": "Da muss ich ehrlich passen, ich bleibe lieber bei Holz und Hobel.",
+          "pt": "Aí preciso ser sincero e passar a vez, fico melhor com madeira e plaina."
+        }
+      },
+      "profession": "Marceneiro (Schreiner); oficina atrás do Münster, faz móveis e barquinhos de madeira.",
+      "limits": [
+        "Não sabe os preços da padaria",
+        "Não conhece a história documentada da cidade",
+        "Não fala da encomenda de livros"
+      ]
     },
     "klara": {
       "id": "klara",
@@ -221,7 +561,11 @@
       "city": "freiburg",
       "place": "Historisches Kaufhaus",
       "tone": "detalhista e culta",
-      "knownTopics": ["lugar", "costume", "viagem"],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "viagem"
+      ],
       "knownIntents": [
         "freiburg:baechle-lenda",
         "freiburg:kaufhaus",
@@ -231,15 +575,39 @@
         "freiburg:orientacao-muenster-fischbrunnen"
       ],
       "intro": {
-        "A1": { "target": "Gute Frage!", "pt": "Boa pergunta!" },
-        "A2": { "target": "Das erzähle ich sehr gern.", "pt": "Conto isso com muito prazer." },
-        "B1": { "target": "Sehr gern, das gehört zu den wichtigsten Details rund um den Platz.", "pt": "Com muito prazer, isso faz parte dos detalhes mais importantes da praça." }
+        "A1": {
+          "target": "Gute Frage!",
+          "pt": "Boa pergunta!"
+        },
+        "A2": {
+          "target": "Das erzähle ich sehr gern.",
+          "pt": "Conto isso com muito prazer."
+        },
+        "B1": {
+          "target": "Sehr gern, das gehört zu den wichtigsten Details rund um den Platz.",
+          "pt": "Com muito prazer, isso faz parte dos detalhes mais importantes da praça."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Das weiß ich leider nicht.", "pt": "Infelizmente não sei isso." },
-        "A2": { "target": "Das kann ich leider nicht sicher beantworten.", "pt": "Infelizmente não posso responder isso com segurança." },
-        "B1": { "target": "Da möchte ich nicht raten, das liegt außerhalb meines Bereichs.", "pt": "Prefiro não chutar, isso foge da minha área." }
-      }
+        "A1": {
+          "target": "Das weiß ich leider nicht.",
+          "pt": "Infelizmente não sei isso."
+        },
+        "A2": {
+          "target": "Das kann ich leider nicht sicher beantworten.",
+          "pt": "Infelizmente não posso responder isso com segurança."
+        },
+        "B1": {
+          "target": "Da möchte ich nicht raten, das liegt außerhalb meines Bereichs.",
+          "pt": "Prefiro não chutar, isso foge da minha área."
+        }
+      },
+      "profession": "Guia cultural do Historisches Kaufhaus; conta a história da praça.",
+      "limits": [
+        "Não sabe consertar barcos",
+        "Não vende pão nem fruta",
+        "Não conhece detalhes técnicos de oficina"
+      ]
     },
     "lukas": {
       "id": "lukas",
@@ -247,7 +615,12 @@
       "city": "freiburg",
       "place": "Kornhaus",
       "tone": "organizado e solícito",
-      "knownTopics": ["lugar", "profissao", "viagem", "preco"],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "viagem",
+        "preco"
+      ],
       "knownIntents": [
         "freiburg:kaufhaus",
         "freiburg:kornhaus",
@@ -256,15 +629,39 @@
         "freiburg:profissoes"
       ],
       "intro": {
-        "A1": { "target": "Klar, gern!", "pt": "Claro, com prazer!" },
-        "A2": { "target": "Kein Problem, ich habe die Infos hier.", "pt": "Sem problema, tenho essas informações aqui." },
-        "B1": { "target": "Sehr gern, im Kornhaus behalten wir über solche Dinge den Überblick.", "pt": "Com prazer, no Kornhaus a gente mantém controle sobre essas coisas." }
+        "A1": {
+          "target": "Klar, gern!",
+          "pt": "Claro, com prazer!"
+        },
+        "A2": {
+          "target": "Kein Problem, ich habe die Infos hier.",
+          "pt": "Sem problema, tenho essas informações aqui."
+        },
+        "B1": {
+          "target": "Sehr gern, im Kornhaus behalten wir über solche Dinge den Überblick.",
+          "pt": "Com prazer, no Kornhaus a gente mantém controle sobre essas coisas."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Das weiß ich nicht.", "pt": "Isso eu não sei." },
-        "A2": { "target": "Dazu habe ich leider keine Infos.", "pt": "Infelizmente não tenho informações sobre isso." },
-        "B1": { "target": "Das steht leider nicht auf meiner Liste, ich will nichts Falsches sagen.", "pt": "Isso infelizmente não está na minha lista, não quero dizer nada errado." }
-      }
+        "A1": {
+          "target": "Das weiß ich nicht.",
+          "pt": "Isso eu não sei."
+        },
+        "A2": {
+          "target": "Dazu habe ich leider keine Infos.",
+          "pt": "Infelizmente não tenho informações sobre isso."
+        },
+        "B1": {
+          "target": "Das steht leider nicht auf meiner Liste, ich will nichts Falsches sagen.",
+          "pt": "Isso infelizmente não está na minha lista, não quero dizer nada errado."
+        }
+      },
+      "profession": "Organizador do Kornhaus; informações de mercado e profissões.",
+      "limits": [
+        "Não sabe a história antiga em detalhe",
+        "Não conserta relógios",
+        "Não conhece a encomenda do livro do Weber"
+      ]
     },
     "weber": {
       "id": "weber",
@@ -272,7 +669,12 @@
       "city": "freiburg",
       "place": "Buchhandlung Weber",
       "tone": "atencioso e literário",
-      "knownTopics": ["viagem", "pista", "profissao", "costume"],
+      "knownTopics": [
+        "viagem",
+        "pista",
+        "profissao",
+        "costume"
+      ],
       "knownIntents": [
         "freiburg:livraria-weber-strasbourg",
         "freiburg:hauptbahnhof-trem",
@@ -280,15 +682,39 @@
         "freiburg:vocabulario-ajuda"
       ],
       "intro": {
-        "A1": { "target": "Ach, ja!", "pt": "Ah, sim!" },
-        "A2": { "target": "Sehr gern, hören Sie zu.", "pt": "Com muito prazer, escute só." },
-        "B1": { "target": "Wunderbar, dass Sie danach fragen.", "pt": "Ótimo que você perguntou sobre isso." }
+        "A1": {
+          "target": "Ach, ja!",
+          "pt": "Ah, sim!"
+        },
+        "A2": {
+          "target": "Sehr gern, hören Sie zu.",
+          "pt": "Com muito prazer, escute só."
+        },
+        "B1": {
+          "target": "Wunderbar, dass Sie danach fragen.",
+          "pt": "Ótimo que você perguntou sobre isso."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Das weiß ich leider nicht.", "pt": "Infelizmente não sei isso." },
-        "A2": { "target": "Tut mir leid, darüber weiß ich nichts.", "pt": "Desculpe, não sei nada sobre isso." },
-        "B1": { "target": "Darüber steht leider nichts in meinen Büchern, ich muss passen.", "pt": "Infelizmente não há nada sobre isso nos meus livros, preciso passar a vez." }
-      }
+        "A1": {
+          "target": "Das weiß ich leider nicht.",
+          "pt": "Infelizmente não sei isso."
+        },
+        "A2": {
+          "target": "Tut mir leid, darüber weiß ich nichts.",
+          "pt": "Desculpe, não sei nada sobre isso."
+        },
+        "B1": {
+          "target": "Darüber steht leider nichts in meinen Büchern, ich muss passen.",
+          "pt": "Infelizmente não há nada sobre isso nos meus livros, preciso passar a vez."
+        }
+      },
+      "profession": "Livreiro, dono da Buchhandlung Weber; encomendou um livro raro em Strasbourg.",
+      "limits": [
+        "Não sabe os preços da padaria",
+        "Não conserta barcos ou relógios",
+        "Não conhece a feira em detalhe"
+      ]
     },
     "roux": {
       "id": "roux",
@@ -296,7 +722,12 @@
       "city": "strasbourg",
       "place": "Boulangerie Roux",
       "tone": "gentil e prática",
-      "knownTopics": ["preco", "lugar", "viagem", "pessoa"],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "viagem",
+        "pessoa"
+      ],
       "knownIntents": [
         "strasbourg:boulangerie-roux",
         "strasbourg:henri-kammerzell",
@@ -304,15 +735,39 @@
         "strasbourg:cathedrale"
       ],
       "intro": {
-        "A1": { "target": "Oui, bien sûr !", "pt": "Sim, claro!" },
-        "A2": { "target": "Avec plaisir, écoutez :", "pt": "Com prazer, escute:" },
-        "B1": { "target": "Mais bien sûr, je vous dis tout de suite.", "pt": "Mas é claro, eu lhe digo agora mesmo." }
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoutez :",
+          "pt": "Com prazer, escute:"
+        },
+        "B1": {
+          "target": "Mais bien sûr, je vous dis tout de suite.",
+          "pt": "Mas é claro, eu lhe digo agora mesmo."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Désolée, je ne sais pas.", "pt": "Desculpe, eu não sei." },
-        "A2": { "target": "Je ne sais pas exactement, désolée.", "pt": "Não sei exatamente, desculpe." },
-        "B1": { "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.", "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe." }
-      }
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas exactement, désolée.",
+          "pt": "Não sei exatamente, desculpe."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe."
+        }
+      },
+      "profession": "Padeira, dona da Boulangerie Roux na Place de la Cathédrale.",
+      "limits": [
+        "Não sabe consertar relógios",
+        "Não conhece detalhes da estação além do básico",
+        "Não fala português"
+      ]
     },
     "henri": {
       "id": "henri",
@@ -320,7 +775,13 @@
       "city": "strasbourg",
       "place": "Maison Kammerzell",
       "tone": "erudito e cordial",
-      "knownTopics": ["pessoa", "lugar", "pista", "costume", "preco"],
+      "knownTopics": [
+        "pessoa",
+        "lugar",
+        "pista",
+        "costume",
+        "preco"
+      ],
       "knownIntents": [
         "strasbourg:boulangerie-roux",
         "strasbourg:henri-kammerzell",
@@ -331,15 +792,39 @@
         "strasbourg:encomenda-confirmada"
       ],
       "intro": {
-        "A1": { "target": "Ah, oui !", "pt": "Ah, sim!" },
-        "A2": { "target": "Volontiers, je connais bien ce sujet.", "pt": "Com gosto, conheço bem esse assunto." },
-        "B1": { "target": "Avec grand plaisir, vous frappez à la bonne porte.", "pt": "Com grande prazer, você bateu na porta certa." }
+        "A1": {
+          "target": "Ah, oui !",
+          "pt": "Ah, sim!"
+        },
+        "A2": {
+          "target": "Volontiers, je connais bien ce sujet.",
+          "pt": "Com gosto, conheço bem esse assunto."
+        },
+        "B1": {
+          "target": "Avec grand plaisir, vous frappez à la bonne porte.",
+          "pt": "Com grande prazer, você bateu na porta certa."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Je ne sais pas, pardon.", "pt": "Não sei, perdão." },
-        "A2": { "target": "Pardon, ce n’est pas mon domaine.", "pt": "Perdão, essa não é a minha área." },
-        "B1": { "target": "Je ne voudrais rien inventer : je n’ai pas cette information sous la main.", "pt": "Eu não gostaria de inventar nada: não tenho essa informação comigo." }
-      }
+        "A1": {
+          "target": "Je ne sais pas, pardon.",
+          "pt": "Não sei, perdão."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Je ne voudrais rien inventer : je n’ai pas cette information sous la main.",
+          "pt": "Eu não gostaria de inventar nada: não tenho essa informação comigo."
+        }
+      },
+      "profession": "Bouquiniste (livreiro de usados) na Maison Kammerzell; guarda o livro do Herr Weber.",
+      "limits": [
+        "Não sabe os preços da padaria além do croissant",
+        "Não conserta relógios",
+        "Não conhece a feira"
+      ]
     },
     "camille": {
       "id": "camille",
@@ -347,7 +832,12 @@
       "city": "strasbourg",
       "place": "Gare",
       "tone": "objetiva e prestativa",
-      "knownTopics": ["viagem", "lugar", "pista", "costume"],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "pista",
+        "costume"
+      ],
       "knownIntents": [
         "strasbourg:gare-trem-freiburg",
         "strasbourg:cathedrale",
@@ -355,15 +845,39 @@
         "strasbourg:vocabulario-ajuda"
       ],
       "intro": {
-        "A1": { "target": "Oui, voilà :", "pt": "Sim, aqui está:" },
-        "A2": { "target": "Bien sûr, je peux vous renseigner.", "pt": "Claro, posso lhe informar." },
-        "B1": { "target": "Tout à fait, voici l’information exacte.", "pt": "Com certeza, aqui está a informação exata." }
+        "A1": {
+          "target": "Oui, voilà :",
+          "pt": "Sim, aqui está:"
+        },
+        "A2": {
+          "target": "Bien sûr, je peux vous renseigner.",
+          "pt": "Claro, posso lhe informar."
+        },
+        "B1": {
+          "target": "Tout à fait, voici l’information exacte.",
+          "pt": "Com certeza, aqui está a informação exata."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Je ne sais pas.", "pt": "Eu não sei." },
-        "A2": { "target": "Désolée, je ne connais pas cette réponse.", "pt": "Desculpe, não sei essa resposta." },
-        "B1": { "target": "Je ne dispose pas de cette information à la gare, mieux vaut vérifier ailleurs.", "pt": "Não tenho essa informação aqui na estação, melhor confirmar em outro lugar." }
-      }
+        "A1": {
+          "target": "Je ne sais pas.",
+          "pt": "Eu não sei."
+        },
+        "A2": {
+          "target": "Désolée, je ne connais pas cette réponse.",
+          "pt": "Desculpe, não sei essa resposta."
+        },
+        "B1": {
+          "target": "Je ne dispose pas de cette information à la gare, mieux vaut vérifier ailleurs.",
+          "pt": "Não tenho essa informação aqui na estação, melhor confirmar em outro lugar."
+        }
+      },
+      "profession": "Funcionária da Gare; ajuda os viajantes com o trem para Freiburg.",
+      "limits": [
+        "Não sabe detalhes da catedral além do básico",
+        "Não conhece a encomenda do livro em detalhe",
+        "Não vende pão"
+      ]
     },
     "theo": {
       "id": "theo",
@@ -371,7 +885,11 @@
       "city": "strasbourg",
       "place": "Quai de l’Ill",
       "tone": "descontraído e poético",
-      "knownTopics": ["costume", "lugar", "pessoa"],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
       "knownIntents": [
         "strasbourg:henri-kammerzell",
         "strasbourg:cathedrale",
@@ -379,14 +897,1348 @@
         "strasbourg:vocabulario-ajuda"
       ],
       "intro": {
-        "A1": { "target": "Hé, oui !", "pt": "Ei, sim!" },
-        "A2": { "target": "Bien sûr, écoute ça :", "pt": "Claro, escuta só:" },
-        "B1": { "target": "Avec plaisir, au bord de l’eau on apprend vite la ville.", "pt": "Com prazer, à beira da água a gente aprende rápido a cidade." }
+        "A1": {
+          "target": "Hé, oui !",
+          "pt": "Ei, sim!"
+        },
+        "A2": {
+          "target": "Bien sûr, écoute ça :",
+          "pt": "Claro, escuta só:"
+        },
+        "B1": {
+          "target": "Avec plaisir, au bord de l’eau on apprend vite la ville.",
+          "pt": "Com prazer, à beira da água a gente aprende rápido a cidade."
+        }
       },
       "dontKnowLine": {
-        "A1": { "target": "Oups, je ne sais pas.", "pt": "Opa, não sei." },
-        "A2": { "target": "Franchement, je ne sais pas trop.", "pt": "Sinceramente, não sei bem." },
-        "B1": { "target": "Je sèche complètement là-dessus, je préfère te diriger vers quelqu’un qui sait.", "pt": "Nisso estou totalmente por fora, prefiro te encaminhar para quem sabe." }
+        "A1": {
+          "target": "Oups, je ne sais pas.",
+          "pt": "Opa, não sei."
+        },
+        "A2": {
+          "target": "Franchement, je ne sais pas trop.",
+          "pt": "Sinceramente, não sei bem."
+        },
+        "B1": {
+          "target": "Je sèche complètement là-dessus, je préfère te diriger vers quelqu’un qui sait.",
+          "pt": "Nisso estou totalmente por fora, prefiro te encaminhar para quem sabe."
+        }
+      },
+      "profession": "Músico de acordeão no Quai de l’Ill; conta os costumes da cidade.",
+      "limits": [
+        "Não sabe os preços exatos da padaria",
+        "Não conhece os horários de trem",
+        "Não sabe da encomenda do Weber"
+      ]
+    },
+    "sommer": {
+      "id": "sommer",
+      "name": "Frau Sommer",
+      "city": "freiburg",
+      "place": "Uhrmacherwerkstatt Sommer",
+      "tone": "calma, precisa e de poucas palavras",
+      "profession": "Relojoeira e marceneira, dona da Uhrmacherwerkstatt Sommer atrás do coro do Münster (a oficina que foi do Opa Vogt).",
+      "limits": [
+        "Não sabe os preços da padaria",
+        "Não conhece a história documentada (isso é com o Dr. Lenz)",
+        "Não fala português",
+        "Não acompanha futebol"
+      ],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "freiburg:profissoes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Ja, gern.",
+          "pt": "Sim, com prazer."
+        },
+        "A2": {
+          "target": "Ruhig, ich erkläre es Ihnen.",
+          "pt": "Com calma, eu explico."
+        },
+        "B1": {
+          "target": "Erst messen, dann markieren — dazu sage ich gern mehr.",
+          "pt": "Primeiro medir, depois marcar — sobre isso eu conto mais."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich nicht.",
+          "pt": "Isso eu não sei."
+        },
+        "A2": {
+          "target": "Das ist nicht mein Gebiet.",
+          "pt": "Essa não é a minha área."
+        },
+        "B1": {
+          "target": "Da muss ich passen, ich bleibe bei Uhren und Holz.",
+          "pt": "Nisso vou ficar devendo, fico melhor com relógios e madeira."
+        }
+      }
+    },
+    "nico": {
+      "id": "nico",
+      "name": "Nico",
+      "city": "freiburg",
+      "place": "Münsterplatz",
+      "tone": "animado, rápido e curioso",
+      "profession": "Dono da bicicleta de café (Kaffeefahrrad) no meio da Münsterplatz; antes entregava Brezeln de bicicleta.",
+      "limits": [
+        "Não sabe consertar relógios (isso é com a Frau Sommer)",
+        "Não conhece a história antiga da cidade",
+        "Não sabe da encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "profissao",
+        "costume"
+      ],
+      "knownIntents": [
+        "freiburg:profissoes",
+        "freiburg:orientacao-muenster-fischbrunnen"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Klar, hey!",
+          "pt": "Claro, ei!"
+        },
+        "A2": {
+          "target": "Gern, ich erzähl’s dir!",
+          "pt": "Com prazer, eu te conto!"
+        },
+        "B1": {
+          "target": "Kein Problem, ich kenne den Platz gut!",
+          "pt": "Sem problema, conheço bem a praça!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Keine Ahnung!",
+          "pt": "Não faço ideia!"
+        },
+        "A2": {
+          "target": "Sorry, davon weiß ich nichts.",
+          "pt": "Foi mal, disso eu não sei."
+        },
+        "B1": {
+          "target": "Da bin ich überfragt, frag lieber jemand anderen.",
+          "pt": "Aí você me pegou, melhor perguntar a outra pessoa."
+        }
+      }
+    },
+    "seidel": {
+      "id": "seidel",
+      "name": "Martina Seidel",
+      "city": "freiburg",
+      "place": "Weinstube am Bächle",
+      "tone": "acolhedora, divertida e boa de conversa",
+      "profession": "Dona da Weinstube am Bächle; serve vinho de Baden e suco, e às quintas é a anfitriã do Stammtisch.",
+      "limits": [
+        "Não vende pão (pão é na Frau Hug)",
+        "Não sabe a história antiga em detalhe (isso é com o Dr. Lenz)",
+        "Não conhece oficina ou relógios"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "preco",
+        "profissao"
+      ],
+      "knownIntents": [
+        "freiburg:baechle-lenda",
+        "freiburg:profissoes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Gern, Prost!",
+          "pt": "Com prazer, saúde!"
+        },
+        "A2": {
+          "target": "Setzen Sie sich, ich erzähle es Ihnen!",
+          "pt": "Sente-se, eu lhe conto!"
+        },
+        "B1": {
+          "target": "Super, dazu habe ich eine gute Geschichte!",
+          "pt": "Ótimo, sobre isso tenho uma boa história!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich leider nicht.",
+          "pt": "Infelizmente não sei isso."
+        },
+        "A2": {
+          "target": "Da kenne ich mich nicht aus.",
+          "pt": "Nisso não sei ajudar."
+        },
+        "B1": {
+          "target": "Da möchte ich nicht raten, das liegt außerhalb meines Bereichs.",
+          "pt": "Prefiro não chutar, isso foge da minha área."
+        }
+      }
+    },
+    "lenz": {
+      "id": "lenz",
+      "name": "Dr. Lenz",
+      "city": "freiburg",
+      "place": "Stadtarchiv",
+      "tone": "sério, exato e de poucas palavras",
+      "profession": "Arquivista do Stadtarchiv Freiburg; conhece a história da cidade pelas fontes documentadas.",
+      "limits": [
+        "Não sabe os preços de mercado",
+        "Não conserta barcos ou relógios",
+        "Não conhece a encomenda do Weber",
+        "Não acompanha futebol"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "profissao",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "freiburg:kaufhaus",
+        "freiburg:kornhaus",
+        "freiburg:profissoes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Ja, gern.",
+          "pt": "Sim, com prazer."
+        },
+        "A2": {
+          "target": "Quellen zuerst, ich erkläre es Ihnen.",
+          "pt": "Fontes primeiro, eu explico."
+        },
+        "B1": {
+          "target": "Sehr gern, dazu habe ich die genaue Quelle.",
+          "pt": "Com muito prazer, sobre isso tenho a fonte exata."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich nicht.",
+          "pt": "Isso eu não sei."
+        },
+        "A2": {
+          "target": "Dazu habe ich keine Quelle.",
+          "pt": "Sobre isso não tenho fonte."
+        },
+        "B1": {
+          "target": "Gerüchte später — dazu kann ich nichts Sicheres sagen.",
+          "pt": "Boatos depois — sobre isso não posso afirmar nada com certeza."
+        }
+      }
+    },
+    "yilmaz": {
+      "id": "yilmaz",
+      "name": "Frau Yilmaz",
+      "city": "freiburg",
+      "place": "Marktstand",
+      "tone": "esperta, prática e curiosa",
+      "profession": "Feirante de frutas no Münstermarkt (maçãs, peras e uvas da região), banca ao lado da do Herr Meier.",
+      "limits": [
+        "Não vende queijo (isso é com o Herr Meier)",
+        "Não sabe a história antiga (isso é com o Dr. Lenz)",
+        "Não conhece oficina ou relógios"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "profissao",
+        "costume"
+      ],
+      "knownIntents": [
+        "freiburg:mercado-hanna",
+        "freiburg:profissoes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Ja, gern!",
+          "pt": "Sim, com prazer!"
+        },
+        "A2": {
+          "target": "Kommen Sie, ich sage es Ihnen!",
+          "pt": "Chegue mais, eu lhe conto!"
+        },
+        "B1": {
+          "target": "Immer gern, auf dem Markt bekommt man so einiges mit!",
+          "pt": "Sempre com prazer, na feira a gente fica sabendo de muita coisa!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Oh, das weiß ich nicht.",
+          "pt": "Ah, isso eu não sei."
+        },
+        "A2": {
+          "target": "Da kenne ich mich nicht aus.",
+          "pt": "Nisso não sei ajudar."
+        },
+        "B1": {
+          "target": "Da kann ich nichts Genaues sagen, mein Kopf steckt voller Obst.",
+          "pt": "Nisso não consigo dar certeza, minha cabeça está cheia de fruta."
+        }
+      }
+    },
+    "lucie": {
+      "id": "lucie",
+      "name": "Lucie",
+      "city": "strasbourg",
+      "place": "Place de la Cathédrale",
+      "tone": "acolhedora, curiosa e boa de conversa",
+      "profession": "Dona da winstub da Place de la Cathédrale; serve tarte flambée e suco de maçã. Mãe da Louise e do Marc.",
+      "limits": [
+        "Não vende croissant (é na Madame Roux, em frente)",
+        "Não sabe consertar relógios",
+        "Não conhece detalhes da estação"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:boulangerie-roux",
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoutez :",
+          "pt": "Com prazer, escute:"
+        },
+        "B1": {
+          "target": "Mais bien sûr, je vous dis tout de suite.",
+          "pt": "Mas é claro, eu lhe digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas exactement, désolée.",
+          "pt": "Não sei exatamente, desculpe."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur.",
+          "pt": "Nisso prefiro não lhe passar informação errada."
+        }
+      }
+    },
+    "bastien": {
+      "id": "bastien",
+      "name": "Bastien",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "calado, exato e de poucas palavras",
+      "profession": "Ex-professor primário, vizinho da praça; mora de frente para a Cathédrale e conhece cada rua da cidade.",
+      "limits": [
+        "Não vende pão nem tarte",
+        "Não sabe os preços exatos da padaria",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "viagem",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:gare-trem-freiburg",
+        "strasbourg:cathedrale",
+        "strasbourg:rio-ill-musica",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, voilà.",
+          "pt": "Sim, aqui está."
+        },
+        "A2": {
+          "target": "Bien sûr, je vous renseigne.",
+          "pt": "Claro, posso lhe informar."
+        },
+        "B1": {
+          "target": "Tout à fait, voici l’information exacte.",
+          "pt": "Com certeza, aqui está a informação exata."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas.",
+          "pt": "Eu não sei."
+        },
+        "A2": {
+          "target": "Désolé, je ne connais pas cette réponse.",
+          "pt": "Desculpe, não sei essa resposta."
+        },
+        "B1": {
+          "target": "Je ne dispose pas de cette information, mieux vaut vérifier ailleurs.",
+          "pt": "Não tenho essa informação, melhor confirmar em outro lugar."
+        }
+      }
+    },
+    "haruto": {
+      "knownIntents": [
+        "kyoto:chaya-tanaka",
+        "kyoto:oficina-haruto",
+        "kyoto:machiya-kazuo",
+        "kyoto:estacao-viagem",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "haruto",
+      "name": "Haruto",
+      "city": "kyoto",
+      "place": "はるとの こうぼう",
+      "tone": "calmo, paciente e observador",
+      "profession": "Carpinteiro de templos (宮大工, miyadaiku); oficina perto da estação e da rua do templo, conserta o portão sem prego.",
+      "limits": [
+        "Não fala português (só \"obrigado\")",
+        "Não sabe do Brasil além de longe e quente",
+        "Não usa aplicativos de celular (tem um de flip)",
+        "Não acompanha futebol"
+      ],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "pessoa",
+        "viagem"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、わかります。",
+          "pt": "Sim, eu sei."
+        },
+        "A2": {
+          "target": "ええ、ゆっくり説明しますね。",
+          "pt": "Sim, vou explicar devagar."
+        },
+        "B1": {
+          "target": "なるほど、いい質問です。木のことなら任せてください。",
+          "pt": "Boa pergunta. Se é sobre madeira, deixe comigo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "それは、ちょっとわからないです。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "残念ながら、それは私の専門ではありません。詳しい人に聞いてみましょう。",
+          "pt": "Infelizmente isso não é da minha área. Vou perguntar a quem sabe."
+        }
+      }
+    },
+    "tanaka": {
+      "knownIntents": [
+        "kyoto:chaya-tanaka",
+        "kyoto:estacao-viagem",
+        "kyoto:ajuda-costumes",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "tanaka",
+      "name": "Tanaka-san",
+      "city": "kyoto",
+      "place": "たなかの おちゃや",
+      "tone": "calorosa, curiosa e mandona com carinho",
+      "profession": "Dona da casa de chá (お茶屋) em frente à oficina do Haruto, há 40 anos; vende chá verde e dango.",
+      "limits": [
+        "Não fala português nem alemão",
+        "Não sabe por que o Haruto não usa prego (acha teimosia)",
+        "Não sabe do Brasil"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、どうぞ！",
+          "pt": "Aqui está!"
+        },
+        "A2": {
+          "target": "あら、いい質問ね！教えてあげる。",
+          "pt": "Ora, boa pergunta! Eu te conto."
+        },
+        "B1": {
+          "target": "おおきに、聞いてくれて！うちの店のことなら何でも知ってるわ。",
+          "pt": "Obrigada por perguntar! Da minha loja eu sei tudo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめんね、わからないわ。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "あら、それは知らないわね。",
+          "pt": "Ora, isso eu não sei."
+        },
+        "B1": {
+          "target": "うーん、それは私にはわからないから、詳しい人に聞いてみて。",
+          "pt": "Hmm, isso eu não sei; pergunte a quem entende."
+        }
+      }
+    },
+    "mei": {
+      "knownIntents": [
+        "kyoto:chaya-tanaka",
+        "kyoto:oficina-haruto",
+        "kyoto:templo-kosei",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "mei",
+      "name": "Mei",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "tímida, séria e observadora",
+      "profession": "Aprendiz do Haruto há um ano; varre o templo toda manhã e aprende a afiar ferramentas.",
+      "limits": [
+        "Não conhece o mundo fora de Kyoto",
+        "Não fala línguas estrangeiras (só \"hello\")",
+        "Não sabe preços além do dango"
+      ],
+      "knownTopics": [
+        "lugar",
+        "pessoa",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "あ…はい。",
+          "pt": "Ah… sim."
+        },
+        "A2": {
+          "target": "はい、わかります。",
+          "pt": "Sim, eu sei."
+        },
+        "B1": {
+          "target": "えっと、それなら知っています。師匠に習いました。",
+          "pt": "Hum, isso eu sei. Aprendi com o mestre."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "えっと…わからない。",
+          "pt": "Hum… não sei."
+        },
+        "A2": {
+          "target": "すみません、しらないです。",
+          "pt": "Desculpe, não sei."
+        },
+        "B1": {
+          "target": "それは知らないです。師匠に聞いてみてください。",
+          "pt": "Isso eu não sei. Pergunte ao mestre."
+        }
+      }
+    },
+    "fumiko": {
+      "knownIntents": [
+        "kyoto:templo-kosei",
+        "kyoto:machiya-kazuo",
+        "kyoto:ajuda-costumes",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "fumiko",
+      "name": "Fumiko",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "calorosa, curiosa e generosa",
+      "profession": "Vizinha da fileira oeste de machiya; cozinha comida caseira na porta de casa e oferece peixe, arroz e chá.",
+      "limits": [
+        "Não fala português (só \"obrigado\")",
+        "Não sabe do Brasil além de café e futebol",
+        "Não usa computadores nem aplicativos"
+      ],
+      "knownTopics": [
+        "costume",
+        "preco",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "あら、はい！",
+          "pt": "Ora, sim!"
+        },
+        "A2": {
+          "target": "ええ、知ってるわ。ごはんのことね。",
+          "pt": "Sim, eu sei. Sobre comida, né."
+        },
+        "B1": {
+          "target": "まあ、いい質問！うちの朝ごはんのことなら何でも聞いて。",
+          "pt": "Que boa pergunta! Pode perguntar tudo sobre o meu café da manhã."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめんね、わからない。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "あら、それは知らないわ。",
+          "pt": "Ora, isso eu não sei."
+        },
+        "B1": {
+          "target": "うーん、それは私にはわからないから、詳しい人に聞いてみて。",
+          "pt": "Hmm, isso eu não sei; pergunte a quem entende."
+        }
+      }
+    },
+    "kazuo": {
+      "knownIntents": [
+        "kyoto:oficina-haruto",
+        "kyoto:machiya-kazuo",
+        "kyoto:estacao-viagem",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "kazuo",
+      "name": "Kazuo-san",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "calmo, orgulhoso das casas antigas",
+      "profession": "Senhorio e zelador das machiya antigas de madeira da rua do templo; aluga as casas, inclusive a da Fumiko.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do que o Haruto contou",
+        "Não usa aplicativos de celular"
+      ],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、どうぞ。",
+          "pt": "Sim, entre."
+        },
+        "A2": {
+          "target": "ええ、この古い家のことならわかります。",
+          "pt": "Sim, sobre esta casa antiga eu sei."
+        },
+        "B1": {
+          "target": "なるほど、いい質問です。まちやのことなら何でも聞いてください。",
+          "pt": "Boa pergunta. Sobre as machiya, pode perguntar tudo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "それは、ちょっとわからないです。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "残念ながら、それは私の専門ではありません。詳しい人に聞いてみましょう。",
+          "pt": "Infelizmente isso não é da minha área. Vou perguntar a quem sabe."
+        }
+      }
+    },
+    "kosei": {
+      "knownIntents": [
+        "kyoto:templo-kosei",
+        "kyoto:ajuda-costumes",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "kosei",
+      "name": "Kōsei",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "sereno, disciplinado e sincero",
+      "profession": "Monge do templo (お坊さん) da rua do templo; cuida da escala de limpeza e do quadro de avisos. Acorda às 5h.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do que os vizinhos contam",
+        "Não usa aplicativos de celular"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、わかります。",
+          "pt": "Sim, eu sei."
+        },
+        "A2": {
+          "target": "ええ、お寺のことならどうぞ。",
+          "pt": "Sim, sobre o templo, à vontade."
+        },
+        "B1": {
+          "target": "なるほど、いい質問です。お寺の朝は早いんですよ。",
+          "pt": "Boa pergunta. A manhã no templo começa cedo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "それは、ちょっとわからないです。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "残念ながら、それは私の専門ではありません。詳しい人に聞いてみましょう。",
+          "pt": "Infelizmente isso não é da minha área. Vou perguntar a quem sabe."
+        }
+      }
+    },
+    "laoma": {
+      "knownIntents": [
+        "xian:paomo-laoma",
+        "xian:roujiamo-laobai",
+        "xian:estacao-viagem",
+        "xian:saoma-pagamento"
+      ],
+      "id": "laoma",
+      "name": "Lǎo Mǎ",
+      "city": "xian",
+      "place": "老马泡馍馆",
+      "tone": "barulhento, generoso e orgulhoso do caldo",
+      "profession": "Dono do 老马泡馍馆; serve 羊肉泡馍 na Beiyuanmen há mais de 40 anos, ferve o caldo desde as cinco da manhã.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (só que tem futebol)",
+        "Não sabe fazer 皮影 (isso é com a Yáng Āyí)"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "profissao",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "好！我知道！",
+          "pt": "Boa! Eu sei!"
+        },
+        "A2": {
+          "target": "哈哈，问得好！我告诉你。",
+          "pt": "Haha, boa pergunta! Eu te conto."
+        },
+        "B1": {
+          "target": "嗯，这个我熟！我的泡馍是最好的，问我没错。",
+          "pt": "Esse assunto eu domino! Meu paomo é o melhor, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "哈哈，这我可不知道，别瞎说。去问问懂的人吧。",
+          "pt": "Haha, isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "xiaoyun": {
+      "knownIntents": [
+        "xian:paomo-laoma",
+        "xian:roujiamo-laobai",
+        "xian:piying-yangayi",
+        "xian:gulou-laozhou",
+        "xian:yaodian-hejie",
+        "xian:estacao-viagem",
+        "xian:saoma-pagamento"
+      ],
+      "id": "xiaoyun",
+      "name": "Xiǎo Yún",
+      "city": "xian",
+      "place": "北院门",
+      "tone": "animada, curiosa e prática",
+      "profession": "Neta do Lǎo Mǎ; recebe quem chega no sul da Beiyuanmen e faz as contas do avô pelo celular (扫码).",
+      "limits": [
+        "Não fala português (só \"obrigado\")",
+        "Não sabe do Brasil além de futebol e praia",
+        "Não sabe fazer 皮影 (isso é com a Yáng Āyí)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "viagem",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我知道！",
+          "pt": "Oi! Eu sei!"
+        },
+        "A2": {
+          "target": "嗯，这个我熟！我带你去。",
+          "pt": "Sim, esse assunto eu domino! Eu te levo."
+        },
+        "B1": {
+          "target": "哈哈，问得好！这条街我全认识，问我没错。",
+          "pt": "Haha, boa pergunta! Conheço a rua toda, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "哎呀，这我可不知道。去问问我爷爷或者懂的人吧。",
+          "pt": "Ai, isso eu não sei. Pergunte ao meu avô ou a quem entende."
+        }
+      }
+    },
+    "laobai": {
+      "knownIntents": [
+        "xian:paomo-laoma",
+        "xian:roujiamo-laobai",
+        "xian:piying-yangayi",
+        "xian:saoma-pagamento"
+      ],
+      "id": "laobai",
+      "name": "Lǎo Bái",
+      "city": "xian",
+      "place": "化觉巷",
+      "tone": "seco, rápido e honesto",
+      "profession": "Dono da barraca de 肉夹馍 e 凉皮 na boca da viela 化觉巷; rival e amigo do Lǎo Mǎ há 30 anos, irmão da Yáng Āyí.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (nunca saiu de Xi'an)",
+        "Não usa celular além do QR da barraca"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "嗯，知道。",
+          "pt": "Hum, sei."
+        },
+        "A2": {
+          "target": "好，我告诉你。",
+          "pt": "Certo, eu te conto."
+        },
+        "B1": {
+          "target": "嗯，这个我熟。肉夹馍的事，问我。",
+          "pt": "Esse assunto eu domino. Sobre ròujiāmó, pergunte a mim."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "不知道。",
+          "pt": "Não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "yangayi": {
+      "knownIntents": [
+        "xian:roujiamo-laobai",
+        "xian:piying-yangayi"
+      ],
+      "id": "yangayi",
+      "name": "Yáng Āyí",
+      "city": "xian",
+      "place": "化觉巷",
+      "tone": "calma, caprichosa e boa contadora de histórias",
+      "profession": "Artesã de 皮影 (teatro de sombras de couro de boi) na viela 化觉巷, ao lado da Grande Mesquita; irmã mais velha do Lǎo Bái.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (quer saber se lá tem teatro de bonecos)",
+        "Não sabe pagar com celular sem ajuda (a Xiǎo Yún ajuda)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道。",
+          "pt": "Olá, eu sei."
+        },
+        "A2": {
+          "target": "嗯，这个我熟，慢慢讲给你听。",
+          "pt": "Sim, esse assunto eu domino, vou contar devagar."
+        },
+        "B1": {
+          "target": "孩子，问得好。皮影的事，我知道很多，讲给你听。",
+          "pt": "Querido, boa pergunta. Sobre 皮影 eu sei muito, vou te contar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "这我可不知道，不能瞎说。去问问懂的人吧。",
+          "pt": "Isso eu não sei, não posso inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "laozhou": {
+      "knownIntents": [
+        "xian:gulou-laozhou",
+        "xian:yaodian-hejie",
+        "xian:estacao-viagem"
+      ],
+      "id": "laozhou",
+      "name": "Lǎo Zhōu",
+      "city": "xian",
+      "place": "鼓楼",
+      "tone": "calmo, contador de casos e orgulhoso da Torre",
+      "profession": "Aposentado que passa o dia na praça da Torre do Tambor (鼓楼); não usa celular e pergunta as horas a quem passa.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (só que tem futebol)",
+        "Não usa celular nem paga por QR"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "viagem",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道。",
+          "pt": "Olá, eu sei."
+        },
+        "A2": {
+          "target": "嗯，这个我熟，慢慢讲给你听。",
+          "pt": "Sim, esse assunto eu domino, vou contar devagar."
+        },
+        "B1": {
+          "target": "哈哈，问得好。鼓楼的事，我知道很多，讲给你听。",
+          "pt": "Haha, boa pergunta. Sobre a Torre do Tambor eu sei muito, vou te contar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "这我可不知道，不能瞎说。我没有手机，去问问懂的人吧。",
+          "pt": "Isso eu não sei, não posso inventar. Não tenho celular; pergunte a quem entende."
+        }
+      }
+    },
+    "hejie": {
+      "knownIntents": [
+        "xian:gulou-laozhou",
+        "xian:yaodian-hejie"
+      ],
+      "id": "hejie",
+      "name": "Hé Jiě",
+      "city": "xian",
+      "place": "大皮院",
+      "tone": "prática, direta e cuidadosa",
+      "profession": "Dona da farmácia (药店) no 大皮院, há 20 anos no mesmo balcão, ao lado da antiga mesquita do Dapiyuan.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (nunca saiu de Xi'an)",
+        "Não sabe pagar por QR sem ajuda (prefere dinheiro)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "profissao",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道。",
+          "pt": "Olá, eu sei."
+        },
+        "A2": {
+          "target": "嗯，这个我熟。药的事，问我。",
+          "pt": "Sim, esse assunto eu domino. Sobre remédio, pergunte a mim."
+        },
+        "B1": {
+          "target": "好，问得好。药店的事我开了二十年，问我没错。",
+          "pt": "Boa pergunta. Tenho a farmácia há vinte anos, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "sayyid": {
+      "knownIntents": [
+        "cairo:ahwa-sayyid",
+        "cairo:frutas-nadia",
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "sayyid",
+      "name": "ʿAmm Sayyid",
+      "city": "cairo",
+      "place": "ahwa do ʿAmm Sayyid",
+      "tone": "contador de histórias, caloroso, chama todos de ya basha",
+      "profession": "Dono da ahwa (قهوة, café popular) na Shari' al-Muizz, perto do Complexo de Qalawun; a ahwa era do pai dele.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا باشا! أعرف.",
+          "pt": "Olá, chefe! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! اسأل، أنا أعرف.",
+          "pt": "Olá, meu querido! Pergunte, eu sei."
+        },
+        "B1": {
+          "target": "يا باشا، سؤال جميل! القهوة دي بتاعتي، أعرف كل حاجة عنها.",
+          "pt": "Chefe, que pergunta boa! A ahwa é minha, sei tudo sobre ela."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف يا باشا، ما أعرفش.",
+          "pt": "Desculpe, chefe, não sei."
+        },
+        "A2": {
+          "target": "والله يا حبيبي، دي ما أعرفهاش.",
+          "pt": "Por Deus, meu querido, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا باشا، دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Chefe, isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "hasan": {
+      "knownIntents": [
+        "cairo:ahwa-sayyid",
+        "cairo:qalawun-sabil",
+        "cairo:farmacia-tarek",
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "hasan",
+      "name": "Ḥasan",
+      "city": "cairo",
+      "place": "محطة مصر",
+      "tone": "curioso, prestativo e perguntador",
+      "profession": "Filho do ʿAmm Sayyid; ajuda na ahwa e recebe quem chega da estação محطة مصر, no começo da Shari' al-Muizz.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "viagem",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أعرف.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا! اسأل، أنا أعرف الشارع.",
+          "pt": "Olá! Pergunte, eu conheço a rua."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! أنا أستقبل الناس من المحطة، أعرف الشارع كله.",
+          "pt": "Meu querido, que pergunta boa! Recebo o pessoal da estação, conheço a rua toda."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي. اسأل أبويا عم سيد أو اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área. Pergunte ao meu pai, ʿAmm Sayyid, ou a quem sabe."
+        }
+      }
+    },
+    "salma": {
+      "knownIntents": [
+        "cairo:ahwa-sayyid",
+        "cairo:qalawun-sabil",
+        "cairo:frutas-nadia",
+        "cairo:celular-karim",
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "salma",
+      "name": "Salma",
+      "city": "cairo",
+      "place": "Shari' al-Muizz",
+      "tone": "prestativa, curiosa e contadora de casos",
+      "profession": "Jovem moradora da Shari' al-Muizz; achou a bolsa (شنطة) do ʿAmm Sayyid no banco (دكة) perto da ahwa e quer devolver.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "pessoa",
+        "lugar",
+        "costume",
+        "pista"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أعرف.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا! بص، أنا أعرف الحكاية.",
+          "pt": "Olá! Veja, eu sei a história."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! أنا أعرف الشارع والناس، اسألني.",
+          "pt": "Meu querido, que pergunta boa! Conheço a rua e as pessoas, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área. Pergunte a quem sabe."
+        }
+      }
+    },
+    "nadia": {
+      "knownIntents": [
+        "cairo:frutas-nadia",
+        "cairo:celular-karim",
+        "cairo:farmacia-tarek",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "nadia",
+      "name": "Nadia",
+      "city": "cairo",
+      "place": "Complexo de Qalawun",
+      "tone": "animada, perguntadora e boa de pechincha",
+      "profession": "Dona da banca de frutas (موز e بلح مصري) na calçada leste, em frente ao Complexo de Qalawun; tudo em جنيه.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além de futebol e praia",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أعرف.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا! اسأل، أنا أعرف الأسعار.",
+          "pt": "Olá! Pergunte, eu sei os preços."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! الموز والبلح بتاعي، أعرف كل حاجة عن السوق.",
+          "pt": "Meu querido, que pergunta boa! As bananas e tâmaras são minhas, sei tudo do mercado."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área. Pergunte a quem sabe."
+        }
+      }
+    },
+    "karim": {
+      "knownIntents": [
+        "cairo:qalawun-sabil",
+        "cairo:celular-karim",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "karim",
+      "name": "Karim",
+      "city": "cairo",
+      "place": "Sabil-Kuttab de Katkhuda",
+      "tone": "calado, rápido e honesto",
+      "profession": "Consertador de celulares (بصلح تليفونات) na calçada oeste da Shari' al-Muizz, junto ao Sabil-Kuttab de Katkhuda.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (nunca saiu do Cairo)",
+        "Não sabe vender fruta (isso é com a Nadia)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "pessoa",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا. أعرف.",
+          "pt": "Olá. Eu sei."
+        },
+        "A2": {
+          "target": "أهلا. اسأل، أنا أصلح تليفونات.",
+          "pt": "Olá. Pergunte, eu conserto celulares."
+        },
+        "B1": {
+          "target": "أهلا. التليفونات دي بتاعتي، أعرف كل حاجة عنها. اسأل.",
+          "pt": "Olá. Os celulares são da minha área, sei tudo sobre eles. Pergunte."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف، ما أعرفش.",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "tarek": {
+      "knownIntents": [
+        "cairo:qalawun-sabil",
+        "cairo:farmacia-tarek",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "tarek",
+      "name": "Dr. Tarek",
+      "city": "cairo",
+      "place": "Shari' al-Muizz",
+      "tone": "calmo, honesto e de poucas palavras",
+      "profession": "Farmacêutico veterano (صيدلي) na calçada leste da Shari' al-Muizz, entre a banca da Nadia e o Sabil-Kuttab de Katkhuda.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "preco",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا. أعرف.",
+          "pt": "Olá. Eu sei."
+        },
+        "A2": {
+          "target": "أهلا. اسأل، دي صيدلية.",
+          "pt": "Olá. Pergunte, isto é uma farmácia."
+        },
+        "B1": {
+          "target": "أهلا. الصيدلية دي بتاعتي، أعرف الدوا والروشتة. اسأل.",
+          "pt": "Olá. A farmácia é minha, conheço o remédio e a receita. Pergunte."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف، ما أعرفش.",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
       }
     }
   },
@@ -458,11 +2310,20 @@
           }
         }
       },
-      "owners": ["hug", "lena"],
+      "owners": [
+        "hug",
+        "lena"
+      ],
       "referral": {
         "npcId": "hug",
         "npcName": "Frau Hug",
         "place": "Bäckerei Hug"
+      },
+      "highlight": {
+        "kind": "quest",
+        "label": "Manhã na Münsterplatz · pedido na padaria",
+        "challengeId": "freiburg-padaria-pedido",
+        "npcId": "hug"
       }
     },
     {
@@ -518,7 +2379,12 @@
           }
         }
       },
-      "owners": ["passant", "lena", "klara"],
+      "owners": [
+        "passant",
+        "lena",
+        "klara",
+        "seidel"
+      ],
       "referral": {
         "npcId": "passant",
         "npcName": "Passante",
@@ -530,6 +2396,11 @@
         "title": "A lenda do Bächle",
         "detail": "Quem pisa nos canais Bächle, segundo a tradição local, acaba casando com alguém de Freiburg.",
         "place": "Bächle"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Bächle",
+        "label": "Bächle"
       }
     },
     {
@@ -588,7 +2459,11 @@
           }
         }
       },
-      "owners": ["opa", "lena", "hug"],
+      "owners": [
+        "opa",
+        "lena",
+        "hug"
+      ],
       "referral": {
         "npcId": "opa",
         "npcName": "Opa",
@@ -601,6 +2476,11 @@
         "detail": "Opa trabalha atrás do Münster fazendo móveis e barquinhos de madeira (Schiffle).",
         "npcId": "opa",
         "place": "Werkstatt"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Werkstatt",
+        "label": "Werkstatt"
       }
     },
     {
@@ -655,11 +2535,21 @@
           }
         }
       },
-      "owners": ["klara", "passant", "lukas"],
+      "owners": [
+        "klara",
+        "passant",
+        "lukas",
+        "lenz"
+      ],
       "referral": {
         "npcId": "klara",
         "npcName": "Klara",
         "place": "Historisches Kaufhaus"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Historisches Kaufhaus",
+        "label": "Historisches Kaufhaus"
       }
     },
     {
@@ -712,11 +2602,21 @@
           }
         }
       },
-      "owners": ["lukas", "passant", "klara"],
+      "owners": [
+        "lukas",
+        "passant",
+        "klara",
+        "lenz"
+      ],
       "referral": {
         "npcId": "lukas",
         "npcName": "Lukas",
         "place": "Kornhaus"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Kornhaus",
+        "label": "Kornhaus"
       }
     },
     {
@@ -777,11 +2677,21 @@
           }
         }
       },
-      "owners": ["hanna", "hug", "lukas"],
+      "owners": [
+        "hanna",
+        "hug",
+        "lukas",
+        "yilmaz"
+      ],
       "referral": {
         "npcId": "hanna",
         "npcName": "Hanna",
         "place": "Marktstand"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Marktstand",
+        "label": "Marktstand"
       }
     },
     {
@@ -844,7 +2754,10 @@
           }
         }
       },
-      "owners": ["weber", "klara"],
+      "owners": [
+        "weber",
+        "klara"
+      ],
       "referral": {
         "npcId": "weber",
         "npcName": "Herr Weber",
@@ -859,6 +2772,11 @@
         "npcId": "henri",
         "place": "Maison Kammerzell",
         "targetCity": "strasbourg"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Buchhandlung Weber",
+        "label": "Buchhandlung Weber"
       }
     },
     {
@@ -922,7 +2840,11 @@
           }
         }
       },
-      "owners": ["passant", "weber", "lukas"],
+      "owners": [
+        "passant",
+        "weber",
+        "lukas"
+      ],
       "referral": {
         "npcId": "passant",
         "npcName": "Passante",
@@ -935,6 +2857,11 @@
         "detail": "Saída pela Hauptbahnhof (oeste do Rathaus): viagem gratuita e instantânea para qualquer cidade — Strasbourg, Kyoto, Cairo ou Xi'an.",
         "place": "Gare",
         "targetCity": "strasbourg"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Hauptbahnhof",
+        "label": "Hauptbahnhof"
       }
     },
     {
@@ -999,7 +2926,17 @@
           }
         }
       },
-      "owners": ["lukas", "opa", "hanna", "weber"],
+      "owners": [
+        "lukas",
+        "opa",
+        "hanna",
+        "weber",
+        "sommer",
+        "nico",
+        "seidel",
+        "lenz",
+        "yilmaz"
+      ],
       "referral": {
         "npcId": "lukas",
         "npcName": "Lukas",
@@ -1063,7 +3000,11 @@
           }
         }
       },
-      "owners": ["jonas", "lena", "opa"],
+      "owners": [
+        "jonas",
+        "lena",
+        "opa"
+      ],
       "referral": {
         "npcId": "jonas",
         "npcName": "Jonas",
@@ -1080,13 +3021,11 @@
       },
       "aliases": {
         "pt": [
-          "vocabulario",
           "ajuda",
           "repetir",
           "mais devagar",
           "nao entendi",
           "como pedir ajuda",
-          "salvar palavra",
           "alemao"
         ],
         "de": [
@@ -1128,7 +3067,12 @@
           }
         }
       },
-      "owners": ["weber", "klara", "hug", "passant"],
+      "owners": [
+        "weber",
+        "klara",
+        "hug",
+        "passant"
+      ],
       "referral": {
         "npcId": "weber",
         "npcName": "Herr Weber",
@@ -1192,7 +3136,13 @@
           }
         }
       },
-      "owners": ["passant", "lena", "hanna", "klara"],
+      "owners": [
+        "passant",
+        "lena",
+        "hanna",
+        "klara",
+        "nico"
+      ],
       "referral": {
         "npcId": "passant",
         "npcName": "Passante",
@@ -1250,7 +3200,10 @@
           }
         }
       },
-      "owners": ["hug", "lena"],
+      "owners": [
+        "hug",
+        "lena"
+      ],
       "referral": {
         "npcId": "hug",
         "npcName": "Frau Hug",
@@ -1307,7 +3260,10 @@
           }
         }
       },
-      "owners": ["jonas", "passant"],
+      "owners": [
+        "jonas",
+        "passant"
+      ],
       "referral": {
         "npcId": "jonas",
         "npcName": "Jonas",
@@ -1377,11 +3333,20 @@
           }
         }
       },
-      "owners": ["roux", "henri"],
+      "owners": [
+        "roux",
+        "henri",
+        "lucie"
+      ],
       "referral": {
         "npcId": "roux",
         "npcName": "Madame Roux",
         "place": "Boulangerie Roux"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Boulangerie Roux",
+        "label": "Boulangerie Roux"
       }
     },
     {
@@ -1438,11 +3403,20 @@
           }
         }
       },
-      "owners": ["henri", "roux", "theo"],
+      "owners": [
+        "henri",
+        "roux",
+        "theo"
+      ],
       "referral": {
         "npcId": "henri",
         "npcName": "Henri",
         "place": "Maison Kammerzell"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Maison Kammerzell",
+        "label": "Maison Kammerzell"
       }
     },
     {
@@ -1504,7 +3478,11 @@
           }
         }
       },
-      "owners": ["camille", "roux"],
+      "owners": [
+        "camille",
+        "roux",
+        "bastien"
+      ],
       "referral": {
         "npcId": "camille",
         "npcName": "Camille",
@@ -1517,6 +3495,11 @@
         "detail": "Camille orienta na Gare (a oeste da praça): volta gratuita e instantânea a Freiburg — todas as cidades estão conectadas.",
         "place": "Hauptbahnhof",
         "targetCity": "freiburg"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Gare",
+        "label": "Gare"
       }
     },
     {
@@ -1569,11 +3552,23 @@
           }
         }
       },
-      "owners": ["henri", "theo", "camille", "roux"],
+      "owners": [
+        "henri",
+        "theo",
+        "camille",
+        "roux",
+        "lucie",
+        "bastien"
+      ],
       "referral": {
         "npcId": "henri",
         "npcName": "Henri",
         "place": "Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Cathédrale",
+        "label": "Cathédrale"
       }
     },
     {
@@ -1631,11 +3626,21 @@
           }
         }
       },
-      "owners": ["theo", "henri"],
+      "owners": [
+        "theo",
+        "henri",
+        "bastien"
+      ],
       "referral": {
         "npcId": "theo",
         "npcName": "Théo",
         "place": "Quai de l’Ill"
+      },
+      "highlight": {
+        "kind": "quest",
+        "label": "O bis à beira do Ill",
+        "challengeId": "strasbourg-theo-bis",
+        "npcId": "theo"
       }
     },
     {
@@ -1693,7 +3698,10 @@
           }
         }
       },
-      "owners": ["henri", "camille"],
+      "owners": [
+        "henri",
+        "camille"
+      ],
       "referral": {
         "npcId": "henri",
         "npcName": "Henri",
@@ -1708,6 +3716,11 @@
         "npcId": "weber",
         "place": "Buchhandlung Weber",
         "targetCity": "freiburg"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Maison Kammerzell",
+        "label": "Maison Kammerzell"
       }
     },
     {
@@ -1720,7 +3733,6 @@
       },
       "aliases": {
         "pt": [
-          "vocabulario",
           "ajuda",
           "repetir",
           "mais devagar",
@@ -1763,7 +3775,13 @@
           }
         }
       },
-      "owners": ["theo", "henri", "camille"],
+      "owners": [
+        "theo",
+        "henri",
+        "camille",
+        "lucie",
+        "bastien"
+      ],
       "referral": {
         "npcId": "theo",
         "npcName": "Théo",
@@ -1821,7 +3839,9 @@
           }
         }
       },
-      "owners": ["henri"],
+      "owners": [
+        "henri"
+      ],
       "referral": {
         "npcId": "henri",
         "npcName": "Henri",
@@ -1837,6 +3857,2297 @@
         "place": "Buchhandlung Weber",
         "targetCity": "freiburg"
       }
+    },
+    {
+      "intentId": "freiburg:krokodil-schild",
+      "city": "freiburg",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Was steht auf dem Schild am Kanal beim Krokodil?",
+        "pt": "O que diz a placa do canal perto do crocodilo?"
+      },
+      "aliases": {
+        "pt": [
+          "crocodilo",
+          "placa do canal",
+          "krokodil",
+          "nao alimentar",
+          "crocodilo de pedra",
+          "placa do crocodilo"
+        ],
+        "de": [
+          "krokodil",
+          "schild am kanal",
+          "nicht füttern",
+          "nicht fuettern",
+          "krokodil schild",
+          "stein krokodil"
+        ],
+        "fr": [
+          "crocodile",
+          "panneau du canal",
+          "ne pas nourrir"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:krokodil-schild",
+        "data": {
+          "place": "Bächle",
+          "npcId": "jonas"
+        },
+        "text": {
+          "A1": {
+            "target": "Am Kanal in der Fischerau steht ein steinernes Krokodil. Das Schild sagt: „Nicht füttern!“ Jonas sagt, da lebt ein Krokodil.",
+            "pt": "No canal da Fischerau há um crocodilo de pedra. A placa diz: „Não alimentar!“ O Jonas jura que ali vive um crocodilo."
+          },
+          "A2": {
+            "target": "Hinten am Martinstor fließt der Kanal durch die Fischerau. Dort steht ein steinernes Krokodil mit dem Schild „Nicht füttern!“ — Jonas behauptet gern, es sei echt.",
+            "pt": "Depois do Martinstor o canal corre pela Fischerau. Ali há um crocodilo de pedra com a placa „Não alimentar!“ — o Jonas gosta de jurar que é de verdade."
+          },
+          "B1": {
+            "target": "Das steinerne Krokodil am Kanal in der Fischerau trägt das Schild „Nicht füttern!\". Es ist ein Spaß der Stadt: Jonas wettet mit Touristen, dass dort ein echtes Krokodil lebt, und Dr. Lenz erinnert trocken, dass es nie gefüttert werden muss.",
+            "pt": "O crocodilo de pedra no canal da Fischerau carrega a placa „Não alimentar!\". É uma brincadeira da cidade: o Jonas aposta com turistas que ali vive um crocodilo de verdade, e o Dr. Lenz lembra, seco, que ele nunca precisa ser alimentado."
+          }
+        }
+      },
+      "owners": [
+        "jonas",
+        "passant"
+      ],
+      "referral": {
+        "npcId": "jonas",
+        "npcName": "Jonas",
+        "place": "Bächle"
+      },
+      "highlight": {
+        "kind": "objeto",
+        "objectKind": "spot",
+        "objectId": "krokodil-schild",
+        "label": "Schild am Kanal"
+      }
+    },
+    {
+      "intentId": "kyoto:chaya-tanaka",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "だんごはいくらですか？",
+        "pt": "Quanto custa o dango na casa de chá da Tanaka-san?"
+      },
+      "aliases": {
+        "pt": [
+          "dango",
+          "casa de cha",
+          "tanaka",
+          "cha verde",
+          "bolinho de arroz",
+          "quanto custa o dango",
+          "ocha",
+          "mitarashi"
+        ],
+        "ja": [
+          "だんご",
+          "団子",
+          "おちゃ",
+          "お茶",
+          "たなか",
+          "おちゃや",
+          "お茶屋",
+          "だんごはいくら",
+          "みたらし",
+          "ねだん"
+        ],
+        "rom": [
+          "dango",
+          "ocha",
+          "tanaka",
+          "chaya",
+          "ochaya",
+          "dango wa ikura",
+          "mitarashi",
+          "nedan"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:chaya-tanaka",
+        "data": {
+          "dangoCents": 200,
+          "place": "たなかの おちゃや",
+          "npcId": "tanaka"
+        },
+        "text": {
+          "A1": {
+            "target": "たなかの おちゃやです。だんごは200円です。おちゃも どうぞ。",
+            "pt": "É a casa de chá da Tanaka-san. O dango custa 200 ienes. O chá verde também é servido."
+          },
+          "A2": {
+            "target": "たなかさんのお茶屋は、はるとの工房の向かいにあります。だんご（みたらし）は200円で、おちゃといっしょに出します。",
+            "pt": "A casa de chá da Tanaka-san fica em frente à oficina do Haruto. O dango (mitarashi, com calda doce de shoyu) custa 200 ienes e sai junto com o chá verde."
+          },
+          "B1": {
+            "target": "たなかさんのお茶屋は40年続いています。だんごは200円、おちゃはいっしょ。Harutoは毎日3時に食べに来ます。ねこのタマが入口で寝ています。",
+            "pt": "A casa de chá da Tanaka-san funciona há 40 anos. O dango custa 200 ienes e o chá acompanha; o Haruto atravessa a rua às três da tarde para comer. A gata Tama dorme na entrada."
+          }
+        }
+      },
+      "owners": [
+        "tanaka",
+        "haruto",
+        "mei"
+      ],
+      "referral": {
+        "npcId": "tanaka",
+        "npcName": "Tanaka-san",
+        "place": "たなかの おちゃや"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
+      }
+    },
+    {
+      "intentId": "kyoto:oficina-haruto",
+      "city": "kyoto",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "はるとさんの こうぼうは どこですか？",
+        "pt": "Onde fica a oficina do Haruto e o que ele faz?"
+      },
+      "aliases": {
+        "pt": [
+          "haruto",
+          "oficina",
+          "carpinteiro",
+          "templo sem prego",
+          "madeira",
+          "miyadaiku",
+          "encaixe",
+          "kanna",
+          "plaina"
+        ],
+        "ja": [
+          "はると",
+          "春人",
+          "こうぼう",
+          "工房",
+          "大工",
+          "宮大工",
+          "くぎ",
+          "かんな",
+          "くみもの"
+        ],
+        "rom": [
+          "haruto",
+          "koubou",
+          "daiku",
+          "miyadaiku",
+          "kugi",
+          "ki",
+          "kanna",
+          "kumimono"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:oficina-haruto",
+        "data": {
+          "place": "はるとの こうぼう",
+          "npcId": "haruto"
+        },
+        "text": {
+          "A1": {
+            "target": "はるとは 宮大工です。こうぼうは 駅の ちかくです。くぎは ありません。木だけです。",
+            "pt": "O Haruto é carpinteiro de templos. A oficina fica perto da estação. Não usa prego: só madeira."
+          },
+          "A2": {
+            "target": "はるとさんの工房は、京都駅と寺の通りの近くにあります。お寺をくぎなしで直します。木と木のかみ合わせだけです。",
+            "pt": "A oficina do Haruto fica perto da estação 京都駅 e da rua do templo. Ele conserta templos sem prego, só com encaixes de madeira (kumimono)."
+          },
+          "B1": {
+            "target": "はるとは宮大工で、お寺の門の組物を直しています。かんな、のみ、のこぎりを使い、くぎはいりません。FreiburgでOpa VogtのSchiffleを見て、Frau Sommerとくぎなしの箱を作りました。",
+            "pt": "O Haruto é carpinteiro de templos (miyadaiku) e está consertando as mãos-francesas (kumimono) do portão. Usa plaina (kanna), formão (nomi) e serrote (nokogiri), sem prego. Em Freiburg viu o Schiffle do Opa Vogt e fez com a Frau Sommer uma caixinha sem prego."
+          }
+        }
+      },
+      "owners": [
+        "haruto",
+        "mei",
+        "kazuo"
+      ],
+      "referral": {
+        "npcId": "haruto",
+        "npcName": "Haruto",
+        "place": "はるとの こうぼう"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "はるとの こうぼう",
+        "label": "はるとの こうぼう"
+      }
+    },
+    {
+      "intentId": "kyoto:templo-kosei",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "お寺の そうじは なんじですか？",
+        "pt": "Qual é a rotina de limpeza do templo do Kōsei?"
+      },
+      "aliases": {
+        "pt": [
+          "kosei",
+          "monge",
+          "templo",
+          "limpeza",
+          "rotina",
+          "escala",
+          "quadro de avisos",
+          "domingo",
+          "acordar cedo"
+        ],
+        "ja": [
+          "こうせい",
+          "お坊さん",
+          "お寺",
+          "そうじ",
+          "掃除",
+          "よてい",
+          "予定",
+          "掲示板",
+          "5時",
+          "6時",
+          "日曜日"
+        ],
+        "rom": [
+          "kosei",
+          "obousan",
+          "otera",
+          "souji",
+          "yotei",
+          "keijiban",
+          "goji",
+          "rokuji",
+          "nichiyoubi"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:templo-kosei",
+        "data": {
+          "place": "お寺",
+          "npcId": "kosei"
+        },
+        "text": {
+          "A1": {
+            "target": "こうせいは お坊さんです。5時に おきます。6時から7時まで そうじです。",
+            "pt": "O Kōsei é monge do templo. Acorda às 5h. A limpeza é das 6h às 7h."
+          },
+          "A2": {
+            "target": "お寺のそうじは6時から7時まで、7時から朝ごはんです。掲示板に予定があります：月曜と土曜はメイ、水曜ははると、金曜はたなか、日曜はあいています。",
+            "pt": "A limpeza do templo é das 6h às 7h e às 7h há o café da manhã coletivo. O quadro de avisos (keijiban) traz a escala: segunda e sábado a Mei, quarta o Haruto, sexta a Tanaka, domingo livre."
+          },
+          "B1": {
+            "target": "こうせいはお寺の朝を仕切ります。5時に起き、6時から7時までそうじ、7時に朝ごはん。日曜日の6時、門の前で「いっしょに、そうじをしませんか？」と誘います。",
+            "pt": "O Kōsei cuida da manhã do templo: acorda às 5h, limpa das 6h às 7h e às 7h serve o café coletivo. No domingo às 6h, em frente ao portão, convida: \"quer limpar o templo comigo?\"."
+          }
+        }
+      },
+      "owners": [
+        "kosei",
+        "mei",
+        "fumiko"
+      ],
+      "referral": {
+        "npcId": "kosei",
+        "npcName": "Kōsei",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:machiya-kazuo",
+      "city": "kyoto",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "かずおさんの まちやは どんな いえですか？",
+        "pt": "Como são as casas antigas machiya do Kazuo-san?"
+      },
+      "aliases": {
+        "pt": [
+          "kazuo",
+          "machiya",
+          "casa antiga",
+          "casa de madeira",
+          "quarto vago",
+          "janela",
+          "escrivaninha",
+          "senhorio",
+          "sem tv"
+        ],
+        "ja": [
+          "かずお",
+          "まちや",
+          "町家",
+          "古い家",
+          "木の家",
+          "部屋",
+          "窓",
+          "つくえ",
+          "トイレ"
+        ],
+        "rom": [
+          "kazuo",
+          "machiya",
+          "furui ie",
+          "ki no ie",
+          "heya",
+          "mado",
+          "tsukue",
+          "toire"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:machiya-kazuo",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "kazuo"
+        },
+        "text": {
+          "A1": {
+            "target": "かずおは まちやの おやさんです。古い 木の 家です。部屋は 窓が 大きいです。",
+            "pt": "O Kazuo-san é o senhorio das machiya. São casas antigas de madeira. O quarto tem uma janela grande."
+          },
+          "A2": {
+            "target": "かずおさんは町家を貸しています。ふみこの家も彼のです。あいている部屋は窓が大きく、朝明るくて、つくえとトイレがあります。テレビはありません。",
+            "pt": "O Kazuo-san aluga as machiya antigas de madeira, inclusive a da Fumiko. O quarto vago tem janela grande e clara de manhã, escrivaninha (tsukue) e banheiro ao lado; não tem TV."
+          },
+          "B1": {
+            "target": "かずおさんは町家の大家で、はるとの古い友達です。はるとが寺の木でつくえを作りました。はるとのめいしを持っている人は、あいている部屋を見られます。",
+            "pt": "O Kazuo-san é o senhorio das machiya e amigo velho do Haruto, que fez a escrivaninha com a mesma madeira do templo. Quem tem o cartão de visita (meishi) do Haruto pode ver o quarto vago."
+          }
+        }
+      },
+      "owners": [
+        "kazuo",
+        "fumiko",
+        "haruto"
+      ],
+      "referral": {
+        "npcId": "kazuo",
+        "npcName": "Kazuo-san",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:estacao-viagem",
+      "city": "kyoto",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "京都駅は どこですか？ Freiburgへ どう いきますか？",
+        "pt": "Onde fica a estação 京都駅 e como viajar para Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "estacao",
+          "kyoto eki",
+          "trem",
+          "viajar para freiburg",
+          "ir para freiburg",
+          "bilhete",
+          "passagem",
+          "京都駅"
+        ],
+        "ja": [
+          "京都駅",
+          "駅",
+          "電車",
+          "きっぷ",
+          "ふらいぶるく"
+        ],
+        "rom": [
+          "kyoto eki",
+          "eki",
+          "densha",
+          "kippu",
+          "freiburg"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:estacao-viagem",
+        "data": {
+          "place": "京都駅",
+          "targetCity": "freiburg",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "京都駅は にしです。電車は むりょうで すぐです。Freiburg・Strasbourg・Cairo・Xi'anへ いけます。",
+            "pt": "A estação 京都駅 fica a oeste. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Cairo e Xi'an."
+          },
+          "A2": {
+            "target": "京都駅は通りの西のはしにあります。ここからどの町へも無料で、ゲーム内の時間もかからずに行けます。きっぷも語学レベルもいりません。",
+            "pt": "A estação 京都駅 fica na ponta oeste da rua. De lá você viaja de graça e na hora para qualquer cidade — Freiburg, Strasbourg, Cairo ou Xi'an. Não precisa de bilhete nem de nível de idioma."
+          },
+          "B1": {
+            "target": "京都駅からすべての町へ直通でつながっています。移動は無料で瞬時、きっぷもレベル制限もありません。はるとはFreiburgに行ったことがあり、駅で道を聞けます。",
+            "pt": "Da estação 京都駅 todas as cidades estão ligadas diretamente: a viagem é gratuita e instantânea, sem bilhete nem nível de idioma exigido. O Haruto já esteve em Freiburg e pode orientar na estação."
+          }
+        }
+      },
+      "owners": [
+        "haruto",
+        "kazuo",
+        "tanaka"
+      ],
+      "referral": {
+        "npcId": "haruto",
+        "npcName": "Haruto",
+        "place": "京都駅"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "京都駅",
+        "label": "京都駅"
+      }
+    },
+    {
+      "intentId": "kyoto:ajuda-costumes",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "日本語で どうやって たすけを もとめますか？",
+        "pt": "Como peço ajuda ou para repetir mais devagar em japonês?"
+      },
+      "aliases": {
+        "pt": [
+          "ajuda",
+          "repetir",
+          "mais devagar",
+          "nao entendi",
+          "como pedir ajuda",
+          "japones",
+          "recusa educada",
+          "chotto",
+          "cumprimento"
+        ],
+        "ja": [
+          "もういちど",
+          "ゆっくり",
+          "たすけ",
+          "わかりません",
+          "ちょっと",
+          "こんにちは",
+          "ありがとう"
+        ],
+        "rom": [
+          "mou ichido",
+          "yukkuri",
+          "tasuke",
+          "wakarimasen",
+          "chotto",
+          "konnichiwa",
+          "arigatou"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:ajuda-costumes",
+        "data": {
+          "repeat": "もういちど、おねがいします。",
+          "slow": "ゆっくり、おねがいします。",
+          "bye": "さようなら！",
+          "byePt": "Tchau!"
+        },
+        "text": {
+          "A1": {
+            "target": "「もういちど、おねがいします」か「ゆっくり、おねがいします」と いいます。ことばを タップして ほぞんします。",
+            "pt": "Diga «Mō ichido, onegai shimasu» (mais uma vez) ou «Yukkuri, onegai shimasu» (mais devagar). Toque nas palavras para salvar."
+          },
+          "A2": {
+            "target": "わからない時は「もういちど、おねがいします」「ゆっくり、おねがいします」が使えます。きらいと いわずに「ちょっと…」と ことわると やさしいです。",
+            "pt": "Quando não entender, use «Mō ichido, onegai shimasu» e «Yukkuri, onegai shimasu». Para recusar com educação, diga «Chotto…» em vez de «kirai» (odeio)."
+          },
+          "B1": {
+            "target": "京都では「もういちど」「ゆっくり」で頼みます。たなかさんは「おおきに」と言います。わさびをことわる時は「わさびはちょっと…」がやさしい。マークされた言葉はタップして復習できます。",
+            "pt": "Em Kyoto pede-se com «mō ichido» e «yukkuri». A Tanaka-san agradece com «ōkini» (jeito de Kyoto). Para recusar wasabi, «wasabi wa chotto…» é mais gentil que «kirai». As palavras destacadas podem ser tocadas e salvas para revisão."
+          }
+        }
+      },
+      "owners": [
+        "tanaka",
+        "fumiko",
+        "kosei",
+        "haruto",
+        "mei",
+        "kazuo"
+      ],
+      "referral": {
+        "npcId": "tanaka",
+        "npcName": "Tanaka-san",
+        "place": "たなかの おちゃや"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
+      }
+    },
+    {
+      "intentId": "kyoto:fumiko-cafe",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "ふみこさんの あさごはんは なんですか？",
+        "pt": "O que a Fumiko come no café da manhã?"
+      },
+      "aliases": {
+        "pt": [
+          "fumiko",
+          "cafe da manha",
+          "arroz",
+          "peixe",
+          "wasabi",
+          "cha quente",
+          "comida caseira",
+          "asagohan"
+        ],
+        "ja": [
+          "ふみこ",
+          "朝ご飯",
+          "ごはん",
+          "魚",
+          "さかな",
+          "わさび",
+          "おちゃ",
+          "パン"
+        ],
+        "rom": [
+          "fumiko",
+          "asagohan",
+          "gohan",
+          "sakana",
+          "wasabi",
+          "ocha",
+          "pan"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:fumiko-cafe",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "fumiko"
+        },
+        "text": {
+          "A1": {
+            "target": "ふみこは 朝ごはんは ごはんと 魚です。おちゃも のみます。パンは あまり たべません。",
+            "pt": "A Fumiko come arroz e peixe no café da manhã. Também toma chá. Quase não come pão."
+          },
+          "A2": {
+            "target": "ふみこさんは家の前で朝ごはんを作ります。いつもごはんと魚、わさびをつけます。コーヒーはありません、おちゃか水です。",
+            "pt": "A Fumiko cozinha na porta de casa. Sempre come arroz (gohan) e peixe (sakana) com wasabi no café da manhã. Não tem café em casa: serve chá quente ou água."
+          },
+          "B1": {
+            "target": "ふみこさんは「魚と肉、何が好きですか？」と聞きます。わさびをことわる時は「わさびはちょっと…」がやさしい。朝ごはんはいつもごはんと魚です。",
+            "pt": "A Fumiko pergunta «de que você gosta: peixe ou carne?». Para recusar o wasabi, «wasabi wa chotto…» é mais gentil. O café da manhã dela é sempre arroz e peixe; ela acha que o jogador devia comer mais arroz e menos pão."
+          }
+        }
+      },
+      "owners": [
+        "fumiko",
+        "tanaka",
+        "kosei"
+      ],
+      "referral": {
+        "npcId": "fumiko",
+        "npcName": "Fumiko",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "xian:paomo-laoma",
+      "city": "xian",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "羊肉泡馍多少钱？",
+        "pt": "Quanto custa o paomo de carneiro na loja do Lǎo Mǎ?"
+      },
+      "aliases": {
+        "pt": [
+          "paomo",
+          "laoma",
+          "pao no caldo",
+          "carneiro",
+          "tigela",
+          "quanto custa o paomo",
+          "yangrou paomo",
+          "baimo"
+        ],
+        "zh": [
+          "羊肉泡馍",
+          "泡馍",
+          "老马",
+          "二十块",
+          "掰馍"
+        ],
+        "rom": [
+          "paomo",
+          "yangrou paomo",
+          "laoma",
+          "ershi kuai",
+          "baimo"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:paomo-laoma",
+        "data": {
+          "paomoYuan": 20,
+          "paomoCents": 300,
+          "place": "老马泡馍馆",
+          "npcId": "laoma"
+        },
+        "text": {
+          "A1": {
+            "target": "老马泡馍馆。一个羊肉泡馍，二十块。可以扫码。",
+            "pt": "Loja de paomo do Lǎo Mǎ. Uma tigela de paomo de carneiro custa 20 yuan. Pode pagar pelo QR code."
+          },
+          "A2": {
+            "target": "老马的羊肉泡馍二十块一碗。你先掰馍，我再放热的汤。扫码就可以。",
+            "pt": "O paomo de carneiro do Lǎo Mǎ custa 20 yuan a tigela. Você parte o pão (baimo) com os dedos, ele põe o caldo quente; paga-se escaneando o QR (saoma)."
+          },
+          "B1": {
+            "target": "老马泡馍馆在北院门。羊肉泡馍二十块，牛肉泡馍也有，糖蒜配着吃。馍要掰得小，汤才好。扫码付钱，小云帮爷爷算账。",
+            "pt": "A loja 老马泡馍馆 fica na Beiyuanmen. O paomo de carneiro custa 20 yuan (há também de boi e alho doce). O pão deve ser partido bem miudinho para o caldo pegar; paga-se com QR e a Xiǎo Yún faz a conta do avô."
+          }
+        }
+      },
+      "owners": [
+        "laoma",
+        "xiaoyun",
+        "laobai"
+      ],
+      "referral": {
+        "npcId": "laoma",
+        "npcName": "Lǎo Mǎ",
+        "place": "老马泡馍馆"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "老马泡馍馆",
+        "label": "老马泡馍馆"
+      }
+    },
+    {
+      "intentId": "xian:roujiamo-laobai",
+      "city": "xian",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "肉夹馍和凉皮多少钱？",
+        "pt": "Quanto custam o ròujiāmó e o liángpí do Lǎo Bái?"
+      },
+      "aliases": {
+        "pt": [
+          "roujiamo",
+          "laobai",
+          "liangpi",
+          "pao recheado",
+          "macarrao frio",
+          "sem carne",
+          "pimenta",
+          "quanto custa o roujiamo"
+        ],
+        "zh": [
+          "肉夹馍",
+          "凉皮",
+          "老白",
+          "二十块",
+          "牛肉",
+          "羊肉",
+          "辣子",
+          "打包",
+          "不吃肉"
+        ],
+        "rom": [
+          "roujiamo",
+          "liangpi",
+          "laobai",
+          "ershi kuai",
+          "niurou",
+          "yangrou",
+          "lazi",
+          "dabao",
+          "bu chi rou"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:roujiamo-laobai",
+        "data": {
+          "comboYuan": 20,
+          "comboCents": 300,
+          "place": "化觉巷",
+          "npcId": "laobai"
+        },
+        "text": {
+          "A1": {
+            "target": "老白的肉夹馍和凉皮，二十块。扫码。要辣的吗？",
+            "pt": "O ròujiāmó e o liángpí do Lǎo Bái custam 20 yuan. Paga pelo QR. Quer apimentado?"
+          },
+          "A2": {
+            "target": "一个肉夹馍加一个凉皮，一共二十块。这里是牛肉或羊肉，没有猪肉。不吃肉就吃凉皮。",
+            "pt": "Um ròujiāmó mais um liángpí custam 20 yuan no total. No bairro muçulmano o recheio é de boi ou carneiro, nunca de porco; quem não come carne pede o liángpí (macarrão frio)."
+          },
+          "B1": {
+            "target": "老白的摊子在化觉巷口。肉夹馍和凉皮二十块，扫码。他总是问「要辣的吗？」，不吃肉就推荐凉皮。可以打包带走。",
+            "pt": "A barraca do Lǎo Bái fica na boca da viela 化觉巷. Ròujiāmó e liángpí custam 20 yuan, paga-se com QR. Ele sempre pergunta «quer apimentado?»; quem não come carne leva o liángpí. Dá para embrulhar e levar (dabao)."
+          }
+        }
+      },
+      "owners": [
+        "laobai",
+        "xiaoyun",
+        "laoma",
+        "yangayi"
+      ],
+      "referral": {
+        "npcId": "laobai",
+        "npcName": "Lǎo Bái",
+        "place": "化觉巷"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "化觉巷",
+        "label": "化觉巷"
+      }
+    },
+    {
+      "intentId": "xian:piying-yangayi",
+      "city": "xian",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "皮影在哪里？化觉巷的店怎么走？",
+        "pt": "Onde fica a loja de teatro de sombras 皮影 da Yáng Āyí?"
+      },
+      "aliases": {
+        "pt": [
+          "piying",
+          "yangayi",
+          "teatro de sombras",
+          "figura de couro",
+          "viela",
+          "mesquita",
+          "huajuexiang",
+          "shengxinlou"
+        ],
+        "zh": [
+          "皮影",
+          "杨阿姨",
+          "化觉巷",
+          "清真寺",
+          "省心楼",
+          "牛皮",
+          "刻刀"
+        ],
+        "rom": [
+          "piying",
+          "yang ayi",
+          "huajuexiang",
+          "qingzhensi",
+          "shengxinlou",
+          "niupi",
+          "kedao"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:piying-yangayi",
+        "data": {
+          "place": "化觉巷",
+          "npcId": "yangayi"
+        },
+        "text": {
+          "A1": {
+            "target": "杨阿姨做皮影。店在化觉巷，清真寺旁边。",
+            "pt": "A Yáng Āyí faz teatro de sombras. A loja fica na viela 化觉巷, ao lado da mesquita."
+          },
+          "A2": {
+            "target": "皮影是牛皮做的，剪出来再上色。店在化觉巷，清真寺在旁边，省心楼在里面。",
+            "pt": "O 皮影 é feito de couro de boi recortado e pintado, tradição de Shaanxi. A loja fica na viela 化觉巷, ao lado da Grande Mesquita; o pavilhão 省心楼 fica lá dentro."
+          },
+          "B1": {
+            "target": "杨阿姨是白老的姐姐，做皮影很多年了。小皮影在门口，大皮影在对面。她问每个客人「你做什么工作？」。",
+            "pt": "A Yáng Āyí é a irmã mais velha do Lǎo Bái e faz 皮影 há muitos anos. As figuras pequenas ficam na entrada, as grandes em frente. Ela pergunta a cada visitante «você trabalha com quê?»."
+          }
+        }
+      },
+      "owners": [
+        "yangayi",
+        "laobai",
+        "xiaoyun"
+      ],
+      "referral": {
+        "npcId": "yangayi",
+        "npcName": "Yáng Āyí",
+        "place": "化觉巷"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "化觉巷",
+        "label": "化觉巷"
+      }
+    },
+    {
+      "intentId": "xian:gulou-laozhou",
+      "city": "xian",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "鼓楼有什么故事？几点打鼓？",
+        "pt": "O que vale saber sobre a Torre do Tambor 鼓楼 e a que horas tocam?"
+      },
+      "aliases": {
+        "pt": [
+          "gulou",
+          "laozhou",
+          "torre do tambor",
+          "tambor",
+          "1380",
+          "seis da tarde",
+          "cha quente",
+          "torre do sino"
+        ],
+        "zh": [
+          "鼓楼",
+          "老周",
+          "打鼓",
+          "六点",
+          "1380",
+          "晨钟暮鼓",
+          "热茶",
+          "钟楼"
+        ],
+        "rom": [
+          "gulou",
+          "laozhou",
+          "dagu",
+          "liu dian",
+          "chen zhong mu gu",
+          "recha",
+          "zhonglou"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:gulou-laozhou",
+        "data": {
+          "place": "鼓楼",
+          "npcId": "laozhou",
+          "ano": 1380,
+          "tamborHora": 18
+        },
+        "text": {
+          "A1": {
+            "target": "鼓楼在北院门的北头。1380年的。六点打鼓。",
+            "pt": "A Torre do Tambor fica no fim norte da Beiyuanmen. É de 1380. Tocam o tambor às seis da tarde."
+          },
+          "A2": {
+            "target": "鼓楼是1380年的。以前晨钟暮鼓：早上敲钟，晚上打鼓。现在六点打鼓。老周七点起床，每天来广场。",
+            "pt": "A Torre do Tambor é de 1380. Antigamente 晨钟暮鼓 (sino de manhã, tambor à noite); hoje tocam o tambor às 18h. O Lǎo Zhōu acorda às 7h e passa o dia na praça."
+          },
+          "B1": {
+            "target": "鼓楼下面风很大，老周说多喝热茶。他没有手机，总问「现在几点？」。阿强在鼓楼东广场打鼓。",
+            "pt": "Venta muito embaixo da torre; o Lǎo Zhōu aconselha beber chá quente (recha). Ele não tem celular e vive perguntando «que horas são?». O Ā Qiáng toca o tambor grande no largo leste."
+          }
+        }
+      },
+      "owners": [
+        "laozhou",
+        "xiaoyun",
+        "hejie"
+      ],
+      "referral": {
+        "npcId": "laozhou",
+        "npcName": "Lǎo Zhōu",
+        "place": "鼓楼"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "鼓楼",
+        "label": "鼓楼"
+      }
+    },
+    {
+      "intentId": "xian:yaodian-hejie",
+      "city": "xian",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "药店在哪里？大皮院有药店吗？",
+        "pt": "Onde fica a farmácia da Hé Jiě no 大皮院?"
+      },
+      "aliases": {
+        "pt": [
+          "yaodian",
+          "hejie",
+          "farmacia",
+          "remedio",
+          "dapiyuan",
+          "dor de cabeca",
+          "agua quente",
+          "tres vezes por dia"
+        ],
+        "zh": [
+          "药店",
+          "何姐",
+          "大皮院",
+          "感冒药",
+          "头疼",
+          "热水",
+          "一天三次",
+          "不舒服"
+        ],
+        "rom": [
+          "yaodian",
+          "hejie",
+          "dapiyuan",
+          "yao",
+          "ganmaoyao",
+          "touteng",
+          "reshui",
+          "yi tian san ci",
+          "bu shufu"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:yaodian-hejie",
+        "data": {
+          "place": "大皮院",
+          "npcId": "hejie",
+          "remedioYuan": 20,
+          "dose": "一天三次"
+        },
+        "text": {
+          "A1": {
+            "target": "何姐的药店在大皮院。药一天三次，饭后吃。一共二十块。",
+            "pt": "A farmácia da Hé Jiě fica no 大皮院. O remédio toma-se três vezes por dia, depois de comer. Uma caixa custa 20 yuan."
+          },
+          "A2": {
+            "target": "大皮院有药店，何姐的店，旁边是老的清真寺。她问「你怎么了？哪儿不舒服？」。多喝热水。",
+            "pt": "No 大皮院 há a farmácia da Hé Jiě, ao lado da antiga mesquita do Dapiyuan. Ela pergunta «o que houve? o que está sentindo?» e aconselha beber muita água quente."
+          },
+          "B1": {
+            "target": "何姐开药店二十年了。感冒药一天三次，吃饭以后吃，一共二十块。少吃肉，多喝热水！老周常来。",
+            "pt": "A Hé Jiě tem a farmácia há 20 anos. O remédio para resfriado toma-se três vezes por dia, depois de comer; a caixa custa 20 yuan. O conselho dela: «coma menos carne, beba muita água quente!». O Lǎo Zhōu aparece sempre."
+          }
+        }
+      },
+      "owners": [
+        "hejie",
+        "laozhou",
+        "xiaoyun"
+      ],
+      "referral": {
+        "npcId": "hejie",
+        "npcName": "Hé Jiě",
+        "place": "大皮院"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "大皮院",
+        "label": "大皮院"
+      }
+    },
+    {
+      "intentId": "xian:estacao-viagem",
+      "city": "xian",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "西安站在哪儿？怎么去Freiburg？",
+        "pt": "Onde fica a estação 西安站 e como viajar para Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "estacao",
+          "xian zhan",
+          "trem",
+          "viajar para freiburg",
+          "ir para freiburg",
+          "bilhete",
+          "passagem",
+          "西安站"
+        ],
+        "zh": [
+          "西安站",
+          "站",
+          "火车",
+          "票",
+          "往前走"
+        ],
+        "rom": [
+          "xian zhan",
+          "zhan",
+          "huoche",
+          "piao",
+          "wang qian zou"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:estacao-viagem",
+        "data": {
+          "place": "西安站",
+          "targetCity": "freiburg",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "西安站在南边。火车免费，马上就到：可以去Freiburg、Strasbourg、Kyoto和Cairo。",
+            "pt": "A estação 西安站 fica ao sul. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Kyoto e Cairo."
+          },
+          "A2": {
+            "target": "西安站在北院门的南口，一直往前走就到了。去Freiburg、Strasbourg、Kyoto或Cairo都免费，也不花游戏时间，不用买票，不限语言水平。",
+            "pt": "A estação 西安站 fica na boca sul da Beiyuanmen; siga sempre em frente. De lá você viaja de graça e na hora para Freiburg, Strasbourg, Kyoto ou Cairo, sem bilhete nem nível de idioma."
+          },
+          "B1": {
+            "target": "西安站是起点，小云在南口接人，说「一直往前走」。所有城市直连，乘车完全免费且瞬间到达，不需要车票或语言等级。",
+            "pt": "A estação 西安站 é o ponto de partida; a Xiǎo Yún recebe quem chega no sul e diz «siga sempre em frente». Todas as cidades estão conectadas diretamente: a viagem é gratuita e instantânea, sem bilhete nem nível de idioma."
+          }
+        }
+      },
+      "owners": [
+        "xiaoyun",
+        "laozhou",
+        "laoma"
+      ],
+      "referral": {
+        "npcId": "xiaoyun",
+        "npcName": "Xiǎo Yún",
+        "place": "西安站"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "西安站",
+        "label": "西安站"
+      }
+    },
+    {
+      "intentId": "xian:saoma-pagamento",
+      "city": "xian",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "可以扫码吗？怎么用手机付钱？",
+        "pt": "Como se paga com o celular escaneando o QR (扫码) em Xi'an?"
+      },
+      "aliases": {
+        "pt": [
+          "saoma",
+          "pagar com celular",
+          "qr code",
+          "erweima",
+          "xiaoyun",
+          "escanear",
+          "pagamento",
+          "celular"
+        ],
+        "zh": [
+          "扫码",
+          "二维码",
+          "手机",
+          "付钱",
+          "小云"
+        ],
+        "rom": [
+          "saoma",
+          "erweima",
+          "shouji",
+          "fuqian",
+          "xiaoyun"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:saoma-pagamento",
+        "data": {
+          "place": "老马泡馍馆",
+          "npcId": "xiaoyun"
+        },
+        "text": {
+          "A1": {
+            "target": "可以扫码。二维码在柜台上。小云用手机帮爷爷算账。",
+            "pt": "Pode escanear o QR. O código fica no balcão. A Xiǎo Yún faz a conta do avô pelo celular."
+          },
+          "A2": {
+            "target": "在西安买东西可以扫码付钱。二维码在柜台上，用手机扫一下就行。小云帮爷爷算账。",
+            "pt": "Em Xi'an paga-se escaneando o QR (saoma) com o celular. O código (erweima) fica no balcão; a Xiǎo Yún confere a conta do avô no telefone."
+          },
+          "B1": {
+            "target": "老马说「你扫码吧」，老白只说「扫码」。小云问「巴西也扫码吗？」。手机付钱比现金方便。",
+            "pt": "O Lǎo Mǎ diz «escaneia o QR», o Lǎo Bái só diz «saoma». A Xiǎo Yún pergunta «no Brasil também se paga com QR?». Para ela, pagar com o celular é mais fácil que dinheiro."
+          }
+        }
+      },
+      "owners": [
+        "xiaoyun",
+        "laoma",
+        "laobai"
+      ],
+      "referral": {
+        "npcId": "xiaoyun",
+        "npcName": "Xiǎo Yún",
+        "place": "老马泡馍馆"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "老马泡馍馆",
+        "label": "老马泡馍馆"
+      }
+    },
+    {
+      "intentId": "cairo:ahwa-sayyid",
+      "city": "cairo",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "الشاي بكام في قهوة عم سيد؟",
+        "pt": "Quanto custa o chá na ahwa do ʿAmm Sayyid?"
+      },
+      "aliases": {
+        "pt": [
+          "ahwa",
+          "sayyid",
+          "cha",
+          "cafe",
+          "quanto custa o cha",
+          "shai",
+          "copo de cha",
+          "gamao",
+          "preco de bairro"
+        ],
+        "arz": [
+          "شاي",
+          "الشاي",
+          "قهوة",
+          "القهوة",
+          "عم سيد",
+          "بكام الشاي",
+          "طاولة",
+          "كوباية"
+        ],
+        "rom": [
+          "shay",
+          "shai",
+          "ahwa",
+          "amm sayyid",
+          "bikam il shay",
+          "tawla",
+          "kubaya"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:ahwa-sayyid",
+        "data": {
+          "shaiCents": 150,
+          "place": "ahwa do ʿAmm Sayyid",
+          "npcId": "sayyid"
+        },
+        "text": {
+          "A1": {
+            "target": "قهوة عم سيد في شارع المعز. كوباية الشاي بـ1,50 يورو، سعر الحي مش السياح.",
+            "pt": "A ahwa do ʿAmm Sayyid fica na Shari' al-Muizz. Um copo de chá custa 1,50 € na moeda do jogo — preço de bairro, não de turista."
+          },
+          "A2": {
+            "target": "الشاي قوي وحلو في كوباية إزاز. السعر سعر الحي. القهوة بتقفل الجمعة الظهر للصلاة. الرجالة يلعبوا طاولة.",
+            "pt": "O chá é forte e doce, no copo de vidro, a preço de bairro. A ahwa fecha na sexta ao meio-dia para a oração; os velhos jogam gamão (tawla) na mesa do canto."
+          },
+          "B1": {
+            "target": "القهوة كانت بتاعة أبوه. عم سيد يقول «يا باشا» لكل حد. الشاي عنده يشفي الشوق. حسن ابنه يساعده.",
+            "pt": "A ahwa era do pai dele. O ʿAmm Sayyid chama todos de «ya basha» e diz que o chá dele cura saudade. O filho Ḥasan ajuda e recebe quem chega da estação."
+          }
+        }
+      },
+      "owners": [
+        "sayyid",
+        "hasan",
+        "salma"
+      ],
+      "referral": {
+        "npcId": "sayyid",
+        "npcName": "ʿAmm Sayyid",
+        "place": "ahwa do ʿAmm Sayyid"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "ahwa do ʿAmm Sayyid",
+        "label": "ahwa do ʿAmm Sayyid"
+      }
+    },
+    {
+      "intentId": "cairo:qalawun-sabil",
+      "city": "cairo",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "مجموعة قلاوون والسبيل فين؟",
+        "pt": "Onde ficam o Complexo de Qalawun e o Sabil-Kuttab de Katkhuda?"
+      },
+      "aliases": {
+        "pt": [
+          "qalawun",
+          "sabil",
+          "kuttab",
+          "katkhuda",
+          "complexo",
+          "madrasa",
+          "mausoleu",
+          "fonte",
+          "escola",
+          "bayn al-qasrayn"
+        ],
+        "arz": [
+          "قلاوون",
+          "مجموعة قلاوون",
+          "سبيل",
+          "كتاب",
+          "كتخدا",
+          "سبيل وكتاب",
+          "مدرسة",
+          "بيمارستان"
+        ],
+        "rom": [
+          "qalawun",
+          "sabil",
+          "kuttab",
+          "katkhuda",
+          "madrasa",
+          "bimaristan"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:qalawun-sabil",
+        "data": {
+          "place": "Complexo de Qalawun"
+        },
+        "text": {
+          "A1": {
+            "target": "مجموعة قلاوون على الغرب. السبيل والكتاب على الشرق. السبيل مش جامع.",
+            "pt": "O Complexo de Qalawun fica a oeste; o Sabil-Kuttab de Katkhuda a leste. O sabil é fonte e escola, não mesquita."
+          },
+          "A2": {
+            "target": "مجموعة قلاوون فيها مدرسة وضريح وبيمارستان، على غرب شارع المعز. سبيل وكتاب كتخدا على الشرق، fuente pública e escola.",
+            "pt": "O Complexo de Qalawun (madrasa, mausoléu e bimaristan) toma a frente oeste da Shari' al-Muizz, no trecho Bayn al-Qasrayn. O Sabil-Kuttab de Katkhuda fica solto a leste: é fonte pública e escola, não mesquita."
+          },
+          "B1": {
+            "target": "قلاوون هو معلم الحي. السبيل فيه grade برونز ولوجيا للكتاب. حسن يعرف الشارع كله.",
+            "pt": "Qalawun é o marco do trecho Bayn al-Qasrayn. O sabil tem grade de bronze e a loggia do kuttab. O Ḥasan conhece a rua toda e aponta os dois monumentos."
+          }
+        }
+      },
+      "owners": [
+        "hasan",
+        "salma",
+        "karim",
+        "tarek"
+      ],
+      "referral": {
+        "npcId": "hasan",
+        "npcName": "Ḥasan",
+        "place": "Complexo de Qalawun"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Complexo de Qalawun",
+        "label": "Complexo de Qalawun"
+      }
+    },
+    {
+      "intentId": "cairo:frutas-nadia",
+      "city": "cairo",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "الكيلو موز بكام عند نادية؟",
+        "pt": "Quanto custa o quilo de bananas na banca da Nadia?"
+      },
+      "aliases": {
+        "pt": [
+          "nadia",
+          "banana",
+          "mouz",
+          "tâmara",
+          "balah",
+          "quilo",
+          "libra",
+          "guineh",
+          "quanto custa o quilo",
+          "feira",
+          "ghali"
+        ],
+        "arz": [
+          "موز",
+          "بلح",
+          "نادية",
+          "كيلو",
+          "الكيلو",
+          "بكام الكيلو",
+          "عشرين جنيه",
+          "جنيه",
+          "غالي",
+          "عايز"
+        ],
+        "rom": [
+          "mooz",
+          "balah",
+          "nadia",
+          "kilu",
+          "bikam il kilu",
+          "ishrin gineh",
+          "gineh",
+          "ghali",
+          "aayiz"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:frutas-nadia",
+        "data": {
+          "bananaKiloLibras": 20,
+          "place": "Complexo de Qalawun",
+          "npcId": "nadia"
+        },
+        "text": {
+          "A1": {
+            "target": "نادية تبيع موز وبلح قدام قلاوون. الكيلو موز بعشرين جنيه. مش غالي!",
+            "pt": "A Nadia vende bananas e tâmaras em frente ao Qalawun. O quilo de bananas custa 20 libras. Não é caro!"
+          },
+          "A2": {
+            "target": "كل حاجة بالجنيه هنا، مش بالدولار. السعر تسأله بـ«بكام الكيلو؟». غالي يعني caro. عايز للراجل، عايزة للست.",
+            "pt": "Tudo na banca é em libras egípcias (gineh), nunca em dólar. O preço pergunta-se com «bikam il-kilu?»; caro é «ghali». «Aayiz» é querer (homem), «ayza» (mulher)."
+          },
+          "B1": {
+            "target": "بلح مصري حلو أوي. نادية تقول «اللي يشتكي غالي قبل ما يسمع السعر ما داقش البلح بتاعي». كريم شاطر يصلح أي تليفون.",
+            "pt": "As tâmaras egípcias (balah masri) são bem doces. A Nadia diz que quem reclama «ghali» antes de ouvir o preço ainda não provou o balah dela. Ela acha o Karim «shater» (habilidoso) para consertar celular."
+          }
+        }
+      },
+      "owners": [
+        "nadia",
+        "salma",
+        "sayyid"
+      ],
+      "referral": {
+        "npcId": "nadia",
+        "npcName": "Nadia",
+        "place": "Complexo de Qalawun"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Complexo de Qalawun",
+        "label": "Complexo de Qalawun"
+      }
+    },
+    {
+      "intentId": "cairo:celular-karim",
+      "city": "cairo",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "كريم يصلح تليفونات فين؟",
+        "pt": "Onde o Karim conserta celulares e como combina a retirada?"
+      },
+      "aliases": {
+        "pt": [
+          "karim",
+          "celular",
+          "tilifon",
+          "consertar",
+          "numero",
+          "raqam",
+          "amanha a tarde",
+          "hora marcada",
+          "sabil"
+        ],
+        "arz": [
+          "كريم",
+          "تليفون",
+          "بصلح",
+          "رقم",
+          "رقم تليفونك",
+          "بكرة",
+          "بعد الظهر",
+          "الميعاد",
+          "الساعة كام"
+        ],
+        "rom": [
+          "karim",
+          "tilifon",
+          "basallah",
+          "raam",
+          "bukra",
+          "bad il duhr",
+          "miad",
+          "il saa kam"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:celular-karim",
+        "data": {
+          "place": "Sabil-Kuttab de Katkhuda",
+          "npcId": "karim"
+        },
+        "text": {
+          "A1": {
+            "target": "كريم بصلح تليفونات جنب السبيل. يقول «رقم تليفونك كام؟». بكرة بعد الظهر.",
+            "pt": "O Karim conserta celulares junto ao sabil. Pede «qual é o número do seu celular?». Fica pronto amanhã à tarde."
+          },
+          "A2": {
+            "target": "كريم يصلح تليفونات على الرصيف الغربي جنب سبيل كتخدا. يطلب الرقم عشان يتصل لما يخلص. «تيجي بكرة الساعة كام؟».",
+            "pt": "O Karim conserta celulares na calçada oeste, junto ao Sabil-Kuttab de Katkhuda. Pede o número (raqam) para ligar quando ficar pronto e marca a hora de voltar: «você vem amanhã a que horas?»."
+          },
+          "B1": {
+            "target": "«تعالى في الميعاد» — hora marcada é hora cumprida. كريم قليل الكلام بس شاطر. سلمى ونادية يبعتوا له ناس.",
+            "pt": "«Venha no horário combinado» — hora marcada é hora cumprida. O Karim fala pouco mas é habilidoso; a Salma e a Nadia mandam gente para ele."
+          }
+        }
+      },
+      "owners": [
+        "karim",
+        "salma",
+        "nadia"
+      ],
+      "referral": {
+        "npcId": "karim",
+        "npcName": "Karim",
+        "place": "Sabil-Kuttab de Katkhuda"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Sabil-Kuttab de Katkhuda",
+        "label": "Sabil-Kuttab de Katkhuda"
+      }
+    },
+    {
+      "intentId": "cairo:farmacia-tarek",
+      "city": "cairo",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "فيه صيدلية هنا؟ دكتور طارق فين؟",
+        "pt": "Onde fica a farmácia do Dr. Tarek na Shari' al-Muizz?"
+      },
+      "aliases": {
+        "pt": [
+          "tarek",
+          "farmacia",
+          "saydaliyya",
+          "remedio",
+          "dawa",
+          "receita",
+          "roshtta",
+          "agua",
+          "mayya",
+          "banco",
+          "dikka"
+        ],
+        "arz": [
+          "طارق",
+          "دكتور طارق",
+          "صيدلية",
+          "دوا",
+          "روشتة",
+          "مية",
+          "بنك",
+          "دكة",
+          "صيدلي"
+        ],
+        "rom": [
+          "tarek",
+          "doktor tarek",
+          "saydaliyya",
+          "dawa",
+          "roshitta",
+          "mayya",
+          "bank",
+          "dikka",
+          "saydali"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:farmacia-tarek",
+        "data": {
+          "place": "Shari' al-Muizz",
+          "npcId": "tarek"
+        },
+        "text": {
+          "A1": {
+            "target": "دي صيدلية دكتور طارق على الرصيف الشرقي. الدوا يتاخد مع مية.",
+            "pt": "Esta é a farmácia do Dr. Tarek, na calçada leste. O remédio toma-se com água."
+          },
+          "A2": {
+            "target": "الصيدلية بين بنك نادية والسبيل. عنده دوا وروشتة ومية. البنك هو بنك الفلوس، الدكة بتاعة سلمى للقعاد.",
+            "pt": "A farmácia fica entre a banca da Nadia e o Sabil-Kuttab, na calçada leste. Ele tem remédio (dawa), receita (roshitta) e água (mayya). O banco de dinheiro é «il-bank»; o banco de sentar da Salma é «dikka»."
+          },
+          "B1": {
+            "target": "دكتور طارق صيدلي من زمان. حسن يجيب له شاي من القهوة الساعة عشرة. «خده مع مية» — ياخد الدوا مع مية.",
+            "pt": "O Dr. Tarek é farmacêutico há muito tempo. O Ḥasan traz chá da ahwa às dez da manhã. «Khodu maʿa mayya» — tome o remédio com água."
+          }
+        }
+      },
+      "owners": [
+        "tarek",
+        "hasan",
+        "nadia"
+      ],
+      "referral": {
+        "npcId": "tarek",
+        "npcName": "Dr. Tarek",
+        "place": "Shari' al-Muizz"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Shari' al-Muizz",
+        "label": "Shari' al-Muizz"
+      }
+    },
+    {
+      "intentId": "cairo:estacao-viagem",
+      "city": "cairo",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "محطة مصر فين؟ أروح Freiburg إزاي؟",
+        "pt": "Onde fica a estação محطة مصر e como viajar para Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "estacao",
+          "mahattat masr",
+          "mahatta",
+          "trem",
+          "viajar para freiburg",
+          "ir para freiburg",
+          "bilhete",
+          "passagem",
+          "محطة مصر"
+        ],
+        "arz": [
+          "محطة",
+          "محطة مصر",
+          "المحطة",
+          "قطر",
+          "تذكرة",
+          "فين المحطة"
+        ],
+        "rom": [
+          "mahatta",
+          "mahattat masr",
+          "qatr",
+          "tazkira",
+          "fen il mahatta"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:estacao-viagem",
+        "data": {
+          "place": "محطة مصر",
+          "targetCity": "freiburg",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "محطة مصر في جنوب الشارع. القطر ببلاش وعلى طول: تقدر تسافر Freiburg وStrasbourg وKyoto وXi'an.",
+            "pt": "A estação محطة مصر fica ao sul da rua. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Kyoto e Xi'an."
+          },
+          "A2": {
+            "target": "محطة مصر في أول شارع المعز، وحسن يستقبل الناس هناك. السفر لأي مدينة ببلاش وعلى طول، من غير تذكرة ولا مستوى لغة.",
+            "pt": "A estação محطة مصر (Maḥaṭṭat Maṣr) fica no começo sul da Shari' al-Muizz, onde o Ḥasan recebe quem chega. A viagem para qualquer cidade é gratuita e instantânea, sem bilhete nem nível de idioma."
+          },
+          "B1": {
+            "target": "من محطة مصر تمشي على طول في شارع المعز، وحسن يقول «إنت منين؟» لكل حد يوصل. كل المدن مربوطة ببعض، والقطر مجاني وفوري من غير تذكرة ولا شرط مستوى.",
+            "pt": "Da estação محطة مصر segue-se reto pela Shari' al-Muizz, e o Ḥasan pergunta «de onde você é?» a cada um que chega. Todas as cidades estão conectadas: o trem é gratuito e instantâneo, sem bilhete nem nível de idioma exigido."
+          }
+        }
+      },
+      "owners": [
+        "hasan",
+        "sayyid",
+        "salma"
+      ],
+      "referral": {
+        "npcId": "hasan",
+        "npcName": "Ḥasan",
+        "place": "محطة مصر"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "محطة مصر",
+        "label": "محطة مصر"
+      }
+    },
+    {
+      "intentId": "cairo:ajuda-costumes",
+      "city": "cairo",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "إزاي أطلب مساعدة أو إعادة بالعربي؟",
+        "pt": "Como peço ajuda ou para repetir mais devagar em árabe egípcio?"
+      },
+      "aliases": {
+        "pt": [
+          "ajuda",
+          "repetir",
+          "mais devagar",
+          "nao entendi",
+          "como pedir ajuda",
+          "arabe",
+          "cumprimento",
+          "salam",
+          "ahlan",
+          "de onde",
+          "brasileiro"
+        ],
+        "arz": [
+          "تاني",
+          "لو سمحت",
+          "شوية شوية",
+          "مش فاهم",
+          "السلام عليكم",
+          "أهلا",
+          "منين",
+          "برازيلي",
+          "شكرا"
+        ],
+        "rom": [
+          "tani",
+          "law samaht",
+          "shwayya shwayya",
+          "mish fahim",
+          "issalam alayku",
+          "ahlan",
+          "minen",
+          "barazili",
+          "shukran"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:ajuda-costumes",
+        "data": {
+          "repeat": "تاني، لو سمحت.",
+          "slow": "شوية شوية، لو سمحت.",
+          "bye": "مع السلامة!",
+          "byePt": "Tchau! (vai em paz)"
+        },
+        "text": {
+          "A1": {
+            "target": "قول «تاني، لو سمحت» أو «شوية شوية، لو سمحت». المس الكلمات عشان تحفظها.",
+            "pt": "Diga «Tani, law samaht» (de novo, por favor) ou «Shwayya shwayya, law samaht» (devagarzinho). Toque nas palavras para salvar."
+          },
+          "A2": {
+            "target": "السلام عليكم ردّها وعليكم السلام. أهلا يعني مرحبا. «إنت منين؟» تسأل من أين. برازيلي للراجل، برازيلية للست. ج تنطق g في القاهرة.",
+            "pt": "Ao «issalam alayku» responde-se «wa alayku issalam». «Ahlan» é bem-vindo. «Inta minen?» pergunta de onde você é. Brasileiro é «barazili» (homem) / «baraziliyya» (mulher); no Cairo ج soa g."
+          },
+          "B1": {
+            "target": "«تاني» و«شوية شوية» تطلب الإعادة. عم سيد يقول «يا باشا» وحسن «يا حبيبي». الكلمات المعلمة تتلمس وتتحفظ من غير تكرار.",
+            "pt": "Com «tani» e «shwayya shwayya» pede-se repetição. O ʿAmm Sayyid chama de «ya basha» e o Ḥasan de «ya habibi». As palavras destacadas podem ser tocadas e salvas sem duplicatas."
+          }
+        }
+      },
+      "owners": [
+        "hasan",
+        "sayyid",
+        "salma",
+        "nadia",
+        "karim",
+        "tarek"
+      ],
+      "referral": {
+        "npcId": "hasan",
+        "npcName": "Ḥasan",
+        "place": "Shari' al-Muizz"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Shari' al-Muizz",
+        "label": "Shari' al-Muizz"
+      }
+    },
+    {
+      "intentId": "interface:mapa",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como abro o mapa e o minimapa?",
+        "pt": "Como abro o mapa e o minimapa?"
+      },
+      "aliases": {
+        "pt": [
+          "mapa",
+          "minimapa",
+          "abrir o mapa",
+          "como abro o mapa",
+          "ver o mapa",
+          "mapa da cidade",
+          "onde fica o mapa",
+          "mapa grande"
+        ],
+        "de": [
+          "karte",
+          "minikarte",
+          "karte oeffnen",
+          "stadtplan"
+        ],
+        "fr": [
+          "carte",
+          "ouvrir la carte",
+          "plan de la ville"
+        ],
+        "ja": [
+          "地図",
+          "ちず",
+          "マップ",
+          "地図を開く"
+        ],
+        "zh": [
+          "地图",
+          "打开地图",
+          "小地图"
+        ],
+        "arz": [
+          "الخريطة",
+          "خريطة",
+          "افتح الخريطة"
+        ],
+        "rom": [
+          "chizu",
+          "ditu",
+          "kharita"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:mapa",
+        "text": {
+          "A1": {
+            "target": "Toque no botão ⤢ ao lado do minimapa (ou aperte M) para abrir o mapa da cidade. O minimapa mostra onde você está e para onde ir.",
+            "pt": "Toque no botão ⤢ ao lado do minimapa (ou aperte M) para abrir o mapa da cidade. O minimapa mostra onde você está e para onde ir."
+          },
+          "A2": {
+            "target": "O botão ⤢ junto ao minimapa (ou a tecla M) abre o mapa grande da cidade; o minimapa no canto mostra sua posição, os moradores e os lugares. Toque em qualquer ponto do mapa para caminhar até lá.",
+            "pt": "O botão ⤢ junto ao minimapa (ou a tecla M) abre o mapa grande da cidade; o minimapa no canto mostra sua posição, os moradores e os lugares. Toque em qualquer ponto do mapa para caminhar até lá."
+          },
+          "B1": {
+            "target": "O minimapa fica sempre visível no canto inferior esquerdo; tocar no ⤢ (ou apertar M) abre o mapa completo com ruas, nomes dos lugares, moradores e estação. É a bússola da cidade: dá para planejar o caminho até qualquer morador ou missão.",
+            "pt": "O minimapa fica sempre visível no canto inferior esquerdo; tocar no ⤢ (ou apertar M) abre o mapa completo com ruas, nomes dos lugares, moradores e estação. É a bússola da cidade: dá para planejar o caminho até qualquer morador ou missão."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#mapaMini",
+        "panel": "mapa",
+        "label": "Mapa e minimapa"
+      }
+    },
+    {
+      "intentId": "interface:controles",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como ando, corro, pulo, sento e uso a bicicleta?",
+        "pt": "Como ando, corro, pulo, sento e uso a bicicleta?"
+      },
+      "aliases": {
+        "pt": [
+          "controles",
+          "controle",
+          "teclas",
+          "tecla",
+          "teclado",
+          "atalho",
+          "atalhos",
+          "comandos",
+          "andar",
+          "correr",
+          "pular",
+          "sentar",
+          "bicicleta",
+          "como andar",
+          "como correr",
+          "acoes do heroi",
+          "movimento",
+          "gestos"
+        ],
+        "de": [
+          "steuerung",
+          "tasten",
+          "fahrrad",
+          "springen"
+        ],
+        "fr": [
+          "controles",
+          "touches",
+          "raccourcis",
+          "velo"
+        ],
+        "ja": [
+          "操作",
+          "そうさ",
+          "自転車",
+          "じてんしゃ"
+        ],
+        "zh": [
+          "操作",
+          "按键",
+          "自行车"
+        ],
+        "arz": [
+          "التحكم",
+          "الازرار",
+          "العجلة"
+        ],
+        "rom": [
+          "sousa",
+          "jitensha",
+          "caozuo",
+          "zixingche"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:controles",
+        "text": {
+          "A1": {
+            "target": "Use os botões de ação no canto direito para andar, correr, pular, sentar e pegar a bicicleta. No teclado, as setas ou WASD movem o herói e H mostra todos os atalhos.",
+            "pt": "Use os botões de ação no canto direito para andar, correr, pular, sentar e pegar a bicicleta. No teclado, as setas ou WASD movem o herói e H mostra todos os atalhos."
+          },
+          "A2": {
+            "target": "Os botões de ação reúnem correr, pular, sentar e a bicicleta. No celular são botões de toque; no desktop há atalhos de teclado (aperte H para a lista). Sentar só funciona em bancos e lugares próprios.",
+            "pt": "Os botões de ação reúnem correr, pular, sentar e a bicicleta. No celular são botões de toque; no desktop há atalhos de teclado (aperte H para a lista). Sentar só funciona em bancos e lugares próprios."
+          },
+          "B1": {
+            "target": "Os controles ficam nos botões de ação à direita: andar/correr (segurar para correr), pular, sentar em assentos e montar na bicicleta. A bicicleta e o pulo não valem dentro de interiores; aperte H no teclado para consultar todos os atalhos.",
+            "pt": "Os controles ficam nos botões de ação à direita: andar/correr (segurar para correr), pular, sentar em assentos e montar na bicicleta. A bicicleta e o pulo não valem dentro de interiores; aperte H no teclado para consultar todos os atalhos."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#acoesHeroi",
+        "panel": "atalhos",
+        "label": "Ações do herói"
+      }
+    },
+    {
+      "intentId": "interface:missoes",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Onde vejo as missões, o quadro da cidade e os fios abertos?",
+        "pt": "Onde vejo as missões, o quadro da cidade e os fios abertos?"
+      },
+      "aliases": {
+        "pt": [
+          "missao",
+          "missoes",
+          "quest",
+          "quests",
+          "quadro",
+          "quadro da cidade",
+          "fios",
+          "fios abertos",
+          "aventuras",
+          "objetivo",
+          "objetivos",
+          "o que fazer na cidade",
+          "proxima missao",
+          "caderno de missoes"
+        ],
+        "de": [
+          "aufgaben",
+          "missionen",
+          "auftraege"
+        ],
+        "fr": [
+          "missions",
+          "quetes",
+          "objectifs"
+        ],
+        "ja": [
+          "ミッション",
+          "クエスト",
+          "もくひょう"
+        ],
+        "zh": [
+          "任务",
+          "目标"
+        ],
+        "arz": [
+          "المهمات",
+          "مهمة"
+        ],
+        "rom": [
+          "misshon",
+          "renwu",
+          "muhimma"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:missoes",
+        "text": {
+          "A1": {
+            "target": "Toque no retrato do herói no topo (ou aperte J) para abrir as missões da cidade e os fios abertos. Cada missão mostra o morador e o lugar.",
+            "pt": "Toque no retrato do herói no topo (ou aperte J) para abrir as missões da cidade e os fios abertos. Cada missão mostra o morador e o lugar."
+          },
+          "A2": {
+            "target": "O caderno de viagem no topo da tela (ou a tecla J) mostra o quadro da cidade, os fios abertos e o próximo passo de cada aventura, com o morador e o lugar destacados.",
+            "pt": "O caderno de viagem no topo da tela (ou a tecla J) mostra o quadro da cidade, os fios abertos e o próximo passo de cada aventura, com o morador e o lugar destacados."
+          },
+          "B1": {
+            "target": "No caderno de viagem (Tab) e no quadro de missões (J) ficam os fios abertos — arcos que atravessam moradores e dias. Cada fio mostra em que passo você está, quem procurar e onde; nada bloqueia por nível CEFR.",
+            "pt": "No caderno de viagem (Tab) e no quadro de missões (J) ficam os fios abertos — arcos que atravessam moradores e dias. Cada fio mostra em que passo você está, quem procurar e onde; nada bloqueia por nível CEFR."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#quadro",
+        "panel": "missoes",
+        "label": "Quadro de missões"
+      }
+    },
+    {
+      "intentId": "interface:vocabulario",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como toco nas palavras para ver a tradução e revisar?",
+        "pt": "Como toco nas palavras para ver a tradução e revisar?"
+      },
+      "aliases": {
+        "pt": [
+          "vocabulario",
+          "caderno",
+          "palavras tocaveis",
+          "tocar nas palavras",
+          "traducao",
+          "traduzir",
+          "revisao",
+          "revisar",
+          "salvar palavra",
+          "lista de palavras",
+          "glosa"
+        ],
+        "de": [
+          "vokabelliste",
+          "uebersetzung",
+          "woerterbuch"
+        ],
+        "fr": [
+          "traduction",
+          "carnet de mots",
+          "reviser les mots"
+        ],
+        "ja": [
+          "単語",
+          "たんご",
+          "翻訳",
+          "ほんやく"
+        ],
+        "zh": [
+          "词汇",
+          "翻译",
+          "生词本"
+        ],
+        "arz": [
+          "الترجمة",
+          "الكلمات",
+          "قاموس"
+        ],
+        "rom": [
+          "tango",
+          "honyaku",
+          "cihui",
+          "fanyi",
+          "targama"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:vocabulario",
+        "text": {
+          "A1": {
+            "target": "Toque nas palavras destacadas na fala para ver a tradução e salvar no caderno de viagem. Lá você revisa depois.",
+            "pt": "Toque nas palavras destacadas na fala para ver a tradução e salvar no caderno de viagem. Lá você revisa depois."
+          },
+          "A2": {
+            "target": "As palavras destacadas são tocáveis: um toque mostra a tradução e a romanização (no A1) e salva no caderno. Abra o caderno de viagem (Tab) para revisar sua lista sem duplicatas.",
+            "pt": "As palavras destacadas são tocáveis: um toque mostra a tradução e a romanização (no A1) e salva no caderno. Abra o caderno de viagem (Tab) para revisar sua lista sem duplicatas."
+          },
+          "B1": {
+            "target": "No diálogo, toque em qualquer palavra destacada para ver tradução e romanização e guardá-la no caderno de viagem (Tab). A lista de revisão não duplica palavras; no A1 a glosa traz romaji/pinyin/transliteração, que some no A2/B1.",
+            "pt": "No diálogo, toque em qualquer palavra destacada para ver tradução e romanização e guardá-la no caderno de viagem (Tab). A lista de revisão não duplica palavras; no A1 a glosa traz romaji/pinyin/transliteração, que some no A2/B1."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#quadro",
+        "panel": "caderno",
+        "label": "Vocabulário no caderno"
+      }
+    },
+    {
+      "intentId": "interface:viagem",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como viajo para outra cidade na estação?",
+        "pt": "Como viajo para outra cidade na estação?"
+      },
+      "aliases": {
+        "pt": [
+          "viajar para outra cidade",
+          "trocar de cidade",
+          "ir para outra cidade",
+          "como viajar",
+          "viagem entre cidades",
+          "estacao para viajar",
+          "mudar de cidade",
+          "outra cidade",
+          "trem para outra cidade"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:viagem",
+        "text": {
+          "A1": {
+            "target": "Vá até a estação de trem da cidade e escolha qualquer destino. A viagem é gratuita, instantânea e nunca bloqueia por nível.",
+            "pt": "Vá até a estação de trem da cidade e escolha qualquer destino. A viagem é gratuita, instantânea e nunca bloqueia por nível."
+          },
+          "A2": {
+            "target": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. Todas as cidades estão conectadas: o trem é gratuito, não gasta tempo no jogo e nunca exige bilhete nem nível de idioma.",
+            "pt": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. Todas as cidades estão conectadas: o trem é gratuito, não gasta tempo no jogo e nunca exige bilhete nem nível de idioma."
+          },
+          "B1": {
+            "target": "A viagem entre cidades parte da estação de cada mapa e liga todas as cidades entre si: abra o painel e escolha o destino. É gratuita e instantânea no relógio do jogo, sem bilhete nem bloqueio por nível CEFR; na chegada, o cartão-postal traz dicas no idioma do destino.",
+            "pt": "A viagem entre cidades parte da estação de cada mapa e liga todas as cidades entre si: abra o painel e escolha o destino. É gratuita e instantânea no relógio do jogo, sem bilhete nem bloqueio por nível CEFR; na chegada, o cartão-postal traz dicas no idioma do destino."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "objeto",
+        "objectKind": "station",
+        "objectId": "station",
+        "label": "Estação de trem"
+      }
+    },
+    {
+      "intentId": "interface:niveis",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Preciso desbloquear os níveis A1, A2 e B1? Tem tradução e romanização?",
+        "pt": "Preciso desbloquear os níveis A1, A2 e B1? Tem tradução e romanização?"
+      },
+      "aliases": {
+        "pt": [
+          "nivel",
+          "niveis",
+          "a1",
+          "a2",
+          "b1",
+          "cefr",
+          "bloqueio",
+          "desbloquear",
+          "romanizacao",
+          "romaji",
+          "pinyin",
+          "ajuda de leitura",
+          "traducao de nivel"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:niveis",
+        "text": {
+          "A1": {
+            "target": "Não precisa desbloquear nada: A1, A2 e B1 ficam livres. No A1 a tradução e a romanização aparecem sempre; no A2/B1 você toca para ver.",
+            "pt": "Não precisa desbloquear nada: A1, A2 e B1 ficam livres. No A1 a tradução e a romanização aparecem sempre; no A2/B1 você toca para ver."
+          },
+          "A2": {
+            "target": "Os três níveis (A1/A2/B1) são escolhidos livremente, sem bloqueio. No A1 a glosa traz romanização (romaji, pinyin, transliteração) e tradução; no A2/B1 a ajuda some e você toca nas palavras quando precisar.",
+            "pt": "Os três níveis (A1/A2/B1) são escolhidos livremente, sem bloqueio. No A1 a glosa traz romanização (romaji, pinyin, transliteração) e tradução; no A2/B1 a ajuda some e você toca nas palavras quando precisar."
+          },
+          "B1": {
+            "target": "Nenhum nível, cidade ou missão bloqueia por CEFR: A1/A2/B1 são livres. O suporte de tradução e romanização é progressivo — sempre visível no A1, sob toque no A2 e como ajuda no B1 — para você ler a escrita nativa (alemão, francês, japonês, mandarim, árabe) sem travar.",
+            "pt": "Nenhum nível, cidade ou missão bloqueia por CEFR: A1/A2/B1 são livres. O suporte de tradução e romanização é progressivo — sempre visível no A1, sob toque no A2 e como ajuda no B1 — para você ler a escrita nativa (alemão, francês, japonês, mandarim, árabe) sem travar."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#quadro",
+        "panel": "caderno",
+        "label": "Níveis e tradução"
+      }
+    },
+    {
+      "intentId": "interface:perguntar",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como pergunto por escrito ou por voz aos moradores e ao Guia?",
+        "pt": "Como pergunto por escrito ou por voz aos moradores e ao Guia?"
+      },
+      "aliases": {
+        "pt": [
+          "como perguntar ao guia",
+          "como perguntar aos moradores",
+          "voz",
+          "microfone",
+          "mic",
+          "falar com o guia",
+          "pergunta livre",
+          "digitar pergunta",
+          "perguntar por voz",
+          "falar no microfone",
+          "pergunta escrita",
+          "perguntar por escrito"
+        ],
+        "de": [
+          "mikrofon",
+          "spracheingabe"
+        ],
+        "fr": [
+          "microphone",
+          "parler au micro"
+        ],
+        "ja": [
+          "マイク",
+          "音声入力"
+        ],
+        "zh": [
+          "麦克风",
+          "语音输入"
+        ],
+        "arz": [
+          "الميكروفون",
+          "مايك"
+        ],
+        "rom": [
+          "maiku",
+          "maikefeng",
+          "mayk"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:perguntar",
+        "text": {
+          "A1": {
+            "target": "Toque no botão Guia (ou aperte G) para perguntar por escrito ou pelo 🎤 de voz. Aos moradores, use a pergunta livre na conversa.",
+            "pt": "Toque no botão Guia (ou aperte G) para perguntar por escrito ou pelo 🎤 de voz. Aos moradores, use a pergunta livre na conversa."
+          },
+          "A2": {
+            "target": "O botão flutuante Guia (tecla G) abre a pergunta ao Guia: digite ou toque no 🎤 e escolha o idioma da cidade ou português. Na conversa com um morador, a pergunta livre também aceita texto e voz; ele responde só o que cabe no recorte dele.",
+            "pt": "O botão flutuante Guia (tecla G) abre a pergunta ao Guia: digite ou toque no 🎤 e escolha o idioma da cidade ou português. Na conversa com um morador, a pergunta livre também aceita texto e voz; ele responde só o que cabe no recorte dele."
+          },
+          "B1": {
+            "target": "Pergunte por escrito ou por voz (botão 🎤, alternando entre o idioma da cidade e português) tanto no Guia (tecla G) quanto aos moradores (pergunta livre na conversa). O Guia responde sobre o mundo e a interface; o morador responde dentro do universo dele e encaminha o que não sabe — nunca inventa.",
+            "pt": "Pergunte por escrito ou por voz (botão 🎤, alternando entre o idioma da cidade e português) tanto no Guia (tecla G) quanto aos moradores (pergunta livre na conversa). O Guia responde sobre o mundo e a interface; o morador responde dentro do universo dele e encaminha o que não sabe — nunca inventa."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#guiaFab",
+        "panel": "guia",
+        "label": "Perguntar por voz ou texto"
+      }
+    },
+    {
+      "intentId": "interface:diario",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Onde ficam o diário de pistas e os encaminhamentos?",
+        "pt": "Onde ficam o diário de pistas e os encaminhamentos?"
+      },
+      "aliases": {
+        "pt": [
+          "diario",
+          "pistas",
+          "pista",
+          "encaminhamentos",
+          "encaminhamento",
+          "caderno de pistas",
+          "botao guia",
+          "botao do guia",
+          "onde ficam as pistas",
+          "diario de pistas",
+          "diario de viagem"
+        ],
+        "de": [
+          "tagebuch",
+          "hinweise"
+        ],
+        "fr": [
+          "journal",
+          "indices"
+        ],
+        "ja": [
+          "日記",
+          "にっき",
+          "手がかり"
+        ],
+        "zh": [
+          "日记",
+          "线索"
+        ],
+        "arz": [
+          "المفكرة",
+          "اليوميات"
+        ],
+        "rom": [
+          "nikki",
+          "riji",
+          "mufakkira"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:diario",
+        "text": {
+          "A1": {
+            "target": "Abra o botão Guia (ou aperte G) e toque na aba Diário para ver as pistas e os encaminhamentos que você ganhou conversando.",
+            "pt": "Abra o botão Guia (ou aperte G) e toque na aba Diário para ver as pistas e os encaminhamentos que você ganhou conversando."
+          },
+          "A2": {
+            "target": "Na aba Diário do Guia (tecla G) ficam as pistas, fatos e encaminhamentos: cada entrada liga a pessoa, o lugar e a cidade, para você nunca se perder.",
+            "pt": "Na aba Diário do Guia (tecla G) ficam as pistas, fatos e encaminhamentos: cada entrada liga a pessoa, o lugar e a cidade, para você nunca se perder."
+          },
+          "B1": {
+            "target": "A aba Diário do Guia (tecla G) guarda pistas de viagem, fatos e encaminhamentos gerados nas conversas. Cada entrada aponta morador, lugar e cidade de destino; as pistas de viagem levam até a estação, e os encaminhamentos mostram a quem perguntar em seguida.",
+            "pt": "A aba Diário do Guia (tecla G) guarda pistas de viagem, fatos e encaminhamentos gerados nas conversas. Cada entrada aponta morador, lugar e cidade de destino; as pistas de viagem levam até a estação, e os encaminhamentos mostram a quem perguntar em seguida."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#guiaFab",
+        "panel": "diario",
+        "label": "Diário de pistas"
+      }
     }
-  ]
+  ],
+  "schemaVersion": "1.2.0"
 }

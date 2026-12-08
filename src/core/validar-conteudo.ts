@@ -706,7 +706,7 @@ export function validateWorldContent(
   const elos = cityEntries.flatMap(([, e]) => [...ELOS, 'pronto'].map(t => `elo:${e.content.lang}:${t}`))
   const medalhas = (rpg.medalhas ?? []).map(m => `medalha:${m.id}`)
   const conhecidas = [...(options.extraKnownFlags ?? []), ...pistas, ...elos, ...medalhas]
-  const errors: ValidationIssue[] = validateStoryletWorld(world, quests, rpg, audioFiles, undefined, undefined, conhecidas)
+  const errors: ValidationIssue[] = validateStoryletWorld(world, quests, rpg, audioFiles, undefined, undefined, conhecidas, { orders: options.orders })
   const density = cityDensityMetrics(world)
   const flagsByLevel = LEVELS.map(l => worldProducedFlags(world, l, undefined, undefined, conhecidas))
   const cities: CityTelemetry[] = []

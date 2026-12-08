@@ -37,7 +37,9 @@ import { cityChallenges, isChallengeDone, langDisplayName, speechLang, questEvid
 import { dueWords } from '../core/vocab.ts'
 import { esc, renderVocabText, type OpenVocabRequest } from './vocab.ts'
 import { renderSessionEvidenceSummary } from './missao.ts'
-import { renderNpcAskHtml } from './guia.ts'
+import { npcLimitsOf, npcProfessionOf, renderNpcAskHtml } from './guia.ts'
+import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
+import { fabricaDoNavegador, ligarVozEm, type EntradaVoz, type IdiomaVoz } from './voz-entrada.ts'
 import { montarTeste, pontuar, type ItemNivelamento, type ResultadoNivelamento } from '../core/nivelamento.ts'
 import { NIVELAMENTO } from '../content/nivelamento.ts'
 
@@ -347,6 +349,9 @@ export function renderBubbleHtml(line: Line, city: CityContent, gloss: LevelTuni
  * controles declarativos de motivos musicais (#53), respeito à regra de `gloss` (A1/A2/B1),
  * ações reais de profissão (#4) e seção retrátil "Perguntar fora de missão" (#7). Testável sem navegador.
  */
+/** Idioma escolhido para a voz no bloco "Perguntar fora de missão" (lembra entre conversas). */
+const vozNpc: { idioma: IdiomaVoz } = { idioma: 'alvo' }
+
 export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
   const s = g.state
   const gloss = glossAgora(g)
@@ -436,6 +441,9 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
       npcId,
       npcName,
       npcTone,
+      npcProfession: npcProfessionOf(npcProfile),
+      npcLimits: npcLimitsOf(npcProfile),
+      voz: { suportado: Boolean(fabricaDoNavegador()), idioma: vozNpc.idioma },
       lang: g.city.lang,
       level: s.level,
       query: askRes?.query ?? '',
@@ -480,6 +488,10 @@ export interface HudPedagogyHooks {
   onEnterInterior?: (portal: NearbyPortalMatch) => void
   onInteriorAction?: (action: NearbyInteriorAction) => void
   onExitInterior?: () => void
+  /** morador recebeu pergunta sobre a interface: abre o Guia já com ela (#612) */
+  onOpenGuide?: (query: string) => void
+  /** destaque vindo de uma resposta de morador (mapa, missão, objeto) */
+  onHighlight?: (h: GuideHighlight, opts: GuideHighlightOpts) => void
 }
 
 export interface Hud {
@@ -499,10 +511,17 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   let initializedChallenges = false
   let unsubMotif: (() => void) | null = null
   let unsubMute: (() => void) | null = null
+  let vozNpcCtrl: EntradaVoz | null = null
   const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
 
+  function stopNpcVoice() {
+    vozNpcCtrl?.parar()
+    vozNpcCtrl = null
+  }
+
   function cleanupMotifUi() {
+    stopNpcVoice()
     unsubMotif?.()
     unsubMotif = null
     unsubMute?.()
@@ -692,6 +711,41 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       stopAudio()
       navigateToReference(g, { npcId: b.dataset.npcGotoNpc, place: b.dataset.npcGotoPlace, city: b.dataset.npcGotoCity })
     })
+    // Fronteira mundo × interface: o morador não sabe de botões; o Guia abre já com a pergunta
+    box.querySelectorAll<HTMLButtonElement>('[data-npc-open-guide]').forEach(b => b.onclick = () => {
+      stopNpcVoice()
+      stopAudio()
+      ped?.onOpenGuide?.(b.dataset.npcOpenGuide ?? '')
+    })
+    box.querySelectorAll<HTMLButtonElement>('[data-npc-highlight]').forEach(b => b.onclick = () => {
+      stopNpcVoice()
+      const hl = highlightOf(s.lastNpcAsk)
+      if (hl) ped?.onHighlight?.(hl, { abrirMapa: hl.kind === 'mapa', andar: false })
+    })
+    // 🎤 no bloco do morador: idioma da cidade ou português, mesmo motor determinístico
+    if (askForm && npcId) {
+      const status = box.querySelector<HTMLElement>('.npc-ask-voz-status')
+      vozNpcCtrl = ligarVozEm(askForm, 'npc-ask', {
+        fabrica: fabricaDoNavegador(),
+        lang: () => g.city.lang,
+        estado: vozNpc,
+        pararAudio: stopAudio,
+        aoTexto: texto => {
+          if (!currentTurn()) return
+          stopAudio()
+          askNpcOutOfQuest(g, npcId, texto)
+          ped?.onPersist()
+          ped?.onDiaryChanged?.()
+          renderDialog(g)
+        },
+        aoEstado: ouvindo => {
+          if (!status) return
+          if (ouvindo) status.textContent = '🎤 Ouvindo…'
+          else if (status.textContent === '🎤 Ouvindo…') status.textContent = ''
+        },
+        aoErro: msg => { if (status) status.textContent = msg },
+      })
+    }
 
     const form = box.querySelector<HTMLFormElement>('form.livre')
     if (!form) return
@@ -826,7 +880,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; renderDialog(g); if (!ped?.isBlocked()) speak(s.shown) }
         box.hidden = false
       } else {
-        if (lastShown !== null || unsubMotif || unsubMute) { stopAudio(); cleanupMotifUi() }
+        if (lastShown !== null || unsubMotif || unsubMute || vozNpcCtrl) { stopAudio(); cleanupMotifUi() }
         box.hidden = true
         lastShown = null
       }

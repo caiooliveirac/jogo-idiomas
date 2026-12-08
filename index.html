@@ -362,9 +362,33 @@
   .guia-form input, .npc-ask-input, .ask-form input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 2px solid var(--borda); border-radius: 10px; background: #fff; min-height: 44px; }
   .guia-enviar, .npc-ask-enviar, .guia-form button, .ask-form button { min-height: 44px; background: var(--acento); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700; }
   .guia-resposta, .npc-resposta, .ask-resposta { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--borda); display: grid; gap: 6px; }
-  .guia-resposta.encontrado, .npc-resposta.sabe, .guia-resposta.ok { border-color: #6b9e72; background: #f3faf4; }
-  .npc-resposta.encaminha { border-color: #3f6f9a; background: #f1f7fc; }
+  .guia-resposta.encontrada, .npc-resposta.sabe, .guia-resposta.ok { border-color: #6b9e72; background: #f3faf4; }
+  .guia-resposta.interface { border-color: #2f6fd6; background: #f0f5fe; }
+  .npc-resposta.encaminhamento { border-color: #3f6f9a; background: #f1f7fc; }
+  .npc-resposta.fora-universo { border-color: #8a6fc0; background: #f6f2fc; }
+  .npc-badge.fora-universo, .guia-topico.interface { color: #fff; background: #5a4790; }
+  .guia-topico.interface { background: #2f6fd6; }
+  .npc-fora-nota { margin: 0; font-size: 13px; color: #5a4b3d; }
+  .npc-abrir-guia, .guia-destacar, .npc-destacar { min-height: 44px; width: fit-content; border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; border: 2px solid #2f6fd6; background: #fff; color: #1f4f9e; }
+  .guia-destaque-acoes { display: flex; flex-wrap: wrap; gap: 6px; }
   .guia-fala-alvo, .npc-fala-alvo { margin: 0; font-size: 15px; font-weight: 600; }
+  .guia-fala-alvo[dir='rtl'], .npc-fala-alvo[dir='rtl'] { text-align: right; unicode-bidi: isolate; font-size: 17px; line-height: 1.6; }
+  .guia-sugestao span[dir='rtl'], .npc-sugestao span[dir='rtl'] { text-align: right; unicode-bidi: isolate; }
+  .guia-form .guia-mic, .guia-mic, .npc-ask-mic, .cl-mic { min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--borda); background: #fff; color: var(--tinta); font-size: 18px; padding: 0; font-weight: 400; }
+  .guia-form .guia-mic.on, .guia-mic.on, .npc-ask-mic.on, .cl-mic.on { background: var(--acento); border-color: var(--acento); color: #fff; animation: guia-pulso 1.2s ease-in-out infinite; }
+  .guia-form .guia-mic[disabled], .guia-mic[disabled], .npc-ask-mic[disabled], .cl-mic[disabled] { opacity: .45; cursor: not-allowed; }
+  .guia-form .voz-idioma, .voz-idioma { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--borda); background: #fff; color: #7a6a5a; font-size: 12px; padding: 0 6px; white-space: nowrap; font-weight: 400; }
+  .voz-idioma span.on { color: var(--tinta); font-weight: 800; }
+  .guia-voz-status:empty, .npc-ask-voz-status:empty { display: none; }
+  .guia-voz-status, .npc-ask-voz-status { margin: 0; font-size: 13px; color: #5a4b3d; }
+  .npc-perfil { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: #5a4b3d; }
+  .npc-perfil-item b { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #7a6a5a; margin-right: 3px; }
+  .guia-ajuda-interface h3 { color: #1f4f9e; }
+  .guia-sugestao-ui { border-color: #b3c8ec; }
+  /* destaque do Guia num controle do HUD: anel azul/ouro que pulsa (parado se o sistema pedir menos movimento) */
+  .guia-destaque-ui { outline: 3px solid #2f6fd6 !important; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(240,190,40,.75) !important; animation: guia-pulso 1s ease-in-out 4; position: relative; z-index: 30; }
+  @keyframes guia-pulso { 0%, 100% { box-shadow: 0 0 0 4px rgba(240,190,40,.75); } 50% { box-shadow: 0 0 0 10px rgba(47,111,214,.35); } }
+  @media (prefers-reduced-motion: reduce) { .guia-destaque-ui, .guia-mic.on, .npc-ask-mic.on, .cl-mic.on, #guiaFab { animation: none !important; } }
   .guia-fala-pt, .npc-fala-pt { margin: 0; font-size: 13px; color: #5a4b3d; }
   .guia-encaminhamento, .npc-encaminhamento { margin-top: 4px; padding: 8px 10px; border-radius: 10px; background: #eef5fc; border: 1px solid #b3cde6; display: grid; gap: 4px; }
   .encaminhamento-etiqueta, .guia-topico, .npc-badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #4a5a6a; background: #e8eef4; padding: 2px 7px; border-radius: 8px; }
@@ -454,9 +478,11 @@
 <div id="interior-banner" hidden aria-live="polite"></div>
 <div id="avisos"></div>
 <canvas id="minimapa" width="300" height="300" aria-label="minimapa"></canvas>
+<button id="guiaFab" class="alvo-toque" type="button" hidden aria-label="Guia de ajuda (G): perguntas sobre a cidade e o jogo" title="Guia de ajuda (G)"><span class="guiaFab-icone" aria-hidden="true">?</span><span class="guiaFab-rotulo">Guia</span><b class="guiaFab-badge" hidden></b></button>
 <button id="mapaMini" class="alvo-toque" aria-label="Abrir o mapa (M)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div id="menu" class="tela" hidden><div class="card livro">
   <nav id="menuGuias" role="tablist" aria-label="guias do caderno"><button type="button" role="tab" class="guia alvo-toque" data-aba="caderno" aria-label="Caderno (K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11a3 3 0 0 1 3 3V20.5H8a3 3 0 0 1-3-3zM5 17.5a3 3 0 0 1 3-3h11M9 7.5h6M9 10.5h4"/></svg><span>Caderno</span><kbd>K</kbd></button><button type="button" role="tab" class="guia alvo-toque" data-aba="trilha" aria-label="Trilha (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Trilha</span><kbd>L</kbd></button><button type="button" role="tab" class="guia alvo-toque" data-aba="carimbos" aria-label="Carimbos (U)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="1.6 2.2"/><path d="M10 12.5l1.5 1.5 3-3.5"/></svg><span>Carimbos</span><kbd>U</kbd></button><button type="button" role="tab" class="guia alvo-toque" data-aba="idioma" aria-label="Idioma (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-3.5 3v-3H4zM15 9h5v8h-1.5v2.5L15.5 17H11v-3"/></svg><span>Idioma</span><kbd>P</kbd></button><button type="button" role="tab" class="guia alvo-toque" data-aba="heroi" id="fichaBtn" hidden aria-label="Herói (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.5 20.5c.8-4.6 3.7-6.8 7.5-6.8s6.7 2.2 7.5 6.8"/></svg><span>Herói</span><kbd>C</kbd></button><button type="button" role="tab" class="guia alvo-toque" data-aba="bolsa" aria-label="Bolsa (I)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12.5H5zM9 8V6.5a3 3 0 0 1 6 0V8M9 12h6"/></svg><span>Bolsa</span><kbd>I</kbd></button></nav>
+  <button type="button" id="progressoBtn" class="alvo-toque"><b>Meu progresso</b><small>o que já consigo fazer, revisar e praticar</small><i aria-hidden="true">›</i></button>
   <div id="cadernoPagina" role="tabpanel"></div>
   <nav id="menuAtalhos" aria-label="atalhos do menu">
     <button id="mapaBtn" class="alvo-toque" aria-label="Mapa (M)" title="Mapa (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Mapa</span></button>
@@ -468,6 +494,7 @@
     <button type="button" class="fechar alvo-toque" aria-label="Fechar (Esc)">✕</button>
   </nav>
 </div></div>
+<div id="progresso" hidden></div>
 <div id="mapaGrande" class="tela" hidden><div class="card mapa"><button type="button" class="fechar alvo-toque" aria-label="Fechar mapa">✕</button><canvas aria-label="mapa da cidade: toque para ir"></canvas></div></div>
 <div id="atalhos" class="tela" hidden></div>
 <div id="carimboVoa" hidden></div>
