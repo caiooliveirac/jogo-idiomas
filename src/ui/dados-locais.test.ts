@@ -1,0 +1,171 @@
+// Dados locais (#657): inventário das 5 chaves, hidratação a partir do espelho nativo do app Apple
+// e espelho via webkit.messageHandlers.jogoDadosLocais — sem navegador.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  CHAVES_DADOS_LOCAIS, CHAVE_MARCA_LOCAL, descarregarEspelho, espelharDadosLocais, gravarDadoLocal, hidratarDadosLocais,
+  montarSnapshot, ponteNativa, type SnapshotDadosLocais,
+} from './dados-locais.ts'
+import { memoryStorage } from './memoria.ts'
+import { lerAmbienteApp } from './app-ambiente.ts'
+import { SAVE_VERSION } from '../core/pedagogia.ts'
+
+function armazenamento(inicial: Record<string, string> = {}) {
+  const m = new Map(Object.entries(inicial))
+  return { m, getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v) } }
+}
+const memoria = (visitas: number, extra: Record<string, unknown> = {}) => JSON.stringify({ v: 3, visitas, lenaAmiga: false, lex: {}, profile: {}, vocab: {}, interesses: [], progresso: {}, ...extra })
+const snap = (chaves: Record<string, string>, atualizadoEm = 2_000): SnapshotDadosLocais => ({ v: 1, atualizadoEm, chaves })
+const ponte = () => { const msgs: SnapshotDadosLocais[] = []; return { msgs, postMessage: (s: SnapshotDadosLocais) => { msgs.push(s) } } }
+
+afterEach(() => { vi.useRealTimers() })
+
+describe('dados locais: inventário', () => {
+  it('as 5 chaves oficiais, imutáveis', () => {
+    expect([...CHAVES_DADOS_LOCAIS]).toEqual([
+      'freiburg-memoria-v1', 'jogo-idiomas:conversa', 'jogo-idiomas:camadas', 'jogo-idiomas:carimbosVistos', 'jogo-idiomas:estiloAndar',
+    ])
+    expect(Object.isFrozen(CHAVES_DADOS_LOCAIS)).toBe(true)
+  })
+
+  it('nenhuma chave de localStorage fora do catálogo no código de src/ (fora testes)', () => {
+    const arquivos = ['ui/memoria.ts', 'ui/conversa-livre.ts', 'ui/painel.ts', 'ui/acoes-heroi.ts']
+    for (const a of arquivos) {
+      const s = readFileSync(join(__dirname, '..', a), 'utf8')
+      const chaves = [...s.matchAll(/const (?:KEY|VISTO|ESTILO|CHAVE_\w+) = '([^']+)'/g)].map(x => x[1])
+      expect(chaves.length, a).toBeGreaterThan(0)
+      for (const k of chaves) expect(CHAVES_DADOS_LOCAIS as readonly string[], `${a}: ${k}`).toContain(k)
+      expect(s, a).not.toMatch(/localStorage\.setItem|st\.setItem|storage\(\)\.setItem/)
+    }
+  })
+})
+
+describe('dados locais: hidratação na abertura', () => {
+  it('1ª abertura após atualização (WebKit limpou o localStorage): restaura as 5 chaves válidas', () => {
+    const st = armazenamento()
+    const chaves = {
+      'freiburg-memoria-v1': memoria(4), 'jogo-idiomas:conversa': JSON.stringify({ v: 1, conversas: {} }),
+      'jogo-idiomas:camadas': JSON.stringify({ orig: true, rom: false, pt: true }),
+      'jogo-idiomas:carimbosVistos': JSON.stringify({ freiburg: 3 }), 'jogo-idiomas:estiloAndar': '2',
+    }
+    const r = hidratarDadosLocais(st, snap(chaves))
+    expect(r.restauradas.sort()).toEqual([...CHAVES_DADOS_LOCAIS].sort())
+    for (const [k, v] of Object.entries(chaves)) expect(st.m.get(k)).toBe(v)
+    expect(Number(st.m.get(CHAVE_MARCA_LOCAL))).toBe(2_000)
+  })
+
+  it('não sobrescreve save local mais novo nem com mais progresso', () => {
+    const st = armazenamento({ 'freiburg-memoria-v1': memoria(9), 'jogo-idiomas:estiloAndar': '1', [CHAVE_MARCA_LOCAL]: '5000' })
+    const r = hidratarDadosLocais(st, snap({ 'freiburg-memoria-v1': memoria(2), 'jogo-idiomas:estiloAndar': '3' }, 4_000))
+    expect(r.restauradas).toEqual([])
+    expect(st.m.get('freiburg-memoria-v1')).toBe(memoria(9))
+    expect(st.m.get('jogo-idiomas:estiloAndar')).toBe('1')
+    // Mesmo com snapshot mais recente, o save principal com menos progresso não troca o local.
+    const r2 = hidratarDadosLocais(st, snap({ 'freiburg-memoria-v1': memoria(2), 'jogo-idiomas:estiloAndar': '3' }, 9_000))
+    expect(st.m.get('freiburg-memoria-v1')).toBe(memoria(9))
+    expect(r2.restauradas).toEqual(['jogo-idiomas:estiloAndar'])
+  })
+
+  it('snapshot nativo mais novo e mais completo recupera o que o localStorage perdeu', () => {
+    const st = armazenamento({ 'freiburg-memoria-v1': memoria(1), [CHAVE_MARCA_LOCAL]: '1000' })
+    hidratarDadosLocais(st, snap({ 'freiburg-memoria-v1': memoria(6) }, 3_000))
+    expect(st.m.get('freiburg-memoria-v1')).toBe(memoria(6))
+  })
+
+  it('nunca escreve vazio, inválido, chave desconhecida nem snapshot de outra versão', () => {
+    const st = armazenamento({ 'freiburg-memoria-v1': memoria(3) })
+    hidratarDadosLocais(st, snap({ 'freiburg-memoria-v1': '{}', 'jogo-idiomas:conversa': 'não é json', 'jogo-idiomas:estiloAndar': '', 'outra:chave': 'x' }, 9e12))
+    expect(st.m.get('freiburg-memoria-v1')).toBe(memoria(3))
+    expect(st.m.has('jogo-idiomas:conversa')).toBe(false)
+    expect(st.m.has('outra:chave')).toBe(false)
+    for (const lixo of [null, undefined, 'x', { v: 2, chaves: { 'jogo-idiomas:estiloAndar': '1' } }, { v: 1 }]) {
+      expect(hidratarDadosLocais(st, lixo).restauradas).toEqual([])
+    }
+    // localStorage indisponível não derruba a abertura.
+    expect(hidratarDadosLocais({ getItem: () => { throw new Error('negado') }, setItem: () => { throw new Error('negado') } }, snap({ 'jogo-idiomas:estiloAndar': '1' })).restauradas).toEqual([])
+  })
+
+  it('freiburg-memoria-v1 legado (v1/v2) atravessa o espelho intacto e migra para o save atual na leitura', () => {
+    const legado = JSON.stringify({ v: 2, visitas: 5, lenaAmiga: true, lex: { 'die Brezel': { heard: 2, understood: 1, said: 0, last: 1 } }, profile: {}, interesses: [] })
+    const st = armazenamento()
+    hidratarDadosLocais(st, snap({ 'freiburg-memoria-v1': legado }))
+    expect(st.m.get('freiburg-memoria-v1')).toBe(legado)
+    const mem = memoryStorage(false, () => st).load()
+    expect(mem.v).toBe(SAVE_VERSION)
+    expect(mem.visitas).toBe(5)
+    expect(mem.lenaAmiga).toBe(true)
+    // Salvar grava a versão atual e marca a hora local.
+    memoryStorage(false, () => st).save(mem)
+    expect(JSON.parse(st.m.get('freiburg-memoria-v1')!).v).toBe(SAVE_VERSION)
+    expect(Number(st.m.get(CHAVE_MARCA_LOCAL))).toBeGreaterThan(0)
+  })
+})
+
+describe('dados locais: espelho nativo', () => {
+  it('posta o snapshot completo das chaves presentes para webkit.messageHandlers.jogoDadosLocais', () => {
+    const p = ponte()
+    const alvo = { webkit: { messageHandlers: { jogoDadosLocais: p } } }
+    expect(ponteNativa(alvo)).toBe(p)
+    const st = armazenamento({ 'freiburg-memoria-v1': memoria(2), 'jogo-idiomas:estiloAndar': '1', 'outra': 'x', [CHAVE_MARCA_LOCAL]: '1' })
+    expect(espelharDadosLocais(st, ponteNativa(alvo))).toBe(true)
+    expect(p.msgs).toHaveLength(1)
+    expect(p.msgs[0].v).toBe(1)
+    expect(p.msgs[0].atualizadoEm).toBeGreaterThan(0)
+    expect(p.msgs[0].chaves).toEqual({ 'freiburg-memoria-v1': memoria(2), 'jogo-idiomas:estiloAndar': '1' })
+  })
+
+  it('web sem ponte (ou ponte que lança): falha em silêncio', () => {
+    expect(ponteNativa({})).toBeNull()
+    expect(ponteNativa(globalThis)).toBeNull()
+    const st = armazenamento({ 'jogo-idiomas:estiloAndar': '1' })
+    expect(espelharDadosLocais(st, null)).toBe(false)
+    expect(espelharDadosLocais(st)).toBe(false)
+    expect(espelharDadosLocais(st, { postMessage: () => { throw new Error('ponte caiu') } })).toBe(false)
+    expect(gravarDadoLocal(st, 'jogo-idiomas:estiloAndar', '2')).toBe(true)
+    expect(st.m.get('jogo-idiomas:estiloAndar')).toBe('2')
+    expect(gravarDadoLocal({ getItem: () => null, setItem: () => { throw new Error('cheio') } }, 'jogo-idiomas:estiloAndar', '2')).toBe(false)
+  })
+
+  it('gravações seguidas viram um só envio; o flush manda na hora', () => {
+    vi.useFakeTimers()
+    const p = ponte()
+    const st = armazenamento()
+    gravarDadoLocal(st, 'jogo-idiomas:estiloAndar', '1', p)
+    gravarDadoLocal(st, 'jogo-idiomas:camadas', JSON.stringify({ orig: true, rom: true, pt: true }), p)
+    expect(p.msgs).toHaveLength(0)
+    vi.advanceTimersByTime(1000)
+    expect(p.msgs).toHaveLength(1)
+    expect(Object.keys(p.msgs[0].chaves).sort()).toEqual(['jogo-idiomas:camadas', 'jogo-idiomas:estiloAndar'])
+    gravarDadoLocal(st, 'jogo-idiomas:estiloAndar', '3', p)
+    expect(descarregarEspelho(st, p)).toBe(true)
+    expect(p.msgs).toHaveLength(2)
+    vi.advanceTimersByTime(1000)
+    expect(p.msgs).toHaveLength(2)
+    expect(p.msgs[1].chaves['jogo-idiomas:estiloAndar']).toBe('3')
+  })
+
+  it('o snapshot montado volta pela hidratação idêntico (ida e volta)', () => {
+    const origem = armazenamento({ 'freiburg-memoria-v1': memoria(7), 'jogo-idiomas:carimbosVistos': JSON.stringify({ kyoto: 2 }) })
+    const destino = armazenamento()
+    hidratarDadosLocais(destino, JSON.parse(JSON.stringify(montarSnapshot(origem))))
+    expect(destino.m.get('freiburg-memoria-v1')).toBe(memoria(7))
+    expect(destino.m.get('jogo-idiomas:carimbosVistos')).toBe(JSON.stringify({ kyoto: 2 }))
+  })
+})
+
+describe('ambiente do app', () => {
+  it('web: sem __JOGO_APP__', () => {
+    expect(lerAmbienteApp({})).toEqual({ nativo: false, plataforma: 'web', perfil: null, apiBase: '/jogo/api' })
+    expect(lerAmbienteApp(globalThis).plataforma).toBe('web')
+    expect(lerAmbienteApp({ __JOGO_APP__: { plataforma: 'android' } }).nativo).toBe(false)
+  })
+  it('macOS e iPhone: perfil, versão e apiBase injetados', () => {
+    expect(lerAmbienteApp({ __JOGO_APP__: { plataforma: 'macos', perfil: 'desktop', versao: '1.0', bundleId: 'b.id', esquema: 'jogo-idiomas' } }))
+      .toEqual({ nativo: true, plataforma: 'macos', perfil: 'desktop', apiBase: '/jogo/api', versao: '1.0', bundleId: 'b.id' })
+    const ios = lerAmbienteApp({ __JOGO_APP__: { plataforma: 'ios', perfil: 'x', apiBase: 'https://exemplo.test/jogo/api/', dadosLocaisCaminho: '/AS/dados.json' } })
+    expect(ios.perfil).toBe('leve')
+    expect(ios.apiBase).toBe('https://exemplo.test/jogo/api')
+    expect(ios.dadosLocaisCaminho).toBe('/AS/dados.json')
+  })
+})

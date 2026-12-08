@@ -75,6 +75,9 @@ import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
 import { memoryStorage } from './ui/memoria.ts'
+import { CHAVES_DADOS_LOCAIS } from './ui/dados-locais.ts'
+import { lerAmbienteApp, type AmbienteApp } from './ui/app-ambiente.ts'
+import { perfilLeve } from './render/gpu.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
 
 // Guarda contra eventual Service Worker residual sob /jogo/ (nunca toca em SW da raiz /).
@@ -91,7 +94,10 @@ const bot = params.get('bot') === '1'
 const pre = params.get('nivel') as Level | null
 const canvas = document.querySelector('#cena') as HTMLCanvasElement
 const ref: { current: Game | null } = { current: null }
+// App Apple (#657): antes de qualquer leitura, devolve ao armazenamento do navegador o que o espelho nativo guardou
+// (o WebKit pode limpar o armazenamento entre atualizações). Na web, `__JOGO_DADOS_INICIAIS__` não existe.
 const storage = memoryStorage(bot, () => localStorage)
+storage.hidratar((window as { __JOGO_DADOS_INICIAIS__?: unknown }).__JOGO_DADOS_INICIAIS__ ?? null)
 let saved = storage.load()
 
 const choiceReasons = new Map<string, ChoiceReason>()
@@ -872,6 +878,17 @@ const outroAberto = () => vocabCtrl.isOpen()
   || ['#missao', '#ficha', '#guia', '#fim', '#encomenda', '#descoberta', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 const overlayOpen = () => outroAberto() || transicao.cobrindo() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => saveState(ref.current))
+/** Salva e manda o espelho nativo já (o app Apple dispara `jogo:flush-dados` antes de suspender/fechar). */
+const descarregarDados = () => {
+  if (bot) return
+  saveState(ref.current)
+  storage.espelhar()
+}
+window.addEventListener('jogo:flush-dados', descarregarDados)
+const descarregarEspelhoJa = () => storage.espelhar()
+// Depois do save do ciclo de vida do áudio (registrado antes): o espelho sai antes de o WebKit congelar os timers.
+window.addEventListener('pagehide', descarregarEspelhoJa)
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') descarregarEspelhoJa() })
 let dialogSince = 0
 
 declare global {
@@ -891,6 +908,8 @@ declare global {
       transitionState: () => { estado: string; cidade: string | null; destino: string | null; visivel: boolean; medicoes: ReturnType<ReturnType<typeof createViagem>['medicoes']> }
       /** Viaja pelo fluxo real (mesmo caminho do painel da estação). */
       travelTo: (cityId: string) => Promise<boolean>
+      /** Ambiente do app Apple (#657): plataforma, perfil efetivo e inventário dos dados locais. */
+      appInfo: () => AmbienteApp & { perfilLeve: boolean; chavesLocais: string[] }
     }
   }
 }
@@ -913,6 +932,7 @@ window.__fb = {
     visivel: transicao.cobrindo(), medicoes: viagem.medicoes(),
   }),
   travelTo: to => viajarPara(to),
+  appInfo: () => ({ ...lerAmbienteApp(), perfilLeve: perfilLeve(), chavesLocais: [...CHAVES_DADOS_LOCAIS] }),
 }
 
 function startNewVisit(level: Level) {
@@ -1095,7 +1115,8 @@ const viagem = createViagem<CenaCidade>({
       const u = new URL(location.href)
       u.searchParams.set('cidade', id)
       u.searchParams.set('nivel', nivelDaViagem)
-      history.pushState({ cidade: id }, '', u.toString())
+      // WebView com esquema próprio pode recusar pushState: a viagem segue sem mexer no endereço.
+      try { history.pushState({ cidade: id }, '', u.toString()) } catch { /* sem histórico */ }
     }
     empurrarUrl = true
     primeiraCena = false

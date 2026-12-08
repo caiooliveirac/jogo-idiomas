@@ -16,10 +16,13 @@ import type { NpcAnswer, SuggestedQuestion } from '../core/conhecimento.ts'
 import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
+import { lerAmbienteApp } from './app-ambiente.ts'
+import { gravarDadoLocal, type PonteDadosLocais } from './dados-locais.ts'
 
-const CHAVE_PARTIDA = 'jogo-idiomas:conversa'
-const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
-const API = '/jogo/api'
+const CHAVE_PARTIDA = 'jogo-idiomas:conversa' as const
+const CHAVE_CAMADAS = 'jogo-idiomas:camadas' as const
+/** Tempo máximo de espera do servidor (#657): sem internet, a conversa cai no motor local em vez de travar. */
+export const TIMEOUT_CONVERSA_MS = 5000
 
 export interface Camadas { orig: boolean; rom: boolean; pt: boolean }
 
@@ -40,6 +43,14 @@ export interface DepsConversaLivre {
   aoVocabDaConta(v: VocabStore): void
   armazenamento?: Pick<Storage, 'getItem' | 'setItem'>
   fetch?: typeof fetch
+  /** Base da API (padrão: a do ambiente, `/jogo/api` na web; o app Apple pode injetar outra). */
+  apiBase?: string
+  /** Espera máxima de cada chamada ao servidor; estourou, segue local. Padrão `TIMEOUT_CONVERSA_MS`. */
+  timeoutMs?: number
+  /** Diz se o aparelho está sem rede (padrão: `navigator.onLine === false`, só com o fetch do navegador). */
+  semRede?(): boolean
+  /** Ponte de espelho nativo (teste); padrão: a do WKWebView, se houver. */
+  ponteDados?: PonteDadosLocais | null
   /** reconhecimento de voz do navegador (padrão) ou fábrica de teste; `null` desliga o 🎤 */
   fabricaVoz?: FabricaReconhecedor | null
   /** para o áudio do jogo antes de abrir o microfone */
@@ -99,16 +110,34 @@ export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?
 
 export function criarConversaLivre(d: DepsConversaLivre) {
   const st = d.armazenamento ?? localStorage
-  const f = d.fetch ?? fetch.bind(globalThis)
+  const API = (d.apiBase ?? lerAmbienteApp().apiBase).replace(/\/+$/, '')
+  const timeoutMs = d.timeoutMs ?? TIMEOUT_CONVERSA_MS
+  // Short-circuit offline só com o fetch do navegador: testes que injetam `d.fetch` seguem como antes.
+  const semRede = d.semRede ?? (() => !d.fetch && typeof navigator !== 'undefined' && navigator.onLine === false)
+  const fetchBase = d.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
+  /** fetch com tempo máximo: aborta e rejeita, quem chama cai no modo local. */
+  const f: typeof fetch = (url, init) => {
+    if (semRede()) return Promise.reject(new Error('sem rede'))
+    if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return fetchBase(url, init)
+    const ctl = new AbortController()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const limite = new Promise<never>((_, rej) => { timer = setTimeout(() => { ctl.abort(); rej(new Error('tempo esgotado')) }, timeoutMs) })
+    return Promise.race([fetchBase(url, { ...init, signal: ctl.signal }), limite]).finally(() => clearTimeout(timer))
+  }
+  const ponte = d.ponteDados
+  const gravar = (chave: typeof CHAVE_PARTIDA | typeof CHAVE_CAMADAS, valor: string) =>
+    (ponte === undefined ? gravarDadoLocal(st, chave, valor) : gravarDadoLocal(st, chave, valor, ponte))
   let partidaLocal: Partida = (() => { try { return normalizarPartida(JSON.parse(st.getItem(CHAVE_PARTIDA) ?? 'null')) } catch { return partidaVazia() } })()
   let pendenteSync = false
   let contaPronta: Promise<void> | null = null
-  const salvarLocal = () => { try { st.setItem(CHAVE_PARTIDA, JSON.stringify(partidaLocal)) } catch { /* cheio */ } }
+  const salvarLocal = () => { gravar(CHAVE_PARTIDA, JSON.stringify(partidaLocal)) }
   const camadasSalvas = (() => { try { return JSON.parse(st.getItem(CHAVE_CAMADAS) ?? 'null') as Camadas | null } catch { return null } })()
   let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
 
   /** Liga o aparelho à conta: manda o save local (para não perder nada) e recebe a partida da conta. */
   function conectar(): Promise<void> {
+    // Sem rede não guarda a tentativa: a próxima abertura com rede conecta de novo.
+    if (!contaPronta && semRede()) return Promise.resolve()
     contaPronta ??= (async () => {
       try {
         const r = await f(`${API}/conta`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ aparelho: navigator.userAgent.slice(0, 40), partida: partidaLocal, vocab: d.vocabLocal() }) })
@@ -125,6 +154,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
   async function turno(ped: PedidoTurno): Promise<ResultadoTurno> {
     try {
+      if (semRede()) throw new Error('sem rede')
       if (pendenteSync) { contaPronta = null; await conectar() }
       // Mesmo id de turno em nova tentativa: o servidor devolve o mesmo resultado (um só registro).
       for (let tentativa = 0; tentativa < 2; tentativa++) {
@@ -198,7 +228,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const k = b.dataset.cam as keyof Camadas
       camadas = { ...camadas, [k]: !camadas[k] }
       if (!camadas.orig && !(camadas.rom && temRomanizacao(ficha.lang)) && !camadas.pt) camadas.orig = true
-      st.setItem(CHAVE_CAMADAS, JSON.stringify(camadas))
+      gravar(CHAVE_CAMADAS, JSON.stringify(camadas))
       aplicarCamadas()
     })
 
@@ -388,5 +418,5 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     return true
   }
 
-  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => partidaLocal, temFicha: (npc: string) => Boolean(d.fichas[npc]) }
+  return { abrir, aberta: () => aberta, conectar, turno, codigoParaOutroAparelho, vincular, partida: () => partidaLocal, temFicha: (npc: string) => Boolean(d.fichas[npc]) }
 }

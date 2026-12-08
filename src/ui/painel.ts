@@ -14,9 +14,10 @@ import { esc } from './vocab.ts'
 import { fichaAbas, ligarFicha, renderCadernoHtml, type AbaFicha, type SheetPedagogyState } from './ficha.ts'
 import { atalhos, type Atalho } from '../content/atalhos.ts'
 import { activeInterior } from '../core/interiores.ts'
+import { gravarDadoLocal } from './dados-locais.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
-const VISTO = 'jogo-idiomas:carimbosVistos'
+const VISTO = 'jogo-idiomas:carimbosVistos' as const
 
 /** Teclas do painel (as do herói vêm de src/content/atalhos.ts, lista única da thread de movimento). */
 export const ATALHOS_PAINEL: readonly Atalho[] = [
@@ -192,7 +193,7 @@ export function createPainel(o: PainelOpts): Painel {
 
   const vistos = (cidade: string) => { try { return Number(JSON.parse(localStorage.getItem(VISTO) ?? '{}')[cidade]) || 0 } catch { return 0 } }
   const marcarVistos = (cidade: string, n: number) => {
-    try { const v = JSON.parse(localStorage.getItem(VISTO) ?? '{}'); v[cidade] = n; localStorage.setItem(VISTO, JSON.stringify(v)) } catch { /* sem armazenamento */ }
+    try { const v = JSON.parse(localStorage.getItem(VISTO) ?? '{}'); v[cidade] = n; gravarDadoLocal(localStorage, VISTO, JSON.stringify(v)) } catch { /* sem armazenamento */ }
   }
   const agora = (g: Game) => agoraJogo(g.state) // relógio do mundo (12× o real, só jogando)
   const aberto = () => !menu.hidden || !mapa.hidden || !atalhos.hidden
