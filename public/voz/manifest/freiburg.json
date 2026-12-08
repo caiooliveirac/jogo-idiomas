@@ -2608,7 +2608,7 @@
       "voice": "selin",
       "scene": "A1 selin_dia",
       "de": "Hallo! Kannst du heute wieder helfen?",
-      "pt": "Oi! Me ajuda de novo hoje no café?",
+      "pt": "Oi! Me ajuda de novo hoje aqui?",
       "city": "freiburg",
       "lang": "de"
     },
@@ -4493,14 +4493,14 @@
       "lang": "de"
     },
     {
-      "id": "yilmaz-1r5uc0g",
-      "file": "yilmaz-1r5uc0g.mp3",
+      "id": "yilmaz-97l3xj",
+      "file": "yilmaz-97l3xj.mp3",
       "voice": "yilmaz",
       "scene": "A1 yilmaz_dia",
-      "de": "Käse? Herr Meier, nebenan!",
-      "pt": "Queijo é com o Herr Meier, ao lado!",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Käse? Nein, bei Herrn Meier!",
+      "pt": "Queijo? Isso é com o Herr Meier na barraca dele!"
     },
     {
       "id": "yilmaz-wmobbz",
@@ -5883,14 +5883,14 @@
       "lang": "de"
     },
     {
-      "id": "sommer-pzqbmh",
-      "file": "sommer-pzqbmh.mp3",
+      "id": "sommer-gzkhvw",
+      "file": "sommer-gzkhvw.mp3",
       "voice": "sommer",
       "scene": "A1 sommer_auftrag",
-      "de": "Erst messen, dann arbeiten!",
-      "pt": "Primeiro medir, depois trabalhar!",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Erst messen, dann bauen!",
+      "pt": "Primeiro medir, depois construir!"
     },
     {
       "id": "sommer-1c4rhyx",
@@ -5983,14 +5983,14 @@
       "lang": "de"
     },
     {
-      "id": "sommer-14a7vky",
-      "file": "sommer-14a7vky.mp3",
+      "id": "sommer-1ivdzpj",
+      "file": "sommer-1ivdzpj.mp3",
       "voice": "sommer",
       "scene": "A1 sommer_auftrag",
-      "de": "Bei Uhren arbeiten wir immer langsamer.",
-      "pt": "Com relógios trabalhamos sempre mais devagar.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Bei Uhren machen wir alles langsamer.",
+      "pt": "Com relógios fazemos tudo mais devagar."
     },
     {
       "id": "sommer-q0kzgf",
@@ -10663,14 +10663,14 @@
       "lang": "de"
     },
     {
-      "id": "selin-13bwx52",
-      "file": "selin-13bwx52.mp3",
+      "id": "selin-kdq929",
+      "file": "selin-kdq929.mp3",
       "voice": "selin",
       "scene": "A2 selin_dia",
-      "de": "Hallo! Kannst du mir heute wieder im Café helfen?",
-      "pt": "Oi! Me ajuda de novo hoje no café?",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Hallo! Kannst du mir heute wieder hier helfen?",
+      "pt": "Oi! Me ajuda de novo hoje aqui?"
     },
     {
       "id": "selin-1e9b4k6",
@@ -10723,14 +10723,14 @@
       "lang": "de"
     },
     {
-      "id": "selin-19s1oqs",
-      "file": "selin-19s1oqs.mp3",
+      "id": "selin-197evfp",
+      "file": "selin-197evfp.mp3",
       "voice": "selin",
       "scene": "A2 selin_dia",
-      "de": "Zu zweit arbeiten geht im Café viel schneller als allein.",
-      "pt": "Trabalhar em dupla no café vai muito mais rápido do que sozinha.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Zu zweit arbeiten geht hier viel schneller als allein.",
+      "pt": "Trabalhar em dupla aqui vai muito mais rápido do que sozinha."
     },
     {
       "id": "selin-5zwicd",
@@ -10783,14 +10783,14 @@
       "lang": "de"
     },
     {
-      "id": "selin-j9opxj",
-      "file": "selin-j9opxj.mp3",
+      "id": "selin-2qpmeq",
+      "file": "selin-2qpmeq.mp3",
       "voice": "selin",
       "scene": "A2 selin_dia",
-      "de": "Gerade kam Nico mit seinem Fahrrad am Café vorbei.",
-      "pt": "Agora mesmo o Nico passou de bicicleta pelo café.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Gerade kam Nico mit seinem Fahrrad hier vorbei.",
+      "pt": "Agora mesmo o Nico passou de bicicleta por aqui."
     },
     {
       "id": "selin-1gn2imv",
@@ -10803,14 +10803,14 @@
       "lang": "de"
     },
     {
-      "id": "selin-rzbbi3",
-      "file": "selin-rzbbi3.mp3",
+      "id": "selin-nvzw8w",
+      "file": "selin-nvzw8w.mp3",
       "voice": "selin",
       "scene": "A2 selin_dia",
-      "de": "Viele Gäste kommen direkt aus der Bäckerei zu uns ins Café.",
-      "pt": "Muitos clientes vêm direto da padaria para o nosso café.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Viele Gäste kommen direkt aus der Bäckerei zu uns.",
+      "pt": "Muitos clientes vêm direto da padaria para cá."
     },
     {
       "id": "selin-18u0fiv",
@@ -12363,14 +12363,14 @@
       "lang": "de"
     },
     {
-      "id": "yilmaz-wyn0s0",
-      "file": "yilmaz-wyn0s0.mp3",
+      "id": "yilmaz-c7qf93",
+      "file": "yilmaz-c7qf93.mp3",
       "voice": "yilmaz",
       "scene": "A2 yilmaz_dia",
-      "de": "Käse hat Herr Meier, nebenan!",
-      "pt": "Queijo é com o Herr Meier, ao lado!",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Käse hat Herr Meier an seinem Stand!",
+      "pt": "Queijo? Isso é com o Herr Meier na barraca dele!"
     },
     {
       "id": "yilmaz-1egoa6o",
@@ -13353,14 +13353,14 @@
       "lang": "de"
     },
     {
-      "id": "seidel-5oj6xd",
-      "file": "seidel-5oj6xd.mp3",
+      "id": "seidel-1d2se17",
+      "file": "seidel-1d2se17.mp3",
       "voice": "seidel",
       "scene": "A2 seidel_abend",
-      "de": "Ja, aber mein neues Rätsel sage ich erst am Stammtisch!",
-      "pt": "Sim, mas a minha nova adivinha só digo no Stammtisch!",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Ja, aber mein neues Rätsel sage ich erst am Donnerstag!",
+      "pt": "Sim, mas a minha nova adivinha só digo na quinta!"
     },
     {
       "id": "seidel-a62xl8",
@@ -13863,14 +13863,14 @@
       "lang": "de"
     },
     {
-      "id": "sommer-tawm47",
-      "file": "sommer-tawm47.mp3",
+      "id": "sommer-9sedl9",
+      "file": "sommer-9sedl9.mp3",
       "voice": "sommer",
       "scene": "A2 sommer_auftrag",
-      "de": "Hier gilt: Je langsamer man arbeitet, desto besser wird die Uhr.",
-      "pt": "Aqui vale a regra: quanto mais devagar se trabalha, melhor fica o relógio.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Bei alten Uhren gilt: Lieber langsamer, dann wird die Uhr besser.",
+      "pt": "Com relógios antigos vale a regra: melhor mais devagar, assim o relógio fica melhor."
     },
     {
       "id": "sommer-18ozicz",
@@ -13953,14 +13953,14 @@
       "lang": "de"
     },
     {
-      "id": "sommer-m1ndzl",
-      "file": "sommer-m1ndzl.mp3",
+      "id": "sommer-a9b3gv",
+      "file": "sommer-a9b3gv.mp3",
       "voice": "sommer",
       "scene": "A2 sommer_auftrag",
-      "de": "Ja, der Zimmermann arbeitet gut und gern in Straßburg.",
-      "pt": "Sim, o carpinteiro trabalha bem e com gosto em Estrasburgo.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Ja, der Zimmermann baut in Straßburg schon neue Dinge.",
+      "pt": "Sim, o carpinteiro já está construindo coisas novas em Estrasburgo."
     },
     {
       "id": "sommer-uhs7ym",
@@ -16923,14 +16923,14 @@
       "lang": "de"
     },
     {
-      "id": "mia-hoyorc",
-      "file": "mia-hoyorc.mp3",
+      "id": "mia-1e7eun0",
+      "file": "mia-1e7eun0.mp3",
       "voice": "mia",
       "scene": "B1 mia_c2",
-      "de": "Joris macht das Holz für mein Boot! Jetzt kann Freitag gewinnen!",
-      "pt": "O Joris está fazendo a madeira do meu barco! Agora o Sexta-feira pode ganhar!",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Joris macht das Holz für mein Boot! Jetzt wird Freitag richtig schnell!",
+      "pt": "O Joris está fazendo a madeira do meu barco! Agora o Sexta-feira vai ficar bem rápido!"
     },
     {
       "id": "mia-1e2fqm",
@@ -18123,14 +18123,14 @@
       "lang": "de"
     },
     {
-      "id": "selin-46gn4a",
-      "file": "selin-46gn4a.mp3",
+      "id": "selin-1mqo62f",
+      "file": "selin-1mqo62f.mp3",
       "voice": "selin",
       "scene": "B1 selin_dia",
-      "de": "Keine Sorge, im Café bitten sogar wir manchmal: Können Sie das noch einmal sagen?",
-      "pt": "Não se preocupe, no café até nós às vezes pedimos: pode dizer isso mais uma vez?",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Keine Sorge, bei uns bitten sogar wir manchmal: Können Sie das noch einmal sagen?",
+      "pt": "Não se preocupe, aqui até nós às vezes pedimos: pode dizer isso mais uma vez?"
     },
     {
       "id": "selin-t1auda",
@@ -18153,24 +18153,24 @@
       "lang": "de"
     },
     {
-      "id": "selin-cxu2do",
-      "file": "selin-cxu2do.mp3",
+      "id": "selin-vhscva",
+      "file": "selin-vhscva.mp3",
       "voice": "selin",
       "scene": "B1 selin_dia",
-      "de": "Am Montag früh riecht das ganze Café nach unserem frischen Kuchen.",
-      "pt": "Na segunda cedo o café inteiro fica cheirando ao nosso bolo fresco.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Am Montag früh riecht es hier überall nach unserem frischen Kuchen.",
+      "pt": "Na segunda cedo fica cheirando por toda parte aqui ao nosso bolo fresco."
     },
     {
-      "id": "selin-7zl6nk",
-      "file": "selin-7zl6nk.mp3",
+      "id": "selin-7ewosw",
+      "file": "selin-7ewosw.mp3",
       "voice": "selin",
       "scene": "B1 selin_dia",
-      "de": "Nico lacht mich jedes Mal an, wenn er mit dem Fahrrad zum Café kommt.",
-      "pt": "O Nico sorri para mim toda vez que chega de bicicleta ao café.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Nico lacht mich jedes Mal an, wenn er mit dem Fahrrad hierher kommt.",
+      "pt": "O Nico sorri para mim toda vez que chega de bicicleta aqui."
     },
     {
       "id": "selin-1oun8am",
@@ -19763,14 +19763,14 @@
       "lang": "de"
     },
     {
-      "id": "yilmaz-3wpnt4",
-      "file": "yilmaz-3wpnt4.mp3",
+      "id": "yilmaz-z8mfl9",
+      "file": "yilmaz-z8mfl9.mp3",
       "voice": "yilmaz",
       "scene": "B1 yilmaz_dia",
-      "de": "Käse? Den hat doch Herr Meier, gleich nebenan!",
-      "pt": "Queijo é com o Herr Meier, ao lado!",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Käse? Den hat doch Herr Meier an seinem Stand!",
+      "pt": "Queijo? Isso é com o Herr Meier na barraca dele!"
     },
     {
       "id": "yilmaz-1pjoe47",
@@ -20533,14 +20533,14 @@
       "lang": "de"
     },
     {
-      "id": "seidel-1qrdidu",
-      "file": "seidel-1qrdidu.mp3",
+      "id": "seidel-1lcmkek",
+      "file": "seidel-1lcmkek.mp3",
       "voice": "seidel",
       "scene": "B1 seidel_abend",
-      "de": "Herr Meier denkt noch immer an mein letztes Rätsel vom Stammtisch.",
-      "pt": "O Herr Meier ainda está pensando na minha última adivinha do Stammtisch.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Herr Meier denkt noch immer an mein letztes Rätsel vom Donnerstag.",
+      "pt": "O Herr Meier ainda está pensando na minha última adivinha de quinta."
     },
     {
       "id": "seidel-1go79za",
@@ -20563,14 +20563,14 @@
       "lang": "de"
     },
     {
-      "id": "seidel-1dwk0of",
-      "file": "seidel-1dwk0of.mp3",
+      "id": "seidel-1y1aivx",
+      "file": "seidel-1y1aivx.mp3",
       "voice": "seidel",
       "scene": "B1 seidel_abend",
-      "de": "Seit dem letzten Rätsel bringt Herr Meier aus Spaß einen Kamm zum Stammtisch mit.",
-      "pt": "Desde a última adivinha o Herr Meier traz por brincadeira um pente para o Stammtisch.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Seit dem letzten Rätsel bringt Herr Meier aus Spaß am Donnerstag einen Kamm mit.",
+      "pt": "Desde a última adivinha o Herr Meier traz por brincadeira um pente na quinta."
     },
     {
       "id": "seidel-11uhvej",
@@ -20913,14 +20913,14 @@
       "lang": "de"
     },
     {
-      "id": "lenz-1nzjrre",
-      "file": "lenz-1nzjrre.mp3",
+      "id": "lenz-xvbx8a",
+      "file": "lenz-xvbx8a.mp3",
       "voice": "lenz",
       "scene": "B1 lenz_sonntag",
-      "de": "Im Mittelalter musste jeder Bäcker in Freiburg sein Brot nach dem Maß prüfen lassen.",
-      "pt": "Na Idade Média todo padeiro em Freiburg tinha que deixar conferir seu pão pela medida.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Im Mittelalter musste jeder Bäcker in Freiburg sein Brot am Münster prüfen lassen.",
+      "pt": "Na Idade Média todo padeiro em Freiburg tinha que deixar conferir seu pão no Münster."
     },
     {
       "id": "lenz-1dcawm0",
@@ -21103,14 +21103,14 @@
       "lang": "de"
     },
     {
-      "id": "sommer-hfadih",
-      "file": "sommer-hfadih.mp3",
+      "id": "sommer-qq14va",
+      "file": "sommer-qq14va.mp3",
       "voice": "sommer",
       "scene": "B1 sommer_auftrag",
-      "de": "Heute arbeiten wir ohne Nagel, wie Haruto in Kyoto.",
-      "pt": "Hoje sem prego, como o Haruto!",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Heute bauen wir ohne Nagel, wie Haruto in Kyoto.",
+      "pt": "Hoje sem prego, como o Haruto!"
     },
     {
       "id": "sommer-107grd",
@@ -21143,14 +21143,14 @@
       "lang": "de"
     },
     {
-      "id": "sommer-nxcd6y",
-      "file": "sommer-nxcd6y.mp3",
+      "id": "sommer-68gi9",
+      "file": "sommer-68gi9.mp3",
       "voice": "sommer",
       "scene": "B1 sommer_auftrag",
-      "de": "Wer genau misst, spart am Ende die Hälfte der Arbeit in der Werkstatt.",
-      "pt": "Quem mede direitinho economiza no final metade do trabalho na oficina.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Wer genau misst, spart am Ende viel Zeit in der Werkstatt.",
+      "pt": "Quem mede direitinho economiza no final muito tempo na oficina."
     },
     {
       "id": "sommer-kakz8i",
@@ -21293,24 +21293,24 @@
       "lang": "de"
     },
     {
-      "id": "sommer-elhgx8",
-      "file": "sommer-elhgx8.mp3",
+      "id": "sommer-jvkija",
+      "file": "sommer-jvkija.mp3",
       "voice": "sommer",
       "scene": "B1 sommer_auftrag",
-      "de": "Mit Ihrer Hilfe schaffe ich am Samstag sogar noch eine kleine Arbeit extra.",
-      "pt": "Com a sua ajuda no sábado consigo terminar até um trabalhinho extra.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Mit Ihrer Hilfe schaffe ich am Samstag sogar noch eine Uhr extra.",
+      "pt": "Com a sua ajuda no sábado consigo terminar até um relógio extra."
     },
     {
-      "id": "sommer-z6m3ut",
-      "file": "sommer-z6m3ut.mp3",
+      "id": "sommer-1r09zki",
+      "file": "sommer-1r09zki.mp3",
       "voice": "sommer",
       "scene": "B1 sommer_auftrag",
-      "de": "Am Sonntag bleibt die Säge liegen, da arbeite ich nur an ganz ruhigen Dingen.",
-      "pt": "No domingo a serra fica quieta, só trabalho em coisas bem silenciosas.",
       "city": "freiburg",
-      "lang": "de"
+      "lang": "de",
+      "de": "Am Sonntag bleibt die Säge liegen, da mache ich nur ganz ruhige Dinge.",
+      "pt": "No domingo a serra fica quieta, só faço coisas bem silenciosas."
     },
     {
       "id": "sommer-b41mnl",
