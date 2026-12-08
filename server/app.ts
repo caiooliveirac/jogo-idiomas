@@ -2,6 +2,15 @@
 // A conta é identificada pela sessão (cookie HttpOnly). Antes de cada resposta o servidor carrega a ficha
 // publicada, a partida da conta e monta o contexto curto; o aparelho só manda o turno.
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import {
+  executarAssistenteLocal, TIPOS_ASSISTENTE, TONS_AJUSTE,
+  type AssistenteModelo, type LembrancaReal, type PedidoAssistente, type TipoAssistente, type TomAjuste,
+} from '../src/core/conversa/assistente.ts'
+import { normalizar } from '../src/core/conversa/escrita.ts'
+import {
+  aplicarLoteAjudas, DESFECHOS_AJUDA, estatisticasAjudas, exposicaoDeFuncao, filtrarMemoriaAjudas, FUNCOES_AJUDA,
+  lerLoteAjudas, type AjudaNoTurno, type FiltroAjudas,
+} from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, type Modelo } from '../src/core/conversa/turno.ts'
 import type { Ficha, Percurso, PedidoTurno } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
@@ -33,6 +42,10 @@ export interface DepsApp {
   voz?: Voz
   /** Teto de falas pedidas por conta por minuto. */
   falasPorMinuto?: number
+  /** Modelo do assistente (tradutor + 6 ajudas + naturalidade). Sem ele ou em falha cai para executarAssistenteLocal. */
+  assistenteModelo?: AssistenteModelo
+  /** Teto de chamadas ao assistente por conta por minuto. */
+  assistentePorMinuto?: number
 }
 
 const COOKIE = 'jogo_sessao'
@@ -71,6 +84,21 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurno | string {
   const nivel = (LEVELS as readonly string[]).includes(o.nivel as string) ? o.nivel as Level : 'A1'
   const camadas = (o.camadas ?? {}) as Record<string, unknown>
   const sug = Array.isArray(o.sugestoesMostradas) ? o.sugestoesMostradas.slice(0, 3) : []
+  const ajudasDoTurno: AjudaNoTurno[] = (Array.isArray(o.ajudasDoTurno) ? o.ajudasDoTurno : []).slice(0, 12).map(x => {
+    const a = (x ?? {}) as Record<string, unknown>
+    const funcao = FUNCOES_AJUDA.find(f => f === a.funcao)
+    if (!funcao) return null
+    const subacao = texto(a.subacao, 60)
+    const pista = texto(a.pista, 240)
+    const desfecho = DESFECHOS_AJUDA.find(d => d === a.desfecho)
+    return {
+      funcao,
+      exposicaoLinguistica: typeof a.exposicaoLinguistica === 'boolean' ? a.exposicaoLinguistica : exposicaoDeFuncao(funcao),
+      ...(subacao ? { subacao } : {}),
+      ...(pista ? { pista } : {}),
+      ...(desfecho ? { desfecho } : {}),
+    }
+  }).filter((x): x is AjudaNoTurno => x !== null)
   return {
     turno, cidade: texto(o.cidade, 20), npc: texto(o.npc, 20), entrada: texto(o.entrada, 300), nivel,
     hora: num(o.hora, 0, 23.99, 12), tJogo: num(o.tJogo, 0, 9e15, 0), dinheiro: num(o.dinheiro, 0, 1e7, 0),
@@ -81,7 +109,208 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurno | string {
     ...(texto(o.enredo, 400) ? { enredo: texto(o.enredo, 400) } : {}),
     assuntos: (Array.isArray(o.assuntos) ? o.assuntos : []).slice(0, 8).map(x => texto(x, 100)).filter(id => /^[a-z]{2,3}\.can\.[a-z0-9-]+$/.test(id)),
     ...(o.voz === true ? { voz: true } : {}),
+    ...(ajudasDoTurno.length ? { ajudasDoTurno } : {}),
   }
+}
+
+const MAX_TEXTO_VOZ_ASSISTENTE = 220
+
+/** Valida o pedido de `/conversa/assistente` (tipos, limites e campos opcionais). */
+export function lerPedidoAssistente(o: Record<string, unknown>): PedidoAssistente | string {
+  const tipo = TIPOS_ASSISTENTE.find(t => t === o.tipo) as TipoAssistente | undefined
+  if (!tipo) return 'tipo de assistente inválido'
+  const cidade = texto(o.cidade, 20), npc = texto(o.npc, 20)
+  if (!cidade || !npc) return 'cidade e morador obrigatórios'
+  if (o.nivel !== undefined && !(LEVELS as readonly string[]).includes(o.nivel as string)) return 'nível inválido'
+  const nivel = (LEVELS as readonly string[]).includes(o.nivel as string) ? (o.nivel as Level) : 'A1'
+  const rascunho = texto(o.rascunho, 400)
+  if ((tipo === 'traduzir' || tipo === 'simplificar' || tipo === 'naturalidade') && !rascunho.trim()) return 'rascunho obrigatório'
+  const origRaw = texto(o.origemIdioma, 8)
+  const origemIdioma = !origRaw || origRaw === 'auto' ? 'auto' : (/^[a-z]{2,3}$/.test(origRaw) ? origRaw : '')
+  if (!origemIdioma) return 'idioma de origem inválido'
+  let selecao: PedidoAssistente['selecao']
+  if (o.selecao && typeof o.selecao === 'object' && !Array.isArray(o.selecao)) {
+    const s = o.selecao as Record<string, unknown>
+    const inicio = Math.floor(num(s.inicio, 0, rascunho.length, 0))
+    const fim = Math.floor(num(s.fim, inicio, rascunho.length, inicio))
+    if (fim > inicio) selecao = { inicio, fim, ...(texto(s.texto, 160) ? { texto: texto(s.texto, 160) } : {}) }
+  }
+  let ultimaFala: PedidoAssistente['ultimaFala']
+  if (o.ultimaFala && typeof o.ultimaFala === 'object' && !Array.isArray(o.ultimaFala)) {
+    const u = o.ultimaFala as Record<string, unknown>
+    const orig = texto(u.orig, 240)
+    if (orig) ultimaFala = { orig, rom: texto(u.rom, 260), pt: texto(u.pt, 260) }
+  }
+  const historico = Array.isArray(o.historico)
+    ? o.historico.slice(-8).map(h => {
+        const x = (h ?? {}) as Record<string, unknown>
+        const quem = x.quem === 'jogador' || x.quem === 'npc' ? x.quem : null
+        const t = texto(x.texto, 240)
+        return quem && t ? { quem, texto: t } : null
+      }).filter((x): x is { quem: 'jogador' | 'npc'; texto: string } => x !== null)
+    : undefined
+  const passoNum = Number(o.passoComeco)
+  const passoComeco = passoNum === 1 || passoNum === 2 || passoNum === 3 ? passoNum : undefined
+  const tom = TONS_AJUSTE.find(t => t === o.tom) as TomAjuste | undefined
+  const intencao = texto(o.intencao, 240)
+  const cena = texto(o.cena, 160)
+  return {
+    tipo, cidade, npc, nivel,
+    ...(rascunho ? { rascunho } : {}),
+    origemIdioma,
+    ...(selecao ? { selecao } : {}),
+    ...(ultimaFala ? { ultimaFala } : {}),
+    ...(historico?.length ? { historico } : {}),
+    ...(intencao ? { intencao } : {}),
+    ...(passoComeco ? { passoComeco } : {}),
+    ...(tom ? { tom } : {}),
+    ...(cena ? { cena } : {}),
+  }
+}
+
+/**
+ * Pesquisa lembranças REAIS da conta para a ação "Já sei dizer algo parecido?"
+ * nas quatro fontes persistidas: `partida.registro`, `livros[lang]`, `vocab` e `partida.relacoes`.
+ * Nunca devolve registros de outra conta nem fabrica lembranças inexistentes.
+ */
+export function buscarLembrancasReais(c: Conta, lang: string, mundo: Mundo, consulta: string): LembrancaReal[] {
+  const itens = mundo.itens[lang] ?? []
+  const porItem = new Map(itens.map(i => [i.id, i]))
+  const nomeNpc = (npcId?: string): string | undefined => {
+    if (!npcId) return undefined
+    for (const cid of Object.values(mundo.fichas)) if (cid[npcId]) return cid[npcId].nome
+    return undefined
+  }
+  const candidatos: LembrancaReal[] = []
+  const vistos = new Set<string>()
+  const add = (l: LembrancaReal) => {
+    const chave = `${normalizar(lang, l.orig)}|${l.npc ?? ''}`
+    if (!l.orig.trim() || vistos.has(chave)) return
+    vistos.add(chave)
+    candidatos.push(l)
+  }
+
+  // 1. Livro da conta (sobrevive à janela de evidências)
+  const livro = c.livros[lang]
+  if (livro) {
+    for (const ep of [...livro.episodios].reverse().slice(0, 80)) {
+      if (!ep.trecho) continue
+      const primeiroItem = ep.itens[0]?.[0]
+      const it = primeiroItem ? porItem.get(primeiroItem) : undefined
+      add({
+        id: `livro:${ep.id}`,
+        fonte: 'livro',
+        orig: ep.trecho,
+        ...(it?.romanizacao?.[0] ? { rom: it.romanizacao[0] } : {}),
+        ...(it?.pt || it?.titulo ? { pt: it.pt ?? it.titulo } : {}),
+        ...(ep.npc ? { npc: ep.npc, npcNome: nomeNpc(ep.npc) } : {}),
+        ...(ep.onde ? { onde: ep.onde, situacao: ep.onde.replace(/^conversa:[^:]+:/, '') } : {}),
+        t: ep.t,
+        ...(primeiroItem ? { itemId: primeiroItem } : {}),
+      })
+    }
+    for (const [itemId, det] of Object.entries(livro.itens)) {
+      const ex = det.exemplos[det.exemplos.length - 1]
+      const m = det.marcos.reutilizacao ?? det.marcos.recuperacao ?? det.marcos.apoio ?? det.marcos.contato
+      const trecho = ex?.trecho || m?.trecho || ''
+      if (!trecho) continue
+      const it = porItem.get(itemId)
+      const npc = ex?.npc || m?.npc
+      const onde = ex?.onde || m?.onde
+      add({
+        id: `livro-item:${itemId}`,
+        fonte: 'livro',
+        orig: trecho,
+        ...(it?.romanizacao?.[0] ? { rom: it.romanizacao[0] } : {}),
+        ...(it?.pt || it?.titulo ? { pt: it.pt ?? it.titulo } : {}),
+        ...(npc ? { npc, npcNome: nomeNpc(npc) } : {}),
+        ...(onde ? { onde, situacao: onde.replace(/^conversa:[^:]+:/, '') } : {}),
+        t: ex?.t ?? m?.t ?? det.u,
+        itemId,
+      })
+    }
+  }
+
+  // 2. Registro de evidências da partida
+  for (const e of [...c.partida.registro.evidencias].reverse().slice(0, 120)) {
+    if (langDe(e) !== lang || !e.trecho) continue
+    const it = porItem.get(e.item)
+    add({
+      id: `reg:${e.id ?? `${e.t}:${e.item}`}`,
+      fonte: 'registro',
+      orig: e.trecho,
+      ...(it?.romanizacao?.[0] ? { rom: it.romanizacao[0] } : {}),
+      ...(e.pt || it?.pt || it?.titulo ? { pt: e.pt ?? it?.pt ?? it?.titulo } : {}),
+      ...(e.npc ? { npc: e.npc, npcNome: nomeNpc(e.npc) } : {}),
+      ...(e.onde ? { onde: e.onde, situacao: e.onde.replace(/^conversa:[^:]+:/, '') } : {}),
+      t: e.t,
+      itemId: e.item,
+    })
+  }
+
+  // 3. Vocabulário da conta (Caderno)
+  for (const v of Object.values(c.vocab.entries)) {
+    if (v.lang !== lang || !v.termo.trim()) continue
+    if (!v.saved && !v.heard && !v.understood && !v.said && !v.encontros.length) continue
+    const enc = v.encontros[v.encontros.length - 1]
+    add({
+      id: `vocab:${v.key}`,
+      fonte: 'vocab',
+      orig: v.termo,
+      ...(v.pt ? { pt: v.pt } : {}),
+      ...(enc?.contexto ? { situacao: enc.contexto } : {}),
+      t: v.ultimo || enc?.t,
+    })
+  }
+
+  // 4. Relações com moradores deste idioma
+  for (const [chaveRel, mem] of Object.entries(c.partida.relacoes)) {
+    const [cid, npcId] = chaveRel.split(':')
+    const f = mundo.fichas[cid]?.[npcId]
+    if (!f || f.lang !== lang) continue
+    const assunto = mem.assuntos[0] || mem.resumo || ''
+    for (let i = mem.recentes.length - 1; i >= 0; i--) {
+      const r = mem.recentes[i]
+      if (!r.texto.trim()) continue
+      add({
+        id: `rel:${chaveRel}:rec:${i}`,
+        fonte: 'relacao',
+        orig: r.texto,
+        npc: npcId,
+        npcNome: f.nome,
+        ...(assunto ? { situacao: assunto } : {}),
+        t: mem.ultimoTurno,
+      })
+    }
+    for (let i = mem.ultimasFalas.length - 1; i >= 0; i--) {
+      const uf = mem.ultimasFalas[i]
+      if (!uf.orig.trim()) continue
+      add({
+        id: `rel:${chaveRel}:uf:${i}`,
+        fonte: 'relacao',
+        orig: uf.orig,
+        ...(uf.rom ? { rom: uf.rom } : {}),
+        ...(uf.pt ? { pt: uf.pt } : {}),
+        npc: npcId,
+        npcNome: f.nome,
+        ...(assunto ? { situacao: assunto } : {}),
+        t: mem.ultimoTurno,
+      })
+    }
+  }
+
+  if (!candidatos.length) return []
+  const tokens = consulta.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .split(/[^a-z0-9\u4e00-\u9fff\u3040-\u30ff\u0600-\u06ff]+/).filter(w => w.length >= 2)
+  const scoreDe = (l: LembrancaReal) => {
+    const corpo = `${l.orig} ${l.rom ?? ''} ${l.pt ?? ''} ${l.situacao ?? ''} ${l.onde ?? ''}`
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    let s = 0
+    for (const tk of tokens) if (corpo.includes(tk)) s += 3
+    if (l.fonte === 'livro' || l.fonte === 'registro') s += 1
+    return s
+  }
+  return candidatos.sort((a, b) => scoreDe(b) - scoreDe(a) || (b.t ?? 0) - (a.t ?? 0)).slice(0, 8)
 }
 
 const ITEM_VALIDO = /^(?:[a-z]{2,3}\.(?:can|gram|voc|esc|pron|hab|lex)\.\S{1,90}|[vxm]:[a-z]{2,3}:.{1,90})$/u
@@ -160,6 +389,8 @@ export function criarApp(d: DepsApp) {
   const limite = d.turnosPorMinuto ?? 30
   const ritmoVoz = new Map<string, number[]>()
   const limiteVoz = d.falasPorMinuto ?? 90
+  const ritmoAssistente = new Map<string, number[]>()
+  const limiteAssistente = d.assistentePorMinuto ?? 60
   const setCookie = (token: string) => `${COOKIE}=${token}; Path=/jogo/; HttpOnly; SameSite=Lax; Max-Age=${400 * 86400}${d.cookieSeguro === false ? '' : '; Secure'}`
 
   async function sessaoOuNova(req: IncomingMessage, nomeAparelho: string) {
@@ -170,10 +401,17 @@ export function criarApp(d: DepsApp) {
     return { sessao, novoCookie: setCookie(token) }
   }
 
-  /** O que o aparelho trouxe ao se ligar à conta: partida feita sem rede, vocabulário e tentativas na fila. */
+  /** O que o aparelho trouxe ao se ligar à conta: partida feita sem rede, vocabulário, tentativas e ajudas na fila. */
   function juntar(c: Conta, b: Record<string, unknown>) {
     if (b.partida) juntarPartidas(c.partida, normalizarPartida(b.partida), novas => { for (const lang of new Set(novas.map(langDe))) registrarNoLivro(livroDaConta(c, lang), novas) })
     if (b.vocab) c.vocab = mergeVocab(c.vocab, normalizeVocabStore(b.vocab))
+    if (b.ajudas) {
+      const lote = lerLoteAjudas(b.ajudas, d.agora())
+      aplicarLoteAjudas(c.ajudas, {
+        eventos: lote.eventos.filter(e => Boolean(d.mundo.itens[e.lang])),
+        turnosElegiveis: lote.turnosElegiveis.filter(t => Boolean(d.mundo.itens[t.lang])),
+      })
+    }
     return aceitarEvidencias(c, lerEvidencias(b.evidencias, d.agora()).filter(idiomaDoJogo))
   }
   /** Só idiomas que o jogo tem (currículo publicado): o aparelho não cria livro de idioma inventado. */
@@ -196,7 +434,7 @@ export function criarApp(d: DepsApp) {
           if (ap) ap.visto = d.agora()
           return c
         })
-        return json(res, 200, { conta: conta.id, aparelho: sessao.aparelho, aparelhos: conta.aparelhos.length, partida: partidaDoAparelho(conta.partida), vocab: conta.vocab, ...sinc }, novoCookie ? { 'set-cookie': novoCookie } : {})
+        return json(res, 200, { conta: conta.id, aparelho: sessao.aparelho, aparelhos: conta.aparelhos.length, partida: partidaDoAparelho(conta.partida), vocab: conta.vocab, ajudas: conta.ajudas, ...sinc }, novoCookie ? { 'set-cookie': novoCookie } : {})
       }
 
       const sessao = await d.armazem.sessao(cookie(req))
@@ -207,14 +445,43 @@ export function criarApp(d: DepsApp) {
         const { token } = await d.armazem.criarSessao(conta, texto(b.aparelho, 40) || 'aparelho')
         let sinc = { aceitas: [] as string[], repetidas: [] as string[] }
         const c = await d.armazem.alterar(conta, c => { sinc = juntar(c, b); return c })
-        return json(res, 200, { conta, aparelhos: c.aparelhos.length, partida: partidaDoAparelho(c.partida), vocab: c.vocab, ...sinc }, { 'set-cookie': setCookie(token) })
+        return json(res, 200, { conta, aparelhos: c.aparelhos.length, partida: partidaDoAparelho(c.partida), vocab: c.vocab, ajudas: c.ajudas, ...sinc }, { 'set-cookie': setCookie(token) })
       }
       if (!sessao) return json(res, 401, { erro: 'sem sessão' })
 
       if (req.method === 'POST' && rota === '/conta/codigo') return json(res, 200, { codigo: await d.armazem.criarCodigo(sessao.conta, d.agora()), validoMin: 10 })
       if (req.method === 'GET' && rota === '/conta/partida') {
         const c = await d.armazem.ler(sessao.conta)
-        return json(res, 200, { conta: sessao.conta, partida: c ? partidaDoAparelho(c.partida) : undefined, vocab: c?.vocab })
+        return json(res, 200, { conta: sessao.conta, partida: c ? partidaDoAparelho(c.partida) : undefined, vocab: c?.vocab, ajudas: c?.ajudas })
+      }
+      // Memória persistente das ajudas e do tradutor: envio idempotente em lotes e consulta isolada à conta.
+      if (req.method === 'POST' && rota === '/conta/ajudas') {
+        const b = await corpo(req, MAX_CORPO_EVIDENCIAS) as Record<string, unknown>
+        const lote = lerLoteAjudas(b, d.agora())
+        const filtrado = {
+          eventos: lote.eventos.filter(e => Boolean(d.mundo.itens[e.lang])),
+          turnosElegiveis: lote.turnosElegiveis.filter(t => Boolean(d.mundo.itens[t.lang])),
+        }
+        const r = await d.armazem.alterar(sessao.conta, c => aplicarLoteAjudas(c.ajudas, filtrado))
+        return json(res, 200, { ok: true, ...r })
+      }
+      if (req.method === 'GET' && rota === '/conta/ajudas') {
+        const c = await d.armazem.ler(sessao.conta)
+        if (!c) return json(res, 404, { erro: 'conta sumiu' })
+        const langParam = url.searchParams.get('lang')
+        const nivelParam = url.searchParams.get('nivel')
+        const filtro: FiltroAjudas = {}
+        if (langParam !== null && langParam !== '') {
+          const lang = texto(langParam, 4)
+          if (!/^[a-z]{2,3}$/.test(lang)) return json(res, 400, { erro: 'idioma inválido' })
+          filtro.lang = lang
+        }
+        if (nivelParam !== null && nivelParam !== '') {
+          if (!(LEVELS as readonly string[]).includes(nivelParam)) return json(res, 400, { erro: 'nível inválido' })
+          filtro.nivel = nivelParam as Level
+        }
+        const memoria = (filtro.lang || filtro.nivel) ? filtrarMemoriaAjudas(c.ajudas, filtro) : c.ajudas
+        return json(res, 200, { conta: sessao.conta, filtro, memoria, estatisticas: estatisticasAjudas(c.ajudas, filtro) })
       }
       // Meu progresso (Caderno): o aparelho manda as tentativas que fez (prática, cena, revisão, turno sem rede)…
       if (req.method === 'POST' && rota === '/conta/progresso/evidencias') {
@@ -291,6 +558,80 @@ export function criarApp(d: DepsApp) {
           for (const fala of resultado.resposta.fala) void d.voz.falar({ voz: vozDoMorador(ped.cidade, ped.npc, lang), lang, texto: fala.orig }).catch(() => undefined)
         }
         return json(res, 200, { ok: true, resultado })
+      }
+
+      // Assistente da conversa livre (tradutor + 6 ajudas + naturalidade): nunca avança o turno nem altera relações.
+      if (req.method === 'POST' && rota === '/conversa/assistente') {
+        const b = await corpo(req) as Record<string, unknown>
+        const ped = lerPedidoAssistente(b)
+        if (typeof ped === 'string') return json(res, 400, { erro: ped })
+        const ficha = d.mundo.fichas[ped.cidade]?.[ped.npc]
+        if (!ficha) return json(res, 404, { erro: 'morador sem conversa livre' })
+        const agora = d.agora()
+        const janela = (ritmoAssistente.get(sessao.conta) ?? []).filter(t => agora - t < 60_000)
+        if (janela.length >= limiteAssistente) return json(res, 429, { erro: 'devagar' })
+        ritmoAssistente.set(sessao.conta, [...janela, agora])
+        const c = await d.armazem.ler(sessao.conta)
+        const rel = c?.partida.relacoes[`${ped.cidade}:${ped.npc}`]
+        const pedidoCompleto: PedidoAssistente = {
+          ...ped,
+          ...(!ped.ultimaFala && rel?.ultimasFalas.length ? { ultimaFala: rel.ultimasFalas[rel.ultimasFalas.length - 1] } : {}),
+          ...(!ped.historico?.length && rel?.recentes.length ? { historico: rel.recentes.slice(-6) } : {}),
+          ...(ped.tipo === 'parecido'
+            ? {
+                lembrancasReais: c
+                  ? buscarLembrancasReais(c, ficha.lang, d.mundo, [ped.intencao, ped.rascunho, ped.ultimaFala?.pt, ped.ultimaFala?.orig].filter(Boolean).join(' '))
+                  : [],
+              }
+            : {}),
+        }
+        const itens = d.mundo.itens[ficha.lang] ?? []
+        const t0 = Date.now()
+        const doModelo = d.assistenteModelo ? await d.assistenteModelo({ ficha, pedido: pedidoCompleto, itens }).catch(() => null) : null
+        if (doModelo) return json(res, 200, { ok: true, resultado: doModelo.r, metricas: doModelo.m })
+        const resultado = executarAssistenteLocal({ ficha, pedido: pedidoCompleto, itens })
+        return json(res, 200, {
+          ok: true,
+          resultado,
+          metricas: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
+        })
+      }
+
+      // Voz TTS para falas curtas do assistente (tradutor, ensaio ou ajuda no idioma do morador, até 220 caracteres).
+      if (req.method === 'POST' && rota === '/conversa/assistente/voz') {
+        const b = await corpo(req) as Record<string, unknown>
+        const rawTexto = typeof b.texto === 'string' ? b.texto.trim() : ''
+        if (!rawTexto) return json(res, 400, { erro: 'texto vazio' })
+        if (rawTexto.length > MAX_TEXTO_VOZ_ASSISTENTE) return json(res, 400, { erro: 'texto grande demais' })
+        if (b.finalidade !== undefined && !['tradutor', 'ensaio', 'ajuda'].includes(String(b.finalidade))) {
+          return json(res, 400, { erro: 'finalidade inválida' })
+        }
+        const cidade = texto(b.cidade, 20), npc = texto(b.npc, 20), langPed = texto(b.lang, 4)
+        let lang = ''
+        let voz = ''
+        if (cidade || npc) {
+          const ficha = d.mundo.fichas[cidade]?.[npc]
+          if (!ficha) return json(res, 404, { erro: 'morador sem conversa livre' })
+          lang = ficha.lang
+          voz = vozDoMorador(cidade, npc, ficha.lang)
+        } else if (langPed && d.mundo.itens[langPed]) {
+          lang = langPed
+          voz = vozDoMorador('', '', langPed)
+        } else {
+          return json(res, 400, { erro: 'morador ou idioma obrigatório' })
+        }
+        if (!d.voz?.ligada()) return json(res, 503, { erro: 'voz-desligada' })
+        const agora = d.agora()
+        const janela = (ritmoVoz.get(sessao.conta) ?? []).filter(t => agora - t < 60_000)
+        if (janela.length >= limiteVoz) return json(res, 429, { erro: 'devagar' })
+        ritmoVoz.set(sessao.conta, [...janela, agora])
+        const r = await d.voz.falar({ voz, lang, texto: rawTexto })
+        if ('erro' in r) return r.erro === 'vazio' ? (res.writeHead(204, { 'cache-control': 'no-store' }), void res.end()) : json(res, 503, { erro: `voz-${r.erro}` })
+        res.writeHead(200, {
+          'content-type': 'audio/mpeg', 'content-length': String(r.audio.length), 'cache-control': 'private, max-age=604800',
+          'x-voz-origem': r.origem, 'x-voz-ms': String(r.ms), 'x-voz-modelo': r.modelo,
+        })
+        return void res.end(r.audio)
       }
 
       // Voz do morador: só a fala de um turno que esta conta tem (a legenda que o motor validou), nunca texto
