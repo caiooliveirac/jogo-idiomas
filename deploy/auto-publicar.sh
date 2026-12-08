@@ -236,6 +236,16 @@ function sanitizar(entrada) {
   t = t.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
   t = t.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/g, '')
 
+  // 2. Blocos PRIVATE KEY (completos ou truncados).
+  if (/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[^\n]*\\[nr]/.test(t)) {
+    return '[REDACTED] log contém chave privada serializada'
+  }
+  t = t.replace(/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/g, '[REDACTED]')
+  t = t.replace(/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]*/g, '[REDACTED]')
+  if (/-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/.test(t)) {
+    return '[REDACTED] log contém final de chave privada sem início'
+  }
+
   // Um dump explícito ou uma atribuição de ambiente fora da lista de
   // segredos conhecidos não é material apropriado para um endpoint público.
   if (/\b(?:process\.env|printenv|[Ee]nvironment variables|[Vv]ariáveis de ambiente)\b|^[ \t]*(?:export[ \t]+)?[A-Za-z_][A-Za-z0-9_]*[ \t]*=|(?:^|[{,])[ \t]*["'][A-Z_][A-Z0-9_]*["'][ \t]*:/m.test(t)) {
@@ -246,16 +256,6 @@ function sanitizar(entrada) {
 
   if (/(?:token|secret|key|password|senha|authorization|cookie|credential)[A-Za-z0-9_.-]*["']?[ \t]*[:=][ \t]*(?:[|>][-+]?|["'])?[ \t]*$/im.test(t)) {
     return '[REDACTED] log contém possível segredo multilinha'
-  }
-
-  // 2. Blocos PRIVATE KEY (completos ou truncados).
-  if (/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[^\n]*\\[nr]/.test(t)) {
-    return '[REDACTED] log contém chave privada serializada'
-  }
-  t = t.replace(/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/g, '[REDACTED]')
-  t = t.replace(/-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----[\s\S]*/g, '[REDACTED]')
-  if (/-----END [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----/.test(t)) {
-    return '[REDACTED] log contém final de chave privada sem início'
   }
 
   // 3. Valores conhecidos: ocultar a linha inteira evita deixar fragmentos
