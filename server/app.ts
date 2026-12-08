@@ -153,9 +153,9 @@ export interface EntradaPedidoAssistente {
 }
 
 const ALIAS_TOM: Record<string, TomResposta> = {
-  casual: 'casual', 'mais-casual': 'casual',
+  casual: 'casual', 'mais-casual': 'casual', 'mais-informal': 'casual',
   educado: 'educado', 'mais-educado': 'educado',
-  direto: 'direto', 'mais-direto': 'direto',
+  direto: 'direto', 'mais-direto': 'direto', 'mais-curto': 'direto',
 }
 
 function lerFalaOpcional(x: unknown): Fala | undefined {
@@ -691,7 +691,20 @@ export function criarApp(d: DepsApp) {
         const doModelo = pedido.acao !== 'ensaiar' && d.assistenteModelo
           ? await d.assistenteModelo(pedido).catch(() => null)
           : null
-        if (doModelo) return json(res, 200, { ok: true, resultado: doModelo.r, metricas: doModelo.m })
+        if (doModelo && doModelo.r.acao === pedido.acao) {
+          const r = doModelo.r
+          if (pedido.acao !== 'parecido') return json(res, 200, { ok: true, resultado: r, metricas: doModelo.m })
+          // A identificação e os metadados da lembrança vêm exclusivamente da conta autenticada.
+          const base = executarAssistenteLocal(pedido)
+          if (base.acao === 'parecido' && r.acao === 'parecido') {
+            const real = base.memorias.find(m => m.refId === r.melhor?.refId)
+            if (r.encontrou && real) {
+              const melhor = { ...real, adaptacao: r.melhor!.adaptacao }
+              return json(res, 200, { ok: true, resultado: { ...base, origem: r.origem, melhor, memorias: [melhor, ...base.memorias.filter(m => m.refId !== real.refId)] }, metricas: doModelo.m })
+            }
+            if (!r.encontrou && !base.encontrou) return json(res, 200, { ok: true, resultado: { ...base, origem: r.origem, aprenderNova: r.aprenderNova }, metricas: doModelo.m })
+          }
+        }
         const resultado = executarAssistenteLocal(pedido)
         return json(res, 200, {
           ok: true,

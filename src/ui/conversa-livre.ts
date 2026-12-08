@@ -5,6 +5,7 @@
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
 import { rtlAttr } from './direcao-texto.ts'
 import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
+import { acharItens } from '../core/conversa/motor.ts'
 import { processarTurno } from '../core/conversa/turno.ts'
 import type { Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
@@ -22,7 +23,7 @@ import { lerAmbienteApp } from './app-ambiente.ts'
 import { gravarDadoLocal, valorValido, type PonteDadosLocais } from './dados-locais.ts'
 import {
   analisarRascunho, criarAjudasConversa, criarClienteAssistente, criarTocadorAssistente, lembrancasDoRegistro,
-  registradorAjudas, renderAjudasHtml, renderBotaoTraduzirHtml, type AcaoAjuda, type TomUI,
+  registradorAjudas, renderAjudasHtml, renderBotaoTraduzirHtml, type AcaoAjuda, type TomUI, type DepsAjudas,
 } from './conversa-livre-ajudas.ts'
 
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas' as const
@@ -166,7 +167,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         if (r?.ok) {
           const b = await r.json() as { resultado: ResultadoTurno }
           // A conta já guardou o turno; o aparelho atualiza o espelho (índice e livro) para o Caderno ver na hora.
-          if (!b.resultado.repetido) conta.espelhar(b.resultado.evidencias)
+          // O primeiro HTTP pode ter chegado à conta e perdido a resposta. O espelho deduplica por evidência.
+          conta.espelhar(b.resultado.evidencias)
           return b.resultado
         }
       }
@@ -178,6 +180,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     conta.enfileirar(res.evidencias)
     conta.salvar()
     return res
+  }
+
+  /** O mesmo controlador usado pelo chat montado e pelo aceite sem navegador. */
+  function criarAjudas(opcoes: Omit<DepsAjudas, 'pedir' | 'registro' | 'nivel' | 'itensDaForma'>) {
+    const cliente = criarClienteAssistente({ fetch: f, api: API })
+    return criarAjudasConversa({
+      ...opcoes, nivel: d.nivel, itensDaForma: texto => acharItens(opcoes.ficha.lang, d.itens, texto),
+      pedir: p => cliente.pedir(p), registro: registradorAjudas(conta),
+    })
   }
 
   let el: HTMLElement | null = null
@@ -219,6 +230,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     aberta = true
     void conectar()
     const raiz = montar(ficha)
+    const vv = typeof visualViewport === 'undefined' ? null : visualViewport
+    const ajustarViewport = () => {
+      if (!vv) return
+      raiz.style.setProperty('--cl-altura', `${Math.round(vv.height)}px`)
+      raiz.style.setProperty('--cl-topo', `${Math.round(vv.offsetTop)}px`)
+    }
+    ajustarViewport()
+    vv?.addEventListener('resize', ajustarViewport)
+    vv?.addEventListener('scroll', ajustarViewport)
     const falas = raiz.querySelector('.cl-falas') as HTMLElement
     const status = raiz.querySelector('.cl-status') as HTMLElement
     const input = raiz.querySelector('form.cl-form input') as HTMLInputElement
@@ -265,7 +285,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           const aviso = avisoSemVoz(voz.indisponivel())
           if (aviso && !status.textContent) status.textContent = aviso
           // Conversa contínua: quando o morador termina de falar, o microfone abre sozinho.
-          if (inteira && continua && aberta && !ocupado) vozFalaCtrl?.iniciar()
+          if (inteira && continua && aberta && !ocupado && !ajudas.estado().painel && !ajudas.estado().tradutor.aberto) vozFalaCtrl?.iniciar()
         },
       })
     }
@@ -335,15 +355,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const a = analisarRascunho(input.value, ficha.lang)
       chaveDestaque = `${a.estado}|${a.destaque}`
     }
-    const ajudas = criarAjudasConversa({
-      ficha, nivel: d.nivel, campo: input,
+    const ajudas = criarAjudas({
+      ficha, campo: input,
       contexto: () => ({
         conversa: conversaId, ultimaFala, historico: historico.slice(-8), sugestoes,
         ...(d.missao(ficha.id) ? { missao: d.missao(ficha.id) } : {}),
         lembrancas: lembrancasDoRegistro(conta.partida().registro.evidencias, ficha.lang, id => d.fichas[id]?.nome),
       }),
-      pedir: p => cliente.pedir(p),
-      registro: registradorAjudas(conta),
       // Só um toque explícito em "Enviar" chega aqui: o ensaio e a prévia nunca dão o turno ao morador sozinhos.
       enviar: texto => { input.value = texto; formEl.requestSubmit() },
       tocar: (texto, ritmoAudio, finalidade) => tocador.tocar(texto, ritmoAudio, finalidade),
@@ -351,7 +369,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       pararAudio: () => { vozCidadeCtrl?.parar(); vozFalaCtrl?.parar(); d.pararAudio?.(); tocador.parar(); voz?.parar() },
       aoMudar: () => { if (aberta) desenharAjudas() },
     })
-    btnAjuda.onclick = () => ajudas.alternarPainel()
+    btnAjuda.onclick = () => { vozFalaCtrl?.parar(); ajudas.alternarPainel() }
     input.addEventListener('input', () => {
       if (!ajudas.estado().painel) return
       const a = analisarRascunho(input.value, ficha.lang)
@@ -365,6 +383,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const i = Number(b.dataset.i ?? 0)
       switch (b.dataset.a) {
         case 'tr-alternar': {
+          vozFalaCtrl?.parar()
           ajudas.alternarTradutor()
           if (ajudas.estado().tradutor.aberto) ajudasEl.querySelector<HTMLTextAreaElement>('.cl-tr-original')?.focus()
           break
@@ -399,7 +418,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     // Digitar no tradutor não redesenha nada (o foco e o cursor ficam onde estão).
     ajudasEl.addEventListener('input', ev => {
       const c = ev.target as HTMLTextAreaElement
-      if (c.dataset?.campo === 'tr-original') ajudas.definirOriginal(c.value)
+      if (c.dataset?.campo === 'tr-original') {
+        ajudas.definirOriginal(c.value)
+        ajudasEl.querySelector('.cl-tr-previa')?.remove()
+      }
       else if (c.dataset?.campo === 'tr-editar') ajudas.editarPrevia(c.value)
     })
     ajudasEl.addEventListener('change', ev => {
@@ -412,7 +434,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       ev.preventDefault()
       ajudas.ideiaAutoral(fm.querySelector<HTMLInputElement>('input[name="autoral"]')?.value ?? '')
     })
-    raiz.querySelector('form')!.addEventListener('submit', async ev => {
+    formEl.addEventListener('submit', async ev => {
       ev.preventDefault()
       const t = input.value.trim()
       const falado = veioDaVoz
@@ -457,7 +479,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         gravar(CHAVE_CONTINUA, continua ? '1' : '0')
         btnContinua.setAttribute('aria-pressed', String(continua))
         voz?.destravar()
-        if (continua && !voz?.falando() && !ocupado) vozFala?.iniciar()
+        if (continua && !voz?.falando() && !ocupado && !ajudas.estado().painel && !ajudas.estado().tradutor.aberto) vozFala?.iniciar()
       }
     }
 
@@ -528,7 +550,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     function fechar() {
       if (!aberta) return
       aberta = false
-      ajudas.pararGravacao()
+      vv?.removeEventListener('resize', ajustarViewport)
+      vv?.removeEventListener('scroll', ajustarViewport)
+      ajudas.abandonar()
       tocador.parar()
       vozFala?.parar()
       vozCidadeCtrl?.parar()
@@ -576,5 +600,5 @@ export function criarConversaLivre(d: DepsConversaLivre) {
   const codigoParaOutroAparelho = () => conta.codigo()
   const vincular = (codigo: string) => conta.vincular(codigo)
 
-  return { abrir, aberta: () => aberta, conectar, turno, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]), derivada: (npc: string) => Boolean(d.fichas[npc]?.derivada) }
+  return { criarAjudas, abrir, aberta: () => aberta, conectar, turno, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]), derivada: (npc: string) => Boolean(d.fichas[npc]?.derivada) }
 }

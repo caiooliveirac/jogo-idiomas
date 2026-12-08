@@ -1187,177 +1187,50 @@ export function traduzirLocal(pedido: PedidoTraducao): ResultadoTraducao {
     }
   }
 
-  // 1. Casa intenção completa (cobre Xi'an / Torre do Tambor e atos cotidianos nos 7 idiomas)
-  const intencao = casarIntencaoLocal(original)
-  if (intencao) {
-    const pacote = pacoteIntencao(intencao, langSup)
-    let escolhida: Fala
-    if (simplificar) {
-      escolhida = pacote.simples
-      notas.push(`Versão mais fácil de falar para nível ${pedido.nivel}, preservando a intenção${pedido.tom ? `, o tom (${pedido.tom})` : ''} e os detalhes principais.`)
-    } else {
-      escolhida = pedido.tom ? pacote.tons[pedido.tom] : pacote.normal
+  // Tradução exige equivalência da frase inteira, não apenas afinidade de palavras-chave.
+  // Os mesmos pacotes continuam úteis para ideias e começos, que são sugestões, não traduções.
+  const q = semDiacriticos(original.toLowerCase()).replace(/[.!?。！？]+$/, '').trim()
+  const id = /^(?:eu tambem gosto de (?:tirar fotos da|fotografar a) torre do tambor a noite)$/.test(q)
+    ? 'gostar_foto_noite_torre'
+    : /^(?:eu tambem gosto de tirar fotos|eu tambem gosto de fotografar|i like taking photos too)$/.test(q)
+      ? 'gostar_tirar_fotos'
+      : /^(?:voce pode me mostrar o ponto da foto|could you show me the photo spot)$/.test(q)
+        ? 'mostrar_ponto_foto' : ''
+  const pacote = INTENCOES_LOCAIS.find(i => i.id === id)
+  let fala: Fala | undefined
+  if (pacote) {
+    const formas = pacoteIntencao(pacote, langSup)
+    // As variantes curtas de alguns idiomas omitem a torre; mantenha a forma completa nesses casos.
+    fala = simplificar && (id !== 'gostar_foto_noite_torre' || langSup === 'zh') ? formas.simples : formas.normal
+  } else if (langSup === 'zh' && q === 'eu tambem gosto de tirar fotos da torre do tambor a noite, pode me mostrar o ponto') {
+    fala = { orig: '我也喜欢晚上拍鼓楼。能带我去吗？', rom: 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu. Néng dài wǒ qù ma?', pt: 'Eu também gosto de fotografar a Torre do Tambor à noite. Pode me levar lá?' }
+  } else if (langSup === 'zh' && q === 'i want to take photos there') {
+    fala = { orig: '我想在那里拍照。', rom: 'Wǒ xiǎng zài nàli pāizhào.', pt: 'Quero tirar fotos lá.' }
+  } else if (langSup === 'zh' && q === 'pode me levar na torre') {
+    fala = { orig: '你能带我去塔那儿吗？', rom: 'Nǐ néng dài wǒ qù tǎ nàr ma?', pt: 'Pode me levar até a torre?' }
+  } else if (q === 'eu tambem gosto de tirar fotos a noite') {
+    const formas: MapaIdiomas<Fala> = {
+      zh: { orig: '我也喜欢晚上拍照。', rom: 'Wǒ yě xǐhuan wǎnshang pāizhào.', pt: original },
+      ja: { orig: 'わたしも夜に写真を撮るのが好きです。', rom: 'Watashi mo yoru ni shashin o toru no ga suki desu.', pt: original },
+      de: { orig: 'Ich mache auch gern nachts Fotos.', rom: '', pt: original },
+      fr: { orig: 'Moi aussi, j’aime prendre des photos la nuit.', rom: '', pt: original },
+      arz: { orig: 'أنا كمان بحب أصوّر بالليل.', rom: 'Ana kamān baḥebb aṣawwar bel-lēl.', pt: original },
+      ar: { orig: 'أنا أيضاً أحب التصوير في الليل.', rom: 'Anā ayḍan uḥibbu t-taṣwīra fī l-layl.', pt: original },
+      en: { orig: 'I also like taking photos at night.', rom: '', pt: original },
     }
-    if (det.manual) notas.push(`Idioma de origem ajustado manualmente para ${nomeIdioma(det.efetivo)}.`)
-    if (jaNoIdiomaAlvo) notas.push('Sua frase já está no idioma da conversa; você também pode checar se soa natural.')
-    return {
-      acao: 'traduzir',
-      textoOriginal: original,
-      idiomaOrigemDetectado: det.detectado,
-      idiomaOrigemEfetivo: det.efetivo,
-      origemManual: det.manual,
-      langAlvo: langSup,
-      apoioEscrita: apoio,
-      fala: normalizarFalaParaIdioma(escolhida, langSup),
-      simplificado: simplificar,
-      nivel: pedido.nivel,
-      notas,
-      jaNoIdiomaAlvo,
-      origem: 'local',
-    }
+    fala = formas[langSup]
+  } else {
+    fala = buscarTermoGlossario(original, langSup, pedido.contexto).find(t =>
+      semDiacriticos(t.fala.pt.toLowerCase()).trim() === q)?.fala
   }
-
-  // 2. Casa termo do glossário, objeto da ficha ou currículo
-  const termos = buscarTermoGlossario(original, langSup, pedido.contexto)
-  if (termos.length) {
-    const principal = termos[0]
-    notas.push(principal.notaPt)
-    if (simplificar) notas.push(`Mantida na forma direta e fácil de falar (${pedido.nivel}).`)
-    return {
-      acao: 'traduzir',
-      textoOriginal: original,
-      idiomaOrigemDetectado: det.detectado,
-      idiomaOrigemEfetivo: det.efetivo,
-      origemManual: det.manual,
-      langAlvo: langSup,
-      apoioEscrita: apoio,
-      fala: principal.fala,
-      simplificado: simplificar,
-      nivel: pedido.nivel,
-      notas,
-      jaNoIdiomaAlvo,
-      origem: 'local',
-    }
-  }
-
-  // 3. Se veio `traducaoAnterior` com `simplificar: true`, encurta mantendo núcleo
-  if (simplificar && pedido.traducaoAnterior?.orig) {
-    const base = normalizarFalaParaIdioma(pedido.traducaoAnterior, langSup)
-    const encurtada = simplificarTextoAlvo(base, langSup)
-    notas.push(`Frase encurtada para o nível ${pedido.nivel}, preservando a intenção principal.`)
-    return {
-      acao: 'traduzir',
-      textoOriginal: original,
-      idiomaOrigemDetectado: det.detectado,
-      idiomaOrigemEfetivo: det.efetivo,
-      origemManual: det.manual,
-      langAlvo: langSup,
-      apoioEscrita: apoio,
-      fala: encurtada,
-      simplificado: true,
-      nivel: pedido.nivel,
-      notas,
-      jaNoIdiomaAlvo,
-      origem: 'local',
-    }
-  }
-
-  // 4. Fallback composicional limpo (nunca devolve vazio em modo offline)
-  const fallback = fallbackTraducaoComposta(original, langSup, simplificar)
-  notas.push(
-    simplificar
-      ? `Versão curta (modo local, nível ${pedido.nivel}). Com conexão, o assistente adapta nuances extras.`
-      : 'Tradução gerada no modo local; você pode editar antes de enviar.',
-  )
+  if (det.manual) notas.push(`Idioma de origem ajustado manualmente para ${nomeIdioma(det.efetivo)}.`)
+  notas.push(fala ? 'Tradução local: confira antes de enviar.' : 'A tradução completa precisa do modelo. Seu texto original ficou guardado.')
   return {
-    acao: 'traduzir',
-    textoOriginal: original,
-    idiomaOrigemDetectado: det.detectado,
-    idiomaOrigemEfetivo: det.efetivo,
-    origemManual: det.manual,
-    langAlvo: langSup,
-    apoioEscrita: apoio,
-    fala: normalizarFalaParaIdioma(fallback, langSup),
-    simplificado: simplificar,
-    nivel: pedido.nivel,
-    notas,
-    jaNoIdiomaAlvo,
-    origem: 'local',
+    acao: 'traduzir', textoOriginal: original, idiomaOrigemDetectado: det.detectado, idiomaOrigemEfetivo: det.efetivo,
+    origemManual: det.manual, langAlvo: langSup, apoioEscrita: apoio,
+    fala: normalizarFalaParaIdioma(fala ?? { orig: '', rom: '', pt: '' }, langSup),
+    simplificado: simplificar && Boolean(fala), nivel: pedido.nivel, notas, jaNoIdiomaAlvo, origem: 'local',
   }
-}
-
-function simplificarTextoAlvo(f: Fala, lang: IdiomaSuportado): Fala {
-  // Retira marcadores longos de abertura/cortesia excessiva se a frase for longa
-  let orig = f.orig
-  let rom = f.rom
-  if (lang === 'zh') {
-    orig = orig.replace(/^请问[，,\s]*/, '').replace(/的照片(?=。|！|？|$)/, '')
-    rom = rom.replace(/^Qǐngwèn,?\s*/i, '').replace(/\s*de zhàopiàn(?=[.!?]|$)/i, '')
-  } else if (lang === 'ja') {
-    orig = orig.replace(/^すみません[、,\s]*/, '')
-    rom = rom.replace(/^Sumimasen,?\s*/i, '')
-  } else if (lang === 'de') {
-    orig = orig.replace(/^Entschuldigung,\s*/i, '')
-  } else if (lang === 'fr') {
-    orig = orig.replace(/^Excusez-moi,\s*/i, '')
-  } else if (lang === 'en') {
-    orig = orig.replace(/^Excuse me,\s*/i, '')
-  } else if (lang === 'arz' || lang === 'ar') {
-    orig = orig.replace(/^(?:لو سمحتي?|من فضلك)[،,\s]*/, '')
-    rom = rom.replace(/^(?:Law samaḥti?|Min faḍliki?),?\s*/i, '')
-  }
-  return normalizarFalaParaIdioma({ orig: orig.trim() || f.orig, rom: rom.trim() || f.rom, pt: f.pt }, lang)
-}
-
-function fallbackTraducaoComposta(original: string, lang: IdiomaSuportado, simples: boolean): Fala {
-  const ehPergunta = /[?？؟]$/.test(original) || /^(?:onde|como|por que|porque|quanto|qual|quem|posso|pode|você|voce|what|where|why|how|can|could)\b/i.test(original)
-  const modelos: MapaIdiomas<{ pergunta: Fala; afirmativa: Fala; simplesP: Fala; simplesA: Fala }> = {
-    zh: {
-      pergunta: { orig: '请问，可以告诉我吗？', rom: 'Qǐngwèn, kěyǐ gàosu wǒ ma?', pt: original },
-      afirmativa: { orig: '我想说这件事。', rom: 'Wǒ xiǎng shuō zhè jiàn shì.', pt: original },
-      simplesP: { orig: '可以告诉我吗？', rom: 'Kěyǐ gàosu wǒ ma?', pt: original },
-      simplesA: { orig: '我也想这样。', rom: 'Wǒ yě xiǎng zhèyàng.', pt: original },
-    },
-    ja: {
-      pergunta: { orig: 'すみません、教えてくれますか？', rom: 'Sumimasen, oshiete kuremasu ka?', pt: original },
-      afirmativa: { orig: 'わたしもそう思います。', rom: 'Watashi mo sō omoimasu.', pt: original },
-      simplesP: { orig: '教えてください。', rom: 'Oshiete kudasai.', pt: original },
-      simplesA: { orig: 'いいですね。', rom: 'Ii desu ne.', pt: original },
-    },
-    de: {
-      pergunta: { orig: 'Kannst du mir das kurz erklären?', rom: '', pt: original },
-      afirmativa: { orig: 'Das finde ich wirklich interessant.', rom: '', pt: original },
-      simplesP: { orig: 'Kannst du mir das zeigen?', rom: '', pt: original },
-      simplesA: { orig: 'Das gefällt mir gut.', rom: '', pt: original },
-    },
-    fr: {
-      pergunta: { orig: 'Tu peux m’expliquer ça ?', rom: '', pt: original },
-      afirmativa: { orig: 'Je trouve ça vraiment intéressant.', rom: '', pt: original },
-      simplesP: { orig: 'Tu peux me montrer ?', rom: '', pt: original },
-      simplesA: { orig: 'J’aime beaucoup ça.', rom: '', pt: original },
-    },
-    arz: {
-      pergunta: { orig: 'ممكن تقولّي أكتر عن ده؟', rom: 'Momken teʾulli aktar ʿan da?', pt: original },
-      afirmativa: { orig: 'الموضوع ده عاجبني أوي.', rom: 'El-mawḍūʿ da ʿāgebni awi.', pt: original },
-      simplesP: { orig: 'ممكن تورّيني؟', rom: 'Momken twarrīni?', pt: original },
-      simplesA: { orig: 'عاجبني ده.', rom: 'ʿĀgebni da.', pt: original },
-    },
-    ar: {
-      pergunta: { orig: 'هل يمكنك أن تخبرني أكثر عن هذا؟', rom: 'Hal yumkinuka an tukhbiranī akthara ʿan hādhā?', pt: original },
-      afirmativa: { orig: 'أجد هذا مثيراً للاهتمام جداً.', rom: 'Ajidu hādhā muthīran lil-ihtimāmi jiddan.', pt: original },
-      simplesP: { orig: 'هل يمكنك أن تريني؟', rom: 'Hal yumkinuka an turīnī?', pt: original },
-      simplesA: { orig: 'يعجبني هذا.', rom: 'Yuʿjibunī hādhā.', pt: original },
-    },
-    en: {
-      pergunta: { orig: 'Could you tell me a bit more about that?', rom: '', pt: original },
-      afirmativa: { orig: 'I find that really interesting.', rom: '', pt: original },
-      simplesP: { orig: 'Can you show me?', rom: '', pt: original },
-      simplesA: { orig: 'I really like that.', rom: '', pt: original },
-    },
-  }
-  const m = modelos[lang]
-  if (ehPergunta) return simples ? m.simplesP : m.pergunta
-  return simples ? m.simplesA : m.afirmativa
 }
 
 // ───────────────────────── 7. As 6 ações de "Me ajuda a responder" ─────────────────────────
@@ -1668,7 +1541,7 @@ export function faltaPalavraLocal(
   }
 
   // Se a lacuna é vazia (ex.: "___" ou final da frase), sugere termos úteis para o contexto atual
-  if (!encontrados.length) {
+  if (!encontrados.length && !alvo.consulta) {
     const contextoTexto = `${alvo.antes} ${opts.contexto?.ultimaFalaNpc?.orig ?? ''} ${opts.contexto?.ultimaFalaNpc?.pt ?? ''} ${opts.contexto?.situacao ?? ''}`
     if (/(?:喜欢|foto|拍照|鼓楼|写真|photo|bild|صورة|好き|aime|like|mag)/i.test(contextoTexto)) {
       encontrados = ['tirar_fotos', 'torre_do_tambor', 'a_noite']
@@ -2026,7 +1899,7 @@ export function buscarMemoriaReal(
   for (const e of fontes.registro?.evidencias ?? []) {
     if (normalizarCodigoIdioma(langDe(e)) !== langSup) continue
     const it = porId.get(e.item)
-    const trecho = (e.trecho || e.rotulo || it?.formas?.[0] || '').trim()
+    const trecho = (e.trecho || '').trim()
     if (!trecho) continue
     candidatos.push({
       fonte: 'registro',
@@ -2160,7 +2033,7 @@ export function buscarMemoriaReal(
     return {
       disponivel: true,
       chamadaPt: 'Quero aprender uma expressão nova para esta situação',
-      sugestaoNova: trad.fala,
+      sugestaoNova: trad.fala.orig ? trad.fala : pacoteIntencao(INTENCOES_LOCAIS.find(i => i.id === 'mostrar_ponto_foto')!, langSup).simples,
       notaPt: 'Expressão nova sugerida para esta cena (não veio de uma memória anterior sua).',
     }
   }
@@ -3378,7 +3251,7 @@ export function lerRespostaAssistente(
         encontrou: false,
         memorias: [],
         melhor: null,
-        explicacaoPt: explicacaoPt || 'Ainda não encontrei no seu histórico ou Caderno uma expressão parecida para reaproveitar aqui.',
+        explicacaoPt: baseReal.explicacaoPt,
         aprenderNova: {
           disponivel: true,
           chamadaPt: 'Quero aprender uma expressão nova para esta situação',

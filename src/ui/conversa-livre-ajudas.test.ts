@@ -590,3 +590,37 @@ describe('idiomas e direção do texto', () => {
     expect(ideias.ideias!.every(i => !/[一-鿿]/.test(i.titulo) || i.titulo.includes('Perguntar sobre'))).toBe(true)
   })
 })
+
+describe('regressões encontradas na revisão #734', () => {
+  it('uma resposta atrasada não contamina o turno seguinte nem restaura a prévia descartada', async () => {
+    let responder!: (r: RespostaAssistenteUI) => void
+    const { aj, campo, eventos } = montar({ valor: '你好' })
+    // A resposta assíncrona é controlada neste caso por um controlador real separado.
+    const ctrl = criarAjudasConversa({
+      ficha: XIAOYUN, nivel: () => 'A1', campo,
+      contexto: () => ({ conversa: 'c-1', ultimaFala: FALA_NPC, historico: [], sugestoes: [], lembrancas: [] }),
+      pedir: () => new Promise(resolve => { responder = resolve }),
+      registro: { registrarAjuda: e => { eventos.push(...(Array.isArray(e) ? e : [e as EventoAjuda])) }, registrarTurnosElegiveis() {} },
+      enviar() {}, fabricaVoz: null,
+    })
+    ctrl.abrirTradutor(); ctrl.definirOriginal('Eu gosto de fotos')
+    const pendente = ctrl.traduzir()
+    const id = ctrl.turno()
+    ctrl.concluirTurno('你好')
+    responder({ tipo: 'traduzir', origem: 'api', fala: SUGESTAO })
+    await pendente
+    expect(ctrl.turno()).not.toBe(id)
+    expect(ctrl.estado().tradutor.previa).toBeUndefined()
+    expect(eventos).toHaveLength(0)
+    expect(aj.estado().painel).toBe(false)
+  })
+  it('apagar toda a edição não envia a tradução antiga; fechar e reabrir conserva a prévia', async () => {
+    const { aj, enviados } = montar({ respostas: { traduzir: { tipo: 'traduzir', origem: 'api', fala: SUGESTAO } } })
+    aj.abrirTradutor(); aj.definirOriginal('vamos juntos'); await aj.traduzir()
+    aj.fecharTradutor(); aj.abrirTradutor()
+    expect(aj.estado().tradutor.previa).toEqual(SUGESTAO)
+    aj.editarPrevia('')
+    aj.enviarTraducao()
+    expect(enviados).toEqual([])
+  })
+})

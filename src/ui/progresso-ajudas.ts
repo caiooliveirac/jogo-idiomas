@@ -220,9 +220,7 @@ export function estatisticasPorSubacao(mem: MemoriaAjudas, filtro: FiltroAjudas 
   const ordem = new Map<SubacaoAjuda, number>(SUBACOES_AJUDA.map((s, i) => [s, i]))
   return [...usos.entries()]
     .map(([subacao, total]) => {
-      const distintos = turnosElegiveis > 0
-        ? (turnosEleg.get(subacao)?.size ?? 0)
-        : (turnosTodos.get(subacao)?.size ?? 0)
+      const distintos = turnosEleg.get(subacao)?.size ?? 0
       return {
         subacao,
         funcao: funcaoPorSub.get(subacao)!,

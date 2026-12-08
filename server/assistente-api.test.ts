@@ -177,6 +177,20 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     expect(simp.corpo.resultado.simplificado).toBe(true)
     expect(simp.corpo.resultado.fala.orig.length).toBeLessThanOrEqual(auto.corpo.resultado.fala.orig.length)
 
+    const composta = await ap.json('POST', '/conversa/assistente', {
+      tipo: 'simplificar', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1',
+      rascunho: 'Eu também gosto de tirar fotos da Torre do Tambor à noite, pode me mostrar o ponto',
+    })
+    expect(composta.corpo.resultado.fala.orig).toContain('鼓楼')
+    expect(composta.corpo.resultado.fala.orig).toContain('晚上')
+    expect(composta.corpo.resultado.fala.pt).toContain('Pode me levar')
+    const desconhecida = await ap.json('POST', '/conversa/assistente', {
+      tipo: 'traduzir', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1',
+      rascunho: 'Não gosto de tirar fotos quando estou com pressa',
+    })
+    expect(desconhecida.corpo.resultado.fala.orig).toBe('')
+    expect(desconhecida.corpo.resultado.textoOriginal).toBe('Não gosto de tirar fotos quando estou com pressa')
+
     // Também aceita o contrato direto de PedidoAssistente (`acao` + `texto` + `simplificar: true`)
     const simpContrato = await ap.json('POST', '/conversa/assistente', {
       acao: 'traduzir', cidade: 'xian', npc: 'xiaoyun', nivel: 'A1',
