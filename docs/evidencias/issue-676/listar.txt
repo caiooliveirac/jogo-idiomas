@@ -1,0 +1,87 @@
+Modelo TTS da conversa: eleven_v4_turbo
+
+== freiburg
+npc       nome            lang→tts voice_id             voz                    g/idade    status                     cand.
+hug       Frau Hug        de→de    2u6kiLUHZQyWv9FSjahn Bärbel, Seniorin mit w f/idoso    aguardando_audicao_humana  3
+          sotaque: alemão (Alemanha) · continuidade: public/voz/hug-zjgggl.mp3
+lena      Lena            de→de    N6qqKFFNwjlxdW6BXD71 (biblioteca, jovem, pe f/crianca  aguardando_audicao_humana  3
+          sotaque: alemão (não conferido)
+yilmaz    Frau Yilmaz     de→de    otF9rqKzRHFgfwf6serQ Dana                   f/adulto   candidata_inicial          1
+          sotaque: alemão (Alemanha) · continuidade: public/voz/yilmaz-7qsvv6.mp3
+sommer    Frau Sommer     de→de    zKHQdbB8oaQ7roNTiDTK Laura                  f/adulto   candidata_inicial          2
+          sotaque: alemão (Alemanha)
+lenz      Dr. Lenz        de→de    kaGxVtjLwllv1bi2GFag David                  m/maduro   candidata_inicial          3
+          sotaque: alemão (Alemanha)
+nico      Nico            de→de    aTTiK3YzK3dXETpuDE2h Ben                    m/jovem    candidata_inicial          3
+          sotaque: alemão (Alemanha)
+seidel    Martina Seidel  de→de    v3V1d2rk6528UrLKRuy8 Susi                   f/adulto   candidata_inicial          2
+          sotaque: alemão (Alemanha)
+
+== strasbourg
+npc       nome            lang→tts voice_id             voz                    g/idade    status                     cand.
+roux      Madame Roux     fr→fr    d3AXX0BlgJHYFCuH9X88 Emilie                 f/maduro   candidata_inicial          2
+          sotaque: francês (França, não conferido)
+lucie     Lucie           fr→fr    5OnMHwgTFgvPVwE8jP6B Anaïs                  f/adulto   candidata_inicial          2
+          sotaque: francês (França)
+bastien   Bastien         fr→fr    nbiTBaMRdSobTQJDzIWm Antoine                m/adulto   pendente_sotaque_local     1
+          sotaque: francês (França, não conferido)
+          pendência: Falta voz masculina francesa (França) mais velha; buscar no --auditar (language=fr, gender=male, age=old).
+
+== kyoto
+npc       nome            lang→tts voice_id             voz                    g/idade    status                     cand.
+haruto    Haruto          ja→ja    3JDquces8E8bkmvbh6Bc Otani                  m/adulto   candidata_inicial          1
+          sotaque: japonês (padrão, não conferido)
+tanaka    Tanaka-san      ja→ja    RBnMinrYKeccY3vaUxlZ Sakura Suzuki          f/adulto   pendente_sotaque_local     1
+          sotaque: japonês (padrão, não conferido)
+          pendência: Falta voz feminina japonesa idosa (language=ja, gender=female, age=old).
+mei       Mei             ja→ja    4lOQ7A2l7HPuG7UIHiKA Kyoko                  f/jovem    candidata_inicial          1
+          sotaque: japonês (padrão, não conferido)
+fumiko    Fumiko          ja→ja    RBnMinrYKeccY3vaUxlZ Sakura Suzuki          f/adulto   candidata_inicial          1
+          sotaque: japonês (padrão, não conferido)
+kazuo     Kazuo-san       ja→ja    3JDquces8E8bkmvbh6Bc Otani                  m/adulto   pendente_sotaque_local     1
+          sotaque: japonês (padrão, não conferido)
+          pendência: Voz compartilhada com o Haruto; falta voz masculina japonesa mais velha.
+kosei     Kōsei           ja→ja    3JDquces8E8bkmvbh6Bc Otani                  m/adulto   pendente_sotaque_local     1
+          sotaque: japonês (padrão, não conferido)
+          pendência: Voz compartilhada com o Haruto; falta voz masculina japonesa calma e distinta.
+
+== xian
+npc       nome            lang→tts voice_id             voz                    g/idade    status                     cand.
+laoma     Lǎo Mǎ          zh→zh    MI36FIkp9wRP7cpWKPTl Evan Zhao              m/adulto   candidata_inicial          1
+          sotaque: mandarim (padrão)
+xiaoyun   Xiǎo Yún        zh→zh    9lHjugDhwqoxA5MhX0az Anna Su                f/jovem    candidata_inicial          1
+          sotaque: mandarim (padrão)
+laobai    Lǎo Bái         zh→zh    hZTuv9Zqrq4yHYrEmF1r Adam Li                m/maduro   candidata_inicial          1
+          sotaque: mandarim (padrão, não conferido)
+yangayi   Yáng Āyí        zh→zh    9lHjugDhwqoxA5MhX0az Anna Su                f/jovem    pendente_sotaque_local     1
+          sotaque: mandarim (padrão)
+          pendência: Falta voz feminina chinesa idosa (language=zh, gender=female, age=old); hoje igual à Xiǎo Yún.
+laozhou   Lǎo Zhōu        zh→zh    hZTuv9Zqrq4yHYrEmF1r Adam Li                m/maduro   pendente_sotaque_local     2
+          sotaque: mandarim (padrão, não conferido)
+          pendência: Voz compartilhada; falta voz masculina chinesa idosa.
+hejie     Hé Jiě          zh→zh    9lHjugDhwqoxA5MhX0az Anna Su                f/jovem    pendente_sotaque_local     1
+          sotaque: mandarim (padrão)
+          pendência: Voz compartilhada com a Xiǎo Yún; falta voz feminina chinesa adulta distinta.
+
+== cairo
+npc       nome            lang→tts voice_id             voz                    g/idade    status                     cand.
+sayyid    ʿAmm Sayyid     arz→ar   rPNcQ53R703tTmtue1AT Mazen Lawand           m/adulto   pendente_sotaque_local     1
+          sotaque: árabe (dialeto não declarado; não egípcio confirmado)
+          pendência: Árabe egípcio NÃO verificado: as 3 vozes árabes do repositório (Mazen Lawand, Hamid, EchoAura) não declaram sotaque egípcio. Sem chave no ambiente …
+salma     Salma           arz→ar   XTa3iQyMA6f1qrI4F6kZ EchoAura — The arabic  f/adulto   pendente_sotaque_local     1
+          sotaque: árabe (dialeto não declarado; não egípcio confirmado)
+          pendência: Árabe egípcio NÃO verificado: as 3 vozes árabes do repositório (Mazen Lawand, Hamid, EchoAura) não declaram sotaque egípcio. Sem chave no ambiente …
+nadia     Nadia           arz→ar   XTa3iQyMA6f1qrI4F6kZ EchoAura — The arabic  f/adulto   pendente_sotaque_local     1
+          sotaque: árabe (dialeto não declarado; não egípcio confirmado)
+          pendência: Árabe egípcio NÃO verificado: as 3 vozes árabes do repositório (Mazen Lawand, Hamid, EchoAura) não declaram sotaque egípcio. Sem chave no ambiente …
+karim     Karim           arz→ar   A9ATTqUUQ6GHu0coCz8t Hamid                  m/jovem    pendente_sotaque_local     1
+          sotaque: árabe (provável padrão/MSA de noticiário; não egípcio confirmado)
+          pendência: Árabe egípcio NÃO verificado: as 3 vozes árabes do repositório (Mazen Lawand, Hamid, EchoAura) não declaram sotaque egípcio. Sem chave no ambiente …
+hasan     Ḥasan           arz→ar   A9ATTqUUQ6GHu0coCz8t Hamid                  m/jovem    pendente_sotaque_local     1
+          sotaque: árabe (provável padrão/MSA de noticiário; não egípcio confirmado)
+          pendência: Árabe egípcio NÃO verificado: as 3 vozes árabes do repositório (Mazen Lawand, Hamid, EchoAura) não declaram sotaque egípcio. Sem chave no ambiente …
+tarek     Dr. Tarek       arz→ar   rPNcQ53R703tTmtue1AT Mazen Lawand           m/adulto   pendente_sotaque_local     1
+          sotaque: árabe (dialeto não declarado; não egípcio confirmado)
+          pendência: Árabe egípcio NÃO verificado: as 3 vozes árabes do repositório (Mazen Lawand, Hamid, EchoAura) não declaram sotaque egípcio. Sem chave no ambiente …
+
+28 NPCs; 13 com pendência; verificadas no v4 Turbo: 0; ouvidas por humano: 0
