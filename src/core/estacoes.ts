@@ -22,7 +22,7 @@ export interface PavilhaoEstacao {
 
 /** Medidas conferidas contra caixas, ruas nomeadas, moradores e rotas de cada mapa (core/estacoes.test.ts). */
 export const PAVILHOES: Record<string, PavilhaoEstacao> = {
-  // Freiburg: área livre a oeste do Münsterplatz (x ∈ [-58, -49.5]); frente para +x.
+  // Freiburg: área livre a oeste da praça central (x ∈ [-58, -49.5]); frente para +x.
   freiburg: { centro: { x: -54, z: 8.5 }, w: 7, d: 8, h: 5.2, topo: 8.6, frente: '+x', marquise: 1.8 },
   // Strasbourg: entre a Rue des Moulins e a Camille (x ∈ [-33.5, -29]); frente para +x.
   strasbourg: { centro: { x: -31.4, z: 8.85 }, w: 4, d: 6.2, h: 4.6, topo: 5.6, frente: '+x', marquise: 1.4 },

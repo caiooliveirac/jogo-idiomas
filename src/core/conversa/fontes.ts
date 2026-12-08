@@ -147,11 +147,12 @@ export function situacoesPara(alvo: ItemCurriculo | { id: string; formas: string
     }
   }
   for (const f of Object.values(o.fichas ?? {})) for (const op of f.oportunidades ?? []) {
-    if (op.objetivo !== item.id && !op.expressoes.includes(item.id)) continue
+    // Sem exemplo de pergunta na ficha não há deixa para praticar fora da conversa (lá, quem pergunta é o modelo).
+    if ((op.objetivo !== item.id && !op.expressoes.includes(item.id)) || !op.fechada) continue
     out.push({
       id: `op:${f.id}:${op.objetivo}`, tipo: 'oportunidade', cidade: f.cidade, npc: f.id, deixa: op.fechada,
       pedido: `${f.nome} pergunta. Responda com as suas palavras.`, objetivo: op.objetivo, alvo: item.id,
-      aceitas: alvoPrimeiro([...(ehObjetivo ? [] : (item.formas ?? []).map(orig => ({ orig, rom: '', pt: item.pt ?? item.titulo }))), ...op.alternativas]),
+      aceitas: alvoPrimeiro([...(ehObjetivo ? [] : (item.formas ?? []).map(orig => ({ orig, rom: '', pt: item.pt ?? item.titulo }))), ...(op.alternativas ?? [])]),
     })
   }
   const evitar = new Set(o.evitar ?? [])

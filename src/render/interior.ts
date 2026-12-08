@@ -13,6 +13,7 @@ import { streetCamera } from './camera.ts'
 import { ator, marco, objeto, type Ator } from './modelo.ts'
 import { person } from './person.ts'
 import { aplicarDirecao } from './rtl.ts'
+import { mapaParedeDe, objetoMaoDe, textoQuadroDe, type MapaParede } from './pacote.ts'
 
 export type FixtureKind = 'balcao' | 'estante' | 'vitrine' | 'mesa' | 'forno' | 'quadro'
 export type FixtureStock = 'paes' | 'livros' | 'gravuras' | 'mapas' | 'cardapio' | 'nenhum'
@@ -58,6 +59,8 @@ export interface InteriorFixture {
   stock?: FixtureStock
   vitrine?: boolean
   text?: string
+  /** Mapa de parede declarativo: pontos (coords normalizadas 0..1) e legenda; sem isto, neutro. */
+  mapa?: MapaParede
   color?: string
   collides?: boolean
   /** Peça pintada (public/modelos/<modelo>.glb) no lugar do desenho procedural. */
@@ -121,7 +124,7 @@ export interface InteriorSession {
 
 export interface InteriorUpdateContext {
   t: number
-  hugWork: number
+  workClock: number
   player: Vec
   phase: string
   talking: string | null
@@ -522,7 +525,7 @@ function floorTexture(theme: InteriorTheme, w: number, d: number): THREE.CanvasT
   )
 }
 
-export function boardTexture(text: string, isMap: boolean, theme: InteriorTheme): THREE.CanvasTexture | null {
+export function boardTexture(text: string, isMap: boolean, theme: InteriorTheme, mapa?: MapaParede): THREE.CanvasTexture | null {
   return makeCanvasTexture(512, 320, (ctx, cw, ch) => {
     if (isMap) {
       ctx.fillStyle = '#efe0be'
@@ -530,32 +533,33 @@ export function boardTexture(text: string, isMap: boolean, theme: InteriorTheme)
       ctx.strokeStyle = '#7c5d3c'
       ctx.lineWidth = 8
       ctx.strokeRect(10, 10, cw - 20, ch - 20)
-      // Rio Reno serpenteando entre Freiburg e Estrasburgo
+      // Rio serpenteando no mapa de parede (genérico; os pontos é que o pacote declara)
       ctx.strokeStyle = '#4e7c96'
       ctx.lineWidth = 10
       ctx.beginPath()
       ctx.moveTo(cw * 0.48, 28)
       ctx.bezierCurveTo(cw * 0.42, ch * 0.35, cw * 0.56, ch * 0.65, cw * 0.46, ch - 26)
       ctx.stroke()
-      // Pontos de Freiburg e Straßburg
-      const cities: [number, number, string][] = [
-        [cw * 0.68, ch * 0.66, 'Freiburg'],
-        [cw * 0.30, ch * 0.34, 'Straßburg'],
-      ]
+      // Pontos declarados na fixture (coords normalizadas); sem declaração, mapa sem nomes
       ctx.font = 'bold 24px Georgia, serif'
       ctx.textAlign = 'center'
-      for (const [x, y, label] of cities) {
+      for (const p of mapa?.pontos ?? []) {
+        const x = cw * p.x, y = ch * p.y
         ctx.fillStyle = '#a43a2b'
         ctx.beginPath()
         ctx.arc(x, y, 8, 0, Math.PI * 2)
         ctx.fill()
         ctx.fillStyle = '#3b281a'
-        ctx.fillText(label, x, y - 14)
+        aplicarDirecao(ctx, p.label)
+        ctx.fillText(p.label, x, y - 14)
       }
-      ctx.fillStyle = '#533925'
-      ctx.font = 'italic bold 26px Georgia, serif'
-      aplicarDirecao(ctx, text)
-      ctx.fillText(text || 'Oberrhein · Elsass', cw / 2, ch - 28)
+      const legenda = text || mapa?.legenda || ''
+      if (legenda) {
+        ctx.fillStyle = '#533925'
+        ctx.font = 'italic bold 26px Georgia, serif'
+        aplicarDirecao(ctx, legenda)
+        ctx.fillText(legenda, cw / 2, ch - 28)
+      }
       return
     }
     ctx.fillStyle = '#2d241f'
@@ -563,7 +567,8 @@ export function boardTexture(text: string, isMap: boolean, theme: InteriorTheme)
     ctx.strokeStyle = theme.woodColor
     ctx.lineWidth = 10
     ctx.strokeRect(8, 8, cw - 16, ch - 16)
-    const lines = (text || 'Bäckerei Hug\nBrezel · Laugenstange\nNusszopf · Frisch!').split('\n')
+    // Texto declarado na fixture; sem texto, quadro de giz vazio (fallback neutro, sem cidade)
+    const lines = text.split('\n').filter(l => l.length > 0)
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     lines.forEach((line, i) => {
@@ -1174,7 +1179,8 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     } else if (fixture.kind === 'quadro') {
       const cy = (s.bottom + s.top) / 2
       const isMap = fixture.stock === 'mapas' || fixture.stock === 'gravuras' || theme.id === 'antiquario'
-      const tex = boardTexture(fixture.text ?? fixture.label ?? '', isMap, theme)
+      const texto = isMap ? (fixture.text ?? fixture.label ?? '') : textoQuadroDe(fixture)
+      const tex = boardTexture(texto, isMap, theme, mapaParedeDe(fixture))
       if (tex) ownTex(tex)
       const faceMat = ownMat(new THREE.MeshStandardMaterial({
         color: tex ? '#ffffff' : (isMap ? '#ebdbb6' : '#2f2520'),
@@ -1292,9 +1298,7 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     npcControllers.push({ runtime, stride: actor.stride, bread, defaultFacing, shelfLeft, nucleo })
 
     if (n.modelo) {
-      const mao = n.modelo === 'frau_hug'
-        ? { nome: 'hug_brezel', tamanho: 0.3, offset: [0, 0.1, 0.07] as [number, number, number] }
-        : undefined
+      const mao = objetoMaoDe(n)
       const loadNpc = loadActor(papel?.modelo ?? n.modelo, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], undefined, semente)
         .then(a => {
           if (!a) return
@@ -1315,12 +1319,12 @@ export function buildInteriorScene(def: InteriorDef, opts: InteriorBuildOptions 
     for (const ctrl of npcControllers) {
       const { runtime, stride, bread, defaultFacing, shelfLeft } = ctrl
       const n = runtime.def
-      // diálogo de cena ou conversa livre: para, vira para o jogador e retoma do mesmo ponto (hugWork não corre)
+      // diálogo de cena ou conversa livre: para, vira para o jogador e retoma do mesmo ponto (workClock não corre)
       const talking = (ctx.phase === 'dialogo' && ctx.talking === n.id) || ctx.conversaCom === n.id
       if (n.work) {
         const workCfg = typeof n.work === 'object' ? n.work : null
         // circulação de trabalho do núcleo (estante → vitrine → balcão): a mesma posição que npcPos usa para abordar
-        const pose = interiorNpcPosition(ctrl.nucleo, ctx.hugWork)
+        const pose = interiorNpcPosition(ctrl.nucleo, ctx.workClock)
         const w = { sentido: pose.sentido }
         const wx = pose.pos.x, wz = pose.pos.z
         const velocidade = pose.velocidade
@@ -1590,6 +1594,11 @@ function normalizeFixture(raw: unknown, idx: number): InteriorFixture | null {
   const stockRaw = asString(raw.stock) ?? asString(raw.items) ?? asString(raw.content)
   const validStocks: readonly FixtureStock[] = ['paes', 'livros', 'gravuras', 'mapas', 'cardapio', 'nenhum']
   const stock = stockRaw && (validStocks as readonly string[]).includes(stockRaw) ? (stockRaw as FixtureStock) : undefined
+  // Rótulos do mapa de parede declarados na fixture (`rotulos`, contrato t2): viram os pontos do desenho.
+  const rotulos = Array.isArray(raw.rotulos) ? raw.rotulos.filter(isRecord) : []
+  const pontos = rotulos
+    .map(r => ({ x: asNumber(r.x), y: asNumber(r.y), label: asString(r.texto) ?? asString(r.label) }))
+    .filter((p): p is { x: number; y: number; label: string } => p.x !== undefined && p.y !== undefined && !!p.label)
   return {
     id: asString(raw.id) ?? `fixture-${idx}`,
     kind,
@@ -1602,6 +1611,7 @@ function normalizeFixture(raw: unknown, idx: number): InteriorFixture | null {
     color: asString(raw.color),
     collides: typeof raw.collides === 'boolean' ? raw.collides : typeof raw.solid === 'boolean' ? raw.solid : undefined,
     modelo: asString(raw.modelo),
+    mapa: pontos.length ? { pontos } : undefined,
   }
 }
 
@@ -1635,6 +1645,7 @@ function normalizeNpc(raw: unknown, idx: number): InteriorNpcDef | null {
     scale: asNumber(raw.scale),
     work: normalizeNpcWork(raw.work),
     modelo: asString(raw.modelo),
+    objetoMao: asString(raw.objetoMao),
     facing: asNumber(raw.facing),
   }
 }

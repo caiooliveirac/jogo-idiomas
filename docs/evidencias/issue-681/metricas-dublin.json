@@ -1,0 +1,56 @@
+{
+  "issue": 681,
+  "missao": 674,
+  "parte": "t2",
+  "data": "2026-12-07",
+  "mapa": {
+    "larguraM": 120,
+    "profundidadeM": 125,
+    "areaM2": 15000,
+    "caixas": 24,
+    "ruasNomeadas": 5,
+    "interiores": 3,
+    "ancorasNpc": 14,
+    "figurantesMultidao": 3
+  },
+  "texturaChao": {
+    "arquivo": "public/texturas/chao_dublin.jpg",
+    "origem": "https://polyhaven.com/a/granite_tile_04",
+    "autor": "Amal Kumar",
+    "licenca": "CC0 1.0",
+    "larguraPx": 1024,
+    "alturaPx": 1024,
+    "bytes": 223664,
+    "sha256": "3a3d539b8de12ebdefc91ac844ff8b4a3ef09f547e207e593e707278fde5f592"
+  },
+  "tripo": {
+    "disponivel": false,
+    "geracoes": 0,
+    "creditosGastos": 0
+  },
+  "triangulosPorMarco": {
+    "Ha'penny Bridge": 3062,
+    "The Liffey Lantern (Temple Bar)": 2678,
+    "Trinity College · Campanile": 1586,
+    "George's Street Arcade": 866,
+    "Dublin Castle · Record Tower": 604,
+    "Christ Church Cathedral": 660,
+    "Connolly Station (casca+kit)": 2038,
+    "Casa Georgiana (min)": 2178,
+    "Casa Georgiana (max)": 3222,
+    "Total Cidade + Estacao": 50538,
+    "TetoPorMarco": 10000
+  },
+  "interioresTriangulos": {
+    "dublin-pub-temple-bar": 3974,
+    "dublin-arcade-antiquario": 3974,
+    "dublin-merrion-livraria": 5918
+  },
+  "estacaoConnolly": {
+    "cobertura": "frontao-vitoriano",
+    "entrada": "arcos-italianate",
+    "malhas": 49,
+    "dimensoesM": "9.3x8.2x5.4",
+    "distintaDas5Existentes": true
+  }
+}

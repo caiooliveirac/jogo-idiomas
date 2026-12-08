@@ -15,8 +15,8 @@ function mapa(boxes: Box[]): MapData {
     estilo: 'egito',
     bounds: { minX: -30, maxX: 30, minZ: -30, maxZ: 30 },
     ground: '#d9c29a',
-    boxes, props: [], water: [], branchOk: [], branchWrong: [],
-    anchors: { start: { x: 0, z: 0 }, hug: { x: 0, z: 0 }, lena: { x: 0, z: 0 }, lenaWait: { x: 0, z: 0 }, decoys: [], clumps: [] },
+    boxes, props: [],
+    anchors: { start: { x: 0, z: 0 } },
     labels: [],
   }
 }
@@ -173,7 +173,7 @@ describe('arquitetura do Cairo (greybox, render/egito.ts)', () => {
 
   it('horizonte do Cairo sem casario europeu de fundo', () => {
     const rua = new THREE.Group()
-    montarHorizonte(mapa([casa, arco]), rua, false)
+    montarHorizonte(mapa([casa, arco]), rua)
     expect(rua.getObjectByName('casario-de-fundo')).toBeUndefined()
   })
 })

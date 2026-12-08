@@ -45,15 +45,15 @@ describe('conversa livre (conversaCom) para o morador e retoma do mesmo ponto', 
     expect(andou).toBeGreaterThan(0.5) // voltou a andar
   })
 
-  it('a conversa livre também congela o relógio de trabalho (hugWork) e retoma sem salto', () => {
+  it('a conversa livre também congela o relógio de trabalho (workClock) e retoma sem salto', () => {
     const g = entrar(3_000)
     g.state.conversaCom = 'hug'
-    const w0 = g.state.hugWork
+    const w0 = g.state.workClock
     for (let k = 0; k < 30 * 8; k++) step(g, DT)
-    expect(g.state.hugWork).toBe(w0) // Hug da rua não salta ao fechar a conversa
+    expect(g.state.workClock).toBe(w0) // Hug da rua não salta ao fechar a conversa
     g.state.conversaCom = null
     for (let k = 0; k < 30 * 2; k++) step(g, DT)
-    expect(g.state.hugWork).toBeGreaterThan(w0)
+    expect(g.state.workClock).toBeGreaterThan(w0)
   })
 
   it('Frau Hug dentro da padaria: conversa livre congela a posição e retoma do mesmo ponto', () => {
@@ -63,9 +63,9 @@ describe('conversa livre (conversaCom) para o morador e retoma do mesmo ponto', 
     for (let k = 0; k < 30 * 3; k++) step(g, DT)
     const antes = npcPos(g, 'hug')
     g.state.conversaCom = 'hug'
-    const w0 = g.state.hugWork
+    const w0 = g.state.workClock
     for (let k = 0; k < 30 * 10; k++) step(g, DT)
-    expect(g.state.hugWork).toBe(w0)
+    expect(g.state.workClock).toBe(w0)
     expect(dist(npcPos(g, 'hug'), antes)).toBeLessThan(1e-6)
     g.state.conversaCom = null
     let prev = npcPos(g, 'hug')
@@ -97,18 +97,18 @@ describe('comerciantes com work noutras cidades continuam corretos (#610, eixo 4
       // no diálogo de cena o relógio de trabalho congela: a posição não salta ao abrir nem ao fechar
       const g = newGame(c.content, c.map, 'A1', { now: 3_000, freeExplore: true }, rpg)
       for (let k = 0; k < 30 * 2; k++) step(g, DT)
-      const posAntes = trabalho(n.at, g.state.hugWork).pos
+      const posAntes = trabalho(n.at, g.state.workClock).pos
       g.state.phase = 'dialogo'
       g.state.talking = id
-      const w0 = g.state.hugWork
+      const w0 = g.state.workClock
       for (let k = 0; k < 30 * 8; k++) step(g, DT)
-      expect(g.state.hugWork).toBe(w0)
-      expect(dist(trabalho(n.at, g.state.hugWork).pos, posAntes)).toBeLessThan(1e-6)
+      expect(g.state.workClock).toBe(w0)
+      expect(dist(trabalho(n.at, g.state.workClock).pos, posAntes)).toBeLessThan(1e-6)
       leaveConversation(g)
-      let prev = trabalho(n.at, g.state.hugWork).pos
+      let prev = trabalho(n.at, g.state.workClock).pos
       for (let k = 0; k < 30 * 4; k++) {
         step(g, DT)
-        const p = trabalho(n.at, g.state.hugWork).pos
+        const p = trabalho(n.at, g.state.workClock).pos
         expect(dist(prev, p)).toBeLessThanOrEqual(1.5 * DT + 1e-6)
         prev = p
       }

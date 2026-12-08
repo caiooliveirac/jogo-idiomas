@@ -315,12 +315,70 @@ function cascaXian(m: Medidas, p: PaletaEstacao) {
   return { casca: g, relogio: new THREE.Vector3(m.largura * 0.24, nivel1 + 1.05, -m.recuo / 2 + corpoFundo * 0.35 + 0.02), placaY: nivel1 + 1.05, placaW: m.largura * 0.36, placaX: -m.largura * 0.08 }
 }
 
+function cascaDublin(m: Medidas, p: PaletaEstacao) {
+  const g = new THREE.Group()
+  const corpoFundo = m.fundo - m.recuo
+  const zf = m.fundo / 2 - m.recuo
+  const torreW = Math.min(1.9, m.largura * 0.22)
+  const centroW = Math.max(2.6, m.largura - torreW * 2 + 0.1)
+  // Pavilhão central em granito irlandês (Connolly Station, 1844) + fundo de tijolo quente
+  g.add(caixa(centroW, m.h, corpoFundo, mat(p.parede), 0, m.h / 2, -m.recuo / 2, 'estacao-corpo'))
+  g.add(caixa(centroW - 0.3, m.h * 0.72, 0.04, mat('#9e4c3b'), 0, m.h * 0.36 + 0.16, zf + 0.01, 'estacao-painel-tijolo'))
+  // Cornija contínua de granito e faixa intermediária
+  g.add(caixa(m.largura + 0.14, 0.24, corpoFundo + 0.14, mat('#ddd5c6'), 0, m.h, -m.recuo / 2, 'estacao-cornija-granito'))
+  g.add(caixa(centroW + 0.06, 0.14, 0.08, mat('#ddd5c6'), 0, m.h * 0.62, zf + 0.03, 'estacao-faixa-granito'))
+  // Duas torres laterais italianate simétricas com telhados piramidais de ardósia
+  const altTorre = Math.max(m.h + 1.1, m.topo - 1.15)
+  const altTelhaTorre = Math.max(0.9, m.topo - altTorre)
+  for (const s of [-1, 1]) {
+    const tx = s * (m.largura / 2 - torreW / 2)
+    g.add(caixa(torreW, altTorre, corpoFundo, mat(p.parede), tx, altTorre / 2, -m.recuo / 2, 'estacao-torre-italianate'))
+    g.add(caixa(torreW + 0.12, 0.18, corpoFundo + 0.12, mat('#ddd5c6'), tx, altTorre, -m.recuo / 2, 'estacao-cornija-torre'))
+    // Janela arqueada em cada torre
+    const jan = vao(arcoRedondo(torreW * 0.44, 1.35), '#2c363e', 0.05, 'estacao-janela-torre')
+    jan.position.set(tx, m.h * 0.68, zf + 0.01); g.add(jan)
+    const pirGeo = new THREE.ConeGeometry(Math.SQRT1_2, altTelhaTorre, 4)
+    pirGeo.rotateY(Math.PI / 4)
+    const pir = new THREE.Mesh(pirGeo, mat(p.cobertura, { flatShading: true }))
+    pir.name = 'estacao-telhado-torre'
+    pir.scale.set(torreW + 0.12, 1, corpoFundo + 0.12)
+    pir.position.set(tx, altTorre + altTelhaTorre / 2, -m.recuo / 2)
+    pir.castShadow = true; g.add(pir)
+  }
+  // Três arcos redondos italianate na arcada central de entrada
+  const passoArco = Math.min(1.55, (centroW - 0.5) / 3)
+  for (let i = -1; i <= 1; i++) {
+    const mold = vao(arcoRedondo(passoArco * 0.86, 2.75), '#ddd5c6', 0.05, 'estacao-moldura-italianate')
+    mold.position.set(i * passoArco, 0.16, zf + 0.02); g.add(mold)
+    const a = vao(arcoRedondo(passoArco * 0.68, 2.52), '#23282e', 0.06, 'estacao-arcos-italianate')
+    a.position.set(i * passoArco, 0.16, zf + 0.04); g.add(a)
+  }
+  // Frontão triangular vitoriano central coroando o pavilhão (abriga o relógio central)
+  const frontaoW = centroW * 0.78
+  const frontaoH = Math.min(1.85, Math.max(1.2, m.topo - m.h - 1.2))
+  const sFrontao = new THREE.Shape()
+  sFrontao.moveTo(-frontaoW / 2, 0); sFrontao.lineTo(0, frontaoH); sFrontao.lineTo(frontaoW / 2, 0); sFrontao.closePath()
+  const geoFrontao = new THREE.ExtrudeGeometry(sFrontao, { depth: 0.42, bevelEnabled: false })
+  geoFrontao.translate(0, 0, -0.42)
+  const frontao = new THREE.Mesh(geoFrontao, mat(p.parede))
+  frontao.name = 'estacao-frontao-vitoriano'
+  frontao.position.set(0, m.h + 0.1, zf + 0.04)
+  frontao.castShadow = true; g.add(frontao)
+  // Alpendre vitoriano de ferro fundido e vidro acima da cabeça (y >= 2,82 m, nunca invade abaixo de 2,2 m)
+  const profAlpendre = m.marquise + m.recuo
+  const zAlpendre = zf + profAlpendre / 2 - m.recuo
+  g.add(caixa(centroW * 0.92, 0.12, profAlpendre, mat(p.acento, { metalness: 0.5, roughness: 0.45 }), 0, 2.9, zAlpendre, 'estacao-alpendre-ferro'))
+  g.add(caixa(centroW * 0.86, 0.05, profAlpendre - 0.16, vidroMat(p.vidro, 0.48), 0, 2.98, zAlpendre, 'estacao-vidro-alpendre'))
+  return { casca: g, relogio: new THREE.Vector3(0, m.h + 0.1 + frontaoH * 0.42, zf + 0.04), placaY: m.h - 0.52, placaW: centroW * 0.84, placaX: 0 }
+}
+
 const CASCAS = {
   'marquise-aco-vidro': cascaFreiburg,
   'bolha-vidro-curva': cascaStrasbourg,
   'trelica-vidro': cascaKyoto,
   'arcos-cupula': cascaCairo,
   'beiral-duplo': cascaXian,
+  'frontao-vitoriano': cascaDublin,
 } as const
 
 /** Medidas locais (frente = +z): largura é a fachada, fundo a profundidade. */
@@ -397,12 +455,14 @@ export interface OpcoesMontarEstacoes {
   signal?: AbortSignal
   /** Quando true, falha de rede/aborto no .glb da estação rejeita a promessa em `carregamentos`. */
   obrigatorio?: boolean
+  /** Decide quais estações têm o `.glb` carregado imediatamente na onda inicial (padrão: todas). */
+  filtrarModelo?: (id: string) => boolean
   aoProgresso?: (item: { tipo: 'modelo' | 'placa'; id: string; nome: string; ok: boolean }) => void
 }
 
 export interface EstacoesMontadas {
   grupos: THREE.Group[]
-  /** Uma promessa por modelo pintado pedido (true = chegou e trocou a casca). O pré-carregador de cena espera estas. */
+  /** Uma promessa por modelo pintado pedido na onda inicial (true = chegou e trocou a casca). */
   carregamentos: Promise<boolean>[]
   /** Nomes dos modelos .glb declarados para as estações deste mapa. */
   modelos: string[]
@@ -410,6 +470,8 @@ export interface EstacoesMontadas {
   texturasPlaca: THREE.Texture[]
   /** Promessas de preparo das placas (resolvem com o canvas pronto ou rejeitam se abortado em modo obrigatório). */
   placasProntas: Promise<void>[]
+  /** Carrega sob demanda o `.glb` de uma estação adiada para onda incremental. */
+  carregarModeloAdiado(id: string, opcoesAdiado?: OpcoesCarregar): Promise<boolean>
   /** Cancela acoplamentos pendentes e libera geometrias, materiais e CanvasTextures das estações. */
   dispose(): void
 }
@@ -440,6 +502,7 @@ export function montarEstacoes(
   const texturasPlaca: THREE.Texture[] = []
   const placasProntas: Promise<void>[] = []
   const acoplados: THREE.Object3D[] = []
+  const adiadas = new Map<string, () => (opcoesAdiado?: OpcoesCarregar) => Promise<boolean>>()
   let descartado = false
 
   for (const { id, pav } of pavilhoes(map)) {
@@ -466,35 +529,44 @@ export function montarEstacoes(
       modelos.push(modeloNome)
       const casca = g.getObjectByName('estacao-casca')!
       const giro = giroEstacao(pav.frente) - giroEstacao(vis.frenteModelo ?? '+z')
-      const req = comAbortoEstacao(
-        Promise.resolve().then(() => carregarModelo(modeloNome, pav.centro.x, pav.centro.z, pav.w, pav.d, giro, {
-          obrigatorio: opcoes.obrigatorio,
-          signal: opcoes.signal,
-        })),
-        modeloNome,
-        opcoes.signal,
-      )
-      carregamentos.push(req.then(o => {
-        if (descartado || opcoes.signal?.aborted) {
-          if (o) descartarArvore(o, { ignorarCompartilhados: true })
-          if (opcoes.obrigatorio && opcoes.signal?.aborted) throw criarErroAborto(modeloNome, opcoes.signal.reason)
-          return false
-        }
-        if (!o) {
+      const iniciarCarga = (cfg: OpcoesCarregar = {}): Promise<boolean> => {
+        const sig = cfg.signal ?? opcoes.signal
+        const obg = cfg.obrigatorio ?? false
+        const req = comAbortoEstacao(
+          Promise.resolve().then(() => carregarModelo(modeloNome, pav.centro.x, pav.centro.z, pav.w, pav.d, giro, {
+            obrigatorio: obg,
+            signal: sig,
+          })),
+          modeloNome,
+          sig,
+        )
+        return req.then(o => {
+          if (descartado || sig?.aborted) {
+            if (o) descartarArvore(o, { ignorarCompartilhados: true })
+            if (obg && sig?.aborted) throw criarErroAborto(modeloNome, sig.reason)
+            return false
+          }
+          if (!o) {
+            opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
+            return false
+          }
+          casca.visible = false
+          o.name = `estacao-modelo:${id}`
+          root.add(o)
+          acoplados.push(o)
+          opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: true })
+          return true
+        }, err => {
           opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
+          if (obg) throw err
           return false
-        }
-        casca.visible = false
-        o.name = `estacao-modelo:${id}`
-        root.add(o)
-        acoplados.push(o)
-        opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: true })
-        return true
-      }, err => {
-        opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: false })
-        if (opcoes.obrigatorio) throw err
-        return false
-      }))
+        })
+      }
+      if (!opcoes.filtrarModelo || opcoes.filtrarModelo(id)) {
+        carregamentos.push(iniciarCarga({ obrigatorio: opcoes.obrigatorio, signal: opcoes.signal }))
+      } else {
+        adiadas.set(id, () => iniciarCarga)
+      }
     }
   }
   return {
@@ -503,9 +575,16 @@ export function montarEstacoes(
     modelos,
     texturasPlaca,
     placasProntas,
+    carregarModeloAdiado(id, opcoesAdiado = {}) {
+      const fab = adiadas.get(id)
+      if (!fab || descartado) return Promise.resolve(false)
+      adiadas.delete(id)
+      return fab()(opcoesAdiado)
+    },
     dispose() {
       if (descartado) return
       descartado = true
+      adiadas.clear()
       for (const g of grupos) {
         g.removeFromParent()
         descartarArvore(g, { ignorarCompartilhados: true })

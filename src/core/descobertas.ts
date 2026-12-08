@@ -1,7 +1,7 @@
 // Motor declarativo de desafios de descoberta de informação (sem DOM, three.js, áudio ou rede).
 // Regras 2, 3, 4, 9, 10 e 12: zero hardcoding de personagem, cidade ou ID de descoberta.
 // Modalidades não intercambiáveis, ajuda graduada = exposição, efeito físico no mundo e auditoria sem gabarito.
-import { award, lostItemPersonZone, newGame, npcPos, walkTo, TALK_RADIUS, type Game } from './game.ts'
+import { award, zonasDeAtividade, newGame, npcPos, walkTo, TALK_RADIUS, type Game } from './game.ts'
 import { dist, distToPath, isBlocked, moveToward, walkingRoute, type MapData } from './map.ts'
 import {
   applyEvidenceByLang,
@@ -692,14 +692,15 @@ export function walkToDiscovery(g: Game, dest: Vec): void {
     const end = g.state.route.at(-1) ?? g.state.target ?? g.state.player
     return dist(end, dest) <= 0.2
   }
-  const personZone = lostItemPersonZone(g)
+  const zonas = zonasDeAtividade(g)
   const personClearance = TALK_RADIUS + 0.6
   const avoidStatic = (p: Vec) => {
-    if (g.city.npcs.some(n => dist(p, n.at) < clearanceOf(n))) return true
+    if (g.city.npcs.some(n => !zonas.some(z => z.npcId === n.id) && dist(p, n.at) < clearanceOf(n))) return true
     if (g.city.spots?.some(sp => dist(g.state.player, sp.at) >= personClearance && dist(dest, sp.at) >= personClearance && dist(p, sp.at) < personClearance)) {
       return true
     }
-    if (personZone && dist(g.state.player, personZone.pos) >= personClearance && dist(dest, personZone.pos) >= personClearance) {
+    for (const personZone of zonas) {
+      if (dist(g.state.player, personZone.pos) < personClearance || dist(dest, personZone.pos) < personClearance) continue
       if (dist(p, personZone.pos) < personClearance) return true
       if (personZone.band
         && distToPath(g.state.player, personZone.band) >= personClearance

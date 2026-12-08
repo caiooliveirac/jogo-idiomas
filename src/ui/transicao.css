@@ -66,3 +66,8 @@
   .tr-postal { padding: 14px 14px 12px; }
   .tr-postal::after { width: 36px; height: 42px; font-size: 18px; }
 }
+
+/* Hidratação (#663): o cartão já veio pintado no HTML; a dica entra no fim dele sem piscar o resto. */
+.tr-dica { animation: tr-entra .22s ease-out; }
+@keyframes tr-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tr-dica { animation: none; } }

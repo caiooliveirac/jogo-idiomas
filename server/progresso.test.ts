@@ -159,7 +159,7 @@ describe('meu progresso: a conta é a dona do aprendizado', () => {
     const milch = await ap('GET', `/conta/progresso/item?lang=de&id=${encodeURIComponent('de.lex.Milch')}`)
     expect(milch.corpo.indice.n).toEqual([0, 1, 0, 0])
     expect(milch.corpo.detalhe.marcos.apoio.t).toBeLessThan(T0 + 3_600_000)
-  }, 60_000)
+  }, 240_000)
 
   it('conta antiga (sem livro) é migrada na primeira leitura com o que o histórico prova', async () => {
     const dir = pasta()

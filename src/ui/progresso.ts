@@ -133,7 +133,7 @@ export function renderExemplo(x: Exemplo, o: { lang: string; agora: number; npc(
   const meu = x.grau !== 'contato' || x.acao === 'escreveu' || x.acao === 'falou'
   return `<li class="pg-exemplo" data-grau="${x.grau}">
     ${x.natural ? `<div class="pg-lado"><p><small>Você escreveu</small>${alvo(x.trecho, o.lang)}</p><p><small>Forma natural</small>${alvo(x.natural, o.lang)}</p></div>` : `<p class="pg-trecho">${meu ? '' : '<small>fala do morador</small> '}«${alvo(x.trecho, o.lang)}»</p>`}
-    <small>${esc(quem)} · ${haQuanto(x.t, o.agora)} · ${CANAL_ROTULO[x.canal] ?? x.canal} · ${esc(x.grau === 'contato' ? (x.acao === 'revelou' ? 'resposta revelada' : 'contato') : apoiosTexto(x.apoios))}</small>
+    <small>${esc(quem)} · ${haQuanto(x.t, o.agora)} · ${CANAL_ROTULO[x.canal] ?? x.canal} · ${esc(x.grau === 'contato' ? (x.acao === 'revelou' ? 'resposta revelada' : 'contato') : apoiosTexto(x.apoios))}${x.juiz === 'modelo' ? ' · o morador entendeu a intenção' : ''}</small>
     <button type="button" class="pg-mini alvo-toque" data-ir="episodio" data-id="${esc(x.tentativa)}" data-k="ex-${esc(x.ev)}">Ver o episódio</button></li>`
 }
 

@@ -6,8 +6,11 @@ import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import type { Box, MapData } from '../core/map.ts'
 import { newGame } from '../core/game.ts'
-import { createView, MULTIDAO_POR_CIDADE } from './scene.ts'
+import { createView } from './scene.ts'
+import { multidaoDoMapa } from './pacote.ts'
 import { multidaoCairo } from '../content/multidao-cairo.ts'
+import { cairo } from '../content/cairo.ts'
+import { cairoMapa } from '../content/cairo-mapa.ts'
 
 const loads = vi.hoisted(() => ({ scene: null as THREE.Scene | null, marcos: [] as string[] }))
 vi.mock('three', async importOriginal => {
@@ -63,7 +66,8 @@ function montar(): THREE.Object3D {
   vi.stubGlobal('window', { devicePixelRatio: 1 })
   const mapa: MapData = { ...freiburgMapa, boxes: [...freiburgMapa.boxes, casa, qalawun, sabil, arco] }
   const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
-  const view = createView(canvas, mapa, freiburg, [])
+  // Caixas sintéticas de teste ficam em (400, 400) longe de Freiburg: desativa fatiamento por ondas neste teste isolado.
+  const view = createView(canvas, mapa, freiburg, [], { ondas: false })
   view.draw(newGame(freiburg, mapa, 'A1', { now: 1000 }), 1 / 30)
   return loads.scene!.getObjectByName('street-root')!
 }
@@ -116,8 +120,11 @@ it('modelo pintado acoplado pelo name esconde todo o greybox egípcio (instânci
   expect(grupoDe(rua, casa).getObjectByName('casa-cairo')!.visible).toBe(true)
 })
 
-it('multidão por cidade: Freiburg e Cairo registradas; cidade sem multidão fica de fora', () => {
-  expect(MULTIDAO_POR_CIDADE.freiburg).toBeTruthy()
-  expect(MULTIDAO_POR_CIDADE.cairo).toBe(multidaoCairo)
-  expect(MULTIDAO_POR_CIDADE.kyoto).toBeUndefined()
+it('multidão vem do pacote da cidade (map.multidao); o render não registra cidade nenhuma', () => {
+  // Cairo declara a sua multidão no mapa (t2): o repasse lê a declaração, sem registro por cidade.
+  expect(cairoMapa.multidao).toBe(multidaoCairo)
+  expect(multidaoDoMapa(cairoMapa, cairo)).toBe(multidaoCairo)
+  // cidade sintética sem multidão declarada: fica de fora, sem erro
+  const synthetic = { ...cairoMapa, multidao: undefined }
+  expect(multidaoDoMapa(synthetic, { ...cairo, id: 'cidade-sintetica' })).toBeUndefined()
 })
