@@ -66,11 +66,86 @@ const chip = (attr: string, valor: string, rotulo: string, ligado: boolean) => `
 const ORIGEM_ROTULO: Record<OrigemEvidencia, string> = { conversa: 'Conversa', missao: 'Missão', caderno: 'Caderno', revisao: 'Revisão' }
 const CANAL_ROTULO: Record<string, string> = { escrita: 'por escrito', fala: 'falando', escolha: 'tocando numa opção', leitura: 'lendo', escuta: 'ouvindo' }
 
-/** Barra de estado da sincronia: o estado real, quantas tentativas esperam e o botão que faz algo a respeito. */
-export function renderSincronia(estado: EstadoSinc, pendentes: number, sincronizadoEm: number, agora: number): string {
-  const detalhe = estado === 'aguardando' ? `${pendentes} tentativa(s) na fila deste aparelho`
-    : estado === 'aparelho' ? 'ainda sem ligação com a conta' : sincronizadoEm ? `conta em dia · ${haQuanto(sincronizadoEm, agora)}` : 'conta em dia'
-  return `<i aria-hidden="true"></i><b>${ESTADO_ROTULO[estado]}</b><small>${esc(detalhe)}</small>${estado === 'sincronizado' ? '' : `<button type="button" class="pg-mini alvo-toque" data-acao="sincronizar">Sincronizar agora</button>`}`
+export interface InfoSincronia {
+  /** Quantos aparelhos estão ligados à conta (0 quando ainda sem conta). */
+  aparelhos?: number
+  /** Nome do último aparelho que atualizou o progresso na conta. */
+  ultimoAparelho?: string | null
+  /** Nome deste aparelho, para distinguir progresso vindo deste aparelho vs de outro. */
+  esteAparelho?: string
+  /** De onde vêm os números exibidos agora (`'conta'` ou `'aparelho'`). */
+  origem?: 'conta' | 'aparelho'
+  /** Conta reconhecida automaticamente pelo Cloudflare Access. */
+  identidadeAtiva?: boolean
+}
+
+function tempoRelativoSinc(t: number, agora: number): string {
+  const seg = Math.max(0, Math.floor((agora - t) / 1000))
+  if (seg < 60) return seg <= 5 ? 'há instantes' : `há ${seg} s`
+  const min = Math.floor(seg / 60)
+  if (min < 60) return `há ${min} min`
+  const h = Math.floor(min / 60)
+  if (h < 24) return `há ${h} h`
+  const d = Math.floor(h / 24)
+  return `há ${d} ${d === 1 ? 'dia' : 'dias'}`
+}
+
+function textoAparelhos(n: number): string {
+  return n > 0 ? `${n} ${n === 1 ? 'aparelho' : 'aparelhos'}` : ''
+}
+
+function origemSinc(estado: EstadoSinc, info?: InfoSincronia): string {
+  if (estado === 'aparelho' || info?.origem === 'aparelho') return 'deste aparelho'
+  const ult = info?.ultimoAparelho?.trim()
+  if (ult) {
+    if (info?.esteAparelho && ult === info.esteAparelho) return 'da conta (deste aparelho)'
+    return `da conta · último: ${ult}`
+  }
+  return 'da conta'
+}
+
+/** Barra de estado da sincronia: estado real, tempo relativo, aparelhos, origem do progresso e acesso. */
+export function renderSincronia(
+  estado: EstadoSinc,
+  pendentes: number,
+  sincronizadoEm: number,
+  agora: number,
+  info?: InfoSincronia,
+): string {
+  const apTxt = textoAparelhos(info?.aparelhos ?? 0)
+  const acesso = info?.identidadeAtiva ? ' · reconhecido pelo acesso' : ''
+  if (estado === 'sincronizado') {
+    const quando = sincronizadoEm ? tempoRelativoSinc(sincronizadoEm, agora) : ''
+    const titulo = [
+      quando ? `${ESTADO_ROTULO.sincronizado} ${quando}` : ESTADO_ROTULO.sincronizado,
+      apTxt,
+    ].filter(Boolean).join(' · ')
+    const detalhe = `progresso ${origemSinc(estado, info)}${acesso}`
+    return `<i aria-hidden="true"></i><b>${esc(titulo)}</b><small>${esc(detalhe)}</small>`
+  }
+  const partes: string[] = []
+  if (estado === 'aguardando') {
+    partes.push(pendentes > 0 ? `${pendentes} tentativa(s) na fila deste aparelho` : 'alterações deste aparelho aguardando envio')
+    if (apTxt) partes.push(apTxt)
+    partes.push(`progresso ${origemSinc(estado, info)}`)
+  } else {
+    partes.push('progresso deste aparelho')
+    partes.push('ainda sem ligação com a conta')
+  }
+  const detalhe = `${partes.join(' · ')}${acesso}`
+  return `<i aria-hidden="true"></i><b>${ESTADO_ROTULO[estado]}</b><small>${esc(detalhe)}</small><button type="button" class="pg-mini alvo-toque" data-acao="sincronizar">Sincronizar agora</button>`
+}
+
+/** Seção para ligar outro aparelho: informa quando o acesso automático está ativo e mantém o código como alternativa. */
+export function renderLigarConta(identidadeAtiva = false): string {
+  const aviso = identidadeAtiva
+    ? '<p class="pg-nota">Conta reconhecida automaticamente pelo seu acesso. Outro navegador ou app com o mesmo acesso entra direto; o código de 6 caracteres continua como alternativa.</p>'
+    : ''
+  return `<details class="pg-sabe pg-ligar"><summary class="alvo-toque" data-k="ligar">Usar esta conta em outro aparelho</summary>
+      ${aviso}
+      <button type="button" class="pg-mini alvo-toque" data-acao="codigo">Gerar código para o outro aparelho</button>
+      <form data-form="vincular"><input name="c" maxlength="8" placeholder="tenho um código" autocomplete="off" autocapitalize="characters" aria-label="código do outro aparelho"><button type="submit" class="pg-mini alvo-toque">Ligar</button></form>
+      <p class="pg-nota" data-ligar-msg role="status"></p></details>`
 }
 
 /** Índice de áreas: sete botões com o que há dentro de cada uma. */
@@ -355,7 +430,14 @@ export function criarProgresso(d: DepsProgresso) {
     const el = $('.pg-sinc')
     if (!el) return
     el.dataset.estado = d.conta.estado()
-    el.innerHTML = renderSincronia(d.conta.estado(), d.conta.pendentes(), d.conta.sincronizadoEm(), d.agora())
+    const painel = d.conta.painel(lang())
+    el.innerHTML = renderSincronia(d.conta.estado(), d.conta.pendentes(), d.conta.sincronizadoEm(), d.agora(), {
+      aparelhos: d.conta.aparelhos(),
+      ultimoAparelho: d.conta.ultimoAparelho(),
+      esteAparelho: d.conta.aparelho(),
+      origem: painel.origem,
+      identidadeAtiva: d.conta.identidadeAtiva(),
+    })
   }
 
   /** Onde praticar um item na cidade (nomes que o jogador conhece) e quem procurar. */
@@ -418,7 +500,7 @@ export function criarProgresso(d: DepsProgresso) {
     const area = AREAS.find(a => a.id === tela.t)
     $('.pg-titulo').innerHTML = `${esc(area?.titulo ?? (tela.t === 'ficha' ? 'Ficha' : tela.t === 'pratica' ? 'Praticar' : tela.t === 'episodio' ? 'Episódio' : 'Meu progresso'))} <small>${esc(d.nomeIdioma())}</small>`
     $('.pg-voltar').hidden = pilha.length <= 1
-    $('.pg-areas').innerHTML = renderIndice(chamadas(), pilha.find(p => AREAS.some(a => a.id === p.tela.t))?.tela.t ?? '') + renderLigar()
+    $('.pg-areas').innerHTML = renderIndice(chamadas(), pilha.find(p => AREAS.some(a => a.id === p.tela.t))?.tela.t ?? '') + renderLigarConta(d.conta.identidadeAtiva())
     desenharSinc()
     const l = lang(), agora = d.agora()
     if (tela.t === 'indice' || tela.t === 'resumo') {
@@ -452,14 +534,6 @@ export function criarProgresso(d: DepsProgresso) {
     corpo.scrollTop = restaurar?.rolagem ?? 0
     const foco = restaurar?.foco ? raiz.querySelector<HTMLElement>(`[data-k="${CSS.escape(restaurar.foco)}"]`) : null
     ;(foco ?? (tela.t === 'pratica' ? raiz.querySelector<HTMLElement>('[data-k="resposta"]') : $('.pg-titulo')))?.focus({ preventScroll: Boolean(restaurar) })
-  }
-
-  /** Ligar outro aparelho: este mostra um código; o outro digita. */
-  function renderLigar(): string {
-    return `<details class="pg-sabe pg-ligar"><summary class="alvo-toque" data-k="ligar">Usar esta conta em outro aparelho</summary>
-      <button type="button" class="pg-mini alvo-toque" data-acao="codigo">Gerar código para o outro aparelho</button>
-      <form data-form="vincular"><input name="c" maxlength="8" placeholder="tenho um código" autocomplete="off" autocapitalize="characters" aria-label="código do outro aparelho"><button type="submit" class="pg-mini alvo-toque">Ligar</button></form>
-      <p class="pg-nota" data-ligar-msg role="status"></p></details>`
   }
 
   function desenharLista() {

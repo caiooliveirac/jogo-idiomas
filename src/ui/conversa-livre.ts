@@ -142,8 +142,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
   const gravar = (chave: typeof CHAVE_CAMADAS | typeof CHAVE_CONTINUA, valor: string) =>
     (ponte === undefined ? gravarDadoLocal(st, chave, valor) : gravarDadoLocal(st, chave, valor, ponte))
   const conta = d.conta
-  const camadasSalvas = (() => { try { const raw = st.getItem(CHAVE_CAMADAS); return valorValido(CHAVE_CAMADAS, raw) ? JSON.parse(raw) as Camadas : null } catch { return null } })()
-  let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
+  const lerCamadasSalvas = () => { try { const raw = st.getItem(CHAVE_CAMADAS); return valorValido(CHAVE_CAMADAS, raw) ? JSON.parse(raw) as Camadas : null } catch { return null } }
+  let camadas: Camadas = lerCamadasSalvas() ?? camadasPadrao(d.nivel())
 
   /** Liga o aparelho à conta: manda o que foi feito sem rede e recebe o espelho da conta. */
   const conectar = () => conta.conectar()
@@ -210,6 +210,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const ficha = d.fichas[npc]
     if (!ficha || aberta) return false
     aberta = true
+    camadas = lerCamadasSalvas() ?? camadas
     void conectar()
     const raiz = montar(ficha)
     const falas = raiz.querySelector('.cl-falas') as HTMLElement

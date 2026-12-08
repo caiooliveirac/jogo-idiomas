@@ -12,7 +12,7 @@ import { niveisPorItem, registrar, registroVazio } from '../core/conversa/motor.
 import type { Evidencia } from '../core/conversa/tipos.ts'
 import { comOportunidade } from '../core/conversa/oportunidade-exemplo.ts'
 import { criarConta } from './conta.ts'
-import { AREAS, renderFicha, renderFiltros, renderIndice, renderLinhas, renderPaginacao, renderPratica, renderSincronia, type DadosFicha } from './progresso.ts'
+import { AREAS, renderFicha, renderFiltros, renderIndice, renderLigarConta, renderLinhas, renderPaginacao, renderPratica, renderSincronia, type DadosFicha } from './progresso.ts'
 
 const T0 = Date.UTC(2026, 11, 7, 12)
 const OHNE = 'de.gram.preposicao-ohne-acusativo'
@@ -265,5 +265,49 @@ describe('a conta no aparelho', () => {
     expect(outra.livro('de').episodios.map(e => e.id)).toEqual(['p-000009'])
     expect(outra.painel('de')).toMatchObject({ origem: 'aparelho', tentativas: 1 })
     expect(outra.painel('de').hab.escrita.sozinho).toBe(1)
+  })
+
+  it('renderSincronia mostra tempo relativo, aparelhos (plural e singular), origem do progresso e acesso automático', () => {
+    const dois = renderSincronia('sincronizado', 0, T0 - 120_000, T0, {
+      aparelhos: 2,
+      ultimoAparelho: 'Chrome Mac',
+      esteAparelho: 'Safari iPhone',
+      origem: 'conta',
+      identidadeAtiva: true,
+    })
+    expect(dois).toContain('sincronizado há 2 min · 2 aparelhos')
+    expect(dois).toContain('progresso da conta · último: Chrome Mac')
+    expect(dois).toContain('reconhecido pelo acesso')
+    expect(dois).not.toContain('Sincronizar agora')
+
+    const um = renderSincronia('sincronizado', 0, T0 - 30_000, T0, {
+      aparelhos: 1,
+      ultimoAparelho: 'Chrome Mac',
+      esteAparelho: 'Chrome Mac',
+      origem: 'conta',
+      identidadeAtiva: false,
+    })
+    expect(um).toContain('sincronizado há 30 s · 1 aparelho')
+    expect(um).not.toContain('1 aparelhos')
+    expect(um).toContain('progresso da conta (deste aparelho)')
+    expect(um).not.toContain('reconhecido pelo acesso')
+
+    const local = renderSincronia('aparelho', 0, 0, T0, { origem: 'aparelho' })
+    expect(local).toContain('salvo neste aparelho')
+    expect(local).toContain('progresso deste aparelho')
+    expect(local).toContain('Sincronizar agora')
+
+    const aguardandoSave = renderSincronia('aguardando', 0, T0 - 60_000, T0, { aparelhos: 2, origem: 'aparelho', identidadeAtiva: true })
+    expect(aguardandoSave).toContain('aguardando sincronização')
+    expect(aguardandoSave).toContain('alterações deste aparelho aguardando envio')
+    expect(aguardandoSave).toContain('2 aparelhos')
+    expect(aguardandoSave).toContain('progresso deste aparelho')
+
+    const ligarComAcesso = renderLigarConta(true)
+    expect(ligarComAcesso).toContain('reconhecida automaticamente pelo seu acesso')
+    expect(ligarComAcesso).toContain('código de 6 caracteres')
+    expect(ligarComAcesso).toContain('data-acao="codigo"')
+    expect(ligarComAcesso).toContain('data-form="vincular"')
+    expect(renderLigarConta(false)).not.toContain('reconhecida automaticamente')
   })
 })

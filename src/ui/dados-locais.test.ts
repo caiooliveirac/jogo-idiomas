@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  CHAVES_DADOS_LOCAIS, CHAVE_MARCA_LOCAL, descarregarEspelho, ehChaveDadoLocal, espelharDadosLocais, gravarDadoLocal, hidratarDadosLocais,
-  montarSnapshot, ponteNativa, armazenamentoDaSessao, valorValido, type SnapshotDadosLocais,
+  CHAVES_DADOS_LOCAIS, CHAVE_MARCA_LOCAL, descarregarEspelho, ehChaveDadoLocal, espelharDadosLocais, gravarDadoLocal, gravarPreferenciasLocais, hidratarDadosLocais,
+  lerPreferenciasLocais, montarSnapshot, observarPreferenciasLocais, ponteNativa, armazenamentoDaSessao, valorValido, type SnapshotDadosLocais,
 } from './dados-locais.ts'
 import { memoryStorage } from './memoria.ts'
 import { lerAmbienteApp } from './app-ambiente.ts'
@@ -256,5 +256,68 @@ describe('regressões da auditoria Apple #685', () => {
     expect(ler('main.ts')).toContain('acoesHeroi(view, keys, () => !!ref.current && !overlayOpen(), bot)')
     expect(ler('main.ts')).toContain('const conta = bot ? null : criarConta(')
     expect(ler('main.ts')).toContain('Object.keys(fichas).length && conta ? criarConversaLivre')
+  })
+
+  it('jogo-idiomas:conta aceita formato legado e campos novos opcionais de sincronia; rejeita tipos inválidos', () => {
+    const legado = JSON.stringify({ id: 'c1', sincronizadoEm: 1000, legadoEnviado: true, partidaSuja: false, vocab: '0:0:0' })
+    const novo = JSON.stringify({
+      id: 'c1', sincronizadoEm: 2000, legadoEnviado: true, partidaSuja: false, vocab: '1:10:2',
+      aparelhos: 2, ultimoAparelho: 'Chrome Mac', identidadeAtiva: true,
+      saveAssinatura: 'abcd1234:80', saveSujo: false, saveAtualizadoEm: 1999,
+    })
+    const novoNulo = JSON.stringify({
+      id: 'c1', sincronizadoEm: 2000, legadoEnviado: true, partidaSuja: false, vocab: '1:10:2',
+      aparelhos: 1, ultimoAparelho: null, identidadeAtiva: false,
+    })
+    expect(valorValido('jogo-idiomas:conta', legado)).toBe(true)
+    expect(valorValido('jogo-idiomas:conta', novo)).toBe(true)
+    expect(valorValido('jogo-idiomas:conta', novoNulo)).toBe(true)
+    for (const invalido of [
+      { id: 'c1', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '', aparelhos: -1 },
+      { id: 'c1', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '', aparelhos: '2' },
+      { id: 'c1', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '', ultimoAparelho: 42 },
+      { id: 'c1', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '', identidadeAtiva: 'sim' },
+      { id: 'c1', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '', saveAssinatura: 123 },
+      { id: 'c1', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '', saveSujo: 'nao' },
+      { id: 'c1', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '', saveAtualizadoEm: -10 },
+    ]) {
+      expect(valorValido('jogo-idiomas:conta', JSON.stringify(invalido))).toBe(false)
+    }
+  })
+
+  it('lerPreferenciasLocais, gravarPreferenciasLocais e observarPreferenciasLocais sincronizam preferências válidas', () => {
+    const st = armazenamento()
+    const eventos: string[] = []
+    const parar = observarPreferenciasLocais(k => eventos.push(k))
+    try {
+      expect(lerPreferenciasLocais(st)).toEqual({})
+      expect(gravarPreferenciasLocais(st, {
+        camadas: { orig: true, rom: false, pt: true },
+        estiloAndar: 2,
+        conversaContinua: true,
+        carimbosVistos: { freiburg: 3, kyoto: 1 },
+      }, null)).toBe(true)
+      expect(eventos.sort()).toEqual([
+        'jogo-idiomas:camadas',
+        'jogo-idiomas:carimbosVistos',
+        'jogo-idiomas:conversa-continua',
+        'jogo-idiomas:estiloAndar',
+      ])
+      expect(lerPreferenciasLocais(st)).toEqual({
+        camadas: { orig: true, rom: false, pt: true },
+        estiloAndar: 2,
+        conversaContinua: true,
+        carimbosVistos: { freiburg: 3, kyoto: 1 },
+      })
+      // Gravar os mesmos valores não dispara novas gravações nem eventos.
+      eventos.length = 0
+      expect(gravarPreferenciasLocais(st, lerPreferenciasLocais(st), null)).toBe(false)
+      expect(eventos).toEqual([])
+      // Gravar chave fora de preferências não dispara observador de preferências.
+      gravarDadoLocal(st, 'freiburg-memoria-v1', memoria(2), null)
+      expect(eventos).toEqual([])
+    } finally {
+      parar()
+    }
   })
 })

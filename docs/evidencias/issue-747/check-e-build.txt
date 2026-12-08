@@ -1,0 +1,30 @@
+Issue #747 — Sincronização bidirecional do save inteiro e status no Caderno (parte t4 / missão #736)
+Data: 2026-12-08
+
+1. Testes direcionados (aceite):
+   Comando: npx vitest run src/ui/conta-sinc.test.ts src/ui/progresso.test.ts src/ui/dados-locais.test.ts src/ui/memoria.test.ts
+   Resultado: PASS — 4 arquivos, 64 testes (64 passed, 0 failed), zero erros de console.
+   - src/ui/conta-sinc.test.ts: 9 passed (ponta a ponta JWT A→B sem código, offline concorrente, recuperação sem cookie, pull ao vivo via jogo:app-ativo / visibilitychange / timer 60s + keepalive + desligar, debounce de saveMudou, vincular preservando livros locais com e sem queda de rede, 503/offline na abertura, aplicarSaveNoJogo sem interromper cena/conversa)
+   - src/ui/progresso.test.ts: 13 passed (incluindo renderSincronia com tempo relativo, plural/singular de aparelhos, origem do progresso, acesso automático e renderLigarConta)
+   - src/ui/dados-locais.test.ts: 21 passed (incluindo retrocompatibilidade de jogo-idiomas:conta, rejeição de campos inválidos, ler/gravar/observar preferências locais)
+   - src/ui/memoria.test.ts: 21 passed (incluindo isolamento de ?bot=1 e exatamente 1 localStorage em src/main.ts)
+
+2. Typecheck:
+   Comando: npm run typecheck (tsc -p .)
+   Resultado: PASS — exit code 0, zero erros.
+
+3. Verificação completa (npm run check):
+   - vozes --juntar: OK
+   - assets-mobile --indice: OK
+   - tsc -p .: OK
+   - vitest run: PASS — 249 test files passed (249), 3918 tests passed | 1 skipped (3919)
+   - scripts/peso.mjs: OK
+   - scripts/curriculo.mjs --checar: OK
+   - scripts/lista-alvo.mjs de --checar (A1 e A2): OK
+   - scripts/validar-entrega.mjs: PASS (0 referências a APIs pagas em src/ em 536 arquivos; 6 cidades validadas)
+   - scripts/escala.mjs: OK (todos os critérios 3D OK)
+
+4. Build de produção (npm run build):
+   - vite build (cliente): ✓ built in 1.77s (dist/assets/main-*.js gerado)
+   - vite build -c server/vite.config.ts (servidor): ✓ built in 373ms (dist-server/conversa.mjs gerado)
+   - Resultado: PASS — exit code 0.
