@@ -1,7 +1,7 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
-import { grafiaAr } from './conversa/escrita.ts'
-import { segmentar, semEspaco } from './segmentar.ts'
+import { answerKey, matchChoice, mesmaProducaoAr } from './casamento.ts'
+export { matchChoice } from './casamento.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
 import { proximoObjetivo } from './caderno.ts'
@@ -897,9 +897,10 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   if (glossAgora(g) === 'sempre' || s.nodeMistakes >= 2) addAssist(assists, 'glosa')
   // Fuzzy match mantém o jogo fluido, mas não prova produção. Só variantes autorais
   // não exibidas podem confirmar a habilidade; copiar uma opção é reconhecimento.
-  const production = Boolean(ownWords && choice.producoes?.some(t => answerKey(t) === answerKey(ownWords)) &&
-    !visibleChoices(g).some(c => answerKey(c.de) === answerKey(ownWords)) &&
-    !s.nodeText.some(t => answerKey(t).includes(answerKey(ownWords))))
+  const ownKey = ownWords ? answerKey(ownWords, g.city.lang) : ''
+  const production = Boolean(ownKey && choice.producoes?.some(t => answerKey(t, g.city.lang) === ownKey) &&
+    !visibleChoices(g).some(c => answerKey(c.de, g.city.lang) === ownKey) &&
+    !s.nodeText.some(t => answerKey(t, g.city.lang).includes(ownKey)))
   if (!production) addAssist(assists, 'escolha-guiada')
   const finalAssists: Assist[] = assists.length ? [...new Set(assists)] : ['nenhuma']
   const skill = production || ownWords ? input : 'leitura'
@@ -1072,10 +1073,12 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text)))
+  const lang = g.city.lang
+  const key = answerKey(text, lang)
+  const best = (key ? cs.find(c => c.producoes?.some(p => answerKey(p, lang) === key)) : undefined)
     ?? cs.find(c => c.producoes?.some(p => mesmaProducaoAr(p, text)))
-    ?? cs.find(c => answerKey(c.de) === answerKey(text))
-    ?? matchChoice(text, cs, g.city.lang)
+    ?? (key ? cs.find(c => answerKey(c.de, lang) === key) : undefined)
+    ?? matchChoice(text, cs, lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -1098,48 +1101,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   return best
 }
 
-// Árabe: a produção autoral confere sem harakat, tatweel e com ا/أ/إ/آ iguais (quem digita "اسف" disse "آسف").
-const answerKey = (text: string) => (/\p{Script=Arabic}/u.test(text) ? grafiaAr(text) : text).normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
-const fold = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ')
-const STOP = new Set(['ich', 'du', 'es', 'ist', 'das', 'der', 'die', 'ein', 'eine', 'und', 'bitte', 'ja', 'mal', 'doch', 'denn', 'sie', 'dein', 'mein'])
-// Partículas por idioma: hanzi como 了/的 também aparecem em japonês e não podem sumir da resposta de lá.
-const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
-const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
-const STOP_AR = new Set(['يا', 'لو', 'سمحت'])
-// (#500) O vocativo inteiro (يا سلمى, يا حبيبي, يا عم سيد) não diz nada da resposta: o nome só inflava o denominador
-// e virava "ايوه بتاعي يا سلمى" (é meu) para a certa "مش بتاعي". Some só a palavra logo depois de يا ("يا عم، شاي" fica شاي).
-const tirarVocativo = (ws: string[]) => ws.filter((_, i) => ws[i - 1] !== 'يا')
-// #552: título + nome colados também são vocativo ("يا دكتور طارق", "يا أستاذ حسن"): sem isso o nome sobrava, inflava
-// o denominador e "يا دكتور طارق، فيه دوا هنا؟" empatava com a errada "فيه موز هنا؟". Só com espaço entre eles:
-// "يا عم، شاي" continua شاي.
-const VOCATIVO_TITULO_AR = /(^|[^\p{L}])يا\s+(?:عم|دكتور|دكتوره|استاذ|استاذه|حاج|حاجه|ست|اسطى)\s+\p{L}+/gu
-const toks = (t: string, lang?: string) => semEspaco(t)
-  ? segmentar(t.replace(/[、。，！？!?]/g, ' '), lang).filter(w => !(lang === 'zh' ? PARTICULAS_ZH : PARTICULAS_JA).test(w)) // partículas = STOP do idioma
-  : /\p{Script=Arabic}/u.test(t)
-    ? tirarVocativo(grafiaAr(t).replace(VOCATIVO_TITULO_AR, '$1').match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP_AR.has(w)) // يا / لو سمحت = vocativo e "bitte"
-    : fold(t).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w))
-
-/** (#500) Árabe: a produção confere também sem يا / لو سمحت ("بتاع سيد لو سمحت" = "بتاع سيد"), antes do casamento
- * aproximado, cujo prefixo de 4 letras confunde بتاع (de alguém) com بتاعي (meu). */
-function mesmaProducaoAr(producao: string, text: string): boolean {
-  if (!/\p{Script=Arabic}/u.test(text)) return false
-  const a = toks(producao).join(' '), b = toks(text).join(' ')
-  return a.length > 0 && a === b
-}
-
-export function matchChoice(text: string, choices: Choice[], lang?: string): Choice | null {
-  const said = new Set(toks(text, lang))
-  if (!said.size) return null
-  let best: Choice | null = null, score = 0
-  for (const c of choices) {
-    const ct = toks(c.de, lang)
-    if (!ct.length) continue
-    const hit = ct.filter(w => said.has(w) || [...said].some(x => x.length > 3 && (x.startsWith(w.slice(0, 4)) || w.startsWith(x.slice(0, 4))))).length
-    const sc = hit / Math.max(ct.length, Math.min(said.size, 4))
-    if (sc > score) { score = sc; best = c }
-  }
-  return score >= 0.34 ? best : null
-}
+// Casamento aproximado e normalização por idioma vivem em src/core/casamento.ts (reexportado no topo).
 
 /** "Noch einmal, bitte" / "Langsamer, bitte": o jogador diz a frase; a UI repete o áudio. */
 export function askHelp(g: Game, kind: 'repeat' | 'slow') {
