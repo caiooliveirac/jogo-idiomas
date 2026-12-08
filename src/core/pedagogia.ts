@@ -291,6 +291,17 @@ export interface CityProgress {
 
 export type SavedWorldCity = StoryletCityProgress
 
+export interface PosicaoSalva { cidade: string; x: number; z: number }
+
+/** Coordenada externa; o mapa atual valida limites e colisão ao retomar. Ausente nos saves antigos. */
+export function normalizarPosicaoSalva(raw: unknown): PosicaoSalva | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const { cidade, x, z } = raw as Partial<PosicaoSalva>
+  if (typeof cidade !== 'string' || !/^[a-z0-9-]{1,60}$/.test(cidade) ||
+      typeof x !== 'number' || typeof z !== 'number' || !Number.isFinite(x) || !Number.isFinite(z)) return undefined
+  return { cidade, x, z }
+}
+
 export interface SavedState {
   v: typeof SAVE_VERSION
   visitas: number
@@ -314,6 +325,7 @@ export interface SavedState {
   interiors?: Record<string, SavedCityInteriors>
   /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
   relogio?: number
+  posicao?: PosicaoSalva
   /** Instante real em que a última sessão foi salva (boas-vindas depois de sumir). */
   ultimaSessao?: number
 }
@@ -335,6 +347,7 @@ export interface SaveInput {
   interiors?: Record<string, SavedCityInteriors>
   /** Relógio do mundo (ms de calendário do jogo), que anda 12× só jogando (core/tempo.ts). */
   relogio?: number
+  posicao?: PosicaoSalva
   /** Instante real em que a última sessão foi salva (boas-vindas depois de sumir). */
   ultimaSessao?: number
 }
@@ -1133,9 +1146,15 @@ export function saveV(input: SaveInput): string {
     ...(Object.keys(discoveries).length > 0 ? { discoveries } : {}),
     ...interiorsField(input.interiors),
     ...relogioField(input.relogio),
+    ...posicaoField(input.posicao),
     ...(Number.isFinite(Number(input.ultimaSessao)) && Number(input.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(input.ultimaSessao)) } : {}),
   }
   return JSON.stringify(payload)
+}
+
+function posicaoField(raw: unknown): Pick<SavedState, 'posicao'> {
+  const posicao = normalizarPosicaoSalva(raw)
+  return posicao ? { posicao } : {}
 }
 
 function relogioField(raw: unknown): Pick<SavedState, 'relogio'> {
@@ -1218,7 +1237,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const ordersField = Object.keys(orders).length > 0 ? { orders } : {}
   const discoveries = normalizeDiscoveriesMap(obj.discoveries)
   const discoveriesField = Object.keys(discoveries).length > 0 ? { discoveries } : {}
-  const persistedInteriorsField = { ...interiorsField(obj.interiors), ...relogioField(obj.relogio), ...(Number.isFinite(Number(obj.ultimaSessao)) && Number(obj.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(obj.ultimaSessao)) } : {}) }
+  const persistedInteriorsField = { ...interiorsField(obj.interiors), ...relogioField(obj.relogio), ...posicaoField(obj.posicao), ...(Number.isFinite(Number(obj.ultimaSessao)) && Number(obj.ultimaSessao) > 0 ? { ultimaSessao: Math.round(Number(obj.ultimaSessao)) } : {}) }
 
   if (version < 2) {
     // Lex v1 não separava idioma. Atribui termos conhecidos pelo acervo; desconhecidos

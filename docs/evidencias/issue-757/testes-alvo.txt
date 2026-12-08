@@ -1,0 +1,33 @@
+Revisão #757 — execução local, sem browser nem rede externa nos testes.
+Comandos:
+npm run typecheck
+npx vitest run src/core/conversa/partida-sinc.test.ts src/core/save-sinc.test.ts server/save-conta.test.ts server/access.test.ts server/conta-sinc.test.ts server/progresso.test.ts src/ui/conta-sinc.test.ts src/ui/progresso.test.ts src/ui/conversa-livre.test.ts src/ui/dados-locais.test.ts scripts/apple-projeto.test.ts scripts/validar-offline-apple.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  12 passed (12)
+      Tests  112 passed | 1 skipped (113)
+   Start at  15:53:25
+   Duration  21.22s (tests 87%, import 10%, transform 2%)
+
+    Isolate  12 workers spawned · ~117ms startup each (spawn + environment, per file)
+             at least ~1.29s faster with isolate: false — reuses workers across files instead of one per file
+
+
+Depois dos últimos ajustes de sessão/cache:
+npx vitest run scripts/apple-projeto.test.ts scripts/validar-offline-apple.test.ts server/access.test.ts server/conta-sinc.test.ts src/core/conversa/partida-sinc.test.ts
+Test Files  5 passed (5)
+Tests  35 passed | 1 skipped (36)
+Duration  9.50s
+Exit 0
+
+Gate Apple explícito, repetido após alinhar o filtro de resposta do simulador:
+npx vitest run scripts/apple-projeto.test.ts scripts/validar-offline-apple.test.ts
+Test Files  2 passed (2)
+Tests  21 passed | 1 skipped (22)
+Duration  7.80s
+Exit 0
+
+O único skip nas suítes acima é a compilação/regressão Swift nativa (precisa do macOS).
+Os testes HTTP usam loopback local e fixtures sintéticas. Nenhum token real, navegador ou screenshot.

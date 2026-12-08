@@ -747,7 +747,7 @@ describe('Cliente criarConta: fila offline idempotente e isolamento em vincular(
         const body = init?.body ? String(init.body) : ''
         tamanhos.push(new TextEncoder().encode(body).length)
         if (init?.keepalive) keepalives.push(rota)
-        return { ok: true, status: 200, json: async () => (rota === '/conta' ? { conta: 'c-fatia', partida: null, vocab: null } : { ok: true }) } as Response
+        return { ok: true, status: 200, json: async () => (rota === '/conta' || rota === '/conta/partida' ? { conta: 'c-fatia', partida: null, vocab: null } : { ok: true }) } as Response
       }) as typeof fetch,
     })
     for (let i = 0; i < 180; i++) {

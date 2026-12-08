@@ -1,5 +1,5 @@
-// Conversa livre em Freiburg (#364, #420): fichas de Frau Hug, Frau Sommer, Nico, Martina Seidel, Dr. Lenz e Frau Yilmaz,
-// motor em alemão (alfabeto latino), modo local, venda validada, boatos entre eles e o gatilho que não engole os capítulos da história.
+// Conversa livre em Freiburg (#364, #420, #675): fichas de Frau Hug, Frau Sommer, Nico, Martina Seidel, Dr. Lenz, Frau Yilmaz e Lena,
+// motor em alemão (alfabeto latino), modo local, venda validada, boatos entre eles e o gatilho que não engole os capítulos nem a atividade do barquinho.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -10,7 +10,7 @@ import { freiburg } from '../../content/freiburg.ts'
 import { freiburgMapa } from '../../content/freiburg-mapa.ts'
 import { rpg } from '../../content/rpg.ts'
 import { world } from '../../content/world.ts'
-import { newGame, capituloAtual, npcPos } from '../game.ts'
+import { atividadeEmAndamento, capituloAtual, newGame, npcPos, npcStatusAtividade } from '../game.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { contemPalavras, fracaoNativa, normalizar, parecePortuguesBr } from './escrita.ts'
 import { conferirAcertos, correcoesValidas, registrarErros } from './erros.ts'
@@ -31,8 +31,8 @@ const deps = (modelo: Modelo = semApi, agora = 1_800_000_000_000) => ({ fichas: 
 const local = (npc: string, entrada: string, turno = 0) => respostaLocal({ ficha: F[npc], memoria: memoriaVazia(), entrada, turno, sugestoes: [], itens: ITENS })
 
 describe('Freiburg: fichas canônicas', () => {
-  it('exatamente 6 moradores que já existem na cidade, com corpo, e cadências 2/2/2', () => {
-    expect(Object.keys(FICHAS.freiburg).sort()).toEqual(['hug', 'lenz', 'nico', 'seidel', 'sommer', 'yilmaz'])
+  it('exatamente 7 moradores que já existem na cidade, com corpo, preservando os 6 anteriores e Lena', () => {
+    expect(Object.keys(FICHAS.freiburg).sort()).toEqual(['hug', 'lena', 'lenz', 'nico', 'seidel', 'sommer', 'yilmaz'])
     const npcs = world.cities.freiburg!.content.npcs
     for (const id of Object.keys(F)) {
       const n = npcs.find(x => x.id === id)
@@ -42,16 +42,23 @@ describe('Freiburg: fichas canônicas', () => {
     }
     const cad: Record<string, number> = {}
     for (const f of Object.values(F)) cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
-    expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
+    expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 3 })
     expect([F.seidel.cadencia, F.lenz.cadencia, F.yilmaz.cadencia]).toEqual(['contador', 'lacônico', 'perguntador'])
+    expect(F.lena.cadencia).toBe('perguntador')
     expect(PERCURSOS.de).toBe(PERCURSO_DE)
   })
-  it('contraste de tratamento: Hug e Sommer de Sie, Nico de du', () => {
+  it('contraste de tratamento: Hug e Sommer de Sie, Nico e Lena de du', () => {
     expect(F.hug.jeitoDeFalar).toMatch(/\bSie\b/)
     expect(F.sommer.jeitoDeFalar).toMatch(/\bSie\b/)
     expect(F.nico.jeitoDeFalar).toMatch(/\bdu\b/)
+    expect(F.lena.jeitoDeFalar).toMatch(/\bdu\b/)
     expect(F.hug.local.saudacao.map(f => f.orig).join(' ')).toMatch(/möchten Sie/)
     expect(F.nico.local.pergunta.map(f => f.orig).join(' ')).toMatch(/kommst du/)
+    const falasLena = Object.values(F.lena.local).flat().map(f => f.orig).join(' ')
+    expect(falasLena).toMatch(/\b(du|Du)\b/)
+    expect(falasLena).not.toMatch(/\bSie\b/)
+    expect(F.lena.encontros).toEqual([])
+    expect(F.lena.oferece).toBeUndefined()
   })
   it('#420: Seidel, Lenz e Yilmaz tratam por Sie (Seidel abre para du só no Stammtisch); nenhuma fala local usa du', () => {
     for (const id of ['seidel', 'lenz', 'yilmaz']) {
@@ -338,11 +345,51 @@ describe('Freiburg: turno completo (motor + memória + evidência)', () => {
 describe('Freiburg: gatilho não engole a história', () => {
   const novo = () => newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
   const temFicha = (id: string) => Boolean(F[id])
-  it('Kyoto (nó único) segue virando conversa livre; os 6 moradores de Freiburg têm capítulos e não', () => {
+  it('Kyoto (nó único) segue virando conversa livre; os 7 moradores de Freiburg (capítulos ou atividade) não', () => {
     const g = novo()
     for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(false)
+    expect(substituiCena(g, 'lena')).toBe(false)
     const k = world.cities.kyoto!.content
     expect(k.npcs.filter(n => FICHAS.kyoto[n.id]).every(n => !n.capitulos?.length)).toBe(true)
+  })
+  it('#675: Lena (atividade do barquinho) nunca é engolida durante a missão; conversa livre só abre após concluir', () => {
+    const g = novo()
+    const pos = npcPos(g, 'lena')
+    g.state.player = { x: pos.x + 1, z: pos.z }
+    // Início (antes de resgatar)
+    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('inicio')
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // Durante a fuga
+    g.state.boat = 'fugindo'
+    expect(atividadeEmAndamento(g, 'lena')).toBe(true)
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // Carregando o barco para devolver
+    g.state.boat = 'pego'
+    g.state.carrying = true
+    expect(atividadeEmAndamento(g, 'lena')).toBe(true)
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // Barco devolvido, aguardando padaria/corrida (espera)
+    g.state.boat = 'devolvido'
+    g.state.carrying = false
+    g.state.flags.push('devolvido')
+    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('espera')
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // Reencontro aberto para a corrida
+    g.state.flags.push('padaria', 'reencontro')
+    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('reencontro')
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // Corrida em curso
+    g.state.phase = 'regata'
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+    // Atividade concluída (devolveu + corrida concluída ou recusada)
+    g.state.phase = 'explorar'
+    g.state.flags.push('venceu')
+    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('concluida')
+    expect(atividadeEmAndamento(g, 'lena')).toBe(false)
+    expect(moradorParaConversaLivre(g, temFicha)).toBe('lena')
+    // Respeita closedNear
+    g.state.closedNear = 'lena'
+    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
   })
   it('com capítulo pendente (Nico no começo da história), a conversa livre não abre; sem capítulo, abre', () => {
     const g = novo()

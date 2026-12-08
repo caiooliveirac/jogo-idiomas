@@ -1,0 +1,17 @@
+Local.xcconfig: ausente, ignorado, não rastreado.
+Git: 1772 arquivos textuais; 0 com marcador de credencial; 5 com candidato a e-mail não-fixture.
+  candidato a revisar: acervo/legado-idiomas/vocabulario/fr/pacote.json
+  candidato a revisar: apple/Assets.xcassets/AppIcon.appiconset/Contents.json
+  candidato a revisar: docs/evidencias/issue-93/merge-f64b515-check-build-turista.txt
+  candidato a revisar: scripts/gerar-xcodeproj.mjs
+  candidato a revisar: server/access.test.ts
+Bundle web (somente textos): 70 arquivos textuais; 0 com marcador de credencial; 0 com candidato a e-mail não-fixture.
+Código da varredura: 0.
+
+Triagem dos cinco candidatos, sem reproduzir os valores:
+- Arquivo de ícones e gerador de projeto Xcode: nomes de recursos @2x.png.
+- server/access.test.ts: fixture sintética de validação do parser.
+- Evidência histórica da issue 93: metadado de autor de um commit antigo.
+- Acervo legado francês: exemplo de endereço de newsletter em material didático anterior à missão; sua existência real não foi confirmada. Não é identidade de conta. Acervo preservado, fora do escopo da migração.
+Nenhum marcador de credencial ou candidato a e-mail não-fixture encontrado nos textos do bundle web.
+Nenhum segredo real ou e-mail de identidade de usuário foi inserido pelas correções. A varredura é heurística: não certifica ausência de qualquer segredo desconhecido em todo o histórico ou arquivos binários.

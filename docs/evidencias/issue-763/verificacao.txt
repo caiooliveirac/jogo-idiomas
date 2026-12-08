@@ -1,0 +1,74 @@
+# Evidências — issue #763 (Kyoto missões 2→4)
+
+## Metas
+
+> metas
+> node scripts/metas.mjs kyoto --eixo missoes --minimo 4
+
+Kyoto · rua do templo · missões (fios do caderno): 4 / 4 ✓ bateu, pare aqui
+
+> metas
+> node scripts/metas.mjs kyoto
+
+
+Kyoto · rua do templo (kyoto): 6/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: Sannenzaka, Ninenzaka, Yasaka-dōri
+  ✓ área caminhável (m²)                              15125 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    190 / 24
+  ✓ moradores com corpo do elenco                        18 / 10
+      já existe: haruto, tanaka, mei, sakura, yuki, fumiko, daiki, kazuo, kosei, ren, aoi, sora, sota, naoko, sato, kenji, yamada, mika
+  ✓ moradores na conversa livre                           6 / 6
+  · missões (fios do caderno)                             4 / 8
+      já existe: kara, matsuri, michi, shiki
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: kyoto-yasaka-no-to, kyoto-oficina-haruto, kyoto-chaya-tanaka
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: kyoto-casa1, kyoto-casa2, kyoto-casa3, kyoto-casa4, kyoto-casa5, kyoto-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: chaya-tanaka
+  → próximo: kyoto-missoes-6 [mission, grupo kyoto:gente]
+  → próximo: kyoto-kit-12 [motor, grupo kyoto:motor]
+  → próximo: kyoto-marcos-5 [motor, grupo kyoto:motor]
+  → próximo: kyoto-interiores-2 [motor, grupo kyoto:motor]
+  → próximo: kyoto-enfeites-3 [motor, grupo kyoto:motor]
+
+## Zonas
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:kyoto
+
+dentro da zona cidade:kyoto (12 arquivos)
+
+## Léxico
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 102 cenas, 877 falas, 5.7 palavras/fala, 99.3% na faixa do nível · palavras-alvo em uso: 102, em um lugar só 1, nunca ditas pelo jogador 5
+freiburg A2: 102 cenas, 879 falas, 8.6 palavras/fala, 99% na faixa do nível · palavras-alvo em uso: 107, em um lugar só 1, nunca ditas pelo jogador 1
+freiburg B1: 102 cenas, 881 falas, 11.2 palavras/fala, 98.9% na faixa do nível · palavras-alvo em uso: 106, em um lugar só 0, nunca ditas pelo jogador 3
+strasbourg A1: 87 cenas, 701 falas, 7.1 palavras/fala, 99.5% na faixa do nível · palavras-alvo em uso: 77, em um lugar só 3, nunca ditas pelo jogador 2
+strasbourg A2: 87 cenas, 700 falas, 11 palavras/fala, 99.4% na faixa do nível · palavras-alvo em uso: 76, em um lugar só 1, nunca ditas pelo jogador 1
+strasbourg B1: 87 cenas, 700 falas, 16.3 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 77, em um lugar só 3, nunca ditas pelo jogador 1
+kyoto A1: 79 cenas, 539 falas, 6 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 29, em um lugar só 1, nunca ditas pelo jogador 2
+kyoto A2: 79 cenas, 542 falas, 8.6 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 30, em um lugar só 2, nunca ditas pelo jogador 3
+kyoto B1: 79 cenas, 543 falas, 11.4 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 30, em um lugar só 2, nunca ditas pelo jogador 3
+cairo A1: 17 cenas, 94 falas, 5.7 palavras/fala, 89.9% na faixa do nível · palavras-alvo em uso: 35, em um lugar só 11, nunca ditas pelo jogador 12
+cairo A2: 17 cenas, 94 falas, 7.3 palavras/fala, 89.9% na faixa do nível · palavras-alvo em uso: 35, em um lugar só 11, nunca ditas pelo jogador 12
+cairo B1: 17 cenas, 94 falas, 9.4 palavras/fala, 90.4% na faixa do nível · palavras-alvo em uso: 35, em um lugar só 10, nunca ditas pelo jogador 12
+xian A1: 25 cenas, 211 falas, 5.8 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+xian A2: 25 cenas, 211 falas, 9 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+xian B1: 25 cenas, 211 falas, 13.4 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 20, em um lugar só 0, nunca ditas pelo jogador 0
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+
+## Currículo
+
+> curriculo
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia

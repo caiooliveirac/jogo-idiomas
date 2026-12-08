@@ -67,6 +67,15 @@ O caminho efetivo aparece em `window.__JOGO_APP__.dadosLocaisCaminho`. O WebKit 
 - Na revisão #685 **não havia a saída real da #653** na branch; integração de diretório/lista foi testada com fixtures, o iPhone real desta entrega web usa `fallback-dist-perfil-leve-aguardando-653` (perfil leve, não compressão leve de assets). Ver [evidências finais](../docs/evidencias/issue-654/).
 - Conversa e sincronização usam a API opcional do servidor, sem chaves no navegador. Se `navigator.onLine` for falso, o motor local responde sem fetch; a ponte nativa sem API ou com falha de conectividade retorna 503, sem esperar rede; conexão aparentemente disponível mas com servidor preso tem timeout de 5 s no runtime. Sem rede, abertura, controles, save, exploração, viagem e áudios pré-gravados não dependem da API.
 
+### Autenticação da conta no app (Cloudflare Access Service Token)
+
+1. No Cloudflare Zero Trust (`Access → Service Auth → Service Tokens`), crie um Service Token e copie `CF-Access-Client-Id` e `CF-Access-Client-Secret`.
+2. Na aplicação do Cloudflare Access que protege `idiomas.mnrs.com.br/jogo/api/*`, adicione uma política **Service Auth** liberando esse Service Token (mantendo o login interativo para navegadores).
+3. No servidor (`magalu`), configure em `/etc/jogo-idiomas/conversa.env` (permissão `600`, fora do Git) o domínio/AUD do Access e o mapeamento do Service Token para a sua conta, e rode `sudo systemctl restart jogo-conversa`.
+4. No Mac, copie `apple/Local.xcconfig.example` para `apple/Local.xcconfig` (ignorado pelo Git — **nunca commitar**) e preencha `JOGO_ACCESS_CLIENT_ID` e `JOGO_ACCESS_CLIENT_SECRET`.
+5. Gere o app atualizado com `./apple/instalar-mac-iphone.sh --so-mac` (ou sem `--so-mac` para Mac + iPhone); com as duas chaves vazias o app continua compilando e jogável 100% offline.
+6. Abra o app com rede e confirme no Caderno que a conta sincroniza e volta a atualizar ao retornar ao primeiro plano (`jogo:app-ativo`).
+
 ## 5. Validação honesta
 
 | Verificação | Linux | MacBook / iPhone |

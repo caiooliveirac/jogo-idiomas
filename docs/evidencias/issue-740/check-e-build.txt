@@ -1,0 +1,22 @@
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+ [32m✓[39m src/core/lista-alvo.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+[2m Test Files [22m [1m[32m248 passed[39m[22m[90m (248)[39m
+[2m      Tests [22m [1m[32m3906 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (3907)[39m
+[2m   Duration [22m 677.06s[2m (tests 87%, import 13%)[22m
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+matriz do currículo em dia
+lista-alvo de A1: em dia
+lista-alvo de A2: em dia
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Custos / fronteira: 0 referências a APIs pagas em src/ (535 arquivos)
+Constituição: 42 links relativos verificados (0 quebrados)
+[32m✓ built in 1.30s[39m
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:   0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
+dist-server/conversa.mjs             4,075.43 kB │ gzip: 954.52 kB
+[32m✓ built in 392ms[39m
+--- dist-server ---
+-rw-r--r-- 1 agente agente 3.9M Dec  8 14:23 dist-server/conversa.mjs
