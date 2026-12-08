@@ -104,6 +104,65 @@ describe('a conversa livre fecha a cena que ela substitui', () => {
     }
   })
 
+  // Revisão do PR #693: a casa de chá da Tanaka-san tem dois passos (pedir; agradecer, que cobra e entrega).
+  describe('cena que cobra: uma compra, uma cobrança', () => {
+    const PEDIR_DANGO = 'だんごをください。', OBRIGADO = 'ありがとうございます！'
+    const tanaka = (dinheiro: number) => {
+      const g = jogo('kyoto')
+      g.state.hero.money = dinheiro
+      expect(cenaPendente(g, 'tanaka')?.node).toBe('tanaka_oi')
+      return g
+    }
+    const feita = (g: Game) => g.state.flags.includes(g.city.npcs.find(n => n.id === 'tanaka')!.done!)
+
+    it('a conversa vendeu no mesmo turno do pedido: a cena inteira acontece e ninguém cobra de novo', () => {
+      const g = tanaka(1000)
+      // o que a venda da conversa faz antes (ponte.aplicarVenda): cobra e entrega
+      g.state.hero.money -= 200
+      g.state.hero.items.dango = 1
+      const eventos = g.state.events.length
+      const r = fecharCenaPelaConversa(g, 'tanaka', { texto: PEDIR_DANGO, entrada: 'escrita', trocaFeita: true })
+      expect(r).toMatchObject({ node: 'tanaka_oi', terminou: true })
+      expect(g.state.hero.money).toBe(800)
+      expect(g.state.hero.items.dango).toBe(1)
+      expect(g.state.events.slice(eventos).some(e => e.kind === 'money' || e.kind === 'item')).toBe(false)
+      expect(feita(g)).toBe(true)
+      expect(cenaPendente(g, 'tanaka')).toBeNull()
+      // agradecer depois é só conversa: nada mais é cobrado
+      expect(fecharCenaPelaConversa(g, 'tanaka', { texto: OBRIGADO, entrada: 'escrita' })).toBeNull()
+      expect(g.state.hero.money).toBe(800)
+    })
+
+    it('sem venda na conversa, quem cobra é a cena, uma vez, no passo do pagamento', () => {
+      const g = tanaka(1000)
+      expect(fecharCenaPelaConversa(g, 'tanaka', { texto: PEDIR_DANGO, entrada: 'escrita' })).toMatchObject({ terminou: false })
+      expect(g.state.hero.money).toBe(1000)
+      expect(fecharCenaPelaConversa(g, 'tanaka', { texto: OBRIGADO, entrada: 'escrita' })).toMatchObject({ node: 'tanaka_pago', terminou: true })
+      expect(g.state.hero.money).toBe(800)
+      expect(g.state.hero.items.dango).toBe(1)
+      expect(feita(g)).toBe(true)
+    })
+
+    it('sem dinheiro, o passo do pagamento não acontece: fica pendente e o jogo diz o que faltou', () => {
+      const g = tanaka(100)
+      expect(fecharCenaPelaConversa(g, 'tanaka', { texto: PEDIR_DANGO, entrada: 'escrita' })).toMatchObject({ terminou: false })
+      const r = fecharCenaPelaConversa(g, 'tanaka', { texto: OBRIGADO, entrada: 'escrita' })
+      expect(r).toMatchObject({ node: 'tanaka_pago', terminou: false })
+      expect(r!.faltou).toMatch(/Faltam/)
+      expect(g.state.hero.money).toBe(100)
+      expect(g.state.hero.items.dango ?? 0).toBe(0)
+      expect(feita(g)).toBe(false)
+      expect(g.state.phase).toBe('explorar')
+      expect(g.state.purchaseError).toBeNull()
+      // o progresso não se perde: continua no passo do pagamento e fecha quando houver dinheiro
+      expect(cenaPendente(g, 'tanaka')?.node).toBe('tanaka_pago')
+      g.state.hero.money = 500
+      expect(fecharCenaPelaConversa(g, 'tanaka', { texto: OBRIGADO, entrada: 'escrita' })).toMatchObject({ terminou: true })
+      expect(g.state.hero.money).toBe(300)
+      expect(feita(g)).toBe(true)
+    })
+  })
+
   it('o morador sabe da cena pendente pelo contexto (sem a frase pronta) e deixa de saber quando ela acontece', () => {
     const { c, npc, p } = ['kyoto', 'cairo', 'xian'].flatMap(c => substituidos(c).map(x => ({ c, ...x }))).find(x => x.npc.done)!
     const g = jogo(c)

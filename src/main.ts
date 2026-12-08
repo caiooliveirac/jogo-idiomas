@@ -825,11 +825,13 @@ const novaConversa = (id: string) => {
       if (!g) return
       aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
       // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
-      // próprio jogo, com as consequências de sempre. Se a cena já faz a troca, a venda da conversa não repete.
-      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu }) : null
-      if (!(cena && (cena.choice.cost || cena.choice.reward?.item))) aplicarVenda(g, r, ficha.nome)
+      // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
+      // o passo pago da cena acontece sem cobrar nem entregar de novo.
+      aplicarVenda(g, r, ficha.nome)
+      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda) }) : null
       aplicarErros(g, r, Date.now())
       saveState(g)
+      if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
       return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
     },
     aoFechar: () => saveState(ref.current),
