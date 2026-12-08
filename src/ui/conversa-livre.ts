@@ -14,10 +14,12 @@ import { caderno } from '../core/conversa/caderno.ts'
 import { ehLatino } from '../core/conversa/escrita.ts'
 import type { NpcAnswer, SuggestedQuestion } from '../core/conhecimento.ts'
 import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
+import { avisoSemVoz, type VozNpc } from './voz-npc.ts'
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
 
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
+const CHAVE_CONTINUA = 'jogo-idiomas:conversa-continua'
 const API = '/jogo/api'
 
 export interface Camadas { orig: boolean; rom: boolean; pt: boolean }
@@ -46,6 +48,10 @@ export interface DepsConversaLivre {
   fabricaVoz?: FabricaReconhecedor | null
   /** para o áudio do jogo antes de abrir o microfone */
   pararAudio?(): void
+  /** Voz de nativo dos moradores (ui/voz-npc.ts, áudio gerado no servidor). Sem ela a conversa é só texto. */
+  voz?: VozNpc
+  /** Opção de teste: mostra, por turno, os tempos do modelo, da voz e do corte (em ms). */
+  medir?: boolean
   /**
    * Base canônica da cidade (#612): quando devolve algo, a conversa ganha o bloco retrátil
    * "💬 Perguntar sobre a cidade" com perguntas canônicas, limites e encaminhamentos do morador.
@@ -153,6 +159,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           ${temRomanizacao(ficha.lang) ? `<button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa ${ROMANIZACAO_UI[ficha.lang] ?? 'romanização'}</button>` : ''}
           <button type="button" data-cam="pt" aria-pressed="${camadas.pt}">PT tradução</button>
         </div>
+        ${d.voz && fabricaVoz ? '<button type="button" class="cl-continua" aria-pressed="false" aria-label="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho" title="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho">🎧</button>' : ''}
         <button type="button" class="cl-caderno-btn" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">📒</button>
         <button type="button" class="cl-fechar" aria-label="Sair da conversa (Esc)">✕</button></header>
       <div class="cl-caderno" hidden></div>
@@ -193,15 +200,33 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       aplicarCamadas()
     })
 
-    const falar = (texto: string) => {
-      if (typeof speechSynthesis === 'undefined') return
-      const u = new SpeechSynthesisUtterance(texto)
-      u.lang = vozDe(ficha.lang)
-      u.rate = d.nivel() === 'A1' ? 0.8 : 1
-      speechSynthesis.cancel(); speechSynthesis.speak(u)
+    // Voz do morador: o áudio de cada fala do turno vem do servidor (a mesma legenda, voz de nativo).
+    const voz = d.voz
+    const urlVoz = (turno: string, i: number) => `${API}/conversa/voz?cidade=${encodeURIComponent(ficha.cidade)}&npc=${encodeURIComponent(ficha.id)}&turno=${encodeURIComponent(turno)}&i=${i}`
+    const ritmo = () => (d.nivel() === 'A1' ? 0.9 : 1)
+    const continuaSalva = (() => { try { return st.getItem(CHAVE_CONTINUA) === '1' } catch { return false } })()
+    let continua = continuaSalva
+    let vozFalaCtrl: EntradaVoz | null = null
+    const medida = (texto: string) => { const p = document.createElement('p'); p.className = 'cl-medida'; p.textContent = texto; falas.append(p); falas.scrollTop = falas.scrollHeight }
+    /** Toca as falas pedidas do turno. `enviadoEm`: quando o jogador enviou (para medir do envio ao som). */
+    const ouvir = (r: ResultadoTurno, indices: number[], enviadoEm?: number) => {
+      if (!voz) return
+      void voz.falar(indices.map(i => urlVoz(r.turno, i)), {
+        ritmo: ritmo(),
+        aoComecar: m => {
+          if (!d.medir) return
+          medida(`⏱ modelo ${Math.round(r.metricas.latenciaMs)} ms · voz no servidor ${m.servidorMs ?? '?'} ms (${m.origem}) · áudio no aparelho ${Math.round(m.recebidoMs)} ms · tocando ${Math.round(m.tocandoMs)} ms depois do texto${enviadoEm !== undefined ? ` · do envio ao som ${Math.round(performance.now() - enviadoEm)} ms` : ''}`)
+        },
+        aoAcabar: inteira => {
+          const aviso = avisoSemVoz(voz.indisponivel())
+          if (aviso && !status.textContent) status.textContent = aviso
+          // Conversa contínua: quando o morador termina de falar, o microfone abre sozinho.
+          if (inteira && continua && aberta && !ocupado) vozFalaCtrl?.iniciar()
+        },
+      })
     }
 
-    const mostrar = (r: ResultadoTurno) => {
+    const mostrar = (r: ResultadoTurno, enviadoEm?: number) => {
       const rp = r.resposta
       const bloco = document.createElement('div')
       bloco.className = 'cl-npc'
@@ -211,10 +236,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         + r.erros.acertou.map(e => `<p class="cl-evento">✓ acertou sozinho: ${esc(e.natural.orig)}</p>`).join('')
         + rp.ensino.map(x => `<p class="cl-ensino">📘 ${renderFala(x, camadas, ficha.lang)}${x.nota ? `<small>${esc(x.nota)}</small>` : ''}</p>`).join('')
         + (r.venda ? `<p class="cl-evento">🍡 ${esc(r.venda.pt)} na bolsa (−${r.venda.preco})</p>` : '')
-      bloco.querySelectorAll<HTMLButtonElement>('.cl-ouvir').forEach((b, i) => b.onclick = () => falar(rp.fala[i].orig))
+      bloco.querySelectorAll<HTMLButtonElement>('.cl-ouvir').forEach((b, i) => b.onclick = () => { voz?.destravar(); ouvir(r, [i]) })
       falas.append(bloco)
       falas.scrollTop = falas.scrollHeight
-      if (camadas.orig) falar(rp.fala.map(x => x.orig).join(' '))
+      if (camadas.orig) ouvir(r, rp.fala.map((_, i) => i), enviadoEm)
       sugestoes = rp.sugestoes
       ajudaAberta = false
       sugEl.hidden = true
@@ -231,6 +256,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
       ...(falado ? { canal: 'fala' as const } : {}),
       enredo: d.enredo?.(ficha.id) ?? '', assuntos: d.assuntos?.(ficha.id) ?? [],
+      // Som ligado: o servidor já adianta o áudio das falas enquanto a resposta viaja.
+      ...(voz && !voz.mudo() && camadas.orig ? { voz: true } : {}),
     })
 
     raiz.querySelector<HTMLButtonElement>('.cl-ajuda-btn')!.onclick = () => {
@@ -245,6 +272,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const falado = veioDaVoz
       veioDaVoz = false
       if (!t || ocupado) return
+      // Enviar é um gesto do jogador: destrava o áudio (iPhone) e corta na hora o que o morador ainda dizia.
+      voz?.destravar()
+      const corte = voz?.parar() ?? null
+      const enviadoEm = performance.now()
+      if (d.medir && corte !== null) medida(`✂ fala do morador cortada em ${corte.toFixed(1)} ms`)
       ocupado = true
       const meu = document.createElement('p')
       meu.className = 'cl-jogador'
@@ -252,7 +284,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.append(meu)
       input.value = ''
       status.textContent = '…'
-      try { mostrar(await turno(pedido(t, falado))) } finally { ocupado = false; input.focus() }
+      try { mostrar(await turno(pedido(t, falado)), enviadoEm) } finally { ocupado = false; if (!continua) input.focus() }
     })
     // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
     const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
@@ -261,11 +293,25 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       fabrica: fabricaVoz,
       lang: () => ficha.lang,
       estado: vozEstado,
-      pararAudio: () => { vozCidadeCtrl?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+      // Abrir o microfone corta o morador: senão o aparelho ouviria a própria fala dele.
+      pararAudio: () => { vozCidadeCtrl?.parar(); d.pararAudio?.(); voz?.destravar(); voz?.parar() },
       aoTexto: texto => { input.value = texto; veioDaVoz = true; formEl.requestSubmit() },
       aoEstado: ouvindo => { if (ouvindo) status.textContent = '🎤 ouvindo…'; else if (status.textContent === '🎤 ouvindo…') status.textContent = '' },
       aoErro: msg => { status.textContent = msg },
     })
+    vozFalaCtrl = vozFala
+    // 🎧 Conversa contínua: um toque liga; daí em diante o microfone abre quando o morador acaba de falar.
+    const btnContinua = raiz.querySelector<HTMLButtonElement>('.cl-continua')
+    if (btnContinua) {
+      btnContinua.setAttribute('aria-pressed', String(continua))
+      btnContinua.onclick = () => {
+        continua = !continua
+        try { st.setItem(CHAVE_CONTINUA, continua ? '1' : '0') } catch { /* cheio */ }
+        btnContinua.setAttribute('aria-pressed', String(continua))
+        voz?.destravar()
+        if (continua && !voz?.falando() && !ocupado) vozFala?.iniciar()
+      }
+    }
 
     // 💬 Perguntar sobre a cidade: base canônica (perguntas, limites, encaminhamentos), sem modelo nem rede
     const consulta = d.conhecimento?.(npc) ?? null
@@ -302,7 +348,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         const st2 = cidadeEl.querySelector<HTMLElement>('.npc-ask-voz-status')
         vozCidadeCtrl = ligarVozEm(f, 'npc-ask', {
           fabrica: fabricaVoz, lang: () => ficha.lang, estado: vozCidade,
-          pararAudio: () => { vozFala?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+          pararAudio: () => { vozFala?.parar(); d.pararAudio?.(); voz?.parar() },
           aoTexto: perguntar,
           aoEstado: ouvindo => {
             if (!st2) return
@@ -337,7 +383,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       vozFala?.parar()
       vozCidadeCtrl?.parar()
       vozCidadeCtrl = null
-      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+      voz?.parar()
       el?.remove(); el = null; d.aoFechar()
     }
     raiz.querySelector<HTMLButtonElement>('.cl-fechar')!.onclick = fechar
