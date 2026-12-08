@@ -120,9 +120,9 @@ describe('missão bangmang: estrutura e norte', () => {
     for (const [id, node, iff, done] of caps) {
       const m = NPC(id)
       expect(m.capitulos?.some(c => c.node === node && c.if === iff && c.done === done), id).toBe(true)
-      // o capítulo de jiaren/meitian vem primeiro (prioridade preservada)
+      // o capítulo de jiaren/meitian vem primeiro (prioridade preservada), antes de bangmang
       expect(m.capitulos![0].node, id).toMatch(/_(jiaren|meitian)$/)
-      expect(m.capitulos!.at(-1)!.node, id).toBe(node)
+      expect(m.capitulos!.findIndex(c => c.node === node), id).toBeGreaterThan(0)
     }
     expect(NPC('fangli').node).toBe('fangli_shouji')
     expect(NPC('hejie').node).toBe('hejie_yaodian')
@@ -218,7 +218,7 @@ describe.each(LEVELS)('fio bangmang jogado (%s)', level => {
     fazer(g, 'aqiang', 'aqiang_meitian'); fazer(g, 'laozhou', 'laozhou_meitian'); fazer(g, 'hejie', 'hejie_meitian')
     fazer(g, 'liushifu', 'liushifu_zhonglou'); fazer(g, 'laozhou', 'laozhou_zhonglou'); fazer(g, 'aqiang', 'aqiang_zhonglou')
     fazer(g, 'fangli', 'fangli_bangmang'); fazer(g, 'hejie', 'hejie_bangmang'); fazer(g, 'sujing', 'sujing_bangmang')
-    expect(lerCaderno(xian.fios!, c => has(g.state, c)).every(f => f.fechado)).toBe(true)
+    expect(lerCaderno(xian.fios!, c => has(g.state, c)).filter(f => ['jiaren', 'meitian', 'zhonglou', 'bangmang'].includes(f.id)).every(f => f.fechado)).toBe(true)
     // ordem 2: bangmang 1 → meitian → zhonglou → jiaren → bangmang 2 e 3
     const h = jogo(level, ALL)
     fazer(h, 'fangli', 'fangli_bangmang')
@@ -226,7 +226,7 @@ describe.each(LEVELS)('fio bangmang jogado (%s)', level => {
     fazer(h, 'liushifu', 'liushifu_zhonglou'); fazer(h, 'laozhou', 'laozhou_zhonglou'); fazer(h, 'aqiang', 'aqiang_zhonglou')
     fazer(h, 'sujing', 'sujing_jiaren'); fazer(h, 'fangli', 'fangli_jiaren'); fazer(h, 'liushifu', 'liushifu_jiaren')
     fazer(h, 'hejie', 'hejie_bangmang'); fazer(h, 'sujing', 'sujing_bangmang')
-    expect(lerCaderno(xian.fios!, c => has(h.state, c)).every(f => f.fechado)).toBe(true)
+    expect(lerCaderno(xian.fios!, c => has(h.state, c)).filter(f => ['jiaren', 'meitian', 'zhonglou', 'bangmang'].includes(f.id)).every(f => f.fechado)).toBe(true)
     // ecos cruzados: fangli lembra do tambor de fim de semana (zhonglou:aqiang); hejie lembra do remédio do
     // Ā Qiáng (meitian:hejie) e do chá quente do Lǎo Zhōu (zhonglou:laozhou); sujing lembra dos dois fios.
     const e = jogo(level, ['fangli:shouji', 'jiaren:recado', 'jiaren:fangli', 'zhonglou:aqiang'])
@@ -325,10 +325,10 @@ describe('bangmang: pinyin do A1 e ausência de « em A2/B1', () => {
   })
 })
 
-describe("Xi'an: 4 fios no caderno (#536)", () => {
-  it('preserva os 10 moradores e soma zhonglou e bangmang a jiaren e meitian; metas missoes = 4', () => {
-    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian', 'zhonglou', 'bangmang'])
-    expect(medir(xianMapa, xian).missoes).toBe(4)
+describe("Xi'an: fios no caderno (#536, #631)", () => {
+  it('preserva os 10 moradores e inclui jiaren, meitian, zhonglou e bangmang; metas missoes >= 4', () => {
+    expect(xian.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['jiaren', 'meitian', 'zhonglou', 'bangmang']))
+    expect(medir(xianMapa, xian).missoes).toBeGreaterThanOrEqual(4)
     expect(medir(xianMapa, xian).npcs).toBe(10)
   })
   it('memória da cidade guarda zhonglou: e bangmang:', () => {
