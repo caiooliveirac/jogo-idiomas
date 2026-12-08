@@ -1,0 +1,894 @@
+// Validação E2E offline dos bundles Apple (macOS desktop e iPhone 13 leve) com Playwright.
+// Regra do Caio (05/12/2026): UMA página headless ativa por vez, ZERO capturas de tela e ZERO análise visual.
+// Simula fielmente o GameSchemeHandler.swift (/jogo/ local + Range 206 para .mp3 + 503 offline em /jogo/api/*),
+// bloqueia 100% da rede externa e valida persistência em Application Support (dados-locais-v1.json) entre sessões e atualizações.
+// Uso: node scripts/validar-offline-apple.mjs [--json docs/evidencias/issue-654/validacao-offline.json] [--perfil macos|ios] [--exigir-t1]
+import { createServer } from 'node:http'
+import {
+  createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, extname, join, normalize, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { chromium, devices } from 'playwright'
+import { CHAVES_DADOS_LOCAIS } from './empacotar-apple.mjs'
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.glb': 'model/gltf-binary',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+}
+
+// Mesma resolução de executável Chromium usada em scripts/medir-viagem.mjs e scripts/smoke.mjs.
+function resolveExecutable() {
+  try {
+    const def = chromium.executablePath()
+    if (def && existsSync(def)) return undefined
+  } catch { /* tenta fallback em PLAYWRIGHT_BROWSERS_PATH */ }
+  const dir = process.env.PLAYWRIGHT_BROWSERS_PATH
+  if (!dir || !existsSync(dir)) return undefined
+  for (const name of readdirSync(dir).sort().reverse()) {
+    const subs = name.startsWith('chromium_headless_shell-')
+      ? ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell']
+      : name.startsWith('chromium-')
+        ? ['chrome-linux64/chrome', 'chrome-linux/chrome']
+        : []
+    for (const sub of subs) {
+      const p = join(dir, name, sub)
+      if (existsSync(p)) return p
+    }
+  }
+  return undefined
+}
+
+/** Detecta se o bundle JS já contém o runtime offline da parte t1 (#657: dados-locais.ts + appInfo). */
+function bundleTemRuntimeT1(bundleDir) {
+  const assetsDir = join(bundleDir, 'assets')
+  if (!existsSync(assetsDir)) return false
+  for (const name of readdirSync(assetsDir)) {
+    if (!name.endsWith('.js')) continue
+    const txt = readFileSync(join(assetsDir, name), 'utf8')
+    if (txt.includes('jogoDadosLocais') || txt.includes('__JOGO_DADOS_INICIAIS__')) return true
+  }
+  return false
+}
+
+/**
+ * Servidor HTTP local fiel ao GameSchemeHandler.swift:
+ * - serve apenas arquivos do bundle empacotado sob /jogo/;
+ * - suporta Range: bytes=start-end -> 206 Partial Content (essencial para .mp3 em WKWebView/AVFoundation);
+ * - devolve 503 {"erro":"offline"} imediato para /jogo/api/*.
+ */
+async function criarServidorBundle(bundleDir) {
+  const stats = {
+    totalRequisicoes: 0,
+    apiOffline503: 0,
+    apiRotas: [],
+    vozManifestStatus: null,
+    audiosServidos: [],
+    status404: [],
+  }
+
+  const server = createServer((req, res) => {
+    stats.totalRequisicoes++
+    const url = new URL(req.url ?? '/', 'http://127.0.0.1')
+    const pathname = url.pathname
+
+    if (pathname === '/jogo') {
+      res.writeHead(301, { location: '/jogo/' })
+      return res.end()
+    }
+    if (pathname === '/jogo/api' || pathname.startsWith('/jogo/api/')) {
+      stats.apiOffline503++
+      stats.apiRotas.push(`${req.method ?? 'GET'} ${pathname}`)
+      res.writeHead(503, {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+      })
+      return res.end('{"erro":"offline"}')
+    }
+    if (!pathname.startsWith('/jogo/')) {
+      res.writeHead(404)
+      return res.end()
+    }
+
+    const rel = normalize(decodeURIComponent(pathname.slice('/jogo/'.length)) || 'index.html')
+    if (rel.startsWith('..') || rel.includes('/../')) {
+      res.writeHead(400)
+      return res.end()
+    }
+    const file = join(bundleDir, rel)
+    if (!existsSync(file) || statSync(file).isDirectory()) {
+      stats.status404.push(pathname)
+      res.writeHead(404)
+      return res.end()
+    }
+
+    const size = statSync(file).size
+    const contentType = TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream'
+    const rangeHeader = req.headers.range
+
+    if (pathname === '/jogo/voz/manifest.json') {
+      stats.vozManifestStatus = 200
+    }
+
+    if (typeof rangeHeader === 'string' && rangeHeader.startsWith('bytes=')) {
+      const match = rangeHeader.match(/^bytes=(\d*)-(\d*)$/)
+      if (!match) {
+        res.writeHead(416, { 'content-range': `bytes */${size}` })
+        return res.end()
+      }
+      const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2] || 0))
+      const end = match[2] ? Math.min(size - 1, Number(match[2])) : size - 1
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= size) {
+        res.writeHead(416, { 'content-range': `bytes */${size}` })
+        return res.end()
+      }
+      const chunkLen = end - start + 1
+      if (pathname.endsWith('.mp3')) {
+        stats.audiosServidos.push({ pathname, status: 206, range: rangeHeader, bytes: chunkLen, totalBytes: size })
+      }
+      res.writeHead(206, {
+        'content-type': contentType,
+        'accept-ranges': 'bytes',
+        'content-range': `bytes ${start}-${end}/${size}`,
+        'content-length': String(chunkLen),
+        'cache-control': 'max-age=3600',
+      })
+      return createReadStream(file, { start, end }).pipe(res)
+    }
+
+    if (pathname.endsWith('.mp3')) {
+      stats.audiosServidos.push({ pathname, status: 200, range: null, bytes: size, totalBytes: size })
+    }
+    const cacheCtrl = (pathname.endsWith('.html') || pathname.endsWith('manifest.json')) ? 'no-cache' : 'max-age=3600'
+    res.writeHead(200, {
+      'content-type': contentType,
+      'accept-ranges': 'bytes',
+      'content-length': String(size),
+      'cache-control': cacheCtrl,
+    })
+    return createReadStream(file).pipe(res)
+  }).listen(0, '127.0.0.1')
+
+  await new Promise(r => server.once('listening', r))
+  const port = server.address().port
+  return {
+    server,
+    origin: `http://127.0.0.1:${port}`,
+    base: `http://127.0.0.1:${port}/jogo/`,
+    stats,
+  }
+}
+
+/**
+ * Aplica mensagens recebidas pelo bridge nativo `window.webkit.messageHandlers.jogoDadosLocais`
+ * ao mapa de dados locais e grava sincronamente em `dados-locais-v1.json`.
+ */
+function aplicarMensagemBridge(payloadBruto, estadoEmDisco, arquivoDisco) {
+  let msg = payloadBruto
+  if (typeof msg === 'string') {
+    try { msg = JSON.parse(msg) } catch { return }
+  }
+  if (!msg || typeof msg !== 'object') return
+
+  const op = String(msg.tipo ?? msg.op ?? msg.action ?? msg.acao ?? '').toLowerCase()
+  const chave = msg.chave ?? msg.key ?? null
+  const valor = msg.valor ?? msg.value ?? null
+  const mapaBulk = msg.dados ?? msg.chaves ?? msg.items ?? msg.values ?? null
+
+  if (op === 'clear' || op === 'limpar') {
+    for (const k of Object.keys(estadoEmDisco)) delete estadoEmDisco[k]
+  } else if ((op === 'remove' || op === 'remover' || op === 'delete' || op === 'apagar') && typeof chave === 'string') {
+    delete estadoEmDisco[chave]
+  } else if (typeof chave === 'string' && typeof valor === 'string') {
+    estadoEmDisco[chave] = valor
+  } else if (mapaBulk && typeof mapaBulk === 'object' && !Array.isArray(mapaBulk)) {
+    for (const [k, v] of Object.entries(mapaBulk)) {
+      if (v === null || v === undefined) delete estadoEmDisco[k]
+      else estadoEmDisco[k] = typeof v === 'string' ? v : JSON.stringify(v)
+    }
+  } else {
+    let aplicou = false
+    for (const [k, v] of Object.entries(msg)) {
+      if (CHAVES_DADOS_LOCAIS.includes(k) || k.startsWith('jogo-idiomas:') || k.includes('memoria')) {
+        if (v === null || v === undefined) delete estadoEmDisco[k]
+        else estadoEmDisco[k] = typeof v === 'string' ? v : JSON.stringify(v)
+        aplicou = true
+      }
+    }
+    if (!aplicou) return
+  }
+
+  mkdirSync(dirname(arquivoDisco), { recursive: true })
+  writeFileSync(arquivoDisco, JSON.stringify(estadoEmDisco, null, 2) + '\n')
+}
+
+async function instalarContextoApple(ctx, {
+  origin,
+  plataforma,
+  perfil,
+  runtimeT1Integrado,
+  dadosIniciais,
+  aoMensagemBridge,
+  requisicoesExternas,
+}) {
+  // Bloqueia e falha qualquer requisição fora do loopback local sem adicionar overhead às cargas locais.
+  await ctx.route(
+    url => !url.href.startsWith(origin) && !url.href.startsWith('data:') && !url.href.startsWith('blob:') && !url.href.startsWith('about:'),
+    route => {
+      requisicoesExternas.push(route.request().url())
+      return route.abort('internetdisconnected')
+    },
+  )
+
+  await ctx.exposeFunction('__appleBridgeEnviar', payload => {
+    aoMensagemBridge(payload)
+  })
+
+  await ctx.addInitScript(({ plataforma, perfil, runtimeT1Integrado, dadosIniciais, chavesLocais }) => {
+    window.__JOGO_APP__ = {
+      plataforma,
+      platform: plataforma,
+      perfil,
+      profile: perfil,
+      nativo: true,
+      native: true,
+      versao: '1.0.0',
+      app: 'JogoIdiomas',
+    }
+    window.webkit = window.webkit || {}
+    window.webkit.messageHandlers = window.webkit.messageHandlers || {}
+    window.webkit.messageHandlers.jogoDadosLocais = {
+      postMessage(payload) {
+        try { window.__appleBridgeEnviar(payload) } catch { /* ok */ }
+      },
+    }
+    if (dadosIniciais && typeof dadosIniciais === 'object') {
+      window.__JOGO_DADOS_INICIAIS__ = dadosIniciais
+    }
+
+    // Monitoramento passivo de HTMLAudioElement para comprovar carga/reprodução offline sem erros.
+    window.__appleAudioLog = { tentativas: [], erros: [] }
+    const AudioOrig = window.Audio
+    window.Audio = function AudioMonitorado(src) {
+      const a = new AudioOrig(src)
+      const registro = { src: String(src ?? ''), loaded: false, played: false, error: null }
+      window.__appleAudioLog.tentativas.push(registro)
+      a.addEventListener('loadeddata', () => { registro.loaded = true })
+      a.addEventListener('canplay', () => { registro.loaded = true })
+      a.addEventListener('play', () => { registro.played = true })
+      a.addEventListener('error', () => {
+        const err = a.error ? `code=${a.error.code}` : 'erro-audio'
+        registro.error = err
+        window.__appleAudioLog.erros.push({ src: registro.src, error: err })
+      })
+      return a
+    }
+    window.Audio.prototype = AudioOrig.prototype
+
+    // Quando t1 (#657) já está integrado no bundle, NÃO instala nenhum shim: testa diretamente o código de t1.
+    // Quando t1 ainda não foi mesclado (execução paralela em t3), emula o WKUserScript de persistência do container WKWebView.
+    if (!runtimeT1Integrado) {
+      const permitidas = new Set(chavesLocais)
+      if (window.__JOGO_DADOS_INICIAIS__ && typeof window.__JOGO_DADOS_INICIAIS__ === 'object') {
+        for (const [k, v] of Object.entries(window.__JOGO_DADOS_INICIAIS__)) {
+          if (permitidas.has(k) && typeof v === 'string' && localStorage.getItem(k) === null) {
+            try { localStorage.setItem(k, v) } catch { /* ok */ }
+          }
+        }
+      }
+      const origSet = Storage.prototype.setItem
+      const origRemove = Storage.prototype.removeItem
+      Storage.prototype.setItem = function setItemEspelhado(k, v) {
+        origSet.call(this, k, v)
+        if (this === window.localStorage && permitidas.has(String(k))) {
+          window.webkit.messageHandlers.jogoDadosLocais.postMessage({ tipo: 'salvar', chave: String(k), valor: String(v) })
+        }
+      }
+      Storage.prototype.removeItem = function removeItemEspelhado(k) {
+        origRemove.call(this, k)
+        if (this === window.localStorage && permitidas.has(String(k))) {
+          window.webkit.messageHandlers.jogoDadosLocais.postMessage({ tipo: 'remover', chave: String(k) })
+        }
+      }
+    }
+  }, {
+    plataforma,
+    perfil,
+    runtimeT1Integrado,
+    dadosIniciais,
+    chavesLocais: CHAVES_DADOS_LOCAIS,
+  })
+}
+
+async function esperarTransicaoPronta(page, timeout = 180_000) {
+  await page.waitForFunction(() => {
+    const s = window.__fb?.transitionState?.()
+    return s && (s.estado === 'pronto' || s.estado === 'erro')
+  }, null, { timeout, polling: 250 })
+  return page.evaluate(() => window.__fb.transitionState())
+}
+
+async function esperarSeletorVisivel(page, selector, timeout = 90_000) {
+  await page.waitForFunction(sel => {
+    const el = document.querySelector(sel)
+    if (!el) return false
+    if (el.hidden || el.closest('[hidden]')) return false
+    const st = getComputedStyle(el)
+    return st.display !== 'none' && st.visibility !== 'hidden'
+  }, selector, { timeout, polling: 250 })
+}
+
+async function clicarSeletor(page, selector, { usarDomEmSoftware = false, timeout = 90_000 } = {}) {
+  if (!usarDomEmSoftware) {
+    await esperarSeletorVisivel(page, selector, timeout)
+    await page.locator(selector).first().click({ timeout: Math.min(timeout, 15_000) })
+    return
+  }
+  // Num único round-trip: aguarda visível + habilitado e dispara o clique DOM real sem esperar 2 frames extras do SwiftShader.
+  await page.waitForFunction(sel => {
+    const el = document.querySelector(sel)
+    if (!el || el.disabled || el.hidden || el.closest('[hidden]')) return false
+    const st = getComputedStyle(el)
+    if (st.display === 'none' || st.visibility === 'hidden') return false
+    el.click()
+    return true
+  }, selector, { timeout, polling: 250 })
+}
+
+async function preencherSeletor(page, selector, texto, { usarDomEmSoftware = false, timeout = 90_000 } = {}) {
+  if (!usarDomEmSoftware) {
+    await esperarSeletorVisivel(page, selector, timeout)
+    await page.locator(selector).first().fill(texto, { timeout: Math.min(timeout, 15_000) })
+    return
+  }
+  await page.waitForFunction(({ sel, val }) => {
+    const el = document.querySelector(sel)
+    if (!el || el.hidden || el.closest('[hidden]')) return false
+    el.focus()
+    el.value = val
+    el.dispatchEvent(new Event('input', { bubbles: true }))
+    el.dispatchEvent(new Event('change', { bubbles: true }))
+    return true
+  }, { sel: selector, val: texto }, { timeout, polling: 250 })
+}
+
+async function fecharPainelMissaoSeAberto(page, clickOpts) {
+  await page.evaluate(() => {
+    const el = document.querySelector('#missao')
+    if (!el || el.hidden) return
+    const btn = el.querySelector('[data-missao-action="close"]')
+    if (btn) btn.click()
+  })
+}
+
+async function lerEstadoJogo(page) {
+  return page.evaluate(() => {
+    const g = window.__fb?.game?.()
+    const v = window.__fb?.vocab?.()
+    const savedWords = Object.values(v?.entries ?? {}).filter(e => e.saved)
+    const rawMem = localStorage.getItem('freiburg-memoria-v1')
+    const mem = rawMem ? JSON.parse(rawMem) : null
+    return {
+      cityId: g?.city.id ?? null,
+      level: g?.state.level ?? null,
+      phase: g?.state.phase ?? null,
+      player: g ? { x: +g.state.player.x.toFixed(3), z: +g.state.player.z.toFixed(3) } : null,
+      flags: [...(g?.state.flags ?? [])],
+      savedVocabCount: savedWords.length,
+      savedVocabTerms: savedWords.map(e => `${e.lang}:${e.termo}`),
+      memCity: mem?.hero?.city ?? null,
+      memLevel: mem?.level ?? null,
+      hasConversaStorage: localStorage.getItem('jogo-idiomas:conversa') !== null,
+      appInfo: typeof window.__fb?.appInfo === 'function' ? window.__fb.appInfo() : null,
+      ehCelularDetectado: (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches)
+        || Math.min(window.innerWidth, window.innerHeight) < 700,
+      jogoApp: window.__JOGO_APP__ ?? null,
+    }
+  })
+}
+
+async function validarPerfil(browser, spec, { exigirT1 = false }) {
+  const t0 = Date.now()
+  if (!existsSync(join(spec.bundleDir, 'index.html'))) {
+    throw new Error(`Bundle ausente para ${spec.nome}: ${spec.bundleDir}. Rode npm run apple:pacote.`)
+  }
+  const runtimeT1Integrado = bundleTemRuntimeT1(spec.bundleDir)
+  if (exigirT1 && !runtimeT1Integrado) {
+    throw new Error(`--exigir-t1 ativo, mas o bundle de ${spec.nome} não contém o runtime de t1 (jogoDadosLocais/__JOGO_DADOS_INICIAIS__).`)
+  }
+
+  const appSupportDir = mkdtempSync(join(tmpdir(), `jogo-apple-support-${spec.nome}-`))
+  const arquivoDadosLocais = join(appSupportDir, 'dados-locais-v1.json')
+  const estadoEmDisco = {}
+  const srv = await criarServidorBundle(spec.bundleDir)
+
+  const pageErrors = []
+  const consoleErrors = []
+  let console503ApiEsperados = 0
+  const requisicoesExternas = []
+  const falhas = []
+  const passos = {}
+
+  const anexarListeners = page => {
+    page.on('pageerror', e => pageErrors.push(String(e)))
+    page.on('console', m => {
+      if (m.type() !== 'error') return
+      const txt = m.text()
+      if (/503\s*\(Service Unavailable\)|status of 503/.test(txt)) {
+        console503ApiEsperados++
+        return
+      }
+      if (/favicon\.ico/.test(txt)) return
+      consoleErrors.push(txt)
+    })
+  }
+
+  let ctx = null
+  try {
+    ctx = await browser.newContext(spec.contextOptions)
+    await instalarContextoApple(ctx, {
+      origin: srv.origin,
+      plataforma: spec.plataforma,
+      perfil: spec.perfil,
+      runtimeT1Integrado,
+      dadosIniciais: null,
+      aoMensagemBridge: msg => aplicarMensagemBridge(msg, estadoEmDisco, arquivoDadosLocais),
+      requisicoesExternas,
+    })
+
+    // 1) Primeira abertura limpa em Freiburg (rede desligada)
+    const page = await ctx.newPage()
+    anexarListeners(page)
+    await page.goto(srv.base)
+    const tr0 = await esperarTransicaoPronta(page)
+    console.log(`[${spec.nome}] 1/6 boot tr0=${tr0.estado} cidade=${tr0.cidade} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+    if (tr0.estado !== 'pronto') {
+      throw new Error(`Boot inicial de ${spec.nome} terminou em estado=${tr0.estado}`)
+    }
+    await page.waitForFunction(() => document.querySelector('#transicao')?.hidden === true, null, { timeout: 20_000, polling: 200 }).catch(() => {})
+    const gpuRenderer = await page.evaluate(() => {
+      const c = document.createElement('canvas').getContext('webgl')
+      const ext = c?.getExtension('WEBGL_debug_renderer_info')
+      return ext ? c.getParameter(ext.UNMASKED_RENDERER_WEBGL) : (c ? c.getParameter(c.RENDERER) : 'sem-webgl')
+    })
+    // Em WebGL por software (SwiftShader CPU no Linux), cada quadro leva 3-10s e comandos de input do
+    // compositor do Playwright podem bloquear indefinidamente; eventos DOM/Keyboard/Pointer exercitam
+    // exatamente os mesmos handlers do jogo sem travar o IPC do compositor.
+    const usarDomEmSoftware = /swiftshader|software|llvmpipe/i.test(String(gpuRenderer))
+    const clickOpts = { usarDomEmSoftware, timeout: 60_000 }
+    const inicioVisivel = await page.evaluate(() => {
+      const el = document.querySelector('#inicio')
+      return Boolean(el && !el.hidden)
+    })
+    const stBoot = await lerEstadoJogo(page)
+    const perfilLeveEfetivo = stBoot.appInfo?.perfilLeve ?? (stBoot.jogoApp?.perfil === 'leve' ? true : stBoot.ehCelularDetectado)
+
+    passos.aberturaLimpa = {
+      ok: tr0.estado === 'pronto' && tr0.cidade === 'freiburg' && inicioVisivel && perfilLeveEfetivo === spec.esperadoPerfilLeve,
+      estadoTransicao: tr0.estado,
+      cidade: tr0.cidade,
+      telaInicialVisivel: inicioVisivel,
+      perfilLeveEfetivo,
+      esperadoPerfilLeve: spec.esperadoPerfilLeve,
+      appInfoDisponivel: stBoot.appInfo !== null,
+      gpuRenderer,
+    }
+    if (!passos.aberturaLimpa.ok) falhas.push(`aberturaLimpa falhou: ${JSON.stringify(passos.aberturaLimpa)}`)
+
+    // 2) Entrar no jogo (tela inicial -> A1) e andar em Freiburg
+    await clicarSeletor(page, '#inicio .levels button[data-l="A1"]', clickOpts)
+    await page.waitForFunction(() => window.__fb?.game?.()?.state.phase === 'explorar', null, { timeout: 60_000, polling: 200 })
+    await fecharPainelMissaoSeAberto(page, clickOpts)
+    const antesAndar = await lerEstadoJogo(page)
+
+    if (spec.mobile) {
+      // Toque no chão do canvas no iPhone 13 -> aciona bindStreetPointer (src/render/input.ts -> view.pick -> setTarget)
+      const vp = page.viewportSize()
+      const candidatos = [
+        [0.5, 0.72],
+        [0.35, 0.66],
+        [0.65, 0.66],
+        [0.5, 0.58],
+        [0.45, 0.80],
+      ]
+      for (const [fx, fy] of candidatos) {
+        const cx = Math.round(vp.width * fx)
+        const cy = Math.round(vp.height * fy)
+        if (usarDomEmSoftware) {
+          await page.evaluate(({ x, y }) => {
+            const canvas = document.querySelector('#cena')
+            if (!canvas) return
+            const origCap = canvas.setPointerCapture
+            canvas.setPointerCapture = () => {}
+            try {
+              canvas.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, button: 0, clientX: x, clientY: y, pointerType: 'touch', bubbles: true }))
+              canvas.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, button: 0, clientX: x, clientY: y, pointerType: 'touch', bubbles: true }))
+            } finally {
+              canvas.setPointerCapture = origCap
+            }
+          }, { x: cx, y: cy })
+        } else {
+          await page.touchscreen.tap(cx, cy)
+        }
+        const temAlvo = await page.evaluate(() => Boolean(window.__fb?.game?.()?.state.target))
+        if (temAlvo) break
+      }
+      await page.waitForFunction(({ x0, z0 }) => {
+        const g = window.__fb?.game?.()
+        return Boolean(g && Math.hypot(g.state.player.x - x0, g.state.player.z - z0) > 0.4)
+      }, { x0: antesAndar.player.x, z0: antesAndar.player.z }, { timeout: 60_000, polling: 250 }).catch(() => {})
+    } else {
+      // Teclado WASD no desktop -> passa pelo listener addEventListener('keydown'/'keyup') de src/main.ts
+      for (const tecla of ['w', 'd', 's']) {
+        const f0 = await page.evaluate(() => window.__fb.frames)
+        if (usarDomEmSoftware) {
+          await page.evaluate(k => window.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: `Key${k.toUpperCase()}`, bubbles: true })), tecla)
+        } else {
+          await page.keyboard.down(tecla)
+        }
+        await page.waitForFunction(({ f0, x0, z0 }) => {
+          const g = window.__fb?.game?.()
+          if (!g) return false
+          return Math.hypot(g.state.player.x - x0, g.state.player.z - z0) > 0.4 || window.__fb.frames >= f0 + 5
+        }, { f0, x0: antesAndar.player.x, z0: antesAndar.player.z }, { timeout: 60_000, polling: 250 }).catch(() => {})
+        if (usarDomEmSoftware) {
+          await page.evaluate(k => window.dispatchEvent(new KeyboardEvent('keyup', { key: k, code: `Key${k.toUpperCase()}`, bubbles: true })), tecla)
+        } else {
+          await page.keyboard.up(tecla)
+        }
+        const agora = await lerEstadoJogo(page)
+        if (Math.hypot(agora.player.x - antesAndar.player.x, agora.player.z - antesAndar.player.z) > 0.35) break
+      }
+    }
+    const depoisAndar = await lerEstadoJogo(page)
+    const deslocamentoM = +Math.hypot(depoisAndar.player.x - antesAndar.player.x, depoisAndar.player.z - antesAndar.player.z).toFixed(2)
+    passos.entrarEAndar = {
+      ok: depoisAndar.level === 'A1' && deslocamentoM > 0.3,
+      nivel: depoisAndar.level,
+      metodo: spec.mobile ? 'toque-no-chao' : 'teclado-wasd',
+      posicaoAntes: antesAndar.player,
+      posicaoDepois: depoisAndar.player,
+      deslocamentoM,
+    }
+    console.log(`[${spec.nome}] 2/6 andar: ok=${passos.entrarEAndar.ok} deslocamento=${deslocamentoM}m em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+    if (!passos.entrarEAndar.ok) falhas.push(`entrarEAndar falhou: ${JSON.stringify(passos.entrarEAndar)}`)
+
+    // 3) Voz pré-gravada real offline (voz/manifest.json + hug-zjgggl.mp3 via diálogo da Frau Hug)
+    await page.evaluate(() => {
+      const g = window.__fb.game()
+      const hug = g.city.npcs.find(n => n.id === 'hug')
+      g.state.target = null
+      g.state.route = []
+      g.state.closedNear = null
+      g.state.player.x = hug.at.x
+      g.state.player.z = hug.at.z - 1.1
+    })
+    await page.waitForFunction(() => {
+      const g = window.__fb?.game?.()
+      if (!g) return false
+      if (g.state.phase === 'dialogo') return true
+      const acao = document.querySelector('#acao')
+      if (g.state.convite?.quem === 'hug' && acao && !acao.hidden) {
+        acao.click()
+        return true
+      }
+      return false
+    }, null, { timeout: 90_000, polling: 250 })
+    await esperarSeletorVisivel(page, '#dialogo:not([hidden])', 90_000)
+    await page.waitForFunction(() => (window.__appleAudioLog?.tentativas?.length ?? 0) > 0, null, { timeout: 30_000, polling: 200 }).catch(() => {})
+    const { textoDialogo, rangeProbe, audioLog } = await page.evaluate(async () => {
+      const r = await fetch('/jogo/voz/hug-zjgggl.mp3', { headers: { Range: 'bytes=0-1023' } })
+      const buf = await r.arrayBuffer()
+      return {
+        textoDialogo: document.querySelector('#dialogo')?.textContent ?? '',
+        rangeProbe: { status: r.status, contentRange: r.headers.get('content-range'), bytes: buf.byteLength },
+        audioLog: window.__appleAudioLog,
+      }
+    })
+    const hugServido = srv.stats.audiosServidos.filter(a => a.pathname.endsWith('/hug-zjgggl.mp3'))
+    const hugComBytes = hugServido.some(a => (a.status === 200 || a.status === 206) && a.bytes > 0)
+    const range206Ok = rangeProbe.status === 206 && rangeProbe.bytes === 1024
+
+    passos.falaPreGravada = {
+      ok: srv.stats.vozManifestStatus === 200
+        && Boolean(textoDialogo?.includes('Frau Hug'))
+        && hugComBytes
+        && range206Ok
+        && audioLog.erros.length === 0,
+      manifestoVozStatus: srv.stats.vozManifestStatus,
+      dialogoFrauHugAberto: Boolean(textoDialogo?.includes('Frau Hug')),
+      requisicoesMp3Hug: hugServido,
+      testeRange206: rangeProbe,
+      audioTentativas: audioLog.tentativas,
+      audioErros: audioLog.erros,
+    }
+    console.log(`[${spec.nome}] 3/6 voz: ok=${passos.falaPreGravada.ok} mp3Reqs=${hugServido.length} range206=${range206Ok} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+    if (!passos.falaPreGravada.ok) falhas.push(`falaPreGravada falhou: ${JSON.stringify(passos.falaPreGravada)}`)
+
+    // 4) Salvar palavra no vocabulário, progredir no diálogo e testar conversa livre offline (fallback local)
+    await clicarSeletor(page, '#dialogo:not([hidden]) .vocab-alvo', clickOpts)
+    await clicarSeletor(page, '#vocab-painel:not([hidden]) [data-vocab-action="save"]', clickOpts)
+    await clicarSeletor(page, '#vocab-painel:not([hidden]) [data-vocab-action="close"]', clickOpts)
+
+    // Escolhe a 1ª resposta da Frau Hug ("Ja, bitte!") -> grava flag `item:Brezel` e persiste memória.
+    await clicarSeletor(page, '#dialogo:not([hidden]) .escolha', clickOpts)
+    await page.waitForFunction(() => window.__fb?.game?.()?.state.flags.includes('item:Brezel'), null, { timeout: 60_000, polling: 250 })
+
+    // Sai do diálogo (Escape aciona o handler real de src/main.ts -> encerrarConversa) e abre conversa livre offline.
+    const abriuConversa = await page.evaluate(async () => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      return (await window.conversaLivre?.abrir('hug')) ?? false
+    })
+    await page.waitForFunction(() => document.querySelectorAll('#conversaLivre .cl-npc').length >= 1, null, { timeout: 60_000, polling: 250 })
+    await preencherSeletor(page, '#conversaLivre form.cl-form input[name="t"]', 'Hallo, eine Brezel bitte', clickOpts)
+    await clicarSeletor(page, '#conversaLivre form.cl-form button[type="submit"]', clickOpts)
+    await page.waitForFunction(() => document.querySelectorAll('#conversaLivre .cl-npc').length >= 2, null, { timeout: 60_000, polling: 250 })
+    const statusConversa = await page.evaluate(() => {
+      const st = document.querySelector('#conversaLivre .cl-status')?.textContent?.trim() ?? ''
+      document.querySelector('#conversaLivre .cl-fechar')?.click()
+      return st
+    })
+
+    const stDepoisProgresso = await lerEstadoJogo(page)
+    const dadosDiscoAgora = existsSync(arquivoDadosLocais) ? JSON.parse(readFileSync(arquivoDadosLocais, 'utf8')) : null
+    const temMemoriaEmDisco = Boolean(dadosDiscoAgora && typeof dadosDiscoAgora['freiburg-memoria-v1'] === 'string')
+
+    passos.progressoESaveOffline = {
+      ok: stDepoisProgresso.savedVocabCount >= 1
+        && stDepoisProgresso.flags.includes('item:Brezel')
+        && abriuConversa === true
+        && srv.stats.apiOffline503 >= 1
+        && /sem conexão|local|offline/i.test(statusConversa)
+        && stDepoisProgresso.hasConversaStorage
+        && temMemoriaEmDisco,
+      savedVocabCount: stDepoisProgresso.savedVocabCount,
+      savedVocabTerms: stDepoisProgresso.savedVocabTerms,
+      flags: stDepoisProgresso.flags,
+      conversaLivreOffline: {
+        abriu: abriuConversa,
+        api503Recebidos: srv.stats.apiOffline503,
+        status: statusConversa,
+      },
+      chavesEmDadosLocaisJson: dadosDiscoAgora ? Object.keys(dadosDiscoAgora).sort() : [],
+    }
+    console.log(`[${spec.nome}] 4/6 save/conversa: ok=${passos.progressoESaveOffline.ok} vocab=${stDepoisProgresso.savedVocabCount} api503=${srv.stats.apiOffline503} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+    if (!passos.progressoESaveOffline.ok) falhas.push(`progressoESaveOffline falhou: ${JSON.stringify(passos.progressoESaveOffline)}`)
+
+    // 5) Troca de cidade offline (Freiburg -> Strasbourg)
+    const viajou = await page.evaluate(() => window.__fb.travelTo('strasbourg'))
+    const trStras = await esperarTransicaoPronta(page)
+    await page.waitForFunction(() => document.querySelector('#transicao')?.hidden === true, null, { timeout: 20_000, polling: 200 }).catch(() => {})
+    await fecharPainelMissaoSeAberto(page, clickOpts)
+    const stStras = await lerEstadoJogo(page)
+    const dadosDiscoPosViagem = existsSync(arquivoDadosLocais) ? JSON.parse(readFileSync(arquivoDadosLocais, 'utf8')) : null
+    const memDiscoPosViagem = dadosDiscoPosViagem?.['freiburg-memoria-v1'] ? JSON.parse(dadosDiscoPosViagem['freiburg-memoria-v1']) : null
+
+    passos.trocaCidadeOffline = {
+      ok: viajou === true
+        && trStras.estado === 'pronto'
+        && stStras.cityId === 'strasbourg'
+        && stStras.memCity === 'strasbourg'
+        && memDiscoPosViagem?.hero?.city === 'strasbourg',
+      viajou,
+      estadoTransicao: trStras.estado,
+      cityId: stStras.cityId,
+      memCityLocalStorage: stStras.memCity,
+      memCityDisco: memDiscoPosViagem?.hero?.city ?? null,
+    }
+    console.log(`[${spec.nome}] 5/6 viagem strasbourg: ok=${passos.trocaCidadeOffline.ok} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+    if (!passos.trocaCidadeOffline.ok) falhas.push(`trocaCidadeOffline falhou: ${JSON.stringify(passos.trocaCidadeOffline)}`)
+
+    // 6A) Reabertura normal de sessão (fecha página, abre nova no mesmo BrowserContext sem ?cidade=)
+    await page.close()
+    const pageReabrirA = await ctx.newPage()
+    anexarListeners(pageReabrirA)
+    await pageReabrirA.goto(srv.base)
+    const trA = await esperarTransicaoPronta(pageReabrirA)
+    await pageReabrirA.waitForFunction(() => document.querySelector('#transicao')?.hidden === true, null, { timeout: 20_000, polling: 200 }).catch(() => {})
+    const inicioVisA = await pageReabrirA.evaluate(() => Boolean(document.querySelector('#inicio') && !document.querySelector('#inicio').hidden))
+    if (inicioVisA) {
+      await clicarSeletor(pageReabrirA, '#inicio [data-start-action="continue"], #inicio .levels button[data-l="A1"]', clickOpts)
+    }
+    await pageReabrirA.waitForFunction(() => window.__fb?.game?.()?.city.id === 'strasbourg', null, { timeout: 60_000, polling: 200 })
+    await fecharPainelMissaoSeAberto(pageReabrirA, clickOpts)
+    const stA = await lerEstadoJogo(pageReabrirA)
+    passos.reaberturaSessaoA = {
+      ok: trA.estado === 'pronto'
+        && stA.cityId === 'strasbourg'
+        && stA.level === 'A1'
+        && stA.savedVocabCount >= stDepoisProgresso.savedVocabCount,
+      cityId: stA.cityId,
+      level: stA.level,
+      savedVocabCount: stA.savedVocabCount,
+      savedVocabTerms: stA.savedVocabTerms,
+    }
+    console.log(`[${spec.nome}] 6A/6 reabertura sessao: ok=${passos.reaberturaSessaoA.ok} cidade=${stA.cityId} vocab=${stA.savedVocabCount} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+    if (!passos.reaberturaSessaoA.ok) falhas.push(`reaberturaSessaoA falhou: ${JSON.stringify(passos.reaberturaSessaoA)}`)
+
+    await pageReabrirA.close()
+    await ctx.close()
+    ctx = null
+
+    // 6B) Simulação de atualização do app (WebKit limpa localStorage, Application Support/dados-locais-v1.json permanece!)
+    const dadosDoDisco = JSON.parse(readFileSync(arquivoDadosLocais, 'utf8'))
+    const ctxB = await browser.newContext(spec.contextOptions)
+    ctx = ctxB
+    await instalarContextoApple(ctxB, {
+      origin: srv.origin,
+      plataforma: spec.plataforma,
+      perfil: spec.perfil,
+      runtimeT1Integrado,
+      dadosIniciais: dadosDoDisco,
+      aoMensagemBridge: msg => aplicarMensagemBridge(msg, estadoEmDisco, arquivoDadosLocais),
+      requisicoesExternas,
+    })
+    const pageReabrirB = await ctxB.newPage()
+    anexarListeners(pageReabrirB)
+    await pageReabrirB.goto(srv.base)
+    const trB = await esperarTransicaoPronta(pageReabrirB)
+    await pageReabrirB.waitForFunction(() => document.querySelector('#transicao')?.hidden === true, null, { timeout: 20_000, polling: 200 }).catch(() => {})
+    const inicioVisB = await pageReabrirB.evaluate(() => Boolean(document.querySelector('#inicio') && !document.querySelector('#inicio').hidden))
+    if (inicioVisB) {
+      await clicarSeletor(pageReabrirB, '#inicio [data-start-action="continue"], #inicio .levels button[data-l="A1"]', clickOpts)
+    }
+    await pageReabrirB.waitForFunction(() => window.__fb?.game?.()?.city.id === 'strasbourg', null, { timeout: 60_000, polling: 200 })
+    await fecharPainelMissaoSeAberto(pageReabrirB, clickOpts)
+    const stB = await lerEstadoJogo(pageReabrirB)
+    const freiburgProgressoPreservado = await pageReabrirB.evaluate(() => {
+      const mem = JSON.parse(localStorage.getItem('freiburg-memoria-v1') ?? '{}')
+      const worldFlags = mem?.world?.freiburg?.flags ?? []
+      const progFlags = mem?.progresso?.freiburg?.flags ?? []
+      return worldFlags.includes('item:Brezel') || progFlags.includes('item:Brezel')
+    })
+
+    passos.reaberturaPosAtualizacaoB = {
+      ok: trB.estado === 'pronto'
+        && stB.cityId === 'strasbourg'
+        && stB.level === 'A1'
+        && stB.savedVocabCount >= stDepoisProgresso.savedVocabCount
+        && stB.hasConversaStorage
+        && freiburgProgressoPreservado,
+      chavesHidratadasDoDisco: Object.keys(dadosDoDisco).sort(),
+      cityId: stB.cityId,
+      level: stB.level,
+      savedVocabCount: stB.savedVocabCount,
+      hasConversaStorage: stB.hasConversaStorage,
+      freiburgProgressoPreservado,
+    }
+    console.log(`[${spec.nome}] 6B/6 pos-atualizacao: ok=${passos.reaberturaPosAtualizacaoB.ok} cidade=${stB.cityId} vocab=${stB.savedVocabCount} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+    if (!passos.reaberturaPosAtualizacaoB.ok) falhas.push(`reaberturaPosAtualizacaoB falhou: ${JSON.stringify(passos.reaberturaPosAtualizacaoB)}`)
+
+    await pageReabrirB.close()
+  } finally {
+    if (ctx) await ctx.close().catch(() => {})
+    srv.server.close()
+    rmSync(appSupportDir, { recursive: true, force: true })
+  }
+
+  if (pageErrors.length > 0) falhas.push(`pageErrors (${pageErrors.length}): ${pageErrors.join(' | ')}`)
+  if (consoleErrors.length > 0) falhas.push(`consoleErrors (${consoleErrors.length}): ${consoleErrors.join(' | ')}`)
+  if (requisicoesExternas.length > 0) falhas.push(`requisicoesExternas (${requisicoesExternas.length}): ${requisicoesExternas.join(', ')}`)
+  if (srv.stats.status404.length > 0) falhas.push(`assets404 (${srv.stats.status404.length}): ${srv.stats.status404.join(', ')}`)
+
+  return {
+    nome: spec.nome,
+    plataforma: spec.plataforma,
+    perfil: spec.perfil,
+    bundleDir: spec.bundleRel,
+    runtimeT1Integrado,
+    modoCompatibilidadePreMergeT1: !runtimeT1Integrado,
+    duracaoMs: Date.now() - t0,
+    ok: falhas.length === 0,
+    falhas,
+    rede: {
+      requisicoesLocais: srv.stats.totalRequisicoes,
+      requisicoesExternas,
+      apiOffline503: srv.stats.apiOffline503,
+      console503ApiEsperados,
+      assets404: srv.stats.status404,
+    },
+    erros: {
+      pageErrors,
+      consoleErrors,
+    },
+    passos,
+  }
+}
+
+async function main() {
+  const args = process.argv.slice(2)
+  const saidaJson = args.includes('--json') ? args[args.indexOf('--json') + 1] : null
+  const filtroPerfil = args.includes('--perfil') ? args[args.indexOf('--perfil') + 1] : null
+  const exigirT1 = args.includes('--exigir-t1')
+  const macBundle = join(ROOT, 'dist-apple/macos/web')
+  const iosBundle = join(ROOT, 'dist-apple/ios/web')
+
+  const todosPerfis = [
+    {
+      nome: 'macos-desktop',
+      plataforma: 'macos',
+      perfil: 'desktop',
+      mobile: false,
+      esperadoPerfilLeve: false,
+      bundleDir: macBundle,
+      bundleRel: 'dist-apple/macos/web',
+      contextOptions: { viewport: { width: 800, height: 700 } },
+    },
+    {
+      nome: 'iphone-13-leve',
+      plataforma: 'ios',
+      perfil: 'leve',
+      mobile: true,
+      esperadoPerfilLeve: true,
+      bundleDir: iosBundle,
+      bundleRel: 'dist-apple/ios/web',
+      contextOptions: { ...devices['iPhone 13'] },
+    },
+  ]
+  const perfis = filtroPerfil
+    ? todosPerfis.filter(p => p.plataforma === filtroPerfil || p.nome === filtroPerfil)
+    : todosPerfis
+  if (perfis.length === 0) throw new Error(`Perfil inválido para --perfil: ${filtroPerfil}`)
+
+  const executablePath = resolveExecutable()
+  const browser = await chromium.launch({
+    ...(executablePath ? { executablePath } : {}),
+    args: ['--autoplay-policy=no-user-gesture-required'],
+  })
+
+  const resultados = []
+  try {
+    for (const spec of perfis) {
+      const r = await validarPerfil(browser, spec, { exigirT1 })
+      resultados.push(r)
+      console.log(
+        `${r.ok ? 'OK   ' : 'FALHA'} ${r.nome} (${(r.duracaoMs / 1000).toFixed(1)}s) ` +
+        `t1=${r.runtimeT1Integrado} ext=${r.rede.requisicoesExternas.length} ` +
+        `pageErr=${r.erros.pageErrors.length} api503=${r.rede.apiOffline503}`,
+      )
+      for (const f of r.falhas) console.error(`  - ${f}`)
+    }
+  } finally {
+    await browser.close()
+  }
+
+  const relatorio = {
+    versao: 1,
+    geradoEm: new Date().toISOString(),
+    ambiente: {
+      sistemaOperacional: process.platform,
+      navegador: 'Chromium headless (Playwright, WebGL por software no container Linux; zero capturas de tela)',
+    },
+    ok: resultados.every(r => r.ok),
+    perfis: resultados,
+  }
+
+  if (saidaJson) {
+    const absOut = resolve(ROOT, saidaJson)
+    mkdirSync(dirname(absOut), { recursive: true })
+    writeFileSync(absOut, JSON.stringify(relatorio, null, 2) + '\n')
+  }
+
+  process.exit(relatorio.ok ? 0 : 1)
+}
+
+main().catch(err => {
+  console.error(`ERRO validar-offline-apple: ${err instanceof Error ? err.stack || err.message : String(err)}`)
+  process.exit(1)
+})
