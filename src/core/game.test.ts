@@ -97,6 +97,60 @@ describe('aventura do barquinho', () => {
     expect(g.state.shown[0].de).toMatch(/Wie bitte/)
   })
 
+  it('ponte em português na cena: reformula no idioma da cidade sem erro, sem wie_bitte e sem contar domínio (#752)', () => {
+    const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 })
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    expect(g.state.phase).toBe('dialogo')
+    expect(g.state.nodeMistakes).toBe(0)
+    expect(g.state.stats.mistakes).toBe(0)
+
+    // Responder em português sobre algo doce reformula a opção correspondente no idioma da cidade
+    expect(sayFree(g, 'como eu peço algo doce?', 'escrita')).toBeNull()
+    expect(g.state.nodeMistakes).toBe(0)
+    expect(g.state.stats.mistakes).toBe(0)
+    expect(g.state.pontePt).toBe(true)
+    expect(g.state.shown[0].de).not.toMatch(/Wie bitte/i)
+    expect(g.state.shown[0].de).toContain('Süßes')
+    expect(g.state.shown[0].pt).toContain('alemão')
+
+    // Registra apenas exposição/apoio, nunca produção própria nem demonstração
+    expect(g.state.nodeAssists).toContain('glosa')
+    expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+    expect(g.state.profile.de.escrita.exposicao).toBeGreaterThan(0)
+    const evPonte = g.state.evidence.at(-1)!
+    expect(evPonte.producaoPropria).toBe(false)
+    expect(evPonte.assists).toContain('glosa')
+
+    // Repetir a frase sugerida pela ponte no turno seguinte ainda conta como apoio, não como domínio pleno
+    const res = sayFree(g, g.state.shown[0].de, 'escrita')
+    expect(res).not.toBeNull()
+    expect(g.state.pontePt).toBe(false)
+    expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+  })
+
+  it('ponte em português genérica funciona sem casar tradução e preserva erro para tentativa não casada no idioma alvo (#752)', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { now: 2000 })
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    const opcoes = visibleChoices(g).map(c => c.de)
+
+    // Pedido de ajuda genérico em português não conta erro e sugere uma das opções visíveis
+    expect(sayFree(g, 'não sei o que falar, me ajuda', 'fala')).toBeNull()
+    expect(g.state.nodeMistakes).toBe(0)
+    expect(g.state.stats.mistakes).toBe(0)
+    expect(g.state.pontePt).toBe(true)
+    expect(opcoes).toContain(g.state.shown[0].de)
+    expect(g.state.profile.de.fala.demonstrado).toBe(0)
+
+    // Tentativa no idioma alvo sem casamento mantém comportamento existente (erro + wie_bitte)
+    expect(sayFree(g, 'Ich möchte ein Fahrrad kaufen', 'escrita')).toBeNull()
+    expect(g.state.pontePt).toBe(false)
+    expect(g.state.nodeMistakes).toBe(1)
+    expect(g.state.stats.mistakes).toBe(1)
+    expect(g.state.shown[0].de).toMatch(/Wie bitte/)
+  })
+
   it('registra separado o que ouviu, entendeu e disse', () => {
     const s = play('A1', { perguntar: true })
     expect(s.lex['die Tüte'].heard).toBeGreaterThan(0)
