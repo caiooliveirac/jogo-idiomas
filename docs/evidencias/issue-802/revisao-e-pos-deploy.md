@@ -21,6 +21,8 @@ Números de triângulos de fallback são os medidos por t2 em [metricas-mobile-d
 
 As nove pranchas e as atribuições em `vault/arte/cidades/dublin/refs/*/escolha.json` foram entregues por t1; não foram abertas por IA. A [direção de arte de t1](dossie-visual-dublin.md) traz a lista das 40 fotos escolhidas e licenças. Comparar lado a lado as pranchas e os dois previews quando existirem; **não existe “depois” com GLBs**.
 
+O manifesto local regenerado contém 147 ativos, 115 variantes, **0 entradas de modelo Dublin**; 138,33 MB desktop → 53,84 MB mobile (-61,1%) para todo o acervo, não para os marcos. O chão Dublin está em 1024 px, 223.664 bytes, compartilhado pelos dois perfis. [Métricas e hashes](../issue-818/assets-mobile.txt).
+
 ### Achados e correções de QA
 
 - O status `glb-integrado` era derivado só de uma declaração, não de carga. Agora é `glb-declarado`; o fallback explicita bloqueio artístico. O teste verifica igualdade com slug canônico (não só booleano), crédito na linha do próprio arquivo, GLBs Dublin não órfãos e textura embutida quando existir modelo.
@@ -114,4 +116,4 @@ Abrir em janela/perfil isolado, sem conta, pois previews e produção no mesmo h
 
 ## Coordenação e fila
 
-[Metas Dublin](../issue-818/metas.txt): 6/11 metas; 0/8 marcos realistas, 0/12 variações do kit, 0/24 fachadas figurantes, 0/8 enfeites modelados, 7/8 missões, 3/3 interiores. Fila derivada: dublin-missoes-8, dublin-fachadas-8, dublin-marcos-2, dublin-kit-6, dublin-enfeites-3. Não iniciar outra geração nem duplicar tarefa de arte até que o executor autorizado resolva o bloqueio. Zonas da integração: cidade:dublin, motor, comum, livre (evidências); revisão restrita a Dublin, scripts do pipeline/gate comum, teste de gate motor e documentação. A skill continua dentro do teto; spec do vault está em [espelho #807](../issue-807/specs-producao-visual.md), sem sincronização remota comprovada. Handoff incorporado ao relatório; sem acesso ao GitHub/vault nesta execução, sem push, PR, merge ou publicação.
+[Metas Dublin](../issue-818/metas.txt): 6/11 metas; 0/8 marcos realistas, 0/12 variações do kit, 0/24 fachadas figurantes, 0/8 enfeites modelados, 7/8 missões, 3/3 interiores. Fila derivada: dublin-missoes-8, dublin-fachadas-8, dublin-marcos-2, dublin-kit-6, dublin-enfeites-3. Não iniciar outra geração nem duplicar tarefa de arte até que o executor autorizado resolva o bloqueio. [Zonas verificadas](../issue-818/zonas.txt) (comparação com origin/main e mission/802). Zonas da integração: cidade:dublin, motor, comum, livre (evidências); revisão restrita a Dublin, scripts do pipeline/gate comum, teste de gate motor e documentação. A skill continua dentro do teto; spec do vault está em [espelho #807](../issue-807/specs-producao-visual.md), sem sincronização remota comprovada. Handoff incorporado ao relatório; sem acesso ao GitHub/vault nesta execução, sem push, PR, merge ou publicação.

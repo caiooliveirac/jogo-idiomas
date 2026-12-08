@@ -1,0 +1,16 @@
+=== Integração completa vs origin/main ===
+comum: 8 arquivos
+.claude/skills/jogo-cidade-visual/SKILL.md, docs/oficina-visual.md, scripts/assets-mobile.mjs, scripts/validar-entrega.mjs, scripts/visual/integrar.mjs, scripts/visual/integrar.test.ts, scripts/visual/triangulos.mjs, scripts/visual/triangulos.test.ts
+livre: 61 arquivos
+cidade:dublin: 3 arquivos
+src/content/dublin-mapa.ts, src/core/dublin-mapa.test.ts, src/render/dublin-visual.test.ts
+motor: 6 arquivos
+src/core/casario.ts, src/core/pipeline-visual.test.ts, src/core/validar-entrega.test.ts, src/render/estacao.ts, src/render/irlanda.ts, src/render/scene.ts
+=== Revisão vs mission/802 ===
+livre: 8 arquivos
+comum: 5 arquivos
+scripts/assets-mobile.mjs, scripts/validar-entrega.mjs, scripts/visual/integrar.mjs, scripts/visual/integrar.test.ts, scripts/visual/triangulos.test.ts
+cidade:dublin: 3 arquivos
+src/content/dublin-mapa.ts, src/core/dublin-mapa.test.ts, src/render/dublin-visual.test.ts
+motor: 1 arquivos
+src/core/validar-entrega.test.ts

@@ -34,7 +34,7 @@
    "id": "trinity",
    "tipo": "marco",
    "nome": "Trinity College Dublin · Campanile and West Front",
-   "noMapa": "dublinMapa.buildings 'Trinity College · Campanile' (40,24) · recorte jogável",
+   "noMapa": "dublinMapa.boxes 'Trinity College · Campanile' (40,24) · recorte jogável",
    "busca": [
     "Campanile Trinity College Dublin",
     "Trinity College Dublin West Front",
@@ -72,7 +72,7 @@
    "id": "christchurch",
    "tipo": "marco",
    "nome": "Christ Church Cathedral, Dublin",
-   "noMapa": "dublinMapa.buildings 'Christ Church Cathedral' (-42,45) · recorte jogável",
+   "noMapa": "dublinMapa.boxes 'Christ Church Cathedral' (-42,45) · recorte jogável",
    "busca": [
     "Christ Church Cathedral Dublin exterior",
     "Christ Church Cathedral Dublin",
@@ -91,7 +91,7 @@
    "id": "castelo",
    "tipo": "marco",
    "nome": "Dublin Castle · Record Tower and Chapel Royal",
-   "noMapa": "dublinMapa.buildings 'Dublin Castle · Record Tower' (-42,22) · recorte jogável",
+   "noMapa": "dublinMapa.boxes 'Dublin Castle · Record Tower' (-42,22) · recorte jogável",
    "busca": [
     "Record Tower Dublin Castle",
     "Chapel Royal Dublin Castle Record Tower",

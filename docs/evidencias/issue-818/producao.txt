@@ -3,10 +3,10 @@ origin/main local: b470c696afc80fad16e11b9dc9df2a28f583459a
 Base integração: bfeaf5d330eab4d397e35f4da152bcf84694b9e6
 SHA em produção: b470c696afc80fad16e11b9dc9df2a28f583459a
 HTTP 200
-perfis-assets.json: HTTP/2 302 
-modelos/kaufhaus.glb: HTTP/2 302 
-modelos/dublin-hapenny-bridge.glb: HTTP/2 302 
-mobile/modelos/dublin-hapenny-bridge.glb: HTTP/2 302 
+perfis-assets.json: HTTP/2 302
+modelos/kaufhaus.glb: HTTP/2 302
+modelos/dublin-hapenny-bridge.glb: HTTP/2 302
+mobile/modelos/dublin-hapenny-bridge.glb: HTTP/2 302
 GLBs Dublin (branch): 0
 GLBs Dublin (origin/main): 0
 Créditos Dublin (branch): 0
