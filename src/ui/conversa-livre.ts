@@ -1,9 +1,10 @@
 // Painel da conversa livre: a fala livre é a interação principal. Cada fala do morador vem em três camadas
-// (original, romanização, português) que o jogador oculta à vontade; sugestões só sob "me ajuda a responder".
+// (original, romanização, português) que o jogador oculta à vontade; ajudas só sob "me ajuda a responder" (seis
+// ajudas distintas + ensaio privado) e no botão "Traduzir" junto ao campo (ui/conversa-livre-ajudas.ts, #724).
 // O aparelho só manda o turno; quem responde e guarda a memória é o servidor (conta). Sem rede, o modo local
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
 import { rtlAttr } from './direcao-texto.ts'
-import type { Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
+import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { processarTurno } from '../core/conversa/turno.ts'
 import type { Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
@@ -19,6 +20,10 @@ import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.t
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
 import { lerAmbienteApp } from './app-ambiente.ts'
 import { gravarDadoLocal, valorValido, type PonteDadosLocais } from './dados-locais.ts'
+import {
+  analisarRascunho, criarAjudasConversa, criarClienteAssistente, criarTocadorAssistente, lembrancasDoRegistro,
+  registradorAjudas, renderAjudasHtml, renderBotaoTraduzirHtml, type AcaoAjuda, type TomUI,
+} from './conversa-livre-ajudas.ts'
 
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas' as const
 const CHAVE_CONTINUA = 'jogo-idiomas:conversa-continua' as const
@@ -84,9 +89,10 @@ export interface ConsultaCidade {
   destacar?(h: GuideHighlight, opts: GuideHighlightOpts): void
 }
 
-/** Formulário da conversa livre: campo, 🎤 (idioma da cidade ou PT) e enviar. Função pura. */
+/** Formulário da conversa livre: campo, 🌐 Traduzir, 🎤 (idioma da cidade ou PT) e enviar. Função pura. */
 export function renderClFormHtml(lang: string, voz: { suportado: boolean; idioma: IdiomaVoz } = { suportado: true, idioma: 'alvo' }): string {
   return `<form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
+        ${renderBotaoTraduzirHtml()}
         ${renderVozHtml({ prefixo: 'cl', lang, idioma: voz.idioma, suportado: voz.suportado })}
         <button type="submit" class="alvo-toque" aria-label="enviar">➤</button></form>`
 }
@@ -110,11 +116,11 @@ export function renderFala(f: Fala, c: Camadas, lang: string): string {
 /** Camadas que começam visíveis: A1 vê tudo; A2+ só o original (o resto a um toque). */
 export const camadasPadrao = (nivel: Level): Camadas => (nivel === 'A1' ? { orig: true, rom: true, pt: true } : { orig: true, rom: false, pt: false })
 
-/** Rótulos e voz por idioma. Alfabeto latino (de, fr) não tem camada de romanização. */
-const ROTULO_ORIG: Record<string, string> = { ja: 'あ', zh: '汉', arz: 'ع', ar: 'ع', de: 'DE', fr: 'FR' }
+/** Rótulos e voz por idioma. Alfabeto latino (de, fr, en) não tem camada de romanização. */
+const ROTULO_ORIG: Record<string, string> = { ja: 'あ', zh: '汉', arz: 'ع', ar: 'ع', de: 'DE', fr: 'FR', en: 'EN' }
 const ROMANIZACAO_UI: Record<string, string> = { ja: 'romaji', zh: 'pinyin' }
-const PLACEHOLDER: Record<string, string> = { ja: 'japonês, romaji', zh: 'mandarim, pinyin', arz: 'árabe egípcio, transliteração', ar: 'árabe, transliteração', de: 'alemão', fr: 'francês' }
-const VOZ: Record<string, string> = { ja: 'ja-JP', zh: 'zh-CN', arz: 'ar-EG', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR' }
+const PLACEHOLDER: Record<string, string> = { ja: 'japonês, romaji', zh: 'mandarim, pinyin', arz: 'árabe egípcio, transliteração', ar: 'árabe, transliteração', de: 'alemão', fr: 'francês', en: 'inglês' }
+const VOZ: Record<string, string> = { ja: 'ja-JP', zh: 'zh-CN', arz: 'ar-EG', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR', en: 'en-IE' }
 export const temRomanizacao = (lang: string) => !ehLatino(lang)
 export const vozDe = (lang: string) => VOZ[lang] ?? 'ar-EG'
 export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'outro idioma'} ou português…`
@@ -198,7 +204,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         <button type="button" class="cl-fechar" aria-label="Sair da conversa (Esc)">✕</button></header>
       <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
-      <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
+      <div class="cl-ajudas" hidden></div>
+      <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn alvo-toque" aria-expanded="false">💡 Me ajuda a responder</button></div>
       ${renderClFormHtml(ficha.lang, { suportado: Boolean(fabricaVoz), idioma: vozEstado.idioma })}
       <p class="cl-status" role="status"></p>
       <div class="cl-cidade" hidden></div>`
@@ -214,11 +221,14 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const raiz = montar(ficha)
     const falas = raiz.querySelector('.cl-falas') as HTMLElement
     const status = raiz.querySelector('.cl-status') as HTMLElement
-    const input = raiz.querySelector('input') as HTMLInputElement
-    const sugEl = raiz.querySelector('.cl-sugestoes') as HTMLElement
+    const input = raiz.querySelector('form.cl-form input') as HTMLInputElement
+    const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
     let sugestoes: Fala[] = []
-    let ajudaAberta = false
     let ocupado = false
+    /** Contexto das ajudas: a última fala do morador e o histórico curto desta conversa. */
+    const conversaId = `c-${ficha.id}-${Date.now().toString(36)}`
+    let ultimaFala: Fala | null = null
+    const historico: { quem: 'jogador' | 'npc'; texto: string }[] = []
 
     const aplicarCamadas = () => {
       raiz.querySelectorAll<HTMLElement>('.cl-orig').forEach(e => { e.hidden = !camadas.orig })
@@ -275,8 +285,12 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.scrollTop = falas.scrollHeight
       if (camadas.orig) ouvir(r, rp.fala.map((_, i) => i), enviadoEm)
       sugestoes = rp.sugestoes
-      ajudaAberta = false
-      sugEl.hidden = true
+      if (rp.fala.length) {
+        const sep = ehLatino(ficha.lang) ? ' ' : ''
+        ultimaFala = { orig: rp.fala.map(x => x.orig).join(sep), rom: rp.fala.map(x => x.rom).filter(Boolean).join(' '), pt: rp.fala.map(x => x.pt).join(' ') }
+        historico.push({ quem: 'npc', texto: ultimaFala.orig })
+        if (historico.length > 8) historico.splice(0, historico.length - 8)
+      }
       status.textContent = r.metricas.origem === 'local' ? 'sem conexão: conversa local (fica guardada)' : ''
       const aviso = d.aoResultado(r, ficha, { entrada, canal: falado ? 'fala' : 'escrita' })
       if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p); falas.scrollTop = falas.scrollHeight }
@@ -285,22 +299,119 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
     // Modalidade real do turno: a frase que o 🎤 transcreveu foi falada; a digitada, escrita.
     let veioDaVoz = false
-    const pedido = (entrada: string, falado = false): PedidoTurno => ({
-      turno: novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
+    /** `concl`: o que as ajudas deixaram neste turno (id do turno, exposições e intenções consultadas). */
+    const pedido = (entrada: string, falado = false, concl?: { turno: string; ajudasDoTurno?: AjudasDoTurno }): PedidoTurno => ({
+      turno: concl?.turno ?? novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
       dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
-      camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
+      camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: sugestoesExpostas(concl?.ajudasDoTurno),
       ...(falado ? { canal: 'fala' as const } : {}),
+      ...(concl?.ajudasDoTurno ? { ajudasDoTurno: concl.ajudasDoTurno } : {}),
       enredo: d.enredo?.(ficha.id) ?? '', assuntos: d.assuntos?.(ficha.id) ?? [],
       // Som ligado: o servidor já adianta o áudio das falas enquanto a resposta viaja.
       ...(voz && !voz.mudo() && camadas.orig ? { voz: true } : {}),
     })
 
-    raiz.querySelector<HTMLButtonElement>('.cl-ajuda-btn')!.onclick = () => {
-      ajudaAberta = true
-      sugEl.innerHTML = sugestoes.map((s, i) => `<button type="button" data-s="${i}">${renderFala(s, { orig: true, rom: camadas.rom, pt: true }, ficha.lang)}</button>`).join('') || '<small>Escreva do seu jeito, em português se quiser.</small>'
-      sugEl.hidden = false
-      sugEl.querySelectorAll<HTMLButtonElement>('[data-s]').forEach(b => b.onclick = () => { input.value = sugestoes[Number(b.dataset.s)].orig; input.focus() })
+    /** Sugestões do morador que alguma ajuda pôs à vista neste turno (o servidor trata como apoio, não autonomia). */
+    const sugestoesExpostas = (a?: AjudasDoTurno): Fala[] => !a?.exposicoes.length ? [] : sugestoes.filter(sg =>
+      a.exposicoes.some(e => e.texto.length >= 2 && (sg.orig.includes(e.texto) || e.texto.includes(sg.orig))))
+
+    // 💡 Me ajuda a responder + 🌐 Traduzir: estado sem DOM no controlador; aqui só desenho e eventos.
+    const cliente = criarClienteAssistente({ fetch: f, api: API })
+    const tocador = criarTocadorAssistente({
+      buscar: (texto, finalidade) => cliente.voz(texto, finalidade, { cidade: ficha.cidade, npc: ficha.id, lang: ficha.lang }),
+      antesDeTocar: () => { voz?.destravar(); voz?.parar() },
+    })
+    const ajudasEl = raiz.querySelector('.cl-ajudas') as HTMLElement
+    const btnAjuda = raiz.querySelector<HTMLButtonElement>('.cl-ajuda-btn')!
+    const btnTraduzir = raiz.querySelector<HTMLButtonElement>('.cl-traduzir')
+    let chaveDestaque = ''
+    const desenharAjudas = () => {
+      const e = ajudas.estado()
+      const html = renderAjudasHtml(e, { lang: ficha.lang, nome: ficha.nome, rascunho: input.value })
+      ajudasEl.innerHTML = html
+      ajudasEl.hidden = !html
+      btnAjuda.setAttribute('aria-expanded', String(e.painel))
+      btnTraduzir?.setAttribute('aria-expanded', String(e.tradutor.aberto))
+      const a = analisarRascunho(input.value, ficha.lang)
+      chaveDestaque = `${a.estado}|${a.destaque}`
     }
+    const ajudas = criarAjudasConversa({
+      ficha, nivel: d.nivel, campo: input,
+      contexto: () => ({
+        conversa: conversaId, ultimaFala, historico: historico.slice(-8), sugestoes,
+        ...(d.missao(ficha.id) ? { missao: d.missao(ficha.id) } : {}),
+        lembrancas: lembrancasDoRegistro(conta.partida().registro.evidencias, ficha.lang, id => d.fichas[id]?.nome),
+      }),
+      pedir: p => cliente.pedir(p),
+      registro: registradorAjudas(conta),
+      // Só um toque explícito em "Enviar" chega aqui: o ensaio e a prévia nunca dão o turno ao morador sozinhos.
+      enviar: texto => { input.value = texto; formEl.requestSubmit() },
+      tocar: (texto, ritmoAudio, finalidade) => tocador.tocar(texto, ritmoAudio, finalidade),
+      fabricaVoz,
+      pararAudio: () => { vozCidadeCtrl?.parar(); vozFalaCtrl?.parar(); d.pararAudio?.(); tocador.parar(); voz?.parar() },
+      aoMudar: () => { if (aberta) desenharAjudas() },
+    })
+    btnAjuda.onclick = () => ajudas.alternarPainel()
+    input.addEventListener('input', () => {
+      if (!ajudas.estado().painel) return
+      const a = analisarRascunho(input.value, ficha.lang)
+      if (`${a.estado}|${a.destaque}` !== chaveDestaque) desenharAjudas()
+    })
+    const valorDe = (b: HTMLElement, sel: string) => b.closest('form, .cl-aj-resultado, .cl-tradutor')?.querySelector<HTMLInputElement>(sel)?.value ?? ''
+    raiz.addEventListener('click', ev => {
+      const b = (ev.target as Element | null)?.closest?.<HTMLElement>('[data-a]')
+      if (!b || !b.closest('.cl-ajudas, .cl-form') || (b as HTMLButtonElement).disabled) return
+      ev.preventDefault()
+      const i = Number(b.dataset.i ?? 0)
+      switch (b.dataset.a) {
+        case 'tr-alternar': {
+          ajudas.alternarTradutor()
+          if (ajudas.estado().tradutor.aberto) ajudasEl.querySelector<HTMLTextAreaElement>('.cl-tr-original')?.focus()
+          break
+        }
+        case 'tr-fechar': ajudas.fecharTradutor(); btnTraduzir?.focus(); break
+        case 'tr-traduzir': void ajudas.traduzir(); break
+        case 'tr-simplificar': void ajudas.simplificar(); break
+        case 'tr-ouvir': void ajudas.ouvirTraducao(); break
+        case 'tr-usar': ajudas.usarNoRascunho(); break
+        case 'tr-enviar': ajudas.enviarTraducao(); break
+        case 'tr-descartar': ajudas.descartarTraducao(); break
+        case 'acao': void ajudas.acionar(b.dataset.ajuda as AcaoAjuda | 'naturalidade'); break
+        case 'tom': void ajudas.ajustarTom(b.dataset.tom as TomUI); break
+        case 'ideia': ajudas.escolherIdeia(i); break
+        case 'autoral-ok': ajudas.ideiaAutoral(valorDe(b, 'input[name="autoral"]')); break
+        case 'palavra': ajudas.inserirPalavra(i); break
+        case 'comeco-continuar': ajudas.comecoContinuar(); break
+        case 'comeco-pista': void ajudas.comecoPista(); break
+        case 'comeco-inteira': void ajudas.comecoInteira(); break
+        case 'parecido-usar': ajudas.parecidoUsar(); break
+        case 'parecido-nova': void ajudas.aprenderNova(); break
+        case 'ensaio-normal': void ajudas.ensaioOuvir(1); break
+        case 'ensaio-devagar': void ajudas.ensaioOuvir(0.72); break
+        case 'ensaio-texto': ajudas.ensaioAlternarTexto(); break
+        case 'ensaio-gravar': ajudas.ensaioGravar(); break
+        case 'ensaio-repetir': ajudas.ensaioRepetir(); break
+        case 'ensaio-editar': ajudas.ensaioEditar(); break
+        case 'ensaio-enviar': ajudas.ensaioEnviar(); break
+        case 'natural-usar': ajudas.usarSugestaoNatural(); break
+      }
+    })
+    // Digitar no tradutor não redesenha nada (o foco e o cursor ficam onde estão).
+    ajudasEl.addEventListener('input', ev => {
+      const c = ev.target as HTMLTextAreaElement
+      if (c.dataset?.campo === 'tr-original') ajudas.definirOriginal(c.value)
+      else if (c.dataset?.campo === 'tr-editar') ajudas.editarPrevia(c.value)
+    })
+    ajudasEl.addEventListener('change', ev => {
+      const c = ev.target as HTMLSelectElement
+      if (c.dataset?.campo === 'tr-origem') void ajudas.definirOrigem(c.value)
+    })
+    ajudasEl.addEventListener('submit', ev => {
+      const fm = ev.target as HTMLFormElement
+      if (fm.dataset?.form !== 'autoral') return
+      ev.preventDefault()
+      ajudas.ideiaAutoral(fm.querySelector<HTMLInputElement>('input[name="autoral"]')?.value ?? '')
+    })
     raiz.querySelector('form')!.addEventListener('submit', async ev => {
       ev.preventDefault()
       const t = input.value.trim()
@@ -319,10 +430,12 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.append(meu)
       input.value = ''
       status.textContent = '…'
-      try { mostrar(await turno(pedido(t, falado)), t, falado, enviadoEm) } finally { ocupado = false; if (!continua) input.focus() }
+      // Fecha as ajudas do turno (desfechos, turno elegível) e manda o que ficou exposto junto com a fala.
+      const concl = ajudas.concluirTurno(t)
+      historico.push({ quem: 'jogador', texto: t })
+      try { mostrar(await turno(pedido(t, falado, concl)), t, falado, enviadoEm) } finally { ocupado = false; if (!continua) input.focus() }
     })
     // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
-    const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
     let vozCidadeCtrl: EntradaVoz | null = null
     const vozFala = ligarVozEm(formEl, 'cl', {
       fabrica: fabricaVoz,
@@ -415,6 +528,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     function fechar() {
       if (!aberta) return
       aberta = false
+      ajudas.pararGravacao()
+      tocador.parar()
       vozFala?.parar()
       vozCidadeCtrl?.parar()
       vozCidadeCtrl = null
@@ -422,7 +537,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       el?.remove(); el = null; d.aoFechar()
     }
     raiz.querySelector<HTMLButtonElement>('.cl-fechar')!.onclick = fechar
-    raiz.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); fechar() } })
+    // Esc fecha primeiro o tradutor, depois o painel de ajudas e só então a conversa.
+    raiz.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      const ea = ajudas.estado()
+      if (ea.tradutor.aberto) { ajudas.fecharTradutor(); btnTraduzir?.focus() }
+      else if (ea.painel) { ajudas.fecharPainel(); btnAjuda.focus() }
+      else fechar()
+    })
 
     status.textContent = '…'
     ocupado = true
