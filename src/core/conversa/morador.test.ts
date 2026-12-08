@@ -77,10 +77,13 @@ describe('pedagogia derivada pelo motor (nenhuma frase escrita por morador)', ()
     // id que não é objetivo do currículo não entra
     expect(adaptacaoPara(SEM_FRASES, {}, ITENS, { agora: T0, assuntos: ['de.can.nao-existe', 'de.lex.Kaffee'] }).objetivos).toEqual([])
 
-    // o jogador cumpre os dois objetivos sozinho: a pergunta passa a ser aberta
+    // o jogador cumpre os dois objetivos sozinho, um por turno (o motor aceita um por mensagem): a pergunta vira aberta
     const m = modeloFalso([PEDIR, CUMPRIMENTAR])
     await processarTurno(p, ped('t-mor-00001', ''), deps(m.modelo))
-    await processarTurno(p, ped('t-mor-00002', 'Schwarz, bitte'), deps(m.modelo, T0 + 60_000))
+    const um = await processarTurno(p, ped('t-mor-00002', 'Schwarz, bitte'), deps(m.modelo, T0 + 60_000))
+    expect(um.evidencias.filter(e => e.juiz === 'modelo' && e.item.includes('.can.')).map(e => e.item)).toEqual([PEDIR])
+    expect(montarContexto(p, SEM_FRASES, ped('x', ''), deps(async () => null)).adaptacao!.pergunta).toMatchObject({ objetivo: CUMPRIMENTAR, estilo: 'fechada' })
+    await processarTurno(p, ped('t-mor-00003', 'Einen schönen Abend noch'), deps(modeloFalso([CUMPRIMENTAR]).modelo, T0 + 120_000))
     const depois = montarContexto(p, SEM_FRASES, ped('x', ''), deps(async () => null))
     expect(depois.adaptacao!.pergunta).toMatchObject({ estilo: 'aberta' })
     expect(contextoCurto(depois)).toMatch(/pergunta ABERTA, com as suas palavras \(ele já faz isso sozinho\)/)
@@ -101,6 +104,9 @@ describe('intenção julgada pelo modelo, forma pelo motor', () => {
     expect(doJogador.map(e => e.item)).toEqual([PEDIR, 'x:de:schwarz bitte'])
     expect(doJogador[0]).toMatchObject({ modo: 'autonoma', juiz: 'modelo', objetivo: PEDIR, resolveu: true, canal: 'escrita' })
     expect(doJogador[1]).toMatchObject({ rotulo: 'Schwarz, bitte', pt: 'pediu café sem leite', objetivo: PEDIR, juiz: 'modelo' })
+    // frase inteira de conversa cumpre o objetivo, mas não entra no repertório como expressão
+    const longa = await processarTurno(partidaVazia(), ped('t-jul-00003', 'Ich möchte gern einen Kaffee ganz ohne alles'), deps(modeloFalso([PEDIR], { fala: [{ orig: 'Gern!', rom: '', pt: 'Claro!' }] }).modelo, T0))
+    expect(longa.evidencias.some(e => e.item.startsWith('x:'))).toBe(false)
     // nenhuma palavra ou construção ganhou evidência de produção por causa do julgamento
     expect(doJogador.some(e => /\.(lex|gram|voc)\./.test(e.item))).toBe(false)
     expect(p.registro.indice!.de[PEDIR].n).toEqual([expect.any(Number), 0, 1, 0])
@@ -146,7 +152,7 @@ describe('enredo como dado no contexto', () => {
     g.state.flags.push(primeiro.done!)
     const depois = enredoDoMorador(g, 'nico')
     expect(depois).toContain(`1 de ${caps.length}`)
-    expect(depois).toMatch(/Cenas vividas \(o que ele disse nelas\): «[^»]+»/)
+    expect(depois).toMatch(/Cenas vividas \(o que este morador disse nelas\): «[^»]+»/)
     expect(depois.length).toBeLessThanOrEqual(380)
     expect(enredoDoMorador(g, 'ninguem')).toBe('')
     // chega ao contexto do turno como fato do jogo, e o modelo recebe

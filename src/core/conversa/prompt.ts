@@ -7,7 +7,7 @@ import type { Contexto, Ficha } from './tipos.ts'
 import { IDIOMAS_CONVERSA } from './idiomas/index.ts'
 import type { Dicas } from './idiomas/tipo.ts'
 
-export const REGRAS_VERSAO = 'conversa-2026.12.12'
+export const REGRAS_VERSAO = 'conversa-2026.12.13'
 
 /** Trechos das regras que dependem do idioma: cada idioma em idiomas/<lang>.ts. Sem `dicas` = o texto original
  *  (escrito para o japonês), igual para ja/ar. */
@@ -89,7 +89,7 @@ Responda só com o JSON pedido. Comece por "analise": 1 a 3 frases em português
 - "improvisos": 0 a 2 detalhes do seu dia que você inventou e alguém poderia lembrar.
 - "assunto": o tema da conversa agora, em 1 a 4 palavras em português.
 - "acao": "nenhuma", "oferecer_item" (com "item") ou "despedir" (quando a conversa terminou de verdade). "item": id ou "".
-- "resolveu": ids dos "Objetivos" do contexto que a mensagem DELE cumpriu agora, no idioma da cidade, mesmo com outras palavras ou com erro que não impede entender (ex.: pediu a bebida de um jeito que você atenderia). Só ids que estão no contexto; pedido em português, tentativa que você não entendeu ou simples "sim" não contam. Na dúvida, [].
+- "resolveu": no máximo UM id dos "Objetivos" do contexto: o ato de fala que a mensagem DELE acabou de cumprir no idioma da cidade (pediu, perguntou o preço, cumprimentou, deu a instrução), mesmo com outras palavras ou com erro que não impede entender. Não marque por assunto parecido, nem porque a conversa é sobre aquilo, nem por pedido em português, tentativa que você não entendeu ou simples "sim". Na dúvida, [].
 Forma exata (todas as chaves sempre presentes): {"analise":"","fala":[{"orig":"","rom":"","pt":""}],"sentido":"","entendeu":true,"reformulacao":[],"correcao":[],"ensino":[],"sugestoes":[],"lembrar":[],"mencionadas":[],"cumpridas":[],"apelido":"","improvisos":[],"assunto":"","acao":"nenhuma","item":"","resolveu":[]}
 
 ${IDIOMAS_CONVERSA[lang]?.exemplos ?? ''}`

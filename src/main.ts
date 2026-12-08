@@ -61,6 +61,7 @@ import './ui/progresso.css'
 import { langDisplayName } from './ui/direcao-texto.ts'
 import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
 import { enredoDoMorador } from './core/conversa/enredo.ts'
+import { fecharCenaPelaConversa } from './core/conversa/cena.ts'
 import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, onAudioMute, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
@@ -819,13 +820,19 @@ const novaConversa = (id: string) => {
     enredo: npc => (ref.current ? enredoDoMorador(ref.current, npc) : ''),
     assuntos: npc => ref.current?.city.npcs.find(n => n.id === npc)?.curriculo?.filter(id => id.includes('.can.')) ?? [],
     revisar: lang => ref.current ? revisarHoje(ref.current, lang, Date.now()) : [],
-    aoResultado: (r, ficha) => {
+    aoResultado: (r, ficha, turno) => {
       const g = ref.current
       if (!g) return
       aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
+      // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
+      // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
+      // o passo pago da cena acontece sem cobrar nem entregar de novo.
       aplicarVenda(g, r, ficha.nome)
+      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda) }) : null
       aplicarErros(g, r, Date.now())
       saveState(g)
+      if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
+      return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
     },
     aoFechar: () => saveState(ref.current),
     pararAudio: () => stopAudio(),
