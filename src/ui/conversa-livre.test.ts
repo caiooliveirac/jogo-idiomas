@@ -124,7 +124,7 @@ describe('painel ⏱️ Teste (#678)', () => {
     expect(t.lista()).toHaveLength(2)
     expect(t.lista()[0].opusMs).toBe(600)
     const r = t.relatorio('iPhone')
-    expect(r).toContain('fim→som 1234 ms (bytes 1180)')
+    expect(r).toContain('fim→som estimado 1234 ms (bytes 1180)')
     expect(r).toContain('INTERROMPIDO: início→corte 205 ms, 2 balão(ões) cortado(s)')
     expect(r).toContain('"parteCortadaRegistradaComoOuvida": false')
   })

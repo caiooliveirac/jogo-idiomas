@@ -1,21 +1,19 @@
 // Cliente TTS da conversa livre (ElevenLabs `eleven_v4_turbo` via /stream).
 // Roda EXCLUSIVAMENTE no servidor: `xi-api-key` nunca sai daqui. Cache LRU em memória + disco opcional
-// (DADOS/voz-cache e DADOS/voz-amostras, fora de public/voz), prefetch em voo deduplicado, AbortSignal e teto diário.
+// (DADOS/voz-cache e DADOS/voz-amostras, fora de public/voz), requisições em voo deduplicadas, AbortSignal e teto diário.
 import { createHash, randomBytes } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { MODELO_TTS_CONVERSA } from './voz-compat.ts'
 
-export type OrigemCacheTts = 'hit' | 'prefetch' | 'miss'
+export type OrigemCacheTts = 'hit' | 'miss'
 
 export interface PedidoTts {
   texto: string
   voiceId: string
   modelo?: string
   languageCode?: string
-  /** Chave do prefetch (ex.: `${conta}:${turno}:0`). */
-  chavePrefetch?: string
   /** Amostra oficial do catálogo: persiste em `dirAmostras` (DADOS/voz-amostras/). */
   amostra?: boolean
   chaveAmostra?: string
@@ -35,8 +33,6 @@ export interface ResultadoTts {
 export interface ServicoTts {
   readonly modelo: string
   sintetizar(ped: PedidoTts): Promise<ResultadoTts>
-  preAquecer?(ped: Omit<PedidoTts, 'signal'>): void
-  cancelarPrefetch?(chavePrefetch: string): void
 }
 
 export interface ConfigTts {
@@ -50,7 +46,6 @@ export interface ConfigTts {
   maxBytesMemoria?: number
   maxCharsDia?: number
   charsIniciaisHoje?: number
-  prefetchTtlMs?: number
   agora?: () => number
   registrar?: (linha: Record<string, unknown>) => void
   fetchImpl?: typeof fetch
@@ -70,9 +65,7 @@ interface EntradaVoo {
   ac: AbortController
   promise: Promise<{ audio: Buffer; ttfbMs: number; totalMs: number }>
   leitores: number
-  prefetch: boolean
   concluido?: { audio: Buffer; ttfbMs: number; totalMs: number }
-  timer?: ReturnType<typeof setTimeout>
 }
 
 const VOICE_ID_RE = /^[A-Za-z0-9_-]{6,80}$/
@@ -131,17 +124,19 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
   const maxItens = Math.max(8, cfg.maxItensMemoria ?? 128)
   const maxBytes = Math.max(256 * 1024, cfg.maxBytesMemoria ?? 16 * 1024 * 1024)
   const maxCharsDia = Math.max(0, cfg.maxCharsDia ?? 100_000)
-  const prefetchTtlMs = Math.max(1000, cfg.prefetchTtlMs ?? 30_000)
   const agora = cfg.agora ?? Date.now
   const registrar = cfg.registrar ?? (() => undefined)
   const fetchImpl = cfg.fetchImpl ?? fetch
 
   const hoje = () => new Date(agora()).toISOString().slice(0, 10)
   const cota = { dia: hoje(), chars: Math.max(0, cfg.charsIniciaisHoje ?? 0) }
+  let reservados = 0
   const podeGastar = (chars: number) => {
     const d = hoje()
     if (cota.dia !== d) { cota.dia = d; cota.chars = 0 }
-    return cota.chars + chars <= maxCharsDia
+    if (cota.chars + reservados + chars > maxCharsDia) return false
+    reservados += chars
+    return true
   }
   const registrarGasto = (chars: number) => {
     const d = hoje()
@@ -175,7 +170,6 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
   }
 
   const emVoo = new Map<string, EntradaVoo>()
-  const prefetches = new Map<string, EntradaVoo>()
 
   function hashPedido(modelo: string, voiceId: string, languageCode: string | undefined, texto: string): string {
     return createHash('sha256')
@@ -209,6 +203,7 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
     signal: AbortSignal,
   ): Promise<{ audio: Buffer; ttfbMs: number; totalMs: number }> {
     if (!VOICE_ID_RE.test(ped.voiceId)) throw new ErroTts('invalido', 'voiceId inválido')
+    if (signal.aborted) throw erroAborto()
     if (!podeGastar(ped.texto.length)) {
       registrar({ tipo: 'tts', voiceId: ped.voiceId, modelo: ped.modelo, chars: ped.texto.length, erro: 'teto-diario', ok: false })
       throw new ErroTts('teto-diario', 'teto diário de caracteres TTS atingido')
@@ -249,7 +244,7 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
               await reader.cancel().catch(() => undefined)
               throw erroAborto()
             }
-            const { done, value } = await reader.read()
+            const { done, value } = await esperarComSinal(reader.read(), signal)
             if (done) break
             if (value && value.byteLength > 0) {
               if (ttfbMs < 0) ttfbMs = Math.max(0, agora() - t0)
@@ -257,6 +252,7 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
             }
           }
         } finally {
+          if (signal.aborted) void reader.cancel().catch(() => undefined)
           reader.releaseLock()
         }
       } else {
@@ -267,6 +263,7 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
         }
       }
 
+      if (signal.aborted) throw erroAborto()
       const totalMs = Math.max(0, agora() - t0)
       if (ttfbMs < 0) ttfbMs = totalMs
       const audio = Buffer.concat(partes)
@@ -298,68 +295,28 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
       }
       registrar({ tipo: 'tts', voiceId: ped.voiceId, modelo: ped.modelo, chars: ped.texto.length, erro: String(e).slice(0, 160), totalMs: Math.max(0, agora() - t0), ok: false })
       throw new ErroTts('provedor', 'falha ao chamar TTS')
-    }
+    } finally { reservados -= ped.texto.length }
   }
 
   function iniciarVoo(
     hashKey: string,
-    ped: { texto: string; voiceId: string; modelo: string; languageCode?: string; amostra?: boolean; chaveAmostra?: string; chavePrefetch?: string },
-    ehPrefetch: boolean,
+    ped: { texto: string; voiceId: string; modelo: string; languageCode?: string; amostra?: boolean; chaveAmostra?: string },
   ): EntradaVoo {
     const existente = emVoo.get(hashKey)
-    if (existente) {
-      if (ehPrefetch && ped.chavePrefetch && !prefetches.has(ped.chavePrefetch)) {
-        prefetches.set(ped.chavePrefetch, existente)
-      }
-      return existente
-    }
-
+    if (existente && !existente.ac.signal.aborted) return existente
     const ac = new AbortController()
-    const entrada: EntradaVoo = {
-      hashKey,
-      ac,
-      promise: null as unknown as EntradaVoo['promise'],
-      leitores: 0,
-      prefetch: ehPrefetch,
-    }
-
-    const p = chamarElevenLabs(ped, ac.signal).then(res => {
+    const entrada: EntradaVoo = { hashKey, ac, promise: null as unknown as EntradaVoo['promise'], leitores: 0 }
+    const remover = () => { if (emVoo.get(hashKey) === entrada) emVoo.delete(hashKey) }
+    entrada.promise = chamarElevenLabs(ped, ac.signal).then(res => {
       gravarLru(hashKey, res.audio)
       const disco = caminhoDisco(hashKey, ped)
-      if (disco) {
-        void gravarAtomico(disco.dir, disco.nome, res.audio).catch(() => undefined)
-      }
+      if (disco) void gravarAtomico(disco.dir, disco.nome, res.audio).catch(() => undefined)
       entrada.concluido = res
-      emVoo.delete(hashKey)
+      remover()
       return res
-    }, err => {
-      emVoo.delete(hashKey)
-      if (ped.chavePrefetch && prefetches.get(ped.chavePrefetch) === entrada) {
-        prefetches.delete(ped.chavePrefetch)
-      }
-      throw err
-    })
-    // Evita unhandledRejection quando prefetch falha sem consumidor ativo.
-    p.catch(() => undefined)
-    entrada.promise = p
+    }, err => { remover(); throw err })
+    entrada.promise.catch(() => undefined)
     emVoo.set(hashKey, entrada)
-
-    if (ehPrefetch && ped.chavePrefetch) {
-      while (prefetches.size >= 32) {
-        const maisAntigo = prefetches.keys().next().value as string | undefined
-        if (!maisAntigo) break
-        const e = prefetches.get(maisAntigo)!
-        prefetches.delete(maisAntigo)
-        if (e.timer) clearTimeout(e.timer)
-        if (e.leitores === 0 && !e.concluido) e.ac.abort()
-      }
-      prefetches.set(ped.chavePrefetch, entrada)
-      entrada.timer = setTimeout(() => {
-        if (prefetches.get(ped.chavePrefetch!) === entrada) prefetches.delete(ped.chavePrefetch!)
-        if (entrada.leitores === 0 && !entrada.concluido) entrada.ac.abort()
-      }, prefetchTtlMs)
-      entrada.timer.unref?.()
-    }
     return entrada
   }
 
@@ -368,7 +325,7 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
       return {
         audio: entrada.concluido.audio,
         contentType: 'audio/mpeg',
-        ttfbMs: cache === 'prefetch' ? 0 : entrada.concluido.ttfbMs,
+        ttfbMs: entrada.concluido.ttfbMs,
         totalMs: entrada.concluido.totalMs,
         cache,
         voiceId,
@@ -376,10 +333,6 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
       }
     }
     entrada.leitores++
-    const aoAbortar = () => {
-      if (entrada.leitores <= 1 && !entrada.concluido) entrada.ac.abort()
-    }
-    signal?.addEventListener('abort', aoAbortar, { once: true })
     try {
       const res = await esperarComSinal(entrada.promise, signal)
       return {
@@ -395,32 +348,14 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
       if (ehAborto(e, signal)) throw new ErroTts('abortado', 'síntese cancelada')
       throw e
     } finally {
-      signal?.removeEventListener('abort', aoAbortar)
       entrada.leitores = Math.max(0, entrada.leitores - 1)
+      // Dois leitores cancelando no mesmo tick também devem cancelar o último voo.
+      if (entrada.leitores === 0 && !entrada.concluido) entrada.ac.abort()
     }
   }
 
   return {
     modelo: modeloPadrao,
-
-    preAquecer(ped) {
-      const texto = ped.texto.trim()
-      const modelo = ped.modelo ?? modeloPadrao
-      if (!texto || !VOICE_ID_RE.test(ped.voiceId)) return
-      const hashKey = hashPedido(modelo, ped.voiceId, ped.languageCode, texto)
-      if (lru.has(hashKey)) return
-      const disco = caminhoDisco(hashKey, ped)
-      if (disco && existsSync(join(disco.dir, disco.nome))) return
-      iniciarVoo(hashKey, { ...ped, texto, modelo }, true)
-    },
-
-    cancelarPrefetch(chavePrefetch) {
-      const e = prefetches.get(chavePrefetch)
-      if (!e) return
-      prefetches.delete(chavePrefetch)
-      if (e.timer) clearTimeout(e.timer)
-      if (e.leitores === 0 && !e.concluido) e.ac.abort()
-    },
 
     async sintetizar(ped) {
       if (ped.signal?.aborted) throw new ErroTts('abortado', 'síntese cancelada')
@@ -429,36 +364,27 @@ export function criarServicoTts(cfg: ConfigTts): ServicoTts {
       const modelo = ped.modelo ?? modeloPadrao
       const hashKey = hashPedido(modelo, ped.voiceId, ped.languageCode, texto)
 
-      // 1. Prefetch correspondente ao turno (em voo ou recém concluído).
-      if (ped.chavePrefetch) {
-        const pre = prefetches.get(ped.chavePrefetch)
-        if (pre && pre.hashKey === hashKey) {
-          prefetches.delete(ped.chavePrefetch)
-          if (pre.timer) clearTimeout(pre.timer)
-          return await consumirVoo(pre, ped.voiceId, modelo, 'prefetch', ped.signal)
-        }
-      }
-
-      // 2. Cache LRU em memória.
+      // 1. Cache LRU em memória.
       const emMem = lerLru(hashKey)
       if (emMem) {
         return { audio: emMem, contentType: 'audio/mpeg', ttfbMs: 0, totalMs: 0, cache: 'hit', voiceId: ped.voiceId, modelo }
       }
 
-      // 3. Cache persistente em disco (voz-cache ou voz-amostras).
+      // 2. Cache persistente em disco (voz-cache ou voz-amostras).
       const emDisco = await lerDisco(hashKey, ped)
       if (emDisco) {
         gravarLru(hashKey, emDisco)
         return { audio: emDisco, contentType: 'audio/mpeg', ttfbMs: 0, totalMs: 0, cache: 'hit', voiceId: ped.voiceId, modelo }
       }
 
-      // 4. Deduplicação em voo (mesma fala/voz/modelo) ou chamada nova ao ElevenLabs /stream.
+      if (ped.signal?.aborted) throw new ErroTts('abortado', 'síntese cancelada')
+      // 3. Deduplicação em voo (mesma fala/voz/modelo) ou chamada nova ao ElevenLabs /stream.
       const existente = emVoo.get(hashKey)
-      if (existente) {
-        return await consumirVoo(existente, ped.voiceId, modelo, existente.prefetch ? 'prefetch' : 'miss', ped.signal)
+      if (existente && !existente.ac.signal.aborted) {
+        return await consumirVoo(existente, ped.voiceId, modelo, 'miss', ped.signal)
       }
 
-      const novo = iniciarVoo(hashKey, { ...ped, texto, modelo }, false)
+      const novo = iniciarVoo(hashKey, { ...ped, texto, modelo })
       return await consumirVoo(novo, ped.voiceId, modelo, 'miss', ped.signal)
     },
   }

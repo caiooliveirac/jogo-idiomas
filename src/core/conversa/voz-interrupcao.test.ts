@@ -137,7 +137,8 @@ describe('escuta honesta e interrupção real pela fala', () => {
     expect(acharItens('de', ITENS, textoUltimas)).not.toContain('de.lex.Boot')
     expect(acharItens('de', ITENS, textoUltimas)).not.toContain('de.lex.Brezel')
     expect(acharItens('de', ITENS, textoUltimas)).not.toContain('de.lex.Kaffee')
-    expect(m.ultimasFalas).toEqual([{ orig: 'Hallo!', rom: '', pt: '' }])
+    expect(m.ultimasFalas).toEqual([])
+    expect(m.recentes.at(-1)).toEqual({ quem: 'npc', texto: 'Hallo!' })
 
     // Tentativa tardia de registrar balões seguintes da fila (1 e 2) após o corte é bloqueada
     const tardio = registrarEscutaTurno(

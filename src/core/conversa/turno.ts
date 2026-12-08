@@ -43,6 +43,7 @@ export interface TurnoGuardado {
   modoVoz?: boolean
   escutasRegistradas?: number[]
   escutaCortada?: boolean
+  trechoOuvido?: string
 }
 
 /** O que a conta guarda da partida (o servidor persiste; o aparelho espelha). */
@@ -95,10 +96,17 @@ export function tempoDesde(antes: number, agora: number): string {
   return d <= 1 ? 'ontem' : `há ${d} dias`
 }
 
+/** Trecho aproximado é só contexto; deve ser prefixo da fala original validada. */
+function prefixoOuvido(fala: Fala | undefined, trecho: unknown): string {
+  const t = typeof trecho === 'string' ? trecho.trim().slice(0, 200) : ''
+  return t && fala?.orig.startsWith(t) && t !== fala.orig ? t : ''
+}
+
 function falasOuvidasNaInterrupcao(ant: TurnoGuardado, int: NonNullable<PedidoTurno['interrompeu']>): Fala[] {
   const falas = ant.resultado.resposta.fala
-  const n = Math.max(0, Math.min(Math.floor(Number.isFinite(int.falasOuvidas) ? int.falasOuvidas : 0), falas.length))
-  const trecho = typeof int.trechoOuvido === 'string' ? int.trechoOuvido.trim().slice(0, 200) : ''
+  const n = ant.escutaCortada ? (ant.escutasRegistradas?.length ?? 0)
+    : Math.max(0, Math.min(Math.floor(Number.isFinite(int.falasOuvidas) ? int.falasOuvidas : 0), falas.length))
+  const trecho = prefixoOuvido(falas[n], ant.escutaCortada ? ant.trechoOuvido : int.trechoOuvido)
   return [...falas.slice(0, n), ...(trecho ? [{ orig: trecho, rom: '', pt: '' }] : [])]
 }
 
@@ -123,7 +131,7 @@ function descreverInterrupcao(p: Partida, f: Ficha, ped: PedidoTurno): string | 
   const int = ped.interrompeu
   if (!int) return undefined
   const ant = p.turnos[int.turno]
-  if (!ant || ant.cidade !== f.cidade || ant.npc !== f.id || !ehUltimoTurnoDoNpc(p, f.cidade, f.id, int.turno)) return undefined
+  if (!ant?.modoVoz || ant.cidade !== f.cidade || ant.npc !== f.id || !ehUltimoTurnoDoNpc(p, f.cidade, f.id, int.turno)) return undefined
   const texto = falasOuvidasNaInterrupcao(ant, int).map(x => x.orig).join(' ').trim()
   return texto
     ? `o jogador interrompeu sua fala anterior depois de ouvir "${texto}". Reaja ao que ele disse agora sem supor que ele ouviu o resto.`
@@ -178,20 +186,23 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const entrada = ped.entrada.trim().slice(0, 300)
   if (abrir) { m.visitas++; m.ultimaVisita = deps.agora }
 
+  let escutaAnterior: Evidencia[] = []
   // Se o jogador interrompeu o turno anterior deste NPC, descarta a parte cortada antes de montar contexto e observar eco/compreensão.
   if (ped.interrompeu) {
     const ant = p.turnos[ped.interrompeu.turno]
-    if (ant && ant.cidade === f.cidade && ant.npc === f.id && ehUltimoTurnoDoNpc(p, f.cidade, f.id, ped.interrompeu.turno)) {
-      const ouvidas = falasOuvidasNaInterrupcao(ant, ped.interrompeu)
-      m.ultimasFalas = ouvidas
-      ajustarRecenteNpc(m, ouvidas.map(x => x.orig).join(' ').trim())
-      ant.escutaCortada = true
+    if (ant?.modoVoz && !ant.escutaCortada && ant.cidade === f.cidade && ant.npc === f.id && ehUltimoTurnoDoNpc(p, f.cidade, f.id, ped.interrompeu.turno)) {
+      const n = Math.max(0, Math.min(ant.resultado.resposta.fala.length - 1, Math.floor(ped.interrompeu.falasOuvidas)))
+      escutaAnterior = registrarEscutaTurno(p, {
+        turno: ped.interrompeu.turno, cidade: f.cidade, npc: f.id,
+        indicesOuvidos: Array.from({ length: n }, (_, i) => i),
+        cortada: true, trechoOuvido: ped.interrompeu.trechoOuvido,
+      }, deps).evidencias
     }
   }
 
   const contexto = montarContexto(p, f, ped, deps)
   const t0 = Date.now()
-  const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
+  const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.filter(x => x.texto).slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
   const { r: r0, m: metricas } = doModelo ?? {
     r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens, pergunta: contexto.adaptacao?.pergunta ?? undefined }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
@@ -254,14 +265,14 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
 
   aplicarMemoria(m, r, { t: deps.agora, tJogo: ped.tJogo, confirmados: venda ? [`o jogador comprou ${venda.pt} e pediu em ${nomeIdioma(f.lang)}`] : [] })
   if (!abrir) m.recentes.push({ quem: 'jogador', texto: entrada })
-  m.recentes.push({ quem: 'npc', texto: r.fala.map(x => x.orig).join(' ') })
+  m.recentes.push({ quem: 'npc', texto: ped.modoVoz ? '' : r.fala.map(x => x.orig).join(' ') })
   m.recentes.splice(0, Math.max(0, m.recentes.length - 12))
   // Em modo voz, ultimasFalas só é preenchido com o que for efetivamente ouvido (registrarEscutaTurno / interrompeu).
   m.ultimasFalas = ped.modoVoz ? [] : [...r.fala, ...r.reformulacao, ...r.ensino.map(({ orig, rom, pt }) => ({ orig, rom, pt }))]
   m.ultimoTurno = deps.agora
   conv.resumo = m.resumo
 
-  const resultado: ResultadoTurno = { turno: ped.turno, resposta: r, evidencias, venda, metricas, erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false }
+  const resultado: ResultadoTurno = { turno: ped.turno, resposta: r, evidencias: [...escutaAnterior, ...evidencias], venda, metricas, erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false }
   p.turnos[ped.turno] = {
     t: deps.agora,
     resultado,
@@ -342,7 +353,10 @@ export function registrarEscutaTurno(
   }
 
   salvo.escutasRegistradas = [...jaRegistrados].sort((a, b) => a - b)
-  if (cortada) salvo.escutaCortada = true
+  if (cortada && !jaCortada) {
+    salvo.escutaCortada = true
+    salvo.trechoOuvido = prefixoOuvido(falas[salvo.escutasRegistradas.length], escuta.trechoOuvido)
+  }
 
   if (evidencias.length) {
     registrar(p.registro, evidencias)
@@ -354,12 +368,14 @@ export function registrarEscutaTurno(
     }
   }
 
-  if (ehUltimoTurnoDoNpc(p, f.cidade, f.id, escuta.turno)) {
+  if (!jaCortada && ehUltimoTurnoDoNpc(p, f.cidade, f.id, escuta.turno)) {
     const completas = salvo.escutasRegistradas.map(i => falas[i]).filter(Boolean)
-    const trecho = cortada && typeof escuta.trechoOuvido === 'string' ? escuta.trechoOuvido.trim().slice(0, 200) : ''
+    const trecho = salvo.trechoOuvido ?? ''
     const ouvidas: Fala[] = [...completas, ...(trecho ? [{ orig: trecho, rom: '', pt: '' }] : [])]
-    m.ultimasFalas = ouvidas
-    if (cortada) ajustarRecenteNpc(m, ouvidas.map(x => x.orig).join(' ').trim())
+    // A estimativa de um trecho parcial ajuda o contexto narrativo, mas não é
+    // confirmação de escuta para o detector de eco/compreensão pedagógica.
+    m.ultimasFalas = completas
+    if (cortada || completas.length) ajustarRecenteNpc(m, ouvidas.map(x => x.orig).join(' ').trim())
   }
 
   const repetido = aceitos.length === 0 && (solicitados.some(i => jaRegistrados.has(i)) || (jaCortada && cortada))

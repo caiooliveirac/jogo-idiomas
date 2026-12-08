@@ -1,5 +1,5 @@
 // Testes do backend de voz (issue #677 / t3): Opus 5.5 effort low (sem thinking:disabled),
-// TTS ElevenLabs eleven_v4_turbo exclusivo sobre fala[].orig, prefetch + cache LRU/disco,
+// TTS ElevenLabs eleven_v4_turbo exclusivo sobre fala[].orig, cache LRU/disco,
 // escuta honesta no livroDaConta, STT opcional (200/413/503), amostras Lena/Frau Hug e AbortSignal.
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -326,7 +326,7 @@ describe('GET /conversa/voz: fidelidade a fala[].orig, isolamento, prefetch e ca
     expect((await jogadorA.raw('GET', '/conversa/voz?turno=t-inexistente&i=0')).status).toBe(404)
   })
 
-  it('dispara prefetch em voo no turno modoVoz=true e devolve hit na repetição', async () => {
+  it('inicia síntese apenas no GET cancelável e devolve hit na repetição', async () => {
     let resolverStream!: () => void
     let chamadasUpstream = 0
     const tts = criarServicoTts({
@@ -356,15 +356,15 @@ describe('GET /conversa/voz: fidelidade a fala[].orig, isolamento, prefetch e ca
       interrompeu: { turno: 't-pref-0000', falasOuvidas: 1, trechoOuvido: 'Guten Tag' },
     }))
     expect(t.status).toBe(200)
-    // Prefetch já iniciou em voo antes mesmo do GET /conversa/voz.
-    expect(chamadasUpstream).toBe(1)
+    // Sem geração órfã quando o jogador fecha antes de baixar o áudio.
+    expect(chamadasUpstream).toBe(0)
 
     const pAudio1 = ap.raw('GET', '/conversa/voz?turno=t-pref-0001&i=0')
-    // Libera o stream em andamento: o GET deve reaproveitar o mesmo voo (sem abrir uma 2ª chamada).
+    await expect.poll(() => chamadasUpstream).toBe(1)
     resolverStream()
     const audio1 = await pAudio1
     expect(audio1.status).toBe(200)
-    expect(audio1.headers.get('x-tts-cache')).toBe('prefetch')
+    expect(audio1.headers.get('x-tts-cache')).toBe('miss')
     expect(Buffer.from(await audio1.arrayBuffer()).toString()).toBe('ID3-PREFETCH-BALAO-0')
     expect(chamadasUpstream).toBe(1)
 
@@ -375,6 +375,68 @@ describe('GET /conversa/voz: fidelidade a fala[].orig, isolamento, prefetch e ca
     expect(audio2.headers.get('x-tts-ttfb-ms')).toBe('0')
     expect(audio2.headers.get('x-tts-total-ms')).toBe('0')
     expect(chamadasUpstream).toBe(1)
+  })
+
+  it('compartilha síntese em voo; só cancela o upstream quando sai o último leitor', async () => {
+    let sinais: AbortSignal[] = []
+    let fluxos: ReadableStreamDefaultController<Uint8Array>[] = []
+    let cancelados = 0
+    const tts = criarServicoTts({
+      apiKey: 'simulada',
+      fetchImpl: async (_url, init) => {
+        sinais.push(init!.signal!)
+        return new Response(new ReadableStream<Uint8Array>({
+          start(c) { fluxos.push(c) },
+          cancel() { cancelados++ },
+        }))
+      },
+    })
+    const ped = { texto: 'Hallo!', voiceId: 'simulada' }
+    const a = new AbortController(), b = new AbortController()
+    const p1 = tts.sintetizar({ ...ped, signal: a.signal }).catch(e => e)
+    const p2 = tts.sintetizar({ ...ped, signal: b.signal })
+    await expect.poll(() => sinais.length).toBe(1)
+    a.abort()
+    expect(await p1).toMatchObject({ codigo: 'abortado' })
+    expect(sinais[0].aborted).toBe(false)
+    fluxos[0].enqueue(Buffer.from('audio-simulado'))
+    fluxos[0].close()
+    expect((await p2).audio.toString()).toBe('audio-simulado')
+    const c = new AbortController(), d = new AbortController()
+    const p3 = tts.sintetizar({ ...ped, texto: 'Guten Tag!', signal: c.signal }).catch(e => e)
+    const p4 = tts.sintetizar({ ...ped, texto: 'Guten Tag!', signal: d.signal }).catch(e => e)
+    await expect.poll(() => sinais.length).toBe(2)
+    c.abort(); d.abort()
+    expect(await p3).toMatchObject({ codigo: 'abortado' })
+    expect(await p4).toMatchObject({ codigo: 'abortado' })
+    await expect.poll(() => cancelados).toBe(1)
+    expect(sinais[1].aborted).toBe(true)
+    // Voo cancelado não contamina a geração seguinte.
+    const p5 = tts.sintetizar({ ...ped, texto: 'Guten Tag!' })
+    await expect.poll(() => sinais.length).toBe(3)
+    fluxos[2].enqueue(Buffer.from('novo-audio'))
+    fluxos[2].close()
+    expect((await p5).audio.toString()).toBe('novo-audio')
+  })
+
+  it('reserva o teto de caracteres também para sínteses simultâneas', async () => {
+    let fluxo: ReadableStreamDefaultController<Uint8Array> | undefined
+    let chamadas = 0
+    const tts = criarServicoTts({
+      apiKey: 'simulada', maxCharsDia: 10,
+      fetchImpl: async () => {
+        chamadas++
+        return new Response(new ReadableStream<Uint8Array>({ start(c) { fluxo = c } }))
+      },
+    })
+    const ped = { texto: 'Hallo!', voiceId: 'simulada' }
+    const primeira = tts.sintetizar(ped)
+    await expect.poll(() => chamadas).toBe(1)
+    await expect(tts.sintetizar({ ...ped, texto: 'Danke!' })).rejects.toMatchObject({ codigo: 'teto-diario' })
+    fluxo!.enqueue(Buffer.from('audio-simulado')); fluxo!.close()
+    await primeira
+    await expect(tts.sintetizar({ ...ped, texto: 'Danke!' })).rejects.toMatchObject({ codigo: 'teto-diario' })
+    expect(chamadas).toBe(1)
   })
 
   it('devolve 503 limpo quando TTS não está configurado ou atinge o teto diário de caracteres', async () => {

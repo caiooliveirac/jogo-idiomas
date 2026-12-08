@@ -73,8 +73,8 @@ const fmt = (v: number | undefined) => (v === undefined ? '—' : `${Math.round(
 
 /** Relatório para colar (texto curto + JSON completo). */
 export function relatorioTexto(turnos: readonly MetricaTurnoVoz[], ambiente = ''): string {
-  const linhas = turnos.map(t => `#${t.turnoNumero} ${t.npc} [${t.perfilAudio}] fim→som ${fmt(t.fimFalaParaInicioReproducaoMs)} ms (bytes ${fmt(t.fimFalaParaBytesMs)})`
-    + ` · det ${fmt(t.deteccaoFimFalaMs)} · stt ${fmt(t.transcricaoMs)} (${t.origemStt}) · opus ${fmt(t.opusMs)} · tts ttfb ${fmt(t.ttsTtfbMs)}/total ${fmt(t.ttsTotalMs)} · dec+start ${fmt(t.decodeEStartMs)}`
+  const linhas = turnos.map(t => `#${t.turnoNumero} ${t.npc} [${t.perfilAudio}] ${t.ancora === 'toque' ? 'toque' : t.ancora === 'envio-texto' ? 'envio' : 'fim'}→som estimado ${fmt(t.fimFalaParaInicioReproducaoMs)} ms (bytes ${fmt(t.fimFalaParaBytesMs)})`
+    + ` · det ${fmt(t.deteccaoFimFalaMs)} · stt ${fmt(t.transcricaoMs)} (${t.origemStt}) · opus ${fmt(t.opusMs)} (servidor ${fmt(t.opusServidorMs)}) · tts ttfb ${fmt(t.ttsTtfbMs)}/total ${fmt(t.ttsTotalMs)} · dec+start ${fmt(t.decodeEStartMs)}`
     + (t.inicioInterrupcaoParaCorteMs !== undefined ? ` · INTERROMPIDO: início→corte ${fmt(t.inicioInterrupcaoParaCorteMs)} ms, ${t.baloesCortados ?? 0} balão(ões) cortado(s)` : '')
     + (t.origemAudio === 'texto' ? ' · só texto' : ''))
   return [`Conversa por voz — relatório${ambiente ? ` (${ambiente})` : ''}`, ...linhas, '', JSON.stringify(turnos, null, 1)].join('\n')
@@ -82,7 +82,7 @@ export function relatorioTexto(turnos: readonly MetricaTurnoVoz[], ambiente = ''
 
 export interface Morador { id: string; nome: string; destaque?: boolean }
 export interface CandidataVoz { idx: number; nome: string; voiceId?: string; escolhida?: boolean; nota?: string }
-export interface VozesNpc { npc: string; nome: string; candidatas: CandidataVoz[]; roteirizado?: string }
+export interface VozesNpc { npc: string; cidade?: string; status?: string; pendencia?: string; nome: string; candidatas: CandidataVoz[]; roteirizado?: string }
 
 /** Lê a lista de `/conversa/vozes` de forma tolerante (o servidor pode mandar `vozes` como lista ou mapa). */
 export function normalizarVozes(json: unknown): VozesNpc[] {
@@ -95,15 +95,18 @@ export function normalizarVozes(json: unknown): VozesNpc[] {
     const cands = (Array.isArray(v.candidatas) ? v.candidatas : []) as Record<string, unknown>[]
     const escolhida = String(v.voiceId ?? v.voice_id ?? '')
     return {
-      npc, nome: String(v.nome ?? npc),
+      npc, nome: String(v.nomeNpc ?? v.nome ?? npc),
+      ...(typeof v.cidade === 'string' ? { cidade: v.cidade } : {}),
+      ...(typeof v.status === 'string' ? { status: v.status } : {}),
+      ...(typeof v.pendencia === 'string' ? { pendencia: v.pendencia } : {}),
       candidatas: cands.map((c, i) => ({
         idx: typeof c.idx === 'number' ? c.idx : i,
         nome: String(c.nome ?? c.name ?? `candidata ${i + 1}`),
         voiceId: c.voiceId === undefined ? undefined : String(c.voiceId),
         escolhida: Boolean(c.escolhida) || (escolhida !== '' && String(c.voiceId ?? '') === escolhida),
-        nota: c.nota === undefined ? undefined : String(c.nota),
+        nota: c.observacao === undefined && c.nota === undefined ? undefined : String(c.observacao ?? c.nota),
       })),
-      roteirizado: typeof v.roteirizado === 'string' ? v.roteirizado : typeof v.clipeRoteirizado === 'string' ? v.clipeRoteirizado : undefined,
+      roteirizado: typeof v.continuidadeClipe === 'string' && v.continuidadeClipe.startsWith('public/voz/') ? '/jogo/' + v.continuidadeClipe.slice('public/'.length) : typeof v.roteirizado === 'string' ? v.roteirizado : typeof v.clipeRoteirizado === 'string' ? v.clipeRoteirizado : undefined,
     }
   })
 }
@@ -126,7 +129,7 @@ export const PAUSAS_APRENDIZ = [1000, 1500, 2000] as const
 export function renderPainelTesteHtml(v: ViewPainelTeste): string {
   const u = v.turnos[v.turnos.length - 1]
   const resumo = u
-    ? `<p class="vt-resumo"><b>Último turno #${u.turnoNumero}</b> · fim da fala → som do NPC <b class="vt-num">${fmt(u.fimFalaParaInicioReproducaoMs)} ms</b>
+    ? `<p class="vt-resumo"><b>Último turno #${u.turnoNumero}</b> · ${u.ancora === 'toque' ? 'toque' : u.ancora === 'envio-texto' ? 'envio de texto' : 'fim da fala'} → início estimado do som <b class="vt-num">${fmt(u.fimFalaParaInicioReproducaoMs)} ms</b>
         <small>(bytes chegaram em ${fmt(u.fimFalaParaBytesMs)} ms${u.ancora !== 'fim-fala' ? `, medido do ${u.ancora === 'toque' ? 'toque' : 'envio do texto'}` : ''})</small>
         ${u.inicioInterrupcaoParaCorteMs !== undefined ? `<br>interrupção → corte <b class="vt-num">${fmt(u.inicioInterrupcaoParaCorteMs)} ms</b> · ${u.baloesCortados ?? 0} balão(ões) cortado(s), não contados como ouvidos` : ''}</p>`
     : '<p class="vt-resumo">Toque em 🎙️ e fale. Os tempos aparecem aqui a cada turno.</p>'
@@ -147,7 +150,7 @@ export function renderPainelTesteHtml(v: ViewPainelTeste): string {
   const amostras = v.vozes === null
     ? '<p class="vt-msg">Amostras de voz indisponíveis agora.</p>'
     : v.vozes.length === 0 ? '<p class="vt-msg">Nenhuma voz cadastrada nesta cidade.</p>'
-    : v.vozes.map(n => `<div class="vt-vozes-npc"><b>${esc(n.nome)}</b>${n.candidatas.map(c => `<button type="button" class="alvo-toque${c.escolhida ? ' vt-escolhida' : ''}" data-vt-amostra="${esc(n.npc)}" data-vt-cand="${c.idx}" title="${esc(c.nota ?? '')}">▶ ${esc(c.nome)}${c.escolhida ? ' ✓' : ''}</button>`).join('')}${n.roteirizado ? `<button type="button" class="alvo-toque" data-vt-roteiro="${esc(n.roteirizado)}">▶ clipe roteirizado</button>` : ''}</div>`).join('')
+    : v.vozes.map(n => `<div class="vt-vozes-npc"><b>${esc(n.nome)}${n.cidade && n.cidade !== v.cidade ? ` (${esc(n.cidade)})` : ''}</b>${n.status && n.status !== 'confirmada' ? `<small title="${esc(n.pendencia ?? '')}"> · ${esc(n.status.replaceAll('_', ' '))}</small>` : ''}${n.candidatas.map(c => `<button type="button" class="alvo-toque${c.escolhida ? ' vt-escolhida' : ''}" data-vt-amostra="${esc(n.npc)}" data-vt-cand="${c.idx}" data-vt-cidade="${esc(n.cidade ?? v.cidade)}" title="${esc(c.nota ?? '')}">▶ ${esc(c.nome)}${c.escolhida ? ' ✓' : ''}</button>`).join('')}${n.roteirizado ? `<button type="button" class="alvo-toque" data-vt-roteiro="${esc(n.roteirizado)}">▶ clipe roteirizado</button>` : ''}</div>`).join('')
   return `<div class="vt">
     ${resumo}
     ${seletorPerfil}${seletorPausa}
