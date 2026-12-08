@@ -1,4 +1,5 @@
 // Contrato do host simulado para o E2E: não testar a implementação nativa por procuração.
+import { createServer } from 'node:http'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -44,6 +45,118 @@ describe('host simulado do E2E Apple', () => {
       expect(await offline.json()).toEqual({ erro: 'offline' })
     } finally {
       await new Promise<void>(r => host.server.close(() => r()))
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+  it('repassa /jogo/api/* com Service Token e cookie jogo_sessao, descartando headers forjados e bloqueando 3xx -> 503', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'apple-cloud-741-'))
+    const expectedId = 'cli-id-741.access'
+    const expectedSecret = 'cli-secret-741-local'
+    const pedidosNuvem: Array<{ method: string; url: string; headers: Record<string, string | string[] | undefined> }> = []
+    let hitsOutroHost = 0
+
+    const outroHost = createServer((_req, res) => {
+      hitsOutroHost++
+      res.writeHead(200, { 'content-type': 'text/plain' })
+      res.end('nao-deve-ser-alcacado')
+    }).listen(0, '127.0.0.1')
+    await new Promise<void>(r => outroHost.once('listening', () => r()))
+    const outroPort = (outroHost.address() as { port: number }).port
+
+    const nuvem = createServer((req, res) => {
+      pedidosNuvem.push({ method: req.method ?? 'GET', url: req.url ?? '', headers: req.headers })
+      const okAccess = req.headers['cf-access-client-id'] === expectedId
+        && req.headers['cf-access-client-secret'] === expectedSecret
+      if (!okAccess) {
+        res.writeHead(302, {
+          location: `http://127.0.0.1:${outroPort}/cdn-cgi/access/login`,
+          'set-cookie': 'CF_AppSession=nao-guardar; Path=/; HttpOnly',
+        })
+        return res.end()
+      }
+      if (req.method === 'POST' && req.url === '/jogo/api/conta') {
+        res.writeHead(200, {
+          'content-type': 'application/json; charset=utf-8',
+          'set-cookie': 'jogo_sessao=sessao-741; Path=/jogo/; HttpOnly; SameSite=Lax',
+        })
+        return res.end(JSON.stringify({ conta: 'c-741', aparelhos: 1 }))
+      }
+      if (req.method === 'GET' && req.url === '/jogo/api/conta/partida') {
+        const cookie = String(req.headers.cookie ?? '')
+        if (!cookie.includes('jogo_sessao=sessao-741')) {
+          res.writeHead(401, { 'content-type': 'application/json; charset=utf-8' })
+          return res.end(JSON.stringify({ erro: 'sem sessão' }))
+        }
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' })
+        return res.end(JSON.stringify({ conta: 'c-741', partida: { v: 1 } }))
+      }
+      res.writeHead(404)
+      res.end()
+    }).listen(0, '127.0.0.1')
+    await new Promise<void>(r => nuvem.once('listening', () => r()))
+    const nuvemPort = (nuvem.address() as { port: number }).port
+    const cloudApiBase = `http://127.0.0.1:${nuvemPort}/jogo/api`
+
+    const hostAutenticado = await criarServidorBundle(dir, {
+      cloudApiBase,
+      accessClientId: expectedId,
+      accessClientSecret: expectedSecret,
+    })
+    const hostSemToken = await criarServidorBundle(dir, {
+      cloudApiBase,
+      accessClientId: '$(JOGO_ACCESS_CLIENT_ID)',
+      accessClientSecret: '',
+    })
+
+    try {
+      // 1) POST /conta com tentativa de forjar headers pela página -> usa apenas Service Token nativo e guarda jogo_sessao.
+      const rConta = await fetch(hostAutenticado.base + 'api/conta', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'cf-access-client-id': 'forjado',
+          'cf-access-client-secret': 'forjado',
+          'cf-access-jwt-assertion': 'jwt-forjado',
+          cookie: 'jogo_sessao=forjado',
+        },
+        body: JSON.stringify({ aparelho: 'Mac' }),
+      })
+      expect(rConta.status).toBe(200)
+      expect(rConta.headers.get('set-cookie')).toBeNull()
+      expect(await rConta.json()).toEqual({ conta: 'c-741', aparelhos: 1 })
+
+      // 2) GET /conta/partida seguinte envia automaticamente jogo_sessao + Service Token.
+      const rPartida = await fetch(hostAutenticado.base + 'api/conta/partida')
+      expect(rPartida.status).toBe(200)
+      expect(await rPartida.json()).toEqual({ conta: 'c-741', partida: { v: 1 } })
+
+      expect(pedidosNuvem).toHaveLength(2)
+      expect(pedidosNuvem[0].headers['cf-access-client-id']).toBe(expectedId)
+      expect(pedidosNuvem[0].headers['cf-access-client-secret']).toBe(expectedSecret)
+      expect(pedidosNuvem[0].headers['cf-access-jwt-assertion']).toBeUndefined()
+      expect(pedidosNuvem[0].headers.cookie).toBeUndefined()
+      expect(String(pedidosNuvem[1].headers.cookie)).toContain('jogo_sessao=sessao-741')
+
+      // 3) Sem Service Token válido -> Access responde 302 -> app devolve 503 offline sem seguir redirect nem gravar cookie.
+      const rBloqueado = await fetch(hostSemToken.base + 'api/conta/partida', {
+        headers: {
+          'cf-access-client-id': expectedId,
+          'cf-access-client-secret': expectedSecret,
+        },
+      })
+      expect(rBloqueado.status).toBe(503)
+      expect(await rBloqueado.json()).toEqual({ erro: 'offline' })
+      expect(hitsOutroHost).toBe(0)
+      expect(pedidosNuvem).toHaveLength(3)
+      expect(pedidosNuvem[2].headers['cf-access-client-id']).toBeUndefined()
+      expect(pedidosNuvem[2].headers['cf-access-client-secret']).toBeUndefined()
+    } finally {
+      await Promise.all([
+        new Promise<void>(r => hostAutenticado.server.close(() => r())),
+        new Promise<void>(r => hostSemToken.server.close(() => r())),
+        new Promise<void>(r => nuvem.close(() => r())),
+        new Promise<void>(r => outroHost.close(() => r())),
+      ])
       rmSync(dir, { recursive: true, force: true })
     }
   })
