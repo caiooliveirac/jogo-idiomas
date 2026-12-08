@@ -6,6 +6,8 @@ import type { Capitulo, CityContent, Dialog, Level } from '../core/types.ts'
 import { LICOES_KYOTO } from './kyoto-licoes/index.ts'
 import { FIO_KARA, KARA } from './kyoto-kara.ts'
 import { FIO_MATSURI, MATSURI } from './kyoto-matsuri.ts'
+import { FIO_MICHI, MICHI } from './kyoto-michi.ts'
+import { FIO_SHIKI, SHIKI } from './kyoto-shiki.ts'
 
 type T = Record<Level, string>
 /** Mesmo nó nos três níveis: só o texto muda. */
@@ -72,9 +74,11 @@ const licoes = (n: Level): Dialog => Object.assign({}, ...LICOES_KYOTO.map(l => 
 
 const bark = { wie_bitte: { who: 'tanaka' as const, de: 'すみません、もういちどおねがいします。', pt: 'Desculpe, de novo, por favor.' } }
 
-/** Capítulos dos 2 fios (issue #520), somados aos moradores das lições sem alterar os arquivos de kyoto-licoes/.
+/** Capítulos dos 4 fios (issues #520 e #763), somados aos moradores das lições sem alterar kyoto-licoes/.
  *  Os 6 moradores da conversa livre (haruto, tanaka, mei, fumiko, kazuo, kosei) ficam de nó único: os fios
- *  passam pela Sakura, Yūki, Sota (kara) e Sora, Daiki, Kenji (matsuri), que não têm ficha. */
+ *  passam por Sakura, Yūki, Sota (kara), Sora, Daiki, Kenji (matsuri), Ren, Sato, Naoko (michi) e Aoi,
+ *  Yamada, Mika (shiki). Naoko (sem done) e Yamada/Mika (com outroDia) usam `antes: true` condicionado à
+ *  etapa anterior para nunca travarem atrás do nó base nem do capítulo de outro dia. */
 const CAPITULOS_FIOS: Record<string, Capitulo[]> = {
   sakura: [{ node: 'sakura_kara', if: 'sakura:l02', done: 'kara:sakura' }],
   yuki: [{ node: 'yuki_kara', if: 'kara:sakura', done: 'kara:yuki' }],
@@ -82,6 +86,12 @@ const CAPITULOS_FIOS: Record<string, Capitulo[]> = {
   sora: [{ node: 'sora_matsuri', if: 'sora:l12', done: 'matsuri:sora' }],
   daiki: [{ node: 'daiki_matsuri', if: 'matsuri:sora', done: 'matsuri:daiki' }],
   kenji: [{ node: 'kenji_matsuri', if: 'matsuri:daiki', done: 'matsuri:kenji' }],
+  ren: [{ node: 'ren_michi', if: 'ren:kanna', done: 'michi:ren' }],
+  sato: [{ node: 'sato_michi', if: 'michi:ren', done: 'michi:sato' }],
+  naoko: [{ node: 'naoko_michi', if: 'michi:sato', done: 'michi:naoko', antes: true }],
+  aoi: [{ node: 'aoi_shiki', if: 'aoi:l11', done: 'shiki:aoi' }],
+  yamada: [{ node: 'yamada_shiki', if: ['yamada:c1', 'shiki:aoi'], done: 'shiki:yamada', antes: true }],
+  mika: [{ node: 'mika_shiki', if: ['mika:c1', 'shiki:yamada'], done: 'shiki:mika', antes: true }],
 }
 
 export const kyoto: CityContent = {
@@ -96,14 +106,14 @@ export const kyoto: CityContent = {
     ...LICOES_KYOTO.flatMap(l => l.npcs ?? []).map(n => CAPITULOS_FIOS[n.id] ? { ...n, capitulos: [...(n.capitulos ?? []), ...CAPITULOS_FIOS[n.id]] } : n),
   ],
   speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei', ...Object.assign({}, ...LICOES_KYOTO.map(l => l.speakers ?? {})) },
-  // 'kara:'/'matsuri:' = flags dos fios; 'sakura:'/'sora:' = gatilhos de abertura (abre); os demais prefixos
-  // guardam o `done` de cada morador participante para o capítulo abrir depois de resetCityVisit.
-  memoria: ['matsuri:', 'kara:', 'haruto:', 'mei:', 'sakura:', 'yuki:', 'sora:', 'daiki:', 'kenji:', 'kyoto:'],
-  fios: [FIO_KARA, FIO_MATSURI],
+  // 'kara:'/'matsuri:'/'michi:'/'shiki:' = flags dos 4 fios; 'sakura:'/'sora:'/'ren:'/'aoi:' = gatilhos de abertura;
+  // os demais prefixos guardam o `done` de cada morador participante para os capítulos abrirem após resetCityVisit.
+  memoria: ['shiki:', 'michi:', 'matsuri:', 'kara:', 'haruto:', 'mei:', 'sakura:', 'yuki:', 'sora:', 'daiki:', 'kenji:', 'ren:', 'sato:', 'aoi:', 'yamada:', 'mika:', 'kyoto:'],
+  fios: [FIO_KARA, FIO_MATSURI, FIO_MICHI, FIO_SHIKI],
   dialog: {
-    A1: { ...dialogo('A1'), ...licoes('A1'), ...KARA.A1, ...MATSURI.A1 },
-    A2: { ...dialogo('A2'), ...licoes('A2'), ...KARA.A2, ...MATSURI.A2 },
-    B1: { ...dialogo('B1'), ...licoes('B1'), ...KARA.B1, ...MATSURI.B1 },
+    A1: { ...dialogo('A1'), ...licoes('A1'), ...KARA.A1, ...MATSURI.A1, ...MICHI.A1, ...SHIKI.A1 },
+    A2: { ...dialogo('A2'), ...licoes('A2'), ...KARA.A2, ...MATSURI.A2, ...MICHI.A2, ...SHIKI.A2 },
+    B1: { ...dialogo('B1'), ...licoes('B1'), ...KARA.B1, ...MATSURI.B1, ...MICHI.B1, ...SHIKI.B1 },
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
