@@ -18,12 +18,12 @@ import { DESAFIOS_DUBLIN } from './dublin-desafios.ts'
 // Fora de src/content/data/ até a t5 registrar Dublin no `world` (mundo-integridade exige cidade registrada para todo JSON de lá).
 import dublinPack from './dublin-storylets.json' with { type: 'json' }
 
-/** Posições provisórias (m) dos 14 moradores; t5 alinha com `dublinMapa.anchors`. */
+/** Posições caminháveis (m) dos 14 moradores alinhadas às âncoras e ruas livres de `dublinMapa`. */
 export const POSICOES_DUBLIN: Record<string, Vec> = {
-  ciaran: { x: 38, z: -34 }, siobhan: { x: 0, z: -6 }, aoife: { x: -8, z: 4 }, declan: { x: -2, z: 9 },
-  niamh: { x: -8, z: -36 }, padraig: { x: -2, z: -36 }, orla: { x: -24, z: 18 }, aisling: { x: -12, z: 27 },
-  maeve: { x: 14, z: 10 }, eoin: { x: 26, z: 18 }, seamus: { x: 36, z: 24 }, ronan: { x: -6, z: 45 },
-  fiona: { x: -12, z: 40 }, colin: { x: 38, z: -12 },
+  ciaran: { x: 28, z: -41.5 }, siobhan: { x: 2, z: -8.5 }, aoife: { x: -14.5, z: 14.8 }, declan: { x: -6, z: 11.5 },
+  niamh: { x: -18, z: -34 }, padraig: { x: -21, z: -34 }, orla: { x: -2.5, z: 34 }, aisling: { x: 6, z: 26 },
+  maeve: { x: 27, z: 21.5 }, eoin: { x: 25, z: 27.5 }, seamus: { x: 29, z: 48.2 }, ronan: { x: 2.5, z: 51.5 },
+  fiona: { x: -4.5, z: 51.5 }, colin: { x: 18, z: -10.5 },
 }
 
 const P = POSICOES_DUBLIN
@@ -104,12 +104,12 @@ const npcs: NpcDef[] = [
     role: 'Merrion Bookshop & Tea Room', summary: 'Postais, guia de bolso e o recado para a porta azul.', curriculo: ['en.can.comprar', 'en.can.recado', 'en.can.fato-boato'] },
   { id: 'fiona', who: 'fiona', at: P.fiona, node: 'fiona_green', done: 'fiona:green', capitulos: caps('fiona'), color: '#3f7a4a', modelo: 'base_young',
     role: 'Passeia com o Biscuit · St Stephen’s Green', summary: 'A coleira vermelha perdida no parque.', curriculo: ['en.can.pedir-ajuda', 'en.can.localizar'],
-    ronda: { pontos: [{ x: -12, z: 40 }, { x: 2, z: 40 }, { x: 2, z: 52 }, { x: -12, z: 52 }], velocidade: 1.1, parada: 6 } },
+    ronda: { pontos: [{ x: -4.5, z: 51.5 }, { x: 2.5, z: 51.5 }, { x: 2.5, z: 57.5 }, { x: -4.5, z: 57.5 }], velocidade: 1.1, parada: 6 } },
   { id: 'ronan', who: 'ronan', at: P.ronan, node: 'ronan_green', done: 'ronan:green', capitulos: caps('ronan'), color: '#2c4f2c', modelo: 'meier',
     role: 'Guarda do parque · lago', summary: 'Viu a coleira: atrás do banco, ao lado do lago.', curriculo: ['en.can.localizar', 'en.gram.preposicoes-lugar'] },
   { id: 'colin', who: 'colin', at: P.colin, node: 'colin_quays', done: 'colin:quays', capitulos: caps('colin'), color: '#c25b2a', modelo: 'player_m',
     role: 'Ciclista das quays · Irish Rail', summary: 'Caminho pelas quays; trem grátis por Connolly depois do recado.', curriculo: ['en.can.perguntar-caminho', 'en.can.viajar-trem'],
-    ronda: { pontos: [{ x: 38, z: -12 }, { x: 10, z: -12 }, { x: -24, z: -12 }, { x: 10, z: -12 }], velocidade: 4, parada: 8 }, bicicleta: true },
+    ronda: { pontos: [{ x: 38, z: -10.5 }, { x: 10, z: -10.5 }, { x: -24, z: -10.5 }, { x: 10, z: -10.5 }], velocidade: 4, parada: 8 }, bicicleta: true },
 ]
 
 const LEVELS: Level[] = ['A1', 'A2', 'B1']

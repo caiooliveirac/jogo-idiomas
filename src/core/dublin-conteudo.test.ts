@@ -12,7 +12,8 @@ import { ITENS_BASE, rpg } from '../content/rpg.ts'
 import { QUESTS } from '../content/desafios.ts'
 import { world } from '../content/world.ts'
 import { CURRICULOS } from '../content/curriculo/index.ts'
-import { choose, newGame, npcPos, step, visibleChoices, type Game } from './game.ts'
+import { choose, newGame, npcPos, openDialogNode, step, visibleChoices, type Game } from './game.ts'
+import { activeInterior, enterInterior, executeInteriorAction, exitInterior, interiorNpcPosition, nearbyInteriorAction } from './interiores.ts'
 import { cityDensityMetrics, type WorldDef } from './world.ts'
 import { validarPacoteCidade, pacoteDe } from './pacote-cidade.ts'
 import { validateWorldContent } from './validar-conteudo.ts'
@@ -59,6 +60,17 @@ const novo = (lv: Level = 'A1'): Game => { const g = newGame(dublin, MAPA, lv, {
 function falar(g: Game, npc: string) {
   g.state.player = { ...npcPos(g, npc) }
   step(g, 0.05)
+  if (g.state.phase !== 'dialogo') {
+    const int = MAPA.interiors?.find(i => i.npcs.some(x => x.id === npc))
+    if (int) {
+      enterInterior(g, int.id)
+      const inpc = activeInterior(g)!.npcs.find(x => x.id === npc)!
+      const p = interiorNpcPosition(inpc, g.state.workClock).pos
+      g.state.player = { x: p.x, z: p.z - 0.8 }
+      const acao = nearbyInteriorAction(g)
+      if (acao) executeInteriorAction(g, acao, { openDialog: r => { openDialogNode(g, r.node, r.speakerId) }, openOrder: () => {}, openInspect: () => {}, exit: () => {} })
+    }
+  }
   expect(g.state.phase, `abrir ${npc}`).toBe('dialogo')
   expect(g.state.talking).toBe(npc)
 }
@@ -67,7 +79,11 @@ function escolher(g: Game, trecho: string) {
   expect(c, `escolha "${trecho}" em ${g.state.node}: ${visibleChoices(g).map(x => x.de).join(' | ')}`).toBeDefined()
   choose(g, c!)
 }
-function sair(g: Game) { g.state.player = { x: 55, z: 55 }; for (let i = 0; i < 40; i++) step(g, 0.1) }
+function sair(g: Game) {
+  if (activeInterior(g)) exitInterior(g)
+  g.state.player = { x: 0, z: -10.5 }
+  for (let i = 0; i < 40; i++) step(g, 0.1)
+}
 
 describe('Dublin: pacote, catálogo e elenco', () => {
   it('validarPacoteCidade sem erro; pacote declara idioma, ligações e fios', () => {

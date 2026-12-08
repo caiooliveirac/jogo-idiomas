@@ -207,10 +207,12 @@ export const dublinPubInterior: InteriorDef = {
       modelo: 'fig_turista',
       interactRadius: 2.6,
       interaction: {
-        kind: 'inspect',
-        id: 'aoife-interior',
+        kind: 'dialog',
+        node: 'aoife_lantern',
+        speakerId: 'aoife',
         actionLabel: 'Conversar com a Aoife',
-        payload: {
+        doneFlag: 'aoife:lantern',
+        fallbackInspect: {
           title: 'Aoife',
           subtitle: 'Anfitriã do The Liffey Lantern',
           speaker: 'Aoife',
@@ -400,10 +402,12 @@ export const dublinArcadeInterior: InteriorDef = {
       modelo: 'fig_senhora',
       interactRadius: 2.6,
       interaction: {
-        kind: 'inspect',
-        id: 'orla-interior',
+        kind: 'dialog',
+        node: 'orla_arcade',
+        speakerId: 'orla',
         actionLabel: 'Conversar com a Orla',
-        payload: {
+        doneFlag: 'orla:arcade',
+        fallbackInspect: {
           title: 'Orla',
           subtitle: "Antiquária da George's Street Arcade",
           speaker: 'Orla',
@@ -591,10 +595,12 @@ export const dublinMerrionInterior: InteriorDef = {
       modelo: 'fig_trabalhador',
       interactRadius: 2.6,
       interaction: {
-        kind: 'inspect',
-        id: 'seamus-interior',
+        kind: 'dialog',
+        node: 'seamus_livraria',
+        speakerId: 'seamus',
         actionLabel: 'Conversar com o Seamus',
-        payload: {
+        doneFlag: 'seamus:livraria',
+        fallbackInspect: {
           title: 'Seamus',
           subtitle: 'Livreiro da Merrion Bookshop & Tea Room',
           speaker: 'Seamus',

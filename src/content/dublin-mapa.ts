@@ -215,6 +215,7 @@ export const dublinMapa: MapData = {
     { text: 'Connolly Station', at: { x: 32, z: -42.5 } },
     { text: 'Moore Street Market', at: { x: -18, z: -32 } },
     { text: "Ha'penny Bridge · ~ River Liffey ~", at: { x: 0, z: 0 } },
+    { text: 'Liffey Quays', at: { x: 18, z: -10.5 } },
     { text: 'The Liffey Lantern · Temple Bar', at: { x: -12, z: 15.2 } },
     { text: 'Trinity College · Campanile', at: { x: 30, z: 24 } },
     { text: 'Grafton Street', at: { x: 6, z: 30 } },
