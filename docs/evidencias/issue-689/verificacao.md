@@ -32,4 +32,4 @@ O JSON `medir-mobile-intermediaria.json` foi medido no commit `b5b518a`, que já
 - `node scripts/assets-mobile.mjs --checar`: OK, 146 ativos e teto de 1024 px.
 - `node /tmp/…/dims.mjs dist/mobile/modelos` (ImageMagick): 115 GLBs, 115 imagens, máximo de 1024 px.
 - `node scripts/medir-entrada-mobile.mjs --dist dist --desktop`: exit 1, só pelo invariante descrito acima.
-- `node scripts/medir-viagem.mjs`: ver `medir-viagem.json`, se presente. A execução não terminou dentro do tempo desta rodada (ver RESUMO).
+- `node scripts/medir-viagem.mjs --json docs/evidencias/issue-689/medir-viagem.json`: **exit 0**. Viagem pelas 5 cidades com ida e volta, `cenasVivas` = 1, transição só depois do 1º quadro. Com a rede fora: erro com "Tentar novamente" e "Voltar para Freiburg"; voltar e retry ficam prontos, vocabulário preservado, 0 erros.
