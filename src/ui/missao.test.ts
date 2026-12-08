@@ -9,14 +9,19 @@ import { rpg } from '../content/rpg.ts'
 import { DESAFIO_BARCO, DESAFIO_PADARIA } from '../content/desafios.ts'
 import { freiburg } from '../content/freiburg.ts'
 import {
+  captureMemory,
   challengeForecast,
   cityNpcStatuses,
+  loadSavedMemory,
   questEvidence,
   challengeById,
   cityChallenges,
   cityDestinations,
   computePedagogicalReward,
+  resetCityVisit,
+  type ChallengeDef,
 } from './pedagogia-bridge.ts'
+import { cidadeSintetica, desafioSintetico, mapaSintetico } from './cidade-sintetica.fixture.ts'
 import {
   formatForecastDots, renderCityBoardHtml, renderEvidenceCard, renderForecastCard,
   renderSessionEvidenceSummary,
@@ -264,4 +269,84 @@ it('quando todas as missões da cidade terminam, mostra conclusão e oferece est
   expect(html).toContain('data-missao-action="new-visit"')
   expect(html).toContain('Explorar livremente')
   expect(html).not.toContain('data-missao-action="start"')
+})
+
+describe('portabilidade do quadro, dos cartões e da nova visita (#622)', () => {
+  it('cidade sintética mínima: quadro e cartão funcionam sem nenhum campo de Freiburg', () => {
+    const g = newGame(cidadeSintetica, mapaSintetico, 'A1', { freeExplore: true }, rpg)
+    const statuses = cityNpcStatuses(g)
+    expect(statuses.map(s => s.npcId)).toEqual(['zia'])
+    const board = renderCityBoardHtml({ game: g })
+    expect(board).toContain('Todos (1)')
+    expect(board).toContain('Ir até Zia')
+    expect(board).not.toContain('Lena')
+    expect(board).not.toContain('Kaufhaus')
+    const card = renderForecastCard({
+      challenge: desafioSintetico, level: 'A1', lexicon: cidadeSintetica.lexicon,
+      reason: 'interesse', highlighted: false, doneFlags: [],
+    })
+    expect(card).toContain('Cumprimento na praça')
+    expect(card).toContain('data-missao-action="start"')
+    expect(card).not.toContain('reencontro')
+    expect(card).not.toContain('barquinho')
+    const concluido = renderForecastCard({
+      challenge: desafioSintetico, level: 'A1', lexicon: cidadeSintetica.lexicon,
+      reason: 'interesse', highlighted: false, doneFlags: ['zia:feito'],
+    })
+    expect(concluido).toContain('data-missao-action="evidence"')
+  })
+
+  it('espera declarativa (aguardando) trava o início sem conhecer o ID da missão', () => {
+    const comEspera = { ...desafioSintetico, aguardando: { flag: 'zia:convite', texto: 'Zia espera o convite da praça.' } } as ChallengeDef
+    const esperando = renderForecastCard({
+      challenge: comEspera, level: 'A1', lexicon: cidadeSintetica.lexicon,
+      reason: 'interesse', highlighted: false, doneFlags: [],
+    })
+    expect(esperando).toContain('Zia espera o convite da praça.')
+    expect(esperando).not.toContain('data-missao-action="start"')
+    const liberado = renderForecastCard({
+      challenge: comEspera, level: 'A1', lexicon: cidadeSintetica.lexicon,
+      reason: 'interesse', highlighted: false, doneFlags: ['zia:convite'],
+    })
+    expect(liberado).toContain('data-missao-action="start"')
+  })
+
+  it('atividade em andamento marca o cartão do participante no quadro (sem checagem por nome)', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true }, rpg)
+    g.state.boat = 'fugindo'
+    const html = renderCityBoardHtml({ game: g })
+    expect(html).toMatch(/status-em-andamento[^"]*"[^>]*data-npc="lena"/)
+  })
+
+  it('nova visita em Strasbourg preserva Théo (flags, evidências, assists e nós) e solta o resto', () => {
+    const g = newGame(strasbourg, strasbourgMapa, 'A2', { freeExplore: true, now: 1000 }, rpg)
+    g.state.flags.push('theo', 'theo:ouviu', 'theo:bis-concluido', 'roux')
+    g.state.attemptedNodes.push('strasbourg:theo_bis', 'strasbourg:roux_oi')
+    g.state.challengeAssists['strasbourg-theo-bis'] = ['glosa']
+    g.state.challengeAssists['banca-roux'] = ['glosa']
+    g.state.evidence.push({ challengeId: 'strasbourg-theo-bis', lang: 'fr', skill: 'escuta', ok: true, firstTry: true, assists: ['nenhuma'], t: 1 })
+    g.state.evidence.push({ challengeId: 'banca-roux', lang: 'fr', skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: 2 })
+    const mem = loadSavedMemory(null, 1000)
+    captureMemory(mem, g)
+    const fresh = resetCityVisit(mem, 'strasbourg')
+    const flags = fresh.progresso.strasbourg!.flags
+    expect(flags).toEqual(expect.arrayContaining(['theo', 'theo:ouviu', 'theo:bis-concluido', 'theo:bis-recompensado']))
+    expect(flags).not.toContain('roux')
+    expect(fresh.progresso.strasbourg!.evidence.map(e => e.challengeId)).toEqual(['strasbourg-theo-bis'])
+    expect(fresh.world!.strasbourg!.attemptedNodes).toEqual(['strasbourg:theo_bis'])
+    expect(fresh.world!.strasbourg!.challengeAssists).toEqual({ 'strasbourg-theo-bis': ['glosa'] })
+  })
+
+  it('nova visita em cidade sintética limpa o percurso sem exigir flags ou estado de barco', () => {
+    const g = newGame(cidadeSintetica, mapaSintetico, 'A1', { now: 1000 }, rpg)
+    g.state.flags.push('zia:feito', 'pista:vila')
+    const mem = loadSavedMemory(null, 1000)
+    captureMemory(mem, g)
+    const fresh = resetCityVisit(mem, 'vila-sintetica')
+    expect(fresh.progresso['vila-sintetica']?.flags).toEqual(['pista:vila'])
+    expect(fresh.progresso['vila-sintetica']?.flags).not.toContain('zia:feito')
+    expect(fresh.world?.['vila-sintetica']?.flags ?? []).not.toContain('theo')
+    expect(fresh.hero).toEqual(mem.hero)
+    expect(fresh.vocab).toEqual(mem.vocab)
+  })
 })

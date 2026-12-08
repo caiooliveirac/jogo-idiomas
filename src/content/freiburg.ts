@@ -23,6 +23,7 @@ import { FIOS_FREIBURG } from './freiburg-fios.ts'
 import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 import { PLACAS_FREIBURG, SPOTS_PLACAS } from './freiburg-placas.ts'
 import { VOLTAM_FREIBURG } from './freiburg-voltam.ts'
+import { atividadeBaechle, comercioHug, gatilhosFreiburg, PRECOS_HUG } from './freiburg-atividade.ts'
 
 // Marcos da praça para onde quem passeia se vira ao parar (mesmas coordenadas dos rótulos do mapa).
 const MUENSTER = { x: 3, z: -12 }
@@ -290,11 +291,27 @@ const freiburgBase: CityContent = {
   id: 'freiburg',
   name: 'Freiburg · Münsterplatz',
   lang: 'de',
-  lostItem: true,
+  atividades: [atividadeBaechle],
+  comercio: comercioHug,
+  gatilhosTrilha: gatilhosFreiburg,
+  pacote: {
+    idioma: { nomeIdioma: 'alemão', escrita: 'latina', direcao: 'ltr', subtituloInicio: 'Uma praça viva com vários moradores disponíveis ao mesmo tempo.' },
+    marcos: [
+      { nome: 'Freiburger Münster', at: { x: 3, z: -12 } },
+      { nome: 'Historisches Kaufhaus', at: { x: -31.5, z: 21.75 } },
+      { nome: 'Fischbrunnen', at: { x: 30, z: 14.1 } },
+      { nome: 'Bächle' },
+    ],
+    conexoes: { ligacoes: ['strasbourg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_freiburg.jpg'],
+  },
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
+    // Lena: morador real (ID persistente 'lena'), conduzido pela atividade do Bächle (freiburg-atividade.ts).
+    { id: 'lena', who: 'lena', at: { x: 30, z: 14.1 }, color: '#e0a020', modelo: 'lena', atividade: 'lena-barco',
+      role: 'Neta da Frau Hug', summary: 'Brinca com o barquinho vermelho no Bächle, perto do Fischbrunnen.' },
     { id: 'hug', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.pagar-e-pedir-a-conta', 'de.can.falar-da-rotina-diaria', 'de.can.tratar-por-du-ou-sie'], who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
-      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug',
+      capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug', objetoMao: 'hug_brezel',
       role: 'Padeira (Bäckerei Hug)', summary: 'Vende Brezel, Laugenstange e Nusszopf no lado sul da praça.',
       rotinaTrabalho: { postos: [{ x: -7.6, z: 21.3, lugar: 'estante', olharPara: { x: -7.6, z: 23.25 }, parada: [3, 6], gestos: ['arrumar'] }, { x: -5.75, z: 21, lugar: 'balcao', olharPara: { x: -6, z: 20.4 }, parada: [4, 7], gestos: ['cobrar', 'ocioso'] }, { x: -6, z: 21.85, lugar: 'vitrine', olharPara: BAECKEREI, parada: [2, 4], gestos: ['arrumar'] }] } },
     // Missão "Bitte nicht füttern!" (freiburg-krokodil.ts): o Jonas jura que há um crocodilo no canal; o turista pede o caminho.
@@ -386,9 +403,9 @@ const freiburgBase: CityContent = {
   },
   // Proposta de ritmo, pendente do Caio (P-03). Jogador corre a 4,5 m/s.
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3.2, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2.0, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   lexicon: [
     { de: 'das Boot', pt: 'o barco', re: 'Boot|Schiffle' },
@@ -486,7 +503,7 @@ const freiburgBase: CityContent = {
     { de: 'die Traube', pt: 'o cacho de uva', re: 'Traube' },
   ],
   helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.', bye: 'Tschüss, bis später!', byePt: 'Tchau, até mais!' },
-  shop: { A1: { Brezel: 100 }, A2: { Brezel: 120 }, B1: { Laugenstange: 140, Nusszopf: 230 } },
+  shop: PRECOS_HUG as CityContent['shop'],
   eventRewards: {
     lenda: { collect: 'lenda-baechle', xp: 5 },
     barco_pego: { xp: 15 },

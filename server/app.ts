@@ -13,6 +13,8 @@ import { nivelAutonomo, registrar } from '../src/core/conversa/motor.ts'
 import type { CanalEvidencia, Evidencia, ModoEvidencia, OrigemEvidencia } from '../src/core/conversa/tipos.ts'
 import type { Partida } from '../src/core/conversa/turno.ts'
 import { langDe, livroVazio, ORIGENS, paginaDoHistorico, registrarNoLivro, resumoPeriodo, tentativaDe, tentativasNovas } from '../src/core/conversa/livro.ts'
+import type { Voz } from './voz.ts'
+import { vozDoMorador } from './vozes.ts'
 
 export interface Mundo { fichas: Record<string, Record<string, Ficha>>; percursos: Record<string, Percurso>; itens: Record<string, readonly ItemCurriculo[]> }
 
@@ -27,6 +29,10 @@ export interface DepsApp {
   cookieSeguro?: boolean
   /** Só em serviço de teste/comparação: aceita o cabeçalho x-agora (ms) como relógio do turno. */
   relogioTeste?: boolean
+  /** Voz dos moradores (ElevenLabs, server/voz.ts). Sem ela a conversa segue em texto. */
+  voz?: Voz
+  /** Teto de falas pedidas por conta por minuto. */
+  falasPorMinuto?: number
 }
 
 const COOKIE = 'jogo_sessao'
@@ -72,6 +78,9 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurno | string {
     camadas: { rom: camadas.rom !== false, pt: camadas.pt !== false },
     sugestoesMostradas: sug.map(s => ({ orig: texto((s as Record<string, unknown>)?.orig, 120), rom: texto((s as Record<string, unknown>)?.rom, 160), pt: texto((s as Record<string, unknown>)?.pt, 160) })),
     ...(o.canal === 'fala' ? { canal: 'fala' as const } : {}),
+    ...(texto(o.enredo, 400) ? { enredo: texto(o.enredo, 400) } : {}),
+    assuntos: (Array.isArray(o.assuntos) ? o.assuntos : []).slice(0, 8).map(x => texto(x, 100)).filter(id => /^[a-z]{2,3}\.can\.[a-z0-9-]+$/.test(id)),
+    ...(o.voz === true ? { voz: true } : {}),
   }
 }
 
@@ -149,6 +158,8 @@ export function partidaDoAparelho(p: Partida): Partida {
 export function criarApp(d: DepsApp) {
   const ritmo = new Map<string, number[]>()
   const limite = d.turnosPorMinuto ?? 30
+  const ritmoVoz = new Map<string, number[]>()
+  const limiteVoz = d.falasPorMinuto ?? 90
   const setCookie = (token: string) => `${COOKIE}=${token}; Path=/jogo/; HttpOnly; SameSite=Lax; Max-Age=${400 * 86400}${d.cookieSeguro === false ? '' : '; Secure'}`
 
   async function sessaoOuNova(req: IncomingMessage, nomeAparelho: string) {
@@ -172,7 +183,7 @@ export function criarApp(d: DepsApp) {
     const url = new URL(req.url ?? '/', 'http://x')
     const rota = url.pathname.replace(/^\/jogo\/api/, '')
     try {
-      if (req.method === 'GET' && rota === '/saude') return json(res, 200, { ok: true, ...d.info })
+      if (req.method === 'GET' && rota === '/saude') return json(res, 200, { ok: true, ...d.info, voz: d.voz ? { ligada: d.voz.ligada(), modelo: d.voz.estado().modelo } : { ligada: false } })
 
       // Conta: cria na primeira visita (cookie); o aparelho manda o save local para não perder progresso.
       if (req.method === 'POST' && rota === '/conta') {
@@ -275,7 +286,34 @@ export function criarApp(d: DepsApp) {
           if (!r.repetido) registrarNoLivro(livroDaConta(c, lang), r.evidencias)
           return r
         })
+        // Som ligado no aparelho: o áudio das falas começa a ser gerado já, enquanto a resposta viaja.
+        if (ped.voz && d.voz?.ligada() && !resultado.repetido) {
+          for (const fala of resultado.resposta.fala) void d.voz.falar({ voz: vozDoMorador(ped.cidade, ped.npc, lang), lang, texto: fala.orig }).catch(() => undefined)
+        }
         return json(res, 200, { ok: true, resultado })
+      }
+
+      // Voz do morador: só a fala de um turno que esta conta tem (a legenda que o motor validou), nunca texto
+      // mandado pelo aparelho. Áudio em cache não custa nada; sem chave, sem crédito ou no teto, segue o texto.
+      if (req.method === 'GET' && rota === '/conversa/voz') {
+        const cidade = texto(url.searchParams.get('cidade'), 20), npc = texto(url.searchParams.get('npc'), 20)
+        const ficha = d.mundo.fichas[cidade]?.[npc]
+        if (!ficha) return json(res, 404, { erro: 'morador sem conversa livre' })
+        if (!d.voz?.ligada()) return json(res, 503, { erro: 'voz-desligada' })
+        const agora = d.agora()
+        const janela = (ritmoVoz.get(sessao.conta) ?? []).filter(t => agora - t < 60_000)
+        if (janela.length >= limiteVoz) return json(res, 429, { erro: 'devagar' })
+        ritmoVoz.set(sessao.conta, [...janela, agora])
+        const c = await d.armazem.ler(sessao.conta)
+        const fala = c?.partida.turnos[texto(url.searchParams.get('turno'), 64)]?.resultado.resposta.fala[num(url.searchParams.get('i') ?? undefined, 0, 9, 0)]
+        if (!fala) return json(res, 404, { erro: 'fala desconhecida' })
+        const r = await d.voz.falar({ voz: vozDoMorador(cidade, npc, ficha.lang), lang: ficha.lang, texto: fala.orig })
+        if ('erro' in r) return r.erro === 'vazio' ? (res.writeHead(204, { 'cache-control': 'no-store' }), void res.end()) : json(res, 503, { erro: `voz-${r.erro}` })
+        res.writeHead(200, {
+          'content-type': 'audio/mpeg', 'content-length': String(r.audio.length), 'cache-control': 'private, max-age=604800',
+          'x-voz-origem': r.origem, 'x-voz-ms': String(r.ms), 'x-voz-modelo': r.modelo,
+        })
+        return void res.end(r.audio)
       }
       return json(res, 404, { erro: 'rota desconhecida' })
     } catch (e) {

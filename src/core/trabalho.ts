@@ -1,6 +1,6 @@
 // Rotina de quem trabalha no balcão (ex.: Frau Hug): circula pelo trabalho com pausas de duração diferente —
 // arruma a estante numa ponta, confere a vitrine no meio do caminho, atende no balcão na outra ponta e volta.
-// Função pura do relógio de trabalho (`hugWork`), que não corre durante o diálogo: por isso ela não salta
+// Função pura do relógio de trabalho (`state.workClock`), que não corre durante o diálogo: por isso ela não salta
 // de posição ao abrir nem ao fechar a conversa. O ciclo total continua 2 × (parada + andar) (validador de interiores).
 import type { Vec } from './types.ts'
 import { rotinaRonda, type EstadoRotina, type PontoRonda, type Ronda } from './ronda.ts'

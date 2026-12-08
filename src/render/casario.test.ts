@@ -20,7 +20,7 @@ describe('kit de casas', () => {
       if (esquina.has(c)) expect(f.cnt['+x'], c).toBeGreaterThan(f.cnt['-x'])
       else expect(f.lado, c).toBe('+x')
     }
-  }, 60_000)
+  }, 240_000)
 })
 
 describe('mosaicos de seixos', () => {

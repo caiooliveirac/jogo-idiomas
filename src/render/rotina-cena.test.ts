@@ -54,7 +54,10 @@ vi.mock('./modelo.ts', () => ({
   casaNaVaga: async () => null,
 }))
 
+const viewsCriadas: View[] = []
+
 afterEach(() => {
+  for (const v of viewsCriadas.splice(0)) v.dispose()
   vi.unstubAllGlobals()
   loads.actors.length = 0
   loads.scene = null
@@ -83,25 +86,42 @@ function montar(semente: number) {
   const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
   g.state.rotinaFase = semente
   const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa))
+  viewsCriadas.push(view)
   return { g, view }
 }
 
-/** Resolve todos os GLTF pedidos com dublês (morador id → dublê pelo nome do modelo). */
-async function chegarModelos() {
+/** Resolve todos os GLTF pedidos (onda inicial + ondas incrementais) com dublês. */
+async function chegarModelos(g: Game, view: View) {
   const atores = new Map<string, Dubla>()
-  for (const req of loads.actors.splice(0)) {
-    const a = fakeActor(req.name)
-    atores.set(req.name, a)
-    req.resolve(a)
+  const resolverPendentes = () => {
+    for (const req of loads.actors.splice(0)) {
+      const a = fakeActor(req.name)
+      atores.set(req.name, a)
+      req.resolve(a)
+    }
   }
-  await Promise.resolve(); await Promise.resolve()
+  const drenar = async (pronto: () => boolean) => {
+    for (let passo = 0; passo < 500; passo++) {
+      resolverPendentes()
+      await Promise.resolve(); await Promise.resolve(); await Promise.resolve()
+      resolverPendentes()
+      if (pronto() && loads.actors.length === 0) break
+    }
+  }
+  await drenar(() => view.estadoOndas().inicial.concluida)
+  await view.ready
+  view.draw(g, 1 / 30)
+  await drenar(() => {
+    const o = view.estadoOndas()
+    return o.corredor.concluida && o.resto.concluida
+  })
   return atores
 }
 
 /** Relógio corre sem o jogador se mexer (sem `step`: nada de diálogo disparando por proximidade). */
 function observar(g: Game, view: View, dt: number) {
   g.state.t += dt
-  g.state.hugWork += dt
+  g.state.workClock += dt
   view.draw(g, dt)
 }
 
@@ -129,8 +149,8 @@ describe('rotina viva dos moradores na cena (#593)', () => {
     expect(fotos.some(f => f.andando.length > 0)).toBe(true)
     // e não é sempre o mesmo conjunto parado/andando
     expect(new Set(fotos.map(f => f.andando.join(','))).size).toBeGreaterThan(1)
-    // quem não tem ronda fica no seu lugar de sempre (personagens reconhecíveis no mesmo ponto)
-    for (const n of freiburg.npcs.filter(x => !x.ronda && !x.work)) expect(a.pos[n.id]).toEqual(n.at)
+    // quem não tem ronda nem atividade fica no seu lugar de sempre (personagens reconhecíveis no mesmo ponto)
+    for (const n of freiburg.npcs.filter(x => !x.ronda && !x.work && !x.atividade)) expect(a.pos[n.id]).toEqual(n.at)
   })
 
   it('prepararPrimeiroQuadro sincroniza os moradores com npcRotina já antes de revelar a cena (sem salto no 1º draw)', async () => {
@@ -153,7 +173,7 @@ describe('rotina viva dos moradores na cena (#593)', () => {
     g.state.player = { x: -18, z: 6.5 }
     expect(isBlocked(freiburgMapa, g.state.player)).toBe(false)
     view.draw(g, 1 / 30)
-    const atores = await chegarModelos()
+    const atores = await chegarModelos(g, view)
     const joris = atores.get('joris')!
     const passant = loads.scene!.getObjectByName('morador:passant')!
     expect(passant).toBeTruthy()
@@ -200,7 +220,7 @@ describe('rotina viva dos moradores na cena (#593)', () => {
   it('abordar um morador andando: congela na conversa, vira para o jogador e retoma sem salto', async () => {
     const { g, view } = montar(5)
     view.draw(g, 1 / 30)
-    await chegarModelos()
+    await chegarModelos(g, view)
     const dt = 1 / 30
     // espera o Joris estar no meio de um trecho, andando depressa
     let guarda = 0
@@ -256,7 +276,7 @@ describe('rotina viva dos moradores na cena (#593)', () => {
   it('orçamento mobile: depois da pose inicial, moradores distantes não rodam ator.update; nada vaza de streetRoot', async () => {
     const { g, view } = montar(5)
     view.draw(g, 1 / 30)
-    const atores = await chegarModelos()
+    const atores = await chegarModelos(g, view)
     const scene = loads.scene!
     const street = scene.getObjectByName('street-root')!
     const filhosAntes = scene.children.length

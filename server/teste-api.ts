@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net'
 import { afterEach } from 'vitest'
 import { FICHAS, PERCURSOS } from '../src/content/conversa/index.ts'
 import { CURRICULOS } from '../src/content/curriculo/index.ts'
-import { criarApp } from './app.ts'
+import { criarApp, type DepsApp } from './app.ts'
 import { criarArmazem } from './armazem.ts'
 
 export const MUNDO = { fichas: FICHAS, percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) }
@@ -14,10 +14,10 @@ export const MUNDO = { fichas: FICHAS, percursos: PERCURSOS, itens: Object.fromE
 let srv: Server | null = null
 afterEach(() => { srv?.close(); srv = null })
 
-export async function subir(modelo = async () => null) {
+export async function subir(modelo = async () => null, extra: Partial<DepsApp> = {}) {
   let t = Date.UTC(2026, 11, 7, 12)
   const armazem = criarArmazem('/tmp/nao-usado', { memoria: true, agora: () => t })
-  srv = createServer(criarApp({ armazem, modelo, mundo: MUNDO, agora: () => (t += 1000), info: {}, cookieSeguro: false }))
+  srv = createServer(criarApp({ armazem, modelo, mundo: MUNDO, agora: () => (t += 1000), info: {}, cookieSeguro: false, ...extra }))
   await new Promise<void>(r => srv!.listen(0, '127.0.0.1', r))
   const base = `http://127.0.0.1:${(srv!.address() as AddressInfo).port}/jogo/api`
   return function aparelho() {

@@ -33,7 +33,7 @@ const falas = (g: Game) => g.state.shown.map(l => l.de).join(' | ')
 function dentro(g: Game, interiorId: string, npcId: string) {
   enterInterior(g, interiorId)
   const npc = activeInterior(g)!.npcs.find(n => n.id === npcId)!
-  const p = interiorNpcPosition(npc, g.state.hugWork).pos
+  const p = interiorNpcPosition(npc, g.state.workClock).pos
   g.state.player = { x: p.x, z: p.z + 0.8 }
   const acao = nearbyInteriorAction(g)
   if (acao?.targetId !== npcId) return

@@ -92,7 +92,7 @@ describe('elos e medalhas (specs/elos-e-conquistas.md)', () => {
     g.state.profile.de = { ...emptyLangProfile(), fala: { demonstrado: 9, exposicao: 9, ultimo: 0 } } // evidência de Prata
     enterInterior(g, 'padaria-hug')
     const hug = activeInterior(g)!.npcs.find(n => n.id === 'hug')!
-    const p = interiorNpcPosition(hug, g.state.hugWork).pos
+    const p = interiorNpcPosition(hug, g.state.workClock).pos
     g.state.player = { x: p.x, z: p.z + 0.8 }
     executeInteriorAction(g, nearbyInteriorAction(g)!, { openDialog: r => { openDialogNode(g, r.node, r.speakerId) }, openOrder: () => {}, openInspect: () => {}, exit: () => {} })
     expect(g.state.node).toBe('hug_prova')

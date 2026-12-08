@@ -72,7 +72,7 @@ describe('Strasbourg · Rue Mercière (ruas 0 → 1, #397)', () => {
     expect(distanciaFaixa(g, rouxInterior.portal.at)).toBeGreaterThanOrEqual(FOLGA)
     const roux = m.boxes.find(b => b.name === 'Boulangerie Roux')!
     expect(roux.z - roux.d / 2 - rua.de.z).toBe(8)
-    const [a, b] = m.water
+    const [a, b] = m.water!
     for (let i = 0; i <= 200; i++) {
       const p = { x: a.x + (b.x - a.x) * i / 200, z: a.z + (b.z - a.z) * i / 200 }
       expect(distanciaFaixa(g, p)).toBeGreaterThanOrEqual(19)
@@ -133,7 +133,7 @@ describe('Strasbourg · Rue du Vieux-Marché-aux-Poissons (ruas 1 → 2, #432)',
       expect(distanciaFaixa(g2, p) - (p.r ?? 0.6), `${p.x},${p.z}`).toBeGreaterThanOrEqual(FOLGA)
     expect(distanciaFaixa(g2, { x: -20, z: 6 }) - 0.8).toBeCloseTo(Math.hypot(3, 0.5) - 0.8, 9) // ≈ 2,24 m
     expect(distanciaFaixa(g2, rouxInterior.portal.at)).toBeCloseTo(3.1, 9)
-    const [a, b] = m.water
+    const [a, b] = m.water!
     for (let i = 0; i <= 200; i++) {
       const p = { x: a.x + (b.x - a.x) * i / 200, z: a.z + (b.z - a.z) * i / 200 }
       expect(distanciaFaixa(g2, p)).toBeGreaterThanOrEqual(13.5)
@@ -203,7 +203,7 @@ describe('Strasbourg · Rue des Moulins (ruas 2 → 3, #447)', () => {
       expect(distanciaFaixa(g3, p) - (p.r ?? 0.6), `${p.x},${p.z}`).toBeGreaterThanOrEqual(FOLGA)
     expect(distanciaFaixa(g3, rouxInterior.portal.at)).toBeGreaterThanOrEqual(FOLGA)
     // rio l'Ill em z = 24 (borda de pedra ±0,57 m): 3,5 m da ponta sul, ≥ 2,9 m da pedra
-    const [a, b] = m.water
+    const [a, b] = m.water!
     for (let i = 0; i <= 200; i++) {
       const p = { x: a.x + (b.x - a.x) * i / 200, z: a.z + (b.z - a.z) * i / 200 }
       expect(distanciaFaixa(g3, p) - 0.57).toBeGreaterThanOrEqual(2.9)

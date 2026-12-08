@@ -3,6 +3,9 @@
 #                        sudo systemctl enable --now jogo-conversa
 # A chave fica em /etc/jogo-idiomas/conversa.env (root, 600): ANTHROPIC_API_KEY=...  (opcional: CONVERSA_MODELO,
 # CONVERSA_TETO_USD_DIA, CONVERSA_RACIOCINIO=on). Sem chave o serviço sobe e responde com o motor local.
+# Voz dos moradores (ElevenLabs), no mesmo arquivo: ELEVENLABS_API_KEY=...  (opcional: VOZ_MODELO, VOZ_MODELO_RESERVA,
+# VOZ_TETO_CARACTERES_DIA, padrão 20000). Sem chave ou sem crédito a conversa segue em texto. Áudios gerados ficam em
+# /var/www/jogo/dados/voz (cada fala é gerada uma vez).
 [Unit]
 Description=Jogo de idiomas: conversa livre com moradores
 After=network-online.target
