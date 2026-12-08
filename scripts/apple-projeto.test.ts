@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, statSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { crc32, deflateSync, inflateSync } from 'node:zlib'
 import {
   ARQUIVOS_SWIFT_COMPARTILHADOS,
   ICONE_SLOTS,
@@ -328,6 +329,21 @@ function coletarReferenciasUuid(valor: PbxValue, destino: Set<string>, chavePai 
   }
 }
 
+/**
+ * O PNG do gerador (assinatura, IHDR, um IDAT, IEND) com os mesmos pixels em outra compressão,
+ * como sai de um Node com outro zlib. `mudar` altera os pixels crus antes de recomprimir.
+ */
+function recomprimirIcone(png: Buffer, mudar: (pixels: Buffer) => void = () => {}): Buffer {
+  const pixels = inflateSync(png.subarray(41, png.length - 16))
+  mudar(pixels)
+  const idat = Buffer.concat([Buffer.from('IDAT'), deflateSync(pixels, { level: 0 })])
+  const tamanho = Buffer.alloc(4)
+  tamanho.writeUInt32BE(idat.length - 4)
+  const crc = Buffer.alloc(4)
+  crc.writeUInt32BE(crc32(idat))
+  return Buffer.concat([png.subarray(0, 33), tamanho, idat, crc, png.subarray(-12)])
+}
+
 describe('Projeto Xcode reproduzível (apple/JogoIdiomas.xcodeproj)', () => {
   it('é gerado deterministicamente e está 100% sincronizado com scripts/gerar-xcodeproj.mjs', () => {
     const primeira = gerarProjetoCompleto()
@@ -347,6 +363,28 @@ describe('Projeto Xcode reproduzível (apple/JogoIdiomas.xcodeproj)', () => {
 
     const cli = spawnSync(process.execPath, [GERADOR_PATH, '--checar'], { encoding: 'utf8' })
     expect(cli.status, cli.stderr || cli.stdout).toBe(0)
+  })
+
+  it('compara ícone pelo conteúdo: outra compressão dos mesmos pixels está em dia, pixel trocado não', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'apple-icones-'))
+    try {
+      executarGeracao({ baseDir: dir })
+      const rel = `Assets.xcassets/AppIcon.appiconset/${ICONE_SLOTS[1].filename}`
+      const original = readFileSync(join(dir, rel))
+
+      const recomprimido = recomprimirIcone(original)
+      expect(recomprimido.equals(original)).toBe(false)
+      writeFileSync(join(dir, rel), recomprimido)
+      expect(executarGeracao({ baseDir: dir, apenasChecar: true }).alterados).toEqual([])
+      expect(executarGeracao({ baseDir: dir }).alterados).toEqual([])
+      expect(readFileSync(join(dir, rel)).equals(recomprimido)).toBe(true)
+
+      writeFileSync(join(dir, rel), recomprimirIcone(original, (pixels) => { pixels[1] ^= 0xff }))
+      expect(executarGeracao({ baseDir: dir, apenasChecar: true }).alterados).toEqual([rel])
+
+      writeFileSync(join(dir, rel), original.subarray(0, 60))
+      expect(executarGeracao({ baseDir: dir, apenasChecar: true }).alterados).toEqual([rel])
+    } finally { rmSync(dir, { recursive: true, force: true }) }
   })
 
   it('tem project.pbxproj estruturalmente íntegro, sem referências quebradas nem objetos órfãos', () => {
