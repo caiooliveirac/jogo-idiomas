@@ -141,8 +141,8 @@ it('Cairo aceita currículo complementar da mesma cidade e exige a forma escrita
 
 describe('francês na conversa livre de Strasbourg (#555/#632)', () => {
   const nucleoFr = (orig: string) => orig.replace(/^(?:le|la|les|un|une|des)\s+/i, '').replace(/^l[’']/i, '').trim()
-  it('versão fr-2026.12.3; os 24 objetos das 6 fichas viram itens fr.lex (fonte jogo-strasbourg, ordem 6001+, seção sem dígito)', () => {
-    expect(CURRICULOS.fr.versao).toBe('fr-2026.12.3')
+  it('versão fr-2026.12.4; os 24 objetos das 6 fichas viram itens fr.lex (fonte jogo-strasbourg, ordem 6001+, seção sem dígito)', () => {
+    expect(CURRICULOS.fr.versao).toBe('fr-2026.12.4')
     expect(validarCurriculo(CURRICULOS.fr)).toEqual([])
     const lex = CURRICULOS.fr.itens.filter(i => i.id.startsWith('fr.lex.'))
     expect(lex.length).toBe(24)

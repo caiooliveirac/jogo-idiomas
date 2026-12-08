@@ -1,12 +1,14 @@
 // Revisão adversarial da conversa livre de Strasbourg (#563, parte t2 da #553). Cada bloco trava um defeito real
 // achado na entrega da t1 (#555) e falharia na versão anterior; os blocos de cobertura (boatos nos 6 sentidos,
 // gatilho por horário, isolamento) fecham o que a t1 só testou em parte. Sem navegador e sem API paga.
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
+import { FICHAS_DUBLIN } from '../../content/conversa/dublin.ts'
 import { FICHAS_CAIRO } from '../../content/conversa/cairo.ts'
 import { FICHAS_FREIBURG } from '../../content/conversa/freiburg.ts'
 import { FICHAS_KYOTO } from '../../content/conversa/kyoto.ts'
 import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
-import { FICHAS_STRASBOURG } from '../../content/conversa/strasbourg.ts'
+import { FICHAS_STRASBOURG, UNIDADES_FR } from '../../content/conversa/strasbourg.ts'
 import { FICHAS_XIAN } from '../../content/conversa/xian.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
 import { rpg } from '../../content/rpg.ts'
@@ -15,7 +17,10 @@ import { strasbourgMapa } from '../../content/strasbourg-mapa.ts'
 import { capituloAtual, newGame } from '../game.ts'
 import { medir } from '../metas.ts'
 import { fracaoNativa, parecePortuguesBr } from './escrita.ts'
-import { moradorParaConversaLivre } from './gatilho.ts'
+import { cenaPendente, fecharCenaPelaConversa } from './cena.ts'
+import { fichasDaCidade } from './ficha-derivada.ts'
+import { askNpc, CANONICAL_KNOWLEDGE } from '../conhecimento.ts'
+import { moradorParaConversaLivre, substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, aplicarMemoria, memoriaVazia } from './motor.ts'
 import { sistemaEstavel } from './prompt.ts'
@@ -138,7 +143,7 @@ describe('#563 · prompt de francês coerente', () => {
 })
 
 describe('#563 · boatos nos 6 sentidos, com horário e privacidade', () => {
-  const pares = [['roux', 'bastien'], ['roux', 'lucie'], ['lucie', 'bastien']] as const
+  const pares = [['roux', 'bastien'], ['roux', 'lucie'], ['lucie', 'bastien'], ['odile', 'colette'], ['colette', 'etienne'], ['etienne', 'odile']] as const
   for (const [a, b] of pares) for (const [de, para] of [[a, b], [b, a]]) {
     it(`${de} → ${para}: chega só depois do encontro; o privado nunca`, () => {
       const hora = F[de].encontros.find(e => e.com === para)!.hora
@@ -154,6 +159,10 @@ describe('#563 · boatos nos 6 sentidos, com horário e privacidade', () => {
       const tarde = montarContexto(p, F[para], ped('t-t', 'Bonjour', { npc: para, hora: hora + 1, tJogo: antes + 3 * 3_600_000 }), deps())
       expect(tarde.lembrancas.some(l => l.tipo === 'ouviu' && l.texto === 'o jogador vem de Salvador')).toBe(true)
       expect(tarde.lembrancas.some(l => l.texto.includes('emprego'))).toBe(false)
+      if (['odile', 'colette', 'etienne'].includes(de)) for (const antigo of ['roux', 'lucie', 'bastien']) {
+        const ctx = montarContexto(p, F[antigo], ped('t-isolado', 'Bonjour', { npc: antigo, hora: 23, tJogo: Date.UTC(2026, 11, 7, 23) }), deps())
+        expect(ctx.lembrancas).toEqual([])
+      }
     })
   }
 })
@@ -184,12 +193,13 @@ describe('#563 · gatilho: a conversa livre nunca engole um capítulo pendente n
 })
 
 describe('#563 · isolamento e escopo', () => {
-  it('as respostas locais de de/ja/zh/arz não mudam com as heurísticas de fr', () => {
+  it('as respostas locais de de/ja/zh/arz/en não mudam com as heurísticas de fr', () => {
     const outros: [Record<string, Ficha>, string, string[]][] = [
       [FICHAS_FREIBURG, 'de', ['Eine Brezel, danke', 'Wie bitte?', 'Ich bin Caio', 'tá bom, obrigado', 'Pardon ?', 'Comment ?', 'Bonne nuit', 'Merci', 'Ich bin En']],
       [FICHAS_KYOTO, 'ja', ['Pardon ?', 'Bonne nuit', 'ありがとう', 'Comment vous appelez-vous ?']],
       [FICHAS_XIAN, 'zh', ['Pardon ?', 'Bonne nuit', '谢谢']],
       [FICHAS_CAIRO, 'arz', ['Pardon ?', 'Bonne nuit', 'شكرا', 'merci']],
+      [FICHAS_DUBLIN, 'en', ['Bonne nuit', 'Comment acheter ?', 'Thank you', 'Hello']],
     ]
     for (const [fichas, lang, frases] of outros) {
       const itens = curriculoDe(lang)!.itens
@@ -207,5 +217,102 @@ describe('#563 · isolamento e escopo', () => {
   it('exatamente 6 moradores na conversa de Strasbourg (nenhum 7º)', () => {
     expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'colette', 'etienne', 'lucie', 'odile', 'roux'])
     expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(6)
+  })
+})
+
+describe('#777 · regressões dos três novos moradores', () => {
+  const casos = [
+    ['odile', 'pharmacie', 'Des pharmacies ?', 'la pharmacie', 'onde fica a farmácia?'],
+    ['odile', 'médicament', 'Des medicaments ?', 'le médicament', 'quero um medicamento'],
+    ['odile', 'croix-verte', 'Des croix vertes ?', 'la croix verte', 'onde está a cruz verde?'],
+    ['odile', 'eau', "De l'eau ?", 'l’eau', 'quero um copo de água'],
+    ['colette', 'pomme', 'Des pommes ?', 'la pomme', 'quero um quilo de maçãs'],
+    ['colette', 'kilo', 'Des kilos ?', 'le kilo', 'quero dois kilos de frutas'],
+    ['colette', 'marché', 'Des marches ?', 'le marché', 'que marche bem'],
+    ['colette', 'fruits', 'Les fruits ?', 'les fruits', 'quero comer frutas'],
+    ['etienne', 'université', "Qu’est-ce que c’est, l'universite ?", 'l’université', 'onde fica a universidade?'],
+    ['etienne', 'quai', 'Des quais ?', 'le quai', 'quais são as ruas?'],
+    ['etienne', 'rivière', 'Des rivieres ?', 'la rivière', 'onde fica o rio?'],
+    ['etienne', 'histoire', "Des histoires ?", 'l’histoire', 'gosto de história'],
+  ] as const
+  it.each(casos)('%s · %s: citação, forma e português', async (npc, slug, frase, objeto, pt) => {
+    const id = 'fr.lex.' + slug
+    expect(acharItens('fr', ITENS, frase)).toContain(id)
+    expect(acharItens('fr', ITENS, pt)).not.toContain(id)
+    expect(parecePortuguesBr(pt, 'fr')).toBe(true)
+    const r = await processarTurno(partidaVazia(), ped('t-777-pt-' + slug, pt, { npc }), deps())
+    expect(r.evidencias.filter(e => e.iniciativa === 'jogador' && e.item === id)).toEqual([])
+    expect(local(npc, frase, 1).fala[0].orig).toBe(objeto.startsWith('les ') ? 'Ce sont ' + objeto + '.' : 'C’est ' + objeto + '.')
+  })
+  it('perguntas curtas de verdade não pedem repetição', () => {
+    for (const s of ['Comment acheter ?', 'Comment étudier ?', 'Comment, pharmacie ?'])
+      expect(local('odile', s).sentido).not.toBe('não entendeu')
+    for (const s of ['marche', 'marches']) expect(fracaoNativa('fr', s)).toBe(0)
+    expect(parecePortuguesBr('que marche bem', 'fr')).toBe(true)
+  })
+  it.each([['odile', 'Un médicament, s’il vous plaît'], ['colette', 'Je voudrais un kilo de pommes'], ['etienne', 'Je voudrais un café']])('sem venda: %s', async (npc, entrada) => {
+    expect(local(npc, entrada).acao).not.toBe('oferecer_item')
+    const r = await processarTurno(partidaVazia(), ped('t-777-' + npc, entrada, { npc }), {
+      ...deps(), modelo: async () => ({ r: resp({ acao: 'oferecer_item', item: 'cafe-fr' }), m: { modelo: 'x', latenciaMs: 1, entrada: 1, saida: 1, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } }),
+    })
+    expect(r.venda).toBeNull()
+  })
+  it.each([['odile', 'odile:conseil'], ['colette', 'colette:pommes'], ['etienne', 'etienne:rencontre']])('fecha %s uma única vez por frase ou intenção', (npc, flag) => {
+    for (const intencao of [false, true]) {
+      const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000, freeExplore: true }, rpg)
+      expect(substituiCena(g, npc)).toBe(true)
+      const p = cenaPendente(g, npc)!
+      expect(p.certas).toHaveLength(1)
+      const entrada = { texto: intencao ? 'outras palavras' : p.certas[0].de, entrada: 'escrita' as const, objetivosResolvidos: intencao ? p.objetivos : [] }
+      expect(fecharCenaPelaConversa(g, npc, entrada)).toMatchObject({ terminou: true, porIntencao: intencao })
+      expect(g.state.flags.filter(f => f === flag)).toHaveLength(1)
+      const antes = JSON.stringify(g.state)
+      expect(fecharCenaPelaConversa(g, npc, entrada)).toBeNull()
+      expect(JSON.stringify(g.state)).toBe(antes)
+      for (const antigo of ['roux', 'lucie', 'bastien']) expect(substituiCena(g, antigo)).toBe(false)
+    }
+  })
+  it('preserva ficha derivada e os dados autorais anteriores (hash da versão anterior à #632)', () => {
+    expect(fichasDaCidade(strasbourg, F, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
+    const hash = createHash('sha256').update(JSON.stringify([{ roux: F.roux, lucie: F.lucie, bastien: F.bastien }, UNIDADES_FR.slice(0, 10)])).digest('hex')
+    expect(hash).toBe('c8dadf2c554f0ace4246f6454104423e73da77b36d50854edf8e136a270216fc')
+  })
+})
+
+describe('#777 · cânone das cenas e conhecimento', () => {
+  it('a família de Étienne não muda com o nível do jogador', () => {
+    for (const nivel of ['A1', 'A2', 'B1'] as const) {
+      const texto = strasbourg.dialog[nivel].etienne_quai.lines.map(l => l.de).join(' ')
+      expect(texto).toMatch(/(?:Mon frère est à Colmar|mon frère et mes parents sont restés à Colmar)/)
+      expect(texto).not.toContain('Mon frère aussi')
+    }
+    expect(strasbourg.npcs.find(n => n.id === 'etienne')!.summary).toContain('irmão em Colmar')
+    expect(F.etienne.fatos.join(' ')).toContain('O irmão e os pais dele ficaram em Colmar.')
+    expect(F.etienne.fatos.join(' ')).toContain('história da universidade de Strasbourg começa em 1538')
+  })
+  it('conhecimento mantém o fato, o encaminhamento e o registro de cada morador', () => {
+    const base = CANONICAL_KNOWLEDGE
+    expect(base.npcs.odile.profession).toContain('atrás da Maison Kammerzell')
+    for (const npc of ['odile', 'colette', 'etienne']) {
+      const perfil = base.npcs[npc]
+      for (const intentId of perfil.knownIntents) {
+        const i = base.intents.find(x => x.intentId === intentId)!
+        expect(i.city).toBe('strasbourg')
+        expect(i.owners).toContain(npc)
+        for (const nivel of ['A1', 'A2', 'B1'] as const) {
+          const a = askNpc(base, 'strasbourg', npc, i.suggestedQuestion.pt, nivel)
+          expect(a).toMatchObject({ known: true, intentId, factId: i.fact.id })
+          if (npc !== 'etienne') expect(a.reply.target).not.toMatch(/\b(?:tu|toi|ton|ta|tes|dis|utilise|touche)\b/i)
+          expect(a.reply.target).not.toMatch(/mots surlignés|profil de français|touche les mots/)
+        }
+      }
+      const a = askNpc(base, 'strasbourg', npc, 'Où est Henri ?', 'A2')
+      if (npc !== 'odile') expect(a).toMatchObject({ known: false, referral: { npcId: 'henri' } })
+      else expect(a).toMatchObject({ known: true, intentId: 'strasbourg:henri-kammerzell' })
+      for (const falas of Object.values(F[npc].local)) for (const f of falas) {
+        expect(f.rom).toBe('')
+        expect(f.orig).not.toMatch(npc === 'etienne' ? /\b(?:vous|votre|vos)\b/i : /(?<!\p{L})(?:tu|toi|te|ton|ta|tes)(?!\p{L})/iu)
+      }
+    }
   })
 })

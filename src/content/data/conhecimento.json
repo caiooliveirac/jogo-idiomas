@@ -68,15 +68,15 @@
       },
       "referralTemplate": {
         "A1": {
-          "target": "Demande à {npc}, à {place}.",
+          "target": "Il faut demander à {npc}, à {place}.",
           "pt": "Pergunte para {npc}, em {place}."
         },
         "A2": {
-          "target": "Tu devrais demander à {npc}, près de {place}.",
+          "target": "Le mieux est de demander à {npc}, près de {place}.",
           "pt": "Você deveria perguntar para {npc}, perto de {place}."
         },
         "B1": {
-          "target": "Le mieux est de vous adresser à {npc}, du côté de {place}.",
+          "target": "Le mieux est de s’adresser à {npc}, du côté de {place}.",
           "pt": "O melhor é falar com {npc}, ali em {place}."
         }
       },
@@ -4317,7 +4317,7 @@
             "pt": "Henri é livreiro de usados na Maison Kammerzell, na praça da Catedral."
           },
           "A2": {
-            "target": "Tu trouves Henri devant la Maison Kammerzell, la grande maison à colombages sur la place. Il connaît très bien les livres anciens.",
+            "target": "Henri se trouve devant la Maison Kammerzell, la grande maison à colombages sur la place. Il connaît très bien les livres anciens.",
             "pt": "Você encontra o Henri diante da Maison Kammerzell, a grande casa de enxaimel na praça. Ele conhece muito bem livros antigos."
           },
           "B1": {
@@ -4690,16 +4690,16 @@
         },
         "text": {
           "A1": {
-            "target": "Dis « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »",
+            "target": "On peut dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »",
             "pt": "Diga « Encore une fois, s’il vous plaît. » (mais uma vez) ou « Plus lentement, s’il vous plaît. » (mais devagar)."
           },
           "A2": {
-            "target": "Pour suivre sans stress, utilise « Encore une fois, s’il vous plaît. » et « Plus lentement, s’il vous plaît. », et touche les mots pour les garder dans ta liste.",
-            "pt": "Para acompanhar sem pressa, use « Encore une fois, s’il vous plaît. » e « Plus lentement, s’il vous plaît. », e toque nas palavras para guardar na sua lista."
+            "target": "Pour suivre sans stress, on peut dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » et noter les mots nouveaux.",
+            "pt": "Para acompanhar sem pressa, pode-se dizer « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » e anotar as palavras novas."
           },
           "B1": {
-            "target": "N’hésite jamais à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : les mots surlignés peuvent être enregistrés dans ton profil de français.",
-            "pt": "Use « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: as palavras destacadas podem ser salvas no seu perfil de francês."
+            "target": "Il ne faut pas hésiter à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : noter les mots nouveaux aide à les retenir.",
+            "pt": "Não hesite em dizer « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: anotar as palavras novas ajuda a memorizá-las."
           }
         }
       },

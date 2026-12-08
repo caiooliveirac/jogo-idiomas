@@ -25,8 +25,8 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     lucie: { id: 'fBpCO0Kf0krKLYGOu65w', nome: 'Émilie - conseillère service client' }, // dona da winstub
     bastien: { id: 'fEtpdogpDkBrq53KdupV', nome: 'David - Professional Narrator' }, // ex-professor, mais velho
     odile: { id: '5OnMHwgTFgvPVwE8jP6B', nome: 'Anaïs' }, // farmacêutica, meia-idade (acervo ElevenLabs fr)
-    colette: { id: '3C1zYzXNXNzrB66ON8rj', nome: 'Jade - Customer Service' }, // feirante de frutas (curada em VOZ_PADRAO.fr.f)
-    etienne: { id: 'AfbuxQ9DVtS4azaxN1W7', nome: 'Léo - French Pro Voice Artist for Narration & More' }, // estudante do cais (curada em VOZ_PADRAO.fr.m)
+    colette: { id: 'K7gx0ylJdff0yjM2uVQS', nome: 'Jeanne Mance' }, // feirante de frutas (acervo fr, sotaque franco-canadense)
+    etienne: { id: 'nbiTBaMRdSobTQJDzIWm', nome: 'Antoine' }, // estudante do cais (acervo fr)
   },
   kyoto: {
     haruto: { id: '4oeIbMTUt5QeJy4ZX1FC', nome: 'Koichi – Deep Cinematic Japanese Voice' }, // carpinteiro, 46

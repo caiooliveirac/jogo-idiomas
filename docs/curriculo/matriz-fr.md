@@ -2,7 +2,7 @@
 
 Legenda e regras: [matriz.md](matriz.md).
 
-## fr · versão fr-2026.12.3 · cidade: strasbourg
+## fr · versão fr-2026.12.4 · cidade: strasbourg
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ Legenda e regras: [matriz.md](matriz.md).
 - `referentiel-a1`: Niveau A1 pour le français (Beacco e Porquier). 2007, ISBN impresso 978-2-278-05642-5 (o dígito verificador não confere; ISBN-10 2-278-05642-5), conforme a página de créditos do sumário público e a bibliografia do Conselho da Europa; só o sumário (cap. 3 Fonctions, cap. 6 Notions spécifiques) foi consultado, não o conteúdo. Didier. <https://www.coe.int/fr/web/common-european-framework-reference-languages/reference-level-descriptions-rlds-developed-so-far> Papel: referência de nível A1, não lista de exame.
 - `inventaire-cecr`: Inventaire linguistique des contenus clés des niveaux du CECRL. PDF oficial, ano e número de edição não confirmados. Disponibilizado por France Éducation international. <https://www.france-education-international.fr/document/cecrl> Papel: conferência de funções e temas A1 (annexe E, p. 56; compras, p. 22).
 - `delf-a1`: Manuel du candidat DELF A1. Versão de julho de 2026 (Sèvres; versões tout public, scolaire e junior), a que o link entrega em 07/12/2026; §2.4.1, p. 6. France Éducation international. <https://france-education-international.fr/document/manuel-candidat-delf-a1> Papel: quatro provas oficiais (3 coletivas + produção oral individual).
-- `jogo-strasbourg`: Strasbourg · cenas do jogo. fr-2026.12.3. jogo-idiomas. Papel: objetivos locais, leitura de mensagens e léxico da conversa livre.
+- `jogo-strasbourg`: Strasbourg · cenas do jogo. fr-2026.12.4. jogo-idiomas. Papel: objetivos locais, leitura de mensagens e léxico da conversa livre.
 
 </details>
 
