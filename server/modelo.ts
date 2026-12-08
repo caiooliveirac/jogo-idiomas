@@ -1,9 +1,17 @@
-// Chamada ao Claude (Haiku 5.5 por padrão) para a fala do morador. Só no servidor: a chave nunca vai ao aparelho.
+// Chamada ao Claude (Opus 5.5 effort low por padrão) para a fala do morador. Só no servidor: a chave nunca vai ao aparelho.
 // Ficha + regras = prefixo estável com cache; contexto curto e a fala do jogador no fim.
 import Anthropic from '@anthropic-ai/sdk'
 import { ESQUEMA_RESPOSTA, contextoCurto, sistemaEstavel } from '../src/core/conversa/prompt.ts'
 import { custo, lerResposta, type Precos } from '../src/core/conversa/resposta.ts'
-import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
+import type { Metricas, RespostaNpc } from '../src/core/conversa/tipos.ts'
+import type { ChamadaModelo } from '../src/core/conversa/turno.ts'
+
+export type ModoPensamento = 'disabled' | 'adaptive' | 'between_tools' | 'omitir'
+export type EsforcoModelo = 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+
+export type ChamadaModeloComSinal = ChamadaModelo & { signal?: AbortSignal }
+export type OpcoesChamadaModelo = { signal?: AbortSignal }
+export type ModeloComSinal = (c: ChamadaModeloComSinal, opts?: OpcoesChamadaModelo) => Promise<{ r: RespostaNpc; m: Metricas } | null>
 
 export interface ConfigModelo {
   modelo: string
@@ -19,15 +27,22 @@ export interface ConfigModelo {
   /** "schema" (Claude: structured outputs + thinking desligado) ou "texto" (endpoints compatíveis que não aceitam output_config). */
   formato?: 'schema' | 'texto'
   /** Esforço (structured outputs). Padrão 'low'. */
-  esforco?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  esforco?: EsforcoModelo
   /** Força o modo de pensamento: Sonnet 5.5 recusa 'disabled' (usa 'between_tools'); Opus 5.5 não desliga ('omitir'). */
-  pensamento?: 'disabled' | 'adaptive' | 'between_tools' | 'omitir'
+  pensamento?: ModoPensamento
 }
 
 type Msg = Anthropic.MessageParam
 
+/** Resolve o modo de pensamento efetivo. Regra #285: Opus 5.5 não aceita `thinking: { type: 'disabled' }`, então omite. */
+export function resolverPensamento(cfg: Pick<ConfigModelo, 'modelo' | 'raciocinio' | 'pensamento'>): ModoPensamento {
+  if (cfg.pensamento) return cfg.pensamento
+  if (/^claude-opus/i.test(cfg.modelo)) return 'omitir'
+  return cfg.raciocinio ? 'adaptive' : 'disabled'
+}
+
 function pensamento(cfg: ConfigModelo): { thinking?: Anthropic.MessageCreateParamsNonStreaming['thinking'] } {
-  const tipo = cfg.pensamento ?? (cfg.raciocinio ? 'adaptive' : 'disabled')
+  const tipo = resolverPensamento(cfg)
   return tipo === 'omitir' ? {} : { thinking: { type: tipo } as Anthropic.MessageCreateParamsNonStreaming['thinking'] }
 }
 
@@ -53,8 +68,10 @@ export function mensagens(c: ChamadaModelo): Msg[] {
   return out
 }
 
-export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo {
-  return async (c) => {
+export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): ModeloComSinal {
+  return async (c, opts) => {
+    const signal = c.signal ?? opts?.signal
+    if (signal?.aborted) { cfg.registrar({ npc: c.ficha.id, erro: 'abortado', latenciaMs: 0 }); return null }
     if (!cfg.podeGastar()) { cfg.registrar({ npc: c.ficha.id, erro: 'teto-diario' }); return null }
     const t0 = Date.now()
     try {
@@ -68,7 +85,7 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
         }),
         system: [{ type: 'text', text: sistemaEstavel(c.ficha), cache_control: { type: 'ephemeral' } }],
         messages: mensagens(c),
-      })
+      }, signal ? { signal } : undefined)
       const latenciaMs = Date.now() - t0
       const texto = resp.content.map(b => (b.type === 'text' ? b.text : '')).join('')
       const u = resp.usage
@@ -80,7 +97,12 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       if (!r) return null
       return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
     } catch (e) {
-      cfg.registrar({ npc: c.ficha.id, erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200), latenciaMs: Date.now() - t0 })
+      const abortado = Boolean(signal?.aborted || (e instanceof Error && (e.name === 'AbortError' || e.name === 'APIUserAbortError')))
+      cfg.registrar({
+        npc: c.ficha.id,
+        erro: abortado ? 'abortado' : e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        latenciaMs: Date.now() - t0,
+      })
       return null
     }
   }
