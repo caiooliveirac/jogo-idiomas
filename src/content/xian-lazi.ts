@@ -28,8 +28,8 @@ function cenas(n: Level): Dialog {
       }),
       diz('sujing', {
         A1: ['这是辣子和牛肉。', '«Zhè shì làzi hé niúròu.» Isto é pimenta e carne de boi.'],
-        A2: ['这是西安的辣子和牛肉，老白要的。', 'Isto é pimenta de Xi\'an e carne de boi, que o Lǎo Bái pediu.'],
-        B1: ['这是老白要的辣子和牛肉。在西安，辣子就像菜一样！', 'Isto é a pimenta e a carne de boi que o Lǎo Bái pediu. Em Xi\'an, o óleo de pimenta é como um prato à parte!'],
+        A2: ['这是西安的辣子和牛肉，给朋友买的。', 'Isto é pimenta de Xi\'an e carne de boi, para comprar para os amigos.'],
+        B1: ['这是给朋友买的辣子和牛肉。在西安，辣子就像菜一样！', 'Isto é a pimenta e a carne de boi para comprar para os amigos. Em Xi\'an, o óleo de pimenta é como um prato à parte!'],
       }),
       diz('sujing', {
         A1: ['西安人很喜欢辣子！', '«Xī\'ān rén hěn xǐhuan làzi!» O pessoal de Xi\'an gosta muito de pimenta!'],
@@ -93,9 +93,9 @@ function cenas(n: Level): Dialog {
         de: por('太贵了，便宜一点儿吧！', '辣子和牛肉太贵了，便宜一点儿吧！', '这辣子和牛肉太贵了，便宜一点儿吧！'),
         pt: por('«Tài guì le, piányi yìdiǎnr ba!» Está caro demais, faz um pouco mais barato!', 'A pimenta e a carne estão caras demais, faz um pouco mais barato!', 'Esta pimenta e carne de boi estão caras demais, faz um pouco mais barato!'), ok: true,
         producoes: por(
-          ['太贵了，便宜一点儿吧！', '太贵了！可以便宜一点儿吗？', '这个太贵了，便宜一点儿！'],
-          ['辣子和牛肉太贵了，便宜一点儿吧！', '二十块太贵了，可以便宜一点儿吗？', '太贵了，便宜一点儿吧！'],
-          ['这辣子和牛肉太贵了，便宜一点儿吧！', '二十块太贵了，可以便宜一点儿吗？', '太贵了，给我便宜一点儿吧！'],
+          ['太贵了，能不能便宜一点儿？', '太贵了！可以便宜一点儿吗？', '这个太贵了，便宜一点儿！'],
+          ['辣子和牛肉太贵了，请便宜一点儿！', '二十块太贵了，可以便宜一点儿吗？', '太贵了，请给我便宜一点儿！'],
+          ['这辣子和牛肉太贵了，能少一点儿吗？', '二十块太贵了，可以便宜一点儿吗？', '太贵了，给我便宜一点儿吧！'],
         ),
         set: ['lazi:sujing'], reward: { xp: 10, friend: 'Sū Jìng', stat: { cultura: 1 } }, rewardOnce: 'lazi:sujing:xp', effect: 'fechar',
         reply: [
@@ -195,9 +195,9 @@ function cenas(n: Level): Dialog {
         de: por('不要辣的，我不吃肉。', '我不吃肉，也不要辣的。', '谢谢何姐，我不吃肉，也不要辣的。'),
         pt: por('«Bú yào là de, wǒ bù chī ròu.» Não quero apimentado, eu não como carne.', 'Eu não como carne, e também não quero apimentado.', 'Obrigado Hé Jiě, eu não como carne e também não quero apimentado.'), ok: true,
         producoes: por(
-          ['不要辣的，我不吃肉。', '我不吃肉，不要辣子。', '不要辣的，我喝热水。'],
-          ['我不吃肉，也不要辣的。', '不要辣的，我不吃牛肉。', '我不吃肉，多喝热水！'],
-          ['谢谢何姐，我不吃肉，也不要辣的。', '我不吃牛肉，也不要辣子。', '不要辣的，我不吃肉，多喝热水！'],
+          ['我不吃肉，请不要辣的。', '我不吃肉，不要辣子。', '我不能吃辣的，也不吃肉。'],
+          ['我不吃肉，辣子也不要。', '不要辣的，我不吃牛肉。', '我不吃肉，也不能吃辣子！'],
+          ['何姐，我不吃肉，也不能吃辣的。', '我不吃牛肉，也不要辣子。', '不要辣的，我不吃肉，也不能吃辣子！'],
         ),
         set: ['lazi:hejie'], reward: { xp: 10, friend: 'Hé Jiě', stat: { cultura: 1 } }, rewardOnce: 'lazi:hejie:xp', effect: 'fechar',
         reply: [
@@ -254,14 +254,14 @@ function cenas(n: Level): Dialog {
         pt: por('«Wǒ de shǒujī huài le, bú yào sǎo mǎ.» Meu celular quebrou, não quero escanear o QR.', 'Meu celular quebrou, não quero o QR code.', 'Meu celular quebrou; hoje não quero QR code.'), ok: false,
         reply: [
           diz('fangli', {
-            A1: ['你的手机没坏！很好！', '«Nǐ de shǒujī méi huài! Hěn hǎo!» Seu celular não quebrou! Está ótimo!'],
-            A2: ['你的手机没坏，已经好了！可以扫码。', 'Seu celular não quebrou, já está ótimo! Dá para escanear o QR.'],
-            B1: ['你的手机不是已经好了吗？扫二维码很快！', 'Seu celular não já está consertado? Escanear o QR code é rapidinho!'],
+            A1: ['你可以给我十块！', '«Nǐ kěyǐ gěi wǒ shí kuài!» Você pode me dar dez yuan!'],
+            A2: ['手机坏了也可以用现金。要是能扫码，就扫码吧！', 'Se o celular quebrou, pode pagar em dinheiro. Se der para escanear, escaneie!'],
+            B1: ['手机坏了也没关系，可以用现金。要是能扫码，扫二维码很快！', 'Não tem problema se o celular quebrou: pode pagar em dinheiro. Se der, escanear o QR é rápido!'],
           }),
           diz('fangli', {
             A1: ['你说：买单！我要打包。', '«Nǐ shuō: mǎidān! Wǒ yào dǎbāo.» Diga: a conta! Eu quero para levar.'],
             A2: ['你说：可以扫码吗？买单，我要打包！', 'Diga: posso pagar por QR? A conta, eu quero para levar!'],
-            B1: ['你说：我扫这个二维码！买单，我要打包！', 'Diga: eu escaneio este QR code! A conta, eu quero para levar!'],
+            B1: ['你说：扫码买单，我要打包！', 'Diga: eu escaneio este QR code! A conta, eu quero para levar!'],
           }),
         ],
       },
@@ -284,12 +284,12 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: pedir a conta / para levar (买单, 打包); fecha o fio `lazi` (20 XP)
-        de: por('买单！我要打包。', '可以扫码吗？买单，我要打包！', '我扫这个二维码！买单，我要打包！'),
-        pt: por('«Mǎidān! Wǒ yào dǎbāo.» A conta! Eu quero para levar.', 'Posso pagar por QR? A conta, eu quero para levar!', 'Eu escaneio este QR code! A conta, eu quero para levar!'), ok: true,
+        de: por('买单！我要打包。', '可以扫码吗？买单，我要打包！', '扫码买单，我要打包！'),
+        pt: por('«Mǎidān! Wǒ yào dǎbāo.» A conta! Eu quero para levar.', 'Posso pagar por QR? A conta, eu quero para levar!', 'Pago por QR code e quero para levar!'), ok: true,
         producoes: por(
-          ['买单！我要打包。', '买单，打包，谢谢！', '可以扫码吗？买单！'],
-          ['可以扫码吗？买单，我要打包！', '买单，请打包，谢谢！', '我扫二维码，买单打包！'],
-          ['我扫这个二维码！买单，我要打包！', '可以扫码吗？买单，请给我打包！', '我用微信扫码，买单打包！'],
+          ['请买单，我要打包，谢谢！', '买单，打包，谢谢！', '可以扫码吗？买单，还要打包！'],
+          ['我想扫码买单，请帮我打包！', '买单，请打包，谢谢！', '我扫二维码，买单打包！'],
+          ['我想买单，请帮我打包，可以扫码吗？', '可以扫码吗？买单，请给我打包！', '我用微信扫码，买单打包！'],
         ),
         set: ['lazi:fangli'], reward: { xp: 20, friend: 'Fāng Lì', stat: { cultura: 1 } }, rewardOnce: 'lazi:fangli:xp', effect: 'fechar',
         reply: [diz('fangli', {

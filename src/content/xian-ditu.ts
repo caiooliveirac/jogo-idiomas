@@ -29,7 +29,7 @@ function cenas(n: Level): Dialog {
         B1: ['你好！你刚从杨阿姨的店来吧？你看，我们的大鼓也是用牛皮做的！', 'Olá! Você acabou de vir da loja da Yáng Āyí, não é? Olha, o nosso tambor grande também é feito de couro de boi!'],
       }),
       diz('aqiang', {
-        A1: ['皮影和牛皮一样老！', '«Píyǐng hé niúpí yíyàng lǎo!» As sombras e o couro são igualmente antigos!'],
+        A1: ['皮影是牛皮做的！', '«Píyǐng shì niúpí zuò de!» As figuras do teatro de sombras são feitas de couro de boi!'],
         A2: ['杨阿姨用刻刀做皮影，也是牛皮！', 'A Yáng Āyí usa faca de entalhe para fazer sombras; é couro de boi também!'],
         B1: ['杨阿姨在化觉巷用刻刀做皮影，用的也是牛皮，和我们的大鼓一样！', 'A Yáng Āyí usa faca de entalhe na Huajuexiang para fazer sombras, também de couro de boi, igual ao nosso tambor grande!'],
       }),
@@ -95,9 +95,9 @@ function cenas(n: Level): Dialog {
         de: por('我会说一点儿中文，我喜欢大鼓。', '我不会做大鼓，我会说一点儿中文，我喜欢皮影。', '我不会用刻刀，可是我会说一点儿中文，我喜欢大鼓。'),
         pt: por('«Wǒ huì shuō yìdiǎnr Zhōngwén, wǒ xǐhuan dàgǔ.» Eu sei falar um pouco de chinês e gosto do tambor grande.', 'Eu não sei fazer tambor grande, sei falar um pouco de chinês e gosto de teatro de sombras.', 'Eu não sei usar faca de entalhe, mas sei falar um pouco de chinês e gosto do tambor grande.'), ok: true,
         producoes: por(
-          ['我会说一点儿中文，我喜欢大鼓。', '我不会打鼓，可是我喜欢大鼓。', '我会说一点儿中文，也喜欢皮影。'],
-          ['我不会做大鼓，我会说一点儿中文，我喜欢皮影。', '我不会打鼓，我会说一点儿中文，喜欢大鼓。', '我会说一点儿中文，我喜欢大鼓和皮影。'],
-          ['我不会用刻刀，可是我会说一点儿中文，我喜欢大鼓。', '我不会做皮影，我会说一点儿中文，很喜欢大鼓。', '我会说一点儿中文，大鼓和皮影我都喜欢！'],
+          ['我喜欢大鼓，也会说一点儿中文。', '我会说中文，不会打鼓，可是我喜欢大鼓。', '我会说一点儿中文，也喜欢皮影。'],
+          ['我会说一点儿中文，也很喜欢皮影。', '我不会打鼓，我会说一点儿中文，喜欢大鼓。', '我会说一点儿中文，我喜欢大鼓和皮影。'],
+          ['我会说一点儿中文，也很喜欢大鼓，但不会用刻刀。', '我不会做皮影，我会说一点儿中文，很喜欢大鼓。', '我会说一点儿中文，大鼓和皮影我都喜欢！'],
         ),
         set: ['ditu:aqiang'], reward: { xp: 10, friend: 'Ā Qiáng', stat: { cultura: 1 } }, rewardOnce: 'ditu:aqiang:xp', effect: 'fechar',
         reply: [diz('aqiang', {
@@ -185,9 +185,9 @@ function cenas(n: Level): Dialog {
         de: por('钟楼在对面。西安站怎么走？', '看地图，钟楼在对面，西安站怎么走？', '地图上清真寺在旁边，钟楼在对面，西安站怎么走？'),
         pt: por('«Zhōnglóu zài duìmiàn. Xī\'ān Zhàn zěnme zǒu?» A Torre do Sino fica em frente. Como vou para a Estação de Xi\'an?', 'Olhando o mapa, a Torre do Sino fica em frente; como vou para a Estação de Xi\'an?', 'No mapa a mesquita fica ao lado e a Torre do Sino em frente; como vou para a Estação de Xi\'an?'), ok: true,
         producoes: por(
-          ['钟楼在对面。西安站怎么走？', '清真寺在旁边，西安站怎么走？', '西安站在哪儿？钟楼在对面。'],
-          ['看地图，钟楼在对面，西安站怎么走？', '清真寺在旁边，去西安站怎么走？', '钟楼在对面，西安站在哪儿？'],
-          ['地图上清真寺在旁边，钟楼在对面，西安站怎么走？', '看地图，清真寺在旁边，去西安站怎么走？', '钟楼在对面，请问西安站在哪儿，怎么走？'],
+          ['西安站怎么走？钟楼就在对面。', '清真寺在旁边，西安站怎么走？', '西安站在哪儿？钟楼在对面。'],
+          ['钟楼就在对面，请问去西安站怎么走？', '清真寺在旁边，去西安站怎么走？', '钟楼在对面，西安站在哪儿？'],
+          ['地图上钟楼在对面，请问去西安站怎么走？', '看地图，清真寺在旁边，去西安站怎么走？', '钟楼在对面，请问西安站在哪儿，怎么走？'],
         ),
         set: ['ditu:laozhou'], reward: { xp: 10, friend: 'Lǎo Zhōu', stat: { cultura: 1 } }, rewardOnce: 'ditu:laozhou:xp', effect: 'fechar',
         reply: [diz('laozhou', {
@@ -249,10 +249,10 @@ function cenas(n: Level): Dialog {
         ],
       },
       { // curiosidade 1: perguntar a data da apresentação (几月几号)
-        de: por('大鼓几月几号？', '阿强的大鼓几月几号？', '阿强的大鼓表演星期几，几月几号？'),
-        pt: por('«Dàgǔ jǐ yuè jǐ hào?» Em que dia e mês é o tambor grande?', 'Em que dia e mês é o tambor grande do Ā Qiáng?', 'Em que dia da semana e data é a apresentação de tambor grande do Ā Qiáng?'), ok: true, info: true,
+        de: por('大鼓几点开始？', '阿强的大鼓几点开始？', '阿强的大鼓表演晚上几点开始？'),
+        pt: por('«Dàgǔ jǐ diǎn kāishǐ?» A que horas começa o tambor grande?', 'A que horas começa o tambor grande do Ā Qiáng?', 'A que horas da noite começa a apresentação do Ā Qiáng?'), ok: true, info: true,
         reply: [diz('liushifu', {
-          A1: ['星期六，十号！', '«Xīngqīliù, shí hào!» Sábado, dia dez!'],
+          A1: ['晚上六点！', '«Wǎnshang liù diǎn!» Às seis da noite!'],
           A2: ['星期六，十号，晚上六点！', 'Sábado, dia dez, às seis da noite!'],
           B1: ['星期六，五月十号，晚上六点就在鼓楼东广场！', 'Sábado, dez de maio, às seis da noite, bem na praça leste da Torre!'],
         })],
@@ -270,9 +270,9 @@ function cenas(n: Level): Dialog {
         de: por('今天星期几？我住在鼓楼附近。', '今天星期几？几月几号？我住在鼓楼附近。', '大鼓几月几号？我住在鼓楼附近，走路很近！'),
         pt: por('«Jīntiān xīngqī jǐ? Wǒ zhù zài Gǔlóu fùjìn.» Que dia da semana é hoje? Eu moro perto da Torre do Tambor.', 'Que dia da semana é hoje? Que dia e mês? Eu moro perto da Torre do Tambor.', 'Em que dia e mês é o tambor grande? Eu moro perto da Torre do Tambor, é bem perto a pé!'), ok: true,
         producoes: por(
-          ['今天星期几？我住在鼓楼附近。', '几月几号？我住在鼓楼附近。', '我住在鼓楼附近，今天星期几？'],
-          ['今天星期几？几月几号？我住在鼓楼附近。', '我住在鼓楼附近，大鼓几月几号？', '几月几号？我住在北院门附近。'],
-          ['大鼓几月几号？我住在鼓楼附近，走路很近！', '今天星期几？我住在鼓楼附近，每天走路来。', '几月几号？我住在北院门附近，坐地铁很近！'],
+          ['我住在鼓楼附近，请问今天星期几？', '几月几号？我住在鼓楼附近。', '我住在鼓楼附近，今天星期几？'],
+          ['我住在鼓楼附近，请问今天几月几号？', '我住在鼓楼附近，大鼓几月几号？', '几月几号？我住在北院门附近。'],
+          ['我住在鼓楼附近，走路就能去，大鼓几月几号？', '今天星期几？我住在鼓楼附近，每天走路来。', '几月几号？我住在北院门附近，坐地铁很近！'],
         ),
         set: ['ditu:liushifu'], reward: { xp: 20, friend: 'Liú Shīfu', stat: { cultura: 1 } }, rewardOnce: 'ditu:liushifu:xp', effect: 'fechar',
         reply: [diz('liushifu', {

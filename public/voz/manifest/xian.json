@@ -2331,14 +2331,14 @@
       "pt": "«Lǎo Bái de kuàidì dào le? Zhēn hǎo!» A encomenda do Lǎo Bái chegou? Que bom!"
     },
     {
-      "id": "fangli-194ut2",
-      "file": "fangli-194ut2.mp3",
+      "id": "fangli-1yzfwzl",
+      "file": "fangli-1yzfwzl.mp3",
       "voice": "fangli",
       "scene": "A1 fangli_lazi",
       "city": "xian",
       "lang": "zh",
-      "de": "你的手机没坏！很好！",
-      "pt": "«Nǐ de shǒujī méi huài! Hěn hǎo!» Seu celular não quebrou! Está ótimo!"
+      "de": "你可以给我十块！",
+      "pt": "«Nǐ kěyǐ gěi wǒ shí kuài!» Você pode me dar dez yuan!"
     },
     {
       "id": "fangli-4gob1c",
@@ -2391,14 +2391,14 @@
       "pt": "«Nǐ hǎo! Nǐ kàn zhège dàgǔ!» Olá! Olhe este tambor grande!"
     },
     {
-      "id": "aqiang-1shnt9n",
-      "file": "aqiang-1shnt9n.mp3",
+      "id": "aqiang-e4j88q",
+      "file": "aqiang-e4j88q.mp3",
       "voice": "aqiang",
       "scene": "A1 aqiang_ditu",
       "city": "xian",
       "lang": "zh",
-      "de": "皮影和牛皮一样老！",
-      "pt": "«Píyǐng hé niúpí yíyàng lǎo!» As sombras e o couro são igualmente antigos!"
+      "de": "皮影是牛皮做的！",
+      "pt": "«Píyǐng shì niúpí zuò de!» As figuras do teatro de sombras são feitas de couro de boi!"
     },
     {
       "id": "aqiang-165v6lm",
@@ -2671,14 +2671,14 @@
       "pt": "«Jīntiān xīngqī jǐ? Wǒ zhù zài Gǔlóu fùjìn.» Que dia da semana é hoje? Eu moro perto da Torre do Tambor."
     },
     {
-      "id": "liushifu-1tj6etq",
-      "file": "liushifu-1tj6etq.mp3",
+      "id": "liushifu-1kjyp4x",
+      "file": "liushifu-1kjyp4x.mp3",
       "voice": "liushifu",
       "scene": "A1 liushifu_ditu",
       "city": "xian",
       "lang": "zh",
-      "de": "星期六，十号！",
-      "pt": "«Xīngqīliù, shí hào!» Sábado, dia dez!"
+      "de": "晚上六点！",
+      "pt": "«Wǎnshang liù diǎn!» Às seis da noite!"
     },
     {
       "id": "liushifu-1ji414s",
@@ -4741,14 +4741,14 @@
       "pt": "Olá! Sou a Sū Jìng; acabei de voltar da barraca do Lǎo Bái."
     },
     {
-      "id": "sujing-1udwwor",
-      "file": "sujing-1udwwor.mp3",
+      "id": "sujing-1ryuzo9",
+      "file": "sujing-1ryuzo9.mp3",
       "voice": "sujing",
       "scene": "A2 sujing_lazi",
       "city": "xian",
       "lang": "zh",
-      "de": "这是西安的辣子和牛肉，老白要的。",
-      "pt": "Isto é pimenta de Xi'an e carne de boi, que o Lǎo Bái pediu."
+      "de": "这是西安的辣子和牛肉，给朋友买的。",
+      "pt": "Isto é pimenta de Xi'an e carne de boi, para comprar para os amigos."
     },
     {
       "id": "sujing-1x0xdyn",
@@ -5031,14 +5031,14 @@
       "pt": "A encomenda da mãe do Lǎo Bái chegou? Família boa assim é ótimo!"
     },
     {
-      "id": "fangli-1cyl0uw",
-      "file": "fangli-1cyl0uw.mp3",
+      "id": "fangli-12vhr36",
+      "file": "fangli-12vhr36.mp3",
       "voice": "fangli",
       "scene": "A2 fangli_lazi",
       "city": "xian",
       "lang": "zh",
-      "de": "你的手机没坏，已经好了！可以扫码。",
-      "pt": "Seu celular não quebrou, já está ótimo! Dá para escanear o QR."
+      "de": "手机坏了也可以用现金。要是能扫码，就扫码吧！",
+      "pt": "Se o celular quebrou, pode pagar em dinheiro. Se der para escanear, escaneie!"
     },
     {
       "id": "fangli-oe661q",
@@ -7461,14 +7461,14 @@
       "pt": "Olá! Sou a Sū Jìng; acabei de voltar da barraca do Lǎo Bái com uma encomenda grande."
     },
     {
-      "id": "sujing-1c8vb64",
-      "file": "sujing-1c8vb64.mp3",
+      "id": "sujing-10ffhek",
+      "file": "sujing-10ffhek.mp3",
       "voice": "sujing",
       "scene": "B1 sujing_lazi",
       "city": "xian",
       "lang": "zh",
-      "de": "这是老白要的辣子和牛肉。在西安，辣子就像菜一样！",
-      "pt": "Isto é a pimenta e a carne de boi que o Lǎo Bái pediu. Em Xi'an, o óleo de pimenta é como um prato à parte!"
+      "de": "这是给朋友买的辣子和牛肉。在西安，辣子就像菜一样！",
+      "pt": "Isto é a pimenta e a carne de boi para comprar para os amigos. Em Xi'an, o óleo de pimenta é como um prato à parte!"
     },
     {
       "id": "sujing-u7d8z5",
@@ -7751,23 +7751,23 @@
       "pt": "A encomenda da mãe do Lǎo Bái já chegou às mãos dele? Essa família é muito unida!"
     },
     {
-      "id": "fangli-1ucuv7d",
-      "file": "fangli-1ucuv7d.mp3",
+      "id": "fangli-1mx9a00",
+      "file": "fangli-1mx9a00.mp3",
       "voice": "fangli",
       "scene": "B1 fangli_lazi",
       "city": "xian",
       "lang": "zh",
-      "de": "你的手机不是已经好了吗？扫二维码很快！",
-      "pt": "Seu celular não já está consertado? Escanear o QR code é rapidinho!"
+      "de": "手机坏了也没关系，可以用现金。要是能扫码，扫二维码很快！",
+      "pt": "Não tem problema se o celular quebrou: pode pagar em dinheiro. Se der, escanear o QR é rápido!"
     },
     {
-      "id": "fangli-s010t1",
-      "file": "fangli-s010t1.mp3",
+      "id": "fangli-77tlmw",
+      "file": "fangli-77tlmw.mp3",
       "voice": "fangli",
       "scene": "B1 fangli_lazi",
       "city": "xian",
       "lang": "zh",
-      "de": "你说：我扫这个二维码！买单，我要打包！",
+      "de": "你说：扫码买单，我要打包！",
       "pt": "Diga: eu escaneio este QR code! A conta, eu quero para levar!"
     },
     {
