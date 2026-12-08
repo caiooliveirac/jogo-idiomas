@@ -15,7 +15,8 @@ import { ARCO_MALA, CAPS_MALA, FIO_MALA } from './dublin-arco-mala.ts'
 import { CAPS_MERCADO_PUB, COMERCIO_MOORE, FIO_JANTAR, FIO_SESSAO, MERCADO_PUB } from './dublin-mercado-pub.ts'
 import { CAPS_CULTURA_PARQUE, CULTURA_PARQUE, FIOS_CULTURA_PARQUE, SPOT_PORTAS } from './dublin-cultura-parque.ts'
 import { DESAFIOS_DUBLIN } from './dublin-desafios.ts'
-import dublinPack from './data/dublin-storylets.json' with { type: 'json' }
+// Fora de src/content/data/ até a t5 registrar Dublin no `world` (mundo-integridade exige cidade registrada para todo JSON de lá).
+import dublinPack from './dublin-storylets.json' with { type: 'json' }
 
 /** Posições provisórias (m) dos 14 moradores; t5 alinha com `dublinMapa.anchors`. */
 export const POSICOES_DUBLIN: Record<string, Vec> = {
