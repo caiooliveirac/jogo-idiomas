@@ -1,0 +1,7 @@
+// Configurações base compartilhadas entre JogoIdiomasMac e JogoIdiomasIOS.
+// Para assinatura pessoal local, copie Local.xcconfig.example para Local.xcconfig
+// (ignorado pelo git) e informe o seu DEVELOPMENT_TEAM apenas na sua máquina.
+BUNDLE_ID_PREFIX = br.com.mnrs.idiomas.jogo
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
