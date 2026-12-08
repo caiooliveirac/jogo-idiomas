@@ -1,0 +1,39 @@
+{
+  "issue": 662,
+  "versaoPipeline": 1,
+  "limiteTexturaMobilePx": 1024,
+  "encoder": "convert",
+  "ativos": {
+    "total": 146,
+    "modelos": 132,
+    "texturas": 14,
+    "variantesMobileModelos": 115,
+    "variantesMobileTexturas": 0,
+    "compartilhados": 31,
+    "exclusivosDesktop": 115,
+    "exclusivosMobile": 115
+  },
+  "bytes": {
+    "desktop": 144822431,
+    "mobile": 56231059,
+    "economia": 88591372,
+    "economiaPct": 61.17,
+    "compartilhados": 13503935,
+    "exclusivosDesktop": 131318496,
+    "exclusivosMobile": 42727124,
+    "indiceInjetado": 1821
+  },
+  "temposMs": {
+    "indiceCabecalhos": 44,
+    "geracaoFria": 14761,
+    "geracaoIncremental": 358
+  },
+  "verificacoes": {
+    "glbsMobileCarregadosThree": 115,
+    "arquivosMobileAcima1024Px": 0,
+    "ativosMenoresOuIguais1024Duplicados": 0,
+    "posturaFrauHugIdentica": true,
+    "vitestArquivos": 213,
+    "vitestTestes": 3479
+  }
+}
