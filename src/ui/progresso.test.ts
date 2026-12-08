@@ -88,11 +88,12 @@ describe('telas do Caderno', () => {
   registrar(reg, [ev(OHNE, {}), ev(PEDIR, { nivel: 'entendido', modo: 'assistida', apoios: ['eco'] })])
   const ind = reg.indice!.de
 
-  it('índice: sete áreas navegáveis, cada uma com o que há dentro', () => {
-    expect(AREAS.map(a => a.titulo)).toEqual(['Resumo', 'O que consigo fazer', 'Habilidades', 'Repertório', 'Revisões e dificuldades', 'Percurso do idioma', 'Histórico'])
+  it('índice: oito áreas navegáveis, cada uma com o que há dentro', () => {
+    expect(AREAS.map(a => a.titulo)).toEqual(['Resumo', 'O que consigo fazer', 'Habilidades', 'Repertório', 'Revisões e dificuldades', 'Percurso do idioma', 'Histórico', 'Ajudas na conversa'])
     const html = renderIndice(Object.fromEntries(AREAS.map(a => [a.id, `x-${a.id}`])) as never, 'repertorio')
-    expect(html.match(/class="pg-area alvo-toque"/g)).toHaveLength(7)
+    expect(html.match(/class="pg-area alvo-toque"/g)).toHaveLength(8)
     expect(html).toContain('data-area="repertorio" data-k="area-repertorio" aria-current="true"')
+    expect(html).toContain('data-area="ajudas" data-k="area-ajudas"')
   })
 
   it('"Pedir uma bebida" aparece como situação do Nico, feita sozinho pela expressão que saiu sem apoio', () => {

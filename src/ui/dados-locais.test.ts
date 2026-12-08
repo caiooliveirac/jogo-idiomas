@@ -26,6 +26,7 @@ describe('dados locais: inventário', () => {
     expect([...CHAVES_DADOS_LOCAIS]).toEqual([
       'freiburg-memoria-v1', 'jogo-idiomas:conversa', 'jogo-idiomas:camadas', 'jogo-idiomas:carimbosVistos',
       'jogo-idiomas:estiloAndar', 'jogo-idiomas:conversa-continua', 'jogo-idiomas:fila', 'jogo-idiomas:conta',
+      'jogo-idiomas:ajudas', 'jogo-idiomas:fila-ajudas',
     ])
     expect(Object.isFrozen(CHAVES_DADOS_LOCAIS)).toBe(true)
     expect(ehChaveDadoLocal('jogo-idiomas:livro:de')).toBe(true)
@@ -56,6 +57,8 @@ describe('dados locais: hidratação na abertura', () => {
       'jogo-idiomas:conversa-continua': '1',
       'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
       'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
+      'jogo-idiomas:ajudas': JSON.stringify({ v: 1, eventos: [{ id: 'ev-1', funcao: 'ideias' }], turnosElegiveis: [{ turno: 't-1' }], vistos: ['ev-1'] }),
+      'jogo-idiomas:fila-ajudas': JSON.stringify({ eventos: [{ id: 'ev-1' }], turnosElegiveis: [] }),
       'jogo-idiomas:livro:de': JSON.stringify({ v: 1, lang: 'de', itens: {}, dias: {}, episodios: [], vistos: [], hab: {}, evidencias: 0, tentativas: 0 }),
     }
     const r = hidratarDadosLocais(st, snap(chaves))
@@ -162,6 +165,8 @@ describe('dados locais: espelho nativo', () => {
       'jogo-idiomas:conversa-continua': '1',
       'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
       'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
+      'jogo-idiomas:ajudas': JSON.stringify({ v: 1, eventos: [], turnosElegiveis: [], vistos: [] }),
+      'jogo-idiomas:fila-ajudas': JSON.stringify({ eventos: [], turnosElegiveis: [] }),
       'jogo-idiomas:livro:de': livroDe,
     })
     const destino = armazenamento()
@@ -171,6 +176,8 @@ describe('dados locais: espelho nativo', () => {
     expect(destino.m.get('jogo-idiomas:conversa-continua')).toBe('1')
     expect(destino.m.get('jogo-idiomas:fila')).toBe(JSON.stringify([{ item: 'de.lex.Brezel' }]))
     expect(destino.m.get('jogo-idiomas:conta')).toBe(JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }))
+    expect(destino.m.get('jogo-idiomas:ajudas')).toBe(JSON.stringify({ v: 1, eventos: [], turnosElegiveis: [], vistos: [] }))
+    expect(destino.m.get('jogo-idiomas:fila-ajudas')).toBe(JSON.stringify({ eventos: [], turnosElegiveis: [] }))
     expect(destino.m.get('jogo-idiomas:livro:de')).toBe(livroDe)
   })
 })
@@ -223,6 +230,8 @@ describe('regressões da auditoria Apple #685', () => {
       'jogo-idiomas:conversa-continua': '2',
       'jogo-idiomas:fila': '{"nao":"array"}',
       'jogo-idiomas:conta': '{"id":123}',
+      'jogo-idiomas:ajudas': '{"v":2,"eventos":[],"turnosElegiveis":[]}',
+      'jogo-idiomas:fila-ajudas': '{"eventos":"nao","turnosElegiveis":[]}',
       'jogo-idiomas:livro:de': '{"v":1,"lang":"fr","itens":{},"dias":{},"episodios":[],"vistos":[],"hab":{},"evidencias":0,"tentativas":0}',
     }
     for (const [k, v] of Object.entries(ruins)) expect(valorValido(k, v)).toBe(false)

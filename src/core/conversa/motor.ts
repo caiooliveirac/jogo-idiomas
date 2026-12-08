@@ -7,7 +7,7 @@ import { EVIDENCIA_NIVEIS } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { segmentar } from '../segmentar.ts'
 import { ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, pinyinCompativel, temTomPinyin, variantesLatinas } from './escrita.ts'
-import type { ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
+import type { AjudasDoTurno, ErroRegistrado, Estagio, Evidencia, Fala, Ficha, Lembranca, MemoriaNpc, Percurso, Repertorio, RespostaNpc, Unidade } from './tipos.ts'
 import { indexar, jaDisseEmOutroContexto, langDe, nivelDoIndice, type Indice } from './livro.ts'
 
 export interface RegistroAprendizado {
@@ -159,6 +159,20 @@ export function niveisPorItem(reg: RegistroAprendizado, lang?: string): Map<stri
   return m
 }
 
+/** Mapeamento das funções que expõem forma linguística para o marcador de apoio na evidência.
+ *  Consultas apenas de intenção (`entender`, `ideias`) ficam de fora e nunca impedem recuperação autônoma. */
+export const APOIO_POR_FUNCAO_AJUDA: Readonly<Record<string, string>> = {
+  traduzir: 'tradutor',
+  tradutor: 'tradutor',
+  falta_palavra: 'falta-palavra',
+  'falta-palavra': 'falta-palavra',
+  comeco: 'comeco',
+  parecido: 'parecido',
+  ensaiar: 'ensaio',
+  ensaio: 'ensaio',
+  naturalidade: 'naturalidade',
+}
+
 export interface ObservarTurno {
   lang: string
   itens: readonly ItemCurriculo[]
@@ -171,6 +185,8 @@ export interface ObservarTurno {
   falasAnteriores: Fala[]
   /** Sugestões de "me ajuda a responder" mostradas neste turno (vazio = não pediu ajuda). */
   sugestoesMostradas: Fala[]
+  /** Ajudas do novo assistente neste turno: exposição à forma vira apoio específico; consulta de intenção não rebaixa. */
+  ajudasDoTurno?: AjudasDoTurno
   /** Camadas que estavam visíveis nas falas anteriores. */
   camadas: { rom: boolean; pt: boolean }
   /** O modelo (ou o modo local) julgou que a mensagem do jogador fez sentido. */
@@ -194,7 +210,9 @@ export function nivelAutonomo(reg: RegistroAprendizado, lang: string, id: string
 
 /**
  * Evidências de um turno, em ordem: o que o jogador produziu, o que entendeu da fala anterior e o que viu agora.
- * Regra honesta: item na sugestão aberta ou na fala anterior do morador = resposta assistida (eco), nunca recuperação.
+ * Regra honesta: item na sugestão aberta, em ajuda que expôs a forma (tradutor, falta_palavra, comeco, parecido,
+ * ensaiar, naturalidade) ou na fala anterior do morador = resposta assistida, nunca recuperação.
+ * Consulta apenas de intenção (`entender`, `ideias`) não bloqueia recuperação autônoma.
  */
 export function observarTurno(reg: RegistroAprendizado, o: ObservarTurno): Evidencia[] {
   const out: Evidencia[] = []
@@ -202,9 +220,21 @@ export function observarTurno(reg: RegistroAprendizado, o: ObservarTurno): Evide
   const naEntrada = acharItens(o.lang, o.itens, o.entrada)
   const naSugestao = new Set(acharItens(o.lang, o.itens, o.sugestoesMostradas.map(s => s.orig).join(' ')))
   const naFalaAnterior = new Set(acharItens(o.lang, o.itens, o.falasAnteriores.map(f => f.orig).join(' ')))
+  const apoiosPorItem = new Map<string, string[]>()
+  for (const ex of o.ajudasDoTurno?.exposicoes ?? []) {
+    const apoio = APOIO_POR_FUNCAO_AJUDA[ex.funcao]
+    if (!apoio || !ex.texto?.trim()) continue
+    for (const id of acharItens(o.lang, o.itens, ex.texto)) {
+      const lista = apoiosPorItem.get(id)
+      if (!lista) apoiosPorItem.set(id, [apoio])
+      else if (!lista.includes(apoio)) lista.push(apoio)
+    }
+  }
   for (const id of naEntrada) {
-    if (naSugestao.has(id)) {
-      out.push({ ...base, item: id, nivel: 'entendido', iniciativa: 'jogador', apoios: ['sugestao'], modo: 'assistida', trecho: o.entrada })
+    const daAjuda = apoiosPorItem.get(id) ?? []
+    const apoios = [...daAjuda, ...(naSugestao.has(id) ? ['sugestao'] : [])]
+    if (apoios.length) {
+      out.push({ ...base, item: id, nivel: 'entendido', iniciativa: 'jogador', apoios, modo: 'assistida', trecho: o.entrada })
     } else if (naFalaAnterior.has(id)) {
       out.push({ ...base, item: id, nivel: 'entendido', iniciativa: 'jogador', apoios: ['eco'], modo: 'assistida', trecho: o.entrada })
     } else {

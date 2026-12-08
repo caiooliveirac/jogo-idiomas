@@ -1,4 +1,4 @@
-// 📒 Meu progresso (07/12): o Caderno onde dá vontade de ficar. Sete áreas, uma tela por vez no celular
+// 📒 Meu progresso (07/12): o Caderno onde dá vontade de ficar. Oito áreas, uma tela por vez no celular
 // (índice → lista filtrável → ficha → exemplo ou prática), tudo lido da conta no aparelho (ui/conta.ts).
 // Navegar e praticar não chamam modelo: a resposta é conferida pelo motor (core/conversa/fontes.ts).
 // As funções `render*` são puras (HTML em texto) e testadas sem navegador; `criarProgresso` liga os toques.
@@ -9,17 +9,22 @@ import {
 } from '../core/conversa/consulta.ts'
 import { idVariante } from '../core/conversa/adaptacao.ts'
 import { paginaDoHistorico, type DetalheItem, type Episodio, type Exemplo, type Grau, type Indice } from '../core/conversa/livro.ts'
+import { gerarPraticaDeOcorrencia, listarOcorrenciasAjuda, type FuncaoAjuda } from '../core/conversa/memoria-ajudas.ts'
 import { niveisPorItem } from '../core/conversa/motor.ts'
 import type { Evidencia, Ficha, OrigemEvidencia } from '../core/conversa/tipos.ts'
 import type { CurriculoIdioma, ItemCurriculo } from '../core/curriculo.ts'
 import type { CityContent, Level, Line } from '../core/types.ts'
 import type { VocabEntry } from '../core/vocab.ts'
 import { ESTADO_ROTULO, type Conta, type EstadoSinc, type PainelConta } from './conta.ts'
-import { rtlAttr } from './direcao-texto.ts'
+import { langDisplayName, rtlAttr } from './direcao-texto.ts'
+import {
+  buscarOcorrenciaAjuda, estatisticasPorSubacao, idiomasDisponiveisAjudas, lerEstatisticasAjudas, lerMemoriaAjudas,
+  POR_PAGINA_AJUDAS, renderDetalheOcorrenciaAjuda, renderPainelAjudas, resumoChamadaAjudas, sincronizarAjudas,
+} from './progresso-ajudas.ts'
 import { nomeDoLugar } from './trilha.ts'
 import { esc } from './vocab.ts'
 
-export type Area = 'resumo' | 'fazer' | 'habilidades' | 'repertorio' | 'revisoes' | 'percurso' | 'historico'
+export type Area = 'resumo' | 'fazer' | 'habilidades' | 'repertorio' | 'revisoes' | 'percurso' | 'historico' | 'ajudas'
 export const AREAS: readonly { id: Area; titulo: string; sub: string }[] = [
   { id: 'resumo', titulo: 'Resumo', sub: 'o que mudou em 7 e 30 dias' },
   { id: 'fazer', titulo: 'O que consigo fazer', sub: 'objetivos e situações' },
@@ -28,14 +33,16 @@ export const AREAS: readonly { id: Area; titulo: string; sub: string }[] = [
   { id: 'revisoes', titulo: 'Revisões e dificuldades', sub: 'o que reencontrar e por quê' },
   { id: 'percurso', titulo: 'Percurso do idioma', sub: 'lições, fonte, cobertura e onde praticar' },
   { id: 'historico', titulo: 'Histórico', sub: 'episódios pessoais com evidência' },
+  { id: 'ajudas', titulo: 'Ajudas na conversa', sub: 'tradutor, apoios, ocorrências e prática' },
 ]
 
 type Tela =
   | { t: 'indice' }
   | { t: Area }
   | { t: 'ficha'; id: string; sit?: string }
-  | { t: 'pratica'; alvo: string; k: number; origem: 'caderno' | 'revisao' }
-  | { t: 'episodio'; id: string }
+  | { t: 'pratica'; alvo: string; k: number; origem: 'caderno' | 'revisao'; lang?: string }
+  | { t: 'episodio'; id: string; lang?: string }
+  | { t: 'ocorrencia-ajuda'; id: string }
 interface Passo { tela: Tela; rolagem: number; foco: string }
 
 export interface DepsProgresso {
@@ -52,6 +59,12 @@ export interface DepsProgresso {
   agora(): number
   /** Aplica a prática na revisão espaçada e no perfil do jogo (ponte.ts) e salva. */
   aoPraticar(evs: Evidencia[], r: ResultadoPratica, sit: Situacao): void
+  /** Lookup opcional por idioma/cidade para filtrar ajudas e gerar prática em qualquer idioma da conta. */
+  idiomasSuportados?(): readonly string[]
+  nomeIdiomaPorLang?(lang: string): string
+  curriculoPorLang?(lang: string): CurriculoIdioma | undefined
+  cityPorLang?(lang: string, cidade?: string): CityContent | undefined
+  fichasPorLang?(lang: string, cidade?: string): Record<string, Ficha> | undefined
   /** Toca o áudio gravado da fala, se existir. */
   temAudio?(l: Line): boolean
   tocar?(l: Line): void
@@ -150,7 +163,7 @@ export function renderLigarConta(identidadeAtiva = false): string {
       <p class="pg-nota" data-ligar-msg role="status"></p></details>`
 }
 
-/** Índice de áreas: sete botões com o que há dentro de cada uma. */
+/** Índice de áreas: oito botões com o que há dentro de cada uma. */
 export function renderIndice(chamadas: Record<Area, string>, atual: string): string {
   return AREAS.map(a => `<button type="button" class="pg-area alvo-toque" data-area="${a.id}" data-k="area-${a.id}" aria-current="${atual === a.id}"><b>${esc(a.titulo)}</b><small>${esc(a.sub)}</small><span>${esc(chamadas[a.id] ?? '')}</span></button>`).join('')
 }
@@ -386,6 +399,13 @@ export function criarProgresso(d: DepsProgresso) {
   const consultas: Record<'fazer' | 'repertorio', Consulta> = { fazer: consultaVazia(), repertorio: consultaVazia() }
   let origemHist: OrigemEvidencia | '' = ''
   let cursores: number[] = []
+  let langPadraoAjudas = d.lang()
+  const filtroAjudas: { lang: string; nivel: Level | ''; funcao: FuncaoAjuda | ''; pagina: number } = {
+    lang: langPadraoAjudas,
+    nivel: '',
+    funcao: '',
+    pagina: 0,
+  }
   /** Quando a forma de cada item esteve na tela (ficha, exemplo, resposta revelada). */
   const vistoEm = new Map<string, number>()
   let pratica: { sits: Situacao[]; revelada: boolean; copiou: boolean; resultado: ResultadoPratica | null; texto: string; tentativa: number } | null = null
@@ -395,12 +415,24 @@ export function criarProgresso(d: DepsProgresso) {
 
   const $ = <T extends HTMLElement>(sel: string) => raiz.querySelector(sel) as T
   const lang = () => d.lang()
-  const itens = (): readonly ItemCurriculo[] => d.curriculo()?.itens ?? []
-  const ind = (): Indice => d.conta.partida().registro.indice?.[lang()] ?? {}
-  const porId = (id: string) => itens().find(i => i.id === id)
-  const rotulo = (id: string) => porId(id)?.formas?.[0] ?? ind()[id]?.f ?? porId(id)?.titulo ?? id.split(/[.:]/).pop() ?? id
-  const titulo = (id: string) => porId(id)?.titulo ?? rotulo(id)
-  const npc = (id: string) => d.fichas()?.[id]?.nome ?? d.city()?.speakers[id] ?? id
+  const nomeDoIdioma = (l: string) => d.nomeIdiomaPorLang?.(l) ?? (l === lang() ? d.nomeIdioma() : langDisplayName(l))
+  const curriculoDeLang = (l: string) => d.curriculoPorLang?.(l) ?? (l === lang() ? d.curriculo() : undefined)
+  const itensDeLang = (l: string): readonly ItemCurriculo[] => curriculoDeLang(l)?.itens ?? []
+  const cityDeLang = (l: string, cidade?: string) => d.cityPorLang?.(l, cidade) ?? (l === lang() || (cidade && cidade === d.city()?.id) ? d.city() : undefined)
+  const fichasDeLang = (l: string, cidade?: string) => d.fichasPorLang?.(l, cidade) ?? (l === lang() || (cidade && cidade === d.city()?.id) ? d.fichas() : undefined)
+  const indDeLang = (l: string): Indice => d.conta.partida().registro.indice?.[l] ?? {}
+  const porIdDeLang = (l: string, id: string) => itensDeLang(l).find(i => i.id === id)
+  const rotuloDeLang = (l: string, id: string) => porIdDeLang(l, id)?.formas?.[0] ?? indDeLang(l)[id]?.f ?? porIdDeLang(l, id)?.titulo ?? id.split(/[.:]/).pop() ?? id
+  const tituloDeLang = (l: string, id: string) => porIdDeLang(l, id)?.titulo ?? rotuloDeLang(l, id)
+  const npcDeLang = (l: string, id: string, cidade?: string) => fichasDeLang(l, cidade)?.[id]?.nome ?? cityDeLang(l, cidade)?.speakers[id] ?? id
+  const cidadeNomeDeLang = (l: string, id: string) => cityDeLang(l, id)?.name.split('·')[0].trim() ?? id
+
+  const itens = (): readonly ItemCurriculo[] => itensDeLang(lang())
+  const ind = (): Indice => indDeLang(lang())
+  const porId = (id: string) => porIdDeLang(lang(), id)
+  const rotulo = (id: string) => rotuloDeLang(lang(), id)
+  const titulo = (id: string) => tituloDeLang(lang(), id)
+  const npc = (id: string) => npcDeLang(lang(), id)
   const atual = () => pilha.at(-1)!.tela
   const aberto = () => !raiz.hidden
 
@@ -425,6 +457,7 @@ export function criarProgresso(d: DepsProgresso) {
       revisoes: `${revisoes().length} para reencontrar`,
       percurso: per ? `${per.firmes} de ${per.licoes.filter(x => x.medidos > 0).length} lições firmes` : 'sem currículo nesta cidade',
       historico: `${p.tentativas} episódio(s)`,
+      ajudas: resumoChamadaAjudas(d.conta, lang()),
     }
   }
 
@@ -483,25 +516,104 @@ export function criarProgresso(d: DepsProgresso) {
 
   function dadosPratica(tela: Extract<Tela, { t: 'pratica' }>): DadosPratica {
     const p = pratica!
+    const l = tela.lang ?? lang()
     const sit = p.sits[tela.k % p.sits.length]
     const fala: Line | null = sit.deixa && sit.quem ? { who: sit.quem, de: sit.deixa.orig, pt: sit.deixa.pt } : null
-    const cans = porId(tela.alvo)?.serve ?? (sit.objetivo ? [sit.objetivo] : [])
-    const variante = p.resultado?.veredito === 'outra-expressao' && p.resultado.aceita ? idVariante(lang(), p.resultado.aceita.orig) : null
+    const cans = porIdDeLang(l, tela.alvo)?.serve ?? (sit.objetivo ? [sit.objetivo] : [])
+    const variante = p.resultado?.veredito === 'outra-expressao' && p.resultado.aceita ? idVariante(l, p.resultado.aceita.orig) : null
     const rel = variante ?? sit.objetivo ?? cans[0] ?? null
-    const naRua = sit.npc && d.city()?.npcs.some(x => x.id === sit.npc) ? { id: sit.npc, nome: npc(sit.npc) } : null
+    const mesmaCidade = !sit.cidade || sit.cidade === d.city()?.id
+    const naRua = sit.npc && mesmaCidade && d.city()?.npcs.some(x => x.id === sit.npc) ? { id: sit.npc, nome: npcDeLang(l, sit.npc, sit.cidade) } : null
+    const rotuloAlvo = porIdDeLang(l, tela.alvo)?.formas?.[0] ?? indDeLang(l)[tela.alvo]?.f ?? sit.aceitas[0]?.orig ?? rotuloDeLang(l, tela.alvo)
     return {
-      sit, k: tela.k % p.sits.length, total: p.sits.length, lang: lang(), nomeNpc: sit.npc ? npc(sit.npc) : '', temAudio: Boolean(fala && d.temAudio?.(fala)),
-      revelada: p.revelada, resultado: p.resultado, rotuloAlvo: rotulo(tela.alvo), texto: p.texto, procurar: naRua,
-      relacionada: rel && rel !== tela.alvo ? { id: rel, rotulo: rel.includes('.can.') ? titulo(rel) : rotulo(rel) } : null,
+      sit, k: tela.k % p.sits.length, total: p.sits.length, lang: l, nomeNpc: sit.npc ? npcDeLang(l, sit.npc, sit.cidade) : '', temAudio: Boolean(fala && d.temAudio?.(fala)),
+      revelada: p.revelada, resultado: p.resultado, rotuloAlvo, texto: p.texto, procurar: naRua,
+      relacionada: rel && rel !== tela.alvo && l === lang() ? { id: rel, rotulo: rel.includes('.can.') ? tituloDeLang(l, rel) : rotuloDeLang(l, rel) } : null,
     }
+  }
+
+  function tituloESub(tela: Tela): { titulo: string; sub: string } {
+    const area = AREAS.find(a => a.id === tela.t)
+    if (tela.t === 'ajudas') {
+      return { titulo: area!.titulo, sub: filtroAjudas.lang ? nomeDoIdioma(filtroAjudas.lang) : 'todos os idiomas' }
+    }
+    if (tela.t === 'ocorrencia-ajuda') {
+      const oc = buscarOcorrenciaAjuda(lerMemoriaAjudas(d.conta), tela.id, d.conta.partida().registro)
+      return { titulo: 'Ocorrência de ajuda', sub: oc ? nomeDoIdioma(oc.evento.lang) : d.nomeIdioma() }
+    }
+    if (tela.t === 'pratica') {
+      return { titulo: 'Praticar', sub: tela.lang ? nomeDoIdioma(tela.lang) : d.nomeIdioma() }
+    }
+    if (tela.t === 'episodio') {
+      return { titulo: 'Episódio', sub: tela.lang ? nomeDoIdioma(tela.lang) : d.nomeIdioma() }
+    }
+    return { titulo: area?.titulo ?? (tela.t === 'ficha' ? 'Ficha' : 'Meu progresso'), sub: d.nomeIdioma() }
+  }
+
+  function desenharAjudas() {
+    const mem = lerMemoriaAjudas(d.conta)
+    const reg = d.conta.partida().registro
+    const filtroRecorte = {
+      ...(filtroAjudas.lang ? { lang: filtroAjudas.lang } : {}),
+      ...(filtroAjudas.nivel ? { nivel: filtroAjudas.nivel } : {}),
+    }
+    const est = lerEstatisticasAjudas(d.conta, filtroRecorte)
+    const geral = filtroAjudas.lang || filtroAjudas.nivel ? lerEstatisticasAjudas(d.conta, {}) : est
+    const subacoes = estatisticasPorSubacao(mem, filtroRecorte)
+    const pagina = listarOcorrenciasAjuda(mem, {
+      ...filtroRecorte,
+      ...(filtroAjudas.funcao ? { funcao: filtroAjudas.funcao } : {}),
+      limite: POR_PAGINA_AJUDAS,
+      offset: filtroAjudas.pagina * POR_PAGINA_AJUDAS,
+    }, reg)
+    const idiomas = idiomasDisponiveisAjudas(lang(), geral.idiomas, d.idiomasSuportados?.())
+    const cab = tituloESub({ t: 'ajudas' })
+    $('.pg-titulo').innerHTML = `${esc(cab.titulo)} <small>${esc(cab.sub)}</small>`
+    $('.pg-corpo').innerHTML = renderPainelAjudas({
+      langAtual: lang(),
+      filtro: { lang: filtroAjudas.lang, nivel: filtroAjudas.nivel, funcao: filtroAjudas.funcao },
+      idiomas,
+      est,
+      subacoes,
+      pagina,
+      paginaAtual: filtroAjudas.pagina,
+      agora: d.agora(),
+      nomeIdioma: nomeDoIdioma,
+      npc: npcDeLang,
+      cidade: cidadeNomeDeLang,
+    })
+  }
+
+  function desenharOcorrenciaAjuda(id: string) {
+    const corpo = $<HTMLElement>('.pg-corpo')
+    const oc = buscarOcorrenciaAjuda(lerMemoriaAjudas(d.conta), id, d.conta.partida().registro)
+    if (!oc) {
+      corpo.innerHTML = '<p class="pg-vazio">Esta ocorrência ainda não está neste aparelho. Sincronize a conta para trazê-la.</p>'
+      return
+    }
+    const ev = oc.evento
+    const recNpc = oc.recuperacao.npc ? npcDeLang(ev.lang, oc.recuperacao.npc, ev.cidade) : undefined
+    const ocFmt = recNpc ? { ...oc, recuperacao: { ...oc.recuperacao, npc: recNpc } } : oc
+    const mesmaCidade = ev.cidade === d.city()?.id
+    const naRua = ev.npc && mesmaCidade && d.city()?.npcs.some(n => n.id === ev.npc)
+      ? { id: ev.npc, nome: npcDeLang(ev.lang, ev.npc, ev.cidade) }
+      : null
+    corpo.innerHTML = renderDetalheOcorrenciaAjuda({
+      ocorrencia: ocFmt,
+      agora: d.agora(),
+      nomeIdioma: nomeDoIdioma(ev.lang),
+      nomeNpc: ev.npc ? npcDeLang(ev.lang, ev.npc, ev.cidade) : '',
+      nomeCidade: ev.cidade ? cidadeNomeDeLang(ev.lang, ev.cidade) : '',
+      npcParaProcurar: naRua,
+    })
   }
 
   function desenhar(restaurar?: Passo) {
     const tela = atual()
     const pg = $('.pg'), corpo = $<HTMLElement>('.pg-corpo')
     pg.dataset.tela = tela.t
-    const area = AREAS.find(a => a.id === tela.t)
-    $('.pg-titulo').innerHTML = `${esc(area?.titulo ?? (tela.t === 'ficha' ? 'Ficha' : tela.t === 'pratica' ? 'Praticar' : tela.t === 'episodio' ? 'Episódio' : 'Meu progresso'))} <small>${esc(d.nomeIdioma())}</small>`
+    const cab = tituloESub(tela)
+    $('.pg-titulo').innerHTML = `${esc(cab.titulo)} <small>${esc(cab.sub)}</small>`
     $('.pg-voltar').hidden = pilha.length <= 1
     $('.pg-areas').innerHTML = renderIndice(chamadas(), pilha.find(p => AREAS.some(a => a.id === p.tela.t))?.tela.t ?? '') + renderLigarConta(d.conta.identidadeAtiva())
     desenharSinc()
@@ -516,7 +628,16 @@ export function criarProgresso(d: DepsProgresso) {
     else if (tela.t === 'revisoes') corpo.innerHTML = renderRevisoes(revisoes(), l, agora)
     else if (tela.t === 'percurso') { const c = d.curriculo(); corpo.innerHTML = c ? renderPercurso(percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()), d.city()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>' }
     else if (tela.t === 'historico') desenharHistorico()
-    else if (tela.t === 'ficha') {
+    else if (tela.t === 'ajudas') desenharAjudas()
+    else if (tela.t === 'ocorrencia-ajuda') {
+      desenharOcorrenciaAjuda(tela.id)
+      if (!buscarOcorrenciaAjuda(lerMemoriaAjudas(d.conta), tela.id, d.conta.partida().registro)) {
+        void sincronizarAjudas(d.conta).then(ok => {
+          const t = atual()
+          if (ok && aberto() && t.t === 'ocorrencia-ajuda' && t.id === tela.id) desenharOcorrenciaAjuda(tela.id)
+        })
+      }
+    } else if (tela.t === 'ficha') {
       corpo.innerHTML = renderFicha(dadosFicha(tela, Boolean(d.conta.contaId())))
       void d.conta.detalhe(l, tela.id).then(() => {
         const t = atual()
@@ -528,11 +649,23 @@ export function criarProgresso(d: DepsProgresso) {
       })
     } else if (tela.t === 'pratica') corpo.innerHTML = renderPratica(dadosPratica(tela))
     else if (tela.t === 'episodio') {
-      const achar = () => d.conta.livro(l).episodios.find(x => x.id === tela.id)
-      const mostrar = () => { const e = achar(); corpo.innerHTML = e ? renderEpisodio(e, { lang: l, agora, npc, rotulo, titulo }) : '<p class="pg-vazio">Este episódio está guardado na conta e não veio para este aparelho. Com conexão, o Histórico traz os mais recentes.</p>' }
+      const epLang = tela.lang ?? l
+      const achar = () => d.conta.livro(epLang).episodios.find(x => x.id === tela.id)
+      const mostrar = () => {
+        const e = achar()
+        corpo.innerHTML = e
+          ? renderEpisodio(e, {
+              lang: epLang,
+              agora,
+              npc: id => npcDeLang(epLang, id),
+              rotulo: id => rotuloDeLang(epLang, id),
+              titulo: id => tituloDeLang(epLang, id),
+            })
+          : '<p class="pg-vazio">Este episódio está guardado na conta e não veio para este aparelho. Com conexão, o Histórico traz os mais recentes.</p>'
+      }
       mostrar()
       // Episódio de outro aparelho: busca a página mais recente do histórico na conta e tenta de novo.
-      if (!achar()) void d.conta.carregarHistorico(l).then(() => { const t = atual(); if (aberto() && t.t === 'episodio' && t.id === tela.id && achar()) mostrar() })
+      if (!achar()) void d.conta.carregarHistorico(epLang).then(() => { const t = atual(); if (aberto() && t.t === 'episodio' && t.id === tela.id && achar()) mostrar() })
     }
     corpo.scrollTop = restaurar?.rolagem ?? 0
     const foco = restaurar?.foco ? raiz.querySelector<HTMLElement>(`[data-k="${CSS.escape(restaurar.foco)}"]`) : null
@@ -581,6 +714,10 @@ export function criarProgresso(d: DepsProgresso) {
     if (AREAS.some(a => a.id === tela.t)) pilha = [pilha[0]]
     pilha.push({ tela, rolagem: 0, foco: '' })
     if (tela.t === 'historico') { cursores = []; void d.conta.carregarHistorico(lang()).then(r => { if (r.vieram && aberto() && atual().t === 'historico') desenharHistorico() }) }
+    if (tela.t === 'ajudas') {
+      filtroAjudas.pagina = 0
+      void sincronizarAjudas(d.conta).then(ok => { if (ok && aberto() && atual().t === 'ajudas') refrescar() })
+    }
     desenhar()
   }
   function voltar() {
@@ -604,16 +741,52 @@ export function criarProgresso(d: DepsProgresso) {
     pratica = { sits, revelada: false, copiou: false, resultado: null, texto: '', tentativa: 0 }
     ir({ t: 'pratica', alvo: id, k: 0, origem }, de)
   }
+
+  function comecarPraticaAjuda(id: string, de = '') {
+    const oc = buscarOcorrenciaAjuda(lerMemoriaAjudas(d.conta), id, d.conta.partida().registro)
+    if (!oc) return
+    const ev = oc.evento
+    const l = ev.lang
+    const cityAlvo = cityDeLang(l, ev.cidade)
+    const fichasAlvo = fichasDeLang(l, ev.cidade)
+    const itensAlvo = itensDeLang(l)
+    const evitarNpcs = ev.npc ? [ev.npc] : []
+    const evitarCenas = [ev.cena, ev.missao].filter((s): s is string => Boolean(s))
+    const sit = gerarPraticaDeOcorrencia(ev, {
+      itens: itensAlvo,
+      city: cityAlvo,
+      fichas: fichasAlvo,
+      nivel: ev.nivel,
+      nomeIdioma: nomeDoIdioma(l),
+      evitarNpcs,
+      evitarCenas,
+    })
+    const itemAlvo = porIdDeLang(l, sit.alvo)
+    const extras = itemAlvo
+      ? situacoesPara(itemAlvo, {
+          lang: l,
+          city: cityAlvo,
+          nivel: ev.nivel,
+          fichas: fichasAlvo,
+          evitar: evitarNpcs,
+          nomeIdioma: nomeDoIdioma(l),
+        }).filter(s => s.id !== sit.id && (!s.npc || !evitarNpcs.includes(s.npc)) && !evitarCenas.includes(s.id))
+      : []
+    pratica = { sits: [sit, ...extras], revelada: false, copiou: false, resultado: null, texto: '', tentativa: 0 }
+    ir({ t: 'pratica', alvo: sit.alvo, k: 0, origem: 'caderno', lang: l }, de)
+  }
+
   const novaTentativa = () => `p-${d.agora().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
   function enviarPratica(texto: string) {
     const tela = atual()
     if (tela.t !== 'pratica' || !pratica || !texto.trim() || pratica.resultado) return
+    const l = tela.lang ?? lang()
     const sit = pratica.sits[tela.k % pratica.sits.length]
     const agora = d.agora()
     const visto = vistoEm.get(tela.alvo)
     const r = avaliarPratica(d.conta.partida().registro, sit, { texto, canal: 'escrita', revelou: pratica.revelada, copiou: pratica.copiou, viuAlvoHaMs: visto === undefined ? null : agora - visto },
-      { lang: lang(), itens: itens(), t: agora, tentativa: novaTentativa(), origem: tela.origem })
+      { lang: l, itens: itensDeLang(l), t: agora, tentativa: novaTentativa(), origem: tela.origem })
     pratica.resultado = r
     pratica.texto = texto
     d.conta.registrar(r.evidencias)
@@ -629,16 +802,46 @@ export function criarProgresso(d: DepsProgresso) {
   }
 
   raiz.addEventListener('click', ev => {
-    const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-voltar],[data-fechar],[data-area],[data-ir],[data-acao],[data-pagina],[data-periodo],[data-tipo],[data-grau-filtro],[data-origem],[data-hist]')
+    const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-voltar],[data-fechar],[data-area],[data-ir],[data-acao],[data-pagina],[data-periodo],[data-tipo],[data-grau-filtro],[data-origem],[data-hist],[data-ajuda-lang],[data-ajuda-nivel],[data-ajuda-funcao],[data-ajuda-pagina]')
     if (!el || (el as HTMLButtonElement).disabled) return
     const ds = el.dataset
     if ('voltar' in ds) return voltar()
     if ('fechar' in ds) return void fechar()
     if (ds.area) return ir({ t: ds.area as Area }, ds.k)
     if (ds.ir === 'ficha') return ir({ t: 'ficha', id: ds.id!, ...(ds.sit ? { sit: ds.sit } : {}) }, ds.k)
-    if (ds.ir === 'episodio') return ir({ t: 'episodio', id: ds.id! }, ds.k)
-    if (ds.periodo) { dias = ds.periodo === '30' ? 30 : 7; return desenhar({ tela: atual(), rolagem: 0, foco: '' }) }
+    if (ds.ir === 'ocorrencia-ajuda') return ir({ t: 'ocorrencia-ajuda', id: ds.id! }, ds.k)
     const tela = atual()
+    if (ds.ir === 'episodio') {
+      const epLang = tela.t === 'pratica' ? tela.lang : undefined
+      return ir({ t: 'episodio', id: ds.id!, ...(epLang ? { lang: epLang } : {}) }, ds.k)
+    }
+    if (ds.periodo) { dias = ds.periodo === '30' ? 30 : 7; return desenhar({ tela: atual(), rolagem: 0, foco: '' }) }
+    if (tela.t === 'ajudas') {
+      if (ds.ajudaLang !== undefined) {
+        filtroAjudas.lang = ds.ajudaLang
+        filtroAjudas.pagina = 0
+        desenharAjudas()
+        void sincronizarAjudas(d.conta).then(ok => { if (ok && aberto() && atual().t === 'ajudas') desenharAjudas() })
+        return
+      }
+      if (ds.ajudaNivel !== undefined) {
+        filtroAjudas.nivel = ds.ajudaNivel as Level | ''
+        filtroAjudas.pagina = 0
+        return desenharAjudas()
+      }
+      if (ds.ajudaFuncao !== undefined) {
+        const alvoFuncao = ds.ajudaFuncao as FuncaoAjuda | ''
+        filtroAjudas.funcao = filtroAjudas.funcao === alvoFuncao ? '' : alvoFuncao
+        filtroAjudas.pagina = 0
+        return desenharAjudas()
+      }
+      if (ds.ajudaPagina !== undefined) {
+        filtroAjudas.pagina = Math.max(0, Number(ds.ajudaPagina))
+        desenharAjudas()
+        raiz.querySelector<HTMLElement>('.pg-aj-ocorrencias .pg-linha')?.focus({ preventScroll: true })
+        return
+      }
+    }
     if (tela.t === 'fazer' || tela.t === 'repertorio') {
       const c = consultas[tela.t]
       if (ds.pagina !== undefined) { c.pagina = Number(ds.pagina); desenharLista(); $('.pg-corpo').scrollTop = 0; raiz.querySelector<HTMLElement>('.pg-colecao .pg-linha')?.focus({ preventScroll: true }); return }
@@ -662,11 +865,13 @@ export function criarProgresso(d: DepsProgresso) {
         return
       }
     }
-    if (ds.acao === 'sincronizar') { el.textContent = 'Sincronizando…'; return void d.conta.carregarProgresso(lang()).then(refrescar) }
+    if (ds.acao === 'sincronizar') { el.textContent = 'Sincronizando…'; return void Promise.all([d.conta.carregarProgresso(lang()), sincronizarAjudas(d.conta)]).then(refrescar) }
     if (ds.acao === 'praticar') return comecarPratica(ds.id!, ds.origem === 'revisao' ? 'revisao' : 'caderno', ds.k)
+    if (ds.acao === 'praticar-ajuda') return comecarPraticaAjuda(ds.id!, ds.k)
     if (ds.acao === 'procurar') { if (d.irAteMorador?.(ds.npc!)) fechar(); else el.textContent = 'Não está na rua agora'; return }
     if (ds.acao === 'codigo') { const msg = $('[data-ligar-msg]'); return void d.conta.codigo().then(c => { msg.textContent = c ? `No outro aparelho: Meu progresso → "Usar esta conta em outro aparelho" → ${c} (vale 10 min, uma vez).` : 'Sem conexão com o servidor agora.' }) }
     if (tela.t !== 'pratica' || !pratica) return
+    const l = tela.lang ?? lang()
     const sit = pratica.sits[tela.k % pratica.sits.length]
     if (ds.acao === 'ouvir' && sit.deixa && sit.quem) return d.tocar?.({ who: sit.quem, de: sit.deixa.orig, pt: sit.deixa.pt })
     if (ds.acao === 'revelar' && !pratica.resultado) {
@@ -674,7 +879,7 @@ export function criarProgresso(d: DepsProgresso) {
       pratica.revelada = true
       pratica.texto = raiz.querySelector<HTMLInputElement>('[data-k="resposta"]')?.value ?? ''
       vistoEm.set(tela.alvo, d.agora())
-      d.conta.registrar(evidenciaDeRevelar(sit, { lang: lang(), t: d.agora(), tentativa: novaTentativa(), origem: tela.origem, temItem: Boolean(porId(tela.alvo)) }))
+      d.conta.registrar(evidenciaDeRevelar(sit, { lang: l, t: d.agora(), tentativa: novaTentativa(), origem: tela.origem, temItem: Boolean(porIdDeLang(l, tela.alvo)) }))
       revisao++
       return desenhar({ tela, rolagem: $('.pg-corpo').scrollTop, foco: 'copiar' })
     }
@@ -731,6 +936,11 @@ export function criarProgresso(d: DepsProgresso) {
     atualizar() { revisao++; if (aberto()) desenharSinc() },
     abrir(area?: Area) {
       const t0 = performance.now()
+      const lAtual = lang()
+      if (lAtual !== langPadraoAjudas) {
+        if (filtroAjudas.lang === langPadraoAjudas) filtroAjudas.lang = lAtual
+        langPadraoAjudas = lAtual
+      }
       raiz.innerHTML = renderCasca(d.nomeIdioma())
       raiz.hidden = false
       if (vv) raiz.style.setProperty('--pg-altura', `${Math.round(vv.height)}px`)
@@ -740,7 +950,8 @@ export function criarProgresso(d: DepsProgresso) {
       if (area) ir({ t: area })
       medidas.abrirMs = performance.now() - t0
       // Com rede, a conta responde e a tela se atualiza; sem rede, fica o que o aparelho sabe.
-      void d.conta.carregarProgresso(lang()).then(ok => { if (ok) refrescar() })
+      void d.conta.carregarProgresso(lAtual).then(ok => { if (ok) refrescar() })
+      void sincronizarAjudas(d.conta).then(ok => { if (ok && aberto()) refrescar() })
     },
     /** Tempos observados (abrir, última busca) e quantas linhas estão montadas, para medir em escala. */
     medidas: () => ({ ...medidas }),

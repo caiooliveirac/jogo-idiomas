@@ -14,6 +14,8 @@ export const CHAVES_DADOS_LOCAIS = Object.freeze([
   'jogo-idiomas:conversa-continua',
   'jogo-idiomas:fila',
   'jogo-idiomas:conta',
+  'jogo-idiomas:ajudas',
+  'jogo-idiomas:fila-ajudas',
 ] as const)
 
 /** Prefixo das chaves dinâmicas do livro local do Caderno por idioma (`jogo-idiomas:livro:<lang>`). */
@@ -116,6 +118,13 @@ export function valorValido(chave: string, valor: unknown): valor is string {
         && (o.saveSujo === undefined || typeof o.saveSujo === 'boolean')
         && (o.saveAtualizadoEm === undefined || contador(o.saveAtualizadoEm))
         && (o.saveEditadoEm === undefined || contador(o.saveEditadoEm))
+    case 'jogo-idiomas:ajudas':
+      return o.v === 1 && Array.isArray(o.eventos) && o.eventos.every(objeto)
+        && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)
+        && (o.vistos === undefined || (Array.isArray(o.vistos) && o.vistos.every(x => typeof x === 'string')))
+    case 'jogo-idiomas:fila-ajudas':
+      return Array.isArray(o.eventos) && o.eventos.every(objeto)
+        && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)
     default: return false
   }
 }

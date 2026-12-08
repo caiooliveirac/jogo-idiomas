@@ -7,6 +7,7 @@ import { normalizarPartida, partidaVazia, type Partida } from '../src/core/conve
 import { emptyVocabStore, normalizeVocabStore, type VocabStore } from '../src/core/vocab.ts'
 import { langDe, livroVazio, normalizarLivro, registrarNoLivro, type Livro } from '../src/core/conversa/livro.ts'
 import { normalizarSaveConta, type SaveConta } from './save-conta.ts'
+import { memoriaAjudasVazia, normalizarMemoriaAjudas, type MemoriaAjudas } from '../src/core/conversa/memoria-ajudas.ts'
 
 export interface Conta {
   v: 1
@@ -23,6 +24,8 @@ export interface Conta {
   livros: Record<string, Livro>
   /** Save inteiro do jogo (memória + preferências) mesclado entre aparelhos. Opcional para contas antigas. */
   save?: SaveConta
+  /** Memória persistente de uso do tradutor e das seis ajudas, isolada por conta. */
+  ajudas: MemoriaAjudas
 }
 
 /** Livro de um idioma da conta (cria se faltar). */
@@ -50,14 +53,18 @@ export interface Armazem {
 
 export const hash = (s: string) => createHash('sha256').update(s).digest('hex')
 const novoId = (n = 9) => randomBytes(n).toString('base64url')
-const contaVazia = (id: string, agora: number): Conta => ({ v: 1, id, criada: agora, aparelhos: [], partida: partidaVazia(), vocab: emptyVocabStore(), livros: {} })
+const contaVazia = (id: string, agora: number): Conta => ({ v: 1, id, criada: agora, aparelhos: [], partida: partidaVazia(), vocab: emptyVocabStore(), livros: {}, ajudas: memoriaAjudasVazia() })
 export function normalizarConta(raw: unknown): Conta | null {
   const o = raw as Partial<Conta> | null
   if (!o || o.v !== 1 || typeof o.id !== 'string') return null
   // Conta de antes do livro: o índice e o livro nascem de tudo que o histórico guardado prova, ANTES de a
   // janela ser aparada (normalizarPartida apara por idioma).
   const cruas = !o.livros && Array.isArray(o.partida?.registro?.evidencias) ? [...o.partida.registro.evidencias] : []
-  const c: Conta = { v: 1, id: o.id, criada: o.criada ?? 0, aparelhos: [...(o.aparelhos ?? [])], partida: normalizarPartida(o.partida), vocab: normalizeVocabStore(o.vocab), livros: {} }
+  const c: Conta = {
+    v: 1, id: o.id, criada: o.criada ?? 0, aparelhos: [...(o.aparelhos ?? [])],
+    partida: normalizarPartida(o.partida), vocab: normalizeVocabStore(o.vocab), livros: {},
+    ajudas: normalizarMemoriaAjudas(o.ajudas),
+  }
   for (const [lang, l] of Object.entries(o.livros ?? {})) c.livros[lang] = normalizarLivro(l, lang)
   if (o.save !== undefined) {
     const save = normalizarSaveConta(o.save)
