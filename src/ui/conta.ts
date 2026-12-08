@@ -8,12 +8,15 @@ import { registrar as registrarNoMotor } from '../core/conversa/motor.ts'
 import type { ErroRegistrado, Evidencia } from '../core/conversa/tipos.ts'
 import { normalizarPartida, type Partida } from '../core/conversa/turno.ts'
 import { mergeVocab, normalizeVocabStore, type VocabStore } from '../core/vocab.ts'
+import { lerAmbienteApp } from './app-ambiente.ts'
+import { ehChaveDadoLocal, gravarDadoLocal, type PonteDadosLocais } from './dados-locais.ts'
 
-const CHAVE_PARTIDA = 'jogo-idiomas:conversa'
-const CHAVE_FILA = 'jogo-idiomas:fila'
-const CHAVE_CONTA = 'jogo-idiomas:conta'
+const CHAVE_PARTIDA = 'jogo-idiomas:conversa' as const
+const CHAVE_FILA = 'jogo-idiomas:fila' as const
+const CHAVE_CONTA = 'jogo-idiomas:conta' as const
 const chaveLivro = (lang: string) => `jogo-idiomas:livro:${lang}`
-const API = '/jogo/api'
+/** Tempo máximo de espera do servidor (#657): sem internet, a conta segue no aparelho sem travar. */
+export const TIMEOUT_CONTA_MS = 5000
 /**
  * Teto de cada pedido, em bytes. O nginx do jogo aceita 64 KB por corpo em /jogo/api (deploy/nginx.conf) e o
  * `keepalive` de saída da página também: tudo que o aparelho manda (fila, relações, vocabulário) vai em fatias.
@@ -51,6 +54,14 @@ export interface DepsConta {
   aoVocabDaConta(v: VocabStore): void
   armazenamento?: Pick<Storage, 'getItem' | 'setItem'>
   fetch?: typeof fetch
+  /** Base da API (padrão: a do ambiente, `/jogo/api` na web; o app Apple pode injetar outra). */
+  apiBase?: string
+  /** Espera máxima de cada chamada ao servidor; estourou, segue local. Padrão `TIMEOUT_CONTA_MS`. */
+  timeoutMs?: number
+  /** Diz se o aparelho está sem rede (padrão: `navigator.onLine === false`, só com o fetch do navegador). */
+  semRede?(): boolean
+  /** Ponte de espelho nativo (teste); padrão: a do WKWebView, se houver. */
+  ponteDados?: PonteDadosLocais | null
   agora?: () => number
   aparelho?: string
   /** Algo mudou (registro, sincronia): a tela aberta se redesenha. */
@@ -73,11 +84,31 @@ export function juntarDetalhe(conta: DetalheItem | null, local: DetalheItem | nu
 }
 
 export function criarConta(d: DepsConta) {
-  const st = d.armazenamento ?? localStorage
-  const f = d.fetch ?? fetch.bind(globalThis)
+  // Em modo privado/sem armazenamento o jogo segue jogável nesta sessão.
+  const st = d.armazenamento ?? (() => {
+    try { return localStorage } catch { return { getItem: () => null, setItem: () => {} } }
+  })()
+  const API = (d.apiBase ?? lerAmbienteApp().apiBase).replace(/\/+$/, '')
+  const timeoutMs = d.timeoutMs ?? TIMEOUT_CONTA_MS
+  // Short-circuit offline só com o fetch do navegador: testes que injetam `d.fetch` seguem como antes.
+  const semRede = d.semRede ?? (() => !d.fetch && typeof navigator !== 'undefined' && navigator.onLine === false)
+  const fetchBase = d.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
+  const f: typeof fetch = (url, init) => {
+    if (semRede()) return Promise.reject(new Error('sem rede'))
+    if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return fetchBase(url, init)
+    const ctl = new AbortController()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const limite = new Promise<never>((_, rej) => { timer = setTimeout(() => { ctl.abort(); rej(new Error('tempo esgotado')) }, timeoutMs) })
+    return Promise.race([fetchBase(url, { ...init, signal: ctl.signal }), limite]).finally(() => clearTimeout(timer))
+  }
   const agora = d.agora ?? Date.now
+  const ponte = d.ponteDados
   const ler = <T>(k: string, padrao: T): T => { try { const s = st.getItem(k); return s ? JSON.parse(s) as T : padrao } catch { return padrao } }
-  const gravar = (k: string, v: unknown) => { try { st.setItem(k, JSON.stringify(v)); return true } catch { return false } }
+  const gravar = (k: string, v: unknown) => {
+    if (!ehChaveDadoLocal(k)) return false
+    const raw = JSON.stringify(v)
+    return ponte === undefined ? gravarDadoLocal(st, k, raw) : gravarDadoLocal(st, k, raw, ponte)
+  }
 
   let partida: Partida = normalizarPartida(ler<unknown>(CHAVE_PARTIDA, null))
   let fila: Evidencia[] = ler<Evidencia[]>(CHAVE_FILA, [])
@@ -222,6 +253,7 @@ export function criarConta(d: DepsConta) {
    * Nada do aparelho é trocado pelo espelho antes de ter subido.
    */
   function conectar(): Promise<boolean> {
+    if (!ligando && semRede()) return Promise.resolve(false)
     ligando ??= (async () => {
       const r = await pedir('/conta', { aparelho: d.aparelho ?? 'aparelho' })
       if (!r?.ok) return false
@@ -286,7 +318,7 @@ export function criarConta(d: DepsConta) {
     temPartidaParaSubir: () => meta.partidaSuja,
     /** Ao sair da página: a fila parte num pedido que sobrevive ao fechamento. */
     despachar() {
-      if (!meta.id || !fila.length) return
+      if (!meta.id || !fila.length || semRede()) return
       void pedir('/conta/progresso/evidencias', { evidencias: lote() }, 'POST', { keepalive: true })
     },
     /** Busca na conta o índice, o que mudou em 7 e 30 dias e as habilidades deste idioma. */

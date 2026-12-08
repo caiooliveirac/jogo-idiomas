@@ -8,7 +8,7 @@ const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
 const sorteio = <T>(xs: T[], semente: number) => xs[Math.abs(semente) % xs.length]
 
 function base(over: Partial<RespostaNpc>): RespostaNpc {
-  return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', ...over }
+  return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', resolveu: [], ...over }
 }
 
 export interface EntradaLocal {
