@@ -114,7 +114,7 @@ export const licao10: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-10',
   dialog: { A1: dialogo('A1'), A2: dialogo('A2'), B1: dialogo('B1') },
   npcs: [{
-    id: 'ren', who: 'ren', at: { x: 26, z: 4 }, node: 'ren_oi', done: 'ren:kanna', color: '#3f5a4a', apron: '#8a6a44', modelo: 'fig_estudante',
+    id: 'ren', role: 'Loja de ferramentas (道具屋)', summary: 'Empresta as plainas que o Haruto pediu por bilhete e confere a caixa pela lista; faz questão de hora e quantidade certas: devolução às 9 da manhã.', who: 'ren', at: { x: 26, z: 4 }, node: 'ren_oi', done: 'ren:kanna', color: '#3f5a4a', apron: '#8a6a44', modelo: 'fig_estudante',
     curriculo: ['ja.can.entender-instrucoes-curtas', 'ja.can.confirmar-instrucao', 'ja.can.ler-bilhete', 'ja.can.pedir-emprestado', 'ja.can.conferir-lista'],
   }],
   speakers: { ren: 'Ren (道具屋)', memo: 'メモ · bilhete', risuto: 'リスト · lista' },

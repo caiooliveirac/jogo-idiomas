@@ -1,0 +1,179 @@
+{
+  "perfil": "iPhone 13 (Playwright devices)",
+  "base": "http://127.0.0.1:35161/jogo/",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "chegadas": [
+    {
+      "destino": "freiburg (boot frio)",
+      "estado": "pronto",
+      "interacaoMs": 17781,
+      "prontaMs": 17065,
+      "paredeMs": 32723,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 0.5,
+      "p95QuadroMs": 2816.6,
+      "quadros": 3,
+      "memoria": {
+        "geometries": 121,
+        "textures": 90,
+        "programs": 22,
+        "cacheModelos": 69,
+        "heap": 300727218,
+        "cenasVivas": 1
+      }
+    },
+    {
+      "destino": "strasbourg",
+      "estado": "pronto",
+      "interacaoMs": 9561,
+      "prontaMs": 9138,
+      "paredeMs": 34252,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 0.7,
+      "p95QuadroMs": 2299.9,
+      "quadros": 3,
+      "memoria": {
+        "geometries": 67,
+        "textures": 53,
+        "programs": 20,
+        "cacheModelos": 29,
+        "heap": 288339673,
+        "cenasVivas": 1
+      }
+    },
+    {
+      "destino": "kyoto",
+      "estado": "pronto",
+      "interacaoMs": 9057,
+      "prontaMs": 8798,
+      "paredeMs": 33369,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 0.7,
+      "p95QuadroMs": 2133.2,
+      "quadros": 3,
+      "memoria": {
+        "geometries": 60,
+        "textures": 61,
+        "programs": 17,
+        "cacheModelos": 25,
+        "heap": 320773847,
+        "cenasVivas": 1
+      }
+    },
+    {
+      "destino": "freiburg",
+      "estado": "pronto",
+      "interacaoMs": 8816,
+      "prontaMs": 8144,
+      "paredeMs": 39501,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 0.5,
+      "p95QuadroMs": 3716.4,
+      "quadros": 2,
+      "memoria": {
+        "geometries": 127,
+        "textures": 125,
+        "programs": 22,
+        "cacheModelos": 69,
+        "heap": 453718652,
+        "cenasVivas": 1
+      }
+    },
+    {
+      "destino": "cairo",
+      "estado": "pronto",
+      "interacaoMs": 4490,
+      "prontaMs": 4117,
+      "paredeMs": 21047,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 1.2,
+      "p95QuadroMs": 1149.9,
+      "quadros": 4,
+      "memoria": {
+        "geometries": 59,
+        "textures": 69,
+        "programs": 17,
+        "cacheModelos": 15,
+        "heap": 358694992,
+        "cenasVivas": 1
+      }
+    },
+    {
+      "destino": "xian",
+      "estado": "pronto",
+      "interacaoMs": 5214,
+      "prontaMs": 4604,
+      "paredeMs": 33276,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 0.5,
+      "p95QuadroMs": 3416.5,
+      "quadros": 3,
+      "memoria": {
+        "geometries": 106,
+        "textures": 99,
+        "programs": 18,
+        "cacheModelos": 28,
+        "heap": 459151451,
+        "cenasVivas": 1
+      }
+    },
+    {
+      "destino": "strasbourg",
+      "estado": "pronto",
+      "interacaoMs": 4716,
+      "prontaMs": 3719,
+      "paredeMs": 28744,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 0.7,
+      "p95QuadroMs": 2116.7,
+      "quadros": 3,
+      "memoria": {
+        "geometries": 77,
+        "textures": 111,
+        "programs": 20,
+        "cacheModelos": 27,
+        "heap": 495148453,
+        "cenasVivas": 1
+      }
+    },
+    {
+      "destino": "freiburg",
+      "estado": "pronto",
+      "interacaoMs": 6960,
+      "prontaMs": 5453,
+      "paredeMs": 38313,
+      "transicaoSoDepoisDoQuadro": true,
+      "fps": 0.5,
+      "p95QuadroMs": 2899.8,
+      "quadros": 3,
+      "memoria": {
+        "geometries": 135,
+        "textures": 170,
+        "programs": 22,
+        "cacheModelos": 69,
+        "heap": 491827954,
+        "cenasVivas": 1
+      }
+    }
+  ],
+  "memoria": [],
+  "falha": {
+    "estadoComRedeFora": "erro",
+    "tela": {
+      "visivel": true,
+      "tentar": true,
+      "voltar": "Voltar para Freiburg"
+    },
+    "voltar": {
+      "estado": "pronto",
+      "cidade": "freiburg"
+    },
+    "retry": {
+      "estado": "pronto",
+      "cidade": "xian"
+    },
+    "vocabPreservado": true,
+    "cenasVivas": 1
+  },
+  "erros": []
+}

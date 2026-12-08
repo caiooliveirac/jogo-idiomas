@@ -69,7 +69,8 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(npc('henri').capitulos!.slice(0, 5).map(c => c.node)).toEqual(['henri_prova', 'henri_gravure', 'henri_fenetres', 'henri_c2', 'henri_metier'])
     // + os 5 da missão #202 (4 passos do ofício e o ritual do aprendiz)
     expect(npc('henri').capitulos!.slice(5).map(c => c.node)).toEqual(['henri_caisse', 'henri_gutenberg', 'henri_cadeau', 'henri_colis', 'henri_dia'])
-    expect(npc('joris')).toEqual({ id: 'joris', curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris',
+    // papel e resumo (persona da ficha derivada) são texto de conteúdo: aqui só se cobra que existam
+    expect(npc('joris')).toEqual({ id: 'joris', role: expect.any(String), summary: expect.any(String), curriculo: ['fr.can.falar-do-trabalho', 'fr.can.localizar', 'fr.can.opiniao', 'fr.can.viagem'], who: 'joris', node: 'joris_str', done: 'joris:str-c1', if: ['henri:rdv', 'dia:sab'], at: { x: 10, z: 6 }, color: '#2f2f2f', modelo: 'joris',
       // + os 3 capítulos da missão #202 (telhado, aprendiz e estrada para Colmar)
       capitulos: [
         { node: 'joris_bois', if: 'joris:str-c1', done: 'joris:bois' },

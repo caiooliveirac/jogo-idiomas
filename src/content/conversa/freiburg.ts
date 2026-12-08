@@ -151,6 +151,17 @@ export const NICO: Ficha = {
   ],
   encontros: [{ com: 'hug', hora: 7 }, { com: 'sommer', hora: 15 }],
   oferece: [{ item: 'kaffee', preco: 150, pt: 'um café da bicicleta', exige: ['de.can.pedir-comida-e-bebida', 'de.can.fazer-compras-de-alimentos', 'de.lex.Kaffee'] }],
+  // Contrato de oportunidade (vault specs/conversa-livre): a pergunta muda com o que a conta já provou.
+  oportunidades: [{
+    situacao: 'Pedir uma bebida',
+    objetivo: 'de.can.pedir-comida-e-bebida',
+    motivo: 'Vende café na bicicleta e quer saber como o jogador toma o dele.',
+    expressoes: ['de.gram.preposicao-ohne-acusativo', 'de.gram.dativo-com-mit-e-lugar'],
+    fechada: { orig: 'Mit Milch?', rom: '', pt: 'Com leite?' },
+    aberta: { orig: 'Wie trinkst du deinen Kaffee?', rom: '', pt: 'Como você toma o seu café?' },
+    alternativas: [{ orig: 'Schwarz, bitte', rom: '', pt: 'Preto, por favor' }],
+    reencontro: 'A Frau Hug pergunta o mesmo ao servir o café da padaria; a Selin, no café dela.',
+  }],
   local: {
     saudacao: [{ orig: 'Hallo! Einen Kaffee?', rom: '', pt: 'Oi! Um café?' }],
     retorno: [{ orig: 'Hey, du bist wieder da!', rom: '', pt: 'Ei, você voltou!' }],

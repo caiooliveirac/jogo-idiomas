@@ -1,0 +1,22 @@
+# Configuração local e segredos de assinatura (nunca commitar)
+Local.xcconfig
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.pem
+*.key
+
+# Bundles web gerados por `npm run apple:pacote` e saídas do Xcode
+WebBundles/
+build/
+DerivedData/
+*.ipa
+*.xcarchive
+*.app/
+.DS_Store
+
+# Estado pessoal do Xcode
+JogoIdiomas.xcodeproj/xcuserdata/
+JogoIdiomas.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate

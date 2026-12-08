@@ -1,0 +1,40 @@
+== Eixo 1 — entradas distintas em Freiburg ==
+moradores com rotina ativa (ronda ou trabalho de rua): 10 → hug, passant, mia, hoffmann, yilmaz, meier, joris, nico, ana, haruto
+entrada now=1000: fase=65688, já andando no quadro inicial: 4 (meier, nico, ana, haruto), fases distintas: 10/10
+entrada now=94177000: fase=28646, já andando no quadro inicial: 6 (hug, passant, meier, joris, nico, ana), fases distintas: 10/10
+entrada now=42000: fase=61572, já andando no quadro inicial: 3 (passant, nico, haruto), fases distintas: 10/10
+entrada now=9000: fase=64769, já andando no quadro inicial: 5 (mia, hoffmann, joris, ana, haruto), fases distintas: 10/10
+entrada now=6844000: fase=70931, já andando no quadro inicial: 7 (hug, passant, mia, meier, joris, ana, haruto), fases distintas: 9/10
+posições/fases diferentes entre duas entradas: 9/10; soma de andando no instante inicial nas 5 entradas: 25
+
+== Eixo 2 — observação parada (120 s, jogador imóvel) ==
+haruto: pontos visitados 3, lugares praca/banco/fonte, distância caminhada 34.6 m, pausas 9 (variação 8.0 s)
+joris: pontos visitados 4, lugares praca/munster/fonte/barraca, distância caminhada 118.0 m, pausas 4 (variação 4.1 s)
+yilmaz: pontos visitados 3, lugares barraca/praca, distância caminhada 36.6 m, pausas 11 (variação 10.6 s)
+gestos distintos do Joris parado 120 s na fonte: 3 (ocioso, olhar, cocar)
+figurantes na feira (10:20): 13; clones modelo+paleta entre consecutivos: 0; paletas distintas: 7; jeitos: 4; altura 0.94–1.05; largura 0.93–1.06; ritmo 0.86–1.12
+mesma hora, instantes diferentes (10:20 vs 10:45): 11/13 figurantes em posição/gesto diferentes
+
+== Eixo 3 — abordagem em movimento e retomada ==
+Haruto andando → conversa livre 12 s: deslocamento durante a conversa 0.00e+0 m (pausa acumulada 12.0 s); retomada 20 s: andou 3.7 m, maior passo 0.036 m (limite 0.036)
+
+== Eixo 4 — padaria e trabalho (portabilidade) ==
+Frau Hug na rua (120 s): postos balcao/vitrine/estante, amostras bloqueadas 0, sempre a < 2,6 m da âncora: 0.69 m
+postos da Hug (vaivem): estante → balcao → vitrine → balcao
+strasbourg/roux (work): amostras bloqueadas 0/261, pausas no ciclo sim
+strasbourg/lucie (work): amostras bloqueadas 0/261, pausas no ciclo sim
+kyoto/tanaka (work): amostras bloqueadas 0/261, pausas no ciclo sim
+
+== Eixo 5 — trajetos caminháveis em todas as cidades ==
+freiburg: moradores com rotina 10, problemas de trajeto 0
+strasbourg: moradores com rotina 0, problemas de trajeto 0
+kyoto: moradores com rotina 0, problemas de trajeto 0
+cairo: moradores com rotina 0, problemas de trajeto 0
+xian: moradores com rotina 0, problemas de trajeto 0
+
+== Eixo 6 — orçamento mobile ==
+teto de figurantes (Freiburg): 14; alcance.animar=38 m, alcance.mostrar=60 m (src/render/multidao.ts)
+figurantes gerados na feira 10:20: 15 (≤ teto + ciclistas)
+recorte de animação dos moradores: ver src/render/rotina-cena.test.ts (300 quadros, máx 9/22 animando, ator.update nos 7 distantes = 0)
+novos .glb nesta missão: 0 (git diff b0dd04d..HEAD -- public/ vazio); API paga em src/: 0 (conversa livre só pelo servidor)
+

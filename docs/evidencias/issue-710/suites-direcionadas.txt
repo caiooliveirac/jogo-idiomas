@@ -1,0 +1,98 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/dublin-conteudo.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 6682[2mms[22m[39m
+   [32m✓[39m Dublin: turista do primeiro botão e régua [2m(2)[22m
+     [33m[2m✓[22m[39m turista A1/A2/B1 sem regressão em Dublin[33m 6355[2mms[22m[39m
+ [32m✓[39m src/core/multidao.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 4112[2mms[22m[39m
+   [32m✓[39m multidão da cidade [2m(6)[22m
+     [33m[2m✓[22m[39m quem não tem rota livre fica em casa, mas a rua não esvazia: ≥ 80% do previsto sai[33m 684[2mms[22m[39m
+     [33m[2m✓[22m[39m a mesma hora dá as mesmas pessoas; a hora seguinte troca o elenco[33m 477[2mms[22m[39m
+     [33m[2m✓[22m[39m variedade: na feira há passantes, clientes, crianças brincando e ciclistas, de corpos diferentes[33m 557[2mms[22m[39m
+     [33m[2m✓[22m[39m todos andam só por chão livre e param em lugares livres, cada um num ponto próprio[33m 635[2mms[22m[39m
+   [32m✓[39m aparência, fase e paradas dos figurantes (#592) [2m(5)[22m
+     [33m[2m✓[22m[39m vizinhos consecutivos não clonam modelo+paleta+jeito; quem compartilha ponto veste paletas distintas[33m 637[2mms[22m[39m
+ [32m✓[39m src/render/multidao.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 3465[2mms[22m[39m
+   [32m✓[39m multidão na cena: variedade, fase e orçamento (#592) [2m(9)[22m
+     [33m[2m✓[22m[39m materiais clonados são descartados na troca de hora (sem vazamento na GPU do celular)[33m 350[2mms[22m[39m
+     [33m[2m✓[22m[39m troca de hora no meio do carregamento: nenhum figurante órfão fica na cena (sem fantasma nem vazamento)[33m 705[2mms[22m[39m
+     [33m[2m✓[22m[39m entradas em instantes diferentes do relógio do mundo dão posições diferentes, sem acelerar a marcha[33m 619[2mms[22m[39m
+     [33m[2m✓[22m[39m parado olha para a barraca/marco e vira suave para o herói (sem estalo de 180°)[33m 312[2mms[22m[39m
+     [33m[2m✓[22m[39m a parada alterna gestos (comportamento ligado) em vez de repetir um só por 20 s[33m 306[2mms[22m[39m
+     [33m[2m✓[22m[39m orçamento mobile: carrega um por vez, só anima perto, respeita o teto e some longe[32m 300[2mms[22m[39m
+   [32m✓[39m modelo e animador: ninguém começa em uníssono (#592) [2m(3)[22m
+     [33m[2m✓[22m[39m cada figurante recebe semente própria e determinística no ator[33m 302[2mms[22m[39m
+[90mstderr[2m | src/render/preparo-cena.test.ts[2m > [22m[2mpré-carregamento de cena, progresso real, cache quente/frio e falha de rede[2m > [22m[2mcarregar() suave retorna null sem envenenar o cache, enquanto carregarCritico() propaga falha
+[22m[39mmodelo teste_retry Error: Falha ao carregar modelo "teste_retry": falha temporária
+    at [90m/work/repo/[39msrc/render/modelo.ts:179:13
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)[39m {
+  [cause]: Error: falha temporária
+      at mocks.gltfHandler [90m(/work/repo/[39msrc/render/preparo-cena.test.ts:637:30[90m)[39m
+      at GLTFLoader.loadAsync [90m(/work/repo/[39msrc/render/preparo-cena.test.ts:186:20[90m)[39m
+      at carregarCritico [90m(/work/repo/[39msrc/render/modelo.ts:147:41[90m)[39m
+      at Module.carregar [90m(/work/repo/[39msrc/render/modelo.ts:189:10[90m)[39m
+      at [90m/work/repo/[39msrc/render/preparo-cena.test.ts:640:18
+      at [90mfile:///work/repo/[39mnode_modules/[4mvitest[24m/dist/chunks/run.zBhXlcZQ.js:1695:35
+      at [90mfile:///work/repo/[39mnode_modules/[4mvitest[24m/dist/chunks/run.zBhXlcZQ.js:2864:26
+      at [90mfile:///work/repo/[39mnode_modules/[4mvitest[24m/dist/chunks/run.zBhXlcZQ.js:3402:20
+      at new Promise (<anonymous>)
+      at runWithCancel [90m(file:///work/repo/[39mnode_modules/[4mvitest[24m/dist/chunks/run.zBhXlcZQ.js:3397:10[90m)[39m
+}
+
+[90mstderr[2m | src/render/preparo-cena.test.ts[2m > [22m[2mvariantes mobile pré-pedido, entrada em ondas de Freiburg, zero bonecos provisórios e aquecimento de passo (#664)[2m > [22m[2m#689: .glb da Lena falha no corredor → boneco simples volta a aparecer (nunca morador invisível) e a tarefa conta como falha
+[22m[39mmodelo lena Error: Falha ao carregar modelo "lena": rede caiu: lena.glb
+    at [90m/work/repo/[39msrc/render/modelo.ts:179:13 {
+  [cause]: Error: rede caiu: lena.glb
+      at mocks.gltfHandler [90m(/work/repo/[39msrc/render/preparo-cena.test.ts:1183:46[90m)[39m
+      at GLTFLoader.loadAsync [90m(/work/repo/[39msrc/render/preparo-cena.test.ts:186:20[90m)[39m
+      at carregarCritico [90m(/work/repo/[39msrc/render/modelo.ts:147:41[90m)[39m
+      at carregar [90m(/work/repo/[39msrc/render/modelo.ts:189:10[90m)[39m
+      at ator [90m(/work/repo/[39msrc/render/modelo.ts:463:45[90m)[39m
+      at carregarNpc [90m(/work/repo/[39msrc/render/scene.ts:1542:9[90m)[39m
+      at Object.executar [90m(/work/repo/[39msrc/render/scene.ts:1578:69[90m)[39m
+      at bombearIncremental [90m(/work/repo/[39msrc/render/scene.ts:1763:22[90m)[39m
+      at [90m/work/repo/[39msrc/render/scene.ts:1768:55
+      at <anonymous>
+}
+
+ [32m✓[39m src/render/preparo-cena.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 1939[2mms[22m[39m
+[90mstdout[2m | src/render/rotina-cena.test.ts[2m > [22m[2mrotina viva dos moradores na cena (#593)[2m > [22m[2msem mover o jogador: um morador para, troca de gesto, caminha e para noutro ponto; o boneco sem .glb também anda e vira
+[22m[39m[rotina-cena] parada do Joris 6.7 s com gestos Catching_Breath/Long_Breathe_and_Look_Around, depois andou 27.1 m; pior dessincronia 0.0000 m
+
+[90mstdout[2m | src/render/rotina-cena.test.ts[2m > [22m[2mrotina viva dos moradores na cena (#593)[2m > [22m[2morçamento mobile: depois da pose inicial, moradores distantes não rodam ator.update; nada vaza de streetRoot
+[22m[39m[rotina-cena] orçamento: 300 quadros, moradores animando no máximo 9/23, média total (moradores+figurantes) 8.8; ator.update nos 8 distantes = 0 (antes do recorte seriam 2400)
+
+ [32m✓[39m src/render/rotina-cena.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1800[2mms[22m[39m
+   [32m✓[39m rotina viva dos moradores na cena (#593) [2m(5)[22m
+     [33m[2m✓[22m[39m entradas distintas mostram moradores em pontos e fases diferentes, inclusive andando; cena = núcleo (< 5 cm)[33m 794[2mms[22m[39m
+     [33m[2m✓[22m[39m sem mover o jogador: um morador para, troca de gesto, caminha e para noutro ponto; o boneco sem .glb também anda e vira[33m 477[2mms[22m[39m
+ [32m✓[39m src/core/rotina-npcs.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1704[2mms[22m[39m
+   [32m✓[39m rotinas vivas na praça de Freiburg [2m(6)[22m
+     [33m[2m✓[22m[39m (b) parado sem mexer o jogador: pausa com lugar/olhar → caminhada → outro ponto, com durações variadas[33m 1191[2mms[22m[39m
+ [32m✓[39m src/core/portabilidade-auditoria.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1121[2mms[22m[39m
+   [32m✓[39m integridade completa do MVP de Freiburg e prova de portabilidade em Strasbourg [2m(2)[22m
+     [33m[2m✓[22m[39m Freiburg: barco errado, braço errado, grade, padaria (paga/desconto/grátis/saquinho), corrida (vitória/derrota/recusa), lenda e runBot A1/A2/B1[33m 788[2mms[22m[39m
+ [32m✓[39m src/core/portabilidade.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 569[2mms[22m[39m
+   [32m✓[39m Freiburg como pacote modular [2m(6)[22m
+     [33m[2m✓[22m[39m o robô termina a aventura nos três níveis[33m 417[2mms[22m[39m
+ [32m✓[39m src/render/scene-portatil.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+[90mstdout[2m | src/render/interior.test.ts[2m > [22m[2mintegração real entre dados de Freiburg (t1), kit 3D (t2) e bridge da cena[2m > [22m[2mcircuito 30 Hz (1280×720 e 390×844) e transição Game ↔ SpaceBridge funcionam nos interiores reais de Freiburg
+[22m[39mcircuito real padaria-hug 1280×720: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.3159505991358173,"maxCamTurn":0.12165848623672362,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real padaria-hug 390×844: {"frames":359,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.35667530904988975,"maxCamTurn":0.1204356961555365,"finalPos":{"x":0.06206800669944547,"z":-2.561058347470903}}
+circuito real antiquario-weber 1280×720: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.2777978549292055,"maxCamTurn":0.12001156973739587,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+circuito real antiquario-weber 390×844: {"frames":205,"outOfBounds":false,"hitCeiling":false,"blocked":false,"maxHidden":0,"maxCamStep":0.31821878824404576,"maxCamTurn":0.12002092180979675,"finalPos":{"x":-2.5512209363494396,"z":-0.022079007096139296}}
+
+ [32m✓[39m src/render/interior.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 281[2mms[22m[39m
+ [32m✓[39m src/core/rotina-revisao.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 148[2mms[22m[39m
+ [32m✓[39m src/core/comportamento.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m src/core/ondas-carga.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [32m✓[39m src/render/person.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m154 passed[39m[22m[90m (154)[39m
+[2m   Start at [22m 07:43:12
+[2m   Duration [22m 27.96s[2m (tests 87%, import 11%, transform 2%)[22m
+
+[2m    Isolate [22m [33m14 workers spawned[39m[2m · ~116ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.51s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

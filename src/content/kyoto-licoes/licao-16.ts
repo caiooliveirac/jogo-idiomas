@@ -101,7 +101,7 @@ const ITENS_16 = [
 ]
 
 const kenji: NpcDef = {
-  id: 'kenji', curriculo: ITENS_16, who: 'kenji', at: { x: 18.5, z: -9.5 }, node: 'kenji_konbini', done: 'kenji:konbini',
+  id: 'kenji', role: 'Atendente do konbini', summary: 'Trabalha no caixa da loja de conveniência: preço, desconto, sacola, hashi e marmita esquentada; brincalhão, anuncia o dango pela metade do preço.', curriculo: ITENS_16, who: 'kenji', at: { x: 18.5, z: -9.5 }, node: 'kenji_konbini', done: 'kenji:konbini',
   color: '#3c5a6a', apron: '#e0e0e0', modelo: 'fig_turista',
 }
 

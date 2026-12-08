@@ -1,9 +1,8 @@
 // Motor declarativo de desafios de descoberta de informação (sem DOM, three.js, áudio ou rede).
 // Regras 2, 3, 4, 9, 10 e 12: zero hardcoding de personagem, cidade ou ID de descoberta.
 // Modalidades não intercambiáveis, ajuda graduada = exposição, efeito físico no mundo e auditoria sem gabarito.
-import { award, lostItemPersonZone, newGame, walkTo, TALK_RADIUS, type Game } from './game.ts'
+import { award, zonasDeAtividade, newGame, npcPos, walkTo, TALK_RADIUS, type Game } from './game.ts'
 import { dist, distToPath, isBlocked, moveToward, walkingRoute, type MapData } from './map.ts'
-import { ronda } from './ronda.ts'
 import {
   applyEvidenceByLang,
   CHALLENGE_SCHEMA,
@@ -693,14 +692,15 @@ export function walkToDiscovery(g: Game, dest: Vec): void {
     const end = g.state.route.at(-1) ?? g.state.target ?? g.state.player
     return dist(end, dest) <= 0.2
   }
-  const personZone = lostItemPersonZone(g)
+  const zonas = zonasDeAtividade(g)
   const personClearance = TALK_RADIUS + 0.6
   const avoidStatic = (p: Vec) => {
-    if (g.city.npcs.some(n => dist(p, n.at) < clearanceOf(n))) return true
+    if (g.city.npcs.some(n => !zonas.some(z => z.npcId === n.id) && dist(p, n.at) < clearanceOf(n))) return true
     if (g.city.spots?.some(sp => dist(g.state.player, sp.at) >= personClearance && dist(dest, sp.at) >= personClearance && dist(p, sp.at) < personClearance)) {
       return true
     }
-    if (personZone && dist(g.state.player, personZone.pos) >= personClearance && dist(dest, personZone.pos) >= personClearance) {
+    for (const personZone of zonas) {
+      if (dist(g.state.player, personZone.pos) < personClearance || dist(dest, personZone.pos) < personClearance) continue
       if (dist(p, personZone.pos) < personClearance) return true
       if (personZone.band
         && distToPath(g.state.player, personZone.band) >= personClearance
@@ -715,7 +715,7 @@ export function walkToDiscovery(g: Game, dest: Vec): void {
   const hitsCycle = (n: CityContent['npcs'][number], p: Vec) =>
     Boolean(n.ronda && distToPath(p, [...n.ronda.pontos, n.ronda.pontos[0]]) < clearanceOf(n))
   const hitsLive = (n: CityContent['npcs'][number], p: Vec) =>
-    Boolean(n.ronda && dist(p, ronda(n.ronda, g.state.t).pos) < clearanceOf(n))
+    Boolean(n.ronda && dist(p, npcPos(g, n.id)) < clearanceOf(n))
 
   // 1. Tenta evitar moradores estáticos + todos os circuitos inteiros de ronda.
   walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n => hitsCycle(n, p)))

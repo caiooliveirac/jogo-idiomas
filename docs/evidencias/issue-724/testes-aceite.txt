@@ -1,0 +1,87 @@
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > renderFala omite .cl-rom quando a romanização é vazia (alemão) 3ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > japonês segue com as três camadas 0ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > francês (#555): sem romanização, placeholder e voz fr-FR; renderFala sem .cl-rom 1ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > alemão: sem botão de romanização, placeholder e voz de-DE; ja/zh/arz como antes 0ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: camadas por idioma > placeholder sem erro de português em nenhum idioma ("em no idioma" não existe) 2ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: 🎤 e "Perguntar sobre a cidade" (#612) > o formulário ganha 🎤 (idioma da cidade ou PT) sem mudar placeholder nem direção 4ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre: 🎤 e "Perguntar sobre a cidade" (#612) > bloco retrátil com perguntas canônicas, escapando o perfil 2ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre offline (#657): sem rede não espera o servidor e preserva o progresso local > navigator.onLine === false com o fetch do navegador: nenhuma chamada, turno local imediato e partida salva 108ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre offline (#657): sem rede não espera o servidor e preserva o progresso local > servidor que não responde: o tempo máximo aborta e a conversa segue local 47ms
+ ✓ src/ui/conversa-livre.test.ts > conversa livre offline (#657): sem rede não espera o servidor e preserva o progresso local > fetch injetado (testes, app com rede) ignora navigator.onLine e usa a apiBase configurada 28ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > tradutor do jogador > começa em "Detectar idioma", preserva o original e mostra hanzi + pinyin + PT com 🔊 e campo editável 7ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > tradutor do jogador > a escolha manual corrige a detecção e traduz de novo a partir do original 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > tradutor do jogador > "Mais fácil de falar", edição e envio só com confirmação explícita (editou → enviou no turno) 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > tradutor do jogador > "Usar no rascunho" insere sem enviar; "Descartar" registra descarte e mantém o original 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > tradutor do jogador > detecta pt, en, es, de, fr e as escritas não latinas 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > tradutor do jogador > servidor fora: a tradução não é inventada, o original fica guardado e a falha é registrada 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > painel compacto com os seis botões acionáveis e a abertura registrada uma vez por turno 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 1. "O que ela quis dizer?": intenção, tipo do ato e leituras quando é ambíguo (consulta de intenção) 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 1b. sem servidor, o tipo do ato vem da própria fala 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 2. "Me dá uma ideia": três intenções em PT + a 4ª autoral; escolher fixa a intenção sem revelar a forma 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 3. "Só me falta uma palavra": [tirar fotos] → 拍照 · pāizhào, inserido só no trecho, cursor logo depois 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 3b. a seleção do jogador manda; a mistura com pinyin/português é achada sozinha; a API recebe o trecho 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 4. "Me dá só o começo": abertura, outra pista e frase inteira; registra até onde pediu 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 4b. sem servidor, o começo sai da sugestão do morador em pistas crescentes 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 5. "Já sei dizer algo parecido?" sem registro: diz a verdade e oferece aprender uma expressão nova 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 5b. com registro real: com quem, em que situação, a frase original e a adaptação 2ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 6. ensaio privado: ouvir normal/devagar, ocultar texto, gravar com retorno, repetir — sem dar o turno ao morador 3ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > "Me ajuda a responder": seis ajudas próprias > 6b. microfone indisponível ou negado: aviso claro, a frase e o resto do ensaio continuam 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > adaptação ao rascunho e naturalidade > vazio → ideia; misto → palavra; pronto → "Soa natural?" com tons; tudo segue acessível 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > adaptação ao rascunho e naturalidade > checar naturalidade e ajustar o tom (Mais casual/educado/direto → tons do servidor); o rascunho é preservado 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > registro do turno e envio > concluirTurno manda ajudasDoTurno, marca o turno elegível, promove desfechos e limpa o estado 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > registro do turno e envio > sem métodos na conta, a memória local guarda tudo com idempotência por id 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > servidor, voz e fallback offline > cliente: POST /conversa/assistente; falha de rede, 5xx ou JSON ruim viram null (fallback local) 40ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > servidor, voz e fallback offline > tocador: ritmo devagar (0.72) sem mudar o tom e cache por texto 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > servidor, voz e fallback offline > com o servidor fora, as seis ajudas ainda respondem algo honesto no aparelho 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > idiomas e direção do texto > árabe: tradutor, prévia e palavra com dir="rtl" isolado; botões e PT seguem LTR 1ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > idiomas e direção do texto > os sete idiomas (zh, ja, ar, arz, de, fr, en): formulário, placeholder, voz, painel e palavra offline 4ms
+ ✓ src/ui/conversa-livre-ajudas.test.ts > idiomas e direção do texto > nome do morador sem o parêntese; ficha real de Xi’an serve como ficha das ajudas 0ms
+ ✓ src/ui/guia-integracao.test.ts > #guiaFab: botão flutuante do Guia e tecla G > existe, é alvo de toque, começa escondido e tem badge; #guiaBtn do caderno continua 3ms
+ ✓ src/ui/guia-integracao.test.ts > #guiaFab: botão flutuante do Guia e tecla G > CSS: >= 44×44, à esquerda acima do minimapa (longe de #acoesHeroi/#acao à direita) e some em início, fim, diálogo e conversa livre 1ms
+ ✓ src/ui/guia-integracao.test.ts > #guiaFab: botão flutuante do Guia e tecla G > tecla G: livre (não colide com o herói nem com o painel) e abre o Guia pelo #guiaBtn 2ms
+ ✓ src/ui/guia-integracao.test.ts > #guiaFab: botão flutuante do Guia e tecla G > main.ts liga o botão, o badge, os destaques e preserva onOpen: () => stopAudio() 1ms
+ ✓ src/ui/guia-integracao.test.ts > #guiaFab: botão flutuante do Guia e tecla G > badge: conta pendências da cidade e vira 9+ 1ms
+ ✓ src/ui/guia-integracao.test.ts > Guia: cartão, idioma, RTL, Ajuda/Interface e destaques > container é um cartão (.card), placeholder diz o idioma da cidade e a fala em árabe é RTL 6ms
+ ✓ src/ui/guia-integracao.test.ts > Guia: cartão, idioma, RTL, Ajuda/Interface e destaques > Ajuda / Interface: atalhos rápidos aparecem junto com as perguntas da cidade 1ms
+ ✓ src/ui/guia-integracao.test.ts > Guia: cartão, idioma, RTL, Ajuda/Interface e destaques > pergunta de interface: o Guia responde em PT com destaque de controle do HUD 2ms
+ ✓ src/ui/guia-integracao.test.ts > Guia: cartão, idioma, RTL, Ajuda/Interface e destaques > cada tipo de destaque tem seu botão (mapa, missão, objeto, tela) e o motor pode mandar em pt ou en 2ms
+ ✓ src/ui/guia-integracao.test.ts > Guia: cartão, idioma, RTL, Ajuda/Interface e destaques > controlador: tocar no destaque chama onHighlight com abrirMapa para mapa; voz pergunta pelo mesmo motor 6ms
+ ✓ src/ui/guia-integracao.test.ts > Morador: ofício, jeito, limites e fronteira "pergunte ao Guia" > mostra profissão, tom e limites; deriva do perfil quando o motor ainda não traz 1ms
+ ✓ src/ui/guia-integracao.test.ts > Morador: ofício, jeito, limites e fronteira "pergunte ao Guia" > pergunta sobre a interface: badge, botão para o Guia e nenhum encaminhamento falso 1ms
+ ✓ src/ui/guia-integracao.test.ts > Morador: ofício, jeito, limites e fronteira "pergunte ao Guia" > não sabe: encaminhamento clicável continua (Kyoto) 1ms
+ ✓ src/ui/guia-integracao.test.ts > Morador: ofício, jeito, limites e fronteira "pergunte ao Guia" > escape XSS em profissão, limites, tom, destaque e pergunta fora do universo 1ms
+ ✓ src/ui/guia-integracao.test.ts > Destaque no mapa e na cena 3D > resolve ponto por at, morador (posição viva primeiro), placa e estação; outra cidade → estação 1ms
+ ✓ src/ui/guia-integracao.test.ts > Destaque no mapa e na cena 3D > expira por tempo ou quando o herói chega 0ms
+ ✓ src/ui/guia-integracao.test.ts > Destaque no mapa e na cena 3D > minimapa: marca "destaque" (do Guia ou do núcleo) com anel duplo azul/ouro e rótulo só no mapa grande 1ms
+ ✓ src/ui/guia-integracao.test.ts > Destaque no mapa e na cena 3D > cena 3D: anel #2f6fd6 criado uma vez (nenhuma geometria nova por quadro) e visível em freeExplore 1ms
+ ✓ src/ui/guia-integracao.test.ts > Conversa livre: 🎤 e consulta canônica > formulário com 🎤 e seletor de idioma (zh), sem quebrar o placeholder 1ms
+ ✓ src/ui/guia-integracao.test.ts > Conversa livre: 🎤 e consulta canônica > "💬 Perguntar sobre a cidade": bloco retrátil com perfil, perguntas canônicas e limites 0ms
+ ✓ src/ui/guia-integracao.test.ts > Conversa livre: 🎤 e consulta canônica > base canônica real (Freiburg) segue respondendo pelo mesmo caminho 17ms
+ ✓ src/ui/guia-integracao.test.ts > Regressão da revisão #648: RTL no Cairo, erro de voz, fonte única de destaque e CSS > no Cairo, resposta de interface em PT nunca recebe dir="rtl", enquanto resposta árabe do mundo recebe dir="rtl" 21ms
+ ✓ src/ui/guia-integracao.test.ts > Regressão da revisão #648: RTL no Cairo, erro de voz, fonte única de destaque e CSS > erro de voz seguido de onend não apaga a mensagem em .guia-voz-status e o Guia usa o FAQ canônico da base 1ms
+ ✓ src/ui/guia-integracao.test.ts > Regressão da revisão #648: RTL no Cairo, erro de voz, fonte única de destaque e CSS > resolverPontoDestaque resolve praça da cidade (ex.: "rua do templo" em Kyoto) e prédio nomeado 0ms
+ ✓ src/ui/guia-integracao.test.ts > Regressão da revisão #648: RTL no Cairo, erro de voz, fonte única de destaque e CSS > integração estrutural: main.ts usa o núcleo (applyCoreGuideHighlight), minimapa não desenha destaque 2x, voz é parada e CSS protege .guia-mic 2ms
+ ✓ src/ui/voz-npc.test.ts > voz dos moradores no aparelho > pede as falas do turno de uma vez, toca em ordem e mede quando o som começou de fato 45ms
+ ✓ src/ui/voz-npc.test.ts > voz dos moradores no aparelho > o jogador age: a fala em curso e a fila param na hora, e a parte cortada não toca depois 6ms
+ ✓ src/ui/voz-npc.test.ts > voz dos moradores no aparelho > 🔊 repetir usa o áudio já baixado; som desligado não pede nem toca 8ms
+ ✓ src/ui/voz-npc.test.ts > voz dos moradores no aparelho > servidor sem voz (sem crédito, teto, desligada): nada toca, o motivo fica dito e a conversa segue em texto 1ms
+ ✓ src/ui/voz-npc.test.ts > voz dos moradores no aparelho > o primeiro gesto do jogador destrava o elemento de áudio uma vez (iPhone) 2ms
+ ✓ src/ui/voz-npc.test.ts > voz dos moradores no aparelho > a conversa livre não usa mais a voz do navegador 1ms
+ ✓ src/ui/voz-npc.test.ts > voz dos moradores no aparelho > sem rede (navigator.onLine === false) com o fetch do navegador: nenhuma chamada sai e segue em texto 26ms
+ ✓ src/ui/voz-entrada.test.ts > voz-entrada: reconhecimento de voz do navegador > sucesso: para o áudio, ouve no idioma da cidade, marca aria-pressed/.on e entrega a transcrição 5ms
+ ✓ src/ui/voz-entrada.test.ts > voz-entrada: reconhecimento de voz do navegador > troca de idioma: alvo ↔ PT (pt-BR), inclusive em ja/zh/arz 1ms
+ ✓ src/ui/voz-entrada.test.ts > voz-entrada: reconhecimento de voz do navegador > indisponível: sem SpeechRecognition o botão fica desabilitado com explicação e iniciar não lança 2ms
+ ✓ src/ui/voz-entrada.test.ts > voz-entrada: reconhecimento de voz do navegador > webkitSpeechRecognition também serve (Safari/Chrome antigos) 0ms
+ ✓ src/ui/voz-entrada.test.ts > voz-entrada: reconhecimento de voz do navegador > erro e exceção: mensagens claras, estado volta a "não ouvindo", nada lança 2ms
+ ✓ src/ui/voz-entrada.test.ts > voz-entrada: reconhecimento de voz do navegador > tocar no 🎤 ouvindo para a escuta (alternância) 0ms
+ ✓ src/ui/voz-entrada.test.ts > voz-entrada: reconhecimento de voz do navegador > HTML: 🎤 + seletor "idioma / PT" com aria-pressed, alvo-toque e rótulos em português 0ms
+
+ Test Files  5 passed (5)
+      Tests  77 passed (77)
+   Start at  12:35:35
+   Duration  2.71s (import 41%, tests 36%, transform 22%, worker 2%)
+
+

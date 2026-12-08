@@ -5,8 +5,8 @@ import type { Skill } from './pedagogia.ts'
 import type { CityContent } from './types.ts'
 import { LEVELS } from './types.ts'
 
-/** de alemão · ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā) · fr francês. */
-export type IdiomaCurriculo = 'de' | 'ja' | 'zh' | 'arz' | 'ar' | 'fr'
+/** de alemão · ja japonês · zh mandarim · arz árabe egípcio falado · ar árabe padrão (fuṣḥā) · fr francês · en inglês. */
+export type IdiomaCurriculo = 'de' | 'ja' | 'zh' | 'arz' | 'ar' | 'fr' | 'en'
 
 /**
  * can objetivo comunicativo · gram construção · voc grupo temático · esc escrita (kana, kanji, hanzi, alfabeto)
@@ -19,7 +19,7 @@ export const TIPOS_ITEM: readonly TipoItem[] = ['can', 'gram', 'voc', 'esc', 'pr
  * Id estável: `<idioma>.<tipo>.<slug>` (slug ascii kebab; em `lex` o lema na escrita nativa, ex. `ja.lex.駅`).
  * Nunca renomear nem reaproveitar: item retirado fica com `obsoleto: true`.
  */
-export const ID_CURRICULO = /^(de|ja|zh|arz|ar|fr)\.(can|gram|voc|esc|pron|hab)\.[a-z0-9]+(-[a-z0-9]+)*$|^(de|ja|zh|arz|ar|fr)\.lex\.\S+$/u
+export const ID_CURRICULO = /^(de|ja|zh|arz|ar|fr|en)\.(can|gram|voc|esc|pron|hab)\.[a-z0-9]+(-[a-z0-9]+)*$|^(de|ja|zh|arz|ar|fr|en)\.lex\.\S+$/u
 
 export interface Fonte {
   id: string
@@ -36,7 +36,7 @@ export interface Fonte {
 /** Onde, na fonte, está o que o item cobre. `secao` é a unidade/lição/seção como a fonte a nomeia. */
 export interface RefFonte { fonte: string; secao: string; nota?: string }
 
-export type Exame = 'JLPT' | 'HSK' | 'ACTFL' | 'CEFR' | 'Goethe' | 'DELF'
+export type Exame = 'JLPT' | 'HSK' | 'ACTFL' | 'CEFR' | 'Goethe' | 'DELF' | 'Cambridge'
 
 export interface RefExame {
   exame: Exame

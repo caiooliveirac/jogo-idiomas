@@ -1,0 +1,731 @@
+obwohl
+deshalb|deswegen
+trotzdem
+während
+sobald
+ob
+damit
+statt|anstatt
+außer
+beide
+entweder
+weder
+fast
+kaum
+wahrscheinlich
+sicher|bestimmt
+besonders
+endlich
+plötzlich
+sofort
+inzwischen
+neulich
+künftig|in Zukunft
+vorher
+danach
+zuerst
+zuletzt
+einmal
+zweimal
+sowieso
+überall
+irgendwo
+nirgends|nirgendwo
+jemand
+niemand
+einander
+selbst
+ziemlich
+zu viel
+bisschen
+die Vergangenheit
+die Zukunft
+die Gegenwart
+das Jahrhundert
+das Jahrzehnt
+der Kalender
+die Frist
+der Anfang
+das Ende
+die Mitte
+täglich
+wöchentlich
+monatlich
+jährlich
+letztes Mal
+nächstes Mal
+die Mitternacht
+das Morgengrauen
+die Jahreszeit
+die Dauer
+die Möbel
+das Regal
+der Teppich
+der Vorhang
+der Spiegel
+das Kissen
+die Decke
+das Handtuch
+die Seife
+das Shampoo
+die Zahnbürste
+die Heizung
+der Strom
+der Müll
+die Waschmaschine
+der Kühlschrank
+der Herd
+der Ofen
+die Spülmaschine
+die Mikrowelle
+die Wand
+der Boden
+die Zimmerdecke
+das Dach
+der Keller
+das Erdgeschoss
+der Vermieter
+der Mieter
+das Viertel
+die Kaution
+der Vertrag
+die Anzeige
+der Quadratmeter
+einziehen
+ausziehen
+aufräumen
+bügeln
+aufhängen
+einschalten|anmachen
+ausschalten|ausmachen
+das Rezept
+die Zutat
+die Mahlzeit
+der Imbiss|der Snack
+der Nachtisch
+die Vorspeise
+das Hauptgericht
+das Rindfleisch
+das Schweinefleisch
+der Schinken
+die Zwiebel
+der Knoblauch
+die Karotte|die Möhre
+die Gurke
+die Zitrone
+die Erdbeere
+die Traube
+die Kirsche
+das Öl
+der Essig
+der Pfeffer
+das Mehl
+der Honig
+die Marmelade
+der Joghurt
+die Sahne
+der Löffel
+die Gabel
+das Messer
+der Topf
+die Pfanne
+die Schüssel
+die Serviette
+das Trinkgeld
+vegetarisch
+scharf
+sauer
+salzig
+bitter
+schmecken|probieren
+der Kunde
+der Verkäufer
+die Quittung|der Kassenbon
+das Wechselgeld
+die Münze
+der Schein
+die Kreditkarte
+das Konto
+der Rabatt
+die Qualität
+die Marke
+das Produkt
+die Lieferung
+die Bestellung
+die Garantie
+die Beschwerde|die Reklamation
+umtauschen
+anprobieren
+sparen
+ausgeben
+leihen|ausleihen
+verleihen
+liefern
+vergleichen
+wählen|aussuchen
+zählen
+wiegen
+packen
+auspacken
+einpacken
+der Pullover
+das T-Shirt
+die Jeans
+die Socke
+der Stiefel
+der Hut
+die Mütze
+der Schal
+der Handschuh
+der Gürtel
+die Brille
+der Regenschirm
+der Ring
+die Armbanduhr
+der Anzug
+die Hosentasche
+der Knopf
+die Mode
+der Stil
+das Muster
+eng
+weit
+bequem
+elegant
+modern
+hübsch
+hässlich
+schlank
+dick
+groß
+die Gesundheit
+die Krankheit
+das Medikament
+das Rezept
+der Patient
+der Krankenpfleger
+der Zahnarzt
+der Notfall
+der Krankenwagen
+der Unfall
+die Verletzung
+das Blut
+das Herz
+die Haut
+der Knochen
+das Knie
+die Schulter
+das Gesicht
+das Kinn
+der Husten
+die Kopfschmerzen
+die Grippe
+die Allergie
+die Versicherung
+die Diät
+husten
+sich ausruhen
+sich erholen
+untersuchen
+das Gefühl
+die Angst
+die Freude
+der Ärger
+die Sorge
+das Glück
+die Liebe
+die Hoffnung
+die Überraschung
+die Langeweile
+wütend|sauer
+nervös
+ängstlich
+stolz
+einsam
+gelangweilt
+zufrieden
+enttäuscht
+überrascht
+aufgeregt
+höflich
+unhöflich
+ehrlich
+geduldig
+faul
+fleißig
+schüchtern
+neugierig
+streng
+großzügig
+die Beziehung
+das Paar
+der Ehemann|der Mann
+die Ehefrau|die Frau
+der Partner
+das Baby
+die Jugend
+der Erwachsene
+der Rentner
+der Bekannte
+der Verwandte
+der Besuch
+das Treffen
+das Gespräch
+der Streit
+die Scheidung
+die Geburt
+der Tod
+die Beerdigung
+der Glückwunsch
+sich trennen
+kennenlernen
+einladen
+gratulieren
+streiten
+küssen
+umarmen
+vertrauen
+vermissen
+die Stelle
+die Bewerbung
+das Vorstellungsgespräch
+das Gehalt
+der Angestellte
+der Arbeitgeber
+das Team
+der Kundendienst
+die Besprechung
+das Projekt
+die Aufgabe
+die Erfahrung
+die Fähigkeit
+die Ausbildung
+das Praktikum
+arbeitslos
+die Rente
+die Überstunden
+die Schicht
+die Fabrik
+die Industrie
+der Ingenieur
+der Anwalt
+der Polizist
+der Koch
+der Kellner
+der Mechaniker
+der Bauer|der Landwirt
+der Handwerker
+der Journalist
+der Künstler
+der Musiker
+der Sekretär
+der Manager
+verdienen
+sich bewerben
+einstellen
+kündigen|entlassen
+Erfolg haben
+die Bildung
+das Fach
+der Unterricht
+die Hausaufgabe
+die Note
+das Zeugnis
+der Abschluss
+die Bibliothek
+das Wörterbuch
+die Grammatik
+der Wortschatz
+der Fehler
+das Wissen
+die Mathematik|Mathe
+die Geschichte
+die Erdkunde|die Geografie
+die Wissenschaft
+das Klassenzimmer
+die Tafel
+der Bleistift
+bestehen
+durchfallen
+üben
+übersetzen
+aussprechen
+korrigieren
+vorbereiten
+sich erinnern
+notieren
+beschreiben
+die Reise
+das Reisebüro
+der Tourist
+die Sehenswürdigkeit
+der Führer|der Reiseführer
+das Andenken|das Souvenir
+die Reservierung
+das Einzelzimmer
+das Doppelzimmer
+die Rezeption
+die Grenze
+der Zoll
+das Visum
+das Ausland
+der Ausländer
+die Verspätung
+die Verbindung
+der Fahrplan
+der Platz|der Sitzplatz
+der Flug
+die Autobahn
+der Verkehr
+der Stau
+die Tankstelle
+der Parkplatz
+der Fahrer
+der Führerschein
+das Motorrad
+der Lastwagen|der Lkw
+der Hafen
+das Zelt
+das Camping
+der Strand
+die Insel
+die Küste
+landen
+abfliegen|starten
+überqueren
+sich verlaufen|sich verfahren
+das Rathaus
+die Polizei
+die Feuerwehr
+die Botschaft
+das Amt
+die Anmeldung
+die Schlange
+die Nachbarschaft
+das Gebäude
+der Turm
+das Schloss|die Burg
+das Denkmal
+der Brunnen
+der Bürgersteig|der Gehweg
+der Zebrastreifen
+der Fußgänger
+der Zoo
+das Schwimmbad
+das Stadion
+der Friseur
+die Wäscherei
+der Kiosk
+die Galerie
+die Ausstellung
+die Veranstaltung
+der Eintritt
+die Öffnungszeiten
+der Stadtrand
+die Hauptstadt
+die Umwelt
+das Klima
+die Temperatur
+der Sturm
+das Gewitter
+der Nebel
+das Eis
+der Himmel
+der Stern
+der Mond
+die Erde
+die Welt
+die Landschaft
+das Feld
+die Wiese
+der Hügel
+das Tal
+der Stein
+der Sand
+das Gras
+das Blatt
+die Pflanze
+der Vogel
+das Pferd
+die Kuh
+das Schwein
+das Schaf
+das Insekt
+das Recycling
+die Energie
+die Verschmutzung
+schützen
+wegwerfen
+trennen
+wachsen
+schneien
+wehen
+sonnig
+bewölkt
+nass
+die Medien
+die Nachrichten
+die Sendung
+die Werbung
+der Artikel
+die Zeitschrift
+die Schlagzeile
+der Bildschirm
+die Tastatur
+das Passwort
+die Webseite|die Website
+die App
+die Datei
+die Daten
+der Akku
+das Ladegerät
+die Kamera
+das Video
+der Anruf
+der Anrufbeantworter
+der Umschlag
+die Briefmarke
+das Paket
+der Absender
+der Empfänger
+herunterladen
+hochladen
+speichern
+löschen
+drucken
+klicken
+tippen
+sich anmelden|einloggen
+chatten
+abschicken
+bekommen|erhalten
+beantworten
+informieren
+berichten
+diskutieren
+die Freizeit
+der Verein
+die Mannschaft
+das Spiel
+das Tor
+der Spieler
+der Fan
+der Ball
+das Tennis
+der Basketball
+das Fitnessstudio
+die Wanderung
+die Radtour
+die Kunst
+die Kultur
+die Literatur
+der Roman
+das Gedicht
+die Malerei
+das Instrument
+die Gitarre
+das Klavier
+die Band
+der Tanz
+die Eintrittskarte
+die Aufführung
+der Schauspieler
+das Publikum
+wandern
+Rad fahren|Fahrrad fahren
+joggen
+Ski fahren
+klettern
+trainieren
+sammeln
+stricken
+entspannen
+genießen
+klatschen
+teilnehmen
+der Feiertag
+Weihnachten
+Ostern
+Neujahr
+die Tradition
+der Brauch
+die Religion
+die Kerze
+die Dekoration
+die Feier
+annehmen
+ablehnen
+zustimmen
+erlauben
+verbieten
+entscheiden
+planen
+organisieren
+versprechen
+vorschlagen
+empfehlen
+raten
+warnen
+sich beschweren
+sich entschuldigen
+danken
+grüßen
+vorstellen
+sich vorstellen
+zweifeln
+sich fragen
+bemerken
+erkennen
+ändern
+verbessern
+steigen
+sinken
+entwickeln
+herstellen
+schaffen
+zerstören
+kaputtmachen
+fallen
+fallen lassen
+werfen
+fangen
+ziehen
+drücken|schieben
+tragen
+heben
+halten
+verstecken
+retten
+kämpfen
+töten
+sterben
+geboren werden
+aufwachsen
+erziehen
+füttern
+sich kümmern
+prüfen
+kontrollieren
+messen
+passen
+stehen
+mischen
+schneiden
+kochen
+braten
+frieren
+schmelzen
+brennen
+riechen
+berühren
+klopfen
+klingeln
+flüstern
+schreien
+lächeln
+träumen
+warten auf
+sich beeilen
+sich verspäten
+sich gewöhnen
+sich interessieren
+sich freuen
+Angst haben
+recht haben
+abhängen
+nötig|notwendig
+nützlich
+gefährlich
+sicher
+sauber
+schmutzig
+trocken
+weich
+hart
+schwer
+leicht
+dick
+dünn
+breit
+schmal
+tief
+hoch
+niedrig
+rund
+scharf
+stark
+schwach
+reich
+arm
+berühmt
+beliebt
+normal
+seltsam|komisch
+typisch
+privat
+öffentlich
+fremd
+international
+national
+einfach
+kompliziert
+spannend
+langweilig
+schrecklich
+wunderbar
+perfekt
+echt
+falsch
+ähnlich
+gleich
+ganz
+einzig
+Haupt-
+lebendig
+tot
+schwanger
+geschieden
+still|ruhig
+laut
+voll
+praktisch
+kostenlos|gratis
+der Grund
+das Ergebnis
+die Wirkung
+das Ziel
+der Plan
+die Meinung
+der Rat
+die Entscheidung
+die Möglichkeit
+die Chance
+die Gefahr
+der Unterschied
+der Vorteil
+der Nachteil
+die Regel
+das Gesetz
+das Recht
+die Pflicht
+die Freiheit
+der Frieden
+der Krieg
+die Politik
+die Regierung
+die Gesellschaft
+die Bevölkerung
+die Wirtschaft
+der Erfolg
+die Wahrheit
+das Geheimnis
+der Traum
+die Erinnerung
+die Tatsache
+die Situation
+der Zustand
+der Teil
+die Art
+die Weise
+die Menge
+das Prozent

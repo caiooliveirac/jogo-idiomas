@@ -8,8 +8,20 @@ import { rouxInterior } from './interiores.ts'
 const ROSA = '#c98c7a', ENXAIMEL = '#efe2c8', TELHA = '#7f3b2c'
 
 export const strasbourgMapa: MapData = {
+  estilo: 'europa',
   bounds: { minX: -40, maxX: 65, minZ: -112, maxZ: 34 },
   ground: '#cbbfa6',
+  // Horizonte em dados: os Vosges a oeste/sudoeste (arenito rosado, sem Schlossberg — o morro com torre
+  // é de Freiburg), a planície da Alsácia aberta a leste rumo ao Reno (render/horizonte.ts, t3).
+  horizonte: {
+    cristas: [
+      { distancia: 300, cor: '#7a6a58', perfil: [{ azimute: 150, altura: 0.3 }, { azimute: 185, altura: 0.55 }, { azimute: 225, altura: 0.35 }] },
+      { distancia: 650, cor: '#8a7f74', perfil: [{ azimute: 140, altura: 0.5 }, { azimute: 180, altura: 0.9 }, { azimute: 230, altura: 0.7 }, { azimute: 265, altura: 0.3 }] },
+      { distancia: 1100, cor: '#a3a8b0', perfil: [{ azimute: 130, altura: 0.4 }, { azimute: 175, altura: 1 }, { azimute: 225, altura: 0.85 }, { azimute: 280, altura: 0.25 }] },
+    ],
+    marco: { nome: 'Grand Ballon · Vosges', azimute: 245, altura: 0.85 },
+    planicie: { nome: "Plaine d'Alsace · Reno", azimute: 0 },
+  },
   // Casario alsaciano do motor visual (kit próprio, nunca o de Freiburg): enxaimel, rebocos rosa e verde, vitrines.
   kitCasas: ['strasbourg-casa1', 'strasbourg-casa2', 'strasbourg-casa3', 'strasbourg-casa4', 'strasbourg-casa5', 'strasbourg-casa6'],
   boxes: [
@@ -65,10 +77,10 @@ export const strasbourgMapa: MapData = {
     { x: 12.5, z: 19.6, kind: 'estojo' },
   ],
   interiors: [rouxInterior],
+  // O rio l'Ill de verdade, no Quai de l'Ill (curso d'água real da cidade, sem bifurcação de Freiburg).
   water: [{ x: 28, z: 24 }, { x: -38, z: 24 }],
-  branchOk: [],
-  branchWrong: [],
-  anchors: { start: { x: -24, z: 8 }, hug: { x: 6, z: 9.6 }, lena: { x: 0, z: 8 }, lenaWait: { x: 0, z: 8 }, decoys: [], clumps: [] },
+  // Chegada pela Gare: a câmera olha para a Boulangerie Roux, como sempre (lookAt substitui a âncora falsa).
+  anchors: { start: { x: -24, z: 8 }, lookAt: { x: 6, z: 9.6 } },
   labels: [
     { text: 'Cathédrale', at: { x: 0, z: -29 } },
     { text: 'Maison Kammerzell', at: { x: 11, z: -21 } },

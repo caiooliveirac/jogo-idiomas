@@ -1,0 +1,1751 @@
+{
+  "v": 1,
+  "schemaVersion": "1.2.0",
+  "cities": {
+    "dublin": {
+      "id": "dublin",
+      "name": "Dublin · Liffey e centro georgiano",
+      "lang": "en",
+      "notUnderstood": {
+        "A1": {
+          "target": "Sorry, I don't understand. I don't know.",
+          "pt": "Desculpe, não entendi. Não sei responder."
+        },
+        "A2": {
+          "target": "Sorry, I don't understand that question, and I'd rather not make anything up.",
+          "pt": "Desculpe, não entendi essa pergunta e prefiro não inventar nada."
+        },
+        "B1": {
+          "target": "I'm sorry, I don't have reliable information about that. Try another question about the city.",
+          "pt": "Sinto muito, não tenho informação confiável sobre isso. Tente outra pergunta sobre a cidade."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "Ask {npc}, at {place}.",
+          "pt": "Pergunte para {npc}, em {place}."
+        },
+        "A2": {
+          "target": "You should ask {npc}, near {place}.",
+          "pt": "Você deveria perguntar para {npc}, perto de {place}."
+        },
+        "B1": {
+          "target": "Your best bet is to talk to {npc}, over at {place}.",
+          "pt": "O melhor é falar com {npc}, ali em {place}."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "I don't know about that. Ask me about the city.",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "Sorry, I know nothing about that. Ask me about the city or my work instead.",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "That's beyond what I know. I'm happy to talk about the city, the people here and my work.",
+          "pt": "Isso foge do que eu conheço. Falo com gosto da cidade, das pessoas daqui e do meu trabalho."
+        }
+      }
+    }
+  },
+  "npcs": {
+    "ciaran": {
+      "id": "ciaran",
+      "name": "Ciarán Byrne",
+      "city": "dublin",
+      "place": "Connolly Station",
+      "tone": "calmo e exato",
+      "voiceStyle": "lacônico, frases curtas de balcão ('Platform two.' 'No bother.')",
+      "knownTopics": [
+        "viagem",
+        "pista",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:connolly-viagem",
+        "dublin:mala-esquecida",
+        "dublin:connolly-horarios",
+        "dublin:moore-street",
+        "dublin:lantern-precos"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Right.",
+          "pt": "Certo."
+        },
+        "A2": {
+          "target": "Grand, so:",
+          "pt": "Ótimo, então:"
+        },
+        "B1": {
+          "target": "Right, here's how it is:",
+          "pt": "Certo, é assim:"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know. I work at the station.",
+          "pt": "Desculpe, eu não sei. Eu trabalho na estação."
+        },
+        "A2": {
+          "target": "That's not my area, sorry. I only know the station.",
+          "pt": "Isso não é comigo, desculpe. Só conheço a estação."
+        },
+        "B1": {
+          "target": "I'd only be guessing, and at the station we don't guess.",
+          "pt": "Eu só estaria chutando, e na estação a gente não chuta."
+        }
+      },
+      "profession": "Funcionário do balcão de informações e achados e perdidos de Connolly Station.",
+      "limits": [
+        "Não vende nada",
+        "Não sabe preços das lojas da cidade",
+        "Não sabe horários de ônibus",
+        "Não fala português"
+      ]
+    },
+    "aoife": {
+      "id": "aoife",
+      "name": "Aoife Doyle",
+      "city": "dublin",
+      "place": "The Liffey Lantern",
+      "tone": "calorosa e curiosa",
+      "voiceStyle": "perguntadora, inglês irlandês leve ('grand', 'lovely')",
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:lantern-precos",
+        "dublin:temple-bar-musica",
+        "dublin:hapenny-bridge",
+        "dublin:moore-street"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oh, sure!",
+          "pt": "Ah, claro!"
+        },
+        "A2": {
+          "target": "Lovely question:",
+          "pt": "Que boa pergunta:"
+        },
+        "B1": {
+          "target": "Ah, I can tell you all about that:",
+          "pt": "Ah, disso eu te conto tudo:"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Dona da The Liffey Lantern, pub-café à beira do Liffey (ficção do jogo).",
+      "limits": [
+        "Não sabe horários de trem",
+        "Não conhece livros antigos",
+        "Não fala português"
+      ]
+    },
+    "niamh": {
+      "id": "niamh",
+      "name": "Niamh Gallagher",
+      "city": "dublin",
+      "place": "Moore Street Market",
+      "tone": "falante e rápida",
+      "voiceStyle": "contadora, voz de feira ('Anything else, love?')",
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:moore-street",
+        "dublin:lantern-precos",
+        "dublin:mala-esquecida"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Sure, love!",
+          "pt": "Claro, querido!"
+        },
+        "A2": {
+          "target": "Ah, listen here:",
+          "pt": "Ah, escuta só:"
+        },
+        "B1": {
+          "target": "Well now, I'll tell you:",
+          "pt": "Pois bem, eu te conto:"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Feirante da Moore Street Market (soda bread e legumes).",
+      "limits": [
+        "Não conhece livros antigos",
+        "Não sabe horários de trem",
+        "Não fala português"
+      ]
+    },
+    "padraig": {
+      "id": "padraig",
+      "name": "Pádraig Nolan",
+      "city": "dublin",
+      "place": "Moore Street Market",
+      "tone": "negociador bem-humorado",
+      "voiceStyle": "contador, pechincha com piada",
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:moore-street"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Feirante vizinho de banca na Moore Street Market.",
+      "limits": [
+        "Não sabe nada da universidade",
+        "Não sabe horários de trem",
+        "Não fala português"
+      ]
+    },
+    "maeve": {
+      "id": "maeve",
+      "name": "Maeve O'Sullivan",
+      "city": "dublin",
+      "place": "Trinity College",
+      "tone": "entusiasmada e didática",
+      "voiceStyle": "perguntadora, frases claras de guia ('Brilliant!')",
+      "knownTopics": [
+        "lugar",
+        "viagem",
+        "pessoa",
+        "costume"
+      ],
+      "knownIntents": [
+        "dublin:trinity-book-of-kells",
+        "dublin:connolly-horarios",
+        "dublin:marcos-experiencias",
+        "dublin:merrion-tea-room"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Brilliant question!",
+          "pt": "Ótima pergunta!"
+        },
+        "A2": {
+          "target": "Oh, I love this one:",
+          "pt": "Ah, adoro essa:"
+        },
+        "B1": {
+          "target": "Right, let me explain properly:",
+          "pt": "Certo, deixa eu explicar direito:"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Estudante de história no Trinity College e guia na Old Library.",
+      "limits": [
+        "Não vende nada",
+        "Não sabe preços da feira",
+        "Não fala português"
+      ]
+    },
+    "declan": {
+      "id": "declan",
+      "name": "Declan Kavanagh",
+      "city": "dublin",
+      "place": "Temple Bar",
+      "tone": "musical e expansivo",
+      "voiceStyle": "contador, fala com ritmo de música",
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:temple-bar-musica",
+        "dublin:grafton-street"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Músico de música tradicional (fiddle) em Temple Bar e Grafton Street.",
+      "limits": [
+        "Não sabe horários de trem",
+        "Não conhece preços da feira",
+        "Não fala português"
+      ]
+    },
+    "orla": {
+      "id": "orla",
+      "name": "Orla Brennan",
+      "city": "dublin",
+      "place": "George's Street Arcade",
+      "tone": "honesta e contadora de histórias",
+      "voiceStyle": "contadora, conta a história da peça antes do preço",
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:arcade-objetos",
+        "dublin:merrion-tea-room",
+        "dublin:grafton-street"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Sure!",
+          "pt": "Claro!"
+        },
+        "A2": {
+          "target": "Grand, so:",
+          "pt": "Ótimo, então:"
+        },
+        "B1": {
+          "target": "Now, that one has a story:",
+          "pt": "Olha, isso tem uma história:"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Dona de uma banca de objetos antigos no George's Street Arcade.",
+      "limits": [
+        "Não sabe horários de trem",
+        "Não sabe receitas",
+        "Não fala português"
+      ]
+    },
+    "seamus": {
+      "id": "seamus",
+      "name": "Séamus Kelly",
+      "city": "dublin",
+      "place": "Merrion Bookshop & Tea Room",
+      "tone": "calmo e cortês",
+      "voiceStyle": "lacônico, corteses frases curtas ('Indeed.')",
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "pessoa",
+        "viagem"
+      ],
+      "knownIntents": [
+        "dublin:merrion-tea-room",
+        "dublin:stephens-green",
+        "dublin:marcos-experiencias",
+        "dublin:trinity-book-of-kells"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Indeed.",
+          "pt": "De fato."
+        },
+        "A2": {
+          "target": "Indeed, listen:",
+          "pt": "De fato, escute:"
+        },
+        "B1": {
+          "target": "Indeed. Allow me to explain:",
+          "pt": "De fato. Permita-me explicar:"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Livreiro da Merrion Bookshop & Tea Room, em Merrion Square (ficção do jogo).",
+      "limits": [
+        "Não sabe horários de trem",
+        "Não sabe de música moderna",
+        "Não fala português"
+      ]
+    },
+    "fiona": {
+      "id": "fiona",
+      "name": "Fiona Murphy",
+      "city": "dublin",
+      "place": "St Stephen's Green",
+      "tone": "alegre e sociável",
+      "voiceStyle": "contadora, fala dos amigos e dos animais do parque",
+      "knownTopics": [
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:stephens-green"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Frequentadora diária do St Stephen's Green, conhece os amigos e os animais do parque.",
+      "limits": [
+        "Não sabe horários de trem",
+        "Não conhece objetos antigos",
+        "Não fala português"
+      ]
+    },
+    "ronan": {
+      "id": "ronan",
+      "name": "Rónán Walsh",
+      "city": "dublin",
+      "place": "St Stephen's Green",
+      "tone": "tranquilo e observador",
+      "voiceStyle": "lacônico, fala do parque e dos patos",
+      "knownTopics": [
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:stephens-green"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Cuida dos canteiros e do lago do St Stephen's Green.",
+      "limits": [
+        "Não sabe preços das lojas",
+        "Não sabe horários de trem",
+        "Não fala português"
+      ]
+    },
+    "siobhan": {
+      "id": "siobhan",
+      "name": "Siobhán Ryan",
+      "city": "dublin",
+      "place": "Ha'penny Bridge",
+      "tone": "atenta e curiosa",
+      "voiceStyle": "perguntadora, repara em tudo no rio",
+      "knownTopics": [
+        "lugar",
+        "pista",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:hapenny-bridge",
+        "dublin:liffey-quays"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Moradora que atravessa a Ha'penny Bridge todo dia e conhece as pistas do Liffey.",
+      "limits": [
+        "Não sabe horários de trem",
+        "Não conhece preços do Arcade",
+        "Não fala português"
+      ]
+    },
+    "eoin": {
+      "id": "eoin",
+      "name": "Eoin Duffy",
+      "city": "dublin",
+      "place": "Trinity College",
+      "tone": "tímido e detalhista",
+      "voiceStyle": "lacônico, fala de arquitetura com precisão",
+      "knownTopics": [
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:trinity-book-of-kells",
+        "dublin:merrion-tea-room"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Estudante de arquitetura no Trinity College que desenha as casas georgianas de Merrion Square.",
+      "limits": [
+        "Não vende nada",
+        "Não sabe preços da feira",
+        "Não fala português"
+      ]
+    },
+    "aisling": {
+      "id": "aisling",
+      "name": "Aisling Byrne",
+      "city": "dublin",
+      "place": "Grafton Street",
+      "tone": "criativa e direta",
+      "voiceStyle": "contadora, fala de cor e de desenho",
+      "knownTopics": [
+        "lugar",
+        "pessoa",
+        "costume"
+      ],
+      "knownIntents": [
+        "dublin:grafton-street",
+        "dublin:arcade-objetos"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Artista de rua em Grafton Street; desenha cartões-postais.",
+      "limits": [
+        "Não sabe horários de trem",
+        "Não conhece a feira",
+        "Não fala português"
+      ]
+    },
+    "colin": {
+      "id": "colin",
+      "name": "Colin Power",
+      "city": "dublin",
+      "place": "Liffey Quays",
+      "tone": "prático e brincalhão",
+      "voiceStyle": "lacônico, gíria leve de cais ('sound')",
+      "knownTopics": [
+        "lugar",
+        "pista",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "dublin:liffey-quays",
+        "dublin:hapenny-bridge"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Yes, sure!",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Grand, listen:",
+          "pt": "Ótimo, escute:"
+        },
+        "B1": {
+          "target": "Of course, I'll tell you straight away.",
+          "pt": "Claro, eu te digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Sorry, I don't know.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "I'm not sure about that, sorry.",
+          "pt": "Não tenho certeza disso, desculpe."
+        },
+        "B1": {
+          "target": "I'd rather not tell you something wrong; I don't know that detail.",
+          "pt": "Prefiro não te dizer algo errado; não conheço esse detalhe."
+        }
+      },
+      "profession": "Trabalha nos cais do Liffey (Liffey Quays) e conhece o rio e as pontes.",
+      "limits": [
+        "Não sabe nada de livros",
+        "Não sabe preços da feira",
+        "Não fala português"
+      ]
+    }
+  },
+  "intents": [
+    {
+      "intentId": "dublin:connolly-viagem",
+      "city": "dublin",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "Is the trip from Connolly Station free?",
+        "pt": "A viagem por Connolly Station é gratuita?"
+      },
+      "aliases": {
+        "pt": [
+          "viagem",
+          "viagem gratuita",
+          "estação",
+          "estacao",
+          "connolly",
+          "trem",
+          "quanto custa a viagem",
+          "quanto tempo dura a viagem",
+          "portal"
+        ],
+        "en": [
+          "connolly station",
+          "connolly",
+          "free trip",
+          "trip",
+          "travel",
+          "train",
+          "ticket",
+          "how long is the trip",
+          "how much is the ticket",
+          "station",
+          "leave dublin"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:connolly-viagem",
+        "data": {
+          "place": "Connolly Station",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "The trip is free. It takes no time at all.",
+            "pt": "A viagem é gratuita. Não leva tempo nenhum."
+          },
+          "A2": {
+            "target": "At Connolly Station the trip to another city is free and instant: zero euro, zero minutes.",
+            "pt": "Em Connolly Station a viagem para outra cidade é gratuita e instantânea: zero euro, zero minuto."
+          },
+          "B1": {
+            "target": "From Connolly Station you can travel to any city on the network for free, and you arrive instantly; there's no ticket to buy.",
+            "pt": "De Connolly Station você viaja para qualquer cidade da rede de graça e chega na hora; não há bilhete para comprar."
+          }
+        }
+      },
+      "owners": [
+        "ciaran"
+      ],
+      "referral": {
+        "npcId": "ciaran",
+        "npcName": "Ciarán Byrne",
+        "place": "Connolly Station"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Connolly Station",
+        "label": "Connolly Station"
+      },
+      "unlocksClue": {
+        "id": "viagem:dublin-connolly",
+        "kind": "viagem",
+        "title": "Viagem gratuita em Connolly Station",
+        "detail": "De Connolly Station a viagem para outra cidade é gratuita e instantânea (0 €, 0 min).",
+        "npcId": "ciaran",
+        "place": "Connolly Station"
+      }
+    },
+    {
+      "intentId": "dublin:mala-esquecida",
+      "city": "dublin",
+      "topic": "pista",
+      "suggestedQuestion": {
+        "target": "Did someone lose a suitcase at the station?",
+        "pt": "Alguém perdeu uma mala na estação?"
+      },
+      "aliases": {
+        "pt": [
+          "mala",
+          "mala esquecida",
+          "mala azul",
+          "achados e perdidos",
+          "perdi minha mala",
+          "plataforma dois",
+          "recibo",
+          "dono da mala"
+        ],
+        "en": [
+          "suitcase",
+          "lost suitcase",
+          "blue suitcase",
+          "lost property",
+          "lost and found",
+          "i lost my bag",
+          "luggage",
+          "platform two",
+          "receipt",
+          "owner of the suitcase"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:mala-esquecida",
+        "data": {
+          "place": "Connolly Station",
+          "platform": 2,
+          "color": "blue"
+        },
+        "text": {
+          "A1": {
+            "target": "A blue suitcase is at the station. Ask Ciarán.",
+            "pt": "Há uma mala azul na estação. Pergunte ao Ciarán."
+          },
+          "A2": {
+            "target": "Someone left a blue suitcase on platform two. It's at the lost property desk in Connolly Station.",
+            "pt": "Alguém deixou uma mala azul na plataforma dois. Ela está no achados e perdidos de Connolly Station."
+          },
+          "B1": {
+            "target": "A blue suitcase was left on platform two this morning; Ciarán keeps it at lost property and will only hand it over with a description, the train time or a receipt with the owner's name.",
+            "pt": "Uma mala azul ficou na plataforma dois hoje de manhã; o Ciarán a guarda no achados e perdidos e só entrega com uma descrição, o horário do trem ou um recibo com o nome do dono."
+          }
+        }
+      },
+      "owners": [
+        "ciaran",
+        "niamh"
+      ],
+      "referral": {
+        "npcId": "ciaran",
+        "npcName": "Ciarán Byrne",
+        "place": "Connolly Station"
+      },
+      "highlight": {
+        "kind": "quest",
+        "label": "A mala esquecida em Connolly Station",
+        "npcId": "ciaran"
+      },
+      "unlocksClue": {
+        "id": "pista:dublin-mala-azul",
+        "kind": "pista",
+        "title": "A mala azul da plataforma dois",
+        "detail": "Está no achados e perdidos de Connolly Station; o Ciarán pede descrição, horário do trem ou recibo com o nome do dono.",
+        "npcId": "ciaran",
+        "place": "Connolly Station"
+      }
+    },
+    {
+      "intentId": "dublin:connolly-horarios",
+      "city": "dublin",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "What time does the DART leave for Howth?",
+        "pt": "A que horas sai o DART para Howth?"
+      },
+      "aliases": {
+        "pt": [
+          "horario do trem",
+          "horário",
+          "que horas sai o trem",
+          "dart",
+          "howth",
+          "painel de partidas",
+          "quadro de horários"
+        ],
+        "en": [
+          "what time",
+          "timetable",
+          "departures",
+          "departures board",
+          "dart",
+          "howth",
+          "when does the train leave",
+          "next train"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:connolly-horarios",
+        "data": {
+          "place": "Connolly Station",
+          "shiftStart": "06:00",
+          "shiftEnd": "18:00"
+        },
+        "text": {
+          "A1": {
+            "target": "Look at the timetable. The DART goes to Howth.",
+            "pt": "Olhe o quadro de horários. O DART vai para Howth."
+          },
+          "A2": {
+            "target": "The departures board at Connolly Station shows every train. The DART goes north along the coast to Howth.",
+            "pt": "O painel de partidas de Connolly Station mostra cada trem. O DART vai para o norte pelo litoral até Howth."
+          },
+          "B1": {
+            "target": "Check the departures board at Connolly Station: the DART, the coastal train, runs north to Howth, and the information desk is open from six in the morning to six in the evening.",
+            "pt": "Confira o painel de partidas de Connolly Station: o DART, o trem do litoral, vai para o norte até Howth, e o balcão de informações abre das seis da manhã às seis da tarde."
+          }
+        }
+      },
+      "owners": [
+        "ciaran",
+        "maeve"
+      ],
+      "referral": {
+        "npcId": "ciaran",
+        "npcName": "Ciarán Byrne",
+        "place": "Connolly Station"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Connolly Station",
+        "label": "Painel de partidas"
+      }
+    },
+    {
+      "intentId": "dublin:lantern-precos",
+      "city": "dublin",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "How much is a cup of tea at The Liffey Lantern?",
+        "pt": "Quanto custa um chá na The Liffey Lantern?"
+      },
+      "aliases": {
+        "pt": [
+          "cha",
+          "chá",
+          "quanto custa o chá",
+          "irish stew",
+          "ensopado",
+          "ensopado irlandes",
+          "pub",
+          "the liffey lantern",
+          "onde comer",
+          "almoço"
+        ],
+        "en": [
+          "tea",
+          "cup of tea",
+          "irish stew",
+          "stew",
+          "pub",
+          "the liffey lantern",
+          "liffey lantern",
+          "where can i eat",
+          "lunch",
+          "how much is the tea"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:lantern-precos",
+        "data": {
+          "place": "The Liffey Lantern",
+          "teaCents": 250,
+          "stewCents": 850
+        },
+        "text": {
+          "A1": {
+            "target": "Tea is 2.50 euro. Irish stew is 8.50 euro.",
+            "pt": "O chá custa 2,50 euros. O Irish stew custa 8,50 euros."
+          },
+          "A2": {
+            "target": "At The Liffey Lantern a cup of tea is 2.50 euro and Aoife's Irish stew is 8.50 euro.",
+            "pt": "Na The Liffey Lantern um chá custa 2,50 euros e o Irish stew da Aoife, 8,50 euros."
+          },
+          "B1": {
+            "target": "Aoife serves tea at 2.50 euro and her granny's Irish stew, with lamb, potatoes, carrots and onions, at 8.50 euro; the vegetables come from Niamh's stall on Moore Street.",
+            "pt": "A Aoife serve chá a 2,50 euros e o Irish stew da avó, com cordeiro, batata, cenoura e cebola, a 8,50 euros; os legumes vêm da banca da Niamh na Moore Street."
+          }
+        }
+      },
+      "owners": [
+        "aoife",
+        "ciaran",
+        "niamh"
+      ],
+      "referral": {
+        "npcId": "aoife",
+        "npcName": "Aoife Doyle",
+        "place": "The Liffey Lantern"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "The Liffey Lantern",
+        "label": "The Liffey Lantern"
+      }
+    },
+    {
+      "intentId": "dublin:temple-bar-musica",
+      "city": "dublin",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Where can I hear traditional music?",
+        "pt": "Onde posso ouvir música tradicional?"
+      },
+      "aliases": {
+        "pt": [
+          "musica",
+          "música",
+          "música tradicional",
+          "temple bar",
+          "sessão",
+          "fiddle",
+          "violino",
+          "música ao vivo"
+        ],
+        "en": [
+          "music",
+          "traditional music",
+          "trad music",
+          "session",
+          "temple bar",
+          "fiddle",
+          "live music",
+          "where can i hear music"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:temple-bar-musica",
+        "data": {
+          "place": "Temple Bar",
+          "day": "Friday"
+        },
+        "text": {
+          "A1": {
+            "target": "There is music in Temple Bar. Friday at The Liffey Lantern, too.",
+            "pt": "Tem música em Temple Bar. Na sexta, também na The Liffey Lantern."
+          },
+          "A2": {
+            "target": "Declan plays the fiddle in Temple Bar, and on Friday night there's a traditional session at The Liffey Lantern.",
+            "pt": "O Declan toca fiddle em Temple Bar, e na sexta à noite há sessão de música tradicional na The Liffey Lantern."
+          },
+          "B1": {
+            "target": "Temple Bar is the place for live music; Declan plays traditional tunes on the fiddle there, and every Friday night he joins the session at The Liffey Lantern, where musicians eat for free.",
+            "pt": "Temple Bar é o lugar da música ao vivo; o Declan toca músicas tradicionais no fiddle lá, e toda sexta à noite entra na sessão da The Liffey Lantern, onde os músicos comem de graça."
+          }
+        }
+      },
+      "owners": [
+        "declan",
+        "aoife"
+      ],
+      "referral": {
+        "npcId": "declan",
+        "npcName": "Declan Kavanagh",
+        "place": "Temple Bar"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Temple Bar",
+        "label": "Temple Bar"
+      }
+    },
+    {
+      "intentId": "dublin:moore-street",
+      "city": "dublin",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "How much is soda bread at Moore Street Market?",
+        "pt": "Quanto custa o soda bread na Moore Street Market?"
+      },
+      "aliases": {
+        "pt": [
+          "feira",
+          "mercado",
+          "moore street",
+          "soda bread",
+          "pão de soda",
+          "pao",
+          "legumes",
+          "verduras",
+          "quanto custa o pão",
+          "pechinchar"
+        ],
+        "en": [
+          "market",
+          "moore street",
+          "moore street market",
+          "soda bread",
+          "bread",
+          "vegetables",
+          "veg",
+          "stall",
+          "how much is the bread",
+          "haggle"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:moore-street",
+        "data": {
+          "place": "Moore Street Market",
+          "sodaBreadCents": 300,
+          "stewVegCents": 450
+        },
+        "text": {
+          "A1": {
+            "target": "Soda bread is 3 euro. Vegetables are 4.50 euro.",
+            "pt": "O soda bread custa 3 euros. Os legumes custam 4,50 euros."
+          },
+          "A2": {
+            "target": "On Moore Street, Niamh sells soda bread for 3 euro and a bag of stew vegetables for 4.50 euro.",
+            "pt": "Na Moore Street, a Niamh vende soda bread por 3 euros e um saco de legumes para ensopado por 4,50 euros."
+          },
+          "B1": {
+            "target": "Moore Street Market is the oldest street market on the north side; Niamh's family has sold there for three generations: soda bread at 3 euro, stew vegetables at 4.50 euro, and she's closed on Sundays.",
+            "pt": "A Moore Street Market é a feira de rua mais antiga do lado norte; a família da Niamh vende lá há três gerações: soda bread a 3 euros, legumes do ensopado a 4,50 euros, e ela não abre no domingo."
+          }
+        }
+      },
+      "owners": [
+        "niamh",
+        "padraig",
+        "ciaran",
+        "aoife"
+      ],
+      "referral": {
+        "npcId": "niamh",
+        "npcName": "Niamh Gallagher",
+        "place": "Moore Street Market"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Moore Street Market",
+        "label": "Moore Street Market"
+      }
+    },
+    {
+      "intentId": "dublin:trinity-book-of-kells",
+      "city": "dublin",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Where is the Book of Kells?",
+        "pt": "Onde fica o Book of Kells?"
+      },
+      "aliases": {
+        "pt": [
+          "book of kells",
+          "livro de kells",
+          "trinity",
+          "trinity college",
+          "biblioteca",
+          "manuscrito",
+          "universidade",
+          "old library",
+          "long room"
+        ],
+        "en": [
+          "book of kells",
+          "trinity",
+          "trinity college",
+          "library",
+          "old library",
+          "long room",
+          "manuscript",
+          "university",
+          "where is the library"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:trinity-book-of-kells",
+        "data": {
+          "place": "Trinity College",
+          "founded": 1592,
+          "manuscriptYear": 800
+        },
+        "text": {
+          "A1": {
+            "target": "The Book of Kells is in Trinity College. It is very old.",
+            "pt": "O Book of Kells fica no Trinity College. É muito antigo."
+          },
+          "A2": {
+            "target": "The Book of Kells is in the Old Library of Trinity College. Monks made it around the year 800.",
+            "pt": "O Book of Kells fica na Old Library do Trinity College. Monges o fizeram por volta do ano 800."
+          },
+          "B1": {
+            "target": "Trinity College, founded in 1592, keeps the Book of Kells, a Gospel manuscript made by monks around 800, in its Old Library; the Long Room upstairs is almost 65 metres long.",
+            "pt": "O Trinity College, fundado em 1592, guarda na Old Library o Book of Kells, manuscrito dos Evangelhos feito por monges por volta de 800; o Long Room, no andar de cima, tem quase 65 metros."
+          }
+        }
+      },
+      "owners": [
+        "maeve",
+        "eoin",
+        "seamus"
+      ],
+      "referral": {
+        "npcId": "maeve",
+        "npcName": "Maeve O'Sullivan",
+        "place": "Trinity College"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Trinity College",
+        "label": "Trinity College"
+      }
+    },
+    {
+      "intentId": "dublin:arcade-objetos",
+      "city": "dublin",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "How much is an old map at George's Street Arcade?",
+        "pt": "Quanto custa um mapa antigo no George's Street Arcade?"
+      },
+      "aliases": {
+        "pt": [
+          "arcade",
+          "george's street arcade",
+          "georges street arcade",
+          "cartão postal",
+          "cartao postal",
+          "postal",
+          "mapa antigo",
+          "objeto antigo",
+          "selo"
+        ],
+        "en": [
+          "arcade",
+          "george's street arcade",
+          "georges street",
+          "postcard",
+          "old map",
+          "vintage map",
+          "antique",
+          "stamp",
+          "second hand"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:arcade-objetos",
+        "data": {
+          "place": "George's Street Arcade",
+          "postcardCents": 200,
+          "vintageMapCents": 500
+        },
+        "text": {
+          "A1": {
+            "target": "A postcard is 2 euro. An old map is 5 euro.",
+            "pt": "Um cartão-postal custa 2 euros. Um mapa antigo custa 5 euros."
+          },
+          "A2": {
+            "target": "At George's Street Arcade, Orla sells postcards for 2 euro and old maps of Dublin for 5 euro.",
+            "pt": "No George's Street Arcade, a Orla vende cartões-postais por 2 euros e mapas antigos de Dublin por 5 euros."
+          },
+          "B1": {
+            "target": "In the Victorian George's Street Arcade, opened in 1881, Orla sells postcards at 2 euro and 5-euro reprints of 1950s Dublin maps; she always tells you they're reprints, and her old stamps aren't for sale.",
+            "pt": "No vitoriano George's Street Arcade, aberto em 1881, a Orla vende cartões-postais a 2 euros e reimpressões de mapas de Dublin dos anos 1950 a 5 euros; ela sempre avisa que são reimpressões, e os selos antigos dela não estão à venda."
+          }
+        }
+      },
+      "owners": [
+        "orla",
+        "aisling"
+      ],
+      "referral": {
+        "npcId": "orla",
+        "npcName": "Orla Brennan",
+        "place": "George's Street Arcade"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "George's Street Arcade",
+        "label": "George's Street Arcade"
+      }
+    },
+    {
+      "intentId": "dublin:merrion-tea-room",
+      "city": "dublin",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "Where can I buy a guidebook?",
+        "pt": "Onde posso comprar um guia de bolso?"
+      },
+      "aliases": {
+        "pt": [
+          "guia",
+          "guia de bolso",
+          "livraria",
+          "merrion square",
+          "merrion",
+          "casas georgianas",
+          "portas coloridas",
+          "oscar wilde",
+          "tea room"
+        ],
+        "en": [
+          "guidebook",
+          "pocket guide",
+          "bookshop",
+          "merrion square",
+          "merrion",
+          "georgian",
+          "georgian doors",
+          "coloured doors",
+          "oscar wilde",
+          "tea room"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:merrion-tea-room",
+        "data": {
+          "place": "Merrion Bookshop & Tea Room",
+          "teaCents": 250,
+          "pocketGuideCents": 400
+        },
+        "text": {
+          "A1": {
+            "target": "Go to Merrion Square. A guidebook is 4 euro.",
+            "pt": "Vá a Merrion Square. Um guia de bolso custa 4 euros."
+          },
+          "A2": {
+            "target": "Séamus sells pocket guides for 4 euro and tea for 2.50 euro at the Merrion Bookshop & Tea Room.",
+            "pt": "O Séamus vende guias de bolso por 4 euros e chá por 2,50 euros na Merrion Bookshop & Tea Room."
+          },
+          "B1": {
+            "target": "On Merrion Square, among the eighteenth-century Georgian houses with coloured doors, Séamus runs the Bookshop & Tea Room: a pocket guide is 4 euro and tea 2.50; Oscar Wilde lived at number 1 as a boy.",
+            "pt": "Em Merrion Square, entre as casas georgianas do século XVIII de portas coloridas, o Séamus cuida da Bookshop & Tea Room: guia de bolso a 4 euros e chá a 2,50; Oscar Wilde morou no número 1 quando menino."
+          }
+        }
+      },
+      "owners": [
+        "seamus",
+        "maeve",
+        "orla",
+        "eoin"
+      ],
+      "referral": {
+        "npcId": "seamus",
+        "npcName": "Séamus Kelly",
+        "place": "Merrion Square"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Merrion Square",
+        "label": "Merrion Square"
+      }
+    },
+    {
+      "intentId": "dublin:stephens-green",
+      "city": "dublin",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "What can I do in St Stephen's Green?",
+        "pt": "O que dá para fazer no St Stephen's Green?"
+      },
+      "aliases": {
+        "pt": [
+          "parque",
+          "st stephen's green",
+          "stephens green",
+          "patos",
+          "lago",
+          "animais",
+          "passear",
+          "amigos"
+        ],
+        "en": [
+          "park",
+          "st stephen's green",
+          "stephens green",
+          "ducks",
+          "pond",
+          "animals",
+          "walk",
+          "friends",
+          "the green"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:stephens-green",
+        "data": {
+          "place": "St Stephen's Green"
+        },
+        "text": {
+          "A1": {
+            "target": "It is a big park. There are ducks.",
+            "pt": "É um parque grande. Tem patos."
+          },
+          "A2": {
+            "target": "St Stephen's Green is a park in the centre. Fiona meets her friends there and Rónán looks after the pond.",
+            "pt": "O St Stephen's Green é um parque no centro. A Fiona encontra os amigos lá e o Rónán cuida do lago."
+          },
+          "B1": {
+            "target": "St Stephen's Green, a few minutes' walk from Merrion Square, is where Dubliners meet friends and walk dogs; Rónán looks after the flowerbeds and the duck pond, and Fiona knows every regular.",
+            "pt": "O St Stephen's Green, a poucos minutos a pé de Merrion Square, é onde os dublinenses encontram os amigos e passeiam com os cachorros; o Rónán cuida dos canteiros e do lago dos patos, e a Fiona conhece cada frequentador."
+          }
+        }
+      },
+      "owners": [
+        "fiona",
+        "ronan",
+        "seamus"
+      ],
+      "referral": {
+        "npcId": "fiona",
+        "npcName": "Fiona Murphy",
+        "place": "St Stephen's Green"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "St Stephen's Green",
+        "label": "St Stephen's Green"
+      }
+    },
+    {
+      "intentId": "dublin:hapenny-bridge",
+      "city": "dublin",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Why is it called the Ha'penny Bridge?",
+        "pt": "Por que se chama Ha'penny Bridge?"
+      },
+      "aliases": {
+        "pt": [
+          "ponte",
+          "ha'penny bridge",
+          "hapenny bridge",
+          "ponte de meio penny",
+          "liffey",
+          "rio",
+          "atravessar o rio"
+        ],
+        "en": [
+          "bridge",
+          "ha'penny bridge",
+          "hapenny bridge",
+          "halfpenny",
+          "liffey",
+          "river",
+          "cross the river",
+          "toll"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:hapenny-bridge",
+        "data": {
+          "place": "Ha'penny Bridge",
+          "built": 1816
+        },
+        "text": {
+          "A1": {
+            "target": "It is an old bridge on the Liffey.",
+            "pt": "É uma ponte antiga sobre o Liffey."
+          },
+          "A2": {
+            "target": "The Ha'penny Bridge is from 1816. People paid half a penny to cross it.",
+            "pt": "A Ha'penny Bridge é de 1816. As pessoas pagavam meio pêni para atravessar."
+          },
+          "B1": {
+            "target": "The Ha'penny Bridge, a cast-iron footbridge from 1816, got its name from the halfpenny toll people once paid to cross the Liffey; Siobhán crosses it every day and notices everything.",
+            "pt": "A Ha'penny Bridge, passarela de ferro fundido de 1816, ganhou o nome do pedágio de meio pêni que se pagava para atravessar o Liffey; a Siobhán passa por ela todo dia e repara em tudo."
+          }
+        }
+      },
+      "owners": [
+        "siobhan",
+        "aoife",
+        "colin"
+      ],
+      "referral": {
+        "npcId": "siobhan",
+        "npcName": "Siobhán Ryan",
+        "place": "Ha'penny Bridge"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Ha'penny Bridge",
+        "label": "Ha'penny Bridge"
+      }
+    },
+    {
+      "intentId": "dublin:grafton-street",
+      "city": "dublin",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "What is there on Grafton Street?",
+        "pt": "O que tem na Grafton Street?"
+      },
+      "aliases": {
+        "pt": [
+          "grafton street",
+          "grafton",
+          "compras na grafton",
+          "artistas",
+          "lojas",
+          "desenhos",
+          "músicos"
+        ],
+        "en": [
+          "grafton street",
+          "grafton",
+          "shopping street",
+          "shops",
+          "street artists",
+          "buskers",
+          "drawings"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:grafton-street",
+        "data": {
+          "place": "Grafton Street"
+        },
+        "text": {
+          "A1": {
+            "target": "There are shops and street artists.",
+            "pt": "Tem lojas e artistas de rua."
+          },
+          "A2": {
+            "target": "Grafton Street is a shopping street with buskers. Aisling draws postcards there.",
+            "pt": "A Grafton Street é uma rua de compras com músicos de rua. A Aisling desenha cartões-postais lá."
+          },
+          "B1": {
+            "target": "Grafton Street, the pedestrian shopping street between Trinity College and St Stephen's Green, is full of buskers and artists: Aisling draws the new postcards Orla sells, and Declan sometimes plays there in the afternoon.",
+            "pt": "A Grafton Street, rua de pedestres entre o Trinity College e o St Stephen's Green, é cheia de músicos e artistas: a Aisling desenha os cartões novos que a Orla vende, e o Declan às vezes toca lá à tarde."
+          }
+        }
+      },
+      "owners": [
+        "aisling",
+        "declan",
+        "orla"
+      ],
+      "referral": {
+        "npcId": "aisling",
+        "npcName": "Aisling Byrne",
+        "place": "Grafton Street"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Grafton Street",
+        "label": "Grafton Street"
+      }
+    },
+    {
+      "intentId": "dublin:liffey-quays",
+      "city": "dublin",
+      "topic": "pista",
+      "suggestedQuestion": {
+        "target": "What happens on the Liffey Quays?",
+        "pt": "O que acontece nos cais do Liffey?"
+      },
+      "aliases": {
+        "pt": [
+          "cais",
+          "liffey quays",
+          "beira do rio",
+          "barcos",
+          "rio liffey",
+          "pistas no rio"
+        ],
+        "en": [
+          "quays",
+          "liffey quays",
+          "quay",
+          "boats",
+          "riverside",
+          "along the liffey",
+          "river clues"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:liffey-quays",
+        "data": {
+          "place": "Liffey Quays"
+        },
+        "text": {
+          "A1": {
+            "target": "The quays are by the river. Colin works there.",
+            "pt": "Os cais ficam na beira do rio. O Colin trabalha lá."
+          },
+          "A2": {
+            "target": "Colin works on the Liffey Quays. He sees everything that passes on the river.",
+            "pt": "O Colin trabalha nos cais do Liffey. Ele vê tudo o que passa pelo rio."
+          },
+          "B1": {
+            "target": "The Liffey Quays run along both sides of the river; Colin works there and, with Siobhán on the Ha'penny Bridge, is the best person to ask about anything seen on the river.",
+            "pt": "Os cais do Liffey correm pelos dois lados do rio; o Colin trabalha lá e, com a Siobhán na Ha'penny Bridge, é a melhor pessoa para perguntar sobre qualquer coisa vista no rio."
+          }
+        }
+      },
+      "owners": [
+        "colin",
+        "siobhan"
+      ],
+      "referral": {
+        "npcId": "colin",
+        "npcName": "Colin Power",
+        "place": "Liffey Quays"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Liffey Quays",
+        "label": "Liffey Quays"
+      }
+    },
+    {
+      "intentId": "dublin:marcos-experiencias",
+      "city": "dublin",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "What can I visit in Dublin?",
+        "pt": "O que posso visitar em Dublin?"
+      },
+      "aliases": {
+        "pt": [
+          "o que visitar",
+          "o que fazer",
+          "pontos turisticos",
+          "marcos",
+          "experiencias",
+          "passeios",
+          "roteiro",
+          "atrações"
+        ],
+        "en": [
+          "what to see",
+          "what to do",
+          "sights",
+          "landmarks",
+          "things to do",
+          "places to visit",
+          "experiences",
+          "tour",
+          "day out"
+        ]
+      },
+      "fact": {
+        "id": "fact:dublin:marcos-experiencias",
+        "data": {
+          "playable": 8,
+          "catalogued": 30
+        },
+        "text": {
+          "A1": {
+            "target": "Visit Trinity College, the Ha'penny Bridge and Temple Bar.",
+            "pt": "Visite o Trinity College, a Ha'penny Bridge e Temple Bar."
+          },
+          "A2": {
+            "target": "In the centre you can visit Trinity College, the Book of Kells, the Ha'penny Bridge, Temple Bar, Grafton Street, St Stephen's Green, Moore Street and Merrion Square.",
+            "pt": "No centro dá para visitar o Trinity College, o Book of Kells, a Ha'penny Bridge, Temple Bar, a Grafton Street, o St Stephen's Green, a Moore Street e Merrion Square."
+          },
+          "B1": {
+            "target": "Eight places in the centre are open to you now: Trinity College with the Book of Kells, the Ha'penny Bridge, Temple Bar, Grafton Street, St Stephen's Green, Moore Street Market, Merrion Square and George's Street Arcade, plus Connolly Station; Séamus's pocket guide lists thirty experiences, from Dublin Castle to Howth.",
+            "pt": "Oito lugares do centro já estão abertos para você: o Trinity College com o Book of Kells, a Ha'penny Bridge, Temple Bar, a Grafton Street, o St Stephen's Green, a Moore Street Market, Merrion Square e o George's Street Arcade, além de Connolly Station; o guia de bolso do Séamus lista trinta experiências, do Dublin Castle a Howth."
+          }
+        }
+      },
+      "owners": [
+        "seamus",
+        "maeve"
+      ],
+      "referral": {
+        "npcId": "seamus",
+        "npcName": "Séamus Kelly",
+        "place": "Merrion Square"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Merrion Bookshop & Tea Room",
+        "npcId": "seamus",
+        "label": "Atividades de Dublin"
+      }
+    }
+  ]
+}

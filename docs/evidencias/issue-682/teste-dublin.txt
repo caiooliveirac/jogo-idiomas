@@ -1,0 +1,15 @@
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: pacote, catálogo e elenco > validarPacoteCidade sem erro; pacote declara idioma, ligações e fios 11ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: pacote, catálogo e elenco > itens: tabela canônica de preços, ids novos, utilidade e 2+ rotas 6ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: pacote, catálogo e elenco > elenco: os 14 moradores com corpo do acervo (glb em disco) e o mesmo modelo do NpcDef 15ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: pacote, catálogo e elenco > desafios: ≥ 6, nunca bloqueiam, sem escuta sem mp3, oportunidades e evidência separada 9ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: validador, densidade e currículo > validateWorldContent ok, sem erro, com Dublin junto das cidades reais 706ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: validador, densidade e currículo > densidade: 14 moradores úteis (faixa 12–16) e ≥ 7 opções simultâneas desde a chegada 7ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: validador, densidade e currículo > norte pedagógico: toda cena declara currículo en válido e usa a forma 46ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: validador, densidade e currículo > mesmos nós em A1, A2 e B1; toda escolha errada tem resposta amigável 15ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: as duas rotas da mala esquecida > rota A: etiqueta → pista (Siobhán) → devolve ao Eoin; Ciarán e Maeve lembram 67ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: as duas rotas da mala esquecida > rota B: Lost & Found com o Ciarán → protocolo; o Eoin agradece depois ao retirar 25ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: as duas rotas da mala esquecida > Moore Street: 1ª venda a preço de referência, desconto lembrado na volta 16ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: turista do primeiro botão e régua > turista A1/A2/B1 sem regressão em Dublin 2077ms
+ ✓ src/core/dublin-conteudo.test.ts > Dublin: turista do primeiro botão e régua > régua léxica sem achado bloqueante; sem duplicada, rev órfão nem estreia curta 59ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)

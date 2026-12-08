@@ -1,0 +1,1373 @@
+{
+  "versao": 1,
+  "issue": "#653",
+  "executadoEm": "2026-12-08T02:48:33.638Z",
+  "modo": "atual",
+  "distDir": "/work/repo/dist",
+  "gitSha": "e8acd0e",
+  "manifestoPresente": true,
+  "ambiente": {
+    "tipo": "emulacao-headless",
+    "dispositivoEmulado": "iPhone 13 (Playwright)",
+    "gpuWebgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "os": "Linux 6.8.0-151-generic (x64)",
+    "cpuCount": 8,
+    "nodeVersion": "v24.23.0",
+    "aviso": "Emulação em Chromium headless (WebGL por software quando SwiftShader) — não substitui medição em iPhone físico."
+  },
+  "mobileFria": {
+    "url": "http://127.0.0.1:38733/jogo/?cidade=freiburg&nivel=A1&medir=1",
+    "cartaoHtml": {
+      "presenteNoHtml": true,
+      "conteudoNoDomContentLoaded": true,
+      "domContentLoadedMs": 56,
+      "primeiraAparicaoMs": 56,
+      "htmlCardMs": 29,
+      "entryMs": 52,
+      "motorMs": 643,
+      "fcpMs": 60
+    },
+    "navegacao": {
+      "tipo": "navigate",
+      "documentoDoCache": false
+    },
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 5950,
+      "interacaoMs": 6260,
+      "paredeMs": 16692,
+      "transicaoSoDepoisDoQuadro": true,
+      "memoria": {
+        "geometries": 121,
+        "textures": 35,
+        "programs": 29,
+        "cacheModelos": 22,
+        "heap": 78744766,
+        "cenasVivas": 1
+      }
+    },
+    "redeOndaInicial": {
+      "total": {
+        "requisicoes": 34,
+        "rede": 34,
+        "cache": 0,
+        "bytesTotal": 18140328,
+        "bytesRede": 18140328,
+        "bytesCache": 0
+      },
+      "ativos": {
+        "requisicoes": 27,
+        "rede": 27,
+        "cache": 0,
+        "bytesTotal": 12153370,
+        "bytesRede": 12153370,
+        "bytesCache": 0
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 14,
+          "rede": 14,
+          "cache": 0,
+          "bytesTotal": 5388636,
+          "bytesRede": 5388636,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 8,
+          "rede": 8,
+          "cache": 0,
+          "bytesTotal": 6312904,
+          "bytesRede": 6312904,
+          "bytesCache": 0
+        },
+        "texturas": {
+          "requisicoes": 5,
+          "rede": 5,
+          "cache": 0,
+          "bytesTotal": 451830,
+          "bytesRede": 451830,
+          "bytesCache": 0
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 6,
+          "cache": 0,
+          "bytesTotal": 3924922,
+          "bytesRede": 3924922,
+          "bytesCache": 0
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 34,
+      "mbTotal": 17.3,
+      "mbRede": 17.3,
+      "mbAtivosRede": 11.59,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "redeTotal": {
+      "total": {
+        "requisicoes": 49,
+        "rede": 49,
+        "cache": 0,
+        "bytesTotal": 23496275,
+        "bytesRede": 23496275,
+        "bytesCache": 0
+      },
+      "ativos": {
+        "requisicoes": 42,
+        "rede": 42,
+        "cache": 0,
+        "bytesTotal": 17509317,
+        "bytesRede": 17509317,
+        "bytesCache": 0
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 25,
+          "rede": 25,
+          "cache": 0,
+          "bytesTotal": 9379624,
+          "bytesRede": 9379624,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 10,
+          "rede": 10,
+          "cache": 0,
+          "bytesTotal": 7543524,
+          "bytesRede": 7543524,
+          "bytesCache": 0
+        },
+        "texturas": {
+          "requisicoes": 7,
+          "rede": 7,
+          "cache": 0,
+          "bytesTotal": 586169,
+          "bytesRede": 586169,
+          "bytesCache": 0
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 6,
+          "cache": 0,
+          "bytesTotal": 3924922,
+          "bytesRede": 3924922,
+          "bytesCache": 0
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 49,
+      "mbTotal": 22.41,
+      "mbRede": 22.41,
+      "mbAtivosRede": 16.7,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "integridade": {
+      "manifestoPresente": true,
+      "totalAtivosUnicos": 42,
+      "totalModelosUnicos": 35,
+      "pedidosExclusivosDesktop": [],
+      "pedidosMobile": [
+        "mobile/modelos/baker_basket.glb",
+        "mobile/modelos/casa1.glb",
+        "mobile/modelos/casa14.glb",
+        "mobile/modelos/casa15.glb",
+        "mobile/modelos/casa2.glb",
+        "mobile/modelos/casa8.glb",
+        "mobile/modelos/casa9.glb",
+        "mobile/modelos/cucos.glb",
+        "mobile/modelos/fischbrunnen.glb",
+        "mobile/modelos/frau_hug.glb",
+        "mobile/modelos/gargula.glb",
+        "mobile/modelos/heroi_ele.glb",
+        "mobile/modelos/hug_brezel.glb",
+        "mobile/modelos/joris.glb",
+        "mobile/modelos/kaufhaus.glb",
+        "mobile/modelos/lena.glb",
+        "mobile/modelos/meier.glb",
+        "mobile/modelos/mercado1.glb",
+        "mobile/modelos/mercado2.glb",
+        "mobile/modelos/mercado3.glb",
+        "mobile/modelos/mercado4.glb",
+        "mobile/modelos/mercado6.glb",
+        "mobile/modelos/muenster.glb",
+        "mobile/modelos/placa_brezel.glb",
+        "mobile/modelos/placa_uva.glb"
+      ],
+      "pedidosExclusivosMobilePresentes": 25,
+      "texturasAcimaLimiteDisco": [],
+      "modelosDesktop2kNoDisco": [],
+      "economiaPotencialMbComVariantesMobile": 0
+    },
+    "webglTexturas": {
+      "totalUploads": 85,
+      "maxPxImagem": 0,
+      "maxPxCanvas": 0,
+      "uploadsImagemAcima1024": [],
+      "uploadsCanvasAcima1024": []
+    },
+    "bonecosProvisorios": {
+      "visiveis": 0,
+      "fonteContagem": "window.__fb.perf()",
+      "personagensEssenciaisVerificados": [
+        "heroi_ele",
+        "frau_hug",
+        "lena"
+      ],
+      "personagensEssenciaisFaltando": [],
+      "falhasModeloPersonagem": []
+    },
+    "percurso": {
+      "tempoAteAndar": {
+        "ok": true,
+        "desdeNavegacaoMs": 32226,
+        "aposRevelacaoMs": 13969,
+        "aposComandoMs": 11949,
+        "deslocamentoM": 1.09,
+        "posAposPasso": {
+          "x": -37.99,
+          "z": 5.47
+        },
+        "perfTempoAteAndarMs": null
+      },
+      "concluido": true,
+      "paredeMs": 161208,
+      "posFinal": {
+        "x": 28.35,
+        "z": 16.51
+      },
+      "marcos": {
+        "frau-hug": {
+          "ms": 159973,
+          "quadroIdx": 42,
+          "pos": {
+            "x": -7.17,
+            "z": 18.51
+          },
+          "ondas": {
+            "inicial": {
+              "prontos": 20,
+              "total": 20,
+              "carregando": 0,
+              "falhas": 0,
+              "concluida": true
+            },
+            "corredor": {
+              "prontos": 6,
+              "total": 20,
+              "carregando": 2,
+              "falhas": 0,
+              "concluida": false
+            },
+            "resto": {
+              "prontos": 0,
+              "total": 37,
+              "carregando": 0,
+              "falhas": 0,
+              "concluida": false
+            },
+            "provisoriosVisiveis": 0,
+            "multidaoIniciada": false
+          },
+          "bonecosProvisoriosPerf": 0
+        },
+        "baechle": {
+          "ms": 201584,
+          "quadroIdx": 86,
+          "pos": {
+            "x": 27.72,
+            "z": 16.54
+          },
+          "ondas": {
+            "inicial": {
+              "prontos": 20,
+              "total": 20,
+              "carregando": 0,
+              "falhas": 0,
+              "concluida": true
+            },
+            "corredor": {
+              "prontos": 12,
+              "total": 20,
+              "carregando": 2,
+              "falhas": 0,
+              "concluida": false
+            },
+            "resto": {
+              "prontos": 0,
+              "total": 37,
+              "carregando": 0,
+              "falhas": 0,
+              "concluida": false
+            },
+            "provisoriosVisiveis": 0,
+            "multidaoIniciada": false
+          },
+          "bonecosProvisoriosPerf": 0
+        }
+      },
+      "quadros": {
+        "quadros": 88,
+        "duracaoMs": 160210,
+        "fpsMedio": 0.5,
+        "p50Ms": 1183.2,
+        "p95Ms": 4116.4,
+        "maxQuadroMs": 4683.2,
+        "pausas50ms": 88,
+        "pausas100ms": 88
+      },
+      "trechos": {
+        "inicio→frau-hug": {
+          "quadros": 42,
+          "duracaoMs": 115829,
+          "fpsMedio": 0.4,
+          "p50Ms": 2716.6,
+          "p95Ms": 4383.2,
+          "maxQuadroMs": 4683.2,
+          "pausas50ms": 42,
+          "pausas100ms": 42
+        },
+        "frau-hug→baechle": {
+          "quadros": 46,
+          "duracaoMs": 44382,
+          "fpsMedio": 1,
+          "p50Ms": 916.6,
+          "p95Ms": 1183.2,
+          "maxQuadroMs": 1683.3,
+          "pausas50ms": 46,
+          "pausas100ms": 46
+        }
+      },
+      "ondasFinal": {
+        "inicial": {
+          "prontos": 20,
+          "total": 20,
+          "carregando": 0,
+          "falhas": 0,
+          "concluida": true
+        },
+        "corredor": {
+          "prontos": 12,
+          "total": 20,
+          "carregando": 2,
+          "falhas": 0,
+          "concluida": false
+        },
+        "resto": {
+          "prontos": 0,
+          "total": 37,
+          "carregando": 0,
+          "falhas": 0,
+          "concluida": false
+        },
+        "provisoriosVisiveis": 0,
+        "multidaoIniciada": false
+      },
+      "perfFinal": {
+        "ambiente": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "largura": 390,
+            "altura": 664
+          },
+          "dpr": 3,
+          "toque": true,
+          "celular": true,
+          "emulacaoProvavel": true,
+          "iphoneFisicoProvavel": false,
+          "modoMedir": true
+        },
+        "perfilAssets": "mobile",
+        "cidade": "freiburg",
+        "marcos": {
+          "bootMs": 295,
+          "primeiraCenaProntaMs": 5950,
+          "revelacaoMs": 6564,
+          "primeiroPassoMs": 22387,
+          "tempoAteAndarMs": 15823,
+          "frauHugMs": 150094,
+          "baechleMs": 127826,
+          "extras": {
+            "revelacao:freiburg": 6564,
+            "pronta:freiburg": 5950,
+            "interacao:freiburg": 6260,
+            "primeiro-passo:freiburg": 22387,
+            "baechle": 127826,
+            "frau-hug": 150094
+          }
+        },
+        "recursos": {
+          "total": 48,
+          "bytesTransferidos": 23458165,
+          "bytesCodificados": 23443765,
+          "cacheHttp": 0,
+          "modelos": {
+            "total": 35,
+            "mobile": 25,
+            "desktop": 10,
+            "bytesTransferidos": 16933648,
+            "bytesCodificados": 16923148,
+            "urlsDesktopNoMobile": [
+              "http://127.0.0.1:38733/jogo/modelos/player_m.glb",
+              "http://127.0.0.1:38733/jogo/modelos/base_young.glb",
+              "http://127.0.0.1:38733/jogo/modelos/yilmaz.glb"
+            ]
+          },
+          "texturas": {
+            "total": 7,
+            "mobile": 0,
+            "desktop": 7,
+            "bytesTransferidos": 588269,
+            "bytesCodificados": 586169
+          },
+          "vozes": {
+            "total": 1,
+            "bytesTransferidos": 2062336
+          }
+        },
+        "quadros": {
+          "total": 100,
+          "pausas50ms": 99,
+          "pausas100ms": 99,
+          "maxQuadroMs": 8766.4,
+          "p95QuadroMs": 4266.5,
+          "fpsMedio": 0.5
+        },
+        "memoria": {
+          "geometries": 156,
+          "textures": 50,
+          "programs": 29,
+          "cacheModelos": 35,
+          "heap": 109915201,
+          "cenasVivas": 1
+        },
+        "ondas": {
+          "inicial": {
+            "prontos": 20,
+            "total": 20,
+            "carregando": 0,
+            "falhas": 0,
+            "concluida": true
+          },
+          "corredor": {
+            "prontos": 12,
+            "total": 20,
+            "carregando": 2,
+            "falhas": 0,
+            "concluida": false
+          },
+          "resto": {
+            "prontos": 0,
+            "total": 37,
+            "carregando": 0,
+            "falhas": 0,
+            "concluida": false
+          },
+          "provisoriosVisiveis": 0,
+          "multidaoIniciada": false
+        },
+        "fallbackTexturasReduzidas": 0,
+        "telemetriaT2": {
+          "versao": 1,
+          "issue": "#653",
+          "quando": "2026-12-08T02:51:57.368Z",
+          "url": "http://127.0.0.1:38733/jogo/?cidade=freiburg&nivel=A1&medir=1",
+          "ambiente": {
+            "tipoAmbiente": "emulacao-mobile",
+            "gpuSoftware": true,
+            "plataforma": "ios",
+            "navegador": "Safari iOS",
+            "rendererWebgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "viewport": {
+              "w": 390,
+              "h": 664
+            },
+            "dpr": 3,
+            "motivos": [
+              "navegador headless/automatizado",
+              "GPU por software (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))"
+            ]
+          },
+          "perfil": "mobile",
+          "navegacao": {
+            "tipo": "navigate",
+            "documentoDoCache": false
+          },
+          "marcas": {
+            "htmlCardMs": 29,
+            "fcpMs": 60,
+            "entryMs": 52,
+            "motorMs": 643,
+            "prontaMs": 6255,
+            "interacaoMs": 6565,
+            "tempoAteAndarMs": 22387
+          },
+          "andarAposInteracaoMs": 15822,
+          "marcos": [
+            {
+              "id": "baechle",
+              "ms": 127826
+            },
+            {
+              "id": "frau-hug",
+              "ms": 150094
+            }
+          ],
+          "quadros": {
+            "percurso": {
+              "quadros": 94,
+              "fpsMedio": 0.5,
+              "p50Ms": 1466.6,
+              "p95Ms": 4133.1,
+              "maxMs": 4683.2,
+              "pausas50ms": 94,
+              "pausas100ms": 94
+            },
+            "trechos": {
+              "inicio→baechle": {
+                "quadros": 31,
+                "fpsMedio": 0.3,
+                "p50Ms": 3216.5,
+                "p95Ms": 4666.5,
+                "maxMs": 4683.2,
+                "pausas50ms": 31,
+                "pausas100ms": 31
+              },
+              "baechle→frau-hug": {
+                "quadros": 12,
+                "fpsMedio": 0.5,
+                "p50Ms": 1900,
+                "p95Ms": 2499.9,
+                "maxMs": 2499.9,
+                "pausas50ms": 12,
+                "pausas100ms": 12
+              },
+              "frau-hug→agora": {
+                "quadros": 51,
+                "fpsMedio": 1,
+                "p50Ms": 916.6,
+                "p95Ms": 1549.9,
+                "maxMs": 2183.2,
+                "pausas50ms": 51,
+                "pausas100ms": 51
+              }
+            }
+          },
+          "recursos": {
+            "grupos": {
+              "mobile/modelos": {
+                "pedidos": 25,
+                "transferBytes": 9387124,
+                "encodedBytes": 9379624,
+                "cacheHttp": 0
+              },
+              "mobile/texturas": {
+                "pedidos": 0,
+                "transferBytes": 0,
+                "encodedBytes": 0,
+                "cacheHttp": 0
+              },
+              "modelos": {
+                "pedidos": 10,
+                "transferBytes": 7546524,
+                "encodedBytes": 7543524,
+                "cacheHttp": 0
+              },
+              "texturas": {
+                "pedidos": 7,
+                "transferBytes": 588269,
+                "encodedBytes": 586169,
+                "cacheHttp": 0
+              },
+              "voz": {
+                "pedidos": 1,
+                "transferBytes": 2062336,
+                "encodedBytes": 2062036,
+                "cacheHttp": 0
+              }
+            },
+            "total": {
+              "pedidos": 43,
+              "transferBytes": 19584253,
+              "encodedBytes": 19571353,
+              "cacheHttp": 0
+            },
+            "duplicados": [],
+            "duasVariantes": [],
+            "desktopEmMobile": [
+              "modelos/anim/heroi.glb",
+              "modelos/anim/acoes.glb",
+              "modelos/anim/homem.glb",
+              "modelos/anim/variacoes.glb",
+              "modelos/anim/hug.glb",
+              "modelos/player_m.glb",
+              "modelos/base_young.glb",
+              "modelos/anim/mulher.glb",
+              "texturas/chao_freiburg.jpg",
+              "texturas/mosaico_brezel.jpg",
+              "texturas/mosaico_brasao.jpg",
+              "texturas/agua_normal1.jpg",
+              "texturas/agua_normal2.jpg",
+              "texturas/mosaico_cafe.jpg",
+              "modelos/yilmaz.glb",
+              "modelos/anim/lena.glb",
+              "texturas/mosaico_vinho.jpg"
+            ],
+            "alertas": [
+              "17 pedido(s) da variante desktop em perfil mobile"
+            ]
+          },
+          "historico": [
+            {
+              "quando": "2026-12-08T02:48:56.090Z",
+              "navegacao": "navigate",
+              "interacaoMs": 6565,
+              "tempoAteAndarMs": 22387,
+              "bytes": 14223806,
+              "p95Ms": 0,
+              "pausas100ms": 0
+            }
+          ],
+          "extras": {
+            "revelacao:freiburg": 6564,
+            "ondas:revelacao": {
+              "inicial": {
+                "prontos": 20,
+                "total": 20,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": true
+              },
+              "corredor": {
+                "prontos": 0,
+                "total": 20,
+                "carregando": 2,
+                "falhas": 0,
+                "concluida": false
+              },
+              "resto": {
+                "prontos": 0,
+                "total": 37,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": false
+              },
+              "provisoriosVisiveis": 0,
+              "multidaoIniciada": false
+            },
+            "memoria:revelacao": {
+              "geometries": 121,
+              "textures": 35,
+              "programs": 29,
+              "cacheModelos": 22,
+              "heap": 95566562,
+              "cenasVivas": 1
+            },
+            "fallbackTexturasReduzidas": 0,
+            "ondas:primeiro-passo": {
+              "inicial": {
+                "prontos": 20,
+                "total": 20,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": true
+              },
+              "corredor": {
+                "prontos": 0,
+                "total": 20,
+                "carregando": 2,
+                "falhas": 0,
+                "concluida": false
+              },
+              "resto": {
+                "prontos": 0,
+                "total": 37,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": false
+              },
+              "provisoriosVisiveis": 0,
+              "multidaoIniciada": false
+            },
+            "memoria:primeiro-passo": {
+              "geometries": 121,
+              "textures": 35,
+              "programs": 29,
+              "cacheModelos": 22,
+              "heap": 87097905,
+              "cenasVivas": 1
+            },
+            "ondas:baechle": {
+              "inicial": {
+                "prontos": 20,
+                "total": 20,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": true
+              },
+              "corredor": {
+                "prontos": 3,
+                "total": 20,
+                "carregando": 2,
+                "falhas": 0,
+                "concluida": false
+              },
+              "resto": {
+                "prontos": 0,
+                "total": 37,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": false
+              },
+              "provisoriosVisiveis": 0,
+              "multidaoIniciada": false
+            },
+            "memoria:baechle": {
+              "geometries": 130,
+              "textures": 39,
+              "programs": 29,
+              "cacheModelos": 25,
+              "heap": 94184650,
+              "cenasVivas": 1
+            },
+            "ondas:frau-hug": {
+              "inicial": {
+                "prontos": 20,
+                "total": 20,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": true
+              },
+              "corredor": {
+                "prontos": 6,
+                "total": 20,
+                "carregando": 2,
+                "falhas": 0,
+                "concluida": false
+              },
+              "resto": {
+                "prontos": 0,
+                "total": 37,
+                "carregando": 0,
+                "falhas": 0,
+                "concluida": false
+              },
+              "provisoriosVisiveis": 0,
+              "multidaoIniciada": false
+            },
+            "memoria:frau-hug": {
+              "geometries": 131,
+              "textures": 41,
+              "programs": 29,
+              "cacheModelos": 29,
+              "heap": 90102443,
+              "cenasVivas": 1
+            }
+          }
+        }
+      },
+      "memoriaFinal": {
+        "geometries": 156,
+        "textures": 50,
+        "programs": 29,
+        "cacheModelos": 35,
+        "heap": 109920609,
+        "cenasVivas": 1
+      }
+    },
+    "erros": []
+  },
+  "mobileRepetida": {
+    "url": "http://127.0.0.1:38733/jogo/?cidade=freiburg&nivel=A1&medir=1",
+    "cartaoHtml": {
+      "presenteNoHtml": true,
+      "conteudoNoDomContentLoaded": true,
+      "domContentLoadedMs": 875,
+      "primeiraAparicaoMs": 875,
+      "htmlCardMs": 873,
+      "entryMs": 873,
+      "motorMs": 1261,
+      "fcpMs": 896
+    },
+    "navegacao": {
+      "tipo": "navigate",
+      "documentoDoCache": true
+    },
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 6163,
+      "interacaoMs": 6525,
+      "paredeMs": 17202,
+      "transicaoSoDepoisDoQuadro": true,
+      "memoria": {
+        "geometries": 121,
+        "textures": 35,
+        "programs": 29,
+        "cacheModelos": 22,
+        "heap": 93643509,
+        "cenasVivas": 1
+      }
+    },
+    "tempoAteAndar": {
+      "ok": true,
+      "desdeNavegacaoMs": 27206,
+      "aposRevelacaoMs": 8369,
+      "aposComandoMs": 6600,
+      "deslocamentoM": 1.09,
+      "posAposPasso": {
+        "x": -37.99,
+        "z": 5.47
+      },
+      "perfTempoAteAndarMs": null
+    },
+    "pausasIniciais": {
+      "quadros": 2,
+      "duracaoMs": 3417,
+      "fpsMedio": 0.6,
+      "p50Ms": 1616.6,
+      "p95Ms": 1799.9,
+      "maxQuadroMs": 1799.9,
+      "pausas50ms": 2,
+      "pausas100ms": 2
+    },
+    "redeOndaInicial": {
+      "total": {
+        "requisicoes": 34,
+        "rede": 1,
+        "cache": 33,
+        "bytesTotal": 18140328,
+        "bytesRede": 2062036,
+        "bytesCache": 16078292
+      },
+      "ativos": {
+        "requisicoes": 27,
+        "rede": 0,
+        "cache": 27,
+        "bytesTotal": 12153370,
+        "bytesRede": 0,
+        "bytesCache": 12153370
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 14,
+          "rede": 0,
+          "cache": 14,
+          "bytesTotal": 5388636,
+          "bytesRede": 0,
+          "bytesCache": 5388636
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 8,
+          "rede": 0,
+          "cache": 8,
+          "bytesTotal": 6312904,
+          "bytesRede": 0,
+          "bytesCache": 6312904
+        },
+        "texturas": {
+          "requisicoes": 5,
+          "rede": 0,
+          "cache": 5,
+          "bytesTotal": 451830,
+          "bytesRede": 0,
+          "bytesCache": 451830
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 0,
+          "cache": 6,
+          "bytesTotal": 3924922,
+          "bytesRede": 0,
+          "bytesCache": 3924922
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 34,
+      "mbTotal": 17.3,
+      "mbRede": 1.97,
+      "mbAtivosRede": 0,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "redeTotal": {
+      "total": {
+        "requisicoes": 34,
+        "rede": 1,
+        "cache": 33,
+        "bytesTotal": 18140328,
+        "bytesRede": 2062036,
+        "bytesCache": 16078292
+      },
+      "ativos": {
+        "requisicoes": 27,
+        "rede": 0,
+        "cache": 27,
+        "bytesTotal": 12153370,
+        "bytesRede": 0,
+        "bytesCache": 12153370
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 14,
+          "rede": 0,
+          "cache": 14,
+          "bytesTotal": 5388636,
+          "bytesRede": 0,
+          "bytesCache": 5388636
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 8,
+          "rede": 0,
+          "cache": 8,
+          "bytesTotal": 6312904,
+          "bytesRede": 0,
+          "bytesCache": 6312904
+        },
+        "texturas": {
+          "requisicoes": 5,
+          "rede": 0,
+          "cache": 5,
+          "bytesTotal": 451830,
+          "bytesRede": 0,
+          "bytesCache": 451830
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 0,
+          "cache": 6,
+          "bytesTotal": 3924922,
+          "bytesRede": 0,
+          "bytesCache": 3924922
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 34,
+      "mbTotal": 17.3,
+      "mbRede": 1.97,
+      "mbAtivosRede": 0,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "erros": []
+  },
+  "vozesOffline": {
+    "url": "http://127.0.0.1:38733/jogo/?cidade=freiburg&nivel=A1&medir=1",
+    "requisicoesVozAbortadas": 1,
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 5720,
+      "interacaoMs": 6040,
+      "paredeMs": 17521,
+      "transicaoSoDepoisDoQuadro": true
+    },
+    "errosEsperadosAborto": 0,
+    "errosInesperados": []
+  },
+  "desktop": {
+    "url": "http://127.0.0.1:38733/jogo/?cidade=freiburg&nivel=A1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 12846,
+      "interacaoMs": 15111,
+      "paredeMs": 30103,
+      "transicaoSoDepoisDoQuadro": true,
+      "memoria": {
+        "geometries": 422,
+        "textures": 64,
+        "programs": 70,
+        "cacheModelos": 22,
+        "heap": 115483147,
+        "cenasVivas": 1
+      }
+    },
+    "redeTotal": {
+      "total": {
+        "requisicoes": 33,
+        "rede": 33,
+        "cache": 0,
+        "bytesTotal": 30822212,
+        "bytesRede": 30822212,
+        "bytesCache": 0
+      },
+      "ativos": {
+        "requisicoes": 27,
+        "rede": 27,
+        "cache": 0,
+        "bytesTotal": 26897290,
+        "bytesRede": 26897290,
+        "bytesCache": 0
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 22,
+          "rede": 22,
+          "cache": 0,
+          "bytesTotal": 26445460,
+          "bytesRede": 26445460,
+          "bytesCache": 0
+        },
+        "texturas": {
+          "requisicoes": 5,
+          "rede": 5,
+          "cache": 0,
+          "bytesTotal": 451830,
+          "bytesRede": 451830,
+          "bytesCache": 0
+        },
+        "voz": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 6,
+          "cache": 0,
+          "bytesTotal": 3924922,
+          "bytesRede": 3924922,
+          "bytesCache": 0
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 33,
+      "mbTotal": 29.39,
+      "mbRede": 29.39,
+      "mbAtivosRede": 25.65,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "integridade": {
+      "manifestoPresente": true,
+      "totalAtivosUnicos": 27,
+      "totalModelosUnicos": 22,
+      "pedidosExclusivosDesktop": [
+        "modelos/baker_basket.glb",
+        "modelos/casa14.glb",
+        "modelos/casa15.glb",
+        "modelos/cucos.glb",
+        "modelos/frau_hug.glb",
+        "modelos/heroi_ele.glb",
+        "modelos/hug_brezel.glb",
+        "modelos/joris.glb",
+        "modelos/kaufhaus.glb",
+        "modelos/mercado1.glb",
+        "modelos/mercado2.glb",
+        "modelos/mercado6.glb",
+        "modelos/muenster.glb",
+        "modelos/placa_brezel.glb"
+      ],
+      "pedidosMobile": [],
+      "pedidosExclusivosMobilePresentes": 0,
+      "texturasAcimaLimiteDisco": [
+        {
+          "caminho": "modelos/baker_basket.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa14.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa15.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/cucos.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/frau_hug.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/heroi_ele.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/hug_brezel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/joris.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/kaufhaus.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado1.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado2.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado6.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/muenster.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/placa_brezel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        }
+      ],
+      "modelosDesktop2kNoDisco": [
+        "modelos/baker_basket.glb",
+        "modelos/casa14.glb",
+        "modelos/casa15.glb",
+        "modelos/cucos.glb",
+        "modelos/frau_hug.glb",
+        "modelos/heroi_ele.glb",
+        "modelos/hug_brezel.glb",
+        "modelos/joris.glb",
+        "modelos/kaufhaus.glb",
+        "modelos/mercado1.glb",
+        "modelos/mercado2.glb",
+        "modelos/mercado6.glb",
+        "modelos/muenster.glb",
+        "modelos/placa_brezel.glb"
+      ],
+      "economiaPotencialMbComVariantesMobile": 14.06
+    },
+    "erros": []
+  },
+  "errosNaoTratados": [],
+  "invariantes": {
+    "aprovado": false,
+    "totalInvariantes": 12,
+    "totalExigidos": 12,
+    "falhasExigidas": [
+      "ondaCorredorProntaAntesChegada: corredor={\"prontos\":6,\"total\":20,\"carregando\":2,\"falhas\":0,\"concluida\":false}"
+    ],
+    "detalhes": [
+      {
+        "id": "aberturaFriaPronta",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "estado=pronto, visivel=false"
+      },
+      {
+        "id": "cartaoHtmlPresente",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "presenteNoHtml=true, htmlCardMs=29"
+      },
+      {
+        "id": "zeroExclusivosDesktopNoMobile",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "0 pedido(s) de exclusivosDesktop no mobile"
+      },
+      {
+        "id": "zeroDuplicadosNoMobile",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "duplicadosRede=0, duasVariantes=0"
+      },
+      {
+        "id": "zeroTexturasAcima1024NoMobile",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "ativosDisco>1024=0, webglImagem>1024=0"
+      },
+      {
+        "id": "zeroBonecosProvisorios",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "visiveis=0, falhasModelo=0, essenciaisFaltando=0"
+      },
+      {
+        "id": "percursoConcluido",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "concluido=true, frauHug=true, baechle=true"
+      },
+      {
+        "id": "aberturaRepetidaPronta",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "estado=pronto, bytesRede=2062036"
+      },
+      {
+        "id": "vozesOfflineOk",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "estado=pronto, abortadas=1, erros=0"
+      },
+      {
+        "id": "desktopMantemArteAlta",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "estado=pronto, pedidosMobile=0, modelosDesktop=22"
+      },
+      {
+        "id": "ondaCorredorProntaAntesChegada",
+        "ok": false,
+        "exigidoNoModo": true,
+        "detalhe": "corredor={\"prontos\":6,\"total\":20,\"carregando\":2,\"falhas\":0,\"concluida\":false}"
+      },
+      {
+        "id": "zeroErrosNaoTratados",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "0 erro(s) de console/página não tratados"
+      }
+    ]
+  }
+}

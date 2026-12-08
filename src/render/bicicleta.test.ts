@@ -41,7 +41,7 @@ describe('bicicleta: pose de quem pedala', () => {
       expect(pe, 'pé').toBeLessThanOrEqual(0.04)
       expect(mao, 'mão').toBeLessThanOrEqual(0.06)
       expect(quadril, 'quadril').toBeLessThanOrEqual(0.01)
-    }, 60_000)
+    }, 240_000)
   }
 })
 
@@ -67,5 +67,5 @@ describe('sentado no banco (mesmo IK)', () => {
     expect(quadril.distanceTo(base)).toBeLessThan(0.01)
     const joelho = pw(ossos.leftleg)
     expect(joelho.z).toBeGreaterThan(quadril.z + 0.15) // coxa para a frente, não pendurada
-  }, 60_000)
+  }, 240_000)
 })

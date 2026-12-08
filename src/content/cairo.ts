@@ -27,6 +27,18 @@ export const cairo: CityContent = {
   id: 'cairo',
   name: "Cairo · Shari' al-Muizz",
   lang: 'arz',
+  // Pacote de cidade (#620): metadados fiéis ao que já existe, sem conteúdo novo.
+  pacote: {
+    idioma: { nomeIdioma: 'árabe egípcio', escrita: 'arabe', direcao: 'rtl', subtituloInicio: 'Uma manhã no Cairo, em árabe egípcio.' },
+    marcos: [
+      { nome: 'مجموعة قلاوون · Complexo de Qalawun', at: { x: -14, z: -20 } },
+      { nome: 'سبيل وكتاب كتخدا · Sabil-Kuttab de Katkhuda', at: { x: 8, z: -44 } },
+      { nome: 'قهوة عم سيد · ahwa do ʿAmm Sayyid', at: { x: -8.5, z: 4 } },
+      { nome: 'قوس · arco da al-Muizz', at: { x: 0, z: -52 } },
+    ],
+    conexoes: { ligacoes: ['freiburg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_cairo.jpg'],
+  },
   intro: "Cairo! Agora a língua é o árabe egípcio, escrito da direita para a esquerda. Você está na Shari' al-Muizz, a rua velha dos sultões: ao norte, o Complexo de Qalawun e o sabil-kuttab de Katkhuda. O Ḥasan está na calçada e o pai dele, o ʿAmm Sayyid, serve chá na porta da ahwa (o café).",
   npcs: [
     // Ordem = ordem do robô: o Ḥasan apresenta; o Sayyid fecha o dia com o chá da ahwa (effect 'fim').
@@ -44,10 +56,10 @@ export const cairo: CityContent = {
     { id: 'tarek', curriculo: ['arz.can.perguntar-por-servicos', 'arz.gram.fih', 'arz.can.falar-do-trabalho'], who: 'tarek', at: { x: 3.2, z: -32 }, node: 'tarek_saydaliyya', done: 'tarek:saydaliyya', color: '#4a6a5a', modelo: 'base_old' },
     // #561: 7ª moradora, a Sitt Zeinab na calçada oeste em frente ao Sabil-Kuttab de Katkhuda; sabe o caminho da rua.
     // Corpo fig_senhora (idosa, distinto dos outros 6); fora da reta start → hasan → sayyid do robô.
-    { id: 'zeinab', curriculo: ['arz.can.perguntar-onde-fica', 'arz.gram.fen', 'arz.gram.preposicoes-de-lugar', 'arz.can.perguntar-caminho', 'arz.gram.imperativo'], who: 'zeinab', at: { x: -3.2, z: -43.5 }, node: 'zeinab_sabil', done: 'zeinab:sabil', color: '#7a6a4a', modelo: 'fig_senhora' },
+    { id: 'zeinab', role: 'Moradora antiga da Shari\' al-Muizz', summary: 'Mora na rua desde menina e fica na calçada em frente ao sabil; carinhosa, trata você por habibi, sabe de tudo e ensina qualquer caminho.', curriculo: ['arz.can.perguntar-onde-fica', 'arz.gram.fen', 'arz.gram.preposicoes-de-lugar', 'arz.can.perguntar-caminho', 'arz.gram.imperativo'], who: 'zeinab', at: { x: -3.2, z: -43.5 }, node: 'zeinab_sabil', done: 'zeinab:sabil', color: '#7a6a4a', modelo: 'fig_senhora' },
     // #561: 8ª moradora, a Hoda da barraca de kushari na calçada leste em frente à ahwa (o Sayyid só serve chá/café).
     // Corpo keller (mulher, distinto dos outros 7); equilibra a cidade em 4 mulheres e 4 homens.
-    { id: 'hoda', curriculo: ['arz.can.pedir-comida', 'arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh'], who: 'hoda', at: { x: 3.2, z: 3 }, node: 'hoda_kushari', done: 'hoda:kushari', color: '#6a4a3a', modelo: 'keller' },
+    { id: 'hoda', role: 'Dona da barraca de kushari', summary: 'Serve kushari quente na calçada, em frente à ahwa do ʿAmm Sayyid; calorosa, ama o próprio prato, não gosta de chá e diz que a Zeinab sabe de tudo.', curriculo: ['arz.can.pedir-comida', 'arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh'], who: 'hoda', at: { x: 3.2, z: 3 }, node: 'hoda_kushari', done: 'hoda:kushari', color: '#6a4a3a', modelo: 'keller' },
   ],
   speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek', zeinab: 'Zeinab', hoda: 'Hoda' },
   memoria: ['hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:'],
@@ -58,9 +70,9 @@ export const cairo: CityContent = {
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   // Sem \b: em árabe o artigo e as partículas (ال، و، بـ) colam na palavra.
   lexicon: [
