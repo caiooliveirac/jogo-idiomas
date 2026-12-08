@@ -1,0 +1,39 @@
+=== Evidências da issue #741 (t3 / missão #736) ===
+Branch: agente/741-autenticar-app-apple-via-service-token-e
+Data: 2026-12-08T14:14:24-03:00
+
+--- 1. npx vitest run scripts/apple-projeto.test.ts scripts/validar-offline-apple.test.ts ---
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m scripts/apple-projeto.test.ts [2m([22m[2m17 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 6755[2mms[22m[39m
+   [32m✓[39m Projeto Xcode reproduzível (apple/JogoIdiomas.xcodeproj) [2m(4)[22m
+     [33m[2m✓[22m[39m é gerado deterministicamente e está 100% sincronizado com scripts/gerar-xcodeproj.mjs[33m 2492[2mms[22m[39m
+     [33m[2m✓[22m[39m compara ícone pelo conteúdo: outra compressão dos mesmos pixels está em dia, pixel trocado não[33m 4128[2mms[22m[39m
+ [32m✓[39m scripts/validar-offline-apple.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (22)[39m
+[2m   Start at [22m 14:14:25
+[2m   Duration [22m 8.42s[2m (tests 93%, import 6%)[22m
+
+
+--- 2. npm run typecheck ---
+
+> typecheck
+> tsc -p .
+
+typecheck: OK
+
+--- 3. npm run apple:pacote ---
+
+> apple:pacote
+> node scripts/empacotar-apple.mjs
+
+macOS (desktop): 338 arquivos · 190.86 MB · auditoria OK
+iOS   (leve):    338 arquivos · 190.86 MB · origem=fallback-dist-perfil-leve-aguardando-653 · auditoria OK
+Artefatos:       macOS .app=false · iOS assinada instalável=false (ambiente Linux sem macOS/Xcode/identidade Apple)
+
+--- 4. Auditoria de ausência de segredos em dist/, apple/WebBundles/, dist-apple/ e apple/Local.xcconfig ---
+apple/Local.xcconfig: ausente (OK)
+dist/, apple/WebBundles/ e dist-apple/: 0 referências a credenciais Access (OK)
