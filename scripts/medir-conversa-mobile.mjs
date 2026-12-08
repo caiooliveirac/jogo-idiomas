@@ -435,10 +435,10 @@ async function medirViewport(browser, baseUrl, opts, vp) {
   page.on('console', msg => { if (msg.type() === 'error') errosConsole.push(`console: ${msg.text()}`) })
 
   try {
-    const url = `${baseUrl}?cidade=${encodeURIComponent(opts.cidade)}&nivel=${encodeURIComponent(opts.nivel)}&semente=0`
+    const url = `${baseUrl}?cidade=${encodeURIComponent(opts.cidade)}&nivel=${encodeURIComponent(opts.nivel)}&semente=0&leve=1`
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: opts.timeoutMs })
     await page.waitForFunction(() => window.__fb?.transitionState?.()?.estado === 'pronto' && window.__fb.game()?.state.phase === 'explorar', null, { timeout: opts.timeoutMs, polling: 50 })
-    await esperarFrames(page, 8)
+    await esperarFrames(page, 3)
 
     // 1. Entrada limpa (0 painéis abertos)
     const entrada = await contarPaineisAbertos(page)
@@ -451,43 +451,58 @@ async function medirViewport(browser, baseUrl, opts, vp) {
       const npc = g.city.npcs.find(n => n.node && g.city.dialog?.[g.state.level]?.[n.node]) ?? g.city.npcs[0]
       if (!npc) return null
       g.state.player.x = npc.at.x
-      g.state.player.z = npc.at.z + 1.4
+      g.state.player.z = npc.at.z + 0.4
       g.state.target = null
       g.state.route = []
       g.state.activeNpcFocus = null
       return npc.id
     })
-    await esperarFrames(page, 10)
+    await esperarFrames(page, 3)
     const pertoMorador = await contarPaineisAbertos(page)
     parcial.pertoMorador = pertoMorador
 
     // 3. Abrir cena (#dialogo) pelo botão de convite (#acao)
-    await page.evaluate(() => {
+    // Convite e botão são atualizados no frame do jogo; aguardar os dois evita
+    // perder o clique em WebGL por software ou aceitar um convite livre.
+    await page.waitForFunction(() => {
       const btn = document.querySelector('#acao')
-      if (btn instanceof HTMLElement && !btn.hidden) btn.click()
-    })
+      const convite = window.__fb?.game?.()?.state.convite
+      if (!(btn instanceof HTMLElement) || btn.hidden || !convite || convite.livre) return false
+      btn.click()
+      return true
+    }, null, { timeout: 60_000, polling: 50 })
     await page.waitForFunction(() => {
       const d = document.querySelector('#dialogo')
       return Boolean(d && !d.hidden)
-    }, null, { timeout: 15_000, polling: 50 })
+    }, null, { timeout: 60_000, polling: 50 })
     await esperarFrames(page, 4)
 
     const amostraCena = await coletarAmostraPainel(page, '#dialogo', '.fala .de', 'form.livre input')
-    const checarSub = async (sel, amostra, raizSel, falaSel, campoSel) => {
-      const alvo = page.locator(sel).first()
-      if (!(await alvo.isVisible())) throw new Error(`Controle de sub-painel não visível: ${sel}`)
-      await alvo.click({ timeout: 5000 })
-      await esperarFrames(page, 3)
+    // Clicamos no DOM visível, sem exigir frames consecutivos de estabilidade
+    // do renderer 3D (a régua mede layout, não latência de interação).
+    const clicar = async sel => {
+      await page.evaluate(seletor => {
+        const el = document.querySelector(seletor)
+        if (!(el instanceof HTMLElement) || el.closest('[hidden]') || el.matches(':disabled') ||
+            getComputedStyle(el).visibility === 'hidden' || !el.getClientRects().length) {
+          throw new Error(`Controle não visível: ${seletor}`)
+        }
+        el.click()
+      }, sel)
+    }
+    const checarSub = async (sel, amostra, raizSel, falaSel, campoSel, esperado = 1) => {
+      await clicar(sel)
       const nova = await coletarAmostraPainel(page, raizSel, falaSel, campoSel)
+      if (nova.subpaineisAbertos !== esperado) throw new Error(`${sel}: ${nova.subpaineisAbertos} sub-painéis, esperado ${esperado}`)
       amostra.maxSubpaineisObservados = Math.max(amostra.maxSubpaineisObservados ?? amostra.subpaineisAbertos, nova.subpaineisAbertos)
       amostra.maxCamposObservados = Math.max(amostra.maxCamposObservados ?? amostra.campos, nova.campos)
       amostra.maxMicsObservados = Math.max(amostra.maxMicsObservados ?? amostra.mics, nova.mics)
     }
     parcial.cena = resumirMedicaoPainel(amostraCena, vp)
-    const checarCena = sel => checarSub(sel, amostraCena, '#dialogo', '.fala .de', 'form.livre input, .npc-ask-input')
+    const checarCena = (sel, esperado) => checarSub(sel, amostraCena, '#dialogo', '.fala .de', 'form.livre input, .npc-ask-input', esperado)
     await checarCena('#dialogo [data-dialogo-mais]')
     await checarCena('#dialogo [data-abrir-subpainel="perguntar"]')
-    await checarCena('#dialogo [data-fechar-subpainel]')
+    await checarCena('#dialogo [data-fechar-subpainel]', 0)
     const cena = resumirMedicaoPainel(amostraCena, vp)
     parcial.cena = cena
 
@@ -505,7 +520,7 @@ async function medirViewport(browser, baseUrl, opts, vp) {
     parcial.escalaLetra = escalaLetra
 
     // Fecha a cena
-    await page.click('#dialogo .dialogo-fechar')
+    await clicar('#dialogo .dialogo-fechar')
     await esperarFrames(page, 4)
 
     // 4. Abrir conversa livre (.cl) via convite livre aceito (mesmo caminho do botão 💬)
@@ -514,7 +529,7 @@ async function medirViewport(browser, baseUrl, opts, vp) {
       if (!g) return
       g.state.conviteLivreAceito = idNpc || 'hug'
     }, npcAlvo)
-    await page.waitForFunction(() => Boolean(document.querySelector('#conversaLivre .cl-falas .cl-orig')), null, { timeout: 15_000, polling: 50 })
+    await page.waitForFunction(() => Boolean(document.querySelector('#conversaLivre .cl-falas .cl-orig')), null, { timeout: 60_000, polling: 50 })
     await esperarFrames(page, 4)
 
     const amostraLivre = await coletarAmostraPainel(page, '#conversaLivre', '.cl-balao .cl-orig', 'form.cl-form input')
@@ -529,7 +544,7 @@ async function medirViewport(browser, baseUrl, opts, vp) {
     const conversaLivre = resumirMedicaoPainel(amostraLivre, vp)
     parcial.conversaLivre = conversaLivre
 
-    await page.click('#conversaLivre .cl-fechar')
+    await clicar('#conversaLivre .cl-fechar')
     await esperarFrames(page, 2)
 
     return { viewport: vp, entrada, pertoMorador, cena, conversaLivre, escalaLetra, errosConsole }
@@ -562,6 +577,7 @@ export async function executarAuditoriaConversa(opts = parseArgs()) {
       geradoEm: new Date().toISOString(),
       cidade: opts.cidade,
       nivel: opts.nivel,
+      perfilGrafico: 'leve (WebGL por software; dimensões CSS inalteradas)',
       limiares: LIMIARES_UX,
       viewports,
     }
