@@ -226,16 +226,21 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28 e #743
     expect(npcs).not.toContain('lena') // concluída fica atrás das abertas
   })
 
-  it('Strasbourg mostra 6 opções de moradores na visão inicial (+1 ponto de exploração = 7) e expande até 11', () => {
+  it('Strasbourg mostra 6 moradores e até um ponto na visão inicial, expandindo o quadro completo', () => {
     const g = newGame(strasbourg, strasbourgMapa, 'A1', { freeExplore: true }, rpg)
     const initial = renderCityBoardHtml({ game: g, filterMode: 'todos' })
     const initialOptions = initial.match(/class="quadro-opcao /g) ?? []
     expect(initialOptions).toHaveLength(CITY_BOARD_PAGE_SIZE)
     expect(initial).toContain('11 opções abertas agora')
-    expect(initial).toContain('Mostrando 6 de 11 opções')
-    expect(initial).toContain('Mostrar mais (+5)')
+    const totalCards = (html: string) => (html.match(/<article class="quadro-opcao(?: |")/g) ?? []).length
+    const html = renderCityBoardHtml({ game: g, filterMode: 'todos', visibleCount: 100 })
+    const total = totalCards(html)
+    const displayed = totalCards(initial)
+    expect(displayed).toBeGreaterThanOrEqual(6)
+    expect(displayed).toBeLessThanOrEqual(7)
+    expect(initial).toContain(`Mostrando ${displayed} de ${total} opções`)
+    expect(initial).toContain(`Mostrar mais (+${Math.min(CITY_BOARD_PAGE_SIZE, total - displayed)})`)
 
-    const html = renderCityBoardHtml({ game: g, filterMode: 'todos', visibleCount: 11 })
     const optionMatches = html.match(/class="quadro-opcao /g) ?? []
     expect(optionMatches).toHaveLength(11)
     expect(html).toContain('Ir até Mathis')
@@ -265,6 +270,25 @@ describe('Quadro Não Linear da Cidade (renderCityBoardHtml — issue #28 e #743
     expect(focusNpc(g, 'estojo-ill')).toEqual(strasbourg.spots![0].at)
     for (let i = 0; i < 3600 && g.state.phase === 'explorar'; i++) step(g, 1 / 30)
     expect(g.state.talking).toBe('estojo-ill')
+  })
+
+  it('vários pontos de exploração compartilham a paginação, sem furar o lote inicial de sete', () => {
+    const spot = strasbourg.spots![0]
+    const cidade = { ...strasbourg, spots: Array.from({ length: 4 }, (_, i) => ({
+      ...spot, id: `spot-teste-${i}`, entries: [{ node: spot.entries[0].node }],
+    })) }
+    const g = newGame(cidade, strasbourgMapa, 'A1', { freeExplore: true }, rpg)
+    const inicial = renderCityBoardHtml({ game: g })
+    const contar = (html: string) => (html.match(/<article class="quadro-opcao(?: |")/g) ?? []).length
+    expect(contar(inicial)).toBe(7)
+    expect(inicial).toContain('Mostrando 7 de 15 opções')
+    expect(inicial).toContain('data-board-more="13"')
+    const expandido = renderCityBoardHtml({ game: g, visibleCount: 15 })
+    expect(contar(expandido)).toBe(15)
+    expect(expandido).toContain('Mostrando todas as 15 opções')
+    const extras = renderCityBoardHtml({ game: g, ordersHtml: '<p>Encomenda</p>', discoveriesHtml: '<p>Descoberta</p>' })
+    expect(extras).toContain('<details><summary class="alvo-toque">Mais encomendas</summary>')
+    expect(extras).toContain('<details><summary class="alvo-toque">Mais descobertas</summary>')
   })
 
   it('selo de novidade formata contagem e entrada na cidade não abre #missao sozinho (#743)', () => {

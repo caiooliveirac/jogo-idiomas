@@ -586,12 +586,17 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   const vv = typeof visualViewport === 'undefined' ? null : visualViewport
   const syncDialogViewport = () => {
     const box = document.querySelector<HTMLElement>('#dialogo')
-    if (!box || box.hidden) return
-    if (vv) box.style.setProperty?.('--vv-altura', `${Math.round(vv.height)}px`)
+    if (!box) return
+    if (vv) {
+      box.style.setProperty?.('--vv-altura', `${Math.round(vv.height)}px`)
+      const fundo = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))
+      box.style.setProperty?.('--vv-fundo', `${fundo}px`)
+    }
     const ativo = document.activeElement as HTMLElement | null
-    if (ativo && box.contains?.(ativo)) ativo.scrollIntoView?.({ block: 'nearest' })
+    if (!box.hidden && ativo && box.contains?.(ativo)) ativo.scrollIntoView?.({ block: 'nearest' })
   }
   vv?.addEventListener('resize', syncDialogViewport)
+  vv?.addEventListener('scroll', syncDialogViewport)
 
   function stopNpcVoice() {
     vozNpcCtrl?.parar()
@@ -655,7 +660,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const npcId = activeDialogNpcId(g)
     const box = $('#dialogo')
     box.innerHTML = renderDialogHtml(g, currentMotifState(), { subpainel: activeSubpanel })
-    if (vv) box.style.setProperty?.('--vv-altura', `${Math.round(vv.height)}px`)
+    syncDialogViewport()
     const turn = s.shown
     const revision = ++dialogRevision
     const currentTurn = () => revision === dialogRevision && ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'

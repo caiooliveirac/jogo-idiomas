@@ -220,9 +220,21 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     return 5
   }
   const ordered = [...filtered].sort((a, b) => priorityRank(a) - priorityRank(b))
+  const filteredSpots = spots.filter(({ sp, interest, skills }) => !filterValue || filterMode === 'todos' ||
+    (filterMode === 'npc' && sp.speaker === filterValue) ||
+    (filterMode === 'interesse' && interest === filterValue) ||
+    (filterMode === 'habilidade' && (skills[filterValue as LangSkill] ?? 0) > 0),
+  )
   const limit = Math.max(1, Math.floor(opts.visibleCount ?? CITY_BOARD_PAGE_SIZE))
-  const visible = ordered.slice(0, limit)
-  const remaining = Math.max(0, ordered.length - visible.length)
+  // Reserve um lugar à exploração; os demais pontos entram na mesma paginação,
+  // em vez de aparecerem todos depois dos seis moradores.
+  const initialLimit = CITY_BOARD_PAGE_SIZE + (filteredSpots.length ? 1 : 0)
+  const capacity = limit === CITY_BOARD_PAGE_SIZE ? initialLimit : limit
+  const visible = ordered.slice(0, Math.max(0, capacity - (filteredSpots.length ? 1 : 0)))
+  const visibleSpots = filteredSpots.slice(0, capacity - visible.length)
+  const total = ordered.length + filteredSpots.length
+  const displayed = visible.length + visibleSpots.length
+  const remaining = total - displayed
   const cards = visible.map(item => {
     const highlighted = Boolean(item.challenge && highlightedChallengeIds.has(item.challenge.id))
     const dots = formatForecastDots(item.forecast)
@@ -256,11 +268,7 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
 
   // Uma entrada de exploração, não um segundo morador: permite encontrar o
   // bis mesmo na exploração livre (sem objetivo dirigido pelo motor).
-  const spotCards = spots.filter(({ sp, interest, skills }) => !filterValue || filterMode === 'todos' ||
-    (filterMode === 'npc' && sp.speaker === filterValue) ||
-    (filterMode === 'interesse' && interest === filterValue) ||
-    (filterMode === 'habilidade' && (skills[filterValue as LangSkill] ?? 0) > 0),
-  ).map(({ sp, challenge }) => {
+  const spotCards = visibleSpots.map(({ sp, challenge }) => {
     const done = sp.doneFlag && g.state.flags.includes(sp.doneFlag)
     return `<article class="quadro-opcao" data-spot="${esc(sp.id)}">
       <h3>${esc(challenge?.titulo ?? sp.label)}</h3>
@@ -272,15 +280,15 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     </article>`
   }).join('')
 
-  const paginationHtml = ordered.length > CITY_BOARD_PAGE_SIZE
+  const paginationHtml = total > initialLimit
     ? (remaining > 0
       ? `<div class="quadro-paginacao" role="region" aria-label="Mais opções do quadro">
-          <span class="quadro-contagem">Mostrando ${visible.length} de ${ordered.length} opções</span>
-          <button type="button" class="missao-sec alvo-toque" data-board-more="${Math.min(ordered.length, visible.length + CITY_BOARD_PAGE_SIZE)}">Mostrar mais (+${Math.min(CITY_BOARD_PAGE_SIZE, remaining)})</button>
-          ${remaining > CITY_BOARD_PAGE_SIZE ? `<button type="button" class="missao-sec alvo-toque" data-board-more="${ordered.length}">Ver todas (${ordered.length})</button>` : ''}
+          <span class="quadro-contagem">Mostrando ${displayed} de ${total} opções</span>
+          <button type="button" class="missao-sec alvo-toque" data-board-more="${Math.min(total, displayed + CITY_BOARD_PAGE_SIZE)}">Mostrar mais (+${Math.min(CITY_BOARD_PAGE_SIZE, remaining)})</button>
+          ${remaining > CITY_BOARD_PAGE_SIZE ? `<button type="button" class="missao-sec alvo-toque" data-board-more="${total}">Ver todas (${total})</button>` : ''}
         </div>`
       : `<div class="quadro-paginacao" role="region" aria-label="Opções do quadro">
-          <span class="quadro-contagem">Mostrando todas as ${ordered.length} opções</span>
+          <span class="quadro-contagem">Mostrando todas as ${total} opções</span>
           <button type="button" class="missao-sec alvo-toque" data-board-more="${CITY_BOARD_PAGE_SIZE}">Mostrar menos</button>
         </div>`)
     : ''
@@ -291,20 +299,20 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     <h2>${esc(g.city.name)} <small>(${openNow} ${openNow === 1 ? 'opção aberta agora' : 'opções abertas agora'})</small></h2>
     <p class="missao-separacao"><strong>Sem história linear:</strong> escolha qualquer morador por interesse ou habilidade — nada fica trancado pelo nível.</p>
     <div class="quadro-filtros" role="tablist" aria-label="Filtros do quadro da cidade">
-      <button type="button" class="quadro-chip alvo-toque${filterMode === 'todos' ? ' on' : ''}" data-board-mode="todos" aria-selected="${filterMode === 'todos'}">Todos (${all.length})</button>
+      <button type="button" class="quadro-chip alvo-toque${filterMode === 'todos' ? ' on' : ''}" data-board-mode="todos" aria-selected="${filterMode === 'todos'}">Todos (${all.length + spots.length})</button>
       <button type="button" class="quadro-chip alvo-toque${filterMode === 'interesse' ? ' on' : ''}" data-board-mode="interesse" aria-selected="${filterMode === 'interesse'}">Por interesse</button>
       <button type="button" class="quadro-chip alvo-toque${filterMode === 'habilidade' ? ' on' : ''}" data-board-mode="habilidade" aria-selected="${filterMode === 'habilidade'}">Por habilidade</button>
       <button type="button" class="quadro-chip alvo-toque${filterMode === 'npc' ? ' on' : ''}" data-board-mode="npc" aria-selected="${filterMode === 'npc'}">Por NPC</button>
     </div>
     ${subFilterChips}
     <div class="quadro-grid">${cards || (spotCards ? '' : '<p class="hint">Nenhuma opção corresponde a este filtro. Toque em "Todos" para ver a praça inteira.</p>')}</div>
-    ${paginationHtml}
     ${spotCards ? `<h3>Pontos de exploração</h3><div class="quadro-grid">${spotCards}</div>` : ''}
+    ${paginationHtml}
     <div class="missao-acoes">
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
     </div>
-    ${opts.ordersHtml ?? ''}
-    ${opts.discoveriesHtml ?? ''}
+    ${opts.ordersHtml ? `<details><summary class="alvo-toque">Mais encomendas</summary>${opts.ordersHtml}</details>` : ''}
+    ${opts.discoveriesHtml ? `<details><summary class="alvo-toque">Mais descobertas</summary>${opts.discoveriesHtml}</details>` : ''}
   </div>`
 }
 

@@ -223,7 +223,7 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 .dialogo-fechar { position: relative; float: none; margin: 0 0 0 auto; min-width: 44px; min-height: 44px; width: 44px; height: 44px; border: 1.5px solid var(--tinta); border-radius: 50%; background: var(--papel); font-size: calc(16px * var(--escala-letra, 1)); z-index: 1; flex-shrink: 0; }
 .dialogo-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
 .dialogo-quem { margin: 0 0 4px; font-family: system-ui, sans-serif; font-weight: 700; font-size: var(--fs-leitura, 14px); line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: #6e4e2d; }
-.dialogo-drawer { flex-shrink: 0; max-height: 36vh; overflow-y: auto; border-top: 1px dashed var(--borda); padding-top: 8px; }
+.dialogo-drawer { flex-shrink: 1; min-height: 0; max-height: min(36vh, calc(var(--vv-altura, 100dvh) * .45)); overflow-y: auto; border-top: 1px dashed var(--borda); padding-top: 8px; }
 .dialogo-drawer[hidden], .dialogo-gaveta[hidden], .dialogo-barra form[hidden] { display: none; }
 .dialogo-abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .dialogo-aba { min-height: 44px; min-width: 44px; padding: 6px 12px; border: 1.5px solid var(--borda); border-radius: 20px; background: #fff; color: var(--tinta); font-weight: 600; font-size: var(--fs-leitura, 14px); }
@@ -247,9 +247,13 @@ kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px soli
 @media (prefers-reduced-motion: reduce) { #acao.falar { animation: none; } }
 @media (hover: hover) and (pointer: fine) {
   #acao.falar::after { content: 'E'; margin-left: 8px; padding: 0 5px; border: 1px solid var(--tinta); border-bottom-width: 2px; border-radius: 5px; background: #fff; font: 600 11px/1.5 system-ui, sans-serif; }
-  .dialogo-fechar::after { content: 'Esc'; position: absolute; top: 46px; right: -2px; font: 600 9px system-ui; color: #7a6a5a; }
+  .dialogo-fechar::after { content: 'Esc'; position: absolute; top: 46px; right: -2px; font: 600 var(--fs-leitura, 14px) system-ui; color: #7a6a5a; }
 }
-@media (max-width: 560px) { #dialogo { max-height: min(56vh, calc(var(--vv-altura, 100dvh) - 16px)); } }
+@media (max-width: 560px) {
+  #dialogo { max-height: min(56vh, calc(var(--vv-altura, 100dvh) - 16px)); }
+  #dialogo .escolhas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #dialogo .escolha { overflow-wrap: anywhere; padding: 6px 8px; }
+}
 
 /* painel de palavra: respeita posicionamento dinâmico sem cobrir a fala sendo lida (#752) */
 #vocab-painel[data-posicao="bottom"] { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); }

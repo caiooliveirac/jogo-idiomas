@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
+import { strasbourg } from '../content/strasbourg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { LEVELS, type Level } from './types.ts'
 import { newGame, npcPos, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, objetivo, type Memory } from './game.ts'
 import { atividadeBaechle } from '../content/freiburg-atividade.ts'
@@ -149,6 +151,19 @@ describe('aventura do barquinho', () => {
     expect(g.state.nodeMistakes).toBe(1)
     expect(g.state.stats.mistakes).toBe(1)
     expect(g.state.shown[0].de).toMatch(/Wie bitte/)
+  })
+
+  it('português com uma palavra da escolha errada passa pela ponte antes do casamento aproximado', () => {
+    const g = newGame(strasbourg, strasbourgMapa, 'A1')
+    g.state.player = npcPos(g, 'roux')
+    step(g, 0.1)
+    expect(g.state.node).toBe('roux_oi')
+    expect(matchChoice('quero Brezel', visibleChoices(g), 'fr')?.ok).toBe(false)
+    expect(sayFree(g, 'quero Brezel')).toBeNull()
+    expect(g.state.pontePt).toBe(true)
+    expect(g.state.nodeMistakes).toBe(0)
+    expect(g.state.stats.mistakes).toBe(0)
+    expect(g.state.profile.fr.escrita.demonstrado).toBe(0)
   })
 
   it('registra separado o que ouviu, entendeu e disse', () => {

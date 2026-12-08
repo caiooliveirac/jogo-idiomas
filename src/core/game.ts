@@ -1073,13 +1073,15 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
+  const emPortugues = fracaoNativa(g.city.lang, text) < 0.3 && parecePortuguesBr(text, g.city.lang)
+  // Uma forma autoral exata tem prioridade (inclusive romanizações). Mas o casamento
+  // aproximado não pode transformar metalinguagem em português numa tentativa errada.
   const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text)))
     ?? cs.find(c => c.producoes?.some(p => mesmaProducaoAr(p, text)))
     ?? cs.find(c => answerKey(c.de) === answerKey(text))
-    ?? matchChoice(text, cs, g.city.lang)
+    ?? (emPortugues ? null : matchChoice(text, cs, g.city.lang))
   if (!best) {
     const ch = challengeForNode(g, s.node)
-    const emPortugues = fracaoNativa(g.city.lang, text) < 0.3 && parecePortuguesBr(text, g.city.lang)
     if (emPortugues) {
       // Português na cena vira ponte acolhedora: reformula no idioma da cidade, sem punir como erro
       // nem contar como produção própria/domínio (docs/pedagogia.md:10,18,20).
