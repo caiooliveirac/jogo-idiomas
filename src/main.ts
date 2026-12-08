@@ -1148,8 +1148,8 @@ window.__fb = {
 }
 
 function startNewVisit(level: Level) {
-  jogadorInteragiu = true
   stopAudio()
+  jogadorInteragiu = true
   if (!bot) {
     saveState(ref.current)
     saved = resetCityVisit(saved, cityId)
