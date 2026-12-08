@@ -234,9 +234,10 @@ describe('interrupção: "Langsamer, bitte" por cima da Lena', () => {
     x.quadros(260, 0.4)
     await flush()
     expect(x.cortes).toEqual([{ turno: 't0', indice: 1, ouvidos: [0] }])
-    expect(x.escutas).toHaveLength(1)
-    expect(x.escutas[0]).toMatchObject({ turno: 't0', indicesOuvidos: [0], cortada: true })
-    expect(x.escutas[0].indicesOuvidos).not.toContain(1)
+    expect(x.escutas).toHaveLength(2)
+    expect(x.escutas[0]).toMatchObject({ turno: 't0', indicesOuvidos: [0] })
+    expect(x.escutas[1]).toMatchObject({ turno: 't0', indicesOuvidos: [0], cortada: true })
+    expect(x.escutas[1].indicesOuvidos).not.toContain(1)
     expect(x.metricas.get('t0')!.baloesCortados).toBe(2)
   })
 

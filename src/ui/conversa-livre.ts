@@ -16,7 +16,7 @@ import type { NpcAnswer, SuggestedQuestion } from '../core/conhecimento.ts'
 import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
-import { criarAdaptadoresNavegador, criarVozSessao, type AdaptadorAudio, type AdaptadorMicrofone, type EstadoVoz, type RespostaVoz, type VozDoTurno, type VozSessao } from './voz-sessao.ts'
+import { criarAdaptadoresNavegador, criarVozSessao, type AdaptadorAudio, type AdaptadorMicrofone, type EstadoVoz, type OpcoesEnvio, type RespostaVoz, type VozDoTurno, type VozSessao } from './voz-sessao.ts'
 import { criarTelemetria, moradoresParaTeste, normalizarVozes, renderPainelTesteHtml, PAUSAS_APRENDIZ, type PerfilAudio, type VozesNpc } from './voz-metricas.ts'
 
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
@@ -139,32 +139,23 @@ export const temRomanizacao = (lang: string) => !ehLatino(lang)
 export const vozDe = (lang: string) => VOZ[lang] ?? 'ar-EG'
 export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'outro idioma'} ou português…`
 
-export function criarConversaLivre(d: DepsConversaLivre) {
-  const st = d.armazenamento ?? localStorage
-  const f = d.fetch ?? fetch.bind(globalThis)
+/** Transporte real da tela, separado do DOM para o teste HTTP ponta a ponta. */
+export function criarTransporteTurno(d: Pick<DepsConversaLivre, 'conta' | 'fichas' | 'percurso' | 'itens'>, f: typeof fetch) {
   const conta = d.conta
-  const camadasSalvas = (() => { try { return JSON.parse(st.getItem(CHAVE_CAMADAS) ?? 'null') as Camadas | null } catch { return null } })()
-  let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
-
-  /** Liga o aparelho à conta: manda o que foi feito sem rede e recebe o espelho da conta. */
-  const conectar = () => conta.conectar()
-
-  async function turno(ped: PedidoTurnoVoz): Promise<ResultadoTurno> {
-    return (await turnoCompleto(ped)).resultado
-  }
-
   /** Turno com a voz que o servidor preparou (`voz`) e cancelamento (`sinal`); abortado = null (sem cair no local). */
   async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno }>
   async function turnoCompleto(ped: PedidoTurnoVoz, sinal: AbortSignal | undefined, abortavel: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno } | null>
   async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal, _abortavel?: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno } | null> {
     try {
       // Houve turno sem rede: antes do próximo, a memória do morador feita aqui sobe para a conta.
-      if (conta.temPartidaParaSubir()) await conectar()
+      if (conta.temPartidaParaSubir()) await conta.conectar()
+      if (sinal?.aborted) return null
       // Mesmo id de turno em nova tentativa: o servidor devolve o mesmo resultado (um só registro).
       for (let tentativa = 0; tentativa < 2; tentativa++) {
+        if (sinal?.aborted) return null
         const r = await f(`${API}/conversa/turno`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ped), ...(sinal ? { signal: sinal } : {}) }).catch(() => null)
         if (sinal?.aborted) return null
-        if (r?.status === 401) { await conectar(); continue }
+        if (r?.status === 401) { await conta.conectar(); continue }
         if (r?.ok) {
           const b = await r.json() as { resultado: ResultadoTurno; voz?: VozDoTurno }
           if (sinal?.aborted) return null
@@ -183,6 +174,38 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     conta.salvar()
     return { resultado: res }
   }
+  return turnoCompleto
+}
+
+export function respostaVoz(res: ResultadoTurno, voz?: VozDoTurno): RespostaVoz<ResultadoTurno> {
+  return { turno: res.turno, falas: res.resposta.fala.map(x => x.orig), voz,
+    origemModelo: res.metricas.origem === 'local' ? 'local' : res.metricas.modelo,
+    latenciaServidorMs: res.metricas.latenciaMs, dados: res }
+}
+
+/** Mesmo adaptador de PedidoTurno usado pela sessão real e pelo E2E sem navegador. */
+export function criarEnvioVoz(
+  pedido: (entrada: string, falado: boolean, turno: string) => PedidoTurno,
+  transporte: ReturnType<typeof criarTransporteTurno>,
+) {
+  return async (entrada: string, o: OpcoesEnvio) => {
+    const ped: PedidoTurno = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
+    const x = await transporte(ped, o.sinal, true)
+    return x ? respostaVoz(x.resultado, x.voz) : null
+  }
+}
+
+export function criarConversaLivre(d: DepsConversaLivre) {
+  const st = d.armazenamento ?? localStorage
+  const f = d.fetch ?? fetch.bind(globalThis)
+  const conta = d.conta
+  const camadasSalvas = (() => { try { return JSON.parse(st.getItem(CHAVE_CAMADAS) ?? 'null') as Camadas | null } catch { return null } })()
+  let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
+
+  /** Liga o aparelho à conta: manda o que foi feito sem rede e recebe o espelho da conta. */
+  const conectar = () => conta.conectar()
+
+  const turnoCompleto = criarTransporteTurno(d, f)
 
   let el: HTMLElement | null = null
   let aberta = false
@@ -240,6 +263,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     let sugestoes: Fala[] = []
     let ajudaAberta = false
     let ocupado = false
+    let abrindo = true
+    const acTela = new AbortController()
     const vozSlot = raiz.querySelector('.cl-voz-slot') as HTMLElement
     const testeEl = raiz.querySelector('.cl-teste') as HTMLElement
     const testeBtn = raiz.querySelector<HTMLButtonElement>('.cl-teste-btn')!
@@ -271,13 +296,23 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     }
 
     /** Toca uma URL de áudio do servidor; sem ela (503/erro), cai na síntese do navegador. */
+    const pararAmostra = () => {
+      if (amostra) { amostra.pause(); amostra.removeAttribute('src'); amostra.load() }
+      amostra = null
+    }
     const tocarUrl = (url: string, seFalhar?: () => void) => {
-      amostra?.pause()
+      pararAmostra()
+      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
       if (typeof Audio === 'undefined') { seFalhar?.(); return }
       const a = new Audio(url)
       amostra = a
-      a.onerror = () => { if (amostra === a) amostra = null; seFalhar?.() }
-      void a.play().catch(() => seFalhar?.())
+      const falhou = () => {
+        if (!aberta || el !== raiz || amostra !== a) return
+        amostra = null
+        seFalhar?.()
+      }
+      a.onerror = falhou
+      void a.play().catch(falhou)
     }
     const urlVoz = (turnoId: string, i: number) => `${API}/conversa/voz?turno=${encodeURIComponent(turnoId)}&i=${i}`
 
@@ -294,7 +329,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         + (r.venda ? `<p class="cl-evento">🍡 ${esc(r.venda.pt)} na bolsa (−${r.venda.preco})</p>` : '')
       // 🔊: a voz do servidor (a mesma fala da legenda) quando existe; senão, a síntese do navegador
       bloco.querySelectorAll<HTMLButtonElement>('.cl-ouvir').forEach((b, i) => b.onclick = async () => {
-        const sintetizar = () => falar(rp.fala[i].orig)
+        const sintetizar = () => { if (aberta && el === raiz) { sessao?.encerrar(); falar(rp.fala[i].orig) } }
         if (!voz?.disponivel) return sintetizar()
         if (sessao?.ativa()) { if (!await sessao.tocarBalao(r.turno, i)) sintetizar(); return }
         tocarUrl(urlVoz(r.turno, i), sintetizar)
@@ -317,14 +352,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
       camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
       ...(falado ? { canal: 'fala' as const } : {}),
-      ...(sessao?.ativa() || opcoes.voz ? { modoVoz: true } : {}),
+      ...(sessao?.ativa() || (!entrada && opcoes.voz) ? { modoVoz: true } : {}),
     })
 
     // 🎙️ Conversa por voz (#678): um toque liga áudio + microfone; a sessão manda um turno por fala
-    const respostaVoz = (res: ResultadoTurno, voz?: VozDoTurno): RespostaVoz<ResultadoTurno> => ({
-      turno: res.turno, falas: res.resposta.fala.map(x => x.orig), voz, origemModelo: res.metricas.origem === 'local' ? 'local' : res.metricas.modelo,
-      latenciaServidorMs: res.metricas.latenciaMs, dados: res,
-    })
     const meuBalao = (t: string) => {
       const meu = document.createElement('p')
       meu.className = 'cl-jogador'
@@ -340,12 +371,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       return criarVozSessao<ResultadoTurno>({
         ...ad, fetch: f, cidade: () => ficha.cidade, npc: () => ficha.id, lang: () => ficha.lang,
         perfil: perfilVoz, pausaAprendizMs: pausaVoz, reconhecedor: fabricaVoz,
-        enviarTurno: async (entrada, o) => {
-          const ped: PedidoTurnoVoz = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
-          const x = await turnoCompleto(ped, o.sinal, true)
-          return x ? respostaVoz(x.resultado, x.voz) : null
-        },
+        enviarTurno: criarEnvioVoz(pedido, turnoCompleto),
         aoResposta: rv => mostrar(rv.dados, rv.voz, false),
+        aoEscuta: evs => conta.espelhar(evs),
         aoTranscricao: t => meuBalao(t),
         aoEstado: (e, msg) => { estadoVoz = e; desenharBarra(); if (msg !== undefined && e !== 'parado') status.textContent = msg },
         aoCorte: (turnoId, i) => {
@@ -361,12 +389,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     }
     let ultimaAbertura: RespostaVoz<ResultadoTurno> | null = null
     const ligarVoz = () => {
+      if (ocupado) return
       if (sessao?.ativa()) { sessao.encerrar(); sessao = null; sessaoAtual = null; estadoVoz = 'parado'; desenharBarra(); status.textContent = ''; return }
       vozFala?.parar()
       vozCidadeCtrl?.parar()
       d.pararAudio?.()
       if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
-      amostra?.pause()
+      pararAmostra()
       sessao = criarSessao()
       sessaoAtual = sessao
       // ainda dentro do toque: a sessão destrava o áudio e pede o microfone antes de qualquer await
@@ -376,7 +405,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const desenharBarra = () => {
       vozSlot.innerHTML = renderBarraVozHtml({ ativa: Boolean(sessao?.ativa()), destaque: Boolean(opcoes.voz) && !sessao, estado: estadoVoz, suportado: vozSuportada })
       const b = vozSlot.querySelector<HTMLButtonElement>('.cl-voz-btn')
-      if (b) b.onclick = ligarVoz
+      if (b) { b.disabled = abrindo; if (abrindo) b.textContent = '… preparando conversa'; b.onclick = ligarVoz }
     }
     desenharBarra()
 
@@ -385,7 +414,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const desenharTeste = () => {
       testeEl.innerHTML = renderPainelTesteHtml({
         turnos: telemetria.lista(), perfil: perfilVoz, pausaMs: pausaVoz, npcAtual: ficha.id, cidade: ficha.cidade,
-        moradores: moradoresParaTeste(d.fichas), vozes: vozesCache.has(ficha.cidade) ? vozesCache.get(ficha.cidade)! : [], msg: msgTeste,
+        moradores: moradoresParaTeste(d.fichas), vozes: vozesCache.has(ficha.cidade) ? [...(vozesCache.get(ficha.cidade) ?? []), ...(ficha.cidade === 'cairo' ? [] : vozesCache.get('cairo') ?? [])] : null, msg: msgTeste,
       })
       testeEl.querySelectorAll<HTMLButtonElement>('[data-vt-perfil]').forEach(b => b.onclick = () => { perfilVoz = b.dataset.vtPerfil as PerfilAudio; sessao?.definirPerfil(perfilVoz); guardarPref(); desenharTeste() })
       testeEl.querySelectorAll<HTMLButtonElement>('[data-vt-pausa]').forEach(b => b.onclick = () => { pausaVoz = Number(b.dataset.vtPausa); sessao?.definirPausa(pausaVoz); guardarPref(); desenharTeste() })
@@ -401,18 +430,20 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         desenharTeste()
       }
       testeEl.querySelectorAll<HTMLButtonElement>('[data-vt-amostra]').forEach(b => b.onclick = () => {
-        sessao?.cortarAgora()
-        tocarUrl(`${API}/conversa/voz/amostra?cidade=${encodeURIComponent(ficha.cidade)}&npc=${encodeURIComponent(b.dataset.vtAmostra!)}&candidata=${b.dataset.vtCand}`, () => { msgTeste = 'amostra indisponível agora'; desenharTeste() })
+        sessao?.encerrar()
+        tocarUrl(`${API}/conversa/voz/amostra?cidade=${encodeURIComponent(b.dataset.vtCidade ?? ficha.cidade)}&npc=${encodeURIComponent(b.dataset.vtAmostra!)}&candidata=${b.dataset.vtCand}`, () => { msgTeste = 'amostra indisponível agora'; desenharTeste() })
       })
-      testeEl.querySelectorAll<HTMLButtonElement>('[data-vt-roteiro]').forEach(b => b.onclick = () => { sessao?.cortarAgora(); tocarUrl(b.dataset.vtRoteiro!) })
+      testeEl.querySelectorAll<HTMLButtonElement>('[data-vt-roteiro]').forEach(b => b.onclick = () => { sessao?.encerrar(); tocarUrl(b.dataset.vtRoteiro!) })
     }
     const carregarVozes = async () => {
-      if (vozesCache.has(ficha.cidade)) return
-      try {
-        const r = await f(`${API}/conversa/vozes?cidade=${encodeURIComponent(ficha.cidade)}`, { credentials: 'same-origin' })
-        vozesCache.set(ficha.cidade, r.ok ? normalizarVozes(await r.json()) : null)
-      } catch { vozesCache.set(ficha.cidade, null) }
-      if (aberta && !testeEl.hidden) desenharTeste()
+      await Promise.all([...new Set([ficha.cidade, 'cairo'])].map(async cidade => {
+        if (vozesCache.get(cidade)) return
+        try {
+          const r = await f(`${API}/conversa/vozes?cidade=${encodeURIComponent(cidade)}`, { credentials: 'same-origin', signal: acTela.signal })
+          if (!acTela.signal.aborted) vozesCache.set(cidade, r.ok ? normalizarVozes(await r.json()) : null)
+        } catch { if (!acTela.signal.aborted) vozesCache.set(cidade, null) }
+      }))
+      if (aberta && el === raiz && !testeEl.hidden) desenharTeste()
     }
     const alternarTeste = (abrirPainel = testeEl.hidden) => {
       testeEl.hidden = !abrirPainel
@@ -434,6 +465,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const falado = veioDaVoz
       veioDaVoz = false
       if (!t) return
+      if (sessao?.ativa() && !sessao.pronta()) sessao.encerrar()
       if (sessao?.ativa()) {
         // modo voz: o texto digitado corta o que estiver tocando e vira UM turno da sessão
         meuBalao(t)
@@ -446,7 +478,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       meuBalao(t)
       input.value = ''
       status.textContent = '…'
-      try { mostrar(await turno(pedido(t, falado))) } finally { ocupado = false; input.focus() }
+      try {
+        const x = await turnoCompleto(pedido(t, falado), acTela.signal, true)
+        if (x && aberta && el === raiz) mostrar(x.resultado, x.voz)
+      } finally { ocupado = false; if (aberta && el === raiz) input.focus() }
     })
     // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
     const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
@@ -455,7 +490,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       fabrica: fabricaVoz,
       lang: () => ficha.lang,
       estado: vozEstado,
-      pararAudio: () => { vozCidadeCtrl?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+      pararAudio: () => { sessao?.encerrar(); vozCidadeCtrl?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
       aoTexto: texto => { input.value = texto; veioDaVoz = true; formEl.requestSubmit() },
       aoEstado: ouvindo => { if (ouvindo) status.textContent = '🎤 ouvindo…'; else if (status.textContent === '🎤 ouvindo…') status.textContent = '' },
       aoErro: msg => { status.textContent = msg },
@@ -496,7 +531,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         const st2 = cidadeEl.querySelector<HTMLElement>('.npc-ask-voz-status')
         vozCidadeCtrl = ligarVozEm(f, 'npc-ask', {
           fabrica: fabricaVoz, lang: () => ficha.lang, estado: vozCidade,
-          pararAudio: () => { vozFala?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+          pararAudio: () => { sessao?.encerrar(); vozFala?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
           aoTexto: perguntar,
           aoEstado: ouvindo => {
             if (!st2) return
@@ -528,13 +563,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     function fechar() {
       if (!aberta) return
       aberta = false
+      acTela.abort()
       // conversa por voz: microfone, áudio, fila e geração param aqui (✕, Esc, troca de cidade, pagehide)
       sessao?.encerrar()
       sessao = null
       sessaoAtual = null
       fecharAtual = null
-      amostra?.pause()
-      amostra = null
+      pararAmostra()
       vozFala?.parar()
       vozCidadeCtrl?.parar()
       vozCidadeCtrl = null
@@ -545,18 +580,18 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     raiz.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); fechar() } })
     fecharAtual = fechar
 
-    status.textContent = opcoes.voz ? 'Toque em 🎙️ Conversa por voz e fale.' : '…'
+    status.textContent = 'preparando a saudação…'
     ocupado = true
     try {
-      const x = await turnoCompleto(pedido(''))
-      if (!aberta || el !== raiz) return true
+      const x = await turnoCompleto(pedido(''), acTela.signal, true)
+      if (!x || !aberta || el !== raiz) return true
       // com voz pedida, a saudação espera o toque (o iPhone só toca áudio depois de um gesto)
       mostrar(x.resultado, x.voz, !opcoes.voz && !sessaoViva()?.ativa())
       const rv = respostaVoz(x.resultado, x.voz)
       const viva = sessaoViva()
       if (viva?.ativa()) viva.lembrar(rv)
       else ultimaAbertura = rv
-    } finally { ocupado = false; if (!opcoes.voz) input.focus() }
+    } finally { ocupado = false; abrindo = false; if (aberta && el === raiz) { desenharBarra(); if (!opcoes.voz) input.focus() } }
     return true
   }
 

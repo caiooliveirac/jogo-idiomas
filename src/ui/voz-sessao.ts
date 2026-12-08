@@ -14,7 +14,7 @@
 // - Pausas de aprendiz: fim de fala só depois de `pausaAprendizMs` de silêncio (padrão 1,5 s).
 // - Transcrição: WAV mono compacto ao STT do servidor; se ele não existir (503/offline), reconhecimento do navegador
 //   agregando os resultados até o mesmo fim de fala por pausa.
-import type { PedidoTurno } from '../core/conversa/tipos.ts'
+import type { Evidencia, PedidoTurno } from '../core/conversa/tipos.ts'
 import type { FabricaReconhecedor, ReconhecedorVoz } from './voz-entrada.ts'
 import { codigoVoz } from './voz-entrada.ts'
 import { ms, type MetricaTurnoVoz, type OrigemStt, type PerfilAudio, type AncoraTurno } from './voz-metricas.ts'
@@ -280,6 +280,7 @@ export interface DepsVozSessao<T = unknown> {
   aoCorte?(turno: string, indice: number, ouvidos: number[]): void
   /** balão `indice` começou/terminou de tocar (legenda viva) */
   aoBalao?(turno: string, indice: number, tocando: boolean): void
+  aoEscuta?(evs: Evidencia[]): void
   aoMetrica?(m: MetricaTurnoVoz): void
   reconhecedor?: FabricaReconhecedor | null
   api?: string
@@ -322,6 +323,10 @@ export function criarVozSessao<T = unknown>(d: DepsVozSessao<T>) {
   let ultimaResposta: RespostaVoz<T> | null = null
 
   const mudar = (e: EstadoVoz, msg?: string) => { estado = e; d.aoEstado?.(e, msg) }
+  const aguardarJogador = (msg = 'sua vez: pode falar') => {
+    if (sttServidor === false && !d.reconhecedor) mudar('texto', 'voz indisponível: escreva')
+    else mudar('ouvindo', msg)
+  }
   const novoAbort = () => { const a = new AbortController(); emVoo.add(a); return a }
   const soltar = (a: AbortController) => emVoo.delete(a)
   const abortarTudo = () => { for (const a of emVoo) a.abort(); emVoo.clear() }
@@ -515,7 +520,7 @@ export function criarVozSessao<T = unknown>(d: DepsVozSessao<T>) {
     } catch { r = null } finally { soltar(ac) }
     if (g !== geracao || !ativa) return // geração antiga (houve corte): resposta descartada
     turnoPensando = null
-    if (!r) { mudar('ouvindo', 'sem resposta agora: fale de novo'); return }
+    if (!r) { aguardarJogador('sem resposta agora: fale de novo'); return }
     pendente = undefined
     interrompeuAnterior = false
     m.opusMs = ms(rel.agora() - t0)
@@ -543,7 +548,7 @@ export function criarVozSessao<T = unknown>(d: DepsVozSessao<T>) {
   }
 
   async function reproduzir(r: RespostaVoz<T>, m: MetricaTurnoVoz, tAncora: number, g: number) {
-    if (!r.voz?.disponivel || !r.falas.length) { m.origemAudio = 'texto'; publicar(m); mudar('ouvindo', 'pode falar'); return }
+    if (!r.voz?.disponivel || !r.falas.length) { m.origemAudio = 'texto'; publicar(m); aguardarJogador(); return }
     const a = { turno: r.turno, falas: r.falas, ouvidos: [] as number[], indice: 0, rep: null as ReproducaoAudio | null, metrica: m }
     atual = a
     mudar('falando', 'falando… (pode interromper)')
@@ -589,23 +594,31 @@ export function criarVozSessao<T = unknown>(d: DepsVozSessao<T>) {
       d.aoBalao?.(r.turno, i, false)
       if (fim !== 'fim' || g !== geracao || atual !== a) return
       a.ouvidos.push(i)
+      // Confirma prefixos concluídos sem depender de chegar ao fim de toda a fila.
+      // Entre balões a interrupção já aponta para o próximo, não o que terminou.
+      a.rep = null
+      a.indice = i + 1
+      void escuta(r.turno, [...a.ouvidos], false)
     }
     if (atual !== a) return
     atual = null
     m.indicesOuvidos = [...a.ouvidos]
     publicar(m)
-    if (a.ouvidos.length === r.falas.length) void escuta(r.turno, a.ouvidos, false)
-    mudar('ouvindo', 'sua vez: pode falar')
+    aguardarJogador()
   }
 
   function escuta(turno: string, indicesOuvidos: number[], cortada: boolean, trechoOuvido?: string) {
     const ac = novoAbort()
     const p = (async () => {
       try {
-        await d.fetch(`${api}/conversa/escuta`, {
+        const r = await d.fetch(`${api}/conversa/escuta`, {
           method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, signal: ac.signal,
           body: JSON.stringify({ turno, cidade: d.cidade(), npc: d.npc(), indicesOuvidos, ...(cortada ? { cortada: true } : {}), ...(trechoOuvido ? { trechoOuvido } : {}) }),
         })
+        if (r.ok) {
+          const b = await r.json() as { evidencias?: Evidencia[] }
+          if (Array.isArray(b.evidencias)) d.aoEscuta?.(b.evidencias)
+        }
       } catch { /* escuta é melhor-esforço; interrompeu acompanha o próximo turno */ }
       finally { soltar(ac) }
     })()
@@ -657,8 +670,9 @@ export function criarVozSessao<T = unknown>(d: DepsVozSessao<T>) {
       if (ab) {
         const m = metrica(ab.turno, 'toque', 'texto')
         m.origemModelo = ab.origemModelo
+        m.opusServidorMs = ms(ab.latenciaServidorMs)
         await reproduzir(ab, m, tToque, geracao)
-      } else mudar('ouvindo', 'pode falar')
+      } else aguardarJogador()
       return true
     },
     /** Texto digitado no modo voz: corta o que estiver tocando e segue o mesmo caminho (uma resposta só). */
@@ -676,18 +690,21 @@ export function criarVozSessao<T = unknown>(d: DepsVozSessao<T>) {
     async tocarBalao(turno: string, i: number): Promise<boolean> {
       if (!ativa) return false
       if (estado === 'falando' || estado === 'pensando') cortar(rel.agora())
+      gravacao = null
+      vad.reiniciar()
+      pararCapturaNavegador()
       const g = ++geracao
       mudar('falando', 'falando…')
       const b = await baixar(turno, i)
       if (!ativa || g !== geracao) return true // cancelado: não dispara síntese paralela
-      if (!b?.clipe) { mudar('ouvindo'); return false }
+      if (!b?.clipe) { aguardarJogador(); return false }
       try {
         const rep = d.audio.tocar(b.clipe)
         manualRep = rep
         await rep.fim
-        if (g === geracao && ativa) { manualRep = null; mudar('ouvindo') }
+        if (g === geracao && ativa) { manualRep = null; aguardarJogador() }
         return true
-      } catch { mudar('ouvindo'); return false }
+      } catch { if (g === geracao && ativa) aguardarJogador(); return false }
     },
     /** Registra uma resposta que chegou fora da sessão (ex.: abertura), para tocá-la ao iniciar. */
     lembrar(r: RespostaVoz<T>) { ultimaResposta = r },
@@ -698,6 +715,7 @@ export function criarVozSessao<T = unknown>(d: DepsVozSessao<T>) {
     pausa: () => pausaMs,
     estado: () => estado,
     ativa: () => ativa,
+    pronta: () => pronta,
     sttServidor: () => sttServidor,
     /** Encerramento limpo: microfone, áudio, reconhecedor, requisições, fila e geração. */
     encerrar() {
@@ -789,7 +807,8 @@ export function criarAdaptadoresNavegador(amb: AmbienteNavegador = globalThis as
       return clipe
     },
     tocar(clipe) {
-      const c = garantir()
+      const c = ctx
+      if (!c || c.state !== 'running') throw new Error('áudio não desbloqueado')
       const s = c.createBufferSource()
       s.buffer = buffers.get(clipe) ?? null
       s.connect(ganho!)

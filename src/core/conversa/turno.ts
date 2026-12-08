@@ -131,7 +131,7 @@ function descreverInterrupcao(p: Partida, f: Ficha, ped: PedidoTurno): string | 
   const int = ped.interrompeu
   if (!int) return undefined
   const ant = p.turnos[int.turno]
-  if (!ant || ant.cidade !== f.cidade || ant.npc !== f.id || !ehUltimoTurnoDoNpc(p, f.cidade, f.id, int.turno)) return undefined
+  if (!ant?.modoVoz || ant.cidade !== f.cidade || ant.npc !== f.id || !ehUltimoTurnoDoNpc(p, f.cidade, f.id, int.turno)) return undefined
   const texto = falasOuvidasNaInterrupcao(ant, int).map(x => x.orig).join(' ').trim()
   return texto
     ? `o jogador interrompeu sua fala anterior depois de ouvir "${texto}". Reaja ao que ele disse agora sem supor que ele ouviu o resto.`
@@ -372,7 +372,9 @@ export function registrarEscutaTurno(
     const completas = salvo.escutasRegistradas.map(i => falas[i]).filter(Boolean)
     const trecho = salvo.trechoOuvido ?? ''
     const ouvidas: Fala[] = [...completas, ...(trecho ? [{ orig: trecho, rom: '', pt: '' }] : [])]
-    m.ultimasFalas = ouvidas
+    // A estimativa de um trecho parcial ajuda o contexto narrativo, mas não é
+    // confirmação de escuta para o detector de eco/compreensão pedagógica.
+    m.ultimasFalas = completas
     if (cortada || completas.length) ajustarRecenteNpc(m, ouvidas.map(x => x.orig).join(' ').trim())
   }
 
