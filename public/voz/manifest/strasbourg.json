@@ -4178,7 +4178,7 @@
       "city": "strasbourg",
       "lang": "fr",
       "de": "J’étais maître d’école pendant vingt ans.",
-      "pt": "Fui professor primário durante quarenta anos."
+      "pt": "Fui professor primário durante vinte anos."
     },
     {
       "id": "bastien-1s2rpsn",
@@ -10798,7 +10798,7 @@
       "city": "strasbourg",
       "lang": "fr",
       "de": "J’ai été maître d’école pendant vingt ans, dans la rue d’à côté.",
-      "pt": "Fui professor primário durante quarenta anos, na rua ao lado."
+      "pt": "Fui professor primário durante vinte anos, na rua ao lado."
     },
     {
       "id": "bastien-1s7807r",
@@ -14501,14 +14501,14 @@
       "pt": "Ao meio-dia, no Mathis, você partilhou a tarte flambée comigo: como antigamente na fazenda!"
     },
     {
-      "id": "henri-1a78f5o",
-      "file": "henri-1a78f5o.mp3",
+      "id": "henri-uydzkt",
+      "file": "henri-uydzkt.mp3",
       "voice": "henri",
       "scene": "B1 henri_metier",
       "city": "strasbourg",
       "lang": "fr",
-      "de": "Mathis m’a dit que tu as commandé sa tarte flambée. Il la fait au feu de bois, la meilleure de la ville.",
-      "pt": "O Mathis me disse que você pediu a tarte flambée dele. Ele faz no forno a lenha, a melhor da cidade."
+      "de": "Mathis m’a dit que tu as commandé la tarte flambée. Elle est cuite au feu de bois, la meilleure de la ville.",
+      "pt": "O Mathis me disse que você pediu a tarte flambée. Ela é assada no forno a lenha, a melhor da cidade."
     },
     {
       "id": "henri-1xdspz5",
@@ -17338,7 +17338,7 @@
       "city": "strasbourg",
       "lang": "fr",
       "de": "J’ai été maître d’école pendant vingt ans, dans la rue d’à côté : j’ai eu les parents, puis leurs enfants.",
-      "pt": "Fui professor primário durante quarenta anos, na rua ao lado: tive os pais, depois os filhos deles."
+      "pt": "Fui professor primário durante vinte anos, na rua ao lado: tive os pais, depois os filhos deles."
     },
     {
       "id": "bastien-85qjv0",
