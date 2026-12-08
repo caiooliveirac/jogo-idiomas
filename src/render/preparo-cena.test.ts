@@ -288,15 +288,15 @@ function cidadeTesteA(): { map: MapData; city: CityContent } {
     water: [{ x: -5, z: 8 }, { x: 5, z: 8 }],
     branchOk: [],
     branchWrong: [],
-    anchors: { start: { x: 0, z: 6 }, hug: { x: 0, z: -4 }, lena: { x: 2, z: 6 }, lenaWait: { x: 2, z: 6 }, decoys: [], clumps: [] },
+    anchors: { start: { x: 0, z: 6 }, lookAt: { x: 0, z: -4 } },
     labels: [],
     stations: [{ id: 'kyoto', at: { x: 12, z: 12 }, label: '京都駅' }],
   }
   const city: CityContent = {
     ...freiburg,
     id: 'cidade-a',
-    lostItem: undefined,
-    npcs: [{ id: 'hug', who: 'hug', at: { x: 0, z: -4 }, color: '#b5702f', modelo: 'frau_hug' }],
+    atividades: undefined,
+    npcs: [{ id: 'hug', who: 'hug', at: { x: 0, z: -4 }, color: '#b5702f', modelo: 'frau_hug', objetoMao: 'hug_brezel' }],
   }
   return { map, city }
 }
@@ -315,14 +315,14 @@ function cidadeTesteB(): { map: MapData; city: CityContent } {
     water: [],
     branchOk: [],
     branchWrong: [],
-    anchors: { start: { x: 0, z: 6 }, hug: { x: 0, z: -4 }, lena: { x: 2, z: 6 }, lenaWait: { x: 2, z: 6 }, decoys: [], clumps: [] },
+    anchors: { start: { x: 0, z: 6 }, lookAt: { x: 0, z: -4 } },
     labels: [],
     stations: [{ id: 'cairo', at: { x: 10, z: 10 }, label: 'محطة مصر' }],
   }
   const city: CityContent = {
     ...freiburg,
     id: 'cidade-b',
-    lostItem: undefined,
+    atividades: undefined,
     npcs: [{ id: 'haruto', who: 'haruto', at: { x: 2, z: -4 }, color: '#4c5a4a', modelo: 'fig_trabalhador' }],
   }
   return { map, city }
@@ -655,7 +655,7 @@ describe('pré-carregamento de cena, progresso real, cache quente/frio e falha d
     mocks.texHandler = (_url, onLoad) => { const t = new THREE.Texture(); onLoad?.(t); return t }
 
     const { map, city } = cidadeTesteB()
-    const freiburgCurta: CityContent = { ...city, id: 'freiburg', lostItem: freiburg.lostItem, npcs: [] }
+    const freiburgCurta: CityContent = { ...city, id: 'freiburg', atividades: undefined, npcs: [freiburg.npcs.find(n => n.id === 'lena')!] }
     const mapaComAgua: MapData = { ...map, water: [{ x: 0, z: 0 }, { x: 4, z: 0 }] }
     const { canvas } = criarCanvasFake()
     const view = createView(canvas, mapaComAgua, freiburgCurta)
@@ -917,7 +917,7 @@ describe('descarte completo (CPU + GPU + cache), reuso de WebGLRenderer e evicç
 
   it('horizonte.dispose() e montarAmbiente().dispose() liberam atlas CanvasTexture, geometrias, nuvens, poeira e shadow map', () => {
     const rua = new THREE.Group()
-    const h = montarHorizonte(freiburgMapa, rua, true)
+    const h = montarHorizonte(freiburgMapa, rua)
     const telhados = rua.getObjectByName('telhados-ao-longe') as THREE.Mesh
     const atlasTex = (telhados.material as THREE.MeshLambertMaterial).map!
     const spyAtlas = vi.spyOn(atlasTex, 'dispose')

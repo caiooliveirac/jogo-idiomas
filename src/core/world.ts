@@ -8,6 +8,7 @@ import { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
 import type { CityContent } from './types.ts'
 import type { DiaryEntry, DiaryStore } from './diario.ts'
 import { hasFlag, npcIsInteractive, resolveNpcNode } from './storylets.ts'
+import { atividadesDe } from './atividades/index.ts'
 
 export interface TravelRouteMotive {
   id: string
@@ -279,15 +280,18 @@ export function cityDensityMetrics(w: WorldDef): Record<string, CityDensityMetri
   const out: Record<string, CityDensityMetric> = {}
   for (const [cityId, entry] of Object.entries(w.cities)) {
     const { content, map, country } = entry
-    const hasLenaInNpcs = content.npcs.some(n => n.id === 'lena')
-    const extraLostItemNpc = content.lostItem && !hasLenaInNpcs ? 1 : 0
-    const useful = (n: CityContent['npcs'][number]) => npcIsInteractive(content, n) || CANONICAL_KNOWLEDGE.npcs[n.id]?.city === cityId
-    const npcsUteis = content.npcs.filter(useful).length + extraLostItemNpc
+    // Morador conduzido por atividade conta como útil e como opção aberta desde o começo (se a atividade oferece).
+    const deAtividade = (n: CityContent['npcs'][number]) => atividadesDe(content).find(a => a.def.npcId === n.id)
+    const useful = (n: CityContent['npcs'][number]) => npcIsInteractive(content, n) || Boolean(deAtividade(n)) || CANONICAL_KNOWLEDGE.npcs[n.id]?.city === cityId
+    const npcsUteis = content.npcs.filter(useful).length
     const figurantes = content.npcs.filter(n => !useful(n)).length
     const locaisNomeados = countNamedPlaces(map)
     const desafios = (content.challenges ?? []).length
     const fresh = { level: 'A1' as const, flags: [], completedStorylets: [], npcMemory: {}, hero: newHero(cityId), freeExplore: true }
-    const opcoesSimultaneas = content.npcs.filter(n => resolveNpcNode(fresh, content, n.id) !== null).length + extraLostItemNpc
+    const opcoesSimultaneas = content.npcs.filter(n => {
+      const a = deAtividade(n)
+      return a ? a.rt.ofereceInicio(a.def) : resolveNpcNode(fresh, content, n.id) !== null
+    }).length
 
     out[cityId] = {
       cityId,

@@ -1,0 +1,3 @@
+
+Resumo: 258 execuções · 222 ok · 36 observacao-editorial · 0 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.

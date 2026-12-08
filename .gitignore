@@ -5,3 +5,17 @@ dist-server
 public/voz/manifest.json
 public/mobile
 public/perfis-assets.json
+dist-apple
+apple/WebBundles
+apple/Local.xcconfig
+apple/build
+*.ipa
+*.xcarchive
+*.app
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.pem
+*.key

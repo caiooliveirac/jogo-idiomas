@@ -342,7 +342,7 @@ describe('destaque do Guia no núcleo (#615)', () => {
       [{ kind: 'objeto', label: 'Hauptbahnhof', objectId: 'freiburg', objectKind: 'station' }, freiburgMapa.stations![0].at],
       [{ kind: 'objeto', label: 'Encomenda', objectId: 'hug-padaria', objectKind: 'order' }, order.cluePoint.at],
       [{ kind: 'objeto', label: 'Mapa da Klara', objectId: 'klara-mapa-kaufhaus', objectKind: 'discovery' }, disc.sourcePoint.at],
-      [{ kind: 'objeto', label: 'Barquinho', objectId: 'barco', objectKind: 'lostItem' }, g.state.lena],
+      [{ kind: 'objeto', label: 'Barquinho', objectId: 'lena-barco', objectKind: 'atividade' }, npcPos(g, 'lena')],
     ]
     for (const [h, at] of casos) {
       const st = applyGuideHighlight(g, h, { orders: ORDERS, discoveries: DISCOVERIES })
@@ -413,7 +413,7 @@ describe('validador: interface e destaques contra o mundo real (#615)', () => {
       variant('freiburg:t-st', { kind: 'objeto', label: 'Bahnhof', objectId: 'freiburg', objectKind: 'station' }),
       variant('freiburg:t-order', { kind: 'objeto', label: 'Encomenda', objectId: 'hug-padaria', objectKind: 'order' }),
       variant('freiburg:t-disc', { kind: 'objeto', label: 'Klara', objectId: 'klara-mapa-kaufhaus', objectKind: 'discovery' }),
-      variant('freiburg:t-boat', { kind: 'objeto', label: 'Barco', objectId: 'barco', objectKind: 'lostItem' }),
+      variant('freiburg:t-boat', { kind: 'objeto', label: 'Barco', objectId: 'lena-barco', objectKind: 'atividade' }),
     ))).toEqual([])
   })
 
@@ -432,7 +432,7 @@ describe('validador: interface e destaques contra o mundo real (#615)', () => {
     ['desafio inexistente', variant('freiburg:t-f', { kind: 'quest', label: 'x', challengeId: 'nao-existe' }), 'unknown-challenge'],
     ['lugar inexistente', variant('freiburg:t-g', { kind: 'mapa', label: 'x', place: 'Lugar Nenhum' }), 'unknown-place'],
     ['morador inexistente', variant('freiburg:t-h', { kind: 'mapa', label: 'x', npcId: 'fantasma' }), 'unknown-npc'],
-    ['barquinho em cidade sem barquinho', { ...variant('strasbourg:t-i', { kind: 'objeto', label: 'x', objectId: 'b', objectKind: 'lostItem' }), city: 'strasbourg', referral: { place: 'Gare' } }, 'unknown-object'],
+    ['atividade em cidade sem atividade', { ...variant('strasbourg:t-i', { kind: 'objeto', label: 'x', objectId: 'lena-barco', objectKind: 'atividade' }), city: 'strasbourg', referral: { place: 'Gare' } }, 'unknown-object'],
     ['mundo sem encaminhamento', { ...variant('freiburg:t-j', { kind: 'mapa', label: 'x', place: 'Bäckerei Hug' }), referral: undefined }, 'knowledge-referral'],
   ]
   it.each(ruins)('reprova: %s', (_, intent, code) => {

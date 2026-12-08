@@ -217,7 +217,7 @@ describe.each(['lucie', 'bastien', 'horloge-plaque'])('geometria: %s', id => {
   it('âncora não bloqueada, longe da água, rota caminhável e interação por passos sem teleporte', () => {
     const target = (strasbourg.npcs.find(n => n.id === id) ?? strasbourg.spots!.find(s => s.id === id))!.at
     expect(isBlocked(strasbourgMapa, target)).toBe(false)
-    expect(distToPath(target, strasbourgMapa.water)).toBeGreaterThan(1)
+    expect(distToPath(target, strasbourgMapa.water ?? [])).toBeGreaterThan(1)
     expect(walkingRoute(strasbourgMapa, strasbourgMapa.anchors.start, target).at(-1)).toEqual(target)
     const g = fresh()
     // Evita que a aventura inicial interrompa a caminhada a outro destino.
@@ -251,7 +251,7 @@ describe('convivência da praça com caminhadas guiadas (#242)', () => {
     const orderPts = ORDERS.flatMap(o => [o.cluePoint, o.counterPoint, o.returnPoint]).filter(p => p?.cityId === 'strasbourg').map(p => orderPointPosition(p!, strasbourg, strasbourgMapa))
     for (const { id, at } of praca) {
       expect(isBlocked(strasbourgMapa, at), id).toBe(false)
-      expect(distToPath(at, strasbourgMapa.water), id).toBeGreaterThan(1)
+      expect(distToPath(at, strasbourgMapa.water ?? []), id).toBeGreaterThan(1)
       for (const p of [...camillePts, ...fixturePts, ...orderPts]) expect(dist(at, p), `${id} × ${p.x},${p.z}`).toBeGreaterThan(TALK_RADIUS + 1)
       for (const other of [...strasbourg.npcs, ...strasbourg.spots!].filter(o => o.id !== id)) expect(dist(at, other.at), `${id} × ${other.id}`).toBeGreaterThan(TALK_RADIUS + 1)
       // Rotas pedestres entre todos os pares de pontos não passam ao alcance de conversa.

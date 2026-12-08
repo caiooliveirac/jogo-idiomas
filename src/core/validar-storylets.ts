@@ -5,7 +5,9 @@ import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
 import { revEscritas, revSemPalavra } from './rev.ts'
 import { LEVELS, type Choice, type Dialog, type Effect, type FlagCond, type Level } from './types.ts'
-import { isBlocked } from './map.ts'
+import { ancora, isBlocked, trilhaDoMapa } from './map.ts'
+import { atividadesDe, flagsDeAtividades, flagsDoEfeito, nosDeAtividades, npcReal } from './atividades/index.ts'
+import { validarComercio } from './comercio.ts'
 import { clipId } from './clip.ts'
 import { validateChallenge, type QuestDef } from './pedagogia.ts'
 import type { Reward, RpgCatalog } from './rpg.ts'
@@ -19,12 +21,8 @@ import { destinations, type WorldDef } from './world.ts'
 
 export interface WorldIssue { scope: string; code: string; message: string }
 
-const effectFlags: Record<Effect, string[]> = {
-  ajudar: ['ajudando'], ignorar: ['ignorou'], devolvido: ['devolvido', 'amiga_nova'],
-  padaria: ['padaria'], regata: ['venceu', 'perdeu'], fim: [], fechar: [],
-}
-// Estados que só o fluxo físico legado do barco (ou migração v2→v3) pode produzir.
-const boatFlags = ['amiga', 'saudou', 'barco_iniciado', 'falou_lena', 'reabriu', 'pego', 'preso', 'resgate_recompensado', 'reencontro', 'rennen_aberto', 'venceu', 'perdeu', 'rennen:concluido']
+// Flags de efeitos e do fluxo físico vêm das atividades e do comércio declarados pela cidade.
+const effectFlags = (content: WorldDef['cities'][string]['content'], effect: Effect) => flagsDoEfeito(content, effect)
 const positive = (f: string) => f.replace(/^!/, '')
 const clueFlag = (f: string) => f.startsWith('pista:') ? f : `pista:${f}`
 const flagList = (f?: FlagCond): readonly string[] => !f ? [] : typeof f === 'string' ? [f] : f
@@ -44,8 +42,8 @@ export function worldProducedFlags(
     return [id, new Set([
       ...external,
       ...revValidas,
-      ...(content.lostItem ? boatFlags : []),
-      ...(map.water.length > 1 || content.barks[level].lenda || content.eventRewards?.lenda ? ['lenda'] : []),
+      ...flagsDeAtividades(content),
+      ...(content.gatilhosTrilha ?? []).filter(gt => gt.trilhas.some(t => trilhaDoMapa(map, t).length > 1)).map(gt => gt.flag),
     ])]
   }))
   let before = -1
@@ -64,7 +62,7 @@ export function worldProducedFlags(
         if (i.city === cityId && possible(known, i.ifFlag) && i.unlocksClue?.id.startsWith('pista:') && possible(known, i.unlocksClue.ifFlag)) add([i.unlocksClue.id])
       }
       for (const action of professions.actions) {
-        if (action.city !== cityId || !action.npcIds.some(id => id === '*' || content.npcs.some(n => n.id === id) || (id === 'lena' && content.lostItem))) continue
+        if (action.city !== cityId || !action.npcIds.some(id => id === '*' || content.npcs.some(n => n.id === id))) continue
         if (action.ifFlags?.some(f => !possible(known, f))) continue
         if (action.investigation && !action.investigation.clueFlags.some(f => known.has(f))) continue
         add(action.setFlags)
@@ -93,7 +91,7 @@ export function worldProducedFlags(
           if (possible(known, e.if)) entries.push({ node: e.node })
         }
       }
-      if (content.lostItem) for (const node of ['lena_oi', 'lena_volta', 'lena_rennen', 'lena_ende']) entries.push({ node })
+      for (const node of nosDeAtividades(content)) entries.push({ node })
       for (const entry of entries) {
         const reachable = new Set([entry.node])
         for (const id of reachable) for (const c of content.dialog[level]?.[id]?.choices ?? []) {
@@ -106,7 +104,7 @@ export function worldProducedFlags(
           if (c.info) continue
           if (c.next) reachable.add(c.next)
           else if (c.effect) {
-            add(effectFlags[c.effect])
+            add(effectFlags(content, c.effect))
             if (entry.done) add([entry.done])
           }
         }
@@ -172,9 +170,7 @@ export function worldNpcExists(world: WorldDef, cityId: string, npc: string) {
   const city = world.cities[cityId]?.content
   return Boolean(
     city && (
-      city.npcs.some(n => n.id === npc) ||
-      Boolean(city.spots?.some(sp => sp.id === npc)) ||
-      (city.lostItem && npc === 'lena')
+      npcReal(city, npc)
     ),
   )
 }
@@ -229,16 +225,29 @@ export function validateStoryletWorld(
 
   for (const [id, { content: c, map }] of Object.entries(world.cities)) {
     check(c.id === id, id, 'city-id-mismatch', c.id)
+    check(nonempty(c.name) && nonempty(c.lang) && nonempty(c.intro), id, 'city-package-incomplete', 'campos obrigatórios de pacote ausentes (name/lang/intro)')
     check(ids(c.npcs).size === c.npcs.length, id, 'duplicate-npc', 'NPC duplicado')
     const stories = c.storylets ?? [], challenges = c.challenges ?? []
     const storyletNodes = new Set(stories.flatMap(s => [s.entryNode, ...(s.nodes ?? [])]))
     check(ids(stories).size === stories.length, id, 'duplicate-storylet', 'storylet duplicado')
     check(ids(challenges).size === challenges.length, id, 'duplicate-challenge-id', 'desafio duplicado')
     check(map.stations?.length, id, 'city-no-stations', 'estação ausente')
-    for (const p of [map.anchors.start, ...(c.lostItem ? [map.anchors.lena, map.anchors.lenaWait, map.anchors.hug] : []), ...(map.stations ?? []).map(st => st.at)]) {
+    const start = map.anchors?.start
+    const hasStart = Boolean(start && typeof start.x === 'number' && typeof start.z === 'number')
+    check(hasStart, id, 'anchor-start-missing', 'anchors.start ausente no mapa')
+    const pontosDeAtividade = atividadesDe(c).flatMap(({ def }) => [def.anchorInicio, def.anchorEspera, ...(def.ancoraParceira ? [def.ancoraParceira] : [])].map(k => ancora(map, k)).filter((p): p is NonNullable<typeof p> => Boolean(p)))
+    for (const p of [...(hasStart ? [start!] : []), ...pontosDeAtividade, ...(map.stations ?? []).map(st => st.at)]) {
       check(!isBlocked(map, p), id, 'anchor-blocked', JSON.stringify(p))
     }
-    check(nonempty(c.helpers.repeat) && nonempty(c.helpers.slow), id, 'city-no-helpers', 'helpers ausentes')
+    check(nonempty(c.helpers?.repeat) && nonempty(c.helpers?.slow), id, 'city-no-helpers', 'helpers ausentes')
+    for (const msg of validarComercio(c)) issues.push({ scope: id, code: 'comercio-invalido', message: msg })
+    const ativs = atividadesDe(c)
+    for (const { def, rt } of ativs) {
+      for (const msg of rt.validate(def, c, map)) issues.push({ scope: id, code: 'atividade-invalida', message: msg })
+    }
+    for (const a of c.atividades ?? []) {
+      check(ativs.some(x => x.def === a), id, 'atividade-invalida', `atividade ${a.id} com tipo desconhecido ${a.tipo}`)
+    }
     for (const w of c.lexicon) {
       try { new RegExp(w.re, 'iu'); check(nonempty(w.de) && nonempty(w.pt) && nonempty(w.re), id, 'lexicon-incomplete', w.de) }
       catch { check(false, id, 'lexicon-invalid-regex', w.de) }
@@ -266,10 +275,12 @@ export function validateStoryletWorld(
     }
     for (const ev of Object.values(c.eventRewards ?? {})) reward(ev, id)
     for (const level of LEVELS) {
-      const scope = `${id}/${level}`, d = c.dialog[level] ?? {}
+      const scope = `${id}/${level}`, d = c.dialog?.[level] ?? {}
       const keys = Object.keys(d).sort(), safe = safeDialogNodes(d)
-      check(keys.join('|') === Object.keys(c.dialog.A1).sort().join('|'), scope, 'dialog-node-divergence', 'nós diferem de A1')
-      check(nonempty(c.barks[level].wie_bitte?.de) && nonempty(c.barks[level].wie_bitte?.pt), scope, 'city-no-wie-bitte', 'reformulação ausente')
+      const tu = c.tuning?.[level]
+      check(Boolean(tu && typeof tu.marker === 'boolean' && ['sempre', 'toque', 'ajuda'].includes(tu.gloss)), scope, 'city-tuning-incomplete', 'tuning incompleto (gloss/marker)')
+      check(keys.join('|') === Object.keys(c.dialog?.A1 ?? {}).sort().join('|'), scope, 'dialog-node-divergence', 'nós diferem de A1')
+      check(nonempty(c.barks?.[level]?.wie_bitte?.de) && nonempty(c.barks?.[level]?.wie_bitte?.pt), scope, 'city-no-wie-bitte', 'reformulação ausente')
       for (const [key, node] of Object.entries(d)) {
         const where = `${scope}/${key}`
         check(safe.has(key), where, 'node-no-reachable-exit', 'nenhuma saída segura sem skill')
@@ -391,7 +402,7 @@ export function validateStoryletWorld(
         h.objectKind === 'spot' ? content?.spots?.some(sp => sp.id === h.objectId)
           : h.objectKind === 'interior' ? map?.interiors?.some(x => x.id === h.objectId)
             : h.objectKind === 'station' ? map?.stations?.some(st => st.id === h.objectId)
-              : h.objectKind === 'lostItem' ? Boolean(content?.lostItem)
+              : h.objectKind === 'atividade' ? Boolean(content?.atividades?.length && (h.objectId === 'atividade' || content.atividades.some(a => a.id === h.objectId)))
                 : h.objectKind === 'order' ? (objects.orders ? objects.orders.some(o => o.id === h.objectId) : nonempty(h.objectId))
                   : h.objectKind === 'discovery' ? (objects.discoveries ? objects.discoveries.some(d => d.id === h.objectId) : nonempty(h.objectId)) : false
       check(exists, scope, 'unknown-object', `${city}/${h.objectKind}:${h.objectId}`)

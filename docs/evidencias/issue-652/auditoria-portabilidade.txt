@@ -1,0 +1,23 @@
+=== Auditoria de portabilidade — issue #652 (t5 da #613 / #8) ===
+Data: 2026-12-07T20:53:37-03:00
+
+1. Termos proibidos em src/core (exceto save-legado.ts e conversa/idiomas/), src/render, src/ui, src/main.ts:
+(0 ocorrências)
+
+2. Aliases @deprecated em src/core/{types,map,game,interiores,storylets}.ts e src/ui/hud.ts:
+(0 ocorrências)
+
+3. src/ui/cidade-compat.ts existe?
+NÃO (removido)
+
+4. Linhas 'de:' removidas em src/content/ desde merge-base ca85a47:
+(0 falas alteradas)
+
+5. Diff em Kyoto/Xi'an/Cairo desde merge-base ca85a47:
+ src/content/cairo-mapa.ts | 20 +++++++++++++++-----
+ src/content/cairo.ts      | 18 +++++++++++++++---
+ src/content/kyoto-mapa.ts | 19 +++++++++++++------
+ src/content/kyoto.ts      | 18 +++++++++++++++---
+ src/content/xian-mapa.ts  | 19 +++++++++++++------
+ src/content/xian.ts       | 17 ++++++++++++++---
+ 6 files changed, 85 insertions(+), 26 deletions(-)

@@ -1,6 +1,6 @@
 // Teclas e botões das ações do herói: correr, pular, rolar, gestos, bicicleta e jeito de andar.
 // Só liga entrada ao núcleo (src/core/acao.ts); a pose fica na cena. Regras: skill `jogo-movimento`.
-import { walkTo, type Game } from '../core/game.ts'
+import { faseExploravel, walkTo, type Game } from '../core/game.ts'
 import { iniciarAcao, moveu, sentar, novaAcao, passoAcao, ritmoAcao, alternarBicicleta, type Acao } from '../core/acao.ts'
 import { moveToward } from '../core/map.ts'
 import { assentoPerto, assentos, comoSentar, type Assento } from '../core/assentos.ts'
@@ -9,8 +9,9 @@ import { campainha, somBicicleta } from './som-bicicleta.ts'
 import type { View } from '../render/scene.ts'
 import { estilosAndar, gestosHeroi } from '../content/elenco.ts'
 import type { Gesto } from '../core/comportamento.ts'
+import { armazenamentoDaSessao, gravarDadoLocal, valorValido } from './dados-locais.ts'
 
-const ESTILO = 'jogo-idiomas:estiloAndar'
+const ESTILO = 'jogo-idiomas:estiloAndar' as const
 
 export interface AcoesHeroi {
   /** tecla apertada: devolve true se virou ação (para o main não usar de novo) */
@@ -23,17 +24,18 @@ export interface AcoesHeroi {
   pilotando(): boolean
 }
 
-export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean): AcoesHeroi {
+export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean, bot = false): AcoesHeroi {
   const ac = view.acaoHeroi.estado
-  try { ac.estiloAndar = Number(localStorage.getItem(ESTILO)) || 0 } catch { /* sem armazenamento */ }
+  const st = armazenamentoDaSessao(bot, () => localStorage)
+  try { const raw = st?.getItem(ESTILO); if (valorValido(ESTILO, raw)) ac.estiloAndar = Number(raw) % estilosAndar.length } catch { /* sem armazenamento */ }
   let correrToque = false
   let alvo: { x: number; z: number } | null = null, ultimoFreio = 0
-  const pode = (g: Game) => livre() && !g.state.interior && (g.state.phase === 'explorar' || g.state.phase === 'regata')
+  const pode = (g: Game) => livre() && !g.state.interior && faseExploravel(g.state.phase)
   const tentar = (g: Game, a: Acao, gesto?: Gesto) =>
     pode(g) && iniciarAcao(ac, a, g.state.t, gesto, view.duracaoGesto(gesto ?? (a === 'pular' ? 'pular' : 'rolar')))
   const trocarEstilo = () => {
     ac.estiloAndar = (ac.estiloAndar + 1) % estilosAndar.length
-    try { localStorage.setItem(ESTILO, String(ac.estiloAndar)) } catch { /* ok */ }
+    if (st) gravarDadoLocal(st, ESTILO, String(ac.estiloAndar))
     rotular()
   }
 
@@ -179,7 +181,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
           if (!c) s.target = s.route.shift() ?? null
         }
         c ??= { acelerar: 0, frear: ac.pedal.v > 0 ? 0.15 : 0, virar: 0 }
-        if (s.phase !== 'explorar' && s.phase !== 'regata') c = { acelerar: 0, frear: 1, virar: 0 }
+        if (!faseExploravel(s.phase)) c = { acelerar: 0, frear: 1, virar: 0 }
         ultimoFreio = c.frear
         passoPedal(ac.pedal, c, dt, (d, dir) => {
           const p = s.player, np = moveToward(g.map, p, { x: p.x + dir.x * 10, z: p.z + dir.z * 10 }, d)

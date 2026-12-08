@@ -26,7 +26,10 @@
     "servidor": "vite build -c server/vite.config.ts && node dist-server/conversa.mjs",
     "metas": "node scripts/metas.mjs",
     "vozes": "node scripts/vozes.mjs",
-    "zonas": "node scripts/zonas.mjs"
+    "zonas": "node scripts/zonas.mjs",
+    "apple:xcodeproj": "node scripts/empacotar-apple.mjs --xcodeproj",
+    "apple:pacote": "node scripts/empacotar-apple.mjs",
+    "apple:validar": "node scripts/validar-offline-apple.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

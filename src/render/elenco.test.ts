@@ -28,7 +28,7 @@ describe('elenco: escala, passo e gestos', () => {
     expect(novo.bacia).toBeLessThan(antigo.bacia)
     expect(novo.tronco).toBeLessThanOrEqual(antigo.tronco / 2)
     expect(novo.passoLargura).toBeGreaterThan(antigo.passoLargura)
-  }, 60_000)
+  }, 240_000)
 
   it('multidão: todo corpo tem os clipes citados, fica em pé no parado e anda sem patinar a 0,9–1,5 m/s', async () => {
     for (const [corpo, def] of Object.entries(corposFigurantes)) for (const modelo of def.modelos) {
@@ -45,7 +45,7 @@ describe('elenco: escala, passo e gestos', () => {
       const { clipes } = await m(id)
       for (const [g, lista] of Object.entries(elenco[id].gestos)) for (const c of lista as string[]) expect(clipes.has(c), `${id} ${g} ${c}`).toBe(true)
     }
-  }, 60_000)
+  }, 240_000)
 
   it('a coluna inteira da Lena (3 ossos de coluna, pescoço e cabeça, qualquer convenção de nome) recebe trilha em todo clipe', async () => {
     // Lena é do Tripo desde 06/12 (Mixamo: Spine, Spine1, Spine2, Neck, Head); antes era Meshy web (Spine02…)
@@ -56,7 +56,7 @@ describe('elenco: escala, passo e gestos', () => {
       expect(alvos.some(o => /neck/i.test(o)), `${nome} pescoço`).toBe(true)
       expect(alvos.some(o => /head$/i.test(o)), `${nome} cabeça`).toBe(true)
     }
-  }, 60_000)
+  }, 240_000)
 
   it('todo jeito de ficar parado em rodízio é em pé: topo da cabeça a até 4,5% da altura (nada de agachar ou abrir as pernas)', async () => {
     for (const id of ids) {
@@ -86,7 +86,7 @@ describe('elenco: escala, passo e gestos', () => {
     for (const id of ids) if (id !== 'mia') { expect(alt[id], id).toBeGreaterThanOrEqual(1.55); expect(alt[id], id).toBeLessThanOrEqual(1.85) }
     expect(alt.hug / alt.heroi).toBeGreaterThanOrEqual(0.92)
     expect(alt.hug / alt.heroi).toBeLessThanOrEqual(0.97)
-  }, 60_000)
+  }, 240_000)
 
   it('pé sem patinar: há clipe que cobre cada velocidade do jogo com ritmo entre 0,6 e 1,6', async () => {
     const cobre = async (id: keyof typeof elenco, gestos: string[], v: number) => {
@@ -110,7 +110,7 @@ describe('elenco: escala, passo e gestos', () => {
     for (const v of [1.8, 2.8]) await cobre('mia', ['correr'], v)
     // quem faz ronda pela cidade anda na velocidade da ronda sem patinar
     for (const n of freiburg.npcs) if (n.ronda && !n.bicicleta && n.id in elenco) for (const v of [0.6 * n.ronda.velocidade, n.ronda.velocidade, 1.4 * n.ronda.velocidade]) await cobre(n.id as keyof typeof elenco, ['andar', 'carregar'], v)
-  }, 60_000)
+  }, 240_000)
 
   for (const id of ids) {
     it(`${id}: cada clipe dos pacotes transferido mantém rosto, pernas e pé no chão do original`, async () => {

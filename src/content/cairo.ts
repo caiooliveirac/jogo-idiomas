@@ -27,6 +27,18 @@ export const cairo: CityContent = {
   id: 'cairo',
   name: "Cairo · Shari' al-Muizz",
   lang: 'arz',
+  // Pacote de cidade (#620): metadados fiéis ao que já existe, sem conteúdo novo.
+  pacote: {
+    idioma: { nomeIdioma: 'árabe egípcio', escrita: 'arabe', direcao: 'rtl', subtituloInicio: 'Uma manhã no Cairo, em árabe egípcio.' },
+    marcos: [
+      { nome: 'مجموعة قلاوون · Complexo de Qalawun', at: { x: -14, z: -20 } },
+      { nome: 'سبيل وكتاب كتخدا · Sabil-Kuttab de Katkhuda', at: { x: 8, z: -44 } },
+      { nome: 'قهوة عم سيد · ahwa do ʿAmm Sayyid', at: { x: -8.5, z: 4 } },
+      { nome: 'قوس · arco da al-Muizz', at: { x: 0, z: -52 } },
+    ],
+    conexoes: { ligacoes: ['freiburg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_cairo.jpg'],
+  },
   intro: "Cairo! Agora a língua é o árabe egípcio, escrito da direita para a esquerda. Você está na Shari' al-Muizz, a rua velha dos sultões: ao norte, o Complexo de Qalawun e o sabil-kuttab de Katkhuda. O Ḥasan está na calçada e o pai dele, o ʿAmm Sayyid, serve chá na porta da ahwa (o café).",
   npcs: [
     // Ordem = ordem do robô: o Ḥasan apresenta; o Sayyid fecha o dia com o chá da ahwa (effect 'fim').
@@ -58,9 +70,9 @@ export const cairo: CityContent = {
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   // Sem \b: em árabe o artigo e as partículas (ال، و، بـ) colam na palavra.
   lexicon: [

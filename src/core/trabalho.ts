@@ -1,5 +1,5 @@
 // Rotina de quem trabalha no balcão (ex.: Frau Hug): para numa ponta, anda até a outra, para de novo.
-// Função pura do relógio de trabalho (`hugWork`), que não corre durante o diálogo: por isso ela não salta
+// Função pura do relógio de trabalho (`state.workClock`), que não corre durante o diálogo: por isso ela não salta
 // de posição ao abrir nem ao fechar a conversa.
 import type { Vec } from './types.ts'
 

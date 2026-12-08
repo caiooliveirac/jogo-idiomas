@@ -68,4 +68,16 @@ describe('perfis-bridge (#689)', () => {
     expect(resolverUrlTextura('agua_normal1.jpg', { perfil: 'mobile', base: '/jogo/' })).toBe('/jogo/texturas/agua_normal1.jpg')
     expect(resolverUrlTextura('chao_2k.jpg', { perfil: 'desktop', base: '/jogo/' })).toBe('/jogo/texturas/chao_2k.jpg')
   })
+
+  it('app Apple (#657): macOS em janela pequena segue desktop (2K) e iOS segue mobile; ?perfil= continua vencendo', () => {
+    vi.stubGlobal('window', { matchMedia: () => ({ matches: false }), innerWidth: 600, innerHeight: 500 })
+    vi.stubGlobal('__JOGO_APP__', { plataforma: 'macos', perfil: 'desktop' })
+    expect(selecionarPerfilAssets('')).toBe('desktop')
+    expect(selecionarPerfilAssets('?perfil=mobile')).toBe('mobile')
+
+    desktop()
+    vi.stubGlobal('__JOGO_APP__', { plataforma: 'ios', perfil: 'leve' })
+    expect(selecionarPerfilAssets('')).toBe('mobile')
+    expect(selecionarPerfilAssets('?perfil=desktop')).toBe('desktop')
+  })
 })

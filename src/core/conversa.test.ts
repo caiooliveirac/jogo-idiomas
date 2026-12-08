@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import { aceitarConvite, encerrarConversa, newGame, step, type Game } from './game.ts'
+import { aceitarConvite, encerrarConversa, newGame, npcPos, step, type Game } from './game.ts'
 
 const jogo = (convite = true) => newGame(freiburg, freiburgMapa, 'A2', { now: Date.UTC(2026, 11, 7, 10), convite }, rpg)
 const sommer = freiburg.npcs.find(n => n.id === 'sommer')!
@@ -54,8 +54,8 @@ describe('conversa por convite (o jogador decide)', () => {
 
   it('sair da Lena na fuga do barco desfaz o "já conversou": o convite dela volta', () => {
     const g = jogo()
-    g.state.player = { ...g.state.lena }
-    for (let i = 0; i < 80 && !g.state.convite; i++) { g.state.player = { ...g.state.lena }; step(g, 0.1) }
+    g.state.player = { ...npcPos(g, 'lena') }
+    for (let i = 0; i < 80 && !g.state.convite; i++) { g.state.player = { ...npcPos(g, 'lena') }; step(g, 0.1) }
     expect(g.state.convite?.quem).toBe('lena')
     aceitarConvite(g)
     expect(g.state.flags).toContain('falou_lena')

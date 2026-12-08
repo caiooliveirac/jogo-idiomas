@@ -7,7 +7,8 @@
 import { casario, frenteDa, type Vaga } from './casario.ts'
 import { wallHeight } from './escala.ts'
 import { pavilhoes } from './estacoes.ts'
-import { dist, type Box, type MapData, type Prop } from './map.ts'
+import { ancora, dist, trilhaDoMapa, type Box, type MapData, type Prop } from './map.ts'
+import { orientacaoInicial } from './pacote-cidade.ts'
 import type { CityContent, NpcDef, Vec } from './types.ts'
 
 export type OndaCarga = 'inicial' | 'corredor' | 'resto'
@@ -42,9 +43,7 @@ export interface OpcoesOndasCarga {
   margemCorredorPonta?: number
   /** Modelos do herói (incluídos automaticamente em `modelosPorOnda.inicial`). */
   modelosHeroi?: readonly string[]
-  /** Modelos/clipes da Lena quando `city.lostItem` está ativo. */
-  modelosLena?: readonly string[]
-  /** Resolve modelos/clipes de um NPC (padrão: `[npc.modelo]`). */
+  /** Resolve modelos/clipes de um NPC (padrão: `[npc.modelo, npc.objetoMao]`). */
   resolverModelosNpc?: (npc: NpcDef) => readonly string[]
   /** Resolve modelo `.glb` opcional de uma estação pelo `id`. */
   resolverModeloEstacao?: (estacaoId: string) => string | undefined
@@ -147,24 +146,27 @@ function pontosDeAmostra(ref: Vec, area: AreaRetangular, frente?: '+x' | '-x' | 
   ]
 }
 
-/** Constrói os segmentos genéricos do corredor principal (`hug → lena` + trecho de `map.water` junto a `hug`). */
-function segmentosCorredor(map: MapData): [Vec, Vec][] {
-  const { hug, lena } = map.anchors
+/** Constrói os segmentos genéricos do corredor principal (`foco → atividade/destino` + trecho de trilha d'água junto ao foco). */
+function segmentosCorredor(map: MapData, city: CityContent, foco: Vec): [Vec, Vec][] {
   const segs: [Vec, Vec][] = []
-  if (dist(hug, lena) > 2) segs.push([hug, lena])
-  if (map.water.length >= 2) {
-    for (let i = 1; i < map.water.length; i++) {
-      const a = map.water[i - 1]
-      const b = map.water[i]
+  const ativ = city.atividades?.[0]
+  const destino = (ativ ? ancora(map, ativ.anchorInicio) : undefined) ?? ancora(map, 'lena')
+  if (destino && dist(foco, destino) > 2) segs.push([foco, destino])
+  const agua = ativ?.trilhaPrincipal ? trilhaDoMapa(map, ativ.trilhaPrincipal) : (map.water ?? [])
+  if (agua.length >= 2) {
+    for (let i = 1; i < agua.length; i++) {
+      const a = agua[i - 1]
+      const b = agua[i]
       const vx = b.x - a.x
       const vz = b.z - a.z
       const L2 = vx * vx + vz * vz
       if (L2 < 1e-4) continue
-      const tH = Math.max(0, Math.min(1, ((hug.x - a.x) * vx + (hug.z - a.z) * vz) / L2))
+      const tH = Math.max(0, Math.min(1, ((foco.x - a.x) * vx + (foco.z - a.z) * vz) / L2))
       const projH = { x: a.x + vx * tH, z: a.z + vz * tH }
-      if (dist(hug, projH) <= 15) {
-        const tL = Math.max(0, Math.min(1, ((lena.x - a.x) * vx + (lena.z - a.z) * vz) / L2))
-        const ponta = tL >= tH ? b : a
+      if (dist(foco, projH) <= 15) {
+        const ponta = destino
+          ? (Math.max(0, Math.min(1, ((destino.x - a.x) * vx + (destino.z - a.z) * vz) / L2)) >= tH ? b : a)
+          : (dist(projH, b) >= dist(projH, a) ? b : a)
         if (dist(projH, ponta) > 1) segs.push([projH, ponta])
       }
     }
@@ -174,7 +176,7 @@ function segmentosCorredor(map: MapData): [Vec, Vec][] {
 
 /**
  * Classifica deterministicamente todos os ativos espaciais de uma cidade em `'inicial' | 'corredor' | 'resto'`
- * a partir da geometria do mapa (`start`, direção para `hug`, oclusão por prédios sólidos e corredor `hug → water/lena`).
+ * a partir da geometria do mapa (`start`, direção inicial, oclusão por prédios sólidos e corredor principal).
  */
 export function planejarOndasCidade(
   map: MapData,
@@ -194,11 +196,12 @@ export function planejarOndasCidade(
   const pequeno = Boolean(opcoes.forcarTudoInicial) || maiorLado <= raioMapaPequeno
 
   const start = anchors.start
-  const hug = anchors.hug
-  const hx = hug.x - start.x
-  const hz = hug.z - start.z
-  const distHug = Math.hypot(hx, hz)
-  const frenteInicial: Vec = distHug > 1e-3 ? { x: hx / distHug, z: hz / distHug } : { x: 0, z: -1 }
+  const focoExplicito = anchors.lookAt ?? anchors.hug
+  const foco = focoExplicito ?? orientacaoInicial(map, city).alvo
+  const hx = foco.x - start.x
+  const hz = foco.z - start.z
+  const distFoco = Math.hypot(hx, hz)
+  const frenteInicial: Vec = distFoco > 1e-3 ? { x: hx / distFoco, z: hz / distFoco } : { x: 0, z: -1 }
 
   const oclusores = map.boxes.filter(b => !NAO_OCLUI.has(b.kind) && wallHeight(b) >= 4)
   const ocluido = (a: Vec, b: Vec, ignorar?: Box): boolean => {
@@ -209,7 +212,7 @@ export function planejarOndasCidade(
     return false
   }
 
-  const segs = segmentosCorredor(map)
+  const segs = segmentosCorredor(map, city, foco)
   const distCorredorVisivel = (pts: Vec[], ignorar?: Box): number => {
     let melhor = Infinity
     for (const p of pts) {
@@ -231,7 +234,7 @@ export function planejarOndasCidade(
     return melhor
   }
 
-  const hugVisivelDoInicio = distHug <= 42 && !ocluido(start, hug)
+  const focoVisivelDoInicio = Boolean(focoExplicito) && distFoco <= 42 && !ocluido(start, foco)
 
   const classificar = (alvo: {
     pos: Vec
@@ -253,14 +256,14 @@ export function planejarOndasCidade(
       if (fwd > 0 && d <= raioInicialFrente && ang <= anguloConeInicialGraus && !ocl) return 'inicial'
       if (alvo.monumental && fwd > 0 && d <= raioMonumental && ang <= 60 && !ocl) return 'inicial'
     }
-    if (hugVisivelDoInicio) {
-      const ptsHug = alvo.area ? pontosDeAmostra(hug, alvo.area, alvo.frenteCasario) : [alvo.pos]
-      const raioHug = alvo.area ? 5 : 3.5
-      for (const p of ptsHug) {
-        if (dist(p, hug) <= raioHug && !ocluido(hug, p, alvo.box)) return 'inicial'
+    if (focoVisivelDoInicio) {
+      const ptsFoco = alvo.area ? pontosDeAmostra(foco, alvo.area, alvo.frenteCasario) : [alvo.pos]
+      const raioFoco = alvo.area ? 5 : 3.5
+      for (const p of ptsFoco) {
+        if (dist(p, foco) <= raioFoco && !ocluido(foco, p, alvo.box)) return 'inicial'
       }
     }
-    const ptsCorredor = alvo.area ? pontosDeAmostra(hug, alvo.area, alvo.frenteCasario) : [alvo.pos]
+    const ptsCorredor = alvo.area ? pontosDeAmostra(foco, alvo.area, alvo.frenteCasario) : [alvo.pos]
     if (distCorredorVisivel(ptsCorredor, alvo.box) <= margemCorredorLateral) return 'corredor'
     return 'resto'
   }
@@ -287,7 +290,7 @@ export function planejarOndasCidade(
     for (const m of item.modelos) modelosPorOnda[item.onda].add(m)
   }
 
-  // 1) Marcos (boxes com .glb) e props especiais de padaria (Bäckerei Hug)
+  // 1) Marcos (boxes com .glb) e props especiais de vitrine de padaria (`detalheFachada === 'padaria-vitrine'`)
   for (const b of map.boxes) {
     if (b.modelo) {
       const a = b.modelo.area ?? b
@@ -308,7 +311,7 @@ export function planejarOndasCidade(
         texturas: [],
       })
     }
-    if (b.name === 'Bäckerei Hug') {
+    if (b.detalheFachada === 'padaria-vitrine') {
       const onda = classificar({ pos: { x: b.x, z: b.z }, area: b, box: b })
       hugProps.set(b, onda)
       registrar({
@@ -411,7 +414,7 @@ export function planejarOndasCidade(
     npc.set(n.id, onda)
     const modelos = opcoes.resolverModelosNpc
       ? [...opcoes.resolverModelosNpc(n)]
-      : [n.modelo, ...(n.modelo === 'frau_hug' ? ['hug_brezel'] : [])]
+      : [n.modelo, ...(n.objetoMao ? [n.objetoMao] : [])]
     registrar({
       id: `npc:${n.id}`,
       tipo: 'npc',
@@ -422,20 +425,9 @@ export function planejarOndasCidade(
     })
   }
 
-  // 8) Lena (quando a cidade tem lostItem — ex.: Freiburg)
-  let lena: OndaCarga | null = null
-  if (city.lostItem) {
-    lena = classificar({ pos: anchors.lena })
-    const modelosLena = opcoes.modelosLena ? [...opcoes.modelosLena] : ['lena']
-    registrar({
-      id: 'npc:lena',
-      tipo: 'lena',
-      onda: lena,
-      pos: anchors.lena,
-      modelos: modelosLena,
-      texturas: [],
-    })
-  }
+  // Onda do NPC conduzido por atividade (quando presente no pacote da cidade, ex.: Lena em Freiburg).
+  const ativPrincipal = city.atividades?.[0]
+  const lena: OndaCarga | null = (ativPrincipal ? npc.get(ativPrincipal.npcId) : undefined) ?? npc.get('lena') ?? null
 
   return {
     pequeno,

@@ -187,9 +187,9 @@ describe('expansão de Freiburg em JSON (freiburg-mundo.json · regras 1, 2, 4 e
       }
     }
 
-    // 8 NPCs interativos simultâneos em Freiburg (Lena via lostItem + 7 em npcs)
+    // NPCs interativos simultâneos em Freiburg (Lena via atividade + moradores interativos em npcs)
     const interactive = freiburg.npcs.filter(n => npcIsInteractive(freiburg, n))
-    const totalOptions = interactive.length + (freiburg.lostItem ? 1 : 0)
+    const totalOptions = interactive.length + (freiburg.atividades?.length ?? 0)
     expect(totalOptions).toBeGreaterThanOrEqual(7)
     expect(interactive.map(n => n.id)).toEqual(
       expect.arrayContaining(['hug', 'jonas', 'hanna', 'opa', 'klara', 'lukas', 'weber']),

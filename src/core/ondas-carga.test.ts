@@ -11,13 +11,12 @@ import { candidatasIncrementais, planejarOndasCidade, priorizarPendentes, type I
 function opcoesComElenco() {
   return {
     modelosHeroi: [elenco.heroi.modelo, ...elenco.heroi.clipes],
-    modelosLena: [elenco.lena.modelo, ...elenco.lena.clipes],
     resolverModeloEstacao: (id: string) => ESTACOES_VISUAIS[id]?.modelo,
     resolverModelosNpc: (n: CityContent['npcs'][number]) => {
       if (!n.modelo) return []
       const papel: Papel | undefined = (elenco as Record<string, Papel>)[n.id] ?? Object.values(elenco).find(e => e.modelo === n.modelo)
       const out = [papel?.modelo ?? n.modelo, ...(papel?.clipes ?? [])]
-      if (n.modelo === 'frau_hug') out.push('hug_brezel')
+      if (n.objetoMao) out.push(n.objetoMao)
       return out
     },
   }
@@ -125,14 +124,17 @@ describe('ondas-carga: planejamento espacial determinístico e portável', () =>
       water: [{ x: -5, z: 8 }, { x: 5, z: 8 }],
       branchOk: [],
       branchWrong: [],
-      anchors: { start: { x: 0, z: 6 }, hug: { x: 0, z: -4 }, lena: { x: 2, z: 6 }, lenaWait: { x: 2, z: 6 }, decoys: [], clumps: [] },
+      anchors: { start: { x: 0, z: 6 }, lookAt: { x: 0, z: -4 }, hug: { x: 0, z: -4 }, lena: { x: 2, z: 6 } },
       labels: [],
       stations: [{ id: 'kyoto', at: { x: 12, z: 12 }, label: '京都駅' }],
     }
     const cityPequena: CityContent = {
       ...freiburg,
       id: 'teste-curto',
-      npcs: [{ id: 'hug', who: 'hug', at: { x: 0, z: -4 }, color: '#b5702f', modelo: 'frau_hug' }],
+      npcs: [
+        { id: 'hug', who: 'hug', at: { x: 0, z: -4 }, color: '#b5702f', modelo: 'frau_hug', objetoMao: 'hug_brezel' },
+        freiburg.npcs.find(n => n.id === 'lena')!,
+      ],
     }
     const plano = planejarOndasCidade(mapaPequeno, cityPequena, opcoesComElenco())
     expect(plano.pequeno).toBe(true)
@@ -140,6 +142,24 @@ describe('ondas-carga: planejamento espacial determinístico e portável', () =>
     expect(plano.porOnda.resto).toHaveLength(0)
     expect(plano.porOnda.inicial.length).toBe(plano.itens.length)
     expect(plano.lena).toBe('inicial')
+    expect(plano.npc.get('lena')).toBe('inicial')
+  })
+
+  it('cidade sintética só com anchors.start (sem water/lookAt/atividades) planeja ondas sem erro', () => {
+    const mapaMinimo: MapData = {
+      bounds: { minX: -12, maxX: 12, minZ: -12, maxZ: 12 },
+      ground: '#cdbb9c',
+      boxes: [],
+      props: [],
+      anchors: { start: { x: 0, z: 0 } },
+      labels: [],
+    }
+    const cidadeMinima: CityContent = { ...freiburg, id: 'sintetica', atividades: undefined, npcs: [] }
+    const plano = planejarOndasCidade(mapaMinimo, cidadeMinima, opcoesComElenco())
+    expect(plano.pequeno).toBe(true)
+    expect(plano.lena).toBeNull()
+    expect(Number.isFinite(plano.frenteInicial.x)).toBe(true)
+    expect(Number.isFinite(plano.frenteInicial.z)).toBe(true)
   })
 
   it('priorizarPendentes antecipa itens à frente no corredor e fura a fila para itens de resto quando o jogador se aproxima', () => {

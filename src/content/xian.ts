@@ -25,6 +25,17 @@ export const xian: CityContent = {
   id: 'xian',
   name: "Xi'an · Beiyuanmen",
   lang: 'zh',
+  // Pacote de cidade (#620): metadados fiéis ao que já existe, sem conteúdo novo.
+  pacote: {
+    idioma: { nomeIdioma: 'mandarim', escrita: 'hanzi', direcao: 'ltr', subtituloInicio: "Uma manhã perto da Torre do Tambor, em mandarim." },
+    marcos: [
+      { nome: '鼓楼 · Torre do Tambor', at: { x: 0, z: -30 } },
+      { nome: '化觉巷 省心楼 · Grande Mesquita', at: { x: -24, z: -8 } },
+      { nome: '老马泡馍馆 · Loja de Paomo', at: { x: 8.5, z: 4.5 } },
+    ],
+    conexoes: { ligacoes: ['freiburg'] },
+    recursos: ['public/modelos/', 'public/voz/', 'public/texturas/chao_xian.jpg'],
+  },
   intro: "Xi'an! Agora a língua é mandarim. Você desce na estação, no sul da rua Beiyuanmen, no bairro muçulmano. A Xiǎo Yún está na rua; o avô dela, o Lǎo Mǎ, serve 羊肉泡馍 na loja de paomo. Lá no fim, a Torre do Tambor.",
   npcs: [
     { id: 'xiaoyun', who: 'xiaoyun', curriculo: ['zh.can.cumprimentar', 'zh.can.apresentar-se', 'zh.can.perguntar-caminho', 'zh.can.falar-da-familia'], at: { x: -2.2, z: 21 }, node: 'xiaoyun_beiyuanmen', done: 'xiaoyun:beiyuanmen', color: '#8f3b32', modelo: 'fig_turista' },
@@ -56,9 +67,9 @@ export const xian: CityContent = {
   dialog: { A1: { ...BEIYUANMEN.A1, ...PAOMO.A1, ...ROUJIAMO.A1, ...PIYING.A1, ...GULOU.A1, ...YAODIAN.A1, ...CHUZUCHE.A1, ...DAGU.A1, ...SHOUJI.A1, ...KUAIDI.A1, ...JIAREN.A1, ...MEITIAN.A1, ...ZHONGLOU.A1, ...BANGMANG.A1 }, A2: { ...BEIYUANMEN.A2, ...PAOMO.A2, ...ROUJIAMO.A2, ...PIYING.A2, ...GULOU.A2, ...YAODIAN.A2, ...CHUZUCHE.A2, ...DAGU.A2, ...SHOUJI.A2, ...KUAIDI.A2, ...JIAREN.A2, ...MEITIAN.A2, ...ZHONGLOU.A2, ...BANGMANG.A2 }, B1: { ...BEIYUANMEN.B1, ...PAOMO.B1, ...ROUJIAMO.B1, ...PIYING.B1, ...GULOU.B1, ...YAODIAN.B1, ...CHUZUCHE.B1, ...DAGU.B1, ...SHOUJI.B1, ...KUAIDI.B1, ...JIAREN.B1, ...MEITIAN.B1, ...ZHONGLOU.B1, ...BANGMANG.B1 } },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
-    A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-    A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-    B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+    A1: { marker: true, gloss: 'sempre' },
+    A2: { marker: false, gloss: 'toque' },
+    B1: { marker: false, gloss: 'ajuda' },
   },
   // Sem \b: em mandarim não há fronteira de palavra para a regex.
   lexicon: [

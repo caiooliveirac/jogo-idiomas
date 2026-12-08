@@ -13,7 +13,7 @@ import {
   type IndicePerfisAssets,
   type PerfilAssets,
 } from '../core/perfis-assets.ts'
-import { ehCelular } from './gpu.ts'
+import { ehCelular, perfilDoApp } from './gpu.ts'
 
 export type { IndicePerfisAssets, PerfilAssets }
 
@@ -44,18 +44,22 @@ export function obterIndicePerfisAssets(): IndicePerfisAssets {
 
 /**
  * Perfil de ativos (`'mobile' | 'desktop'`) decidido antes de qualquer pedido de rede.
- * Precedência: override de teste → `?perfil=mobile|desktop` → `?leve=1|0` → `celular` explícito → `ehCelular()`.
+ * Precedência: override de teste → `?perfil=mobile|desktop` → `?leve=1|0` → `celular` explícito →
+ * app Apple (`__JOGO_APP__`: Mac desktop / iPhone leve) → `ehCelular()`.
  * Sem argumentos lê a página e memoriza a decisão (a variante não troca no meio da sessão).
  */
 export function selecionarPerfilAssets(busca?: string, celular?: boolean): PerfilAssets {
   if (perfilOverrideTeste) return perfilOverrideTeste
-  if (busca !== undefined || celular !== undefined) return selecionarNucleo({ busca: busca ?? '', ehCelular: celular ?? ehCelular() })
-  // consulta da página (render, main.ts): decide uma vez por URL e não muda com o tamanho da janela
+  const app = perfilDoApp()
+  const celularEfetivo = () => celular ?? (app === 'leve' ? true : app === 'desktop' ? false : ehCelular())
+  if (busca !== undefined || celular !== undefined) return selecionarNucleo({ busca: busca ?? '', ehCelular: celularEfetivo() })
+  // consulta da página (render, main.ts): decide uma vez por URL/app e não muda com o tamanho da janela
   const daPagina = typeof location !== 'undefined' ? location.search : ''
-  let perfil = perfilDaPagina.get(daPagina)
+  const chave = `${daPagina}|${app ?? ''}`
+  let perfil = perfilDaPagina.get(chave)
   if (!perfil) {
-    perfil = selecionarNucleo({ busca: daPagina, ehCelular: ehCelular() })
-    perfilDaPagina.set(daPagina, perfil)
+    perfil = selecionarNucleo({ busca: daPagina, ehCelular: celularEfetivo() })
+    perfilDaPagina.set(chave, perfil)
   }
   return perfil
 }

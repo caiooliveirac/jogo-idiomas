@@ -16,7 +16,7 @@ export function ehCelular(): boolean {
  * Motivo (07/12): 115 das 128 texturas dos modelos são 2048² e só Freiburg pedia ~1,3 GB de memória de vídeo;
  * o celular derrubava o WebGL ou desistia dos modelos e ficava o greybox com bonecos simples.
  */
-export function perfilLeve(busca: string = typeof location !== 'undefined' ? location.search : ''): boolean {
+export function perfilLeve(busca: string = typeof location !== 'undefined' ? location.search : '', app: unknown = perfilDoApp()): boolean {
   const params = new URLSearchParams(busca)
   const perfil = params.get('perfil')?.toLowerCase()
   if (perfil === 'mobile' || perfil === 'celular' || perfil === 'leve') return true
@@ -24,7 +24,20 @@ export function perfilLeve(busca: string = typeof location !== 'undefined' ? loc
   const v = params.get('leve')
   if (v === '1') return true
   if (v === '0') return false
+  // App Apple (#657): o perfil vem do wrapper. Mac em janela pequena continua desktop; iPhone é sempre leve.
+  if (app === 'leve') return true
+  if (app === 'desktop') return false
   return ehCelular()
+}
+
+/** Perfil declarado pelo app nativo em `window.__JOGO_APP__` (`'desktop' | 'leve'`); na web, `undefined`. */
+export function perfilDoApp(alvo: unknown = typeof globalThis !== 'undefined' ? globalThis : undefined): 'desktop' | 'leve' | undefined {
+  try {
+    const app = (alvo as { __JOGO_APP__?: { perfil?: unknown; plataforma?: unknown } } | undefined)?.__JOGO_APP__
+    if (!app || typeof app !== 'object') return undefined
+    if (app.perfil === 'leve' || app.perfil === 'desktop') return app.perfil
+    return app.plataforma === 'ios' ? 'leve' : app.plataforma === 'macos' ? 'desktop' : undefined
+  } catch { return undefined }
 }
 
 /** Lado máximo das texturas no perfil leve. */

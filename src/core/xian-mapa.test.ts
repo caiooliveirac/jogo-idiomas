@@ -31,7 +31,7 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 15000)', () => {
     expect(md.ambiente).toBe(3) // lote xian-ambiente-3: céu, luz e chão próprios
     expect(m.estilo).toBe('china')
     expect(m.kitCasas?.every(k => k.startsWith('xian-')) ?? true).toBe(true)
-    expect(m.water).toEqual([])
+    expect(m.water).toBeUndefined()
   })
 
   it('o traçado antigo continua idêntico (caixas, âncoras, estação, multidão)', () => {
@@ -45,7 +45,7 @@ describe('Xi\'an · Beiyuanmen: área caminhável (lote 15000)', () => {
     leste.forEach(([z, d], i) => expect(m.boxes[10 + i]).toMatchObject(loja(8.5, z, d, '-x')))
     expect(m.boxes[16]).toMatchObject({ x: -15.25, z: -3.5, w: 5.5, d: 5, frente: '-z' })
     expect(m.boxes[17]).toMatchObject({ x: -15.25, z: -12.5, w: 5.5, d: 5, frente: '+z' })
-    expect(m.anchors).toEqual({ start: { x: 0, z: 30 }, hug: { x: 0, z: 18 }, lena: { x: 0, z: -18 }, lenaWait: { x: 0, z: -18 }, decoys: [], clumps: [] })
+    expect(m.anchors).toEqual({ start: { x: 0, z: 30 }, lookAt: { x: 0, z: 18 } })
     expect(m.stations).toEqual([{ id: 'xian', at: { x: -3, z: 33 }, label: '西安站' }])
     expect(m.multidao).toBe(multidaoXian)
     expect(m.ruas?.[0]?.nome).toBe('北院门 · Beiyuanmen') // #439: a única coisa nova do mapa

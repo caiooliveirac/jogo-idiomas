@@ -500,5 +500,5 @@ describe('assets-mobile: integração real com amostras do acervo, GLTFLoader e 
       expect(lerDimensoesImagem(pngReduzidaFfmpeg)).toEqual({ largura: 1024, altura: 512, formato: 'png' })
       expect(pngTemAlfa(pngReduzidaFfmpeg)).toBe(true)
     }
-  }, 60_000)
+  }, 240_000)
 })

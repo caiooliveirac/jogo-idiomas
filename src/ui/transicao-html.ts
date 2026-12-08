@@ -2,39 +2,23 @@
 // transicao.ts para o bootstrap (src/entry.ts) mostrar a falha do motor 3D sem baixar mais nada (#663).
 import type { ProgressoCena } from './viagem.ts'
 import type { DicaEstacao } from '../core/dicas-estacao.ts'
+import { CARTOES_CHEGADA, type CartaoChegada } from '../content/cartoes-chegada.ts'
 import { langDisplayName, rtlAttr } from './direcao-texto.ts'
+
+export { CARTOES_CHEGADA }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 
 /** Rótulo da etapa enquanto nada real chegou: o mesmo do cartão já pintado em index.html. */
 export const ETAPA_INICIAL = 'Preparando a chegada…'
 
-/** Progresso real da cena; `rotulo` (opcional) troca o texto da etapa sem mudar a etapa (ex.: "Área inicial: Münsterplatz"). */
+/** Progresso real da cena; `rotulo` (opcional) troca o texto da etapa sem mudar a etapa (ex.: "Área inicial"). */
 export type ProgressoTransicao = ProgressoCena & { rotulo?: string }
-
-/**
- * Destinos que o cartão estático de index.html sabe pintar antes do JS (o micro-script inline tem uma
- * cópia; transicao.test.ts confere as duas contra o mundo). Freiburg é o padrão.
- */
-export const CARTOES_CHEGADA: Record<string, DestinoTransicao> = {
-  freiburg: { cityId: 'freiburg', cidade: 'Freiburg · Münsterplatz', lang: 'de', estacao: 'Freiburg (Breisgau) Hauptbahnhof', estacaoPt: 'estação central de Freiburg' },
-  strasbourg: { cityId: 'strasbourg', cidade: 'Strasbourg · Place de la Cathédrale', lang: 'fr', estacao: 'Gare de Strasbourg', estacaoPt: 'estação de Strasbourg' },
-  kyoto: { cityId: 'kyoto', cidade: 'Kyoto · rua do templo', lang: 'ja', estacao: '京都駅', estacaoPt: 'estação de Kyoto (Kyōto-eki)' },
-  cairo: { cityId: 'cairo', cidade: "Cairo · Shari' al-Muizz", lang: 'arz', estacao: 'محطة مصر', estacaoPt: 'estação Ramsés (Maḥaṭṭet Maṣr)' },
-  xian: { cityId: 'xian', cidade: "Xi'an · Beiyuanmen", lang: 'zh', estacao: '西安站', estacaoPt: "estação de Xi'an (Xī'ān zhàn)" },
-}
 
 /** Mensagem do bootstrap quando o chunk do motor 3D não baixa (rede caiu). */
 export const ERRO_MOTOR_3D = 'Não foi possível carregar o motor 3D.'
 
-export interface DestinoTransicao {
-  cityId: string
-  cidade: string
-  /** nome da estação como na placa local (京都駅, محطة مصر…) */
-  estacao?: string
-  estacaoPt?: string
-  lang: string
-}
+export type DestinoTransicao = CartaoChegada
 
 export interface EstadoTransicao {
   destino: DestinoTransicao
