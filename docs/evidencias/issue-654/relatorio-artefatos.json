@@ -1,0 +1,282 @@
+{
+  "versao": 1,
+  "geradoEm": "2026-12-08T01:22:15.746Z",
+  "ambiente": {
+    "sistemaOperacional": "linux",
+    "xcodeDisponivel": false,
+    "versaoXcode": null,
+    "identidadesCodesigning": 0,
+    "developmentTeamConfigurado": false
+  },
+  "motivo": "ambiente Linux sem macOS/Xcode/identidade Apple",
+  "projetoXcode": {
+    "caminho": "apple/JogoIdiomas.xcodeproj",
+    "presente": false
+  },
+  "passoUnicoLocal": "./apple/instalar-mac-iphone.sh",
+  "macos": {
+    "perfil": "desktop",
+    "bundleWebGerado": true,
+    "bundleWebCaminho": "dist-apple/macos/web",
+    "appGerado": false,
+    "caminhoApp": null,
+    "instalavelNoMac": false,
+    "motivo": "ambiente Linux sem macOS/Xcode/identidade Apple"
+  },
+  "ios": {
+    "perfil": "leve",
+    "bundleWebGerado": true,
+    "bundleWebCaminho": "dist-apple/ios/web",
+    "buildAssinadaInstalavel": false,
+    "tipoBuild": "nenhuma",
+    "simuladorOuSemAssinatura": false,
+    "caminhoArtefato": null,
+    "motivo": "ambiente Linux sem macOS/Xcode/identidade Apple"
+  },
+  "artefatosGerados": [
+    "apple/README.md",
+    "apple/WebBundles/ios",
+    "apple/WebBundles/macos",
+    "apple/instalar-mac-iphone.sh",
+    "dist-apple/ios/web",
+    "dist-apple/macos/web"
+  ],
+  "dadosLocais": {
+    "chaves": [
+      "freiburg-memoria-v1",
+      "jogo-idiomas:conversa",
+      "jogo-idiomas:camadas",
+      "jogo-idiomas:carimbosVistos",
+      "jogo-idiomas:estiloAndar"
+    ],
+    "arquivoNativo": "dados-locais-v1.json",
+    "macosApplicationSupport": "~/Library/Application Support/JogoIdiomas/dados-locais-v1.json",
+    "iosApplicationSupport": "<Container do app>/Library/Application Support/JogoIdiomas/dados-locais-v1.json"
+  },
+  "bundles": {
+    "macos": {
+      "versao": 1,
+      "geradoEm": "2026-12-08T01:22:14.811Z",
+      "plataforma": "macos",
+      "perfil": "desktop",
+      "origemPacoteLeve": "desktop-dist",
+      "cidades": [
+        "freiburg",
+        "strasbourg",
+        "kyoto",
+        "cairo",
+        "xian"
+      ],
+      "fontes": {
+        "modo": "sistema-apple-nativo",
+        "fontesLocais": [],
+        "fontesRemotas": 0,
+        "familiasDeclaradas": [
+          "15px/1.35 system-ui,-apple-system,Segoe UI,sans-serif",
+          "15px/1.4 system-ui,sans-serif",
+          "600 10px system-ui",
+          "600 10px/1.5 system-ui,sans-serif",
+          "600 11px/1.4 system-ui,sans-serif",
+          "600 11px/1.5 system-ui,sans-serif",
+          "600 12px/1.5 system-ui,sans-serif",
+          "600 9px system-ui",
+          "700 12px/1 Georgia,serif",
+          "700 12px/1 system-ui,sans-serif",
+          "700 13px/1 Georgia,serif",
+          "700 14px/1 Georgia,serif",
+          "700 20px/1.2 Georgia,serif",
+          "700 22px/1 Georgia,serif",
+          "700 22px/1.2 Georgia,serif",
+          "700 clamp(22px,5.6vw,28px)/1.15 Georgia,Iowan Old Style,Times New Roman,serif",
+          "Georgia,serif",
+          "Hiragino Sans,Noto Sans JP,Yu Gothic,Meiryo,system-ui,sans-serif",
+          "Noto Naskh Arabic,Geeza Pro,Segoe UI,system-ui,sans-serif",
+          "PingFang SC,Noto Sans SC,Microsoft YaHei,system-ui,sans-serif"
+        ]
+      },
+      "auditoria": {
+        "ok": true,
+        "obrigatoriosVerificados": 152,
+        "ausentes": [],
+        "referenciasExternas": [],
+        "clipesTotais": 6425,
+        "clipesVozPreGravados": 6,
+        "arquivosVozVerificados": [
+          "voz/hug-zjgggl.mp3",
+          "voz/passant-100m2cr.mp3",
+          "voz/passant-19j0422.mp3",
+          "voz/passant-1c78hmr.mp3",
+          "voz/yilmaz-7qsvv6.mp3",
+          "voz/yilmaz-za7y3t.mp3"
+        ]
+      },
+      "totais": {
+        "arquivos": 220,
+        "bytes": 156375924,
+        "sha256": "5725d350a6b7c829232f990b7292969fe32850219c97b59a796a9f916784c746"
+      },
+      "categorias": {
+        "cidades": {
+          "quantidade": 5,
+          "ids": [
+            "freiburg",
+            "strasbourg",
+            "kyoto",
+            "cairo",
+            "xian"
+          ]
+        },
+        "modelos": {
+          "arquivos": 95,
+          "bytes": 112375824
+        },
+        "animacoes": {
+          "arquivos": 8,
+          "bytes": 5968288
+        },
+        "interiores": {
+          "arquivos": 29,
+          "bytes": 24944136
+        },
+        "texturas": {
+          "arquivos": 14,
+          "bytes": 1534183
+        },
+        "fontes": {
+          "arquivos": 0,
+          "bytes": 0,
+          "modo": "sistema-apple-nativo",
+          "fontesRemotas": 0
+        },
+        "dadosJs": {
+          "arquivos": 59,
+          "bytes": 6936708
+        },
+        "audioPreGravado": {
+          "arquivos": 7,
+          "bytes": 2507805,
+          "clipesPreGravados": 6
+        },
+        "outros": {
+          "arquivos": 8,
+          "bytes": 2108980
+        }
+      },
+      "origensArquivos": {
+        "desktop-dist": 220
+      }
+    },
+    "ios": {
+      "versao": 1,
+      "geradoEm": "2026-12-08T01:22:15.112Z",
+      "plataforma": "ios",
+      "perfil": "leve",
+      "origemPacoteLeve": "fallback-dist-perfil-leve-aguardando-653",
+      "cidades": [
+        "freiburg",
+        "strasbourg",
+        "kyoto",
+        "cairo",
+        "xian"
+      ],
+      "fontes": {
+        "modo": "sistema-apple-nativo",
+        "fontesLocais": [],
+        "fontesRemotas": 0,
+        "familiasDeclaradas": [
+          "15px/1.35 system-ui,-apple-system,Segoe UI,sans-serif",
+          "15px/1.4 system-ui,sans-serif",
+          "600 10px system-ui",
+          "600 10px/1.5 system-ui,sans-serif",
+          "600 11px/1.4 system-ui,sans-serif",
+          "600 11px/1.5 system-ui,sans-serif",
+          "600 12px/1.5 system-ui,sans-serif",
+          "600 9px system-ui",
+          "700 12px/1 Georgia,serif",
+          "700 12px/1 system-ui,sans-serif",
+          "700 13px/1 Georgia,serif",
+          "700 14px/1 Georgia,serif",
+          "700 20px/1.2 Georgia,serif",
+          "700 22px/1 Georgia,serif",
+          "700 22px/1.2 Georgia,serif",
+          "700 clamp(22px,5.6vw,28px)/1.15 Georgia,Iowan Old Style,Times New Roman,serif",
+          "Georgia,serif",
+          "Hiragino Sans,Noto Sans JP,Yu Gothic,Meiryo,system-ui,sans-serif",
+          "Noto Naskh Arabic,Geeza Pro,Segoe UI,system-ui,sans-serif",
+          "PingFang SC,Noto Sans SC,Microsoft YaHei,system-ui,sans-serif"
+        ]
+      },
+      "auditoria": {
+        "ok": true,
+        "obrigatoriosVerificados": 152,
+        "ausentes": [],
+        "referenciasExternas": [],
+        "clipesTotais": 6425,
+        "clipesVozPreGravados": 6,
+        "arquivosVozVerificados": [
+          "voz/hug-zjgggl.mp3",
+          "voz/passant-100m2cr.mp3",
+          "voz/passant-19j0422.mp3",
+          "voz/passant-1c78hmr.mp3",
+          "voz/yilmaz-7qsvv6.mp3",
+          "voz/yilmaz-za7y3t.mp3"
+        ]
+      },
+      "totais": {
+        "arquivos": 220,
+        "bytes": 156375924,
+        "sha256": "5725d350a6b7c829232f990b7292969fe32850219c97b59a796a9f916784c746"
+      },
+      "categorias": {
+        "cidades": {
+          "quantidade": 5,
+          "ids": [
+            "freiburg",
+            "strasbourg",
+            "kyoto",
+            "cairo",
+            "xian"
+          ]
+        },
+        "modelos": {
+          "arquivos": 95,
+          "bytes": 112375824
+        },
+        "animacoes": {
+          "arquivos": 8,
+          "bytes": 5968288
+        },
+        "interiores": {
+          "arquivos": 29,
+          "bytes": 24944136
+        },
+        "texturas": {
+          "arquivos": 14,
+          "bytes": 1534183
+        },
+        "fontes": {
+          "arquivos": 0,
+          "bytes": 0,
+          "modo": "sistema-apple-nativo",
+          "fontesRemotas": 0
+        },
+        "dadosJs": {
+          "arquivos": 59,
+          "bytes": 6936708
+        },
+        "audioPreGravado": {
+          "arquivos": 7,
+          "bytes": 2507805,
+          "clipesPreGravados": 6
+        },
+        "outros": {
+          "arquivos": 8,
+          "bytes": 2108980
+        }
+      },
+      "origensArquivos": {
+        "fallback-dist-perfil-leve-aguardando-653": 220
+      }
+    }
+  }
+}

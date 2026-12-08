@@ -1,0 +1,273 @@
+{
+  "versao": 1,
+  "geradoEm": "2026-12-08T01:37:17.243Z",
+  "ambiente": {
+    "sistemaOperacional": "linux",
+    "navegador": "Chromium headless (Playwright, WebGL por software no container Linux; zero capturas de tela)"
+  },
+  "ok": true,
+  "perfis": [
+    {
+      "nome": "macos-desktop",
+      "plataforma": "macos",
+      "perfil": "desktop",
+      "bundleDir": "dist-apple/macos/web",
+      "runtimeT1Integrado": false,
+      "modoCompatibilidadePreMergeT1": true,
+      "duracaoMs": 580243,
+      "ok": true,
+      "falhas": [],
+      "rede": {
+        "requisicoesLocais": 189,
+        "requisicoesExternas": [],
+        "apiOffline503": 6,
+        "console503ApiEsperados": 6,
+        "assets404": []
+      },
+      "erros": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "passos": {
+        "aberturaLimpa": {
+          "ok": true,
+          "estadoTransicao": "pronto",
+          "cidade": "freiburg",
+          "telaInicialVisivel": true,
+          "perfilLeveEfetivo": false,
+          "esperadoPerfilLeve": false,
+          "appInfoDisponivel": false,
+          "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "entrarEAndar": {
+          "ok": true,
+          "nivel": "A1",
+          "metodo": "teclado-wasd",
+          "posicaoAntes": {
+            "x": -37.5,
+            "z": 4.5
+          },
+          "posicaoDepois": {
+            "x": -36.206,
+            "z": 5.153
+          },
+          "deslocamentoM": 1.45
+        },
+        "falaPreGravada": {
+          "ok": true,
+          "manifestoVozStatus": 200,
+          "dialogoFrauHugAberto": true,
+          "requisicoesMp3Hug": [
+            {
+              "pathname": "/jogo/voz/hug-zjgggl.mp3",
+              "status": 206,
+              "range": "bytes=0-",
+              "bytes": 51034,
+              "totalBytes": 51034
+            },
+            {
+              "pathname": "/jogo/voz/hug-zjgggl.mp3",
+              "status": 206,
+              "range": "bytes=0-1023",
+              "bytes": 1024,
+              "totalBytes": 51034
+            }
+          ],
+          "testeRange206": {
+            "status": 206,
+            "contentRange": "bytes 0-1023/51034",
+            "bytes": 1024
+          },
+          "audioTentativas": [
+            {
+              "src": "/jogo/voz/hug-zjgggl.mp3",
+              "loaded": true,
+              "played": true,
+              "error": null
+            }
+          ],
+          "audioErros": []
+        },
+        "progressoESaveOffline": {
+          "ok": true,
+          "savedVocabCount": 1,
+          "savedVocabTerms": [
+            "de:die Brezel"
+          ],
+          "flags": [
+            "item:Brezel"
+          ],
+          "conversaLivreOffline": {
+            "abriu": true,
+            "api503Recebidos": 6,
+            "status": "sem conexão: conversa local (fica guardada)"
+          },
+          "chavesEmDadosLocaisJson": [
+            "freiburg-memoria-v1",
+            "jogo-idiomas:conversa"
+          ]
+        },
+        "trocaCidadeOffline": {
+          "ok": true,
+          "viajou": true,
+          "estadoTransicao": "pronto",
+          "cityId": "strasbourg",
+          "memCityLocalStorage": "strasbourg",
+          "memCityDisco": "strasbourg"
+        },
+        "reaberturaSessaoA": {
+          "ok": true,
+          "cityId": "strasbourg",
+          "level": "A1",
+          "savedVocabCount": 1,
+          "savedVocabTerms": [
+            "de:die Brezel"
+          ]
+        },
+        "reaberturaPosAtualizacaoB": {
+          "ok": true,
+          "chavesHidratadasDoDisco": [
+            "freiburg-memoria-v1",
+            "jogo-idiomas:conversa"
+          ],
+          "cityId": "strasbourg",
+          "level": "A1",
+          "savedVocabCount": 1,
+          "hasConversaStorage": true,
+          "freiburgProgressoPreservado": true
+        }
+      }
+    },
+    {
+      "nome": "iphone-13-leve",
+      "plataforma": "ios",
+      "perfil": "leve",
+      "bundleDir": "dist-apple/ios/web",
+      "runtimeT1Integrado": false,
+      "modoCompatibilidadePreMergeT1": true,
+      "duracaoMs": 319592,
+      "ok": true,
+      "falhas": [],
+      "rede": {
+        "requisicoesLocais": 189,
+        "requisicoesExternas": [],
+        "apiOffline503": 6,
+        "console503ApiEsperados": 6,
+        "assets404": []
+      },
+      "erros": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "passos": {
+        "aberturaLimpa": {
+          "ok": true,
+          "estadoTransicao": "pronto",
+          "cidade": "freiburg",
+          "telaInicialVisivel": true,
+          "perfilLeveEfetivo": true,
+          "esperadoPerfilLeve": true,
+          "appInfoDisponivel": false,
+          "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "entrarEAndar": {
+          "ok": true,
+          "nivel": "A1",
+          "metodo": "toque-no-chao",
+          "posicaoAntes": {
+            "x": -37.5,
+            "z": 4.5
+          },
+          "posicaoDepois": {
+            "x": -37.084,
+            "z": 4.791
+          },
+          "deslocamentoM": 0.51
+        },
+        "falaPreGravada": {
+          "ok": true,
+          "manifestoVozStatus": 200,
+          "dialogoFrauHugAberto": true,
+          "requisicoesMp3Hug": [
+            {
+              "pathname": "/jogo/voz/hug-zjgggl.mp3",
+              "status": 206,
+              "range": "bytes=0-",
+              "bytes": 51034,
+              "totalBytes": 51034
+            },
+            {
+              "pathname": "/jogo/voz/hug-zjgggl.mp3",
+              "status": 206,
+              "range": "bytes=0-1023",
+              "bytes": 1024,
+              "totalBytes": 51034
+            }
+          ],
+          "testeRange206": {
+            "status": 206,
+            "contentRange": "bytes 0-1023/51034",
+            "bytes": 1024
+          },
+          "audioTentativas": [
+            {
+              "src": "/jogo/voz/hug-zjgggl.mp3",
+              "loaded": true,
+              "played": true,
+              "error": null
+            }
+          ],
+          "audioErros": []
+        },
+        "progressoESaveOffline": {
+          "ok": true,
+          "savedVocabCount": 1,
+          "savedVocabTerms": [
+            "de:die Brezel"
+          ],
+          "flags": [
+            "item:Brezel"
+          ],
+          "conversaLivreOffline": {
+            "abriu": true,
+            "api503Recebidos": 6,
+            "status": "sem conexão: conversa local (fica guardada)"
+          },
+          "chavesEmDadosLocaisJson": [
+            "freiburg-memoria-v1",
+            "jogo-idiomas:conversa"
+          ]
+        },
+        "trocaCidadeOffline": {
+          "ok": true,
+          "viajou": true,
+          "estadoTransicao": "pronto",
+          "cityId": "strasbourg",
+          "memCityLocalStorage": "strasbourg",
+          "memCityDisco": "strasbourg"
+        },
+        "reaberturaSessaoA": {
+          "ok": true,
+          "cityId": "strasbourg",
+          "level": "A1",
+          "savedVocabCount": 1,
+          "savedVocabTerms": [
+            "de:die Brezel"
+          ]
+        },
+        "reaberturaPosAtualizacaoB": {
+          "ok": true,
+          "chavesHidratadasDoDisco": [
+            "freiburg-memoria-v1",
+            "jogo-idiomas:conversa"
+          ],
+          "cityId": "strasbourg",
+          "level": "A1",
+          "savedVocabCount": 1,
+          "hasConversaStorage": true,
+          "freiburgProgressoPreservado": true
+        }
+      }
+    }
+  ]
+}
