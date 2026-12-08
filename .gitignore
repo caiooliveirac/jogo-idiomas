@@ -3,3 +3,5 @@ dist
 videos/*.webm
 dist-server
 public/voz/manifest.json
+public/mobile
+public/perfis-assets.json
