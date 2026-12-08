@@ -22,10 +22,17 @@ export async function subir(modelo = async () => null, extra: Partial<DepsApp> =
   const base = `http://127.0.0.1:${(srv!.address() as AddressInfo).port}/jogo/api`
   return function aparelho() {
     let cookie = ''
-    return async (metodo: string, rota: string, corpo?: unknown) => {
-      const r = await fetch(base + rota, { method: metodo, headers: { 'content-type': 'application/json', cookie }, body: corpo ? JSON.stringify(corpo) : undefined })
+    const requisitar: typeof fetch = async (url, init) => {
+      const headers = new Headers(init?.headers)
+      headers.set('cookie', cookie)
+      const rota = String(url).replace(/^.*\/jogo\/api/, '')
+      const r = await fetch(base + rota, { ...init, headers })
       const sc = r.headers.get('set-cookie'); if (sc) cookie = sc.split(';')[0]
-      return { status: r.status, corpo: await r.json() as Record<string, any> }
+      return r
     }
+    return Object.assign(async (metodo: string, rota: string, corpo?: unknown) => {
+      const r = await requisitar(rota, { method: metodo, headers: { 'content-type': 'application/json' }, body: corpo ? JSON.stringify(corpo) : undefined })
+      return { status: r.status, corpo: await r.json() as Record<string, any> }
+    }, { fetch: requisitar })
   }
 }
