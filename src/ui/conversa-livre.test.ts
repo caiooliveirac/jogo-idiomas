@@ -511,6 +511,9 @@ describe('conversa livre (#753): folha de baixo, zero foco automático, sub-pain
     expect(css).toMatch(/\.cl\.cl-expandida\s*\{[^}]*height:\s*var\(--cl-altura,\s*100dvh\)[^}]*border-radius:\s*0/)
     expect(css).toContain('.cl [hidden] { display: none !important }')
     expect(css).toContain('body:has(#conversaLivre) #vocab-painel { z-index: 70 }')
+    // Cada chip ocupa uma fração da largura: não exige deslizar na horizontal para ver a terceira resposta.
+    expect(css).toMatch(/\.cl-chips\s*\{[^}]*grid-auto-columns:\s*minmax\(0, 1fr\)/)
+    expect(css).not.toMatch(/\.cl-chips\s*\{[^}]*overflow-x:\s*auto/)
   })
 
   it('abrir e enviar turno nunca chamam input.focus(); alternância .cl-expandir e visualViewport funcionam', async () => {
@@ -685,6 +688,28 @@ describe('conversa livre (#753): folha de baixo, zero foco automático, sub-pain
     })
   })
 
+  it('uma sugestão do modelo é completada e sua cópia digitada continua sendo apoio no fechamento da cena', async () => {
+    await comDomFalso(async ({ body }) => {
+      const recebidos: boolean[] = []
+      const { cl } = await montarConversaTeste({
+        respostaServidor: () => ({
+          sugestoes: [{ orig: 'Eine Brezel, bitte!', rom: '', pt: 'Um pretzel, por favor!' }],
+        }),
+        aoResultado: (_r, _f, turno) => { if (turno.entrada) recebidos.push(Boolean(turno.porSugestao)) },
+      })
+      await cl.abrir('hug')
+      const raiz = body.querySelector('#conversaLivre')!
+      const chips = raiz.querySelectorAll('.cl-chips [data-s]')
+      expect(chips.length).toBeGreaterThanOrEqual(2)
+      expect(chips.length).toBeLessThanOrEqual(3)
+      raiz.querySelector('form.cl-form input')!.value = 'Eine Brezel, bitte!'
+      raiz.querySelector('form.cl-form')!.requestSubmit()
+      await new Promise(r => setTimeout(r, 0))
+      expect(recebidos).toEqual([true])
+      raiz.querySelector('.cl-fechar')!.click()
+    })
+  })
+
   it('palavras tocáveis em renderFala e em .cl-falas abrem onOpenVocab nos 6 idiomas (incluindo árabe RTL) e fecham ao sair', async () => {
     const casos: Array<{ cidade: keyof typeof world.cities; fala: Fala; termoEsperado: string; rtl?: boolean }> = [
       { cidade: 'freiburg', fala: { orig: 'Eine Brezel, bitte!', rom: '', pt: 'Um pretzel, por favor!' }, termoEsperado: 'die Brezel' },
@@ -735,6 +760,7 @@ describe('conversa livre (#753): folha de baixo, zero foco automático, sub-pain
         contextPt: 'Olá! Quer chá?',
       })
       expect(abertos[0].word.de).toBe('أهلا')
+      expect(abertos[0].anchorEl).toBe(botoesVocab[0])
 
       raiz.querySelector('.cl-fechar')!.click()
       expect(fechouVocab).toBe(1)

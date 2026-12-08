@@ -169,7 +169,17 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
-  if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
+  if (r.sugestoes.length < 2) {
+    // Uma única sugestão do modelo não satisfaz a régua A1; preserve-a e complete
+    // com formas distintas do percurso, como no modo local.
+    const vistas = new Set(r.sugestoes.map(s => normalizar(f.lang, s.orig)))
+    r.sugestoes = [...r.sugestoes, ...sugestoesLocais(p, deps, ped).filter(s => {
+      const forma = normalizar(f.lang, s.orig)
+      if (!forma || vistas.has(forma)) return false
+      vistas.add(forma)
+      return true
+    })].slice(0, 3)
+  }
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const porSugestao = !abrir && entradaDeSugestao(f.lang, entrada, ped.sugestoesMostradas)

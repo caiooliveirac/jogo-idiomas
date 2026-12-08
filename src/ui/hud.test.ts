@@ -956,10 +956,11 @@ describe('cena #dialogo numa tela só: barra única, sub-painel exclusivo, alvo-
     }
     const vv = {
       height: 520,
+      offsetTop: 0,
       addEventListener(ev: string, fn: () => void) { listeners.set(ev, fn) },
     }
     vi.stubGlobal('visualViewport', vv)
-    vi.stubGlobal('window', {})
+    vi.stubGlobal('window', { innerHeight: 844 })
     vi.stubGlobal('document', { querySelector: get, createElement: () => get('tmp'), activeElement: null as unknown })
     try {
       const g = openLena('A1')
@@ -970,6 +971,7 @@ describe('cena #dialogo numa tela só: barra única, sub-painel exclusivo, alvo-
       hud.update(g, view)
       expect(dialogStub.hidden).toBe(false)
       expect(setProps['--vv-altura']).toBe('520px')
+      expect(setProps['--vv-fundo']).toBe('324px')
       // Nunca rouba foco ao abrir a cena
       expect(focusedCount).toBe(0)
       // Quando o teclado virtual abre com o campo focado pelo jogador, recalcula --vv-altura e mantém campo visível
@@ -977,7 +979,12 @@ describe('cena #dialogo numa tela só: barra única, sub-painel exclusivo, alvo-
       vv.height = 410
       listeners.get('resize')?.()
       expect(setProps['--vv-altura']).toBe('410px')
+      expect(setProps['--vv-fundo']).toBe('434px')
       expect(scrolledCount).toBe(1)
+      vv.offsetTop = 80
+      listeners.get('scroll')?.()
+      expect(setProps['--vv-fundo']).toBe('354px')
+      expect(scrolledCount).toBe(2)
     } finally {
       vi.unstubAllGlobals()
     }

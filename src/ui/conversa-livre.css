@@ -29,8 +29,8 @@
 .cl-jogador { align-self: flex-end; max-width: 85%; margin: 0; padding: 8px 10px; background: #6a3d2a; color: #fff; border-radius: 12px 4px 12px 12px; font-size: var(--fs-base, 15px) }
 
 /* Chips de resposta rápida em A1 (1 toque envia direto como apoio) */
-.cl-chips { display: flex; flex-wrap: nowrap; gap: 6px; padding: 6px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid #e4d8c4; background: #f7efe1; flex-shrink: 0 }
-.cl-chips .cl-sugestao { flex: 0 0 auto; max-width: min(240px, 76vw) }
+.cl-chips { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; padding: 6px 10px; border-top: 1px solid #e4d8c4; background: #f7efe1; flex-shrink: 0; max-height: 42%; overflow-y: auto }
+.cl-chips .cl-sugestao { min-width: 44px; overflow-wrap: anywhere; padding-inline: 6px }
 .cl-sugestao { text-align: left; border: 1px dashed #b9a789; background: #fff; color: #2b2420; border-radius: 10px; padding: 6px 10px; min-width: 44px; min-height: 44px; display: flex; flex-direction: column; justify-content: center; cursor: pointer }
 .cl-sugestao .cl-orig { font-size: var(--fs-escolha, 16px); line-height: 1.25 }
 .cl-sugestao .cl-rom, .cl-sugestao .cl-pt { font-size: var(--fs-leitura, 14px) }

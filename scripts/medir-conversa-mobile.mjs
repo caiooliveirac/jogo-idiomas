@@ -130,11 +130,10 @@ export function resumirMedicaoPainel(amostra, viewport, limiares = LIMIARES_UX) 
   let menorAlvoLarguraPx = Infinity
   let menorAlvoAlturaPx = Infinity
   for (const a of alvos) {
-    const ehInput = String(a.tag || '').toLowerCase() === 'input'
     if (a.height < menorAlvoAlturaPx) menorAlvoAlturaPx = a.height
-    if (!ehInput && a.width < menorAlvoLarguraPx) menorAlvoLarguraPx = a.width
+    if (a.width < menorAlvoLarguraPx) menorAlvoLarguraPx = a.width
     const falhaAltura = a.height < limiares.alvoMinPx - 0.05
-    const falhaLargura = !ehInput && a.width < limiares.alvoMinPx - 0.05
+    const falhaLargura = a.width < limiares.alvoMinPx - 0.05
     if (falhaAltura || falhaLargura) {
       alvosAbaixoPiso.push({
         seletor: a.seletor,
@@ -164,7 +163,13 @@ export function resumirMedicaoPainel(amostra, viewport, limiares = LIMIARES_UX) 
     alvosAbaixoPiso,
     subpaineisAbertos: amostra?.subpaineisAbertos ?? 0,
     maxSubpaineisObservados: amostra?.maxSubpaineisObservados ?? (amostra?.subpaineisAbertos ?? 0),
-    campoDentroViewport: retanguloNoViewport(amostra?.campoRect, viewport),
+    maxCamposObservados: amostra?.maxCamposObservados ?? amostra?.campos ?? 0,
+    maxMicsObservados: amostra?.maxMicsObservados ?? amostra?.mics ?? 0,
+    campoDentroViewport: retanguloNoViewport(amostra?.campoRect, viewport) && amostra?.campoVisivel !== false,
+    falaVisivel: amostra?.falaVisivel ?? false,
+    respostasVisiveis: amostra?.respostasVisiveis ?? 0,
+    respostasTotal: amostra?.respostasTotal ?? 0,
+    focoAutomatico: amostra?.focoAutomatico ?? false,
     cenaVisivel: cenaVisivelComPainel(amostra?.painelRect, viewport, limiares),
     painelRect: amostra?.painelRect ?? null,
     campoRect: amostra?.campoRect ?? null,
@@ -180,6 +185,7 @@ export function avaliarInvariantesConversa(relatorio, limiares = LIMIARES_UX) {
 
   for (const vp of relatorio?.viewports ?? []) {
     const id = vp.viewport?.id ?? 'desconhecido'
+    if (vp.erro) add(id, 'percursoCompleto', false, vp.erro)
     add(id, 'zeroPaineisNaEntrada', (vp.entrada?.paineisAbertos ?? -1) === 0, `paineisAbertos=${vp.entrada?.paineisAbertos ?? 'n/a'}`)
     add(id, 'zeroPaineisAoAndarPerto', (vp.pertoMorador?.paineisAbertos ?? -1) === 0, `paineisAbertos=${vp.pertoMorador?.paineisAbertos ?? 'n/a'}`)
 
@@ -190,6 +196,7 @@ export function avaliarInvariantesConversa(relatorio, limiares = LIMIARES_UX) {
       add(id, 'cenaAlvos44px', vp.cena.totalAlvos > 0 && vp.cena.alvosAbaixoPiso.length === 0, `menor=${vp.cena.menorAlvoPx}px, violacoes=${vp.cena.alvosAbaixoPiso.length}`)
       add(id, 'cenaCampoNoViewport', vp.cena.campoDentroViewport === true, `campoRect=${JSON.stringify(vp.cena.campoRect)}`)
       add(id, 'cenaMoradorVisivel', vp.cena.cenaVisivel === true, `painelRect=${JSON.stringify(vp.cena.painelRect)}`)
+      add(id, 'cenaMaxUmSubpainel', vp.cena.maxSubpaineisObservados <= limiares.maxSubpaineis, `maxSubpaineis=${vp.cena.maxSubpaineisObservados}`)
     } else {
       add(id, 'cenaAberta', false, 'medição da cena ausente')
     }
@@ -216,6 +223,16 @@ export function avaliarInvariantesConversa(relatorio, limiares = LIMIARES_UX) {
       )
     }
 
+    for (const [nome, painel] of [['cena', vp.cena], ['livre', vp.conversaLivre]]) {
+      if (!painel) continue
+      add(id, nome + 'BarraUnica', painel.maxCamposObservados === 1 && painel.maxMicsObservados <= 1, `campos=${painel.maxCamposObservados}, mics=${painel.maxMicsObservados}`)
+      add(id, nome + 'SemFocoAutomatico', !painel.focoAutomatico, `foco=${painel.focoAutomatico}`)
+      add(id, nome + 'FalaVisivel', painel.falaVisivel, `falaVisivel=${painel.falaVisivel}`)
+    }
+    if (relatorio.nivel === 'A1' && vp.conversaLivre) {
+      const { respostasTotal, respostasVisiveis } = vp.conversaLivre
+      add(id, 'livreRespostasA1Visiveis', respostasTotal >= 2 && respostasTotal <= 3 && respostasVisiveis === respostasTotal, `visíveis=${respostasVisiveis}/${respostasTotal}`)
+    }
     add(id, 'zeroErrosConsole', (vp.errosConsole?.length ?? 0) === 0, `${vp.errosConsole?.length ?? 0} erro(s)`)
   }
 
@@ -309,7 +326,7 @@ async function esperarFrames(page, n = 6) {
 
 async function contarPaineisAbertos(page) {
   return page.evaluate(() => {
-    const sels = ['#missao', '#dialogo', '#conversaLivre', '#ficha', '#guia', '#menu', '#encomenda', '#descoberta', '#vocab-painel', '#pratica-painel']
+    const sels = ['#inicio', '#fim', '#missao', '#dialogo', '#conversaLivre', '#ficha', '#guia', '#menu', '#encomenda', '#descoberta', '#vocab-painel', '#pratica-painel', '#interior-painel']
     const abertos = []
     for (const sel of sels) {
       const el = document.querySelector(sel)
@@ -370,6 +387,20 @@ async function coletarAmostraPainel(page, raizSel, falaSel, campoSel) {
     const pRect = raiz.getBoundingClientRect()
     const campo = raiz.querySelector(cSel)
     const cRect = campo && visivel(campo) ? campo.getBoundingClientRect() : null
+    // Um retângulo no viewport ainda pode estar recortado por um ancestral com overflow.
+    const visivelIntegral = el => {
+      if (!visivel(el)) return false
+      const r = el.getBoundingClientRect()
+      if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) return false
+      for (let pai = el.parentElement; pai && pai !== document.body; pai = pai.parentElement) {
+        const cs = getComputedStyle(pai)
+        const p = pai.getBoundingClientRect()
+        if (cs.overflowX !== 'visible' && (r.left < p.left - 1 || r.right > p.right + 1)) return false
+        if (cs.overflowY !== 'visible' && (r.top < p.top - 1 || r.bottom > p.bottom + 1)) return false
+      }
+      return true
+    }
+    const respostas = [...raiz.querySelectorAll('.escolha[data-c], .cl-chips [data-s]')].filter(visivel)
     const toObj = r => (r ? { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height } : null)
 
     return {
@@ -377,6 +408,13 @@ async function coletarAmostraPainel(page, raizSel, falaSel, campoSel) {
       textos,
       alvos,
       subpaineisAbertos: subpaineis,
+      campos: [...raiz.querySelectorAll('input:not([type="hidden"]), textarea')].filter(visivel).length,
+      mics: [...raiz.querySelectorAll('.mic, .cl-mic, .npc-ask-mic')].filter(visivel).length,
+      campoVisivel: visivelIntegral(campo),
+      falaVisivel: [...raiz.querySelectorAll(fSel)].some(visivelIntegral),
+      respostasTotal: respostas.length,
+      respostasVisiveis: respostas.filter(visivelIntegral).length,
+      focoAutomatico: Boolean(campo && document.activeElement === campo),
       painelRect: toObj(pRect),
       campoRect: toObj(cRect),
     }
@@ -392,17 +430,19 @@ async function medirViewport(browser, baseUrl, opts, vp) {
   })
   const page = await context.newPage()
   const errosConsole = []
+  const parcial = { viewport: vp, errosConsole }
   page.on('pageerror', err => errosConsole.push(`pageerror: ${err.message}`))
   page.on('console', msg => { if (msg.type() === 'error') errosConsole.push(`console: ${msg.text()}`) })
 
   try {
     const url = `${baseUrl}?cidade=${encodeURIComponent(opts.cidade)}&nivel=${encodeURIComponent(opts.nivel)}&semente=0`
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: opts.timeoutMs })
-    await page.waitForFunction(() => window.__fb?.transitionState?.()?.estado === 'pronto', null, { timeout: opts.timeoutMs, polling: 50 })
+    await page.waitForFunction(() => window.__fb?.transitionState?.()?.estado === 'pronto' && window.__fb.game()?.state.phase === 'explorar', null, { timeout: opts.timeoutMs, polling: 50 })
     await esperarFrames(page, 8)
 
     // 1. Entrada limpa (0 painéis abertos)
     const entrada = await contarPaineisAbertos(page)
+    parcial.entrada = entrada
 
     // 2. Andar perto de um morador (sem gesto do jogador -> 0 painéis abertos)
     const npcAlvo = await page.evaluate(() => {
@@ -419,6 +459,7 @@ async function medirViewport(browser, baseUrl, opts, vp) {
     })
     await esperarFrames(page, 10)
     const pertoMorador = await contarPaineisAbertos(page)
+    parcial.pertoMorador = pertoMorador
 
     // 3. Abrir cena (#dialogo) pelo botão de convite (#acao)
     await page.evaluate(() => {
@@ -432,7 +473,23 @@ async function medirViewport(browser, baseUrl, opts, vp) {
     await esperarFrames(page, 4)
 
     const amostraCena = await coletarAmostraPainel(page, '#dialogo', '.fala .de', 'form.livre input')
+    const checarSub = async (sel, amostra, raizSel, falaSel, campoSel) => {
+      const alvo = page.locator(sel).first()
+      if (!(await alvo.isVisible())) throw new Error(`Controle de sub-painel não visível: ${sel}`)
+      await alvo.click({ timeout: 5000 })
+      await esperarFrames(page, 3)
+      const nova = await coletarAmostraPainel(page, raizSel, falaSel, campoSel)
+      amostra.maxSubpaineisObservados = Math.max(amostra.maxSubpaineisObservados ?? amostra.subpaineisAbertos, nova.subpaineisAbertos)
+      amostra.maxCamposObservados = Math.max(amostra.maxCamposObservados ?? amostra.campos, nova.campos)
+      amostra.maxMicsObservados = Math.max(amostra.maxMicsObservados ?? amostra.mics, nova.mics)
+    }
+    parcial.cena = resumirMedicaoPainel(amostraCena, vp)
+    const checarCena = sel => checarSub(sel, amostraCena, '#dialogo', '.fala .de', 'form.livre input, .npc-ask-input')
+    await checarCena('#dialogo [data-dialogo-mais]')
+    await checarCena('#dialogo [data-abrir-subpainel="perguntar"]')
+    await checarCena('#dialogo [data-fechar-subpainel]')
     const cena = resumirMedicaoPainel(amostraCena, vp)
+    parcial.cena = cena
 
     // Medir as 3 escalas de letra na fala da cena (padrao / grande / maior)
     const escalaLetra = await page.evaluate(() => {
@@ -445,6 +502,7 @@ async function medirViewport(browser, baseUrl, opts, vp) {
       document.documentElement.setAttribute('data-letra', 'padrao')
       return res
     })
+    parcial.escalaLetra = escalaLetra
 
     // Fecha a cena
     await page.click('#dialogo .dialogo-fechar')
@@ -460,35 +518,23 @@ async function medirViewport(browser, baseUrl, opts, vp) {
     await esperarFrames(page, 4)
 
     const amostraLivre = await coletarAmostraPainel(page, '#conversaLivre', '.cl-balao .cl-orig', 'form.cl-form input')
-    let maxSub = amostraLivre.subpaineisAbertos
+    parcial.conversaLivre = resumirMedicaoPainel(amostraLivre, vp)
 
     // Alterna sub-painéis (ajuda -> cidade -> caderno -> fecha) garantindo <= 1 aberto
-    const checarSub = async sel => {
-      const clicou = await page.evaluate(s => {
-        const el = document.querySelector(s)
-        if (el instanceof HTMLElement && !el.hidden) { el.click(); return true }
-        return false
-      }, sel)
-      if (!clicou) return
-      await esperarFrames(page, 3)
-      const n = await page.evaluate(() => {
-        const raiz = document.querySelector('#conversaLivre')
-        if (!raiz) return 0
-        return [...raiz.querySelectorAll('[data-subpainel]')].filter(el => el !== raiz && !el.hidden && getComputedStyle(el).display !== 'none').length
-      })
-      if (n > maxSub) maxSub = n
-    }
-    await checarSub('#conversaLivre .cl-ajuda-btn')
-    await checarSub('#conversaLivre .cl-abrir-cidade')
-    await checarSub('#conversaLivre .cl-caderno-btn')
+    const checarLivre = sel => checarSub(sel, amostraLivre, '#conversaLivre', '.cl-balao .cl-orig', 'form.cl-form input, .npc-ask-input, .cl-ap-form input')
+    await checarLivre('#conversaLivre .cl-ajuda-btn')
+    await checarLivre('#conversaLivre .cl-abrir-cidade')
+    await checarLivre('#conversaLivre .cl-caderno-btn')
 
-    amostraLivre.maxSubpaineisObservados = maxSub
     const conversaLivre = resumirMedicaoPainel(amostraLivre, vp)
+    parcial.conversaLivre = conversaLivre
 
     await page.click('#conversaLivre .cl-fechar')
     await esperarFrames(page, 2)
 
     return { viewport: vp, entrada, pertoMorador, cena, conversaLivre, escalaLetra, errosConsole }
+  } catch (err) {
+    return { ...parcial, erro: String(err?.message ?? err) }
   } finally {
     await context.close()
   }
@@ -537,7 +583,12 @@ if (ehPrincipal) {
   executarAuditoriaConversa()
     .then(rel => {
       for (const vp of rel.viewports) {
-        console.log(`[${vp.viewport.id} ${vp.viewport.largura}×${vp.viewport.altura}] entrada=${vp.entrada.paineisAbertos} perto=${vp.pertoMorador.paineisAbertos} cena(min=${vp.cena.menorLeituraPx}px fala=${vp.cena.menorFalaPx}px alvo=${vp.cena.menorAlvoPx}px) livre(min=${vp.conversaLivre.menorLeituraPx}px fala=${vp.conversaLivre.menorFalaPx}px alvo=${vp.conversaLivre.menorAlvoPx}px sub=${vp.conversaLivre.maxSubpaineisObservados}) erros=${vp.errosConsole.length}`)
+        console.log(`[${vp.viewport.id} ${vp.viewport.largura}×${vp.viewport.altura}] entrada=${vp.entrada?.paineisAbertos ?? 'n/a'} perto=${vp.pertoMorador?.paineisAbertos ?? 'n/a'} erros=${vp.errosConsole.length}`)
+        for (const [nome, p] of [['cena', vp.cena], ['livre', vp.conversaLivre]]) {
+          if (p) console.log(`  ${nome}: leitura=${p.menorLeituraPx}px fala=${p.menorFalaPx}px alvo=${p.menorAlvoPx}px sub=${p.maxSubpaineisObservados} campos=${p.maxCamposObservados} mics=${p.maxMicsObservados} campoVisível=${p.campoDentroViewport} falaVisível=${p.falaVisivel} respostas=${p.respostasVisiveis}/${p.respostasTotal} margemCena=${p.cenaVisivel}`)
+        }
+        if (vp.escalaLetra) console.log('  escalas:', vp.escalaLetra)
+        if (vp.erro) console.error(vp.erro)
       }
       if (!rel.invariantes.aprovado) {
         console.error('Falhas na régua UX:\n- ' + rel.invariantes.falhas.join('\n- '))

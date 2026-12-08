@@ -28,6 +28,12 @@ function amostraConforme(vp) {
     ],
     subpaineisAbertos: 0,
     maxSubpaineisObservados: 1,
+    campos: 1,
+    mics: 1,
+    campoVisivel: true,
+    falaVisivel: true,
+    respostasTotal: 3,
+    respostasVisiveis: 3,
     painelRect: vp.mobile
       ? { left: 0, top: 338, right: 390, bottom: 844, width: 390, height: 506 }
       : { left: 998, top: 12, right: 1428, bottom: 888, width: 430, height: 876 },
@@ -113,6 +119,8 @@ describe('scripts/medir-conversa-mobile.mjs (sem navegador)', () => {
     falha.entrada.paineisAbertos = 1
     falha.pertoMorador.paineisAbertos = 1
     falha.conversaLivre.maxSubpaineisObservados = 2
+    falha.cena.maxCamposObservados = 2
+    falha.conversaLivre.maxMicsObservados = 2
     falha.conversaLivre.campoDentroViewport = false
     falha.errosConsole = ['console: erro']
     const res = avaliarInvariantesConversa({ viewports: [falha] })
@@ -120,7 +128,24 @@ describe('scripts/medir-conversa-mobile.mjs (sem navegador)', () => {
     expect(res.falhas.some(f => f.includes('zeroPaineisNaEntrada'))).toBe(true)
     expect(res.falhas.some(f => f.includes('zeroPaineisAoAndarPerto'))).toBe(true)
     expect(res.falhas.some(f => f.includes('livreMaxUmSubpainel'))).toBe(true)
+    expect(res.falhas.some(f => f.includes('cenaBarraUnica'))).toBe(true)
+    expect(res.falhas.some(f => f.includes('livreBarraUnica'))).toBe(true)
     expect(res.falhas.some(f => f.includes('livreCampoNoViewport'))).toBe(true)
     expect(res.falhas.some(f => f.includes('zeroErrosConsole'))).toBe(true)
+  })
+
+  it('reprova campo recortado, alvo estreito e chips A1 fora da área visível', () => {
+    const amostra = amostraConforme(VP_MOBILE)
+    const painel = resumirMedicaoPainel({
+      ...amostra, campoVisivel: false, respostasVisiveis: 1,
+      alvos: [{ seletor: 'input', tag: 'input', width: 30, height: 44 }],
+    }, VP_MOBILE)
+    expect(painel.campoDentroViewport).toBe(false)
+    expect(painel.alvosAbaixoPiso).toHaveLength(1)
+    const rel = avaliarInvariantesConversa({ nivel: 'A1', viewports: [{
+      viewport: VP_MOBILE, entrada: { paineisAbertos: 0 }, pertoMorador: { paineisAbertos: 0 },
+      cena: painel, conversaLivre: painel, errosConsole: [],
+    }] })
+    expect(rel.falhas).toEqual(expect.arrayContaining([expect.stringContaining('livreRespostasA1Visiveis')]))
   })
 })

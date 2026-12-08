@@ -7,7 +7,7 @@
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
 import { rtlAttr } from './direcao-texto.ts'
 import type { Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
-import { processarTurno } from '../core/conversa/turno.ts'
+import { entradaDeSugestao, processarTurno } from '../core/conversa/turno.ts'
 import type { Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../core/curriculo.ts'
@@ -497,6 +497,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
             hasAudio: false,
             fonte: 'dialogo',
             challengeId: `conversa:${ficha.id}`,
+            anchorEl: b,
           })
         }
       })
@@ -562,7 +563,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (!opts.sugestaoTocada) input.value = ''
       status.textContent = '…'
       try {
-        mostrar(await turno(pedido(t, opts.falado, sugMostradas)), t, opts.falado, enviadoEm, Boolean(opts.sugestaoTocada))
+        // A cópia digitada da sugestão também é apoio ao fechar uma cena pela conversa.
+        const assistida = Boolean(opts.sugestaoTocada) || entradaDeSugestao(ficha.lang, t, sugMostradas)
+        mostrar(await turno(pedido(t, opts.falado, sugMostradas)), t, opts.falado, enviadoEm, assistida)
       } finally {
         ocupado = false
       }
