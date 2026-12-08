@@ -2,7 +2,7 @@
 // A conta é identificada pela sessão (cookie HttpOnly). Antes de cada resposta o servidor carrega a ficha
 // publicada, a partida da conta e monta o contexto curto; o aparelho só manda o turno.
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { juntarPartidas, normalizarPartida, processarTurno } from '../src/core/conversa/turno.ts'
+import { juntarPartidas, normalizarPartida, processarTurno, registrarEscutaTurno } from '../src/core/conversa/turno.ts'
 import type { Ficha, Percurso } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
@@ -18,8 +18,6 @@ import { AUDIO_MIMES_ACEITOS, type ServicoStt } from './stt.ts'
 import type { ResultadoTts, ServicoTts } from './tts.ts'
 import {
   CATALOGO_VOZES_PADRAO,
-  registrarEscutaTurnoCompat,
-  temEscutaNativaNoCore,
   type CatalogoVozes,
   type PedidoTurnoVoz,
   type TurnoGuardadoServidor,
@@ -56,7 +54,6 @@ export const MAX_CORPO_AUDIO = 512 * 1024
 /** Evidências cruas por idioma que o aparelho espelha (o índice vai inteiro; o detalhe ele pede por item). */
 const JANELA_DO_APARELHO = 300
 const TURNO_RE = /^[\w-]{8,64}$/
-const CHAVE_SECRETA_RE = /key|secret|token|chave|senha|auth/i
 
 class ErroHttp extends Error {
   readonly status: number
@@ -167,9 +164,10 @@ function criarSinalRequisicao(req: IncomingMessage, res: ServerResponse) {
 
 function sanitizarSaude(info: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {}
-  for (const [k, v] of Object.entries(info)) {
-    if (CHAVE_SECRETA_RE.test(k)) continue
-    out[k] = v
+  // Saúde é metadado público, não um espelho da configuração.
+  for (const k of ['modelo', 'raciocinio', 'esforco', 'pensamento', 'regras', 'apiConfigurada', 'base']) {
+    const v = info[k]
+    if (typeof v === 'string' || typeof v === 'boolean' || typeof v === 'number') out[k] = v
   }
   return out
 }
@@ -192,7 +190,7 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurnoVoz | string {
       const trechoOuvido = texto(it.trechoOuvido, 300).trim()
       interrompeu = {
         turno: itTurno,
-        falasOuvidas: Math.floor(num(it.falasOuvidas, 0, 20, 0)),
+        falasOuvidas: typeof it.falasOuvidas === 'number' ? Math.floor(num(it.falasOuvidas, 0, 20, 0)) : 0,
         ...(trechoOuvido ? { trechoOuvido } : {}),
       }
     }
@@ -283,34 +281,9 @@ export function partidaDoAparelho(p: Partida): Partida {
 export function criarApp(d: DepsApp) {
   const ritmo = new Map<string, number[]>()
   const ritmoStt = new Map<string, number[]>()
-  /** Mapa secundário em memória para `(cidade, npc)` de turnos recentes (além do metadado gravado em `p.turnos`). */
-  const metaTurnos = new Map<string, { cidade: string; npc: string }>()
   const limite = d.turnosPorMinuto ?? 30
   const catalogo = d.catalogoVozes ?? CATALOGO_VOZES_PADRAO
   const setCookie = (token: string) => `${COOKIE}=${token}; Path=/jogo/; HttpOnly; SameSite=Lax; Max-Age=${400 * 86400}${d.cookieSeguro === false ? '' : '; Secure'}`
-
-  function guardarMetaTurno(contaId: string, turno: string, cidade: string, npc: string) {
-    const k = `${contaId}:${turno}`
-    metaTurnos.delete(k)
-    metaTurnos.set(k, { cidade, npc })
-    if (metaTurnos.size > 1000) {
-      const primeiro = metaTurnos.keys().next().value as string | undefined
-      if (primeiro) metaTurnos.delete(primeiro)
-    }
-  }
-
-  function donoDoTurno(contaId: string, turno: string, salvo: TurnoGuardadoServidor): { cidade: string; npc: string } | null {
-    if (salvo.cidade && salvo.npc) return { cidade: salvo.cidade, npc: salvo.npc }
-    const emMem = metaTurnos.get(`${contaId}:${turno}`)
-    if (emMem) return emMem
-    const npcEv = salvo.resultado.evidencias.find(e => e.npc)?.npc
-    if (npcEv) {
-      for (const [cidade, fichas] of Object.entries(d.mundo.fichas)) {
-        if (fichas[npcEv]) return { cidade, npc: npcEv }
-      }
-    }
-    return null
-  }
 
   async function sessaoOuNova(req: IncomingMessage, nomeAparelho: string) {
     const s = await d.armazem.sessao(cookie(req))
@@ -322,7 +295,12 @@ export function criarApp(d: DepsApp) {
 
   /** O que o aparelho trouxe ao se ligar à conta: partida feita sem rede, vocabulário e tentativas na fila. */
   function juntar(c: Conta, b: Record<string, unknown>) {
-    if (b.partida) juntarPartidas(c.partida, normalizarPartida(b.partida), novas => { for (const lang of new Set(novas.map(langDe))) registrarNoLivro(livroDaConta(c, lang), novas) })
+    if (b.partida) {
+      // A partida offline contém memória/evidências, não autorizações para síntese paga.
+      const local = normalizarPartida(b.partida)
+      local.turnos = {}
+      juntarPartidas(c.partida, local, novas => { for (const lang of new Set(novas.map(langDe))) registrarNoLivro(livroDaConta(c, lang), novas) })
+    }
     if (b.vocab) c.vocab = mergeVocab(c.vocab, normalizeVocabStore(b.vocab))
     return aceitarEvidencias(c, lerEvidencias(b.evidencias, d.agora()).filter(idiomaDoJogo))
   }
@@ -460,53 +438,21 @@ export function criarApp(d: DepsApp) {
 
         const resultado = await d.armazem.alterar(sessao.conta, async c => {
           if (ac.signal.aborted) throw new ErroAbortado()
-          const adiarEscutaFallback = Boolean(ped.modoVoz && !temEscutaNativaNoCore())
-          const evLenAntes = adiarEscutaFallback ? c.partida.registro.evidencias.length : 0
-          const indiceAntes = adiarEscutaFallback ? structuredClone(c.partida.registro.indice ?? {}) : undefined
-
+          const anterior = c.partida.turnos[ped.turno] as TurnoGuardadoServidor | undefined
+          if (anterior && (!anterior.validadoServidor || anterior.cidade !== ped.cidade || anterior.npc !== ped.npc)) {
+            throw new ErroHttp(409, 'turno incompatível')
+          }
           const r = await processarTurno(c.partida, ped, { fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora, modelo: modeloComSinal })
           if (ac.signal.aborted) throw new ErroAbortado()
-
-          const salvo = c.partida.turnos[ped.turno] as TurnoGuardadoServidor | undefined
-          if (salvo) {
-            salvo.cidade = ped.cidade
-            salvo.npc = ped.npc
-          }
-
-          if (!r.repetido) {
-            if (adiarEscutaFallback) {
-              // Em modo voz (antes de t1), exposições `visto` das falas novas do NPC só entram após `/conversa/escuta`.
-              const confirmadas = r.evidencias.filter(e => !(e.iniciativa === 'npc' && e.nivel === 'visto'))
-              c.partida.registro.evidencias.length = evLenAntes
-              c.partida.registro.indice = indiceAntes
-              registrar(c.partida.registro, confirmadas)
-              r.evidencias = confirmadas
-              if (salvo) salvo.resultado.evidencias = confirmadas
-              const conv = [...c.partida.conversas].reverse().find(cv => cv.npc === ped.npc && cv.cidade === ped.cidade)
-              if (conv) {
-                const itensConfirmados = new Set(confirmadas.map(e => e.item))
-                conv.revisar = conv.revisar.filter(id => itensConfirmados.has(id) || c.partida.registro.evidencias.some(e => e.item === id))
-              }
-              registrarNoLivro(livroDaConta(c, lang), confirmadas)
-            } else {
-              // O turno já entrou no índice (motor); aqui entra no livro da conta. Turno repetido não entra de novo.
-              registrarNoLivro(livroDaConta(c, lang), r.evidencias)
-            }
-          }
+          const salvo = c.partida.turnos[ped.turno] as TurnoGuardadoServidor
+          salvo.validadoServidor = true
+          if (!r.repetido) registrarNoLivro(livroDaConta(c, lang), r.evidencias)
           return r
         })
 
-        guardarMetaTurno(sessao.conta, ped.turno, ped.cidade, ped.npc)
         const vozNpc = catalogo.vozDoNpc(ped.cidade, ped.npc)
-        if (ped.modoVoz && d.tts && vozNpc && resultado.resposta.fala[0]?.orig) {
-          d.tts.preAquecer?.({
-            texto: resultado.resposta.fala[0].orig,
-            voiceId: vozNpc.voiceId,
-            languageCode: catalogo.languageCodeParaTts(lang),
-            chavePrefetch: `${sessao.conta}:${ped.turno}:0`,
-          })
-        }
-
+        // A síntese só começa no GET cancelável do aparelho. Pré-aquecer aqui deixava
+        // geração órfã se o jogador fechasse antes de baixar o primeiro balão.
         return json(res, 200, {
           ok: true,
           resultado,
@@ -530,10 +476,10 @@ export function criarApp(d: DepsApp) {
         const conta = await d.armazem.ler(sessao.conta)
         const salvo = conta?.partida.turnos[turno] as TurnoGuardadoServidor | undefined
         const fala = salvo?.resultado.resposta.fala[indice]
-        if (!salvo || !fala?.orig) return json(res, 404, { erro: 'fala não encontrada' })
+        if (!salvo?.validadoServidor || !fala?.orig) return json(res, 404, { erro: 'fala não encontrada' })
 
-        const dono = donoDoTurno(sessao.conta, turno, salvo)
-        if (!dono) return json(res, 404, { erro: 'fala não encontrada' })
+        const dono = salvo
+        if (!dono.cidade || !dono.npc) return json(res, 404, { erro: 'fala não encontrada' })
         const vozNpc = catalogo.vozDoNpc(dono.cidade, dono.npc)
         if (!d.tts || !vozNpc) return json(res, 503, { ok: false, erro: 'tts-indisponivel' })
 
@@ -543,7 +489,6 @@ export function criarApp(d: DepsApp) {
             texto: fala.orig,
             voiceId: vozNpc.voiceId,
             languageCode: catalogo.languageCodeParaTts(lang),
-            chavePrefetch: indice === 0 ? `${sessao.conta}:${turno}:0` : undefined,
             signal: ac.signal,
           })
           if (ac.signal.aborted) return
@@ -599,8 +544,7 @@ export function criarApp(d: DepsApp) {
         const indicesOuvidos = [...new Set(
           b.indicesOuvidos
             .slice(0, 20)
-            .map(n => Number(n))
-            .filter(n => Number.isInteger(n) && n >= 0 && n < 20),
+            .filter((n): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n < 20),
         )].sort((a, b2) => a - b2)
         const fichas = d.mundo.fichas[cidade]
         if (!fichas?.[npc]) return json(res, 404, { erro: 'morador sem conversa livre' })
@@ -612,13 +556,11 @@ export function criarApp(d: DepsApp) {
 
         const resEscuta = await d.armazem.alterar(sessao.conta, c => {
           const salvo = c.partida.turnos[turno] as TurnoGuardadoServidor | undefined
-          if (!salvo) return null
-          const dono = donoDoTurno(sessao.conta, turno, salvo)
-          if (dono && (dono.cidade !== cidade || dono.npc !== npc)) return null
-          const r = registrarEscutaTurnoCompat(
+          if (!salvo?.validadoServidor || salvo.cidade !== cidade || salvo.npc !== npc) return null
+          const r = registrarEscutaTurno(
             c.partida,
             { turno, cidade, npc, indicesOuvidos, ...(cortada ? { cortada } : {}), ...(trechoOuvido ? { trechoOuvido } : {}) },
-            { fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora },
+            { fichas, itens: d.mundo.itens[lang], agora },
           )
           if (!r.repetido && r.evidencias.length) registrarNoLivro(livroDaConta(c, lang), r.evidencias)
           return r
@@ -664,7 +606,7 @@ export function criarApp(d: DepsApp) {
     } catch (e) {
       if (e instanceof ErroAbortado || ac.signal.aborted) return
       if (e instanceof ErroHttp) return json(res, e.status, { ok: false, erro: e.message })
-      return json(res, 500, { erro: String(e).slice(0, 200) })
+      return json(res, 500, { erro: 'erro interno' })
     } finally {
       limpar()
     }

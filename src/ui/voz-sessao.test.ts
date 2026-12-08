@@ -214,10 +214,10 @@ describe('interrupção: "Langsamer, bitte" por cima da Lena', () => {
     expect(x.envios).toHaveLength(1)
     expect(x.envios[0].entrada).toBe('Langsamer, bitte')
     // só contexto para o modelo: o trecho aproximado tocado do balão cortado (não vira evidência)
-    expect(x.envios[0].o.interrompeu).toEqual({ turno: 't0', falasOuvidas: [], trechoOuvido: 'Freiburg hat' })
+    expect(x.envios[0].o.interrompeu).toEqual({ turno: 't0', falasOuvidas: 0, trechoOuvido: 'Freiburg hat' })
     expect(x.respostasMostradas).toHaveLength(1)
     // nenhum balão da Lena foi ouvido inteiro: a escuta não recebe nada do turno cortado
-    expect(x.escutas.filter(e => e.turno === 't0')).toEqual([])
+    expect(x.escutas.filter(e => e.turno === 't0')).toEqual([expect.objectContaining({ indicesOuvidos: [], cortada: true })])
     // os bytes dos balões 1 e 2 nunca tocaram
     expect(x.a.s.tocados).toEqual([1000, 1000])
     x.a.terminar(); await flush()
@@ -254,7 +254,7 @@ describe('interrupção: "Langsamer, bitte" por cima da Lena', () => {
     expect(x.respostasMostradas).toHaveLength(0)
     x.quadros(300, 0.3); x.quadros(1500, 0.002); await flush()
     expect(x.envios).toHaveLength(2)
-    expect(x.envios[1].o.interrompeu).toEqual({ turno: 't1', falasOuvidas: [] })
+    expect(x.envios[1].o.interrompeu).toEqual({ turno: 't1', falasOuvidas: 0 })
     x.envios[1].resolver({ turno: 't2', falas: ['Neu'], voz: { disponivel: true }, origemModelo: 'opus', dados: 'nova' })
     await flush()
     expect(x.respostasMostradas.map(r => r.dados)).toEqual(['nova'])
@@ -409,7 +409,7 @@ describe('fallback gracioso', () => {
     const m = x.metricas.get('t1')!
     expect(m.origemAudio).toBe('texto')
     expect(x.a.s.tocados).toEqual([])
-    expect(x.escutas).toEqual([]) // só texto: nada foi ouvido
+    expect(x.escutas).toEqual([expect.objectContaining({ indicesOuvidos: [], cortada: true })]) // só texto: nada foi ouvido
     expect(x.estados[x.estados.length - 1]).toBe('ouvindo')
     // próximo turno funciona normalmente
     x.quadros(500, 0.2); x.quadros(1500, 0.002); await flush()

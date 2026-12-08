@@ -16,7 +16,7 @@ import type { NpcAnswer, SuggestedQuestion } from '../core/conhecimento.ts'
 import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
 import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
 import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
-import { criarAdaptadoresNavegador, criarVozSessao, type AdaptadorAudio, type AdaptadorMicrofone, type EstadoVoz, type Interrupcao, type RespostaVoz, type VozDoTurno, type VozSessao } from './voz-sessao.ts'
+import { criarAdaptadoresNavegador, criarVozSessao, type AdaptadorAudio, type AdaptadorMicrofone, type EstadoVoz, type RespostaVoz, type VozDoTurno, type VozSessao } from './voz-sessao.ts'
 import { criarTelemetria, moradoresParaTeste, normalizarVozes, renderPainelTesteHtml, PAUSAS_APRENDIZ, type PerfilAudio, type VozesNpc } from './voz-metricas.ts'
 
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
@@ -59,7 +59,7 @@ export interface DepsConversaLivre {
 export interface OpcoesAbrir { voz?: boolean; modoTeste?: boolean }
 
 /** Pedido com os campos da voz contínua (o servidor aceita `modoVoz` e `interrompeu`). */
-export type PedidoTurnoVoz = PedidoTurno & { modoVoz?: boolean; interrompeu?: Interrupcao }
+export type PedidoTurnoVoz = PedidoTurno
 
 const ESTADO_VOZ: Record<EstadoVoz, string> = {
   parado: '', ouvindo: '● ouvindo', pensando: '… pensando', falando: '🔊 falando', interrompido: '✋ interrompido', texto: '📝 texto',

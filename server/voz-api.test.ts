@@ -326,7 +326,7 @@ describe('GET /conversa/voz: fidelidade a fala[].orig, isolamento, prefetch e ca
     expect((await jogadorA.raw('GET', '/conversa/voz?turno=t-inexistente&i=0')).status).toBe(404)
   })
 
-  it('dispara prefetch em voo no turno modoVoz=true e devolve hit na repetição', async () => {
+  it('inicia síntese apenas no GET cancelável e devolve hit na repetição', async () => {
     let resolverStream!: () => void
     let chamadasUpstream = 0
     const tts = criarServicoTts({
@@ -356,15 +356,15 @@ describe('GET /conversa/voz: fidelidade a fala[].orig, isolamento, prefetch e ca
       interrompeu: { turno: 't-pref-0000', falasOuvidas: 1, trechoOuvido: 'Guten Tag' },
     }))
     expect(t.status).toBe(200)
-    // Prefetch já iniciou em voo antes mesmo do GET /conversa/voz.
-    expect(chamadasUpstream).toBe(1)
+    // Sem geração órfã quando o jogador fecha antes de baixar o áudio.
+    expect(chamadasUpstream).toBe(0)
 
     const pAudio1 = ap.raw('GET', '/conversa/voz?turno=t-pref-0001&i=0')
-    // Libera o stream em andamento: o GET deve reaproveitar o mesmo voo (sem abrir uma 2ª chamada).
+    await expect.poll(() => chamadasUpstream).toBe(1)
     resolverStream()
     const audio1 = await pAudio1
     expect(audio1.status).toBe(200)
-    expect(audio1.headers.get('x-tts-cache')).toBe('prefetch')
+    expect(audio1.headers.get('x-tts-cache')).toBe('miss')
     expect(Buffer.from(await audio1.arrayBuffer()).toString()).toBe('ID3-PREFETCH-BALAO-0')
     expect(chamadasUpstream).toBe(1)
 
