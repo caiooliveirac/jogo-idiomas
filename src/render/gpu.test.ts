@@ -45,6 +45,33 @@ describe('gpu: perfil leve (celular)', () => {
     expect(perfilLeve('')).toBe(false)
   })
 
+  it('app Apple (#657): macOS desktop não cai no leve, iPhone sempre leve; ?leve=0/1 continua mandando', async () => {
+    const { perfilLeve, perfilDoApp } = await import('./gpu.ts')
+    const mac = perfilDoApp({ __JOGO_APP__: { plataforma: 'macos', perfil: 'desktop' } })
+    const iphone = perfilDoApp({ __JOGO_APP__: { plataforma: 'ios', perfil: 'leve' } })
+    expect(mac).toBe('desktop')
+    expect(iphone).toBe('leve')
+    expect(perfilDoApp({})).toBeUndefined()
+    expect(perfilDoApp({ __JOGO_APP__: { plataforma: 'ios' } })).toBe('leve')
+    expect(perfilDoApp({ __JOGO_APP__: 'lixo' })).toBeUndefined()
+    expect(perfilLeve('', mac)).toBe(false)
+    expect(perfilLeve('', iphone)).toBe(true)
+    expect(perfilLeve('?leve=1', mac)).toBe(true)
+    expect(perfilLeve('?leve=0', iphone)).toBe(false)
+  })
+
+  it('macOS em janela pequena (< 700 px) segue no perfil desktop; na web a mesma janela vira leve', async () => {
+    const { perfilLeve } = await import('./gpu.ts')
+    const g = globalThis as unknown as { window?: unknown }
+    const antes = g.window
+    g.window = { innerWidth: 600, innerHeight: 500, matchMedia: () => ({ matches: false }) }
+    try {
+      expect(perfilLeve('', 'desktop')).toBe(false)
+      expect(perfilLeve('', undefined)).toBe(true)
+      expect(perfilLeve('?leve=0', undefined)).toBe(false)
+    } finally { g.window = antes }
+  })
+
   it('tamanhoReduzido: 2048² vira 1024², retângulo mantém proporção em potência de 2, o que cabe fica', async () => {
     const { tamanhoReduzido } = await import('./gpu.ts')
     expect(tamanhoReduzido(2048, 2048)).toEqual({ w: 1024, h: 1024 })

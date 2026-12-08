@@ -1,7 +1,8 @@
 // Única fronteira com o armazenamento do navegador; bot nem resolve o accessor.
 import { loadSavedMemory, serializeSavedMemory, type SavedState } from './pedagogia-bridge.ts'
+import { gravarDadoLocal } from './dados-locais.ts'
 
-const KEY = 'freiburg-memoria-v1'
+const KEY = 'freiburg-memoria-v1' as const
 export function memoryStorage(bot: boolean, storage: () => Pick<Storage, 'getItem' | 'setItem'>) {
   let readable = true
   return {
@@ -16,8 +17,9 @@ export function memoryStorage(bot: boolean, storage: () => Pick<Storage, 'getIte
     },
     save(mem: SavedState) {
       if (bot || !readable) return
-      try { storage().setItem(KEY, serializeSavedMemory(mem)) }
-      catch { /* armazenamento indisponível: a sessão continua jogável */ }
+      // Grava e espelha no app nativo (#657); armazenamento indisponível: a sessão continua jogável.
+      try { gravarDadoLocal(storage(), KEY, serializeSavedMemory(mem)) }
+      catch { /* sem armazenamento */ }
     },
   }
 }
