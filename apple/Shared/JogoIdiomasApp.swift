@@ -25,6 +25,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 #endif
 
 @main
+@MainActor
 struct JogoIdiomasApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var controller = GameWebViewController()

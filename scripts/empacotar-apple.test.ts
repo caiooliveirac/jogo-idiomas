@@ -9,6 +9,7 @@ import {
   coletarReferenciasObrigatorias,
   detectarAmbienteApple,
   empacotarApple,
+  inspecionarApp,
   resolverPacoteLeve653,
   sha256Buffer,
 } from './empacotar-apple.mjs'
@@ -325,18 +326,77 @@ describe('classificarBuildIOS e detectarAmbienteApple (honestidade de artefatos)
     expect(c.tipoBuild).toBe('nao-assinada')
   })
 
-  it('classifica como instalável no iPhone SOMENTE build iphoneos assinada com team e identidade válidos', () => {
-    const c = classificarBuildIOS({
-      platform: 'darwin',
-      temXcodebuild: true,
-      teamId: 'ABCDE12345',
-      identidadesCodesign: ['Apple Development: Caio (ABCDE12345)'],
-      sdk: 'iphoneos',
-      assinada: true,
+  it('não confunde o resultado de codesign com instalação autorizada no iPhone', () => {
+    const base = {
+      platform: 'darwin', temXcodebuild: true, sdk: 'iphoneos', assinada: true,
       artefatoPath: '/tmp/JogoIdiomas.app',
+    }
+    expect(classificarBuildIOS(base).buildAssinadaInstalavel).toBe(false)
+    const inspecao = { compilado: true, assinaturaVerificada: true, provisionamentoPresente: true }
+    const c = classificarBuildIOS({ ...base, inspecao })
+    expect(c.buildAssinadaVerificada).toBe(true)
+    expect(c.buildAssinadaInstalavel).toBe(false)
+    expect(classificarBuildIOS({ ...base, inspecao, instalado: true }).buildAssinadaInstalavel).toBe(true)
+    expect(classificarBuildIOS({ ...base, inspecao: { ...inspecao, provisionamentoPresente: false }, instalado: true }).buildAssinadaInstalavel).toBe(false)
+    expect(classificarBuildIOS({ ...base, inspecao, artefatoPath: 'x.ipa', instalado: true }).buildAssinadaInstalavel).toBe(false)
+  })
+
+  it('inspeção exige binário, plataforma correta, manifesto atual e assinatura', () => {
+    const root = criarDirTemp()
+    const app = join(root, 'JogoIdiomas.app')
+    const web = join(root, 'web')
+    gravar(app, 'Info.plist', 'fixture')
+    gravar(web, 'apple-bundle-manifest.json', '{"hash":"atual"}')
+    gravar(app, 'WebBundle/apple-bundle-manifest.json', '{"hash":"atual"}')
+    const executar = (plataforma: string, assinatura = true) => (cmd: string) => ({
+      status: cmd === 'codesign' && !assinatura ? 1 : 0,
+      stdout: cmd === 'plutil' ? 'JogoIdiomasIOS' : 'platform ' + plataforma,
     })
-    expect(c.buildAssinadaInstalavel).toBe(true)
-    expect(c.simuladorOuSemAssinatura).toBe(false)
-    expect(c.tipoBuild).toBe('dispositivo-assinada')
+    expect(inspecionarApp(app, 'ios', web, executar('IOS')).compilado).toBe(false)
+    gravar(app, 'JogoIdiomasIOS', 'não é binário')
+    expect(inspecionarApp(app, 'ios', web, executar('IOS')).compilado).toBe(false)
+    gravar(app, 'JogoIdiomasIOS', Buffer.from('cffaedfe000000000000000000000000', 'hex'))
+    expect(inspecionarApp(app, 'ios', web, executar('IOSSIMULATOR')).compilado).toBe(false)
+    // Binário de fixture, não um app real. Sondas nativas stubadas para testar classificação.
+    expect(inspecionarApp(app, 'ios', web, executar('IOS', false))).toEqual({
+      compilado: true, assinaturaVerificada: false, provisionamentoPresente: false,
+    })
+    gravar(app, 'WebBundle/apple-bundle-manifest.json', '{"hash":"antigo"}')
+    expect(inspecionarApp(app, 'ios', web, executar('IOS')).compilado).toBe(false)
+  })
+})
+
+describe('regressões #685: integridade e instalação local', () => {
+  it('não aceita manifesto explícito inválido do diretório #653 nem lista vazia', () => {
+    const root = criarDirTemp()
+    const pacote = join(root, 'dist-leve')
+    gravar(pacote, 'index.html', '<html>')
+    gravar(pacote, 'manifest.json', '{"arquivos":["ausente.js"]}')
+    expect(() => resolverPacoteLeve653({ rootDir: root, pacoteLeveArg: pacote })).toThrow(/ausentes/)
+    gravar(pacote, 'manifest.json', '{"arquivos":[]}')
+    expect(() => resolverPacoteLeve653({ rootDir: root, pacoteLeveArg: pacote })).toThrow(/vazio/)
+    gravar(pacote, 'manifest.json', '{"arquivos":["index.html","index.html"]}')
+    expect(() => resolverPacoteLeve653({ rootDir: root, pacoteLeveArg: pacote })).toThrow(/duplicados/)
+  })
+
+  it('reprova áudio existente mas divergente do manifesto pré-gravado', () => {
+    const root = criarDirTemp()
+    const dist = criarDistFixture(root)
+    gravar(dist, 'voz/hug-zjgggl.mp3', Buffer.from('outro conteúdo não vazio'))
+    expect(auditarBundleOffline(dist, { referencias: REFERENCIAS_FIXTURE }).falhas.join(' ')).toMatch(/sha256/)
+  })
+
+  it('instalador e compilador usam os nomes reais do produto e reconstroem o web bundle', () => {
+    const shell = readFileSync('apple/instalar-mac-iphone.sh', 'utf8')
+    const js = readFileSync('scripts/empacotar-apple.mjs', 'utf8')
+    const pbx = readFileSync('apple/JogoIdiomas.xcodeproj/project.pbxproj', 'utf8')
+    for (const [sdk, produto] of [['Release', 'JogoIdiomasMac'], ['Release-iphoneos', 'JogoIdiomasIOS']]) {
+      expect(pbx).toContain('path = ' + produto + '.app')
+      for (const src of [shell, js]) expect(src).toContain('Build/Products/' + sdk + '/' + produto + '.app')
+    }
+    expect(shell).toContain('PACOTE_ARGS=(--build)')
+    expect(shell).toContain('! -f "$LOCAL_XCCONFIG"')
+    expect(shell).toContain('--relatorio-local --instalado-ios')
+    expect(shell.indexOf('xcrun devicectl device install app')).toBeLessThan(shell.indexOf('--relatorio-local --instalado-ios'))
   })
 })

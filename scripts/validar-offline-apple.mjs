@@ -5,13 +5,13 @@
 // Uso: node scripts/validar-offline-apple.mjs [--json docs/evidencias/issue-654/validacao-offline.json] [--perfil macos|ios] [--exigir-t1]
 import { createServer } from 'node:http'
 import {
-  createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync,
+  createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
-import { CHAVES_DADOS_LOCAIS } from './empacotar-apple.mjs'
+import { CHAVES_DADOS_LOCAIS, valorValido } from '../src/ui/dados-locais.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const TYPES = {
@@ -62,9 +62,21 @@ function bundleTemRuntimeT1(bundleDir) {
   for (const name of readdirSync(assetsDir)) {
     if (!name.endsWith('.js')) continue
     const txt = readFileSync(join(assetsDir, name), 'utf8')
-    if (txt.includes('jogoDadosLocais') || txt.includes('__JOGO_DADOS_INICIAIS__')) return true
+    if (txt.includes('jogoDadosLocais') && txt.includes('__JOGO_DADOS_INICIAIS__')) return true
   }
   return false
+}
+
+/** Contrato HTTP de range único: null = resposta integral; false = 416. */
+export function interpretarRange(header, size) {
+  if (header === undefined) return null
+  const m = /^bytes=\s*(\d*)\s*-\s*(\d*)\s*$/i.exec(header.trim())
+  if (!m || !(size > 0) || (!m[1] && !m[2])) return false
+  const n = Number(m[1]), end = Number(m[2])
+  if (!Number.isSafeInteger(n) || !Number.isSafeInteger(end)) return false
+  if (!m[1]) return end > 0 ? { start: Math.max(0, size - end), end: size - 1 } : false
+  const last = m[2] ? Math.min(size - 1, end) : size - 1
+  return n < size && n <= last ? { start: n, end: last } : false
 }
 
 /**
@@ -126,18 +138,13 @@ async function criarServidorBundle(bundleDir) {
       stats.vozManifestStatus = 200
     }
 
-    if (typeof rangeHeader === 'string' && rangeHeader.startsWith('bytes=')) {
-      const match = rangeHeader.match(/^bytes=(\d*)-(\d*)$/)
-      if (!match) {
-        res.writeHead(416, { 'content-range': `bytes */${size}` })
-        return res.end()
-      }
-      const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2] || 0))
-      const end = match[2] ? Math.min(size - 1, Number(match[2])) : size - 1
-      if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= size) {
-        res.writeHead(416, { 'content-range': `bytes */${size}` })
-        return res.end()
-      }
+    const range = interpretarRange(rangeHeader, size)
+    if (range === false) {
+      res.writeHead(416, { 'content-range': 'bytes */' + size, 'accept-ranges': 'bytes', 'content-length': '0' })
+      return res.end()
+    }
+    if (range) {
+      const { start, end } = range
       const chunkLen = end - start + 1
       if (pathname.endsWith('.mp3')) {
         stats.audiosServidos.push({ pathname, status: 206, range: rangeHeader, bytes: chunkLen, totalBytes: size })
@@ -149,7 +156,7 @@ async function criarServidorBundle(bundleDir) {
         'content-length': String(chunkLen),
         'cache-control': 'max-age=3600',
       })
-      return createReadStream(file, { start, end }).pipe(res)
+      return req.method === 'HEAD' ? res.end() : createReadStream(file, { start, end }).pipe(res)
     }
 
     if (pathname.endsWith('.mp3')) {
@@ -162,7 +169,7 @@ async function criarServidorBundle(bundleDir) {
       'content-length': String(size),
       'cache-control': cacheCtrl,
     })
-    return createReadStream(file).pipe(res)
+    return req.method === 'HEAD' ? res.end() : createReadStream(file).pipe(res)
   }).listen(0, '127.0.0.1')
 
   await new Promise(r => server.once('listening', r))
@@ -175,61 +182,36 @@ async function criarServidorBundle(bundleDir) {
   }
 }
 
-/**
- * Aplica mensagens recebidas pelo bridge nativo `window.webkit.messageHandlers.jogoDadosLocais`
- * ao mapa de dados locais e grava sincronamente em `dados-locais-v1.json`.
- */
-function aplicarMensagemBridge(payloadBruto, estadoEmDisco, arquivoDisco) {
-  let msg = payloadBruto
-  if (typeof msg === 'string') {
-    try { msg = JSON.parse(msg) } catch { return }
-  }
-  if (!msg || typeof msg !== 'object') return
-
-  const op = String(msg.tipo ?? msg.op ?? msg.action ?? msg.acao ?? '').toLowerCase()
-  const chave = msg.chave ?? msg.key ?? null
-  const valor = msg.valor ?? msg.value ?? null
-  const mapaBulk = msg.dados ?? msg.chaves ?? msg.items ?? msg.values ?? null
-
-  if (op === 'clear' || op === 'limpar') {
-    for (const k of Object.keys(estadoEmDisco)) delete estadoEmDisco[k]
-  } else if ((op === 'remove' || op === 'remover' || op === 'delete' || op === 'apagar') && typeof chave === 'string') {
-    delete estadoEmDisco[chave]
-  } else if (typeof chave === 'string' && typeof valor === 'string') {
-    estadoEmDisco[chave] = valor
-  } else if (mapaBulk && typeof mapaBulk === 'object' && !Array.isArray(mapaBulk)) {
-    for (const [k, v] of Object.entries(mapaBulk)) {
-      if (v === null || v === undefined) delete estadoEmDisco[k]
-      else estadoEmDisco[k] = typeof v === 'string' ? v : JSON.stringify(v)
-    }
-  } else {
-    let aplicou = false
-    for (const [k, v] of Object.entries(msg)) {
-      if (CHAVES_DADOS_LOCAIS.includes(k) || k.startsWith('jogo-idiomas:') || k.includes('memoria')) {
-        if (v === null || v === undefined) delete estadoEmDisco[k]
-        else estadoEmDisco[k] = typeof v === 'string' ? v : JSON.stringify(v)
-        aplicou = true
-      }
-    }
-    if (!aplicou) return
-  }
-
+/** Host simulado, não implementação nativa. Usa o envelope v1 real e grava atomicamente. */
+export function aplicarMensagemBridge(msg, arquivoDisco) {
+  if (!msg || msg.v !== 1 || !Number.isSafeInteger(msg.atualizadoEm) || msg.atualizadoEm < 0
+    || !msg.chaves || typeof msg.chaves !== 'object' || Array.isArray(msg.chaves)) return false
+  const entradas = Object.entries(msg.chaves)
+  if (!entradas.length || entradas.some(([k, v]) => !CHAVES_DADOS_LOCAIS.includes(k)
+    || !valorValido(k, v) || Buffer.byteLength(v) > 2 * 1024 * 1024)) return false
+  if (Buffer.byteLength(JSON.stringify(msg)) > 4 * 1024 * 1024) return false
+  const anterior = existsSync(arquivoDisco) ? JSON.parse(readFileSync(arquivoDisco, 'utf8')) : null
+  if (anterior && msg.atualizadoEm < anterior.atualizadoEm) return false
+  const estado = { v: 1, atualizadoEm: msg.atualizadoEm, chaves: { ...anterior?.chaves, ...msg.chaves } }
+  const data = JSON.stringify(estado)
+  if (Buffer.byteLength(data) > 4 * 1024 * 1024) return false
   mkdirSync(dirname(arquivoDisco), { recursive: true })
-  writeFileSync(arquivoDisco, JSON.stringify(estadoEmDisco, null, 2) + '\n')
+  writeFileSync(arquivoDisco + '.tmp', data)
+  renameSync(arquivoDisco + '.tmp', arquivoDisco)
+  return true
 }
 
 async function instalarContextoApple(ctx, {
   origin,
   plataforma,
   perfil,
-  runtimeT1Integrado,
   dadosIniciais,
   aoMensagemBridge,
   requisicoesExternas,
 }) {
   // Bloqueia e falha qualquer requisição fora do loopback local sem adicionar overhead às cargas locais.
   await ctx.route(
-    url => !url.href.startsWith(origin) && !url.href.startsWith('data:') && !url.href.startsWith('blob:') && !url.href.startsWith('about:'),
+    url => url.origin !== origin && !['data:', 'blob:', 'about:'].includes(url.protocol),
     route => {
       requisicoesExternas.push(route.request().url())
       return route.abort('internetdisconnected')
@@ -240,7 +222,7 @@ async function instalarContextoApple(ctx, {
     aoMensagemBridge(payload)
   })
 
-  await ctx.addInitScript(({ plataforma, perfil, runtimeT1Integrado, dadosIniciais, chavesLocais }) => {
+  await ctx.addInitScript(({ plataforma, perfil, dadosIniciais }) => {
     window.__JOGO_APP__ = {
       plataforma,
       platform: plataforma,
@@ -249,7 +231,9 @@ async function instalarContextoApple(ctx, {
       nativo: true,
       native: true,
       versao: '1.0.0',
-      app: 'JogoIdiomas',
+      bundleId: 'br.com.mnrs.idiomas.jogo.' + plataforma,
+      esquema: 'jogo-idiomas',
+      apiBase: '/jogo/api',
     }
     window.webkit = window.webkit || {}
     window.webkit.messageHandlers = window.webkit.messageHandlers || {}
@@ -271,7 +255,7 @@ async function instalarContextoApple(ctx, {
       window.__appleAudioLog.tentativas.push(registro)
       a.addEventListener('loadeddata', () => { registro.loaded = true })
       a.addEventListener('canplay', () => { registro.loaded = true })
-      a.addEventListener('play', () => { registro.played = true })
+      a.addEventListener('playing', () => { registro.played = true })
       a.addEventListener('error', () => {
         const err = a.error ? `code=${a.error.code}` : 'erro-audio'
         registro.error = err
@@ -281,39 +265,7 @@ async function instalarContextoApple(ctx, {
     }
     window.Audio.prototype = AudioOrig.prototype
 
-    // Quando t1 (#657) já está integrado no bundle, NÃO instala nenhum shim: testa diretamente o código de t1.
-    // Quando t1 ainda não foi mesclado (execução paralela em t3), emula o WKUserScript de persistência do container WKWebView.
-    if (!runtimeT1Integrado) {
-      const permitidas = new Set(chavesLocais)
-      if (window.__JOGO_DADOS_INICIAIS__ && typeof window.__JOGO_DADOS_INICIAIS__ === 'object') {
-        for (const [k, v] of Object.entries(window.__JOGO_DADOS_INICIAIS__)) {
-          if (permitidas.has(k) && typeof v === 'string' && localStorage.getItem(k) === null) {
-            try { localStorage.setItem(k, v) } catch { /* ok */ }
-          }
-        }
-      }
-      const origSet = Storage.prototype.setItem
-      const origRemove = Storage.prototype.removeItem
-      Storage.prototype.setItem = function setItemEspelhado(k, v) {
-        origSet.call(this, k, v)
-        if (this === window.localStorage && permitidas.has(String(k))) {
-          window.webkit.messageHandlers.jogoDadosLocais.postMessage({ tipo: 'salvar', chave: String(k), valor: String(v) })
-        }
-      }
-      Storage.prototype.removeItem = function removeItemEspelhado(k) {
-        origRemove.call(this, k)
-        if (this === window.localStorage && permitidas.has(String(k))) {
-          window.webkit.messageHandlers.jogoDadosLocais.postMessage({ tipo: 'remover', chave: String(k) })
-        }
-      }
-    }
-  }, {
-    plataforma,
-    perfil,
-    runtimeT1Integrado,
-    dadosIniciais,
-    chavesLocais: CHAVES_DADOS_LOCAIS,
-  })
+  }, { plataforma, perfil, dadosIniciais })
 }
 
 async function esperarTransicaoPronta(page, timeout = 180_000) {
@@ -403,19 +355,34 @@ async function lerEstadoJogo(page) {
   })
 }
 
-async function validarPerfil(browser, spec, { exigirT1 = false }) {
+async function descarregarBridge(page, arquivo) {
+  const esperado = await page.evaluate(chaves => {
+    window.dispatchEvent(new CustomEvent('jogo:flush-dados'))
+    return Object.fromEntries(chaves.map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null))
+  }, CHAVES_DADOS_LOCAIS)
+  const limite = Date.now() + 15_000
+  do {
+    if (existsSync(arquivo)) {
+      const salvo = JSON.parse(readFileSync(arquivo, 'utf8'))
+      if (salvo.v === 1 && Object.entries(esperado).every(([k, v]) => salvo.chaves[k] === v)) return
+    }
+    await new Promise(r => setTimeout(r, 100))
+  } while (Date.now() < limite)
+  throw new Error('Host simulado não recebeu o snapshot v1 do runtime após flush')
+}
+
+async function validarPerfil(browser, spec) {
   const t0 = Date.now()
   if (!existsSync(join(spec.bundleDir, 'index.html'))) {
     throw new Error(`Bundle ausente para ${spec.nome}: ${spec.bundleDir}. Rode npm run apple:pacote.`)
   }
   const runtimeT1Integrado = bundleTemRuntimeT1(spec.bundleDir)
-  if (exigirT1 && !runtimeT1Integrado) {
-    throw new Error(`--exigir-t1 ativo, mas o bundle de ${spec.nome} não contém o runtime de t1 (jogoDadosLocais/__JOGO_DADOS_INICIAIS__).`)
+  if (!runtimeT1Integrado) {
+    throw new Error(`O bundle de ${spec.nome} não contém o runtime de t1 (jogoDadosLocais/__JOGO_DADOS_INICIAIS__).`)
   }
 
   const appSupportDir = mkdtempSync(join(tmpdir(), `jogo-apple-support-${spec.nome}-`))
   const arquivoDadosLocais = join(appSupportDir, 'dados-locais-v1.json')
-  const estadoEmDisco = {}
   const srv = await criarServidorBundle(spec.bundleDir)
 
   const pageErrors = []
@@ -446,9 +413,8 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
       origin: srv.origin,
       plataforma: spec.plataforma,
       perfil: spec.perfil,
-      runtimeT1Integrado,
       dadosIniciais: null,
-      aoMensagemBridge: msg => aplicarMensagemBridge(msg, estadoEmDisco, arquivoDadosLocais),
+      aoMensagemBridge: msg => aplicarMensagemBridge(msg, arquivoDadosLocais),
       requisicoesExternas,
     })
 
@@ -477,10 +443,10 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
       return Boolean(el && !el.hidden)
     })
     const stBoot = await lerEstadoJogo(page)
-    const perfilLeveEfetivo = stBoot.appInfo?.perfilLeve ?? (stBoot.jogoApp?.perfil === 'leve' ? true : stBoot.ehCelularDetectado)
+    const perfilLeveEfetivo = stBoot.appInfo?.perfilLeve
 
     passos.aberturaLimpa = {
-      ok: tr0.estado === 'pronto' && tr0.cidade === 'freiburg' && inicioVisivel && perfilLeveEfetivo === spec.esperadoPerfilLeve,
+      ok: tr0.estado === 'pronto' && tr0.cidade === 'freiburg' && inicioVisivel && stBoot.appInfo?.nativo === true && stBoot.appInfo?.plataforma === spec.plataforma && perfilLeveEfetivo === spec.esperadoPerfilLeve,
       estadoTransicao: tr0.estado,
       cidade: tr0.cidade,
       telaInicialVisivel: inicioVisivel,
@@ -591,7 +557,7 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
       return false
     }, null, { timeout: 90_000, polling: 250 })
     await esperarSeletorVisivel(page, '#dialogo:not([hidden])', 90_000)
-    await page.waitForFunction(() => (window.__appleAudioLog?.tentativas?.length ?? 0) > 0, null, { timeout: 30_000, polling: 200 }).catch(() => {})
+    await page.waitForFunction(() => window.__appleAudioLog?.tentativas.some(a => a.src.endsWith('/hug-zjgggl.mp3') && a.loaded && a.played), null, { timeout: 60_000, polling: 200 })
     const { textoDialogo, rangeProbe, audioLog } = await page.evaluate(async () => {
       const r = await fetch('/jogo/voz/hug-zjgggl.mp3', { headers: { Range: 'bytes=0-1023' } })
       const buf = await r.arrayBuffer()
@@ -610,6 +576,7 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
         && Boolean(textoDialogo?.includes('Frau Hug'))
         && hugComBytes
         && range206Ok
+        && audioLog.tentativas.some(a => a.src.endsWith('/hug-zjgggl.mp3') && a.loaded && a.played)
         && audioLog.erros.length === 0,
       manifestoVozStatus: srv.stats.vozManifestStatus,
       dialogoFrauHugAberto: Boolean(textoDialogo?.includes('Frau Hug')),
@@ -639,15 +606,27 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
     await preencherSeletor(page, '#conversaLivre form.cl-form input[name="t"]', 'Hallo, eine Brezel bitte', clickOpts)
     await clicarSeletor(page, '#conversaLivre form.cl-form button[type="submit"]', clickOpts)
     await page.waitForFunction(() => document.querySelectorAll('#conversaLivre .cl-npc').length >= 2, null, { timeout: 60_000, polling: 250 })
+    await clicarSeletor(page, '#conversaLivre [data-cam="pt"]', clickOpts)
     const statusConversa = await page.evaluate(() => {
       const st = document.querySelector('#conversaLivre .cl-status')?.textContent?.trim() ?? ''
       document.querySelector('#conversaLivre .cl-fechar')?.click()
       return st
     })
 
+    // Aciona donos reais das preferências; sem escrever diretamente em localStorage.
+    await page.evaluate(() => {
+      const tecla = key => window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+      // Esc sem overlay abriria o painel e bloquearia a tecla T.
+      if (!document.querySelector('#menu')?.hidden || window.__fb.game()?.state.phase === 'dialogo') tecla('Escape')
+      tecla('t'); tecla('u')
+    })
+    await page.waitForFunction(() => localStorage.getItem('jogo-idiomas:estiloAndar') !== null
+      && localStorage.getItem('jogo-idiomas:carimbosVistos') !== null, null, { timeout: 60_000, polling: 200 })
+    await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    await descarregarBridge(page, arquivoDadosLocais)
     const stDepoisProgresso = await lerEstadoJogo(page)
     const dadosDiscoAgora = existsSync(arquivoDadosLocais) ? JSON.parse(readFileSync(arquivoDadosLocais, 'utf8')) : null
-    const temMemoriaEmDisco = Boolean(dadosDiscoAgora && typeof dadosDiscoAgora['freiburg-memoria-v1'] === 'string')
+    const temMemoriaEmDisco = Boolean(dadosDiscoAgora && typeof dadosDiscoAgora.chaves?.['freiburg-memoria-v1'] === 'string')
 
     passos.progressoESaveOffline = {
       ok: stDepoisProgresso.savedVocabCount >= 1
@@ -656,7 +635,7 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
         && srv.stats.apiOffline503 >= 1
         && /sem conexão|local|offline/i.test(statusConversa)
         && stDepoisProgresso.hasConversaStorage
-        && temMemoriaEmDisco,
+        && temMemoriaEmDisco && CHAVES_DADOS_LOCAIS.every(k => valorValido(k, dadosDiscoAgora.chaves[k])),
       savedVocabCount: stDepoisProgresso.savedVocabCount,
       savedVocabTerms: stDepoisProgresso.savedVocabTerms,
       flags: stDepoisProgresso.flags,
@@ -665,7 +644,7 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
         api503Recebidos: srv.stats.apiOffline503,
         status: statusConversa,
       },
-      chavesEmDadosLocaisJson: dadosDiscoAgora ? Object.keys(dadosDiscoAgora).sort() : [],
+      chavesEmDadosLocaisJson: dadosDiscoAgora ? Object.keys(dadosDiscoAgora.chaves).sort() : [],
     }
     console.log(`[${spec.nome}] 4/6 save/conversa: ok=${passos.progressoESaveOffline.ok} vocab=${stDepoisProgresso.savedVocabCount} api503=${srv.stats.apiOffline503} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
     if (!passos.progressoESaveOffline.ok) falhas.push(`progressoESaveOffline falhou: ${JSON.stringify(passos.progressoESaveOffline)}`)
@@ -676,8 +655,9 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
     await page.waitForFunction(() => document.querySelector('#transicao')?.hidden === true, null, { timeout: 20_000, polling: 200 }).catch(() => {})
     await fecharPainelMissaoSeAberto(page, clickOpts)
     const stStras = await lerEstadoJogo(page)
+    await descarregarBridge(page, arquivoDadosLocais)
     const dadosDiscoPosViagem = existsSync(arquivoDadosLocais) ? JSON.parse(readFileSync(arquivoDadosLocais, 'utf8')) : null
-    const memDiscoPosViagem = dadosDiscoPosViagem?.['freiburg-memoria-v1'] ? JSON.parse(dadosDiscoPosViagem['freiburg-memoria-v1']) : null
+    const memDiscoPosViagem = dadosDiscoPosViagem?.chaves?.['freiburg-memoria-v1'] ? JSON.parse(dadosDiscoPosViagem.chaves['freiburg-memoria-v1']) : null
 
     passos.trocaCidadeOffline = {
       ok: viajou === true
@@ -721,6 +701,7 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
     console.log(`[${spec.nome}] 6A/6 reabertura sessao: ok=${passos.reaberturaSessaoA.ok} cidade=${stA.cityId} vocab=${stA.savedVocabCount} em ${((Date.now() - t0) / 1000).toFixed(1)}s`)
     if (!passos.reaberturaSessaoA.ok) falhas.push(`reaberturaSessaoA falhou: ${JSON.stringify(passos.reaberturaSessaoA)}`)
 
+    await descarregarBridge(pageReabrirA, arquivoDadosLocais)
     await pageReabrirA.close()
     await ctx.close()
     ctx = null
@@ -733,9 +714,8 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
       origin: srv.origin,
       plataforma: spec.plataforma,
       perfil: spec.perfil,
-      runtimeT1Integrado,
       dadosIniciais: dadosDoDisco,
-      aoMensagemBridge: msg => aplicarMensagemBridge(msg, estadoEmDisco, arquivoDadosLocais),
+      aoMensagemBridge: msg => aplicarMensagemBridge(msg, arquivoDadosLocais),
       requisicoesExternas,
     })
     const pageReabrirB = await ctxB.newPage()
@@ -757,14 +737,18 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
       return worldFlags.includes('item:Brezel') || progFlags.includes('item:Brezel')
     })
 
+    const chavesRecuperadas = await pageReabrirB.evaluate(chaves =>
+      Object.fromEntries(Object.keys(chaves).map(k => [k, localStorage.getItem(k) === chaves[k]])), dadosDoDisco.chaves)
+    const preferenciasEConversa = CHAVES_DADOS_LOCAIS.filter(k => k !== 'freiburg-memoria-v1')
     passos.reaberturaPosAtualizacaoB = {
       ok: trB.estado === 'pronto'
         && stB.cityId === 'strasbourg'
         && stB.level === 'A1'
         && stB.savedVocabCount >= stDepoisProgresso.savedVocabCount
         && stB.hasConversaStorage
-        && freiburgProgressoPreservado,
-      chavesHidratadasDoDisco: Object.keys(dadosDoDisco).sort(),
+        && freiburgProgressoPreservado && preferenciasEConversa.every(k => chavesRecuperadas[k]),
+      chavesHidratadasDoDisco: Object.keys(dadosDoDisco.chaves).sort(),
+      chavesRecuperadasIdenticas: preferenciasEConversa.filter(k => chavesRecuperadas[k]),
       cityId: stB.cityId,
       level: stB.level,
       savedVocabCount: stB.savedVocabCount,
@@ -775,6 +759,8 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
     if (!passos.reaberturaPosAtualizacaoB.ok) falhas.push(`reaberturaPosAtualizacaoB falhou: ${JSON.stringify(passos.reaberturaPosAtualizacaoB)}`)
 
     await pageReabrirB.close()
+  } catch (err) {
+    falhas.push(err instanceof Error ? err.message : String(err))
   } finally {
     if (ctx) await ctx.close().catch(() => {})
     srv.server.close()
@@ -791,8 +777,9 @@ async function validarPerfil(browser, spec, { exigirT1 = false }) {
     plataforma: spec.plataforma,
     perfil: spec.perfil,
     bundleDir: spec.bundleRel,
+    bundleSha256: JSON.parse(readFileSync(join(spec.bundleDir, 'apple-bundle-manifest.json'), 'utf8')).totais.sha256,
+    modoCompatibilidadePreMergeT1: false,
     runtimeT1Integrado,
-    modoCompatibilidadePreMergeT1: !runtimeT1Integrado,
     duracaoMs: Date.now() - t0,
     ok: falhas.length === 0,
     falhas,
@@ -815,7 +802,6 @@ async function main() {
   const args = process.argv.slice(2)
   const saidaJson = args.includes('--json') ? args[args.indexOf('--json') + 1] : null
   const filtroPerfil = args.includes('--perfil') ? args[args.indexOf('--perfil') + 1] : null
-  const exigirT1 = args.includes('--exigir-t1')
   const macBundle = join(ROOT, 'dist-apple/macos/web')
   const iosBundle = join(ROOT, 'dist-apple/ios/web')
 
@@ -828,7 +814,7 @@ async function main() {
       esperadoPerfilLeve: false,
       bundleDir: macBundle,
       bundleRel: 'dist-apple/macos/web',
-      contextOptions: { viewport: { width: 800, height: 700 } },
+      contextOptions: { viewport: { width: 800, height: 700 }, serviceWorkers: 'block' },
     },
     {
       nome: 'iphone-13-leve',
@@ -838,7 +824,7 @@ async function main() {
       esperadoPerfilLeve: true,
       bundleDir: iosBundle,
       bundleRel: 'dist-apple/ios/web',
-      contextOptions: { ...devices['iPhone 13'] },
+      contextOptions: { ...devices['iPhone 13'], serviceWorkers: 'block' },
     },
   ]
   const perfis = filtroPerfil
@@ -855,7 +841,13 @@ async function main() {
   const resultados = []
   try {
     for (const spec of perfis) {
-      const r = await validarPerfil(browser, spec, { exigirT1 })
+      let r
+      try { r = await validarPerfil(browser, spec) }
+      catch (err) {
+        r = { nome: spec.nome, plataforma: spec.plataforma, perfil: spec.perfil, ok: false,
+          duracaoMs: 0, runtimeT1Integrado: bundleTemRuntimeT1(spec.bundleDir), falhas: [String(err)],
+          rede: { requisicoesExternas: [], apiOffline503: 0 }, erros: { pageErrors: [] } }
+      }
       resultados.push(r)
       console.log(
         `${r.ok ? 'OK   ' : 'FALHA'} ${r.nome} (${(r.duracaoMs / 1000).toFixed(1)}s) ` +
@@ -873,7 +865,8 @@ async function main() {
     geradoEm: new Date().toISOString(),
     ambiente: {
       sistemaOperacional: process.platform,
-      navegador: 'Chromium headless (Playwright, WebGL por software no container Linux; zero capturas de tela)',
+      navegador: 'Chromium headless (Playwright; zero capturas de tela)',
+      host: 'HTTP loopback + bridge v1 simulados; não WKWebView nem compilação/assinatura Apple',
     },
     ok: resultados.every(r => r.ok),
     perfis: resultados,
@@ -888,7 +881,7 @@ async function main() {
   process.exit(relatorio.ok ? 0 : 1)
 }
 
-main().catch(err => {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(err => {
   console.error(`ERRO validar-offline-apple: ${err instanceof Error ? err.stack || err.message : String(err)}`)
   process.exit(1)
 })

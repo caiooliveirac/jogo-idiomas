@@ -10,3 +10,10 @@ apple/build
 *.ipa
 *.xcarchive
 *.app
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.pem
+*.key

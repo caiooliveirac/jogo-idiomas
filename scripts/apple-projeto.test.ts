@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -312,19 +313,6 @@ function removerComentariosEStringsSwift(codigo: string): string {
   return out
 }
 
-function listarTodosArquivos(dir: string): string[] {
-  const out: string[] = []
-  for (const entrada of readdirSync(dir)) {
-    const completo = join(dir, entrada)
-    if (statSync(completo).isDirectory()) {
-      out.push(...listarTodosArquivos(completo))
-    } else {
-      out.push(completo)
-    }
-  }
-  return out
-}
-
 function coletarReferenciasUuid(valor: PbxValue, destino: Set<string>, chavePai = '') {
   if (typeof valor === 'string') {
     if (UUID_RE.test(valor)) destino.add(valor)
@@ -514,10 +502,12 @@ describe('Projeto Xcode reproduzível (apple/JogoIdiomas.xcodeproj)', () => {
       const target = targetsPorNome.get(nome)!
       const phases = (target.obj.buildPhases as string[]).map((pid) => objects[pid])
       const sourcesPhase = phases.find((p) => p.isa === 'PBXSourcesBuildPhase')!
-      expect((sourcesPhase.files as string[]).length).toBe(ARQUIVOS_SWIFT_COMPARTILHADOS.length)
+      expect((sourcesPhase.files as string[]).map(id => objects[objects[id].fileRef as string].path).sort())
+        .toEqual([...ARQUIVOS_SWIFT_COMPARTILHADOS].sort())
+      expect(objects[target.obj.productReference as string].path).toBe(nome + '.app')
 
       const resourcesPhase = phases.find((p) => p.isa === 'PBXResourcesBuildPhase')!
-      expect((resourcesPhase.files as string[]).length).toBe(1)
+      expect((resourcesPhase.files as string[]).map(id => objects[objects[id].fileRef as string].path)).toEqual(['Assets.xcassets'])
 
       const scriptPhase = phases.find((p) => p.isa === 'PBXShellScriptBuildPhase')!
       expect(scriptPhase).toBeDefined()
@@ -862,7 +852,13 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
   })
 
   it('não commita chaves privadas, certificados, perfis de provisionamento nem Team ID real em apple/', () => {
-    const arquivos = listarTodosArquivos(APPLE_DIR)
+    // Verifica o que pode entrar no git, não Local.xcconfig nem o
+    // provisionamento que Xcode legitimamente produz fora do git.
+    const listed = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: REPO_ROOT, encoding: 'utf8' })
+    expect(listed.status).toBe(0)
+    const tracked = listed.stdout.split('\0').filter(Boolean)
+    for (const name of tracked) expect(name).not.toMatch(/\.(p12|pfx|mobileprovision|provisionprofile|cer|pem|key)$/i)
+    const arquivos = tracked.filter(p => p.startsWith('apple/')).map(p => join(REPO_ROOT, p))
     const extensoesProibidas = /\.(p12|mobileprovision|provisionprofile|cer|pem|key|ipa|xcarchive)$/i
 
     for (const arquivo of arquivos) {
@@ -880,4 +876,44 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
       )
     }
   })
+})
+
+describe('regressões nativas #685', () => {
+  it('serializa stop e callbacks de WebKit no main; I/O da API ocorre na fila de trabalho', () => {
+    const swift = readFileSync(join(APPLE_DIR, 'Shared/GameSchemeHandler.swift'), 'utf8')
+    expect(swift).toMatch(/func startTask[\s\S]*?dispatchPrecondition\(condition: \.onQueue\(\.main\)\)/)
+    expect(swift).toMatch(/func stopTask[\s\S]*?dispatchPrecondition\(condition: \.onQueue\(\.main\)\)/)
+    expect(swift).toMatch(/if Self\.isAPIPath\(url\.path\) \{\s*fileQueue\.async[\s\S]*?handleAPIRequest/)
+    expect(swift).toMatch(/dispatchPrecondition\(condition: \.onQueue\(\.main\)\)[\s\S]*?task\.didReceive\(response\)[\s\S]*?isTaskActive\(taskId\)[\s\S]*?task\.didReceive\(data\)[\s\S]*?finishTask\(taskId\)[\s\S]*?task\.didFinish\(\)/)
+    expect(swift).toContain('completionHandler(nil)')
+    expect(swift).toContain('body.count <= Self.maxForwardedBodyBytes')
+    expect(swift).toContain('bodyData.count == expectedLength')
+  })
+  it('ponte v1 preserva parciais, rejeita timestamp inválido e só aceita documento do jogo (não API nem bot)', () => {
+    const storage = readFileSync(join(APPLE_DIR, 'Shared/GameStorageBridge.swift'), 'utf8')
+    const web = readFileSync(join(APPLE_DIR, 'Shared/GameWebView.swift'), 'utf8')
+    expect(storage).toContain('atualizadoEm <= 9_007_199_254_740_991')
+    expect(storage).toContain('timestamp >= oldTimestamp')
+    expect(storage).toContain('keys.merge(incomingKeys)')
+    expect(storage).toContain('!incomingKeys.isEmpty')
+    expect(storage).toContain('isValidValue(key, stringValue)')
+    expect(storage).toContain('$0.name == "bot" && $0.value == "1"')
+    expect(web).toContain('if GameStorageBridge.isGameDocument(url)')
+    expect(web).toContain('if navigationAction.targetFrame?.isMainFrame == true')
+    expect(web).toContain('refreshBootstrapUserScript()')
+    expect(readFileSync(join(APPLE_DIR, 'Shared/JogoIdiomasApp.swift'), 'utf8')).toContain('Window("Jogo de Idiomas", id: "jogo")')
+  })
+  it.skipIf(process.platform !== 'darwin')('executa o Swift real: Range, HTTP, cancelamento, snapshot, escape e reabertura', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'apple-regression-'))
+    try {
+      const bin = join(dir, 'regressoes')
+      const compilar = spawnSync('swiftc', ['-swift-version', '5', 'apple/Shared/GameSchemeHandler.swift',
+        'apple/Shared/GameStorageBridge.swift', 'apple/Tests/AppleRegression.swift', '-o', bin],
+      { cwd: REPO_ROOT, encoding: 'utf8', timeout: 120_000 })
+      expect(compilar.status, compilar.stderr).toBe(0)
+      const rodar = spawnSync(bin, [], { encoding: 'utf8', timeout: 30_000 })
+      expect(rodar.status, rodar.stderr).toBe(0)
+      expect(rodar.stdout).toContain('AppleRegression OK')
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+  }, 160_000)
 })

@@ -6,6 +6,14 @@ import WebKit
 /// Partial Content (`Range`) para reprodução de áudio MP3 no iOS e encaminhamento
 /// opcional das rotas `/jogo/api/*` para a nuvem sem nunca bloquear o modo offline.
 final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
+    // A API opcional tem destino fixo. Um redirect não deve encaminhar dados a outro serviço.
+    private final class CloudDelegate: NSObject, URLSessionTaskDelegate {
+        func urlSession(_ session: URLSession, task: URLSessionTask,
+                        willPerformHTTPRedirection response: HTTPURLResponse,
+                        newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+            completionHandler(nil)
+        }
+    }
     static let scheme = "jogo-idiomas"
     static let host = "app"
     static let appPathPrefix = "/jogo/"
@@ -106,7 +114,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         configuration.httpShouldSetCookies = true
         configuration.httpCookieAcceptPolicy = .always
         configuration.httpCookieStorage = HTTPCookieStorage.shared
-        self.cloudSession = URLSession(configuration: configuration)
+        self.cloudSession = URLSession(configuration: configuration, delegate: CloudDelegate(), delegateQueue: nil)
 
         super.init()
     }
@@ -118,6 +126,11 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
     // MARK: - WKURLSchemeHandler
 
     func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
+        startTask(urlSchemeTask)
+    }
+
+    // Entradas separadas para exercitar o ciclo de vida sem criar uma WKWebView no teste CLI.
+    func startTask(_ urlSchemeTask: WKURLSchemeTask) {
         dispatchPrecondition(condition: .onQueue(.main))
         let taskId = ObjectIdentifier(urlSchemeTask)
         registerTask(taskId)
@@ -161,6 +174,10 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
     }
 
     func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {
+        stopTask(urlSchemeTask)
+    }
+
+    func stopTask(_ urlSchemeTask: WKURLSchemeTask) {
         dispatchPrecondition(condition: .onQueue(.main))
         let taskId = ObjectIdentifier(urlSchemeTask)
         let networkTask: URLSessionDataTask?
@@ -263,7 +280,11 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
                     bodyData = try Self.readFileRange(url: fileURL, start: start, length: expectedLength)
                 }
 
-                let contentLength = method == "HEAD" ? expectedLength : bodyData.count
+                guard method == "HEAD" || bodyData.count == expectedLength else {
+                    deliverTextError(to: task, taskId: taskId, url: localURL, statusCode: 500, message: "Arquivo local incompleto")
+                    return
+                }
+                let contentLength = expectedLength
                 let headers: [String: String] = [
                     "Content-Type": mimeType,
                     "Accept-Ranges": "bytes",
@@ -497,7 +518,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
               let url = URL(string: trimmed),
               url.scheme?.lowercased() == "https",
               let host = url.host,
-              !host.isEmpty else {
+              !host.isEmpty, url.user == nil, url.password == nil, url.query == nil, url.fragment == nil else {
             return nil
         }
         return url
@@ -570,7 +591,8 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
             self.clearNetworkTask(taskId)
             guard self.isTaskActive(taskId) else { return }
 
-            guard error == nil, let httpResponse = response as? HTTPURLResponse else {
+            guard error == nil, let httpResponse = response as? HTTPURLResponse,
+                  !(300..<400).contains(httpResponse.statusCode) else {
                 self.deliverOfflineAPIResponse(to: task, taskId: taskId, url: localURL)
                 return
             }
