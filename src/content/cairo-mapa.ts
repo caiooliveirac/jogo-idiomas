@@ -3,13 +3,14 @@
 // marco do trecho Bayn al-Qasrayn) e chega ao Sabil-Kuttab de ʿAbd al-Raḥman Katkhuda (leste, solto no norte).
 // Arquitetura própria (estilo 'egito', render/egito.ts): casas de telhado plano com muxarabi, mesquita monumental com
 // cúpula e minarete (lado menor ≥ 7 m), sabil-kuttab (lado menor < 7 m) e arco pontudo sobre a rua.
-// Nada de Freiburg/Strasbourg/Kyoto: sem Bächle (`water` vazio), sem telhado de duas águas, sem kit de casas nem mosaicos.
+// Nada de Freiburg/Strasbourg/Kyoto: sem Bächle (sem curso d'água), sem telhado de duas águas, sem kit de casas nem mosaicos.
 // Os `name` das caixas são estáveis: o motor visual troca o greybox pelo .glb pelo nome (desenhoPorNome).
 // Rua livre entre x = -5 e x = 5 (10 m); o arco deixa 8,2 m entre os pilares. Fachadas da rua: casas a oeste
 // (x < 0, d > w) olham para +x; a leste (x > 0, d > w) para -x (streetSide).
 // Coordenadas: desenho fiel ao pedido da #309; arte/cidades/cairo/rua.json (vault) não estava acessível no sandbox.
 import type { Box, MapData } from '../core/map.ts'
 import { cairoInteriors } from './cairo-interiores.ts'
+import { multidaoCairo } from './multidao-cairo.ts'
 
 const ARENITO = '#d9c29a', OCRE = '#c99a5b', CAL = '#e8dcc4', POEIRA = '#bfa882', PEDRA = '#cbb48a'
 const PALETA = [ARENITO, OCRE, CAL, POEIRA, PEDRA]
@@ -77,6 +78,7 @@ export const CAIRO_NOMES = {
 
 export const cairoMapa: MapData = {
   estilo: 'egito',
+  multidao: multidaoCairo,
   bounds: { minX: -24, maxX: 72, minZ: -60, maxZ: 32 },
   ground: '#cdb994',
   street: { x: 0, z: -14, w: 10, d: 88 },
@@ -114,10 +116,18 @@ export const cairoMapa: MapData = {
     { x: 52, z: -44.5, kind: 'banco' },
     { x: 64, z: -44.5, kind: 'arvore', r: 0.6 },
   ],
-  water: [],
-  branchOk: [],
-  branchWrong: [],
-  anchors: { start: { x: 0, z: 24 }, hug: { x: -3.4, z: 7.4 }, lena: { x: 2, z: 13 }, lenaWait: { x: 2, z: 13 }, decoys: [], clumps: [] },
+  // O rumo inicial do herói é `anchors.lookAt` (pacote de cidade, #620): a ahwa do ʿAmm Sayyid, a oeste.
+  anchors: { start: { x: 0, z: 24 }, lookAt: { x: -3.4, z: 7.4 } },
+  // Horizonte em dados: o vale do Nilo aberto a oeste e o ocre do Muqattam a leste/sudeste (t3 lê).
+  horizonte: {
+    cristas: [
+      { distancia: 350, cor: '#a8875c', perfil: [{ azimute: -70, altura: 0.35 }, { azimute: -20, altura: 0.55 }, { azimute: 30, altura: 0.3 }] },
+      { distancia: 750, cor: '#c2a57c', perfil: [{ azimute: -90, altura: 0.5 }, { azimute: -30, altura: 0.8 }, { azimute: 40, altura: 0.4 }] },
+      { distancia: 1300, cor: '#d9c7a4', perfil: [{ azimute: -110, altura: 0.4 }, { azimute: -45, altura: 0.65 }, { azimute: 60, altura: 0.3 }] },
+    ],
+    marco: { nome: 'Muqattam · المقطم', azimute: -45, altura: 0.7 },
+    planicie: { nome: 'Vale do Nilo · وادي النيل', azimute: 180 },
+  },
   labels: [
     { text: "شارع المعز · Shari' al-Muizz", at: { x: 0, z: 20 } },
     { text: 'قهوة · ahwa do ʿAmm Sayyid', at: { x: -4.4, z: 4 } },

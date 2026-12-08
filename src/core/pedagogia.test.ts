@@ -618,7 +618,7 @@ describe('regressões adversariais da integração t4', () => {
   it('painel da previsão antes do nó e consulta durante a perseguição marcam o desafio certo', () => {
     const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 })
     consultWord(g, 'Boot', 'quest', 'previsão', DESAFIO_BARCO.id)
-    g.state.player = { ...g.state.lena }
+    g.state.player = { ...g.state.posAtividade.lena }
     step(g, 0.1)
     choose(g, visibleChoices(g).find(c => c.effect === 'ajudar')!)
     expect(g.state.node).toBeNull()
@@ -635,7 +635,8 @@ describe('regressões adversariais da integração t4', () => {
   it('resgatar sem pista ou com seta não demonstra escuta nem leitura autônoma', () => {
     for (const level of ['A1', 'B1'] as const) {
       const g = newGame(freiburg, freiburgMapa, level)
-      g.state.player = { x: g.state.lena.x + 8, z: g.state.lena.z }
+      const lp = g.state.posAtividade.lena
+      g.state.player = { x: lp.x + 8, z: lp.z }
       step(g, 0.1)
       expect(g.state.node).toBeNull()
       g.state.player = { ...g.state.boats.find(b => !b.decoy)!.pos }
@@ -657,8 +658,7 @@ it('conteúdo permanece dados e catálogo de cada cidade aponta para seus nós r
       expect(ch.lang).toBe(city.lang)
       expect(
         city.npcs.some(n => n.id === ch.contexto.npc)
-        || Boolean(city.spots?.some(sp => sp.id === ch.contexto.npc))
-        || (city.lostItem && ch.contexto.npc === 'lena'),
+        || Boolean(city.spots?.some(sp => sp.id === ch.contexto.npc)),
       ).toBe(true)
       for (const level of LEVELS) for (const id of [ch.contexto.no, ...(ch.contexto.nos ?? [])]) {
         expect(city.dialog[level][id], id).toBeDefined()

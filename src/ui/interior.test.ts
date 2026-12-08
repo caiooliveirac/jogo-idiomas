@@ -847,12 +847,13 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
       const streetLabels = visible()
       // Nome de pessoa só aparece perto dela (e só o da mais próxima); longe, nenhum nome flutua.
       const pessoas = [...freiburg.npcs.filter(n => n.node).map(n => freiburg.speakers[n.who] ?? n.id), 'Lena']
-      const dist = Math.hypot(g.state.lena.x - g.state.player.x, g.state.lena.z - g.state.player.z)
+      const lenaPos = g.state.posAtividade.lena
+      const dist = Math.hypot(lenaPos.x - g.state.player.x, lenaPos.z - g.state.player.z)
       if (dist > ROTULO_PERTO_M) expect(streetLabels).not.toContain('Lena')
       expect(streetLabels.length).toBeLessThanOrEqual(1) // no máximo um rótulo no mundo inteiro
       void pessoas
       const salvo = g.state.player
-      g.state.player = { x: g.state.lena.x + 1, z: g.state.lena.z }
+      g.state.player = { x: lenaPos.x + 1, z: lenaPos.z }
       hud.update(g, view)
       expect(visible()).toContain('Lena')
       g.state.player = salvo
@@ -873,7 +874,7 @@ describe('auditoria #133: save v3 integrado, vocabulário e HUD', () => {
       expect(travel).not.toHaveBeenCalled()
       hud.update(g, view)
       // dentro também: só o rótulo mais próximo (a até ROTULO_PERTO_M), e nunca um da rua
-      const dentro = interiorLabels(def, g.state.hugWork).map(l => l.text)
+      const dentro = interiorLabels(def, g.state.workClock).map(l => l.text)
       expect(visible().length).toBeLessThanOrEqual(1)
       expect(visible().every(t => dentro.includes(t))).toBe(true)
       expect(get('#corrida').hidden).toBe(true)

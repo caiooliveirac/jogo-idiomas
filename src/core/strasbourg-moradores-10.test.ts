@@ -132,7 +132,7 @@ describe('Strasbourg: o 10º morador com corpo do elenco (#540, meta final 10)',
     expect(dist(rota[rota.length - 1], p)).toBeLessThan(0.01)
     expect(distSegmento(p, start, ROUX.at)).toBeGreaterThan(4)
     expect(p.x >= -4 && p.x <= 4 && p.z >= -14 && p.z <= 0).toBe(false)
-    for (const w of strasbourgMapa.water) expect(dist(p, w), 'água').toBeGreaterThan(1)
+    for (const w of strasbourgMapa.water ?? []) expect(dist(p, w), 'água').toBeGreaterThan(1)
     const ocupados: [string, Vec][] = [
       ['start', start],
       ...(strasbourgMapa.stations ?? []).map(s => [`estação ${s.id}`, s.at] as [string, Vec]),

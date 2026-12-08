@@ -6,7 +6,8 @@ import { ORDERS } from '../content/encomendas/index.ts'
 import { discoveryChallengeId, discoveryRewardFlags, restoreDiscoveries, type DiscoveryDef } from '../core/descobertas.ts'
 import { orderRewardFlags, restoreOrders } from '../core/encomendas.ts'
 import { world } from '../content/world.ts'
-import { activeChallenge, npcHasKnowledge, type Game } from '../core/game.ts'
+import { activeChallenge, desafioDeAtividadeEmCurso, npcHasKnowledge, npcStatusAtividade, type Game } from '../core/game.ts'
+import { preservarEmNovaVisita } from '../core/pacote-cidade.ts'
 import { normalizeDiary } from '../core/diario.ts'
 import { captureCityInteriors, clearActiveCityInteriors, type SavedCityInteriors } from '../core/interiores.ts'
 import { destinations } from '../core/world.ts'
@@ -20,7 +21,7 @@ import {
   cloneNpcMemoryMap, npcIsInteractive, npcProgress,
   type CityProgress as StoryletCityProgress,
 } from '../core/storylets.ts'
-import type { Level } from '../core/types.ts'
+import type { CityContent, Level } from '../core/types.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
 export type { ChallengeDef, ChoiceReason, CityProgress, DiscoveryProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
@@ -251,45 +252,38 @@ export interface NpcChoiceStatus {
   focused: boolean
 }
 
+/** A cidade lembra das escolhas do jogador? (memória genérica para a tela inicial) */
+export function memoriaCidade(city: Pick<CityContent, 'id' | 'atividades'>, saved: SavedState): boolean {
+  const key = city.id.trim().toLowerCase()
+  const w = saved.world?.[key]
+  if (w && (w.flags.length > 0 || w.completedStorylets.length > 0 || Object.keys(w.npcMemory).length > 0)) return true
+  const p = saved.progresso[key]
+  if (p && hasCityProgressData(p)) return true
+  if (saved.lenaAmiga && Boolean(city.atividades?.length)) return true
+  return false
+}
+
 /** Lista todos os NPCs interativos simultâneos da cidade com progresso e memória real. */
 export function cityNpcStatuses(g: Game): NpcChoiceStatus[] {
   const s = g.state
   const chs = g.city.challenges ?? []
   const out: NpcChoiceStatus[] = []
-  if (g.city.lostItem) {
-    const done = s.flags.includes('devolvido') || s.completedStorylets.includes('lena-barco')
-    const ch = done && s.flags.includes('reencontro')
-      ? chs.find(c => c.id === 'corrida-baechle' && !isChallengeDone(c, s.flags)) ?? chs.find(c => c.contexto.npc === 'lena')
-      : chs.find(c => c.contexto.npc === 'lena')
-    const aff = s.npcMemory.lena?.affinity ?? (done || s.flags.includes('amiga') ? 1 : 0)
-    out.push({
-      npcId: 'lena',
-      name: g.city.speakers.lena ?? 'Lena',
-      role: 'Criança no Bächle',
-      summary: done ? 'Barquinho devolvido · corrida livre após a padaria' : 'Barquinho no Bächle perto da Fischbrunnen',
-      challengeId: ch?.id,
-      affinity: aff,
-      priceDelta: s.npcMemory.lena?.priceDelta ?? 0,
-      done,
-      available: true,
-      focused: s.activeNpcFocus === 'lena',
-    })
-  }
   for (const n of g.city.npcs) {
-    if (!npcIsInteractive(g.city, n)) continue
+    const at = npcStatusAtividade(g, n.id)
+    if (!at && !npcIsInteractive(g.city, n)) continue
     const p = npcProgress(s, g.city, n.id)
-    if ((n.if || !n.node) && !p.available && !p.done) continue
+    if (!at && (n.if || !n.node) && !p.available && !p.done) continue
     const ch = chs.find(c => c.contexto.npc === n.id)
     out.push({
       npcId: n.id,
       name: p.name,
       role: p.role,
-      summary: p.summary,
-      challengeId: p.activeStorylet?.challengeId ?? ch?.id,
-      affinity: p.affinity,
+      summary: at?.resumo ?? p.summary,
+      challengeId: at?.desafioId ?? p.activeStorylet?.challengeId ?? ch?.id,
+      affinity: at ? at.afinidade : p.affinity,
       priceDelta: p.priceDelta,
-      done: p.done,
-      available: p.available || npcHasKnowledge(g, n.id),
+      done: at ? at.feito : p.done,
+      available: at ? at.disponivel : (p.available || npcHasKnowledge(g, n.id)),
       focused: s.activeNpcFocus === n.id,
     })
   }
@@ -330,7 +324,7 @@ export function captureMemory(
   for (const ch of g.city.challenges ?? []) {
     if (isChallengeDone(ch, g.state.flags)) continue
     const assists = [...(g.state.challengeAssists[ch.id] ?? [])]
-    if (active?.id === ch.id || ((g.state.boat === 'pego' || g.state.boat === 'fugindo') && ch.contexto.evento === 'barco_pego') ||
+    if (active?.id === ch.id || desafioDeAtividadeEmCurso(g, ch.id) ||
         g.state.evidence.some(e => e.challengeId === ch.id && !e.ok)) assists.push('escolha-guiada')
     if (assists.length) challengeAssists[ch.id] = [...new Set(assists)]
   }
@@ -405,13 +399,16 @@ export function resetCityVisit(
   const key = cityId.trim().toLowerCase()
   const previous = next.progresso[key]
   const prevWorld = next.world?.[key]
-  const memoria = Object.values(world.cities).find(c => c.content.id === key)?.content.memoria ?? []
+  const content = Object.values(world.cities).find(c => c.content.id === key)?.content
+  const memoria = content?.memoria ?? []
+  // O que a cidade declara preservar entre visitas (desafios, prefixos de flags e de nós).
+  const preservar = preservarEmNovaVisita(content)
   const keepFlag = (f: string) => f.startsWith('pista:') || memoria.some(p => f.startsWith(p))
   const kept = [...new Set([
     ...sanitizeTheoFlags([
       ...(previous?.flags ?? []),
       ...(prevWorld?.flags ?? []),
-    ]).filter(f => f === 'theo' || f.startsWith('theo:')),
+    ]).filter(f => preservar.flags.some(p => f === p || f.startsWith(p + ':'))),
     ...(previous?.flags.filter(keepFlag) ?? []),
     ...(prevWorld?.flags.filter(keepFlag) ?? []),
     ...orderRewardFlags(ORDERS, next.orders, key),
@@ -419,7 +416,7 @@ export function resetCityVisit(
   ])]
   // O progresso das descobertas sobrevive à visita, logo suas evidências e
   // referências ao vocabulário também devem sobreviver (inclusive fonte aberta).
-  const preservedChallenges = new Set(['strasbourg-theo-bis', 'strasbourg-theo-musica', ...discoveriesCatalog.map(discoveryChallengeId)])
+  const preservedChallenges = new Set([...preservar.desafios, ...discoveriesCatalog.map(discoveryChallengeId)])
   if (kept.length || previous) {
     next.progresso[key] = sanitizeCityProgress({
       flags: kept,
@@ -430,13 +427,13 @@ export function resetCityVisit(
     })
     if (!hasCityProgressData(next.progresso[key])) delete next.progresso[key]
   }
-  const theoChallenges = new Set(['strasbourg-theo-bis', 'strasbourg-theo-musica'])
-  const onlyTheo = <T>(record: Record<string, T> | undefined) =>
-    Object.fromEntries(Object.entries(record ?? {}).filter(([id]) => theoChallenges.has(id)))
+  const desafiosPreservados = new Set(preservar.desafios)
+  const onlyPreservados = <T>(record: Record<string, T> | undefined) =>
+    Object.fromEntries(Object.entries(record ?? {}).filter(([id]) => desafiosPreservados.has(id)))
   if (next.world) {
     if (kept.length && prevWorld) {
-      const attemptedNodes = prevWorld.attemptedNodes?.filter(id => /^[^:]+:theo_/.test(id)) ?? []
-      const assists = onlyTheo(prevWorld.challengeAssists)
+      const attemptedNodes = prevWorld.attemptedNodes?.filter(id => preservar.nos.some(p => id.split(':')[1]?.startsWith(p))) ?? []
+      const assists = onlyPreservados(prevWorld.challengeAssists)
       next.world[key] = {
         flags: kept,
         // main: memória por morador e storylets concluídos atravessam a visita nova (só as flags do dia recomeçam)

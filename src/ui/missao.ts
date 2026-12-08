@@ -1,7 +1,7 @@
 // Quadro Não Linear da Cidade + Cartões de Missão (issues #3, #25 e #28).
 // Permite escolher livremente entre todas as opções simultâneas da cidade (por interesse, habilidade ou NPC),
 // mantendo previsão antes da quest e evidência real depois (XP do personagem ≠ proficiência do idioma).
-import { has, type Game } from '../core/game.ts'
+import { atividadeEmAndamento, has, type Game } from '../core/game.ts'
 import type { Level, Word } from '../core/types.ts'
 import { npcProgress } from '../core/storylets.ts'
 import {
@@ -29,7 +29,6 @@ const ASSIST_LABEL: Record<Assist, string> = {
 
 const INTEREST_PT: Record<string, string> = {
   historia: 'História',
-  'historia-baechle': 'História do Bächle',
   amizade: 'Amizade',
   cidade: 'Cidade',
   gastronomia: 'Gastronomia',
@@ -125,7 +124,7 @@ function buildCityBoardOptions(g: Game): BoardOption[] {
     const mem = s.npcMemory[st.npcId]
     const hasProgress = Boolean(
       (mem && (mem.interactions > 0 || mem.affinity > 0 || mem.tags.length > 0 || mem.clues.length > 0)) ||
-      (st.npcId === 'lena' && (s.boat === 'fugindo' || s.boat === 'pego')),
+      atividadeEmAndamento(g, st.npcId),
     )
     const status: BoardOption['status'] = st.done ? 'concluido' : hasProgress ? 'em-andamento' : 'disponivel'
 
@@ -332,7 +331,8 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
   const done = isChallengeDone(challenge, doneFlags)
   const allDone = allChallenges.length > 0 && allChallenges.every(c => isChallengeDone(c, doneFlags))
   const nextPending = allChallenges.find(c => !isChallengeDone(c, doneFlags))
-  const corridaAguardando = challenge.id === 'corrida-baechle' && !doneFlags.includes('reencontro')
+  const aguardando = challenge.aguardando ?? null
+  const missaoAguardando = aguardando && !doneFlags.includes(aguardando.flag)
   const langName = langDisplayName(challenge.lang)
   const currentNpc = npcStatuses.find(n => n.npcId === challenge.contexto.npc)
   const shortCityName = cityName ? cityName.split('·')[0].trim() : ''
@@ -406,9 +406,9 @@ export function renderForecastCard(opts: ForecastCardOpts): string {
       ${currentNpc?.available ? `<button type="button" class="missao-sec alvo-toque" data-missao-action="focus-npc" data-npc="${esc(currentNpc.npcId)}" data-challenge="${esc(challenge.id)}">Conversar novamente com ${esc(currentNpc.name)}</button>` : ''}
       ${nextPending ? `<button type="button" class="missao-sec alvo-toque" data-missao-action="select" data-challenge="${esc(nextPending.id)}">Próxima: ${esc(nextPending.titulo)}</button>` : ''}
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>`
-  } else if (corridaAguardando) {
+  } else if (missaoAguardando) {
     actionsHtml = `
-      <p class="hint">A corrida acontece no reencontro, depois do barco e da padaria. Passeie para longe da fonte e volte quando a Lena chamar.</p>
+      <p class="hint">${esc(aguardando.texto)}</p>
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>`
   } else {
     actionsHtml = `

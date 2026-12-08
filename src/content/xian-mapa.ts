@@ -3,7 +3,7 @@
 // A oeste sai a viela Huajuexiang (化觉巷), que leva à Grande Mesquita com o pavilhão 省心楼.
 // Arquitetura própria (estilo 'china', render/china.ts). Nada de Freiburg, Strasbourg ou Kyoto: sem água, sem
 // fachada europeia, sem kit de casas de outra cidade. O casario sem nome é `loja-xian` pronto para o kit chinês.
-// Hug/lena/decoys são âncoras do barquinho de Freiburg; aqui só servem para apontar o rumo inicial do herói.
+// O rumo inicial do herói é `anchors.lookAt` (pacote de cidade, #620): nasce olhando pela rua até a Torre do Tambor.
 import type { Box, MapData } from '../core/map.ts'
 import { xianInteriors } from './xian-interiores.ts'
 import { multidaoXian } from './multidao-xian.ts'
@@ -159,11 +159,18 @@ export const xianMapa: MapData = {
     { x: 14, z: -44, kind: 'arvore', r: 0.6 },
     { x: 1, z: -53, kind: 'banco' },
   ],
-  water: [],
-  branchOk: [],
-  branchWrong: [],
-  // start no sul da rua, hug adiante (−z): o herói nasce olhando para a Torre do Tambor
-  anchors: { start: { x: 0, z: 30 }, hug: { x: 0, z: 18 }, lena: { x: 0, z: -18 }, lenaWait: { x: 0, z: -18 }, decoys: [], clumps: [] },
+  // start no sul da rua, lookAt adiante (−z): o herói nasce olhando para a Torre do Tambor
+  anchors: { start: { x: 0, z: 30 }, lookAt: { x: 0, z: 18 } },
+  // Horizonte em dados: planície de Guanzhong aberta, planalto de Loess ao norte e Qinling ao sul (t3 lê).
+  horizonte: {
+    cristas: [
+      { distancia: 400, cor: '#b09a6a', perfil: [{ azimute: 40, altura: 0.3 }, { azimute: 90, altura: 0.5 }, { azimute: 140, altura: 0.3 }] },
+      { distancia: 900, cor: '#c2ae85', perfil: [{ azimute: 20, altura: 0.45 }, { azimute: 90, altura: 0.7 }, { azimute: 160, altura: 0.4 }] },
+      { distancia: 1500, cor: '#d0c2a2', perfil: [{ azimute: -140, altura: 0.5 }, { azimute: -90, altura: 0.8 }, { azimute: -40, altura: 0.45 }] },
+    ],
+    marco: { nome: 'Planalto de Loess · 黄土高原', azimute: 90, altura: 0.6 },
+    planicie: { nome: 'Planície de Guanzhong · 关中平原', azimute: 0 },
+  },
   labels: [
     { text: '鼓楼 · Torre do Tambor', at: { x: 0, z: -24 } },
     { text: '北院门 · Beiyuanmen', at: { x: 0, z: 10 } },

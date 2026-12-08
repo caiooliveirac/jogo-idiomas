@@ -46,7 +46,7 @@ describe('nivelamento por palavras (P-42)', () => {
   })
 
   it('tela: convite só nos idiomas com banco; resultado é sugestão, não certificado', () => {
-    const base = { cityName: 'Freiburg · Münsterplatz', lang: 'de', visits: 0, friend: false }
+    const base = { cityName: 'Freiburg · Münsterplatz', lang: 'de', visits: 0, hasMemory: false }
     expect(renderStartScreenHtml(base)).toContain('data-start-action="nivelar"')
     expect(renderStartScreenHtml({ ...base, lang: 'ja' })).not.toContain('data-start-action="nivelar"')
     const t = montarTeste(NIVELAMENTO.de, 1)

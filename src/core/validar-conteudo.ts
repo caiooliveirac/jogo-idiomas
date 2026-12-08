@@ -7,7 +7,9 @@ import { revEscritas, revSemPalavra } from './rev.ts'
 import { clipId } from './clip.ts'
 import type { OrderDef } from './encomendas.ts'
 import { validateInteriorDef } from './interiores.ts'
-import { isBlocked, type MapData } from './map.ts'
+import { ancora, isBlocked, type MapData } from './map.ts'
+import { atividadesDe, npcReal } from './atividades/index.ts'
+import { validarComercio } from './comercio.ts'
 import { validarRuas } from './ruas.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
@@ -203,9 +205,7 @@ function validateChallengeAgainstCity(
   const uniqueNodeIds = [...new Set(nodeIds)]
 
   if (ch.contexto?.npc) {
-    const hasNpc = city.npcs.some(n => n.id === ch.contexto.npc)
-      || Boolean(city.spots?.some(sp => sp.id === ch.contexto.npc))
-      || Boolean(city.lostItem && ch.contexto.npc === 'lena')
+    const hasNpc = npcReal(city, ch.contexto.npc)
     if (!hasNpc) {
       errors.push({
         scope,
@@ -307,8 +307,11 @@ function validateCity(
   if (city.id !== cityId) {
     errors.push({ scope, code: 'city-id-mismatch', message: `chave do mundo "${cityId}" difere de content.id "${city.id}"` })
   }
+  if (!city.name?.trim() || !city.lang?.trim() || !city.intro?.trim()) {
+    errors.push({ scope, code: 'city-package-incomplete', message: 'campos obrigatórios de pacote ausentes (`name`, `lang` ou `intro`)' })
+  }
 
-  // Estações, helpers e barks.wie_bitte obrigatórios
+  // Estações, helpers, tuning e barks.wie_bitte obrigatórios
   if (!map.stations?.length) {
     errors.push({ scope, code: 'city-no-stations', message: 'mapa sem estações de trem (`stations`)' })
   }
@@ -316,6 +319,10 @@ function validateCity(
     errors.push({ scope, code: 'city-no-helpers', message: 'cidade sem frases de apoio (`helpers.repeat` / `helpers.slow`)' })
   }
   for (const level of LEVELS) {
+    const tu = city.tuning?.[level]
+    if (!tu || typeof tu.marker !== 'boolean' || !['sempre', 'toque', 'ajuda'].includes(tu.gloss)) {
+      errors.push({ scope, code: 'city-tuning-incomplete', message: `tuning de ${level} incompleto (exige \`marker\` booleano e \`gloss\` válido)` })
+    }
     const wb = city.barks?.[level]?.wie_bitte
     if (!wb || !wb.de?.trim() || !wb.pt?.trim()) {
       errors.push({ scope, code: 'city-no-wie-bitte', message: `falta \`barks.${level}.wie_bitte\` com texto e tradução` })
@@ -345,7 +352,10 @@ function validateCity(
   }
 
   // Âncoras caminháveis e NPCs alcançáveis
-  if (isBlocked(map, map.anchors.start)) {
+  const start = map.anchors?.start
+  if (!start || typeof start.x !== 'number' || typeof start.z !== 'number') {
+    errors.push({ scope, code: 'anchor-start-missing', message: 'âncora obrigatória `anchors.start` ausente no mapa' })
+  } else if (isBlocked(map, start)) {
     errors.push({ scope, code: 'anchor-blocked', message: `âncora \`start\` está bloqueada por obstáculo/limite do mapa` })
   }
   for (const st of map.stations ?? []) {
@@ -353,13 +363,10 @@ function validateCity(
       errors.push({ scope, code: 'station-blocked', message: `estação "${st.id}" está bloqueada no mapa` })
     }
   }
-  if (city.lostItem) {
-    for (const [label, pt] of [
-      ['hug', map.anchors.hug],
-      ['lena', map.anchors.lena],
-      ['lenaWait', map.anchors.lenaWait],
-    ] as const) {
-      if (isBlocked(map, pt)) {
+  for (const { def } of atividadesDe(city)) {
+    for (const label of [def.anchorInicio, def.anchorEspera, ...(def.ancoraParceira ? [def.ancoraParceira] : [])]) {
+      const pt = ancora(map, label)
+      if (pt && isBlocked(map, pt)) {
         errors.push({ scope, code: 'anchor-blocked', message: `âncora \`${label}\` está bloqueada no mapa` })
       }
     }
@@ -437,20 +444,17 @@ function validateCity(
     }
   }
 
-  // Nós obrigatórios de lostItem
-  if (city.lostItem) {
-    for (const requiredNode of ['lena_oi', 'lena_volta', 'lena_rennen', 'lena_ende']) {
-      for (const level of LEVELS) {
-        if (!city.dialog[level]?.[requiredNode]) {
-          errors.push({
-            scope,
-            code: 'lost-item-node-missing',
-            message: `cidade com lostItem precisa do nó "${requiredNode}" em ${cityId}/${level}`,
-          })
-        }
-      }
+  // Dados das atividades e do comércio (nós, âncoras, trilhas, NPC real) e do pacote.
+  const ativs = atividadesDe(city)
+  for (const { def, rt } of ativs) {
+    for (const message of rt.validate(def, city, map)) errors.push({ scope, code: 'atividade-invalida', message })
+  }
+  for (const a of city.atividades ?? []) {
+    if (!ativs.some(x => x.def === a)) {
+      errors.push({ scope, code: 'atividade-invalida', message: `atividade ${a.id} com tipo desconhecido ${a.tipo}` })
     }
   }
+  for (const message of validarComercio(city)) errors.push({ scope, code: 'comercio-invalido', message })
 
   // Flags produzidas na cidade
   // Contagens, ausência e itens do herói (core/contagem.ts) e rev:<palavra> válidas são flags virtuais.

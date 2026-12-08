@@ -38,6 +38,7 @@ import { DICAS_ESTACAO, ESTACOES } from './content/dicas-estacao.ts'
 import type { Vec } from './core/types.ts'
 import { acoesHeroi } from './ui/acoes-heroi.ts'
 import { createHud, startScreen } from './ui/hud.ts'
+import { subtituloDaCidade } from './core/pacote-cidade.ts'
 import { dueWords, lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
 import type { ProfileByLang } from './core/pedagogia.ts'
 import { rpg } from './content/rpg.ts'
@@ -64,7 +65,7 @@ import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted
 import './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
-  highlightedChallengeIds, nextPendingChallenge,
+  highlightedChallengeIds, memoriaCidade, nextPendingChallenge,
   priorities, questEvidence, resetCityVisit, suggestedReason, type ChoiceReason,
 } from './ui/pedagogia-bridge.ts'
 import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
@@ -1069,7 +1070,8 @@ function telaInicialOuJogo() {
     cityName: city.name,
     lang: city.lang,
     visits: saved.visitas,
-    friend: saved.lenaAmiga,
+    subtituloInicio: subtituloDaCidade(city),
+    hasMemory: memoriaCidade(city, saved),
     savedLevel: saved.level,
     completedTitles: summary.completedChallenges.map(c => c.titulo),
     nextTitle: summary.nextChallenge?.titulo,
