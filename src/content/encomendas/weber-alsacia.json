@@ -255,16 +255,16 @@
       },
       "rightFeedback": {
         "A1": {
-          "text": "Parfait ! C’est le livre avec le pont sur le Rhin. Voici mon billet et 19,90 € pour le train de retour !",
-          "pt": "Perfeito! É o livro com a ponte sobre o Reno. Aqui está meu recado e 19,90 € para o trem de volta!"
+          "text": "Parfait ! C’est le livre avec le pont sur le Rhin. Voici mon billet pour Weber et un cadeau pour vous remercier !",
+          "pt": "Perfeito! É o livro com a ponte sobre o Reno. Aqui está meu recado para Weber e um presente para agradecer!"
         },
         "A2": {
-          "text": "Exactement celui-là : la gravure du pont sur le Rhin ! Prenez mon billet pour Weber et 19,90 € pour le train vers Fribourg.",
-          "pt": "Exatamente esse: a gravura da ponte sobre o Reno! Leve meu recado para o Weber e 19,90 € para o trem até Freiburg."
+          "text": "Exactement celui-là : la gravure du pont sur le Rhin ! Prenez mon billet pour Weber et ce cadeau en remerciement.",
+          "pt": "Exatamente esse: a gravura da ponte sobre o Reno! Leve meu recado para o Weber e este presente como agradecimento."
         },
         "B1": {
-          "text": "Bravo, vous avez reconnu la bonne gravure du pont sur le Rhin ! Je glisse mon billet pour Weber ainsi que le prix du retour en train vers Fribourg.",
-          "pt": "Parabéns, você reconheceu a gravura certa da ponte sobre o Reno! Coloco junto meu recado para o Weber e o valor da volta de trem para Freiburg."
+          "text": "Bravo, vous avez reconnu la bonne gravure du pont sur le Rhin ! Je glisse mon billet pour Weber ainsi qu’un présent pour vous remercier.",
+          "pt": "Parabéns, você reconheceu a gravura certa da ponte sobre o Reno! Coloco junto meu recado para o Weber e um presente para agradecer."
         }
       },
       "returnScene": {
@@ -456,16 +456,16 @@
       },
       "rightFeedback": {
         "A1": {
-          "text": "Parfait ! C’est bien le livre avec la cathédrale. Voici mon billet et 19,90 € pour le train de retour !",
-          "pt": "Perfeito! É mesmo o livro com a catedral. Aqui está meu recado e 19,90 € para o trem de volta!"
+          "text": "Parfait ! C’est bien le livre avec la cathédrale. Voici mon billet pour Weber et un cadeau pour vous remercier !",
+          "pt": "Perfeito! É mesmo o livro com a catedral. Aqui está meu recado para Weber e um presente para agradecer!"
         },
         "A2": {
-          "text": "Très bien vu : la gravure de la cathédrale ! Voici mon billet pour Weber et 19,90 € pour rentrer à Fribourg.",
-          "pt": "Muito bem observado: a gravura da catedral! Aqui está meu recado para o Weber e 19,90 € para voltar a Freiburg."
+          "text": "Très bien vu : la gravure de la cathédrale ! Voici mon billet pour Weber et ce cadeau en remerciement.",
+          "pt": "Muito bem observado: a gravura da catedral! Aqui está meu recado para o Weber e este presente como agradecimento."
         },
         "B1": {
-          "text": "Parfait, c’est exactement le tirage de la cathédrale que Weber réclame ! Voici mon billet pour lui et le prix de votre retour en train vers Fribourg.",
-          "pt": "Perfeito, é exatamente a tiragem da catedral que o Weber pede! Aqui está meu recado para ele e o valor da sua volta de trem para Freiburg."
+          "text": "Parfait, c’est exactement le tirage de la cathédrale que Weber réclame ! Voici mon billet pour lui et un présent pour vous remercier.",
+          "pt": "Perfeito, é exatamente a tiragem da catedral que o Weber pede! Aqui está meu recado para ele e um presente para agradecer."
         }
       },
       "returnScene": {

@@ -1,7 +1,8 @@
 // Mundo: cidades ligadas por trem, motivos narrativos de viagem e telemetria de densidade (100% puro, sem DOM).
-// Viajar paga o bilhete, guarda a cidade no herói e devolve os avisos; nunca bloqueia por nível CEFR.
+// Diretriz de viagem (issue #597): gratuita, instantânea no tempo do jogo e todos-para-todos —
+// qualquer cidade alcança qualquer outra sem saldo, nível CEFR ou passagem; o relógio do jogo não avança.
 import type { Hero, RpgEvent } from './rpg.ts'
-import { fmtMoney, newHero, recordItemProvenance } from './rpg.ts'
+import { newHero, recordItemProvenance } from './rpg.ts'
 import type { MapData } from './map.ts'
 import { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
 import type { CityContent } from './types.ts'
@@ -32,9 +33,11 @@ export interface TravelRouteMotive {
 export interface Rail {
   a: string
   b: string
+  /** Sempre 0: a viagem é instantânea no tempo do jogo (issue #597). Mantido por compatibilidade de dados. */
   minutes: number
+  /** Sempre 0: a viagem é gratuita (issue #597). Mantido por compatibilidade de dados. */
   price: number
-  /** Permite retorno de cortesia (`b -> a`) quando faltar saldo para não prender o jogador (regra 12). */
+  /** Legado (regra 12): ignorado pelo motor — viajar nunca exige saldo, então não há mais cortesia. */
   returnIfBroke?: boolean
   motives?: TravelRouteMotive[]
 }
@@ -54,7 +57,6 @@ export interface TravelMotiveView {
   lang: string
   minutes: number
   price: number
-  returnIfBroke?: boolean
   temPista: boolean
   pistasAtivas: string[]
   titulo: string
@@ -99,29 +101,27 @@ export interface CityDensityMetric {
 
 const FREE_TRAVEL_NOTICE = 'Viagem livre em qualquer nível (A1, A2 ou B1).'
 
+/** Todas as cidades disponíveis exceto a de origem: viagem gratuita (price 0) e instantânea (minutes 0). */
 export function destinations(w: WorldDef, from: string) {
-  return w.rails
-    .filter(r => r.a === from || r.b === from)
-    .map(r => ({
-      to: r.a === from ? r.b : r.a,
-      minutes: r.minutes,
-      price: r.price,
-      returnIfBroke: Boolean(r.returnIfBroke && r.b === from),
-    }))
+  return Object.keys(w.cities)
+    .filter(to => to !== from)
+    .map(to => ({ to, minutes: 0, price: 0 }))
 }
 
-export function travel(h: Hero, w: WorldDef, to: string, practiceFare = false): { ok: boolean; events: RpgEvent[]; why?: string } {
-  const d = destinations(w, h.city).find(x => x.to === to)
-  if (!d || !w.cities[to]) return { ok: false, events: [], why: 'sem linha de trem' }
-  const courtesy = h.money < d.price && (d.returnIfBroke || practiceFare)
-  if (h.money < d.price && !courtesy) return { ok: false, events: [], why: `faltam ${fmtMoney(d.price - h.money)}` }
-  if (!courtesy) h.money -= d.price
+/**
+ * Viaja de graça e na hora: nunca exige saldo, nível CEFR ou passagem, nunca debita `h.money`
+ * nem avança o relógio do jogo. Só valida destino existente e diferente da cidade atual.
+ * `practiceFare` é legado (encomendas/descobertas antigas) e não tem mais efeito.
+ */
+export function travel(h: Hero, w: WorldDef, to: string, _practiceFare = false): { ok: boolean; events: RpgEvent[]; why?: string } {
+  if (!w.cities[to]) return { ok: false, events: [], why: 'destino desconhecido' }
+  if (to === h.city) return { ok: false, events: [], why: 'você já está nesta cidade' }
   recordItemProvenance(h, 'bilhete-trem', {
     city: h.city,
-    story: courtesy ? (d.returnIfBroke ? `Retorno de cortesia de trem para ${to}` : `Passagem de prática para ${to}`) : `Viagem de trem para ${to}`,
+    story: `Viagem de trem para ${to}`,
   })
   h.city = to
-  return { ok: true, events: [{ kind: 'money', text: courtesy ? (d.returnIfBroke ? 'Retorno de cortesia (sem saldo para o bilhete)' : 'Passagem de prática da encomenda') : `−${fmtMoney(d.price)} (bilhete)` }] }
+  return { ok: true, events: [{ kind: 'stat', text: `🚆 ${w.cities[to].content.name} — viagem gratuita e instantânea` }] }
 }
 
 function isDiaryStore(v: DiaryCluesInput | undefined): v is DiaryStore {
@@ -170,14 +170,14 @@ export function travelMotives(
   const { ids: active, diaryEntries } = collectClues(flags, diaryOrClues)
   const out: TravelMotiveView[] = []
 
-  for (const r of w.rails) {
-    if (r.a !== fromCity && r.b !== fromCity) continue
-    const to = r.a === fromCity ? r.b : r.a
+  // Todos-para-todos: cada cidade exceto a de origem é destino; os motivos narrativos vêm do trilho declarado (se houver).
+  for (const d of destinations(w, fromCity)) {
+    const to = d.to
     const target = w.cities[to]
     if (!target) continue
-    const returnIfBroke = Boolean(r.returnIfBroke && r.b === fromCity)
+    const r = w.rails.find(x => (x.a === fromCity && x.b === to) || (x.b === fromCity && x.a === to))
 
-    const routeMotives = (r.motives ?? []).filter(m => m.from === fromCity && m.to === to)
+    const routeMotives = (r?.motives ?? []).filter(m => m.from === fromCity && m.to === to)
     const matched = routeMotives.filter(m => !m.notFlags?.some(f => flags.includes(f)) && m.clueFlags.some(c => active.has(c)))
     const localLeads = (w.cities[fromCity]?.content.travelLeads ?? []).filter(l =>
       l.toCity === to && !l.notFlags?.some(f => flags.includes(f)) && (l.ifFlags ?? []).every(f => hasFlag([...active], f)))
@@ -194,9 +194,8 @@ export function travelMotives(
         cityName: target.content.name,
         country: target.country,
         lang: target.content.lang,
-        minutes: r.minutes,
-        price: r.price,
-        ...(returnIfBroke ? { returnIfBroke: true } : {}),
+        minutes: 0,
+        price: 0,
         temPista: true,
         pistasAtivas,
         titulo: primary.titulo,
@@ -209,7 +208,7 @@ export function travelMotives(
       const lead = localLeads[0]
       out.push({
         to, cityName: target.content.name, country: target.country, lang: target.content.lang,
-        minutes: r.minutes, price: r.price, ...(returnIfBroke ? { returnIfBroke: true } : {}), temPista: true,
+        minutes: 0, price: 0, temPista: true,
         pistasAtivas: lead.ifFlags ?? [], titulo: lead.title, motivo: lead.summary,
         destinoLocal: lead.targetPlace, bloqueadaPorNivel: false, avisoNivel: FREE_TRAVEL_NOTICE,
       })
@@ -221,9 +220,8 @@ export function travelMotives(
         cityName: target.content.name,
         country: target.country,
         lang: target.content.lang,
-        minutes: r.minutes,
-        price: r.price,
-        ...(returnIfBroke ? { returnIfBroke: true } : {}),
+        minutes: 0,
+        price: 0,
         temPista: true,
         pistasAtivas: diaryLeads.map(e => e.id),
         titulo: lead.title,
@@ -239,9 +237,8 @@ export function travelMotives(
         cityName: target.content.name,
         country: target.country,
         lang: target.content.lang,
-        minutes: r.minutes,
-        price: r.price,
-        ...(returnIfBroke ? { returnIfBroke: true } : {}),
+        minutes: 0,
+        price: 0,
         temPista: false,
         pistasAtivas: [],
         titulo: 'Exploração livre',

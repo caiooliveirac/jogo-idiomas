@@ -1,0 +1,80 @@
+# Integridade git — missão #638 (merge do PR #602)
+Data: 2026-12-07T22:36:16Z
+HEAD: b522e8d8919b3c6e5ebcd86de84f5ef664102f28
+origin/main: 4b202b8caf41b1a59f063151748304eac78fb99e
+origin/claude/listas-alvo-idiomas: 05dc8695f1da58f5322b6f06873c41e7f8dffe6a
+
+## git merge-base --is-ancestor origin/main HEAD
+exit 0 (main é ancestral de HEAD)
+
+## Listas e dados de curadoria idênticos ao PR #602 (diff vazio = bit a bit)
+$ git diff --stat origin/claude/listas-alvo-idiomas HEAD -- src/content/lista-alvo scripts/dados
+(vazio acima = idêntico)
+Arquivos conferidos: 120
+Listas JSON: 50
+
+## git diff --stat origin/main...HEAD (resumo)
+ src/content/lista-alvo/th-a2.json    |   1 +
+ src/content/lista-alvo/tr-a1.json    |   1 +
+ src/content/lista-alvo/tr-a2.json    |   1 +
+ src/content/lista-alvo/vi-a1.json    |   1 +
+ src/content/lista-alvo/vi-a2.json    |   1 +
+ src/content/lista-alvo/zh-a1.json    |   1 +
+ src/content/lista-alvo/zh-a2.json    |   1 +
+ src/core/lista-alvo.ts               |  14 +-
+ src/core/listas-alvo-idiomas.test.ts |  86 ++++
+ src/core/vocab.ts                    |   3 +
+ src/ui/lista-alvo-carregar.ts        |  54 ++-
+ 109 files changed, 36170 insertions(+), 97 deletions(-)
+
+## Hashes SHA256 dos 50 JSONs (HEAD == PR #602)
+OK  src/content/lista-alvo/ar-a1.json  blob=87ef109ee6b15aa2049b6e5d1e98cc65931a0e8b
+OK  src/content/lista-alvo/ar-a2.json  blob=443086155ac90816bb629947dc3ec1c54536d7ce
+OK  src/content/lista-alvo/cs-a1.json  blob=214ad0310defdce2710449bb81b3caa99b341ec2
+OK  src/content/lista-alvo/cs-a2.json  blob=6a2eef9f690161e1725d7663dbbad9e4dc3335fb
+OK  src/content/lista-alvo/da-a1.json  blob=59261703e8c6d61aa6f38e7c1b8460d6f5a2bdd8
+OK  src/content/lista-alvo/da-a2.json  blob=5c70377d4f857b72acbdb17c57afe535f4bafcd7
+OK  src/content/lista-alvo/de-a1.json  blob=85f42bbec33db68aead8d680dda00db0d4f84faf
+OK  src/content/lista-alvo/de-a2.json  blob=2d3be7e08a058821dfe216a70476190060cc2cdc
+OK  src/content/lista-alvo/el-a1.json  blob=05f8cb8fe15a3cddbf358d408e459429b6acba0e
+OK  src/content/lista-alvo/el-a2.json  blob=ac8b01dd3bc19abf986fcc00b4cc406df2a23fe2
+OK  src/content/lista-alvo/en-a1.json  blob=f45bf17842a791ee6f2d580eaf47b232d8556c86
+OK  src/content/lista-alvo/en-a2.json  blob=99503f10f02a37752c3b0c0686bf063c529be886
+OK  src/content/lista-alvo/es-a1.json  blob=c80e77c60e13b3683aee5c002102566baf24b4ed
+OK  src/content/lista-alvo/es-a2.json  blob=0863342d1c0c6dd754985c1d7d39ad56402de69b
+OK  src/content/lista-alvo/fi-a1.json  blob=6b330f5425970d1bac7e54aa7a183d8b4610fa21
+OK  src/content/lista-alvo/fi-a2.json  blob=99b49aecb1f2de51aea8e03b24a6ba437853e70f
+OK  src/content/lista-alvo/fr-a1.json  blob=60d43afe5953c0349d2ba15b964c760fbcc6e7aa
+OK  src/content/lista-alvo/fr-a2.json  blob=7b10df70df475d19120b7845d5433676e63f815c
+OK  src/content/lista-alvo/he-a1.json  blob=9070b9465776e5142e587ec490c504054ff9ec36
+OK  src/content/lista-alvo/he-a2.json  blob=1a249bf553c265139123fd48f5601689daa07b38
+OK  src/content/lista-alvo/hu-a1.json  blob=eb6ec2b3b271f5daa47a56dcc076cc330ea0cec5
+OK  src/content/lista-alvo/hu-a2.json  blob=01ae01391ef5b8023874f1545984392a334b03a4
+OK  src/content/lista-alvo/id-a1.json  blob=fbb512a3fdf0466b1262c5522c59c303574a0646
+OK  src/content/lista-alvo/id-a2.json  blob=70ab5e429e127ad2cba024bc5598fb2d93f18778
+OK  src/content/lista-alvo/it-a1.json  blob=f96eebf3656052d63b11080ec5f7034ee1e9a3d9
+OK  src/content/lista-alvo/it-a2.json  blob=8b7ced39f7066659078bdc131603f5fe3b8863da
+OK  src/content/lista-alvo/ja-a1.json  blob=05b37137831be2e82223d6db638162376836934f
+OK  src/content/lista-alvo/ja-a2.json  blob=651f154beeeb465596a9bc9df3117aa077866cf0
+OK  src/content/lista-alvo/ko-a1.json  blob=38d762334101fe51084fca7b074fd1a19d1571b2
+OK  src/content/lista-alvo/ko-a2.json  blob=1f634c8f72ad09f7d00ec2737f183aa3fd55e3eb
+OK  src/content/lista-alvo/nl-a1.json  blob=8e38f8376b924e74db6bab19528c92fa37918ae1
+OK  src/content/lista-alvo/nl-a2.json  blob=76f1d8bedd190d159d7566a3eed8938b2688df02
+OK  src/content/lista-alvo/no-a1.json  blob=9e79cc8ad33ac12a697255e4da6aaecb12fbe2ff
+OK  src/content/lista-alvo/no-a2.json  blob=5cf201419df0f30140612cf9dab20475f94a20b5
+OK  src/content/lista-alvo/pl-a1.json  blob=467a230953fbba45e69e277fe81537e088559c6b
+OK  src/content/lista-alvo/pl-a2.json  blob=8055a76a02cfb408ff7caf78550cede1e33335b3
+OK  src/content/lista-alvo/ru-a1.json  blob=bc064ff39286c3bb4b758e0386c3a1d4abba8ce0
+OK  src/content/lista-alvo/ru-a2.json  blob=b4576a5f7ee84e133f2b7850b553102d8638f567
+OK  src/content/lista-alvo/sr-a1.json  blob=7fe975d349f8866fe7b65c1d9c5c710ec7630f63
+OK  src/content/lista-alvo/sr-a2.json  blob=88991f0db97d300b91f1f22bdbc5d46b4708f39b
+OK  src/content/lista-alvo/sv-a1.json  blob=204645f4452f047973289d0991142926ebb8be43
+OK  src/content/lista-alvo/sv-a2.json  blob=343d8756659825d4b709d7d01eb4c0ee1200791e
+OK  src/content/lista-alvo/th-a1.json  blob=f3f8e5bf57a76c1a5c39ae1af469ed583c3ed88f
+OK  src/content/lista-alvo/th-a2.json  blob=0bc2b9d9af0ab70d852508fe82b7a3a285fd33c9
+OK  src/content/lista-alvo/tr-a1.json  blob=6c7d66ec953a28d037688d71b6dab0803cb3625a
+OK  src/content/lista-alvo/tr-a2.json  blob=f299d6cc68da0d9680c36af832568cd0351ec606
+OK  src/content/lista-alvo/vi-a1.json  blob=e84a8e5c70ab7e2cd6b019a77e2e6f9106603742
+OK  src/content/lista-alvo/vi-a2.json  blob=9acc336a86aae4e2c006c904c7c5aecaa763da73
+OK  src/content/lista-alvo/zh-a1.json  blob=834f9eeb57b43a83fc9ae5342827bf0113c52980
+OK  src/content/lista-alvo/zh-a2.json  blob=f4f3ae33d33dd2974851b162e172611dd1a2dc8f

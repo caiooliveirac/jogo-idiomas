@@ -2,6 +2,7 @@ import type { Vec } from './types.ts'
 import type { Box, MapData } from './map.ts'
 import { buildingSolids, type Solid } from './entrada.ts'
 import { escala } from './escala.ts'
+import { stationCameraSolids } from './estacoes.ts'
 
 export function benchSeat(p: Vec): Solid {
   return { ...p, w: 1.55, d: 0.42, bottom: escala.mobiliario.banco - 0.08, top: escala.mobiliario.banco }
@@ -27,6 +28,6 @@ export function cameraSolids(map: MapData): Solid[] {
       { x: p.x, z: p.z, w: 2.9, d: 2.9, bottom: 1.75, top: 4.80 })
     if (p.kind === 'fonte') volumes.push({ x: p.x, z: p.z, w: 0.52, d: 0.52, bottom: 0, top: 2.6 })
   }
-  for (const s of map.stations ?? []) volumes.push({ x: s.at.x - 1.2, z: s.at.z, w: 2.2, d: 1.6, bottom: 0, top: 2.6 })
+  volumes.push(...stationCameraSolids(map))
   return volumes
 }

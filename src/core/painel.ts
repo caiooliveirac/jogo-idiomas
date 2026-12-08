@@ -35,7 +35,10 @@ export interface Chamado {
   novo: boolean
 }
 
-export interface Marca { at: Vec; cor: string; tipo: 'morador' | 'aberto' | 'novo' | 'estacao' | 'objetivo'; nome: string }
+export interface Marca { at: Vec; cor: string; tipo: 'morador' | 'aberto' | 'novo' | 'estacao' | 'objetivo' | 'destaque'; nome: string }
+
+/** Cor do destaque pedido pelo Guia no minimapa. */
+export const COR_DESTAQUE = '#38c8f0'
 
 /** Posição viva de um morador vinda da cena (`view.moradores()`); sem ela, vale a conta do núcleo. */
 export type Onde = (id: string) => Vec | undefined
@@ -88,7 +91,8 @@ export function chamados(g: Game, max = 3, onde?: Onde): Chamado[] {
   return out.sort((a, b) => a.dist - b.dist).slice(0, max)
 }
 
-/** O que o mapa desenha além do chão: moradores conhecidos, quem tem conversa aberta, lugares, estação e objetivo. */
+/** O que o mapa desenha além do chão: moradores conhecidos, quem tem conversa aberta, lugares, estação, objetivo
+ *  e o destaque do Guia (quando ativo, a marca de objetivo no mesmo ponto não se repete). */
 export function marcasDoMapa(g: Game, onde?: Onde): Marca[] {
   const s = g.state
   const seta = g.city.tuning[s.level].marker
@@ -106,7 +110,10 @@ export function marcasDoMapa(g: Game, onde?: Onde): Marca[] {
     out.push({ at: posMorador(g, n, onde), cor: n.color, tipo: sabe ? (aberto ? 'aberto' : 'morador') : 'novo', nome: nomeDe(g, n) })
   }
   const op = objectivePos(g)
-  if (op && seta) out.push({ at: op, cor: '#ffcc33', tipo: 'objetivo', nome: '' })
+  const destaque = s.guideHighlight?.at
+  // O destaque foi pedido pelo jogador ao Guia: aparece em todo nível (não depende da seta de A1).
+  if (destaque) out.push({ at: { ...destaque }, cor: COR_DESTAQUE, tipo: 'destaque', nome: s.guideHighlight!.label })
+  if (op && seta && !(destaque && op.x === destaque.x && op.z === destaque.z)) out.push({ at: op, cor: '#ffcc33', tipo: 'objetivo', nome: '' })
   return out
 }
 

@@ -212,10 +212,16 @@ function casarioDeFundo(map: MapData) {
       casas.push(g)
     }
   }
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, map: pintarAtlas() })
   const grupo = new THREE.Group(); grupo.name = 'casario-de-fundo'
-  if (casas.length) { const m = new THREE.Mesh(mergeGeometries(casas), mat); m.name = 'telhados-ao-longe'; m.receiveShadow = true; grupo.add(m) }
-  if (arvores.length) { const m = new THREE.Mesh(mergeGeometries(arvores), new THREE.MeshLambertMaterial({ vertexColors: true })); m.name = 'arvores-ao-longe'; grupo.add(m) }
+  if (casas.length) {
+    const mat = new THREE.MeshLambertMaterial({ vertexColors: true, map: pintarAtlas() })
+    const m = new THREE.Mesh(mergeGeometries(casas), mat); m.name = 'telhados-ao-longe'; m.receiveShadow = true; grupo.add(m)
+    for (const g of casas) g.dispose()
+  }
+  if (arvores.length) {
+    const m = new THREE.Mesh(mergeGeometries(arvores), new THREE.MeshLambertMaterial({ vertexColors: true })); m.name = 'arvores-ao-longe'; grupo.add(m)
+    for (const g of arvores) g.dispose()
+  }
   return { grupo, casas: casas.length, arvores: arvores.length }
 }
 
@@ -341,12 +347,14 @@ export const PALETA_HORIZONTE: Record<'padrao' | 'egito', { dia: string[]; campo
 export function montarHorizonte(map: MapData, rua: THREE.Object3D) {
   const h = horizonteDoMapa(map)
   let casas = 0, arvores = 0
+  let grupoFundo: THREE.Group | null = null
   // o casario de fundo é pintado com fachadas europeias: só em cidade de estilo europeu (Kyoto, Xi'an, Cairo: nada)
   const comCasario = !map.estilo || map.estilo === 'europa'
   if (comCasario) {
     const fundo = casarioDeFundo(map)
     casas = fundo.casas; arvores = fundo.arvores
-    rua.add(fundo.grupo)
+    grupoFundo = fundo.grupo
+    rua.add(grupoFundo)
   }
   const base = PALETA_HORIZONTE[map.estilo === 'egito' ? 'egito' : 'padrao']
   // cada crista declarada traz a sua cor; sem declaração, a paleta do estilo
@@ -361,10 +369,12 @@ export function montarHorizonte(map: MapData, rua: THREE.Object3D) {
   const ceuEstrelado = estrelas()
   rua.add(ceuEstrelado)
   const tmp = new THREE.Color(), tmp2 = new THREE.Color()
+  let descartado = false
   return {
     casas, arvores,
     /** Cor da hora: névoa = ar entre o olho e o morro; noite 0..1. */
     aplicar(corNevoa: string, noite: number) {
+      if (descartado) return
       const nevoa = new THREE.Color(corNevoa)
       mats.forEach((m, i) => {
         tmp.set(corDia(i)).lerp(nevoa, 0.18 + i * 0.22)
@@ -376,9 +386,43 @@ export function montarHorizonte(map: MapData, rua: THREE.Object3D) {
     },
     /** A cada quadro: o fundo acompanha a câmera (o casario fica parado no mundo). */
     seguir(cam: THREE.Camera) {
+      if (descartado) return
       morros.position.set(cam.position.x, 0, cam.position.z)
       ceuEstrelado.position.copy(cam.position)
       campo.position.set(cam.position.x, -0.3, cam.position.z)
+    },
+    /** Libera geometrias, materiais e CanvasTexture do atlas do horizonte. */
+    dispose() {
+      if (descartado) return
+      descartado = true
+      const descartarObj = (raiz: THREE.Object3D | null) => {
+        if (!raiz) return
+        const geos = new Set<THREE.BufferGeometry>()
+        const materiais = new Set<THREE.Material>()
+        const texturas = new Set<THREE.Texture>()
+        raiz.traverse(o => {
+          const g = (o as THREE.Mesh).geometry
+          if (g) geos.add(g)
+          const raw = (o as { material?: THREE.Material | THREE.Material[] }).material
+          if (!raw) return
+          for (const mt of Array.isArray(raw) ? raw : [raw]) {
+            if (!mt) continue
+            materiais.add(mt)
+            const mapTex = (mt as THREE.MeshLambertMaterial).map
+            if (mapTex) texturas.add(mapTex)
+          }
+        })
+        raiz.removeFromParent()
+        raiz.clear()
+        for (const t of texturas) t.dispose?.()
+        for (const mt of materiais) mt.dispose?.()
+        for (const g of geos) g.dispose?.()
+      }
+      descartarObj(grupoFundo)
+      descartarObj(campo)
+      descartarObj(morros)
+      descartarObj(ceuEstrelado)
+      mats.length = 0
     },
   }
 }

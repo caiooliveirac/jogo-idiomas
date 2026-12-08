@@ -42,6 +42,8 @@ export interface Ficha {
   encontros: { com: string; hora: number }[]
   /** O que pode vender ou dar; o motor só entrega se a fala do jogador trouxe um dos itens `exige`. */
   oferece?: { item: string; preco: number; pt: string; exige: string[] }[]
+  /** O que este morador dá ao jogador para fazer com o idioma (contrato de oportunidade). */
+  oportunidades?: Oportunidade[]
   /** Falas de reserva quando a API não responde (conversa local). */
   local: FalasLocais
 }
@@ -167,6 +169,20 @@ export interface Contexto {
   revisar: string[]
   /** Erros do jogador que vencem hoje: o morador cria chance de ele usar a forma certa. */
   erros: { natural: Fala; porque: string; vezes: number }[]
+  /** O que o perfil do idioma (da conta, comum a todos os moradores) pede a ESTE morador agora. */
+  adaptacao?: Adaptacao
+}
+
+/** Só fatos do idioma (forma, apoio, canal, há quantos dias): nunca o que o jogador contou a outro morador. */
+export interface Adaptacao {
+  /** Formas que ele já usa sozinho e servem aos assuntos deste morador. */
+  util: string[]
+  /** Dificuldade ou revisão pertinente: a forma e o porquê. */
+  rever: { forma: string; porque: string }[]
+  /** Ocasião de novidade: uma forma ainda não encontrada, quando a base daquele assunto já sai sozinha. */
+  novidade: { forma: string; pt: string } | null
+  /** Pergunta que o morador puxa: fechada para quem ainda não faz sozinho, aberta para quem faz. */
+  pergunta: { situacao: string; estilo: 'fechada' | 'aberta'; fala: Fala; simples: Fala; porque: string } | null
 }
 
 export interface Turno { quem: 'jogador' | 'npc'; texto: string; t: number }
@@ -256,6 +272,8 @@ export interface PedidoTurno {
   camadas: { rom: boolean; pt: boolean }
   /** Sugestões que o jogador abriu antes de escrever ([] = não pediu ajuda). */
   sugestoesMostradas: Fala[]
+  /** Como a frase foi produzida (padrão: escrita; voz só quando o aparelho de fato ouviu). */
+  canal?: 'escrita' | 'fala'
 }
 
 export interface ResultadoTurno {
@@ -274,4 +292,52 @@ export type RespostaServidor = { ok: true; resultado: ResultadoTurno } | { ok: f
 
 /** Evidência do jogo (curriculo.ts) + o modo pedido pelo Caio: exposição, resposta assistida, recuperação autônoma. */
 export type ModoEvidencia = 'exposicao' | 'assistida' | 'autonoma'
-export interface Evidencia extends EvidenciaCurriculo { modo: ModoEvidencia; npc: string; trecho: string; conversa: string }
+/** De onde veio a tentativa: conversa livre, cena de missão, prática do Caderno ou revisão espaçada. */
+export type OrigemEvidencia = 'conversa' | 'missao' | 'caderno' | 'revisao'
+/** Modalidade real da ação do jogador (digitar não é falar; tocar numa opção não é escrever). */
+export type CanalEvidencia = 'leitura' | 'escuta' | 'fala' | 'escrita' | 'escolha'
+export interface Evidencia extends EvidenciaCurriculo {
+  modo: ModoEvidencia; npc: string; trecho: string; conversa: string
+  /** Identidade estável (reenvio não duplica). Registro antigo não tem: `idEvidencia` deriva do que ele guarda. */
+  id?: string
+  /** Tentativa = uma ação do jogador (turno, resposta de prática, escolha de cena); agrupa as evidências dela. */
+  tentativa?: string
+  /** Idioma, quando o item não é id do currículo (`v:` palavra do vocabulário, `x:` variante, `m:` missão). */
+  lang?: string
+  origem?: OrigemEvidencia
+  canal?: CanalEvidencia
+  /** Objetivo comunicativo (id `can`) que a situação pedia e se a intenção se resolveu (com esta ou outra expressão). */
+  objetivo?: string
+  resolveu?: boolean
+  /** O que o jogador fez (ouviu, leu, escolheu, escreveu, falou, revelou, copiou). */
+  acao?: string
+  /** Pista ou sugestão que estava à vista quando ele agiu. */
+  pista?: string
+  /** Forma natural que o morador devolveu para a frase do jogador (reformulação), quando houve. */
+  natural?: string
+  /** Rótulo e sentido de item fora do currículo (palavra do vocabulário, variante do jogador). */
+  rotulo?: string
+  pt?: string
+}
+
+/**
+ * Contrato de oportunidade (vault `specs/conversa-livre`, 07/12): o que este morador dá ao jogador para fazer
+ * com o idioma. Vale para qualquer cidade: o motor escolhe a pergunta pelo que a conta já provou.
+ */
+export interface Oportunidade {
+  /** Situação em português, como aparece no Caderno ("Pedir uma bebida"). */
+  situacao: string
+  /** Objetivo curricular (id `can`). */
+  objetivo: string
+  /** Motivo narrativo: por que este morador puxa isso. */
+  motivo: string
+  /** Ação observável: itens cujas formas, ditas pelo jogador, mostram a expressão em uso. */
+  expressoes: string[]
+  /** Apoios: pergunta fechada (quem ainda não faz sozinho) e aberta (quem já faz). */
+  fechada: Fala
+  aberta: Fala
+  /** Alternativas válidas: frases que resolvem a mesma intenção sem a expressão-alvo. */
+  alternativas: Fala[]
+  /** Ocasião de reencontro: onde isso volta, com outra pessoa ou em outro dia. */
+  reencontro: string
+}

@@ -1152,6 +1152,26 @@ function interiorsField(raw: unknown): Pick<SavedState, 'interiors'> {
  * para `SavedState` (`v = SAVE_VERSION`), sem tocar em `localStorage`.
  * Regra invariável: XP, stats do `Hero` e flags inferidas nunca são convertidos em proficiência demonstrada.
  */
+/**
+ * Correção de atribuição (07/12): a conversa livre só tinha teclado, mas gravava a recuperação escrita como
+ * `fala`. O histórico prova a modalidade (`conversa:*` + `escrita-curta`): essas evidências passam a `escrita`
+ * e o crédito delas sai de Fala e vai para Escrita, nunca mais do que Fala tinha. Idempotente.
+ */
+export function reatribuirEscritaDaConversa(profile: ProfileByLang, progresso: Record<string, CityProgress>): ProfileByLang {
+  const out = normalizeProfiles(profile)
+  for (const prog of Object.values(progresso)) for (const ev of prog.evidence) {
+    if (ev.skill !== 'fala' || ev.modalidade !== 'escrita-curta' || !ev.challengeId.startsWith('conversa:')) continue
+    ev.skill = 'escrita'
+    const p = out[ev.lang.trim().toLowerCase()]
+    if (!p) continue
+    const sc = scoreEvidence(ev)
+    const dem = Math.min(p.fala.demonstrado, sc.demonstrado), exp = Math.min(p.fala.exposicao, sc.exposicao)
+    p.fala = { ...p.fala, demonstrado: round2(p.fala.demonstrado - dem), exposicao: round2(p.fala.exposicao - exp) }
+    p.escrita = { demonstrado: round2(p.escrita.demonstrado + dem), exposicao: round2(p.escrita.exposicao + exp), ultimo: Math.max(p.escrita.ultimo, ev.t) }
+  }
+  return out
+}
+
 export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const defaultLang = (opts.defaultLang ?? 'de').trim().toLowerCase()
   const empty: SavedState = {
@@ -1263,7 +1283,7 @@ export function migrate(raw: unknown, opts: MigrateOptions = {}): SavedState {
   const vocab = obj.vocab
     ? cloneVocabStore(normalizeVocabStore(obj.vocab))
     : lexToVocab(rawLex, defaultLang, opts.lexicon, opts.now ?? 0)
-  const profile = normalizeProfiles(obj.profile)
+  const profile = reatribuirEscritaDaConversa(normalizeProfiles(obj.profile), progresso)
   const lex = Object.keys(rawLex).length > 0 ? { ...rawLex } : vocabToLex(vocab)
 
   return { v: SAVE_VERSION, visitas, lenaAmiga, lex, ...(hero ? { hero } : {}), ...(level ? { level } : {}), profile, vocab, interesses, progresso, ...worldField, ...diaryPart, ...ordersField, ...discoveriesField, ...persistedInteriorsField }

@@ -1,0 +1,5 @@
+freiburg: total=68 faltando=[]
+strasbourg: total=26 faltando=[]
+kyoto: total=23 faltando=[]
+cairo: total=14 faltando=[]
+xian: total=25 faltando=[]

@@ -300,7 +300,7 @@ const freiburgBase: CityContent = {
   intro: 'Explore a Münsterplatz. A torre do Münster ajuda a se orientar.',
   npcs: [
     // Lena: morador real (ID persistente 'lena'), conduzido pela atividade do Bächle (freiburg-atividade.ts).
-    { id: 'lena', who: 'lena', at: { x: 30, z: 14.1 }, color: '#e0a020', modelo: 'lena', atividade: 'lena-barco', objetoMao: 'schiffle',
+    { id: 'lena', who: 'lena', at: { x: 30, z: 14.1 }, color: '#e0a020', modelo: 'lena', atividade: 'lena-barco',
       role: 'Neta da Frau Hug', summary: 'Brinca com o barquinho vermelho no Bächle, perto do Fischbrunnen.' },
     { id: 'hug', curriculo: ['de.can.fazer-compras-de-alimentos', 'de.can.pagar-e-pedir-a-conta', 'de.can.falar-da-rotina-diaria', 'de.can.tratar-por-du-ou-sie'], who: 'hug', at: { x: -6.6, z: 21.5 }, node: 'hug_oi', done: 'padaria',
       capitulos: [{ node: 'hug_lena', if: 'pista:schieber', done: 'hug:lena' }, { node: 'hug_c2', if: 'pao:aufgeklaert', done: 'hug:c2' }, { node: 'hug_du', if: 'temporada:anfitriao', done: 'hug:du-c' }, { node: 'hug_prova', if: ['elo:de:pronto', '!periodo:noite'], done: 'hug:prova', diario: true }, { node: 'hug_karte', if: 'n:hug:dia@:8', done: 'hug:karte-c' }, { node: 'hug_dia', if: '!periodo:noite', done: 'hug:dia', diario: true }], color: '#7a4e7e', apron: '#ffffff', work: true, modelo: 'frau_hug', objetoMao: 'hug_brezel',

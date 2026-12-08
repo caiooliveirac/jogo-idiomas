@@ -18,20 +18,23 @@ describe('mundo e trem', () => {
     expect(destinations(world, 'strasbourg').map(d => d.to)).toContain('freiburg')
   })
 
-  it('viajar paga o bilhete e muda a cidade do herói; sem dinheiro, não viaja', () => {
+  it('viajar é gratuito e instantâneo: muda a cidade do herói sem debitar dinheiro (#597)', () => {
     const h = newHero()
     const r = travel(h, world, 'strasbourg')
     expect(r.ok).toBe(true)
     expect(h.city).toBe('strasbourg')
-    expect(h.money).toBe(3000 - 1990)
+    expect(h.money).toBe(3000)
+    expect(r.events.every(e => !e.text.includes('−'))).toBe(true)
   })
 
-  it('sem dinheiro suficiente, o trem recusa e diz quanto falta', () => {
-    const h = newHero(); h.money = 500
+  it('sem dinheiro nenhum, o trem viaja do mesmo jeito; só destino inválido recusa (#597)', () => {
+    const h = newHero(); h.money = 0
     const r = travel(h, world, 'strasbourg')
-    expect(r.ok).toBe(false)
-    expect(r.why).toMatch(/faltam/)
-    expect(h.city).toBe('freiburg')
+    expect(r.ok).toBe(true)
+    expect(h.city).toBe('strasbourg')
+    expect(h.money).toBe(0)
+    expect(travel(h, world, 'atlantida').ok).toBe(false)
+    expect(travel(h, world, 'strasbourg').ok).toBe(false) // já está na cidade
   })
 
   for (const level of LEVELS) it(`${level}: Strasbourg roda na mesma engine com o mesmo herói e mantém compra da Madame Roux`, () => {
@@ -54,18 +57,18 @@ describe('mundo e trem', () => {
     expect(s.hero.level).toBe(2)
   })
 
-  it('Freiburg ↔ Cairo: trem nos dois sentidos, bilhete pago e volta garantida (returnIfBroke)', () => {
+  it('Freiburg ↔ Cairo: trem gratuito e instantâneo nos dois sentidos, sem saldo (#597)', () => {
     expect(destinations(world, 'freiburg').map(d => d.to)).toContain('cairo')
     expect(destinations(world, 'cairo').map(d => d.to)).toContain('freiburg')
-    const h = newHero()
+    const h = newHero(); h.money = 0
     const ida = travel(h, world, 'cairo')
     expect(ida.ok).toBe(true)
     expect(h.city).toBe('cairo')
-    const pago = 3000 - h.money
-    expect(pago).toBeGreaterThan(0)
+    expect(h.money).toBe(0)
     expect(travel(h, world, 'freiburg').ok).toBe(true)
     expect(h.city).toBe('freiburg')
-    expect(world.rails.find(r => r.b === 'cairo')?.returnIfBroke).toBe(true)
+    expect(h.money).toBe(0)
+    expect(world.rails.find(r => r.b === 'cairo')).toMatchObject({ price: 0, minutes: 0 })
   })
 
   for (const level of LEVELS) it(`${level}: Cairo (árabe egípcio) roda na mesma engine com o mesmo herói`, () => {
@@ -281,7 +284,8 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
   it('travelMotives destaca pista:strasbourg-livro quando ativa (via flags ou diário) e mantém viagem livre sem pista', () => {
     // Sem pista: convite livre, nunca bloqueado por CEFR
     const livre = travelMotives(world, 'freiburg', [])
-    expect(livre.map(m => m.to)).toEqual(['strasbourg', 'kyoto', 'cairo', 'xian']) // trilhos da main: Strasbourg, Kyoto, Cairo e Xi'an
+    expect(livre.map(m => m.to)).toEqual(['strasbourg', 'kyoto', 'cairo', 'xian']) // todas as cidades exceto a de origem (#597)
+    expect(livre.every(m => m.price === 0 && m.minutes === 0)).toBe(true)
     expect(livre.every(m => !m.temPista && !m.bloqueadaPorNivel)).toBe(true)
     expect(livre[0]).toMatchObject({
       to: 'strasbourg',

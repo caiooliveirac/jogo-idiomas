@@ -32,6 +32,7 @@ export const ATALHOS_PAINEL: readonly Atalho[] = [
   { tecla: 'M', acao: 'mapa da cidade', toque: '⤢ no minimapa' },
   { tecla: 'Q', acao: 'ir até a conversa aberta mais perto', toque: 'tocar no chamado' },
   { tecla: 'H', acao: 'esta lista', toque: 'rodapé do caderno' },
+  { tecla: 'G', acao: 'abrir o Guia e Diário de ajuda', toque: 'botão Guia' },
 ]
 
 /** Teclas da conversa (src/ui/hud.ts aplica). */
@@ -141,7 +142,7 @@ export interface PainelOpts {
   getGame(): Game | null
   /** direção para onde a câmera olha (mesma do minimapa) */
   frente(): Vec
-  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta'>
+  extraMapa(): Pick<MapaExtra, 'rumo' | 'bicicleta' | 'onde' | 'pontosDescoberta' | 'destinosDescoberta' | 'destaque'>
   /** manda o herói até um ponto da rua (sai do interior se for preciso) */
   andarAte(p: Vec): void
   pontosEncomenda: readonly Vec[]
@@ -157,6 +158,10 @@ export interface PainelOpts {
   }
   /** 🧭 Trilha de lições do currículo da cidade (HTML pronto: ui/trilha.ts). */
   trilha(g: Game): string
+  /** Resumo da lista-alvo do nível no caderno (HTML pronto: ui/pratica.ts); vazio sem lista. */
+  listaAlvo?(g: Game): string
+  /** Abre a prática curta da lista-alvo. */
+  praticar?(g: Game): void
 }
 
 export interface Painel {
@@ -167,6 +172,12 @@ export interface Painel {
   fechar(): boolean
   aberto(): boolean
   abrirMenu(aba?: Aba): void
+  /** mapa grande da cidade (o Guia abre para mostrar um destaque) */
+  abrirMapa(): void
+  /** lista de atalhos (o Guia abre quando a pergunta é sobre teclas) */
+  abrirAtalhos(): void
+  /** Redesenha a aba aberta (ex.: a lista-alvo terminou de baixar). */
+  redesenhar(): void
 }
 
 export function createPainel(o: PainelOpts): Painel {
@@ -197,7 +208,10 @@ export function createPainel(o: PainelOpts): Painel {
   function desenharAba(g: Game) {
     guias.forEach(b => { const on = b.dataset.aba === abaAtual; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)) })
     menu.dataset.aba = abaAtual
-    if (abaAtual === 'caderno') pagina.innerHTML = renderAbaCadernoHtml(g, agora(g))
+    if (abaAtual === 'caderno') {
+      pagina.innerHTML = renderAbaCadernoHtml(g, agora(g)) + (o.listaAlvo?.(g) ?? '')
+      pagina.querySelector<HTMLButtonElement>('[data-praticar]')?.addEventListener('click', () => { fechar(); o.praticar?.(g) })
+    }
     else if (abaAtual === 'trilha') pagina.innerHTML = o.trilha(g)
     else if (abaAtual === 'carimbos') pagina.innerHTML = renderAbaCarimbosHtml(g)
     else {
@@ -299,7 +313,8 @@ export function createPainel(o: PainelOpts): Painel {
   }
 
   return {
-    aberto, fechar, abrirMenu,
+    aberto, fechar, abrirMenu, abrirMapa, abrirAtalhos,
+    redesenhar() { const g = o.getGame(); if (g && !menu.hidden) desenharAba(g) },
     tecla(e) {
       const k = e.key.toLowerCase()
       const g = o.getGame()
@@ -325,7 +340,7 @@ export function createPainel(o: PainelOpts): Painel {
         if (perto && g.state.phase === 'explorar' && !activeInterior(g)) o.andarAte(perto.at)
         return true
       }
-      const outro = ({ j: '#missaoBtn', l: '#encomendasBtn' } as Record<string, string>)[k]
+      const outro = ({ j: '#missaoBtn', l: '#encomendasBtn', g: '#guiaBtn' } as Record<string, string>)[k]
       if (outro) { fechar(); $<HTMLButtonElement>(outro).click(); return true }
       return aberto()
     },

@@ -7,7 +7,7 @@
     "build": "node scripts/vozes.mjs --juntar && vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts",
     "test": "node scripts/vozes.mjs --juntar && vitest run",
     "typecheck": "tsc -p .",
-    "check": "node scripts/vozes.mjs --juntar && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs",
+    "check": "node scripts/vozes.mjs --juntar && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs",
     "validar": "node scripts/validar-entrega.mjs",
     "smoke": "node scripts/smoke.mjs",
     "video": "node scripts/smoke.mjs --video",
