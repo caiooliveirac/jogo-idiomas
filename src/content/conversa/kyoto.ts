@@ -78,7 +78,7 @@ export const TANAKA: Ficha = {
     { orig: 'ねこ', rom: 'neko', pt: 'gato (a Tama)', nota: 'タマ dorme na entrada.' },
   ],
   encontros: [{ com: 'haruto', hora: 15 }, { com: 'mei', hora: 18 }],
-  oferece: [{ item: 'dango', preco: 200, pt: 'dango', exige: ['ja.can.pedir-comida', 'ja.gram.onegaishimasu-kudasai'] }],
+  oferece: [{ item: 'dango', preco: 200, pt: 'dango', exige: ['ja.can.pedir-comida', 'ja.gram.onegaishimasu-kudasai', 'ja.can.escolher-prato', 'ja.lex.だんご'] }],
   local: {
     saudacao: [{ orig: 'いらっしゃいませ！', rom: 'Irasshaimase!', pt: 'Seja bem-vindo!' }],
     retorno: [{ orig: 'あら、また来てくれたの！', rom: 'Ara, mata kite kureta no!', pt: 'Ora, você voltou!' }],
