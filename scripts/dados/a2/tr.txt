@@ -1,0 +1,731 @@
+gerçi|-e rağmen
+bu yüzden|bu nedenle
+yine de|ancak
+iken|-ken
+olur olmaz
+acaba
+için|diye
+yerine
+hariç|dışında
+ikisi de|her ikisi
+ya
+ne ... ne
+neredeyse|hemen hemen
+zar zor|neredeyse hiç
+muhtemelen|herhalde
+kesinlikle|mutlaka
+özellikle
+sonunda|nihayet
+birden|aniden
+hemen|derhal
+bu arada
+geçenlerde|son zamanlarda
+gelecekte
+önceden|daha önce
+sonra|ardından
+önce|ilk önce
+en sonunda|son olarak
+bir kere|bir kez
+iki kere|iki kez
+zaten|nasılsa
+her yerde
+bir yerde
+hiçbir yerde
+biri|birisi
+hiç kimse|kimse
+birbiri|birbirini
+kendim|kendi
+oldukça|epey
+fazla|çok fazla
+biraz
+geçmiş
+gelecek
+şimdiki zaman|şimdi
+yüzyıl
+on yıl
+takvim
+son tarih|süre
+başlangıç
+son
+orta
+günlük
+haftalık
+aylık
+yıllık
+geçen sefer
+gelecek sefer|bir dahaki sefer
+gece yarısı
+şafak
+mevsim
+süre
+mobilya
+raf
+halı
+perde
+ayna
+yastık
+battaniye
+havlu
+sabun
+şampuan
+diş fırçası
+ısıtma|kalorifer
+elektrik
+çöp
+çamaşır makinesi
+buzdolabı
+ocak
+fırın
+bulaşık makinesi
+mikrodalga
+duvar
+zemin|yer
+tavan
+çatı
+bodrum
+zemin kat
+ev sahibi
+kiracı
+semt|mahalle
+depozito
+sözleşme
+ilan
+metrekare
+taşınmak|yerleşmek
+evden çıkmak|taşınmak
+toplamak|toparlamak
+ütülemek
+asmak
+açmak
+kapatmak
+tarif
+malzeme
+yemek|öğün
+atıştırmalık
+tatlı
+meze|başlangıç
+ana yemek
+dana eti|sığır eti
+domuz eti
+jambon
+soğan
+sarımsak
+havuç
+salatalık
+limon
+çilek
+üzüm
+kiraz
+yağ
+sirke
+karabiber|biber
+un
+bal
+reçel
+yoğurt
+krema
+kaşık
+çatal
+bıçak
+tencere
+tava
+kâse|kase
+peçete
+bahşiş
+vejetaryen
+acı
+ekşi
+tuzlu
+acı
+tadına bakmak|tadı olmak
+müşteri
+satıcı
+fiş|makbuz
+para üstü
+madeni para
+banknot|kâğıt para
+kredi kartı
+hesap
+indirim
+kalite
+marka
+ürün
+teslimat
+sipariş
+garanti
+şikâyet
+değiştirmek
+denemek
+biriktirmek|tasarruf etmek
+harcamak
+ödünç almak
+ödünç vermek
+teslim etmek
+karşılaştırmak
+seçmek
+saymak
+tartmak
+paketlemek|bavul hazırlamak
+bavulu boşaltmak|açmak
+sarmak|paketlemek
+kazak
+tişört
+kot pantolon|kot
+çorap
+çizme|bot
+şapka
+bere|kasket
+atkı
+eldiven
+kemer
+gözlük
+şemsiye
+yüzük
+kol saati|saat
+takım elbise
+cep
+düğme
+moda
+tarz|stil
+desen
+dar
+bol
+rahat
+şık
+modern
+güzel|sevimli
+çirkin
+zayıf|ince
+şişman
+uzun boylu
+sağlık
+hastalık
+ilaç
+reçete
+hasta
+hemşire
+diş hekimi|dişçi
+acil durum
+ambulans
+kaza
+yara|yaralanma
+kan
+kalp
+deri|cilt
+kemik
+diz
+omuz
+yüz
+çene
+öksürük
+baş ağrısı
+grip
+alerji
+sigorta
+diyet|rejim
+öksürmek
+dinlenmek
+iyileşmek
+muayene etmek
+duygu
+korku
+sevinç|neşe
+öfke
+endişe|kaygı
+şans|mutluluk
+aşk|sevgi
+umut
+sürpriz
+can sıkıntısı
+kızgın|öfkeli
+sinirli|gergin
+korkmuş
+gururlu
+yalnız
+sıkılmış
+memnun
+hayal kırıklığına uğramış
+şaşırmış
+heyecanlı
+kibar
+kaba
+dürüst
+sabırlı
+tembel
+çalışkan
+utangaç
+meraklı
+sıkı|katı
+cömert
+ilişki
+çift
+koca|eş
+karı|eş
+partner|sevgili
+bebek
+gençlik
+yetişkin
+emekli
+tanıdık
+akraba
+ziyaret
+buluşma
+konuşma|sohbet
+kavga|tartışma
+boşanma
+doğum
+ölüm
+cenaze
+tebrik|tebrikler
+ayrılmak
+tanımak|tanışmak
+davet etmek
+tebrik etmek
+kavga etmek|tartışmak
+öpmek
+sarılmak
+güvenmek
+özlemek
+pozisyon|iş
+başvuru
+iş görüşmesi|mülakat
+maaş
+çalışan|memur
+işveren
+ekip|takım
+müşteri hizmetleri
+toplantı
+proje
+görev
+deneyim|tecrübe
+beceri|yetenek
+eğitim
+staj
+işsiz
+emeklilik
+fazla mesai
+vardiya
+fabrika
+sanayi|endüstri
+mühendis
+avukat
+polis
+aşçı
+garson
+tamirci|mekanik
+çiftçi
+zanaatkâr|usta
+gazeteci
+sanatçı
+müzisyen
+sekreter
+müdür|yönetici
+kazanmak
+başvurmak
+işe almak
+kovmak|işten çıkarmak
+başarmak|başarılı olmak
+eğitim
+ders|branş
+ders
+ödev
+not
+sertifika|karne
+diploma
+kütüphane
+sözlük
+dil bilgisi|gramer
+kelime bilgisi
+hata|yanlış
+bilgi
+matematik
+tarih
+coğrafya
+bilim
+sınıf
+tahta
+kurşun kalem
+geçmek
+kalmak|başarısız olmak
+pratik yapmak|alıştırma yapmak
+çevirmek
+telaffuz etmek
+düzeltmek
+hazırlamak|hazırlanmak
+hatırlamak
+not almak
+tarif etmek|anlatmak
+yolculuk|seyahat
+seyahat acentası
+turist
+görülecek yer
+rehber
+hediyelik eşya
+rezervasyon
+tek kişilik oda
+çift kişilik oda
+resepsiyon
+sınır
+gümrük
+vize
+yurt dışı
+yabancı
+gecikme|rötar
+bağlantı|aktarma
+tarife|sefer saatleri
+yer|koltuk
+uçuş
+otoyol
+trafik
+trafik sıkışıklığı
+benzin istasyonu
+otopark
+şoför|sürücü
+ehliyet
+motosiklet|motor
+kamyon
+liman
+çadır
+kamp
+plaj
+ada
+sahil|kıyı
+inmek
+kalkmak
+karşıdan karşıya geçmek|geçmek
+kaybolmak
+belediye
+polis
+itfaiye
+büyükelçilik
+daire|resmî kurum
+kayıt
+sıra|kuyruk
+komşuluk|çevre
+bina
+kule
+şato|saray
+anıt
+çeşme
+kaldırım
+yaya geçidi
+yaya
+hayvanat bahçesi
+yüzme havuzu|havuz
+stadyum
+kuaför|berber
+çamaşırhane
+büfe|gazete bayii
+galeri
+sergi
+etkinlik
+giriş ücreti
+açılış saatleri|çalışma saatleri
+şehir dışı|kenar mahalle
+başkent
+çevre
+iklim
+sıcaklık
+fırtına
+gök gürültülü fırtına
+sis
+buz
+gökyüzü|gök
+yıldız
+ay
+dünya|toprak
+dünya
+manzara
+tarla
+çayır
+tepe
+vadi
+taş
+kum
+çimen|ot
+yaprak
+bitki
+kuş
+at
+inek
+domuz
+koyun
+böcek
+geri dönüşüm
+enerji
+kirlilik
+korumak
+atmak
+ayırmak
+büyümek
+kar yağmak
+esmek
+güneşli
+bulutlu
+ıslak
+medya
+haberler
+program
+reklam
+makale
+dergi
+başlık|manşet
+ekran
+klavye
+şifre|parola
+web sitesi|internet sitesi
+uygulama
+dosya
+veri
+pil|batarya
+şarj aleti
+kamera|fotoğraf makinesi
+video
+arama|telefon
+telesekreter
+zarf
+pul
+paket|koli
+gönderen
+alıcı
+indirmek
+yüklemek
+kaydetmek
+silmek
+yazdırmak
+tıklamak
+yazmak
+giriş yapmak
+sohbet etmek|chatleşmek
+göndermek|yollamak
+almak
+cevaplamak|yanıtlamak
+bilgi vermek|bilgilendirmek
+anlatmak|haber vermek
+tartışmak
+boş zaman
+kulüp|dernek
+takım
+maç
+gol
+oyuncu
+taraftar|hayran
+top
+tenis
+basketbol
+spor salonu
+yürüyüş|doğa yürüyüşü
+bisiklet turu
+sanat
+kültür
+edebiyat
+roman
+şiir
+resim|ressamlık
+enstrüman|çalgı
+gitar
+piyano
+grup
+dans
+bilet
+gösteri|temsil
+oyuncu|aktör
+seyirci|izleyici
+yürüyüş yapmak
+bisiklete binmek
+koşu yapmak|koşmak
+kayak yapmak
+tırmanmak
+antrenman yapmak
+toplamak|biriktirmek
+örgü örmek
+dinlenmek|rahatlamak
+tadını çıkarmak
+alkışlamak
+katılmak
+resmî tatil|bayram
+Noel
+Paskalya
+yılbaşı
+gelenek
+âdet|örf
+din
+mum
+süsleme|dekorasyon
+kutlama
+kabul etmek
+reddetmek
+katılmak|aynı fikirde olmak
+izin vermek
+yasaklamak
+karar vermek
+planlamak
+düzenlemek|organize etmek
+söz vermek
+önermek
+tavsiye etmek
+öğüt vermek
+uyarmak
+şikâyet etmek
+özür dilemek
+teşekkür etmek
+selamlamak
+tanıştırmak
+hayal etmek
+şüphe etmek
+merak etmek
+fark etmek
+tanımak
+değiştirmek
+geliştirmek|iyileştirmek
+artmak|yükselmek
+azalmak|düşmek
+geliştirmek
+üretmek
+yaratmak
+yok etmek
+kırmak
+düşmek
+düşürmek
+atmak|fırlatmak
+yakalamak
+çekmek
+itmek
+taşımak
+kaldırmak
+tutmak
+saklamak
+kurtarmak
+savaşmak|dövüşmek
+öldürmek
+ölmek
+doğmak
+büyümek
+yetiştirmek
+beslemek
+ilgilenmek|bakmak
+kontrol etmek
+denetlemek
+ölçmek
+uymak
+yakışmak
+karıştırmak
+kesmek
+kaynatmak
+kızartmak
+donmak|dondurmak
+erimek
+yanmak
+koklamak|kokmak
+dokunmak
+kapıyı çalmak
+çalmak
+fısıldamak
+bağırmak
+gülümsemek
+rüya görmek|hayal kurmak
+beklemek
+acele etmek
+geç kalmak
+alışmak
+ilgilenmek
+sevinmek
+korkmak
+haklı olmak
+bağlı olmak
+gerekli
+faydalı|yararlı
+tehlikeli
+güvenli
+temiz
+kirli
+kuru
+yumuşak
+sert
+ağır
+hafif
+kalın
+ince
+geniş
+dar
+derin
+yüksek
+alçak
+yuvarlak
+keskin
+güçlü
+zayıf
+zengin
+fakir
+ünlü
+popüler
+normal
+tuhaf|garip
+tipik
+özel
+kamu|halka açık
+yabancı
+uluslararası
+ulusal|millî
+basit
+karmaşık
+heyecanlı|heyecan verici
+sıkıcı
+korkunç
+harika
+mükemmel
+gerçek
+sahte|yanlış
+benzer
+aynı
+bütün
+tek
+ana
+canlı
+ölü
+hamile
+boşanmış
+sessiz
+gürültülü
+kalabalık
+pratik|kullanışlı
+ücretsiz|bedava
+sebep|neden
+sonuç
+etki
+hedef|amaç
+plan
+fikir|görüş
+tavsiye|öğüt
+karar
+imkân|olasılık
+şans|fırsat
+tehlike
+fark
+avantaj
+dezavantaj
+kural
+kanun|yasa
+hak
+görev|ödev
+özgürlük
+barış
+savaş
+siyaset|politika
+hükümet
+toplum
+nüfus
+ekonomi
+başarı
+gerçek|doğru
+sır
+hayal|rüya
+anı
+gerçek|olgu
+durum
+hâl
+parça|bölüm
+tür|çeşit
+yol|biçim
+miktar
+yüzde

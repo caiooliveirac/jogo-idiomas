@@ -266,7 +266,7 @@ describe('entrada, navegação interna, colisões, isolamento da rua e saída se
     g.state.boat = 'fugindo'
     g.state.boats = [{ id: 0, s: 1, pos: { ...g.state.player }, dir: { x: 1, z: 0 }, moving: true, decoy: false, owner: 'lena' }]
     const boatBefore = { ...g.state.boats[0].pos }
-    const lenaBefore = { ...g.state.lena }
+    const lenaBefore = { ...g.state.posAtividade.lena }
 
     for (let i = 0; i < 30; i++) step(g, 0.1)
 
@@ -275,7 +275,7 @@ describe('entrada, navegação interna, colisões, isolamento da rua e saída se
     expect(g.state.phase).toBe('explorar')
     expect(g.state.node).toBeNull()
     expect(g.state.boats[0].pos).toEqual(boatBefore)
-    expect(g.state.lena).toEqual(lenaBefore)
+    expect(g.state.posAtividade.lena).toEqual(lenaBefore)
     expect(catchable(g)).toBeNull()
     expect(nearbyOrderPoint(g, ORDERS)).toBeNull()
 
@@ -735,10 +735,13 @@ describe('auditoria #133: transições e navegação reais', () => {
         {
           ...freiburg.npcs.find(n => n.id === 'hug')!,
           at: { x: padariaHugInterior.portal.returnAt.x + 0.1, z: padariaHugInterior.portal.returnAt.z },
+          rotinaTrabalho: undefined, // cenário sintético: morador parado na âncora deslocada
         },
         {
           ...joris,
+          // parado junto à porta (sem ronda): o caso é a prioridade do closedNear, não a rotina viva
           at: { x: padariaHugInterior.portal.returnAt.x + 0.6, z: padariaHugInterior.portal.returnAt.z },
+          ronda: undefined,
           capitulos: [{ node: 'joris_c2', if: ['sommer:platz', 'dia:qui'], done: 'joris:c2' }],
         },
       ],

@@ -1,0 +1,731 @@
+chociaż|mimo że
+dlatego
+jednak|mimo to
+podczas gdy
+jak tylko
+czy
+żeby|aby
+zamiast
+oprócz|poza
+obaj|oba
+albo
+ani
+prawie
+ledwo
+prawdopodobnie
+na pewno|pewnie
+szczególnie|zwłaszcza
+wreszcie|w końcu
+nagle
+natychmiast|od razu
+tymczasem
+niedawno|ostatnio
+w przyszłości
+przedtem|wcześniej
+potem|później
+najpierw
+na koniec|w końcu
+raz
+dwa razy
+i tak
+wszędzie
+gdzieś
+nigdzie
+ktoś
+nikt
+siebie nawzajem
+sam
+dość|dosyć
+za dużo
+trochę
+przeszłość
+przyszłość
+teraźniejszość
+wiek|stulecie
+dekada
+kalendarz
+termin
+początek
+koniec
+środek|połowa
+codzienny
+cotygodniowy
+comiesięczny
+coroczny
+ostatnim razem
+następnym razem
+północ
+świt
+pora roku
+czas trwania
+meble
+półka
+dywan
+zasłona
+lustro
+poduszka
+koc
+ręcznik
+mydło
+szampon
+szczoteczka do zębów
+ogrzewanie
+prąd|elektryczność
+śmieci
+pralka
+lodówka
+kuchenka
+piekarnik
+zmywarka
+mikrofalówka
+ściana
+podłoga
+sufit
+dach
+piwnica
+parter
+właściciel mieszkania|wynajmujący
+najemca|lokator
+dzielnica
+kaucja
+umowa
+ogłoszenie
+metr kwadratowy
+wprowadzać się
+wyprowadzać się
+sprzątać
+prasować
+wieszać
+włączać
+wyłączać
+przepis
+składnik
+posiłek
+przekąska
+deser
+przystawka
+danie główne
+wołowina
+wieprzowina
+szynka
+cebula
+czosnek
+marchewka
+ogórek
+cytryna
+truskawka
+winogrono
+wiśnia|czereśnia
+olej|oliwa
+ocet
+pieprz
+mąka
+miód
+dżem
+jogurt
+śmietana
+łyżka
+widelec
+nóż
+garnek
+patelnia
+miska
+serwetka
+napiwek
+wegetariański
+ostry|pikantny
+kwaśny
+słony
+gorzki
+smakować|próbować
+klient
+sprzedawca
+paragon
+reszta
+moneta
+banknot
+karta kredytowa
+konto
+zniżka|rabat
+jakość
+marka
+produkt
+dostawa
+zamówienie
+gwarancja
+reklamacja|skarga
+wymieniać
+przymierzać
+oszczędzać
+wydawać
+pożyczać
+pożyczać komuś
+dostarczać
+porównywać
+wybierać
+liczyć
+ważyć
+pakować
+rozpakowywać
+zawijać|pakować
+sweter
+koszulka|T-shirt
+dżinsy
+skarpeta|skarpetka
+but|kozak
+kapelusz
+czapka
+szalik
+rękawiczka
+pasek
+okulary
+parasol
+pierścionek
+zegarek
+garnitur
+kieszeń
+guzik
+moda
+styl
+wzór
+ciasny|obcisły
+luźny
+wygodny
+elegancki
+nowoczesny
+ładny
+brzydki
+szczupły
+gruby
+wysoki
+zdrowie
+choroba
+lek|lekarstwo
+recepta
+pacjent
+pielęgniarka
+dentysta
+nagły wypadek
+karetka
+wypadek
+rana|uraz
+krew
+serce
+skóra
+kość
+kolano
+ramię
+twarz
+podbródek|broda
+kaszel
+ból głowy
+grypa
+alergia
+ubezpieczenie
+dieta
+kaszleć
+odpoczywać
+wracać do zdrowia
+badać
+uczucie
+strach
+radość
+złość
+zmartwienie
+szczęście
+miłość
+nadzieja
+niespodzianka
+nuda
+zły|wściekły
+zdenerwowany
+przestraszony
+dumny
+samotny
+znudzony
+zadowolony
+rozczarowany
+zaskoczony
+podekscytowany
+uprzejmy|grzeczny
+niegrzeczny
+uczciwy|szczery
+cierpliwy
+leniwy
+pracowity
+nieśmiały
+ciekawy|ciekawski
+surowy
+hojny
+związek
+para
+mąż
+żona
+partner
+niemowlę|dziecko
+młodość
+dorosły
+emeryt
+znajomy
+krewny
+wizyta
+spotkanie
+rozmowa
+kłótnia
+rozwód
+narodziny|urodzenie
+śmierć
+pogrzeb
+gratulacje
+rozstać się
+poznać
+zapraszać
+gratulować
+kłócić się
+całować
+przytulać
+ufać
+tęsknić
+stanowisko|posada
+podanie|aplikacja
+rozmowa kwalifikacyjna
+pensja|wynagrodzenie
+pracownik
+pracodawca
+zespół
+obsługa klienta
+zebranie
+projekt
+zadanie
+doświadczenie
+umiejętność
+szkolenie|wykształcenie
+praktyka|staż
+bezrobotny
+emerytura
+nadgodziny
+zmiana
+fabryka
+przemysł
+inżynier
+adwokat|prawnik
+policjant
+kucharz
+kelner
+mechanik
+rolnik
+rzemieślnik
+dziennikarz
+artysta
+muzyk
+sekretarz|sekretarka
+menedżer|kierownik
+zarabiać
+ubiegać się|aplikować
+zatrudniać
+zwalniać
+odnieść sukces
+wykształcenie|edukacja
+przedmiot
+lekcja
+zadanie domowe|praca domowa
+ocena
+świadectwo
+dyplom
+biblioteka
+słownik
+gramatyka
+słownictwo
+błąd
+wiedza
+matematyka
+historia
+geografia
+nauka
+sala lekcyjna|klasa
+tablica
+ołówek
+zdać
+oblać|nie zdać
+ćwiczyć
+tłumaczyć
+wymawiać
+poprawiać
+przygotowywać
+pamiętać|przypominać sobie
+notować|zapisywać
+opisywać
+podróż
+biuro podróży
+turysta
+zabytek|atrakcja
+przewodnik
+pamiątka
+rezerwacja
+pokój jednoosobowy
+pokój dwuosobowy
+recepcja
+granica
+cło|odprawa celna
+wiza
+zagranica|za granicą
+cudzoziemiec|obcokrajowiec
+opóźnienie
+połączenie
+rozkład jazdy
+miejsce
+lot
+autostrada
+ruch
+korek
+stacja benzynowa
+parking
+kierowca
+prawo jazdy
+motocykl
+ciężarówka
+port
+namiot
+kemping|camping
+plaża
+wyspa
+wybrzeże
+lądować
+startować|odlatywać
+przechodzić przez|przekraczać
+zgubić się
+ratusz|urząd miasta
+policja
+straż pożarna
+ambasada
+urząd
+zameldowanie|rejestracja
+kolejka
+sąsiedztwo
+budynek
+wieża
+zamek|pałac
+pomnik
+fontanna
+chodnik
+przejście dla pieszych
+pieszy
+zoo
+basen
+stadion
+fryzjer
+pralnia
+kiosk
+galeria
+wystawa
+wydarzenie|impreza
+wstęp
+godziny otwarcia
+peryferie|przedmieście
+stolica
+środowisko
+klimat
+temperatura
+burza|sztorm
+burza z piorunami
+mgła
+lód
+niebo
+gwiazda
+księżyc
+ziemia
+świat
+krajobraz
+pole
+łąka
+wzgórze
+dolina
+kamień
+piasek
+trawa
+liść
+roślina
+ptak
+koń
+krowa
+świnia
+owca
+owad
+recykling
+energia
+zanieczyszczenie
+chronić
+wyrzucać
+segregować
+rosnąć
+padać śnieg|śnieżyć
+wiać
+słoneczny
+pochmurny
+mokry
+media
+wiadomości
+program
+reklama
+artykuł
+czasopismo|magazyn
+nagłówek
+ekran
+klawiatura
+hasło
+strona internetowa
+aplikacja
+plik
+dane
+bateria
+ładowarka
+aparat|kamera
+wideo|film
+połączenie|telefon
+automatyczna sekretarka
+koperta
+znaczek
+paczka
+nadawca
+odbiorca
+pobierać|ściągać
+wysyłać|wgrywać
+zapisywać
+usuwać
+drukować
+klikać
+pisać
+logować się
+czatować
+wysyłać
+dostawać|otrzymywać
+odpowiadać
+informować
+relacjonować|donosić
+dyskutować
+czas wolny
+klub
+drużyna
+mecz
+gol|bramka
+zawodnik|gracz
+kibic|fan
+piłka
+tenis
+koszykówka
+siłownia
+wędrówka
+wycieczka rowerowa
+sztuka
+kultura
+literatura
+powieść
+wiersz
+malarstwo
+instrument
+gitara
+pianino|fortepian
+zespół
+taniec
+bilet
+przedstawienie|występ
+aktor
+publiczność
+wędrować
+jeździć na rowerze
+biegać|uprawiać jogging
+jeździć na nartach
+wspinać się
+trenować
+zbierać|kolekcjonować
+robić na drutach
+relaksować się|odpoczywać
+cieszyć się
+klaskać|bić brawo
+uczestniczyć|brać udział
+święto
+Boże Narodzenie
+Wielkanoc
+Nowy Rok
+tradycja
+zwyczaj
+religia
+świeca|świeczka
+dekoracja|ozdoba
+uroczystość|święto
+akceptować|przyjmować
+odmawiać
+zgadzać się
+pozwalać
+zabraniać
+decydować
+planować
+organizować
+obiecywać
+proponować
+polecać
+radzić
+ostrzegać
+skarżyć się|narzekać
+przepraszać
+dziękować
+witać|pozdrawiać
+przedstawiać
+wyobrażać sobie
+wątpić
+zastanawiać się
+zauważać
+rozpoznawać
+zmieniać
+poprawiać|ulepszać
+rosnąć|wzrastać
+spadać|maleć
+rozwijać
+produkować
+tworzyć
+niszczyć
+psuć|łamać
+spadać|upadać
+upuszczać
+rzucać
+łapać
+ciągnąć
+pchać
+nosić
+podnosić
+trzymać
+chować
+ratować
+walczyć
+zabijać
+umierać
+urodzić się
+dorastać
+wychowywać
+karmić
+opiekować się|dbać
+sprawdzać
+kontrolować
+mierzyć
+pasować
+pasować|być do twarzy
+mieszać
+ciąć|kroić
+gotować|wrzeć
+smażyć
+zamarzać|mrozić
+topnieć
+palić się|płonąć
+pachnieć|wąchać
+dotykać
+pukać
+dzwonić
+szeptać
+krzyczeć
+uśmiechać się
+marzyć|śnić
+czekać na
+spieszyć się
+spóźniać się
+przyzwyczajać się
+interesować się
+cieszyć się
+bać się
+mieć rację
+zależeć
+potrzebny|konieczny
+przydatny|pożyteczny
+niebezpieczny
+bezpieczny
+czysty
+brudny
+suchy
+miękki
+twardy
+ciężki
+lekki
+gruby
+cienki
+szeroki
+wąski
+głęboki
+wysoki
+niski
+okrągły
+ostry
+silny
+słaby
+bogaty
+biedny
+sławny|słynny
+popularny
+normalny
+dziwny
+typowy
+prywatny
+publiczny
+obcy|zagraniczny
+międzynarodowy
+narodowy
+prosty
+skomplikowany
+ekscytujący|ciekawy
+nudny
+straszny|okropny
+wspaniały|cudowny
+doskonały|idealny
+prawdziwy
+fałszywy
+podobny
+taki sam|ten sam
+cały
+jedyny
+główny
+żywy
+martwy
+w ciąży
+rozwiedziony
+cichy
+hałaśliwy|głośny
+zatłoczony|pełny
+praktyczny
+bezpłatny|darmowy
+powód
+wynik|rezultat
+skutek|efekt
+cel
+plan
+opinia|zdanie
+rada
+decyzja
+możliwość
+szansa
+niebezpieczeństwo
+różnica
+zaleta
+wada
+zasada|reguła
+prawo
+prawo
+obowiązek
+wolność
+pokój
+wojna
+polityka
+rząd
+społeczeństwo
+ludność
+gospodarka
+sukces
+prawda
+tajemnica|sekret
+marzenie
+wspomnienie
+fakt
+sytuacja
+stan
+część
+rodzaj
+sposób
+ilość
+procent

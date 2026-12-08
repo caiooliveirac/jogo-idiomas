@@ -1,0 +1,24 @@
+# Auditoria estática / CLI (Linux; sem ferramentas Apple)
+Commit de código: 4df454f65fb1f2d50771ed2da0eef6172beab459
+Node: v24.23.0
+Plataforma: Linux
+$ node scripts/gerar-xcodeproj.mjs --checar
+OK: projeto Xcode e assets sincronizados (18 arquivos verificados).
+$ bash -n apple/instalar-mac-iphone.sh
+OK
+$ ./apple/instalar-mac-iphone.sh --ajuda
+Uso: ./apple/instalar-mac-iphone.sh [opções]
+
+Opções:
+  --team <TEAM_ID>          Apple Development Team ID para assinatura pessoal no iPhone (ex.: ABCDE12345)
+  --pacote-leve <caminho>   Diretório ou manifesto JSON do pacote leve da #653 para o iPhone
+  --so-mac                  Empacota e compila somente o app macOS (dist-apple/macos/JogoIdiomas.app)
+  --so-ios                  Empacota e prepara/instala somente o app iPhone (JogoIdiomasIOS)
+  -h, --help, --ajuda       Mostra esta ajuda
+$ git ls-files (extensões de credenciais e artefatos nativos)
+zero correspondências
+$ command -v swiftc; command -v xcodebuild
+swiftc ausente
+xcodebuild ausente
+iOS entitlement: dicionário vazio; plist sem NSAllowsArbitraryLoads. Testados estruturalmente em scripts/apple-projeto.test.ts.
+Nenhum teste de compilação/assinatura nativa nem instalação executado.

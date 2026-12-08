@@ -1,0 +1,17 @@
+=== Verificação completa (npm run check && npm run build) ===
+Exit code: 0
+ [32m✓[39m src/ui/caderno.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m247 passed[39m[22m[90m (247)[39m
+[2m      Tests [22m [1m[32m3884 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (3885)[39m
+[2m   Start at [22m 11:53:54
+[2m   Duration [22m 524.79s[2m (tests 86%, import 12%, transform 1%)[22m
+
+[2m    Isolate [22m [33m247 workers spawned[39m[2m · ~119ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~29.38s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+=== Build ===
+1641:dist/index.html                           52.70 kB │ gzip:  12.53 kB
+1706:[32m✓ built in 1.79s[39m
+1717:dist-server/conversa.mjs             3,740.66 kB │ gzip: 870.90 kB
+1719:[32m✓ built in 332ms[39m

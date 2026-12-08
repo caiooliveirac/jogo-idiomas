@@ -1,0 +1,98 @@
+Inventário local da revisão #697 (pré-requisitos, sem rede).
+
+$ git status --short --branch (durante a geração do inventário; árvore rastreada limpa)
+## agente/697-revisar-adversarialmente-dublin-portabil
+?? docs/evidencias/issue-697/
+
+$ git rev-parse HEAD mission/674 origin/mission/674
+3112eace0ec7b798093a2516fca8ac198eb8a20b
+3112eace0ec7b798093a2516fca8ac198eb8a20b
+3112eace0ec7b798093a2516fca8ac198eb8a20b
+
+$ git log -1 --format="%H %s" HEAD
+3112eace0ec7b798093a2516fca8ac198eb8a20b Agente: Próxima etapa: motor de cidades portável — Strasbourg antes de Japão e China (#656)
+
+$ git log --all --oneline --grep=Dublin -i
+
+$ git log --all --oneline -- src/content/dublin.ts src/content/dublin-mapa.ts src/content/dublin-catalogo.ts src/content/curriculo/en.ts
+
+$ git for-each-ref --format="%(refname:short) %(objectname)" | grep -Ei "(^|/)(agente/)?(680|681|682|683|684|674|697)(-| |$)|dublin"
+agente/697-revisar-adversarialmente-dublin-portabil 3112eace0ec7b798093a2516fca8ac198eb8a20b
+mission/674 3112eace0ec7b798093a2516fca8ac198eb8a20b
+origin/mission/674 3112eace0ec7b798093a2516fca8ac198eb8a20b
+
+$ git grep -in dublin HEAD -- src server scripts zonas.json public/voz docs public/modelos/CREDITOS.md public/texturas/CREDITOS.md
+Saída: 1 (1 = nenhuma correspondência)
+
+Arquivos requeridos (consulta ao tree do SHA, não ao diretório de relatório):
+AUSENTE   src/content/curriculo/en.ts
+AUSENTE   src/core/conversa/idiomas/en.ts
+AUSENTE   scripts/dados/regua/en.json
+AUSENTE   src/content/dublin-catalogo.ts
+AUSENTE   src/content/dublin-mapa.ts
+AUSENTE   src/content/dublin-interiores.ts
+AUSENTE   src/content/dublin.ts
+AUSENTE   src/content/dublin-elenco.ts
+AUSENTE   src/content/dublin-itens.ts
+AUSENTE   src/content/conversa/dublin.ts
+AUSENTE   src/content/data/dublin-conhecimento.json
+AUSENTE   public/voz/manifest/dublin.json
+AUSENTE   docs/evidencias/issue-674/arte-licencas-custos.md
+AUSENTE   docs/evidencias/issue-674/integracao-e-desempenho.md
+AUSENTE   server/dublin-api.test.ts
+AUSENTE   src/ui/dublin-integracao.test.ts
+PRESENTE  src/content/lista-alvo/en-a1.json
+PRESENTE  src/content/lista-alvo/en-a2.json
+
+$ node --input-type=module (inventário dos registros ativos)
+world.cities: freiburg, strasbourg, kyoto, cairo, xian
+CURRICULOS: de, ja, zh, arz, ar, fr
+FICHAS: kyoto, xian, cairo, freiburg, strasbourg
+PERCURSOS: ja, zh, arz, de, fr
+IDIOMAS_CONVERSA: ja, zh, arz, ar, de, fr
+ESTACOES_VISUAIS: freiburg, strasbourg, kyoto, cairo, xian
+PAVILHOES: freiburg, strasbourg, kyoto, cairo, xian
+conhecimento.cities: freiburg, strasbourg, kyoto, xian, cairo
+NORTE_COBRADO: kyoto, freiburg, xian, cairo, strasbourg
+DICAS_VIAGEM (dublin): 0
+QUESTS (id contendo dublin): 0
+en-a1.json: 646 entradas
+en-a2.json: 694 entradas
+
+$ git diff --stat mission/674 HEAD -- src/main.ts index.html package.json vite.config.ts
+
+Comparação LOCAL com origin/mission/653
+53652892c774beffcfb70039cba1e69e382253d3 Validar rede/bytes mobile, medir antes/depois (fria e repetida) e entregar roteiro acionável para iPhone (#687)
+Merge-base: e2471263ac1856b14d42c1d1b9a25360c87bd0ce
+Arquivos modificados no lado da base revisada:
+ src/main.ts | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+Arquivos modificados no lado mobile:
+ index.html     | 77 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ package.json   | 10 +++++---
+ src/main.ts    | 73 ++++++++++++++++++++++++++++++++++++++++++++++---------
+ vite.config.ts | 27 +++++++++++++++++++-
+ 4 files changed, 168 insertions(+), 19 deletions(-)
+Interseção por caminho (potencial, não conflito de merge confirmado):
+src/main.ts
+
+Comparação LOCAL com origin/mission/654
+f29cfab0058cca54392844f38a8a7c585ffd3116 Construir empacotador Apple, integração com #653 e validação E2E offline (#679)
+Merge-base: 08926e00409178ff7229b02deb001b32bace7b5f
+Arquivos modificados no lado da base revisada:
+ index.html  |  2 ++
+ src/main.ts | 87 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 80 insertions(+), 9 deletions(-)
+Arquivos modificados no lado mobile:
+ index.html   |  3 +++
+ package.json |  5 ++++-
+ src/main.ts  | 23 ++++++++++++++++++++++-
+ 3 files changed, 29 insertions(+), 2 deletions(-)
+Interseção por caminho (potencial, não conflito de merge confirmado):
+index.html
+src/main.ts
+
+$ wc -c docs/vault-patch.md
+4094 docs/vault-patch.md
+
+Vault local: indisponível

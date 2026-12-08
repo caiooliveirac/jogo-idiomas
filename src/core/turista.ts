@@ -11,6 +11,7 @@ import {
 } from './types.ts'
 import {
   TALK_RADIUS,
+  atividadeEmAndamento,
   boatVisible,
   catchable,
   choose,
@@ -37,6 +38,7 @@ import {
 } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
 import { cloneNpcMemoryMap, npcIsInteractive } from './storylets.ts'
+import { atividadesDe, npcDeAtividade } from './atividades/index.ts'
 import type { WorldDef } from './world.ts'
 
 export type Estrategia = 'primeiro-botao' | 'segue-pista'
@@ -301,16 +303,13 @@ export function construirVisaoJogador(g: Game, historico: readonly FalaVisivel[]
   ))
 
   const npcsVisiveis: NpcVisivel[] = []
-  if (g.city.lostItem) {
-    const pos = npcPos(g, 'lena')
-    npcsVisiveis.push({ id: 'lena', nome: g.city.speakers.lena ?? 'Lena', posicao: { x: pos.x, z: pos.z } })
-  }
   for (const n of g.city.npcs) {
     if (!has(s, n.if)) continue
+    const at = npcPos(g, n.id)
     npcsVisiveis.push({
       id: n.id,
       nome: g.city.speakers[n.who] ?? n.id,
-      posicao: { x: n.at.x, z: n.at.z },
+      posicao: { x: at.x, z: at.z },
     })
   }
 
@@ -562,7 +561,7 @@ function classificarResultadoMundo(
     return { resultado: 'errou-sem-concluir', persistiuNoSave: false }
   }
   if (cumpriuNoEstado) return { resultado: 'errou-sem-concluir', persistiuNoSave: false }
-  const iniciouBarco = g.city.lostItem && alvo.npcId === 'lena' && (s.boat === 'pego' || s.flags.includes('ajudando'))
+  const iniciouBarco = npcDeAtividade(g.city, alvo.npcId) && atividadeEmAndamento(g, alvo.npcId)
   const iniciouPorFlag = flagsInicio.some(f => s.flags.includes(f))
   if (iniciouBarco || iniciouPorFlag || s.phase === 'regata') {
     return { resultado: 'iniciou-objetivo', persistiuNoSave: false }
@@ -591,9 +590,9 @@ function criarJogoNovo(city: CityContent, map: MapData, level: Level, opts: Opco
 
 function outrosNpcsParaEvitar(g: Game, npcAlvoId: string): Vec[] {
   const lista: Vec[] = []
-  if (g.city.lostItem && npcAlvoId !== 'lena') lista.push(npcPos(g, 'lena'))
   for (const n of g.city.npcs) {
-    if (n.id !== npcAlvoId && npcIsInteractive(g.city, n)) lista.push(n.at)
+    if (n.id === npcAlvoId) continue
+    if (npcDeAtividade(g.city, n.id) || npcIsInteractive(g.city, n)) lista.push(npcPos(g, n.id))
   }
   return lista
 }
@@ -911,17 +910,19 @@ export function simularSeguePista(
 /** Lista todos os encontros jogáveis em primeira visita de uma cidade. */
 export function listarEncontrosCidade(city: CityContent): EncontroAlvo[] {
   const alvos: EncontroAlvo[] = []
-  if (city.lostItem) {
+  // Atividades: o encontro conclui com a devolução e começa quando o jogador aceita ajudar.
+  for (const { def } of atividadesDe(city)) {
+    const n = city.npcs.find(x => x.id === def.npcId)
     alvos.push({
-      npcId: 'lena',
-      nome: city.speakers.lena ?? 'Lena',
-      flagsConclusao: ['devolvido'],
-      flagsInicio: ['ajudando'],
+      npcId: def.npcId,
+      nome: n ? city.speakers[n.who] ?? def.npcId : def.npcId,
+      flagsConclusao: [def.flags.devolvido],
+      flagsInicio: [def.flags.ajudando],
       dependeDePista: false,
     })
   }
   for (const n of city.npcs) {
-    if (!npcIsInteractive(city, n)) continue
+    if (npcDeAtividade(city, n.id) || !npcIsInteractive(city, n)) continue
     const fimFlags = (city.challenges ?? [])
       .filter(ch => ch.contexto.npc === n.id)
       .flatMap(ch => ch.contexto.fimFlags ?? [])
@@ -1168,7 +1169,7 @@ function montarCidadeParaCenaDados(cena: CenaDados): { city: CityContent; map: M
     A2: cena.dialog.A2 ?? dialogBase,
     B1: cena.dialog.B1 ?? dialogBase,
   }
-  const speaker: Speaker = 'hug'
+  const speaker: Speaker = cena.npc
   const wieBitte: Line = { who: speaker, de: 'Wie bitte?', pt: 'Como?' }
   const city: CityContent = {
     id: cena.cidade,
@@ -1193,9 +1194,9 @@ function montarCidadeParaCenaDados(cena: CenaDados): { city: CityContent; map: M
       B1: { wie_bitte: wieBitte },
     },
     tuning: {
-      A1: { boatSpeed: 1.3, headStart: 3, boatVisible: Infinity, marker: true, lenaWait: 3, gloss: 'sempre' },
-      A2: { boatSpeed: 1.7, headStart: 6, boatVisible: Infinity, marker: false, lenaWait: 2.6, gloss: 'toque' },
-      B1: { boatSpeed: 2.3, headStart: 16, boatVisible: 7, marker: false, lenaWait: 2, gloss: 'ajuda' },
+      A1: { marker: true, gloss: 'sempre' },
+      A2: { marker: false, gloss: 'toque' },
+      B1: { marker: false, gloss: 'ajuda' },
     },
     lexicon: [],
     helpers: { repeat: 'Noch einmal, bitte.', slow: 'Langsamer, bitte.' },
@@ -1205,17 +1206,7 @@ function montarCidadeParaCenaDados(cena: CenaDados): { city: CityContent; map: M
     ground: '#cdbb9c',
     boxes: [],
     props: [],
-    water: [{ x: 9, z: 8 }, { x: -9, z: 8 }],
-    branchOk: [],
-    branchWrong: [],
-    anchors: {
-      start: { x: 0, z: 0 },
-      hug: { x: 4, z: 0 },
-      lena: { x: 0, z: 6 },
-      lenaWait: { x: 0, z: 6 },
-      decoys: [],
-      clumps: [],
-    },
+    anchors: { start: { x: 0, z: 0 }, lookAt: { x: 4, z: 0 } },
     labels: [{ text: cena.nomeNpc ?? cena.npc, at: { x: 4, z: 0 } }],
   }
   return { city, map }

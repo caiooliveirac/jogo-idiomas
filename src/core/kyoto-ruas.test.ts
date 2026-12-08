@@ -78,7 +78,7 @@ describe('Kyoto · Sannenzaka (ruas 0 → 1, #434)', () => {
     expect(distanciaFaixa(g, { x: -4, z: -6 })).toBeGreaterThanOrEqual(FOLGA + 1)
     expect(distanciaFaixa(g, chayaInterior.portal.at)).toBeCloseTo(4.1, 9)
     expect(distanciaFaixa(g, chayaInterior.portal.returnAt!)).toBeGreaterThanOrEqual(FOLGA)
-    expect(m.water).toEqual([])
+    expect(m.water).toBeUndefined()
   })
 
   const rotaValida = (de: Vec, para: Vec) => {

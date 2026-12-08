@@ -49,7 +49,7 @@ function dialogo(n: Level): Dialog {
 }
 
 const sakura: NpcDef = {
-  id: 'sakura',
+  id: 'sakura', role: 'Moradora da rua do templo', summary: 'Paciente com quem está começando: repete devagar, pergunta que línguas você fala e mostra a placa de café (コーヒー) em frente ao templo.',
   curriculo: ['ja.can.pedir-para-repetir', 'ja.can.dizer-que-linguas-fala', 'ja.can.perguntar-como-se-diz', 'ja.esc.katakana'],
   who: 'sakura',
   at: { x: -10, z: -2 },

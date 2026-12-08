@@ -7,6 +7,7 @@ import { botTick, runBot } from './bot.ts'
 import {
   askNpcOutOfQuest, catchable, choose, grab, leaveConversation, navigateToReference, newGame,
   objectivePos, sayFree, setNpcFocus, step, triggerProfessionAction, useGloss, visibleChoices, type Game,
+  npcPos,
 } from './game.ts'
 import { dist, isBlocked } from './map.ts'
 import { captureMemory, cityNpcStatuses, loadSavedMemory, serializeSavedMemory } from '../ui/pedagogia-bridge.ts'
@@ -231,7 +232,8 @@ describe('revisão #44: portabilidade, diário e moradores fora de missão', () 
     expect([null, 'passant_dia']).toContain(g.state.node)
     expect(askNpcOutOfQuest(g, 'passant', 'Qual a lenda do Bächle?').known).toBe(true)
     leaveConversation(g)
-    expect(dist(g.state.player, g.city.npcs.find(n => n.id === 'passant')!.at)).toBeLessThan(2.6)
+    // o passante circula perto do Rathaus: conta a posição viva dele (pausada na conversa)
+    expect(dist(g.state.player, npcPos(g, 'passant'))).toBeLessThan(2.6)
   })
 })
 

@@ -5,7 +5,7 @@ import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { discoveryPointPosition, discoveryTargetPosition, walkToDiscovery } from './descobertas.ts'
 import { orderPointPosition } from './encomendas.ts'
-import { newGame, step, TALK_RADIUS } from './game.ts'
+import { newGame, npcPos, step, TALK_RADIUS } from './game.ts'
 import { dist, distToPath, isBlocked, walkingRoute } from './map.ts'
 import { ronda } from './ronda.ts'
 import type { Vec } from './types.ts'
@@ -76,7 +76,7 @@ describe('convivência de descobertas após merge', () => {
             minima[patrol.id+'-ciclo'] = Math.min(minima[patrol.id+'-ciclo']??Infinity,...patrol.positions.map(p=>dist(g.state.player,p)))
           }
           for (const patrol of patrols) {
-            minima[patrol.id+'-vivo'] = Math.min(minima[patrol.id+'-vivo']??Infinity, dist(g.state.player, ronda(patrol.ronda, g.state.t).pos))
+            minima[patrol.id+'-vivo'] = Math.min(minima[patrol.id+'-vivo']??Infinity, dist(g.state.player, npcPos(g, patrol.id)))
           }
         }
         expect(steps).toBeLessThan(3000)

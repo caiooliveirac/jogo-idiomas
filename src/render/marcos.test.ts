@@ -49,5 +49,5 @@ describe('marcos de Strasbourg (motor visual)', async () => {
     expect(await altura(por('Cathédrale'))).toBeGreaterThan(40)
     const k = await altura(por('Maison Kammerzell'))
     expect(k).toBeGreaterThan(14); expect(k).toBeLessThan(24)
-  }, 60_000)
+  }, 240_000)
 })

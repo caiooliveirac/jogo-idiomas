@@ -1,0 +1,672 @@
+ve
+veya|ya da
+ama|fakat
+değil
+hiç|hiçbir
+hayır
+evet
+ben
+sen
+o
+o|onlar
+o
+biz
+siz
+benim
+senin
+olmak
+sahip olmak|var
+olmak|-leşmek
+-ebilmek|yapabilmek
+zorunda olmak|lazım
+istemek
+isterdim|istiyorum
+sevmek|hoşlanmak
+-ebilmek|izin
+-meli|gerek
+içinde|-de
+üstünde|üzerinde
+-den|dışarı
+ile|-le
+sonra
+-den
+-e
+için
+-siz|olmadan
+kadar|-e kadar
+beri|-den beri
+önünde|önce
+arkasında|arka
+yanında|yan
+üstünde|hakkında
+altında|alt
+arasında|ara
+karşısında|karşı
+kim
+ne
+nerede
+nereden
+nereye
+nasıl
+ne zaman
+neden|niye
+hangi
+çünkü
+eğer|-se
+ki|-diği
+çünkü
+de|da|ayrıca
+sadece|yalnız
+hâlâ|daha
+zaten|artık
+çok
+çok
+az|biraz
+daha
+bütün|tüm
+burada|burası
+orada|şurada
+şimdi
+bugün
+yarın
+dün
+her zaman|hep
+sık sık
+bazen
+asla|hiç
+yakında
+sonra|daha sonra
+hemen
+sonra|o zaman
+önce|ilk önce
+birlikte|beraber
+yalnız
+memnuniyetle|seve seve
+belki
+maalesef|ne yazık ki
+tabii|tabii ki
+gerçekten
+tam|tamam
+yine|tekrar
+bir şey
+hiçbir şey
+her şey
+herkes|hepsi
+her
+sol|solda
+sağ|sağda
+düz|dümdüz
+yukarı
+aşağı
+dışarıda|dışarı
+içeride|içeri
+yan|yanında
+geri
+lütfen
+teşekkürler|teşekkür ederim|sağ ol
+merhaba|selam
+hoşça kal|güle güle
+affedersiniz|pardon
+tamam
+sıfır
+bir
+iki
+üç
+dört
+beş
+altı
+yedi
+sekiz
+dokuz
+on
+on bir
+on iki
+yirmi
+otuz
+yüz
+bin
+birinci|ilk
+yarım|buçuk
+pazartesi
+salı
+çarşamba
+perşembe
+cuma
+cumartesi
+pazar
+ocak
+şubat
+mart
+nisan
+mayıs
+haziran
+temmuz
+ağustos
+eylül
+ekim
+kasım
+aralık
+ilkbahar|bahar
+yaz
+sonbahar
+kış
+zaman|vakit
+gün
+hafta
+ay
+yıl|sene
+saat
+dakika
+saat
+sabah
+öğle
+öğleden sonra
+akşam
+gece
+hafta sonu
+doğum günü
+tarih
+randevu
+mola|teneffüs
+tatil
+bayram|tatil
+festival|şenlik
+parti
+erken
+geç
+dakik|zamanında
+insan
+insanlar
+kişi
+adam|erkek
+kadın
+çocuk
+erkek çocuk|oğlan
+kız
+aile
+anne baba|ebeveyn
+baba
+anne
+oğul
+kız|kız evlat
+erkek kardeş|ağabey
+kız kardeş|abla
+kardeşler
+dede
+nine|babaanne|anneanne
+büyükbaba|dede
+büyükanne
+torun
+torun
+amca|dayı
+teyze|hala
+arkadaş
+kız arkadaş
+komşu
+iş arkadaşı|meslektaş
+bey|beyefendi
+ad|isim
+ad|ilk ad
+soyadı
+yaş
+adres
+telefon numarası
+numara|sayı
+e-posta
+cep telefonu
+ülke
+şehir
+köy
+dil
+Almanca
+İngilizce
+bekâr|bekar
+evli
+adı olmak|denmek
+gelmek
+oturmak
+yaşamak
+gitmek
+araba sürmek|sürmek
+uçmak
+koşmak
+yapmak
+yapmak|etmek
+çalışmak
+öğrenmek
+okumak|üniversitede okumak
+konuşmak
+söylemek|demek
+sormak
+cevap vermek
+anlatmak
+anlamak
+bilmek
+tanımak
+düşünmek
+inanmak
+anlamına gelmek|demek
+görmek
+duymak
+bakmak
+okumak
+yazmak
+hesaplamak
+oynamak
+şarkı söylemek
+dans etmek
+yüzmek
+seyahat etmek|gezmek
+ziyaret etmek
+buluşmak|tanışmak
+bulmak
+aramak
+ihtiyacı olmak|gerek
+almak
+vermek
+getirmek
+almak|getirmek
+satın almak|almak
+satmak
+ödemek
+tutmak|fiyatı olmak
+sipariş vermek|ısmarlamak
+yemek
+içmek
+pişirmek|yemek yapmak
+fırında pişirmek
+uyumak
+kalkmak
+duş almak
+yıkamak
+temizlemek
+başlamak
+durmak|bitirmek
+açmak
+kapatmak
+yardım etmek
+beklemek
+kalmak
+durmak|ayakta durmak
+oturmak
+yatmak
+koymak
+ait olmak
+hoşuna gitmek
+sevmek
+dilemek
+ummak|umut etmek
+sürmek
+birlikte gelmek
+alışveriş yapmak
+varmak|gelmek
+hareket etmek|kalkmak
+aktarma yapmak
+binmek
+inmek
+çağırmak|aramak
+telefon etmek
+göndermek
+göstermek
+açıklamak
+tekrarlamak
+harf harf söylemek|kodlamak
+doldurmak
+imzalamak
+kiralamak
+tamir etmek
+inşa etmek|yapmak
+boyamak|resim yapmak
+fotoğraf çekmek
+kutlamak
+kazanmak
+kaybetmek
+unutmak
+yanına almak|getirmek
+olmak
+acımak|ağrımak
+kahvaltı
+öğle yemeği
+akşam yemeği
+ekmek
+poğaça|ekmek
+pasta|kek
+yumurta
+peynir
+sucuk|sosis
+et
+balık
+tavuk
+sebze
+patates
+pirinç|pilav
+makarna
+salata
+çorba
+meyve
+elma
+armut
+muz
+portakal
+domates
+tereyağı
+şeker
+tuz
+süt
+su
+kahve
+çay
+meyve suyu
+bira
+şarap
+içecek
+bardak
+şişe
+fincan
+tabak
+parça
+kilo
+litre
+gram
+paket
+poşet
+menü
+hesap
+restoran|lokanta
+kafe
+fırın|pastane
+süpermarket|market
+pazar
+dükkân|mağaza
+alışveriş merkezi
+fiyat
+para
+ucuz
+pahalı
+indirim|teklif
+kasa
+beden
+giysi|kıyafet
+pantolon
+gömlek
+ceket|mont
+palto
+elbise
+etek
+ayakkabı
+çanta
+renk
+kırmızı
+mavi
+yeşil
+sarı
+siyah
+beyaz
+gri
+kahverengi
+ev
+daire
+oda
+mutfak
+banyo
+yatak odası
+oturma odası|salon
+bahçe
+balkon
+kapı
+pencere
+masa
+sandalye
+yatak
+dolap|gardırop
+kanepe
+lamba
+anahtar
+kira
+meydan
+cadde|sokak
+yol
+köşe
+kavşak
+trafik ışığı
+köprü
+istasyon|gar
+durak
+havalimanı|havaalanı
+postane
+banka
+eczane
+hastane
+kilise
+müze
+sinema
+tiyatro
+okul
+üniversite
+otel
+park
+merkez
+orta
+bilgi
+tabela
+kart|bilet
+harita
+tren
+otobüs
+tramvay
+metro
+araba
+taksi
+bisiklet
+uçak
+gemi
+tekne|kayık
+bilet
+peron
+yolculuk|seyahat
+bavul|valiz
+bagaj
+pasaport
+varış|geliş
+kalkış|gidiş
+çıkış
+giriş
+iş
+meslek
+şirket|firma
+ofis|büro
+patron|şef
+öğretmen
+doktor
+fırıncı
+üniversite öğrencisi|öğrenci
+öğrenci
+atölye
+kurs|ders
+sınav
+soru
+cevap
+kelime
+cümle
+metin
+kitap
+defter
+kalem|tükenmez
+kâğıt|kağıt
+mektup
+kartpostal
+form
+bilgisayar
+internet
+mesaj
+sorun|problem
+yardım
+fikir
+örnek
+vücut|beden
+baş|kafa
+göz
+kulak
+burun
+ağız
+diş
+saç
+boyun|boğaz
+kol
+el
+parmak
+karın
+sırt
+bacak
+ayak
+hasta
+sağlıklı
+yorgun
+ağrı|acı
+ateş
+soğuk algınlığı|nezle
+hap|ilaç
+hava
+güneş
+yağmur
+kar
+rüzgâr|rüzgar
+bulut
+yağmur yağmak
+parlamak
+ılık|sıcak
+soğuk
+sıcak
+derece
+köpek
+kedi
+hayvan
+ağaç
+çiçek
+dağ
+göl
+deniz
+nehir
+orman
+doğa
+hobi
+spor
+futbol
+müzik
+film
+fotoğraf
+oyun
+konser
+gezi
+iyi
+kötü
+güzel
+büyük
+küçük
+eski|yaşlı
+yeni
+genç
+uzun
+kısa
+hızlı
+yavaş
+kolay
+zor
+doğru
+yanlış
+önemli
+ilginç
+harika|süper
+lezzetli
+taze
+dolu
+boş
+açık
+kapalı
+boş|serbest
+dolu|meşgul
+bozuk
+hazır
+yakın
+uzak
+aydınlık
+karanlık
+gürültülü|yüksek sesli
+sessiz
+sakin
+hoş|güzel
+nazik|cana yakın
+mutlu
+memnun
+üzgün
+komik
+mümkün
+farklı
+başka|diğer
+gelecek|sonraki
+son
+yeterli|yeter
+on üç
+on dört
+on beş
+on altı
+on yedi
+on sekiz
+on dokuz
+kırk
+elli
+altmış
+yetmiş
+seksen
+doksan
+milyon
+ikinci
+üçüncü
+çeyrek
+turuncu
+pembe
+mor
+bu
+ne kadar|kaç
+var
+dönmek
+yürüyüş yapmak|gezinmek
+sigara içmek
+gülmek
+ağlamak
+hissetmek
+denemek
+kullanmak
+öğretmek
+park etmek
+rezervasyon yapmak|ayırtmak
+taşınmak
+evlenmek
+uyanmak
+giyinmek
+dışarı çıkmak
+televizyon izlemek
+dinlemek
+televizyon
+radyo
+gazete
+telefon
+resim
+şarkı
+hediye
+davet|davetiye
+misafir|konuk
+düğün
+çikolata
+dondurma
+tuvalet
+kat
+merdiven
+asansör
+kimlik|kimlik kartı
+an
+saniye
+şey
+aç
+susamış|susuz
+tatlı

@@ -135,8 +135,8 @@ describe('Konviktstraße em Freiburg', () => {
 // Mapa mínimo para casos sintéticos do validador (sem o conteúdo real de Freiburg).
 const mapaMinimo = (over: Partial<MapData>): MapData => ({
   bounds: { minX: -60, maxX: 60, minZ: -60, maxZ: 60 },
-  ground: '#000', boxes: [], props: [], water: [], branchOk: [], branchWrong: [],
-  anchors: { start: { x: 0, z: 0 }, hug: { x: 0, z: 0 }, lena: { x: 0, z: 0 }, lenaWait: { x: 0, z: 0 }, decoys: [], clumps: [] },
+  ground: '#000', boxes: [], props: [],
+  anchors: { start: { x: 0, z: 0 } },
   labels: [], ...over,
 })
 
