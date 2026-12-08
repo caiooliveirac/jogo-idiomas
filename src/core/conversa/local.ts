@@ -89,6 +89,9 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // "Cheers" funciona como agradecimento sem pedido ativo e como despedida com marcador de saída ("Cheers, bye", "Cheers then").
   // "Sorry?" / "Pardon?" curtos (<= 2 palavras) viram "não entendi"; "Sorry, where's…?" / "Sorry, could I get…?" seguem adiante.
   const enPedido = en && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
+  // #791: japonês de Kyoto — pedido citando o item vende antes do ramo de objetos (mesmo regime do fr/en).
+  // Sem direção própria era ensinado "だんごです。" e a venda nunca confirmava no modo local.
+  const jaPedido = lang === 'ja' && f.oferece?.length ? pedidoLocalJa(f, t, crua, e.itens) : null
   const enOque = en && diz('What is', "What's", 'Whats', 'What are', 'How do you say', 'What do you call')
   const enTchau = en && (diz('Goodbye', 'Bye', 'Bye bye', 'See you', 'See you later', 'See you soon', 'See ya', 'Take care', 'Have a good day', 'Have a nice day', 'Have a lovely day', 'Good night', 'Goodnight', 'Slán')
     || (diz('Cheers') && diz('then', 'later', 'mate', 'folks', 'off', 'gotta go', 'leaving')))
@@ -102,7 +105,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || enTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido) {
+  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido && !jaPedido) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
@@ -124,7 +127,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || (latino ? citaObjetoLatino(t, o, lang, e.itens) : arz ? citaObjetoAr(o) : citaObjetoNativo(t, e.entrada, o, lang, e.itens))
     || casaLexArz(o)
     || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
-  const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
+  const pedido = f.oferece?.length ? (pedidoLocal(f, t, crua, latino, e.itens) ?? jaPedido) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || enOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
@@ -278,6 +281,23 @@ function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: 
   const plural = /^(dois|duas) /.test(o.pt) ? formasLex(o, itens)[1] : undefined
   const nome = fr ? umDoItemFr(f, o) : en ? umDoItemEn(f, o) : (plural ? `zwei ${plural}` : umDoItem(f, o.item))
   return { item: o.item, nome, pt: o.pt }
+}
+
+/** Pedido japonês (só `ja`): marcador ください/おねがいします/お願いします/にします (`t` já é kana: romaji convertido, kanji preservado) citando o item da oferta; pergunta (なんですか/ですか) e negação (ないでください) ensinam, não vendem. Item citado por outro objeto (ex.: おちゃください) não vende o dango; pedido genérico sem objeto (ください sozinho) mantém o ramo antigo. */
+function pedidoLocalJa(f: Ficha, t: string, crua: string, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
+  if (f.lang !== 'ja' || !f.oferece?.length) return null
+  const pede = t.includes('ください') || t.includes('おねがいします') || t.includes('お願いします') || t.includes('にします')
+  if (!pede) return null
+  if (t.includes('なんですか') || t.includes('ですか') || t.includes('ないでください') || t.includes('ないで')) return null
+  const citados = f.objetos.filter(o => citaObjetoNativo(t, crua, o, 'ja', itens) || citaEmPortugues(crua, o.pt))
+  const citado = f.oferece.find(o => citados.some(obj => o.exige.includes(`ja.lex.${obj.orig}`)))
+  if (citado) return { item: citado.item, nome: citado.item, pt: citado.pt }
+  if (citados.length) return null
+  if (f.oferece.length === 1) {
+    const o = f.oferece[0]
+    return { item: o.item, nome: o.item, pt: o.pt }
+  }
+  return null
 }
 
 /** #555: nome de entrega em francês com artigo indefinido ("un croissant", "une tarte flambée", "un jus de pomme").
