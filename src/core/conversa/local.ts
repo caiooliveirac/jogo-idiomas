@@ -84,15 +84,25 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // #563: "Un croissant, merci" / "Je voudrais un pain, merci" é pedido com cortesia: a venda passa na frente do "merci".
   const frPedido = fr && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
   const frOi = fr && diz('Bonsoir', 'Coucou')
+  // #683: inglês de Dublin, isolado a `en` (não toca de/fr/ja/zh/arz). "Sorry"/"Pardon" só viram "não entendi" quando
+  // curtos ("Sorry?", "Pardon?"): "Sorry, where is the station?" é pergunta de verdade. "Cheers" em Dublin é obrigado.
+  const en = lang === 'en'
+  const enNaoEntendi = en && (diz("I don't understand", 'I do not understand', "I don't get it", 'Say that again', 'Again please', 'One more time', 'More slowly', 'Slowly please', 'Slower please', 'What does that mean', 'Could you repeat', 'Can you repeat')
+    || (diz('Sorry', 'Pardon', 'What') && t.trim().split(' ').filter(Boolean).length <= 2))
+  const enOque = en && diz("What's this", 'What is this', "What's that", 'What is that', 'How do you say', "What's a", 'What is a')
+  const enTchau = en && diz('Bye', 'Goodbye', 'Bye bye', 'See you', 'See you later', 'See you soon', 'Take care', 'Good night', 'Have a nice day', 'Have a good day', 'Slán')
+  const enPedido = en && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
+  const enObrigado = en && diz('Thanks', 'Thank you', 'Thanks a million', 'Cheers', 'Go raibh maith agat')
+  const enOi = en && diz('Hello', 'Hiya', 'Hey', 'Good morning', 'Good afternoon', 'Good evening', 'Morning', 'How are you', "How's it going", 'Dia duit')
 
-  if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
+  if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || enTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido) {
+  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
-    || arNaoEntendi || frNaoEntendi || diz('Wie bitte', 'Ich verstehe nicht', 'Ich verstehe das nicht', 'Noch einmal', 'Nochmal', 'Langsamer', 'Was bedeutet')) {
+    || arNaoEntendi || frNaoEntendi || enNaoEntendi || diz('Wie bitte', 'Ich verstehe nicht', 'Ich verstehe das nicht', 'Noch einmal', 'Nochmal', 'Langsamer', 'Was bedeutet')) {
     // Pediu para repetir a pergunta do morador: a MESMA ideia, mais simples (a pergunta fechada), sem assunto novo.
     const repetia = e.pergunta && m.ultimasFalas.some(x => x.orig === e.pergunta!.fala.orig || x.orig === e.pergunta!.simples.orig)
     return base({ fala: [repetia ? e.pergunta!.simples : sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
@@ -111,13 +121,15 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || casaLexArz(o)
     || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
-  if (!pedido && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
+  if (!pedido && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || enOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
         : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
           // #563: plural concorda ("Ce sont les apôtres." / "São os apóstolos."), nunca "C’est les …".
           : lang === 'fr' ? (/^les\s/i.test(o.orig) ? { orig: `Ce sont ${o.orig}.`, rom: '', pt: `São ${o.pt}.` } : { orig: `C’est ${o.orig}.`, rom: '', pt: `É ${o.pt}.` })
+          // #683: inglês: "This is the soda bread." (plural: "These are the postcards.").
+          : en ? (/s$/i.test(enCore(o.orig)) && !/(ss|us)$/i.test(enCore(o.orig)) ? { orig: `These are ${o.orig}.`, rom: '', pt: `São ${o.pt}.` } : { orig: `This is ${o.orig}.`, rom: '', pt: `É ${o.pt}.` })
           : latino ? { orig: `${o.orig}.`, rom: '', pt: `É ${o.pt}.` }
             // #517: demonstrativo concorda com o gênero: feminino (terminado em ة) leva دي/Di, masculino ده/Da.
             : { orig: `${o.orig.endsWith('ة') ? 'دي' : 'ده'} ${o.orig}.`, rom: `${o.orig.endsWith('ة') ? 'Di' : 'Da'} ${o.rom}.`, pt: `Isto é ${o.pt}.` }
@@ -135,7 +147,10 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const nomeFr = fr ? (e.entrada.match(/je m[’']appelle\s+([^\s.,!?]+)/i)?.[1]
     ?? e.entrada.match(/moi,?\s+c[’']est\s+([^\s.,!?]+)/i)?.[1]
     ?? (() => { const m = e.entrada.match(/\b[Jj]e suis\s+([A-ZÀ-ÖØ-Þ][\p{L}]+)/u)?.[1]; return m && !NAO_NOME_FR.has(normalizarLatino(m).trim()) ? m : undefined })()) : undefined
-  const nome = nomeZh ?? nomeAr ?? nomeFr ?? e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي|ich hei(?:ß|ss|s)e|mein name ist|je m'appelle)\s*([^\s、。.,!?]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
+  // #683: "my name is Caio", "call me Caio", "I'm Caio" / "I am Caio" (nome próprio, não profissão/estado/origem).
+  const nomeEn = en ? (e.entrada.match(/\b(?:my name is|my name's|call me)\s+([^\s.,!?]+)/i)?.[1]
+    ?? (() => { const m = e.entrada.match(/\b(?:I['’]m|I am)\s+([A-Z][\p{L}]+)/u)?.[1]; return m && !NAO_NOME_EN.has(normalizarLatino(m).trim()) ? m : undefined })()) : undefined
+  const nome = nomeZh ?? nomeAr ?? nomeFr ?? nomeEn ?? e.entrada.match(/(?:watashi wa|わたしは|私は|meu nome é|me chamo|我叫|اسمي|ich hei(?:ß|ss|s)e|mein name ist|je m'appelle)\s*([^\s、。.,!?]+)/i)?.[1]?.replace(/(desu|です)$/i, '')
     ?? (nomeBin && !NAO_NOME_DE.has(normalizarLatino(nomeBin).trim()) ? nomeBin : undefined)
   if (nome) {
     const f2: Fala = lang === 'ja' ? { orig: `${nome}さん！よろしくおねがいします。`, rom: `${nome}-san! Yoroshiku onegai shimasu.`, pt: `${nome}! Muito prazer.` }
@@ -144,19 +159,22 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
         : lang === 'arz' ? { orig: `أهلا يا ${nome}!`, rom: `Ahlan ya ${nome}!`, pt: `Olá, ${nome}!` }
           // #555: saudação francesa ao nome, sem o ！ fullwidth do padrão.
           : lang === 'fr' ? { orig: `Bonjour ${nome} !`, rom: '', pt: `Olá, ${nome}!` }
+          // #683: inglês: "Nice to meet you, Caio!"
+          : en ? { orig: `Nice to meet you, ${nome}!`, rom: '', pt: `Prazer em te conhecer, ${nome}!` }
           : { orig: `${nome}！`, rom: latino ? '' : `${nome}!`, pt: `${nome}!` }
     return base({ fala: [f2], lembrar: [{ tipo: 'contou', texto: `o jogador se chama ${nome}`, importancia: 3, privada: false, quem: '', corrige: '' }], sentido: 'disse o nome', assunto: 'apresentação', sugestoes: sug })
   }
   if (pedido) {
     const fala: Fala = lang === 'de' ? { orig: `Gern! Hier, ${pedido.nome}. Bitte schön!`, rom: '', pt: `Claro! Aqui, ${pedido.pt}. Pronto!` }
       : lang === 'fr' ? { orig: `Avec plaisir ! Voilà ${pedido.nome}.`, rom: '', pt: `Com prazer! Aqui, ${pedido.pt}.` }
+        : en ? { orig: `Here you go: ${pedido.nome}. Enjoy!`, rom: '', pt: `Aqui está: ${pedido.pt}. Aproveite!` }
         : sorteio(L.obrigado, e.turno)
     return base({ fala: [fala], sentido: `pediu ${pedido.pt}`, assunto: 'pedido', acao: 'oferecer_item', item: pedido.item, sugestoes: sug })
   }
   if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
-  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || OI_PT.test(crua)
+  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }
@@ -233,8 +251,13 @@ function compostoCitado(crua: string, pt: string): boolean {
 function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
   if (!latino || !f.oferece?.length) return null
   const fr = f.lang === 'fr'
+  const en = f.lang === 'en'
   const ptPede = /por favor|quero|me (?:vê|ve|dá|da)/.test(crua)
-  const pede = fr
+  const pede = en
+    ? (['please', "i'd like", 'i would like', 'can i have', 'could i have', 'can i get', 'could i get', "i'll have", 'i will have', 'i want', 'give me', "i'll take", 'i will take'].some(x => contemPalavras(t, x)) || ptPede
+      // "A tea, thanks" / "Two postcards, cheers": quantidade + item + obrigado é pedido.
+      || (/^ (?:a|an|one|two|three) /.test(t) && ['thanks', 'thank you', 'cheers'].some(x => contemPalavras(t, x))))
+    : fr
     ? (contemPalavras(t, "s'il vous plaît") || contemPalavras(t, "s'il te plaît")
       || ['je voudrais', 'je veux', 'je prends', 'je vais prendre', 'donnez-moi', 'vous avez'].some(x => contemPalavras(t, x)) || ptPede
       // #563: "Un croissant, merci" / "Deux pains, merci": quantidade + item + merci é pedido ("Merci pour le pain" não é).
@@ -247,7 +270,7 @@ function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: 
   if (!o) return null
   // Oferta vendida aos pares ("duas maçãs da feira (Äpfel)", como na cena: "Zwei Äpfel, bitte"): entrega no plural.
   const plural = /^(dois|duas) /.test(o.pt) ? formasLex(o, itens)[1] : undefined
-  const nome = fr ? umDoItemFr(f, o) : (plural ? `zwei ${plural}` : umDoItem(f, o.item))
+  const nome = fr ? umDoItemFr(f, o) : en ? umDoItemEn(f, o) : (plural ? `zwei ${plural}` : umDoItem(f, o.item))
   return { item: o.item, nome, pt: o.pt }
 }
 
@@ -260,6 +283,24 @@ function umDoItemFr(f: Ficha, o: NonNullable<Ficha['oferece']>[number]): string 
   const art = ob.orig.match(/^(le|la|les|un|une|des)\b/i)?.[1]?.toLowerCase()
   return `${ARTIGO_INDEF_FR[art ?? ''] ?? 'un'} ${frCore(ob.orig)}`
 }
+
+/** #683: núcleo do objeto inglês sem artigo ("the soda bread" → "soda bread"; "a cup of tea" → "cup of tea"). */
+export function enCore(orig: string): string {
+  return orig.replace(/^(?:the|a|an|some)\s+/i, '').trim()
+}
+/** #683: slug do id lex inglês: núcleo em minúsculas com hífen ("soda bread" → "soda-bread"). */
+export const enSlug = (s: string) => enCore(s).toLowerCase().replace(/\s+/g, '-')
+/** #683: nome de entrega com artigo indefinido ("a pot of tea", "an Irish stew"); casa o objeto pelo id lex exigido. */
+function umDoItemEn(f: Ficha, o: NonNullable<Ficha['oferece']>[number]): string {
+  const ob = f.objetos.find(x => o.exige.includes(`en.lex.${enSlug(x.orig)}`))
+  if (!ob) return o.item
+  const core = enCore(ob.orig)
+  if (/[^s]s$/i.test(core)) return `some ${core}`
+  return `${/^[aeiou]/i.test(core) ? 'an' : 'a'} ${core}`
+}
+/** #683: o que vem capitalizado depois de "I'm"/"I am" e não é nome próprio (origem, profissão, estado). */
+const NAO_NOME_EN = new Set(('Brazilian Irish English British American Portuguese Spanish French German Italian Japanese Chinese Egyptian Canadian Australian '
+  + 'Teacher Student Doctor Nurse Tourist Traveller Traveler Engineer Musician Writer Lost Hungry Thirsty Tired Fine Good Great Okay Ok Sorry Here Back New Ready Late Early Happy Sad Cold Hot Not From Looking Just Very So').split(' ').map(w => normalizarLatino(w).trim()))
 
 /** #555: profissões, nacionalidades e estados que aparecem capitalizados depois de "je suis" e não são nome próprio.
  *  Comparada já normalizada (sem acento, minúscula). Nomes reais (Caio, Marie, Pierre) ficam de fora. */
@@ -290,6 +331,12 @@ const frSlug = (s: string) => s.replace(/\s+/g, '-')
  *  sem objeto — o sorteio respondia outra coisa. Sem item lex (Form, Kette), vale só o singular, como antes.
  *  #555: em francês o núcleo é multi-palavra e sem artigo ("tarte flambée", "jus de pomme"), e o id lex usa hífen. */
 function citaObjetoLatino(t: string, o: Ficha['objetos'][number], lang: string, itens: readonly ItemCurriculo[]): boolean {
+  if (lang === 'en') {
+    const core = enCore(o.orig)
+    if (contemPalavras(t, core)) return true
+    const lex = itens.find(i => i.id === `en.lex.${enSlug(o.orig)}`)
+    return Boolean(lex?.formas?.some(forma => contemPalavras(t, forma)))
+  }
   if (lang === 'fr') {
     const core = frCore(o.orig)
     if (contemPalavras(t, core)) return true

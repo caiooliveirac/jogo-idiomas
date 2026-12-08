@@ -226,7 +226,7 @@ export const NOME_IDIOMA: Record<string, string> = { ja: 'japonês', zh: 'mandar
 export const nomeIdioma = (lang: string) => NOME_IDIOMA[lang] ?? lang
 
 /** O que o modo local "ouve" quando o jogador só chegou perto (abre com a saudação do morador). */
-export const SAUDACAO_LOCAL: Record<string, string> = { ja: 'こんにちは', zh: '你好', arz: 'اهلا', ar: 'مرحبا', de: 'Hallo', fr: 'Bonjour' }
+export const SAUDACAO_LOCAL: Record<string, string> = { ja: 'こんにちは', zh: '你好', arz: 'اهلا', ar: 'مرحبا', de: 'Hallo', fr: 'Bonjour', en: 'Hello' }
 
 // #524: tom do pinyin. O motor compara pinyin sem tom (o jogador digita "da gu" ou "dagu"), mas quando o jogador
 // ESCREVE o tom e ele contradiz o item, é outra palavra: "wǒ xiǎng dǎ gǔ" (打鼓, tocar tambor) não é 大鼓 (dàgǔ),
