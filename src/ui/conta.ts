@@ -473,9 +473,11 @@ export function criarConta(d: DepsConta) {
       if (filtro?.lang) qs.set('lang', filtro.lang)
       if (filtro?.nivel) qs.set('nivel', filtro.nivel)
       const sufixo = qs.toString() ? `?${qs.toString()}` : ''
+      const idConta = meta.id
       const r = await pedir(`/conta/ajudas${sufixo}`, undefined, 'GET')
       if (!r?.ok) return false
-      const b = await r.json() as { memoria?: unknown }
+      const b = await r.json() as { conta?: string; memoria?: unknown }
+      if (meta.id !== idConta || (b.conta && b.conta !== idConta)) return false
       if (b.memoria) {
         const daConta = normalizarMemoriaAjudas(b.memoria)
         if (filtro?.lang || filtro?.nivel) {
@@ -560,6 +562,9 @@ export function criarConta(d: DepsConta) {
       return r?.ok ? ((await r.json()) as { codigo: string }).codigo : null
     },
     async vincular(codigo: string): Promise<boolean> {
+      // Não deixe uma fila da sessão anterior seguir em trânsito durante a troca do cookie.
+      await ligando
+      await enviando
       const r = await pedir('/conta/vincular', { codigo, aparelho: d.aparelho ?? 'aparelho' })
       if (!r?.ok) return false
       const b = await r.json() as { conta: string; partida: unknown; vocab: unknown; ajudas?: unknown }

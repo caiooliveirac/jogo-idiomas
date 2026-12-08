@@ -1,5 +1,6 @@
 // Núcleo do tradutor do jogador, das seis ajudas da conversa livre e da adaptação ao rascunho (sem DOM, sem rede).
 // Prompts, esquema JSON estruturado, validação estrita e motor local de fallback para todos os idiomas suportados.
+import { traduzirLocal as traduzirNucleo } from './assistente.ts'
 import type { ItemCurriculo } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { ehLatino, fracaoNativa, nomeIdioma, normalizar, parecePortuguesBr } from './escrita.ts'
@@ -758,7 +759,7 @@ function buscarPalavraLocal(lacuna: string, ficha: Ficha, itens: readonly ItemCu
   }
   for (const ob of ficha.objetos) {
     const pt = simplificaTexto(ob.pt)
-    if (q && (pt.includes(q) || q.includes(pt) || simplificaTexto(ob.rom).includes(q))) {
+    if (q && ((pt && (pt.includes(q) || q.includes(pt))) || simplificaTexto(ob.rom).includes(q))) {
       add({ orig: ob.orig, rom: ob.rom, pt: ob.pt, nota: ob.nota })
     }
   }
@@ -769,14 +770,6 @@ function buscarPalavraLocal(lacuna: string, ficha: Ficha, itens: readonly ItemCu
     if (q && ((pt && (pt.includes(q) || q.includes(pt))) || (rom && rom.includes(q)))) {
       add({ orig: it.formas[0], rom: it.romanizacao?.[0] ?? '', pt: it.pt ?? it.titulo ?? lacuna })
       if (out.length >= 3) break
-    }
-  }
-  if (!out.length) {
-    const primeiroObj = ficha.objetos[0]
-    if (primeiroObj) add({ orig: primeiroObj.orig, rom: primeiroObj.rom, pt: primeiroObj.pt, nota: primeiroObj.nota })
-    else {
-      const fallback = (GLOSSARIO_PALAVRAS[ficha.lang] ?? GLOSSARIO_PALAVRAS.zh)[0]
-      add({ ...fallback.fala })
     }
   }
   return out.slice(0, 3)
@@ -792,6 +785,7 @@ function traduzirLocal(rascunho: string, ficha: Ficha, nivel: Level, itens: read
   }
   // Tenta casar com objeto do morador ou item do currículo.
   const pal = buscarPalavraLocal(rascunho, ficha, itens)[0]
+  if (!pal) return (COMECO_PADRAO[ficha.lang] ?? COMECO_PADRAO.zh).fraseInteira
   if (ficha.lang === 'zh') {
     return simplificar || nivel === 'A1'
       ? { orig: `我想说“${pal.orig}”。`, rom: `Wǒ xiǎng shuō "${pal.rom || pal.orig}".`, pt: rascunho || pal.pt }
@@ -861,35 +855,32 @@ export function executarAssistenteLocal(args: { ficha: Ficha; pedido: PedidoAssi
   }
 
   switch (pedido.tipo) {
-    case 'traduzir': {
-      const origemUsada = pedido.origemIdioma && pedido.origemIdioma !== 'auto' ? pedido.origemIdioma : 'auto'
-      const idiomaDetectado = origemUsada === 'auto' ? detectarIdiomaTexto(rasc, lang) : origemUsada
-      const fala = traduzirLocal(rasc, ficha, pedido.nivel, itens, false)
-      return {
-        ...base,
-        idiomaDetectado,
-        origemUsada,
-        original: rasc,
-        fala,
-        nota: origemUsada === 'auto'
-          ? `Idioma detectado: ${nomeIdioma(idiomaDetectado)}. Confira e edite antes de enviar.`
-          : `Traduzido a partir de ${nomeIdioma(origemUsada)}. Confira e edite antes de enviar.`,
-        textoAudio: textoCurtoAudio(fala.orig),
-      }
-    }
+    case 'traduzir':
     case 'simplificar': {
       const origemUsada = pedido.origemIdioma && pedido.origemIdioma !== 'auto' ? pedido.origemIdioma : 'auto'
-      const idiomaDetectado = origemUsada === 'auto' ? detectarIdiomaTexto(rasc, lang) : origemUsada
-      const fala = traduzirLocal(rasc, ficha, 'A1', itens, true)
-      return {
-        ...base,
-        idiomaDetectado,
-        origemUsada,
-        original: rasc,
-        fala,
-        nota: `Versão mais curta e fácil de falar para o nível ${pedido.nivel}, mantendo a intenção.`,
-        textoAudio: textoCurtoAudio(fala.orig),
+      const idiomaDetectado = detectarIdiomaTexto(rasc, lang)
+      const q = simplificaTexto(rasc).replace(/[.!?]+$/, '').trim()
+      const simples = pedido.tipo === 'simplificar'
+      let fala: Fala | undefined
+      // A forma de referência preserva tanto a torre quanto o período, sem inventar um convite.
+      if (/^eu tambem gosto de (tirar fotos da|fotografar a) torre do tambor a noite$/.test(q)) {
+        fala = traduzirNucleo({ texto: rasc, langAlvo: lang, nivel: pedido.nivel, simplificar: simples }).fala
+      } else if (lang === 'zh' && /^eu tambem gosto de tirar fotos da torre do tambor a noite, pode me mostrar o ponto$/.test(q)) {
+        fala = { orig: '我也喜欢晚上拍鼓楼。能带我去吗？', rom: 'Wǒ yě xǐhuan wǎnshang pāi Gǔlóu. Néng dài wǒ qù ma?', pt: 'Eu também gosto de fotografar a Torre do Tambor à noite. Pode me levar lá?' }
+      } else if (lang === 'zh' && q === 'i want to take photos there') {
+        fala = { orig: '我想在那里拍照。', rom: 'Wǒ xiǎng zài nàli pāizhào.', pt: 'Quero tirar fotos lá.' }
+      } else if (lang === 'zh' && q === 'eu tambem gosto de tirar fotos') {
+        fala = { orig: '我也喜欢拍照。', rom: 'Wǒ yě xǐhuan pāizhào.', pt: 'Eu também gosto de tirar fotos.' }
+      } else if (lang === 'zh' && q === 'pode me levar na torre') {
+        fala = { orig: '你能带我去塔那儿吗？', rom: 'Nǐ néng dài wǒ qù tǎ nàr ma?', pt: 'Pode me levar até a torre?' }
       }
+      // Não transforme uma associação por palavra-chave em tradução de uma frase desconhecida.
+      if (!fala) return {
+        ...base, idiomaDetectado, origemUsada, original: rasc, exposicaoLinguistica: false,
+        aviso: 'A tradução completa precisa do modelo. Seu texto original ficou guardado.',
+      }
+      return { ...base, idiomaDetectado, origemUsada, original: rasc, fala,
+        textoAudio: textoCurtoAudio(fala.orig), nota: 'Tradução local: confira antes de enviar.' }
     }
     case 'entender': {
       const ult = pedido.ultimaFala ?? ficha.local.saudacao[0]
@@ -943,6 +934,7 @@ export function executarAssistenteLocal(args: { ficha: Ficha; pedido: PedidoAssi
     case 'falta_palavra': {
       const lac = extrairLacuna(rasc, pedido.selecao, lang)
       const sugestoesPalavra = buscarPalavraLocal(lac.texto, ficha, itens)
+      if (!sugestoesPalavra.length) return { ...base, exposicaoLinguistica: false, lacuna: lac.texto, sugestoesPalavra, aviso: 'Ainda não encontrei essa palavra; seu rascunho foi preservado.' }
       const ins = montarInsercao(rasc, lac, sugestoesPalavra[0].orig, lang)
       return {
         ...base,

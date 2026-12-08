@@ -674,7 +674,13 @@ export function criarApp(d: DepsApp) {
         const itens = d.mundo.itens[ficha.lang] ?? []
         const t0 = Date.now()
         const doModelo = d.assistenteModelo ? await d.assistenteModelo({ ficha, pedido: pedidoCompleto, itens }).catch(() => null) : null
-        if (doModelo) return json(res, 200, { ok: true, resultado: doModelo.r, metricas: doModelo.m })
+        if (doModelo) {
+          const r = doModelo.r
+          if (ped.tipo !== 'parecido' || !r.encontrou) return json(res, 200, { ok: true, resultado: r, metricas: doModelo.m })
+          // A fonte é a conta, não a descrição que o modelo fez dela.
+          const real = pedidoCompleto.lembrancasReais?.find(l => l.orig === r.lembranca?.orig && l.npc === r.lembranca?.npc)
+          if (real) return json(res, 200, { ok: true, resultado: { ...r, lembranca: { ...real, resumo: 'Expressão registrada na sua conta.' } }, metricas: doModelo.m })
+        }
         const resultado = executarAssistenteLocal({ ficha, pedido: pedidoCompleto, itens })
         return json(res, 200, {
           ok: true,

@@ -239,7 +239,8 @@ function normalizarTurnoElegivel(raw: unknown): TurnoElegivel | null {
 /** Mescla determinística para mesmo `id` de evento: nunca regride desfecho e nunca duplica contagem. */
 function mesclarEventoExistente(atual: EventoAjuda, recebido: EventoAjuda): boolean {
   let mudou = false
-  if (PRIORIDADE_DESFECHO[recebido.desfecho] > PRIORIDADE_DESFECHO[atual.desfecho]) {
+  const prioridade = PRIORIDADE_DESFECHO[recebido.desfecho] - PRIORIDADE_DESFECHO[atual.desfecho]
+  if (prioridade > 0) {
     atual.desfecho = recebido.desfecho
     mudou = true
   }
@@ -253,15 +254,17 @@ function mesclarEventoExistente(atual: EventoAjuda, recebido: EventoAjuda): bool
     atual.classe = recebido.classe
     mudou = true
   }
-  if (recebido.pistaRevelada && (!atual.pistaRevelada || recebido.pistaRevelada.length > atual.pistaRevelada.length)) {
+  if (recebido.pistaRevelada && (!atual.pistaRevelada || prioridade > 0 || (prioridade === 0 && recebido.pistaRevelada.length > atual.pistaRevelada.length))) {
     atual.pistaRevelada = recebido.pistaRevelada
     mudou = true
   }
   if (recebido.cena && !atual.cena) { atual.cena = recebido.cena; mudou = true }
   if (recebido.missao && !atual.missao) { atual.missao = recebido.missao; mudou = true }
   if (recebido.itens?.length) {
-    const combinados = [...new Set([...(atual.itens ?? []), ...recebido.itens])].slice(0, 16)
-    if (combinados.length !== (atual.itens?.length ?? 0)) {
+    const combinados = atual.funcao === 'falta_palavra' && prioridade !== 0
+      ? prioridade > 0 ? recebido.itens : (atual.itens ?? [])
+      : [...new Set([...(atual.itens ?? []), ...recebido.itens])].slice(0, 16)
+    if (combinados.join('|') !== (atual.itens ?? []).join('|')) {
       atual.itens = combinados
       mudou = true
     }
@@ -673,9 +676,9 @@ export function estatisticasAjudas(
     }
   }
 
-  const turnosAssistidos = turnosElegiveis > 0 ? turnosAssistidosElegiveis.size : turnosAssistidosTodos.size
+  const turnosAssistidos = turnosAssistidosElegiveis.size
   for (const f of FUNCOES_AJUDA) {
-    const distintos = turnosElegiveis > 0 ? turnosPorFuncaoElegiveis[f].size : turnosPorFuncaoTodos[f].size
+    const distintos = turnosPorFuncaoElegiveis[f].size
     porFuncao[f].turnosDistintos = distintos
     porFuncao[f].percentualSobreElegiveis = pct(distintos, turnosElegiveis)
   }
@@ -753,7 +756,7 @@ export interface OpcoesPraticaAjuda {
 
 /** Separa "拍照 · pāizhào" ou "我们一起… · Wǒmen yìqǐ… · Vamos juntos" em { orig, rom, pt }. */
 function extrairFalaDePista(lang: string, pista: string, ptPadrao: string): Fala | null {
-  const limpo = pista.trim()
+  const limpo = pista.split(' / ')[0].trim()
   if (!limpo) return null
   const partes = limpo.split(/\s*·\s*/).map(s => s.trim()).filter(Boolean)
   if (partes.length === 1) return { orig: partes[0], rom: '', pt: ptPadrao }

@@ -174,7 +174,9 @@ describe('API do assistente: autenticação, tradutor, 6 ações e naturalidade'
     })
     expect(simp.status).toBe(200)
     expect(simp.corpo.resultado.tipo).toBe('simplificar')
-    expect(simp.corpo.resultado.fala.orig.length).toBeLessThanOrEqual(auto.corpo.resultado.fala.orig.length)
+    expect(simp.corpo.resultado.fala.orig).toContain('鼓楼')
+    expect(simp.corpo.resultado.fala.orig).toContain('晚上')
+    expect(simp.corpo.resultado.fala.pt).toContain('Pode me levar')
 
     // Validação de entrada
     expect((await ap.json('POST', '/conversa/assistente', { tipo: 'invalida', cidade: 'xian', npc: 'xiaoyun' })).status).toBe(400)

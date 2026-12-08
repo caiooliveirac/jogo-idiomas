@@ -1,3 +1,4 @@
+import { criarRaizDom } from './progresso-teste-dom.ts'
 // Painel "Ajudas na conversa", revisão de ocorrências e prática sob demanda no Caderno (sem navegador).
 // Cobre: dois níveis de mandarim (zh A1 e A2) + outros idiomas (de, ja, arz), múltiplas ajudas no mesmo turno,
 // separação pedagógica (aberturas, falhas, abandono/descarte, intenção vs forma vs produção assistida vs
@@ -86,93 +87,6 @@ function criarContaPersistente(
   })
 
   return conta
-}
-
-/** Mini-DOM determinístico em Node puro para exercitar cliques, navegação e submits de `criarProgresso`. */
-function criarRaizDom() {
-  const listeners = new Map<string, ((ev: unknown) => void)[]>()
-  const makeSlot = () => ({
-    innerHTML: '',
-    textContent: '',
-    hidden: false,
-    scrollTop: 0,
-    readOnly: false,
-    value: '',
-    dataset: {} as Record<string, string>,
-    style: { setProperty: () => undefined },
-    focus: () => undefined,
-    setAttribute: () => undefined,
-    querySelectorAll: () => [],
-  })
-  const slots = {
-    pg: makeSlot(),
-    titulo: makeSlot(),
-    voltar: makeSlot(),
-    areas: makeSlot(),
-    sinc: makeSlot(),
-    corpo: makeSlot(),
-    retorno: makeSlot(),
-    resposta: makeSlot(),
-    continuar: makeSlot(),
-    ligarMsg: makeSlot(),
-  }
-
-  const raiz = {
-    hidden: true,
-    _innerHTML: '',
-    get innerHTML() { return this._innerHTML },
-    set innerHTML(v: string) {
-      this._innerHTML = v
-      if (!v) {
-        slots.areas.innerHTML = ''
-        slots.corpo.innerHTML = ''
-        slots.retorno.innerHTML = ''
-      }
-    },
-    style: { setProperty: () => undefined },
-    addEventListener(type: string, fn: (ev: unknown) => void) {
-      const list = listeners.get(type) ?? []
-      list.push(fn)
-      listeners.set(type, list)
-    },
-    querySelector(sel: string) {
-      if (sel === '.pg') return slots.pg
-      if (sel === '.pg-titulo') return slots.titulo
-      if (sel === '.pg-voltar') return slots.voltar
-      if (sel === '.pg-areas') return slots.areas
-      if (sel === '.pg-sinc') return slots.sinc
-      if (sel === '.pg-corpo') return slots.corpo
-      if (sel === '.pg-retorno') return slots.retorno
-      if (sel === '[data-k="resposta"]') return slots.resposta
-      if (sel === '[data-k="continuar"]') return slots.continuar
-      if (sel === '[data-ligar-msg]') return slots.ligarMsg
-      return null
-    },
-    querySelectorAll: () => [],
-  }
-
-  const htmlVisivel = () => `${slots.areas.innerHTML}\n${slots.corpo.innerHTML}\n${slots.retorno.innerHTML}`
-
-  function clicar(dataset: Record<string, string>) {
-    const alvo = {
-      dataset,
-      disabled: false,
-      textContent: '',
-      closest: () => alvo,
-    }
-    for (const fn of listeners.get('click') ?? []) fn({ target: alvo })
-  }
-
-  function enviarPratica(texto: string) {
-    slots.resposta.value = texto
-    const form = {
-      dataset: { form: 'pratica' },
-      elements: { namedItem: (name: string) => (name === 'r' ? { value: texto } : null) },
-    }
-    for (const fn of listeners.get('submit') ?? []) fn({ preventDefault: () => undefined, target: form })
-  }
-
-  return { raiz: raiz as unknown as HTMLElement, slots, htmlVisivel, clicar, enviarPratica }
 }
 
 /** Massa realista de testes cobrindo zh (A1 e A2), de (A1), ja (A1), múltiplas ajudas no mesmo turno, painel, falha e descarte. */

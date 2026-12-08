@@ -9,6 +9,7 @@ import {
   type ClasseEventoAjuda, type DesfechoAjuda, type EventoAjuda, type FuncaoAjuda, type MemoriaAjudas, type SubacaoAjuda, type TurnoElegivel,
 } from '../core/conversa/memoria-ajudas.ts'
 import { ehLatino, fracaoNativa, normalizar, parecePortuguesBr } from '../core/conversa/escrita.ts'
+import { idVariante } from '../core/conversa/adaptacao.ts'
 import { langDe } from '../core/conversa/livro.ts'
 import type { Level } from '../core/types.ts'
 import { esc } from './vocab.ts'
@@ -76,7 +77,7 @@ export interface RespostaAssistenteUI {
   pistaExtra?: Fala
   fraseInteira?: Fala
   encontrou?: boolean
-  lembranca?: { orig: string; rom?: string; pt?: string; npc?: string; npcNome?: string; situacao?: string; t?: number; resumo: string }
+  lembranca?: { fonte?: string; orig: string; rom?: string; pt?: string; npc?: string; npcNome?: string; situacao?: string; t?: number; resumo: string }
   adaptacao?: Fala
   novaExpressao?: Fala
   aviso?: string
@@ -100,8 +101,8 @@ const TONS: readonly TomUI[] = ['padrao', 'mais-informal', 'mais-educado', 'mais
 export function lerRespostaAssistenteUI(b: unknown, tipoPedido: TipoAssistenteUI): RespostaAssistenteUI | null {
   const raiz = (b && typeof b === 'object' ? (b as Record<string, unknown>) : null)
   const o = (raiz?.resultado && typeof raiz.resultado === 'object' ? raiz.resultado : raiz) as Record<string, unknown> | null
-  if (!o) return null
-  const tipo = TIPOS.find(t => t === o.tipo) ?? tipoPedido
+  if (!o || raiz?.ok === false || o.tipo !== tipoPedido) return null
+  const tipo = tipoPedido
   const r: RespostaAssistenteUI = { tipo, origem: o.origem === 'local' ? 'local' : 'api' }
   for (const k of ['idiomaDetectado', 'origemUsada', 'original', 'nota', 'intencaoSocial', 'espacoResposta', 'lacuna', 'aviso', 'dicaPronuncia', 'avaliacao'] as const) {
     const v = s(o[k], 600); if (v) r[k] = v
@@ -132,7 +133,7 @@ export function lerRespostaAssistenteUI(b: unknown, tipoPedido: TipoAssistenteUI
   const l = o.lembranca as Record<string, unknown> | undefined
   if (l && s(l.orig)) {
     r.lembranca = { orig: s(l.orig, 300), resumo: s(l.resumo, 400) }
-    for (const k of ['rom', 'pt', 'npc', 'npcNome', 'situacao'] as const) { const v = s(l[k], 300); if (v) r.lembranca[k] = v }
+    for (const k of ['fonte', 'rom', 'pt', 'npc', 'npcNome', 'situacao'] as const) { const v = s(l[k], 300); if (v) r.lembranca[k] = v }
     if (typeof l.t === 'number') r.lembranca.t = l.t
   }
   if (Array.isArray(o.alternativasTom)) {
@@ -490,7 +491,7 @@ export function melhorLembranca(lembs: readonly LembrancaRealUI[], lang: string,
   for (const l of lembs) {
     const c = [...new Set(normalizar(lang, l.orig).replace(/\s+/g, ''))]
     const score = c.filter(x => alvo.has(x)).length + (l.t ?? 0) / 1e15
-    if (score > pts) { pts = score; melhor = l }
+    if (score >= 1 && score > pts) { pts = score; melhor = l }
   }
   return melhor
 }
@@ -565,6 +566,7 @@ export interface CampoRascunho {
 export interface DepsAjudas {
   ficha: FichaAjudas
   nivel(): Level
+  itensDaForma?(texto: string): string[]
   campo: CampoRascunho
   contexto(): ContextoAjudas
   /** Servidor do assistente; `null` (falha) cai no fallback local. */
@@ -641,6 +643,8 @@ export function criarAjudasConversa(d: DepsAjudas) {
   const exposicoes: { funcao: FuncaoAjuda; texto: string }[] = []
   const intencoes: string[] = []
   let contador = 0
+  let encerrado = false
+  let traducaoEscolhida: { id: string; texto: string } | undefined
   const mudou = () => d.aoMudar?.()
 
   function registrar(funcao: FuncaoAjuda, subacao: SubacaoAjuda, desfecho: DesfechoAjuda, o: { trecho?: string; pista?: string; chave?: string; classe?: ClasseEventoAjuda; ensaioSeq?: number } = {}): EventoAjuda {
@@ -652,6 +656,10 @@ export function criarAjudasConversa(d: DepsAjudas) {
       ...(ctx.cena ? { cena: ctx.cena } : {}), ...(ctx.missao ? { missao: ctx.missao } : {}),
       falaMotivadora: (ctx.ultimaFala?.orig ?? '').slice(0, 240), trechoOuIntencao: (o.trecho ?? anterior?.trechoOuIntencao ?? '').slice(0, 240),
       ...((o.pista ?? anterior?.pistaRevelada) ? { pistaRevelada: (o.pista ?? anterior?.pistaRevelada ?? '').slice(0, 240) } : {}),
+      ...(o.pista ? { itens: o.pista.split(' / ').flatMap(forma => {
+        const ids = d.itensDaForma?.(forma) ?? []
+        return ids.length ? ids : /[…_]/.test(forma) ? [] : [idVariante(lang, forma)]
+      }) } : anterior?.itens ? { itens: anterior.itens } : {}),
       funcao, subacao, classe: o.classe ?? (desfecho === 'falhou' ? 'falha' : classeDe(funcao, subacao)), desfecho,
       ...(o.ensaioSeq ? { ensaioSeq: o.ensaioSeq } : {}),
     }
@@ -677,8 +685,13 @@ export function criarAjudasConversa(d: DepsAjudas) {
   }
   /** Pede ao servidor; sem resposta, usa o fallback local. A falha fica registrada (classe `falha`). */
   async function consultar(funcao: FuncaoAjuda, p: PedidoAssistenteUI): Promise<RespostaAssistenteUI> {
+    const id = turno
     const r = await d.pedir(p).catch(() => null)
-    if (r) return r
+    if (encerrado || turno !== id) return { tipo: p.tipo, origem: 'local' }
+    if (r) {
+      if ((p.tipo === 'traduzir' || p.tipo === 'simplificar') && !r.fala) registrar(funcao, subacaoPadrao(funcao, p), 'falhou', { chave: `falha${++contador}`, trecho: p.rascunho ?? '' })
+      return r
+    }
     registrar(funcao, subacaoPadrao(funcao, p), 'falhou', { chave: `falha${++contador}`, trecho: p.rascunho ?? p.intencao ?? '' })
     return assistenteLocal(p, d.ficha, d.contexto())
   }
@@ -700,10 +713,12 @@ export function criarAjudasConversa(d: DepsAjudas) {
     registrar('ideias', 'abrir_painel', 'consultou', { classe: 'abertura_painel', chave: 'painel' })
     mudou()
   }
-  function fecharPainel() { est = { ...est, painel: false, ativa: null, resultado: null }; pararGravacao(); mudou() }
+  function fecharPainel() { est = { ...est, painel: false, ativa: null, resultado: null, carregando: false }; pararGravacao(); mudou() }
   const alternarPainel = () => (est.painel ? fecharPainel() : abrirPainel())
 
   async function acionar(acao: AcaoAjuda | 'naturalidade') {
+    if (est.carregando || encerrado) return
+    const id = turno
     if (!est.painel) abrirPainel()
     pararGravacao()
     const rascunho = d.campo.value
@@ -713,12 +728,14 @@ export function criarAjudasConversa(d: DepsAjudas) {
     switch (acao) {
       case 'entender': {
         r = await consultar('entender', base('entender'))
+        if (encerrado || turno !== id || !est.painel) return
         registrar('entender', 'explicar_intencao', 'consultou', { trecho: r.intencaoSocial ?? '' })
         if (r.intencaoSocial) intencoes.push(r.intencaoSocial)
         break
       }
       case 'ideias': {
         r = await consultar('ideias', base('ideias'))
+        if (encerrado || turno !== id || !est.painel) return
         registrar('ideias', 'escolher_ideia', 'consultou', { trecho: (r.ideias ?? []).map(i => i.titulo).join(' | ') })
         break
       }
@@ -726,13 +743,15 @@ export function criarAjudasConversa(d: DepsAjudas) {
         const lac = acharLacuna(rascunho, lang, { inicio: d.campo.selectionStart, fim: d.campo.selectionEnd })
         const selecao = lac ? { inicio: lac.inicio, fim: lac.fim, texto: lac.trecho } : undefined
         r = await consultar('falta_palavra', base('falta_palavra', { rascunho, ...(selecao ? { selecao } : {}) }))
+        if (encerrado || turno !== id || !est.painel) return
         est = { ...est, lacuna: lac ?? (r.intervalo ? { ...r.intervalo, trecho: rascunho.slice(r.intervalo.inicio, r.intervalo.fim), motivo: 'marcada' } : null) }
-        registrar('falta_palavra', 'inserir_palavra', 'consultou', { trecho: lac?.trecho ?? r.lacuna ?? '', pista: (r.sugestoesPalavra ?? []).map(x => x.orig).join(' / ') })
+        registrar('falta_palavra', 'inserir_palavra', r.sugestoesPalavra?.length ? 'consultou' : 'falhou', { trecho: lac?.trecho ?? r.lacuna ?? '', pista: (r.sugestoesPalavra ?? []).map(x => x.orig).join(' / ') })
         for (const sp of r.sugestoesPalavra ?? []) expor('falta_palavra', sp.orig)
         break
       }
       case 'comeco': {
         r = await consultar('comeco', base('comeco', { rascunho, passoComeco: 1 }))
+        if (encerrado || turno !== id || !est.painel) return
         est = { ...est, comecoPasso: 1 }
         const ab = r.abertura ?? r.fala
         registrar('comeco', 'comeco_continuar', 'consultou', { trecho: est.intencaoDoTurno ?? '', pista: ab?.orig ?? '', chave: 'mostrar' })
@@ -742,36 +761,40 @@ export function criarAjudasConversa(d: DepsAjudas) {
       case 'parecido': {
         const ctx = d.contexto()
         r = await consultar('parecido', base('parecido', { rascunho, lembrancasReais: ctx.lembrancas.slice(0, 12) }))
+        if (encerrado || turno !== id || !est.painel) return
         // Honestidade: só vale lembrança que existe no registro desta conta.
-        if (r.encontrou && r.lembranca && !ctx.lembrancas.some(l => normalizar(lang, l.orig) === normalizar(lang, r.lembranca!.orig))) {
+        if (r.encontrou && r.lembranca && !['livro', 'registro', 'vocab', 'relacao'].includes(r.lembranca.fonte ?? '') && !ctx.lembrancas.some(l => normalizar(lang, l.orig) === normalizar(lang, r.lembranca!.orig))) {
           r = { ...r, encontrou: false, lembranca: undefined, adaptacao: undefined, aviso: 'Não achei no seu Caderno uma frase parecida que você já tenha visto ou usado.' }
         }
         if (r.encontrou && r.lembranca) {
           registrar('parecido', 'parecido_adaptar', 'consultou', { trecho: r.lembranca.orig, pista: r.adaptacao?.orig ?? '' })
           expor('parecido', r.adaptacao?.orig ?? r.lembranca.orig)
         } else {
-          registrar('parecido', 'parecido_adaptar', 'consultou', { trecho: 'sem registro compatível', chave: 'vazio' })
+          r = { ...r, novaExpressao: undefined }
+          registrar('parecido', 'parecido_adaptar', 'consultou', { trecho: 'sem registro compatível', chave: 'vazio', classe: 'consulta_intencao' })
         }
         break
       }
       case 'ensaiar': {
-        const frase = est.tradutor.previa ? { ...est.tradutor.previa, orig: est.tradutor.editado || est.tradutor.previa.orig } : null
+        const frase = est.tradutor.previa ? { ...est.tradutor.previa, orig: est.tradutor.editado } : null
         const texto = rascunho.trim() || frase?.orig || ''
         if (!texto) {
           r = { tipo: 'ensaiar', origem: 'local', aviso: 'Escreva a frase no campo (ou use o tradutor) e toque de novo para ensaiar.' }
           break
         }
         r = await consultar('ensaiar', base('ensaiar', { rascunho: texto }))
+        if (encerrado || turno !== id || !est.painel) return
         const f = r.fala && r.fala.orig ? r.fala : { orig: texto, rom: '', pt: '' }
         const seq = est.ensaio.seq + 1
         est = { ...est, ensaio: { ...ensaioVazio(seq), frase: { ...f, orig: texto } } }
-        registrar('ensaiar', 'ensaio_repetir', 'consultou', { trecho: texto, chave: `e${seq}`, ensaioSeq: seq })
+        registrar('ensaiar', 'ensaio_repetir', 'consultou', { trecho: texto, pista: texto, chave: `e${seq}`, ensaioSeq: seq })
         expor('ensaiar', texto)
         break
       }
       case 'naturalidade': {
         if (!rascunho.trim()) { r = { tipo: 'naturalidade', origem: 'local', aviso: 'Escreva a frase primeiro; depois eu confiro se soa natural.' }; break }
         r = await consultar('naturalidade', base('naturalidade', { rascunho }))
+        if (encerrado || turno !== id || !est.painel) return
         registrar('naturalidade', 'naturalidade_checar', 'consultou', { trecho: rascunho, pista: r.fala?.orig ?? '' })
         if (r.fala) expor('naturalidade', r.fala.orig)
         break
@@ -809,8 +832,10 @@ export function criarAjudasConversa(d: DepsAjudas) {
     const atual = d.campo.value
     // Sem lacuna conhecida: entra onde está o cursor (sem apagar nada).
     const pos = d.campo.selectionStart ?? atual.length
-    const iv = est.lacuna && atual.slice(est.lacuna.inicio, est.lacuna.fim).length === est.lacuna.fim - est.lacuna.inicio ? est.lacuna : { inicio: pos, fim: d.campo.selectionEnd ?? pos }
-    const r = inserirTrecho(atual, iv, sp.orig)
+    const iv = est.lacuna && atual.slice(est.lacuna.inicio, est.lacuna.fim).replace(/^\[|\]$/g, '').trim() === est.lacuna.trecho ? est.lacuna : acharLacuna(atual, lang, { inicio: d.campo.selectionStart, fim: d.campo.selectionEnd })
+    if (!iv && est.lacuna) return // O trecho foi alterado após a consulta: não substitui texto alheio.
+    const alvo = iv ?? { inicio: pos, fim: d.campo.selectionEnd ?? pos }
+    const r = inserirTrecho(atual, alvo, sp.orig)
     d.campo.value = r.texto
     focarEm(r.cursor)
     registrar('falta_palavra', 'inserir_palavra', 'inseriu', { pista: sp.orig, trecho: est.lacuna?.trecho ?? '' })
@@ -821,10 +846,12 @@ export function criarAjudasConversa(d: DepsAjudas) {
 
   // ── me dá só o começo ──
   async function comecoMais(passo: 2 | 3) {
+    const id = turno
     let r = est.resultado
     if (!r || r.tipo !== 'comeco') return
     if (!(passo === 2 ? r.pistaExtra : r.fraseInteira)) {
       const novo = await consultar('comeco', base('comeco', { rascunho: d.campo.value, passoComeco: passo }))
+      if (encerrado || turno !== id || est.ativa !== 'comeco') return
       r = { ...r, ...novo, abertura: r.abertura ?? novo.abertura }
     }
     const f = passo === 2 ? r.pistaExtra : r.fraseInteira
@@ -861,9 +888,11 @@ export function criarAjudasConversa(d: DepsAjudas) {
     mudou()
   }
   async function aprenderNova() {
+    const id = turno
     est = { ...est, carregando: true }
     mudou()
     const r = await consultar('parecido', base('parecido', { rascunho: d.campo.value, intencao: est.intencaoDoTurno ?? 'aprender uma expressão nova para esta cena' }))
+    if (encerrado || turno !== id || est.ativa !== 'parecido') return
     const nova = r.novaExpressao ?? r.adaptacao ?? r.fala ?? d.contexto().sugestoes[0]
     est = { ...est, carregando: false, resultado: { ...(est.resultado ?? r), tipo: 'parecido', encontrou: false, lembranca: undefined, novaExpressao: nova, ...(nova ? {} : { aviso: 'Sem conexão: não consegui buscar uma expressão nova agora.' }) } }
     registrar('parecido', 'parecido_aprender_nova', 'consultou', { pista: nova?.orig ?? '', chave: 'nova' })
@@ -893,23 +922,24 @@ export function criarAjudasConversa(d: DepsAjudas) {
     if (!f) return
     if (gravador) { pararGravacao(); mudou(); return }
     const avisoMic = 'Microfone indisponível: a frase continua aqui. Dá para ouvir, editar e digitar normalmente.'
-    if (!d.fabricaVoz) { est = { ...est, ensaio: { ...est.ensaio, avisoMic } }; mudou(); return }
+    if (!d.fabricaVoz) { registrar('ensaiar', 'ensaio_gravar', 'falhou', { chave: `falha${++contador}`, trecho: f.orig }); est = { ...est, ensaio: { ...est.ensaio, avisoMic } }; mudou(); return }
     gravador = criarEntradaVoz({
       fabrica: d.fabricaVoz, lang: () => lang, pararAudio: d.pararAudio,
       // A transcrição fica no ensaio: nada vai para o campo nem para o morador.
       aoTexto: texto => {
+        registrar('ensaiar', 'ensaio_gravar', 'consultou', { trecho: f.orig, chave: `e${est.ensaio.seq}`, ensaioSeq: est.ensaio.seq })
         est = { ...est, ensaio: { ...est.ensaio, transcricao: texto, retorno: retornoEnsaio(lang, f.orig, texto), gravando: false } }
         mudou()
       },
       aoEstado: on => { est = { ...est, ensaio: { ...est.ensaio, gravando: on } }; if (!on) gravador = null; mudou() },
       aoErro: (msg, codigo) => {
+        registrar('ensaiar', 'ensaio_gravar', 'falhou', { chave: `falha${++contador}`, trecho: f.orig })
         const negado = codigo === 'not-allowed' || codigo === 'service-not-allowed' || codigo === 'audio-capture' || codigo === 'sem-suporte'
         est = { ...est, ensaio: { ...est.ensaio, gravando: false, avisoMic: negado ? avisoMic : msg } }
         gravador = null
         mudou()
       },
     })
-    registrar('ensaiar', 'ensaio_gravar', 'consultou', { trecho: f.orig, chave: `e${est.ensaio.seq}`, ensaioSeq: est.ensaio.seq })
     gravador.iniciar()
   }
   function ensaioRepetir() {
@@ -919,7 +949,7 @@ export function criarAjudasConversa(d: DepsAjudas) {
     const seq = est.ensaio.seq + 1
     est = { ...est, ensaio: { ...ensaioVazio(seq), frase: f, textoOculto: est.ensaio.textoOculto } }
     // Cada novo ensaio deliberado é um id novo (conta); rerender não chama isto.
-    registrar('ensaiar', 'ensaio_repetir', 'consultou', { trecho: f.orig, chave: `e${seq}`, ensaioSeq: seq })
+    registrar('ensaiar', 'ensaio_repetir', 'consultou', { trecho: f.orig, pista: f.orig, chave: `e${seq}`, ensaioSeq: seq })
     mudou()
   }
   function ensaioEditar() {
@@ -942,11 +972,13 @@ export function criarAjudasConversa(d: DepsAjudas) {
 
   // ── soa natural? ──
   async function ajustarTom(tom: TomUI) {
+    const id = turno
     const rascunho = d.campo.value
     if (!rascunho.trim()) return
     est = { ...est, carregando: true, tom }
     mudou()
     const r = await consultar('naturalidade', base('naturalidade', { rascunho, tom }))
+    if (encerrado || turno !== id || est.tom !== tom) return
     const alt = r.alternativasTom?.find(a => a.tom === tom)?.fala ?? r.fala
     est = { ...est, carregando: false, ativa: 'naturalidade', resultado: { ...r, ...(alt ? { fala: alt } : {}) } }
     registrar('naturalidade', 'naturalidade_ajustar_tom', 'consultou', { trecho: rascunho, pista: alt?.orig ?? '', chave: tom })
@@ -967,28 +999,31 @@ export function criarAjudasConversa(d: DepsAjudas) {
   function abrirTradutor() {
     const r = d.campo.value
     const pre = r.trim() && fracaoNativa(lang, r) < 0.5 ? r : ''
-    est = { ...est, tradutor: { ...tradutorVazio(), aberto: true, original: est.tradutor.original || pre } }
+    est = { ...est, tradutor: { ...est.tradutor, aberto: true, original: est.tradutor.original || pre } }
     mudou()
   }
   function fecharTradutor() { est = { ...est, tradutor: { ...est.tradutor, aberto: false } }; mudou() }
   const alternarTradutor = () => (est.tradutor.aberto ? fecharTradutor() : abrirTradutor())
-  function definirOriginal(t: string) { est = { ...est, tradutor: { ...est.tradutor, original: t.slice(0, 400) } } }
+  function definirOriginal(t: string) { est = { ...est, tradutor: { ...est.tradutor, original: t.slice(0, 400), previa: undefined, editado: '', simplificada: false } } }
   function editarPrevia(t: string) { est = { ...est, tradutor: { ...est.tradutor, editado: t.slice(0, 300) } } }
   async function definirOrigem(v: string) {
     const valida = ORIGENS_TRADUTOR.some(o => o.v === v) ? v : 'auto'
-    const corrigindo = Boolean(est.tradutor.previa) && valida !== 'auto' && valida !== est.tradutor.detectado
+    const corrigindo = Boolean(est.tradutor.previa) && valida !== est.tradutor.origem
     est = { ...est, tradutor: { ...est.tradutor, origem: valida } }
     mudou()
     if (corrigindo) await traduzir('corrigir_origem')
   }
   async function traduzir(sub?: SubacaoAjuda) {
     const t = est.tradutor
+    const id = turno
     const original = t.original.trim()
     if (!original || t.carregando) return
     est = { ...est, tradutor: { ...t, carregando: true, aviso: undefined } }
     mudou()
     const subacao: SubacaoAjuda = sub ?? (t.origem === 'auto' ? 'traduzir_auto' : 'traduzir_manual')
     const r = await consultar('traduzir', base('traduzir', { rascunho: original, origemIdioma: t.origem }))
+    if (encerrado || turno !== id) return
+    if (est.tradutor.original !== t.original || est.tradutor.origem !== t.origem) { est = { ...est, tradutor: { ...est.tradutor, carregando: false } }; mudou(); return }
     const detectado = r.idiomaDetectado ?? r.origemUsada ?? (t.origem === 'auto' ? detectarIdioma(original, lang) : t.origem)
     est = { ...est, tradutor: { ...est.tradutor, carregando: false, detectado, previa: r.fala, editado: r.fala?.orig ?? '', simplificada: false, aviso: r.aviso } }
     if (r.fala) {
@@ -999,10 +1034,13 @@ export function criarAjudasConversa(d: DepsAjudas) {
   }
   async function simplificar() {
     const t = est.tradutor
+    const id = turno
     if (!t.previa || t.carregando) return
     est = { ...est, tradutor: { ...t, carregando: true } }
     mudou()
     const r = await consultar('traduzir', base('simplificar', { rascunho: t.original, intencao: t.editado || t.previa.orig, origemIdioma: t.origem }))
+    if (encerrado || turno !== id) return
+    if (est.tradutor.original !== t.original || est.tradutor.editado !== t.editado) { est = { ...est, tradutor: { ...est.tradutor, carregando: false } }; mudou(); return }
     const f = r.fala
     est = { ...est, tradutor: { ...est.tradutor, carregando: false, ...(f ? { previa: f, editado: f.orig, simplificada: true } : {}), aviso: f ? undefined : (r.aviso ?? 'Não deu para simplificar agora.') } }
     if (f) { registrar('traduzir', 'simplificar', 'consultou', { trecho: t.original, pista: f.orig, chave: `tr${++contador}` }); expor('traduzir', f.orig) }
@@ -1010,20 +1048,22 @@ export function criarAjudasConversa(d: DepsAjudas) {
   }
   const ultimoTr = () => [...eventos.values()].filter(e => e.funcao === 'traduzir' && e.desfecho !== 'falhou').at(-1)
   function usarNoRascunho() {
-    const texto = (est.tradutor.editado || est.tradutor.previa?.orig || '').trim()
+    const texto = est.tradutor.editado.trim()
     if (!texto) return
     d.campo.value = texto
     focarEm(texto.length)
     const ev = ultimoTr()
+    if (ev) traducaoEscolhida = { id: ev.id, texto }
     desfecho(ev, texto === (est.tradutor.previa?.orig ?? '') ? 'inseriu' : 'editou')
     expor('traduzir', texto)
     est = { ...est, tradutor: { ...est.tradutor, aberto: false } }
     mudou()
   }
   function enviarTraducao() {
-    const texto = (est.tradutor.editado || est.tradutor.previa?.orig || '').trim()
+    const texto = est.tradutor.editado.trim()
     if (!texto) return
     const ev = ultimoTr()
+    if (ev) traducaoEscolhida = { id: ev.id, texto }
     if (ev && texto !== est.tradutor.previa?.orig) desfecho(ev, 'editou')
     expor('traduzir', texto)
     d.campo.value = texto
@@ -1032,11 +1072,12 @@ export function criarAjudasConversa(d: DepsAjudas) {
   }
   function descartarTraducao() {
     desfecho(ultimoTr(), 'descartou')
+    traducaoEscolhida = undefined
     est = { ...est, tradutor: { ...tradutorVazio(), aberto: true, original: est.tradutor.original, origem: est.tradutor.origem } }
     mudou()
   }
   async function ouvirTraducao() {
-    const texto = (est.tradutor.editado || est.tradutor.previa?.orig || '').trim()
+    const texto = est.tradutor.editado.trim()
     if (!texto) return
     const ok = d.tocar ? await d.tocar(texto, RITMO_NORMAL, 'tradutor').catch(() => false) : false
     if (!ok) { est = { ...est, tradutor: { ...est.tradutor, aviso: 'Sem áudio agora: a prévia segue em texto.' } }; mudou() }
@@ -1058,7 +1099,7 @@ export function criarAjudasConversa(d: DepsAjudas) {
       }
       const forma = (ev.pistaRevelada ?? '').split(' / ').map(x => normalizar(lang, x.replace(/…$/, ''))).filter(Boolean)
       const usou = forma.some(x => final.includes(x)) || (ev.funcao === 'ensaiar' && normalizar(lang, ev.trechoOuIntencao) === final)
-        || (ev.funcao === 'traduzir' && ev.desfecho !== 'descartou' && exposicoes.some(e => e.funcao === 'traduzir' && normalizar(lang, e.texto) === final))
+        || (traducaoEscolhida?.id === ev.id && normalizar(lang, traducaoEscolhida.texto) === final)
       if (usou && ev.desfecho !== 'descartou') desfecho(ev, 'enviou')
       else if (ev.desfecho === 'inseriu') desfecho(ev, 'editou')
     }
@@ -1068,14 +1109,21 @@ export function criarAjudasConversa(d: DepsAjudas) {
       ? { exposicoes: exposicoes.map(e => ({ ...e })), ...(intencoes.length ? { intencoesConsultadas: [...new Set(intencoes)] } : {}) }
       : undefined
     pararGravacao()
-    eventos.clear(); exposicoes.length = 0; intencoes.length = 0
+    eventos.clear(); exposicoes.length = 0; intencoes.length = 0; traducaoEscolhida = undefined
     turno = gerarTurno()
     est = { ...est, painel: false, ativa: null, resultado: null, carregando: false, ideiaEscolhida: undefined, ideiaAutoral: '', comecoPasso: 0, tom: undefined, intencaoDoTurno: undefined, lacuna: null, tradutor: tradutorVazio(), ensaio: ensaioVazio(est.ensaio.seq) }
     mudou()
     return { turno: id, ...(ajudas ? { ajudasDoTurno: ajudas } : {}) }
   }
 
+  function abandonar() {
+    encerrado = true
+    pararGravacao()
+    for (const ev of eventos.values()) if (ev.classe !== 'abertura_painel' && ev.desfecho !== 'falhou') desfecho(ev, 'descartou')
+  }
+
   return {
+    abandonar,
     estado: () => est,
     turno: () => turno,
     destaque: () => analisarRascunho(d.campo.value, lang),
@@ -1205,7 +1253,7 @@ export function renderResultadoHtml(e: EstadoAjudas, lang: string, nome: string)
       if (r.encontrou && r.lembranca) {
         const l = r.lembranca
         const quando = l.t ? new Date(l.t).toLocaleDateString('pt-BR') : ''
-        return `${aviso}<div class="cl-aj-lembranca"><p class="cl-aj-sub">Você já usou isto${l.npcNome ? ` com <b>${esc(nomeCurto(l.npcNome))}</b>` : ''}${l.situacao ? ` · ${esc(l.situacao)}` : ''}${quando ? ` · ${quando}` : ''}:</p>
+        return `${aviso}<div class="cl-aj-lembranca"><p class="cl-aj-sub">Você já viu ou usou isto${l.npcNome ? ` com <b>${esc(nomeCurto(l.npcNome))}</b>` : ''}${l.situacao ? ` · ${esc(l.situacao)}` : ''}${quando ? ` · ${quando}` : ''}:</p>
           ${renderFalaAjuda({ orig: l.orig, rom: l.rom ?? '', pt: l.pt ?? '' }, lang)}
           ${r.adaptacao ? `<p class="cl-aj-sub">Adaptando para esta cena:</p>${renderFalaAjuda(r.adaptacao, lang)}` : ''}
           ${r.nota ? `<small>${esc(r.nota)}</small>` : ''}</div>
