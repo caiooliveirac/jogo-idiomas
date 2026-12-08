@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "geradoEm": "2026-12-08T01:22:15.746Z",
+  "geradoEm": "2026-12-08T02:24:05.489Z",
   "ambiente": {
     "sistemaOperacional": "linux",
     "xcodeDisponivel": false,
@@ -11,7 +11,7 @@
   "motivo": "ambiente Linux sem macOS/Xcode/identidade Apple",
   "projetoXcode": {
     "caminho": "apple/JogoIdiomas.xcodeproj",
-    "presente": false
+    "presente": true
   },
   "passoUnicoLocal": "./apple/instalar-mac-iphone.sh",
   "macos": {
@@ -28,12 +28,14 @@
     "bundleWebGerado": true,
     "bundleWebCaminho": "dist-apple/ios/web",
     "buildAssinadaInstalavel": false,
+    "buildAssinadaVerificada": false,
     "tipoBuild": "nenhuma",
     "simuladorOuSemAssinatura": false,
     "caminhoArtefato": null,
     "motivo": "ambiente Linux sem macOS/Xcode/identidade Apple"
   },
   "artefatosGerados": [
+    "apple/JogoIdiomas.xcodeproj",
     "apple/README.md",
     "apple/WebBundles/ios",
     "apple/WebBundles/macos",
@@ -50,13 +52,13 @@
       "jogo-idiomas:estiloAndar"
     ],
     "arquivoNativo": "dados-locais-v1.json",
-    "macosApplicationSupport": "~/Library/Application Support/JogoIdiomas/dados-locais-v1.json",
-    "iosApplicationSupport": "<Container do app>/Library/Application Support/JogoIdiomas/dados-locais-v1.json"
+    "macosApplicationSupport": "~/Library/Containers/br.com.mnrs.idiomas.jogo.macos/Data/Library/Application Support/br.com.mnrs.idiomas.jogo.macos/dados-locais-v1.json",
+    "iosApplicationSupport": "<Container do app>/Library/Application Support/br.com.mnrs.idiomas.jogo.ios/dados-locais-v1.json"
   },
   "bundles": {
     "macos": {
       "versao": 1,
-      "geradoEm": "2026-12-08T01:22:14.811Z",
+      "geradoEm": "2026-12-08T02:24:04.518Z",
       "plataforma": "macos",
       "perfil": "desktop",
       "origemPacoteLeve": "desktop-dist",
@@ -112,8 +114,8 @@
       },
       "totais": {
         "arquivos": 220,
-        "bytes": 156375924,
-        "sha256": "5725d350a6b7c829232f990b7292969fe32850219c97b59a796a9f916784c746"
+        "bytes": 156381612,
+        "sha256": "d8bbb5c519d6c8a7592de262cfd86cdc4263d54f971ba3ed87f293de32e95e96"
       },
       "categorias": {
         "cidades": {
@@ -150,7 +152,7 @@
         },
         "dadosJs": {
           "arquivos": 59,
-          "bytes": 6936708
+          "bytes": 6942396
         },
         "audioPreGravado": {
           "arquivos": 7,
@@ -168,10 +170,16 @@
     },
     "ios": {
       "versao": 1,
-      "geradoEm": "2026-12-08T01:22:15.112Z",
+      "geradoEm": "2026-12-08T02:24:04.799Z",
       "plataforma": "ios",
       "perfil": "leve",
       "origemPacoteLeve": "fallback-dist-perfil-leve-aguardando-653",
+      "pacoteLeve653": {
+        "consumido": false,
+        "modo": "fallback",
+        "parcial": false,
+        "fonte": null
+      },
       "cidades": [
         "freiburg",
         "strasbourg",
@@ -224,8 +232,8 @@
       },
       "totais": {
         "arquivos": 220,
-        "bytes": 156375924,
-        "sha256": "5725d350a6b7c829232f990b7292969fe32850219c97b59a796a9f916784c746"
+        "bytes": 156381612,
+        "sha256": "d8bbb5c519d6c8a7592de262cfd86cdc4263d54f971ba3ed87f293de32e95e96"
       },
       "categorias": {
         "cidades": {
@@ -262,7 +270,7 @@
         },
         "dadosJs": {
           "arquivos": 59,
-          "bytes": 6936708
+          "bytes": 6942396
         },
         "audioPreGravado": {
           "arquivos": 7,
