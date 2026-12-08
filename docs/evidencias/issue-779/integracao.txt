@@ -1,0 +1,113 @@
+Teste da suíte nova com o conteúdo original de #778 em cópia local de origin/main. Filtro: TODAS as variantes. Esperado: falha (prova de regressão).
+
+
+ RUN  v5.1.2 /tmp/kyoto-779-main
+
+ ❯ src/core/kyoto-fios-4-revisao.test.ts (31 tests | 18 failed | 13 skipped) 150ms
+   ❯ revisão adversarial A1 (8)
+     × ren_michi: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam 28ms
+     × sato_michi: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam 8ms
+     × naoko_michi: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam 6ms
+     × aoi_shiki: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam 4ms
+     × yamada_shiki: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam 17ms
+     × mika_shiki: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam 2ms
+   ❯ revisão adversarial A2 (8)
+ FAIL  src/core/kyoto-fios-4-revisao.test.ts > revisão adversarial A2 > naoko_michi: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam
+ FAIL  src/core/kyoto-fios-4-revisao.test.ts > revisão adversarial B1 > naoko_michi: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam
+AssertionError: ATMに行きたいんですが。: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/core/kyoto-fios-4-revisao.test.ts:121:67
+    119|         if (erro) { choose(g, d.choices[0]); passos(g) }
+    120|         expect(sayFree(g, entrada), entrada).toBe(c)
+    121|         expect(g.state.evidence.at(-1)?.producaoPropria, entrada).toBe…
+       |                                                                   ^
+    122|         expect(g.state.evidence.at(-1)?.ok).toBe(true)
+    123|         expect(g.state.flags).toEqual(expect.arrayContaining(c.set!))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/core/kyoto-fios-4-revisao.test.ts > revisão adversarial B1 > aoi_shiki: TODAS as variantes produzem evidência antes/depois do erro; erradas não avançam
+AssertionError: 日本語も少しできます。: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/core/kyoto-fios-4-revisao.test.ts:121:67
+    119|         if (erro) { choose(g, d.choices[0]); passos(g) }
+    120|         expect(sayFree(g, entrada), entrada).toBe(c)
+    121|         expect(g.state.evidence.at(-1)?.producaoPropria, entrada).toBe…
+       |                                                                   ^
+    122|         expect(g.state.evidence.at(-1)?.ok).toBe(true)
+    123|         expect(g.state.flags).toEqual(expect.arrayContaining(c.set!))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  18 failed | 13 skipped (31)
+   Start at  17:34:20
+   Duration  1.99s (transform 47%, import 39%, tests 14%)
+
+
+Teste do conteúdo corrigido na mesma cópia local (sem merge/push).
+
+ RUN  v5.1.2 /tmp/kyoto-779-main
+
+
+ Test Files  1 passed (1)
+      Tests  31 passed | 1 expected fail (32)
+   Start at  17:35:57
+   Duration  2.50s (tests 37%, transform 34%, import 28%)
+
+
+Prova da única falha esperada: removido it.fails apenas na cópia descartável; o erro é a última assertiva, não a navegação/condições.
+ ❯ src/core/kyoto-fios-4-revisao.test.ts (32 tests | 1 failed | 31 skipped) 48ms
+   × Naoko: cena base respondida hoje deve dar lugar à ficha derivada após o fio 46ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/kyoto-fios-4-revisao.test.ts > Naoko: cena base respondida hoje deve dar lugar à ficha derivada após o fio
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/core/kyoto-fios-4-revisao.test.ts:249:51
+    247|   chegar(g, 'naoko')
+    248|   expect(g.state.node).toBe('kyoto_l14_banheiro')
+    249|   expect(gatilho.substituiCena(g, 'naoko', true)).toBe(true)
+       |                                                   ^
+    250| })
+    251|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 skipped (32)
+   Start at  17:36:03
+   Duration  2.09s (transform 58%, import 37%, tests 4%)
+
+
+## Reexecução após vínculo das glosas ao currículo
+
+ RUN  v5.1.2 /tmp/kyoto-779-main
+
+
+ Test Files  1 passed (1)
+      Tests  31 passed | 1 expected fail (32)
+   Start at  17:43:58
+   Duration  6.49s (tests 43%, transform 40%, import 18%)
+

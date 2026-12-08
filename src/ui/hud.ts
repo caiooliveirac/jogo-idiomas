@@ -3,7 +3,7 @@ import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { Game } from '../core/game.ts'
 import {
   CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, activeChallenge, askHelp, askNpcOutOfQuest, barraAtividade,
-  catchable, choose, glossAgora, grab, has, hint, interacaoAtividade, lockedChoices, navigateToReference,
+  bubbleLines, catchable, choose, glossAgora, grab, has, hint, interacaoAtividade, lockedChoices, navigateToReference,
   npcHasKnowledge, npcPos, npcStatusAtividade, sayFree, subtituloFim, triggerProfessionAction,
   useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
@@ -338,11 +338,24 @@ function renderMotifsHtml(g: Game, motifState: MotifPlaybackState): string {
   </section>`
 }
 
-/** Balão do mundo, com glosa separada da fala. */
-export function renderBubbleHtml(line: Line, city: CityContent, gloss: LevelTuning['gloss']): string {
-  const fala = renderVocabText(line.de, city.lexicon, { source: 'dialogo' })
+/** Balão do mundo, com glosa separada da fala (suporta uma ou várias falas em sequência). */
+export function renderBubbleHtml(lineOrLines: Line | readonly Line[], city: CityContent, gloss: LevelTuning['gloss']): string {
+  const lines: readonly Line[] = Array.isArray(lineOrLines) ? lineOrLines : [lineOrLines]
+  if (!lines.length) return ''
   const dir = rtlAttr(city.lang)
-  return `<b>${esc(city.speakers[line.who] ?? line.who)}</b> ${dir ? `<span lang="${esc(city.lang)}"${dir}>${fala}</span>` : fala}${gloss === 'sempre' ? `<small>${esc(line.pt)}</small>` : ''}`
+  const renderText = (line: Line, lineIdx?: number) => {
+    const fala = renderVocabText(line.de, city.lexicon, lineIdx !== undefined ? { lineIdx, source: 'dialogo' } : { source: 'dialogo' })
+    return dir ? `<span lang="${esc(city.lang)}"${dir}>${fala}</span>` : fala
+  }
+  if (lines.length === 1) {
+    const line = lines[0]
+    return `<b>${esc(city.speakers[line.who] ?? line.who)}</b> ${renderText(line)}${gloss === 'sempre' ? `<small>${esc(line.pt)}</small>` : ''}`
+  }
+  return lines.map((line, i) => {
+    const showSpeaker = i === 0 || line.who !== lines[i - 1].who
+    const speaker = showSpeaker ? `<b>${esc(city.speakers[line.who] ?? line.who)}</b> ` : ''
+    return `<div class="balao-fala">${speaker}${renderText(line, i)}${gloss === 'sempre' ? `<small>${esc(line.pt)}</small>` : ''}</div>`
+  }).join('')
 }
 
 /**
@@ -944,18 +957,20 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       if (s.bubble) {
         const p = view.project(s.bubble.at, 2.6)
         bub.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`
-        const key = s.bubble.line.de + s.bubble.until
+        const lines = bubbleLines(s.bubble)
+        const key = `${lines.map(l => `${l.who}:${l.de}`).join('\n')}|${s.bubble.until}`
         if (key !== bubbleKey) {
           bubbleKey = key
           const gloss = g.city.tuning[s.level].gloss
-          bub.innerHTML = renderBubbleHtml(s.bubble.line, g.city, gloss)
-          const line = s.bubble.line
+          bub.innerHTML = renderBubbleHtml(lines, g.city, gloss)
           bub.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
             const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
-            if (word && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
+            const idx = Number(b.dataset.line ?? 0)
+            const line = lines[Number.isInteger(idx) && idx >= 0 && idx < lines.length ? idx : 0]
+            if (word && line && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
               line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id })
           })
-          if (!ped?.isBlocked()) speak([line])
+          if (!ped?.isBlocked() && lines.length) speak(lines)
         }
         bub.hidden = !p.visible
       } else { bub.hidden = true; bubbleKey = '' }

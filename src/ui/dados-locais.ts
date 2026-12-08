@@ -16,6 +16,7 @@ export const CHAVES_DADOS_LOCAIS = Object.freeze([
   'jogo-idiomas:conta',
   'jogo-idiomas:ajudas',
   'jogo-idiomas:fila-ajudas',
+  'jogo-idiomas:voz-teste',
 ] as const)
 
 /** Prefixo das chaves dinâmicas do livro local do Caderno por idioma (`jogo-idiomas:livro:<lang>`). */
@@ -125,6 +126,8 @@ export function valorValido(chave: string, valor: unknown): valor is string {
     case 'jogo-idiomas:fila-ajudas':
       return Array.isArray(o.eventos) && o.eventos.every(objeto)
         && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)
+    case 'jogo-idiomas:voz-teste':
+      return (o.perfil === 'alto-falante' || o.perfil === 'fone') && contador(o.pausa)
     default: return false
   }
 }

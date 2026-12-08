@@ -58,7 +58,7 @@ import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
 import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
 import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
-import { criarConversaLivre } from './ui/conversa-livre.ts'
+import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
 import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
 import { instanteDaEdicao } from './core/save-conta.ts'
 import { criarVozNpc } from './ui/voz-npc.ts'
@@ -164,6 +164,8 @@ let cityId = cidadeDaUrl(params) ?? (() => {
   return !bot && c && world.cities[c] ? c : 'freiburg'
 })()
 let { content: city, map: cityMap } = world.cities[cityId]
+// Rota jogável direta (#678): ?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1 pula a tela inicial e abre a conversa.
+const rotaConversa = bot ? null : rotaConversaDaUrl(params, fichasDaCidade(city, FICHAS[cityId], CANONICAL_KNOWLEDGE.npcs))
 document.title = city.name
 
 const cityNames = Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content.name]))
@@ -1314,6 +1316,12 @@ function iniciarVozesPosRevelacao() {
   setTimeout(() => { void loadVoices().catch(() => {}) }, 0)
 }
 function telaInicialOuJogo() {
+  if (rotaConversa) {
+    ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+    start(rotaConversa.nivel)
+    void conversa?.abrir(rotaConversa.npc, { voz: rotaConversa.voz, modoTeste: rotaConversa.teste })
+    return
+  }
   if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1'); return }
   const summary = cityProgressSummary(cityId, saved.progresso[cityId], saved.world?.[cityId])
   startScreen({
@@ -1454,6 +1462,10 @@ async function viajarPara(to: string, opts: { push?: boolean; daConta?: boolean 
   }
   return ok
 }
+
+// Sair da página ou ir para o fundo: microfone e geração da conversa por voz param (o iOS não deixa o mic aberto à toa).
+addEventListener('pagehide', () => { conversa?.encerrarVoz(); conversa?.fechar() })
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') conversa?.encerrarVoz() })
 
 addEventListener('popstate', () => {
   const alvo = cidadeDaUrl(new URLSearchParams(location.search))

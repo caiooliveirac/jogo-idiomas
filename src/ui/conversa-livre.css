@@ -50,6 +50,43 @@
 .cl-cidade { padding: 0 12px 10px; max-height: 40vh; overflow: auto; }
 .cl-perguntar summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: #3a2c22; }
 
+/* 🎙️ Conversa por voz (#678): 1 toque, alvo ≥ 44 px, estado vivo; nada disso muda o fluxo de texto */
+.cl-voz { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-bottom: 1px solid #e4d8c4; background: #f6efe2 }
+.cl-voz-btn { min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: #6a3d2a; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; touch-action: manipulation }
+.cl-voz-btn[aria-pressed="true"] { background: #fff; color: #6a3d2a; border: 2px solid #6a3d2a }
+.cl-voz-destaque .cl-voz-btn { box-shadow: 0 0 0 4px #e8b86a; animation: cl-voz-pulso 1.6s ease-in-out infinite }
+@keyframes cl-voz-pulso { 50% { box-shadow: 0 0 0 8px #e8b86a66 } }
+@media (prefers-reduced-motion: reduce) { .cl-voz-destaque .cl-voz-btn { animation: none } }
+.cl-voz-estado { font-size: 13px; font-weight: 600; color: #6b5d4c; min-width: 7em }
+.cl-voz[data-estado="ouvindo"] .cl-voz-estado { color: #2f7a3b }
+.cl-voz[data-estado="falando"] .cl-voz-estado { color: #6a3d2a }
+.cl-voz[data-estado="interrompido"] .cl-voz-estado { color: #b8432f }
+.cl-voz-dica { flex-basis: 100%; font-size: 12px; color: #7a6a58 }
+.cl-balao.cl-tocando { box-shadow: 0 0 0 2px #e8b86a }
+.cl-balao.cl-cortada, .cl-balao.cl-nao-ouvida { opacity: .62 }
+.cl-interrompida { font-size: 11px; color: #b8432f; font-style: italic }
+.cl-teste-btn { border: 1px solid #b9a789; background: #fff; border-radius: 999px; font-size: 12px; padding: 4px 8px; min-height: 32px; cursor: pointer }
+.cl-teste-btn[aria-pressed="true"] { background: #2b2420; color: #fff }
+
+/* ⏱️ Painel de teste: compacto e legível no iPhone (tabela rola na horizontal) */
+.cl-teste { max-height: 48vh; overflow: auto; padding: 8px 12px; background: #fffaf0; border-bottom: 1px solid #d9c7a7; font-size: 13px }
+.vt-resumo { margin: 0 0 6px } .vt-num { font-size: 16px; font-variant-numeric: tabular-nums }
+.vt-grupo { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0 }
+.vt-grupo button, .vt-acoes button, .vt-vozes-npc button { min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #c9b99f; background: #fff; color: #2b2420; font-size: 13px; cursor: pointer }
+.vt-grupo button[aria-pressed="true"] { background: #6a3d2a; color: #fff; border-color: #6a3d2a }
+.vt-destaque { font-weight: 700 }
+.vt-tabela { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 }
+.vt-tabela table { border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap }
+.vt-tabela th, .vt-tabela td { padding: 3px 6px; border-bottom: 1px solid #eee2cc; text-align: right }
+.vt-tabela td small { margin-left: 2px; color: #8a7a66 }
+.vt-tabela tr.vt-int td { background: #fbe9e4 }
+.vt-acoes { display: flex; gap: 8px; align-items: center; margin: 6px 0 }
+.vt-msg { color: #7a6a58; font-size: 12px }
+.vt-amostras summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700 }
+.vt-vozes-npc { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0 }
+.vt-vozes-npc b { flex-basis: 100% }
+.vt-escolhida { border-color: #2f7a3b !important; font-weight: 700 }
+
 /* Voz dos moradores (08/12): conversa contínua e, na opção de teste (?medir=1), os tempos de cada turno. */
 .cl-continua { min-width: 36px; min-height: 36px; padding: 2px 6px; border: 2px solid var(--borda); border-radius: 18px; background: #fff; font-size: 16px; cursor: pointer; }
 .cl-continua[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }

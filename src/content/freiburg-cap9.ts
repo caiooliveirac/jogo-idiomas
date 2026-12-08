@@ -60,7 +60,7 @@ const capitulo = (n: Level): Dialog => ({
       { de: p(n, 'Seit 1120.', 'Seit 1120.', 'Seit 1120, glaube ich.'), pt: 'Desde 1120.', ok: true, producoes: ['1120!', 'Seit dem Jahr 1120.', 'Im Archiv steht 1120.', 'Seit 1120, das steht im Archiv.'], set: ['lenz:1120'], effect: 'fechar',
         reward: { xp: 10, friend: 'Dr. Lenz' }, rewardOnce: 'lenz:1120:xp',
         reply: [{ who: 'lenz', de: p(n, 'Richtig! 1120. Sehr gut!', 'Richtig, 1120! Das ist sicher.', 'Richtig, 1120. Das ist sicher, alles andere ist Legende.'), pt: 'Certo, 1120! Isso é comprovado.' }] },
-      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'lenz_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
+      { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', if: '!rev:maß', ok: true, next: 'lenz_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
       { de: p(n, 'Viel Spaß am Berg!', 'Viel Spaß auf dem Schlossberg!', 'Viel Spaß auf dem Schlossberg, Herr Doktor!'), pt: 'Divirta-se no Schlossberg!', ok: true, producoes: ['Schönen Sonntag!'], effect: 'fechar',
         reply: [{ who: 'lenz', de: p(n, 'Danke! Bis nächsten Sonntag!', 'Danke! Bis nächsten Sonntag!', 'Danke! Bis nächsten Sonntag, dann frage ich wieder.'), pt: 'Obrigado! Até o próximo domingo!' }] },
     ],
@@ -88,7 +88,7 @@ const capitulo = (n: Level): Dialog => ({
     lines: [
       { who: 'sommer', de: p(n, 'Ich habe eine Uhr. Sie ist kaputt.', 'Heute habe ich eine kaputte Uhr. Helfen Sie mir?', 'Heute ist eine alte Uhr gekommen, sie steht still. Helfen Sie mir?'), pt: 'Hoje chegou um relógio parado. Me ajuda?' },
       { who: 'sommer', de: p(n, 'Was machen wir zuerst?', 'Was machen wir zuerst?', 'Was ist der erste Schritt?'), pt: 'O que fazemos primeiro?' },
-      { who: 'sommer', if: 'rev:nagel', de: p(n, 'Ohne Nagel, wie Haruto!', 'Heute ohne Nagel, wie bei Haruto!', 'Heute arbeiten wir ohne Nagel, wie Haruto in Kyoto.'), pt: 'Hoje sem prego, como o Haruto!' },
+      { who: 'sommer', if: 'rev:nagel', de: p(n, 'Ohne Nagel, wie Haruto!', 'Heute ohne Nagel, wie bei Haruto!', 'Heute bauen wir ohne Nagel, wie Haruto in Kyoto.'), pt: 'Hoje sem prego, como o Haruto!' },
     ],
     choices: [
       { de: p(n, 'Wir werfen sie weg!', 'Wir werfen sie weg!', 'Die werfen wir weg, oder?'), pt: 'Jogamos fora!', ok: false,
