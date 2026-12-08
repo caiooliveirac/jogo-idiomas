@@ -1,10 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import { newGame, consultWord, saveWordInGame, step, sayFree } from '../core/game.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { savedWords } from './pedagogia-bridge.ts'
-import { opcoesDePalpite, renderVocabPanel, renderVocabText, termoHtml, type VocabPanelView } from './vocab.ts'
+import {
+  computeVocabPlacement, createVocabController, opcoesDePalpite, renderVocabPanel,
+  renderVocabText, termoHtml, type VocabPanelView,
+} from './vocab.ts'
 
 describe('vocabulário tocável (renderVocabText)', () => {
   it('transforma palavras e expressões do lexicon em botões acessíveis com classe de alvo mínimo', () => {
@@ -264,4 +267,97 @@ it('vocabulário árabe: somente termo e contexto têm RTL', () => {
   expect(html).toContain('class="vocab-contexto" lang="arz" dir="rtl">أهلا بيك')
   expect(html).toContain('<p class="vocab-pt">Olá</p>')
   expect(html).toContain('<p class="vocab-contexto-pt">Bem-vindo</p>')
+})
+
+describe('posicionamento de #vocab-painel sem cobrir a fala sendo lida (#752)', () => {
+  it('390×844 e 1440×900 com #dialogo na base: abre no topo acima da fala sem sobreposição', () => {
+    for (const [vh, panelTop, speechTop, speechBottom] of [
+      [844, 390, 440, 500],
+      [900, 420, 470, 530],
+    ] as const) {
+      const pos = computeVocabPlacement({
+        viewportHeight: vh,
+        anchorRect: { top: speechTop, bottom: speechBottom },
+        panelRect: { top: panelTop, bottom: vh - 12 },
+      })
+      expect(pos.side).toBe('top')
+      expect((pos.top ?? 0) + pos.maxHeight).toBeLessThanOrEqual(speechTop - 8)
+      expect((pos.top ?? 0) + pos.maxHeight).toBeLessThanOrEqual(panelTop - 8)
+    }
+  })
+
+  it('fala na metade superior da tela (ex.: conversa livre expandida): abre na base sem cobrir a fala', () => {
+    const pos = computeVocabPlacement({
+      viewportHeight: 844,
+      anchorRect: { top: 84, bottom: 150 },
+      panelRect: { top: 20, bottom: 832 },
+    })
+    expect(pos.side).toBe('bottom')
+    const panelTopEdge = 844 - (pos.bottom ?? 12) - pos.maxHeight
+    expect(panelTopEdge).toBeGreaterThanOrEqual(150 + 8)
+  })
+
+  it('sem anchorRect explícito, posiciona no hemisfério oposto ao painel ativo (#dialogo ou .cl)', () => {
+    const dialogoBase = computeVocabPlacement({
+      viewportHeight: 844,
+      panelRect: { top: 410, bottom: 832 },
+    })
+    expect(dialogoBase.side).toBe('top')
+    expect((dialogoBase.top ?? 0) + dialogoBase.maxHeight).toBeLessThanOrEqual(410 - 8)
+
+    const painelTopo = computeVocabPlacement({
+      viewportHeight: 844,
+      panelRect: { top: 20, bottom: 300 },
+    })
+    expect(painelTopo.side).toBe('bottom')
+    expect(844 - (painelTopo.bottom ?? 12) - painelTopo.maxHeight).toBeGreaterThanOrEqual(300 + 8)
+  })
+
+  it('createVocabController aplica posicionamento sem sobrepor a fala e limpa estilos ao fechar', () => {
+    const container = {
+      hidden: true,
+      innerHTML: '',
+      dataset: {} as Record<string, string>,
+      style: { top: '', bottom: '', maxHeight: '' },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    } as unknown as HTMLElement
+
+    const speechEl = {
+      getBoundingClientRect: () => ({ top: 80, bottom: 145, left: 16, right: 360, height: 65, width: 344 }),
+    } as unknown as HTMLElement
+    const btnEl = {
+      closest: () => speechEl,
+      getBoundingClientRect: () => ({ top: 90, bottom: 120, left: 40, right: 110, height: 30, width: 70 }),
+    } as unknown as HTMLElement
+
+    vi.stubGlobal('window', { innerHeight: 844 })
+    vi.stubGlobal('document', { activeElement: null, querySelector: () => null })
+    try {
+      const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
+      const word = freiburg.lexicon[0]
+      const ctrl = createVocabController({
+        container,
+        onPlayAudio() {},
+        onLookup: () => consultWord(g, word.de, 'dialogo', 'Mein Boot!'),
+        onSave: () => ({ entry: saveWordInGame(g, word.de, 'dialogo', 'Mein Boot!'), duplicate: false }),
+      })
+      ctrl.open({
+        word, lang: 'de', gloss: 'sempre', context: 'Mein Boot!', hasAudio: false, fonte: 'dialogo', anchorEl: btnEl,
+      })
+      expect(ctrl.isOpen()).toBe(true)
+      expect(container.dataset.posicao).toBe('bottom')
+      expect(container.style.top).toBe('auto')
+      expect(Number.parseInt(container.style.maxHeight, 10)).toBeGreaterThan(100)
+      const topDoPainel = 844 - Number.parseInt(container.style.bottom, 10) - Number.parseInt(container.style.maxHeight, 10)
+      expect(topDoPainel).toBeGreaterThanOrEqual(145 + 8)
+
+      ctrl.close()
+      expect(ctrl.isOpen()).toBe(false)
+      expect(container.dataset.posicao).toBeUndefined()
+      expect(container.style.maxHeight).toBe('')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })
