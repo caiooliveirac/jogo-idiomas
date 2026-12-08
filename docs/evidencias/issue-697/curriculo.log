@@ -1,0 +1,12 @@
+$ npm run curriculo -- --checar
+SHA: 3112eace0ec7b798093a2516fca8ac198eb8a20b
+Início: 2026-12-08T02:52:07Z
+
+
+> curriculo
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia
+
+Fim: 2026-12-08T02:52:09Z
+Saída: 0 (2s)
