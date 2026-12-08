@@ -93,6 +93,25 @@ describe('todo morador com cena própria tem ficha', () => {
     }
   })
 
+  it('romanização embutida na tradução da cena («romaji» tradução) vai para a camada de romanização', () => {
+    let comRom = 0
+    for (const cidade of CIDADES) {
+      const city = world.cities[cidade].content
+      for (const f of derivadas(cidade)) {
+        const n = city.npcs.find(x => x.id === f.id)!
+        const origem = city.dialog.A1[n.node!].lines.find(l => l.who === n.who && l.de === f.local.saudacao[0].orig)!
+        for (const x of Object.values(f.local).flat()) expect(x.pt.startsWith('«'), `${cidade}/${f.id}: ${x.pt}`).toBe(false)
+        if (origem.pt.trim().startsWith('«')) {
+          comRom++
+          expect(f.local.saudacao[0].rom.length, `${cidade}/${f.id}`).toBeGreaterThan(0)
+          expect(origem.pt).toContain(f.local.saudacao[0].rom)
+          expect(origem.pt.endsWith(f.local.saudacao[0].pt), `${cidade}/${f.id}`).toBe(true)
+        } else expect(f.local.saudacao[0]).toEqual({ orig: origem.de, rom: '', pt: origem.pt })
+      }
+    }
+    expect(comRom).toBeGreaterThan(5)
+  })
+
   it('morador de atividade ou sem cena não ganha ficha', () => {
     const city = world.cities.freiburg.content
     expect(fichaDerivada(city, city.npcs.find(n => n.id === 'lena')!)).toBeNull()
@@ -218,6 +237,23 @@ describe('gatilho: a cena vem primeiro; a conversa livre convida', () => {
     amanha.state.attemptedNodes = [...g.state.attemptedNodes]
     expect(openDialogNode(amanha, hanna.node!, 'hanna')).toBe(true)
     expect(substituiCena(amanha, 'hanna', true)).toBe(false)
+  })
+
+  it('conversa sem missão (base de conhecimento) de morador de ficha derivada vira conversa livre, com ou sem capítulos', () => {
+    const g = jogo('freiburg')
+    const jonas = g.city.npcs.find(n => n.id === 'jonas')!
+    expect(jonas.capitulos?.length).toBeGreaterThan(0)
+    expect(fichasDe('freiburg').jonas.derivada).toBe(true)
+    // o que `openKnowledgeConversation` deixa no estado: diálogo aberto com o morador, sem nó de cena
+    Object.assign(g.state, { phase: 'dialogo', talking: 'jonas', node: null })
+    expect(substituiCena(g, 'jonas', true)).toBe(true)
+    // cena de verdade de quem tem capítulos nunca é substituída, e a ficha autoral com capítulos não muda
+    encerrarConversa(g)
+    expect(openDialogNode(g, jonas.node!, 'jonas')).toBe(true)
+    expect(substituiCena(g, 'jonas', true)).toBe(false)
+    encerrarConversa(g)
+    Object.assign(g.state, { phase: 'dialogo', talking: 'hug', node: null })
+    expect(substituiCena(g, 'hug')).toBe(false)
   })
 
   it('cena que termina (com `done`) nunca é substituída na derivada; a ficha autoral de nó único continua substituindo', () => {

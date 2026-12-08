@@ -9,7 +9,15 @@ import type { CityContent, Line, NpcDef } from '../types.ts'
 import type { Fala, Ficha } from './tipos.ts'
 
 const TETO_FALAS = 10
-const fala = (l: { de: string; pt: string }): Fala => ({ orig: l.de, rom: '', pt: l.pt })
+/**
+ * Fala de cena como fala da conversa. Kyoto, Cairo e Xi'an escrevem a romanização dentro da tradução do A1
+ * («romaji» tradução): aqui ela vai para `rom`, para as camadas da conversa (original/romanização/português)
+ * ligarem e desligarem cada parte.
+ */
+function fala(l: { de: string; pt: string }): Fala {
+  const m = /^«([^»]+)»\s*(.+)$/s.exec(l.pt.trim())
+  return m ? { orig: l.de, rom: m[1].trim(), pt: m[2].trim() } : { orig: l.de, rom: '', pt: l.pt }
+}
 const curto = (t: string, n = 140) => (t.length > n ? `${t.slice(0, n - 1)}…` : t)
 const pergunta = (l: Line) => /[?？؟]\s*$/.test(l.de)
 
@@ -47,7 +55,7 @@ export function fichaDerivada(city: CityContent, n: NpcDef, perfil?: NpcKnowledg
   const semPonto = (t: string) => t.trim().replace(/[.。]+$/, '')
   const oficio = [perfil?.profession ?? n.role, n.summary].filter((x): x is string => Boolean(x)).map(semPonto)
   const papel = rotulo.length ? `${rotulo.join(' · ')}. ` : ''
-  const bye = city.helpers.bye ? [{ orig: city.helpers.bye, rom: '', pt: city.helpers.byePt ?? '' }] : [fala(falas.at(-1)!)]
+  const bye = [city.helpers.bye ? fala({ de: city.helpers.bye, pt: city.helpers.byePt ?? '' }) : fala(falas.at(-1)!)]
   return {
     id: n.id, nome, cidade: city.id, lang: city.lang, derivada: true,
     quem: oficio.length ? `${oficio.join('. ')}.` : `${papel}Mora em ${city.name}; o jogador conhece este morador da cena em que diz: ${curto(falas[0].pt)}`,

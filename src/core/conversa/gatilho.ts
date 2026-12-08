@@ -25,11 +25,12 @@ function respondidaHoje(g: Game, node: string): boolean {
  */
 export function substituiCena(g: Game, npc: string, derivada = false): boolean {
   const n = g.city.npcs.find(x => x.id === npc)
+  const s = g.state
+  // Conversa sem missão (base de conhecimento, sem nó de cena): na derivada a conversa livre já a contém
+  // ("perguntar sobre a cidade"), tenha o morador capítulos ou não. Cena de verdade nunca passa por aqui.
+  if (derivada && s.phase === 'dialogo' && s.talking === npc && !s.node) return true
   if (n?.capitulos?.length) return false
   if (!derivada) return true
-  const s = g.state
-  // Conversa sem missão (base de conhecimento, sem nó de cena): a conversa livre já a contém ("perguntar sobre a cidade").
-  if (s.talking === npc && !s.node) return true
   return Boolean(n?.node && !n.done && s.node === n.node && respondidaHoje(g, n.node))
 }
 
