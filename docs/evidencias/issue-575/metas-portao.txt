@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs cairo --eixo ruas --minimo 1
+
+Cairo · Shari' al-Muizz · ruas nomeadas: 1 / 1 ✓ bateu, pare aqui

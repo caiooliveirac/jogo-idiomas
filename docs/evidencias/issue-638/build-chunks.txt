@@ -1,0 +1,73 @@
+# Build e code-splitting das 50 listas-alvo — missão #638
+Data: 2026-12-07T22:44:17Z · npm run build exit=0 (build.log)
+
+## 50 chunks separados em dist/assets/ (um por lista, carregamento sob demanda)
+   64103 B  ar-a1-bvhPIR1Y.js
+   62230 B  ar-a2-CEo8Ex9B.js
+   55910 B  cs-a1-sy42_U52.js
+   53917 B  cs-a2-CBMtv6kp.js
+   61887 B  da-a1-Dq8UHDrz.js
+   53416 B  da-a2-CUhMqn8z.js
+   78845 B  de-a1-BZ4E3Rb9.js
+   78449 B  de-a2-AnqSYiVn.js
+   74354 B  el-a1-a-e-4dfw.js
+   64382 B  el-a2-BxtCktyG.js
+   67155 B  en-a1-BqRh1GM5.js
+   74875 B  en-a2-BgU8PceW.js
+   76366 B  es-a1-B8_lzHmg.js
+   79033 B  es-a2-CD_zdA1U.js
+   65578 B  fi-a1-21exWp5a.js
+   58137 B  fi-a2-CWapH7G0.js
+   74712 B  fr-a1-BNUoig_-.js
+   72672 B  fr-a2-B8lk4v9H.js
+   61465 B  he-a1-HdlZPnTK.js
+   55567 B  he-a2-Bb9FY0xM.js
+   73771 B  hu-a1-JpHzZJ42.js
+   62248 B  hu-a2-2Fegdnd-.js
+   53428 B  id-a1-CN8SkLHM.js
+   48607 B  id-a2-LXgS77Zg.js
+   75814 B  it-a1-BUE9A_cr.js
+   69881 B  it-a2-BpwbUBIW.js
+   68085 B  ja-a1-Btq_m67N.js
+   60881 B  ja-a2-DkRzkyBJ.js
+   42230 B  ko-a1-RLmPXyAZ.js
+   42796 B  ko-a2-k2VXeCHX.js
+   73718 B  nl-a1-C3fP58M0.js
+   73947 B  nl-a2-t7g2kXAB.js
+   61510 B  no-a1-BdO96y3s.js
+   55115 B  no-a2-RW8vK-dl.js
+   67295 B  pl-a1-BuoZPimz.js
+   59013 B  pl-a2-Aoe2DbNN.js
+   83281 B  ru-a1-uJYzmfAG.js
+   76408 B  ru-a2-_ltWWc3S.js
+   49342 B  sr-a1-DJ8F_h0N.js
+   50342 B  sr-a2-Bqa0JJa4.js
+   63623 B  sv-a1-D2U2mNKy.js
+   55892 B  sv-a2-B0d4yDzW.js
+   44437 B  th-a1-CbM3v9VH.js
+   52432 B  th-a2-BGSEpBe9.js
+   65942 B  tr-a1-DF0tNnm9.js
+   51703 B  tr-a2-CFpTDv8p.js
+   39052 B  vi-a1-BpYEkI8z.js
+   41375 B  vi-a2-CWZEYPN5.js
+   35065 B  zh-a1-v9TBZzuT.js
+   47735 B  zh-a2-CYisgQQa.js
+
+Total dos 50 chunks: 3078021 B
+
+## Bundle inicial (entry do index.html) não contém as listas
+assets/index-D9oHzShr.js
+entry: assets/index-D9oHzShr.js — 2810 B
+Ocorrências de 'palavras' (campo das listas) no entry: 0
+Chunks que referenciam os imports dinâmicos das listas:
+dist/assets/main-BAzCJSfs.js
+
+## Conferência: nenhum chunk de lista é importado estaticamente pelo entry
+(nenhuma linha acima = todos sob demanda)
+
+## main chunk: referências às listas são import() dinâmico (não estático)
+main chunk: 1572063 B
+()=>k(()=>import(`./ar-a1-bvhPIR1Y.js`),[]
+()=>k(()=>import(`./zh-a2-CYisgQQa.js`),[]
+import() dinâmicos de listas no main: 50
+import estático de chunk de lista no main: 0

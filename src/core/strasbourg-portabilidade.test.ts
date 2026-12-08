@@ -201,16 +201,16 @@ describe('ciclo completo em Strasbourg com o motor genérico', () => {
     expect(g.state.node).toBe('theo_estreia')
   })
 
-  it('viagem ida/volta com Freiburg pelo trem declarativo', () => {
+  it('viagem ida/volta com Freiburg pelo trem declarativo (gratuita e instantânea, #597)', () => {
     const g = novo()
-    g.state.hero.money = 5000
+    g.state.hero.money = 0
     const ida = travel(g.state.hero, world, 'freiburg')
     expect(ida.ok).toBe(true)
     expect(g.state.hero.city).toBe('freiburg')
     const volta = travel(g.state.hero, world, 'strasbourg')
     expect(volta.ok).toBe(true)
     expect(g.state.hero.city).toBe('strasbourg')
-    expect(g.state.hero.money).toBe(5000 - 2 * 1990)
+    expect(g.state.hero.money).toBe(0)
     expect(g.state.hero.itemProvenance?.['bilhete-trem']?.length).toBe(2)
   })
 

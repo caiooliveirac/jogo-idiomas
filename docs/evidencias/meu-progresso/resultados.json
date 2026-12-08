@@ -1,0 +1,408 @@
+{
+ "passeio": {
+  "nico": [
+   "Hallo! Einen Kaffee?",
+   "Mit Milch?",
+   "Gern! Hier, ein Kaffee. Bitte schön!"
+  ],
+  "sincronia": "sincronizado | conta em dia · hoje",
+  "fazer": [
+   "Pedir uma bebida | com Nico · Pedir comida e bebida em café, padaria ou restaurante | sozinho",
+   "Cumprimentar conforme a hora do dia (informal e formal) | A1 · tem cena nesta cidade | só vi",
+   "Pedir comida e bebida em café, padaria ou restaurante | A1 · tem cena nesta cidade | com apoio"
+  ],
+  "ficha": {
+   "titulo": "Pedir uma bebida",
+   "sub": "com Nico · Pedir comida e bebida em café, padaria ou restaurante | sozinho",
+   "exemplos": [
+    "«Ohne Milch, bitte» | com Nico · hoje · por escrito · sem ajuda | Ver o episódio",
+    "fala do morador «Hallo! Einen Kaffee? Mit Milch?» | com Nico · hoje · lendo · contato | Ver o episódio"
+   ]
+  },
+  "comoSabe": [
+   "Contato: 1× (apareceu na fala de um morador).",
+   "Com apoio: 1× (sugestão aberta, opção tocada, resposta revelada ou a forma na tela logo antes).",
+   "Sozinho: ainda não. O jogo só atribui domínio de uma forma quando ela aparece na SUA frase, sem apoio à vista.",
+   "Primeiro uso com apoio: 07/12/2026 com Nico, por escrito na conversa livre, com apoio (a forma estava na fala anterior do morador). «Ohne Milch, bitte»",
+   "Primeiro contato: 07/12/2026 com Nico, lendo na conversa livre. «Hallo! Einen Kaffee? Mit Milch?»"
+  ],
+  "outrosJeitos": [
+   "Schwarz, bitte | Preto, por favor · aceito por Nico",
+   "Einen Saft, bitte. | Um suco, por favor. · cena com Martina Seidel",
+   "Ich hätte gern einen Saft. | Um suco, por favor. · cena com Martina Seidel",
+   "Zwei Kaffee und einen Kuchen. | Dois cafés e um bolo. · cena com Selin",
+   "Zwei Kaffee und ein Stück Kuchen. | Dois cafés e um bolo. · cena com Selin",
+   "Einen Tee mit Milch und eine Brezel. | Um chá com leite e um pretzel. · cena com Selin"
+  ],
+  "expressao": {
+   "sub": "Preposição ohne + acusativo em contraste com mit + dativo | sozinho",
+   "exemplos": [
+    "«Ohne Milch, bitte» | com Nico · hoje · por escrito · sem ajuda | Ver o episódio"
+   ]
+  },
+  "pratica": {
+   "passo": "SITUAÇÃO 1 DE 3 · CENA DA CIDADE",
+   "pedido": "Nico diz isto. Responda com as suas palavras.",
+   "deixa": "Nico | Mit Milch oder ohne? | Com leite ou sem?",
+   "audio": 0
+  },
+  "retorno": {
+   "veredito": "apoio",
+   "texto": "Certo, com apoio (a forma estava na tela pouco antes). Fica como uso com apoio; para contar como recuperação, tente de novo mais tarde, sem a forma à vista.",
+   "botoes": [
+    "Continuar praticando",
+    "Ver no histórico",
+    "Explorar: Pedir comida e bebida em café, padaria ou restaurante",
+    "Procurar Nico na cidade"
+   ]
+  },
+  "episodio": {
+   "titulo": "Caderno · 07/12/2026",
+   "dados": [
+    "O que você fez | escreveu · por escrito",
+    "Apoio | a forma estava na tela pouco antes",
+    "O que estava à vista | Ohne Milch",
+    "Objetivo | Pedir comida e bebida em café, padaria ou restaurante · resolveu a intenção",
+    "Onde | caderno:freiburg/nico_dia"
+   ],
+   "prova": [
+    "Pedir comida e bebida em café, padaria ou restaurante | com apoio",
+    "Ohne Milch | com apoio"
+   ]
+  },
+  "voltou1": {
+   "tela": "pratica",
+   "foco": "ver-historico"
+  },
+  "continuar": {
+   "passo": "SITUAÇÃO 2 DE 3 · PERGUNTA DO MORADOR",
+   "pedido": "Nico pergunta. Responda com as suas palavras."
+  },
+  "revelou": {
+   "veredito": "apoio",
+   "texto": "Certo, com apoio (resposta revelada; resposta copiada). Fica como uso com apoio; para contar como recuperação, tente de novo mais tarde, sem a forma à vista."
+  },
+  "historico": [
+   "«Ohne Milch» | 07/12/2026 · Caderno · Nico · por escrito | com apoio",
+   "«Ohne Milch» | 07/12/2026 · Caderno · Nico · revelou a resposta",
+   "«Ohne Milch, bitte» | 07/12/2026 · Caderno · Nico · por escrito | com apoio",
+   "«Ohne Milch, bitte» | 07/12/2026 · Conversa · Nico · por escrito | sozinho",
+   "«Hallo! Einen Kaffee? Mit Milch?» | 07/12/2026 · Conversa · Nico · lendo | só vi"
+  ],
+  "habilidades": [
+   "LEITURA | 0 sozinho · 1 com apoio · 2 só contato · última hoje | Faltam amostras (1 de 3): o jogo ainda não pode afirmar nada sobre a sua leitura. | Onde colher: Missão \"O barquinho da Lena\" com Lena: ler e agir sem abrir a tradução. | Como o jogo sabe?",
+   "ESCUTA | 0 sozinho · 0 com apoio · 0 só contato | Faltam amostras (0 de 3): o jogo ainda não pode afirmar nada sobre a sua escuta. | Onde colher: Nesta cidade ainda não há tarefa só de áudio; ouvir com 🔊 nas cenas conta como contato. | Como o jogo sabe?",
+   "FALA | 0 sozinho · 0 com apoio · 0 só contato | Faltam amostras (0 de 3): o jogo ainda não pode afirmar nada sobre a sua fala. | Onde colher: Missão \"Padaria da Frau Hug\" com Frau Hug: responder pelo microfone. | Como o jogo sabe?",
+   "ESCRITA | 1 sozinho · 2 com apoio · 0 só contato · última hoje | Como o jogo sabe?",
+   "INTERAÇÃO | 1 sozinho · 0 com apoio · 0 só contato · última hoje | Faltam amostras (1 de 3): o jogo ainda não pode afirmar nada sobre a sua interação. | Onde colher: Procure Frau Hug na cidade e puxe assunto: a conversa livre é a troca ao vivo. | Como o jogo sabe?"
+  ],
+  "resumo": {
+   "numeros": [
+    "Dias com prática | 1 de 7",
+    "Tentativas | 5 | conversa 2 · caderno 3",
+    "Disse sozinho pela 1ª vez | 1",
+    "Usou em outro contexto pela 1ª vez | 0",
+    "Lembrou depois de sete dias | 0",
+    "Primeiros contatos | 6"
+   ],
+   "conquistas": [
+    "Ohne Milch | Primeiro uso com apoio · 07/12/2026",
+    "Ohne Milch | Primeira vez sozinho · 07/12/2026",
+    "Pedir comida e bebida em café, padaria ou restaurante | Primeiro uso com apoio · 07/12/2026"
+   ]
+  },
+  "revisoes": [
+   "café só vi | Apareceu 3× na fala dos moradores e você ainda não usou. | Ver a forma (conta como apoio se praticar em seguida) | Tentar agora | Abrir a ficha"
+  ],
+  "percurso": [
+   "✱ | Kapitel 1 (Guten Tag!) | Netzwerk neu A1 · A1 | próxima",
+   "○ | Kapitel 2 (Freunde, Kollegen und ich) | Netzwerk neu A1 · A1",
+   "○ | Kapitel 3 (In Hamburg) | Netzwerk neu A1 · A1"
+  ],
+  "sincroniaFim": "sincronizado | conta em dia · hoje",
+  "servidor": {
+   "status": 200,
+   "tentativas": 5,
+   "ohne": [
+    1,
+    2,
+    1,
+    0
+   ],
+   "hab": {
+    "contato": 0,
+    "apoio": 2,
+    "sozinho": 1,
+    "ultimo": 1796688749856
+   }
+  }
+ },
+ "offline": {
+  "erros": [
+   "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4176/jogo/src/content/lista-alvo/de-a1.json?import"
+  ],
+  "itemPraticado": "Cumprimentar conforme a hora do dia (informal e formal)",
+  "semRede": {
+   "sincronia": "aguardando sincronização | 2 tentativa(s) na fila deste aparelho | Sincronizar agora",
+   "veredito": "apoio",
+   "fila": [
+    "p-mxdy3hwu-s2qf4n1r",
+    "p-mxdy3hx0-gqjb0m8l"
+   ]
+  },
+  "aoVoltar": {
+   "fila": 0,
+   "naConta": [
+    {
+     "id": "p-mxdy3hx0-gqjb0m8l",
+     "acao": "escreveu",
+     "apoios": [
+      "revelou"
+     ]
+    },
+    {
+     "id": "p-mxdy3hwu-s2qf4n1r",
+     "acao": "revelou",
+     "apoios": [
+      "revelou"
+     ]
+    }
+   ],
+   "sincronia": "sincronizado | conta em dia · hoje"
+  },
+  "outraContaAntes": "Histórico | episódios pessoais com evidência | 0 episódio(s)",
+  "segundoAparelho": {
+   "historico": "Histórico | episódios pessoais com evidência | 4 episódio(s)",
+   "relacaoNico": 1
+  }
+ },
+ "escala": {
+  "semeadas": 5000,
+  "semearMs": 772,
+  "primeiraAberturaComRedeMs": 184,
+  "espelhoKB": 755,
+  "abrir": {
+   "abrirMs": 6.1000001430511475,
+   "buscaMs": 0,
+   "linhasMontadas": 0,
+   "colecao": 0
+  },
+  "abrirRepertorio": {
+   "cliqueAtePintarMs": 9.6,
+   "abrirMs": 6.1000001430511475,
+   "buscaMs": 0.3000001907348633,
+   "linhasMontadas": 20,
+   "colecao": 5000,
+   "paginacao": "Página 1 de 250 · 5000 itens",
+   "linhasNoDom": 20,
+   "nosNoCaderno": 189
+  },
+  "busca": {
+   "abrirMs": 6.1000001430511475,
+   "buscaMs": 0.39999985694885254,
+   "linhasMontadas": 1,
+   "colecao": 5000,
+   "achou": [
+    "Wort0000 | palavra de teste 0 | sozinho"
+   ],
+   "paginacao": "Página 1 de 1 · 1 item"
+  },
+  "buscaAmostras": {
+   "n": 20,
+   "medianaMs": 0.2,
+   "maxMs": 0.4
+  },
+  "fichaDoFim": {
+   "titulo": "Wort0000",
+   "sub": "palavra de teste 0 | sozinho"
+  },
+  "praticaDoFim": {
+   "veredito": "apoio",
+   "pedido": "Diga em alemão: palavra de teste 0"
+  },
+  "voltar": {
+   "antes": {
+    "q": "wort",
+    "filtro": "Sozinho",
+    "pag": "Página 84 de 84 · 1667 itens",
+    "rolagem": 249,
+    "ultimo": "v:de:wort0000"
+   },
+   "depois": {
+    "q": "wort",
+    "filtro": "Sozinho",
+    "pag": "Página 84 de 84 · 1667 itens",
+    "rolagem": 249,
+    "foco": "v:de:wort0000",
+    "focoVisivel": true,
+    "linhas": 7
+   },
+   "igual": true
+  }
+ },
+ "desktop": {
+  "desktop": {
+   "tela": "indice",
+   "areasVisiveis": 7,
+   "corpoVisivel": 1,
+   "largura": 1020,
+   "repertorio": [
+    "Schwarz, bitte | Preto, por favor | sozinho",
+    "Ohne Milch | Preposição ohne + acusativo em contraste com mit + dativo | sozinho",
+    "einen Saft | Acusativo com artigos e verbos transitivos (haben, brauchen, suchen, möchten) | só vi",
+    "Kaffee | café | só vi",
+    "Mit Äpfeln | Artigo no dativo, preposição mit + dativo e preposições locativas com dativo | só vi"
+   ],
+   "variante": {
+    "titulo": "Schwarz, bitte",
+    "sub": "Preto, por favor | sozinho",
+    "servePara": [
+     "Pedir comida e bebida em café, padaria ou restaurante"
+    ]
+   },
+   "escVoltou": "repertorio",
+   "escFechou": true
+  }
+ },
+ "escritas": {
+  "kyoto": {
+   "npc": "haruto",
+   "falas": [
+    "あ、こんにちは！",
+    "ようこそ、京都へ。"
+   ],
+   "itens": "Página 1 de 1 · 5 itens",
+   "busca": {
+    "q": "こん",
+    "achou": [
+     "こんにちは | olá | com apoio"
+    ],
+    "dirCampo": "ltr",
+    "teclado": {
+     "enterkeyhint": "search",
+     "autocapitalize": "none",
+     "fonte": "17px"
+    }
+   },
+   "alvo": {
+    "lang": "ja",
+    "dir": "",
+    "direcao": "ltr",
+    "bidi": "isolate"
+   },
+   "pratica": {
+    "pedido": "Haruto diz isto. Responda com as suas palavras.",
+    "campo": {
+     "lang": "ja",
+     "dir": "auto",
+     "direcao": "ltr",
+     "fonte": "17px",
+     "enterkeyhint": "send",
+     "inputmode": "text"
+    }
+   },
+   "teclado": {
+    "campoVisivel": true,
+    "alturaCaderno": 420,
+    "janela": 420
+   }
+  },
+  "cairo": {
+   "npc": "salma",
+   "falas": [
+    "أهلا يا حبيبي! تعالى بص!",
+    "دي شنطة."
+   ],
+   "itens": "Página 1 de 1 · 1 item",
+   "busca": {
+    "q": "شنطه",
+    "achou": [
+     "شنطة | bolsa | sozinho"
+    ],
+    "dirCampo": "rtl",
+    "teclado": {
+     "enterkeyhint": "search",
+     "autocapitalize": "none",
+     "fonte": "17px"
+    }
+   },
+   "alvo": {
+    "lang": "arz",
+    "dir": "rtl",
+    "direcao": "rtl",
+    "bidi": "isolate"
+   },
+   "pratica": {
+    "pedido": "Diga em árabe egípcio: bolsa",
+    "campo": {
+     "lang": "arz",
+     "dir": "rtl",
+     "direcao": "rtl",
+     "fonte": "17px",
+     "enterkeyhint": "send",
+     "inputmode": "text"
+    }
+   },
+   "teclado": {
+    "campoVisivel": true,
+    "alturaCaderno": 420,
+    "janela": 420
+   }
+  }
+ },
+ "adaptacao": {
+  "evidenciaDoMenu": {
+   "aceitas": [
+    "p-demo-t6586nk0"
+   ],
+   "indice": {
+    "n": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "t0": 1796688791386,
+    "t": 1796688791386,
+    "i": 0,
+    "tr": 1796688791386,
+    "c": [
+     "escrita"
+    ],
+    "x": [
+     "caderno|caderno:item:de.gram.preposicao-ohne-acusativo"
+    ]
+   },
+   "marco": {
+    "t": 1796688791386,
+    "ev": "p-demo-t6586nk0#0",
+    "trecho": "Ohne Milch",
+    "onde": "caderno:item:de.gram.preposicao-ohne-acusativo",
+    "npc": "caderno",
+    "canal": "escrita",
+    "origem": "caderno",
+    "apoios": []
+   }
+  },
+  "contaA_nico": {
+   "origem": "local",
+   "abre": [
+    "Hallo! Einen Kaffee?",
+    "Wie trinkst du deinen Kaffee?"
+   ],
+   "pedeParaRepetir": [
+    "Mit Milch?"
+   ],
+   "perguntaPelaBicicleta": [
+    "Das ist das Fahrrad."
+   ]
+  },
+  "contaB_nova_nico": {
+   "origem": "local",
+   "abre": [
+    "Hallo! Einen Kaffee?",
+    "Mit Milch?"
+   ]
+  }
+ }
+}

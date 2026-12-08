@@ -4,16 +4,19 @@
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
 import { rtlAttr } from './direcao-texto.ts'
 import type { Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
-import { normalizarPartida, partidaVazia, processarTurno, type Partida } from '../core/conversa/turno.ts'
+import { processarTurno } from '../core/conversa/turno.ts'
+import type { Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../core/curriculo.ts'
 import type { Level } from '../core/types.ts'
-import { mergeVocab, normalizeVocabStore, type VocabStore } from '../core/vocab.ts'
 import { esc } from './vocab.ts'
 import { caderno } from '../core/conversa/caderno.ts'
 import { ehLatino } from '../core/conversa/escrita.ts'
+import type { NpcAnswer, SuggestedQuestion } from '../core/conhecimento.ts'
+import { fabricaDoNavegador, ligarVozEm, renderVozHtml, type EntradaVoz, type FabricaReconhecedor, type IdiomaVoz } from './voz-entrada.ts'
+import { renderNpcAskHtml, type NavigateTarget, type NpcAskView } from './guia.ts'
+import { highlightOf, type GuideHighlight, type GuideHighlightOpts } from './guia-destaque.ts'
 
-const CHAVE_PARTIDA = 'jogo-idiomas:conversa'
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas'
 const API = '/jogo/api'
 
@@ -32,10 +35,45 @@ export interface DepsConversaLivre {
   /** Aplica no jogo (vocab, elo, itens) e persiste o save local. */
   aoResultado(r: ResultadoTurno, ficha: Ficha): void
   aoFechar(): void
-  vocabLocal(): VocabStore
-  aoVocabDaConta(v: VocabStore): void
+  /** A conta no aparelho (ui/conta.ts): espelho da partida, fila de envio e sincronia. */
+  conta: Conta
   armazenamento?: Pick<Storage, 'getItem' | 'setItem'>
   fetch?: typeof fetch
+  /** reconhecimento de voz do navegador (padrão) ou fábrica de teste; `null` desliga o 🎤 */
+  fabricaVoz?: FabricaReconhecedor | null
+  /** para o áudio do jogo antes de abrir o microfone */
+  pararAudio?(): void
+  /**
+   * Base canônica da cidade (#612): quando devolve algo, a conversa ganha o bloco retrátil
+   * "💬 Perguntar sobre a cidade" com perguntas canônicas, limites e encaminhamentos do morador.
+   */
+  conhecimento?(npc: string): ConsultaCidade | null
+}
+
+/** Ligação da conversa livre com o motor determinístico de conhecimento (sem rede, sem modelo). */
+export interface ConsultaCidade {
+  /** perfil exibido (nome, jeito, ofício, limites) */
+  perfil: Pick<NpcAskView, 'npcName' | 'npcTone' | 'npcProfession' | 'npcLimits'>
+  sugestoes(): readonly SuggestedQuestion[]
+  perguntar(q: string): NpcAnswer
+  irPara?(alvo: NavigateTarget): void
+  abrirGuia?(q: string): void
+  destacar?(h: GuideHighlight, opts: GuideHighlightOpts): void
+}
+
+/** Formulário da conversa livre: campo, 🎤 (idioma da cidade ou PT) e enviar. Função pura. */
+export function renderClFormHtml(lang: string, voz: { suportado: boolean; idioma: IdiomaVoz } = { suportado: true, idioma: 'alvo' }): string {
+  return `<form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
+        ${renderVozHtml({ prefixo: 'cl', lang, idioma: voz.idioma, suportado: voz.suportado })}
+        <button type="submit" class="alvo-toque" aria-label="enviar">➤</button></form>`
+}
+
+/** Bloco retrátil "💬 Perguntar sobre a cidade" (mesma UI do diálogo clássico). Função pura. */
+export function renderPerguntarCidadeHtml(view: NpcAskView, aberto = false): string {
+  return `<details class="cl-perguntar"${aberto ? ' open' : ''}>
+        <summary class="alvo-toque">💬 Perguntar sobre a cidade</summary>
+        <div class="cl-perguntar-corpo">${renderNpcAskHtml(view)}</div>
+      </details>`
 }
 
 const novoTurno = () => `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
@@ -61,51 +99,43 @@ export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?
 export function criarConversaLivre(d: DepsConversaLivre) {
   const st = d.armazenamento ?? localStorage
   const f = d.fetch ?? fetch.bind(globalThis)
-  let partidaLocal: Partida = (() => { try { return normalizarPartida(JSON.parse(st.getItem(CHAVE_PARTIDA) ?? 'null')) } catch { return partidaVazia() } })()
-  let pendenteSync = false
-  let contaPronta: Promise<void> | null = null
-  const salvarLocal = () => { try { st.setItem(CHAVE_PARTIDA, JSON.stringify(partidaLocal)) } catch { /* cheio */ } }
+  const conta = d.conta
   const camadasSalvas = (() => { try { return JSON.parse(st.getItem(CHAVE_CAMADAS) ?? 'null') as Camadas | null } catch { return null } })()
   let camadas: Camadas = camadasSalvas ?? camadasPadrao(d.nivel())
 
-  /** Liga o aparelho à conta: manda o save local (para não perder nada) e recebe a partida da conta. */
-  function conectar(): Promise<void> {
-    contaPronta ??= (async () => {
-      try {
-        const r = await f(`${API}/conta`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ aparelho: navigator.userAgent.slice(0, 40), partida: partidaLocal, vocab: d.vocabLocal() }) })
-        if (!r.ok) throw new Error(String(r.status))
-        const b = await r.json() as { partida: unknown; vocab: unknown }
-        partidaLocal = normalizarPartida(b.partida)
-        salvarLocal()
-        d.aoVocabDaConta(mergeVocab(d.vocabLocal(), normalizeVocabStore(b.vocab)))
-        pendenteSync = false
-      } catch { contaPronta = null }
-    })()
-    return contaPronta
-  }
+  /** Liga o aparelho à conta: manda o que foi feito sem rede e recebe o espelho da conta. */
+  const conectar = () => conta.conectar()
 
   async function turno(ped: PedidoTurno): Promise<ResultadoTurno> {
     try {
-      if (pendenteSync) { contaPronta = null; await conectar() }
+      // Houve turno sem rede: antes do próximo, a memória do morador feita aqui sobe para a conta.
+      if (conta.temPartidaParaSubir()) await conectar()
       // Mesmo id de turno em nova tentativa: o servidor devolve o mesmo resultado (um só registro).
       for (let tentativa = 0; tentativa < 2; tentativa++) {
         const r = await f(`${API}/conversa/turno`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ped) }).catch(() => null)
-        if (r?.status === 401) { contaPronta = null; await conectar(); continue }
+        if (r?.status === 401) { await conectar(); continue }
         if (r?.ok) {
           const b = await r.json() as { resultado: ResultadoTurno }
+          // A conta já guardou o turno; o aparelho atualiza o espelho (índice e livro) para o Caderno ver na hora.
+          if (!b.resultado.repetido) conta.espelhar(b.resultado.evidencias)
           return b.resultado
         }
       }
     } catch { /* cai no local */ }
-    // Sem servidor: conversa local na partida do aparelho; juntada à conta na próxima conexão.
-    pendenteSync = true
-    const res = await processarTurno(partidaLocal, ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
-    salvarLocal()
+    // Sem servidor: conversa local na partida do aparelho; as evidências entram na fila de envio e as relações
+    // se juntam à conta na próxima conexão.
+    conta.partidaMudouSemRede()
+    const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
+    conta.enfileirar(res.evidencias)
+    conta.salvar()
     return res
   }
 
   let el: HTMLElement | null = null
   let aberta = false
+  const fabricaVoz = d.fabricaVoz === undefined ? fabricaDoNavegador() : d.fabricaVoz
+  const vozEstado: { idioma: IdiomaVoz } = { idioma: 'alvo' }
+  const vozCidade: { idioma: IdiomaVoz } = { idioma: 'alvo' }
 
   function montar(ficha: Ficha) {
     el?.remove()
@@ -125,9 +155,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-caderno" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-ajuda"><button type="button" class="cl-ajuda-btn">💡 me ajuda a responder</button><div class="cl-sugestoes" hidden></div></div>
-      <form class="cl-form"><input name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(ficha.lang)}" lang="${esc(ficha.lang)}"${rtlAttr(ficha.lang)}>
-        <button type="submit" aria-label="enviar">➤</button></form>
-      <p class="cl-status" role="status"></p>`
+      ${renderClFormHtml(ficha.lang, { suportado: Boolean(fabricaVoz), idioma: vozEstado.idioma })}
+      <p class="cl-status" role="status"></p>
+      <div class="cl-cidade" hidden></div>`
     document.body.append(el)
     return el
   }
@@ -190,10 +220,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (rp.acao === 'despedir') status.textContent = 'a conversa terminou (pode continuar se quiser)'
     }
 
-    const pedido = (entrada: string): PedidoTurno => ({
+    // Modalidade real do turno: a frase que o 🎤 transcreveu foi falada; a digitada, escrita.
+    let veioDaVoz = false
+    const pedido = (entrada: string, falado = false): PedidoTurno => ({
       turno: novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
       dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
       camadas: { rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }, sugestoesMostradas: ajudaAberta ? sugestoes : [],
+      ...(falado ? { canal: 'fala' as const } : {}),
     })
 
     raiz.querySelector<HTMLButtonElement>('.cl-ajuda-btn')!.onclick = () => {
@@ -205,6 +238,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     raiz.querySelector('form')!.addEventListener('submit', async ev => {
       ev.preventDefault()
       const t = input.value.trim()
+      const falado = veioDaVoz
+      veioDaVoz = false
       if (!t || ocupado) return
       ocupado = true
       const meu = document.createElement('p')
@@ -213,8 +248,69 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.append(meu)
       input.value = ''
       status.textContent = '…'
-      try { mostrar(await turno(pedido(t))) } finally { ocupado = false; input.focus() }
+      try { mostrar(await turno(pedido(t, falado))) } finally { ocupado = false; input.focus() }
     })
+    // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
+    const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
+    let vozCidadeCtrl: EntradaVoz | null = null
+    const vozFala = ligarVozEm(formEl, 'cl', {
+      fabrica: fabricaVoz,
+      lang: () => ficha.lang,
+      estado: vozEstado,
+      pararAudio: () => { vozCidadeCtrl?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+      aoTexto: texto => { input.value = texto; veioDaVoz = true; formEl.requestSubmit() },
+      aoEstado: ouvindo => { if (ouvindo) status.textContent = '🎤 ouvindo…'; else if (status.textContent === '🎤 ouvindo…') status.textContent = '' },
+      aoErro: msg => { status.textContent = msg },
+    })
+
+    // 💬 Perguntar sobre a cidade: base canônica (perguntas, limites, encaminhamentos), sem modelo nem rede
+    const consulta = d.conhecimento?.(npc) ?? null
+    const cidadeEl = raiz.querySelector('.cl-cidade') as HTMLElement
+    let ultimaResposta: NpcAnswer | null = null
+    const desenharCidade = (aberto: boolean) => {
+      vozCidadeCtrl?.parar()
+      vozCidadeCtrl = null
+      if (!consulta) return
+      cidadeEl.innerHTML = renderPerguntarCidadeHtml({
+        npcId: ficha.id, lang: ficha.lang, level: d.nivel(), ...consulta.perfil,
+        query: ultimaResposta?.query ?? '', suggestions: consulta.sugestoes(), answer: ultimaResposta,
+        voz: { suportado: Boolean(fabricaVoz), idioma: vozCidade.idioma },
+      }, aberto)
+      cidadeEl.hidden = false
+      const perguntar = (q: string) => { if (!q.trim()) return; ultimaResposta = consulta.perguntar(q.trim()); desenharCidade(true) }
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-suggest]').forEach(b => b.onclick = () => perguntar(b.dataset.npcSuggest ?? ''))
+      const f = cidadeEl.querySelector<HTMLFormElement>('form[data-npc-ask-form]')
+      if (f) f.onsubmit = e => { e.preventDefault(); perguntar(f.querySelector<HTMLInputElement>('input[name="query"]')?.value ?? '') }
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc], [data-npc-goto-place], [data-npc-goto-city]').forEach(b => b.onclick = () => {
+        fechar()
+        consulta.irPara?.({ npcId: b.dataset.npcGotoNpc, place: b.dataset.npcGotoPlace, city: b.dataset.npcGotoCity })
+      })
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-open-guide]').forEach(b => b.onclick = () => {
+        const q = b.dataset.npcOpenGuide ?? ''
+        fechar()
+        consulta.abrirGuia?.(q)
+      })
+      cidadeEl.querySelectorAll<HTMLButtonElement>('[data-npc-highlight]').forEach(b => b.onclick = () => {
+        const hl = highlightOf(ultimaResposta)
+        if (hl) { fechar(); consulta.destacar?.(hl, { abrirMapa: hl.kind === 'mapa', andar: false }) }
+      })
+      if (f) {
+        const st2 = cidadeEl.querySelector<HTMLElement>('.npc-ask-voz-status')
+        vozCidadeCtrl = ligarVozEm(f, 'npc-ask', {
+          fabrica: fabricaVoz, lang: () => ficha.lang, estado: vozCidade,
+          pararAudio: () => { vozFala?.parar(); d.pararAudio?.(); if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() },
+          aoTexto: perguntar,
+          aoEstado: ouvindo => {
+            if (!st2) return
+            if (ouvindo) st2.textContent = '🎤 Ouvindo…'
+            else if (st2.textContent === '🎤 Ouvindo…') st2.textContent = ''
+          },
+          aoErro: msg => { if (st2) st2.textContent = msg },
+        })
+      }
+    }
+    desenharCidade(false)
+
     const cadEl = raiz.querySelector('.cl-caderno') as HTMLElement
     raiz.querySelector<HTMLButtonElement>('.cl-caderno-btn')!.onclick = () => {
       if (!cadEl.hidden) { cadEl.hidden = true; return }
@@ -231,7 +327,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         msg.textContent = v && await vincular(v) ? 'Pronto: este aparelho agora é a mesma conta.' : 'Código inválido ou vencido.'
       })
     }
-    const fechar = () => { aberta = false; speechSynthesis?.cancel?.(); el?.remove(); el = null; d.aoFechar() }
+    function fechar() {
+      if (!aberta) return
+      aberta = false
+      vozFala?.parar()
+      vozCidadeCtrl?.parar()
+      vozCidadeCtrl = null
+      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+      el?.remove(); el = null; d.aoFechar()
+    }
     raiz.querySelector<HTMLButtonElement>('.cl-fechar')!.onclick = fechar
     raiz.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); fechar() } })
 
@@ -243,7 +347,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
   /** 📒 Caderno: evidência por item, unidades, lacunas, viagem, prova e prática fora do chat; ligar outro aparelho. */
   function htmlCaderno(lang: string): string {
-    const c = caderno(partidaLocal.registro, d.itens, lang, d.percurso)
+    const c = caderno(conta.partida().registro, d.itens, lang, d.percurso)
     const n = c.porNivel
     const li = (x: string) => `<li>${x}</li>`
     return `<h3>📒 Caderno</h3>
@@ -261,21 +365,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
   }
 
   /** Ligar outro aparelho: este mostra um código; o outro digita. */
-  async function codigoParaOutroAparelho(): Promise<string | null> {
-    await conectar()
-    const r = await f(`${API}/conta/codigo`, { method: 'POST', credentials: 'same-origin' }).catch(() => null)
-    return r?.ok ? ((await r.json()) as { codigo: string }).codigo : null
-  }
-  async function vincular(codigo: string): Promise<boolean> {
-    const r = await f(`${API}/conta/vincular`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo, aparelho: navigator.userAgent.slice(0, 40), partida: partidaLocal, vocab: d.vocabLocal() }) }).catch(() => null)
-    if (!r?.ok) return false
-    const b = await r.json() as { partida: unknown; vocab: unknown }
-    partidaLocal = normalizarPartida(b.partida)
-    salvarLocal()
-    d.aoVocabDaConta(mergeVocab(d.vocabLocal(), normalizeVocabStore(b.vocab)))
-    contaPronta = Promise.resolve()
-    return true
-  }
+  const codigoParaOutroAparelho = () => conta.codigo()
+  const vincular = (codigo: string) => conta.vincular(codigo)
 
-  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => partidaLocal, temFicha: (npc: string) => Boolean(d.fichas[npc]) }
+  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]) }
 }

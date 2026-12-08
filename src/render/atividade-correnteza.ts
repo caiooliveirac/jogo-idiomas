@@ -7,6 +7,7 @@ import * as THREE from 'three'
 import type { Vec } from '../core/types.ts'
 import type { Gesto } from '../core/comportamento.ts'
 import { correnteza } from './ambiente.ts'
+import { descartarArvore } from './descarte.ts'
 
 /** Objeto móvel da atividade (barquinho): posição, direção e visibilidade já resolvidas pelo núcleo. */
 export interface MovelVisual { id: number; pos: Vec; dir: Vec; visivel: boolean }
@@ -53,6 +54,7 @@ function barco(sail: string, hull: string) {
 
 export interface Correnteza {
   update(vis: AtividadeVisual, dt: number, t: number, player: Vec, playerY: number): void
+  dispose(): void
 }
 
 /** Cria o desenho da correnteza sob `parent`; `waterMats` são as lâminas d'água da trilha. */
@@ -93,7 +95,12 @@ export function criarCorrenteza(parent: THREE.Object3D, waterMats: THREE.MeshPhy
         m.rotation.y = -Math.atan2(mv.dir.z, mv.dir.x || 1e-6)
         m.visible = mv.visivel
       }
-      for (const [id, m] of moveis) if (!vivos.has(id)) { parent.remove(m); moveis.delete(id) }
+      for (const [id, m] of moveis) if (!vivos.has(id)) { parent.remove(m); descartarArvore(m, { ignorarCompartilhados: true }); moveis.delete(id) }
+    },
+    dispose() {
+      for (const m of moveis.values()) { parent.remove(m); descartarArvore(m, { ignorarCompartilhados: true }) }
+      moveis.clear()
+      tufosDesenhados = false
     },
   }
 }

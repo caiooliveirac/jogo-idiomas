@@ -1,0 +1,24 @@
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > são exatamente 20 pares direcionados entre as 5 cidades; toda cidade alcança todas as outras 4ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > A1: os 20 pares viajam com money = 0, sem débito e sem avanço do relógio do jogo 10ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > A2: os 20 pares viajam com money = 0, sem débito e sem avanço do relógio do jogo 5ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > B1: os 20 pares viajam com money = 0, sem débito e sem avanço do relógio do jogo 3ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > destinos e motivos listam todas as cidades (inclusive sem trilho declarado) e reutilizam os motives narrativos 2ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > cidade futura entra automaticamente na malha todos-para-todos, sem trilho novo 1ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > recusa apenas destino inexistente ou a própria cidade; nunca por saldo, nível ou passagem 0ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > circuito completo ida/volta preserva diário, inventário, encomendas, descobertas e progresso por idioma 2ms
+ ✓ src/core/viagem-gratuita.test.ts > viagem gratuita, instantânea e todos-para-todos (#597) > fatos canônicos do trem refletem viagem gratuita e instantânea (minutes 0, priceCents 0) 2ms
+ ✓ src/core/viagem-gratuita.test.ts > catálogo de dicas CEFR de estação (#597) > catálogo validado: 5 cidades × 3 níveis, ≥ 4 dicas por conjunto (≥ 60), ids únicos e campos completos 2ms
+ ✓ src/core/viagem-gratuita.test.ts > catálogo de dicas CEFR de estação (#597) > romanização obrigatória e válida: ja em kana, zh em pinyin com tons, arz em latim com frase RTL 2ms
+ ✓ src/core/viagem-gratuita.test.ts > catálogo de dicas CEFR de estação (#597) > validador pega problemas: cobertura faltante, leitura ausente, idioma trocado e id duplicado 1ms
+ ✓ src/core/viagem-gratuita.test.ts > catálogo de dicas CEFR de estação (#597) > anti-repetição: não repete enquanto houver outra não exibida; ao reiniciar o ciclo nunca repete em sequência 6ms
+ ✓ src/core/viagem-gratuita.test.ts > catálogo de dicas CEFR de estação (#597) > exibir/salvar dica nunca cria Evidence nem incrementa demonstrado; salvamento deduplicado no VocabStore 3ms
+ ✓ src/core/viagem-gratuita.test.ts > catálogo de dicas CEFR de estação (#597) > honestidade de áudio: sem fala real declarada ou sem clipe no manifesto, nunca habilita áudio 1ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  17:14:50
+   Duration  1.30s (import 50%, transform 41%, tests 8%, worker 1%)
+
