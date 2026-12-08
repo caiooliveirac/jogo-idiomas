@@ -20,14 +20,14 @@ Política de auditoria: verificação estática, testes sem navegador e régua n
 
 ## 2. Verificação executada
 
-### Testes direcionados da entrega
+### Testes direcionados da entrega (pós-merge com `mission/737` / `#752`)
 Comando:
 ```bash
-npx vitest run src/ui/conversa-ux-regua.test.ts scripts/medir-conversa-mobile.test.ts src/ui/dados-locais.test.ts src/ui/cairo-rtl.test.ts src/ui/guia-integracao.test.ts src/ui/painel-ui.test.ts src/ui/conversa-livre.test.ts scripts/validar-offline-apple.test.ts
+npx vitest run src/ui/conversa-ux-regua.test.ts src/ui/dados-locais.test.ts src/ui/cairo-rtl.test.ts src/ui/guia-integracao.test.ts src/ui/hud.test.ts src/ui/painel-ui.test.ts src/ui/vocab.test.ts scripts/medir-conversa-mobile.test.ts
 ```
 Resultado:
 - `Test Files  8 passed (8)`
-- `Tests       104 passed (104)`
+- `Tests       139 passed (139)`
 
 ### Verificação completa do repositório (`npm run check && npm run build`)
 Comando:
@@ -38,10 +38,10 @@ Resultado (saída 0):
 - `node scripts/vozes.mjs --juntar`: `6808 clipes de 6 cidades → public/voz/manifest.json`
 - `node scripts/assets-mobile.mjs --indice`: `147 ativos (115 modelos + 0 texturas mobile)`
 - `tsc -p .`: 0 erros
-- `vitest run`: `Test Files  248 passed (248)` · `Tests  3922 passed | 1 skipped (3923)`
+- `vitest run`: `Test Files  248 passed (248)` · `Tests  3934 passed | 1 skipped (3935)`
 - `scripts/peso.mjs`, `scripts/curriculo.mjs --checar`, `scripts/lista-alvo.mjs de --checar` (A1/A2), `scripts/validar-entrega.mjs`, `scripts/escala.mjs`: todos verdes
-- `vite build` (cliente): `✓ built in 1.73s` (`dist/index.html 56.10 kB`, `dist/assets/main-*.css 41.03 kB`)
-- `vite build -c server/vite.config.ts` (servidor): `✓ built in 391ms`
+- `vite build` (cliente): `✓ built in 1.53s` (`dist/index.html 56.10 kB`, `dist/assets/main-*.css 43.28 kB`)
+- `vite build -c server/vite.config.ts` (servidor): `✓ built in 450ms`
 
 ## 3. Script numérico de auditoria em 390×844 e 1440×900
 - Script criado em `scripts/medir-conversa-mobile.mjs` (atalho `npm run medir:conversa`) com 5 testes unitários das funções puras em `scripts/medir-conversa-mobile.test.ts` (incluindo guarda de zero chamadas `.screenshot(`).

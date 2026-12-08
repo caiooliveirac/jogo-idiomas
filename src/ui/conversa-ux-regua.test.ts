@@ -121,7 +121,7 @@ const TODAS_REGRAS = [
 ]
 
 /** Seletores que estilizam leitura na conversa (cena #dialogo, conversa livre .cl, vocab e tags). */
-const SELETOR_CONVERSA_RE = /(?:#dialogo\b|\.cl\b|\.cl-|\.fala\b|\.de\b|\.glosa\b|\.ajuda\b|\.escolha\b|\.apoio\b|\.livre\b|\.choice-vocab\b|\.dialogo-|\.vocab-|\.ev-tag\b|\.rotulo\b|\.prof-|\.ask-|\.npc-|\.motivo|\.letra-)/
+const SELETOR_CONVERSA_RE = /(?:#dialogo\b|\.cl\b|\.cl-|\.fala\b|\.de\b|\.glosa\b|\.ajuda\b|\.escolha\b|\.apoio\b|\.livre\b|\.choice-vocab\b|\.dialogo-|\.vocab-|\.ev-tag\b|\.rotulo\b|\.prof-|\.ask-|\.npc-|\.motivo|\.letra-|\.ponte-pt\b)/
 
 const ESCALAS = [
   { id: 'padrao', escala: 1 },
@@ -207,6 +207,9 @@ describe('régua UX da conversa (#759): zoom, tipografia, alvos e viewport', () 
     checarMin('index.html', '.livre button')
     checarMin('index.html', '.livre input', false)
     checarMin('src/ui/painel.css', '.dialogo-fechar')
+    checarMin('src/ui/painel.css', '.dialogo-aba')
+    checarMin('src/ui/painel.css', '.dialogo-mais')
+    checarMin('src/ui/painel.css', '.dialogo-voltar')
 
     // Conversa livre (.cl)
     checarMin('src/ui/conversa-livre.css', '.cl button')

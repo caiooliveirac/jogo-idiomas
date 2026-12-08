@@ -229,6 +229,90 @@ export function renderVocabPanel(v: VocabPanelView): string {
   </div>`
 }
 
+export interface VocabRect {
+  top: number
+  bottom: number
+  left?: number
+  right?: number
+  height?: number
+  width?: number
+}
+
+export interface VocabPlacement {
+  side: 'top' | 'bottom'
+  top?: number
+  bottom?: number
+  maxHeight: number
+}
+
+export interface ComputeVocabPlacementOpts {
+  viewportHeight: number
+  /** Retângulo da fala (ou botão) que o jogador está lendo e não deve ser coberta. */
+  anchorRect?: VocabRect | null
+  /** Retângulo do painel ativo de conversa (#dialogo ou .cl) quando visível. */
+  panelRect?: VocabRect | null
+  topInset?: number
+  minTopInset?: number
+  bottomInset?: number
+  gap?: number
+}
+
+const validRect = (r?: VocabRect | null): r is VocabRect => Boolean(r && r.bottom > r.top)
+
+/**
+ * Calcula posição e altura máxima de `#vocab-painel` no hemisfério oposto à fala/painel ativo,
+ * garantindo que a fala consultada permaneça visível sem sobreposição.
+ */
+export function computeVocabPlacement(opts: ComputeVocabPlacementOpts): VocabPlacement {
+  const vh = Math.max(240, Math.round(opts.viewportHeight || 844))
+  const topInset = opts.topInset ?? 56
+  const minTopInset = opts.minTopInset ?? 12
+  const bottomInset = opts.bottomInset ?? 12
+  const gap = opts.gap ?? 8
+  const cap = Math.max(140, Math.floor(vh * 0.48))
+
+  const anchor = validRect(opts.anchorRect) ? opts.anchorRect : null
+  const panel = validRect(opts.panelRect) ? opts.panelRect : null
+  const target = anchor ?? panel
+
+  if (!target) {
+    return { side: 'top', top: topInset, maxHeight: Math.min(cap, Math.max(140, vh - topInset - bottomInset)) }
+  }
+
+  const availAboveMin = Math.floor(target.top - gap - minTopInset)
+  const availAbovePref = Math.floor(target.top - gap - topInset)
+  const availBelow = Math.floor(vh - target.bottom - gap - bottomInset)
+
+  if (availAboveMin >= availBelow) {
+    // Se há espaço confortável acima do painel de conversa inteiro, preserva tanto a fala quanto o topo do diálogo.
+    if (panel && panel.top <= target.top) {
+      const abovePanelPref = Math.floor(panel.top - gap - topInset)
+      if (abovePanelPref >= 180) {
+        return { side: 'top', top: topInset, maxHeight: Math.min(cap, abovePanelPref) }
+      }
+      const abovePanelMin = Math.floor(panel.top - gap - minTopInset)
+      if (abovePanelMin >= 180) {
+        return { side: 'top', top: minTopInset, maxHeight: Math.min(cap, abovePanelMin) }
+      }
+    }
+    if (availAbovePref >= 180 || availAbovePref >= Math.min(cap, availAboveMin)) {
+      return { side: 'top', top: topInset, maxHeight: Math.min(cap, Math.max(80, availAbovePref)) }
+    }
+    return { side: 'top', top: minTopInset, maxHeight: Math.min(cap, Math.max(80, availAboveMin)) }
+  }
+
+  return { side: 'bottom', bottom: bottomInset, maxHeight: Math.min(cap, Math.max(80, availBelow)) }
+}
+
+const SPEECH_CONTAINER_SEL = '.fala, .cl-msg, .cl-bolha, .cl-fala, #balao, .choice-vocab'
+const ACTIVE_PANEL_SEL = '#dialogo:not([hidden]), #conversaLivre:not([hidden]), .cl:not([hidden])'
+
+function rectOfElement(el: HTMLElement | null | undefined): VocabRect | null {
+  const r = el?.getBoundingClientRect?.()
+  if (!r || !(r.bottom > r.top || r.height > 0)) return null
+  return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height, width: r.width }
+}
+
 export interface OpenVocabRequest {
   word: Word
   lang: string
@@ -243,6 +327,10 @@ export interface OpenVocabRequest {
   retrospectivo?: boolean
   /** Palavras do mesmo idioma de onde saem os distratores do palpite (P-41); sem elas o painel abre como antes. */
   palpiteEntre?: readonly Word[]
+  /** Elemento de origem (ex.: botão `.vocab-alvo`) para posicionar `#vocab-painel` sem cobrir a fala. */
+  anchorEl?: HTMLElement | null
+  /** Retângulo explícito da fala/palavra a manter visível (opcional). */
+  anchorRect?: VocabRect | null
 }
 
 export interface VocabController {
@@ -261,14 +349,47 @@ export interface VocabControllerDeps {
 
 /** Controlador DOM do painel de vocabulário, reaproveitado por falas, missões e resumos. */
 export function createVocabController(deps: VocabControllerDeps): VocabController {
-  let active: (OpenVocabRequest & { translationRevealed: boolean; duplicateNotice: boolean; entry: VocabEntry; guess: VocabGuess | null }) | null = null
+  let active: (OpenVocabRequest & { translationRevealed: boolean; duplicateNotice: boolean; entry: VocabEntry; guess: VocabGuess | null; resolvedAnchor: HTMLElement | null }) | null = null
 
   let previousFocus: HTMLElement | null = null
+
+  function clearPlacement() {
+    if (deps.container.dataset) delete deps.container.dataset.posicao
+    deps.container.style.top = ''
+    deps.container.style.bottom = ''
+    deps.container.style.maxHeight = ''
+  }
+
+  function applyPlacement() {
+    if (!active) return
+    const vh = (typeof visualViewport !== 'undefined' && visualViewport?.height)
+      || (typeof window !== 'undefined' ? window.innerHeight : 0)
+      || 844
+    const speechEl = (active.resolvedAnchor?.closest?.(SPEECH_CONTAINER_SEL) as HTMLElement | null) ?? active.resolvedAnchor
+    const anchorRect = active.anchorRect ?? rectOfElement(speechEl)
+    const activePanel = typeof document !== 'undefined' ? document.querySelector<HTMLElement>(ACTIVE_PANEL_SEL) : null
+    const panelRect = rectOfElement(activePanel)
+    const placement = computeVocabPlacement({ viewportHeight: vh, anchorRect, panelRect })
+    if (deps.container.dataset) deps.container.dataset.posicao = placement.side
+    if (placement.side === 'bottom') {
+      deps.container.style.top = 'auto'
+      deps.container.style.bottom = `${placement.bottom ?? 12}px`
+    } else {
+      deps.container.style.bottom = 'auto'
+      deps.container.style.top = `${placement.top ?? 12}px`
+    }
+    deps.container.style.maxHeight = `${placement.maxHeight}px`
+  }
+
+  const vv = typeof visualViewport === 'undefined' ? null : visualViewport
+  vv?.addEventListener('resize', () => { if (active && !deps.container.hidden) applyPlacement() })
+
   function paint() {
-    const action = (document.activeElement as HTMLElement | null)?.dataset.vocabAction
+    const action = (typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null)?.dataset?.vocabAction : undefined)
     if (!active) {
       deps.container.hidden = true
       deps.container.innerHTML = ''
+      clearPlacement()
       const target = previousFocus
       previousFocus = null
       if (target?.isConnected) requestAnimationFrame(() => target.focus())
@@ -292,6 +413,7 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
     }
     deps.container.innerHTML = renderVocabPanel(view)
     deps.container.hidden = false
+    applyPlacement()
     const focus = deps.container.querySelector<HTMLElement>(`[data-vocab-action="${action ?? 'close'}"]`)
       ?? deps.container.querySelector<HTMLElement>('[data-vocab-action="close"]')
     focus?.focus()
@@ -323,7 +445,13 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
   }
 
   function open(req: OpenVocabRequest) {
-    if (!active) previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const rawFocus = typeof document !== 'undefined'
+      ? (typeof HTMLElement !== 'undefined'
+        ? (document.activeElement instanceof HTMLElement ? document.activeElement : null)
+        : (document.activeElement as HTMLElement | null))
+      : null
+    if (!active) previousFocus = rawFocus
+    const resolvedAnchor = req.anchorEl ?? (rawFocus?.classList?.contains('vocab-alvo') ? rawFocus : null)
     const entry = deps.onLookup(req)
     const guess = PALPITE_ANTES_DA_GLOSA && req.gloss !== 'sempre' && !req.retrospectivo && req.palpiteEntre
       ? opcoesDePalpite(req.word, req.palpiteEntre, entry.reconhecimentos)
@@ -334,6 +462,7 @@ export function createVocabController(deps: VocabControllerDeps): VocabControlle
       duplicateNotice: false,
       entry,
       guess,
+      resolvedAnchor,
     }
     paint()
   }

@@ -353,36 +353,48 @@ export function renderBubbleHtml(line: Line, city: CityContent, gloss: LevelTuni
 /** Idioma escolhido para a voz no bloco "Perguntar fora de missão" (lembra entre conversas). */
 const vozNpc: { idioma: IdiomaVoz } = { idioma: 'alvo' }
 
-export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = currentMotifState()): string {
+export type DialogSubpanel = 'palavras' | 'profissao' | 'perguntar'
+
+export interface RenderDialogOpts {
+  /** Sub-painel explicitamente selecionado (`null` = todos fechados; `undefined` = automático). */
+  subpainel?: DialogSubpanel | null
+}
+
+export function renderDialogHtml(
+  g: Game,
+  motifState: MotifPlaybackState = currentMotifState(),
+  opts: RenderDialogOpts = {},
+): string {
   const s = g.state
   const gloss = glossAgora(g)
+  const ponteAtiva = Boolean(s.pontePt)
   const dir = rtlAttr(g.city.lang)
   const alvo = (text: string) => dir ? `<span lang="${esc(g.city.lang)}"${dir}>${esc(text)}</span>` : esc(text)
   const names = g.city.speakers
   const npcId = activeDialogNpcId(g)
 
-  const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}">
+  const lines = s.shown.map((l, i) => `<div class="fala ${esc(l.who)}${ponteAtiva ? ' ponte' : ''}">
       <b>${esc(names[l.who] ?? l.who)}</b><span class="de" lang="${esc(g.city.lang)}"${dir}>${renderVocabText(l.de, g.city.lexicon, { lineIdx: i, source: 'dialogo' })}</span>
-      ${gloss === 'sempre' ? `<span class="pt">${esc(l.pt)}</span>` : `<button type="button" class="glosa" data-i="${i}" aria-label="${esc(`Ver tradução da fala ${i + 1}`)}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
+      ${gloss === 'sempre' || ponteAtiva ? `<span class="pt">${esc(l.pt)}</span>` : `<button type="button" class="glosa alvo-toque" data-i="${i}" aria-label="${esc(`Ver tradução da fala ${i + 1}`)}">ver tradução</button><span class="pt" hidden>${esc(l.pt)}</span>`}
     </div>`).join('')
   const motifsHtml = renderMotifsHtml(g, motifState)
-  const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2
+  const showChoicePt = gloss === 'sempre' || s.nodeMistakes >= 2 || ponteAtiva
   const cs = visibleChoices(g)
   const choices = cs.map((c, i) => {
     const effCost = effectiveChoiceCost(s, c, npcId)
     const discountNote = c.cost ? ` (${fmtMoney(effCost)}${effCost < c.cost ? ' com desconto' : ''})` : ''
-    return `<button type="button" class="escolha${c.info ? ' info' : ''}" data-c="${i}">${alvo(c.de)}${discountNote ? ` <small>${esc(discountNote)}</small>` : ''}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`
+    return `<button type="button" class="escolha alvo-toque${c.info ? ' info' : ''}" data-c="${i}">${alvo(c.de)}${discountNote ? ` <small>${esc(discountNote)}</small>` : ''}${showChoicePt ? `<small>${esc(c.pt)}</small>` : ''}</button>`
   }).join('')
   const wordsInChoices = g.city.lexicon.filter(w => cs.some(c => new RegExp(w.re, 'iu').test(c.de)))
   const choiceVocab = wordsInChoices.length ? `<p class="choice-vocab"><small>Palavras das respostas:</small> ${wordsInChoices.map(w =>
     renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'iu').test(c.de))?.de })).join(' ')}</p>` : ''
   const locked = lockedChoices(g).map(c => {
     const sk = g.rpg.skills.find(k => k.id === c.skill)
-    return `<button type="button" class="escolha trancada" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '')}</small></button>`
+    return `<button type="button" class="escolha trancada alvo-toque" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '')}</small></button>`
   }).join('')
   const bye = g.city.helpers.bye
   const sair = bye
-    ? `<button type="button" class="escolha despedida" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}"${dir}>${esc(bye)}</span><small>sair da conversa</small></button>`
+    ? `<button type="button" class="escolha despedida alvo-toque" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}"${dir}>${esc(bye)}</span><small>sair da conversa</small></button>`
     : ''
 
   // (b) Ações reais de profissão disponíveis para este NPC (#4)
@@ -430,15 +442,30 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
       </section>`
     : ''
 
-  // (a) Seção retrátil "Perguntar fora de missão" usando a base canônica do Guia (#7)
-  const askBlock = (() => {
-    if (!npcId) return ''
+  const askRes = npcId && s.lastNpcAsk && s.lastNpcAsk.npcId === npcId ? s.lastNpcAsk : null
+  const availableSubpanels: DialogSubpanel[] = [
+    ...(choiceVocab ? ['palavras' as const] : []),
+    ...(profBlock ? ['profissao' as const] : []),
+    ...(npcId ? ['perguntar' as const] : []),
+  ]
+  const activeSubpanel: DialogSubpanel | null = (() => {
+    if (opts.subpainel !== undefined) {
+      return opts.subpainel && availableSubpanels.includes(opts.subpainel) ? opts.subpainel : null
+    }
+    if (askRes && availableSubpanels.includes('perguntar')) return 'perguntar'
+    if (profRes && availableSubpanels.includes('profissao')) return 'profissao'
+    if (!s.node && availableSubpanels.includes('perguntar')) return 'perguntar'
+    return null
+  })()
+
+  // (a) Bloco "Perguntar fora de missão" só monta seu campo/🎤 quando está ativo (evita 2 inputs / 2 🎤 simultâneos).
+  const askInnerHtml = (() => {
+    if (!npcId || activeSubpanel !== 'perguntar') return ''
     const npcProfile = CANONICAL_KNOWLEDGE.npcs[npcId]
     const npcName = npcProfile?.name ?? names[npcId] ?? npcId
     const npcTone = npcProfile?.tone ?? 'morador local'
     const suggestions = suggestedQuestions(CANONICAL_KNOWLEDGE, g.city.id, npcId, s.flags, 4)
-    const askRes = s.lastNpcAsk && s.lastNpcAsk.npcId === npcId ? s.lastNpcAsk : null
-    const innerHtml = renderNpcAskHtml({
+    return renderNpcAskHtml({
       npcId,
       npcName,
       npcTone,
@@ -451,24 +478,60 @@ export function renderDialogHtml(g: Game, motifState: MotifPlaybackState = curre
       suggestions,
       answer: askRes,
     })
-    return `<details class="ask-livre"${askRes || !s.node ? ' open' : ''}>
-      <summary class="alvo-toque">💬 Perguntar fora de missão</summary>
-      <div class="ask-corpo">${innerHtml}</div>
-    </details>`
   })()
 
-  return `<button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
-    <div class="falas">${lines}</div>
-    ${motifsHtml}
-    ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
-    ${s.node ? `<div class="apoio"><button type="button" data-h="repeat">🔁 ${alvo(g.city.helpers.repeat)}</button><button type="button" data-h="slow">🐢 ${alvo(g.city.helpers.slow)}</button></div>
-    ${s.nodeMistakes >= 2 && gloss !== 'sempre' ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
-    <div class="escolhas">${choices}${locked}${sair}</div>
-    ${choiceVocab}
-    <form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"${dir}><button type="button" class="mic" title="falar" aria-label="falar resposta">🎤</button><button type="submit" aria-label="enviar resposta">➤</button></form>
-    ` : ''}
-    ${profBlock}
-    ${askBlock}`
+  const tabLabels: Record<DialogSubpanel, string> = {
+    palavras: '📖 Palavras',
+    profissao: '🛠️ Profissão',
+    perguntar: '💬 Perguntar fora de missão',
+  }
+  const drawerHtml = availableSubpanels.length
+    ? `<div id="dialogo-drawer" class="dialogo-drawer"${activeSubpanel ? '' : ' hidden'}>
+        <div class="dialogo-abas" role="tablist" aria-label="Ajuda e mais opções">
+          ${availableSubpanels.map(id => `<button type="button" class="dialogo-aba alvo-toque" role="tab" aria-selected="${activeSubpanel === id}" data-abrir-subpainel="${id}">${tabLabels[id]}</button>`).join('')}
+        </div>
+        ${choiceVocab ? `<div class="dialogo-gaveta" data-subpainel="palavras"${activeSubpanel === 'palavras' ? '' : ' hidden'}>${choiceVocab}</div>` : ''}
+        ${profBlock ? `<div class="dialogo-gaveta" data-subpainel="profissao"${activeSubpanel === 'profissao' ? '' : ' hidden'}>${profBlock}</div>` : ''}
+        ${npcId ? `<div class="dialogo-gaveta ask-livre" data-subpainel="perguntar"${activeSubpanel === 'perguntar' ? '' : ' hidden'}>${askInnerHtml}</div>` : ''}
+      </div>`
+    : ''
+
+  const apoioHtml = s.node
+    ? `<div class="apoio"><button type="button" class="alvo-toque" data-h="repeat">🔁 ${alvo(g.city.helpers.repeat)}</button><button type="button" class="alvo-toque" data-h="slow">🐢 ${alvo(g.city.helpers.slow)}</button></div>`
+    : ''
+
+  const barraPrincipal = s.node && activeSubpanel !== 'perguntar'
+    ? `<form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"${dir}><button type="button" class="mic alvo-toque" title="falar" aria-label="falar resposta">🎤</button><button type="submit" class="enviar alvo-toque" aria-label="enviar resposta">➤</button></form>`
+    : s.node && activeSubpanel === 'perguntar'
+      ? `<button type="button" class="dialogo-voltar alvo-toque" data-fechar-subpainel aria-label="Voltar para a barra de resposta">↩ Voltar à resposta</button>`
+      : ''
+
+  const maisBtn = availableSubpanels.length
+    ? `<button type="button" class="dialogo-mais alvo-toque" data-dialogo-mais aria-expanded="${activeSubpanel !== null}" aria-controls="dialogo-drawer" aria-label="${activeSubpanel !== null ? 'Fechar ajuda e mais opções' : 'Abrir ajuda e mais opções'}" title="Ajuda e mais opções">💡</button>`
+    : ''
+
+  const barraHtml = barraPrincipal || maisBtn
+    ? `<div class="dialogo-barra">${barraPrincipal}${maisBtn}</div>`
+    : ''
+
+  const ponteAviso = ponteAtiva
+    ? `<p class="ajuda ponte-pt" role="status">Ponte em português: veja como dizer em ${esc(langDisplayName(g.city.lang))} acima ou toque numa resposta abaixo.</p>`
+    : ''
+
+  return `<div class="dialogo-topo">
+      ${apoioHtml}
+      <button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
+    </div>
+    <div class="dialogo-corpo">
+      <div class="falas">${lines}</div>
+      ${motifsHtml}
+      ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
+      ${ponteAviso}
+      ${s.nodeMistakes >= 2 && gloss !== 'sempre' && !ponteAtiva ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
+      ${s.node ? `<div class="escolhas">${choices}${locked}${sair}</div>` : ''}
+    </div>
+    ${drawerHtml}
+    ${barraHtml}`
 }
 
 export interface HudPedagogyHooks {
@@ -515,8 +578,20 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
   let unsubMotif: (() => void) | null = null
   let unsubMute: (() => void) | null = null
   let vozNpcCtrl: EntradaVoz | null = null
+  let activeSubpanel: DialogSubpanel | null | undefined = undefined
   const seenChallenges = new Set<string>()
   const labels = new Map<string, HTMLElement>()
+
+  // Teclado virtual no celular: ajusta --vv-altura em #dialogo e mantém o campo visível sem roubar foco ao abrir.
+  const vv = typeof visualViewport === 'undefined' ? null : visualViewport
+  const syncDialogViewport = () => {
+    const box = document.querySelector<HTMLElement>('#dialogo')
+    if (!box || box.hidden) return
+    if (vv) box.style.setProperty?.('--vv-altura', `${Math.round(vv.height)}px`)
+    const ativo = document.activeElement as HTMLElement | null
+    if (ativo && box.contains?.(ativo)) ativo.scrollIntoView?.({ block: 'nearest' })
+  }
+  vv?.addEventListener('resize', syncDialogViewport)
 
   function stopNpcVoice() {
     vozNpcCtrl?.parar()
@@ -571,14 +646,16 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     }
   }
 
-  function renderDialog(g: Game) {
+  function renderDialog(g: Game, forcedSubpanel?: DialogSubpanel | null) {
     cleanupMotifUi()
+    if (forcedSubpanel !== undefined) activeSubpanel = forcedSubpanel
     const s = g.state
     const gloss = glossAgora(g)
     const cs = visibleChoices(g)
     const npcId = activeDialogNpcId(g)
     const box = $('#dialogo')
-    box.innerHTML = renderDialogHtml(g, currentMotifState())
+    box.innerHTML = renderDialogHtml(g, currentMotifState(), { subpainel: activeSubpanel })
+    if (vv) box.style.setProperty?.('--vv-altura', `${Math.round(vv.height)}px`)
     const turn = s.shown
     const revision = ++dialogRevision
     const currentTurn = () => revision === dialogRevision && ref.current === g && !ped?.isBlocked() && s.shown === turn && s.phase === 'dialogo'
@@ -639,6 +716,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         hasAudio: Boolean(line && hasAudio(line)),
         fonte: activeChallenge(g) ? 'desafio' : 'dialogo',
         challengeId: activeChallenge(g)?.id,
+        anchorEl: b,
       })
     })
 
@@ -680,7 +758,31 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       triggerProfessionAction(g, b.dataset.profAction!, npcId)
       ped?.onPersist()
       ped?.onDiaryChanged?.()
-      renderDialog(g)
+      renderDialog(g, 'profissao')
+    })
+
+    // Revelação progressiva (máximo 1 sub-painel aberto por vez)
+    const maisBtn = box.querySelector<HTMLButtonElement>('[data-dialogo-mais]')
+    if (maisBtn) {
+      maisBtn.onclick = () => {
+        if (!currentTurn()) return
+        const aberto = box.querySelector<HTMLElement>('[data-subpainel]:not([hidden])')
+        if (aberto) {
+          renderDialog(g, null)
+          return
+        }
+        const primeiro = box.querySelector<HTMLButtonElement>('[data-abrir-subpainel]')?.dataset.abrirSubpainel as DialogSubpanel | undefined
+        if (primeiro) renderDialog(g, primeiro)
+      }
+    }
+    box.querySelectorAll<HTMLButtonElement>('[data-abrir-subpainel]').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
+      const alvo = b.dataset.abrirSubpainel as DialogSubpanel | undefined
+      if (alvo) renderDialog(g, alvo)
+    })
+    box.querySelectorAll<HTMLButtonElement>('[data-fechar-subpainel]').forEach(b => b.onclick = () => {
+      if (!currentTurn()) return
+      renderDialog(g, null)
     })
 
     // Perguntar fora de missão no diálogo (#7 — usa a mesma base canônica do Guia)
@@ -692,21 +794,22 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       askNpcOutOfQuest(g, npcId, q)
       ped?.onPersist()
       ped?.onDiaryChanged?.()
-      renderDialog(g)
+      renderDialog(g, 'perguntar')
     })
     const askForm = box.querySelector<HTMLFormElement>('form[data-npc-ask-form]')
     if (askForm && npcId) {
+      const askInput = askForm.querySelector<HTMLInputElement>('input[name="query"]')
+      askInput?.addEventListener?.('focus', () => { askInput.scrollIntoView?.({ block: 'nearest' }) })
       askForm.onsubmit = e => {
         e.preventDefault()
         if (!currentTurn()) return
-        const input = askForm.querySelector<HTMLInputElement>('input[name="query"]')
-        const q = input?.value.trim() ?? ''
+        const q = askInput?.value.trim() ?? ''
         if (!q) return
         stopAudio()
         askNpcOutOfQuest(g, npcId, q)
         ped?.onPersist()
         ped?.onDiaryChanged?.()
-        renderDialog(g)
+        renderDialog(g, 'perguntar')
       }
     }
     box.querySelectorAll<HTMLButtonElement>('[data-npc-goto-npc], [data-npc-goto-place], [data-npc-goto-city]').forEach(b => b.onclick = () => {
@@ -739,7 +842,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           askNpcOutOfQuest(g, npcId, texto)
           ped?.onPersist()
           ped?.onDiaryChanged?.()
-          renderDialog(g)
+          renderDialog(g, 'perguntar')
         },
         aoEstado: ouvindo => {
           if (!status) return
@@ -753,6 +856,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     const form = box.querySelector<HTMLFormElement>('form.livre')
     if (!form) return
     const input = form.querySelector<HTMLInputElement>('input')!
+    input.addEventListener?.('focus', () => { input.scrollIntoView?.({ block: 'nearest' }) })
     form.onsubmit = e => {
       e.preventDefault()
       if (!currentTurn()) return
@@ -834,7 +938,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
     end.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
       const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
       if (word) ped?.onOpenVocab({ word, lang: g.city.lang, gloss: g.city.tuning[s.level].gloss,
-        context: b.dataset.ctx ?? word.de, hasAudio: false, fonte: 'desafio', retrospectivo: true })
+        context: b.dataset.ctx ?? word.de, hasAudio: false, fonte: 'desafio', retrospectivo: true, anchorEl: b })
     })
     $('#fim').hidden = false
     $('#denovo').onclick = () => {
@@ -859,7 +963,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         return gl.length > 0
       }
       if (k === 'escape' || k === '0') return clicar('.dialogo-fechar')
-      if (k === 'enter') { const i = box.querySelector<HTMLInputElement>('.livre input'); i?.focus(); return Boolean(i) }
+      if (k === 'enter') { const i = box.querySelector<HTMLInputElement>('.livre input, .npc-ask-input'); i?.focus(); return Boolean(i) }
       return false
     },
     syncInitialChallenges(g) {
@@ -880,12 +984,14 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const box = $('#dialogo')
       box.inert = Boolean(ped?.isBlocked())
       if (s.phase === 'dialogo') {
-        if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; renderDialog(g); if (!ped?.isBlocked()) speak(s.shown) }
+        if (s.shown !== lastShown) { stopMotif(); lastShown = s.shown; activeSubpanel = undefined; renderDialog(g); if (!ped?.isBlocked()) speak(s.shown) }
         box.hidden = false
+        if (vv) box.style.setProperty?.('--vv-altura', `${Math.round(vv.height)}px`)
       } else {
         if (lastShown !== null || unsubMotif || unsubMute || vozNpcCtrl) { stopAudio(); cleanupMotifUi() }
         box.hidden = true
         lastShown = null
+        activeSubpanel = undefined
       }
 
       const inside = activeInterior(g)
@@ -955,7 +1061,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
           bub.querySelectorAll<HTMLButtonElement>('.vocab-alvo').forEach(b => b.onclick = () => {
             const word = g.city.lexicon.find(w => w.de === b.dataset.vocab)
             if (word && !ped?.isBlocked()) ped?.onOpenVocab({ word, lang: g.city.lang, gloss, context: line.de, contextPt: line.pt,
-              line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id })
+              line, hasAudio: hasAudio(line), fonte: activeChallenge(g) ? 'desafio' : 'dialogo', challengeId: activeChallenge(g)?.id, anchorEl: b })
           })
           if (!ped?.isBlocked()) speak([line])
         }
