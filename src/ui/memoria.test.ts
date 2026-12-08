@@ -172,9 +172,9 @@ describe('auditoria issue 31', () => {
 })
 
 it('grava e lê pelo adaptador normal, sem travar quando o armazenamento falha', () => {
-  let value: string | null = null
-  const getItem = vi.fn(() => value)
-  const setItem = vi.fn((_key: string, raw: string) => { value = raw })
+  const values = new Map<string, string>()
+  const getItem = vi.fn((key: string) => values.get(key) ?? null)
+  const setItem = vi.fn((key: string, raw: string) => { values.set(key, raw) })
   const storage = memoryStorage(false, () => ({ getItem, setItem }))
   const mem = storage.load()
   const g = open(mem)

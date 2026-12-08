@@ -10,6 +10,8 @@ import { validateInteriorDef } from './interiores.ts'
 import { ancora, isBlocked, type MapData } from './map.ts'
 import { atividadesDe, npcReal } from './atividades/index.ts'
 import { validarComercio } from './comercio.ts'
+import { trajetoRonda, type Ronda } from './ronda.ts'
+import { rondaDoTrabalho } from './trabalho.ts'
 import { validarRuas } from './ruas.ts'
 import { validateChallenge, type ChallengeDef, type QuestDef } from './pedagogia.ts'
 import type { RpgCatalog } from './rpg.ts'
@@ -91,6 +93,40 @@ export function validateContentPurity(fileName: string, source: string): Validat
     code: i.code === 'paid-api' ? 'paid-api-in-content' : i.code === 'impure-global' ? 'content-dom-or-net' : 'content-impure-import',
     message: i.message,
   }))
+}
+
+/** Problema num trajeto de morador (ronda ou circulação de trabalho na rua). */
+export interface ProblemaRotina { npc: string; code: 'rotina-bloqueada' | 'rotina-fora-do-mapa' | 'rotina-velocidade'; message: string }
+
+/**
+ * Todo ponto e trecho (amostrado a cada 0,25 m) das rondas e postos de trabalho de rua precisa ser
+ * caminhável (`!isBlocked`) e ficar dentro dos limites do mapa: quem anda não atravessa barraca,
+ * balcão, prédio, fonte nem árvore, e o jogador consegue alcançá-lo em qualquer fase.
+ */
+export function validarRotinas(city: CityContent, map: MapData): ProblemaRotina[] {
+  const out: ProblemaRotina[] = []
+  const b = map.bounds
+  for (const n of city.npcs) {
+    const rotas: [string, Ronda][] = []
+    if (n.ronda) rotas.push(['ronda', n.ronda])
+    if (n.rotinaTrabalho) rotas.push(['trabalho', rondaDoTrabalho(n.rotinaTrabalho)])
+    for (const [tipo, r] of rotas) {
+      if (!(r.velocidade > 0) || !Number.isFinite(r.velocidade)) {
+        out.push({ npc: n.id, code: 'rotina-velocidade', message: `${tipo} de "${n.id}" com velocidade inválida (${r.velocidade})` })
+      }
+      for (const p of trajetoRonda(r)) {
+        if (p.x < b.minX || p.x > b.maxX || p.z < b.minZ || p.z > b.maxZ) {
+          out.push({ npc: n.id, code: 'rotina-fora-do-mapa', message: `${tipo} de "${n.id}" sai do mapa em (${p.x.toFixed(2)}, ${p.z.toFixed(2)})` })
+          break
+        }
+        if (isBlocked(map, p)) {
+          out.push({ npc: n.id, code: 'rotina-bloqueada', message: `${tipo} de "${n.id}" atravessa obstáculo em (${p.x.toFixed(2)}, ${p.z.toFixed(2)})` })
+          break
+        }
+      }
+    }
+  }
+  return out
 }
 
 function normalizeAudioIds(files: Iterable<string> | undefined): Set<string> {
@@ -350,6 +386,9 @@ function validateCity(
   if (map.ruas?.length) {
     for (const p of validarRuas(map)) errors.push({ scope: `${scope}:rua:${p.rua}`, code: p.code, message: p.message })
   }
+
+  // Rondas e circulação de trabalho na rua: cada ponto e cada trecho livre de obstáculo e dentro do mapa
+  for (const p of validarRotinas(city, map)) errors.push({ scope: `${scope}:rotina:${p.npc}`, code: p.code, message: p.message })
 
   // Âncoras caminháveis e NPCs alcançáveis
   const start = map.anchors?.start

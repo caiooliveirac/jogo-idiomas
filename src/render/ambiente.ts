@@ -16,13 +16,26 @@ import { horaAtual, luzDaHora, type AmbienteLuz, type Luz } from '../core/luz.ts
 import type { AmbienteMapa } from '../core/map.ts'
 import { N8AOPass } from 'n8ao'
 import { perfilLeve } from './gpu.ts'
+import { resolverUrlTextura, selecionarPerfilAssets } from './perfis-bridge.ts'
 import { criarErroAborto, ehErroAborto } from './descarte.ts'
 
 const BASE = import.meta.env.BASE_URL + 'texturas/'
 const carregador = new THREE.TextureLoader()
 
+const NOMES_TEXTURAS_AGUA = ['agua_normal1.jpg', 'agua_normal2.jpg'] as const
+
 /** Normal maps compartilhadas pela água de todas as cidades. */
-export const TEXTURAS_AGUA = [BASE + 'agua_normal1.jpg', BASE + 'agua_normal2.jpg'] as const
+export const TEXTURAS_AGUA = [BASE + NOMES_TEXTURAS_AGUA[0], BASE + NOMES_TEXTURAS_AGUA[1]] as const
+
+/** Resolve as URLs das normal maps de água conforme o perfil de ativos ativo (pré-pedido). */
+export function urlsTexturasAgua(): [string, string] {
+  const perfil = selecionarPerfilAssets()
+  const base = import.meta.env.BASE_URL
+  return [
+    resolverUrlTextura(NOMES_TEXTURAS_AGUA[0], { perfil, base }),
+    resolverUrlTextura(NOMES_TEXTURAS_AGUA[1], { perfil, base }),
+  ]
+}
 
 /** Sol de três quartos a ~30° de elevação, vindo do sudoeste (Art Bible §4). */
 export const SOL = { elevacaoGraus: 30, azimuteGraus: 225, cor: '#ffd9a0' }
@@ -56,9 +69,10 @@ export function resolverAmbiente(ambiente?: AmbienteMapa) {
   }
 }
 
-/** URL da textura de chão: `chao` com ou sem barra inicial, relativo a public/texturas/. */
+/** URL da textura de chão: `chao` com ou sem barra inicial, resolvido pelo perfil de ativos (pré-pedido). */
 export function urlChao(chao?: string) {
-  return BASE + (chao?.replace(/^\/+/, '').replace(/^texturas\//, '') || AMBIENTE_PADRAO.chao)
+  const nome = chao?.replace(/^\/+/, '').replace(/^texturas\//, '') || AMBIENTE_PADRAO.chao
+  return resolverUrlTextura(nome, { perfil: selecionarPerfilAssets(), base: import.meta.env.BASE_URL })
 }
 
 /** Campos internos descartáveis do N8AOPass (a biblioteca n8ao 2.x não expõe `.dispose()`). */
@@ -350,9 +364,15 @@ function aplicarFonteTextura(destino: THREE.Texture, origem: THREE.Texture): voi
   destino.needsUpdate = true
 }
 
+function resolverUrlTexturaAtiva(url: string): string {
+  if (/^(?:data:|blob:|https?:)/i.test(url)) return url
+  return resolverUrlTextura(url, { perfil: selecionarPerfilAssets(), base: import.meta.env.BASE_URL })
+}
+
 /** Informa se a textura já foi carregada e decodificada no cache quente. */
 export function texturaEmCache(url: string): boolean {
-  const e = cacheTexturas.get(url)
+  const resolvida = resolverUrlTexturaAtiva(url)
+  const e = cacheTexturas.get(resolvida) ?? cacheTexturas.get(url)
   return Boolean(e && !e.evictada && e.textura !== null)
 }
 
@@ -472,9 +492,10 @@ export function carregarTexturaComCarga(url: string, opcoes: OpcoesTextura = {})
   pronto: Promise<THREE.Texture>
   emCache: boolean
 } {
+  const urlResolvida = resolverUrlTexturaAtiva(url)
   const tex = new THREE.Texture()
   if (opcoes.signal?.aborted) {
-    const err = criarErroAborto(url, opcoes.signal.reason)
+    const err = criarErroAborto(urlResolvida, opcoes.signal.reason)
     return {
       textura: tex,
       pronto: opcoes.obrigatorio ? Promise.reject(err) : Promise.resolve(tex),
@@ -482,19 +503,19 @@ export function carregarTexturaComCarga(url: string, opcoes: OpcoesTextura = {})
     }
   }
   const loader = opcoes.carregador ?? carregador
-  const { entrada, emCache } = obterEntradaTextura(url, loader)
+  const { entrada, emCache } = obterEntradaTextura(urlResolvida, loader)
   if (entrada.textura) {
     aplicarFonteTextura(tex, entrada.textura)
     return { textura: tex, pronto: Promise.resolve(tex), emCache: true }
   }
-  const pronto = comAbortoTextura(entrada.promessa, url, opcoes.signal).then(
+  const pronto = comAbortoTextura(entrada.promessa, urlResolvida, opcoes.signal).then(
     master => {
       aplicarFonteTextura(tex, master)
       return tex
     },
     err => {
       if (opcoes.obrigatorio || ehErroAborto(err)) throw err
-      console.warn('textura', url, err)
+      console.warn('textura', urlResolvida, err)
       return tex
     },
   )
@@ -557,7 +578,8 @@ function construirMaterialAgua(n1: THREE.Texture, n2: THREE.Texture, rapida: boo
 
 /** Água que corre: duas normal maps cruzando, reflexo do céu e transparência sobre o leito. */
 export function materialAgua(rapida: boolean) {
-  const n1 = carregador.load(TEXTURAS_AGUA[0]), n2 = carregador.load(TEXTURAS_AGUA[1])
+  const [u1, u2] = urlsTexturasAgua()
+  const n1 = carregador.load(u1), n2 = carregador.load(u2)
   return construirMaterialAgua(n1, n2, rapida)
 }
 
@@ -567,8 +589,9 @@ export function prepararMaterialAgua(rapida: boolean, opcoes: OpcoesTextura = {}
   pronto: Promise<THREE.MeshPhysicalMaterial>
   emCache: boolean
 } {
-  const r1 = carregarTexturaComCarga(TEXTURAS_AGUA[0], opcoes)
-  const r2 = carregarTexturaComCarga(TEXTURAS_AGUA[1], opcoes)
+  const [u1, u2] = urlsTexturasAgua()
+  const r1 = carregarTexturaComCarga(u1, opcoes)
+  const r2 = carregarTexturaComCarga(u2, opcoes)
   const material = construirMaterialAgua(r1.textura, r2.textura, rapida)
   const pronto = Promise.all([r1.pronto, r2.pronto]).then(() => material)
   return { material, pronto, emCache: r1.emCache && r2.emCache }

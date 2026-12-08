@@ -3,6 +3,7 @@
 // modular comum (plataforma, bancos, relógio, quadro de partidas, pórtico, lampiões, letreiro).
 // Referências reais e traços que sobrevivem ao diorama: docs/evidencias/issue-595/estacoes-referencias-e-assets.md.
 import type { FrenteEstacao } from '../core/estacoes.ts'
+import { ESTACAO_VISUAL_DUBLIN } from './dublin-mapa.ts'
 
 /** Silhueta do corpo e da cobertura: cada cidade tem a sua, nunca o mesmo prédio com letreiro trocado. */
 export type CoberturaEstacao =
@@ -11,8 +12,9 @@ export type CoberturaEstacao =
   | 'trelica-vidro'        // Kyoto: grelha espacial de aço e vidro, pórtico geométrico
   | 'arcos-cupula'         // Cairo: arcos pontudos, faixas ablaq, torre de relógio com cúpula
   | 'beiral-duplo'         // Xi'an: telhado duplo de beiral curvo (飞檐) sobre colunas vermelhas
+  | 'frontao-vitoriano'    // Dublin (Connolly Station, 1844): fachada italianate em granito, duas torres e frontão vitoriano
 
-export type EntradaEstacao = 'portico-largo' | 'arcos-redondos' | 'portico-vidro' | 'arcos-pontudos' | 'arcos-simetricos'
+export type EntradaEstacao = 'portico-largo' | 'arcos-redondos' | 'portico-vidro' | 'arcos-pontudos' | 'arcos-simetricos' | 'arcos-italianate'
 
 /** Peças do kit modular usadas por cada estação. */
 export type PecaKit = 'plataforma' | 'banco' | 'relogio' | 'quadro-partidas' | 'lampiao' | 'lanterna-vermelha' | 'muxarabi' | 'bilheteria' | 'bicicletario'
@@ -93,4 +95,5 @@ export const ESTACOES_VISUAIS: Record<string, EstacaoVisual> = {
     referencia: '西安站 (fachada reformada em estilo Tang/Ming, defronte à muralha de Xi\'an): tijolo cinza-escuro, colunas e esquadrias vermelhas, telhado duplo de telha cinza com beirais curvos (飞檐), letreiro vermelho e dourado.',
     tracos: ['telhado duplo de telha cinza com pontas curvas para cima', 'colunas vermelhas e entradas simétricas em arco sobre tijolo cinza', 'lanternas vermelhas e letreiro dourado 西安站'],
   },
+  dublin: ESTACAO_VISUAL_DUBLIN,
 }

@@ -255,7 +255,7 @@ describe('rede canônica #7: todos os moradores, todas as intenções e os três
     const interfaceIntents = CANONICAL_KNOWLEDGE.intents.filter(i => i.scope === 'interface')
     expect(interfaceIntents.length).toBeGreaterThanOrEqual(8)
     const cityIds = Object.keys(world.cities)
-    expect(cityIds).toHaveLength(5)
+    expect(cityIds).toHaveLength(6)
     for (const level of LEVELS) {
       for (const cityId of cityIds) {
         const npcs = Object.values(CANONICAL_KNOWLEDGE.npcs).filter(n => n.city === cityId)

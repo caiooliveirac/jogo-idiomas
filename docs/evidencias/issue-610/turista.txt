@@ -1,0 +1,264 @@
+
+> turista
+> node scripts/turista.mjs
+
+Turista do primeiro botão — diagnóstico determinístico (main + cenários curados + prova por dados + descobertas)
+Mede: o que acontece ao clicar sempre no 1º botão visível vs seguir pistas sem gabarito, e qual evidência pedagógica é concedida (regra 3).
+
+cidade | nivel | npc | estrategia | resultado | evidencia | erros | classificacao
+freiburg | A1 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A1 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A1 | jonas | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | passant | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | A1 | mia | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | hoffmann | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | yilmaz | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | meier | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | joris | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | sommer | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | lenz | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | seidel | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | nico | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | selin | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | ana | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | A1 | haruto | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | vogt | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | A1 | hanna | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A1 | opa | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A1 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A1 | lukas | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A1 | weber | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A2 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | jonas | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | passant | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | A2 | mia | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | hoffmann | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | yilmaz | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | meier | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | joris | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | sommer | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | lenz | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | seidel | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | nico | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | selin | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | ana | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | A2 | haruto | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | vogt | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | A2 | hanna | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | opa | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | lukas | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | A2 | weber | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | B1 | lena | primeiro-botao | iniciou-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | ok
+freiburg | B1 | hug | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | observacao-editorial
+freiburg | B1 | jonas | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | passant | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | B1 | mia | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | hoffmann | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | yilmaz | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | meier | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | joris | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | sommer | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | lenz | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | seidel | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | nico | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | selin | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | ana | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | B1 | haruto | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | vogt | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+freiburg | B1 | hanna | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | B1 | opa | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | B1 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | B1 | lukas | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+freiburg | B1 | weber | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A1 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A1 | henri | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | A1 | joris | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | A1 | mathis | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | lucie | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | bastien | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | odile | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | colette | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | etienne | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | A1 | marguerite | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A1 | theo | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A2 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A2 | henri | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | A2 | joris | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | A2 | mathis | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | lucie | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | bastien | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | odile | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | colette | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | etienne | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | A2 | marguerite | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | A2 | theo | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | B1 | roux | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | B1 | henri | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | B1 | joris | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | B1 | mathis | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | lucie | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | bastien | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | odile | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | colette | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | etienne | primeiro-botao | errou-sem-concluir | nenhuma (0 dem) | 0 | ok
+strasbourg | B1 | marguerite | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+strasbourg | B1 | theo | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | observacao-editorial
+kyoto | A1 | haruto | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | tanaka | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | mei | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | observacao-editorial
+kyoto | A1 | sakura | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | yuki | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | fumiko | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | daiki | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | kazuo | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | kosei | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | ren | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | aoi | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | sora | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | sota | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | naoko | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | sato | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | kenji | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A1 | yamada | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 5 assist) | 0 | observacao-editorial
+kyoto | A1 | mika | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 5 assist) | 0 | observacao-editorial
+kyoto | A2 | haruto | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | tanaka | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | mei | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | observacao-editorial
+kyoto | A2 | sakura | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | yuki | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | fumiko | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | daiki | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | kazuo | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | kosei | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | ren | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | aoi | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | sora | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | sota | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | naoko | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | sato | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | kenji | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | A2 | yamada | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 5 assist) | 0 | observacao-editorial
+kyoto | A2 | mika | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 5 assist) | 0 | observacao-editorial
+kyoto | B1 | haruto | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | tanaka | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | mei | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | observacao-editorial
+kyoto | B1 | sakura | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | yuki | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | fumiko | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | daiki | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | kazuo | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | kosei | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | ren | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | aoi | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | sora | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | sota | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | naoko | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | sato | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | kenji | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+kyoto | B1 | yamada | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 5 assist) | 0 | observacao-editorial
+kyoto | B1 | mika | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 5 assist) | 0 | observacao-editorial
+cairo | A1 | hasan | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A1 | sayyid | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A1 | salma | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A1 | nadia | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A1 | karim | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A1 | tarek | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A2 | hasan | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A2 | sayyid | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A2 | salma | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A2 | nadia | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A2 | karim | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | A2 | tarek | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | B1 | hasan | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | B1 | sayyid | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | B1 | salma | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | B1 | nadia | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | B1 | karim | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+cairo | B1 | tarek | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | xiaoyun | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | laoma | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | laobai | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | yangayi | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | laozhou | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | hejie | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | liushifu | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | aqiang | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | fangli | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A1 | sujing | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | xiaoyun | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | laoma | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | laobai | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | yangayi | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | laozhou | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | hejie | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | liushifu | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | aqiang | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | fangli | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | A2 | sujing | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | xiaoyun | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | laoma | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | laobai | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | yangayi | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | laozhou | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | hejie | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | liushifu | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | aqiang | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | fangli | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+xian | B1 | sujing | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | lena | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 3 assist) | 0 | ok
+freiburg | A2 | lena | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | B1 | lena | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | A1 | hug | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 2 assist) | 0 | ok
+freiburg | A2 | hug | segue-pista | cumpriu-objetivo | demonstrada (escrita:2) | 0 | ok
+freiburg | B1 | hug | segue-pista | cumpriu-objetivo | demonstrada (escrita:2) | 0 | ok
+prova-dados | B1 | kiosk_maca | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+prova-dados | B1 | kiosk_maca | segue-pista | cumpriu-objetivo | demonstrada (escrita:1) | 0 | ok
+prova-dados | B1 | kiosk_laranja | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+prova-dados | B1 | kiosk_laranja | segue-pista | cumpriu-objetivo | demonstrada (escrita:1) | 0 | ok
+prova-dados | B1 | vizinho_cortesia | primeiro-botao | terminou-conversa | nenhuma (0 dem) | 0 | ok
+prova-dados | B1 | vizinho_cortesia | segue-pista | terminou-conversa | nenhuma (0 dem) | 0 | ok
+freiburg | A1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | klara | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A1 | klara | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A1 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A1 | klara | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A2 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | A2 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | A2 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | A2 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | A2 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | B1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | B1 | klara | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+freiburg | B1 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+freiburg | B1 | klara | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+freiburg | B1 | klara | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | A1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | camille | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A1 | camille | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A1 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A1 | camille | segue-pista | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A2 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | A2 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | A2 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | A2 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | A2 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | errou-sem-concluir | exposicao-assistida (0 dem, 1 exp) | 1 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+strasbourg | B1 | camille | primeiro-botao | cumpriu-objetivo | exposicao-assistida (0 dem, 1 assist) | 0 | ok
+strasbourg | B1 | camille | segue-pista | cumpriu-objetivo | demonstrada (leitura:1) | 0 | ok
+
+Resumo: 252 execuções · 216 ok · 36 observacao-editorial · 0 regressao
+Fronteira: esta ferramenta mede vulnerabilidade a clique cego e evidência demonstrada; o julgamento sobre ritmo, graça e diversão pertence ao playtest humano.
+TURISTA_EXIT=0

@@ -1,94 +1,17 @@
 // Tela de transição de viagem (#595): cartão-postal leve com o destino, progresso real da cena
 // e uma dica de estação no idioma de destino. Nunca bloqueia: some assim que o 1º quadro fica pronto.
 import type { DicaEstacao } from '../core/dicas-estacao.ts'
-import type { ProgressoCena } from './viagem.ts'
-import { langDisplayName, rtlAttr } from './direcao-texto.ts'
 import { esc } from './vocab.ts'
+import {
+  ETAPA_INICIAL, pctProgresso, renderDicaHtml, renderTransicaoHtml, textoEtapa,
+  type DestinoTransicao, type EstadoTransicao, type ProgressoTransicao,
+} from './transicao-html.ts'
 import './transicao.css'
 
-export interface DestinoTransicao {
-  cityId: string
-  cidade: string
-  /** nome da estação como na placa local (京都駅, محطة مصر…) */
-  estacao?: string
-  estacaoPt?: string
-  lang: string
-}
-
-export interface EstadoTransicao {
-  destino: DestinoTransicao
-  /** nome da cidade de onde se veio (para o "Voltar") */
-  origemNome?: string | null
-  progresso?: ProgressoCena | null
-  dica?: DicaEstacao | null
-  /** há outra dica para rodar? */
-  temOutra?: boolean
-  /** clipe da dica existe no manifesto */
-  audio?: boolean
-  salva?: boolean
-  erro?: string | null
-}
-
-const ETAPAS: Record<ProgressoCena['etapa'], string> = {
-  mapa: 'Preparando o mapa',
-  texturas: 'Carregando texturas',
-  geometria: 'Carregando a cidade',
-  personagens: 'Chamando os moradores',
-  gpu: 'Arrumando a cena',
-  modelos: 'Carregando a cidade',
-  'primeiro-quadro': 'Arrumando a cena',
-  pronto: 'Chegando',
-}
-
-/** Renderização pura (testável sem navegador). */
-export function renderTransicaoHtml(e: EstadoTransicao): string {
-  const d = e.destino
-  const p = e.progresso
-  const pct = p ? Math.round(Math.max(0, Math.min(1, p.fracao)) * 100) : 0
-  const etapa = p ? `${ETAPAS[p.etapa]}${p.total ? ` · ${p.carregados}/${p.total}` : ''}` : 'Embarcando'
-  const dir = rtlAttr(d.lang)
-  const estacao = d.estacao
-    ? `<p class="tr-estacao"><span lang="${esc(d.lang)}"${dir}>${esc(d.estacao)}</span>${d.estacaoPt ? ` <small>· ${esc(d.estacaoPt)}</small>` : ''}</p>`
-    : ''
-  const cab = `<header class="tr-cab">` +
-    `<p class="tr-kicker">🚆 Próxima parada</p>` +
-    `<h2 class="tr-cidade">${esc(d.cidade)}</h2>${estacao}` +
-    `<p class="tr-idioma">Idioma: <b>${esc(langDisplayName(d.lang))}</b></p>` +
-    `</header>`
-  if (e.erro) {
-    const voltar = e.origemNome
-      ? `<button type="button" class="tr-btn" data-transicao="voltar">Voltar para ${esc(e.origemNome)}</button>` : ''
-    return `<div class="tr-postal tr-falha" role="alertdialog" aria-labelledby="tr-erro-titulo">${cab}` +
-      `<div class="tr-erro"><p id="tr-erro-titulo"><b>A viagem parou no caminho.</b></p><p>${esc(e.erro)} Seu progresso está salvo.</p>` +
-      `<div class="tr-acoes"><button type="button" class="tr-btn tr-principal" data-transicao="tentar">Tentar novamente</button>${voltar}</div></div></div>`
-  }
-  const barra = `<div class="tr-progresso">` +
-    `<div class="tr-barra" role="progressbar" aria-label="Preparando ${esc(d.cidade)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>` +
-    `<p class="tr-etapa"><span>${esc(etapa)}</span> <b>${pct}%</b></p></div>`
-  return `<div class="tr-postal">${cab}${barra}${e.dica ? renderDicaHtml(e) : ''}</div>`
-}
-
-function renderDicaHtml(e: EstadoTransicao): string {
-  const dica = e.dica!
-  const dir = rtlAttr(dica.lang)
-  const acoes = [
-    e.audio ? `<button type="button" class="tr-btn tr-discreto" data-transicao="ouvir">🔊 Ouvir</button>` : '',
-    dica.vocab
-      ? e.salva
-        ? `<button type="button" class="tr-btn tr-discreto tr-salva" data-transicao="salvar" disabled aria-pressed="true">✓ Salva: <span lang="${esc(dica.lang)}"${dir}>${esc(dica.vocab.termo)}</span></button>`
-        : `<button type="button" class="tr-btn tr-discreto" data-transicao="salvar">☆ Salvar palavra para revisão: <span lang="${esc(dica.lang)}"${dir}>${esc(dica.vocab.termo)}</span></button>`
-      : '',
-    e.temOutra ? `<button type="button" class="tr-btn tr-discreto" data-transicao="outra">↻ Outra dica</button>` : '',
-  ].join('')
-  return `<section class="tr-dica" aria-label="Dica para a estação" data-dica="${esc(dica.id)}" data-nivel="${esc(dica.nivel)}">` +
-    `<p class="tr-dica-rotulo">Na estação <small>(${esc(dica.nivel)})</small></p>` +
-    `<p class="tr-frase" lang="${esc(dica.lang)}"${dir}>${esc(dica.frase)}</p>` +
-    (dica.leitura ? `<p class="tr-leitura" lang="${esc(dica.lang)}-Latn">${esc(dica.leitura)}</p>` : '') +
-    `<p class="tr-pt">${esc(dica.pt)}</p>` +
-    `<p class="tr-nota">${esc(dica.nota)}</p>` +
-    (acoes ? `<div class="tr-acoes">${acoes}</div>` : '') +
-    `</section>`
-}
+export {
+  CARTOES_CHEGADA, ERRO_MOTOR_3D, ETAPA_INICIAL, ETAPAS, renderDicaHtml, renderTransicaoHtml, textoEtapa,
+  type DestinoTransicao, type EstadoTransicao, type ProgressoTransicao,
+} from './transicao-html.ts'
 
 export interface DepsTransicao {
   container: HTMLElement
@@ -111,11 +34,28 @@ export function createTransicao(t: DepsTransicao) {
   let visivel = false
   let fade: ReturnType<typeof setTimeout> | null = null
 
+  const comExtras = (e: EstadoTransicao): EstadoTransicao =>
+    ({ ...e, audio: e.dica ? t.hasAudio(e.dica) : false, salva: e.dica ? t.salva(e.dica) : false })
   const pintar = () => {
     if (!st) return
     const foco = (document.activeElement as HTMLElement | null)?.dataset?.transicao
-    el.innerHTML = renderTransicaoHtml({ ...st, audio: st.dica ? t.hasAudio(st.dica) : false, salva: st.dica ? t.salva(st.dica) : false })
+    el.innerHTML = renderTransicaoHtml(comExtras(st))
     if (foco) el.querySelector<HTMLElement>(`[data-transicao="${foco}"]:not([disabled])`)?.focus()
+  }
+  /**
+   * Hidratação (#663): index.html já pintou o cartão de chegada antes de baixar o motor. Se o 1º destino é
+   * o mesmo, cabeçalho e barra ficam como estão (sem piscar nem reiniciar a transição da barra); só a dica
+   * entra no fim do cartão. Qualquer outro caso repinta como antes.
+   */
+  const hidratar = (destinoId: string, origemId: string | null): boolean => {
+    const pre = el.dataset.pre === 'chegada'
+    if (pre) delete el.dataset.pre
+    if (!pre || origemId || el.dataset.cidade !== destinoId || !st) return false
+    const postal = el.querySelector<HTMLElement>('.tr-postal:not(.tr-falha)')
+    if (!postal || !postal.querySelector('.tr-barra')) return false
+    st.rotuloEtapa = postal.querySelector('.tr-etapa > span')?.textContent?.trim() || ETAPA_INICIAL
+    if (st.dica) postal.insertAdjacentHTML('beforeend', renderDicaHtml(comExtras(st)))
+    return true
   }
   el.addEventListener('click', ev => {
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-transicao]')
@@ -139,19 +79,19 @@ export function createTransicao(t: DepsTransicao) {
       el.setAttribute('aria-busy', 'true')
       document.body.dataset.transicao = 'carregando'
       visivel = true
-      pintar()
+      if (!hidratar(destinoId, origemId)) pintar()
     },
-    progresso(p: ProgressoCena) {
+    progresso(p: ProgressoTransicao) {
       if (!st || st.erro) return
       st.progresso = p
       // só a barra muda: não repinta a dica (o jogador pode estar lendo ou com o foco num botão)
       const barra = el.querySelector<HTMLElement>('.tr-barra')
-      const pct = Math.round(Math.max(0, Math.min(1, p.fracao)) * 100)
+      const pct = pctProgresso(p)
       if (!barra) { pintar(); return }
       barra.setAttribute('aria-valuenow', String(pct))
       ;(barra.firstElementChild as HTMLElement).style.width = `${pct}%`
       const et = el.querySelector('.tr-etapa')
-      if (et) et.innerHTML = `<span>${esc(`${ETAPAS[p.etapa]}${p.total ? ` · ${p.carregados}/${p.total}` : ''}`)}</span> <b>${pct}%</b>`
+      if (et) et.innerHTML = `<span>${esc(textoEtapa(p))}</span> <b>${pct}%</b>`
     },
     erro(msg: string, origemId: string | null) {
       if (!st) ui.mostrar('freiburg', origemId)

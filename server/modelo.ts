@@ -1,10 +1,15 @@
 // Chamada ao Claude (Opus 5.5 effort low por padrão) para a fala do morador. Só no servidor: a chave nunca vai ao aparelho.
-// Ficha + regras = prefixo estável com cache; contexto curto e a fala do jogador no fim.
+// Prefixo estável em dois blocos com cache: regras comuns do idioma (iguais para todos os moradores) e ficha.
+// Contexto curto e a fala do jogador no fim.
 import Anthropic from '@anthropic-ai/sdk'
-import { ESQUEMA_RESPOSTA, contextoCurto, sistemaEstavel } from '../src/core/conversa/prompt.ts'
+import {
+  lerRespostaAssistente, montarPromptAssistente,
+  type PedidoAssistente, type PromptAssistente, type ResultadoAssistente,
+} from '../src/core/conversa/assistente.ts'
+import { ESQUEMA_RESPOSTA, contextoCurto, fichaDoMorador, regrasComuns } from '../src/core/conversa/prompt.ts'
 import { custo, lerResposta, type Precos } from '../src/core/conversa/resposta.ts'
 import type { Metricas, RespostaNpc } from '../src/core/conversa/tipos.ts'
-import type { ChamadaModelo } from '../src/core/conversa/turno.ts'
+import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
 
 export type ModoPensamento = 'disabled' | 'adaptive' | 'between_tools' | 'omitir'
 export type EsforcoModelo = 'low' | 'medium' | 'high' | 'xhigh' | 'max'
@@ -12,6 +17,7 @@ export type EsforcoModelo = 'low' | 'medium' | 'high' | 'xhigh' | 'max'
 export type ChamadaModeloComSinal = ChamadaModelo & { signal?: AbortSignal }
 export type OpcoesChamadaModelo = { signal?: AbortSignal }
 export type ModeloComSinal = (c: ChamadaModeloComSinal, opts?: OpcoesChamadaModelo) => Promise<{ r: RespostaNpc; m: Metricas } | null>
+export type { Modelo }
 
 export interface ConfigModelo {
   modelo: string
@@ -68,6 +74,14 @@ export function mensagens(c: ChamadaModelo): Msg[] {
   return out
 }
 
+/** Blocos de sistema: regras comuns primeiro (prefixo compartilhado entre moradores), ficha depois. */
+export function sistema(c: ChamadaModelo): Anthropic.TextBlockParam[] {
+  return [
+    { type: 'text', text: regrasComuns(c.ficha.lang), cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: fichaDoMorador(c.ficha), cache_control: { type: 'ephemeral' } },
+  ]
+}
+
 export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): ModeloComSinal {
   return async (c, opts) => {
     const signal = c.signal ?? opts?.signal
@@ -83,7 +97,8 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
         ...(cfg.formato === 'texto' ? {} : {
           output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
         }),
-        system: [{ type: 'text', text: sistemaEstavel(c.ficha), cache_control: { type: 'ephemeral' } }],
+        // Dois pontos de cache: o das regras é lido por qualquer morador do mesmo idioma; o da ficha, pelo mesmo morador.
+        system: sistema(c),
         messages: mensagens(c),
       }, signal ? { signal } : undefined)
       const latenciaMs = Date.now() - t0
@@ -101,6 +116,63 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       cfg.registrar({
         npc: c.ficha.id,
         erro: abortado ? 'abortado' : e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        latenciaMs: Date.now() - t0,
+      })
+      return null
+    }
+  }
+}
+
+/** Pedido do assistente que pode ir ao modelo no servidor (`ensaiar` é sempre local/privado). */
+export type PedidoAssistenteLlm = Exclude<PedidoAssistente, { acao: 'ensaiar' }>
+
+/** Contrato da chamada server-side ao LLM para o assistente; `null` aciona fallback local. */
+export type AssistenteModelo = (
+  pedido: PedidoAssistenteLlm,
+) => Promise<{ r: ResultadoAssistente; m: Metricas } | null>
+
+/** Bloco estável do assistente em cache: regras do idioma + instruções da ação. */
+export function sistemaDoAssistente(prompt: PromptAssistente): Anthropic.TextBlockParam[] {
+  return [{ type: 'text', text: prompt.sistema, cache_control: { type: 'ephemeral' } }]
+}
+
+/**
+ * Chamada server-side ao modelo para o assistente (tradutor + 6 ajudas + naturalidade).
+ * Compartilha o teto diário (`podeGastar`/`gastou`) e o log JSONL com a conversa; em falha ou teto devolve `null`
+ * para o servidor cair sem erro em `executarAssistenteLocal`.
+ */
+export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic()): AssistenteModelo {
+  return async (pedido) => {
+    const npcId = pedido.contexto?.ficha?.id ?? pedido.contexto?.npcId ?? ''
+    if (!cfg.podeGastar()) { cfg.registrar({ assistente: pedido.acao, npc: npcId, erro: 'teto-diario' }); return null }
+    const prompt = montarPromptAssistente(pedido)
+    const t0 = Date.now()
+    try {
+      const resp = await client.messages.create({
+        model: cfg.modelo,
+        max_tokens: Math.min(cfg.maxTokens, 900),
+        ...pensamento(cfg),
+        ...(cfg.formato === 'texto' ? {} : {
+          output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: prompt.esquema } },
+        }),
+        system: sistemaDoAssistente(prompt),
+        messages: [{ role: 'user', content: prompt.usuario }],
+      })
+      const latenciaMs = Date.now() - t0
+      const texto = resp.content.map(b => (b.type === 'text' ? b.text : '')).join('')
+      const u = resp.usage
+      const uso = { entrada: u.input_tokens, saida: u.output_tokens, cacheEscrita: u.cache_creation_input_tokens ?? 0, cacheLeitura: u.cache_read_input_tokens ?? 0 }
+      const usd = custo(uso, cfg.precos)
+      cfg.gastou(usd)
+      const r = resp.stop_reason === 'refusal' ? null : lerRespostaAssistente(texto, pedido)
+      cfg.registrar({ assistente: pedido.acao, npc: npcId, modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
+      if (!r) return null
+      return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
+    } catch (e) {
+      cfg.registrar({
+        assistente: pedido.acao,
+        npc: npcId,
+        erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
         latenciaMs: Date.now() - t0,
       })
       return null

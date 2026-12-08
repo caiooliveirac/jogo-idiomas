@@ -305,8 +305,7 @@ export function construirVisaoJogador(g: Game, historico: readonly FalaVisivel[]
   const npcsVisiveis: NpcVisivel[] = []
   for (const n of g.city.npcs) {
     if (!has(s, n.if)) continue
-    // Morador conduzido por atividade: posição viva.
-    const at = npcDeAtividade(g.city, n.id) ? npcPos(g, n.id) : n.at
+    const at = npcPos(g, n.id)
     npcsVisiveis.push({
       id: n.id,
       nome: g.city.speakers[n.who] ?? n.id,
@@ -593,8 +592,7 @@ function outrosNpcsParaEvitar(g: Game, npcAlvoId: string): Vec[] {
   const lista: Vec[] = []
   for (const n of g.city.npcs) {
     if (n.id === npcAlvoId) continue
-    if (npcDeAtividade(g.city, n.id)) lista.push(npcPos(g, n.id))
-    else if (npcIsInteractive(g.city, n)) lista.push(n.at)
+    if (npcDeAtividade(g.city, n.id) || npcIsInteractive(g.city, n)) lista.push(npcPos(g, n.id))
   }
   return lista
 }

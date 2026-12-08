@@ -4,10 +4,8 @@
 // Regra do mapa (vault specs/minimapa.md): morador só aparece depois de conhecido; quem ainda é
 // desconhecido só aparece como "?" nos níveis com seta (tuning.marker).
 import { capituloAtual, has, npcPos, npcStatusAtividade, objectivePos, progressoAtividade, type Game } from './game.ts'
-import { sementeDe } from './comportamento.ts'
 import { vocabToLex } from './vocab.ts'
 import { xpToNext } from './rpg.ts'
-import { ronda } from './ronda.ts'
 import { DIAS } from './relogio.ts'
 import type { FlagCond, NpcDef, Vec } from './types.ts'
 
@@ -45,9 +43,9 @@ export type Onde = (id: string) => Vec | undefined
 
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z)
 
-/** Onde o morador está agora (quem faz ronda anda; a cena usa a mesma conta). */
+/** Onde o morador está agora (rotina viva do núcleo, `npcRotina`; a cena lê a mesma conta). */
 export function posMorador(g: Game, n: NpcDef, onde?: Onde): Vec {
-  return onde?.(n.id) ?? (n.ronda ? ronda(n.ronda, g.state.t + sementeDe(n.id) % 97).pos : n.at)
+  return onde?.(n.id) ?? (g.state.interior ? n.at : npcPos(g, n.id))
 }
 
 const nomeDe = (g: Game, n: NpcDef) => g.city.speakers[n.who] ?? n.id

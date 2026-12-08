@@ -1,10 +1,11 @@
 // Catálogo canônico das vozes da conversa livre por voz (#673/#676): uma voz estável (voice_id) por morador
-// das 5 cidades jogáveis, para o TTS eleven_v4_turbo do servidor. Vive em server/ (zero provedor pago em src/).
+// das cidades jogáveis, para o TTS eleven_v4_turbo do servidor. Vive em server/ (zero provedor pago em src/).
 //
 // Regra de procedência: todo voice_id aqui saiu de um arquivo do repositório, nunca de memória:
 //   - public/voz/manifest/_base.json (vozes dos clipes roteirizados já pagos: hug, yilmaz, lena, passant, kind);
 //   - acervo/legado-idiomas/voz/vozes-candidatas.json (creative_list_voices do jogo antigo, 03–04/12/2026);
-//   - acervo/legado-idiomas/manifesto.json (voice_id dos mp3 pagos do jogo antigo).
+//   - acervo/legado-idiomas/manifesto.json (voice_id dos mp3 pagos do jogo antigo);
+//   - server/vozes.ts (vozes de Dublin selecionadas via creative_list_voices, 08/12/2026).
 // Nada foi ouvido nem conferido ao vivo na API ao montar este arquivo (sem chave no ambiente de 07/12/2026):
 // verificadaV4Turbo e ouvidaHumano começam false. `node scripts/vozes-conversa.mjs --auditar` confere na API
 // e `--amostras` gera as amostras de audição (fora de public/voz/).
@@ -12,7 +13,7 @@
 export const MODELO_TTS_CONVERSA = 'eleven_v4_turbo' as const
 
 /** lang do jogo → language_code do TTS. O árabe egípcio (arz) vai como 'ar': o sotaque vem da voz, não do código. */
-export const LANGUAGE_CODE_TTS: Record<string, string> = { de: 'de', fr: 'fr', ja: 'ja', zh: 'zh', arz: 'ar', ar: 'ar' }
+export const LANGUAGE_CODE_TTS: Record<string, string> = { de: 'de', fr: 'fr', ja: 'ja', zh: 'zh', en: 'en', arz: 'ar', ar: 'ar' }
 
 /** Formato de voice_id da ElevenLabs (20 caracteres alfanuméricos). */
 export const FORMATO_VOICE_ID = /^[A-Za-z0-9]{20}$/
@@ -63,6 +64,7 @@ type Base = Omit<CandidataVoz, 'observacao' | 'verificadaV4Turbo' | 'ouvidaHuman
 const BASE = 'public/voz/manifest/_base.json'
 const CAND = 'acervo/legado-idiomas/voz/vozes-candidatas.json'
 const MANI = 'acervo/legado-idiomas/manifesto.json'
+const VOZES_SRV = 'server/vozes.ts'
 
 const V = {
   // Alemão
@@ -99,6 +101,13 @@ const V = {
   mazen: { voiceId: 'rPNcQ53R703tTmtue1AT', nome: 'Mazen Lawand', genero: 'm', faixaEtaria: 'adulto', idiomaOriginal: 'ar', sotaque: 'árabe (dialeto não declarado; não egípcio confirmado)', fonte: `${CAND} ar.candidates ("Arabic-English Bilingual Voice")` },
   hamid: { voiceId: 'A9ATTqUUQ6GHu0coCz8t', nome: 'Hamid', genero: 'm', faixaEtaria: 'jovem', idiomaOriginal: 'ar', sotaque: 'árabe (provável padrão/MSA de noticiário; não egípcio confirmado)', fonte: `${CAND} ar.candidates ("Young voice male, Perfect for news")` },
   echoaura: { voiceId: 'XTa3iQyMA6f1qrI4F6kZ', nome: 'EchoAura — The arabic Voice of Emotion & Clarity', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'ar', sotaque: 'árabe (dialeto não declarado; não egípcio confirmado)', fonte: `${CAND} ar.candidates ("Arabic warm expressive female voice")` },
+  // Inglês (Irlanda / Dublin)
+  seanDublin: { voiceId: 'dT5SO0OPYGxTs2qJ5Cg2', nome: 'Sean - Irish Narrator (Dublin)', genero: 'm', faixaEtaria: 'maduro', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda, Dublin)', fonte: `${VOZES_SRV} (dublin.ciaran)` },
+  sineadDublin: { voiceId: 'HHgUYJWWgtxj4ev19y6l', nome: 'Sineád - Confident, Irish, warm', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.aoife)` },
+  kateDublin: { voiceId: 'SHER3iLFcTIavdtT5Lbx', nome: 'Kate - Friendly & Bubbly', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.niamh)` },
+  ruthDublin: { voiceId: 'MiL1BpyB6cgn4Az2CPc8', nome: 'Ruth - Warm & Natural', genero: 'f', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.maeve)` },
+  shaunaDublin: { voiceId: 'VB4JW7V2WFSp1tEyWbj5', nome: 'Shauna', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.orla)` },
+  jemmyDublin: { voiceId: 'Yg7BKOYPrU9JNQAHZV3V', nome: 'Jemmy | Gentle Irish Storyteller', genero: 'm', faixaEtaria: 'idoso', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.seamus)` },
 } satisfies Record<string, Base>
 
 function c(base: Base, observacao: string, extra: Partial<CandidataVoz> = {}): CandidataVoz {
@@ -304,6 +313,38 @@ export const CATALOGO_VOZES: Record<string, Record<string, RegistroVozNpc>> = {
       fraseTestePt: 'Tome este remédio depois de comer, duas vezes por dia. E se ainda estiver mal, volte à farmácia.',
       candidatas: [c(V.mazen, 'Provisória: mesma voz do ʿAmm Sayyid.', egito)],
       status: 'pendente_sotaque_local', pendencia: PENDENCIA_CAIRO_EGIPCIO, notas: 'Precisa de voz masculina egípcia madura, distinta do Sayyid.' }),
+  },
+  dublin: {
+    ciaran: reg({ cidade: 'dublin', npc: 'ciaran', nomeNpc: 'Ciarán Byrne', lang: 'en', personaAlvo: 'homem maduro, funcionário calmo e exato de Connolly Station',
+      fraseTeste: 'Welcome to Connolly Station. Platform two is right ahead, no bother at all.',
+      fraseTestePt: 'Bem-vindo à Connolly Station. A plataforma dois é logo à frente, sem problema algum.',
+      candidatas: [c(V.seanDublin, 'Narrador irlandês de Dublin; calmo e exato para o balcão de informações.')],
+      status: 'candidata_inicial', notas: 'Escolhida pelos rótulos irlandeses da biblioteca; ouvir no v4 Turbo.' }),
+    aoife: reg({ cidade: 'dublin', npc: 'aoife', nomeNpc: 'Aoife Doyle', lang: 'en', personaAlvo: 'mulher adulta, dona calorosa da The Liffey Lantern à beira do Liffey',
+      fraseTeste: 'Grand to see you at the Liffey Lantern! Would you like a lovely cup of tea?',
+      fraseTestePt: 'Ótimo te ver na Liffey Lantern! Aceita uma xícara de chá quentinha?',
+      candidatas: [c(V.sineadDublin, 'Voz irlandesa calorosa e confiante; coerente com a dona do pub-café.')],
+      status: 'candidata_inicial', notas: '' }),
+    niamh: reg({ cidade: 'dublin', npc: 'niamh', nomeNpc: 'Niamh Gallagher', lang: 'en', personaAlvo: 'mulher adulta, feirante animada e falante da Moore Street Market',
+      fraseTeste: 'Fresh soda bread on Moore Street, three euro! Anything else today, love?',
+      fraseTestePt: 'Pão de soda fresquinho na Moore Street, três euros! Mais alguma coisa hoje, querido?',
+      candidatas: [c(V.kateDublin, 'Voz irlandesa amigável e animada; combina com a banca de rua.')],
+      status: 'candidata_inicial', notas: '' }),
+    maeve: reg({ cidade: 'dublin', npc: 'maeve', nomeNpc: 'Maeve O’Sullivan', lang: 'en', personaAlvo: 'moça jovem, estudante do Trinity College e guia na Old Library',
+      fraseTeste: 'Have you seen the Book of Kells at Trinity College? The Old Library is brilliant.',
+      fraseTestePt: 'Você já viu o Book of Kells no Trinity College? A Old Library é incrível.',
+      candidatas: [c(V.ruthDublin, 'Voz irlandesa calorosa e natural; tom claro e didático de guia.')],
+      status: 'candidata_inicial', notas: '' }),
+    orla: reg({ cidade: 'dublin', npc: 'orla', nomeNpc: 'Orla Brennan', lang: 'en', personaAlvo: 'mulher adulta, dona de banca de antiguidades no George’s Street Arcade',
+      fraseTeste: 'This old map of Dublin in George’s Street Arcade is from 1950, five euro.',
+      fraseTestePt: 'Este mapa antigo de Dublin no George’s Street Arcade é de 1950, cinco euros.',
+      candidatas: [c(V.shaunaDublin, 'Voz irlandesa distinta para a contadora de histórias do Arcade.')],
+      status: 'candidata_inicial', notas: '' }),
+    seamus: reg({ cidade: 'dublin', npc: 'seamus', nomeNpc: 'Séamus Kelly', lang: 'en', personaAlvo: 'homem idoso, livreiro aposentado calmo de Merrion Square',
+      fraseTeste: 'Merrion Square, number one: Oscar Wilde lived there. A quiet cup of tea, indeed?',
+      fraseTestePt: 'Merrion Square, número um: Oscar Wilde morou ali. Uma xícara tranquila de chá, não?',
+      candidatas: [c(V.jemmyDublin, 'Contador de histórias irlandês sereno; combina com o livreiro aposentado.')],
+      status: 'candidata_inicial', notas: '' }),
   },
 }
 

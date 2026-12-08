@@ -49,7 +49,18 @@ export function botTick(g: Game, opt: BotOptions = {}) {
   if (s.phase !== 'explorar') return
   if (!a || !f) {
     const p = objectivePos(g)
-    if (p && (!s.target || dist(s.target, p) > 0.5)) setTarget(g, p)
+    // O objetivo é o morador com quem acabou de encerrar (capítulo seguinte do mesmo morador, ex.: a sessão
+    // do Declan em Dublin): como um jogador, afasta-se um pouco para a conversa poder abrir de novo.
+    if (p && s.closedNear && dist(p, npcPos(g, s.closedNear)) < 0.5) {
+      const longe = { x: p.x + 4, z: p.z + 4 }
+      const dest = s.route.at(-1) ?? s.target
+      if (!dest || dist(dest, longe) > 0.5) walkTo(g, longe)
+      return
+    }
+    if (!p) return
+    // Rota pedestre (como o toque humano): em linha reta o robô empaca em rio e muro (ex.: o Liffey em Dublin).
+    const dest = s.route.at(-1) ?? s.target
+    if (!dest || dist(dest, p) > 0.5) walkTo(g, p)
     return
   }
   const npc = npcPos(g, a.npcId)

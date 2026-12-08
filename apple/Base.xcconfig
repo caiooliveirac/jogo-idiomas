@@ -1,0 +1,9 @@
+// Configurações base compartilhadas entre JogoIdiomasMac e JogoIdiomasIOS.
+// Para assinatura pessoal local e Service Token do Cloudflare Access, copie
+// Local.xcconfig.example para Local.xcconfig (ignorado pelo git) e preencha apenas na sua máquina.
+BUNDLE_ID_PREFIX = br.com.mnrs.idiomas.jogo
+DEVELOPMENT_TEAM =
+JOGO_ACCESS_CLIENT_ID =
+JOGO_ACCESS_CLIENT_SECRET =
+
+#include? "Local.xcconfig"

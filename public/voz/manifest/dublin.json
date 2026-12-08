@@ -1,0 +1,3834 @@
+{
+  "clips": [
+    {
+      "id": "ciaran-msxv7t",
+      "file": "ciaran-msxv7t.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Welcome to Connolly Station.",
+      "pt": "Olá! Bem-vindo(a) à estação Connolly."
+    },
+    {
+      "id": "ciaran-fmliwz",
+      "file": "ciaran-fmliwz.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Look, a bag on platform two.",
+      "pt": "Olha, uma mala na plataforma dois."
+    },
+    {
+      "id": "ciaran-1te61x",
+      "file": "ciaran-1te61x.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No. The train is gone. The bag is here.",
+      "pt": "Não, não. O trem já foi. A mala está aqui."
+    },
+    {
+      "id": "ciaran-85a64n",
+      "file": "ciaran-85a64n.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Read the tag with me.",
+      "pt": "Ótimo! Leia a etiqueta comigo."
+    },
+    {
+      "id": "ciaran-18wgmfz",
+      "file": "ciaran-18wgmfz.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Green bag. E. D. Train from Belfast, 10:15.",
+      "pt": "Mala verde. E. D. Trem de Belfast, 10:15."
+    },
+    {
+      "id": "ciaran-1vhisqi",
+      "file": "ciaran-1vhisqi.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "And a receipt from Moore Street market.",
+      "pt": "E um recibo do mercado da Moore Street."
+    },
+    {
+      "id": "ciaran-kcnxfd",
+      "file": "ciaran-kcnxfd.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Find the owner, or Lost and Found?",
+      "pt": "Achar o dono, ou Achados e Perdidos?"
+    },
+    {
+      "id": "ciaran-vy1lt1",
+      "file": "ciaran-vy1lt1.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, a green bag. From Belfast.",
+      "pt": "Não, uma mala verde. De Belfast."
+    },
+    {
+      "id": "ciaran-8kp0qo",
+      "file": "ciaran-8kp0qo.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Ask at the bridge, the pub or Trinity.",
+      "pt": "Ótimo! Pergunte na ponte, no pub ou no Trinity."
+    },
+    {
+      "id": "ciaran-103lufv",
+      "file": "ciaran-103lufv.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "OK. Lost and Found is behind the ticket office.",
+      "pt": "Certo. Os Achados e Perdidos ficam atrás da bilheteria."
+    },
+    {
+      "id": "ciaran-p6mi5y",
+      "file": "ciaran-p6mi5y.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Your name, please?",
+      "pt": "Seu nome, por favor?"
+    },
+    {
+      "id": "ciaran-1ro8ejr",
+      "file": "ciaran-1ro8ejr.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no! Your name. My name is Ciarán.",
+      "pt": "Ha, não! Seu nome. Meu nome é Ciarán."
+    },
+    {
+      "id": "ciaran-1wttq2d",
+      "file": "ciaran-1wttq2d.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Here is your receipt.",
+      "pt": "Muitíssimo obrigado! Aqui está o seu protocolo."
+    },
+    {
+      "id": "ciaran-1kdtzp7",
+      "file": "ciaran-1kdtzp7.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Any news about the bag?",
+      "pt": "Alguma notícia da mala?"
+    },
+    {
+      "id": "ciaran-1hlhf1k",
+      "file": "ciaran-1hlhf1k.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Where is the owner? Cross the bridge!",
+      "pt": "Onde está o dono? Atravesse a ponte!"
+    },
+    {
+      "id": "ciaran-12rhsub",
+      "file": "ciaran-12rhsub.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Good luck!",
+      "pt": "Ótimo! Boa sorte!"
+    },
+    {
+      "id": "ciaran-12s1t49",
+      "file": "ciaran-12s1t49.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You found the owner! Eoin told me.",
+      "pt": "Você achou o dono! O Eoin me contou."
+    },
+    {
+      "id": "ciaran-i2e9u9",
+      "file": "ciaran-i2e9u9.mp3",
+      "voice": "ciaran",
+      "scene": "A1 ciaran_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Fair play! Your train is on platform two.",
+      "pt": "Mandou bem! O seu trem é na plataforma dois."
+    },
+    {
+      "id": "siobhan-113losz",
+      "file": "siobhan-113losz.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A green bag? I saw a man.",
+      "pt": "Uma mala verde? Eu vi um homem."
+    },
+    {
+      "id": "siobhan-13b8rea",
+      "file": "siobhan-13b8rea.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "His name is Eoin. He works in Merrion Square.",
+      "pt": "O nome dele é Eoin. Ele trabalha em Merrion Square."
+    },
+    {
+      "id": "siobhan-c0yz78",
+      "file": "siobhan-c0yz78.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, green! E. D., Eoin Duffy.",
+      "pt": "Não, verde! E. D., Eoin Duffy."
+    },
+    {
+      "id": "aoife-1irhg22",
+      "file": "aoife-1irhg22.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A receipt from Moore Street? Let me see.",
+      "pt": "Um recibo da Moore Street? Deixa eu ver."
+    },
+    {
+      "id": "aoife-mgeru2",
+      "file": "aoife-mgeru2.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eoin buys bread there. E. D., Eoin Duffy!",
+      "pt": "O Eoin compra pão lá. E. D., Eoin Duffy!"
+    },
+    {
+      "id": "aoife-1wt6ate",
+      "file": "aoife-1wt6ate.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no! My bag is here.",
+      "pt": "Ha, não! A minha mala está aqui."
+    },
+    {
+      "id": "maeve-l38ymn",
+      "file": "maeve-l38ymn.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "E. D.? Eoin Duffy! He is in my class.",
+      "pt": "E. D.? Eoin Duffy! Ele é da minha turma."
+    },
+    {
+      "id": "maeve-727da1",
+      "file": "maeve-727da1.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "He takes the 10:15 train from Belfast.",
+      "pt": "Ele pega o trem das 10:15 de Belfast."
+    },
+    {
+      "id": "maeve-1afaq6s",
+      "file": "maeve-1afaq6s.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, at 10:15. In the morning.",
+      "pt": "Não, às 10:15. De manhã."
+    },
+    {
+      "id": "eoin-1fu4c0r",
+      "file": "eoin-1fu4c0r.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I lost my bag. A green bag.",
+      "pt": "Oi! Eu perdi a minha mala. Uma mala verde."
+    },
+    {
+      "id": "eoin-f0s2xw",
+      "file": "eoin-f0s2xw.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Is it at the station?",
+      "pt": "Ela está na estação?"
+    },
+    {
+      "id": "eoin-kscma0",
+      "file": "eoin-kscma0.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, green! Green bag.",
+      "pt": "Não, verde! Mala verde."
+    },
+    {
+      "id": "eoin-s99o1f",
+      "file": "eoin-s99o1f.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Ask Ciarán, platform two.",
+      "pt": "Muitíssimo obrigado! Pergunte ao Ciarán, plataforma dois."
+    },
+    {
+      "id": "eoin-1ulsgs9",
+      "file": "eoin-1ulsgs9.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You have a bag? Is it my bag?",
+      "pt": "Você está com uma mala? É a minha mala?"
+    },
+    {
+      "id": "eoin-14s405k",
+      "file": "eoin-14s405k.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No… my bag is green. 10:15, from Belfast.",
+      "pt": "Não… a minha mala é verde. 10:15, de Belfast."
+    },
+    {
+      "id": "eoin-ku77jk",
+      "file": "eoin-ku77jk.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "My bag! Thanks a million!",
+      "pt": "A minha mala! Muitíssimo obrigado!"
+    },
+    {
+      "id": "eoin-3jnkxh",
+      "file": "eoin-3jnkxh.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here, a note for you.",
+      "pt": "Tome, um bilhete para você."
+    },
+    {
+      "id": "eoin-19v9xwp",
+      "file": "eoin-19v9xwp.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_retirou",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I got my bag! Ciarán told me.",
+      "pt": "Peguei a minha mala! O Ciarán me contou."
+    },
+    {
+      "id": "eoin-p0l5dw",
+      "file": "eoin-p0l5dw.mp3",
+      "voice": "eoin",
+      "scene": "A1 eoin_retirou",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes! Thanks a million.",
+      "pt": "Sim! Muitíssimo obrigado."
+    },
+    {
+      "id": "aoife-nyqgj5",
+      "file": "aoife-nyqgj5.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! Welcome to the Liffey Lantern. Tea?",
+      "pt": "Oi! Bem-vindo(a) ao Liffey Lantern. Chá?"
+    },
+    {
+      "id": "aoife-1p0csva",
+      "file": "aoife-1p0csva.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "On Friday we have a dinner. Help me?",
+      "pt": "Na sexta temos um jantar. Me ajuda?"
+    },
+    {
+      "id": "aoife-1lzo47p",
+      "file": "aoife-1lzo47p.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here is ten euro.",
+      "pt": "Aqui estão dez euros."
+    },
+    {
+      "id": "aoife-xqco23",
+      "file": "aoife-xqco23.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Two fifty. Here you go!",
+      "pt": "Dois e cinquenta. Aqui está!"
+    },
+    {
+      "id": "aoife-fgkrmw",
+      "file": "aoife-fgkrmw.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eight fifty. Enjoy!",
+      "pt": "Oito e cinquenta. Bom apetite!"
+    },
+    {
+      "id": "aoife-qrwayf",
+      "file": "aoife-qrwayf.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, on Friday! Go to the market first.",
+      "pt": "Não, na sexta! Vá ao mercado primeiro."
+    },
+    {
+      "id": "aoife-1u7d2km",
+      "file": "aoife-1u7d2km.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Moore Street is north of the river.",
+      "pt": "Ótimo! A Moore Street fica ao norte do rio."
+    },
+    {
+      "id": "aoife-67jkkr",
+      "file": "aoife-67jkkr.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Bread and veg! Grand! Dinner is ready.",
+      "pt": "Pão e legumes! Ótimo! O jantar está pronto."
+    },
+    {
+      "id": "aoife-94ymlj",
+      "file": "aoife-94ymlj.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Sit down!",
+      "pt": "Muitíssimo obrigado(a)! Sente-se!"
+    },
+    {
+      "id": "aoife-fwzfez",
+      "file": "aoife-fwzfez.mp3",
+      "voice": "aoife",
+      "scene": "A1 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No problem! The market is open.",
+      "pt": "Sem problema! O mercado está aberto."
+    },
+    {
+      "id": "niamh-1swudba",
+      "file": "niamh-1swudba.mp3",
+      "voice": "niamh",
+      "scene": "A1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Soda bread! Fresh soda bread! Three euro!",
+      "pt": "Soda bread! Soda bread fresquinho! Três euros!"
+    },
+    {
+      "id": "niamh-a6yn3t",
+      "file": "niamh-a6yn3t.mp3",
+      "voice": "niamh",
+      "scene": "A1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Pádraig has the veg. Next to me.",
+      "pt": "O Pádraig tem os legumes. Do meu lado."
+    },
+    {
+      "id": "niamh-ol20st",
+      "file": "niamh-ol20st.mp3",
+      "voice": "niamh",
+      "scene": "A1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ten? That’s thirty euro! One loaf.",
+      "pt": "Dez? Isso dá trinta euros! Um pão."
+    },
+    {
+      "id": "niamh-xhf00f",
+      "file": "niamh-xhf00f.mp3",
+      "voice": "niamh",
+      "scene": "A1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Three euro. Thanks, love!",
+      "pt": "Três euros. Obrigada, querido(a)!"
+    },
+    {
+      "id": "niamh-1nqz6uw",
+      "file": "niamh-1nqz6uw.mp3",
+      "voice": "niamh",
+      "scene": "A1 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came back! Grand!",
+      "pt": "Você voltou! Que bom!"
+    },
+    {
+      "id": "niamh-10j7ayx",
+      "file": "niamh-10j7ayx.mp3",
+      "voice": "niamh",
+      "scene": "A1 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ah, ask nicely, love!",
+      "pt": "Ah, pede com jeito, querido(a)!"
+    },
+    {
+      "id": "niamh-kkpr3l",
+      "file": "niamh-kkpr3l.mp3",
+      "voice": "niamh",
+      "scene": "A1 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "For you, two fifty now!",
+      "pt": "Para você, dois e cinquenta agora!"
+    },
+    {
+      "id": "padraig-19vmtay",
+      "file": "padraig-19vmtay.mp3",
+      "voice": "padraig",
+      "scene": "A1 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Veg for a stew! Four fifty!",
+      "pt": "Legumes para ensopado! Quatro e cinquenta!"
+    },
+    {
+      "id": "padraig-174gbzh",
+      "file": "padraig-174gbzh.mp3",
+      "voice": "padraig",
+      "scene": "A1 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s too much! One bag?",
+      "pt": "Isso é demais! Um saco?"
+    },
+    {
+      "id": "padraig-12nqai5",
+      "file": "padraig-12nqai5.mp3",
+      "voice": "padraig",
+      "scene": "A1 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Four fifty today. Next time, four!",
+      "pt": "Quatro e cinquenta hoje. Na próxima, quatro!"
+    },
+    {
+      "id": "seamus-lffbz6",
+      "file": "seamus-lffbz6.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Bread and veg? Dinner here, with tea!",
+      "pt": "Pão e legumes? Jantar aqui, com chá!"
+    },
+    {
+      "id": "seamus-135gx95",
+      "file": "seamus-135gx95.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Sit down!",
+      "pt": "Muitíssimo obrigado(a)! Sente-se!"
+    },
+    {
+      "id": "seamus-157rqd9",
+      "file": "seamus-157rqd9.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No problem! The market is open.",
+      "pt": "Sem problema! O mercado está aberto."
+    },
+    {
+      "id": "declan-vi6ywk",
+      "file": "declan-vi6ywk.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I play music. Do you like folk?",
+      "pt": "Oi! Eu toco música. Você gosta de folk?"
+    },
+    {
+      "id": "declan-pyrg6v",
+      "file": "declan-pyrg6v.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A slow air or a jig?",
+      "pt": "Um slow air ou um jig?"
+    },
+    {
+      "id": "declan-jflnvx",
+      "file": "declan-jflnvx.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, tonight! At eight.",
+      "pt": "Não, hoje à noite! Às oito."
+    },
+    {
+      "id": "declan-qvkjve",
+      "file": "declan-qvkjve.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Lovely! Tonight, at the Liffey Lantern.",
+      "pt": "Que lindo! Hoje à noite, no Liffey Lantern."
+    },
+    {
+      "id": "declan-1g98fq4",
+      "file": "declan-1g98fq4.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Great! Tonight, at the Liffey Lantern.",
+      "pt": "Ótimo! Hoje à noite, no Liffey Lantern."
+    },
+    {
+      "id": "declan-dfww5r",
+      "file": "declan-dfww5r.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came! Your slow air!",
+      "pt": "Você veio! O seu slow air!"
+    },
+    {
+      "id": "declan-10crnzc",
+      "file": "declan-10crnzc.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came! Your jig!",
+      "pt": "Você veio! O seu jig!"
+    },
+    {
+      "id": "aisling-6trni6",
+      "file": "aisling-6trni6.mp3",
+      "voice": "aisling",
+      "scene": "A1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "And I sing too!",
+      "pt": "E eu canto também!"
+    },
+    {
+      "id": "declan-h13uor",
+      "file": "declan-h13uor.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Your tune! Listen.",
+      "pt": "A sua música! Escuta."
+    },
+    {
+      "id": "declan-121eruz",
+      "file": "declan-121eruz.mp3",
+      "voice": "declan",
+      "scene": "A1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here, the tune for you.",
+      "pt": "Tome, a música para você."
+    },
+    {
+      "id": "aisling-d3dpg1",
+      "file": "aisling-d3dpg1.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I sing on Grafton Street.",
+      "pt": "Oi! Eu canto na Grafton Street."
+    },
+    {
+      "id": "aisling-1s75tlt",
+      "file": "aisling-1s75tlt.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You know Declan? The session is tonight!",
+      "pt": "Você conhece o Declan? A sessão é hoje à noite!"
+    },
+    {
+      "id": "aisling-vb39nn",
+      "file": "aisling-vb39nn.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Do you like music?",
+      "pt": "Você gosta de música?"
+    },
+    {
+      "id": "aisling-jaya6t",
+      "file": "aisling-jaya6t.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha! No. I sing here.",
+      "pt": "Ha! Não. Eu canto aqui."
+    },
+    {
+      "id": "aisling-dg4gwu",
+      "file": "aisling-dg4gwu.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! I’ll be there.",
+      "pt": "Ótimo! Eu vou estar lá."
+    },
+    {
+      "id": "aisling-317qqr",
+      "file": "aisling-317qqr.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Go to Temple Bar! Declan plays tunes.",
+      "pt": "Vá a Temple Bar! O Declan toca músicas."
+    },
+    {
+      "id": "orla-ezixrb",
+      "file": "orla-ezixrb.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Look, an old locket.",
+      "pt": "Olá! Olha, um medalhão antigo."
+    },
+    {
+      "id": "orla-11rmtzj",
+      "file": "orla-11rmtzj.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A tourist said: Michael Collins! Is it true?",
+      "pt": "Um turista disse: Michael Collins! É verdade?"
+    },
+    {
+      "id": "orla-1cu8pat",
+      "file": "orla-1cu8pat.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hmm, a tourist is not a fact!",
+      "pt": "Hmm, turista não é fato!"
+    },
+    {
+      "id": "orla-lgqb08",
+      "file": "orla-lgqb08.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Five euro. Here you go!",
+      "pt": "Cinco euros. Aqui está!"
+    },
+    {
+      "id": "orla-4gathu",
+      "file": "orla-4gathu.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Come back with a fact.",
+      "pt": "Ótimo! Volte com um fato."
+    },
+    {
+      "id": "maeve-ojs21w",
+      "file": "maeve-ojs21w.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A locket? Let me look. It says Dublin, 1894.",
+      "pt": "Um medalhão? Deixa eu ver. Diz Dublin, 1894."
+    },
+    {
+      "id": "maeve-u5c55d",
+      "file": "maeve-u5c55d.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Your Trinity pass helps! Old books, true facts.",
+      "pt": "O seu passe do Trinity ajuda! Livros velhos, fatos."
+    },
+    {
+      "id": "maeve-1d1m0fv",
+      "file": "maeve-1d1m0fv.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! A rumour. In 1890, Collins was a baby.",
+      "pt": "Não! Boato. Em 1890, o Collins era um bebê."
+    },
+    {
+      "id": "seamus-1xzcd4r",
+      "file": "seamus-1xzcd4r.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That locket? It was Mrs Byrne’s. Number 18.",
+      "pt": "Esse medalhão? Era da Sra. Byrne. Número 18."
+    },
+    {
+      "id": "seamus-nlb2or",
+      "file": "seamus-nlb2or.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! A rumour. In 1890, Collins was a baby.",
+      "pt": "Não! Boato. Em 1890, o Collins era um bebê."
+    },
+    {
+      "id": "orla-33uktn",
+      "file": "orla-33uktn.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "So? Is it true? Collins?",
+      "pt": "E então? É verdade? Collins?"
+    },
+    {
+      "id": "orla-1t83z0j",
+      "file": "orla-1t83z0j.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hmm, is that a fact? Ask again.",
+      "pt": "Hmm, isso é fato? Pergunte de novo."
+    },
+    {
+      "id": "orla-7tbll1",
+      "file": "orla-7tbll1.mp3",
+      "voice": "orla",
+      "scene": "A1 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A fact! Thanks. One euro off, always.",
+      "pt": "Um fato! Obrigada. Um euro a menos, sempre."
+    },
+    {
+      "id": "maeve-1kiouwu",
+      "file": "maeve-1kiouwu.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I’m Maeve. Look at the door!",
+      "pt": "Oi! Sou a Maeve. Olhe a porta!"
+    },
+    {
+      "id": "maeve-10ut09z",
+      "file": "maeve-10ut09z.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "TALK: Book of Kells. Thursday, 4 pm. Free.",
+      "pt": "PALESTRA: Book of Kells. Quinta, 16h. Grátis."
+    },
+    {
+      "id": "maeve-6e2wzi",
+      "file": "maeve-6e2wzi.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The notice is on the door. When is it?",
+      "pt": "O aviso está na porta. Quando é a palestra?"
+    },
+    {
+      "id": "maeve-dhxrl9",
+      "file": "maeve-dhxrl9.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, read again: Thursday, 4 pm.",
+      "pt": "Não, leia de novo: quinta, 16h."
+    },
+    {
+      "id": "maeve-d3nh6w",
+      "file": "maeve-d3nh6w.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The Book of Kells is very old.",
+      "pt": "O Book of Kells é muito antigo."
+    },
+    {
+      "id": "maeve-15zq9u2",
+      "file": "maeve-15zq9u2.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A tourist said: one monk, one night! True?",
+      "pt": "Um turista disse: um monge, uma noite! Verdade?"
+    },
+    {
+      "id": "maeve-1ngdxc1",
+      "file": "maeve-1ngdxc1.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! Many monks, many years.",
+      "pt": "Não! Muitos monges, muitos anos."
+    },
+    {
+      "id": "maeve-it4kbe",
+      "file": "maeve-it4kbe.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Right! Here is a pass for the talk.",
+      "pt": "Isso! Aqui está um passe para a palestra."
+    },
+    {
+      "id": "maeve-1v33sz",
+      "file": "maeve-1v33sz.mp3",
+      "voice": "maeve",
+      "scene": "A1 maeve_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eoin got his bag! He was so happy.",
+      "pt": "O Eoin pegou a mala! Ficou tão feliz."
+    },
+    {
+      "id": "fiona-195ex3c",
+      "file": "fiona-195ex3c.mp3",
+      "voice": "fiona",
+      "scene": "A1 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! My dog Biscuit lost his collar.",
+      "pt": "Oi! O meu cachorro Biscuit perdeu a coleira."
+    },
+    {
+      "id": "fiona-uuds81",
+      "file": "fiona-uuds81.mp3",
+      "voice": "fiona",
+      "scene": "A1 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A red collar. Small. Can you help?",
+      "pt": "Uma coleira vermelha. Pequena. Pode ajudar?"
+    },
+    {
+      "id": "fiona-e73ccl",
+      "file": "fiona-e73ccl.mp3",
+      "voice": "fiona",
+      "scene": "A1 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, a red collar!",
+      "pt": "Não, uma coleira vermelha!"
+    },
+    {
+      "id": "ronan-6cfutb",
+      "file": "ronan-6cfutb.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! This is the lake. Look at the ducks.",
+      "pt": "Olá! Este é o lago. Olha os patos."
+    },
+    {
+      "id": "ronan-96nllv",
+      "file": "ronan-96nllv.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Red collar? Behind the bench, next to the lake.",
+      "pt": "Uma coleira vermelha? Atrás do banco, ao lado do lago."
+    },
+    {
+      "id": "ronan-e7ftro",
+      "file": "ronan-e7ftro.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The park is open. Enjoy!",
+      "pt": "O parque está aberto. Aproveite!"
+    },
+    {
+      "id": "ronan-19d9qvm",
+      "file": "ronan-19d9qvm.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! Behind the bench. Next to the lake.",
+      "pt": "Não! Atrás do banco. Ao lado do lago."
+    },
+    {
+      "id": "fiona-1k2ltpq",
+      "file": "fiona-1k2ltpq.mp3",
+      "voice": "fiona",
+      "scene": "A1 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Any news? Where is the collar?",
+      "pt": "Alguma novidade? Onde está a coleira?"
+    },
+    {
+      "id": "fiona-1qrc453",
+      "file": "fiona-1qrc453.mp3",
+      "voice": "fiona",
+      "scene": "A1 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "In the tree? No, Biscuit is a dog!",
+      "pt": "Na árvore? Não, o Biscuit é cachorro!"
+    },
+    {
+      "id": "fiona-957pdg",
+      "file": "fiona-957pdg.mp3",
+      "voice": "fiona",
+      "scene": "A1 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes! Here it is! Thank you!",
+      "pt": "Isso! Aqui está! Obrigada!"
+    },
+    {
+      "id": "seamus-13otcwv",
+      "file": "seamus-13otcwv.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Books, tea, postcards.",
+      "pt": "Olá! Livros, chá, cartões-postais."
+    },
+    {
+      "id": "seamus-mw3epr",
+      "file": "seamus-mw3epr.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Can you take a note? Number 18, blue door.",
+      "pt": "Pode levar um bilhete? Número 18, porta azul."
+    },
+    {
+      "id": "seamus-pekudq",
+      "file": "seamus-pekudq.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Two euro. Thank you!",
+      "pt": "Dois euros. Obrigado!"
+    },
+    {
+      "id": "seamus-1hwbq3g",
+      "file": "seamus-1hwbq3g.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Four euro. Very good guide!",
+      "pt": "Quatro euros. Guia muito bom!"
+    },
+    {
+      "id": "seamus-qmgxlb",
+      "file": "seamus-qmgxlb.mp3",
+      "voice": "seamus",
+      "scene": "A1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, blue! Number 18.",
+      "pt": "Não, azul! Número 18."
+    },
+    {
+      "id": "merrion-1afxg64",
+      "file": "merrion-1afxg64.mp3",
+      "voice": "merrion",
+      "scene": "A1 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "16: red door. 18: blue door. 20: yellow door.",
+      "pt": "16: porta vermelha. 18: porta azul. 20: porta amarela."
+    },
+    {
+      "id": "merrion-hzisj8",
+      "file": "merrion-hzisj8.mp3",
+      "voice": "merrion",
+      "scene": "A1 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Number 16. Not Mrs Byrne.",
+      "pt": "Número 16. Não é a Sra. Byrne."
+    },
+    {
+      "id": "merrion-opfqk9",
+      "file": "merrion-opfqk9.mp3",
+      "voice": "merrion",
+      "scene": "A1 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Mrs Byrne opens the blue door. Thanks!",
+      "pt": "A Sra. Byrne abre a porta azul. Obrigada!"
+    },
+    {
+      "id": "colin-1epir83",
+      "file": "colin-1epir83.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I ride my bike on the quays.",
+      "pt": "Oi! Eu ando de bicicleta pelas quays."
+    },
+    {
+      "id": "colin-qnqq13",
+      "file": "colin-qnqq13.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Where are you going?",
+      "pt": "Para onde você vai?"
+    },
+    {
+      "id": "colin-1u9nr0m",
+      "file": "colin-1u9nr0m.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha! You mean: where is the bridge?",
+      "pt": "Ha! Você quer dizer: onde fica a ponte?"
+    },
+    {
+      "id": "colin-12kymhf",
+      "file": "colin-12kymhf.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Go straight. Turn left at the bridge.",
+      "pt": "Siga reto pelas quays. Vire à esquerda na ponte."
+    },
+    {
+      "id": "colin-12mkhil",
+      "file": "colin-12mkhil.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You took the note to my gran! Thanks!",
+      "pt": "Você levou o bilhete para a minha avó! Obrigado!"
+    },
+    {
+      "id": "colin-13mwcp7",
+      "file": "colin-13mwcp7.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I work at Connolly. A free train for you!",
+      "pt": "Eu trabalho em Connolly. Um trem grátis para você!"
+    },
+    {
+      "id": "colin-z7dchb",
+      "file": "colin-z7dchb.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no! A train. At Connolly.",
+      "pt": "Ha, não! Um trem. Em Connolly."
+    },
+    {
+      "id": "siobhan-1vqj1na",
+      "file": "siobhan-1vqj1na.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! This is the Ha’penny Bridge.",
+      "pt": "Olá! Esta é a Ha’penny Bridge."
+    },
+    {
+      "id": "siobhan-3w0s7p",
+      "file": "siobhan-3w0s7p.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "People paid half a penny. True!",
+      "pt": "As pessoas pagavam meio penny. Verdade!"
+    },
+    {
+      "id": "siobhan-1mryzs6",
+      "file": "siobhan-1mryzs6.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, old! 1816.",
+      "pt": "Não, antiga! 1816."
+    },
+    {
+      "id": "siobhan-dq14ue",
+      "file": "siobhan-dq14ue.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Cross the bridge. Temple Bar is there!",
+      "pt": "Atravesse a ponte. Temple Bar é ali!"
+    },
+    {
+      "id": "ciaran-90z781",
+      "file": "ciaran-90z781.mp3",
+      "voice": "ciaran",
+      "scene": "A1 wie_bitte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Sorry? Say that again, please.",
+      "pt": "Desculpe? Pode repetir?"
+    },
+    {
+      "id": "ciaran-5vo5vb",
+      "file": "ciaran-5vo5vb.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello there, welcome to Connolly! Is this your first time in Dublin?",
+      "pt": "Olá, bem-vindo(a) a Connolly! É a sua primeira vez em Dublin?"
+    },
+    {
+      "id": "ciaran-exn36k",
+      "file": "ciaran-exn36k.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Look, someone left a bag on platform two. The train is gone.",
+      "pt": "Olha, alguém deixou uma mala na plataforma dois. O trem já foi."
+    },
+    {
+      "id": "ciaran-7msqa9",
+      "file": "ciaran-7msqa9.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, the train is gone. But the bag is still here. Can you help?",
+      "pt": "Não, o trem já foi. Mas a mala ainda está aqui. Pode ajudar?"
+    },
+    {
+      "id": "ciaran-1drgkvw",
+      "file": "ciaran-1drgkvw.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand, thanks a million. Read the tag with me.",
+      "pt": "Ótimo, muito obrigado. Leia a etiqueta comigo."
+    },
+    {
+      "id": "ciaran-4u9xo2",
+      "file": "ciaran-4u9xo2.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A green bag. Name: E. D. Train from Belfast at 10:15.",
+      "pt": "Uma mala verde. Nome: E. D. Trem de Belfast às 10:15."
+    },
+    {
+      "id": "ciaran-1c4yya0",
+      "file": "ciaran-1c4yya0.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "And there’s a receipt inside, from Moore Street market.",
+      "pt": "E tem um recibo dentro, do mercado da Moore Street."
+    },
+    {
+      "id": "ciaran-144e6ex",
+      "file": "ciaran-144e6ex.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "We can find the owner, or take it to Lost and Found.",
+      "pt": "Podemos achar o dono, ou levar aos Achados e Perdidos."
+    },
+    {
+      "id": "ciaran-5h3bt6",
+      "file": "ciaran-5h3bt6.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, it’s a green bag. The train was from Belfast.",
+      "pt": "Não, é uma mala verde. O trem era de Belfast."
+    },
+    {
+      "id": "ciaran-1n79poe",
+      "file": "ciaran-1n79poe.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Ask Siobhán on the bridge, Aoife at the pub, or Maeve at Trinity.",
+      "pt": "Ótimo! Pergunte à Siobhán na ponte, à Aoife no pub ou à Maeve no Trinity."
+    },
+    {
+      "id": "ciaran-1hlvsht",
+      "file": "ciaran-1hlvsht.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No problem. Lost and Found is behind the ticket office. Can I have your name?",
+      "pt": "Sem problema. Os Achados e Perdidos ficam atrás da bilheteria. Pode me dar o seu nome?"
+    },
+    {
+      "id": "ciaran-301s4u",
+      "file": "ciaran-301s4u.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "And where are you staying?",
+      "pt": "E onde você está hospedado(a)?"
+    },
+    {
+      "id": "ciaran-n4b08y",
+      "file": "ciaran-n4b08y.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, I know the train! I need your name. My name is Ciarán.",
+      "pt": "Ha, o trem eu sei! Preciso do seu nome. Meu nome é Ciarán."
+    },
+    {
+      "id": "ciaran-1dqlbig",
+      "file": "ciaran-1dqlbig.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Here’s your receipt. The owner can collect the bag here.",
+      "pt": "Muitíssimo obrigado! Aqui está o protocolo. O dono pode buscar a mala aqui."
+    },
+    {
+      "id": "ciaran-1key5xo",
+      "file": "ciaran-1key5xo.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Any news about the green bag? The owner hasn’t called.",
+      "pt": "Alguma notícia da mala verde? O dono não ligou."
+    },
+    {
+      "id": "ciaran-1w7v75z",
+      "file": "ciaran-1w7v75z.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ask on the Ha’penny Bridge. Cross the bridge and turn left for the pub.",
+      "pt": "Pergunte na Ha’penny Bridge. Atravesse a ponte e vire à esquerda para o pub."
+    },
+    {
+      "id": "ciaran-1jaman0",
+      "file": "ciaran-1jaman0.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Good luck with the bag!",
+      "pt": "Ótimo! Boa sorte com a mala!"
+    },
+    {
+      "id": "ciaran-1berumf",
+      "file": "ciaran-1berumf.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You found the owner of the bag! Eoin came by and told me.",
+      "pt": "Você achou o dono da mala! O Eoin passou aqui e me contou."
+    },
+    {
+      "id": "ciaran-lznvrq",
+      "file": "ciaran-lznvrq.mp3",
+      "voice": "ciaran",
+      "scene": "A2 ciaran_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Fair play to you! The next train to Belfast is on platform two.",
+      "pt": "Mandou bem! O próximo trem para Belfast é na plataforma dois."
+    },
+    {
+      "id": "siobhan-pe87hb",
+      "file": "siobhan-pe87hb.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A green bag? I saw a young man this morning. He lost a bag.",
+      "pt": "Uma mala verde? Eu vi um rapaz hoje de manhã. Ele estava procurando uma mala."
+    },
+    {
+      "id": "siobhan-1dwssss",
+      "file": "siobhan-1dwssss.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "His name is Eoin Duffy. He works in an office on Merrion Square.",
+      "pt": "O nome dele é Eoin Duffy. Ele trabalha num escritório em Merrion Square."
+    },
+    {
+      "id": "siobhan-rbfwx0",
+      "file": "siobhan-rbfwx0.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, he said green. E. D. is Eoin Duffy, I think.",
+      "pt": "Não, ele disse verde. E. D. é o Eoin Duffy, acho."
+    },
+    {
+      "id": "aoife-sdod28",
+      "file": "aoife-sdod28.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A receipt from Moore Street market? Let me see. That’s Niamh’s stall.",
+      "pt": "Um recibo do mercado da Moore Street? Deixa eu ver. É a banca da Niamh."
+    },
+    {
+      "id": "aoife-o61v0f",
+      "file": "aoife-o61v0f.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eoin Duffy buys his bread there every Friday. E. D.!",
+      "pt": "O Eoin Duffy compra o pão dele lá toda sexta. E. D.!"
+    },
+    {
+      "id": "aoife-19k6j1u",
+      "file": "aoife-19k6j1u.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no! My bag is behind the bar. It’s Eoin’s bag.",
+      "pt": "Ha, não! A minha mala está atrás do balcão. É a mala do Eoin."
+    },
+    {
+      "id": "maeve-8kmx0v",
+      "file": "maeve-8kmx0v.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "E. D.? That’s Eoin Duffy, he’s in my evening class.",
+      "pt": "E. D.? É o Eoin Duffy, ele é da minha turma da noite."
+    },
+    {
+      "id": "maeve-1a69ut3",
+      "file": "maeve-1a69ut3.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "He visits his mam in Belfast and takes the 10:15 train back.",
+      "pt": "Ele visita a mãe em Belfast e volta no trem das 10:15."
+    },
+    {
+      "id": "maeve-1r9l2vc",
+      "file": "maeve-1r9l2vc.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, the 10:15, in the morning.",
+      "pt": "Não, o das 10:15, de manhã."
+    },
+    {
+      "id": "eoin-1jyk83y",
+      "file": "eoin-1jyk83y.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! Sorry, I’m in a hurry. I lost my green bag on the train.",
+      "pt": "Oi! Desculpa, estou com pressa. Perdi a minha mala verde no trem."
+    },
+    {
+      "id": "eoin-8eqvmq",
+      "file": "eoin-8eqvmq.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Maybe it’s at the station. I work in this office until six.",
+      "pt": "Talvez esteja na estação. Eu trabalho neste escritório até as seis."
+    },
+    {
+      "id": "eoin-1hgt5o8",
+      "file": "eoin-1hgt5o8.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, a green bag, with my name on the tag.",
+      "pt": "Não, uma mala verde, com o meu nome na etiqueta."
+    },
+    {
+      "id": "eoin-u56jjq",
+      "file": "eoin-u56jjq.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Ask Ciarán on platform two.",
+      "pt": "Muitíssimo obrigado! Pergunte ao Ciarán na plataforma dois."
+    },
+    {
+      "id": "eoin-14vu91l",
+      "file": "eoin-14vu91l.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You have a bag from Connolly? Is it my bag? What colour is it?",
+      "pt": "Você está com uma mala de Connolly? É a minha? De que cor ela é?"
+    },
+    {
+      "id": "eoin-mapu2d",
+      "file": "eoin-mapu2d.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No… my bag is green, and my train was the 10:15 from Belfast.",
+      "pt": "Não… a minha mala é verde, e o meu trem era o das 10:15 de Belfast."
+    },
+    {
+      "id": "eoin-74klhg",
+      "file": "eoin-74klhg.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s my bag! Thanks a million, you’re a star.",
+      "pt": "É a minha mala! Muitíssimo obrigado, você é demais."
+    },
+    {
+      "id": "eoin-grl9aa",
+      "file": "eoin-grl9aa.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here, I wrote you a note. Come to Trinity on Thursday!",
+      "pt": "Tome, escrevi um bilhete para você. Venha ao Trinity na quinta!"
+    },
+    {
+      "id": "eoin-lqlhm3",
+      "file": "eoin-lqlhm3.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_retirou",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I got my bag at Lost and Found! Ciarán said you brought it in.",
+      "pt": "Peguei a minha mala nos Achados e Perdidos! O Ciarán disse que foi você que levou."
+    },
+    {
+      "id": "eoin-dmd0dk",
+      "file": "eoin-dmd0dk.mp3",
+      "voice": "eoin",
+      "scene": "A2 eoin_retirou",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes, all grand. Thanks a million.",
+      "pt": "Sim, tudo certo. Muitíssimo obrigado."
+    },
+    {
+      "id": "aoife-1taga8t",
+      "file": "aoife-1taga8t.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi there! Welcome to the Liffey Lantern. A cup of tea, or the Irish stew?",
+      "pt": "Oi! Bem-vindo(a) ao Liffey Lantern. Uma xícara de chá, ou o ensopado irlandês?"
+    },
+    {
+      "id": "aoife-16f7jsz",
+      "file": "aoife-16f7jsz.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "On Friday we have a community dinner. Can you go to the market?",
+      "pt": "Na sexta temos um jantar comunitário. Pode comprar pão e legumes no mercado?"
+    },
+    {
+      "id": "aoife-15yrsya",
+      "file": "aoife-15yrsya.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here’s ten euro. That’s the budget.",
+      "pt": "Aqui estão dez euros. Esse é o orçamento."
+    },
+    {
+      "id": "aoife-qlarid",
+      "file": "aoife-qlarid.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s two euro fifty. Here you go!",
+      "pt": "São dois euros e cinquenta. Aqui está!"
+    },
+    {
+      "id": "aoife-txd1ys",
+      "file": "aoife-txd1ys.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s eight euro fifty. Enjoy!",
+      "pt": "São oito euros e cinquenta. Bom apetite!"
+    },
+    {
+      "id": "aoife-cs5jl0",
+      "file": "aoife-cs5jl0.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, on Friday! First the market, then the dinner.",
+      "pt": "Não, na sexta! Primeiro o mercado, depois o jantar."
+    },
+    {
+      "id": "aoife-109fbsn",
+      "file": "aoife-109fbsn.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Cross the bridge; Moore Street market is north of the river.",
+      "pt": "Ótimo! Atravesse a ponte; o mercado da Moore Street fica ao norte do rio."
+    },
+    {
+      "id": "aoife-1hr1e5m",
+      "file": "aoife-1hr1e5m.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You have the bread and the veg! Grand, the dinner is ready at eight.",
+      "pt": "Você trouxe o pão e os legumes! Ótimo, o jantar fica pronto às oito."
+    },
+    {
+      "id": "aoife-szz2x9",
+      "file": "aoife-szz2x9.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Sit down, the stew is hot.",
+      "pt": "Muitíssimo obrigado(a)! Sente-se, o ensopado está quente."
+    },
+    {
+      "id": "aoife-19986yb",
+      "file": "aoife-19986yb.mp3",
+      "voice": "aoife",
+      "scene": "A2 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No problem! Moore Street market is open until six.",
+      "pt": "Sem problema! O mercado da Moore Street abre até as seis."
+    },
+    {
+      "id": "niamh-yf1jzu",
+      "file": "niamh-yf1jzu.mp3",
+      "voice": "niamh",
+      "scene": "A2 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Soda bread, fresh this morning! Three euro a loaf, love.",
+      "pt": "Soda bread, fresquinho de hoje! Três euros o pão, querido(a)."
+    },
+    {
+      "id": "niamh-gfdbrh",
+      "file": "niamh-gfdbrh.mp3",
+      "voice": "niamh",
+      "scene": "A2 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Pádraig has the veg, at the stall next to me.",
+      "pt": "O Pádraig tem os legumes, na banca do meu lado."
+    },
+    {
+      "id": "niamh-z8t6q9",
+      "file": "niamh-z8t6q9.mp3",
+      "voice": "niamh",
+      "scene": "A2 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ten? That’s thirty euro, love! One loaf is enough.",
+      "pt": "Dez? Isso dá trinta euros, querido(a)! Um pão basta."
+    },
+    {
+      "id": "niamh-1by4zsb",
+      "file": "niamh-1by4zsb.mp3",
+      "voice": "niamh",
+      "scene": "A2 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Three euro. Thanks, love! Come back next week.",
+      "pt": "Três euros. Obrigada! Volte semana que vem."
+    },
+    {
+      "id": "niamh-2i9dk8",
+      "file": "niamh-2i9dk8.mp3",
+      "voice": "niamh",
+      "scene": "A2 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came back! Grand. Was the soda bread good?",
+      "pt": "Você voltou! Que bom. O soda bread estava bom?"
+    },
+    {
+      "id": "niamh-1nbay6x",
+      "file": "niamh-1nbay6x.mp3",
+      "voice": "niamh",
+      "scene": "A2 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ah now, ask nicely, love!",
+      "pt": "Ah, pede com jeito, querido(a)!"
+    },
+    {
+      "id": "niamh-1t3g8xu",
+      "file": "niamh-1t3g8xu.mp3",
+      "voice": "niamh",
+      "scene": "A2 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "For you, two fifty from now on!",
+      "pt": "Para você, dois e cinquenta daqui pra frente!"
+    },
+    {
+      "id": "padraig-1u8jo18",
+      "file": "padraig-1u8jo18.mp3",
+      "voice": "padraig",
+      "scene": "A2 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Potatoes, carrots, onions: veg for a stew! Four fifty a bag!",
+      "pt": "Batata, cenoura, cebola: legumes para ensopado! Quatro e cinquenta o saco!"
+    },
+    {
+      "id": "padraig-1jqhmeu",
+      "file": "padraig-1jqhmeu.mp3",
+      "voice": "padraig",
+      "scene": "A2 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s over fifteen euro! One bag is enough for a stew.",
+      "pt": "Isso passa de quinze euros! Um saco basta para um ensopado."
+    },
+    {
+      "id": "padraig-54tu6l",
+      "file": "padraig-54tu6l.mp3",
+      "voice": "padraig",
+      "scene": "A2 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Four fifty today, but next time it’s four euro for you.",
+      "pt": "Quatro e cinquenta hoje, mas na próxima são quatro euros para você."
+    },
+    {
+      "id": "seamus-xuwbnk",
+      "file": "seamus-xuwbnk.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Bread and veg? Grand, we’ll have the dinner here, with tea and books.",
+      "pt": "Pão e legumes? Ótimo, fazemos o jantar aqui, com chá e livros."
+    },
+    {
+      "id": "seamus-g9mbmf",
+      "file": "seamus-g9mbmf.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Sit down, the stew is hot.",
+      "pt": "Muitíssimo obrigado(a)! Sente-se, o ensopado está quente."
+    },
+    {
+      "id": "seamus-jggpb1",
+      "file": "seamus-jggpb1.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No problem! Moore Street market is open until six.",
+      "pt": "Sem problema! O mercado da Moore Street abre até as seis."
+    },
+    {
+      "id": "declan-jokji5",
+      "file": "declan-jokji5.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I’m Declan, I play in a session tonight. Do you like folk music?",
+      "pt": "Oi! Sou o Declan, toco numa sessão hoje à noite. Você gosta de música folk?"
+    },
+    {
+      "id": "declan-hpl839",
+      "file": "declan-hpl839.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Which tune do you prefer: a slow air or a lively jig?",
+      "pt": "Que música você prefere: um slow air ou um jig animado?"
+    },
+    {
+      "id": "declan-1n7n11z",
+      "file": "declan-1n7n11z.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, the session is tonight, at eight.",
+      "pt": "Não, a sessão é hoje à noite, às oito."
+    },
+    {
+      "id": "declan-roaymf",
+      "file": "declan-roaymf.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Lovely choice! Tonight at eight, at the Liffey Lantern.",
+      "pt": "Bela escolha! Hoje às oito, no Liffey Lantern."
+    },
+    {
+      "id": "declan-1yjiap5",
+      "file": "declan-1yjiap5.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Great choice! Tonight at eight, at the Liffey Lantern.",
+      "pt": "Ótima escolha! Hoje às oito, no Liffey Lantern."
+    },
+    {
+      "id": "declan-vslqpg",
+      "file": "declan-vslqpg.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came! I’m going to play your slow air.",
+      "pt": "Você veio! Vou tocar o seu slow air."
+    },
+    {
+      "id": "declan-1cs5kaf",
+      "file": "declan-1cs5kaf.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came! I’m going to play your jig.",
+      "pt": "Você veio! Vou tocar o seu jig."
+    },
+    {
+      "id": "aisling-hmdp9f",
+      "file": "aisling-hmdp9f.mp3",
+      "voice": "aisling",
+      "scene": "A2 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "And I’m going to sing too!",
+      "pt": "E eu vou cantar também!"
+    },
+    {
+      "id": "declan-1gdc5z6",
+      "file": "declan-1gdc5z6.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The tune you chose this afternoon! Listen.",
+      "pt": "A música que você escolheu à tarde! Escuta."
+    },
+    {
+      "id": "declan-104e5lh",
+      "file": "declan-104e5lh.mp3",
+      "voice": "declan",
+      "scene": "A2 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here, I wrote the tune for you.",
+      "pt": "Tome, escrevi a música para você."
+    },
+    {
+      "id": "aisling-fbwi4t",
+      "file": "aisling-fbwi4t.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I sing and draw on Grafton Street every day.",
+      "pt": "Oi! Eu canto e desenho na Grafton Street todo dia."
+    },
+    {
+      "id": "aisling-1iexgn4",
+      "file": "aisling-1iexgn4.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You talked to Declan? Is the session tonight?",
+      "pt": "Você falou com o Declan? A sessão é hoje à noite?"
+    },
+    {
+      "id": "aisling-lwv817",
+      "file": "aisling-lwv817.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Do you like music? Declan plays tunes in Temple Bar.",
+      "pt": "Você gosta de música? O Declan toca em Temple Bar."
+    },
+    {
+      "id": "aisling-1rhz1y9",
+      "file": "aisling-1rhz1y9.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha! No, I only sing here.",
+      "pt": "Ha! Não, eu só canto aqui."
+    },
+    {
+      "id": "aisling-1tfz1ue",
+      "file": "aisling-1tfz1ue.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand, I’ll be there at eight!",
+      "pt": "Ótimo, vou estar lá às oito!"
+    },
+    {
+      "id": "aisling-1ikkwif",
+      "file": "aisling-1ikkwif.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Go and find Declan in Temple Bar!",
+      "pt": "Vá procurar o Declan em Temple Bar!"
+    },
+    {
+      "id": "orla-14sqwic",
+      "file": "orla-14sqwic.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Have a look at this old locket. It’s silver.",
+      "pt": "Olá! Dá uma olhada neste medalhão antigo. É de prata."
+    },
+    {
+      "id": "orla-1llyoi",
+      "file": "orla-1llyoi.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A tourist said it was Michael Collins’s locket. Is it true?",
+      "pt": "Um turista disse que era o medalhão do Michael Collins. É verdade?"
+    },
+    {
+      "id": "orla-1oiinnj",
+      "file": "orla-1oiinnj.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hmm, a tourist’s story is not a fact. Ask Maeve or Séamus.",
+      "pt": "Hmm, história de turista não é fato. Pergunte à Maeve ou ao Séamus."
+    },
+    {
+      "id": "orla-1ytgql7",
+      "file": "orla-1ytgql7.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Five euro. It’s old, but it’s true!",
+      "pt": "Cinco euros. É antigo, mas é fiel!"
+    },
+    {
+      "id": "orla-64zxq7",
+      "file": "orla-64zxq7.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Come back with a fact, not a story.",
+      "pt": "Ótimo! Volte com um fato, não com história."
+    },
+    {
+      "id": "maeve-s7fvp4",
+      "file": "maeve-s7fvp4.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A locket? The archive says: made in Dublin, 1894.",
+      "pt": "Um medalhão? O arquivo diz: feito em Dublin, 1894."
+    },
+    {
+      "id": "maeve-1rjbjfl",
+      "file": "maeve-1rjbjfl.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "With your Trinity pass, I can show you the old books.",
+      "pt": "Com o seu passe do Trinity, posso mostrar os livros velhos."
+    },
+    {
+      "id": "maeve-1x5vn6k",
+      "file": "maeve-1x5vn6k.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! Collins was born in 1890. It’s a rumour.",
+      "pt": "Não! O Collins nasceu em 1890. É boato."
+    },
+    {
+      "id": "seamus-1szlyut",
+      "file": "seamus-1szlyut.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That locket? It was Mrs Byrne’s, from number 18. Her father made it in 1894.",
+      "pt": "Esse medalhão? Era da Sra. Byrne, do número 18. O pai dela fez em 1894."
+    },
+    {
+      "id": "seamus-ltx2kc",
+      "file": "seamus-ltx2kc.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! Collins was born in 1890. It’s a rumour.",
+      "pt": "Não! O Collins nasceu em 1890. É boato."
+    },
+    {
+      "id": "orla-8b8yst",
+      "file": "orla-8b8yst.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "So? Is the Collins story true?",
+      "pt": "E então? A história do Collins é verdade?"
+    },
+    {
+      "id": "orla-1ppsbh1",
+      "file": "orla-1ppsbh1.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hmm, is that a fact or a story? Think again.",
+      "pt": "Hmm, isso é fato ou história? Pense de novo."
+    },
+    {
+      "id": "orla-1lra598",
+      "file": "orla-1lra598.mp3",
+      "voice": "orla",
+      "scene": "A2 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A real fact! Thanks a million. One euro off for you, always.",
+      "pt": "Um fato de verdade! Muitíssimo obrigada. Um euro a menos para você, sempre."
+    },
+    {
+      "id": "maeve-udiadz",
+      "file": "maeve-udiadz.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi, I’m Maeve! I study history here. Read the notice with me.",
+      "pt": "Oi, sou a Maeve! Estudo história aqui. Leia o aviso comigo."
+    },
+    {
+      "id": "maeve-1cqjgl3",
+      "file": "maeve-1cqjgl3.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "TALK: The Book of Kells. Thursday, 4 pm, Old Library. Free for students.",
+      "pt": "PALESTRA: O Book of Kells. Quinta, 16h, Old Library. Grátis para estudantes."
+    },
+    {
+      "id": "maeve-1wmqppm",
+      "file": "maeve-1wmqppm.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The notice is on the door. So, when is the talk?",
+      "pt": "O aviso está na porta. Então, quando é a palestra?"
+    },
+    {
+      "id": "maeve-1vhngvf",
+      "file": "maeve-1vhngvf.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, read the notice again: Thursday at 4 pm.",
+      "pt": "Não, leia o aviso de novo: quinta às 16h."
+    },
+    {
+      "id": "maeve-jw3cwt",
+      "file": "maeve-jw3cwt.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The Book of Kells is very old. Monks made it around the year 800.",
+      "pt": "O Book of Kells é muito antigo. Monges o fizeram por volta do ano 800."
+    },
+    {
+      "id": "maeve-1332iyh",
+      "file": "maeve-1332iyh.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A tourist told me one monk made it in one night. Is that true?",
+      "pt": "Um turista me disse que um monge fez em uma noite. Isso é verdade?"
+    },
+    {
+      "id": "maeve-13qayn8",
+      "file": "maeve-13qayn8.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! Many monks worked on it for years. It’s a story.",
+      "pt": "Não! Muitos monges trabalharam nele por anos. É história."
+    },
+    {
+      "id": "maeve-1e5xmfw",
+      "file": "maeve-1e5xmfw.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Right! Here’s a visitor pass for the talk. See you on Thursday!",
+      "pt": "Isso! Aqui está um passe de visitante para a palestra. Até quinta!"
+    },
+    {
+      "id": "maeve-1n980id",
+      "file": "maeve-1n980id.mp3",
+      "voice": "maeve",
+      "scene": "A2 maeve_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eoin told everyone in class: you found his bag!",
+      "pt": "O Eoin contou para toda a turma: você achou a mala dele!"
+    },
+    {
+      "id": "fiona-fao8p0",
+      "file": "fiona-fao8p0.mp3",
+      "voice": "fiona",
+      "scene": "A2 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! Can you help me? My dog Biscuit lost his red collar in the park.",
+      "pt": "Oi! Pode me ajudar? O meu cachorro Biscuit perdeu a coleira vermelha no parque."
+    },
+    {
+      "id": "fiona-162i499",
+      "file": "fiona-162i499.mp3",
+      "voice": "fiona",
+      "scene": "A2 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "It’s a small red collar with his name. Ask Rónán, near the lake.",
+      "pt": "É uma coleira vermelha pequena com o nome dele. Pergunte ao Rónán, perto do lago."
+    },
+    {
+      "id": "fiona-4kowup",
+      "file": "fiona-4kowup.mp3",
+      "voice": "fiona",
+      "scene": "A2 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, a collar, a small red one!",
+      "pt": "Não, uma coleira, pequena e vermelha!"
+    },
+    {
+      "id": "ronan-1wqsbps",
+      "file": "ronan-1wqsbps.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Welcome to St Stephen’s Green. The ducks are next to the lake today.",
+      "pt": "Olá! Bem-vindo(a) ao St Stephen’s Green. Os patos estão ao lado do lago hoje."
+    },
+    {
+      "id": "ronan-1ox2vf1",
+      "file": "ronan-1ox2vf1.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A red collar? I saw it behind the bench, next to the lake.",
+      "pt": "Uma coleira vermelha? Eu vi atrás do banco, ao lado do lago."
+    },
+    {
+      "id": "ronan-w005jq",
+      "file": "ronan-w005jq.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The park is open until dark. Enjoy the walk!",
+      "pt": "O parque fica aberto até escurecer. Aproveite o passeio!"
+    },
+    {
+      "id": "ronan-32zndz",
+      "file": "ronan-32zndz.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, not in the lake: behind the bench, next to the lake.",
+      "pt": "Não, no lago não: atrás do banco, ao lado do lago."
+    },
+    {
+      "id": "fiona-1w0vqmg",
+      "file": "fiona-1w0vqmg.mp3",
+      "voice": "fiona",
+      "scene": "A2 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Any news from Rónán? Where is the collar?",
+      "pt": "Alguma novidade do Rónán? Onde está a coleira?"
+    },
+    {
+      "id": "fiona-bdi39d",
+      "file": "fiona-bdi39d.mp3",
+      "voice": "fiona",
+      "scene": "A2 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "In the tree? Biscuit is a dog, not a bird!",
+      "pt": "Na árvore? O Biscuit é cachorro, não passarinho!"
+    },
+    {
+      "id": "fiona-145w1il",
+      "file": "fiona-145w1il.mp3",
+      "voice": "fiona",
+      "scene": "A2 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes, here it is! Thanks a million. Here, a sketch of the lake for you.",
+      "pt": "Isso, aqui está! Muitíssimo obrigada. Tome, um desenho do lago para você."
+    },
+    {
+      "id": "seamus-c4qog4",
+      "file": "seamus-c4qog4.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello, welcome! Books, tea and postcards. Have a look.",
+      "pt": "Olá, bem-vindo(a)! Livros, chá e cartões-postais. Dê uma olhada."
+    },
+    {
+      "id": "seamus-kh90fx",
+      "file": "seamus-kh90fx.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Can you take a note to Mrs Byrne? Number 18, the blue door.",
+      "pt": "Pode levar um bilhete para a Sra. Byrne? Número 18, a porta azul."
+    },
+    {
+      "id": "seamus-og2mu9",
+      "file": "seamus-og2mu9.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Two euro, thank you. Write it in English!",
+      "pt": "Dois euros, obrigado. Escreva em inglês!"
+    },
+    {
+      "id": "seamus-19axp3f",
+      "file": "seamus-19axp3f.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Four euro. It has the DART times too.",
+      "pt": "Quatro euros. Tem os horários do DART também."
+    },
+    {
+      "id": "seamus-1lstccp",
+      "file": "seamus-1lstccp.mp3",
+      "voice": "seamus",
+      "scene": "A2 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, the blue door, number 18.",
+      "pt": "Não, a porta azul, número 18."
+    },
+    {
+      "id": "merrion-13jje2i",
+      "file": "merrion-13jje2i.mp3",
+      "voice": "merrion",
+      "scene": "A2 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Number 16 has a red door, number 18 a blue door, number 20 a yellow door.",
+      "pt": "O número 16 tem porta vermelha, o 18 porta azul, o 20 porta amarela."
+    },
+    {
+      "id": "merrion-12b64wx",
+      "file": "merrion-12b64wx.mp3",
+      "voice": "merrion",
+      "scene": "A2 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A man opens the door: “Mrs Byrne? Next door, number 18.”",
+      "pt": "Um homem abre a porta: “Sra. Byrne? Na casa do lado, número 18.”"
+    },
+    {
+      "id": "merrion-15htogw",
+      "file": "merrion-15htogw.mp3",
+      "voice": "merrion",
+      "scene": "A2 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Mrs Byrne opens the blue door: “A note from Séamus! Thanks a million.”",
+      "pt": "A Sra. Byrne abre a porta azul: “Um bilhete do Séamus! Muitíssimo obrigada.”"
+    },
+    {
+      "id": "colin-sh3s1j",
+      "file": "colin-sh3s1j.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I ride my bike along the quays every day, from Connolly to the bridge.",
+      "pt": "Oi! Ando de bicicleta pelas quays todo dia, de Connolly até a ponte."
+    },
+    {
+      "id": "colin-zwahzx",
+      "file": "colin-zwahzx.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Are you lost? Where are you going?",
+      "pt": "Está perdido(a)? Para onde vai?"
+    },
+    {
+      "id": "colin-11tcirv",
+      "file": "colin-11tcirv.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha! I think you mean: where is the bridge?",
+      "pt": "Ha! Acho que você quer dizer: onde fica a ponte?"
+    },
+    {
+      "id": "colin-c3wikb",
+      "file": "colin-c3wikb.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Go straight along the quays, and the bridge is on your left.",
+      "pt": "Siga reto pelas quays, e a ponte fica à sua esquerda."
+    },
+    {
+      "id": "colin-1brfhrh",
+      "file": "colin-1brfhrh.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You took Séamus’s note to my gran at number 18! Thanks a million.",
+      "pt": "Você levou o bilhete do Séamus para a minha avó no 18! Muitíssimo obrigado."
+    },
+    {
+      "id": "colin-m0qeg",
+      "file": "colin-m0qeg.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I work for Irish Rail at Connolly. Your next train is free!",
+      "pt": "Trabalho na Irish Rail em Connolly. O seu próximo trem é grátis!"
+    },
+    {
+      "id": "colin-4xwcme",
+      "file": "colin-4xwcme.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no, not my bike! A train from Connolly.",
+      "pt": "Ha, não, a bicicleta não! Um trem saindo de Connolly."
+    },
+    {
+      "id": "siobhan-1cs7aoa",
+      "file": "siobhan-1cs7aoa.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Welcome to the Ha’penny Bridge. It’s from 1816.",
+      "pt": "Olá! Bem-vindo(a) à Ha’penny Bridge. Ela é de 1816."
+    },
+    {
+      "id": "siobhan-1lugeqt",
+      "file": "siobhan-1lugeqt.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "People paid half a penny to cross. That’s true!",
+      "pt": "As pessoas pagavam meio penny para atravessar. Isso é verdade!"
+    },
+    {
+      "id": "siobhan-164j16v",
+      "file": "siobhan-164j16v.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, it’s old! From 1816.",
+      "pt": "Não, é antiga! De 1816."
+    },
+    {
+      "id": "siobhan-bucuy4",
+      "file": "siobhan-bucuy4.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Cross the bridge and go straight: Temple Bar is right there.",
+      "pt": "Atravesse a ponte e siga reto: Temple Bar é logo ali."
+    },
+    {
+      "id": "ciaran-1ckye2g",
+      "file": "ciaran-1ckye2g.mp3",
+      "voice": "ciaran",
+      "scene": "A2 wie_bitte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Sorry, can you say that again?",
+      "pt": "Desculpe? Pode repetir?"
+    },
+    {
+      "id": "ciaran-1x1ipxh",
+      "file": "ciaran-1x1ipxh.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello there, and welcome to Connolly! First time in Dublin, or are you just changing trains?",
+      "pt": "Olá, bem-vindo(a) a Connolly! Primeira vez em Dublin, ou só está trocando de trem?"
+    },
+    {
+      "id": "ciaran-qnhd6j",
+      "file": "ciaran-qnhd6j.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Look at that: someone left a bag on platform two, and the train is long gone.",
+      "pt": "Olha só: alguém deixou uma mala na plataforma dois, e o trem já foi faz tempo."
+    },
+    {
+      "id": "ciaran-1ymkslf",
+      "file": "ciaran-1ymkslf.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, that train is gone. The bag is still here, though. Could you help me with it?",
+      "pt": "Não, esse trem já foi. Mas a mala continua aqui. Você poderia me ajudar com ela?"
+    },
+    {
+      "id": "ciaran-4e43te",
+      "file": "ciaran-4e43te.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand, thanks a million. There’s a tag on it; read it with me.",
+      "pt": "Ótimo, muito obrigado. Tem uma etiqueta nela; leia comigo."
+    },
+    {
+      "id": "ciaran-bfijsh",
+      "file": "ciaran-bfijsh.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A green bag, initials E. D., off the 10:15 train from Belfast.",
+      "pt": "Uma mala verde, iniciais E. D., do trem das 10:15 de Belfast."
+    },
+    {
+      "id": "ciaran-1fsoik0",
+      "file": "ciaran-1fsoik0.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "There’s also a receipt inside, from a stall at Moore Street market.",
+      "pt": "Também tem um recibo dentro, de uma banca do mercado da Moore Street."
+    },
+    {
+      "id": "ciaran-95sjmd",
+      "file": "ciaran-95sjmd.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "We can look for the owner ourselves, or I can register it at Lost and Found.",
+      "pt": "Podemos procurar o dono nós mesmos, ou eu registro nos Achados e Perdidos."
+    },
+    {
+      "id": "ciaran-nhn5t1",
+      "file": "ciaran-nhn5t1.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Not at all: it’s a green bag, and the train was the 10:15 from Belfast.",
+      "pt": "Nada disso: é uma mala verde, e o trem era o das 10:15 de Belfast."
+    },
+    {
+      "id": "ciaran-12v9sku",
+      "file": "ciaran-12v9sku.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_etiqueta",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Fair play! Try Siobhán on the Ha’penny Bridge, Aoife at the pub, or Maeve at Trinity.",
+      "pt": "Muito bem! Tente a Siobhán na Ha’penny Bridge, a Aoife no pub ou a Maeve no Trinity."
+    },
+    {
+      "id": "ciaran-zv99gp",
+      "file": "ciaran-zv99gp.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No bother. Lost and Found is just behind the ticket office. Could I have your name for the form?",
+      "pt": "Sem problema. Os Achados e Perdidos ficam logo atrás da bilheteria. Pode me dar o seu nome para o formulário?"
+    },
+    {
+      "id": "ciaran-1gqzhxj",
+      "file": "ciaran-1gqzhxj.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "And where are you staying, in case the owner wants to say thanks?",
+      "pt": "E onde você está hospedado(a), caso o dono queira agradecer?"
+    },
+    {
+      "id": "ciaran-3ccoow",
+      "file": "ciaran-3ccoow.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, I have the train on the tag already! I need your name: mine is Ciarán, by the way.",
+      "pt": "Ha, o trem já está na etiqueta! Preciso do seu nome: o meu é Ciarán, aliás."
+    },
+    {
+      "id": "ciaran-1sbtmxf",
+      "file": "ciaran-1sbtmxf.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_achados",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Here’s your receipt; the owner can collect the bag here any time before ten tonight.",
+      "pt": "Muitíssimo obrigado! Aqui está o protocolo; o dono pode buscar a mala aqui até as dez da noite."
+    },
+    {
+      "id": "ciaran-678tcr",
+      "file": "ciaran-678tcr.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Any news about the green bag? Nobody has called the station about it yet.",
+      "pt": "Alguma notícia da mala verde? Ninguém ligou para a estação ainda."
+    },
+    {
+      "id": "ciaran-1rhdr5r",
+      "file": "ciaran-1rhdr5r.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ask on the Ha’penny Bridge; cross the bridge and turn left for Temple Bar, or go straight for Trinity.",
+      "pt": "Pergunte na Ha’penny Bridge; atravesse a ponte e vire à esquerda para Temple Bar, ou siga em frente para o Trinity."
+    },
+    {
+      "id": "ciaran-1ocuk8l",
+      "file": "ciaran-1ocuk8l.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_busca",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Good luck, and come back if you need Lost and Found.",
+      "pt": "Ótimo! Boa sorte, e volte se precisar dos Achados e Perdidos."
+    },
+    {
+      "id": "ciaran-vneotv",
+      "file": "ciaran-vneotv.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "So you found the owner of the bag yourself! Eoin came by this morning and told me everything.",
+      "pt": "Então você achou o dono da mala sozinho(a)! O Eoin passou aqui de manhã e me contou tudo."
+    },
+    {
+      "id": "ciaran-l4nutw",
+      "file": "ciaran-l4nutw.mp3",
+      "voice": "ciaran",
+      "scene": "B1 ciaran_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Fair play to you! If you ever need a train, platform two is the Belfast one.",
+      "pt": "Mandou bem! Se precisar de trem, a plataforma dois é a de Belfast."
+    },
+    {
+      "id": "siobhan-aceqtl",
+      "file": "siobhan-aceqtl.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A green bag? This morning I saw a young lad on the bridge; he said he lost a bag at Connolly.",
+      "pt": "Uma mala verde? Hoje de manhã vi um rapaz na ponte; ele disse que perdeu uma mala em Connolly."
+    },
+    {
+      "id": "siobhan-ur977",
+      "file": "siobhan-ur977.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "His name is Eoin Duffy: he works in an office on Merrion Square and studies at Trinity at night.",
+      "pt": "O nome dele é Eoin Duffy: trabalha num escritório em Merrion Square e estuda no Trinity à noite."
+    },
+    {
+      "id": "siobhan-10t24yf",
+      "file": "siobhan-10t24yf.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, he said green, I’m sure. E. D. must be Eoin Duffy.",
+      "pt": "Não, ele disse verde, tenho certeza. E. D. deve ser o Eoin Duffy."
+    },
+    {
+      "id": "aoife-flf66x",
+      "file": "aoife-flf66x.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A receipt from Moore Street market? Let me see… that’s Niamh’s stall, she makes the best soda bread.",
+      "pt": "Um recibo do mercado da Moore Street? Deixa eu ver… é a banca da Niamh, ela faz o melhor soda bread."
+    },
+    {
+      "id": "aoife-exfe98",
+      "file": "aoife-exfe98.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eoin Duffy buys his bread there every Friday on his way back from Belfast. E. D., it must be him!",
+      "pt": "O Eoin Duffy compra o pão lá toda sexta, quando volta de Belfast. E. D., deve ser ele!"
+    },
+    {
+      "id": "aoife-1jdu859",
+      "file": "aoife-1jdu859.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, not at all! My bag is behind the bar. It’s Eoin’s bag, I’d bet on it.",
+      "pt": "Ha, de jeito nenhum! A minha está atrás do balcão. É a mala do Eoin, aposto."
+    },
+    {
+      "id": "maeve-172nrhx",
+      "file": "maeve-172nrhx.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "E. D.? That has to be Eoin Duffy, he’s in my evening history class.",
+      "pt": "E. D.? Só pode ser o Eoin Duffy, ele é da minha turma de história da noite."
+    },
+    {
+      "id": "maeve-a3pqp7",
+      "file": "maeve-a3pqp7.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "He visits his mam in Belfast every week and always comes back on the 10:15.",
+      "pt": "Ele visita a mãe em Belfast toda semana e sempre volta no das 10:15."
+    },
+    {
+      "id": "maeve-axe40e",
+      "file": "maeve-axe40e.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_mala",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, the 10:15 in the morning; he’s never late for it.",
+      "pt": "Não, o das 10:15 da manhã; ele nunca perde."
+    },
+    {
+      "id": "eoin-18guas",
+      "file": "eoin-18guas.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi, sorry, I’m in a bit of a hurry. I lost my green bag on the train this morning.",
+      "pt": "Oi, desculpa, estou meio com pressa. Perdi a minha mala verde no trem hoje de manhã."
+    },
+    {
+      "id": "eoin-d3rmcl",
+      "file": "eoin-d3rmcl.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "It might still be at the station, but I work in this office until six.",
+      "pt": "Talvez ainda esteja na estação, mas eu trabalho neste escritório até as seis."
+    },
+    {
+      "id": "eoin-ccbnp2",
+      "file": "eoin-ccbnp2.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, a green bag, with my initials on the tag.",
+      "pt": "Não, uma mala verde, com as minhas iniciais na etiqueta."
+    },
+    {
+      "id": "eoin-1lanmt2",
+      "file": "eoin-1lanmt2.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_oi",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Ciarán on platform two knows everything about lost bags.",
+      "pt": "Muitíssimo obrigado! O Ciarán, na plataforma dois, sabe tudo de malas perdidas."
+    },
+    {
+      "id": "eoin-1dg4bsf",
+      "file": "eoin-1dg4bsf.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You found a bag at Connolly? It could be mine. Tell me about it: colour, train, anything.",
+      "pt": "Você achou uma mala em Connolly? Pode ser a minha. Me fala dela: cor, trem, qualquer coisa."
+    },
+    {
+      "id": "eoin-178umu0",
+      "file": "eoin-178umu0.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hmm, no… mine is green, and I was on the 10:15 from Belfast. Look at the tag again?",
+      "pt": "Hmm, não… a minha é verde, e eu estava no das 10:15 de Belfast. Olha a etiqueta de novo?"
+    },
+    {
+      "id": "eoin-po7iqf",
+      "file": "eoin-po7iqf.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s my bag! Thanks a million, you’re an absolute star.",
+      "pt": "É a minha mala! Muitíssimo obrigado, você é demais."
+    },
+    {
+      "id": "eoin-1hfi8ik",
+      "file": "eoin-1hfi8ik.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_devolver",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here, I wrote you a note. And come to Maeve’s talk at Trinity on Thursday!",
+      "pt": "Tome, escrevi um bilhete. E venha à palestra da Maeve no Trinity na quinta!"
+    },
+    {
+      "id": "eoin-1q1a044",
+      "file": "eoin-1q1a044.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_retirou",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I collected my bag at Lost and Found! Ciarán showed me the receipt with your name on it.",
+      "pt": "Retirei a minha mala nos Achados e Perdidos! O Ciarán me mostrou o protocolo com o seu nome."
+    },
+    {
+      "id": "eoin-readfa",
+      "file": "eoin-readfa.mp3",
+      "voice": "eoin",
+      "scene": "B1 eoin_retirou",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes, all grand, even my mam’s soda bread. Thanks a million.",
+      "pt": "Sim, tudo certo, até o soda bread da minha mãe. Muitíssimo obrigado."
+    },
+    {
+      "id": "aoife-1l4ygsp",
+      "file": "aoife-1l4ygsp.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi there, welcome to the Liffey Lantern! Will you have a cup of tea, or are you hungry for the Irish stew?",
+      "pt": "Oi, bem-vindo(a) ao Liffey Lantern! Vai um chá, ou está com fome para o ensopado irlandês?"
+    },
+    {
+      "id": "aoife-jt1amu",
+      "file": "aoife-jt1amu.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "On Friday there’s a community dinner here. Could you get soda bread and stew veg at Moore Street market for me?",
+      "pt": "Na sexta tem um jantar comunitário aqui. Você poderia comprar soda bread e legumes no mercado da Moore Street?"
+    },
+    {
+      "id": "aoife-k6wwx8",
+      "file": "aoife-k6wwx8.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here’s ten euro; that’s the whole budget, so compare the prices.",
+      "pt": "Aqui estão dez euros; é o orçamento todo, então compare os preços."
+    },
+    {
+      "id": "aoife-9psczk",
+      "file": "aoife-9psczk.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s two euro fifty. Here you go, nice and hot!",
+      "pt": "São dois euros e cinquenta. Aqui está, bem quentinho!"
+    },
+    {
+      "id": "aoife-1wt38rz",
+      "file": "aoife-1wt38rz.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eight euro fifty, and it’s my gran’s recipe. Enjoy!",
+      "pt": "Oito euros e cinquenta, e é a receita da minha avó. Bom apetite!"
+    },
+    {
+      "id": "aoife-1amc708",
+      "file": "aoife-1amc708.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, on Friday! Market first, then dinner; you’ve plenty of time.",
+      "pt": "Não, na sexta! Primeiro o mercado, depois o jantar; você tem tempo de sobra."
+    },
+    {
+      "id": "aoife-1m19y42",
+      "file": "aoife-1m19y42.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_lantern",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Cross the Ha’penny Bridge; Moore Street market is north of the river, near the GPO.",
+      "pt": "Ótimo! Atravesse a Ha’penny Bridge; o mercado fica ao norte do rio, perto do GPO."
+    },
+    {
+      "id": "aoife-vs9o7x",
+      "file": "aoife-vs9o7x.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You got the bread and the veg, and inside the budget! Grand, the dinner is ready at eight.",
+      "pt": "Você trouxe o pão e os legumes, dentro do orçamento! Ótimo, o jantar fica pronto às oito."
+    },
+    {
+      "id": "aoife-1jiex9z",
+      "file": "aoife-1jiex9z.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Sit down and have some stew while it’s hot.",
+      "pt": "Muitíssimo obrigado(a)! Sente-se e coma o ensopado enquanto está quente."
+    },
+    {
+      "id": "aoife-t2imjk",
+      "file": "aoife-t2imjk.mp3",
+      "voice": "aoife",
+      "scene": "B1 aoife_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No bother! Moore Street market is open until six; Pádraig has the veg.",
+      "pt": "Sem problema! O mercado da Moore Street abre até as seis; o Pádraig tem os legumes."
+    },
+    {
+      "id": "niamh-ohps4q",
+      "file": "niamh-ohps4q.mp3",
+      "voice": "niamh",
+      "scene": "B1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Soda bread, baked this morning! Three euro a loaf, love, cheaper than the shops on Henry Street.",
+      "pt": "Soda bread, assado hoje de manhã! Três euros o pão, querido(a), mais barato que as lojas da Henry Street."
+    },
+    {
+      "id": "niamh-f3d3qm",
+      "file": "niamh-f3d3qm.mp3",
+      "voice": "niamh",
+      "scene": "B1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "For the veg, go to Pádraig at the stall next to me, but don’t let him charge you too much!",
+      "pt": "Para os legumes, vá ao Pádraig, na banca do meu lado, mas não deixe ele cobrar demais!"
+    },
+    {
+      "id": "niamh-tuy35q",
+      "file": "niamh-tuy35q.mp3",
+      "voice": "niamh",
+      "scene": "B1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ten? That’s thirty euro, way over a ten euro budget! One loaf is plenty.",
+      "pt": "Dez? Isso dá trinta euros, muito acima de um orçamento de dez! Um pão basta."
+    },
+    {
+      "id": "niamh-3t6c7k",
+      "file": "niamh-3t6c7k.mp3",
+      "voice": "niamh",
+      "scene": "B1 niamh_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Three euro, thanks, love! Come back next week and I’ll do you a better price.",
+      "pt": "Três euros, obrigada! Volte semana que vem que eu faço um preço melhor."
+    },
+    {
+      "id": "niamh-1mdj74f",
+      "file": "niamh-1mdj74f.mp3",
+      "voice": "niamh",
+      "scene": "B1 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ah, you came back! Grand. Was the soda bread good at the dinner?",
+      "pt": "Ah, você voltou! Que bom. O soda bread estava bom no jantar?"
+    },
+    {
+      "id": "niamh-1ngtggp",
+      "file": "niamh-1ngtggp.mp3",
+      "voice": "niamh",
+      "scene": "B1 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ah now, a bit of manners goes a long way, love!",
+      "pt": "Ah, um pouco de educação ajuda muito, querido(a)!"
+    },
+    {
+      "id": "niamh-1vqlgmt",
+      "file": "niamh-1vqlgmt.mp3",
+      "voice": "niamh",
+      "scene": "B1 niamh_fregues",
+      "city": "dublin",
+      "lang": "en",
+      "de": "For you, two fifty from now on: regulars get the good price.",
+      "pt": "Para você, dois e cinquenta daqui pra frente: freguês tem o preço bom."
+    },
+    {
+      "id": "padraig-kblq1v",
+      "file": "padraig-kblq1v.mp3",
+      "voice": "padraig",
+      "scene": "B1 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Potatoes, carrots and onions, everything for a stew! Four fifty a bag, best price on Moore Street!",
+      "pt": "Batata, cenoura e cebola, tudo para ensopado! Quatro e cinquenta o saco, melhor preço da Moore Street!"
+    },
+    {
+      "id": "padraig-ihodbc",
+      "file": "padraig-ihodbc.mp3",
+      "voice": "padraig",
+      "scene": "B1 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s over fifteen euro, more than your budget! One bag feeds ten people.",
+      "pt": "Isso passa de quinze euros, acima do orçamento! Um saco alimenta dez pessoas."
+    },
+    {
+      "id": "padraig-1t512yt",
+      "file": "padraig-1t512yt.mp3",
+      "voice": "padraig",
+      "scene": "B1 padraig_moore",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Four fifty today, fair is fair, but next time it’s four euro for you.",
+      "pt": "Quatro e cinquenta hoje, o justo é justo, mas na próxima são quatro euros para você."
+    },
+    {
+      "id": "seamus-1nhss8w",
+      "file": "seamus-1nhss8w.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Bread and veg from Moore Street? Grand, we’ll have a quiet dinner here, with tea and old books.",
+      "pt": "Pão e legumes da Moore Street? Ótimo, fazemos um jantar tranquilo aqui, com chá e livros velhos."
+    },
+    {
+      "id": "seamus-h3qnr5",
+      "file": "seamus-h3qnr5.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Thanks a million! Sit down and have some stew while it’s hot.",
+      "pt": "Muitíssimo obrigado(a)! Sente-se e coma o ensopado enquanto está quente."
+    },
+    {
+      "id": "seamus-o639my",
+      "file": "seamus-o639my.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_jantar",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No bother! Moore Street market is open until six; Pádraig has the veg.",
+      "pt": "Sem problema! O mercado da Moore Street abre até as seis; o Pádraig tem os legumes."
+    },
+    {
+      "id": "declan-102z9pc",
+      "file": "declan-102z9pc.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi, I’m Declan! I’m playing a session tonight at the Liffey Lantern. Do you like trad music?",
+      "pt": "Oi, sou o Declan! Toco numa sessão hoje à noite no Liffey Lantern. Você gosta de música tradicional?"
+    },
+    {
+      "id": "declan-rn7vnq",
+      "file": "declan-rn7vnq.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Help me choose the first tune: a slow air, sad and beautiful, or a lively jig for dancing?",
+      "pt": "Me ajude a escolher a primeira música: um slow air, triste e bonito, ou um jig animado para dançar?"
+    },
+    {
+      "id": "declan-xfxe2r",
+      "file": "declan-xfxe2r.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no: trad sessions are at night! Tonight, at eight.",
+      "pt": "Ha, não: sessão de música tradicional é à noite! Hoje, às oito."
+    },
+    {
+      "id": "declan-e6yglx",
+      "file": "declan-e6yglx.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Lovely choice! Tonight at eight at the Liffey Lantern; Aisling might sing with me.",
+      "pt": "Bela escolha! Hoje às oito no Liffey Lantern; a Aisling talvez cante comigo."
+    },
+    {
+      "id": "declan-12phiyp",
+      "file": "declan-12phiyp.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_sessao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Great choice! Tonight at eight at the Liffey Lantern; bring your dancing shoes.",
+      "pt": "Ótima escolha! Hoje às oito no Liffey Lantern; traga os sapatos de dança."
+    },
+    {
+      "id": "declan-ru7m39",
+      "file": "declan-ru7m39.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came! As promised, I’m going to start with your slow air.",
+      "pt": "Você veio! Como prometido, vou começar com o seu slow air."
+    },
+    {
+      "id": "declan-13qvoav",
+      "file": "declan-13qvoav.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You came! As promised, I’m going to start with your lively jig.",
+      "pt": "Você veio! Como prometido, vou começar com o seu jig animado."
+    },
+    {
+      "id": "aisling-2ej6ne",
+      "file": "aisling-2ej6ne.mp3",
+      "voice": "aisling",
+      "scene": "B1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "And I’m going to sing the second verse, thanks to you!",
+      "pt": "E eu vou cantar o segundo verso, graças a você!"
+    },
+    {
+      "id": "declan-14qzc80",
+      "file": "declan-14qzc80.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The tune you picked this afternoon, of course! Just listen.",
+      "pt": "A música que você escolheu à tarde, claro! Só escuta."
+    },
+    {
+      "id": "declan-5vbrx4",
+      "file": "declan-5vbrx4.mp3",
+      "voice": "declan",
+      "scene": "B1 declan_apresentacao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Here, I wrote the tune down for you, so you can hum it in Freiburg.",
+      "pt": "Tome, escrevi a música para você cantarolar em Freiburg."
+    },
+    {
+      "id": "aisling-16ppty8",
+      "file": "aisling-16ppty8.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I sing on Grafton Street in the afternoon and draw portraits when it rains.",
+      "pt": "Oi! Eu canto na Grafton Street à tarde e desenho retratos quando chove."
+    },
+    {
+      "id": "aisling-sef0bz",
+      "file": "aisling-sef0bz.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You talked to Declan? So the session is tonight, is it?",
+      "pt": "Você falou com o Declan? Então a sessão é hoje à noite, é?"
+    },
+    {
+      "id": "aisling-91ohtr",
+      "file": "aisling-91ohtr.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Do you like music? My friend Declan plays tunes in Temple Bar most nights.",
+      "pt": "Você gosta de música? Meu amigo Declan toca em Temple Bar quase toda noite."
+    },
+    {
+      "id": "aisling-1h84yg8",
+      "file": "aisling-1h84yg8.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha! I wish. I only sing here for a few coins.",
+      "pt": "Ha! Quem dera. Só canto aqui por umas moedas."
+    },
+    {
+      "id": "aisling-1kvk8a4",
+      "file": "aisling-1kvk8a4.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand, tell him I’ll be there at eight with my voice warmed up!",
+      "pt": "Ótimo, diga a ele que estarei lá às oito com a voz aquecida!"
+    },
+    {
+      "id": "aisling-17jame5",
+      "file": "aisling-17jame5.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_grafton",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Go and find Declan in Temple Bar, he’s always looking for a tune.",
+      "pt": "Vá procurar o Declan em Temple Bar, ele sempre quer uma música."
+    },
+    {
+      "id": "orla-d7qjhz",
+      "file": "orla-d7qjhz.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Have a look at this old silver locket; it came in a box from Merrion Square.",
+      "pt": "Olá! Dá uma olhada neste medalhão antigo de prata; veio numa caixa de Merrion Square."
+    },
+    {
+      "id": "orla-y0a8ut",
+      "file": "orla-y0a8ut.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A tourist swore it was Michael Collins’s locket. Is it true, or just a good story?",
+      "pt": "Um turista jurou que era o medalhão do Michael Collins. É verdade, ou só uma boa história?"
+    },
+    {
+      "id": "orla-gg8osd",
+      "file": "orla-gg8osd.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hmm, a tourist’s story isn’t a fact. Maeve at Trinity or Séamus in Merrion Square could check.",
+      "pt": "Hmm, história de turista não é fato. A Maeve no Trinity ou o Séamus em Merrion Square podem conferir."
+    },
+    {
+      "id": "orla-6wop9z",
+      "file": "orla-6wop9z.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Five euro; it’s old, but the streets are true.",
+      "pt": "Cinco euros; é antigo, mas as ruas são fiéis."
+    },
+    {
+      "id": "orla-1andduh",
+      "file": "orla-1andduh.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_arcade",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Come back with a fact, not a story, and I’ll make it worth your while.",
+      "pt": "Ótimo! Volte com um fato, não com história, e vai valer a pena."
+    },
+    {
+      "id": "maeve-xxfzv4",
+      "file": "maeve-xxfzv4.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A locket? The mark matches our archive: it was made by a Dublin silversmith in 1894.",
+      "pt": "Um medalhão? A marca bate com o nosso arquivo: foi feito por um ourives de Dublin em 1894."
+    },
+    {
+      "id": "maeve-16577z3",
+      "file": "maeve-16577z3.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "With your Trinity pass, I can even show you the old books with the mark.",
+      "pt": "Com o seu passe do Trinity, posso até mostrar os livros velhos com a marca."
+    },
+    {
+      "id": "maeve-mjes51",
+      "file": "maeve-mjes51.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No: Collins was only born in 1890, so it’s a rumour, not a fact.",
+      "pt": "Não: o Collins só nasceu em 1890, então é boato, não fato."
+    },
+    {
+      "id": "seamus-7e8qr2",
+      "file": "seamus-7e8qr2.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That locket? It was old Mrs Byrne’s, from number 18; her father made it in his shop in 1894.",
+      "pt": "Esse medalhão? Era da velha Sra. Byrne, do número 18; o pai dela fez na oficina em 1894."
+    },
+    {
+      "id": "seamus-1gmrryt",
+      "file": "seamus-1gmrryt.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_medalhao",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No: Collins was only born in 1890, so it’s a rumour, not a fact.",
+      "pt": "Não: o Collins só nasceu em 1890, então é boato, não fato."
+    },
+    {
+      "id": "orla-2tar38",
+      "file": "orla-2tar38.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "So, what did you find? Is the Collins story true?",
+      "pt": "E então, o que você descobriu? A história do Collins é verdade?"
+    },
+    {
+      "id": "orla-sqyeuw",
+      "file": "orla-sqyeuw.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hmm, is that a fact or a story? What did the archive or Séamus say?",
+      "pt": "Hmm, isso é fato ou história? O que o arquivo ou o Séamus disseram?"
+    },
+    {
+      "id": "orla-10m8wr9",
+      "file": "orla-10m8wr9.mp3",
+      "voice": "orla",
+      "scene": "B1 orla_procedencia",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A real fact, not a story! Thanks a million: one euro off anything here, from now on.",
+      "pt": "Um fato de verdade, não história! Muitíssimo obrigada: um euro a menos em tudo aqui, daqui pra frente."
+    },
+    {
+      "id": "maeve-1ctkmp",
+      "file": "maeve-1ctkmp.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi, I’m Maeve! I study history here at Trinity. Can you read the notice with me?",
+      "pt": "Oi, sou a Maeve! Estudo história aqui no Trinity. Você lê o aviso comigo?"
+    },
+    {
+      "id": "maeve-1t1pzix",
+      "file": "maeve-1t1pzix.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "PUBLIC TALK: The Book of Kells. Thursday, 4 pm, Old Library. Free with a visitor pass.",
+      "pt": "PALESTRA ABERTA: O Book of Kells. Quinta, 16h, Old Library. Grátis com passe de visitante."
+    },
+    {
+      "id": "maeve-lzvo5n",
+      "file": "maeve-lzvo5n.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The notice is on the library door. So, when and where is the talk?",
+      "pt": "O aviso está na porta da biblioteca. Então, quando e onde é a palestra?"
+    },
+    {
+      "id": "maeve-wxrb7c",
+      "file": "maeve-wxrb7c.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_trinity",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Not quite; read it again: Thursday at 4 pm, in the Old Library.",
+      "pt": "Não exatamente; leia de novo: quinta às 16h, na Old Library."
+    },
+    {
+      "id": "maeve-mn0c1r",
+      "file": "maeve-mn0c1r.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The Book of Kells was made by monks around the year 800, and it’s kept here in the Old Library.",
+      "pt": "O Book of Kells foi feito por monges por volta do ano 800 e fica guardado aqui na Old Library."
+    },
+    {
+      "id": "maeve-1efzl3w",
+      "file": "maeve-1efzl3w.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yesterday a tourist told me one monk made it in a single night. True, or a story?",
+      "pt": "Ontem um turista me disse que um monge fez tudo numa única noite. Verdade ou história?"
+    },
+    {
+      "id": "maeve-kniajm",
+      "file": "maeve-kniajm.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Not at all: many monks worked on it for years. One night is just a story.",
+      "pt": "De jeito nenhum: muitos monges trabalharam nele por anos. Uma noite é só história."
+    },
+    {
+      "id": "maeve-cp3pi4",
+      "file": "maeve-cp3pi4.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_kells",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Exactly! Here’s a visitor pass for Thursday; it opens the archive too, if you ever need it.",
+      "pt": "Exato! Aqui está um passe para quinta; abre o arquivo também, se precisar."
+    },
+    {
+      "id": "maeve-5r793",
+      "file": "maeve-5r793.mp3",
+      "voice": "maeve",
+      "scene": "B1 maeve_eco",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Eoin told the whole class you found his bag and walked it over to Merrion Square!",
+      "pt": "O Eoin contou para a turma toda que você achou a mala e levou até Merrion Square!"
+    },
+    {
+      "id": "fiona-54jf4e",
+      "file": "fiona-54jf4e.mp3",
+      "voice": "fiona",
+      "scene": "B1 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi, sorry, could you help me? Biscuit lost his red collar somewhere in the park this morning.",
+      "pt": "Oi, desculpa, você poderia me ajudar? O Biscuit perdeu a coleira vermelha em algum lugar do parque hoje de manhã."
+    },
+    {
+      "id": "fiona-1cv6npn",
+      "file": "fiona-1cv6npn.mp3",
+      "voice": "fiona",
+      "scene": "B1 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "It’s small and red, with his name on it. Rónán, the park keeper near the lake, sees everything.",
+      "pt": "É pequena e vermelha, com o nome dele. O Rónán, o guarda perto do lago, vê tudo."
+    },
+    {
+      "id": "fiona-1powu1d",
+      "file": "fiona-1powu1d.mp3",
+      "voice": "fiona",
+      "scene": "B1 fiona_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, a collar: a small red one, for a dog!",
+      "pt": "Não, uma coleira: pequena e vermelha, de cachorro!"
+    },
+    {
+      "id": "ronan-12z4zdi",
+      "file": "ronan-12z4zdi.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello there! Welcome to St Stephen’s Green; the ducks are all next to the lake today.",
+      "pt": "Olá! Bem-vindo(a) ao St Stephen’s Green; os patos estão todos ao lado do lago hoje."
+    },
+    {
+      "id": "ronan-1av2lmc",
+      "file": "ronan-1av2lmc.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A red collar? I saw one behind the green bench, next to the lake, under the big tree.",
+      "pt": "Uma coleira vermelha? Vi uma atrás do banco verde, ao lado do lago, embaixo da árvore grande."
+    },
+    {
+      "id": "ronan-1hx7rzs",
+      "file": "ronan-1hx7rzs.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "The park is open until dark, so enjoy the walk around the lake.",
+      "pt": "O parque fica aberto até escurecer, então aproveite o passeio em volta do lago."
+    },
+    {
+      "id": "ronan-t4p2s5",
+      "file": "ronan-t4p2s5.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_green",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, not in the lake, thank God: behind the bench, next to the lake.",
+      "pt": "Não, no lago não, graças a Deus: atrás do banco, ao lado do lago."
+    },
+    {
+      "id": "fiona-1nrsjg3",
+      "file": "fiona-1nrsjg3.mp3",
+      "voice": "fiona",
+      "scene": "B1 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Any news from Rónán? Where did he see the collar?",
+      "pt": "Alguma novidade do Rónán? Onde ele viu a coleira?"
+    },
+    {
+      "id": "fiona-1sypcb6",
+      "file": "fiona-1sypcb6.mp3",
+      "voice": "fiona",
+      "scene": "B1 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Up in the tree? Biscuit is a dog, not a bird! Where exactly?",
+      "pt": "Lá em cima na árvore? O Biscuit é cachorro, não passarinho! Onde exatamente?"
+    },
+    {
+      "id": "fiona-1d0w1do",
+      "file": "fiona-1d0w1do.mp3",
+      "voice": "fiona",
+      "scene": "B1 fiona_coleira",
+      "city": "dublin",
+      "lang": "en",
+      "de": "There it is! Thanks a million; here, I drew the lake and the bench for you.",
+      "pt": "Aí está! Muitíssimo obrigada; tome, desenhei o lago e o banco para você."
+    },
+    {
+      "id": "seamus-w4zpf7",
+      "file": "seamus-w4zpf7.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello, and welcome to the shop! Books, tea and postcards; take your time.",
+      "pt": "Olá, bem-vindo(a) à loja! Livros, chá e cartões-postais; sem pressa."
+    },
+    {
+      "id": "seamus-7tf74f",
+      "file": "seamus-7tf74f.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Could you take a note to Mrs Byrne for me? Number 18: the blue door, between the red door and the yellow door.",
+      "pt": "Você poderia levar um bilhete para a Sra. Byrne? Número 18: a porta azul, entre a porta vermelha e a amarela."
+    },
+    {
+      "id": "seamus-4lzjgr",
+      "file": "seamus-4lzjgr.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Two euro, thank you; write it in English and I’ll check it for you.",
+      "pt": "Dois euros, obrigado; escreva em inglês que eu confiro para você."
+    },
+    {
+      "id": "seamus-lwqvnh",
+      "file": "seamus-lwqvnh.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Four euro; it has the DART times and the park hours too.",
+      "pt": "Quatro euros; tem os horários do DART e dos parques também."
+    },
+    {
+      "id": "seamus-yc8ezg",
+      "file": "seamus-yc8ezg.mp3",
+      "voice": "seamus",
+      "scene": "B1 seamus_livraria",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No, no: the blue door, number 18, between the red one and the yellow one.",
+      "pt": "Não, não: a porta azul, número 18, entre a vermelha e a amarela."
+    },
+    {
+      "id": "merrion-ol46oj",
+      "file": "merrion-ol46oj.mp3",
+      "voice": "merrion",
+      "scene": "B1 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Three Georgian houses: number 16 with a red door, number 18 with a blue door, number 20 with a yellow door.",
+      "pt": "Três casas georgianas: número 16 com porta vermelha, 18 com porta azul, 20 com porta amarela."
+    },
+    {
+      "id": "merrion-1dtxzk7",
+      "file": "merrion-1dtxzk7.mp3",
+      "voice": "merrion",
+      "scene": "B1 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A man opens the red door: “Mrs Byrne? She’s next door, number 18, the blue one.”",
+      "pt": "Um homem abre a porta vermelha: “Sra. Byrne? É na casa do lado, número 18, a azul.”"
+    },
+    {
+      "id": "merrion-1ih934k",
+      "file": "merrion-1ih934k.mp3",
+      "voice": "merrion",
+      "scene": "B1 portas_merrion",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Mrs Byrne opens the blue door: “A note from Séamus! Thanks a million. My grandson Colin will be delighted.”",
+      "pt": "A Sra. Byrne abre a porta azul: “Um bilhete do Séamus! Muitíssimo obrigada. O meu neto Colin vai adorar.”"
+    },
+    {
+      "id": "colin-bwnncr",
+      "file": "colin-bwnncr.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hi! I ride my bike along the quays every day, from Connolly Station to the Ha’penny Bridge.",
+      "pt": "Oi! Ando de bicicleta pelas quays todo dia, de Connolly Station até a Ha’penny Bridge."
+    },
+    {
+      "id": "colin-69lm6m",
+      "file": "colin-69lm6m.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You look a bit lost; where are you trying to go?",
+      "pt": "Você parece meio perdido(a); para onde quer ir?"
+    },
+    {
+      "id": "colin-k1c0al",
+      "file": "colin-k1c0al.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha! I think you mean: how do I get to the bridge?",
+      "pt": "Ha! Acho que você quer dizer: como chego à ponte?"
+    },
+    {
+      "id": "colin-1d278pk",
+      "file": "colin-1d278pk.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_quays",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Go straight along the quays for five minutes; the white bridge is on your left.",
+      "pt": "Siga reto pelas quays por cinco minutos; a ponte branca fica à sua esquerda."
+    },
+    {
+      "id": "colin-351qp3",
+      "file": "colin-351qp3.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "My gran said you found the blue door at number 18 with Séamus’s note. Thanks a million!",
+      "pt": "A minha avó disse que você achou a porta azul do 18 com o bilhete do Séamus. Muitíssimo obrigado!"
+    },
+    {
+      "id": "colin-l4isrg",
+      "file": "colin-l4isrg.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I work for Irish Rail at Connolly, so your next train to Freiburg or Strasbourg is on me.",
+      "pt": "Trabalho na Irish Rail em Connolly, então o seu próximo trem para Freiburg ou Strasbourg é por minha conta."
+    },
+    {
+      "id": "colin-o40je1",
+      "file": "colin-o40je1.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_recado",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, not my bike! A free train ticket from Connolly Station.",
+      "pt": "Ha, a bicicleta não! Uma passagem de trem grátis de Connolly Station."
+    },
+    {
+      "id": "siobhan-9lsnpn",
+      "file": "siobhan-9lsnpn.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Hello! Welcome to the Ha’penny Bridge; it was built in 1816, over the river Liffey.",
+      "pt": "Olá! Bem-vindo(a) à Ha’penny Bridge; foi construída em 1816, sobre o rio Liffey."
+    },
+    {
+      "id": "siobhan-1apf1g2",
+      "file": "siobhan-1apf1g2.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "People paid half a penny to cross it, hence the name; that part is true.",
+      "pt": "As pessoas pagavam meio penny para atravessar, daí o nome; essa parte é verdade."
+    },
+    {
+      "id": "siobhan-1ad3w18",
+      "file": "siobhan-1ad3w18.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Not at all, it’s old: 1816, over two hundred years.",
+      "pt": "Nada disso, é antiga: 1816, mais de duzentos anos."
+    },
+    {
+      "id": "siobhan-nvj4jk",
+      "file": "siobhan-nvj4jk.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_ponte",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Cross the bridge, go straight through the arch, and you’re in Temple Bar.",
+      "pt": "Atravesse a ponte, siga reto pelo arco, e você está em Temple Bar."
+    }
+  ]
+}

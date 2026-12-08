@@ -79,7 +79,7 @@ const ITENS_15 = [
 ]
 
 const sato: NpcDef = {
-  id: 'sato', curriculo: ITENS_15, who: 'sato', at: { x: 18.5, z: -3.5 }, node: 'sato_loja', done: 'sato:loja',
+  id: 'sato', role: 'Dono da loja de ferramentas', summary: 'Vende formões e plainas no 1º andar, bolsas e roupas no 2º e livros no 3º; vendedor entusiasmado, soube de você pelo Haruto.', curriculo: ITENS_15, who: 'sato', at: { x: 18.5, z: -3.5 }, node: 'sato_loja', done: 'sato:loja',
   color: '#4a5a3c', apron: '#8a6a4a', modelo: 'fig_trabalhador',
 }
 

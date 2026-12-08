@@ -125,7 +125,7 @@ export function outrosJeitos(objetivo: string, itens: readonly ItemCurriculo[], 
   const out: { orig: string; pt: string; de: string }[] = []
   const vistos = new Set((o.menos ?? []).map(x => chaveBusca(x)))
   const por = (orig: string, pt: string, de: string) => { const k = chaveBusca(orig); if (k && !vistos.has(k)) { vistos.add(k); out.push({ orig, pt, de }) } }
-  for (const f of Object.values(o.fichas ?? {})) for (const op of f.oportunidades ?? []) if (op.objetivo === objetivo) for (const a of op.alternativas) por(a.orig, a.pt, `aceito por ${f.nome}`)
+  for (const f of Object.values(o.fichas ?? {})) for (const op of f.oportunidades ?? []) if (op.objetivo === objetivo) for (const a of op.alternativas ?? []) por(a.orig, a.pt, `aceito por ${f.nome}`)
   const can = itens.find(i => i.id === objetivo)
   // Numa cena que declara o objetivo, só entra a resposta que de fato o cumpre (uma variante dela traz a
   // frase-modelo); as variantes autorais da mesma resposta dizem o mesmo de outro jeito ("Schwarz, bitte").
@@ -289,7 +289,8 @@ export function haQuanto(t: number, agora: number): string {
 export function explicarMarco(nome: NomeMarco, m: Marco, npc: (id: string) => string): string {
   const quem = m.npc && m.npc !== 'caderno' ? ` com ${npc(m.npc)}` : ''
   const apoio = m.apoios.length ? `, com apoio (${m.apoios.map(a => APOIO_PT[a] ?? a).join('; ')})` : nome === 'recuperacao' || nome === 'reutilizacao' || nome === 'lembrou7' ? ', sem sugestão aberta e sem a forma na fala anterior' : ''
-  const extra = nome === 'lembrou7' ? ` Fazia ${m.dias} dias que a forma não aparecia para você.` : ''
+  const extra = (nome === 'lembrou7' ? ` Fazia ${m.dias} dias que a forma não aparecia para você.` : '')
+    + (m.juiz === 'modelo' ? ' O morador entendeu o que você quis, sem a frase-modelo: conta a intenção, não uma forma.' : '')
   return `${MARCO_ROTULO[nome]}: ${dataCurta(m.t)}${quem}, ${CANAL_PT[m.canal] ?? m.canal} ${ORIGEM_PT[m.origem] ?? ''}${apoio}.${extra}`
 }
 

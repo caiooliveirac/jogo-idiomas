@@ -38,6 +38,6 @@ Vale para qualquer agente, de qualquer projeto ou thread, que mexa neste reposit
 3. Sem acesso de escrita ao vault: escreva o conteúdo do handoff no PR e diga qual acesso faltou.
 
 ## 5. Limites que continuam
-- `src/core/` sem DOM · `src/render/` three.js · `src/ui/` HTML · `src/content/` só dados · zero API paga em `src/`. Única exceção autorizada (Caio, 07/12): a conversa livre chama o Haiku 5.5 **só pelo servidor** (`server/`, serviço `jogo-conversa` no magalu, chave em `/etc/jogo-idiomas/conversa.env`, teto diário `CONVERSA_TETO_USD_DIA`); o navegador nunca vê a chave e o jogo conversa sem ela (motor local).
+- `src/core/` sem DOM · `src/render/` three.js · `src/ui/` HTML · `src/content/` só dados · zero API paga em `src/`. Única exceção autorizada (Caio, 07/12): a conversa livre chama o Haiku 5.5 **só pelo servidor** (`server/`, serviço `jogo-conversa` no magalu, chave em `/etc/jogo-idiomas/conversa.env`, teto diário `CONVERSA_TETO_USD_DIA`); o navegador nunca vê a chave e o jogo conversa sem ela (motor local). Mesma regra para a voz dos moradores na conversa livre (Caio, 07/12/2026): ElevenLabs **só pelo servidor** (`ELEVENLABS_API_KEY` no mesmo arquivo, teto `VOZ_TETO_CARACTERES_DIA`, uma voz de nativo por morador em `server/vozes.ts`); sem chave ou sem crédito a conversa segue em texto, nunca com a voz do navegador.
 - Asset novo: procedência e sha256 em `public/modelos/CREDITOS.md`. Gasto pago (Tripo, Meshy, ElevenLabs) só com conceito aprovado pelo Caio.
 - `docs/missoes/` e `docs/evidencias/` são histórico, não regra.

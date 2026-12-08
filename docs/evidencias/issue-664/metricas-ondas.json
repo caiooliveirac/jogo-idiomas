@@ -1,0 +1,160 @@
+{
+  "issue": 664,
+  "missao": 653,
+  "parte": "t3",
+  "geradoEm": "2026-12-08T00:48:46.714Z",
+  "nota": "Medição determinística sem navegador sobre public/modelos/*.glb atuais (desktop 2K); com as variantes mobile ≤1024 px da t1 os bytes da onda inicial caem ainda mais.",
+  "cidades": {
+    "freiburg": {
+      "totalModelosUnicos": 68,
+      "inicialModelosUnicos": 19,
+      "corredorNovosModelosUnicos": 23,
+      "restoNovosModelosUnicos": 26,
+      "reducaoModelosInicialPct": 72.1,
+      "bytesDesktopTotalMB": 66.83,
+      "bytesDesktopInicialMB": 23.06,
+      "reducaoBytesInicialPct": 65.5,
+      "itensPorOnda": {
+        "inicial": 13,
+        "corredor": 21,
+        "resto": 37
+      },
+      "freiburgDetalhe": {
+        "modelosInicial": [
+          "anim/acoes",
+          "anim/heroi",
+          "anim/homem",
+          "anim/hug",
+          "anim/mulher",
+          "anim/variacoes",
+          "baker_basket",
+          "base_young",
+          "casa14",
+          "casa15",
+          "frau_hug",
+          "heroi_ele",
+          "hug_brezel",
+          "joris",
+          "kaufhaus",
+          "mercado1",
+          "mercado2",
+          "mercado6",
+          "muenster"
+        ],
+        "modelosNovosCorredor": [
+          "anim/crianca",
+          "anim/lena",
+          "casa1",
+          "casa13",
+          "casa2",
+          "casa6",
+          "casa7",
+          "casa8",
+          "casa9",
+          "cucos",
+          "fig_trabalhador",
+          "fischbrunnen",
+          "gargula",
+          "jonas_hoffmann",
+          "lena",
+          "meier",
+          "mercado3",
+          "mercado4",
+          "mia_diorama",
+          "placa_brezel",
+          "placa_uva",
+          "player_m",
+          "yilmaz"
+        ],
+        "modelosNovosResto": [
+          "archiv",
+          "base_old",
+          "bonde",
+          "canal_casa1",
+          "canal_casa2",
+          "canal_ponte",
+          "casa10",
+          "casa11",
+          "casa12",
+          "casa16",
+          "casa17",
+          "casa18",
+          "casa3",
+          "casa4",
+          "casa5",
+          "crocodilo",
+          "kornhaus",
+          "lenz",
+          "martinstor",
+          "mercado5",
+          "player_f",
+          "schwabentor",
+          "seidel",
+          "sommer",
+          "weinstube",
+          "werkstatt"
+        ]
+      }
+    },
+    "strasbourg": {
+      "totalModelosUnicos": 26,
+      "inicialModelosUnicos": 14,
+      "corredorNovosModelosUnicos": 3,
+      "restoNovosModelosUnicos": 9,
+      "reducaoModelosInicialPct": 46.2,
+      "bytesDesktopTotalMB": 26.91,
+      "bytesDesktopInicialMB": 13.87,
+      "reducaoBytesInicialPct": 48.5,
+      "itensPorOnda": {
+        "inicial": 9,
+        "corredor": 6,
+        "resto": 22
+      }
+    },
+    "kyoto": {
+      "totalModelosUnicos": 23,
+      "inicialModelosUnicos": 17,
+      "corredorNovosModelosUnicos": 3,
+      "restoNovosModelosUnicos": 3,
+      "reducaoModelosInicialPct": 26.1,
+      "bytesDesktopTotalMB": 24.6,
+      "bytesDesktopInicialMB": 17.89,
+      "reducaoBytesInicialPct": 27.3,
+      "itensPorOnda": {
+        "inicial": 15,
+        "corredor": 7,
+        "resto": 108
+      }
+    },
+    "cairo": {
+      "totalModelosUnicos": 14,
+      "inicialModelosUnicos": 9,
+      "corredorNovosModelosUnicos": 0,
+      "restoNovosModelosUnicos": 5,
+      "reducaoModelosInicialPct": 35.7,
+      "bytesDesktopTotalMB": 11.06,
+      "bytesDesktopInicialMB": 7.42,
+      "reducaoBytesInicialPct": 32.9,
+      "itensPorOnda": {
+        "inicial": 4,
+        "corredor": 0,
+        "resto": 5
+      }
+    },
+    "xian": {
+      "totalModelosUnicos": 25,
+      "inicialModelosUnicos": 17,
+      "corredorNovosModelosUnicos": 4,
+      "restoNovosModelosUnicos": 4,
+      "reducaoModelosInicialPct": 32,
+      "bytesDesktopTotalMB": 25.83,
+      "bytesDesktopInicialMB": 19.02,
+      "reducaoBytesInicialPct": 26.4,
+      "itensPorOnda": {
+        "inicial": 18,
+        "corredor": 12,
+        "resto": 137
+      }
+    }
+  }
+}

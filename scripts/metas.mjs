@@ -9,7 +9,7 @@ import { world } from '../src/content/world.ts'
 import { FICHAS } from '../src/content/conversa/index.ts'
 import { EIXOS, META_PADRAO, medir, faltas } from '../src/core/metas.ts'
 
-const PLANEJADAS = { freiburg: 'Freiburg', strasbourg: 'Strasbourg', kyoto: 'Kyoto', xian: "Xi'an", cairo: 'Cairo' }
+const PLANEJADAS = { freiburg: 'Freiburg', strasbourg: 'Strasbourg', kyoto: 'Kyoto', xian: "Xi'an", cairo: 'Cairo', dublin: 'Dublin' }
 const args = process.argv.slice(2)
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined }
 const cidadeArg = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--')))

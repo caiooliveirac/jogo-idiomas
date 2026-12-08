@@ -14,19 +14,21 @@ const fontes = [
   readFileSync(new URL('../public/voz/manifest/_base.json', import.meta.url), 'utf8'),
   readFileSync(new URL('../acervo/legado-idiomas/voz/vozes-candidatas.json', import.meta.url), 'utf8'),
   readFileSync(new URL('../acervo/legado-idiomas/manifesto.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('./vozes.ts', import.meta.url), 'utf8'),
 ].join('\n')
 // Script de cada idioma, para conferir que a frase de teste está no idioma-alvo.
-const ESCRITA: Record<string, RegExp> = { de: /[äöüßÄÖÜ]|\b(und|ist|der|die|das|Sie|du)\b/u, fr: /[éèêàçù]|\b(le|la|les|une?|et|vous)\b/u, ja: /[぀-ヿ]/u, zh: /[一-鿿]/u, arz: /[؀-ۿ]/u }
+const ESCRITA: Record<string, RegExp> = { de: /[äöüßÄÖÜ]|\b(und|ist|der|die|das|Sie|du)\b/u, fr: /[éèêàçù]|\b(le|la|les|une?|et|vous)\b/u, ja: /[぀-ヿ]/u, zh: /[一-鿿]/u, en: /\b(the|is|from|you|of|at|in|on|to|and|today)\b/iu, arz: /[؀-ۿ]/u }
 const LOCAIS: Record<string, RegExp> = {
   freiburg: /Münsterplatz|Bächle|Fischbrunnen|Bäckerei Hug|Schiffle|Brezel|Münster/u,
   strasbourg: /Place de la Cathédrale|Boulangerie Roux|tarte flambée|Strasbourg|Cathédrale/u,
   kyoto: /八坂通り|かんな|町家|お寺|お茶|掃除/u,
   xian: /北院门|羊肉泡馍|鼓楼|皮影|化觉巷|陕西|药/u,
   cairo: /شارع المعز|قهوة|القهوة|كشري|شاي بالنعناع|بلح|الصيدلية/u,
+  dublin: /Connolly Station|Liffey Lantern|Moore Street|Book of Kells|Trinity College|George’s Street Arcade|Merrion Square|Dublin/u,
 }
 
 describe('catálogo de vozes da conversa (eleven_v4_turbo)', () => {
-  it('(a) cobre todos os NPCs de FICHAS das 5 cidades + freiburg.lena', () => {
+  it('(a) cobre todos os NPCs de FICHAS das cidades jogáveis + freiburg.lena', () => {
     expect(Object.keys(CATALOGO_VOZES).sort()).toEqual(Object.keys(FICHAS).sort())
     for (const [cidade, fichas] of Object.entries(FICHAS)) for (const npc of Object.keys(fichas)) expect(vozDoNpc(cidade, npc), `${cidade}.${npc}`).not.toBeNull()
     expect(vozDoNpc('freiburg', 'lena')).not.toBeNull()
