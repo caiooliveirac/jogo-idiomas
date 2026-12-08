@@ -8,7 +8,7 @@
 // (o mesmo morador atende lá dentro: dublin-interiores.ts, t2).
 // Currículo: enquanto o currículo `en` (t1) não está na base, `curriculoEnDublin` declara SÓ os itens que estas
 // cenas usam (cidade `dublin`), no formato `en.can.*` / `en.gram.*`; `conferirNorte` aceita esta ponte como extra.
-import type { CityContent, Level, NpcDef, Vec } from '../core/types.ts'
+import type { CityContent, Dialog, Level, NpcDef, Vec } from '../core/types.ts'
 import type { CurriculoIdioma, ItemCurriculo } from '../core/curriculo.ts'
 import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { ARCO_MALA, CAPS_MALA, FIO_MALA } from './dublin-arco-mala.ts'
@@ -112,7 +112,16 @@ const npcs: NpcDef[] = [
 ]
 
 const LEVELS: Level[] = ['A1', 'A2', 'B1']
-const dialog = Object.fromEntries(LEVELS.map(n => [n, { ...ARCO_MALA[n], ...MERCADO_PUB[n], ...CULTURA_PARQUE[n] }])) as CityContent['dialog']
+const chave = (t: string) => t.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
+/** Variante de produção só conta se não for cópia do botão nem de fala visível do nó (senão é clique, não produção). */
+function semCopia(d: Dialog): Dialog {
+  return Object.fromEntries(Object.entries(d).map(([id, no]) => [id, { ...no, choices: no.choices.map(c => {
+    if (!c.producoes) return c
+    const producoes = c.producoes.filter(p => !no.choices.some(x => chave(x.de) === chave(p)) && !no.lines.some(l => chave(l.de).includes(chave(p))))
+    return { ...c, producoes }
+  }) }]))
+}
+const dialog = Object.fromEntries(LEVELS.map(n => [n, semCopia({ ...ARCO_MALA[n], ...MERCADO_PUB[n], ...CULTURA_PARQUE[n] })])) as CityContent['dialog']
 
 const bark = (n: Level) => ({ wie_bitte: { who: 'ciaran', de: n === 'A1' ? 'Sorry? Say that again, please.' : 'Sorry, can you say that again?', pt: 'Desculpe? Pode repetir?' } })
 
@@ -135,9 +144,11 @@ const base: CityContent = {
   npcs,
   spots: [SPOT_PORTAS],
   speakers: {
-    ciaran: 'Ciarán Byrne', siobhan: 'Siobhán Ryan', aoife: 'Aoife Doyle', declan: 'Declan Kavanagh', niamh: 'Niamh Gallagher', padraig: 'Pádraig Nolan',
-    orla: 'Orla Brennan', aisling: 'Aisling Byrne', maeve: 'Maeve O’Sullivan', eoin: 'Eoin Duffy', seamus: 'Séamus Kelly', fiona: 'Fiona Murphy',
-    ronan: 'Rónán Walsh', colin: 'Colin Power', merrion: 'Merrion Square',
+    // nome de chamada (o mesmo de `reward.friend`); sobrenomes: Byrne, Ryan, Doyle, Kavanagh, Gallagher, Nolan, Brennan,
+    // Byrne, O’Sullivan, Duffy, Kelly, Murphy, Walsh, Power (role/summary e conversa livre, t4)
+    ciaran: 'Ciarán', siobhan: 'Siobhán', aoife: 'Aoife', declan: 'Declan', niamh: 'Niamh', padraig: 'Pádraig',
+    orla: 'Orla', aisling: 'Aisling', maeve: 'Maeve', eoin: 'Eoin', seamus: 'Séamus', fiona: 'Fiona',
+    ronan: 'Rónán', colin: 'Colin', merrion: 'Merrion Square',
   },
   memoria: ['mala:', 'jantar:', 'moore:', 'sessao:', 'orla:', 'green:', 'trinity:', 'merrion:', 'ciaran:', 'siobhan:', 'aoife:', 'declan:', 'niamh:', 'padraig:', 'aisling:', 'maeve:', 'eoin:', 'seamus:', 'fiona:', 'ronan:', 'colin:'],
   fios: [FIO_MALA, FIO_JANTAR, FIO_SESSAO, ...FIOS_CULTURA_PARQUE],

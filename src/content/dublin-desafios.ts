@@ -44,7 +44,7 @@ export const DESAFIOS_DUBLIN: ChallengeDef[] = [
   },
   {
     id: 'dublin-mercado', v: CHALLENGE_SCHEMA, lang: 'en', titulo: 'Moore Street com dez euros', modalidade: 'fala-livre', skill: 'fala',
-    skillsSecundarias: ['vocabulario', 'escuta'],
+    skillsSecundarias: ['vocabulario'],
     mecanismo: 'Comprar soda bread e legumes dentro do orçamento, recusar o exagero e negociar com educação o preço de freguês (desconto lembrado).',
     contexto: { quest: 'dublin-jantar', no: 'padraig_moore', nos: ['niamh_moore', 'niamh_fregues', 'aoife_lantern'], npc: 'padraig', fimFlags: ['moore:legumes'], cena: 'Bancas da Moore Street.' },
     porNivel: {
@@ -52,7 +52,7 @@ export const DESAFIOS_DUBLIN: ChallengeDef[] = [
       A2: { suporte: 'Tradução ao tocar.', complexidade: 'Pedir, perguntar o melhor preço e ficar no orçamento.' },
       B1: { suporte: 'Tradução sob ajuda.', complexidade: 'Comparar bancas e negociar o desconto da próxima compra.' },
     },
-    evidencia: EVID_FALA, assistPermitida: ASSIST, oportunidades: { fala: 3, vocabulario: 2, escuta: 1 },
+    evidencia: EVID_FALA, assistPermitida: ASSIST, oportunidades: { fala: 3, vocabulario: 2 },
     vocabAlvo: ['the market', 'euro', 'the dinner'],
   },
   {

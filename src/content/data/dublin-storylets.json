@@ -64,8 +64,7 @@
         "fala",
         "vocabulario"
       ],
-      "professionAction": "negociar",
-      "challengeId": "dublin-mercado"
+      "professionAction": "negociar"
     },
     {
       "id": "niamh-fregues",
@@ -104,8 +103,7 @@
       "skills": [
         "fala",
         "escuta"
-      ],
-      "challengeId": "dublin-mercado"
+      ]
     },
     {
       "id": "seamus-jantar",

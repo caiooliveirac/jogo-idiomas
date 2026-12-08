@@ -37,7 +37,7 @@ function cenas(n: Level): Dialog {
       }),
       diz('aoife', {
         A1: ['On Friday we have a dinner. Help me?', 'Na sexta temos um jantar. Me ajuda?'],
-        A2: ['On Friday we have a community dinner. Can you get bread and veg at the market?', 'Na sexta temos um jantar comunitário. Pode comprar pão e legumes no mercado?'],
+        A2: ['On Friday we have a community dinner. Can you go to the market?', 'Na sexta temos um jantar comunitário. Pode comprar pão e legumes no mercado?'],
         B1: ['On Friday there’s a community dinner here. Could you get soda bread and stew veg at Moore Street market for me?', 'Na sexta tem um jantar comunitário aqui. Você poderia comprar soda bread e legumes no mercado da Moore Street?'],
       }),
       diz('aoife', {
@@ -154,12 +154,13 @@ function cenas(n: Level): Dialog {
   })
   const semLegumes = (who: 'aoife' | 'seamus') => ({
     de: por('No veg yet. Sorry!', 'I don’t have the veg yet, sorry.', 'I don’t have the veg yet, sorry; I’ll go back to the market.'), pt: por('Ainda sem legumes. Desculpe!', 'Ainda não tenho os legumes, desculpe.', 'Ainda não tenho os legumes, desculpe; vou voltar ao mercado.'),
-    ok: true, info: true, producoes: ['I don’t have the veg yet.'], if: '!tem:dublin-stew-veg',
+    ok: true, producoes: ['I don’t have the veg yet.'], if: '!tem:dublin-stew-veg',
+    effect: 'fechar' as const,
     reply: [diz(who, { A1: ['No problem! The market is open.', 'Sem problema! O mercado está aberto.'], A2: ['No problem! Moore Street market is open until six.', 'Sem problema! O mercado da Moore Street abre até as seis.'], B1: ['No bother! Moore Street market is open until six; Pádraig has the veg.', 'Sem problema! O mercado da Moore Street abre até as seis; o Pádraig tem os legumes.'] })],
   })
 
   const aoife_jantar: DialogNode = { curriculo: ['en.can.combinar-encontro', 'en.can.agradecer'], lines: [jantarFala('aoife')], choices: [jantarChoice('aoife', 'Aoife'), semLegumes('aoife')] }
-  const seamus_jantar: DialogNode = { curriculo: ['en.can.combinar-encontro', 'en.can.agradecer'], lines: [jantarFala('seamus')], choices: [jantarChoice('seamus', 'Séamus'), semLegumes('seamus')] }
+  const seamus_jantar: DialogNode = { curriculo: ['en.can.pedir-comida', 'en.can.agradecer'], lines: [jantarFala('seamus')], choices: [jantarChoice('seamus', 'Séamus'), semLegumes('seamus')] }
 
   // ── sessão de folk ──
   const declan_sessao: DialogNode = {
@@ -193,7 +194,7 @@ function cenas(n: Level): Dialog {
   }
 
   const aisling_grafton: DialogNode = {
-    curriculo: ['en.can.cumprimentar', 'en.can.gostos', 'en.can.recado'],
+    curriculo: ['en.can.gostos', 'en.can.recado'],
     lines: [
       diz('aisling', {
         A1: ['Hi! I sing on Grafton Street.', 'Oi! Eu canto na Grafton Street.'],

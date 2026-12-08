@@ -43,14 +43,14 @@ function cenas(n: Level): Dialog {
   }
 
   const fatoMedalhao = (who: 'maeve' | 'seamus') => ({
-    de: por('So it’s from the 1890s. Thanks!', 'So it’s from the 1890s, not Collins. Thanks!', 'So it was made in the 1890s; the Collins story is a rumour. Thanks!'),
-    pt: por('Então é da década de 1890. Obrigado(a)!', 'Então é de 1890 e poucos, não do Collins. Obrigado(a)!', 'Então foi feito na década de 1890; a história do Collins é boato. Obrigado(a)!'),
+    de: por('So it’s from the 1890s. Collins is a rumour!', 'So it’s from the 1890s, not Collins. Thanks!', 'So it was made in the 1890s; the Collins story is a rumour. Thanks!'),
+    pt: por('Então é da década de 1890. Collins é boato!', 'Então é de 1890 e poucos, não do Collins. Obrigado(a)!', 'Então foi feito na década de 1890; a história do Collins é boato. Obrigado(a)!'),
     ok: true, producoes: ['It’s from the 1890s.', 'It’s a rumour.', 'Is it true?'], set: [ARCADE.fato],
     consequences: { npcId: who, affinityDelta: 1, rememberTag: 'medalhao', clues: ['medalhao-1890'] }, effect: 'fechar' as const,
   })
   const boato = (who: 'maeve' | 'seamus') => ({
     de: por('So it was Collins!', 'So it was Collins’s locket!', 'So it really was Collins’s locket!'), pt: por('Então era do Collins!', 'Então era o medalhão do Collins!', 'Então era mesmo o medalhão do Collins!'), ok: false,
-    reply: [diz(who, { A1: ['No! 1890, Collins was a baby.', 'Não! Em 1890, o Collins era um bebê.'], A2: ['No! Collins was born in 1890. It’s a rumour.', 'Não! O Collins nasceu em 1890. É boato.'], B1: ['No: Collins was only born in 1890, so it’s a rumour, not a fact.', 'Não: o Collins só nasceu em 1890, então é boato, não fato.'] })],
+    reply: [diz(who, { A1: ['No! A rumour. In 1890, Collins was a baby.', 'Não! Boato. Em 1890, o Collins era um bebê.'], A2: ['No! Collins was born in 1890. It’s a rumour.', 'Não! O Collins nasceu em 1890. É boato.'], B1: ['No: Collins was only born in 1890, so it’s a rumour, not a fact.', 'Não: o Collins só nasceu em 1890, então é boato, não fato.'] })],
   })
 
   const maeve_medalhao: DialogNode = {
@@ -88,11 +88,11 @@ function cenas(n: Level): Dialog {
 
   // ── 6) Trinity ──
   const maeve_trinity: DialogNode = {
-    curriculo: ['en.can.ler-avisos', 'en.can.horarios', 'en.can.cumprimentar'],
+    curriculo: ['en.can.ler-avisos', 'en.can.horarios'],
     lines: [
-      diz('maeve', { A1: ['Hi! I’m Maeve. Read the notice!', 'Oi! Sou a Maeve. Leia o aviso!'], A2: ['Hi, I’m Maeve! I study history here. Read the notice with me.', 'Oi, sou a Maeve! Estudo história aqui. Leia o aviso comigo.'], B1: ['Hi, I’m Maeve! I study history here at Trinity. Can you read the notice with me?', 'Oi, sou a Maeve! Estudo história aqui no Trinity. Você lê o aviso comigo?'] }),
+      diz('maeve', { A1: ['Hi! I’m Maeve. Look at the door!', 'Oi! Sou a Maeve. Olhe a porta!'], A2: ['Hi, I’m Maeve! I study history here. Read the notice with me.', 'Oi, sou a Maeve! Estudo história aqui. Leia o aviso comigo.'], B1: ['Hi, I’m Maeve! I study history here at Trinity. Can you read the notice with me?', 'Oi, sou a Maeve! Estudo história aqui no Trinity. Você lê o aviso comigo?'] }),
       { ...diz('maeve', { A1: ['TALK: Book of Kells. Thursday, 4 pm. Free.', 'PALESTRA: Book of Kells. Quinta, 16h. Grátis.'], A2: ['TALK: The Book of Kells. Thursday, 4 pm, Old Library. Free for students.', 'PALESTRA: O Book of Kells. Quinta, 16h, Old Library. Grátis para estudantes.'], B1: ['PUBLIC TALK: The Book of Kells. Thursday, 4 pm, Old Library. Free with a visitor pass.', 'PALESTRA ABERTA: O Book of Kells. Quinta, 16h, Old Library. Grátis com passe de visitante.'] }), pista: true },
-      diz('maeve', { A1: ['When is the talk?', 'Quando é a palestra?'], A2: ['So, when is the talk?', 'Então, quando é a palestra?'], B1: ['So, when and where is the talk?', 'Então, quando e onde é a palestra?'] }),
+      diz('maeve', { A1: ['The notice is on the door. When is it?', 'O aviso está na porta. Quando é a palestra?'], A2: ['The notice is on the door. So, when is the talk?', 'O aviso está na porta. Então, quando é a palestra?'], B1: ['The notice is on the library door. So, when and where is the talk?', 'O aviso está na porta da biblioteca. Então, quando e onde é a palestra?'] }),
     ],
     choices: [
       { de: por('Tuesday, at 2.', 'On Tuesday at 2 pm.', 'On Tuesday at 2 pm, in the Long Room.'), pt: por('Terça, às 2.', 'Na terça às 14h.', 'Na terça às 14h, na Long Room.'), ok: false,
@@ -148,7 +148,7 @@ function cenas(n: Level): Dialog {
     curriculo: ['en.can.localizar', 'en.gram.preposicoes-lugar'],
     lines: [
       diz('ronan', { A1: ['Hello! This is the lake. Look at the ducks.', 'Olá! Este é o lago. Olha os patos.'], A2: ['Hello! Welcome to St Stephen’s Green. The ducks are next to the lake today.', 'Olá! Bem-vindo(a) ao St Stephen’s Green. Os patos estão ao lado do lago hoje.'], B1: ['Hello there! Welcome to St Stephen’s Green; the ducks are all next to the lake today.', 'Olá! Bem-vindo(a) ao St Stephen’s Green; os patos estão todos ao lado do lago hoje.'] }),
-      diz('ronan', { A1: ['A red collar? Behind the bench, next to the lake.', 'Uma coleira vermelha? Atrás do banco, ao lado do lago.'], A2: ['A red collar? I saw it behind the bench, next to the lake.', 'Uma coleira vermelha? Eu vi atrás do banco, ao lado do lago.'], B1: ['A red collar? I saw one behind the green bench, next to the lake, under the big tree.', 'Uma coleira vermelha? Vi uma atrás do banco verde, ao lado do lago, embaixo da árvore grande.'] }, GREEN.coleira),
+      diz('ronan', { A1: ['Red collar? Behind the bench, next to the lake.', 'Uma coleira vermelha? Atrás do banco, ao lado do lago.'], A2: ['A red collar? I saw it behind the bench, next to the lake.', 'Uma coleira vermelha? Eu vi atrás do banco, ao lado do lago.'], B1: ['A red collar? I saw one behind the green bench, next to the lake, under the big tree.', 'Uma coleira vermelha? Vi uma atrás do banco verde, ao lado do lago, embaixo da árvore grande.'] }, GREEN.coleira),
       diz('ronan', { A1: ['The park is open. Enjoy!', 'O parque está aberto. Aproveite!'], A2: ['The park is open until dark. Enjoy the walk!', 'O parque fica aberto até escurecer. Aproveite o passeio!'], B1: ['The park is open until dark, so enjoy the walk around the lake.', 'O parque fica aberto até escurecer, então aproveite o passeio em volta do lago.'] }, `!${GREEN.coleira}`),
     ],
     choices: [
@@ -222,7 +222,7 @@ function cenas(n: Level): Dialog {
   }
 
   const colin_quays: DialogNode = {
-    curriculo: ['en.can.perguntar-caminho', 'en.can.viajar-trem', 'en.can.cumprimentar'],
+    curriculo: ['en.can.perguntar-caminho', 'en.can.viajar-trem'],
     lines: [
       diz('colin', { A1: ['Hi! I ride my bike on the quays.', 'Oi! Eu ando de bicicleta pelas quays.'], A2: ['Hi! I ride my bike along the quays every day, from Connolly to the bridge.', 'Oi! Ando de bicicleta pelas quays todo dia, de Connolly até a ponte.'], B1: ['Hi! I ride my bike along the quays every day, from Connolly Station to the Ha’penny Bridge.', 'Oi! Ando de bicicleta pelas quays todo dia, de Connolly Station até a Ha’penny Bridge.'] }),
       diz('colin', { A1: ['Where are you going?', 'Para onde você vai?'], A2: ['Are you lost? Where are you going?', 'Está perdido(a)? Para onde vai?'], B1: ['You look a bit lost; where are you trying to go?', 'Você parece meio perdido(a); para onde quer ir?'] }),
@@ -233,7 +233,7 @@ function cenas(n: Level): Dialog {
       { de: por('Where is the Ha’penny Bridge?', 'How do I get to the Ha’penny Bridge?', 'How do I get to the Ha’penny Bridge from here?'), pt: por('Onde fica a Ha’penny Bridge?', 'Como chego à Ha’penny Bridge?', 'Como chego à Ha’penny Bridge daqui?'),
         ok: true, producoes: ['Where is the bridge?', 'How do I get to the bridge?'],
         consequences: { npcId: 'colin', affinityDelta: 1, rememberTag: 'pediu-caminho' },
-        reply: [diz('colin', { A1: ['Go straight on the quays. Turn left at the bridge.', 'Siga reto pelas quays. Vire à esquerda na ponte.'], A2: ['Go straight along the quays, and the bridge is on your left.', 'Siga reto pelas quays, e a ponte fica à sua esquerda.'], B1: ['Go straight along the quays for five minutes; the white bridge is on your left.', 'Siga reto pelas quays por cinco minutos; a ponte branca fica à sua esquerda.'] })],
+        reply: [diz('colin', { A1: ['Go straight. Turn left at the bridge.', 'Siga reto pelas quays. Vire à esquerda na ponte.'], A2: ['Go straight along the quays, and the bridge is on your left.', 'Siga reto pelas quays, e a ponte fica à sua esquerda.'], B1: ['Go straight along the quays for five minutes; the white bridge is on your left.', 'Siga reto pelas quays por cinco minutos; a ponte branca fica à sua esquerda.'] })],
         effect: 'fechar' },
     ],
   }

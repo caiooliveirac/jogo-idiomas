@@ -48,7 +48,7 @@ const FIXTURE: MapData = {
   water: [{ x: 58, z: -16 }, { x: -48, z: -16 }],
   anchors: { start: { x: 44, z: -40 }, lookAt: POSICOES_DUBLIN.ciaran },
   labels: [{ text: 'Connolly Station', at: { x: 50, z: -40 } }, { text: 'Ha’penny Bridge', at: { x: 0, z: -10 } }, { text: 'Temple Bar', at: { x: -10, z: 6 } }],
-  stations: [{ id: 'dublin', at: { x: 46, z: -44 }, label: 'Connolly Station' }],
+  stations: [{ id: 'dublin', at: { x: 40, z: -44 }, label: 'Connolly Station' }],
 }
 const MAPA = mapaReal ?? FIXTURE
 const RPG: RpgCatalog = { ...rpg, items: [...rpg.items, ...itensDublin] }
@@ -181,7 +181,7 @@ describe('Dublin: as duas rotas da mala esquecida', () => {
 
   it('rota B: Lost & Found com o Ciarán → protocolo; o Eoin agradece depois ao retirar', () => {
     const g = novo('A2')
-    falar(g, 'ciaran'); escolher(g, 'Can I help you'); escolher(g, 'Lost and Found'); escolher(g, 'At 10:15'); escolher(g, 'My name is')
+    falar(g, 'ciaran'); escolher(g, 'Can I help you'); escolher(g, 'Lost and Found'); escolher(g, 'The train was at 10:15'); escolher(g, 'My name is')
     expect(g.state.flags).toEqual(expect.arrayContaining(['mala:achados', 'mala:decidiu', 'mala:resolvida']))
     expect(g.state.flags).not.toContain('mala:investigar')
     expect(g.state.hero.items['dublin-lost-found-receipt']).toBe(1)

@@ -52,7 +52,7 @@ function cenas(n: Level): Dialog {
       { // errada: acha que é o trem dele
         de: por('Is it my train?', 'Is that my train?', 'Is that my train on platform two?'), pt: 'É o meu trem?', ok: false,
         reply: [diz('ciaran', {
-          A1: ['No, no. The train is gone. The bag is here.', 'Não, não. O trem já foi. A mala está aqui.'],
+          A1: ['No. The train is gone. The bag is here.', 'Não, não. O trem já foi. A mala está aqui.'],
           A2: ['No, the train is gone. But the bag is still here. Can you help?', 'Não, o trem já foi. Mas a mala ainda está aqui. Pode ajudar?'],
           B1: ['No, that train is gone. The bag is still here, though. Could you help me with it?', 'Não, esse trem já foi. Mas a mala continua aqui. Você poderia me ajudar com ela?'],
         })],
@@ -187,7 +187,7 @@ function cenas(n: Level): Dialog {
       },
       {
         de: por('Lost and Found, please.', 'Let’s take it to Lost and Found now.', 'Actually, let’s register it at Lost and Found now.'), pt: por('Achados e Perdidos, por favor.', 'Vamos levar aos Achados e Perdidos agora.', 'Na verdade, vamos registrar nos Achados e Perdidos agora.'),
-        ok: true, producoes: ['Lost and Found, please.'], next: 'ciaran_achados',
+        ok: true, producoes: ['Let’s go to Lost and Found.', 'Lost and Found now, please.'], next: 'ciaran_achados',
       },
     ],
   }
@@ -202,7 +202,7 @@ function cenas(n: Level): Dialog {
         B1: ['So you found the owner of the bag yourself! Eoin came by this morning and told me everything.', 'Então você achou o dono da mala sozinho(a)! O Eoin passou aqui de manhã e me contou tudo.'],
       }),
       diz('ciaran', {
-        A1: ['Fair play to you!', 'Mandou bem!'],
+        A1: ['Fair play! Your train is on platform two.', 'Mandou bem! O seu trem é na plataforma dois.'],
         A2: ['Fair play to you! The next train to Belfast is on platform two.', 'Mandou bem! O próximo trem para Belfast é na plataforma dois.'],
         B1: ['Fair play to you! If you ever need a train, platform two is the Belfast one.', 'Mandou bem! Se precisar de trem, a plataforma dois é a de Belfast.'],
       }),
@@ -226,7 +226,7 @@ function cenas(n: Level): Dialog {
     lines: [
       diz('siobhan', {
         A1: ['A green bag? I saw a man.', 'Uma mala verde? Eu vi um homem.'],
-        A2: ['A green bag? I saw a young man this morning. He was looking for a bag.', 'Uma mala verde? Eu vi um rapaz hoje de manhã. Ele estava procurando uma mala.'],
+        A2: ['A green bag? I saw a young man this morning. He lost a bag.', 'Uma mala verde? Eu vi um rapaz hoje de manhã. Ele estava procurando uma mala.'],
         B1: ['A green bag? This morning I saw a young lad on the bridge; he said he lost a bag at Connolly.', 'Uma mala verde? Hoje de manhã vi um rapaz na ponte; ele disse que perdeu uma mala em Connolly.'],
       }),
       diz('siobhan', {
@@ -243,7 +243,7 @@ function cenas(n: Level): Dialog {
   }
 
   const aoife_mala: DialogNode = {
-    curriculo: ['en.can.contar-passado', 'en.gram.possessivo'],
+    curriculo: ['en.can.comprar', 'en.gram.possessivo'],
     lines: [
       diz('aoife', {
         A1: ['A receipt from Moore Street? Let me see.', 'Um recibo da Moore Street? Deixa eu ver.'],
@@ -286,7 +286,7 @@ function cenas(n: Level): Dialog {
 
   // ── o dono ──
   const eoin_oi: DialogNode = {
-    curriculo: ['en.can.cumprimentar', 'en.can.contar-passado', 'en.gram.passado-simples'],
+    curriculo: ['en.can.descrever-objetos', 'en.gram.passado-simples'],
     lines: [
       diz('eoin', {
         A1: ['Hi! I lost my bag. A green bag.', 'Oi! Eu perdi a minha mala. Uma mala verde.'],
@@ -305,7 +305,7 @@ function cenas(n: Level): Dialog {
       { de: por('I can help. I’ll go to the station.', 'I can help you. I’ll ask at the station.', 'I can help you; I’ll ask at Connolly Station.'), pt: por('Eu posso ajudar. Vou à estação.', 'Posso ajudar você. Vou perguntar na estação.', 'Posso ajudar; vou perguntar na estação Connolly.'),
         ok: true, producoes: ['I can help.', 'I’ll ask at the station.'], set: ['mala:eoin-pediu'],
         consequences: { npcId: 'eoin', affinityDelta: 1, rememberTag: 'ofereceu-ajuda' },
-        reply: [diz('eoin', { A1: ['Thanks a million!', 'Muitíssimo obrigado!'], A2: ['Thanks a million! Ask Ciarán on platform two.', 'Muitíssimo obrigado! Pergunte ao Ciarán na plataforma dois.'], B1: ['Thanks a million! Ciarán on platform two knows everything about lost bags.', 'Muitíssimo obrigado! O Ciarán, na plataforma dois, sabe tudo de malas perdidas.'] })],
+        reply: [diz('eoin', { A1: ['Thanks a million! Ask Ciarán, platform two.', 'Muitíssimo obrigado! Pergunte ao Ciarán, plataforma dois.'], A2: ['Thanks a million! Ask Ciarán on platform two.', 'Muitíssimo obrigado! Pergunte ao Ciarán na plataforma dois.'], B1: ['Thanks a million! Ciarán on platform two knows everything about lost bags.', 'Muitíssimo obrigado! O Ciarán, na plataforma dois, sabe tudo de malas perdidas.'] })],
         effect: 'fechar' },
     ],
   }
