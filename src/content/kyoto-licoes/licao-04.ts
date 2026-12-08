@@ -337,7 +337,7 @@ export const licao04: LicaoKyoto = {
   licao: 'ja.licao.irodori-a1-04',
   npcs: [
     {
-      id: 'yuki',
+      id: 'yuki', role: 'Neto da Tanaka-san', summary: 'Tem 20 anos, estuda em Osaka e veio visitar a avó na casa de chá; alegre, mostra a foto da família e posts no celular e gosta de dango.',
       curriculo: [
         'ja.can.entender-apresentacao-da-familia',
         'ja.can.dizer-onde-mora-e-idade',
