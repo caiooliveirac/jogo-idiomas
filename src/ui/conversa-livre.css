@@ -21,10 +21,8 @@
 .cl-evento { background: #f7efd9 }
 .cl-jogador { align-self: flex-end; max-width: 85%; margin: 0; padding: 8px 10px; background: #6a3d2a; color: #fff; border-radius: 12px 4px 12px 12px }
 .cl-ajuda { padding: 0 12px }
-.cl-ajuda-btn { border: 0; background: none; color: #6a3d2a; cursor: pointer; font-size: 13px; padding: 6px 0; text-decoration: underline }
-.cl-sugestoes { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px }
-.cl-sugestoes button { text-align: left; border: 1px dashed #b9a789; background: #fff; border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; cursor: pointer }
-.cl-sugestoes .cl-orig { font-size: 15px }
+.cl-ajuda-btn { border: 0; background: none; color: #6a3d2a; cursor: pointer; font-size: 14px; padding: 6px 0; text-decoration: underline; min-height: 44px }
+.cl-ajuda-btn[aria-expanded="true"] { font-weight: 600; text-decoration: none }
 .cl-form { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid #e4d8c4 }
 .cl-form input { flex: 1; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid #c9b99f }
 .cl-form button { border: 0; border-radius: 10px; background: #6a3d2a; color: #fff; padding: 0 14px; font-size: 18px; cursor: pointer; min-width: 44px; min-height: 44px }
@@ -56,3 +54,73 @@
 .cl-continua { min-width: 36px; min-height: 36px; padding: 2px 6px; border: 2px solid var(--borda); border-radius: 18px; background: #fff; font-size: 16px; cursor: pointer; }
 .cl-continua[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
 .cl-medida { margin: 2px 0; font: 11px/1.3 ui-monospace, monospace; color: #6e5d4c; }
+
+/* ── Me ajuda a responder + Traduzir (#724): compacto, rolável, nada esconde o campo ── */
+.cl-ajudas { padding: 6px 12px 0; max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid #e4d8c4 }
+.cl-ajudas[hidden] { display: none }
+.cl .alvo-toque { min-height: 44px; min-width: 44px }
+.cl-painel, .cl-tradutor { display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px }
+.cl-aj-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
+.cl-aj-acao { text-align: left; border: 1px solid #c9b99f; background: #fff; color: #3a2c22; border-radius: 10px; padding: 6px 10px; font-size: 13px; line-height: 1.25; cursor: pointer }
+.cl-aj-acao[aria-pressed="true"] { background: #6a3d2a; color: #fff; border-color: #6a3d2a }
+.cl-aj-acao[data-destaque] { border: 2px solid #b8432f; box-shadow: 0 0 0 3px rgba(184, 67, 47, .14) }
+.cl-aj-natural { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.cl-aj-tons { display: flex; flex-wrap: wrap; gap: 4px }
+.cl-aj-botoes { display: flex; flex-wrap: wrap; gap: 6px }
+.cl-aj-botoes button, .cl-aj-tons button, .cl-tradutor .cl-tr-topo button { border: 1px solid #c9b99f; background: #fff; color: #3a2c22; border-radius: 10px; padding: 4px 10px; font-size: 13px; cursor: pointer }
+.cl-aj-tons button[aria-pressed="true"], .cl-aj-botoes button[aria-pressed="true"] { background: #efe4d2 }
+.cl-aj-botoes button[data-confirma] { background: #6a3d2a; color: #fff; border-color: #6a3d2a }
+.cl-aj-botoes button[disabled] { opacity: .55; cursor: progress }
+.cl-aj-resultado:empty { display: none }
+.cl-aj-resultado { background: #fff; border: 1px dashed #b9a789; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px }
+.cl-aj-resultado p { margin: 0 }
+.cl-aj-sub { color: #6b5a48; font-size: 13px }
+.cl-aj-aviso { color: #8a3b22; font-size: 13px }
+.cl-aj-offline { color: #8a7a63; font-size: 12px }
+.cl-aj-selo { display: inline-block; background: #efe4d2; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600 }
+.cl-aj-leituras { margin: 0; padding-left: 18px }
+.cl-aj-fala { display: flex; flex-direction: column; gap: 1px }
+.cl-aj-orig { font-size: 18px; color: #3a2c22 }
+.cl-aj-rom { font-size: 13px; color: #7a5b3a; font-style: italic }
+.cl-aj-pt { font-size: 12px; color: #6b5a48 }
+.cl-aj-ideias, .cl-aj-palavras { display: flex; flex-direction: column; gap: 6px }
+.cl-aj-ideia, .cl-aj-palavra { text-align: left; border: 1px solid #c9b99f; background: #fbf7ef; border-radius: 10px; padding: 6px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: #3a2c22 }
+.cl-aj-palavra { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px }
+.cl-aj-palavra [lang] { font-size: 17px }
+.cl-aj-ideia[aria-pressed="true"] { border-color: #6a3d2a; background: #efe4d2 }
+.cl-aj-autoral { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap }
+.cl-aj-autoral label { flex: 1 1 180px; display: flex; flex-direction: column; font-size: 12px; color: #6b5a48 }
+.cl-aj-autoral input, .cl-tradutor textarea, .cl-tradutor select { font-size: 16px; padding: 8px; border-radius: 10px; border: 1px solid #c9b99f; background: #fff; color: #3a2c22 }
+.cl-tradutor { background: #fff; border: 1px solid #c9b99f; border-radius: 12px; padding: 8px 10px; margin-bottom: 6px }
+.cl-tr-topo { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap }
+.cl-tr-topo .cl-tr-rotulo { flex: 1 1 140px }
+.cl-tr-topo button { margin-left: auto }
+.cl-tr-rotulo { display: flex; flex-direction: column; font-size: 12px; color: #6b5a48; gap: 2px }
+.cl-tr-para { font-size: 13px; color: #6b5a48; padding-bottom: 12px }
+.cl-tr-detectado { color: #6b5a48; font-size: 12px }
+.cl-tr-previa { display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed #e4d8c4; padding-top: 6px }
+.cl-tr-titulo { margin: 0; font-size: 12px; color: #6b5a48 }
+.cl-tr-linha { display: flex; gap: 8px; align-items: center }
+.cl-tr-linha button { border: 1px solid #c9b99f; background: #fbf7ef; border-radius: 10px; cursor: pointer; font-size: 18px }
+.cl-ensaio { display: flex; flex-direction: column; gap: 6px }
+.cl-ensaio-frase { position: relative; min-height: 32px }
+.cl-ensaio-oculto { color: #8a7a63; font-style: italic; font-size: 13px }
+.cl-ensaio-transcricao, .cl-ensaio-retorno { font-size: 14px }
+.cl-form .cl-traduzir { background: #fff; color: #3a2c22; border: 1px solid #c9b99f; font-size: 14px; padding: 0 10px; white-space: nowrap }
+.cl-form .cl-traduzir[aria-expanded="true"] { background: #efe4d2 }
+/* Árabe: a frase fica isolada à direita; os botões e o português seguem da esquerda para a direita. */
+.cl-ajudas [dir="rtl"] { unicode-bidi: isolate; direction: rtl; text-align: right }
+.cl-aj-palavra [dir="rtl"] { display: inline-block }
+.cl-ajudas :focus-visible, .cl-form :focus-visible { outline: 3px solid #b8432f; outline-offset: 2px }
+
+@media (max-width: 640px) {
+  .cl-ajudas { max-height: 38vh; padding: 4px 8px 0 }
+  .cl-aj-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px }
+  .cl-aj-acao { font-size: 12.5px; padding: 4px 8px }
+  .cl-form { flex-wrap: wrap; padding: 8px }
+  .cl-form input { flex: 1 1 calc(100% - 56px); order: 0 }
+  .cl-form button[type="submit"] { order: 1 }
+  .cl-form .cl-traduzir, .cl-form .cl-mic, .cl-form .cl-voz-idioma { order: 2 }
+  .cl-form .cl-traduzir { flex: 1 1 auto }
+  .cl-aj-botoes button, .cl-aj-tons button { flex: 1 1 auto }
+}
