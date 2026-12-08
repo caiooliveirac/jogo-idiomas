@@ -38,6 +38,9 @@ import { newGame, sayFree, step, type Game } from './game.ts'
 import { runBot } from './bot.ts'
 import { newHero } from './rpg.ts'
 import { dist, isBlocked, walkingRoute } from './map.ts'
+import { buildingSolids } from './entrada.ts'
+import { furnishings } from './ambiente.ts'
+import { escala } from './escala.ts'
 import { faltas, medir } from './metas.ts'
 import { LEVELS, type Choice, type CityContent, type Dialog, type Level, type Line, type Vec } from './types.ts'
 
@@ -214,9 +217,18 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
     const [hasan, sayyid] = cairo.npcs
     const tarek = cairo.npcs.find(n => n.id === 'tarek')!.at
     const returnAt = ahwaSayyidInterior.portal.returnAt
+    const r = escala.adulto.raioColisao
+    const solidos = [...cairoMapa.boxes.flatMap(buildingSolids), ...furnishings(cairoMapa), ...(cairoMapa.extraSolids ?? [])]
+      .filter(s => s.bottom < escala.adulto.altura && s.top > 0)
     for (const m of NOVOS) {
       const p = m.at
       expect(isBlocked(cairoMapa, p), m.id).toBe(false)
+      // Distância euclidiana exata aos retângulos de colisão já dilatados pelo raio do herói.
+      const folga = Math.min(...solidos.map(s => Math.hypot(
+        Math.max(0, Math.abs(p.x - s.x) - s.w / 2 - r),
+        Math.max(0, Math.abs(p.z - s.z) - s.d / 2 - r),
+      )))
+      expect(folga, m.id).toBeGreaterThanOrEqual(0.8)
       for (let i = 0; i < 32; i++) {
         const ang = i * 2 * Math.PI / 32
         const q = { x: p.x + 0.8 * Math.cos(ang), z: p.z + 0.8 * Math.sin(ang) }
@@ -471,7 +483,13 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
     for (const nivel of LEVELS) for (const c of casos) {
       for (const tipo of ['certa', 'errada', 'info', 'pt'] as const) {
         const g = noNo(nivel, c.npc, c.no)
+        const antes = { node: g.state.node, xp: g.state.hero.xp }
         const r = sayFree(g, c[tipo])
+        if (tipo === 'pt') {
+          expect(g.state.node).toBe(antes.node)
+          expect(g.state.hero.xp).toBe(antes.xp)
+          expect(g.state.evidence.at(-1)?.ok).toBe(false)
+        }
         const recebido = !r ? 'pt' : !r.ok ? 'errada' : r.info ? 'info' : 'certa'
         expect(recebido, `${nivel} ${c.no}: ${c[tipo]}`).toBe(tipo)
       }
@@ -487,6 +505,12 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
       for (const m of NOVOS) {
         const c = m.cenas[n][m.node2].choices.find(c => c.ok && !c.info)!
         expect(c.rewardOnce).toBe(m.done)
+        const repeticao = noNo(n, m.id, m.node2)
+        // Simula uma visita com a flag de conclusão preservada sem alterar o nó aberto.
+        repeticao.state.flags.push(m.done)
+        const antes = { xp: repeticao.state.hero.xp, cultura: repeticao.state.hero.stats.cultura }
+        expect(sayFree(repeticao, c.producoes![0])?.ok).toBe(true)
+        expect({ xp: repeticao.state.hero.xp, cultura: repeticao.state.hero.stats.cultura }).toEqual(antes)
       }
     }
   })
