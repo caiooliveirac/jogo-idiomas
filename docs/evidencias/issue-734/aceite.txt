@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 /work/repo
+
+stdout | src/ui/conversa-ajudas-aceite.test.ts > Xi’an A1/A2 e Freiburg: interface, turnos, fila offline, recarga, Caderno e prática na mesma conta
+Aceite #734 recortes: {"total":5,"assistidos":3,"pct":60,"usos":15,"falhas":2,"aberturas":3,"intentos":4,"exposicoes":11,"producoes":4,"recuperacoesAntes":0,"recuperacoesDepois":1}
+
+ ✓ src/ui/conversa-ajudas-aceite.test.ts > Xi’an A1/A2 e Freiburg: interface, turnos, fila offline, recarga, Caderno e prática na mesma conta 360ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:19:03
+   Duration  2.25s (import 35%, transform 35%, tests 30%)
+
