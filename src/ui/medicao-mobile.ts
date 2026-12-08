@@ -449,6 +449,13 @@ function montarPainel(raiz: HTMLElement, m: MedicaoMobile, copiar?: (t: string) 
     if (acao === 'alternar') { aberto = !aberto; copia = null; atualizar() }
     else if (acao === 'zerar') { m.zerarPercurso(); copia = null }
     else if (acao === 'copiar') {
+      // 2º toque com o texto já à mostra: copia de dentro do próprio toque (o que o iOS aceita)
+      const ta = corpo.querySelector<HTMLTextAreaElement>('.med-json')
+      if (ta) {
+        ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length)
+        try { if (doc.execCommand?.('copy')) avisar('Copiado ✓') } catch { /* fica selecionado para copiar à mão */ }
+        return
+      }
       const json = JSON.stringify(m.relatorio(), null, 2)
       // Safari iOS: writeText precisa sair do próprio toque; se recusar, cai no <textarea> selecionado
       const tentar = copiar ?? (doc.defaultView?.navigator.clipboard ? (t: string) => doc.defaultView!.navigator.clipboard.writeText(t) : null)
