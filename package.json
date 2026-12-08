@@ -9,6 +9,7 @@
     "typecheck": "tsc -p .",
     "check": "node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs",
     "assets:mobile": "node scripts/assets-mobile.mjs",
+    "medir:mobile": "node scripts/medir-entrada-mobile.mjs",
     "validar": "node scripts/validar-entrega.mjs",
     "smoke": "node scripts/smoke.mjs",
     "video": "node scripts/smoke.mjs --video",
