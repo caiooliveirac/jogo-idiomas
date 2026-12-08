@@ -5,9 +5,20 @@
 // "salvo neste aparelho" (ainda sem conta) · "aguardando sincronização" (há fila) · "sincronizado".
 import { juntarEpisodios, langDe, livroVazio, normalizarLivro, registrarNoLivro, resumoPeriodo, tentativaDe, type Amostras, type DetalheItem, type Episodio, type Habilidade, type Livro, type Marco, type NomeMarco, type ResumoPeriodo } from '../core/conversa/livro.ts'
 import {
-  aplicarLoteAjudas, estatisticasAjudas as calcularEstatisticasAjudas, lerLoteAjudas, loteAjudasVazio,
-  memoriaAjudasVazia, normalizarMemoriaAjudas, sanitizarEventoAjuda, sanitizarTurnoElegivel,
-  type EstatisticasAjudas, type EventoAjuda, type FiltroAjudas, type LoteAjudas, type MemoriaAjudas, type TurnoElegivel,
+  atualizarDesfechoAjuda as atualizarDesfechoAjudaCore,
+  estatisticasAjudas as calcularEstatisticasAjudas,
+  juntarMemoriasAjudas,
+  memoriaAjudasVazia,
+  normalizarMemoriaAjudas,
+  registrarEventosAjuda,
+  registrarTurnosElegiveis as registrarTurnosElegiveisCore,
+  type ClasseEventoAjuda,
+  type DesfechoAjuda,
+  type EstatisticasAjudas,
+  type EventoAjuda,
+  type FiltroAjudas,
+  type MemoriaAjudas,
+  type TurnoElegivel,
 } from '../core/conversa/memoria-ajudas.ts'
 import { registrar as registrarNoMotor } from '../core/conversa/motor.ts'
 import type { ErroRegistrado, Evidencia } from '../core/conversa/tipos.ts'
@@ -77,6 +88,18 @@ export interface DepsConta {
 
 export type Conta = ReturnType<typeof criarConta>
 
+interface LoteAjudas {
+  eventos: EventoAjuda[]
+  turnosElegiveis: TurnoElegivel[]
+}
+const loteAjudasVazio = (): LoteAjudas => ({ eventos: [], turnosElegiveis: [] })
+function lerLoteAjudasLocal(raw: unknown): LoteAjudas {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return loteAjudasVazio()
+  const o = raw as Record<string, unknown>
+  const tmp = normalizarMemoriaAjudas({ v: 1, eventos: o.eventos, turnosElegiveis: o.turnosElegiveis, vistos: [] })
+  return { eventos: tmp.eventos, turnosElegiveis: tmp.turnosElegiveis }
+}
+
 /** Junta o detalhe da conta com o do aparelho (que pode ter tentativas ainda na fila). */
 export function juntarDetalhe(conta: DetalheItem | null, local: DetalheItem | null): DetalheItem | null {
   if (!conta || !local) return conta ?? local
@@ -120,7 +143,7 @@ export function criarConta(d: DepsConta) {
   let partida: Partida = normalizarPartida(ler<unknown>(CHAVE_PARTIDA, null))
   let fila: Evidencia[] = ler<Evidencia[]>(CHAVE_FILA, [])
   let ajudas: MemoriaAjudas = normalizarMemoriaAjudas(ler<unknown>(CHAVE_AJUDAS, null))
-  let filaAjudas: LoteAjudas = lerLoteAjudas(ler<unknown>(CHAVE_FILA_AJUDAS, null))
+  let filaAjudas: LoteAjudas = lerLoteAjudasLocal(ler<unknown>(CHAVE_FILA_AJUDAS, null))
   const meta = ler(CHAVE_CONTA, { id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '' })
   const livros = new Map<string, Livro>()
   const paineis = new Map<string, PainelConta>()
@@ -143,10 +166,22 @@ export function criarConta(d: DepsConta) {
   const salvarFila = () => { gravar(CHAVE_FILA, fila) }
   function salvarAjudas() {
     if (gravar(CHAVE_AJUDAS, ajudas)) return
-    gravar(CHAVE_AJUDAS, { v: 1, eventos: ajudas.eventos.slice(-300), turnosElegiveis: ajudas.turnosElegiveis.slice(-300) })
+    gravar(CHAVE_AJUDAS, {
+      v: 1,
+      eventos: ajudas.eventos.slice(-300),
+      turnosElegiveis: ajudas.turnosElegiveis.slice(-300),
+      vistos: ajudas.vistos.slice(-600),
+    })
   }
   const salvarFilaAjudas = () => { gravar(CHAVE_FILA_AJUDAS, filaAjudas) }
   const temFilaAjudas = () => filaAjudas.eventos.length > 0 || filaAjudas.turnosElegiveis.length > 0
+  function enfileirarEventoAjuda(ev: EventoAjuda) {
+    const copia: EventoAjuda = { ...ev, ...(ev.itens ? { itens: [...ev.itens] } : {}) }
+    const idx = filaAjudas.eventos.findIndex(e => e.id === ev.id)
+    if (idx >= 0) filaAjudas.eventos[idx] = copia
+    else filaAjudas.eventos.push(copia)
+    if (filaAjudas.eventos.length > TETO_FILA) filaAjudas.eventos = filaAjudas.eventos.slice(-TETO_FILA)
+  }
   const mudou = () => d.aoMudar?.()
 
   function aplicar(evs: readonly Evidencia[], o: { motor: boolean; fila: boolean }) {
@@ -205,7 +240,8 @@ export function criarConta(d: DepsConta) {
   function adotar(b: { partida?: unknown; vocab?: unknown; ajudas?: unknown }) {
     if (b.ajudas) {
       ajudas = normalizarMemoriaAjudas(b.ajudas)
-      if (temFilaAjudas()) aplicarLoteAjudas(ajudas, filaAjudas)
+      if (filaAjudas.eventos.length) registrarEventosAjuda(ajudas, filaAjudas.eventos)
+      if (filaAjudas.turnosElegiveis.length) registrarTurnosElegiveisCore(ajudas, filaAjudas.turnosElegiveis)
       salvarAjudas()
     }
     if (!b.partida) return mudou()
@@ -229,20 +265,23 @@ export function criarConta(d: DepsConta) {
     for (const e of filaAjudas.eventos) {
       const b = bytes(e) + 1
       if ((eventos.length || turnosElegiveis.length) && peso + b > teto) break
-      eventos.push(e); peso += b
+      eventos.push({ ...e, ...(e.itens ? { itens: [...e.itens] } : {}) }); peso += b
     }
     for (const t of filaAjudas.turnosElegiveis) {
       const b = bytes(t) + 1
       if ((eventos.length || turnosElegiveis.length) && peso + b > teto) break
-      turnosElegiveis.push(t); peso += b
+      turnosElegiveis.push({ ...t }); peso += b
     }
     return { eventos, turnosElegiveis }
   }
   function tirarAjudasDaFila(loteEnviado: LoteAjudas) {
-    const idsEv = new Set(loteEnviado.eventos.map(e => e.id))
+    const enviadosEv = new Map(loteEnviado.eventos.map(e => [e.id, JSON.stringify(e)]))
     const idsTurnos = new Set(loteEnviado.turnosElegiveis.map(t => t.turno))
     filaAjudas = {
-      eventos: filaAjudas.eventos.filter(e => !idsEv.has(e.id)),
+      eventos: filaAjudas.eventos.filter(e => {
+        const enviadoJson = enviadosEv.get(e.id)
+        return enviadoJson === undefined || enviadoJson !== JSON.stringify(e)
+      }),
       turnosElegiveis: filaAjudas.turnosElegiveis.filter(t => !idsTurnos.has(t.turno)),
     }
     salvarFilaAjudas()
@@ -372,28 +411,51 @@ export function criarConta(d: DepsConta) {
     pendentes: () => new Set(fila.map(tentativaDe)).size + filaAjudas.eventos.length + filaAjudas.turnosElegiveis.length,
     /** Registra uso do tradutor ou de uma ajuda: aplica localmente na hora e enfileira de forma idempotente. */
     registrarAjuda(ev: EventoAjuda | readonly EventoAjuda[]) {
-      const lista = (Array.isArray(ev) ? ev : [ev]).map(x => sanitizarEventoAjuda(x)).filter((x): x is EventoAjuda => x !== null)
-      if (!lista.length) return
-      const res = aplicarLoteAjudas(ajudas, { eventos: lista, turnosElegiveis: [] })
-      if (!res.aceitosEventos.length) return
-      const aceitos = new Set(res.aceitosEventos)
-      const jaNaFila = new Set(filaAjudas.eventos.map(e => e.id))
-      for (const e of lista) if (aceitos.has(e.id) && !jaNaFila.has(e.id)) { filaAjudas.eventos.push(e); jaNaFila.add(e.id) }
-      if (filaAjudas.eventos.length > TETO_FILA) filaAjudas.eventos = filaAjudas.eventos.slice(-TETO_FILA)
+      const brutos = Array.isArray(ev) ? ev : [ev]
+      if (!brutos.length) return
+      const antes = new Map(ajudas.eventos.map(e => [e.id, JSON.stringify(e)]))
+      const inseridos = registrarEventosAjuda(ajudas, brutos)
+      const mudados: EventoAjuda[] = []
+      const ja = new Set<string>()
+      for (const novo of inseridos) { mudados.push(novo); ja.add(novo.id) }
+      for (const atual of ajudas.eventos) {
+        if (ja.has(atual.id)) continue
+        const prev = antes.get(atual.id)
+        if (prev !== undefined && prev !== JSON.stringify(atual)) { mudados.push(atual); ja.add(atual.id) }
+      }
+      if (!mudados.length) return
+      for (const e of mudados) enfileirarEventoAjuda(e)
       salvarAjudas()
       salvarFilaAjudas()
       agendar()
       mudou()
     },
+    /** Atualiza o desfecho final de um evento de ajuda já registrado e enfileira a progressão de forma idempotente. */
+    atualizarDesfechoAjuda(
+      id: string,
+      desfecho: DesfechoAjuda,
+      extra?: { pistaRevelada?: string; itens?: readonly string[]; classe?: ClasseEventoAjuda },
+    ) {
+      const prev = ajudas.eventos.find(e => e.id === id)
+      if (!prev) return null
+      const antes = JSON.stringify(prev)
+      const atualizado = atualizarDesfechoAjudaCore(ajudas, id, desfecho, extra)
+      if (!atualizado || JSON.stringify(atualizado) === antes) return atualizado
+      enfileirarEventoAjuda(atualizado)
+      salvarAjudas()
+      salvarFilaAjudas()
+      agendar()
+      mudou()
+      return atualizado
+    },
     /** Registra turnos elegíveis (base de cálculo de percentuais de uso das ajudas) com idempotência. */
     registrarTurnosElegiveis(turnos: TurnoElegivel | readonly TurnoElegivel[]) {
-      const lista = (Array.isArray(turnos) ? turnos : [turnos]).map(x => sanitizarTurnoElegivel(x)).filter((x): x is TurnoElegivel => x !== null)
-      if (!lista.length) return
-      const res = aplicarLoteAjudas(ajudas, { eventos: [], turnosElegiveis: lista })
-      if (!res.aceitosTurnos.length) return
-      const aceitos = new Set(res.aceitosTurnos)
+      const brutos = Array.isArray(turnos) ? turnos : [turnos]
+      if (!brutos.length) return
+      const aceitos = registrarTurnosElegiveisCore(ajudas, brutos)
+      if (!aceitos.length) return
       const jaNaFila = new Set(filaAjudas.turnosElegiveis.map(t => t.turno))
-      for (const t of lista) if (aceitos.has(t.turno) && !jaNaFila.has(t.turno)) { filaAjudas.turnosElegiveis.push(t); jaNaFila.add(t.turno) }
+      for (const t of aceitos) if (!jaNaFila.has(t.turno)) { filaAjudas.turnosElegiveis.push({ ...t }); jaNaFila.add(t.turno) }
       if (filaAjudas.turnosElegiveis.length > TETO_FILA) filaAjudas.turnosElegiveis = filaAjudas.turnosElegiveis.slice(-TETO_FILA)
       salvarAjudas()
       salvarFilaAjudas()
@@ -403,7 +465,7 @@ export function criarConta(d: DepsConta) {
     /** Memória de ajudas espelhada neste aparelho (inclui o que ainda aguarda sincronização). */
     memoriaAjudas: (): MemoriaAjudas => ajudas,
     /** Estatísticas calculadas sobre a memória de ajudas deste aparelho/conta para o recorte pedido. */
-    estatisticasAjudas: (filtro?: FiltroAjudas): EstatisticasAjudas => calcularEstatisticasAjudas(ajudas, filtro),
+    estatisticasAjudas: (filtro?: FiltroAjudas): EstatisticasAjudas => calcularEstatisticasAjudas(ajudas, filtro, partida.registro),
     /** Sincroniza a fila pendente e atualiza a memória de ajudas a partir da conta autenticada. */
     async carregarAjudas(filtro?: FiltroAjudas): Promise<boolean> {
       if (!(await sincronizar())) return false
@@ -415,11 +477,13 @@ export function criarConta(d: DepsConta) {
       if (!r?.ok) return false
       const b = await r.json() as { memoria?: unknown }
       if (b.memoria) {
+        const daConta = normalizarMemoriaAjudas(b.memoria)
         if (filtro?.lang || filtro?.nivel) {
-          aplicarLoteAjudas(ajudas, lerLoteAjudas(b.memoria))
+          juntarMemoriasAjudas(ajudas, daConta)
         } else {
-          ajudas = normalizarMemoriaAjudas(b.memoria)
-          if (temFilaAjudas()) aplicarLoteAjudas(ajudas, filaAjudas)
+          ajudas = daConta
+          if (filaAjudas.eventos.length) registrarEventosAjuda(ajudas, filaAjudas.eventos)
+          if (filaAjudas.turnosElegiveis.length) registrarTurnosElegiveisCore(ajudas, filaAjudas.turnosElegiveis)
         }
         salvarAjudas()
         mudou()

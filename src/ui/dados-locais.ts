@@ -86,6 +86,7 @@ export function valorValido(chave: string, valor: unknown): valor is string {
     case 'jogo-idiomas:ajudas':
       return o.v === 1 && Array.isArray(o.eventos) && o.eventos.every(objeto)
         && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)
+        && (o.vistos === undefined || (Array.isArray(o.vistos) && o.vistos.every(x => typeof x === 'string')))
     case 'jogo-idiomas:fila-ajudas':
       return Array.isArray(o.eventos) && o.eventos.every(objeto)
         && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)

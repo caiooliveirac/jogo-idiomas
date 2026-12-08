@@ -107,9 +107,8 @@ const evento = (id: string, extra: Partial<EventoAjuda> = {}): EventoAjuda => ({
   lang: 'zh',
   nivel: 'A1',
   funcao: 'ideias',
-  subacao: 'ideias_gerar',
-  status: 'concluido',
-  natureza: 'intencao',
+  subacao: 'escolher_ideia',
+  classe: 'consulta_intencao',
   desfecho: 'consultou',
   conversa: 'conv-1',
   turno: 't-zh-a1-1',
@@ -128,7 +127,6 @@ const turnoEl = (turno: string, extra: Partial<TurnoElegivel> = {}): TurnoElegiv
   nivel: 'A1',
   cidade: 'xian',
   npc: 'xiaoyun',
-  enviado: true,
   ...extra,
 })
 
@@ -492,15 +490,15 @@ describe('Honestidade pedagógica (ajudasDoTurno em /conversa/turno)', () => {
     // Com tradutor: "Ohne Milch" não conta como recuperação autônoma
     const comTrad = await ap.json('POST', '/conversa/turno', {
       turno: 't-de-0002', cidade: 'freiburg', npc: 'nico', entrada: 'Ohne Milch, bitte', nivel: 'A1', hora: 10, tJogo: 2, dinheiro: 500,
-      ajudasDoTurno: [{ funcao: 'traduzir', subacao: 'traduzir_auto', pista: 'Ohne Milch, bitte', exposicaoLinguistica: true, desfecho: 'enviou' }],
+      ajudasDoTurno: { exposicoes: [{ funcao: 'traduzir', texto: 'Ohne Milch, bitte' }] },
     })
     const evOhne = comTrad.corpo.resultado.evidencias.find((e: { item: string; iniciativa: string }) => e.item === 'de.gram.preposicao-ohne-acusativo' && e.iniciativa === 'jogador')
-    expect(evOhne).toMatchObject({ modo: 'assistida', nivel: 'entendido' })
+    expect(evOhne).toMatchObject({ modo: 'assistida', nivel: 'entendido', apoios: ['tradutor'] })
 
-    // Apenas consulta de intenção ('ideias', exposicaoLinguistica: false): formulação própria segue autônoma
+    // Apenas consulta de intenção ('ideias'): formulação própria segue autônoma
     const soIdeia = await ap.json('POST', '/conversa/turno', {
       turno: 't-de-0003', cidade: 'freiburg', npc: 'nico', entrada: 'Eine Brezel, bitte', nivel: 'A1', hora: 10, tJogo: 3, dinheiro: 500,
-      ajudasDoTurno: [{ funcao: 'ideias', subacao: 'ideia_escolher', exposicaoLinguistica: false, desfecho: 'enviou' }],
+      ajudasDoTurno: { exposicoes: [], intencoesConsultadas: ['ideias'] },
     })
     const evBrezel = soIdeia.corpo.resultado.evidencias.find((e: { item: string; iniciativa: string }) => e.item === 'de.lex.Brezel' && e.iniciativa === 'jogador')
     expect(evBrezel).toMatchObject({ modo: 'autonoma', nivel: 'recuperado' })
@@ -519,16 +517,16 @@ describe('Persistência de ajudas: idempotência, isolamento entre contas e reco
     const lote = {
       eventos: [
         // Recorte zh A1: abertura de painel + falha + 2 ajudas distintas no MESMO turno t-zh-a1-1
-        evento('ev-zh-a1-painel', { lang: 'zh', nivel: 'A1', funcao: 'painel', subacao: 'abrir_painel', status: 'abertura', natureza: 'painel', turno: 't-zh-a1-1' }),
-        evento('ev-zh-a1-falha', { lang: 'zh', nivel: 'A1', funcao: 'traduzir', subacao: 'traduzir_auto', status: 'falha', natureza: 'forma_linguistica', turno: 't-zh-a1-1', erro: 'sem-rede' }),
-        evento('ev-zh-a1-ideia', { lang: 'zh', nivel: 'A1', funcao: 'ideias', subacao: 'ideia_escolher', status: 'concluido', natureza: 'intencao', desfecho: 'inseriu', turno: 't-zh-a1-1' }),
-        evento('ev-zh-a1-palavra', { lang: 'zh', nivel: 'A1', funcao: 'falta_palavra', subacao: 'falta_palavra_inserir', status: 'concluido', natureza: 'forma_linguistica', desfecho: 'enviou', pistaRevelada: '拍照', turno: 't-zh-a1-1' }),
+        evento('ev-zh-a1-painel', { lang: 'zh', nivel: 'A1', funcao: 'ideias', subacao: 'abrir_painel', classe: 'abertura_painel', desfecho: 'consultou', turno: 't-zh-a1-1' }),
+        evento('ev-zh-a1-falha', { lang: 'zh', nivel: 'A1', funcao: 'traduzir', subacao: 'traduzir_auto', classe: 'falha', desfecho: 'falhou', turno: 't-zh-a1-1' }),
+        evento('ev-zh-a1-ideia', { lang: 'zh', nivel: 'A1', funcao: 'ideias', subacao: 'escolher_ideia', classe: 'consulta_intencao', desfecho: 'inseriu', turno: 't-zh-a1-1' }),
+        evento('ev-zh-a1-palavra', { lang: 'zh', nivel: 'A1', funcao: 'falta_palavra', subacao: 'inserir_palavra', classe: 'exposicao_forma', desfecho: 'enviou', pistaRevelada: '拍照', turno: 't-zh-a1-1' }),
         // Recorte zh A2: tradutor + dois ensaios deliberados distintos
-        evento('ev-zh-a2-trad', { lang: 'zh', nivel: 'A2', funcao: 'traduzir', subacao: 'traduzir_manual', status: 'concluido', natureza: 'forma_linguistica', desfecho: 'enviou', turno: 't-zh-a2-1' }),
-        evento('ev-zh-a2-ens1', { lang: 'zh', nivel: 'A2', funcao: 'ensaiar', subacao: 'ensaiar_ouvir', status: 'concluido', natureza: 'forma_linguistica', desfecho: 'consultou', turno: 't-zh-a2-1' }),
-        evento('ev-zh-a2-ens2', { lang: 'zh', nivel: 'A2', funcao: 'ensaiar', subacao: 'ensaiar_gravar', status: 'concluido', natureza: 'forma_linguistica', desfecho: 'enviou', turno: 't-zh-a2-2' }),
+        evento('ev-zh-a2-trad', { lang: 'zh', nivel: 'A2', funcao: 'traduzir', subacao: 'traduzir_manual', classe: 'exposicao_forma', desfecho: 'enviou', turno: 't-zh-a2-1' }),
+        evento('ev-zh-a2-ens1', { lang: 'zh', nivel: 'A2', funcao: 'ensaiar', subacao: 'ensaio_ouvir_normal', classe: 'exposicao_forma', desfecho: 'consultou', turno: 't-zh-a2-1', ensaioSeq: 1 }),
+        evento('ev-zh-a2-ens2', { lang: 'zh', nivel: 'A2', funcao: 'ensaiar', subacao: 'ensaio_gravar', classe: 'exposicao_forma', desfecho: 'enviou', turno: 't-zh-a2-2', ensaioSeq: 2 }),
         // Recorte de A1: naturalidade em Freiburg
-        evento('ev-de-a1-nat', { lang: 'de', nivel: 'A1', cidade: 'freiburg', npc: 'nico', funcao: 'naturalidade', subacao: 'naturalidade_ajustar_tom', status: 'concluido', natureza: 'forma_linguistica', desfecho: 'editou', turno: 't-de-a1-1' }),
+        evento('ev-de-a1-nat', { lang: 'de', nivel: 'A1', cidade: 'freiburg', npc: 'nico', funcao: 'naturalidade', subacao: 'naturalidade_ajustar_tom', classe: 'exposicao_forma', desfecho: 'editou', turno: 't-de-a1-1' }),
       ],
       turnosElegiveis: [
         turnoEl('t-zh-a1-1', { lang: 'zh', nivel: 'A1' }),
@@ -565,12 +563,13 @@ describe('Persistência de ajudas: idempotência, isolamento entre contas e reco
       usosEfetivos: 2,
       consultasIntencao: 1,
       exposicoesForma: 1,
+      producoesAssistidas: 1,
       turnosElegiveis: 2,
       turnosAssistidos: 1, // duas ajudas no mesmo turno = 1 turno assistido no total
       percentualTurnosAssistidos: 50,
     })
-    expect(zhA1.corpo.estatisticas.porFuncao.ideias).toMatchObject({ usosEfetivos: 1, turnosDistintos: 1, percentualTurnos: 50 })
-    expect(zhA1.corpo.estatisticas.porFuncao.falta_palavra).toMatchObject({ usosEfetivos: 1, turnosDistintos: 1, percentualTurnos: 50 })
+    expect(zhA1.corpo.estatisticas.porFuncao.ideias).toMatchObject({ usos: 1, turnosDistintos: 1, percentualSobreElegiveis: 50 })
+    expect(zhA1.corpo.estatisticas.porFuncao.falta_palavra).toMatchObject({ usos: 1, turnosDistintos: 1, percentualSobreElegiveis: 50 })
     expect(zhA1.corpo.memoria.eventos).toHaveLength(4)
 
     const zhA2 = await contaA.json('GET', '/conta/ajudas?lang=zh&nivel=A2')
@@ -580,7 +579,7 @@ describe('Persistência de ajudas: idempotência, isolamento entre contas e reco
       turnosAssistidos: 2,
       percentualTurnosAssistidos: 100,
     })
-    expect(zhA2.corpo.estatisticas.porFuncao.ensaiar.usosEfetivos).toBe(2)
+    expect(zhA2.corpo.estatisticas.porFuncao.ensaiar.usos).toBe(2)
 
     const deA1 = await contaA.json('GET', '/conta/ajudas?lang=de&nivel=A1')
     expect(deA1.corpo.estatisticas).toMatchObject({
@@ -589,7 +588,7 @@ describe('Persistência de ajudas: idempotência, isolamento entre contas e reco
       turnosAssistidos: 1,
       percentualTurnosAssistidos: 100,
     })
-    expect(deA1.corpo.estatisticas.porFuncao.naturalidade.usosEfetivos).toBe(1)
+    expect(deA1.corpo.estatisticas.porFuncao.naturalidade.usos).toBe(1)
 
     // Segunda conta (contaB) nunca vê nada da contaA
     const bTudo = await contaB.json('GET', '/conta/ajudas')
@@ -602,7 +601,7 @@ describe('Persistência de ajudas: idempotência, isolamento entre contas e reco
     const antiga = await s.armazem.criarConta()
     await s.armazem.alterar(antiga.id, c => { delete (c as { ajudas?: unknown }).ajudas })
     const lida = (await criarArmazem(dir, { agora: () => T0 }).ler(antiga.id))!
-    expect(lida.ajudas).toEqual({ v: 1, eventos: [], turnosElegiveis: [] })
+    expect(lida.ajudas).toEqual({ v: 1, eventos: [], turnosElegiveis: [], vistos: [] })
   })
 })
 
@@ -633,7 +632,7 @@ describe('Cliente criarConta: fila offline idempotente e isolamento em vincular(
     // 1. Aparelho 1 (Conta A) registra ajudas offline com chamada repetida (idempotente)
     const redeA = { ligada: false }
     const { conta: devA, mem: memA } = criarCliente(redeA)
-    const ev1 = evento('ev-off-0001', { lang: 'zh', nivel: 'A1', funcao: 'traduzir', natureza: 'forma_linguistica', turno: 't-off-1' })
+    const ev1 = evento('ev-off-0001', { lang: 'zh', nivel: 'A1', funcao: 'traduzir', subacao: 'traduzir_auto', classe: 'exposicao_forma', desfecho: 'consultou', turno: 't-off-1' })
     const t1 = turnoEl('t-off-1', { lang: 'zh', nivel: 'A1' })
     devA.registrarAjuda(ev1)
     devA.registrarAjuda(ev1) // rerender/duplicata local ignorada
@@ -641,7 +640,7 @@ describe('Cliente criarConta: fila offline idempotente e isolamento em vincular(
 
     expect(devA.memoriaAjudas().eventos).toHaveLength(1)
     expect(devA.memoriaAjudas().turnosElegiveis).toHaveLength(1)
-    expect(devA.estatisticasAjudas({ lang: 'zh', nivel: 'A1' })).toMatchObject({ usosEfetivos: 1, turnosAssistidos: 1, percentualTurnosAssistidos: 100 })
+    expect(devA.estatisticasAjudas({ lang: 'zh', nivel: 'A1' })).toMatchObject({ usosEfetivos: 1, turnosAssistidos: 1, percentualTurnosAssistidos: 100, producoesAssistidas: 0 })
     expect(JSON.parse(memA.get('jogo-idiomas:fila-ajudas')!).eventos).toHaveLength(1)
     expect(devA.estado()).toBe('aparelho')
 
@@ -651,9 +650,17 @@ describe('Cliente criarConta: fila offline idempotente e isolamento em vincular(
     expect(devA.estado()).toBe('sincronizado')
     expect(JSON.parse(memA.get('jogo-idiomas:fila-ajudas')!).eventos).toHaveLength(0)
 
+    // 2b. Progressão de desfecho (consultou -> enviou) sincroniza sem duplicar contagem
+    devA.atualizarDesfechoAjuda('ev-off-0001', 'enviou')
+    expect(await devA.sincronizar()).toBe(true)
+    expect(await devA.carregarAjudas()).toBe(true)
+    expect(devA.memoriaAjudas().eventos).toHaveLength(1)
+    expect(devA.memoriaAjudas().eventos[0].desfecho).toBe('enviou')
+    expect(devA.estatisticasAjudas({ lang: 'zh', nivel: 'A1' }).producoesAssistidas).toBe(1)
+
     // 3. Novo aparelho (Conta B) cria sua própria conta com outro evento e gera código
     const { conta: devB } = criarCliente({ ligada: true })
-    devB.registrarAjuda(evento('ev-b-0001', { lang: 'de', nivel: 'A1', cidade: 'freiburg', npc: 'nico', funcao: 'comeco', natureza: 'forma_linguistica', turno: 't-b-1' }))
+    devB.registrarAjuda(evento('ev-b-0001', { lang: 'de', nivel: 'A1', cidade: 'freiburg', npc: 'nico', funcao: 'comeco', subacao: 'comeco_continuar', classe: 'exposicao_forma', turno: 't-b-1' }))
     devB.registrarTurnosElegiveis([turnoEl('t-b-1', { lang: 'de', nivel: 'A1', cidade: 'freiburg', npc: 'nico' })])
     expect(await devB.sincronizar()).toBe(true)
     const codigoB = (await devB.codigo())!
@@ -678,7 +685,7 @@ describe('Cliente criarConta: fila offline idempotente e isolamento em vincular(
     const ap2 = s.novoAparelho()
 
     // Merge direto no POST /conta
-    const evC1 = evento('ev-merge-1', { lang: 'zh', nivel: 'A1', funcao: 'traduzir', natureza: 'forma_linguistica', turno: 't-m-1' })
+    const evC1 = evento('ev-merge-1', { lang: 'zh', nivel: 'A1', funcao: 'traduzir', subacao: 'traduzir_auto', classe: 'exposicao_forma', turno: 't-m-1' })
     const c1 = await ap1.json('POST', '/conta', {
       aparelho: 'mac',
       ajudas: { eventos: [evC1], turnosElegiveis: [turnoEl('t-m-1')] },
@@ -688,7 +695,7 @@ describe('Cliente criarConta: fila offline idempotente e isolamento em vincular(
 
     // Outro aparelho se vincula trazendo um evento novo + o mesmo evento repetido -> merge idempotente
     const { corpo: { codigo } } = await ap1.json('POST', '/conta/codigo')
-    const evC2 = evento('ev-merge-2', { lang: 'zh', nivel: 'A1', funcao: 'comeco', natureza: 'forma_linguistica', turno: 't-m-2' })
+    const evC2 = evento('ev-merge-2', { lang: 'zh', nivel: 'A1', funcao: 'comeco', subacao: 'comeco_continuar', classe: 'exposicao_forma', turno: 't-m-2' })
     const vinc = await ap2.json('POST', '/conta/vincular', {
       codigo,
       aparelho: 'celular',

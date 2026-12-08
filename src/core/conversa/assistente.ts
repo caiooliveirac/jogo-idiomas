@@ -4,7 +4,7 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import type { Level } from '../types.ts'
 import { ehLatino, fracaoNativa, nomeIdioma, normalizar, parecePortuguesBr } from './escrita.ts'
 import { IDIOMAS_CONVERSA } from './idiomas/index.ts'
-import { exposicaoDeFuncao } from './memoria-ajudas.ts'
+import { FUNCOES_EXPOSICAO_FORMA, type FuncaoAjuda } from './memoria-ajudas.ts'
 import { fichaDoMorador } from './prompt.ts'
 import type { Fala, Ficha, Metricas } from './tipos.ts'
 
@@ -23,6 +23,8 @@ export type TipoAssistente = (typeof TIPOS_ASSISTENTE)[number]
 
 export const TONS_AJUSTE = ['padrao', 'mais-informal', 'mais-educado', 'mais-curto'] as const
 export type TomAjuste = (typeof TONS_AJUSTE)[number]
+const exposicaoDeTipo = (tipo: TipoAssistente): boolean =>
+  tipo === 'simplificar' || FUNCOES_EXPOSICAO_FORMA.has(tipo as FuncaoAjuda)
 
 export const ASSISTENTE_VERSAO = 'assistente-2026.12.08'
 
@@ -355,7 +357,7 @@ export function lerRespostaAssistente(texto: string, pedido: PedidoAssistente, l
     lang,
     nivel: pedido.nivel,
     origem: 'api',
-    exposicaoLinguistica: exposicaoDeFuncao(pedido.tipo),
+    exposicaoLinguistica: exposicaoDeTipo(pedido.tipo),
   }
 
   switch (pedido.tipo) {
@@ -855,7 +857,7 @@ export function executarAssistenteLocal(args: { ficha: Ficha; pedido: PedidoAssi
     lang,
     nivel: pedido.nivel,
     origem: 'local',
-    exposicaoLinguistica: exposicaoDeFuncao(pedido.tipo),
+    exposicaoLinguistica: exposicaoDeTipo(pedido.tipo),
   }
 
   switch (pedido.tipo) {

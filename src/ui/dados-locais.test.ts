@@ -57,7 +57,7 @@ describe('dados locais: hidratação na abertura', () => {
       'jogo-idiomas:conversa-continua': '1',
       'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
       'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
-      'jogo-idiomas:ajudas': JSON.stringify({ v: 1, eventos: [{ id: 'ev-1', funcao: 'ideias' }], turnosElegiveis: [{ turno: 't-1' }] }),
+      'jogo-idiomas:ajudas': JSON.stringify({ v: 1, eventos: [{ id: 'ev-1', funcao: 'ideias' }], turnosElegiveis: [{ turno: 't-1' }], vistos: ['ev-1'] }),
       'jogo-idiomas:fila-ajudas': JSON.stringify({ eventos: [{ id: 'ev-1' }], turnosElegiveis: [] }),
       'jogo-idiomas:livro:de': JSON.stringify({ v: 1, lang: 'de', itens: {}, dias: {}, episodios: [], vistos: [], hab: {}, evidencias: 0, tentativas: 0 }),
     }
@@ -165,7 +165,7 @@ describe('dados locais: espelho nativo', () => {
       'jogo-idiomas:conversa-continua': '1',
       'jogo-idiomas:fila': JSON.stringify([{ item: 'de.lex.Brezel' }]),
       'jogo-idiomas:conta': JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }),
-      'jogo-idiomas:ajudas': JSON.stringify({ v: 1, eventos: [], turnosElegiveis: [] }),
+      'jogo-idiomas:ajudas': JSON.stringify({ v: 1, eventos: [], turnosElegiveis: [], vistos: [] }),
       'jogo-idiomas:fila-ajudas': JSON.stringify({ eventos: [], turnosElegiveis: [] }),
       'jogo-idiomas:livro:de': livroDe,
     })
@@ -176,7 +176,7 @@ describe('dados locais: espelho nativo', () => {
     expect(destino.m.get('jogo-idiomas:conversa-continua')).toBe('1')
     expect(destino.m.get('jogo-idiomas:fila')).toBe(JSON.stringify([{ item: 'de.lex.Brezel' }]))
     expect(destino.m.get('jogo-idiomas:conta')).toBe(JSON.stringify({ id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: true, vocab: '' }))
-    expect(destino.m.get('jogo-idiomas:ajudas')).toBe(JSON.stringify({ v: 1, eventos: [], turnosElegiveis: [] }))
+    expect(destino.m.get('jogo-idiomas:ajudas')).toBe(JSON.stringify({ v: 1, eventos: [], turnosElegiveis: [], vistos: [] }))
     expect(destino.m.get('jogo-idiomas:fila-ajudas')).toBe(JSON.stringify({ eventos: [], turnosElegiveis: [] }))
     expect(destino.m.get('jogo-idiomas:livro:de')).toBe(livroDe)
   })

@@ -7,16 +7,18 @@ Branch: `agente/721-integrar-api-do-assistente-voz-tts-banco`
 
 Comando:
 ```bash
-npx vitest run server/assistente-api.test.ts server/app.test.ts server/progresso.test.ts server/voz.test.ts src/ui/dados-locais.test.ts && npm run typecheck
+npx vitest run server/assistente-api.test.ts server/app.test.ts server/progresso.test.ts server/voz.test.ts src/ui/dados-locais.test.ts src/core/conversa/memoria-ajudas.test.ts scripts/validar-offline-apple.test.ts && npm run typecheck
 ```
 
-Resultado:
-- `server/assistente-api.test.ts`: 12 passed (12) — 466ms
-- `server/app.test.ts`: 5 passed (5) — 177ms
-- `server/progresso.test.ts`: 4 passed (4) — 7360ms
-- `server/voz.test.ts`: 10 passed (10) — 157ms
-- `src/ui/dados-locais.test.ts`: 19 passed (19) — 30ms
-- Total: **5 passed (5) · 50 passed (50)**
+Resultado (pós-merge com `t2` #720 / PR #723):
+- `server/assistente-api.test.ts`: 12 passed (12) — 527ms
+- `server/app.test.ts`: 5 passed (5) — 184ms
+- `server/progresso.test.ts`: 4 passed (4) — 7215ms
+- `server/voz.test.ts`: 10 passed (10) — 162ms
+- `src/ui/dados-locais.test.ts`: 19 passed (19) — 32ms
+- `src/core/conversa/memoria-ajudas.test.ts`: 13 passed (13) — 236ms
+- `scripts/validar-offline-apple.test.ts`: 4 passed (4) — 51ms
+- Total: **7 passed (7) · 67 passed (67)**
 - `tsc -p .`: **exit 0** (zero erros)
 
 ## 2. Auditoria de segurança (zero API paga ou chave em `src/`)
@@ -31,13 +33,13 @@ Resultado: **0 ocorrências** em `src/`. Chamadas a Anthropic (`criarAssistenteM
 ## 3. Verificação completa e build (`npm run check && npm run build`)
 
 - `tsc -p .`: OK
-- `vitest run`: **247 passed (247) · 3883 passed | 1 skipped (3884)**
-- `scripts/peso.mjs`: OK (`peso fixo por sessão: 7253 B ≈ 2072 tokens`)
+- `vitest run`: **248 passed (248) · 3896 passed | 1 skipped (3897)**
+- `scripts/peso.mjs`: OK
 - `scripts/curriculo.mjs --checar`: `matriz do currículo em dia`
 - `scripts/lista-alvo.mjs de --checar` / `--nivel A2 --checar`: `em dia`
 - `scripts/validar-entrega.mjs` e `scripts/escala.mjs`: OK
-- `vite build` (cliente): `✓ built in 1.77s`
-- `vite build -c server/vite.config.ts` (servidor): `dist-server/conversa.mjs 3,812.61 kB │ gzip: 889.31 kB · ✓ built in 409ms`
+- `vite build` (cliente): `✓ built in 1.24s`
+- `vite build -c server/vite.config.ts` (servidor): `dist-server/conversa.mjs 3,822.20 kB │ gzip: 892.53 kB · ✓ built in 335ms`
 
 ## 4. Cenários cobertos em `server/assistente-api.test.ts`
 
@@ -47,6 +49,6 @@ Resultado: **0 ocorrências** em `src/`. Chamadas a Anthropic (`criarAssistenteM
 4. `parecido` com histórico vazio (nunca inventa memória; oferece `novaExpressao`), com histórico real em `partida.relacoes`/`livros`/`registro` e em `vocab`, com bloqueio de alucinação do modelo e isolamento entre duas contas.
 5. `criarAssistenteModelo` com structured outputs, compartilhamento de `podeGastar`/`gastou`, log JSONL, rate-limit `429` e fallback limpo para `executarAssistenteLocal`.
 6. `POST /conversa/assistente/voz` com voz do morador (`VOZ_POR_MORADOR.xian.xiaoyun`), cache (`x-voz-origem: api` → `cache`), validação de texto vazio / > 220 chars (`400`) e degradação `503` (`voz-desligada`, `voz-teto`, `voz-sem-credito`).
-7. Honestidade pedagógica em `POST /conversa/turno` via `ajudasDoTurno`: uso de tradutor mantém evidência como `assistida`/`entendido`, enquanto consulta pura de intenção (`ideias`, `exposicaoLinguistica: false`) preserva produção `autonoma`.
+7. Honestidade pedagógica em `POST /conversa/turno` via `ajudasDoTurno` (contrato oficial de `t2` `{ exposicoes, intencoesConsultadas }`): uso de tradutor mantém evidência como `assistida`/`entendido` com `apoios: ['tradutor']`, enquanto consulta pura de intenção (`ideias`) preserva produção `autonoma`.
 8. Persistência em disco após reinício do servidor nos recortes `zh` A1 (2 ajudas no mesmo turno = 1 turno assistido = 50%, separando abertura de painel e falha), `zh` A2 e `de` A1; idempotência em reenvios concorrentes; isolamento entre duas contas; retrocompatibilidade de conta antiga sem campo `ajudas`.
-9. Cliente `criarConta` (`src/ui/conta.ts`): enfileiramento offline idempotente (`jogo-idiomas:ajudas` e `jogo-idiomas:fila-ajudas`), fatiamento < 64 KB, `despachar()` com `keepalive`, `carregarAjudas()`, merge em `POST /conta` e `POST /conta/vincular`, e limpeza/isolamento estrito ao trocar de conta em `vincular()`.
+9. Cliente `criarConta` (`src/ui/conta.ts`): enfileiramento offline idempotente (`jogo-idiomas:ajudas` e `jogo-idiomas:fila-ajudas`), progressão idempotente de desfecho (`consultou` → `enviou` via `atualizarDesfechoAjuda`), fatiamento < 64 KB, `despachar()` com `keepalive`, `carregarAjudas()`, merge em `POST /conta` e `POST /conta/vincular`, e limpeza/isolamento estrito ao trocar de conta em `vincular()`.

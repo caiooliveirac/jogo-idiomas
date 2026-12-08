@@ -7,11 +7,11 @@ import { normalizar } from './escrita.ts'
 import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
 import { respostaLocal, sugestoesDosItens } from './local.ts'
 import {
-  acharItens, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
+  acharItens, APOIO_POR_FUNCAO_AJUDA, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
   type RegistroAprendizado,
 } from './motor.ts'
-import type { Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoTurno, Percurso, RespostaNpc, ResultadoTurno } from './tipos.ts'
+import type { AjudasDoTurno, Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoTurno, Percurso, RespostaNpc, ResultadoTurno } from './tipos.ts'
 import { adaptacaoPara, avaliarOportunidades, contemFrase, idVariante } from './adaptacao.ts'
 import { idEvidencia, langDe } from './livro.ts'
 import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
@@ -142,31 +142,15 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
   if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
 
-  const ajudasForma = abrir ? [] : (ped.ajudasDoTurno ?? []).filter(a => a.exposicaoLinguistica && a.desfecho !== 'descartou')
-  const pistasDeAjuda: Fala[] = ajudasForma.filter(a => a.pista).map(a => ({ orig: a.pista!, rom: '', pt: '' }))
-  const sugestoesEfetivas: Fala[] = abrir ? [] : [...ped.sugestoesMostradas, ...pistasDeAjuda]
-  const pedEfetivo: PedidoTurno = pistasDeAjuda.length ? { ...ped, sugestoesMostradas: sugestoesEfetivas } : ped
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const evidencias = observarTurno(p.registro, {
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
-    entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: sugestoesEfetivas,
+    entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
+    ajudasDoTurno: abrir ? undefined : ped.ajudasDoTurno,
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: r.fala,
   })
-  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, pedEfetivo, deps))
-  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, pedEfetivo, deps))
-  // Honestidade pedagógica: frase traduzida/simplificada/revelada inteira enviada pelo jogador é produção assistida, nunca domínio autônomo.
-  const ajudaFraseInteira = ajudasForma.find(a => a.funcao === 'traduzir' || a.funcao === 'simplificar' || (a.funcao === 'comeco' && a.subacao === 'comeco_frase_inteira'))
-  if (ajudaFraseInteira) {
-    const tag = `ajuda:${ajudaFraseInteira.funcao}`
-    for (const e of evidencias) {
-      if (e.iniciativa !== 'jogador') continue
-      if (e.modo === 'autonoma') {
-        e.modo = 'assistida'
-        e.nivel = 'entendido'
-      }
-      if (!e.apoios.includes(tag)) e.apoios.push(tag)
-    }
-  }
+  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps))
+  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps))
   // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida.
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
@@ -176,14 +160,18 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     e.canal = e.iniciativa === 'jogador' ? (ped.canal ?? 'escrita') : 'leitura'
     if (e.iniciativa === 'jogador') {
       e.acao = e.canal === 'fala' ? 'falou' : 'escreveu'
-      if (e.apoios.includes('sugestao')) e.pista = sugestoesEfetivas.map(s => s.orig).join(' · ').slice(0, 160)
+      const pistaAjuda = pistaDasAjudas(e.apoios, ped.ajudasDoTurno)
+      if (pistaAjuda) e.pista = pistaAjuda
+      else if (e.apoios.includes('sugestao')) e.pista = ped.sugestoesMostradas.map(s => s.orig).join(' · ').slice(0, 160)
       else if (e.apoios.includes('eco')) e.pista = m.ultimasFalas.map(x => x.orig).join(' ').slice(0, 160)
       if (natural && natural !== entrada) e.natural = natural
     }
   })
   // Erros: acerto do que antes errou (sozinho) e correções novas deste turno.
   const corrigidoAgora = r.correcao.map(c => normalizar(f.lang, c.natural.orig))
-  const acertou = abrir ? [] : conferirAcertos(p.registro, entrada, { lang: f.lang, t: deps.agora, assistida: evidencias.some(e => e.iniciativa === 'jogador' && e.modo === 'assistida'), corrigidoAgora })
+  const turnoAssistido = evidencias.some(e => e.iniciativa === 'jogador' && e.modo === 'assistida')
+    || apoiosNaFrase(f.lang, entrada, ped.ajudasDoTurno).length > 0
+  const acertou = abrir ? [] : conferirAcertos(p.registro, entrada, { lang: f.lang, t: deps.agora, assistida: turnoAssistido, corrigidoAgora })
   const novos = abrir ? [] : registrarErros(p.registro, r.correcao, { lang: f.lang, npc: f.id, t: deps.agora, itens: deps.itens })
   const venda = abrir ? null : validarAcao(f, r, acharItens(f.lang, deps.itens, entrada), ped.dinheiro)
 
@@ -226,6 +214,29 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   return resultado
 }
 
+/** Apoios de exposição à forma (`tradutor`, `falta-palavra`, `comeco`, `parecido`, `ensaio`, `naturalidade`) presentes na frase. */
+function apoiosNaFrase(lang: string, frase: string, ajudas?: AjudasDoTurno): string[] {
+  const out: string[] = []
+  if (!frase.trim() || !ajudas?.exposicoes?.length) return out
+  for (const ex of ajudas.exposicoes) {
+    const apoio = APOIO_POR_FUNCAO_AJUDA[ex.funcao]
+    if (!apoio || !ex.texto?.trim() || out.includes(apoio)) continue
+    const partes = [ex.texto, ...ex.texto.split(/\s*·\s*/)]
+      .map(s => s.replace(/[…]+|\.{3}$/g, '').trim())
+      .filter(s => normalizar(lang, s).length >= 2)
+    if (partes.some(p => contemFrase(lang, p, frase) || contemFrase(lang, frase, p))) out.push(apoio)
+  }
+  return out
+}
+
+function pistaDasAjudas(apoios: readonly string[], ajudas?: AjudasDoTurno): string {
+  if (!ajudas?.exposicoes?.length) return ''
+  const textos = ajudas.exposicoes
+    .filter(ex => { const a = APOIO_POR_FUNCAO_AJUDA[ex.funcao]; return Boolean(a && apoios.includes(a) && ex.texto?.trim()) })
+    .map(ex => ex.texto.trim())
+  return [...new Set(textos)].join(' · ').slice(0, 160)
+}
+
 /**
  * A frase resolveu a intenção de uma oportunidade do morador? Então o objetivo ganha evidência própria
  * (o `can`), separada da expressão empregada: "Schwarz, bitte" resolve "pedir uma bebida" e vira variante do
@@ -239,15 +250,20 @@ function evidenciasDeOportunidade(p: Partida, f: Ficha, entrada: string, doTurno
     for (const e of doJogador) if (e.item === a.op.objetivo || a.expressoes.includes(e.item)) { e.objetivo = a.op.objetivo; e.resolveu = true }
     const base = doJogador[0] ?? doTurno[0]
     const onde = base?.onde ?? `conversa:${f.id}:livre`
-    // Apoio da frase inteira: estava numa sugestão aberta ou na fala anterior do morador?
+    // Apoio da frase inteira: estava em exposição de ajuda, sugestão aberta ou fala anterior do morador?
     const alvo = a.alternativa?.orig ?? ''
-    const apoios = !alvo ? [] : ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, alvo)) ? ['sugestao']
-      : m.ultimasFalas.some(x => contemFrase(f.lang, x.orig, alvo)) ? ['eco'] : []
+    const apoios = !alvo ? [] : [
+      ...apoiosNaFrase(f.lang, alvo, ped.ajudasDoTurno),
+      ...(ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, alvo)) ? ['sugestao'] : []),
+    ]
+    if (alvo && !apoios.length && m.ultimasFalas.some(x => contemFrase(f.lang, x.orig, alvo))) apoios.push('eco')
+    const apoiosExpressoes = [...new Set(a.expressoes.flatMap(id => doJogador.find(e => e.item === id)?.apoios ?? []))]
     const assistida = a.alternativa ? apoios.length > 0 : a.expressoes.every(id => doJogador.find(e => e.item === id)?.modo === 'assistida')
+    const apoiosFinais = apoios.length ? apoios : apoiosExpressoes.length ? apoiosExpressoes : ['sugestao']
     const novo = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
       item, iniciativa: 'jogador', t: deps.agora, onde, npc: f.id, conversa: '', trecho: entrada, objetivo: a.op.objetivo, resolveu: true,
       ...(assistida
-        ? { nivel: 'entendido' as const, modo: 'assistida' as const, apoios: apoios.length ? apoios : ['sugestao'] }
+        ? { nivel: 'entendido' as const, modo: 'assistida' as const, apoios: apoiosFinais }
         : { nivel: nivelAutonomo(p.registro, f.lang, item, f.id, onde), modo: 'autonoma' as const, apoios: [] }),
       ...extra,
     })
@@ -267,7 +283,7 @@ function perguntaLocal(c: Contexto) {
  * Intenção julgada pelo modelo: o morador entendeu que a mensagem cumpriu um objetivo do contexto, mesmo sem a
  * frase-modelo. O motor aceita como objetivo resolvido (nunca como domínio de forma) e guarda a frase do jogador
  * como variante dele. Só vale id que o contexto ofereceu, frase no idioma da cidade e que não seja cópia de uma
- * sugestão aberta (aí é apoio).
+ * sugestão aberta ou exposição de ajuda de forma (aí é apoio).
  */
 function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], r: RespostaNpc, c: Contexto, ped: PedidoTurno, deps: DepsTurno): Evidencia[] {
   const oferecidos = new Set((c.adaptacao?.objetivos ?? []).map(o => o.id))
@@ -275,13 +291,17 @@ function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evid
   const out: Evidencia[] = []
   if (!r.entendeu || fracaoNativa(f.lang, entrada) < 0.5) return out
   const onde = doTurno[0]?.onde ?? `conversa:${f.id}:livre`
-  const copiou = ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, entrada) || contemFrase(f.lang, entrada, s.orig))
+  const apoios = [
+    ...apoiosNaFrase(f.lang, entrada, ped.ajudasDoTurno),
+    ...(ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, entrada) || contemFrase(f.lang, entrada, s.orig)) ? ['sugestao'] : []),
+  ]
+  const assistida = apoios.length > 0
   // Um objetivo por turno: nas conversas reais (07/12) o modelo marcava dois por assunto parecido.
   for (const id of [...new Set(r.resolveu ?? [])].filter(x => oferecidos.has(x) && !ja.has(x)).slice(0, 1)) {
     const novo = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
       item, iniciativa: 'jogador', t: deps.agora, onde, npc: f.id, conversa: '', trecho: entrada, objetivo: id, resolveu: true, juiz: 'modelo',
-      ...(copiou
-        ? { nivel: 'entendido' as const, modo: 'assistida' as const, apoios: ['sugestao'] }
+      ...(assistida
+        ? { nivel: 'entendido' as const, modo: 'assistida' as const, apoios }
         : { nivel: nivelAutonomo(p.registro, f.lang, item, f.id, onde), modo: 'autonoma' as const, apoios: [] }),
       ...extra,
     })

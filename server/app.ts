@@ -8,17 +8,18 @@ import {
 } from '../src/core/conversa/assistente.ts'
 import { normalizar } from '../src/core/conversa/escrita.ts'
 import {
-  aplicarLoteAjudas, DESFECHOS_AJUDA, estatisticasAjudas, exposicaoDeFuncao, filtrarMemoriaAjudas, FUNCOES_AJUDA,
-  lerLoteAjudas, type AjudaNoTurno, type FiltroAjudas,
+  estatisticasAjudas, FUNCOES_AJUDA, juntarMemoriasAjudas, memoriaAjudasVazia,
+  normalizarMemoriaAjudas, registrarEventosAjuda, registrarTurnosElegiveis,
+  type EventoAjuda, type FiltroAjudas, type MemoriaAjudas, type TurnoElegivel,
 } from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, type Modelo } from '../src/core/conversa/turno.ts'
-import type { Ficha, Percurso, PedidoTurno } from '../src/core/conversa/tipos.ts'
+import type { AjudasDoTurno, Ficha, Percurso, PedidoTurno } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
 import { mergeVocab, normalizeVocabStore } from '../src/core/vocab.ts'
 import { livroDaConta, type Armazem, type Conta } from './armazem.ts'
 import { caderno } from '../src/core/conversa/caderno.ts'
-import { nivelAutonomo, registrar } from '../src/core/conversa/motor.ts'
+import { APOIO_POR_FUNCAO_AJUDA, nivelAutonomo, registrar } from '../src/core/conversa/motor.ts'
 import type { CanalEvidencia, Evidencia, ModoEvidencia, OrigemEvidencia } from '../src/core/conversa/tipos.ts'
 import type { Partida } from '../src/core/conversa/turno.ts'
 import { langDe, livroVazio, ORIGENS, paginaDoHistorico, registrarNoLivro, resumoPeriodo, tentativaDe, tentativasNovas } from '../src/core/conversa/livro.ts'
@@ -84,21 +85,29 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurno | string {
   const nivel = (LEVELS as readonly string[]).includes(o.nivel as string) ? o.nivel as Level : 'A1'
   const camadas = (o.camadas ?? {}) as Record<string, unknown>
   const sug = Array.isArray(o.sugestoesMostradas) ? o.sugestoesMostradas.slice(0, 3) : []
-  const ajudasDoTurno: AjudaNoTurno[] = (Array.isArray(o.ajudasDoTurno) ? o.ajudasDoTurno : []).slice(0, 12).map(x => {
-    const a = (x ?? {}) as Record<string, unknown>
-    const funcao = FUNCOES_AJUDA.find(f => f === a.funcao)
-    if (!funcao) return null
-    const subacao = texto(a.subacao, 60)
-    const pista = texto(a.pista, 240)
-    const desfecho = DESFECHOS_AJUDA.find(d => d === a.desfecho)
-    return {
-      funcao,
-      exposicaoLinguistica: typeof a.exposicaoLinguistica === 'boolean' ? a.exposicaoLinguistica : exposicaoDeFuncao(funcao),
-      ...(subacao ? { subacao } : {}),
-      ...(pista ? { pista } : {}),
-      ...(desfecho ? { desfecho } : {}),
+  let ajudasDoTurno: AjudasDoTurno | undefined
+  if (o.ajudasDoTurno && typeof o.ajudasDoTurno === 'object' && !Array.isArray(o.ajudasDoTurno)) {
+    const rawAj = o.ajudasDoTurno as Record<string, unknown>
+    const exposicoes = (Array.isArray(rawAj.exposicoes) ? rawAj.exposicoes : []).slice(0, 16).map(x => {
+      const e = (x ?? {}) as Record<string, unknown>
+      const rawFuncao = texto(e.funcao, 30)
+      const funcao = rawFuncao === 'simplificar' ? 'traduzir' : rawFuncao
+      const txt = texto(e.texto, 240).trim()
+      if (!funcao || !txt) return null
+      if (!Object.prototype.hasOwnProperty.call(APOIO_POR_FUNCAO_AJUDA, funcao) && !(FUNCOES_AJUDA as readonly string[]).includes(funcao)) return null
+      return { funcao, texto: txt }
+    }).filter((x): x is { funcao: string; texto: string } => x !== null)
+    const intencoesConsultadas = (Array.isArray(rawAj.intencoesConsultadas) ? rawAj.intencoesConsultadas : [])
+      .slice(0, 8)
+      .map(x => texto(x, 30))
+      .filter(f => (FUNCOES_AJUDA as readonly string[]).includes(f))
+    if (exposicoes.length || intencoesConsultadas.length) {
+      ajudasDoTurno = {
+        exposicoes,
+        ...(intencoesConsultadas.length ? { intencoesConsultadas } : {}),
+      }
     }
-  }).filter((x): x is AjudaNoTurno => x !== null)
+  }
   return {
     turno, cidade: texto(o.cidade, 20), npc: texto(o.npc, 20), entrada: texto(o.entrada, 300), nivel,
     hora: num(o.hora, 0, 23.99, 12), tJogo: num(o.tJogo, 0, 9e15, 0), dinheiro: num(o.dinheiro, 0, 1e7, 0),
@@ -109,7 +118,7 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurno | string {
     ...(texto(o.enredo, 400) ? { enredo: texto(o.enredo, 400) } : {}),
     assuntos: (Array.isArray(o.assuntos) ? o.assuntos : []).slice(0, 8).map(x => texto(x, 100)).filter(id => /^[a-z]{2,3}\.can\.[a-z0-9-]+$/.test(id)),
     ...(o.voz === true ? { voz: true } : {}),
-    ...(ajudasDoTurno.length ? { ajudasDoTurno } : {}),
+    ...(ajudasDoTurno ? { ajudasDoTurno } : {}),
   }
 }
 
@@ -373,6 +382,92 @@ export function aceitarEvidencias(c: Conta, evs: readonly Evidencia[]): { aceita
   return { aceitas: [...aceitas], repetidas: [...repetidas] }
 }
 
+function normalizarEventoParaConta(raw: unknown, agora: number, idiomaOk: (lang: string) => boolean): EventoAjuda | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const r = raw as Record<string, unknown>
+  const t = Number(r.t)
+  const ajustado = Number.isFinite(t) && t > agora + 600_000 ? { ...r, t: agora + 600_000 } : r
+  const tmp = memoriaAjudasVazia()
+  const [ev] = registrarEventosAjuda(tmp, [ajustado as unknown as EventoAjuda])
+  return ev && idiomaOk(ev.lang) ? ev : null
+}
+
+function normalizarTurnoParaConta(raw: unknown, agora: number, idiomaOk: (lang: string) => boolean): TurnoElegivel | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const r = raw as Record<string, unknown>
+  const t = Number(r.t)
+  const ajustado = Number.isFinite(t) && t > agora + 600_000 ? { ...r, t: agora + 600_000 } : r
+  const tmp = memoriaAjudasVazia()
+  const [tr] = registrarTurnosElegiveis(tmp, [ajustado as unknown as TurnoElegivel])
+  return tr && idiomaOk(tr.lang) ? tr : null
+}
+
+/** Valida, sanitiza e aplica um lote de eventos/turnos de ajuda de forma idempotente em `destino`. */
+function aplicarLoteAjudasNaConta(
+  destino: MemoriaAjudas,
+  raw: unknown,
+  agora: number,
+  idiomaOk: (lang: string) => boolean,
+) {
+  const o = (raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}) as Record<string, unknown>
+  const eventosValidos = (Array.isArray(o.eventos) ? o.eventos.slice(0, 400) : [])
+    .map(x => normalizarEventoParaConta(x, agora, idiomaOk))
+    .filter((x): x is EventoAjuda => x !== null)
+  const turnosValidos = (Array.isArray(o.turnosElegiveis) ? o.turnosElegiveis.slice(0, 400) : [])
+    .map(x => normalizarTurnoParaConta(x, agora, idiomaOk))
+    .filter((x): x is TurnoElegivel => x !== null)
+
+  const inseridosEv = registrarEventosAjuda(destino, eventosValidos)
+  const novosEvIds = new Set(inseridosEv.map(e => e.id))
+  const aceitosEventos: string[] = []
+  const repetidosEventos: string[] = []
+  const contadosEv = new Set<string>()
+  for (const e of eventosValidos) {
+    if (novosEvIds.has(e.id) && !contadosEv.has(e.id)) {
+      aceitosEventos.push(e.id)
+      contadosEv.add(e.id)
+    } else {
+      repetidosEventos.push(e.id)
+    }
+  }
+
+  const inseridosT = registrarTurnosElegiveis(destino, turnosValidos)
+  const novosTIds = new Set(inseridosT.map(t => t.turno))
+  const aceitosTurnos: string[] = []
+  const repetidosTurnos: string[] = []
+  const contadosT = new Set<string>()
+  for (const t of turnosValidos) {
+    if (novosTIds.has(t.turno) && !contadosT.has(t.turno)) {
+      aceitosTurnos.push(t.turno)
+      contadosT.add(t.turno)
+    } else {
+      repetidosTurnos.push(t.turno)
+    }
+  }
+
+  if (Array.isArray(o.vistos) && o.vistos.length) {
+    const parcial = normalizarMemoriaAjudas({ v: 1, eventos: [], turnosElegiveis: [], vistos: o.vistos.slice(0, 800) })
+    juntarMemoriasAjudas(destino, parcial)
+  }
+
+  return {
+    aceitos: aceitosEventos.length + aceitosTurnos.length,
+    repetidos: repetidosEventos.length + repetidosTurnos.length,
+    aceitosEventos,
+    repetidosEventos,
+    aceitosTurnos,
+    repetidosTurnos,
+  }
+}
+
+function filtrarMemoriaAjudas(mem: MemoriaAjudas, filtro: FiltroAjudas): MemoriaAjudas {
+  const casa = (x: { lang: string; nivel: Level }) =>
+    (!filtro.lang || x.lang === filtro.lang) && (!filtro.nivel || x.nivel === filtro.nivel)
+  const eventos = mem.eventos.filter(casa)
+  const turnosElegiveis = mem.turnosElegiveis.filter(casa)
+  return { v: 1, eventos, turnosElegiveis, vistos: eventos.map(e => e.id) }
+}
+
 /** Partida como o aparelho a espelha: índice inteiro, só a ponta da janela de evidências e nenhum turno guardado. */
 export function partidaDoAparelho(p: Partida): Partida {
   const resta = new Map<string, number>()
@@ -405,13 +500,7 @@ export function criarApp(d: DepsApp) {
   function juntar(c: Conta, b: Record<string, unknown>) {
     if (b.partida) juntarPartidas(c.partida, normalizarPartida(b.partida), novas => { for (const lang of new Set(novas.map(langDe))) registrarNoLivro(livroDaConta(c, lang), novas) })
     if (b.vocab) c.vocab = mergeVocab(c.vocab, normalizeVocabStore(b.vocab))
-    if (b.ajudas) {
-      const lote = lerLoteAjudas(b.ajudas, d.agora())
-      aplicarLoteAjudas(c.ajudas, {
-        eventos: lote.eventos.filter(e => Boolean(d.mundo.itens[e.lang])),
-        turnosElegiveis: lote.turnosElegiveis.filter(t => Boolean(d.mundo.itens[t.lang])),
-      })
-    }
+    if (b.ajudas) aplicarLoteAjudasNaConta(c.ajudas, b.ajudas, d.agora(), lang => Boolean(d.mundo.itens[lang]))
     return aceitarEvidencias(c, lerEvidencias(b.evidencias, d.agora()).filter(idiomaDoJogo))
   }
   /** Só idiomas que o jogo tem (currículo publicado): o aparelho não cria livro de idioma inventado. */
@@ -457,12 +546,9 @@ export function criarApp(d: DepsApp) {
       // Memória persistente das ajudas e do tradutor: envio idempotente em lotes e consulta isolada à conta.
       if (req.method === 'POST' && rota === '/conta/ajudas') {
         const b = await corpo(req, MAX_CORPO_EVIDENCIAS) as Record<string, unknown>
-        const lote = lerLoteAjudas(b, d.agora())
-        const filtrado = {
-          eventos: lote.eventos.filter(e => Boolean(d.mundo.itens[e.lang])),
-          turnosElegiveis: lote.turnosElegiveis.filter(t => Boolean(d.mundo.itens[t.lang])),
-        }
-        const r = await d.armazem.alterar(sessao.conta, c => aplicarLoteAjudas(c.ajudas, filtrado))
+        const r = await d.armazem.alterar(sessao.conta, c =>
+          aplicarLoteAjudasNaConta(c.ajudas, b, d.agora(), lang => Boolean(d.mundo.itens[lang])),
+        )
         return json(res, 200, { ok: true, ...r })
       }
       if (req.method === 'GET' && rota === '/conta/ajudas') {
@@ -481,7 +567,7 @@ export function criarApp(d: DepsApp) {
           filtro.nivel = nivelParam as Level
         }
         const memoria = (filtro.lang || filtro.nivel) ? filtrarMemoriaAjudas(c.ajudas, filtro) : c.ajudas
-        return json(res, 200, { conta: sessao.conta, filtro, memoria, estatisticas: estatisticasAjudas(c.ajudas, filtro) })
+        return json(res, 200, { conta: sessao.conta, filtro, memoria, estatisticas: estatisticasAjudas(c.ajudas, filtro, c.partida.registro) })
       }
       // Meu progresso (Caderno): o aparelho manda as tentativas que fez (prática, cena, revisão, turno sem rede)…
       if (req.method === 'POST' && rota === '/conta/progresso/evidencias') {
