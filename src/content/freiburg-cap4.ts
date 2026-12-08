@@ -12,7 +12,7 @@ const GRUPO_A = ['!dia:ter', '!dia:qui', '!dia:sab'] as const
 const pedido = (nivel: Level): Dialog[string] => ({
   curriculo: ['de.can.pedir-comida-e-bebida', 'de.gram.acusativo-basico', 'de.gram.conectores-und-oder-aber', 'de.gram.dativo-com-mit-e-lugar'],
   lines: [
-    { who: 'selin', de: nivel === 'A1' ? 'Hallo! Kannst du heute wieder helfen?' : 'Hallo! Kannst du mir heute wieder im Café helfen?', pt: 'Oi! Me ajuda de novo hoje no café?' },
+    { who: 'selin', de: nivel === 'A1' ? 'Hallo! Kannst du heute wieder helfen?' : 'Hallo! Kannst du mir heute wieder hier helfen?', pt: 'Oi! Me ajuda de novo hoje aqui?' },
     { who: 'gast', if: [...GRUPO_A], de: nivel === 'B1' ? 'Guten Tag, wir hätten gern zwei Kaffee und ein Stück Kuchen, bitte.' : 'Zwei Kaffee und einen Kuchen, bitte.', pt: 'Dois cafés e um pedaço de bolo, por favor.' },
     { who: 'gast', if: 'dia:ter', de: nivel === 'B1' ? 'Hallo, ich hätte gern einen Tee mit Milch und eine Brezel.' : 'Einen Tee mit Milch und eine Brezel, bitte.', pt: 'Um chá com leite e um pretzel, por favor.' },
     { who: 'gast', if: 'dia:qui', de: nivel === 'B1' ? 'Hallo, ich hätte gern einen Tee mit Milch und eine Brezel.' : 'Einen Tee mit Milch und eine Brezel, bitte.', pt: 'Um chá com leite e um pretzel, por favor.' },
@@ -31,7 +31,7 @@ const pedido = (nivel: Level): Dialog[string] => ({
       reward: { money: 400 }, reply: [{ who: 'selin', de: nivel === 'A1' ? 'Super! Hier, vier Euro für dich.' : 'Super, genau! Hier sind vier Euro für deine Hilfe.', pt: 'Ótimo! Aqui, quatro euros pela ajuda.' }] },
     { de: 'Einen Tee mit Milch und eine Brezel.', pt: 'Um chá com leite e um pretzel.', if: 'dia:sab', ok: true, producoes: ['Tee mit Milch und eine Brezel.'], effect: 'fechar',
       reward: { money: 400 }, reply: [{ who: 'selin', de: nivel === 'A1' ? 'Super! Hier, vier Euro für dich.' : 'Super, genau! Hier sind vier Euro für deine Hilfe.', pt: 'Ótimo! Aqui, quatro euros pela ajuda.' }] },
-    { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'selin_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
+    { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', if: '!rev:café', ok: true, next: 'selin_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     { de: 'Heute habe ich keine Zeit.', pt: 'Hoje não tenho tempo.', ok: true, producoes: ['Heute nicht, sorry.'], effect: 'fechar', reply: [{ who: 'selin', de: 'Kein Problem. Bis morgen!', pt: 'Sem problema. Até amanhã!' }] },
   ],
 })

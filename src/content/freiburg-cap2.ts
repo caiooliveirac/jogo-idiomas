@@ -397,7 +397,7 @@ const B1: Dialog = {
   joris_ohne: jorisOhne('B1'),
   mia_c2: {
     lines: [
-      { who: 'mia', de: 'Joris macht das Holz für mein Boot! Jetzt kann Freitag gewinnen!', pt: 'O Joris está fazendo a madeira do meu barco! Agora o Sexta-feira pode ganhar!' },
+      { who: 'mia', de: 'Joris macht das Holz für mein Boot! Jetzt wird Freitag richtig schnell!', pt: 'O Joris está fazendo a madeira do meu barco! Agora o Sexta-feira vai ficar bem rápido!' },
       { who: 'mia', de: 'Heute ist Samstag! Gleich beginnt das Rennen!', pt: 'Hoje é sábado! Daqui a pouco começa a corrida!', if: 'dia:sab' },
     ],
     choices: [
