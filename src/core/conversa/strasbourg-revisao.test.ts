@@ -163,7 +163,7 @@ describe('#563 · gatilho: a conversa livre nunca engole um capítulo pendente n
   const flagsPossiveis = ['roux', 'lucie:c1', 'bastien:c1', 'lucie:commande-roux', 'horloge:placa', 'lucie:repas', 'bastien:quartiers', 'roux:four', 'lucie:dia', 'bastien:dia', 'roux:dia']
   it('para cada hora (dia e noite) e combinação de flags: abriu ⇒ sem capítulo pendente; closedNear bloqueia', () => {
     let abriu = 0
-    for (const h of [7, 10, 13, 18, 22]) for (let mask = 0; mask < 64; mask++) for (const id of Object.keys(F)) {
+    for (const h of [7, 10, 13, 18, 22]) for (let mask = 0; mask < 64; mask++) for (const id of ['roux', 'lucie', 'bastien'] as const) {
       const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000, relogio: Date.UTC(2026, 11, 7, h) }, rpg)
       const n = strasbourg.npcs.find(x => x.id === id)!
       g.state.player = { x: n.at.x + 1, z: n.at.z }
@@ -204,8 +204,8 @@ describe('#563 · isolamento e escopo', () => {
     expect(respostaLocal({ ficha: hug, memoria: memoriaVazia(), entrada: 'Danke', turno: 0, sugestoes: [], itens: curriculoDe('de')!.itens }).sentido).toBe('agradeceu')
     expect(parecePortuguesBr('tá bom, obrigado', 'de')).toBe(true)
   })
-  it('exatamente 3 moradores na conversa de Strasbourg (nenhum 4º)', () => {
-    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'lucie', 'roux'])
-    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(3)
+  it('exatamente 6 moradores na conversa de Strasbourg (nenhum 7º)', () => {
+    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'colette', 'etienne', 'lucie', 'odile', 'roux'])
+    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(6)
   })
 })

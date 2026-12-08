@@ -139,13 +139,13 @@ it('Cairo aceita currículo complementar da mesma cidade e exige a forma escrita
 })
 
 
-describe('francês na conversa livre de Strasbourg (#555)', () => {
+describe('francês na conversa livre de Strasbourg (#555/#632)', () => {
   const nucleoFr = (orig: string) => orig.replace(/^(?:le|la|les|un|une|des)\s+/i, '').replace(/^l[’']/i, '').trim()
-  it('versão fr-2026.12.2; os 12 objetos das 3 fichas viram itens fr.lex (fonte jogo-strasbourg, ordem 6001+, seção sem dígito)', () => {
-    expect(CURRICULOS.fr.versao).toBe('fr-2026.12.2')
+  it('versão fr-2026.12.3; os 24 objetos das 6 fichas viram itens fr.lex (fonte jogo-strasbourg, ordem 6001+, seção sem dígito)', () => {
+    expect(CURRICULOS.fr.versao).toBe('fr-2026.12.3')
     expect(validarCurriculo(CURRICULOS.fr)).toEqual([])
     const lex = CURRICULOS.fr.itens.filter(i => i.id.startsWith('fr.lex.'))
-    expect(lex.length).toBe(12)
+    expect(lex.length).toBe(24)
     for (const f of Object.values(FICHAS_STRASBOURG)) for (const o of f.objetos) {
       const id = `fr.lex.${nucleoFr(o.orig).replace(/\s+/g, '-')}`
       const it = itemCurriculo(id)
@@ -158,7 +158,7 @@ describe('francês na conversa livre de Strasbourg (#555)', () => {
       expect(it?.formas?.length, id).toBeGreaterThan(0)
     }
   })
-  it('os 12 fr.lex caem numa lição só (fr.licao.jogo-strasbourg-00); as 10 editoriais e os percursos locais 1–3 intactos', () => {
+  it('os 24 fr.lex caem numa lição só (fr.licao.jogo-strasbourg-00); as 10 editoriais e os percursos locais 1–3 intactos', () => {
     const ls = licoesDe(CURRICULOS.fr)
     expect(ls.filter(l => l.fonte === 'francais-pour-tous').map(l => l.id)).toEqual(Array.from({ length: 10 }, (_, i) => `fr.licao.francais-pour-tous-${String(i + 1).padStart(2, '0')}`))
     const jogo = ls.filter(l => l.fonte === 'jogo-strasbourg')
@@ -166,20 +166,29 @@ describe('francês na conversa livre de Strasbourg (#555)', () => {
     const l0 = jogo.find(l => l.id === 'fr.licao.jogo-strasbourg-00')!
     for (const i of CURRICULOS.fr.itens.filter(x => x.id.startsWith('fr.lex.'))) expect(l0.itens, i.id).toContain(i.id)
   })
-  it('percurso e ofertas só citam ids do currículo fr e fontes existentes; fr-a1-01 segue primeiro', () => {
+  it('percurso e ofertas só citam ids do currículo fr e fontes existentes; fr-a1-01 segue primeiro (16 unidades)', () => {
     const ids = new Set(CURRICULOS.fr.itens.map(i => i.id))
     const citados = [...PERCURSO_FR.unidades.flatMap(u => [...u.can, ...u.requer, ...u.alvos]), ...Object.values(FICHAS_STRASBOURG).flatMap(f => (f.oferece ?? []).flatMap(o => o.exige))]
     expect(citados.filter(id => !ids.has(id))).toEqual([])
     const fontes = new Set(CURRICULOS.fr.fontes.map(x => x.id))
     expect(PERCURSO_FR.unidades.flatMap(u => u.fontes).filter(x => !fontes.has(x.fonte))).toEqual([])
     expect(PERCURSO_FR.unidades[0].id).toBe('fr-a1-01')
-    expect(PERCURSO_FR.unidades.length).toBe(10)
+    expect(PERCURSO_FR.unidades.length).toBe(16)
   })
-  it('português não casa o léxico francês novo (café/croissant exigem marcador francês); francês casa', () => {
-    for (const txt of ['como eu peço um café?', 'quero um café', 'quero um croissant', 'quero duas maçãs', 'o que é isso?'])
+  it('português não casa o léxico francês novo (café/croissant/kilo/marché/quais exigem marcador francês); francês casa', () => {
+    for (const txt of [
+      'como eu peço um café?', 'quero um café', 'quero um croissant', 'quero duas maçãs', 'o que é isso?',
+      'quero um kilo de maçãs', 'dois kilos de frutas', 'marche devagar até o mercado', 'quais frutas você vende?',
+      'onde fica a farmácia?', 'tomei o medicamento com água', 'gosto de história e da universidade',
+    ])
       expect(acharItens('fr', CURRICULOS.fr.itens, txt).filter(id => id.startsWith('fr.lex.')), txt).toEqual([])
     expect(acharItens('fr', CURRICULOS.fr.itens, 'Je voudrais un café.')).toContain('fr.lex.café')
     expect(acharItens('fr', CURRICULOS.fr.itens, 'Je voudrais un croissant.')).toContain('fr.lex.croissant')
     expect(acharItens('fr', CURRICULOS.fr.itens, 'Ma soeur vient à table.')).toContain('fr.can.familia')
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'Un kilo de pommes, s’il vous plaît.')).toEqual(expect.arrayContaining(['fr.lex.kilo', 'fr.lex.pomme']))
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'J’adore les fruits du marché de Noël.')).toEqual(expect.arrayContaining(['fr.lex.fruits', 'fr.lex.marché']))
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'Où est la pharmacie avec la croix verte ?')).toEqual(expect.arrayContaining(['fr.lex.pharmacie', 'fr.lex.croix-verte']))
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'Prenez ce médicament avec de l’eau.')).toEqual(expect.arrayContaining(['fr.lex.médicament', 'fr.lex.eau']))
+    expect(acharItens('fr', CURRICULOS.fr.itens, 'J’étudie l’histoire à l’université, près du quai de la rivière.')).toEqual(expect.arrayContaining(['fr.lex.histoire', 'fr.lex.université', 'fr.lex.quai', 'fr.lex.rivière']))
   })
 })
