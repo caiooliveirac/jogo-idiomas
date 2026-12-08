@@ -1399,6 +1399,16 @@ export function createView(
   }
   const cabecaHeroi = () => new THREE.Vector3(player.position.x, escala.adulto.altura - 0.12, player.position.z)
   let estadoAtual: GameState | null = null
+  /**
+   * O `.glb` de um morador não veio (rede caiu, arquivo faltando). Sem modelo, o boneco simples volta a aparecer:
+   * morador invisível mas falante (ex.: a Lena da missão principal no corredor) é pior que um boneco simples.
+   * Nas ondas incrementais a tarefa vira `falha` em `estadoOndas()` em vez de `pronta` (#689).
+   */
+  const semModelo = (mostrarBoneco: () => void, id: string, incremental: boolean): void => {
+    if (disposed || internoCtrl.signal.aborted) return
+    mostrarBoneco()
+    if (incremental) throw new Error(`${id}: modelo indisponível; boneco simples no lugar`)
+  }
   const npcs = city.npcs.map(n => {
     const actor = person(n.color, n.scale ?? 1, n.apron)
     const p = actor.mesh
@@ -1421,7 +1431,7 @@ export function createView(
       const soNpc = clipesDoPapel(papel)
       const carregarNpc = (cfg: OpcoesCarregar, incremental: boolean) =>
         ator(papel?.modelo ?? n.modelo!, (papel?.altura ?? 1.64) * (n.scale ?? 1), mao, papel?.clipes ?? [], soNpc, cfg).then(async a => {
-          if (!a) return
+          if (!a) return semModelo(() => { p.visible = true }, `npc:${n.id}`, incremental)
           if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
           if (n.work || n.ronda) a.aquecerPassos?.(clipesLocomocaoDoPapel(papel))
           const anim = papel ? animador(a, papel.gestos, sementeDe(n.id)) : null
@@ -1476,7 +1486,7 @@ export function createView(
     const soLena = clipesDoPapel(elenco.lena)
     const carregarLena = (cfg: OpcoesCarregar, incremental: boolean) =>
       ator(elenco.lena.modelo, elenco.lena.altura, undefined, elenco.lena.clipes, soLena, cfg).then(async a => {
-        if (!a) return
+        if (!a) return semModelo(() => { child.mesh.visible = true }, 'npc:lena', incremental)
         if (disposed || internoCtrl.signal.aborted) { a.dispose?.(); return }
         a.aquecerPassos?.(clipesLocomocaoDoPapel(elenco.lena))
         const anim = animador(a, elenco.lena.gestos, sementeDe('lena'))

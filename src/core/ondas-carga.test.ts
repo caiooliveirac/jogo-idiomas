@@ -69,7 +69,8 @@ describe('ondas-carga: planejamento espacial determinístico e portável', () =>
     expect(plano.lena).toBe('corredor')
     expect(ondaProp('fischbrunnen')).toBe('corredor')
     for (const m of ['mercado3', 'mercado4']) expect(ondaBox(m), `box ${m}`).toBe('corredor')
-    for (const npcId of ['meier', 'yilmaz', 'nico', 'haruto', 'mia', 'hoffmann']) {
+    // nico (ronda) passa pelo início: vai para 'inicial' (#689, teste próprio abaixo)
+    for (const npcId of ['meier', 'yilmaz', 'haruto', 'mia', 'hoffmann']) {
       expect(plano.npc.get(npcId), `npc ${npcId}`).toBe('corredor')
     }
     for (const e of ['cucos', 'gargula', 'placa_brezel', 'placa_uva']) {
@@ -158,5 +159,17 @@ describe('ondas-carga: planejamento espacial determinístico e portável', () =>
     // Jogador caminhou para o sul (rumo à Fischerau): item próximo de 'resto' fura a fila antes do corredor distante!
     const ordemSul = priorizarPendentes(pendentes, { x: -14, z: 26 }, { x: 0, z: 1 })
     expect(ordemSul[0].id).toBe('fischerau-perto')
+  })
+})
+
+describe('ondas-carga: moradores de ronda (#689)', () => {
+  it('Nico (ronda de bicicleta) entra na onda inicial porque a rota passa pelo 1º enquadramento, não pelo ponto `at`', () => {
+    const nico = freiburg.npcs.find(n => n.id === 'nico')!
+    expect(nico.ronda?.pontos.length).toBeGreaterThan(0)
+    const plano = planejarOndasCidade(freiburgMapa, freiburg, opcoesComElenco())
+    expect(plano.npc.get('nico')).toBe('inicial')
+    // a mesma cidade sem a ronda volta a classificar só pelo `at` (longe do início)
+    const semRonda = { ...freiburg, npcs: freiburg.npcs.map(n => (n.id === 'nico' ? { ...n, ronda: undefined } : n)) }
+    expect(planejarOndasCidade(freiburgMapa, semRonda, opcoesComElenco()).npc.get('nico')).not.toBe('inicial')
   })
 })

@@ -403,7 +403,11 @@ export function planejarOndasCidade(
   // 7) Moradores com modelo .glb
   for (const n of city.npcs) {
     if (!n.modelo) continue
-    const onda = classificar({ pos: n.at })
+    // Morador de ronda (ex.: Nico de bicicleta) entra na onda mais cedo de qualquer ponto da rota:
+    // classificar só por `at` deixava o Nico no corredor embora passe a 2,5 m do início (#689).
+    const pontos = [n.at, ...(n.ronda?.pontos ?? [])]
+    const PRIORIDADE: Record<OndaCarga, number> = { inicial: 0, corredor: 1, resto: 2 }
+    const onda = pontos.map(pos => classificar({ pos })).reduce((a, b) => (PRIORIDADE[b] < PRIORIDADE[a] ? b : a))
     npc.set(n.id, onda)
     const modelos = opcoes.resolverModelosNpc
       ? [...opcoes.resolverModelosNpc(n)]
