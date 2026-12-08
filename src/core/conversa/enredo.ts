@@ -19,12 +19,12 @@ export function enredoDoMorador(g: Game, npcId: string, teto = 400): string {
   const vividos = caps.filter(c => vivido(c.done))
   const gist = (node: string) => cenas[node]?.lines.find(l => !l.if && l.who === npc.who)?.pt ?? ''
   const partes: string[] = []
-  if (caps.length > 1 || vividos.length) partes.push(`Capítulos da história dele já vividos com o jogador: ${vividos.length} de ${caps.length}.`)
+  if (caps.length > 1 || vividos.length) partes.push(`Capítulos da história deste morador já vividos com o jogador: ${vividos.length} de ${caps.length}.`)
   const falas = vividos.slice(-2).map(c => gist(c.node)).filter(Boolean)
-  if (falas.length) partes.push(`Cenas vividas (o que ele disse nelas): ${falas.map(f => `«${f}»`).join('; ')}.`)
+  if (falas.length) partes.push(`Cenas vividas (o que este morador disse nelas): ${falas.map(f => `«${f}»`).join('; ')}.`)
   // Cena pendente que a conversa pode fechar (cena.ts): o modelo cria a situação; a frase é do jogador.
   const pendente = cenaPendente(g, npcId)
-  if (pendente) partes.push(`Cena que ainda não aconteceu entre vocês: o jogo espera que ele consiga dizer algo como ${pendente.certas.slice(0, 2).map(c => `«${c.pt}»`).join(' ou ')}. Crie a situação para isso; não dê a frase pronta.`)
+  if (pendente) partes.push(`Cena que ainda não aconteceu entre vocês: o jogo espera que o jogador consiga dizer algo como ${pendente.certas.slice(0, 2).map(c => `«${c.pt}»`).join(' ou ')}. Crie a situação para isso; não dê a frase pronta.`)
   // Fios abertos do caderno: primeiro os que falam deste morador.
   const citado = (t: string) => t.toLowerCase().includes(nome.toLowerCase())
   const abertos = lerCaderno(city.fios ?? [], c => has(s, c)).filter(f => f.atual)

@@ -259,7 +259,8 @@ function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evid
   if (!r.entendeu || fracaoNativa(f.lang, entrada) < 0.5) return out
   const onde = doTurno[0]?.onde ?? `conversa:${f.id}:livre`
   const copiou = ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, entrada) || contemFrase(f.lang, entrada, s.orig))
-  for (const id of [...new Set(r.resolveu ?? [])].filter(x => oferecidos.has(x) && !ja.has(x)).slice(0, 2)) {
+  // Um objetivo por turno: nas conversas reais (07/12) o modelo marcava dois por assunto parecido.
+  for (const id of [...new Set(r.resolveu ?? [])].filter(x => oferecidos.has(x) && !ja.has(x)).slice(0, 1)) {
     const novo = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
       item, iniciativa: 'jogador', t: deps.agora, onde, npc: f.id, conversa: '', trecho: entrada, objetivo: id, resolveu: true, juiz: 'modelo',
       ...(copiou
@@ -268,8 +269,9 @@ function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evid
       ...extra,
     })
     out.push(novo(id))
-    // A frase dele vira variante própria do objetivo (com o que o morador entendeu, em português).
-    if (entrada.length <= 60) out.push(novo(idVariante(f.lang, entrada), { lang: f.lang, rotulo: entrada, pt: r.sentido.slice(0, 120) }))
+    // Frase curta vira variante própria do objetivo (com o que o morador entendeu, em português); frase inteira
+    // de conversa não entra no repertório como se fosse expressão.
+    if (entrada.length <= 40 && entrada.trim().split(/\s+/).length <= 4) out.push(novo(idVariante(f.lang, entrada), { lang: f.lang, rotulo: entrada, pt: r.sentido.slice(0, 120) }))
   }
   return out
 }
