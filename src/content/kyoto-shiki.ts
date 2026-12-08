@@ -81,11 +81,7 @@ function cenas(n: Level): Dialog {
       { // certa: 趣味は〜することです + ことです + のが好きです + ができます na boca do jogador; grava shiki:aoi e manda ao Yamada
         de: por('趣味は写真を撮ることです。お寺を見るのが好きです。日本語ができます。', 'わたしの趣味は写真を撮ることです。お寺を見るのが好きです。少し日本語ができます。', 'わたしの趣味は京都の写真を撮ることです。お寺を見るのが好きで、少し日本語ができます。'),
         pt: por('«Shumi wa shashin o toru koto desu. Otera o miru no ga suki desu. Nihongo ga dekimasu.» Meu hobby é tirar fotos. Gosto de ver o templo. Sei japonês.', 'Meu hobby é tirar fotos. Gosto de ver o templo. Sei um pouco de japonês.', 'Meu hobby é tirar fotos de Kyoto. Gosto de ver o templo e sei um pouco de japonês.'), ok: true,
-        producoes: por(
-          ['しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。', 'すこしにほんごができます。'],
-          ['しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。', 'すこしにほんごができます。'],
-          ['しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。', 'すこしにほんごができます。'],
-        ),
+        producoes: ['しゅみはしゃしんをとることです。', 'おてらをみるのがすきです。', 'すこしにほんごができます。', '写真を撮るのが大好きです。'],
         set: ['shiki:aoi'], reward: { xp: 10, friend: 'Aoi', stat: { cultura: 1 } }, rewardOnce: 'shiki:aoi:xp', effect: 'fechar',
         reply: [diz('aoi', {
           A1: ['すごい！つぎは、やまださんです。', '«Sugoi! Tsugi wa, Yamada-san desu.» Incrível! O próximo é o Yamada-san.'],
@@ -159,11 +155,7 @@ function cenas(n: Level): Dialog {
       { // certa: いちばん + になります + から na boca do jogador; grava shiki:yamada e manda à Mika
         de: por('春がいちばん好きです。きれいになりますから。', 'わたしは春がいちばん好きです。お寺がきれいになりますから。', 'わたしは春がいちばん好きです。花が咲いて、お寺がとてもきれいになりますから。'),
         pt: por('«Haru ga ichiban suki desu. Kirei ni narimasu kara.» Eu gosto mais da primavera. Porque fica bonito.', 'Eu gosto mais da primavera. Porque o templo fica bonito.', 'Eu gosto mais da primavera. Porque as flores abrem e o templo fica muito bonito.'), ok: true,
-        producoes: por(
-          ['はるがいちばんすきです。', 'あきがいちばんすきです。', 'あきがいちばんすきです。きれいになりますから。'],
-          ['はるがいちばんすきです。', 'あきがいちばんすきです。', 'あきがいちばんすきです。きれいになりますから。'],
-          ['はるがいちばんすきです。', 'あきがいちばんすきです。', 'あきがいちばんすきです。きれいになりますから。'],
-        ),
+        producoes: ['はるがいちばんすきです。', 'あきがいちばんすきです。', 'あきがいちばんすきです。きれいになりますから。', '秋がいちばん好きです。'],
         set: ['shiki:yamada'], reward: { xp: 10, friend: 'Yamada', stat: { cultura: 1 } }, rewardOnce: 'shiki:yamada:xp', effect: 'fechar',
         reply: [diz('yamada', {
           A1: ['いいですね！つぎは、みかさんです。', '«Ii desu ne! Tsugi wa, Mika-san desu.» Que bom! A próxima é a Mika.'],
@@ -241,11 +233,7 @@ function cenas(n: Level): Dialog {
       { // certa: たことがあります + てみたい na boca do jogador; fecha o fio shiki
         de: por('お寺を見たことがあります。こんど、温泉に入ってみたいです。', '京都のお寺を見たことがあります。こんど、温泉に入ってみたいです。', 'お寺の庭は見たことがあります。こんどは、温泉に入って、おちゃも飲んでみたいです。'),
         pt: por('«Otera o mita koto ga arimasu. Kondo, onsen ni haitte mitai desu.» Já vi o templo. Da próxima vez, quero experimentar entrar numa fonte termal.', 'Já vi o templo de Kyoto. Da próxima vez, quero experimentar entrar numa fonte termal.', 'Já vi o jardim do templo. Da próxima vez, quero experimentar entrar numa fonte termal e tomar chá também.'), ok: true,
-        producoes: por(
-          ['おてらをみたことがあります。', 'おんせんにはいってみたいです。', 'おてらにいったことがあります。こんどおんせんにはいってみたいです。'],
-          ['おてらをみたことがあります。', 'おんせんにはいってみたいです。', 'おてらにいったことがあります。こんどおんせんにはいってみたいです。'],
-          ['おてらをみたことがあります。', 'おんせんにはいってみたいです。', 'おてらにいったことがあります。こんどおんせんにはいってみたいです。'],
-        ),
+        producoes: ['おてらをみたことがあります。', 'おんせんにはいってみたいです。', 'おてらにいったことがあります。こんどおんせんにはいってみたいです。', 'お寺に行ったことがあります。温泉に入ってみたいです。'],
         set: ['shiki:mika'], reward: { xp: 20, friend: 'Mika', stat: { cultura: 1 } }, rewardOnce: 'shiki:mika:xp', effect: 'fechar',
         reply: [diz('mika', {
           A1: ['いいですね！こんど、いっしょに行きましょう！', '«Ii desu ne! Kondo, issho ni ikimashō!» Que legal! Vamos juntos da próxima vez!'],

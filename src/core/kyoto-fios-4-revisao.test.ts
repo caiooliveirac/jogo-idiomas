@@ -188,6 +188,7 @@ type FichaApi = {
   fichasDaCidade: (city: typeof kyoto, autorais: typeof FICHAS.kyoto) => Record<string, { derivada?: boolean }>
 }
 type GatilhoApi = {
+  substituiCena: (g: Game, npc: string, derivada?: boolean) => boolean
   conversaLivreDerivada?: (g: Game, derivada: (id: string) => boolean) => { npc: string; abrir: boolean } | null
 }
 const pacote = import.meta.glob<PacoteApi>('./pacote-cidade.ts', { eager: true })['./pacote-cidade.ts']
@@ -226,4 +227,24 @@ describe.each(LEVELS)('fichas derivadas de Kyoto %s', level => {
       }
     }
   })
+})
+
+// A Naoko perdeu a possibilidade de conversar livremente após responder a cena base hoje:
+// o gatilho compartilhado recusa qualquer NPC com capítulos, mesmo que o capítulo já esteja
+// encerrado. O comportamento desejado fica executável na integração, como falha conhecida.
+const testeNaoko = ficha && gatilho?.conversaLivreDerivada ? it.fails : it.skip
+testeNaoko('Naoko: cena base respondida hoje deve dar lugar à ficha derivada após o fio', () => {
+  const g = jogo('A1', [...bases, 'michi:ren', 'michi:sato'])
+  fazer(g, 'naoko', 'naoko_michi')
+  chegar(g, 'naoko')
+  expect(g.state.node).toBe('kyoto_l14_banheiro')
+  for (const node of ['kyoto_l14_banheiro', 'kyoto_l14_telefone', 'kyoto_l14_cidade', 'kyoto_l14_loja']) {
+    expect(g.state.node).toBe(node)
+    choose(g, visibleChoices(g).find(c => c.ok && !c.info)!)
+    passos(g)
+  }
+  expect(g.state.node).toBeNull()
+  chegar(g, 'naoko')
+  expect(g.state.node).toBe('kyoto_l14_banheiro')
+  expect(gatilho.substituiCena(g, 'naoko', true)).toBe(true)
 })

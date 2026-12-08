@@ -353,7 +353,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.can.preencher-ficha-medica` Preencher a ficha do hospital | A2 | irodori-a2-1 · Lesson 15 · Can-do 54 | — | — | — | sem forma |
 | `ja.can.entender-remedio` Entender explicação sobre o remédio | A2 | irodori-a2-1 · Lesson 15 · Can-do 55 | — | — | — | sem forma |
 | `ja.can.ler-bula` Ler instruções e dose do remédio | A2 | irodori-a2-1 · Lesson 15 · Can-do 56 | — | — | — | falta |
-| `ja.gram.n-desu-explicar` 〜んです ②: explicar a situação | A2 | irodori-a2-1 · Lesson 15 · gramática 1 | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_shiki +35 | — | ouve e diz |
+| `ja.gram.n-desu-explicar` 〜んです ②: explicar a situação | A2 | irodori-a2-1 · Lesson 15 · gramática 1 | — | kyoto/aoi_folga, kyoto/aoi_hobby, kyoto/aoi_shiki +34 | — | ouve e diz |
 | `ja.gram.naide-kudasai` V-ないでください: pedir para não fazer | A2 | irodori-a2-1 · Lesson 15 · gramática 2 | — | — | — | falta |
 | `ja.gram.oracao-relativa` Verbo (forma simples) + N: oração que qualifica | A2 | irodori-a2-1 · Lesson 15 · gramática 3 | — | — | — | sem forma |
 | `ja.gram.mae-ni-ta-ato` V-る前に / V-たあと: antes, depois de fazer | A2 | irodori-a2-1 · Lesson 15 · gramática 4 | — | kyoto/aoi_perfil, kyoto/kyoto_l13_trem, kyoto/kyoto_l14_telefone +2 | — | ouve e diz |
@@ -405,7 +405,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.lex.だんご` bolinho de arroz | A1 | jogo-kyoto · tanaka_oi | — | kyoto/aoi_folga, kyoto/aoi_perfil, kyoto/aoi_shiki +18 | kyoto/tanaka_oi, kyoto/sora_matsuri, kyoto/daiki_matsuri | ouve e diz |
 | `ja.lex.大工` carpinteiro | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon | kyoto/haruto_oi | só ouve |
 | `ja.lex.ドイツ語` alemão (língua) | A1 | jogo-kyoto · haruto_oi | — | kyoto/haruto_oi, kyoto/lexicon, kyoto/sakura_lingua | — | ouve e diz |
-| `ja.lex.これ` isto | A1 | irodori-a1 · Lesson 16 · gramática 1 | — | kyoto/kenji_konbini, kyoto/kosei_quadro, kyoto/mika_oi +6 | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
+| `ja.lex.これ` isto | A1 | irodori-a1 · Lesson 16 · gramática 1 | — | kyoto/kenji_konbini, kyoto/kosei_quadro, kyoto/mika_oi +5 | kyoto/kenji_konbini, kyoto/morador:kenji | ouve e diz |
 | `ja.lex.かんな` plaina | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | kyoto/kosei_oi, kyoto/lexicon, kyoto/ren_kazu +6 | kyoto/ren_michi | ouve e diz |
 | `ja.lex.ひのき` cipreste japonês | A1 | jogo-kyoto · conversa livre · objetos do Haruto | — | — | — | falta |
 | `ja.lex.すごい` incrível | A1 | jogo-kyoto · conversa livre · reações | — | kyoto/aoi_shiki, kyoto/haruto_oficina, kyoto/yuki_post | — | ouve e diz |

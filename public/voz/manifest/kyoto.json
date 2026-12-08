@@ -4691,14 +4691,14 @@
       "pt": "«Kore wa \"kanna\" to yomimasu.» Isto se lê “kanna”."
     },
     {
-      "id": "ren-nzhhjy",
-      "file": "ren-nzhhjy.mp3",
+      "id": "ren-11um1ri",
+      "file": "ren-11um1ri.mp3",
       "voice": "ren",
       "scene": "A1 ren_michi",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いいですよ！つぎは、さとうさんです。",
-      "pt": "«Ii desu yo! Tsugi wa, Satō-san desu.» Claro! O próximo é o Sato-san."
+      "de": "木をけずります。つぎはさとうさん。",
+      "pt": "«Ki o kezurimasu. Tsugi wa Satō-san.» Com a plaina, a gente desbasta a madeira. O próximo é o Sato-san."
     },
     {
       "id": "sato-1xl31vv",
@@ -8941,14 +8941,14 @@
       "pt": "Isto se lê “kanna”, e este aqui se lê “ki”."
     },
     {
-      "id": "ren-llatnn",
-      "file": "ren-llatnn.mp3",
+      "id": "ren-pptk7i",
+      "file": "ren-pptk7i.mp3",
       "voice": "ren",
       "scene": "A2 ren_michi",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いいですよ！さとうさんの店にも行ってください。",
-      "pt": "Claro! Passe também na loja do Sato-san, por favor."
+      "de": "木をけずります。さとうさんに聞いてください。",
+      "pt": "Com a plaina, a gente desbasta a madeira. Pergunte também ao Sato-san, por favor."
     },
     {
       "id": "sato-1im2vuc",
@@ -13501,14 +13501,14 @@
       "pt": "Isto se lê “kanna”, e este aqui se lê “tsukaikata”. É fácil."
     },
     {
-      "id": "ren-1rt10i6",
-      "file": "ren-1rt10i6.mp3",
+      "id": "ren-qyhvph",
+      "file": "ren-qyhvph.mp3",
       "voice": "ren",
       "scene": "B1 ren_michi",
       "city": "kyoto",
       "lang": "ja",
-      "de": "もちろんです！この紙は、さとうさんにも見せてください。",
-      "pt": "Claro! Mostre este papel para o Sato-san também, por favor."
+      "de": "かんなは木をけずる道具です。この紙は、さとうさんにも見せてください。",
+      "pt": "A plaina é uma ferramenta para desbastar madeira. Mostre este papel para o Sato-san também, por favor."
     },
     {
       "id": "sato-vdsgzb",
@@ -13691,14 +13691,14 @@
       "pt": "Isso mesmo: o banheiro fica dentro, mas o caixa eletrônico não é dentro, é ao lado da estação."
     },
     {
-      "id": "naoko-3nib4e",
-      "file": "naoko-3nib4e.mp3",
+      "id": "naoko-ersd17",
+      "file": "naoko-ersd17.mp3",
       "voice": "naoko",
       "scene": "B1 naoko_michi",
       "city": "kyoto",
       "lang": "ja",
-      "de": "とても丁寧で上手ですね！これで京都の道はもう安心ですよ。",
-      "pt": "Muito educado e bem falado! Com isso você já pode andar tranquilo por Kyoto."
+      "de": "ATMは駅の横にありますよ。気をつけて来てくださいね。",
+      "pt": "O caixa eletrônico fica ao lado da estação. Venha com cuidado."
     },
     {
       "id": "aoi-18lmaog",
