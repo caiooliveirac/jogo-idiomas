@@ -9,6 +9,7 @@ import {
   parseArgs,
   resumirQuadros,
   resumirRequisicoes,
+  extrairProvisoriosDePerf,
 } from './medir-entrada-mobile.mjs'
 
 const REPO_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
@@ -175,5 +176,14 @@ describe('scripts/medir-entrada-mobile.mjs (sem navegador)', () => {
 
     const resComErro = avaliarInvariantes({ modo: 'baseline', ...base, errosNaoTratados: ['pageerror: boom'] })
     expect(resComErro.aprovado).toBe(false)
+  })
+})
+
+describe('extrairProvisoriosDePerf (#689)', () => {
+  it('lê os bonecos provisórios visíveis de perf().ondas, o campo que o jogo expõe de verdade', () => {
+    expect(extrairProvisoriosDePerf({ ondas: { provisoriosVisiveis: 2 } })).toBe(2)
+    expect(extrairProvisoriosDePerf({ ondas: { provisoriosVisiveis: 0 } })).toBe(0)
+    expect(extrairProvisoriosDePerf({ ondas: null })).toBeNull()
+    expect(extrairProvisoriosDePerf(null)).toBeNull()
   })
 })

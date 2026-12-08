@@ -808,11 +808,12 @@ function extrairOndas(perf) {
   return perf.ondas ?? perf.extras?.ondas ?? perf.extras?.waves ?? perf.waves ?? null
 }
 
-function extrairProvisoriosDePerf(perf) {
+export function extrairProvisoriosDePerf(perf) {
   if (!perf || typeof perf !== 'object') return null
   const cand = [
     perf.bonecosProvisorios,
     perf.provisoriosVisiveis,
+    perf.ondas?.provisoriosVisiveis, // campo real de window.__fb.perf() (scene.ts → estadoOndas(), #689)
     perf.extras?.bonecosProvisorios,
     perf.extras?.provisoriosVisiveis,
     perf.extras?.bonecosProvisoriosVisiveis,
