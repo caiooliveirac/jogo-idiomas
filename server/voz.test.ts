@@ -114,8 +114,9 @@ describe('voz dos moradores: tabela de vozes', () => {
     const base = JSON.parse(readFileSync(new URL('../public/voz/manifest/_base.json', import.meta.url), 'utf8')) as { voices: Record<string, { id: string }> }
     expect(vozDoMorador('freiburg', 'hug', 'de')).toBe(base.voices.hug.id)
     expect(vozDoMorador('freiburg', 'yilmaz', 'de')).toBe(base.voices.yilmaz.id)
-    // vozes de outros personagens gravados (Lena, passante, menino) não são dadas a moradores
-    const reservadas = [base.voices.lena.id, base.voices.passant.id, base.voices.kind.id]
+    expect(vozDoMorador('freiburg', 'lena', 'de')).toBe(base.voices.lena.id)
+    // vozes de outros personagens gravados sem conversa livre (passante, menino) não são dadas a moradores
+    const reservadas = [base.voices.passant.id, base.voices.kind.id]
     const usadas = Object.values(VOZ_POR_MORADOR).flatMap(c => Object.values(c).map(v => v.id))
     expect(usadas.filter(id => reservadas.includes(id))).toEqual([])
   })

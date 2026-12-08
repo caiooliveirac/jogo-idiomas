@@ -288,11 +288,11 @@ describe('matsuri: romaji Hepburn do A1 e ausência de « em A2/B1', () => {
   })
 })
 
-describe('Kyoto: 2 fios no caderno (#520)', () => {
-  it('preserva os 18 moradores e soma kara e matsuri; metas missoes = 2 e demais eixos intactos', () => {
-    expect(kyoto.fios!.map(f => f.id)).toEqual(['kara', 'matsuri'])
+describe('Kyoto: 4 fios no caderno (#520/#763)', () => {
+  it('preserva os 18 moradores e soma kara, matsuri, michi e shiki; metas missoes = 4 e demais eixos intactos', () => {
+    expect(kyoto.fios!.map(f => f.id)).toEqual(['kara', 'matsuri', 'michi', 'shiki'])
     const m = medir(kyotoMapa, kyoto, Object.keys(FICHAS.kyoto ?? {}).length)
-    expect(m.missoes).toBe(2)
+    expect(m.missoes).toBe(4)
     expect(m.npcs).toBe(18)
     expect(m.conversa).toBe(6)
     expect(m.ruas).toBe(3)

@@ -1,0 +1,6 @@
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  22:57:45
+   Duration  42.16s (tests 90%, transform 8%, import 1%)
+

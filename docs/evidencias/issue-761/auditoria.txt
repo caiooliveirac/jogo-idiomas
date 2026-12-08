@@ -1,0 +1,53 @@
+Base pré-missão: 3112eace0ec7b798093a2516fca8ac198eb8a20b
+Base integrada t1–t4: 662a637c202d9e9d11d4ca7e5c2f172daa6eec7c
+Revisão: ebd2d9d6d4dae0496472f308aab2ce09d9b5e28c
+
+Ambiente:
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+x86_64
+v24.23.0
+11.21.3
+
+Diferenças sob public/voz/ desde a base pré-missão (git diff --exit-code; vazio = intacto):
+Saída: 0
+
+Diferenças sob public/voz/ no worktree (git diff --exit-code):
+Saída: 0
+
+MP3 versionados (contagem, sem abrir arquivos): 6
+
+Rota direta (inspeção de código, sem navegador):
+56:import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
+134:const rotaConversa = bot ? null : rotaConversaDaUrl(params, FICHAS[cityId])
+1069:  if (rotaConversa) {
+1071:    start(rotaConversa.nivel)
+1072:    void conversa?.abrir(rotaConversa.npc, { voz: rotaConversa.voz, modoTeste: rotaConversa.teste })
+
+Nginx (inspeção de código):
+10:location /jogo/api/ {
+16:    proxy_buffering off;
+17:    client_max_body_size 1m;
+
+MVP da Lena (asserções do teste):
+351:    expect(substituiCena(g, 'lena')).toBe(false)
+360:    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('inicio')
+361:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+365:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+370:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+375:    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('espera')
+376:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+379:    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('reencontro')
+380:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+383:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+387:    expect(npcStatusAtividade(g, 'lena')?.etapa).toBe('concluida')
+389:    expect(moradorParaConversaLivre(g, temFicha)).toBe('lena')
+392:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+399:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+402:    expect(moradorParaConversaLivre(g, temFicha)).toBe('nico')
+404:    expect(moradorParaConversaLivre(g, temFicha)).toBeNull()
+413:      expect(moradorParaConversaLivre(g, temFicha), id).toBeNull()
+415:      expect(moradorParaConversaLivre(g, temFicha), id).toBe(id)
+
+Guarda runtimes (inspeção de código + check):
+scripts/validar-entrega.mjs:59:    failures.push(`[paid-api] ${relative(root, file)}: referência proibida a API paga (${hits.join(', ')})`)
+src/core/mundo-integridade.test.ts:318:      expect(paidReferences(source), relative('.', path)).toEqual([])

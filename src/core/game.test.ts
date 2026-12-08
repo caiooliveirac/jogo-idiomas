@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { LEVELS, type Level } from './types.ts'
-import { newGame, npcPos, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, objetivo, type Memory } from './game.ts'
+import { newGame, npcPos, step, nudge, setTarget, choose, visibleChoices, matchChoice, sayFree, objectivePos, hint, objetivo, openDialogNode, bubbleLines, recordDialogCluesInDiary, type Memory } from './game.ts'
+import { vocabKey } from './vocab.ts'
 import { atividadeBaechle } from '../content/freiburg-atividade.ts'
 import { runBot, type BotOptions } from './bot.ts'
 import { isBlocked, pathLength } from './map.ts'
@@ -226,5 +227,162 @@ describe('conteúdo e mapa', () => {
     const g = newGame(freiburg, freiburgMapa, 'A1')
     expect(pathLength(g.path)).toBeGreaterThan(40)
     expect(pathLength(g.racePath)).toBeGreaterThan(atividadeBaechle.obstaculos[1] + 5)
+  })
+})
+
+describe('fechamento de conversa (reply no balão)', () => {
+  it('bubbleLines aceita nulo, balão simples legado e balão multilinha', () => {
+    expect(bubbleLines(null)).toEqual([])
+    expect(bubbleLines(undefined)).toEqual([])
+    const l1 = { who: 'mia', de: 'Hallo!', pt: 'Oi!' }
+    const l2 = { who: 'mia', de: 'Tschüss!', pt: 'Tchau!' }
+    expect(bubbleLines({ line: l1, until: 4, at: { x: 0, z: 0 } })).toEqual([l1])
+    expect(bubbleLines({ line: l1, lines: [l1, l2], until: 7, at: { x: 0, z: 0 } })).toEqual([l1, l2])
+  })
+
+  for (const level of LEVELS) {
+    it(`${level} mia_c3: sem vogt:hilft mostra Zweiter Platz + agradecimento e não registra palavras do ramo falso`, () => {
+      const g = newGame(freiburg, freiburgMapa, level)
+      expect(openDialogNode(g, 'mia_c3', 'mia')).toBe(true)
+      const okChoice = visibleChoices(g).find(c => c.ok)!
+      const tBefore = g.state.t
+      choose(g, okChoice)
+
+      expect(g.state.phase).toBe('explorar')
+      expect(g.state.node).toBeNull()
+      const lines = bubbleLines(g.state.bubble)
+      expect(lines).toHaveLength(2)
+      expect(g.state.bubble?.line).toEqual(lines[0])
+      expect(lines[0].de).toContain('Zweiter Platz')
+      expect(lines[1].de).toContain('Danke')
+      expect(lines.map(l => l.de).join(' ')).not.toContain('Erster Platz')
+      expect(g.state.bubble?.until).toBe(tBefore + 7)
+
+      // Palavras das duas falas válidas entram em lex e vocab; palavra exclusiva do ramo falso não entra.
+      expect(g.state.lex['gewinnen']?.heard).toBeGreaterThanOrEqual(1)
+      expect(g.state.lex['danke']?.heard).toBeGreaterThanOrEqual(1)
+      expect(g.state.lex['der Trick']).toBeUndefined()
+      expect(g.state.vocab.entries[vocabKey('de', 'gewinnen')]).toBeDefined()
+      expect(g.state.vocab.entries[vocabKey('de', 'danke')]).toBeDefined()
+      expect(g.state.vocab.entries[vocabKey('de', 'der Trick')]).toBeUndefined()
+    })
+
+    it(`${level} mia_c3: com vogt:hilft mostra Erster Platz + agradecimento e não registra Zweiter Platz`, () => {
+      const g = newGame(freiburg, freiburgMapa, level)
+      g.state.flags.push('vogt:hilft')
+      expect(openDialogNode(g, 'mia_c3', 'mia')).toBe(true)
+      const okChoice = visibleChoices(g).find(c => c.ok)!
+      choose(g, okChoice)
+
+      const lines = bubbleLines(g.state.bubble)
+      expect(lines).toHaveLength(2)
+      expect(g.state.bubble?.line).toEqual(lines[0])
+      expect(lines[0].de).toContain('Erster Platz')
+      expect(lines[1].de).toContain('Danke')
+      expect(lines.map(l => l.de).join(' ')).not.toContain('Zweiter Platz')
+
+      expect(g.state.lex['der Trick']?.heard).toBeGreaterThanOrEqual(1)
+      expect(g.state.lex['danke']?.heard).toBeGreaterThanOrEqual(1)
+      expect(g.state.lex['gewinnen']).toBeUndefined()
+      expect(g.state.vocab.entries[vocabKey('de', 'der Trick')]).toBeDefined()
+      expect(g.state.vocab.entries[vocabKey('de', 'danke')]).toBeDefined()
+      expect(g.state.vocab.entries[vocabKey('de', 'gewinnen')]).toBeUndefined()
+    })
+  }
+
+  it('hoffmann_c2 (A1): balão preserva todas as 4 falas, aumenta duração e registra léxico da 2ª fala', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1')
+    expect(openDialogNode(g, 'hoffmann_c2', 'hoffmann')).toBe(true)
+    expect(g.state.lex['das Rennen']).toBeUndefined()
+    const okChoice = visibleChoices(g).find(c => c.ok)!
+    const tBefore = g.state.t
+    choose(g, okChoice)
+
+    const lines = bubbleLines(g.state.bubble)
+    expect(lines).toHaveLength(4)
+    expect(g.state.bubble?.line).toEqual(lines[0])
+    expect(lines.map(l => l.de)).toEqual([
+      'Oh. Dann war es meine kleine Brezel!',
+      'Für die Kinder vom Rennen.',
+      'Herr Gruber hat sie gekauft.',
+      'Ich sage es Frau Hug.',
+    ])
+    expect(g.state.bubble!.until - tBefore).toBe(4 + 3 * 3)
+    expect(g.state.lex['das Rennen']?.heard).toBeGreaterThanOrEqual(1)
+    expect(g.state.vocab.entries[vocabKey('de', 'das Rennen')]).toBeDefined()
+  })
+
+  it('seidel_oi (A1): balão com múltiplos falantes mantém ordem meier → seidel', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1')
+    g.state.flags.push('stammtisch:convite', 'dia:qui')
+    expect(openDialogNode(g, 'seidel_oi', 'seidel')).toBe(true)
+    const choice = visibleChoices(g).find(c => c.de === 'Ich komme zum Stammtisch.')!
+    const tBefore = g.state.t
+    choose(g, choice)
+
+    const lines = bubbleLines(g.state.bubble)
+    expect(lines).toHaveLength(2)
+    expect(lines.map(l => l.who)).toEqual(['meier', 'seidel'])
+    expect(g.state.bubble?.line).toEqual(lines[0])
+    expect(g.state.bubble!.until - tBefore).toBe(7)
+  })
+
+  it('escolha de fechamento cujas falas de reply têm if falso não cria balão nem registra léxico', () => {
+    const city = {
+      ...freiburg,
+      dialog: {
+        ...freiburg.dialog,
+        A1: {
+          ...freiburg.dialog.A1,
+          teste_vazio: {
+            lines: [{ who: 'mia', de: 'Hallo!', pt: 'Oi!' }],
+            choices: [{
+              de: 'Alles klar.', pt: 'Tudo certo.', ok: true, effect: 'fechar',
+              reply: [
+                { who: 'mia', de: 'Der Trick hat funktioniert!', pt: 'O truque funcionou!', if: 'flag:inexistente' },
+              ],
+            }],
+          },
+        },
+      },
+    }
+    const g = newGame(city, freiburgMapa, 'A1')
+    expect(openDialogNode(g, 'teste_vazio', 'mia')).toBe(true)
+    choose(g, visibleChoices(g)[0])
+
+    expect(g.state.phase).toBe('explorar')
+    expect(g.state.bubble).toBeNull()
+    expect(g.state.lex['der Trick']).toBeUndefined()
+    expect(g.state.vocab.entries[vocabKey('de', 'der Trick')]).toBeUndefined()
+  })
+
+  it('recordDialogCluesInDiary ignora falas com if falso e usa fallback choice.pt se nenhuma passar', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A1')
+    recordDialogCluesInDiary(g, {
+      de: 'Wo ist das Rennen?',
+      pt: 'Fallback da escolha',
+      ok: true,
+      set: ['pista:teste_cond'],
+      reply: [
+        { who: 'mia', de: 'Erster Platz!', pt: 'Texto do ramo falso.', if: 'vogt:hilft' },
+        { who: 'mia', de: 'Zweiter Platz!', pt: 'Texto do ramo verdadeiro.', if: '!vogt:hilft' },
+        { who: 'mia', de: 'Danke!', pt: 'Continuação válida.' },
+      ],
+    }, 'mia')
+    const entry1 = g.state.diary.entries.find(e => e.id === 'pista:teste_cond')
+    expect(entry1?.detail).toBe('Texto do ramo verdadeiro. Continuação válida.')
+    expect(entry1?.detail).not.toContain('Texto do ramo falso')
+
+    recordDialogCluesInDiary(g, {
+      de: 'Tschüss!',
+      pt: 'Fallback quando tudo falha',
+      ok: true,
+      set: ['pista:teste_fallback'],
+      reply: [
+        { who: 'mia', de: 'Erster Platz!', pt: 'Não deve entrar.', if: 'flag:inexistente' },
+      ],
+    }, 'mia')
+    const entry2 = g.state.diary.entries.find(e => e.id === 'pista:teste_fallback')
+    expect(entry2?.detail).toBe('Fallback quando tudo falha')
   })
 })

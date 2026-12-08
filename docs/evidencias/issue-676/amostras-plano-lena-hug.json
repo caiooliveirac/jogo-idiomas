@@ -1,0 +1,90 @@
+{
+  "gerado": "2026-12-08T01:57:43.555Z",
+  "dry": true,
+  "itens": [
+    {
+      "arquivo": "freiburg-lena-0-N6qqKFFNwjlxdW6BXD71.mp3",
+      "cidade": "freiburg",
+      "npc": "lena",
+      "nomeNpc": "Lena",
+      "indice": 0,
+      "voiceId": "N6qqKFFNwjlxdW6BXD71",
+      "voz": "(biblioteca, jovem, personagem animado)",
+      "modelo": "eleven_v4_turbo",
+      "language_code": "de",
+      "texto": "Oma, guck mal! Da schwimmt ein Schiffle im Bächle, gleich beim Fischbrunnen!",
+      "pt": "Vó, olha! Tem um barquinho nadando no Bächle, bem do lado do Fischbrunnen!",
+      "status": "aguardando_audicao_humana"
+    },
+    {
+      "arquivo": "freiburg-lena-1-NE7AIW5DoJ7lUosXV2KR.mp3",
+      "cidade": "freiburg",
+      "npc": "lena",
+      "nomeNpc": "Lena",
+      "indice": 1,
+      "voiceId": "NE7AIW5DoJ7lUosXV2KR",
+      "voz": "Ela",
+      "modelo": "eleven_v4_turbo",
+      "language_code": "de",
+      "texto": "Oma, guck mal! Da schwimmt ein Schiffle im Bächle, gleich beim Fischbrunnen!",
+      "pt": "Vó, olha! Tem um barquinho nadando no Bächle, bem do lado do Fischbrunnen!",
+      "status": "aguardando_audicao_humana"
+    },
+    {
+      "arquivo": "freiburg-lena-2-KXxZd16DiBqt82nbarJx.mp3",
+      "cidade": "freiburg",
+      "npc": "lena",
+      "nomeNpc": "Lena",
+      "indice": 2,
+      "voiceId": "KXxZd16DiBqt82nbarJx",
+      "voz": "Lucy",
+      "modelo": "eleven_v4_turbo",
+      "language_code": "de",
+      "texto": "Oma, guck mal! Da schwimmt ein Schiffle im Bächle, gleich beim Fischbrunnen!",
+      "pt": "Vó, olha! Tem um barquinho nadando no Bächle, bem do lado do Fischbrunnen!",
+      "status": "aguardando_audicao_humana"
+    },
+    {
+      "arquivo": "freiburg-hug-0-2u6kiLUHZQyWv9FSjahn.mp3",
+      "cidade": "freiburg",
+      "npc": "hug",
+      "nomeNpc": "Frau Hug",
+      "indice": 0,
+      "voiceId": "2u6kiLUHZQyWv9FSjahn",
+      "voz": "Bärbel, Seniorin mit warmer Stimme",
+      "modelo": "eleven_v4_turbo",
+      "language_code": "de",
+      "texto": "So, guten Morgen! Eine frische Brezel aus der Bäckerei Hug, direkt am Münsterplatz – mit Tüte, gell?",
+      "pt": "Pois bem, bom dia! Uma Brezel fresquinha da Bäckerei Hug, bem na Münsterplatz – com saquinho, né?",
+      "status": "aguardando_audicao_humana"
+    },
+    {
+      "arquivo": "freiburg-hug-1-1iF3vHdwHKuVKSPDK23Z.mp3",
+      "cidade": "freiburg",
+      "npc": "hug",
+      "nomeNpc": "Frau Hug",
+      "indice": 1,
+      "voiceId": "1iF3vHdwHKuVKSPDK23Z",
+      "voz": "Louisa",
+      "modelo": "eleven_v4_turbo",
+      "language_code": "de",
+      "texto": "So, guten Morgen! Eine frische Brezel aus der Bäckerei Hug, direkt am Münsterplatz – mit Tüte, gell?",
+      "pt": "Pois bem, bom dia! Uma Brezel fresquinha da Bäckerei Hug, bem na Münsterplatz – com saquinho, né?",
+      "status": "aguardando_audicao_humana"
+    },
+    {
+      "arquivo": "freiburg-hug-2-uvysWDLbKpA4XvpD3GI6.mp3",
+      "cidade": "freiburg",
+      "npc": "hug",
+      "nomeNpc": "Frau Hug",
+      "indice": 2,
+      "voiceId": "uvysWDLbKpA4XvpD3GI6",
+      "voz": "Leonie",
+      "modelo": "eleven_v4_turbo",
+      "language_code": "de",
+      "texto": "So, guten Morgen! Eine frische Brezel aus der Bäckerei Hug, direkt am Münsterplatz – mit Tüte, gell?",
+      "pt": "Pois bem, bom dia! Uma Brezel fresquinha da Bäckerei Hug, bem na Münsterplatz – com saquinho, né?",
+      "status": "aguardando_audicao_humana"
+    }
+  ]
+}

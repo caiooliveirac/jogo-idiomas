@@ -12,7 +12,7 @@ import { niveisPorItem, registrar, registroVazio } from '../core/conversa/motor.
 import type { Evidencia } from '../core/conversa/tipos.ts'
 import { comOportunidade } from '../core/conversa/oportunidade-exemplo.ts'
 import { criarConta } from './conta.ts'
-import { AREAS, renderFicha, renderFiltros, renderIndice, renderLinhas, renderPaginacao, renderPratica, renderSincronia, type DadosFicha } from './progresso.ts'
+import { AREAS, renderFicha, renderFiltros, renderIndice, renderLigarConta, renderLinhas, renderPaginacao, renderPratica, renderSincronia, type DadosFicha } from './progresso.ts'
 
 const T0 = Date.UTC(2026, 11, 7, 12)
 const OHNE = 'de.gram.preposicao-ohne-acusativo'
@@ -185,7 +185,7 @@ describe('a conta no aparelho', () => {
         pedidos.push({ rota, corpo })
         const novas = [...new Set<string>((corpo?.evidencias ?? []).map((e: Evidencia) => e.tentativa))].filter(t => !vistas.has(t))
         for (const t of novas) vistas.add(t)
-        const resposta = rota === '/conta' ? { conta: 'c1', partida: null, vocab: null, aceitas: novas } : { ok: true, aceitas: novas, repetidas: [] }
+        const resposta = rota === '/conta' ? { conta: 'c1', partida: null, vocab: null, aceitas: novas } : { conta: 'c1', ok: true, aceitas: novas, repetidas: [] }
         return { ok: true, status: 200, json: async () => resposta } as Response
       }) as typeof fetch,
     })
@@ -235,7 +235,7 @@ describe('a conta no aparelho', () => {
         if (!rede.ligada) throw new Error('sem rede')
         const corpo = init?.body ? String(init.body) : ''
         pedidos.push({ rota: String(url).replace('/jogo/api', ''), corpo: new TextEncoder().encode(corpo).length })
-        return { ok: true, status: 200, json: async () => ({ conta: 'c1', aceitas: [], repetidas: [] }) } as Response
+        return { ok: true, status: 200, json: async () => ({ conta: 'c1', aceitas: [...new Set<string>((JSON.parse(corpo || '{}').evidencias ?? []).map((e: Evidencia) => e.tentativa!))], repetidas: [] }) } as Response
       }) as typeof fetch,
     })
     // 300 tentativas com frases longas em japonês (3 bytes por letra) + uma relação feita sem rede
@@ -266,5 +266,49 @@ describe('a conta no aparelho', () => {
     expect(outra.livro('de').episodios.map(e => e.id)).toEqual(['p-000009'])
     expect(outra.painel('de')).toMatchObject({ origem: 'aparelho', tentativas: 1 })
     expect(outra.painel('de').hab.escrita.sozinho).toBe(1)
+  })
+
+  it('renderSincronia mostra tempo relativo, aparelhos (plural e singular), origem do progresso e acesso automático', () => {
+    const dois = renderSincronia('sincronizado', 0, T0 - 120_000, T0, {
+      aparelhos: 2,
+      ultimoAparelho: 'Chrome Mac',
+      esteAparelho: 'Safari iPhone',
+      origem: 'conta',
+      identidadeAtiva: true,
+    })
+    expect(dois).toContain('sincronizado há 2 min · 2 aparelhos')
+    expect(dois).toContain('progresso da conta · último: Chrome Mac')
+    expect(dois).toContain('reconhecido pelo acesso')
+    expect(dois).not.toContain('Sincronizar agora')
+
+    const um = renderSincronia('sincronizado', 0, T0 - 30_000, T0, {
+      aparelhos: 1,
+      ultimoAparelho: 'Chrome Mac',
+      esteAparelho: 'Chrome Mac',
+      origem: 'conta',
+      identidadeAtiva: false,
+    })
+    expect(um).toContain('sincronizado há 30 s · 1 aparelho')
+    expect(um).not.toContain('1 aparelhos')
+    expect(um).toContain('progresso da conta (deste aparelho)')
+    expect(um).not.toContain('reconhecido pelo acesso')
+
+    const local = renderSincronia('aparelho', 0, 0, T0, { origem: 'aparelho' })
+    expect(local).toContain('salvo neste aparelho')
+    expect(local).toContain('progresso deste aparelho')
+    expect(local).toContain('Sincronizar agora')
+
+    const aguardandoSave = renderSincronia('aguardando', 0, T0 - 60_000, T0, { aparelhos: 2, origem: 'aparelho', identidadeAtiva: true })
+    expect(aguardandoSave).toContain('aguardando sincronização')
+    expect(aguardandoSave).toContain('alterações deste aparelho aguardando envio')
+    expect(aguardandoSave).toContain('2 aparelhos')
+    expect(aguardandoSave).toContain('progresso deste aparelho')
+
+    const ligarComAcesso = renderLigarConta(true)
+    expect(ligarComAcesso).toContain('reconhecida automaticamente pelo seu acesso')
+    expect(ligarComAcesso).toContain('código de 6 caracteres')
+    expect(ligarComAcesso).toContain('data-acao="codigo"')
+    expect(ligarComAcesso).toContain('data-form="vincular"')
+    expect(renderLigarConta(false)).not.toContain('reconhecida automaticamente')
   })
 })
