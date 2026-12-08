@@ -107,6 +107,7 @@ describe('resolverPacoteLeve653 e empacotarApple', () => {
     expect(res.ios.pacote653.encontrado).toBe(false)
     expect(res.ios.manifesto.perfil).toBe('leve')
     expect(res.ios.manifesto.origemPacoteLeve).toBe(ORIGEM_FALLBACK_653)
+    expect(res.ios.manifesto.pacoteLeve653).toMatchObject({ consumido: false, modo: 'fallback' })
     expect(res.macos.manifesto.perfil).toBe('desktop')
     expect(res.macos.manifesto.origemPacoteLeve).toBe('desktop-dist')
     expect(res.ios.manifesto.auditoria.ok).toBe(true)
@@ -185,6 +186,7 @@ describe('resolverPacoteLeve653 e empacotarApple', () => {
     })
 
     expect(res.ios.manifesto.origemPacoteLeve).toBe('pacote-leve-653:v1')
+    expect(res.ios.manifesto.pacoteLeve653).toMatchObject({ consumido: true, modo: 'manifesto-json', parcial: true })
     expect(readFileSync(join(root, 'dist-apple/ios/web/modelos/frau_hug.glb'))).toEqual(glbOtimizado)
     const hugEntry = res.ios.manifesto.arquivos.find((a: { caminho: string }) => a.caminho === 'modelos/frau_hug.glb')
     const animEntry = res.ios.manifesto.arquivos.find((a: { caminho: string }) => a.caminho === 'modelos/anim/heroi.glb')
@@ -384,6 +386,15 @@ describe('regressões #685: integridade e instalação local', () => {
     const dist = criarDistFixture(root)
     gravar(dist, 'voz/hug-zjgggl.mp3', Buffer.from('outro conteúdo não vazio'))
     expect(auditarBundleOffline(dist, { referencias: REFERENCIAS_FIXTURE }).falhas.join(' ')).toMatch(/sha256/)
+  })
+
+  it('reprova fonte local referenciada mas ausente; resolve paths relativos ao CSS', () => {
+    const root = criarDirTemp()
+    const dist = criarDistFixture(root)
+    gravar(dist, 'assets/main-abc.css', '@font-face { font-family: Local; src: url(../fontes/local.woff2); }')
+    expect(auditarBundleOffline(dist, { referencias: REFERENCIAS_FIXTURE }).ausentes).toContain('fontes/local.woff2')
+    gravar(dist, 'fontes/local.woff2', 'fixture')
+    expect(auditarBundleOffline(dist, { referencias: REFERENCIAS_FIXTURE }).ok).toBe(true)
   })
 
   it('instalador e compilador usam os nomes reais do produto e reconstroem o web bundle', () => {

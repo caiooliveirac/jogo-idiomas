@@ -47,7 +47,9 @@ export function valorValido(chave: string, valor: unknown): valor is string {
   switch (chave) {
     case 'freiburg-memoria-v1':
       return (o.v === undefined || (contador(o.v) && o.v >= 1 && o.v <= 3))
-        && (contador(o.visitas) || typeof o.lenaAmiga === 'boolean' || objeto(o.lex))
+        // A migração histórica também aceita saves parciais com herói/progresso, sem visitas ou lex.
+        && (contador(o.visitas) || typeof o.lenaAmiga === 'boolean'
+          || ['lex', 'hero', 'profile', 'vocab', 'progresso', 'world', 'diary', 'orders', 'discoveries', 'interiors'].some(k => objeto(o[k])))
         && (o.visitas === undefined || contador(o.visitas))
         && (o.lenaAmiga === undefined || typeof o.lenaAmiga === 'boolean')
         && ['lex', 'hero', 'profile', 'vocab', 'progresso', 'world', 'diary', 'orders', 'discoveries', 'interiors']
@@ -110,7 +112,7 @@ export function hidratarDadosLocais(storage: Escrita, snapshotInicial: unknown):
     if (!restaurar || local === nativo) { res.mantidas.push(chave); continue }
     try { storage.setItem(chave, nativo); res.restauradas.push(chave) } catch { return res }
   }
-  if (res.restauradas.length) {
+  if (res.restauradas.length || res.mantidas.length) {
     try { storage.setItem(CHAVE_MARCA_LOCAL, String(Math.max(marca, snap.atualizadoEm))) } catch { /* ok */ }
   }
   return res

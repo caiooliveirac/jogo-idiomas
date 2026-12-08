@@ -1,9 +1,9 @@
 // Contrato do host simulado para o E2E: não testar a implementação nativa por procuração.
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { aplicarMensagemBridge, interpretarRange } from './validar-offline-apple.mjs'
+import { aplicarMensagemBridge, audioReproduzido, criarServidorBundle, interpretarRange } from './validar-offline-apple.mjs'
 import { CHAVES_DADOS_LOCAIS, hidratarDadosLocais } from '../src/ui/dados-locais.ts'
 
 describe('host simulado do E2E Apple', () => {
@@ -18,6 +18,40 @@ describe('host simulado do E2E Apple', () => {
       expect(interpretarRange(header, 1000), header).toBe(false)
     }
     expect(interpretarRange('bytes=0-1', 0)).toBe(false)
+  })
+  it('host HTTP serve bytes e headers 206/416 e 503 sem buscar rede externa', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'apple-range-685-'))
+    const bytes = Buffer.from(Array.from({ length: 1000 }, (_, i) => i % 256))
+    writeFileSync(join(dir, 'fala.mp3'), bytes)
+    const host = await criarServidorBundle(dir)
+    try {
+      const validar = async (header: string, start: number, end: number) => {
+        const r = await fetch(host.base + 'fala.mp3', { headers: { Range: header } })
+        expect(r.status).toBe(206)
+        expect(r.headers.get('content-range')).toBe(`bytes ${start}-${end}/1000`)
+        expect(r.headers.get('accept-ranges')).toBe('bytes')
+        expect(Number(r.headers.get('content-length'))).toBe(end - start + 1)
+        expect(Buffer.from(await r.arrayBuffer())).toEqual(bytes.subarray(start, end + 1))
+      }
+      await validar('bytes=0-1', 0, 1)
+      await validar('bytes=100-', 100, 999)
+      await validar('bytes=-500', 500, 999)
+      const invalid = await fetch(host.base + 'fala.mp3', { headers: { Range: 'bytes=-0' } })
+      expect(invalid.status).toBe(416)
+      expect(invalid.headers.get('content-range')).toBe('bytes */1000')
+      const offline = await fetch(host.base + 'api/conta')
+      expect(offline.status).toBe(503)
+      expect(await offline.json()).toEqual({ erro: 'offline' })
+    } finally {
+      await new Promise<void>(r => host.server.close(() => r()))
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+  it('provar fetch de MP3 não basta: áudio precisa carregar e entrar em playing', () => {
+    const a = { src: '/jogo/voz/hug-zjgggl.mp3', loaded: true, played: false, error: null }
+    expect(audioReproduzido({ tentativas: [], erros: [] }, 'hug-zjgggl.mp3')).toBe(false)
+    expect(audioReproduzido({ tentativas: [a], erros: [] }, 'hug-zjgggl.mp3')).toBe(false)
+    expect(audioReproduzido({ tentativas: [{ ...a, played: true }], erros: [] }, 'hug-zjgggl.mp3')).toBe(true)
   })
   it('grava envelope real v1 e hidrata as 5 chaves, preservando parciais e rejeitando dados inválidos', () => {
     const dir = mkdtempSync(join(tmpdir(), 'apple-685-'))

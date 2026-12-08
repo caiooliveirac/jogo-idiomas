@@ -71,8 +71,9 @@ struct JogoIdiomasApp: App {
         WindowGroup {
             ZStack {
                 paperBackground.ignoresSafeArea()
+                // Há painéis HTML de tela inteira sem env(safe-area-inset-*).
+                // Protege todos os controles e o teclado nativo, não só o HUD.
                 GameWebView(controller: controller)
-                    .ignoresSafeArea()
             }
             .onChange(of: scenePhase) { newPhase in
                 switch newPhase {

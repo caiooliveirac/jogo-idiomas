@@ -103,7 +103,7 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         }
 
         let fallbackBase = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? fileManager.temporaryDirectory
+            ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support", isDirectory: true)
         return fallbackBase.appendingPathComponent(bundleId, isDirectory: true)
     }
 
@@ -328,10 +328,11 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
                 }
                 return nil
             }
-            guard let stringValue = value as? String else {
-                return nil
-            }
-            guard stringValue.utf8.count <= maxValueBytes, isValidValue(key, stringValue) else {
+            guard let stringValue = value as? String,
+                  stringValue.utf8.count <= maxValueBytes, isValidValue(key, stringValue) else {
+                // Um snapshot da versão anterior podia guardar uma preferência inválida.
+                // Recuperar as demais chaves dele; mensagens novas continuam estritas.
+                if allowUnknownKeysFiltered { continue }
                 return nil
             }
             validatedKeys[key] = stringValue
@@ -367,11 +368,11 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
             if let v = o["v"] {
                 guard counter(v), let n = v as? NSNumber, (1...3).contains(n.intValue) else { return false }
             }
-            guard counter(o["visitas"]) || boolean(o["lenaAmiga"]) || o["lex"] is [String: Any],
+            let fields = ["lex", "hero", "profile", "vocab", "progresso", "world", "diary", "orders", "discoveries", "interiors"]
+            guard counter(o["visitas"]) || boolean(o["lenaAmiga"]) || fields.contains(where: { o[$0] is [String: Any] }),
                   o["visitas"] == nil || counter(o["visitas"]),
                   o["lenaAmiga"] == nil || boolean(o["lenaAmiga"]) else { return false }
-            return ["lex", "hero", "profile", "vocab", "progresso", "world", "diary", "orders", "discoveries", "interiors"]
-                .allSatisfy { o[$0] == nil || o[$0] is [String: Any] }
+            return fields.allSatisfy { o[$0] == nil || o[$0] is [String: Any] }
         case "jogo-idiomas:conversa":
             return counter(o["v"]) && (o["v"] as? NSNumber)?.intValue == 1
                 && o["registro"] is [String: Any] && o["relacoes"] is [String: Any]

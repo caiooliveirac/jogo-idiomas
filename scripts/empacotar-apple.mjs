@@ -360,12 +360,12 @@ function extrairFamiliasFonte(texto) {
   return [...familias]
 }
 
-function checarCssSemExternos(cssTexto, origemLabel, referenciasExternas) {
+function checarCssSemExternos(cssTexto, origemLabel, referenciasExternas, checarLocal) {
   const limpo = limparComentariosCss(cssTexto)
   for (const m of limpo.matchAll(/@import\s+(?:url\(\s*)?['"]?([^'")\s;]+)['"]?\s*\)?/gi)) {
     if (ehUrlExterna(m[1])) {
       referenciasExternas.push({ origem: origemLabel, tipo: '@import', url: m[1] })
-    }
+    } else checarLocal(m[1])
   }
   for (const m of limpo.matchAll(/@font-face\s*\{([^}]*)\}/gi)) {
     const bloco = m[1]
@@ -378,7 +378,7 @@ function checarCssSemExternos(cssTexto, origemLabel, referenciasExternas) {
   for (const u of limpo.matchAll(/url\(\s*['"]?([^'")\s]+)['"]?\s*\)/gi)) {
     if (ehUrlExterna(u[1]) && !referenciasExternas.some(r => r.origem === origemLabel && r.url === u[1])) {
       referenciasExternas.push({ origem: origemLabel, tipo: 'css-url', url: u[1] })
-    }
+    } else if (!ehUrlExterna(u[1])) checarLocal(u[1])
   }
 }
 
@@ -396,6 +396,17 @@ export function auditarBundleOffline(bundleDir, opts = {}) {
   const ausentes = []
   const referenciasExternas = []
   const familiasFonte = new Set()
+  const verificarLocalCss = origem => raw => {
+    if (!raw || /^(?:data:|#)/i.test(raw)) return
+    const recurso = raw.split(/[?#]/)[0]
+    if (!recurso) return
+    const rel = normalizarCaminhoRelativo(recurso.startsWith('/jogo/') ? recurso : posix.join(posix.dirname(origem), recurso))
+    const abs = join(bundleDir, rel)
+    if (!existsSync(abs) || !statSync(abs).isFile() || statSync(abs).size === 0) {
+      ausentes.push(rel)
+      falhas.push(`Recurso CSS local ausente em ${origem}: ${rel}`)
+    }
+  }
 
   // 1. index.html e referências HTML / CSS inline / entrada Vite
   const indexPath = join(bundleDir, 'index.html')
@@ -439,7 +450,7 @@ export function auditarBundleOffline(bundleDir, opts = {}) {
     }
 
     for (const styleMatch of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
-      checarCssSemExternos(styleMatch[1], 'index.html:<style>', referenciasExternas)
+      checarCssSemExternos(styleMatch[1], 'index.html:<style>', referenciasExternas, verificarLocalCss('index.html'))
       for (const fam of extrairFamiliasFonte(styleMatch[1])) familiasFonte.add(fam)
     }
   }
@@ -449,7 +460,7 @@ export function auditarBundleOffline(bundleDir, opts = {}) {
   for (const rel of todosArquivos) {
     if (rel.endsWith('.css')) {
       const css = readFileSync(join(bundleDir, rel), 'utf8')
-      checarCssSemExternos(css, rel, referenciasExternas)
+      checarCssSemExternos(css, rel, referenciasExternas, verificarLocalCss(rel))
       for (const fam of extrairFamiliasFonte(css)) familiasFonte.add(fam)
     }
   }
@@ -823,6 +834,7 @@ export function resumirManifestoBundle(manifesto) {
     plataforma: manifesto.plataforma,
     perfil: manifesto.perfil,
     origemPacoteLeve: manifesto.origemPacoteLeve,
+    ...(manifesto.pacoteLeve653 ? { pacoteLeve653: manifesto.pacoteLeve653 } : {}),
     cidades: manifesto.cidades,
     fontes: manifesto.fontes,
     auditoria: manifesto.auditoria,
@@ -964,6 +976,12 @@ export function empacotarApple({
     cidades: refs.cidades,
     auditoria: auditIos,
   })
+  manifestoIos.pacoteLeve653 = {
+    consumido: pacote653.encontrado,
+    modo: pacote653.modo,
+    parcial: pacote653.parcial,
+    fonte: pacote653.fonteRelativa,
+  }
   writeFileSync(join(macWebDir, 'apple-bundle-manifest.json'), JSON.stringify(manifestoMac, null, 2) + '\n')
   writeFileSync(join(iosWebDir, 'apple-bundle-manifest.json'), JSON.stringify(manifestoIos, null, 2) + '\n')
 

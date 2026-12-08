@@ -902,6 +902,10 @@ describe('regressões nativas #685', () => {
     expect(web).toContain('if navigationAction.targetFrame?.isMainFrame == true')
     expect(web).toContain('refreshBootstrapUserScript()')
     expect(readFileSync(join(APPLE_DIR, 'Shared/JogoIdiomasApp.swift'), 'utf8')).toContain('Window("Jogo de Idiomas", id: "jogo")')
+    const app = readFileSync(join(APPLE_DIR, 'Shared/JogoIdiomasApp.swift'), 'utf8')
+    expect(app.match(/\.ignoresSafeArea\(\)/g)).toHaveLength(1)
+    expect(app).toContain('paperBackground.ignoresSafeArea()')
+    expect(storage).not.toContain('fileManager.temporaryDirectory')
   })
   it.skipIf(process.platform !== 'darwin')('executa o Swift real: Range, HTTP, cancelamento, snapshot, escape e reabertura', () => {
     const dir = mkdtempSync(join(tmpdir(), 'apple-regression-'))

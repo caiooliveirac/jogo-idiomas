@@ -85,7 +85,7 @@ export function interpretarRange(header, size) {
  * - suporta Range: bytes=start-end -> 206 Partial Content (essencial para .mp3 em WKWebView/AVFoundation);
  * - devolve 503 {"erro":"offline"} imediato para /jogo/api/*.
  */
-async function criarServidorBundle(bundleDir) {
+export async function criarServidorBundle(bundleDir) {
   const stats = {
     totalRequisicoes: 0,
     apiOffline503: 0,
@@ -182,6 +182,11 @@ async function criarServidorBundle(bundleDir) {
   }
 }
 
+export function audioReproduzido(log, nomeArquivo) {
+  return log.erros.length === 0
+    && log.tentativas.some(a => a.src.endsWith('/' + nomeArquivo) && a.loaded && a.played && !a.error)
+}
+
 /** Host simulado, não implementação nativa. Usa o envelope v1 real e grava atomicamente. */
 export function aplicarMensagemBridge(msg, arquivoDisco) {
   if (!msg || msg.v !== 1 || !Number.isSafeInteger(msg.atualizadoEm) || msg.atualizadoEm < 0
@@ -190,7 +195,14 @@ export function aplicarMensagemBridge(msg, arquivoDisco) {
   if (!entradas.length || entradas.some(([k, v]) => !CHAVES_DADOS_LOCAIS.includes(k)
     || !valorValido(k, v) || Buffer.byteLength(v) > 2 * 1024 * 1024)) return false
   if (Buffer.byteLength(JSON.stringify(msg)) > 4 * 1024 * 1024) return false
-  const anterior = existsSync(arquivoDisco) ? JSON.parse(readFileSync(arquivoDisco, 'utf8')) : null
+  let anterior = null
+  if (existsSync(arquivoDisco)) {
+    try { anterior = JSON.parse(readFileSync(arquivoDisco, 'utf8')) } catch { return false }
+    if (anterior?.v !== 1 || !Number.isSafeInteger(anterior.atualizadoEm) || anterior.atualizadoEm < 0
+      || !anterior.chaves || typeof anterior.chaves !== 'object' || Array.isArray(anterior.chaves)) return false
+    anterior.chaves = Object.fromEntries(Object.entries(anterior.chaves).filter(([k, v]) =>
+      CHAVES_DADOS_LOCAIS.includes(k) && valorValido(k, v) && Buffer.byteLength(v) <= 2 * 1024 * 1024))
+  }
   if (anterior && msg.atualizadoEm < anterior.atualizadoEm) return false
   const estado = { v: 1, atualizadoEm: msg.atualizadoEm, chaves: { ...anterior?.chaves, ...msg.chaves } }
   const data = JSON.stringify(estado)
@@ -576,8 +588,7 @@ async function validarPerfil(browser, spec) {
         && Boolean(textoDialogo?.includes('Frau Hug'))
         && hugComBytes
         && range206Ok
-        && audioLog.tentativas.some(a => a.src.endsWith('/hug-zjgggl.mp3') && a.loaded && a.played)
-        && audioLog.erros.length === 0,
+        && audioReproduzido(audioLog, 'hug-zjgggl.mp3'),
       manifestoVozStatus: srv.stats.vozManifestStatus,
       dialogoFrauHugAberto: Boolean(textoDialogo?.includes('Frau Hug')),
       requisicoesMp3Hug: hugServido,

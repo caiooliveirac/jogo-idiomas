@@ -179,6 +179,15 @@ describe('regressões da auditoria Apple #685', () => {
     hidratarDadosLocais(novo, atraso)
     expect(novo.getItem('jogo-idiomas:estiloAndar')).toBe('3')
   })
+  it('hidrata a marca mesmo quando os valores já são idênticos (relógio voltou ou marca foi perdida)', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(1000)
+    const st = armazenamento({ 'jogo-idiomas:estiloAndar': '2' })
+    const res = hidratarDadosLocais(st, snap({ 'jogo-idiomas:estiloAndar': '2' }, 3000))
+    expect(res.restauradas).toEqual([])
+    gravarDadoLocal(st, 'jogo-idiomas:estiloAndar', '3')
+    expect(montarSnapshot(st).atualizadoEm).toBe(3001)
+  })
   it('timestamp inválido ou valores JSON sem estrutura não entram no espelho', () => {
     const st = armazenamento({ 'freiburg-memoria-v1': memoria(5) })
     for (const atualizadoEm of [NaN, Infinity, -1, 1.5, Number.MAX_SAFE_INTEGER + 1, '2000']) {

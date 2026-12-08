@@ -110,6 +110,12 @@ struct AppleRegression {
         }
         let reopened = GameStorageBridge(storageDirectory: storage)
         precondition(reopened.loadInitialData()?["chaves"] as? [String: String] == expected)
+        var antiga = expected
+        antiga["jogo-idiomas:camadas"] = "{}"
+        try JSONSerialization.data(withJSONObject: message(101, antiga)).write(to: bridge.fileURL, options: .atomic)
+        let recuperada = reopened.loadInitialData()?["chaves"] as? [String: String]
+        precondition(recuperada?["freiburg-memoria-v1"] == expected["freiburg-memoria-v1"])
+        precondition(recuperada?["jogo-idiomas:camadas"] == nil)
 
         let unsafe = "</script> \" \\ & \u{2028}\u{2029}"
         let escaped = GameStorageBridge.serializeForJavaScript(["fala": unsafe])!
