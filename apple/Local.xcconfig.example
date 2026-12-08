@@ -1,4 +1,10 @@
 // Copie este arquivo para apple/Local.xcconfig (nunca commite Local.xcconfig).
-// Preencha apenas localmente se precisar sobrescrever o Team ID ou o prefixo de Bundle ID.
+// Preencha apenas localmente se precisar sobrescrever o Team ID, o prefixo de Bundle ID
+// ou informar o Service Token do Cloudflare Access para sincronizar a conta no app.
 DEVELOPMENT_TEAM =
 BUNDLE_ID_PREFIX = br.com.mnrs.idiomas.jogo
+
+// Opcionais: Service Token do Cloudflare Access (lido apenas pelo código nativo Swift).
+// Nunca commite valores reais nem copie estes segredos para fora de apple/Local.xcconfig.
+JOGO_ACCESS_CLIENT_ID =
+JOGO_ACCESS_CLIENT_SECRET =

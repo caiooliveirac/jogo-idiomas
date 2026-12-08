@@ -594,6 +594,8 @@ describe('Configurações XML (Info.plist, Entitlements, xcconfig e Assets.xcass
     expect(mac.JOGO_PLATFORM).toBe('macos')
     expect(mac.JOGO_PROFILE).toBe('desktop')
     expect(String(mac.JOGO_CLOUD_API_BASE)).toMatch(/^https:\/\//)
+    expect(mac.JOGO_ACCESS_CLIENT_ID).toBe('$(JOGO_ACCESS_CLIENT_ID)')
+    expect(mac.JOGO_ACCESS_CLIENT_SECRET).toBe('$(JOGO_ACCESS_CLIENT_SECRET)')
     expect(String(mac.NSMicrophoneUsageDescription).length).toBeGreaterThan(10)
     expect(String(mac.NSSpeechRecognitionUsageDescription).length).toBeGreaterThan(10)
     expect(macRaw).not.toContain('NSAllowsArbitraryLoads')
@@ -605,6 +607,8 @@ describe('Configurações XML (Info.plist, Entitlements, xcconfig e Assets.xcass
     expect(ios.JOGO_PLATFORM).toBe('ios')
     expect(ios.JOGO_PROFILE).toBe('leve')
     expect(String(ios.JOGO_CLOUD_API_BASE)).toMatch(/^https:\/\//)
+    expect(ios.JOGO_ACCESS_CLIENT_ID).toBe('$(JOGO_ACCESS_CLIENT_ID)')
+    expect(ios.JOGO_ACCESS_CLIENT_SECRET).toBe('$(JOGO_ACCESS_CLIENT_SECRET)')
     expect(String(ios.NSMicrophoneUsageDescription).length).toBeGreaterThan(10)
     expect(String(ios.NSSpeechRecognitionUsageDescription).length).toBeGreaterThan(10)
     expect(ios.UILaunchScreen).toEqual({ UIColorName: 'LaunchBackground' })
@@ -651,10 +655,18 @@ describe('Configurações XML (Info.plist, Entitlements, xcconfig e Assets.xcass
     expect(baseCfg).toContain('#include? "Local.xcconfig"')
     expect(baseCfg).toMatch(/^BUNDLE_ID_PREFIX\s*=\s*br\.com\.mnrs\.idiomas\.jogo$/m)
     expect(baseCfg).toMatch(/^DEVELOPMENT_TEAM\s*=\s*$/m)
+    expect(baseCfg).toMatch(/^JOGO_ACCESS_CLIENT_ID\s*=\s*$/m)
+    expect(baseCfg).toMatch(/^JOGO_ACCESS_CLIENT_SECRET\s*=\s*$/m)
+    const includeIdx = baseCfg.indexOf('#include? "Local.xcconfig"')
+    expect(baseCfg.indexOf('JOGO_ACCESS_CLIENT_ID =')).toBeLessThan(includeIdx)
+    expect(baseCfg.indexOf('JOGO_ACCESS_CLIENT_SECRET =')).toBeLessThan(includeIdx)
 
     const exampleCfg = readFileSync(join(APPLE_DIR, 'Local.xcconfig.example'), 'utf8')
     expect(exampleCfg).toMatch(/^DEVELOPMENT_TEAM\s*=\s*$/m)
     expect(exampleCfg).toMatch(/^BUNDLE_ID_PREFIX\s*=\s*br\.com\.mnrs\.idiomas\.jogo$/m)
+    expect(exampleCfg).toMatch(/^JOGO_ACCESS_CLIENT_ID\s*=\s*$/m)
+    expect(exampleCfg).toMatch(/^JOGO_ACCESS_CLIENT_SECRET\s*=\s*$/m)
+    expect(exampleCfg.toLowerCase()).toContain('nunca commite')
 
     expect(existsSync(join(APPLE_DIR, 'Local.xcconfig'))).toBe(false)
 
@@ -708,8 +720,12 @@ describe('Configurações XML (Info.plist, Entitlements, xcconfig e Assets.xcass
 
 describe('Validação estática dos fontes Swift e contrato com o jogo web', () => {
   it('mantém delimitadores e diretivas #if/#endif balanceados em todos os arquivos Swift', () => {
-    for (const nome of ARQUIVOS_SWIFT_COMPARTILHADOS) {
-      const codigo = readFileSync(join(APPLE_DIR, 'Shared', nome), 'utf8')
+    const arquivosSwift = [
+      ...ARQUIVOS_SWIFT_COMPARTILHADOS.map(nome => join('Shared', nome)),
+      'Tests/AppleRegression.swift',
+    ]
+    for (const rel of arquivosSwift) {
+      const codigo = readFileSync(join(APPLE_DIR, rel), 'utf8')
       const limpo = removerComentariosEStringsSwift(codigo)
 
       const pilha: string[] = []
@@ -717,14 +733,14 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
       for (const ch of limpo) {
         if (ch === '(' || ch === '{' || ch === '[') pilha.push(ch)
         else if (ch === ')' || ch === '}' || ch === ']') {
-          expect(pilha.pop(), `delimitador desbalanceado "${ch}" em ${nome}`).toBe(pares[ch])
+          expect(pilha.pop(), `delimitador desbalanceado "${ch}" em ${rel}`).toBe(pares[ch])
         }
       }
-      expect(pilha, `delimitadores abertos sem fechar em ${nome}`).toEqual([])
+      expect(pilha, `delimitadores abertos sem fechar em ${rel}`).toEqual([])
 
       const ifs = (codigo.match(/^\s*#if\b/gm) ?? []).length
       const endifs = (codigo.match(/^\s*#endif\b/gm) ?? []).length
-      expect(ifs, `#if/#endif desbalanceados em ${nome}`).toBe(endifs)
+      expect(ifs, `#if/#endif desbalanceados em ${rel}`).toBe(endifs)
     }
   })
 
@@ -927,7 +943,66 @@ describe('Validação estática dos fontes Swift e contrato com o jogo web', () 
       expect(conteudo, `DEVELOPMENT_TEAM real encontrado em apple/${rel}`).not.toMatch(
         /^\s*DEVELOPMENT_TEAM\s*=\s*["']?[A-Z0-9]{6,}["']?\s*;?\s*$/m
       )
+      expect(conteudo, `JOGO_ACCESS_CLIENT_ID literal encontrado em apple/${rel}`).not.toMatch(
+        /^[ \t]*JOGO_ACCESS_CLIENT_ID[ \t]*=[ \t]*[^\s$#]+/m
+      )
+      expect(conteudo, `JOGO_ACCESS_CLIENT_SECRET literal encontrado em apple/${rel}`).not.toMatch(
+        /^[ \t]*JOGO_ACCESS_CLIENT_SECRET[ \t]*=[ \t]*[^\s$#]+/m
+      )
     }
+  })
+
+  it('configura Service Token do Cloudflare Access somente na camada nativa Swift, sem expor ao JS e disparando jogo:app-ativo', () => {
+    const bridgeSrc = readFileSync(join(APPLE_DIR, 'Shared/GameStorageBridge.swift'), 'utf8')
+    const schemeSrc = readFileSync(join(APPLE_DIR, 'Shared/GameSchemeHandler.swift'), 'utf8')
+    const webViewSrc = readFileSync(join(APPLE_DIR, 'Shared/GameWebView.swift'), 'utf8')
+    const appSrc = readFileSync(join(APPLE_DIR, 'Shared/JogoIdiomasApp.swift'), 'utf8')
+    const regSrc = readFileSync(join(APPLE_DIR, 'Tests/AppleRegression.swift'), 'utf8')
+
+    // GameAppConfig lê credenciais opcionais e ignora placeholders $(...)
+    expect(bridgeSrc).toContain('let accessClientId: String?')
+    expect(bridgeSrc).toContain('let accessClientSecret: String?')
+    expect(bridgeSrc).toContain('info["JOGO_ACCESS_CLIENT_ID"]')
+    expect(bridgeSrc).toContain('info["JOGO_ACCESS_CLIENT_SECRET"]')
+    expect(bridgeSrc).toContain('!trimmed.contains("$(")')
+
+    // makeBootstrapUserScript() / window.__JOGO_APP__ nunca expõe credenciais do Access
+    const bootstrapMatch = bridgeSrc.match(/func makeBootstrapUserScript\(\)[\s\S]*?return WKUserScript\(/)
+    expect(bootstrapMatch).not.toBeNull()
+    const bootstrapBody = removerComentariosEStringsSwift(bootstrapMatch![0])
+    expect(bootstrapBody).not.toContain('accessClientId')
+    expect(bootstrapBody).not.toContain('accessClientSecret')
+    expect(bootstrapMatch![0]).not.toContain('"accessClientId"')
+    expect(bootstrapMatch![0]).not.toContain('"accessClientSecret"')
+    expect(bootstrapMatch![0]).not.toContain('CF-Access')
+
+    // GameSchemeHandler: headers bloqueados da página, injeção segura só para cloudAPIBaseURL HTTPS, cookies e URLSessionConfiguration injetável
+    expect(schemeSrc).toContain('"cf-access-client-id"')
+    expect(schemeSrc).toContain('"cf-access-client-secret"')
+    expect(schemeSrc).toContain('"cf-access-jwt-assertion"')
+    expect(schemeSrc).toContain('urlSessionConfiguration: URLSessionConfiguration? = nil')
+    expect(schemeSrc).toContain('"CF-Access-Client-Id"')
+    expect(schemeSrc).toContain('"CF-Access-Client-Secret"')
+    expect(schemeSrc).toContain('matchesCloudAPIBase(targetURL)')
+    expect(schemeSrc).toContain('HTTPCookie.cookies(withResponseHeaderFields:')
+    expect(schemeSrc).toContain('HTTPCookie.requestHeaderFields(with:')
+
+    // GameWebView e JogoIdiomasApp: passam credenciais ao handler e notificam retorno ao primeiro plano
+    expect(webViewSrc).toContain('accessClientId: appConfig.accessClientId')
+    expect(webViewSrc).toContain('accessClientSecret: appConfig.accessClientSecret')
+    expect(webViewSrc).toContain('func notifyAppActive()')
+    expect(webViewSrc).toContain("window.dispatchEvent(new CustomEvent('jogo:app-ativo'))")
+    expect(appSrc).toContain('controller?.notifyAppActive()')
+    expect((appSrc.match(/controller\.notifyAppActive\(\)/g) ?? []).length).toBeGreaterThanOrEqual(2)
+
+    // AppleRegression.swift cobre URLProtocol, Service Token, cookie jogo_sessao, recusa de 302 e bootstrap sem segredos
+    expect(regSrc).toContain('URLProtocol')
+    expect(regSrc).toContain('CF-Access-Client-Id')
+    expect(regSrc).toContain('CF-Access-Client-Secret')
+    expect(regSrc).toContain('jogo_sessao=')
+    expect(regSrc).toContain('statusCode: 302')
+    expect(regSrc).toContain('wasRedirectedTo:')
+    expect(regSrc).toContain('makeBootstrapUserScript()')
   })
 })
 

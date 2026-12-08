@@ -12,6 +12,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidBecomeActive(_ notification: Notification) {
         controller?.focusWebView()
+        controller?.notifyAppActive()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -56,6 +57,7 @@ struct JogoIdiomasApp: App {
                         controller.flushLocalData()
                     case .active:
                         controller.focusWebView()
+                        controller.notifyAppActive()
                     @unknown default:
                         break
                     }
@@ -81,6 +83,7 @@ struct JogoIdiomasApp: App {
                     controller.flushLocalData()
                 case .active:
                     controller.configureAudioSession()
+                    controller.notifyAppActive()
                 @unknown default:
                     break
                 }

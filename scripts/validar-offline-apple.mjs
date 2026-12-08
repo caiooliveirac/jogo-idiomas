@@ -79,23 +79,119 @@ export function interpretarRange(header, size) {
   return n < size && n <= last ? { start: n, end: last } : false
 }
 
+const CABECALHOS_REQ_IGNORADOS = new Set([
+  'host',
+  'origin',
+  'referer',
+  'connection',
+  'content-length',
+  'cookie',
+  'accept-encoding',
+  'transfer-encoding',
+  'keep-alive',
+  'proxy-connection',
+  'cf-access-client-id',
+  'cf-access-client-secret',
+  'cf-access-jwt-assertion',
+])
+
+const CABECALHOS_RESP_IGNORADOS = new Set([
+  'content-encoding',
+  'transfer-encoding',
+  'connection',
+  'keep-alive',
+  'set-cookie',
+  'content-length',
+])
+
+function normalizarCredencialAccess(valor) {
+  if (typeof valor !== 'string') return null
+  const limpo = valor.trim()
+  if (!limpo || limpo.includes('\r') || limpo.includes('\n') || limpo.includes('$(') || limpo.includes('${')) {
+    return null
+  }
+  return limpo
+}
+
+function lerCorpoLimitado(req, limiteBytes = 1024 * 1024) {
+  return new Promise((resolveBody, rejectBody) => {
+    const pedacos = []
+    let total = 0
+    req.on('data', chunk => {
+      total += chunk.length
+      if (total > limiteBytes) {
+        rejectBody(Object.assign(new Error('Corpo muito grande'), { statusCode: 413 }))
+        req.destroy()
+        return
+      }
+      pedacos.push(chunk)
+    })
+    req.on('end', () => resolveBody(Buffer.concat(pedacos)))
+    req.on('error', rejectBody)
+  })
+}
+
+function guardarSetCookies(jar, setCookies) {
+  for (const linha of setCookies) {
+    const partes = linha.split(';').map(p => p.trim()).filter(Boolean)
+    if (!partes.length) continue
+    const eq = partes[0].indexOf('=')
+    if (eq <= 0) continue
+    const nome = partes[0].slice(0, eq).trim()
+    const valor = partes[0].slice(eq + 1).trim()
+    let path = '/'
+    for (const atr of partes.slice(1)) {
+      const m = /^path=(.+)$/i.exec(atr)
+      if (m) path = m[1].trim() || '/'
+    }
+    jar.set(nome, { valor, path })
+  }
+}
+
+function montarCabecalhoCookie(jar, pathname) {
+  const pares = []
+  for (const [nome, info] of jar) {
+    if (pathname === info.path || pathname.startsWith(info.path.endsWith('/') ? info.path : info.path + '/') || info.path === '/') {
+      pares.push(`${nome}=${info.valor}`)
+    }
+  }
+  return pares.join('; ')
+}
+
 /**
  * Servidor HTTP local fiel ao GameSchemeHandler.swift:
  * - serve apenas arquivos do bundle empacotado sob /jogo/;
  * - suporta Range: bytes=start-end -> 206 Partial Content (essencial para .mp3 em WKWebView/AVFoundation);
- * - devolve 503 {"erro":"offline"} imediato para /jogo/api/*.
+ * - devolve 503 {"erro":"offline"} imediato para /jogo/api/* sem nuvem configurada, ou repassa para
+ *   `opcoes.cloudApiBase` anexando Service Token, preservando cookies de sessão e bloqueando 3xx -> 503.
  */
-export async function criarServidorBundle(bundleDir) {
+export async function criarServidorBundle(bundleDir, opcoes = {}) {
   const stats = {
     totalRequisicoes: 0,
     apiOffline503: 0,
+    apiRepassadas: 0,
     apiRotas: [],
     vozManifestStatus: null,
     audiosServidos: [],
     status404: [],
   }
 
-  const server = createServer((req, res) => {
+  const cloudBase = opcoes.cloudApiBase ? new URL(opcoes.cloudApiBase) : null
+  const cloudBasePath = cloudBase ? cloudBase.pathname.replace(/\/$/, '') : ''
+  const accessClientId = normalizarCredencialAccess(opcoes.accessClientId)
+  const accessClientSecret = normalizarCredencialAccess(opcoes.accessClientSecret)
+  const cookiesSessao = new Map()
+
+  const responderApiOffline = res => {
+    stats.apiOffline503++
+    res.writeHead(503, {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+    })
+    res.end('{"erro":"offline"}')
+  }
+
+  const server = createServer(async (req, res) => {
     stats.totalRequisicoes++
     const url = new URL(req.url ?? '/', 'http://127.0.0.1')
     const pathname = url.pathname
@@ -105,13 +201,63 @@ export async function criarServidorBundle(bundleDir) {
       return res.end()
     }
     if (pathname === '/jogo/api' || pathname.startsWith('/jogo/api/')) {
-      stats.apiOffline503++
       stats.apiRotas.push(`${req.method ?? 'GET'} ${pathname}`)
-      res.writeHead(503, {
-        'content-type': 'application/json; charset=utf-8',
-        'cache-control': 'no-store',
-      })
-      return res.end('{"erro":"offline"}')
+      if (!cloudBase) return responderApiOffline(res)
+
+      const sufixo = pathname.slice('/jogo/api'.length)
+      const destino = new URL(cloudBase.origin + cloudBasePath + sufixo + url.search)
+      const mesmoDestino = destino.origin === cloudBase.origin
+        && (cloudBasePath === '' || destino.pathname === cloudBasePath || destino.pathname.startsWith(cloudBasePath + '/'))
+      if (!mesmoDestino) return responderApiOffline(res)
+
+      const metodo = (req.method ?? 'GET').toUpperCase()
+      const headers = {}
+      for (const [k, v] of Object.entries(req.headers)) {
+        if (v === undefined || CABECALHOS_REQ_IGNORADOS.has(k.toLowerCase())) continue
+        headers[k] = Array.isArray(v) ? v.join(', ') : v
+      }
+      const cookieHeader = montarCabecalhoCookie(cookiesSessao, destino.pathname)
+      if (cookieHeader) headers.cookie = cookieHeader
+      if (accessClientId && accessClientSecret) {
+        headers['CF-Access-Client-Id'] = accessClientId
+        headers['CF-Access-Client-Secret'] = accessClientSecret
+      }
+
+      let body
+      if (metodo !== 'GET' && metodo !== 'HEAD') {
+        try {
+          const raw = await lerCorpoLimitado(req)
+          if (raw.length > 0) body = raw
+        } catch (err) {
+          res.writeHead(err?.statusCode === 413 ? 413 : 400, { 'content-type': 'text/plain; charset=utf-8' })
+          return res.end('Corpo invalido')
+        }
+      }
+
+      try {
+        const upstream = await fetch(destino, { method: metodo, headers, body, redirect: 'manual' })
+        if (upstream.status >= 300 && upstream.status < 400) {
+          return responderApiOffline(res)
+        }
+        const setCookies = typeof upstream.headers.getSetCookie === 'function'
+          ? upstream.headers.getSetCookie()
+          : (upstream.headers.get('set-cookie') ? [upstream.headers.get('set-cookie')] : [])
+        guardarSetCookies(cookiesSessao, setCookies)
+
+        const respBuf = Buffer.from(await upstream.arrayBuffer())
+        const respHeaders = {}
+        upstream.headers.forEach((value, key) => {
+          if (!CABECALHOS_RESP_IGNORADOS.has(key.toLowerCase())) respHeaders[key] = value
+        })
+        respHeaders['content-length'] = String(respBuf.length)
+        if (!respHeaders['cache-control']) respHeaders['cache-control'] = 'no-store'
+
+        stats.apiRepassadas++
+        res.writeHead(upstream.status, respHeaders)
+        return res.end(respBuf)
+      } catch {
+        return responderApiOffline(res)
+      }
     }
     if (!pathname.startsWith('/jogo/')) {
       res.writeHead(404)
