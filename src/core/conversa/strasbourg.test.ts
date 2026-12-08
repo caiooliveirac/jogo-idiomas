@@ -67,7 +67,7 @@ describe('Strasbourg: fichas canônicas', () => {
     expect(F.lucie.jeitoDeFalar).toMatch(/tu/)
     for (const id of ['roux', 'bastien', 'odile', 'colette'] as const) expect(F[id].jeitoDeFalar, id).toMatch(/vous sempre/)
     expect(F.etienne.jeitoDeFalar).toMatch(/tu sempre/)
-    for (const [k, falas] of Object.entries(F.etienne.local)) {
+    for (const [k, falas] of Object.entries(F.etienne.local) as [string, { orig: string }[]][]) {
       const txt = falas.map(x => x.orig).join(' ')
       expect(txt, `etienne.${k}`).toMatch(/(?<!\p{L})(tu|toi|te|t’|t'|tes|ton|ta)(?!\p{L})/iu)
       expect(txt, `etienne.${k}`).not.toMatch(/(?<!\p{L})(vous|votre|vos)(?!\p{L})/iu)
