@@ -25,7 +25,7 @@ export const ROUX: Ficha = {
   fatos: [
     'É a dona da Boulangerie Roux, na praça da catedral; foi a mãe dela quem abriu a padaria, há mais de trinta anos, e com ela aprendeu o ofício e o nome de cada freguês.',
     'Começa a trabalhar às quatro da manhã, quando a cidade ainda dorme; às seis tudo já está pronto.',
-    'A lousa da padaria anuncia: ouvert de 7 h à 19 h, fermé le lundi; em dezembro, bredele de Noël a partir do dia 1º.',
+    'A lousa da padaria anuncia: ouvert de 6 h à 19 h, fermé le lundi; em dezembro, bredele de Noël a partir do dia 1º.',
     'Um croissant custa 1,20 €, um pão (pain de campagne) 1,50 € e um café crème 1,80 €; o preço do pão é sempre o mesmo, menos de dois euros, até no domingo.',
     'A vitrine mostra croissants, pains au chocolat e o kougelhopf, o bolo da Alsácia assado na forma de barro canelada.',
     'Separa todo dia uma baguette bem assada (bien cuite) para o Henri, o bouquiniste.',
