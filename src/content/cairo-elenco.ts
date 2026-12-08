@@ -65,4 +65,66 @@ export const elencoCairo = {
       intervaloCumprimento: 40,
     },
   },
+  // Cairo (#628): o 9º morador com corpo do acervo (meta final 10). base_m (homem adulto, ~1,76 m), corpo já rigado
+  // e conferido (laobai/bastien), zero .glb novo. O Omar fica na calçada oeste do Suq al-Sagha, logo após o arco
+  // sul: observa quem vem da estação, mão na cintura, acena para passageiros, conversa aberto.
+  omar: {
+    modelo: 'base_m',
+    jeito: 'ereto',
+    altura: 1.76,
+    clipes: ['anim/heroi', 'anim/homem', 'anim/variacoes', 'anim/acoes'],
+    gestos: {
+      ocioso: ['Idle_02', 'Idle_3', 'Idle_7'],
+      olhar: ['Short_Breathe_and_Look_Around', 'Long_Breathe_and_Look_Around'],
+      cintura: ['Hand_on_Hip_Gesture'],
+      acenar: ['Big_Wave_Hello'],
+      andar: ['Casual_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 6], peso: 3 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'cintura', dur: [3, 5], peso: 2 },
+        { gesto: 'acenar', dur: [2, 3], peso: 1 },
+      ],
+      conversa: ['falar', 'ouvir', 'concordar', 'falar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 5,
+      intervaloCumprimento: 30,
+    },
+  },
+  // Cairo (#628): a 10ª moradora com corpo do acervo (fecha a meta 10/10, 5 homens e 5 mulheres). fig_turista (mulher
+  // adulta, ~1,62 m), corpo já rigado e conferido (mei/xiaoyun/marguerite), zero .glb novo. A Amira fica na calçada
+  // norte do Largo do Khan, diante do ateliê de lanternas: olha a praça, arruma peças, acena e conversa aberta.
+  amira: {
+    modelo: 'fig_turista',
+    altura: 1.62,
+    clipes: ['anim/mulher'],
+    gestos: {
+      ocioso: ['Idle_6', 'Idle_02'],
+      olhar: ['Long_Breathe_and_Look_Around'],
+      pegar: ['Female_Stand_Pick_Fruit_Basket'],
+      andar: ['Walking_Woman', 'Quick_Walk'],
+      concordar: ['Agree_Gesture'],
+      ouvir: ['Listening_Gesture'],
+      falar: ['Talk_with_Hands_Open', 'Stand_and_Chat'],
+      acenar: ['Wave_One_Hand'],
+    },
+    perfil: {
+      ocioso: [
+        { gesto: 'olhar', dur: [3, 6], peso: 3 },
+        { gesto: 'ocioso', dur: [4, 7], peso: 2 },
+        { gesto: 'pegar', dur: [3, 5], peso: 2 },
+      ],
+      conversa: ['ouvir', 'falar', 'ouvir', 'concordar'],
+      cumprimento: ['acenar'],
+      andar: ['andar'],
+      raioNotar: 4,
+      intervaloCumprimento: 30,
+    },
+  },
 } satisfies Record<string, Papel>

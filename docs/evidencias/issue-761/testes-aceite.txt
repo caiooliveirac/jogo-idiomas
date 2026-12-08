@@ -1,0 +1,13 @@
+Comando: VOZ_E2E_RELATORIO=$PWD/docs/evidencias/issue-761/metricas-simulacao.json npx vitest run server/voz-e2e.test.ts server/voz-api.test.ts server/vozes-catalogo.test.ts src/core/conversa/voz-interrupcao.test.ts src/ui/voz-sessao.test.ts
+Saída: 0
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  5 passed (5)
+      Tests  62 passed (62)
+   Start at  16:17:47
+   Duration  3.87s (tests 69%, import 26%, transform 4%, worker 1%)
+
+    Isolate  5 workers spawned · ~142ms startup each (spawn + environment, per file)
+             at least ~569ms faster with isolate: false — reuses workers across files instead of one per file

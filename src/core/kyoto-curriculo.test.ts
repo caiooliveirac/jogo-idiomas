@@ -15,8 +15,8 @@ describe('japonês na conversa livre de Kyoto (#476)', () => {
       expect(it?.formas, lema).toContain(lema)
     }
     expect(validarCurriculo(CURRICULOS.ja)).toEqual([])
-    // os 35 itens lex anteriores (25 originais + 10 das lições 13/14) e as 36 lições do Irodori seguem intactos
-    expect(CURRICULOS.ja.itens.filter(i => i.id.startsWith('ja.lex.')).length).toBe(46)
+    // O repertório anterior é um piso: fios posteriores acrescentam itens sem substituir o acervo.
+    expect(CURRICULOS.ja.itens.filter(i => i.id.startsWith('ja.lex.')).length).toBeGreaterThanOrEqual(46)
     expect(licoesDe(CURRICULOS.ja).filter(l => l.fonte.startsWith('irodori')).length).toBe(36)
     expect(itemCurriculo('ja.lex.こんにちは')?.fontes[0].fonte).toBe('irodori-a1')
     expect(itemCurriculo('ja.lex.かんな')?.fontes[0].fonte).toBe('jogo-kyoto')

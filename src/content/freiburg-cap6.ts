@@ -71,7 +71,7 @@ const cafe = (n: Level): N => ({
       reply: [{ who: 'nico', de: 'Bitte schön! Bis morgen!', pt: 'Aqui está! Até amanhã!' }] },
     { de: 'Ohne Milch, bitte.', pt: 'Sem leite, por favor.', ok: true, cost: 150, producoes: ['Einen Kaffee ohne Milch.', 'Schwarz, bitte.'], effect: 'fechar', reward: { item: 'kaffee' },
       reply: [{ who: 'nico', de: 'Schwarz, wie Joris! Bis morgen!', pt: 'Preto, como o Joris! Até amanhã!' }] },
-    { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', ok: true, next: 'nico_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
+    { de: 'Heute ohne Hilfe!', pt: 'Hoje sem ajuda!', if: '!rev:kette', ok: true, next: 'nico_ohne', producoes: ['Ohne Hilfe, bitte.', 'Heute ohne Hilfe, bitte.'] },
     { de: 'Heute nicht, danke.', pt: 'Hoje não, obrigado.', ok: true, producoes: ['Nein, danke.'], effect: 'fechar', reply: [{ who: 'nico', de: 'Okay! Bis morgen!', pt: 'Tá! Até amanhã!' }] },
   ],
 })

@@ -57,7 +57,17 @@ export const AMBIENT_GAP = 35
 export const CATCH_RADIUS = 2.0
 
 export interface Boat { id: number; s: number; pos: Vec; dir: Vec; moving: boolean; decoy: boolean; checked?: boolean; owner?: string }
-export interface Bubble { line: Line; until: number; at: Vec }
+export interface Bubble { line: Line; lines?: Line[]; until: number; at: Vec }
+
+/** Falas exibidas em um balão (compatível com balões simples que só preenchem `line`). */
+export function bubbleLines(b: Bubble | null | undefined): Line[] {
+  if (!b) return []
+  return b.lines?.length ? b.lines : [b.line]
+}
+
+function duracaoBalao(lines: readonly Line[]): number {
+  return 4 + Math.max(0, lines.length - 1) * 3
+}
 
 export interface Race { mine: Boat; hers: Boat; herWait: number; stuck: boolean; cleared: number[]; herCleared: number[]; start: number }
 
@@ -772,7 +782,9 @@ export function recordDialogCluesInDiary(g: Game, choice: Choice, npcId: string 
   const clues = new Set<string>()
   for (const f of [...(choice.set ?? []), ...(choice.consequences?.setFlags ?? [])]) if (f.startsWith('pista:')) clues.add(f)
   for (const c of choice.consequences?.clues ?? []) clues.add(c.startsWith('pista:') ? c : `pista:${c}`)
-  for (const id of clues) recordClue(g, id, npcId, choice.reply?.[0]?.pt ?? choice.pt)
+  const replyPt = (choice.reply ?? []).filter(l => has(g.state, l.if)).map(l => l.pt).filter(Boolean).join(' ')
+  const detail = replyPt || choice.pt
+  for (const id of clues) recordClue(g, id, npcId, detail)
   expandClueAliases(g.city, g.state.flags)
 }
 
@@ -1023,10 +1035,11 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   const near = s.talking ?? ativs(g)[0]?.def.npcId ?? ''
   const focused = s.activeNpcFocus === near
   closeDialog(g, near)
-  if (choice.reply?.length) {
-    s.bubble = { line: choice.reply[0], until: s.t + 4, at: npcPos(g, near) }
-    noteHeard(s.lex, g.city.lexicon, [choice.reply[0]], s.t)
-    recordWordsFromLines(g, [choice.reply[0]], ch ? 'desafio' : 'dialogo', `${s.level} ${nodeId ?? 'dialogo'}`)
+  const reply = (choice.reply ?? []).filter(l => has(s, l.if))
+  if (reply.length) {
+    s.bubble = { line: reply[0], lines: reply, until: s.t + duracaoBalao(reply), at: npcPos(g, near) }
+    noteHeard(s.lex, g.city.lexicon, reply, s.t)
+    recordWordsFromLines(g, reply, ch ? 'desafio' : 'dialogo', `${s.level} ${nodeId ?? 'dialogo'}`)
   }
   const comercio = comercioDoEfeito(g.city, choice.effect)
   if (comercio) {

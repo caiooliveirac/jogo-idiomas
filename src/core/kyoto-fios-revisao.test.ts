@@ -66,7 +66,7 @@ const passos = (g: Game) => { for (let i = 0; i < 5; i++) step(g, 1 / 30) }
 const certaDe = (d: DialogNode) => d.choices.find(c => c.ok && !c.info)!
 const certa = (g: Game) => { choose(g, visibleChoices(g).find(c => c.ok && !c.info)!); passos(g) }
 const tem = (g: Game) => (c?: Parameters<typeof has>[1]) => has(g.state, c)
-const caderno = (g: Game) => new Map(lerCaderno(kyoto.fios!, tem(g)).map(f => [f.id, f]))
+const caderno = (g: Game) => new Map(lerCaderno(kyoto.fios!.filter(f => f.id === 'kara' || f.id === 'matsuri'), tem(g)).map(f => [f.id, f]))
 const cap = (g: Game, id: string) => capituloAtual(g.state, NPC(id))?.node ?? null
 function fazer(g: Game, npc: string, node: string) {
   chegar(g, NPC(npc).at)
@@ -356,7 +356,7 @@ describe('revisão #533: integridade de Kyoto', () => {
       expect(novos.map(c => [c.node, c.if]), id).toEqual([[capNode, se]])
     }
     for (const n of kyoto.npcs) if (!FIOS.includes(n.id)) expect((n.capitulos ?? []).some(c => /_(kara|matsuri)$/.test(c.node)), n.id).toBe(false)
-    expect(kyoto.fios!.map(f => f.id)).toEqual(['kara', 'matsuri'])
+    expect(kyoto.fios!.map(f => f.id)).toEqual(['kara', 'matsuri', 'michi', 'shiki'])
   })
 
   it('interior chaya-tanaka intacto e nenhum morador dos fios mora num interior', () => {
@@ -385,9 +385,9 @@ describe('revisão #533: integridade de Kyoto', () => {
     expect(s.flags.some(f => f.startsWith('kara:') || f.startsWith('matsuri:'))).toBe(false)
   })
 
-  it('metas: missoes = 2 (e os outros eixos de moradores como antes)', () => {
+  it('metas: missoes = 4 (e os outros eixos de moradores como antes)', () => {
     const m = medir(kyotoMapa, kyoto, Object.keys(FICHAS.kyoto ?? {}).length)
-    expect(m.missoes).toBe(2)
+    expect(m.missoes).toBe(4)
     expect(m.npcs).toBe(18)
     expect(m.conversa).toBe(6)
     expect(m.interiores).toBe(1)
