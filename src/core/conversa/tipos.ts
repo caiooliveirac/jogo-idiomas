@@ -292,6 +292,8 @@ export interface PedidoTurno {
   enredo?: string
   /** Objetivos (`can`) que a cidade declara para este morador (`npcs[].curriculo`). */
   assuntos?: string[]
+  /** O aparelho vai tocar a voz do morador (som ligado): o servidor adianta o áudio das falas. */
+  voz?: boolean
 }
 
 export interface ResultadoTurno {

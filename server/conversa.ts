@@ -11,6 +11,7 @@ import { PRECO_HAIKU_55 } from '../src/core/conversa/resposta.ts'
 import { criarApp } from './app.ts'
 import { criarArmazem } from './armazem.ts'
 import { criarModelo } from './modelo.ts'
+import { criarVoz } from './voz.ts'
 
 const env = process.env
 const DADOS = env.CONVERSA_DADOS ?? '/var/www/jogo/dados'
@@ -31,6 +32,15 @@ function gastoNoLog(dia: string): number {
 }
 const gasto = { dia: hoje(), usd: gastoNoLog(hoje()) }
 
+/** Caracteres de voz já gerados hoje, lidos do log: reiniciar o serviço (deploy) não zera o teto. */
+function vozNoLog(dia: string): number {
+  try {
+    return readFileSync(join(LOG, `${dia}.jsonl`), 'utf8').split('\n').reduce((s, l) => {
+      try { return s + (Number(JSON.parse(l).vozCaracteres) || 0) } catch { return s }
+    }, 0)
+  } catch { return 0 }
+}
+
 const registrar = (linha: Record<string, unknown>) => {
   try { appendFileSync(join(LOG, `${hoje()}.jsonl`), JSON.stringify({ t: Date.now(), ...linha }) + '\n') } catch { /* log não derruba */ }
 }
@@ -48,6 +58,15 @@ const app = criarApp({
     esforco: (['low', 'medium', 'high', 'xhigh', 'max'] as const).find(e => e === env.CONVERSA_ESFORCO),
     pensamento: (['disabled', 'adaptive', 'between_tools', 'omitir'] as const).find(e => e === env.CONVERSA_PENSAMENTO),
   }, new Anthropic({ apiKey: env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY, ...(env.CONVERSA_BASE_URL ? { baseURL: env.CONVERSA_BASE_URL } : {}) })) : async () => null,
+  // Voz dos moradores: ELEVENLABS_API_KEY no mesmo arquivo de ambiente (só permissão de Text to Speech).
+  // Opcionais: VOZ_MODELO, VOZ_MODELO_RESERVA, VOZ_FORMATO, VOZ_TETO_CARACTERES_DIA, VOZ_BASE_URL. Sem chave, só texto.
+  voz: criarVoz({
+    chave: (env.VOZ_API_KEY ?? env.ELEVENLABS_API_KEY)?.trim() || undefined,
+    modelo: env.VOZ_MODELO ?? 'eleven_v4_turbo', reserva: env.VOZ_MODELO_RESERVA ?? 'eleven_v4', formato: env.VOZ_FORMATO ?? 'mp3_44100_64',
+    ...(env.VOZ_BASE_URL ? { base: env.VOZ_BASE_URL } : {}),
+    dir: join(DADOS, 'voz'), tetoCaracteresDia: Number(env.VOZ_TETO_CARACTERES_DIA ?? '20000'), caracteresHoje: vozNoLog(hoje()),
+    agora: Date.now, registrar,
+  }),
   cookieSeguro: env.CONVERSA_COOKIE_INSEGURO !== '1',
   relogioTeste: env.CONVERSA_RELOGIO_TESTE === '1',
 })

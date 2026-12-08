@@ -55,6 +55,7 @@ import { niveisPorItem } from './core/conversa/motor.ts'
 import { moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
 import { criarConta } from './ui/conta.ts'
+import { criarVozNpc } from './ui/voz-npc.ts'
 import { criarProgresso } from './ui/progresso.ts'
 import './ui/progresso.css'
 import { langDisplayName } from './ui/direcao-texto.ts'
@@ -62,7 +63,7 @@ import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/
 import { enredoDoMorador } from './core/conversa/enredo.ts'
 import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
-import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
+import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, onAudioMute, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
 import {
   captureMemory, challengeById, cityChallenges, cityDestinations, cityNpcStatuses, cityProgressSummary,
@@ -781,6 +782,13 @@ const minimap = createMinimap(
 )
 // A conta no aparelho (07/12): tudo que o jogador faz com o idioma (turno, cena, prática do Caderno, revisão)
 // entra aqui e sincroniza ao abrir o jogo, ao voltar a rede e ao sair, sem depender de abrir um morador.
+// Voz de nativo dos moradores na conversa livre (o áudio vem do servidor). O primeiro toque ou tecla do jogador
+// destrava o áudio (iPhone); desligar o som do jogo cala o morador na hora.
+const vozNpc = bot ? null : criarVozNpc({ mudo: () => muted })
+if (vozNpc) {
+  for (const gesto of ['pointerdown', 'keydown'] as const) addEventListener(gesto, () => vozNpc.destravar(), { capture: true, passive: true })
+  onAudioMute(mudo => { if (mudo) vozNpc.parar() })
+}
 const conta = bot ? null : criarConta({
   vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
   aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } else { saved.vocab = v; saveState() } },
@@ -821,6 +829,8 @@ const novaConversa = (id: string) => {
     },
     aoFechar: () => saveState(ref.current),
     pararAudio: () => stopAudio(),
+    voz: vozNpc ?? undefined,
+    medir: params.get('medir') === '1',
     // 💬 Perguntar sobre a cidade: só em cidade que já tem base canônica (as outras ganham sozinhas quando tiverem)
     conhecimento: npc => {
       const g = ref.current
