@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { normalizarPartida, partidaVazia, type Partida } from '../src/core/conversa/turno.ts'
 import { emptyVocabStore, normalizeVocabStore, type VocabStore } from '../src/core/vocab.ts'
 import { langDe, livroVazio, normalizarLivro, registrarNoLivro, type Livro } from '../src/core/conversa/livro.ts'
+import { normalizarSaveConta, type SaveConta } from './save-conta.ts'
 
 export interface Conta {
   v: 1
@@ -20,6 +21,8 @@ export interface Conta {
    * aplicadas. Fica só na conta; o aparelho recebe o índice (na partida) e pede o detalhe quando abre uma ficha.
    */
   livros: Record<string, Livro>
+  /** Save inteiro do jogo (memória + preferências) mesclado entre aparelhos. Opcional para contas antigas. */
+  save?: SaveConta
 }
 
 /** Livro de um idioma da conta (cria se faltar). */
@@ -37,6 +40,13 @@ export interface Armazem {
   /** Código curto para ligar outro aparelho à mesma conta (vale 10 min, uso único). */
   criarCodigo(conta: string, agora: number): Promise<string>
   usarCodigo(codigo: string, agora: number): Promise<string | null>
+  /** Identidade criptográfica (sha256 do Cloudflare Access) -> id da conta (identidades.json). */
+  contaPorIdentidade(hashIdentidade: string): Promise<string | null>
+  vincularIdentidade(hashIdentidade: string, conta: string): Promise<void>
+  /** Verifica se a conta já possui alguma identidade vinculada. */
+  identidadeDaConta(conta: string): Promise<string | null>
+  /** Resolve atomicamente (ou migra conta sem dono / cria nova) a conta associada ao hash da identidade. */
+  resolverContaPorIdentidade(hashIdentidade: string, contaCandidata?: string): Promise<string>
 }
 
 export const hash = (s: string) => createHash('sha256').update(s).digest('hex')
@@ -50,6 +60,10 @@ export function normalizarConta(raw: unknown): Conta | null {
   const cruas = !o.livros && Array.isArray(o.partida?.registro?.evidencias) ? [...o.partida.registro.evidencias] : []
   const c: Conta = { v: 1, id: o.id, criada: o.criada ?? 0, aparelhos: [...(o.aparelhos ?? [])], partida: normalizarPartida(o.partida), vocab: normalizeVocabStore(o.vocab), livros: {} }
   for (const [lang, l] of Object.entries(o.livros ?? {})) c.livros[lang] = normalizarLivro(l, lang)
+  if (o.save !== undefined) {
+    const save = normalizarSaveConta(o.save)
+    if (save) c.save = save
+  }
   if (cruas.length) {
     cruas.sort((a, b) => a.t - b.t)
     for (const lang of new Set(cruas.map(langDe))) registrarNoLivro(livroDaConta(c, lang), cruas)
@@ -91,6 +105,16 @@ export function criarArmazem(dir: string, opts: { memoria?: boolean; agora?: () 
   const arqConta = (id: string) => `contas/${id.replace(/[^\w-]/g, '')}.json`
   const sessoes = () => lerArq('sessoes.json').then(s => (s ?? {}) as Record<string, Sessao>)
   const codigos = () => lerArq('codigos.json').then(s => (s ?? {}) as Record<string, { conta: string; ate: number }>)
+  const identidades = async (): Promise<Record<string, string>> => {
+    const raw = await lerArq('identidades.json')
+    const out: Record<string, string> = Object.create(null)
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (k && typeof v === 'string' && v && k !== '__proto__' && k !== 'constructor' && k !== 'prototype') out[k] = v
+    }
+    return out
+  }
+  const lerConta = async (conta: string) => normalizarConta(await lerArq(arqConta(conta)))
 
   return {
     async sessao(token) { return token ? (await sessoes())[hash(token)] ?? null : null },
@@ -108,7 +132,7 @@ export function criarArmazem(dir: string, opts: { memoria?: boolean; agora?: () 
       })
       return { token, sessao: s }
     }),
-    async ler(conta) { return normalizarConta(await lerArq(arqConta(conta))) },
+    async ler(conta) { return lerConta(conta) },
     alterar: (conta, fn) => emFila(conta, async () => {
       const c = normalizarConta(await lerArq(arqConta(conta))) ?? contaVazia(conta, agora())
       const r = await fn(c)
@@ -136,6 +160,37 @@ export function criarArmazem(dir: string, opts: { memoria?: boolean; agora?: () 
       delete todos[k]
       await gravarArq('codigos.json', todos)
       return v && v.ate >= t ? v.conta : null
+    }),
+    contaPorIdentidade: hashIdentidade => emFila('identidades', async () => {
+      if (!hashIdentidade || hashIdentidade === '__proto__' || hashIdentidade === 'constructor' || hashIdentidade === 'prototype') return null
+      return (await identidades())[hashIdentidade] ?? null
+    }),
+    vincularIdentidade: (hashIdentidade, conta) => emFila('identidades', async () => {
+      if (!hashIdentidade || !conta || hashIdentidade === '__proto__' || hashIdentidade === 'constructor' || hashIdentidade === 'prototype') return
+      const todas = await identidades()
+      todas[hashIdentidade] = conta
+      await gravarArq('identidades.json', todas)
+    }),
+    identidadeDaConta: conta => emFila('identidades', async () => {
+      if (!conta) return null
+      const todas = await identidades()
+      for (const [h, id] of Object.entries(todas)) if (id === conta) return h
+      return null
+    }),
+    resolverContaPorIdentidade: (hashIdentidade, contaCandidata) => emFila('identidades', async () => {
+      const todas = await identidades()
+      const existente = todas[hashIdentidade]
+      if (existente && await lerConta(existente)) return existente
+      if (contaCandidata && !Object.values(todas).includes(contaCandidata) && await lerConta(contaCandidata)) {
+        todas[hashIdentidade] = contaCandidata
+        await gravarArq('identidades.json', todas)
+        return contaCandidata
+      }
+      const c = contaVazia(novoId(9), agora())
+      await emFila(c.id, () => gravarArq(arqConta(c.id), c))
+      todas[hashIdentidade] = c.id
+      await gravarArq('identidades.json', todas)
+      return c.id
     }),
   }
 }

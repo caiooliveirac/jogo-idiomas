@@ -7,7 +7,9 @@ import type { Ficha, Percurso, PedidoTurno } from '../src/core/conversa/tipos.ts
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
 import { mergeVocab, normalizeVocabStore } from '../src/core/vocab.ts'
-import { livroDaConta, type Armazem, type Conta } from './armazem.ts'
+import { livroDaConta, type Armazem, type Conta, type Sessao } from './armazem.ts'
+import type { IdentidadeAccess, VerificadorAccess } from './access.ts'
+import { mesclarSaves, normalizarSaveConta } from './save-conta.ts'
 import { caderno } from '../src/core/conversa/caderno.ts'
 import { nivelAutonomo, registrar } from '../src/core/conversa/motor.ts'
 import type { CanalEvidencia, Evidencia, ModoEvidencia, OrigemEvidencia } from '../src/core/conversa/tipos.ts'
@@ -33,27 +35,42 @@ export interface DepsApp {
   voz?: Voz
   /** Teto de falas pedidas por conta por minuto. */
   falasPorMinuto?: number
+  /** Verificador criptográfico do Cloudflare Access (server/access.ts). Opcional; inativo sem env. */
+  access?: VerificadorAccess
 }
 
 const COOKIE = 'jogo_sessao'
 const MAX_CORPO = 64 * 1024
-/** Conta e vínculo trazem a partida feita sem rede (relações, conversas); evidências vêm em lotes pequenos. */
+/** Conta e vínculo trazem a partida feita sem rede (relações, conversas, save); evidências vêm em lotes pequenos. */
 const MAX_CORPO_CONTA = 768 * 1024
+const MAX_CORPO_SAVE = 512 * 1024
 const MAX_CORPO_EVIDENCIAS = 256 * 1024
 /** Evidências cruas por idioma que o aparelho espelha (o índice vai inteiro; o detalhe ele pede por item). */
 const JANELA_DO_APARELHO = 300
+
+class ErroHttp extends Error {
+  status: number
+  constructor(status: number, msg: string) {
+    super(msg)
+    this.status = status
+  }
+}
 
 function cookie(req: IncomingMessage): string {
   const c = req.headers.cookie ?? ''
   return c.split(';').map(s => s.trim()).find(s => s.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1) ?? ''
 }
 
-async function corpo(req: IncomingMessage, max = MAX_CORPO): Promise<unknown> {
+async function corpo(req: IncomingMessage, max = MAX_CORPO): Promise<Record<string, unknown>> {
   let n = 0
   const partes: Buffer[] = []
-  for await (const p of req) { n += (p as Buffer).length; if (n > max) throw new Error('corpo grande demais'); partes.push(p as Buffer) }
+  for await (const p of req) { n += (p as Buffer).length; if (n > max) throw new ErroHttp(413, 'corpo grande demais'); partes.push(p as Buffer) }
   const txt = Buffer.concat(partes).toString('utf8')
-  return txt ? JSON.parse(txt) : {}
+  if (!txt) return {}
+  let parsed: unknown
+  try { parsed = JSON.parse(txt) } catch { throw new ErroHttp(400, 'json inválido') }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new ErroHttp(400, 'corpo inválido')
+  return parsed as Record<string, unknown>
 }
 
 function json(res: ServerResponse, status: number, dado: unknown, extra: Record<string, string> = {}) {
@@ -155,6 +172,18 @@ export function partidaDoAparelho(p: Partida): Partida {
   return { ...p, turnos: {}, registro: { ...p.registro, evidencias } }
 }
 
+function listaAparelhos(c: Conta): { nome: string; visto: number }[] {
+  return [...c.aparelhos]
+    .sort((a, b) => b.visto - a.visto)
+    .slice(0, 20)
+    .map(a => ({ nome: a.nome, visto: a.visto }))
+}
+
+function ultimoAparelhoDe(c: Conta): string | null {
+  if (c.save?.aparelho) return c.save.aparelho
+  return listaAparelhos(c)[0]?.nome ?? null
+}
+
 export function criarApp(d: DepsApp) {
   const ritmo = new Map<string, number[]>()
   const limite = d.turnosPorMinuto ?? 30
@@ -162,19 +191,49 @@ export function criarApp(d: DepsApp) {
   const limiteVoz = d.falasPorMinuto ?? 90
   const setCookie = (token: string) => `${COOKIE}=${token}; Path=/jogo/; HttpOnly; SameSite=Lax; Max-Age=${400 * 86400}${d.cookieSeguro === false ? '' : '; Secure'}`
 
-  async function sessaoOuNova(req: IncomingMessage, nomeAparelho: string) {
-    const s = await d.armazem.sessao(cookie(req))
-    if (s) return { sessao: s, novoCookie: null as string | null }
-    const c = await d.armazem.criarConta()
-    const { token, sessao } = await d.armazem.criarSessao(c.id, nomeAparelho)
+  const verificarIdentidade = (req: IncomingMessage): Promise<IdentidadeAccess | null> =>
+    d.access?.ativo() ? d.access.verificarRequisicao(req) : Promise.resolve(null)
+
+  const contaTemIdentidade = async (contaId: string, identidade: IdentidadeAccess | null): Promise<boolean> =>
+    Boolean(identidade) || Boolean(await d.armazem.identidadeDaConta(contaId))
+
+  async function resolverComIdentidade(
+    identidade: IdentidadeAccess,
+    sessaoCookie: Sessao | null,
+    nomeAparelho: string,
+  ): Promise<{ sessao: Sessao; novoCookie: string | null }> {
+    const contaId = await d.armazem.resolverContaPorIdentidade(identidade.hashIdentidade, sessaoCookie?.conta)
+    if (sessaoCookie && sessaoCookie.conta === contaId) return { sessao: sessaoCookie, novoCookie: null }
+    const nome = nomeAparelho || (identidade.viaServiceToken ? 'app' : 'aparelho')
+    const { token, sessao } = await d.armazem.criarSessao(contaId, nome)
     return { sessao, novoCookie: setCookie(token) }
   }
 
-  /** O que o aparelho trouxe ao se ligar à conta: partida feita sem rede, vocabulário e tentativas na fila. */
-  function juntar(c: Conta, b: Record<string, unknown>) {
+  async function sessaoOuNova(
+    nomeAparelho: string,
+    identidade: IdentidadeAccess | null,
+    sessaoCookie: Sessao | null,
+  ): Promise<{ sessao: Sessao; novoCookie: string | null }> {
+    if (identidade) return resolverComIdentidade(identidade, sessaoCookie, nomeAparelho)
+    if (sessaoCookie) return { sessao: sessaoCookie, novoCookie: null }
+    const c = await d.armazem.criarConta()
+    const { token, sessao } = await d.armazem.criarSessao(c.id, nomeAparelho || 'aparelho')
+    return { sessao, novoCookie: setCookie(token) }
+  }
+
+  /** O que o aparelho trouxe ao se ligar à conta: partida feita sem rede, vocabulário, save e tentativas na fila. */
+  function juntar(c: Conta, b: Record<string, unknown>, nomeAparelho: string, agora: number) {
     if (b.partida) juntarPartidas(c.partida, normalizarPartida(b.partida), novas => { for (const lang of new Set(novas.map(langDe))) registrarNoLivro(livroDaConta(c, lang), novas) })
     if (b.vocab) c.vocab = mergeVocab(c.vocab, normalizeVocabStore(b.vocab))
-    return aceitarEvidencias(c, lerEvidencias(b.evidencias, d.agora()).filter(idiomaDoJogo))
+    if (b.save !== undefined) {
+      const saveNorm = normalizarSaveConta(b.save)
+      if (saveNorm) {
+        c.save = mesclarSaves(c.save, saveNorm, agora, nomeAparelho)
+        c.vocab = mergeVocab(c.vocab, c.save.memoria.vocab)
+        c.save.memoria.vocab = structuredClone(c.vocab)
+      }
+    }
+    return aceitarEvidencias(c, lerEvidencias(b.evidencias, agora).filter(idiomaDoJogo))
   }
   /** Só idiomas que o jogo tem (currículo publicado): o aparelho não cria livro de idioma inventado. */
   const idiomaDoJogo = (e: Evidencia) => Boolean(d.mundo.itens[langDe(e)])
@@ -185,50 +244,148 @@ export function criarApp(d: DepsApp) {
     try {
       if (req.method === 'GET' && rota === '/saude') return json(res, 200, { ok: true, ...d.info, voz: d.voz ? { ligada: d.voz.ligada(), modelo: d.voz.estado().modelo } : { ligada: false } })
 
-      // Conta: cria na primeira visita (cookie); o aparelho manda o save local para não perder progresso.
+      // Conta: cria ou recupera via identidade Access / cookie; o aparelho manda o save local para não perder progresso.
       if (req.method === 'POST' && rota === '/conta') {
-        const b = await corpo(req, MAX_CORPO_CONTA) as Record<string, unknown>
-        const { sessao, novoCookie } = await sessaoOuNova(req, texto(b.aparelho, 40) || 'aparelho')
+        const b = await corpo(req, MAX_CORPO_CONTA)
+        const nomeAparelho = texto(b.aparelho, 40).trim()
+        const [identidade, sessaoCookie] = await Promise.all([verificarIdentidade(req), d.armazem.sessao(cookie(req))])
+        const { sessao, novoCookie } = await sessaoOuNova(nomeAparelho || 'aparelho', identidade, sessaoCookie)
         let sinc = { aceitas: [] as string[], repetidas: [] as string[] }
         const conta = await d.armazem.alterar(sessao.conta, c => {
-          sinc = juntar(c, b)
+          const agora = d.agora()
           const ap = c.aparelhos.find(a => a.id === sessao.aparelho)
-          if (ap) ap.visto = d.agora()
+          if (ap) {
+            ap.visto = agora
+            if (nomeAparelho && ap.nome === 'aparelho') ap.nome = nomeAparelho
+          }
+          sinc = juntar(c, b, nomeAparelho || ap?.nome || 'aparelho', agora)
           return c
         })
-        return json(res, 200, { conta: conta.id, aparelho: sessao.aparelho, aparelhos: conta.aparelhos.length, partida: partidaDoAparelho(conta.partida), vocab: conta.vocab, ...sinc }, novoCookie ? { 'set-cookie': novoCookie } : {})
+        const identidadeAtiva = await contaTemIdentidade(conta.id, identidade)
+        return json(res, 200, {
+          conta: conta.id,
+          aparelho: sessao.aparelho,
+          aparelhos: conta.aparelhos.length,
+          aparelhosLista: listaAparelhos(conta),
+          ultimoAparelho: ultimoAparelhoDe(conta),
+          identidadeAtiva,
+          atualizadoEm: conta.save?.atualizadoEm ?? 0,
+          save: conta.save ?? null,
+          partida: partidaDoAparelho(conta.partida),
+          vocab: conta.vocab,
+          ...sinc,
+        }, novoCookie ? { 'set-cookie': novoCookie } : {})
       }
 
-      const sessao = await d.armazem.sessao(cookie(req))
       if (rota === '/conta/vincular' && req.method === 'POST') {
-        const b = await corpo(req, MAX_CORPO_CONTA) as Record<string, unknown>
+        const b = await corpo(req, MAX_CORPO_CONTA)
         const conta = await d.armazem.usarCodigo(texto(b.codigo, 12), d.agora())
         if (!conta) return json(res, 404, { erro: 'código inválido ou vencido' })
-        const { token } = await d.armazem.criarSessao(conta, texto(b.aparelho, 40) || 'aparelho')
+        const nomeAparelho = texto(b.aparelho, 40).trim() || 'aparelho'
+        const { token, sessao: novaSessao } = await d.armazem.criarSessao(conta, nomeAparelho)
         let sinc = { aceitas: [] as string[], repetidas: [] as string[] }
-        const c = await d.armazem.alterar(conta, c => { sinc = juntar(c, b); return c })
-        return json(res, 200, { conta, aparelhos: c.aparelhos.length, partida: partidaDoAparelho(c.partida), vocab: c.vocab, ...sinc }, { 'set-cookie': setCookie(token) })
+        const c = await d.armazem.alterar(conta, c => {
+          const agora = d.agora()
+          const ap = c.aparelhos.find(a => a.id === novaSessao.aparelho)
+          if (ap) ap.visto = agora
+          sinc = juntar(c, b, nomeAparelho, agora)
+          return c
+        })
+        const identidadeAtiva = await contaTemIdentidade(conta, null)
+        return json(res, 200, {
+          conta,
+          aparelho: novaSessao.aparelho,
+          aparelhos: c.aparelhos.length,
+          aparelhosLista: listaAparelhos(c),
+          ultimoAparelho: ultimoAparelhoDe(c),
+          identidadeAtiva,
+          atualizadoEm: c.save?.atualizadoEm ?? 0,
+          save: c.save ?? null,
+          partida: partidaDoAparelho(c.partida),
+          vocab: c.vocab,
+          ...sinc,
+        }, { 'set-cookie': setCookie(token) })
       }
-      if (!sessao) return json(res, 401, { erro: 'sem sessão' })
 
-      if (req.method === 'POST' && rota === '/conta/codigo') return json(res, 200, { codigo: await d.armazem.criarCodigo(sessao.conta, d.agora()), validoMin: 10 })
+      const [identidade, sessaoCookie] = await Promise.all([verificarIdentidade(req), d.armazem.sessao(cookie(req))])
+      if (!identidade && !sessaoCookie) return json(res, 401, { erro: 'sem sessão' })
+
+      if (req.method === 'PUT' && rota === '/conta/save') {
+        const b = await corpo(req, MAX_CORPO_SAVE)
+        const recebido = normalizarSaveConta(b.save)
+        if (!recebido) return json(res, 400, { erro: 'save inválido' })
+        const nomeAparelho = texto(b.aparelho, 40).trim()
+        const { sessao, novoCookie } = identidade
+          ? await resolverComIdentidade(identidade, sessaoCookie, nomeAparelho || recebido.aparelho || '')
+          : { sessao: sessaoCookie!, novoCookie: null }
+        const conta = await d.armazem.alterar(sessao.conta, c => {
+          const agora = d.agora()
+          const ap = c.aparelhos.find(a => a.id === sessao.aparelho)
+          if (ap) {
+            ap.visto = agora
+            if (nomeAparelho) ap.nome = nomeAparelho
+          }
+          const origem = nomeAparelho || ap?.nome || recebido.aparelho || 'aparelho'
+          c.save = mesclarSaves(c.save, recebido, agora, origem)
+          c.vocab = mergeVocab(c.vocab, c.save.memoria.vocab)
+          c.save.memoria.vocab = structuredClone(c.vocab)
+          return c
+        })
+        const identidadeAtiva = await contaTemIdentidade(conta.id, identidade)
+        return json(res, 200, {
+          conta: conta.id,
+          save: conta.save!,
+          aparelhos: conta.aparelhos.length,
+          aparelhosLista: listaAparelhos(conta),
+          ultimoAparelho: ultimoAparelhoDe(conta),
+          identidadeAtiva,
+          atualizadoEm: conta.save!.atualizadoEm,
+        }, novoCookie ? { 'set-cookie': novoCookie } : {})
+      }
+
+      const autenticar = async () => {
+        const { sessao, novoCookie } = identidade
+          ? await resolverComIdentidade(identidade, sessaoCookie, '')
+          : { sessao: sessaoCookie!, novoCookie: null }
+        const extraCookie: Record<string, string> = novoCookie ? { 'set-cookie': novoCookie } : {}
+        return { sessao, extraCookie }
+      }
+
+      if (req.method === 'POST' && rota === '/conta/codigo') {
+        const { sessao, extraCookie } = await autenticar()
+        return json(res, 200, { codigo: await d.armazem.criarCodigo(sessao.conta, d.agora()), validoMin: 10 }, extraCookie)
+      }
       if (req.method === 'GET' && rota === '/conta/partida') {
+        const { sessao, extraCookie } = await autenticar()
         const c = await d.armazem.ler(sessao.conta)
-        return json(res, 200, { conta: sessao.conta, partida: c ? partidaDoAparelho(c.partida) : undefined, vocab: c?.vocab })
+        const identidadeAtiva = await contaTemIdentidade(sessao.conta, identidade)
+        return json(res, 200, {
+          conta: sessao.conta,
+          aparelhos: c ? c.aparelhos.length : 0,
+          aparelhosLista: c ? listaAparelhos(c) : [],
+          ultimoAparelho: c ? ultimoAparelhoDe(c) : null,
+          identidadeAtiva,
+          atualizadoEm: c?.save?.atualizadoEm ?? 0,
+          save: c?.save ?? null,
+          partida: c ? partidaDoAparelho(c.partida) : undefined,
+          vocab: c?.vocab,
+        }, extraCookie)
       }
       // Meu progresso (Caderno): o aparelho manda as tentativas que fez (prática, cena, revisão, turno sem rede)…
       if (req.method === 'POST' && rota === '/conta/progresso/evidencias') {
-        const b = await corpo(req, MAX_CORPO_EVIDENCIAS) as Record<string, unknown>
+        const { sessao, extraCookie } = await autenticar()
+        const b = await corpo(req, MAX_CORPO_EVIDENCIAS)
         const evs = lerEvidencias(b.evidencias, d.agora()).filter(idiomaDoJogo)
         const r = await d.armazem.alterar(sessao.conta, c => aceitarEvidencias(c, evs))
-        return json(res, 200, { ok: true, ...r })
+        return json(res, 200, { ok: true, ...r }, extraCookie)
       }
       // …e lê o que a conta sabe do idioma: índice inteiro (compacto), o que mudou em 7 e 30 dias e as habilidades.
       if (req.method === 'GET' && rota.startsWith('/conta/progresso')) {
+        const { sessao, extraCookie } = await autenticar()
         const c = await d.armazem.ler(sessao.conta)
-        if (!c) return json(res, 404, { erro: 'conta sumiu' })
+        if (!c) return json(res, 404, { erro: 'conta sumiu' }, extraCookie)
         const lang = texto(url.searchParams.get('lang'), 4)
-        if (!/^[a-z]{2,3}$/.test(lang)) return json(res, 400, { erro: 'idioma inválido' })
+        if (!/^[a-z]{2,3}$/.test(lang)) return json(res, 400, { erro: 'idioma inválido' }, extraCookie)
         const livro = c.livros[lang] ?? livroVazio(lang)
         const indice = c.partida.registro.indice?.[lang] ?? {}
         if (rota === '/conta/progresso') {
@@ -236,49 +393,56 @@ export function criarApp(d: DepsApp) {
             conta: sessao.conta, lang, indice, hab: livro.hab, tentativas: livro.tentativas, evidencias: livro.evidencias,
             resumo: { 7: resumoPeriodo(livro, d.agora(), 7), 30: resumoPeriodo(livro, d.agora(), 30) },
             erros: (c.partida.registro.erros ?? []).filter(e => e.lang === lang), segundos: c.partida.registro.segundos[lang] ?? 0,
-          })
+          }, extraCookie)
         }
         // Ficha de um item: marcos com o trecho que os prova e exemplos (continuam aqui depois que a janela anda).
         if (rota === '/conta/progresso/item') {
           const id = texto(url.searchParams.get('id'), 140)
-          return json(res, 200, { lang, id, indice: indice[id] ?? null, detalhe: livro.itens[id] ?? null })
+          return json(res, 200, { lang, id, indice: indice[id] ?? null, detalhe: livro.itens[id] ?? null }, extraCookie)
         }
         if (rota === '/conta/progresso/historico') {
           const antes = Number(url.searchParams.get('antes')), origem = ORIGENS.find(o => o === url.searchParams.get('origem'))
           return json(res, 200, { lang, ...paginaDoHistorico(livro, {
             limite: num(url.searchParams.get('limite') ?? undefined, 1, 60, 20), ...(Number.isFinite(antes) && antes > 0 ? { antes } : {}),
             ...(origem ? { origem } : {}), ...(url.searchParams.get('item') ? { item: texto(url.searchParams.get('item'), 140) } : {}),
-          }) })
+          }) }, extraCookie)
         }
       }
       // Registro da partida contra o currículo: itens, fontes, evidência, lacunas, viagem e prova; resumos persistidos.
       if (req.method === 'GET' && rota === '/conta/caderno') {
+        const { sessao, extraCookie } = await autenticar()
         const c = await d.armazem.ler(sessao.conta)
         const lang = texto(url.searchParams.get('lang'), 4) || 'ja'
-        if (!c) return json(res, 404, { erro: 'conta sumiu' })
+        if (!c) return json(res, 404, { erro: 'conta sumiu' }, extraCookie)
         return json(res, 200, {
           conta: sessao.conta, aparelhos: c.aparelhos.map(a => a.nome),
           caderno: caderno(c.partida.registro, d.mundo.itens[lang] ?? [], lang, d.mundo.percursos[lang]),
           relacoes: c.partida.relacoes, conversas: c.partida.conversas.slice(-20),
-        })
+        }, extraCookie)
       }
       if (req.method === 'PUT' && rota === '/conta/vocab') {
-        const b = await corpo(req) as Record<string, unknown>
-        const vocab = await d.armazem.alterar(sessao.conta, c => (c.vocab = mergeVocab(c.vocab, normalizeVocabStore(b.vocab))))
-        return json(res, 200, { vocab })
+        const { sessao, extraCookie } = await autenticar()
+        const b = await corpo(req)
+        const vocab = await d.armazem.alterar(sessao.conta, c => {
+          c.vocab = mergeVocab(c.vocab, normalizeVocabStore(b.vocab))
+          if (c.save) c.save.memoria.vocab = structuredClone(c.vocab)
+          return c.vocab
+        })
+        return json(res, 200, { vocab }, extraCookie)
       }
 
       if (req.method === 'POST' && rota === '/conversa/turno') {
-        const b = await corpo(req) as Record<string, unknown>
+        const { sessao, extraCookie } = await autenticar()
+        const b = await corpo(req)
         const ped = lerPedido(b)
-        if (typeof ped === 'string') return json(res, 400, { erro: ped })
+        if (typeof ped === 'string') return json(res, 400, { erro: ped }, extraCookie)
         const fichas = d.mundo.fichas[ped.cidade]
-        if (!fichas?.[ped.npc]) return json(res, 404, { erro: 'morador sem conversa livre' })
+        if (!fichas?.[ped.npc]) return json(res, 404, { erro: 'morador sem conversa livre' }, extraCookie)
         const lang = fichas[ped.npc].lang
         const xa = Number(req.headers['x-agora'])
         const agora = d.relogioTeste && Number.isFinite(xa) && xa > 0 ? xa : d.agora()
         const janela = (ritmo.get(sessao.conta) ?? []).filter(t => agora - t < 60_000)
-        if (janela.length >= limite) return json(res, 429, { erro: 'devagar' })
+        if (janela.length >= limite) return json(res, 429, { erro: 'devagar' }, extraCookie)
         ritmo.set(sessao.conta, [...janela, agora])
         const resultado = await d.armazem.alterar(sessao.conta, async c => {
           const r = await processarTurno(c.partida, ped, { fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora, modelo: d.modelo })
@@ -290,33 +454,35 @@ export function criarApp(d: DepsApp) {
         if (ped.voz && d.voz?.ligada() && !resultado.repetido) {
           for (const fala of resultado.resposta.fala) void d.voz.falar({ voz: vozDoMorador(ped.cidade, ped.npc, lang), lang, texto: fala.orig }).catch(() => undefined)
         }
-        return json(res, 200, { ok: true, resultado })
+        return json(res, 200, { ok: true, resultado }, extraCookie)
       }
 
       // Voz do morador: só a fala de um turno que esta conta tem (a legenda que o motor validou), nunca texto
       // mandado pelo aparelho. Áudio em cache não custa nada; sem chave, sem crédito ou no teto, segue o texto.
       if (req.method === 'GET' && rota === '/conversa/voz') {
+        const { sessao, extraCookie } = await autenticar()
         const cidade = texto(url.searchParams.get('cidade'), 20), npc = texto(url.searchParams.get('npc'), 20)
         const ficha = d.mundo.fichas[cidade]?.[npc]
-        if (!ficha) return json(res, 404, { erro: 'morador sem conversa livre' })
-        if (!d.voz?.ligada()) return json(res, 503, { erro: 'voz-desligada' })
+        if (!ficha) return json(res, 404, { erro: 'morador sem conversa livre' }, extraCookie)
+        if (!d.voz?.ligada()) return json(res, 503, { erro: 'voz-desligada' }, extraCookie)
         const agora = d.agora()
         const janela = (ritmoVoz.get(sessao.conta) ?? []).filter(t => agora - t < 60_000)
-        if (janela.length >= limiteVoz) return json(res, 429, { erro: 'devagar' })
+        if (janela.length >= limiteVoz) return json(res, 429, { erro: 'devagar' }, extraCookie)
         ritmoVoz.set(sessao.conta, [...janela, agora])
         const c = await d.armazem.ler(sessao.conta)
         const fala = c?.partida.turnos[texto(url.searchParams.get('turno'), 64)]?.resultado.resposta.fala[num(url.searchParams.get('i') ?? undefined, 0, 9, 0)]
-        if (!fala) return json(res, 404, { erro: 'fala desconhecida' })
+        if (!fala) return json(res, 404, { erro: 'fala desconhecida' }, extraCookie)
         const r = await d.voz.falar({ voz: vozDoMorador(cidade, npc, ficha.lang), lang: ficha.lang, texto: fala.orig })
-        if ('erro' in r) return r.erro === 'vazio' ? (res.writeHead(204, { 'cache-control': 'no-store' }), void res.end()) : json(res, 503, { erro: `voz-${r.erro}` })
+        if ('erro' in r) return r.erro === 'vazio' ? (res.writeHead(204, { 'cache-control': 'no-store', ...extraCookie }), void res.end()) : json(res, 503, { erro: `voz-${r.erro}` }, extraCookie)
         res.writeHead(200, {
           'content-type': 'audio/mpeg', 'content-length': String(r.audio.length), 'cache-control': 'private, max-age=604800',
-          'x-voz-origem': r.origem, 'x-voz-ms': String(r.ms), 'x-voz-modelo': r.modelo,
+          'x-voz-origem': r.origem, 'x-voz-ms': String(r.ms), 'x-voz-modelo': r.modelo, ...extraCookie,
         })
         return void res.end(r.audio)
       }
       return json(res, 404, { erro: 'rota desconhecida' })
     } catch (e) {
+      if (e instanceof ErroHttp) return json(res, e.status, { erro: e.message })
       return json(res, 500, { erro: String(e).slice(0, 200) })
     }
   }
