@@ -1042,16 +1042,17 @@ export function gerarProjetoCompleto() {
 /**
  * Conteúdo de um PNG sem a compressão: assinatura, todos os chunks menos o IDAT e os pixels inflados.
  * O deflate devolve bytes diferentes conforme o zlib do Node (Mac x servidor) para a mesma imagem.
+ * Lança se o arquivo não for uma sequência exata de chunks com CRC válido.
  */
 function conteudoPng(buf) {
   const partes = [buf.subarray(0, 8)]
   const idat = []
-  for (let p = 8; p + 12 <= buf.length; ) {
+  for (let p = 8; p < buf.length; ) {
     const tamanho = buf.readUInt32BE(p)
-    const tipo = buf.subarray(p + 4, p + 8)
-    const dados = buf.subarray(p + 8, p + 8 + tamanho)
-    if (tipo.toString('latin1') === 'IDAT') idat.push(dados)
-    else partes.push(tipo, dados)
+    const corpo = buf.subarray(p + 4, p + 8 + tamanho) // tipo + dados
+    if (buf.readUInt32BE(p + 8 + tamanho) !== crc32(corpo)) throw new Error('CRC de chunk inválido')
+    if (corpo.toString('latin1', 0, 4) === 'IDAT') idat.push(corpo.subarray(4))
+    else partes.push(corpo)
     p += 12 + tamanho
   }
   return Buffer.concat([...partes, inflateSync(Buffer.concat(idat))])

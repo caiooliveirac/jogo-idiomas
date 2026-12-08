@@ -382,8 +382,17 @@ describe('Projeto Xcode reproduzível (apple/JogoIdiomas.xcodeproj)', () => {
       writeFileSync(join(dir, rel), recomprimirIcone(original, (pixels) => { pixels[1] ^= 0xff }))
       expect(executarGeracao({ baseDir: dir, apenasChecar: true }).alterados).toEqual([rel])
 
-      writeFileSync(join(dir, rel), original.subarray(0, 60))
-      expect(executarGeracao({ baseDir: dir, apenasChecar: true }).alterados).toEqual([rel])
+      const invalidos = {
+        truncado: original.subarray(0, 60),
+        'CRC do IHDR trocado': Buffer.from(original).fill(original[29] ^ 0xff, 29, 30),
+        'lixo depois do IEND': Buffer.concat([original, Buffer.from('lixo')]),
+      }
+      for (const [caso, bytes] of Object.entries(invalidos)) {
+        writeFileSync(join(dir, rel), bytes)
+        expect(executarGeracao({ baseDir: dir, apenasChecar: true }).alterados, caso).toEqual([rel])
+      }
+      expect(executarGeracao({ baseDir: dir }).alterados).toEqual([rel])
+      expect(readFileSync(join(dir, rel)).equals(original)).toBe(true)
     } finally { rmSync(dir, { recursive: true, force: true }) }
   })
 
