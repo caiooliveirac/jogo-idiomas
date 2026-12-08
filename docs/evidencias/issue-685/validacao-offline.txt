@@ -1,0 +1,20 @@
+
+> apple:validar
+> node scripts/validar-offline-apple.mjs --json docs/evidencias/issue-654/validacao-offline.json
+
+[macos-desktop] 1/6 boot tr0=pronto cidade=freiburg em 87.2s
+[macos-desktop] 2/6 andar: ok=true deslocamento=1.45m em 221.0s
+[macos-desktop] 3/6 voz: ok=true mp3Reqs=2 range206=true em 301.6s
+[macos-desktop] 4/6 save/conversa: ok=true vocab=1 api503=6 em 485.1s
+[macos-desktop] 5/6 viagem strasbourg: ok=true em 583.9s
+[macos-desktop] 6A/6 reabertura sessao: ok=true cidade=strasbourg vocab=1 em 776.9s
+[macos-desktop] 6B/6 pos-atualizacao: ok=true cidade=strasbourg vocab=1 em 921.8s
+OK    macos-desktop (922.3s) t1=true ext=0 pageErr=0 api503=6
+[iphone-13-leve] 1/6 boot tr0=pronto cidade=freiburg em 51.3s
+[iphone-13-leve] 2/6 andar: ok=true deslocamento=0.51m em 102.6s
+[iphone-13-leve] 3/6 voz: ok=true mp3Reqs=2 range206=true em 141.2s
+[iphone-13-leve] 4/6 save/conversa: ok=true vocab=1 api503=6 em 342.6s
+[iphone-13-leve] 5/6 viagem strasbourg: ok=true em 402.4s
+[iphone-13-leve] 6A/6 reabertura sessao: ok=true cidade=strasbourg vocab=1 em 460.7s
+[iphone-13-leve] 6B/6 pos-atualizacao: ok=true cidade=strasbourg vocab=1 em 518.5s
+OK    iphone-13-leve (519.1s) t1=true ext=0 pageErr=0 api503=6

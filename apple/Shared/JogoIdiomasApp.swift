@@ -25,6 +25,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 #endif
 
 @main
+@MainActor
 struct JogoIdiomasApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var controller = GameWebViewController()
@@ -41,7 +42,7 @@ struct JogoIdiomasApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        WindowGroup("Jogo de Idiomas") {
+        Window("Jogo de Idiomas", id: "jogo") {
             GameWebView(controller: controller)
                 .background(paperBackground)
                 .frame(minWidth: 960, minHeight: 640)
@@ -70,8 +71,9 @@ struct JogoIdiomasApp: App {
         WindowGroup {
             ZStack {
                 paperBackground.ignoresSafeArea()
+                // Há painéis HTML de tela inteira sem env(safe-area-inset-*).
+                // Protege todos os controles e o teclado nativo, não só o HUD.
                 GameWebView(controller: controller)
-                    .ignoresSafeArea()
             }
             .onChange(of: scenePhase) { newPhase in
                 switch newPhase {
@@ -86,8 +88,7 @@ struct JogoIdiomasApp: App {
             .onReceive(
                 NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)
             ) { _ in
-                controller.flushLocalData()
-                controller.storageBridge.flushPendingWrites()
+                controller.flushLocalDataBeforeTerminate()
             }
         }
         #endif

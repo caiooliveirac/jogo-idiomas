@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   CHAVES_DADOS_LOCAIS, CHAVE_MARCA_LOCAL, descarregarEspelho, espelharDadosLocais, gravarDadoLocal, hidratarDadosLocais,
-  montarSnapshot, ponteNativa, type SnapshotDadosLocais,
+  montarSnapshot, ponteNativa, armazenamentoDaSessao, valorValido, type SnapshotDadosLocais,
 } from './dados-locais.ts'
 import { memoryStorage } from './memoria.ts'
 import { lerAmbienteApp } from './app-ambiente.ts'
@@ -45,7 +45,7 @@ describe('dados locais: hidratação na abertura', () => {
   it('1ª abertura após atualização (WebKit limpou o localStorage): restaura as 5 chaves válidas', () => {
     const st = armazenamento()
     const chaves = {
-      'freiburg-memoria-v1': memoria(4), 'jogo-idiomas:conversa': JSON.stringify({ v: 1, conversas: {} }),
+      'freiburg-memoria-v1': memoria(4), 'jogo-idiomas:conversa': JSON.stringify({ v: 1, conversas: [], registro: {}, relacoes: {}, turnos: {} }),
       'jogo-idiomas:camadas': JSON.stringify({ orig: true, rom: false, pt: true }),
       'jogo-idiomas:carimbosVistos': JSON.stringify({ freiburg: 3 }), 'jogo-idiomas:estiloAndar': '2',
     }
@@ -167,5 +167,68 @@ describe('ambiente do app', () => {
     expect(ios.perfil).toBe('leve')
     expect(ios.apiBase).toBe('https://exemplo.test/jogo/api')
     expect(ios.dadosLocaisCaminho).toBe('/AS/dados.json')
+  })
+})
+
+describe('regressões da auditoria Apple #685', () => {
+  it('snapshot enviado depois não fabrica uma marca mais nova que a gravação', () => {
+    const st = armazenamento({ 'jogo-idiomas:estiloAndar': '2', [CHAVE_MARCA_LOCAL]: '1000' })
+    const atraso = montarSnapshot(st)
+    expect(atraso.atualizadoEm).toBe(1000)
+    const novo = armazenamento({ 'jogo-idiomas:estiloAndar': '3', [CHAVE_MARCA_LOCAL]: '2000' })
+    hidratarDadosLocais(novo, atraso)
+    expect(novo.getItem('jogo-idiomas:estiloAndar')).toBe('3')
+  })
+  it('hidrata a marca mesmo quando os valores já são idênticos (relógio voltou ou marca foi perdida)', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(1000)
+    const st = armazenamento({ 'jogo-idiomas:estiloAndar': '2' })
+    const res = hidratarDadosLocais(st, snap({ 'jogo-idiomas:estiloAndar': '2' }, 3000))
+    expect(res.restauradas).toEqual([])
+    gravarDadoLocal(st, 'jogo-idiomas:estiloAndar', '3')
+    expect(montarSnapshot(st).atualizadoEm).toBe(3001)
+  })
+  it('timestamp inválido ou valores JSON sem estrutura não entram no espelho', () => {
+    const st = armazenamento({ 'freiburg-memoria-v1': memoria(5) })
+    for (const atualizadoEm of [NaN, Infinity, -1, 1.5, Number.MAX_SAFE_INTEGER + 1, '2000']) {
+      expect(hidratarDadosLocais(st, { ...snap({ 'freiburg-memoria-v1': memoria(9) }), atualizadoEm }).restauradas).toEqual([])
+    }
+    const ruins = {
+      'freiburg-memoria-v1': '{"v":3,"visitas":5,"vocab":[]}',
+      'jogo-idiomas:conversa': '{"v":1,"conversas":{}}',
+      'jogo-idiomas:camadas': '{"orig":"true","rom":false,"pt":true}',
+      'jogo-idiomas:carimbosVistos': '{"freiburg":-1}',
+      'jogo-idiomas:estiloAndar': '1e99',
+    }
+    for (const [k, v] of Object.entries(ruins)) expect(valorValido(k, v)).toBe(false)
+    expect(montarSnapshot(armazenamento(ruins)).chaves).toEqual({})
+    expect(gravarDadoLocal(st, 'freiburg-memoria-v1', ruins['freiburg-memoria-v1'])).toBe(false)
+    expect(st.getItem('freiburg-memoria-v1')).toBe(memoria(5))
+  })
+  it('save ilegível existente não é sobrescrito com estado vazio', () => {
+    const st = armazenamento({ 'freiburg-memoria-v1': '{incompleto' })
+    const mem = memoryStorage(false, () => st)
+    mem.save(mem.load())
+    expect(st.getItem('freiburg-memoria-v1')).toBe('{incompleto')
+  })
+  it('falha ao gravar valor não avança a marca', () => {
+    const st = armazenamento({ [CHAVE_MARCA_LOCAL]: '42' })
+    const bloqueado = { ...st, setItem: (k: string, v: string) => {
+      if (k === 'jogo-idiomas:estiloAndar') throw new Error('cheio')
+      st.setItem(k, v)
+    } }
+    expect(gravarDadoLocal(bloqueado, 'jogo-idiomas:estiloAndar', '2')).toBe(false)
+    expect(st.getItem(CHAVE_MARCA_LOCAL)).toBe('42')
+  })
+  it('bot não toca nas preferências nem nos dados do jogador; os donos usam a fronteira', () => {
+    const real = vi.fn(() => armazenamento({ 'jogo-idiomas:estiloAndar': '3' }))
+    expect(armazenamentoDaSessao(true, real)).toBeNull()
+    expect(real).not.toHaveBeenCalled()
+    expect(armazenamentoDaSessao(false, real)?.getItem('jogo-idiomas:estiloAndar')).toBe('3')
+    const ler = (a: string) => readFileSync(join(__dirname, '..', a), 'utf8')
+    expect(ler('ui/acoes-heroi.ts')).toContain('armazenamentoDaSessao(bot, () => localStorage)')
+    expect(ler('ui/painel.ts')).toContain('armazenamentoDaSessao(o.bot, () => localStorage)')
+    expect(ler('main.ts')).toContain('acoesHeroi(view, keys, () => !!ref.current && !overlayOpen(), bot)')
+    expect(ler('main.ts')).toContain('fichasDaCidade && !bot ? criarConversaLivre')
   })
 })

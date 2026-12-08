@@ -35,15 +35,33 @@ function json(v: string): unknown {
   try { return JSON.parse(v) } catch { return undefined }
 }
 
-/** Valor utilizável da chave: não vazio, JSON válido no formato esperado. Vazio/ inválido nunca substitui nada. */
+const objeto = (o: unknown): o is Record<string, unknown> => !!o && typeof o === 'object' && !Array.isArray(o)
+const contador = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0
+
+/** Validação da estrutura realmente consumida por cada dono da chave (inclusive memória legada sem v). */
 export function valorValido(chave: string, valor: unknown): valor is string {
   if (typeof valor !== 'string' || !valor.trim()) return false
-  if (chave === 'jogo-idiomas:estiloAndar') return /^\d+$/.test(valor.trim())
+  if (chave === 'jogo-idiomas:estiloAndar') return /^\d+$/.test(valor) && contador(Number(valor))
   const o = json(valor)
-  if (!o || typeof o !== 'object' || Array.isArray(o)) return false
-  if (chave === 'freiburg-memoria-v1') return Object.keys(o).length > 0
-  if (chave === 'jogo-idiomas:carimbosVistos') return Object.keys(o).length > 0
-  return true
+  if (!objeto(o)) return false
+  switch (chave) {
+    case 'freiburg-memoria-v1':
+      return (o.v === undefined || (contador(o.v) && o.v >= 1 && o.v <= 3))
+        // A migração histórica também aceita saves parciais com herói/progresso, sem visitas ou lex.
+        && (contador(o.visitas) || typeof o.lenaAmiga === 'boolean'
+          || ['lex', 'hero', 'profile', 'vocab', 'progresso', 'world', 'diary', 'orders', 'discoveries', 'interiors'].some(k => objeto(o[k])))
+        && (o.visitas === undefined || contador(o.visitas))
+        && (o.lenaAmiga === undefined || typeof o.lenaAmiga === 'boolean')
+        && ['lex', 'hero', 'profile', 'vocab', 'progresso', 'world', 'diary', 'orders', 'discoveries', 'interiors']
+          .every(k => o[k] === undefined || objeto(o[k]))
+    case 'jogo-idiomas:conversa':
+      return o.v === 1 && objeto(o.registro) && objeto(o.relacoes) && Array.isArray(o.conversas) && objeto(o.turnos)
+    case 'jogo-idiomas:camadas':
+      return ['orig', 'rom', 'pt'].every(k => typeof o[k] === 'boolean')
+    case 'jogo-idiomas:carimbosVistos':
+      return Object.keys(o).length > 0 && Object.values(o).every(contador)
+    default: return false
+  }
 }
 
 /** Peso de progresso do save principal (visitas, palavras, cidades): o snapshot nunca troca um save maior. */
@@ -57,17 +75,17 @@ export function pesoMemoria(valor: string): number {
 }
 
 function marcaLocal(storage: Leitura): number {
-  try { return Number(storage.getItem(CHAVE_MARCA_LOCAL)) || 0 } catch { return 0 }
+  try { const n = Number(storage.getItem(CHAVE_MARCA_LOCAL)); return contador(n) ? n : 0 } catch { return 0 }
 }
 
 /** Confere o formato do snapshot vindo do Swift; malformado vira `null`. */
 export function normalizarSnapshot(s: unknown): SnapshotDadosLocais | null {
   if (!s || typeof s !== 'object') return null
   const o = s as Record<string, unknown>
-  if (o.v !== 1 || !o.chaves || typeof o.chaves !== 'object') return null
+  if (o.v !== 1 || !objeto(o.chaves) || !contador(o.atualizadoEm)) return null
   const chaves: Record<string, string> = {}
   for (const [k, v] of Object.entries(o.chaves as Record<string, unknown>)) if (ehChaveDadoLocal(k) && valorValido(k, v)) chaves[k] = v
-  return { v: 1, atualizadoEm: Number(o.atualizadoEm) || 0, chaves }
+  return { v: 1, atualizadoEm: o.atualizadoEm, chaves }
 }
 
 export interface ResultadoHidratacao { restauradas: string[]; mantidas: string[] }
@@ -94,14 +112,14 @@ export function hidratarDadosLocais(storage: Escrita, snapshotInicial: unknown):
     if (!restaurar || local === nativo) { res.mantidas.push(chave); continue }
     try { storage.setItem(chave, nativo); res.restauradas.push(chave) } catch { return res }
   }
-  if (res.restauradas.length) {
+  if (res.restauradas.length || res.mantidas.length) {
     try { storage.setItem(CHAVE_MARCA_LOCAL, String(Math.max(marca, snap.atualizadoEm))) } catch { /* ok */ }
   }
   return res
 }
 
 /** Snapshot das chaves do catálogo presentes e válidas no localStorage. */
-export function montarSnapshot(storage: Leitura, agora = Date.now()): SnapshotDadosLocais {
+export function montarSnapshot(storage: Leitura, agora = marcaLocal(storage)): SnapshotDadosLocais {
   const chaves: Record<string, string> = {}
   for (const chave of CHAVES_DADOS_LOCAIS) {
     try {
@@ -159,14 +177,16 @@ export function descarregarEspelho(storage: Leitura, bridge: PonteDadosLocais | 
  * Devolve false se o armazenamento recusar (cheio, modo privado); o jogo segue jogável.
  */
 export function gravarDadoLocal(storage: Escrita, chave: ChaveDadoLocal, valor: string, bridge: PonteDadosLocais | null = ponteNativa()): boolean {
-  // Marca antes do valor (quem lê só a chave vê sempre o valor por último); falhou o valor, a marca volta.
-  let marcaAntes: string | null = null
-  try { marcaAntes = storage.getItem(CHAVE_MARCA_LOCAL) } catch { /* ok */ }
-  try { storage.setItem(CHAVE_MARCA_LOCAL, String(Date.now())) } catch { /* ok */ }
-  try { storage.setItem(chave, valor) } catch {
-    try { if (marcaAntes !== null) storage.setItem(CHAVE_MARCA_LOCAL, marcaAntes) } catch { /* ok */ }
-    return false
-  }
+  if (!valorValido(chave, valor)) return false
+  // A marca reflete a gravação, não o envio atrasado. Falha do valor não avança a marca.
+  try { storage.setItem(chave, valor) } catch { return false }
+  try { storage.setItem(CHAVE_MARCA_LOCAL, String(Math.max(Date.now(), marcaLocal(storage) + 1))) } catch { /* ok */ }
   agendarEspelho(storage, bridge)
   return true
+}
+
+/** Bot não resolve sequer o accessor do armazenamento real (incluindo preferências). */
+export function armazenamentoDaSessao(bot: boolean, real: () => Escrita): Escrita | null {
+  if (bot) return null
+  try { return real() } catch { return null }
 }

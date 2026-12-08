@@ -1,47 +1,66 @@
-# Resumo por plataforma — Empacotamento Apple offline (Missão #654 / Parte t3 #659)
+# #654 — Evidência final integrada (t4 / #685)
 
-Gerado em ambiente Linux descartável (sem macOS, Xcode ou identidade Apple) a partir de:
-- `npm run build`
-- `npm run apple:pacote -- --evidencias docs/evidencias/issue-654`
-- `npm run apple:validar -- --json docs/evidencias/issue-654/validacao-offline.json`
+Código auditado: 4df454f (t1 + t2 + t3 + correções #685). Ambiente Linux, sem Xcode, Swift/WebKit ou identidade autorizada Apple. Esta evidência substitui a validação de pré-integração t3: **os dois perfis executaram o runtime real t1, sem shim**.
 
-## 1. Resumo dos bundles auditados
+## Gates e empacotamento
 
-| Perfil | Origem do conteúdo | Arquivos | Tamanho | Cidades | Modelos / Animações / Interiores | Texturas | Fontes remotas | Áudios pré-gravados | Auditoria offline |
-| --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- |
-| **macOS (`desktop`)** | `desktop-dist` (`dist/`) | 220 | 149,13 MB (156.375.924 B) | 5 (`freiburg`, `strasbourg`, `kyoto`, `cairo`, `xian`) | 95 / 8 / 29 | 14 | 0 (sistema Apple nativo) | 6 MP3 + `manifest.json` (6.425 clipes catalogados) | **OK** (152 obrigatórios, 0 ausentes, 0 URLs externas) |
-| **iPhone (`leve`)** | `fallback-dist-perfil-leve-aguardando-653` (sem pipeline duplicado; pronto para `--pacote-leve` / `PACOTE_LEVE_653` / auto-detecção da `#653`) | 220 | 149,13 MB (156.375.924 B) | 5 (`freiburg`, `strasbourg`, `kyoto`, `cairo`, `xian`) | 95 / 8 / 29 | 14 | 0 (sistema Apple nativo) | 6 MP3 + `manifest.json` (6.425 clipes catalogados) | **OK** (152 obrigatórios, 0 ausentes, 0 URLs externas) |
+Saída 0 para os quatro comandos de aceite:
 
-Manifestos resumidos:
-- [`bundle-macos-resumo.json`](bundle-macos-resumo.json)
-- [`bundle-ios-resumo.json`](bundle-ios-resumo.json)
-- [`relatorio-artefatos.json`](relatorio-artefatos.json)
+- npm run check — 213 arquivos de teste, 3.505 testes passed, 1 skipped (teste do Swift real que depende de macOS/WebKit); tsc, peso, currículo, listas-alvo, validação de entrega PASS e escala.
+- npm run build — cliente /jogo/ e servidor.
+- npm run apple:pacote -- --evidencias docs/evidencias/issue-654.
+- PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers npm run apple:validar -- --json docs/evidencias/issue-654/validacao-offline.json.
 
-## 2. Classificação honesta de artefatos nativos e assinatura
+Gerador Xcode --checar: 18 arquivos sincronizados. Sintaxe e ajuda do instalador: OK. [Logs da #685](../issue-685/).
 
-| Plataforma | Bundle web offline | Artefato nativo instalável gerado aqui? | Motivo | Passo único local no MacBook |
-| --- | --- | --- | --- | --- |
-| **macOS** | Gerado e auditado (`dist-apple/macos/web/`, `apple/WebBundles/macos/`) | **Não** (`macos.appGerado = false`) | Ambiente Linux sem macOS/Xcode/identidade Apple | `./apple/instalar-mac-iphone.sh` gera `dist-apple/macos/JogoIdiomas.app` |
-| **iPhone (iOS)** | Gerado e auditado (`dist-apple/ios/web/`, `apple/WebBundles/ios/`) | **Não** (`ios.buildAssinadaInstalavel = false`) | Ambiente Linux sem macOS/Xcode/identidade Apple (nunca classifica simulador `iphonesimulator` nem IPA sem assinatura como instalável) | `./apple/instalar-mac-iphone.sh --team <TEAM_ID>` compila assinado (`iphoneos`) e instala no iPhone conectado, ou abre `apple/JogoIdiomas.xcodeproj` no Xcode |
+| Bundle web | Arquivos (sem o manifesto Apple gerado) | Bytes | Obrigatórios | Voz real | Referências externas obrigatórias |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| macOS desktop (dist) | 220 | 156.381.612 | 152 | 6 | 0 |
+| iPhone leve (fallback) | 220 | 156.381.612 | 152 | 6 | 0 |
 
-> Nota sobre execução paralela na missão `#654`: nesta branch isolada (`t3` / `#659`), o runtime web de `t1` (`#657`) e o projeto Xcode `apple/JogoIdiomas.xcodeproj` de `t2` (`#658`) ainda correm em paralelo antes da integração em `mission/654`. Portanto, `relatorio-artefatos.json` registra honestamente `projetoXcode.presente = false` aqui e `validacao-offline.json` registra `runtimeT1Integrado = false` (ativando a camada de emulação do host `WKUserScript` no Playwright até o merge de `t1`). Após a integração de `t1 + t2 + t3` em `mission/654`, reexecutar `npm run apple:pacote` e `npm run apple:validar -- --exigir-t1` validará diretamente o runtime integrado de `t1` e o projeto Xcode de `t2`.
+Cinco cidades no conteúdo (Freiburg, Strasbourg, Kyoto, Cairo, Xi'an), arquivos locais, 6.425 registros no manifesto de voz e 6 MP3 pré-gravados com bytes e SHA-256 verificados. SHA-256 do inventário de ambos os bundles: d8bbb5c519d6c8a7592de262cfd86cdc4263d54f971ba3ed87f293de32e95e96. O E2E registra esse mesmo hash. O pacote real da #653 não estava na branch: iOS registra pacoteLeve653.consumido=false e origem fallback-dist-perfil-leve-aguardando-653. Fixtures validam consumo de diretório/lista parcial da #653 sem recompressão; não se alega redução do peso neste fallback.
 
-## 3. Validação E2E offline (Playwright headless, rede bloqueada, zero capturas de tela)
+[Manifesto macOS resumido](bundle-macos-resumo.json) · [Manifesto iOS resumido](bundle-ios-resumo.json) · [Relatório de artefatos](relatorio-artefatos.json).
 
-Fonte completa: [`validacao-offline.json`](validacao-offline.json). Executado em Chromium headless com **WebGL por software (SwiftShader CPU)** no container Linux (tempos abaixo refletem renderização por software sem GPU dedicada; não representam FPS em Apple Silicon).
+## Execução funcional offline
 
-| Etapa validada com rede desligada | macOS desktop (`800×700`, `perfilLeve: false`) | iPhone 13 leve (`390×664`, `perfilLeve: true`) |
+[JSON completo](validacao-offline.json) · [Log da execução](../issue-685/validacao-offline.txt).
+
+Ambiente: Chromium headless em Linux, ANGLE/SwiftShader (WebGL por software), uma página ativa por vez, sem captura de tela. Host HTTP de loopback + arquivo de espelho v1 simulado, bloqueio da rede externa do jogo; 503 da API simulada, não WebKit/URLSession. Eventos DOM de teclado/toque exercitam os listeners reais em renderização por software. O cenário posiciona o personagem próximo à Frau Hug para tornar determinístico o encontro e usa a função de viagem do jogo; não é teste de ergonomia/gesto físico. O áudio entrou em playing e carregou, não se avaliou som audível. Durações não são benchmark Apple.
+
+| Prova | macOS desktop (viewport 800×700) | iPhone 13 leve (emulação Chromium) |
 | --- | --- | --- |
-| 1. Abertura limpa em Freiburg (`transitionState === 'pronto'`) | **OK** (68,7 s em SwiftShader) | **OK** (42,1 s em SwiftShader) |
-| 2. Tela inicial → A1 e andar em Freiburg | **OK** (teclado WASD, deslocamento `1,45 m`) | **OK** (toque no chão, deslocamento `0,51 m`) |
-| 3. `voz/manifest.json` + fala pré-gravada `hug-zjgggl.mp3` + `Range` 206 | **OK** (HTTP 200 manifesto, HTTP 206 `51034 B` + probe `1024 B`, `loaded=true`, `played=true`, 0 erros) | **OK** (HTTP 200 manifesto, HTTP 206 `51034 B` + probe `1024 B`, `loaded=true`, `played=true`, 0 erros) |
-| 4. Salvar vocabulário (`de:die Brezel`) + escolha (`item:Brezel`) + conversa livre offline (`503` → motor local) + `dados-locais-v1.json` | **OK** (`6× HTTP 503` em `/jogo/api/*`, fallback local não bloqueante, 2 chaves persistidas em disco) | **OK** (`6× HTTP 503` em `/jogo/api/*`, fallback local não bloqueante, 2 chaves persistidas em disco) |
-| 5. Troca de cidade offline (`freiburg` → `strasbourg`) | **OK** (`hero.city === 'strasbourg'` no `localStorage` e em disco) | **OK** (`hero.city === 'strasbourg'` no `localStorage` e em disco) |
-| 6A. Reabertura normal de sessão (nova página, sem `?cidade=`) | **OK** (reabriu em `strasbourg`, `A1`, vocabulário preservado) | **OK** (reabriu em `strasbourg`, `A1`, vocabulário preservado) |
-| 6B. Simulação de atualização (`localStorage` limpo, hidratação via `dados-locais-v1.json`) | **OK** (`strasbourg`, `A1`, `de:die Brezel`, `item:Brezel` e `jogo-idiomas:conversa` restaurados) | **OK** (`strasbourg`, `A1`, `de:die Brezel`, `item:Brezel` e `jogo-idiomas:conversa` restaurados) |
-| Erros / Requisições externas / Assets 404 | `0 pageErrors` · `0 consoleErrors` · `0 externas` · `0 404` | `0 pageErrors` · `0 consoleErrors` · `0 externas` · `0 404` |
+| Status final | **OK**, 922,3 s | **OK**, 519,1 s |
+| Runtime t1 integrado, appInfo real, shim pré-merge | true / true / false | true / true / false |
+| Abertura inicial Freiburg | pronto, A1 após seleção | pronto, A1 após seleção |
+| Perfil leve efetivo | false | true |
+| Movimento verificado | 1,45 m por teclado | 0,51 m por toque |
+| Fala hug-zjgggl.mp3 | carregou + playing; HTTP 206 (0–1023/51.034 bytes) | carregou + playing; HTTP 206 (0–1023/51.034 bytes) |
+| Progresso | die Brezel salva; flag item:Brezel | die Brezel salva; flag item:Brezel |
+| Conversa local | 6× 503 e resposta local | 6× 503 e resposta local |
+| Persistência | 5 chaves no envelope v1 em disco | 5 chaves no envelope v1 em disco |
+| Viagem | Freiburg → Strasbourg; cidade salva no espelho | Freiburg → Strasbourg; cidade salva no espelho |
+| Reabertura A (mesmo contexto) | Strasbourg/A1/vocabulário preservados | Strasbourg/A1/vocabulário preservados |
+| Reabertura B (novo contexto sem localStorage) | 5 chaves hidratadas: conversa, camadas, carimbos e estilo idênticos; cidade/vocab/flag mantidos | 5 chaves hidratadas: conversa, camadas, carimbos e estilo idênticos; cidade/vocab/flag mantidos |
+| Requisições locais | 187 | 187 |
+| Externas / pageErrors / consoleErrors inesperados / assets404 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
 
-## 4. O que só o Caio valida no MacBook e no iPhone físicos
+## Artefatos acessíveis e passo local
 
-- Rodar `./apple/instalar-mac-iphone.sh` no MacBook para compilar `dist-apple/macos/JogoIdiomas.app` e assinar/instalar `JogoIdiomasIOS` no iPhone físico.
-- Abrir ambos em **modo avião** no MacBook e no iPhone reais e conferir fluidez em GPU Apple Silicon, resposta ao toque/trackpad, reprodução do áudio nos alto-falantes e sobrevivência do save após fechar/reinstalar uma nova build.
+- Versionados: [projeto Xcode](../../../apple/JogoIdiomas.xcodeproj), [fontes](../../../apple/Shared), [instalador](../../../apple/instalar-mac-iphone.sh) e [guia Apple](../../../apple/README.md).
+- Gerados no workspace: dist-apple/macos/web/ e dist-apple/ios/web/, espelhados em apple/WebBundles/{macos,ios}/. Não enviados como downloads; ambos são bundles web, não binários nativos. Reprodução pelo instalador, ou npm run apple:pacote depois da build.
+- **Nenhum Mach-O macOS, IPA ou app iPhone assinado gerado neste Linux.** macos.appGerado=false; ios.buildAssinadaVerificada=false; ios.buildAssinadaInstalavel=false. Sem simulator sendo classificado como dispositivo.
+- Único passo no MacBook com Xcode/Node 24: `./apple/instalar-mac-iphone.sh`. Mac ad hoc local; iPhone físico com identidade e Personal Team, senão abre projeto no Xcode para selecionar equipe, dispositivo e Run. Assinatura e provisionamento não versionados.
+
+## O que ficou por plataforma
+
+| Item | Linux nesta revisão | MacBook / iPhone reais |
+| --- | --- | --- |
+| Auditoria de 5 chaves, migração, modo bot, SHA, HTTP simulado | Testado deterministicamente | Reproduzir nos dispositivos |
+| Xcode PBX, entitlements, plists, ícones, gerador | Conferido estruturalmente, sem visualização de imagem | Compilar com Xcode/actool |
+| Range 206/416, cancelamento e escrita nativa | Código auditado e regressões Swift adicionadas; suíte real pulada por ambiente | Executar npx vitest run scripts/apple-projeto.test.ts no Mac |
+| Primeira abertura offline, movimento, fala, save, viagem e atualização | E2E dos dois perfis acima, não WKWebView | Executar em modo avião antes da primeira abertura; validar controles, áudio físico, persistência após fechar e instalar nova build por cima |
+| Mach-O, ad hoc Mac, Personal Team e instalação iPhone | Não gerados/não testados | Executar instalador local, conferir relatório e execução do produto |
+| FPS Apple, notch/safe-area, foco e toque | Não julgados visualmente | Dono confirma em aparelho físico |
+
+Dados locais: freiburg-memoria-v1, jogo-idiomas:conversa, jogo-idiomas:camadas, jogo-idiomas:carimbosVistos, jogo-idiomas:estiloAndar; a marca de última escrita não é progresso. O espelho real é Application Support/<bundleId>/dados-locais-v1.json no container de cada app. Ver caminhos completos, garantias e ressalvas no [README](../../../apple/README.md).

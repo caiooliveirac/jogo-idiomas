@@ -14,7 +14,7 @@ import { esc } from './vocab.ts'
 import { fichaAbas, ligarFicha, renderCadernoHtml, type AbaFicha, type SheetPedagogyState } from './ficha.ts'
 import { atalhos, type Atalho } from '../content/atalhos.ts'
 import { activeInterior } from '../core/interiores.ts'
-import { gravarDadoLocal } from './dados-locais.ts'
+import { armazenamentoDaSessao, gravarDadoLocal, valorValido } from './dados-locais.ts'
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 const VISTO = 'jogo-idiomas:carimbosVistos' as const
@@ -191,9 +191,14 @@ export function createPainel(o: PainelOpts): Painel {
   let jogo: Game | null = null, feitosAntes = new Map<string, number>()
   let toqueParaMundo: ((x: number, y: number) => Vec) | null = null
 
-  const vistos = (cidade: string) => { try { return Number(JSON.parse(localStorage.getItem(VISTO) ?? '{}')[cidade]) || 0 } catch { return 0 } }
+  const st = armazenamentoDaSessao(o.bot, () => localStorage)
+  const lerVistos = (): Record<string, number> => {
+    try { const raw = st?.getItem(VISTO); if (valorValido(VISTO, raw)) return JSON.parse(raw) } catch { /* sem armazenamento */ }
+    return {}
+  }
+  const vistos = (cidade: string) => lerVistos()[cidade] ?? 0
   const marcarVistos = (cidade: string, n: number) => {
-    try { const v = JSON.parse(localStorage.getItem(VISTO) ?? '{}'); v[cidade] = n; gravarDadoLocal(localStorage, VISTO, JSON.stringify(v)) } catch { /* sem armazenamento */ }
+    if (st) gravarDadoLocal(st, VISTO, JSON.stringify({ ...lerVistos(), [cidade]: n }))
   }
   const agora = (g: Game) => agoraJogo(g.state) // relógio do mundo (12× o real, só jogando)
   const aberto = () => !menu.hidden || !mapa.hidden || !atalhos.hidden

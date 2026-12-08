@@ -1,4 +1,5 @@
 import Foundation
+import CoreFoundation
 import WebKit
 #if os(iOS)
 import UIKit
@@ -70,11 +71,6 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         "jogo-idiomas:estiloAndar",
     ]
 
-    private struct ValidatedPayload {
-        let data: Data
-        let keyCount: Int
-    }
-
     let config: GameAppConfig
     let directoryURL: URL
     let fileURL: URL
@@ -84,9 +80,9 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         qos: .utility
     )
 
-    init(config: GameAppConfig = .fromMainBundle()) {
+    init(config: GameAppConfig = .fromMainBundle(), storageDirectory: URL? = nil) {
         self.config = config
-        let resolvedDir = Self.resolveStorageDirectory(bundleId: config.bundleId)
+        let resolvedDir = storageDirectory ?? Self.resolveStorageDirectory(bundleId: config.bundleId)
         self.directoryURL = resolvedDir
         self.fileURL = resolvedDir.appendingPathComponent(Self.fileName, isDirectory: false)
         super.init()
@@ -107,7 +103,7 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         }
 
         let fallbackBase = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? fileManager.temporaryDirectory
+            ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support", isDirectory: true)
         return fallbackBase.appendingPathComponent(bundleId, isDirectory: true)
     }
 
@@ -199,8 +195,11 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         }
 
         let source = """
-        window.__JOGO_APP__ = \(appJSON);
-        window.__JOGO_DADOS_INICIAIS__ = \(initialDataJSON);
+        if (location.protocol === 'jogo-idiomas:' && location.hostname === 'app' &&
+            ['/', '/jogo/', '/jogo/index.html'].includes(location.pathname)) {
+            window.__JOGO_APP__ = \(appJSON);
+            window.__JOGO_DADOS_INICIAIS__ = \(initialDataJSON);
+        }
         """
 
         return WKUserScript(
@@ -217,7 +216,12 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         didReceive message: WKScriptMessage
     ) {
         guard message.name == Self.messageHandlerName else { return }
-        guard message.frameInfo.isMainFrame else { return }
+        guard message.frameInfo.isMainFrame,
+              let url = message.frameInfo.request.url,
+              Self.isGameDocument(url) else { return }
+        // Defense in depth: bot nunca escreve sequer se o JS enviar uma mensagem.
+        guard !(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? [])
+            .contains(where: { $0.name == "bot" && $0.value == "1" }) else { return }
 
         let origin = message.frameInfo.securityOrigin
         guard origin.protocol.lowercased() == Self.schemeName,
@@ -225,11 +229,7 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
             return
         }
 
-        guard let payload = Self.validateAndEncodePayload(message.body) else {
-            return
-        }
-
-        persistAtomically(payload)
+        persist(message.body)
     }
 
     /// Aguarda escritas assíncronas já enfileiradas concluírem (usado no encerramento do app).
@@ -237,7 +237,19 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         writeQueue.sync {}
     }
 
-    private func persistAtomically(_ payload: ValidatedPayload) {
+    static func isGameDocument(_ url: URL) -> Bool {
+        url.scheme == schemeName && url.host == GameSchemeHandler.host
+            && url.user == nil && url.password == nil && url.port == nil
+            && ["/", "/jogo/", "/jogo/index.html"].contains(url.path)
+    }
+
+    /// Filtro e merge no disco na mesma fila. Ausência de chave nunca significa apagar.
+    func persist(_ body: Any) {
+        guard let incoming = Self.extractValidatedObject(from: body, allowUnknownKeysFiltered: false),
+              let incomingKeys = incoming["chaves"] as? [String: String], !incomingKeys.isEmpty,
+              let timestamp = incoming["atualizadoEm"] as? Int64,
+              let encoded = try? JSONSerialization.data(withJSONObject: incoming),
+              encoded.count <= Self.maxPayloadBytes else { return }
         #if os(iOS)
         let backgroundTask = OneShotBackgroundTask(name: "JogoIdiomasSalvarDadosLocais")
         #endif
@@ -247,22 +259,25 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
             defer { backgroundTask.end() }
             #endif
 
-            // Proteção extra: nunca sobrescreve um save já preenchido com um snapshot vazio.
-            if payload.keyCount == 0,
-               let existing = self.readValidatedFileOnQueue(),
-               let existingKeys = existing["chaves"] as? [String: String],
-               !existingKeys.isEmpty {
-                return
+            var keys: [String: String] = [:]
+            if FileManager.default.fileExists(atPath: self.fileURL.path) {
+                // Não destruir arquivo existente em caso de leitura inválida ou versão futura.
+                guard let existing = self.readValidatedFileOnQueue(),
+                      let oldKeys = existing["chaves"] as? [String: String],
+                      let oldTimestamp = existing["atualizadoEm"] as? Int64,
+                      timestamp >= oldTimestamp else { return }
+                keys = oldKeys
             }
-
+            keys.merge(incomingKeys) { _, newer in newer }
+            let merged: [String: Any] = ["v": Self.schemaVersion, "atualizadoEm": timestamp, "chaves": keys]
+            guard let data = try? JSONSerialization.data(withJSONObject: merged, options: [.sortedKeys]),
+                  data.count <= Self.maxPayloadBytes else { return }
             do {
                 try FileManager.default.createDirectory(
-                    at: self.directoryURL,
-                    withIntermediateDirectories: true,
-                    attributes: nil
+                    at: self.directoryURL, withIntermediateDirectories: true, attributes: nil
                 )
                 Self.ensureIncludedInBackup(self.directoryURL)
-                try payload.data.write(to: self.fileURL, options: [.atomic])
+                try data.write(to: self.fileURL, options: [.atomic])
                 Self.ensureIncludedInBackup(self.fileURL)
             } catch {
                 // Falha isolada de I/O não interrompe a sessão em andamento.
@@ -296,7 +311,8 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
             return nil
         }
         let atualizadoEm = timestampNumber.doubleValue
-        guard atualizadoEm.isFinite, atualizadoEm >= 0 else {
+        guard atualizadoEm.isFinite, atualizadoEm >= 0, atualizadoEm <= 9_007_199_254_740_991,
+              atualizadoEm.rounded(.towardZero) == atualizadoEm else {
             return nil
         }
 
@@ -312,10 +328,11 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
                 }
                 return nil
             }
-            guard let stringValue = value as? String else {
-                return nil
-            }
-            guard stringValue.utf8.count <= maxValueBytes else {
+            guard let stringValue = value as? String,
+                  stringValue.utf8.count <= maxValueBytes, isValidValue(key, stringValue) else {
+                // Um snapshot da versão anterior podia guardar uma preferência inválida.
+                // Recuperar as demais chaves dele; mensagens novas continuam estritas.
+                if allowUnknownKeysFiltered { continue }
                 return nil
             }
             validatedKeys[key] = stringValue
@@ -328,19 +345,46 @@ final class GameStorageBridge: NSObject, WKScriptMessageHandler {
         ]
     }
 
-    private static func validateAndEncodePayload(_ body: Any) -> ValidatedPayload? {
-        guard let validated = extractValidatedObject(from: body, allowUnknownKeysFiltered: false),
-              let keys = validated["chaves"] as? [String: String],
-              let encoded = try? JSONSerialization.data(
-                  withJSONObject: validated,
-                  options: [.sortedKeys]
-              ),
-              encoded.count <= maxPayloadBytes else {
-            return nil
+    // Mesmo contrato de src/ui/dados-locais.ts (não aceitar JSON arbitrário nem string vazia).
+    static func isValidValue(_ key: String, _ value: String) -> Bool {
+        func counter(_ raw: Any?) -> Bool {
+            guard let n = raw as? NSNumber, !isBoolean(n) else { return false }
+            let v = n.doubleValue
+            return v.isFinite && v >= 0 && v <= 9_007_199_254_740_991 && v.rounded(.towardZero) == v
         }
-
-        return ValidatedPayload(data: encoded, keyCount: keys.count)
+        func boolean(_ raw: Any?) -> Bool {
+            guard let n = raw as? NSNumber else { return false }
+            return isBoolean(n)
+        }
+        if key == "jogo-idiomas:estiloAndar" {
+            guard !value.isEmpty, value.utf8.allSatisfy({ $0 >= 48 && $0 <= 57 }),
+                  let n = Int64(value) else { return false }
+            return n <= 9_007_199_254_740_991
+        }
+        guard let data = value.data(using: .utf8),
+              let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return false }
+        switch key {
+        case "freiburg-memoria-v1":
+            if let v = o["v"] {
+                guard counter(v), let n = v as? NSNumber, (1...3).contains(n.intValue) else { return false }
+            }
+            let fields = ["lex", "hero", "profile", "vocab", "progresso", "world", "diary", "orders", "discoveries", "interiors"]
+            guard counter(o["visitas"]) || boolean(o["lenaAmiga"]) || fields.contains(where: { o[$0] is [String: Any] }),
+                  o["visitas"] == nil || counter(o["visitas"]),
+                  o["lenaAmiga"] == nil || boolean(o["lenaAmiga"]) else { return false }
+            return fields.allSatisfy { o[$0] == nil || o[$0] is [String: Any] }
+        case "jogo-idiomas:conversa":
+            return counter(o["v"]) && (o["v"] as? NSNumber)?.intValue == 1
+                && o["registro"] is [String: Any] && o["relacoes"] is [String: Any]
+                && o["conversas"] is [Any] && o["turnos"] is [String: Any]
+        case "jogo-idiomas:camadas":
+            return ["orig", "rom", "pt"].allSatisfy { boolean(o[$0]) }
+        case "jogo-idiomas:carimbosVistos":
+            return !o.isEmpty && o.values.allSatisfy { counter($0) }
+        default: return false
+        }
     }
+
 }
 
 #if os(iOS)

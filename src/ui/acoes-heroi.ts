@@ -9,7 +9,7 @@ import { campainha, somBicicleta } from './som-bicicleta.ts'
 import type { View } from '../render/scene.ts'
 import { estilosAndar, gestosHeroi } from '../content/elenco.ts'
 import type { Gesto } from '../core/comportamento.ts'
-import { gravarDadoLocal } from './dados-locais.ts'
+import { armazenamentoDaSessao, gravarDadoLocal, valorValido } from './dados-locais.ts'
 
 const ESTILO = 'jogo-idiomas:estiloAndar' as const
 
@@ -24,9 +24,10 @@ export interface AcoesHeroi {
   pilotando(): boolean
 }
 
-export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean): AcoesHeroi {
+export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean, bot = false): AcoesHeroi {
   const ac = view.acaoHeroi.estado
-  try { ac.estiloAndar = Number(localStorage.getItem(ESTILO)) || 0 } catch { /* sem armazenamento */ }
+  const st = armazenamentoDaSessao(bot, () => localStorage)
+  try { const raw = st?.getItem(ESTILO); if (valorValido(ESTILO, raw)) ac.estiloAndar = Number(raw) % estilosAndar.length } catch { /* sem armazenamento */ }
   let correrToque = false
   let alvo: { x: number; z: number } | null = null, ultimoFreio = 0
   const pode = (g: Game) => livre() && !g.state.interior && (g.state.phase === 'explorar' || g.state.phase === 'regata')
@@ -34,7 +35,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean):
     pode(g) && iniciarAcao(ac, a, g.state.t, gesto, view.duracaoGesto(gesto ?? (a === 'pular' ? 'pular' : 'rolar')))
   const trocarEstilo = () => {
     ac.estiloAndar = (ac.estiloAndar + 1) % estilosAndar.length
-    try { gravarDadoLocal(localStorage, ESTILO, String(ac.estiloAndar)) } catch { /* ok */ }
+    if (st) gravarDadoLocal(st, ESTILO, String(ac.estiloAndar))
     rotular()
   }
 
