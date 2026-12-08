@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { deflateSync } from 'node:zlib'
+import { deflateSync, inflateSync } from 'node:zlib'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 export const REPO_ROOT = resolve(SCRIPT_DIR, '..')
@@ -1039,6 +1039,35 @@ export function gerarProjetoCompleto() {
   return { arquivos, ids }
 }
 
+/**
+ * Conteúdo de um PNG sem a compressão: assinatura, todos os chunks menos o IDAT e os pixels inflados.
+ * O deflate devolve bytes diferentes conforme o zlib do Node (Mac x servidor) para a mesma imagem.
+ * Lança se o arquivo não for uma sequência exata de chunks com CRC válido.
+ */
+function conteudoPng(buf) {
+  const partes = [buf.subarray(0, 8)]
+  const idat = []
+  for (let p = 8; p < buf.length; ) {
+    const tamanho = buf.readUInt32BE(p)
+    const corpo = buf.subarray(p + 4, p + 8 + tamanho) // tipo + dados
+    if (buf.readUInt32BE(p + 8 + tamanho) !== crc32(corpo)) throw new Error('CRC de chunk inválido')
+    if (corpo.toString('latin1', 0, 4) === 'IDAT') idat.push(corpo.subarray(4))
+    else partes.push(corpo)
+    p += 12 + tamanho
+  }
+  return Buffer.concat([...partes, inflateSync(Buffer.concat(idat))])
+}
+
+function mesmoConteudo(rel, atual, esperado) {
+  if (atual.equals(esperado)) return true
+  if (!rel.endsWith('.png')) return false
+  try {
+    return conteudoPng(atual).equals(conteudoPng(esperado))
+  } catch {
+    return false // o arquivo no disco não é um PNG íntegro
+  }
+}
+
 export function executarGeracao({ baseDir = APPLE_DIR, apenasChecar = false } = {}) {
   const { arquivos } = gerarProjetoCompleto()
   const divergentes = []
@@ -1048,7 +1077,7 @@ export function executarGeracao({ baseDir = APPLE_DIR, apenasChecar = false } = 
     const esperado = Buffer.isBuffer(conteudo) ? conteudo : Buffer.from(conteudo, 'utf8')
     const atual = existsSync(destino) ? readFileSync(destino) : null
 
-    if (atual && atual.equals(esperado)) continue
+    if (atual && mesmoConteudo(rel, atual, esperado)) continue
 
     if (apenasChecar) {
       divergentes.push(rel)
