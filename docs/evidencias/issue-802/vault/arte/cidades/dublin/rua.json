@@ -1,0 +1,188 @@
+{
+ "cidade": "dublin",
+ "pais": "Ireland",
+ "idioma": "en (ga nas placas bilíngues)",
+ "rua": {
+  "nome": "River Liffey quays, Temple Bar and Trinity College, Dublin",
+  "trecho": "Bachelors Walk → Ha'penny Bridge → Temple Bar → Trinity College → Dublin Castle / Christ Church; Connolly Station ao norte; Guinness Storehouse (oeste) e Samuel Beckett Bridge (leste) como silhuetas de expansão"
+ },
+ "paleta": "Dublin red-brown brick, Wicklow granite and Portland stone greys, bottle green and cream cast iron, Georgian door colours (red, yellow, cobalt blue, racing green), grey-green Liffey water, warm lamp light",
+ "minimoReferencias": 12,
+ "estiloReferencia": "família diorama pintado de Freiburg/Strasbourg: arte/marcos/kaufhaus/beauty.png (marco), arte/casas/kitA.png (kit)",
+ "autorizacao": "#674: Caio aprovou estes 8 marcos e até 1 geração Tripo por marco, sem compra extra; #802 reafirma (nenhuma regeneração paga em série)",
+ "pecas": [
+  {
+   "id": "hapenny",
+   "tipo": "marco",
+   "nome": "Ha'penny Bridge",
+   "noMapa": "anchors.hapennyBridge (0,0) · recorte jogável",
+   "busca": [
+    "Ha'penny Bridge Dublin",
+    "Ha'penny Bridge Liffey",
+    "Liffey Bridge cast iron Dublin"
+   ],
+   "porBusca": 10,
+   "max": 8,
+   "tracos": [
+    "one shallow elliptical cast-iron arch painted white/cream over the Liffey",
+    "three ornate lamp standards on arched iron gantries across the deck",
+    "ribbed lattice balustrade on both sides, low granite quay abutments"
+   ]
+  },
+  {
+   "id": "trinity",
+   "tipo": "marco",
+   "nome": "Trinity College Dublin · Campanile and West Front",
+   "noMapa": "dublinMapa.buildings 'Trinity College · Campanile' (40,24) · recorte jogável",
+   "busca": [
+    "Campanile Trinity College Dublin",
+    "Trinity College Dublin West Front",
+    "Front Square Trinity College Dublin"
+   ],
+   "porBusca": 10,
+   "max": 8,
+   "tracos": [
+    "granite campanile: open four-arch base, belfry with paired columns and balustrade, small dome with lantern",
+    "pale grey Portland stone and granite, no colour except green lead dome",
+    "Palladian West Front behind: central temple portico with four Corinthian columns and pediment"
+   ]
+  },
+  {
+   "id": "templebar",
+   "tipo": "marco",
+   "nome": "The Temple Bar pub, Temple Bar",
+   "noMapa": "anchors.templeBar (-12,14.2) · no jogo é o pub 'The Liffey Lantern' (nome fictício escrito pelo jogo; letreiro do conceito em branco) · recorte jogável · interior dublin-pub-temple-bar",
+   "busca": [
+    "Temple Bar pub Dublin",
+    "The Temple Bar pub facade",
+    "Temple Bar Dublin street pub"
+   ],
+   "porBusca": 10,
+   "max": 8,
+   "tracos": [
+    "bright red painted ground-floor pub front with a deep fascia signboard (BLANK: the game writes the name)",
+    "hanging flower baskets and cast-iron lanterns over the corner doors",
+    "brick upper storeys with white sash windows on a cobbled corner"
+   ]
+  },
+  {
+   "id": "christchurch",
+   "tipo": "marco",
+   "nome": "Christ Church Cathedral, Dublin",
+   "noMapa": "dublinMapa.buildings 'Christ Church Cathedral' (-42,45) · recorte jogável",
+   "busca": [
+    "Christ Church Cathedral Dublin exterior",
+    "Christ Church Cathedral Dublin",
+    "Christ Church Cathedral Dublin bridge Synod Hall"
+   ],
+   "porBusca": 10,
+   "max": 8,
+   "tracos": [
+    "grey limestone Gothic nave with flying buttresses and lancet windows",
+    "square crenellated central tower over the crossing",
+    "covered Gothic footbridge arching over the street to the Synod Hall tower"
+   ]
+  },
+  {
+   "id": "castelo",
+   "tipo": "marco",
+   "nome": "Dublin Castle · Record Tower and Chapel Royal",
+   "noMapa": "dublinMapa.buildings 'Dublin Castle · Record Tower' (-42,22) · recorte jogável",
+   "busca": [
+    "Record Tower Dublin Castle",
+    "Chapel Royal Dublin Castle Record Tower",
+    "Dublin Castle Record Tower"
+   ],
+   "porBusca": 10,
+   "max": 8,
+   "tracos": [
+    "squat round medieval granite tower with battlements and small slit windows",
+    "dark wet-grey rubble stone contrasting with the pale ashlar Gothic-revival Chapel Royal beside it",
+    "Chapel Royal: pinnacles, pointed windows and carved heads along the walls"
+   ]
+  },
+  {
+   "id": "connolly",
+   "tipo": "marco",
+   "nome": "Connolly Station (Amiens Street)",
+   "noMapa": "anchors.connollyStation (32,-42.5) · casca cascaDublin em src/render/estacao.ts · recorte jogável",
+   "busca": [
+    "Connolly Station Dublin facade",
+    "Amiens Street railway station Dublin",
+    "Connolly station exterior Dublin",
+    "Connolly Station clock tower",
+    "Dublin Connolly station front Amiens Street"
+   ],
+   "porBusca": 3,
+   "max": 8,
+   "tracos": [
+    "Italianate granite facade with a tall central campanile tower and clock",
+    "arcaded ground floor with round-headed arches",
+    "symmetrical low wings with balustraded parapet"
+   ]
+  },
+  {
+   "id": "guinness",
+   "tipo": "marco",
+   "nome": "Guinness Storehouse and St James's Gate",
+   "noMapa": "fora do recorte atual: silhueta de expansão a oeste (decisão de posição em t2 #806)",
+   "busca": [
+    "Guinness Storehouse Dublin",
+    "St James's Gate Guinness brewery",
+    "Guinness brewery Dublin building"
+   ],
+   "porBusca": 10,
+   "max": 8,
+   "tracos": [
+    "seven-storey red-brick and cast-iron Chicago-school block with rows of iron-framed windows",
+    "round glass Gravity Bar crowning the roof",
+    "St James's Gate: stone archway with large dark gates in the brewery wall"
+   ]
+  },
+  {
+   "id": "beckett",
+   "tipo": "marco",
+   "nome": "Samuel Beckett Bridge",
+   "noMapa": "fora do recorte atual: silhueta de expansão a leste no Liffey (decisão de posição em t2 #806)",
+   "busca": [
+    "Samuel Beckett Bridge Dublin",
+    "Samuel Beckett Bridge Liffey",
+    "Samuel Beckett Bridge Calatrava"
+   ],
+   "porBusca": 10,
+   "max": 8,
+   "tracos": [
+    "white curved steel pylon leaning back like an Irish harp",
+    "fan of thin white stay cables like harp strings",
+    "low flat deck over grey-green water with the Convention Centre behind"
+   ]
+  },
+  {
+   "id": "casas",
+   "tipo": "kit",
+   "nome": "Georgian townhouses of Dublin (kit dublin-casa1..6)",
+   "variacoes": 6,
+   "noMapa": "casario 'georgiana' (Merrion Square, Temple Bar, Grafton) · meta 12 variações",
+   "busca": [
+    "Georgian doors Dublin",
+    "Merrion Square Georgian houses",
+    "Fitzwilliam Square Dublin houses",
+    "Georgian terrace Dublin"
+   ],
+   "porBusca": 10,
+   "max": 10,
+   "tracos": [
+    "flat red-brick facades, 4 storeys, window heights shrinking floor by floor",
+    "brightly painted panelled doors with semicircular fanlights and stone steps",
+    "black wrought-iron railings over the basement area, parapet hiding the roof"
+   ]
+  }
+ ],
+ "tripo": {
+  "autorizadoPorMarco": 1,
+  "compraExtra": 0,
+  "gerado": [],
+  "saldoVerificado": null,
+  "bloqueio": "BLOQUEIO ARTÍSTICO 08/12/2026 (#805): container sem ~/.config/tripo nem cliente MCP autorizado; nenhuma geração, nenhum crédito gasto"
+ }
+}
