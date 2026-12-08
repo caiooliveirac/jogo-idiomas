@@ -3,6 +3,7 @@
 // a voz e o registro entram por parâmetro; o HTML sai de funções puras (testável sem navegador).
 // Contrato do servidor (t3): POST /conversa/assistente → { ok, resultado }, POST /conversa/assistente/voz → áudio.
 // Sem servidor, um fallback local honesto responde com o que o aparelho tem (fala do morador, ficha, Caderno).
+import type { ResultadoAssistente } from '../core/conversa/assistente.ts'
 import type { AjudasDoTurno, Evidencia, Fala } from '../core/conversa/tipos.ts'
 import {
   memoriaAjudasVazia, registrarEventosAjuda, registrarTurnosElegiveis as registrarTurnosMemoria,
@@ -97,11 +98,40 @@ const falaDe = (x: unknown): Fala | undefined => {
 const TIPOS: readonly TipoAssistenteUI[] = ['traduzir', 'simplificar', 'entender', 'ideias', 'falta_palavra', 'comeco', 'parecido', 'ensaiar', 'naturalidade']
 const TONS: readonly TomUI[] = ['padrao', 'mais-informal', 'mais-educado', 'mais-curto']
 
+/** Compatibilidade de apresentação com o contrato canônico t1/t3 (sem duplicar o motor). */
+function apresentarResultado(r: ResultadoAssistente, tipo: TipoAssistenteUI): RespostaAssistenteUI | null {
+  const esperado = tipo === 'simplificar' ? 'traduzir' : tipo
+  if (r.acao !== esperado) return null
+  const base = { tipo, origem: r.origem }
+  switch (r.acao) {
+    case 'traduzir': return { ...base, original: r.textoOriginal, idiomaDetectado: r.idiomaOrigemDetectado,
+      origemUsada: r.idiomaOrigemEfetivo, fala: r.fala, nota: r.notas.join(' '), aviso: r.fala.orig ? undefined : r.notas.join(' ') }
+    case 'entender': return { ...base, tipoAto: r.tipoIntencao, intencaoSocial: r.intencaoPt,
+      leituras: r.leiturasPlausiveis.map(l => l.leitura), espacoResposta: r.oQueEsperaPt }
+    case 'ideias': return { ...base, ideias: r.ideias.map(i => ({ id: i.id, titulo: i.tituloPt, resumo: i.descricaoPt, direcao: i.rumo })) }
+    case 'falta_palavra': return { ...base, lacuna: r.alvo?.consulta, intervalo: r.alvo ? { inicio: r.alvo.inicio, fim: r.alvo.fim } : undefined,
+      sugestoesPalavra: r.sugestoes.map(s => ({ ...s.fala, nota: s.notaPt })), aviso: r.sugestoes.length ? undefined : r.orientacaoPt }
+    case 'comeco': return { ...base, abertura: r.comeco, pistaExtra: r.pistaExtra, fraseInteira: r.fraseInteira, nota: r.dicaConstrucaoPt }
+    case 'parecido': return { ...base, encontrou: r.encontrou, aviso: r.explicacaoPt,
+      ...(r.melhor ? { lembranca: { ...r.melhor.falaOriginal, fonte: r.melhor.fonte, npc: r.melhor.npc, npcNome: r.melhor.npcNome,
+        situacao: r.melhor.onde, t: r.melhor.t, resumo: r.melhor.comoAdaptarPt }, adaptacao: r.melhor.adaptacao } : {}),
+      novaExpressao: r.aprenderNova?.sugestaoNova }
+    case 'ensaiar': return { ...base, fala: r.estado.fala, aviso: r.estado.avisoMicrofonePt }
+    case 'naturalidade': return { ...base, natural: r.veredito === 'natural', avaliacao: r.avaliacaoPt, fala: r.versaoRecomendada,
+      alternativasTom: r.alternativasTom.map(a => ({ tom: ({ casual: 'mais-informal', educado: 'mais-educado', direto: 'mais-curto' } as const)[a.tom], fala: a.fala, nota: a.quandoUsarPt })) }
+  }
+}
+
 /** Lê `{ resultado }` do servidor com defesa: campo estranho some, Fala sem `orig` some. `null` = inválido. */
 export function lerRespostaAssistenteUI(b: unknown, tipoPedido: TipoAssistenteUI): RespostaAssistenteUI | null {
   const raiz = (b && typeof b === 'object' ? (b as Record<string, unknown>) : null)
-  const o = (raiz?.resultado && typeof raiz.resultado === 'object' ? raiz.resultado : raiz) as Record<string, unknown> | null
-  if (!o || raiz?.ok === false || o.tipo !== tipoPedido) return null
+  let o = (raiz?.resultado && typeof raiz.resultado === 'object' ? raiz.resultado : raiz) as Record<string, unknown> | null
+  if (!o || raiz?.ok === false) return null
+  if (typeof o.acao === 'string') {
+    try { o = apresentarResultado(o as unknown as ResultadoAssistente, tipoPedido) as unknown as Record<string, unknown> | null }
+    catch { return null }
+  }
+  if (!o || o.tipo !== tipoPedido) return null
   const tipo = tipoPedido
   const r: RespostaAssistenteUI = { tipo, origem: o.origem === 'local' ? 'local' : 'api' }
   for (const k of ['idiomaDetectado', 'origemUsada', 'original', 'nota', 'intencaoSocial', 'espacoResposta', 'lacuna', 'aviso', 'dicaPronuncia', 'avaliacao'] as const) {

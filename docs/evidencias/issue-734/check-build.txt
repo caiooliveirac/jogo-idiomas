@@ -1,11 +1,9 @@
-Comando: npm run check && npm run build
-Código de saída: 0
 
 > check
 > node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
 
 manifesto de vozes: 6425 clipes de 5 cidades → public/voz/manifest.json
-índice de perfis: 147 ativos (115 modelos + 0 texturas mobile, 36 ms) → public/perfis-assets.json
+índice de perfis: 147 ativos (115 modelos + 0 texturas mobile, 35 ms) → public/perfis-assets.json
 
  RUN  v5.1.2 /work/repo
 
@@ -13,11 +11,11 @@ não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENT
 
  Test Files  252 passed (252)
       Tests  3955 passed | 1 skipped (3956)
-   Start at  13:19:02
-   Duration  532.89s (tests 86%, import 12%, transform 1%)
+   Start at  13:41:58
+   Duration  526.50s (tests 87%, import 12%)
 
-    Isolate  252 workers spawned · ~122ms startup each (spawn + environment, per file)
-             at least ~30.54s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  252 workers spawned · ~121ms startup each (spawn + environment, per file)
+             at least ~30.44s faster with isolate: false — reuses workers across files instead of one per file
 
 OK  CLAUDE.md: 1023 B / 1024 B
 OK  docs/constituicao.md: 5632 B / 6144 B
@@ -111,7 +109,7 @@ Cidades validadas: 5 · Quests: 13 · Desafios: 14
   [PASS] cairo (arz) — densidade: 8 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 13 locais nomeados / 9 placas (meta 6–8) · áudio: 0/263 MP3 (0%), 9562 chars pendentes
   [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/612 MP3 (0%), 9955 chars pendentes
 Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/6425 marcados com bytes · total mundo: 1/6420 MP3, 279982 chars pendentes
-Custos / fronteira: 0 referências a APIs pagas em src/ (546 arquivos)
+Custos / fronteira: 0 referências a APIs pagas em src/ (545 arquivos)
 Constituição: 42 links relativos verificados (0 quebrados)
 
 Checklist de prova no jogo (regras não automatizáveis estaticamente):
@@ -200,16 +198,16 @@ OK    percursoCompleto (390×844) 1.0000 [1, 1]
 > node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs && vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts
 
 manifesto de vozes: 6425 clipes de 5 cidades → public/voz/manifest.json
-assets mobile: 147 ativos (115 geradas, 0 em cache, 0 removidas, encoder=convert, 12675 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
+assets mobile: 147 ativos (0 geradas, 115 em cache, 0 removidas, 879 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
 vite v8.4.1 building client environment for production...
 transforming...
 ✓ 356 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                           52.70 kB │ gzip:  12.52 kB
+dist/index.html                           52.70 kB │ gzip:  12.53 kB
 dist/assets/main-DbNtXWvC.css             41.22 kB │ gzip:   9.63 kB
-dist/assets/calibracao-ui-BMqGSKoS.js      2.47 kB │ gzip:   1.41 kB
-dist/assets/index-D-71-FxP.js              8.09 kB │ gzip:   3.69 kB
+dist/assets/calibracao-ui-HsXGmcT4.js      2.47 kB │ gzip:   1.41 kB
+dist/assets/index-5L_EjpzP.js              8.09 kB │ gzip:   3.69 kB
 dist/assets/zh-a1-v9TBZzuT.js             35.06 kB │ gzip:  14.07 kB
 dist/assets/vi-a1-BpYEkI8z.js             39.05 kB │ gzip:  14.51 kB
 dist/assets/vi-a2-CWZEYPN5.js             41.37 kB │ gzip:  15.94 kB
@@ -261,8 +259,8 @@ dist/assets/de-a1-BZ4E3Rb9.js             78.84 kB │ gzip:  27.84 kB
 dist/assets/es-a2-CD_zdA1U.js             79.03 kB │ gzip:  27.75 kB
 dist/assets/ru-a1-uJYzmfAG.js             83.28 kB │ gzip:  27.53 kB
 dist/assets/three-Pv4ajw7Y.js            794.93 kB │ gzip: 224.93 kB
-dist/assets/input-BmPyTKJq.js          1,382.33 kB │ gzip: 446.84 kB
-dist/assets/main-cPNk4_Br.js           1,848.17 kB │ gzip: 540.39 kB
+dist/assets/input-wdpCsGtO.js          1,382.33 kB │ gzip: 446.84 kB
+dist/assets/main-BUAOTUi5.js           1,849.88 kB │ gzip: 540.90 kB
 
 [plugin builtin:vite-reporter] 
 (!) Some chunks are larger than 900 kB after minification. Consider:
@@ -271,17 +269,17 @@ dist/assets/main-cPNk4_Br.js           1,848.17 kB │ gzip: 540.39 kB
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
 [INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
 
-✓ built in 1.29s
+✓ built in 2.60s
 (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
   - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
 vite v8.4.1 building ssr environment for production...
 transforming...
-✓ 520 modules transformed.
+✓ 519 modules transformed.
 rendering chunks...
 computing gzip size...
 dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:   0.39 kB
 dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
-dist-server/conversa.mjs             3,920.51 kB │ gzip: 919.37 kB
+dist-server/conversa.mjs             3,946.14 kB │ gzip: 928.06 kB
 
-✓ built in 355ms
+✓ built in 1.19s
