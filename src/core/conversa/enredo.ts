@@ -24,7 +24,9 @@ export function enredoDoMorador(g: Game, npcId: string, teto = 400): string {
   if (falas.length) partes.push(`Cenas vividas (o que este morador disse nelas): ${falas.map(f => `«${f}»`).join('; ')}.`)
   // Cena pendente que a conversa pode fechar (cena.ts): o modelo cria a situação; a frase é do jogador.
   const pendente = cenaPendente(g, npcId)
-  if (pendente) partes.push(`Cena que ainda não aconteceu entre vocês: o jogo espera que o jogador consiga dizer algo como ${pendente.certas.slice(0, 2).map(c => `«${c.pt}»`).join(' ou ')}. Crie a situação para isso; não dê a frase pronta.`)
+  // Cena sem fim (sem `done`, ex.: a banca da feirante) está sempre disponível: não é "o que falta acontecer".
+  const semFim = Boolean(npc.node && !npc.done && !npc.capitulos?.length)
+  if (pendente) partes.push(`${semFim ? 'Cena que este morador sempre oferece' : 'Cena que ainda não aconteceu entre vocês'}: o jogo espera que o jogador consiga dizer algo como ${pendente.certas.slice(0, 2).map(c => `«${c.pt}»`).join(' ou ')}. Crie a situação para isso; não dê a frase pronta.`)
   // Fios abertos do caderno: primeiro os que falam deste morador.
   const citado = (t: string) => t.toLowerCase().includes(nome.toLowerCase())
   const abertos = lerCaderno(city.fios ?? [], c => has(s, c)).filter(f => f.atual)

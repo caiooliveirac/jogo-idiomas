@@ -52,7 +52,8 @@ import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
 import { curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
-import { moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
+import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
+import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
 import { criarConta } from './ui/conta.ts'
 import { criarVozNpc } from './ui/voz-npc.ts'
@@ -806,11 +807,12 @@ const conversaDe = (id: string) => {
   return conversas.get(id) ?? null
 }
 const novaConversa = (id: string) => {
-  const fichasDaCidade = FICHAS[id]
-  const langConversa = fichasDaCidade ? Object.values(fichasDaCidade)[0].lang : ''
-  return fichasDaCidade && conta ? criarConversaLivre({
+  // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (o servidor monta as mesmas).
+  const fichas = world.cities[id] ? fichasDaCidade(world.cities[id].content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs) : {}
+  const langConversa = world.cities[id]?.content.lang ?? ''
+  return Object.keys(fichas).length && conta ? criarConversaLivre({
     conta,
-    fichas: fichasDaCidade, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
+    fichas, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
     nivel: () => ref.current?.state.level ?? 'A1',
     hora: () => { const d = new Date(ref.current ? agoraJogo(ref.current.state) : Date.now()); return d.getHours() + d.getMinutes() / 60 },
     tJogo: () => ref.current ? agoraJogo(ref.current.state) : Date.now(),
@@ -843,7 +845,7 @@ const novaConversa = (id: string) => {
       const g = ref.current
       if (!g || !CANONICAL_KNOWLEDGE.cities[g.city.id]) return null
       const perfil = CANONICAL_KNOWLEDGE.npcs[npc]
-      const ficha = fichasDaCidade?.[npc]
+      const ficha = fichas[npc]
       return {
         perfil: {
           npcName: perfil?.name ?? ficha?.nome ?? npc,
@@ -942,6 +944,8 @@ const outroAberto = () => vocabCtrl.isOpen()
 const overlayOpen = () => outroAberto() || transicao.cobrindo() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => saveState(ref.current))
 let dialogSince = 0
+/** Com quem a cena estava aberta no quadro anterior (para saber quando uma cena acabou de abrir). */
+let cenaAnterior: string | null = null
 /** Respostas dadas em cenas e capítulos concluídos viram evidência da conta (core/conversa/fontes.ts). */
 let capitulosVistos = 0
 let jogoColetado: Game | null = null
@@ -1369,19 +1373,30 @@ function frame(now: number) {
       step(g, dt)
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
-    if (conversa && g.state.phase === 'dialogo' && g.state.talking && conversa.temFicha(g.state.talking) && substituiCena(g, g.state.talking) && !conversa.aberta()) {
-      const quem = g.state.talking
+    // Ficha derivada decide só na abertura da cena (depois da primeira resposta ela já conta como respondida hoje).
+    const emCena = g.state.phase === 'dialogo' ? g.state.talking : null
+    const abriuAgora = emCena !== cenaAnterior
+    cenaAnterior = emCena
+    if (conversa && emCena && conversa.temFicha(emCena) && (abriuAgora || !conversa.derivada(emCena)) && substituiCena(g, emCena, conversa.derivada(emCena)) && !conversa.aberta()) {
+      const quem = emCena
       encerrarConversa(g)
       g.state.bubble = null
       stopAudio()
       void conversa.abrir(quem)
     }
     // Morador com história (Freiburg): conversa livre só quando nenhum capítulo dele está pendente na rua.
-    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, conversa.temFicha) : null
-    if (conversa && livre) {
-      g.state.closedNear = livre
+    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, npc => Boolean(conversa?.temFicha(npc)) && !conversa?.derivada(npc)) : null
+    // Ficha derivada: a cena vem primeiro; sem cena, a conversa livre convida (💬) como as cenas, ou abre se o jogador ia até ele.
+    const derivado = conversa && !livre && !conversa.aberta() && !overlayOpen() ? conversaLivreDerivada(g, conversa.derivada) : null
+    if (derivado && !derivado.abrir) g.state.convite ??= { quem: derivado.npc, node: '', flags: [], livre: true }
+    const aceito = g.state.conviteLivreAceito
+    g.state.conviteLivreAceito = null
+    const abrirCom = livre ?? (derivado?.abrir ? derivado.npc : null) ?? (aceito && conversa?.temFicha(aceito) ? aceito : null)
+    if (conversa && abrirCom) {
+      g.state.closedNear = abrirCom
+      g.state.convite = null
       stopAudio()
-      void conversa.abrir(livre)
+      void conversa.abrir(abrirCom)
     }
     document.body.dataset.fase = g.state.phase
     view.draw(g, frameDt)

@@ -5,6 +5,9 @@ import { createServer } from 'node:http'
 import Anthropic from '@anthropic-ai/sdk'
 import { join } from 'node:path'
 import { FICHAS, PERCURSOS } from '../src/content/conversa/index.ts'
+import { world } from '../src/content/world.ts'
+import { CANONICAL_KNOWLEDGE } from '../src/core/conhecimento.ts'
+import { fichasDaCidade } from '../src/core/conversa/ficha-derivada.ts'
 import { CURRICULOS } from '../src/content/curriculo/index.ts'
 import { REGRAS_VERSAO } from '../src/core/conversa/prompt.ts'
 import { PRECO_HAIKU_55 } from '../src/core/conversa/resposta.ts'
@@ -47,7 +50,8 @@ const registrar = (linha: Record<string, unknown>) => {
 
 const app = criarApp({
   armazem: criarArmazem(DADOS),
-  mundo: { fichas: FICHAS, percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
+  // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (as mesmas que o jogo monta).
+  mundo: { fichas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, fichasDaCidade(c.content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs)])), percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
   agora: Date.now,
   info: { modelo, raciocinio, esforco: env.CONVERSA_ESFORCO ?? 'low', pensamento: env.CONVERSA_PENSAMENTO ?? (raciocinio ? 'adaptive' : 'disabled'), regras: REGRAS_VERSAO, apiConfigurada: Boolean(env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY), base: env.CONVERSA_BASE_URL ? 'compatível' : 'anthropic' },
   modelo: (env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY) ? criarModelo({
