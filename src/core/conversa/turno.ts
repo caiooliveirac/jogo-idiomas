@@ -49,7 +49,9 @@ export function normalizarPartida(raw: unknown): Partida {
   const o = raw as Partial<Partida> | null
   if (!o || o.v !== 1) return partidaVazia()
   const relacoes: Record<string, MemoriaNpc> = {}
-  for (const [k, m] of Object.entries(o.relacoes ?? {})) relacoes[k] = normalizarMemoria(m)
+  for (const [k, m] of Object.entries(o.relacoes ?? {})) {
+    if (k.includes(':') && !Object.hasOwn(Object.prototype, k)) relacoes[k] = normalizarMemoria(m)
+  }
   return { v: 1, registro: normalizarRegistro(o.registro), relacoes, conversas: [...(o.conversas ?? [])].slice(-300), turnos: { ...(o.turnos ?? {}) } }
 }
 
@@ -333,11 +335,50 @@ export function juntarPartidas(conta: Partida, local: Partida, aoNovas?: (evs: E
   for (const [k, ml] of Object.entries(local.relacoes)) {
     const mc = conta.relacoes[k]
     if (!mc) { conta.relacoes[k] = ml; continue }
+    const maisNova = ml.ultimoTurno > mc.ultimoTurno
     mc.visitas = Math.max(mc.visitas, ml.visitas)
-    for (const l of ml.lembrancas) if (!mc.lembrancas.some(x => x.texto === l.texto)) mc.lembrancas.push({ ...l, id: `m${mc.lembrancas.length + 100}` })
+    mc.ultimaVisita = Math.max(mc.ultimaVisita, ml.ultimaVisita)
+    mc.turnos = Math.max(mc.turnos, ml.turnos)
+    mc.apelido = (maisNova ? ml.apelido || mc.apelido : mc.apelido || ml.apelido)
+    const unirRecentes = (a: string[], b: string[], max: number) => [...new Set([...a, ...b])].slice(0, max)
+    mc.improvisos = unirRecentes(maisNova ? ml.improvisos : mc.improvisos, maisNova ? mc.improvisos : ml.improvisos, 10)
+    mc.assuntos = unirRecentes(maisNova ? ml.assuntos : mc.assuntos, maisNova ? mc.assuntos : ml.assuntos, 8)
+    if (maisNova) {
+      mc.ultimoTurno = ml.ultimoTurno
+      mc.resumo = ml.resumo
+      mc.recentes = structuredClone(ml.recentes)
+      mc.ultimasFalas = structuredClone(ml.ultimasFalas)
+    }
+    for (const l of ml.lembrancas) {
+      const existente = mc.lembrancas.find(x => x.texto.toLowerCase() === l.texto.toLowerCase())
+      if (existente) {
+        // Uma promessa cumprida não volta a ficar aberta; uma memória privada nunca vira boato.
+        if (l.estado === 'cumprida') existente.estado = 'cumprida'
+        existente.privada ||= l.privada
+        existente.mencionadaEm = Math.max(existente.mencionadaEm, l.mencionadaEm)
+        continue
+      }
+      const id = `m${mc.lembrancas.reduce((max, x) => Math.max(max, Number(x.id.slice(1)) || 0), 0) + 1}`
+      mc.lembrancas.push({ ...l, id })
+    }
   }
-  const ids = new Set(conta.conversas.map(c => c.id))
-  for (const c of local.conversas) if (!ids.has(c.id)) conta.conversas.push(c)
+  const porId = new Map(conta.conversas.map(c => [c.id, c]))
+  for (const c of local.conversas) {
+    const anterior = porId.get(c.id)
+    if (!anterior) { porId.set(c.id, structuredClone(c)); continue }
+    const progresso = [...new Set([...(anterior.progresso ?? []), ...(c.progresso ?? [])])]
+    porId.set(c.id, {
+      ...(c.fim > anterior.fim ? c : anterior),
+      inicio: Math.min(anterior.inicio, c.inicio),
+      fim: Math.max(anterior.fim, c.fim),
+      turnos: Math.max(anterior.turnos, c.turnos),
+      turnosLocais: Math.max(anterior.turnosLocais, c.turnosLocais),
+      custoUsd: Math.max(anterior.custoUsd, c.custoUsd),
+      progresso,
+      revisar: [...new Set([...(anterior.revisar ?? []), ...(c.revisar ?? [])])].filter(id => !progresso.includes(id)),
+    })
+  }
+  conta.conversas = [...porId.values()].sort((a, b) => a.inicio - b.inicio).slice(-300)
   for (const [id, t] of Object.entries(local.turnos)) conta.turnos[id] ??= t
   return conta
 }

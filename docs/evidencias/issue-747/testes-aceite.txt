@@ -1,0 +1,76 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mmigra save v2 com amizade e inventário {} sem criar crédito[32m 16[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mmigra save v2 com amizade e inventário {"brezel":1} sem criar crédito[32m 8[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mmigra save v2 com amizade e inventário {"laugenstange":2,"croissant":1} sem criar crédito[32m 5[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mmigra save v2 com amizade e inventário {"nusszopf":1,"schiffle":1,"croissant":1} sem criar crédito[32m 3[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mretoma e termina após fechar em falou_lena[33m 557[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mretoma e termina após fechar em ajudando[32m 257[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mretoma e termina após fechar em pego[32m 290[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mretoma e termina após fechar em ignorou[32m 230[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mretoma e termina após fechar em rennen_aberto[32m 176[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mnão transforma tentativa interrompida com glosa em produção autônoma ao trocar nível[32m 5[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mpreserva dados entre níveis, aberturas e viagens reais com saldo inicial[32m 106[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mlex francês sem lex legado é estável no round-trip[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mauditoria issue 31[2m > [22mbot não resolve armazenamento e termina ambas as cidades nos três níveis[33m 435[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mgrava e lê pelo adaptador normal, sem travar quando o armazenamento falha[32m 72[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mresgatar novamente após interrupção com barco na mão não duplica prêmio[32m 109[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mcache e SW ficam estritamente sob /jogo/[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22merro anterior e reinício parcial da padaria não liberam crédito na segunda tentativa[32m 121[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mcorrida recusada permanece encerrada e o cartão não força repetir[32m 131[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22msave inconsistente não inventa conclusão de corrida nem evidência autônoma[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mfalha transitória de leitura não permite substituir o save desconhecido por vazio[32m 0[2mms[22m[39m
+ [32m✓[39m src/ui/memoria.test.ts[2m > [22mresetCityVisit limpa progresso e world da cidade alvo sem perder Strasbourg, diário nem perfil (#18 + #21)[32m 2[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mcoleção com 5.000 entradas[2m > [22ma busca alcança a coleção inteira e só a página pedida é montada[32m 14[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mcoleção com 5.000 entradas[2m > [22ma busca em 5.000 itens fica abaixo de um quadro de tela[32m 10[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mcoleção com 5.000 entradas[2m > [22mescrita japonesa: kana e kanji buscam como estão; romaji do currículo também acha[32m 49[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mcoleção com 5.000 entradas[2m > [22márabe: busca sem harakat, texto da direita para a esquerda isolado e campo que acompanha a escrita[32m 11[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mtelas do Caderno[2m > [22míndice: sete áreas navegáveis, cada uma com o que há dentro[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mtelas do Caderno[2m > [22m"Pedir uma bebida" aparece como situação do Nico, feita sozinho pela expressão que saiu sem apoio[32m 7[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mtelas do Caderno[2m > [22mficha: "Como o jogo sabe?", "Onde encontrei isso?" e "De que outro jeito posso dizer?" levam a exemplos concretos[32m 8[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mtelas do Caderno[2m > [22mprática: cena real da cidade, campo pronto para o teclado do celular e ajuda dita como ajuda[32m 36[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22mtelas do Caderno[2m > [22mhabilidades com poucas amostras dizem isso e apontam uma oportunidade que existe; revisões dizem o porquê[33m 418[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22ma conta no aparelho[2m > [22mprática sem rede fica "salva neste aparelho", depois "aguardando" e por fim "sincronizada", sem abrir morador[32m 7[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22ma conta no aparelho[2m > [22mfila grande, memória dos moradores e vocabulário sobem em pedidos de menos de 64 KB (limite do servidor)[33m 478[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22ma conta no aparelho[2m > [22mreabrir o jogo recarrega a fila guardada e o livro deste aparelho[32m 2[2mms[22m[39m
+ [32m✓[39m src/ui/progresso.test.ts[2m > [22ma conta no aparelho[2m > [22mrenderSincronia mostra tempo relativo, aparelhos (plural e singular), origem do progresso e acesso automático[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22mponta a ponta: Navegador A joga e Navegador B abre zerado com mesmo JWT (sem código) e recebe estado idêntico[32m 259[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22moffline concorrente: A e B jogam sem rede em paralelo e reconectam sem perder evidência, missão, descoberta nem diário[32m 85[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22mrecuperação após perda de cookie: B limpa cookie (e mesmo storage) e reconecta com o mesmo JWT recuperando a conta[32m 42[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22mpull ao vivo: A faz novos progressos e B recebe via jogo:app-ativo, visibilitychange e timer periódico sem recarregar[33m 303[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22msaveMudou aplica debounce e agrupa múltiplas gravações num único PUT /conta/save[32m 57[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22mvincular(codigo) sobe tentativas, vocab, partida e save locais sem apagar livros locais e recarrega progresso da conta[32m 29[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22mvincular(codigo) preserva livros locais e fila se a rede cair antes de subir as tentativas locais[32m 12[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22maoAbrir com 503 ou offline segue jogável localmente sem erro[32m 2[2mms[22m[39m
+ [32m✓[39m src/ui/conta-sinc.test.ts[2m > [22msincronização bidirecional de conta e save inteiro (#747)[2m > [22maplicarSaveNoJogo atualiza estado em memória sem interromper cena/conversa em curso[32m 7[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: inventário[2m > [22mas chaves fixas oficiais são imutáveis e livros por idioma são reconhecidos[32m 4[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: inventário[2m > [22mnenhuma chave de localStorage fora do catálogo no código de src/ (fora testes)[32m 4[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: hidratação na abertura[2m > [22m1ª abertura após atualização (WebKit limpou o localStorage): restaura todas as chaves válidas e livros[32m 8[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: hidratação na abertura[2m > [22mnão sobrescreve save local mais novo nem com mais progresso[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: hidratação na abertura[2m > [22msnapshot nativo mais novo e mais completo recupera o que o localStorage perdeu[32m 0[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: hidratação na abertura[2m > [22mnunca escreve vazio, inválido, chave desconhecida nem snapshot de outra versão[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: hidratação na abertura[2m > [22mfreiburg-memoria-v1 legado (v1/v2) atravessa o espelho intacto e migra para o save atual na leitura[32m 4[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: espelho nativo[2m > [22mposta o snapshot completo das chaves presentes para webkit.messageHandlers.jogoDadosLocais[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: espelho nativo[2m > [22mweb sem ponte (ou ponte que lança): falha em silêncio[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: espelho nativo[2m > [22mgravações seguidas viram um só envio; o flush manda na hora[32m 4[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mdados locais: espelho nativo[2m > [22mo snapshot montado volta pela hidratação idêntico (ida e volta, incluindo conta, fila e livro)[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mambiente do app[2m > [22mweb: sem __JOGO_APP__[32m 0[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mambiente do app[2m > [22mmacOS e iPhone: perfil, versão e apiBase injetados[32m 0[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22msnapshot enviado depois não fabrica uma marca mais nova que a gravação[32m 0[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22mhidrata a marca mesmo quando os valores já são idênticos (relógio voltou ou marca foi perdida)[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22mtimestamp inválido ou valores JSON sem estrutura não entram no espelho[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22msave ilegível existente não é sobrescrito com estado vazio[32m 0[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22mfalha ao gravar valor não avança a marca[32m 0[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22mbot não toca nas preferências nem nos dados do jogador; os donos usam a fronteira[32m 3[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22mjogo-idiomas:conta aceita formato legado e campos novos opcionais de sincronia; rejeita tipos inválidos[32m 1[2mms[22m[39m
+ [32m✓[39m src/ui/dados-locais.test.ts[2m > [22mregressões da auditoria Apple #685[2m > [22mlerPreferenciasLocais, gravarPreferenciasLocais e observarPreferenciasLocais sincronizam preferências válidas[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m64 passed[39m[22m[90m (64)[39m
+[2m   Start at [22m 15:20:00
+[2m   Duration [22m 7.39s[2m (tests 72%, import 21%, transform 6%)[22m
+
+[2m    Isolate [22m [33m4 workers spawned[39m[2m · ~136ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~408ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

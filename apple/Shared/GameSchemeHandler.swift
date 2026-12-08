@@ -61,6 +61,9 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         "transfer-encoding",
         "keep-alive",
         "proxy-connection",
+        "cf-access-client-id",
+        "cf-access-client-secret",
+        "cf-access-jwt-assertion",
     ]
 
     private static let skippedResponseHeaders: Set<String> = [
@@ -87,6 +90,9 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
 
     private let webBundleURL: URL?
     private let cloudAPIBaseURL: URL?
+    private let accessClientId: String?
+    private let accessClientSecret: String?
+    private let cookieStorage: HTTPCookieStorage?
     private let cloudSession: URLSession
     private let fileQueue = DispatchQueue(
         label: "br.com.mnrs.idiomas.jogo.scheme.files",
@@ -98,7 +104,13 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
     private var activeTaskIds = Set<ObjectIdentifier>()
     private var activeNetworkTasks: [ObjectIdentifier: URLSessionDataTask] = [:]
 
-    init(webBundleURL: URL? = nil, cloudAPIBaseString: String? = nil) {
+    init(
+        webBundleURL: URL? = nil,
+        cloudAPIBaseString: String? = nil,
+        accessClientId: String? = nil,
+        accessClientSecret: String? = nil,
+        urlSessionConfiguration: URLSessionConfiguration? = nil
+    ) {
         self.webBundleURL = webBundleURL
             ?? Bundle.main.url(forResource: "WebBundle", withExtension: nil)
             ?? Bundle.main.resourceURL?.appendingPathComponent("WebBundle", isDirectory: true)
@@ -107,13 +119,28 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
             ?? (Bundle.main.object(forInfoDictionaryKey: "JOGO_CLOUD_API_BASE") as? String)
         self.cloudAPIBaseURL = Self.parseCloudAPIBaseURL(rawAPIBase)
 
-        let configuration = URLSessionConfiguration.default
-        configuration.waitsForConnectivity = false
-        configuration.timeoutIntervalForRequest = 5
-        configuration.timeoutIntervalForResource = 15
-        configuration.httpShouldSetCookies = true
-        configuration.httpCookieAcceptPolicy = .always
-        configuration.httpCookieStorage = HTTPCookieStorage.shared
+        let rawAccessClientId = accessClientId
+            ?? (Bundle.main.object(forInfoDictionaryKey: "JOGO_ACCESS_CLIENT_ID") as? String)
+        let rawAccessClientSecret = accessClientSecret
+            ?? (Bundle.main.object(forInfoDictionaryKey: "JOGO_ACCESS_CLIENT_SECRET") as? String)
+        self.accessClientId = Self.parseAccessCredential(rawAccessClientId)
+        self.accessClientSecret = Self.parseAccessCredential(rawAccessClientSecret)
+
+        let configuration: URLSessionConfiguration
+        if let customConfiguration = urlSessionConfiguration {
+            configuration = (customConfiguration.copy() as? URLSessionConfiguration) ?? customConfiguration
+        } else {
+            configuration = URLSessionConfiguration.default
+            configuration.waitsForConnectivity = false
+            configuration.timeoutIntervalForRequest = 5
+            configuration.timeoutIntervalForResource = 15
+            configuration.httpCookieAcceptPolicy = .always
+            configuration.httpCookieStorage = HTTPCookieStorage.shared
+        }
+        // Cookies são tratados somente após resposta não redirecionada do destino fixo.
+        configuration.httpShouldSetCookies = false
+        configuration.urlCache = nil
+        self.cookieStorage = configuration.httpCookieStorage
         self.cloudSession = URLSession(configuration: configuration, delegate: CloudDelegate(), delegateQueue: nil)
 
         super.init()
@@ -524,6 +551,41 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         return url
     }
 
+    private static func parseAccessCredential(_ raw: String?) -> String? {
+        guard let value = raw else { return nil }
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              !trimmed.contains("\r"),
+              !trimmed.contains("\n"),
+              !trimmed.contains("$("),
+              !trimmed.contains("${") else {
+            return nil
+        }
+        return trimmed
+    }
+
+    private func matchesCloudAPIBase(_ targetURL: URL) -> Bool {
+        guard let baseURL = cloudAPIBaseURL,
+              targetURL.scheme?.lowercased() == "https",
+              baseURL.scheme?.lowercased() == "https",
+              let targetHost = targetURL.host?.lowercased(),
+              let baseHost = baseURL.host?.lowercased(),
+              targetHost == baseHost,
+              targetURL.port == baseURL.port,
+              targetURL.user == nil,
+              targetURL.password == nil else {
+            return false
+        }
+
+        let basePath = baseURL.path.hasSuffix("/")
+            ? String(baseURL.path.dropLast())
+            : baseURL.path
+        if basePath.isEmpty {
+            return true
+        }
+        return targetURL.path == basePath || targetURL.path.hasPrefix(basePath + "/")
+    }
+
     private func resolveCloudAPIURL(for localURL: URL) -> URL? {
         guard let baseURL = cloudAPIBaseURL,
               var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
@@ -554,7 +616,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         request: URLRequest,
         localURL: URL
     ) {
-        guard let targetURL = resolveCloudAPIURL(for: localURL) else {
+        guard let targetURL = resolveCloudAPIURL(for: localURL), matchesCloudAPIBase(targetURL) else {
             deliverOfflineAPIResponse(to: task, taskId: taskId, url: localURL)
             return
         }
@@ -563,6 +625,7 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
         forwarded.httpMethod = request.httpMethod ?? "GET"
         forwarded.cachePolicy = .reloadIgnoringLocalCacheData
         forwarded.timeoutInterval = 5
+        forwarded.httpShouldHandleCookies = false
 
         if let headers = request.allHTTPHeaderFields {
             for (name, value) in headers {
@@ -570,6 +633,22 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
                     forwarded.setValue(value, forHTTPHeaderField: name)
                 }
             }
+        }
+
+        if let storage = cookieStorage,
+           let cookies = storage.cookies(for: targetURL)?.filter({ $0.name == "jogo_sessao" }),
+           !cookies.isEmpty {
+            let cookieHeaders = HTTPCookie.requestHeaderFields(with: cookies)
+            for (name, value) in cookieHeaders {
+                forwarded.setValue(value, forHTTPHeaderField: name)
+            }
+        }
+
+        if let clientId = accessClientId,
+           let clientSecret = accessClientSecret,
+           matchesCloudAPIBase(targetURL) {
+            forwarded.setValue(clientId, forHTTPHeaderField: "CF-Access-Client-Id")
+            forwarded.setValue(clientSecret, forHTTPHeaderField: "CF-Access-Client-Secret")
         }
 
         if let body = request.httpBody {
@@ -592,18 +671,29 @@ final class GameSchemeHandler: NSObject, WKURLSchemeHandler {
             guard self.isTaskActive(taskId) else { return }
 
             guard error == nil, let httpResponse = response as? HTTPURLResponse,
-                  !(300..<400).contains(httpResponse.statusCode) else {
+                  !(300..<400).contains(httpResponse.statusCode),
+                  let responseURL = httpResponse.url, self.matchesCloudAPIBase(responseURL) else {
                 self.deliverOfflineAPIResponse(to: task, taskId: taskId, url: localURL)
                 return
             }
 
             let responseData = data ?? Data()
+            var rawResponseHeaders: [String: String] = [:]
             var responseHeaders: [String: String] = [:]
             for (rawKey, rawValue) in httpResponse.allHeaderFields {
                 guard let key = rawKey as? String else { continue }
                 let value = String(describing: rawValue)
-                if !Self.skippedResponseHeaders.contains(key.lowercased()) {
+                rawResponseHeaders[key] = value
+                if !Self.skippedResponseHeaders.contains(key.lowercased()) && !key.lowercased().hasPrefix("cf-access-") {
                     responseHeaders[key] = value
+                }
+            }
+            if let storage = self.cookieStorage {
+                let cookieURL = httpResponse.url ?? targetURL
+                let cookies = HTTPCookie.cookies(withResponseHeaderFields: rawResponseHeaders, for: cookieURL)
+                    .filter { $0.name == "jogo_sessao" }
+                if !cookies.isEmpty {
+                    storage.setCookies(cookies, for: cookieURL, mainDocumentURL: cookieURL)
                 }
             }
             responseHeaders["Content-Length"] = "\(responseData.count)"

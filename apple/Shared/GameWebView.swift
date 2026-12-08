@@ -56,7 +56,11 @@ final class GameWebViewController: NSObject, ObservableObject, WKNavigationDeleg
     override init() {
         let appConfig = GameAppConfig.fromMainBundle()
         let bridge = GameStorageBridge(config: appConfig)
-        let handler = GameSchemeHandler(cloudAPIBaseString: appConfig.cloudAPIBase)
+        let handler = GameSchemeHandler(
+            cloudAPIBaseString: appConfig.cloudAPIBase,
+            accessClientId: appConfig.accessClientId,
+            accessClientSecret: appConfig.accessClientSecret
+        )
 
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = WKWebsiteDataStore.default()
@@ -137,6 +141,12 @@ final class GameWebViewController: NSObject, ObservableObject, WKNavigationDeleg
     /// Solicita ao jogo web que descarregue o estado local para a ponte nativa.
     func flushLocalData() {
         let script = "window.dispatchEvent(new CustomEvent('\(GameStorageBridge.flushEventName)'));"
+        webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+
+    /// Notifica o jogo web quando o app volta ao primeiro plano para sincronizar a conta.
+    func notifyAppActive() {
+        let script = "window.dispatchEvent(new CustomEvent('jogo:app-ativo'));"
         webView.evaluateJavaScript(script, completionHandler: nil)
     }
 
