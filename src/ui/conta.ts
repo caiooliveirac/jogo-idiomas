@@ -4,6 +4,11 @@
 // ao sair da página. Não depende de abrir morador nenhum. O estado dito ao jogador é o estado real:
 // "salvo neste aparelho" (ainda sem conta) · "aguardando sincronização" (há fila) · "sincronizado".
 import { juntarEpisodios, langDe, livroVazio, normalizarLivro, registrarNoLivro, resumoPeriodo, tentativaDe, type Amostras, type DetalheItem, type Episodio, type Habilidade, type Livro, type Marco, type NomeMarco, type ResumoPeriodo } from '../core/conversa/livro.ts'
+import {
+  aplicarLoteAjudas, estatisticasAjudas as calcularEstatisticasAjudas, lerLoteAjudas, loteAjudasVazio,
+  memoriaAjudasVazia, normalizarMemoriaAjudas, sanitizarEventoAjuda, sanitizarTurnoElegivel,
+  type EstatisticasAjudas, type EventoAjuda, type FiltroAjudas, type LoteAjudas, type MemoriaAjudas, type TurnoElegivel,
+} from '../core/conversa/memoria-ajudas.ts'
 import { registrar as registrarNoMotor } from '../core/conversa/motor.ts'
 import type { ErroRegistrado, Evidencia } from '../core/conversa/tipos.ts'
 import { normalizarPartida, type Partida } from '../core/conversa/turno.ts'
@@ -14,6 +19,8 @@ import { ehChaveDadoLocal, gravarDadoLocal, type PonteDadosLocais } from './dado
 const CHAVE_PARTIDA = 'jogo-idiomas:conversa' as const
 const CHAVE_FILA = 'jogo-idiomas:fila' as const
 const CHAVE_CONTA = 'jogo-idiomas:conta' as const
+const CHAVE_AJUDAS = 'jogo-idiomas:ajudas' as const
+const CHAVE_FILA_AJUDAS = 'jogo-idiomas:fila-ajudas' as const
 const chaveLivro = (lang: string) => `jogo-idiomas:livro:${lang}`
 /** Tempo máximo de espera do servidor (#657): sem internet, a conta segue no aparelho sem travar. */
 export const TIMEOUT_CONTA_MS = 5000
@@ -112,6 +119,8 @@ export function criarConta(d: DepsConta) {
 
   let partida: Partida = normalizarPartida(ler<unknown>(CHAVE_PARTIDA, null))
   let fila: Evidencia[] = ler<Evidencia[]>(CHAVE_FILA, [])
+  let ajudas: MemoriaAjudas = normalizarMemoriaAjudas(ler<unknown>(CHAVE_AJUDAS, null))
+  let filaAjudas: LoteAjudas = lerLoteAjudas(ler<unknown>(CHAVE_FILA_AJUDAS, null))
   const meta = ler(CHAVE_CONTA, { id: '', sincronizadoEm: 0, legadoEnviado: false, partidaSuja: false, vocab: '' })
   const livros = new Map<string, Livro>()
   const paineis = new Map<string, PainelConta>()
@@ -132,6 +141,12 @@ export function criarConta(d: DepsConta) {
     gravar(CHAVE_PARTIDA, { ...partida, turnos: {}, registro: { ...partida.registro, evidencias: partida.registro.evidencias.slice(-100) } })
   }
   const salvarFila = () => { gravar(CHAVE_FILA, fila) }
+  function salvarAjudas() {
+    if (gravar(CHAVE_AJUDAS, ajudas)) return
+    gravar(CHAVE_AJUDAS, { v: 1, eventos: ajudas.eventos.slice(-300), turnosElegiveis: ajudas.turnosElegiveis.slice(-300) })
+  }
+  const salvarFilaAjudas = () => { gravar(CHAVE_FILA_AJUDAS, filaAjudas) }
+  const temFilaAjudas = () => filaAjudas.eventos.length > 0 || filaAjudas.turnosElegiveis.length > 0
   const mudou = () => d.aoMudar?.()
 
   function aplicar(evs: readonly Evidencia[], o: { motor: boolean; fila: boolean }) {
@@ -187,7 +202,12 @@ export function criarConta(d: DepsConta) {
     if (!meta.legadoEnviado) for (const grupo of fatiar(reg.evidencias.filter(e => !e.tentativa).slice(-1500))) out.push(semEvidencias({ registro: { v: 1, evidencias: grupo, segundos: {}, dispensadas: [] } }))
     return out
   }
-  function adotar(b: { partida?: unknown; vocab?: unknown }) {
+  function adotar(b: { partida?: unknown; vocab?: unknown; ajudas?: unknown }) {
+    if (b.ajudas) {
+      ajudas = normalizarMemoriaAjudas(b.ajudas)
+      if (temFilaAjudas()) aplicarLoteAjudas(ajudas, filaAjudas)
+      salvarAjudas()
+    }
     if (!b.partida) return mudou()
     partida = normalizarPartida(b.partida)
     // O que ainda está na fila continua valendo na tela até a conta confirmar.
@@ -195,10 +215,49 @@ export function criarConta(d: DepsConta) {
     salvar()
     d.aoVocabDaConta(mergeVocab(d.vocabLocal(), normalizeVocabStore(b.vocab)))
     meta.vocab = assinaturaDoVocab()
-    if (!fila.length) meta.sincronizadoEm = agora()
+    if (!fila.length && !temFilaAjudas()) meta.sincronizadoEm = agora()
     gravar(CHAVE_CONTA, meta)
     paineis.clear(); detalhes.clear()
     mudou()
+  }
+  /** Primeiros itens da fila de ajudas que cabem no teto de um pedido (para sincronia e keepalive). */
+  function loteAjudasParaEnvio(): LoteAjudas {
+    const teto = TETO_PEDIDO * 0.7
+    const eventos: EventoAjuda[] = []
+    const turnosElegiveis: TurnoElegivel[] = []
+    let peso = 0
+    for (const e of filaAjudas.eventos) {
+      const b = bytes(e) + 1
+      if ((eventos.length || turnosElegiveis.length) && peso + b > teto) break
+      eventos.push(e); peso += b
+    }
+    for (const t of filaAjudas.turnosElegiveis) {
+      const b = bytes(t) + 1
+      if ((eventos.length || turnosElegiveis.length) && peso + b > teto) break
+      turnosElegiveis.push(t); peso += b
+    }
+    return { eventos, turnosElegiveis }
+  }
+  function tirarAjudasDaFila(loteEnviado: LoteAjudas) {
+    const idsEv = new Set(loteEnviado.eventos.map(e => e.id))
+    const idsTurnos = new Set(loteEnviado.turnosElegiveis.map(t => t.turno))
+    filaAjudas = {
+      eventos: filaAjudas.eventos.filter(e => !idsEv.has(e.id)),
+      turnosElegiveis: filaAjudas.turnosElegiveis.filter(t => !idsTurnos.has(t.turno)),
+    }
+    salvarFilaAjudas()
+  }
+  /** Manda à conta a fila de ajudas em fatias idempotentes. */
+  async function subirFilaAjudas(): Promise<'ok' | 'rede' | 'sessao'> {
+    for (let voltas = 0; temFilaAjudas() && voltas < 400; voltas++) {
+      const enviado = loteAjudasParaEnvio()
+      const r = await pedir('/conta/ajudas', enviado)
+      if (r?.status === 401) return 'sessao'
+      if (!r?.ok) return 'rede'
+      await r.json().catch(() => null)
+      tirarAjudasDaFila(enviado)
+    }
+    return 'ok'
   }
   /** Manda à conta a fila de tentativas: `rede` se a conexão caiu no meio, `sessao` se a conta pede nova ligação. */
   async function subirFila(): Promise<'ok' | 'rede' | 'sessao'> {
@@ -245,6 +304,7 @@ export function criarConta(d: DepsConta) {
     subiu ||= v.enviou
     if (!v.ok) return { ok: false, subiu }
     if (fila.length) { subiu = true; if ((await subirFila()) !== 'ok') return { ok: false, subiu } }
+    if (temFilaAjudas()) { subiu = true; if ((await subirFilaAjudas()) !== 'ok') return { ok: false, subiu } }
     return { ok: true, subiu }
   }
 
@@ -280,11 +340,16 @@ export function criarConta(d: DepsConta) {
         if (f === 'rede') return false
         // Sessão perdida (cookie expirou): religar sobe o que falta e relê o espelho.
         if (f === 'sessao') { if (!(await conectar())) return false }
-        else if (!(await subirVocab()).ok) return false
+        else {
+          const fa = await subirFilaAjudas()
+          if (fa === 'rede') return false
+          if (fa === 'sessao') { if (!(await conectar())) return false }
+          else if (!(await subirVocab()).ok) return false
+        }
       }
-      if (!fila.length) { meta.sincronizadoEm = agora(); gravar(CHAVE_CONTA, meta) }
+      if (!fila.length && !temFilaAjudas()) { meta.sincronizadoEm = agora(); gravar(CHAVE_CONTA, meta) }
       mudou()
-      return !fila.length
+      return !fila.length && !temFilaAjudas()
     })().finally(() => { enviando = null })
     return enviando
   }
@@ -302,9 +367,65 @@ export function criarConta(d: DepsConta) {
     contaId: () => meta.id,
     sincronizadoEm: () => meta.sincronizadoEm,
     /** Estado real: sem conta ainda = só neste aparelho; com fila = aguardando; fila vazia = sincronizado. */
-    estado: (): EstadoSinc => (!meta.id ? 'aparelho' : fila.length || vocabSujo || meta.partidaSuja ? 'aguardando' : 'sincronizado'),
-    /** Tentativas ainda na fila (para a tela dizer quantas esperam). */
-    pendentes: () => new Set(fila.map(tentativaDe)).size,
+    estado: (): EstadoSinc => (!meta.id ? 'aparelho' : fila.length || temFilaAjudas() || vocabSujo || meta.partidaSuja ? 'aguardando' : 'sincronizado'),
+    /** Tentativas e eventos de ajuda ainda na fila (para a tela dizer quantos esperam). */
+    pendentes: () => new Set(fila.map(tentativaDe)).size + filaAjudas.eventos.length + filaAjudas.turnosElegiveis.length,
+    /** Registra uso do tradutor ou de uma ajuda: aplica localmente na hora e enfileira de forma idempotente. */
+    registrarAjuda(ev: EventoAjuda | readonly EventoAjuda[]) {
+      const lista = (Array.isArray(ev) ? ev : [ev]).map(x => sanitizarEventoAjuda(x)).filter((x): x is EventoAjuda => x !== null)
+      if (!lista.length) return
+      const res = aplicarLoteAjudas(ajudas, { eventos: lista, turnosElegiveis: [] })
+      if (!res.aceitosEventos.length) return
+      const aceitos = new Set(res.aceitosEventos)
+      const jaNaFila = new Set(filaAjudas.eventos.map(e => e.id))
+      for (const e of lista) if (aceitos.has(e.id) && !jaNaFila.has(e.id)) { filaAjudas.eventos.push(e); jaNaFila.add(e.id) }
+      if (filaAjudas.eventos.length > TETO_FILA) filaAjudas.eventos = filaAjudas.eventos.slice(-TETO_FILA)
+      salvarAjudas()
+      salvarFilaAjudas()
+      agendar()
+      mudou()
+    },
+    /** Registra turnos elegíveis (base de cálculo de percentuais de uso das ajudas) com idempotência. */
+    registrarTurnosElegiveis(turnos: TurnoElegivel | readonly TurnoElegivel[]) {
+      const lista = (Array.isArray(turnos) ? turnos : [turnos]).map(x => sanitizarTurnoElegivel(x)).filter((x): x is TurnoElegivel => x !== null)
+      if (!lista.length) return
+      const res = aplicarLoteAjudas(ajudas, { eventos: [], turnosElegiveis: lista })
+      if (!res.aceitosTurnos.length) return
+      const aceitos = new Set(res.aceitosTurnos)
+      const jaNaFila = new Set(filaAjudas.turnosElegiveis.map(t => t.turno))
+      for (const t of lista) if (aceitos.has(t.turno) && !jaNaFila.has(t.turno)) { filaAjudas.turnosElegiveis.push(t); jaNaFila.add(t.turno) }
+      if (filaAjudas.turnosElegiveis.length > TETO_FILA) filaAjudas.turnosElegiveis = filaAjudas.turnosElegiveis.slice(-TETO_FILA)
+      salvarAjudas()
+      salvarFilaAjudas()
+      agendar()
+      mudou()
+    },
+    /** Memória de ajudas espelhada neste aparelho (inclui o que ainda aguarda sincronização). */
+    memoriaAjudas: (): MemoriaAjudas => ajudas,
+    /** Estatísticas calculadas sobre a memória de ajudas deste aparelho/conta para o recorte pedido. */
+    estatisticasAjudas: (filtro?: FiltroAjudas): EstatisticasAjudas => calcularEstatisticasAjudas(ajudas, filtro),
+    /** Sincroniza a fila pendente e atualiza a memória de ajudas a partir da conta autenticada. */
+    async carregarAjudas(filtro?: FiltroAjudas): Promise<boolean> {
+      if (!(await sincronizar())) return false
+      const qs = new URLSearchParams()
+      if (filtro?.lang) qs.set('lang', filtro.lang)
+      if (filtro?.nivel) qs.set('nivel', filtro.nivel)
+      const sufixo = qs.toString() ? `?${qs.toString()}` : ''
+      const r = await pedir(`/conta/ajudas${sufixo}`, undefined, 'GET')
+      if (!r?.ok) return false
+      const b = await r.json() as { memoria?: unknown }
+      if (b.memoria) {
+        if (filtro?.lang || filtro?.nivel) {
+          aplicarLoteAjudas(ajudas, lerLoteAjudas(b.memoria))
+        } else {
+          ajudas = normalizarMemoriaAjudas(b.memoria)
+          if (temFilaAjudas()) aplicarLoteAjudas(ajudas, filaAjudas)
+        }
+        salvarAjudas()
+        mudou()
+      }
+      return true
+    },
     /** Prática do Caderno, cena de missão, revisão: entra no aparelho e na fila. */
     registrar: (evs: readonly Evidencia[]) => aplicar(evs, { motor: true, fila: true }),
     /** Turno feito sem rede: o motor já guardou na partida; aqui vai para o livro e para a fila. */
@@ -316,10 +437,11 @@ export function criarConta(d: DepsConta) {
     /** Houve turno de conversa sem rede: a memória do morador mudou só aqui e sobe na próxima ligação. */
     partidaMudouSemRede() { meta.partidaSuja = true; gravar(CHAVE_CONTA, meta) },
     temPartidaParaSubir: () => meta.partidaSuja,
-    /** Ao sair da página: a fila parte num pedido que sobrevive ao fechamento. */
+    /** Ao sair da página: as filas partem num pedido que sobrevive ao fechamento. */
     despachar() {
-      if (!meta.id || !fila.length || semRede()) return
-      void pedir('/conta/progresso/evidencias', { evidencias: lote() }, 'POST', { keepalive: true })
+      if (!meta.id || semRede()) return
+      if (fila.length) void pedir('/conta/progresso/evidencias', { evidencias: lote() }, 'POST', { keepalive: true })
+      if (temFilaAjudas()) void pedir('/conta/ajudas', loteAjudasParaEnvio(), 'POST', { keepalive: true })
     },
     /** Busca na conta o índice, o que mudou em 7 e 30 dias e as habilidades deste idioma. */
     async carregarProgresso(lang: string): Promise<boolean> {
@@ -376,7 +498,8 @@ export function criarConta(d: DepsConta) {
     async vincular(codigo: string): Promise<boolean> {
       const r = await pedir('/conta/vincular', { codigo, aparelho: d.aparelho ?? 'aparelho' })
       if (!r?.ok) return false
-      const b = await r.json() as { conta: string; partida: unknown; vocab: unknown }
+      const b = await r.json() as { conta: string; partida: unknown; vocab: unknown; ajudas?: unknown }
+      const contaAnterior = meta.id
       meta.id = b.conta
       // O que este aparelho tinha (memória dos moradores, vocabulário e a ponta do registro) junta-se à conta ligada.
       meta.partidaSuja = true
@@ -384,19 +507,35 @@ export function criarConta(d: DepsConta) {
       const naFila = new Set(fila.map(tentativaDe))
       fila = [...partida.registro.evidencias.filter(e => e.tentativa && !naFila.has(e.tentativa)), ...fila]
       salvarFila()
+      // Isolamento estrito de ajudas ao trocar de conta: dados da conta anterior nunca vazam para a nova;
+      // se este aparelho ainda era offline (sem conta), envia suas ajudas locais para a conta vinculada.
+      if (contaAnterior && contaAnterior !== b.conta) {
+        ajudas = memoriaAjudasVazia()
+        filaAjudas = loteAjudasVazio()
+        salvarAjudas()
+        salvarFilaAjudas()
+      } else if (!contaAnterior && (ajudas.eventos.length || ajudas.turnosElegiveis.length)) {
+        const idsEv = new Set(filaAjudas.eventos.map(e => e.id))
+        const idsT = new Set(filaAjudas.turnosElegiveis.map(t => t.turno))
+        for (const e of ajudas.eventos) if (!idsEv.has(e.id)) { filaAjudas.eventos.push(e); idsEv.add(e.id) }
+        for (const t of ajudas.turnosElegiveis) if (!idsT.has(t.turno)) { filaAjudas.turnosElegiveis.push(t); idsT.add(t.turno) }
+        salvarFilaAjudas()
+      }
       gravar(CHAVE_CONTA, meta)
       await subirTudo()
       // O livro deste aparelho era da conta anterior: o que importava dele acabou de subir.
       for (const lang of livros.keys()) { livros.set(lang, livroVazio(lang)); gravar(chaveLivro(lang), livroVazio(lang)) }
       const g = await pedir('/conta/partida', undefined, 'GET')
-      adotar(g?.ok ? await g.json() : b)
+      const dadosConta = g?.ok ? await g.json() as { partida?: unknown; vocab?: unknown; ajudas?: unknown } : b
+      if (!dadosConta.ajudas && b.ajudas) dadosConta.ajudas = b.ajudas
+      adotar(dadosConta)
       return true
     },
     /**
      * Ao abrir o jogo: quem já tem conta (ou deixou algo na fila) sincroniza na hora, sem abrir morador. Quem
      * nunca fez nada com o idioma ainda não ganha conta: ela nasce na primeira tentativa ou ao abrir o Caderno.
      */
-    aoAbrir() { if (meta.id || fila.length || meta.partidaSuja) void conectar() },
+    aoAbrir() { if (meta.id || fila.length || temFilaAjudas() || meta.partidaSuja) void conectar() },
     /** Liga os gatilhos do navegador: voltar a rede, esconder ou fechar a página. */
     ligar(janela: Pick<Window, 'addEventListener'>, doc: Pick<Document, 'addEventListener' | 'visibilityState'>) {
       janela.addEventListener('online', () => { void sincronizar() })
