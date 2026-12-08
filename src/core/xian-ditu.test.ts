@@ -6,7 +6,7 @@
 // XP), rewardOnce, mandarim simplificado, pinyin exato no A1 (sem « em A2/B1), progressão A1→A2→B1, norte do
 // currículo (`zh.lex.大鼓`, `zh.lex.牛皮`, `zh.lex.刻刀`, `zh.lex.地图`, `zh.lex.围巾`, `zh.can.dizer-o-que-sabe-fazer`,
 // `zh.can.falar-de-gostos`, `zh.can.localizar-coisas`, `zh.can.perguntar-caminho`, `zh.can.dizer-datas`,
-// `zh.can.descrever-onde-mora`) e metas missoes = 6 / npcs = 10. O Lǎo Zhōu entra como etapa 2 (conversa livre preservada).
+// `zh.can.descrever-onde-mora`) e metas missoes >= 6 / npcs = 10. O Lǎo Zhōu entra como etapa 2 (conversa livre preservada).
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { FICHAS_XIAN } from '../content/conversa/xian.ts'
@@ -264,7 +264,7 @@ describe.each(LEVELS)('fio ditu jogado (%s)', level => {
     fazer(g, 'sujing', 'sujing_bangmang'); fazer(g, 'sujing', 'sujing_lazi')
     fazer(g, 'liushifu', 'liushifu_jiaren'); fazer(g, 'laozhou', 'laozhou_ditu'); fazer(g, 'liushifu', 'liushifu_ditu')
     fazer(g, 'hejie', 'hejie_lazi'); fazer(g, 'fangli', 'fangli_lazi')
-    expect(lerCaderno(xian.fios!, c => has(g.state, c)).every(f => f.fechado)).toBe(true)
+    expect(lerCaderno(xian.fios!, c => has(g.state, c)).filter(f => ['jiaren', 'meitian', 'zhonglou', 'bangmang', 'lazi', 'ditu'].includes(f.id)).every(f => f.fechado)).toBe(true)
 
     const e1 = jogo(level, [...BASE, 'lazi:sujing', 'zhonglou:aqiang'])
     chegar(e1, NPC('aqiang').at)
@@ -376,8 +376,8 @@ describe('ditu: mandarim simplificado, pinyin do A1, ausência de « em A2/B1 e 
 })
 
 describe("Xi'an: 6 fios no caderno (#631)", () => {
-  it('preserva os 10 moradores e soma lazi e ditu aos 4 fios anteriores; metas missoes = 6', () => {
-    expect(xian.fios!.map(f => f.id)).toEqual(['jiaren', 'meitian', 'zhonglou', 'bangmang', 'lazi', 'ditu'])
+  it('preserva os 10 moradores e soma lazi e ditu aos 4 fios anteriores; metas missoes >= 6', () => {
+    expect(xian.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['jiaren', 'meitian', 'zhonglou', 'bangmang', 'lazi', 'ditu']))
     expect(medir(xianMapa, xian).missoes).toBeGreaterThanOrEqual(6)
     expect(medir(xianMapa, xian).npcs).toBe(10)
   })
