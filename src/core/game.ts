@@ -93,6 +93,8 @@ export interface State {
   modoConvite?: boolean
   /** Flags marcadas ao aceitar o convite; desfeitas se o jogador sair sem responder nada. */
   conviteFlags?: string[]
+  /** Morador cujo convite de conversa livre o jogador acabou de aceitar (a interface consome e limpa). */
+  conviteLivreAceito?: string | null
   /** Com quem é o diálogo aberto. */
   talking: string | null
   /** Multiplicador da caminhada vindo das ações do herói (correr, bicicleta: src/core/acao.ts); ausente = 1. */
@@ -191,7 +193,8 @@ export const HIGHLIGHT_ARRIVE_RADIUS = 2.5
 export const HIGHLIGHT_UI_TTL = 20
 
 /** Conversa oferecida: o jogador aceita (E, botão, tocar) ou segue andando. */
-export interface Convite { quem: string; node: string; flags: string[] }
+/** `livre`: convite para a conversa livre (sem nó de cena): aceito, vira `conviteLivreAceito` e a interface abre a conversa. */
+export interface Convite { quem: string; node: string; flags: string[]; livre?: boolean }
 
 export interface Game { city: CityContent; map: MapData; rpg: RpgCatalog; state: State; path: Vec[]; racePath: Vec[] }
 
@@ -754,6 +757,7 @@ function conversar(g: Game, node: string, quem: string, flags: string[] = []): b
 export function aceitarConvite(g: Game): boolean {
   const s = g.state, c = s.convite
   if (!c || s.phase !== 'explorar') return false
+  if (c.livre) { s.convite = null; s.conviteLivreAceito = c.quem; return true }
   for (const f of c.flags) flag(s, f)
   s.convite = null
   openNode(g, c.node, [], c.quem)

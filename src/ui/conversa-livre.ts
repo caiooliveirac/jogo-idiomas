@@ -422,5 +422,5 @@ export function criarConversaLivre(d: DepsConversaLivre) {
   const codigoParaOutroAparelho = () => conta.codigo()
   const vincular = (codigo: string) => conta.vincular(codigo)
 
-  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]) }
+  return { abrir, aberta: () => aberta, conectar, codigoParaOutroAparelho, vincular, partida: () => conta.partida(), temFicha: (npc: string) => Boolean(d.fichas[npc]), derivada: (npc: string) => Boolean(d.fichas[npc]?.derivada) }
 }

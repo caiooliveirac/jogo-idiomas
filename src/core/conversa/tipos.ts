@@ -46,6 +46,8 @@ export interface Ficha {
   oportunidades?: Oportunidade[]
   /** Falas de reserva quando a API não responde (conversa local). */
   local: FalasLocais
+  /** Montada pelo motor a partir das cenas (ficha-derivada.ts), não escrita à mão: a cena roteirizada vem sempre primeiro. */
+  derivada?: boolean
 }
 
 export interface FalasLocais {
