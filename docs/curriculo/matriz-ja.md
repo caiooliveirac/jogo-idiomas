@@ -10,7 +10,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `irodori-a2-1` | 148 | 58 | 12 | 39 | 39 |
 | `jlpt-n5` | 2 | 0 | 0 | 0 | 2 |
 | `jlpt-2026-2` | 2 | 0 | 0 | 0 | 2 |
-| `jogo-kyoto` | 34 | 27 | 4 | 3 | 0 |
+| `jogo-kyoto` | 38 | 29 | 6 | 3 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -64,7 +64,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.licao.irodori-a2-1-18` irodori-a2-1 · Lesson 18 | A2 | 10 | 2 | — |
 | `ja.licao.jlpt-n5-00` jlpt-n5 · 認定の目安 · 聞く | A1 | 2 | 0 | — |
 | `ja.licao.jlpt-2026-2-05` jlpt-2026-2 · N5 試験科目と時間 | A1 | 1 | 0 | — |
-| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 24 | 21 | kyoto/haruto_oi, kyoto/sakura_kara, kyoto/tanaka_oi, kyoto/daiki_matsuri, kyoto/haruto_oficina, kyoto/sora_matsuri, kyoto/ren_michi |
+| `ja.licao.jogo-kyoto-00` jogo-kyoto · haruto_oi | A1 | 28 | 25 | kyoto/haruto_oi, kyoto/sakura_kara, kyoto/tanaka_oi, kyoto/daiki_matsuri, kyoto/haruto_oficina, kyoto/sora_matsuri, kyoto/ren_michi, kyoto/sato_michi, kyoto/yamada_shiki |
 | `ja.licao.jogo-kyoto-13` jogo-kyoto · lição 13 · vocabulário | A1 | 4 | 4 | kyoto/kyoto_l13_trem, kyoto/kyoto_l13_placas, kyoto/sota_kara |
 | `ja.licao.jogo-kyoto-14` jogo-kyoto · lição 14 · vocabulário | A1 | 6 | 6 | kyoto/kyoto_l14_banheiro, kyoto/sato_michi, kyoto/naoko_michi, kyoto/kyoto_l14_cidade, kyoto/yamada_shiki, kyoto/kyoto_l14_loja, kyoto/kenji_matsuri, kyoto/ren_michi, kyoto/kyoto_l14_telefone |
 
@@ -435,4 +435,8 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.lex.準備中` em preparação | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kenji_matsuri, kyoto/kyoto_l14_loja, kyoto/lexicon +1 | kyoto/kyoto_l14_loja, kyoto/ren_michi | ouve e diz |
 | `ja.lex.定休日` folga regular | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kyoto_l14_loja, kyoto/lexicon, kyoto/sato_michi | kyoto/kyoto_l14_loja, kyoto/sato_michi | ouve e diz |
 | `ja.lex.もしもし` alô | A1 | jogo-kyoto · lição 14 · vocabulário | — | kyoto/kyoto_l14_telefone, kyoto/lexicon, kyoto/naoko_michi | kyoto/kyoto_l14_telefone, kyoto/naoko_michi | ouve e diz |
+| `ja.lex.けずる` desbastar, aplainar | A1 | jogo-kyoto · ren_michi | — | kyoto/lexicon, kyoto/ren_michi | kyoto/ren_michi | só ouve |
+| `ja.lex.バス停` ponto de ônibus | A1 | jogo-kyoto · sato_michi | — | kyoto/lexicon, kyoto/sato_michi | kyoto/sato_michi | ouve e diz |
+| `ja.lex.晴れ` tempo ensolarado | A1 | jogo-kyoto · yamada_shiki | — | kyoto/lexicon, kyoto/sato_michi, kyoto/yamada_shiki | kyoto/yamada_shiki | ouve e diz |
+| `ja.lex.季節` estação do ano | A1 | jogo-kyoto · yamada_shiki | — | kyoto/aoi_shiki, kyoto/lexicon, kyoto/mika_shiki +1 | kyoto/yamada_shiki | só ouve |
 

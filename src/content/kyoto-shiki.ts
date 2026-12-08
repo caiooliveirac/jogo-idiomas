@@ -96,7 +96,7 @@ function cenas(n: Level): Dialog {
   //    estação preferida (いちばん / から / になります) e previsão do tempo (晴れ / 雨 / でしょう).
   //    Atenção a kyoto-licoes-17-18.test.ts: errada reformula com forma de curriculo; « só no A1; A1 < A2 < B1 em lines.
   const yamada_shiki: DialogNode = {
-    curriculo: ['ja.can.dizer-estacao-preferida', 'ja.gram.ichiban', 'ja.gram.ni-naru', 'ja.can.entender-previsao-do-tempo', 'ja.gram.deshou', 'ja.lex.にぎやか'],
+    curriculo: ['ja.can.dizer-estacao-preferida', 'ja.gram.ichiban', 'ja.gram.ni-naru', 'ja.can.entender-previsao-do-tempo', 'ja.gram.deshou', 'ja.lex.にぎやか', 'ja.lex.晴れ', 'ja.lex.季節'],
     lines: [
       diz('yamada', {
         A1: ['こんにちは！あおいさんから聞きました。', '«Konnichiwa! Aoi-san kara kikimashita.» Olá! A Aoi me contou.'],

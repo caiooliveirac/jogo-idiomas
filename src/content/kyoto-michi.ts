@@ -18,7 +18,7 @@ function cenas(n: Level): Dialog {
 
   // 1. Ren (道具屋, loja de ferramentas): pedir ajuda com a leitura/modo de usar da plaina (〜てもらえませんか / 方).
   const ren_michi: DialogNode = {
-    curriculo: ['ja.can.pedir-ajuda-com-japones', 'ja.gram.te-moraemasen-ka', 'ja.gram.kata', 'ja.lex.かんな', 'ja.lex.準備中'],
+    curriculo: ['ja.can.pedir-ajuda-com-japones', 'ja.gram.te-moraemasen-ka', 'ja.gram.kata', 'ja.lex.かんな', 'ja.lex.準備中', 'ja.lex.けずる'],
     lines: [
       diz('ren', {
         A1: ['こんにちは！かんな、ありがとう。', '«Konnichiwa! Kanna, arigatō.» Olá! Obrigado pelas plainas.'],
@@ -86,7 +86,7 @@ function cenas(n: Level): Dialog {
 
   // 2. Sato-san (loja de ferramentas): pedir e entender direções a pé até a parada de ônibus e o ATM.
   const sato_michi: DialogNode = {
-    curriculo: ['ja.can.pedir-direcoes-a-pe', 'ja.gram.ikitai-n-desu-ga', 'ja.gram.te-direcoes', 'ja.lex.ATM', 'ja.lex.定休日'],
+    curriculo: ['ja.can.pedir-direcoes-a-pe', 'ja.gram.ikitai-n-desu-ga', 'ja.gram.te-direcoes', 'ja.lex.ATM', 'ja.lex.定休日', 'ja.lex.バス停'],
     lines: [
       diz('sato', {
         A1: ['こんにちは！さとうです。', '«Konnichiwa! Satō desu.» Olá! Sou o Sato.'],
