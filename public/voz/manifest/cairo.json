@@ -931,6 +931,26 @@
       "pt": "«Taʿāla tāni! Il-kušari mistannīk.» Venha de novo! O kushari te espera."
     },
     {
+      "id": "hoda-btll2o",
+      "file": "hoda-btll2o.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عادي يا حبيبي! الحساب عشرين جنيه. شكرا!",
+      "pt": "«ʿĀdi ya ḥabībi! Il-ḥisāb ʿišrīn ginēh. Šukran!» Tudo bem, meu querido! A conta são vinte libras. Obrigada!"
+    },
+    {
+      "id": "hoda-1o3nvlj",
+      "file": "hoda-1o3nvlj.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مش كل الناس بتحبه. الشاي عند عم سيد!",
+      "pt": "«Miš kull in-nās bitḥibbu. Iš-šāy ʿand ʿAmm Sayyid!» Nem todo mundo gosta dele. O chá é com o ʿAmm Sayyid!"
+    },
+    {
       "id": "hoda-n1xzcv",
       "file": "hoda-n1xzcv.mp3",
       "voice": "hoda",
@@ -1781,6 +1801,26 @@
       "pt": "Venha de novo, meu querido! O kushari te espera."
     },
     {
+      "id": "hoda-13t1sas",
+      "file": "hoda-13t1sas.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عادي يا حبيبي، مفيش مشكلة! الحساب عشرين جنيه بس. شكرا!",
+      "pt": "Tudo bem, meu querido, sem problema! A conta são só vinte libras. Obrigada!"
+    },
+    {
+      "id": "hoda-uda30b",
+      "file": "hoda-uda30b.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مش كل الناس بتحب الكشري. الشاي عند عم سيد قدام، مع السلامة!",
+      "pt": "Nem todo mundo gosta de kushari. O chá está com o ʿAmm Sayyid em frente, tchau!"
+    },
+    {
       "id": "hoda-6us6lp",
       "file": "hoda-6us6lp.mp3",
       "voice": "hoda",
@@ -2619,6 +2659,26 @@
       "lang": "arz",
       "de": "تعالى تاني يا حبيبي! الكشري مستنيك كل يوم.",
       "pt": "Venha de novo, meu querido! O kushari te espera todo dia."
+    },
+    {
+      "id": "hoda-m87rzz",
+      "file": "hoda-m87rzz.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عادي يا حبيبي، مفيش مشكلة خالص! كل واحد وذوقه. الحساب عشرين جنيه بس، شكرا!",
+      "pt": "Tudo bem, meu querido, sem problema nenhum! Cada um tem o seu gosto. A conta são só vinte libras, obrigada!"
+    },
+    {
+      "id": "hoda-1ig0lru",
+      "file": "hoda-1ig0lru.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_kushari_hisab",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مش كل الناس بتحب الكشري. جرب الشاي عند عم سيد قدام في القهوة، مع السلامة!",
+      "pt": "Nem todo mundo gosta de kushari. Experimente o chá com o ʿAmm Sayyid em frente na ahwa, tchau!"
     },
     {
       "id": "hoda-aklwa0",
