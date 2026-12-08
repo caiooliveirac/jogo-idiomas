@@ -39,3 +39,12 @@ Procedência conferida (revisão #297 em `mission/261`, trazida pela #318): `zh.
 → `node scripts/freq-do-legado.mjs zh.json` → 6053 formas e 3000 lemas, idênticos byte a byte aos commitados.
 Como `Intl.Segmenter('zh')` junta pares comuns (`我在`, `都可以`) que a lista separa, a régua aceita composto de 2–4 hanzi
 quando cada pedaço está entre os 800 mais comuns (`compostoComumZh` em `src/core/lexico.ts`).
+
+`freq-en.txt`, `lemas-en.txt` (07/12, Dublin, #680): gerados reprodutivelmente por `node scripts/freq-en-das-listas.mjs`
+a partir das listas-alvo versionadas `src/content/lista-alvo/en-a1.json` e `src/content/lista-alvo/en-a2.json`
+(que carregam postos reais do **wordfreq 3.1.1**, CC BY-SA 4.0, e formas de **Universal Dependencies English-EWT**,
+CC BY-SA 4.0), complementados no próprio script com uma tabela auditável de palavras funcionais (`the`, `of`, `a/an`,
+`they`, `will`, `would`, `could`…), fragmentos de contração segmentados por `palavras()` (`don`, `isn`, `re`, `ve`, `ll`…)
+e vocabulário cotidiano A1–B1 / variantes ortográficas UK/IE ausentes do esqueleto bilíngue original.
+`regua/en.json`: nomes próprios de Dublin (marcos, rios, bairros, transporte DART/Luas e personagens) e ordens de
+grandeza de referência A1/A2/B1 (listas-alvo A1/A2 do jogo + EVP / Oxford 3000, só referência, nunca certificado).
