@@ -289,8 +289,21 @@ const PERFIL_SIMPLES: Perfil = {
   intervaloCumprimento: 25,
 }
 
+function preservadoComModelo(obj: THREE.Object3D, raiz: THREE.Object3D): boolean {
+  let cur: THREE.Object3D | null = obj
+  while (cur && cur !== raiz) {
+    if (cur.userData?.preservarComModelo === true) return true
+    cur = cur.parent
+  }
+  return false
+}
+
 export function esconderDesenho(grupo: THREE.Object3D) {
-  grupo.traverse(x => { if (x !== grupo && !(x as THREE.Group).isGroup) x.visible = false })
+  grupo.traverse(x => {
+    if (x === grupo || (x as THREE.Group).isGroup) return
+    if (preservadoComModelo(x, grupo)) return
+    x.visible = false
+  })
 }
 
 function gableRoof(w: number, d: number, h: number, color: string) {
@@ -892,6 +905,7 @@ export function createView(
   for (const o of map.boxes) {
     const height = wallHeight(o)
     const g = new THREE.Group()
+    g.name = o.name ? `casca:${o.name}` : `casca:${o.kind ?? 'box'}@${o.x},${o.z}`
     desenhoPorCaixa.set(o, g)
     const dono = o.parteDe ?? o.name
     if (dono) desenhoPorNome.set(dono, [...(desenhoPorNome.get(dono) ?? []), g])
@@ -1063,6 +1077,8 @@ export function createView(
         }
         const grupos = o.name ? desenhoPorNome.get(o.name) ?? [] : [desenhoPorCaixa.get(o)!]
         for (const grupo of grupos) esconderDesenho(grupo)
+        if (!m.name) m.name = `marco-modelo:${modeloBox.nome}`
+        m.userData = { ...m.userData, modelo: modeloBox.nome, marco: o.name ?? `${o.x},${o.z}` }
         streetRoot.add(m)
       })
     const ondaBox = planoOndas.boxModelo.get(o) ?? 'inicial'
@@ -1191,8 +1207,14 @@ export function createView(
           for (const c of casas) if (c) descartarArvore(c, { ignorarCompartilhados: true })
           return
         }
-        desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
-        for (const c of casas) streetRoot.add(c!)
+        const grupoCaixa = desenhoPorCaixa.get(caixa)
+        if (grupoCaixa) esconderDesenho(grupoCaixa)
+        casas.forEach((c, idx) => {
+          if (!c) return
+          if (!c.name) c.name = `casario-modelo:${vagas[idx].modelo}`
+          c.userData = { ...c.userData, modelo: vagas[idx].modelo }
+          streetRoot.add(c)
+        })
       })
       pAcoplar.catch(() => { /* rejeição já tratada em `ready` via `promessasVagas` */ })
       acoplamentosCasario.push(pAcoplar)
@@ -1208,8 +1230,14 @@ export function createView(
           for (const c of casas) descartarArvore(c!, { ignorarCompartilhados: true })
           return
         }
-        desenhoPorCaixa.get(caixa)?.traverse(x => { if ((x as THREE.Mesh).isMesh) x.visible = false })
-        for (const c of casas) streetRoot.add(c!)
+        const grupoCaixa = desenhoPorCaixa.get(caixa)
+        if (grupoCaixa) esconderDesenho(grupoCaixa)
+        casas.forEach((c, idx) => {
+          if (!c) return
+          if (!c.name) c.name = `casario-modelo:${vagas[idx].modelo}`
+          c.userData = { ...c.userData, modelo: vagas[idx].modelo }
+          streetRoot.add(c)
+        })
       })
     }
   }
