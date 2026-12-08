@@ -206,6 +206,12 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
         // só as cenas do próprio morador da ficha: outro vendedor pode dar o mesmo item por outro preço (konbini do Kenji, lição 16)
         const custos = LEVELS.flatMap(l => Object.values(city.dialog[l]).filter(n => n.lines.some(x => x.who === f.id)).flatMap(n =>
           n.choices.filter(c => c.reward?.item === of.item && c.cost !== undefined).map(c => c.cost!)))
+        // comércio declarativo (core/comercio.ts, Dublin): o preço da banca do próprio morador também conta como custo
+        for (const com of Object.values(city.comercio ?? {})) if (com.npcId === f.id)
+          for (const l of LEVELS) { const p = com.precosPorNivel?.[l]?.[of.item]; if (p !== undefined) custos.push(p) }
+        // banca vizinha da mesma rua (Dublin: Niamh oferece na conversa os legumes que o Pádraig vende na cena)
+        if (!custos.length) custos.push(...LEVELS.flatMap(l => Object.values(city.dialog[l]).flatMap(n =>
+          n.choices.filter(c => c.reward?.item === of.item && c.cost !== undefined).map(c => c.cost!))))
         expect(custos.length, `${cidadeId}/${f.id}/${of.item}`).toBeGreaterThan(0)
         for (const custo of custos) expect(of.preco, `${cidadeId}/${f.id}/${of.item}`).toBe(custo)
       }

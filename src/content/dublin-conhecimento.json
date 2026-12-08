@@ -910,7 +910,8 @@
         }
       },
       "owners": [
-        "ciaran"
+        "ciaran",
+        "niamh"
       ],
       "referral": {
         "npcId": "ciaran",
@@ -983,7 +984,8 @@
         }
       },
       "owners": [
-        "ciaran"
+        "ciaran",
+        "maeve"
       ],
       "referral": {
         "npcId": "ciaran",
@@ -1053,7 +1055,9 @@
         }
       },
       "owners": [
-        "aoife"
+        "aoife",
+        "ciaran",
+        "niamh"
       ],
       "referral": {
         "npcId": "aoife",
@@ -1190,7 +1194,9 @@
       },
       "owners": [
         "niamh",
-        "padraig"
+        "padraig",
+        "ciaran",
+        "aoife"
       ],
       "referral": {
         "npcId": "niamh",
@@ -1259,7 +1265,8 @@
       },
       "owners": [
         "maeve",
-        "eoin"
+        "eoin",
+        "seamus"
       ],
       "referral": {
         "npcId": "maeve",
@@ -1289,7 +1296,6 @@
           "cartao postal",
           "postal",
           "mapa antigo",
-          "mapa",
           "objeto antigo",
           "selo"
         ],
@@ -1300,7 +1306,6 @@
           "postcard",
           "old map",
           "vintage map",
-          "map",
           "antique",
           "stamp",
           "second hand"
@@ -1329,7 +1334,8 @@
         }
       },
       "owners": [
-        "orla"
+        "orla",
+        "aisling"
       ],
       "referral": {
         "npcId": "orla",
@@ -1398,7 +1404,10 @@
         }
       },
       "owners": [
-        "seamus"
+        "seamus",
+        "maeve",
+        "orla",
+        "eoin"
       ],
       "referral": {
         "npcId": "seamus",
@@ -1464,7 +1473,8 @@
       },
       "owners": [
         "fiona",
-        "ronan"
+        "ronan",
+        "seamus"
       ],
       "referral": {
         "npcId": "fiona",
@@ -1529,7 +1539,8 @@
       },
       "owners": [
         "siobhan",
-        "aoife"
+        "aoife",
+        "colin"
       ],
       "referral": {
         "npcId": "siobhan",
@@ -1554,11 +1565,11 @@
         "pt": [
           "grafton street",
           "grafton",
-          "rua de compras",
-          "artistas de rua",
+          "compras na grafton",
+          "artistas",
           "lojas",
           "desenhos",
-          "músicos de rua"
+          "músicos"
         ],
         "en": [
           "grafton street",
@@ -1592,7 +1603,8 @@
       },
       "owners": [
         "aisling",
-        "declan"
+        "declan",
+        "orla"
       ],
       "referral": {
         "npcId": "aisling",
@@ -1729,9 +1741,9 @@
         "place": "Merrion Square"
       },
       "highlight": {
-        "kind": "objeto",
-        "objectKind": "atividade",
-        "objectId": "atividade",
+        "kind": "mapa",
+        "place": "Merrion Bookshop & Tea Room",
+        "npcId": "seamus",
         "label": "Atividades de Dublin"
       }
     }

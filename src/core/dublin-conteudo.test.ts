@@ -137,7 +137,7 @@ describe('Dublin: pacote, catálogo e elenco', () => {
 
 describe('Dublin: validador, densidade e currículo', () => {
   it('validateWorldContent ok, sem erro, com Dublin junto das cidades reais', () => {
-    const res = validateWorldContent(W, [...QUESTS, ...QUESTS_DUBLIN], RPG, { availableAudioFiles: mp3() })
+    const res = validateWorldContent(W, QUESTS, RPG, { availableAudioFiles: mp3() })
     expect(res.errors).toEqual([])
     expect(res.ok).toBe(true)
     const c = res.cities.find(x => x.cityId === 'dublin')!

@@ -88,7 +88,7 @@ const npcs: NpcDef[] = [
     role: 'The Liffey Lantern · Temple Bar', summary: 'Chá, Irish stew e o jantar comunitário com dez euros.', curriculo: ['en.can.pedir-comida', 'en.can.precos', 'en.can.combinar-encontro'] },
   { id: 'declan', who: 'declan', at: P.declan, node: 'declan_sessao', done: 'declan:sessao', capitulos: caps('declan'), color: '#2e4a7a', modelo: 'fig_estudante',
     role: 'Músico · Temple Bar', summary: 'Escolha o estilo da sessão (slow air ou jig) e volte no horário.', curriculo: ['en.can.gostos', 'en.can.combinar-encontro', 'en.gram.going-to'] },
-  { id: 'niamh', who: 'niamh', at: P.niamh, node: 'niamh_moore', done: 'niamh:moore', capitulos: caps('niamh'), color: '#7a5a2e', apron: '#e9e2cf', work: true, modelo: 'fig_senhora',
+  { id: 'niamh', who: 'niamh', at: P.niamh, node: 'niamh_moore', done: 'moore:pao', capitulos: caps('niamh'), color: '#7a5a2e', apron: '#e9e2cf', work: true, modelo: 'fig_senhora',
     role: 'Banca de pão · Moore Street', summary: 'Soda bread a €3,00; freguês que volta paga menos.', curriculo: ['en.can.comprar', 'en.can.precos', 'en.can.negociar'] },
   { id: 'padraig', who: 'padraig', at: P.padraig, node: 'padraig_moore', done: 'padraig:moore', capitulos: caps('padraig'), color: '#3d5a2a', apron: '#e2dccb', work: true, modelo: 'fig_trabalhador',
     role: 'Banca de legumes · Moore Street', summary: 'Legumes para ensopado a €4,50; negocia para a próxima.', curriculo: ['en.can.comprar', 'en.can.negociar', 'en.gram.comparativo'] },
