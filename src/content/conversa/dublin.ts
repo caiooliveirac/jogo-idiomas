@@ -3,7 +3,7 @@
 // Street Arcade) e Séamus (Merrion Bookshop & Tea Room) — e o percurso de inglês A1 → A2 → B1.
 // Inglês irlandês inteligível e autêntico, sem caricatura: "grand" (ótimo), "no bother" (sem problema), "cheers"
 // (obrigado), "your man" (aquele sujeito), "go raibh maith agat" só como cortesia. Nada de "top o’ the mornin’".
-// Lugares e preços = tabela canônica da missão (compartilhada com t3 e com src/content/data/dublin-conhecimento.json):
+// Lugares e preços = tabela canônica da missão (compartilhada com t3 e com src/content/dublin-conhecimento.json):
 // chá 2,50 € (Aoife e Séamus), Irish stew 8,50 €, soda bread 3,00 €, legumes do ensopado 4,50 €, cartão-postal 2,00 €,
 // mapa antigo 5,00 €, guia de bolso 4,00 €. Ciarán e Maeve não vendem. Lugares reais (Trinity, Book of Kells, Ha’penny
 // Bridge, Moore Street, George’s Street Arcade, Merrion Square, St Stephen’s Green, Connolly Station) com fatos

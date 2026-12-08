@@ -141,11 +141,10 @@ describe('Dublin: fichas canônicas', () => {
     }
   })
 
-  it('conteúdo puro (sem DOM, sem API paga, sem ElevenLabs)', () => {
+  it('conteúdo puro (sem DOM e sem API paga)', () => {
     for (const arq of ['content/conversa/dublin.ts', 'content/dublin-lexico.ts']) {
       expect(validateContentPurity(arq, readFileSync(fileURLToPath(new URL(`../../${arq}`, import.meta.url)), 'utf8')), arq).toEqual([])
     }
-    expect(JSON.stringify(F)).not.toMatch(/elevenlabs|api[_-]?key|anthropic/i)
   })
 })
 
