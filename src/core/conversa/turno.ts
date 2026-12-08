@@ -11,7 +11,7 @@ import {
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
   type RegistroAprendizado,
 } from './motor.ts'
-import type { Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoTurno, Percurso, RespostaNpc, ResultadoTurno } from './tipos.ts'
+import type { Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTurno } from './tipos.ts'
 import { adaptacaoPara, avaliarOportunidades, contemFrase, idVariante } from './adaptacao.ts'
 import { idEvidencia, langDe } from './livro.ts'
 import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
@@ -33,6 +33,18 @@ export interface ResumoConversa {
   resumo: string
 }
 
+/** Turno guardado para idempotência e confirmação posterior de escuta no modo voz. */
+export interface TurnoGuardado {
+  t: number
+  resultado: ResultadoTurno
+  cidade?: string
+  npc?: string
+  conversa?: string
+  modoVoz?: boolean
+  escutasRegistradas?: number[]
+  escutaCortada?: boolean
+}
+
 /** O que a conta guarda da partida (o servidor persiste; o aparelho espelha). */
 export interface Partida {
   v: 1
@@ -41,7 +53,7 @@ export interface Partida {
   relacoes: Record<string, MemoriaNpc>
   conversas: ResumoConversa[]
   /** Resultados recentes por id de turno (repetir o pedido devolve o mesmo, sem novo registro). */
-  turnos: Record<string, { t: number; resultado: ResultadoTurno }>
+  turnos: Record<string, TurnoGuardado>
 }
 
 export const partidaVazia = (): Partida => ({ v: 1, registro: registroVazio(), relacoes: {}, conversas: [], turnos: {} })
@@ -83,6 +95,41 @@ export function tempoDesde(antes: number, agora: number): string {
   return d <= 1 ? 'ontem' : `há ${d} dias`
 }
 
+function falasOuvidasNaInterrupcao(ant: TurnoGuardado, int: NonNullable<PedidoTurno['interrompeu']>): Fala[] {
+  const falas = ant.resultado.resposta.fala
+  const n = Math.max(0, Math.min(Math.floor(Number.isFinite(int.falasOuvidas) ? int.falasOuvidas : 0), falas.length))
+  const trecho = typeof int.trechoOuvido === 'string' ? int.trechoOuvido.trim().slice(0, 200) : ''
+  return [...falas.slice(0, n), ...(trecho ? [{ orig: trecho, rom: '', pt: '' }] : [])]
+}
+
+function ajustarRecenteNpc(m: MemoriaNpc, texto: string) {
+  for (let i = m.recentes.length - 1; i >= 0; i--) {
+    if (m.recentes[i].quem !== 'npc') continue
+    if (texto) m.recentes[i] = { quem: 'npc', texto }
+    else m.recentes.splice(i, 1)
+    return
+  }
+}
+
+function ehUltimoTurnoDoNpc(p: Partida, cidade: string, npc: string, turnoId: string): boolean {
+  let ultimo: string | undefined
+  for (const [id, t] of Object.entries(p.turnos)) {
+    if (t.cidade === cidade && t.npc === npc) ultimo = id
+  }
+  return ultimo === turnoId
+}
+
+function descreverInterrupcao(p: Partida, f: Ficha, ped: PedidoTurno): string | undefined {
+  const int = ped.interrompeu
+  if (!int) return undefined
+  const ant = p.turnos[int.turno]
+  if (!ant || ant.cidade !== f.cidade || ant.npc !== f.id || !ehUltimoTurnoDoNpc(p, f.cidade, f.id, int.turno)) return undefined
+  const texto = falasOuvidasNaInterrupcao(ant, int).map(x => x.orig).join(' ').trim()
+  return texto
+    ? `o jogador interrompeu sua fala anterior depois de ouvir "${texto}". Reaja ao que ele disse agora sem supor que ele ouviu o resto.`
+    : 'o jogador interrompeu sua fala anterior logo no início, antes de ouvir o fim. Reaja ao que ele disse agora sem supor que ele ouviu o que você ia dizer.'
+}
+
 /** Monta o contexto curto: só o pertinente desta relação + o que chegou por outros moradores dentro do mundo. */
 export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens'> & { agora?: number }): Contexto {
   const m = relacao(p, f.cidade, f.id)
@@ -93,6 +140,7 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     return amigo && mem ? boatosDentroDoMundo({ nome: amigo.nome, memoria: mem, horaEncontro: e.hora }, ped.tJogo, ped.hora) : []
   })
   const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
+  const interrupcaoAnterior = descreverInterrupcao(p, f, ped)
   return {
     hora: ped.hora, periodo: periodo(ped.hora), nivel: ped.nivel,
     repertorio: repertorio(p.registro, deps.itens, f.lang, ped.nivel),
@@ -109,6 +157,8 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     erros: errosParaRever(p.registro, f.lang, deps.agora ?? 0).map(e => ({ natural: e.natural, porque: e.porque, vezes: e.vezes })),
     // Perfil do idioma da conta (comum a todos os moradores): só formas, apoios e dias; nada de lembrança pessoal.
     adaptacao: adaptacaoPara(f, p.registro.indice?.[f.lang] ?? {}, deps.itens, { agora: deps.agora ?? 0, percurso: deps.percurso }),
+    ...(ped.modoVoz ? { modoVoz: true } : {}),
+    ...(interrupcaoAnterior ? { interrupcaoAnterior } : {}),
   }
 }
 
@@ -128,6 +178,17 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const entrada = ped.entrada.trim().slice(0, 300)
   if (abrir) { m.visitas++; m.ultimaVisita = deps.agora }
 
+  // Se o jogador interrompeu o turno anterior deste NPC, descarta a parte cortada antes de montar contexto e observar eco/compreensão.
+  if (ped.interrompeu) {
+    const ant = p.turnos[ped.interrompeu.turno]
+    if (ant && ant.cidade === f.cidade && ant.npc === f.id && ehUltimoTurnoDoNpc(p, f.cidade, f.id, ped.interrompeu.turno)) {
+      const ouvidas = falasOuvidasNaInterrupcao(ant, ped.interrompeu)
+      m.ultimasFalas = ouvidas
+      ajustarRecenteNpc(m, ouvidas.map(x => x.orig).join(' ').trim())
+      ant.escutaCortada = true
+    }
+  }
+
   const contexto = montarContexto(p, f, ped, deps)
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
@@ -144,21 +205,23 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const evidencias = observarTurno(p.registro, {
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
     entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
-    camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: r.fala,
+    camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: ped.modoVoz ? [] : r.fala,
   })
   if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps))
-  // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida.
+  // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida (ou ouvida no modo voz).
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
     e.tentativa = ped.turno
     e.id = `${ped.turno}#${k}`
     e.origem = 'conversa'
-    e.canal = e.iniciativa === 'jogador' ? (ped.canal ?? 'escrita') : 'leitura'
+    e.canal = e.iniciativa === 'jogador' ? (ped.canal ?? 'escrita') : (ped.modoVoz ? 'escuta' : 'leitura')
     if (e.iniciativa === 'jogador') {
       e.acao = e.canal === 'fala' ? 'falou' : 'escreveu'
       if (e.apoios.includes('sugestao')) e.pista = ped.sugestoesMostradas.map(s => s.orig).join(' · ').slice(0, 160)
       else if (e.apoios.includes('eco')) e.pista = m.ultimasFalas.map(x => x.orig).join(' ').slice(0, 160)
       if (natural && natural !== entrada) e.natural = natural
+    } else if (ped.modoVoz) {
+      e.acao = 'ouviu'
     }
   })
   // Erros: acerto do que antes errou (sozinho) e correções novas deste turno.
@@ -193,17 +256,114 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   if (!abrir) m.recentes.push({ quem: 'jogador', texto: entrada })
   m.recentes.push({ quem: 'npc', texto: r.fala.map(x => x.orig).join(' ') })
   m.recentes.splice(0, Math.max(0, m.recentes.length - 12))
-  m.ultimasFalas = [...r.fala, ...r.reformulacao, ...r.ensino.map(({ orig, rom, pt }) => ({ orig, rom, pt }))]
+  // Em modo voz, ultimasFalas só é preenchido com o que for efetivamente ouvido (registrarEscutaTurno / interrompeu).
+  m.ultimasFalas = ped.modoVoz ? [] : [...r.fala, ...r.reformulacao, ...r.ensino.map(({ orig, rom, pt }) => ({ orig, rom, pt }))]
   m.ultimoTurno = deps.agora
   conv.resumo = m.resumo
 
   const resultado: ResultadoTurno = { turno: ped.turno, resposta: r, evidencias, venda, metricas, erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false }
-  p.turnos[ped.turno] = { t: deps.agora, resultado }
+  p.turnos[ped.turno] = {
+    t: deps.agora,
+    resultado,
+    cidade: f.cidade,
+    npc: f.id,
+    conversa: conv.id,
+    ...(ped.modoVoz ? { modoVoz: true, escutasRegistradas: [] } : {}),
+  }
   const ids = Object.keys(p.turnos)
   if (ids.length > TETO_TURNOS_GUARDADOS) {
     for (const id of ids.sort((a, b) => p.turnos[a].t - p.turnos[b].t).slice(0, ids.length - TETO_TURNOS_GUARDADOS)) delete p.turnos[id]
   }
   return resultado
+}
+
+/**
+ * Confirma os balões efetivamente ouvidos em um turno de voz (puro e idempotente).
+ * Regra honesta: balão cortado no meio e balões seguintes da fila nunca viram evidência de escuta nem ultimasFalas.
+ */
+export function registrarEscutaTurno(
+  p: Partida,
+  escuta: PedidoEscutaTurno,
+  deps: Pick<DepsTurno, 'fichas' | 'itens' | 'agora'>,
+): ResultadoEscutaTurno {
+  const salvo = p.turnos[escuta.turno]
+  const f = deps.fichas[escuta.npc]
+  if (!salvo || !salvo.modoVoz || !f || salvo.cidade !== escuta.cidade || salvo.npc !== escuta.npc || f.cidade !== escuta.cidade) {
+    return { turno: escuta.turno, evidencias: [], repetido: false }
+  }
+  const falas = salvo.resultado.resposta.fala
+  const jaRegistrados = new Set(salvo.escutasRegistradas ?? [])
+  const jaCortada = Boolean(salvo.escutaCortada)
+  const cortada = Boolean(escuta.cortada)
+  const limite = cortada ? Math.max(0, falas.length - 1) : falas.length
+  const solicitados = [...new Set(
+    (Array.isArray(escuta.indicesOuvidos) ? escuta.indicesOuvidos : [])
+      .filter(i => Number.isInteger(i) && i >= 0 && i < limite),
+  )].sort((a, b) => a - b)
+
+  const aceitos: number[] = []
+  if (!jaCortada) {
+    const combinados = new Set([...jaRegistrados, ...solicitados])
+    for (let i = 0; i < limite; i++) {
+      if (!combinados.has(i)) break
+      if (!jaRegistrados.has(i)) aceitos.push(i)
+    }
+  }
+
+  const m = relacao(p, f.cidade, f.id)
+  const onde = `conversa:${f.id}:${salvo.resultado.resposta.assunto || m.assuntos[0] || 'livre'}`
+  const conversa = salvo.conversa ?? ''
+  const evidencias: Evidencia[] = []
+
+  for (const indice of aceitos) {
+    const fala = falas[indice]
+    const tentativa = `${escuta.turno}:escuta:${indice}`
+    const ids = acharItens(f.lang, deps.itens, fala.orig)
+    ids.forEach((item, k) => {
+      evidencias.push({
+        item,
+        nivel: 'visto',
+        iniciativa: 'npc',
+        apoios: [],
+        t: deps.agora,
+        onde,
+        modo: 'exposicao',
+        npc: f.id,
+        trecho: fala.orig,
+        conversa,
+        tentativa,
+        id: `${tentativa}#${k}`,
+        origem: 'conversa',
+        canal: 'escuta',
+        acao: 'ouviu',
+      })
+    })
+    jaRegistrados.add(indice)
+  }
+
+  salvo.escutasRegistradas = [...jaRegistrados].sort((a, b) => a - b)
+  if (cortada) salvo.escutaCortada = true
+
+  if (evidencias.length) {
+    registrar(p.registro, evidencias)
+    const conv = conversa ? p.conversas.find(c => c.id === conversa) : undefined
+    if (conv) {
+      for (const e of evidencias) {
+        if (!conv.progresso.includes(e.item) && !conv.revisar.includes(e.item)) conv.revisar.push(e.item)
+      }
+    }
+  }
+
+  if (ehUltimoTurnoDoNpc(p, f.cidade, f.id, escuta.turno)) {
+    const completas = salvo.escutasRegistradas.map(i => falas[i]).filter(Boolean)
+    const trecho = cortada && typeof escuta.trechoOuvido === 'string' ? escuta.trechoOuvido.trim().slice(0, 200) : ''
+    const ouvidas: Fala[] = [...completas, ...(trecho ? [{ orig: trecho, rom: '', pt: '' }] : [])]
+    m.ultimasFalas = ouvidas
+    if (cortada) ajustarRecenteNpc(m, ouvidas.map(x => x.orig).join(' ').trim())
+  }
+
+  const repetido = aceitos.length === 0 && (solicitados.some(i => jaRegistrados.has(i)) || (jaCortada && cortada))
+  return { turno: escuta.turno, evidencias, repetido }
 }
 
 /**

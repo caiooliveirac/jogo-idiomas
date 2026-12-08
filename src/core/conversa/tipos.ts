@@ -171,6 +171,10 @@ export interface Contexto {
   erros: { natural: Fala; porque: string; vezes: number }[]
   /** O que o perfil do idioma (da conta, comum a todos os moradores) pede a ESTE morador agora. */
   adaptacao?: Adaptacao
+  /** Turno em conversa por voz: `fala[].orig` vai direto para leitura em voz alta e legenda. */
+  modoVoz?: boolean
+  /** Aviso objetivo de que o jogador interrompeu a fala anterior do morador antes do fim. */
+  interrupcaoAnterior?: string
 }
 
 /** Só fatos do idioma (forma, apoio, canal, há quantos dias): nunca o que o jogador contou a outro morador. */
@@ -274,6 +278,26 @@ export interface PedidoTurno {
   sugestoesMostradas: Fala[]
   /** Como a frase foi produzida (padrão: escrita; voz só quando o aparelho de fato ouviu). */
   canal?: 'escrita' | 'fala'
+  /** Turno em conversa por voz: a exposição de escuta das falas do NPC só é confirmada após reprodução real. */
+  modoVoz?: boolean
+  /** O jogador interrompeu o turno anterior deste NPC antes do fim da fala. */
+  interrompeu?: { turno: string; falasOuvidas: number; trechoOuvido?: string }
+}
+
+/** Confirmação de escuta real em modo voz: só balões reproduzidos sem corte geram evidência `canal: 'escuta'`. */
+export interface PedidoEscutaTurno {
+  turno: string
+  cidade: string
+  npc: string
+  indicesOuvidos: number[]
+  cortada?: boolean
+  trechoOuvido?: string
+}
+
+export interface ResultadoEscutaTurno {
+  turno: string
+  evidencias: Evidencia[]
+  repetido: boolean
 }
 
 export interface ResultadoTurno {
