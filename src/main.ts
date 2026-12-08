@@ -39,6 +39,7 @@ import { dicasPara, dicaSalva, proximaDica, salvarPalavraDaDica } from './core/d
 import { DICAS_ESTACAO, ESTACOES } from './content/dicas-estacao.ts'
 import type { Vec } from './core/types.ts'
 import { acoesHeroi } from './ui/acoes-heroi.ts'
+import { estilosAndar } from './content/elenco.ts'
 import { createHud, startScreen } from './ui/hud.ts'
 import { subtituloDaCidade } from './core/pacote-cidade.ts'
 import { dueWords, lookup, vocabKey, vocabToLex, type VocabStore } from './core/vocab.ts'
@@ -57,7 +58,7 @@ import { niveisPorItem } from './core/conversa/motor.ts'
 import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
 import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
 import { criarConversaLivre } from './ui/conversa-livre.ts'
-import { criarConta } from './ui/conta.ts'
+import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
 import { criarVozNpc } from './ui/voz-npc.ts'
 import { criarProgresso } from './ui/progresso.ts'
 import './ui/progresso.css'
@@ -87,7 +88,7 @@ import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
 import { memoryStorage } from './ui/memoria.ts'
-import { CHAVES_DADOS_LOCAIS } from './ui/dados-locais.ts'
+import { CHAVES_DADOS_LOCAIS, gravarPreferenciasLocais, lerPreferenciasLocais, observarPreferenciasLocais } from './ui/dados-locais.ts'
 import { lerAmbienteApp, type AmbienteApp } from './ui/app-ambiente.ts'
 import { perfilLeve } from './render/gpu.ts'
 import { isGameWorkerScope } from './ui/cache.ts'
@@ -111,6 +112,15 @@ const ref: { current: Game | null } = { current: null }
 const storage = memoryStorage(bot, () => localStorage)
 storage.hidratar((window as { __JOGO_DADOS_INICIAIS__?: unknown }).__JOGO_DADOS_INICIAIS__ ?? null)
 let saved = storage.load()
+const stPrefs = storage.armazenamento()
+let contaRef: Conta | null = null
+let aplicandoDaConta = false
+let haviaSaveInicial = !bot && !ehSaveVazio({ v: 1, atualizadoEm: 0, memoria: saved, preferencias: lerPreferenciasLocais(stPrefs) })
+let saveAlteradoEm = bot ? 0 : (saved.ultimaSessao ?? (haviaSaveInicial ? Date.now() : 0))
+let jogadorInteragiu = false
+let cidadeAlvoDaConta: string | null = null
+let manterTelaInicial = false
+let pendentePosConversa = false
 
 const choiceReasons = new Map<string, ChoiceReason>()
 
@@ -118,6 +128,11 @@ const saveState = (g?: Game | null) => {
   if (bot) return
   if (g) captureMemory(saved, g, false, choiceReasons)
   storage.save(saved)
+  if (!aplicandoDaConta) {
+    haviaSaveInicial = true
+    saveAlteradoEm = Date.now()
+    contaRef?.saveMudou()
+  }
 }
 let finished = false
 let lastEv = 0
@@ -189,7 +204,11 @@ const transicao = createTransicao({
     if (r.duplicate || !r.entry) return
     // persiste só o vocabulário (o jogo pode não existir no meio da troca); sem Evidence, sem profile
     saved.vocab = store
-    if (!bot) storage.save(saved)
+    if (!bot) {
+      storage.save(saved)
+      contaRef?.vocabMudou()
+      if (!aplicandoDaConta) { saveAlteradoEm = Date.now(); contaRef?.saveMudou() }
+    }
   },
   tentar: () => { void viagem.tentarDeNovo() },
   voltar: () => { void viagem.voltar() },
@@ -799,14 +818,95 @@ if (vozNpc) {
   for (const gesto of ['pointerdown', 'keydown'] as const) addEventListener(gesto, () => vozNpc.destravar(), { capture: true, passive: true })
   onAudioMute(mudo => { if (mudo) vozNpc.parar() })
 }
+const nomeAparelhoConta = navigator.userAgent.slice(0, 40)
+const lerSaveLocal = (): SaveConta => {
+  const memoria = structuredClone(saved)
+  if (ref.current && (jogadorInteragiu || haviaSaveInicial)) captureMemory(memoria, ref.current, false, choiceReasons)
+  return {
+    v: 1,
+    atualizadoEm: saveAlteradoEm,
+    aparelho: nomeAparelhoConta,
+    memoria,
+    preferencias: lerPreferenciasLocais(stPrefs),
+  }
+}
+const aplicarSaveDaConta = (saveRemoto: SaveConta, info: { mudou: boolean; origem?: string }) => {
+  if (bot || !info.mudou) return
+  let mesclado: SaveConta
+  aplicandoDaConta = true
+  try {
+    mesclado = mesclarSaveConta(lerSaveLocal(), saveRemoto)
+    saved = mesclado.memoria
+    haviaSaveInicial = true
+    saveAlteradoEm = Math.max(saveAlteradoEm, mesclado.atualizadoEm)
+    storage.save(saved)
+    gravarPreferenciasLocais(stPrefs, mesclado.preferencias)
+    if (mesclado.preferencias.estiloAndar !== undefined) {
+      view.acaoHeroi.estado.estiloAndar = mesclado.preferencias.estiloAndar % estilosAndar.length
+    }
+  } finally {
+    aplicandoDaConta = false
+  }
+  const cidadeConta = saved.hero?.city && world.cities[saved.hero.city] ? saved.hero.city : null
+  const forcouUrl = Boolean(cidadeDaUrl(params))
+  const g = ref.current
+  if (!g) {
+    if (!forcouUrl && cidadeConta && cidadeConta !== cityId) {
+      if (viagem.estado() === 'carregando') {
+        cidadeAlvoDaConta = cidadeConta
+      } else {
+        manterTelaInicial = true
+        void viajarPara(cidadeConta, { push: false })
+      }
+    } else if (cenaViva && !(document.querySelector('#inicio') as HTMLElement).hidden) {
+      telaInicialOuJogo()
+    }
+    return
+  }
+  const emConversa = Boolean(conversa?.aberta())
+  if (!jogadorInteragiu && !forcouUrl && cidadeConta && cidadeConta !== cityId && g.state.phase === 'explorar' && !emConversa) {
+    nivelDaViagem = (saved.level as Level | undefined) ?? g.state.level
+    void viajarPara(cidadeConta, { push: false })
+    return
+  }
+  const res = aplicarSaveNoJogo(g, saved, { emConversa, orders: ORDERS, discoveries: DISCOVERIES })
+  pendentePosConversa = res.adiado
+  document.body.dataset.nivel = g.state.level
+  hud.syncInitialChallenges(g)
+  lastEv = g.state.events.length
+  lastMemoryRevision = g.state.memoryRevision
+  ultimoBadge = '-'
+  atualizarBadgeGuia()
+  painel.redesenhar()
+  if (guideCtrl.isOpen()) guideCtrl.render()
+  progresso?.atualizar()
+}
 const conta = bot ? null : criarConta({
   vocabLocal: () => ref.current?.state.vocab ?? (saved.vocab as VocabStore) ?? { v: 1, entries: {} },
-  aoVocabDaConta: v => { if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) } else { saved.vocab = v; saveState() } },
-  aparelho: navigator.userAgent.slice(0, 40),
+  aoVocabDaConta: v => {
+    aplicandoDaConta = true
+    try {
+      if (ref.current) { ref.current.state.vocab = v; saveState(ref.current) }
+      else { saved.vocab = v; saveState() }
+    } finally {
+      aplicandoDaConta = false
+    }
+  },
+  saveLocal: lerSaveLocal,
+  aoSaveDaConta: aplicarSaveDaConta,
+  aparelho: nomeAparelhoConta,
   aoMudar: () => progresso?.atualizar(),
 })
+contaRef = conta
+if (!bot && conta) {
+  observarPreferenciasLocais(() => {
+    if (aplicandoDaConta) return
+    haviaSaveInicial = true
+    saveAlteradoEm = Date.now()
+    conta.saveMudou()
+  })
+}
 conta?.ligar(window, document)
-conta?.aoAbrir()
 // Conversa livre (07/12): moradores com ficha conversam pelo servidor (Haiku 5.5); o robô segue o roteiro.
 // Uma por cidade visitada nesta aba (cada uma tem seu painel no body); a da cidade atual fica em `conversa`.
 let conversaQuem: string | null = null
@@ -845,7 +945,15 @@ const novaConversa = (id: string) => {
       if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
       return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
     },
-    aoFechar: () => { conversaQuem = null; saveState(ref.current) },
+    aoFechar: () => {
+      conversaQuem = null
+      if (pendentePosConversa && ref.current) {
+        aplicarSaveNoJogo(ref.current, saved, { emConversa: false, orders: ORDERS, discoveries: DISCOVERIES })
+        pendentePosConversa = false
+        document.body.dataset.nivel = ref.current.state.level
+      }
+      saveState(ref.current)
+    },
     pararAudio: () => stopAudio(),
     voz: vozNpc ?? undefined,
     medir: params.get('medir') === '1',
@@ -957,6 +1065,7 @@ const descarregarDados = () => {
   if (bot) return
   saveState(ref.current)
   storage.espelhar()
+  conta?.despachar()
 }
 window.addEventListener('jogo:flush-dados', descarregarDados)
 const descarregarEspelhoJa = () => storage.espelhar()
@@ -1039,12 +1148,15 @@ window.__fb = {
 }
 
 function startNewVisit(level: Level) {
+  jogadorInteragiu = true
   stopAudio()
   if (!bot) {
     saveState(ref.current)
     saved = resetCityVisit(saved, cityId)
     saved.level = level
     storage.save(saved)
+    saveAlteradoEm = Date.now()
+    conta?.saveMudou()
   }
   choiceReasons.clear()
   vocabCtrl.close()
@@ -1109,7 +1221,7 @@ function start(level: Level) {
   hud.syncInitialChallenges(ref.current)
   lastEv = ref.current.state.events.length
   lastMemoryRevision = ref.current.state.memoryRevision
-  if (!bot) {
+  if (!bot && (jogadorInteragiu || haviaSaveInicial)) {
     saved.level = level
     saveState(ref.current)
   }
@@ -1147,7 +1259,7 @@ function telaInicialOuJogo() {
     allDone: summary.allDone,
     hasProgress: summary.hasProgress,
     nextDestinationName: summary.destinations[0]?.name.split('·')[0].trim(),
-    onStart: start,
+    onStart: level => { jogadorInteragiu = true; start(level) },
     onNewVisit: level => startNewVisit(level),
   })
 }
@@ -1221,8 +1333,10 @@ const viagem = createViagem<CenaCidade>({
     document.title = city.name
     idle = newGame(city, cityMap, 'A1')
     resetStationPanel()
-    if (primeiraCena) telaInicialOuJogo()
-    else {
+    if (primeiraCena || manterTelaInicial) {
+      manterTelaInicial = false
+      telaInicialOuJogo()
+    } else {
       finished = false
       ;(document.querySelector('#inicio') as HTMLElement).hidden = true
       start(nivelDaViagem)
@@ -1438,6 +1552,7 @@ function frame(now: number) {
       if (g.state.phase !== prevPhase && (g.state.phase === 'dialogo' || g.state.phase === 'fim')) break
     }
     if (Math.hypot(g.state.player.x - posAntesX, g.state.player.z - posAntesZ) > 1e-4) {
+      jogadorInteragiu = true
       medicao.registrarPrimeiroPasso(g.city.id)
     }
     const pontoHug = g.map.anchors.hug
@@ -1449,6 +1564,12 @@ function frame(now: number) {
     // Ficha derivada decide só na abertura da cena (depois da primeira resposta ela já conta como respondida hoje).
     const emCena = g.state.phase === 'dialogo' ? g.state.talking : null
     const abriuAgora = emCena !== cenaAnterior
+    if (cenaAnterior && !emCena && pendentePosConversa && !conversa?.aberta()) {
+      aplicarSaveNoJogo(g, saved, { emConversa: false, orders: ORDERS, discoveries: DISCOVERIES })
+      pendentePosConversa = false
+      document.body.dataset.nivel = g.state.level
+      lastMemoryRevision = g.state.memoryRevision
+    }
     cenaAnterior = emCena
     if (conversa && emCena && conversa.temFicha(emCena) && (abriuAgora || !conversa.derivada(emCena)) && substituiCena(g, emCena, conversa.derivada(emCena)) && !conversa.aberta()) {
       const quem = emCena
@@ -1487,15 +1608,22 @@ function frame(now: number) {
     if (window.__fb.frames % 30 === 0) atualizarBadgeGuia()
     if (window.__fb.frames % 3 === 0) minimap(g)
     painel.update(g, window.__fb.frames)
-    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
+    if (nEv !== lastEv || g.state.memoryRevision !== lastMemoryRevision) { jogadorInteragiu = true; lastEv = nEv; lastMemoryRevision = g.state.memoryRevision; saveHero(g) }
   } else view.draw(idle, Math.min(0.05, frameDt))
   window.__fb.frames++
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
 // 1ª cena também passa pelo preparo: nada aparece antes de pronta + 1º quadro
+conta?.aoAbrir()
 void viagem.ir(cityId, null).then(ok => {
   if (!ok) return
   const m = viagem.medicoes().at(-1)
   if (m) medicao.atualizarMedicaoViagem(m.destino, m.prontaMs, m.interacaoMs)
+  if (cidadeAlvoDaConta && cidadeAlvoDaConta !== cityId && !ref.current && !cidadeDaUrl(params)) {
+    const alvo = cidadeAlvoDaConta
+    cidadeAlvoDaConta = null
+    manterTelaInicial = true
+    void viajarPara(alvo, { push: false })
+  }
 })
