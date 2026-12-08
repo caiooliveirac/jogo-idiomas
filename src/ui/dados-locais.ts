@@ -159,8 +159,14 @@ export function descarregarEspelho(storage: Leitura, bridge: PonteDadosLocais | 
  * Devolve false se o armazenamento recusar (cheio, modo privado); o jogo segue jogável.
  */
 export function gravarDadoLocal(storage: Escrita, chave: ChaveDadoLocal, valor: string, bridge: PonteDadosLocais | null = ponteNativa()): boolean {
-  try { storage.setItem(chave, valor) } catch { return false }
+  // Marca antes do valor (quem lê só a chave vê sempre o valor por último); falhou o valor, a marca volta.
+  let marcaAntes: string | null = null
+  try { marcaAntes = storage.getItem(CHAVE_MARCA_LOCAL) } catch { /* ok */ }
   try { storage.setItem(CHAVE_MARCA_LOCAL, String(Date.now())) } catch { /* ok */ }
+  try { storage.setItem(chave, valor) } catch {
+    try { if (marcaAntes !== null) storage.setItem(CHAVE_MARCA_LOCAL, marcaAntes) } catch { /* ok */ }
+    return false
+  }
   agendarEspelho(storage, bridge)
   return true
 }

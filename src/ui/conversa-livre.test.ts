@@ -72,12 +72,13 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     const { criarConversaLivre } = await import('./conversa-livre.ts')
     const { FICHAS_KYOTO, PERCURSO_JA } = await import('../content/conversa/kyoto.ts')
     const { curriculoDe } = await import('../content/curriculo/index.ts')
+    const { emptyVocabStore } = await import('../core/vocab.ts')
     const mapa = new Map<string, string>()
     const armazenamento = { getItem: (k: string) => mapa.get(k) ?? null, setItem: (k: string, v: string) => { mapa.set(k, v) } }
     const cl = criarConversaLivre({
       fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: curriculoDe('ja')!.itens,
       nivel: () => 'A1', hora: () => 10, tJogo: () => Date.UTC(2026, 11, 7, 10), dinheiro: () => 1000, missao: () => '', revisar: () => [],
-      aoResultado: () => {}, aoFechar: () => {}, vocabLocal: () => ({}), aoVocabDaConta: () => {},
+      aoResultado: () => {}, aoFechar: () => {}, vocabLocal: () => emptyVocabStore(), aoVocabDaConta: () => {},
       armazenamento, fabricaVoz: null, ponteDados: null, ...over,
     })
     return { cl, mapa }
