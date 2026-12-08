@@ -1,0 +1,1440 @@
+{
+  "versao": 1,
+  "issue": "#653",
+  "executadoEm": "2026-12-08T01:37:36.448Z",
+  "modo": "baseline",
+  "distDir": "/tmp/wt-main-653/dist",
+  "gitSha": "e2471263",
+  "manifestoPresente": false,
+  "ambiente": {
+    "tipo": "emulacao-headless",
+    "dispositivoEmulado": "iPhone 13 (Playwright)",
+    "gpuWebgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "os": "Linux 6.8.0-151-generic (x64)",
+    "cpuCount": 8,
+    "nodeVersion": "v24.23.0",
+    "aviso": "Emulação em Chromium headless (WebGL por software quando SwiftShader) — não substitui medição em iPhone físico."
+  },
+  "mobileFria": {
+    "url": "http://127.0.0.1:34967/jogo/?cidade=freiburg&nivel=A1&medir=1",
+    "cartaoHtml": {
+      "presenteNoHtml": false,
+      "conteudoNoDomContentLoaded": false,
+      "domContentLoadedMs": 39,
+      "primeiraAparicaoMs": 591,
+      "htmlCardMs": null,
+      "entryMs": null,
+      "motorMs": null,
+      "fcpMs": 36
+    },
+    "navegacao": {
+      "tipo": "navigate",
+      "documentoDoCache": false
+    },
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 16489,
+      "interacaoMs": 16824,
+      "paredeMs": 33601,
+      "transicaoSoDepoisDoQuadro": true,
+      "memoria": {
+        "geometries": 123,
+        "textures": 88,
+        "programs": 29,
+        "cacheModelos": 69,
+        "heap": 283527704,
+        "cenasVivas": 1
+      }
+    },
+    "redeOndaInicial": {
+      "total": {
+        "requisicoes": 85,
+        "rede": 85,
+        "cache": 0,
+        "bytesTotal": 77789627,
+        "bytesRede": 77789627,
+        "bytesCache": 0
+      },
+      "ativos": {
+        "requisicoes": 78,
+        "rede": 78,
+        "cache": 0,
+        "bytesTotal": 71843224,
+        "bytesRede": 71843224,
+        "bytesCache": 0
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 69,
+          "rede": 69,
+          "cache": 0,
+          "bytesTotal": 71122316,
+          "bytesRede": 71122316,
+          "bytesCache": 0
+        },
+        "texturas": {
+          "requisicoes": 9,
+          "rede": 9,
+          "cache": 0,
+          "bytesTotal": 720908,
+          "bytesRede": 720908,
+          "bytesCache": 0
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 6,
+          "cache": 0,
+          "bytesTotal": 3884367,
+          "bytesRede": 3884367,
+          "bytesCache": 0
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 85,
+      "mbTotal": 74.19,
+      "mbRede": 74.19,
+      "mbAtivosRede": 68.52,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "redeTotal": {
+      "total": {
+        "requisicoes": 88,
+        "rede": 88,
+        "cache": 0,
+        "bytesTotal": 80037611,
+        "bytesRede": 80037611,
+        "bytesCache": 0
+      },
+      "ativos": {
+        "requisicoes": 81,
+        "rede": 81,
+        "cache": 0,
+        "bytesTotal": 74091208,
+        "bytesRede": 74091208,
+        "bytesCache": 0
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 72,
+          "rede": 72,
+          "cache": 0,
+          "bytesTotal": 73370300,
+          "bytesRede": 73370300,
+          "bytesCache": 0
+        },
+        "texturas": {
+          "requisicoes": 9,
+          "rede": 9,
+          "cache": 0,
+          "bytesTotal": 720908,
+          "bytesRede": 720908,
+          "bytesCache": 0
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 6,
+          "cache": 0,
+          "bytesTotal": 3884367,
+          "bytesRede": 3884367,
+          "bytesCache": 0
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 88,
+      "mbTotal": 76.33,
+      "mbRede": 76.33,
+      "mbAtivosRede": 70.66,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "integridade": {
+      "manifestoPresente": false,
+      "totalAtivosUnicos": 81,
+      "totalModelosUnicos": 72,
+      "pedidosExclusivosDesktop": [],
+      "pedidosMobile": [],
+      "pedidosExclusivosMobilePresentes": 0,
+      "texturasAcimaLimiteDisco": [
+        {
+          "caminho": "modelos/archiv.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/baker_basket.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/bonde.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/canal_casa1.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/canal_casa2.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/canal_ponte.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa1.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa10.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa11.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa12.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa13.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa14.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa15.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa16.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa17.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa18.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa2.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa3.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa4.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa5.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa6.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa7.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa8.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa9.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/crocodilo.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/cucos.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/fig_estudante.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/fig_trabalhador.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/fig_turista.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/fischbrunnen.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/frau_hug.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/gargula.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/heroi_ele.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/hug_brezel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/jonas_hoffmann.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/joris.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/kaufhaus.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/kornhaus.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/lena.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/lenz.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/martinstor.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/meier.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado1.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado2.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado3.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado4.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado5.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado6.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mia_diorama.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/muenster.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/placa_brezel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/placa_uva.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/schwabentor.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/seidel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/sommer.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/weinstube.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/werkstatt.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        }
+      ],
+      "modelosDesktop2kNoDisco": [
+        "modelos/archiv.glb",
+        "modelos/baker_basket.glb",
+        "modelos/bonde.glb",
+        "modelos/canal_casa1.glb",
+        "modelos/canal_casa2.glb",
+        "modelos/canal_ponte.glb",
+        "modelos/casa1.glb",
+        "modelos/casa10.glb",
+        "modelos/casa11.glb",
+        "modelos/casa12.glb",
+        "modelos/casa13.glb",
+        "modelos/casa14.glb",
+        "modelos/casa15.glb",
+        "modelos/casa16.glb",
+        "modelos/casa17.glb",
+        "modelos/casa18.glb",
+        "modelos/casa2.glb",
+        "modelos/casa3.glb",
+        "modelos/casa4.glb",
+        "modelos/casa5.glb",
+        "modelos/casa6.glb",
+        "modelos/casa7.glb",
+        "modelos/casa8.glb",
+        "modelos/casa9.glb",
+        "modelos/crocodilo.glb",
+        "modelos/cucos.glb",
+        "modelos/fig_estudante.glb",
+        "modelos/fig_trabalhador.glb",
+        "modelos/fig_turista.glb",
+        "modelos/fischbrunnen.glb",
+        "modelos/frau_hug.glb",
+        "modelos/gargula.glb",
+        "modelos/heroi_ele.glb",
+        "modelos/hug_brezel.glb",
+        "modelos/jonas_hoffmann.glb",
+        "modelos/joris.glb",
+        "modelos/kaufhaus.glb",
+        "modelos/kornhaus.glb",
+        "modelos/lena.glb",
+        "modelos/lenz.glb",
+        "modelos/martinstor.glb",
+        "modelos/meier.glb",
+        "modelos/mercado1.glb",
+        "modelos/mercado2.glb",
+        "modelos/mercado3.glb",
+        "modelos/mercado4.glb",
+        "modelos/mercado5.glb",
+        "modelos/mercado6.glb",
+        "modelos/mia_diorama.glb",
+        "modelos/muenster.glb",
+        "modelos/placa_brezel.glb",
+        "modelos/placa_uva.glb",
+        "modelos/schwabentor.glb",
+        "modelos/seidel.glb",
+        "modelos/sommer.glb",
+        "modelos/weinstube.glb",
+        "modelos/werkstatt.glb"
+      ],
+      "economiaPotencialMbComVariantesMobile": 0
+    },
+    "webglTexturas": {
+      "totalUploads": 85,
+      "maxPxImagem": 0,
+      "maxPxCanvas": 0,
+      "uploadsImagemAcima1024": [],
+      "uploadsCanvasAcima1024": []
+    },
+    "bonecosProvisorios": {
+      "visiveis": 0,
+      "fonteContagem": "rede+avisos (perf() indisponível ou sem campo)",
+      "personagensEssenciaisVerificados": [
+        "heroi_ele",
+        "frau_hug",
+        "lena"
+      ],
+      "personagensEssenciaisFaltando": [],
+      "falhasModeloPersonagem": []
+    },
+    "percurso": {
+      "tempoAteAndar": {
+        "ok": true,
+        "desdeNavegacaoMs": 51171,
+        "aposRevelacaoMs": 14583,
+        "aposComandoMs": 11556,
+        "deslocamentoM": 1.09,
+        "posAposPasso": {
+          "x": -37.99,
+          "z": 5.47
+        },
+        "perfTempoAteAndarMs": null
+      },
+      "concluido": true,
+      "paredeMs": 184389,
+      "posFinal": {
+        "x": 28.35,
+        "z": 16.51
+      },
+      "marcos": {
+        "frau-hug": {
+          "ms": 172797,
+          "quadroIdx": 42,
+          "pos": {
+            "x": -7.17,
+            "z": 18.51
+          },
+          "ondas": null,
+          "bonecosProvisoriosPerf": null
+        },
+        "baechle": {
+          "ms": 241979,
+          "quadroIdx": 86,
+          "pos": {
+            "x": 27.72,
+            "z": 16.54
+          },
+          "ondas": null,
+          "bonecosProvisoriosPerf": null
+        }
+      },
+      "quadros": {
+        "quadros": 88,
+        "duracaoMs": 183276,
+        "fpsMedio": 0.5,
+        "p50Ms": 2066.7,
+        "p95Ms": 2999.8,
+        "maxQuadroMs": 3216.4,
+        "pausas50ms": 88,
+        "pausas100ms": 88
+      },
+      "trechos": {
+        "inicio→frau-hug": {
+          "quadros": 42,
+          "duracaoMs": 110912,
+          "fpsMedio": 0.4,
+          "p50Ms": 2683.2,
+          "p95Ms": 2999.9,
+          "maxQuadroMs": 3216.4,
+          "pausas50ms": 42,
+          "pausas100ms": 42
+        },
+        "frau-hug→baechle": {
+          "quadros": 46,
+          "duracaoMs": 72364,
+          "fpsMedio": 0.6,
+          "p50Ms": 1583.2,
+          "p95Ms": 2066.7,
+          "maxQuadroMs": 2099.8,
+          "pausas50ms": 46,
+          "pausas100ms": 46
+        }
+      },
+      "ondasFinal": null,
+      "perfFinal": null,
+      "memoriaFinal": {
+        "geometries": 147,
+        "textures": 97,
+        "programs": 30,
+        "cacheModelos": 72,
+        "heap": 296932213,
+        "cenasVivas": 1
+      }
+    },
+    "erros": []
+  },
+  "mobileRepetida": {
+    "url": "http://127.0.0.1:34967/jogo/?cidade=freiburg&nivel=A1&medir=1",
+    "cartaoHtml": {
+      "presenteNoHtml": false,
+      "conteudoNoDomContentLoaded": false,
+      "domContentLoadedMs": 1107,
+      "primeiraAparicaoMs": 1508,
+      "htmlCardMs": null,
+      "entryMs": null,
+      "motorMs": null,
+      "fcpMs": 1112
+    },
+    "navegacao": {
+      "tipo": "navigate",
+      "documentoDoCache": false
+    },
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 17157,
+      "interacaoMs": 17504,
+      "paredeMs": 34772,
+      "transicaoSoDepoisDoQuadro": true,
+      "memoria": {
+        "geometries": 123,
+        "textures": 88,
+        "programs": 29,
+        "cacheModelos": 69,
+        "heap": 578613811,
+        "cenasVivas": 1
+      }
+    },
+    "tempoAteAndar": {
+      "ok": true,
+      "desdeNavegacaoMs": 51406,
+      "aposRevelacaoMs": 13772,
+      "aposComandoMs": 10965,
+      "deslocamentoM": 1.09,
+      "posAposPasso": {
+        "x": -37.99,
+        "z": 5.47
+      },
+      "perfTempoAteAndarMs": null
+    },
+    "pausasIniciais": {
+      "quadros": 1,
+      "duracaoMs": 2817,
+      "fpsMedio": 0.4,
+      "p50Ms": 2816.6,
+      "p95Ms": 2816.6,
+      "maxQuadroMs": 2816.6,
+      "pausas50ms": 1,
+      "pausas100ms": 1
+    },
+    "redeOndaInicial": {
+      "total": {
+        "requisicoes": 84,
+        "rede": 58,
+        "cache": 26,
+        "bytesTotal": 76741259,
+        "bytesRede": 53919890,
+        "bytesCache": 22821369
+      },
+      "ativos": {
+        "requisicoes": 77,
+        "rede": 56,
+        "cache": 21,
+        "bytesTotal": 70794856,
+        "bytesRede": 51810248,
+        "bytesCache": 18984608
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 68,
+          "rede": 56,
+          "cache": 12,
+          "bytesTotal": 70073948,
+          "bytesRede": 51810248,
+          "bytesCache": 18263700
+        },
+        "texturas": {
+          "requisicoes": 9,
+          "rede": 0,
+          "cache": 9,
+          "bytesTotal": 720908,
+          "bytesRede": 0,
+          "bytesCache": 720908
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 1,
+          "cache": 5,
+          "bytesTotal": 3884367,
+          "bytesRede": 47606,
+          "bytesCache": 3836761
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 84,
+      "mbTotal": 73.19,
+      "mbRede": 51.42,
+      "mbAtivosRede": 49.41,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "redeTotal": {
+      "total": {
+        "requisicoes": 85,
+        "rede": 59,
+        "cache": 26,
+        "bytesTotal": 77789627,
+        "bytesRede": 54968258,
+        "bytesCache": 22821369
+      },
+      "ativos": {
+        "requisicoes": 78,
+        "rede": 57,
+        "cache": 21,
+        "bytesTotal": 71843224,
+        "bytesRede": 52858616,
+        "bytesCache": 18984608
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 69,
+          "rede": 57,
+          "cache": 12,
+          "bytesTotal": 71122316,
+          "bytesRede": 52858616,
+          "bytesCache": 18263700
+        },
+        "texturas": {
+          "requisicoes": 9,
+          "rede": 0,
+          "cache": 9,
+          "bytesTotal": 720908,
+          "bytesRede": 0,
+          "bytesCache": 720908
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 1,
+          "cache": 5,
+          "bytesTotal": 3884367,
+          "bytesRede": 47606,
+          "bytesCache": 3836761
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 85,
+      "mbTotal": 74.19,
+      "mbRede": 52.42,
+      "mbAtivosRede": 50.41,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "erros": []
+  },
+  "vozesOffline": {
+    "url": "http://127.0.0.1:34967/jogo/?cidade=freiburg&nivel=A1&medir=1",
+    "requisicoesVozAbortadas": 1,
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 18891,
+      "interacaoMs": 19240,
+      "paredeMs": 36022,
+      "transicaoSoDepoisDoQuadro": true
+    },
+    "errosEsperadosAborto": 1,
+    "errosInesperados": []
+  },
+  "desktop": {
+    "url": "http://127.0.0.1:34967/jogo/?cidade=freiburg&nivel=A1",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "revelacao": {
+      "estado": "pronto",
+      "cidade": "freiburg",
+      "visivel": false,
+      "prontaMs": 33465,
+      "interacaoMs": 35848,
+      "paredeMs": 54731,
+      "transicaoSoDepoisDoQuadro": true,
+      "memoria": {
+        "geometries": 389,
+        "textures": 125,
+        "programs": 70,
+        "cacheModelos": 69,
+        "heap": 282476606,
+        "cenasVivas": 1
+      }
+    },
+    "redeTotal": {
+      "total": {
+        "requisicoes": 84,
+        "rede": 84,
+        "cache": 0,
+        "bytesTotal": 76741259,
+        "bytesRede": 76741259,
+        "bytesCache": 0
+      },
+      "ativos": {
+        "requisicoes": 77,
+        "rede": 77,
+        "cache": 0,
+        "bytesTotal": 70794856,
+        "bytesRede": 70794856,
+        "bytesCache": 0
+      },
+      "porCategoria": {
+        "mobile/modelos": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "mobile/texturas": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        },
+        "modelos": {
+          "requisicoes": 68,
+          "rede": 68,
+          "cache": 0,
+          "bytesTotal": 70073948,
+          "bytesRede": 70073948,
+          "bytesCache": 0
+        },
+        "texturas": {
+          "requisicoes": 9,
+          "rede": 9,
+          "cache": 0,
+          "bytesTotal": 720908,
+          "bytesRede": 720908,
+          "bytesCache": 0
+        },
+        "voz": {
+          "requisicoes": 1,
+          "rede": 1,
+          "cache": 0,
+          "bytesTotal": 2062036,
+          "bytesRede": 2062036,
+          "bytesCache": 0
+        },
+        "codigo": {
+          "requisicoes": 6,
+          "rede": 6,
+          "cache": 0,
+          "bytesTotal": 3884367,
+          "bytesRede": 3884367,
+          "bytesCache": 0
+        },
+        "outros": {
+          "requisicoes": 0,
+          "rede": 0,
+          "cache": 0,
+          "bytesTotal": 0,
+          "bytesRede": 0,
+          "bytesCache": 0
+        }
+      },
+      "arquivosUnicos": 84,
+      "mbTotal": 73.19,
+      "mbRede": 73.19,
+      "mbAtivosRede": 67.52,
+      "duplicadosRede": [],
+      "duplicadosTotal": [],
+      "duasVariantes": []
+    },
+    "integridade": {
+      "manifestoPresente": false,
+      "totalAtivosUnicos": 77,
+      "totalModelosUnicos": 68,
+      "pedidosExclusivosDesktop": [],
+      "pedidosMobile": [],
+      "pedidosExclusivosMobilePresentes": 0,
+      "texturasAcimaLimiteDisco": [
+        {
+          "caminho": "modelos/archiv.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/baker_basket.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/bonde.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/canal_casa1.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/canal_casa2.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/canal_ponte.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa1.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa10.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa11.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa12.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa13.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa14.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa15.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa16.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa17.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa18.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa2.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa3.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa4.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa5.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa6.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa7.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa8.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/casa9.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/crocodilo.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/cucos.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/fig_trabalhador.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/fischbrunnen.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/frau_hug.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/gargula.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/heroi_ele.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/hug_brezel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/jonas_hoffmann.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/joris.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/kaufhaus.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/kornhaus.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/lena.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/lenz.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/martinstor.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/meier.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado1.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado2.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado3.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado4.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado5.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mercado6.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/mia_diorama.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/muenster.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/placa_brezel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/placa_uva.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/schwabentor.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/seidel.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/sommer.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/weinstube.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        },
+        {
+          "caminho": "modelos/werkstatt.glb",
+          "maxPx": 2048,
+          "imagensAcimaLimite": 1
+        }
+      ],
+      "modelosDesktop2kNoDisco": [
+        "modelos/archiv.glb",
+        "modelos/baker_basket.glb",
+        "modelos/bonde.glb",
+        "modelos/canal_casa1.glb",
+        "modelos/canal_casa2.glb",
+        "modelos/canal_ponte.glb",
+        "modelos/casa1.glb",
+        "modelos/casa10.glb",
+        "modelos/casa11.glb",
+        "modelos/casa12.glb",
+        "modelos/casa13.glb",
+        "modelos/casa14.glb",
+        "modelos/casa15.glb",
+        "modelos/casa16.glb",
+        "modelos/casa17.glb",
+        "modelos/casa18.glb",
+        "modelos/casa2.glb",
+        "modelos/casa3.glb",
+        "modelos/casa4.glb",
+        "modelos/casa5.glb",
+        "modelos/casa6.glb",
+        "modelos/casa7.glb",
+        "modelos/casa8.glb",
+        "modelos/casa9.glb",
+        "modelos/crocodilo.glb",
+        "modelos/cucos.glb",
+        "modelos/fig_trabalhador.glb",
+        "modelos/fischbrunnen.glb",
+        "modelos/frau_hug.glb",
+        "modelos/gargula.glb",
+        "modelos/heroi_ele.glb",
+        "modelos/hug_brezel.glb",
+        "modelos/jonas_hoffmann.glb",
+        "modelos/joris.glb",
+        "modelos/kaufhaus.glb",
+        "modelos/kornhaus.glb",
+        "modelos/lena.glb",
+        "modelos/lenz.glb",
+        "modelos/martinstor.glb",
+        "modelos/meier.glb",
+        "modelos/mercado1.glb",
+        "modelos/mercado2.glb",
+        "modelos/mercado3.glb",
+        "modelos/mercado4.glb",
+        "modelos/mercado5.glb",
+        "modelos/mercado6.glb",
+        "modelos/mia_diorama.glb",
+        "modelos/muenster.glb",
+        "modelos/placa_brezel.glb",
+        "modelos/placa_uva.glb",
+        "modelos/schwabentor.glb",
+        "modelos/seidel.glb",
+        "modelos/sommer.glb",
+        "modelos/weinstube.glb",
+        "modelos/werkstatt.glb"
+      ],
+      "economiaPotencialMbComVariantesMobile": 0
+    },
+    "erros": []
+  },
+  "errosNaoTratados": [],
+  "invariantes": {
+    "aprovado": true,
+    "totalInvariantes": 11,
+    "totalExigidos": 5,
+    "falhasExigidas": [],
+    "detalhes": [
+      {
+        "id": "aberturaFriaPronta",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "estado=pronto, visivel=false"
+      },
+      {
+        "id": "cartaoHtmlPresente",
+        "ok": false,
+        "exigidoNoModo": false,
+        "detalhe": "presenteNoHtml=false, htmlCardMs=n/a"
+      },
+      {
+        "id": "zeroExclusivosDesktopNoMobile",
+        "ok": false,
+        "exigidoNoModo": false,
+        "detalhe": "sem perfis-assets.json; 57 modelo(s) desktop >1024 px baixados"
+      },
+      {
+        "id": "zeroDuplicadosNoMobile",
+        "ok": true,
+        "exigidoNoModo": false,
+        "detalhe": "duplicadosRede=0, duasVariantes=0"
+      },
+      {
+        "id": "zeroTexturasAcima1024NoMobile",
+        "ok": false,
+        "exigidoNoModo": false,
+        "detalhe": "ativosDisco>1024=57, webglImagem>1024=0"
+      },
+      {
+        "id": "zeroBonecosProvisorios",
+        "ok": true,
+        "exigidoNoModo": false,
+        "detalhe": "visiveis=0, falhasModelo=0, essenciaisFaltando=0"
+      },
+      {
+        "id": "percursoConcluido",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "concluido=true, frauHug=true, baechle=true"
+      },
+      {
+        "id": "aberturaRepetidaPronta",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "estado=pronto, bytesRede=54968258"
+      },
+      {
+        "id": "vozesOfflineOk",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "estado=pronto, abortadas=1, erros=0"
+      },
+      {
+        "id": "desktopMantemArteAlta",
+        "ok": true,
+        "exigidoNoModo": false,
+        "detalhe": "estado=pronto, pedidosMobile=0, modelosDesktop=68"
+      },
+      {
+        "id": "zeroErrosNaoTratados",
+        "ok": true,
+        "exigidoNoModo": true,
+        "detalhe": "0 erro(s) de console/página não tratados"
+      }
+    ]
+  }
+}
