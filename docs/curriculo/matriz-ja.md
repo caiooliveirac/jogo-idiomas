@@ -2,7 +2,7 @@
 
 Legenda e regras: [matriz.md](matriz.md).
 
-## ja · versão ja-2026.12.4 · cidade: kyoto
+## ja · versão ja-2026.12.5 · cidade: kyoto
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
@@ -114,9 +114,9 @@ Legenda e regras: [matriz.md](matriz.md).
 | `ja.can.ler-cardapio-fast-food` Ler cardápio de lanchonete e ver o que tem | A1 | irodori-a1 · Lesson 6 · Can-do 1 | JLPT N5 言語知識（文法）・読解 › 読解* | — | kyoto/daiki_menu, kyoto/morador:daiki | sem forma |
 | `ja.can.pedir-em-lanchonete` Fazer pedido em lanchonete (comer aqui ou levar) | A1 | irodori-a1 · Lesson 6 · Can-do 2 | JLPT N5 聴解* | kyoto/daiki_tennai | kyoto/daiki_tennai, kyoto/morador:daiki | ouve e diz |
 | `ja.can.escolher-prato` Dizer o que vai comer quando come com outras pessoas | A1 | irodori-a1 · Lesson 6 · Can-do 3 | JLPT N5 聴解* | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/daiki_tennai +2 | kyoto/daiki_menu, kyoto/morador:daiki | ouve e diz |
-| `ja.can.pedir-comida` Pedir comida em restaurante e pedir prato ou copo | A1 | irodori-a1 · Lesson 6 · Can-do 4 | JLPT N5 聴解* | kyoto/ajuda, kyoto/daiki_matsuri, kyoto/daiki_menu +20 | kyoto/daiki_sara, kyoto/daiki_matsuri, kyoto/morador:tanaka, kyoto/morador:daiki | ouve e diz |
+| `ja.can.pedir-comida` Pedir comida em restaurante e pedir prato ou copo | A1 | irodori-a1 · Lesson 6 · Can-do 4 | JLPT N5 聴解* | kyoto/ajuda, kyoto/daiki_matsuri, kyoto/daiki_menu +23 | kyoto/daiki_sara, kyoto/daiki_matsuri, kyoto/morador:tanaka, kyoto/morador:daiki | ouve e diz |
 | `ja.can.ler-letreiros-de-restaurante` Ler letreiros e entender que tipo de restaurante é | A1 | irodori-a1 · Lesson 6 · Can-do 5 | JLPT N5 言語知識（文法）・読解 › 読解* | — | kyoto/daiki_menu, kyoto/morador:daiki | sem forma |
-| `ja.gram.onegaishimasu-kudasai` N、おねがいします / N、ください: pedir | A1 | irodori-a1 · Lesson 6 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/aoi_perfil, kyoto/daiki_matsuri +48 | kyoto/tanaka_oi, kyoto/daiki_tennai, kyoto/daiki_sara, kyoto/morador:daiki | ouve e diz |
+| `ja.gram.onegaishimasu-kudasai` N、おねがいします / N、ください: pedir | A1 | irodori-a1 · Lesson 6 · gramática 1 | JLPT N5 言語知識（文法）・読解* | kyoto/ajuda, kyoto/aoi_perfil, kyoto/daiki_matsuri +51 | kyoto/tanaka_oi, kyoto/daiki_tennai, kyoto/daiki_sara, kyoto/morador:daiki | ouve e diz |
 | `ja.gram.ni-shimasu` N にします: escolher | A1 | irodori-a1 · Lesson 6 · gramática 2 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/daiki_tennai +2 | kyoto/daiki_menu, kyoto/morador:daiki | ouve e diz |
 | `ja.gram.contar-no-pedido` N、[número] ください: pedir quantidade (ひとつ、ふたつ…) | A1 | irodori-a1 · Lesson 6 · gramática 3 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_tennai, kyoto/kenji_kazu +5 | kyoto/daiki_tennai, kyoto/morador:daiki | ouve e diz |
 | `ja.gram.arimasu-ka` N（は）ありますか: perguntar se tem | A1 | irodori-a1 · Lesson 6 · gramática 4 | JLPT N5 言語知識（文法）・読解* | kyoto/daiki_matsuri, kyoto/daiki_menu, kyoto/daiki_sara +5 | kyoto/daiki_menu, kyoto/daiki_tennai, kyoto/daiki_sara, kyoto/morador:daiki | ouve e diz |
