@@ -32,11 +32,12 @@ const CIDADES_DICAS = [
   { cityId: 'kyoto', lang: 'ja' },
   { cityId: 'cairo', lang: 'arz' },
   { cityId: 'xian', lang: 'zh' },
+  { cityId: 'dublin', lang: 'en' },
 ]
 
 describe('viagem gratuita, instantânea e todos-para-todos (#597)', () => {
-  it('são exatamente 20 pares direcionados entre as 5 cidades; toda cidade alcança todas as outras', () => {
-    expect(PARES).toHaveLength(20)
+  it('são exatamente 30 pares direcionados entre as 6 cidades; toda cidade alcança todas as outras', () => {
+    expect(PARES).toHaveLength(30)
     for (const from of CIDADES) {
       const ds = destinations(world, from)
       expect(ds.map(d => d.to).sort()).toEqual(CIDADES.filter(c => c !== from).sort())
@@ -68,13 +69,13 @@ describe('viagem gratuita, instantânea e todos-para-todos (#597)', () => {
 
   it('destinos e motivos listam todas as cidades (inclusive sem trilho declarado) e reutilizam os motives narrativos', () => {
     const motives = travelMotives(world, 'freiburg', ['pista:strasbourg-livro'])
-    expect(motives.map(m => m.to).sort()).toEqual(['cairo', 'kyoto', 'strasbourg', 'xian'])
+    expect(motives.map(m => m.to).sort()).toEqual(['cairo', 'dublin', 'kyoto', 'strasbourg', 'xian'])
     expect(motives.every(m => m.price === 0 && m.minutes === 0 && !m.bloqueadaPorNivel)).toBe(true)
     expect(motives[0]).toMatchObject({ to: 'strasbourg', temPista: true })
     expect(motives[0].motivo).toContain('Herr Weber')
     // De Kyoto todas as cidades estão disponíveis (sem pista narrativa própria desta rota)
     const deKyoto = travelMotives(world, 'kyoto', [])
-    expect(deKyoto.map(m => m.to).sort()).toEqual(['cairo', 'freiburg', 'strasbourg', 'xian'])
+    expect(deKyoto.map(m => m.to).sort()).toEqual(['cairo', 'dublin', 'freiburg', 'strasbourg', 'xian'])
     expect(deKyoto.every(m => !m.temPista && m.price === 0 && m.minutes === 0)).toBe(true)
     // O motivo de volta pertence à rota Strasbourg → Freiburg e segue ativo lá
     const volta = travelMotives(world, 'strasbourg', ['pista:freiburg-recado-henri'])

@@ -9,6 +9,7 @@ import { elencoFreiburg } from './freiburg-elenco.ts'
 import { elencoKyoto } from './kyoto-elenco.ts'
 import { elencoStrasbourg } from './strasbourg-elenco.ts'
 import { elencoXian } from './xian-elenco.ts'
+import { elencoDublin } from './dublin-elenco.ts'
 
 export interface Papel {
   modelo: string
@@ -1489,6 +1490,7 @@ export const elenco = {
   ...elencoStrasbourg,
   ...elencoKyoto,
   ...elencoXian,
+  ...elencoDublin,
   ...elencoCairo,
 } satisfies Record<string, Papel>
 

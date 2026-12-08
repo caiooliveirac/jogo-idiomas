@@ -48,6 +48,14 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     karim: { id: 'B1W8tTuESCJzhOnd15nC', nome: 'Fekry | Egyptian Arabic' }, // conserta celulares
     hasan: { id: 'Y65Dz2XsznJl6gZHkXPi', nome: 'Sattar - Warm Egyptian explainer' }, // filho do Sayyid
     tarek: { id: 'Jez3JdhBInQTvlAvDOWR', nome: 'Moncellence pro' }, // farmacêutico veterano
+  },  // Dublin (08/12): vozes com rótulo de sotaque irlandês da biblioteca (creative_list_voices), escolhidas pelos rótulos.
+  dublin: {
+    ciaran: { id: 'dT5SO0OPYGxTs2qJ5Cg2', nome: 'Sean - Irish Narrator (Dublin)' }, // Connolly Station, calmo e exato
+    aoife: { id: 'HHgUYJWWgtxj4ev19y6l', nome: 'Sineád - Confident, Irish, warm' }, // pub, calorosa
+    niamh: { id: 'SHER3iLFcTIavdtT5Lbx', nome: 'Kate - Friendly & Bubbly' }, // banca da Moore Street, falante
+    maeve: { id: 'MiL1BpyB6cgn4Az2CPc8', nome: 'Ruth - Warm & Natural' }, // guia de manuscritos, didática
+    orla: { id: 'VB4JW7V2WFSp1tEyWbj5', nome: 'Shauna' }, // loja da Arcade, contadora de histórias
+    seamus: { id: 'Yg7BKOYPrU9JNQAHZV3V', nome: 'Jemmy | Gentle Irish Storyteller' }, // Merrion Square, calmo
   },
 }
 
@@ -57,6 +65,7 @@ export const VOZ_PADRAO: Record<string, { f: VozMorador; m: VozMorador }> = {
   fr: { f: { id: '3C1zYzXNXNzrB66ON8rj', nome: 'Jade - Customer Service' }, m: { id: 'AfbuxQ9DVtS4azaxN1W7', nome: 'Léo - French Pro Voice Artist for Narration & More' } },
   ja: { f: { id: 'G3EZ8O36A0x9lmeOtr0f', nome: 'Kaori – Relatable & Friendly Japanese Voice' }, m: { id: 'GKDaBI8TKSBJVhsCLD6n', nome: 'Asahi - Japanese male' } },
   zh: { f: { id: 's2LjOZIlsH2Yu4p6MtAK', nome: 'Bobo - Warm, Friendly, Neutral' }, m: { id: 'R5E9sH7cGUEbuu7YE7K7', nome: 'Lucky Chan - Warm & Calm Customer Care' } },
+  en: { f: { id: 'UwtFVYnvYG6hxAbc4I6T', nome: 'Louise - Neutral Irish - Sincere' }, m: { id: 'GFyWqnwcF2mv6dWlo3u1', nome: 'John - Irish Man' } },
   ar: { f: { id: 'YwQu4f7UeJh7h0uWMnEn', nome: 'Seham-Egyptian Women' }, m: { id: 'oOge1k8044i7H9hCreX6', nome: 'Mahmoud Soliman - Egyptian Story' } },
 }
 

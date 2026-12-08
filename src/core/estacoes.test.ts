@@ -11,7 +11,7 @@ import { validarRuas } from './ruas.ts'
 import type { Vec } from './types.ts'
 
 const R = escala.adulto.raioColisao
-const IDS = ['freiburg', 'strasbourg', 'kyoto', 'cairo', 'xian']
+const IDS = ['freiburg', 'strasbourg', 'kyoto', 'cairo', 'xian', 'dublin']
 const cidades = IDS.map(id => ({ id, ...world.cities[id] }))
 const dentro = (p: Vec, s: { x: number; z: number; w: number; d: number }, folga = 0) =>
   Math.abs(p.x - s.x) < s.w / 2 + folga && Math.abs(p.z - s.z) < s.d / 2 + folga
@@ -39,7 +39,7 @@ describe('pavilhões das estações', () => {
 
   it('silhuetas distintas: nenhuma pegada/altura repetida', () => {
     const chaves = IDS.map(id => { const p = PAVILHOES[id]; return `${p.w}x${p.d}x${p.h}x${p.topo}` })
-    expect(new Set(chaves).size).toBe(5)
+    expect(new Set(chaves).size).toBe(IDS.length)
   })
 
   it('a frente olha para o ponto da estação (o jogador chega pela fachada)', () => {

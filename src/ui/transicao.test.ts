@@ -19,7 +19,7 @@ const destino = (id: string): DestinoTransicao => {
 const primeiraDica = (lang: string) => dicasPara(DICAS_ESTACAO, lang, 'A1')[0]
 
 describe('catálogo de dicas de estação', () => {
-  it('cobre as 5 cidades, os 3 níveis, com romanização onde a escrita não é latina', () => {
+  it('cobre as 6 cidades, os 3 níveis, com romanização onde a escrita não é latina', () => {
     const ids = new Set<string>()
     for (const [id, c] of Object.entries(world.cities)) {
       expect(ESTACOES[id], id).toBeTruthy()
@@ -31,7 +31,7 @@ describe('catálogo de dicas de estação', () => {
       expect(d.pt && d.nota && d.frase).toBeTruthy()
       if (['ja', 'zh', 'arz'].includes(d.lang)) expect(d.leitura, d.id).toBeTruthy()
       // a palavra salvável aparece na frase (ou no seu radical, no caso de verbos conjugados)
-      if (d.vocab) expect(d.frase.includes(d.vocab.termo.replace(/^(der|die|das|le|la|l')\s*/i, '').slice(0, 2)), d.id).toBe(true)
+      if (d.vocab) expect(d.frase.toLowerCase().includes(d.vocab.termo.toLowerCase().replace(/^(der|die|das|le|la|l'|the|an?|to)\s+/i, '').replace(/^l'/i, '').slice(0, 2)), d.id).toBe(true)
     }
   })
 

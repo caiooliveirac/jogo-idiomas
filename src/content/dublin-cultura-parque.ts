@@ -251,7 +251,7 @@ function cenas(n: Level): Dialog {
         ok: true, producoes: ['I’m going to take the train.', 'Thanks a million!'], set: [MERRION.viagem],
         reward: { xp: 15, friend: 'Colin' }, rewardOnce: 'merrion:colin-recompensa',
         consequences: { npcId: 'colin', affinityDelta: 2, rememberTag: 'recado-avo', completeStorylet: 'colin-recado', log: 'Colin: o próximo trem por Connolly sai de graça.' },
-        effect: 'fechar' },
+        effect: 'fim' }, // fim do roteiro guiado (só o robô/vídeo; no modo livre fecha a conversa)
     ],
   }
 
