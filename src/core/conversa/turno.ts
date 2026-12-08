@@ -175,7 +175,11 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     || apoiosNaFrase(f.lang, entrada, ped.ajudasDoTurno).length > 0
   const acertou = abrir ? [] : conferirAcertos(p.registro, entrada, { lang: f.lang, t: deps.agora, assistida: turnoAssistido, corrigidoAgora })
   const novos = abrir ? [] : registrarErros(p.registro, r.correcao, { lang: f.lang, npc: f.id, t: deps.agora, itens: deps.itens })
-  const venda = abrir ? null : validarAcao(f, r, acharItens(f.lang, deps.itens, entrada), ped.dinheiro)
+  const itensDaVenda = abrir ? [] : [...new Set([
+    ...acharItens(f.lang, deps.itens, entrada),
+    ...evidencias.filter(e => e.iniciativa === 'jogador' && e.resolveu).map(e => e.item),
+  ])]
+  const venda = abrir ? null : validarAcao(f, r, itensDaVenda, ped.dinheiro)
 
   // Conversa: turnos com intervalo < 30 min fazem parte da mesma; abrir sempre começa outra.
   let conv = [...p.conversas].reverse().find(c => c.npc === f.id && c.cidade === f.cidade)

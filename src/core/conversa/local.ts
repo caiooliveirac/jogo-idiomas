@@ -1,7 +1,7 @@
 // Conversa local: quando a API não responde (sem rede, teto de gasto, erro), o morador continua conversando
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
-import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel } from './escrita.ts'
+import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel, temTomPinyin } from './escrita.ts'
 import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
@@ -82,30 +82,28 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || ((diz('Pardon') || (diz('Comment') && !diz('Comment dit-on', 'Comment on dit', 'Comment allez'))) && t.trim().split(' ').filter(Boolean).length <= 2))
   const frOque = fr && diz("Qu'est-ce que c'est", "C'est quoi", 'Comment on dit', 'Comment dit-on')
   const frTchau = fr && diz('Au revoir', 'À bientôt', 'Bonne journée', 'Bonne soirée', 'Bonne nuit', 'À demain', 'À plus tard', 'À tout à l’heure', 'Adieu')
-  // #563: "Un croissant, merci" / "Je voudrais un pain, merci" é pedido com cortesia: a venda passa na frente do "merci".
-  const frPedido = fr && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
+  // #563, #680, #789: pedido (latino e não latino) avaliado antes do agradecimento e do ramo de objetos,
+  // para que pedidos com cortesia ("Un croissant, merci", "我要一碗泡馍，谢谢", "عايز شاي، شكرا", "だんごをください、ありがとう")
+  // e pedidos citando o item ("我要一碗泡馍", "عايز شاي", "だんごをください") proponham a venda.
+  const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, e.entrada, latino, e.itens) : null
   const frOi = fr && diz('Bonsoir', 'Coucou')
   // #680/#683: inglês de Dublin, estritamente isolado a `en` (não toca de/fr/ja/zh/arz).
   // "Cheers" funciona como agradecimento sem pedido ativo e como despedida com marcador de saída ("Cheers, bye", "Cheers then").
   // "Sorry?" / "Pardon?" curtos (<= 2 palavras) viram "não entendi"; "Sorry, where's…?" / "Sorry, could I get…?" seguem adiante.
-  const enPedido = en && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
-  // #791: japonês de Kyoto — pedido citando o item vende antes do ramo de objetos (mesmo regime do fr/en).
-  // Sem direção própria era ensinado "だんごです。" e a venda nunca confirmava no modo local.
-  const jaPedido = lang === 'ja' && f.oferece?.length ? pedidoLocalJa(f, t, crua, e.itens) : null
   const enOque = en && diz('What is', "What's", 'Whats', 'What are', 'How do you say', 'What do you call')
   const enTchau = en && (diz('Goodbye', 'Bye', 'Bye bye', 'See you', 'See you later', 'See you soon', 'See ya', 'Take care', 'Have a good day', 'Have a nice day', 'Have a lovely day', 'Good night', 'Goodnight', 'Slán')
     || (diz('Cheers') && diz('then', 'later', 'mate', 'folks', 'off', 'gotta go', 'leaving')))
   const enObrigado = en && diz('Thank you', 'Thanks', 'Thanks a million', 'Thanks so much', 'Thanks a lot', 'Cheers', 'Cheers for that', 'Go raibh maith agat')
   const enNaoEntendi = en && (diz("I don't understand", 'I dont understand', 'I do not understand', "Don't understand", 'Dont understand', "I don't get it", 'I dont get it',
     'Again please', 'Say that again', 'One more time', 'Slower please', 'Slowly please', 'More slowly', 'Speak slower', 'Could you repeat', 'Can you repeat', 'Repeat please', 'What does that mean')
-    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOque && !enPedido && t.trim().split(' ').filter(Boolean).length <= 2))
+    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOque && !pedido && t.trim().split(' ').filter(Boolean).length <= 2))
   const enOi = en && (diz('Hello', 'Hi', 'Hiya', 'Hey', 'Good morning', 'Good afternoon', 'Good evening', 'How are you', "How's it going", 'Hows it going', 'How is it going', 'How are things', 'Dia duit')
     || (diz('Morning') && t.trim().split(' ').filter(Boolean).length <= 2))
 
   if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || enTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido && !jaPedido) {
+  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !pedido) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
@@ -127,7 +125,6 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || (latino ? citaObjetoLatino(t, o, lang, e.itens) : arz ? citaObjetoAr(o) : citaObjetoNativo(t, e.entrada, o, lang, e.itens))
     || casaLexArz(o)
     || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
-  const pedido = f.oferece?.length ? (pedidoLocal(f, t, crua, latino, e.itens) ?? jaPedido) : null
   if (!pedido && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || enOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const o = obj ?? sorteio(f.objetos, e.turno)
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
@@ -178,9 +175,6 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
         : en ? { orig: `Here you go: ${pedido.nome}. Enjoy!`, rom: '', pt: `Aqui está: ${pedido.pt}. Aproveite!` }
         : sorteio(L.obrigado, e.turno)
     return base({ fala: [fala], sentido: `pediu ${pedido.pt}`, assunto: 'pedido', acao: 'oferecer_item', item: pedido.item, sugestoes: sug })
-  }
-  if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
-    return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
   if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
@@ -254,11 +248,13 @@ function compostoCitado(crua: string, pt: string): boolean {
   return new RegExp(`(?:^|[^a-z])${n}(?![a-z])`).test(semAcento(crua))
 }
 
-/** Pedido em alfabeto latino ("Eine Brezel, bitte", "Ich möchte einen Kaffee", "um café, por favor"): qual item ele citou.
+/** Pedido no modo local: cobre alfabeto latino (`de`, `fr`, `en`) e escritas não latinas (`zh`, `arz`, `ja`).
  *  #555: em francês ("Un croissant, s’il vous plaît", "Je voudrais une tarte flambée", "Donnez-moi un jus de pomme").
- *  #680: em inglês ("Could I have...", "Could I get...", "I'd like...", "Can I have...", "... please"). */
-function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
-  if (!latino || !f.oferece?.length) return null
+ *  #680: em inglês ("Could I have...", "Could I get...", "I'd like...", "Can I have...", "... please").
+ *  #789: em mandarim, árabe egípcio e japonês, com guardas contra perguntas e negações e sem português puro. */
+function pedidoLocal(f: Ficha, t: string, crua: string, entrada: string, latino: boolean, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
+  if (!f.oferece?.length) return null
+  if (!latino) return pedidoLocalNaoLatino(f, t, crua, entrada, itens)
   const fr = f.lang === 'fr'
   const en = f.lang === 'en'
   const ptPede = /por favor|quero|me (?:vê|ve|dá|da)/.test(crua)
@@ -283,21 +279,141 @@ function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: 
   return { item: o.item, nome, pt: o.pt }
 }
 
-/** Pedido japonês (só `ja`): marcador ください/おねがいします/お願いします/にします (`t` já é kana: romaji convertido, kanji preservado) citando o item da oferta; pergunta (なんですか/ですか) e negação (ないでください) ensinam, não vendem. Item citado por outro objeto (ex.: おちゃください) não vende o dango; pedido genérico sem objeto (ください sozinho) mantém o ramo antigo. */
-function pedidoLocalJa(f: Ficha, t: string, crua: string, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
-  if (f.lang !== 'ja' || !f.oferece?.length) return null
-  const pede = t.includes('ください') || t.includes('おねがいします') || t.includes('お願いします') || t.includes('にします')
-  if (!pede) return null
-  if (t.includes('なんですか') || t.includes('ですか') || t.includes('ないでください') || t.includes('ないで')) return null
-  const citados = f.objetos.filter(o => citaObjetoNativo(t, crua, o, 'ja', itens) || citaEmPortugues(crua, o.pt))
-  const citado = f.oferece.find(o => citados.some(obj => o.exige.includes(`ja.lex.${obj.orig}`)))
-  if (citado) return { item: citado.item, nome: citado.item, pt: citado.pt }
-  if (citados.length) return null
-  if (f.oferece.length === 1) {
-    const o = f.oferece[0]
-    return { item: o.item, nome: o.item, pt: o.pt }
+/** Pinyin em palavras inteiras, sem tons nem dígitos 1–5 (v/ü → u), para não casar substrings acidentais. */
+function zhPalavras(s: string): string {
+  const n = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/([a-zü])[1-5]/g, '$1').replace(/ü|v/g, 'u')
+    .replace(/[^a-z]+/g, ' ').trim()
+  return n ? ` ${n} ` : ''
+}
+
+/** Transliteração cairotina sem diacríticos com `š → sh` ("šāy" → "shay"), para casar grafia usual em `arz`. */
+const romArz = (r: string) => normalizarLatino(r.replace(/š/gi, 'sh')).trim()
+
+const RECIPIENTE_PT = /^(?:a |o |uma |um )?(?:tigela|copo|x[ií]cara|prato)\b/i
+
+/** Pedido em escrita não latina (`zh`, `arz`, `ja`): reconhece escrita nativa e romanização com guardas contra
+ *  perguntas de identificação/preço e negações, sem aceitar português puro. */
+function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
+  const lang = f.lang
+  if ((lang !== 'zh' && lang !== 'arz' && lang !== 'ja') || !f.oferece?.length) return null
+  if (tem(crua, 'o que é', 'o que e', 'como se diz')) return null
+
+  const zhLat = lang === 'zh' ? zhPalavras(entrada) : ''
+  const tonsZh = lang === 'zh' && temTomPinyin(entrada)
+  const casaPinyin = (re: RegExp, rom: string) => re.test(zhLat) && (!tonsZh || pinyinCompativel(entrada, rom))
+
+  const arEsp = lang === 'arz' ? ` ${grafiaAr(entrada).split(/[^\u0621-\u064A0-9a-z]+/).filter(Boolean).join(' ')} ` : ''
+  const palavraAr = (...xs: string[]) => xs.some(x => arEsp.includes(` ${grafiaAr(x)} `))
+  const arPalavras = lang === 'arz' ? palavrasAr(entrada) : []
+  const arLat = lang === 'arz' ? normalizarLatino(entrada) : ''
+  const arLatRe = (re: RegExp) => re.test(arLat)
+
+  // Guardas explícitas: nunca transformar pergunta de identificação/preço ou negação em venda.
+  if (lang === 'zh') {
+    if (t.includes('什么') || t.includes('多少钱') || / (?:shen ?me|duo ?shao) /.test(zhLat)) return null
+    if (t.includes('不要') || / bu ?yao /.test(zhLat) || /你要.*吗/.test(t) || / ni ?yao .* ma /.test(zhLat)) return null
+  } else if (lang === 'arz') {
+    if (palavraAr('ايه', 'ايش', 'بكام', 'كام')
+      || ['eh da', 'eh de', 'ey da', 'eih da', 'eh di', 'da eh', 'di eh', 'bikam', 'bekam', 'bkam', 'kam'].some(x => contemPalavras(entrada, x))) return null
+    if (palavraAr('مش عايز', 'مش عايزه', 'مش عاوز', 'مش عاوزه')
+      || arLatRe(/ m[aei]?sh? 3?(?:a+y[ie]?z|aw[ie]?z)(?:a|ah|eh)? /)) return null
+  } else {
+    if (t.includes('なんですか') || t.includes('何ですか') || t.includes('ですか') || t.includes('いくら')) return null
+    if (t.includes('ないで') || t.includes('いりません') || t.includes('要りません') || t.includes('いらない') || t.includes('要らない')
+      || t.includes('だいじょうぶ') || t.includes('大丈夫') || t.includes('ごめんください') || t.includes('よろしく')) return null
   }
-  return null
+
+  const citaObjNoIdioma = (ob: Ficha['objetos'][number]): boolean => {
+    if (lang === 'arz') {
+      const g = grafiaAr(ob.orig)
+      if (g.includes(' ') ? arEsp.includes(` ${g} `) : arPalavras.some(p => ehFormaAr(p, g))) return true
+      if (itens.find(i => i.id === `arz.lex.${ob.orig}`)?.romanizacao?.some(r => contemPalavras(entrada, r))) return true
+      return Boolean(ob.rom && (contemPalavras(entrada, ob.rom) || contemPalavras(entrada, romArz(ob.rom))))
+    }
+    if (lang === 'zh') {
+      return citaObjetoNativo(t, entrada, ob, 'zh', itens)
+        || Boolean(ob.rom && t.includes(normalizar('zh', ob.rom)) && (!tonsZh || pinyinCompativel(entrada, ob.rom)))
+    }
+    return citaObjetoNativo(t, entrada, ob, 'ja', itens)
+  }
+
+  const ehObjetoDaOferta = (o: NonNullable<Ficha['oferece']>[number], ob: Ficha['objetos'][number]): boolean => {
+    if (o.exige.includes(`${lang}.lex.${ob.orig}`)) return true
+    if (ob.rom && normalizar(lang, ob.rom) === normalizar(lang, o.item)) return true
+    if (ob.rom && lang === 'arz' && romArz(ob.rom) === normalizarLatino(o.item).trim()) return true
+    if (o.pt.includes(ob.orig)) return true
+    return citaEmPortugues(o.pt.toLowerCase(), ob.pt) && !RECIPIENTE_PT.test(ob.pt)
+  }
+  const ehRecipienteDaOferta = (o: NonNullable<Ficha['oferece']>[number], ob: Ficha['objetos'][number]): boolean =>
+    RECIPIENTE_PT.test(ob.pt) && citaEmPortugues(o.pt.toLowerCase(), ob.pt)
+
+  const citaOferta = (o: NonNullable<Ficha['oferece']>[number]): boolean => {
+    const obsDaOferta = f.objetos.filter(ob => ehObjetoDaOferta(o, ob))
+    if (obsDaOferta.some(citaObjNoIdioma)) return true
+    if (lang === 'arz'
+      ? contemPalavras(entrada, o.item)
+      : lang === 'zh'
+        ? (t.includes(normalizar('zh', o.item)) && (!tonsZh || !obsDaOferta.some(ob => ob.rom) || obsDaOferta.some(ob => ob.rom && pinyinCompativel(entrada, ob.rom))))
+        : t.includes(normalizar('ja', o.item))) return true
+    for (const lx of itens.filter(i => i.id.includes('.lex.') && o.exige.includes(i.id))) {
+      if (lang === 'arz') {
+        if (lx.formas?.some(x => { const g = grafiaAr(x); return g.includes(' ') ? arEsp.includes(` ${g} `) : arPalavras.some(p => ehFormaAr(p, g)) })) return true
+        if (lx.romanizacao?.some(r => contemPalavras(entrada, r))) return true
+      } else if (lang === 'zh') {
+        if (lx.formas?.some(x => [...x].length === 1 ? entrada.includes(x) : t.includes(normalizar('zh', x)))) return true
+        if (lx.romanizacao?.some(r => t.includes(normalizar('zh', r)) && (!tonsZh || pinyinCompativel(entrada, r)))) return true
+      } else {
+        if (lx.formas?.some(x => [...x].length === 1 ? entrada.includes(x) : t.includes(normalizar('ja', x)))) return true
+        if (lx.romanizacao?.some(r => t.includes(normalizar('ja', r)))) return true
+      }
+    }
+    return false
+  }
+
+  const citado = f.oferece.find(citaOferta) ?? null
+  const citouOutroObjeto = !citado && f.objetos.some(ob =>
+    !f.oferece!.some(o => ehObjetoDaOferta(o, ob) || ehRecipienteDaOferta(o, ob))
+    && citaObjNoIdioma(ob))
+
+  let pedeDireto = false
+  let pedeComItem = false
+  if (lang === 'zh') {
+    pedeDireto = t.includes('我要') || t.includes('来一个') || t.includes('来一碗') || t.includes('来一份')
+      || t.includes('来两碗') || t.includes('来两个')
+      || t.includes('要一碗') || t.includes('要一个') || t.includes('要一份') || t.includes('要这个')
+      || (t.includes('给我') && (Boolean(citado) || /[一二两三四五][碗个份]|这个/.test(t)))
+      || casaPinyin(/ wo ?yao /, 'wǒ yào')
+      || casaPinyin(/ lai ?yi ?ge /, 'lái yí gè')
+      || casaPinyin(/ lai ?yi ?wan /, 'lái yì wǎn')
+      || casaPinyin(/ lai ?yi ?fen /, 'lái yí fèn')
+      || casaPinyin(/ yao ?yi ?wan /, 'yào yì wǎn')
+      || casaPinyin(/ yao ?yi ?ge /, 'yào yí gè')
+      || casaPinyin(/ yao ?zhe ?ge /, 'yào zhège')
+      || (casaPinyin(/ gei ?wo /, 'gěi wǒ') && (Boolean(citado) || / (?:yi ?(?:wan|ge|fen)|zhe ?ge) /.test(zhLat)))
+    pedeComItem = /[一二两三四五][碗个份]/.test(t)
+      || casaPinyin(/ yi ?wan /, 'yì wǎn')
+      || casaPinyin(/ yi ?ge /, 'yí gè')
+      || casaPinyin(/ yi ?fen /, 'yí fèn')
+  } else if (lang === 'arz') {
+    pedeDireto = palavraAr('عايز', 'عايزه', 'عاوز', 'عاوزه', 'لو سمحت', 'لو سمحتي', 'من فضلك', 'من فضلكي')
+      || arLatRe(/ 3?(?:a+y[ie]?z|aw[ie]?z)(?:a|ah|eh)? /)
+      || arLatRe(/ l[ao]?w sama[7h]t[iy]? /)
+      || arLatRe(/ m[ie]n fadl[aei]k /)
+    pedeComItem = palavraAr('ممكن', 'واحد', 'اتنين', 'كوبايه')
+      || arLatRe(/ (?:m[ou]mk[ie]n|wa[7h][ei]d|[ei]tn[aei]+n|k[ou]b+ay+(?:a|ah|et|at)) /)
+  } else {
+    pedeDireto = t.includes('ください') || t.includes('下さい')
+      || t.includes('おねがいします') || t.includes('お願いします')
+      || t.includes('にします') || t.includes('がほしい') || t.includes('が欲しい')
+    pedeComItem = t.includes('ひとつ') || t.includes('一つ')
+      || t.includes('ふたつ') || t.includes('二つ')
+      || t.includes('みっつ') || t.includes('三つ')
+  }
+
+  const o = citado ?? (pedeDireto && !citouOutroObjeto && f.oferece.length === 1 ? f.oferece[0] : null)
+  if (!o || (!pedeDireto && !(pedeComItem && citado))) return null
+  return { item: o.item, nome: o.item, pt: o.pt }
 }
 
 /** #555: nome de entrega em francês com artigo indefinido ("un croissant", "une tarte flambée", "un jus de pomme").

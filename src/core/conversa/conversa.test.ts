@@ -321,3 +321,129 @@ describe('erros viram revisão (estilo Duolingo)', () => {
     expect(r.correcao).toHaveLength(1)
   })
 })
+
+describe('#789: casamento de formas em mandarim, pedido local não latino e resolveu na venda', () => {
+  it('acharItens em zh casa formas nativas de 2 hanzi com … sem quebrar partículas/gramática de zh e ja', () => {
+    const zh = curriculoDe('zh')!.itens
+    expect(acharItens('zh', zh, '我要这个')).toContain('zh.can.pedir-comida')
+    expect(acharItens('zh', zh, '我要一碗泡馍')).toContain('zh.can.pedir-comida')
+    expect(acharItens('zh', zh, '我叫卡伊奥')).toContain('zh.can.apresentar-se')
+    // zh.gram.* curtas, formas de 1 hanzi (…块, …里) e fragmentos curtos de pinyin (kuai) continuam bloqueados.
+    expect(acharItens('zh', zh, '我叫卡伊奥')).not.toContain('zh.gram.jiao-nome')
+    expect(acharItens('zh', zh, '不要辣的')).not.toContain('zh.gram.bu-negacao')
+    expect(acharItens('zh', zh, '二十块')).not.toContain('zh.can.perguntar-preco')
+    expect(acharItens('zh', zh, 'ershi kuai')).not.toContain('zh.can.perguntar-preco')
+    expect(acharItens('zh', zh, '家里')).not.toContain('zh.can.localizar-coisas')
+    // Japonês continua com piso 3 em formas com 〜.
+    expect(acharItens('ja', ITENS, 'さむいから')).not.toContain('ja.gram.kara-motivo')
+  })
+
+  it('respostaLocal e processarTurno confirmam venda citando o item em zh e ja e propõem venda em arz', async () => {
+    const { FICHAS, PERCURSOS } = await import('../../content/conversa/index.ts')
+    const itensZh = curriculoDe('zh')!.itens
+    const itensArz = curriculoDe('arz')!.itens
+    const semApi: Modelo = async () => null
+
+    // Mandarim (Lǎo Mǎ): hanzi, pinyin e pedido com cortesia confirmam venda (300) sem cair em 这是泡馍。
+    for (const [i, frase] of ['我要一碗泡馍', '我要这个', 'wo yao yi wan paomo', '我要一碗泡馍，谢谢', '来一碗泡馍', '来一个', '给我一碗泡馍', '一碗泡馍', 'wǒ yào yì wǎn pàomó', 'lai yige paomo'].entries()) {
+      const loc = respostaLocal({ ficha: FICHAS.xian.laoma, memoria: memoriaVazia(), entrada: frase, turno: 0, sugestoes: [], itens: itensZh })
+      expect(loc, `zh local: ${frase}`).toMatchObject({ acao: 'oferecer_item', item: 'paomo' })
+      expect(loc.fala[0].orig, `zh fala: ${frase}`).not.toBe('这是泡馍。')
+    }
+    for (const [i, frase] of ['我要一碗泡馍', '我要这个', 'wo yao yi wan paomo', '我要一碗泡馍，谢谢'].entries()) {
+      const r = await processarTurno(
+        partidaVazia(),
+        ped(`t-789-zh-${i}`, frase, { cidade: 'xian', npc: 'laoma', dinheiro: 500 }),
+        { fichas: FICHAS.xian, percurso: PERCURSOS.zh, itens: itensZh, agora: 1_800_000_000_000, modelo: semApi },
+      )
+      expect(r.venda, `zh turno: ${frase}`).toEqual({ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍' })
+    }
+    // Tom contraditório em pinyin respeita pinyinCompativel (não vira venda indevida).
+    expect(respostaLocal({ ficha: FICHAS.xian.laoma, memoria: memoriaVazia(), entrada: 'wō yāo pàomó', turno: 0, sugestoes: [], itens: itensZh }).acao).toBe('nenhuma')
+
+    // Japonês (Tanaka-san): kana, kanji, romaji e cortesia confirmam venda (200) sem cair em だんごです。
+    for (const [i, frase] of ['だんごをください', 'dango o kudasai', 'だんご、おねがいします', 'だんごをください、ありがとう', 'だんごを下さい', '団子をお願いします', 'だんごがほしい', 'だんごをひとつ'].entries()) {
+      const loc = respostaLocal({ ficha: FICHAS_KYOTO.tanaka, memoria: memoriaVazia(), entrada: frase, turno: 0, sugestoes: [], itens: ITENS })
+      expect(loc, `ja local: ${frase}`).toMatchObject({ acao: 'oferecer_item', item: 'dango' })
+      expect(loc.fala[0].orig, `ja fala: ${frase}`).not.toBe('だんごです。')
+      const r = await processarTurno(
+        partidaVazia(),
+        ped(`t-789-ja-${i}`, frase, { npc: 'tanaka', dinheiro: 500 }),
+        deps(semApi),
+      )
+      expect(r.venda, `ja turno: ${frase}`).toEqual({ item: 'dango', preco: 200, pt: 'dango' })
+    }
+
+    // Árabe egípcio (ʿAmm Sayyid): árabe e transliteração propõem oferecer_item sem cair em ده شاي.
+    for (const frase of ['عايز شاي', 'شاي لو سمحت', 'عايز شاي، شكرا', 'عايزة شاي', 'ممكن شاي', 'واحد شاي', 'كوباية شاي', '3ayiz shai', 'shai law sama7t', 'wahed shai', 'kobbaya shai', 'عايز']) {
+      const loc = respostaLocal({ ficha: FICHAS.cairo.sayyid, memoria: memoriaVazia(), entrada: frase, turno: 0, sugestoes: [], itens: itensArz })
+      expect(loc, `arz local: ${frase}`).toMatchObject({ acao: 'oferecer_item', item: 'shai' })
+      expect(loc.fala[0].orig, `arz fala: ${frase}`).not.toBe('ده شاي.')
+    }
+  })
+
+  it('negações e perguntas continuam sem venda em zh, arz e ja; item isolado ensina o objeto', async () => {
+    const { FICHAS, PERCURSOS } = await import('../../content/conversa/index.ts')
+    const itensZh = curriculoDe('zh')!.itens
+    const itensArz = curriculoDe('arz')!.itens
+    const semApi: Modelo = async () => null
+
+    const casos: Array<{ lang: 'zh' | 'arz' | 'ja'; cidade: string; npc: string; frase: string; ensina?: string }> = [
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', frase: '不要辣的' },
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', frase: '不要辣子' },
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', frase: 'bù yào làzi' },
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', frase: '你要泡馍吗？' },
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', frase: '泡馍是什么？', ensina: '这是泡馍。' },
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', frase: '泡馍多少钱？', ensina: '这是泡馍。' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', frase: 'مش عايز شاي' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', frase: 'mish ayiz shai' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', frase: 'mesh 3ayza shai' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', frase: 'إيه ده؟ شاي؟', ensina: 'ده شاي.' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', frase: 'بكام الشاي؟', ensina: 'ده شاي.' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', frase: 'شاي', ensina: 'ده شاي.' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', frase: 'だんごを食べないでください' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', frase: 'だんごはいりません' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', frase: 'だいじょうぶです' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', frase: 'ごめんください' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', frase: 'よろしくおねがいします' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', frase: 'だんごはなんですか？', ensina: 'だんごです。' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', frase: 'だんごはいくらですか？', ensina: 'だんごです。' },
+    ]
+    for (const [i, c] of casos.entries()) {
+      const fichas = c.lang === 'zh' ? FICHAS.xian : c.lang === 'arz' ? FICHAS.cairo : FICHAS_KYOTO
+      const itens = c.lang === 'zh' ? itensZh : c.lang === 'arz' ? itensArz : ITENS
+      const loc = respostaLocal({ ficha: fichas[c.npc], memoria: memoriaVazia(), entrada: c.frase, turno: 0, sugestoes: [], itens })
+      expect(loc.acao, `local ${c.lang}: ${c.frase}`).toBe('nenhuma')
+      if (c.ensina) expect(loc.fala[0].orig, `ensina ${c.lang}: ${c.frase}`).toBe(c.ensina)
+      const r = await processarTurno(
+        partidaVazia(),
+        ped(`t-789-neg-${i}`, c.frase, { cidade: c.cidade, npc: c.npc, dinheiro: 500 }),
+        { fichas, percurso: PERCURSOS[c.lang], itens, agora: 1_800_000_000_000, modelo: semApi },
+      )
+      expect(r.venda, `turno ${c.lang}: ${c.frase}`).toBeNull()
+    }
+  })
+
+  it('turno.ts: resolveu do modelo em escrita nativa confirma venda, mas em português puro não', async () => {
+    const { FICHAS, PERCURSOS } = await import('../../content/conversa/index.ts')
+    const itensArz = curriculoDe('arz')!.itens
+    const modeloResolve: Modelo = async () => ({
+      r: resp({ acao: 'oferecer_item', item: 'shai', resolveu: ['arz.can.pedir-comida'] }),
+      m: { modelo: 'x', latenciaMs: 1, entrada: 10, saida: 5, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' },
+    })
+    // Em escrita árabe nativa (sem forma literal de arz.can.pedir-comida no currículo atual), resolveu valida a venda.
+    const ok = await processarTurno(
+      partidaVazia(),
+      ped('t-789-res-ok', 'ممكن كوباية شاي من فضلك', { cidade: 'cairo', npc: 'sayyid', dinheiro: 500 }),
+      { fichas: FICHAS.cairo, percurso: PERCURSOS.arz, itens: itensArz, agora: 1_800_000_000_000, modelo: modeloResolve },
+    )
+    expect(ok.venda).toEqual({ item: 'shai', preco: 150, pt: 'copo de chá' })
+    // Em português puro, mesmo se o modelo marcar resolveu + oferecer_item, a venda é recusada.
+    const pt = await processarTurno(
+      partidaVazia(),
+      ped('t-789-res-pt', 'quero um copo de chá por favor', { cidade: 'cairo', npc: 'sayyid', dinheiro: 500 }),
+      { fichas: FICHAS.cairo, percurso: PERCURSOS.arz, itens: itensArz, agora: 1_800_000_000_000, modelo: modeloResolve },
+    )
+    expect(pt.venda).toBeNull()
+  })
+})
