@@ -118,7 +118,7 @@ function cenas(n: Level): Dialog {
     choices: [
       { // errada: pedir café depois de ela dizer que acabou; reformula com a forma certa
         de: 'عايز قهوة، لو سمحتي.', pt: por('«ʿĀyiz ʾahwa, law samaḥti.» Quero café, por favor.', 'Quero café, por favor.', 'Quero café, por favor.'), ok: false,
-        producoes: ['عايز قهوة', 'عايزة قهوة', 'قهوة لو سمحت', 'عايز قهوة لو سمحت', 'عايز قهوة، لو سمحتي', 'ayez ahwa', 'ayza ahwa', 'ahwa law samahti'],
+        producoes: ['عايز قهوة', 'عايزة قهوة', 'عاوز قهوة', 'عاوزة قهوة', 'قهوة لو سمحت', 'عايز قهوة لو سمحت', 'عايز قهوة، لو سمحتي', 'ayez ahwa', 'ayza ahwa', 'ahwa law samahti'],
         reply: [
           diz('amira', {
             A1: ['مفيش قهوة هنا يا حبيبي! عندي شاي ومية.', '«Mafīš ʾahwa hina ya ḥabībi! ʿAndi šāy w-mayya.» Não tem café aqui, meu querido! Tenho chá e água.'],
