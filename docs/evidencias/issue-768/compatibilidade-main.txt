@@ -1,0 +1,30 @@
+Contrato do pacote e ficha derivada, apenas disponíveis na main local:
+
+ RUN  v5.1.2 /tmp/cairo-768-main
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 15 skipped (19)
+   Start at  16:39:10
+   Duration  2.95s (transform 75%, import 15%, tests 10%)
+
+Sondas avançadas após corrigir reconhecimento explícito de عاوز قهوة e acrescentar medição exata e repetição:
+
+ RUN  v5.1.2 /tmp/cairo-768-main
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  16:41:42
+   Duration  3.07s (tests 71%, transform 15%, import 14%)
+
+Na rodada anterior das 5 suítes, 4 passaram (107 testes); o único caso vermelho era عاوز قهوة, corrigido e aprovado na reexecução das 19 sondas da suíte nova.
+    528|       casos++
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 125 passed (126)
+   Start at  16:39:47
+   Duration  106.97s (tests 98%, import 1%, transform 1%)
