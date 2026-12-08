@@ -18,6 +18,7 @@ import {
   type SaveJogoSemVocab,
 } from './save-sinc.ts'
 import { emptyVocabStore, saveWord } from './vocab.ts'
+import { findPaidApiReferences } from './validar-conteudo.ts'
 
 function makeHero(overrides: Partial<Hero> = {}): Hero {
   const base = newHero(overrides.city ?? 'freiburg')
@@ -95,7 +96,7 @@ describe('save-sinc: fronteira arquitetural e exclusão explícita de vocab', ()
     const src = readFileSync(resolve(process.cwd(), 'src/core/save-sinc.ts'), 'utf8')
     expect(src).not.toMatch(/from\s+['"][^'"]*(?:ui\/|server\/|content\/|node:)/)
     expect(src).not.toMatch(/\b(?:window|document|localStorage|sessionStorage|fetch|XMLHttpRequest)\b/)
-    expect(src).not.toMatch(/(?:anthropic|elevenlabs|openai|tripo|meshy)/i)
+    expect(findPaidApiReferences(src)).toEqual([])
   })
 
   it('extrairSaveSemVocab e aplicarSaveSemVocab nunca duplicam nem corrompem vocab', () => {
