@@ -87,7 +87,8 @@ it('createView mantém elenco definitivo e GLTF tardio da ronda sob streetRoot; 
   vi.stubGlobal('window', { devicePixelRatio: 1 })
 
   const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
-  const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa))
+  // Este teste valida isolamento rua ↔ interior com todo o elenco carregado na rua (o fatiamento por ondas é testado em preparo-cena.test.ts).
+  const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa), { ondas: false })
   view.draw(g, 1 / 30)
   // céu, luz e chão próprios da cidade chegam ao ambiente (MapData.ambiente)
   expect(loads.ambiente).toHaveLength(1)
@@ -215,7 +216,8 @@ it('createView não instancia bicicleta dentro de interior e só a cria sob stre
   vi.stubGlobal('window', { devicePixelRatio: 1 })
 
   const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 })
-  const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa))
+  // Este teste valida isolamento rua ↔ interior com todo o elenco carregado na rua (o fatiamento por ondas é testado em preparo-cena.test.ts).
+  const view = createView(canvas, freiburgMapa, freiburg, cityOrderProps(ORDERS, freiburg, freiburgMapa), { ondas: false })
   const hero = fakeActor(elenco.heroi.modelo)
   loads.actors.find(a => a.name === elenco.heroi.modelo)!.resolve(hero)
   await Promise.resolve()
