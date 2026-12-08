@@ -3,7 +3,7 @@
 > node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs && vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts
 
 manifesto de vozes: 6425 clipes de 5 cidades → public/voz/manifest.json
-assets mobile: 147 ativos (115 geradas, 0 em cache, 0 removidas, encoder=convert, 12703 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
+assets mobile: 147 ativos (115 geradas, 0 em cache, 0 removidas, encoder=convert, 12520 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
 [36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
 transforming...
 ✓ 353 modules transformed.
@@ -74,7 +74,7 @@ dist/assets/main-wUgouZJ4.js           1,760.27 kB │ gzip: 512.34 kB
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
 [33m[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
 [39m
-[32m✓ built in 1.23s[39m
+[32m✓ built in 1.22s[39m
 [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
   - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
@@ -87,4 +87,4 @@ dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:   0.39 kB
 dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
 dist-server/conversa.mjs             3,731.64 kB │ gzip: 867.20 kB
 
-[32m✓ built in 365ms[39m
+[32m✓ built in 312ms[39m
