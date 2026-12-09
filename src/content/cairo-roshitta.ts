@@ -35,13 +35,13 @@ function cenas(n: Level): Dialog {
       diz('zeinab', {
         A1: ['محتاجة الروشتة لصيدلية الدكتور طارق. تساعدني؟', '«Miḥtāga r-rōšitta li-ṣaydaliyyit id-doktōr Ṭāriʾ. Tisaʿidni?» Preciso da receita para a farmácia do Dr. Tarek. Você me ajuda?'],
         A2: ['محتاجة الروشتة دي عشان أجيب الدوا من صيدلية الدكتور طارق. ممكن تساعدني؟', 'Preciso dessa receita para pegar o remédio na farmácia do Dr. Tarek. Pode me ajudar?'],
-        B1: ['محتاجة الروشتة دي ضروري عشان أصرف الدوا من صيدلية الدكتور طارق قبل السبيل. ممكن تساعدني؟', 'Preciso muito dessa receita para pegar o remédio na farmácia do Dr. Tarek antes do sabil. Pode me ajudar?'],
+        B1: ['محتاجة الروشتة دي ضروري عشان أجيب الدوا من صيدلية الدكتور طارق قبل السبيل. ممكن تساعدني؟', 'Preciso muito dessa receita para pegar o remédio na farmácia do Dr. Tarek antes do sabil. Pode me ajudar?'],
       }),
       // eco do fio paralelo `kora` (flag própria, nunca flag antiga)
       diz('zeinab', {
-        A1: ['سمعت إن عمر معاه كورة الولاد!', '«Simiʿt inn ʿOmar maʿāh kōrit il-wilād!» Ouvi que o Omar está com a bola dos meninos!'],
-        A2: ['سمعت إن عمر في سوق الصاغة معاه كورة الولاد بتوع الشارع!', 'Ouvi que o Omar no Suq al-Sagha está com a bola dos meninos da rua!'],
-        B1: ['سمعت إن عمر في سوق الصاغة معاه كورة الولاد وبيسأل حيلعبوا فين النهارده!', 'Ouvi que o Omar no Suq al-Sagha está com a bola dos meninos e está perguntando onde eles vão jogar hoje!'],
+        A1: ['سمعت إن عمر كان معاه كورة الولاد!', '«Simiʿt inn ʿOmar kān maʿāh kōrit il-wilād!» Ouvi que o Omar estava com a bola dos meninos!'],
+        A2: ['سمعت إن عمر كان معاه كورة الولاد بتوع الشارع في سوق الصاغة!', 'Ouvi que o Omar estava com a bola dos meninos da rua no Suq al-Sagha!'],
+        B1: ['سمعت إن عمر كان معاه كورة الولاد في سوق الصاغة وكان بيسأل حيلعبوا فين النهارده!', 'Ouvi que o Omar estava com a bola dos meninos no Suq al-Sagha e estava perguntando onde eles iam jogar hoje!'],
       }, 'kora:omar'),
     ],
     choices: [
@@ -115,9 +115,9 @@ function cenas(n: Level): Dialog {
         B1: ['أهلا يا حبيبي! ست زينب بعتتك من عند السبيل عشان الروشتة اللي نسيتها عندي الصبح؟', 'Olá, meu querido! A Sitt Zeinab te mandou lá do sabil por causa da receita que ela esqueceu comigo de manhã?'],
       }),
       diz('hoda', {
-        A1: ['الروشتة معايا في أمان. اسألني على الطريق لأميرة!', '«Ir-rōšitta maʿāya fi ʾamān. Isʾalni ʿala ṭ-ṭarīʾ li-Amīra!» A receita está comigo em segurança. Pergunte-me o caminho até a Amira!'],
-        A2: ['الروشتة معايا شايلاها في أمان! اسألني عنها وعن الطريق لأميرة.', 'Estou guardando a receita em segurança! Pergunte-me por ela e pelo caminho até a Amira.'],
-        B1: ['الروشتة معايا شايلاها في أمان عشان ما تضيعش! اسألني عنها وعن الطريق لأميرة في ساحة الخان.', 'Estou guardando a receita em segurança para não se perder! Pergunte-me por ela e pelo caminho até a Amira no Largo do Khan.'],
+        A1: ['الروشتة معايا في أمان. اسألني على طريق أميرة!', '«Ir-rōšitta maʿāya fi ʾamān. Isʾalni ʿala ṭarīʾ Amīra!» A receita está comigo em segurança. Pergunte-me o caminho até a Amira!'],
+        A2: ['الروشتة معايا، شايلاها في أمان! اسألني عنها وعن الطريق لأميرة.', 'Estou guardando a receita em segurança! Pergunte-me por ela e pelo caminho até a Amira.'],
+        B1: ['الروشتة معايا، شايلاها في أمان عشان ما تضيعش! اسألني عنها وعن الطريق لأميرة في ساحة الخان.', 'Estou guardando a receita em segurança para não se perder! Pergunte-me por ela e pelo caminho até a Amira no Largo do Khan.'],
       }),
       // eco do fio paralelo `kora` (flag própria)
       diz('hoda', {
@@ -194,7 +194,7 @@ function cenas(n: Level): Dialog {
       diz('amira', {
         A1: ['اتفضل يا حبيبي! نورت! جبت روشتة ست زينب؟', '«Itfaḍḍal ya ḥabībi! Nawwart! Gibt rōšittit sitt Zēnab?» Entre, meu querido! Que bom que você veio! Trouxe a receita da Sitt Zeinab?'],
         A2: ['اتفضل يا حبيبي! نورت ساحة الخان! جبت الروشتة بتاعة ست زينب من عند هدى؟', 'Entre, meu querido! Que bom que você veio ao Largo do Khan! Trouxe a receita da Sitt Zeinab lá da Hoda?'],
-        B1: ['اتفضل يا حبيبي! نورت ساحة الخان والأوضة! هدى بعتت لي خبر إنك جايب الروشتة بتاعة ست زينب.', 'Entre, meu querido! Que bom que você veio ao Largo do Khan e à sala! A Hoda me mandou recado que você está trazendo a receita da Sitt Zeinab.'],
+        B1: ['اتفضل يا حبيبي! نورت ساحة الخان! هدى بعتت لي خبر إنك جايب الروشتة بتاعة ست زينب.', 'Entre, meu querido! Que bom que você veio ao Largo do Khan! A Hoda me mandou recado que você está trazendo a receita da Sitt Zeinab.'],
       }),
       diz('amira', {
         A1: ['تشرب إيه؟ عندي مية وشاي.', '«Tišrab ʾē? ʿAndi mayya w-šāy.» O que você bebe? Tenho água e chá.'],

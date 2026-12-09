@@ -1751,14 +1751,14 @@
       "pt": "«Miḥtāga r-rōšitta li-ṣaydaliyyit id-doktōr Ṭāriʾ. Tisaʿidni?» Preciso da receita para a farmácia do Dr. Tarek. Você me ajuda?"
     },
     {
-      "id": "zeinab-u4sujy",
-      "file": "zeinab-u4sujy.mp3",
+      "id": "zeinab-1lnmlqq",
+      "file": "zeinab-1lnmlqq.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "سمعت إن عمر معاه كورة الولاد!",
-      "pt": "«Simiʿt inn ʿOmar maʿāh kōrit il-wilād!» Ouvi que o Omar está com a bola dos meninos!"
+      "de": "سمعت إن عمر كان معاه كورة الولاد!",
+      "pt": "«Simiʿt inn ʿOmar kān maʿāh kōrit il-wilād!» Ouvi que o Omar estava com a bola dos meninos!"
     },
     {
       "id": "zeinab-1g6a61q",
@@ -1821,14 +1821,14 @@
       "pt": "«Ahlan ya ḥabībi! Sitt Zēnab baʿatitak ʿašān ir-rōšitta?» Olá, meu querido! A Sitt Zeinab te mandou por causa da receita?"
     },
     {
-      "id": "hoda-19bdsg9",
-      "file": "hoda-19bdsg9.mp3",
+      "id": "hoda-pb098",
+      "file": "hoda-pb098.mp3",
       "voice": "hoda",
       "scene": "A1 hoda_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "الروشتة معايا في أمان. اسألني على الطريق لأميرة!",
-      "pt": "«Ir-rōšitta maʿāya fi ʾamān. Isʾalni ʿala ṭ-ṭarīʾ li-Amīra!» A receita está comigo em segurança. Pergunte-me o caminho até a Amira!"
+      "de": "الروشتة معايا في أمان. اسألني على طريق أميرة!",
+      "pt": "«Ir-rōšitta maʿāya fi ʾamān. Isʾalni ʿala ṭarīʾ Amīra!» A receita está comigo em segurança. Pergunte-me o caminho até a Amira!"
     },
     {
       "id": "hoda-81x2gu",
@@ -2061,14 +2061,14 @@
       "pt": "«Ahlan ya ḥabībi! ʾĒ da? Di kōrit il-wilād!» Olá, meu querido! O que é isso? Essa é a bola dos meninos!"
     },
     {
-      "id": "zeinab-lp0pc9",
-      "file": "zeinab-lp0pc9.mp3",
+      "id": "zeinab-1ytueo6",
+      "file": "zeinab-1ytueo6.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "الولاد خلصوا لعب عند السبيل وراحوا عند هدى.",
-      "pt": "«Il-wilād xallaṣu liʿb ʿand is-sabīl w-rāḥu ʿand Hoda.» Os meninos terminaram de jogar perto do sabil e foram para a Hoda."
+      "de": "الولاد حيروحوا لهدى بعد اللعب عند السبيل.",
+      "pt": "«Il-wilād ḥayirūḥu li-Hoda baʿd il-liʿb ʿand is-sabīl.» Os meninos vão à Hoda depois de jogar perto do sabil."
     },
     {
       "id": "zeinab-xlot7m",
@@ -2111,14 +2111,14 @@
       "pt": "«Imši ʿala ṭūl wara! Ma-tliffiš yimīn, Hoda ʿala šimālak.» Ande reto para trás! Não vire à direita, a Hoda fica à sua esquerda."
     },
     {
-      "id": "zeinab-1g6co33",
-      "file": "zeinab-1g6co33.mp3",
+      "id": "zeinab-ypwryo",
+      "file": "zeinab-ypwryo.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "الولاد هناك بياكلوا كشري. شكرا يا حبيبي!",
-      "pt": "«Il-wilād hināk biyaklu kušari. Šukran ya ḥabībi!» Os meninos estão lá comendo kushari. Obrigada, meu querido!"
+      "de": "الولاد حياكلوا كشري هناك. شكرا يا حبيبي!",
+      "pt": "«Il-wilād ḥayāklu kušari hināk. Šukran ya ḥabībi!» Os meninos vão comer kushari lá. Obrigada, meu querido!"
     },
     {
       "id": "zeinab-d2izw9",
@@ -3771,14 +3771,14 @@
       "pt": "Preciso dessa receita para pegar o remédio na farmácia do Dr. Tarek. Pode me ajudar?"
     },
     {
-      "id": "zeinab-1gr3yi5",
-      "file": "zeinab-1gr3yi5.mp3",
+      "id": "zeinab-1fwd5zd",
+      "file": "zeinab-1fwd5zd.mp3",
       "voice": "zeinab",
       "scene": "A2 zeinab_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "سمعت إن عمر في سوق الصاغة معاه كورة الولاد بتوع الشارع!",
-      "pt": "Ouvi que o Omar no Suq al-Sagha está com a bola dos meninos da rua!"
+      "de": "سمعت إن عمر كان معاه كورة الولاد بتوع الشارع في سوق الصاغة!",
+      "pt": "Ouvi que o Omar estava com a bola dos meninos da rua no Suq al-Sagha!"
     },
     {
       "id": "zeinab-7nmmjz",
@@ -3831,13 +3831,13 @@
       "pt": "Olá, meu querido! A Sitt Zeinab te mandou por causa da receita que ela esqueceu aqui?"
     },
     {
-      "id": "hoda-kzmcnh",
-      "file": "hoda-kzmcnh.mp3",
+      "id": "hoda-1icq10h",
+      "file": "hoda-1icq10h.mp3",
       "voice": "hoda",
       "scene": "A2 hoda_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "الروشتة معايا شايلاها في أمان! اسألني عنها وعن الطريق لأميرة.",
+      "de": "الروشتة معايا، شايلاها في أمان! اسألني عنها وعن الطريق لأميرة.",
       "pt": "Estou guardando a receita em segurança! Pergunte-me por ela e pelo caminho até a Amira."
     },
     {
@@ -4001,13 +4001,13 @@
       "pt": "A passagem fica para depois, chefe! Agora temos a bola dos meninos com a qual eles vão jogar na rua."
     },
     {
-      "id": "omar-tx6289",
-      "file": "omar-tx6289.mp3",
+      "id": "omar-kuhwjk",
+      "file": "omar-kuhwjk.mp3",
       "voice": "omar",
       "scene": "A2 omar_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "الحمد لله يا باشا! أيوه، دي الكورة بتاعة ولاد الحي. شكرا إنك بتساعدني!",
+      "de": "الحمد لله يا باشا! أيوه، دي الكورة بتاعة ولاد الحارة. شكرا إنك بتساعدني!",
       "pt": "Graças a Deus, chefe! Sim, essa é a bola dos meninos do bairro. Obrigado por me ajudar!"
     },
     {
@@ -4028,7 +4028,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أيوه يا باشا! الولاد كانوا بيجروا جنب محطة مصر وسابوها معايا أمانة.",
-      "pt": "Sim, chefe! Os meninos estavam correndo perto da estação Masr e deixaram-na comigo de confiança."
+      "pt": "Sim, chefe! Os meninos estavam correndo perto da estação Masr e deixaram-na comigo para eu guardar."
     },
     {
       "id": "zeinab-1r4hngf",
@@ -4041,14 +4041,14 @@
       "pt": "Olá, meu querido! O que é isso na sua mão? Essa é a bola dos meninos que o Omar mandou!"
     },
     {
-      "id": "zeinab-1j5mqqu",
-      "file": "zeinab-1j5mqqu.mp3",
+      "id": "zeinab-1jryi9u",
+      "file": "zeinab-1jryi9u.mp3",
       "voice": "zeinab",
       "scene": "A2 zeinab_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "الولاد خلصوا لعب هنا عند السبيل، ودلوقتي رايحين عند هدى ياكلوا كشري.",
-      "pt": "Os meninos terminaram de jogar aqui perto do sabil, e agora estão indo à Hoda comer kushari."
+      "de": "الولاد بعد ما يخلصوا لعب هنا عند السبيل حيروحوا لهدى ياكلوا كشري.",
+      "pt": "Depois que terminarem de jogar aqui perto do sabil, os meninos vão à Hoda comer kushari."
     },
     {
       "id": "zeinab-1kbduv5",
@@ -5711,24 +5711,24 @@
       "pt": "Olá, meu querido! Quando passei pela Hoda de manhã, esqueci a receita do remédio lá com ela."
     },
     {
-      "id": "zeinab-1312c66",
-      "file": "zeinab-1312c66.mp3",
+      "id": "zeinab-zkk9qz",
+      "file": "zeinab-zkk9qz.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "محتاجة الروشتة دي ضروري عشان أصرف الدوا من صيدلية الدكتور طارق قبل السبيل. ممكن تساعدني؟",
+      "de": "محتاجة الروشتة دي ضروري عشان أجيب الدوا من صيدلية الدكتور طارق قبل السبيل. ممكن تساعدني؟",
       "pt": "Preciso muito dessa receita para pegar o remédio na farmácia do Dr. Tarek antes do sabil. Pode me ajudar?"
     },
     {
-      "id": "zeinab-1rpl6dg",
-      "file": "zeinab-1rpl6dg.mp3",
+      "id": "zeinab-1dxe4ls",
+      "file": "zeinab-1dxe4ls.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "سمعت إن عمر في سوق الصاغة معاه كورة الولاد وبيسأل حيلعبوا فين النهارده!",
-      "pt": "Ouvi que o Omar no Suq al-Sagha está com a bola dos meninos e está perguntando onde eles vão jogar hoje!"
+      "de": "سمعت إن عمر كان معاه كورة الولاد في سوق الصاغة وكان بيسأل حيلعبوا فين النهارده!",
+      "pt": "Ouvi que o Omar estava com a bola dos meninos no Suq al-Sagha e estava perguntando onde eles iam jogar hoje!"
     },
     {
       "id": "zeinab-1fn7azk",
@@ -5781,13 +5781,13 @@
       "pt": "Olá, meu querido! A Sitt Zeinab te mandou lá do sabil por causa da receita que ela esqueceu comigo de manhã?"
     },
     {
-      "id": "hoda-hi5lwb",
-      "file": "hoda-hi5lwb.mp3",
+      "id": "hoda-1xhev5r",
+      "file": "hoda-1xhev5r.mp3",
       "voice": "hoda",
       "scene": "B1 hoda_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "الروشتة معايا شايلاها في أمان عشان ما تضيعش! اسألني عنها وعن الطريق لأميرة في ساحة الخان.",
+      "de": "الروشتة معايا، شايلاها في أمان عشان ما تضيعش! اسألني عنها وعن الطريق لأميرة في ساحة الخان.",
       "pt": "Estou guardando a receita em segurança para não se perder! Pergunte-me por ela e pelo caminho até a Amira no Largo do Khan."
     },
     {
@@ -5841,14 +5841,14 @@
       "pt": "Sim, meu querido! A Sitt Zeinab passa muito no kushari, e ela e a Amira são amigas de longa data e perguntam uma pela outra todo dia."
     },
     {
-      "id": "amira-gm3org",
-      "file": "amira-gm3org.mp3",
+      "id": "amira-1wx4dn7",
+      "file": "amira-1wx4dn7.mp3",
       "voice": "amira",
       "scene": "B1 amira_roshitta",
       "city": "cairo",
       "lang": "arz",
-      "de": "اتفضل يا حبيبي! نورت ساحة الخان والأوضة! هدى بعتت لي خبر إنك جايب الروشتة بتاعة ست زينب.",
-      "pt": "Entre, meu querido! Que bom que você veio ao Largo do Khan e à sala! A Hoda me mandou recado que você está trazendo a receita da Sitt Zeinab."
+      "de": "اتفضل يا حبيبي! نورت ساحة الخان! هدى بعتت لي خبر إنك جايب الروشتة بتاعة ست زينب.",
+      "pt": "Entre, meu querido! Que bom que você veio ao Largo do Khan! A Hoda me mandou recado que você está trazendo a receita da Sitt Zeinab."
     },
     {
       "id": "amira-199apdg",
@@ -5921,23 +5921,23 @@
       "pt": "Olá, chefe! Os meninos do bairro passaram perto da estação Masr e deixaram a bola deles comigo de manhã."
     },
     {
-      "id": "omar-dm7k6m",
-      "file": "omar-dm7k6m.mp3",
+      "id": "omar-4foc3v",
+      "file": "omar-4foc3v.mp3",
       "voice": "omar",
       "scene": "B1 omar_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "بس والله ما أعرفش اتفقوا يلعبوا فين في شارع المعز النهارده، والماتش بتاعهم قريب.",
-      "pt": "Mas sinceramente não sei onde combinaram de jogar na rua al-Muizz hoje, e o jogo deles é daqui a pouco."
+      "de": "بس والله ما أعرفش اتفقوا يلعبوا فين في شارع المعز النهارده، وعايز أرجع لهم الكورة.",
+      "pt": "Mas sinceramente não sei onde combinaram de jogar na rua al-Muizz hoje, e quero devolver a bola a eles."
     },
     {
-      "id": "omar-4fs6hw",
-      "file": "omar-4fs6hw.mp3",
+      "id": "omar-143imb8",
+      "file": "omar-143imb8.mp3",
       "voice": "omar",
       "scene": "B1 omar_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "سمعت إن ست زينب نسيت الروشتة بتاعة الدوا عند هدى وإنك رايح تجيبها لها!",
+      "de": "سمعت إن ست زينب نسيت الروشتة بتاعة الدوا عند هدى وإنك حتجيبها لها!",
       "pt": "Ouvi que a Sitt Zeinab esqueceu a receita do remédio lá na Hoda e que você vai buscá-la para ela!"
     },
     {
@@ -5951,34 +5951,34 @@
       "pt": "A passagem de trem fica para depois, chefe! Agora precisamos saber onde os meninos vão jogar com essa bola na rua."
     },
     {
-      "id": "omar-7alip0",
-      "file": "omar-7alip0.mp3",
+      "id": "omar-plsb4p",
+      "file": "omar-plsb4p.mp3",
       "voice": "omar",
       "scene": "B1 omar_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "الحمد لله بخير يا باشا! أيوه، دي الكورة اللي ولاد الحي بيلعبوا بيها كل يوم. شكرا على مساعدتك!",
+      "de": "الحمد لله تمام يا باشا! أيوه، دي الكورة اللي ولاد الحارة بيلعبوا بيها كل يوم. شكرا على مساعدتك!",
       "pt": "Graças a Deus tudo ótimo, chefe! Sim, essa é a bola com a qual os meninos do bairro jogam todo dia. Obrigado pela sua ajuda!"
     },
     {
-      "id": "omar-5sgn7o",
-      "file": "omar-5sgn7o.mp3",
+      "id": "omar-13p9rkx",
+      "file": "omar-13p9rkx.mp3",
       "voice": "omar",
       "scene": "B1 omar_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "خد الكورة واطلع لست زينب قدام سبيل كتخدا! هي عارفة كل ركن في الشارع وحيدلوك الولاد فين.",
+      "de": "خد الكورة واطلع لست زينب قدام سبيل كتخدا! هي عارفة كل ركن في الشارع وحتقولك الولاد فين.",
       "pt": "Leve a bola e suba até a Sitt Zeinab em frente ao sabil de Katkhuda! Ela conhece cada canto da rua e vai dizer onde estão os meninos."
     },
     {
-      "id": "omar-1iei1hk",
-      "file": "omar-1iei1hk.mp3",
+      "id": "omar-9s8wd8",
+      "file": "omar-9s8wd8.mp3",
       "voice": "omar",
       "scene": "B1 omar_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "أيوه يا باشا! الولاد عدوا بيجروا من عند محطة مصر وقالوا لي أشيلها لحد ما يبدأوا اللعب.",
-      "pt": "Sim, chefe! Os meninos passaram correndo perto da estação Masr e me pediram para guardar até começarem o jogo."
+      "de": "أيوه يا باشا! الولاد عدوا بيجروا من عند محطة مصر وقالوا لي أشيلها لحد ما يرجعوا ياخدوها.",
+      "pt": "Sim, chefe! Os meninos passaram correndo perto da estação Masr e me pediram para guardar até voltarem para buscá-la."
     },
     {
       "id": "zeinab-dp1wg3",
@@ -5991,14 +5991,14 @@
       "pt": "Olá, meu querido! O que é isso com você? Essa é a bola dos meninos do bairro que o Omar estava guardando no Suq al-Sagha!"
     },
     {
-      "id": "zeinab-rhhxmt",
-      "file": "zeinab-rhhxmt.mp3",
+      "id": "zeinab-5oeq80",
+      "file": "zeinab-5oeq80.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_kora",
       "city": "cairo",
       "lang": "arz",
-      "de": "الولاد لعبوا شوية هنا عند السبيل، ودلوقتي اتجمعوا عند هدى عشان ياكلوا كشري بعد الكورة.",
-      "pt": "Os meninos jogaram um pouco aqui perto do sabil, e agora se reuniram na Hoda para comer kushari depois do futebol."
+      "de": "الولاد دايما بيلعبوا هنا عند السبيل، وبعد ما يخلصوا بيتجمعوا عند هدى عشان ياكلوا كشري.",
+      "pt": "Os meninos costumam jogar aqui perto do sabil e, quando terminam, se reúnem na Hoda para comer kushari."
     },
     {
       "id": "zeinab-zz2073",

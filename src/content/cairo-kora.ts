@@ -34,13 +34,13 @@ function cenas(n: Level): Dialog {
       diz('omar', {
         A1: ['مش عارف حيلعبوا فين في الشارع النهارده!', '«Miš ʿārif ḥayilʿabu fēn fi š-šāriʿ in-naharda!» Não sei onde eles vão jogar na rua hoje!'],
         A2: ['بس مش عارف هما حيلعبوا فين في شارع المعز النهارده. إيه رأيك؟', 'Mas não sei onde eles vão jogar na rua al-Muizz hoje. O que você acha?'],
-        B1: ['بس والله ما أعرفش اتفقوا يلعبوا فين في شارع المعز النهارده، والماتش بتاعهم قريب.', 'Mas sinceramente não sei onde combinaram de jogar na rua al-Muizz hoje, e o jogo deles é daqui a pouco.'],
+        B1: ['بس والله ما أعرفش اتفقوا يلعبوا فين في شارع المعز النهارده، وعايز أرجع لهم الكورة.', 'Mas sinceramente não sei onde combinaram de jogar na rua al-Muizz hoje, e quero devolver a bola a eles.'],
       }),
       // eco do fio paralelo `roshitta` (flag própria, nunca flag antiga)
       diz('omar', {
         A1: ['سمعت ست زينب نسيت الروشتة عند هدى!', '«Simiʿt sitt Zēnab nisit ir-rōšitta ʿand Hoda!» Ouvi que a Sitt Zeinab esqueceu a receita na Hoda!'],
         A2: ['سمعت إن ست زينب نسيت الروشتة بتاعة الدوا عند هدى بتاعة الكشري!', 'Ouvi que a Sitt Zeinab esqueceu a receita do remédio lá na Hoda do kushari!'],
-        B1: ['سمعت إن ست زينب نسيت الروشتة بتاعة الدوا عند هدى وإنك رايح تجيبها لها!', 'Ouvi que a Sitt Zeinab esqueceu a receita do remédio lá na Hoda e que você vai buscá-la para ela!'],
+        B1: ['سمعت إن ست زينب نسيت الروشتة بتاعة الدوا عند هدى وإنك حتجيبها لها!', 'Ouvi que a Sitt Zeinab esqueceu a receita do remédio lá na Hoda e que você vai buscá-la para ela!'],
       }, 'roshitta:zeinab'),
     ],
     choices: [
@@ -68,9 +68,9 @@ function cenas(n: Level): Dialog {
         ok: true,
         producoes: [
           'عامل إيه؟ ولاد الحارة حيلعبوا بالكورة هنا؟',
-          'أخبارك إيه؟ الكورة بتاعة العيال في الحي؟',
+          'أخبارك إيه؟ الكورة بتاعة العيال في الحارة؟',
           'إزيك، هما حيلعبوا كورة فين النهارده؟',
-          'izzayyak el kora di lel le3b fel shari3',
+          'amel eh el eyal hayelabo kora hena',
         ],
         set: ['kora:omar'],
         rewardOnce: 'kora:omar:xp',
@@ -79,13 +79,13 @@ function cenas(n: Level): Dialog {
         reply: [
           diz('omar', {
             A1: ['الحمد لله! أيوه، كورة الولاد. شكرا يا باشا!', '«Il-ḥamdu lillāh! Aywa, kōrit il-wilād. Šukran ya bāša!» Graças a Deus! Sim, a bola dos meninos. Obrigado, chefe!'],
-            A2: ['الحمد لله يا باشا! أيوه، دي الكورة بتاعة ولاد الحي. شكرا إنك بتساعدني!', 'Graças a Deus, chefe! Sim, essa é a bola dos meninos do bairro. Obrigado por me ajudar!'],
-            B1: ['الحمد لله بخير يا باشا! أيوه، دي الكورة اللي ولاد الحي بيلعبوا بيها كل يوم. شكرا على مساعدتك!', 'Graças a Deus tudo ótimo, chefe! Sim, essa é a bola com a qual os meninos do bairro jogam todo dia. Obrigado pela sua ajuda!'],
+            A2: ['الحمد لله يا باشا! أيوه، دي الكورة بتاعة ولاد الحارة. شكرا إنك بتساعدني!', 'Graças a Deus, chefe! Sim, essa é a bola dos meninos do bairro. Obrigado por me ajudar!'],
+            B1: ['الحمد لله تمام يا باشا! أيوه، دي الكورة اللي ولاد الحارة بيلعبوا بيها كل يوم. شكرا على مساعدتك!', 'Graças a Deus tudo ótimo, chefe! Sim, essa é a bola com a qual os meninos do bairro jogam todo dia. Obrigado pela sua ajuda!'],
           }),
           diz('omar', {
             A1: ['خد الكورة لزينب عند السبيل! هي عارفة كل حاجة.', '«Xud il-kōra li-Zēnab ʿand is-sabīl! Hiyya ʿarfa kull ḥāga.» Leve a bola até a Zeinab no sabil! Ela sabe de tudo.'],
             A2: ['خد الكورة واسأل ست زينب قدام السبيل! هي عارفة الولاد بيتجمعوا فين.', 'Leve a bola e pergunte à Sitt Zeinab em frente ao sabil! Ela sabe onde os meninos se reúnem.'],
-            B1: ['خد الكورة واطلع لست زينب قدام سبيل كتخدا! هي عارفة كل ركن في الشارع وحيدلوك الولاد فين.', 'Leve a bola e suba até a Sitt Zeinab em frente ao sabil de Katkhuda! Ela conhece cada canto da rua e vai dizer onde estão os meninos.'],
+            B1: ['خد الكورة واطلع لست زينب قدام سبيل كتخدا! هي عارفة كل ركن في الشارع وحتقولك الولاد فين.', 'Leve a bola e suba até a Sitt Zeinab em frente ao sabil de Katkhuda! Ela conhece cada canto da rua e vai dizer onde estão os meninos.'],
           }),
         ],
       },
@@ -97,8 +97,8 @@ function cenas(n: Level): Dialog {
         producoes: ['لقيت الكورة عند المحطة', 'الكورة من عند المحطة', 'جبت الكورة من المحطة', 'la2et el kora and el mahatta'],
         reply: [diz('omar', {
           A1: ['أيوه! الولاد سابوها معايا جنب محطة مصر.', '«Aywa! Il-wilād sabūha maʿāya gamb maḥaṭṭit maṣr.» Sim! Os meninos deixaram-na comigo perto da estação Masr.'],
-          A2: ['أيوه يا باشا! الولاد كانوا بيجروا جنب محطة مصر وسابوها معايا أمانة.', 'Sim, chefe! Os meninos estavam correndo perto da estação Masr e deixaram-na comigo de confiança.'],
-          B1: ['أيوه يا باشا! الولاد عدوا بيجروا من عند محطة مصر وقالوا لي أشيلها لحد ما يبدأوا اللعب.', 'Sim, chefe! Os meninos passaram correndo perto da estação Masr e me pediram para guardar até começarem o jogo.'],
+          A2: ['أيوه يا باشا! الولاد كانوا بيجروا جنب محطة مصر وسابوها معايا أمانة.', 'Sim, chefe! Os meninos estavam correndo perto da estação Masr e deixaram-na comigo para eu guardar.'],
+          B1: ['أيوه يا باشا! الولاد عدوا بيجروا من عند محطة مصر وقالوا لي أشيلها لحد ما يرجعوا ياخدوها.', 'Sim, chefe! Os meninos passaram correndo perto da estação Masr e me pediram para guardar até voltarem para buscá-la.'],
         })],
       },
     ],
@@ -114,9 +114,9 @@ function cenas(n: Level): Dialog {
         B1: ['أهلا يا حبيبي! إيه ده اللي معاك؟ دي كورة ولاد الحارة اللي عمر كان شايلها في سوق الصاغة!', 'Olá, meu querido! O que é isso com você? Essa é a bola dos meninos do bairro que o Omar estava guardando no Suq al-Sagha!'],
       }),
       diz('zeinab', {
-        A1: ['الولاد خلصوا لعب عند السبيل وراحوا عند هدى.', '«Il-wilād xallaṣu liʿb ʿand is-sabīl w-rāḥu ʿand Hoda.» Os meninos terminaram de jogar perto do sabil e foram para a Hoda.'],
-        A2: ['الولاد خلصوا لعب هنا عند السبيل، ودلوقتي رايحين عند هدى ياكلوا كشري.', 'Os meninos terminaram de jogar aqui perto do sabil, e agora estão indo à Hoda comer kushari.'],
-        B1: ['الولاد لعبوا شوية هنا عند السبيل، ودلوقتي اتجمعوا عند هدى عشان ياكلوا كشري بعد الكورة.', 'Os meninos jogaram um pouco aqui perto do sabil, e agora se reuniram na Hoda para comer kushari depois do futebol.'],
+        A1: ['الولاد حيروحوا لهدى بعد اللعب عند السبيل.', '«Il-wilād ḥayirūḥu li-Hoda baʿd il-liʿb ʿand is-sabīl.» Os meninos vão à Hoda depois de jogar perto do sabil.'],
+        A2: ['الولاد بعد ما يخلصوا لعب هنا عند السبيل حيروحوا لهدى ياكلوا كشري.', 'Depois que terminarem de jogar aqui perto do sabil, os meninos vão à Hoda comer kushari.'],
+        B1: ['الولاد دايما بيلعبوا هنا عند السبيل، وبعد ما يخلصوا بيتجمعوا عند هدى عشان ياكلوا كشري.', 'Os meninos costumam jogar aqui perto do sabil e, quando terminam, se reúnem na Hoda para comer kushari.'],
       }),
       // eco do fio paralelo `roshitta` (flag própria)
       diz('zeinab', {
@@ -165,7 +165,7 @@ function cenas(n: Level): Dialog {
             B1: ['امشي على طول ورا ناحية الجنوب في شارع المعز! ماتلفش يمين خالص، حتلاقي عربية الكشري بتاعة هدى على شمالك قدام قهوة عم سيد.', 'Ande reto de volta para o sul na rua al-Muizz! Não vire à direita de jeito nenhum, vai encontrar a barraca de kushari da Hoda à sua esquerda em frente à ahwa do ʿAmm Sayyid.'],
           }),
           diz('zeinab', {
-            A1: ['الولاد هناك بياكلوا كشري. شكرا يا حبيبي!', '«Il-wilād hināk biyaklu kušari. Šukran ya ḥabībi!» Os meninos estão lá comendo kushari. Obrigada, meu querido!'],
+            A1: ['الولاد حياكلوا كشري هناك. شكرا يا حبيبي!', '«Il-wilād ḥayāklu kušari hināk. Šukran ya ḥabībi!» Os meninos vão comer kushari lá. Obrigada, meu querido!'],
             A2: ['الولاد دايما بيتجمعوا هناك ياكلوا كشري بعد الكورة. شكرا يا حبيبي!', 'Os meninos sempre se reúnem lá para comer kushari depois do futebol. Obrigada, meu querido!'],
             B1: ['الولاد دايما بيتجمعوا عند هدى ياكلوا كشري بعد كل ماتش كورة. شكرا أوي يا حبيبي على تعبك!', 'Os meninos sempre se reúnem na Hoda para comer kushari depois de cada jogo de futebol. Muito obrigada, meu querido, pelo seu esforço!'],
           }),
@@ -234,7 +234,7 @@ function cenas(n: Level): Dialog {
           'أنا بحب الكورة أوي والكشري، بس مابشربش شاي',
           'الكورة والكشري حلوين أوي، ومابحبش الشاي',
           'بحب ألعب كورة وآكل كشري، وماليش في الشاي',
-          'bahibb el kora wel koshari w mabahibbish el shay',
+          'bahibb al3ab kora wakol koshari w malish fel shay',
         ],
         set: ['kora:hoda'],
         rewardOnce: 'kora:hoda:xp',
