@@ -1,7 +1,8 @@
-// Guia de Kyoto · rua do templo (#956, lote kyoto-guia-15): os 12 perfis preservados (haruto, tanaka, mei,
-// fumiko, kazuo, kosei, sakura, yuki, daiki, ren, aoi, sora) mais Sota, Naoko e Sato (15 de 18), 3 intenções
-// novas fiéis às cenas (licao-13/14/15, kara, omiyage, michi, genki), consultas em japonês/romaji/português
-// nos três níveis, encaminhamento honesto, não-invenção e não-regressão das consultas antigas. Sem navegador.
+// Guia de Kyoto · rua do templo (#971, lote kyoto-guia-18): os 15 perfis preservados (haruto, tanaka, mei,
+// fumiko, kazuo, kosei, sakura, yuki, daiki, ren, aoi, sora, sota, naoko, sato) mais Kenji, Yamada e Mika
+// (18 de 18), 3 intenções novas fiéis às cenas (licao-16/17/18, matsuri, aji, shiki, shigoto, genki),
+// consultas em japonês/romaji/português nos três níveis, encaminhamento honesto, não-invenção e
+// não-regressão das consultas antigas. Sem navegador.
 import { describe, expect, it } from 'vitest'
 import rawKyoto from '../content/data/conhecimento/kyoto.json' with { type: 'json' }
 import {
@@ -17,7 +18,7 @@ const kyoto = parseKnowledgeBase(rawKyoto)
 /** A base canônica mesclada (inclui Kyoto) — é o que o jogo e `conhecimento.test.ts` veem. */
 const base: KnowledgeBase = CANONICAL_KNOWLEDGE
 const intent = (id: string) => kyoto.intents.find(i => i.intentId === id)!
-const TODOS = ['aoi', 'daiki', 'fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'naoko', 'ren', 'sakura', 'sato', 'sora', 'sota', 'tanaka', 'yuki']
+const TODOS = ['aoi', 'daiki', 'fumiko', 'haruto', 'kazuo', 'kenji', 'kosei', 'mei', 'mika', 'naoko', 'ren', 'sakura', 'sato', 'sora', 'sota', 'tanaka', 'yamada', 'yuki']
 
 describe('Kyoto · base canônica do Guia (schema)', () => {
   it('cities.kyoto em japonês, com não-entendi, encaminhamento e recusa de interface em A1/A2/B1', () => {
@@ -37,7 +38,7 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
     expect(cityLangOf(base, 'kyoto')).toBe('ja')
   })
 
-  it('os 15 perfis (os 12 preservados + Sota, Naoko e Sato) com profissão, limites, lugar e voz A1/A2/B1', () => {
+  it('os 18 perfis (os 15 preservados + Kenji, Yamada e Mika) com profissão, limites, lugar e voz A1/A2/B1', () => {
     expect(Object.keys(kyoto.npcs).sort()).toEqual(TODOS)
     const intentIds = new Set(kyoto.intents.map(i => i.intentId))
     for (const n of Object.values(kyoto.npcs)) {
@@ -55,7 +56,7 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
         expect(n.intro[l].target.trim(), `${n.id}.${l}`).not.toBe('')
       }
     }
-    // os perfis adicionados nos lotes 9, 12 e 15 têm voz própria e ao menos 2 intenções conhecidas
+    // os perfis adicionados nos lotes 9, 12, 15 e 18 têm voz própria e ao menos 2 intenções conhecidas
     const proprio: Record<string, string> = {
       sakura: 'kyoto:cafe-sakura',
       yuki: 'kyoto:familia-yuki',
@@ -66,16 +67,19 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
       sota: 'kyoto:trens-sota',
       naoko: 'kyoto:placas-naoko',
       sato: 'kyoto:loja-sato',
+      kenji: 'kyoto:konbini-kenji',
+      yamada: 'kyoto:templo-yamada',
+      mika: 'kyoto:viagens-mika',
     }
     for (const [id, ownIntent] of Object.entries(proprio)) {
       expect(kyoto.npcs[id].knownIntents.length, id).toBeGreaterThanOrEqual(2)
       expect(intentIds.has(ownIntent), id).toBe(true)
     }
-    expect(Object.keys(kyoto.npcs)).toHaveLength(15)
+    expect(Object.keys(kyoto.npcs)).toHaveLength(18)
   })
 
-  it('knownIntents ↔ owners nas 16 intenções de Kyoto, com encaminhamento e destaque válidos', () => {
-    expect(kyoto.intents.length).toEqual(16)
+  it('knownIntents ↔ owners nas 19 intenções de Kyoto, com encaminhamento e destaque válidos', () => {
+    expect(kyoto.intents.length).toEqual(19)
     const ids = new Set<string>()
     for (const i of kyoto.intents) {
       expect(ids.has(i.intentId), i.intentId).toBe(false)
@@ -122,6 +126,7 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
       'kyoto:festival-sora',
       'kyoto:trens-sota',
       'kyoto:placas-naoko',
+      'kyoto:viagens-mika',
     ]) {
       const i = intent(id)
       expect(Object.keys(i.fact.data ?? {}).sort()).toEqual(['npcId', 'place'])
@@ -137,6 +142,9 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
     expect(intent('kyoto:trens-sota').owners).toEqual(['sota'])
     expect(intent('kyoto:placas-naoko').owners).toEqual(['naoko'])
     expect(intent('kyoto:loja-sato').owners).toEqual(['sato'])
+    expect(intent('kyoto:konbini-kenji').owners).toEqual(['kenji'])
+    expect(intent('kyoto:templo-yamada').owners).toEqual(['yamada'])
+    expect(intent('kyoto:viagens-mika').owners).toEqual(['mika'])
     // os novos dominam também uma intenção existente compatível (sem tocar no restante dela)
     expect(intent('kyoto:ajuda-costumes').owners).toContain('sakura')
     expect(intent('kyoto:chaya-tanaka').owners).toContain('yuki')
@@ -147,6 +155,9 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
     expect(intent('kyoto:estacao-viagem').owners).toContain('sota')
     expect(intent('kyoto:ajuda-costumes').owners).toContain('naoko')
     expect(intent('kyoto:oficina-haruto').owners).toContain('sato')
+    expect(intent('kyoto:ajuda-costumes').owners).toContain('kenji')
+    expect(intent('kyoto:templo-kosei').owners).toContain('yamada')
+    expect(intent('kyoto:estacao-viagem').owners).toContain('mika')
   })
 
   it('o Sato vende o formão por 600 ienes, igual à cena sato_kaimono (nunca outro valor)', () => {
@@ -157,6 +168,32 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
       const texto = `${i.fact.text[l].target} ${i.fact.text[l].pt}`
       expect(texto, l).toMatch(/600\s*(円|ienes)/)
       const semPreco = texto.replace(/600\s*(円|ienes)/g, '')
+      expect(semPreco, l).not.toMatch(/\d+\s*(円|ienes)/)
+    }
+  })
+
+  it('o Kenji vende no konbini: marmita 500, água 100, dango 200/meio 100, total 600 (nunca outro valor)', () => {
+    const i = intent('kyoto:konbini-kenji')
+    expect(Object.keys(i.fact.data ?? {}).sort()).toEqual(['dangoCents', 'dangoMeioCents', 'mizuCents', 'npcId', 'obentoCents', 'place', 'totalCents'])
+    expect(i.fact.data).toMatchObject({ obentoCents: 500, mizuCents: 100, dangoCents: 200, dangoMeioCents: 100, totalCents: 600, place: 'rua do templo', npcId: 'kenji' })
+    for (const l of LEVELS) {
+      const texto = `${i.fact.text[l].target} ${i.fact.text[l].pt}`
+      for (const v of [500, 200, 600]) expect(texto, `${l}/${v}`).toMatch(new RegExp(`${v}\\s*(円|ienes)`))
+      expect(texto, `${l}/100`).toMatch(/100\s*(円|ienes)/)
+      const semPreco = texto.replace(/(500|200|600|100)\s*(円|ienes)/g, '')
+      expect(semPreco, l).not.toMatch(/\d+\s*(円|ienes)/)
+    }
+  })
+
+  it('a entrada do templo com o Yamada: adulto 100 ienes, criança grátis (nunca outro valor)', () => {
+    const i = intent('kyoto:templo-yamada')
+    expect(Object.keys(i.fact.data ?? {}).sort()).toEqual(['kodomoCents', 'npcId', 'otonaCents', 'place'])
+    expect(i.fact.data).toMatchObject({ otonaCents: 100, kodomoCents: 0, place: 'お寺', npcId: 'yamada' })
+    for (const l of LEVELS) {
+      const texto = `${i.fact.text[l].target} ${i.fact.text[l].pt}`
+      expect(texto, l).toMatch(/100\s*(円|ienes)/)
+      expect(texto, l).toMatch(/無料|grátis|gratis/)
+      const semPreco = texto.replace(/100\s*(円|ienes)/g, '')
       expect(semPreco, l).not.toMatch(/\d+\s*(円|ienes)/)
     }
   })
@@ -260,6 +297,51 @@ describe('Kyoto · Guia responde em japonês, romaji e português, nos três ní
     ['sato no mise', 'kyoto:loja-sato'],
     ['nomi 600 en', 'kyoto:loja-sato'],
     ['ikkai nikai sangai', 'kyoto:loja-sato'],
+    // Kenji: konbini da Ninenzaka, marmita/água/dango com desconto, caixa (sacola, esquentar, hashi)
+    ['けんじさんのコンビニで、おべんとうはいくらですか？', 'kyoto:konbini-kenji'],
+    ['Quanto custa a marmita no konbini do Kenji?', 'kyoto:konbini-kenji'],
+    ['konbini do kenji', 'kyoto:konbini-kenji'],
+    ['marmita no konbini do kenji', 'kyoto:konbini-kenji'],
+    ['obento no konbini do kenji', 'kyoto:konbini-kenji'],
+    ['dango com desconto no konbini do kenji', 'kyoto:konbini-kenji'],
+    ['meio preco no konbini do kenji', 'kyoto:konbini-kenji'],
+    ['けんじ', 'kyoto:konbini-kenji'],
+    ['コンビニ', 'kyoto:konbini-kenji'],
+    ['おべんとう', 'kyoto:konbini-kenji'],
+    ['わりびき', 'kyoto:konbini-kenji'],
+    ['はんがく', 'kyoto:konbini-kenji'],
+    ['けんじのコンビニ', 'kyoto:konbini-kenji'],
+    ['obento wa ikura', 'kyoto:konbini-kenji'],
+    ['waribiki', 'kyoto:konbini-kenji'],
+    ['kenji no kombini', 'kyoto:konbini-kenji'],
+    // Yamada: zelador do templo, adulto 100 / criança grátis, folga de ontem e foto
+    ['やまださんの料金は、大人何円ですか？', 'kyoto:templo-yamada'],
+    ['Quanto paga um adulto para entrar no templo, segundo o Yamada-san?', 'kyoto:templo-yamada'],
+    ['yamada', 'kyoto:templo-yamada'],
+    ['zelador do templo yamada', 'kyoto:templo-yamada'],
+    ['entrada do templo com o yamada', 'kyoto:templo-yamada'],
+    ['ingresso do templo', 'kyoto:templo-yamada'],
+    ['crianca gratis no templo', 'kyoto:templo-yamada'],
+    ['やまだ', 'kyoto:templo-yamada'],
+    ['料金', 'kyoto:templo-yamada'],
+    ['お寺のやまだ', 'kyoto:templo-yamada'],
+    ['yamada no ryokin', 'kyoto:templo-yamada'],
+    ['otona hyaku en', 'kyoto:templo-yamada'],
+    ['kodomo muryo', 'kyoto:templo-yamada'],
+    // Mika: viagens,温泉, relato e planos de folga (sem preço)
+    ['みかさんの温泉への旅行はいつですか？', 'kyoto:viagens-mika'],
+    ['Quando a Mika vai viajar de novo para uma fonte termal?', 'kyoto:viagens-mika'],
+    ['mika', 'kyoto:viagens-mika'],
+    ['viagens da mika', 'kyoto:viagens-mika'],
+    ['fonte termal com a mika', 'kyoto:viagens-mika'],
+    ['onsen com a mika', 'kyoto:viagens-mika'],
+    ['relato de viagem da mika', 'kyoto:viagens-mika'],
+    ['planos de folga da mika', 'kyoto:viagens-mika'],
+    ['みか', 'kyoto:viagens-mika'],
+    ['温泉', 'kyoto:viagens-mika'],
+    ['みかの温泉', 'kyoto:viagens-mika'],
+    ['mika no onsen', 'kyoto:viagens-mika'],
+    ['mata onsen e ikitai desu', 'kyoto:viagens-mika'],
   ]
   it.each(casos)('"%s" → %s', (query, esperado) => {
     for (const level of LEVELS) {
@@ -314,7 +396,7 @@ describe('Kyoto · Guia responde em japonês, romaji e português, nos três ní
 })
 
 describe('Kyoto · perguntar a um morador (askNpc)', () => {
-  it('Sakura, Yūki, Daiki, Ren, Aoi, Sora, Sota, Naoko e Sato respondem o fato canônico no tom deles, sem contradizer o Guia', () => {
+  it('Sakura, Yūki, Daiki, Ren, Aoi, Sora, Sota, Naoko, Sato, Kenji, Yamada e Mika respondem o fato canônico no tom deles, sem contradizer o Guia', () => {
     const casos: [string, string, string][] = [
       ['sakura', 'O que a Sakura mostra no café dela?', 'kyoto:cafe-sakura'],
       ['sakura', 'さくらさんのコーヒーはどこですか？', 'kyoto:cafe-sakura'],
@@ -334,6 +416,12 @@ describe('Kyoto · perguntar a um morador (askNpc)', () => {
       ['naoko', 'なおこさん、トイレは駅の中にありますか？', 'kyoto:placas-naoko'],
       ['sato', 'Quanto custa o formão na loja do Sato-san?', 'kyoto:loja-sato'],
       ['sato', 'さとうさんの店で、のみはいくらですか？', 'kyoto:loja-sato'],
+      ['kenji', 'Quanto custa a marmita no konbini do Kenji?', 'kyoto:konbini-kenji'],
+      ['kenji', 'けんじさんのコンビニで、おべんとうはいくらですか？', 'kyoto:konbini-kenji'],
+      ['yamada', 'Quanto paga um adulto para entrar no templo, segundo o Yamada-san?', 'kyoto:templo-yamada'],
+      ['yamada', 'やまださんの料金は、大人何円ですか？', 'kyoto:templo-yamada'],
+      ['mika', 'Quando a Mika vai viajar de novo para uma fonte termal?', 'kyoto:viagens-mika'],
+      ['mika', 'みかさんの温泉への旅行はいつですか？', 'kyoto:viagens-mika'],
     ]
     for (const [npcId, query, esperado] of casos) for (const level of LEVELS) {
       const r = askNpc(base, 'kyoto', npcId, query, level)
@@ -403,10 +491,34 @@ describe('Kyoto · perguntar a um morador (askNpc)', () => {
     expect(rSato).toMatchObject({ matched: true, known: false, intentId: 'kyoto:festival-sora', referral: { npcId: 'sora', place: 'お寺' } })
     expect(rSato.reply.target.startsWith(kyoto.npcs.sato.dontKnowLine.B1.target)).toBe(true)
     expect(rSato.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'kyoto', npcId: 'sora', place: 'お寺' })
+    // Kenji não cuida da limpeza do templo: encaminha para o Kōsei
+    const rKenji = askNpc(base, 'kyoto', 'kenji', 'お寺のそうじはなんじですか', 'A2')
+    expect(rKenji).toMatchObject({ matched: true, known: false, intentId: 'kyoto:templo-kosei', referral: { npcId: 'kosei', place: 'お寺' } })
+    expect(rKenji.reply.target.startsWith(kyoto.npcs.kenji.dontKnowLine.A2.target)).toBe(true)
+    expect(rKenji.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'kyoto', npcId: 'kosei', place: 'お寺' })
+    // Yamada não vende dango: encaminha para a Tanaka-san
+    const rYamada = askNpc(base, 'kyoto', 'yamada', 'だんごはいくらですか', 'B1')
+    expect(rYamada).toMatchObject({ matched: true, known: false, intentId: 'kyoto:chaya-tanaka', referral: { npcId: 'tanaka', place: 'たなかの おちゃや' } })
+    expect(rYamada.reply.target.startsWith(kyoto.npcs.yamada.dontKnowLine.B1.target)).toBe(true)
+    expect(rYamada.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'kyoto', npcId: 'tanaka', place: 'たなかの おちゃや' })
+    // Mika não vende formão: encaminha para o Sato
+    const rMika = askNpc(base, 'kyoto', 'mika', 'さとうさんの店で、のみはいくらですか？', 'A2')
+    expect(rMika).toMatchObject({ matched: true, known: false, intentId: 'kyoto:loja-sato', referral: { npcId: 'sato', place: 'rua do templo' } })
+    expect(rMika.reply.target.startsWith(kyoto.npcs.mika.dontKnowLine.A2.target)).toBe(true)
+    expect(rMika.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'kyoto', npcId: 'sato', place: 'rua do templo' })
+    // Yamada sabe da limpeza do templo (dono secundário de kyoto:templo-kosei): responde o fato canônico
+    const rYamadaLimpeza = askNpc(base, 'kyoto', 'yamada', 'お寺のそうじはなんじですか', 'A2')
+    expect(rYamadaLimpeza).toMatchObject({ matched: true, known: true, intentId: 'kyoto:templo-kosei' })
+    // Kenji sabe pedir ajuda repetindo (dono secundário de kyoto:ajuda-costumes)
+    const rKenjiAjuda = askNpc(base, 'kyoto', 'kenji', '日本語で どうやって たすけを もとめますか？', 'A2')
+    expect(rKenjiAjuda).toMatchObject({ matched: true, known: true, intentId: 'kyoto:ajuda-costumes' })
+    // Mika sabe da estação e da viagem (dona secundária de kyoto:estacao-viagem)
+    const rMikaEstacao = askNpc(base, 'kyoto', 'mika', '京都駅は どこですか？ Freiburgへ どう いきますか？', 'B1')
+    expect(rMikaEstacao).toMatchObject({ matched: true, known: true, intentId: 'kyoto:estacao-viagem' })
   })
 
   it('pergunta absurda a um morador: matched false, 3 sugestões, sem diário', () => {
-    for (const id of ['sakura', 'ren', 'aoi', 'sora', 'sota', 'naoko', 'sato']) {
+    for (const id of ['sakura', 'ren', 'aoi', 'sora', 'sota', 'naoko', 'sato', 'kenji', 'yamada', 'mika']) {
       const r = askNpc(base, 'kyoto', id, 'Quanto custa um dragão?', 'A2')
       expect(r, id).toMatchObject({ matched: false, known: false })
       expect(r.suggestions, id).toHaveLength(3)
@@ -415,7 +527,7 @@ describe('Kyoto · perguntar a um morador (askNpc)', () => {
   })
 
   it('pergunta sobre a interface: o morador recusa dentro do universo; o Guia responde a ajuda', () => {
-    for (const id of ['daiki', 'ren', 'aoi', 'sora', 'sota', 'naoko', 'sato']) {
+    for (const id of ['daiki', 'ren', 'aoi', 'sora', 'sota', 'naoko', 'sato', 'kenji', 'yamada', 'mika']) {
       for (const level of LEVELS) {
         const r = askNpc(base, 'kyoto', id, 'Quais são os controles do teclado?', level)
         expect(r, `${id}/${level}`).toMatchObject({ matched: true, known: false, outOfUniverse: true })
