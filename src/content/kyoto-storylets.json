@@ -131,6 +131,73 @@
           "omiyage:aoi"
         ]
       }
+    },
+    {
+      "id": "ren-shigoto",
+      "npcId": "ren",
+      "title": "Imprevisto no trabalho",
+      "summary": "Avisar o Ren sobre o ventilador parado e perguntar como usar, pedir licença rápida ao Sora no templo e combinar com o Yamada-san para sair mais cedo por causa de um compromisso.",
+      "entryNode": "ren_shigoto",
+      "nodes": [
+        "sora_shigoto",
+        "yamada_shigoto"
+      ],
+      "interests": [
+        "trabalho",
+        "etiqueta",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-shigoto",
+      "conditions": {
+        "ifFlags": [
+          "ren:kanna",
+          "michi:ren"
+        ],
+        "notFlags": [
+          "shigoto:ren",
+          "shigoto:yamada"
+        ]
+      }
+    },
+    {
+      "id": "sakura-genki",
+      "npcId": "sakura",
+      "title": "Cuidar da saúde",
+      "summary": "Explicar sintomas leves à Sakura no café em frente ao templo, ler a bula do remédio com a Naoko na Ninenzaka e trocar conselhos e hábitos de saúde com a Mika.",
+      "entryNode": "sakura_genki",
+      "nodes": [
+        "naoko_genki",
+        "mika_genki"
+      ],
+      "interests": [
+        "saude",
+        "rotulo",
+        "cotidiano"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-genki",
+      "conditions": {
+        "ifFlags": [
+          "sakura:l02",
+          "kara:sakura"
+        ],
+        "notFlags": [
+          "genki:sakura",
+          "genki:mika"
+        ]
+      }
     }
   ]
 }

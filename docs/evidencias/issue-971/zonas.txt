@@ -1,0 +1,10 @@
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:kyoto
+
+dentro da zona cidade:kyoto (0 arquivos)
+
+classificação por arquivo (antes do commit):
+cidade:kyoto: src/content/data/conhecimento/kyoto.json, src/core/kyoto-conhecimento.test.ts
+motor: src/core/metas.test.ts (toque mínimo indispensável: Kyoto bateu guia 18/18 e o teste usava Kyoto como cidade incompleta)
+livre: docs/evidencias/issue-971/*
