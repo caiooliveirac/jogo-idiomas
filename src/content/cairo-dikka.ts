@@ -69,7 +69,7 @@ function cenas(n: Level): Dialog {
         producoes: [
           'الشنطة فوق الدكة يا هدى',
           'الشنطة على الدكة قدام القهوة',
-          'على الدكة جنب الكشري يا هدى',
+          'هي فوق الدكة جنب الكشري',
           'الشنطة فوق الدكة',
           'el shanta fo2 el dikka ya hoda',
         ],
@@ -147,7 +147,7 @@ function cenas(n: Level): Dialog {
         producoes: [
           'صباح الخير يا عمر، لقينا الشنطة على الدكة',
           'صباح الخير! الشنطة دي من عند هدى',
-          'صباح الخير يا عمر، عندي الشنطة',
+          'صباح الخير، الشنطة معايا من عند هدى',
           'صباح الخير، جبت الشنطة من عند هدى',
           'sabah el kheir ya omar gebt el shanta men 3and hoda',
         ],
@@ -228,11 +228,11 @@ function cenas(n: Level): Dialog {
         pt: por('«Mafīš muškila! Iš-šanṭa ʿala t-tarabēza fi l-ʾōḍa.» Sem problema! A bolsa está na mesa, na sala.', 'Sem problema! A bolsa está na mesa, na sala.', 'Sem problema! A bolsa está na mesa, na sala.'),
         ok: true,
         producoes: [
-          'مفيش مشكلة يا أميرة، الشنطة على الترابيزة',
+          'مفيش مشكلة، حطيت الشنطة على الترابيزة',
           'اتفضلي الشنطة، حطيتها على الترابيزة',
           'مفيش مشكلة، هي في الأوضة على الترابيزة',
-          'الشنطة على الترابيزة يا أميرة',
-          'el shanta 3ala el tarabeza ya amira',
+          'حطيت الشنطة جوه على الترابيزة',
+          '7atteit el shanta gowwa 3ala el tarabeza',
         ],
         set: ['dikka:amira'],
         rewardOnce: 'dikka:amira:xp',

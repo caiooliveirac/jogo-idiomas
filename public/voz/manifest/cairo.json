@@ -3001,23 +3001,23 @@
       "pt": "Sim, meu querido, muito antiga e bonita! As pessoas vêm vê-la todo dia."
     },
     {
-      "id": "omar-shdg9u",
-      "file": "omar-shdg9u.mp3",
+      "id": "omar-1jful6t",
+      "file": "omar-1jful6t.mp3",
       "voice": "omar",
       "scene": "A2 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "أهلا يا باشا! هدى بعتت لي خبر على الفانوس بتاع أميرة.",
+      "de": "أهلا يا باشا! هدى بعتت لي خبر عن الفانوس بتاع أميرة.",
       "pt": "Olá, chefe! A Hoda me mandou recado sobre a lanterna da Amira."
     },
     {
-      "id": "omar-1m6oc18",
-      "file": "omar-1m6oc18.mp3",
+      "id": "omar-ohqw34",
+      "file": "omar-ohqw34.mp3",
       "voice": "omar",
       "scene": "A2 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "التاكسي جاهز هنا في السوق. سلم وقولي حنروح فين!",
+      "de": "التاكسي جاهز هنا في السوق. سلم وقول لي حنروح فين!",
       "pt": "O táxi está pronto aqui no mercado. Cumprimente e me diga para onde vamos!"
     },
     {
@@ -4531,23 +4531,23 @@
       "pt": "Sim, meu querido, muito antiga dos tempos dos sultões, e linda! Gente de todo canto vem vê-la todo dia."
     },
     {
-      "id": "omar-wj3v1",
-      "file": "omar-wj3v1.mp3",
+      "id": "omar-rtdjng",
+      "file": "omar-rtdjng.mp3",
       "voice": "omar",
       "scene": "B1 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "أهلا يا باشا! هدى بتاعة الكشري بعتت لي خبر على الفانوس الكبير اللي أميرة عملته.",
+      "de": "أهلا يا باشا! هدى بتاعة الكشري بعتت لي خبر عن الفانوس الكبير اللي أميرة عملته.",
       "pt": "Olá, chefe! A Hoda do kushari me mandou recado sobre a lanterna grande que a Amira fez."
     },
     {
-      "id": "omar-nzxash",
-      "file": "omar-nzxash.mp3",
+      "id": "omar-r9xm8t",
+      "file": "omar-r9xm8t.mp3",
       "voice": "omar",
       "scene": "B1 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "التاكسي جاهز هنا في أول سوق الصاغة. سلم الأول يا باشا وقولي حنروح فين بالفانوس!",
+      "de": "التاكسي جاهز هنا في أول سوق الصاغة. سلم الأول يا باشا وقول لي حنروح فين بالفانوس!",
       "pt": "O táxi está pronto aqui no começo do Suq al-Sagha. Cumprimente primeiro, chefe, e me diga para onde vamos com a lanterna!"
     },
     {

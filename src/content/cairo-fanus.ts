@@ -66,11 +66,11 @@ function cenas(n: Level): Dialog {
         pt: por('«Ġāli ʾawi! Āxir kalām mīt ginēh.» Caro demais! Preço final cem libras.', 'Caro demais! Preço final cem libras.', 'Caro demais! Preço final cem libras.'),
         ok: true,
         producoes: [
-          'غالي أوي يا أميرة، مية جنيه',
+          'غالي أوي يا أميرة، ينفع مية جنيه؟',
           'مية جنيه آخر كلام',
-          'آخر كلام مية جنيه لو سمحتي',
+          'ممكن أدفع مية جنيه بس، لو سمحتي؟',
           'غالي أوي، مية جنيه بس',
-          'ghali awi ya amira mit gineh bas',
+          'momken mit gineh ya amira',
         ],
         set: ['fanus:amira'],
         rewardOnce: 'fanus:amira:xp',
@@ -150,9 +150,9 @@ function cenas(n: Level): Dialog {
         ok: true,
         producoes: [
           'فين الجامع؟ جنب القهوة؟',
-          'فين جامع قلاوون يا هدى',
+          'ممكن تدليني على جامع قلاوون؟',
           'الجامع قدام القهوة ولا جنبها',
-          'fein game3 qalawun ya hoda',
+          'momken tedellini 3ala game3 qalawun',
         ],
         set: ['fanus:hoda'],
         rewardOnce: 'fanus:hoda:xp',
@@ -192,13 +192,13 @@ function cenas(n: Level): Dialog {
     lines: [
       diz('omar', {
         A1: ['أهلا يا باشا! هدى قالت لي على الفانوس.', '«Ahlan ya bāša! Hoda ʾālit li ʿala l-fānūs.» Olá, chefe! A Hoda me contou sobre a lanterna.'],
-        A2: ['أهلا يا باشا! هدى بعتت لي خبر على الفانوس بتاع أميرة.', 'Olá, chefe! A Hoda me mandou recado sobre a lanterna da Amira.'],
-        B1: ['أهلا يا باشا! هدى بتاعة الكشري بعتت لي خبر على الفانوس الكبير اللي أميرة عملته.', 'Olá, chefe! A Hoda do kushari me mandou recado sobre a lanterna grande que a Amira fez.'],
+        A2: ['أهلا يا باشا! هدى بعتت لي خبر عن الفانوس بتاع أميرة.', 'Olá, chefe! A Hoda me mandou recado sobre a lanterna da Amira.'],
+        B1: ['أهلا يا باشا! هدى بتاعة الكشري بعتت لي خبر عن الفانوس الكبير اللي أميرة عملته.', 'Olá, chefe! A Hoda do kushari me mandou recado sobre a lanterna grande que a Amira fez.'],
       }),
       diz('omar', {
         A1: ['التاكسي جاهز. حنروح فين؟', '«It-taksi gāhiz. Ḥanrūḥ fēn?» O táxi está pronto. Para onde vamos?'],
-        A2: ['التاكسي جاهز هنا في السوق. سلم وقولي حنروح فين!', 'O táxi está pronto aqui no mercado. Cumprimente e me diga para onde vamos!'],
-        B1: ['التاكسي جاهز هنا في أول سوق الصاغة. سلم الأول يا باشا وقولي حنروح فين بالفانوس!', 'O táxi está pronto aqui no começo do Suq al-Sagha. Cumprimente primeiro, chefe, e me diga para onde vamos com a lanterna!'],
+        A2: ['التاكسي جاهز هنا في السوق. سلم وقول لي حنروح فين!', 'O táxi está pronto aqui no mercado. Cumprimente e me diga para onde vamos!'],
+        B1: ['التاكسي جاهز هنا في أول سوق الصاغة. سلم الأول يا باشا وقول لي حنروح فين بالفانوس!', 'O táxi está pronto aqui no começo do Suq al-Sagha. Cumprimente primeiro, chefe, e me diga para onde vamos com a lanterna!'],
       }),
       // eco do fio paralelo `dikka` (flag própria)
       diz('omar', {
@@ -233,8 +233,8 @@ function cenas(n: Level): Dialog {
         producoes: [
           'السلام عليكم يا عمر، عايز أروح جامع قلاوون',
           'السلام عليكم! عايزة أروح الجامع',
-          'عايز أروح جامع قلاوون',
-          'ayez arooh game3 qalawun',
+          'السلام عليكم يا باشا، ممكن توديني جامع قلاوون؟',
+          'salam aleikom ya basha momken tewaddini game3 qalawun',
         ],
         set: ['fanus:omar'],
         rewardOnce: 'fanus:omar:xp',

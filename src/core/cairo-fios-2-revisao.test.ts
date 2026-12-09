@@ -88,7 +88,17 @@ describe.each(LEVELS)('Cairo revisão %s', level => {
     expect(sayFree(g, c.de)).toBe(c)
     expect(g.state.evidence.at(-1)?.producaoPropria).toBe(false)
     const texto = [...d.lines, ...d.choices, ...errada.reply ?? []]
-    for (const p of c.producoes ?? []) expect(texto.some(t => answerKey(t.de, 'arz').includes(answerKey(p, 'arz'))), p).toBe(false)
+    // Acrescentar apenas o vocativo ou a cortesia ao trecho mostrado não basta.
+    const semCortesia = (t: string) => answerKey(t, 'arz')
+      .replace(/(?:^| )يا (?:اميره|هدى|عمر|باشا)(?= |$)/gu, ' ')
+      .replace(/(?:^| )لو سمحت(?:ي)?(?= |$)/gu, ' ').replace(/ +/g, ' ').trim()
+    for (const p of c.producoes ?? []) {
+      expect(texto.some(t => answerKey(t.de, 'arz').includes(answerKey(p, 'arz'))), p).toBe(false)
+      if (/\p{Script=Arabic}/u.test(p)) {
+        const frase = semCortesia(p)
+        expect([c, ...errada.reply ?? []].some(t => semCortesia(t.de).includes(frase)), p).toBe(false)
+      }
+    }
   })
   it.each(casos)('%s: eco exclusivo e glosas', (node, id, _flags, eco) => {
     const d = cairo.dialog[level][node]
