@@ -1,0 +1,29 @@
+# #791 — sonda do comportamento (tsx, antes dos testes definitivos)
+
+SELL? npc=tanaka entrada=だんごをください => acao=oferecer_item item=dango sentido=pediu dango
+  acharItens=["ja.can.pedir-comida","ja.gram.onegaishimasu-kudasai","ja.lex.だんご"]
+SELL? npc=tanaka entrada=だんごください => acao=oferecer_item item=dango
+  acharItens=["ja.gram.onegaishimasu-kudasai","ja.lex.だんご"]
+SELL? npc=tanaka entrada=だんご、おねがいします => acao=oferecer_item item=dango
+  acharItens=["ja.can.pedir-comida","ja.gram.onegaishimasu-kudasai","ja.lex.おねがいします","ja.lex.だんご"]
+SELL? npc=tanaka entrada=団子をお願いします => acao=oferecer_item item=dango
+  acharItens=["ja.can.pedir-comida","ja.gram.onegaishimasu-kudasai","ja.lex.だんご"]
+SELL? npc=tanaka entrada=だんごにします => acao=oferecer_item item=dango
+  acharItens=["ja.can.escolher-prato","ja.gram.ni-shimasu","ja.lex.だんご"]
+SELL? npc=tanaka entrada=だんごをひとつください => acao=oferecer_item item=dango
+SELL? npc=tanaka entrada=だんごをください、ありがとう => acao=oferecer_item item=dango
+SELL? npc=tanaka entrada=dango o kudasai => acao=oferecer_item item=dango
+SELL? npc=tanaka entrada=dango onegai shimasu => acao=oferecer_item item=dango
+SELL? npc=tanaka entrada=dango ni shimasu => acao=oferecer_item item=dango
+
+REF? npc=tanaka entrada=だんごはなんですか？ => acao=nenhuma fala=だんごです。
+REF? npc=tanaka entrada=だんご？ => acao=nenhuma fala=だんごです。
+REF? npc=tanaka entrada=だんごを食べないでください => acao=nenhuma fala=だんごです。
+REF? npc=tanaka entrada=quero um bolinho de arroz => acao=nenhuma fala=だんごです。
+OTHERS haruto/mei/fumiko/kazuo/kosei だんごをください => acao=nenhuma (5 moradores)
+
+TURNO-LOCAL tanaka (10 formas) => venda={"item":"dango","preco":200,"pt":"dango"} (10/10)
+TURNO-API tanaka (10 formas, modelo propõe) => venda={"item":"dango","preco":200,"pt":"dango"} (10/10)
+TURNO-LOCAL-REF tanaka (4 formas) => venda=null (4/4)
+TURNO-API-POOR (dinheiro 100, modelo propõe) => venda=null
+TURNO-LOCAL-POOR (dinheiro 100) => venda=null

@@ -1,6 +1,6 @@
 // #615: base versionada mundo × interface, destaques do Guia no núcleo e casamento nas 5 línguas do jogo.
 import { describe, expect, it } from 'vitest'
-import rawBase from '../content/data/conhecimento.json'
+import { BASE_CONHECIMENTO as rawBase } from './conhecimento-partes.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'

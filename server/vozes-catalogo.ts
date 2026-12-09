@@ -5,7 +5,8 @@
 //   - public/voz/manifest/_base.json (vozes dos clipes roteirizados já pagos: hug, yilmaz, lena, passant, kind);
 //   - acervo/legado-idiomas/voz/vozes-candidatas.json (creative_list_voices do jogo antigo, 03–04/12/2026);
 //   - acervo/legado-idiomas/manifesto.json (voice_id dos mp3 pagos do jogo antigo);
-//   - server/vozes.ts (vozes de Dublin selecionadas via creative_list_voices, 08/12/2026).
+//   - server/vozes.ts (vozes de Dublin selecionadas via creative_list_voices, 08/12/2026, e as francesas de
+//     Strasbourg escolhidas pelos rótulos da biblioteca em 07/12/2026).
 // Nada foi ouvido nem conferido ao vivo na API ao montar este arquivo (sem chave no ambiente de 07/12/2026):
 // verificadaV4Turbo e ouvidaHumano começam false. `node scripts/vozes-conversa.mjs --auditar` confere na API
 // e `--amostras` gera as amostras de audição (fora de public/voz/).
@@ -89,6 +90,8 @@ const V = {
   emilie: { voiceId: 'd3AXX0BlgJHYFCuH9X88', nome: 'Emilie', genero: 'f', faixaEtaria: 'maduro', idiomaOriginal: 'fr', sotaque: 'francês (França, não conferido)', fonte: `${CAND} fr.cast ("meia-idade, quente", claire-roux no jogo antigo)` },
   anais: { voiceId: '5OnMHwgTFgvPVwE8jP6B', nome: 'Anaïs', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'fr', sotaque: 'francês (França)', fonte: `${CAND} fr.candidates ("Middle aged French female voice") · ${MANI} (mme-laurent)` },
   antoine: { voiceId: 'nbiTBaMRdSobTQJDzIWm', nome: 'Antoine', genero: 'm', faixaEtaria: 'adulto', idiomaOriginal: 'fr', sotaque: 'francês (França, não conferido)', fonte: `${CAND} fr.candidates ("male adult voice, composed and formal") · ${MANI} (theo-laurent)` },
+  emilieConseillere: { voiceId: 'fBpCO0Kf0krKLYGOu65w', nome: 'Émilie - conseillère service client', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'fr', sotaque: 'francês (França, não conferido)', fonte: `${VOZES_SRV} (strasbourg.lucie)` },
+  davidNarrateur: { voiceId: 'fEtpdogpDkBrq53KdupV', nome: 'David - Professional Narrator', genero: 'm', faixaEtaria: 'maduro', idiomaOriginal: 'fr', sotaque: 'francês (França, não conferido)', fonte: `${VOZES_SRV} (strasbourg.bastien, "narrador de uns 50 anos")` },
   // Japonês
   otani: { voiceId: '3JDquces8E8bkmvbh6Bc', nome: 'Otani', genero: 'm', faixaEtaria: 'adulto', idiomaOriginal: 'ja', sotaque: 'japonês (padrão, não conferido)', fonte: `${CAND} ja.candidates ("Japanese narrative voice")` },
   sakura: { voiceId: 'RBnMinrYKeccY3vaUxlZ', nome: 'Sakura Suzuki', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'ja', sotaque: 'japonês (padrão, não conferido)', fonte: `${CAND} ja.candidates ("Japanese woman podcasts")` },
@@ -217,6 +220,35 @@ export const CATALOGO_VOZES: Record<string, Record<string, RegistroVozNpc>> = {
       candidatas: [c(V.antoine, 'Única voz masculina francesa no repositório; "adult, composed and formal" — soa mais novo que um professor aposentado.')],
       status: 'pendente_sotaque_local', pendencia: 'Falta voz masculina francesa (França) mais velha; buscar no --auditar (language=fr, gender=male, age=old).',
       notas: 'Coerente em gênero e idioma, mas não em idade.' }),
+    // Odile, Colette e Étienne (#625): moradores novos da conversa livre. Seis moradores, três vozes femininas e duas
+    // masculinas francesas com procedência: dividir é inevitável e fica marcado como pendente (nada de dividir em silêncio).
+    odile: reg({ cidade: 'strasbourg', npc: 'odile', nomeNpc: 'Odile', lang: 'fr', personaAlvo: 'mulher madura, farmacêutica há vinte anos atrás da Maison Kammerzell, calma e direta',
+      fraseTeste: 'Bonjour. Vous avez mal à la tête ? Prenez ce médicament avec de l’eau. La pharmacie est derrière la Maison Kammerzell, près de la Place de la Cathédrale.',
+      fraseTestePt: 'Bom dia. Está com dor de cabeça? Tome este remédio com água. A farmácia fica atrás da Maison Kammerzell, perto da Place de la Cathédrale.',
+      candidatas: [
+        c(V.anais, '"Middle aged French female voice": coerente com vinte anos de balcão; é a escolha de server/vozes.ts, mas aqui divide a voz principal com a Lucie.'),
+        c(V.emilieConseillere, 'Alternativa distinta das vozes principais da cidade neste catálogo; idade e sotaque não conferidos.'),
+      ],
+      status: 'pendente_sotaque_local', pendencia: 'Divide a voz principal (Anaïs) com a Lucie: falta voz feminina francesa (França) madura própria; buscar ao vivo em /v1/shared-voices?language=fr&gender=female&age=middle_aged e ouvir.',
+      notas: 'Trata por vous sempre.' }),
+    colette: reg({ cidade: 'strasbourg', npc: 'colette', nomeNpc: 'Colette', lang: 'fr', personaAlvo: 'mulher adulta, feirante de frutas da Alsácia na rua do chevet, simpática e falante',
+      fraseTeste: 'Bonjour ! Vous voulez un kilo de pommes ? Elles viennent des villages d’Alsace, juste à côté de la Cathédrale.',
+      fraseTestePt: 'Bom dia! Vai querer um quilo de maçãs? Elas vêm dos vilarejos da Alsácia, aqui do lado da catedral.',
+      candidatas: [
+        c(V.emilieConseillere, 'Francesa distinta de Roux, Lucie e Odile neste catálogo; idade e sotaque não conferidos.'),
+        c(V.emilie, 'Alternativa "meia-idade, quente" (já é a da Madame Roux; só se a Émilie não servir).'),
+      ],
+      status: 'candidata_inicial',
+      notas: 'server/vozes.ts (#777) usa Jeanne Mance para a Colette; aqui ela fica fora por ser franco-canadense (VOZES_EVITADAS). Trata por vous sempre.' }),
+    etienne: reg({ cidade: 'strasbourg', npc: 'etienne', nomeNpc: 'Étienne', lang: 'fr', personaAlvo: 'rapaz jovem, estudante de história vindo de Colmar, sociável e contador de histórias',
+      fraseTeste: 'Salut ! Moi, je viens de Colmar et j’étudie l’histoire à Strasbourg. Et toi, tu viens d’où ?',
+      fraseTestePt: 'Oi! Eu venho de Colmar e estudo história em Estrasburgo. E você, vem de onde?',
+      candidatas: [
+        c(V.antoine, '"male adult voice, composed and formal": a masculina francesa do repositório que soa mais nova; é a escolha de server/vozes.ts, mas aqui divide a voz principal com o Bastien.'),
+        c(V.davidNarrateur, 'Alternativa distinta do Bastien neste catálogo, porém narrador de uns 50 anos: velha demais para um estudante.'),
+      ],
+      status: 'pendente_sotaque_local', pendencia: 'Divide a voz principal (Antoine) com o Bastien: falta voz masculina francesa (França) jovem própria; buscar ao vivo em /v1/shared-voices?language=fr&gender=male&age=young e ouvir.',
+      notas: 'Trata por tu sempre.' }),
   },
   kyoto: {
     haruto: reg({ cidade: 'kyoto', npc: 'haruto', nomeNpc: 'Haruto', lang: 'ja', personaAlvo: 'homem 46 anos, carpinteiro de templos, firme e paciente',

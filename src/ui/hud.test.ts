@@ -55,7 +55,7 @@ describe('diálogo (renderDialogHtml) nos 3 níveis', () => {
     expect(html).toContain('data-vocab="das Boot"')
     expect(html).toContain('aria-label="Consultar vocabulário:')
     expect(html).toContain('<span class="pt">Meu barco! Meu barco!</span>')
-    expect(html).not.toContain('class="glosa"')
+    expect(html).not.toContain('class="glosa')
   })
 
   it('B1: palavras do lexicon (Schiffle, links) são tocáveis e glosa começa oculta', () => {
@@ -63,7 +63,7 @@ describe('diálogo (renderDialogHtml) nos 3 níveis', () => {
     const html = renderDialogHtml(g)
     expect(html).toContain('data-vocab="das Boot"')
     expect(html).toContain('data-vocab="links"')
-    expect(html).toContain('class="glosa"')
+    expect(html).toContain('class="glosa alvo-toque"')
     expect(html).toContain('<span class="pt" hidden>')
   })
 
@@ -646,6 +646,8 @@ describe('tela inicial e HUD portáteis: Strasbourg e cidade sintética sem camp
     style: Record<string, string> = {}
     children: ElementStub[] = []
     dataset: Record<string, string> = {}
+    classes = new Set<string>()
+    classList = { toggle: (c: string, force?: boolean) => { if (force === undefined) { if (this.classes.has(c)) this.classes.delete(c); else this.classes.add(c) } else if (force) this.classes.add(c); else this.classes.delete(c) } }
     onclick: (() => void) | null = null
     appendChild(child: ElementStub) { this.children.push(child) }
     querySelector() { return null }
@@ -720,6 +722,65 @@ describe('tela inicial e HUD portáteis: Strasbourg e cidade sintética sem camp
       expect(get('#fim').innerHTML).toContain('Você ganhou a corrida de barquinhos!')
     } finally { vi.unstubAllGlobals() }
   })
+
+  it('concluir desafio emite aviso de novidade sem reabrir evidência automaticamente (#743)', () => {
+    const get = montarDom()
+    try {
+      const shownEvidence: string[] = []
+      const notices: string[] = []
+      let persisted = 0
+      const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000, convite: true }, rpg)
+      const hud = createHud({ current: g }, () => ({}), {
+        choiceReasons: new Map(),
+        bot: false,
+        isBlocked: () => false,
+        onPersist: () => { persisted++ },
+        onOpenVocab() {},
+        onShowEvidence: cid => { shownEvidence.push(cid) },
+        onMissionNotice: cid => { notices.push(cid) },
+      })
+      hud.syncInitialChallenges(g)
+      hud.update(g, view)
+      expect(notices).toEqual([])
+      expect(shownEvidence).toEqual([])
+
+      // Concluir desafio da padaria: persiste e sinaliza selo de novidade, sem abrir painel sozinho
+      g.state.flags.push('padaria')
+      hud.update(g, view)
+      expect(persisted).toBe(1)
+      expect(notices).toEqual(['freiburg-padaria-pedido'])
+      expect(shownEvidence).toEqual([])
+
+      // Novo frame não duplica a notificação
+      hud.update(g, view)
+      expect(notices).toEqual(['freiburg-padaria-pedido'])
+
+      // Convite de conversa livre mostra botão 💬 e aceita só no toque
+      g.state.convite = { quem: 'nico', node: '', flags: [], livre: true }
+      hud.update(g, view)
+      expect(get('#acao').hidden).toBe(false)
+      expect(get('#acao').textContent).toBe('💬 Nico')
+      get('#acao').onclick?.()
+      expect(g.state.conviteLivreAceito).toBe('nico')
+      expect(g.state.convite).toBeNull()
+
+      // Modo robô (?bot=1): persiste sem disparar aviso de novidade
+      const botNotices: string[] = []
+      const gBot = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+      const hudBot = createHud({ current: gBot }, () => ({}), {
+        choiceReasons: new Map(),
+        bot: true,
+        isBlocked: () => false,
+        onPersist() {},
+        onOpenVocab() {},
+        onMissionNotice: cid => { botNotices.push(cid) },
+      })
+      hudBot.syncInitialChallenges(gBot)
+      gBot.state.flags.push('padaria')
+      hudBot.update(gBot, view)
+      expect(botNotices).toEqual([])
+    } finally { vi.unstubAllGlobals() }
+  })
 })
 
 describe('direção do texto-alvo', () => {
@@ -790,6 +851,244 @@ describe('rótulos/placas do mundo (#rotulos): RTL só na placa em árabe', () =
     atualizarRotulo(el, 'سبيل', 'rotulo', 'arz')
     atualizarRotulo(el, 'سبيل', 'rotulo', 'arz')
     expect(el.writes).toBe(1)
+  })
+})
+
+describe('cena #dialogo numa tela só: barra única, sub-painel exclusivo, alvo-toque e visualViewport (#752)', () => {
+  const openSubpanels = (html: string) =>
+    [...html.matchAll(/<div class="dialogo-gaveta[^"]*" data-subpainel="([^"]+)"([^>]*)>/g)]
+      .filter(m => !/\bhidden\b/.test(m[2]))
+      .map(m => m[1])
+
+  const countInputs = (html: string) => (html.match(/<input\b/g) ?? []).length
+  const countMics = (html: string) => (html.match(/>🎤<\/button>/g) ?? []).length
+
+  it('mantém no máximo 1 campo de texto, 1 botão 🎤 e <= 1 sub-painel aberto em todos os estados', () => {
+    const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 2000 }, rpg)
+    setJob(g.state.hero, 'mercador', rpg)
+    g.state.player = { ...freiburg.npcs.find(n => n.id === 'lukas')!.at }
+    step(g, 0.1)
+
+    // Estado inicial: todos os sub-painéis fechados, 1 input e 1 mic
+    const inicial = renderDialogHtml(g)
+    expect(openSubpanels(inicial)).toEqual([])
+    expect(countInputs(inicial)).toBe(1)
+    expect(countMics(inicial)).toBe(1)
+    expect(inicial).toContain('class="dialogo-corpo"')
+    expect(inicial).toContain('class="dialogo-barra"')
+    expect(inicial).toContain('data-dialogo-mais')
+
+    // Abrir cada sub-painel fecha o anterior e nunca duplica input ou 🎤
+    for (const sp of ['palavras', 'profissao', 'perguntar'] as const) {
+      const html = renderDialogHtml(g, undefined, { subpainel: sp })
+      expect(openSubpanels(html)).toEqual([sp])
+      expect(countInputs(html)).toBe(1)
+      expect(countMics(html)).toBe(1)
+    }
+
+    // No modo perguntar, a barra principal dá lugar ao botão de voltar à resposta
+    const askHtml = renderDialogHtml(g, undefined, { subpainel: 'perguntar' })
+    expect(askHtml).not.toContain('<form class="livre">')
+    expect(askHtml).toContain('data-fechar-subpainel')
+    expect(askHtml).toContain('data-npc-ask-form')
+  })
+
+  it('marca todos os controles interativos da cena com .alvo-toque (>= 44px)', () => {
+    const g = openLena('B1')
+    const html = renderDialogHtml(g)
+    const buttons = [...html.matchAll(/<button\b([^>]*)>/g)].map(m => m[1])
+    expect(buttons.length).toBeGreaterThanOrEqual(8)
+    for (const attrs of buttons) {
+      expect(attrs, `<button${attrs}> deve ter .alvo-toque`).toMatch(/class="[^"]*\balvo-toque\b/)
+    }
+    expect(html).toContain('data-h="repeat"')
+    expect(html).toContain('data-h="slow"')
+    expect(html).toContain('class="dialogo-fechar alvo-toque"')
+    expect(html).toContain('class="mic alvo-toque"')
+    expect(html).toContain('class="enviar alvo-toque"')
+    expect(html).toContain('class="dialogo-mais alvo-toque"')
+    expect(html).toContain('class="glosa alvo-toque"')
+  })
+
+  it('exibe a ponte em português com tradução visível em B1 sem precisar de 2 erros', () => {
+    const g = newGame(freiburg, freiburgMapa, 'B1', { now: 1000 }, rpg)
+    g.state.player = { ...freiburgMapa.anchors.hug }
+    step(g, 0.1)
+    expect(sayFree(g, 'como eu peço algo doce?', 'escrita')).toBeNull()
+    const html = renderDialogHtml(g)
+    expect(html).toContain('class="ajuda ponte-pt"')
+    expect(html).not.toContain('<span class="pt" hidden>')
+    expect(html).toContain('<span class="pt">')
+    expect(html).not.toContain('Wie bitte')
+  })
+
+  it('atualiza --vv-altura via visualViewport e não rouba foco automaticamente ao abrir #dialogo', () => {
+    let focusedCount = 0
+    let scrolledCount = 0
+    const listeners = new Map<string, () => void>()
+    const setProps: Record<string, string> = {}
+    const inputStub = {
+      value: '',
+      focus() { focusedCount++ },
+      scrollIntoView() { scrolledCount++ },
+      addEventListener() {},
+    }
+    const micStub = { hidden: false, classList: { add() {}, remove() {} }, onclick: null as (() => void) | null }
+    const formStub = {
+      onsubmit: null as ((e: { preventDefault(): void }) => void) | null,
+      querySelector(sel: string) { return sel === 'input' ? inputStub : sel === '.mic' ? micStub : null },
+    }
+    const dialogStub = {
+      hidden: true,
+      inert: false,
+      innerHTML: '',
+      style: { setProperty(k: string, v: string) { setProps[k] = v } },
+      contains(el: unknown) { return el === inputStub },
+      querySelector(sel: string) { return sel === 'form.livre' ? formStub : null },
+      querySelectorAll() { return [] },
+    }
+    const elements = new Map<string, unknown>([['#dialogo', dialogStub]])
+    const get = (sel: string) => {
+      if (!elements.has(sel)) {
+        elements.set(sel, {
+          hidden: false, textContent: '', innerHTML: '', dataset: {}, style: {},
+          classList: { toggle() {} }, onclick: null, appendChild() {}, querySelector() { return null }, querySelectorAll() { return [] },
+        })
+      }
+      return elements.get(sel)
+    }
+    const vv = {
+      height: 520,
+      offsetTop: 0,
+      addEventListener(ev: string, fn: () => void) { listeners.set(ev, fn) },
+    }
+    vi.stubGlobal('visualViewport', vv)
+    vi.stubGlobal('window', { innerHeight: 844 })
+    vi.stubGlobal('document', { querySelector: get, createElement: () => get('tmp'), activeElement: null as unknown })
+    try {
+      const g = openLena('A1')
+      const hud = createHud({ current: g }, () => ({}), {
+        choiceReasons: new Map(), bot: true, isBlocked: () => false, onPersist() {}, onOpenVocab() {},
+      })
+      const view = { project: () => ({ x: 0, y: 0, visible: true }) } as unknown as View
+      hud.update(g, view)
+      expect(dialogStub.hidden).toBe(false)
+      expect(setProps['--vv-altura']).toBe('520px')
+      expect(setProps['--vv-fundo']).toBe('324px')
+      // Nunca rouba foco ao abrir a cena
+      expect(focusedCount).toBe(0)
+      // Quando o teclado virtual abre com o campo focado pelo jogador, recalcula --vv-altura e mantém campo visível
+      ;(globalThis.document as unknown as { activeElement: unknown }).activeElement = inputStub
+      vv.height = 410
+      listeners.get('resize')?.()
+      expect(setProps['--vv-altura']).toBe('410px')
+      expect(setProps['--vv-fundo']).toBe('434px')
+      expect(scrolledCount).toBe(1)
+      vv.offsetTop = 80
+      listeners.get('scroll')?.()
+      expect(setProps['--vv-fundo']).toBe('354px')
+      expect(scrolledCount).toBe(2)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('createHud: abrir um sub-painel pelo botão 💡/abas fecha o anterior e voltar devolve a barra principal', () => {
+    let htmlAtual = ''
+    const handlers = new Map<string, () => void>()
+    const dialogStub = {
+      hidden: true,
+      inert: false,
+      style: { setProperty() {} },
+      get innerHTML() { return htmlAtual },
+      set innerHTML(v: string) {
+        htmlAtual = v
+        handlers.clear()
+      },
+      querySelector(sel: string) {
+        if (sel === '[data-dialogo-mais]') {
+          return { set onclick(fn: () => void) { handlers.set('mais', fn) } }
+        }
+        if (sel === '[data-subpainel]:not([hidden])') {
+          return openSubpanels(htmlAtual).length ? {} : null
+        }
+        if (sel === '[data-abrir-subpainel]') {
+          const m = /data-abrir-subpainel="([^"]+)"/.exec(htmlAtual)
+          return m ? { dataset: { abrirSubpainel: m[1] } } : null
+        }
+        return null
+      },
+      querySelectorAll(sel: string) {
+        if (sel === '[data-abrir-subpainel]') {
+          return [...htmlAtual.matchAll(/data-abrir-subpainel="([^"]+)"/g)].map(m => ({
+            dataset: { abrirSubpainel: m[1] },
+            set onclick(fn: () => void) { handlers.set(`aba:${m[1]}`, fn) },
+          }))
+        }
+        if (sel === '[data-fechar-subpainel]') {
+          return htmlAtual.includes('data-fechar-subpainel')
+            ? [{ set onclick(fn: () => void) { handlers.set('voltar', fn) } }]
+            : []
+        }
+        return []
+      },
+    }
+    const elements = new Map<string, unknown>([['#dialogo', dialogStub]])
+    const get = (sel: string) => {
+      if (!elements.has(sel)) {
+        elements.set(sel, {
+          hidden: false, textContent: '', innerHTML: '', dataset: {}, style: {},
+          classList: { toggle() {} }, onclick: null, appendChild() {}, querySelector() { return null }, querySelectorAll() { return [] },
+        })
+      }
+      return elements.get(sel)
+    }
+    vi.stubGlobal('window', {})
+    vi.stubGlobal('document', { querySelector: get, createElement: () => get('tmp') })
+    try {
+      const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 2000 }, rpg)
+      setJob(g.state.hero, 'mercador', rpg)
+      g.state.player = { ...freiburg.npcs.find(n => n.id === 'lukas')!.at }
+      step(g, 0.1)
+      const hud = createHud({ current: g }, () => ({}), {
+        choiceReasons: new Map(), bot: true, isBlocked: () => false, onPersist() {}, onOpenVocab() {},
+      })
+      hud.update(g, { project: () => ({ x: 0, y: 0, visible: true }) } as unknown as View)
+      expect(openSubpanels(htmlAtual)).toEqual([])
+      expect(countInputs(htmlAtual)).toBe(1)
+
+      // 1º clique em 💡 abre o primeiro sub-painel disponível (palavras)
+      handlers.get('mais')?.()
+      expect(openSubpanels(htmlAtual)).toEqual(['palavras'])
+      expect(countInputs(htmlAtual)).toBe(1)
+
+      // Clicar na aba de profissão fecha palavras e abre só profissão
+      handlers.get('aba:profissao')?.()
+      expect(openSubpanels(htmlAtual)).toEqual(['profissao'])
+      expect(countInputs(htmlAtual)).toBe(1)
+
+      // Clicar na aba de perguntar fecha profissão, abre perguntar e oculta form.livre (sem 2 inputs/2 🎤)
+      handlers.get('aba:perguntar')?.()
+      expect(openSubpanels(htmlAtual)).toEqual(['perguntar'])
+      expect(countInputs(htmlAtual)).toBe(1)
+      expect(countMics(htmlAtual)).toBe(1)
+
+      // Voltar à resposta fecha perguntar e devolve a barra principal
+      handlers.get('voltar')?.()
+      expect(openSubpanels(htmlAtual)).toEqual([])
+      expect(htmlAtual).toContain('<form class="livre">')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('CSS de #dialogo mantém flex vertical, corpo rolável e uso de --vv-altura', () => {
+    const css = readFileSync('src/ui/painel.css', 'utf8')
+    expect(css).toContain('flex-direction: column')
+    expect(css).toContain('--vv-altura')
+    expect(css).toContain('.dialogo-corpo')
+    expect(css).toContain('.dialogo-barra')
+    expect(css).toContain('.dialogo-drawer')
   })
 })
 
