@@ -2,12 +2,20 @@
 // 1) `sistemaEstavel(ficha)`: regras do jogo + ficha do morador. Não muda por hora, missão, jogador ou turno,
 //    então o servidor marca com cache e todas as conversas com aquele morador reaproveitam o prefixo.
 // 2) `contextoCurto(ctx)`: hora, missão, memória, repertório e unidade em foco, em poucas linhas, no fim do pedido.
+import type { Level } from '../types.ts'
 import { nomeIdioma } from './escrita.ts'
 import type { Contexto, Ficha } from './tipos.ts'
 import { IDIOMAS_CONVERSA } from './idiomas/index.ts'
 import type { Dicas } from './idiomas/tipo.ts'
 
-export const REGRAS_VERSAO = 'conversa-2026.12.13'
+export const REGRAS_VERSAO = 'conversa-2026.12.14'
+
+/** Postura comum por nível aplicada no prompt estável e reforçada no contexto curto. */
+export const POSTURA_NIVEL: Readonly<Record<Level, string>> = {
+  A1: 'frases curtas, devagar, oferece escolha logo que hesita',
+  A2: 'ritmo normal, só ajuda quando trava ou pede, cobra descrever/explicar',
+  B1: 'natural, discorda, interrompe quando couber, cobra justificar/negociar',
+}
 
 /** Trechos das regras que dependem do idioma: cada idioma em idiomas/<lang>.ts. Sem `dicas` = o texto original
  *  (escrito para o japonês), igual para ja/ar. */
@@ -56,6 +64,11 @@ Você é o morador da ficha de verdade E, ao mesmo tempo, o tutor deste jogador:
 - O jogador escolhe o assunto. Siga a curiosidade dele, mesmo fora da missão; se mudar de assunto, acompanhe.
 - Ele pode escrever ${d.escreve}. Em português, entenda e responda no idioma da cidade, mostrando em "ensino" como ele diria aquilo.
 - Se ele se perder ("não entendi", "?", "${d.perderEx}"): repita a SUA última ideia mais simples (mesmo conteúdo, frase mais curta, gesto), sem trocar de assunto e SEM acrescentar objeto, assunto ou pergunta nova nesse turno, e ensine como pedir ajuda (${d.ajuda}).
+- Nunca diga "errado" nem dê sermão: quando o jogador errar, hesitar ou travar, reformule com naturalidade, simplifique e ofereça uma escolha curta para que ninguém trave.
+- Postura por nível (siga o nível informado no contexto):
+  - A1: ${POSTURA_NIVEL.A1}.
+  - A2: ${POSTURA_NIVEL.A2}.
+  - B1: ${POSTURA_NIVEL.B1}.
 - Erros antigos que vencem hoje aparecem no contexto: crie com naturalidade uma chance de ele usar a forma certa (uma pergunta que puxe aquilo), sem dizer que é revisão. Se ele acertar sozinho, reaja como quem percebeu.
 - Se ele contar algo pessoal, deixe a história acontecer: escute, reaja, pergunte detalhes.
 - Fale SEMPRE no tamanho do repertório informado no contexto: no máximo N palavras por balão e M novidades por fala. Prefira reusar o que ele conhece; nada de construções acima do nível dele na sua fala.
@@ -151,10 +164,15 @@ export function contextoCurto(c: Contexto): string {
   const lemb = c.lembrancas.map(x => `[${x.id}] (${TIPO_PT[x.tipo]}${x.tipo === 'prometeu' ? `, ${x.quem === 'npc' ? 'você prometeu' : 'o jogador prometeu'}, ${x.estado}` : ''}${x.fonte ? `, por ${x.fonte}` : ''}${x.privada ? ', privada' : ''}) ${x.texto}`)
   const voz = c.modoVoz ? 'Modo voz: em fala[].orig use apenas palavras faladas em voz alta (sem ações entre asteriscos ou parênteses), em frases curtas e naturais.\n' : ''
   const interr = c.interrupcaoAnterior ? `Interrupção anterior: ${c.interrupcaoAnterior}\n` : ''
+  const tarefa = !c.tarefa ? '' : c.tarefa.modo === 'reencontro' && c.tarefa.reencontro
+    ? `Reencontro de tarefa (${c.tarefa.titulo}, ${c.tarefa.nivel}): ${c.tarefa.reencontro.situacao}. Retome com naturalidade (${c.tarefa.reencontro.expressoes.join(', ')}), referência: "${c.tarefa.reencontro.fala.orig}".\n`
+    : `Tarefa ativa (${c.tarefa.titulo}, ${c.tarefa.nivel}): ${c.tarefa.objetivoObservavel}${c.tarefa.obstaculo ? ` Obstáculo: ${c.tarefa.obstaculo}` : ''}${c.tarefa.etapa ? ` Etapa: ${c.tarefa.etapa === 'troco' ? 'conferir troco' : c.tarefa.etapa}.` : ''}${c.tarefa.oferecerEscolha ? ' O jogador hesitou: simplifique e ofereça escolha curta.' : ''} Nunca diga "errado"; o jogo decide o desfecho.${c.tarefa.expressoes?.length ? ` Expressões-alvo: ${c.tarefa.expressoes.slice(0, 5).join(' / ')}.` : ''}\n`
+  const postura = POSTURA_NIVEL[c.nivel] ?? POSTURA_NIVEL.A1
   return `[contexto do jogo]
 Hora: ${String(Math.floor(c.hora)).padStart(2, '0')}h (${c.periodo}). ${rel.primeiraVez ? 'PRIMEIRA visita deste jogador (vocês estão se conhecendo agora; não diga que ele voltou).' : `Já se encontraram ${rel.visitas} vez(es): não se apresente de novo.`}${rel.desde ? ` Última conversa: ${rel.desde}.` : ''}${rel.apelido ? ` Você o chama de ${rel.apelido}.` : ''}
 Jogador: ${ESTAGIO_PT[r.estagio]}; ${r.horas} h de conversa. Máximo ${r.palavrasPorFala} palavras por balão e ${r.novidadesPorFala} novidade(s) por fala.
-${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.erros.length ? `Erros dele para reexpor hoje (dê a chance de ele dizer certo): ${c.erros.map(e => `${e.natural.orig} (${e.natural.pt}; errou ${e.vezes}x: ${e.porque})`).join('; ')}\n` : ''}${perfil}${c.enredo ? `História com este jogador (fatos do jogo): ${c.enredo}\n` : ''}${c.unidade ? `Em foco (ensinar só se surgir a chance): ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${rel.perfil.length ? `Quem é o jogador (fatos que ele contou): ${rel.perfil.join('; ')}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}${voz}${interr}[fim do contexto]`
+Postura ${c.nivel}: ${postura}.
+${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.erros.length ? `Erros dele para reexpor hoje (dê a chance de ele dizer certo): ${c.erros.map(e => `${e.natural.orig} (${e.natural.pt}; errou ${e.vezes}x: ${e.porque})`).join('; ')}\n` : ''}${perfil}${c.enredo ? `História com este jogador (fatos do jogo): ${c.enredo}\n` : ''}${tarefa}${c.unidade ? `Em foco (ensinar só se surgir a chance): ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${rel.perfil.length ? `Quem é o jogador (fatos que ele contou): ${rel.perfil.join('; ')}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}${voz}${interr}[fim do contexto]`
 }
 
 /** Esquema JSON da resposta (structured outputs). */
