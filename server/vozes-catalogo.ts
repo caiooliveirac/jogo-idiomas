@@ -111,6 +111,7 @@ const V = {
   ruthDublin: { voiceId: 'MiL1BpyB6cgn4Az2CPc8', nome: 'Ruth - Warm & Natural', genero: 'f', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.maeve)` },
   shaunaDublin: { voiceId: 'VB4JW7V2WFSp1tEyWbj5', nome: 'Shauna', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.orla)` },
   jemmyDublin: { voiceId: 'Yg7BKOYPrU9JNQAHZV3V', nome: 'Jemmy | Gentle Irish Storyteller', genero: 'm', faixaEtaria: 'idoso', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.seamus)` },
+  cillianDublin: { voiceId: 'B5jEZPqk2OJ2vkPw3wBM', nome: 'Cillian - Low, Calm and Authentic', genero: 'm', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.eoin)` },
 } satisfies Record<string, Base>
 
 function c(base: Base, observacao: string, extra: Partial<CandidataVoz> = {}): CandidataVoz {
@@ -372,6 +373,11 @@ export const CATALOGO_VOZES: Record<string, Record<string, RegistroVozNpc>> = {
       fraseTestePt: 'Este mapa antigo de Dublin no George’s Street Arcade é de 1950, cinco euros.',
       candidatas: [c(V.shaunaDublin, 'Voz irlandesa distinta para a contadora de histórias do Arcade.')],
       status: 'candidata_inicial', notas: '' }),
+    eoin: reg({ cidade: 'dublin', npc: 'eoin', nomeNpc: 'Eoin Duffy', lang: 'en', personaAlvo: 'rapaz jovem, trabalha perto de Merrion Square e estuda no Trinity',
+      fraseTeste: 'The office is by Merrion Square, and the evening class is at Trinity College.',
+      fraseTestePt: 'O escritório fica junto de Merrion Square, e a aula da noite é no Trinity College.',
+      candidatas: [c(V.cillianDublin, 'Voz irlandesa jovem, baixa e calma; combina com o dublinense lacônico.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
     seamus: reg({ cidade: 'dublin', npc: 'seamus', nomeNpc: 'Séamus Kelly', lang: 'en', personaAlvo: 'homem idoso, livreiro aposentado calmo de Merrion Square',
       fraseTeste: 'Merrion Square, number one: Oscar Wilde lived there. A quiet cup of tea, indeed?',
       fraseTestePt: 'Merrion Square, número um: Oscar Wilde morou ali. Uma xícara tranquila de chá, não?',
