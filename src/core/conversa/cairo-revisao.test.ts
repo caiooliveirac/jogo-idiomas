@@ -64,7 +64,10 @@ describe('#526 modo local arz: objeto só por palavra inteira', () => {
   it('"دكة" não casa atravessando "عندك هنا"; casa com artigo (الدكة) e sufixo de posse (شنطتي → شنطة)', () => {
     expect(sentido('salma', 'عندك هنا')).not.toBe('perguntou sobre banco (de madeira)')
     expect(sentido('salma', 'الدكة دي قديمة')).toBe('perguntou sobre banco (de madeira)')
-    expect(sentido('salma', 'فين شنطتي؟')).toBe('perguntou sobre bolsa')
+    expect(sentido('salma', 'إيه معنى شنطتي؟')).toBe('perguntou sobre bolsa')
+    // A forma possessiva é reconhecida no vocabulário, mas nomear a bolsa não
+    // responde à pergunta de localização "onde está minha bolsa?".
+    expect(local('salma', 'فين شنطتي؟')).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
   })
   it('gênero do demonstrativo: دي para ة (شنطة، كراسة، دكة، ساعة), ده para o resto', () => {
     for (const [npc, e, d] of [['salma', 'إيه الشنطة؟', 'دي'], ['salma', 'الكراسة؟', 'دي'], ['karim', 'الساعة؟', 'دي'], ['karim', 'التليفون؟', 'ده'], ['nadia', 'بكام الموز؟', 'ده'], ['nadia', 'جنيه؟', 'ده']] as const) {
