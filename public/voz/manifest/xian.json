@@ -2701,6 +2701,666 @@
       "pt": "«Jīntiān xīngqīwǔ! Xīngqīliù Gǔlóu jiàn!» Hoje é sexta! Sábado a gente se vê na Torre!"
     },
     {
+      "id": "sujing-27ilaj",
+      "file": "sujing-27ilaj.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！你吃了羊肉泡馍吗？",
+      "pt": "«Nǐ hǎo! Nǐ chī le yángròu pàomó ma?» Olá! Você comeu paomo de carneiro?"
+    },
+    {
+      "id": "sujing-14n720m",
+      "file": "sujing-14n720m.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "这是肉夹馍，那是凉皮！",
+      "pt": "«Zhè shì ròujiāmó, nà shì liángpí!» Isto é ròujiāmó, aquilo é liángpí!"
+    },
+    {
+      "id": "sujing-1wasa8m",
+      "file": "sujing-1wasa8m.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老白做肉夹馍和凉皮！",
+      "pt": "«Lǎo Bái zuò ròujiāmó hé liángpí!» O Lǎo Bái faz ròujiāmó e liángpí!"
+    },
+    {
+      "id": "sujing-udyymb",
+      "file": "sujing-udyymb.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你要什么？带给老周吧！",
+      "pt": "«Nǐ yào shénme? Dài gěi Lǎo Zhōu ba!» O que você quer? Leve para o Lǎo Zhōu!"
+    },
+    {
+      "id": "sujing-1wmk2ag",
+      "file": "sujing-1wmk2ag.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周在鼓楼看地图吗？",
+      "pt": "«Lǎo Zhōu zài Gǔlóu kàn dìtú ma?» O Lǎo Zhōu está vendo o mapa na Torre do Tambor?"
+    },
+    {
+      "id": "sujing-1kt859o",
+      "file": "sujing-1kt859o.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你还有辣子和牛肉！",
+      "pt": "«Nǐ hái yǒu làzi hé niúròu!» Você ainda tem pimenta e carne de boi!"
+    },
+    {
+      "id": "sujing-14oqfkt",
+      "file": "sujing-14oqfkt.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "不是！老马做羊肉泡馍！你说：",
+      "pt": "«Bú shì! Lǎo Mǎ zuò yángròu pàomó! Nǐ shuō:» Não! O Lǎo Mǎ faz paomo de carneiro! Diga:"
+    },
+    {
+      "id": "sujing-v8gkr3",
+      "file": "sujing-v8gkr3.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我要一个肉夹馍，一个凉皮。",
+      "pt": "«Wǒ yào yí gè ròujiāmó, yí gè liángpí.» Quero um ròujiāmó e um liángpí."
+    },
+    {
+      "id": "sujing-o9x1i9",
+      "file": "sujing-o9x1i9.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "太贵了吗？不贵！一共二十块！",
+      "pt": "«Tài guì le ma? Bú guì! Yígòng èrshí kuài!» Caro demais? Não é caro! Vinte yuan no total!"
+    },
+    {
+      "id": "sujing-1lfeh6y",
+      "file": "sujing-1lfeh6y.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！在化觉巷旁边，对面不远！",
+      "pt": "«Duì! Zài Huàjuéxiàng pángbiān, duìmiàn bù yuǎn!» Sim! Ao lado da Huajuexiang, ali em frente, perto!"
+    },
+    {
+      "id": "sujing-1j6pap5",
+      "file": "sujing-1j6pap5.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！给你肉夹馍和凉皮！",
+      "pt": "«Hǎo! Gěi nǐ ròujiāmó hé liángpí!» Boa! Toma o ròujiāmó e o liángpí!"
+    },
+    {
+      "id": "sujing-fc70b9",
+      "file": "sujing-fc70b9.mp3",
+      "voice": "sujing",
+      "scene": "A1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去鼓楼找老周！",
+      "pt": "«Nǐ qù Gǔlóu zhǎo Lǎo Zhōu!» Vá procurar o Lǎo Zhōu na Torre do Tambor!"
+    },
+    {
+      "id": "laozhou-1bqo4nn",
+      "file": "laozhou-1bqo4nn.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！你带了肉夹馍？",
+      "pt": "«Nǐ hǎo! Nǐ dài le ròujiāmó?» Olá! Você trouxe ròujiāmó?"
+    },
+    {
+      "id": "laozhou-weakjo",
+      "file": "laozhou-weakjo.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "今天太冷了！鼓楼风很大。",
+      "pt": "«Jīntiān tài lěng le! Gǔlóu fēng hěn dà.» Hoje está frio demais! Na Torre do Tambor venta muito."
+    },
+    {
+      "id": "laozhou-1yo6t74",
+      "file": "laozhou-1yo6t74.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "钟楼在鼓楼对面，很大！",
+      "pt": "«Zhōnglóu zài Gǔlóu duìmiàn, hěn dà!» A Torre do Sino fica em frente à Torre do Tambor, é muito grande!"
+    },
+    {
+      "id": "laozhou-196jmjb",
+      "file": "laozhou-196jmjb.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我没有手机，方丽帮我！",
+      "pt": "«Wǒ méiyǒu shǒujī, Fāng Lì bāng wǒ!» Eu não tenho celular, a Fāng Lì me ajuda!"
+    },
+    {
+      "id": "laozhou-1cm5xy3",
+      "file": "laozhou-1cm5xy3.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "早上看钟楼，晚上打鼓！",
+      "pt": "«Zǎoshang kàn Zhōnglóu, wǎnshang dǎ gǔ!» De manhã vê a Torre do Sino, à noite toca o tambor!"
+    },
+    {
+      "id": "laozhou-1wg4o77",
+      "file": "laozhou-1wg4o77.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强说了清真寺？很好！",
+      "pt": "«Ā Qiáng shuō le qīngzhēnsì? Hěn hǎo!» O Ā Qiáng falou da mesquita? Muito bom!"
+    },
+    {
+      "id": "laozhou-16rw7c",
+      "file": "laozhou-16rw7c.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，我没有手机！你说：",
+      "pt": "«Hāhā, wǒ méiyǒu shǒujī! Nǐ shuō:» Haha, eu não tenho celular! Diga:"
+    },
+    {
+      "id": "laozhou-1yzj68g",
+      "file": "laozhou-1yzj68g.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "今天太冷了！钟楼在对面。",
+      "pt": "«Jīntiān tài lěng le! Zhōnglóu zài duìmiàn.» Hoje está frio demais! A Torre do Sino fica em frente."
+    },
+    {
+      "id": "laozhou-ikiut2",
+      "file": "laozhou-ikiut2.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！她用刻刀和牛皮做皮影！",
+      "pt": "«Duì! Tā yòng kèdāo hé niúpí zuò píyǐng!» Sim! Ela usa faca de entalhe e couro de boi para fazer teatro de sombras!"
+    },
+    {
+      "id": "laozhou-1kmxlq",
+      "file": "laozhou-1kmxlq.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好吃！可是今天凉皮很冷！",
+      "pt": "«Hǎochī! Kěshì jīntiān liángpí hěn lěng!» É gostoso! Mas hoje o liángpí está muito frio!"
+    },
+    {
+      "id": "laozhou-1vwl2fs",
+      "file": "laozhou-1vwl2fs.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！谢谢你！你去找方丽！",
+      "pt": "«Duì! Xièxie nǐ! Nǐ qù zhǎo Fāng Lì!» Isso! Obrigado! Vá procurar a Fāng Lì!"
+    },
+    {
+      "id": "laozhou-hq3a0b",
+      "file": "laozhou-hq3a0b.mp3",
+      "voice": "laozhou",
+      "scene": "A1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "方丽有手机，可以买单！",
+      "pt": "«Fāng Lì yǒu shǒujī, kěyǐ mǎidān!» A Fāng Lì tem celular e pode acertar a conta!"
+    },
+    {
+      "id": "fangli-lkxbxa",
+      "file": "fangli-lkxbxa.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！老周让你来了？",
+      "pt": "«Nǐ hǎo! Lǎo Zhōu ràng nǐ lái le?» Olá! O Lǎo Zhōu pediu para você vir?"
+    },
+    {
+      "id": "fangli-1jtzopc",
+      "file": "fangli-1jtzopc.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周没有手机，我帮他！",
+      "pt": "«Lǎo Zhōu méiyǒu shǒujī, wǒ bāng tā!» O Lǎo Zhōu não tem celular, eu ajudo ele!"
+    },
+    {
+      "id": "fangli-15d9ngi",
+      "file": "fangli-15d9ngi.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "肉夹馍和凉皮二十块，好了！",
+      "pt": "«Ròujiāmó hé liángpí èrshí kuài, hǎo le!» O ròujiāmó e o liángpí são vinte yuan; pronto!"
+    },
+    {
+      "id": "fangli-1m1udmj",
+      "file": "fangli-1m1udmj.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "上次你打包了辣子！",
+      "pt": "«Shàngcì nǐ dǎbāo le làzi!» Da outra vez você levou pimenta embalada!"
+    },
+    {
+      "id": "fangli-hi3zsy",
+      "file": "fangli-hi3zsy.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐说多喝热水！",
+      "pt": "«Hé Jiě shuō duō hē rèshuǐ!» A Hé Jiě disse para beber muita água quente!"
+    },
+    {
+      "id": "fangli-1jcnxv2",
+      "file": "fangli-1jcnxv2.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "太贵了吗？哈哈，不贵！",
+      "pt": "«Tài guì le ma? Hāhā, bú guì!» Caro demais? Haha, não é caro!"
+    },
+    {
+      "id": "fangli-u1ehjw",
+      "file": "fangli-u1ehjw.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：对不起，请买单，谢谢！",
+      "pt": "«Nǐ shuō: duìbuqǐ, qǐng mǎidān, xièxie!» Diga: desculpe, a conta por favor, obrigado!"
+    },
+    {
+      "id": "fangli-wajr3d",
+      "file": "fangli-wajr3d.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对，他没有手机！",
+      "pt": "«Duì, tā méiyǒu shǒujī!» Sim, ele não tem celular!"
+    },
+    {
+      "id": "fangli-cqgtvt",
+      "file": "fangli-cqgtvt.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "三个人！爸爸、妈妈和我！",
+      "pt": "«Sān gè rén! Bàba, māma hé wǒ!» Três pessoas! Pai, mãe e eu!"
+    },
+    {
+      "id": "fangli-1pj9c6v",
+      "file": "fangli-1pj9c6v.mp3",
+      "voice": "fangli",
+      "scene": "A1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "没关系！不客气！买单好了！",
+      "pt": "«Méi guānxi! Bú kèqi! Mǎidān hǎo le!» Não tem problema! De nada! A conta está paga!"
+    },
+    {
+      "id": "aqiang-fqx9go",
+      "file": "aqiang-fqx9go.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我叫阿强！",
+      "pt": "«Nǐ hǎo! Wǒ jiào Ā Qiáng!» Olá! Eu me chamo Ā Qiáng!"
+    },
+    {
+      "id": "aqiang-1iez9wb",
+      "file": "aqiang-1iez9wb.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你叫什么名字？你是哪国人？",
+      "pt": "«Nǐ jiào shénme míngzi? Nǐ shì nǎ guó rén?» Como você se chama? De que país você é?"
+    },
+    {
+      "id": "aqiang-frt68m",
+      "file": "aqiang-frt68m.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "化觉巷有清真寺，很美！",
+      "pt": "«Huàjuéxiàng yǒu qīngzhēnsì, hěn měi!» Na Huajuexiang tem a mesquita, é muito bonita!"
+    },
+    {
+      "id": "aqiang-rrohx5",
+      "file": "aqiang-rrohx5.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你买了肉夹馍和凉皮？",
+      "pt": "«Nǐ mǎi le ròujiāmó hé liángpí?» Você comprou ròujiāmó e liángpí?"
+    },
+    {
+      "id": "aqiang-1mc5u1h",
+      "file": "aqiang-1mc5u1h.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我每天七点起床打鼓！",
+      "pt": "«Wǒ měitiān qī diǎn qǐchuáng dǎ gǔ!» Eu levanto às sete todo dia para tocar tambor!"
+    },
+    {
+      "id": "aqiang-91ks1n",
+      "file": "aqiang-91ks1n.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，小云说你是她的朋友！",
+      "pt": "«Hāhā, Xiǎo Yún shuō nǐ shì tā de péngyou!» Haha, a Xiǎo Yún disse que você é amigo(a) dela!"
+    },
+    {
+      "id": "aqiang-bbymn6",
+      "file": "aqiang-bbymn6.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：我是巴西人。清真寺怎么走？",
+      "pt": "«Nǐ shuō: wǒ shì Bāxī rén. Qīngzhēnsì zěnme zǒu?» Diga: eu sou brasileiro(a). Como vou para a mesquita?"
+    },
+    {
+      "id": "aqiang-rbw0xe",
+      "file": "aqiang-rbw0xe.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！我叫阿强！药店对面很好看！",
+      "pt": "«Duì! Wǒ jiào Ā Qiáng! Yàodiàn duìmiàn hěn hǎokàn!» Sim! Me chamo Ā Qiáng! Em frente à farmácia é muito bonito!"
+    },
+    {
+      "id": "aqiang-1gmyn3y",
+      "file": "aqiang-1gmyn3y.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！她做皮影，店在旁边！",
+      "pt": "«Duì! Tā zuò píyǐng, diàn zài pángbiān!» Sim! Ela faz teatro de sombras, a loja fica ao lado!"
+    },
+    {
+      "id": "aqiang-fxo082",
+      "file": "aqiang-fxo082.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "一直往前走！不远！",
+      "pt": "«Yìzhí wǎng qián zǒu! Bù yuǎn!» Siga sempre em frente! Não é longe!"
+    },
+    {
+      "id": "aqiang-2hdajo",
+      "file": "aqiang-2hdajo.mp3",
+      "voice": "aqiang",
+      "scene": "A1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "大皮院药店在清真寺旁边！",
+      "pt": "«Dàpíyuàn yàodiàn zài qīngzhēnsì pángbiān!» A farmácia do Dapiyuan fica ao lado da mesquita!"
+    },
+    {
+      "id": "hejie-y0ugfl",
+      "file": "hejie-y0ugfl.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！这里是大皮院药店。",
+      "pt": "«Nǐ hǎo! Zhèlǐ shì Dàpíyuàn yàodiàn.» Olá! Aqui é a farmácia do Dapiyuan."
+    },
+    {
+      "id": "hejie-1qnjosf",
+      "file": "hejie-1qnjosf.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你怎么了？哪儿不舒服？",
+      "pt": "«Nǐ zěnme le? Nǎr bù shūfu?» O que houve com você? O que está sentindo?"
+    },
+    {
+      "id": "hejie-1es6ago",
+      "file": "hejie-1es6ago.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "药店有热水！多喝热水！",
+      "pt": "«Yàodiàn yǒu rèshuǐ! Duō hē rèshuǐ!» A farmácia tem água quente! Beba muita água quente!"
+    },
+    {
+      "id": "hejie-18manyn",
+      "file": "hejie-18manyn.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周吃了肉夹馍？真好！",
+      "pt": "«Lǎo Zhōu chī le ròujiāmó? Zhēn hǎo!» O Lǎo Zhōu comeu ròujiāmó? Que bom!"
+    },
+    {
+      "id": "hejie-djjb33",
+      "file": "hejie-djjb33.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我有新手机了！谢谢！",
+      "pt": "«Wǒ yǒu xīn shǒujī le! Xièxie!» Já tenho celular novo! Obrigada!"
+    },
+    {
+      "id": "hejie-9va8r5",
+      "file": "hejie-9va8r5.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，这里是药店，没有大鼓！",
+      "pt": "«Hāhā, zhèlǐ shì yàodiàn, méiyǒu dàgǔ!» Haha, aqui é uma farmácia, não tem tambor grande!"
+    },
+    {
+      "id": "hejie-1wyriw5",
+      "file": "hejie-1wyriw5.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：我头疼，药店有热水吗？",
+      "pt": "«Nǐ shuō: wǒ tóu téng, yàodiàn yǒu rèshuǐ ma?» Diga: estou com dor de cabeça, a farmácia tem água quente?"
+    },
+    {
+      "id": "hejie-16e7at0",
+      "file": "hejie-16e7at0.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！清真寺就在旁边！",
+      "pt": "«Duì! Qīngzhēnsì jiù zài pángbiān!» Sim! A mesquita fica bem ao lado!"
+    },
+    {
+      "id": "hejie-1td0naa",
+      "file": "hejie-1td0naa.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！感冒药二十块，一天三次！",
+      "pt": "«Duì! Gǎnmàoyào èrshí kuài, yì tiān sān cì!» Sim! O remédio para resfriado custa vinte yuan, três vezes ao dia!"
+    },
+    {
+      "id": "hejie-1ubx0k2",
+      "file": "hejie-1ubx0k2.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "有！给你热水！多喝热水！",
+      "pt": "«Yǒu! Gěi nǐ rèshuǐ! Duō hē rèshuǐ!» Tem! Toma água quente! Beba muita água quente!"
+    },
+    {
+      "id": "hejie-1oyfcz2",
+      "file": "hejie-1oyfcz2.mp3",
+      "voice": "hejie",
+      "scene": "A1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去西安站找刘师傅！",
+      "pt": "«Nǐ qù Xī'ān Zhàn zhǎo Liú Shīfu!» Vá procurar o Liú Shīfu na Estação de Xi'an!"
+    },
+    {
+      "id": "liushifu-ytq4se",
+      "file": "liushifu-ytq4se.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！你是小云的朋友！",
+      "pt": "«Nǐ hǎo! Nǐ shì Xiǎo Yún de péngyou!» Olá! Você é amigo(a) da Xiǎo Yún!"
+    },
+    {
+      "id": "liushifu-181evza",
+      "file": "liushifu-181evza.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "去清真寺，怎么去好？",
+      "pt": "«Qù qīngzhēnsì, zěnme qù hǎo?» Para ir à mesquita, qual é o melhor jeito?"
+    },
+    {
+      "id": "liushifu-1c8p4b7",
+      "file": "liushifu-1c8p4b7.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "感冒药和体温计在何姐药店！",
+      "pt": "«Gǎnmàoyào hé tǐwēnjì zài Hé Jiě yàodiàn!» O remédio para resfriado e o termômetro ficam na farmácia da Hé Jiě!"
+    },
+    {
+      "id": "liushifu-1tihc5j",
+      "file": "liushifu-1tihc5j.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "方丽帮老周买单了？好！",
+      "pt": "«Fāng Lì bāng Lǎo Zhōu mǎidān le? Hǎo!» A Fāng Lì pagou a conta para o Lǎo Zhōu? Boa!"
+    },
+    {
+      "id": "liushifu-1p09qn5",
+      "file": "liushifu-1p09qn5.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你住在鼓楼附近，很近！",
+      "pt": "«Nǐ zhù zài Gǔlóu fùjìn, hěn jìn!» Você mora perto da Torre do Tambor, é bem perto!"
+    },
+    {
+      "id": "liushifu-wjtyk0",
+      "file": "liushifu-wjtyk0.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，我开车，不卖吃的！你说：",
+      "pt": "«Hāhā, wǒ kāi chē, bú mài chī de! Nǐ shuō:» Haha, eu dirijo, não vendo comida! Diga:"
+    },
+    {
+      "id": "liushifu-r4uzu3",
+      "file": "liushifu-r4uzu3.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "师傅，去清真寺坐地铁几号线？谢谢！",
+      "pt": "«Shīfu, qù qīngzhēnsì zuò dìtiě jǐ hào xiàn? Xièxie!» Motorista, para ir à mesquita pego qual linha de metrô? Obrigado!"
+    },
+    {
+      "id": "liushifu-m7yc82",
+      "file": "liushifu-m7yc82.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "认识！我住小云旁边！",
+      "pt": "«Rènshi! Wǒ zhù Xiǎo Yún pángbiān!» Conheço! Eu moro ao lado da Xiǎo Yún!"
+    },
+    {
+      "id": "liushifu-t6t71j",
+      "file": "liushifu-t6t71j.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "有感冒药和体温计，多喝热水！",
+      "pt": "«Yǒu gǎnmàoyào hé tǐwēnjì, duō hē rèshuǐ!» Tem remédio para resfriado e termômetro; beba muita água quente!"
+    },
+    {
+      "id": "liushifu-1k2rw8l",
+      "file": "liushifu-1k2rw8l.mp3",
+      "voice": "liushifu",
+      "scene": "A1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "不客气！坐地铁四号线，多喝热水！",
+      "pt": "«Bú kèqi! Zuò dìtiě sì hào xiàn, duō hē rèshuǐ!» De nada! Pegue a linha 4 do metrô e beba muita água quente!"
+    },
+    {
       "id": "laoma-qz42x1",
       "file": "laoma-qz42x1.mp3",
       "voice": "laoma",
@@ -5399,6 +6059,666 @@
       "lang": "zh",
       "de": "今天星期五，九号！明天星期六在鼓楼见！",
       "pt": "Hoje é sexta, dia nove! Amanhã, sábado, a gente se vê na Torre!"
+    },
+    {
+      "id": "sujing-nur0ip",
+      "file": "sujing-nur0ip.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！你刚在老马的店吃了羊肉泡馍吗？",
+      "pt": "Olá! Você acabou de comer paomo de carneiro na loja do Lǎo Mǎ?"
+    },
+    {
+      "id": "sujing-1d2j57a",
+      "file": "sujing-1d2j57a.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我刚才去老白的店：这是肉夹馍，那是凉皮！",
+      "pt": "Acabei de ir à barraca do Lǎo Bái: isto é ròujiāmó, aquilo é liángpí!"
+    },
+    {
+      "id": "sujing-6bm870",
+      "file": "sujing-6bm870.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老白卖肉夹馍和凉皮，一共二十块。",
+      "pt": "O Lǎo Bái vende ròujiāmó e liángpí, vinte yuan no total."
+    },
+    {
+      "id": "sujing-1q16twi",
+      "file": "sujing-1q16twi.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我要送快递，你带给鼓楼的老周吧！你要什么？",
+      "pt": "Vou entregar encomendas; leve para o Lǎo Zhōu na Torre do Tambor! O que você vai pedir?"
+    },
+    {
+      "id": "sujing-1a7au67",
+      "file": "sujing-1a7au67.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周有围巾，在鼓楼看地图呢，他一定饿了！",
+      "pt": "O Lǎo Zhōu está de cachecol vendo o mapa na Torre; com certeza está com fome!"
+    },
+    {
+      "id": "sujing-1qtt5uh",
+      "file": "sujing-1qtt5uh.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "上次你买了辣子和牛肉，加在凉皮里很好吃！",
+      "pt": "Da outra vez você comprou pimenta e carne de boi; no liángpí fica uma delícia!"
+    },
+    {
+      "id": "sujing-1ykkbt5",
+      "file": "sujing-1ykkbt5.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，不是！羊肉泡馍是老马的，老白卖肉夹馍！",
+      "pt": "Haha, não! Paomo de carneiro é do Lǎo Mǎ; o Lǎo Bái vende ròujiāmó!"
+    },
+    {
+      "id": "sujing-1lalco2",
+      "file": "sujing-1lalco2.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：我要这个肉夹馍，再来一个凉皮。",
+      "pt": "Diga: quero este ròujiāmó, e mais um liángpí."
+    },
+    {
+      "id": "sujing-gmbnge",
+      "file": "sujing-gmbnge.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "太贵了吗？不贵！这个和那个一共二十块。",
+      "pt": "Caro demais? Não é caro! Este e aquele dão vinte yuan no total."
+    },
+    {
+      "id": "sujing-uugiqh",
+      "file": "sujing-uugiqh.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！就在化觉巷旁边，老马店对面不远！",
+      "pt": "Sim! Bem ao lado da Huajuexiang, ali em frente não longe da loja do Lǎo Mǎ!"
+    },
+    {
+      "id": "sujing-1976pzs",
+      "file": "sujing-1976pzs.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！这个肉夹馍和那个凉皮都给你了！",
+      "pt": "Boa! Este ròujiāmó e aquele liángpí já estão contigo!"
+    },
+    {
+      "id": "sujing-14ftok1",
+      "file": "sujing-14ftok1.mp3",
+      "voice": "sujing",
+      "scene": "A2 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你去鼓楼下面找老周吧！",
+      "pt": "Vá procurar o Lǎo Zhōu embaixo da Torre do Tambor!"
+    },
+    {
+      "id": "laozhou-13ks6qb",
+      "file": "laozhou-13ks6qb.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！苏静让你带了肉夹馍和凉皮？",
+      "pt": "Olá! A Sū Jìng pediu para você trazer ròujiāmó e liángpí?"
+    },
+    {
+      "id": "laozhou-1ns45m5",
+      "file": "laozhou-1ns45m5.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "鼓楼下面今天太冷了，我吃肉夹馍，喝热茶！",
+      "pt": "Está frio demais embaixo da Torre do Tambor hoje; eu como ròujiāmó e tomo chá quente!"
+    },
+    {
+      "id": "laozhou-9gtx46",
+      "file": "laozhou-9gtx46.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你看，钟楼就在对面，杨阿姨的店在化觉巷！",
+      "pt": "Olha, a Torre do Sino fica bem em frente, e a loja da Yáng Āyí fica na Huajuexiang!"
+    },
+    {
+      "id": "laozhou-1wmcqbr",
+      "file": "laozhou-1wmcqbr.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我没有手机，不能扫码，方丽帮我买单。",
+      "pt": "Eu não tenho celular e não posso escanear QR; a Fāng Lì acerta a conta para mim."
+    },
+    {
+      "id": "laozhou-100w57o",
+      "file": "laozhou-100w57o.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你记得钟楼吗？早上看钟楼，晚上鼓楼打鼓！",
+      "pt": "Lembra da Torre do Sino? De manhã a Torre do Sino, à noite o tambor na Torre do Tambor!"
+    },
+    {
+      "id": "laozhou-1dvp04s",
+      "file": "laozhou-1dvp04s.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "阿强跟你说清真寺了？大皮院清真寺很有名！",
+      "pt": "O Ā Qiáng te falou da mesquita? A mesquita do Dapiyuan é muito famosa!"
+    },
+    {
+      "id": "laozhou-1tadkyn",
+      "file": "laozhou-1tadkyn.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，我说了，我没有手机，不能扫码！",
+      "pt": "Haha, eu já disse: não tenho celular, não posso pagar por QR!"
+    },
+    {
+      "id": "laozhou-m0u9j9",
+      "file": "laozhou-m0u9j9.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：今天太冷了，鼓楼很大，钟楼就在对面！",
+      "pt": "Diga: hoje está frio demais, a Torre do Tambor é muito grande e a Torre do Sino fica bem em frente!"
+    },
+    {
+      "id": "laozhou-3jgqjn",
+      "file": "laozhou-3jgqjn.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！牛皮很好，杨阿姨用刻刀做皮影，非常好看！",
+      "pt": "Sim! O couro de boi é ótimo; a Yáng Āyí usa faca de entalhe nas sombras, fica lindo!"
+    },
+    {
+      "id": "laozhou-1lymang",
+      "file": "laozhou-1lymang.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "凉皮很好吃，可是太冷了，我吃肉夹馍、喝热茶！",
+      "pt": "Liángpí é muito gostoso, mas está frio demais; eu como ròujiāmó e tomo chá quente!"
+    },
+    {
+      "id": "laozhou-iqxvks",
+      "file": "laozhou-iqxvks.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "谢谢你！你去北广济街找方丽，她帮我买单！",
+      "pt": "Obrigado! Vá procurar a Fāng Lì na 北广济街; ela acerta a conta para mim!"
+    },
+    {
+      "id": "laozhou-1m0gi4a",
+      "file": "laozhou-1m0gi4a.mp3",
+      "voice": "laozhou",
+      "scene": "A2 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "方丽在北广济街等你！",
+      "pt": "A Fāng Lì está esperando você na 北广济街!"
+    },
+    {
+      "id": "fangli-1l83ty5",
+      "file": "fangli-1l83ty5.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！老周让你来找我买单了吧？",
+      "pt": "Olá! O Lǎo Zhōu mandou você vir falar comigo para acertar a conta, né?"
+    },
+    {
+      "id": "fangli-xmn9xk",
+      "file": "fangli-xmn9xk.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周没有手机，我用手机帮他买单！",
+      "pt": "O Lǎo Zhōu não tem celular; eu pago a conta pelo celular para ele!"
+    },
+    {
+      "id": "fangli-7kepg6",
+      "file": "fangli-7kepg6.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "肉夹馍和凉皮一共二十块，我算好了。",
+      "pt": "O ròujiāmó e o liángpí dão vinte yuan no total; já conferi."
+    },
+    {
+      "id": "fangli-g5u98b",
+      "file": "fangli-g5u98b.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "上次你扫了二维码，打包了辣子和牛肉！",
+      "pt": "Da outra vez você escaneou o QR code e levou pimenta e carne de boi!"
+    },
+    {
+      "id": "fangli-5hzvdl",
+      "file": "fangli-5hzvdl.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "何姐在大皮院药店又让你多喝热水了吧？",
+      "pt": "A Hé Jiě na farmácia do Dapiyuan te mandou beber muita água quente de novo, né?"
+    },
+    {
+      "id": "fangli-yo2ufx",
+      "file": "fangli-yo2ufx.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，二十块不贵！老周都拿走了，要买单！",
+      "pt": "Haha, vinte yuan não é caro! O Lǎo Zhōu já pegou, precisa pagar a conta!"
+    },
+    {
+      "id": "fangli-um17ci",
+      "file": "fangli-um17ci.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：对不起，请用手机帮我买单，谢谢方丽！",
+      "pt": "Diga: desculpe, por favor acerte a conta pelo celular para mim, obrigado Fāng Lì!"
+    },
+    {
+      "id": "fangli-1bod6s4",
+      "file": "fangli-1bod6s4.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对，他没有手机，可是附近大家都帮他！",
+      "pt": "Sim, ele não tem celular, mas todo mundo por perto ajuda ele!"
+    },
+    {
+      "id": "fangli-1wj0m0h",
+      "file": "fangli-1wj0m0h.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我家三个人，爸爸、妈妈和我，都很喜欢凉皮！",
+      "pt": "Somos três em casa, pai, mãe e eu; todos adoramos liángpí!"
+    },
+    {
+      "id": "fangli-eu9rb1",
+      "file": "fangli-eu9rb1.mp3",
+      "voice": "fangli",
+      "scene": "A2 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "没关系，不客气！用手机买单好了，再见！",
+      "pt": "Não tem problema, de nada! A conta foi paga pelo celular; até logo!"
+    },
+    {
+      "id": "aqiang-ydj0em",
+      "file": "aqiang-ydj0em.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我叫阿强，小云说你是她的朋友！",
+      "pt": "Olá! Eu me chamo Ā Qiáng; a Xiǎo Yún disse que você é amigo(a) dela!"
+    },
+    {
+      "id": "aqiang-5mbo9g",
+      "file": "aqiang-5mbo9g.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你叫什么名字？你是从哪儿来的？",
+      "pt": "Como você se chama? De onde você vem?"
+    },
+    {
+      "id": "aqiang-1xsnrlf",
+      "file": "aqiang-1xsnrlf.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "化觉巷和大皮院都有清真寺，就在药店旁边！",
+      "pt": "Tanto na Huajuexiang quanto no Dapiyuan tem mesquita, bem ao lado da farmácia!"
+    },
+    {
+      "id": "aqiang-bt3cpn",
+      "file": "aqiang-bt3cpn.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "苏静说你给老周带了肉夹馍和凉皮！",
+      "pt": "A Sū Jìng contou que você levou ròujiāmó e liángpí para o Lǎo Zhōu!"
+    },
+    {
+      "id": "aqiang-10fh505",
+      "file": "aqiang-10fh505.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你还记得吗？我想每天七点起床打鼓！",
+      "pt": "Você lembra? Eu quero levantar às sete todo dia para tocar tambor!"
+    },
+    {
+      "id": "aqiang-1n6ee1v",
+      "file": "aqiang-1n6ee1v.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，别开玩笑了！小云说你是巴西人！",
+      "pt": "Haha, sem brincadeira! A Xiǎo Yún disse que você é do Brasil!"
+    },
+    {
+      "id": "aqiang-1ec5lba",
+      "file": "aqiang-1ec5lba.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：你好，我是巴西人！请问，去清真寺怎么走？",
+      "pt": "Diga: olá, eu sou brasileiro(a)! Por favor, como vou para a mesquita?"
+    },
+    {
+      "id": "aqiang-11ntp7t",
+      "file": "aqiang-11ntp7t.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对，我叫阿强！清真寺在药店旁边，对面很好看！",
+      "pt": "Sim, me chamo Ā Qiáng! A mesquita fica ao lado da farmácia, e em frente é bem bonito!"
+    },
+    {
+      "id": "aqiang-1lb9pfd",
+      "file": "aqiang-1lb9pfd.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！杨阿姨用刻刀和牛皮做皮影，在清真寺旁边！",
+      "pt": "Sim! A Yáng Āyí usa faca de entalhe e couro de boi no teatro de sombras, ao lado da mesquita!"
+    },
+    {
+      "id": "aqiang-1pe7xp6",
+      "file": "aqiang-1pe7xp6.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "巴西朋友！一直往前走！先去大皮院药店找何姐！",
+      "pt": "Amigo(a) do Brasil! Siga sempre em frente! Passe antes na farmácia da Hé Jiě no Dapiyuan!"
+    },
+    {
+      "id": "aqiang-1v288s7",
+      "file": "aqiang-1v288s7.mp3",
+      "voice": "aqiang",
+      "scene": "A2 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "大皮院清真寺就在何姐药店旁边。",
+      "pt": "A mesquita do Dapiyuan fica logo ao lado da farmácia da Hé Jiě."
+    },
+    {
+      "id": "hejie-1gz673n",
+      "file": "hejie-1gz673n.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！阿强让你来大皮院看清真寺了吧？",
+      "pt": "Olá! O Ā Qiáng te mandou vir ao Dapiyuan ver a mesquita, né?"
+    },
+    {
+      "id": "hejie-r8dqiz",
+      "file": "hejie-r8dqiz.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "今天风很大，你怎么了？哪儿不舒服？",
+      "pt": "Hoje venta muito; o que houve com você? O que está sentindo?"
+    },
+    {
+      "id": "hejie-qxk2d8",
+      "file": "hejie-qxk2d8.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "进药店坐一下吧，这里有热水，多喝热水就不冷了！",
+      "pt": "Entre na farmácia e sente um pouco; aqui tem água quente, beber muita água quente tira o frio!"
+    },
+    {
+      "id": "hejie-1x6ivuj",
+      "file": "hejie-1x6ivuj.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周吃了肉夹馍和热茶？这样就不冷了！",
+      "pt": "O Lǎo Zhōu comeu ròujiāmó e tomou chá quente? Assim não passa frio!"
+    },
+    {
+      "id": "hejie-7rfhap",
+      "file": "hejie-7rfhap.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "上次方丽帮我选的新手机真好用，谢谢你们！",
+      "pt": "O celular novo que a Fāng Lì me ajudou a escolher da outra vez é ótimo, obrigada!"
+    },
+    {
+      "id": "hejie-1re6guf",
+      "file": "hejie-1re6guf.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，大鼓在鼓楼，我这里是药店！",
+      "pt": "Haha, tambor grande fica na Torre do Tambor; aqui é uma farmácia!"
+    },
+    {
+      "id": "hejie-tz14hq",
+      "file": "hejie-tz14hq.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：风大，我头疼，药店有热水吗？",
+      "pt": "Diga: o vento está forte, estou com dor de cabeça; a farmácia tem água quente?"
+    },
+    {
+      "id": "hejie-12776va",
+      "file": "hejie-12776va.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！大皮院清真寺就在我药店旁边，很好看！",
+      "pt": "Sim! A mesquita do Dapiyuan fica bem ao lado da minha farmácia; é muito bonita!"
+    },
+    {
+      "id": "hejie-1jobnro",
+      "file": "hejie-1jobnro.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！感冒药二十块，一天三次，多喝热水！",
+      "pt": "Sim! O remédio para resfriado custa vinte yuan, três vezes ao dia, e muita água quente!"
+    },
+    {
+      "id": "hejie-1h03syx",
+      "file": "hejie-1h03syx.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "有！快喝热水！以后去西安站找刘师傅！",
+      "pt": "Tem! Beba logo água quente! Depois vá falar com o Liú Shīfu na Estação de Xi'an!"
+    },
+    {
+      "id": "hejie-myiwgy",
+      "file": "hejie-myiwgy.mp3",
+      "voice": "hejie",
+      "scene": "A2 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "刘师傅在西安站外面，很懂地铁！",
+      "pt": "O Liú Shīfu fica fora da Estação de Xi'an e conhece bem o metrô!"
+    },
+    {
+      "id": "liushifu-1gwxheh",
+      "file": "liushifu-1gwxheh.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！你是小云的朋友吧？何姐让你来的？",
+      "pt": "Olá! Você é amigo(a) da Xiǎo Yún, né? A Hé Jiě mandou você vir?"
+    },
+    {
+      "id": "liushifu-6wuvi",
+      "file": "liushifu-6wuvi.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "去清真寺不远，今天路堵，坐地铁更快！",
+      "pt": "A mesquita não é longe; hoje tem trânsito, ir de metrô é mais rápido!"
+    },
+    {
+      "id": "liushifu-37llkp",
+      "file": "liushifu-37llkp.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "风大容易不舒服，何姐药店有感冒药和体温计！",
+      "pt": "Com vento forte é fácil passar mal; na farmácia da Hé Jiě tem remédio para resfriado e termômetro!"
+    },
+    {
+      "id": "liushifu-1yyjsd2",
+      "file": "liushifu-1yyjsd2.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "方丽用手机帮老周买单了？还好有她！",
+      "pt": "A Fāng Lì pagou a conta pelo celular para o Lǎo Zhōu? Ainda bem que temos ela!"
+    },
+    {
+      "id": "liushifu-y431jx",
+      "file": "liushifu-y431jx.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你住在鼓楼附近，星期六看大鼓走路就能到！",
+      "pt": "Você mora perto da Torre do Tambor; no sábado dá para ir a pé ver o tambor grande!"
+    },
+    {
+      "id": "liushifu-14tfrik",
+      "file": "liushifu-14tfrik.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，我是司机，不卖肉夹馍和凉皮！",
+      "pt": "Haha, eu sou motorista, não vendo ròujiāmó nem liángpí!"
+    },
+    {
+      "id": "liushifu-90p29p",
+      "file": "liushifu-90p29p.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：师傅，请问去清真寺怎么坐地铁？几号线？谢谢！",
+      "pt": "Diga: motorista, por favor, como vou de metrô até a mesquita? Qual linha? Obrigado!"
+    },
+    {
+      "id": "liushifu-1yf2tme",
+      "file": "liushifu-1yf2tme.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "认识！我住在小云旁边，常吃老马的泡馍！",
+      "pt": "Conheço! Moro ao lado da Xiǎo Yún e sempre como o paomo do Lǎo Mǎ!"
+    },
+    {
+      "id": "liushifu-1r0wkrr",
+      "file": "liushifu-1r0wkrr.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "有！何姐药店有感冒药和体温计，多喝热水最好！",
+      "pt": "Tem! A farmácia da Hé Jiě tem remédio para resfriado e termômetro; beber muita água quente é o melhor!"
+    },
+    {
+      "id": "liushifu-1loflqh",
+      "file": "liushifu-1loflqh.mp3",
+      "voice": "liushifu",
+      "scene": "A2 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "不客气！去清真寺坐地铁四号线最快，多喝热水！",
+      "pt": "De nada! Para a mesquita a linha 4 do metrô é a mais rápida; beba muita água quente!"
     },
     {
       "id": "xiaoyun-z4texi",
@@ -8119,6 +9439,666 @@
       "lang": "zh",
       "de": "今天星期五，五月九号！住在鼓楼附近真方便，明天星期六我们鼓楼见！",
       "pt": "Hoje é sexta, nove de maio! Morar perto da Torre é muito prático; amanhã, sábado, a gente se vê lá!"
+    },
+    {
+      "id": "sujing-pjf6w0",
+      "file": "sujing-pjf6w0.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！听说你刚在老马泡馍馆吃了羊肉泡馍，汤一定很好喝吧？",
+      "pt": "Olá! Ouvi dizer que você acabou de comer paomo de carneiro na loja do Lǎo Mǎ; o caldo estava bom, né?"
+    },
+    {
+      "id": "sujing-mfu9g7",
+      "file": "sujing-mfu9g7.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我刚才去了老白的店：这是刚做好的肉夹馍，那是凉皮，都是西安名吃！",
+      "pt": "Passei agora na barraca do Lǎo Bái: este é o ròujiāmó fresquinho e aquilo é o liángpí; são pratos famosos de Xi'an!"
+    },
+    {
+      "id": "sujing-j4nqma",
+      "file": "sujing-j4nqma.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老马做羊肉泡馍，老白在化觉巷旁边卖肉夹馍和凉皮，一共二十块。",
+      "pt": "O Lǎo Mǎ faz paomo de carneiro; o Lǎo Bái vende ròujiāmó e liángpí ao lado da Huajuexiang, vinte yuan no total."
+    },
+    {
+      "id": "sujing-pi38i5",
+      "file": "sujing-pi38i5.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我要去送快递了，你帮我带给鼓楼下面的老周吧！你自己要吃什么？",
+      "pt": "Preciso entregar umas encomendas; leve isso para o Lǎo Zhōu embaixo da Torre do Tambor! E você, o que vai pedir?"
+    },
+    {
+      "id": "sujing-1x3yooh",
+      "file": "sujing-1x3yooh.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "听说老周有围巾，在鼓楼下面看地图呢，带个肉夹馍给他正好！",
+      "pt": "Ouvi dizer que o Lǎo Zhōu está de cachecol vendo o mapa embaixo da Torre; levar um ròujiāmó para ele cai bem!"
+    },
+    {
+      "id": "sujing-58vul8",
+      "file": "sujing-58vul8.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你上次买的辣子和牛肉还在吧？凉皮加一点儿西安辣子特别好吃！",
+      "pt": "Ainda tem aquela pimenta e carne de boi que comprou da outra vez? Liángpí com um pouco de pimenta de Xi'an é ótimo!"
+    },
+    {
+      "id": "sujing-1q3iy40",
+      "file": "sujing-1q3iy40.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，可别搞错了！羊肉泡馍是老马做的，老白卖的是肉夹馍和凉皮！",
+      "pt": "Haha, não confunda! Quem faz paomo de carneiro é o Lǎo Mǎ; o que o Lǎo Bái vende é ròujiāmó e liángpí!"
+    },
+    {
+      "id": "sujing-d3lia2",
+      "file": "sujing-d3lia2.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：我要一个肉夹馍，还要那个凉皮！",
+      "pt": "Diga: quero um ròujiāmó, e quero aquele liángpí também!"
+    },
+    {
+      "id": "sujing-1qgcdh6",
+      "file": "sujing-1qgcdh6.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "太贵了吗？不贵！在北院门，这个肉夹馍加那个凉皮一共二十块，很便宜了。",
+      "pt": "Caro demais? Não é caro! Na Beiyuanmen, este ròujiāmó mais aquele liángpí por vinte yuan no total é bem barato."
+    },
+    {
+      "id": "sujing-qqzdnl",
+      "file": "sujing-qqzdnl.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！就在化觉巷旁边，离老马店对面不远，他们做了很多年好朋友！",
+      "pt": "Sim! Bem ao lado da Huajuexiang, em frente não longe do Lǎo Mǎ; os dois são bons amigos há muitos anos!"
+    },
+    {
+      "id": "sujing-3ep4zm",
+      "file": "sujing-3ep4zm.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "好！肉夹馍还很热，和凉皮一起打包好了，你快去鼓楼找老周吧！",
+      "pt": "Boa! O ròujiāmó ainda está bem quente, embalado junto com o liángpí; leve logo para o Lǎo Zhōu na Torre do Tambor!"
+    },
+    {
+      "id": "sujing-10qajzs",
+      "file": "sujing-10qajzs.mp3",
+      "voice": "sujing",
+      "scene": "B1 sujing_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周每天在鼓楼下面喝热茶。",
+      "pt": "O Lǎo Zhōu toma chá quente todo dia embaixo da Torre do Tambor."
+    },
+    {
+      "id": "laozhou-1uzq4ok",
+      "file": "laozhou-1uzq4ok.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！苏静托你带了老白的肉夹馍和凉皮来鼓楼？你真客气！",
+      "pt": "Olá! A Sū Jìng pediu para você trazer ròujiāmó e liángpí do Lǎo Bái até a Torre do Tambor? Que gentileza!"
+    },
+    {
+      "id": "laozhou-1149jrx",
+      "file": "laozhou-1149jrx.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "今天鼓楼下面风太大了，吃凉皮太冷，我还是吃热的肉夹馍、喝热茶！",
+      "pt": "Hoje venta demais embaixo da Torre do Tambor; comer liángpí é frio demais, prefiro ròujiāmó quente e chá quente!"
+    },
+    {
+      "id": "laozhou-vub58x",
+      "file": "laozhou-vub58x.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你看，钟楼就在鼓楼对面。杨阿姨还在化觉巷用刻刀和牛皮做皮影呢！",
+      "pt": "Olha, a Torre do Sino fica bem em frente à Torre do Tambor. E a Yáng Āyí segue fazendo teatro de sombras com faca de entalhe e couro de boi na Huajuexiang!"
+    },
+    {
+      "id": "laozhou-17uwv7k",
+      "file": "laozhou-17uwv7k.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老习惯了，我没有手机，不能扫码买单，都是北广济街的方丽帮我算账！",
+      "pt": "Costume antigo: eu não tenho celular e não pago por QR; é sempre a Fāng Lì da 北广济街 que me ajuda com a conta!"
+    },
+    {
+      "id": "laozhou-1f36gxr",
+      "file": "laozhou-1f36gxr.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "上次跟你说过钟楼和鼓楼：早上钟楼、晚上鼓楼，站在这里看最清楚！",
+      "pt": "Te contei da outra vez sobre a Torre do Sino e a do Tambor: Torre do Sino de manhã, Torre do Tambor à noite; daqui se vê tudo!"
+    },
+    {
+      "id": "laozhou-xb1nkn",
+      "file": "laozhou-xb1nkn.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "听说阿强跟你聊了大皮院的清真寺？走完再来鼓楼喝热茶正好！",
+      "pt": "Ouvi dizer que o Ā Qiáng conversou contigo sobre a mesquita do Dapiyuan? Depois de andar, um chá quente aqui cai bem!"
+    },
+    {
+      "id": "laozhou-1w726kk",
+      "file": "laozhou-1w726kk.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，我可没有手机，怎么扫码呀！还是聊天气和钟楼吧！",
+      "pt": "Haha, eu não tenho celular, como vou escanear QR! Melhor falar do tempo e da Torre do Sino!"
+    },
+    {
+      "id": "laozhou-173w49u",
+      "file": "laozhou-173w49u.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：鼓楼下面太冷了，钟楼就在对面，你快喝热茶吧！",
+      "pt": "Diga: está frio demais embaixo da Torre do Tambor, a Torre do Sino fica bem em frente, tome logo seu chá quente!"
+    },
+    {
+      "id": "laozhou-lfb529",
+      "file": "laozhou-lfb529.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！陕西皮影一定要用好牛皮，杨阿姨用刻刀一点一点做出来的！",
+      "pt": "Sim! O teatro de sombras de Shaanxi precisa de bom couro de boi; a Yáng Āyí faz tudo aos poucos com a faca de entalhe!"
+    },
+    {
+      "id": "laozhou-uuz1nt",
+      "file": "laozhou-uuz1nt.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "凉皮热天吃最舒服！今天风太大，我吃热的肉夹馍，凉皮给你吃！",
+      "pt": "Liángpí em dia quente é maravilhoso! Hoje venta demais, então fico com o ròujiāmó quente e dou o liángpí para você!"
+    },
+    {
+      "id": "laozhou-vjilr6",
+      "file": "laozhou-vjilr6.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "谢谢你带来肉夹馍！你去北广济街找方丽，她有手机，帮我买单！",
+      "pt": "Obrigado por trazer o ròujiāmó! Vá falar com a Fāng Lì na 北广济街; ela tem celular e acerta a conta para mim!"
+    },
+    {
+      "id": "laozhou-xbalny",
+      "file": "laozhou-xbalny.mp3",
+      "voice": "laozhou",
+      "scene": "B1 laozhou_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "她就在北广济街修手机的地方。",
+      "pt": "Ela está na banca de conserto de celular na 北广济街."
+    },
+    {
+      "id": "fangli-d4qu4v",
+      "file": "fangli-d4qu4v.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！老周让你过来找我买单了吧？我刚修完一部手机！",
+      "pt": "Olá! O Lǎo Zhōu mandou você passar aqui para acertar a conta, né? Acabei de consertar um celular!"
+    },
+    {
+      "id": "fangli-tw37kq",
+      "file": "fangli-tw37kq.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老周没有手机，买东西、买单都是我用手机帮他扫码，大家都是好朋友！",
+      "pt": "O Lǎo Zhōu não tem celular; sou eu quem escaneia e paga as contas pelo celular para ele, somos todos bons amigos!"
+    },
+    {
+      "id": "fangli-1ahggnr",
+      "file": "fangli-1ahggnr.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "老白的肉夹馍和凉皮一共二十块，我的手机已经准备好二维码，可以买单了！",
+      "pt": "O ròujiāmó e o liángpí do Lǎo Bái dão vinte yuan no total; meu celular já está com o QR code pronto para pagar!"
+    },
+    {
+      "id": "fangli-n291w2",
+      "file": "fangli-n291w2.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "上次你刚用老白的新二维码买单打包了辣子和牛肉，现在很熟悉了吧？",
+      "pt": "Da outra vez você usou o QR novo do Lǎo Bái para pagar e levar pimenta e carne de boi; agora já está acostumado, né?"
+    },
+    {
+      "id": "fangli-14cegfe",
+      "file": "fangli-14cegfe.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "听说你去了大皮院清真寺旁边的药店？何姐一定又让你多喝热水了！",
+      "pt": "Ouvi dizer que você foi na farmácia ao lado da mesquita do Dapiyuan? A Hé Jiě com certeza te receitou água quente de novo!"
+    },
+    {
+      "id": "fangli-132tstz",
+      "file": "fangli-132tstz.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，二十块真的不贵！肉夹馍都送给老周了，可不能不买单呀！",
+      "pt": "Haha, vinte yuan não é caro mesmo! O ròujiāmó já foi para o Lǎo Zhōu, não dá para sair sem pagar!"
+    },
+    {
+      "id": "fangli-l6u83r",
+      "file": "fangli-l6u83r.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：对不起麻烦你了，请用手机帮我买单，谢谢方丽！",
+      "pt": "Diga: desculpe o incômodo, por favor acerte a conta pelo celular para mim, obrigado Fāng Lì!"
+    },
+    {
+      "id": "fangli-ho18q1",
+      "file": "fangli-ho18q1.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对，他从来不用手机，看地图、问时间，我们这些朋友都愿意帮他！",
+      "pt": "Sim, ele nunca usa celular; olha mapa, pergunta as horas, e nós amigos ajudamos com prazer!"
+    },
+    {
+      "id": "fangli-a6mkjv",
+      "file": "fangli-a6mkjv.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "我家就三个人，爸爸、妈妈和我，夏天常买老白的肉夹馍和凉皮回家吃！",
+      "pt": "Somos só três em casa, pai, mãe e eu; no verão sempre compramos ròujiāmó e liángpí do Lǎo Bái para levar!"
+    },
+    {
+      "id": "fangli-v0756h",
+      "file": "fangli-v0756h.mp3",
+      "voice": "fangli",
+      "scene": "B1 fangli_liangpi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "没关系，不客气！我已经用手机买单好了，有时间再来北广济街看看！",
+      "pt": "Não tem problema, de nada! Já paguei a conta pelo celular; quando tiver tempo passe de novo na 北广济街!"
+    },
+    {
+      "id": "aqiang-j2hkmw",
+      "file": "aqiang-j2hkmw.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！我叫阿强，刚听小云说北院门来了个新朋友！",
+      "pt": "Olá! Eu me chamo Ā Qiáng; acabei de ouvir da Xiǎo Yún que chegou um(a) amigo(a) novo(a) na Beiyuanmen!"
+    },
+    {
+      "id": "aqiang-1gnoy0k",
+      "file": "aqiang-1gnoy0k.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你叫什么名字，是从哪儿来西安玩的？",
+      "pt": "Como você se chama e de onde veio visitar Xi'an?"
+    },
+    {
+      "id": "aqiang-xx5gzi",
+      "file": "aqiang-xx5gzi.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "化觉巷和大皮院都有老清真寺，大皮院清真寺在何姐药店旁边，对面也很大！",
+      "pt": "Tanto na Huajuexiang quanto no Dapiyuan há mesquitas antigas; a do Dapiyuan fica ao lado da farmácia da Hé Jiě, e em frente é bem amplo!"
+    },
+    {
+      "id": "aqiang-1iid24w",
+      "file": "aqiang-1iid24w.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "苏静说你买了老白的肉夹馍和凉皮带给老周？老周肯定很高兴！",
+      "pt": "A Sū Jìng contou que você pegou ròujiāmó e liángpí do Lǎo Bái para o Lǎo Zhōu? Ele com certeza ficou feliz!"
+    },
+    {
+      "id": "aqiang-1h5dhjk",
+      "file": "aqiang-1h5dhjk.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "上次跟你说过，我现在还是每天七点起床，打完鼓再逛北院门！",
+      "pt": "Como te contei da outra vez, continuo levantando às sete todo dia para tocar tambor antes de passear pela Beiyuanmen!"
+    },
+    {
+      "id": "aqiang-wiil5h",
+      "file": "aqiang-wiil5h.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，别逗了！小云刚才还说她见到一位巴西朋友！",
+      "pt": "Haha, não brinca! A Xiǎo Yún acabou de dizer que encontrou um(a) amigo(a) brasileiro(a)!"
+    },
+    {
+      "id": "aqiang-1ywii52",
+      "file": "aqiang-1ywii52.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：你好阿强，我是巴西人，请问去清真寺怎么走？",
+      "pt": "Diga: olá Ā Qiáng, eu sou brasileiro(a); por favor, como chego à mesquita?"
+    },
+    {
+      "id": "aqiang-10swe0c",
+      "file": "aqiang-10swe0c.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对，我叫阿强！大皮院清真寺就在何姐药店旁边，对面有很多店，非常好看！",
+      "pt": "Sim, me chamo Ā Qiáng! A mesquita do Dapiyuan fica ao lado da farmácia da Hé Jiě, com várias lojas em frente, muito bonito!"
+    },
+    {
+      "id": "aqiang-1bun76e",
+      "file": "aqiang-1bun76e.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！杨阿姨在化觉巷用刻刀和牛皮做皮影，走过去也能看清真寺！",
+      "pt": "Sim! A Yáng Āyí faz teatro de sombras com faca de entalhe e couro de boi na Huajuexiang; passando lá dá para ver a mesquita!"
+    },
+    {
+      "id": "aqiang-6dyjop",
+      "file": "aqiang-6dyjop.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "欢迎巴西朋友！一直往前走就能到大皮院，何姐的药店就在清真寺旁边！",
+      "pt": "Bem-vindo(a), amigo(a) do Brasil! Siga sempre em frente até o Dapiyuan; a farmácia da Hé Jiě fica ao lado da mesquita!"
+    },
+    {
+      "id": "aqiang-1cn43oq",
+      "file": "aqiang-1cn43oq.mp3",
+      "voice": "aqiang",
+      "scene": "B1 aqiang_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "今天风大，去何姐那里多喝热水再看清真寺！",
+      "pt": "Hoje venta muito; beba bastante água quente com a Hé Jiě antes de visitar a mesquita!"
+    },
+    {
+      "id": "hejie-nsxld4",
+      "file": "hejie-nsxld4.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！阿强说你要来逛大皮院清真寺？它就在我药店旁边！",
+      "pt": "Olá! O Ā Qiáng disse que você vinha visitar a mesquita do Dapiyuan? Ela fica bem ao lado da minha farmácia!"
+    },
+    {
+      "id": "hejie-1cz4ngv",
+      "file": "hejie-1cz4ngv.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你在外面走了这么久，风又大，你怎么了？哪儿不舒服吗？",
+      "pt": "Você andou tanto lá fora com esse vento; o que houve? Está sentindo algum mal-estar?"
+    },
+    {
+      "id": "hejie-1lxf2cg",
+      "file": "hejie-1lxf2cg.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "快进药店休息一下，我这里一直有热水，喝热水以后再去看旁边的清真寺！",
+      "pt": "Entre logo na farmácia para descansar um pouco; sempre tenho água quente aqui, e depois você vai ver a mesquita ao lado!"
+    },
+    {
+      "id": "hejie-1typg11",
+      "file": "hejie-1typg11.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "听说你给老周送了肉夹馍？他喝热茶、吃热的，今天一定很舒服！",
+      "pt": "Ouvi dizer que você levou ròujiāmó para o Lǎo Zhōu? Comendo quentinho com chá quente, hoje ele deve estar ótimo!"
+    },
+    {
+      "id": "hejie-1olj5m7",
+      "file": "hejie-1olj5m7.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "感谢上次你和方丽帮我买了新手机，现在药店联系老朋友方便多了！",
+      "pt": "Obrigada por você e a Fāng Lì me ajudarem a comprar o celular novo; agora falo muito mais fácil com os velhos amigos!"
+    },
+    {
+      "id": "hejie-1eot6jx",
+      "file": "hejie-1eot6jx.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，我开了二十年药店，从来不卖大鼓！今天风大，你头疼了吧？",
+      "pt": "Haha, faz vinte anos que tenho esta farmácia e nunca vendo tambor grande! Hoje venta muito, você ficou com dor de cabeça, né?"
+    },
+    {
+      "id": "hejie-17s9ju9",
+      "file": "hejie-17s9ju9.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：今天风大，我头疼，药店有热水吗？然后我去看清真寺！",
+      "pt": "Diga: hoje venta muito, estou com dor de cabeça; a farmácia tem água quente? Depois vou ver a mesquita!"
+    },
+    {
+      "id": "hejie-1mo4z6a",
+      "file": "hejie-1mo4z6a.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对！大皮院清真寺是很老的寺，就在我药店旁边，里面特别好看！",
+      "pt": "Sim! A mesquita do Dapiyuan é um templo muito antigo, bem ao lado da farmácia; lá dentro é super bonito!"
+    },
+    {
+      "id": "hejie-1vfn64h",
+      "file": "hejie-1vfn64h.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "对，一直都是二十块！一天三次，吃饭以后吃，最重要的是多喝热水！",
+      "pt": "Sim, sempre foi vinte yuan! Três vezes ao dia, depois de comer, e o mais importante é beber muita água quente!"
+    },
+    {
+      "id": "hejie-9xkldv",
+      "file": "hejie-9xkldv.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "当然有！多喝热水，头就不疼了。看完清真寺去西安站找刘师傅，问问坐地铁怎么方便！",
+      "pt": "Claro que tem! Beba bastante água quente que a dor passa. Depois da mesquita, passe na Estação de Xi'an falar com o Liú Shīfu sobre o metrô!"
+    },
+    {
+      "id": "hejie-3phccq",
+      "file": "hejie-3phccq.mp3",
+      "voice": "hejie",
+      "scene": "B1 hejie_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "刘师傅很实在，坐地铁快的时候他就让你坐地铁！",
+      "pt": "O Liú Shīfu é muito honesto: quando o metrô é mais rápido, ele mesmo manda ir de metrô!"
+    },
+    {
+      "id": "liushifu-bgwmu6",
+      "file": "liushifu-bgwmu6.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你好！小云的巴西朋友！何姐说你在大皮院喝热水，现在要去清真寺吗？",
+      "pt": "Olá! O(a) amigo(a) brasileiro(a) da Xiǎo Yún! A Hé Jiě disse que você tomou água quente no Dapiyuan; agora vai à mesquita?"
+    },
+    {
+      "id": "liushifu-15msmam",
+      "file": "liushifu-15msmam.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "真的，去北院门和清真寺这一带，今天开车堵，坐地铁更快、更省钱！",
+      "pt": "De verdade, para ir à região da Beiyuanmen e da mesquita, de carro hoje pega trânsito; ir de metrô é mais rápido e mais barato!"
+    },
+    {
+      "id": "liushifu-axgt8c",
+      "file": "liushifu-axgt8c.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "风大，要是不舒服，何姐药店有感冒药和体温计，不过多喝热水最有用！",
+      "pt": "Venta muito; se passar mal, a farmácia da Hé Jiě tem remédio e termômetro, mas beber muita água quente é o mais útil!"
+    },
+    {
+      "id": "liushifu-7mesqf",
+      "file": "liushifu-7mesqf.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "方丽帮老周买单了？老周没手机，附近的朋友们都很愿意帮他！",
+      "pt": "A Fāng Lì acertou a conta para o Lǎo Zhōu? Como ele não tem celular, os amigos por perto ajudam com gosto!"
+    },
+    {
+      "id": "liushifu-1fwy33u",
+      "file": "liushifu-1fwy33u.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你住在鼓楼附近真方便，看完清真寺走路回去，星期六还能直接看大鼓！",
+      "pt": "Morar perto da Torre do Tambor é ótimo: depois da mesquita volta a pé e no sábado ainda vê o tambor grande!"
+    },
+    {
+      "id": "liushifu-2uebdd",
+      "file": "liushifu-2uebdd.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "哈哈，我是司机，不卖吃的！吃肉夹馍要去老白那里，找我要问坐车！",
+      "pt": "Haha, eu sou motorista, não vendo comida! Ròujiāmó é com o Lǎo Bái; comigo você pergunta de transporte!"
+    },
+    {
+      "id": "liushifu-12xltvw",
+      "file": "liushifu-12xltvw.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "你说：师傅，请问去清真寺怎么坐地铁几号线？谢谢你！",
+      "pt": "Diga: motorista, por favor, qual linha de metrô pego para ir à mesquita? Obrigado!"
+    },
+    {
+      "id": "liushifu-litrfx",
+      "file": "liushifu-litrfx.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "认识，老朋友了！小云在北院门长大，她爷爷老马的泡馍我也经常去吃！",
+      "pt": "Conheço, velhos amigos! A Xiǎo Yún cresceu na Beiyuanmen, e eu também vou sempre comer o paomo do avô dela, o Lǎo Mǎ!"
+    },
+    {
+      "id": "liushifu-1cd9upe",
+      "file": "liushifu-1cd9upe.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "有！何姐药店感冒药和体温计都有，不过在外面玩，多喝热水真的很有用！",
+      "pt": "Tem! Na farmácia da Hé Jiě tem remédio e termômetro, mas passeando fora de casa, beber muita água quente ajuda muito!"
+    },
+    {
+      "id": "liushifu-1e1kksp",
+      "file": "liushifu-1e1kksp.mp3",
+      "voice": "liushifu",
+      "scene": "B1 liushifu_qingzhensi",
+      "city": "xian",
+      "lang": "zh",
+      "de": "不客气！去清真寺坐地铁四号线最方便，下车一直往前走就到北院门，记得多喝热水！",
+      "pt": "De nada! Para a mesquita a linha 4 do metrô é a mais prática; desça e siga sempre em frente até a Beiyuanmen, e lembre de beber muita água quente!"
     }
   ]
 }
