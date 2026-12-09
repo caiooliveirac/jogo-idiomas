@@ -4,6 +4,8 @@
 // Bateu a meta → o item some → ninguém cria mais nada daquele eixo. Sem DOM, sem rede (T-06).
 import { casario } from './casario.ts'
 import { CANONICAL_KNOWLEDGE, npcProfileFor } from './conhecimento.ts'
+import { fichaRica } from './conversa/ficha-rica.ts'
+import type { Ficha } from './conversa/tipos.ts'
 import type { MapData } from './map.ts'
 import type { CityContent } from './types.ts'
 
@@ -18,7 +20,7 @@ export const EIXOS: Record<Eixo, { nome: string; executor: Executor; lote: numbe
   area: { nome: 'área caminhável (m²)', executor: 'mission', lote: 4000, grupo: 'mapa', como: 'Crescer `bounds` com quarteirões novos (casario do kit da cidade), em escala real contra o herói de 1,74 m.' },
   fachadas: { nome: 'fachadas figurantes (casario com o kit da cidade)', executor: 'mission', lote: 8, grupo: 'mapa', como: 'Caixas `kind: \'casa\'` sem `name` nem `modelo`, com `frente` para a rua, preenchidas pelo `kitCasas` da própria cidade (nunca o de outra). Conta cada vaga de `casario()` (core/casario.ts), a mesma que o render enche.' },
   npcs: { nome: 'moradores com corpo do elenco', executor: 'mission', lote: 3, grupo: 'gente', como: 'Morador novo da cidade com `modelo` do elenco (`src/content/<cidade>-elenco.ts`; o `elenco.ts` antigo está congelado), ficha no vault e falas pela régua (skills `jogo-morador`, `jogo-aprender`, `jogo-curso`). Nunca boneco simples.' },
-  conversa: { nome: 'moradores na conversa livre', executor: 'mission', lote: 3, grupo: 'gente', como: 'Ficha em `src/content/conversa/<cidade>.ts` para moradores que já existem (skill `jogo-motor-npc`).' },
+  conversa: { nome: 'moradores com ficha rica na conversa livre', executor: 'mission', lote: 5, grupo: 'gente', como: 'Ganho de Dublin levado ao motor: todo morador com corpo tem ficha autoral que passa em `faltasFichaRica` (src/core/conversa/ficha-rica.ts): quem/personalidade/jeito de falar/jeito de ensinar/humor/motivo, gostos ≥ 4, opiniões ≥ 3, relações ≥ 3 com o elenco, fatos ≥ 5 (reais e do cânone, sem contradizer cenas e preços), improvisável, desconhece, curiosidades, rotina nos 3 períodos, objetos ≥ 3, `oportunidades` ≥ 1 com ids reais do currículo do idioma, `local` completo e `genero`. Modelo: `src/content/conversa/dublin.ts` (14 de 14). Ficha que já existe: COMPLETE só o que falta, sem reescrever o resto (skill `jogo-motor-npc`). Ver quem falta: `npm run metas -- <cidade>` (lista em "já existe") ou `faltasFichaRica`.' },
   missoes: { nome: 'missões (fios do caderno)', executor: 'mission', lote: 2, grupo: 'gente', como: '`npm run novo -- <slug> --npc <id> --cidade <cidade>` e um fio em `CityContent.fios`; norte do currículo nas cenas. Ganchos com vários moradores, sem história linear.' },
   guia: { nome: 'moradores no Guia (perfil de conhecimento)', executor: 'mission', lote: 3, grupo: 'gente', como: 'Ganho de Dublin levado ao motor: todo morador com corpo tem perfil no Guia, para o jogador perguntar fora da missão. Perfil em `src/content/data/conhecimento/<cidade>.json` (`npcs.<id>`: lugar, tom, `knownTopics`, `knownIntents`, `intro`/`dontKnowLine` nos 3 níveis, encaminhamento honesto a outro morador) e, se faltar assunto, intenções `<cidade>:*` com perguntas sugeridas e aliases em pt + idioma da cidade. Modelo: `src/content/data/conhecimento/dublin.json` (14 de 14). Fatos e preços iguais às cenas e às fichas da conversa livre; nada inventado. Teste: `src/core/conhecimento.test.ts` verde.' },
   desafios: { nome: 'desafios pedagógicos com situação', executor: 'mission', lote: 2, grupo: 'gente', como: 'Ganho de Dublin/Freiburg levado ao motor: `CityContent.challenges` (ChallengeDef de core/pedagogia.ts, CHALLENGE_SCHEMA) ancorado numa cena ou fio que JÁ existe, com oportunidades por habilidade e ids do currículo do idioma; e a situação correspondente no pacote `src/content/<cidade>-storylets.json` (storylet com `challengeId`), aplicado por `loadStoryletPack` em `src/content/<cidade>.ts`. Modelo: `src/content/dublin-desafios.ts` + `src/content/dublin-storylets.json`. Nenhum desafio bloqueia por nível; honestidade de modalidade (só marca escuta se houver áudio). Teste da cidade em `src/core/<cidade>-desafios.test.ts`.' },
@@ -36,11 +38,17 @@ export const META_PADRAO: Medida = {
 }
 
 /** Meta da cidade: a padrão, com `guia` = todos os moradores com corpo (nenhum morador fica mudo no Guia). */
-export function metaDaCidade(m: Pick<Medida, 'npcs'>, base: Medida = META_PADRAO): Medida {
-  return { ...base, guia: Math.max(1, m.npcs) }
+export function metaDaCidade(m: Pick<Medida, 'npcs'> & { conversaRica?: boolean }, base: Medida = META_PADRAO): Medida {
+  return { ...base, guia: Math.max(1, m.npcs), ...(m.conversaRica ? { conversa: Math.max(1, m.npcs) } : {}) }
 }
 
-export function medir(map: MapData, content: CityContent, fichasConversa = 0): Medida & { nomes: Partial<Record<Eixo, string[]>> } {
+/** A régua de ficha rica só vale quando o contrato novo da conversa (#819: `genero` nas fichas) já está no jogo;
+ *  antes disso o eixo conta fichas autorais como sempre, para a fila não refazer as fichas que a #819 traz. */
+export function reguaRicaAtiva(fichas: Readonly<Record<string, Ficha>>): boolean {
+  return Object.values(fichas).some(f => 'genero' in f)
+}
+
+export function medir(map: MapData, content: CityContent, fichasConversa: number | Readonly<Record<string, Ficha>> = 0, rica = typeof fichasConversa === 'object' && reguaRicaAtiva(fichasConversa)): Medida & { nomes: Partial<Record<Eixo, string[]>>; conversaRica: boolean } {
   const comModelo = map.boxes.filter(b => b.modelo && !b.parteDe)
   const marcos = [...new Set(comModelo.filter(b => b.kind !== 'barraca').map(b => b.modelo!.nome))]
   const barracas = [...new Set(comModelo.filter(b => b.kind === 'barraca').map(b => b.modelo!.nome))]
@@ -53,13 +61,17 @@ export function medir(map: MapData, content: CityContent, fichasConversa = 0): M
   const fios = (content.fios ?? []).map(f => f.id)
   const guia = npcs.filter(id => npcProfileFor(CANONICAL_KNOWLEDGE, content.id, id) !== undefined)
   const desafios = (content.challenges ?? []).map(c => c.id)
+  const fichas = typeof fichasConversa === 'object' ? fichasConversa : {}
+  const conversa = typeof fichasConversa === 'number' ? [] : rica
+    ? npcs.filter(id => fichas[id] && fichaRica(fichas[id])) : Object.keys(fichas)
   return {
     marcos: marcos.length, fachadas, kit: kit.length, ruas: ruas.length,
     area: Math.round((map.bounds.maxX - map.bounds.minX) * (map.bounds.maxZ - map.bounds.minZ)), // bounds já em metros de mundo
     ambiente: (['ceu', 'luz', 'chao'] as const).filter(k => amb[k]).length,
     enfeites: enfeites.length, interiores: map.interiors?.length ?? 0, npcs: npcs.length,
-    conversa: fichasConversa, missoes: fios.length, guia: guia.length, desafios: desafios.length,
-    nomes: { marcos, kit, ruas: ruas.map(r => r.nome), enfeites, interiores: (map.interiors ?? []).map(i => i.id), npcs, missoes: fios, guia, desafios },
+    conversa: typeof fichasConversa === 'number' ? fichasConversa : conversa.length, missoes: fios.length, guia: guia.length, desafios: desafios.length,
+    nomes: { marcos, kit, ruas: ruas.map(r => r.nome), enfeites, interiores: (map.interiors ?? []).map(i => i.id), npcs, missoes: fios, guia, desafios, ...(rica ? { conversa } : {}) },
+    conversaRica: rica,
   }
 }
 
