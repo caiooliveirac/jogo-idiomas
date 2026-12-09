@@ -3158,10 +3158,10 @@
     "joris": {
       "id": "joris",
       "name": "Joris",
-      "city": "freiburg",
-      "place": "Münsterplatz",
+      "city": "strasbourg",
+      "place": "Cathédrale",
       "tone": "generoso, viajante e descontraído",
-      "profession": "Carpinteiro alemão em viagem tradicional (Zimmermann auf der Walz); trabalha com madeira e telhados entre Freiburg e Strasbourg.",
+      "profession": "Carpinteiro em viagem tradicional (Walz); restaura telhados de madeira diante da catedral em Strasbourg antes de seguir para Colmar.",
       "limits": [
         "Recém-chegado na cidade: não conhece fofocas antigas",
         "Não vende comida nem livros",
@@ -3176,30 +3176,30 @@
       "knownIntents": [],
       "intro": {
         "A1": {
-          "target": "Klar! Ich erzähle es dir.",
-          "pt": "Claro! Eu te conto."
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
         },
         "A2": {
-          "target": "Gern! Auf der Walz lernt man einiges.",
-          "pt": "Com prazer! Na Walz a gente aprende bastante."
+          "target": "Avec plaisir ! Sur la route, on apprend vite.",
+          "pt": "Com prazer! Na estrada a gente aprende rápido."
         },
         "B1": {
-          "target": "Na klar, unter Reisenden teilt man gern, was man weiß.",
-          "pt": "Claro, entre viajantes a gente compartilha o que sabe."
+          "target": "Volontiers, entre voyageurs on partage volontiers ce qu’on sait.",
+          "pt": "Com gosto, entre viajantes a gente partilha com prazer o que sabe."
         }
       },
       "dontKnowLine": {
         "A1": {
-          "target": "Tut mir leid, ich bin auch neu hier.",
+          "target": "Désolé, je suis nouveau ici aussi.",
           "pt": "Desculpe, eu também sou novo aqui."
         },
         "A2": {
-          "target": "Da weiß ich leider nicht Bescheid, ich bin selbst auf der Durchreise.",
-          "pt": "Disso infelizmente não sei, eu mesmo estou de passagem."
+          "target": "Je ne sais pas vraiment, je ne reste qu’une semaine ici.",
+          "pt": "Não sei bem, só fico uma semana aqui."
         },
         "B1": {
-          "target": "Das liegt außerhalb meines Handwerks — frag lieber jemanden, der schon länger hier lebt.",
-          "pt": "Isso foge do meu ofício — pergunte melhor a alguém que mora aqui há mais tempo."
+          "target": "Ça dépasse mon métier de charpentier — demande plutôt à Henri ou à un habitant du quartier.",
+          "pt": "Isso foge do meu ofício de carpinteiro — pergunte melhor ao Henri ou a um morador do bairro."
         }
       }
     },
