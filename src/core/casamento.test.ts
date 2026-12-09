@@ -7,8 +7,17 @@ import { newGame, sayFree } from './game.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { cairo } from '../content/cairo.ts'
+import { cairoMapa } from '../content/cairo-mapa.ts'
 import { rpg } from '../content/rpg.ts'
-import type { Choice } from './types.ts'
+import { strasbourg } from '../content/strasbourg.ts'
+import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { dublin } from '../content/dublin.ts'
+import { dublinMapa } from '../content/dublin-mapa.ts'
+import { kyoto } from '../content/kyoto.ts'
+import { kyotoMapa } from '../content/kyoto-mapa.ts'
+import { xian } from '../content/xian.ts'
+import { xianMapa } from '../content/xian-mapa.ts'
+import { LEVELS, type Choice } from './types.ts'
 
 describe('answerKey: normalização exata por escrita', () => {
   it('elimina vírgulas (，、), pontuação e espaços em escrita sem espaço (ja/zh)', () => {
@@ -447,5 +456,155 @@ describe('honestidade pedagógica em sayFree / escolher()', () => {
     const g = jogoNo('ja', csJa)
     expect(sayFree(g, 'おちゃください', 'escrita')).toBe(csJa[0])
     expect(g.state.evidence.at(-1)!.producaoPropria).toBe(false)
+  })
+
+  it('sayFree não ignora o desempate nem deixa producao sobrepor uma opção visível errada', () => {
+    const errada = { de: 'J’aime de ce film.', pt: 'Erro', ok: false }
+    const certa = { de: 'J’aime ce film.', pt: 'Certa', ok: true, producoes: [errada.de] }
+    expect(sayFree(jogoNo('fr', [certa, errada]), errada.de)).toBe(errada)
+    const ambiguas = [{ ...certa, de: errada.de }, errada]
+    const g = jogoNo('fr', ambiguas)
+    expect(sayFree(g, errada.de)).toBeNull()
+    expect(g.state.evidence.at(-1)?.producaoPropria).toBe(false)
+  })
+
+  it('produção declarada já exibida no nodeText não prova autoria, inclusive em CJK', () => {
+    const cs = [{ de: 'お茶をください。', pt: 'Chá', ok: true, producoes: ['おちゃ、ください。'] }]
+    const g = jogoNo('ja', cs)
+    g.state.nodeText = ['おちゃ、ください。']
+    expect(sayFree(g, 'おちゃください')).toBe(cs[0])
+    expect(g.state.evidence.at(-1)?.producaoPropria).toBe(false)
+  })
+
+  it('sem reconhecimento, nem lixo nem cópia de fala do NPC prova produção', () => {
+    const g = jogoNo('en', [{ de: 'A cup of tea.', pt: 'Chá', ok: true }])
+    g.state.nodeText = ['Random prompt']
+    expect(sayFree(g, 'Random prompt')).toBeNull()
+    expect(g.state.evidence.at(-1)?.producaoPropria).toBe(false)
+  })
+
+})
+
+
+// Sondas independentes em conteúdo instalado, sem modificar as cenas.
+const CIDADES = [
+  [freiburg, freiburgMapa, 'hug_oi', 'bitte', 'danke bitte'],
+  [strasbourg, strasbourgMapa, 'marguerite_chevet', 'merci', 's’il vous plaît'],
+  [dublin, dublinMapa, 'niamh_moore', 'please', 'thanks please'],
+  [kyoto, kyotoMapa, 'daiki_menu', 'おねがいします', 'ありがとう'],
+  [xian, xianMapa, 'sujing_jiaren', '谢谢', '谢谢'],
+  [cairo, cairoMapa, 'hoda_kushari', 'لو سمحت', 'يا هدى، لو سمحت'],
+] as const
+
+describe('issue #829: cenas reais nos seis idiomas e três níveis', () => {
+  for (const [cidade, mapa, id, cortesia, ruido] of CIDADES) for (const nivel of LEVELS) {
+    it(`${cidade.id} ${nivel} ${id}: cópia, pontuação, cortesia e lixo`, () => {
+      const cs = cidade.dialog[nivel][id].choices.filter(c => !c.if && !c.skill)
+      expect(cs.some(c => c.ok)).toBe(true)
+      expect(cs.some(c => !c.ok)).toBe(true)
+      for (const c of cs) {
+        const texto = answerKey(c.de, cidade.lang)
+        expect(matchChoice(c.de, cs, cidade.lang), c.de).toBe(c)
+        expect(matchChoice(texto, cs, cidade.lang), texto).toBe(c)
+        if (tokensConteudo(c.de, cidade.lang).length) {
+          expect(matchChoice(`${c.de} ${cortesia}`, cs, cidade.lang), c.de).toBe(c)
+        }
+      }
+      for (const lixo of ['', '?!،。、，', "’''", 'zzqxv 89273', ruido]) {
+        expect(matchChoice(lixo, cs, cidade.lang), lixo).toBeNull()
+      }
+    })
+
+    it(`${cidade.id} ${nivel}: evidência real distingue cópia e produção declarada`, () => {
+      const no = cidade.dialog[nivel][id]
+      const abrir = () => {
+        const g = newGame(cidade, mapa, nivel, {}, rpg)
+        g.state.phase = 'dialogo'
+        g.state.node = id
+        g.state.hero.money = 10000
+        g.state.nodeText = no.lines.map(l => l.de)
+        return g
+      }
+      // Um caminho válido, sem pré-condições de flags/skills.
+      const cs = no.choices.filter(c => !c.if && !c.skill)
+      const certa = cs.find(c => c.ok && !c.info && c.producoes?.length)!
+      expect(certa).toBeDefined()
+      const copia = abrir()
+      expect(sayFree(copia, answerKey(certa.de, cidade.lang))).toBe(certa)
+      expect(copia.state.evidence.at(-1)?.producaoPropria).toBe(false)
+      const key = (t: string) => answerKey(t, cidade.lang)
+      const p = certa.producoes!.find(p =>
+        ![...no.lines.map(l => l.de), ...cs.map(c => c.de)].some(t => key(t).includes(key(p))))
+      expect(p, 'variante autoral disponível').toBeDefined()
+      const autoral = abrir()
+      expect(sayFree(autoral, key(p!), 'fala')).toBe(certa)
+      expect(autoral.state.evidence.at(-1)?.producaoPropria).toBe(true)
+      expect(autoral.state.evidence.at(-1)?.skill).toBe('fala')
+    })
+
+  }
+
+  it.each([
+    [freiburg, 'hug_oi', 'Ich möchte gerne eine Brezel, bitte', 'Ein Boot, danke bitte', 'A1'],
+    [strasbourg, 'marguerite_chevet', 'Oui, j’aime ce film car il est drole, merci', 'Oui, j’aime de ce film, merci', 'B1'],
+    [dublin, 'niamh_moore', 'A loaf of soda bread, thanks', 'Ten loaves, thanks', 'B1'],
+    [kyoto, 'daiki_menu', 'さかなにします、おねがいします', '魚をします、ありがとう', 'A1'],
+    [xian, 'liushifu_zhonglou', '师傅去鼓楼谢谢', '师傅我在鼓楼谢谢', 'A2'],
+    [cairo, 'hoda_kushari', 'عَايِز كُشَري يا هدى', 'عايز شاي لو سمحت يا هدى', 'B1'],
+  ] as const)('variante natural e erro com cortesia: %#', (cidade, id, certa, errada, nivel) => {
+    const cs = cidade.dialog[nivel][id].choices
+    expect(matchChoice(certa, cs, cidade.lang)?.ok, certa).toBe(true)
+    expect(matchChoice(errada, cs, cidade.lang)?.ok, errada).toBe(false)
+  })
+
+  // Todas as opções substantivas, sem condições de estado nem duplicatas de
+  // apresentação. O restante exige uma configuração de flags específica.
+  for (const [cidade, , , cortesia] of CIDADES) {
+    it(`${cidade.id}: varredura de cenas sem condicionais (A1/A2/B1)`, () => {
+      let sondas = 0
+      for (const nivel of LEVELS) for (const [id, no] of Object.entries(cidade.dialog[nivel])) {
+        const cs = no.choices
+        if (cs.some(c => c.if || c.skill) || !cs.some(c => c.ok) || !cs.some(c => !c.ok)) continue
+        if (new Set(cs.map(c => answerKey(c.de, cidade.lang))).size !== cs.length) continue
+        for (const c of cs) {
+          const msg = `${nivel} ${id}: ${c.de}`
+          expect(matchChoice(answerKey(c.de, cidade.lang), cs, cidade.lang), msg).toBe(c)
+          sondas++
+          if (!tokensConteudo(c.de, cidade.lang).length) continue
+          expect(matchChoice(`${c.de} ${cortesia}`, cs, cidade.lang), msg).toBe(c)
+          sondas++
+        }
+      }
+      expect(sondas).toBeGreaterThan(0)
+      console.info(`#829 ${cidade.id}: ${sondas} sondas de corpus`)
+    })
+  }
+
+  it('Xi’an: a posição de 请 ainda distingue o erro mesmo com 谢谢 extra', () => {
+    for (const nivel of LEVELS) {
+      const cs = xian.dialog[nivel].sujing_jiaren.choices
+      for (const c of cs) {
+        expect(matchChoice(c.de + '，谢谢。', cs, 'zh'), c.de).toBe(c)
+      }
+    }
+  })
+
+  it('variante de produção exige núcleo exato, não mero prefixo; cortesia não apaga pronomes franceses', () => {
+    const cs: Choice[] = [{ de: 'I want a drink.', pt: 'Bebida', ok: true, producoes: ['An apple.'] }]
+    expect(matchChoice('Apples, please', cs, 'en')).toBeNull()
+    expect(matchChoice('An apple, please', cs, 'en')).toBe(cs[0])
+    expect(tokensBrutos('Il vous parle, s’il vous plaît', 'fr')).toEqual(['il', 'vous', 'parle', 'svp'])
+  })
+
+  it('chamadas legadas sem lang mantêm a separação e a grafia', () => {
+    expect(matchChoice('Ein Boot, danke', freiburg.dialog.A1.hug_oi.choices)?.ok).toBe(false)
+    expect(matchChoice('师傅去鼓楼', xian.dialog.A1.liushifu_zhonglou.choices)?.ok).toBe(true)
+    expect(matchChoice('يا هدى، عايز كشري', cairo.dialog.A1.hoda_kushari.choices)?.ok).toBe(true)
+  })
+
+  it('Cairo: vocativo não atravessa pontuação e locale ar-EG usa a mesma grafia', () => {
+    expect(tokensConteudo('يا، شاي', 'arz')).toEqual(['شاي'])
+    expect(tokensConteudo('يا عم، شاي', 'arz')).toEqual(['شاي'])
+    expect(answerKey('أَنَا آسِف!', 'ar-EG')).toBe(answerKey('انا اسف', 'arz'))
   })
 })

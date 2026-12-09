@@ -34,11 +34,11 @@ export function resolverIdioma(text: string, lang?: string, choices?: readonly C
  * - Latim: mantém acentos e separação por espaço, dobra ligaduras `œ→oe`/`æ→ae` e unifica apóstrofos.
  */
 export function answerKey(text: string, lang?: string): string {
-  const l = lang?.trim().toLowerCase()
-  if (ARABE.test(text) || l === 'ar' || l?.startsWith('arz')) {
+  const idioma = resolverIdioma(text, lang)
+  if (idioma === 'arz') {
     return grafiaAr(text).replace(/[^\p{L}\p{N}']+/gu, ' ').trim()
   }
-  if (semEspaco(text) || l?.startsWith('ja') || l?.startsWith('zh')) {
+  if (idioma === 'ja' || idioma === 'zh') {
     return text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
   }
   return text
@@ -72,7 +72,7 @@ const STOP_FR = new Set([
   'et', 'est', 'suis', 'es', 'sommes', 'etes', 'sont', 'ai', 'as', 'avons', 'avez', 'ont',
   'oui', 'merci', 's', 'plait', 'svp', 'stp', 'alors', 'voila', 'donc', 'bah', 'ben', 'eh', 'he', 'hein',
 ])
-const CORTESIA_FR = new Set(['oui', 'merci', 's', 'il', 'vous', 'plait', 'svp', 'stp', 'alors', 'voila', 'donc', 'bah', 'ben', 'eh', 'he', 'hein'])
+const CORTESIA_FR = new Set(['oui', 'merci', 'svp', 'stp', 'alors', 'voila', 'donc', 'bah', 'ben', 'eh', 'he', 'hein'])
 const NEG_FR = new Set(['non', 'pas', 'jamais', 'rien', 'personne', 'aucun', 'aucune', 'aucuns', 'aucunes'])
 
 // Inglês: NUNCA incluir palavras alemãs (`die`/`mal`), negações (`not`/`no`/`never`) ou preposições.
@@ -91,22 +91,23 @@ const NEG_EN = new Set(['no', 'not', 'never', 'none', 'nothing', 'nobody', 'neit
 const PARTICULAS_JA = /^[はをがにでのもねよかへとさん]$/u
 const STOP_JA = new Set([
   'です', 'ます', 'まし', 'ま', 'した', 'から', 'ので', 'わたし', '私', 'これ', 'それ', 'あれ',
-  'おねがいします', 'ください', 'はい', 'ええ', 'あの', 'えっと', 'じゃあ', 'では',
+  'おねがいします', 'ください', 'ありがとう', 'はい', 'ええ', 'あの', 'えっと', 'じゃあ', 'では',
 ])
-const CORTESIA_JA = new Set(['おねがいします', 'ください', 'はい', 'ええ', 'あの', 'えっと', 'じゃあ', 'では'])
+const CORTESIA_JA = new Set(['おねがいします', 'ください', 'ありがとう', 'はい', 'ええ', 'あの', 'えっと', 'じゃあ', 'では'])
 const EXPRESSOES_JA = /(お願いします|おねがいします|下さい|ください|ありがとうございます|ありがとう)/gu
 const NEG_JA = new Set(['いいえ', 'いや', 'ない', 'ません', 'だめ', 'ちがいます', '違います'])
 
 // Mandarim: partículas modais/estruturais em STOP_ZH (preservadas em `tokensBrutos` para pares mínimos).
 const PARTICULAS_ZH = /^[的了吗呢吧啊呀哦]$/u
-const STOP_ZH = new Set(['请', '嗯'])
-const CORTESIA_ZH = new Set(['请', '嗯'])
+const STOP_ZH = new Set(['请', '嗯', '谢谢'])
+// 请 pode ocupar um slot sintático contrastivo: preservar posição nos pares mínimos.
+const CORTESIA_ZH = new Set(['嗯', '谢谢'])
 const EXCECOES_NEG_ZH = new Set(['对不起', '不错', '不客气', '不用谢'])
 const PRONOME_VERBO_ZH = /^(我|你|他|她|它)(在|去|来|是|有|想|要|会|能|说|看|吃|喝|坐|给|不|没|很|也|都)(.*)$/u
 const AUX_VERBO_ZH = /^(想|要|会|能|不|没)(去|来|在|是|有|看|吃|喝|说|打|买|坐)$/u
 
 // Árabe: vocativo (`يا <nome>`, `يا <título> <nome>` sem atravessar vírgula) e cortesia `لو سمحت`.
-const VOCATIVO_TITULO_AR = /(^|[^\p{L}])يا\s+(?:عم|دكتور|دكتوره|استاذ|استاذه|حاج|حاجه|ست|اسطى)\s+\p{L}+/gu
+const VOCATIVO_AR = /(^|[^\p{L}])يا\s+(?:(?:عم|دكتور|دكتوره|استاذ|استاذه|حاج|حاجه|ست|اسطى)\s+)?\p{L}+/gu
 const CORTESIA_AR_FRASE = /(^|[^\p{L}])لو\s+سمحت(?:ي|وا)?(?=$|[^\p{L}])/gu
 const STOP_AR = new Set(['يا', 'سمحت', 'سمحتي', 'سمحتوا'])
 const NEG_AR = new Set(['مش', 'لا'])
@@ -185,11 +186,9 @@ function tokenizarAr(t: string): string[] {
   // Remove "لو سمحت" como fórmula de cortesia e vocativos "يا <título> <nome>" (respeitando vírgula em "يا عم، شاي").
   const limpo = grafiaAr(t)
     .replace(CORTESIA_AR_FRASE, '$1 ')
-    .replace(VOCATIVO_TITULO_AR, '$1 ')
+    .replace(VOCATIVO_AR, '$1 ')
   const palavras = limpo.match(/[\p{L}\p{N}]+/gu) ?? []
-  // Remove a palavra logo após "يا" (nome/título do vocativo: "يا سلمى", "يا عم، شاي" → sobra "شاي").
   return palavras
-    .filter((_, i) => palavras[i - 1] !== 'يا')
     .filter(w => !STOP_AR.has(w))
 }
 
@@ -202,7 +201,9 @@ export function tokensBrutos(t: string, lang?: string): string[] {
   let folded = idioma === 'en' ? expandirIngles(foldLatino(t)) : foldLatino(t)
   // Fórmulas compostas de cortesia colapsadas para o núcleo de cortesia sem apagar palavras em outros contextos.
   if (idioma === 'fr') folded = folded.replace(/\bmerci\s+beaucoup\b/g, 'merci')
+    .replace(/\bs[’' ]?il\s+(?:vous|te)\s+plait\b/g, 'svp')
   else if (idioma === 'de') folded = folded.replace(/\bvielen\s+dank\b/g, 'danke').replace(/\bbitte\s+scho?en\b/g, 'bitte')
+    .replace(/\bmochte\s+gerne?\b/g, 'mochte')
   else if (idioma === 'en') folded = folded.replace(/\bthank\s+you(?:\s+(?:very|so)\s+much)?\b|\bthanks\s+a\s+lot\b/g, 'thanks')
   return folded.replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean)
 }
@@ -403,11 +404,10 @@ function avaliarForma(
   if (!candC.length || !saidC.length) {
     return { forma, f1: 0, coberturaCompleta: false, precisaoCompleta: false, exactRatio: 0, order: 0, base: 0 }
   }
-  let hitsCand = 0, exactCand = 0, matchedCand = 0
+  let hitsCand = 0, exactCand = 0
   for (const w of candC) {
     const p = pesoToken(w, saidContentSet, idioma)
     hitsCand += p
-    if (p > 0) matchedCand++
     if (p === 1) exactCand++
   }
   if (hitsCand === 0) {
@@ -417,7 +417,7 @@ function avaliarForma(
   for (const x of saidC) {
     const p = pesoToken(x, forma.contentSet, idioma)
     hitsSaid += p
-    if (p > 0) matchedSaid++
+    if (p === 1) matchedSaid++
   }
   const recall = hitsCand / candC.length
   const precision = hitsSaid / saidC.length
@@ -428,7 +428,7 @@ function avaliarForma(
   return {
     forma,
     f1,
-    coberturaCompleta: matchedCand === candC.length,
+    coberturaCompleta: exactCand === candC.length,
     precisaoCompleta: matchedSaid === saidC.length,
     exactRatio,
     order,
@@ -613,7 +613,7 @@ export function matchChoice(text: string, choices: Choice[], lang?: string): Cho
   if (!choices.length) return null
   const idioma = resolverIdioma(text, lang, choices)
   const chaveTexto = answerKey(text, idioma)
-  if (!chaveTexto) return null
+  if (!/[\p{L}\p{N}]/u.test(chaveTexto)) return null
 
   // 1. Correspondência exata normalizada (por `choice.de` ou `choice.producoes`), com desempate seguro.
   const exatosDe = choices.filter(c => answerKey(c.de, idioma) === chaveTexto)
@@ -628,6 +628,13 @@ export function matchChoice(text: string, choices: Choice[], lang?: string): Cho
   const saidRawSet = new Set(saidRaw)
   const saidContentSet = new Set(saidContent)
   const saidNeg = temNegacao(saidRaw, idioma)
+
+  // Uma cópia com cortesia ou acentos diferentes não deve perder para uma
+  // produção curta de outra opção nem para a soma de contrastes com terceiros.
+  const semCortesia = (raw: readonly string[]) => raw.filter(t => !ehCortesia(t, idioma)).join(' ')
+  const chaveBruta = semCortesia(saidRaw)
+  const equivalentes = choices.filter(c => semCortesia(tokensBrutos(c.de, idioma)) === chaveBruta)
+  if (equivalentes.length) return resolverEmpateSeguro(equivalentes)
 
   // 3. Pontua cada escolha: `choice.de` entra pelo limiar fuzzy; `choice.producoes` só entra se a fala
   //    cobrir integralmente o conteúdo da variante sem palavras estranhas (ex.: hiragana + おねがいします).
