@@ -7,8 +7,8 @@ import { acharItens } from './conversa/motor.ts'
 import { FICHAS_KYOTO, PERCURSO_JA } from '../content/conversa/kyoto.ts'
 
 describe('japonês na conversa livre de Kyoto (#476)', () => {
-  it('versão ja-2026.12.4; os 11 objetos das 3 fichas novas viram itens lex com fonte jogo-kyoto', () => {
-    expect(CURRICULOS.ja.versao).toBe('ja-2026.12.4')
+  it('versão ja-2026.12.5; os 11 objetos das 3 fichas novas viram itens lex com fonte jogo-kyoto', () => {
+    expect(CURRICULOS.ja.versao).toBe('ja-2026.12.5')
     for (const lema of ['さかな', 'ごはん', 'わさび', '朝ご飯', 'まちや', '部屋', 'つくえ', 'トイレ', '掲示板', 'そうじ', '予定']) {
       const it = itemCurriculo(`ja.lex.${lema}`)
       expect(it?.fontes[0].fonte, lema).toBe('jogo-kyoto')
@@ -56,6 +56,27 @@ describe('japonês na conversa livre de Kyoto (#476)', () => {
     for (const frase of ['こんにちは', 'ありがとう', 'いいえ', 'わかりません', 'さようなら', 'だんごをください', 'これは何ですか', 'おちゃください', 'はい']) {
       const novos = acharItens('ja', CURRICULOS.ja.itens, frase).filter(id => ['さかな', 'ごはん', 'わさび', '朝ご飯', 'まちや', '部屋', 'つくえ', 'トイレ', '掲示板', 'そうじ', '予定'].some(l => id === `ja.lex.${l}`))
       expect(novos, frase).toEqual([])
+    }
+  })
+  it('#791: だんご ganha a grafia 団子 (IME) e pedir/comida + お願いします casam em kanji, kana e romaji, sem falso positivo nos 11 de #476', () => {
+    expect(itemCurriculo('ja.lex.だんご')?.formas).toEqual(['だんご', '団子'])
+    expect(itemCurriculo('ja.can.pedir-comida')?.formas).toContain('〜、お願いします')
+    expect(itemCurriculo('ja.can.pedir-comida')?.formas).toEqual(['〜をください', '〜、おねがいします', 'おさら、ください', '〜、お願いします'])
+    expect(itemCurriculo('ja.gram.onegaishimasu-kudasai')?.formas).toContain('お願いします')
+    expect(itemCurriculo('ja.gram.onegaishimasu-kudasai')?.formas).toEqual(['おねがいします', 'ください', 'お願いします'])
+    const tem = (t: string, id: string) => acharItens('ja', CURRICULOS.ja.itens, t).includes(id)
+    // kanji do IME casa o lex do dango; a frase inteira casa pedido + gramática + lex
+    expect(tem('団子', 'ja.lex.だんご'), '団子').toBe(true)
+    for (const t of ['団子をお願いします', 'だんごをください', 'dango o kudasai']) {
+      expect(tem(t, 'ja.lex.だんご'), t).toBe(true)
+      expect(tem(t, 'ja.gram.onegaishimasu-kudasai'), t).toBe(true)
+      expect(tem(t, 'ja.can.pedir-comida'), t).toBe(true)
+    }
+    // nenhum desses pedidos casa um dos 11 itens de #476 (falso positivo)
+    const novos11 = ['さかな', 'ごはん', 'わさび', '朝ご飯', 'まちや', '部屋', 'つくえ', 'トイレ', '掲示板', 'そうじ', '予定'].map(l => `ja.lex.${l}`)
+    for (const t of ['団子', '団子をお願いします', 'だんごをください', 'dango o kudasai']) {
+      const achados = acharItens('ja', CURRICULOS.ja.itens, t).filter(id => novos11.includes(id))
+      expect(achados, t).toEqual([])
     }
   })
   it('todo objeto à vista de Fumiko, Kazuo-san e Kōsei tem item ja.lex.* com a forma do objeto', () => {

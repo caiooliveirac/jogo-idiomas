@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/conversa/xian.test.ts [2m([22m[2m41 tests[22m[2m)[22m[33m 384[2mms[22m[39m
+ [32m✓[39m server/xian-api.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 299[2mms[22m[39m
+ [32m✓[39m src/core/xian-curriculo.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m   Start at [22m 22:04:01
+[2m   Duration [22m 2.86s[2m (tests 41%, import 36%, transform 21%, worker 1%)[22m
+
+[2m    Isolate [22m [33m3 workers spawned[39m[2m · ~130ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~261ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

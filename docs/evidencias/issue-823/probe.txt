@@ -1,0 +1,16 @@
+versao zh-2026.12.5 lex 21
+我要这个 achar= zh.can.pedir-comida local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+我要一碗泡馍 achar= zh.can.pedir-comida,zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+我要泡馍 achar= zh.can.pedir-comida,zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+来一个泡馍 achar= zh.pron.mudanca-de-tom,zh.can.pedir-comida,zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+来一碗泡馍 achar= zh.can.pedir-comida,zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+一碗泡馍 achar= zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+wo yao zhege achar= zh.can.pedir-comida local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+wo yao yi wan paomo achar= zh.can.pedir-comida,zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+wǒ yào yì wǎn pàomó achar= zh.can.pedir-comida,zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+我要一碗泡馍，谢谢 achar= zh.can.agradecer-e-desculpar,zh.can.pedir-comida,zh.lex.泡馍 local= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"} api= {"item":"paomo","preco":300,"pt":"tigela de 羊肉泡馍"}
+不要辣的 recusa-local= null
+不要辣子 recusa-local= null
+泡馍是什么？ recusa-local= null
+泡馍多少钱？ recusa-local= null
+pobre-local null
