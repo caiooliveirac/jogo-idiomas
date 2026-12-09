@@ -1,6 +1,7 @@
-// Lotes cairo-area-8416 (#479) e cairo-area-12832 (#841): o Cairo cresce para leste (Suq al-Sagha / Khan el-Khalili)
-// e para o norte (al-Gamaliyya / Harat al-Khurunfish / Largo de Bab al-Futuh), sem mexer no traçado antigo da
-// Shari' al-Muizz. Geometria, escala humana e conectividade, sem navegador.
+// Lotes cairo-area-8416 (#479), cairo-area-12832 (#841) e cairo-area-15000 (#896): o Cairo cresce para leste
+// (Suq al-Sagha / Khan el-Khalili) e para o norte (al-Gamaliyya / Harat al-Khurunfish / Largo de Bab al-Futuh /
+// Suq al-Laymun / Shari' Bab al-Nasr), sem mexer no traçado antigo da Shari' al-Muizz. Geometria, escala humana
+// e conectividade, sem navegador.
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
@@ -19,8 +20,10 @@ import type { Vec } from './types.ts'
 const m = cairoMapa
 const ANTIGOS = 15
 const FIM_8416 = 72
+const FIM_12832 = 113
 const loteLeste = m.boxes.slice(ANTIGOS, FIM_8416)
-const loteNorte = m.boxes.slice(FIM_8416)
+const loteNorte = m.boxes.slice(FIM_8416, FIM_12832)
+const loteBabAlNasr = m.boxes.slice(FIM_12832)
 const novos = m.boxes.slice(ANTIGOS)
 const normal = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] } as const
 
@@ -56,18 +59,36 @@ const LOTE_8416: [number, number, number, number, string, string | null][] = [
   [68.179, -56, 7.643, 8, 'cairo', '+z'], [22, 29.5, 7, 0.9, 'arco', null], [42, 29.5, 7, 0.9, 'arco', null],
 ]
 
-describe("Cairo · Shari' al-Muizz: área caminhável (lote 12832)", () => {
-  it('bateu o lote 12832 e parou; os outros eixos ficam como estavam', () => {
+/** As 41 caixas do lote cairo-area-12832 (#841, índices 72..112), como foram entregues. */
+const LOTE_12832: [number, number, number, number, string, string | null][] = [
+  [22.321, -63.5, 7.643, 7, 'cairo', '-z'], [29.964, -63.5, 7.643, 7, 'cairo', '-z'], [37.607, -63.5, 7.643, 7, 'cairo', '-z'],
+  [45.25, -63.5, 7.643, 7, 'cairo', '-z'], [52.893, -63.5, 7.643, 7, 'cairo', '-z'], [60.536, -63.5, 7.643, 7, 'cairo', '-z'],
+  [68.179, -63.5, 7.643, 7, 'cairo', '-z'], [-8, -63.5, 6, 7, 'cairo', '+x'], [-14, -63.5, 6, 7, 'cairo', '-x'],
+  [-8, -84.5, 6, 7, 'cairo', '+x'], [-8, -77.5, 6, 7, 'cairo', '+x'], [-14, -84.5, 6, 7, 'cairo', '-x'],
+  [-14, -77.5, 6, 7, 'cairo', '-x'], [8.375, -84.5, 6.75, 7, 'cairo', '-x'], [8.375, -77.5, 6.75, 7, 'cairo', '-x'],
+  [15.125, -84.5, 6.75, 7, 'cairo', '+x'], [15.125, -77.5, 6.75, 7, 'cairo', '+x'], [28.75, -84.5, 6.5, 7, 'cairo', '-x'],
+  [28.75, -77.5, 6.5, 7, 'cairo', '-x'], [35.25, -84.5, 6.5, 7, 'cairo', '+x'], [35.25, -77.5, 6.5, 7, 'cairo', '+x'],
+  [48.75, -84.5, 6.5, 7, 'cairo', '-x'], [48.75, -77.5, 6.5, 7, 'cairo', '-x'], [55.25, -84.5, 6.5, 7, 'cairo', '+x'],
+  [55.25, -77.5, 6.5, 7, 'cairo', '+x'], [68.75, -84.5, 6.5, 7, 'cairo', '-x'], [68.75, -77.5, 6.5, 7, 'cairo', '-x'],
+  [-20.75, -100.5, 6.5, 7, 'cairo', '+z'], [-14.25, -100.5, 6.5, 7, 'cairo', '+z'], [-8, -100.5, 6, 7, 'cairo', '+x'],
+  [8.375, -100.5, 6.75, 7, 'cairo', '-x'], [15.516, -100.5, 7.531, 7, 'cairo', '+z'], [23.047, -100.5, 7.531, 7, 'cairo', '+z'],
+  [30.578, -100.5, 7.531, 7, 'cairo', '+z'], [38.109, -100.5, 7.531, 7, 'cairo', '+z'], [45.641, -100.5, 7.531, 7, 'cairo', '+z'],
+  [53.172, -100.5, 7.531, 7, 'cairo', '+z'], [60.703, -100.5, 7.531, 7, 'cairo', '+z'], [68.234, -100.5, 7.531, 7, 'cairo', '+z'],
+  [0, -95.5, 10, 0.9, 'arco', null], [22, -90, 7, 0.9, 'arco', null],
+]
+
+describe("Cairo · Shari' al-Muizz: área caminhável (meta final 15000)", () => {
+  it('bateu a meta final de 15000 m² e parou; os outros eixos ficam como estavam', () => {
     const md = medir(m, cairo, Object.keys(FICHAS.cairo ?? {}).length)
-    expect(md.area).toBeGreaterThanOrEqual(12832)
-    expect(md.area).toBeLessThan(13600)
-    expect(m.bounds).toEqual({ minX: -24, maxX: 72, minZ: -104, maxZ: 32 })
+    expect(md.area).toBeGreaterThanOrEqual(15000)
+    expect(md.area).toBeLessThan(15600)
+    expect(m.bounds).toEqual({ minX: -24, maxX: 72, minZ: -126, maxZ: 32 })
     // base atual da main: céu, luz e chão próprios do Cairo (#493, ambiente = 3); este lote não toca ambiente
     expect(md.ambiente).toBe(3)
     expect(md.ruas).toBeGreaterThanOrEqual(1) // #575: شارع المعز · Shari' al-Muizz (lotes seguintes sobem mais)
-    // arte do motor visual do Cairo (#412 / #780): kit de 6 casas egípcias enche 106 fachadas comuns (67 antigas + 39 novas)
+    // arte do motor visual do Cairo (#412 / #780): kit de 6 casas egípcias enche 130 fachadas comuns (106 antigas + 24 novas)
     expect(md.fachadas).toBe(casario(m).length)
-    expect(md.fachadas).toBe(106)
+    expect(md.fachadas).toBe(130)
     expect(md.kit).toBe(6)
     expect(md.marcos).toBe(3)
     expect(md.enfeites).toBe(0)
@@ -82,31 +103,39 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 12832)", () => {
     expect(m.multidao).toBe(multidaoCairo)
   })
 
-  it('os lotes anteriores (#309 e #479) continuam idênticos e o lote norte só vem depois de z −60', () => {
+  it('os lotes anteriores (#309, #479 e #841) continuam idênticos e o lote 15000 só vem depois de z −104', () => {
     const r = (n: number) => Math.round(n * 1000) / 1000
     const linha = (b: Box) => [r(b.x), r(b.z), r(b.w), r(b.d), b.kind, b.frente ?? null]
     expect(m.boxes.slice(0, ANTIGOS).map(linha)).toEqual(LOTE_309)
     expect(loteLeste.map(linha)).toEqual(LOTE_8416)
-    expect(loteNorte.length).toBeGreaterThan(0)
-    // todo o lote 12832 fica ao norte da antiga borda z −60, longe de Qalawun, Katkhuda e dos 10 moradores
+    expect(loteNorte.map(linha)).toEqual(LOTE_12832)
+    expect(loteBabAlNasr.length).toBeGreaterThan(0)
+    // todo o lote 12832 fica ao norte de z −60 e todo o lote 15000 fica ao norte da antiga borda z −104
     for (const b of loteNorte) expect(b.z + b.d / 2, JSON.stringify(b)).toBeLessThanOrEqual(-60)
+    for (const b of loteBabAlNasr) expect(b.z + b.d / 2, JSON.stringify(b)).toBeLessThanOrEqual(-104)
     expect(m.street).toEqual({ x: 0, z: -14, w: 10, d: 88 })
     expect(m.anchors).toEqual({ start: { x: 0, z: 24 }, lookAt: { x: -3.4, z: 7.4 } })
     expect(m.stations).toEqual([{ id: 'cairo', at: { x: 0, z: 28 }, label: 'محطة مصر' }])
     expect(m.interiors).toBe(cairoInteriors)
-    expect(m.props.slice(0, 6)).toEqual([
+    expect(m.props.slice(0, 10)).toEqual([
       { x: -4.3, z: 10.5, kind: 'banco' },
       { x: 4.3, z: -2, kind: 'banco' },
       { x: 28, z: -44.5, kind: 'banco' },
       { x: 40, z: -44.5, kind: 'arvore', r: 0.6 },
       { x: 52, z: -44.5, kind: 'banco' },
       { x: 64, z: -44.5, kind: 'arvore', r: 0.6 },
+      { x: -11, z: -92.5, kind: 'banco' },
+      { x: 12, z: -92.5, kind: 'arvore', r: 0.6 },
+      { x: 32, z: -92.5, kind: 'banco' },
+      { x: 52, z: -92.5, kind: 'arvore', r: 0.6 },
     ])
-    expect(m.labels.slice(0, 9).map(l => l.text)).toEqual([
+    expect(m.labels.slice(0, 13).map(l => l.text)).toEqual([
       "شارع المعز · Shari' al-Muizz", 'قهوة · ahwa do ʿAmm Sayyid', 'مجموعة قلاوون · Complexo de Qalawun',
       'سبيل كتخدا · Sabil-Kuttab de Katkhuda', 'محطة مصر · estação',
       'سوق الصاغة · Suq al-Sagha', 'حارة الدرب الأصفر · Harat al-Darb al-Asfar',
       'خان الخليلي · Khan el-Khalili', 'ساحة الخان · Largo do Khan',
+      'حارة الخرنفش · Harat al-Khurunfish', 'حارة الجمالية · Harat al-Gamaliyya',
+      'سوق النحاسين · Suq al-Nahhasin', 'ساحة باب الفتوح · Largo de Bab al-Futuh',
     ])
     // a multidão antiga segue em pontos caminháveis e alcançáveis da estação
     for (const p of multidaoCairo.pontos) {
@@ -134,7 +163,7 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 12832)", () => {
     }
   })
 
-  it('costas com costas atrás da fileira leste antiga e do fecho norte do Largo do Khan; Katkhuda fica solto', () => {
+  it('costas com costas atrás da fileira leste antiga, do fecho do Khan e do fecho de Bab al-Futuh; Katkhuda fica solto', () => {
     const antigasLeste = m.boxes.slice(0, ANTIGOS).filter(b => b.kind === 'cairo' && b.x - b.w / 2 === 5)
     expect(antigasLeste.length).toBe(6)
     for (const a of antigasLeste) {
@@ -154,6 +183,17 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 12832)", () => {
         const x = a.x - a.w / 2 + a.w * t
         const atras = loteNorte.find(b => b.kind === 'cairo' && Math.abs(b.z + b.d / 2 + 60) < 1e-6 && Math.abs(x - b.x) < b.w / 2 + 1e-6)
         expect(atras, `atrás do fecho do Khan ${JSON.stringify(a)} x=${x}`).toBeDefined()
+        expect(atras!.frente).toBe('-z')
+      }
+    }
+    // fecho norte do Largo de Bab al-Futuh (z −104, frentes '+z' em x −24..−11 e 11.75..72): fileira costas-com-costas em loteBabAlNasr com frente '-z'
+    const fechoFutuh = loteNorte.filter(b => b.kind === 'cairo' && b.frente === '+z' && Math.abs(b.z - b.d / 2 + 104) < 1e-6)
+    expect(fechoFutuh.length).toBe(10)
+    for (const a of fechoFutuh) {
+      for (const t of [0.1, 0.5, 0.9]) {
+        const x = a.x - a.w / 2 + a.w * t
+        const atras = loteBabAlNasr.find(b => b.kind === 'cairo' && Math.abs(b.z + b.d / 2 + 104) < 1e-6 && Math.abs(x - b.x) < b.w / 2 + 1e-6)
+        expect(atras, `atrás do fecho de Bab al-Futuh ${JSON.stringify(a)} x=${x}`).toBeDefined()
         expect(atras!.frente).toBe('-z')
       }
     }
@@ -251,14 +291,22 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 12832)", () => {
       expect(l, `Largo Bab al-Futuh x=${x}`).toBeGreaterThanOrEqual(8.5)
       expect(l, `Largo Bab al-Futuh x=${x}`).toBeLessThanOrEqual(9.55)
     }
+    // lote 15000: Suq al-Laymun (oeste) e Shari' Bab al-Nasr (leste), via L-O de 8 m livres (z −119…−111)
+    for (const x of [-22, -14, 18, 32, 48, 64]) {
+      const l = larguraLivre({ x, z: -115 }, 'z')
+      expect(l, `Suq al-Laymun / Bab al-Nasr x=${x}`).toBeGreaterThanOrEqual(7.5)
+      expect(l, `Suq al-Laymun / Bab al-Nasr x=${x}`).toBeLessThanOrEqual(8.55)
+    }
   })
 
-  it('passa-se por baixo de cada arco novo com folga (2 no leste + 2 no norte; só pilares colidem)', () => {
+  it('passa-se por baixo de cada arco novo com folga (2 no leste + 2 no norte + 2 em Bab al-Nasr; só pilares colidem)', () => {
     const arcosLeste = loteLeste.filter(b => b.kind === 'arco')
     const arcosNorte = loteNorte.filter(b => b.kind === 'arco')
+    const arcosBabAlNasr = loteBabAlNasr.filter(b => b.kind === 'arco')
     expect(arcosLeste.length).toBe(2)
     expect(arcosNorte.length).toBe(2)
-    for (const a of [...arcosLeste, ...arcosNorte]) {
+    expect(arcosBabAlNasr.length).toBe(2)
+    for (const a of [...arcosLeste, ...arcosNorte, ...arcosBabAlNasr]) {
       expect(a.modelo).toBeUndefined()
       expect(a.name).toBeUndefined()
       const pilares = buildingSolids(a)
@@ -300,6 +348,16 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 12832)", () => {
       'Largo de Bab al-Futuh centro': { x: 42, z: -92.5 },
       'Largo de Bab al-Futuh leste': { x: 64, z: -92.5 },
       'passagem Largo do Khan → Harat al-Gamaliyya': { x: 12, z: -63.5 },
+      // lote extremo norte (15000)
+      'al-Muizz cruzamento Bab al-Nasr': { x: 0, z: -115 },
+      'al-Muizz extremo norte': { x: 0, z: -124 },
+      'arco Suq al-Laymun': { x: -8, z: -115 },
+      'Suq al-Laymun oeste': { x: -22, z: -115 },
+      'Suq al-Laymun centro': { x: -14, z: -115 },
+      "arco Shari' Bab al-Nasr": { x: 8.375, z: -115 },
+      "Shari' Bab al-Nasr oeste": { x: 18, z: -115 },
+      "Shari' Bab al-Nasr centro": { x: 48, z: -115 },
+      "Shari' Bab al-Nasr leste": { x: 66, z: -115 },
     }
     for (const [nome, p] of Object.entries(destinos)) {
       expect(isBlocked(m, p), nome).toBe(false)
@@ -319,14 +377,15 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 12832)", () => {
     }
   })
 
-  it('casario: sem kit retorna vazio; com o kit do Cairo o mapa real produz 106 vagas válidas (67 antigas + 39 novas)', () => {
+  it('casario: sem kit retorna vazio; com o kit do Cairo o mapa real produz 130 vagas válidas (106 antigas + 24 novas)', () => {
     expect(casario({ ...m, kitCasas: undefined })).toEqual([])
     const comuns = casasComuns(m)
     for (const b of novos.filter(b => b.kind === 'cairo')) expect(comuns, JSON.stringify(b)).toContain(b)
     const vagas = casario(m)
-    expect(vagas).toHaveLength(106)
+    expect(vagas).toHaveLength(130)
     const novasComuns = new Set(novos.filter(b => b.kind === 'cairo'))
     expect(loteNorte.filter(b => b.kind === 'cairo')).toHaveLength(39)
+    expect(loteBabAlNasr.filter(b => b.kind === 'cairo')).toHaveLength(24)
     for (const v of vagas.filter(v => novasComuns.has(v.box))) {
       expect(v.frente).toBe(v.box.frente)
       expect(v.modelo.startsWith('cairo-casa')).toBe(true)

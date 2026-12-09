@@ -111,6 +111,35 @@ const QUARTEIROES_NORTE: Box[] = [
   { x: 22, z: -90, w: 7, d: 0.9, h: 7, color: OCRE, kind: 'arco' },
 ]
 
+/**
+ * Quarteirões ao norte do Largo de Bab al-Futuh (lote cairo-area-15000, #896): o trecho de Suq al-Laymun e
+ * Shari' Bab al-Nasr até o fecho norte (meta final de 15000 m²), em escala real contra o herói de 1,74 m,
+ * anexados sem alterar nenhuma das 113 caixas anteriores nem o traçado antigo.
+ * - costas com costas atrás do fecho norte do Largo de Bab al-Futuh (z −111…−104, x −24…−11 e x 11.75…72,
+ *   frente '-z'), sem fundo exposto; esquinas da al-Muizz voltadas para a rua ('+x' e '-x');
+ * - via/alameda L-O de 8 m livres de ponta a ponta (z −119…−111): سوق الليمون (Suq al-Laymun, a oeste, aberta ao
+ *   vale do Nilo) e شارع باب النصر (Shari' Bab al-Nasr, a leste), cruzadas pelo prolongamento norte da Shari' al-Muizz
+ *   (x −5…5, 10 m desimpedidos até minZ = −126);
+ * - fecho norte contínuo (z −126…−119, frente '+z' para a via; esquinas da al-Muizz voltadas para a rua);
+ * - dois arcos (kind 'arco', só pilares colidem, vão livre 6,2 m) emolduram as bocas oeste (Suq al-Laymun, x −8)
+ *   e leste (Shari' Bab al-Nasr, x 8.375) a partir do cruzamento da al-Muizz.
+ */
+const QUARTEIROES_BAB_AL_NASR: Box[] = [
+  // O: costas com costas atrás do fecho norte do Largo de Bab al-Futuh (z −111…−104)
+  ...fileiraLO(-107.5, 7, '-z', trechos(-24, -11, 6.5), 1),
+  ...fileiraNS(-8, 6, '+x', [[-107.5, 7]]),
+  ...fileiraNS(8.375, 6.75, '-x', [[-107.5, 7]]),
+  ...fileiraLO(-107.5, 7, '-z', trechos(11.75, 72, 7.5), 1),
+  // P: fecho norte junto às muralhas fatímidas (z −126…−119; esquinas da al-Muizz voltadas para a rua)
+  ...fileiraLO(-122.5, 7, '+z', trechos(-24, -11, 6.5)),
+  ...fileiraNS(-8, 6, '+x', [[-122.5, 7]], 1),
+  ...fileiraNS(8.375, 6.75, '-x', [[-122.5, 7]], 1),
+  ...fileiraLO(-122.5, 7, '+z', trechos(11.75, 72, 7.5)),
+  // arcos nas bocas oeste (Suq al-Laymun) e leste (Shari' Bab al-Nasr) a partir da al-Muizz
+  { x: -8, z: -115, w: 0.9, d: 8, h: 7, color: OCRE, kind: 'arco' },
+  { x: 8.375, z: -115, w: 0.9, d: 8, h: 7, color: OCRE, kind: 'arco' },
+]
+
 /** Nomes estáveis dos marcos (testes e motor visual usam estes textos). */
 export const CAIRO_NOMES = {
   qalawun: 'مجموعة قلاوون · Complexo de Qalawun',
@@ -122,7 +151,7 @@ export const CAIRO_NOMES = {
 export const cairoMapa: MapData = {
   estilo: 'egito',
   multidao: multidaoCairo,
-  bounds: { minX: -24, maxX: 72, minZ: -104, maxZ: 32 },
+  bounds: { minX: -24, maxX: 72, minZ: -126, maxZ: 32 },
   ground: '#cdb994',
   // Casario do motor visual (kit próprio do Cairo: mashrabiya, faixas ablaq, portas de madeira).
   kitCasas: ['cairo-casa1', 'cairo-casa2', 'cairo-casa3', 'cairo-casa4', 'cairo-casa5', 'cairo-casa6'],
@@ -151,6 +180,7 @@ export const cairoMapa: MapData = {
     { x: 0, z: -52, w: 10, d: 0.9, h: 7, color: OCRE, name: CAIRO_NOMES.arco, kind: 'arco' },
     ...QUARTEIROES_LESTE,
     ...QUARTEIROES_NORTE,
+    ...QUARTEIROES_BAB_AL_NASR,
   ],
   props: [
     // mesa da ahwa na calçada, encostada na fachada (longe do eixo da rua)
@@ -166,6 +196,11 @@ export const cairoMapa: MapData = {
     { x: 12, z: -92.5, kind: 'arvore', r: 0.6 },
     { x: 32, z: -92.5, kind: 'banco' },
     { x: 52, z: -92.5, kind: 'arvore', r: 0.6 },
+    // alameda de Suq al-Laymun / Shari' Bab al-Nasr (extremo norte): bancos e árvores no eixo, longe das fachadas
+    { x: -17.5, z: -115, kind: 'arvore', r: 0.6 },
+    { x: 24, z: -115, kind: 'banco' },
+    { x: 40, z: -115, kind: 'arvore', r: 0.6 },
+    { x: 56, z: -115, kind: 'banco' },
   ],
   // O rumo inicial do herói é `anchors.lookAt` (pacote de cidade, #620): a ahwa do ʿAmm Sayyid, a oeste.
   anchors: { start: { x: 0, z: 24 }, lookAt: { x: -3.4, z: 7.4 } },
@@ -193,6 +228,8 @@ export const cairoMapa: MapData = {
     { text: 'حارة الجمالية · Harat al-Gamaliyya', at: { x: 32, z: -70.5 } },
     { text: 'سوق النحاسين · Suq al-Nahhasin', at: { x: 22, z: -81 } },
     { text: 'ساحة باب الفتوح · Largo de Bab al-Futuh', at: { x: 42, z: -92.5 } },
+    { text: 'سوق الليمون · Suq al-Laymun', at: { x: -14, z: -115 } },
+    { text: "شارع باب النصر · Shari' Bab al-Nasr", at: { x: 48, z: -115 } },
   ],
   stations: [{ id: 'cairo', at: { x: 0, z: 28 }, label: 'محطة مصر' }],
   interiors: cairoInteriors,
