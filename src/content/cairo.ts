@@ -7,6 +7,7 @@
 // O ʿAmm Sayyid é o mesmo da conversa livre (src/content/conversa/cairo.ts, id 'sayyid'): dono da ahwa da rua.
 // Mapa: cairo-mapa.ts · interior da ahwa: cairo-interiores.ts.
 import type { CityContent, Dialog, Level } from '../core/types.ts'
+import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { AHWA } from './cairo-ahwa.ts'
 import { MINEN } from './cairo-minen.ts'
 import { SHANTA } from './cairo-shanta.ts'
@@ -21,6 +22,8 @@ import { FANUS, FIO_FANUS } from './cairo-fanus.ts'
 import { DIKKA, FIO_DIKKA } from './cairo-dikka.ts'
 import { ROSHITTA, FIO_ROSHITTA } from './cairo-roshitta.ts'
 import { KORA, FIO_KORA } from './cairo-kora.ts'
+import { DESAFIOS_CAIRO } from './cairo-desafios.ts'
+import cairoPack from './cairo-storylets.json' with { type: 'json' }
 
 /** Nós que não são de morador (por enquanto nenhum): os moradores somam os seus por spread, um por nível. */
 const BASE: Record<Level, Dialog> = { A1: {}, A2: {}, B1: {} }
@@ -29,7 +32,7 @@ const nivel = (d: Dialog, _n: Level): Dialog => d
 
 const bark = { wie_bitte: { who: 'sayyid' as const, de: 'إيه؟ تاني، لو سمحت.', pt: 'Hã? De novo, por favor.' } }
 
-export const cairo: CityContent = {
+const base: CityContent = {
   id: 'cairo',
   name: "Cairo · Shari' al-Muizz",
   lang: 'arz',
@@ -76,6 +79,7 @@ export const cairo: CityContent = {
   speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek', zeinab: 'Zeinab', hoda: 'Hoda', omar: 'Omar', amira: 'Amira' },
   memoria: ['kora:', 'roshitta:', 'dikka:', 'fanus:', 'hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:', 'omar:', 'amira:'],
   fios: [FIO_FANUS, FIO_DIKKA, FIO_ROSHITTA, FIO_KORA],
+  challenges: DESAFIOS_CAIRO,
   dialog: {
     A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1, ...SABIL.A1, ...KUSHARI.A1, ...TAKSI.A1, ...ODA.A1, ...FANUS.A1, ...DIKKA.A1, ...ROSHITTA.A1, ...KORA.A1 }, 'A1'),
     A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2, ...SABIL.A2, ...KUSHARI.A2, ...TAKSI.A2, ...ODA.A2, ...FANUS.A2, ...DIKKA.A2, ...ROSHITTA.A2, ...KORA.A2 }, 'A2'),
@@ -158,3 +162,5 @@ export const cairo: CityContent = {
   ],
   helpers: { repeat: 'تاني، لو سمحت.', slow: 'شوية شوية، لو سمحت.', bye: 'مع السلامة!', byePt: 'Tchau! (vai em paz)' },
 }
+
+export const cairo: CityContent = loadStoryletPack(base, cairoPack as StoryletPackJson)

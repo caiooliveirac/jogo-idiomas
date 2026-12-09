@@ -1,0 +1,257 @@
+// Issue #986 (0 → 2 de 8): desafios pedagógicos com situação em Cairo · Shari' al-Muizz.
+// Valida contrato versionado (`CHALLENGE_SCHEMA`), honestidade de modalidade (sem escuta sem .mp3 do Cairo),
+// ancoragem real nos fios `fanus` e `dikka` em A1/A2/B1, currículo `arz`, `vocabAlvo` no lexicon, storylets
+// correspondentes, `QUESTS` global, previsão (`forecast`), `npcProgress`, `activeChallenge`, produção própria
+// (`sayFree` / `choose`) e preservação dos capítulos existentes dos moradores.
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { DESAFIOS_CAIRO, QUESTS_CAIRO } from '../content/cairo-desafios.ts'
+import { cairoMapa } from '../content/cairo-mapa.ts'
+import { cairo } from '../content/cairo.ts'
+import { CURRICULOS } from '../content/curriculo/index.ts'
+import { QUESTS } from '../content/desafios.ts'
+import { rpg } from '../content/rpg.ts'
+import { world } from '../content/world.ts'
+import { activeChallenge, choose, newGame, openDialogNode, sayFree, step, visibleChoices } from './game.ts'
+import { medir } from './metas.ts'
+import { CHALLENGE_SCHEMA, canPlayQuest, forecast, validateChallenge } from './pedagogia.ts'
+import { npcProgress, resolveNpcNode, resolveNpcStorylet } from './storylets.ts'
+import { LEVELS, type Level } from './types.ts'
+import { validateWorldContent } from './validar-conteudo.ts'
+import { validateStoryletWorld } from './validar-storylets.ts'
+
+const mp3 = (): string[] => readdirSync(join(process.cwd(), 'public/voz')).filter(f => f.endsWith('.mp3'))
+
+describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 2)", () => {
+  it('expõe exatamente 2 desafios e bate a meta desafios === 2 em medir()', () => {
+    expect(DESAFIOS_CAIRO).toHaveLength(2)
+    expect(QUESTS_CAIRO).toHaveLength(2)
+    expect(cairo.challenges).toHaveLength(2)
+    expect(cairo.challenges?.map(c => c.id)).toEqual(['cairo-fanus', 'cairo-dikka'])
+    expect(cairo.storylets).toHaveLength(2)
+    expect(cairo.storylets?.map(s => s.id)).toEqual(['amira-fanus', 'hoda-dikka'])
+    expect(medir(cairoMapa, cairo).desafios).toBe(2)
+  })
+
+  it('valida schema versionado, lang arz, porNivel distinto em A1/A2/B1 e zero bloqueio por nível', () => {
+    expect(DESAFIOS_CAIRO[0]).toMatchObject({
+      id: 'cairo-fanus',
+      modalidade: 'fala-livre',
+      skill: 'fala',
+      evidencia: { exigeProducao: true },
+    })
+    expect(DESAFIOS_CAIRO[1]).toMatchObject({
+      id: 'cairo-dikka',
+      modalidade: 'leitura-identificar',
+      skill: 'leitura',
+      evidencia: { exigeProducao: false },
+    })
+
+    for (const d of DESAFIOS_CAIRO) {
+      expect(d.v).toBe(CHALLENGE_SCHEMA)
+      expect(d.lang).toBe('arz')
+      expect(validateChallenge(d)).toEqual({ ok: true, erros: [] })
+      expect(Object.keys(d.porNivel).sort()).toEqual(['A1', 'A2', 'B1'])
+      expect(new Set(LEVELS.map(l => d.porNivel[l].suporte.trim())).size).toBe(3)
+      expect(new Set(LEVELS.map(l => d.porNivel[l].complexidade.trim())).size).toBe(3)
+      expect(d.evidencia.demonstrado.trim().length).toBeGreaterThan(10)
+      expect(d.evidencia.exposicao?.trim().length ?? 0).toBeGreaterThan(10)
+      const totalOp = Object.values(d.oportunidades ?? {}).reduce((a, b) => a + (b ?? 0), 0)
+      expect(totalOp, d.id).toBeGreaterThan(0)
+    }
+
+    for (const q of QUESTS_CAIRO) {
+      expect(q.v).toBe(CHALLENGE_SCHEMA)
+      expect(q.city).toBe('cairo')
+      expect(q.lang).toBe('arz')
+      expect(q.bloqueadaPorNivel).toBe(false)
+      expect(QUESTS.some(g => g.id === q.id)).toBe(true)
+      for (const lv of LEVELS) {
+        expect(canPlayQuest(q, undefined, lv)).toEqual({ allowed: true })
+        const fc = forecast(q, lv)
+        expect(fc.bloqueada).toBe(false)
+        expect(fc.lang).toBe('arz')
+        expect(fc.totalOportunidades).toBeGreaterThan(0)
+        expect(fc.porSkill.escuta).toBe(0)
+        expect(fc.desafios).toHaveLength(1)
+      }
+    }
+  })
+
+  it('honestidade de modalidade: nenhum desafio ou storylet declara escuta sem cobertura de .mp3 do Cairo', () => {
+    const manifestCairo = JSON.parse(
+      readFileSync(join(process.cwd(), 'public/voz/manifest/cairo.json'), 'utf8'),
+    ) as { clips: Array<{ file: string }> }
+    const fisicos = new Set(mp3())
+    const cairoMp3 = manifestCairo.clips.filter(c => fisicos.has(c.file))
+    expect(cairoMp3).toHaveLength(0)
+
+    for (const d of DESAFIOS_CAIRO) {
+      expect(d.modalidade, d.id).not.toBe('escuta-identificar')
+      expect(d.skill, d.id).not.toBe('escuta')
+      expect(d.skillsSecundarias ?? [], d.id).not.toContain('escuta')
+      expect(d.oportunidades?.escuta ?? 0, d.id).toBe(0)
+    }
+    expect(cairo.storylets).toHaveLength(2)
+    for (const st of cairo.storylets ?? []) {
+      expect(st.skills ?? [], st.id).not.toContain('escuta')
+    }
+  })
+
+  it('ancoragem real: os 6 nós existem em A1/A2/B1 com currículo arz válido, vocabAlvo no lexicon e storylets casam challengeId/npcId', () => {
+    const curriculoArzIds = new Set(CURRICULOS.arz.itens.map(i => i.id))
+    const lexiconForms = new Set(cairo.lexicon.map(w => w.de))
+
+    for (const d of DESAFIOS_CAIRO) {
+      const nos = [d.contexto.no, ...(d.contexto.nos ?? [])]
+      expect(nos.length, d.id).toBe(3)
+      for (const lv of LEVELS) {
+        for (const nid of nos) {
+          const node = cairo.dialog[lv][nid]
+          expect(node, `${lv}/${nid}`).toBeDefined()
+          expect(node.curriculo?.length ?? 0, `${lv}/${nid} curriculo`).toBeGreaterThan(0)
+          for (const cid of node.curriculo ?? []) {
+            expect(curriculoArzIds.has(cid), `${lv}/${nid} item inválido ${cid}`).toBe(true)
+          }
+        }
+      }
+      expect(d.vocabAlvo?.length ?? 0, d.id).toBeGreaterThan(0)
+      for (const termo of d.vocabAlvo ?? []) {
+        expect(lexiconForms.has(termo), `${d.id} vocabAlvo ausente no lexicon: ${termo}`).toBe(true)
+      }
+      const st = (cairo.storylets ?? []).find(s => s.challengeId === d.id)
+      expect(st, `storylet para ${d.id}`).toBeDefined()
+      expect(st!.npcId).toBe(d.contexto.npc)
+      expect(st!.entryNode).toBe(d.contexto.no)
+      expect(st!.nodes).toEqual(d.contexto.nos)
+    }
+  })
+
+  it('validadores globais (validateWorldContent e validateStoryletWorld) aprovam sem erros', () => {
+    const audio = mp3()
+    expect(validateStoryletWorld(world, QUESTS, rpg, audio)).toEqual([])
+    const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: audio })
+    expect(res.errors).toEqual([])
+    expect(res.ok).toBe(true)
+  })
+
+  it('caminho real no motor: capítulos preservados, activeChallenge, npcProgress, produção própria (sayFree) e conclusão', () => {
+    // 1. Início da cidade preserva capítulos base (`amira_oda`, `hoda_kushari`, `omar_taksi`) sem atropelo dos storylets.
+    const g0 = newGame(cairo, cairoMapa, 'A1', { now: 1000 }, rpg)
+    expect(resolveNpcNode(g0.state, cairo, 'amira')).toBe('amira_oda')
+    expect(resolveNpcNode(g0.state, cairo, 'hoda')).toBe('hoda_kushari')
+    expect(resolveNpcNode(g0.state, cairo, 'omar')).toBe('omar_taksi')
+    expect(resolveNpcStorylet(g0.state, cairo, 'amira')).toBeNull()
+    expect(resolveNpcStorylet(g0.state, cairo, 'hoda')).toBeNull()
+
+    // 1b. Capítulos prioritários já declarados em `amira` e `hoda` não são atropelados quando seus gatilhos estão ativos.
+    const gPrio = newGame(cairo, cairoMapa, 'A1', { now: 1200 }, rpg)
+    gPrio.state.flags.push('amira:oda', 'dikka:omar', 'hoda:kushari', 'fanus:amira')
+    expect(resolveNpcNode(gPrio.state, cairo, 'amira')).toBe('amira_dikka')
+    expect(resolveNpcNode(gPrio.state, cairo, 'hoda')).toBe('hoda_fanus')
+
+    const gPrioRoshittaHoda = newGame(cairo, cairoMapa, 'A1', { now: 1250 }, rpg)
+    gPrioRoshittaHoda.state.flags.push('hoda:kushari', 'roshitta:zeinab')
+    expect(resolveNpcNode(gPrioRoshittaHoda.state, cairo, 'hoda')).toBe('hoda_roshitta')
+
+    const gPrioRoshittaAmira = newGame(cairo, cairoMapa, 'A1', { now: 1260 }, rpg)
+    gPrioRoshittaAmira.state.flags.push('amira:oda', 'roshitta:hoda')
+    expect(resolveNpcNode(gPrioRoshittaAmira.state, cairo, 'amira')).toBe('amira_roshitta')
+
+    // 2. Depois das flags de abertura (`amira:oda`, `hoda:kushari`), Amira e Hoda abrem os nós dos fios
+    // e ativam os storylets correspondentes em `npcProgress`.
+    g0.state.flags.push('amira:oda', 'hoda:kushari')
+    expect(resolveNpcNode(g0.state, cairo, 'amira')).toBe('amira_fanus')
+    expect(resolveNpcNode(g0.state, cairo, 'hoda')).toBe('hoda_dikka')
+    expect(npcProgress(g0.state, cairo, 'amira').activeStorylet?.id).toBe('amira-fanus')
+    expect(npcProgress(g0.state, cairo, 'hoda').activeStorylet?.id).toBe('hoda-dikka')
+
+    // 3. Abrir cada um dos 6 nós dos 2 desafios associa o `activeChallenge` correspondente em A1/A2/B1
+    // e aceita produção própria (`sayFree`) distinta do `de` visível registrando evidência em `arz`.
+    const cenarios: Array<{
+      challengeId: string
+      npc: string
+      node: string
+      fimFlag: string
+      producao: Record<Level, string>
+    }> = [
+      {
+        challengeId: 'cairo-fanus',
+        npc: 'amira',
+        node: 'amira_fanus',
+        fimFlag: 'fanus:amira',
+        producao: {
+          A1: 'غالي أوي، مية جنيه بس',
+          A2: 'مية جنيه آخر كلام',
+          B1: 'غالي أوي يا أميرة، ينفع مية جنيه؟',
+        },
+      },
+      {
+        challengeId: 'cairo-dikka',
+        npc: 'hoda',
+        node: 'hoda_dikka',
+        fimFlag: 'dikka:hoda',
+        producao: {
+          A1: 'الشنطة فوق الدكة',
+          A2: 'الشنطة فوق الدكة يا هدى',
+          B1: 'هي فوق الدكة جنب الكشري',
+        },
+      },
+    ]
+
+    for (const lv of LEVELS) {
+      for (const d of DESAFIOS_CAIRO) {
+        for (const nid of [d.contexto.no, ...(d.contexto.nos ?? [])]) {
+          const gNode = newGame(cairo, cairoMapa, lv, { now: 1500 }, rpg)
+          openDialogNode(gNode, nid, d.contexto.npc)
+          expect(activeChallenge(gNode)?.id, `${lv}/${nid}`).toBe(d.id)
+        }
+      }
+
+      for (const c of cenarios) {
+        const g = newGame(cairo, cairoMapa, lv, { now: 2000 }, rpg)
+        openDialogNode(g, c.node, c.npc)
+        expect(activeChallenge(g)?.id, `${lv}/${c.node}`).toBe(c.challengeId)
+        const visibleDe = visibleChoices(g).map(ch => ch.de)
+        expect(visibleDe, `${lv}/${c.node} produção distinta do de visível`).not.toContain(c.producao[lv])
+
+        const matched = sayFree(g, c.producao[lv], 'fala')
+        expect(matched?.ok, `${lv}/${c.node} sayFree`).toBe(true)
+        for (let i = 0; i < 5; i++) step(g, 1 / 30)
+        expect(g.state.flags).toContain(c.fimFlag)
+        const ev = g.state.evidence.find(e => e.challengeId === c.challengeId && e.producaoPropria)
+        expect(ev, `${lv}/${c.node} evidência de produção própria`).toBeDefined()
+        expect(ev!.lang).toBe('arz')
+      }
+    }
+
+    // 4. Concluir todos os 6 nós via `choose` fecha os 2 fios e encerra os 2 storylets em `npcProgress`.
+    const gFim = newGame(cairo, cairoMapa, 'A2', { now: 3000 }, rpg)
+    gFim.state.flags.push('amira:oda', 'hoda:kushari')
+    for (const [node, npc, expectedId] of [
+      ['amira_fanus', 'amira', 'cairo-fanus'],
+      ['hoda_fanus', 'hoda', 'cairo-fanus'],
+      ['omar_fanus', 'omar', 'cairo-fanus'],
+      ['hoda_dikka', 'hoda', 'cairo-dikka'],
+      ['omar_dikka', 'omar', 'cairo-dikka'],
+      ['amira_dikka', 'amira', 'cairo-dikka'],
+    ] as const) {
+      openDialogNode(gFim, node, npc)
+      expect(activeChallenge(gFim)?.id, node).toBe(expectedId)
+      const okChoice = visibleChoices(gFim).find(ch => ch.ok && !ch.info)!
+      choose(gFim, okChoice)
+      for (let i = 0; i < 5; i++) step(gFim, 1 / 30)
+    }
+    expect(gFim.state.flags).toEqual(
+      expect.arrayContaining([
+        'fanus:amira', 'fanus:hoda', 'fanus:omar',
+        'dikka:hoda', 'dikka:omar', 'dikka:amira',
+      ]),
+    )
+    for (const npc of ['amira', 'hoda'] as const) {
+      expect(npcProgress(gFim.state, cairo, npc).done, npc).toBe(true)
+      expect(npcProgress(gFim.state, cairo, npc).activeStorylet, npc).toBeNull()
+    }
+  })
+})

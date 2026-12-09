@@ -313,6 +313,6 @@ describe('dikka: língua cairotina, gênero feminino e progressão A1→A2→B1'
     expect(md.missoes).toBeGreaterThanOrEqual(2)
     expect(md.npcs).toBe(10)
     expect(md.conversa).toBe(6)
-    expect(md.desafios).toBe(0)
+    expect(md.desafios).toBe(cairo.challenges?.length ?? 0)
   })
 })
