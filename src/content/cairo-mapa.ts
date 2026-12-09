@@ -247,13 +247,21 @@ export const cairoMapa: MapData = {
     },
     chao: 'chao_cairo.jpg', // Poly Haven sandstone_blocks_08 (CC0), ver public/texturas/CREDITOS.md
   },
-  // ruas nomeadas (core/ruas.ts), lote 1 (#575): a شارع المعز · Shari' al-Muizz sai 2 m ao norte da estação
-  // محطة مصر (z 28), engloba o anchors.start (z 24) e sobe o eixo sul → norte diante da ahwa do ʿAmm Sayyid
-  // (oeste, z 4), do Complexo de Qalawun (oeste, z −20) e do Sabil-Kuttab de Katkhuda (leste, z −44), atravessa
-  // o vão livre do arco da al-Muizz (z −52, pilares em x ±4,55) e para 1,55 m ao norte dele (6 m antes de minZ).
-  // Faixa x ∈ [−2, 2] (4 m): fachadas em x = ±5 (calçadas de 3 m), bancos (−4,3, 10,5) e (4,3, −2) a 1,525 m,
-  // pilares do arco a 2,1 m, returnAt da ahwa (−3,8, 4) a 1,8 m. Textura repetida 40 × 2 (LADO_TEXTURA = 2).
+  // ruas nomeadas (core/ruas.ts):
+  // - lote 1 (#575): a شارع المعز · Shari' al-Muizz sai 2 m ao norte da estação محطة مصر (z 28), engloba o
+  //   anchors.start (z 24) e sobe o eixo sul → norte diante da ahwa do ʿAmm Sayyid (oeste, z 4), do Complexo de
+  //   Qalawun (oeste, z −20) e do Sabil-Kuttab de Katkhuda (leste, z −44), atravessa o vão livre do arco da al-Muizz
+  //   (z −52, pilares em x ±4,55) e para 1,55 m ao norte dele (6 m antes de minZ). Faixa x ∈ [−2, 2] (4 m): fachadas
+  //   em x = ±5 (calçadas de 3 m), bancos (−4,3, 10,5) e (4,3, −2) a 1,525 m, pilares do arco a 2,1 m, returnAt da
+  //   ahwa (−3,8, 4) a 1,8 m. Textura repetida 40 × 2 (LADO_TEXTURA = 2).
+  // - lote 2 (#907): o سوق الصاغة · Suq al-Sagha sai da faixa sul junto à estação (z 31, 1 m antes de maxZ = 32 e
+  //   1,05 m ao sul da face sul do arco em z 29,95), atravessa o vão livre do arco sul (x 22, z 29,5, pilares com
+  //   faces internas em x 19,4 e 24,6 a 1,1 m da faixa), passa pelo Omar na calçada oeste (20,3, 21 — a 0,2 m do
+  //   meio-fio) e sobe o corredor de 7 m (fachadas em x 18,5 e 25,5; calçadas de 2 m) até desembocar no Largo do
+  //   Khan (z −37, levando à Amira e à travessa de Katkhuda). Faixa x ∈ [20,5, 23,5] (68 m × 3 m), separada 18,5 m
+  //   da Shari' al-Muizz. Textura repetida 34 × 1,5 (LADO_TEXTURA = 2).
   ruas: [
     { nome: "شارع المعز · Shari' al-Muizz", de: { x: 0, z: 26 }, ate: { x: 0, z: -54 }, largura: 4 },
+    { nome: 'سوق الصاغة · Suq al-Sagha', de: { x: 22, z: 31 }, ate: { x: 22, z: -37 }, largura: 3 },
   ],
 }
