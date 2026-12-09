@@ -137,9 +137,9 @@ describe('missão roshitta: estrutura e norte', () => {
     for (const id of ['arz.lex.صيدلية', 'arz.lex.دوا', 'arz.lex.مية', 'arz.can.perguntar-por-servicos', 'arz.gram.fih', 'arz.can.perguntar-caminho', 'arz.gram.imperativo', 'arz.can.visitar-e-convidar', 'arz.can.oferecer-e-aceitar', 'arz.can.cumprimentar']) {
       expect(cob.get(id)?.jogadorDiz, id).toBe(true)
     }
-    const mensuraveis = list.filter(c => c.estado !== 'sem forma')
-    expect(mensuraveis.filter(c => c.estado === 'falta')).toEqual([])
-    expect(mensuraveis.filter(c => c.estado === 'só ouve')).toEqual([])
+    const mensuraveis = list.filter(c => !c.semForma)
+    expect(mensuraveis.filter(c => c.onde.length === 0)).toEqual([])
+    expect(mensuraveis.filter(c => c.onde.length > 0 && !c.jogadorDiz)).toEqual([])
   })
 
   it('errada no índice 0 reformula com forma certa na boca do morador; curiosidade; saída fechar com producoes e rewardOnce', () => {
