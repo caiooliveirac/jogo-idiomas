@@ -1,0 +1,8 @@
+=== npm run zonas -- --base origin/main --zona cidade:freiburg ===
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:freiburg
+
+fora da zona cidade:freiburg:
+  motor: src/core/conhecimento-revisao.test.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
