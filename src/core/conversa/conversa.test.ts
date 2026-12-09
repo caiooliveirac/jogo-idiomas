@@ -497,6 +497,26 @@ describe('fallback local (#922): não repete a última fala nem captura pergunta
     }
   })
 
+  it('os chips de pedir informação não identificam nem vendem objetos por engano, mesmo com cortesia', () => {
+    const casos = [
+      [FICHAS.dublin.aoife, 'Tell me more about the tea, please.', 'A tea, please.'],
+      [FICHAS.freiburg.hug, 'Erzähl mir mehr über die Brezel, bitte.', 'Eine Brezel, bitte.'],
+      [FICHAS.strasbourg.roux, 'Parlez-moi du croissant, s’il vous plaît.', 'Un croissant, s’il vous plaît.'],
+      [FICHAS.kyoto.tanaka, 'だんごについて教えてください。', 'だんごをください。'],
+      [FICHAS.kyoto.tanaka, 'Dango ni tsuite oshiete kudasai.', 'Dango o kudasai.'],
+      [FICHAS.xian.laoma, '请跟我说说泡馍。', '我要泡馍。'],
+      [FICHAS.xian.laoma, 'Qǐng gēn wǒ shuōshuo pàomó.', 'Wǒ yào pàomó.'],
+      [FICHAS.cairo.sayyid, 'احكيلي عن الشاي، لو سمحت.', 'عايز شاي.'],
+    ] as const
+    for (const [ficha, pergunta, pedido] of casos) {
+      const entradaLocal = { ficha, memoria: memoriaVazia(), turno: 0, sugestoes: [], itens: curriculoDe(ficha.lang)!.itens }
+      const resposta = respostaLocal({ ...entradaLocal, entrada: pergunta })
+      expect(resposta, pergunta).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
+      const oferta = respostaLocal({ ...entradaLocal, entrada: pedido })
+      expect(oferta, pedido).toMatchObject({ acao: 'oferecer_item', item: ficha.oferece![0].item })
+    }
+  })
+
   it('Rónán: "What\'s good to eat around here?" admite o limite e não devolve o lago nem os patos', () => {
     const r = localEn(RONAN, "What's good to eat around here?")
     expect(r.limiteLocal).toBe(true)
