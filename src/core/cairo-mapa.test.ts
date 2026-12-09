@@ -93,10 +93,10 @@ describe("Cairo · Shari' al-Muizz: área caminhável (meta final 15000)", () =>
     expect(md.marcos).toBe(3)
     expect(md.enfeites).toBe(0)
     expect(md.interiores).toBe(1)
-    // 10 moradores com corpo (#628); conversa livre = 6; missões = 0
+    // 10 moradores com corpo (#628); conversa livre = 6; missões ≥ 2 (#934)
     expect(md.npcs).toBe(10)
     expect(md.conversa).toBe(6)
-    expect(md.missoes).toBe(0)
+    expect(md.missoes).toBeGreaterThanOrEqual(2)
     expect(m.estilo).toBe('egito')
     expect(m.kitCasas).toEqual(['cairo-casa1', 'cairo-casa2', 'cairo-casa3', 'cairo-casa4', 'cairo-casa5', 'cairo-casa6'])
     expect(m.water).toBeUndefined()

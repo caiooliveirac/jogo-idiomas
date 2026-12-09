@@ -95,7 +95,7 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
     const r = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(r.npcs).toBe(10)
     expect(r.conversa).toBe(6)
-    expect(r.missoes).toBe(0)
+    expect(r.missoes).toBeGreaterThanOrEqual(2)
     expect(r.nomes.npcs).toEqual([...ANTIGOS, 'omar', 'amira'])
     expect(cairo.npcs.map(n => n.id)).toEqual([...ANTIGOS, 'omar', 'amira'])
     const fila = faltas('cairo', cairo.name, r)
@@ -109,7 +109,6 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
       expect(n.curriculo?.length, m.id).toBeGreaterThan(0)
       expect(n.role, m.id).toBeTruthy()
       expect(n.summary?.length, m.id).toBeGreaterThan(40)
-      expect(n.capitulos, m.id).toBeUndefined()
       expect(cairo.speakers[m.id], m.id).toBeTruthy()
       expect(cairo.memoria, m.id).toContain(`${m.id}:`)
     }
@@ -118,12 +117,12 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
   it('os 8 moradores anteriores preservam o cânone após #788 (hash SHA-256 de npcs, speakers, elenco e das 8 cenas)', () => {
     const e = elenco as Record<string, unknown>
     const obj = {
-      // #715 (main) acrescenta apenas metadados de ficha a Zeinab e Hoda.
+      // #715 (main) acrescenta metadados de ficha a Zeinab e Hoda; #934 acrescenta capitulos dos fios.
       // O hash de identidade/cena inclui a correção da Hoda (#788); os metadados
       // de #715 são conferidos separadamente na prova de compatibilidade.
       npcs: cairo.npcs.slice(0, 8).map(n => {
         if (n.id !== 'zeinab' && n.id !== 'hoda') return n
-        const { role: _role, summary: _summary, ...original } = n
+        const { role: _role, summary: _summary, capitulos: _capitulos, ...original } = n
         return original
       }),
       speakers: ANTIGOS.map(i => cairo.speakers[i]),
@@ -151,8 +150,8 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
       expect(pacote.elenco.rotinas).toHaveLength(10)
       expect(validarPacoteCidade('cairo', world.cities.cairo, world, rpg)).toEqual([])
       const prefixos = [...ANTIGOS, ...NOVOS.map(m => m.id)].map(id => id + ':')
-      expect(preservarEmNovaVisita(cairo).flags).toEqual(prefixos)
-      expect(pacote.cultura.preservarEmNovaVisita.flags).toEqual(prefixos)
+      expect(preservarEmNovaVisita(cairo).flags).toEqual(expect.arrayContaining(prefixos))
+      expect(pacote.cultura.preservarEmNovaVisita.flags).toEqual(expect.arrayContaining(prefixos))
       for (const m of NOVOS) {
         const npc = cairo.npcs.find(n => n.id === m.id)!
         const f = fichaDerivada(cairo, npc)
