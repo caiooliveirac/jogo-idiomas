@@ -10,7 +10,7 @@ Sem captura de tela. O julgamento visual fica com o dono. Nesta rodada o navegad
 | --- | --- |
 | `npx vitest run src/core/conversa/conversa.test.ts src/core/conversa/dublin.test.ts src/core/conversa/ficha-derivada.test.ts src/ui/conversa-livre.test.ts` | 4 arquivos, 109 testes, exit 0 |
 | `npx tsc --noEmit` | exit 0 |
-| `npm run zonas -- --base origin/mission/819 --zona motor` | `dentro da zona motor (2 arquivos)`, exit 0 (antes da evidência; a evidência entra na zona `livre`) |
+| `npm run zonas -- --base origin/mission/819 --zona motor` | exit 0. Com a lógica: `dentro da zona motor (2 arquivos)`. Com esta evidência (zona `livre`): `dentro da zona motor (3 arquivos)` |
 | `npm run check` | exit 0. Vitest: 274 arquivos, 4438 passed, 1 expected fail, 1 skipped (4440). Duração 721,86 s |
 | `npm run build` | exit 0. Cliente `built in 2.42s`. Servidor `dist-server/conversa.mjs` 4944,43 kB, `built in 832ms` |
 
