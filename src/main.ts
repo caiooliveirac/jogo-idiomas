@@ -56,7 +56,7 @@ import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
-import { conversaLivreAutoral, conversaLivreDerivada, substituiCena } from './core/conversa/gatilho.ts'
+import { conversaLivreAutoral, conversaLivreDerivada, pautaAtivaParaCena, pautaConcluida, substituiCena, voltarParaArvoreDeAula } from './core/conversa/gatilho.ts'
 import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
 import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
 import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
@@ -67,8 +67,8 @@ import './ui/progresso.css'
 import { langDisplayName } from './ui/direcao-texto.ts'
 import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
 import { enredoDoMorador } from './core/conversa/enredo.ts'
-import { cenaPendente, fecharCenaPelaConversa } from './core/conversa/cena.ts'
-import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { beatsDaPauta, cenaPendente, estadoBeatDaPauta, fecharCenaPelaConversa } from './core/conversa/cena.ts'
+import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarRecapitulacaoAula, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, onAudioMute, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
@@ -982,6 +982,7 @@ conta?.ligar(window, document)
 // Conversa livre (07/12): moradores com ficha conversam pelo servidor (Haiku 5.5); o robô segue o roteiro.
 // Uma por cidade visitada nesta aba (cada uma tem seu painel no body); a da cidade atual fica em `conversa`.
 let conversaQuem: string | null = null
+let aulaAtiva: { npc: string; pautaId: string; beatAtual: string; beatResolvido: boolean; beats: string[] } | null = null
 const conversas = new Map<string, ReturnType<typeof criarConversaLivre> | null>()
 const conversaDe = (id: string) => {
   if (!conversas.has(id)) conversas.set(id, novaConversa(id))
@@ -1033,17 +1034,55 @@ const novaConversa = (id: string) => {
     enredo: npc => (ref.current ? enredoDoMorador(ref.current, npc) : ''),
     assuntos: npc => ref.current?.city.npcs.find(n => n.id === npc)?.curriculo?.filter(id => id.includes('.can.')) ?? [],
     revisar: lang => ref.current ? revisarHoje(ref.current, lang, Date.now()) : [],
+    pautaPara: npc => {
+      if (!aulaAtiva || aulaAtiva.npc !== npc) return null
+      const g = ref.current
+      if (g && !aulaAtiva.beatResolvido) {
+        const pauta = g.city.pautas?.find(p => p.id === aulaAtiva!.pautaId)
+        if (pauta) {
+          const st = estadoBeatDaPauta(g, npc, pauta, aulaAtiva)
+          aulaAtiva.beatAtual = st.beatAtual
+          aulaAtiva.beatResolvido = st.beatResolvido
+        }
+      }
+      return { pautaId: aulaAtiva.pautaId, beatAtual: aulaAtiva.beatAtual, beatResolvido: aulaAtiva.beatResolvido }
+    },
+    voltarParaArvore: (npc, beatAtual, motivo) => {
+      const g = ref.current
+      if (!g) return
+      const pauta = g.city.pautas?.find(p => p.npc === npc && (p.node === beatAtual || p.noInicial === beatAtual || p.beats?.includes(beatAtual)))
+      if (pauta && pautaConcluida(g, pauta)) return
+      voltarParaArvoreDeAula(g, npc, beatAtual, motivo)
+    },
     aoResultado: (r, ficha, turno) => {
       const g = ref.current
       if (!g) return
-      aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], Date.now())
+      const agora = Date.now()
+      aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], agora)
       // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
       // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
       // o passo pago da cena acontece sem cobrar nem entregar de novo.
       const vendeu = aplicarVenda(g, r, ficha.nome)
-      const cena = turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
-        ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, itemVendido: vendeu ? r.venda?.item : undefined, assistida: turno.porSugestao }) : null
-      aplicarErros(g, r, Date.now())
+      const aulaDoNpc = aulaAtiva && aulaAtiva.npc === ficha.id ? aulaAtiva : null
+      const podeFecharCena = turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
+        && (!aulaDoNpc || !aulaDoNpc.beatResolvido)
+      const cena = podeFecharCena
+        ? fecharCenaPelaConversa(g, ficha.id, {
+            texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu,
+            itemVendido: vendeu ? r.venda?.item : undefined, assistida: turno.porSugestao,
+            ...(aulaDoNpc ? { somenteNos: aulaDoNpc.beats } : {}),
+          })
+        : null
+      if (cena && aulaDoNpc) {
+        aulaDoNpc.beatAtual = cena.beatAtual
+        aulaDoNpc.beatResolvido = cena.beatResolvido
+      }
+      if (r.aula?.itensCaderno?.length) {
+        aplicarRecapitulacaoAula(g, r.aula.itensCaderno, {
+          lang: ficha.lang, npc: ficha.id, pautaId: r.aula.pautaId ?? aulaDoNpc?.pautaId, agora,
+        })
+      }
+      aplicarErros(g, r, agora)
       saveState(g)
       if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
       return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
@@ -1051,6 +1090,7 @@ const novaConversa = (id: string) => {
     aoFechar: () => {
       vocabCtrl.close()
       conversaQuem = null
+      aulaAtiva = null
       saveState(ref.current)
       aplicarPendenteDaConta()
     },
@@ -1713,6 +1753,15 @@ function frame(now: number) {
     cenaAnterior = emCena
     if (conversa && emCena && conversa.temFicha(emCena) && (abriuAgora || !conversa.derivada(emCena)) && substituiCena(g, emCena, conversa.derivada(emCena)) && !conversa.aberta()) {
       const quem = emCena
+      const noAbertura = g.state.node
+      const pauta = !conversa.derivada(quem) ? pautaAtivaParaCena(g, quem, noAbertura) : null
+      if (pauta && noAbertura) {
+        const beats = beatsDaPauta(g, pauta)
+        const beatInicial = g.state.cenaLivre?.[quem] && beats.includes(g.state.cenaLivre[quem]) ? g.state.cenaLivre[quem] : noAbertura
+        aulaAtiva = { npc: quem, pautaId: pauta.id, beatAtual: beatInicial, beatResolvido: false, beats }
+      } else {
+        aulaAtiva = null
+      }
       encerrarConversa(g)
       g.state.bubble = null
       stopAudio()

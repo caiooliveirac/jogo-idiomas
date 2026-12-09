@@ -111,6 +111,7 @@ const V = {
   ruthDublin: { voiceId: 'MiL1BpyB6cgn4Az2CPc8', nome: 'Ruth - Warm & Natural', genero: 'f', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.maeve)` },
   shaunaDublin: { voiceId: 'VB4JW7V2WFSp1tEyWbj5', nome: 'Shauna', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.orla)` },
   jemmyDublin: { voiceId: 'Yg7BKOYPrU9JNQAHZV3V', nome: 'Jemmy | Gentle Irish Storyteller', genero: 'm', faixaEtaria: 'idoso', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.seamus)` },
+  johnDublin: { voiceId: 'GFyWqnwcF2mv6dWlo3u1', nome: 'John - Irish Man', genero: 'm', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.eoin / VOZ_PADRAO.en.m)` },
 } satisfies Record<string, Base>
 
 function c(base: Base, observacao: string, extra: Partial<CandidataVoz> = {}): CandidataVoz {
@@ -377,6 +378,11 @@ export const CATALOGO_VOZES: Record<string, Record<string, RegistroVozNpc>> = {
       fraseTestePt: 'Merrion Square, número um: Oscar Wilde morou ali. Uma xícara tranquila de chá, não?',
       candidatas: [c(V.jemmyDublin, 'Contador de histórias irlandês sereno; combina com o livreiro aposentado.')],
       status: 'candidata_inicial', notas: '' }),
+    eoin: reg({ cidade: 'dublin', npc: 'eoin', nomeNpc: 'Eoin Duffy', lang: 'en', personaAlvo: 'rapaz jovem, trabalha num escritório em Merrion Square e estuda à noite no Trinity College',
+      fraseTeste: 'Sorry, I lost my green bag on the train to Dublin! I work in Merrion Square and study at Trinity College.',
+      fraseTestePt: 'Desculpa, perdi a minha mala verde no trem para Dublin! Trabalho em Merrion Square e estudo no Trinity College.',
+      candidatas: [c(V.johnDublin, 'Voz irlandesa masculina distinta dos demais moradores de Dublin (reaproveitada de VOZ_PADRAO.en.m com procedência em server/vozes.ts).')],
+      status: 'candidata_inicial', notas: 'Escolhida pelos rótulos irlandeses da biblioteca; ouvir no v4 Turbo antes de confirmar.' }),
   },
 }
 
