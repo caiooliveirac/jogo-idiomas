@@ -2211,6 +2211,486 @@
       "pt": "«Ḥālan ya ḥabībi! Dayman biyīgu baʿd il-liʿb.» Já já, meu querido! Eles sempre vêm depois do jogo."
     },
     {
+      "id": "zeinab-oivm1q",
+      "file": "zeinab-oivm1q.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! رحت عند نادية؟",
+      "pt": "«Ahlan ya ḥabībi! Ruḥt ʿand Nadya?» Olá, meu querido! Você foi à banca da Nadia?"
+    },
+    {
+      "id": "zeinab-1myoqql",
+      "file": "zeinab-1myoqql.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايزة كيلو بلح وموز لأميرة. السعر بالجنيه!",
+      "pt": "«ʿAyza kīlu balaḥ w-mōz li-Amīra. Is-siʿr bil-ginēh!» Quero um quilo de tâmaras e bananas para a Amira. O preço é em libras!"
+    },
+    {
+      "id": "zeinab-fj5k4n",
+      "file": "zeinab-fj5k4n.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت عمر بيسأل على تليفون عند كريم!",
+      "pt": "«Simiʿt ʿOmar biyisʾal ʿala tilifōn ʿand Karīm!» Ouvi que o Omar está perguntando por um celular no Karim!"
+    },
+    {
+      "id": "zeinab-1e1hes3",
+      "file": "zeinab-1e1hes3.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! نادية بتبيع بلح وموز بالجنيه بس.",
+      "pt": "«Laʾ ya ḥabībi! Nadya bitbīʿ balaḥ w-mōz bil-ginēh bass.» Não, meu querido! A Nadia só vende tâmaras e bananas em libras."
+    },
+    {
+      "id": "zeinab-gubd0r",
+      "file": "zeinab-gubd0r.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: عايز كيلو بلح وموز. بكام الكيلو؟",
+      "pt": "«ʾŪl: ʿāyiz kīlu balaḥ w-mōz. Bikām il-kīlu?» Diga: quero um quilo de tâmaras e bananas. Quanto custa o quilo?"
+    },
+    {
+      "id": "zeinab-l2vzt7",
+      "file": "zeinab-l2vzt7.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر يا حبيبي! الموز بعشرين جنيه. شكرا!",
+      "pt": "«Šāṭir ya ḥabībi! Il-mōz bi-ʿišrīn ginēh. Šukran!» Muito bem, meu querido! As bananas custam vinte libras. Obrigada!"
+    },
+    {
+      "id": "zeinab-zg2o2g",
+      "file": "zeinab-zg2o2g.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "روح لأميرة في ساحة الخان! هي مستنية البلح.",
+      "pt": "«Rūḥ li-Amīra fi sāḥit il-xān! Hiyya mistanniyya l-balaḥ.» Vá até a Amira no Largo do Khan! Ela está esperando as tâmaras."
+    },
+    {
+      "id": "zeinab-l6evub",
+      "file": "zeinab-l6evub.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه! عشرين جنيه للكيلو، والبلح حلو أوي.",
+      "pt": "«Aywa! ʿIšrīn ginēh lil-kīlu, wil-balaḥ ḥilw ʾawi.» Sim! Vinte libras o quilo, e as tâmaras são muito doces."
+    },
+    {
+      "id": "amira-1d7oejh",
+      "file": "amira-1d7oejh.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! بص على الترابيزة دي.",
+      "pt": "«Ahlan ya ḥabībi! Buṣṣ ʿala t-tarabēza di.» Olá, meu querido! Olhe para esta mesa."
+    },
+    {
+      "id": "amira-hvyv5d",
+      "file": "amira-hvyv5d.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هنا كتاب وشوية بلح. تسألني عنهم؟",
+      "pt": "«Hina kitāb w-šwayyit balaḥ. Tisʾalni ʿanhum?» Aqui tem um livro e umas tâmaras. Vai me perguntar sobre eles?"
+    },
+    {
+      "id": "amira-1l2om4j",
+      "file": "amira-1l2om4j.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ست زينب قالت تليفون هدى جاهز عند كريم!",
+      "pt": "«Sitt Zēnab ʾālit tilifōn Hoda gāhiz ʿand Karīm!» A Sitt Zeinab disse que o celular da Hoda está pronto no Karim!"
+    },
+    {
+      "id": "amira-hi210c",
+      "file": "amira-hi210c.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! مفيش قهوة هنا، ده كتاب وبلح.",
+      "pt": "«Laʾ ya ḥabībi! Mafīš ʾahwa hina, da kitāb w-balaḥ.» Não, meu querido! Não tem café aqui, isso é um livro e tâmaras."
+    },
+    {
+      "id": "amira-7c7ok5",
+      "file": "amira-7c7ok5.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل: إيه ده؟ ده كتاب، والبلح ده بتاع مين؟",
+      "pt": "«Isʾal: ʾē da? Da kitāb, wil-balaḥ da bitāʿ mīn?» Pergunte: o que é isso? É um livro, e de quem são essas tâmaras?"
+    },
+    {
+      "id": "amira-twbow",
+      "file": "amira-twbow.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الكتاب ده بتاعي، والبلح من نادية. شكرا!",
+      "pt": "«Il-kitāb da bitāʿi, wil-balaḥ min Nadya. Šukran!» Esse livro é meu, e as tâmaras são da Nadia. Obrigada!"
+    },
+    {
+      "id": "amira-569yyj",
+      "file": "amira-569yyj.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "روح لعمر في سوق الصاغة عشان الموز والبلح!",
+      "pt": "«Rūḥ li-ʿOmar fi sūʾ iṣ-ṣāġa ʿašān il-mōz wil-balaḥ!» Vá até o Omar no Suq al-Sagha por causa das bananas e tâmaras!"
+    },
+    {
+      "id": "amira-17oc82v",
+      "file": "amira-17oc82v.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، بتاعي! فيه رسم الفوانيس بتاعتي.",
+      "pt": "«Aywa, bitāʿi! Fīh rasm il-fawānīs bitāʿti.» Sim, é meu! Tem os desenhos das minhas lanternas."
+    },
+    {
+      "id": "omar-kbk9gd",
+      "file": "omar-kbk9gd.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! أميرة بعتتك عشان نادية؟",
+      "pt": "«Ahlan ya bāša! Amīra baʿatitak ʿašān Nadya?» Olá, chefe! A Amira te mandou por causa da Nadia?"
+    },
+    {
+      "id": "omar-12hj1cq",
+      "file": "omar-12hj1cq.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ناخد كام كيلو من نادية؟ الموز بكام جنيه؟",
+      "pt": "«Nāxud kām kīlu min Nadya? Il-mōz bikām ginēh?» Quantos quilos pegamos na Nadia? Quanto custam as bananas em libras?"
+    },
+    {
+      "id": "omar-xoxd36",
+      "file": "omar-xoxd36.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هدى فرحت إن تليفونها جاهز عند كريم!",
+      "pt": "«Hoda firḥit inn tilifōnha gāhiz ʿand Karīm!» A Hoda ficou feliz que o celular dela está pronto no Karim!"
+    },
+    {
+      "id": "omar-1f7090e",
+      "file": "omar-1f7090e.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا باشا! عشرين جنيه مش غالي خالص.",
+      "pt": "«Laʾ ya bāša! ʿIšrīn ginēh miš ġāli xāliṣ.» Não, chefe! Vinte libras não é nada caro."
+    },
+    {
+      "id": "omar-nqqas5",
+      "file": "omar-nqqas5.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: عايز كيلو موز بعشرين جنيه وكيلو بلح.",
+      "pt": "«ʾŪl: ʿāyiz kīlu mōz bi-ʿišrīn ginēh w-kīlu balaḥ.» Diga: quero um quilo de bananas por vinte libras e um quilo de tâmaras."
+    },
+    {
+      "id": "omar-1hgugw6",
+      "file": "omar-1hgugw6.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا باشا! حروح لنادية حالا. شكرا!",
+      "pt": "«Tamām ya bāša! Ḥarūḥ li-Nadya ḥālan. Šukran!» Combinado, chefe! Vou na Nadia agora mesmo. Obrigado!"
+    },
+    {
+      "id": "omar-626rdi",
+      "file": "omar-626rdi.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حوصل الفاكهة لأميرة وزينب. مع السلامة!",
+      "pt": "«Ḥawaṣṣal il-fakha li-Amīra w-Zēnab. Maʿa s-salāma!» Vou levar as frutas para a Amira e a Zeinab. Vá em paz!"
+    },
+    {
+      "id": "omar-gn1xf4",
+      "file": "omar-gn1xf4.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سعره حلو بالجنيه، مش غالي خالص!",
+      "pt": "«Siʿru ḥilw bil-ginēh, miš ġāli xāliṣ!» O preço é bom em libras, nada caro!"
+    },
+    {
+      "id": "omar-iwv54e",
+      "file": "omar-iwv54e.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! كنت عند كريم جنب السبيل؟",
+      "pt": "«Ahlan ya bāša! Kunt ʿand Karīm gamb is-sabīl?» Olá, chefe! Você esteve no Karim perto do sabil?"
+    },
+    {
+      "id": "omar-1jjvpcx",
+      "file": "omar-1jjvpcx.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "رقم التليفون كام، والميعاد الساعة كام؟",
+      "pt": "«Raʾam it-tilifōn kām, wil-miʿād issāʿa kām?» Qual é o número do celular, e a que horas é o combinado?"
+    },
+    {
+      "id": "omar-okdzcj",
+      "file": "omar-okdzcj.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت زينب عايزة بلح وموز من نادية!",
+      "pt": "«Simiʿt Zēnab ʿayza balaḥ w-mōz min Nadya!» Ouvi que a Zeinab quer tâmaras e bananas da Nadia!"
+    },
+    {
+      "id": "omar-s517yr",
+      "file": "omar-s517yr.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا باشا! أنا سواق، كريم بس بيصلح تليفونات.",
+      "pt": "«Laʾ ya bāša! Ana sawwāʾ, Karīm bass biyṣallaḥ tilifōnāt.» Não, chefe! Sou motorista, só o Karim conserta celulares."
+    },
+    {
+      "id": "omar-15502lu",
+      "file": "omar-15502lu.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص.",
+      "pt": "«ʾŪl: raʾam it-tilifōn wāḥid itnēn talāta, wissāʿa talāta w-nuṣṣ.» Diga: o número do celular é um dois três, e às três e meia."
+    },
+    {
+      "id": "omar-5xujuf",
+      "file": "omar-5xujuf.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا باشا! كريم شاطر في الميعاد. شكرا!",
+      "pt": "«Tamām ya bāša! Karīm šāṭir fi l-miʿād. Šukran!» Combinado, chefe! O Karim é pontual no horário. Obrigado!"
+    },
+    {
+      "id": "omar-u4j5wi",
+      "file": "omar-u4j5wi.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل ست زينب عند السبيل! معاها كراسة كريم.",
+      "pt": "«Isʾal sitt Zēnab ʿand is-sabīl! Maʿāha karrāsit Karīm.» Pergunte à Sitt Zeinab no sabil! Ela está com o caderno do Karim."
+    },
+    {
+      "id": "omar-hcwi0h",
+      "file": "omar-hcwi0h.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الساعة اتنين ونص. لسه في وقت!",
+      "pt": "«Issāʿa itnēn w-nuṣṣ. Lissa fi waʾt!» São duas e meia. Ainda há tempo!"
+    },
+    {
+      "id": "zeinab-uj22v2",
+      "file": "zeinab-uj22v2.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! كريم ساب معايا الكراسة دي.",
+      "pt": "«Ahlan ya ḥabībi! Karīm sāb maʿāya l-karrāsa di.» Olá, meu querido! O Karim deixou este caderno comigo."
+    },
+    {
+      "id": "zeinab-tyf6go",
+      "file": "zeinab-tyf6go.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "فيه تليفون جاهز الساعة تلاتة ونص. تسألني؟",
+      "pt": "«Fīh tilifōn gāhiz issāʿa talāta w-nuṣṣ. Tisʾalni?» Tem um celular pronto às três e meia. Vai me perguntar?"
+    },
+    {
+      "id": "zeinab-p6i2cl",
+      "file": "zeinab-p6i2cl.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة جهزت الترابيزة للبلح! شكرا يا حبيبي!",
+      "pt": "«Amīra gahhizit it-tarabēza lil-balaḥ! Šukran ya ḥabībi!» A Amira preparou a mesa para as tâmaras! Obrigada, meu querido!"
+    },
+    {
+      "id": "zeinab-1qlwtmi",
+      "file": "zeinab-1qlwtmi.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! دي كراسة كريم، مش شنطة.",
+      "pt": "«Laʾ ya ḥabībi! Di karrāsit Karīm, miš šanṭa.» Não, meu querido! Este é o caderno do Karim, não uma bolsa."
+    },
+    {
+      "id": "zeinab-1j893l9",
+      "file": "zeinab-1j893l9.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل: إيه ده؟ دي كراسة كريم، والتليفون بتاع مين؟",
+      "pt": "«Isʾal: ʾē da? Di karrāsit Karīm, wit-tilifōn bitāʿ mīn?» Pergunte: o que é isso? Este é o caderno do Karim, e de quem é o celular?"
+    },
+    {
+      "id": "zeinab-uoinj9",
+      "file": "zeinab-uoinj9.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر يا حبيبي! التليفون ده بتاع هدى. شكرا!",
+      "pt": "«Šāṭir ya ḥabībi! It-tilifōn da bitāʿ Hoda. Šukran!» Muito bem, meu querido! Esse celular é da Hoda. Obrigada!"
+    },
+    {
+      "id": "zeinab-12dv96",
+      "file": "zeinab-12dv96.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "روح لهدى قدام القهوة وقول لها الساعة تلاتة ونص!",
+      "pt": "«Rūḥ li-Hoda ʾuddām il-ʾahwa w-ʾūl laha issāʿa talāta w-nuṣṣ!» Vá até a Hoda em frente à ahwa e diga a ela que é às três e meia!"
+    },
+    {
+      "id": "zeinab-1gm3n3n",
+      "file": "zeinab-1gm3n3n.mp3",
+      "voice": "zeinab",
+      "scene": "A1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جنبي هنا على الرصيف الغربي، ورا شوية.",
+      "pt": "«Gambi hina ʿala r-raṣīf il-ġarbi, wara šwayya.» Aqui ao meu lado na calçada oeste, um pouco atrás."
+    },
+    {
+      "id": "hoda-bcif1c",
+      "file": "hoda-bcif1c.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! فيه خبر عن التليفون بتاعي؟",
+      "pt": "«Ahlan ya ḥabībi! Fīh xabar ʿan it-tilifōn bitāʿi?» Olá, meu querido! Tem notícia do meu celular?"
+    },
+    {
+      "id": "hoda-6kdh2r",
+      "file": "hoda-6kdh2r.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أروح لكريم الساعة كام؟ قولي!",
+      "pt": "«Arūḥ li-Karīm issāʿa kām? ʾŪlli!» A que horas eu vou no Karim? Me diga!"
+    },
+    {
+      "id": "hoda-48ecia",
+      "file": "hoda-48ecia.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عمر عدى ببلح وموز من نادية لأميرة!",
+      "pt": "«ʿOmar ʿadda bi-balaḥ w-mōz min Nadya li-Amīra!» O Omar passou com tâmaras e bananas da Nadia para a Amira!"
+    },
+    {
+      "id": "hoda-1ghu2e0",
+      "file": "hoda-1ghu2e0.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! مابحبش الشاي، وكريم أمين أوي.",
+      "pt": "«Laʾ ya ḥabībi! Mabaḥibbiš iš-šāy, w-Karīm ʾamīn ʾawi.» Não, meu querido! Não gosto de chá, e o Karim é muito honesto."
+    },
+    {
+      "id": "hoda-1w51a8x",
+      "file": "hoda-1w51a8x.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: التليفون بتاعك جاهز عند كريم الساعة تلاتة ونص.",
+      "pt": "«ʾŪl: it-tilifōn bitāʿik gāhiz ʿand Karīm issāʿa talāta w-nuṣṣ.» Diga: o seu celular está pronto no Karim às três e meia."
+    },
+    {
+      "id": "hoda-3cofwp",
+      "file": "hoda-3cofwp.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الحمد لله! شكرا يا حبيبي على الخبر ده!",
+      "pt": "«Il-ḥamdu lillāh! Šukran ya ḥabībi ʿala l-xabar da!» Graças a Deus! Obrigada, meu querido, por essa notícia!"
+    },
+    {
+      "id": "hoda-uzihcz",
+      "file": "hoda-uzihcz.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حروح لكريم الساعة تلاتة ونص. مع السلامة!",
+      "pt": "«Ḥarūḥ li-Karīm issāʿa talāta w-nuṣṣ. Maʿa s-salāma!» Vou no Karim às três e meia. Vá em paz!"
+    },
+    {
+      "id": "hoda-1t8kkpp",
+      "file": "hoda-1t8kkpp.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، بتاعي من زمان! بكلم بيه زينب ونادية.",
+      "pt": "«Aywa, bitāʿi min zamān! Bakallim bīh Zēnab w-Nadya.» Sim, é meu há muito tempo! Falo com a Zeinab e a Nadia por ele."
+    },
+    {
       "id": "sayyid-ajw9dt",
       "file": "sayyid-ajw9dt.mp3",
       "voice": "sayyid",
@@ -4171,6 +4651,426 @@
       "pt": "Já já, meu querido! Eles sempre vêm aqui comer kushari logo depois do jogo."
     },
     {
+      "id": "zeinab-6qcefk",
+      "file": "zeinab-6qcefk.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! شفتك راجع من عند نادية اللي قدام قلاوون.",
+      "pt": "Olá, meu querido! Vi você voltando da banca da Nadia em frente ao Qalawun."
+    },
+    {
+      "id": "zeinab-7le6al",
+      "file": "zeinab-7le6al.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا عايزة كيلو بلح مصري وكيلو موز عشان زيارة أميرة، وكل حاجة بالجنيه.",
+      "pt": "Eu quero um quilo de tâmaras egípcias e um quilo de bananas para a visita à Amira, e tudo é em libras."
+    },
+    {
+      "id": "zeinab-12go2fi",
+      "file": "zeinab-12go2fi.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إن عمر بيسأل على ميعاد التليفون اللي بيتصلح عند كريم جنب السبيل!",
+      "pt": "Ouvi que o Omar está perguntando pelo horário do celular que está no conserto com o Karim perto do sabil!"
+    },
+    {
+      "id": "zeinab-1can5gh",
+      "file": "zeinab-1can5gh.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الشاي عند عم سيد، ونادية بتبيع بلح وموز بالجنيه مش بالدولار.",
+      "pt": "Não, meu querido! O chá é com o ʿAmm Sayyid, e a Nadia vende tâmaras e bananas em libras, não em dólares."
+    },
+    {
+      "id": "zeinab-1iymbla",
+      "file": "zeinab-1iymbla.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر أوي يا حبيبي! كيلو الموز عند نادية بعشرين جنيه، مش غالي. شكرا!",
+      "pt": "Muito bem mesmo, meu querido! O quilo de bananas na Nadia custa vinte libras, não é caro. Obrigada!"
+    },
+    {
+      "id": "zeinab-zhwqjm",
+      "file": "zeinab-zhwqjm.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عدي على أميرة في ساحة الخان عشان تجهز الترابيزة للبلح والموز!",
+      "pt": "Passe na Amira no Largo do Khan para ela preparar a mesa para as tâmaras e bananas!"
+    },
+    {
+      "id": "zeinab-1c3vfhz",
+      "file": "zeinab-1c3vfhz.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي! كيلو الموز بعشرين جنيه قدام قلاوون، والبلح المصري بتاعها حلو أوي.",
+      "pt": "Sim, meu querido! O quilo de bananas custa vinte libras em frente ao Qalawun, e as tâmaras egípcias dela são muito doces."
+    },
+    {
+      "id": "amira-usjtly",
+      "file": "amira-usjtly.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! نورت ساحة الخان! بص على الحاجة اللي على الترابيزة دي.",
+      "pt": "Olá, meu querido! Que bom que você veio ao Largo do Khan! Olhe para o que está nesta mesa."
+    },
+    {
+      "id": "amira-zilwaw",
+      "file": "amira-zilwaw.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حطيت كتاب في الأوضة ومعاه بلح قبل ما عمر يجيب الباقي. تعرف تسأل بتاع مين؟",
+      "pt": "Coloquei um livro na salinha junto com tâmaras antes do Omar trazer o resto. Sabe perguntar de quem são?"
+    },
+    {
+      "id": "amira-1716517",
+      "file": "amira-1716517.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ست زينب بعتت خبر إن تليفون هدى خلص عند كريم وميعاده الساعة تلاتة ونص!",
+      "pt": "A Sitt Zeinab mandou recado que o celular da Hoda ficou pronto no Karim e o horário é às três e meia!"
+    },
+    {
+      "id": "amira-1xo8lja",
+      "file": "amira-1xo8lja.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! مابعملش قهوة هنا، القهوة عند عم سيد! ده كتاب وده بلح.",
+      "pt": "Não, meu querido! Não faço café aqui, o café é com o ʿAmm Sayyid! Isso é um livro e isso são tâmaras."
+    },
+    {
+      "id": "amira-clkpc4",
+      "file": "amira-clkpc4.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "برافو يا حبيبي! الكتاب ده بتاعي في الأوضة، والبلح من نادية عشان زينب. شكرا!",
+      "pt": "Muito bem, meu querido! Esse livro é meu na salinha, e as tâmaras são da Nadia para a Zeinab. Obrigada!"
+    },
+    {
+      "id": "amira-z3pdzf",
+      "file": "amira-z3pdzf.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "روح لعمر عند مدخل سوق الصاغة وأكد معاه كيلو الموز والبلح بالجنيه.",
+      "pt": "Vá até o Omar na entrada do Suq al-Sagha e confirme com ele o quilo de bananas e as tâmaras em libras."
+    },
+    {
+      "id": "amira-18y6hvw",
+      "file": "amira-18y6hvw.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي، الكتاب ده بتاعي، بكتب فيه أفكار الفوانيس وبسيبه على الترابيزة.",
+      "pt": "Sim, meu querido, esse livro é meu, anoto nele ideias das lanternas e deixo sobre a mesa."
+    },
+    {
+      "id": "omar-1bozzaf",
+      "file": "omar-1bozzaf.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! أميرة وست زينب بعتوك عشان طلبية الموز والبلح من نادية؟",
+      "pt": "Olá, chefe! A Amira e a Sitt Zeinab te mandaram por causa da encomenda de bananas e tâmaras da Nadia?"
+    },
+    {
+      "id": "omar-17lz1lr",
+      "file": "omar-17lz1lr.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول لي قبل ما أتحرك: عايزين كام كيلو، وكيلو الموز بكام جنيه عند نادية؟",
+      "pt": "Me diga antes de eu sair: quantos quilos queremos, e quanto custa o quilo de bananas em libras na Nadia?"
+    },
+    {
+      "id": "omar-157336r",
+      "file": "omar-157336r.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هدى قالت لي إنك وصلت لها ميعاد التليفون عند كريم وفرحت أوي!",
+      "pt": "A Hoda me contou que você levou a ela o horário do celular no Karim e ela ficou muito feliz!"
+    },
+    {
+      "id": "omar-1bxfnr7",
+      "file": "omar-1bxfnr7.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا باشا! عشرين جنيه للكيلو عند نادية مش غالي، وزينب مستنية الموز والبلح.",
+      "pt": "Não, chefe! Vinte libras o quilo na Nadia não é caro, e a Zeinab está esperando as bananas e as tâmaras."
+    },
+    {
+      "id": "omar-wfd7b8",
+      "file": "omar-wfd7b8.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا باشا! حعدي على نادية قدام قلاوون وأجيب الموز والبلح. شكرا على مساعدتك!",
+      "pt": "Combinado, chefe! Vou passar na Nadia em frente ao Qalawun e buscar as bananas e as tâmaras. Obrigado pela sua ajuda!"
+    },
+    {
+      "id": "omar-1ox9rzw",
+      "file": "omar-1ox9rzw.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حوصل الموز والبلح لأميرة في ساحة الخان عشان قعدتهم مع ست زينب. مع السلامة!",
+      "pt": "Vou levar as bananas e as tâmaras para a Amira no Largo do Khan para o encontro delas com a Sitt Zeinab. Vá em paz!"
+    },
+    {
+      "id": "omar-1jjpfgs",
+      "file": "omar-1jjpfgs.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سعر البلح المصري عند نادية حلو بالجنيه، عمرها ما بتغلي على أهل الشارع.",
+      "pt": "O preço das tâmaras egípcias na Nadia é bom em libras, ela nunca cobra caro do pessoal da rua."
+    },
+    {
+      "id": "omar-1ekd9r5",
+      "file": "omar-1ekd9r5.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! عرفت إنك كنت عند كريم اللي بيصلح تليفونات جنب السبيل.",
+      "pt": "Olá, chefe! Soube que você esteve no Karim que conserta celulares perto do sabil."
+    },
+    {
+      "id": "omar-q2atvu",
+      "file": "omar-q2atvu.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "محتاج أسجل رقم التليفون وأعرف كريم قال الميعاد الساعة كام بالظبط.",
+      "pt": "Preciso anotar o número do celular e saber a que horas exatamente o Karim marcou o horário."
+    },
+    {
+      "id": "omar-17rutd2",
+      "file": "omar-17rutd2.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إن ست زينب عايزة كيلو بلح وموز من عند نادية عشان أميرة!",
+      "pt": "Ouvi que a Sitt Zeinab quer um quilo de tâmaras e bananas da Nadia para a Amira!"
+    },
+    {
+      "id": "omar-mj80xw",
+      "file": "omar-mj80xw.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا باشا! أنا بتاع التاكسي، كريم بس اللي بيصلح تليفونات جنب السبيل.",
+      "pt": "Não, chefe! Eu sou do táxi, só o Karim conserta celulares perto do sabil."
+    },
+    {
+      "id": "omar-1ljdymm",
+      "file": "omar-1ljdymm.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا باشا، سجلت الرقم والميعاد! كريم شاطر وبيحترم الميعاد. شكرا!",
+      "pt": "Combinado, chefe, anotei o número e o horário! O Karim é habilidoso e cumpre o horário. Obrigado!"
+    },
+    {
+      "id": "omar-1036mfm",
+      "file": "omar-1036mfm.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اطلع لست زينب قدام السبيل، هي معاها كراسة كريم وحتقولك التليفون ده بتاع مين.",
+      "pt": "Suba até a Sitt Zeinab em frente ao sabil, ela está com o caderno do Karim e vai te dizer de quem é esse celular."
+    },
+    {
+      "id": "omar-17u5zo4",
+      "file": "omar-17u5zo4.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الساعة اتنين ونص يا باشا، يعني قدامك ساعة كاملة قبل الميعاد.",
+      "pt": "São duas e meia, chefe, quer dizer que você tem uma hora inteira antes do horário combinado."
+    },
+    {
+      "id": "zeinab-1roxm8g",
+      "file": "zeinab-1roxm8g.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! كريم اللي جنبنا ساب معايا الكراسة دي فيها مواعيد التليفونات.",
+      "pt": "Olá, meu querido! O Karim aqui do lado deixou este caderno comigo com os horários dos celulares."
+    },
+    {
+      "id": "zeinab-spmk8g",
+      "file": "zeinab-spmk8g.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مكتوب هنا إن فيه تليفون جاهز الساعة تلاتة ونص! تعرف تسأل التليفون ده بتاع مين؟",
+      "pt": "Está escrito aqui que tem um celular pronto às três e meia! Sabe perguntar de quem é esse celular?"
+    },
+    {
+      "id": "zeinab-n70rew",
+      "file": "zeinab-n70rew.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة قالت لي إنها جهزت الترابيزة للبلح والموز في ساحة الخان! شكرا يا حبيبي!",
+      "pt": "A Amira me disse que preparou a mesa para as tâmaras e bananas no Largo do Khan! Obrigada, meu querido!"
+    },
+    {
+      "id": "zeinab-19rc7wi",
+      "file": "zeinab-19rc7wi.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الشنطة كانت بتاعة عم سيد، أما دي كراسة المواعيد بتاعة كريم.",
+      "pt": "Não, meu querido! A bolsa era do ʿAmm Sayyid; já este é o caderno de horários do Karim."
+    },
+    {
+      "id": "zeinab-1oxbiej",
+      "file": "zeinab-1oxbiej.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر أوي يا حبيبي! التليفون ده بتاع هدى، صاحبة الكشري. شكرا إنك جيت تسأل!",
+      "pt": "Muito bem mesmo, meu querido! Esse celular é da Hoda, dona do kushari. Obrigada por ter vindo perguntar!"
+    },
+    {
+      "id": "zeinab-1murefa",
+      "file": "zeinab-1murefa.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "انزل لهدى قدام قهوة عم سيد وقول لها التليفون جاهز عند كريم الساعة تلاتة ونص.",
+      "pt": "Desça até a Hoda em frente à ahwa do ʿAmm Sayyid e diga a ela que o celular está pronto no Karim às três e meia."
+    },
+    {
+      "id": "zeinab-1fzpkwk",
+      "file": "zeinab-1fzpkwk.mp3",
+      "voice": "zeinab",
+      "scene": "A2 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب السبيل، ورا شوية ناحية الجنوب.",
+      "pt": "Bem perto, meu querido! Na mesma calçada oeste perto do sabil, um pouco atrás rumo ao sul."
+    },
+    {
+      "id": "hoda-1m21dl8",
+      "file": "hoda-1m21dl8.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! جبت خبر عن التليفون بتاعي اللي سيبته عند كريم؟",
+      "pt": "Olá, meu querido! Trouxe notícia do meu celular que eu deixei com o Karim?"
+    },
+    {
+      "id": "hoda-8l4gvo",
+      "file": "hoda-8l4gvo.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أروح لكريم الساعة كام عشان أخده؟ أنا مستنية الخبر من الصبح.",
+      "pt": "A que horas eu vou no Karim para pegá-lo? Estou esperando a notícia desde de manhã."
+    },
+    {
+      "id": "hoda-i0cbw1",
+      "file": "hoda-i0cbw1.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عمر لسه معدي من قدامي ببلح وموز من عند نادية ورايح لساحة الخان!",
+      "pt": "O Omar acabou de passar na minha frente com tâmaras e bananas da Nadia indo para o Largo do Khan!"
+    },
+    {
+      "id": "hoda-1301whk",
+      "file": "hoda-1301whk.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! إنت عارف إني مابحبش الشاي، وكريم أمين وما يضيعش تليفون أبدا.",
+      "pt": "Não, meu querido! Você sabe que eu não gosto de chá, e o Karim é honesto e nunca perde um celular."
+    },
+    {
+      "id": "hoda-ggtugx",
+      "file": "hoda-ggtugx.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الحمد لله! طمنتني يا حبيبي، كريم فعلا شاطر. شكرا أوي!",
+      "pt": "Graças a Deus! Você me tranquilizou, meu querido, o Karim é mesmo habilidoso. Muito obrigada!"
+    },
+    {
+      "id": "hoda-sdop9k",
+      "file": "hoda-sdop9k.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حطلع لكريم جنب السبيل الساعة تلاتة ونص بالظبط عشان أخده. مع السلامة!",
+      "pt": "Vou subir até o Karim perto do sabil às três e meia em ponto para pegá-lo. Vá em paz!"
+    },
+    {
+      "id": "hoda-153eao8",
+      "file": "hoda-153eao8.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي، بتاعي من زمان أوي وبكلم بيه ست زينب ونادية كل يوم.",
+      "pt": "Sim, meu querido, é meu há muito tempo mesmo e falo com a Sitt Zeinab e a Nadia todo dia por ele."
+    },
+    {
       "id": "sayyid-90ub8s",
       "file": "sayyid-90ub8s.mp3",
       "voice": "sayyid",
@@ -6119,6 +7019,426 @@
       "lang": "arz",
       "de": "حالا يا حبيبي، زمانهم على وصول! دايما بيجوا ياكلوا كشري سخن هنا بعد الماتش على طول.",
       "pt": "Já já, meu querido, devem estar chegando! Eles sempre vêm comer kushari quente aqui logo depois da partida."
+    },
+    {
+      "id": "zeinab-1azxa8u",
+      "file": "zeinab-1azxa8u.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! شفتك راجع من عند نادية اللي على الرصيف الشرقي قدام قلاوون، والبلح بتاعها حلو أوي.",
+      "pt": "Olá, meu querido! Vi você voltando da banca da Nadia na calçada leste em frente ao Qalawun, e as tâmaras dela são muito doces."
+    },
+    {
+      "id": "zeinab-btr65w",
+      "file": "zeinab-btr65w.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أنا عايزة نطلب من نادية كيلو بلح مصري وكيلو موز عشان القعدة عند أميرة، وكله بالجنيه زي العادة.",
+      "pt": "Eu quero encomendar da Nadia um quilo de tâmaras egípcias e um quilo de bananas para o encontro na Amira, tudo em libras como de costume."
+    },
+    {
+      "id": "zeinab-1pai87e",
+      "file": "zeinab-1pai87e.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إن عمر بيسأل على رقم وميعاد التليفون اللي بيتصلح عند كريم على الرصيف الغربي جنب السبيل!",
+      "pt": "Ouvi que o Omar está perguntando pelo número e horário do celular que está no conserto com o Karim na calçada oeste perto do sabil!"
+    },
+    {
+      "id": "zeinab-al32v4",
+      "file": "zeinab-al32v4.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الشاي في قهوة عم سيد، أما نادية فبتبيع بلح وموز بس وكل حاجة عندها بالجنيه المصري.",
+      "pt": "Não, meu querido! O chá é na ahwa do ʿAmm Sayyid; já a Nadia só vende tâmaras e bananas e tudo com ela é em libras egípcias."
+    },
+    {
+      "id": "zeinab-s4iesv",
+      "file": "zeinab-s4iesv.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر أوي يا حبيبي! كيلو الموز عند نادية بعشرين جنيه بس، سعر الحي ومش غالي خالص. شكرا أوي!",
+      "pt": "Muito bem mesmo, meu querido! O quilo de bananas na Nadia custa só vinte libras, preço de bairro e nada caro. Muito obrigada!"
+    },
+    {
+      "id": "zeinab-iqp1ii",
+      "file": "zeinab-iqp1ii.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عدي على أميرة على الرصيف الشمالي في ساحة الخان عشان تجهز الترابيزة للبلح والموز قبل ما عمر يجيبهم!",
+      "pt": "Passe na Amira na calçada norte do Largo do Khan para ela preparar a mesa para as tâmaras e bananas antes que o Omar traga tudo!"
+    },
+    {
+      "id": "zeinab-bdqspz",
+      "file": "zeinab-bdqspz.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي! كيلو الموز بعشرين جنيه على الرصيف الشرقي قدام قلاوون، والبلح المصري بتاع نادية ملوش زي.",
+      "pt": "Sim, meu querido! O quilo de bananas custa vinte libras na calçada leste em frente ao Qalawun, e as tâmaras egípcias da Nadia são incomparáveis."
+    },
+    {
+      "id": "amira-kdjitm",
+      "file": "amira-kdjitm.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! نورت ساحة الخان! ست زينب قالت لي إنك جاي، بص على الحاجة اللي جهزتها على الترابيزة دي.",
+      "pt": "Olá, meu querido! Que bom que você veio ao Largo do Khan! A Sitt Zeinab me disse que você vinha, olhe para o que preparei nesta mesa."
+    },
+    {
+      "id": "amira-lula5g",
+      "file": "amira-lula5g.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حطيت كتاب بتاعي في الأوضة ومعاه شوية بلح مصري قبل ما عمر يجيب الطلبية كلها. تعرف تسمي الحاجة وتسأل بتاع مين؟",
+      "pt": "Coloquei um livro meu na salinha junto com umas tâmaras egípcias antes do Omar trazer a encomenda toda. Sabe nomear o objeto e perguntar de quem é?"
+    },
+    {
+      "id": "amira-35ciel",
+      "file": "amira-35ciel.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ست زينب لسه قايلة لي إن كراسة كريم فيها ميعاد تليفون هدى وإنه جاهز الساعة تلاتة ونص!",
+      "pt": "A Sitt Zeinab acabou de me contar que o caderno do Karim tem o horário do celular da Hoda e que ele fica pronto às três e meia!"
+    },
+    {
+      "id": "amira-txghvu",
+      "file": "amira-txghvu.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! إنت عارف إني بقدم شاي ومية بس، مفيش قهوة هنا! اللي على الترابيزة ده كتاب وده بلح من عند نادية.",
+      "pt": "Não, meu querido! Você sabe que eu só sirvo chá e água, não tem café aqui! O que está na mesa é um livro e tâmaras lá da Nadia."
+    },
+    {
+      "id": "amira-10oocw8",
+      "file": "amira-10oocw8.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "برافو أوي يا حبيبي! الكتاب ده بتاعي على الترابيزة في الأوضة، والبلح ده من نادية عشان قعدتنا مع ست زينب. شكرا أوي!",
+      "pt": "Muito bem mesmo, meu querido! Esse livro é meu na mesa da salinha, e essas tâmaras são da Nadia para o nosso encontro com a Sitt Zeinab. Muito obrigada!"
+    },
+    {
+      "id": "amira-1ug3nth",
+      "file": "amira-1ug3nth.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "انزل لعمر عند مدخل سوق الصاغة قريب من محطة مصر وأكد معاه طلبية الموز والبلح بالجنيه عشان يجيبها لنا هنا.",
+      "pt": "Desça até o Omar na entrada do Suq al-Sagha perto da estação Masr e confirme com ele a encomenda de bananas e tâmaras em libras para ele trazer aqui para nós."
+    },
+    {
+      "id": "amira-1lm69or",
+      "file": "amira-1lm69or.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي، الكتاب ده بتاعي من زمان، بكتب فيه رسومات الفوانيس وأسماء صحابي في الشارع وبسيبه في الأوضة.",
+      "pt": "Sim, meu querido, esse livro é meu há muito tempo, anoto nele desenhos das lanternas e nomes dos amigos da rua e deixo na salinha."
+    },
+    {
+      "id": "omar-wc5nc0",
+      "file": "omar-wc5nc0.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! أنا مستنيك جنب سوق الصاغة، أميرة وست زينب بعتوك عشان نأكد طلبية الموز والبلح من عند نادية؟",
+      "pt": "Olá, chefe! Eu estava te esperando perto do Suq al-Sagha, a Amira e a Sitt Zeinab te mandaram para confirmarmos a encomenda de bananas e tâmaras na Nadia?"
+    },
+    {
+      "id": "omar-1ykfroh",
+      "file": "omar-1ykfroh.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول لي بسرعة قبل ما أتحرك بالعربية: عايزين كام كيلو من عند نادية، والموز بكام جنيه عشان أحاسبها بالظبط؟",
+      "pt": "Me diga rápido antes de eu sair com o carro: quantos quilos queremos da Nadia, e quanto custam as bananas em libras para eu pagar certinho?"
+    },
+    {
+      "id": "omar-t555f2",
+      "file": "omar-t555f2.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هدى لسه قايلة لي إنك وصلت لها ميعاد التليفون عند كريم الساعة تلاتة ونص وفرحت أوي بمساعدتك!",
+      "pt": "A Hoda acabou de me contar que você levou a ela o horário do celular no Karim às três e meia e ficou muito feliz com a sua ajuda!"
+    },
+    {
+      "id": "omar-1j23m51",
+      "file": "omar-1j23m51.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا باشا! عشرين جنيه لكيلو الموز عند نادية مش غالي خالص، وست زينب وأميرة مستنيين الموز والبلح النهارده.",
+      "pt": "Não, chefe! Vinte libras pelo quilo de bananas na Nadia não é nada caro, e a Sitt Zeinab e a Amira estão esperando as bananas e as tâmaras hoje."
+    },
+    {
+      "id": "omar-pxx8tq",
+      "file": "omar-pxx8tq.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا باشا، كده الحساب واضح! حعدي على نادية قدام قلاوون وأجيب كيلو الموز وكيلو البلح. شكرا أوي على مساعدتك!",
+      "pt": "Combinado, chefe, assim a conta está clara! Vou passar na Nadia em frente ao Qalawun e buscar o quilo de bananas e o quilo de tâmaras. Muito obrigado pela sua ajuda!"
+    },
+    {
+      "id": "omar-10wan2a",
+      "file": "omar-10wan2a.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حوصل الموز والبلح الطازة لأميرة في ساحة الخان عشان يلحقوا قعدتهم مع ست زينب. نورت سوق الصاغة، مع السلامة!",
+      "pt": "Vou levar as bananas e as tâmaras frescas para a Amira no Largo do Khan para aproveitarem o encontro com a Sitt Zeinab. Que bom que você veio ao Suq al-Sagha, vá em paz!"
+    },
+    {
+      "id": "omar-15l00od",
+      "file": "omar-15l00od.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_balah",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سعر البلح المصري عند نادية دايما حلو بالجنيه، سعر الحي زي الموز وما بتغليش على أهل شارع المعز أبدا.",
+      "pt": "O preço das tâmaras egípcias na Nadia é sempre bom em libras, preço de bairro como as bananas e ela nunca cobra caro do pessoal da rua al-Muizz."
+    },
+    {
+      "id": "omar-holpjw",
+      "file": "omar-holpjw.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! عرفت إنك لسه جاي من عند كريم اللي بيصلح تليفونات على الرصيف الغربي جنب السبيل.",
+      "pt": "Olá, chefe! Soube que você acabou de vir do Karim que conserta celulares na calçada oeste perto do sabil."
+    },
+    {
+      "id": "omar-hwlqux",
+      "file": "omar-hwlqux.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "محتاج أسجل رقم التليفون عندي وأعرف كريم قال التليفون حيخلص الساعة كام عشان نبلغ صاحبه في الميعاد.",
+      "pt": "Preciso anotar o número do celular aqui e saber a que horas o Karim disse que o celular fica pronto para avisarmos o dono no horário."
+    },
+    {
+      "id": "omar-wqlxh4",
+      "file": "omar-wqlxh4.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إن ست زينب بتجهز طلبية بلح وموز من عند نادية عشان تروح بيها لأميرة في ساحة الخان!",
+      "pt": "Ouvi que a Sitt Zeinab está preparando uma encomenda de tâmaras e bananas da Nadia para levar para a Amira no Largo do Khan!"
+    },
+    {
+      "id": "omar-1vxclxo",
+      "file": "omar-1vxclxo.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا باشا! أنا شغلي التاكسي والتذاكر، أما تصليح التليفونات فده شغل كريم بس جنب السبيل.",
+      "pt": "Não, chefe! Meu trabalho é táxi e passagens; já conserto de celulares é só com o Karim perto do sabil."
+    },
+    {
+      "id": "omar-lysluf",
+      "file": "omar-lysluf.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "تمام يا باشا، سجلت الرقم والميعاد عندي! كريم شاطر أوي وما بيتأخرش عن الساعة تلاتة ونص. شكرا أوي!",
+      "pt": "Combinado, chefe, anotei o número e o horário aqui! O Karim é muito habilidoso e nunca atrasa depois das três e meia. Muito obrigado!"
+    },
+    {
+      "id": "omar-1lwxpaw",
+      "file": "omar-1lwxpaw.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اطلع لست زينب على الرصيف الغربي قدام سبيل كتخدا، معاها كراسة مواعيد كريم وحتقولك التليفون ده بتاع مين في الشارع.",
+      "pt": "Suba até a Sitt Zeinab na calçada oeste em frente ao sabil de Katkhuda, ela está com o caderno de horários do Karim e vai te dizer de quem na rua é esse celular."
+    },
+    {
+      "id": "omar-17rc3wq",
+      "file": "omar-17rc3wq.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الساعة اتنين ونص بالظبط يا باشا، يعني لسه قدامك ساعة كاملة قبل تلاتة ونص وتلحق تمر على ست زينب.",
+      "pt": "São duas e meia em ponto, chefe, quer dizer que ainda tem uma hora inteira antes das três e meia e dá tempo de passar na Sitt Zeinab."
+    },
+    {
+      "id": "zeinab-rvuc8",
+      "file": "zeinab-rvuc8.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! كريم اللي على الرصيف الغربي جنبنا ساب معايا الكراسة دي فيها مواعيد كل التليفونات اللي بيصلحها.",
+      "pt": "Olá, meu querido! O Karim aqui do lado na calçada oeste deixou este caderno comigo com os horários de todos os celulares que ele conserta."
+    },
+    {
+      "id": "zeinab-wv9za2",
+      "file": "zeinab-wv9za2.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مكتوب في الكراسة إن فيه تليفون جاهز الساعة تلاتة ونص بالظبط! تعرف تقول إيه دي وتسأل التليفون ده بتاع مين؟",
+      "pt": "Está escrito no caderno que tem um celular pronto às três e meia em ponto! Sabe dizer o que é isto e perguntar de quem é esse celular?"
+    },
+    {
+      "id": "zeinab-xobzta",
+      "file": "zeinab-xobzta.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة بعتت لي خبر إنها جهزت الترابيزة والكتاب والبلح في ساحة الخان ومستنية عمر! شكرا أوي يا حبيبي!",
+      "pt": "A Amira me mandou recado que preparou a mesa, o livro e as tâmaras no Largo do Khan e está esperando o Omar! Muito obrigada, meu querido!"
+    },
+    {
+      "id": "zeinab-17pisp0",
+      "file": "zeinab-17pisp0.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الشنطة اللي سلمى لقيتها كانت بتاعة عم سيد، أما اللي في إيدي دي كراسة مواعيد كريم.",
+      "pt": "Não, meu querido! A bolsa que a Salma achou era do ʿAmm Sayyid; já o que está na minha mão é o caderno de horários do Karim."
+    },
+    {
+      "id": "zeinab-1m66tbk",
+      "file": "zeinab-1m66tbk.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر أوي يا حبيبي! التليفون ده بتاع هدى اللي عندها عربية الكشري قدام القهوة. شكرا أوي إنك بتساعدها!",
+      "pt": "Muito bem mesmo, meu querido! Esse celular é da Hoda que tem a barraca de kushari em frente à ahwa. Muito obrigada por ajudá-la!"
+    },
+    {
+      "id": "zeinab-z0xmbb",
+      "file": "zeinab-z0xmbb.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "انزل على طول ناحية الجنوب لهدى قدام قهوة عم سيد وبلغها إن تليفونها جاهز عند كريم الساعة تلاتة ونص.",
+      "pt": "Desça reto para o sul até a Hoda em frente à ahwa do ʿAmm Sayyid e avise que o celular dela está pronto no Karim às três e meia."
+    },
+    {
+      "id": "zeinab-1buhotk",
+      "file": "zeinab-1buhotk.mp3",
+      "voice": "zeinab",
+      "scene": "B1 zeinab_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب سبيل كتخدا، تمشي خطوتين ورا ناحية الجنوب تلاقي ترابيزة كريم.",
+      "pt": "Bem perto, meu querido! Na mesma calçada oeste perto do sabil de Katkhuda, anda dois passos para trás rumo ao sul e encontra a bancada do Karim."
+    },
+    {
+      "id": "hoda-1x0c3ft",
+      "file": "hoda-1x0c3ft.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! ست زينب بعتتك عشان التليفون بتاعي اللي سيبته يتصلح عند كريم جنب السبيل؟",
+      "pt": "Olá, meu querido! A Sitt Zeinab te mandou por causa do meu celular que eu deixei consertando com o Karim perto do sabil?"
+    },
+    {
+      "id": "hoda-3ll7kz",
+      "file": "hoda-3ll7kz.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قولي أروح لكريم الساعة كام بالظبط عشان أسيب الكشري دقيقة وأجيب التليفون بتاعي في الميعاد.",
+      "pt": "Me diga a que horas exatamente eu vou no Karim para deixar o kushari um minutinho e pegar meu celular no horário."
+    },
+    {
+      "id": "hoda-1sgvspb",
+      "file": "hoda-1sgvspb.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عمر لسه معدي من قدامي بكيلو الموز والبلح بتوع نادية ورايح يوصلهم لأميرة وست زينب في ساحة الخان!",
+      "pt": "O Omar acabou de passar na minha frente com o quilo de bananas e as tâmaras da Nadia indo levá-los para a Amira e a Sitt Zeinab no Largo do Khan!"
+    },
+    {
+      "id": "hoda-jx42x0",
+      "file": "hoda-jx42x0.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! الشاي عند عم سيد قدام، وأنا واثقة في كريم عشان هو أمين وشاطر وما بيضيعش تليفون حد أبدا.",
+      "pt": "Não, meu querido! O chá é com o ʿAmm Sayyid em frente, e eu confio no Karim porque ele é honesto e habilidoso e nunca perde o celular de ninguém."
+    },
+    {
+      "id": "hoda-1y08r7a",
+      "file": "hoda-1y08r7a.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الحمد لله، طمنت قلبي يا حبيبي! كريم دايما شاطر وفي الميعاد بالظبط. شكرا أوي على تعبك معايا!",
+      "pt": "Graças a Deus, você acalmou meu coração, meu querido! O Karim é sempre habilidoso e pontualíssimo. Muito obrigada pelo seu cuidado comigo!"
+    },
+    {
+      "id": "hoda-1sbskdh",
+      "file": "hoda-1sbskdh.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "حطلع لكريم على الرصيف الغربي جنب السبيل الساعة تلاتة ونص بالظبط وأجيب التليفون بتاعي. نورت الشارع، مع السلامة!",
+      "pt": "Vou subir até o Karim na calçada oeste perto do sabil às três e meia em ponto e pegar meu celular. Que bom que você veio à rua, vá em paz!"
+    },
+    {
+      "id": "hoda-gpl3ro",
+      "file": "hoda-gpl3ro.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_tilifon",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي، التليفون ده بتاعي من سنين وبكلم بيه ست زينب ونادية كل يوم، عشان كده ما بأمنش غير على كريم يصلحه.",
+      "pt": "Sim, meu querido, esse celular é meu há anos e falo com a Sitt Zeinab e a Nadia todo dia por ele, por isso só confio no Karim para consertá-lo."
     }
   ]
 }
