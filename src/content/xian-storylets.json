@@ -129,6 +129,71 @@
           "bangmang:sujing"
         ]
       }
+    },
+    {
+      "id": "sujing-lazi",
+      "npcId": "sujing",
+      "title": "A pimenta de Xi'an",
+      "summary": "Perguntar o preço e pechinchar 辣子 e 牛肉 com a Sū Jìng, dizer sua restrição alimentar à Hé Jiě na farmácia e fechar a conta para levar com a Fāng Lì.",
+      "entryNode": "sujing_lazi",
+      "nodes": [
+        "hejie_lazi",
+        "fangli_lazi"
+      ],
+      "interests": [
+        "comida",
+        "compras",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-lazi",
+      "conditions": {
+        "ifFlags": [
+          "laobai:roujiamo"
+        ],
+        "notFlags": [
+          "lazi:sujing",
+          "lazi:fangli"
+        ]
+      }
+    },
+    {
+      "id": "aqiang-ditu",
+      "npcId": "aqiang",
+      "title": "O mapa do bairro",
+      "summary": "Conversar com o Ā Qiáng sobre o couro do tambor e do teatro de sombras, ler o mapa de papel com o Lǎo Zhōu na Torre e combinar a data da apresentação com o Liú Shīfu.",
+      "entryNode": "aqiang_ditu",
+      "nodes": [
+        "laozhou_ditu",
+        "liushifu_ditu"
+      ],
+      "interests": [
+        "cultura",
+        "caminho",
+        "artes"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-ditu",
+      "conditions": {
+        "ifFlags": [
+          "yangayi:piying"
+        ],
+        "notFlags": [
+          "ditu:aqiang",
+          "ditu:liushifu"
+        ]
+      }
     }
   ]
 }
