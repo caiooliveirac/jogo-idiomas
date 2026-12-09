@@ -6261,14 +6261,14 @@
       "pt": "Você comprou maçãs? Minha irmã adora isso!"
     },
     {
-      "id": "etienne-4zifuo",
-      "file": "etienne-4zifuo.mp3",
+      "id": "etienne-1exrgyl",
+      "file": "etienne-1exrgyl.mp3",
       "voice": "etienne",
       "scene": "A1 etienne_quai",
       "city": "strasbourg",
       "lang": "fr",
-      "de": "Ma sœur habite ici. Mon frère aussi.",
-      "pt": "Minha irmã mora aqui. Meu irmão também."
+      "de": "Ma sœur habite ici. Mon frère est à Colmar.",
+      "pt": "Minha irmã mora aqui. Meu irmão está em Colmar."
     },
     {
       "id": "etienne-1kiu7kn",

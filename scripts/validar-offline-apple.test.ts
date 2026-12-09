@@ -179,6 +179,7 @@ describe('host simulado do E2E Apple', () => {
         'jogo-idiomas:carimbosVistos': '{"freiburg":2}',
         'jogo-idiomas:estiloAndar': '2',
         'jogo-idiomas:conversa-continua': '1',
+        'jogo-idiomas:tamanhoLetra': 'grande',
         'jogo-idiomas:fila': '[{"item":"de.lex.Brezel"}]',
         'jogo-idiomas:conta': '{"id":"","sincronizadoEm":0,"legadoEnviado":false,"partidaSuja":true,"vocab":""}',
         'jogo-idiomas:ajudas': '{"v":1,"eventos":[],"turnosElegiveis":[],"vistos":[]}',

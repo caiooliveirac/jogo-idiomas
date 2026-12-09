@@ -76,28 +76,44 @@ function passo(g: Game, npcId: string, p: CenaPendente, choice: Choice, texto: s
  * `trocaFeita`: a conversa já vendeu neste turno. O passo pago da cena (este ou o seguinte) acontece sem cobrar
  * nem entregar de novo: uma compra, uma cobrança.
  */
-export function fecharCenaPelaConversa(g: Game, npcId: string, o: { texto: string; entrada: 'escrita' | 'fala'; objetivosResolvidos?: readonly string[]; trocaFeita?: boolean }): { node: string; choice: Choice; porIntencao: boolean; terminou: boolean; faltou?: string } | null {
+export function fecharCenaPelaConversa(g: Game, npcId: string, o: { texto: string; entrada: 'escrita' | 'fala'; objetivosResolvidos?: readonly string[]; trocaFeita?: boolean; itemVendido?: string; assistida?: boolean }): { node: string; choice: Choice; porIntencao: boolean; terminou: boolean; faltou?: string } | null {
   const s = g.state
   if (s.phase !== 'explorar') return null
   const p = cenaPendente(g, npcId)
-  if (!p) return null
+  const chave = `${g.city.id}:${npcId}`
+  if (!p) { if (s.hero.trocasCena) delete s.hero.trocasCena[chave]; return null }
+  if (o.itemVendido) (s.hero.trocasCena ??= {})[chave] = o.itemVendido
+  const pago = (c: Choice) => Boolean(o.trocaFeita && !o.itemVendido)
+    || Boolean(c.reward?.item && c.reward.item === s.hero.trocasCena?.[chave])
+  const consumir = (c: Choice) => { if (troca(c) && pago(c) && s.hero.trocasCena) delete s.hero.trocasCena[chave] }
   const lang = g.city.lang
   let choice = p.certas.find(c => [c.de, ...(c.producoes ?? [])].some(t => contemFrase(lang, o.texto, t))) ?? null
   let porIntencao = false
   if (!choice && p.certas.length === 1 && o.objetivosResolvidos?.some(id => p.objetivos.includes(id))) { choice = p.certas[0]; porIntencao = true }
+  // Uma venda comprovada também cumpre o pedido único imediatamente anterior à cobrança.
+  // Não salte saudações ou escolhas ambíguas (ex.: chá ou café).
+  if (!choice && o.itemVendido && p.certas.length === 1) {
+    const unica = p.certas[0]
+    const seguinte = unica.next && g.city.dialog[s.level]?.[unica.next]
+    if (unica.reward?.item === o.itemVendido || (seguinte && seguinte.choices.some(c => c.ok && !c.info && c.reward?.item === o.itemVendido))) {
+      choice = unica; porIntencao = true
+    }
+  }
   if (!choice) return null
-  // Por intenção, o passo conclui como resposta escolhida (sem crédito de produção da frase-modelo).
-  const r = passo(g, npcId, p, choice, porIntencao ? undefined : o.texto, o.entrada, Boolean(o.trocaFeita) && troca(choice))
+  // Por intenção ou toque em sugestão, o passo conclui como resposta escolhida (sem crédito de produção da frase-modelo).
+  const r = passo(g, npcId, p, choice, porIntencao || o.assistida ? undefined : o.texto, o.entrada, pago(choice) && troca(choice))
   if (!r) return null
   if (typeof r === 'string') return { node: p.node, choice, porIntencao, terminou: false, faltou: r }
+  consumir(choice)
   let terminou = r.terminou
   // A conversa já vendeu: os passos pagos que restam (o "obrigado" que cobra) acontecem agora, sem cobrar de novo.
-  for (let k = 0; o.trocaFeita && !troca(choice) && !terminou && k < 3; k++) {
+  for (let k = 0; (o.trocaFeita || s.hero.trocasCena?.[chave]) && !troca(choice) && !terminou && k < 3; k++) {
     const q = cenaPendente(g, npcId)
-    const paga = q?.certas.find(troca)
+    const paga = q?.certas.find(c => troca(c) && pago(c))
     if (!q || !paga) break
     const rq = passo(g, npcId, q, paga, undefined, o.entrada, true)
     if (!rq || typeof rq === 'string') break
+    consumir(paga)
     terminou = rq.terminou
   }
   return { node: p.node, choice, porIntencao, terminou }

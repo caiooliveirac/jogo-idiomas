@@ -104,16 +104,28 @@ const lexStrasbourg: [string, string[], string, number, string][] = [
   ['tram', ['tram', 'le tram', 'en tram', 'des trams', 'trams'], 'bonde', 10, 'conversa livre · diante da Cathédrale com Bastien'],
   ['cathédrale', ['cathédrale', 'la cathédrale', 'une cathédrale', 'cathédrales'], 'catedral', 11, 'conversa livre · diante da Cathédrale com Bastien'],
   ['apôtres', ['apôtres', 'les apôtres', 'apôtre', 'les douze apôtres'], 'apóstolos', 12, 'conversa livre · diante da Cathédrale com Bastien'],
+  ['pharmacie', ['pharmacie', 'la pharmacie', 'une pharmacie', 'pharmacie de garde', 'pharmacies'], 'farmácia', 13, 'conversa livre · pharmacie da Odile'],
+  ['médicament', ['médicament', 'le médicament', 'un médicament', 'ce médicament', 'médicaments', 'des médicaments'], 'medicamento', 14, 'conversa livre · pharmacie da Odile'],
+  ['croix-verte', ['croix verte', 'la croix verte', 'une croix verte', 'croix vertes'], 'cruz verde (sinal das farmácias francesas)', 15, 'conversa livre · pharmacie da Odile'],
+  ['eau', ['eau', 'l’eau', 'de l’eau', 'un verre d’eau'], 'água', 16, 'conversa livre · pharmacie da Odile'],
+  ['pomme', ['pomme', 'la pomme', 'une pomme', 'pommes', 'les pommes', 'des pommes', 'de pommes'], 'maçã', 17, 'conversa livre · banca da Colette'],
+  ['kilo', ['un kilo', 'le kilo', 'deux kilos', 'des kilos', 'un kilo de pommes'], 'quilo', 18, 'conversa livre · banca da Colette'],
+  ['marché', ['le marché', 'un marché', 'au marché', 'du marché', 'marché de Noël', 'le marché de Noël', 'les marchés', 'des marchés', 'aux marchés'], 'mercado', 19, 'conversa livre · banca da Colette'],
+  ['fruits', ['fruits', 'les fruits', 'des fruits', 'un fruit', 'le fruit', 'fruit'], 'frutas', 20, 'conversa livre · banca da Colette'],
+  ['université', ['université', 'l’université', 'une université', 'à l’université', 'universités'], 'universidade', 21, 'conversa livre · Quai de l’Ill com Étienne'],
+  ['quai', ['quai', 'le quai', 'un quai', 'sur le quai', 'près du quai', 'les quais', 'des quais', 'aux quais'], 'cais', 22, 'conversa livre · Quai de l’Ill com Étienne'],
+  ['rivière', ['rivière', 'la rivière', 'une rivière', 'près de la rivière', 'rivières'], 'rio', 23, 'conversa livre · Quai de l’Ill com Étienne'],
+  ['histoire', ['histoire', 'l’histoire', 'une histoire', 'histoires'], 'história', 24, 'conversa livre · Quai de l’Ill com Étienne'],
 ]
 
 export const curriculoFr: CurriculoIdioma = {
-  lang: 'fr', versao: 'fr-2026.12.2', cidade: 'strasbourg',
+  lang: 'fr', versao: 'fr-2026.12.4', cidade: 'strasbourg',
   fontes: [
     { id: 'francais-pour-tous', obra: 'Le français pour tous / French for everyone (A1–A2)', edicao: 'Livro de aluno, ISBN 9782090395044, 2024 (catálogo bibliográfico); número de edição e sumário impresso não confirmados; sequência pelo índice público de recursos', editora: 'CLE International', ano: 2024, url: 'https://le-francais-pour-tous.cle-international.com/9782090395044/assets/list', papel: 'sequência temática das 10 unidades' },
     { id: 'referentiel-a1', obra: 'Niveau A1 pour le français (Beacco e Porquier)', edicao: '2007, ISBN impresso 978-2-278-05642-5 (o dígito verificador não confere; ISBN-10 2-278-05642-5), conforme a página de créditos do sumário público e a bibliografia do Conselho da Europa; só o sumário (cap. 3 Fonctions, cap. 6 Notions spécifiques) foi consultado, não o conteúdo', editora: 'Didier', ano: 2007, url: 'https://www.coe.int/fr/web/common-european-framework-reference-languages/reference-level-descriptions-rlds-developed-so-far', papel: 'referência de nível A1, não lista de exame' },
     { id: 'inventaire-cecr', obra: 'Inventaire linguistique des contenus clés des niveaux du CECRL', edicao: 'PDF oficial, ano e número de edição não confirmados', editora: 'Disponibilizado por France Éducation international', url: 'https://www.france-education-international.fr/document/cecrl', papel: 'conferência de funções e temas A1 (annexe E, p. 56; compras, p. 22)' },
     { id: 'delf-a1', obra: 'Manuel du candidat DELF A1', edicao: 'Versão de julho de 2026 (Sèvres; versões tout public, scolaire e junior), a que o link entrega em 07/12/2026; §2.4.1, p. 6', editora: 'France Éducation international', ano: 2026, url: 'https://france-education-international.fr/document/manuel-candidat-delf-a1', papel: 'quatro provas oficiais (3 coletivas + produção oral individual)' },
-    { id: 'jogo-strasbourg', obra: 'Strasbourg · cenas do jogo', edicao: 'fr-2026.12.2', editora: 'jogo-idiomas', papel: 'objetivos locais, leitura de mensagens e léxico da conversa livre' },
+    { id: 'jogo-strasbourg', obra: 'Strasbourg · cenas do jogo', edicao: 'fr-2026.12.4', editora: 'jogo-idiomas', papel: 'objetivos locais, leitura de mensagens e léxico da conversa livre' },
   ],
   itens: [
     ...montar({ lang: 'fr', fonte: 'francais-pour-tous', nivel: 'A1', base: 0, rotuloCan: i => `objetivo ${i} (nosso)`, exameCan, exameGram: [delf(fala)] }, a1)

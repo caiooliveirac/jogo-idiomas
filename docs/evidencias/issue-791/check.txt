@@ -1,0 +1,14 @@
+# #791 — npm run check (integral)
+
+Comando: npm run check > /tmp/check-791.log 2>&1 (branch agente/791-completar-curriculo-oferta-da-tanaka-san, base origin/main fca4858e)
+CHECK_TRUE_EXIT:0
+
+ Test Files  258 passed (258)
+      Tests  4035 passed | 1 skipped (4036)
+matriz do currículo em dia
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 6 · Quests: 20 · Desafios: 22
+Escala: todas as linhas OK (alturaM 1.7400 [1.69, 1.8], etc.)
+Zero FAIL no log (502 linhas com ✓).
+
+Log completo local: /tmp/check-791.log (1674 linhas; não commitado por tamanho).

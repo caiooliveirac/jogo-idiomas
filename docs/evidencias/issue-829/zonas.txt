@@ -1,0 +1,14 @@
+$ npm run zonas -- --base origin/main --zona motor
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona motor
+
+fora da zona motor:
+  cidade:cairo: src/core/cairo-moradores-5.test.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+Saída: 1 (única exceção herdada de t1: src/core/cairo-moradores-5.test.ts).
+O ajuste em t1 troca a expectativa do antigo defeito (ok:false) pela escolha
+certa de Salma, sem modificar conteúdo. A linha 374 é a asserção corrigida.
+$ npm run zonas -- --base 84d6746f --zona motor
+dentro da zona motor (3 arquivos)
+Saída: 0

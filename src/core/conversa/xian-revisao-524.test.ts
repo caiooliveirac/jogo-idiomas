@@ -121,7 +121,7 @@ describe('#524: bateria dos 2 novos moradores (modo local, prompt, boatos, escop
   })
   it('zh.lex: a 2ª romanização tem exatamente 1 sílaba por hanzi, e a 1ª é a 2ª sem espaços', () => {
     const todos = ITENS.filter(i => i.id.startsWith('zh.lex.'))
-    expect(todos).toHaveLength(20)
+    expect(todos).toHaveLength(21)
     for (const i of todos) {
       const h = i.id.slice('zh.lex.'.length)
       expect(i.romanizacao![1].split(' '), i.id).toHaveLength([...h].length)

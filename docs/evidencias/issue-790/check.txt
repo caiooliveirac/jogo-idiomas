@@ -1,0 +1,20 @@
+# #790 — npm run check (saída 0)
+3:> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+140:   [32m✓[39m runBot na escala humana (1,45 m/s andar / 4,5 m/s perseguição) [2m(1)[22m
+331:   [32m✓[39m elenco: escala, passo e gestos [2m(69)[22m
+488: [32m✓[39m src/core/lista-alvo.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+1497:[2m Test Files [22m [1m[32m258 passed[39m[22m[90m (258)[39m
+1498:[2m      Tests [22m [1m[32m4036 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (4037)[39m
+1500:[2m   Duration [22m 638.03s[2m (tests 86%, import 13%, transform 1%)[22m
+1544:matriz do currículo em dia
+1545:lista-alvo de A1: em dia
+1546:lista-alvo de A2: em dia
+1589:=== VALIDAÇÃO DE ENTREGA: PASS ===
+1591:  [PASS] freiburg (de) — densidade: 22 NPCs úteis (meta 12–16), 1 figurantes (meta 2–3), 17 locais nomeados / 14 placas (meta 6–8) · áudio: 1/2337 MP3 (0%), 116111 chars pendentes
+1592:  [PASS] strasbourg (fr) — densidade: 12 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 8 locais nomeados / 6 placas (meta 6–8) · áudio: 0/1984 MP3 (0%), 123181 chars pendentes
+1593:  [PASS] kyoto (ja) — densidade: 18 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 9 locais nomeados / 4 placas (meta 6–8) · áudio: 0/1224 MP3 (0%), 21173 chars pendentes
+1594:  [PASS] cairo (arz) — densidade: 8 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 13 locais nomeados / 9 placas (meta 6–8) · áudio: 0/263 MP3 (0%), 9562 chars pendentes
+1595:  [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/612 MP3 (0%), 9955 chars pendentes
+1596:  [PASS] dublin (en) — densidade: 14 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 27 locais nomeados / 12 placas (meta 6–8) · áudio: 0/383 MP3 (0%), 20121 chars pendentes
+1669:OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+1684:OK    percursoCompleto (390×844) 1.0000 [1, 1]

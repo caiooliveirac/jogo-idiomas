@@ -1,0 +1,30 @@
+# #790 — npm run zonas -- --base mission/783 --zona cidade:cairo
+ZONAS_MISSION783_EXIT:1
+
+> zonas
+> node scripts/zonas.mjs --base mission/783 --zona cidade:cairo
+
+fora da zona cidade:cairo:
+  motor: src/core/conversa/local.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+
+# Detalhe por zona contra mission/783:
+
+> zonas
+> node scripts/zonas.mjs --base mission/783
+
+cidade:cairo: docs/curriculo/matriz-arz.md, server/cairo-api.test.ts, src/content/conversa/cairo.ts, src/content/curriculo/arz.ts, src/core/cairo-curriculo.test.ts, src/core/conversa/cairo-revisao-541.test.ts, src/core/conversa/cairo.test.ts
+motor: src/core/conversa/local.ts
+
+# Contra origin/main (inclui também o PR #804 de t4/Kyoto já em mission/783):
+ZONAS_MAIN_EXIT:1
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:cairo
+
+fora da zona cidade:cairo:
+  cidade:kyoto: docs/curriculo/matriz-ja.md, server/kyoto-api.test.ts, src/content/conversa/kyoto.ts, src/content/curriculo/ja.ts, src/core/conversa/kyoto.test.ts, src/core/kyoto-curriculo.test.ts
+  motor: src/core/conversa/local.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+
+Motivo do arquivo em motor (src/core/conversa/local.ts): t1 (#789, pedido local não latino) ainda não entrou em mission/783 (02dd9b53). Sem o commit isolado e0d2e19f (pedidoLocalArz e piso de 4 letras em casaLexArz), pedir chá citando o item ensinava 'ده شاي.' e nunca vendia no modo local nem em POST /conversa/turno. Quando t1 entrar, o commit e0d2e19f pode ser descartado e todos os demais arquivos (7 arquivos de código/teste/matriz + evidências) ficam 100% dentro de cidade:cairo e livre.

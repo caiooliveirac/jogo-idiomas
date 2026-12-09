@@ -2,14 +2,14 @@
 
 Legenda e regras: [matriz.md](matriz.md).
 
-## zh · versão zh-2026.12.4 · cidade: xian
+## zh · versão zh-2026.12.5 · cidade: xian
 
 | Fonte | Itens | Ouve e diz | Só ouve | Falta | Sem forma |
 |---|---:|---:|---:|---:|---:|
 | `gf0025-2021` | 8 | 3 | 0 | 0 | 5 |
 | `hsk30-2025` | 3 | 0 | 0 | 0 | 3 |
 | `tiyan-shenghuo` | 53 | 50 | 0 | 0 | 3 |
-| `jogo-xian` | 22 | 22 | 0 | 0 | 0 |
+| `jogo-xian` | 23 | 23 | 0 | 0 | 0 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -42,7 +42,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `zh.licao.gf0025-2021-100` gf0025-2021 · 一级 · 手写汉字 (100) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-01-300` hsk30-2025 · HSK1 词汇 (300) | A1 | 1 | 0 | — |
 | `zh.licao.hsk30-2025-02-200-500` hsk30-2025 · HSK2 词汇 (+200, total 500) | A2 | 1 | 0 | — |
-| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 22 | 22 | xian/laoma_paomo, xian/laobai_roujiamo, xian/sujing_liangpi, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao, xian/hejie_bangmang, xian/fangli_lazi, xian/fangli_liangpi, xian/laozhou_liangpi, xian/aqiang_ditu, xian/laozhou_ditu, xian/sujing_lazi, xian/hejie_lazi, xian/aqiang_qingzhensi, xian/hejie_qingzhensi, xian/liushifu_qingzhensi, xian/laozhou_zhonglou |
+| `zh.licao.jogo-xian-00` jogo-xian · mercado do bairro muçulmano (planejado) | A1 | 23 | 23 | xian/laoma_paomo, xian/laobai_roujiamo, xian/sujing_liangpi, xian/morador:laoma, xian/morador:laobai, xian/laoma_pago, xian/laobai_dabao, xian/hejie_bangmang, xian/fangli_lazi, xian/fangli_liangpi, xian/laozhou_liangpi, xian/aqiang_ditu, xian/laozhou_ditu, xian/sujing_lazi, xian/hejie_lazi, xian/aqiang_qingzhensi, xian/hejie_qingzhensi, xian/liushifu_qingzhensi, xian/laozhou_zhonglou |
 | `zh.licao.hsk30-2025-01` hsk30-2025 · HSK1 · 听力 | A1 | 1 | 0 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
@@ -131,4 +131,5 @@ Legenda e regras: [matriz.md](matriz.md).
 | `zh.lex.热水` água quente | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | xian/aqiang_qingzhensi, xian/fangli_liangpi, xian/hejie_bangmang +9 | xian/hejie_qingzhensi, xian/liushifu_qingzhensi | ouve e diz |
 | `zh.lex.感冒药` remédio para resfriado | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | xian/hejie_lazi, xian/hejie_qingzhensi, xian/lexicon +1 | xian/hejie_lazi | ouve e diz |
 | `zh.lex.体温计` termômetro | A1 | jogo-xian · conversa livre · farmácia da Hé Jiě no 大皮院 | — | xian/hejie_lazi, xian/lexicon, xian/liushifu_qingzhensi | xian/hejie_lazi | ouve e diz |
+| `zh.lex.泡馍` pão partido no caldo (pàomó) | A1 | jogo-xian · conversa livre · loja do Lǎo Mǎ | — | xian/fangli_shouji, xian/laobai_roujiamo, xian/laoma_pago +5 | — | ouve e diz |
 

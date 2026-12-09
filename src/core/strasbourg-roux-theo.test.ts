@@ -119,7 +119,7 @@ describe('cenas semGlosa em Strasbourg (Roux e Théo)', () => {
     expect(glossAgora(gR)).toBe('toque')
     const htmlR = renderDialogHtml(gR)
     expect(htmlR).not.toContain('<span class="pt">')
-    expect(htmlR).toContain('class="glosa"')
+    expect(htmlR).toContain('class="glosa alvo-toque"')
     expect(gR.state.shown.some(l => /\bpains?\b/i.test(l.de))).toBe(false)
     expect(visibleChoices(gR).some(c => /\bpains?\b/i.test(c.de))).toBe(false)
 

@@ -40,7 +40,11 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
     for (const file of dataPaths) {
       const raw = JSON.parse(readFileSync(file, 'utf8'))
       if ('intents' in raw) {
-        expect(parseKnowledgeBase(raw)).toEqual(CANONICAL_KNOWLEDGE)
+        // Base do Guia em partes por cidade (data/conhecimento/<cidade>.json): cada parte entra inteira na base canônica.
+        const parte = parseKnowledgeBase(raw)
+        for (const [k, v] of Object.entries(parte.cities)) expect(CANONICAL_KNOWLEDGE.cities[k], file).toEqual(v)
+        for (const [k, v] of Object.entries(parte.npcs)) expect(CANONICAL_KNOWLEDGE.npcs[k], file).toEqual(v)
+        for (const i of parte.intents) expect(CANONICAL_KNOWLEDGE.intents.find(x => x.intentId === i.intentId), file).toEqual(i)
         knowledgeFiles++
         continue
       }
@@ -123,7 +127,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
         }
       }
     }
-    expect(knowledgeFiles).toBe(1)
+    expect(knowledgeFiles).toBe(Object.keys(CANONICAL_KNOWLEDGE.cities).length + 1) // uma parte por cidade + global
     expect(professionFiles).toBe(1)
     expect(packs + knowledgeFiles + professionFiles + fixtureFiles).toBe(dataPaths.length)
     expect(packs).toBeGreaterThanOrEqual(3)
