@@ -10,6 +10,8 @@ import { FIO_MICHI, MICHI } from './kyoto-michi.ts'
 import { FIO_SHIKI, SHIKI } from './kyoto-shiki.ts'
 import { AJI, FIO_AJI } from './kyoto-aji.ts'
 import { FIO_OMIYAGE, OMIYAGE } from './kyoto-omiyage.ts'
+import { FIO_SHIGOTO, SHIGOTO } from './kyoto-shigoto.ts'
+import { FIO_GENKI, GENKI } from './kyoto-genki.ts'
 
 type T = Record<Level, string>
 /** Mesmo nó nos três níveis: só o texto muda. */
@@ -76,15 +78,18 @@ const licoes = (n: Level): Dialog => Object.assign({}, ...LICOES_KYOTO.map(l => 
 
 const bark = { wie_bitte: { who: 'tanaka' as const, de: 'すみません、もういちどおねがいします。', pt: 'Desculpe, de novo, por favor.' } }
 
-/** Capítulos dos 6 fios (issues #520, #763 e #831), somados aos moradores das lições sem alterar kyoto-licoes/.
+/** Capítulos dos 8 fios (issues #520, #763, #831 e #888), somados aos moradores das lições sem alterar kyoto-licoes/.
  *  Os 6 moradores da conversa livre (haruto, tanaka, mei, fumiko, kazuo, kosei) ficam de nó único: os fios
  *  passam por Sakura, Yūki, Sota (kara), Sora, Daiki, Kenji (matsuri), Ren, Sato, Naoko (michi), Aoi, Yamada,
- *  Mika (shiki), Daiki, Kenji, Yūki (aji) e Sato, Sota, Aoi (omiyage). Os capítulos dos fios anteriores ficam
- *  antes dos novos para preservar a prioridade dos testes existentes. Naoko (sem done) e Yamada/Mika (com
- *  outroDia) usam `antes: true` condicionado à etapa anterior para nunca travarem atrás do nó base nem do
- *  capítulo de outro dia. */
+ *  Mika (shiki), Daiki, Kenji, Yūki (aji), Sato, Sota, Aoi (omiyage), Ren, Sora, Yamada (shigoto) e Sakura,
+ *  Naoko, Mika (genki). Os capítulos dos fios anteriores ficam antes dos novos para preservar a prioridade dos
+ *  testes existentes. Naoko (sem done) e Yamada/Mika (com outroDia) usam `antes: true` condicionado à etapa
+ *  anterior para nunca travarem atrás do nó base nem do capítulo de outro dia. */
 const CAPITULOS_FIOS: Record<string, Capitulo[]> = {
-  sakura: [{ node: 'sakura_kara', if: 'sakura:l02', done: 'kara:sakura' }],
+  sakura: [
+    { node: 'sakura_kara', if: 'sakura:l02', done: 'kara:sakura' },
+    { node: 'sakura_genki', if: 'sakura:l02', done: 'genki:sakura' },
+  ],
   yuki: [
     { node: 'yuki_kara', if: 'kara:sakura', done: 'kara:yuki' },
     { node: 'yuki_aji', if: 'aji:kenji', done: 'aji:yuki' },
@@ -93,7 +98,10 @@ const CAPITULOS_FIOS: Record<string, Capitulo[]> = {
     { node: 'sota_kara', if: 'kara:yuki', done: 'kara:sota' },
     { node: 'sota_omiyage', if: 'omiyage:sato', done: 'omiyage:sota' },
   ],
-  sora: [{ node: 'sora_matsuri', if: 'sora:l12', done: 'matsuri:sora' }],
+  sora: [
+    { node: 'sora_matsuri', if: 'sora:l12', done: 'matsuri:sora' },
+    { node: 'sora_shigoto', if: 'shigoto:ren', done: 'shigoto:sora' },
+  ],
   daiki: [
     { node: 'daiki_matsuri', if: 'matsuri:sora', done: 'matsuri:daiki' },
     { node: 'daiki_aji', if: 'daiki:l06', done: 'aji:daiki' },
@@ -102,18 +110,30 @@ const CAPITULOS_FIOS: Record<string, Capitulo[]> = {
     { node: 'kenji_matsuri', if: 'matsuri:daiki', done: 'matsuri:kenji' },
     { node: 'kenji_aji', if: 'aji:daiki', done: 'aji:kenji' },
   ],
-  ren: [{ node: 'ren_michi', if: 'ren:kanna', done: 'michi:ren' }],
+  ren: [
+    { node: 'ren_michi', if: 'ren:kanna', done: 'michi:ren' },
+    { node: 'ren_shigoto', if: 'ren:kanna', done: 'shigoto:ren' },
+  ],
   sato: [
     { node: 'sato_michi', if: 'michi:ren', done: 'michi:sato' },
     { node: 'sato_omiyage', if: 'sato:loja', done: 'omiyage:sato' },
   ],
-  naoko: [{ node: 'naoko_michi', if: 'michi:sato', done: 'michi:naoko', antes: true }],
+  naoko: [
+    { node: 'naoko_michi', if: 'michi:sato', done: 'michi:naoko', antes: true },
+    { node: 'naoko_genki', if: 'genki:sakura', done: 'genki:naoko', antes: true },
+  ],
   aoi: [
     { node: 'aoi_shiki', if: 'aoi:l11', done: 'shiki:aoi' },
     { node: 'aoi_omiyage', if: 'omiyage:sota', done: 'omiyage:aoi' },
   ],
-  yamada: [{ node: 'yamada_shiki', if: ['yamada:c1', 'shiki:aoi'], done: 'shiki:yamada', antes: true }],
-  mika: [{ node: 'mika_shiki', if: ['mika:c1', 'shiki:yamada'], done: 'shiki:mika', antes: true }],
+  yamada: [
+    { node: 'yamada_shiki', if: ['yamada:c1', 'shiki:aoi'], done: 'shiki:yamada', antes: true },
+    { node: 'yamada_shigoto', if: ['yamada:c1', 'shigoto:sora'], done: 'shigoto:yamada', antes: true },
+  ],
+  mika: [
+    { node: 'mika_shiki', if: ['mika:c1', 'shiki:yamada'], done: 'shiki:mika', antes: true },
+    { node: 'mika_genki', if: ['mika:c1', 'genki:naoko'], done: 'genki:mika', antes: true },
+  ],
 }
 
 export const kyoto: CityContent = {
@@ -140,14 +160,14 @@ export const kyoto: CityContent = {
     ...LICOES_KYOTO.flatMap(l => l.npcs ?? []).map(n => CAPITULOS_FIOS[n.id] ? { ...n, capitulos: [...(n.capitulos ?? []), ...CAPITULOS_FIOS[n.id]] } : n),
   ],
   speakers: { haruto: 'Haruto', tanaka: 'Tanaka-san', mei: 'Mei', ...Object.assign({}, ...LICOES_KYOTO.map(l => l.speakers ?? {})) },
-  // 'kara:'/'matsuri:'/'michi:'/'shiki:'/'aji:'/'omiyage:' = flags dos 6 fios;
+  // 'kara:'/'matsuri:'/'michi:'/'shiki:'/'aji:'/'omiyage:'/'shigoto:'/'genki:' = flags dos 8 fios;
   // os demais prefixos guardam os gatilhos de abertura e o `done` de cada morador participante após resetCityVisit.
-  memoria: ['omiyage:', 'aji:', 'shiki:', 'michi:', 'matsuri:', 'kara:', 'haruto:', 'mei:', 'sakura:', 'yuki:', 'sora:', 'daiki:', 'kenji:', 'ren:', 'sato:', 'aoi:', 'yamada:', 'mika:', 'kyoto:'],
-  fios: [FIO_KARA, FIO_MATSURI, FIO_MICHI, FIO_SHIKI, FIO_AJI, FIO_OMIYAGE],
+  memoria: ['genki:', 'shigoto:', 'omiyage:', 'aji:', 'shiki:', 'michi:', 'matsuri:', 'kara:', 'haruto:', 'mei:', 'sakura:', 'yuki:', 'sora:', 'daiki:', 'kenji:', 'ren:', 'sato:', 'aoi:', 'yamada:', 'mika:', 'kyoto:'],
+  fios: [FIO_KARA, FIO_MATSURI, FIO_MICHI, FIO_SHIKI, FIO_AJI, FIO_OMIYAGE, FIO_SHIGOTO, FIO_GENKI],
   dialog: {
-    A1: { ...dialogo('A1'), ...licoes('A1'), ...KARA.A1, ...MATSURI.A1, ...MICHI.A1, ...SHIKI.A1, ...AJI.A1, ...OMIYAGE.A1 },
-    A2: { ...dialogo('A2'), ...licoes('A2'), ...KARA.A2, ...MATSURI.A2, ...MICHI.A2, ...SHIKI.A2, ...AJI.A2, ...OMIYAGE.A2 },
-    B1: { ...dialogo('B1'), ...licoes('B1'), ...KARA.B1, ...MATSURI.B1, ...MICHI.B1, ...SHIKI.B1, ...AJI.B1, ...OMIYAGE.B1 },
+    A1: { ...dialogo('A1'), ...licoes('A1'), ...KARA.A1, ...MATSURI.A1, ...MICHI.A1, ...SHIKI.A1, ...AJI.A1, ...OMIYAGE.A1, ...SHIGOTO.A1, ...GENKI.A1 },
+    A2: { ...dialogo('A2'), ...licoes('A2'), ...KARA.A2, ...MATSURI.A2, ...MICHI.A2, ...SHIKI.A2, ...AJI.A2, ...OMIYAGE.A2, ...SHIGOTO.A2, ...GENKI.A2 },
+    B1: { ...dialogo('B1'), ...licoes('B1'), ...KARA.B1, ...MATSURI.B1, ...MICHI.B1, ...SHIKI.B1, ...AJI.B1, ...OMIYAGE.B1, ...SHIGOTO.B1, ...GENKI.B1 },
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -181,6 +201,12 @@ export const kyoto: CityContent = {
     { de: '卵', pt: 'ovo (tamago)', re: '卵' },
     { de: '小麦', pt: 'trigo (komugi)', re: '小麦' },
     { de: 'お土産', pt: 'lembrança, presente de viagem (omiyage)', re: 'お土産' },
+    { de: '電気', pt: 'eletricidade, luz elétrica (denki)', re: '電気' },
+    { de: '用事', pt: 'compromisso, afazer (yōji)', re: '用事' },
+    { de: '熱', pt: 'febre (netsu)', re: '熱' },
+    { de: '薬', pt: 'remédio (kusuri)', re: '薬' },
+    { de: '食後', pt: 'após as refeições (shokugo)', re: '食後' },
+    { de: '一日三回', pt: 'três vezes ao dia (ichinichi sankai)', re: '一日三回' },
     ...LICOES_KYOTO.flatMap(l => l.lexicon ?? []),
   ],
   helpers: { repeat: 'もういちど、おねがいします。', slow: 'ゆっくり、おねがいします。', bye: 'さようなら！', byePt: 'Tchau!' },
