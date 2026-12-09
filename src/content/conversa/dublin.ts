@@ -538,7 +538,7 @@ export const UNIDADES_EN: Unidade[] = [
     fontes: [jogo('conversa livre · Merrion Bookshop & Tea Room')] },
   { id: 'en-b1-03', lang: 'en', nivel: 'B1', ordem: 203, npc: 'eoin', titulo: 'The forgotten suitcase', objetivo: 'relatar um problema no passado com detalhes (horário, plataforma, recibo) e resolver',
     can: ['en.can.contar-passado', 'en.can.descrever'], requer: ['en.can.horas', 'en.can.descrever'], alvos: ['en.can.contar-passado', 'en.can.descrever', 'en.lex.suitcase', 'en.lex.platform'],
-    oportunidades: ['o Ciarán pergunta quando e onde a mala foi esquecida', 'cruzar a pista do recibo com a Orla ou a Niamh'],
+    oportunidades: ['o Eoin pergunta quando e onde a mala foi encontrada', 'cruzar a pista do recibo com a Orla ou a Niamh'],
     retorno: ['o Ciarán pergunta pelo dono da mala verde', 'a Maeve retoma a notícia do trem de Belfast'],
     fontes: [jogo('conversa livre · achados e perdidos de Connolly Station')] },
 ]

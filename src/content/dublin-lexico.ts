@@ -27,7 +27,7 @@ const LINHAS: [string, string[], string, number, string][] = [
   ['door', ['door', 'the door', 'doors', 'the doors', 'red door', 'georgian door', 'georgian doors'], 'porta', 17, 'conversa livre · Merrion Square'],
   ['train', ['train', 'trains'], 'trem', 18, 'cena-aula · Connolly Station'],
   ['green-bag', ['green bag', 'green suitcase'], 'mala verde', 19, 'cena-aula · Connolly Station'],
-  ['luggage-tag', ['luggage tag', 'luggage tags', 'tag', 'tags'], 'etiqueta da mala', 20, 'cena-aula · Connolly Station'],
+  ['luggage-tag', ['luggage tag', 'luggage tags', 'the tag', 'the tags'], 'etiqueta da mala', 20, 'cena-aula · Connolly Station'],
   ['receipt', ['receipt', 'receipts'], 'recibo', 21, 'cena-aula · Connolly Station'],
   ['owner', ['owner', 'owners'], 'dono', 22, 'cena-aula · Connolly Station'],
   ['lost-and-found', ['lost and found', 'lost & found'], 'achados e perdidos', 23, 'cena-aula · Connolly Station'],

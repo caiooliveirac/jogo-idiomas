@@ -280,6 +280,6 @@ describe('Dublin: pauta autoral da mala', () => {
     expect(PAUTA_MALA.itensCaderno).toHaveLength(5)
     for (const id of PAUTA_MALA.itensCaderno) expect(PAUTA_MALA.palavras).toContain(id)
     expect(PAUTA_MALA.lembrancaMundo).toMatchObject({ importancia: 3, privada: false })
-    expect(acharItens('en', ITENS, 'a mala verde, a etiqueta, o recibo e o dono do trem').filter(id => id.startsWith('en.lex.'))).toEqual([])
+    expect(acharItens('en', ITENS, 'a mala verde, a tag, o recibo e o dono do trem').filter(id => id.startsWith('en.lex.'))).toEqual([])
   })
 })
