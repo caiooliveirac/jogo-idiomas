@@ -1,0 +1,48 @@
+Issue #966 (parte r5t2 da #819) — Evidências de verificação
+Branch: agente/966-consolidar-e-completar-4-fichas-de-dubli
+Commit principal: 29d9d412
+
+1. Verificação de zona
+Comando: npm run zonas -- --base origin/mission/819 --zona cidade:dublin
+Resultado: exit 0 — "dentro da zona cidade:dublin (6 arquivos)" (mais docs/evidencias/issue-966/verificacao.txt na zona livre)
+Arquivos alterados na zona cidade:dublin:
+- src/content/conversa/dublin.ts
+- src/content/dublin-lexico.ts
+- src/content/curriculo/en.ts
+- docs/curriculo/matriz-en.md
+- src/core/conversa/dublin.test.ts
+- src/core/dublin-curriculo.test.ts
+
+2. Testes direcionados da zona cidade:dublin
+Comando: npx vitest run src/core/conversa/dublin.test.ts src/core/dublin-curriculo.test.ts src/core/dublin-conhecimento.test.ts server/dublin-api.test.ts
+Resultado: exit 0 — 4 passed (4), 77 passed (77)
+- src/core/conversa/dublin.test.ts: 25 passed
+- src/core/dublin-curriculo.test.ts: 13 passed
+- src/core/dublin-conhecimento.test.ts: 36 passed
+- server/dublin-api.test.ts: 3 passed
+
+3. Currículo e matriz EN
+Comando: npm run curriculo -- --checar
+Resultado: exit 0 — "matriz do currículo em dia"
+Resumo EN: 93 itens (jogo-dublin: 37 itens; lista-alvo-en: 15 itens; en.licao.jogo-dublin-00: 36 itens lex derivados do conteúdo; LEX_DUBLIN: 33 itens cobrindo 100% dos objetos à vista dos 14 moradores)
+
+4. Novos itens en.lex.* cobertos para Declan, Pádraig, Aisling e Colin (fechando 14/14 moradores)
+- en.lex.tune-sheet (Declan — Temple Bar)
+- en.lex.bow (Declan — Temple Bar)
+- en.lex.scales (Pádraig — Moore Street Market)
+- en.lex.sketchbook (Aisling — Grafton Street)
+- en.lex.watercolours (Aisling — Grafton Street, incluindo grafias UK/US watercolours/watercolors)
+- en.lex.bicycle (Colin — Liffey Quays, alinhado a en-a1.json)
+- en.lex.quay-wall (Colin — Liffey Quays)
+(Mais en.lex.fiddle, en.lex.vegetables, en.lex.basket, en.lex.postcard e en.lex.bridge já existentes.)
+
+5. Verificação completa e build
+Comando: npm run check && npm run build
+Resultado: exit 0
+- tsc -p .: 0 erros
+- vitest run: Test Files 276 passed (276) | Tests 4476 passed | 1 expected fail | 1 skipped (4478)
+- peso fixo por sessão: 7253 B ≈ 2072 tokens
+- curriculo --checar: matriz do currículo em dia
+- lista-alvo (de A1/A2), validar-entrega, escala: exit 0
+- vite build (app): built in 1.32s
+- vite build (server): built in 397ms
