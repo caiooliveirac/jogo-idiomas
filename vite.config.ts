@@ -33,7 +33,14 @@ export default defineConfig({
     outDir: 'dist', emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 900,
     // Conteúdo cresce por JSON; separar o motor 3D evita um chunk único
     // acima do orçamento e permite cache independente da biblioteca.
-    rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }] } } },
+    // Build multi-page: /jogo/ (cliente 3D em index.html) e /jogo/2d/ (cliente 2D isolado em 2d/index.html).
+    rolldownOptions: {
+      input: {
+        main: join(import.meta.dirname, 'index.html'),
+        cliente2d: join(import.meta.dirname, '2d/index.html'),
+      },
+      output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }] } },
+    },
   },
   server: { port: 4170 },
   // O magalu roda vários checks ao mesmo tempo: sob carga os testes que jogam a aventura inteira passam de 5 s

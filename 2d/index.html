@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Dublin 2D · Jogo de Idiomas</title>
+<style>
+  :root {
+    --fundo-2d: #1e2a38;
+    --papel-2d: #f7f1e3;
+    --tinta-2d: #23201d;
+    --tinta-suave-2d: #5a5248;
+    --borda-2d: #b8a382;
+    --acento-2d: #2e6f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--fundo-2d);
+    color: var(--papel-2d);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #app-2d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding:
+      env(safe-area-inset-top)
+      env(safe-area-inset-right)
+      env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+  #canvas-2d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .boot-2d {
+    position: relative;
+    z-index: 1;
+    width: min(360px, calc(100% - 32px));
+    padding: 18px 20px;
+    border: 3px solid var(--borda-2d);
+    border-radius: 10px;
+    background: rgba(247, 241, 227, 0.96);
+    color: var(--tinta-2d);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    text-align: center;
+  }
+  .boot-2d-kicker {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--acento-2d);
+  }
+  .boot-2d-titulo {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .boot-2d-status {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--tinta-suave-2d);
+  }
+</style>
+</head>
+<body>
+<main id="app-2d" data-estado="carregando">
+  <canvas id="canvas-2d" aria-label="Cena 2D de Dublin"></canvas>
+  <section id="boot-2d" class="boot-2d" role="status" aria-live="polite">
+    <p class="boot-2d-kicker">Dublin · Modo 2D</p>
+    <h1 class="boot-2d-titulo">A mala perdida</h1>
+    <p id="boot-2d-status" class="boot-2d-status">Preparando o cliente 2D…</p>
+  </section>
+</main>
+<script type="module" src="../src/cliente2d/main.ts"></script>
+</body>
+</html>

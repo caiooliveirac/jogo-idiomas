@@ -43,10 +43,26 @@ describe('zonas do repositório', () => {
     expect(zonaDe('public/voz/hug-zjgggl.mp3', m)).toBe('livre')
     expect(zonaDe('src/core/game.ts', m)).toBe('motor')
     expect(zonaDe('src/core/turista.test.ts', m)).toBe('motor')
+    expect(zonaDe('src/cliente2d/main.ts', m)).toBe('cliente2d')
+    expect(zonaDe('src/cliente2d/mapa/dublin.ts', m)).toBe('cliente2d')
+    expect(zonaDe('src/cliente2d/bundle.test.ts', m)).toBe('cliente2d')
+    expect(zonaDe('2d/index.html', m)).toBe('cliente2d')
+    expect(zonaDe('public/2d/tiles.png', m)).toBe('cliente2d')
+    expect(zonaDe('index.html', m)).toBe('motor')
     expect(zonaDe('src/content/elenco.ts', m)).toBe('comum')
     expect(zonaDe('zonas.json', m)).toBe('comum')
     expect(foraDaZona(['src/content/cairo-mapa.ts', 'public/voz/x.mp3', 'src/core/game.ts'], 'cidade:cairo', m)).toEqual(['src/core/game.ts'])
-    expect(Object.keys(classificar(['src/content/xian.ts', 'src/ui/hud.ts'], m)).sort()).toEqual(['cidade:xian', 'motor'])
+    expect(foraDaZona(['src/cliente2d/main.ts', '2d/index.html', 'public/2d/tiles.png', 'docs/evidencias/issue-999/ok.txt'], 'cliente2d', m)).toEqual([])
+    expect(foraDaZona(['src/cliente2d/main.ts', 'src/render/scene.ts', 'index.html'], 'cliente2d', m)).toEqual(['src/render/scene.ts', 'index.html'])
+    expect(Object.keys(classificar(['src/content/xian.ts', 'src/ui/hud.ts', 'src/cliente2d/main.ts'], m)).sort()).toEqual(['cidade:xian', 'cliente2d', 'motor'])
+  })
+
+  it('zona cliente2d é paralela e fica antes de motor e comum', () => {
+    const chaves = Object.keys(m.zonas)
+    expect(m.zonas.cliente2d.paralelo).toBe(true)
+    expect(m.zonas.cliente2d.arquivos).toEqual(['src/cliente2d/**', '2d/**', 'public/2d/**'])
+    expect(chaves.indexOf('cliente2d')).toBeLessThan(chaves.indexOf('motor'))
+    expect(chaves.indexOf('cliente2d')).toBeLessThan(chaves.indexOf('comum'))
   })
 
   it('nenhum arquivo do repositório cai em duas cidades', () => {
