@@ -804,6 +804,7 @@ export interface AvaliacaoTurnoTarefa {
     | 'pedido_aceito'
     | 'preco_respondido'
     | 'troco_corrigido'
+    | 'sem_notar'
     | 'variacao_iniciada'
     | 'variacao_concluida'
     | 'pos_problema_continuacao'
@@ -1223,7 +1224,7 @@ export function avaliarTurnoTarefa(
   const ehHesitacaoExplicita = !texto || HESITACAO_RE.test(texto) || pedeAjudaExplicita
 
   const finalizarFazer = (opts: {
-    evento: 'pedido_aceito' | 'troco_corrigido' | 'variacao_concluida'
+    evento: 'pedido_aceito' | 'troco_corrigido' | 'variacao_concluida' | 'sem_notar'
     semNotar?: boolean
     assistidoNoTurno: boolean
     evidencias: Evidencia[]
@@ -1340,6 +1341,7 @@ export function avaliarTurnoTarefa(
       }
       const itensCumpridos = [...new Set([...expressoesRec.flatMap(e => e.curriculo), ...itensAchados])]
       const assistido = apoiosBase.length > 0
+      if (assistido) estado.execucao.usouAjuda = true
       const evidencias = itensCumpridos.length
         ? montarEvidenciasTurno(instancia, entradaOpts, itensCumpridos, assistido, apoiosBase, agora, estado.execucao.tentativas.length + 1)
         : []
@@ -1378,6 +1380,7 @@ export function avaliarTurnoTarefa(
       return casaFrase(instancia.lang, texto, f.orig) || (f.rom && casaFrase(instancia.lang, texto, f.rom))
     })
     const assistido = apoiosBase.length > 0
+    if (assistido) estado.execucao.usouAjuda = true
     estado.execucao.falasJogador.push(texto)
     registrarExpressaoUsada(expressoesRec)
     estado.posProblemaTurnos = (estado.posProblemaTurnos ?? 0) + (usouEsperada ? 1 : 0)
@@ -1509,7 +1512,7 @@ export function avaliarTurnoTarefa(
     if (entradaOpts.aceitarTroco || ehEncerramentoVoluntario(instancia.lang, texto)) {
       if (texto) estado.execucao.falasJogador.push(texto)
       return finalizarFazer({
-        evento: 'troco_corrigido', semNotar: true, assistidoNoTurno: true,
+        evento: 'sem_notar', semNotar: true, assistidoNoTurno: true,
         evidencias: [], itensCumpridos: [], etapaAparte: 'troco',
       })
     }
@@ -1792,31 +1795,12 @@ export function concluirSemNotar(
   instancia: InstanciaTarefa,
   opts: { agora?: number } = {},
 ): ResultadoSemNotar {
-  const agora = opts.agora ?? 0
-  const next = clonarProgresso(progresso)
-  const estado = next.tarefas[instancia.id] ?? criarEstadoInicial(instancia, agora)
-  next.tarefas[instancia.id] = estado
-
+  const av = avaliarTurnoTarefa(progresso, instancia, { entrada: '', aceitarTroco: true, agora: opts.agora })
+  if (av.qualidade !== 'semNotar') throw new Error('O troco precisa ser entregue antes de aceitá-lo.')
   const premio = instancia.premios.semNotar
-  estado.execucao.etapa = 'concluida'
-  delete estado.execucao.emVariacao
-  estado.execucao.trocoConferido = false
-  estado.execucao.notouTroco = false
-  estado.execucao.oferecendoEscolha = false
-  estado.execucao.concluidaEm = agora
-  estado.qualidade = 'semNotar'
-  estado.premio = premio
-  estado.fase = 'fechamento'
-  if (instancia.conversaPosProblema) estado.fechamentoEtapa = 'resumo'
-  estado.atualizadaEm = agora
-
   return {
-    progresso: next,
-    estado,
-    qualidade: 'semNotar',
-    premio,
-    comentaNpc: premio.comentaNpc ?? instancia.ganchoNpc,
-    falaComentario: premio.fala,
+    progresso: av.progresso, estado: av.estado, qualidade: 'semNotar', premio,
+    comentaNpc: premio.comentaNpc ?? instancia.ganchoNpc, falaComentario: premio.fala,
   }
 }
 
@@ -2030,10 +2014,10 @@ export function consumirReencontro(
 
 export interface ContextoValidacaoTarefa {
   cidade: CityContent
-  fichas: Record<string, Ficha>
-  curriculo: readonly ItemCurriculo[]
-  listaAlvo: ListaAlvo
-  rpg: RpgCatalog
+  fichas?: Record<string, Ficha>
+  curriculo?: readonly ItemCurriculo[]
+  listaAlvo?: ListaAlvo | null
+  rpg?: RpgCatalog
 }
 
 function normLema(lang: string, texto: string): string {
@@ -2220,10 +2204,6 @@ export function validarExtensoesTarefa(
       add('conversaPosProblema inválida')
     } else {
       const p = raw.conversaPosProblema
-      const ehFormatoUi = aceitarUi
-        && p.fala === undefined
-        && p.respostaEncerramento === undefined
-        && (p.abertura !== undefined || p.recapitulacao !== undefined)
       const falaRef = p.fala !== undefined ? p.fala : (aceitarUi ? (p.abertura ?? p.pergunta) : undefined)
       const falaCampo = p.fala !== undefined || !aceitarUi ? 'conversaPosProblema.fala' : 'conversaPosProblema.abertura'
       const encRef = p.respostaEncerramento !== undefined
@@ -2233,15 +2213,13 @@ export function validarExtensoesTarefa(
         ? 'conversaPosProblema.respostaEncerramento'
         : 'conversaPosProblema.recapitulacao'
 
-      if (!ehFormatoUi) {
-        const assunto = p.assunto ?? (aceitarUi ? (p.situacaoPt ?? p.situacao ?? p.contexto ?? p.descricaoPt) : undefined)
-        if (!temTexto(assunto)) add('conversaPosProblema.assunto ausente')
-      }
+      const assunto = p.assunto ?? (aceitarUi ? (p.situacaoPt ?? p.situacao ?? p.contexto ?? p.descricaoPt) : undefined)
+      if (!temTexto(assunto)) add('conversaPosProblema.assunto ausente')
       checarFalaNpc(falaCampo, falaRef, true)
       checarFalaNpc(encCampo, encRef, true)
 
       const listaEsp = p.expressoesEsperadas ?? (aceitarUi ? (p.expressoesAlvo ?? p.expressoes) : undefined)
-      if (!ehFormatoUi && (!Array.isArray(listaEsp) || listaEsp.length === 0)) {
+      if (!Array.isArray(listaEsp) || listaEsp.length === 0) {
         add('conversaPosProblema.expressoesEsperadas deve conter pelo menos uma expressão')
       } else if (Array.isArray(listaEsp) && listaEsp.length > 0) {
         let validas = 0
@@ -2260,7 +2238,7 @@ export function validarExtensoesTarefa(
             }
           }
         })
-        if (!ehFormatoUi && validas === 0) add('conversaPosProblema.expressoesEsperadas deve conter pelo menos uma expressão')
+        if (validas === 0) add('conversaPosProblema.expressoesEsperadas deve conter pelo menos uma expressão')
       }
       if (p.minimoTurnos !== undefined) {
         if (typeof p.minimoTurnos !== 'number' || !Number.isInteger(p.minimoTurnos) || p.minimoTurnos < 1) {
@@ -2300,7 +2278,12 @@ export function validarExtensoesTarefa(
  * Valida uma instância de tarefa contra molde, cidade, fichas, currículo, lista-alvo do nível e catálogo RPG.
  * Retorna lista de erros legíveis (vazio = aprovada).
  */
-export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: ContextoValidacaoTarefa): string[] {
+export function validarInstanciaTarefa(
+  instancia: InstanciaTarefa,
+  ctx: ContextoValidacaoTarefa,
+  // O formato legado não declara lemas: o adaptador checa o texto das frases e os aliases crus.
+  opts: { formatoNormalizado?: boolean } = {},
+): string[] {
   const erros: string[] = []
   const where = instancia.id || '(sem id)'
   const add = (msg: string) => erros.push(`${where}: ${msg}`)
@@ -2323,7 +2306,7 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
   const checarNpc = (papel: string, npcId: string | undefined) => {
     if (!npcId?.trim()) { add(`${papel} ausente`); return false }
     if (!npcsCidade.has(npcId)) { add(`${papel} "${npcId}" não existe em cidade.npcs`); return false }
-    if (!ctx.fichas[npcId]) { add(`${papel} "${npcId}" não existe em fichas`); return false }
+    if (ctx.fichas && !ctx.fichas[npcId]) { add(`${papel} "${npcId}" não existe em fichas`); return false }
     return true
   }
   checarNpc('ganchoNpc', instancia.ganchoNpc)
@@ -2331,24 +2314,28 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
   checarNpc('obstaculoNpc', instancia.obstaculoNpc)
 
   // 3. Currículo e RPG
-  const idsCurriculo = new Set(ctx.curriculo.filter(i => !i.obsoleto).map(i => i.id))
+  const idsCurriculo = ctx.curriculo ? new Set(ctx.curriculo.filter(i => !i.obsoleto).map(i => i.id)) : null
   const checarCurriculo = (onde: string, ids?: readonly string[]) => {
     for (const id of ids ?? []) {
-      if (!idsCurriculo.has(id)) add(`${onde}: item de currículo inexistente "${id}"`)
+      if (idsCurriculo && !idsCurriculo.has(id)) add(`${onde}: item de currículo inexistente "${id}"`)
     }
   }
-  if (!instancia.can?.length) add('can ausente')
+  if (ctx.curriculo && !instancia.can?.length) add('can ausente')
   checarCurriculo('can', instancia.can)
 
-  const idsRpg = new Set(ctx.rpg.items.map(i => i.id))
+  const idsRpg = ctx.rpg ? new Set(ctx.rpg.items.map(i => i.id)) : null
   for (const item of instancia.pedido?.itens ?? []) {
-    if (item.itemId && !idsRpg.has(item.itemId)) add(`pedido: item RPG inexistente "${item.itemId}"`)
+    if (item.itemId && idsRpg && !idsRpg.has(item.itemId)) add(`pedido: item RPG inexistente "${item.itemId}"`)
   }
 
   // Conferência aritmética do gancho (quando há orçamento)
   if (instancia.gancho) {
     const { orcamentoCentavos, custoEsperadoCentavos, trocoCertoCentavos, trocoErradoCentavos } = instancia.gancho
+    if (!instancia.gancho.resumoPt?.trim()) add('gancho.situacao ausente')
+    if (!instancia.gancho.fala?.orig?.trim() || !instancia.gancho.fala?.pt?.trim()) add('gancho.fala orig/pt ausente')
     if (orcamentoCentavos > 0) {
+      const soma = (instancia.pedido?.itens ?? []).reduce((total, p) => total + p.quantidade * p.precoCentavos, 0)
+      if (soma !== custoEsperadoCentavos) add(`total do pedido ${soma} ≠ ${custoEsperadoCentavos}`)
       if (orcamentoCentavos - custoEsperadoCentavos !== trocoCertoCentavos) {
         add(`gancho: trocoCertoCentavos (${trocoCertoCentavos}) não fecha com orçamento (${orcamentoCentavos}) - custo (${custoEsperadoCentavos})`)
       }
@@ -2385,21 +2372,22 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
   if (exprs.length < minExpr || exprs.length > maxExpr) {
     add(`expressoes deve ter entre ${minExpr} e ${maxExpr} itens (tem ${exprs.length})`)
   }
-  if (ctx.listaAlvo.lang !== instancia.lang || ctx.listaAlvo.nivel !== instancia.nivel) {
+  if (ctx.listaAlvo && (ctx.listaAlvo.lang !== instancia.lang || ctx.listaAlvo.nivel !== instancia.nivel)) {
     add(`lista-alvo (${ctx.listaAlvo.lang}-${ctx.listaAlvo.nivel}) não corresponde à tarefa (${instancia.lang}-${instancia.nivel})`)
   }
-  const idxLista = indiceListaAlvo(ctx.listaAlvo)
+  const idxLista = ctx.listaAlvo ? indiceListaAlvo(ctx.listaAlvo) : null
   const locaisDeclarados = new Set((instancia.objetosLocais ?? []).map(o => normLema(instancia.lang, o)).filter(Boolean))
   for (const obj of instancia.objetosLocais ?? []) {
-    if (!objetoNoLexicoOuCurriculo(instancia.lang, obj, ctx.cidade, ctx.curriculo)) {
+    if (!objetoNoLexicoOuCurriculo(instancia.lang, obj, ctx.cidade, ctx.curriculo ?? [])) {
       add(`objetosLocais: "${obj}" não consta no léxico nem no currículo da cidade`)
     }
   }
   exprs.forEach((expr, idx) => {
     const rot = `expressao[${idx}] ("${expr.orig ?? ''}")`
     if (!expr.orig?.trim() || !expr.pt?.trim()) add(`${rot}: orig/pt ausente`)
-    if (!expr.curriculo?.length) add(`${rot}: curriculo vazio`)
+    if (ctx.curriculo && !expr.curriculo?.length) add(`${rot}: curriculo vazio`)
     checarCurriculo(rot, expr.curriculo)
+    if (opts.formatoNormalizado) return
     if (!expr.alvosLista?.length) {
       add(`${rot}: alvosLista vazio`)
     } else {
@@ -2407,8 +2395,8 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
         const n = normLema(instancia.lang, lema)
         const nRaw = normalizar(instancia.lang, lema).trim()
         if (!n && !nRaw) { add(`${rot}: lema vazio em alvosLista`); continue }
-        if (idxLista.has(n) || idxLista.has(nRaw)) continue
-        if (locaisDeclarados.has(n) && objetoNoLexicoOuCurriculo(instancia.lang, lema, ctx.cidade, ctx.curriculo)) continue
+        if (!idxLista || idxLista.has(n) || idxLista.has(nRaw)) continue
+        if (locaisDeclarados.has(n) && objetoNoLexicoOuCurriculo(instancia.lang, lema, ctx.cidade, ctx.curriculo ?? [])) continue
         add(`${rot}: lema "${lema}" ausente da lista-alvo ${instancia.lang}-${instancia.nivel} (e não liberado via objetosLocais no léxico/currículo)`)
       }
     }
@@ -2435,7 +2423,7 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
   } else {
     const checarFalaSemErrado = (campo: string, f?: Fala) => {
       if (!f?.orig?.trim() || !f?.pt?.trim()) { add(`falasObstaculo.${campo}: orig/pt ausente`); return }
-      if (/\berrado\b/i.test(f.pt) || /\berrado\b/i.test(f.orig)) {
+      if (temPalavraErrado(f)) {
         add(`falasObstaculo.${campo}: morador nunca deve dizer "errado"`)
       }
     }
@@ -2446,6 +2434,16 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
     checarFalaSemErrado('reformulaTroco', instancia.falasObstaculo.reformulaTroco)
   }
 
+  for (const [campo, fala] of [
+    ['gancho', instancia.gancho?.fala],
+    ...QUALIDADES_TAREFA.map(q => [`premio:${q}`, instancia.premios?.[q]?.fala] as const),
+    ...(instancia.reencontro ?? []).flatMap(r => [[`reencontro:${r.npc}`, r.fala], [`reencontro:${r.npc}.respostaLocal`, r.respostaLocal]] as const),
+    ['ofereceEscolhaPedido', instancia.falasObstaculo?.ofereceEscolhaPedido],
+    ['ofereceEscolhaTroco', instancia.falasObstaculo?.ofereceEscolhaTroco],
+  ] as readonly (readonly [string, Fala | undefined])[]) {
+    if (temPalavraErrado(fala)) add(`${campo}: morador nunca deve dizer "errado"`)
+  }
+
   // 8. Prêmios distintos (`sozinho` > `comAjuda` > `semNotar`)
   for (const q of QUALIDADES_TAREFA) {
     const p = instancia.premios?.[q]
@@ -2453,7 +2451,7 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
     if (p.qualidade !== q) add(`prêmio "${q}" declara qualidade divergente "${p.qualidade}"`)
     if (!p.descricaoPt?.trim()) add(`prêmio "${q}" sem descricaoPt`)
     if (!p.fala?.orig?.trim() || !p.fala?.pt?.trim()) add(`prêmio "${q}" sem fala`)
-    if (p.reward?.item && !idsRpg.has(p.reward.item)) add(`prêmio "${q}": item RPG inexistente "${p.reward.item}"`)
+    if (p.reward?.item && idsRpg && !idsRpg.has(p.reward.item)) add(`prêmio "${q}": item RPG inexistente "${p.reward.item}"`)
     if (p.comentaNpc) checarNpc(`prêmio ${q}.comentaNpc`, p.comentaNpc)
   }
   if (instancia.premios?.sozinho && instancia.premios?.comAjuda && instancia.premios?.semNotar) {
@@ -2478,13 +2476,16 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
       const rot = `reencontro[${idx}]`
       const okNpc = checarNpc(`${rot}.npc`, r.npc)
       if (r.npc === instancia.obstaculoNpc) add(`${rot}: morador "${r.npc}" precisa ser distinto do obstaculoNpc`)
-      else if (okNpc) validosDistintos.add(r.npc)
+      else if (okNpc) {
+        if (validosDistintos.has(r.npc)) add(`reencontro repete NPC: ${r.npc}`)
+        validosDistintos.add(r.npc)
+      }
       if (!r.situacao?.trim()) add(`${rot}: situacao ausente`)
       if (!r.fala?.orig?.trim() || !r.fala?.pt?.trim()) add(`${rot}: fala (orig/pt) ausente`)
-      if (!r.expressoes?.length) add(`${rot}: expressoes vazio`)
+      if (!r.expressoes?.some(e => e.trim())) add(`${rot}: expressoes vazio`)
       checarCurriculo(rot, r.curriculo)
       for (const ex of r.expressoes ?? []) {
-        if (/^[a-z]{2,3}\.(?:can|gram|voc|esc|pron|hab|lex)\./.test(ex) && !idsCurriculo.has(ex)) {
+        if (idsCurriculo && CURRICULO_ID_RE.test(ex) && !idsCurriculo.has(ex)) {
           add(`${rot}: item de currículo inexistente em expressoes "${ex}"`)
         }
       }
@@ -2495,7 +2496,7 @@ export function validarInstanciaTarefa(instancia: InstanciaTarefa, ctx: Contexto
   }
 
   // 10. Extensões opcionais (T-20): variação em fazer, conversa pós-problema no fechamento e aparte do professor
-  for (const erro of validarExtensoesTarefa(instancia, { idsCurriculo })) add(erro)
+  if (!opts.formatoNormalizado) for (const erro of validarExtensoesTarefa(instancia, { idsCurriculo })) add(erro)
 
   return erros
 }

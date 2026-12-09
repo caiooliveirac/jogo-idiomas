@@ -19839,6 +19839,96 @@
       "lang": "fr",
       "de": "Heureux de vous revoir au bord de l’eau.",
       "pt": "Feliz de vê-lo de novo à beira da água."
+    },
+    {
+      "id": "lucie-bww5h3",
+      "file": "lucie-bww5h3.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Je voudrais deux croissants et un pain, s’il vous plaît.",
+      "pt": "Eu queria dois croissants e um pão, por favor."
+    },
+    {
+      "id": "lucie-187m2yn",
+      "file": "lucie-187m2yn.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Deux croissants, s’il vous plaît.",
+      "pt": "Dois croissants, por favor."
+    },
+    {
+      "id": "lucie-4rmfoo",
+      "file": "lucie-4rmfoo.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Deux, s’il vous plaît.",
+      "pt": "Dois, por favor."
+    },
+    {
+      "id": "lucie-1y2dyzb",
+      "file": "lucie-1y2dyzb.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Combien ça coûte ?",
+      "pt": "Quanto custa?"
+    },
+    {
+      "id": "lucie-1khxdi1",
+      "file": "lucie-1khxdi1.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ce n’est pas juste.",
+      "pt": "Não está certo."
+    },
+    {
+      "id": "lucie-qsm2b9",
+      "file": "lucie-qsm2b9.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Un pain, s’il vous plaît.",
+      "pt": "Um pão, por favor."
+    },
+    {
+      "id": "lucie-fb904v",
+      "file": "lucie-fb904v.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ce n’est pas bon.",
+      "pt": "Não está bom."
+    },
+    {
+      "id": "lucie-nnas63",
+      "file": "lucie-nnas63.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Ça fait combien ?",
+      "pt": "Quanto dá?"
+    },
+    {
+      "id": "lucie-1b231jy",
+      "file": "lucie-1b231jy.mp3",
+      "voice": "lucie",
+      "scene": "tarefa:strasbourg-padaria-troco-a1 mentor",
+      "city": "strasbourg",
+      "lang": "fr",
+      "de": "Et un pain, s’il vous plaît.",
+      "pt": "E um pão, por favor."
     }
   ]
 }

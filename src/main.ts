@@ -1100,13 +1100,14 @@ const novaConversa = (id: string) => {
         concluir: c => {
           const g = ref.current
           if (!g) return { aplicada: false, eventos: [], evidenciasRegistradas: 0, termosSalvos: [], autonoma: false }
+          const missoesAntes = g.state.tarefas?.missoesConcluidas ?? 0
           if (!g.state.tarefas?.porId[c.tarefaId]?.premioAplicado) fecharCenaPelaConversa(g, c.npcObstaculo, {
             texto: c.fechamento.voceDisse,
             entrada: c.canal ?? 'escrita',
             objetivosResolvidos: c.can,
             assistida: c.assistida,
           })
-          const res = aplicarConclusaoTarefa(g, c, Date.now())
+          const res = aplicarConclusaoTarefa(g, c, Date.now(), { contarMissao: (g.state.tarefas?.missoesConcluidas ?? 0) === missoesAntes })
           saveState(g)
           return res
         },

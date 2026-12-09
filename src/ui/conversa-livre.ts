@@ -1165,7 +1165,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
             if (av) concluirEtapaTarefa(papel.instancia, av, bloco, ensinosTurno, rp.fala)
           } else {
             const reenc = reencontroPendenteParaNpc(progAntes, ficha.cidade, ficha.id)
-            if (reenc && rp.entendeu && !/^(?:[?.]+|hmm+|não entendi|nao entendi)$/i.test(entradaLimpa)) {
+            if (reenc && r.tarefa?.evento === 'reencontro_consumido') {
               reencontroCumpridoNesta = true
               d.tarefas.atualizar(p => { marcarReencontroCumprido(p, reenc.tarefaId, ficha.id, Date.now()) })
               desenharTarefa()

@@ -25,7 +25,8 @@ import {
 } from '../core/conversa/tarefa-estado.ts'
 import { renderAparteProfessorHtml, renderTarefasPracaHtml } from './conversa-tarefa.ts'
 import type { Contexto, PedidoTurno, RespostaNpc } from '../core/conversa/tipos.ts'
-import { newGame, type Game } from '../core/game.ts'
+import { choose, newGame, openDialogNode, type Game } from '../core/game.ts'
+import type { DialogNode } from '../core/types.ts'
 import type { ListaAlvo } from '../core/lista-alvo.ts'
 import { migrate, scoreEvidence } from '../core/pedagogia.ts'
 import { mesclarSaveConta, normalizarSaveConta } from '../core/save-conta.ts'
@@ -306,13 +307,14 @@ function montarConversaCidade(opts: {
         g.state.memoryRevision++
       },
       concluir: c => {
-        fecharCenaPelaConversa(g, c.npcObstaculo, {
+        const missoesAntes = g.state.tarefas?.missoesConcluidas ?? 0
+        if (!g.state.tarefas?.porId[c.tarefaId]?.premioAplicado) fecharCenaPelaConversa(g, c.npcObstaculo, {
           texto: c.fechamento.voceDisse,
           entrada: c.canal ?? 'escrita',
           objetivosResolvidos: c.can,
           assistida: c.assistida,
         })
-        return aplicarConclusaoTarefa(g, c, agora)
+        return aplicarConclusaoTarefa(g, c, agora, { contarMissao: (g.state.tarefas?.missoesConcluidas ?? 0) === missoesAntes })
       },
       temAudio: opts.temAudio,
       tocarAudio: opts.tocarAudio,
@@ -677,11 +679,34 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
     const mesclado = mesclarSaveConta(envA, envB)
     expect(mesclado.memoria.tarefas?.porId['strasbourg-padaria-troco-a1']?.premioAplicado).toBe(true)
 
+    // Missões comuns também avançam a janela, sem precisar concluir uma nova tarefa comunicativa.
+    const nodes: Record<string, DialogNode> = Object.fromEntries([1, 2, 3].map(i => [
+      `qa-missao-${i}`, {
+        lines: [{ who: 'lucie', de: 'Bonjour !', pt: 'Bom dia!' }],
+        choices: [{ de: 'Merci !', pt: 'Obrigado!', ok: true, consequences: { completeStorylet: `qa-missao-${i}` } }],
+      },
+    ]))
+    const g3 = newGame({
+      ...g1.city, dialog: { ...g1.city.dialog, A1: { ...g1.city.dialog.A1, ...nodes } },
+    }, g1.map, 'A1', migrate(json), rpg)
+    for (const i of [1, 1, 2, 3]) {
+      const id = `qa-missao-${i}`
+      expect(openDialogNode(g3, id, 'lucie')).toBe(true)
+      choose(g3, nodes[id].choices[0])
+      expect(g3.state.tarefas?.reencontros.map(r => r.missoesRestantes)).toEqual([3 - i, 3 - i, 3 - i])
+    }
+    expect(g3.state.tarefas?.porId['strasbourg-padaria-troco-a1']?.fase).toBe('concluida')
+
     // Após 3 outras missões concluídas, os reencontros pendentes da tarefa original expiram
     for (let i = 1; i <= 3; i++) {
       aplicarConclusaoTarefa(g2, { ...conclusao, tarefaId: `outra-missao-${i}`, reencontros: [] }, agora + i * 1000)
     }
-    expect(g2.state.tarefas?.reencontros.filter(r => r.tarefaId === 'strasbourg-padaria-troco-a1')).toEqual([])
+    expect(g2.state.tarefas?.reencontros.filter(r => r.tarefaId === 'strasbourg-padaria-troco-a1' && r.missoesRestantes > 0)).toEqual([])
+    expect(g2.state.tarefas?.porId['strasbourg-padaria-troco-a1']?.fase).toBe('concluida')
+    const fresco = migrate({})
+    captureMemory(fresco, g2)
+    const envFresco = normalizarSaveConta({ v: 1, atualizadoEm: agora + 4000, memoria: fresco, preferencias: {} })!
+    expect(mesclarSaveConta(envFresco, envA).memoria.tarefas?.reencontros.every(r => r.missoesRestantes === 0)).toBe(true)
   })
 
   it('rotaConversaDaUrl e quadro da praça abrem a tarefa diretamente pela URL ou pela praça', () => {
@@ -706,7 +731,7 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
 
     // Sem 3 rotas (falta rota mínima)
     const semMinima = { ...STRASBOURG_PADARIA_TROCO_A1, rotas: { completa: STRASBOURG_PADARIA_TROCO_A1.rotas.completa, curta: STRASBOURG_PADARIA_TROCO_A1.rotas.curta } }
-    expect(validarInstanciaTarefa(semMinima, ctx).some(e => e.includes('rota obrigatória ausente: minima'))).toBe(true)
+    expect(validarInstanciaTarefa(semMinima, ctx).some(e => e.includes('rota obrigatória ausente: "minima"'))).toBe(true)
 
     // Sem reencontro
     const semReencontro = { ...STRASBOURG_PADARIA_TROCO_A1, reencontro: [] }
@@ -736,9 +761,9 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
       },
     }
     const erros = validarInstanciaTarefa(invalido, ctx)
-    expect(erros.some(e => e.includes('ganchoNpc inválido'))).toBe(true)
-    expect(erros.some(e => e.includes('can inexistente'))).toBe(true)
-    expect(erros.some(e => e.includes('item de prêmio inexistente'))).toBe(true)
+    expect(erros.some(e => e.includes('ganchoNpc "fantasma"'))).toBe(true)
+    expect(erros.some(e => e.includes('fr.can.inexistente'))).toBe(true)
+    expect(erros.some(e => e.includes('espada-magica'))).toBe(true)
   })
 })
 
@@ -1071,6 +1096,8 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
           respostasValidas: [{ orig: 'Trois pains, s’il vous plaît.', rom: '', pt: 'Três pães, por favor.' }],
         },
         conversaPosProblema: {
+          situacaoPt: 'Conversa sobre o pão.',
+          expressoesAlvo: ['Merci !'],
           abertura: { orig: 'C’est bon ?', rom: '', pt: 'Tudo bem?' },
           recapitulacao: { orig: 'Merci, au revoir !', rom: '', pt: 'Obrigado, até logo!' },
         },

@@ -4,7 +4,7 @@
 import type { ItemCurriculo } from '../curriculo.ts'
 import type { ListaAlvo } from '../lista-alvo.ts'
 import type { Reward, RpgCatalog, RpgEvent } from '../rpg.ts'
-import { LEVELS, type CityContent, type Level } from '../types.ts'
+import { LEVELS, type CityContent, type Level, type Line } from '../types.ts'
 import { normalizar } from './escrita.ts'
 import { acharItens } from './motor.ts'
 import {
@@ -20,8 +20,7 @@ import {
   type PapelExpressaoTarefa,
   falaDeItem,
   validarExtensoesTarefa,
-  premioSuperior,
-  temPalavraErrado,
+  validarInstanciaTarefa as validarInstanciaMotor,
   type AparteProfessorItem,
   type ElementoVariacaoTarefa,
   type EtapaAparteTarefa,
@@ -454,7 +453,7 @@ export function normalizarProgressoTarefas(raw: unknown): ProgressoTarefas {
   const reencontros: ReencontroPendente[] = []
   const chavesRe = new Set<string>()
   if (Array.isArray(raw.reencontros)) {
-    for (const r of raw.reencontros.slice(0, 60)) {
+    for (const r of raw.reencontros.slice(-600)) {
       if (!isObj(r)) continue
       const tarefaId = str(r.tarefaId, 80)
       const npc = str(r.npc, 40)
@@ -482,7 +481,9 @@ export function normalizarProgressoTarefas(raw: unknown): ProgressoTarefas {
   }
   const missoesConcluidas = typeof raw.missoesConcluidas === 'number' && Number.isFinite(raw.missoesConcluidas) && raw.missoesConcluidas >= 0
     ? Math.min(Number.MAX_SAFE_INTEGER, Math.trunc(raw.missoesConcluidas)) : 0
-  return { v: 1, porId, reencontros, missoesConcluidas }
+  const progresso: ProgressoTarefas = { v: 1, porId, reencontros, missoesConcluidas }
+  encerrarJanelasEsgotadas(progresso)
+  return progresso
 }
 
 const ORDEM_FASE: Record<FaseTarefa, number> = { gancho: 0, mentor: 1, fazer: 2, fechamento: 3, reencontro: 4, concluida: 5 }
@@ -529,12 +530,12 @@ export function mesclarProgressoTarefas(a?: ProgressoTarefas, b?: ProgressoTaref
       ...(cumprido ? { cumprido: true, cumpridoEm: Math.max(prev.cumpridoEm ?? 0, r.cumpridoEm ?? 0) || undefined } : {}),
     })
   }
-  return {
-    v: 1,
-    porId,
-    reencontros: [...mapaRe.values()],
+  const progresso: ProgressoTarefas = {
+    v: 1, porId, reencontros: [...mapaRe.values()],
     missoesConcluidas: Math.max(pa.missoesConcluidas, pb.missoesConcluidas),
   }
+  encerrarJanelasEsgotadas(progresso)
+  return progresso
 }
 
 /** Normaliza qualquer instância de cidade (`strasbourg-tarefas.ts` ou molde futuro de `t1`/`t2`) para forma única. */
@@ -912,6 +913,14 @@ export function tarefasDaCidade(city: CityContent | null | undefined): Instancia
     .filter((t): t is InstanciaTarefa => t !== null)
 }
 
+/** As mesmas falas que o cartão do mentor pede ao catálogo de áudio offline. */
+export function falasMentorTarefas(city: CityContent): { line: Line; scene: string }[] {
+  return tarefasDaCidade(city).flatMap(t => t.expressoes.map(e => ({
+    line: { who: t.mentorNpc, de: e.fala.orig, pt: e.fala.pt },
+    scene: `tarefa:${t.id} mentor`,
+  })))
+}
+
 export function tarefaPorId(city: CityContent | null | undefined, id: string): InstanciaTarefa | null {
   return tarefasDaCidade(city).find(t => t.id === id) ?? null
 }
@@ -1012,27 +1021,41 @@ export function marcarApontarTarefa(
   return atual
 }
 
+function encerrarJanelasEsgotadas(progresso: ProgressoTarefas, agora?: number): void {
+  for (const estado of Object.values(progresso.porId)) {
+    const reencontros = progresso.reencontros.filter(r => r.tarefaId === estado.id)
+    if (estado.fase === 'concluida') {
+      // Um save antigo mesclado não pode reabrir uma tarefa já encerrada.
+      for (const r of reencontros) if (!r.cumprido) r.missoesRestantes = 0
+    } else if (estado.fase === 'reencontro' && !reencontros.some(r => !r.cumprido && r.missoesRestantes > 0)) {
+      estado.fase = 'concluida'
+      if (agora !== undefined) estado.atualizadaEm = agora
+    }
+  }
+}
+
+/** Conta uma missão real (roteirizada ou comunicativa); guarda a expiração para a mescla de saves. */
+export function avancarJanelaReencontros(progresso: ProgressoTarefas, agora: number, quantidade = 1): void {
+  for (const r of progresso.reencontros) {
+    if (!r.cumprido) r.missoesRestantes = Math.max(0, r.missoesRestantes - quantidade)
+  }
+  progresso.missoesConcluidas += quantidade
+  encerrarJanelasEsgotadas(progresso, agora)
+}
+
 export function marcarReencontroCumprido(
   progresso: ProgressoTarefas,
   tarefaId: string,
   npc: string,
   agora: number,
 ): boolean {
-  const alvo = progresso.reencontros.find(r => r.tarefaId === tarefaId && r.npc === npc && !r.cumprido)
+  const alvo = progresso.reencontros.find(r => r.tarefaId === tarefaId && r.npc === npc && !r.cumprido && r.missoesRestantes > 0)
   if (!alvo) return false
   alvo.cumprido = true
   alvo.cumpridoEm = agora
-  const todosFeitos = progresso.reencontros.filter(r => r.tarefaId === tarefaId).every(r => r.cumprido)
-  const estado = progresso.porId[tarefaId]
-  if (todosFeitos && estado && estado.fase === 'reencontro') {
-    estado.fase = 'concluida'
-    estado.atualizadaEm = agora
-  }
+  encerrarJanelasEsgotadas(progresso, agora)
   return true
 }
-
-const tokensSimples = (lang: string, s: string): string[] =>
-  normalizar(lang, s).split(/[^a-z0-9\u00c0-\u024f\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff]+/i).filter(Boolean)
 
 /** Adaptador do formato publicado pelas cidades ao motor único — não decide rota nem consequência. */
 export function instanciaParaMotor(inst: InstanciaTarefa): InstanciaMotor {
@@ -1070,7 +1093,7 @@ export function instanciaParaMotor(inst: InstanciaTarefa): InstanciaMotor {
     rotas, premios,
     expressoes: inst.expressoes.map(e => ({
       ...e.fala, papel: (ROTAS_TAREFA.includes(e.papel as RotaId) ? `pedido-${e.papel}` : e.papel === 'extra' ? 'apoio' : e.papel) as PapelExpressaoTarefa,
-      curriculo: e.itens, alvosLista: [],
+      curriculo: e.itens, alvosLista: [], ...(ROTAS_TAREFA.includes(e.papel as RotaId) ? { rota: e.papel as RotaId } : {}),
     })),
     alternativasValidas: inst.alternativasValidas.map(a => ({ ...a, intencao: a.intencao ?? 'troco',
       curriculo: a.curriculo ?? inst.expressoes.filter(e => e.papel === 'troco').flatMap(e => e.itens) })),
@@ -1193,11 +1216,12 @@ function montarExpressoesExtras(
   }
   if (instancia.conversaPosProblema) {
     const falaPos = posProblemaFala ?? ''
-    for (const alvo of instancia.conversaPosProblema.expressoesAlvo ?? []) {
+    for (const forma of instancia.conversaPosProblema.expressoesEsperadas) {
+      const alvo = typeof forma === 'string' ? forma : forma.orig
       const exprRef = instancia.expressoes.find(e => fraseCombina(instancia.lang, e.fala.orig, alvo))
       const usada = Boolean(falaPos && fraseCombina(instancia.lang, falaPos, alvo))
         || falasJogador.some(f => fraseCombina(instancia.lang, f, alvo))
-      adicionar(exprRef?.fala ?? { orig: alvo, rom: '', pt: '' }, 'pos-problema', usada)
+      adicionar(typeof forma === 'string' ? exprRef?.fala ?? { orig: alvo, rom: '', pt: '' } : forma, 'pos-problema', usada)
     }
     for (const esc of instancia.conversaPosProblema.escolhasGuiadas ?? []) {
       const usada = Boolean(falaPos && fraseCombina(instancia.lang, falaPos, esc.orig))
@@ -1462,6 +1486,7 @@ export function sanitizarTarefaTurno(raw: unknown): TarefaTurno | undefined {
     ...(etapaFazer ? { etapaFazer } : {}),
     ...(fechamentoEtapa ? { fechamentoEtapa } : {}),
     ...(raw.apontou === true ? { apontou: true } : {}),
+    ...(raw.semNotar === true ? { semNotar: true } : {}),
     ...(raw.encerrarFechamento === true ? { encerrarFechamento: true } : {}),
     ...(objetivo ? { objetivo } : {}),
     ...(expressoes?.length ? { expressoes } : {}),
@@ -1496,7 +1521,7 @@ export function prepararPedidoTarefa(ped: PedidoTurno, instancias: readonly Inst
   return { ...ped, nivel: inst.nivel, tarefa: {
     id: inst.id, modo, instancia: motor, progresso: progressoParaMotor(motor, salvo),
     apontou: (salvo.etapaFazer ?? 'pedido') === 'pedido' && !!t.apontou,
-    usouEscolha: t.usouEscolha, encerrarFechamento: t.encerrarFechamento,
+    usouEscolha: t.usouEscolha, semNotar: t.semNotar, encerrarFechamento: t.encerrarFechamento,
   } }
 }
 
@@ -1583,116 +1608,37 @@ export function validarInstanciaTarefa(raw: unknown, ctx: ContextoValidacaoTaref
   const rawObj = isObj(raw) ? raw : {}
   const rawNivel = str(rawObj.nivel, 10).toUpperCase()
   if (rawNivel && !(LEVELS as readonly string[]).includes(rawNivel)) er(`nível inválido: ${rawNivel}`)
-  if (!inst.objetivoObservavel) er('objetivoObservavel ausente')
-  if (!inst.gancho.situacao) er('gancho.situacao ausente')
-  if (!inst.gancho.fala.orig) er('gancho.fala.orig ausente')
+  // O formato legado só adapta os dados; a estrutura, as rotas, a matemática,
+  // os NPCs, os prêmios, as falas do obstáculo e os reencontros são validados uma única vez.
+  const motor = instanciaParaMotor(inst)
+  const rotas = Object.fromEntries(ROTAS_TAREFA.filter(r => inst.rotas[r]).map(r => [r, motor.rotas[r]])) as InstanciaMotor['rotas']
+  const premios = Object.fromEntries(QUALIDADES_TAREFA.filter(q => inst.premios[q]).map(q => [q, motor.premios[q]])) as InstanciaMotor['premios']
+  erros.push(...validarInstanciaMotor({ ...motor, rotas, premios }, {
+    cidade: ctx.city, fichas: ctx.fichas, curriculo: ctx.curriculo?.itens, listaAlvo: ctx.listaAlvo, rpg: ctx.rpg,
+  }, { formatoNormalizado: true }))
 
-  // NPCs válidos na cidade (fichas ou npcs da cidade)
-  const npcsCidade = new Set(ctx.city.npcs.map(n => n.id))
-  const temNpc = (id: string) => Boolean(id && (ctx.fichas?.[id] || npcsCidade.has(id)))
-  if (!temNpc(inst.ganchoNpc)) er(`ganchoNpc inválido ou ausente: ${inst.ganchoNpc || '(vazio)'}`)
-  if (!temNpc(inst.mentorNpc)) er(`mentorNpc inválido ou ausente: ${inst.mentorNpc || '(vazio)'}`)
-  if (!temNpc(inst.obstaculoNpc)) er(`obstaculoNpc inválido ou ausente: ${inst.obstaculoNpc || '(vazio)'}`)
-
-  // Expressões ensinadas pelo mentor: 6–10 e cobrindo as 3 rotas
-  if (inst.expressoes.length < 6 || inst.expressoes.length > 10) {
-    er(`mentor deve ensinar 6–10 expressões (tem ${inst.expressoes.length})`)
-  }
-  for (const papel of ROTAS_TAREFA) {
-    if (!inst.expressoes.some(e => e.papel === papel)) er(`falta expressão do mentor para rota ${papel}`)
-  }
-
-  // 3 rotas obrigatórias: completa, curta e mínima (com apontar)
+  // Contrato próprio do formato legado: formulário do Caderno e os papéis
+  // nas expressões são explícitos em vez de deduzidos do molde.
   for (const rid of ROTAS_TAREFA) {
+    if (!inst.expressoes.some(e => e.papel === rid)) er(`falta expressão do mentor para rota ${rid}`)
     const rota = inst.rotas[rid]
-    if (!rota || !rota.fala.orig) {
-      er(`rota obrigatória ausente: ${rid}`)
-      continue
-    }
-    if (!rota.fala.pt) er(`rota ${rid} sem tradução pt`)
-    if (!rota.fechamento.nativo.orig || !rota.fechamento.tambem.orig) {
+    if (rota && (!rota.fechamento.nativo.orig || !rota.fechamento.tambem.orig)) {
       er(`rota ${rid} sem fechamento completo (nativo / também)`)
-    } else if (rota.fechamento.nativo.orig === rota.fechamento.tambem.orig) {
+    } else if (rota && rota.fechamento.nativo.orig === rota.fechamento.tambem.orig) {
       er(`rota ${rid}: fechamento nativo e também são idênticos`)
     }
   }
-  if (inst.rotas.minima && !inst.rotas.minima.apontar) {
-    er('rota mínima deve declarar apontar: true')
-  }
 
-  // Prêmios por qualidade (3 níveis distintos)
-  for (const q of QUALIDADES_TAREFA) {
-    const p = inst.premios[q]
-    if (!p || !p.texto) er(`prêmio ausente para qualidade ${q}`)
-    if (p?.item && ctx.rpg && !ctx.rpg.items.some(i => i.id === p.item)) {
-      er(`item de prêmio inexistente no catálogo RPG: ${p.item}`)
-    }
-    if (p?.comenta && !temNpc(p.comenta)) {
-      er(`prêmio ${q} comenta com NPC inválido: ${p.comenta}`)
-    }
-  }
-  if (QUALIDADES_TAREFA.every(q => Boolean(inst.premios[q]))) {
-    const p = instanciaParaMotor(inst).premios
-    if (!premioSuperior(p.sozinho, p.comAjuda) || !premioSuperior(p.comAjuda, p.semNotar)) {
-      er('prêmios por qualidade devem obedecer sozinho > comAjuda > semNotar')
-    }
-  }
-
-  // Pedido / matemática do troco (quando presente)
-  if (inst.pedido) {
-    const soma = inst.pedido.linhas.reduce((s, l) => s + l.qtd * l.precoCentavos, 0)
-    if (soma !== inst.pedido.totalCentavos) er(`total do pedido ${soma} ≠ ${inst.pedido.totalCentavos}`)
-    if (inst.pedido.pagoCentavos - soma !== inst.pedido.trocoCertoCentavos) er('troco certo não fecha a conta')
-    if (typeof inst.pedido.trocoErradoCentavos === 'number' && inst.pedido.trocoErradoCentavos >= inst.pedido.trocoCertoCentavos) {
-      er('troco errado deve ser menor que o troco certo')
-    }
-  }
-
-  // Reencontro obrigatório (Fase 5)
-  if (inst.reencontro.length < 2) {
-    er('reencontro ausente ou insuficiente (Fase 5: pelo menos dois outros moradores)')
-  } else {
-    const npcsRe = new Set<string>()
-    for (const r of inst.reencontro) {
-      if (r.npc === inst.obstaculoNpc) er('reencontro deve ocorrer com outro morador, não o obstáculo')
-      if (!temNpc(r.npc)) er(`reencontro com NPC inválido: ${r.npc}`)
-      if (npcsRe.has(r.npc)) er(`reencontro repete NPC: ${r.npc}`)
-      npcsRe.add(r.npc)
-      if (!r.situacao) er(`reencontro ${r.npc} sem situacao`)
-      if (!r.fala.orig) er(`reencontro ${r.npc} sem fala`)
-    }
-  }
-
-  for (const [campo, fala] of [
-    ['gancho', inst.gancho.fala], ['fazer', inst.fazer?.fala],
-    ...Object.entries(inst.falasObstaculo ?? {}),
-    ...QUALIDADES_TAREFA.map(q => [`premio:${q}`, inst.premios[q]?.fala] as const),
-    ...inst.reencontro.map(r => [`reencontro:${r.npc}`, r.fala] as const),
-  ] as readonly (readonly [string, Fala | undefined])[]) {
-    if (temPalavraErrado(fala)) er(`${campo}: morador nunca diz "errado"`)
-  }
-
-  // Currículo (quando a cidade tem currículo)
+  // Não basta declarar o id: a forma deve aparecer na fala real.
   if (ctx.curriculo) {
-    const ids = new Set(ctx.curriculo.itens.map(i => i.id))
-    if (!inst.can.length) er('can ausente (norte pedagógico obrigatório)')
-    for (const cid of inst.can) {
-      if (!ids.has(cid)) er(`can inexistente no currículo: ${cid}`)
-    }
     for (const e of inst.expressoes) {
       for (const iid of e.itens) {
-        if (!ids.has(iid)) er(`item de currículo inexistente em expressão (${e.papel}): ${iid}`)
-        else if (!acharItens(inst.lang, ctx.curriculo.itens, e.fala.orig).includes(iid)) {
-          er(`expressão "${e.fala.orig}" não casa o item ${iid}`)
-        }
+        if (!acharItens(inst.lang, ctx.curriculo.itens, e.fala.orig).includes(iid)) er(`expressão "${e.fala.orig}" não casa o item ${iid}`)
       }
     }
     for (const r of inst.reencontro) {
-      if (r.expressao) {
-        if (!ids.has(r.expressao)) er(`item de reencontro inexistente no currículo: ${r.expressao}`)
-        else if (!acharItens(inst.lang, ctx.curriculo.itens, r.fala.orig).includes(r.expressao)) {
-          er(`reencontro de ${r.npc} ("${r.fala.orig}") não devolve ${r.expressao}`)
-        }
+      if (r.expressao && !acharItens(inst.lang, ctx.curriculo.itens, r.fala.orig).includes(r.expressao)) {
+        er(`reencontro de ${r.npc} ("${r.fala.orig}") não devolve ${r.expressao}`)
       }
     }
   }

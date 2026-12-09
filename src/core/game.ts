@@ -44,7 +44,7 @@ import {
   type InteriorHistory, type InteriorSession, type SavedCityInteriors,
 } from './interiores.ts'
 import {
-  normalizarProgressoTarefas, temProgressoTarefas, type ProgressoTarefas,
+  avancarJanelaReencontros, normalizarProgressoTarefas, temProgressoTarefas, type ProgressoTarefas,
 } from './conversa/tarefa-estado.ts'
 export type { ProgressoTarefas } from './conversa/tarefa-estado.ts'
 export { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
@@ -882,7 +882,22 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     return
   }
   s.purchaseError = null
+  const storyletsAntes = s.completedStorylets.length
+  const flagsAntes = s.tarefas ? new Set(s.flags) : null
+  const capitulo = flagsAntes && s.talking ? g.city.npcs.find(n => n.id === s.talking) : undefined
+  const doneCapitulo = capitulo ? capituloAtual(s, capitulo)?.done : undefined
+  const interacao = activeInterior(g)?.npcs.find(n => n.id === s.talking)?.interaction
+  const doneInterior = interacao?.kind === 'dialog' ? interacao.doneFlag : undefined
   try { escolher(g, choice, ownWords, input) } finally {
+    if (s.tarefas && flagsAntes) {
+      const concluiuFlag = [doneCapitulo, doneInterior, ...(g.city.spots ?? []).map(p => p.doneFlag)]
+        .some(f => f && !flagsAntes.has(f) && s.flags.includes(f))
+      const concluidas = Math.max(s.completedStorylets.length - storyletsAntes, concluiuFlag ? 1 : 0)
+      if (concluidas > 0) {
+        avancarJanelaReencontros(s.tarefas, s.clockBase + s.t * 1000, concluidas)
+        s.memoryRevision++
+      }
+    }
     conferirElosEMedalhas(g)
   }
 }
@@ -1630,7 +1645,14 @@ export function step(g: Game, dt: number) {
   // fica parado (retoma do mesmo ponto).
   const pausado = interlocutor(s)
   if (pausado) { const p = s.npcPausa ??= {}; p[pausado] = (p[pausado] ?? 0) + dt }
+  const storyletsAntes = s.completedStorylets.length
+  const missoesAntes = s.tarefas?.missoesConcluidas ?? 0
   passo(g, dt, interior, navMap)
+  const novas = s.completedStorylets.length - storyletsAntes
+  if (s.tarefas && novas > 0 && s.tarefas.missoesConcluidas === missoesAntes) {
+    avancarJanelaReencontros(s.tarefas, s.clockBase + s.t * 1000, novas)
+    s.memoryRevision++
+  }
 }
 
 function passo(g: Game, dt: number, interior: ReturnType<typeof activeInterior>, navMap: MapData) {
