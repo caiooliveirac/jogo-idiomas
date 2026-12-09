@@ -155,3 +155,15 @@ npm run zonas -- --base origin/main --zona cidade:dublin — exit 1
     motor: server/vozes-catalogo.ts, server/vozes.ts
   Exceção indispensável à correção; integrar esse commit pelo motor ou
   substituir pelo cadastro equivalente de t2. Não alterar a regra de zonas.
+
+Rodada de sincronização com t2 (0b33e0bc):
+- Merge em andamento recebido com conflitos em server/vozes.ts e server/vozes-catalogo.ts.
+- Preservado o cadastro de Eoin de t2 (John - Irish Man), incluindo o teste de catálogo; removida a duplicação automática da ficha. Ambos os arquivos são idênticos à base integrada.
+- git diff --cached --check: exit 0; nenhum arquivo não mesclado.
+- npm run check && npm run build: exit 0.
+  Test Files  294 passed (294)
+  Tests  5042 passed | 1 expected fail | 1 skipped (5044)
+  Duration  822.91s
+  Matriz e listas-alvo em dia; validações restantes e builds cliente/servidor concluídas.
+- Merge local: 0194df52.
+- npm run zonas -- --base HEAD^2 --zona cidade:dublin: exit 0, 9 arquivos (diff contra a base da missão integrada).
