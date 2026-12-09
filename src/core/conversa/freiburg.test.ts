@@ -347,10 +347,10 @@ describe('Freiburg: gatilho não engole a história', () => {
   const temFicha = (id: string) => Boolean(F[id])
   it('Kyoto (nó único) segue virando conversa livre; os 7 moradores de Freiburg (capítulos ou atividade) não', () => {
     const g = novo()
-    for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(false)
+    for (const id of Object.keys(F)) expect(substituiCena(g, id, Boolean(F[id].cenaPrimeiro)), id).toBe(false)
     expect(substituiCena(g, 'lena')).toBe(false)
     const k = world.cities.kyoto!.content
-    expect(k.npcs.filter(n => FICHAS.kyoto[n.id]).every(n => !n.capitulos?.length)).toBe(true)
+    expect(k.npcs.filter(n => FICHAS.kyoto[n.id] && !FICHAS.kyoto[n.id]?.cenaPrimeiro).every(n => !n.capitulos?.length)).toBe(true)
   })
   it('#675: Lena (atividade do barquinho) nunca é engolida durante a missão; conversa livre só abre após concluir', () => {
     const g = novo()

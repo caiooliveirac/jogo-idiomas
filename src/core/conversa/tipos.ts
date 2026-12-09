@@ -46,8 +46,12 @@ export interface Ficha {
   oportunidades?: Oportunidade[]
   /** Falas de reserva quando a API não responde (conversa local). */
   local: FalasLocais
-  /** Montada pelo motor a partir das cenas (ficha-derivada.ts), não escrita à mão: a cena roteirizada vem sempre primeiro. */
+  /** Montada pelo motor a partir das cenas (ficha-derivada.ts), não escrita à mão. */
   derivada?: boolean
+  /** Quando true, a cena roteirizada vem sempre primeiro; sem cena pendente, a conversa livre entra por convite. */
+  cenaPrimeiro?: boolean
+  /** Gênero gramatical do morador (para escolha de voz e concordância quando não óbvio pelo nome). */
+  genero?: 'f' | 'm'
 }
 
 export interface FalasLocais {
