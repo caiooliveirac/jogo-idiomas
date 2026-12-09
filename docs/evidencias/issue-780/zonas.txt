@@ -1,0 +1,9 @@
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:cairo
+
+fora da zona cidade:cairo:
+  comum: public/modelos/CREDITOS.md, public/modelos/interior/ahwa_bandeja.glb, public/modelos/interior/ahwa_cadeiras.glb, public/modelos/interior/ahwa_mesa.glb, public/modelos/interior/ahwa_quadro.glb
+  motor: src/core/interiores.test.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+EXIT_CODE=1

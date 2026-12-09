@@ -926,7 +926,7 @@ const strasbourgBase: CityContent = {
   },
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
   npcs: [{
-    id: 'roux', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.preferencias'], who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
+    id: 'roux', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.preferencias', 'fr.lex.croissant', 'fr.lex.pain', 'fr.lex.café', 'fr.lex.four'], who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
     role: 'Padeira (Boulangerie Roux)',
     summary: 'Atende na praça da catedral com croissants quentinhos e conversas em francês.',
     storyletIds: ['roux-encontro', 'roux-retorno'],
@@ -991,14 +991,14 @@ const strasbourgBase: CityContent = {
     ] },
   // strasbourg-praca.ts: moradores sempre presentes (sem `pista:strassburg`), para quem entra direto em Strasbourg.
   // O 1º encontro abre a qualquer hora; capítulos e ritual só de dia, como Roux e Henri (a seta não fica presa neles à noite).
-  { id: 'lucie', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.comprar-alimentos'], who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', opcional: true, at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, modelo: 'player_f', capitulos: [
+  { id: 'lucie', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.comprar-alimentos', 'fr.lex.tarte-flambée', 'fr.lex.jus-de-pomme', 'fr.lex.dîner', 'fr.lex.table'], who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', opcional: true, at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, modelo: 'player_f', capitulos: [
     { node: 'lucie_repas', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:repas', outroDia: true },
     { node: 'lucie_famille', if: ['lucie:repas', '!periodo:noite'], done: 'lucie:famille', outroDia: true },
     { node: 'lucie_roux', if: ['lucie:famille', '!periodo:noite'], done: 'lucie:roux', outroDia: true },
     { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie', '!periodo:noite'], done: 'lucie:merci' },
     { node: 'lucie_dia', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:dia', diario: true },
   ] },
-  { id: 'bastien', curriculo: ['fr.can.cumprimentar', 'fr.can.localizar', 'fr.can.marcar-encontro', 'fr.can.horas'], who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', opcional: true, at: { x: -5, z: -18 }, color: '#4b5d3a', modelo: 'base_m', capitulos: [
+  { id: 'bastien', curriculo: ['fr.can.cumprimentar', 'fr.can.localizar', 'fr.can.marcar-encontro', 'fr.can.horas', 'fr.lex.horloge', 'fr.lex.tram', 'fr.lex.cathédrale', 'fr.lex.apôtres'], who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', opcional: true, at: { x: -5, z: -18 }, color: '#4b5d3a', modelo: 'base_m', capitulos: [
     { node: 'bastien_quartiers', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:quartiers', outroDia: true },
     { node: 'bastien_ecole', if: ['bastien:quartiers', '!periodo:noite'], done: 'bastien:ecole', outroDia: true },
     { node: 'bastien_frontiere', if: ['bastien:ecole', '!periodo:noite'], done: 'bastien:frontiere', outroDia: true },
