@@ -1,6 +1,6 @@
 // Missão "O lanche de Xi'an" (fio `liangpi` do caderno; issue #832). Gancho: depois de comer 羊肉泡馍 na loja
 // do Lǎo Mǎ (`laoma:paomo`), o herói encontra a Sū Jìng (sujing_kuaidi) na 莲湖路 levando 肉夹馍 e 凉皮 da
-// barraca do Lǎo Bái — o herói pede com classificador e demonstrativo (`我要一个肉夹馍，一个凉皮`, `这个`/`那个`,
+// barraca do Lǎo Bái — o herói pede com classificador e demonstrativo (`我要一个肉夹馍，一碗凉皮`, `这个`/`那个`,
 // Lições 3 e 4); na praça da Torre do Tambor (鼓楼), o Lǎo Zhōu (laozhou_gulou), sem celular (`我没有手机`),
 // aponta a Torre do Sino (`钟楼在对面`), comenta o frio (`太冷了`) e o `皮影` de `牛皮` cortado com `刻刀` pela
 // Yáng Āyí; na 北广济街, a Fāng Lì (fangli_shouji) fecha a conta pelo Lǎo Zhōu e o herói agradece e pede `买单`.
@@ -59,6 +59,8 @@ function cenas(n: Level): Dialog {
       { // errada: confunde os dois vizinhos e acha que o Lǎo Bái faz 羊肉泡馍 (sem sobrepor palavras-chave da certa)
         de: por('老白卖羊肉泡馍吗？', '老白也做羊肉泡馍吗？', '老白在店里也做羊肉泡馍吧？'),
         pt: por('«Lǎo Bái mài yángròu pàomó ma?» O Lǎo Bái vende paomo de carneiro?', 'O Lǎo Bái também faz paomo de carneiro?', 'O Lǎo Bái também faz paomo de carneiro na barraca dele, né?'), ok: false,
+        // Recusas próximas: precedem o fuzzy match e não concluem a etapa.
+        producoes: ['我不要肉夹馍和凉皮', '我要羊肉泡馍，不要凉皮'],
         reply: [
           diz('sujing', {
             A1: ['不是！老马做羊肉泡馍！你说：', '«Bú shì! Lǎo Mǎ zuò yángròu pàomó! Nǐ shuō:» Não! O Lǎo Mǎ faz paomo de carneiro! Diga:'],
@@ -66,8 +68,8 @@ function cenas(n: Level): Dialog {
             B1: ['哈哈，可别搞错了！羊肉泡馍是老马做的，老白卖的是肉夹馍和凉皮！', 'Haha, não confunda! Quem faz paomo de carneiro é o Lǎo Mǎ; o que o Lǎo Bái vende é ròujiāmó e liángpí!'],
           }),
           diz('sujing', {
-            A1: ['我要一个肉夹馍，一个凉皮。', '«Wǒ yào yí gè ròujiāmó, yí gè liángpí.» Quero um ròujiāmó e um liángpí.'],
-            A2: ['你说：我要这个肉夹馍，再来一个凉皮。', 'Diga: quero este ròujiāmó, e mais um liángpí.'],
+            A1: ['我要一个肉夹馍，一碗凉皮。', '«Wǒ yào yí gè ròujiāmó, yì wǎn liángpí.» Quero um ròujiāmó e uma tigela de liángpí.'],
+            A2: ['你说：我要这个肉夹馍，再来一碗凉皮。', 'Diga: quero este ròujiāmó, e mais uma tigela de liángpí.'],
             B1: ['你说：我要一个肉夹馍，还要那个凉皮！', 'Diga: quero um ròujiāmó, e quero aquele liángpí também!'],
           }),
         ],
@@ -91,12 +93,12 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: pedir comida de Xi'an com classificador e demonstrativo; manda ao Lǎo Zhōu na Torre do Tambor
-        de: por('我要一个肉夹馍，一个凉皮。', '我要这个肉夹馍，再来一个凉皮。', '我要一个肉夹馍，还要那个凉皮！'),
-        pt: por('«Wǒ yào yí gè ròujiāmó, yí gè liángpí.» Quero um ròujiāmó e um liángpí.', 'Quero este ròujiāmó e mais um liángpí.', 'Quero um ròujiāmó e quero aquele liángpí também!'), ok: true,
+        de: por('我要一个肉夹馍，一碗凉皮。', '我要这个肉夹馍，再来一碗凉皮。', '我要一个肉夹馍，还要那个凉皮！'),
+        pt: por('«Wǒ yào yí gè ròujiāmó, yì wǎn liángpí.» Quero um ròujiāmó e uma tigela de liángpí.', 'Quero este ròujiāmó e mais uma tigela de liángpí.', 'Quero um ròujiāmó e quero aquele liángpí também!'), ok: true,
         producoes: por(
-          ['来一个肉夹馍，一个凉皮。', '我要肉夹馍和凉皮，各一个。', '我要这个肉夹馍和那个凉皮。'],
-          ['来一个肉夹馍，再来一个凉皮。', '我要一个肉夹馍和一个凉皮。', '我要这个肉夹馍，还要那个凉皮。'],
-          ['来一个肉夹馍，还要那个凉皮！', '我要这个肉夹馍，再来一个凉皮！', '请给我一个肉夹馍，还要一个凉皮！'],
+          ['来一个肉夹馍，一碗凉皮。', '我要肉夹馍一个，凉皮一碗。', '我要这个肉夹馍和那个凉皮。'],
+          ['来一个肉夹馍，再来一碗凉皮。', '我要一个肉夹馍和一碗凉皮。', '我要这个肉夹馍，还要那个凉皮。'],
+          ['来一个肉夹馍，还要那个凉皮！', '我要这个肉夹馍，再来一碗凉皮！', '请给我一个肉夹馍，还要一碗凉皮！'],
         ),
         set: ['liangpi:sujing'], reward: { xp: 10, friend: 'Sū Jìng', stat: { cultura: 1 } }, rewardOnce: 'liangpi:sujing:xp', effect: 'fechar',
         reply: [
@@ -156,6 +158,7 @@ function cenas(n: Level): Dialog {
       { // errada: manda o Lǎo Zhōu usar o celular (ele NÃO tem celular!) — sem sobrepor palavras-chave da certa
         de: por('老周，你用手机扫码吧！', '老周，用你的手机扫码吧！', '老周，你自己拿手机扫码买单吧！'),
         pt: por('«Lǎo Zhōu, nǐ yòng shǒujī sǎo mǎ ba!» Lǎo Zhōu, pague escaneando com o celular!', 'Lǎo Zhōu, escaneie o QR com o seu celular!', 'Lǎo Zhōu, pegue seu próprio celular e pague por QR!'), ok: false,
+        producoes: ['今天不冷，钟楼不在对面', '钟楼不在对面，今天很热'],
         reply: [
           diz('laozhou', {
             A1: ['哈哈，我没有手机！你说：', '«Hāhā, wǒ méiyǒu shǒujī! Nǐ shuō:» Haha, eu não tenho celular! Diga:'],
@@ -192,7 +195,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Jīntiān tài lěng le! Zhōnglóu zài duìmiàn.» Hoje está frio demais! A Torre do Sino fica em frente.', 'Hoje está frio demais, a Torre do Tambor é muito grande e a Torre do Sino fica bem em frente!', 'Está frio demais embaixo da Torre do Tambor, a Torre do Sino fica bem em frente; tome logo seu chá quente!'), ok: true,
         producoes: por(
           ['鼓楼很大，钟楼在对面，今天太冷了！', '钟楼就在鼓楼对面，今天太冷了！', '今天风太大了，钟楼在对面！'],
-          ['鼓楼很大，今天太冷了，钟楼在对面！', '钟楼就在对面，今天太冷了！', '今天太冷了，鼓楼很大，钟楼在前面。'],
+          ['鼓楼很大，今天太冷了，钟楼在对面！', '钟楼就在对面，今天太冷了！', '今天太冷了，鼓楼很大，钟楼在对面。'],
           ['今天鼓楼下面太冷了，钟楼在对面，多喝热茶吧！', '钟楼就在对面，今天太冷了，你多喝热茶！', '鼓楼下面太冷了，钟楼在对面，快喝热茶吧！'],
         ),
         set: ['liangpi:laozhou'], reward: { xp: 10, friend: 'Lǎo Zhōu', stat: { cultura: 1 } }, rewardOnce: 'liangpi:laozhou:xp', effect: 'fechar',
@@ -248,6 +251,7 @@ function cenas(n: Level): Dialog {
       { // errada: recusa pagar dizendo que está caro demais (reusa 太贵了 e não sobrepõe 对不起/请/买单/谢谢)
         de: por('太贵了，我不买了！', '二十块太贵了，我不买了！', '二十块太贵了，今天我不买了！'),
         pt: por('«Tài guì le, wǒ bù mǎi le!» Está caro demais, não vou comprar!', 'Vinte yuan é caro demais, não vou comprar!', 'Vinte yuan é caro demais, hoje não vou comprar!'), ok: false,
+        producoes: ['对不起，我不买单，谢谢', '今天不买单，我没有钱'],
         reply: [
           diz('fangli', {
             A1: ['太贵了吗？哈哈，不贵！', '«Tài guì le ma? Hāhā, bú guì!» Caro demais? Haha, não é caro!'],
@@ -306,7 +310,7 @@ export const LIANGPI: Record<Level, Dialog> = { A1: cenas('A1'), A2: cenas('A2')
 export const FIO_LIANGPI: Fio = {
   id: 'liangpi', titulo: "O lanche de Xi'an", abre: 'laoma:paomo',
   etapas: [
-    { feito: 'liangpi:sujing', objetivo: 'Peça um ròujiāmó e um liángpí com a Sū Jìng para levar ao Lǎo Zhōu', onde: 'Sū Jìng, na 莲湖路, atrás do largo norte da Torre do Tambor' },
+    { feito: 'liangpi:sujing', objetivo: 'Peça um ròujiāmó e uma tigela de liángpí com a Sū Jìng para levar ao Lǎo Zhōu', onde: 'Sū Jìng, na 莲湖路, atrás do largo norte da Torre do Tambor' },
     { feito: 'liangpi:laozhou', objetivo: 'Entregue o lanche ao Lǎo Zhōu na Torre do Tambor e comente o frio e a Torre do Sino', onde: 'praça da Torre do Tambor (鼓楼), onde o Lǎo Zhōu fica de manhã' },
     { feito: 'liangpi:fangli', objetivo: 'Acerte a conta pelo celular com a Fāng Lì e agradeça com educação', onde: 'banca de conserto da Fāng Lì, na 北广济街' },
   ],

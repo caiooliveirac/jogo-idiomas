@@ -29,13 +29,13 @@ function cenas(n: Level): Dialog {
         B1: ['你好！我叫阿强，刚听小云说北院门来了个新朋友！', 'Olá! Eu me chamo Ā Qiáng; acabei de ouvir da Xiǎo Yún que chegou um(a) amigo(a) novo(a) na Beiyuanmen!'],
       }),
       diz('aqiang', {
-        A1: ['你叫什么名字？你是哪国人？', '«Nǐ jiào shénme míngzi? Nǐ shì nǎ guó rén?» Como você se chama? De que país você é?'],
-        A2: ['你叫什么名字？你是从哪儿来的？', 'Como você se chama? De onde você vem?'],
-        B1: ['你叫什么名字，是从哪儿来西安玩的？', 'Como você se chama e de onde veio visitar Xi\'an?'],
+        A1: ['你是哪国人？', '«Nǐ shì nǎ guó rén?» De que país você é?'],
+        A2: ['你是从哪儿来的？', 'De onde você vem?'],
+        B1: ['你是从哪儿来西安玩的？', 'De onde você veio visitar Xi\'an?'],
       }),
       diz('aqiang', {
         A1: ['化觉巷有清真寺，很美！', '«Huàjuéxiàng yǒu qīngzhēnsì, hěn měi!» Na Huajuexiang tem a mesquita, é muito bonita!'],
-        A2: ['化觉巷和大皮院都有清真寺，就在药店旁边！', 'Tanto na Huajuexiang quanto no Dapiyuan tem mesquita, bem ao lado da farmácia!'],
+        A2: ['化觉巷有清真寺，大皮院也有，在药店旁边！', 'Na Huajuexiang tem uma mesquita; no Dapiyuan também tem uma, ao lado da farmácia!'],
         B1: ['化觉巷和大皮院都有老清真寺，大皮院清真寺在何姐药店旁边，对面也很大！', 'Tanto na Huajuexiang quanto no Dapiyuan há mesquitas antigas; a do Dapiyuan fica ao lado da farmácia da Hé Jiě, e em frente é bem amplo!'],
       }),
       // eco do fio `liangpi` (flag de fio)
@@ -55,6 +55,8 @@ function cenas(n: Level): Dialog {
       { // errada: diz que não conhece a Xiǎo Yún e vai dormir (sem sobrepor 我是巴西人 / 清真寺 / 怎么走)
         de: por('我不认识小云，我要睡觉。', '我不认识小云，我现在要回家睡觉。', '我不认识小云，今天太累了，我要睡觉。'),
         pt: por('«Wǒ bú rènshi Xiǎo Yún, wǒ yào shuìjiào.» Eu não conheço a Xiǎo Yún, eu quero dormir.', 'Eu não conheço a Xiǎo Yún, agora quero ir para casa dormir.', 'Eu não conheço a Xiǎo Yún; estou cansado demais hoje, quero dormir.'), ok: false,
+        // Recusas/confusões próximas: reconhecidas como erro antes do fuzzy match.
+        producoes: ['我不是巴西人，不去清真寺', '我是巴西人，我要去西安站'],
         reply: [
           diz('aqiang', {
             A1: ['哈哈，小云说你是她的朋友！', '«Hāhā, Xiǎo Yún shuō nǐ shì tā de péngyou!» Haha, a Xiǎo Yún disse que você é amigo(a) dela!'],
@@ -133,7 +135,7 @@ function cenas(n: Level): Dialog {
       // eco do fio `liangpi` (flag de fio)
       diz('hejie', {
         A1: ['老周吃了肉夹馍？真好！', '«Lǎo Zhōu chī le ròujiāmó? Zhēn hǎo!» O Lǎo Zhōu comeu ròujiāmó? Que bom!'],
-        A2: ['老周吃了肉夹馍和热茶？这样就不冷了！', 'O Lǎo Zhōu comeu ròujiāmó e tomou chá quente? Assim não passa frio!'],
+        A2: ['老周吃了肉夹馍，也喝热茶？这样就不冷了！', 'O Lǎo Zhōu comeu ròujiāmó e tomou chá quente? Assim não passa frio!'],
         B1: ['听说你给老周送了肉夹馍？他喝热茶、吃热的，今天一定很舒服！', 'Ouvi dizer que você levou ròujiāmó para o Lǎo Zhōu? Comendo quentinho com chá quente, hoje ele deve estar ótimo!'],
       }, 'liangpi:laozhou'),
       // eco do fio `bangmang` (flag de fio)
@@ -141,12 +143,13 @@ function cenas(n: Level): Dialog {
         A1: ['我有新手机了！谢谢！', '«Wǒ yǒu xīn shǒujī le! Xièxie!» Já tenho celular novo! Obrigada!'],
         A2: ['上次方丽帮我选的新手机真好用，谢谢你们！', 'O celular novo que a Fāng Lì me ajudou a escolher da outra vez é ótimo, obrigada!'],
         B1: ['感谢上次你和方丽帮我买了新手机，现在药店联系老朋友方便多了！', 'Obrigada por você e a Fāng Lì me ajudarem a comprar o celular novo; agora falo muito mais fácil com os velhos amigos!'],
-      }, 'bangmang:hejie'),
+      }, 'bangmang:sujing'),
     ],
     choices: [
       { // errada: pede um tambor grande na farmácia (sem sobrepor 我头疼 / 药店 / 热水 / 清真寺)
         de: por('我要买一个大鼓！', '我想在这里买一个大鼓！', '何姐，我想买一个大鼓带回家！'),
         pt: por('«Wǒ yào mǎi yí gè dàgǔ!» Eu quero comprar um tambor grande!', 'Eu quero comprar um tambor grande aqui!', 'Hé Jiě, quero comprar um tambor grande para levar para casa!'), ok: false,
+        producoes: ['我不头疼，不要热水', '我肚子疼，不要热水'],
         reply: [
           diz('hejie', {
             A1: ['哈哈，这里是药店，没有大鼓！', '«Hāhā, zhèlǐ shì yàodiàn, méiyǒu dàgǔ!» Haha, aqui é uma farmácia, não tem tambor grande!'],
@@ -191,7 +194,7 @@ function cenas(n: Level): Dialog {
           diz('hejie', {
             A1: ['有！给你热水！多喝热水！', '«Yǒu! Gěi nǐ rèshuǐ! Duō hē rèshuǐ!» Tem! Toma água quente! Beba muita água quente!'],
             A2: ['有！快喝热水！以后去西安站找刘师傅！', 'Tem! Beba logo água quente! Depois vá falar com o Liú Shīfu na Estação de Xi\'an!'],
-            B1: ['当然有！多喝热水，头就不疼了。看完清真寺去西安站找刘师傅，问问坐地铁怎么方便！', 'Claro que tem! Beba bastante água quente que a dor passa. Depois da mesquita, passe na Estação de Xi\'an falar com o Liú Shīfu sobre o metrô!'],
+            B1: ['当然有！多喝热水，休息一下。你去西安站找刘师傅，问问坐地铁怎么方便！', 'Claro que tem! Beba água quente e descanse um pouco. Passe na Estação de Xi\'an falar com o Liú Shīfu sobre o metrô!'],
           }),
           diz('hejie', {
             A1: ['你去西安站找刘师傅！', '«Nǐ qù Xī\'ān Zhàn zhǎo Liú Shīfu!» Vá procurar o Liú Shīfu na Estação de Xi\'an!'],
@@ -239,6 +242,7 @@ function cenas(n: Level): Dialog {
       { // errada: pede comida de rua ao taxista (sem sobrepor 师傅 / 去清真寺 / 地铁 / 几号线 / 谢谢)
         de: por('我要买肉夹馍和凉皮！', '我要在这里买肉夹馍和凉皮！', '我要买两个肉夹馍和凉皮带走！'),
         pt: por('«Wǒ yào mǎi ròujiāmó hé liángpí!» Eu quero comprar ròujiāmó e liángpí!', 'Eu quero comprar ròujiāmó e liángpí aqui!', 'Eu quero comprar dois ròujiāmó e liángpí para levar!'), ok: false,
+        producoes: ['师傅，我不去清真寺，不坐地铁', '师傅，去西安站坐地铁几号线'],
         reply: [
           diz('liushifu', {
             A1: ['哈哈，我开车，不卖吃的！你说：', '«Hāhā, wǒ kāi chē, bú mài chī de! Nǐ shuō:» Haha, eu dirijo, não vendo comida! Diga:'],
@@ -248,7 +252,7 @@ function cenas(n: Level): Dialog {
           diz('liushifu', {
             A1: ['师傅，去清真寺坐地铁几号线？谢谢！', '«Shīfu, qù qīngzhēnsì zuò dìtiě jǐ hào xiàn? Xièxie!» Motorista, para ir à mesquita pego qual linha de metrô? Obrigado!'],
             A2: ['你说：师傅，请问去清真寺怎么坐地铁？几号线？谢谢！', 'Diga: motorista, por favor, como vou de metrô até a mesquita? Qual linha? Obrigado!'],
-            B1: ['你说：师傅，请问去清真寺怎么坐地铁几号线？谢谢你！', 'Diga: motorista, por favor, qual linha de metrô pego para ir à mesquita? Obrigado!'],
+            B1: ['你说：师傅，请问去清真寺坐地铁几号线比较方便？谢谢你！', 'Diga: motorista, por favor, qual linha de metrô pego para ir à mesquita? Obrigado!'],
           }),
         ],
       },
@@ -271,18 +275,18 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: perguntar linha de metrô (师傅，去… / 地铁 / 几号线 / 怎么) + 谢谢; fecha o fio `qingzhensi` (20 XP)
-        de: por('师傅，去清真寺坐地铁几号线？谢谢！', '师傅，请问去清真寺怎么坐地铁？几号线？谢谢！', '师傅，请问去清真寺怎么坐地铁几号线？谢谢你！'),
+        de: por('师傅，去清真寺坐地铁几号线？谢谢！', '师傅，请问去清真寺怎么坐地铁？几号线？谢谢！', '师傅，请问去清真寺坐地铁几号线比较方便？谢谢你！'),
         pt: por('«Shīfu, qù qīngzhēnsì zuò dìtiě jǐ hào xiàn? Xièxie!» Motorista, para ir à mesquita pego qual linha de metrô? Obrigado!', 'Motorista, por favor, como vou de metrô até a mesquita? Qual linha? Obrigado!', 'Motorista, por favor, qual linha de metrô pego para ir à mesquita? Obrigado!'), ok: true,
         producoes: por(
-          ['师傅，去清真寺坐几号线地铁？谢谢！', '请问师傅，去清真寺坐地铁几号线？', '去清真寺坐地铁几号线？谢谢师傅！'],
-          ['师傅，去清真寺怎么坐地铁？谢谢！', '请问去清真寺坐地铁几号线？谢谢师傅！', '师傅，去清真寺坐几号线地铁？谢谢你！'],
+          ['请问，坐地铁去清真寺是几号线？', '请问师傅，去清真寺坐地铁几号线？', '去清真寺坐地铁几号线？谢谢师傅！'],
+          ['师傅，去清真寺怎么坐地铁？谢谢！', '请问去清真寺坐地铁几号线？谢谢师傅！', '师傅，去清真寺坐地铁几号线？谢谢你！'],
           ['师傅，请问去清真寺坐地铁几号线？谢谢！', '请问去清真寺怎么坐地铁，几号线？谢谢师傅！', '师傅，去清真寺怎么坐地铁？几号线？谢谢你！'],
         ),
         set: ['qingzhensi:liushifu'], reward: { xp: 20, friend: 'Liú Shīfu', stat: { cultura: 1 } }, rewardOnce: 'qingzhensi:liushifu:xp', effect: 'fechar',
         reply: [diz('liushifu', {
-          A1: ['不客气！坐地铁四号线，多喝热水！', '«Bú kèqi! Zuò dìtiě sì hào xiàn, duō hē rèshuǐ!» De nada! Pegue a linha 4 do metrô e beba muita água quente!'],
-          A2: ['不客气！去清真寺坐地铁四号线最快，多喝热水！', 'De nada! Para a mesquita a linha 4 do metrô é a mais rápida; beba muita água quente!'],
-          B1: ['不客气！去清真寺坐地铁四号线最方便，下车一直往前走就到北院门，记得多喝热水！', 'De nada! Para a mesquita a linha 4 do metrô é a mais prática; desça e siga sempre em frente até a Beiyuanmen, e lembre de beber muita água quente!'],
+          A1: ['不客气！坐四号线，再坐六号线！', '«Bú kèqi! Zuò sì hào xiàn, zài zuò liù hào xiàn!» De nada! Pegue a linha 4 e depois a linha 6!'],
+          A2: ['不客气！坐地铁四号线，在大差市换六号线！', 'De nada! Pegue a linha 4 do metrô e troque para a linha 6 em Dachaishi!'],
+          B1: ['不客气！坐四号线到大差市，换六号线，在广济街下车，走路去清真寺！', 'De nada! Pegue a linha 4 até Dachaishi, troque para a linha 6, desça em Guangjijie e caminhe até a mesquita!'],
         })],
       },
     ],
