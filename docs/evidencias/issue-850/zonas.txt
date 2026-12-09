@@ -1,0 +1,7 @@
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:strasbourg
+
+dentro da zona cidade:strasbourg (2 arquivos)
+
+exit=0

@@ -1,0 +1,7 @@
+
+> metas
+> node scripts/metas.mjs strasbourg --eixo guia --minimo 10
+
+Strasbourg · Place de la Cathédrale · moradores no Guia (perfil de conhecimento): 10 / 10 ✓ bateu, pare aqui
+
+exit=0
