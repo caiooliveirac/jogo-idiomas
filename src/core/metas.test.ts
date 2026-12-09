@@ -39,7 +39,8 @@ describe('metas das cidades', () => {
     for (const [id, city] of Object.entries(world.cities)) {
       const m = medir(city.map, city.content, Object.keys(FICHAS[id] ?? {}).length)
       for (const item of faltas(id, city.content.name ?? id, m)) {
-        expect(m[item.eixo], `${id} ${item.id}`).toBeLessThan(META_PADRAO[item.eixo])
+        // #847: guia tem meta da cidade (= moradores com corpo, pode exceder o padrão 10).
+        expect(m[item.eixo], `${id} ${item.id}`).toBeLessThan(metaDaCidade(m)[item.eixo])
         expect(item.alvo, `${id} ${item.id}`).toBeGreaterThan(m[item.eixo])
       }
     }
