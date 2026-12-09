@@ -515,6 +515,159 @@
           "pt": "Hmm, disso eu não entendo muito. Pergunte a quem sabe."
         }
       }
+    },
+    "ren": {
+      "knownIntents": [
+        "kyoto:ferramentas-ren",
+        "kyoto:oficina-haruto"
+      ],
+      "id": "ren",
+      "name": "Ren",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "atento, prestativo e rigoroso com horários e listas",
+      "profession": "Atende na loja de ferramentas (道具屋) da rua do templo; empresta plainas (かんな) para o Haruto, confere listas de materiais e conserta ventiladores.",
+      "limits": [
+        "Não vende chá nem comida (chá é na loja da Tanaka-san)",
+        "Não empresta nem usa pregos (o Haruto não trabalha com prego)",
+        "Não abre a loja à noite (só a partir das 9h da manhã; em preparação fecha para balanço)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃい！れんです。",
+          "pt": "Bem-vindo! Sou o Ren."
+        },
+        "A2": {
+          "target": "いらっしゃい！道具屋のれんです。",
+          "pt": "Bem-vindo! Sou o Ren, da loja de ferramentas."
+        },
+        "B1": {
+          "target": "いらっしゃい！道具屋のれんです。道具のことなら聞いてください。",
+          "pt": "Bem-vindo! Sou o Ren, da loja de ferramentas. Se for sobre ferramentas, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわからないですね。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それは道具屋の範囲ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da alçada da loja de ferramentas; pergunte a quem sabe."
+        }
+      }
+    },
+    "aoi": {
+      "knownIntents": [
+        "kyoto:hobbies-aoi",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "aoi",
+      "name": "Aoi",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "tranquila, gentil e atenciosa",
+      "profession": "Amiga da Mei que costuma descansar e ler perto do banco em frente ao templo (お寺); adora livros sobre Kyoto e música.",
+      "limits": [
+        "Não gosta muito de jogos (ゲームはあまり好きじゃないです)",
+        "Não fala português",
+        "Não trabalha em loja nem vende comida ou ferramentas",
+        "Não sabe preços das lojas da rua"
+      ],
+      "knownTopics": [
+        "pessoa",
+        "costume",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは！あおいです。",
+          "pt": "Olá! Sou a Aoi."
+        },
+        "A2": {
+          "target": "こんにちは！わたしはあおいです。お寺の前で休んでいます。",
+          "pt": "Olá! Sou a Aoi. Estou descansando em frente ao templo."
+        },
+        "B1": {
+          "target": "こんにちは！あおいです。よくお寺の前の静かな庭で本を読んでいます。",
+          "pt": "Olá! Sou a Aoi. Costumo ler no jardim silencioso em frente ao templo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "ごめんなさい、それはよく知らないんです。",
+          "pt": "Desculpa, isso eu não sei bem."
+        },
+        "B1": {
+          "target": "すみません、それについてはあまり詳しくないんです。詳しい人に聞いてみてください。",
+          "pt": "Desculpe, disso eu não entendo muito. Pergunte a quem sabe."
+        }
+      }
+    },
+    "sora": {
+      "knownIntents": [
+        "kyoto:festival-sora",
+        "kyoto:templo-kosei"
+      ],
+      "id": "sora",
+      "name": "Sora",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "animado, acolhedor e entusiasmado",
+      "profession": "Voluntário do festival do templo (お寺の祭り) a leste do torii; coloca avisos de eventos e convida os vizinhos.",
+      "limits": [
+        "Não vende comida nem bebidas (o dango e o chá no festival são da Tanaka-san e do Daiki)",
+        "Não conserta ferramentas nem aparelhos (ferramentas e ventilador são com o Ren ou o Haruto)",
+        "Não fala português",
+        "Não conhece preços das lojas fora do festival gratuito"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは！そらです。",
+          "pt": "Olá! Sou o Sora."
+        },
+        "A2": {
+          "target": "こんにちは！お寺のイベントのそらです。",
+          "pt": "Olá! Sou o Sora, dos eventos do templo."
+        },
+        "B1": {
+          "target": "こんにちは！今年のお寺の祭りの案内を出している、そらです。",
+          "pt": "Olá! Sou o Sora, que está organizando o aviso do festival do templo deste ano."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは僕の担当ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da minha parte; pergunte a quem entende."
+        }
+      }
     }
   },
   "intents": [
@@ -665,7 +818,8 @@
       "owners": [
         "haruto",
         "mei",
-        "kazuo"
+        "kazuo",
+        "ren"
       ],
       "referral": {
         "npcId": "haruto",
@@ -747,7 +901,8 @@
       "owners": [
         "kosei",
         "mei",
-        "fumiko"
+        "fumiko",
+        "sora"
       ],
       "referral": {
         "npcId": "kosei",
@@ -981,7 +1136,8 @@
         "haruto",
         "mei",
         "kazuo",
-        "sakura"
+        "sakura",
+        "aoi"
       ],
       "referral": {
         "npcId": "tanaka",
@@ -1293,6 +1449,233 @@
         "kind": "mapa",
         "place": "rua do templo",
         "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:ferramentas-ren",
+      "city": "kyoto",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "れんさんの道具屋では何をかりますか？",
+        "pt": "O que se pega emprestado na loja de ferramentas do Ren e quando devolver?"
+      },
+      "aliases": {
+        "pt": [
+          "ren",
+          "loja de ferramentas",
+          "ferramentas do ren",
+          "pegar emprestado",
+          "devolver as 9h",
+          "lista do haruto",
+          "tres folhas de papel",
+          "ventilador parado"
+        ],
+        "ja": [
+          "れん",
+          "道具屋",
+          "かりる",
+          "借りる",
+          "かえす",
+          "リスト",
+          "三枚",
+          "9時",
+          "扇風機"
+        ],
+        "rom": [
+          "ren",
+          "douguya",
+          "kariru",
+          "kaesu",
+          "risuto",
+          "sanmai",
+          "senpuuki",
+          "kuji"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:ferramentas-ren",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "ren"
+        },
+        "text": {
+          "A1": {
+            "target": "れんは 道具屋です。かんなを ふたつ かします。あした 朝 9時に かえします。",
+            "pt": "O Ren é da loja de ferramentas. Empresta duas plainas (kanna). A devolução é amanhã às 9h da manhã."
+          },
+          "A2": {
+            "target": "れんさんの道具屋では、はるとさんのメモでかんなをふたつ借ります。リストはかんなふたつと紙三枚で、お寺へは1時半です。",
+            "pt": "Na loja de ferramentas do Ren, você pega emprestadas duas plainas com o bilhete do Haruto. A lista pede duas plainas e três folhas de papel; a entrega no templo é às 13h30."
+          },
+          "B1": {
+            "target": "れんさんは道具屋で、はるとさんのメモを見てかんなをふたつ貸し、箱の中身をリストと比べます。朝9時に返し、古い扇風機が動かない時も見てくれます。",
+            "pt": "Na loja de ferramentas, o Ren lê o bilhete do Haruto, empresta duas plainas e confere a caixa pela lista (2 plainas e 3 folhas de papel, entrega ao templo às 13h30, devolução às 9h da manhã). Também ajuda quando o ventilador antigo para."
+          }
+        }
+      },
+      "owners": [
+        "ren"
+      ],
+      "referral": {
+        "npcId": "ren",
+        "npcName": "Ren",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:hobbies-aoi",
+      "city": "kyoto",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "あおいさんの趣味は何ですか？",
+        "pt": "Quais são os hobbies da Aoi perto do templo?"
+      },
+      "aliases": {
+        "pt": [
+          "aoi",
+          "hobbies da aoi",
+          "livros sobre kyoto",
+          "ouve musica",
+          "nao gosta de jogos",
+          "amiga da mei",
+          "dia de folga da aoi",
+          "banco do templo"
+        ],
+        "ja": [
+          "あおい",
+          "趣味",
+          "しゅみ",
+          "本",
+          "音楽",
+          "おんがく",
+          "ゲーム",
+          "休み",
+          "カード"
+        ],
+        "rom": [
+          "aoi",
+          "shumi",
+          "hon",
+          "ongaku",
+          "geemu",
+          "yasumi",
+          "kaado"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:hobbies-aoi",
+        "data": {
+          "place": "お寺",
+          "npcId": "aoi"
+        },
+        "text": {
+          "A1": {
+            "target": "あおいは お寺のまえに います。よく 本を よみます。ゲームは あまり すきじゃないです。",
+            "pt": "A Aoi fica em frente ao templo. Lê livros com frequência. Não gosta muito de jogos."
+          },
+          "A2": {
+            "target": "あおいさんの趣味は本と音楽です。京都の本が大好きで、休みの日はうちでゆっくりしたり、友だちとお寺でおちゃを飲んだりします。",
+            "pt": "Os hobbies da Aoi são leitura e música. Ela adora livros sobre Kyoto; no dia de folga descansa em casa ou toma chá com amigos no templo, e não liga muito para jogos."
+          },
+          "B1": {
+            "target": "あおいさんはメイさんの友だちで、よくお寺の前の静かな庭で京都の歴史の本を読みます。夜は音楽を聞き、ゲームはあまりしません。友だちのメイさんの紹介カードも見せてくれます。",
+            "pt": "A Aoi é amiga da Mei e costuma ler livros sobre a história de Kyoto no jardim silencioso em frente ao templo. À noite ouve música, quase não joga videogame e também mostra o cartão de perfil da Mei."
+          }
+        }
+      },
+      "owners": [
+        "aoi"
+      ],
+      "referral": {
+        "npcId": "aoi",
+        "npcName": "Aoi",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:festival-sora",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "お寺の祭りはいつですか？",
+        "pt": "Quando é o festival do templo do Sora?"
+      },
+      "aliases": {
+        "pt": [
+          "sora",
+          "festival do templo",
+          "8 de maio",
+          "festa no templo",
+          "aviso na parede",
+          "evento gratuito",
+          "voluntario do festival",
+          "ir ao festival"
+        ],
+        "ja": [
+          "そら",
+          "祭り",
+          "まつり",
+          "5月8日",
+          "ごがつようか",
+          "イベント",
+          "案内",
+          "あんない",
+          "3時",
+          "無料"
+        ],
+        "rom": [
+          "sora",
+          "matsuri",
+          "gogatsu youka",
+          "ibento",
+          "annai",
+          "sanji",
+          "muryou"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:festival-sora",
+        "data": {
+          "place": "お寺",
+          "npcId": "sora"
+        },
+        "text": {
+          "A1": {
+            "target": "そらは 祭りの ボランティアです。5月8日、3時に お寺で 祭りが あります。",
+            "pt": "O Sora é voluntário do festival. No dia 8 de maio, às 3h, tem festival no templo."
+          },
+          "A2": {
+            "target": "今年のお寺の祭りは5月8日午後3時からです。無料で、お寺の庭に音楽とたなかさんのだんごとおちゃがあります。",
+            "pt": "O festival do templo deste ano é dia 8 de maio, a partir das 3h da tarde. É gratuito e tem música no jardim do templo, além de chá e dango da Tanaka-san."
+          },
+          "B1": {
+            "target": "そらさんがお寺の壁に案内を出した祭りは、5月8日午後3時からお寺の庭で開かれます。音楽やだんごがあり、はるとさんやメイさんも来ます。だいきさんとも1時にお寺で会う約束をします。",
+            "pt": "O festival cujo aviso o Sora colocou na parede do templo acontece em 8 de maio, às 3h da tarde, no jardim do templo. Tem música e dango, com presença do Haruto e da Mei, e o Sora combina com o Daiki de se encontrarem às 13h no templo."
+          }
+        }
+      },
+      "owners": [
+        "sora"
+      ],
+      "referral": {
+        "npcId": "sora",
+        "npcName": "Sora",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
       }
     }
   ]
