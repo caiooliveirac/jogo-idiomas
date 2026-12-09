@@ -383,8 +383,8 @@ describe('Freiburg · não-invenção, recusa de interface e destaques dos novos
   it('não-invenção: fato da Selin não inventa preço individual (só o turno de 4,00 €)', () => {
     const intent = freiburgKb.intents.find(i => i.intentId === 'freiburg:cafe-selin')!
     // só o pagamento do turno existe em data (nada de preço de café/chá/bolo)
-    expect(Object.keys(intent.fact.data).sort()).toEqual(['npcId', 'place', 'turnoPayCents'])
-    expect(intent.fact.data.turnoPayCents).toBe(400)
+    expect(Object.keys(intent.fact.data!).sort()).toEqual(['npcId', 'place', 'turnoPayCents'])
+    expect(intent.fact.data!.turnoPayCents).toBe(400)
     for (const level of LEVELS) {
       const txt = `${intent.fact.text[level].target} ${intent.fact.text[level].pt}`
       // o único número de dinheiro é 4 (€) do turno; nada de 1,50/2,00 inventados
@@ -408,6 +408,7 @@ describe('Freiburg · não-invenção, recusa de interface e destaques dos novos
     // vogt sem flag segredo:vogt resolve só pelo lugar
     const vogtIntent = base.intents.find(i => i.intentId === 'freiburg:herr-vogt')!
     expect(vogtIntent.highlight).not.toHaveProperty('npcId')
-    expect(vogtIntent.highlight.place).toBe('Weinstube am Bächle')
+    expect(vogtIntent.highlight!.kind).toBe('mapa')
+    expect((vogtIntent.highlight as { place?: unknown }).place).toBe('Weinstube am Bächle')
   })
 })
