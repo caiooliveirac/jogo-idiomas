@@ -152,7 +152,14 @@ describe('registro único: as fontes do morador apontam para o mesmo morador', (
 
 describe('a ficha derivada conversa pelo mesmo motor', () => {
   const M: Metricas = { modelo: 'teste', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' }
-  for (const cidade of CIDADES) {
+  // Dublin (#836) ficou com 14 fichas autorais e zero derivadas: não há de quem ler .lang.
+  const comDerivada = CIDADES.filter(c => derivadas(c).length > 0)
+  it('só corre onde ainda existe ficha derivada; Dublin ficou toda autoral', () => {
+    expect(comDerivada.length).toBeGreaterThan(0)
+    expect(derivadas('dublin')).toEqual([])
+    expect(comDerivada.includes('dublin')).toBe(false)
+  })
+  for (const cidade of comDerivada) {
     it(`${cidade}: um turno com o modelo e um sem rede`, async () => {
       const fichas = fichasDe(cidade)
       const f = derivadas(cidade)[0]

@@ -49,7 +49,9 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     karim: { id: 'B1W8tTuESCJzhOnd15nC', nome: 'Fekry | Egyptian Arabic' }, // conserta celulares
     hasan: { id: 'Y65Dz2XsznJl6gZHkXPi', nome: 'Sattar - Warm Egyptian explainer' }, // filho do Sayyid
     tarek: { id: 'Jez3JdhBInQTvlAvDOWR', nome: 'Moncellence pro' }, // farmacêutico veterano
-  },  // Dublin (08/12): vozes com rótulo de sotaque irlandês da biblioteca (creative_list_voices), escolhidas pelos rótulos.
+  },  // Dublin: 08/12, os 6 primeiros via creative_list_voices. 09/12, os 8 da ficha autoral
+  // (#836) saíram da biblioteca pública (rótulo Irish, prévia MP3 em storage.googleapis.com conferida
+  // com HTTP 200). Sem chave no ambiente: ninguém ouviu. Quem decide de ouvido continua sendo o dono (P-47).
   dublin: {
     ciaran: { id: 'dT5SO0OPYGxTs2qJ5Cg2', nome: 'Sean - Irish Narrator (Dublin)' }, // Connolly Station, calmo e exato
     aoife: { id: 'HHgUYJWWgtxj4ev19y6l', nome: 'Sineád - Confident, Irish, warm' }, // pub, calorosa
@@ -57,6 +59,14 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     maeve: { id: 'MiL1BpyB6cgn4Az2CPc8', nome: 'Ruth - Warm & Natural' }, // guia de manuscritos, didática
     orla: { id: 'VB4JW7V2WFSp1tEyWbj5', nome: 'Shauna' }, // loja da Arcade, contadora de histórias
     seamus: { id: 'Yg7BKOYPrU9JNQAHZV3V', nome: 'Jemmy | Gentle Irish Storyteller' }, // Merrion Square, calmo
+    ronan: { id: '9TYDukkUVpJPDSIuv3ir', nome: 'Darren - Calm and Deep' }, // guarda do parque, calmo
+    fiona: { id: '3b8fXc91YHS1i2DYAlBQ', nome: 'Laura - Natural & Grounded' }, // passeio com o Biscuit
+    siobhan: { id: 'DbwWo4rVEd5NrejHYUnm', nome: 'Jessica Gallagher - Clear and Neutral' }, // guia da ponte
+    declan: { id: 'eyuCA3LWMylRajljTeOo', nome: 'Gerry - Deep, Warm and Engaging' }, // fiddle, sessão
+    padraig: { id: 'qwaVDEGNsBllYcZO1ZOJ', nome: 'Patrick - Engaging and Warm' }, // banca da Moore Street
+    aisling: { id: 't6WJWTYTryhcQnrBHdCr', nome: 'Louisamay - Warm and Engaging' }, // canto na Grafton Street
+    eoin: { id: 'B5jEZPqk2OJ2vkPw3wBM', nome: 'Cillian - Low, Calm and Authentic' }, // escritório, lacônico
+    colin: { id: '73JgZZFYmivaO9TzZpzc', nome: 'Richie - Deep and Clear' }, // Irish Rail, quays
   },
 }
 

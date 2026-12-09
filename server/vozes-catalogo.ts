@@ -5,7 +5,8 @@
 //   - public/voz/manifest/_base.json (vozes dos clipes roteirizados já pagos: hug, yilmaz, lena, passant, kind);
 //   - acervo/legado-idiomas/voz/vozes-candidatas.json (creative_list_voices do jogo antigo, 03–04/12/2026);
 //   - acervo/legado-idiomas/manifesto.json (voice_id dos mp3 pagos do jogo antigo);
-//   - server/vozes.ts (vozes de Dublin selecionadas via creative_list_voices, 08/12/2026).
+//   - server/vozes.ts (Dublin: 6 via creative_list_voices em 08/12/2026; 8 da ficha autoral em 09/12/2026,
+//     rótulo Irish da biblioteca pública, prévia MP3 conferida, sem chave para auditar a API).
 // Nada foi ouvido nem conferido ao vivo na API ao montar este arquivo (sem chave no ambiente de 07/12/2026):
 // verificadaV4Turbo e ouvidaHumano começam false. `node scripts/vozes-conversa.mjs --auditar` confere na API
 // e `--amostras` gera as amostras de audição (fora de public/voz/).
@@ -108,6 +109,14 @@ const V = {
   ruthDublin: { voiceId: 'MiL1BpyB6cgn4Az2CPc8', nome: 'Ruth - Warm & Natural', genero: 'f', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.maeve)` },
   shaunaDublin: { voiceId: 'VB4JW7V2WFSp1tEyWbj5', nome: 'Shauna', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.orla)` },
   jemmyDublin: { voiceId: 'Yg7BKOYPrU9JNQAHZV3V', nome: 'Jemmy | Gentle Irish Storyteller', genero: 'm', faixaEtaria: 'idoso', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.seamus)` },
+  darrenDublin: { voiceId: '9TYDukkUVpJPDSIuv3ir', nome: 'Darren - Calm and Deep', genero: 'm', faixaEtaria: 'maduro', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.ronan)` },
+  lauraDublin: { voiceId: '3b8fXc91YHS1i2DYAlBQ', nome: 'Laura - Natural & Grounded', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.fiona)` },
+  jessicaDublin: { voiceId: 'DbwWo4rVEd5NrejHYUnm', nome: 'Jessica Gallagher - Clear and Neutral', genero: 'f', faixaEtaria: 'adulto', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.siobhan)` },
+  gerryDublin: { voiceId: 'eyuCA3LWMylRajljTeOo', nome: 'Gerry - Deep, Warm and Engaging', genero: 'm', faixaEtaria: 'maduro', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.declan)` },
+  patrickDublin: { voiceId: 'qwaVDEGNsBllYcZO1ZOJ', nome: 'Patrick - Engaging and Warm', genero: 'm', faixaEtaria: 'maduro', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.padraig)` },
+  louisamayDublin: { voiceId: 't6WJWTYTryhcQnrBHdCr', nome: 'Louisamay - Warm and Engaging', genero: 'f', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.aisling)` },
+  cillianDublin: { voiceId: 'B5jEZPqk2OJ2vkPw3wBM', nome: 'Cillian - Low, Calm and Authentic', genero: 'm', faixaEtaria: 'jovem', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.eoin)` },
+  richieDublin: { voiceId: '73JgZZFYmivaO9TzZpzc', nome: 'Richie - Deep and Clear', genero: 'm', faixaEtaria: 'maduro', idiomaOriginal: 'en', sotaque: 'inglês (Irlanda)', fonte: `${VOZES_SRV} (dublin.colin)` },
 } satisfies Record<string, Base>
 
 function c(base: Base, observacao: string, extra: Partial<CandidataVoz> = {}): CandidataVoz {
@@ -345,6 +354,46 @@ export const CATALOGO_VOZES: Record<string, Record<string, RegistroVozNpc>> = {
       fraseTestePt: 'Merrion Square, número um: Oscar Wilde morou ali. Uma xícara tranquila de chá, não?',
       candidatas: [c(V.jemmyDublin, 'Contador de histórias irlandês sereno; combina com o livreiro aposentado.')],
       status: 'candidata_inicial', notas: '' }),
+    ronan: reg({ cidade: 'dublin', npc: 'ronan', nomeNpc: 'Rónán Walsh', lang: 'en', personaAlvo: 'homem maduro, guarda calmo do St Stephen’s Green que conta a história do parque',
+      fraseTeste: 'The bandstand looks grand in the sun, and Moore Street is the spot for lunch if you are hungry in Dublin.',
+      fraseTestePt: 'O coreto fica ótimo no sol, e a Moore Street é o lugar do almoço se você estiver com fome em Dublin.',
+      candidatas: [c(V.darrenDublin, 'Voz irlandesa calma e grave; combina com o guarda que conta a história do parque.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
+    fiona: reg({ cidade: 'dublin', npc: 'fiona', nomeNpc: 'Fiona Murphy', lang: 'en', personaAlvo: 'mulher adulta, moradora do sul do Liffey que passeia com o cachorro no parque',
+      fraseTeste: 'We walk from the square down to Merrion Square most mornings, and the dog knows the way.',
+      fraseTestePt: 'A gente caminha da praça até Merrion Square quase toda manhã, e o cachorro conhece o caminho.',
+      candidatas: [c(V.lauraDublin, 'Voz irlandesa natural e pé no chão; combina com a rotina do bairro.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
+    siobhan: reg({ cidade: 'dublin', npc: 'siobhan', nomeNpc: 'Siobhán Ryan', lang: 'en', personaAlvo: 'mulher adulta, guia a pé prática na ponte sobre o Liffey',
+      fraseTeste: 'If you are crossing on foot, the Ha’penny Bridge is the short way, right in the centre of Dublin.',
+      fraseTestePt: 'Se você atravessa a pé, a Ha’penny Bridge é o caminho curto, bem no centro de Dublin.',
+      candidatas: [c(V.jessicaDublin, 'Voz irlandesa clara e neutra; combina com quem orienta o caminho.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
+    declan: reg({ cidade: 'dublin', npc: 'declan', nomeNpc: 'Declan Kavanagh', lang: 'en', personaAlvo: 'homem maduro, músico de fiddle em Temple Bar, firme sobre a sessão de verdade',
+      fraseTeste: 'Come to the session at the Liffey Lantern on Friday, and leave the tourist pubs for another night.',
+      fraseTestePt: 'Venha à sessão na Liffey Lantern na sexta, e deixe os pubs de turista para outra noite.',
+      candidatas: [c(V.gerryDublin, 'Voz irlandesa grave, quente e envolvente; combina com o músico da sessão.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
+    padraig: reg({ cidade: 'dublin', npc: 'padraig', nomeNpc: 'Pádraig Nolan', lang: 'en', personaAlvo: 'homem maduro, feirante animado da banca de legumes na Moore Street',
+      fraseTeste: 'The bag of vegetables on Moore Street is four euro fifty, and it is enough for a stew.',
+      fraseTestePt: 'O saco de legumes na Moore Street custa quatro euros e cinquenta, e dá para um ensopado.',
+      candidatas: [c(V.patrickDublin, 'Voz irlandesa calorosa e envolvente; combina com a banca da feira.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
+    aisling: reg({ cidade: 'dublin', npc: 'aisling', nomeNpc: 'Aisling Byrne', lang: 'en', personaAlvo: 'moça jovem, cantora de rua calorosa na Grafton Street',
+      fraseTeste: 'Stay for one song on Grafton Street, and you will hear the session later at the Liffey Lantern.',
+      fraseTestePt: 'Fique para uma música na Grafton Street, e você ouve a sessão mais tarde na Liffey Lantern.',
+      candidatas: [c(V.louisamayDublin, 'Voz irlandesa jovem, quente e envolvente; combina com o canto de rua.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
+    eoin: reg({ cidade: 'dublin', npc: 'eoin', nomeNpc: 'Eoin Duffy', lang: 'en', personaAlvo: 'rapaz jovem, trabalha perto de Merrion Square e estuda no Trinity',
+      fraseTeste: 'The office is by Merrion Square, and the evening class is at Trinity College.',
+      fraseTestePt: 'O escritório fica junto de Merrion Square, e a aula da noite é no Trinity College.',
+      candidatas: [c(V.cillianDublin, 'Voz irlandesa jovem, baixa e calma; combina com o dublinense lacônico.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
+    colin: reg({ cidade: 'dublin', npc: 'colin', nomeNpc: 'Colin Power', lang: 'en', personaAlvo: 'homem adulto, ciclista das quays e funcionário da Irish Rail',
+      fraseTeste: 'The DART from Connolly Station goes to Howth and Bray, and the quays are fine on a bike until the rain.',
+      fraseTestePt: 'O DART saindo de Connolly Station vai a Howth e Bray, e as quays vão bem de bicicleta até a chuva.',
+      candidatas: [c(V.richieDublin, 'Voz irlandesa grave e clara; combina com quem explica o trem e a ciclovia.')],
+      status: 'candidata_inicial', notas: 'Prévia pública conferida em 09/12/2026. Sem chave: não auditada na API e não ouvida.' }),
   },
 }
 
