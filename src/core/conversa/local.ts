@@ -7,6 +7,49 @@ import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
 const sorteio = <T>(xs: T[], semente: number) => xs[Math.abs(semente) % xs.length]
 
+/**
+ * Falas curtas e honestas de quem está ocupado/sem tempo agora, para os 6 idiomas do jogo.
+ * Usadas pelo fallback local quando o modo offline não entende uma pergunta livre (e pelo piso derivado),
+ * alternadas por turno para nunca fingir conversa nem repetir a mesma frase em seguida.
+ */
+export const FALAS_OCUPADO: Record<string, readonly Fala[]> = {
+  en: [
+    { orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: 'Desculpe, estou um pouco ocupado agora. Fala comigo daqui a pouco!' },
+    { orig: 'Apologies, I haven’t a second at the moment. Let’s have a proper chat later!', rom: '', pt: 'Desculpe, não tenho um segundo agora. A gente conversa direito depois!' },
+    { orig: 'Bit flat out here just now — come back in a few minutes and we’ll talk!', rom: '', pt: 'Estou na correria aqui agora — volta em alguns minutos que a gente conversa!' },
+  ],
+  de: [
+    { orig: 'Entschuldigung, ich habe gerade viel zu tun. Sprechen wir später weiter!', rom: '', pt: 'Desculpe, estou bem ocupado agora. Conversamos mais tarde!' },
+    { orig: 'Tut mir leid, im Moment habe ich leider keine Zeit. Komm später gern wieder vorbei!', rom: '', pt: 'Sinto muito, no momento não tenho tempo. Volta depois com calma!' },
+    { orig: 'Gerade ist hier viel los — lass uns ein bisschen später in Ruhe reden.', rom: '', pt: 'Está bem corrido aqui agora — vamos conversar com calma um pouco mais tarde.' },
+  ],
+  fr: [
+    { orig: 'Désolé, je suis un peu occupé là. On en reparle un peu plus tard !', rom: '', pt: 'Desculpe, estou um pouco ocupado agora. A gente conversa um pouco mais tarde!' },
+    { orig: 'Pardon, je n’ai pas trop le temps en ce moment. Revenez me voir tout à l’heure !', rom: '', pt: 'Perdão, não tenho muito tempo neste momento. Volte falar comigo daqui a pouco!' },
+    { orig: 'Je suis un peu pris maintenant — on prendra le temps d’en discuter plus tard.', rom: '', pt: 'Estou um pouco enrolado agora — depois conversamos sobre isso com calma.' },
+  ],
+  ja: [
+    { orig: 'すみません、今ちょっと手が離せません。またあとで話しましょう。', rom: 'Sumimasen, ima chotto te ga hanasemasen. Mata ato de hanashimashō.', pt: 'Desculpe, agora estou sem tempo livre. Vamos conversar mais tarde.' },
+    { orig: 'ごめんなさい、今少しバタバタしています。あとでゆっくり話しましょう。', rom: 'Gomen nasai, ima sukoshi batabata shite imasu. Ato de yukkuri hanashimashō.', pt: 'Desculpe, estou um pouco na correria agora. Vamos conversar com calma depois.' },
+    { orig: '今ちょっと急いでいます。また声をかけてくださいね。', rom: 'Ima chotto isoide imasu. Mata koe o kakete kudasai ne.', pt: 'Estou um pouco apressado agora. Pode falar comigo de novo depois.' },
+  ],
+  zh: [
+    { orig: '不好意思，我现在有点儿忙，等会儿再聊吧。', rom: 'Bù hǎoyìsi, wǒ xiànzài yǒudiǎnr máng, děnghuìr zài liáo ba.', pt: 'Desculpe, estou um pouco ocupado agora, conversamos daqui a pouco.' },
+    { orig: '抱歉，这会儿手头有点事，回头咱们慢慢聊。', rom: 'Bàoqiàn, zhèhuìr shǒutóu yǒudiǎn shì, huítóu zánmen mànmàn liáo.', pt: 'Desculpe, estou resolvendo umas coisas agora, depois conversamos com calma.' },
+    { orig: '真对不起，现在没空细说，过一会儿再来找我吧。', rom: 'Zhēn duìbuqǐ, xiànzài méikòng xìshuō, guò yíhuìr zài lái zhǎo wǒ ba.', pt: 'Desculpe mesmo, agora não tenho tempo para conversar direito, passa aqui daqui a pouco.' },
+  ],
+  arz: [
+    { orig: 'معلش، أنا مشغول شوية دلوقتي. نتكلم بعدين على رواقة!', rom: 'Maʿleš, ana mašġūl šwayya dilwaʾti. Nitkallim baʿdēn ʿala rawāʾa!', pt: 'Desculpe, estou um pouco ocupado agora. Conversamos depois com calma!' },
+    { orig: 'آسف، معنديش وقت دلوقتي خالص. ارجعلي كمان شوية نتكلم!', rom: 'Āsif, maʿandīš waʾt dilwaʾti khāliṣ. Irgaʿli kamān šwayya nitkallim!', pt: 'Desculpe, estou sem tempo nenhum agora. Volta daqui a pouco para a gente conversar!' },
+    { orig: 'معلش يا سيدي، الدنيا زحمة معايا دلوقتي. نتكلم تاني بعد شوية.', rom: 'Maʿleš ya sīdi, id-dunya zaḥma maʿāya dilwaʾti. Nitkallim tāni baʿd šwayya.', pt: 'Desculpe, estou na correria agora. A gente conversa de novo daqui a pouco.' },
+  ],
+}
+
+export function falasOcupado(lang: string): Fala[] {
+  const xs = FALAS_OCUPADO[lang] ?? (lang === 'ar' ? FALAS_OCUPADO.arz : FALAS_OCUPADO.en)
+  return xs.map(f => ({ ...f }))
+}
+
 function base(over: Partial<RespostaNpc>): RespostaNpc {
   return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', resolveu: [], ...over }
 }
@@ -125,8 +168,8 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || casaLexArz(o)
     || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
-  if (!pedido && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || enOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
-    const o = obj ?? sorteio(f.objetos, e.turno)
+  const o = obj ?? (f.objetos.length ? sorteio(f.objetos, e.turno) : undefined)
+  if (!pedido && o && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || enOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
         : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
@@ -183,8 +226,9 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }
+  const ocupadas = FALAS_OCUPADO[lang] ?? (lang === 'ar' ? FALAS_OCUPADO.arz : FALAS_OCUPADO.en)
   return base({
-    fala: [sorteio(L.outro, e.turno), e.pergunta?.fala ?? sorteio(L.pergunta, e.turno + 1)],
+    fala: [{ ...sorteio([...ocupadas], e.turno) }],
     entendeu: !pt, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
   })
 }

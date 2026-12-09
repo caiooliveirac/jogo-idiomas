@@ -3,6 +3,9 @@
   background: #fbf7ef; color: #2b2420; border-radius: 14px; box-shadow: 0 10px 40px #0006; font: 15px/1.4 system-ui, sans-serif; overflow: hidden }
 .cl header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #efe4d2; flex-wrap: wrap }
 .cl header b { flex: 1; font-size: 16px }
+.cl-offline { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500; line-height: 1.3; color: #7a5328; background: #f5e6cc; border: 1px solid #d9be92; white-space: nowrap }
+.cl-offline::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #b8732a; flex-shrink: 0 }
+.cl-offline[hidden] { display: none }
 .cl-camadas { display: flex; gap: 4px }
 .cl-camadas button { font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid #b9a789; background: #fff; color: #6b5d4c; cursor: pointer }
 .cl-camadas button[aria-pressed="true"] { background: #6a3d2a; color: #fff; border-color: #6a3d2a }
