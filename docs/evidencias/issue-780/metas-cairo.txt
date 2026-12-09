@@ -1,0 +1,47 @@
+
+> metas
+> node scripts/metas.mjs cairo
+
+
+Cairo · Shari' al-Muizz (cairo): 4/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  · ruas nomeadas                                         1 / 3
+      já existe: شارع المعز · Shari' al-Muizz
+  · área caminhável (m²)                               8832 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)     67 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  ✓ moradores na conversa livre                           6 / 6
+  · missões (fios do caderno)                             0 / 8
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: cairo-ahwa, cairo-qalawun, cairo-sabil-katkhuda
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: cairo-casa1, cairo-casa2, cairo-casa3, cairo-casa4, cairo-casa5, cairo-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: ahwa-sayyid
+  → próximo: cairo-area-12832 [mission, grupo cairo:mapa]
+  → próximo: cairo-kit-12 [motor, grupo cairo:motor]
+  → próximo: cairo-marcos-5 [motor, grupo cairo:motor]
+  → próximo: cairo-ruas-2 [mission, grupo cairo:mapa]
+  → próximo: cairo-interiores-2 [motor, grupo cairo:motor]
+  → próximo: cairo-missoes-2 [mission, grupo cairo:gente]
+  → próximo: cairo-enfeites-3 [motor, grupo cairo:motor]
+
+
+> metas
+> node scripts/metas.mjs cairo --eixo kit --minimo 6
+
+Cairo · Shari' al-Muizz · variações do kit de casario: 6 / 6 ✓ bateu, pare aqui
+
+
+> metas
+> node scripts/metas.mjs cairo --eixo marcos --minimo 3
+
+Cairo · Shari' al-Muizz · prédios realistas (modelo próprio): 3 / 3 ✓ bateu, pare aqui
+
+
+> metas
+> node scripts/metas.mjs cairo --eixo fachadas --minimo 24
+
+Cairo · Shari' al-Muizz · fachadas figurantes (casario com o kit da cidade): 67 / 24 ✓ bateu, pare aqui
