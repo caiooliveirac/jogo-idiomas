@@ -1,4 +1,4 @@
-// Desafios pedagógicos versionados de Xi'an · Beiyuanmen (issues #889: 0 → 2; #905: 2 → 4; #919: 4 → 6 de 8).
+// Desafios pedagógicos versionados de Xi'an · Beiyuanmen (issues #889: 0 → 2; #905: 2 → 4; #919: 4 → 6; #953: 6 → 8 de 8).
 // Nenhum desafio bloqueia por nível (`bloqueadaPorNivel: false`); cada um prevê oportunidades por habilidade
 // e separa demonstração observável de exposição/ajuda.
 // Honestidade de modalidade: nenhum nó de Xi'an tem cobertura completa de .mp3 em `public/voz/` hoje, portanto
@@ -30,6 +30,14 @@
 //   - `aqiang_ditu`: zh.can.dizer-o-que-sabe-fazer, zh.can.falar-de-gostos, zh.lex.大鼓, zh.lex.牛皮, zh.lex.刻刀, zh.lex.地图
 //   - `laozhou_ditu`: zh.can.localizar-coisas, zh.can.perguntar-caminho, zh.lex.围巾, zh.lex.地图
 //   - `liushifu_ditu`: zh.can.dizer-datas, zh.can.descrever-onde-mora
+// - `xian-jiaren` (`src/content/xian-jiaren.ts`):
+//   - `sujing_jiaren`: zh.can.telefonar, zh.can.deixar-recado
+//   - `fangli_jiaren`: zh.can.falar-da-familia, zh.gram.you-ter
+//   - `liushifu_jiaren`: zh.can.falar-da-familia
+// - `xian-meitian` (`src/content/xian-meitian.ts`):
+//   - `aqiang_meitian`: zh.can.contar-a-rotina, zh.can.cumprimentar
+//   - `laozhou_meitian`: zh.can.dizer-as-horas, zh.can.contar-a-rotina, zh.can.explicar-sintomas
+//   - `hejie_meitian`: zh.can.comprar-remedio, zh.can.explicar-sintomas, zh.gram.zenme-le
 import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/pedagogia.ts'
 
 const ASSIST: ChallengeDef['assistPermitida'] = ['nenhuma', 'glosa', 'repetir', 'devagar', 'escolha-guiada', 'painel']
@@ -48,6 +56,12 @@ const EVID_LEITURA_ZHONGLOU: ChallengeDef['evidencia'] = {
 
 const EVID_LEITURA_DITU: ChallengeDef['evidencia'] = {
   demonstrado: 'Identifica as pistas em hanzi (couro do tambor e teatro de sombras, posições no mapa da 钟楼/清真寺 e dia da apresentação com moradia perto da 鼓楼) sem abrir a glosa nem recorrer à reformulação.',
+  exposicao: 'Leitura com glosa aberta, escolha guiada assistida ou acerto depois da reformulação do morador.',
+  exigeProducao: false,
+}
+
+const EVID_LEITURA_MEITIAN: ChallengeDef['evidencia'] = {
+  demonstrado: 'Identifica as pistas em hanzi (rotina das sete da manhã, horas na Torre do Tambor e dor de cabeça com remédio/多喝热水 na farmácia) sem abrir a glosa nem recorrer à reformulação.',
   exposicao: 'Leitura com glosa aberta, escolha guiada assistida ou acerto depois da reformulação do morador.',
   exigeProducao: false,
 }
@@ -323,6 +337,94 @@ export const DESAFIOS_XIAN: ChallengeDef[] = [
       detalhe: 'Descobrir o couro do tambor e das sombras, orientar-se pelo mapa do Lǎo Zhōu e combinar a data da apresentação.',
     },
   },
+  {
+    id: 'xian-jiaren',
+    v: CHALLENGE_SCHEMA,
+    lang: 'zh',
+    titulo: 'A encomenda da mãe',
+    modalidade: 'fala-livre',
+    skill: 'fala',
+    skillsSecundarias: ['escrita', 'leitura', 'vocabulario', 'gramatica'],
+    mecanismo: 'Ligar do celular da Sū Jìng e deixar recado à irmã do Lǎo Bái (请他给我打电话), perguntar à Fāng Lì sobre a família dela (你家有几口人？) ao buscar o número do celular consertado e entregar a encomenda da mãe do Lǎo Bái ao Liú Shīfu (这是老白的快递) por produção própria em mandarim (teclado ou voz). Opções guiadas contam só como exposição.',
+    contexto: {
+      quest: 'xian-jiaren',
+      no: 'sujing_jiaren',
+      nos: ['fangli_jiaren', 'liushifu_jiaren'],
+      npc: 'sujing',
+      fimFlags: ['jiaren:liushifu'],
+      cena: 'Da 莲湖路 com a Sū Jìng à banca de conserto da Fāng Lì na 北广济街 e ao 站前街 junto à saída do 西安站 com o Liú Shīfu.',
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Pinyin entre «» e tradução sempre visíveis; opções guiadas disponíveis como apoio de exposição.',
+        complexidade: 'Deixar o recado ao telefone (请他给我打电话), perguntar quantas pessoas há na família (你家有几口人？) e entregar a encomenda (这是老白的快递) em frases curtas.',
+        assistPadrao: ['glosa', 'escolha-guiada'],
+      },
+      A2: {
+        suporte: 'Tradução disponível ao tocar, sem pinyin na glosa, e campo aberto para escrita ou fala em mandarim.',
+        complexidade: 'Combinar pedido de retorno com 谢谢, pergunta sobre quem compõe a família (都有谁) com 有/没有 e entrega explicando que a encomenda veio da mãe do Lǎo Bái.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Sem tradução automática; campo aberto para produção própria em mandarim (teclado ou microfone).',
+        complexidade: 'Encadear recado polido ao telefone (他不在吗？那请他给我打电话), conversa completa sobre pai, mãe e irmãos em Xi\'an e entrega formal com 麻烦你送过去.',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_FALA,
+    assistPermitida: ASSIST,
+    oportunidades: { fala: 3, escrita: 2, leitura: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['快递', '手机', '打电话', '妈妈', '爸爸', '姐姐', '几口人'],
+    interesse: {
+      id: 'interesse:xian-familia',
+      titulo: 'Família e recados no bairro',
+      detalhe: 'Deixar um recado ao telefone, perguntar sobre a família dos vizinhos e fazer a encomenda da mãe chegar ao Lǎo Bái.',
+    },
+  },
+  {
+    id: 'xian-meitian',
+    v: CHALLENGE_SCHEMA,
+    lang: 'zh',
+    titulo: 'O tambor de cada dia',
+    modalidade: 'leitura-identificar',
+    skill: 'leitura',
+    skillsSecundarias: ['fala', 'vocabulario', 'gramatica'],
+    mecanismo: 'Ler as pistas em mandarim do Ā Qiáng, do Lǎo Zhōu e da Hé Jiě para contar a própria rotina matinal (我七点起床), conferir as horas na praça da Torre do Tambor (现在几点？) diante da dor de cabeça do Ā Qiáng e pedir remédio na farmácia do 大皮院 (我头疼，有药吗？) ouvindo o conselho 多喝热水. Sem cobertura completa de áudio em Xi\'an: a evidência entregue é textual (leitura e produção), nunca escuta.',
+    contexto: {
+      quest: 'xian-meitian',
+      no: 'aqiang_meitian',
+      nos: ['laozhou_meitian', 'hejie_meitian'],
+      npc: 'aqiang',
+      fimFlags: ['meitian:hejie'],
+      cena: 'Do 鼓楼东广场 com o Ā Qiáng à praça da Torre do Tambor (鼓楼) com o Lǎo Zhōu e à farmácia (药店) da Hé Jiě no 大皮院.',
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Pinyin entre «» e tradução sempre visíveis, com escolhas guiadas e seta até o morador.',
+        complexidade: 'Contar a hora em que levanta (我七点起床), perguntar as horas (现在几点？) e relatar dor de cabeça pedindo remédio (我头疼，有药吗？) em frases curtas.',
+        assistPadrao: ['glosa', 'seta'],
+      },
+      A2: {
+        suporte: 'Sem pinyin na glosa; tradução ao tocar e campo aberto para responder em mandarim.',
+        complexidade: 'Combinar rotina diária com 每天, horário de ida à farmácia no 大皮院 e compreensão da posologia (一天三次) com 多喝热水.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Tradução só sob ajuda e campo aberto para leitura e formulação própria em hanzi.',
+        complexidade: 'Acompanhar o plano de tocar tambor toda manhã, o relato da noite sem dormir e a recomendação completa da farmácia (吃饭以后吃, 明天还不舒服就再来).',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_LEITURA_MEITIAN,
+    assistPermitida: ASSIST,
+    oportunidades: { leitura: 3, fala: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['起床', '几点', '打鼓', '头疼', '药店', '多喝热水', '不舒服'],
+    interesse: {
+      id: 'interesse:xian-rotina',
+      titulo: 'Rotina matinal e farmácia do bairro',
+      detalhe: 'Contar a rotina de cada dia, checar as horas na Torre do Tambor e comprar remédio para a dor de cabeça.',
+    },
+  },
 ]
 
 const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: string[] }> = {
@@ -355,6 +457,16 @@ const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: s
     titulo: 'O mapa do bairro',
     resumo: 'Converse com o Ā Qiáng sobre o couro do tambor e do teatro de sombras, leia o mapa de papel com o Lǎo Zhōu e combine a data da apresentação com o Liú Shīfu.',
     interesses: ['interesse:xian-mapa', 'cultura', 'caminho'],
+  },
+  'xian-jiaren': {
+    titulo: 'A encomenda da mãe',
+    resumo: 'Ligue do celular da Sū Jìng para deixar recado ao Lǎo Bái, pergunte sobre a família da Fāng Lì e entregue a encomenda ao Liú Shīfu.',
+    interesses: ['interesse:xian-familia', 'familia', 'vizinhanca'],
+  },
+  'xian-meitian': {
+    titulo: 'O tambor de cada dia',
+    resumo: 'Conte ao Ā Qiáng a sua rotina matinal, pergunte as horas ao Lǎo Zhōu na Torre do Tambor e compre remédio na farmácia da Hé Jiě.',
+    interesses: ['interesse:xian-rotina', 'rotina', 'saude'],
   },
 }
 
