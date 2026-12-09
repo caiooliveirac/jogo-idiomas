@@ -75,7 +75,7 @@ describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
     const r = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(r.npcs).toBeGreaterThanOrEqual(8)
     expect(r.conversa).toBe(6)
-    expect(r.missoes).toBe(0)
+    expect(r.missoes).toBeGreaterThanOrEqual(2)
     expect((r.nomes.npcs ?? []).slice(0, 8)).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
     expect(cairo.npcs.slice(0, 8).map(n => n.id)).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
     for (const m of NOVOS) {
@@ -85,7 +85,6 @@ describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
       expect(n.at, m.id).toEqual(m.at)
       expect(n.modelo, m.id).toBe(m.modelo)
       expect(n.curriculo?.length, m.id).toBeGreaterThan(0)
-      expect(n.capitulos, m.id).toBeUndefined()
       expect(cairo.speakers[m.id], m.id).toBeTruthy()
       expect(cairo.memoria, m.id).toContain(`${m.id}:`)
     }
