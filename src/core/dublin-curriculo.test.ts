@@ -144,7 +144,7 @@ describe('currículo de inglês A1–B1 (Dublin)', () => {
     expect(cefr[9].id).toBe('en.licao.cefr-cv-2020-10')
 
     const lexLicao = ls.find(l => l.id === 'en.licao.jogo-dublin-00')
-    expect(lexLicao?.itens).toHaveLength(21)
+    expect(lexLicao?.itens).toHaveLength(curriculoEn.itens.filter(i => i.tipo === 'lex').length)
 
     expect(progressoLicoes(curriculoEn, {}).proxima).toBe(cefr[0].id)
     const p = progressoLicoes(curriculoEn, Object.fromEntries(cefr[0].itens.map(id => [id, 'recuperado' as const])))
@@ -174,6 +174,9 @@ describe('currículo de inglês A1–B1 (Dublin)', () => {
       'como eu digo relógio em inglês?',
       'onde fica a ponte e a porta da estação?',
       'eu gosto de livro antigo e mapa da cidade',
+      'onde fica o lago, o banco e o canteiro de flores do parque?',
+      'meu cachorro perdeu a coleira vermelha e a guia perto do arco',
+      'escrevi no caderno sobre o rio e as casas antigas',
     ]) {
       expect(acharItens('en', curriculoEn.itens, frasePt).filter(id => id.startsWith('en.lex.')), frasePt).toEqual([])
     }
@@ -182,6 +185,15 @@ describe('currículo de inglês A1–B1 (Dublin)', () => {
     )
     expect(acharItens('en', curriculoEn.itens, 'Two train tickets for platform two, please.')).toEqual(
       expect.arrayContaining(['en.lex.ticket', 'en.lex.platform']),
+    )
+    expect(acharItens('en', curriculoEn.itens, 'Cross the bridge over the river and go through the arch.')).toEqual(
+      expect.arrayContaining(['en.lex.bridge', 'en.lex.river', 'en.lex.arch']),
+    )
+    expect(acharItens('en', curriculoEn.itens, 'I found a small red collar and a dog lead behind the green bench next to the lake and the flowerbed.')).toEqual(
+      expect.arrayContaining(['en.lex.red-collar', 'en.lex.lead', 'en.lex.bench', 'en.lex.lake', 'en.lex.flowerbed']),
+    )
+    expect(acharItens('en', curriculoEn.itens, 'I drew the Georgian door in my notebook.')).toEqual(
+      expect.arrayContaining(['en.lex.door', 'en.lex.notebook']),
     )
     // Proteção de palavra inteira: nenhum fragmento casa colado
     for (const it of curriculoEn.itens) for (const f of fragmentosDoItem(it)) {

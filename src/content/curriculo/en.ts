@@ -221,7 +221,7 @@ const lexDublin: [string, string[], string, NivelCurriculo, number, string, stri
   ['guidebook', ['guidebook', 'a guidebook', 'the guidebook', 'pocket guide', 'a pocket guide', 'the pocket guide', 'guide book', 'guidebooks', 'guide books'], 'guia de viagem', 'A2', 10, 'conversa livre · objetos de Dublin'],
   ['manuscript', ['manuscript', 'the manuscript', 'a manuscript', 'manuscripts'], 'manuscrito', 'B1', 11, 'conversa livre · objetos de Dublin'],
   ['fiddle', ['fiddle', 'the fiddle', 'a fiddle', 'fiddles'], 'violino tradicional irlandês (fiddle)', 'A2', 12, 'conversa livre · objetos de Dublin'],
-  ['bridge', ['bridge', 'bridges'], 'ponte', 'A1', 13, 'conversa livre · objetos de Dublin', 'en-a1.json'],
+  ['bridge', ['bridge', 'a bridge', 'the bridge', 'bridges', 'footbridge', 'the white bridge'], 'ponte', 'A1', 13, 'conversa livre · objetos de Dublin', 'en-a1.json'],
   ['door', ['door', 'the door', 'doors', 'the doors', 'red door', 'georgian door', 'georgian doors'], 'porta (georgiana)', 'A1', 14, 'conversa livre · objetos de Dublin', 'en-a1.json'],
   ['watch', ['watch', 'watches', 'pocket watch', 'pocket watches'], 'relógio de pulso ou de bolso', 'A2', 15, 'conversa livre · objetos de Dublin', 'en-a2.json'],
   ['book', ['book', 'books', 'old book', 'old books'], 'livro', 'A1', 16, 'conversa livre · objetos de Dublin', 'en-a1.json'],
@@ -230,6 +230,14 @@ const lexDublin: [string, string[], string, NivelCurriculo, number, string, stri
   ['library', ['library', 'the library', 'the old library', 'libraries'], 'biblioteca', 'A1', 19, 'conversa livre · objetos de Dublin'],
   ['book-of-kells', ['book of kells', 'the book of kells'], 'Livro de Kells (manuscrito medieval)', 'A1', 20, 'conversa livre · objetos de Dublin'],
   ['stamp', ['stamp', 'a stamp', 'the stamp', 'stamps'], 'selo', 'A1', 21, 'conversa livre · objetos de Dublin'],
+  ['river', ['river', 'a river', 'the river', 'rivers', 'river liffey'], 'rio', 'A1', 22, 'conversa livre · objetos de Dublin', 'en-a1.json'],
+  ['arch', ['arch', 'an arch', 'the arch', 'arches', 'stone arch'], 'arco', 'A1', 23, 'conversa livre · objetos de Dublin'],
+  ['notebook', ['notebook', 'a notebook', 'the notebook', 'my notebook', 'notebooks'], 'caderno', 'A1', 24, 'conversa livre · objetos de Dublin', 'en-a1.json'],
+  ['red-collar', ['red collar', 'a red collar', 'the red collar', 'small red collar', 'red collars', 'dog collar', 'dog collars', 'collar', 'a collar', 'the collar', 'collars'], 'coleira vermelha', 'A1', 25, 'conversa livre · objetos de Dublin'],
+  ['lead', ['lead', 'a lead', 'the lead', 'dog lead', 'dog leads', 'leads', 'leash', 'a leash', 'the leash', 'leashes'], 'guia (de cachorro)', 'A1', 26, 'conversa livre · objetos de Dublin'],
+  ['bench', ['bench', 'a bench', 'the bench', 'green bench', 'the green bench', 'park bench', 'benches'], 'banco (de parque)', 'A1', 27, 'conversa livre · objetos de Dublin'],
+  ['lake', ['lake', 'a lake', 'the lake', 'lakes', 'park lake'], 'lago', 'A1', 28, 'conversa livre · objetos de Dublin', 'en-a1.json'],
+  ['flowerbed', ['flowerbed', 'a flowerbed', 'the flowerbed', 'flowerbeds', 'flower bed', 'flower beds'], 'canteiro de flores', 'A1', 29, 'conversa livre · objetos de Dublin'],
 ]
 
 export const curriculoEn: CurriculoIdioma = {
