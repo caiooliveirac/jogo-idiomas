@@ -119,3 +119,20 @@ npx vitest run src/core/conversa/dublin.test.ts src/core/dublin-curriculo.test.t
 > node scripts/zonas.mjs --base origin/main --zona cidade:dublin
 
 dentro da zona cidade:dublin (8 arquivos)
+
+## Rodada de correção — diagnóstico confirmado
+Base origin/mission/846: 2330c37d
+Entradas eoin nos catálogos da base (nenhuma):
+
+Teste focado: npx vitest run server/voz.test.ts server/vozes-catalogo.test.ts (exit 1)
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 15 passed (17)
+   Start at  09:01:40
+   Duration  1.72s (import 36%, transform 33%, tests 30%, worker 1%)
+
+Falhas: server/voz.test.ts:105 — dublin: eoin; server/vozes-catalogo.test.ts:33 — dublin.eoin.
+Zona cidade:dublin: exit 0 (9 arquivos).
+Check integral não repetido sobre código idêntico: falhas reproduzidas isoladamente; build anterior permanece válida.
