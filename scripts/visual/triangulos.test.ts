@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { triangulosGlb } from './triangulos.mjs'
+// @ts-expect-error script .mjs sem tipos
+import { inspecionarGeometriaGlbBuffer } from '../assets-mobile.mjs'
 
 function glb(json: object): Buffer {
   let txt = JSON.stringify(json)
@@ -26,4 +28,17 @@ describe('triangulosGlb (orçamento por marco do motor visual)', () => {
   it('recusa arquivo que não é GLB', () => {
     expect(() => triangulosGlb(Buffer.from('not a glb file at all'))).toThrow(/GLB/)
   })
+})
+
+it('a medição do perfil mobile não conta malhas órfãs fora da cena padrão', () => {
+  const json = {
+    asset: { version: '2.0' },
+    accessors: [{ count: 9 }],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    nodes: [{ mesh: 0 }],
+    scenes: [{ nodes: [] }, { nodes: [0] }],
+    scene: 0,
+  }
+  expect(inspecionarGeometriaGlbBuffer(glb(json)).triangulos).toBe(0)
+  expect(inspecionarGeometriaGlbBuffer(glb({ ...json, scene: 1 })).triangulos).toBe(3)
 })

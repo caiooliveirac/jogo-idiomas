@@ -415,7 +415,7 @@ function contarGeometriaGltfJson(json) {
 
   let triangulos = 0
   let drawCalls = 0
-  if (usosPorMalha.size > 0) {
+  if (nodes.length > 0 || Array.isArray(json.scenes)) {
     for (const [mIdx, usos] of usosPorMalha.entries()) {
       triangulos += meshStats[mIdx].triangulos * usos
       drawCalls += meshStats[mIdx].drawCalls * usos

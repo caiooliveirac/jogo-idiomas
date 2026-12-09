@@ -4,8 +4,8 @@
 // Norte = -z (Connolly Station, Moore Street Market, Bachelors Walk).
 // Sul = +z (Temple Bar, Trinity College, Grafton Street, George's Street Arcade,
 // St Stephen's Green, Merrion Square, Dublin Castle · Record Tower, Christ Church Cathedral e Guinness Storehouse).
-// Nota sobre GLBs (#806): `modelo` e `kitCasas` só são declarados quando o `.glb` existe e foi aprovado em `t1` (#805);
-// enquanto `t1` não entregar `public/modelos/dublin-*.glb`, o fallback procedural explícito permanece ativo sem 404.
+// Nota sobre GLBs (#806): `modelo` e `kitCasas` só são declarados quando o `.glb` existe e foi aprovado;
+// bloqueio artístico confirmado em #805/#818: sem GLBs Dublin, apenas fallback procedural, sem 404.
 import type { PavilhaoEstacao } from '../core/estacoes.ts'
 import type { MapData } from '../core/map.ts'
 import type { EstacaoVisual } from './estacoes.ts'
@@ -281,7 +281,7 @@ export const dublinMapa: MapData = {
   ],
 }
 
-export type StatusMarcoDublin = 'glb-integrado' | 'fallback-procedural-pendente-t1'
+export type StatusMarcoDublin = 'glb-declarado' | 'fallback-procedural-bloqueio-artistico'
 
 export interface MarcoDublinSpec {
   id: string
@@ -292,9 +292,9 @@ export interface MarcoDublinSpec {
   coordenadas: { x: number; z: number }
   pegada: { w: number; d: number }
   frente: '+x' | '-x' | '+z' | '-z' | 'travessia-ns'
-  /** Slug canônico do GLB esperado quando t1 (#805) entregar em `public/modelos/`. */
+  /** Slug canônico do GLB esperado quando o bloqueio artístico for resolvido em `public/modelos/`. */
   modeloEsperado: string
-  /** Modelo efetivamente conectado no mapa/estação (`null` enquanto o GLB não existir). */
+  /** Modelo declarado no mapa/estação; não comprova arquivo, carga ou qualidade visual. */
   modeloAtivo: string | null
   status: StatusMarcoDublin
 }
@@ -313,7 +313,7 @@ function registroMarco(
   return {
     ...spec,
     modeloAtivo,
-    status: modeloAtivo ? 'glb-integrado' : 'fallback-procedural-pendente-t1',
+    status: modeloAtivo ? 'glb-declarado' : 'fallback-procedural-bloqueio-artistico',
   }
 }
 
