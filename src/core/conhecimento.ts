@@ -1,6 +1,6 @@
 // Motor determinístico de base canônica de conhecimento, Guia/FAQ e perguntas a NPCs (regras 5 e 12 — issue #26).
 // Módulo 100% puro: zero DOM, three.js, áudio ou chamadas de rede/IA paga em runtime.
-import { BASE_CONHECIMENTO as rawKnowledge } from './conhecimento-partes.ts'
+import { BASE_CONHECIMENTO as rawKnowledge, chavePerfil } from './conhecimento-partes.ts'
 import type { Level } from './types.ts'
 import type { DiaryEntryInput, DiaryKind } from './diario.ts'
 import { ehFormaAr, grafiaAr, hiragana, normalizarJa, normalizarZh, romajiParaKana } from './conversa/escrita.ts'
@@ -495,6 +495,19 @@ function scriptScore(
   return Math.min(94, best)
 }
 
+/** Resolve o perfil de um morador NA CIDADE informada sobre o mapa `npcs` (o mesmo id pode se repetir entre cidades). */
+export function npcProfileFromMap(npcs: Record<string, NpcKnowledgeProfile>, cityId: string, npcId: string): NpcKnowledgeProfile | undefined {
+  const composto = npcs[chavePerfil(cityId, npcId)]
+  if (composto?.city === cityId) return composto
+  const simples = npcs[npcId]
+  return simples?.city === cityId ? simples : undefined
+}
+
+/** Idem, sobre a base inteira. */
+export function npcProfileFor(base: KnowledgeBase, cityId: string, npcId: string): NpcKnowledgeProfile | undefined {
+  return npcProfileFromMap(base.npcs, cityId, npcId)
+}
+
 /** Verifica se o NPC domina a intenção canônica. */
 export function npcKnowsIntent(
   base: KnowledgeBase,
@@ -502,7 +515,7 @@ export function npcKnowsIntent(
   intent: KnowledgeIntent,
 ): boolean {
   if (intent.owners.includes(npcId)) return true
-  const profile = base.npcs[npcId]
+  const profile = npcProfileFor(base, intent.city, npcId)
   return Boolean(profile && profile.knownIntents.includes(intent.intentId))
 }
 
@@ -747,8 +760,8 @@ function buildFactEntry(intent: KnowledgeIntent, query: string, level: Level): D
   }
 }
 
-function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral): KnowledgeReferral {
-  const npcName = referral.npcName ?? (referral.npcId ? base.npcs[referral.npcId]?.name : undefined)
+function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral, cityId: string): KnowledgeReferral {
+  const npcName = referral.npcName ?? (referral.npcId ? npcProfileFor(base, referral.city ?? cityId, referral.npcId)?.name : undefined)
   return {
     npcId: referral.npcId,
     npcName,
@@ -761,7 +774,7 @@ function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral): Know
 export function intentHighlight(base: KnowledgeBase, intent: KnowledgeIntent): GuideHighlight | undefined {
   if (intent.highlight) return { ...intent.highlight }
   if (isInterfaceIntent(intent) || !intent.referral) return undefined
-  const r = resolveReferral(base, intent.referral)
+  const r = resolveReferral(base, intent.referral, intent.city)
   return {
     kind: 'mapa',
     label: r.npcName ? `${r.npcName} · ${r.place}` : r.place,
@@ -960,7 +973,7 @@ export function askGuide(
     }
   }
 
-  const referral = intent.referral ? resolveReferral(base, intent.referral) : undefined
+  const referral = intent.referral ? resolveReferral(base, intent.referral, cityId) : undefined
   const clue = intent.unlocksClue && matchesFlag(intent.unlocksClue.ifFlag, flags) ? buildClueEntry(cityId, intent.unlocksClue) : undefined
 
   return {
@@ -1007,7 +1020,7 @@ export function askNpc(
 ): NpcAnswer {
   const cityMeta = base.cities[cityId]
   const lang = cityLangOf(base, cityId)
-  const npc = base.npcs[npcId]?.city === cityId ? base.npcs[npcId] : undefined
+  const npc = npcProfileFor(base, cityId, npcId)
   const npcName = npc?.name ?? npcId
   const npcTone = npc?.tone ?? 'local'
   const persona = {
@@ -1105,7 +1118,7 @@ export function askNpc(
     : cityMeta
       ? cityMeta.notUnderstood[level]
       : fallbackNotUnderstood(level, lang)
-  const referral = intent.referral ? resolveReferral(base, intent.referral) : undefined
+  const referral = intent.referral ? resolveReferral(base, intent.referral, cityId) : undefined
   if (!referral) {
     // Intenção de mundo sem encaminhamento (dado incompleto): admite que não sabe, sem inventar destino.
     return {
