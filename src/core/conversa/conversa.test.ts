@@ -451,3 +451,77 @@ describe('#789: casamento de formas em mandarim, pedido local não latino e reso
     expect(pt.venda).toBeNull()
   })
 })
+
+describe('#840: venda adversarial até a carteira', () => {
+  const casos = [
+    { lang: 'zh', cidade: 'xian', npc: 'laoma', item: 'paomo', preco: 300, idioma: 'mandarim',
+      pedidos: ['我要这个', '我要一碗泡馍', 'wo3 yao4 yi1 wan3 pao4mo2', '我要一碗泡馍，谢谢'],
+      recusas: ['不要辣的', '不要辣子', '不要泡馍', '泡馍多少钱？', '泡馍', '我要米饭', '我要泡馍吗？', '我要泡馍吗', 'quero um chá'] },
+    { lang: 'arz', cidade: 'cairo', npc: 'sayyid', item: 'shai', preco: 150, idioma: 'árabe',
+      pedidos: ['عايز شاي', 'عايزة شاي', 'شاي لو سمحت', 'واحد شاي', '3ayiz shai', 'shai law sama7t'],
+      recusas: ['عايز', 'مش عايز شاي', 'بكام الشاي؟', 'الحساب لو سمحت', 'شاي', 'شايف', 'عايز شايف', 'عايز قهوة', 'quero um chá'] },
+    { lang: 'ja', cidade: 'kyoto', npc: 'tanaka', item: 'dango', preco: 200, idioma: 'japonês',
+      pedidos: ['だんごをください', '団子をお願いします', 'だんごにします', 'dango o kudasai'],
+      recusas: ['だんごはいくらですか？', 'だんごを食べないでください', 'だんご', 'おちゃください', 'だんごが欲しくない', 'quero um bolinho de arroz', 'o que é isso?'] },
+  ] as const
+
+  for (const c of casos) it(c.cidade + ': pedidos e recusas em local/API, saldo, memória e inventário', async () => {
+    const { FICHAS, PERCURSOS } = await import('../../content/conversa/index.ts')
+    const { world } = await import('../../content/world.ts')
+    const { rpg } = await import('../../content/rpg.ts')
+    const { newGame } = await import('../game.ts')
+    const { aplicarVenda } = await import('./ponte.ts')
+    const { fecharCenaPelaConversa, cenaPendente } = await import('./cena.ts')
+    const fichas = FICHAS[c.cidade], itens = curriculoDe(c.lang)!.itens
+    const ficha = fichas[c.npc]
+    const lex = ficha.oferece![0].exige.find(id => id.includes('.lex.'))!
+    for (const frase of ['quero um chá', 'quero um bolinho de arroz', 'o que é isso?', 'I say hello', 'شايف']) {
+      expect(acharItens(c.lang, itens, frase), c.lang + ': ' + frase).not.toContain(lex)
+    }
+    const modelo: Modelo = async () => ({
+      r: resp({ acao: 'oferecer_item', item: c.item, resolveu: [c.lang + '.can.pedir-comida'] }),
+      m: { modelo: 'x', latenciaMs: 1, entrada: 1, saida: 1, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' },
+    })
+    for (const api of [false, true]) {
+      for (const [frase, saldo, npc, vende] of [
+        ...c.pedidos.map(t => [t, c.preco, c.npc, true] as const),
+        ...c.recusas.map(t => [t, 1000, c.npc, false] as const),
+        [c.pedidos[0], c.preco - 1, c.npc, false] as const,
+        ...Object.values(fichas).filter(f => !f.oferece?.length).map(f => [c.pedidos[0], 1000, f.id, false] as const),
+      ]) {
+        const g = newGame(world.cities[c.cidade].content, world.cities[c.cidade].map, 'A1', { freeExplore: true }, rpg)
+        g.state.hero.money = saldo
+        const p = partidaVazia()
+        const r = await processarTurno(p, ped('t-840-venda', frase, { cidade: c.cidade, npc, dinheiro: saldo }),
+          { fichas, percurso: PERCURSOS[c.lang], itens, agora: 1_800_000_000_000, modelo: api ? modelo : async () => null })
+        const contexto = c.lang + ' ' + frase + ' API=' + api + ' NPC=' + npc
+        if (vende) expect(r.venda, contexto).toMatchObject({ item: c.item, preco: c.preco })
+        else expect(r.venda, contexto).toBeNull()
+        const antes = g.state.hero.items[c.item] ?? 0
+        aplicarVenda(g, r, ficha.nome)
+        expect(g.state.hero.money, contexto).toBe(saldo - (vende ? c.preco : 0))
+        expect(g.state.hero.items[c.item] ?? 0, contexto).toBe(antes + Number(vende))
+        if (vende) {
+          // A cena pode estar em outro passo (saudação do Cairo); complete-a sem segunda cobrança.
+          fecharCenaPelaConversa(g, npc, { texto: frase, entrada: 'escrita', itemVendido: c.item })
+          for (let k = 0; k < 5; k++) {
+            const passo = cenaPendente(g, npc)
+            if (!passo) break
+            fecharCenaPelaConversa(g, npc, { texto: passo.certas[0].de, entrada: 'escrita' })
+          }
+          expect(cenaPendente(g, npc), contexto).toBeNull()
+          expect(g.state.hero.money, contexto).toBe(0)
+          expect(g.state.hero.items[c.item], contexto).toBe(antes + 1)
+          g.state.hero.money = 1000
+          const { normalizeHero } = await import('../rpg.ts')
+          g.state.hero = normalizeHero(JSON.parse(JSON.stringify(g.state.hero)), c.cidade)
+          expect(aplicarVenda(g, { ...r, repetido: true }, ficha.nome), contexto).toBe(false)
+          expect(g.state.hero.money, contexto).toBe(1000)
+          expect(g.state.hero.items[c.item], contexto).toBe(antes + 1)
+        }
+        const confirmadas = relacao(p, c.cidade, npc).lembrancas.filter(l => l.tipo === 'confirmado')
+        expect(confirmadas.map(l => l.texto), contexto).toEqual(vende ? [`o jogador comprou ${ficha.oferece![0].pt} e pediu em ${c.idioma}`] : [])
+      }
+    }
+  })
+})

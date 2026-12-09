@@ -295,7 +295,7 @@ const RECIPIENTE_PT = /^(?:a |o |uma |um )?(?:tigela|copo|x[ií]cara|prato)\b/i
 
 /** Pedido em escrita não latina (`zh`, `arz`, `ja`): reconhece escrita nativa e romanização com guardas contra
  *  perguntas de identificação/preço e negações, sem aceitar português puro. */
-function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
+export function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
   const lang = f.lang
   if ((lang !== 'zh' && lang !== 'arz' && lang !== 'ja') || !f.oferece?.length) return null
   if (tem(crua, 'o que é', 'o que e', 'como se diz')) return null
@@ -312,8 +312,8 @@ function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string
 
   // Guardas explícitas: nunca transformar pergunta de identificação/preço ou negação em venda.
   if (lang === 'zh') {
-    if (t.includes('什么') || t.includes('多少钱') || / (?:shen ?me|duo ?shao) /.test(zhLat)) return null
-    if (t.includes('不要') || / bu ?yao /.test(zhLat) || /你要.*吗/.test(t) || / ni ?yao .* ma /.test(zhLat)) return null
+    if (/[?？]/.test(entrada) || tem(t, '什么', '多少钱', '吗') || / (?:shen ?me|duo ?shao) /.test(zhLat)) return null
+    if (tem(t, '不要', '不想', '不需要', '没要') || / bu ?(?:yao|xiang|xu ?yao) /.test(zhLat) || / ma $/.test(zhLat)) return null
   } else if (lang === 'arz') {
     if ((/[?؟]/.test(entrada) && !palavraAr('ممكن') && !arLatRe(/ m[ou]mk[ie]n /))
       || palavraAr('ايه', 'ايش', 'بكام', 'كام', 'فين', 'مين', 'ليه', 'امتى')
@@ -322,8 +322,8 @@ function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string
     if (palavraAr('مش', 'مفيش', 'بلاش', 'لا')
       || arLatRe(/ (?:m[aei]?sh?|maf[ie]+sh|balash|la2?) /)) return null
   } else {
-    if (t.includes('なんですか') || t.includes('何ですか') || t.includes('ですか') || t.includes('いくら')) return null
-    if (t.includes('ないで') || t.includes('いりません') || t.includes('要りません') || t.includes('いらない') || t.includes('要らない')
+    if (/[?？]/.test(entrada) || t.includes('なんですか') || t.includes('何ですか') || t.includes('ですか') || t.includes('いくら')) return null
+    if (tem(t, 'ないで', 'なくて', 'ません', 'ほしくない', '欲しくない') || t.includes('いらない') || t.includes('要らない')
       || t.includes('だいじょうぶ') || t.includes('大丈夫') || t.includes('ごめんください') || t.includes('よろしく')) return null
   }
 
@@ -416,7 +416,15 @@ function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string
       || t.includes('みっつ') || t.includes('三つ')
   }
 
-  const o = citado ?? (pedeDireto && !citouOutroObjeto && f.oferece.length === 1 ? f.oferece[0] : null)
+  // Sem produto citado, não converta outro prato desconhecido na oferta única.
+  const generico = lang === 'zh'
+    ? /^(?:服务员|老板)?(?:我要(?:这个|一个|一碗|一份)?|来(?:一个|一碗|一份)|要(?:这个|一个|一碗|一份))(?:谢谢)?$/.test(t)
+      || /^(?:fuwuyuan|laoban)?(?:woyao(?:zhege|yige|yiwan|yifen)?|lai(?:yige|yiwan|yifen)|yao(?:zhege|yige|yiwan|yifen))(?:xiexie)?$/.test(t)
+    : lang === 'arz'
+      ? palavraAr('عايز', 'عايزه', 'عاوز', 'عاوزه') && arPalavras.length === 1
+        || /^(?:عايز طبق كشري|ممكن كوبايه من فضلك|لو سمحت|من فضلك)$/.test(arEsp.trim())
+      : /^(?:はい)?(?:これを?)?(?:ください|下さい|おねがいします|お願いします)$/.test(t)
+  const o = citado ?? (pedeDireto && generico && !citouOutroObjeto && f.oferece.length === 1 ? f.oferece[0] : null)
   if (!o || (!pedeDireto && !(pedeComItem && citado))) return null
   return { item: o.item, nome: o.item, pt: o.pt }
 }
