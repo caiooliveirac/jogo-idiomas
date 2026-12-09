@@ -1,0 +1,63 @@
+DADOS SINTÉTICOS (não produção): fixture criada localmente para testar a janela e os agregados.
+=== Diagnóstico da conversa livre (2026-12-03 a 2026-12-09, 7 dias) ===
+Diretório de dados: /work/repo/docs/evidencias/issue-968/diagnostico-fixture
+Arquivos de log na janela: 2/7 · linhas lidas: 36 (áudio/TTS/STT ignoradas: 1, inválidas: 0)
+
+1. Resumo dos logs LLM (conversa vs assistente)
+- Conversa com NPCs: 31 chamadas · 25 ok (80.6%) · 6 falhas · gasto US$ 0.6000
+  • Falhas conversa: teto-diario=1, sem-chave=1, erro HTTP/API=1, abortado=1, recusa/parse=2 (recusa=1, parse=1)
+- Assistente (tradutor/ajudas): 2 chamadas · 1 ok (50.0%) · 1 falhas · gasto US$ 0.1100
+  • Falhas assistente: teto-diario=1, sem-chave=0, erro HTTP/API=0, abortado=0, recusa/parse=0
+  • Por ação: traduzir=1 (US$ 0.1100), ideias=1 (US$ 0.0000)
+- Gasto total combinado: US$ 0.7100 (conversa 84.5% · assistente 15.5%)
+
+- conversa/low: 23 ok · gasto dos ok US$ 0.4600 · latência p50/p90=420/420 ms (23 amostras)
+- conversa/medium: 2 ok · gasto dos ok US$ 0.1200 · latência p50/p90=800/2000 ms (2 amostras)
+- assistente/low: 1 ok · gasto dos ok US$ 0.1100 · latência p50/p90=300/300 ms (1 amostras)
+
+- Turnos locais registrados pelo servidor (não somados como chamadas LLM): 2
+  • provedor/teto-diario: 1
+  • provedor/erro-api: 1
+
+2. Gasto e falhas por dia
+Data       | Conv ok/tot | Falhas conv (teto/api/abort/rec/sem chave) | Conv USD   | Assist ok/tot | Assist USD | Total USD
+-----------+-------------+----------------------------------+------------+---------------+------------+-----------
+2026-12-03 | 0/0         | 0 (0/0/0/0/0)                    |     0.0000 | 0/0           |     0.0000 |    0.0000
+2026-12-04 | 0/0         | 0 (0/0/0/0/0)                    |     0.0000 | 0/0           |     0.0000 |    0.0000
+2026-12-05 | 0/0         | 0 (0/0/0/0/0)                    |     0.0000 | 0/0           |     0.0000 |    0.0000
+2026-12-06 | 0/0         | 0 (0/0/0/0/0)                    |     0.0000 | 0/0           |     0.0000 |    0.0000
+2026-12-07 | 0/0         | 0 (0/0/0/0/0)                    |     0.0000 | 0/0           |     0.0000 |    0.0000
+2026-12-08 | 22/22       | 0 (0/0/0/0/0)                    |     0.4400 | 0/0           |     0.0000 |    0.4400
+2026-12-09 | 3/9         | 6 (1/1/1/2/1)                    |     0.1600 | 1/2           |     0.1100 |    0.2700
+
+3. NPCs mais acionados nos logs (conversa)
+- ronan: 24 chamadas (22 ok, 2 falhas) · US$ 0.4600
+- eoin: 6 chamadas (3 ok, 3 falhas) · US$ 0.1400
+- maeve: 1 chamadas (0 ok, 1 falhas) · US$ 0.0000
+
+4. Detalhamento de erros HTTP/API
+- [conversa] 1x HTTP 500: erro fictício
+
+5. Suspeitas de picos ou testes batendo em produção
+Atribuição a testes não é comprovável pelos logs agregados: picos e rajadas são apenas indícios, não identificação do autor.
+- [rajada-curta] Rajada automatizada provável: 22 chamadas em 21s a partir de 2026-12-08 12:25:00 UTC.
+- [concentracao-npc] Concentração em 2026-12-08: NPC "ronan" recebeu 22/22 chamadas (100%, US$ 0.4400).
+- [pressao-teto] 2026-12-09: 2 bloqueios por teto-diario (1 conversa, 1 assistente); gasto US$ 0.2700 (conversa US$ 0.1600, assistente US$ 0.1100 = 41%).
+
+6. Contas (contas/*.json) — turnos vs turnosLocais
+- Contas lidas: 1 (1 com turnos; inválidas: 0)
+- Total geral: 5 turnos (2 via API, 3 locais = 60.0% local) · 1 conversas · US$ 0.1400
+Obs.: fração aproximada dos resumos preservados (agrupados pela data de fim da conversa); versões antigas contavam também a abertura local no numerador. Sem o histórico completo, não é possível corrigir retroativamente nem isolar turnos por hora.
+- Na janela (2026-12-03 a 2026-12-09): 5 turnos (2 via API, 3 locais = 60.0% local)
+- Por conta (ordenado por turnos):
+  • fixture-conta [fixture-mobile]: 3/5 locais (60.0%) em 1 conversas · US$ 0.1400 | últimos 7d: 3/5 locais (60.0%)
+
+7. Episódio: 2026-12-09T12:25:00.000Z ±5 min; morador: eoin
+- 2026-12-09T12:24:00.000Z · eoin · conversa/ok · US$ 0.0500
+- 2026-12-09T12:25:00.000Z · eoin · conversa/teto-diario · US$ 0.0000
+- 2026-12-09T12:25:00.001Z · eoin · turno-local/provedor/teto-diario
+- 2026-12-09T12:25:02.000Z · eoin · conversa/sem-chave · US$ 0.0000
+- 2026-12-09T12:25:03.000Z · eoin · conversa/erro-api: 500 erro fictício · US$ 0.0000
+- 2026-12-09T12:25:04.000Z · eoin · turno-local/provedor/erro-api
+- 2026-12-09T12:25:05.000Z · eoin · conversa/ok · US$ 0.0700
+Obs.: ausência de chamada não prova problema de rede/sessão; o pedido pode não ter chegado ao servidor. Compare com os logs HTTP/serviço e o estado da partida, sem confundir coincidência temporal com prova.
