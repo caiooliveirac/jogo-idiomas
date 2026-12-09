@@ -47,7 +47,14 @@ dentro da zona cidade:cairo (4 arquivos)
 exit 0
 ```
 
-## 4. Geometria e folgas conferidas por teste (sem navegador)
+## 4. Verificação completa (`npm run check && npm run build`)
+
+```
+npm run check: exit 0 (tsc + vitest completo + peso + currículo + escala OK)
+npm run build: exit 0 (vite client ✓ 1.41s, vite ssr ✓ 444ms)
+```
+
+## 5. Geometria e folgas conferidas por teste (sem navegador)
 
 - Rua adicionada: `{ nome: 'حارة الدرب الأصفر · Harat al-Darb al-Asfar', de: { x: 42, z: 31 }, ate: { x: 42, z: -37 }, largura: 3 }`
 - Slug no render (`montarRuas`): `rua:harat-al-darb-al-asfar`
