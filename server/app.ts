@@ -193,7 +193,11 @@ function criarSinalRequisicao(req: IncomingMessage, res: ServerResponse) {
 function sanitizarSaude(info: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {}
   // Saúde é metadado público, não um espelho da configuração.
-  for (const k of ['modelo', 'raciocinio', 'esforco', 'pensamento', 'regras', 'apiConfigurada', 'base', 'accessAtivo']) {
+  for (const k of [
+    'modelo', 'raciocinio', 'esforco', 'esforcoAssistente',
+    'tetoUsdDia', 'tetoAssistenteUsdDia',
+    'pensamento', 'regras', 'apiConfigurada', 'base', 'accessAtivo',
+  ]) {
     const v = info[k]
     if (typeof v === 'string' || typeof v === 'boolean' || typeof v === 'number') out[k] = v
   }

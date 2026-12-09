@@ -99,14 +99,44 @@ describe('voz dos moradores: geração', () => {
 })
 
 describe('voz dos moradores: tabela de vozes', () => {
-  it('todo morador com conversa livre tem voz própria, distinta dentro da cidade; cada idioma tem voz padrão', () => {
-    for (const [cidade, fichas] of Object.entries(FICHAS)) {
-      const ids = Object.keys(fichas).map(npc => VOZ_POR_MORADOR[cidade]?.[npc]?.id)
-      expect(ids.every(id => typeof id === 'string' && /^[A-Za-z0-9]{20}$/.test(id!)), `${cidade}: ${Object.keys(fichas).filter(n => !VOZ_POR_MORADOR[cidade]?.[n]).join(', ')}`).toBe(true)
+  it('vozes dedicadas são válidas e distintas por cidade; demais moradores de FICHAS resolvem via VOZ_PADRAO respeitando gênero', () => {
+    expect(Object.keys(VOZ_POR_MORADOR).sort()).toEqual(Object.keys(FICHAS).sort())
+    let totalDedicadas = 0
+    for (const [cidade, vozes] of Object.entries(VOZ_POR_MORADOR)) {
+      const ids = Object.values(vozes).map(v => v.id)
+      totalDedicadas += ids.length
+      expect(ids.every(id => typeof id === 'string' && /^[A-Za-z0-9]{20}$/.test(id)), `${cidade}: voice_id inválido`).toBe(true)
       expect(new Set(ids).size, `${cidade}: voz repetida`).toBe(ids.length)
+      for (const [npc, v] of Object.entries(vozes)) {
+        expect(v.nome.trim().length, `${cidade}.${npc}: nome vazio`).toBeGreaterThan(0)
+        // Voz dedicada prevalece independentemente do parâmetro de gênero.
+        expect(vozDoMorador(cidade, npc, 'de', 'm')).toBe(v.id)
+        expect(vozDoMorador(cidade, npc, 'de', 'f')).toBe(v.id)
+      }
+    }
+    expect(totalDedicadas).toBeGreaterThanOrEqual(34)
+
+    for (const [cidade, fichas] of Object.entries(FICHAS)) {
+      for (const [npc, ficha] of Object.entries(fichas)) {
+        const dedicada = VOZ_POR_MORADOR[cidade]?.[npc]?.id
+        const padrao = VOZ_PADRAO[ficha.lang === 'arz' ? 'ar' : ficha.lang]
+        expect(padrao, `${cidade}.${npc}: idioma ${ficha.lang} sem VOZ_PADRAO`).toBeDefined()
+        if (dedicada) {
+          expect(vozDoMorador(cidade, npc, ficha.lang)).toBe(dedicada)
+        } else {
+          expect(vozDoMorador(cidade, npc, ficha.lang)).toBe(padrao.f.id)
+          expect(vozDoMorador(cidade, npc, ficha.lang, 'f')).toBe(padrao.f.id)
+          expect(vozDoMorador(cidade, npc, ficha.lang, 'm')).toBe(padrao.m.id)
+        }
+      }
       const lang = Object.values(fichas)[0].lang
-      expect(vozDoMorador(cidade, 'morador-novo', lang)).toMatch(/^[A-Za-z0-9]{20}$/)
-      expect(VOZ_PADRAO[lang === 'arz' ? 'ar' : lang]).toBeDefined()
+      const padrao = VOZ_PADRAO[lang === 'arz' ? 'ar' : lang]
+      expect(padrao.f.id).toMatch(/^[A-Za-z0-9]{20}$/)
+      expect(padrao.m.id).toMatch(/^[A-Za-z0-9]{20}$/)
+      expect(padrao.f.id).not.toBe(padrao.m.id)
+      expect(vozDoMorador(cidade, 'morador-novo', lang)).toBe(padrao.f.id)
+      expect(vozDoMorador(cidade, 'morador-novo', lang, 'f')).toBe(padrao.f.id)
+      expect(vozDoMorador(cidade, 'morador-novo', lang, 'm')).toBe(padrao.m.id)
     }
   })
 
