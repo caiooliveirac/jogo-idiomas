@@ -1,5 +1,6 @@
 // Interface da conversa livre (sem navegador): camadas por idioma, folha de baixo mobile, barra única,
 // sub-painel exclusivo, resposta em 1–2 toques como apoio e palavras tocáveis nos 6 idiomas.
+import { ic } from './icones.ts'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
@@ -77,7 +78,7 @@ describe('conversa livre: 🎤 e "Perguntar sobre a cidade" (#612)', () => {
       expect(html).toContain(`placeholder="${placeholderDe(lang)}"`)
       expect(html).toContain('class="cl-mic alvo-toque" data-voz-mic aria-pressed="false"')
       expect(html).toContain('/<span lang="pt">PT</span>')
-      expect(html).toContain('<button type="submit" class="alvo-toque" aria-label="enviar">➤</button>')
+      expect(html).toContain(`<button type="submit" class="alvo-toque" aria-label="enviar">${ic('enviar')}</button>`)
     }
     expect(renderClFormHtml('arz')).toContain('lang="arz" dir="rtl"')
     const sem = renderClFormHtml('de', { suportado: false, idioma: 'alvo' })
@@ -97,11 +98,11 @@ describe('conversa livre: 🎤 e "Perguntar sobre a cidade" (#612)', () => {
 describe('conversa por voz na tela existente (#678)', () => {
   it('barra de 1 toque: botão 🎙️ (alvo ≥ 44 px pela classe), estado vivo e instrução curta quando destacada', () => {
     const h = renderBarraVozHtml({ ativa: false, destaque: true, estado: 'parado', suportado: true })
-    expect(h).toContain('class="cl-voz-btn alvo-toque" aria-pressed="false">🎙️ Conversa por voz</button>')
+    expect(h).toContain(`class="cl-voz-btn alvo-toque" aria-pressed="false">${ic('microfone-voz')} Conversa por voz</button>`)
     expect(h).toContain('cl-voz-destaque')
     expect(h).toContain('Toque uma vez e fale.')
     const ativa = renderBarraVozHtml({ ativa: true, destaque: false, estado: 'interrompido', suportado: true })
-    expect(ativa).toContain('aria-pressed="true">⏹ Parar voz')
+    expect(ativa).toContain(`aria-pressed="true">${ic('parar')} Parar voz`)
     expect(ativa).toContain('data-estado="interrompido"')
     expect(ativa).toContain('✋ interrompido')
     for (const e of ['ouvindo', 'pensando', 'falando', 'interrompido', 'texto'] as const) expect(rotuloEstadoVoz(e)).toMatch(new RegExp(e))
@@ -109,7 +110,7 @@ describe('conversa por voz na tela existente (#678)', () => {
   })
   it('balão endereçável por índice; a marca (interrompida) é discreta', () => {
     const h = renderBalaoHtml({ orig: 'Langsamer?', rom: '', pt: 'Mais devagar?' }, { orig: true, rom: false, pt: true }, 'de', 2)
-    expect(h).toMatch(/^<p class="cl-balao" data-i="2"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">🔊<\/button>/)
+    expect(h).toMatch(/^<p class="cl-balao" data-i="2"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir"><svg class="ic" data-ic="som"/)
     expect(MARCA_INTERROMPIDA).toBe('<small class="cl-interrompida">(interrompida)</small>')
   })
   it('rota jogável: ?conversa=<npc> só com ficha na cidade; nível da URL ou A1; voz e teste', () => {
@@ -597,7 +598,7 @@ describe('conversa livre (#753): folha de baixo, zero foco automático, sub-pain
     expect(html).toContain('aria-expanded="false"')
     expect(html).toContain('<input class="alvo-toque"')
     expect(html).toContain('class="cl-mic alvo-toque"')
-    expect(html).toContain('<button type="submit" class="alvo-toque" aria-label="enviar">➤</button>')
+    expect(html).toContain(`<button type="submit" class="alvo-toque" aria-label="enviar">${ic('enviar')}</button>`)
     expect(alternarSubpainel('nenhum', 'ajuda')).toBe('ajuda')
     expect(alternarSubpainel('ajuda', 'ajuda')).toBe('nenhum')
     expect(alternarSubpainel('ajuda', 'cidade')).toBe('cidade')
