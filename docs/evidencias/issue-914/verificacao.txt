@@ -1,0 +1,121 @@
+# Verificação da parte t3 — issue 914
+
+Base: 2330c37d (mission/846); git merge-base --is-ancestor origin/mission/819 HEAD saiu 1.
+Inspeção: tipos Ficha, Contexto e CityContent não incluem jeitoDeEnsinar, PautaAula, fase ou pautas; os dois catálogos de voz não têm Eoin.
+
+## npm run check (exit 1; tsc passou; único erro de testes: voz ausente)
+
+- true
++ false
+
+ ❯ server/voz.test.ts:105:179
+    103|     for (const [cidade, fichas] of Object.entries(FICHAS)) {
+    104|       const ids = Object.keys(fichas).map(npc => VOZ_POR_MORADOR[cidad…
+    105|       expect(ids.every(id => typeof id === 'string' && /^[A-Za-z0-9]{2…
+       |                                                                                                                                                                                   ^
+    106|       expect(new Set(ids).size, `${cidade}: voz repetida`).toBe(ids.le…
+    107|       const lang = Object.values(fichas)[0].lang
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/vozes-catalogo.test.ts > catálogo de vozes da conversa (eleven_v4_turbo) > (a) cobre todos os NPCs de FICHAS das cidades jogáveis + freiburg.lena
+AssertionError: dublin.eoin: expected null not to be null
+ ❯ server/vozes-catalogo.test.ts:33:153
+     31|   it('(a) cobre todos os NPCs de FICHAS das cidades jogáveis + freibur…
+     32|     expect(Object.keys(CATALOGO_VOZES).sort()).toEqual(Object.keys(FIC…
+     33|     for (const [cidade, fichas] of Object.entries(FICHAS)) for (const …
+       |                                                                                                                                                         ^
+     34|     expect(vozDoNpc('freiburg', 'lena')).not.toBeNull()
+     35|     expect(todos.length).toBeGreaterThanOrEqual(28)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 291 passed (293)
+      Tests  2 failed | 5022 passed | 1 expected fail | 1 skipped (5026)
+   Start at  08:29:24
+   Duration  841.87s (tests 86%, import 12%, transform 1%)
+
+    Isolate  293 workers spawned · ~137ms startup each (spawn + environment, per file)
+             at least ~39.92s faster with isolate: false — reuses workers across files instead of one per file
+
+
+## npm run build (exit 0; executado separadamente após check interromper a cadeia)
+transforming...
+✓ 395 modules transformed.
+✓ built in 1.86s
+transforming...
+✓ 560 modules transformed.
+✓ built in 588ms
+
+## Verificações seguintes à etapa Vitest do check
+=== node scripts/peso.mjs
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 583 B / 2662 B
+OK  patch/inicio.md: 139 B / 2048 B
+OK  patch/01-pendentes.md: 1218 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
+OK  patch/handoffs/2026-12-08-codex-revisao-conversa-737.md: 480 B / 1024 B
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+exit=0
+=== node scripts/curriculo.mjs --checar
+matriz do currículo desatualizada (curriculo/matriz-en.md): rode npm run curriculo
+exit=1
+=== node scripts/lista-alvo.mjs de --checar
+lista-alvo de A1: em dia
+exit=0
+=== node scripts/lista-alvo.mjs de --nivel A2 --checar
+lista-alvo de A2: em dia
+exit=0
+=== node scripts/validar-entrega.mjs
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+exit=0
+=== node scripts/escala.mjs
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+exit=0
+=== npm run lexico -- dublin
+
+> lexico
+> node scripts/lexico.mjs dublin
+
+Nada a corrigir em dublin.
+exit=0
+
+A matriz de inglês foi regenerada após o diagnóstico. Nova execução de node scripts/curriculo.mjs --checar: matriz do currículo em dia (exit 0).
+
+## Testes focados após ajuste de formas e matriz
+npx vitest run src/core/conversa/dublin.test.ts src/core/dublin-curriculo.test.ts server/dublin-api.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  3 passed (3)
+      Tests  33 passed (33)
+   Start at  08:44:27
+   Duration  2.44s (import 37%, tests 33%, transform 29%, worker 1%)
+
+    Isolate  3 workers spawned · ~128ms startup each (spawn + environment, per file)
+             at least ~255ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+## Zona
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:dublin
+
+dentro da zona cidade:dublin (8 arquivos)
