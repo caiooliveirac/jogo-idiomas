@@ -230,6 +230,19 @@ const lexDublin: [string, string[], string, NivelCurriculo, number, string, stri
   ['library', ['library', 'the library', 'the old library', 'libraries'], 'biblioteca', 'A1', 19, 'conversa livre · objetos de Dublin'],
   ['book-of-kells', ['book of kells', 'the book of kells'], 'Livro de Kells (manuscrito medieval)', 'A1', 20, 'conversa livre · objetos de Dublin'],
   ['stamp', ['stamp', 'a stamp', 'the stamp', 'stamps'], 'selo', 'A1', 21, 'conversa livre · objetos de Dublin'],
+  // #836: objetos à vista das fichas autorais novas. Formas iguais às de src/content/dublin-lexico.ts.
+  ['bench', ['bench', 'the bench', 'a bench', 'benches', 'green bench', 'the green bench'], 'banco (do parque)', 'A1', 22, 'conversa livre · objetos de Dublin'],
+  ['ducks', ['duck', 'ducks', 'the duck', 'the ducks', 'a duck'], 'patos (do lago)', 'A1', 23, 'conversa livre · objetos de Dublin'],
+  ['bandstand', ['bandstand', 'the bandstand', 'a bandstand', 'bandstands'], 'coreto', 'A1', 24, 'conversa livre · objetos de Dublin'],
+  ['collar', ['collar', 'the collar', 'a collar', 'collars', 'red collar', 'the red collar'], 'coleira', 'A1', 25, 'conversa livre · objetos de Dublin'],
+  ['dog', ['dog', 'the dog', 'a dog', 'dogs', 'my dog'], 'cachorro', 'A1', 26, 'conversa livre · objetos de Dublin'],
+  ['river', ['river', 'the river', 'a river', 'rivers', 'liffey', 'the liffey'], 'rio (o Liffey)', 'A1', 27, 'conversa livre · objetos de Dublin'],
+  ['bow', ['bow', 'the bow', 'a bow', 'bows'], 'arco (do violino)', 'A1', 28, 'conversa livre · objetos de Dublin'],
+  ['whistle', ['whistle', 'the whistle', 'a whistle', 'whistles', 'tin whistle'], 'apito de lata (tin whistle)', 'A1', 29, 'conversa livre · objetos de Dublin'],
+  ['cabbage', ['cabbage', 'the cabbage', 'a cabbage', 'cabbages'], 'repolho', 'A1', 30, 'conversa livre · objetos de Dublin'],
+  ['hat', ['hat', 'the hat', 'a hat', 'hats'], 'chapéu', 'A1', 31, 'conversa livre · objetos de Dublin'],
+  ['pencil', ['pencil', 'the pencil', 'a pencil', 'pencils'], 'lápis', 'A1', 32, 'conversa livre · objetos de Dublin'],
+  ['bicycle', ['bicycle', 'the bicycle', 'a bicycle', 'bicycles', 'bike', 'the bike', 'a bike', 'bikes'], 'bicicleta', 'A1', 33, 'conversa livre · objetos de Dublin'],
 ]
 
 export const curriculoEn: CurriculoIdioma = {

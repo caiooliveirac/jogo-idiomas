@@ -1,12 +1,19 @@
-// Conversa livre em Dublin (#683): seis fichas, motor local em inglês (sem API), venda com o preço da tabela canônica
-// da missão #674 e evidência `en.*`, recusa de venda em quem não vende, encontros simétricos e percurso A1 → A2 → B1.
+// Conversa livre em Dublin (#683, #836): catorze fichas autorais, motor local em inglês (sem API), venda com o preço
+// da tabela canônica da missão #674 e evidência `en.*`, recusa de venda em quem não vende, encontros simétricos e
+// percurso A1 → A2 → B1.
 // Sem navegador. O currículo de inglês (src/content/curriculo/en.ts) é da parte t1: quando ele existe, os testes usam
 // os itens reais (e cobram que todo id citado exista lá); enquanto não existe, usam o mínimo abaixo, o mesmo contrato.
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { ItemCurriculo } from '../curriculo.ts'
+import { FICHAS } from '../../content/conversa/index.ts'
 import { AOIFE, FICHAS_DUBLIN, PERCURSO_EN, UNIDADES_EN } from '../../content/conversa/dublin.ts'
+import { world } from '../../content/world.ts'
+import { CANONICAL_KNOWLEDGE } from '../conhecimento.ts'
+import { fichasDaCidade } from './ficha-derivada.ts'
+import { substituiCena } from './gatilho.ts'
+import type { Game } from '../game.ts'
 import { LEX_DUBLIN } from '../../content/dublin-lexico.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { acharItens, memoriaVazia } from './motor.ts'
@@ -44,11 +51,22 @@ const FIXTURE_CAN: ItemCurriculo[] = [
   can('justificar-opiniao', ['because']),
   can('viagem', ['day trip', 'i am going to', "i'm going to"]),
   can('transporte', ['by train', 'the dart', 'by bus']),
+  can('orientar-parque', ['by the pond', 'near the gate', 'on the bench']),
+  can('pedir-ajuda', ['can you help me', 'could you help me']),
+  can('pedir-direcoes', ['where is', 'how do i get to', 'straight ahead']),
+  can('preferencias', ['i like', 'i prefer', 'my favourite']),
+  can('musica-evento', ['live music', 'trad session', 'folk song', 'favourite tune']),
 ]
 const ITENS: readonly ItemCurriculo[] = curriculoEn?.itens ?? [...FIXTURE_CAN, ...LEX_DUBLIN]
 const IDS = new Set(ITENS.map(i => i.id))
 
 const F = FICHAS_DUBLIN
+const ORIGINAIS = ['aoife', 'ciaran', 'maeve', 'niamh', 'orla', 'seamus'] as const
+const NOVAS = ['aisling', 'colin', 'declan', 'eoin', 'fiona', 'padraig', 'ronan', 'siobhan'] as const
+const GENERO: Record<(typeof NOVAS)[number], 'f' | 'm'> = {
+  aisling: 'f', fiona: 'f', siobhan: 'f', colin: 'm', declan: 'm', eoin: 'm', padraig: 'm', ronan: 'm',
+}
+type ComCena = { genero?: 'f' | 'm'; cenaPrimeiro?: boolean }
 const semApi: Modelo = async () => null
 const T0 = Date.UTC(2026, 11, 7, 9)
 const deps = (agora = T0) => ({ fichas: F, percurso: PERCURSO_EN, itens: ITENS, agora, modelo: semApi })
@@ -69,12 +87,15 @@ function idsCitados(): string[] {
 }
 
 describe('Dublin: fichas canônicas', () => {
-  it('exatamente 6 moradores (meta conversa: 6), todos dublin/en, cadências 2/2/2', () => {
-    expect(Object.keys(F).sort()).toEqual(['aoife', 'ciaran', 'maeve', 'niamh', 'orla', 'seamus'])
+  it('catorze moradores autorais (os 6 originais e os 8 de #836), todos dublin/en', () => {
+    expect(Object.keys(F).sort()).toEqual(['aisling', 'aoife', 'ciaran', 'colin', 'declan', 'eoin', 'fiona', 'maeve', 'niamh', 'orla', 'padraig', 'ronan', 'seamus', 'siobhan'])
     const cad: Record<string, number> = {}
+    const cadOriginais: Record<string, number> = {}
     for (const [id, f] of Object.entries(F)) {
       expect(f).toMatchObject({ id, cidade: 'dublin', lang: 'en' })
+      expect(f.derivada, id).toBeUndefined()
       cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
+      if ((ORIGINAIS as readonly string[]).includes(id)) cadOriginais[f.cadencia] = (cadOriginais[f.cadencia] ?? 0) + 1
       for (const campo of ['quem', 'personalidade', 'jeitoDeFalar', 'humor', 'motivo'] as const) expect(f[campo].length, `${id}.${campo}`).toBeGreaterThan(20)
       for (const campo of ['gostos', 'opinioes', 'relacoes', 'fatos', 'improvisavel', 'desconhece', 'curiosidades'] as const) expect(f[campo].length, `${id}.${campo}`).toBeGreaterThanOrEqual(3)
       expect(Object.keys(f.rotina).sort()).toEqual(['manha', 'noite', 'tarde'])
@@ -89,7 +110,80 @@ describe('Dublin: fichas canônicas', () => {
       }
       expect(f.oportunidades?.length, id).toBeGreaterThan(0)
     }
-    expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
+    expect(cadOriginais).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
+    for (const c of ['contador', 'lacônico', 'perguntador']) expect(cad[c], c).toBeGreaterThanOrEqual(2)
+  })
+
+  it('os 8 que eram derivados agora têm ficha autoral, cena primeiro e gênero', () => {
+    for (const id of NOVAS) {
+      const f = F[id] as typeof F[typeof id] & ComCena
+      expect(f.cenaPrimeiro, id).toBe(true)
+      expect(f.genero, id).toBe(GENERO[id])
+      expect(f.gostos.length, id).toBeGreaterThanOrEqual(4)
+      expect(f.opinioes.length, id).toBeGreaterThanOrEqual(4)
+      expect(f.relacoes.length, id).toBeGreaterThanOrEqual(3)
+      expect(f.fatos.length, id).toBeGreaterThanOrEqual(6)
+      expect(f.objetos.length, id).toBeGreaterThanOrEqual(3)
+    }
+    const patos = F.ronan.fatos.filter(f => /pato/i.test(f))
+    expect(patos.length).toBeGreaterThan(0)
+    expect(patos.length).toBeLessThan(F.ronan.fatos.length / 2)
+    const falasRonan = Object.values(F.ronan.local).flat().map(x => x.orig)
+    expect(falasRonan.filter(x => /duck/i.test(x)).length).toBeLessThan(falasRonan.length)
+    expect(F.ronan.fatos.join(' ')).toMatch(/1880/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/Ardilaun/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/Guinness/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/1916/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/coreto/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/Grafton Street/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/George’s Street Arcade/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/The Liffey Lantern/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/Moore Street/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/2,50 €/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/8,50 €/)
+    expect(F.ronan.fatos.join(' ')).toMatch(/4,50 €/)
+    expect(F.fiona.fatos.join(' ')).toMatch(/Biscuit/)
+    expect(F.fiona.fatos.join(' ')).toMatch(/coleira vermelha/)
+    expect(F.siobhan.fatos.join(' ')).toMatch(/1816/)
+    expect(F.siobhan.fatos.join(' ')).toMatch(/1919/)
+    expect(F.siobhan.fatos.join(' ')).toMatch(/meio pêni/)
+    expect(F.declan.fatos.join(' ')).toMatch(/slow air/i)
+    expect(F.declan.fatos.join(' ')).toMatch(/jig/i)
+    expect(F.declan.fatos.join(' ')).toMatch(/reel/i)
+    expect(F.declan.fatos.join(' ')).toMatch(/sexta/)
+    expect(F.padraig.fatos.join(' ')).toMatch(/4,50 €/)
+    expect(F.padraig.fatos.join(' ')).toMatch(/1916/)
+    expect(F.padraig.fatos.join(' ')).toMatch(/colcannon/i)
+    expect(F.padraig.fatos.join(' ')).toMatch(/Niamh/)
+    expect(F.aisling.fatos.join(' ')).toMatch(/Grafton Street/)
+    expect(F.aisling.fatos.join(' ')).toMatch(/Molly Malone/)
+    expect(F.aisling.fatos.join(' ')).toMatch(/2,00 €/)
+    expect(F.eoin.fatos.join(' ')).toMatch(/Belfast/)
+    expect(F.eoin.fatos.join(' ')).toMatch(/verde/)
+    expect(F.eoin.fatos.join(' ')).toMatch(/azul/)
+    expect(F.eoin.fatos.join(' ')).toMatch(/1592/)
+    expect(F.colin.fatos.join(' ')).toMatch(/Howth/)
+    expect(F.colin.fatos.join(' ')).toMatch(/Bray/)
+    expect(F.colin.fatos.join(' ')).toMatch(/gratuita e instantânea/)
+  })
+
+  it('cidade inteira: 14 autorais e 0 derivadas, e a cena dos 8 não é engolida', () => {
+    const todas = fichasDaCidade(world.cities.dublin.content, FICHAS.dublin, CANONICAL_KNOWLEDGE.npcs)
+    expect(Object.keys(todas).sort()).toEqual(Object.keys(F).sort())
+    expect(Object.values(todas).filter(f => f.derivada)).toHaveLength(0)
+    expect(Object.values(todas).filter(f => !f.derivada)).toHaveLength(14)
+    const g = { city: world.cities.dublin.content, state: {} } as Game
+    for (const id of NOVAS) expect(substituiCena(g, id, false), id).toBe(false)
+    const nos = new Set<string>()
+    for (const n of world.cities.dublin.content.npcs) {
+      if (n.node) nos.add(n.node)
+      for (const c of n.capitulos ?? []) nos.add(c.node)
+    }
+    for (const f of Object.values(F)) {
+      const texto = JSON.stringify(f)
+      for (const no of nos) expect(texto.includes(no), `${f.id} vaza ${no}`).toBe(false)
+      expect(texto, f.id).not.toMatch(/\b(?:mala|jantar|moore|sessao|orla|green|trinity|merrion):/)
+    }
   })
 
   it('preços da tabela canônica (centavos) e quem não vende', () => {
@@ -100,6 +194,9 @@ describe('Dublin: fichas canônicas', () => {
       niamh: [['dublin-soda-bread', 300], ['dublin-stew-veg', 450]],
       orla: [['dublin-postcard', 200], ['dublin-vintage-map', 500]],
       seamus: [['dublin-tea', 250], ['dublin-pocket-guide', 400]],
+      ronan: [], fiona: [], siobhan: [], declan: [],
+      padraig: [['dublin-stew-veg', 450]],
+      aisling: [], eoin: [], colin: [],
     })
     // os fatos dizem o mesmo preço em euro
     expect(F.aoife.fatos.join(' ')).toMatch(/2,50 €.*8,50 €/)
@@ -118,7 +215,13 @@ describe('Dublin: fichas canônicas', () => {
     for (const f of Object.values(F)) for (const x of Object.values(f.local).flat()) expect(parecePortuguesBr(x.orig, 'en'), x.orig).toBe(false)
   })
 
-  it('encontros simétricos, só entre os 6, e cada morador cita os outros nas relações', () => {
+  it('encontros simétricos, os 6 originais intactos, e cada morador cita o outro nas relações', () => {
+    expect(F.ciaran.encontros).toEqual([{ com: 'niamh', hora: 8 }, { com: 'aoife', hora: 19 }])
+    expect(F.aoife.encontros).toEqual([{ com: 'maeve', hora: 17 }, { com: 'ciaran', hora: 19 }])
+    expect(F.niamh.encontros).toEqual([{ com: 'ciaran', hora: 8 }, { com: 'orla', hora: 13 }])
+    expect(F.maeve.encontros).toEqual([{ com: 'seamus', hora: 10 }, { com: 'aoife', hora: 17 }])
+    expect(F.orla.encontros).toEqual([{ com: 'niamh', hora: 13 }, { com: 'seamus', hora: 16 }])
+    expect(F.seamus.encontros).toEqual([{ com: 'maeve', hora: 10 }, { com: 'orla', hora: 16 }])
     for (const f of Object.values(F)) for (const e of f.encontros) {
       expect(F[e.com], `${f.id} → ${e.com}`).toBeDefined()
       expect(F[e.com].encontros, `${e.com} ↔ ${f.id}`).toContainEqual({ com: f.id, hora: e.hora })
@@ -149,7 +252,7 @@ describe('Dublin: fichas canônicas', () => {
 })
 
 describe('Dublin: currículo (ids reais)', () => {
-  it('todo id citado pelas 6 fichas e por PERCURSO_EN existe no currículo de inglês', () => {
+  it('todo id citado pelas 14 fichas e por PERCURSO_EN existe no currículo de inglês', () => {
     const faltam = idsCitados().filter(id => !IDS.has(id))
     expect(faltam, TEM_CURRICULO_EN ? 'ids ausentes de src/content/curriculo/en.ts (espalhar LEX_DUBLIN e conferir os can)' : 'fixture').toEqual([])
     expect(idsCitados().every(id => id.startsWith('en.'))).toBe(true)
@@ -157,7 +260,7 @@ describe('Dublin: currículo (ids reais)', () => {
   it.runIf(TEM_CURRICULO_EN)('com o currículo real: os en.lex.* de Dublin estão lá, com as mesmas formas', () => {
     for (const lex of LEX_DUBLIN) expect(ITENS.find(i => i.id === lex.id)?.formas, lex.id).toEqual(expect.arrayContaining(lex.formas!))
   })
-  it('percurso A1 → A2 → B1, ordenado, cada unidade aberta por um dos 6 e requisitos já vistos antes', () => {
+  it('percurso A1 → A2 → B1, ordenado, cada unidade aberta por um dos 6 originais e requisitos já vistos antes', () => {
     expect(PERCURSO_EN.lang).toBe('en')
     const niveis = UNIDADES_EN.map(u => u.nivel)
     expect(niveis.filter(n => n === 'A1').length).toBeGreaterThanOrEqual(6)
@@ -173,7 +276,7 @@ describe('Dublin: currículo (ids reais)', () => {
       for (const c of u.can) expect(u.alvos.includes(c) || u.can.length > 1, `${u.id}: ${c}`).toBe(true)
       for (const id of [...u.can, ...u.alvos]) vistos.add(id)
     }
-    expect(new Set(UNIDADES_EN.map(u => u.npc))).toEqual(new Set(Object.keys(F)))
+    expect(new Set(UNIDADES_EN.map(u => u.npc))).toEqual(new Set(ORIGINAIS))
   })
 })
 

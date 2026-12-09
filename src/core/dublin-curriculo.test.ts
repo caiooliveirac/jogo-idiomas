@@ -144,7 +144,7 @@ describe('currículo de inglês A1–B1 (Dublin)', () => {
     expect(cefr[9].id).toBe('en.licao.cefr-cv-2020-10')
 
     const lexLicao = ls.find(l => l.id === 'en.licao.jogo-dublin-00')
-    expect(lexLicao?.itens).toHaveLength(21)
+    expect(lexLicao?.itens).toHaveLength(33)
 
     expect(progressoLicoes(curriculoEn, {}).proxima).toBe(cefr[0].id)
     const p = progressoLicoes(curriculoEn, Object.fromEntries(cefr[0].itens.map(id => [id, 'recuperado' as const])))

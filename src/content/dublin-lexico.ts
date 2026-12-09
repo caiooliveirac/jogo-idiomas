@@ -25,6 +25,20 @@ const LINHAS: [string, string[], string, number, string][] = [
   ['stamp', ['stamp', 'a stamp', 'the stamp', 'stamps'], 'selo', 15, 'conversa livre · George’s Street Arcade'],
   ['guidebook', ['guidebook', 'a guidebook', 'the guidebook', 'pocket guide', 'a pocket guide', 'the pocket guide', 'guide book'], 'guia de bolso', 16, 'conversa livre · Merrion Bookshop & Tea Room'],
   ['door', ['door', 'the door', 'doors', 'the doors', 'red door', 'georgian door', 'georgian doors'], 'porta', 17, 'conversa livre · Merrion Square'],
+  // #836: objetos à vista dos 8 moradores que ganharam ficha autoral. `bridge` já estava no currículo (en.lex.bridge).
+  ['bridge', ['bridge', 'bridges'], 'ponte', 19, 'conversa livre · Ha’penny Bridge'],
+  ['bench', ['bench', 'the bench', 'a bench', 'benches', 'green bench', 'the green bench'], 'banco (do parque)', 22, 'conversa livre · St Stephen’s Green'],
+  ['ducks', ['duck', 'ducks', 'the duck', 'the ducks', 'a duck'], 'patos (do lago)', 23, 'conversa livre · St Stephen’s Green'],
+  ['bandstand', ['bandstand', 'the bandstand', 'a bandstand', 'bandstands'], 'coreto', 24, 'conversa livre · St Stephen’s Green'],
+  ['collar', ['collar', 'the collar', 'a collar', 'collars', 'red collar', 'the red collar'], 'coleira', 25, 'conversa livre · St Stephen’s Green'],
+  ['dog', ['dog', 'the dog', 'a dog', 'dogs', 'my dog'], 'cachorro', 26, 'conversa livre · St Stephen’s Green'],
+  ['river', ['river', 'the river', 'a river', 'rivers', 'liffey', 'the liffey'], 'rio (o Liffey)', 27, 'conversa livre · Ha’penny Bridge'],
+  ['bow', ['bow', 'the bow', 'a bow', 'bows'], 'arco (do violino)', 28, 'conversa livre · Temple Bar'],
+  ['whistle', ['whistle', 'the whistle', 'a whistle', 'whistles', 'tin whistle'], 'apito de lata (tin whistle)', 29, 'conversa livre · Temple Bar'],
+  ['cabbage', ['cabbage', 'the cabbage', 'a cabbage', 'cabbages'], 'repolho', 30, 'conversa livre · Moore Street Market'],
+  ['hat', ['hat', 'the hat', 'a hat', 'hats'], 'chapéu', 31, 'conversa livre · Grafton Street'],
+  ['pencil', ['pencil', 'the pencil', 'a pencil', 'pencils'], 'lápis', 32, 'conversa livre · Grafton Street'],
+  ['bicycle', ['bicycle', 'the bicycle', 'a bicycle', 'bicycles', 'bike', 'the bike', 'a bike', 'bikes'], 'bicicleta', 33, 'conversa livre · Liffey Quays'],
 ]
 
 /** Itens `en.lex.*` de Dublin (nível A1, fonte `jogo-dublin`, ordem 6000+ como o léxico de Strasbourg). */

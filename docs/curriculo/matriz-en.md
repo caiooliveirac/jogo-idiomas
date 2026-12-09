@@ -10,7 +10,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `english-profile` | 45 | 21 | 9 | 15 | 0 |
 | `lista-alvo-en` | 11 | 7 | 2 | 2 | 0 |
 | `cambridge-a2-b1` | 8 | 0 | 0 | 0 | 8 |
-| `jogo-dublin` | 22 | 11 | 3 | 7 | 1 |
+| `jogo-dublin` | 34 | 15 | 5 | 13 | 1 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -38,7 +38,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.licao.cefr-cv-2020-10` cefr-cv-2020 · Module 10 (Clarifying & Recommendations) | B1 | 3 | 0 | — |
 | `en.licao.cambridge-a2-b1-02` cambridge-a2-b1 · A2 Key · prática fora do chat | A1 | 4 | 0 | — |
 | `en.licao.cambridge-a2-b1-01-04` cambridge-a2-b1 · B1 Preliminary · 4 modalidades | B1 | 4 | 0 | — |
-| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 21 | 14 | — |
+| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 33 | 20 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
@@ -120,4 +120,16 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.lex.library` biblioteca | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/maeve_kells, dublin/maeve_trinity | — | ouve e diz |
 | `en.lex.book-of-kells` Livro de Kells (manuscrito medieval) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/maeve_kells, dublin/maeve_trinity | — | só ouve |
 | `en.lex.stamp` selo | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.bench` banco (do parque) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/fiona_coleira, dublin/ronan_green | — | ouve e diz |
+| `en.lex.ducks` patos (do lago) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/ronan_green | — | ouve e diz |
+| `en.lex.bandstand` coreto | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.collar` coleira | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/fiona_coleira, dublin/fiona_green, dublin/ronan_green | — | ouve e diz |
+| `en.lex.dog` cachorro | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/fiona_coleira, dublin/fiona_green | — | só ouve |
+| `en.lex.river` rio (o Liffey) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/aoife_lantern, dublin/declan_sessao, dublin/siobhan_ponte | — | só ouve |
+| `en.lex.bow` arco (do violino) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.whistle` apito de lata (tin whistle) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.cabbage` repolho | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.hat` chapéu | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.pencil` lápis | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.bicycle` bicicleta | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/colin_quays, dublin/colin_recado | — | ouve e diz |
 
