@@ -13,6 +13,7 @@ import {
 } from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, registrarEscutaTurno } from '../src/core/conversa/turno.ts'
 import { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
+export { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
 import type { AjudasDoTurno, Fala, Ficha, Percurso } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
@@ -1013,7 +1014,7 @@ export function criarApp(d: DepsApp) {
         const modeloComSinal: ModeloComSinal = (c, opts) => {
           const sig = c.signal ?? opts?.signal ?? ac.signal
           const contexto = ped.tarefa && !('tarefa' in c.contexto)
-            ? { ...c.contexto, tarefa: ped.tarefa }
+            ? ({ ...c.contexto, tarefa: ped.tarefa } as unknown as typeof c.contexto)
             : c.contexto
           return d.modelo({ ...c, contexto, signal: sig }, { signal: sig })
         }
@@ -1024,7 +1025,8 @@ export function criarApp(d: DepsApp) {
           if (anterior && (!anterior.validadoServidor || anterior.cidade !== ped.cidade || anterior.npc !== ped.npc)) {
             throw new ErroHttp(409, 'turno incompatível')
           }
-          const r = await processarTurno(c.partida, ped, { fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora, modelo: modeloComSinal })
+          const pedMotor = ped.tarefa && 'modo' in ped.tarefa ? ped : { ...ped, tarefa: undefined }
+          const r = await processarTurno(c.partida, pedMotor as Parameters<typeof processarTurno>[1], { fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora, modelo: modeloComSinal })
           if (ac.signal.aborted) throw new ErroAbortado()
           const salvo = c.partida.turnos[ped.turno] as TurnoGuardadoServidor
           salvo.validadoServidor = true

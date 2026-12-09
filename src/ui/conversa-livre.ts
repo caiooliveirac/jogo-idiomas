@@ -12,14 +12,15 @@ import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '..
 import { acharItens } from '../core/conversa/motor.ts'
 import { entradaDeSugestao, processarTurno } from '../core/conversa/turno.ts'
 import {
-  avaliarTurnoFazer, iniciarTarefa, marcarApontarTarefa, marcarReencontroCumprido,
+  avaliarConversaPosProblema, avaliarTurnoFazer, iniciarTarefa, marcarApontarTarefa, marcarReencontroCumprido,
   reencontroPendenteParaNpc, registrarMentorVisto, tarefaParaNpc,
-  type ConclusaoTarefa, type InstanciaTarefa, type ProgressoTarefas,
+  type AparteProfessor, type ConclusaoTarefa, type InstanciaTarefa, type ProgressoTarefas,
   type ResultadoConclusaoTarefa, type RotaId, type TarefaTurno,
 } from '../core/conversa/tarefa-estado.ts'
 import {
-  renderCadernoTarefasHtml, renderComentarioSemNotarHtml, renderFaseFazerHtml,
-  renderFaseFechamentoHtml, renderFaseGanchoHtml, renderFaseMentorHtml, renderFaseReencontroHtml,
+  renderAparteProfessorHtml, renderCadernoTarefasHtml, renderComentarioSemNotarHtml,
+  renderFaseConversaPosProblemaHtml, renderFaseFazerHtml, renderFaseFechamentoHtml,
+  renderFaseGanchoHtml, renderFaseMentorHtml, renderFaseReencontroHtml,
 } from './conversa-tarefa.ts'
 import type { VocabStore } from '../core/vocab.ts'
 import type { Conta } from './conta.ts'
@@ -132,7 +133,7 @@ export interface ControleTarefasConversa {
 export interface OpcoesAbrir { voz?: boolean; modoTeste?: boolean }
 
 /** Pedido com os campos da voz contínua e contexto opcional de tarefa comunicativa. */
-export type PedidoTurnoVoz = PedidoTurno & { tarefa?: TarefaTurno }
+export type PedidoTurnoVoz = Omit<PedidoTurno, 'tarefa'> & { tarefa?: TarefaTurno | PedidoTurno['tarefa'] }
 
 const ESTADO_VOZ: Record<EstadoVoz, string> = {
   parado: '', ouvindo: '● ouvindo', pensando: '… pensando', falando: '🔊 falando', interrompido: '✋ interrompido', texto: '📝 texto',
@@ -152,6 +153,50 @@ export function renderBarraVozHtml(o: { ativa: boolean; destaque: boolean; estad
 /** Balão da fala do morador, endereçável por turno e índice (para tocar, marcar o que tocou e o que foi cortado). */
 export function renderBalaoHtml(f: Fala, c: Camadas, lang: string, i: number, lexicon?: readonly Word[]): string {
   return `<p class="cl-balao" data-i="${i}"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">🔊</button>${renderFala(f, c, lang, lexicon)}</p>`
+}
+
+/** Aparte do professor (Canal 2, compatível com #819): agrupa itens de ensino sem truncar o texto didático. Função pura. */
+export function renderEnsinoHtml(
+  ensino: readonly (Fala & { nota?: string })[],
+  c: Camadas,
+  lang: string,
+  lexicon?: readonly Word[],
+): string {
+  return renderAparteProfessorHtml(ensino, { orig: c.orig, rom: c.rom && temRomanizacao(lang), pt: c.pt }, lang, f => renderFala(f, c, lang, lexicon))
+}
+
+/** Extrai itens do Canal 2 (ensino / aparte do professor) de `r.resposta.ensino` e de `r.tarefa` sem duplicar nem truncar. */
+function extrairEnsinosDoTurno(r: ResultadoTurno): (Fala & { nota?: string })[] {
+  const out: (Fala & { nota?: string })[] = []
+  const vistos = new Set<string>()
+  const add = (item: unknown) => {
+    if (typeof item === 'string' && item.trim()) {
+      const nota = item.trim()
+      const chave = `|${nota}`
+      if (!vistos.has(chave)) { vistos.add(chave); out.push({ orig: '', rom: '', pt: '', nota }) }
+      return
+    }
+    if (!item || typeof item !== 'object') return
+    const o = item as Record<string, unknown>
+    const orig = typeof o.orig === 'string' ? o.orig.trim() : ''
+    const rom = typeof o.rom === 'string' ? o.rom.trim() : ''
+    const pt = typeof o.pt === 'string' ? o.pt.trim() : ''
+    const nota = typeof o.nota === 'string' ? o.nota.trim() : typeof o.texto === 'string' ? o.texto.trim() : ''
+    if (!orig && !nota) return
+    const chave = `${orig}|${nota}`
+    if (vistos.has(chave)) return
+    vistos.add(chave)
+    out.push({ orig, rom, pt, nota })
+  }
+  for (const x of r.resposta.ensino ?? []) add(x)
+  const rTarefa = (r as ResultadoTurno & { tarefa?: Record<string, unknown> }).tarefa
+  if (rTarefa && typeof rTarefa === 'object') {
+    for (const campo of [rTarefa.ensino, rTarefa.aparte, rTarefa.apartes]) {
+      if (Array.isArray(campo)) for (const x of campo) add(x)
+      else if (campo) add(campo)
+    }
+  }
+  return out
 }
 
 /** Marca discreta do balão cortado: o jogador vê onde interrompeu. */
@@ -281,7 +326,10 @@ export function criarTransporteTurno(
     // se juntam à conta na próxima conexão.
     conta.inicioTurnoLocal()
     try {
-      const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
+      const pedLocal: PedidoTurno = ped.tarefa && 'modo' in ped.tarefa
+        ? (ped as PedidoTurno)
+        : { ...ped, tarefa: undefined }
+      const res = await processarTurno(conta.partida(), pedLocal, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
       conta.enfileirar(res.evidencias)
       conta.salvar()
       return { resultado: res }
@@ -298,11 +346,11 @@ export function respostaVoz(res: ResultadoTurno, voz?: VozDoTurno): RespostaVoz<
 
 /** Mesmo adaptador de PedidoTurno usado pela sessão real e pelo E2E sem navegador. */
 export function criarEnvioVoz(
-  pedido: (entrada: string, falado: boolean, turno: string) => PedidoTurno,
+  pedido: (entrada: string, falado: boolean, turno: string) => PedidoTurnoVoz,
   transporte: ReturnType<typeof criarTransporteTurno>,
 ) {
   return async (entrada: string, o: OpcoesEnvio) => {
-    const ped: PedidoTurno = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
+    const ped: PedidoTurnoVoz = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
     const x = await transporte(ped, o.sinal, true)
     return x ? respostaVoz(x.resultado, x.voz) : null
   }
@@ -749,30 +797,73 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       }
       if (!papelAtivo || papelAtivo.papel === 'comenta') return undefined
       const { instancia: inst, papel, estado } = papelAtivo
-      const fase: TarefaTurno['fase'] = papel === 'gancho' ? 'gancho' : papel === 'mentor' ? 'mentor' : 'fazer'
+      const emPosProblema = papel === 'obstaculo' && estado?.fase === 'fechamento' && estado.subetapa === 'conversa_pos_problema' && !estado.premioAplicado
+      const emVariacao = papel === 'obstaculo' && (estado?.subetapa === 'variacao' || estado?.etapaFazer === 'variacao') && !estado?.premioAplicado
+      const fase: TarefaTurno['fase'] = papel === 'gancho'
+        ? 'gancho'
+        : papel === 'mentor'
+          ? 'mentor'
+          : emPosProblema
+            ? 'fechamento'
+            : 'fazer'
+      const subetapa = emPosProblema ? 'conversa_pos_problema' as const : emVariacao ? 'variacao' as const : undefined
       return {
         id: inst.id,
         fase,
+        ...(subetapa ? { subetapa } : {}),
         papel,
         ...(estado?.rotaUsada ? { rota: estado.rotaUsada } : {}),
         ...(estado?.apontou ? { apontou: true } : {}),
         objetivo: inst.objetivoObservavel,
         expressoes: inst.expressoes.map(e => e.fala.orig).slice(0, 10),
+        ...(emVariacao && inst.variacao ? {
+          variacao: {
+            ...(inst.variacao.tipo ? { tipo: inst.variacao.tipo } : {}),
+            descricaoPt: inst.variacao.descricaoPt,
+            fala: inst.variacao.fala,
+          },
+        } : {}),
+        ...(emPosProblema && inst.conversaPosProblema ? {
+          conversaPosProblema: {
+            ...(inst.conversaPosProblema.situacaoPt ? { situacaoPt: inst.conversaPosProblema.situacaoPt } : {}),
+            abertura: inst.conversaPosProblema.abertura,
+            ...(inst.conversaPosProblema.expressoesAlvo?.length ? { expressoesAlvo: inst.conversaPosProblema.expressoesAlvo } : {}),
+          },
+        } : {}),
       }
     }
 
-    const concluirEtapaTarefa = (inst: InstanciaTarefa, av: ReturnType<typeof avaliarTurnoFazer>, bloco?: HTMLElement) => {
+    const anexarApartesTarefa = (destino: HTMLElement, apartes?: readonly AparteProfessor[], jaMostrados?: readonly (Fala & { nota?: string })[]) => {
+      if (!apartes?.length) return
+      const chaves = new Set((jaMostrados ?? []).map(x => `${x.orig.trim()}|${(x.nota ?? '').trim()}`))
+      const novos = apartes.filter(x => !chaves.has(`${x.orig.trim()}|${x.nota.trim()}`))
+      if (!novos.length) return
+      const htmlEnsino = renderEnsinoHtml(novos, camadas, ficha.lang, d.lexicon?.length ? d.lexicon : undefined)
+      if (!htmlEnsino) return
+      const wrap = document.createElement('div')
+      wrap.innerHTML = htmlEnsino
+      for (const filho of [...wrap.children]) destino.append(filho)
+    }
+
+    const concluirEtapaTarefa = (
+      inst: InstanciaTarefa,
+      av: ReturnType<typeof avaliarTurnoFazer>,
+      bloco?: HTMLElement,
+      ensinosJaMostrados?: readonly (Fala & { nota?: string })[],
+    ) => {
+      const destino = bloco ?? falas
+      const lex = d.lexicon?.length ? d.lexicon : undefined
       if (av.status === 'concluida' && av.conclusao) {
         d.tarefas?.concluir(av.conclusao)
         fechamentoRecenteId = inst.id
         dicaFazer = ''
-        const destino = bloco ?? falas
         if (av.falaNpc) {
           const p = document.createElement('p')
           p.className = 'cl-balao'
-          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, d.lexicon?.length ? d.lexicon : undefined)
+          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
           destino.append(p)
         }
+        anexarApartesTarefa(destino, av.ensino, ensinosJaMostrados)
         const ev = document.createElement('p')
         ev.className = 'cl-evento'
         ev.textContent = `✓ ${av.conclusao.premio.texto}`
@@ -781,21 +872,22 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         desenharTarefa()
         return
       }
-      if (av.status === 'troco') {
+      if (av.status === 'variacao' || av.status === 'troco' || av.status === 'conversa_pos_problema') {
         dicaFazer = av.dica ?? ''
         if (av.falaNpc) {
-          const destino = bloco ?? falas
           const p = document.createElement('p')
           p.className = 'cl-balao'
-          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, d.lexicon?.length ? d.lexicon : undefined)
+          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
           destino.append(p)
-          falas.scrollTop = falas.scrollHeight
         }
+        anexarApartesTarefa(destino, av.ensino, ensinosJaMostrados)
+        falas.scrollTop = falas.scrollHeight
         desenharTarefa()
         return
       }
       if (av.dica) {
         dicaFazer = av.dica
+        anexarApartesTarefa(destino, av.ensino, ensinosJaMostrados)
         desenharTarefa()
       }
     }
@@ -855,13 +947,22 @@ export function criarConversaLivre(d: DepsConversaLivre) {
               podeTrocarNpc: Boolean(d.tarefas.abrirNpc),
             })
           } else if (papel === 'obstaculo') {
-            html = renderFaseFazerHtml({
-              instancia: inst,
-              estado,
-              apontou: Boolean(estado?.apontou),
-              dica: dicaFazer || undefined,
-              camadas: cTarefa,
-            })
+            if (estado?.fase === 'fechamento' && estado.subetapa === 'conversa_pos_problema' && !estado.premioAplicado && inst.conversaPosProblema) {
+              html = renderFaseConversaPosProblemaHtml({
+                instancia: inst,
+                estado,
+                dica: dicaFazer || undefined,
+                camadas: cTarefa,
+              })
+            } else {
+              html = renderFaseFazerHtml({
+                instancia: inst,
+                estado,
+                apontou: Boolean(estado?.apontou),
+                dica: dicaFazer || undefined,
+                camadas: cTarefa,
+              })
+            }
           }
         }
       }
@@ -929,6 +1030,27 @@ export function criarConversaLivre(d: DepsConversaLivre) {
             if (!falaMin) return
             d.tarefas.atualizar(p => { marcarApontarTarefa(p, inst, true, Date.now()) })
             void enviar(falaMin, { falado: false })
+          } else if (acao === 'ajuda-variacao') {
+            const v = inst.variacao
+            if (!v) return
+            const lista = v.escolhasGuiadas?.length ? v.escolhasGuiadas : v.respostasValidas.slice(0, 2)
+            const escolha = lista[Number(b.dataset.tarefaEscolha ?? 0)]
+            if (!escolha) return
+            void enviar(escolha.orig, { falado: false, sugestaoTocada: escolha, escolhaVariacao: true })
+          } else if (acao === 'ajuda-pos-problema') {
+            const lista = inst.conversaPosProblema?.escolhasGuiadas ?? []
+            const escolha = lista[Number(b.dataset.tarefaEscolha ?? 0)]
+            if (!escolha) return
+            void enviar(escolha.orig, { falado: false, sugestaoTocada: escolha })
+          } else if (acao === 'concluir-pos-problema') {
+            let av: ReturnType<typeof avaliarTurnoFazer> | null = null
+            d.tarefas.atualizar(p => {
+              const est = p.porId[inst.id]
+              if (!est || est.premioAplicado) return
+              av = avaliarConversaPosProblema(inst, est, { entrada: '', pular: true, npcNome: ficha.nome })
+              est.atualizadaEm = Date.now()
+            })
+            if (av) concluirEtapaTarefa(inst, av)
           } else if (acao === 'aceitar-troco') {
             let av: ReturnType<typeof avaliarTurnoFazer> | null = null
             d.tarefas.atualizar(p => {
@@ -947,10 +1069,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
     const mostrar = (
       r: ResultadoTurno,
-      opts: { voz?: VozDoTurno; falarAgora?: boolean; entrada?: string; falado?: boolean; enviadoEm?: number; porSugestao?: boolean } = {},
+      opts: { voz?: VozDoTurno; falarAgora?: boolean; entrada?: string; falado?: boolean; enviadoEm?: number; porSugestao?: boolean; escolhaVariacao?: boolean } = {},
     ) => {
       const rp = r.resposta
       const lex = d.lexicon?.length ? d.lexicon : undefined
+      const ensinosTurno = extrairEnsinosDoTurno(r)
       const bloco = document.createElement('div')
       bloco.className = 'cl-npc'
       bloco.dataset.turno = r.turno
@@ -958,7 +1081,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         + rp.reformulacao.map(x => `<p class="cl-reform" title="forma natural do que você disse">↺ ${renderFala(x, camadas, ficha.lang, lex)}</p>`).join('')
         + rp.correcao.map(c => `<p class="cl-correcao">✎ <s>${esc(c.disse)}</s> → ${renderFala(c.natural, { ...camadas, orig: true }, ficha.lang, lex)}<small>${esc(c.porque)}</small></p>`).join('')
         + r.erros.acertou.map(e => `<p class="cl-evento">✓ acertou sozinho: ${esc(e.natural.orig)}</p>`).join('')
-        + rp.ensino.map(x => `<p class="cl-ensino">📘 ${renderFala(x, camadas, ficha.lang, lex)}${x.nota ? `<small>${esc(x.nota)}</small>` : ''}</p>`).join('')
+        + renderEnsinoHtml(ensinosTurno, camadas, ficha.lang, lex)
         + (r.venda ? `<p class="cl-evento">🍡 ${esc(r.venda.pt)} na bolsa (−${r.venda.preco})</p>` : '')
       // 🔊: toca pelo AudioContext da sessão ativa quando ligada, por VozNpc (servidor) ou pela URL da fala validada.
       bloco.querySelectorAll<HTMLButtonElement>('.cl-ouvir').forEach((b, i) => b.onclick = async () => {
@@ -1005,18 +1128,29 @@ export function criarConversaLivre(d: DepsConversaLivre) {
               }
               if (est.fase === 'gancho' || est.fase === 'mentor') est.fase = 'fazer'
               p.porId[papel.instancia.id] = est
-              av = avaliarTurnoFazer(papel.instancia, est, {
-                entrada: entradaLimpa,
-                itensReconhecidos,
-                assistida: opts.porSugestao,
-                apontou: est.apontou,
-                resolveu: rp.resolveu,
-                canal: opts.falado ? 'fala' : 'escrita',
-                npcNome: ficha.nome,
-              })
+              if (est.fase === 'fechamento' && est.subetapa === 'conversa_pos_problema') {
+                av = avaliarConversaPosProblema(papel.instancia, est, {
+                  entrada: entradaLimpa,
+                  assistida: opts.porSugestao,
+                  itensReconhecidos,
+                  canal: opts.falado ? 'fala' : 'escrita',
+                  npcNome: ficha.nome,
+                })
+              } else {
+                av = avaliarTurnoFazer(papel.instancia, est, {
+                  entrada: entradaLimpa,
+                  itensReconhecidos,
+                  assistida: opts.porSugestao,
+                  apontou: est.apontou,
+                  usouEscolhaVariacao: opts.escolhaVariacao,
+                  resolveu: rp.resolveu,
+                  canal: opts.falado ? 'fala' : 'escrita',
+                  npcNome: ficha.nome,
+                })
+              }
               est.atualizadaEm = Date.now()
             })
-            if (av) concluirEtapaTarefa(papel.instancia, av, bloco)
+            if (av) concluirEtapaTarefa(papel.instancia, av, bloco, ensinosTurno)
           } else {
             const reenc = reencontroPendenteParaNpc(progAntes, ficha.cidade, ficha.id)
             if (reenc) {
@@ -1029,7 +1163,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           desenharTarefa()
         }
       }
-      if (rp.acao === 'despedir') status.textContent = 'a conversa terminou (pode continuar se quiser)'
+      const emPosProblema = Boolean(
+        d.tarefas && tarefaParaNpc(d.tarefas.instancias(), d.tarefas.progresso(), ficha.id)?.estado?.subetapa === 'conversa_pos_problema',
+      )
+      if (rp.acao === 'despedir' && !emPosProblema) status.textContent = 'a conversa terminou (pode continuar se quiser)'
     }
 
     /** Sugestões do morador que alguma ajuda pôs à vista neste turno (o servidor trata como apoio, não autonomia). */
@@ -1264,7 +1401,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       ev.preventDefault()
       ajudas.ideiaAutoral(fm.querySelector<HTMLInputElement>('input[name="autoral"]')?.value ?? '')
     })
-    async function enviar(texto: string, opts: { falado: boolean; sugestaoTocada?: Fala }) {
+    async function enviar(texto: string, opts: { falado: boolean; sugestaoTocada?: Fala; escolhaVariacao?: boolean }) {
       const t = texto.trim()
       if (!t) return
       const falado = opts.falado
@@ -1308,7 +1445,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       historico.push({ quem: 'jogador', texto: t })
       try {
         const x = await turnoCompleto(pedido(t, falado, concl, sugMostradas), acTela.signal, true)
-        if (x && aberta && el === raiz) mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao })
+        if (x && aberta && el === raiz) mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao, escolhaVariacao: opts.escolhaVariacao })
       } finally { ocupado = false }
     }
 

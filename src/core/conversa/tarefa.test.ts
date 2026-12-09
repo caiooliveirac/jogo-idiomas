@@ -1289,13 +1289,16 @@ describe('extensões T-20 (#942): variação, pós-problema no fechamento e apar
     expect(rHes.escolhas?.length).toBeGreaterThanOrEqual(2)
     expect(`${rHes.falaNpc?.orig ?? ''} ${rHes.falaNpc?.pt ?? ''}`.toLowerCase()).not.toMatch(/errado/)
 
-    // Aceita variação com ajuda (escolha guiada) -> entra em 'pos_problema' (NÃO conclui cedo!)
+    // Aceita variação com ajuda (escolha guiada) -> entra em 'conversa_pos_problema' (NÃO conclui cedo!)
     const rVar = avaliarTurnoFazer(inst, estado, { entrada: rHes.escolhas![0].orig, usouEscolha: true, npcNome: 'Bruno' })
-    expect(rVar.status).toBe('pos_problema')
+    expect(rVar.status).toBe('conversa_pos_problema')
+    expect(rVar.subetapa).toBe('conversa_pos_problema')
     expect(rVar.conclusao).toBeUndefined()
     expect(estado.fase).toBe('fechamento')
     expect(estado.fechamentoEtapa).toBe('conversa')
+    expect(estado.subetapa).toBe('conversa_pos_problema')
     expect(estado.variacaoAssistida).toBe(true)
+    expect(estado.variacaoAutonoma).toBe(false)
 
     // Save/reload retrocompatível em tarefa-estado.ts preserva etapaFazer, variacaoAssistida e fechamentoEtapa
     const progEstado = normalizarProgressoEstado({ v: 1, porId: { [inst.id]: estado }, reencontros: [], missoesConcluidas: 0 })
@@ -1327,7 +1330,8 @@ describe('extensões T-20 (#942): variação, pós-problema no fechamento e apar
     }
     expect(avaliarTurnoFazer(inst, estadoAuto, { entrada: instCanonica.rotas.completa.fala.orig, npcNome: 'Bruno' }).status).toBe('troco')
     expect(avaliarTurnoFazer(inst, estadoAuto, { entrada: 'Non è giusto.', npcNome: 'Bruno' }).status).toBe('variacao')
-    expect(avaliarTurnoFazer(inst, estadoAuto, { entrada: 'Vorrei tre pani, per favore.', npcNome: 'Bruno' }).status).toBe('pos_problema')
+    expect(avaliarTurnoFazer(inst, estadoAuto, { entrada: 'Vorrei tre pani, per favore.', npcNome: 'Bruno' }).status).toBe('conversa_pos_problema')
+    expect(estadoAuto.variacaoAutonoma).toBe(true)
     const rFimAuto = avaliarTurnoFazer(inst, estadoAuto, { entrada: 'Quanto costa il pane?', npcNome: 'Bruno' })
     expect(rFimAuto.status).toBe('concluida')
     expect(rFimAuto.qualidade).toBe('sozinho')
@@ -1409,6 +1413,39 @@ describe('extensões T-20 (#942): variação, pós-problema no fechamento e apar
     expect(txtFech).toContain('NÃO encerre cedo')
     expect(txtFech).toContain('recapitulação natural no personagem')
     expect(txtFech).toContain('aparte do professor')
+
+    // contextoCurto também entende o formato de subetapa enviado pela UI (`conversa-livre.ts` / `server/app.ts`)
+    const txtUiVar = contextoCurto({
+      ...ctxBase,
+      tarefa: {
+        id: inst.id,
+        fase: 'fazer',
+        subetapa: 'variacao',
+        objetivo: inst.objetivoObservavel,
+        variacao: { tipo: 'horario', descricaoPt: 'Mudar o horário para 15h.', fala: fala('Alle quindici?', 'Às quinze horas?') },
+      },
+    })
+    expect(txtUiVar).toContain('Etapa: variacao')
+    expect(txtUiVar).toContain('elemento trocado: horario')
+    expect(txtUiVar).toContain('Mudar o horário para 15h.')
+
+    const txtUiPos = contextoCurto({
+      ...ctxBase,
+      tarefa: {
+        id: inst.id,
+        fase: 'fechamento',
+        subetapa: 'conversa_pos_problema',
+        conversaPosProblema: {
+          situacaoPt: 'Puxa conversa sobre o pão amanhã',
+          abertura: fala('Torni domani?', 'Volta amanhã?'),
+          expressoesAlvo: ['Quanto costa il pane?'],
+        },
+      },
+    })
+    expect(txtUiPos).toContain('Fechamento da tarefa')
+    expect(txtUiPos).toContain('NÃO encerre cedo')
+    expect(txtUiPos).toContain('Puxa conversa sobre o pão amanhã')
+    expect(txtUiPos).toContain('Quanto costa il pane?')
 
     // Modo online: bloqueia despedida precoce do modelo enquanto ainda está na conversa pós-problema
     const modeloApressado = async () => ({

@@ -179,11 +179,15 @@ export function contextoCurto(c: Contexto): string {
   const tarefa = (() => {
     const t = c.tarefa
     if (!t) return ''
-    const modo = t.modo ?? (t.fase === 'reencontro' ? 'reencontro' : t.fase === 'fechamento' ? 'fechamento' : 'execucao')
+    const modo = t.modo ?? (t.fase === 'reencontro' ? 'reencontro' : t.fase === 'fechamento' || ('subetapa' in t && t.subetapa === 'conversa_pos_problema') ? 'fechamento' : 'execucao')
     const titulo = 'titulo' in t && t.titulo ? t.titulo : t.id
     const nivel = 'nivel' in t && t.nivel ? t.nivel : c.nivel
     const objetivo = ('objetivoObservavel' in t && t.objetivoObservavel) ? t.objetivoObservavel : ('objetivo' in t && t.objetivo ? t.objetivo : '')
-    const etapa = ('etapa' in t && t.etapa) ? t.etapa : ('etapaFazer' in t ? t.etapaFazer : undefined)
+    const etapa = ('etapa' in t && t.etapa)
+      ? t.etapa
+      : ('etapaFazer' in t && t.etapaFazer)
+        ? t.etapaFazer
+        : ('subetapa' in t && t.subetapa === 'variacao' ? 'variacao' : undefined)
     const obstaculo = 'obstaculo' in t ? t.obstaculo : undefined
     const oferecerEscolha = 'oferecerEscolha' in t ? Boolean(t.oferecerEscolha) : false
     let linha = ''
@@ -196,22 +200,26 @@ export function contextoCurto(c: Contexto): string {
       linha = `Reencontro de tarefa (${titulo}, ${nivel}): ${re.situacao ?? ''}. Retome com naturalidade${exps.length ? ` (${exps.join(', ')})` : ''}${ref}.\n`
     } else if (modo === 'fechamento') {
       const p = t.conversaPosProblema
-      const fechEtapa = t.fechamentoEtapa ?? (p ? 'conversa' : 'resumo')
-      const expsPos = p?.expressoesEsperadas ?? []
-      const refPos = p?.fala?.orig ? `, referência: "${p.fala.orig}"` : ''
+      const fechEtapa = t.fechamentoEtapa ?? (('subetapa' in t && t.subetapa === 'conversa_pos_problema') || p ? 'conversa' : 'resumo')
+      const expsPos = p?.expressoesEsperadas ?? (p && 'expressoesAlvo' in p ? p.expressoesAlvo : undefined) ?? []
+      const falaPos = p?.fala ?? (p && 'abertura' in p ? p.abertura : undefined)
+      const assuntoPos = p?.assunto ?? (p && 'situacaoPt' in p ? p.situacaoPt : undefined) ?? 'continuação no personagem'
+      const refPos = falaPos?.orig ? `, referência: "${falaPos.orig}"` : ''
       const refEnc = p && 'respostaEncerramento' in p && p.respostaEncerramento?.orig ? ` (referência: "${p.respostaEncerramento.orig}")` : ''
       const turnosInfo = p && 'turnosFeitos' in p && typeof p.turnosFeitos === 'number'
         ? ` (${p.turnosFeitos}/${p.minimoTurnos} turno(s))`
         : ''
       if (fechEtapa === 'conversa' && p) {
-        linha = `Fechamento da tarefa (${titulo}, ${nivel}) — conversa depois do problema: NÃO encerre cedo (mantenha "acao": "nenhuma", salvo despedida explícita do jogador). Continue no personagem puxando o assunto "${p.assunto}"${expsPos.length ? ` com as expressões recém-ensinadas (${expsPos.join(' / ')})` : ''}${refPos}${turnosInfo}. Ao concluir, faça uma recapitulação natural no personagem${refEnc} e leve a explicação didática para o aparte do professor ("ensino", Canal 2, sem teto de palavras).\n`
+        linha = `Fechamento da tarefa (${titulo}, ${nivel}) — conversa depois do problema: NÃO encerre cedo (mantenha "acao": "nenhuma", salvo despedida explícita do jogador). Continue no personagem puxando o assunto "${assuntoPos}"${expsPos.length ? ` com as expressões recém-ensinadas (${expsPos.join(' / ')})` : ''}${refPos}${turnosInfo}. Ao concluir, faça uma recapitulação natural no personagem${refEnc} e leve a explicação didática para o aparte do professor ("ensino", Canal 2, sem teto de palavras).\n`
       } else {
         linha = `Fechamento da tarefa (${titulo}, ${nivel}): entregue uma recapitulação curta no personagem${refEnc} e coloque a explicação didática/comparativo no aparte do professor ("ensino", Canal 2, sem teto de palavras).\n`
       }
     } else if (etapa === 'variacao') {
       const v = t.variacao
+      const elVar = v?.elemento ?? (v && 'tipo' in v ? v.tipo : undefined) ?? 'mudança'
+      const sitVar = v?.situacao ?? (v && 'descricaoPt' in v ? v.descricaoPt : undefined) ?? ''
       const refVar = v?.fala?.orig ? `; peça novamente com a mudança, referência: "${v.fala.orig}"` : ''
-      linha = `Tarefa ativa (${titulo}, ${nivel}): ${objetivo} Etapa: variacao${v ? ` (elemento trocado: ${v.elemento} — ${v.situacao}${refVar})` : ''}.${oferecerEscolha ? ' O jogador hesitou: simplifique e ofereça escolha curta.' : ''} Nunca diga "errado"; o jogo decide o desfecho.${v?.aceita?.length ? ` Formulações aceitas: ${v.aceita.slice(0, 4).join(' / ')}.` : ''}${t.expressoes?.length ? ` Expressões-alvo: ${t.expressoes.slice(0, 5).join(' / ')}.` : ''}\n`
+      linha = `Tarefa ativa (${titulo}, ${nivel}): ${objetivo} Etapa: variacao${v ? ` (elemento trocado: ${elVar}${sitVar ? ` — ${sitVar}` : ''}${refVar})` : ''}.${oferecerEscolha ? ' O jogador hesitou: simplifique e ofereça escolha curta.' : ''} Nunca diga "errado"; o jogo decide o desfecho.${v?.aceita?.length ? ` Formulações aceitas: ${v.aceita.slice(0, 4).join(' / ')}.` : ''}${t.expressoes?.length ? ` Expressões-alvo: ${t.expressoes.slice(0, 5).join(' / ')}.` : ''}\n`
     } else {
       linha = `Tarefa ativa (${titulo}, ${nivel}): ${objetivo}${obstaculo ? ` Obstáculo: ${obstaculo}` : ''}${etapa ? ` Etapa: ${etapa === 'troco' ? 'conferir troco' : etapa}.` : ''}${oferecerEscolha ? ' O jogador hesitou: simplifique e ofereça escolha curta.' : ''} Nunca diga "errado"; o jogo decide o desfecho.${t.expressoes?.length ? ` Expressões-alvo: ${t.expressoes.slice(0, 5).join(' / ')}.` : ''}\n`
     }

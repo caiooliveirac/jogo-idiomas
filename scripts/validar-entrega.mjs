@@ -129,6 +129,8 @@ const carregarListaAlvo = (lang, nivel) => {
 const tarefaIds = new Set()
 let totalTarefas = 0
 let cidadesComTarefas = 0
+let tarefasComVariacao = 0
+let tarefasComPosProblema = 0
 for (const entry of Object.values(world.cities)) {
   const city = entry.content
   const rawTarefas = Array.isArray(city.tarefas) ? city.tarefas : []
@@ -138,6 +140,8 @@ for (const entry of Object.values(world.cities)) {
   const curriculo = curriculoDe(city.lang)
   for (const raw of rawTarefas) {
     totalTarefas++
+    if (raw?.variacao !== undefined || raw?.fazer?.variacao !== undefined) tarefasComVariacao++
+    if (raw?.conversaPosProblema !== undefined || raw?.posProblema !== undefined) tarefasComPosProblema++
     const tid = typeof raw?.id === 'string' && raw.id.trim() ? raw.id.trim() : `(sem-id-${totalTarefas})`
     if (tarefaIds.has(tid)) failures.push(`[tarefa] id duplicado: ${tid}`)
     tarefaIds.add(tid)
@@ -150,7 +154,7 @@ for (const entry of Object.values(world.cities)) {
     for (const err of erros) failures.push(`[tarefa] ${city.id}/${tid}: ${err}`)
   }
 }
-console.log(`Tarefas comunicativas validadas: ${totalTarefas} (${cidadesComTarefas} cidade(s))`)
+console.log(`Tarefas comunicativas validadas: ${totalTarefas} (${cidadesComTarefas} cidade(s); variação: ${tarefasComVariacao}, pós-problema: ${tarefasComPosProblema})`)
 
 // 4. Integridade dos links relativos da constituição e contratos
 const constitutionDocs = ['docs/constituicao.md', 'docs/pedagogia.md', 'docs/direcao.md', 'docs/vault-patch.md', 'README.md']

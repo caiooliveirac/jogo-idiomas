@@ -5,7 +5,7 @@ import type { TarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
 import type { TurnoGuardado } from '../src/core/conversa/turno.ts'
 import { precosDoModelo } from '../src/core/conversa/resposta.ts'
 
-export type PedidoTurnoVoz = PedidoTurno & { tarefa?: TarefaTurno }
+export type PedidoTurnoVoz = Omit<PedidoTurno, 'tarefa'> & { tarefa?: TarefaTurno | PedidoTurno['tarefa'] }
 export type TurnoGuardadoServidor = TurnoGuardado & { validadoServidor?: boolean }
 export type CatalogoVozes = Pick<typeof catalogo, 'MODELO_TTS_CONVERSA' | 'vozDoNpc' | 'vozesDaCidade' | 'candidataDoNpc' | 'languageCodeParaTts'>
 export const CATALOGO_VOZES_PADRAO: CatalogoVozes = catalogo

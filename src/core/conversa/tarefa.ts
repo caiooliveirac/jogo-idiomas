@@ -2135,12 +2135,14 @@ const ETAPAS_APARTE_VALIDAS = new Set<string>(['pedido', 'troco', 'variacao', 'f
  */
 export function validarExtensoesTarefa(
   raw: { variacao?: unknown; conversaPosProblema?: unknown; aparte?: unknown },
-  ctx: { idsCurriculo?: ReadonlySet<string> | null } = {},
+  ctx: { idsCurriculo?: ReadonlySet<string> | null; aceitarAliasesUi?: boolean } = {},
 ): string[] {
   const erros: string[] = []
   const add = (msg: string) => erros.push(msg)
   const idsCurriculo = ctx.idsCurriculo
+  const aceitarUi = Boolean(ctx.aceitarAliasesUi)
   const isRec = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeof v === 'object' && !Array.isArray(v)
+  const temTexto = (v: unknown): boolean => typeof v === 'string' && v.trim().length > 0
   const checarFalaNpc = (campo: string, valor: unknown, obrigatoria: boolean) => {
     if (valor === undefined || valor === null) {
       if (obrigatoria) add(`${campo}: fala (orig/pt) ausente`)
@@ -2174,22 +2176,42 @@ export function validarExtensoesTarefa(
       }
     }
   }
+  const checarEnsinoLista = (onde: string, lista: unknown) => {
+    if (!Array.isArray(lista)) return
+    lista.forEach((item, idx) => {
+      if (typeof item === 'string') {
+        if (!item.trim()) add(`${onde}[${idx}]: item vazio`)
+        return
+      }
+      if (!isRec(item)) {
+        add(`${onde}[${idx}]: item inválido`)
+        return
+      }
+      const orig = typeof item.orig === 'string' ? item.orig.trim() : ''
+      const nota = typeof item.nota === 'string' ? item.nota.trim() : ''
+      if (!orig && !nota) add(`${onde}[${idx}]: contém item vazio`)
+    })
+  }
 
   if (raw.variacao !== undefined) {
     if (!isRec(raw.variacao)) {
       add('variacao inválida')
     } else {
       const v = raw.variacao
-      if (typeof v.elemento !== 'string' || !v.elemento.trim()) add('variacao.elemento ausente')
-      if (typeof v.situacao !== 'string' || !v.situacao.trim()) add('variacao.situacao ausente')
-      checarFalaNpc('variacao.fala', v.fala, true)
+      const elemento = v.elemento ?? (aceitarUi ? (v.tipo ?? v.eixo) : undefined)
+      const situacao = v.situacao ?? (aceitarUi ? (v.descricaoPt ?? v.mudanca ?? v.descricao ?? v.resumoPt) : undefined)
+      const falaVar = v.fala ?? (aceitarUi ? (v.prompt ?? v.pedido) : undefined)
+      const aceitaLista = v.aceita ?? (aceitarUi ? (v.respostasValidas ?? v.alternativas ?? v.respostas) : undefined)
+      if (!temTexto(elemento)) add('variacao.elemento ausente')
+      if (!temTexto(situacao)) add('variacao.situacao ausente')
+      checarFalaNpc('variacao.fala', falaVar, true)
       if (v.reformula !== undefined) checarFalaNpc('variacao.reformula', v.reformula, true)
       if (v.respostaLocal !== undefined) checarFalaNpc('variacao.respostaLocal', v.respostaLocal, true)
-      if (!Array.isArray(v.aceita) || v.aceita.length === 0) {
+      if (!Array.isArray(aceitaLista) || aceitaLista.length === 0) {
         add('variacao.aceita deve conter pelo menos uma formulação válida')
       } else {
         let validas = 0
-        v.aceita.forEach((item, idx) => {
+        aceitaLista.forEach((item, idx) => {
           const orig = typeof item === 'string'
             ? item.trim()
             : isRec(item) && typeof item.orig === 'string'
@@ -2204,6 +2226,7 @@ export function validarExtensoesTarefa(
         add(`variacao.momento inválido: "${String(v.momento)}"`)
       }
       checarCurriculoIds('variacao.curriculo', v.curriculo)
+      if (aceitarUi && v.ensino !== undefined) checarEnsinoLista('variacao.ensino', v.ensino)
     }
   }
 
@@ -2212,14 +2235,32 @@ export function validarExtensoesTarefa(
       add('conversaPosProblema inválida')
     } else {
       const p = raw.conversaPosProblema
-      if (typeof p.assunto !== 'string' || !p.assunto.trim()) add('conversaPosProblema.assunto ausente')
-      checarFalaNpc('conversaPosProblema.fala', p.fala, true)
-      checarFalaNpc('conversaPosProblema.respostaEncerramento', p.respostaEncerramento, true)
-      if (!Array.isArray(p.expressoesEsperadas) || p.expressoesEsperadas.length === 0) {
+      const ehFormatoUi = aceitarUi
+        && p.fala === undefined
+        && p.respostaEncerramento === undefined
+        && (p.abertura !== undefined || p.recapitulacao !== undefined)
+      const falaRef = p.fala !== undefined ? p.fala : (aceitarUi ? (p.abertura ?? p.pergunta) : undefined)
+      const falaCampo = p.fala !== undefined || !aceitarUi ? 'conversaPosProblema.fala' : 'conversaPosProblema.abertura'
+      const encRef = p.respostaEncerramento !== undefined
+        ? p.respostaEncerramento
+        : (aceitarUi ? (p.recapitulacao ?? p.encerramento ?? p.despedida ?? p.respostaLocal) : undefined)
+      const encCampo = p.respostaEncerramento !== undefined || !aceitarUi
+        ? 'conversaPosProblema.respostaEncerramento'
+        : 'conversaPosProblema.recapitulacao'
+
+      if (!ehFormatoUi) {
+        const assunto = p.assunto ?? (aceitarUi ? (p.situacaoPt ?? p.situacao ?? p.contexto ?? p.descricaoPt) : undefined)
+        if (!temTexto(assunto)) add('conversaPosProblema.assunto ausente')
+      }
+      checarFalaNpc(falaCampo, falaRef, true)
+      checarFalaNpc(encCampo, encRef, true)
+
+      const listaEsp = p.expressoesEsperadas ?? (aceitarUi ? (p.expressoesAlvo ?? p.expressoes) : undefined)
+      if (!ehFormatoUi && (!Array.isArray(listaEsp) || listaEsp.length === 0)) {
         add('conversaPosProblema.expressoesEsperadas deve conter pelo menos uma expressão')
-      } else {
+      } else if (Array.isArray(listaEsp) && listaEsp.length > 0) {
         let validas = 0
-        p.expressoesEsperadas.forEach((item, idx) => {
+        listaEsp.forEach((item, idx) => {
           const orig = typeof item === 'string'
             ? item.trim()
             : isRec(item) && typeof item.orig === 'string'
@@ -2234,7 +2275,7 @@ export function validarExtensoesTarefa(
             }
           }
         })
-        if (validas === 0) add('conversaPosProblema.expressoesEsperadas deve conter pelo menos uma expressão')
+        if (!ehFormatoUi && validas === 0) add('conversaPosProblema.expressoesEsperadas deve conter pelo menos uma expressão')
       }
       if (p.minimoTurnos !== undefined) {
         if (typeof p.minimoTurnos !== 'number' || !Number.isInteger(p.minimoTurnos) || p.minimoTurnos < 1) {
@@ -2242,6 +2283,7 @@ export function validarExtensoesTarefa(
         }
       }
       checarCurriculoIds('conversaPosProblema.curriculo', p.curriculo)
+      if (aceitarUi && p.ensino !== undefined) checarEnsinoLista('conversaPosProblema.ensino', p.ensino)
     }
   }
 

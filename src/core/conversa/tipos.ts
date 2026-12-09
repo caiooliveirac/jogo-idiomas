@@ -410,6 +410,8 @@ export interface PedidoTarefaTurno {
   modo?: 'execucao' | 'fechamento' | 'reencontro'
   /** Fase atual enviada pela UI/API (`gancho`, `mentor`, `fazer`, `fechamento`, `reencontro`). */
   fase?: Exclude<FaseTarefa, 'concluida'>
+  /** Subetapa ativa enviada pela UI (`variacao` em `fazer` ou `conversa_pos_problema` em `fechamento`). */
+  subetapa?: 'variacao' | 'conversa_pos_problema'
   papel?: 'gancho' | 'mentor' | 'obstaculo' | 'reencontro'
   rota?: RotaTipo
   etapaFazer?: EtapaFazerTarefa
@@ -429,15 +431,20 @@ export interface PedidoTarefaTurno {
   objetivo?: string
   expressoes?: string[]
   variacao?: {
-    elemento: string
-    situacao: string
+    elemento?: string
+    tipo?: 'cor' | 'quantidade' | 'horario' | 'item' | 'outro'
+    situacao?: string
+    descricaoPt?: string
     fala?: Fala
     aceita?: string[]
   }
   conversaPosProblema?: {
-    assunto: string
+    assunto?: string
+    situacaoPt?: string
     fala?: Fala
+    abertura?: Fala
     expressoesEsperadas?: string[]
+    expressoesAlvo?: string[]
     minimoTurnos?: number
   }
   /** Id explícito do reencontro agendado, quando `modo === 'reencontro'`. */
