@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { FICHAS } from '../../content/conversa/index.ts'
+import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
 import { FICHAS_KYOTO, PERCURSO_JA } from '../../content/conversa/kyoto.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
 import { normalizarJa, romajiParaKana } from './escrita.ts'
-import { FALAS_OCUPADO, respostaLocal } from './local.ts'
+import { FALAS_OCUPADO, respostaLocal, sugestoesContextuais } from './local.ts'
 import { acharItens, boatosDentroDoMundo, lembrancasPertinentes, memoriaVazia, observarTurno, registroVazio, repertorio, unidadeAtual, validarAcao, dispensarPorNivel, aplicarMemoria } from './motor.ts'
 import { contextoCurto, fichaDoMorador, REGRAS_VERSAO, regrasComuns, sistemaEstavel } from './prompt.ts'
 import { lerResposta } from './resposta.ts'
@@ -127,7 +127,7 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     expect(r4?.ensino[2].nota).toBe('Mais direto no balcão.')
   })
   it('prompt (#852 / T-20): dois canais, premissa da relação, correção focada, continuidade e sem ensino opcional', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.15')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.16')
     for (const lang of ['en', 'de', 'fr', 'ja', 'zh', 'arz']) {
       const regras = regrasComuns(lang)
       expect(regras, lang).toContain('Premissa da relação')
@@ -148,6 +148,8 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
       expect(regras, lang).toMatch(/Conversa não encerra cedo/)
       expect(regras, lang).toMatch(/NÃO encerre a conversa/)
       expect(regras, lang).toMatch(/reusando vocabulário recém-ensinado/)
+      expect(regras, lang).toMatch(/SEMPRE ligadas ao assunto imediato da conversa/)
+      expect(regras, lang).toMatch(/NUNCA apresentações soltas/)
       expect(regras, lang).not.toMatch(/ENSINO OPCIONAL|não force aula em todo turno/i)
     }
   })
@@ -573,5 +575,192 @@ describe('fallback local (#922): não repete a última fala nem captura pergunta
       expect(cheias.limiteLocal, lang).toBe(true)
       expect(cheias.fala, lang).toHaveLength(1)
     }
+  })
+})
+
+describe('sugestões contextuais (#930): ligadas ao assunto ativo nos seis idiomas', () => {
+  const ITENS_EN = curriculoDe('en')!.itens
+  const MAEVE = FICHAS.dublin.maeve
+  const RE_APRES_EN = /\b(?:my name is|i am from|i'm from|i’m from)\b/i
+
+  const conferirSugestoes = (sugestoes: Fala[], lang: string, rotulo: string) => {
+    expect(sugestoes.length, rotulo).toBeGreaterThanOrEqual(2)
+    expect(sugestoes.length, rotulo).toBeLessThanOrEqual(3)
+    const origens = new Set(sugestoes.map(s => s.orig.trim().toLowerCase()))
+    expect(origens.size, `${rotulo}: deduplicadas`).toBe(sugestoes.length)
+    for (const s of sugestoes) {
+      expect(s.orig.trim().length, `${rotulo}: orig`).toBeGreaterThan(0)
+      expect(s.pt.trim().length, `${rotulo}: pt`).toBeGreaterThan(0)
+      if (lang === 'en' || lang === 'de' || lang === 'fr') {
+        expect(s.rom, `${rotulo}: rom latino`).toBe('')
+      } else {
+        expect(s.rom.trim().length, `${rotulo}: rom não latino (${s.orig})`).toBeGreaterThan(0)
+      }
+    }
+  }
+
+  it('regressão Maeve: pergunta sobre monges devolve 2-3 sugestões de manuscrito/Book of Kells e zero "my name is"/"i am from"', async () => {
+    const anteriores: Fala[] = [
+      { orig: 'Brilliant! The monks wrote it by hand, you know.', rom: '', pt: 'Que ótimo! Os monges escreveram à mão, sabia?' },
+      { orig: 'Do you like the manuscript?', rom: '', pt: 'Você gosta do manuscrito?' },
+    ]
+    const entrada = 'Yes, I love it! What can you tell me about these monks?'
+
+    // 1) Direto em respostaLocal, mesmo recebendo unidadeAlvos de apresentação e sugestões genéricas antigas
+    const rLocal = respostaLocal({
+      ficha: MAEVE,
+      memoria: { ...memoriaVazia(), ultimasFalas: anteriores, assuntos: ['manuscrito'] },
+      entrada,
+      turno: 2,
+      sugestoes: [
+        { orig: 'my name is', rom: '', pt: 'Apresentar-se' },
+        { orig: 'i am from', rom: '', pt: 'Nacionalidade' },
+      ],
+      itens: ITENS_EN,
+      unidadeAlvos: ['en.can.apresentar-se', 'en.can.nacionalidade'],
+    })
+    conferirSugestoes(rLocal.sugestoes, 'en', 'Maeve respostaLocal')
+    expect(rLocal.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(rLocal.sugestoes.map(s => s.orig)).toContain('It’s beautiful!')
+    expect(rLocal.sugestoes.some(s => /manuscript|Book of Kells/i.test(s.orig))).toBe(true)
+
+    // 2) Via processarTurno com a unidade en-a1-02 ativa (alvos: apresentar-se, nacionalidade) e sem API
+    const p = partidaVazia()
+    p.registro.evidencias.push({
+      item: 'en.can.cumprimentar', nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1,
+      onde: 'conversa:ciaran:cumprimento', modo: 'autonoma', npc: 'ciaran', trecho: 'Hello', conversa: 'c0',
+    })
+    expect(unidadeAtual(PERCURSOS.en, p.registro, 'A1')?.alvos).toEqual(['en.can.apresentar-se', 'en.can.nacionalidade'])
+    const m = relacao(p, 'dublin', 'maeve')
+    m.visitas = 1
+    m.ultimasFalas = anteriores
+    m.assuntos = ['Book of Kells']
+    const turno = await processarTurno(p, {
+      turno: 't-maeve-930', cidade: 'dublin', npc: 'maeve', entrada, nivel: 'A1', hora: 11,
+      tJogo: Date.UTC(2026, 11, 8, 11), dinheiro: 1000, missao: '', revisar: [],
+      camadas: { rom: false, pt: true }, sugestoesMostradas: [],
+    }, { fichas: FICHAS.dublin, percurso: PERCURSOS.en, itens: ITENS_EN, agora: 1_800_000_000_000, modelo: async () => null })
+
+    conferirSugestoes(turno.resposta.sugestoes, 'en', 'Maeve processarTurno local')
+    expect(turno.resposta.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(turno.resposta.sugestoes.some(s => /manuscript|Book of Kells/i.test(s.orig))).toBe(true)
+  })
+
+  it('processarTurno completa sugestões via sugestoesContextuais quando a API devolve menos de 2 itens', async () => {
+    const p = partidaVazia()
+    // Deixa a unidade ativa em en-a1-02 (apresentar-se / nacionalidade) para provar que o complemento não vaza apresentação
+    p.registro.evidencias.push({
+      item: 'en.can.cumprimentar', nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1,
+      onde: 'conversa:ciaran:cumprimento', modo: 'autonoma', npc: 'ciaran', trecho: 'Hello', conversa: 'c0',
+    })
+    const depsDublin = (modelo: Modelo) => ({
+      fichas: FICHAS.dublin, percurso: PERCURSOS.en, itens: ITENS_EN, agora: 1_800_000_000_000, modelo,
+    })
+    const pedMaeve = (turno: string, entrada: string): PedidoTurno => ({
+      turno, cidade: 'dublin', npc: 'maeve', entrada, nivel: 'A1', hora: 11,
+      tJogo: Date.UTC(2026, 11, 8, 11), dinheiro: 1000, missao: '', revisar: [],
+      camadas: { rom: false, pt: true }, sugestoesMostradas: [],
+    })
+
+    // API devolve apenas 1 sugestão válida: preserva-a e completa para 2-3 sobre o assunto
+    const umaSugestao: Modelo = async () => ({
+      r: resp({
+        fala: [{ orig: 'The monks painted the Book of Kells around the year 800.', rom: '', pt: 'Os monges pintaram o Livro de Kells por volta do ano 800.' }],
+        assunto: 'Book of Kells',
+        sugestoes: [{ orig: 'How long did it take?', rom: '', pt: 'Quanto tempo levou?' }],
+      }),
+      m: { modelo: 'x', latenciaMs: 10, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0.0001, origem: 'api' },
+    })
+    const r1 = await processarTurno(p, pedMaeve('t-api-1sug', 'What can you tell me about these monks?'), depsDublin(umaSugestao))
+    conferirSugestoes(r1.resposta.sugestoes, 'en', 'API com 1 sugestão')
+    expect(r1.resposta.sugestoes[0].orig).toBe('How long did it take?')
+    expect(r1.resposta.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(r1.resposta.sugestoes.some(s => /Book of Kells|manuscript/i.test(s.orig))).toBe(true)
+
+    // API devolve 0 sugestões: preenche 2-3 sugestões ligadas à fala/objeto
+    const zeroSugestoes: Modelo = async () => ({
+      r: resp({
+        fala: [{ orig: 'Look at the illuminated letters in the manuscript.', rom: '', pt: 'Olhe as letras iluminadas no manuscrito.' }],
+        assunto: 'manuscrito',
+        sugestoes: [],
+      }),
+      m: { modelo: 'x', latenciaMs: 10, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0.0001, origem: 'api' },
+    })
+    const r0 = await processarTurno(p, pedMaeve('t-api-0sug', 'Tell me more about the pages.'), depsDublin(zeroSugestoes))
+    conferirSugestoes(r0.resposta.sugestoes, 'en', 'API com 0 sugestões')
+    expect(r0.resposta.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(r0.resposta.sugestoes.some(s => /manuscript|Book of Kells/i.test(s.orig))).toBe(true)
+  })
+
+  it('gera sugestões contextuais válidas nos 6 idiomas (rom vazio em latinos e preenchido em ja/zh/arz)', () => {
+    const casos = [
+      { lang: 'en', cidade: 'dublin', npc: 'maeve', assunto: 'manuscrito', entrada: 'Tell me about these monks.' },
+      { lang: 'de', cidade: 'freiburg', npc: 'hug', assunto: 'padaria', entrada: 'Was backen Sie heute?' },
+      { lang: 'fr', cidade: 'strasbourg', npc: 'roux', assunto: 'padaria', entrada: 'Qu’est-ce qui est bon ici ?' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'haruto', assunto: 'ferramentas', entrada: 'それは何の道具ですか？' },
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', assunto: 'comida', entrada: '这里有什么好吃的？' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', assunto: 'livraria', entrada: 'عندك كتب قديمة؟' },
+    ] as const
+
+    for (const c of casos) {
+      const ficha = FICHAS[c.cidade][c.npc]
+      const itens = curriculoDe(c.lang)!.itens
+      const unidadeApres = PERCURSOS[c.lang].unidades[0]?.alvos ?? []
+
+      // Com objetos da ficha
+      const sugs = sugestoesContextuais({
+        ficha, itens, assunto: c.assunto, entrada: c.entrada, unidadeAlvos: unidadeApres,
+        ultimasFalas: ficha.objetos[0] ? [{ orig: ficha.objetos[0].orig, rom: ficha.objetos[0].rom, pt: ficha.objetos[0].pt }] : [],
+      })
+      conferirSugestoes(sugs, c.lang, `${c.lang} com objetos`)
+
+      // Sem objetos nem oportunidades (fallback geral do idioma, nunca apresentação solta)
+      const fichaSemObjetos = { ...ficha, objetos: [], oportunidades: [], oferece: [] }
+      const gerais = sugestoesContextuais({
+        ficha: fichaSemObjetos, itens, assunto: c.assunto, entrada: c.entrada, unidadeAlvos: unidadeApres,
+      })
+      conferirSugestoes(gerais, c.lang, `${c.lang} fallback geral`)
+    }
+  })
+
+  it('restringe itens de apresentação da unidadeAtual apenas a cumprimento/apresentação', () => {
+    const alvosApres = ['en.can.cumprimentar', 'en.can.apresentar-se', 'en.can.nacionalidade']
+    const fichaSemObjetos = { ...MAEVE, objetos: [], oportunidades: [], oferece: [] }
+
+    // Em cumprimento/apresentação: os alvos de apresentação são permitidos
+    const noCumprimento = sugestoesContextuais({
+      ficha: fichaSemObjetos,
+      itens: ITENS_EN,
+      assunto: 'cumprimento',
+      entrada: 'Hello!',
+      unidadeAlvos: alvosApres,
+    })
+    conferirSugestoes(noCumprimento, 'en', 'cumprimento')
+    expect(noCumprimento.some(s => /\b(?:hello|my name is|i am from)\b/i.test(s.orig))).toBe(true)
+
+    // Fora de cumprimento/apresentação: os mesmos alvos são bloqueados (mesmo sem objetos na ficha)
+    const foraDoCumprimento = sugestoesContextuais({
+      ficha: fichaSemObjetos,
+      itens: ITENS_EN,
+      assunto: 'manuscrito',
+      entrada: 'What can you tell me about these monks?',
+      unidadeAlvos: alvosApres,
+      existentes: [{ orig: 'My name is Caio.', rom: '', pt: 'Meu nome é Caio.' }],
+    })
+    conferirSugestoes(foraDoCumprimento, 'en', 'fora de cumprimento')
+    expect(foraDoCumprimento.some(s => /\b(?:hello|my name is|i am from|i'm from)\b/i.test(s.orig))).toBe(false)
+
+    // Também vale para despedir-se em alemão
+    const itensDe = curriculoDe('de')!.itens
+    const hugSemObj = { ...FICHAS.freiburg.hug, objetos: [], oportunidades: [], oferece: [] }
+    const deFora = sugestoesContextuais({
+      ficha: hugSemObj,
+      itens: itensDe,
+      assunto: 'padaria',
+      entrada: 'Was gibt es heute?',
+      unidadeAlvos: ['de.can.cumprimentar', 'de.can.despedir-se', 'de.can.apresentar-se'],
+    })
+    conferirSugestoes(deFora, 'de', 'de fora de cumprimento')
+    expect(deFora.some(s => /\b(?:hallo|tschüss|ich bin|ich heiße)\b/i.test(s.orig))).toBe(false)
   })
 })

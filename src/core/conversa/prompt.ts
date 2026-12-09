@@ -7,7 +7,7 @@ import type { Contexto, Ficha } from './tipos.ts'
 import { IDIOMAS_CONVERSA } from './idiomas/index.ts'
 import type { Dicas } from './idiomas/tipo.ts'
 
-export const REGRAS_VERSAO = 'conversa-2026.12.15'
+export const REGRAS_VERSAO = 'conversa-2026.12.16'
 
 /** Trechos das regras que dependem do idioma: cada idioma em idiomas/<lang>.ts. Sem `dicas` = o texto original
  *  (escrito para o japonês), igual para ja/ar. */
@@ -85,7 +85,7 @@ Responda só com o JSON pedido. Comece por "analise": 1 a 3 frases em português
 - "reformulacao": [] ou 1 fala com a forma natural do que ele tentou dizer.
 - "ensino": até 3 itens {orig, rom, pt, nota} — aparte do professor (Canal 2), sem teto de palavras; entregue variações úteis da frase-chave, explicação de regra/padrão com exemplos de troca e/ou nota cultural ligados à conversa (só deixe [] em turno puramente de memória sem expressão relevante).
 - "correcao": [] ou até 2 itens {disse, natural: {orig, rom, pt}, porque, tipo: "gramatica" | "vocabulario" | "escrita" | "registro" | "sentido"}.
-- "sugestoes": 3 respostas curtas que ESTE jogador conseguiria dar agora (uma reação, uma pergunta, uma que muda de assunto), no repertório dele.
+- "sugestoes": 3 respostas curtas que ESTE jogador conseguiria dar agora, SEMPRE ligadas ao assunto imediato da conversa (uma reação direta ao que acabou de ser dito, uma pergunta de continuidade sobre o mesmo tema e uma alternativa curta ligada ao lugar ou ao seu ofício), no repertório dele — NUNCA apresentações soltas como "meu nome é" ou "sou do Brasil" no meio de outro tema.
 - "lembrar": 0 a 2 lembranças novas desta conversa: {tipo: "contou" (o jogador contou algo dele), "presenciou" (você viu algo acontecer) ou "prometeu" (alguém prometeu algo), texto curto em português, importancia 1 a 3 (3 = muda a relação), privada (true se o jogador não gostaria que outros soubessem), quem ("jogador" ou "npc" para promessa, senão ""), corrige (id de uma lembrança que o jogador corrigiu agora, senão "")}.
 - "mencionadas": ids das lembranças do contexto que você usou nesta fala. "cumpridas": ids de promessas que se cumpriram agora.
 - "apelido": se passou a chamar o jogador por um apelido carinhoso, qual; senão "".
