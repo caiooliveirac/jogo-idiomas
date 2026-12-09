@@ -66,8 +66,10 @@ describe('Kyoto: quatro fios, invariantes', () => {
     expect(ids).toEqual(['kara', 'matsuri', 'michi', 'shiki'])
     expect(conferirNorte(kyoto, CURRICULOS.ja)).toEqual([])
     expect(kyoto.npcs).toHaveLength(18)
-    expect(Object.keys(FICHAS.kyoto!).sort()).toEqual(['fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'tanaka'])
-    for (const id of Object.keys(FICHAS.kyoto!)) expect(NPC(id).capitulos ?? []).toEqual([])
+    expect(Object.keys(FICHAS.kyoto!)).toHaveLength(18)
+    const noUnico = Object.values(FICHAS.kyoto!).filter(f => !f.cenaPrimeiro).map(f => f.id).sort()
+    expect(noUnico).toEqual(['fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'tanaka'])
+    for (const id of noUnico) expect(NPC(id).capitulos ?? []).toEqual([])
     expect(kyotoMapa.interiors?.map(i => i.id)).toEqual(['chaya-tanaka'])
     for (const flag of [...etapas, ...etapas.map(e => e + ':xp'), ...fios.map(f => String(f.abre)), ...kyoto.npcs.filter(n => etapas.some(e => e.endsWith(':' + n.id))).flatMap(n => n.done ? [String(n.done)] : [])]) {
       expect(kyoto.memoria?.some(p => flag.startsWith(p)), flag).toBe(true)
@@ -185,7 +187,7 @@ type PacoteApi = {
   preservarEmNovaVisita: (city: typeof kyoto) => { flags: string[] }
 }
 type FichaApi = {
-  fichasDaCidade: (city: typeof kyoto, autorais: typeof FICHAS.kyoto) => Record<string, { derivada?: boolean }>
+  fichasDaCidade: (city: typeof kyoto, autorais: typeof FICHAS.kyoto) => Record<string, { derivada?: boolean; cenaPrimeiro?: boolean }>
 }
 type GatilhoApi = {
   substituiCena: (g: Game, npc: string, derivada?: boolean) => boolean
@@ -205,15 +207,16 @@ it.skipIf(!pacote)('pacote portável: quatro fios e memória completa na defini�
   }
 })
 
-describe.each(LEVELS)('fichas derivadas de Kyoto %s', level => {
-  it.skipIf(!ficha || !gatilho?.conversaLivreDerivada)('12 derivadas não engolem capítulos e a conversa retorna depois do fio', () => {
+describe.each(LEVELS)('fichas cenaPrimeiro de Kyoto %s', level => {
+  it.skipIf(!ficha || !gatilho?.conversaLivreDerivada)('12 promovidas (0 derivadas) não engolem capítulos e a conversa retorna depois do fio', () => {
     const fs = ficha.fichasDaCidade(kyoto, FICHAS.kyoto)
-    expect(Object.values(fs).filter(f => f.derivada)).toHaveLength(12)
+    expect(Object.values(fs).filter(f => f.derivada)).toHaveLength(0)
+    expect(Object.values(fs).filter(f => f.cenaPrimeiro)).toHaveLength(12)
     for (const id of Object.keys(FICHAS.kyoto!)) expect(fs[id]).toBe(FICHAS.kyoto![id])
     for (const [node, npc, flags] of novos) {
       const g = jogo(level, [...bases, ...flags])
       g.state.player = { ...NPC(npc).at }
-      const derivada = (id: string) => id === npc && Boolean(fs[id]?.derivada)
+      const derivada = (id: string) => id === npc && Boolean(fs[id]?.cenaPrimeiro || fs[id]?.derivada)
       expect(resolveNpcNode(g.state, kyoto, npc)).toBe(node)
       expect(gatilho.conversaLivreDerivada!(g, derivada)).toBeNull()
       fazer(g, npc, node)
