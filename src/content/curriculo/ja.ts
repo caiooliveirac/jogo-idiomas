@@ -467,6 +467,11 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['バス停', 'basutei', 'ponto de ônibus', 148, { fonte: 'jogo-kyoto', secao: 'sato_michi' }, { formas: ['バスてい', 'ばすてい'] }],
   ['晴れ', 'hare', 'tempo ensolarado', 149, { fonte: 'jogo-kyoto', secao: 'yamada_shiki' }, { formas: ['はれ'] }],
   ['季節', 'kisetsu', 'estação do ano', 150, { fonte: 'jogo-kyoto', secao: 'yamada_shiki' }, { formas: ['きせつ'] }],
+  // #831: glosas para palavras dos fios aji e omiyage.
+  ['原材料', 'genzairyō', 'ingredientes (rótulo)', 151, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 4' }, { formas: ['げんざいりょう'] }],
+  ['卵', 'tamago', 'ovo', 152, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 3' }, { formas: ['たまご'] }],
+  ['小麦', 'komugi', 'trigo', 153, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 4' }, { formas: ['こむぎ'] }],
+  ['お土産', 'omiyage', 'lembrança, presente de viagem', 154, { fonte: 'irodori-a2-1', secao: 'Lesson 17 · Can-do 2' }, { formas: ['おみやげ'] }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {
