@@ -92,11 +92,37 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     expect(tempoDesde(1000, 1000 + 24 * h)).toBe('ontem')
     expect(tempoDesde(1000, 1000 + 72 * h)).toBe('há 3 dias')
   })
-  it('lê JSON do modelo e descarta o que não serve', () => {
+  it('lê JSON do modelo e descarta o que não serve; aceita até 4 balões curtos', () => {
     expect(lerResposta('lixo')).toBeNull()
     const r = lerResposta('```json\n{"fala":[{"orig":"はい","rom":"hai","pt":"sim"}],"acao":"roubar","lembrar":[{"tipo":"contou","texto":"gosta de ipê","importancia":5}]}\n```')
     expect(r?.acao).toBe('nenhuma')
     expect(r?.lembrar[0]).toMatchObject({ importancia: 2, privada: false })
+    const r4 = lerResposta(JSON.stringify({
+      fala: [
+        { orig: '1', rom: '', pt: 'um' },
+        { orig: '2', rom: '', pt: 'dois' },
+        { orig: '3', rom: '', pt: 'três' },
+        { orig: '4', rom: '', pt: 'quatro' },
+        { orig: '5', rom: '', pt: 'cinco' },
+      ],
+    }))
+    expect(r4?.fala).toHaveLength(4)
+    expect(r4?.fala.map(x => x.orig)).toEqual(['1', '2', '3', '4'])
+  })
+  it('prompt (#835): prioriza resposta real, proíbe repetição, torna ensino opcional e libera 2 a 4 balões curtos', async () => {
+    const { REGRAS_VERSAO, regrasComuns } = await import('./prompt.ts')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.14')
+    const regras = regrasComuns('en')
+    expect(regras).toContain('conversa vem PRIMEIRO')
+    expect(regras).toMatch(/RESPONDA DE FATO/)
+    expect(regras).toMatch(/Proibido repetir|NUNCA fuja da pergunta nem repita/)
+    expect(regras).toMatch(/ENSINO OPCIONAL/)
+    expect(regras).toMatch(/1 a 4 balões curtos/)
+    const p = partidaVazia()
+    const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-prompt01', ''), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
+    const ctx = contextoCurto(c)
+    expect(ctx).toContain('não o conteúdo útil')
+    expect(ctx).toContain('2 a 4 balões')
   })
 })
 
