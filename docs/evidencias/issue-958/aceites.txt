@@ -1,0 +1,56 @@
+# Aceites direcionados #958
+
+## Testes de fios (50 novos + 54 do t1)
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  3 passed (3)
+      Tests  104 passed (104)
+   Start at  12:36:50
+   Duration  3.70s (import 44%, tests 42%, transform 14%, worker 1%)
+
+    Isolate  3 workers spawned · ~130ms startup each (spawn + environment, per file)
+             at least ~259ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+
+$ npm run metas -- cairo --eixo missoes --minimo 2
+
+> metas
+> node scripts/metas.mjs cairo --eixo missoes --minimo 2
+
+Cairo · Shari' al-Muizz · missões (fios do caderno): 2 / 2 ✓ bateu, pare aqui
+exit=0
+
+$ npm run metas -- cairo
+  · missões (fios do caderno)                             2 / 8
+      já existe: fanus, dikka
+exit=0
+
+$ npm run zonas -- --base origin/main --zona cidade:cairo
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:cairo
+
+dentro da zona cidade:cairo (14 arquivos)
+exit=0
+
+$ npm run lexico -- --cidade cairo
+
+> lexico
+> node scripts/lexico.mjs --cidade cairo
+
+Nada a corrigir em cairo.
+exit=0
+
+$ npm run curriculo -- --checar
+
+> curriculo
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia
+exit=0
+
+## Cenas antigas (comparação com origin/main, saída vazia significa igualdade)
+exit=0

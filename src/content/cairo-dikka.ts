@@ -32,15 +32,15 @@ function cenas(n: Level): Dialog {
         B1: ['أهلا يا حبيبي! فيه زبون كل كشري ومشي بسرعة ناحية السوق، ونسي الشنطة بتاعته بره هنا.', 'Olá, meu querido! Teve um cliente que comeu kushari e saiu depressa em direção ao mercado, e esqueceu a bolsa dele aqui fora.'],
       }),
       diz('hoda', {
-        A1: ['إنت شايف الشنطة فين؟ على الدكة؟', '«Inta šāyif iš-šanṭa fēn? ʿAla d-dikka?» Onde você está vendo a bolsa? No banco?'],
-        A2: ['إنت شايف الشنطة فين يا حبيبي؟ على الدكة الخشب اللي جنبنا؟', 'Onde você está vendo a bolsa, meu querido? No banco de madeira ao nosso lado?'],
-        B1: ['إنت شايف الشنطة فين يا حبيبي؟ عشان مش قادرة أسيب الكشري، هي على الدكة الخشب اللي جنبنا؟', 'Onde você está vendo a bolsa, meu querido? Porque não posso largar o kushari — ela está no banco de madeira ao nosso lado?'],
+        A1: ['إنت شايف الشنطة فين؟', '«Inta šāyif iš-šanṭa fēn?» Onde você está vendo a bolsa?'],
+        A2: ['إنت شايف الشنطة فين يا حبيبي؟ مش شايفاها.', 'Onde você está vendo a bolsa, meu querido? Não estou vendo.'],
+        B1: ['إنت شايف الشنطة فين يا حبيبي؟ عشان مش قادرة أسيب الكشري، بص حواليك!', 'Onde você está vendo a bolsa, meu querido? Porque não posso largar o kushari — olhe em volta!'],
       }),
       // eco do fio paralelo `fanus` (flag própria, nunca flag antiga)
       diz('hoda', {
         A1: ['فانوس أميرة للجامع جميل أوي!', '«Fānūs Amīra lil-gāmiʿ gamīl ʾawi!» A lanterna da Amira para a mesquita é muito bonita!'],
         A2: ['سمعت إنك فاصلت أميرة على الفانوس! الفانوس بتاع الجامع جميل أوي.', 'Ouvi que você pechinchou a lanterna com a Amira! A lanterna da mesquita é muito bonita.'],
-        B1: ['سمعت إنك فاصلت أميرة في خان الخليلي على الفانوس! الفانوس بتاع جامع قلاوون حينور الشارع.', 'Ouvi que você pechinchou a lanterna com a Amira no Khan el-Khalili! A lanterna da mesquita de Qalawun vai iluminar a rua.'],
+        B1: ['سمعت إنك فاصلت أميرة في خان الخليلي على الفانوس! الفانوس بتاع جامع قلاوون حينور الشارع.', 'Ouvi que você pechinchou a lanterna com a Amira no Khan el-Khalili! A lanterna da mesquita do Complexo de Qalawun vai iluminar a rua.'],
       }, 'fanus:amira'),
     ],
     choices: [
@@ -67,20 +67,11 @@ function cenas(n: Level): Dialog {
         pt: por('«Iš-šanṭa ʿala d-dikka, gamb il-kušari.» A bolsa está no banco, ao lado do kushari.', 'A bolsa está no banco, ao lado do kushari.', 'A bolsa está no banco, ao lado do kushari.'),
         ok: true,
         producoes: [
-          'الشنطة على الدكة، جنب الكشري.',
-          'الشنطة على الدكة جنب الكشري',
           'الشنطة فوق الدكة يا هدى',
-          'هي على الدكة جنب الشارع',
           'الشنطة على الدكة قدام القهوة',
-          'على الدكة جنب الكشري يا هدى',
-          'على الدكة جنب الكشري',
+          'هي فوق الدكة جنب الكشري',
           'الشنطة فوق الدكة',
-          'الشنطة على الدكة يا هدى',
-          'الشنطة على الدكة',
-          'على الدكة',
-          'el shanta ala el dikka gamb el koshari',
-          'el shanta ala el dikka',
-          'ala el dikka',
+          'el shanta fo2 el dikka ya hoda',
         ],
         set: ['dikka:hoda'],
         rewardOnce: 'dikka:hoda:xp',
@@ -125,9 +116,9 @@ function cenas(n: Level): Dialog {
       }),
       // eco do fio paralelo `fanus` (flag própria)
       diz('omar', {
-        A1: ['أميرة عملت فانوس لجامع قلاوون!', '«Amīra ʿamalit fānūs li-gāmiʿ ʾAlāwūn!» A Amira fez uma lanterna para a mesquita de Qalawun!'],
-        A2: ['أميرة عملت فانوس كبير لجامع قلاوون في شارع المعز!', 'A Amira fez uma lanterna grande para a mesquita de Qalawun na rua al-Muizz!'],
-        B1: ['أميرة عملت فانوس نحاس كبير لجامع قلاوون في شارع المعز، شغلها حلو أوي!', 'A Amira fez uma lanterna grande de cobre para a mesquita de Qalawun na rua al-Muizz, o trabalho dela é muito bom!'],
+        A1: ['أميرة عملت فانوس لجامع قلاوون!', '«Amīra ʿamalit fānūs li-gāmiʿ ʾAlāwūn!» A Amira fez uma lanterna para a mesquita do Complexo de Qalawun!'],
+        A2: ['أميرة عملت فانوس كبير لجامع قلاوون في شارع المعز!', 'A Amira fez uma lanterna grande para a mesquita do Complexo de Qalawun na rua al-Muizz!'],
+        B1: ['أميرة عملت فانوس نحاس كبير لجامع قلاوون في شارع المعز، شغلها حلو أوي!', 'A Amira fez uma lanterna grande de cobre para a mesquita do Complexo de Qalawun na rua al-Muizz, o trabalho dela é muito bom!'],
       }, 'fanus:amira'),
     ],
     choices: [
@@ -154,19 +145,11 @@ function cenas(n: Level): Dialog {
         pt: por('«Ṣabāḥ il-xēr! ʿAndi š-šanṭa min ʿala d-dikka.» Bom dia! Estou com a bolsa lá do banco.', 'Bom dia! Estou com a bolsa lá do banco.', 'Bom dia! Estou com a bolsa lá do banco.'),
         ok: true,
         producoes: [
-          'صباح الخير! عندي الشنطة من على الدكة.',
-          'صباح الخير عندي الشنطة من على الدكة',
           'صباح الخير يا عمر، لقينا الشنطة على الدكة',
-          'إزيك يا عمر! دي الشنطة من عند هدى',
-          'السلام عليكم يا عمر، عندي الشنطة من الدكة',
           'صباح الخير! الشنطة دي من عند هدى',
-          'صباح الخير! الشنطة على الدكة',
-          'صباح الخير يا عمر، عندي الشنطة',
-          'عندي شنطة من عند هدى',
-          'عندي الشنطة من على الدكة',
-          'sabah el kheir andi el shanta men ala el dikka',
-          'sabah el kheir el shanta ala el dikka',
-          'izzayyak ya omar andi el shanta',
+          'صباح الخير، الشنطة معايا من عند هدى',
+          'صباح الخير، جبت الشنطة من عند هدى',
+          'sabah el kheir ya omar gebt el shanta men 3and hoda',
         ],
         set: ['dikka:omar'],
         rewardOnce: 'dikka:omar:xp',
@@ -206,7 +189,7 @@ function cenas(n: Level): Dialog {
     lines: [
       diz('amira', {
         A1: ['اتفضل يا حبيبي! نورت الأوضة. دي شنطة صاحبي!', '«Itfaḍḍal ya ḥabībi! Nawwart il-ʾōḍa. Di šanṭit ṣaḥbi!» Entre, meu querido! Que bom que você veio. Essa é a bolsa do meu amigo!'],
-        A2: ['اتفضل يا حبيبي! نورت الأوضة. عمر كلمني، دي شنطة صاحبي النحاس!', 'Entre, meu querido! Que bom que você veio. O Omar me avisou, essa é a bolsa do meu amigo artesão de cobre!'],
+        A2: ['اتفضل يا حبيبي! نورت الأوضة. عمر كلمني، دي شنطة صاحبي اللي بيشتغل في النحاس!', 'Entre, meu querido! Que bom que você veio. O Omar me avisou, essa é a bolsa do meu amigo artesão de cobre!'],
         B1: ['اتفضل يا حبيبي! نورت الأوضة وساحة الخان. عمر كلمني، دي فعلا شنطة صاحبي اللي بيشتغل في النحاس!', 'Entre, meu querido! Que bom que você veio ao Largo do Khan. O Omar me avisou, essa é mesmo a bolsa do meu amigo que trabalha com cobre!'],
       }),
       diz('amira', {
@@ -217,8 +200,8 @@ function cenas(n: Level): Dialog {
       // eco do fio paralelo `fanus` (flag própria)
       diz('amira', {
         A1: ['عمر وصل الفانوس للجامع! شكرا يا حبيبي!', '«ʿOmar waṣṣal il-fānūs lil-gāmiʿ! Šukran ya ḥabībi!» O Omar levou a lanterna para a mesquita! Obrigada, meu querido!'],
-        A2: ['عمر وصل الفانوس الكبير لجامع قلاوون! شكرا أوي يا حبيبي!', 'O Omar levou a lanterna grande para a mesquita de Qalawun! Muito obrigada, meu querido!'],
-        B1: ['عمر لسه قايلي إنه وصل الفانوس النحاس لباب جامع قلاوون! شكرا أوي على مساعدتك يا حبيبي!', 'O Omar acabou de me dizer que levou a lanterna de cobre até a porta da mesquita de Qalawun! Muito obrigada pela sua ajuda, meu querido!'],
+        A2: ['عمر وصل الفانوس الكبير لجامع قلاوون! شكرا أوي يا حبيبي!', 'O Omar levou a lanterna grande para a mesquita do Complexo de Qalawun! Muito obrigada, meu querido!'],
+        B1: ['عمر لسه قايلي إنه وصل الفانوس النحاس لباب جامع قلاوون! شكرا أوي على مساعدتك يا حبيبي!', 'O Omar acabou de me dizer que levou a lanterna de cobre até a porta da mesquita do Complexo de Qalawun! Muito obrigada pela sua ajuda, meu querido!'],
       }, 'fanus:omar'),
     ],
     choices: [
@@ -245,20 +228,11 @@ function cenas(n: Level): Dialog {
         pt: por('«Mafīš muškila! Iš-šanṭa ʿala t-tarabēza fi l-ʾōḍa.» Sem problema! A bolsa está na mesa, na sala.', 'Sem problema! A bolsa está na mesa, na sala.', 'Sem problema! A bolsa está na mesa, na sala.'),
         ok: true,
         producoes: [
-          'مفيش مشكلة! الشنطة على الترابيزة في الأوضة.',
-          'مفيش مشكلة الشنطة على الترابيزة في الأوضة',
-          'مفيش مشكلة يا أميرة، الشنطة على الترابيزة',
+          'مفيش مشكلة، حطيت الشنطة على الترابيزة',
           'اتفضلي الشنطة، حطيتها على الترابيزة',
           'مفيش مشكلة، هي في الأوضة على الترابيزة',
-          'الشنطة على الترابيزة يا أميرة',
-          'مفيش مشكلة يا أميرة',
-          'على الترابيزة في الأوضة',
-          'الشنطة في الأوضة',
-          'مفيش مشكلة، الشنطة في الأوضة',
-          'الشنطة على الترابيزة',
-          'mafish moshkela el shanta ala el tarabeza fel oda',
-          'mafish moshkela el shanta ala el tarabeza',
-          'el shanta ala el tarabeza fel oda',
+          'حطيت الشنطة جوه على الترابيزة',
+          '7atteit el shanta gowwa 3ala el tarabeza',
         ],
         set: ['dikka:amira'],
         rewardOnce: 'dikka:amira:xp',
@@ -266,7 +240,7 @@ function cenas(n: Level): Dialog {
         effect: 'fechar',
         reply: [
           diz('amira', {
-            A1: ['شكرا يا حبيبي! أنا مبسوطة أوي. الشنطة في أمان!', '«Šukran ya ḥabībi! Ana mabsūṭa ʾawi. Iš-šanṭa fi amān!» Obrigada, meu querido! Estou muito feliz. A bolsa está segura!'],
+            A1: ['شكرا يا حبيبي! أنا مبسوطة أوي. الشنطة في أمان!', '«Šukran ya ḥabībi! Ana mabsūṭa ʾawi. Iš-šanṭa fi ʾamān!» Obrigada, meu querido! Estou muito feliz. A bolsa está segura!'],
             A2: ['شكرا أوي يا حبيبي! أنا مبسوطة بجد، الشنطة هنا في أمان.', 'Muito obrigada, meu querido! Estou feliz de verdade, a bolsa fica segura aqui.'],
             B1: ['شكرا أوي يا حبيبي! أنا مبسوطة بجد، الشنطة على الترابيزة في أمان لحد ما صاحبي يرجع بكرة.', 'Muito obrigada, meu querido! Estou feliz de verdade, a bolsa fica segura na mesa até o meu amigo voltar amanhã.'],
           }),

@@ -1268,7 +1268,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أهلا يا حبيبي! عملت فانوس لجامع قلاوون.",
-      "pt": "«Ahlan ya ḥabībi! ʿAmalt fānūs li-gāmiʿ ʾAlāwūn.» Olá, meu querido! Fiz uma lanterna para a mesquita de Qalawun."
+      "pt": "«Ahlan ya ḥabībi! ʿAmalt fānūs li-gāmiʿ ʾAlāwūn.» Olá, meu querido! Fiz uma lanterna para a mesquita do Complexo de Qalawun."
     },
     {
       "id": "amira-1dvoswy",
@@ -1328,7 +1328,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "اسأل هدى عند الكشري عن جامع قلاوون!",
-      "pt": "«Isʾal Hoda ʿand il-kušari ʿan gāmiʿ ʾAlāwūn!» Pergunte à Hoda perto do kushari sobre a mesquita de Qalawun!"
+      "pt": "«Isʾal Hoda ʿand il-kušari ʿan gāmiʿ ʾAlāwūn!» Pergunte à Hoda perto do kushari sobre a mesquita do Complexo de Qalawun!"
     },
     {
       "id": "amira-19mt14t",
@@ -1338,7 +1338,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أيوه! لجامع قلاوون في شارع المعز.",
-      "pt": "«Aywa! Li-gāmiʿ ʾAlāwūn fi šāriʿ il-muʿizz.» Sim! Para a mesquita de Qalawun na rua al-Muizz."
+      "pt": "«Aywa! Li-gāmiʿ ʾAlāwūn fi šāriʿ il-muʿizz.» Sim! Para a mesquita do Complexo de Qalawun na rua al-Muizz."
     },
     {
       "id": "hoda-ous98y",
@@ -1358,7 +1358,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "عايز تعرف مكان جامع قلاوون؟ اسألني!",
-      "pt": "«ʿĀyiz tiʿraf makān gāmiʿ ʾAlāwūn? Isʾalni!» Quer saber o lugar da mesquita de Qalawun? Pergunte-me!"
+      "pt": "«ʿĀyiz tiʿraf makān gāmiʿ ʾAlāwūn? Isʾalni!» Quer saber o lugar da mesquita do Complexo de Qalawun? Pergunte-me!"
     },
     {
       "id": "hoda-gz5b0w",
@@ -1391,14 +1391,14 @@
       "pt": "«Isʾal: il-gāmiʿ fēn? Gamb il-ʾahwa?» Pergunte: onde fica a mesquita? Perto da ahwa?"
     },
     {
-      "id": "hoda-eu3eh1",
-      "file": "hoda-eu3eh1.mp3",
+      "id": "hoda-leabrl",
+      "file": "hoda-leabrl.mp3",
       "voice": "hoda",
       "scene": "A1 hoda_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "الجامع قدامك على شمالك، جنب القهوة.",
-      "pt": "«Il-gāmiʿ ʾuddāmak ʿala šimālak, gamb il-ʾahwa.» A mesquita fica adiante à sua esquerda, perto da ahwa."
+      "de": "الجامع بعد القهوة، على الناحية التانية.",
+      "pt": "«Il-gāmiʿ baʿd il-ʾahwa, ʿala n-nāḥya t-tānya.» A mesquita fica depois da ahwa, do outro lado."
     },
     {
       "id": "hoda-d3a5fg",
@@ -1468,7 +1468,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "قول: السلام عليكم! عايز أروح الجامع.",
-      "pt": "«ʾŪl: issalāmu ʿalēku! ʿĀyiz arūḥ il-gāmiʿ.» Diga: a paz esteja com vocês! Quero ir à mesquita."
+      "pt": "«ʾŪl: is-salāmu ʿalēku! ʿĀyiz arūḥ il-gāmiʿ.» Diga: a paz esteja com vocês! Quero ir à mesquita."
     },
     {
       "id": "omar-1w1wcvv",
@@ -1498,7 +1498,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "ببلاش يا باشا! أميرة وهدى جيراني.",
-      "pt": "«Bablāš ya bāša! Amīra w-Hoda gīrāni.» De graça, chefe! A Amira e a Hoda são minhas vizinhas."
+      "pt": "«Bibalāš ya bāša! Amīra w-Hoda gīrāni.» De graça, chefe! A Amira e a Hoda são minhas vizinhas."
     },
     {
       "id": "hoda-1qyo4xy",
@@ -1511,14 +1511,14 @@
       "pt": "«Ahlan ya ḥabībi! Zibūn nisi šanṭa hina.» Olá, meu querido! Um cliente esqueceu uma bolsa aqui."
     },
     {
-      "id": "hoda-1q12z40",
-      "file": "hoda-1q12z40.mp3",
+      "id": "hoda-1mj7kyf",
+      "file": "hoda-1mj7kyf.mp3",
       "voice": "hoda",
       "scene": "A1 hoda_dikka",
       "city": "cairo",
       "lang": "arz",
-      "de": "إنت شايف الشنطة فين؟ على الدكة؟",
-      "pt": "«Inta šāyif iš-šanṭa fēn? ʿAla d-dikka?» Onde você está vendo a bolsa? No banco?"
+      "de": "إنت شايف الشنطة فين؟",
+      "pt": "«Inta šāyif iš-šanṭa fēn?» Onde você está vendo a bolsa?"
     },
     {
       "id": "hoda-bzpca",
@@ -1598,7 +1598,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أميرة عملت فانوس لجامع قلاوون!",
-      "pt": "«Amīra ʿamalit fānūs li-gāmiʿ ʾAlāwūn!» A Amira fez uma lanterna para a mesquita de Qalawun!"
+      "pt": "«Amīra ʿamalit fānūs li-gāmiʿ ʾAlāwūn!» A Amira fez uma lanterna para a mesquita do Complexo de Qalawun!"
     },
     {
       "id": "omar-1q70qdf",
@@ -1708,7 +1708,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "شكرا يا حبيبي! أنا مبسوطة أوي. الشنطة في أمان!",
-      "pt": "«Šukran ya ḥabībi! Ana mabsūṭa ʾawi. Iš-šanṭa fi amān!» Obrigada, meu querido! Estou muito feliz. A bolsa está segura!"
+      "pt": "«Šukran ya ḥabībi! Ana mabsūṭa ʾawi. Iš-šanṭa fi ʾamān!» Obrigada, meu querido! Estou muito feliz. A bolsa está segura!"
     },
     {
       "id": "amira-1xx5b25",
@@ -2868,7 +2868,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أهلا يا حبيبي! عملت فانوس كبير لجامع قلاوون في شارع المعز.",
-      "pt": "Olá, meu querido! Fiz uma lanterna grande para a mesquita de Qalawun na rua al-Muizz."
+      "pt": "Olá, meu querido! Fiz uma lanterna grande para a mesquita do Complexo de Qalawun na rua al-Muizz."
     },
     {
       "id": "amira-kyi5za",
@@ -2918,7 +2918,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "ممكن تسأل هدى عند الكشري في شارع المعز عن مكان جامع قلاوون؟",
-      "pt": "Pode perguntar à Hoda perto do kushari na rua al-Muizz sobre o lugar da mesquita de Qalawun?"
+      "pt": "Pode perguntar à Hoda perto do kushari na rua al-Muizz sobre o lugar da mesquita do Complexo de Qalawun?"
     },
     {
       "id": "amira-n6sww",
@@ -2928,7 +2928,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أيوه يا حبيبي! لجامع قلاوون الكبير في شارع المعز.",
-      "pt": "Sim, meu querido! Para a grande mesquita de Qalawun na rua al-Muizz."
+      "pt": "Sim, meu querido! Para a grande mesquita do Complexo de Qalawun na rua al-Muizz."
     },
     {
       "id": "hoda-aklzr9",
@@ -2948,7 +2948,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "عايز تعرف فين جامع قلاوون بالظبط؟ اسألني يا حبيبي!",
-      "pt": "Quer saber exatamente onde fica a mesquita de Qalawun? Pergunte-me, meu querido!"
+      "pt": "Quer saber exatamente onde fica a mesquita do Complexo de Qalawun? Pergunte-me, meu querido!"
     },
     {
       "id": "hoda-1f84wb1",
@@ -2971,14 +2971,14 @@
       "pt": "Não, meu querido! A estação fica no fim da rua ao sul, não na mesquita."
     },
     {
-      "id": "hoda-1tyyy2w",
-      "file": "hoda-1tyyy2w.mp3",
+      "id": "hoda-mrky1g",
+      "file": "hoda-mrky1g.mp3",
       "voice": "hoda",
       "scene": "A2 hoda_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "جامع قلاوون قدامك شوية على شمالك، بعد القهوة على شارع المعز.",
-      "pt": "A mesquita de Qalawun fica um pouco adiante à sua esquerda, depois da ahwa na rua al-Muizz."
+      "de": "جامع قلاوون بعد القهوة بشوية ناحية الشمال في شارع المعز.",
+      "pt": "A mesquita do Complexo de Qalawun fica um pouco ao norte da ahwa na rua al-Muizz."
     },
     {
       "id": "hoda-7a600m",
@@ -3001,23 +3001,23 @@
       "pt": "Sim, meu querido, muito antiga e bonita! As pessoas vêm vê-la todo dia."
     },
     {
-      "id": "omar-shdg9u",
-      "file": "omar-shdg9u.mp3",
+      "id": "omar-1jful6t",
+      "file": "omar-1jful6t.mp3",
       "voice": "omar",
       "scene": "A2 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "أهلا يا باشا! هدى بعتت لي خبر على الفانوس بتاع أميرة.",
+      "de": "أهلا يا باشا! هدى بعتت لي خبر عن الفانوس بتاع أميرة.",
       "pt": "Olá, chefe! A Hoda me mandou recado sobre a lanterna da Amira."
     },
     {
-      "id": "omar-1m6oc18",
-      "file": "omar-1m6oc18.mp3",
+      "id": "omar-ohqw34",
+      "file": "omar-ohqw34.mp3",
       "voice": "omar",
       "scene": "A2 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "التاكسي جاهز هنا في السوق. سلم وقولي حنروح فين!",
+      "de": "التاكسي جاهز هنا في السوق. سلم وقول لي حنروح فين!",
       "pt": "O táxi está pronto aqui no mercado. Cumprimente e me diga para onde vamos!"
     },
     {
@@ -3048,7 +3048,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "وعليكم السلام يا باشا! حاضر، حروح معاك بالتاكسي لحد جامع قلاوون.",
-      "pt": "E a paz esteja com você, chefe! Pois não, vou com você de táxi até a mesquita de Qalawun."
+      "pt": "E a paz esteja com você, chefe! Pois não, vou com você de táxi até a mesquita do Complexo de Qalawun."
     },
     {
       "id": "omar-1a29epo",
@@ -3081,14 +3081,14 @@
       "pt": "Olá, meu querido! Teve um cliente que comeu kushari e saiu depressa, e esqueceu uma bolsa aqui."
     },
     {
-      "id": "hoda-bbbl51",
-      "file": "hoda-bbbl51.mp3",
+      "id": "hoda-l2t3xn",
+      "file": "hoda-l2t3xn.mp3",
       "voice": "hoda",
       "scene": "A2 hoda_dikka",
       "city": "cairo",
       "lang": "arz",
-      "de": "إنت شايف الشنطة فين يا حبيبي؟ على الدكة الخشب اللي جنبنا؟",
-      "pt": "Onde você está vendo a bolsa, meu querido? No banco de madeira ao nosso lado?"
+      "de": "إنت شايف الشنطة فين يا حبيبي؟ مش شايفاها.",
+      "pt": "Onde você está vendo a bolsa, meu querido? Não estou vendo."
     },
     {
       "id": "hoda-p8ncjc",
@@ -3158,7 +3158,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أميرة عملت فانوس كبير لجامع قلاوون في شارع المعز!",
-      "pt": "A Amira fez uma lanterna grande para a mesquita de Qalawun na rua al-Muizz!"
+      "pt": "A Amira fez uma lanterna grande para a mesquita do Complexo de Qalawun na rua al-Muizz!"
     },
     {
       "id": "omar-rqkpnm",
@@ -3201,13 +3201,13 @@
       "pt": "Pegou o trem na estação Masr de manhã cedo, e vai voltar ao Cairo amanhã para pegá-la."
     },
     {
-      "id": "amira-nm154k",
-      "file": "amira-nm154k.mp3",
+      "id": "amira-1c9yq0u",
+      "file": "amira-1c9yq0u.mp3",
       "voice": "amira",
       "scene": "A2 amira_dikka",
       "city": "cairo",
       "lang": "arz",
-      "de": "اتفضل يا حبيبي! نورت الأوضة. عمر كلمني، دي شنطة صاحبي النحاس!",
+      "de": "اتفضل يا حبيبي! نورت الأوضة. عمر كلمني، دي شنطة صاحبي اللي بيشتغل في النحاس!",
       "pt": "Entre, meu querido! Que bom que você veio. O Omar me avisou, essa é a bolsa do meu amigo artesão de cobre!"
     },
     {
@@ -3228,7 +3228,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "عمر وصل الفانوس الكبير لجامع قلاوون! شكرا أوي يا حبيبي!",
-      "pt": "O Omar levou a lanterna grande para a mesquita de Qalawun! Muito obrigada, meu querido!"
+      "pt": "O Omar levou a lanterna grande para a mesquita do Complexo de Qalawun! Muito obrigada, meu querido!"
     },
     {
       "id": "amira-1fcabt",
@@ -4398,16 +4398,16 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أهلا يا حبيبي! خلصت فانوس نحاس كبير لجامع قلاوون في شارع المعز.",
-      "pt": "Olá, meu querido! Terminei uma lanterna grande de cobre para a mesquita de Qalawun na rua al-Muizz."
+      "pt": "Olá, meu querido! Terminei uma lanterna grande de cobre para a mesquita do Complexo de Qalawun na rua al-Muizz."
     },
     {
-      "id": "amira-ssujeg",
-      "file": "amira-ssujeg.mp3",
+      "id": "amira-wfw3zg",
+      "file": "amira-wfw3zg.mp3",
       "voice": "amira",
       "scene": "B1 amira_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "وعندي فانوس صغير زيه ليك هدية للرحلة. السعر في الخان ميتين جنيه!",
+      "de": "وعندي فانوس صغير زيه ليك تذكار للرحلة. السعر في الخان ميتين جنيه!",
       "pt": "E tenho uma lanterna pequena igual para você de lembrança da viagem. O preço no Khan é duzentas libras!"
     },
     {
@@ -4448,7 +4448,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "ممكن تسأل هدى بتاعة الكشري في شارع المعز عن مكان جامع قلاوون عشان نبعت الفانوس الكبير؟",
-      "pt": "Pode perguntar à Hoda do kushari na rua al-Muizz sobre o lugar da mesquita de Qalawun para a gente mandar a lanterna grande?"
+      "pt": "Pode perguntar à Hoda do kushari na rua al-Muizz sobre o lugar da mesquita do Complexo de Qalawun para a gente mandar a lanterna grande?"
     },
     {
       "id": "amira-kxmfy",
@@ -4458,7 +4458,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أيوه يا حبيبي! لجامع قلاوون في شارع المعز، هدية لباب الجامع بالليل.",
-      "pt": "Sim, meu querido! Para a mesquita de Qalawun na rua al-Muizz, um presente para a porta da mesquita à noite."
+      "pt": "Sim, meu querido! Para a mesquita do Complexo de Qalawun na rua al-Muizz, um presente para a porta da mesquita à noite."
     },
     {
       "id": "hoda-1m23m1t",
@@ -4468,7 +4468,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أهلا يا حبيبي! أميرة بعتتك من ساحة الخان عشان الفانوس النحاس بتاع جامع قلاوون؟",
-      "pt": "Olá, meu querido! A Amira te mandou do Largo do Khan por causa da lanterna de cobre da mesquita de Qalawun?"
+      "pt": "Olá, meu querido! A Amira te mandou do Largo do Khan por causa da lanterna de cobre da mesquita do Complexo de Qalawun?"
     },
     {
       "id": "hoda-134f50w",
@@ -4478,7 +4478,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "عايز تعرف جامع قلاوون فين بالظبط في شارع المعز؟ اسألني وأنا أوصفلك من هنا!",
-      "pt": "Quer saber exatamente onde fica a mesquita de Qalawun na rua al-Muizz? Pergunte-me e eu te explico daqui!"
+      "pt": "Quer saber exatamente onde fica a mesquita do Complexo de Qalawun na rua al-Muizz? Pergunte-me e eu te explico daqui!"
     },
     {
       "id": "hoda-148wkkf",
@@ -4498,17 +4498,17 @@
       "city": "cairo",
       "lang": "arz",
       "de": "لأ يا حبيبي! محطة مصر ورا في آخر الشارع خالص، لكن جامع قلاوون قريب مننا هنا.",
-      "pt": "Não, meu querido! A estação Masr fica lá atrás no fim da rua, mas a mesquita de Qalawun é perto de nós aqui."
+      "pt": "Não, meu querido! A estação Masr fica lá atrás no fim da rua, mas a mesquita do Complexo de Qalawun é perto de nós aqui."
     },
     {
-      "id": "hoda-1nsliyg",
-      "file": "hoda-1nsliyg.mp3",
+      "id": "hoda-1w0qg4o",
+      "file": "hoda-1w0qg4o.mp3",
       "voice": "hoda",
       "scene": "B1 hoda_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "جامع قلاوون قدامك شوية على شمالك، بعد قهوة عم سيد وعلى نفس الرصيف الغربي من شارع المعز.",
-      "pt": "A mesquita de Qalawun fica um pouco adiante à sua esquerda, depois da ahwa do ʿAmm Sayyid e na mesma calçada oeste da rua al-Muizz."
+      "de": "جامع قلاوون بعد قهوة عم سيد ناحية الشمال، على نفس الرصيف الغربي من شارع المعز.",
+      "pt": "A mesquita do Complexo de Qalawun fica ao norte da ahwa do ʿAmm Sayyid, na mesma calçada oeste da rua al-Muizz."
     },
     {
       "id": "hoda-vmalkq",
@@ -4531,23 +4531,23 @@
       "pt": "Sim, meu querido, muito antiga dos tempos dos sultões, e linda! Gente de todo canto vem vê-la todo dia."
     },
     {
-      "id": "omar-wj3v1",
-      "file": "omar-wj3v1.mp3",
+      "id": "omar-rtdjng",
+      "file": "omar-rtdjng.mp3",
       "voice": "omar",
       "scene": "B1 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "أهلا يا باشا! هدى بتاعة الكشري بعتت لي خبر على الفانوس الكبير اللي أميرة عملته.",
+      "de": "أهلا يا باشا! هدى بتاعة الكشري بعتت لي خبر عن الفانوس الكبير اللي أميرة عملته.",
       "pt": "Olá, chefe! A Hoda do kushari me mandou recado sobre a lanterna grande que a Amira fez."
     },
     {
-      "id": "omar-nzxash",
-      "file": "omar-nzxash.mp3",
+      "id": "omar-r9xm8t",
+      "file": "omar-r9xm8t.mp3",
       "voice": "omar",
       "scene": "B1 omar_fanus",
       "city": "cairo",
       "lang": "arz",
-      "de": "التاكسي جاهز هنا في أول سوق الصاغة. سلم الأول يا باشا وقولي حنروح فين بالفانوس!",
+      "de": "التاكسي جاهز هنا في أول سوق الصاغة. سلم الأول يا باشا وقول لي حنروح فين بالفانوس!",
       "pt": "O táxi está pronto aqui no começo do Suq al-Sagha. Cumprimente primeiro, chefe, e me diga para onde vamos com a lanterna!"
     },
     {
@@ -4578,7 +4578,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "وعليكم السلام يا باشا! حاضر، حروح معاك بالتاكسي حالا ونوصل فانوس أميرة لباب جامع قلاوون.",
-      "pt": "E a paz esteja com você, chefe! Pois não, vou com você de táxi agora mesmo e entregamos a lanterna da Amira na porta da mesquita de Qalawun."
+      "pt": "E a paz esteja com você, chefe! Pois não, vou com você de táxi agora mesmo e entregamos a lanterna da Amira na porta da mesquita do Complexo de Qalawun."
     },
     {
       "id": "omar-10fe5ly",
@@ -4611,14 +4611,14 @@
       "pt": "Olá, meu querido! Teve um cliente que comeu kushari e saiu depressa em direção ao mercado, e esqueceu a bolsa dele aqui fora."
     },
     {
-      "id": "hoda-1d4mqqk",
-      "file": "hoda-1d4mqqk.mp3",
+      "id": "hoda-oq3elo",
+      "file": "hoda-oq3elo.mp3",
       "voice": "hoda",
       "scene": "B1 hoda_dikka",
       "city": "cairo",
       "lang": "arz",
-      "de": "إنت شايف الشنطة فين يا حبيبي؟ عشان مش قادرة أسيب الكشري، هي على الدكة الخشب اللي جنبنا؟",
-      "pt": "Onde você está vendo a bolsa, meu querido? Porque não posso largar o kushari — ela está no banco de madeira ao nosso lado?"
+      "de": "إنت شايف الشنطة فين يا حبيبي؟ عشان مش قادرة أسيب الكشري، بص حواليك!",
+      "pt": "Onde você está vendo a bolsa, meu querido? Porque não posso largar o kushari — olhe em volta!"
     },
     {
       "id": "hoda-1y3avmd",
@@ -4628,7 +4628,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "سمعت إنك فاصلت أميرة في خان الخليلي على الفانوس! الفانوس بتاع جامع قلاوون حينور الشارع.",
-      "pt": "Ouvi que você pechinchou a lanterna com a Amira no Khan el-Khalili! A lanterna da mesquita de Qalawun vai iluminar a rua."
+      "pt": "Ouvi que você pechinchou a lanterna com a Amira no Khan el-Khalili! A lanterna da mesquita do Complexo de Qalawun vai iluminar a rua."
     },
     {
       "id": "hoda-1ixf23u",
@@ -4688,7 +4688,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "أميرة عملت فانوس نحاس كبير لجامع قلاوون في شارع المعز، شغلها حلو أوي!",
-      "pt": "A Amira fez uma lanterna grande de cobre para a mesquita de Qalawun na rua al-Muizz, o trabalho dela é muito bom!"
+      "pt": "A Amira fez uma lanterna grande de cobre para a mesquita do Complexo de Qalawun na rua al-Muizz, o trabalho dela é muito bom!"
     },
     {
       "id": "omar-17va6lz",
@@ -4758,7 +4758,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "عمر لسه قايلي إنه وصل الفانوس النحاس لباب جامع قلاوون! شكرا أوي على مساعدتك يا حبيبي!",
-      "pt": "O Omar acabou de me dizer que levou a lanterna de cobre até a porta da mesquita de Qalawun! Muito obrigada pela sua ajuda, meu querido!"
+      "pt": "O Omar acabou de me dizer que levou a lanterna de cobre até a porta da mesquita do Complexo de Qalawun! Muito obrigada pela sua ajuda, meu querido!"
     },
     {
       "id": "amira-ei8eje",
