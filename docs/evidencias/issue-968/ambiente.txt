@@ -1,0 +1,6 @@
+Ambiente de validação (sem ler valores de chaves):
+Diretório /var/www/jogo/dados inexistente
+ANTHROPIC_API_KEY ausente
+Branch: agente/968-validar-missao-819-diagnosticar-queda-da
+Node: v24.23.0
+Navegador de teste: somente script de medição numérica (sem captura de tela). Sem GPU.

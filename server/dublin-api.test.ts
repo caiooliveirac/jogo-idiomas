@@ -26,6 +26,7 @@ describe('Dublin (inglês) pela API — #920: 8 moradores promovidos, venda e vo
       expect(parecePortuguesBr(fala, 'en'), npc).toBe(false)
       expect(fala, npc).not.toMatch(/[぀-ヿ一-鿿؀-ۿ]/u)
       expect(r.corpo.resultado.venda, npc).toBeNull()
+      expect(r.corpo.voz.voiceId, npc).toBe(VOZ_PADRAO.en[FICHAS_DUBLIN[npc].genero!].id)
     }
   })
 

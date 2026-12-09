@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "fixture-conta",
+  "aparelhos": [
+    {
+      "nome": "fixture-mobile"
+    }
+  ],
+  "partida": {
+    "v": 1,
+    "conversas": [
+      {
+        "cidade": "dublin",
+        "npc": "eoin",
+        "inicio": 1796818980000,
+        "fim": 1796819220000,
+        "turnos": 5,
+        "turnosLocais": 3,
+        "custoUsd": 0.14
+      }
+    ]
+  }
+}

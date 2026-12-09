@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "modelo": "claude-opus-5-5",
+  "raciocinio": false,
+  "esforco": "medium",
+  "esforcoAssistente": "low",
+  "tetoUsdDia": 10,
+  "tetoAssistenteUsdDia": 3,
+  "pensamento": "omitir",
+  "regras": "conversa-2026.12.16",
+  "apiConfigurada": false,
+  "base": "anthropic",
+  "accessAtivo": false,
+  "ttsConfigurado": false,
+  "ttsModelo": "eleven_v4_turbo",
+  "sttConfigurado": false,
+  "voz": {
+    "ligada": false,
+    "modelo": "eleven_v4_turbo"
+  }
+}

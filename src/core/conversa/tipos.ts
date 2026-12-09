@@ -316,6 +316,8 @@ export interface AjudasDoTurno {
 export interface PedidoTurno {
   /** Id único do turno (gerado no aparelho); repetir o mesmo id devolve o mesmo resultado, sem novo registro. */
   turno: string
+  /** ID do último limite local que esta tentativa substitui (não reusa o ID para chamar o modelo). */
+  retoma?: string
   cidade: string
   npc: string
   /** '' = abrir a conversa (o morador fala primeiro). */

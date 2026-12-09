@@ -104,6 +104,8 @@ describe('orçamento e esforço separados entre conversa e assistente (#833)', (
       JSON.stringify({ t: 5, tipo: 'tts', voiceId: 'v1', chars: 50, custoUsd: 99, ok: true }),
       JSON.stringify({ t: 6, tipo: 'stt', modelo: 'scribe_v1', custoUsd: 99, ok: true }),
       JSON.stringify({ t: 7, voz: 'v1', vozCaracteres: 20, custoUsd: 99 }),
+      JSON.stringify({ t: 8, vozCaracteres: 20, custoUsd: 99 }),
+      JSON.stringify({ t: 9, tipo: 'turno-local', custoUsd: 99 }),
       'linha-corrompida',
     ].join('\n') + '\n')
 
@@ -517,7 +519,7 @@ describe('rastreamento e log do motivo do modo local (#921)', () => {
     const logs: Record<string, unknown>[] = []
     let chamadaNum = 0
     const ap = (await subir({
-      modelo: async () => {
+      modelo: async c => {
         chamadaNum++
         if (chamadaNum === 1) {
           return {
@@ -533,6 +535,8 @@ describe('rastreamento e log do motivo do modo local (#921)', () => {
             },
           }
         }
+        // A pergunta pendente entra uma vez como entrada, nunca também no histórico enviado ao modelo.
+        expect(c.historico).toEqual([])
         return {
           r: {
             fala: [{ orig: 'Hallo!', rom: '', pt: 'Oi!' }],
@@ -555,9 +559,17 @@ describe('rastreamento e log do motivo do modo local (#921)', () => {
     expect(rLocal.status).toBe(200)
     expect(rLocal.corpo.resultado.resposta.limiteLocal).toBe(true)
 
-    const rApi = await ap('POST', '/conversa/turno', pedidoTurnoFreiburg('t-http-api-2', 'Hallo'))
+    const pedRetoma = { ...pedidoTurnoFreiburg('t-http-api-2', 'Hallo'), retoma: 't-http-limite-1' }
+    const rApi = await ap('POST', '/conversa/turno', pedRetoma)
     expect(rApi.status).toBe(200)
     expect(rApi.corpo.resultado.metricas.origem).toBe('api')
+    const p = await ap('GET', '/conta/partida')
+    expect(p.corpo.partida.relacoes['freiburg:nico'].recentes).toEqual([
+      { quem: 'jogador', texto: 'Hallo' }, { quem: 'npc', texto: 'Hallo!' },
+    ])
+    const repetido = await ap('POST', '/conversa/turno', pedRetoma)
+    expect(repetido.corpo.resultado.repetido).toBe(true)
+    expect(chamadaNum).toBe(2)
     expect(logs.filter(l => l.tipo === 'turno-local')).toEqual([
       { tipo: 'turno-local', cidade: 'freiburg', morador: 'nico', motivoLocal: 'provedor', detalheLocal: 'teto-diario', limiteLocal: true },
     ])

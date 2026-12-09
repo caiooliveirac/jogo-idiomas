@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Diagnóstico dos logs JSONL e contas de produção da conversa livre (#819 / #833).
 // Lê os últimos N dias (padrão 7) de <dados>/log/YYYY-MM-DD.jsonl e <dados>/contas/*.json.
-// Uso: node scripts/diagnostico-conversa.mjs [--dados /var/www/jogo/dados] [--dias 7] [--ate YYYY-MM-DD] [--json]
+// Uso: node scripts/diagnostico-conversa.mjs [--dados /var/www/jogo/dados] [--dias 7] [--ate YYYY-MM-DD] [--episodio ISO-UTC --minutos 5 --npc eoin] [--json]
 import { accessSync, constants, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,6 +29,7 @@ function criarContadoresEscopo() {
     custoUsd: 0,
     falhas: {
       tetoDiario: 0,
+      semChave: 0,
       erroApi: 0,
       abortado: 0,
       recusa: 0,
@@ -38,12 +39,14 @@ function criarContadoresEscopo() {
     },
     errosApiDetalhes: {},
     porEsforco: {},
+    latenciaPorEsforco: {},
   }
 }
 
 function registrarFalha(alvo, motivo, detalheErro = '') {
   alvo.falhas.total++
   if (motivo === 'teto-diario') alvo.falhas.tetoDiario++
+  else if (motivo === 'sem-chave') alvo.falhas.semChave++
   else if (motivo === 'abortado') alvo.falhas.abortado++
   else if (motivo === 'recusa') { alvo.falhas.recusa++; alvo.falhas.recusaOuParse++ }
   else if (motivo === 'parse') { alvo.falhas.parse++; alvo.falhas.recusaOuParse++ }
@@ -71,6 +74,15 @@ export function classificarLinhaLog(obj) {
   if (obj.tipo === 'tts' || obj.tipo === 'stt' || obj.voz !== undefined || obj.vozCaracteres !== undefined) {
     return { categoria: 'audio' }
   }
+  const ts = typeof obj.t === 'number' && Number.isFinite(new Date(obj.t).getTime()) ? obj.t : null
+  if (obj.tipo === 'turno-local') {
+    return {
+      categoria: 'turno-local', ts,
+      npc: typeof obj.morador === 'string' ? obj.morador : '(desconhecido)',
+      motivo: obj.motivoLocal ?? 'indisponivel',
+      detalhe: obj.detalheLocal ?? 'indisponivel',
+    }
+  }
   const ehAssistente = typeof obj.assistente === 'string' && obj.assistente.length > 0
   const ehConversa = !ehAssistente && (
     typeof obj.npc === 'string' ||
@@ -82,7 +94,6 @@ export function classificarLinhaLog(obj) {
 
   const escopo = ehAssistente ? 'assistente' : 'conversa'
   const custoUsd = Number.isFinite(Number(obj.custoUsd)) && Number(obj.custoUsd) > 0 ? Number(obj.custoUsd) : 0
-  const ts = Number.isFinite(Number(obj.t)) ? Number(obj.t) : null
   const npc = typeof obj.npc === 'string' && obj.npc ? obj.npc : '(desconhecido)'
   const esforco = typeof obj.esforco === 'string' && obj.esforco ? obj.esforco : null
   const acao = ehAssistente ? obj.assistente : null
@@ -91,6 +102,7 @@ export function classificarLinhaLog(obj) {
   let detalheErro = ''
   if (typeof obj.erro === 'string' && obj.erro.length > 0) {
     if (obj.erro === 'teto-diario') resultado = 'teto-diario'
+    else if (obj.erro === 'sem-chave') resultado = 'sem-chave'
     else if (obj.erro === 'abortado') resultado = 'abortado'
     else { resultado = 'erro-api'; detalheErro = obj.erro }
   } else if (obj.ok === true) {
@@ -101,15 +113,33 @@ export function classificarLinhaLog(obj) {
     resultado = 'parse'
   }
 
-  return { categoria: 'llm', escopo, acao, npc, esforco, custoUsd, ts, resultado, detalheErro }
+  const latenciaMs = typeof obj.latenciaMs === 'number' && Number.isFinite(obj.latenciaMs) && obj.latenciaMs >= 0 ? obj.latenciaMs : null
+  return { categoria: 'llm', escopo, acao, npc, esforco, custoUsd, ts, resultado, detalheErro, latenciaMs }
 }
 
 function acumularEscopo(alvo, item) {
   alvo.chamadas++
   alvo.custoUsd += item.custoUsd
   if (item.esforco) alvo.porEsforco[item.esforco] = (alvo.porEsforco[item.esforco] ?? 0) + 1
-  if (item.resultado === 'ok') alvo.ok++
+  if (item.resultado === 'ok') {
+    alvo.ok++
+    const nome = item.esforco ?? '(sem registro)'
+    const dados = alvo.latenciaPorEsforco[nome] ??= { ok: 0, custoUsd: 0, latencias: [] }
+    dados.ok++
+    dados.custoUsd += item.custoUsd
+    if (item.latenciaMs !== null) dados.latencias.push(item.latenciaMs)
+  }
   else registrarFalha(alvo, item.resultado, item.detalheErro)
+}
+
+function resumirEsforcos(alvo) {
+  for (const dados of Object.values(alvo.latenciaPorEsforco)) {
+    const lat = dados.latencias.sort((a, b) => a - b)
+    dados.amostrasLatencia = lat.length
+    dados.p50Ms = lat.length ? lat[Math.ceil(lat.length * 0.5) - 1] : null
+    dados.p90Ms = lat.length ? lat[Math.ceil(lat.length * 0.9) - 1] : null
+    delete dados.latencias
+  }
 }
 
 function analisarContas(dirDados, inicioJanelaMs, fimJanelaMs) {
@@ -332,6 +362,18 @@ export function diagnosticarDados(opts = {}) {
   const porNpcDia = new Map()
   const horas = new Map()
   const timestampsLlm = []
+  const turnosLocaisServidor = { total: 0, porMotivo: {} }
+  const centroEpisodio = opts.episodio ? Date.parse(opts.episodio) : null
+  const margem = Number(opts.minutos ?? 5)
+  if (opts.episodio && (!/(?:Z|[+-]\d{2}:\d{2})$/i.test(opts.episodio) || !Number.isFinite(centroEpisodio) || !Number.isFinite(margem) || margem < 0)) {
+    throw new Error('Episódio inválido: informe data/hora ISO com fuso explícito e minutos não negativos.')
+  }
+  const episodio = centroEpisodio === null ? null : {
+    centroUtc: new Date(centroEpisodio).toISOString(),
+    minutos: margem,
+    npc: opts.npc ?? null,
+    eventos: [],
+  }
 
   let arquivosLogEncontrados = 0
   let linhasLidas = 0
@@ -365,6 +407,15 @@ export function diagnosticarDados(opts = {}) {
         const item = classificarLinhaLog(parsed)
         if (!item) { linhasInvalidas++; continue }
         if (item.categoria === 'audio') { linhasAudioIgnoradas++; continue }
+        if (episodio && (item.categoria === 'llm' || item.categoria === 'turno-local')
+          && item.ts !== null && Math.abs(item.ts - centroEpisodio) <= margem * 60_000
+          && (!episodio.npc || item.npc === episodio.npc)) episodio.eventos.push(item)
+        if (item.categoria === 'turno-local') {
+          turnosLocaisServidor.total++
+          const chave = `${item.motivo}/${item.detalhe}`
+          turnosLocaisServidor.porMotivo[chave] = (turnosLocaisServidor.porMotivo[chave] ?? 0) + 1
+          continue
+        }
         if (item.categoria !== 'llm') continue
 
         if (item.escopo === 'conversa') {
@@ -406,6 +457,8 @@ export function diagnosticarDados(opts = {}) {
       }
     }
 
+    resumirEsforcos(dConv)
+    resumirEsforcos(dAssist)
     return {
       dia,
       conversa: dConv,
@@ -423,8 +476,12 @@ export function diagnosticarDados(opts = {}) {
     .map(([npc, s]) => ({ npc, ...s }))
     .sort((a, b) => b.chamadas - a.chamadas || a.npc.localeCompare(b.npc))
 
+  resumirEsforcos(conversa)
+  resumirEsforcos(assistente)
+  if (episodio) episodio.eventos.sort((a, b) => a.ts - b.ts)
   return {
     dirDados,
+    episodio,
     janela: { inicio: janela[0], fim: janela[janela.length - 1], dias: janela.length },
     logs: {
       dirExiste: existsSync(dirLog),
@@ -433,6 +490,7 @@ export function diagnosticarDados(opts = {}) {
       linhasLidas,
       linhasInvalidas,
       linhasAudioIgnoradas,
+      turnosLocaisServidor,
       conversa,
       assistente: { ...assistente, porAcao: assistentePorAcao },
       totalUsd: conversa.custoUsd + assistente.custoUsd,
@@ -464,9 +522,9 @@ export function formatarRelatorio(diag) {
 
   L.push('1. Resumo dos logs LLM (conversa vs assistente)')
   L.push(`- Conversa com NPCs: ${conv.chamadas} chamadas · ${conv.ok} ok (${pct(conv.ok, conv.chamadas)}) · ${conv.falhas.total} falhas · gasto ${usd(conv.custoUsd)}`)
-  L.push(`  • Falhas conversa: teto-diario=${conv.falhas.tetoDiario}, erro HTTP/API=${conv.falhas.erroApi}, abortado=${conv.falhas.abortado}, recusa/parse=${conv.falhas.recusaOuParse} (recusa=${conv.falhas.recusa}, parse=${conv.falhas.parse})`)
+  L.push(`  • Falhas conversa: teto-diario=${conv.falhas.tetoDiario}, sem-chave=${conv.falhas.semChave}, erro HTTP/API=${conv.falhas.erroApi}, abortado=${conv.falhas.abortado}, recusa/parse=${conv.falhas.recusaOuParse} (recusa=${conv.falhas.recusa}, parse=${conv.falhas.parse})`)
   L.push(`- Assistente (tradutor/ajudas): ${ass.chamadas} chamadas · ${ass.ok} ok (${pct(ass.ok, ass.chamadas)}) · ${ass.falhas.total} falhas · gasto ${usd(ass.custoUsd)}`)
-  L.push(`  • Falhas assistente: teto-diario=${ass.falhas.tetoDiario}, erro HTTP/API=${ass.falhas.erroApi}, abortado=${ass.falhas.abortado}, recusa/parse=${ass.falhas.recusaOuParse}`)
+  L.push(`  • Falhas assistente: teto-diario=${ass.falhas.tetoDiario}, sem-chave=${ass.falhas.semChave}, erro HTTP/API=${ass.falhas.erroApi}, abortado=${ass.falhas.abortado}, recusa/parse=${ass.falhas.recusaOuParse}`)
   const acoes = Object.entries(ass.porAcao).sort((a, b) => b[1].chamadas - a[1].chamadas)
   if (acoes.length) {
     L.push(`  • Por ação: ${acoes.map(([k, v]) => `${k}=${v.chamadas} (${usd(v.custoUsd)})`).join(', ')}`)
@@ -474,12 +532,21 @@ export function formatarRelatorio(diag) {
   L.push(`- Gasto total combinado: ${usd(logs.totalUsd)} (conversa ${pct(conv.custoUsd, logs.totalUsd)} · assistente ${pct(ass.custoUsd, logs.totalUsd)})`)
   L.push('')
 
+  for (const [escopo, cont] of [['conversa', conv], ['assistente', ass]]) {
+    for (const [esforco, dados] of Object.entries(cont.latenciaPorEsforco)) {
+      L.push(`- ${escopo}/${esforco}: ${dados.ok} ok · gasto dos ok ${usd(dados.custoUsd)} · latência p50/p90=${dados.p50Ms ?? 'n/d'}/${dados.p90Ms ?? 'n/d'} ms (${dados.amostrasLatencia} amostras)`)
+    }
+  }
+  L.push('')
+  L.push(`- Turnos locais registrados pelo servidor (não somados como chamadas LLM): ${logs.turnosLocaisServidor.total}`)
+  for (const [motivo, qtd] of Object.entries(logs.turnosLocaisServidor.porMotivo)) L.push(`  • ${motivo}: ${qtd}`)
+  L.push('')
   L.push('2. Gasto e falhas por dia')
-  L.push('Data       | Conv ok/tot | Falhas conv (teto/api/abort/rec) | Conv USD   | Assist ok/tot | Assist USD | Total USD')
+  L.push('Data       | Conv ok/tot | Falhas conv (teto/api/abort/rec/sem chave) | Conv USD   | Assist ok/tot | Assist USD | Total USD')
   L.push('-----------+-------------+----------------------------------+------------+---------------+------------+-----------')
   for (const d of logs.porDia) {
     const fc = d.conversa.falhas
-    const falhasTxt = `${fc.total} (${fc.tetoDiario}/${fc.erroApi}/${fc.abortado}/${fc.recusaOuParse})`
+    const falhasTxt = `${fc.total} (${fc.tetoDiario}/${fc.erroApi}/${fc.abortado}/${fc.recusaOuParse}/${fc.semChave})`
     L.push(
       `${d.dia} | ${`${d.conversa.ok}/${d.conversa.chamadas}`.padEnd(11)} | ${falhasTxt.padEnd(32)} | ${d.conversa.custoUsd.toFixed(4).padStart(10)} | ${`${d.assistente.ok}/${d.assistente.chamadas}`.padEnd(13)} | ${d.assistente.custoUsd.toFixed(4).padStart(10)} | ${d.totalUsd.toFixed(4).padStart(9)}`,
     )
@@ -504,6 +571,7 @@ export function formatarRelatorio(diag) {
   }
 
   L.push('5. Suspeitas de picos ou testes batendo em produção')
+  L.push('Atribuição a testes não é comprovável pelos logs agregados: picos e rajadas são apenas indícios, não identificação do autor.')
   if (suspeitas.length) {
     for (const s of suspeitas) L.push(`- [${s.tipo}] ${s.descricao}`)
   } else {
@@ -517,6 +585,7 @@ export function formatarRelatorio(diag) {
   } else {
     L.push(`- Contas lidas: ${contas.totalContas} (${contas.contasComTurnos} com turnos; inválidas: ${contas.arquivosInvalidos})`)
     L.push(`- Total geral: ${contas.totais.turnos} turnos (${contas.totais.turnosApi} via API, ${contas.totais.turnosLocais} locais = ${pct(contas.totais.turnosLocais, contas.totais.turnos)} local) · ${contas.totais.conversas} conversas · ${usd(contas.totais.custoUsd)}`)
+    L.push('Obs.: fração aproximada dos resumos preservados (agrupados pela data de fim da conversa); versões antigas contavam também a abertura local no numerador. Sem o histórico completo, não é possível corrigir retroativamente nem isolar turnos por hora.')
     L.push(`- Na janela (${janela.inicio} a ${janela.fim}): ${contas.totaisJanela.turnos} turnos (${contas.totaisJanela.turnosApi} via API, ${contas.totaisJanela.turnosLocais} locais = ${pct(contas.totaisJanela.turnosLocais, contas.totaisJanela.turnos)} local)`)
     const comTurnos = contas.contas.filter(c => c.turnos > 0)
     if (comTurnos.length) {
@@ -531,6 +600,19 @@ export function formatarRelatorio(diag) {
     }
   }
 
+  if (diag.episodio) {
+    const ep = diag.episodio
+    L.push('')
+    L.push(`7. Episódio: ${ep.centroUtc} ±${ep.minutos} min; morador: ${ep.npc ?? 'todos'}`)
+    for (const ev of ep.eventos) {
+      const descricao = ev.categoria === 'llm'
+        ? `${ev.escopo}/${ev.resultado}${ev.detalheErro ? ': ' + ev.detalheErro : ''} · ${usd(ev.custoUsd)}`
+        : `turno-local/${ev.motivo}/${ev.detalhe}`
+      L.push(`- ${new Date(ev.ts).toISOString()} · ${ev.npc} · ${descricao}`)
+    }
+    if (!ep.eventos.length) L.push('- Nenhum evento correspondente nos arquivos disponíveis.')
+    L.push('Obs.: ausência de chamada não prova problema de rede/sessão; o pedido pode não ter chegado ao servidor. Compare com os logs HTTP/serviço e o estado da partida, sem confundir coincidência temporal com prova.')
+  }
   return L.join('\n')
 }
 
@@ -546,6 +628,9 @@ export function parseArgs(argv) {
     else if (a.startsWith('--dias=')) opts.dias = Number(a.slice('--dias='.length))
     else if (a === '--ate' && argv[i + 1]) opts.ate = argv[++i]
     else if (a.startsWith('--ate=')) opts.ate = a.slice('--ate='.length)
+    else if (a === '--episodio' && argv[i + 1]) opts.episodio = argv[++i]
+    else if (a === '--minutos' && argv[i + 1]) opts.minutos = Number(argv[++i])
+    else if (a === '--npc' && argv[i + 1]) opts.npc = argv[++i]
   }
   return opts
 }
@@ -553,7 +638,7 @@ export function parseArgs(argv) {
 function main() {
   const opts = parseArgs(process.argv.slice(2))
   if (opts.ajuda) {
-    console.log('Uso: node scripts/diagnostico-conversa.mjs [--dados /var/www/jogo/dados] [--dias 7] [--ate YYYY-MM-DD] [--json]')
+    console.log('Uso: node scripts/diagnostico-conversa.mjs [--dados /var/www/jogo/dados] [--dias 7] [--ate YYYY-MM-DD] [--episodio ISO-UTC --minutos 5 --npc eoin] [--json]')
     return
   }
   try {

@@ -310,6 +310,11 @@ export function avaliarInvariantesConversa(relatorio, limiares = LIMIARES_UX) {
       add(id, 'cenarioTurnosRegistrados', Boolean(abertura && falha && retomada), `turnos=${turnos.map(t => t.etapa).join(',')}`)
       if (falha) {
         const motivoValido = MOTIVOS_LOCAIS_VALIDOS.has(falha.motivoLocal)
+        const sugestoes = falha.sugestoesVisiveis ?? []
+        const sugestoesNoAssunto = sugestoes.length >= 2
+          && /book of kells|manuscript|monks?|beautiful|library|long room/i.test(sugestoes.join(' '))
+          && !/my name is|i am from|i['’]m from/i.test(sugestoes.join(' '))
+        const repetiuAbertura = (abertura?.falas ?? []).some(f => falha.falas?.includes(f))
         const rodapeHonesto = falha.motivoLocal === 'rede'
           ? /sem conexão|local|offline/i.test(falha.rodape ?? '')
           : !/sem conexão/i.test(falha.rodape ?? '') && Boolean((falha.rodape ?? '').trim())
@@ -321,24 +326,29 @@ export function avaliarInvariantesConversa(relatorio, limiares = LIMIARES_UX) {
             && falha.limiteLocal === true
             && falha.perguntaPreservada === true
             && falha.controleRetomarVisivel === true
+            && falha.baloesJogador === 1
+            && !repetiuAbertura
             && falha.repetiuAbertura === false
+            && sugestoesNoAssunto
             && falha.sugestoesSemApresentacaoGenerica === true
             && rodapeHonesto,
-          `origem=${falha.origem}, motivo=${falha.motivoLocal}, limite=${falha.limiteLocal}, preservada=${falha.perguntaPreservada}, repetiu=${falha.repetiuAbertura}, semGenerica=${falha.sugestoesSemApresentacaoGenerica}, rodape="${falha.rodape ?? ''}"`,
+          `origem=${falha.origem}, motivo=${falha.motivoLocal}, limite=${falha.limiteLocal}, preservada=${falha.perguntaPreservada}, repetiu=${falha.repetiuAbertura}, semGenerica=${falha.sugestoesSemApresentacaoGenerica}, assunto=${sugestoesNoAssunto}, rodape="${falha.rodape ?? ''}"`,
         )
       }
       if (retomada) {
         const origemRetomadaOk = relatorio.urlRemota
           ? (retomada.origem === 'api' || (retomada.origem === 'local' && MOTIVOS_LOCAIS_VALIDOS.has(retomada.motivoLocal)))
           : retomada.origem === 'api'
+        const repetiuAnterior = [...(abertura?.falas ?? []), ...(falha?.falas ?? [])].some(f => retomada.falas?.includes(f))
         add(
           id,
           'cenarioRetomadaSemDuplicar',
           retomada.baloesJogador === 1
             && retomada.turnoIdNovo === true
             && retomada.avisoSubstituido === true
+            && !repetiuAnterior
             && origemRetomadaOk,
-          `baloesJogador=${retomada.baloesJogador}, turnoIdNovo=${retomada.turnoIdNovo}, avisoSubstituido=${retomada.avisoSubstituido}, origem=${retomada.origem}`,
+          `baloesJogador=${retomada.baloesJogador}, turnoIdNovo=${retomada.turnoIdNovo}, avisoSubstituido=${retomada.avisoSubstituido}, repetiu=${repetiuAnterior}, origem=${retomada.origem}`,
         )
       }
     }
@@ -799,7 +809,7 @@ async function executarCenarioMaeve(page, vp, opts) {
     amostraLivre = combinarAmostraPainel(amostraLivre, amostraFalha)
     const estadoFalha = await lerEstadoTurnoMaeve(page)
     const repetiuAbertura = estadoAbertura.falas.length > 0
-      && estadoAbertura.falas.every(f => estadoFalha.falas.includes(f))
+      && estadoAbertura.falas.some(f => estadoFalha.falas.includes(f))
     const sugestoesSemApresentacaoGenerica = !/my name is|i am from|i['’]m from/i.test(estadoFalha.sugestoesVisiveis.join(' '))
 
     turnos.push({
