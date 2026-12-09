@@ -1,0 +1,8 @@
+# #791 — npm run build
+
+Comando: npm run build 2>&1 | tail -60 (branch agente/791-completar-curriculo-oferta-da-tanaka-san)
+Exit: 0
+
+vite client built in 1.30s (warning de chunk >900kB, pré-existente)
+vite ssr built in 386ms (dist-server/conversa.mjs 4,324.94 kB / gzip 1,021.52 kB)
+BUILD_DONE

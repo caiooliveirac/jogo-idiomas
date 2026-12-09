@@ -1,0 +1,134 @@
+{
+  "v": 1,
+  "cityId": "xian",
+  "storylets": [
+    {
+      "id": "aqiang-qingzhensi",
+      "npcId": "aqiang",
+      "title": "A Grande Mesquita",
+      "summary": "Apresentar-se ao Ā Qiáng, pedir o caminho da Grande Mesquita, passar na farmácia da Hé Jiě e conferir o metrô com o Liú Shīfu.",
+      "entryNode": "aqiang_qingzhensi",
+      "nodes": [
+        "hejie_qingzhensi",
+        "liushifu_qingzhensi"
+      ],
+      "interests": [
+        "cultura",
+        "caminho",
+        "saude"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-qingzhensi",
+      "conditions": {
+        "ifFlags": [
+          "xiaoyun:beiyuanmen"
+        ],
+        "notFlags": [
+          "qingzhensi:liushifu"
+        ]
+      }
+    },
+    {
+      "id": "sujing-liangpi",
+      "npcId": "sujing",
+      "title": "O lanche de Xi'an",
+      "summary": "Pedir 肉夹馍 e 一碗凉皮 com a Sū Jìng, levar ao Lǎo Zhōu na Torre do Tambor e acertar a conta pelo celular com a Fāng Lì.",
+      "entryNode": "sujing_liangpi",
+      "nodes": [
+        "laozhou_liangpi",
+        "fangli_liangpi"
+      ],
+      "interests": [
+        "comida",
+        "cotidiano",
+        "vizinhanca"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-liangpi",
+      "conditions": {
+        "ifFlags": [
+          "laoma:paomo"
+        ],
+        "notFlags": [
+          "liangpi:fangli"
+        ]
+      }
+    },
+    {
+      "id": "liushifu-zhonglou",
+      "npcId": "liushifu",
+      "title": "O sino e o tambor",
+      "summary": "Dizer ao Liú Shīfu que vai à Torre do Tambor, comentar o frio e tomar chá quente com o Lǎo Zhōu e contar ao Ā Qiáng o que gosta de fazer no fim de semana.",
+      "entryNode": "liushifu_zhonglou",
+      "nodes": [
+        "laozhou_zhonglou",
+        "aqiang_zhonglou"
+      ],
+      "interests": [
+        "cultura",
+        "caminho",
+        "cotidiano"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-zhonglou",
+      "conditions": {
+        "ifFlags": [
+          "liushifu:chuzuche"
+        ],
+        "notFlags": [
+          "zhonglou:liushifu",
+          "zhonglou:aqiang"
+        ]
+      }
+    },
+    {
+      "id": "fangli-bangmang",
+      "npcId": "fangli",
+      "title": "O QR da farmácia",
+      "summary": "Perguntar à Fāng Lì o que houve com o celular da Hé Jiě, descobrir o trabalho dela na farmácia do 大皮院 e pedir à Sū Jìng que entregue a encomenda.",
+      "entryNode": "fangli_bangmang",
+      "nodes": [
+        "hejie_bangmang",
+        "sujing_bangmang"
+      ],
+      "interests": [
+        "vizinhanca",
+        "cotidiano",
+        "trabalho"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-bangmang",
+      "conditions": {
+        "ifFlags": [
+          "fangli:shouji"
+        ],
+        "notFlags": [
+          "bangmang:fangli",
+          "bangmang:sujing"
+        ]
+      }
+    }
+  ]
+}

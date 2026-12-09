@@ -26,7 +26,7 @@ describe('cena sem tradução (semGlosa)', () => {
     expect(glossAgora(g)).toBe('toque')
     const html = renderDialogHtml(g)
     expect(html).not.toContain('<span class="pt">')
-    expect(html).toContain('class="glosa"')
+    expect(html).toContain('class="glosa alvo-toque"')
     // A pergunta não entrega a palavra, e nenhuma resposta na tela a mostra.
     expect(g.state.shown.some(l => /Tüte/.test(l.de))).toBe(false)
     expect(visibleChoices(g).some(c => /Tüte/.test(c.de))).toBe(false)

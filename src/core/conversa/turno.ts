@@ -5,7 +5,7 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
 import { normalizar } from './escrita.ts'
 import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
-import { respostaLocal, sugestoesDosItens } from './local.ts'
+import { pedidoLocalNaoLatino, respostaLocal, sugestoesDosItens } from './local.ts'
 import {
   acharItens, APOIO_POR_FUNCAO_AJUDA, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
@@ -176,7 +176,36 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
 
 function sugestoesLocais(p: Partida, deps: DepsTurno, ped: PedidoTurno): Fala[] {
   const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
-  return sugestoesDosItens(deps.itens, u?.alvos ?? [])
+  const daUnidade = sugestoesDosItens(deps.itens, u?.alvos ?? [])
+  if (daUnidade.length >= 2) return daUnidade
+  const extras = deps.percurso?.unidades.flatMap(x => x.alvos) ?? []
+  return sugestoesDosItens(deps.itens, [...new Set([...(u?.alvos ?? []), ...extras])])
+}
+
+/**
+ * A frase inteira do jogador veio de uma sugestão mostrada neste turno (toque em chip ou cópia)?
+ * Compara a fala crua, a forma normalizada do idioma e a romanização, sem penalizar frases autônomas
+ * que apenas contenham um chip curto (ex.: "Hallo! Ohne Milch, bitte.").
+ */
+export function entradaDeSugestao(lang: string, entrada: string, sugestoes: readonly Fala[]): boolean {
+  const raw = entrada.trim().normalize('NFC').toLowerCase()
+  if (!raw || !sugestoes.length) return false
+  const entNorm = normalizar(lang, entrada)
+  return sugestoes.some(s => {
+    const origRaw = s.orig.trim().normalize('NFC').toLowerCase()
+    if (origRaw && (raw === origRaw || (origRaw.length >= 120 && raw.startsWith(origRaw)))) return true
+    if (s.orig && contemFrase(lang, s.orig, entrada)) return true
+    const origNorm = normalizar(lang, s.orig)
+    if (entNorm && origNorm && entNorm === origNorm) return true
+    if (s.rom) {
+      const romRaw = s.rom.trim().normalize('NFC').toLowerCase()
+      if (romRaw && raw === romRaw) return true
+      if (contemFrase(lang, s.rom, entrada)) return true
+      const romNorm = normalizar(lang, s.rom)
+      if (entNorm && romNorm && entNorm === romNorm) return true
+    }
+    return false
+  })
 }
 
 /** Processa um turno. Mesmo `ped.turno` duas vezes = mesmo resultado e nenhum registro novo. */
@@ -214,17 +243,37 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
-  if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
+  if (r.sugestoes.length < 2) {
+    // Uma única sugestão do modelo não satisfaz a régua A1; preserve-a e complete
+    // com formas distintas do percurso, como no modo local.
+    const vistas = new Set(r.sugestoes.map(s => normalizar(f.lang, s.orig)))
+    r.sugestoes = [...r.sugestoes, ...sugestoesLocais(p, deps, ped).filter(s => {
+      const forma = normalizar(f.lang, s.orig)
+      if (!forma || vistas.has(forma)) return false
+      vistas.add(forma)
+      return true
+    })].slice(0, 3)
+  }
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
+  const porSugestao = !abrir && entradaDeSugestao(f.lang, entrada, ped.sugestoesMostradas)
   const evidencias = observarTurno(p.registro, {
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
     entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
     ajudasDoTurno: abrir ? undefined : ped.ajudasDoTurno,
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: ped.modoVoz ? [] : r.fala,
   })
-  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps))
-  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps))
+  // Blindagem pedagógica: resposta enviada por toque ou cópia integral de sugestão nunca vira recuperação ou domínio.
+  if (porSugestao) {
+    for (const e of evidencias) {
+      if (e.iniciativa !== 'jogador') continue
+      e.nivel = 'entendido'
+      e.modo = 'assistida'
+      e.apoios = e.apoios.includes('sugestao') ? e.apoios : ['sugestao', ...e.apoios.filter(a => a !== 'eco')]
+    }
+  }
+  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps, porSugestao))
+  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps, porSugestao))
   // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida (ou ouvida no modo voz).
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
@@ -245,11 +294,24 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   })
   // Erros: acerto do que antes errou (sozinho) e correções novas deste turno.
   const corrigidoAgora = r.correcao.map(c => normalizar(f.lang, c.natural.orig))
-  const turnoAssistido = evidencias.some(e => e.iniciativa === 'jogador' && e.modo === 'assistida')
+  const turnoAssistido = porSugestao
+    || evidencias.some(e => e.iniciativa === 'jogador' && e.modo === 'assistida')
     || apoiosNaFrase(f.lang, entrada, ped.ajudasDoTurno).length > 0
   const acertou = abrir ? [] : conferirAcertos(p.registro, entrada, { lang: f.lang, t: deps.agora, assistida: turnoAssistido, corrigidoAgora })
   const novos = abrir ? [] : registrarErros(p.registro, r.correcao, { lang: f.lang, npc: f.id, t: deps.agora, itens: deps.itens })
-  const venda = abrir ? null : validarAcao(f, r, acharItens(f.lang, deps.itens, entrada), ped.dinheiro)
+  const itensDaVenda = abrir ? [] : [...new Set([
+    ...acharItens(f.lang, deps.itens, entrada),
+    ...evidencias.filter(e => e.iniciativa === 'jogador' && e.resolveu).map(e => e.item),
+  ])]
+  // Ocorrência lexical ou objetivo julgado não prova intenção de compra.
+  const exigePedido = ['zh', 'arz', 'ja'].includes(f.lang)
+  const pedido = exigePedido && !abrir
+    ? pedidoLocalNaoLatino(f, normalizar(f.lang, entrada), entrada.toLowerCase(), entrada, deps.itens)
+    : null
+  // "عايز" sozinho não informa o que deseja; nem um julgamento do modelo completa o pedido.
+  const arzIncompleto = f.lang === 'arz' && /^(?:عايز|عايزه|عاوز|عاوزه)$/.test(normalizar(f.lang, entrada))
+  const venda = abrir || arzIncompleto || (exigePedido && (!r.entendeu || !pedido || pedido.item !== r.item))
+    ? null : validarAcao(f, r, itensDaVenda, ped.dinheiro)
 
   // Conversa: turnos com intervalo < 30 min fazem parte da mesma; abrir sempre começa outra.
   let conv = [...p.conversas].reverse().find(c => c.npc === f.id && c.cidade === f.cidade)
@@ -420,7 +482,7 @@ export function registrarEscutaTurno(
  * (o `can`), separada da expressão empregada: "Schwarz, bitte" resolve "pedir uma bebida" e vira variante do
  * jogador, sem tocar na evidência de "ohne", que ele não usou.
  */
-function evidenciasDeOportunidade(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], ped: PedidoTurno, deps: DepsTurno): Evidencia[] {
+function evidenciasDeOportunidade(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], ped: PedidoTurno, deps: DepsTurno, porSugestao = false): Evidencia[] {
   const out: Evidencia[] = []
   const doJogador = doTurno.filter(e => e.iniciativa === 'jogador')
   const m = relacao(p, f.cidade, f.id)
@@ -430,13 +492,13 @@ function evidenciasDeOportunidade(p: Partida, f: Ficha, entrada: string, doTurno
     const onde = base?.onde ?? `conversa:${f.id}:livre`
     // Apoio da frase inteira: estava em exposição de ajuda, sugestão aberta ou fala anterior do morador?
     const alvo = a.alternativa?.orig ?? ''
-    const apoios = !alvo ? [] : [
-      ...apoiosNaFrase(f.lang, alvo, ped.ajudasDoTurno),
-      ...(ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, alvo)) ? ['sugestao'] : []),
+    const apoios = [
+      ...(alvo ? apoiosNaFrase(f.lang, alvo, ped.ajudasDoTurno) : []),
+      ...(porSugestao || (alvo && ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, alvo))) ? ['sugestao'] : []),
     ]
     if (alvo && !apoios.length && m.ultimasFalas.some(x => contemFrase(f.lang, x.orig, alvo))) apoios.push('eco')
     const apoiosExpressoes = [...new Set(a.expressoes.flatMap(id => doJogador.find(e => e.item === id)?.apoios ?? []))]
-    const assistida = a.alternativa ? apoios.length > 0 : a.expressoes.every(id => doJogador.find(e => e.item === id)?.modo === 'assistida')
+    const assistida = porSugestao || (a.alternativa ? apoios.length > 0 : a.expressoes.every(id => doJogador.find(e => e.item === id)?.modo === 'assistida'))
     const apoiosFinais = apoios.length ? apoios : apoiosExpressoes.length ? apoiosExpressoes : ['sugestao']
     const novo = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
       item, iniciativa: 'jogador', t: deps.agora, onde, npc: f.id, conversa: '', trecho: entrada, objetivo: a.op.objetivo, resolveu: true,
@@ -463,15 +525,16 @@ function perguntaLocal(c: Contexto) {
  * como variante dele. Só vale id que o contexto ofereceu, frase no idioma da cidade e que não seja cópia de uma
  * sugestão aberta ou exposição de ajuda de forma (aí é apoio).
  */
-function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], r: RespostaNpc, c: Contexto, ped: PedidoTurno, deps: DepsTurno): Evidencia[] {
+function evidenciasJulgadas(p: Partida, f: Ficha, entrada: string, doTurno: Evidencia[], r: RespostaNpc, c: Contexto, ped: PedidoTurno, deps: DepsTurno, porSugestao = false): Evidencia[] {
   const oferecidos = new Set((c.adaptacao?.objetivos ?? []).map(o => o.id))
   const ja = new Set(doTurno.filter(e => e.iniciativa === 'jogador').map(e => e.item))
   const out: Evidencia[] = []
   if (!r.entendeu || fracaoNativa(f.lang, entrada) < 0.5) return out
   const onde = doTurno[0]?.onde ?? `conversa:${f.id}:livre`
+  // Toque/cópia de sugestão ou exposição de ajuda de forma: apoio, nunca intenção própria.
   const apoios = [
     ...apoiosNaFrase(f.lang, entrada, ped.ajudasDoTurno),
-    ...(ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, entrada) || contemFrase(f.lang, entrada, s.orig)) ? ['sugestao'] : []),
+    ...(porSugestao || ped.sugestoesMostradas.some(s => contemFrase(f.lang, s.orig, entrada) || contemFrase(f.lang, entrada, s.orig)) ? ['sugestao'] : []),
   ]
   const assistida = apoios.length > 0
   // Um objetivo por turno: nas conversas reais (07/12) o modelo marcava dois por assunto parecido.

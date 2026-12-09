@@ -49,11 +49,22 @@ const INTEREST_PT: Record<string, string> = {
 
 export type CityBoardFilterMode = 'todos' | 'interesse' | 'habilidade' | 'npc'
 
+/** Lote inicial do Quadro da Cidade (contrato narrativa-estado: 6–7 opções simultâneas). */
+export const CITY_BOARD_PAGE_SIZE = 6
+
+/** Texto compacto do selo de novidade no botão de Missões (vazio quando não há novidades). */
+export function missionBadgeText(count: number): string {
+  if (count <= 0) return ''
+  return count > 9 ? '9+' : String(count)
+}
+
 export interface CityBoardOpts {
   game: Game
   filterMode?: CityBoardFilterMode
   filterValue?: string
   highlightedChallengeIds?: ReadonlySet<string>
+  /** Quantas opções exibir neste lote (padrão: CITY_BOARD_PAGE_SIZE). */
+  visibleCount?: number
   ordersHtml?: string
   discoveriesHtml?: string
 }
@@ -199,7 +210,32 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
   })()
 
   const filtered = all.filter(item => matchesBoardFilter(item, filterMode, filterValue))
-  const cards = filtered.map(item => {
+  const priorityRank = (item: BoardOption): number => {
+    const highlighted = Boolean(item.challenge && highlightedChallengeIds.has(item.challenge.id))
+    if (item.focused) return 0
+    if (item.status === 'em-andamento') return 1
+    if (highlighted && item.status !== 'concluido') return 2
+    if (item.status === 'disponivel' && item.ready) return 3
+    if (item.status === 'disponivel') return 4
+    return 5
+  }
+  const ordered = [...filtered].sort((a, b) => priorityRank(a) - priorityRank(b))
+  const filteredSpots = spots.filter(({ sp, interest, skills }) => !filterValue || filterMode === 'todos' ||
+    (filterMode === 'npc' && sp.speaker === filterValue) ||
+    (filterMode === 'interesse' && interest === filterValue) ||
+    (filterMode === 'habilidade' && (skills[filterValue as LangSkill] ?? 0) > 0),
+  )
+  const limit = Math.max(1, Math.floor(opts.visibleCount ?? CITY_BOARD_PAGE_SIZE))
+  // Reserve um lugar à exploração; os demais pontos entram na mesma paginação,
+  // em vez de aparecerem todos depois dos seis moradores.
+  const initialLimit = CITY_BOARD_PAGE_SIZE + (filteredSpots.length ? 1 : 0)
+  const capacity = limit === CITY_BOARD_PAGE_SIZE ? initialLimit : limit
+  const visible = ordered.slice(0, Math.max(0, capacity - (filteredSpots.length ? 1 : 0)))
+  const visibleSpots = filteredSpots.slice(0, capacity - visible.length)
+  const total = ordered.length + filteredSpots.length
+  const displayed = visible.length + visibleSpots.length
+  const remaining = total - displayed
+  const cards = visible.map(item => {
     const highlighted = Boolean(item.challenge && highlightedChallengeIds.has(item.challenge.id))
     const dots = formatForecastDots(item.forecast)
     const affTxt = item.affinity > 0 ? ` · ♥${item.affinity}` : ''
@@ -232,11 +268,7 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
 
   // Uma entrada de exploração, não um segundo morador: permite encontrar o
   // bis mesmo na exploração livre (sem objetivo dirigido pelo motor).
-  const spotCards = spots.filter(({ sp, interest, skills }) => !filterValue || filterMode === 'todos' ||
-    (filterMode === 'npc' && sp.speaker === filterValue) ||
-    (filterMode === 'interesse' && interest === filterValue) ||
-    (filterMode === 'habilidade' && (skills[filterValue as LangSkill] ?? 0) > 0),
-  ).map(({ sp, challenge }) => {
+  const spotCards = visibleSpots.map(({ sp, challenge }) => {
     const done = sp.doneFlag && g.state.flags.includes(sp.doneFlag)
     return `<article class="quadro-opcao" data-spot="${esc(sp.id)}">
       <h3>${esc(challenge?.titulo ?? sp.label)}</h3>
@@ -248,13 +280,26 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     </article>`
   }).join('')
 
+  const paginationHtml = total > initialLimit
+    ? (remaining > 0
+      ? `<div class="quadro-paginacao" role="region" aria-label="Mais opções do quadro">
+          <span class="quadro-contagem">Mostrando ${displayed} de ${total} opções</span>
+          <button type="button" class="missao-sec alvo-toque" data-board-more="${Math.min(total, displayed + CITY_BOARD_PAGE_SIZE)}">Mostrar mais (+${Math.min(CITY_BOARD_PAGE_SIZE, remaining)})</button>
+          ${remaining > CITY_BOARD_PAGE_SIZE ? `<button type="button" class="missao-sec alvo-toque" data-board-more="${total}">Ver todas (${total})</button>` : ''}
+        </div>`
+      : `<div class="quadro-paginacao" role="region" aria-label="Opções do quadro">
+          <span class="quadro-contagem">Mostrando todas as ${total} opções</span>
+          <button type="button" class="missao-sec alvo-toque" data-board-more="${CITY_BOARD_PAGE_SIZE}">Mostrar menos</button>
+        </div>`)
+    : ''
+
   return `<div class="card quadro-card" role="dialog" aria-modal="false" aria-label="${esc(`Quadro da Cidade: ${g.city.name}`)}">
     <button type="button" class="fechar alvo-toque" data-missao-action="close" aria-label="Fechar quadro da cidade">✕</button>
     <p class="missao-kicker">Quadro da Cidade · escolha livre em ${esc(langName)} (${esc(g.state.level)})</p>
     <h2>${esc(g.city.name)} <small>(${openNow} ${openNow === 1 ? 'opção aberta agora' : 'opções abertas agora'})</small></h2>
     <p class="missao-separacao"><strong>Sem história linear:</strong> escolha qualquer morador por interesse ou habilidade — nada fica trancado pelo nível.</p>
     <div class="quadro-filtros" role="tablist" aria-label="Filtros do quadro da cidade">
-      <button type="button" class="quadro-chip alvo-toque${filterMode === 'todos' ? ' on' : ''}" data-board-mode="todos" aria-selected="${filterMode === 'todos'}">Todos (${all.length})</button>
+      <button type="button" class="quadro-chip alvo-toque${filterMode === 'todos' ? ' on' : ''}" data-board-mode="todos" aria-selected="${filterMode === 'todos'}">Todos (${all.length + spots.length})</button>
       <button type="button" class="quadro-chip alvo-toque${filterMode === 'interesse' ? ' on' : ''}" data-board-mode="interesse" aria-selected="${filterMode === 'interesse'}">Por interesse</button>
       <button type="button" class="quadro-chip alvo-toque${filterMode === 'habilidade' ? ' on' : ''}" data-board-mode="habilidade" aria-selected="${filterMode === 'habilidade'}">Por habilidade</button>
       <button type="button" class="quadro-chip alvo-toque${filterMode === 'npc' ? ' on' : ''}" data-board-mode="npc" aria-selected="${filterMode === 'npc'}">Por NPC</button>
@@ -262,11 +307,12 @@ export function renderCityBoardHtml(opts: CityBoardOpts): string {
     ${subFilterChips}
     <div class="quadro-grid">${cards || (spotCards ? '' : '<p class="hint">Nenhuma opção corresponde a este filtro. Toque em "Todos" para ver a praça inteira.</p>')}</div>
     ${spotCards ? `<h3>Pontos de exploração</h3><div class="quadro-grid">${spotCards}</div>` : ''}
+    ${paginationHtml}
     <div class="missao-acoes">
       <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Explorar livremente</button>
     </div>
-    ${opts.ordersHtml ?? ''}
-    ${opts.discoveriesHtml ?? ''}
+    ${opts.ordersHtml ? `<details><summary class="alvo-toque">Mais encomendas</summary>${opts.ordersHtml}</details>` : ''}
+    ${opts.discoveriesHtml ? `<details><summary class="alvo-toque">Mais descobertas</summary>${opts.discoveriesHtml}</details>` : ''}
   </div>`
 }
 
@@ -485,6 +531,7 @@ export function renderEvidenceCard(opts: EvidenceCardOpts): string {
   const footer = standalone
     ? `<div class="missao-acoes">
         ${nextChallenge ? `<button type="button" class="missao-ir alvo-toque" data-missao-action="preview" data-challenge="${esc(nextChallenge.id)}">Ver previsão: ${esc(nextChallenge.titulo)}</button>` : ''}
+        <button type="button" class="missao-sec alvo-toque" data-missao-action="board">Ver missões</button>
         <button type="button" class="missao-sec alvo-toque" data-missao-action="close">Continuar na praça</button>
       </div>`
     : ''

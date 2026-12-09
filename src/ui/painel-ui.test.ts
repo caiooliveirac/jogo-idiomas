@@ -7,7 +7,7 @@ import { newGame } from '../core/game.ts'
 import { chamados } from '../core/painel.ts'
 import { atalhos } from '../content/atalhos.ts'
 import { fichaAbas } from './ficha.ts'
-import { ABAS, ATALHOS_DIALOGO, ATALHOS_PAINEL, diaNoIdioma, renderAbaCadernoHtml, renderAbaCarimbosHtml, renderAtalhosHtml, renderWanderbuchHtml, renderChamadosHtml, seloSvg } from './painel.ts'
+import { ABAS, ATALHOS_DIALOGO, ATALHOS_PAINEL, CHAVE_TAMANHO_LETRA, TAMANHOS_LETRA, aplicarTamanhoLetra, diaNoIdioma, lerTamanhoLetra, normalizarTamanhoLetra, renderAbaCadernoHtml, renderAbaCarimbosHtml, renderAtalhosHtml, renderControleLetraHtml, renderWanderbuchHtml, renderChamadosHtml, seloSvg } from './painel.ts'
 import { paraMundo, paraTela, prenderNaBorda, transformacaoInteira, transformacaoMini, RAIO_MINIMAPA } from './minimapa.ts'
 
 const agora = new Date(2026, 11, 10, 10).getTime() // quinta
@@ -86,6 +86,27 @@ describe('painel do herói', () => {
     for (const a of ABAS) expect(guias).toContain(`<kbd>${a.tecla.toUpperCase()}</kbd>`)
     const rodape = html.slice(html.indexOf('id="menuAtalhos"'))
     for (const id of ['mapaBtn', 'missaoBtn', 'encomendasBtn', 'atalhosBtn', 'som']) expect(rodape).toContain(`id="${id}" class="alvo-toque"`)
+  })
+
+  it('tamanho de letra: 3 passos (padrao/grande/maior), aplica data-letra em <html> e lê preferência salva', () => {
+    expect(CHAVE_TAMANHO_LETRA).toBe('jogo-idiomas:tamanhoLetra')
+    expect(TAMANHOS_LETRA.map(t => t.id)).toEqual(['padrao', 'grande', 'maior'])
+    expect(TAMANHOS_LETRA.map(t => t.escala)).toEqual([1, 1.12, 1.25])
+    expect(normalizarTamanhoLetra('grande')).toBe('grande')
+    expect(normalizarTamanhoLetra('maior')).toBe('maior')
+    expect(normalizarTamanhoLetra('pequeno')).toBe('padrao')
+    expect(lerTamanhoLetra({ getItem: () => 'maior' })).toBe('maior')
+    expect(lerTamanhoLetra({ getItem: () => 'invalido' })).toBe('padrao')
+    expect(lerTamanhoLetra(null)).toBe('padrao')
+    const attrs: Record<string, string> = {}
+    const root = { setAttribute: (k: string, v: string) => { attrs[k] = v } }
+    expect(aplicarTamanhoLetra('grande', root)).toBe('grande')
+    expect(attrs['data-letra']).toBe('grande')
+    const ctrl = renderControleLetraHtml('maior')
+    expect(ctrl).toContain('data-letra-opcao="padrao" aria-pressed="false"')
+    expect(ctrl).toContain('data-letra-opcao="grande" aria-pressed="false"')
+    expect(ctrl).toContain('data-letra-opcao="maior" aria-pressed="true"')
+    expect(ctrl.match(/class="letra-btn alvo-toque"/g)).toHaveLength(3)
   })
 
   it('guias: cada uma mostra uma coisa só (o caderno inteiro não vai mais numa página)', () => {

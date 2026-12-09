@@ -66,7 +66,7 @@ describe('Cairo: fichas canônicas', () => {
     expect(F.sayyid).toBe(AM_SAYYID)
     expect(AM_SAYYID.encontros).toEqual([])
     expect(AM_SAYYID.cadencia).toBe('contador')
-    expect(AM_SAYYID.oferece).toEqual([{ item: 'shai', preco: 150, pt: 'copo de chá', exige: ['arz.can.pedir-comida'] }])
+    expect(AM_SAYYID.oferece).toEqual([{ item: 'shai', preco: 150, pt: 'copo de chá', exige: ['arz.can.pedir-comida', 'arz.lex.شاي'] }])
     expect(AM_SAYYID.objetos.map(o => o.orig)).toEqual(['قهوة', 'طاولة', 'شاي'])
     expect(UNIDADES_ARZ[0]).toMatchObject({ id: 'arz-a1-01', nivel: 'A1', ordem: 1, npc: 'sayyid', titulo: 'Ahlan, ya basha', alvos: ['arz.can.cumprimentar', 'arz.can.apresentar-se'] })
   })
@@ -341,10 +341,18 @@ describe('Cairo: modo local (sem API) em árabe e transliteração', () => {
     expect(respostaLocal({ ficha: FICHAS_KYOTO.haruto, memoria: memoriaVazia(), entrada: 'arigatou', turno: 0, sugestoes: [], itens: curriculoDe('ja')!.itens }).sentido).toBe('agradeceu')
     expect(respostaLocal({ ficha: FICHAS_FREIBURG.hug, memoria: memoriaVazia(), entrada: 'Danke!', turno: 0, sugestoes: [], itens: curriculoDe('de')!.itens }).sentido).toBe('agradeceu')
   })
-  it('Sayyid segue vendendo shai no modo local; os 3 novos nunca propõem venda', () => {
-    expect(local('sayyid', 'عايز').acao).toBe('oferecer_item')
-    expect(local('sayyid', 'عايز').item).toBe('shai')
-    for (const id of NOVOS) for (const t of ['عايز', 'عايز كيلو موز', 'بكام الكيلو', 'aayiz kilu mooz']) expect(local(id, t).acao, `${id}: ${t}`).not.toBe('oferecer_item')
+  it('Sayyid vende shai no modo local ao pedir o item (árabe e latim); negação, pergunta, português, outro objeto e os 5 outros não propõem venda', () => {
+    for (const t of ['عايز شاي', 'عايزة شاي', 'عايز كوباية شاي', 'شاي لو سمحت', 'واحد شاي', 'عايز شاي، شكرا', 'ayiz shay', '3ayiz shai', '3ayiz shay', 'shai law samaht']) {
+      const r = local('sayyid', t)
+      expect(r.acao, t).toBe('oferecer_item')
+      expect(r.item, t).toBe('shai')
+    }
+    for (const t of ['مش عايز شاي', 'إيه ده؟ شاي؟', 'بكام الشاي؟', 'quero um chá', 'عايز قهوة', 'I say hello']) {
+      expect(local('sayyid', t).acao, t).not.toBe('oferecer_item')
+    }
+    expect(local('sayyid', 'إيه ده؟ شاي؟').sentido).toBe('perguntou sobre chá')
+    expect(local('sayyid', 'I say hello').sentido).not.toMatch(/^perguntou/)
+    for (const id of NOVOS) for (const t of ['عايز', 'عايز شاي', 'عايز كيلو موز', 'بكام الكيلو', 'aayiz kilu mooz']) expect(local(id, t).acao, `${id}: ${t}`).not.toBe('oferecer_item')
   })
 })
 
@@ -376,16 +384,42 @@ describe('Cairo: turno completo (motor + memória + evidência)', () => {
     await processarTurno(p, ped('t-ca-sa-01', 'اسمي كايو', { npc: 'salma' }), deps())
     expect(JSON.stringify(relacao(p, 'cairo', 'salma').lembrancas)).toContain('o jogador se chama كايو')
   })
-  it('venda: só o Sayyid vende shai (150); os 3 novos recusam mesmo se o modelo propuser', async () => {
+  it('venda (#790): Sayyid confirma shai (150) citando o item no modo local e com API; recusas, saldo e os 5 outros devolvem null', async () => {
     const vende: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item: 'shai' }), m: metricaApi })
-    const r = await processarTurno(partidaVazia(), ped('t-ca-sy-01', 'عايز طبق كشري', { npc: 'sayyid' }), deps(vende))
-    expect(r.venda).toMatchObject({ item: 'shai', preco: 150 })
-    const pobre = await processarTurno(partidaVazia(), ped('t-ca-sy-02', 'عايز طبق كشري', { npc: 'sayyid', dinheiro: 100 }), deps(vende))
-    expect(pobre.venda).toBeNull()
-    for (const id of NOVOS) for (const item of ['shai', 'mooz', 'tilifon']) {
-      const prop: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item }), m: metricaApi })
-      const x = await processarTurno(partidaVazia(), ped(`t-ca-nv-${id}-${item}`, 'عايز كيلو موز', { npc: id }), deps(prop))
-      expect(x.venda, `${id}/${item}`).toBeNull()
+    const pedidos = ['عايز شاي', 'عايزة شاي', 'عايز كوباية شاي', 'شاي لو سمحت', 'واحد شاي', 'عايز شاي، شكرا', 'ayiz shay', '3ayiz shai', '3ayiz shay', 'shai law samaht']
+    for (const [i, t] of pedidos.entries()) {
+      const rLocal = await processarTurno(partidaVazia(), ped(`t-ca-sy-loc-${i}`, t, { npc: 'sayyid' }), deps())
+      expect(rLocal.venda, `local: ${t}`).toEqual({ item: 'shai', preco: 150, pt: 'copo de chá' })
+      const rApi = await processarTurno(partidaVazia(), ped(`t-ca-sy-api-${i}`, t, { npc: 'sayyid' }), deps(vende))
+      expect(rApi.venda, `api: ${t}`).toEqual({ item: 'shai', preco: 150, pt: 'copo de chá' })
+    }
+    // compatibilidade: forma antiga de pedir-comida segue vendendo
+    const koshari = await processarTurno(partidaVazia(), ped('t-ca-sy-koshari', 'عايز طبق كشري', { npc: 'sayyid' }), deps(vende))
+    expect(koshari.venda).toEqual({ item: 'shai', preco: 150, pt: 'copo de chá' })
+    // recusas no modo local: عايز isolado, negação, pergunta de objeto, pergunta de preço e português
+    for (const [i, t] of ['عايز', 'مش عايز شاي', 'إيه ده؟ شاي؟', 'بكام الشاي؟', 'quero um chá'].entries()) {
+      const rLocal = await processarTurno(partidaVazia(), ped(`t-ca-sy-rec-${i}`, t, { npc: 'sayyid' }), deps())
+      expect(rLocal.venda, `local recusa: ${t}`).toBeNull()
+    }
+    // mesmo se o modelo propuser venda, عايز isolado e português nunca passam no validarAcao
+    for (const [i, t] of ['عايز', 'quero um chá'].entries()) {
+      const rApi = await processarTurno(partidaVazia(), ped(`t-ca-sy-rec-api-${i}`, t, { npc: 'sayyid' }), deps(vende))
+      expect(rApi.venda, `api recusa: ${t}`).toBeNull()
+    }
+    // falta de dinheiro (100 < 150): local e API
+    const pobreLocal = await processarTurno(partidaVazia(), ped('t-ca-sy-pobre-loc', 'عايز شاي', { npc: 'sayyid', dinheiro: 100 }), deps())
+    expect(pobreLocal.venda).toBeNull()
+    const pobreApi = await processarTurno(partidaVazia(), ped('t-ca-sy-pobre-api', 'عايز شاي', { npc: 'sayyid', dinheiro: 100 }), deps(vende))
+    expect(pobreApi.venda).toBeNull()
+    // os 5 outros moradores recusam tanto no modo local quanto com o modelo propondo
+    for (const id of NOVOS) {
+      const xLoc = await processarTurno(partidaVazia(), ped(`t-ca-nv-loc-${id}`, 'عايز شاي', { npc: id }), deps())
+      expect(xLoc.venda, `local ${id}`).toBeNull()
+      for (const item of ['shai', 'mooz', 'tilifon']) {
+        const prop: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item }), m: metricaApi })
+        const x = await processarTurno(partidaVazia(), ped(`t-ca-nv-${id}-${item}`, 'عايز شاي', { npc: id }), deps(prop))
+        expect(x.venda, `${id}/${item}`).toBeNull()
+      }
     }
   })
   it('boatos: o que o jogador contou à Salma chega ao Karim depois das 11h e à Nadia só depois das 16h; o privado não; Sayyid não ouve', () => {

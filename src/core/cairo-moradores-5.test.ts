@@ -366,12 +366,12 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
     expect(casos).toBeGreaterThanOrEqual(3 * 9 * 50)
   })
 
-  it('sayFree: يا / لو سمحت em volta de uma produção casam com ela mesmo quando o casamento aproximado erraria', () => {
+  it('sayFree e matchChoice: يا / لو سمحت em volta da resposta casam com a certa sem confundir بتاع com بتاعي', () => {
     for (const n of LEVELS) {
       const g = noNo(n, 'salma', 'salma_shanta_kitab')
       const certa = cairo.dialog[n].salma_shanta_kitab.choices.find(c => c.ok && !c.info)!
-      // sem a regra, "بتاع سيد" + "لو سمحت" puxava para ده بتاعي! (prefixo بتاع) e a Salma dizia "Seu? Não".
-      expect(matchChoice('بتاع سيد لو سمحت', cairo.dialog[n].salma_shanta_kitab.choices, 'arz')?.ok).toBe(false)
+      // (#793) Com a correção do prefixo árabe em casamento.ts, o próprio matchChoice já acerta (antes confundia بتاع com بتاعي).
+      expect(matchChoice('بتاع سيد لو سمحت', cairo.dialog[n].salma_shanta_kitab.choices, 'arz')).toBe(certa)
       expect(sayFree(g, 'بتاع سيد لو سمحت')).toBe(certa)
       expect(sayFree(noNo(n, 'salma', 'salma_shanta_kitab'), 'لو سمحت')).toBeNull()
     }
@@ -472,7 +472,8 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
     const semNovos: CityContent = { ...cairo, npcs: cairo.npcs.filter(x => !novos.has(x.id)) }
     const { nomes: n1, ...antes } = medir(cairoMapa, semNovos)
     const { nomes: n2, ...depois } = medir(cairoMapa, cairo)
-    expect({ ...depois, npcs: depois.npcs - 3 }).toEqual(antes)
+    // guia (09/12) acompanha os moradores com corpo: conta à parte, como npcs.
+    expect({ ...depois, npcs: depois.npcs - 3, guia: antes.guia }).toEqual(antes)
     // #544: o 6º morador (tarek) vem depois dos 5 da #483; conferimos só os 5 primeiros.
     expect((n2.npcs ?? []).slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
     // a reta do runBot segue start → hasan → sayyid; nenhum morador novo é passo do robô

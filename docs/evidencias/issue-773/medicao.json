@@ -1,0 +1,530 @@
+{
+  "geradoEm": "2026-12-08T23:24:09.824Z",
+  "cidade": "freiburg",
+  "nivel": "A1",
+  "perfilGrafico": "leve (WebGL por software; dimensões CSS inalteradas)",
+  "limiares": {
+    "leituraMinPx": 14,
+    "falaMinPx": 16,
+    "alvoMinPx": 44,
+    "maxSubpaineis": 1,
+    "margemCenaMinPx": 80
+  },
+  "viewports": [
+    {
+      "viewport": {
+        "id": "mobile",
+        "largura": 390,
+        "altura": 844,
+        "mobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "entrada": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "pertoMorador": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "cena": {
+        "aberto": true,
+        "totalTextos": 14,
+        "totalFalas": 2,
+        "totalAlvos": 11,
+        "menorLeituraPx": 14,
+        "menorFalaPx": 17,
+        "menorAlvoLarguraPx": 44,
+        "menorAlvoAlturaPx": 44,
+        "menorAlvoPx": 44,
+        "textosAbaixoPiso": [],
+        "falasAbaixoPiso": [],
+        "alvosAbaixoPiso": [],
+        "subpaineisAbertos": 0,
+        "maxSubpaineisObservados": 1,
+        "maxCamposObservados": 1,
+        "maxMicsObservados": 1,
+        "campoDentroViewport": true,
+        "falaVisivel": true,
+        "respostasVisiveis": 2,
+        "respostasTotal": 2,
+        "focoAutomatico": false,
+        "cenaVisivel": true,
+        "painelRect": {
+          "left": 10,
+          "top": 366.015625,
+          "right": 380,
+          "bottom": 832,
+          "width": 370,
+          "height": 465.984375
+        },
+        "campoRect": {
+          "left": 26,
+          "top": 774,
+          "right": 214,
+          "bottom": 818,
+          "width": 188,
+          "height": 44
+        }
+      },
+      "conversaLivre": {
+        "aberto": true,
+        "totalTextos": 12,
+        "totalFalas": 1,
+        "totalAlvos": 14,
+        "menorLeituraPx": 14,
+        "menorFalaPx": 18,
+        "menorAlvoLarguraPx": 44,
+        "menorAlvoAlturaPx": 44,
+        "menorAlvoPx": 44,
+        "textosAbaixoPiso": [],
+        "falasAbaixoPiso": [],
+        "alvosAbaixoPiso": [],
+        "subpaineisAbertos": 0,
+        "maxSubpaineisObservados": 1,
+        "maxCamposObservados": 1,
+        "maxMicsObservados": 1,
+        "campoDentroViewport": true,
+        "falaVisivel": true,
+        "respostasVisiveis": 2,
+        "respostasTotal": 2,
+        "focoAutomatico": false,
+        "cenaVisivel": true,
+        "painelRect": {
+          "left": 0,
+          "top": 337.609375,
+          "right": 390,
+          "bottom": 844,
+          "width": 390,
+          "height": 506.390625
+        },
+        "campoRect": {
+          "left": 60,
+          "top": 766.40625,
+          "right": 213.09375,
+          "bottom": 810.40625,
+          "width": 153.09375,
+          "height": 44
+        }
+      },
+      "escalaLetra": {
+        "padrao": 17,
+        "grande": 19.04,
+        "maior": 21.25
+      },
+      "errosConsole": []
+    },
+    {
+      "viewport": {
+        "id": "desktop",
+        "largura": 1440,
+        "altura": 900,
+        "mobile": false,
+        "hasTouch": false,
+        "deviceScaleFactor": 1
+      },
+      "entrada": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "pertoMorador": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "cena": {
+        "aberto": true,
+        "totalTextos": 14,
+        "totalFalas": 2,
+        "totalAlvos": 11,
+        "menorLeituraPx": 14,
+        "menorFalaPx": 17,
+        "menorAlvoLarguraPx": 44,
+        "menorAlvoAlturaPx": 44,
+        "menorAlvoPx": 44,
+        "textosAbaixoPiso": [],
+        "falasAbaixoPiso": [],
+        "alvosAbaixoPiso": [],
+        "subpaineisAbertos": 0,
+        "maxSubpaineisObservados": 1,
+        "maxCamposObservados": 1,
+        "maxMicsObservados": 1,
+        "campoDentroViewport": true,
+        "falaVisivel": true,
+        "respostasVisiveis": 2,
+        "respostasTotal": 2,
+        "focoAutomatico": false,
+        "cenaVisivel": true,
+        "painelRect": {
+          "left": 400,
+          "top": 414.0625,
+          "right": 1040,
+          "bottom": 888,
+          "width": 640,
+          "height": 473.9375
+        },
+        "campoRect": {
+          "left": 416,
+          "top": 830,
+          "right": 874,
+          "bottom": 874,
+          "width": 458,
+          "height": 44
+        }
+      },
+      "conversaLivre": {
+        "aberto": true,
+        "totalTextos": 12,
+        "totalFalas": 1,
+        "totalAlvos": 13,
+        "menorLeituraPx": 14,
+        "menorFalaPx": 18,
+        "menorAlvoLarguraPx": 44,
+        "menorAlvoAlturaPx": 44,
+        "menorAlvoPx": 44,
+        "textosAbaixoPiso": [],
+        "falasAbaixoPiso": [],
+        "alvosAbaixoPiso": [],
+        "subpaineisAbertos": 0,
+        "maxSubpaineisObservados": 1,
+        "maxCamposObservados": 1,
+        "maxMicsObservados": 1,
+        "campoDentroViewport": true,
+        "falaVisivel": true,
+        "respostasVisiveis": 2,
+        "respostasTotal": 2,
+        "focoAutomatico": false,
+        "cenaVisivel": true,
+        "painelRect": {
+          "left": 998,
+          "top": 12,
+          "right": 1428,
+          "bottom": 888,
+          "width": 430,
+          "height": 876
+        },
+        "campoRect": {
+          "left": 1058,
+          "top": 810.40625,
+          "right": 1251.09375,
+          "bottom": 854.40625,
+          "width": 193.09375,
+          "height": 44
+        }
+      },
+      "escalaLetra": {
+        "padrao": 17,
+        "grande": 19.04,
+        "maior": 21.25
+      },
+      "errosConsole": []
+    }
+  ],
+  "invariantes": {
+    "aprovado": true,
+    "totalInvariantes": 50,
+    "falhas": [],
+    "detalhes": [
+      {
+        "viewport": "mobile",
+        "id": "zeroPaineisNaEntrada",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "zeroPaineisAoAndarPerto",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaAberta",
+        "ok": true,
+        "detalhe": "aberto=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaPisoLeitura14px",
+        "ok": true,
+        "detalhe": "menor=14px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaPisoFala16px",
+        "ok": true,
+        "detalhe": "menor=17px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaAlvos44px",
+        "ok": true,
+        "detalhe": "menor=44px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaCampoNoViewport",
+        "ok": true,
+        "detalhe": "campoRect={\"left\":26,\"top\":774,\"right\":214,\"bottom\":818,\"width\":188,\"height\":44}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaMoradorVisivel",
+        "ok": true,
+        "detalhe": "painelRect={\"left\":10,\"top\":366.015625,\"right\":380,\"bottom\":832,\"width\":370,\"height\":465.984375}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaMaxUmSubpainel",
+        "ok": true,
+        "detalhe": "maxSubpaineis=1"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreAberta",
+        "ok": true,
+        "detalhe": "aberto=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livrePisoLeitura14px",
+        "ok": true,
+        "detalhe": "menor=14px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livrePisoFala16px",
+        "ok": true,
+        "detalhe": "menor=18px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreAlvos44px",
+        "ok": true,
+        "detalhe": "menor=44px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreMaxUmSubpainel",
+        "ok": true,
+        "detalhe": "maxSubpaineis=1"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreCampoNoViewport",
+        "ok": true,
+        "detalhe": "campoRect={\"left\":60,\"top\":766.40625,\"right\":213.09375,\"bottom\":810.40625,\"width\":153.09375,\"height\":44}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreMoradorVisivel",
+        "ok": true,
+        "detalhe": "painelRect={\"left\":0,\"top\":337.609375,\"right\":390,\"bottom\":844,\"width\":390,\"height\":506.390625}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "escalaLetra3Passos",
+        "ok": true,
+        "detalhe": "padrao=17px, grande=19.04px, maior=21.25px"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaBarraUnica",
+        "ok": true,
+        "detalhe": "campos=1, mics=1"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaSemFocoAutomatico",
+        "ok": true,
+        "detalhe": "foco=false"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaFalaVisivel",
+        "ok": true,
+        "detalhe": "falaVisivel=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreBarraUnica",
+        "ok": true,
+        "detalhe": "campos=1, mics=1"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreSemFocoAutomatico",
+        "ok": true,
+        "detalhe": "foco=false"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreFalaVisivel",
+        "ok": true,
+        "detalhe": "falaVisivel=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreRespostasA1Visiveis",
+        "ok": true,
+        "detalhe": "visíveis=2/2"
+      },
+      {
+        "viewport": "mobile",
+        "id": "zeroErrosConsole",
+        "ok": true,
+        "detalhe": "0 erro(s)"
+      },
+      {
+        "viewport": "desktop",
+        "id": "zeroPaineisNaEntrada",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "zeroPaineisAoAndarPerto",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaAberta",
+        "ok": true,
+        "detalhe": "aberto=true"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaPisoLeitura14px",
+        "ok": true,
+        "detalhe": "menor=14px, violacoes=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaPisoFala16px",
+        "ok": true,
+        "detalhe": "menor=17px, violacoes=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaAlvos44px",
+        "ok": true,
+        "detalhe": "menor=44px, violacoes=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaCampoNoViewport",
+        "ok": true,
+        "detalhe": "campoRect={\"left\":416,\"top\":830,\"right\":874,\"bottom\":874,\"width\":458,\"height\":44}"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaMoradorVisivel",
+        "ok": true,
+        "detalhe": "painelRect={\"left\":400,\"top\":414.0625,\"right\":1040,\"bottom\":888,\"width\":640,\"height\":473.9375}"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaMaxUmSubpainel",
+        "ok": true,
+        "detalhe": "maxSubpaineis=1"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreAberta",
+        "ok": true,
+        "detalhe": "aberto=true"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livrePisoLeitura14px",
+        "ok": true,
+        "detalhe": "menor=14px, violacoes=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livrePisoFala16px",
+        "ok": true,
+        "detalhe": "menor=18px, violacoes=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreAlvos44px",
+        "ok": true,
+        "detalhe": "menor=44px, violacoes=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreMaxUmSubpainel",
+        "ok": true,
+        "detalhe": "maxSubpaineis=1"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreCampoNoViewport",
+        "ok": true,
+        "detalhe": "campoRect={\"left\":1058,\"top\":810.40625,\"right\":1251.09375,\"bottom\":854.40625,\"width\":193.09375,\"height\":44}"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreMoradorVisivel",
+        "ok": true,
+        "detalhe": "painelRect={\"left\":998,\"top\":12,\"right\":1428,\"bottom\":888,\"width\":430,\"height\":876}"
+      },
+      {
+        "viewport": "desktop",
+        "id": "escalaLetra3Passos",
+        "ok": true,
+        "detalhe": "padrao=17px, grande=19.04px, maior=21.25px"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaBarraUnica",
+        "ok": true,
+        "detalhe": "campos=1, mics=1"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaSemFocoAutomatico",
+        "ok": true,
+        "detalhe": "foco=false"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaFalaVisivel",
+        "ok": true,
+        "detalhe": "falaVisivel=true"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreBarraUnica",
+        "ok": true,
+        "detalhe": "campos=1, mics=1"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreSemFocoAutomatico",
+        "ok": true,
+        "detalhe": "foco=false"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreFalaVisivel",
+        "ok": true,
+        "detalhe": "falaVisivel=true"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreRespostasA1Visiveis",
+        "ok": true,
+        "detalhe": "visíveis=2/2"
+      },
+      {
+        "viewport": "desktop",
+        "id": "zeroErrosConsole",
+        "ok": true,
+        "detalhe": "0 erro(s)"
+      }
+    ]
+  }
+}

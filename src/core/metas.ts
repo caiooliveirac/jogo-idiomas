@@ -3,10 +3,11 @@
 // que falta em itens com id determinístico (cidade-eixo-alvo), que a fila do Mission abre uma única vez.
 // Bateu a meta → o item some → ninguém cria mais nada daquele eixo. Sem DOM, sem rede (T-06).
 import { casario } from './casario.ts'
+import { CANONICAL_KNOWLEDGE, npcProfileFor } from './conhecimento.ts'
 import type { MapData } from './map.ts'
 import type { CityContent } from './types.ts'
 
-export type Eixo = 'marcos' | 'fachadas' | 'kit' | 'ruas' | 'area' | 'ambiente' | 'enfeites' | 'interiores' | 'npcs' | 'conversa' | 'missoes'
+export type Eixo = 'marcos' | 'fachadas' | 'kit' | 'ruas' | 'area' | 'ambiente' | 'enfeites' | 'interiores' | 'npcs' | 'conversa' | 'missoes' | 'guia' | 'desafios'
 /** Quem produz: `mission` = agentes do Mission só com código e dados; `motor` = precisa de modelo novo do Tripo (motor visual). */
 export type Executor = 'mission' | 'motor'
 export type Medida = Record<Eixo, number>
@@ -19,6 +20,8 @@ export const EIXOS: Record<Eixo, { nome: string; executor: Executor; lote: numbe
   npcs: { nome: 'moradores com corpo do elenco', executor: 'mission', lote: 3, grupo: 'gente', como: 'Morador novo da cidade com `modelo` do elenco (`src/content/<cidade>-elenco.ts`; o `elenco.ts` antigo está congelado), ficha no vault e falas pela régua (skills `jogo-morador`, `jogo-aprender`, `jogo-curso`). Nunca boneco simples.' },
   conversa: { nome: 'moradores na conversa livre', executor: 'mission', lote: 3, grupo: 'gente', como: 'Ficha em `src/content/conversa/<cidade>.ts` para moradores que já existem (skill `jogo-motor-npc`).' },
   missoes: { nome: 'missões (fios do caderno)', executor: 'mission', lote: 2, grupo: 'gente', como: '`npm run novo -- <slug> --npc <id> --cidade <cidade>` e um fio em `CityContent.fios`; norte do currículo nas cenas. Ganchos com vários moradores, sem história linear.' },
+  guia: { nome: 'moradores no Guia (perfil de conhecimento)', executor: 'mission', lote: 3, grupo: 'gente', como: 'Ganho de Dublin levado ao motor: todo morador com corpo tem perfil no Guia, para o jogador perguntar fora da missão. Perfil em `src/content/data/conhecimento/<cidade>.json` (`npcs.<id>`: lugar, tom, `knownTopics`, `knownIntents`, `intro`/`dontKnowLine` nos 3 níveis, encaminhamento honesto a outro morador) e, se faltar assunto, intenções `<cidade>:*` com perguntas sugeridas e aliases em pt + idioma da cidade. Modelo: `src/content/data/conhecimento/dublin.json` (14 de 14). Fatos e preços iguais às cenas e às fichas da conversa livre; nada inventado. Teste: `src/core/conhecimento.test.ts` verde.' },
+  desafios: { nome: 'desafios pedagógicos com situação', executor: 'mission', lote: 2, grupo: 'gente', como: 'Ganho de Dublin/Freiburg levado ao motor: `CityContent.challenges` (ChallengeDef de core/pedagogia.ts, CHALLENGE_SCHEMA) ancorado numa cena ou fio que JÁ existe, com oportunidades por habilidade e ids do currículo do idioma; e a situação correspondente no pacote `src/content/<cidade>-storylets.json` (storylet com `challengeId`), aplicado por `loadStoryletPack` em `src/content/<cidade>.ts`. Modelo: `src/content/dublin-desafios.ts` + `src/content/dublin-storylets.json`. Nenhum desafio bloqueia por nível; honestidade de modalidade (só marca escuta se houver áudio). Teste da cidade em `src/core/<cidade>-desafios.test.ts`.' },
   marcos: { nome: 'prédios realistas (modelo próprio)', executor: 'motor', lote: 2, grupo: 'motor', como: 'Motor visual (skill `jogo-cidade-visual`): peça `marco`/`loja` no `rua.json`, ≥12 referências, conceito, Tripo multivista, `integrar.mjs`, `modelo` na caixa.' },
   kit: { nome: 'variações do kit de casario', executor: 'motor', lote: 6, grupo: 'motor', como: 'Motor visual: `kit` de 6 casas por grade, Tripo imagem única, `kitCasas` da cidade.' },
   enfeites: { nome: 'enfeites e barracas modelados', executor: 'motor', lote: 3, grupo: 'motor', como: 'Motor visual: placas, lanternas, bancas… `enfeites` do mapa.' },
@@ -29,6 +32,12 @@ export const EIXOS: Record<Eixo, { nome: string; executor: Executor; lote: numbe
 export const META_PADRAO: Medida = {
   marcos: 8, fachadas: 24, kit: 12, ruas: 3, area: 15000, ambiente: 3,
   enfeites: 8, interiores: 3, npcs: 10, conversa: 6, missoes: 8,
+  guia: 10, desafios: 8,
+}
+
+/** Meta da cidade: a padrão, com `guia` = todos os moradores com corpo (nenhum morador fica mudo no Guia). */
+export function metaDaCidade(m: Pick<Medida, 'npcs'>, base: Medida = META_PADRAO): Medida {
+  return { ...base, guia: Math.max(1, m.npcs) }
 }
 
 export function medir(map: MapData, content: CityContent, fichasConversa = 0): Medida & { nomes: Partial<Record<Eixo, string[]>> } {
@@ -42,13 +51,15 @@ export function medir(map: MapData, content: CityContent, fichasConversa = 0): M
   const enfeites = [...(map.enfeites ?? []).map(x => x.nome), ...barracas, ...map.props.filter(p => p.modelo).map(p => p.modelo!.nome)]
   const npcs = [...new Set(content.npcs.filter(n => n.modelo).map(n => n.id))]
   const fios = (content.fios ?? []).map(f => f.id)
+  const guia = npcs.filter(id => npcProfileFor(CANONICAL_KNOWLEDGE, content.id, id) !== undefined)
+  const desafios = (content.challenges ?? []).map(c => c.id)
   return {
     marcos: marcos.length, fachadas, kit: kit.length, ruas: ruas.length,
     area: Math.round((map.bounds.maxX - map.bounds.minX) * (map.bounds.maxZ - map.bounds.minZ)), // bounds já em metros de mundo
     ambiente: (['ceu', 'luz', 'chao'] as const).filter(k => amb[k]).length,
     enfeites: enfeites.length, interiores: map.interiors?.length ?? 0, npcs: npcs.length,
-    conversa: fichasConversa, missoes: fios.length,
-    nomes: { marcos, kit, ruas: ruas.map(r => r.nome), enfeites, interiores: (map.interiors ?? []).map(i => i.id), npcs, missoes: fios },
+    conversa: fichasConversa, missoes: fios.length, guia: guia.length, desafios: desafios.length,
+    nomes: { marcos, kit, ruas: ruas.map(r => r.nome), enfeites, interiores: (map.interiors ?? []).map(i => i.id), npcs, missoes: fios, guia, desafios },
   }
 }
 
@@ -56,7 +67,7 @@ export function medir(map: MapData, content: CityContent, fichasConversa = 0): M
 export interface ItemFila { id: string; titulo: string; corpo: string; grupo: string; zona: string; executor: Executor; cidade: string; eixo: Eixo; alvo: number }
 
 /** Próximo lote de cada eixo que falta, em ordem de prioridade (o que está mais perto de fechar primeiro). */
-export function faltas(cidade: string, nomeCidade: string, m: ReturnType<typeof medir>, alvo: Medida = META_PADRAO): ItemFila[] {
+export function faltas(cidade: string, nomeCidade: string, m: ReturnType<typeof medir>, alvo: Medida = metaDaCidade(m)): ItemFila[] {
   const out: ItemFila[] = []
   for (const eixo of Object.keys(EIXOS) as Eixo[]) {
     const def = EIXOS[eixo], tem = m[eixo], meta = alvo[eixo]
