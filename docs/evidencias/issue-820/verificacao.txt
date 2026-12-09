@@ -1,0 +1,46 @@
+=== npm run metas -- dublin ===
+
+> metas
+> node scripts/metas.mjs dublin
+
+
+Dublin · Liffey (dublin): 7/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         5 / 3
+      já existe: Bachelors Walk, Moore Street, Temple Bar, Grafton Street, Merrion Square South
+  ✓ área caminhável (m²)                              15000 / 15000
+  · fachadas figurantes (casario com o kit da cidade)      0 / 24
+  ✓ moradores com corpo do elenco                        14 / 10
+      já existe: ciaran, siobhan, aoife, declan, niamh, padraig, orla, aisling, maeve, eoin, seamus, fiona, ronan, colin
+  ✓ moradores na conversa livre                           6 / 6
+  ✓ missões (fios do caderno)                             8 / 8
+      já existe: dublin-mala, dublin-jantar, dublin-sessao, dublin-medalhao, dublin-green, dublin-trinity, dublin-merrion, dublin-roteiro
+  · prédios realistas (modelo próprio)                    0 / 8  (motor visual)
+  · variações do kit de casario                           0 / 12  (motor visual)
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  ✓ interiores visitáveis                                 3 / 3  (motor visual)
+      já existe: dublin-pub-temple-bar, dublin-arcade-antiquario, dublin-merrion-livraria
+  → próximo: dublin-fachadas-8 [mission, grupo dublin:mapa]
+  → próximo: dublin-marcos-2 [motor, grupo dublin:motor]
+  → próximo: dublin-kit-6 [motor, grupo dublin:motor]
+  → próximo: dublin-enfeites-3 [motor, grupo dublin:motor]
+
+=== npm run metas -- dublin --eixo missoes --minimo 8 ===
+
+> metas
+> node scripts/metas.mjs dublin --eixo missoes --minimo 8
+
+Dublin · Liffey · missões (fios do caderno): 8 / 8 ✓ bateu, pare aqui
+
+=== npm run lexico -- --cidade dublin ===
+
+> lexico
+> node scripts/lexico.mjs --cidade dublin
+
+Nada a corrigir em dublin.
+
+=== resumo vitest (de check.log) ===
+197: [32m✓[39m src/core/dublin-conteudo.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 7185[2mms[22m[39m
+200: [32m✓[39m src/core/dublin-roteiro.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+1535:[2m Test Files [22m [1m[32m272 passed[39m[22m[90m (272)[39m
+1536:[2m      Tests [22m [1m[32m4396 passed[39m[22m[2m | [22m[36m1 expected fail[39m[2m | [22m[33m1 skipped[39m[90m (4398)[39m

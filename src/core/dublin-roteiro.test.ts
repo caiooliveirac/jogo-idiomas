@@ -354,7 +354,7 @@ describe('Dublin: coexistência com os 7 fios, fichas derivadas, memória e meta
 
   it('declara roteiro: em memoria e em preservarEmNovaVisita.flags', () => {
     expect(dublin.memoria).toContain('roteiro:')
-    expect(dublin.pacote?.preservarEmNovaVisita.flags).toContain('roteiro:')
+    expect(dublin.pacote?.preservarEmNovaVisita?.flags).toContain('roteiro:')
   })
 
   it('medir reporta missoes = 8 sem regredir nenhum eixo e faltas não reemite dublin-missoes-8', () => {
