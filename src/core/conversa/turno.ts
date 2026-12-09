@@ -17,13 +17,13 @@ import { idEvidencia, langDe } from './livro.ts'
 import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
 import {
   avaliarTurnoTarefa,
-  concluirSemNotar,
   consumirReencontro,
   falaDeItem,
   MOLDES_TAREFA,
   progressoTarefasVazio,
   reencontroAtivoParaNpc,
   selecionarAparteTarefa,
+  temPalavraErrado,
   type AvaliacaoTurnoTarefa,
   type EtapaAparteTarefa,
   type InstanciaTarefa,
@@ -385,7 +385,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const f = deps.fichas[ped.npc]
   if (!f) throw new Error(`morador desconhecido: ${ped.npc}`)
   const m = relacao(p, f.cidade, f.id)
-  const abrir = !ped.entrada.trim()
+  const abrir = !ped.entrada.trim() && !ped.tarefa?.semNotar && !ped.tarefa?.encerrarFechamento
   const entrada = ped.entrada.trim().slice(0, 300)
   if (abrir) { m.visitas++; m.ultimaVisita = deps.agora }
 
@@ -407,69 +407,83 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const instanciaTarefa = resolverInstanciaTarefa(ped, deps)
   const progressoTarefaBase = ped.tarefa?.progresso ?? progressoTarefasVazio()
   let avaliacaoTarefa: AvaliacaoTurnoTarefa | undefined
-  let semNotarTarefa: ReturnType<typeof concluirSemNotar> | undefined
   const modoTarefa = ped.tarefa ? modoPedidoTarefa(ped.tarefa) : undefined
   const reencontroInfo = modoTarefa === 'reencontro' && instanciaTarefa
     ? resolverReencontroTarefa(ped, instanciaTarefa, f.id)
     : { agendado: null, dado: null }
   if ((modoTarefa === 'execucao' || modoTarefa === 'fechamento') && instanciaTarefa && !abrir) {
-    if (ped.tarefa?.semNotar) {
-      semNotarTarefa = concluirSemNotar(progressoTarefaBase, instanciaTarefa, { agora: deps.agora })
-    } else {
-      avaliacaoTarefa = avaliarTurnoTarefa(progressoTarefaBase, instanciaTarefa, {
-        entrada,
-        apontou: ped.tarefa?.apontou,
-        usouEscolha: ped.tarefa?.usouEscolha,
-        encerrarFechamento: ped.tarefa?.encerrarFechamento,
-        sugestoesMostradas: ped.sugestoesMostradas,
-        ajudasDoTurno: ped.ajudasDoTurno,
-        itens: deps.itens,
-        registro: p.registro,
-        canal: ped.canal,
-        agora: deps.agora,
-        turnoId: ped.turno,
-      })
-    }
+    avaliacaoTarefa = avaliarTurnoTarefa(progressoTarefaBase, instanciaTarefa, {
+      entrada, apontou: ped.tarefa?.apontou, usouEscolha: ped.tarefa?.usouEscolha,
+      aceitarTroco: ped.tarefa?.semNotar, encerrarFechamento: ped.tarefa?.encerrarFechamento,
+      sugestoesMostradas: [...ped.sugestoesMostradas, ...m.ultimasFalas],
+      ajudasDoTurno: ped.ajudasDoTurno, itens: deps.itens, registro: p.registro, canal: ped.canal,
+      agora: deps.agora, turnoId: ped.turno,
+    })
   }
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.filter(x => x.texto).slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
+  const respostaSemModelo = () => respostaLocal({
+    ficha: f,
+    memoria: m,
+    entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
+    turno: m.turnos,
+    sugestoes: sugestoesLocais(p, deps, ped),
+    itens: deps.itens,
+    pergunta: perguntaLocal(contexto),
+    ...(ped.tarefa && instanciaTarefa ? {
+      tarefa: {
+        modo: modoTarefa ?? 'execucao',
+        instancia: instanciaTarefa,
+        progresso: progressoTarefaBase,
+        abrir,
+        apontou: ped.tarefa.apontou,
+        usouEscolha: ped.tarefa.usouEscolha,
+        semNotar: ped.tarefa.semNotar,
+        encerrarFechamento: ped.tarefa.encerrarFechamento,
+        sugestoesMostradas: ped.sugestoesMostradas,
+        reencontro: reencontroInfo.dado,
+        avaliacao: avaliacaoTarefa,
+      },
+    } : {}),
+  })
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({
-      ficha: f,
-      memoria: m,
-      entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
-      turno: m.turnos,
-      sugestoes: sugestoesLocais(p, deps, ped),
-      itens: deps.itens,
-      pergunta: perguntaLocal(contexto),
-      ...(ped.tarefa && instanciaTarefa ? {
-        tarefa: {
-          modo: modoTarefa ?? 'execucao',
-          instancia: instanciaTarefa,
-          progresso: progressoTarefaBase,
-          abrir,
-          apontou: ped.tarefa.apontou,
-          usouEscolha: ped.tarefa.usouEscolha,
-          semNotar: ped.tarefa.semNotar,
-          encerrarFechamento: ped.tarefa.encerrarFechamento,
-          sugestoesMostradas: ped.sugestoesMostradas,
-          reencontro: reencontroInfo.dado,
-          avaliacao: avaliacaoTarefa,
-        },
-      } : {}),
-    }),
+    r: respostaSemModelo(),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
-  // Proteção contra encerramento precoce: enquanto há variação ativa ou conversa pós-problema aberta, o modelo não despede cedo.
-  if (
-    r.acao === 'despedir'
-    && avaliacaoTarefa
-    && !avaliacaoTarefa.concluiu
-    && (avaliacaoTarefa.estado.execucao.emVariacao || avaliacaoTarefa.estado.fechamentoEtapa === 'conversa')
-  ) {
+  // Só o avaliador da tarefa decide se o objetivo/fechamento foi concluído.
+  if (avaliacaoTarefa) {
+    r.resolveu = avaliacaoTarefa.itensCumpridos
+    r.acao = 'nenhuma'
+    // O NPC pode conversar, mas o jogo (não o modelo) anuncia a transição e o troco.
+    if (doModelo && avaliacaoTarefa.falaNpc.orig && (
+      avaliacaoTarefa.evento !== 'pos_problema_continuacao' || !r.fala.length || r.fala.some(temPalavraErrado)
+    )) {
+      r.fala = [avaliacaoTarefa.falaNpc]
+      r.entendeu = !avaliacaoTarefa.evento.startsWith('hesitacao')
+    }
+    if (avaliacaoTarefa.aparte?.length) {
+      const vistos = new Set(r.ensino.map(e => e.orig + '|' + e.nota))
+      r.ensino = [...r.ensino, ...avaliacaoTarefa.aparte.filter(e => !vistos.has(e.orig + '|' + e.nota))].slice(0, 3)
+    }
+  }
+  // Reabrir um passo da tarefa deve restaurar a fala de situação, não inventar outro obstáculo.
+  // Mesmo sem avaliação (abertura/reencontro), a fala do morador não pode julgar a resposta como "errada".
+  if (instanciaTarefa && doModelo && !avaliacaoTarefa && (
+    (abrir && modoTarefa !== 'reencontro') || r.fala.some(temPalavraErrado)
+  )) {
+    const local = respostaSemModelo()
+    r.fala = local.fala
+    r.entendeu = local.entendeu
+    r.acao = 'nenhuma'
+  }
+  // O reencontro precisa realmente expor a expressão autoral, inclusive com modelo.
+  if (modoTarefa === 'reencontro' && abrir && reencontroInfo.dado) {
+    if (doModelo && !r.fala.some(f => contemFrase(instanciaTarefa!.lang, f.orig, reencontroInfo.dado!.fala.orig))) {
+      r.fala = [reencontroInfo.dado.fala]
+    }
     r.acao = 'nenhuma'
   }
   if (avaliacaoTarefa?.escolhas.length) {
@@ -525,8 +539,8 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
       jaJogador.add(ev.item)
     }
   }
-  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps, porSugestao || tarefaAssistida))
-  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps, porSugestao || tarefaAssistida))
+  if (!abrir && !avaliacaoTarefa) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps, porSugestao || tarefaAssistida))
+  if (!abrir && !emPortugues && !avaliacaoTarefa) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps, porSugestao || tarefaAssistida))
   // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida (ou ouvida no modo voz).
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
@@ -564,7 +578,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     : null
   // "عايز" sozinho não informa o que deseja; nem um julgamento do modelo completa o pedido.
   const arzIncompleto = f.lang === 'arz' && /^(?:عايز|عايزه|عاوز|عاوزه)$/.test(normalizar(f.lang, entrada))
-  const venda = abrir || arzIncompleto || (exigePedido && (!r.entendeu || !pedido || pedido.item !== r.item))
+  const venda = abrir || (instanciaTarefa && modoTarefa !== 'reencontro') || arzIncompleto || (exigePedido && (!r.entendeu || !pedido || pedido.item !== r.item))
     ? null : validarAcao(f, r, itensDaVenda, ped.dinheiro)
 
   // Conversa: turnos com intervalo < 30 min fazem parte da mesma; abrir sempre começa outra.
@@ -603,22 +617,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     const modoEfetivo = modoTarefa ?? 'execucao'
     const aparteTurno = r.ensino.length ? r.ensino : avaliacaoTarefa?.aparte
     if (modoEfetivo === 'execucao' || modoEfetivo === 'fechamento') {
-      if (semNotarTarefa) {
-        resultadoTarefa = {
-          id: instanciaTarefa.id,
-          modo: modoEfetivo,
-          fase: semNotarTarefa.estado.fase,
-          etapa: semNotarTarefa.estado.execucao.etapa,
-          ...(semNotarTarefa.estado.fechamentoEtapa ? { fechamentoEtapa: semNotarTarefa.estado.fechamentoEtapa } : {}),
-          evento: 'sem_notar',
-          concluiu: true,
-          qualidade: 'semNotar',
-          premio: semNotarTarefa.premio,
-          ...(aparteTurno?.length ? { aparte: aparteTurno } : {}),
-          assistido: false,
-          progresso: semNotarTarefa.progresso,
-        }
-      } else if (avaliacaoTarefa) {
+      if (avaliacaoTarefa) {
         const modoRes: ResultadoTarefaTurno['modo'] = modoEfetivo === 'fechamento'
           || avaliacaoTarefa.evento === 'pos_problema_continuacao'
           || avaliacaoTarefa.evento === 'fechamento_concluido'
@@ -640,6 +639,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
           ...(aparteTurno?.length ? { aparte: aparteTurno } : {}),
           assistido: avaliacaoTarefa.assistido,
           escolhas: avaliacaoTarefa.escolhas,
+          falaNpc: avaliacaoTarefa.falaNpc,
           progresso: avaliacaoTarefa.progresso,
         }
       } else {
@@ -667,6 +667,9 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
           reencontro: reencontroInfo.agendado,
           progresso: progressoTarefaBase,
         }
+      } else if (!r.entendeu || /^(?:[?.]+|hmm+|uh+|eh+|não entendi|nao entendi|ajuda|socorro)$/i.test(entrada)) {
+        resultadoTarefa = { id: instanciaTarefa.id, modo: 'reencontro', fase: 'reencontro',
+          assistido: true, reencontro: reencontroInfo.agendado, progresso: progressoTarefaBase }
       } else if (reencontroInfo.agendado) {
         const cons = consumirReencontro(progressoTarefaBase, reencontroInfo.agendado.id, { agora: deps.agora })
         resultadoTarefa = {

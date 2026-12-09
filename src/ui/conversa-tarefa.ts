@@ -211,7 +211,7 @@ export function renderFaseFazerHtml(o: {
   if (etapa === 'variacao' && t.variacao) {
     const v = t.variacao
     const eixo = ROTULO_VARIACAO[v.tipo ?? 'outro']
-    const escolhas = (o.escolhasVariacao?.length ? o.escolhasVariacao : v.escolhasGuiadas?.length ? v.escolhasGuiadas : v.respostasValidas.slice(0, 2)).slice(0, 3)
+    const escolhas = !estado?.oferecendoEscolha ? [] : (o.escolhasVariacao?.length ? o.escolhasVariacao : v.escolhasGuiadas?.length ? v.escolhasGuiadas : v.respostasValidas.slice(0, 2)).slice(0, 3)
     return `<div class="cl-tarefa-card cl-tarefa-compacto" data-tarefa-fase="fazer" data-tarefa-id="${esc(t.id)}" data-tarefa-etapa="variacao" data-tarefa-subetapa="variacao">
       <div class="cl-tarefa-topo">
         <span class="cl-tarefa-selo">Fase 3 · Fazer de verdade</span>
@@ -268,7 +268,7 @@ export function renderFaseConversaPosProblemaHtml(o: {
   const { instancia: t, dica, camadas } = o
   const pos = t.conversaPosProblema
   if (!pos) return ''
-  const escolhas = (pos.escolhasGuiadas ?? []).slice(0, 3)
+  const escolhas = o.estado.oferecendoEscolha ? (pos.escolhasGuiadas ?? []).slice(0, 3) : []
   return `<div class="cl-tarefa-card cl-tarefa-pos-problema" data-tarefa-fase="fechamento" data-tarefa-subetapa="conversa_pos_problema" data-tarefa-id="${esc(t.id)}">
     <div class="cl-tarefa-topo">
       <span class="cl-tarefa-selo">Fase 4 · Conversa de fechamento</span>
@@ -277,7 +277,7 @@ export function renderFaseConversaPosProblemaHtml(o: {
     <div class="cl-tarefa-pos-box">
       ${pos.situacaoPt ? `<p class="cl-tarefa-situacao">${esc(pos.situacaoPt)}</p>` : ''}
       ${pos.abertura.orig ? `<p class="cl-tarefa-fala">${renderFalaSimples(pos.abertura, t.lang, camadas)}</p>` : ''}
-      ${pos.expressoesAlvo?.length ? `<div class="cl-tarefa-alvos" aria-label="Expressões recém-ensinadas">
+      ${o.estado.oferecendoEscolha && pos.expressoesAlvo?.length ? `<div class="cl-tarefa-alvos" aria-label="Expressões recém-ensinadas">
         <span class="cl-tarefa-sub">Expressões para retomar:</span>
         <div class="cl-tarefa-alvo-lista">${pos.expressoesAlvo.map(ex => `<span class="cl-tarefa-alvo-chip" lang="${esc(t.lang)}"${rtlAttr(t.lang)}>${esc(ex)}</span>`).join('')}</div>
       </div>` : ''}

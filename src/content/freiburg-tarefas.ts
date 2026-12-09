@@ -82,6 +82,7 @@ export interface InstanciaTarefaFreiburg {
   /** Reclamações de troco que contam, em alemão A1. */
   alternativasValidas: Fala[]
   fazer: { npc: string; fala: Fala }
+  falasObstaculo: { abertura: Fala; respostaPreco: Fala; reformulaPedido: Fala; reformulaTroco: Fala }
   premios: Record<QualidadeTarefa, PremioTarefa>
   reencontro: ReencontroTarefa[]
 }
@@ -177,6 +178,12 @@ export const FREIBURG_PADARIA_TROCO_A1: InstanciaTarefaFreiburg = {
   fazer: {
     npc: 'hug',
     fala: f('Bitte schön! Und 0,20 € zurück.', 'Aqui está! E 0,20 € de troco.'),
+  },
+  falasObstaculo: {
+    abertura: f('Guten Tag! Was möchten Sie?', 'Bom dia! O que deseja?'),
+    respostaPreco: f('Das macht 4,40 €.', 'São 4,40 €.'),
+    reformulaPedido: f('Zwei Brezeln und einen Nusszopf?', 'Dois pretzels e um pão de nozes?'),
+    reformulaTroco: f('Stimmt das?', 'Está certo?'),
   },
   premios: {
     sozinho: {

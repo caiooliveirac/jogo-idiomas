@@ -5,6 +5,7 @@ import { ELOS } from './elos.ts'
 import { RELOGIO_FLAGS } from './relogio.ts'
 import { revEscritas, revSemPalavra } from './rev.ts'
 import { clipId } from './clip.ts'
+import { falasMentorTarefas } from './conversa/tarefa-estado.ts'
 import type { OrderDef } from './encomendas.ts'
 import { validateInteriorDef } from './interiores.ts'
 import { ancora, isBlocked, type MapData } from './map.ts'
@@ -195,6 +196,7 @@ function collectCityAudioLines(city: CityContent): Map<string, Line> {
       }
     }
   }
+  for (const { line } of falasMentorTarefas(city)) add(line)
   return seen
 }
 

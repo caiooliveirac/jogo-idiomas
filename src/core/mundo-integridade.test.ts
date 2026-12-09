@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { clipId } from './clip.ts'
+import { falasMentorTarefas } from './conversa/tarefa-estado.ts'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
@@ -150,7 +151,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
           expect(manifest.clips.find(x => x.id === id)).toMatchObject({ city: c.id, lang: c.lang, file: `${id}.mp3` })
         }
       }
-      for (const line of c.aoPassar ?? []) {
+      for (const line of [...(c.aoPassar ?? []), ...falasMentorTarefas(c).map(e => e.line)]) {
         const id = clipId(line)
         expected.add(id)
         expect(manifest.clips.find(x => x.id === id)).toMatchObject({ city: c.id, lang: c.lang, file: `${id}.mp3` })

@@ -4,11 +4,11 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel, temTomPinyin } from './escrita.ts'
 import {
   avaliarTurnoTarefa,
-  concluirSemNotar,
   falaDeItem,
   progressoTarefasVazio,
   reencontroAtivoParaNpc,
   selecionarAparteTarefa,
+  temPalavraErrado,
   type AvaliacaoTurnoTarefa,
   type InstanciaTarefa,
   type ProgressoTarefas,
@@ -100,14 +100,14 @@ function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNp
     if (t.abrir || !entradaLimpa) {
       const saud = sorteio(e.memoria.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)
       return base({
-        fala: saud ? [saud, re.fala] : [re.fala],
+        fala: saud && !temPalavraErrado(saud) ? [saud, re.fala] : [re.fala],
         ensino: ensinoRe,
         sentido: 'reencontro de tarefa',
         assunto: inst.titulo,
         sugestoes: sugRe,
       })
     }
-    if (/^(?:\?+|\.{2,}|não entendi|nao entendi)$/i.test(entradaLimpa)) {
+    if (/^(?:[?.]+|hmm+|uh+|eh+|não entendi|nao entendi|ajuda|socorro)$/i.test(entradaLimpa)) {
       return base({
         fala: [re.fala],
         entendeu: false,
@@ -117,8 +117,9 @@ function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNp
         sugestoes: sugRe,
       })
     }
+    const resposta = re.respostaLocal ?? sorteio(L.outro, e.turno)
     return base({
-      fala: [re.respostaLocal ?? sorteio(L.outro, e.turno)],
+      fala: [resposta && !temPalavraErrado(resposta) ? resposta : re.fala],
       ensino: ensinoRe,
       sentido: 'respondeu ao reencontro',
       assunto: inst.titulo,
@@ -155,30 +156,26 @@ function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNp
         acao: 'nenhuma',
       })
     }
+    if (estadoAtual?.execucao.etapa === 'troco') {
+      return base({
+        fala: [inst.falasObstaculo.entregaTrocoErrado], ensino: selecionarAparteTarefa(inst, 'troco'),
+        sentido: 'conferência do troco', assunto: inst.titulo, sugestoes: sugTroco,
+      })
+    }
     return base({
-      fala: [inst.falasObstaculo.abertura],
+      fala: [inst.falasObstaculo.abertura.orig ? inst.falasObstaculo.abertura : sorteio(L.saudacao, e.turno)],
       ensino: selecionarAparteTarefa(inst, 'pedido'),
       sentido: 'abertura da tarefa',
       assunto: inst.titulo,
       sugestoes: sugPedido,
     })
   }
-  if (t.semNotar) {
-    const res = concluirSemNotar(t.progresso ?? progressoTarefasVazio(), inst)
-    return base({
-      fala: [res.falaComentario],
-      ensino: selecionarAparteTarefa(inst, 'fechamento'),
-      sentido: 'encerrou sem notar o troco',
-      assunto: inst.titulo,
-      sugestoes: fallbackSug,
-    })
-  }
-
   const av = t.avaliacao ?? avaliarTurnoTarefa(t.progresso ?? progressoTarefasVazio(), inst, {
     entrada: e.entrada,
     apontou: t.apontou,
     usouEscolha: t.usouEscolha,
     usouAjuda: t.usouAjuda,
+    aceitarTroco: t.semNotar,
     encerrarFechamento: t.encerrarFechamento,
     sugestoesMostradas: t.sugestoesMostradas,
     itens: e.itens,
@@ -269,6 +266,13 @@ function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNp
       sentido: 'perguntou o preço',
       assunto: inst.titulo,
       sugestoes: av.estado.execucao.pedidoFeito ? sugTroco : sugPedido,
+    })
+  }
+  if (av.evento === 'sem_notar') {
+    return base({
+      fala: [av.falaNpc], ensino: av.aparte ?? [],
+      sentido: 'aceitou o troco sem conferir', assunto: inst.titulo,
+      sugestoes: av.concluiu ? fallbackSug : sugPos,
     })
   }
   if (av.evento === 'troco_corrigido') {

@@ -1,3 +1,4 @@
+import { tarefasDaCidade } from '../src/core/conversa/tarefa-estado.ts'
 // Serviço da conversa livre: `node /var/www/jogo/conversa/atual/conversa.mjs` (systemd jogo-conversa, 127.0.0.1:4181).
 // Configuração por env (ver deploy/jogo-conversa.service): chaves em /etc/jogo-idiomas/conversa.env (nunca saem do servidor).
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
@@ -96,7 +97,7 @@ const app = criarApp({
   armazem: criarArmazem(DADOS),
   access,
   // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (as mesmas que o jogo monta).
-  mundo: { fichas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, fichasDaCidade(c.content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs)])), percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
+  mundo: { fichas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, fichasDaCidade(c.content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs)])), tarefas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, tarefasDaCidade(c.content)])), percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
   agora: Date.now,
   info: {
     modelo,

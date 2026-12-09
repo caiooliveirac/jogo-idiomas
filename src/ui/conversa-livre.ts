@@ -12,7 +12,7 @@ import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '..
 import { acharItens } from '../core/conversa/motor.ts'
 import { entradaDeSugestao, processarTurno } from '../core/conversa/turno.ts'
 import {
-  avaliarConversaPosProblema, avaliarTurnoFazer, iniciarTarefa, marcarApontarTarefa, marcarReencontroCumprido,
+  prepararPedidoTarefa, avaliarConversaPosProblema, avaliarTurnoFazer, iniciarTarefa, marcarApontarTarefa, marcarReencontroCumprido,
   reencontroPendenteParaNpc, registrarMentorVisto, tarefaParaNpc,
   type AparteProfessor, type ConclusaoTarefa, type InstanciaTarefa, type ProgressoTarefas,
   type ResultadoConclusaoTarefa, type RotaId, type TarefaTurno,
@@ -284,7 +284,7 @@ export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?
 
 /** Transporte real da tela, separado do DOM para o teste HTTP ponta a ponta. */
 export function criarTransporteTurno(
-  d: Pick<DepsConversaLivre, 'conta' | 'fichas' | 'percurso' | 'itens'>,
+  d: Pick<DepsConversaLivre, 'conta' | 'fichas' | 'percurso' | 'itens' | 'tarefas'>,
   f: typeof fetch,
   opts: { apiBase?: string; semRede?: () => boolean } = {},
 ) {
@@ -326,9 +326,7 @@ export function criarTransporteTurno(
     // se juntam à conta na próxima conexão.
     conta.inicioTurnoLocal()
     try {
-      const pedLocal: PedidoTurno = ped.tarefa && 'modo' in ped.tarefa
-        ? (ped as PedidoTurno)
-        : { ...ped, tarefa: undefined }
+      const pedLocal = prepararPedidoTarefa(ped, d.tarefas?.instancias() ?? [])
       const res = await processarTurno(conta.partida(), pedLocal, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
       conta.enfileirar(res.evidencias)
       conta.salvar()
@@ -478,6 +476,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const cadEl = raiz.querySelector('.cl-caderno') as HTMLElement
     let sugestoes: Fala[] = []
     let sugestoesVistasNoTurno = false
+    let ensinoTarefaExposto: Fala[] = []
     let subpainel: SubpainelConversa = 'nenhum'
     let expandida = false
     let ocupado = false
@@ -584,7 +583,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     }
 
     const atualizarChips = () => {
+      const papel = d.tarefas && tarefaParaNpc(d.tarefas.instancias(), d.tarefas.progresso(), ficha.id)
+      const emTarefa = papel?.papel === 'obstaculo' && !papel.estado?.premioAplicado
       const mostrarA1 = subpainel === 'nenhum' && d.nivel() === 'A1' && sugestoes.length > 0
+        && (!emTarefa || papel.estado?.oferecendoEscolha)
       if (!mostrarA1) {
         chipsEl.hidden = true
         chipsEl.innerHTML = ''
@@ -813,7 +815,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         ...(subetapa ? { subetapa } : {}),
         papel,
         ...(estado?.rotaUsada ? { rota: estado.rotaUsada } : {}),
-        ...(estado?.apontou ? { apontou: true } : {}),
+        ...(estado && papel === 'obstaculo' ? { estado, etapaFazer: estado.etapaFazer, fechamentoEtapa: estado.fechamentoEtapa } : {}),
+        ...(estado?.apontou && estado.etapaFazer === 'pedido' ? { apontou: true } : {}),
         objetivo: inst.objetivoObservavel,
         expressoes: inst.expressoes.map(e => e.fala.orig).slice(0, 10),
         ...(emVariacao && inst.variacao ? {
@@ -850,6 +853,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       av: ReturnType<typeof avaliarTurnoFazer>,
       bloco?: HTMLElement,
       ensinosJaMostrados?: readonly (Fala & { nota?: string })[],
+      falasJaMostradas: readonly Fala[] = [],
     ) => {
       const destino = bloco ?? falas
       const lex = d.lexicon?.length ? d.lexicon : undefined
@@ -857,7 +861,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         d.tarefas?.concluir(av.conclusao)
         fechamentoRecenteId = inst.id
         dicaFazer = ''
-        if (av.falaNpc) {
+        if (av.falaNpc && !falasJaMostradas.some(f => f.orig === av.falaNpc?.orig)) {
           const p = document.createElement('p')
           p.className = 'cl-balao'
           p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
@@ -874,7 +878,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       }
       if (av.status === 'variacao' || av.status === 'troco' || av.status === 'conversa_pos_problema') {
         dicaFazer = av.dica ?? ''
-        if (av.falaNpc) {
+        if (av.falaNpc && !falasJaMostradas.some(f => f.orig === av.falaNpc?.orig)) {
           const p = document.createElement('p')
           p.className = 'cl-balao'
           p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
@@ -884,6 +888,12 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         falas.scrollTop = falas.scrollHeight
         desenharTarefa()
         return
+      }
+      if (av.falaNpc && !falasJaMostradas.some(f => f.orig === av.falaNpc?.orig)) {
+        const p = document.createElement('p')
+        p.className = 'cl-balao'
+        p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
+        destino.append(p)
       }
       if (av.dica) {
         dicaFazer = av.dica
@@ -918,7 +928,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         const reenc = reencontroPendenteParaNpc(prog, ficha.cidade, ficha.id)
         const papelAtivo = tarefaParaNpc(insts, prog, ficha.id)
         if (reenc && (!papelAtivo || papelAtivo.papel === 'comenta' || papelAtivo.estado?.premioAplicado)) {
-          html = renderFaseReencontroHtml({ reencontro: reenc, camadas: cTarefa, cumprido: reencontroCumpridoNesta })
+          // O mesmo morador pode conferir o troco na volta e trazer um reencontro.
+          // Não esconda a consequência do pedido atrás da nova oportunidade.
+          html = (papelAtivo?.papel === 'comenta'
+            ? renderComentarioSemNotarHtml({ instancia: papelAtivo.instancia, camadas: cTarefa })
+            : '') + renderFaseReencontroHtml({ reencontro: reenc, camadas: cTarefa, cumprido: reencontroCumpridoNesta })
         } else if (papelAtivo) {
           instAtiva = papelAtivo.instancia
           const { instancia: inst, papel, estado } = papelAtivo
@@ -1095,6 +1109,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.append(bloco)
       falas.scrollTop = falas.scrollHeight
       if ((opts.falarAgora ?? true) && camadas.orig) ouvir(r, rp.fala.map((_, i) => i), opts.enviadoEm)
+      ensinoTarefaExposto = r.tarefa?.modo === 'execucao' || r.tarefa?.modo === 'fechamento' ? ensinosTurno : []
       sugestoes = rp.sugestoes
       sugestoesVistasNoTurno = false
       if (rp.fala.length) {
@@ -1132,6 +1147,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
                 av = avaliarConversaPosProblema(papel.instancia, est, {
                   entrada: entradaLimpa,
                   assistida: opts.porSugestao,
+                  resultadoMotor: r.tarefa,
                   itensReconhecidos,
                   canal: opts.falado ? 'fala' : 'escrita',
                   npcNome: ficha.nome,
@@ -1141,19 +1157,19 @@ export function criarConversaLivre(d: DepsConversaLivre) {
                   entrada: entradaLimpa,
                   itensReconhecidos,
                   assistida: opts.porSugestao,
-                  apontou: est.apontou,
+                  resultadoMotor: r.tarefa,
+                  apontou: est.etapaFazer === 'pedido' && est.apontou,
                   usouEscolhaVariacao: opts.escolhaVariacao,
-                  resolveu: rp.resolveu,
                   canal: opts.falado ? 'fala' : 'escrita',
                   npcNome: ficha.nome,
                 })
               }
               est.atualizadaEm = Date.now()
             })
-            if (av) concluirEtapaTarefa(papel.instancia, av, bloco, ensinosTurno)
+            if (av) concluirEtapaTarefa(papel.instancia, av, bloco, ensinosTurno, rp.fala)
           } else {
             const reenc = reencontroPendenteParaNpc(progAntes, ficha.cidade, ficha.id)
-            if (reenc) {
+            if (reenc && r.tarefa?.evento === 'reencontro_consumido') {
               reencontroCumpridoNesta = true
               d.tarefas.atualizar(p => { marcarReencontroCumprido(p, reenc.tarefaId, ficha.id, Date.now()) })
               desenharTarefa()
@@ -1163,6 +1179,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           desenharTarefa()
         }
       }
+      if (subpainel === 'ajuda') definirSubpainel('nenhum')
+      else atualizarChips()
       const emPosProblema = Boolean(
         d.tarefas && tarefaParaNpc(d.tarefas.instancias(), d.tarefas.progresso(), ficha.id)?.estado?.subetapa === 'conversa_pos_problema',
       )
@@ -1176,7 +1194,16 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     // Modalidade real do turno: a frase que o 🎤 transcreveu foi falada; a digitada, escrita.
     let veioDaVoz = false
     /** Sugestões que o jogador tem à vista agora (chips de A1 ou 💡): copiá-las é apoio, nunca domínio. */
-    const mostradasAgora = (): Fala[] => (sugestoesVistasNoTurno ? sugestoes.slice(0, 3) : [])
+    const mostradasAgora = (): Fala[] => {
+      const papel = d.tarefas && tarefaParaNpc(d.tarefas.instancias(), d.tarefas.progresso(), ficha.id)
+      const estado = papel && papel.estado
+      const inst = papel && papel.instancia
+      const guiadas = estado?.oferecendoEscolha && inst
+        ? estado.etapaFazer === 'variacao' ? inst.variacao?.escolhasGuiadas ?? inst.variacao?.respostasValidas ?? []
+          : estado.fechamentoEtapa === 'conversa' ? inst.conversaPosProblema?.escolhasGuiadas ?? [] : []
+        : []
+      return unirSugestoes(sugestoesVistasNoTurno ? sugestoes.slice(0, 3) : [], [...guiadas, ...ensinoTarefaExposto])
+    }
     const unirSugestoes = (a: readonly Fala[], b: readonly Fala[]): Fala[] => [...a, ...b.filter(x => !a.some(y => y.orig === x.orig))]
     let ultimoPorSugestaoVoz = false
     /**
@@ -1444,7 +1471,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       status.textContent = '…'
       historico.push({ quem: 'jogador', texto: t })
       try {
-        const x = await turnoCompleto(pedido(t, falado, concl, sugMostradas), acTela.signal, true)
+        const ped = pedido(t, falado, concl, sugMostradas)
+        if (ped.tarefa && opts.escolhaVariacao) ped.tarefa.usouEscolha = true
+        const x = await turnoCompleto(ped, acTela.signal, true)
         if (x && aberta && el === raiz) mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao, escolhaVariacao: opts.escolhaVariacao })
       } finally { ocupado = false }
     }

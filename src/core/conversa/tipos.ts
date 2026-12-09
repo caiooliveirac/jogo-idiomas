@@ -1,3 +1,4 @@
+import type { EstadoTarefaSalvo } from './tarefa-estado.ts'
 // Conversa livre com moradores (07/12, pedido do Caio): tipos compartilhados por jogo, servidor e testes.
 // O modelo escreve as falas; o motor (motor.ts) decide evidência, itens, memória e avanço de percurso.
 import type { EvidenciaCurriculo, ItemCurriculo } from '../curriculo.ts'
@@ -420,6 +421,8 @@ export interface PedidoTarefaTurno {
   instancia?: InstanciaTarefa
   /** Estado/progresso das tarefas para avaliação determinística no turno. */
   progresso?: ProgressoTarefas
+  /** Estado compacto do save; instância e falas vêm do catálogo confiável. */
+  estado?: EstadoTarefaSalvo
   /** Gesto de apontar usado na rota mínima. */
   apontou?: boolean
   /** O jogador selecionou uma escolha guiada. */
@@ -505,6 +508,7 @@ export interface ResultadoTarefaTurno {
   aparte?: (Fala & { nota: string })[]
   assistido: boolean
   escolhas?: OpcaoEscolhaTarefa[]
+  falaNpc?: Fala
   reencontro?: ReencontroAgendado | null
   progresso?: ProgressoTarefas
 }

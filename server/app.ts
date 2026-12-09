@@ -12,7 +12,7 @@ import {
   type EventoAjuda, type FiltroAjudas, type MemoriaAjudas, type TurnoElegivel,
 } from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, registrarEscutaTurno } from '../src/core/conversa/turno.ts'
-import { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
+import { sanitizarTarefaTurno, prepararPedidoTarefa, type InstanciaTarefa } from '../src/core/conversa/tarefa-estado.ts'
 export { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
 import type { AjudasDoTurno, Fala, Ficha, Percurso } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
@@ -38,7 +38,7 @@ import {
   type TurnoGuardadoServidor,
 } from './voz-compat.ts'
 
-export interface Mundo { fichas: Record<string, Record<string, Ficha>>; percursos: Record<string, Percurso>; itens: Record<string, readonly ItemCurriculo[]> }
+export interface Mundo { fichas: Record<string, Record<string, Ficha>>; percursos: Record<string, Percurso>; itens: Record<string, readonly ItemCurriculo[]>; tarefas?: Record<string, readonly InstanciaTarefa[]> }
 
 export interface DepsApp {
   armazem: Armazem
@@ -1013,10 +1013,7 @@ export function criarApp(d: DepsApp) {
 
         const modeloComSinal: ModeloComSinal = (c, opts) => {
           const sig = c.signal ?? opts?.signal ?? ac.signal
-          const contexto = ped.tarefa && !('tarefa' in c.contexto)
-            ? ({ ...c.contexto, tarefa: ped.tarefa } as unknown as typeof c.contexto)
-            : c.contexto
-          return d.modelo({ ...c, contexto, signal: sig }, { signal: sig })
+          return d.modelo({ ...c, signal: sig }, { signal: sig })
         }
 
         const resultado = await d.armazem.alterar(sessao.conta, async c => {
@@ -1025,7 +1022,7 @@ export function criarApp(d: DepsApp) {
           if (anterior && (!anterior.validadoServidor || anterior.cidade !== ped.cidade || anterior.npc !== ped.npc)) {
             throw new ErroHttp(409, 'turno incompatível')
           }
-          const pedMotor = ped.tarefa && 'modo' in ped.tarefa ? ped : { ...ped, tarefa: undefined }
+          const pedMotor = prepararPedidoTarefa(ped, d.mundo.tarefas?.[ped.cidade] ?? [])
           const r = await processarTurno(c.partida, pedMotor as Parameters<typeof processarTurno>[1], { fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora, modelo: modeloComSinal })
           if (ac.signal.aborted) throw new ErroAbortado()
           const salvo = c.partida.turnos[ped.turno] as TurnoGuardadoServidor

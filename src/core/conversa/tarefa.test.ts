@@ -616,7 +616,7 @@ describe('ciclo completo das 5 fases (fixture neutra, sem modelo)', () => {
     // 3 rotas (completa, curta, mínima com apontar + palavra curta) + reclamação de troco
     for (const caso of [
       { rota: 'completa' as const, entrada: inst.rotas.completa.fala.orig, apontou: false, qualidade: 'sozinho' as const },
-      { rota: 'curta' as const, entrada: inst.rotas.curta.fala.orig, apontou: false, qualidade: 'sozinho' as const },
+      { rota: 'curta' as const, entrada: inst.rotas.curta.fala.orig, apontou: false, qualidade: 'comAjuda' as const },
       { rota: 'minima' as const, entrada: 'Due', apontou: true, qualidade: 'comAjuda' as const },
     ]) {
       const avPed = avaliarTurnoTarefa(baseProg, inst, { entrada: caso.entrada, apontou: caso.apontou, itens: CURRICULO_NEUTRO })
@@ -739,6 +739,7 @@ describe('ciclo completo das 5 fases (fixture neutra, sem modelo)', () => {
   it('Fase 5 (Reencontro): dispara nas próximas 3 missões com outros moradores (local e turno.ts)', async () => {
     const inst = criarInstanciaNeutra('A1')
     let prog = avancarParaExecucao(iniciarGancho(progressoTarefasVazio(), inst, { agora: 1 }).progresso, inst, { agora: 2 }).progresso
+    prog = avaliarTurnoTarefa(prog, inst, { entrada: inst.rotas.completa.fala.orig, agora: 3 }).progresso
     prog = concluirSemNotar(prog, inst, { agora: 3 }).progresso
     prog = gerarFechamentoTarefa(prog, inst, { agora: 4 }).progresso
     const ag = agendarReencontros(prog, inst, { agora: 5 })
@@ -803,7 +804,7 @@ describe('ciclo completo das 5 fases (fixture neutra, sem modelo)', () => {
 
 describe('prompt comum: postura A1/A2/B1, nova REGRAS_VERSAO e bloco c.tarefa', () => {
   it('REGRAS_VERSAO atualizada e regrasComuns trazem postura A1/A2/B1, dois canais (#819) e regra de nunca dizer "errado"', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.17')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.18')
     expect(REGRAS_VERSAO).toMatch(/^conversa-\d{4}\.\d{2}\.\d{2}/)
     expect(REGRAS_VERSAO > 'conversa-2026.12.15').toBe(true)
     const regras = regrasComuns('it')
@@ -1458,6 +1459,45 @@ describe('extensões T-20 (#942): variação, pós-problema no fechamento e apar
       },
       m: { modelo: 'mock', latenciaMs: 1, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' as const },
     })
+    // Uma resposta do modelo otimista não resolve a tarefa por conta própria.
+    const mundoTarefa = { fichas: { ...FICHAS_NEUTRAS, padeiro: fichaProf }, percurso: PERCURSO_NEUTRO, itens: CURRICULO_NEUTRO, agora: 9000, tarefas: [inst], modelo: async () => null }
+    const modeloFalsoAcerto = async () => {
+      const resp = await modeloApressado()
+      return { ...resp, r: { ...resp.r, fala: [fala('No!', 'Errado!')], resolveu: [...inst.can], acao: 'oferecer_item' as const } }
+    }
+    const aberturaOnline = await processarTurno(
+      partidaVazia(),
+      pedBase({ turno: 't-abertura-falsa', entrada: '', tarefa: { id: inst.id, modo: 'execucao', progresso: prog0 } }),
+      { ...mundoTarefa, modelo: modeloFalsoAcerto },
+    )
+    expect(aberturaOnline.resposta.fala[0].orig).toBe(inst.falasObstaculo.abertura.orig)
+    expect(aberturaOnline.resposta.acao).toBe('nenhuma')
+    const falso = await processarTurno(
+      partidaVazia(),
+      pedBase({ turno: 't-falso-acerto', entrada: 'troco', tarefa: { id: inst.id, modo: 'execucao', progresso: prog0 } }),
+      { ...mundoTarefa, modelo: modeloFalsoAcerto },
+    )
+    expect(falso.resposta.acao).toBe('nenhuma')
+    expect(falso.resposta.resolveu).toEqual([])
+    expect(falso.tarefa).toMatchObject({ etapa: 'pedido', concluiu: false })
+    expect(falso.tarefa?.evento).toMatch(/^hesitacao/)
+    expect(falso.tarefa?.premio).toBeUndefined()
+
+    // Aceitar o troco só depois da compra também respeita a conversa pós-problema.
+    const pedido = avaliarTurnoTarefa(prog0, inst, { entrada: inst.rotas.completa.fala.orig }).progresso
+    const aceitou = await processarTurno(
+      partidaVazia(),
+      pedBase({ turno: 't-sem-notar-pos', entrada: '', tarefa: { id: inst.id, modo: 'execucao', progresso: pedido, semNotar: true } }),
+      mundoTarefa,
+    )
+    expect(aceitou.tarefa).toMatchObject({ evento: 'sem_notar', concluiu: false, fechamentoEtapa: 'conversa', qualidade: 'semNotar' })
+    const terminou = await processarTurno(
+      partidaVazia(),
+      pedBase({ turno: 't-encerrar-pos', entrada: '', tarefa: { id: inst.id, modo: 'fechamento', progresso: aceitou.tarefa!.progresso, encerrarFechamento: true } }),
+      mundoTarefa,
+    )
+    expect(terminou.tarefa).toMatchObject({ evento: 'fechamento_concluido', concluiu: true, qualidade: 'semNotar' })
+
     const resOnline = await processarTurno(
       partidaVazia(),
       pedBase({ turno: 't-online-pos', entrada: 'Vorrei tre pani, per favore.', tarefa: { id: inst.id, modo: 'execucao', progresso: progVar } }),

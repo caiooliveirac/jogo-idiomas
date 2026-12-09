@@ -7,7 +7,7 @@ import { dueWords, review, saveWord } from '../vocab.ts'
 import type { Evidencia, ResultadoTurno } from './tipos.ts'
 import { langDe } from './livro.ts'
 import {
-  normalizarProgressoTarefas, progressoTarefasVazio,
+  avancarJanelaReencontros, normalizarProgressoTarefas, progressoTarefasVazio,
   type ConclusaoTarefa, type ResultadoConclusaoTarefa,
 } from './tarefa-estado.ts'
 export type { ConclusaoTarefa, ResultadoConclusaoTarefa } from './tarefa-estado.ts'
@@ -93,7 +93,7 @@ export function aplicarVenda(g: Game, r: ResultadoTurno, npcNome: string) {
  * 3) grava no `vocab.ts` (sem SRS paralelo) todas as expressões usadas e faltantes do fechamento;
  * 4) atualiza `g.state.tarefas` e agenda os reencontros (Fase 5) para as próximas 3 missões.
  */
-export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agora: number): ResultadoConclusaoTarefa {
+export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agora: number, opts: { contarMissao?: boolean } = {}): ResultadoConclusaoTarefa {
   const s = g.state
   const progresso = s.tarefas ? normalizarProgressoTarefas(s.tarefas) : progressoTarefasVazio()
   s.tarefas = progresso
@@ -221,9 +221,7 @@ export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agor
   }
 
   // 4) Atualizar ProgressoTarefas + janela de 3 missões dos reencontros (Fase 5)
-  progresso.reencontros = progresso.reencontros
-    .map(r => (r.tarefaId !== conclusao.tarefaId && !r.cumprido ? { ...r, missoesRestantes: Math.max(0, r.missoesRestantes - 1) } : r))
-    .filter(r => r.cumprido || r.missoesRestantes > 0)
+  if (opts.contarMissao !== false) avancarJanelaReencontros(progresso, agora)
 
   const novosReencontros = (conclusao.reencontros ?? []).map(r => ({
     tarefaId: conclusao.tarefaId,
@@ -240,7 +238,6 @@ export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agor
       progresso.reencontros.push(nr)
     }
   }
-  progresso.missoesConcluidas++
   progresso.porId[conclusao.tarefaId] = {
     ...(existente ?? { id: conclusao.tarefaId, cidade, lang, iniciadaEm: agora }),
     id: conclusao.tarefaId,
