@@ -1,4 +1,4 @@
-// Conversa livre em Dublin (#683): seis fichas, motor local em inglês (sem API), venda com o preço da tabela canônica
+// Conversa livre em Dublin (#683): sete fichas, motor local em inglês (sem API), venda com o preço da tabela canônica
 // da missão #674 e evidência `en.*`, recusa de venda em quem não vende, encontros simétricos e percurso A1 → A2 → B1.
 // Sem navegador. O currículo de inglês (src/content/curriculo/en.ts) é da parte t1: quando ele existe, os testes usam
 // os itens reais (e cobram que todo id citado exista lá); enquanto não existe, usam o mínimo abaixo, o mesmo contrato.
@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { ItemCurriculo } from '../curriculo.ts'
 import { AOIFE, FICHAS_DUBLIN, PERCURSO_EN, UNIDADES_EN } from '../../content/conversa/dublin.ts'
+import { PAUTA_MALA } from '../../content/dublin-pauta-mala.ts'
+import { ARCO_MALA } from '../../content/dublin-arco-mala.ts'
 import { LEX_DUBLIN } from '../../content/dublin-lexico.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { acharItens, memoriaVazia } from './motor.ts'
@@ -69,8 +71,8 @@ function idsCitados(): string[] {
 }
 
 describe('Dublin: fichas canônicas', () => {
-  it('exatamente 6 moradores (meta conversa: 6), todos dublin/en, cadências 2/2/2', () => {
-    expect(Object.keys(F).sort()).toEqual(['aoife', 'ciaran', 'maeve', 'niamh', 'orla', 'seamus'])
+  it('exatamente 7 moradores, todos dublin/en, cadências 2/3/2', () => {
+    expect(Object.keys(F).sort()).toEqual(['aoife', 'ciaran', 'eoin', 'maeve', 'niamh', 'orla', 'seamus'])
     const cad: Record<string, number> = {}
     for (const [id, f] of Object.entries(F)) {
       expect(f).toMatchObject({ id, cidade: 'dublin', lang: 'en' })
@@ -89,13 +91,13 @@ describe('Dublin: fichas canônicas', () => {
       }
       expect(f.oportunidades?.length, id).toBeGreaterThan(0)
     }
-    expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
+    expect(cad).toEqual({ contador: 2, lacônico: 3, perguntador: 2 })
   })
 
   it('preços da tabela canônica (centavos) e quem não vende', () => {
     const tabela = Object.fromEntries(Object.values(F).map(f => [f.id, (f.oferece ?? []).map(o => [o.item, o.preco])]))
     expect(tabela).toEqual({
-      ciaran: [], maeve: [],
+      ciaran: [], maeve: [], eoin: [],
       aoife: [['dublin-tea', 250], ['dublin-irish-stew', 850]],
       niamh: [['dublin-soda-bread', 300], ['dublin-stew-veg', 450]],
       orla: [['dublin-postcard', 200], ['dublin-vintage-map', 500]],
@@ -118,7 +120,7 @@ describe('Dublin: fichas canônicas', () => {
     for (const f of Object.values(F)) for (const x of Object.values(f.local).flat()) expect(parecePortuguesBr(x.orig, 'en'), x.orig).toBe(false)
   })
 
-  it('encontros simétricos, só entre os 6, e cada morador cita os outros nas relações', () => {
+  it('encontros simétricos, só entre os 7, e cada morador cita os outros nas relações', () => {
     for (const f of Object.values(F)) for (const e of f.encontros) {
       expect(F[e.com], `${f.id} → ${e.com}`).toBeDefined()
       expect(F[e.com].encontros, `${e.com} ↔ ${f.id}`).toContainEqual({ com: f.id, hora: e.hora })
@@ -142,14 +144,14 @@ describe('Dublin: fichas canônicas', () => {
   })
 
   it('conteúdo puro (sem DOM e sem API paga)', () => {
-    for (const arq of ['content/conversa/dublin.ts', 'content/dublin-lexico.ts']) {
+    for (const arq of ['content/conversa/dublin.ts', 'content/dublin-lexico.ts', 'content/dublin-pauta-mala.ts']) {
       expect(validateContentPurity(arq, readFileSync(fileURLToPath(new URL(`../../${arq}`, import.meta.url)), 'utf8')), arq).toEqual([])
     }
   })
 })
 
 describe('Dublin: currículo (ids reais)', () => {
-  it('todo id citado pelas 6 fichas e por PERCURSO_EN existe no currículo de inglês', () => {
+  it('todo id citado pelas 7 fichas e por PERCURSO_EN existe no currículo de inglês', () => {
     const faltam = idsCitados().filter(id => !IDS.has(id))
     expect(faltam, TEM_CURRICULO_EN ? 'ids ausentes de src/content/curriculo/en.ts (espalhar LEX_DUBLIN e conferir os can)' : 'fixture').toEqual([])
     expect(idsCitados().every(id => id.startsWith('en.'))).toBe(true)
@@ -157,7 +159,7 @@ describe('Dublin: currículo (ids reais)', () => {
   it.runIf(TEM_CURRICULO_EN)('com o currículo real: os en.lex.* de Dublin estão lá, com as mesmas formas', () => {
     for (const lex of LEX_DUBLIN) expect(ITENS.find(i => i.id === lex.id)?.formas, lex.id).toEqual(expect.arrayContaining(lex.formas!))
   })
-  it('percurso A1 → A2 → B1, ordenado, cada unidade aberta por um dos 6 e requisitos já vistos antes', () => {
+  it('percurso A1 → A2 → B1, ordenado, cada unidade aberta por um dos 7 e requisitos já vistos antes', () => {
     expect(PERCURSO_EN.lang).toBe('en')
     const niveis = UNIDADES_EN.map(u => u.nivel)
     expect(niveis.filter(n => n === 'A1').length).toBeGreaterThanOrEqual(6)
@@ -260,5 +262,24 @@ describe('Dublin: turno completo (processarTurno) com venda e evidência en.*', 
     expect(op.situacao).toBe('Pedir uma bebida')
     for (const id of [op.objetivo, ...op.expressoes]) expect(IDS.has(id), id).toBe(true)
     expect(op.fechada.orig).not.toMatch(/\btea\b/i)
+  })
+})
+
+describe('Dublin: pauta autoral da mala', () => {
+  it('ancora os três beats existentes e referencia apenas itens reais do currículo', () => {
+    for (const dialogo of Object.values(ARCO_MALA)) for (const no of PAUTA_MALA.nos) expect(dialogo[no]).toBeDefined()
+    expect(PAUTA_MALA.palavras.length).toBeGreaterThanOrEqual(10)
+    expect(PAUTA_MALA.palavras.length).toBeLessThanOrEqual(15)
+    expect(new Set(PAUTA_MALA.palavras).size).toBe(PAUTA_MALA.palavras.length)
+    for (const id of [...PAUTA_MALA.palavras, ...PAUTA_MALA.gramatica]) expect(IDS.has(id), id).toBe(true)
+    for (const id of PAUTA_MALA.palavras) expect(LEX_DUBLIN.some(i => i.id === id), id).toBe(true)
+    expect(PAUTA_MALA.gramatica).toHaveLength(2)
+    expect(PAUTA_MALA.registros).toHaveLength(3)
+    expect(PAUTA_MALA.variacoes).toHaveLength(2)
+    expect(PAUTA_MALA.variacoes.every(v => v.cor !== ('green' as string) && v.horario !== ('10:15' as string))).toBe(true)
+    expect(PAUTA_MALA.itensCaderno).toHaveLength(5)
+    for (const id of PAUTA_MALA.itensCaderno) expect(PAUTA_MALA.palavras).toContain(id)
+    expect(PAUTA_MALA.lembrancaMundo).toMatchObject({ importancia: 3, privada: false })
+    expect(acharItens('en', ITENS, 'a mala verde, a etiqueta, o recibo e o dono do trem').filter(id => id.startsWith('en.lex.'))).toEqual([])
   })
 })
