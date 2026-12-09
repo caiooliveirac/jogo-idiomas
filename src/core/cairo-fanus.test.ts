@@ -1,9 +1,9 @@
 // Issue #934: fio `fanus` (A lanterna da mesquita) em Cairo · Shari' al-Muizz. Aceites: percurso completo nos 3
-// níveis (Amira → Zeinab → Omar), caderno (lerCaderno), errada plausível no índice 0 que reformula com a forma certa,
+// níveis (Amira → Hoda → Omar), caderno (lerCaderno), errada plausível no índice 0 que reformula com a forma certa,
 // curiosidade (info), produção própria real via sayFree nos 3 nós × 3 níveis, convivência paralela com `dikka` em
 // qualquer ordem + ecos cruzados (só flags próprias), persistência em captureMemory + resetCityVisit no meio e no fim
 // (sem reabrir nem duplicar rewardOnce), romanização cairotina exata no A1 (ج = g, ق = ʾ, sem « nem diacríticos em
-// A2/B1), zero fuṣḥā, feminino estrito na Amira e na Zeinab, progressão A1→A2→B1, norte do currículo (lacunas
+// A2/B1), zero fuṣḥā, feminino estrito na Amira e na Hoda, progressão A1→A2→B1, norte do currículo (lacunas
 // arz.lex.جامع, arz.lex.جنيه, arz.gram.preposicoes-de-lugar e arz.can.cumprimentar virando `ouve e diz`) e metas
 // missoes = 2. Moradores com ficha autoral (hasan, sayyid, salma, nadia, karim, tarek) seguem de nó único.
 import { readFileSync } from 'node:fs'
