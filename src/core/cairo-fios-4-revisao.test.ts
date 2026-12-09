@@ -180,7 +180,7 @@ describe.each(LEVELS)('Cairo quatro fios — %s', level => {
       expect(g.state.hero.stats.cultura).toBe(antesEscolha.cultura + 1)
       expect(g.state.hero.friends[c.reward!.friend!]).toBe((antesEscolha.friends[c.reward!.friend!] ?? 0) + 1)
       expect(g.state.node).toBeNull()
-      feitas.add(cap!.done)
+      feitas.add(String(cap!.done))
       if (i === 1 && novos) expect([...feitas].sort()).toEqual(['kora:omar', 'roshitta:zeinab'])
       if (i === 1 && !novos) expect([...feitas].sort()).toEqual(['fanus:amira', 'fanus:hoda'])
       expect(g.state.flags).toContain(c.rewardOnce)
