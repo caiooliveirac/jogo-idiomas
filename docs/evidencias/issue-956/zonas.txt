@@ -1,0 +1,6 @@
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:kyoto
+
+dentro da zona cidade:kyoto (0 arquivos)
+zonas exit=0
