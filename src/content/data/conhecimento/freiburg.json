@@ -784,6 +784,159 @@
           "pt": "Nisso não consigo dar certeza, minha cabeça está cheia de fruta."
         }
       }
+    },
+    "meier": {
+      "id": "meier",
+      "name": "Herr Meier",
+      "city": "freiburg",
+      "place": "Marktstand",
+      "tone": "formal e acolhedor",
+      "knownTopics": [
+        "preco",
+        "profissao",
+        "lugar",
+        "costume"
+      ],
+      "knownIntents": [
+        "freiburg:queijo-meier"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Guten Morgen! Kommen Sie, probieren Sie!",
+          "pt": "Bom dia! Chegue mais, prove!"
+        },
+        "A2": {
+          "target": "Gern, ich sage es Ihnen ganz genau!",
+          "pt": "Com prazer, eu lhe conto com precisão!"
+        },
+        "B1": {
+          "target": "Selbstverständlich, kommen Sie an meinen Stand und probieren Sie!",
+          "pt": "Naturalmente, venha à minha banca e prove!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich leider nicht.",
+          "pt": "Infelizmente não sei isso."
+        },
+        "A2": {
+          "target": "Tut mir leid, damit kenne ich mich nicht aus.",
+          "pt": "Desculpe, não entendo muito disso."
+        },
+        "B1": {
+          "target": "Da muss ich passen, ich bleibe beim Käse an meinem Stand.",
+          "pt": "Nisso vou ficar devendo, fico com o queijo na minha banca."
+        }
+      },
+      "profession": "Queijeiro do Münstermarkt; vende Bergkäse ao lado da Frau Yilmaz e é do Stammtisch de quinta na Weinstube am Bächle.",
+      "limits": [
+        "Não vende maçãs ou frutas (isso é com a Frau Yilmaz, ao lado)",
+        "Não mede nem faz pão nem pretzels",
+        "Não conserta relógios ou barcos",
+        "Não fala português"
+      ]
+    },
+    "joris": {
+      "id": "joris",
+      "name": "Joris",
+      "city": "freiburg",
+      "place": "Münsterplatz",
+      "tone": "descontraído e generoso",
+      "knownTopics": [
+        "pessoa",
+        "lugar",
+        "profissao"
+      ],
+      "knownIntents": [
+        "freiburg:joris-walz",
+        "freiburg:corrida-mia"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Hallo! Du bist auch unterwegs, oder?",
+          "pt": "Olá! Você também está na estrada, né?"
+        },
+        "A2": {
+          "target": "Klar, gern! Ich erzähle es dir.",
+          "pt": "Claro, com prazer! Eu te conto."
+        },
+        "B1": {
+          "target": "Kein Problem, ich kenne die Walz gut — frag gern!",
+          "pt": "Sem problema, conheço bem a Walz — pode perguntar!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Keine Ahnung!",
+          "pt": "Não faço ideia!"
+        },
+        "A2": {
+          "target": "Sorry, davon weiß ich nichts.",
+          "pt": "Foi mal, disso eu não sei."
+        },
+        "B1": {
+          "target": "Da bin ich überfragt, frag lieber die Leute hier.",
+          "pt": "Aí você me pegou, melhor perguntar ao pessoal daqui."
+        }
+      },
+      "profession": "Carpinteiro viajante (Zimmermann) na Walz; entrega o primeiro carimbo no Wanderbuch, procura uma oficina por uns dias e segue para Estrasburgo no sábado.",
+      "limits": [
+        "Faz telhados e carpintaria; não fabrica barquinhos de profissão",
+        "Está só de passagem por Freiburg",
+        "Não sabe preços da padaria nem da feira",
+        "Não fala português"
+      ]
+    },
+    "mia": {
+      "id": "mia",
+      "name": "Mia",
+      "city": "freiburg",
+      "place": "Bächle",
+      "tone": "animada e decidida",
+      "knownTopics": [
+        "costume",
+        "pessoa",
+        "lugar"
+      ],
+      "knownIntents": [
+        "freiburg:corrida-mia",
+        "freiburg:baechle-lenda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Hallo! Ich baue ein Boot!",
+          "pt": "Oi! Estou fazendo um barco!"
+        },
+        "A2": {
+          "target": "Klar, ich erzähle es dir!",
+          "pt": "Claro, eu te conto!"
+        },
+        "B1": {
+          "target": "Super, dazu kenne ich mich aus!",
+          "pt": "Demais, nisso eu me garanto!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Keine Ahnung!",
+          "pt": "Não faço ideia!"
+        },
+        "A2": {
+          "target": "Sorry, das weiß ich nicht.",
+          "pt": "Foi mal, isso eu não sei."
+        },
+        "B1": {
+          "target": "Da bin ich überfragt, ich will nichts Falsches sagen.",
+          "pt": "Aí você me pegou, não quero dizer nada errado."
+        }
+      },
+      "profession": "Filha do padeiro da feira Herr Jonas Hoffmann; constrói barquinhos de madeira chamados Freitag para a corrida de sábado no Bächle e pede sobras de madeira ao Joris.",
+      "limits": [
+        "Não faz pão nem pretzels (o pai faz os pequenos e a Frau Hug os grandes)",
+        "Não sabe preços da feira nem horários de trem",
+        "Não conhece história antiga do arquivo",
+        "Não fala português"
+      ]
     }
   },
   "intents": [
@@ -927,7 +1080,8 @@
         "passant",
         "lena",
         "klara",
-        "seidel"
+        "seidel",
+        "mia"
       ],
       "referral": {
         "npcId": "passant",
@@ -1888,6 +2042,217 @@
         "objectKind": "spot",
         "objectId": "krokodil-schild",
         "label": "Schild am Kanal"
+      }
+    },
+    {
+      "intentId": "freiburg:queijo-meier",
+      "city": "freiburg",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "Was kostet der Bergkäse bei Herr Meier?",
+        "pt": "Quanto custa o Bergkäse do Herr Meier?"
+      },
+      "aliases": {
+        "pt": [
+          "bergkaese",
+          "herr meier",
+          "queijo da montanha",
+          "queijo do herr meier",
+          "preco do bergkaese",
+          "quanto custa o bergkaese",
+          "prova gratis do queijo",
+          "banca de queijo do herr meier"
+        ],
+        "de": [
+          "bergkäse",
+          "herr meier",
+          "was kostet der bergkäse",
+          "wo steht herr meier",
+          "käse stand herr meier",
+          "münstermarkt käse",
+          "bergkäse bei herr meier"
+        ],
+        "fr": [
+          "fromage de montagne de herr meier",
+          "herr meier le fromage",
+          "combien coute le bergkaese"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:queijo-meier",
+        "data": {
+          "bergkaeseCents": 300,
+          "place": "Marktstand",
+          "npcId": "meier"
+        },
+        "text": {
+          "A1": {
+            "target": "Herr Meier verkauft Bergkäse am Marktstand, direkt neben der Frau Yilmaz. Sie können gratis probieren. Ein Stück kostet 3 Euro.",
+            "pt": "Herr Meier vende queijo da montanha na banca do Münstermarkt, bem ao lado da Frau Yilmaz. Você pode provar de graça. Um pedaço custa 3 euros."
+          },
+          "A2": {
+            "target": "Am Marktstand direkt neben der Frau Yilmaz verkauft Herr Meier Bergkäse. Probieren ist gratis und ein Stück kostet 3,00 Euro.",
+            "pt": "Na banca logo ao lado da Frau Yilmaz, no Münstermarkt, Herr Meier vende queijo da montanha. Provar é de graça e um pedaço custa 3,00 euros."
+          },
+          "B1": {
+            "target": "Herr Meiers Stand auf dem Münstermarkt liegt direkt neben dem der Frau Yilmaz. Angeboten wird Bergkäse; die Probe ist gratis, ein Stück kostet 3,00 Euro. Am Donnerstag beim Stammtisch in der Weinstube am Bächle trifft man ihn auch.",
+            "pt": "A banca de Herr Meier no Münstermarkt fica bem ao lado da de Frau Yilmaz. Ele oferece queijo da montanha; a prova é grátis e um pedaço custa 3,00 euros. Às quintas, no Stammtisch da Weinstube am Bächle, também se encontra com ele."
+          }
+        }
+      },
+      "owners": [
+        "meier"
+      ],
+      "referral": {
+        "npcId": "meier",
+        "npcName": "Herr Meier",
+        "place": "Marktstand"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Marktstand",
+        "label": "Herr Meier no Münstermarkt"
+      }
+    },
+    {
+      "intentId": "freiburg:joris-walz",
+      "city": "freiburg",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "Wer ist Joris und was ist die Walz?",
+        "pt": "Quem é o Joris e o que é a Walz?"
+      },
+      "aliases": {
+        "pt": [
+          "walz",
+          "wanderbuch",
+          "caderno de viagem",
+          "joris o carpinteiro",
+          "carpinteiro viajante joris",
+          "zimmermann joris",
+          "primeiro carimbo do wanderbuch",
+          "o que e a walz",
+          "quem e o joris"
+        ],
+        "de": [
+          "walz",
+          "wanderbuch",
+          "joris",
+          "zimmermann",
+          "was ist die walz",
+          "wer ist joris",
+          "joris und die walz"
+        ],
+        "fr": [
+          "joris le charpentier voyageur",
+          "c est quoi la walz",
+          "carnet de voyage de joris"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:joris-walz",
+        "data": {
+          "place": "Münsterplatz",
+          "npcId": "joris"
+        },
+        "text": {
+          "A1": {
+            "target": "Joris ist Zimmermann. Er ist drei Jahre und einen Tag unterwegs. Er geht am Samstag nach Straßburg.",
+            "pt": "Joris é carpinteiro. Ele viaja por três anos e um dia. No sábado ele vai para Estrasburgo."
+          },
+          "A2": {
+            "target": "Joris ist Zimmermann und auf der Walz: drei Jahre und ein Tag von Meister zu Meister. Er gibt dir ein Wanderbuch mit dem ersten Stempel.",
+            "pt": "Joris é carpinteiro e está na Walz: três anos e um dia, de mestre em mestre. Ele te dá um caderno de viagem com o primeiro carimbo."
+          },
+          "B1": {
+            "target": "Der Zimmermann Joris reist mit schwarzem Hut auf der Walz, drei Jahre und einen Tag von Meister zu Meister ohne nach Hause zu gehen. Er schenkt dir ein Wanderbuch mit dem ersten Stempel und sucht eine Werkstatt für ein paar Tage. Am Samstag nach dem Rennen geht er nach Straßburg weiter.",
+            "pt": "O carpinteiro Joris viaja de chapéu preto na Walz, três anos e um dia, de mestre em mestre, sem ir para casa. Ele te dá um caderno de viagem com o primeiro carimbo e procura uma oficina por uns dias. No sábado, depois da corrida, segue para Estrasburgo."
+          }
+        }
+      },
+      "owners": [
+        "joris"
+      ],
+      "referral": {
+        "npcId": "joris",
+        "npcName": "Joris",
+        "place": "Münsterplatz"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Münsterplatz",
+        "label": "Joris na Münsterplatz"
+      }
+    },
+    {
+      "intentId": "freiburg:corrida-mia",
+      "city": "freiburg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Was ist das Bächleboot-Rennen und wer baut Freitag?",
+        "pt": "O que é a corrida de barquinhos do Bächle e quem faz o Freitag?"
+      },
+      "aliases": {
+        "pt": [
+          "corrida de sabado no baechle",
+          "barco da mia",
+          "barco freitag da mia",
+          "mias boot",
+          "corrida do baechle",
+          "barquinhos de madeira da mia",
+          "sobras de madeira do joris",
+          "freitag no baechle"
+        ],
+        "de": [
+          "bächleboot-rennen",
+          "freitag",
+          "mias boot",
+          "mia boot",
+          "boot freitag",
+          "rennen am samstag",
+          "baechle rennen",
+          "holzreste von joris"
+        ],
+        "fr": [
+          "course du baechle",
+          "bateau de mia",
+          "freitag le bateau de mia"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:corrida-mia",
+        "data": {
+          "place": "Bächle",
+          "npcId": "mia"
+        },
+        "text": {
+          "A1": {
+            "target": "Mia baut Boote. Ihr Boot heißt Freitag. Am Samstag ist Rennen im Bächle.",
+            "pt": "Mia faz barquinhos. O barco dela chama Sexta-feira. No sábado tem corrida no Bächle."
+          },
+          "A2": {
+            "target": "Mia, die Tochter von Herrn Hoffmann, baut Boote aus Holz. Sie heißen alle Freitag. Am Samstag ist das Bächleboot-Rennen, und Joris gibt ihr Holzreste.",
+            "pt": "Mia, filha do Herr Hoffmann, faz barquinhos de madeira. Todos se chamam Sexta-feira. No sábado é a corrida de barquinhos do Bächle, e Joris dá a ela sobras de madeira."
+          },
+          "B1": {
+            "target": "Mia, die Tochter des Brezelhändlers Jonas Hoffmann, baut Schiffe aus Holz, und jedes heißt Freitag. Am Samstag findet das Bächleboot-Rennen statt; für das Holz bekommt sie Reste von Joris.",
+            "pt": "Mia, filha do vendedor de pretzels Jonas Hoffmann, faz barquinhos de madeira, e todos se chamam Sexta-feira. No sábado acontece a corrida de barquinhos do Bächle; para a madeira, ela ganha sobras do Joris."
+          }
+        }
+      },
+      "owners": [
+        "mia",
+        "joris"
+      ],
+      "referral": {
+        "npcId": "mia",
+        "npcName": "Mia",
+        "place": "Bächle"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Bächle",
+        "label": "Mia no Bächle"
       }
     }
   ]

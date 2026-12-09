@@ -1,0 +1,32 @@
+# Verificação do merge da issue #827 com main (base 33948a85)
+
+Data: 2026-12-09
+Branch: mission/827
+HEAD anterior ao merge: 2532fa9352669a066a8c349f4d22468942fa83f8
+Base (main): 33948a855a0b015180159faf8f5c430ddb40b4a1
+Commit de merge: 06e6b7a4
+
+## Conflito resolvido
+- docs/curriculo/matriz-zh.md: regenerado via `node scripts/curriculo.mjs` preservando:
+  - Da main (zh-2026.12.5): 23 itens em `jogo-xian` e o item novo `zh.lex.泡馍` (agora com +5 cenas no jogo).
+  - Da branch mission/827: todas as 6 novas cenas dos fios `liangpi` e `qingzhensi` em `No jogo` e `Cenas que seguem`.
+
+## Comandos executados
+1. `npx vitest run src/core/xian-liangpi.test.ts src/core/xian-qingzhensi.test.ts src/core/xian-fios-8-revisao.test.ts src/core/xian-curriculo.test.ts src/core/conversa/xian.test.ts src/core/conversa/xian-revisao-524.test.ts server/xian-api.test.ts`
+   → exit 0 · 7 test files passed, 203 passed (203)
+2. `npm run curriculo -- --checar`
+   → exit 0 · matriz do currículo em dia
+3. `npm run metas -- xian --eixo missoes --minimo 8`
+   → exit 0 · Xi'an · Beiyuanmen · missões (fios do caderno): 8 / 8 ✓ bateu, pare aqui
+4. `npm run lexico -- --cidade xian`
+   → exit 0 · Nada a corrigir em xian.
+5. `npm run zonas -- --base origin/main --zona cidade:xian`
+   → exit 0 · dentro da zona cidade:xian (12 arquivos antes da evidência / 13 arquivos após)
+6. `npm run check && npm run build`
+   → exit 0
+   - manifesto de vozes: 7644 clipes de 6 cidades → public/voz/manifest.json
+   - tsc -p .: ok
+   - vitest run: 282 passed (282), 4789 passed | 1 expected fail | 1 skipped (4791)
+   - peso.mjs, curriculo.mjs --checar, lista-alvo.mjs de (A1/A2), validar-entrega.mjs, escala.mjs: todos verdes
+   - vite build (cliente): built in 1.99s
+   - vite build -c server/vite.config.ts (SSR): built in 541ms
