@@ -19,6 +19,8 @@ import { TAKSI } from './cairo-taksi.ts'
 import { ODA } from './cairo-oda.ts'
 import { FANUS, FIO_FANUS } from './cairo-fanus.ts'
 import { DIKKA, FIO_DIKKA } from './cairo-dikka.ts'
+import { ROSHITTA, FIO_ROSHITTA } from './cairo-roshitta.ts'
+import { KORA, FIO_KORA } from './cairo-kora.ts'
 
 /** Nós que não são de morador (por enquanto nenhum): os moradores somam os seus por spread, um por nível. */
 const BASE: Record<Level, Dialog> = { A1: {}, A2: {}, B1: {} }
@@ -60,24 +62,24 @@ export const cairo: CityContent = {
     { id: 'tarek', curriculo: ['arz.can.perguntar-por-servicos', 'arz.gram.fih', 'arz.can.falar-do-trabalho'], who: 'tarek', at: { x: 3.2, z: -32 }, node: 'tarek_saydaliyya', done: 'tarek:saydaliyya', color: '#4a6a5a', modelo: 'base_old' },
     // #561: 7ª moradora, a Sitt Zeinab na calçada oeste em frente ao Sabil-Kuttab de Katkhuda; sabe o caminho da rua.
     // Corpo fig_senhora (idosa, distinto dos outros 6); fora da reta start → hasan → sayyid do robô.
-    { id: 'zeinab', role: 'Moradora antiga da Shari\' al-Muizz', summary: 'Mora na rua desde menina e fica na calçada em frente ao sabil; carinhosa, trata você por habibi, sabe de tudo e ensina qualquer caminho.', curriculo: ['arz.can.perguntar-onde-fica', 'arz.gram.fen', 'arz.gram.preposicoes-de-lugar', 'arz.can.perguntar-caminho', 'arz.gram.imperativo'], who: 'zeinab', at: { x: -3.2, z: -43.5 }, node: 'zeinab_sabil', done: 'zeinab:sabil', color: '#7a6a4a', modelo: 'fig_senhora' },
+    { id: 'zeinab', role: 'Moradora antiga da Shari\' al-Muizz', summary: 'Mora na rua desde menina e fica na calçada em frente ao sabil; carinhosa, trata você por habibi, sabe de tudo e ensina qualquer caminho.', curriculo: ['arz.can.perguntar-onde-fica', 'arz.gram.fen', 'arz.gram.preposicoes-de-lugar', 'arz.can.perguntar-caminho', 'arz.gram.imperativo'], who: 'zeinab', at: { x: -3.2, z: -43.5 }, node: 'zeinab_sabil', done: 'zeinab:sabil', capitulos: [{ node: 'zeinab_kora', if: 'kora:omar', done: 'kora:zeinab' }, { node: 'zeinab_roshitta', if: 'zeinab:sabil', done: 'roshitta:zeinab' }], color: '#7a6a4a', modelo: 'fig_senhora' },
     // #561: 8ª moradora, a Hoda da barraca de kushari na calçada leste em frente à ahwa (o Sayyid só serve chá/café).
     // Corpo keller (mulher, distinto dos outros 7); equilibra a cidade em 4 mulheres e 4 homens.
-    { id: 'hoda', role: 'Dona da barraca de kushari', summary: 'Serve kushari quente na calçada, em frente à ahwa do ʿAmm Sayyid; calorosa, ama o próprio prato, não gosta de chá e diz que a Zeinab sabe de tudo.', curriculo: ['arz.can.pedir-comida', 'arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh'], who: 'hoda', at: { x: 3.2, z: 3 }, node: 'hoda_kushari', done: 'hoda:kushari', capitulos: [{ node: 'hoda_fanus', if: 'fanus:amira', done: 'fanus:hoda' }, { node: 'hoda_dikka', if: 'hoda:kushari', done: 'dikka:hoda' }], color: '#6a4a3a', modelo: 'keller' },
+    { id: 'hoda', role: 'Dona da barraca de kushari', summary: 'Serve kushari quente na calçada, em frente à ahwa do ʿAmm Sayyid; calorosa, ama o próprio prato, não gosta de chá e diz que a Zeinab sabe de tudo.', curriculo: ['arz.can.pedir-comida', 'arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh'], who: 'hoda', at: { x: 3.2, z: 3 }, node: 'hoda_kushari', done: 'hoda:kushari', capitulos: [{ node: 'hoda_fanus', if: 'fanus:amira', done: 'fanus:hoda' }, { node: 'hoda_roshitta', if: 'roshitta:zeinab', done: 'roshitta:hoda' }, { node: 'hoda_kora', if: 'kora:zeinab', done: 'kora:hoda' }, { node: 'hoda_dikka', if: 'hoda:kushari', done: 'dikka:hoda' }], color: '#6a4a3a', modelo: 'keller' },
     // #628: 9º morador, o Omar (motorista de táxi e passagens de trem) na calçada oeste do Suq al-Sagha, perto da
     // entrada sul junto à estação Masr. Corpo base_m (homem adulto, distinto dos outros 8).
-    { id: 'omar', role: 'Motorista de táxi e vendedor de passagens', summary: 'Fica perto do arco sul do Suq al-Sagha; chama o visitante de ya basha, começa cedo e conhece os trajetos até a estação Masr.', curriculo: ['arz.can.pedir-servico', 'arz.gram.futuro-ha', 'arz.can.falar-de-habitos', 'arz.gram.bi-presente'], who: 'omar', at: { x: 20.3, z: 21 }, node: 'omar_taksi', done: 'omar:taksi', capitulos: [{ node: 'omar_fanus', if: 'fanus:hoda', done: 'fanus:omar' }, { node: 'omar_dikka', if: 'dikka:hoda', done: 'dikka:omar' }], color: '#4a5a6a', modelo: 'base_m' },
+    { id: 'omar', role: 'Motorista de táxi e vendedor de passagens', summary: 'Fica perto do arco sul do Suq al-Sagha; chama o visitante de ya basha, começa cedo e conhece os trajetos até a estação Masr.', curriculo: ['arz.can.pedir-servico', 'arz.gram.futuro-ha', 'arz.can.falar-de-habitos', 'arz.gram.bi-presente'], who: 'omar', at: { x: 20.3, z: 21 }, node: 'omar_taksi', done: 'omar:taksi', capitulos: [{ node: 'omar_fanus', if: 'fanus:hoda', done: 'fanus:omar' }, { node: 'omar_dikka', if: 'dikka:hoda', done: 'dikka:omar' }, { node: 'omar_kora', if: 'omar:taksi', done: 'kora:omar' }], color: '#4a5a6a', modelo: 'base_m' },
     // #628: 10ª moradora, a Amira (artesã de lanternas) na calçada norte do Largo do Khan. Corpo fig_turista (mulher
     // adulta, distinto dos outros 9); fecha o Cairo em 10 corpos distintos (5 homens e 5 mulheres).
-    { id: 'amira', role: 'Artesã de lanternas', summary: 'Trabalha na calçada norte do Largo do Khan, faz lanternas de cobre, recebe visitas com carinho e oferece chá ou água; é amiga de Zeinab.', curriculo: ['arz.can.localizar-na-casa', 'arz.can.visitar-e-convidar', 'arz.can.oferecer-e-aceitar'], who: 'amira', at: { x: 34, z: -49.5 }, node: 'amira_oda', done: 'amira:oda', capitulos: [{ node: 'amira_dikka', if: 'dikka:omar', done: 'dikka:amira' }, { node: 'amira_fanus', if: 'amira:oda', done: 'fanus:amira' }], color: '#7a5a6a', modelo: 'fig_turista' },
+    { id: 'amira', role: 'Artesã de lanternas', summary: 'Trabalha na calçada norte do Largo do Khan, faz lanternas de cobre, recebe visitas com carinho e oferece chá ou água; é amiga de Zeinab.', curriculo: ['arz.can.localizar-na-casa', 'arz.can.visitar-e-convidar', 'arz.can.oferecer-e-aceitar'], who: 'amira', at: { x: 34, z: -49.5 }, node: 'amira_oda', done: 'amira:oda', capitulos: [{ node: 'amira_dikka', if: 'dikka:omar', done: 'dikka:amira' }, { node: 'amira_roshitta', if: 'roshitta:hoda', done: 'roshitta:amira' }, { node: 'amira_fanus', if: 'amira:oda', done: 'fanus:amira' }], color: '#7a5a6a', modelo: 'fig_turista' },
   ],
   speakers: { sayyid: 'ʿAmm Sayyid', hasan: 'Ḥasan', salma: 'Salma', nadia: 'Nadia', karim: 'Karim', tarek: 'Dr. Tarek', zeinab: 'Zeinab', hoda: 'Hoda', omar: 'Omar', amira: 'Amira' },
-  memoria: ['dikka:', 'fanus:', 'hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:', 'omar:', 'amira:'],
-  fios: [FIO_FANUS, FIO_DIKKA],
+  memoria: ['kora:', 'roshitta:', 'dikka:', 'fanus:', 'hasan:', 'sayyid:', 'salma:', 'nadia:', 'karim:', 'tarek:', 'zeinab:', 'hoda:', 'omar:', 'amira:'],
+  fios: [FIO_FANUS, FIO_DIKKA, FIO_ROSHITTA, FIO_KORA],
   dialog: {
-    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1, ...SABIL.A1, ...KUSHARI.A1, ...TAKSI.A1, ...ODA.A1, ...FANUS.A1, ...DIKKA.A1 }, 'A1'),
-    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2, ...SABIL.A2, ...KUSHARI.A2, ...TAKSI.A2, ...ODA.A2, ...FANUS.A2, ...DIKKA.A2 }, 'A2'),
-    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1, ...SABIL.B1, ...KUSHARI.B1, ...TAKSI.B1, ...ODA.B1, ...FANUS.B1, ...DIKKA.B1 }, 'B1'),
+    A1: nivel({ ...BASE.A1, ...AHWA.A1, ...MINEN.A1, ...SHANTA.A1, ...SOUK.A1, ...RAQAM.A1, ...SAYDALIYYA.A1, ...SABIL.A1, ...KUSHARI.A1, ...TAKSI.A1, ...ODA.A1, ...FANUS.A1, ...DIKKA.A1, ...ROSHITTA.A1, ...KORA.A1 }, 'A1'),
+    A2: nivel({ ...BASE.A2, ...AHWA.A2, ...MINEN.A2, ...SHANTA.A2, ...SOUK.A2, ...RAQAM.A2, ...SAYDALIYYA.A2, ...SABIL.A2, ...KUSHARI.A2, ...TAKSI.A2, ...ODA.A2, ...FANUS.A2, ...DIKKA.A2, ...ROSHITTA.A2, ...KORA.A2 }, 'A2'),
+    B1: nivel({ ...BASE.B1, ...AHWA.B1, ...MINEN.B1, ...SHANTA.B1, ...SOUK.B1, ...RAQAM.B1, ...SAYDALIYYA.B1, ...SABIL.B1, ...KUSHARI.B1, ...TAKSI.B1, ...ODA.B1, ...FANUS.B1, ...DIKKA.B1, ...ROSHITTA.B1, ...KORA.B1 }, 'B1'),
   },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -150,6 +152,9 @@ export const cairo: CityContent = {
     { de: 'دكة', pt: 'banco de madeira na rua (dikka; diferente de بنك = banco de dinheiro)', re: 'دكة' },
     { de: 'غالي أوي', pt: 'caro demais (ġāli ʾawi), expressão de pechincha', re: 'غالي أوي' },
     { de: 'آخر كلام', pt: 'última palavra, preço final (āxir kalām), expressão de pechincha', re: 'آخر كلام' },
+    // #975: termos dos fios 3 e 4 do caderno (roshitta e kora): receita médica e bola de futebol.
+    { de: 'روشتة', pt: 'receita médica (rōšitta)', re: 'روشتة' },
+    { de: 'كورة', pt: 'bola, futebol (kōra)', re: 'كورة' },
   ],
   helpers: { repeat: 'تاني، لو سمحت.', slow: 'شوية شوية، لو سمحت.', bye: 'مع السلامة!', byePt: 'Tchau! (vai em paz)' },
 }
