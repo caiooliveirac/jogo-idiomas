@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "cityId": "kyoto",
+  "storylets": [
+    {
+      "id": "ren-michi",
+      "npcId": "ren",
+      "title": "O caminho da ferramenta",
+      "summary": "Pedir ajuda ao Ren para ler o modo de usar da plaina, confirmar o caminho até o ponto de ônibus com o Sato-san e pedir direções por telefone até o caixa eletrônico com a Naoko.",
+      "entryNode": "ren_michi",
+      "nodes": [
+        "sato_michi",
+        "naoko_michi"
+      ],
+      "interests": [
+        "caminho",
+        "oficio",
+        "cotidiano"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-michi",
+      "conditions": {
+        "ifFlags": [
+          "ren:kanna"
+        ],
+        "notFlags": [
+          "michi:ren",
+          "michi:naoko"
+        ]
+      }
+    },
+    {
+      "id": "aoi-shiki",
+      "npcId": "aoi",
+      "title": "As estações do templo",
+      "summary": "Contar à Aoi o seu hobby com verbo, conversar com o Yamada-san sobre a estação preferida e a previsão do tempo no templo e trocar experiências e vontades de viagem com a Mika.",
+      "entryNode": "aoi_shiki",
+      "nodes": [
+        "yamada_shiki",
+        "mika_shiki"
+      ],
+      "interests": [
+        "cultura",
+        "estacoes",
+        "viagem"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-shiki",
+      "conditions": {
+        "ifFlags": [
+          "aoi:l11"
+        ],
+        "notFlags": [
+          "shiki:aoi",
+          "shiki:mika"
+        ]
+      }
+    }
+  ]
+}
