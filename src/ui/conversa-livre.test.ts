@@ -17,6 +17,7 @@ import {
   rotuloEstadoVoz,
   temRomanizacao,
   vozDe,
+  TIMEOUT_CONVERSA_MS,
   type DepsConversaLivre,
 } from './conversa-livre.ts'
 import { criarTelemetria, moradoresParaTeste, normalizarVozes, renderPainelTesteHtml, type MetricaTurnoVoz } from './voz-metricas.ts'
@@ -247,6 +248,10 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     expect(abortado).toBe(true)
     expect(r.resposta.fala.length).toBeGreaterThan(0)
     expect(mapa.get('jogo-idiomas:conversa')).toBeTruthy()
+  })
+
+  it('o tempo máximo padrão cobre um turno real do modelo (Opus leva 8–15 s; 5 s mandava tudo para o motor local)', () => {
+    expect(TIMEOUT_CONVERSA_MS).toBeGreaterThanOrEqual(20_000)
   })
 
   it('fetch injetado (testes, app com rede) ignora navigator.onLine e usa a apiBase configurada', async () => {

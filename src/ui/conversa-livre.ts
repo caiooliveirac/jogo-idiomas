@@ -48,8 +48,13 @@ import {
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas' as const
 const CHAVE_CONTINUA = 'jogo-idiomas:conversa-continua' as const
 const CHAVE_VOZ = 'jogo-idiomas:voz-teste' as const
-/** Tempo máximo de espera do servidor (#657): sem internet, a conversa cai no motor local em vez de travar. */
-export const TIMEOUT_CONVERSA_MS = 5000
+/**
+ * Tempo máximo de espera do servidor (#657): sem internet, a conversa cai no motor local em vez de travar.
+ * Precisa cobrir um turno real do modelo (Opus 5.5 low: 8–15 s com ficha rica). Com 5 s o aparelho desistia
+ * de TODO turno, o servidor cancelava a chamada ao modelo junto e o jogador só via as falas de reserva do
+ * motor local, repetidas. Sem rede de verdade, `navigator.onLine` já corta na hora.
+ */
+export const TIMEOUT_CONVERSA_MS = 30000
 
 export interface Camadas { orig: boolean; rom: boolean; pt: boolean }
 
@@ -401,6 +406,8 @@ export function criarTransporteTurno(
         if (sinal?.aborted) return null
         if (!r) {
           motivoFalha = erroFetch instanceof Error && /tempo esgotado|timeout/i.test(erroFetch.message) ? 'timeout' : 'sem-rede'
+          // Tempo esgotado não se repete: dobraria a espera e o servidor já cancelou o modelo.
+          if (motivoFalha === 'timeout') break
           continue
         }
         if (r.status === 401) { if (!await conta.conectar()) { motivoFalha = 'conta-indisponivel'; break } continue }
