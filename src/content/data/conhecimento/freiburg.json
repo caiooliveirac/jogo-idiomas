@@ -1091,6 +1091,109 @@
         "Não sabe os preços da padaria nem da feira",
         "Não fala português"
       ]
+    },
+    "ana": {
+      "id": "ana",
+      "name": "Ana",
+      "city": "freiburg",
+      "place": "Bächle",
+      "tone": "alegre, curiosa e agradecida",
+      "knownTopics": [
+        "pessoa",
+        "lugar",
+        "costume"
+      ],
+      "knownIntents": [
+        "freiburg:ana-chegada",
+        "freiburg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Hallo! Ich bin Ana. Kann ich dir helfen?",
+          "pt": "Oi! Sou a Ana. Posso te ajudar?"
+        },
+        "A2": {
+          "target": "Klar, ich bin noch neu hier, aber das kann ich dir sagen!",
+          "pt": "Claro, ainda sou nova aqui, mas isso eu posso te contar!"
+        },
+        "B1": {
+          "target": "Gern! Ich lerne Freiburg zwar gerade erst kennen, aber dazu kann ich dir etwas erzählen.",
+          "pt": "Com prazer! Ainda estou conhecendo Freiburg agora, mas sobre isso eu posso te contar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Entschuldigung, das weiß ich noch nicht.",
+          "pt": "Desculpe, isso eu ainda não sei."
+        },
+        "A2": {
+          "target": "Tut mir leid, ich bin gerade erst angekommen und weiß das noch nicht.",
+          "pt": "Desculpe, acabei de chegar e ainda não sei isso."
+        },
+        "B1": {
+          "target": "Da bin ich leider überfragt — ich bin noch nicht lange in Freiburg und will dir nichts Falsches sagen.",
+          "pt": "Aí você me pegou — faz pouco tempo que estou em Freiburg e não quero te dizer nada errado."
+        }
+      },
+      "profession": "Estudante brasileira recém-chegada para estudar um ano em Freiburg; ainda fala pouco alemão, procura a padaria perto do Bächle e ri dos próprios tropeços.",
+      "limits": [
+        "Chegou há pouco a Freiburg e não sabe preços da padaria nem da feira (isso é com Frau Hug, Frau Yilmaz ou Herr Meier)",
+        "Não conhece a história antiga do arquivo (isso é com o Dr. Lenz)",
+        "Não entende de oficina, ferramentas ou relógios (isso é com a Frau Sommer)",
+        "Ainda fala pouco alemão e está aprendendo os caminhos da cidade"
+      ]
+    },
+    "haruto": {
+      "id": "haruto",
+      "name": "Haruto",
+      "city": "freiburg",
+      "place": "Fischbrunnen",
+      "tone": "respeitoso, curioso e paciente",
+      "knownTopics": [
+        "pessoa",
+        "profissao",
+        "viagem",
+        "lugar"
+      ],
+      "knownIntents": [
+        "freiburg:haruto-kyoto",
+        "freiburg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Konnichiwa! Guten Tag. Ich erkläre es Ihnen gern.",
+          "pt": "Konnichiwa! Bom dia. Eu lhe explico com prazer."
+        },
+        "A2": {
+          "target": "Guten Tag! Bitte langsamer, aber dazu kann ich Ihnen gern etwas sagen.",
+          "pt": "Bom dia! Mais devagar, por favor, mas sobre isso posso lhe contar com prazer."
+        },
+        "B1": {
+          "target": "Guten Tag! Mein Deutsch ist noch klein, aber über meine Arbeit und Kyoto erzähle ich Ihnen sehr gern.",
+          "pt": "Bom dia! Meu alemão ainda é pequeno, mas sobre o meu trabalho e Kyoto eu lhe conto com muito prazer."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Entschuldigung, das weiß ich nicht.",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "A2": {
+          "target": "Tut mir leid, ich bin nur zu Besuch und weiß das nicht.",
+          "pt": "Desculpe, estou só de passagem e não sei isso."
+        },
+        "B1": {
+          "target": "Da muss ich leider passen — ich bin nur kurz in Freiburg und kenne mich damit nicht aus.",
+          "pt": "Nisso infelizmente preciso passar a vez — estou por pouco tempo em Freiburg e não entendo disso."
+        }
+      },
+      "profession": "Carpinteiro de templos (Schreiner) de Kyoto, no Japão, de passagem por Freiburg; constrói só com madeira e sem nenhum prego, veio procurar o Herr Vogt e trabalhou dois dias com a Frau Sommer.",
+      "limits": [
+        "Está só de passagem por Freiburg e seu alemão ainda é pequeno",
+        "Não vende queijo nem sabe preços da feira ou da padaria (isso é com Herr Meier, Frau Yilmaz ou Frau Hug)",
+        "Não conhece a história arquivada de Freiburg (isso é com o Dr. Lenz)",
+        "Não fala português"
+      ]
     }
   },
   "intents": [
@@ -1924,7 +2027,9 @@
         "weber",
         "klara",
         "hug",
-        "passant"
+        "passant",
+        "ana",
+        "haruto"
       ],
       "referral": {
         "npcId": "weber",
@@ -2624,6 +2729,146 @@
         "kind": "mapa",
         "place": "Weinstube am Bächle",
         "label": "Herr Vogt na Weinstube"
+      }
+    },
+    {
+      "intentId": "freiburg:ana-chegada",
+      "city": "freiburg",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "Wer ist Ana und was sucht sie am Bächle?",
+        "pt": "Quem é a Ana e o que ela procura perto do Bächle?"
+      },
+      "aliases": {
+        "pt": [
+          "ana",
+          "quem e a ana",
+          "estudante brasileira ana",
+          "ana recem chegada",
+          "cartao da ana",
+          "ana procurando a padaria",
+          "ana perto do baechle",
+          "brasileira em freiburg"
+        ],
+        "de": [
+          "ana",
+          "wer ist ana",
+          "was sucht ana",
+          "ana aus brasilien",
+          "ana ist neu hier",
+          "karte von ana",
+          "ana am baechle",
+          "ana am bächle"
+        ],
+        "fr": [
+          "qui est ana",
+          "ana etudiante bresilienne",
+          "ana pres du baechle"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:ana-chegada",
+        "data": {
+          "place": "Bächle",
+          "npcId": "ana"
+        },
+        "text": {
+          "A1": {
+            "target": "Ana kommt aus Brasilien. Sie ist neu in Freiburg und sucht die Bäckerei Hug. Im Kornhaus gibt es keine Bäckerei.",
+            "pt": "Ana veio do Brasil. Ela é nova em Freiburg e procura a Bäckerei Hug. No Kornhaus não há padaria."
+          },
+          "A2": {
+            "target": "Ana ist eine brasilianische Studentin, die ein Jahr in Freiburg studiert und noch wenig Deutsch spricht. Sie sucht die Bäckerei Hug im Süden, tritt ins Bächle, lacht über die Legende und schenkt dir ihre Karte.",
+            "pt": "Ana é uma estudante brasileira que veio estudar um ano em Freiburg e ainda fala pouco alemão. Ela procura a Bäckerei Hug ao sul, pisa no Bächle, ri da lenda e deixa seu cartão."
+          },
+          "B1": {
+            "target": "Ana ist gerade aus Brasilien angekommen, um ein Jahr in Freiburg zu studieren, und erscheint nach Joris’ Abschied nahe dem Bächle. Sie hat im Kornhaus vergeblich nach einer Bäckerei gesucht, bis man ihr die Bäckerei Hug auf der Südseite zeigt; als sie aus Versehen ins Bächle tritt und die Heiratslegende erfährt, lacht sie und schenkt dir ihre Karte.",
+            "pt": "Ana acabou de chegar do Brasil para estudar um ano em Freiburg e aparece perto do Bächle depois que o Joris parte. Ela procurou uma padaria em vão no Kornhaus até lhe mostrarem a Bäckerei Hug no lado sul; quando pisa sem querer no Bächle e descobre a lenda do casamento, ri e te dá o cartão dela."
+          }
+        }
+      },
+      "owners": [
+        "ana"
+      ],
+      "referral": {
+        "npcId": "ana",
+        "npcName": "Ana",
+        "place": "Bächle"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Bächle",
+        "label": "Ana perto do Bächle"
+      }
+    },
+    {
+      "intentId": "freiburg:haruto-kyoto",
+      "city": "freiburg",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "Wer ist Haruto aus Kyoto und was baut er ohne Nagel?",
+        "pt": "Quem é o Haruto de Kyoto e o que ele constrói sem prego?"
+      },
+      "aliases": {
+        "pt": [
+          "haruto",
+          "quem e o haruto",
+          "carpinteiro de kyoto",
+          "haruto de kyoto",
+          "haruto do japao",
+          "templos sem prego",
+          "cartao do haruto",
+          "arigato konnichiwa haruto"
+        ],
+        "de": [
+          "haruto",
+          "wer ist haruto",
+          "haruto aus kyoto",
+          "schreiner aus kyoto",
+          "tempel ohne nagel",
+          "kiste ohne nagel haruto",
+          "karte von haruto",
+          "arigato konnichiwa haruto"
+        ],
+        "fr": [
+          "qui est haruto",
+          "haruto de kyoto",
+          "temples sans clou haruto"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:haruto-kyoto",
+        "data": {
+          "place": "Fischbrunnen",
+          "npcId": "haruto"
+        },
+        "text": {
+          "A1": {
+            "target": "Haruto ist Schreiner aus Kyoto in Japan. Er baut Tempel aus Holz, ohne Nagel. Er steht beim Fischbrunnen und bittet: langsamer, bitte.",
+            "pt": "Haruto é marceneiro de Kyoto, no Japão. Ele constrói templos de madeira, sem prego. Ele fica perto do Fischbrunnen e pede: mais devagar, por favor."
+          },
+          "A2": {
+            "target": "Haruto ist ein Schreiner aus Kyoto in Japan, fast einen ganzen Tag mit dem Flugzeug entfernt. Er baut Tempel nur mit Holz, ohne einen Nagel, sucht Herrn Vogt wegen des Schiffle und arbeitet mit Frau Sommer an einer Kiste ohne Nagel.",
+            "pt": "Haruto é um marceneiro de Kyoto, no Japão, a quase um dia inteiro de avião. Ele constrói templos só com madeira, sem nenhum prego, veio procurar o Herr Vogt por causa do Schiffle e trabalha com a Frau Sommer numa caixinha sem prego."
+          },
+          "B1": {
+            "target": "Haruto ist ein Tempelschreiner aus Kyoto in Japan — nicht China, fast einen ganzen Tag mit dem Flugzeug entfernt — und nur zu Besuch in Freiburg. Er baut Tempel ganz ohne Nagel nur mit Holz, wollte Herrn Vogts Schiffle sehen und baute zwei Tage mit Frau Sommer eine kleine Kiste ohne Nagel. Zum Abschied lehrt er „Konnichiwa“ und „Arigatō“ und lässt seine Karte mit einer Einladung nach Kyoto da.",
+            "pt": "Haruto é um carpinteiro de templos de Kyoto, no Japão — não da China, a quase um dia inteiro de avião —, de passagem por Freiburg. Ele constrói templos totalmente sem prego, só com madeira, veio ver o Schiffle do Herr Vogt e trabalhou dois dias com a Frau Sommer numa caixinha sem prego. Na despedida, ensina „Konnichiwa“ e „Arigatō“ e deixa seu cartão com um convite para Kyoto."
+          }
+        }
+      },
+      "owners": [
+        "haruto"
+      ],
+      "referral": {
+        "npcId": "haruto",
+        "npcName": "Haruto",
+        "place": "Fischbrunnen"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Fischbrunnen",
+        "label": "Haruto perto do Fischbrunnen"
       }
     }
   ]

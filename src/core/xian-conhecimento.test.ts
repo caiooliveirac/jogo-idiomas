@@ -28,13 +28,13 @@ const dialogHasLine = (needle: string): boolean =>
   LEVELS.some(l => Object.values(xian.dialog[l]).some(n =>
     [...n.lines, ...n.choices.flatMap(c => c.reply ?? [])].some(line => line.de.includes(needle))))
 
-const NOVOS = ['liushifu', 'aqiang', 'fangli'] as const
-const INTENCOES_NOVAS = ['xian:chuzuche-liushifu', 'xian:dagu-aqiang', 'xian:shouji-fangli'] as const
+const NOVOS = ['liushifu', 'aqiang', 'fangli', 'sujing'] as const
+const INTENCOES_NOVAS = ['xian:chuzuche-liushifu', 'xian:dagu-aqiang', 'xian:shouji-fangli', 'xian:kuaidi-sujing'] as const
 
-describe("Xi'an · Guia de 6 para 9 moradores (#881)", () => {
-  it('precisa de ao menos 9 perfis (os 6 antigos + os 3 novos) com profissão, limites, lugar real e voz nos 3 níveis', () => {
+describe("Xi'an · Guia de 6 para 10 moradores (#881, #898)", () => {
+  it('cobre todos os 10 moradores com corpo de Xi\'an com profissão, limites, lugar real e voz nos 3 níveis', () => {
     const ids = Object.keys(xianBase.npcs).sort()
-    expect(ids).toEqual(['aqiang', 'fangli', 'hejie', 'laobai', 'laoma', 'laozhou', 'liushifu', 'xiaoyun', 'yangayi'])
+    expect(ids).toEqual(['aqiang', 'fangli', 'hejie', 'laobai', 'laoma', 'laozhou', 'liushifu', 'sujing', 'xiaoyun', 'yangayi'])
     const intentIds = new Set(xianBase.intents.map(i => i.intentId))
     for (const id of NOVOS) {
       const n = xianBase.npcs[id]
@@ -51,14 +51,14 @@ describe("Xi'an · Guia de 6 para 9 moradores (#881)", () => {
         expect(n.intro[l].target.trim(), `${id}.${l}`).not.toBe('')
       }
     }
-    // os 6 antigos seguem com o mesmo nome nas duas fontes
-    for (const id of ['xiaoyun', 'laoma', 'laobai', 'yangayi', 'laozhou', 'hejie']) {
+    // todos os 10 moradores seguem com o mesmo nome nas duas fontes
+    for (const id of ids) {
       expect(xianBase.npcs[id]?.name, id).toBe(xian.speakers[id])
     }
   })
 
-  it('3 intenções novas com aliases em pt + zh + rom, fato A1/A2/B1, encaminhamento a morador e lugar real', () => {
-    expect(xianBase.intents.length).toBe(10)
+  it('4 intenções novas com aliases em pt + zh + rom, fato A1/A2/B1, encaminhamento a morador e lugar real', () => {
+    expect(xianBase.intents.length).toBe(11)
     for (const id of INTENCOES_NOVAS) {
       const i = xianBase.intents.find(x => x.intentId === id)!
       expect(i.city, id).toBe('xian')
@@ -90,7 +90,14 @@ describe("Xi'an · Guia de 6 para 9 moradores (#881)", () => {
     expect(fact('xian:shouji-fangli')).toMatchObject({ place: '北广济街', quhao: '029', anosDeOficio: 10 })
     expect(dialogHasLine('零二九')).toBe(true)
     expect(dialogHasLine('十年')).toBe(true)
-    // a cena do conserto não dá preço: nenhum campo de preço nas 3 intenções novas
+    expect(fact('xian:kuaidi-sujing')).toMatchObject({ place: '莲湖路', npcId: 'sujing', origemBairro: '北院', tempoEnvioBrasil: '一个月' })
+    expect(dialogHasLine('送快递')).toBe(true)
+    expect(dialogHasLine('请他给我打电话')).toBe(true)
+    expect(dialogHasLine('你住在哪儿')).toBe(true)
+    expect(dialogHasLine('我住在鼓楼附近')).toBe(true)
+    expect(dialogHasLine('从巴西寄过来的，路上走了一个月')).toBe(true)
+    expect(dialogHasLine('以前陕西最大的官住在这里，人们叫它北院')).toBe(true)
+    // as cenas de conserto e entrega não dão preço: nenhum campo de preço nas 4 intenções novas
     for (const id of INTENCOES_NOVAS) {
       expect(Object.keys(fact(id)).filter(k => /yuan|cents|preco/i.test(k)), id).toEqual([])
     }
@@ -108,6 +115,9 @@ describe("Xi'an · Guia responde em chinês, pinyin e português, nos três nív
     ['手机坏了，在哪儿修？方丽的店在哪儿？', 'xian:shouji-fangli'],
     ['shouji huai le zai nali xiu', 'xian:shouji-fangli'],
     ['Onde fica a banca da Fāng Lì para consertar o celular quebrado?', 'xian:shouji-fangli'],
+    ['苏静在哪儿送快递？这里为什么叫北院门？', 'xian:kuaidi-sujing'],
+    ['su jing lianhulu song kuaidi beiyuanmen', 'xian:kuaidi-sujing'],
+    ['Onde fica a Sū Jìng entregadora de encomendas kuaidi e por que a rua se chama Beiyuanmen?', 'xian:kuaidi-sujing'],
     // fronteiras que não podem ser roubadas pelas intenções novas
     ['鼓楼几点打鼓', 'xian:gulou-laozhou'],
     ['羊肉泡馍多少钱', 'xian:paomo-laoma'],
@@ -144,6 +154,27 @@ describe("Xi'an · Guia responde em chinês, pinyin e português, nos três nív
     expect(a).toMatchObject({ known: false, referral: { npcId: 'fangli', place: '北广济街' } })
     const f = askNpc(base, 'xian', 'fangli', '西安鼓乐周末几点？', 'B1')
     expect(f).toMatchObject({ known: false, referral: { npcId: 'aqiang', place: '鼓楼东广场' } })
+
+    // Sū Jìng responde sobre encomendas no tom dela e encaminha fora do recorte; quem não entrega encaminha para ela + diário
+    for (const level of LEVELS) {
+      const s = askNpc(base, 'xian', 'sujing', '苏静在哪儿送快递？', level)
+      expect(s).toMatchObject({ matched: true, known: true, intentId: 'xian:kuaidi-sujing', npcName: 'Sū Jìng' })
+      expect(s.canonicalFact).toEqual(askGuide(base, 'xian', '苏静在哪儿送快递？', level).canonicalFact)
+
+      const enc = askNpc(base, 'xian', 'laozhou', '谁送快递？莲湖路的苏静在哪儿？', level)
+      expect(enc).toMatchObject({ matched: true, known: false, intentId: 'xian:kuaidi-sujing' })
+      expect(enc.referral).toMatchObject({ npcId: 'sujing', npcName: 'Sū Jìng', place: '莲湖路' })
+      expect(enc.canonicalFact).toBeUndefined()
+      expect(enc.diaryEntry?.kind).toBe('encaminhamento')
+      const diario = addDiaryEntry(emptyDiary(), enc.diaryEntry!, 1_800_000_000_000)
+      expect(diario.entries.some(e => e.kind === 'encaminhamento' && e.place === '莲湖路')).toBe(true)
+
+      const fora = askNpc(base, 'xian', 'sujing', '手机坏了，在哪儿修？', level)
+      expect(fora).toMatchObject({ matched: true, known: false, intentId: 'xian:shouji-fangli' })
+      expect(fora.referral).toMatchObject({ npcId: 'fangli', npcName: 'Fāng Lì', place: '北广济街' })
+      expect(fora.canonicalFact).toBeUndefined()
+      expect(fora.diaryEntry?.kind).toBe('encaminhamento')
+    }
   })
 
   it('pergunta absurda não inventa fato: matched false, 3 sugestões de Xi\'an, sem diário', () => {
@@ -156,10 +187,12 @@ describe("Xi'an · Guia responde em chinês, pinyin e português, nos três nív
         expect(g.suggestions).toHaveLength(3)
         expect(g.suggestions.every(s => s.intentId.startsWith('xian:'))).toBe(true)
       }
-      const n = askNpc(base, 'xian', 'liushifu', '宇宙飞船多少钱', level)
-      expect(n).toMatchObject({ matched: false, known: false })
-      expect(n.suggestions).toHaveLength(3)
-      expect(n.diaryEntry).toBeUndefined()
+      for (const npcId of ['liushifu', 'sujing'] as const) {
+        const n = askNpc(base, 'xian', npcId, '宇宙飞船多少钱', level)
+        expect(n).toMatchObject({ matched: false, known: false })
+        expect(n.suggestions).toHaveLength(3)
+        expect(n.diaryEntry).toBeUndefined()
+      }
     }
   })
 })

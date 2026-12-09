@@ -3,7 +3,7 @@
 // ausência de seletores CSS no texto do jogador, resolução real de todos os destaques e cobertura de FICHAS.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CANONICAL_KNOWLEDGE, askGuide, askNpc } from './conhecimento.ts'
+import { CANONICAL_KNOWLEDGE, askGuide, askNpc, npcProfileFor } from './conhecimento.ts'
 import {
   applyGuideHighlight,
   clearGuideHighlight,
@@ -188,7 +188,7 @@ describe('revisão adversarial #648: destaques reais e cobertura de FICHAS', () 
     for (const [cityId, fichas] of Object.entries(FICHAS)) {
       expect(base.cities[cityId], cityId).toBeDefined()
       for (const npcId of Object.keys(fichas)) {
-        const perfil = base.npcs[npcId]
+        const perfil = npcProfileFor(base, cityId, npcId)!
         expect(perfil, `${cityId}/${npcId}`).toBeDefined()
         expect(perfil.city).toBe(cityId)
         expect(perfil.profession?.trim().length).toBeGreaterThan(0)
