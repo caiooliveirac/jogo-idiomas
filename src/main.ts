@@ -1108,7 +1108,7 @@ const novaConversa = (id: string) => {
           saveState(g)
           return res
         },
-        temAudio: (npcId, orig) => hasAudio({ who: npcId, de: orig, pt: '' }),
+        temAudio: (npcId, orig) => hasAudio({ who: npcId, de: orig }),
         tocarAudio: (npcId, orig, pt = '') => playLine({ who: npcId, de: orig, pt }),
         abrirNpc: alvo => {
           const conv = conversaDe(id)

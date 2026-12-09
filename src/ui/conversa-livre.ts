@@ -886,7 +886,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           if (!exp) return
           try {
             if (d.tarefas?.tocarAudio?.(instAtiva.mentorNpc, exp.fala.orig, exp.fala.pt)) return
-            if (d.voz) void tocador.tocar(exp.fala.orig, ritmo(), 'ouvir_traducao').catch(() => {})
+            if (d.voz) void tocador.tocar(exp.fala.orig, ritmo(), 'ensaio').catch(() => {})
           } catch { /* degrada limpo sem áudio */ }
         }
       })
