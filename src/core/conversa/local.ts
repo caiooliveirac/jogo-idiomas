@@ -8,46 +8,67 @@ const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
 const sorteio = <T>(xs: T[], semente: number) => xs[Math.abs(semente) % xs.length]
 
 /**
- * Falas curtas e honestas de quem está ocupado/sem tempo agora, para os 6 idiomas do jogo.
- * Usadas pelo fallback local quando o modo offline não entende uma pergunta livre (e pelo piso derivado),
- * alternadas por turno para nunca fingir conversa nem repetir a mesma frase em seguida.
+ * Três variantes curtas, nos 6 idiomas: o morador não consegue responder bem àquilo agora
+ * e convida a perguntar de novo em um momento. O ramo final do modo local escolhe uma
+ * que ainda não esteja em `ultimasFalas` (a lista cheia só volta se todas já foram ditas).
+ * `rom` fica vazio nos latinos e preenchido em ja/zh/arz.
  */
 export const FALAS_OCUPADO: Record<string, readonly Fala[]> = {
   en: [
-    { orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: 'Desculpe, estou um pouco ocupado agora. Fala comigo daqui a pouco!' },
-    { orig: 'Apologies, I haven’t a second at the moment. Let’s have a proper chat later!', rom: '', pt: 'Desculpe, não tenho um segundo agora. A gente conversa direito depois!' },
-    { orig: 'Bit flat out here just now — come back in a few minutes and we’ll talk!', rom: '', pt: 'Estou na correria aqui agora — volta em alguns minutos que a gente conversa!' },
+    { orig: 'Sorry, I can’t answer that well just now. Ask me again in a minute!', rom: '', pt: 'Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um minuto!' },
+    { orig: 'I haven’t a good answer for that at the moment. Ask me again in a bit!', rom: '', pt: 'Não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!' },
+    { orig: 'I can’t answer that properly right now. Come back and ask me again shortly!', rom: '', pt: 'Não consigo responder bem a isso agora. Volta e pergunta de novo daqui a pouco!' },
   ],
   de: [
-    { orig: 'Entschuldigung, ich habe gerade viel zu tun. Sprechen wir später weiter!', rom: '', pt: 'Desculpe, estou bem ocupado agora. Conversamos mais tarde!' },
-    { orig: 'Tut mir leid, im Moment habe ich leider keine Zeit. Komm später gern wieder vorbei!', rom: '', pt: 'Sinto muito, no momento não tenho tempo. Volta depois com calma!' },
-    { orig: 'Gerade ist hier viel los — lass uns ein bisschen später in Ruhe reden.', rom: '', pt: 'Está bem corrido aqui agora — vamos conversar com calma um pouco mais tarde.' },
+    { orig: 'Entschuldigung, das kann ich gerade nicht gut beantworten. Frag mich gleich noch einmal!', rom: '', pt: 'Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a pouco!' },
+    { orig: 'Tut mir leid, darauf kann ich im Moment nicht gut antworten. Frag mich später noch einmal!', rom: '', pt: 'Sinto muito, não consigo responder bem a isso neste momento. Pergunta de novo mais tarde!' },
+    { orig: 'Das beantworte ich gerade nicht gut. Frag mich in einem Moment noch einmal!', rom: '', pt: 'Não consigo responder bem a isso agora. Pergunta de novo daqui a um momento!' },
   ],
   fr: [
-    { orig: 'Désolé, je suis un peu occupé là. On en reparle un peu plus tard !', rom: '', pt: 'Desculpe, estou um pouco ocupado agora. A gente conversa um pouco mais tarde!' },
-    { orig: 'Pardon, je n’ai pas trop le temps en ce moment. Revenez me voir tout à l’heure !', rom: '', pt: 'Perdão, não tenho muito tempo neste momento. Volte falar comigo daqui a pouco!' },
-    { orig: 'Je suis un peu pris maintenant — on prendra le temps d’en discuter plus tard.', rom: '', pt: 'Estou um pouco enrolado agora — depois conversamos sobre isso com calma.' },
+    { orig: 'Désolé, je ne peux pas bien répondre à ça maintenant. Redemandez-moi dans un moment !', rom: '', pt: 'Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um momento!' },
+    { orig: 'Pardon, je n’ai pas une bonne réponse pour ça en ce moment. Reposez-moi la question tout à l’heure !', rom: '', pt: 'Perdão, não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!' },
+    { orig: 'Je ne saurais pas bien répondre à ça maintenant. Redemandez-moi un peu plus tard !', rom: '', pt: 'Não consigo responder bem a isso agora. Pergunta de novo um pouco mais tarde!' },
   ],
   ja: [
-    { orig: 'すみません、今ちょっと手が離せません。またあとで話しましょう。', rom: 'Sumimasen, ima chotto te ga hanasemasen. Mata ato de hanashimashō.', pt: 'Desculpe, agora estou sem tempo livre. Vamos conversar mais tarde.' },
-    { orig: 'ごめんなさい、今少しバタバタしています。あとでゆっくり話しましょう。', rom: 'Gomen nasai, ima sukoshi batabata shite imasu. Ato de yukkuri hanashimashō.', pt: 'Desculpe, estou um pouco na correria agora. Vamos conversar com calma depois.' },
-    { orig: '今ちょっと急いでいます。また声をかけてくださいね。', rom: 'Ima chotto isoide imasu. Mata koe o kakete kudasai ne.', pt: 'Estou um pouco apressado agora. Pode falar comigo de novo depois.' },
+    { orig: 'すみません、今それにはうまく答えられません。またあとで聞いてください。', rom: 'Sumimasen, ima sore ni wa umaku kotaeraremasen. Mata ato de kiite kudasai.', pt: 'Desculpe, agora não consigo responder bem a isso. Pergunte de novo mais tarde.' },
+    { orig: 'ごめんなさい、今はうまく答えられません。少ししたらもう一度聞いてください。', rom: 'Gomen nasai, ima wa umaku kotaeraremasen. Sukoshi shitara mō ichido kiite kudasai.', pt: 'Desculpe, agora não consigo responder bem. Daqui a pouco pergunte de novo.' },
+    { orig: '今それにはうまく答えられないんです。またあとで聞いてくれますか。', rom: 'Ima sore ni wa umaku kotaerarenai n desu. Mata ato de kiite kuremasu ka.', pt: 'Agora não consigo responder bem a isso. Pode perguntar de novo mais tarde?' },
   ],
   zh: [
-    { orig: '不好意思，我现在有点儿忙，等会儿再聊吧。', rom: 'Bù hǎoyìsi, wǒ xiànzài yǒudiǎnr máng, děnghuìr zài liáo ba.', pt: 'Desculpe, estou um pouco ocupado agora, conversamos daqui a pouco.' },
-    { orig: '抱歉，这会儿手头有点事，回头咱们慢慢聊。', rom: 'Bàoqiàn, zhèhuìr shǒutóu yǒudiǎn shì, huítóu zánmen mànmàn liáo.', pt: 'Desculpe, estou resolvendo umas coisas agora, depois conversamos com calma.' },
-    { orig: '真对不起，现在没空细说，过一会儿再来找我吧。', rom: 'Zhēn duìbuqǐ, xiànzài méikòng xìshuō, guò yíhuìr zài lái zhǎo wǒ ba.', pt: 'Desculpe mesmo, agora não tenho tempo para conversar direito, passa aqui daqui a pouco.' },
+    { orig: '不好意思，这个我现在答不好。过一会儿再问我吧。', rom: 'Bù hǎoyìsi, zhège wǒ xiànzài dá bù hǎo. Guò yíhuìr zài wèn wǒ ba.', pt: 'Desculpe, isso eu não consigo responder bem agora. Pergunta de novo daqui a pouco.' },
+    { orig: '抱歉，这会儿我答不好这个。等一下再问我一次吧。', rom: 'Bàoqiàn, zhèhuìr wǒ dá bù hǎo zhège. Děng yíxià zài wèn wǒ yí cì ba.', pt: 'Desculpe, agora não consigo responder bem a isso. Daqui a pouco pergunta de novo.' },
+    { orig: '真对不起，这个我现在说不好。过一会儿再来问我吧。', rom: 'Zhēn duìbuqǐ, zhège wǒ xiànzài shuō bù hǎo. Guò yíhuìr zài lái wèn wǒ ba.', pt: 'Desculpe mesmo, isso eu não consigo responder bem agora. Volta daqui a pouco e pergunta de novo.' },
   ],
   arz: [
-    { orig: 'معلش، أنا مشغول شوية دلوقتي. نتكلم بعدين على رواقة!', rom: 'Maʿleš, ana mašġūl šwayya dilwaʾti. Nitkallim baʿdēn ʿala rawāʾa!', pt: 'Desculpe, estou um pouco ocupado agora. Conversamos depois com calma!' },
-    { orig: 'آسف، معنديش وقت دلوقتي خالص. ارجعلي كمان شوية نتكلم!', rom: 'Āsif, maʿandīš waʾt dilwaʾti khāliṣ. Irgaʿli kamān šwayya nitkallim!', pt: 'Desculpe, estou sem tempo nenhum agora. Volta daqui a pouco para a gente conversar!' },
-    { orig: 'معلش يا سيدي، الدنيا زحمة معايا دلوقتي. نتكلم تاني بعد شوية.', rom: 'Maʿleš ya sīdi, id-dunya zaḥma maʿāya dilwaʾti. Nitkallim tāni baʿd šwayya.', pt: 'Desculpe, estou na correria agora. A gente conversa de novo daqui a pouco.' },
+    { orig: 'معلش، مش قادر أجاوب على ده كويس دلوقتي. اسألني تاني كمان شوية!', rom: 'Maʿleš, miš ʾādir aǧāwib ʿala da kuwayyis dilwaʾti. Isʾalni tāni kamān šwayya!', pt: 'Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a pouco!' },
+    { orig: 'آسف، دلوقتي مش هعرف أرد على ده كويس. ارجعلي بعد شوية واسأل تاني!', rom: 'Āsif, dilwaʾti miš haʿraf arudd ʿala da kuwayyis. Irgaʿli baʿd šwayya w-isʾal tāni!', pt: 'Desculpe, agora não consigo responder bem a isso. Volta daqui a pouco e pergunta de novo!' },
+    { orig: 'معلش، الإجابة دي مش هتطلع كويسة دلوقتي. اسألني تاني بعد شوية.', rom: 'Maʿleš, il-igāba di miš hatṭlaʿ kuwayyisa dilwaʾti. Isʾalni tāni baʿd šwayya.', pt: 'Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a pouco.' },
   ],
 }
 
 export function falasOcupado(lang: string): Fala[] {
   const xs = FALAS_OCUPADO[lang] ?? (lang === 'ar' ? FALAS_OCUPADO.arz : FALAS_OCUPADO.en)
   return xs.map(f => ({ ...f }))
+}
+
+/** Chaves da fala dita (orig e rom). O pt é só glosa e não entra: em ja ele viraria kana e colidiria à toa. */
+function chavesFala(lang: string, f: Fala): string[] {
+  return [f.orig, f.rom].map(s => normalizar(lang, s)).filter(Boolean)
+}
+
+/**
+ * Variantes de ocupado que ainda não aparecem em `ultimasFalas`.
+ * Se todas já foram ditas, volta a lista cheia (sempre há uma fala para devolver).
+ */
+function poolOcupado(lang: string, ultimas: readonly Fala[]): readonly Fala[] {
+  const todas = FALAS_OCUPADO[lang] ?? (lang === 'ar' ? FALAS_OCUPADO.arz : FALAS_OCUPADO.en)
+  const ditas = new Set(ultimas.flatMap(f => chavesFala(lang, f)))
+  const livres = todas.filter(f => chavesFala(lang, f).every(n => !ditas.has(n)))
+  return livres.length ? livres : todas
+}
+
+function marcarLimite(r: RespostaNpc): RespostaNpc & { limiteLocal: true } {
+  return { ...r, limiteLocal: true }
 }
 
 function base(over: Partial<RespostaNpc>): RespostaNpc {
@@ -61,7 +82,7 @@ export interface EntradaLocal {
 }
 
 /** Resposta sem modelo. `sugestoes` vem da unidade em foco (itens do currículo). */
-export function respostaLocal(e: EntradaLocal): RespostaNpc {
+export function respostaLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean } {
   const { ficha: f, memoria: m } = e
   const lang = f.lang
   const crua = e.entrada.toLowerCase()
@@ -132,13 +153,21 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // "Cheers" funciona como agradecimento sem pedido ativo e como despedida com marcador de saída ("Cheers, bye", "Cheers then").
   // "Sorry?" / "Pardon?" curtos (<= 2 palavras) viram "não entendi"; "Sorry, where's…?" / "Sorry, could I get…?" seguem adiante.
   const enPedido = en && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
-  const enOque = en && diz('What is', "What's", 'Whats', 'What are', 'How do you say', 'What do you call')
+  // #922: sem objeto citado, só demonstrativo aponta um objeto. "What's good to eat…?" e
+  // "What are the monks famous for?" não são "What's this?". "What?" curto segue "não entendi";
+  // "What is" / "What's" / "Whats" / "What are" (mesmo curtos) não caem nesse ramo.
+  const enOque = en && diz(
+    'What is this', 'What is that', "What's this", "What's that", 'Whats this', 'Whats that',
+    'What are these', 'What are those', 'How do you say this', 'How do you say that',
+    'What do you call this', 'What do you call that',
+  )
+  const enOqueCurto = en && diz('What is', "What's", 'Whats', 'What are')
   const enTchau = en && (diz('Goodbye', 'Bye', 'Bye bye', 'See you', 'See you later', 'See you soon', 'See ya', 'Take care', 'Have a good day', 'Have a nice day', 'Have a lovely day', 'Good night', 'Goodnight', 'Slán')
     || (diz('Cheers') && diz('then', 'later', 'mate', 'folks', 'off', 'gotta go', 'leaving')))
   const enObrigado = en && diz('Thank you', 'Thanks', 'Thanks a million', 'Thanks so much', 'Thanks a lot', 'Cheers', 'Cheers for that', 'Go raibh maith agat')
   const enNaoEntendi = en && (diz("I don't understand", 'I dont understand', 'I do not understand', "Don't understand", 'Dont understand', "I don't get it", 'I dont get it',
     'Again please', 'Say that again', 'One more time', 'Slower please', 'Slowly please', 'More slowly', 'Speak slower', 'Could you repeat', 'Can you repeat', 'Repeat please', 'What does that mean')
-    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOque && !enPedido && t.trim().split(' ').filter(Boolean).length <= 2))
+    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOqueCurto && !enPedido && t.trim().split(' ').filter(Boolean).length <= 2))
   const enOi = en && (diz('Hello', 'Hi', 'Hiya', 'Hey', 'Good morning', 'Good afternoon', 'Good evening', 'How are you', "How's it going", 'Hows it going', 'How is it going', 'How are things', 'Dia duit')
     || (diz('Morning') && t.trim().split(' ').filter(Boolean).length <= 2))
 
@@ -226,11 +255,11 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }
-  const ocupadas = FALAS_OCUPADO[lang] ?? (lang === 'ar' ? FALAS_OCUPADO.arz : FALAS_OCUPADO.en)
-  return base({
+  const ocupadas = poolOcupado(lang, m.ultimasFalas)
+  return marcarLimite(base({
     fala: [{ ...sorteio([...ocupadas], e.turno) }],
-    entendeu: !pt, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
-  })
+    entendeu: false, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
+  }))
 }
 
 /** Profissões, nacionalidades e estados que aparecem capitalizados depois de "Ich bin" e não são nome próprio.
