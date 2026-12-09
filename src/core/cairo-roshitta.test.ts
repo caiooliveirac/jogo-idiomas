@@ -127,6 +127,10 @@ describe('missão roshitta: estrutura e norte', () => {
       expect(idxBase, id).toBeGreaterThanOrEqual(0)
       m.capitulos!.forEach((c, idx) => {
         if (FIOS_1_4.test(String(c.if))) expect(idx, `${id} ${c.node}`).toBeLessThan(idxBase)
+        if (idx > idxBase) {
+          // Lotes seguintes têm sua própria flag de conclusão; não podem esconder um capítulo antigo.
+          expect(c.done, `${id} ${c.node}`).not.toMatch(FIOS_1_4)
+        }
       })
     }
   })
