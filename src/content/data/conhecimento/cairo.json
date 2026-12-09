@@ -520,6 +520,57 @@
           "pt": "Chefe, isso não é da minha área, não sei. Pergunte a quem sabe."
         }
       }
+    },
+    "amira": {
+      "id": "amira",
+      "name": "Amira",
+      "city": "cairo",
+      "place": "Largo do Khan",
+      "tone": "carinhosa, hospitaleira e acolhedora, chama todos de ya habibi",
+      "profession": "Artesã de lanternas de cobre coloridas (فوانيس نحاس ملونة) com ateliê/salinha (أوضة) no Largo do Khan; deixa o livro na mesa (ترابيزة) na sala e recebe visitas com chá ou água, sem café.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não serve café (isso é com o ʿAmm Sayyid na ahwa)",
+        "Não conserta celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume"
+      ],
+      "knownIntents": [
+        "cairo:lanternas-amira",
+        "cairo:ajuda-costumes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أنا أميرة.",
+          "pt": "Olá, meu querido! Eu sou a Amira."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! أنا أميرة، ساكنة هنا في ساحة الخان.",
+          "pt": "Olá, meu querido! Eu sou a Amira, moro aqui no Largo do Khan."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! أنا أميرة، ساكنة هنا وعندي أوضة صغيرة للشغل.",
+          "pt": "Meu querido, que pergunta boa! Eu moro aqui e tenho uma salinha para o trabalho."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله يا حبيبي، دي ما أعرفهاش.",
+          "pt": "Por Deus, meu querido, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
     }
   },
   "intents": [
@@ -1078,7 +1129,8 @@
         "tarek",
         "zeinab",
         "hoda",
-        "omar"
+        "omar",
+        "amira"
       ],
       "referral": {
         "npcId": "hasan",
@@ -1327,6 +1379,86 @@
         "kind": "mapa",
         "place": "Suq al-Sagha",
         "label": "Suq al-Sagha"
+      }
+    },
+    {
+      "intentId": "cairo:lanternas-amira",
+      "city": "cairo",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "أميرة بتعمل فوانيس نحاس في ساحة الخان؟",
+        "pt": "A Amira faz lanternas de cobre no Largo do Khan?"
+      },
+      "aliases": {
+        "pt": [
+          "amira",
+          "lanterna da amira",
+          "lanternas da amira",
+          "lanternas de cobre",
+          "lanterna de cobre",
+          "fanoos",
+          "fawanis",
+          "largo do khan",
+          "atelie da amira",
+          "sala da amira",
+          "faz lanternas"
+        ],
+        "arz": [
+          "أميرة",
+          "فانوس",
+          "فوانيس",
+          "الفانوس ده بتاعك",
+          "الفوانيس هنا في الخان",
+          "فوانيس نحاس",
+          "فوانيس نحاس ملونة",
+          "ساحة الخان",
+          "أوضة أميرة",
+          "الخان"
+        ],
+        "rom": [
+          "amira",
+          "fanoos",
+          "fawanis",
+          "el fanoos",
+          "el fawanis",
+          "sahet el khan",
+          "oda amira",
+          "fawanees nuhas"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:lanternas-amira",
+        "data": {
+          "place": "Largo do Khan",
+          "npcId": "amira"
+        },
+        "text": {
+          "A1": {
+            "target": "أميرة بتعمل فوانيس في ساحة الخان.",
+            "pt": "A Amira faz lanternas no Largo do Khan."
+          },
+          "A2": {
+            "target": "أميرة بتعمل فوانيس نحاس في ساحة الخان، وعندها أوضة هناك.",
+            "pt": "A Amira faz lanternas de cobre no Largo do Khan e tem uma sala lá."
+          },
+          "B1": {
+            "target": "أميرة بتعمل فوانيس نحاس ملونة في ساحة الخان، وعندها أوضة صغيرة للشغل. الصبح الساحة هادية وجميلة، وبالليل بتبقى زحمة شوية بالناس والفوانيس.",
+            "pt": "A Amira faz lanternas de cobre coloridas no Largo do Khan e tem uma salinha para o trabalho. De manhã a praça é tranquila e bonita; à noite fica um pouco movimentada com gente e lanternas."
+          }
+        }
+      },
+      "owners": [
+        "amira"
+      ],
+      "referral": {
+        "npcId": "amira",
+        "npcName": "Amira",
+        "place": "Largo do Khan"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Largo do Khan",
+        "label": "Largo do Khan"
       }
     }
   ]
