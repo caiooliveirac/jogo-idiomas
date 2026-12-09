@@ -230,6 +230,15 @@ const lexDublin: [string, string[], string, NivelCurriculo, number, string, stri
   ['library', ['library', 'the library', 'the old library', 'libraries'], 'biblioteca', 'A1', 19, 'conversa livre · objetos de Dublin'],
   ['book-of-kells', ['book of kells', 'the book of kells'], 'Livro de Kells (manuscrito medieval)', 'A1', 20, 'conversa livre · objetos de Dublin'],
   ['stamp', ['stamp', 'a stamp', 'the stamp', 'stamps'], 'selo', 'A1', 21, 'conversa livre · objetos de Dublin'],
+  ['train', ['train', 'trains'], 'trem', 'A1', 22, 'cena-aula · Connolly Station'],
+  ['green-bag', ['green bag', 'green suitcase'], 'mala verde', 'A1', 23, 'cena-aula · Connolly Station'],
+  ['luggage-tag', ['luggage tag', 'luggage tags', 'the tag', 'the tags'], 'etiqueta da mala', 'A1', 24, 'cena-aula · Connolly Station'],
+  ['receipt', ['receipt', 'receipts'], 'recibo', 'A1', 25, 'cena-aula · Connolly Station'],
+  ['owner', ['owner', 'owners'], 'dono', 'A1', 26, 'cena-aula · Connolly Station'],
+  ['lost-and-found', ['lost and found', 'lost & found'], 'achados e perdidos', 'A1', 27, 'cena-aula · Connolly Station'],
+  ['help-with', ['help with', 'give you a hand'], 'ajudar com', 'A1', 28, 'cena-aula · Connolly Station'],
+  ['left-behind', ['left behind', 'left my bag', 'left the bag'], 'deixou para trás', 'A1', 29, 'cena-aula · Connolly Station'],
+  ['collect-bag', ['collect the bag', 'collect my bag', 'pick up the bag'], 'retirar a mala', 'A1', 30, 'cena-aula · Connolly Station'],
 ]
 
 export const curriculoEn: CurriculoIdioma = {
