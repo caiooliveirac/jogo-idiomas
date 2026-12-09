@@ -1,0 +1,94 @@
+=== Evidências da issue #941 (parte r5t3 da missão #819) ===
+Data UTC: 2026-12-09T13:20:21Z
+Branch: agente/941-criar-script-de-avaliacao-de-qualidade-c
+Commit implementação: 2179ab80
+
+=== 1. Suíte unitária sem ANTHROPIC_API_KEY e sem rede ===
+$ env -u ANTHROPIC_API_KEY npx vitest run scripts/avaliar-conversa-qualidade.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ scripts/avaliar-conversa-qualidade.test.ts (20 tests) 1304ms
+   ✓ executarBateria (HTTP mockado) e CLI sem rede (5)
+     ✓ CLI --help funciona (exit 0) e documenta flags e variáveis de ambiente 310ms
+     ✓ CLI formata comparativo via --antes-json e --depois-json sem rede e reflete aprovação do depois no exit code 613ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  10:20:22
+   Duration  2.64s (tests 73%, import 19%, transform 8%)
+
+
+=== 2. CLI --help ===
+$ node scripts/avaliar-conversa-qualidade.mjs --help
+Uso:
+  node scripts/avaliar-conversa-qualidade.mjs --url <URL> [opções]
+  node scripts/avaliar-conversa-qualidade.mjs --antes-url <URL> --depois-url <URL> [opções]
+  node scripts/avaliar-conversa-qualidade.mjs --antes-json <ARQ> --depois-json <ARQ> [opções]
+
+Avalia a qualidade real das conversas dos NPCs contra o servidor jogo-conversa com
+verificadores determinísticos (sempre ativos) + juiz LLM estruturado (@anthropic-ai/sdk).
+
+Opções:
+  --url <url>             URL base do servidor jogo-conversa (ou env CONVERSA_URL)
+  --antes-url <url>       URL do servidor "antes" para modo comparativo antes × depois
+  --depois-url <url>      URL do servidor "depois" para modo comparativo antes × depois
+  --antes-json <arq>      Arquivo JSON salvo do "antes" para reformatar comparativo sem rede
+  --depois-json <arq>     Arquivo JSON salvo do "depois" para reformatar comparativo sem rede
+  --cenario <id[,id...]>  Filtra cenários (pode repetir a flag; aceita id completo ou npc)
+  --nivel <A1|A2|B1>      Nível do jogador enviado ao servidor (padrão: A1)
+  --json [arq]            Saída estruturada em JSON (stdout se sem arquivo, ou salva em <arq>)
+  --markdown [arq]        Saída em Markdown (stdout se sem arquivo, ou salva em <arq>)
+  --sem-juiz              Roda apenas verificadores determinísticos (não chama juiz LLM)
+  --max-exemplos <3..5>   Número de diálogos no comparativo antes × depois (padrão: 5)
+  --help, -h, --ajuda     Mostra esta ajuda e sai com código 0
+
+Variáveis de ambiente:
+  ANTHROPIC_API_KEY       Chave da API Anthropic para o juiz LLM (obrigatória salvo com --sem-juiz)
+  JUIZ_MODELO             Modelo do juiz LLM (padrão: claude-opus-5-5)
+  CONVERSA_URL            URL padrão do servidor quando --url não for passado
+  CF_ACCESS_CLIENT_ID     Opcional: Service Token do Cloudflare Access
+  CF_ACCESS_CLIENT_SECRET Opcional: segredo do Cloudflare Access
+
+Cenários fixos disponíveis (6):
+  - dublin-ronan     (dublin/ronan, en, ex-derivado) — Rónán — St Stephen’s Green (caso do pato)
+  - dublin-ciaran    (dublin/ciaran, en) — Ciarán — Mala verde na plataforma 2 (aceite T-20)
+  - dublin-maeve     (dublin/maeve, en) — Maeve — Monges e Old Library (caso Safari mobile)
+  - dublin-eoin      (dublin/eoin, en, ex-derivado) — Eoin — Mala perdida e Merrion Square (caso 09:25)
+  - dublin-fiona     (dublin/fiona, en, ex-derivado) — Fiona — St Stephen’s Green e Grafton Street (ex-derivado)
+  - kyoto-kenji      (kyoto/kenji, ja, ex-derivado) — Kenji — Konbini da Ninenzaka em Kyoto (ex-derivado)
+
+Códigos de saída:
+  0  Todos os cenários avaliados (ou do "depois", no comparativo) passaram nos critérios críticos.
+  1  Algum cenário falhou, erro de argumentos ou ANTHROPIC_API_KEY ausente sem --sem-juiz.
+
+=== 3. CLI sem ANTHROPIC_API_KEY e sem --sem-juiz (deve sair com código 1 sem inventar nota) ===
+$ env -u ANTHROPIC_API_KEY node scripts/avaliar-conversa-qualidade.mjs --url http://127.0.0.1:4181
+Erro: ANTHROPIC_API_KEY não definida: não é possível rodar o juiz LLM sem chave. Defina ANTHROPIC_API_KEY ou passe --sem-juiz para rodar apenas os verificadores determinísticos.
+EXIT_CODE=1
+
+=== 4. Verificação completa (npm run check && npm run build) ===
+CHECK_EXIT=0 · BUILD_EXIT=0
+1596: Test Files  276 passed (276)
+1597:      Tests  4465 passed | 1 expected fail | 1 skipped (4467)
+1599:   Duration  805.66s (tests 86%, import 12%, transform 1%)
+1688:=== VALIDAÇÃO DE ENTREGA: PASS ===
+--- build ---
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+
+✓ built in 2.77s
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 544 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:     0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:    34.90 kB
+dist-server/conversa.mjs             4,965.30 kB │ gzip: 1,202.04 kB
+
+✓ built in 506ms
