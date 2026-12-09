@@ -1040,8 +1040,9 @@ const novaConversa = (id: string) => {
       // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
       // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
       // o passo pago da cena acontece sem cobrar nem entregar de novo.
-      aplicarVenda(g, r, ficha.nome)
-      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda), assistida: turno.porSugestao }) : null
+      const vendeu = aplicarVenda(g, r, ficha.nome)
+      const cena = turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
+        ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, itemVendido: vendeu ? r.venda?.item : undefined, assistida: turno.porSugestao }) : null
       aplicarErros(g, r, Date.now())
       saveState(g)
       if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`

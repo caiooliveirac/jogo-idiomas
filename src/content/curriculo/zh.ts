@@ -42,7 +42,7 @@ const vida: Licao[] = [
     ['zhe-na', '这 / 那 (这个、那个): este, aquele', ['这', '那'], ['zhè', 'nà']],
   ] },
   { secao: 'Lição 4 (I\'d like a fried diced chicken with peanuts)', can: [
-    ['pedir-comida', 'fe', 'Pedir comida num restaurante', ['我要…', '来一个…', '服务员'], ['wǒ yào…', 'lái yí gè…', 'fúwùyuán'], true],
+    ['pedir-comida', 'fe', 'Pedir comida num restaurante', ['我要…', '来一个…', '来一碗…', '服务员'], ['wǒ yào…', 'lái yí gè…', 'lái yì wǎn…', 'fúwùyuán'], true],
     ['dizer-restricao-alimentar', 'fe', 'Dizer o que não come ou pedir sem pimenta', ['不要辣的', '我不吃肉'], ['bú yào là de', 'wǒ bù chī ròu'], true],
     ['pedir-a-conta', 'fe', 'Pedir a conta ou para levar', ['买单', '打包'], ['mǎidān', 'dǎbāo'], true],
   ], gram: [
@@ -138,11 +138,12 @@ const lexXian: [string, string[], string, number, string][] = [
   ['热水', ['rèshuǐ', 'rè shuǐ'], 'água quente', 18, 'conversa livre · farmácia da Hé Jiě no 大皮院'],
   ['感冒药', ['gǎnmàoyào', 'gǎn mào yào'], 'remédio para resfriado', 19, 'conversa livre · farmácia da Hé Jiě no 大皮院'],
   ['体温计', ['tǐwēnjì', 'tǐ wēn jì'], 'termômetro', 20, 'conversa livre · farmácia da Hé Jiě no 大皮院'],
+  ['泡馍', ['pàomó', 'pào mó'], 'pão partido no caldo (pàomó)', 21, 'conversa livre · loja do Lǎo Mǎ'],
 ]
 
 export const curriculoZh: CurriculoIdioma = {
   lang: 'zh',
-  versao: 'zh-2026.12.4',
+  versao: 'zh-2026.12.5',
   cidade: 'xian',
   fontes: [
     { id: 'gf0025-2021', obra: '国际中文教育中文水平等级标准 (Chinese Proficiency Grading Standards for International Chinese Language Education)', edicao: 'GF0025-2021, em vigor desde 01/07/2021', editora: '教育部 / 国家语言文字工作委员会', ano: 2021, url: 'https://www.bjnews.com.cn/detail/161717372515395.html', papel: 'programa oficial: 三等九级; nível 1 = 269 sílabas, 300 hanzi, 500 palavras, 48 pontos de gramática, 100 hanzi de escrita à mão' },
