@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  3 passed (3)
+      Tests  107 passed (107)
+   Start at  16:25:05
+   Duration  4.21s (tests 47%, import 38%, transform 14%)
+
