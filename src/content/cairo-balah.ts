@@ -54,8 +54,8 @@ function cenas(n: Level): Dialog {
         reply: [
           diz('zeinab', {
             A1: ['لأ يا حبيبي! نادية بتبيع بلح وموز بالجنيه بس.', '«Laʾ ya ḥabībi! Nadya bitbīʿ balaḥ w-mōz bil-ginēh bass.» Não, meu querido! A Nadia só vende tâmaras e bananas em libras.'],
-            A2: ['لأ يا حبيبي! الشاي عند عم سيد، ونادية بتبيع بلح وموز بالجنيه مش بالدولار.', 'Não, meu querido! O chá é com o ʿAmm Sayyid, e a Nadia vende tâmaras e bananas em libras, não em dólares.'],
-            B1: ['لأ يا حبيبي! الشاي في قهوة عم سيد، أما نادية فبتبيع بلح وموز بس وكل حاجة عندها بالجنيه المصري.', 'Não, meu querido! O chá é na ahwa do ʿAmm Sayyid; já a Nadia só vende tâmaras e bananas e tudo com ela é em libras egípcias.'],
+            A2: ['لأ يا حبيبي! الشاي عند عم سيد، ونادية بتبيع بلح وموز بالجنيه مش بالدولار.', 'Não, meu querido! O chá é com o Amm Sayyid, e a Nadia vende tâmaras e bananas em libras, não em dólares.'],
+            B1: ['لأ يا حبيبي! الشاي في قهوة عم سيد، أما نادية فبتبيع بلح وموز بس وكل حاجة عندها بالجنيه المصري.', 'Não, meu querido! O chá é na ahwa do Amm Sayyid; já a Nadia só vende tâmaras e bananas e tudo com ela é em libras egípcias.'],
           }),
           diz('zeinab', {
             A1: ['قول: عايز كيلو بلح وموز. بكام الكيلو؟', '«ʾŪl: ʿāyiz kīlu balaḥ w-mōz. Bikām il-kīlu?» Diga: quero um quilo de tâmaras e bananas. Quanto custa o quilo?'],
@@ -72,7 +72,7 @@ function cenas(n: Level): Dialog {
           'محتاج كيلو بلح مصري مع موز، سعر الكيلو كام جنيه؟',
           'عايزة أخد كيلو بلح وموز، أدفع كام جنيه للكيلو؟',
           'ممكن كيلو بلح وموز من السوق؟ الكيلو بكام؟',
-          'ayez kilu balah w mooz bekam el kilu',
+          'momken kilu balah w mooz men es souq el kilu bekam',
         ],
         set: ['balah:zeinab'],
         rewardOnce: 'balah:zeinab:xp',
@@ -136,7 +136,7 @@ function cenas(n: Level): Dialog {
         reply: [
           diz('amira', {
             A1: ['لأ يا حبيبي! مفيش قهوة هنا، ده كتاب وبلح.', '«Laʾ ya ḥabībi! Mafīš ʾahwa hina, da kitāb w-balaḥ.» Não, meu querido! Não tem café aqui, isso é um livro e tâmaras.'],
-            A2: ['لأ يا حبيبي! مابعملش قهوة هنا، القهوة عند عم سيد! ده كتاب وده بلح.', 'Não, meu querido! Não faço café aqui, o café é com o ʿAmm Sayyid! Isso é um livro e isso são tâmaras.'],
+            A2: ['لأ يا حبيبي! مابعملش قهوة هنا، القهوة عند عم سيد! ده كتاب وده بلح.', 'Não, meu querido! Não faço café aqui, o café é com o Amm Sayyid! Isso é um livro e isso são tâmaras.'],
             B1: ['لأ يا حبيبي! إنت عارف إني بقدم شاي ومية بس، مفيش قهوة هنا! اللي على الترابيزة ده كتاب وده بلح من عند نادية.', 'Não, meu querido! Você sabe que eu só sirvo chá e água, não tem café aqui! O que está na mesa é um livro e tâmaras lá da Nadia.'],
           }),
           diz('amira', {
@@ -151,10 +151,10 @@ function cenas(n: Level): Dialog {
         pt: por('«ʾĒ da? Da kitāb, wil-balaḥ da bitāʿ mīn?» O que é isso? É um livro, e de quem são essas tâmaras?', 'O que é isso? É um livro, e de quem são essas tâmaras?', 'O que é isso? É um livro, e de quem são essas tâmaras?'),
         ok: true,
         producoes: [
-          'قوليلي إيه الحاجة دي؟ الكتاب ده بتاعي ولا البلح بتاع نادية؟',
+          'ده كتابك؟ والبلح ده بتاع مين؟',
           'ده كتاب فوق الترابيزة، والبلح المصري ده بتاع مين بالظبط؟',
           'هو إيه ده؟ كتاب؟ ولمين البلح اللي عندك؟',
-          'eh da da kitab wel balah da betaa min',
+          'da kitab fo el tarabeza wel balah betaa min',
         ],
         set: ['balah:amira'],
         rewardOnce: 'balah:amira:xp',
@@ -236,7 +236,7 @@ function cenas(n: Level): Dialog {
           'هات كيلو موز بسعر عشرين جنيه ومعاه كيلو بلح مصري',
           'محتاجين كيلو موز بعشرين جنيه وكيلو بلح من عند نادية',
           'عايز أخد كيلو موز بعشرين جنيه وكيلو بلح للزيارة',
-          'ayez kilu mooz be eshrin gineh w kilu balah',
+          'mehtag kilu mooz be eshrin gineh w kilu balah men nadia',
         ],
         set: ['balah:omar'],
         rewardOnce: 'balah:omar:xp',

@@ -71,7 +71,7 @@ function percurso(g: Game) {
   expect(g.state.node).toBe('omar_tilifon')
   dizer(g, 'بتصلح التليفون')
   expect(g.state.node).toBe('omar_tilifon')
-  expect(falas(g)).toMatch(/رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص/)
+  expect(falas(g)).toMatch(/الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص/)
   info(g)
   certa(g)
   expect(g.state.node).toBeNull()

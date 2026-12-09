@@ -2461,14 +2461,14 @@
       "pt": "«Ahlan ya bāša! Kunt ʿand Karīm gamb is-sabīl?» Olá, chefe! Você esteve no Karim perto do sabil?"
     },
     {
-      "id": "omar-1jjvpcx",
-      "file": "omar-1jjvpcx.mp3",
+      "id": "omar-12bkbsc",
+      "file": "omar-12bkbsc.mp3",
       "voice": "omar",
       "scene": "A1 omar_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "رقم التليفون كام، والميعاد الساعة كام؟",
-      "pt": "«Raʾam it-tilifōn kām, wil-miʿād issāʿa kām?» Qual é o número do celular, e a que horas é o combinado?"
+      "de": "أول تلات أرقام كام، والميعاد بكرة الساعة كام؟",
+      "pt": "«Awwil talat arʾām kām, wil-miʿād bukra issāʿa kām?» Quais são os três primeiros dígitos, e a que horas é o combinado amanhã?"
     },
     {
       "id": "omar-okdzcj",
@@ -2491,14 +2491,14 @@
       "pt": "«Laʾ ya bāša! Ana sawwāʾ, Karīm bass biyṣallaḥ tilifōnāt.» Não, chefe! Sou motorista, só o Karim conserta celulares."
     },
     {
-      "id": "omar-15502lu",
-      "file": "omar-15502lu.mp3",
+      "id": "omar-zxt00x",
+      "file": "omar-zxt00x.mp3",
       "voice": "omar",
       "scene": "A1 omar_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "قول: رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص.",
-      "pt": "«ʾŪl: raʾam it-tilifōn wāḥid itnēn talāta, wissāʿa talāta w-nuṣṣ.» Diga: o número do celular é um dois três, e às três e meia."
+      "de": "قول: الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص.",
+      "pt": "«ʾŪl: ir-raʾam biyibdaʾ bi-wāḥid itnēn talāta, wissāʿa talāta w-nuṣṣ.» Diga: o número do celular começa com um dois três, e às três e meia."
     },
     {
       "id": "omar-5xujuf",
@@ -2521,14 +2521,14 @@
       "pt": "«Isʾal sitt Zēnab ʿand is-sabīl! Maʿāha karrāsit Karīm.» Pergunte à Sitt Zeinab no sabil! Ela está com o caderno do Karim."
     },
     {
-      "id": "omar-hcwi0h",
-      "file": "omar-hcwi0h.mp3",
+      "id": "omar-j7i7ja",
+      "file": "omar-j7i7ja.mp3",
       "voice": "omar",
       "scene": "A1 omar_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "الساعة اتنين ونص. لسه في وقت!",
-      "pt": "«Issāʿa itnēn w-nuṣṣ. Lissa fi waʾt!» São duas e meia. Ainda há tempo!"
+      "de": "مش عارف دلوقتي. بص على ساعتك!",
+      "pt": "«Miš ʿārif dilwaʾti. Buṣṣ ʿala sāʿtak!» Não sei agora. Olhe no seu relógio!"
     },
     {
       "id": "zeinab-uj22v2",
@@ -2621,14 +2621,14 @@
       "pt": "«Ahlan ya ḥabībi! Fīh xabar ʿan it-tilifōn bitāʿi?» Olá, meu querido! Tem notícia do meu celular?"
     },
     {
-      "id": "hoda-6kdh2r",
-      "file": "hoda-6kdh2r.mp3",
+      "id": "hoda-drycda",
+      "file": "hoda-drycda.mp3",
       "voice": "hoda",
       "scene": "A1 hoda_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "أروح لكريم الساعة كام؟ قولي!",
-      "pt": "«Arūḥ li-Karīm issāʿa kām? ʾŪlli!» A que horas eu vou no Karim? Me diga!"
+      "de": "أروح لكريم بكرة الساعة كام؟ قول لي!",
+      "pt": "«Arūḥ li-Karīm bukra issāʿa kām? ʾŪlli!» A que horas eu vou amanhã no Karim? Me diga!"
     },
     {
       "id": "hoda-48ecia",
@@ -4688,7 +4688,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "لأ يا حبيبي! الشاي عند عم سيد، ونادية بتبيع بلح وموز بالجنيه مش بالدولار.",
-      "pt": "Não, meu querido! O chá é com o ʿAmm Sayyid, e a Nadia vende tâmaras e bananas em libras, não em dólares."
+      "pt": "Não, meu querido! O chá é com o Amm Sayyid, e a Nadia vende tâmaras e bananas em libras, não em dólares."
     },
     {
       "id": "zeinab-1iymbla",
@@ -4758,7 +4758,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "لأ يا حبيبي! مابعملش قهوة هنا، القهوة عند عم سيد! ده كتاب وده بلح.",
-      "pt": "Não, meu querido! Não faço café aqui, o café é com o ʿAmm Sayyid! Isso é um livro e isso são tâmaras."
+      "pt": "Não, meu querido! Não faço café aqui, o café é com o Amm Sayyid! Isso é um livro e isso são tâmaras."
     },
     {
       "id": "amira-clkpc4",
@@ -4871,14 +4871,14 @@
       "pt": "Olá, chefe! Soube que você esteve no Karim que conserta celulares perto do sabil."
     },
     {
-      "id": "omar-q2atvu",
-      "file": "omar-q2atvu.mp3",
+      "id": "omar-1u89l15",
+      "file": "omar-1u89l15.mp3",
       "voice": "omar",
       "scene": "A2 omar_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "محتاج أسجل رقم التليفون وأعرف كريم قال الميعاد الساعة كام بالظبط.",
-      "pt": "Preciso anotar o número do celular e saber a que horas exatamente o Karim marcou o horário."
+      "de": "محتاج أسجل أول تلات أرقام وأعرف كريم قال الميعاد بكرة الساعة كام بالظبط.",
+      "pt": "Preciso anotar os três primeiros dígitos e saber a que horas exatamente o Karim marcou o horário amanhã."
     },
     {
       "id": "omar-17rutd2",
@@ -4921,14 +4921,14 @@
       "pt": "Suba até a Sitt Zeinab em frente ao sabil, ela está com o caderno do Karim e vai te dizer de quem é esse celular."
     },
     {
-      "id": "omar-17u5zo4",
-      "file": "omar-17u5zo4.mp3",
+      "id": "omar-1ucudwa",
+      "file": "omar-1ucudwa.mp3",
       "voice": "omar",
       "scene": "A2 omar_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "الساعة اتنين ونص يا باشا، يعني قدامك ساعة كاملة قبل الميعاد.",
-      "pt": "São duas e meia, chefe, quer dizer que você tem uma hora inteira antes do horário combinado."
+      "de": "مش عارف الساعة كام دلوقتي يا باشا، بص على ساعتك قبل ما تروح.",
+      "pt": "Não sei que horas são agora, chefe. Olhe no seu relógio antes de ir."
     },
     {
       "id": "zeinab-1roxm8g",
@@ -4968,7 +4968,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "لأ يا حبيبي! الشنطة كانت بتاعة عم سيد، أما دي كراسة المواعيد بتاعة كريم.",
-      "pt": "Não, meu querido! A bolsa era do ʿAmm Sayyid; já este é o caderno de horários do Karim."
+      "pt": "Não, meu querido! A bolsa era do Amm Sayyid; já este é o caderno de horários do Karim."
     },
     {
       "id": "zeinab-1oxbiej",
@@ -4988,7 +4988,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "انزل لهدى قدام قهوة عم سيد وقول لها التليفون جاهز عند كريم الساعة تلاتة ونص.",
-      "pt": "Desça até a Hoda em frente à ahwa do ʿAmm Sayyid e diga a ela que o celular está pronto no Karim às três e meia."
+      "pt": "Desça até a Hoda em frente à ahwa do Amm Sayyid e diga a ela que o celular está pronto no Karim às três e meia."
     },
     {
       "id": "zeinab-1fzpkwk",
@@ -5011,14 +5011,14 @@
       "pt": "Olá, meu querido! Trouxe notícia do meu celular que eu deixei com o Karim?"
     },
     {
-      "id": "hoda-8l4gvo",
-      "file": "hoda-8l4gvo.mp3",
+      "id": "hoda-1nrw7hv",
+      "file": "hoda-1nrw7hv.mp3",
       "voice": "hoda",
       "scene": "A2 hoda_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "أروح لكريم الساعة كام عشان أخده؟ أنا مستنية الخبر من الصبح.",
-      "pt": "A que horas eu vou no Karim para pegá-lo? Estou esperando a notícia desde de manhã."
+      "de": "أروح لكريم بكرة الساعة كام عشان أخده؟ أنا مستنية الخبر من الصبح.",
+      "pt": "A que horas eu vou amanhã no Karim para pegá-lo? Estou esperando a notícia desde de manhã."
     },
     {
       "id": "hoda-i0cbw1",
@@ -7058,7 +7058,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "لأ يا حبيبي! الشاي في قهوة عم سيد، أما نادية فبتبيع بلح وموز بس وكل حاجة عندها بالجنيه المصري.",
-      "pt": "Não, meu querido! O chá é na ahwa do ʿAmm Sayyid; já a Nadia só vende tâmaras e bananas e tudo com ela é em libras egípcias."
+      "pt": "Não, meu querido! O chá é na ahwa do Amm Sayyid; já a Nadia só vende tâmaras e bananas e tudo com ela é em libras egípcias."
     },
     {
       "id": "zeinab-s4iesv",
@@ -7241,14 +7241,14 @@
       "pt": "Olá, chefe! Soube que você acabou de vir do Karim que conserta celulares na calçada oeste perto do sabil."
     },
     {
-      "id": "omar-hwlqux",
-      "file": "omar-hwlqux.mp3",
+      "id": "omar-ddm7b0",
+      "file": "omar-ddm7b0.mp3",
       "voice": "omar",
       "scene": "B1 omar_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "محتاج أسجل رقم التليفون عندي وأعرف كريم قال التليفون حيخلص الساعة كام عشان نبلغ صاحبه في الميعاد.",
-      "pt": "Preciso anotar o número do celular aqui e saber a que horas o Karim disse que o celular fica pronto para avisarmos o dono no horário."
+      "de": "محتاج أسجل أول تلات أرقام عندي وأعرف كريم قال التليفون حيخلص بكرة الساعة كام عشان نبلغ صاحبه في الميعاد.",
+      "pt": "Preciso anotar os três primeiros dígitos aqui e saber a que horas o Karim disse que o celular fica pronto amanhã para avisarmos o dono no horário."
     },
     {
       "id": "omar-wqlxh4",
@@ -7291,14 +7291,14 @@
       "pt": "Suba até a Sitt Zeinab na calçada oeste em frente ao sabil de Katkhuda, ela está com o caderno de horários do Karim e vai te dizer de quem na rua é esse celular."
     },
     {
-      "id": "omar-17rc3wq",
-      "file": "omar-17rc3wq.mp3",
+      "id": "omar-puyxbc",
+      "file": "omar-puyxbc.mp3",
       "voice": "omar",
       "scene": "B1 omar_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "الساعة اتنين ونص بالظبط يا باشا، يعني لسه قدامك ساعة كاملة قبل تلاتة ونص وتلحق تمر على ست زينب.",
-      "pt": "São duas e meia em ponto, chefe, quer dizer que ainda tem uma hora inteira antes das três e meia e dá tempo de passar na Sitt Zeinab."
+      "de": "بص على ساعتك يا باشا، أنا مش عارف الساعة كام دلوقتي، بس الميعاد الساعة تلاتة ونص.",
+      "pt": "Olhe no seu relógio, chefe. Não sei que horas são agora, mas o combinado é às três e meia."
     },
     {
       "id": "zeinab-rvuc8",
@@ -7338,7 +7338,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "لأ يا حبيبي! الشنطة اللي سلمى لقيتها كانت بتاعة عم سيد، أما اللي في إيدي دي كراسة مواعيد كريم.",
-      "pt": "Não, meu querido! A bolsa que a Salma achou era do ʿAmm Sayyid; já o que está na minha mão é o caderno de horários do Karim."
+      "pt": "Não, meu querido! A bolsa que a Salma achou era do Amm Sayyid; já o que está na minha mão é o caderno de horários do Karim."
     },
     {
       "id": "zeinab-1m66tbk",
@@ -7351,24 +7351,24 @@
       "pt": "Muito bem mesmo, meu querido! Esse celular é da Hoda que tem a barraca de kushari em frente à ahwa. Muito obrigada por ajudá-la!"
     },
     {
-      "id": "zeinab-z0xmbb",
-      "file": "zeinab-z0xmbb.mp3",
+      "id": "zeinab-5myta4",
+      "file": "zeinab-5myta4.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "انزل على طول ناحية الجنوب لهدى قدام قهوة عم سيد وبلغها إن تليفونها جاهز عند كريم الساعة تلاتة ونص.",
-      "pt": "Desça reto para o sul até a Hoda em frente à ahwa do ʿAmm Sayyid e avise que o celular dela está pronto no Karim às três e meia."
+      "de": "انزل ناحية الجنوب وعدي الشارع لهدى قدام قهوة عم سيد وبلغها إن تليفونها جاهز عند كريم الساعة تلاتة ونص.",
+      "pt": "Desça para o sul e atravesse a rua até a Hoda em frente à ahwa do Amm Sayyid e avise que o celular dela está pronto no Karim às três e meia."
     },
     {
-      "id": "zeinab-1buhotk",
-      "file": "zeinab-1buhotk.mp3",
+      "id": "zeinab-zcdums",
+      "file": "zeinab-zcdums.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب سبيل كتخدا، تمشي خطوتين ورا ناحية الجنوب تلاقي ترابيزة كريم.",
-      "pt": "Bem perto, meu querido! Na mesma calçada oeste perto do sabil de Katkhuda, anda dois passos para trás rumo ao sul e encontra a bancada do Karim."
+      "de": "قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب سبيل كتخدا، تمشي شوية ناحية الجنوب تلاقي ترابيزة كريم.",
+      "pt": "Bem perto, meu querido! Na mesma calçada oeste perto do sabil de Katkhuda, anda um pouco rumo ao sul e encontra a bancada do Karim."
     },
     {
       "id": "hoda-1x0c3ft",
@@ -7381,14 +7381,14 @@
       "pt": "Olá, meu querido! A Sitt Zeinab te mandou por causa do meu celular que eu deixei consertando com o Karim perto do sabil?"
     },
     {
-      "id": "hoda-3ll7kz",
-      "file": "hoda-3ll7kz.mp3",
+      "id": "hoda-1r6jbuy",
+      "file": "hoda-1r6jbuy.mp3",
       "voice": "hoda",
       "scene": "B1 hoda_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "قولي أروح لكريم الساعة كام بالظبط عشان أسيب الكشري دقيقة وأجيب التليفون بتاعي في الميعاد.",
-      "pt": "Me diga a que horas exatamente eu vou no Karim para deixar o kushari um minutinho e pegar meu celular no horário."
+      "de": "قول لي أروح لكريم بكرة الساعة كام بالظبط عشان أسيب الكشري دقيقة وأجيب التليفون بتاعي في الميعاد.",
+      "pt": "Me diga a que horas exatamente eu vou amanhã no Karim para deixar o kushari um minutinho e pegar meu celular no horário."
     },
     {
       "id": "hoda-1sgvspb",
@@ -7408,7 +7408,7 @@
       "city": "cairo",
       "lang": "arz",
       "de": "لأ يا حبيبي! الشاي عند عم سيد قدام، وأنا واثقة في كريم عشان هو أمين وشاطر وما بيضيعش تليفون حد أبدا.",
-      "pt": "Não, meu querido! O chá é com o ʿAmm Sayyid em frente, e eu confio no Karim porque ele é honesto e habilidoso e nunca perde o celular de ninguém."
+      "pt": "Não, meu querido! O chá é com o Amm Sayyid em frente, e eu confio no Karim porque ele é honesto e habilidoso e nunca perde o celular de ninguém."
     },
     {
       "id": "hoda-1y08r7a",
@@ -7431,13 +7431,13 @@
       "pt": "Vou subir até o Karim na calçada oeste perto do sabil às três e meia em ponto e pegar meu celular. Que bom que você veio à rua, vá em paz!"
     },
     {
-      "id": "hoda-gpl3ro",
-      "file": "hoda-gpl3ro.mp3",
+      "id": "hoda-nd9rxa",
+      "file": "hoda-nd9rxa.mp3",
       "voice": "hoda",
       "scene": "B1 hoda_tilifon",
       "city": "cairo",
       "lang": "arz",
-      "de": "أيوه يا حبيبي، التليفون ده بتاعي من سنين وبكلم بيه ست زينب ونادية كل يوم، عشان كده ما بأمنش غير على كريم يصلحه.",
+      "de": "أيوه يا حبيبي، التليفون ده بتاعي من سنين وبكلم بيه ست زينب ونادية كل يوم، عشان كده ما بثقش غير في كريم يصلحه.",
       "pt": "Sim, meu querido, esse celular é meu há anos e falo com a Sitt Zeinab e a Nadia todo dia por ele, por isso só confio no Karim para consertá-lo."
     }
   ]

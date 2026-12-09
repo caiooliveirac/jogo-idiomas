@@ -1,7 +1,7 @@
 // Missão "O celular do Karim" (fio `tilifon` do caderno; issue #993). Gancho: depois que o herói deixa o número e
 // combina o horário na bancada do Karim (`karim:raqam`, calçada oeste junto ao Sabil-Kuttab de Katkhuda), o Omar
 // (entrada sul do Suq al-Sagha perto da estação Masr) precisa confirmar o número de telefone e o horário combinado com
-// o Karim para a retirada do celular da Hoda (رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص.). Na calçada oeste em
+// o Karim para a retirada do celular da Hoda (الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص.). Na calçada oeste em
 // frente ao sabil, a Sitt Zeinab mostra o caderno de horários do Karim e confirma de quem é o celular pronto (إيه ده؟
 // دي كراسة كريم، والتليفون بتاع مين؟), e na barraca de kushari em frente à ahwa o herói avisa a Hoda que o celular
 // dela fica pronto com o Karim às três e meia (التليفون بتاعك جاهز عند كريم الساعة تلاتة ونص.).
@@ -34,9 +34,9 @@ function cenas(n: Level): Dialog {
         B1: ['أهلا يا باشا! عرفت إنك لسه جاي من عند كريم اللي بيصلح تليفونات على الرصيف الغربي جنب السبيل.', 'Olá, chefe! Soube que você acabou de vir do Karim que conserta celulares na calçada oeste perto do sabil.'],
       }),
       diz('omar', {
-        A1: ['رقم التليفون كام، والميعاد الساعة كام؟', '«Raʾam it-tilifōn kām, wil-miʿād issāʿa kām?» Qual é o número do celular, e a que horas é o combinado?'],
-        A2: ['محتاج أسجل رقم التليفون وأعرف كريم قال الميعاد الساعة كام بالظبط.', 'Preciso anotar o número do celular e saber a que horas exatamente o Karim marcou o horário.'],
-        B1: ['محتاج أسجل رقم التليفون عندي وأعرف كريم قال التليفون حيخلص الساعة كام عشان نبلغ صاحبه في الميعاد.', 'Preciso anotar o número do celular aqui e saber a que horas o Karim disse que o celular fica pronto para avisarmos o dono no horário.'],
+        A1: ['أول تلات أرقام كام، والميعاد بكرة الساعة كام؟', '«Awwil talat arʾām kām, wil-miʿād bukra issāʿa kām?» Quais são os três primeiros dígitos, e a que horas é o combinado amanhã?'],
+        A2: ['محتاج أسجل أول تلات أرقام وأعرف كريم قال الميعاد بكرة الساعة كام بالظبط.', 'Preciso anotar os três primeiros dígitos e saber a que horas exatamente o Karim marcou o horário amanhã.'],
+        B1: ['محتاج أسجل أول تلات أرقام عندي وأعرف كريم قال التليفون حيخلص بكرة الساعة كام عشان نبلغ صاحبه في الميعاد.', 'Preciso anotar os três primeiros dígitos aqui e saber a que horas o Karim disse que o celular fica pronto amanhã para avisarmos o dono no horário.'],
       }),
       // eco exclusivo do fio paralelo `balah` (flag própria, nunca flag antiga)
       diz('omar', {
@@ -58,21 +58,21 @@ function cenas(n: Level): Dialog {
             B1: ['لأ يا باشا! أنا شغلي التاكسي والتذاكر، أما تصليح التليفونات فده شغل كريم بس جنب السبيل.', 'Não, chefe! Meu trabalho é táxi e passagens; já conserto de celulares é só com o Karim perto do sabil.'],
           }),
           diz('omar', {
-            A1: ['قول: رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص.', '«ʾŪl: raʾam it-tilifōn wāḥid itnēn talāta, wissāʿa talāta w-nuṣṣ.» Diga: o número do celular é um dois três, e às três e meia.'],
-            A2: ['قول: رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص.', 'Diga: o número do celular é um dois três, e às três e meia.'],
-            B1: ['قول: رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص.', 'Diga: o número do celular é um dois três, e às três e meia.'],
+            A1: ['قول: الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص.', '«ʾŪl: ir-raʾam biyibdaʾ bi-wāḥid itnēn talāta, wissāʿa talāta w-nuṣṣ.» Diga: o número do celular começa com um dois três, e às três e meia.'],
+            A2: ['قول: الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص.', 'Diga: o número do celular começa com um dois três, e às três e meia.'],
+            B1: ['قول: الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص.', 'Diga: o número do celular começa com um dois três, e às três e meia.'],
           }),
         ],
       },
       { // certa: passa o número (واحد اتنين تلاتة) e o horário (الساعة تلاتة ونص); fecha etapa 1
-        de: 'رقم التليفون واحد اتنين تلاتة، والساعة تلاتة ونص.',
-        pt: por('«Raʾam it-tilifōn wāḥid itnēn talāta, wissāʿa talāta w-nuṣṣ.» O número do celular é um dois três, e às três e meia.', 'O número do celular é um dois três, e às três e meia.', 'O número do celular é um dois três, e às três e meia.'),
+        de: 'الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص.',
+        pt: por('«Ir-raʾam biyibdaʾ bi-wāḥid itnēn talāta, wissāʿa talāta w-nuṣṣ.» O número do celular começa com um dois três, e às três e meia.', 'O número do celular começa com um dois três, e às três e meia.', 'O número do celular começa com um dois três, e às três e meia.'),
         ok: true,
         producoes: [
-          'الرقم بتاع التليفون هو واحد اتنين تلاتة والميعاد تلاتة ونص',
-          'سجل الرقم واحد اتنين تلاتة، والوقت الساعة تلاتة ونص',
-          'الرقم واحد اتنين تلاتة، نروح لكريم الساعة تلاتة ونص',
-          'raam el tilifon wahid itnen talata wel saa talata w nuss',
+          'أول تلات أرقام في التليفون واحد اتنين تلاتة والميعاد تلاتة ونص',
+          'سجل أول تلات أرقام واحد اتنين تلاتة، والوقت الساعة تلاتة ونص',
+          'أول الرقم واحد اتنين تلاتة، نروح لكريم الساعة تلاتة ونص',
+          'saggel awel talat arqam wahid itnen talata wel mead talata w nuss',
         ],
         set: ['tilifon:omar'],
         rewardOnce: 'tilifon:omar:xp',
@@ -98,9 +98,9 @@ function cenas(n: Level): Dialog {
         info: true,
         producoes: ['الساعة كام دلوقتي يا عمر', 'الساعة كام دلوقتي', 'الساعة كام عندك', 'el saa kam delwati ya omar'],
         reply: [diz('omar', {
-          A1: ['الساعة اتنين ونص. لسه في وقت!', '«Issāʿa itnēn w-nuṣṣ. Lissa fi waʾt!» São duas e meia. Ainda há tempo!'],
-          A2: ['الساعة اتنين ونص يا باشا، يعني قدامك ساعة كاملة قبل الميعاد.', 'São duas e meia, chefe, quer dizer que você tem uma hora inteira antes do horário combinado.'],
-          B1: ['الساعة اتنين ونص بالظبط يا باشا، يعني لسه قدامك ساعة كاملة قبل تلاتة ونص وتلحق تمر على ست زينب.', 'São duas e meia em ponto, chefe, quer dizer que ainda tem uma hora inteira antes das três e meia e dá tempo de passar na Sitt Zeinab.'],
+          A1: ['مش عارف دلوقتي. بص على ساعتك!', '«Miš ʿārif dilwaʾti. Buṣṣ ʿala sāʿtak!» Não sei agora. Olhe no seu relógio!'],
+          A2: ['مش عارف الساعة كام دلوقتي يا باشا، بص على ساعتك قبل ما تروح.', 'Não sei que horas são agora, chefe. Olhe no seu relógio antes de ir.'],
+          B1: ['بص على ساعتك يا باشا، أنا مش عارف الساعة كام دلوقتي، بس الميعاد الساعة تلاتة ونص.', 'Olhe no seu relógio, chefe. Não sei que horas são agora, mas o combinado é às três e meia.'],
         })],
       },
     ],
@@ -136,8 +136,8 @@ function cenas(n: Level): Dialog {
         reply: [
           diz('zeinab', {
             A1: ['لأ يا حبيبي! دي كراسة كريم، مش شنطة.', '«Laʾ ya ḥabībi! Di karrāsit Karīm, miš šanṭa.» Não, meu querido! Este é o caderno do Karim, não uma bolsa.'],
-            A2: ['لأ يا حبيبي! الشنطة كانت بتاعة عم سيد، أما دي كراسة المواعيد بتاعة كريم.', 'Não, meu querido! A bolsa era do ʿAmm Sayyid; já este é o caderno de horários do Karim.'],
-            B1: ['لأ يا حبيبي! الشنطة اللي سلمى لقيتها كانت بتاعة عم سيد، أما اللي في إيدي دي كراسة مواعيد كريم.', 'Não, meu querido! A bolsa que a Salma achou era do ʿAmm Sayyid; já o que está na minha mão é o caderno de horários do Karim.'],
+            A2: ['لأ يا حبيبي! الشنطة كانت بتاعة عم سيد، أما دي كراسة المواعيد بتاعة كريم.', 'Não, meu querido! A bolsa era do Amm Sayyid; já este é o caderno de horários do Karim.'],
+            B1: ['لأ يا حبيبي! الشنطة اللي سلمى لقيتها كانت بتاعة عم سيد، أما اللي في إيدي دي كراسة مواعيد كريم.', 'Não, meu querido! A bolsa que a Salma achou era do Amm Sayyid; já o que está na minha mão é o caderno de horários do Karim.'],
           }),
           diz('zeinab', {
             A1: ['اسأل: إيه ده؟ دي كراسة كريم، والتليفون بتاع مين؟', '«Isʾal: ʾē da? Di karrāsit Karīm, wit-tilifōn bitāʿ mīn?» Pergunte: o que é isso? Este é o caderno do Karim, e de quem é o celular?'],
@@ -154,7 +154,7 @@ function cenas(n: Level): Dialog {
           'دي كراسة المواعيد بتاعة كريم، بس التليفون اللي خلص بتاع مين؟',
           'هو إيه ده اللي معاكي؟ كراسة كريم؟ ولمين التليفون ده؟',
           'الكراسة دي بتاعة كريم، ومين صاحب التليفون ده؟',
-          'eh da di karrasa karim wel tilifon da betaa min',
+          'el karrasa di betaaet karim w meen saheb el tilifon da',
         ],
         set: ['tilifon:zeinab'],
         rewardOnce: 'tilifon:zeinab:xp',
@@ -168,8 +168,8 @@ function cenas(n: Level): Dialog {
           }),
           diz('zeinab', {
             A1: ['روح لهدى قدام القهوة وقول لها الساعة تلاتة ونص!', '«Rūḥ li-Hoda ʾuddām il-ʾahwa w-ʾūl laha issāʿa talāta w-nuṣṣ!» Vá até a Hoda em frente à ahwa e diga a ela que é às três e meia!'],
-            A2: ['انزل لهدى قدام قهوة عم سيد وقول لها التليفون جاهز عند كريم الساعة تلاتة ونص.', 'Desça até a Hoda em frente à ahwa do ʿAmm Sayyid e diga a ela que o celular está pronto no Karim às três e meia.'],
-            B1: ['انزل على طول ناحية الجنوب لهدى قدام قهوة عم سيد وبلغها إن تليفونها جاهز عند كريم الساعة تلاتة ونص.', 'Desça reto para o sul até a Hoda em frente à ahwa do ʿAmm Sayyid e avise que o celular dela está pronto no Karim às três e meia.'],
+            A2: ['انزل لهدى قدام قهوة عم سيد وقول لها التليفون جاهز عند كريم الساعة تلاتة ونص.', 'Desça até a Hoda em frente à ahwa do Amm Sayyid e diga a ela que o celular está pronto no Karim às três e meia.'],
+            B1: ['انزل ناحية الجنوب وعدي الشارع لهدى قدام قهوة عم سيد وبلغها إن تليفونها جاهز عند كريم الساعة تلاتة ونص.', 'Desça para o sul e atravesse a rua até a Hoda em frente à ahwa do Amm Sayyid e avise que o celular dela está pronto no Karim às três e meia.'],
           }),
         ],
       },
@@ -182,7 +182,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('zeinab', {
           A1: ['جنبي هنا على الرصيف الغربي، ورا شوية.', '«Gambi hina ʿala r-raṣīf il-ġarbi, wara šwayya.» Aqui ao meu lado na calçada oeste, um pouco atrás.'],
           A2: ['قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب السبيل، ورا شوية ناحية الجنوب.', 'Bem perto, meu querido! Na mesma calçada oeste perto do sabil, um pouco atrás rumo ao sul.'],
-          B1: ['قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب سبيل كتخدا، تمشي خطوتين ورا ناحية الجنوب تلاقي ترابيزة كريم.', 'Bem perto, meu querido! Na mesma calçada oeste perto do sabil de Katkhuda, anda dois passos para trás rumo ao sul e encontra a bancada do Karim.'],
+          B1: ['قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب سبيل كتخدا، تمشي شوية ناحية الجنوب تلاقي ترابيزة كريم.', 'Bem perto, meu querido! Na mesma calçada oeste perto do sabil de Katkhuda, anda um pouco rumo ao sul e encontra a bancada do Karim.'],
         })],
       },
     ],
@@ -198,9 +198,9 @@ function cenas(n: Level): Dialog {
         B1: ['أهلا يا حبيبي! ست زينب بعتتك عشان التليفون بتاعي اللي سيبته يتصلح عند كريم جنب السبيل؟', 'Olá, meu querido! A Sitt Zeinab te mandou por causa do meu celular que eu deixei consertando com o Karim perto do sabil?'],
       }),
       diz('hoda', {
-        A1: ['أروح لكريم الساعة كام؟ قولي!', '«Arūḥ li-Karīm issāʿa kām? ʾŪlli!» A que horas eu vou no Karim? Me diga!'],
-        A2: ['أروح لكريم الساعة كام عشان أخده؟ أنا مستنية الخبر من الصبح.', 'A que horas eu vou no Karim para pegá-lo? Estou esperando a notícia desde de manhã.'],
-        B1: ['قولي أروح لكريم الساعة كام بالظبط عشان أسيب الكشري دقيقة وأجيب التليفون بتاعي في الميعاد.', 'Me diga a que horas exatamente eu vou no Karim para deixar o kushari um minutinho e pegar meu celular no horário.'],
+        A1: ['أروح لكريم بكرة الساعة كام؟ قول لي!', '«Arūḥ li-Karīm bukra issāʿa kām? ʾŪlli!» A que horas eu vou amanhã no Karim? Me diga!'],
+        A2: ['أروح لكريم بكرة الساعة كام عشان أخده؟ أنا مستنية الخبر من الصبح.', 'A que horas eu vou amanhã no Karim para pegá-lo? Estou esperando a notícia desde de manhã.'],
+        B1: ['قول لي أروح لكريم بكرة الساعة كام بالظبط عشان أسيب الكشري دقيقة وأجيب التليفون بتاعي في الميعاد.', 'Me diga a que horas exatamente eu vou amanhã no Karim para deixar o kushari um minutinho e pegar meu celular no horário.'],
       }),
       // eco exclusivo do fio paralelo `balah` (flag própria)
       diz('hoda', {
@@ -219,7 +219,7 @@ function cenas(n: Level): Dialog {
           diz('hoda', {
             A1: ['لأ يا حبيبي! مابحبش الشاي، وكريم أمين أوي.', '«Laʾ ya ḥabībi! Mabaḥibbiš iš-šāy, w-Karīm ʾamīn ʾawi.» Não, meu querido! Não gosto de chá, e o Karim é muito honesto.'],
             A2: ['لأ يا حبيبي! إنت عارف إني مابحبش الشاي، وكريم أمين وما يضيعش تليفون أبدا.', 'Não, meu querido! Você sabe que eu não gosto de chá, e o Karim é honesto e nunca perde um celular.'],
-            B1: ['لأ يا حبيبي! الشاي عند عم سيد قدام، وأنا واثقة في كريم عشان هو أمين وشاطر وما بيضيعش تليفون حد أبدا.', 'Não, meu querido! O chá é com o ʿAmm Sayyid em frente, e eu confio no Karim porque ele é honesto e habilidoso e nunca perde o celular de ninguém.'],
+            B1: ['لأ يا حبيبي! الشاي عند عم سيد قدام، وأنا واثقة في كريم عشان هو أمين وشاطر وما بيضيعش تليفون حد أبدا.', 'Não, meu querido! O chá é com o Amm Sayyid em frente, e eu confio no Karim porque ele é honesto e habilidoso e nunca perde o celular de ninguém.'],
           }),
           diz('hoda', {
             A1: ['قول: التليفون بتاعك جاهز عند كريم الساعة تلاتة ونص.', '«ʾŪl: it-tilifōn bitāʿik gāhiz ʿand Karīm issāʿa talāta w-nuṣṣ.» Diga: o seu celular está pronto no Karim às três e meia.'],
@@ -236,7 +236,7 @@ function cenas(n: Level): Dialog {
           'تليفونك خلص عند كريم وتقدري تاخديه الساعة تلاتة ونص',
           'كريم صلح التليفون بتاعك والميعاد الساعة تلاتة ونص',
           'تروحي لكريم جنب السبيل الساعة تلاتة ونص عشان تليفونك جاهز',
-          'el tilifon betaaek gahiz and karim el saa talata w nuss',
+          'karim sallah el tilifon betaaek wel mead talata w nuss',
         ],
         set: ['tilifon:hoda'],
         rewardOnce: 'tilifon:hoda:xp',
@@ -264,7 +264,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('hoda', {
           A1: ['أيوه، بتاعي من زمان! بكلم بيه زينب ونادية.', '«Aywa, bitāʿi min zamān! Bakallim bīh Zēnab w-Nadya.» Sim, é meu há muito tempo! Falo com a Zeinab e a Nadia por ele.'],
           A2: ['أيوه يا حبيبي، بتاعي من زمان أوي وبكلم بيه ست زينب ونادية كل يوم.', 'Sim, meu querido, é meu há muito tempo mesmo e falo com a Sitt Zeinab e a Nadia todo dia por ele.'],
-          B1: ['أيوه يا حبيبي، التليفون ده بتاعي من سنين وبكلم بيه ست زينب ونادية كل يوم، عشان كده ما بأمنش غير على كريم يصلحه.', 'Sim, meu querido, esse celular é meu há anos e falo com a Sitt Zeinab e a Nadia todo dia por ele, por isso só confio no Karim para consertá-lo.'],
+          B1: ['أيوه يا حبيبي، التليفون ده بتاعي من سنين وبكلم بيه ست زينب ونادية كل يوم، عشان كده ما بثقش غير في كريم يصلحه.', 'Sim, meu querido, esse celular é meu há anos e falo com a Sitt Zeinab e a Nadia todo dia por ele, por isso só confio no Karim para consertá-lo.'],
         })],
       },
     ],
@@ -281,8 +281,8 @@ export const FIO_TILIFON: Fio = {
   titulo: 'O celular do Karim',
   abre: 'karim:raqam',
   etapas: [
-    { feito: 'tilifon:omar', objetivo: 'Passe ao Omar o número de telefone e o horário combinados com o Karim', onde: 'Omar, na entrada sul do Suq al-Sagha' },
+    { feito: 'tilifon:omar', objetivo: 'Passe ao Omar os três primeiros dígitos do telefone e o horário combinados com o Karim', onde: 'Omar, na entrada sul do Suq al-Sagha' },
     { feito: 'tilifon:zeinab', objetivo: 'Confira com a Sitt Zeinab o caderno do Karim e de quem é o celular pronto', onde: 'Zeinab, na calçada oeste em frente ao Sabil-Kuttab de Katkhuda' },
-    { feito: 'tilifon:hoda', objetivo: 'Avise a Hoda que o celular dela fica pronto no Karim às três e meia', onde: 'Hoda, na barraca de kushari em frente à ahwa do ʿAmm Sayyid' },
+    { feito: 'tilifon:hoda', objetivo: 'Avise a Hoda que o celular dela fica pronto no Karim às três e meia', onde: 'Hoda, na barraca de kushari em frente à ahwa do Amm Sayyid' },
   ],
 }
