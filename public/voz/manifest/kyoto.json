@@ -5761,24 +5761,24 @@
       "pt": "«Irasshai! Mata kimashita ne.» Bem-vindo! Voltou de novo."
     },
     {
-      "id": "ren-1bedbss",
-      "file": "ren-1bedbss.mp3",
+      "id": "ren-1ga6srf",
+      "file": "ren-1ga6srf.mp3",
       "voice": "ren",
       "scene": "A1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "今日は、机のライトを使います。",
-      "pt": "«Kyō wa, tsukue no raito o tsukaimasu.» Hoje vamos usar a luz da mesa."
+      "de": "今日は、机の扇風機を使います。",
+      "pt": "«Kyō wa, tsukue no senpūki o tsukaimasu.» Hoje vamos usar o ventilador da mesa."
     },
     {
-      "id": "ren-jdbcjk",
-      "file": "ren-jdbcjk.mp3",
+      "id": "ren-1ptju2x",
+      "file": "ren-1ptju2x.mp3",
       "voice": "ren",
       "scene": "A1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "あれ？電気はつきますか？",
-      "pt": "«Are? Denki wa tsukimasu ka?» Ué? A eletricidade liga?"
+      "de": "あれ？扇風機は動きますか？",
+      "pt": "«Are? Senpūki wa ugokimasu ka?» Ué? O ventilador funciona?"
     },
     {
       "id": "ren-s1pj8b",
@@ -5801,34 +5801,34 @@
       "pt": "«Sakura-san no mise ni ikimashita ne.» Você foi à loja da Sakura, né?"
     },
     {
-      "id": "ren-10lvprl",
-      "file": "ren-10lvprl.mp3",
+      "id": "ren-ksrge9",
+      "file": "ren-ksrge9.mp3",
       "voice": "ren",
       "scene": "A1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "くぎじゃないですよ！電気です。",
-      "pt": "«Kugi ja nai desu yo! Denki desu.» Não é prego! É eletricidade."
+      "de": "電気を見てください。",
+      "pt": "«Denki o mite kudasai.» Veja a parte elétrica, por favor."
     },
     {
-      "id": "ren-xfm3h3",
-      "file": "ren-xfm3h3.mp3",
+      "id": "ren-wfq8co",
+      "file": "ren-wfq8co.mp3",
       "voice": "ren",
       "scene": "A1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "「ライトが動かないんですが」ですよ。",
-      "pt": "«\"Raito ga ugokanai n desu ga\" desu yo.» Diga “a luz não está funcionando”."
+      "de": "「扇風機が動かないんですが」ですよ。",
+      "pt": "«\"Senpūki ga ugokanai n desu ga\" desu yo.» Diga “o ventilador não está funcionando”."
     },
     {
-      "id": "ren-13hj4yc",
-      "file": "ren-13hj4yc.mp3",
+      "id": "ren-ey9tch",
+      "file": "ren-ey9tch.mp3",
       "voice": "ren",
       "scene": "A1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "はい！ここを押すと、つきますよ。",
-      "pt": "«Hai! Koko o osu to, tsukimasu yo.» Sim! Quando aperta aqui, acende."
+      "de": "はい！ここを押すと、動きますよ。",
+      "pt": "«Hai! Koko o osu to, ugokimasu yo.» Sim! Quando aperta aqui, funciona."
     },
     {
       "id": "ren-1fdpr64",
@@ -5841,14 +5841,14 @@
       "pt": "«Naorimashita yo! Sora-san e dōzo.» Consertei! Leve ao Sora."
     },
     {
-      "id": "sora-1f4xfv7",
-      "file": "sora-1f4xfv7.mp3",
+      "id": "sora-igvliq",
+      "file": "sora-igvliq.mp3",
       "voice": "sora",
       "scene": "A1 sora_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "こんにちは！ライト、ありがとう！",
-      "pt": "«Konnichiwa! Raito, arigatō!» Olá! Obrigado pela luminária!"
+      "de": "こんにちは！扇風機、ありがとう！",
+      "pt": "«Konnichiwa! Senpūki, arigatō!» Olá! Obrigado pelo ventilador!"
     },
     {
       "id": "sora-14eumwh",
@@ -6041,14 +6041,14 @@
       "pt": "«Ren-san no mise ni ikimashita ne.» Você foi à loja do Ren, né?"
     },
     {
-      "id": "sakura-1s29e93",
-      "file": "sakura-1s29e93.mp3",
+      "id": "sakura-81fn34",
+      "file": "sakura-81fn34.mp3",
       "voice": "sakura",
       "scene": "A1 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "えっ？コーヒーは、だめですよ！",
-      "pt": "«E? Kōhī wa, dame desu yo!» Hã? Café não faz bem agora!"
+      "de": "えっ？大丈夫ですか？",
+      "pt": "«E? Daijōbu desu ka?» Hã? Você está bem?"
     },
     {
       "id": "sakura-18zs73",
@@ -11111,24 +11111,24 @@
       "pt": "Uau, é um livro de Kyoto! Obrigada, estou muito feliz!"
     },
     {
-      "id": "ren-n7bw0",
-      "file": "ren-n7bw0.mp3",
+      "id": "ren-10ld3jf",
+      "file": "ren-10ld3jf.mp3",
       "voice": "ren",
       "scene": "A2 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いらっしゃい！かんなのあと、また来てくれましたね。",
-      "pt": "Bem-vindo! Que bom que voltou depois das plainas."
+      "de": "いらっしゃい！また来てくれましたね。",
+      "pt": "Bem-vindo! Que bom que voltou."
     },
     {
-      "id": "ren-v8hd7n",
-      "file": "ren-v8hd7n.mp3",
+      "id": "ren-cgcv58",
+      "file": "ren-cgcv58.mp3",
       "voice": "ren",
       "scene": "A2 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "今日は、机の古いライトを使う予定です。",
-      "pt": "Hoje pretendemos usar a luminária antiga da mesa."
+      "de": "今日は、机の古い扇風機を使う予定です。",
+      "pt": "Hoje pretendemos usar o ventilador antigo da mesa."
     },
     {
       "id": "ren-19nildf",
@@ -11161,14 +11161,14 @@
       "pt": "Soube que você descansou um pouco no café da Sakura."
     },
     {
-      "id": "ren-121r421",
-      "file": "ren-121r421.mp3",
+      "id": "ren-1nt6nmc",
+      "file": "ren-1nt6nmc.mp3",
       "voice": "ren",
       "scene": "A2 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "くぎじゃなくて、電気のライトですよ。",
-      "pt": "Não é caso de prego, é uma luminária elétrica."
+      "de": "もういちど、扇風機を見てください。",
+      "pt": "Olhe mais uma vez o ventilador, por favor."
     },
     {
       "id": "ren-wr6gog",
@@ -11181,14 +11181,14 @@
       "pt": "Diga: “Isto não está funcionando”."
     },
     {
-      "id": "ren-12afk9a",
-      "file": "ren-12afk9a.mp3",
+      "id": "ren-o25hfs",
+      "file": "ren-o25hfs.mp3",
       "voice": "ren",
       "scene": "A2 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いいですよ。このボタンを押すと、電気と音がつきます。",
-      "pt": "Claro. Quando você aperta este botão, a luz acende e faz um clique."
+      "de": "いいですよ。このボタンを押すと、扇風機が動きます。",
+      "pt": "Claro. Quando você aperta este botão, o ventilador funciona."
     },
     {
       "id": "ren-j8805y",
@@ -11391,24 +11391,24 @@
       "pt": "O que houve? Está com febre? Pode falar devagar, viu?"
     },
     {
-      "id": "sakura-bkmim1",
-      "file": "sakura-bkmim1.mp3",
+      "id": "sakura-t8x8tw",
+      "file": "sakura-t8x8tw.mp3",
       "voice": "sakura",
       "scene": "A2 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "れんさんの店で、ライトを直してもらったんですね。",
-      "pt": "Você pediu para o Ren consertar a luminária na loja dele, né?"
+      "de": "れんさんの店で、扇風機を直してもらったんですね。",
+      "pt": "Você pediu para o Ren consertar o ventilador na loja dele, né?"
     },
     {
-      "id": "sakura-3cqon2",
-      "file": "sakura-3cqon2.mp3",
+      "id": "sakura-1dmz882",
+      "file": "sakura-1dmz882.mp3",
       "voice": "sakura",
       "scene": "A2 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "えっ、コーヒーをみっつ？無理はだめですよ！",
-      "pt": "Hã, três cafés? Não pode forçar assim!"
+      "de": "えっ？無理はだめですよ！",
+      "pt": "Hã? Não pode forçar assim!"
     },
     {
       "id": "sakura-18e3h3u",
@@ -11491,14 +11491,14 @@
       "pt": "Há pouco você estava ajudando o Sora no preparo do templo, né?"
     },
     {
-      "id": "naoko-9ruyg",
-      "file": "naoko-9ruyg.mp3",
+      "id": "naoko-1iw9hn4",
+      "file": "naoko-1iw9hn4.mp3",
       "voice": "naoko",
       "scene": "A2 naoko_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いいえ、食べる前じゃありません。「食後」ですよ！",
-      "pt": "Não, não é antes de comer. É “após as refeições”!"
+      "de": "いいえ、はこを見てください。「食後」ですよ！",
+      "pt": "Não, olhe a caixa. É “após as refeições”!"
     },
     {
       "id": "naoko-1nj3vu",
@@ -16761,24 +16761,24 @@
       "pt": "Uau, que livro lindo de Kyoto! Muito obrigada mesmo. Vou lê-lo com carinho aqui em frente ao templo."
     },
     {
-      "id": "ren-buk5x8",
-      "file": "ren-buk5x8.mp3",
+      "id": "ren-fm66kk",
+      "file": "ren-fm66kk.mp3",
       "voice": "ren",
       "scene": "B1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いらっしゃい！はるとさんのかんなを届けたあと、また来てくれたんですね。",
-      "pt": "Bem-vindo! Que bom que voltou depois de entregar as plainas do Haruto."
+      "de": "いらっしゃい！はるとさんのかんなを借りたあと、また来てくれたんですね。",
+      "pt": "Bem-vindo! Que bom que voltou depois de pegar emprestadas as plainas do Haruto."
     },
     {
-      "id": "ren-1fi7nj6",
-      "file": "ren-1fi7nj6.mp3",
+      "id": "ren-w04n7d",
+      "file": "ren-w04n7d.mp3",
       "voice": "ren",
       "scene": "B1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "今日は、お寺の祭りのために机の古いライトを使う予定なんです。",
-      "pt": "Hoje pretendemos usar a luminária antiga da mesa para o festival do templo."
+      "de": "今日は、お寺の祭りのために机の古い扇風機を使う予定なんです。",
+      "pt": "Hoje pretendemos usar o ventilador antigo da mesa para o festival do templo."
     },
     {
       "id": "ren-9hq4ud",
@@ -16811,34 +16811,34 @@
       "pt": "Soube que você descansou um pouco no café da Sakura em frente ao templo. Está se sentindo bem?"
     },
     {
-      "id": "ren-w7nq2c",
-      "file": "ren-w7nq2c.mp3",
+      "id": "ren-fztm3g",
+      "file": "ren-fztm3g.mp3",
       "voice": "ren",
       "scene": "B1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "はは、くぎでは電気のライトは直せませんよ！",
-      "pt": "Haha, com prego não dá para consertar luminária elétrica!"
+      "de": "扇風機のどこに問題があるか、もういちど見てください。",
+      "pt": "Veja mais uma vez onde está o problema no ventilador."
     },
     {
-      "id": "ren-shl33x",
-      "file": "ren-shl33x.mp3",
+      "id": "ren-1fkg19y",
+      "file": "ren-1fkg19y.mp3",
       "voice": "ren",
       "scene": "B1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "「ライトが動かないんですが、使い方を教えてもらえませんか」と聞いてください。",
-      "pt": "Pergunte: “A luz não funciona; pode me ensinar como usar?”."
+      "de": "「扇風機が動かないんですが、使い方を教えてもらえませんか」と聞いてください。",
+      "pt": "Pergunte: “O ventilador não funciona; pode me ensinar como usar?”."
     },
     {
-      "id": "ren-deglb1",
-      "file": "ren-deglb1.mp3",
+      "id": "ren-teb5j4",
+      "file": "ren-teb5j4.mp3",
       "voice": "ren",
       "scene": "B1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "もちろんです。横のボタンを押すと、電気がついて、小さい音がしますよ。",
-      "pt": "Com certeza. Quando você aperta o botão lateral, a luz acende e faz um clique baixo."
+      "de": "もちろんです。横のボタンを押すと、扇風機が動いて、小さい音がしますよ。",
+      "pt": "Com certeza. Quando você aperta o botão lateral, o ventilador funciona e faz um ruído baixo."
     },
     {
       "id": "ren-l40np8",
@@ -16851,24 +16851,24 @@
       "pt": "Obrigado, consegui consertar logo! O Sora está esperando no templo, leve lá por favor."
     },
     {
-      "id": "sora-wbi2hl",
-      "file": "sora-wbi2hl.mp3",
+      "id": "sora-1oacf8i",
+      "file": "sora-1oacf8i.mp3",
       "voice": "sora",
       "scene": "B1 sora_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "こんにちは！れんさんの店から直したライトを持って来てくれたんですね、助かります！",
-      "pt": "Olá! Você trouxe a luminária consertada da loja do Ren, salvou a gente!"
+      "de": "こんにちは！れんさんの店から直した扇風機を持って来てくれたんですね、助かります！",
+      "pt": "Olá! Você trouxe o ventilador consertado da loja do Ren, salvou a gente!"
     },
     {
-      "id": "sora-9j8dzi",
-      "file": "sora-9j8dzi.mp3",
+      "id": "sora-15ghals",
+      "file": "sora-15ghals.mp3",
       "voice": "sora",
       "scene": "B1 sora_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "お寺の机の準備も、このライトがあれば、もうすぐ終わりそうですよ。",
-      "pt": "Com esta luminária, o preparo da mesa do templo também parece que vai terminar logo."
+      "de": "涼しくなりましたね。お寺の机の準備も、もうすぐ終わりそうですよ。",
+      "pt": "Ficou mais fresco. O preparo da mesa do templo também parece que vai terminar logo."
     },
     {
       "id": "sora-1vryjnw",
@@ -16911,14 +16911,14 @@
       "pt": "Tente perguntar: “Tenho um compromisso, posso sair um instante?”."
     },
     {
-      "id": "sora-1h852ip",
-      "file": "sora-1h852ip.mp3",
+      "id": "sora-o2nhwm",
+      "file": "sora-o2nhwm.mp3",
       "voice": "sora",
       "scene": "B1 sora_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "はい、ライトがついたから、あと5分くらいで全部終わりそうですよ。",
-      "pt": "Sim, como a luminária acendeu, parece que tudo vai terminar em uns 5 minutos."
+      "de": "はい、あと5分くらいで全部終わりそうですよ。",
+      "pt": "Sim, parece que tudo vai terminar em uns 5 minutos."
     },
     {
       "id": "sora-1k5tjib",
@@ -16931,14 +16931,14 @@
       "pt": "Claro! Eu cuido do resto, então avise o Yamada-san no templo também, por favor."
     },
     {
-      "id": "yamada-1kldobz",
-      "file": "yamada-1kldobz.mp3",
+      "id": "yamada-91ktt2",
+      "file": "yamada-91ktt2.mp3",
       "voice": "yamada",
       "scene": "B1 yamada_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "こんにちは。そらさんから、ライトを運んでくれたと聞きましたよ。本当におつかれさまです。",
-      "pt": "Olá. O Sora me contou que você trouxe a luminária. Muito obrigado pelo trabalho."
+      "de": "こんにちは。そらさんから、扇風機を運んでくれたと聞きましたよ。本当におつかれさまです。",
+      "pt": "Olá. O Sora me contou que você trouxe o ventilador. Muito obrigado pelo trabalho."
     },
     {
       "id": "yamada-6gi92b",
@@ -17041,24 +17041,24 @@
       "pt": "O que houve? Está com febre ou dor? Tenho chá quentinho também, então pode falar com calma."
     },
     {
-      "id": "sakura-14n7aiy",
-      "file": "sakura-14n7aiy.mp3",
+      "id": "sakura-ahk0nv",
+      "file": "sakura-ahk0nv.mp3",
       "voice": "sakura",
       "scene": "B1 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "れんさんの店で、ライトを直してもらったと聞きましたよ。がんばりましたね。",
-      "pt": "Soube que você pediu para o Ren consertar a luminária na loja dele. Você se esforçou bastante, né?"
+      "de": "れんさんの店で、扇風機を直してもらったと聞きましたよ。がんばりましたね。",
+      "pt": "Soube que você pediu para o Ren consertar o ventilador na loja dele. Você se esforçou bastante, né?"
     },
     {
-      "id": "sakura-1t9kgxc",
-      "file": "sakura-1t9kgxc.mp3",
+      "id": "sakura-opw5w5",
+      "file": "sakura-opw5w5.mp3",
       "voice": "sakura",
       "scene": "B1 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "えっ、そんな顔でコーヒーをみっつも？無理をしないでくださいね！",
-      "pt": "Hã, três cafés com essa cara? Não force a barra, por favor!"
+      "de": "えっ、顔が赤いですよ。無理をしないでくださいね！",
+      "pt": "Hã, seu rosto está vermelho. Não force a barra, por favor!"
     },
     {
       "id": "sakura-14zv9i6",
@@ -17071,24 +17071,24 @@
       "pt": "Quando estiver mal, diga com sinceridade: “Estou com dor de cabeça. Estou com um pouco de febre”."
     },
     {
-      "id": "sakura-1fbhn5b",
-      "file": "sakura-1fbhn5b.mp3",
+      "id": "sakura-1xvs2e3",
+      "file": "sakura-1xvs2e3.mp3",
       "voice": "sakura",
       "scene": "B1 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "ええ、駅の近くに病院も薬局もありますし、なおこさんが薬の飲み方に詳しいですよ。",
-      "pt": "Sim, perto da estação tem hospital e farmácia, e a Naoko entende super bem de como tomar remédio."
+      "de": "ええ、駅の近くに病院も薬局もあります。なおこさんは字を読むのが得意ですよ。",
+      "pt": "Sim, perto da estação tem hospital e farmácia. A Naoko sabe ler bem."
     },
     {
-      "id": "sakura-co22yt",
-      "file": "sakura-co22yt.mp3",
+      "id": "sakura-18pvf2l",
+      "file": "sakura-18pvf2l.mp3",
       "voice": "sakura",
       "scene": "B1 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "それは大変ですね。あついおちゃをどうぞ。薬の飲み方は、なおこさんがよく教えてくれますよ。",
-      "pt": "Puxa, que chato. Aceite um chá quentinho. A Naoko vai explicar super bem como tomar o remédio."
+      "de": "それは大変ですね。なおこさんと薬のはこの字を読んでみてください。",
+      "pt": "Puxa, que chato. Tente ler a caixa do remédio com a Naoko."
     },
     {
       "id": "naoko-1o7e1my",
@@ -17111,13 +17111,13 @@
       "pt": "Atrás desta caixa de remédio está escrito como tomar, é bem importante. Vamos ler juntos."
     },
     {
-      "id": "naoko-cvgujy",
-      "file": "naoko-cvgujy.mp3",
+      "id": "naoko-78oxrr",
+      "file": "naoko-78oxrr.mp3",
       "voice": "naoko",
       "scene": "B1 naoko_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "「食後 · 一日三回」とありますね。朝・昼・晩のご飯を食べたあとで、水と飲んでください。",
+      "de": "「食後 · 一日三回」とありますね。朝・昼・晩のご飯を食べたあとで、水で飲んでください。",
       "pt": "Diz “após as refeições · três vezes ao dia”. Tome com água depois do café, almoço e jantar."
     },
     {
@@ -17141,14 +17141,14 @@
       "pt": "Soube que você estava ajudando o Sora no templo. Hoje descanse bem, viu?"
     },
     {
-      "id": "naoko-1pt1vgj",
-      "file": "naoko-1pt1vgj.mp3",
+      "id": "naoko-1e0mb07",
+      "file": "naoko-1e0mb07.mp3",
       "voice": "naoko",
       "scene": "B1 naoko_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いいえ、食べる前じゃなくて「食後」ですよ。はこをもういちど見てください。",
-      "pt": "Não, não é antes de comer, é “após as refeições”. Olhe a caixa mais uma vez."
+      "de": "いいえ、はこをもういちど見てください。「食後 · 一日三回」とありますよ。",
+      "pt": "Não, olhe a caixa mais uma vez. Está escrito “após as refeições · três vezes ao dia”."
     },
     {
       "id": "naoko-1k74auz",
@@ -17171,14 +17171,14 @@
       "pt": "Isso mesmo. Tome o remédio com água, evite café à noite e durma cedo."
     },
     {
-      "id": "naoko-2vxeud",
-      "file": "naoko-2vxeud.mp3",
+      "id": "naoko-kuhx7t",
+      "file": "naoko-kuhx7t.mp3",
       "voice": "naoko",
       "scene": "B1 naoko_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "ばっちりです！お寺のみかさんも健康に詳しいので、あとで話してみてください。",
-      "pt": "Perfeito! A Mika, no templo, também entende de saúde; converse com ela depois."
+      "de": "ばっちりです！お寺のみかさんもよく歩くので、あとで話してみてください。",
+      "pt": "Perfeito! A Mika, no templo, também caminha bastante; converse com ela depois."
     },
     {
       "id": "mika-q3xzvp",

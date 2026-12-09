@@ -26,22 +26,23 @@ function cenas(n: Level): Dialog {
       'ja.gram.to-condicional',
       'ja.esc.kanji-a2-l13',
       'ja.lex.電気',
+      'ja.lex.扇風機',
       'ja.lex.つくえ',
       'ja.lex.くぎ',
     ],
     lines: [
       diz('ren', {
         A1: ['いらっしゃい！また来ましたね。', '«Irasshai! Mata kimashita ne.» Bem-vindo! Voltou de novo.'],
-        A2: ['いらっしゃい！かんなのあと、また来てくれましたね。', 'Bem-vindo! Que bom que voltou depois das plainas.'],
-        B1: ['いらっしゃい！はるとさんのかんなを届けたあと、また来てくれたんですね。', 'Bem-vindo! Que bom que voltou depois de entregar as plainas do Haruto.'],
+        A2: ['いらっしゃい！また来てくれましたね。', 'Bem-vindo! Que bom que voltou.'],
+        B1: ['いらっしゃい！はるとさんのかんなを借りたあと、また来てくれたんですね。', 'Bem-vindo! Que bom que voltou depois de pegar emprestadas as plainas do Haruto.'],
       }),
       diz('ren', {
-        A1: ['今日は、机のライトを使います。', '«Kyō wa, tsukue no raito o tsukaimasu.» Hoje vamos usar a luz da mesa.'],
-        A2: ['今日は、机の古いライトを使う予定です。', 'Hoje pretendemos usar a luminária antiga da mesa.'],
-        B1: ['今日は、お寺の祭りのために机の古いライトを使う予定なんです。', 'Hoje pretendemos usar a luminária antiga da mesa para o festival do templo.'],
+        A1: ['今日は、机の扇風機を使います。', '«Kyō wa, tsukue no senpūki o tsukaimasu.» Hoje vamos usar o ventilador da mesa.'],
+        A2: ['今日は、机の古い扇風機を使う予定です。', 'Hoje pretendemos usar o ventilador antigo da mesa.'],
+        B1: ['今日は、お寺の祭りのために机の古い扇風機を使う予定なんです。', 'Hoje pretendemos usar o ventilador antigo da mesa para o festival do templo.'],
       }),
       diz('ren', {
-        A1: ['あれ？電気はつきますか？', '«Are? Denki wa tsukimasu ka?» Ué? A eletricidade liga?'],
+        A1: ['あれ？扇風機は動きますか？', '«Are? Senpūki wa ugokimasu ka?» Ué? O ventilador funciona?'],
         A2: ['あれ？さっき電気をつけたのに、調子が悪いですか？', 'Ué? Liguei a energia há pouco; está funcionando mal?'],
         B1: ['あれ？さっき電気をつけたんですが、何か変な音がしていませんか？', 'Ué? Liguei a energia agora há pouco, mas não está fazendo um barulho estranho?'],
       }),
@@ -61,33 +62,35 @@ function cenas(n: Level): Dialog {
       { // errada: pede pregos (cânone Lição 10: não resolve o problema elétrico); Ren reformula com が動かないんですが
         de: por('くぎをください。', 'くぎをふたつ、ください。', 'くぎでなおしますから、くぎをください。'),
         pt: por('«Kugi o kudasai.» Pregos, por favor.', 'Dois pregos, por favor.', 'Vou consertar com pregos, então me dê pregos, por favor.'), ok: false,
+        // Contrastes de intenção: não confundir semelhança textual com resposta correta.
+        producoes: ['扇風機が動くんですが。電気をつけると、音がしません。', 'せんぷうきがうごくんですが。でんきをつけると、おとがしません。'],
         reply: [diz('ren', {
-          A1: ['くぎじゃないですよ！電気です。', '«Kugi ja nai desu yo! Denki desu.» Não é prego! É eletricidade.'],
-          A2: ['くぎじゃなくて、電気のライトですよ。', 'Não é caso de prego, é uma luminária elétrica.'],
-          B1: ['はは、くぎでは電気のライトは直せませんよ！', 'Haha, com prego não dá para consertar luminária elétrica!'],
+          A1: ['電気を見てください。', '«Denki o mite kudasai.» Veja a parte elétrica, por favor.'],
+          A2: ['もういちど、扇風機を見てください。', 'Olhe mais uma vez o ventilador, por favor.'],
+          B1: ['扇風機のどこに問題があるか、もういちど見てください。', 'Veja mais uma vez onde está o problema no ventilador.'],
         }), diz('ren', {
-          A1: ['「ライトが動かないんですが」ですよ。', '«"Raito ga ugokanai n desu ga" desu yo.» Diga “a luz não está funcionando”.'],
+          A1: ['「扇風機が動かないんですが」ですよ。', '«"Senpūki ga ugokanai n desu ga" desu yo.» Diga “o ventilador não está funcionando”.'],
           A2: ['「これが動かないんですが」と言ってください。', 'Diga: “Isto não está funcionando”.'],
-          B1: ['「ライトが動かないんですが、使い方を教えてもらえませんか」と聞いてください。', 'Pergunte: “A luz não funciona; pode me ensinar como usar?”.'],
+          B1: ['「扇風機が動かないんですが、使い方を教えてもらえませんか」と聞いてください。', 'Pergunte: “O ventilador não funciona; pode me ensinar como usar?”.'],
         })],
       },
       { // curiosidade: 使い方を教えてもらえませんか + 使う na boca do jogador
-        de: por('使い方を教えてもらえませんか？', 'すみません、このライトの使い方を教えてもらえませんか？', 'れんさん、このライトの正しい使い方を教えてもらえませんか？'),
-        pt: por('«Tsukaikata o oshiete moraemasen ka?» Pode me ensinar como usar?', 'Com licença, pode me ensinar como usar esta luminária?', 'Ren, você pode me ensinar o jeito certo de usar esta luminária?'), ok: true, info: true,
+        de: por('使い方を教えてもらえませんか？', 'すみません、この扇風機の使い方を教えてもらえませんか？', 'れんさん、この扇風機の正しい使い方を教えてもらえませんか？'),
+        pt: por('«Tsukaikata o oshiete moraemasen ka?» Pode me ensinar como usar?', 'Com licença, pode me ensinar como usar este ventilador?', 'Ren, você pode me ensinar o jeito certo de usar este ventilador?'), ok: true, info: true,
         reply: [diz('ren', {
-          A1: ['はい！ここを押すと、つきますよ。', '«Hai! Koko o osu to, tsukimasu yo.» Sim! Quando aperta aqui, acende.'],
-          A2: ['いいですよ。このボタンを押すと、電気と音がつきます。', 'Claro. Quando você aperta este botão, a luz acende e faz um clique.'],
-          B1: ['もちろんです。横のボタンを押すと、電気がついて、小さい音がしますよ。', 'Com certeza. Quando você aperta o botão lateral, a luz acende e faz um clique baixo.'],
+          A1: ['はい！ここを押すと、動きますよ。', '«Hai! Koko o osu to, ugokimasu yo.» Sim! Quando aperta aqui, funciona.'],
+          A2: ['いいですよ。このボタンを押すと、扇風機が動きます。', 'Claro. Quando você aperta este botão, o ventilador funciona.'],
+          B1: ['もちろんです。横のボタンを押すと、扇風機が動いて、小さい音がしますよ。', 'Com certeza. Quando você aperta o botão lateral, o ventilador funciona e faz um ruído baixo.'],
         })],
       },
       { // certa: が動かないんですが + んですが + V-ると + 電気・音・動く na boca do jogador; grava shigoto:ren e manda ao Sora
-        de: por('ライトが動かないんですが。電気をつけると、音がします。', 'すみません、机のライトが動かないんですが。電気をつけると、変な音がします。', 'れんさん、机のライトが動かないんですが。電気をつけると、変な音がして止まります。'),
-        pt: por('«Raito ga ugokanai n desu ga. Denki o tsukeru to, oto ga shimasu.» A luz não funciona. Quando ligo a energia, faz barulho.', 'Com licença, a luminária da mesa não funciona. Quando ligo a energia, faz um barulho estranho.', 'Ren, a luminária da mesa não está funcionando. Quando ligo a energia, faz um barulho estranho e para.'), ok: true,
+        de: por('扇風機が動かないんですが。電気をつけると、音がします。', 'すみません、机の扇風機が動かないんですが。電気をつけると、変な音がします。', 'れんさん、机の扇風機が動かないんですが。電気をつけると、変な音がして止まります。'),
+        pt: por('«Senpūki ga ugokanai n desu ga. Denki o tsukeru to, oto ga shimasu.» O ventilador não funciona. Quando ligo a energia, faz barulho.', 'Com licença, o ventilador da mesa não funciona. Quando ligo a energia, faz um barulho estranho.', 'Ren, o ventilador da mesa não está funcionando. Quando ligo a energia, faz um barulho estranho e para.'), ok: true,
         producoes: [
-          'すみません、ライトがうごかないんですが。',
+          'すみません、せんぷうきがうごかないんですが。',
           'でんきをつけると、おとがします。うごかないんですが。',
-          'つくえのライトがうごかないんですが、みてくれますか？',
-          'ライトが動かないんですが、見てもらえますか？',
+          'つくえのせんぷうきがうごかないんですが、みてくれますか？',
+          '扇風機が動かないんですが、見てもらえますか？',
         ],
         set: ['shigoto:ren'], reward: { xp: 10, friend: 'Ren', stat: { fala: 1 } }, rewardOnce: 'shigoto:ren:xp', effect: 'fechar',
         reply: [diz('ren', {
@@ -111,14 +114,14 @@ function cenas(n: Level): Dialog {
     ],
     lines: [
       diz('sora', {
-        A1: ['こんにちは！ライト、ありがとう！', '«Konnichiwa! Raito, arigatō!» Olá! Obrigado pela luminária!'],
+        A1: ['こんにちは！扇風機、ありがとう！', '«Konnichiwa! Senpūki, arigatō!» Olá! Obrigado pelo ventilador!'],
         A2: ['こんにちは！れんさんの店から持って来てくれたんですね。', 'Olá! Você trouxe da loja do Ren, né?'],
-        B1: ['こんにちは！れんさんの店から直したライトを持って来てくれたんですね、助かります！', 'Olá! Você trouxe a luminária consertada da loja do Ren, salvou a gente!'],
+        B1: ['こんにちは！れんさんの店から直した扇風機を持って来てくれたんですね、助かります！', 'Olá! Você trouxe o ventilador consertado da loja do Ren, salvou a gente!'],
       }),
       diz('sora', {
         A1: ['お寺の仕事、あと少しです。', '«Otera no shigoto, ato sukoshi desu.» O trabalho do templo já está quase no fim.'],
         A2: ['お寺の机の準備は、すぐ終わりそうですよ。', 'O preparo da mesa do templo parece que vai terminar logo.'],
-        B1: ['お寺の机の準備も、このライトがあれば、もうすぐ終わりそうですよ。', 'Com esta luminária, o preparo da mesa do templo também parece que vai terminar logo.'],
+        B1: ['涼しくなりましたね。お寺の机の準備も、もうすぐ終わりそうですよ。', 'Ficou mais fresco. O preparo da mesa do templo também parece que vai terminar logo.'],
       }),
       diz('sora', {
         A1: ['あ、時間、大丈夫ですか？', '«A, jikan, daijōbu desu ka?» Ah, você está tranquilo com o horário?'],
@@ -136,6 +139,8 @@ function cenas(n: Level): Dialog {
       { // errada: vai embora sem pedir licença; Sora reformula com てもいいですか
         de: por('もう帰ります。', 'いま、すぐ帰ります。', 'まだ終わっていませんが、いま帰ります。'),
         pt: por('«Mō kaerimasu.» Já vou embora.', 'Vou embora agora mesmo.', 'Ainda não terminou, mas vou embora agora.'), ok: false,
+        // Contrastes de intenção: não confundir semelhança textual com resposta correta.
+        producoes: ['もうすぐ終わりそうですね。少し出ます。', 'もうすぐおわりそうですね。すこしでます。'],
         reply: [diz('sora', {
           A1: ['ちょっと待ってください！', '«Chotto matte kudasai!» Espere um pouco, por favor!'],
           A2: ['えっ、ちょっと待ってください！ちゃんと聞いてくださいね。', 'Ei, espere um pouco! Pergunte antes, por favor.'],
@@ -147,12 +152,12 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: V-そうです (終わりそうです) + 終わる + 机 na boca do jogador
-        de: por('机の仕事は、終わりそうですか？', 'お寺の机の準備は、もうすぐ終わりそうですか？', 'そらさん、この机の準備は、あと少しで終わりそうですか？'),
-        pt: por('«Tsukue no shigoto wa, owarisō desu ka?» O trabalho da mesa parece que vai terminar?', 'O preparo da mesa do templo parece que vai terminar logo?', 'Sora, o preparo desta mesa parece que vai terminar daqui a pouquinho?'), ok: true, info: true,
+        de: por('机の準備は、終わりそうですか？', 'お寺の机の準備は、もうすぐ終わりそうですか？', 'そらさん、この机の準備は、あと少しで終わりそうですか？'),
+        pt: por('«Tsukue no junbi wa, owarisō desu ka?» O preparo da mesa parece que vai terminar?', 'O preparo da mesa do templo parece que vai terminar logo?', 'Sora, o preparo desta mesa parece que vai terminar daqui a pouquinho?'), ok: true, info: true,
         reply: [diz('sora', {
           A1: ['はい！すぐ終わりそうです。', '«Hai! Sugu owarisō desu.» Sim! Parece que vai terminar já.'],
           A2: ['はい、あと5分で終わりそうですよ。', 'Sim, parece que vai terminar em 5 minutos.'],
-          B1: ['はい、ライトがついたから、あと5分くらいで全部終わりそうですよ。', 'Sim, como a luminária acendeu, parece que tudo vai terminar em uns 5 minutos.'],
+          B1: ['はい、あと5分くらいで全部終わりそうですよ。', 'Sim, parece que tudo vai terminar em uns 5 minutos.'],
         })],
       },
       { // certa: てもいいですか + 用事 + 終わる/そうです na boca do jogador; grava shigoto:sora e manda ao Yamada-san
@@ -161,7 +166,7 @@ function cenas(n: Level): Dialog {
         producoes: [
           'すみません、すこしでてもいいですか？',
           'ちょっとようじがあります。すこしでてもいいですか？',
-          'おてらへいってもいいですか？すぐもどります。',
+          'すこしそとへでてもいいですか？すぐもどります。',
           '少し席をはずしてもいいですか？用事があります。',
         ],
         set: ['shigoto:sora'], reward: { xp: 10, friend: 'Sora', stat: { fala: 1 } }, rewardOnce: 'shigoto:sora:xp', effect: 'fechar',
@@ -190,7 +195,7 @@ function cenas(n: Level): Dialog {
       diz('yamada', {
         A1: ['こんにちは。おつかれさまです。', '«Konnichiwa. Otsukaresama desu.» Olá. Bom trabalho.'],
         A2: ['こんにちは。そらさんから聞きましたよ。おつかれさまです。', 'Olá. O Sora me contou. Bom trabalho.'],
-        B1: ['こんにちは。そらさんから、ライトを運んでくれたと聞きましたよ。本当におつかれさまです。', 'Olá. O Sora me contou que você trouxe a luminária. Muito obrigado pelo trabalho.'],
+        B1: ['こんにちは。そらさんから、扇風機を運んでくれたと聞きましたよ。本当におつかれさまです。', 'Olá. O Sora me contou que você trouxe o ventilador. Muito obrigado pelo trabalho.'],
       }),
       diz('yamada', {
         A1: ['お寺の仕事、ありがとう。', '«Otera no shigoto, arigatō.» Obrigado pelo trabalho no templo.'],
@@ -213,6 +218,8 @@ function cenas(n: Level): Dialog {
       { // errada: avisa que vai embora sem pedir permissão; Yamada-san reformula com 用事 / 早く帰ってもいいでしょうか / なければなりません
         de: por('じゃあ、帰ります。', 'すみません、もう帰ります。', '用事があるので、いま帰りますね。'),
         pt: por('«Jā, kaerimasu.» Então vou embora.', 'Desculpe, já estou indo.', 'Tenho um compromisso, então vou embora agora.'), ok: false,
+        // Contrastes de intenção: não confundir semelhança textual com resposta correta.
+        producoes: ['用事があります。それで、早く帰ります。', 'ようじがあります。それで、はやくかえります。'],
         reply: [diz('yamada', {
           A1: ['ちょっと待ってください。用事ですか？', '«Chotto matte kudasai. Yōji desu ka?» Espere um pouco. É um compromisso?'],
           A2: ['おや、用事ですね。早く帰りますか？', 'Ora, é um compromisso, né? Vai voltar mais cedo?'],
@@ -260,7 +267,7 @@ export const SHIGOTO: Record<Level, Dialog> = { A1: cenas('A1'), A2: cenas('A2')
 export const FIO_SHIGOTO: Fio = {
   id: 'shigoto', titulo: 'Imprevisto no trabalho', abre: 'ren:kanna',
   etapas: [
-    { feito: 'shigoto:ren', objetivo: 'Avise o Ren sobre a luminária parada e pergunte como usar', onde: 'Ren, na loja de ferramentas' },
+    { feito: 'shigoto:ren', objetivo: 'Avise o Ren sobre o ventilador parado e pergunte como usar', onde: 'Ren, na loja de ferramentas' },
     { feito: 'shigoto:sora', objetivo: 'Peça licença rápida ao Sora para sair um instante', onde: 'Sora, a leste do torii' },
     { feito: 'shigoto:yamada', objetivo: 'Peça ao Yamada-san para sair mais cedo por causa de um compromisso', onde: 'Yamada-san, no templo' },
   ],
