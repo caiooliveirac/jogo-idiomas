@@ -25,6 +25,15 @@ const LINHAS: [string, string[], string, number, string][] = [
   ['stamp', ['stamp', 'a stamp', 'the stamp', 'stamps'], 'selo', 15, 'conversa livre · George’s Street Arcade'],
   ['guidebook', ['guidebook', 'a guidebook', 'the guidebook', 'pocket guide', 'a pocket guide', 'the pocket guide', 'guide book'], 'guia de bolso', 16, 'conversa livre · Merrion Bookshop & Tea Room'],
   ['door', ['door', 'the door', 'doors', 'the doors', 'red door', 'georgian door', 'georgian doors'], 'porta', 17, 'conversa livre · Merrion Square'],
+  ['bridge', ['bridge', 'a bridge', 'the bridge', 'bridges', 'footbridge', 'the white bridge'], 'ponte', 18, 'conversa livre · Ha’penny Bridge'],
+  ['river', ['river', 'a river', 'the river', 'rivers', 'river liffey'], 'rio', 19, 'conversa livre · Ha’penny Bridge'],
+  ['arch', ['arch', 'an arch', 'the arch', 'arches', 'stone arch'], 'arco', 20, 'conversa livre · Ha’penny Bridge'],
+  ['notebook', ['notebook', 'a notebook', 'the notebook', 'my notebook', 'notebooks'], 'caderno', 21, 'conversa livre · Merrion Square e Trinity College'],
+  ['red-collar', ['red collar', 'a red collar', 'the red collar', 'small red collar', 'red collars', 'dog collar', 'dog collars', 'collar', 'a collar', 'the collar', 'collars'], 'coleira vermelha', 22, 'conversa livre · St Stephen’s Green'],
+  ['lead', ['lead', 'a lead', 'the lead', 'dog lead', 'dog leads', 'leads', 'leash', 'a leash', 'the leash', 'leashes'], 'guia (de cachorro)', 23, 'conversa livre · St Stephen’s Green'],
+  ['bench', ['bench', 'a bench', 'the bench', 'green bench', 'the green bench', 'park bench', 'benches'], 'banco (de parque)', 24, 'conversa livre · St Stephen’s Green'],
+  ['lake', ['lake', 'a lake', 'the lake', 'lakes', 'park lake'], 'lago', 25, 'conversa livre · St Stephen’s Green'],
+  ['flowerbed', ['flowerbed', 'a flowerbed', 'the flowerbed', 'flowerbeds', 'flower bed', 'flower beds'], 'canteiro de flores', 26, 'conversa livre · St Stephen’s Green'],
 ]
 
 /** Itens `en.lex.*` de Dublin (nível A1, fonte `jogo-dublin`, ordem 6000+ como o léxico de Strasbourg). */
