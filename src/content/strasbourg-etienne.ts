@@ -1,5 +1,5 @@
 // Morador de bairro "Étienne, estudante" (issue #505), na descida leste do Quai de l’Ill (x 27,5, z 18), à beira do rio.
-// Étienne é estudante em Strasbourg e veio de Colmar, na Alsácia; a universidade de Strasbourg existe desde 1538 (fato
+// Étienne é estudante em Strasbourg e veio de Colmar, na Alsácia; a história da universidade de Strasbourg começa em 1538 (fato
 // real: o gymnase de Jean Sturm, de 1538, virou academia e depois universidade; hoje é uma das maiores da França). O herói responde de onde vem; o erro plausível é a preposição
 // « je viens À Fribourg » (decalque de « venho A Friburgo »), que o Étienne reformula com « je viens DE Fribourg ».
 // Ele trata o herói por "tu" (estudante, jovem, informal). Consequências: à beira do rio ouve o acordeão alegre do
@@ -39,7 +39,7 @@ function cenas(n: Level): Dialog {
         B1: ['Tu as acheté des pommes chez Colette ? Ma sœur adore les pommes d’Alsace, elle en mange chaque jour.', 'Você comprou maçãs da Colette? Minha irmã adora maçãs da Alsácia, come delas todo dia.'],
       }, 'colette:pommes'),
       diz({
-        A1: ['Ma sœur habite ici. Mon frère aussi.', 'Minha irmã mora aqui. Meu irmão também.'],
+        A1: ['Ma sœur habite ici. Mon frère est à Colmar.', 'Minha irmã mora aqui. Meu irmão está em Colmar.'],
         A2: ['Ma sœur habite ici, près du quai. Mon frère est à Colmar.', 'Minha irmã mora aqui, perto do cais. Meu irmão está em Colmar.'],
         B1: ['Ma sœur habite ici, près du quai ; mon frère et mes parents sont restés à Colmar.', 'Minha irmã mora aqui, perto do cais; meu irmão e meus pais ficaram em Colmar.'],
       }),
