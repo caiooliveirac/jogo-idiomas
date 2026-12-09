@@ -59,7 +59,7 @@ const a1: Licao[] = [
     ['adjetivo-com-sein', 'Predicado com sein + adjetivo (descrever qualidades)', ['ist richtig', 'ist kaputt', 'ist sehr alt', 'Du bist schnell', 'ist voll', 'ist kalt', 'ist weit', 'ist schlimm', 'ist berühmt']],
   ] },
   { secao: 'Kapitel 4 (Guten Appetit!)', can: [
-    ['fazer-compras-de-alimentos', 'fe', 'Fazer compras na padaria ou no mercado e perguntar o preço', ['Eine Brezel, bitte', 'kleine Brezel, bitte', 'Einen Nusszopf, bitte', 'Zwei Äpfel, bitte', 'Zwei Birnen, bitte', 'Ein Stück', 'eine Tüte, bitte', 'Was kostet', 'Ein Euro', 'Billiger, bitte'], undefined, true],
+    ['fazer-compras-de-alimentos', 'fe', 'Fazer compras na padaria ou no mercado e perguntar o preço', ['Eine Brezel, bitte', 'kleine Brezel, bitte', 'Zwei Brezeln, bitte', 'Zwei, bitte', 'Einen Nusszopf, bitte', 'Zwei Äpfel, bitte', 'Zwei Birnen, bitte', 'Ein Stück', 'eine Tüte, bitte', 'Was kostet', 'Was kostet das', 'Wie viel kostet', 'Ein Euro', 'Billiger, bitte'], undefined, true],
     ['pedir-comida-e-bebida', 'fe', 'Pedir comida e bebida em café, padaria ou restaurante', ['Was möchten Sie', 'Ich möchte', 'hätte gern', 'Einen Saft, bitte', 'Einen Kaffee', 'Zwei Kaffee', 'Einen Tee', 'einen Kuchen', 'Mit Milch', 'Ohne Milch'], undefined, true],
     ['falar-de-preferencias-alimentares', 'fe', 'Dizer de que comidas e bebidas gosta ou não gosta', ['Ich liebe Äpfel', 'Ich liebe Bergkäse', 'Ich möchte etwas essen', 'ganz frisch', 'Nur probieren'], undefined, true],
     ['conversar-a-mesa', 'fe', 'Reagir à mesa, oferecer e agradecer por comida ou bebida', ['Guten Appetit', 'Prost', 'Danke schön', 'Ja, bitte', 'Nein, danke'], undefined, true],
@@ -80,7 +80,7 @@ const a1: Licao[] = [
   { secao: 'Kapitel 6 (Zeit mit Freunden)', can: [
     ['dizer-datas-e-aniversarios', 'fe', 'Entender e dizer datas e falar de aniversários ou eventos', ['am ersten', 'Geburtstag', 'Heute ist das Rennen', 'Morgen ist Stammtisch', 'Morgen ist das Rennen']],
     ['escrever-e-entender-convite', 'lw', 'Entender ou escrever convite curto para encontro ou festa'],
-    ['pagar-e-pedir-a-conta', 'fe', 'Pedir e pagar no café, bar ou padaria', ['Hier, ein Euro', 'Ein Euro zehn', 'Sie zahlen', 'Für dich gratis', 'Die Rechnung, bitte'], undefined, true],
+    ['pagar-e-pedir-a-conta', 'fe', 'Pedir e pagar no café, bar ou padaria', ['Hier, ein Euro', 'Ein Euro zehn', 'Sie zahlen', 'Für dich gratis', 'Die Rechnung, bitte', 'Das stimmt nicht', 'Das ist nicht richtig', 'Das ist falsch', 'Noch vierzig Cent'], undefined, true],
     ['contar-um-evento', 'fe', 'Falar sobre um evento ou encontro que aconteceu', ['Das Rennen war toll', 'Schön, dass Sie', 'war heute', 'waren Sie']],
   ], gram: [
     ['verbos-separaveis', 'Verbos separáveis (aufmachen, einkaufen, mitkommen, anfangen)', ['aufmachen', 'mache auf', 'fängt an', 'kaufe ein', 'komm mit']],

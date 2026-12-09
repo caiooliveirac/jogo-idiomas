@@ -24,6 +24,7 @@ import { aoPassarFreiburg } from './freiburg-ao-passar.ts'
 import { PLACAS_FREIBURG, SPOTS_PLACAS } from './freiburg-placas.ts'
 import { VOLTAM_FREIBURG } from './freiburg-voltam.ts'
 import { atividadeBaechle, comercioHug, gatilhosFreiburg, PRECOS_HUG } from './freiburg-atividade.ts'
+import { TAREFAS_FREIBURG } from './freiburg-tarefas.ts'
 
 // Marcos da praça para onde quem passeia se vira ao parar (mesmas coordenadas dos rótulos do mapa).
 const MUENSTER = { x: 3, z: -12 }
@@ -526,3 +527,5 @@ const freiburgStoryletsPatch: StoryletPackJson = {
 }
 const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStoryletsPatch)
 export const freiburg: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)
+// Campo da instância de tarefa (o tipo entra no motor). O objeto da cidade carrega os dados sem ramo novo.
+Object.assign(freiburg, { tarefas: TAREFAS_FREIBURG })
