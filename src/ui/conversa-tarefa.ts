@@ -7,10 +7,11 @@ import type {
   ProgressoTarefas,
   ReencontroPendente,
   RotaId,
+  TipoVariacaoTarefa,
 } from '../core/conversa/tarefa-estado.ts'
 import type { Fala } from '../core/conversa/tipos.ts'
 import type { VocabStore } from '../core/vocab.ts'
-import { rtlAttr } from './direcao-texto.ts'
+import { rotuloDir, rtlAttr } from './direcao-texto.ts'
 import { esc } from './vocab.ts'
 
 export interface CamadasTarefa {
@@ -32,6 +33,14 @@ const ROTULO_PAPEL_EXPR: Record<PapelExpressao, string> = {
   preco: 'Preço',
   troco: 'Troco',
   extra: 'Extra',
+}
+
+const ROTULO_VARIACAO: Record<TipoVariacaoTarefa, string> = {
+  cor: 'Mudança de cor',
+  quantidade: 'Mudança de quantidade',
+  horario: 'Mudança de horário',
+  item: 'Mudança no pedido',
+  outro: 'Variação',
 }
 
 const DICA_ROTA: Record<RotaId, string> = {
@@ -162,18 +171,71 @@ export function renderFaseMentorHtml(o: {
   </div>`
 }
 
-/** Fase 3 (Fazer de verdade): lembrete discreto do objetivo + gesto "Apontar" (rota mínima) + etapa do troco. */
+/**
+ * Aparte do professor (Canal 2, compatível com #819): agrupa os itens didáticos de forma legível e não intrusiva
+ * junto à conversa, sem teto de palavras nem truncamento e com direção RTL segura.
+ */
+export function renderAparteProfessorHtml(
+  ensino: readonly (Fala & { nota?: string })[],
+  camadas: CamadasTarefa,
+  lang: string,
+  renderizarFala?: (f: Fala) => string,
+): string {
+  const validos = ensino.filter(x => Boolean(x.orig?.trim() || x.nota?.trim()))
+  if (!validos.length) return ''
+  const itens = validos.map(x => {
+    const nota = x.nota?.trim() ?? ''
+    const dirNota = nota ? rotuloDir(nota, lang) : {}
+    const attrNota = dirNota.dir ? ` lang="${esc(dirNota.lang ?? lang)}" dir="rtl"` : ''
+    const corpoFala = x.orig?.trim()
+      ? (renderizarFala ? renderizarFala(x) : renderFalaSimples(x, lang, camadas))
+      : ''
+    return `<p class="cl-ensino">${corpoFala}${nota ? `<small class="cl-ensino-nota"${attrNota}>${esc(nota)}</small>` : ''}</p>`
+  }).join('')
+  return `<aside class="cl-ensino-grupo" aria-label="Aparte do professor"><span class="cl-ensino-titulo">📘 Aparte do professor</span>${itens}</aside>`
+}
+
+/** Fase 3 (Fazer de verdade): lembrete discreto do objetivo + variação opcional + gesto "Apontar" + etapa do troco. */
 export function renderFaseFazerHtml(o: {
   instancia: InstanciaTarefa
   estado?: EstadoTarefaSalvo
   apontou: boolean
   dica?: string
+  escolhasVariacao?: readonly Fala[]
   camadas: CamadasTarefa
 }): string {
   const { instancia: t, estado, apontou, dica, camadas } = o
-  const etapa = estado?.etapaFazer ?? 'pedido'
+  const etapa = estado?.subetapa === 'variacao' ? 'variacao' : (estado?.etapaFazer ?? 'pedido')
   const minima = t.rotas.minima
-  const passoLabel = etapa === 'troco' ? 'Passo 2 · Conferir o troco' : 'Passo 1 · Fazer o pedido'
+
+  if (etapa === 'variacao' && t.variacao) {
+    const v = t.variacao
+    const eixo = ROTULO_VARIACAO[v.tipo ?? 'outro']
+    const escolhas = (o.escolhasVariacao?.length ? o.escolhasVariacao : v.escolhasGuiadas?.length ? v.escolhasGuiadas : v.respostasValidas.slice(0, 2)).slice(0, 3)
+    return `<div class="cl-tarefa-card cl-tarefa-compacto" data-tarefa-fase="fazer" data-tarefa-id="${esc(t.id)}" data-tarefa-etapa="variacao" data-tarefa-subetapa="variacao">
+      <div class="cl-tarefa-topo">
+        <span class="cl-tarefa-selo">Fase 3 · Fazer de verdade</span>
+        <span class="cl-tarefa-passo">Passo 2 · ${esc(eixo)}</span>
+      </div>
+      <div class="cl-tarefa-variacao-box" data-tarefa-variacao>
+        <span class="cl-tarefa-eixo">${esc(eixo)}</span>
+        <p class="cl-tarefa-situacao">${esc(v.descricaoPt)}</p>
+        ${v.fala.orig ? `<p class="cl-tarefa-fala">${renderFalaSimples(v.fala, t.lang, camadas)}</p>` : ''}
+      </div>
+      ${dica && dica !== v.descricaoPt ? `<p class="cl-tarefa-dica" role="status">${esc(dica)}</p>` : ''}
+      <p class="cl-tarefa-sub">Responda no campo da conversa abaixo ou escolha uma ajuda guiada:</p>
+      ${escolhas.length ? `<div class="cl-tarefa-acoes">
+        ${escolhas.map((e, i) => `<button type="button" class="cl-tarefa-ajuda-btn alvo-toque" data-tarefa-acao="ajuda-variacao" data-tarefa-escolha="${i}">
+          <span class="cl-tarefa-orig" lang="${esc(t.lang)}"${rtlAttr(t.lang)}>${esc(e.orig)}</span>
+          ${e.pt ? `<small class="cl-tarefa-pt">${esc(e.pt)}</small>` : ''}
+        </button>`).join('')}
+      </div>` : ''}
+    </div>`
+  }
+
+  const passoLabel = etapa === 'troco'
+    ? (estado?.variacaoConcluida ? 'Passo 3 · Conferir o troco' : 'Passo 2 · Conferir o troco')
+    : 'Passo 1 · Fazer o pedido'
   return `<div class="cl-tarefa-card cl-tarefa-compacto" data-tarefa-fase="fazer" data-tarefa-id="${esc(t.id)}" data-tarefa-etapa="${etapa}">
     <div class="cl-tarefa-topo">
       <span class="cl-tarefa-selo">Fase 3 · Fazer de verdade</span>
@@ -193,7 +255,46 @@ export function renderFaseFazerHtml(o: {
   </div>`
 }
 
-/** Fase 4 (Fechamento): "você disse / um nativo diria / também dá para dizer", usadas, faltantes e Caderno. */
+/**
+ * Fase 4 (Fechamento — subetapa `conversa_pos_problema`): continuação no personagem sem encerrar cedo nem esconder
+ * o campo único da conversa; oferece botão explícito para concluir sem nunca travar.
+ */
+export function renderFaseConversaPosProblemaHtml(o: {
+  instancia: InstanciaTarefa
+  estado: EstadoTarefaSalvo
+  dica?: string
+  camadas: CamadasTarefa
+}): string {
+  const { instancia: t, dica, camadas } = o
+  const pos = t.conversaPosProblema
+  if (!pos) return ''
+  const escolhas = (pos.escolhasGuiadas ?? []).slice(0, 3)
+  return `<div class="cl-tarefa-card cl-tarefa-pos-problema" data-tarefa-fase="fechamento" data-tarefa-subetapa="conversa_pos_problema" data-tarefa-id="${esc(t.id)}">
+    <div class="cl-tarefa-topo">
+      <span class="cl-tarefa-selo">Fase 4 · Conversa de fechamento</span>
+      <span class="cl-tarefa-passo">Continuação no personagem</span>
+    </div>
+    <div class="cl-tarefa-pos-box">
+      ${pos.situacaoPt ? `<p class="cl-tarefa-situacao">${esc(pos.situacaoPt)}</p>` : ''}
+      ${pos.abertura.orig ? `<p class="cl-tarefa-fala">${renderFalaSimples(pos.abertura, t.lang, camadas)}</p>` : ''}
+      ${pos.expressoesAlvo?.length ? `<div class="cl-tarefa-alvos" aria-label="Expressões recém-ensinadas">
+        <span class="cl-tarefa-sub">Expressões para retomar:</span>
+        <div class="cl-tarefa-alvo-lista">${pos.expressoesAlvo.map(ex => `<span class="cl-tarefa-alvo-chip" lang="${esc(t.lang)}"${rtlAttr(t.lang)}>${esc(ex)}</span>`).join('')}</div>
+      </div>` : ''}
+    </div>
+    ${dica && dica !== pos.situacaoPt ? `<p class="cl-tarefa-dica" role="status">${esc(dica)}</p>` : ''}
+    <p class="cl-tarefa-sub">Responda no campo da conversa abaixo para continuar no personagem, ou conclua quando quiser:</p>
+    <div class="cl-tarefa-acoes">
+      ${escolhas.map((e, i) => `<button type="button" class="cl-tarefa-ajuda-btn alvo-toque" data-tarefa-acao="ajuda-pos-problema" data-tarefa-escolha="${i}">
+        <span class="cl-tarefa-orig" lang="${esc(t.lang)}"${rtlAttr(t.lang)}>${esc(e.orig)}</span>
+        ${e.pt ? `<small class="cl-tarefa-pt">${esc(e.pt)}</small>` : ''}
+      </button>`).join('')}
+      <button type="button" class="cl-tarefa-primario alvo-toque" data-tarefa-acao="concluir-pos-problema">Concluir e ver resumo</button>
+    </div>
+  </div>`
+}
+
+/** Fase 4 (Fechamento): recapitulação no personagem (quando houver), "você disse / um nativo diria / também dá para dizer", usadas, faltantes e Caderno. */
 export function renderFaseFechamentoHtml(o: {
   instancia: InstanciaTarefa
   estado: EstadoTarefaSalvo
@@ -206,12 +307,20 @@ export function renderFaseFechamentoHtml(o: {
   const qual = estado.qualidade ?? 'comAjuda'
   const premio = t.premios[qual]
   const totalGravadas = f.expressoesUsadas.length + f.expressoesFaltantes.length
+  const recap = estado.conversaPosProblemaConcluida && t.conversaPosProblema?.recapitulacao?.orig
+    ? t.conversaPosProblema.recapitulacao
+    : null
   return `<div class="cl-tarefa-card cl-tarefa-fechamento" data-tarefa-fase="fechamento" data-tarefa-id="${esc(t.id)}" data-tarefa-qualidade="${esc(qual)}">
     <div class="cl-tarefa-topo">
       <span class="cl-tarefa-selo">Fase 4 · Fechamento</span>
       <span class="cl-tarefa-nivel">${esc(estado.rotaUsada ?? 'concluída')}</span>
     </div>
     ${premio?.texto ? `<p class="cl-tarefa-premio">✓ ${esc(premio.texto)}</p>` : ''}
+    ${recap ? `<div class="cl-tarefa-recap" data-tarefa-recap>
+      <span class="cl-tarefa-tag">Recapitulação no personagem</span>
+      <p class="cl-tarefa-fala">${renderFalaSimples(recap, t.lang, camadas)}</p>
+    </div>` : ''}
+    ${estado.variacaoConcluida ? `<p class="cl-tarefa-sub">Variação: ${estado.variacaoAutonoma ? 'resolvida sozinho' : 'resolvida com ajuda guiada'}.</p>` : ''}
     <dl class="cl-tarefa-comparacao">
       <div><dt>Você disse:</dt><dd lang="${esc(t.lang)}"${rtlAttr(t.lang)}>${esc(f.voceDisse)}</dd></div>
       <div><dt>Um nativo diria:</dt><dd>${renderFalaSimples(f.nativoDiria, t.lang, camadas)}</dd></div>
