@@ -2527,6 +2527,82 @@
         "titulo": "História local e fronteira do Reno",
         "detalhe": "Ouvir as memórias do Bastien sobre escola, futebol e o bonde entre França e Alemanha."
       }
+    },
+    {
+      "id": "strasbourg-odile-pharmacie",
+      "v": 1,
+      "lang": "fr",
+      "titulo": "Consulta na pharmacie da Odile",
+      "modalidade": "fala-livre",
+      "skill": "fala",
+      "skillsSecundarias": [
+        "escrita",
+        "gramatica",
+        "leitura",
+        "vocabulario"
+      ],
+      "mecanismo": "Descrever a dor de cabeça na pharmacie da cruz verde evitando o decalque j’ai mal à ma tête (usando j’ai mal à la tête), entender a orientação sobre la pharmacie de garde e responder sobre le médicament por fala/escrita livre ou diálogo guiado.",
+      "contexto": {
+        "quest": "strasbourg-odile",
+        "no": "odile_pharmacie",
+        "npc": "odile",
+        "fimFlags": [
+          "odile:conseil"
+        ],
+        "cena": "Na rua leste atrás da Maison Kammerzell, sob a cruz verde da pharmacie, Odile ouve o sintoma e orienta o uso de le médicament."
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Tradução sempre visível e escolhas guiadas curtas, além de campo aberto.",
+          "complexidade": "Compreender a pergunta sobre dor de cabeça, evitar j’ai mal à ma tête e pedir le médicament com j’ai mal à la tête.",
+          "assistPadrao": [
+            "glosa",
+            "escolha-guiada"
+          ]
+        },
+        "A2": {
+          "suporte": "Tradução disponível ao tocar e campo aberto para resposta em francês.",
+          "complexidade": "Relatar o sintoma com j’ai mal à la tête, compreender a pharmacie de garde e confirmar o uso de le médicament.",
+          "assistPadrao": []
+        },
+        "B1": {
+          "suporte": "Tradução sob pedido e produção livre por fala ou escrita sem apoio visual.",
+          "complexidade": "Descrever a duração do sintoma desde a manhã, entender as instruções completas e responder com autonomia.",
+          "assistPadrao": []
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Produção própria em francês validada por fala ou escrita livre ao relatar o sintoma com j’ai mal à la tête e aceitar le médicament na primeira tentativa e sem ajuda.",
+        "exposicao": "Escolhas guiadas, consulta de tradução ou resposta após a reformulação do decalque j’ai mal à ma tête.",
+        "exigeProducao": true
+      },
+      "assistPermitida": [
+        "nenhuma",
+        "glosa",
+        "repetir",
+        "devagar",
+        "escolha-guiada",
+        "painel"
+      ],
+      "oportunidades": {
+        "fala": 2,
+        "escrita": 2,
+        "gramatica": 2,
+        "leitura": 2,
+        "vocabulario": 2
+      },
+      "vocabAlvo": [
+        "bonjour",
+        "bienvenue",
+        "la pharmacie",
+        "le médicament",
+        "merci"
+      ],
+      "interesse": {
+        "id": "interesse:saude-farmacia",
+        "titulo": "Saúde e cotidiano na farmácia",
+        "detalhe": "Descrever o sintoma na pharmacie da Odile com j’ai mal à la tête e receber le médicament."
+      }
     }
   ],
   "storylets": [
@@ -2739,6 +2815,34 @@
         ],
         "notFlags": [
           "bastien:frontiere"
+        ]
+      }
+    },
+    {
+      "id": "odile-pharmacie",
+      "npcId": "odile",
+      "title": "Consulta na pharmacie da Odile",
+      "summary": "Atrás da Maison Kammerzell, explique o sintoma com j’ai mal à la tête, evite j’ai mal à ma tête e receba le médicament.",
+      "entryNode": "odile_pharmacie",
+      "nodes": [
+        "odile_pharmacie"
+      ],
+      "priority": 10,
+      "challengeId": "strasbourg-odile-pharmacie",
+      "interests": [
+        "saude",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "gramatica",
+        "leitura",
+        "vocabulario"
+      ],
+      "conditions": {
+        "notFlags": [
+          "odile:conseil"
         ]
       }
     }
