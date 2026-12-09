@@ -213,6 +213,7 @@ const num = (x: unknown, min: number, max: number, padrao: number) => { const n 
 export function lerPedido(o: Record<string, unknown>): PedidoTurnoVoz | string {
   const turno = texto(o.turno, 64)
   if (!TURNO_RE.test(turno)) return 'turno inválido'
+  const retoma = texto(o.retoma, 64)
   const nivel = (LEVELS as readonly string[]).includes(o.nivel as string) ? o.nivel as Level : 'A1'
   const camadas = (o.camadas ?? {}) as Record<string, unknown>
   const sug = Array.isArray(o.sugestoesMostradas) ? o.sugestoesMostradas.slice(0, 3) : []
@@ -253,7 +254,7 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurnoVoz | string {
     }
   }
   return {
-    turno, cidade: texto(o.cidade, 20), npc: texto(o.npc, 20), entrada: texto(o.entrada, 300), nivel,
+    turno, ...(TURNO_RE.test(retoma) && retoma !== turno ? { retoma } : {}), cidade: texto(o.cidade, 20), npc: texto(o.npc, 20), entrada: texto(o.entrada, 300), nivel,
     hora: num(o.hora, 0, 23.99, 12), tJogo: num(o.tJogo, 0, 9e15, 0), dinheiro: num(o.dinheiro, 0, 1e7, 0),
     missao: texto(o.missao, 160), revisar: (Array.isArray(o.revisar) ? o.revisar : []).slice(0, 4).map(x => texto(x, 30)).filter(Boolean),
     camadas: { rom: camadas.rom !== false, pt: camadas.pt !== false },
@@ -1053,10 +1054,10 @@ export function criarApp(d: DepsApp) {
         // Modo texto com som ligado quando apenas d.voz atende /conversa/voz: adianta o áudio enquanto a resposta viaja.
         // Quando d.tts está ativo, /conversa/voz serve pelo d.tts no GET cancelável (evita síntese duplicada na ElevenLabs).
         if (!d.tts && ped.voz && !ped.modoVoz && d.voz?.ligada() && !resultado.repetido) {
-          for (const fala of resultado.resposta.fala) void d.voz.falar({ voz: vozDoMorador(ped.cidade, ped.npc, lang), lang, texto: fala.orig }).catch(() => undefined)
+          for (const fala of resultado.resposta.fala) void d.voz.falar({ voz: vozDoMorador(ped.cidade, ped.npc, lang, fichas[ped.npc].genero), lang, texto: fala.orig }).catch(() => undefined)
         }
         const vozNpc = catalogo.vozDoNpc(ped.cidade, ped.npc)
-        const voiceId = vozNpc?.voiceId ?? (!d.catalogoVozes ? vozDoMorador(ped.cidade, ped.npc, lang) : null)
+        const voiceId = vozNpc?.voiceId ?? (!d.catalogoVozes ? vozDoMorador(ped.cidade, ped.npc, lang, fichas[ped.npc].genero) : null)
         // No modo voz contínuo (d.tts), a síntese só começa no GET cancelável do aparelho.
         return json(res, 200, {
           ok: true,
@@ -1127,7 +1128,7 @@ export function criarApp(d: DepsApp) {
           const ficha = d.mundo.fichas[cidade]?.[npc]
           if (!ficha) return json(res, 404, { erro: 'morador sem conversa livre' }, extraCookie)
           lang = ficha.lang
-          voz = vozDoMorador(cidade, npc, ficha.lang)
+          voz = vozDoMorador(cidade, npc, ficha.lang, ficha.genero)
         } else if (langPed && d.mundo.itens[langPed]) {
           lang = langPed
           voz = vozDoMorador('', '', langPed)
@@ -1164,7 +1165,7 @@ export function criarApp(d: DepsApp) {
           const c = await d.armazem.ler(sessao.conta)
           const fala = c?.partida.turnos[texto(url.searchParams.get('turno'), 64)]?.resultado.resposta.fala[num(url.searchParams.get('i') ?? undefined, 0, 9, 0)]
           if (!fala) return json(res, 404, { erro: 'fala desconhecida' }, extraCookie)
-          const r = await d.voz.falar({ voz: vozDoMorador(cidade, npc, ficha.lang), lang: ficha.lang, texto: fala.orig })
+          const r = await d.voz.falar({ voz: vozDoMorador(cidade, npc, ficha.lang, ficha.genero), lang: ficha.lang, texto: fala.orig })
           if ('erro' in r) return r.erro === 'vazio' ? (res.writeHead(204, { 'cache-control': 'no-store', ...extraCookie }), void res.end()) : json(res, 503, { erro: `voz-${r.erro}` }, extraCookie)
           res.writeHead(200, {
             'content-type': 'audio/mpeg', 'content-length': String(r.audio.length), 'cache-control': 'private, max-age=604800',
@@ -1186,8 +1187,9 @@ export function criarApp(d: DepsApp) {
         const dono = salvo
         if (!dono.cidade || !dono.npc) return json(res, 404, { erro: 'fala não encontrada' }, extraCookie)
         const vozNpc = catalogo.vozDoNpc(dono.cidade, dono.npc)
-        const lang = d.mundo.fichas[dono.cidade]?.[dono.npc]?.lang ?? vozNpc?.lang ?? ''
-        const voiceId = vozNpc?.voiceId ?? (!d.catalogoVozes && lang ? vozDoMorador(dono.cidade, dono.npc, lang) : '')
+        const ficha = d.mundo.fichas[dono.cidade]?.[dono.npc]
+        const lang = ficha?.lang ?? vozNpc?.lang ?? ''
+        const voiceId = vozNpc?.voiceId ?? (!d.catalogoVozes && lang ? vozDoMorador(dono.cidade, dono.npc, lang, ficha?.genero) : '')
         if (!d.tts || !voiceId) return json(res, 503, { ok: false, erro: 'tts-indisponivel' }, extraCookie)
 
         try {

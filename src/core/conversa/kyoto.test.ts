@@ -388,7 +388,9 @@ describe('Kyoto #492: revisão adversarial (regressões)', () => {
     for (const id of Object.keys(F)) for (const t of ['oishii desu', 'toire wa doko desu ka', 'omoshiroi', 'koi']) {
       expect(local(id, t).sentido, `${id}: ${t}`).not.toBe('cumprimentou')
     }
-    expect(local('kazuo', 'toire wa doko desu ka').fala[0].orig).toBe('トイレです。')
+    // "Onde fica o banheiro?" não é identificação de objeto. O modo local deve admitir o limite.
+    expect(local('kazuo', 'toire wa doko desu ka')).toMatchObject({ limiteLocal: true, entendeu: false })
+    expect(local('kazuo', 'toire wa nan desu ka').fala[0].orig).toBe('トイレです。')
     // "oi", "olá", "bom dia" em português continuam cumprimentando
     for (const id of Object.keys(F)) for (const t of ['oi', 'Oi!', 'oii', 'olá', 'ola, tudo bem?', 'bom dia']) {
       expect(local(id, t).sentido, `${id}: ${t}`).toBe('cumprimentou')

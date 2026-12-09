@@ -472,6 +472,31 @@ describe('fallback local (#922): não repete a última fala nem captura pergunta
     expect(FALAS_OCUPADO.en.map(f => f.orig)).toContain(r.fala[0].orig)
   })
 
+  it('uma pergunta sobre objeto não vira vocabulário, mesmo com demonstrativo ou cumprimento inicial', () => {
+    for (const entrada of [
+      'What is this book used for?', 'Thanks, where is the Book of Kells?',
+      'Hi, tell me about the monks', 'What is this manuscript used for?',
+    ]) {
+      const r = localEn(MAEVE, entrada)
+      expect(r, entrada).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
+    }
+  })
+
+  it('pergunta de localização/causa não é identificação de objeto no fallback dos outros cinco idiomas', () => {
+    const casos = [
+      [FICHAS.freiburg.lenz, 'Wo ist das Archiv?'],
+      [FICHAS.strasbourg.bastien, 'Où est le tram ?'],
+      [FICHAS.kyoto.haruto, 'かんなはどこですか？'],
+      [FICHAS.xian.laoma, '泡馍在哪里？'],
+      [FICHAS.cairo.sayyid, 'فين القهوة؟'],
+    ] as const
+    for (const [ficha, entrada] of casos) {
+      expect(ficha, entrada).toBeDefined()
+      const r = respostaLocal({ ficha, memoria: memoriaVazia(), entrada, turno: 0, sugestoes: [], itens: curriculoDe(ficha.lang)!.itens })
+      expect(r, entrada).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
+    }
+  })
+
   it('Rónán: "What\'s good to eat around here?" admite o limite e não devolve o lago nem os patos', () => {
     const r = localEn(RONAN, "What's good to eat around here?")
     expect(r.limiteLocal).toBe(true)

@@ -46,8 +46,8 @@ export function gastoNoLog(logDir: string, dia: string, escopo: EscopoOrcamento)
     return readFileSync(join(logDir, `${dia}.jsonl`), 'utf8').split('\n').reduce((soma, linha) => {
       if (!linha.trim()) return soma
       try {
-        const j = JSON.parse(linha) as { custoUsd?: unknown; assistente?: unknown; tipo?: unknown; voz?: unknown }
-        if (j.tipo === 'tts' || j.tipo === 'stt' || j.voz !== undefined) return soma
+        const j = JSON.parse(linha) as { custoUsd?: unknown; assistente?: unknown; tipo?: unknown; voz?: unknown; vozCaracteres?: unknown }
+        if (j.tipo === 'tts' || j.tipo === 'stt' || j.tipo === 'turno-local' || j.voz !== undefined || j.vozCaracteres !== undefined) return soma
         const ehAssistente = typeof j.assistente === 'string' && j.assistente.length > 0
         if ((escopo === 'assistente') !== ehAssistente) return soma
         const usd = Number(j.custoUsd)
@@ -282,7 +282,7 @@ export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic(
         assistente: pedido.acao,
         npc: npcId,
         esforco,
-        erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        erro: ehErroAbortado(e) ? 'abortado' : sanitizarErroLog(e),
         latenciaMs: Date.now() - t0,
       })
       return null

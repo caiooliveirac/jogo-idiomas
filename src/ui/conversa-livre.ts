@@ -679,6 +679,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       blocoAviso: HTMLElement
       balaoJogador: HTMLElement | null
       falaAviso: string
+      pedidoOriginal?: PedidoTurno
+      porSugestao?: boolean
     }
     let pendente: PerguntaPendente | null = null
 
@@ -932,6 +934,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         porSugestao?: boolean
         substituirBloco?: HTMLElement | null
         balaoJogador?: HTMLElement | null
+        pedidoOriginal?: PedidoTurno
       } = {},
     ) => {
       const rp = r.resposta
@@ -985,6 +988,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           blocoAviso: bloco,
           balaoJogador: opts.balaoJogador ?? null,
           falaAviso: rp.fala.map(x => x.orig).join(' '),
+          pedidoOriginal: opts.pedidoOriginal,
+          porSugestao: opts.porSugestao,
         }
       } else {
         pendente = null
@@ -1254,15 +1259,20 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       textoBruto: string,
       opts: { falado?: boolean; sugestaoTocada?: Fala; retomar?: boolean } = {},
     ) => {
-      const t = textoBruto.trim()
+      let t = textoBruto.trim()
       if (!t) return
-      const falado = Boolean(opts.falado)
+      const alvoRetomada = pendente && (opts.retomar || normalizarComparacao(t) === normalizarComparacao(pendente.texto))
+        ? pendente
+        : null
+      if (alvoRetomada) t = alvoRetomada.texto
+      const original = alvoRetomada?.pedidoOriginal
+      const falado = Boolean(alvoRetomada?.falado ?? opts.falado)
       const sugMostradas = opts.sugestaoTocada
         ? [opts.sugestaoTocada, ...sugestoes.filter(x => x !== opts.sugestaoTocada)].slice(0, 3)
         : mostradasAgora()
       const assistida = Boolean(opts.sugestaoTocada) || bateSugestao(ficha.lang, t, sugMostradas)
 
-      if (sessao?.ativa() && !sessao.pronta()) sessao.encerrar()
+      if (sessao?.ativa() && (alvoRetomada || !sessao.pronta())) sessao.encerrar()
       if (sessao?.ativa()) {
         // modo voz: o texto digitado (ou o chip tocado) corta o que estiver tocando e vira UM turno da sessão
         ajudas.concluirTurno(t)
@@ -1278,10 +1288,6 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       }
       if (ocupado) return
 
-      const alvoRetomada = pendente && (opts.retomar || normalizarComparacao(t) === normalizarComparacao(pendente.texto))
-        ? pendente
-        : null
-
       // Enviar é um gesto do jogador: destrava o áudio (iPhone) e corta na hora o que o morador ainda dizia.
       voz?.destravar()
       const corte = voz?.parar() ?? null
@@ -1289,7 +1295,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (d.medir && corte !== null) medida(`✂ fala do morador cortada em ${corte.toFixed(1)} ms`)
       ocupado = true
       const concl = ajudas.concluirTurno(t)
-      const porSugestao = assistida || bateSugestao(ficha.lang, t, sugestoesExpostas(concl?.ajudasDoTurno))
+      const porSugestao = Boolean(alvoRetomada?.porSugestao) || assistida || bateSugestao(ficha.lang, t, sugestoesExpostas(concl?.ajudasDoTurno))
       if (subpainel === 'ajuda') definirSubpainel('nenhum')
       chipsEl.hidden = true
 
@@ -1317,7 +1323,16 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       delete status.dataset.motivoLocal
       status.textContent = '…'
       try {
-        const ped = pedido(t, falado, { ...concl, turno: turnoIdEnvio }, sugMostradas)
+        const ajudasDoTurno = original?.ajudasDoTurno
+          ? {
+              exposicoes: [...original.ajudasDoTurno.exposicoes, ...(concl?.ajudasDoTurno?.exposicoes ?? [])].slice(0, 16),
+              intencoesConsultadas: [...new Set([...(original.ajudasDoTurno.intencoesConsultadas ?? []), ...(concl?.ajudasDoTurno?.intencoesConsultadas ?? [])])].slice(0, 8),
+            }
+          : concl?.ajudasDoTurno
+        const expostas = original?.sugestoesMostradas ?? []
+        const sug = [...expostas, ...sugMostradas.filter(x => !expostas.some(y => y.orig === x.orig))].slice(0, 3)
+        const ped = pedido(t, falado, { ...concl, ajudasDoTurno, turno: turnoIdEnvio }, sug)
+        if (alvoRetomada) ped.retoma = alvoRetomada.turnoAnterior
         const x = await turnoCompleto(ped, acTela.signal, true)
         if (x && aberta && el === raiz) {
           mostrar(x.resultado, {
@@ -1328,6 +1343,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
             porSugestao,
             substituirBloco: alvoRetomada?.blocoAviso ?? null,
             balaoJogador,
+            pedidoOriginal: ped,
           })
         }
       } finally { ocupado = false }

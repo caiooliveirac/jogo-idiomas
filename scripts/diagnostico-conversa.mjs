@@ -365,7 +365,7 @@ export function diagnosticarDados(opts = {}) {
   const turnosLocaisServidor = { total: 0, porMotivo: {} }
   const centroEpisodio = opts.episodio ? Date.parse(opts.episodio) : null
   const margem = Number(opts.minutos ?? 5)
-  if (opts.episodio && (!Number.isFinite(centroEpisodio) || !Number.isFinite(margem) || margem < 0)) {
+  if (opts.episodio && (!/(?:Z|[+-]\d{2}:\d{2})$/i.test(opts.episodio) || !Number.isFinite(centroEpisodio) || !Number.isFinite(margem) || margem < 0)) {
     throw new Error('Episódio inválido: informe data/hora ISO com fuso explícito e minutos não negativos.')
   }
   const episodio = centroEpisodio === null ? null : {

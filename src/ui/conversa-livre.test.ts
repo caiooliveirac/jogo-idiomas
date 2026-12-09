@@ -953,6 +953,7 @@ describe('origem do modo local e preservação/retomada sem duplicar (#879)', ()
       const turnoRetomada = pedidosRecebidos[2].turno
       expect(turnoRetomada).not.toBe(turnoFalha)
       expect(pedidosRecebidos[2].entrada).toBe(pergunta)
+      expect(pedidosRecebidos[2]).toMatchObject({ retoma: turnoFalha })
 
       // Exatamente 1 balão do jogador no DOM e zero blocos temporários de limite restantes
       expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)

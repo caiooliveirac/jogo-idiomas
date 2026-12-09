@@ -240,6 +240,24 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     }
   }
 
+  // A retomada usa um ID novo para tentar o modelo, mas não é uma segunda pergunta no diálogo.
+  // Só remove o par exato de um limite local recente deste próprio morador/conta.
+  if (!abrir && ped.retoma) {
+    const ant = p.turnos[ped.retoma]
+    const n = m.recentes.length
+    const ultimo = m.recentes[n - 1]
+    const pergunta = m.recentes[n - 2]
+    if (ant?.cidade === f.cidade && ant.npc === f.id
+      && ant.resultado.metricas.origem === 'local' && ant.resultado.resposta.limiteLocal
+      && ehUltimoTurnoDoNpc(p, f.cidade, f.id, ped.retoma)
+      && pergunta?.quem === 'jogador' && pergunta.texto === entrada
+      && ultimo?.quem === 'npc'
+      && (ultimo.texto === ant.resultado.resposta.fala.map(x => x.orig).join(' ')
+        || (ant.modoVoz && !ultimo.texto))) {
+      m.recentes.splice(n - 2, 2)
+    }
+  }
+
   const contexto = montarContexto(p, f, ped, deps)
   const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
   let falhaModelo: FalhaModelo | undefined

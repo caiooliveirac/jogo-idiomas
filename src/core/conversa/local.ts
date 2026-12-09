@@ -191,11 +191,10 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
   // #922: sem objeto citado, só demonstrativo aponta um objeto. "What's good to eat…?" e
   // "What are the monks famous for?" não são "What's this?". "What?" curto segue "não entendi";
   // "What is" / "What's" / "Whats" / "What are" (mesmo curtos) não caem nesse ramo.
-  const enOque = en && diz(
-    'What is this', 'What is that', "What's this", "What's that", 'Whats this', 'Whats that',
-    'What are these', 'What are those', 'How do you say this', 'How do you say that',
-    'What do you call this', 'What do you call that',
-  )
+  const enOque = en && /^(?:(?:what is|what s|whats) (?:this|that)|what are (?:these|those)|(?:how do you say|what do you call) (?:this|that))(?: please)?$/.test(t.trim())
+  // Agradecimento/saudação como preâmbulo de uma pergunta não é a intenção inteira.
+  const perguntaLivreEn = en && /\b(?:what|where|why|when|how|tell me|can you|could you|do you|did you|is it|are there)\b/.test(t)
+    && !ehEntradaApresentacao(e.entrada, lang)
   const enOqueCurto = en && diz('What is', "What's", 'Whats', 'What are')
   const enTchau = en && (diz('Goodbye', 'Bye', 'Bye bye', 'See you', 'See you later', 'See you soon', 'See ya', 'Take care', 'Have a good day', 'Have a nice day', 'Have a lovely day', 'Good night', 'Goodnight', 'Slán')
     || (diz('Cheers') && diz('then', 'later', 'mate', 'folks', 'off', 'gotta go', 'leaving')))
@@ -209,7 +208,7 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
   if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || enTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido) {
+  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido && !perguntaLivreEn) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
@@ -238,7 +237,15 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
   const vocabEn = en && (enOque || (obj && nomeObjetoEn(
     t.trim().replace(/^(?:what (?:is|are) |what s |whats |how do you say |what do you call |o que e |como se diz )/, ''), obj, e.itens,
   )))
-  if (!pedido && o && (en ? vocabEn : (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man')))) {
+  // Localização, causa e duração não se resolvem nomeando o objeto, nem nos outros idiomas.
+  // Mantém o repertório de identificação, traduções e compras existente.
+  const perguntaNaoLexical = (lang === 'de' && /\b(?:wo ist|wo sind|warum|wie lange|seit wann|wann wurde)\b/.test(t))
+    || (fr && /\b(?:ou est|ou sont|pourquoi|depuis quand|combien de temps)\b/.test(t))
+    || (lang === 'ja' && /どこ|なぜ|どうして|いつから/.test(t))
+    || (lang === 'zh' && /在哪[里儿]|在什么地方|为什么|多久/.test(t))
+    || (arz && (palavraAr('فين', 'ليه', 'امتى') || dizAr('fein', 'feen', 'leh', 'emta')))
+    || /\b(?:onde fica|onde esta|onde estao|por que|quanto tempo|desde quando)\b/.test(normalizarLatino(crua))
+  if (!pedido && o && !perguntaNaoLexical && (en ? vocabEn : (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man')))) {
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
         : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
@@ -291,7 +298,7 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
   if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
-  if ((!en || !/[?？]/.test(e.entrada) || ehEntradaApresentacao(e.entrada, lang)) && (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
+  if (!perguntaLivreEn && (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut'))) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }

@@ -249,6 +249,9 @@ describe('scripts/medir-conversa-mobile.mjs (sem navegador)', () => {
     const cenarioRuim = structuredClone(cenarioOk)
     cenarioRuim.turnos[1].rodape = 'sem conexão: conversa local'
     cenarioRuim.turnos[2].baloesJogador = 2
+    cenarioRuim.turnos[1].falas.push(cenarioRuim.turnos[0].falas[0])
+    cenarioRuim.turnos[1].sugestoesVisiveis = ['Do you like music?', 'I like the park.']
+    cenarioRuim.turnos[2].falas.push(cenarioRuim.turnos[1].falas[0])
     const ruim = avaliarInvariantesConversa({
       cenario: 'maeve',
       nivel: 'A1',
