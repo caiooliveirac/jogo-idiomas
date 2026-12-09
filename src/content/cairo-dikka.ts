@@ -48,7 +48,7 @@ function cenas(n: Level): Dialog {
         de: 'الشنطة في البنك.',
         pt: por('«Iš-šanṭa fi l-bank.» A bolsa está no banco (de dinheiro).', 'A bolsa está no banco (de dinheiro).', 'A bolsa está no banco (de dinheiro).'),
         ok: false,
-        producoes: ['الشنطة في البنك', 'في البنك', 'el shanta fel bank', 'fel bank'],
+        producoes: ['في البنك', 'el shanta fel bank', 'fel bank'],
         reply: [
           diz('hoda', {
             A1: ['لأ يا حبيبي! البنك للفلوس. اللي هنا دكة!', '«Laʾ ya ḥabībi! Il-bank lil-fulūs. Illi hina dikka!» Não, meu querido! Banco é para dinheiro. O daqui é um banco de madeira!'],
@@ -95,7 +95,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Iš-šanṭa di bitāʿit mīn?» De quem é esta bolsa?', 'De quem é esta bolsa?', 'De quem é esta bolsa?'),
         ok: true,
         info: true,
-        producoes: ['الشنطة دي بتاعة مين', 'بتاعة مين الشنطة دي', 'الشنطة بتاعة مين', 'el shanta di betaet min'],
+        producoes: ['بتاعة مين الشنطة دي', 'الشنطة بتاعة مين', 'el shanta di betaet min'],
         reply: [diz('hoda', {
           A1: ['بتاعة زبون كل كشري هنا. رايح المحطة مع عمر.', '«Bitāʿit zibūn kal kušari hina. Rāyiḥ il-maḥaṭṭa maʿa ʿOmar.» É de um cliente que comeu kushari aqui. Ele está indo para a estação com o Omar.'],
           A2: ['بتاعة زبون طيب كل طبق كشري هنا، وقال إنه رايح المحطة مع عمر.', 'É de um cliente simpático que comeu um prato de kushari aqui, e disse que ia para a estação com o Omar.'],
@@ -126,7 +126,7 @@ function cenas(n: Level): Dialog {
         de: 'مع السلامة! عايز تذكرة.',
         pt: por('«Maʿa s-salāma! ʿĀyiz tazkara.» Tchau! Quero uma passagem.', 'Tchau! Quero uma passagem.', 'Tchau! Quero uma passagem.'),
         ok: false,
-        producoes: ['مع السلامة عايز تذكرة', 'عايز تذكرة', 'تذكرة لو سمحت', 'ma3a salama ayez tazkara'],
+        producoes: ['عايز تذكرة', 'تذكرة لو سمحت', 'ma3a salama ayez tazkara'],
         reply: [
           diz('omar', {
             A1: ['إنت لسه جاي يا باشا! ودي شنطة، مش تذكرة.', '«Inta lissa gayy ya bāša! W-di šanṭa, miš tazkara.» Você acabou de chegar, chefe! E isso é uma bolsa, não uma passagem.'],
@@ -173,7 +173,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Ṣāḥib iš-šanṭa fēn?» Onde está o dono da bolsa?', 'Onde está o dono da bolsa?', 'Onde está o dono da bolsa?'),
         ok: true,
         info: true,
-        producoes: ['صاحب الشنطة فين', 'فين صاحب الشنطة', 'الزبون فين', 'saheb el shanta fein', 'fein saheb el shanta'],
+        producoes: ['فين صاحب الشنطة', 'الزبون فين', 'saheb el shanta fein', 'fein saheb el shanta'],
         reply: [diz('omar', {
           A1: ['ركب القطر من محطة مصر. حيرجع بكرة!', '«Rikib il-ʾaṭr min maḥaṭṭit maṣr. Ḥayirgaʿ bukra!» Pegou o trem na estação Masr. Ele vai voltar amanhã!'],
           A2: ['ركب القطر من محطة مصر الصبح بدري، وحيرجع القاهرة بكرة ياخدها.', 'Pegou o trem na estação Masr de manhã cedo, e vai voltar ao Cairo amanhã para pegá-la.'],
@@ -209,7 +209,7 @@ function cenas(n: Level): Dialog {
         de: 'الشنطة على الدكة في الشارع.',
         pt: por('«Iš-šanṭa ʿala d-dikka fi š-šāriʿ.» A bolsa está no banco na rua.', 'A bolsa está no banco na rua.', 'A bolsa está no banco na rua.'),
         ok: false,
-        producoes: ['الشنطة على الدكة في الشارع', 'على الدكة في الشارع', 'في الشارع', 'el shanta ala el dikka fel sharea'],
+        producoes: ['على الدكة في الشارع', 'في الشارع', 'el shanta ala el dikka fel sharea'],
         reply: [
           diz('amira', {
             A1: ['لأ يا حبيبي! مش في الشارع. جوه في الأوضة!', '«Laʾ ya ḥabībi! Miš fi š-šāriʿ. Guwwa fi l-ʾōḍa!» Não, meu querido! Na rua não. Lá dentro na sala!'],
@@ -256,7 +256,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Ṣaḥbik ḥayīgi imta?» Quando vem o seu amigo?', 'Quando vem o seu amigo?', 'Quando vem o seu amigo?'),
         ok: true,
         info: true,
-        producoes: ['صاحبك حيجي إمتى', 'صاحب الشنطة حيجي إمتى', 'حيجي إمتى', 'sahebk hayigi emta', 'hayigi emta'],
+        producoes: ['صاحب الشنطة حيجي إمتى', 'حيجي إمتى', 'sahebk hayigi emta', 'hayigi emta'],
         reply: [diz('amira', {
           A1: ['بكرة الصبح بدري. حيفرح أوي!', '«Bukra ṣ-ṣubḥ badri. Ḥayifraḥ ʾawi!» Amanhã de manhã cedo. Ele vai ficar muito feliz!'],
           A2: ['بكرة الصبح بدري، قبل ما السوق يتزحم. حيفرح أوي بالشنطة!', 'Amanhã de manhã cedo, antes de o mercado ficar cheio. Ele vai ficar muito feliz com a bolsa!'],

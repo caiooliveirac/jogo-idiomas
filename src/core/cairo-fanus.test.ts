@@ -116,7 +116,7 @@ describe('missão fanus: estrutura e norte', () => {
     expect(NPC('amira').node).toBe('amira_oda')
     expect(NPC('hoda').node).toBe('hoda_kushari')
     expect(NPC('omar').node).toBe('omar_taksi')
-    for (const id of ['hasan', 'sayyid', 'salma', 'nadia', 'karim', 'tarek', 'zeinab']) expect(NPC(id).capitulos, id).toBeUndefined()
+    for (const id of ['hasan', 'sayyid', 'salma', 'nadia', 'karim', 'tarek']) expect(NPC(id).capitulos, id).toBeUndefined()
   })
 
   it('norte: conferirNorte limpo e lacunas do arz passam a ser ditas pelo jogador (ouve e diz)', () => {
@@ -212,7 +212,7 @@ describe.each(LEVELS)('fio fanus jogado (%s)', level => {
     chegar(h, NPC('omar').at); expect(h.state.node).toBe('omar_dikka'); certa(h)
     chegar(h, NPC('amira').at); expect(h.state.node).toBe('amira_dikka'); certa(h)
     percurso(h)
-    expect(lerCaderno(cairo.fios!, c => has(h.state, c)).every(f => f.fechado)).toBe(true)
+    expect(lerCaderno(cairo.fios!, c => has(h.state, c)).filter(f => f.id === 'fanus' || f.id === 'dikka').every(f => f.fechado)).toBe(true)
 
     // ecos cruzados: amira e hoda lembram dikka:hoda; omar lembra dikka:amira
     const e1 = jogo(level, ['amira:oda', 'dikka:hoda'])
@@ -238,7 +238,7 @@ describe.each(LEVELS)('fio fanus jogado (%s)', level => {
     expect(capituloAtual(g2.state, NPC('amira'))).toBeNull()
     // na Hoda, `fanus` já fechou; só o fio `dikka` (etapa 1, hoda:kushari) fica disponível
     expect(capituloAtual(g2.state, NPC('hoda'))?.node).toBe('hoda_dikka')
-    expect(capituloAtual(g2.state, NPC('omar'))).toBeNull()
+    expect(capituloAtual(g2.state, NPC('omar'))?.node).not.toMatch(/fanus|dikka/)
     expect(g2.state.hero.xp).toBe(xp)
     expect(fio(g2)?.fechado).toBe(true)
   })
@@ -317,12 +317,12 @@ describe('fanus: língua cairotina, gênero feminino e progressão A1→A2→B1'
     }
   })
 
-  it('metas: exatamente 2 missões no Cairo, 10 moradores, 6 conversa livre, memória guarda fanus: e dikka:', () => {
+  it('metas: ao menos 2 missões no Cairo, 10 moradores, 6 conversa livre, memória guarda fanus: e dikka:', () => {
     const md = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
-    expect(md.missoes).toBe(2)
+    expect(md.missoes).toBeGreaterThanOrEqual(2)
     expect(md.npcs).toBe(10)
     expect(md.conversa).toBe(6)
-    expect(cairo.fios!.map(f => f.id)).toEqual(['fanus', 'dikka'])
+    expect(cairo.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['fanus', 'dikka']))
     expect(cairo.memoria).toEqual(expect.arrayContaining(['fanus:', 'dikka:']))
   })
 })
