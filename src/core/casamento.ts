@@ -379,6 +379,7 @@ interface FormaAnalisada {
 
 interface AvaliacaoForma {
   forma: FormaAnalisada
+  recall: number
   f1: number
   coberturaCompleta: boolean
   precisaoCompleta: boolean
@@ -402,7 +403,7 @@ function avaliarForma(
   const candC = [...forma.contentSet]
   const saidC = [...saidContentSet]
   if (!candC.length || !saidC.length) {
-    return { forma, f1: 0, coberturaCompleta: false, precisaoCompleta: false, exactRatio: 0, order: 0, base: 0 }
+    return { forma, recall: 0, f1: 0, coberturaCompleta: false, precisaoCompleta: false, exactRatio: 0, order: 0, base: 0 }
   }
   let hitsCand = 0, exactCand = 0
   for (const w of candC) {
@@ -411,7 +412,7 @@ function avaliarForma(
     if (p === 1) exactCand++
   }
   if (hitsCand === 0) {
-    return { forma, f1: 0, coberturaCompleta: false, precisaoCompleta: false, exactRatio: 0, order: 0, base: 0 }
+    return { forma, recall: 0, f1: 0, coberturaCompleta: false, precisaoCompleta: false, exactRatio: 0, order: 0, base: 0 }
   }
   let hitsSaid = 0, matchedSaid = 0
   for (const x of saidC) {
@@ -427,6 +428,7 @@ function avaliarForma(
   const base = f1 + 0.03 * exactRatio + 0.05 * order
   return {
     forma,
+    recall,
     f1,
     coberturaCompleta: exactCand === candC.length,
     precisaoCompleta: matchedSaid === saidC.length,
@@ -594,12 +596,85 @@ const MIN_SCORE = 0.34
 const PESO_CONTRASTE = 0.45
 const TIE_EPS = 0.015
 
+function semArtigoAr(w: string): string {
+  return w.length >= 4 && w.startsWith('ال') ? w.slice(2) : w
+}
+
+function tokensDaEscolha(c: Choice, idioma: IdiomaCasamento): Set<string> {
+  const s = new Set<string>(tokensConteudo(c.de, idioma))
+  for (const p of c.producoes ?? []) {
+    for (const t of tokensConteudo(p, idioma)) s.add(t)
+  }
+  return s
+}
+
+function contemTermoEscolha(tok: string, conjunto: ReadonlySet<string>, idioma: IdiomaCasamento): boolean {
+  if (conjunto.has(tok)) return true
+  if (idioma === 'arz') {
+    const base = semArtigoAr(tok)
+    if (base.length >= 2) {
+      for (const t of conjunto) {
+        if (semArtigoAr(t) === base) return true
+      }
+    }
+  }
+  return false
+}
+
+const FUNCIONAL_AR_NAO_CONTRASTIVO = new Set(['ده', 'دي', 'دول'])
+
+/**
+ * Rejeita correspondência fraca (cobertura < 0.5) quando a fala traz um termo de conteúdo
+ * ausente na escolha vencedora mas presente em outra escolha de `ok` oposto
+ * (ex.: "مابحبش الشاي" frente a "مابحبش الكشري. الحساب لو سمحت." × "بحب شاي.").
+ */
+function contaminadoPorEscolhaOposta(
+  vencedor: Candidato,
+  choices: readonly Choice[],
+  saidContent: readonly string[],
+  idioma: IdiomaCasamento,
+): boolean {
+  if (vencedor.melhor.coberturaCompleta || vencedor.melhor.recall >= 0.5) return false
+  const tokensVencedor = tokensDaEscolha(vencedor.choice, idioma)
+  const estranhos = saidContent.filter(w =>
+    !(idioma === 'arz' && FUNCIONAL_AR_NAO_CONTRASTIVO.has(w)) &&
+    !contemTermoEscolha(w, tokensVencedor, idioma),
+  )
+  if (!estranhos.length) return false
+  for (const outra of choices) {
+    if (outra === vencedor.choice || outra.ok === vencedor.choice.ok) continue
+    const tokensOutra = tokensDaEscolha(outra, idioma)
+    if (estranhos.some(w => contemTermoEscolha(w, tokensOutra, idioma))) return true
+  }
+  return false
+}
+
 function resolverEmpateSeguro(empatados: readonly Choice[]): Choice | null {
   if (!empatados.length) return null
   if (empatados.length === 1) return empatados[0]
   const todasOk = empatados.every(c => c.ok)
   const mesmaIntencao = empatados.every(c => Boolean(c.info) === Boolean(empatados[0].info))
   return todasOk && mesmaIntencao ? empatados[0] : null
+}
+
+function resolverExato(choices: readonly Choice[], chaveTexto: string, idioma: IdiomaCasamento): { achou: boolean; escolha: Choice | null } {
+  const exatosDe = choices.filter(c => answerKey(c.de, idioma) === chaveTexto)
+  if (exatosDe.length) return { achou: true, escolha: resolverEmpateSeguro(exatosDe) }
+  const exatosProd = choices.filter(c => c.producoes?.some(p => answerKey(p, idioma) === chaveTexto))
+  if (exatosProd.length) return { achou: true, escolha: resolverEmpateSeguro(exatosProd) }
+  return { achou: false, escolha: null }
+}
+
+/**
+ * Correspondência exata normalizada (por `choice.de` e depois `choice.producoes`), com desempate seguro.
+ * Prioriza a opção visível exata e evita que empates conflitantes avancem.
+ */
+export function matchExactChoice(text: string, choices: Choice[], lang?: string): Choice | null {
+  if (!choices.length) return null
+  const idioma = resolverIdioma(text, lang, choices)
+  const chaveTexto = answerKey(text, idioma)
+  if (!/[\p{L}\p{N}]/u.test(chaveTexto)) return null
+  return resolverExato(choices, chaveTexto, idioma).escolha
 }
 
 /**
@@ -616,10 +691,8 @@ export function matchChoice(text: string, choices: Choice[], lang?: string): Cho
   if (!/[\p{L}\p{N}]/u.test(chaveTexto)) return null
 
   // 1. Correspondência exata normalizada (por `choice.de` ou `choice.producoes`), com desempate seguro.
-  const exatosDe = choices.filter(c => answerKey(c.de, idioma) === chaveTexto)
-  if (exatosDe.length) return resolverEmpateSeguro(exatosDe)
-  const exatosProd = choices.filter(c => c.producoes?.some(p => answerKey(p, idioma) === chaveTexto))
-  if (exatosProd.length) return resolverEmpateSeguro(exatosProd)
+  const exato = resolverExato(choices, chaveTexto, idioma)
+  if (exato.achou) return exato.escolha
 
   // 2. Gate de substância: entrada feita só de partículas, vocativo ou cortesia nunca casa no fuzzy.
   const saidRaw = tokensBrutos(text, idioma)
@@ -663,7 +736,9 @@ export function matchChoice(text: string, choices: Choice[], lang?: string): Cho
   }
 
   if (!elegiveis.length) return null
-  if (elegiveis.length === 1) return elegiveis[0].choice
+  if (elegiveis.length === 1) {
+    return contaminadoPorEscolhaOposta(elegiveis[0], choices, saidContent, idioma) ? null : elegiveis[0].choice
+  }
 
   // 4. Camada contrastiva simétrica par-a-par (polaridade, pares mínimos e ordem).
   const conflitos: [number, number][] = []
@@ -688,5 +763,9 @@ export function matchChoice(text: string, choices: Choice[], lang?: string): Cho
       return null
     }
   }
-  return resolverEmpateSeguro(topoIdx.map(({ c }) => c.choice))
+  const escolha = resolverEmpateSeguro(topoIdx.map(({ c }) => c.choice))
+  if (!escolha) return null
+  const venc = topoIdx.find(({ c }) => c.choice === escolha)?.c
+  if (venc && contaminadoPorEscolhaOposta(venc, choices, saidContent, idioma)) return null
+  return escolha
 }

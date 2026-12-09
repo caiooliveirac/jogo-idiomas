@@ -1,0 +1,58 @@
+{
+  "npc": "omar",
+  "posicao": {
+    "x": 20.3,
+    "z": 21
+  },
+  "bloqueado": false,
+  "folgaSolidosComRaio": 1.44,
+  "propMaisProximoCentro": 26.747,
+  "portal": 29.493,
+  "pontoMultidaoMaisProximo": 21.163,
+  "rota": [
+    {
+      "x": 5,
+      "z": 28
+    },
+    {
+      "x": 19,
+      "z": 28
+    },
+    {
+      "x": 20.3,
+      "z": 21
+    }
+  ],
+  "comprimentoRota": 27.523
+}
+{
+  "npc": "amira",
+  "posicao": {
+    "x": 34,
+    "z": -49.5
+  },
+  "bloqueado": false,
+  "folgaSolidosComRaio": 2.14,
+  "propMaisProximoCentro": 7.81,
+  "portal": 65.506,
+  "pontoMultidaoMaisProximo": 32.041,
+  "rota": [
+    {
+      "x": 3,
+      "z": -3
+    },
+    {
+      "x": 4,
+      "z": -38
+    },
+    {
+      "x": 33,
+      "z": -44
+    },
+    {
+      "x": 34,
+      "z": -49.5
+    }
+  ],
+  "comprimentoRota": 97.385
+}

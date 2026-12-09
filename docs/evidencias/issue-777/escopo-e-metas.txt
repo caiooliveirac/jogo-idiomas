@@ -1,0 +1,137 @@
+$ git diff origin/main --stat
+ apple/Base.xcconfig                                |    6 +-
+ apple/Local.xcconfig.example                       |    8 +-
+ apple/README.md                                    |    9 -
+ apple/Shared/GameSchemeHandler.swift               |  112 +-
+ apple/Shared/GameStorageBridge.swift               |   67 +-
+ apple/Shared/GameWebView.swift                     |   12 +-
+ apple/Shared/JogoIdiomasApp.swift                  |    3 -
+ apple/Tests/AppleRegression.swift                  |  275 +---
+ apple/iOS/Info.plist                               |    4 -
+ apple/macOS/Info.plist                             |    4 -
+ deploy/jogo-conversa.service                       |    6 -
+ deploy/nginx.conf                                  |    5 +-
+ docs/curriculo/leitura-fr.md                       |    5 +
+ docs/curriculo/matriz-fr.md                        |   20 +-
+ docs/evidencias/issue-632/verificacao.txt          |   73 +
+ docs/evidencias/issue-739/verificacao.md           |   47 -
+ docs/evidencias/issue-740/check-e-build.txt        |   22 -
+ docs/evidencias/issue-740/testes-aceite.txt        |   15 -
+ docs/evidencias/issue-741/validacao.txt            |   50 -
+ docs/evidencias/issue-747/check-e-build.txt        |   30 -
+ docs/evidencias/issue-747/testes-aceite.txt        |   76 -
+ docs/evidencias/issue-757/credenciais.txt          |   17 -
+ docs/evidencias/issue-757/gate.txt                 |   29 -
+ docs/evidencias/issue-757/limites.txt              |   12 -
+ docs/evidencias/issue-757/operacao.md              |   41 -
+ docs/evidencias/issue-757/testes-alvo.txt          |   33 -
+ docs/evidencias/issue-757/verificar-credenciais.py |   60 -
+ public/voz/manifest/strasbourg.json                |    8 +-
+ scripts/apple-projeto.test.ts                      |   92 +-
+ scripts/validar-offline-apple.mjs                  |  165 +-
+ scripts/validar-offline-apple.test.ts              |  115 --
+ server/access.test.ts                              |  272 ----
+ server/access.ts                                   |  355 ----
+ server/app.ts                                      |  305 +---
+ server/armazem.ts                                  |  113 +-
+ server/assistente-api.test.ts                      |    2 +-
+ server/conta-sinc.test.ts                          |  540 ------
+ server/conversa.ts                                 |   11 +-
+ server/save-conta.test.ts                          |   38 -
+ server/save-conta.ts                               |   21 -
+ server/strasbourg-api.test.ts                      |   48 +
+ server/vozes.ts                                    |    3 +
+ src/content/conversa/strasbourg.ts                 |  190 ++-
+ src/content/curriculo/fr.ts                        |   16 +-
+ src/content/data/conhecimento.json                 |  186 ++-
+ src/content/strasbourg-etienne.ts                  |    4 +-
+ src/content/strasbourg.ts                          |    2 +-
+ src/core/conversa/escrita.ts                       |    8 +-
+ src/core/conversa/idiomas/fr.ts                    |    2 +-
+ src/core/conversa/local.ts                         |    2 +-
+ src/core/conversa/partida-sinc.test.ts             |   21 -
+ src/core/conversa/strasbourg-revisao.test.ts       |  123 +-
+ src/core/conversa/strasbourg.test.ts               |  232 ++-
+ src/core/conversa/turno.ts                         |   49 +-
+ src/core/game.ts                                   |   10 +-
+ src/core/pedagogia.ts                              |   21 +-
+ src/core/save-conta.ts                             |   81 -
+ src/core/save-sinc.test.ts                         | 1719 --------------------
+ src/core/save-sinc.ts                              | 1714 -------------------
+ src/core/strasbourg-curriculo.test.ts              |   27 +-
+ src/main.ts                                        |  186 +--
+ src/ui/conta-sinc.test.ts                          |  863 ----------
+ src/ui/conta.ts                                    |  851 ++--------
+ src/ui/conversa-livre.ts                           |   23 +-
+ src/ui/dados-locais.test.ts                        |   67 +-
+ src/ui/dados-locais.ts                             |  108 --
+ src/ui/memoria.ts                                  |    5 -
+ src/ui/pedagogia-bridge.ts                         |    3 -
+ src/ui/progresso.test.ts                           |   50 +-
+ src/ui/progresso.ts                                |  107 +-
+ 70 files changed, 1201 insertions(+), 8598 deletions(-)
+$ git diff origin/main...HEAD --stat
+ docs/curriculo/leitura-fr.md                 |   5 +
+ docs/curriculo/matriz-fr.md                  |  20 ++-
+ docs/evidencias/issue-632/verificacao.txt    |  73 +++++++++
+ public/voz/manifest/strasbourg.json          |   8 +-
+ server/strasbourg-api.test.ts                |  48 ++++++
+ server/vozes.ts                              |   3 +
+ src/content/conversa/strasbourg.ts           | 190 +++++++++++++++++++++-
+ src/content/curriculo/fr.ts                  |  16 +-
+ src/content/data/conhecimento.json           | 186 +++++++++++++++++++--
+ src/content/strasbourg-etienne.ts            |   4 +-
+ src/content/strasbourg.ts                    |   2 +-
+ src/core/conversa/escrita.ts                 |   8 +-
+ src/core/conversa/idiomas/fr.ts              |   2 +-
+ src/core/conversa/local.ts                   |   2 +-
+ src/core/conversa/strasbourg-revisao.test.ts | 123 +++++++++++++-
+ src/core/conversa/strasbourg.test.ts         | 232 +++++++++++++++++++++------
+ src/core/strasbourg-curriculo.test.ts        |  27 ++--
+ 17 files changed, 852 insertions(+), 97 deletions(-)
+$ npm run zonas -- --base origin/main --zona cidade:strasbourg
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:strasbourg
+
+fora da zona cidade:strasbourg:
+  motor: server/vozes.ts, src/core/conversa/escrita.ts, src/core/conversa/local.ts
+  comum: src/content/data/conhecimento.json
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+Código: 1
+$ npm run metas -- strasbourg --eixo conversa --minimo 6
+
+> metas
+> node scripts/metas.mjs strasbourg --eixo conversa --minimo 6
+
+Strasbourg · Place de la Cathédrale · moradores na conversa livre: 6 / 6 ✓ bateu, pare aqui
+Código: 0
+$ npm run metas -- strasbourg
+
+> metas
+> node scripts/metas.mjs strasbourg
+
+
+Strasbourg · Place de la Cathédrale (strasbourg): 7/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: Rue Mercière, Rue du Vieux-Marché-aux-Poissons, Rue des Moulins
+  ✓ área caminhável (m²)                              15330 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)     68 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: roux, henri, joris, mathis, lucie, bastien, odile, colette, etienne, marguerite
+  ✓ moradores na conversa livre                           6 / 6
+  ✓ missões (fios do caderno)                            13 / 8
+      já existe: dedicace, metier, dimanche-place, metier-henri, route-joris, table-lucie, guide-bastien, lettre, ponts, gravure, fenetres, horloge, fournee
+  · prédios realistas (modelo próprio)                    4 / 8  (motor visual)
+      já existe: strasbourg-cathedrale, strasbourg-kammerzell, strasbourg-roux, strasbourg-ponts-couverts
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: strasbourg-casa1, strasbourg-casa2, strasbourg-casa3, strasbourg-casa4, strasbourg-casa5, strasbourg-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: boulangerie-roux
+  → próximo: strasbourg-marcos-6 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-kit-12 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-interiores-2 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-enfeites-3 [motor, grupo strasbourg:motor]
+Código: 0

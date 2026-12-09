@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  4 passed (4)
+      Tests  117 passed | 5 skipped (122)
+   Start at  17:43:18
+   Duration  31.06s (tests 91%, import 6%, transform 3%)
+
+
+## Teste histórico de Kyoto após remover contagem congelada
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:51:37
+   Duration  1.24s (tests 47%, import 34%, transform 16%, worker 3%)
+

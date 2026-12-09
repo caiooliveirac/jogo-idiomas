@@ -2,7 +2,7 @@
 // Cobre: normalização (answerKey), stopwords isoladas nos 6 idiomas, pares mínimos sem producoes exata,
 // prefixo seguro, ordem de tokens, vírgula em CJK/árabe, desempate seguro e honestidade pedagógica.
 import { describe, expect, it } from 'vitest'
-import { answerKey, matchChoice, mesmaProducaoAr, resolverIdioma, tokensBrutos, tokensConteudo } from './casamento.ts'
+import { answerKey, matchChoice, matchExactChoice, mesmaProducaoAr, resolverIdioma, tokensBrutos, tokensConteudo } from './casamento.ts'
 import { newGame, sayFree } from './game.ts'
 import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
@@ -606,5 +606,30 @@ describe('issue #829: cenas reais nos seis idiomas e três níveis', () => {
     expect(tokensConteudo('يا، شاي', 'arz')).toEqual(['شاي'])
     expect(tokensConteudo('يا عم، شاي', 'arz')).toEqual(['شاي'])
     expect(answerKey('أَنَا آسِف!', 'ar-EG')).toBe(answerKey('انا اسف', 'arz'))
+  })
+
+  it('matchExactChoice: respeita forma exata/produção com desempate seguro sem cair no fuzzy (ponte PT)', () => {
+    const cs: Choice[] = [
+      { de: 'Un croissant, s’il vous plaît.', pt: 'Um croissant', ok: true, producoes: ['un croissant', 'cafe'] },
+      { de: 'Un brezel.', pt: 'Um brezel', ok: false, producoes: ['cafe'] },
+    ]
+    // Fuzzy não entra em matchExactChoice (usado quando a entrada parece português)
+    expect(matchExactChoice('quero Brezel', cs, 'fr')).toBeNull()
+    // Produção exata sem conflito casa normalmente
+    expect(matchExactChoice('un croissant', cs, 'fr')).toBe(cs[0])
+    // Empate conflitante em produção devolve null (desempate seguro)
+    expect(matchExactChoice('cafe', cs, 'fr')).toBeNull()
+  })
+
+  it('cobertura parcial contaminada por termo de escolha de ok oposto devolve null (Cairo Hoda e latim)', () => {
+    for (const nivel of LEVELS) {
+      const cs = cairo.dialog[nivel].hoda_kushari_hisab.choices
+      expect(matchChoice('مابحبش الشاي', cs, 'arz'), nivel).toBeNull()
+    }
+    const csFr: Choice[] = [
+      { de: 'Je prends un croissant chaud.', pt: 'Croissant', ok: true },
+      { de: 'Je veux une grande tarte au brezel.', pt: 'Brezel', ok: false },
+    ]
+    expect(matchChoice('Je prends un brezel', csFr, 'fr')).toBeNull()
   })
 })

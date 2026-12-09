@@ -14,8 +14,10 @@ export const CHAVES_DADOS_LOCAIS = Object.freeze([
   'jogo-idiomas:conversa-continua',
   'jogo-idiomas:fila',
   'jogo-idiomas:conta',
+  'jogo-idiomas:tamanhoLetra',
   'jogo-idiomas:ajudas',
   'jogo-idiomas:fila-ajudas',
+  'jogo-idiomas:voz-teste',
 ] as const)
 
 /** Prefixo das chaves dinâmicas do livro local do Caderno por idioma (`jogo-idiomas:livro:<lang>`). */
@@ -82,6 +84,7 @@ export function valorValido(chave: string, valor: unknown): valor is string {
   if (typeof valor !== 'string' || !valor.trim()) return false
   if (chave === 'jogo-idiomas:estiloAndar') return /^\d+$/.test(valor) && contador(Number(valor))
   if (chave === 'jogo-idiomas:conversa-continua') return valor === '0' || valor === '1'
+  if (chave === 'jogo-idiomas:tamanhoLetra') return valor === 'padrao' || valor === 'grande' || valor === 'maior'
   const o = json(valor)
   if (chave === 'jogo-idiomas:fila') return Array.isArray(o) && o.every(objeto)
   if (!objeto(o)) return false
@@ -125,6 +128,8 @@ export function valorValido(chave: string, valor: unknown): valor is string {
     case 'jogo-idiomas:fila-ajudas':
       return Array.isArray(o.eventos) && o.eventos.every(objeto)
         && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)
+    case 'jogo-idiomas:voz-teste':
+      return (o.perfil === 'alto-falante' || o.perfil === 'fone') && contador(o.pausa)
     default: return false
   }
 }

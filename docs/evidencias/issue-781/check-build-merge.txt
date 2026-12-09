@@ -1,0 +1,28 @@
+Verificação pós-merge na base 62b29e8183460cf3b2a722814ab55bfc9c498de4 (issue #781 / PR #839)
+Comando: npm run check && npm run build
+Resultado: código de saída 0
+
+Etapas do check:
+- manifesto de vozes: 7274 clipes de 6 cidades → public/voz/manifest.json
+- índice de perfis: 160 ativos (128 modelos + 0 texturas mobile, 40 ms) → public/perfis-assets.json
+- tsc -p .: ok (0 erros)
+- vitest run:
+  Test Files  276 passed (276)
+       Tests  4547 passed | 1 expected fail | 1 skipped (4549)
+- Sondas de corpus (#829, src/core/casamento.test.ts):
+  freiburg: 1223 sondas
+  strasbourg: 1285 sondas
+  dublin: 354 sondas
+  kyoto: 1155 sondas
+  xian: 636 sondas
+  cairo: 354 sondas
+  Total: 5007 sondas de corpus
+- peso fixo por sessão: 7253 B ≈ 2072 tokens
+- matriz do currículo: em dia
+- lista-alvo de A1: em dia
+- lista-alvo de A2: em dia
+- validar-entrega e escala: ok
+
+Etapas do build:
+- front-end: 387 modules transformed, built in 2.02s
+- servidor: 552 modules transformed, built in 441ms

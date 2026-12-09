@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import rawBase from '../content/data/conhecimento.json'
+import { BASE_CONHECIMENTO as rawBase } from '../core/conhecimento-partes.ts'
 import { askGuide, askNpc, parseKnowledgeBase, suggestedQuestions } from '../core/conhecimento.ts'
 import { addDiaryEntry, emptyDiary, type DiaryStore } from '../core/diario.ts'
 import { answerGuideQuestion, createGuideController, renderGuidePanelHtml, renderNpcAskHtml } from './guia.ts'

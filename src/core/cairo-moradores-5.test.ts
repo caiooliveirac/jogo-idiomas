@@ -472,7 +472,8 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
     const semNovos: CityContent = { ...cairo, npcs: cairo.npcs.filter(x => !novos.has(x.id)) }
     const { nomes: n1, ...antes } = medir(cairoMapa, semNovos)
     const { nomes: n2, ...depois } = medir(cairoMapa, cairo)
-    expect({ ...depois, npcs: depois.npcs - 3 }).toEqual(antes)
+    // guia (09/12) acompanha os moradores com corpo: conta à parte, como npcs.
+    expect({ ...depois, npcs: depois.npcs - 3, guia: antes.guia }).toEqual(antes)
     // #544: o 6º morador (tarek) vem depois dos 5 da #483; conferimos só os 5 primeiros.
     expect((n2.npcs ?? []).slice(0, 5)).toEqual([...ANTIGOS, ...NOVOS.map(m => m.id)])
     // a reta do runBot segue start → hasan → sayyid; nenhum morador novo é passo do robô

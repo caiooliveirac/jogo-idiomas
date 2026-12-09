@@ -1279,8 +1279,8 @@ export const rouxInterior: InteriorDef = {
         kind: 'inspect', id: 'roux-chevalet', actionLabel: 'Ler a lousa',
         payload: {
           title: 'Aujourd’hui', subtitle: 'Lousa da padaria',
-          textDe: 'Ouvert de 7 h à 19 h. Fermé le lundi. Bredele de Noël à partir du 1er décembre !',
-          textPt: 'Aberto das 7h às 19h. Fechado às segundas. Biscoitinhos de Natal (bredele) a partir de 1º de dezembro!',
+          textDe: 'Ouvert de 6 h à 19 h. Fermé le lundi. Bredele de Noël à partir du 1er décembre !',
+          textPt: 'Aberto das 6h às 19h. Fechado às segundas. Biscoitinhos de Natal (bredele) a partir de 1º de dezembro!',
           notePt: 'Bredele são os biscoitos de Natal da Alsácia; em dezembro cada padaria tem os seus.',
           vocab: [{ de: 'ouvert', pt: 'aberto', re: 'ouvert ?' }, { de: 'fermé', pt: 'fechado', re: 'fermé ?' }, { de: 'le lundi', pt: 'às segundas', re: 'le lundi ?' }],
         },

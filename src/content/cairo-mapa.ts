@@ -1,9 +1,10 @@
-// Greybox da Shari' al-Muizz li-Din Allah, trecho Bayn al-Qasrayn (Cairo islâmico), missão #309.
+// Mapa da Shari' al-Muizz li-Din Allah, trecho Bayn al-Qasrayn (Cairo islâmico), missão #309.
 // Eixo sul → norte (norte = -z): da estação, passa a ahwa do ʿAmm Sayyid (oeste), o Complexo de Qalawun (oeste,
 // marco do trecho Bayn al-Qasrayn) e chega ao Sabil-Kuttab de ʿAbd al-Raḥman Katkhuda (leste, solto no norte).
 // Arquitetura própria (estilo 'egito', render/egito.ts): casas de telhado plano com muxarabi, mesquita monumental com
 // cúpula e minarete (lado menor ≥ 7 m), sabil-kuttab (lado menor < 7 m) e arco pontudo sobre a rua.
-// Nada de Freiburg/Strasbourg/Kyoto: sem Bächle (sem curso d'água), sem telhado de duas águas, sem kit de casas nem mosaicos.
+// Nada de Freiburg/Strasbourg/Kyoto: sem Bächle (sem curso d'água), sem telhado de duas águas nem mosaicos;
+// kit de casas (`cairo-casa1`..`cairo-casa6`) e marcos pintados (`cairo-ahwa`, `cairo-qalawun`, `cairo-sabil-katkhuda`) próprios do Cairo.
 // Os `name` das caixas são estáveis: o motor visual troca o greybox pelo .glb pelo nome (desenhoPorNome).
 // Rua livre entre x = -5 e x = 5 (10 m); o arco deixa 8,2 m entre os pilares. Fachadas da rua: casas a oeste
 // (x < 0, d > w) olham para +x; a leste (x > 0, d > w) para -x (streetSide).
@@ -81,16 +82,18 @@ export const cairoMapa: MapData = {
   multidao: multidaoCairo,
   bounds: { minX: -24, maxX: 72, minZ: -60, maxZ: 32 },
   ground: '#cdb994',
+  // Casario do motor visual (kit próprio do Cairo: mashrabiya, faixas ablaq, portas de madeira).
+  kitCasas: ['cairo-casa1', 'cairo-casa2', 'cairo-casa3', 'cairo-casa4', 'cairo-casa5', 'cairo-casa6'],
   street: { x: 0, z: -14, w: 10, d: 88 },
   boxes: [
     // ── oeste (x < 0), do sul para o norte ──
     { x: -8.5, z: 23, w: 7, d: 8, floors: 3, color: CAL, kind: 'cairo', frente: '+x' },
     { x: -8.5, z: 14, w: 7, d: 8, floors: 3, color: POEIRA, kind: 'cairo', frente: '+x' },
     // a ahwa: porta para a rua (leste); o portal do interior fica no vestíbulo (cairo-interiores.ts)
-    { x: -8.5, z: 4, w: 7, d: 8, floors: 2, color: OCRE, name: CAIRO_NOMES.ahwa, entry: 'east', kind: 'cairo', frente: '+x' },
+    { x: -8.5, z: 4, w: 7, d: 8, floors: 2, color: OCRE, name: CAIRO_NOMES.ahwa, entry: 'east', kind: 'cairo', frente: '+x', modelo: { nome: 'cairo-ahwa', giro: 0 } },
     { x: -8.5, z: -4, w: 7, d: 7.5, floors: 3, color: ARENITO, kind: 'cairo', frente: '+x' },
     // Bayn al-Qasrayn: o Complexo de Qalawun (madrasa, mausoléu e bimaristan) toma a frente oeste da rua
-    { x: -14, z: -20, w: 18, d: 22, h: 14, color: ARENITO, name: CAIRO_NOMES.qalawun, kind: 'mesquita' },
+    { x: -14, z: -20, w: 18, d: 22, h: 14, color: ARENITO, name: CAIRO_NOMES.qalawun, kind: 'mesquita', modelo: { nome: 'cairo-qalawun', giro: 0 } },
     { x: -8.5, z: -36, w: 7, d: 8, floors: 3, color: CAL, kind: 'cairo', frente: '+x' },
     { x: -8.5, z: -46, w: 7, d: 9, floors: 2, color: POEIRA, kind: 'cairo', frente: '+x' },
     // ── leste (x > 0), do sul para o norte ──
@@ -101,7 +104,7 @@ export const cairoMapa: MapData = {
     { x: 8.5, z: -21, w: 7, d: 12, floors: 3, color: PEDRA, kind: 'cairo', frente: '-x' },
     { x: 8.5, z: -33, w: 7, d: 8, floors: 2, color: ARENITO, kind: 'cairo', frente: '-x' },
     // sabil-kuttab solto no norte (lado menor 6 m < MONUMENTAL: grade de bronze do sabil e loggia do kuttab, sem cúpula)
-    { x: 8, z: -44, w: 6, d: 6.5, h: 10, color: PEDRA, name: CAIRO_NOMES.katkhuda, kind: 'mesquita' },
+    { x: 8, z: -44, w: 6, d: 6.5, h: 10, color: PEDRA, name: CAIRO_NOMES.katkhuda, kind: 'mesquita', modelo: { nome: 'cairo-sabil-katkhuda', giro: Math.PI } },
     // arco pontudo atravessando a rua no fim do trecho: só os pilares bloqueiam
     { x: 0, z: -52, w: 10, d: 0.9, h: 7, color: OCRE, name: CAIRO_NOMES.arco, kind: 'arco' },
     ...QUARTEIROES_LESTE,
