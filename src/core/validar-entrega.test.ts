@@ -1,7 +1,8 @@
 // Prova ponta a ponta dos gates em cópia temporária, sem tocar no conteúdo real.
-import { cpSync, mkdtempSync, rmSync, appendFileSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { cpSync, mkdtempSync, rmSync, appendFileSync, readFileSync, writeFileSync, mkdirSync, symlinkSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { expect, it } from 'vitest'
 
@@ -10,6 +11,12 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
   try {
     for (const file of ['src', 'docs', 'scripts', '.claude', 'public/voz', 'CLAUDE.md', 'README.md', 'package.json']) {
       cpSync(file, join(root, file), { recursive: true })
+    }
+    const modelosTmp = join(root, 'public/modelos')
+    mkdirSync(modelosTmp, { recursive: true })
+    for (const entry of readdirSync('public/modelos')) {
+      if (entry === 'CREDITOS.md') cpSync(join('public/modelos', entry), join(modelosTmp, entry))
+      else symlinkSync(resolve('public/modelos', entry), join(modelosTmp, entry))
     }
     const home = join(root, 'home')
     mkdirSync(home)
@@ -73,6 +80,34 @@ it('CLI aceita repo válido e rejeita mutações reais com status não zero', ()
     const missing = run()
     expect(missing.status).toBe(1)
     expect(missing.stdout).toContain('AUSENTE  docs/contratos/npc-knowledge.md')
+    cpSync('docs/contratos/npc-knowledge.md', path)
+
+    // Gate anti-placeholder: modelo arquitetônico sem GLB em disco deve falhar.
+    const estacoesPath = join(root, 'src/content/estacoes.ts')
+    const originalEstacoes = readFileSync(estacoesPath, 'utf8')
+    writeFileSync(estacoesPath, originalEstacoes.replace("id: 'kyoto',", "id: 'kyoto', modelo: 'kyoto-estacao-inexistente',"))
+    const missingGlb = run()
+    expect(missingGlb.status, missingGlb.stdout + missingGlb.stderr).toBe(1)
+    expect(missingGlb.stdout).toContain('[modelos] kyoto-estacao-inexistente.glb ausente')
+    writeFileSync(estacoesPath, originalEstacoes)
+
+    // Gate de rastreabilidade: SHA256 divergente em CREDITOS.md deve falhar.
+    const creditosTmp = join(modelosTmp, 'CREDITOS.md')
+    const originalCreditos = readFileSync(creditosTmp, 'utf8')
+    writeFileSync(creditosTmp, originalCreditos.replace(/(\|\s*kaufhaus\.glb\s*\|[^\n]*?)[0-9a-f]{64}/i, '$1' + '0'.repeat(64)))
+    const badSha = run()
+    expect(badSha.status, badSha.stdout + badSha.stderr).toBe(1)
+    expect(badSha.stdout).toContain('[modelos] kaufhaus.glb com SHA256 divergente')
+    writeFileSync(creditosTmp, originalCreditos)
+
+    // Um arquivo falso com hash correto NÃO é um GLB arquitetônico.
+    const falso = Buffer.from('placeholder com SHA correto')
+    writeFileSync(join(modelosTmp, 'kyoto-estacao-inexistente.glb'), falso)
+    appendFileSync(creditosTmp, `\n| kyoto-estacao-inexistente.glb | teste | teste | ${createHash('sha256').update(falso).digest('hex')} |\n`)
+    writeFileSync(estacoesPath, originalEstacoes.replace("id: 'kyoto',", "id: 'kyoto', modelo: 'kyoto-estacao-inexistente',"))
+    const fakeGlb = run()
+    expect(fakeGlb.status, fakeGlb.stdout + fakeGlb.stderr).toBe(1)
+    expect(fakeGlb.stdout).toContain('[modelos] kyoto-estacao-inexistente.glb GLB inválido')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

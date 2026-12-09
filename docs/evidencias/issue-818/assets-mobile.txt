@@ -1,0 +1,7 @@
+> assets:mobile
+> node scripts/assets-mobile.mjs
+
+assets mobile: 147 ativos (115 geradas, 0 em cache, 0 removidas, encoder=convert, 19647 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
+assets mobile OK: 147 ativos verificados (115 variantes em disco, teto ≤ 1024 px)
+Entradas modelo Dublin: 0
+Textura chão Dublin: {"tipo":"textura","chave":"chao_dublin.jpg","desktop":"texturas/chao_dublin.jpg","mobile":"texturas/chao_dublin.jpg","temVarianteMobile":false,"maxPxOriginal":1024,"maxPxMobile":1024,"bytesDesktop":223664,"bytesMobile":223664,"sha256Desktop":"3a3d539b8de12ebdefc91ac844ff8b4a3ef09f547e207e593e707278fde5f592","sha256Mobile":"3a3d539b8de12ebdefc91ac844ff8b4a3ef09f547e207e593e707278fde5f592"}

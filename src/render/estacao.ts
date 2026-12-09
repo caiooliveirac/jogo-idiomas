@@ -552,6 +552,7 @@ export function montarEstacoes(
           }
           casca.visible = false
           o.name = `estacao-modelo:${id}`
+          o.userData = { ...o.userData, modelo: modeloNome, estacao: id }
           root.add(o)
           acoplados.push(o)
           opcoes.aoProgresso?.({ tipo: 'modelo', id, nome: modeloNome, ok: true })

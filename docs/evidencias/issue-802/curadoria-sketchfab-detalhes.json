@@ -1,0 +1,117 @@
+{
+ "5bb0a70770cf44c4849245406de9a91f": {
+  "nome": "Irish Pub",
+  "autor": "micahlavigne",
+  "licenca": "CC Attribution",
+  "faces": 19056,
+  "vertices": 11291,
+  "glbBytes": null,
+  "texturas": null,
+  "texMax": null,
+  "criado": "2019-04-22",
+  "tags": [],
+  "desc": "Finalized Design",
+  "url": "https://sketchfab.com/3d-models/irish-pub-5bb0a70770cf44c4849245406de9a91f"
+ },
+ "e4c57b29a8ba4d9b8fd5752ca4a80846": {
+  "nome": "DAE crib - Irish Pub Diorama",
+  "autor": "AlexanderVerbruggen",
+  "licenca": "CC Attribution",
+  "faces": 37269,
+  "vertices": 20943,
+  "glbBytes": null,
+  "texturas": null,
+  "texMax": null,
+  "criado": "2024-06-05",
+  "tags": [
+   "daehowest",
+   "howestdae",
+   "diorama3d",
+   "gameart2024",
+   "daecrib"
+  ],
+  "desc": "\"Oi tell ya, 'twas the strangest thin'. We was all 'avin a grand ol' time, pint in 'and, when outta nowhere, this smol fella shows up. Ginger 'e was, with a green hat atop 'is 'ead. Looked like 'e walked straight outta a storybook, 'e did. An' afore ya knew it",
+  "url": "https://sketchfab.com/3d-models/dae-crib-irish-pub-diorama-e4c57b29a8ba4d9b8fd5752ca4a80846"
+ },
+ "8ecfb3354d674722966e4f370f4ca2a1": {
+  "nome": "Georgian Building (Merchant's Arch, Dublin)",
+  "autor": "Adele.Keane",
+  "licenca": "CC Attribution",
+  "faces": 2320,
+  "vertices": 1589,
+  "glbBytes": null,
+  "texturas": null,
+  "texMax": null,
+  "criado": "2022-02-14",
+  "tags": [
+   "arch",
+   "dublin",
+   "georgian",
+   "ireland_architecture",
+   "architecture",
+   "building",
+   "georgian-era"
+  ],
+  "desc": "The Merchant's Arch (also know as the Merchants' Hall) is a former 19th century guildhall, now a protected structure, on Wellington Quay in Dublin, Ireland. The building is two-storey granite-faced Georgian townhouse. The roughly pyramidal shaped roof is parti",
+  "url": "https://sketchfab.com/3d-models/georgian-building-merchants-arch-dublin-8ecfb3354d674722966e4f370f4ca2a1"
+ },
+ "89850663e56f45cca92b5693e395de9e": {
+  "nome": "Trinity College Dublin",
+  "autor": "vuvo",
+  "licenca": "CC Attribution",
+  "faces": 0,
+  "vertices": 1675383,
+  "glbBytes": null,
+  "texturas": null,
+  "texMax": null,
+  "criado": "2018-04-22",
+  "tags": [
+   "lidar",
+   "dublin",
+   "pointcloud"
+  ],
+  "desc": "",
+  "url": "https://sketchfab.com/3d-models/trinity-college-dublin-89850663e56f45cca92b5693e395de9e"
+ },
+ "3c3e8d94580a4f198daace0d3baf1e69": {
+  "nome": "The Oval - Cork Pub [Ireland]",
+  "autor": "Lost_Gecko",
+  "licenca": "CC Attribution",
+  "faces": 2208,
+  "vertices": 1882,
+  "glbBytes": null,
+  "texturas": null,
+  "texMax": null,
+  "criado": "2018-06-20",
+  "tags": [
+   "pub",
+   "ireland",
+   "Game-ready",
+   "citiesskylines",
+   "cities-skylines",
+   "gameready"
+  ],
+  "desc": "Custom low-poly asset made with Blender and Gimp for the Cities: Skylines video game. Available on the Steam Workshop here: https://steamcommunity.com/sharedfiles/filedetails/?id=1417185242",
+  "url": "https://sketchfab.com/3d-models/the-oval-cork-pub-ireland-3c3e8d94580a4f198daace0d3baf1e69"
+ },
+ "f40d499454db4ecc9797afb43db00bff": {
+  "nome": "Trinity College Dublin and Parliament House",
+  "autor": "vuvo",
+  "licenca": "CC Attribution",
+  "faces": 0,
+  "vertices": 1688000,
+  "glbBytes": null,
+  "texturas": null,
+  "texMax": null,
+  "criado": "2018-04-26",
+  "tags": [
+   "solar",
+   "lidar",
+   "dublin",
+   "irradiation",
+   "pointcloud"
+  ],
+  "desc": "",
+  "url": "https://sketchfab.com/3d-models/trinity-college-dublin-and-parliament-house-f40d499454db4ecc9797afb43db00bff"
+ }
+}
