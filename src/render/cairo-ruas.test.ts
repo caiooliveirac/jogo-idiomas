@@ -1,6 +1,6 @@
-// Cairo · شارع المعز · Shari' al-Muizz (#575) no render: calçamento + guias de montarRuas (paleta egito) e o grupo
-// sob streetRoot do createView real (WebGL, ambiente e GLTF substituídos por dublês, como em scene-interiores.test.ts).
-// Sem navegador.
+// Cairo · شارع المعز · Shari' al-Muizz (#575) e سوق الصاغة · Suq al-Sagha (#907) no render: calçamento + guias de
+// montarRuas (paleta egito) e o grupo sob streetRoot do createView real (WebGL, ambiente e GLTF substituídos por dublês,
+// como em scene-interiores.test.ts). Sem navegador.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 import { cairo } from '../content/cairo.ts'
@@ -52,7 +52,11 @@ vi.mock('./modelo.ts', () => ({
 afterEach(() => { vi.unstubAllGlobals(); loads.scene = null })
 
 const NOME = "شارع المعز · Shari' al-Muizz"
+const NOME2 = 'سوق الصاغة · Suq al-Sagha'
+const NOME3 = 'حارة الدرب الأصفر · Harat al-Darb al-Asfar'
 const rua = cairoMapa.ruas![0]
+const rua2 = cairoMapa.ruas![1]
+const rua3 = cairoMapa.ruas![2]
 const malhas = (o: THREE.Object3D, nome: string) => {
   const r: THREE.Mesh[] = []
   o.traverse(c => { if ((c as THREE.Mesh).isMesh && c.name === nome) r.push(c as THREE.Mesh) })
@@ -71,7 +75,7 @@ describe("Cairo · montarRuas (شارع المعز · Shari' al-Muizz)", () => {
     const g = montarRuas(cairoMapa, pai)!
     expect(g.name).toBe('ruas')
     expect(g.parent).toBe(pai)
-    expect(g.children.map(o => o.name)).toEqual(['rua:shari-al-muizz'])
+    expect(g.children.map(o => o.name)).toEqual(['rua:shari-al-muizz', 'rua:suq-al-sagha', 'rua:harat-al-darb-al-asfar'])
     expect(g.children[0].userData).toEqual({ nome: NOME, comprimento: 80, largura: 4 })
     const [faixa] = malhas(g.children[0], 'rua-calcamento')
     expect(faixa.receiveShadow).toBe(true)
@@ -126,6 +130,110 @@ describe("Cairo · montarRuas (شارع المعز · Shari' al-Muizz)", () => {
   })
 })
 
+describe('Cairo · montarRuas (سوق الصاغة · Suq al-Sagha, #907)', () => {
+  it('rua:suq-al-sagha: a faixa ocupa exatamente os 4 cantos de cantosRua em y = RUA_Y', () => {
+    const g = montarRuas(cairoMapa, new THREE.Group())!
+    const suq = g.getObjectByName('rua:suq-al-sagha')!
+    expect(suq.userData).toEqual({ nome: NOME2, comprimento: 68, largura: 3 })
+    const faixas = malhas(suq, 'rua-calcamento')
+    expect(faixas).toHaveLength(1)
+    expect(faixas[0].receiveShadow).toBe(true)
+    const mundo = vertices(faixas[0])
+    expect(mundo).toHaveLength(4)
+    const cantos = ordena(cantosRua(rua2)), vs = ordena(mundo)
+    vs.forEach((v, i) => { expect(v.x).toBeCloseTo(cantos[i].x, 6); expect(v.z).toBeCloseTo(cantos[i].z, 6) })
+    for (const v of mundo) expect(v.y).toBeCloseTo(RUA_Y, 6)
+  })
+
+  it('2 guias próprias dentro dos 3 m de largura, ao longo dos 68 m (z −37 a 31), recebendo sombra', () => {
+    const g = montarRuas(cairoMapa, new THREE.Group())!
+    const guias = malhas(g.getObjectByName('rua:suq-al-sagha')!, 'rua-guia')
+    expect(guias).toHaveLength(2)
+    const lados = new Set<number>()
+    for (const guia of guias) {
+      expect(guia.receiveShadow).toBe(true)
+      for (const v of vertices(guia)) {
+        const dx = v.x - rua2.de.x
+        expect(Math.abs(dx)).toBeLessThanOrEqual(rua2.largura / 2 + 1e-6)
+        expect(Math.abs(dx)).toBeGreaterThanOrEqual(rua2.largura / 2 - GUIA.largura - 1e-6)
+        expect(v.z).toBeGreaterThanOrEqual(rua2.ate.z - 1e-6)
+        expect(v.z).toBeLessThanOrEqual(rua2.de.z + 1e-6)
+        expect(v.y).toBeGreaterThanOrEqual(-1e-6)
+        expect(v.y).toBeLessThanOrEqual(GUIA.altura + 1e-6)
+        lados.add(Math.sign(dx))
+      }
+    }
+    expect(lados).toEqual(new Set([-1, 1]))
+    expect(geometriaRua(rua2).comprimento).toBe(68)
+  })
+
+  it('paleta egito: textura repetida 34 × 1,5 (68 / LADO_TEXTURA, 3 / LADO_TEXTURA) e cor das guias #d6c3a0', () => {
+    const ctx = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : () => {}), set: (o, k, v) => { o[k as string] = v; return true } })
+    vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) })
+    const g = montarRuas(cairoMapa, new THREE.Group())!
+    const [faixa] = malhas(g.getObjectByName('rua:suq-al-sagha')!, 'rua-calcamento')
+    const mat = faixa.material as THREE.MeshStandardMaterial
+    expect(mat.map).toBeTruthy()
+    expect(mat.map!.repeat.x).toBeCloseTo(68 / LADO_TEXTURA, 9)
+    expect(mat.map!.repeat.y).toBeCloseTo(3 / LADO_TEXTURA, 9)
+    expect([mat.map!.repeat.x, mat.map!.repeat.y]).toEqual([34, 1.5])
+    const guia = malhas(g.getObjectByName('rua:suq-al-sagha')!, 'rua-guia')[0].material as THREE.MeshStandardMaterial
+    expect('#' + guia.color.getHexString(THREE.SRGBColorSpace)).toBe('#d6c3a0')
+  })
+})
+
+describe('Cairo · montarRuas (حارة الدرب الأصفر · Harat al-Darb al-Asfar, #969)', () => {
+  it('rua:harat-al-darb-al-asfar: a faixa ocupa exatamente os 4 cantos de cantosRua em y = RUA_Y', () => {
+    const g = montarRuas(cairoMapa, new THREE.Group())!
+    const darb = g.getObjectByName('rua:harat-al-darb-al-asfar')!
+    expect(darb.userData).toEqual({ nome: NOME3, comprimento: 68, largura: 3 })
+    const faixas = malhas(darb, 'rua-calcamento')
+    expect(faixas).toHaveLength(1)
+    expect(faixas[0].receiveShadow).toBe(true)
+    const mundo = vertices(faixas[0])
+    expect(mundo).toHaveLength(4)
+    const cantos = ordena(cantosRua(rua3)), vs = ordena(mundo)
+    vs.forEach((v, i) => { expect(v.x).toBeCloseTo(cantos[i].x, 6); expect(v.z).toBeCloseTo(cantos[i].z, 6) })
+    for (const v of mundo) expect(v.y).toBeCloseTo(RUA_Y, 6)
+  })
+
+  it('2 guias próprias dentro dos 3 m de largura, ao longo dos 68 m (z −37 a 31), recebendo sombra', () => {
+    const g = montarRuas(cairoMapa, new THREE.Group())!
+    const guias = malhas(g.getObjectByName('rua:harat-al-darb-al-asfar')!, 'rua-guia')
+    expect(guias).toHaveLength(2)
+    const lados = new Set<number>()
+    for (const guia of guias) {
+      expect(guia.receiveShadow).toBe(true)
+      for (const v of vertices(guia)) {
+        const dx = v.x - rua3.de.x
+        expect(Math.abs(dx)).toBeLessThanOrEqual(rua3.largura / 2 + 1e-6)
+        expect(Math.abs(dx)).toBeGreaterThanOrEqual(rua3.largura / 2 - GUIA.largura - 1e-6)
+        expect(v.z).toBeGreaterThanOrEqual(rua3.ate.z - 1e-6)
+        expect(v.z).toBeLessThanOrEqual(rua3.de.z + 1e-6)
+        expect(v.y).toBeGreaterThanOrEqual(-1e-6)
+        expect(v.y).toBeLessThanOrEqual(GUIA.altura + 1e-6)
+        lados.add(Math.sign(dx))
+      }
+    }
+    expect(lados).toEqual(new Set([-1, 1]))
+    expect(geometriaRua(rua3).comprimento).toBe(68)
+  })
+
+  it('paleta egito: textura repetida 34 × 1,5 (68 / LADO_TEXTURA, 3 / LADO_TEXTURA) e cor das guias #d6c3a0', () => {
+    const ctx = new Proxy({} as Record<string, unknown>, { get: (o, k) => (k in o ? o[k as string] : () => {}), set: (o, k, v) => { o[k as string] = v; return true } })
+    vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) })
+    const g = montarRuas(cairoMapa, new THREE.Group())!
+    const [faixa] = malhas(g.getObjectByName('rua:harat-al-darb-al-asfar')!, 'rua-calcamento')
+    const mat = faixa.material as THREE.MeshStandardMaterial
+    expect(mat.map).toBeTruthy()
+    expect(mat.map!.repeat.x).toBeCloseTo(68 / LADO_TEXTURA, 9)
+    expect(mat.map!.repeat.y).toBeCloseTo(3 / LADO_TEXTURA, 9)
+    expect([mat.map!.repeat.x, mat.map!.repeat.y]).toEqual([34, 1.5])
+    const guia = malhas(g.getObjectByName('rua:harat-al-darb-al-asfar')!, 'rua-guia')[0].material as THREE.MeshStandardMaterial
+    expect('#' + guia.color.getHexString(THREE.SRGBColorSpace)).toBe('#d6c3a0')
+  })
+})
+
 it("createView no Cairo: ruas sob street-root; some ao entrar na ahwa do ʿAmm Sayyid e volta ao sair", () => {
   const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
   const ctx = new Proxy({}, { get: () => () => {} })
@@ -138,7 +246,7 @@ it("createView no Cairo: ruas sob street-root; some ao entrar na ahwa do ʿAmm S
   const street = scene.getObjectByName('street-root')!
   const ruas = scene.getObjectByName('ruas')!
   expect(ruas.parent).toBe(street)
-  expect(ruas.children.map(o => o.userData.nome)).toEqual([NOME])
+  expect(ruas.children.map(o => o.userData.nome)).toEqual([NOME, NOME2, NOME3])
   const visivel = () => { let v = true; for (let o: THREE.Object3D | null = ruas; o; o = o.parent) v &&= o.visible; return v }
   expect(visivel()).toBe(true)
   g.state.player = { ...ahwaSayyidInterior.portal.at }

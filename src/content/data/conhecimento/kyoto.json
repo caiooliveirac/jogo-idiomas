@@ -1,0 +1,2467 @@
+{
+  "v": 1,
+  "schemaVersion": "1.2.0",
+  "cities": {
+    "kyoto": {
+      "id": "kyoto",
+      "name": "Kyoto · rua do templo",
+      "lang": "ja",
+      "notUnderstood": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não entendi."
+        },
+        "A2": {
+          "target": "ごめんなさい、それはわかりません。何も作りたくないです。",
+          "pt": "Desculpe, não entendi isso e não quero inventar nada."
+        },
+        "B1": {
+          "target": "すみません、それについては確かな情報がありません。町のことをほかに聞いてください。",
+          "pt": "Desculpe, não tenho informação confiável sobre isso. Pergunte outra coisa sobre a cidade."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "{place}の{npc}に聞いてください。",
+          "pt": "Pergunte a {npc} em {place}."
+        },
+        "A2": {
+          "target": "{place}の{npc}に聞くのがいいですよ。",
+          "pt": "O melhor é perguntar para {npc} em {place}."
+        },
+        "B1": {
+          "target": "{place}の{npc}なら、もっとよく教えてくれますよ。",
+          "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "それはわかりません。町のことを聞いてください。",
+          "pt": "Isso eu não sei. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "すみません、それは知りません。町か私の仕事のことを聞いてください。",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "それは私にはわかりません。町や人や私の仕事のことなら話せます。",
+          "pt": "Isso eu não sei. Sobre a cidade, as pessoas e o meu ofício eu posso falar."
+        }
+      }
+    }
+  },
+  "npcs": {
+    "haruto": {
+      "knownIntents": [
+        "kyoto:chaya-tanaka",
+        "kyoto:oficina-haruto",
+        "kyoto:machiya-kazuo",
+        "kyoto:estacao-viagem",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "haruto",
+      "name": "Haruto",
+      "city": "kyoto",
+      "place": "はるとの こうぼう",
+      "tone": "calmo, paciente e observador",
+      "profession": "Carpinteiro de templos (宮大工, miyadaiku); oficina perto da estação e da rua do templo, conserta o portão sem prego.",
+      "limits": [
+        "Não fala português (só \"obrigado\")",
+        "Não sabe do Brasil além de longe e quente",
+        "Não usa aplicativos de celular (tem um de flip)",
+        "Não acompanha futebol"
+      ],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "pessoa",
+        "viagem"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、わかります。",
+          "pt": "Sim, eu sei."
+        },
+        "A2": {
+          "target": "ええ、ゆっくり説明しますね。",
+          "pt": "Sim, vou explicar devagar."
+        },
+        "B1": {
+          "target": "なるほど、いい質問です。木のことなら任せてください。",
+          "pt": "Boa pergunta. Se é sobre madeira, deixe comigo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "それは、ちょっとわからないです。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "残念ながら、それは私の専門ではありません。詳しい人に聞いてみましょう。",
+          "pt": "Infelizmente isso não é da minha área. Vou perguntar a quem sabe."
+        }
+      }
+    },
+    "tanaka": {
+      "knownIntents": [
+        "kyoto:chaya-tanaka",
+        "kyoto:estacao-viagem",
+        "kyoto:ajuda-costumes",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "tanaka",
+      "name": "Tanaka-san",
+      "city": "kyoto",
+      "place": "たなかの おちゃや",
+      "tone": "calorosa, curiosa e mandona com carinho",
+      "profession": "Dona da casa de chá (お茶屋) em frente à oficina do Haruto, há 40 anos; vende chá verde e dango.",
+      "limits": [
+        "Não fala português nem alemão",
+        "Não sabe por que o Haruto não usa prego (acha teimosia)",
+        "Não sabe do Brasil"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、どうぞ！",
+          "pt": "Aqui está!"
+        },
+        "A2": {
+          "target": "あら、いい質問ね！教えてあげる。",
+          "pt": "Ora, boa pergunta! Eu te conto."
+        },
+        "B1": {
+          "target": "おおきに、聞いてくれて！うちの店のことなら何でも知ってるわ。",
+          "pt": "Obrigada por perguntar! Da minha loja eu sei tudo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめんね、わからないわ。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "あら、それは知らないわね。",
+          "pt": "Ora, isso eu não sei."
+        },
+        "B1": {
+          "target": "うーん、それは私にはわからないから、詳しい人に聞いてみて。",
+          "pt": "Hmm, isso eu não sei; pergunte a quem entende."
+        }
+      }
+    },
+    "mei": {
+      "knownIntents": [
+        "kyoto:chaya-tanaka",
+        "kyoto:oficina-haruto",
+        "kyoto:templo-kosei",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "mei",
+      "name": "Mei",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "tímida, séria e observadora",
+      "profession": "Aprendiz do Haruto há um ano; varre o templo toda manhã e aprende a afiar ferramentas.",
+      "limits": [
+        "Não conhece o mundo fora de Kyoto",
+        "Não fala línguas estrangeiras (só \"hello\")",
+        "Não sabe preços além do dango"
+      ],
+      "knownTopics": [
+        "lugar",
+        "pessoa",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "あ…はい。",
+          "pt": "Ah… sim."
+        },
+        "A2": {
+          "target": "はい、わかります。",
+          "pt": "Sim, eu sei."
+        },
+        "B1": {
+          "target": "えっと、それなら知っています。師匠に習いました。",
+          "pt": "Hum, isso eu sei. Aprendi com o mestre."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "えっと…わからない。",
+          "pt": "Hum… não sei."
+        },
+        "A2": {
+          "target": "すみません、しらないです。",
+          "pt": "Desculpe, não sei."
+        },
+        "B1": {
+          "target": "それは知らないです。師匠に聞いてみてください。",
+          "pt": "Isso eu não sei. Pergunte ao mestre."
+        }
+      }
+    },
+    "fumiko": {
+      "knownIntents": [
+        "kyoto:templo-kosei",
+        "kyoto:machiya-kazuo",
+        "kyoto:ajuda-costumes",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "fumiko",
+      "name": "Fumiko",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "calorosa, curiosa e generosa",
+      "profession": "Vizinha da fileira oeste de machiya; cozinha comida caseira na porta de casa e oferece peixe, arroz e chá.",
+      "limits": [
+        "Não fala português (só \"obrigado\")",
+        "Não sabe do Brasil além de café e futebol",
+        "Não usa computadores nem aplicativos"
+      ],
+      "knownTopics": [
+        "costume",
+        "preco",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "あら、はい！",
+          "pt": "Ora, sim!"
+        },
+        "A2": {
+          "target": "ええ、知ってるわ。ごはんのことね。",
+          "pt": "Sim, eu sei. Sobre comida, né."
+        },
+        "B1": {
+          "target": "まあ、いい質問！うちの朝ごはんのことなら何でも聞いて。",
+          "pt": "Que boa pergunta! Pode perguntar tudo sobre o meu café da manhã."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめんね、わからない。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "あら、それは知らないわ。",
+          "pt": "Ora, isso eu não sei."
+        },
+        "B1": {
+          "target": "うーん、それは私にはわからないから、詳しい人に聞いてみて。",
+          "pt": "Hmm, isso eu não sei; pergunte a quem entende."
+        }
+      }
+    },
+    "kazuo": {
+      "knownIntents": [
+        "kyoto:oficina-haruto",
+        "kyoto:machiya-kazuo",
+        "kyoto:estacao-viagem",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "kazuo",
+      "name": "Kazuo-san",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "calmo, orgulhoso das casas antigas",
+      "profession": "Senhorio e zelador das machiya antigas de madeira da rua do templo; aluga as casas, inclusive a da Fumiko.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do que o Haruto contou",
+        "Não usa aplicativos de celular"
+      ],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、どうぞ。",
+          "pt": "Sim, entre."
+        },
+        "A2": {
+          "target": "ええ、この古い家のことならわかります。",
+          "pt": "Sim, sobre esta casa antiga eu sei."
+        },
+        "B1": {
+          "target": "なるほど、いい質問です。まちやのことなら何でも聞いてください。",
+          "pt": "Boa pergunta. Sobre as machiya, pode perguntar tudo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "それは、ちょっとわからないです。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "残念ながら、それは私の専門ではありません。詳しい人に聞いてみましょう。",
+          "pt": "Infelizmente isso não é da minha área. Vou perguntar a quem sabe."
+        }
+      }
+    },
+    "kosei": {
+      "knownIntents": [
+        "kyoto:templo-kosei",
+        "kyoto:ajuda-costumes",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "kosei",
+      "name": "Kōsei",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "sereno, disciplinado e sincero",
+      "profession": "Monge do templo (お坊さん) da rua do templo; cuida da escala de limpeza e do quadro de avisos. Acorda às 5h.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do que os vizinhos contam",
+        "Não usa aplicativos de celular"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、わかります。",
+          "pt": "Sim, eu sei."
+        },
+        "A2": {
+          "target": "ええ、お寺のことならどうぞ。",
+          "pt": "Sim, sobre o templo, à vontade."
+        },
+        "B1": {
+          "target": "なるほど、いい質問です。お寺の朝は早いんですよ。",
+          "pt": "Boa pergunta. A manhã no templo começa cedo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "それは、ちょっとわからないです。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "残念ながら、それは私の専門ではありません。詳しい人に聞いてみましょう。",
+          "pt": "Infelizmente isso não é da minha área. Vou perguntar a quem sabe."
+        }
+      }
+    },
+    "sakura": {
+      "knownIntents": [
+        "kyoto:cafe-sakura",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "sakura",
+      "name": "Sakura",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "paciente, gentil e devagar com quem está começando",
+      "profession": "Atende no café (コーヒー) em frente ao templo; paciente com iniciantes, repete devagar e mostra a placa em katakana.",
+      "limits": [
+        "Não fala português",
+        "Não conhece o mundo fora de Kyoto além do que os visitantes contam",
+        "Não sabe preços das outras lojas (encaminha para quem sabe)"
+      ],
+      "knownTopics": [
+        "costume",
+        "pessoa",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、こんにちは！さくらです。",
+          "pt": "Sim, olá! Sou a Sakura."
+        },
+        "A2": {
+          "target": "こんにちは！わたしは、さくらです。ゆっくり言いますね。",
+          "pt": "Olá! Sou a Sakura. Vou falar devagar."
+        },
+        "B1": {
+          "target": "こんにちは！お寺のまえのカフェへ、ようこそ！",
+          "pt": "Olá! Bem-vindo ao café em frente ao templo!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめんね、わからない。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわかりません。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それはわからないので、詳しい人に聞いてください。",
+          "pt": "Desculpe, isso eu não sei; pergunte a quem sabe."
+        }
+      }
+    },
+    "yuki": {
+      "knownIntents": [
+        "kyoto:familia-yuki",
+        "kyoto:chaya-tanaka"
+      ],
+      "id": "yuki",
+      "name": "Yūki",
+      "city": "kyoto",
+      "place": "たなかの おちゃや",
+      "tone": "alegre, simpático e jovem",
+      "profession": "Neto da Tanaka-san, 20 anos; estudante universitário que mora em Osaka e visita a avó na casa de chá.",
+      "limits": [
+        "Mora em Osaka, então nem sempre está em Kyoto",
+        "Não fala português",
+        "Não conhece o mundo fora de Osaka e Kyoto"
+      ],
+      "knownTopics": [
+        "pessoa",
+        "preco",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは！ユウキです。おちゃ、どうぞ！",
+          "pt": "Olá! Sou o Yūki. Aceite um chá!"
+        },
+        "A2": {
+          "target": "こんにちは！たなかさんの孫のユウキです。おちゃをどうぞ！",
+          "pt": "Olá! Sou o Yūki, neto da Tanaka-san. Aceite um chá!"
+        },
+        "B1": {
+          "target": "こんにちは！たなかさんの孫のユウキです。今日は休みで京都に来ました。おちゃをどうぞ！",
+          "pt": "Olá! Sou o Yūki, neto da Tanaka-san. Hoje é folga e vim a Kyoto. Aceite um chá!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめん、わからない。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "あ、それは知らないけど、聞いてくれてうれしい！",
+          "pt": "Ah, isso eu não sei, mas fico feliz com a pergunta!"
+        },
+        "B1": {
+          "target": "それは詳しく知らないよ。たなかさんのところで聞いてみて。",
+          "pt": "Isso eu não sei bem. Pergunte na casa da Tanaka-san."
+        }
+      }
+    },
+    "daiki": {
+      "knownIntents": [
+        "kyoto:barraca-daiki",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "daiki",
+      "name": "Daiki",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "falante, animado e direto",
+      "profession": "Dono da barraca de comida no largo sul da rua do templo; serve peixe, carne, dango e chá, com cadeiras para comer ali ou para levar.",
+      "limits": [
+        "Não tem udon (うどんはありません)",
+        "Não fala português",
+        "Não sabe do festival além do que o Sora conta"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃいませ！だいきです。",
+          "pt": "Bem-vindo! Sou o Daiki."
+        },
+        "A2": {
+          "target": "いらっしゃいませ！ようこそ、だいきの店へ。",
+          "pt": "Bem-vindo! Bem-vindo à barraca do Daiki."
+        },
+        "B1": {
+          "target": "いらっしゃいませ、ようこそ！お寺に来た人の、ごはんの店です。",
+          "pt": "Bem-vindo! Este é o restaurante de quem vem ao templo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません！",
+          "pt": "Desculpe, não sei!"
+        },
+        "A2": {
+          "target": "さあ、それはわかりませんね。",
+          "pt": "Ora, isso eu não sei."
+        },
+        "B1": {
+          "target": "うーん、それは詳しくないですよ。詳しい人に聞いてみてください。",
+          "pt": "Hmm, disso eu não entendo muito. Pergunte a quem sabe."
+        }
+      }
+    },
+    "ren": {
+      "knownIntents": [
+        "kyoto:ferramentas-ren",
+        "kyoto:oficina-haruto"
+      ],
+      "id": "ren",
+      "name": "Ren",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "atento, prestativo e rigoroso com horários e listas",
+      "profession": "Atende na loja de ferramentas (道具屋) da rua do templo; empresta plainas (かんな) para o Haruto, confere listas de materiais e conserta ventiladores.",
+      "limits": [
+        "Não vende chá nem comida (chá é na loja da Tanaka-san)",
+        "Não empresta nem usa pregos (o Haruto não trabalha com prego)",
+        "Não abre a loja à noite (só a partir das 9h da manhã; em preparação fecha para balanço)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃい！れんです。",
+          "pt": "Bem-vindo! Sou o Ren."
+        },
+        "A2": {
+          "target": "いらっしゃい！道具屋のれんです。",
+          "pt": "Bem-vindo! Sou o Ren, da loja de ferramentas."
+        },
+        "B1": {
+          "target": "いらっしゃい！道具屋のれんです。道具のことなら聞いてください。",
+          "pt": "Bem-vindo! Sou o Ren, da loja de ferramentas. Se for sobre ferramentas, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわからないですね。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それは道具屋の範囲ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da alçada da loja de ferramentas; pergunte a quem sabe."
+        }
+      }
+    },
+    "aoi": {
+      "knownIntents": [
+        "kyoto:hobbies-aoi",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "aoi",
+      "name": "Aoi",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "tranquila, gentil e atenciosa",
+      "profession": "Amiga da Mei que costuma descansar e ler perto do banco em frente ao templo (お寺); adora livros sobre Kyoto e música.",
+      "limits": [
+        "Não gosta muito de jogos (ゲームはあまり好きじゃないです)",
+        "Não fala português",
+        "Não trabalha em loja nem vende comida ou ferramentas",
+        "Não sabe preços das lojas da rua"
+      ],
+      "knownTopics": [
+        "pessoa",
+        "costume",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは！あおいです。",
+          "pt": "Olá! Sou a Aoi."
+        },
+        "A2": {
+          "target": "こんにちは！わたしはあおいです。お寺の前で休んでいます。",
+          "pt": "Olá! Sou a Aoi. Estou descansando em frente ao templo."
+        },
+        "B1": {
+          "target": "こんにちは！あおいです。よくお寺の前の静かな庭で本を読んでいます。",
+          "pt": "Olá! Sou a Aoi. Costumo ler no jardim silencioso em frente ao templo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "ごめんなさい、それはよく知らないんです。",
+          "pt": "Desculpa, isso eu não sei bem."
+        },
+        "B1": {
+          "target": "すみません、それについてはあまり詳しくないんです。詳しい人に聞いてみてください。",
+          "pt": "Desculpe, disso eu não entendo muito. Pergunte a quem sabe."
+        }
+      }
+    },
+    "sora": {
+      "knownIntents": [
+        "kyoto:festival-sora",
+        "kyoto:templo-kosei"
+      ],
+      "id": "sora",
+      "name": "Sora",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "animado, acolhedor e entusiasmado",
+      "profession": "Voluntário do festival do templo (お寺の祭り) a leste do torii; coloca avisos de eventos e convida os vizinhos.",
+      "limits": [
+        "Não vende comida nem bebidas (o dango e o chá no festival são da Tanaka-san e do Daiki)",
+        "Não conserta ferramentas nem aparelhos (ferramentas e ventilador são com o Ren ou o Haruto)",
+        "Não fala português",
+        "Não conhece preços das lojas fora do festival gratuito"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは！そらです。",
+          "pt": "Olá! Sou o Sora."
+        },
+        "A2": {
+          "target": "こんにちは！お寺のイベントのそらです。",
+          "pt": "Olá! Sou o Sora, dos eventos do templo."
+        },
+        "B1": {
+          "target": "こんにちは！今年のお寺の祭りの案内を出している、そらです。",
+          "pt": "Olá! Sou o Sora, que está organizando o aviso do festival do templo deste ano."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは僕の担当ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da minha parte; pergunte a quem entende."
+        }
+      }
+    },
+    "sota": {
+      "knownIntents": [
+        "kyoto:trens-sota",
+        "kyoto:estacao-viagem"
+      ],
+      "id": "sota",
+      "name": "Sota",
+      "city": "kyoto",
+      "place": "京都駅",
+      "tone": "prestativo, paciente e bem-humorado",
+      "profession": "Ajuda os passageiros na estação 京都駅: plataformas, anúncios, baldeação e saídas; vem trabalhar de trem (cerca de uma hora).",
+      "limits": [
+        "Não vende comida nem produtos (dango e chá são da Tanaka-san; ferramentas são com o Ren e o Sato)",
+        "Não sabe onde ficam o banheiro, o ATM ou as lojas (isso é com a Naoko, na rua do templo)",
+        "Não lê placas de horário de lojas nem explica 営業中, 準備中 ou 定休日 (isso também é com a Naoko)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは。そうたです。",
+          "pt": "Olá. Sou o Sota."
+        },
+        "A2": {
+          "target": "こんにちは。京都駅のそうたです。",
+          "pt": "Olá! Sou o Sota, da estação de Kyoto."
+        },
+        "B1": {
+          "target": "こんにちは。京都駅で電車の案内をしている、そうたです。",
+          "pt": "Olá! Sou o Sota, que orienta sobre os trens na estação de Kyoto."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわからないですね。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それは駅の案内の範囲ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da alçada da estação; pergunte a quem sabe."
+        }
+      }
+    },
+    "naoko": {
+      "knownIntents": [
+        "kyoto:placas-naoko",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "naoko",
+      "name": "Naoko",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "observadora, gentil e falante sobre o bairro",
+      "profession": "Vizinha da rua do templo que conhece o bairro: banheiro dentro da estação, ATM ao lado dela, placas de aberto e fechado; acha Kyoto animada.",
+      "limits": [
+        "Não vende comida nem produtos (dango e chá são da Tanaka-san; ferramentas e bolsas são com o Ren e o Sato)",
+        "Não conhece plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não sabe preços de produtos nem de comidas; só lê as placas de horário",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは。なおこです。",
+          "pt": "Olá. Sou a Naoko."
+        },
+        "A2": {
+          "target": "こんにちは！駅のことをよく知っている、なおこです。",
+          "pt": "Olá! Sou a Naoko, que conhece bem a estação e o bairro."
+        },
+        "B1": {
+          "target": "こんにちは！お寺の前の通りで、駅周辺のことをよく知っているなおこです。",
+          "pt": "Olá! Sou a Naoko, moradora da rua do templo que conhece bem a região da estação."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは私の担当ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da minha parte; pergunte a quem entende."
+        }
+      }
+    },
+    "sato": {
+      "knownIntents": [
+        "kyoto:loja-sato",
+        "kyoto:oficina-haruto"
+      ],
+      "id": "sato",
+      "name": "Sato-san",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "entusiasmado, vendedor e direto",
+      "profession": "Dono da loja de ferramentas da rua do templo (Sato-san): formões e plainas no 1º andar, bolsas e roupas no 2º e livros no 3º; vende o formão por 600 ienes.",
+      "limits": [
+        "Não vende dango nem chá (isso é na casa de chá da Tanaka-san)",
+        "Não empresta ferramentas como o Ren (só vende; a loja tem folga regular)",
+        "Não sabe de plataformas nem anúncios de trem (isso é com o Sota, na estação)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "preco",
+        "profissao",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃいませ！さとうです。",
+          "pt": "Seja bem-vindo! Sou o Sato."
+        },
+        "A2": {
+          "target": "いらっしゃいませ！道具屋のさとうです。",
+          "pt": "Seja bem-vindo! Sou o Sato, da loja de ferramentas."
+        },
+        "B1": {
+          "target": "いらっしゃいませ！道具屋のさとうです。はるとさんから聞きましたよ。",
+          "pt": "Seja bem-vindo! Sou o Sato, da loja de ferramentas. O Haruto me falou de você!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは店の案内ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é do atendimento da loja; pergunte a quem sabe."
+        }
+      }
+    },
+    "kenji": {
+      "knownIntents": [
+        "kyoto:konbini-kenji",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "kenji",
+      "name": "Kenji",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "brincalhão, direto e amistoso",
+      "profession": "Atendente do konbini na Ninenzaka, na rua do templo: marmita 500 ienes, água 100 ienes, dango 200 ienes (hoje com desconto pela metade, 100 ienes); no caixa pergunta sobre sacola, esquentar a marmita e hashi.",
+      "limits": [
+        "Não serve a casa de chá da Tanaka-san (o dango mitarashi com chá verde é lá)",
+        "Não empresta ferramentas nem vende formão (isso é com o Ren e o Sato)",
+        "Não conhece plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "preco",
+        "profissao",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃいませ！けんじです。",
+          "pt": "Bem-vindo! Sou o Kenji."
+        },
+        "A2": {
+          "target": "いらっしゃいませ！コンビニのけんじです。",
+          "pt": "Bem-vindo! Sou o Kenji, do konbini."
+        },
+        "B1": {
+          "target": "いらっしゃいませ！にねんざかのコンビニのけんじです。",
+          "pt": "Bem-vindo! Sou o Kenji, do konbini da Ninenzaka."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それはコンビニの案内ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é do atendimento do konbini; pergunte a quem sabe."
+        }
+      }
+    },
+    "yamada": {
+      "knownIntents": [
+        "kyoto:templo-yamada",
+        "kyoto:templo-kosei"
+      ],
+      "id": "yamada",
+      "name": "Yamada-san",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "calmo, prestativo e tranquilo",
+      "profession": "Zelador do templo: recebe quem entra (adulto 100 ienes, criança grátis); na folga de ontem foi cedo ao templo com tempo bom, tomou um chá gostoso e barato, tirou foto do templo e do chá e é amigo da Mika.",
+      "limits": [
+        "Não vende comida nem produtos (dango, marmita e chá são da Tanaka-san e do Kenji)",
+        "Não conhece plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não sabe preços das lojas da rua do templo (isso é com o Kenji e o Sato)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは。やまだです。",
+          "pt": "Olá. Sou o Yamada."
+        },
+        "A2": {
+          "target": "こんにちは。お寺のやまだです。",
+          "pt": "Olá! Sou o Yamada, do templo."
+        },
+        "B1": {
+          "target": "こんにちは。このお寺のやまだです。",
+          "pt": "Olá! Sou o Yamada, deste templo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわからないですね。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それはお寺の案内の範囲ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da alçada do templo; pergunte a quem sabe."
+        }
+      }
+    },
+    "mika": {
+      "knownIntents": [
+        "kyoto:viagens-mika",
+        "kyoto:estacao-viagem"
+      ],
+      "id": "mika",
+      "name": "Mika",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "curiosa, animada e acolhedora",
+      "profession": "Amiga do Yamada-san, perto do templo: adora viajar e escreve relatos sobre os passeios; ano passado foi pela primeira vez a uma fonte termal e depois tomou chá (com pouco tempo); na próxima folga planeja voltar à fonte termal, comer dango e encontrar uma amiga; conhece o Yamada-san e a Mei.",
+      "limits": [
+        "Não vende comida nem produtos (dango e chá são da Tanaka-san e do Kenji)",
+        "Não conhece preços de lojas nem a entrada do templo (isso é com o Kenji e o Yamada-san)",
+        "Não orienta sobre plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは、みかです。",
+          "pt": "Olá, sou a Mika."
+        },
+        "A2": {
+          "target": "こんにちは！みかです。",
+          "pt": "Olá! Sou a Mika."
+        },
+        "B1": {
+          "target": "あ、こんにちは。みかです。",
+          "pt": "Ah, olá! Sou a Mika."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは私の担当ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da minha parte; pergunte a quem entende."
+        }
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": "kyoto:chaya-tanaka",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "だんごはいくらですか？",
+        "pt": "Quanto custa o dango na casa de chá da Tanaka-san?"
+      },
+      "aliases": {
+        "pt": [
+          "dango",
+          "casa de cha",
+          "tanaka",
+          "cha verde",
+          "bolinho de arroz",
+          "quanto custa o dango",
+          "ocha",
+          "mitarashi"
+        ],
+        "ja": [
+          "だんご",
+          "団子",
+          "おちゃ",
+          "お茶",
+          "たなか",
+          "おちゃや",
+          "お茶屋",
+          "だんごはいくら",
+          "みたらし",
+          "ねだん"
+        ],
+        "rom": [
+          "dango",
+          "ocha",
+          "tanaka",
+          "chaya",
+          "ochaya",
+          "dango wa ikura",
+          "mitarashi",
+          "nedan"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:chaya-tanaka",
+        "data": {
+          "dangoCents": 200,
+          "place": "たなかの おちゃや",
+          "npcId": "tanaka"
+        },
+        "text": {
+          "A1": {
+            "target": "たなかの おちゃやです。だんごは200円です。おちゃも どうぞ。",
+            "pt": "É a casa de chá da Tanaka-san. O dango custa 200 ienes. O chá verde também é servido."
+          },
+          "A2": {
+            "target": "たなかさんのお茶屋は、はるとの工房の向かいにあります。だんご（みたらし）は200円で、おちゃといっしょに出します。",
+            "pt": "A casa de chá da Tanaka-san fica em frente à oficina do Haruto. O dango (mitarashi, com calda doce de shoyu) custa 200 ienes e sai junto com o chá verde."
+          },
+          "B1": {
+            "target": "たなかさんのお茶屋は40年続いています。だんごは200円、おちゃはいっしょ。Harutoは毎日3時に食べに来ます。ねこのタマが入口で寝ています。",
+            "pt": "A casa de chá da Tanaka-san funciona há 40 anos. O dango custa 200 ienes e o chá acompanha; o Haruto atravessa a rua às três da tarde para comer. A gata Tama dorme na entrada."
+          }
+        }
+      },
+      "owners": [
+        "tanaka",
+        "haruto",
+        "mei",
+        "yuki"
+      ],
+      "referral": {
+        "npcId": "tanaka",
+        "npcName": "Tanaka-san",
+        "place": "たなかの おちゃや"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
+      }
+    },
+    {
+      "intentId": "kyoto:oficina-haruto",
+      "city": "kyoto",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "はるとさんの こうぼうは どこですか？",
+        "pt": "Onde fica a oficina do Haruto e o que ele faz?"
+      },
+      "aliases": {
+        "pt": [
+          "haruto",
+          "oficina",
+          "carpinteiro",
+          "templo sem prego",
+          "madeira",
+          "miyadaiku",
+          "encaixe",
+          "kanna",
+          "plaina"
+        ],
+        "ja": [
+          "はると",
+          "春人",
+          "こうぼう",
+          "工房",
+          "大工",
+          "宮大工",
+          "くぎ",
+          "かんな",
+          "くみもの"
+        ],
+        "rom": [
+          "haruto",
+          "koubou",
+          "daiku",
+          "miyadaiku",
+          "kugi",
+          "ki",
+          "kanna",
+          "kumimono"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:oficina-haruto",
+        "data": {
+          "place": "はるとの こうぼう",
+          "npcId": "haruto"
+        },
+        "text": {
+          "A1": {
+            "target": "はるとは 宮大工です。こうぼうは 駅の ちかくです。くぎは ありません。木だけです。",
+            "pt": "O Haruto é carpinteiro de templos. A oficina fica perto da estação. Não usa prego: só madeira."
+          },
+          "A2": {
+            "target": "はるとさんの工房は、京都駅と寺の通りの近くにあります。お寺をくぎなしで直します。木と木のかみ合わせだけです。",
+            "pt": "A oficina do Haruto fica perto da estação 京都駅 e da rua do templo. Ele conserta templos sem prego, só com encaixes de madeira (kumimono)."
+          },
+          "B1": {
+            "target": "はるとは宮大工で、お寺の門の組物を直しています。かんな、のみ、のこぎりを使い、くぎはいりません。FreiburgでOpa VogtのSchiffleを見て、Frau Sommerとくぎなしの箱を作りました。",
+            "pt": "O Haruto é carpinteiro de templos (miyadaiku) e está consertando as mãos-francesas (kumimono) do portão. Usa plaina (kanna), formão (nomi) e serrote (nokogiri), sem prego. Em Freiburg viu o Schiffle do Opa Vogt e fez com a Frau Sommer uma caixinha sem prego."
+          }
+        }
+      },
+      "owners": [
+        "haruto",
+        "mei",
+        "kazuo",
+        "ren",
+        "sato"
+      ],
+      "referral": {
+        "npcId": "haruto",
+        "npcName": "Haruto",
+        "place": "はるとの こうぼう"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "はるとの こうぼう",
+        "label": "はるとの こうぼう"
+      }
+    },
+    {
+      "intentId": "kyoto:templo-kosei",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "お寺の そうじは なんじですか？",
+        "pt": "Qual é a rotina de limpeza do templo do Kōsei?"
+      },
+      "aliases": {
+        "pt": [
+          "kosei",
+          "monge",
+          "templo",
+          "limpeza",
+          "rotina",
+          "escala",
+          "quadro de avisos",
+          "domingo",
+          "acordar cedo"
+        ],
+        "ja": [
+          "こうせい",
+          "お坊さん",
+          "お寺",
+          "そうじ",
+          "掃除",
+          "よてい",
+          "予定",
+          "掲示板",
+          "5時",
+          "6時",
+          "日曜日"
+        ],
+        "rom": [
+          "kosei",
+          "obousan",
+          "otera",
+          "souji",
+          "yotei",
+          "keijiban",
+          "goji",
+          "rokuji",
+          "nichiyoubi"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:templo-kosei",
+        "data": {
+          "place": "お寺",
+          "npcId": "kosei"
+        },
+        "text": {
+          "A1": {
+            "target": "こうせいは お坊さんです。5時に おきます。6時から7時まで そうじです。",
+            "pt": "O Kōsei é monge do templo. Acorda às 5h. A limpeza é das 6h às 7h."
+          },
+          "A2": {
+            "target": "お寺のそうじは6時から7時まで、7時から朝ごはんです。掲示板に予定があります：月曜と土曜はメイ、水曜ははると、金曜はたなか、日曜はあいています。",
+            "pt": "A limpeza do templo é das 6h às 7h e às 7h há o café da manhã coletivo. O quadro de avisos (keijiban) traz a escala: segunda e sábado a Mei, quarta o Haruto, sexta a Tanaka, domingo livre."
+          },
+          "B1": {
+            "target": "こうせいはお寺の朝を仕切ります。5時に起き、6時から7時までそうじ、7時に朝ごはん。日曜日の6時、門の前で「いっしょに、そうじをしませんか？」と誘います。",
+            "pt": "O Kōsei cuida da manhã do templo: acorda às 5h, limpa das 6h às 7h e às 7h serve o café coletivo. No domingo às 6h, em frente ao portão, convida: \"quer limpar o templo comigo?\"."
+          }
+        }
+      },
+      "owners": [
+        "kosei",
+        "mei",
+        "fumiko",
+        "sora",
+        "yamada"
+      ],
+      "referral": {
+        "npcId": "kosei",
+        "npcName": "Kōsei",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:machiya-kazuo",
+      "city": "kyoto",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "かずおさんの まちやは どんな いえですか？",
+        "pt": "Como são as casas antigas machiya do Kazuo-san?"
+      },
+      "aliases": {
+        "pt": [
+          "kazuo",
+          "machiya",
+          "casa antiga",
+          "casa de madeira",
+          "quarto vago",
+          "janela",
+          "escrivaninha",
+          "senhorio",
+          "sem tv"
+        ],
+        "ja": [
+          "かずお",
+          "まちや",
+          "町家",
+          "古い家",
+          "木の家",
+          "部屋",
+          "窓",
+          "つくえ",
+          "トイレ"
+        ],
+        "rom": [
+          "kazuo",
+          "machiya",
+          "furui ie",
+          "ki no ie",
+          "heya",
+          "mado",
+          "tsukue",
+          "toire"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:machiya-kazuo",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "kazuo"
+        },
+        "text": {
+          "A1": {
+            "target": "かずおは まちやの おやさんです。古い 木の 家です。部屋は 窓が 大きいです。",
+            "pt": "O Kazuo-san é o senhorio das machiya. São casas antigas de madeira. O quarto tem uma janela grande."
+          },
+          "A2": {
+            "target": "かずおさんは町家を貸しています。ふみこの家も彼のです。あいている部屋は窓が大きく、朝明るくて、つくえとトイレがあります。テレビはありません。",
+            "pt": "O Kazuo-san aluga as machiya antigas de madeira, inclusive a da Fumiko. O quarto vago tem janela grande e clara de manhã, escrivaninha (tsukue) e banheiro ao lado; não tem TV."
+          },
+          "B1": {
+            "target": "かずおさんは町家の大家で、はるとの古い友達です。はるとが寺の木でつくえを作りました。はるとのめいしを持っている人は、あいている部屋を見られます。",
+            "pt": "O Kazuo-san é o senhorio das machiya e amigo velho do Haruto, que fez a escrivaninha com a mesma madeira do templo. Quem tem o cartão de visita (meishi) do Haruto pode ver o quarto vago."
+          }
+        }
+      },
+      "owners": [
+        "kazuo",
+        "fumiko",
+        "haruto"
+      ],
+      "referral": {
+        "npcId": "kazuo",
+        "npcName": "Kazuo-san",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:estacao-viagem",
+      "city": "kyoto",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "京都駅は どこですか？ Freiburgへ どう いきますか？",
+        "pt": "Onde fica a estação 京都駅 e como viajar para Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "estacao",
+          "kyoto eki",
+          "trem",
+          "viajar para freiburg",
+          "ir para freiburg",
+          "bilhete",
+          "passagem",
+          "京都駅"
+        ],
+        "ja": [
+          "京都駅",
+          "駅",
+          "電車",
+          "きっぷ",
+          "ふらいぶるく"
+        ],
+        "rom": [
+          "kyoto eki",
+          "eki",
+          "densha",
+          "kippu",
+          "freiburg"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:estacao-viagem",
+        "data": {
+          "place": "京都駅",
+          "targetCity": "freiburg",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "京都駅は にしです。電車は むりょうで すぐです。Freiburg・Strasbourg・Cairo・Xi'anへ いけます。",
+            "pt": "A estação 京都駅 fica a oeste. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Cairo e Xi'an."
+          },
+          "A2": {
+            "target": "京都駅は通りの西のはしにあります。ここからどの町へも無料で、ゲーム内の時間もかからずに行けます。きっぷも語学レベルもいりません。",
+            "pt": "A estação 京都駅 fica na ponta oeste da rua. De lá você viaja de graça e na hora para qualquer cidade — Freiburg, Strasbourg, Cairo ou Xi'an. Não precisa de bilhete nem de nível de idioma."
+          },
+          "B1": {
+            "target": "京都駅からすべての町へ直通でつながっています。移動は無料で瞬時、きっぷもレベル制限もありません。はるとはFreiburgに行ったことがあり、駅で道を聞けます。",
+            "pt": "Da estação 京都駅 todas as cidades estão ligadas diretamente: a viagem é gratuita e instantânea, sem bilhete nem nível de idioma exigido. O Haruto já esteve em Freiburg e pode orientar na estação."
+          }
+        }
+      },
+      "owners": [
+        "haruto",
+        "kazuo",
+        "tanaka",
+        "sota",
+        "mika"
+      ],
+      "referral": {
+        "npcId": "haruto",
+        "npcName": "Haruto",
+        "place": "京都駅"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "京都駅",
+        "label": "京都駅"
+      }
+    },
+    {
+      "intentId": "kyoto:ajuda-costumes",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "日本語で どうやって たすけを もとめますか？",
+        "pt": "Como peço ajuda ou para repetir mais devagar em japonês?"
+      },
+      "aliases": {
+        "pt": [
+          "ajuda",
+          "repetir",
+          "mais devagar",
+          "nao entendi",
+          "como pedir ajuda",
+          "japones",
+          "recusa educada",
+          "chotto",
+          "cumprimento"
+        ],
+        "ja": [
+          "もういちど",
+          "ゆっくり",
+          "たすけ",
+          "わかりません",
+          "ちょっと",
+          "こんにちは",
+          "ありがとう"
+        ],
+        "rom": [
+          "mou ichido",
+          "yukkuri",
+          "tasuke",
+          "wakarimasen",
+          "chotto",
+          "konnichiwa",
+          "arigatou"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:ajuda-costumes",
+        "data": {
+          "repeat": "もういちど、おねがいします。",
+          "slow": "ゆっくり、おねがいします。",
+          "bye": "さようなら！",
+          "byePt": "Tchau!"
+        },
+        "text": {
+          "A1": {
+            "target": "「もういちど、おねがいします」か「ゆっくり、おねがいします」と いいます。ことばを タップして ほぞんします。",
+            "pt": "Diga «Mō ichido, onegai shimasu» (mais uma vez) ou «Yukkuri, onegai shimasu» (mais devagar). Toque nas palavras para salvar."
+          },
+          "A2": {
+            "target": "わからない時は「もういちど、おねがいします」「ゆっくり、おねがいします」が使えます。きらいと いわずに「ちょっと…」と ことわると やさしいです。",
+            "pt": "Quando não entender, use «Mō ichido, onegai shimasu» e «Yukkuri, onegai shimasu». Para recusar com educação, diga «Chotto…» em vez de «kirai» (odeio)."
+          },
+          "B1": {
+            "target": "京都では「もういちど」「ゆっくり」で頼みます。たなかさんは「おおきに」と言います。わさびをことわる時は「わさびはちょっと…」がやさしい。マークされた言葉はタップして復習できます。",
+            "pt": "Em Kyoto pede-se com «mō ichido» e «yukkuri». A Tanaka-san agradece com «ōkini» (jeito de Kyoto). Para recusar wasabi, «wasabi wa chotto…» é mais gentil que «kirai». As palavras destacadas podem ser tocadas e salvas para revisão."
+          }
+        }
+      },
+      "owners": [
+        "tanaka",
+        "fumiko",
+        "kosei",
+        "haruto",
+        "mei",
+        "kazuo",
+        "sakura",
+        "aoi",
+        "naoko",
+        "kenji"
+      ],
+      "referral": {
+        "npcId": "tanaka",
+        "npcName": "Tanaka-san",
+        "place": "たなかの おちゃや"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
+      }
+    },
+    {
+      "intentId": "kyoto:fumiko-cafe",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "ふみこさんの あさごはんは なんですか？",
+        "pt": "O que a Fumiko come no café da manhã?"
+      },
+      "aliases": {
+        "pt": [
+          "fumiko",
+          "cafe da manha",
+          "arroz",
+          "peixe",
+          "wasabi",
+          "cha quente",
+          "comida caseira",
+          "asagohan"
+        ],
+        "ja": [
+          "ふみこ",
+          "朝ご飯",
+          "ごはん",
+          "魚",
+          "さかな",
+          "わさび",
+          "おちゃ",
+          "パン"
+        ],
+        "rom": [
+          "fumiko",
+          "asagohan",
+          "gohan",
+          "sakana",
+          "wasabi",
+          "ocha",
+          "pan"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:fumiko-cafe",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "fumiko"
+        },
+        "text": {
+          "A1": {
+            "target": "ふみこは 朝ごはんは ごはんと 魚です。おちゃも のみます。パンは あまり たべません。",
+            "pt": "A Fumiko come arroz e peixe no café da manhã. Também toma chá. Quase não come pão."
+          },
+          "A2": {
+            "target": "ふみこさんは家の前で朝ごはんを作ります。いつもごはんと魚、わさびをつけます。コーヒーはありません、おちゃか水です。",
+            "pt": "A Fumiko cozinha na porta de casa. Sempre come arroz (gohan) e peixe (sakana) com wasabi no café da manhã. Não tem café em casa: serve chá quente ou água."
+          },
+          "B1": {
+            "target": "ふみこさんは「魚と肉、何が好きですか？」と聞きます。わさびをことわる時は「わさびはちょっと…」がやさしい。朝ごはんはいつもごはんと魚です。",
+            "pt": "A Fumiko pergunta «de que você gosta: peixe ou carne?». Para recusar o wasabi, «wasabi wa chotto…» é mais gentil. O café da manhã dela é sempre arroz e peixe; ela acha que o jogador devia comer mais arroz e menos pão."
+          }
+        }
+      },
+      "owners": [
+        "fumiko",
+        "tanaka",
+        "kosei",
+        "daiki"
+      ],
+      "referral": {
+        "npcId": "fumiko",
+        "npcName": "Fumiko",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:cafe-sakura",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "さくらさんのコーヒーはどこですか？",
+        "pt": "O que a Sakura mostra no café dela?"
+      },
+      "aliases": {
+        "pt": [
+          "sakura",
+          "cafe da sakura",
+          "placa de cafe",
+          "katakana",
+          "cartao de visita",
+          "meishi",
+          "nome e pais",
+          "que linguas voce fala"
+        ],
+        "ja": [
+          "さくら",
+          "コーヒー",
+          "めいし",
+          "名前",
+          "かたかな",
+          "カタカナ",
+          "ようこそ",
+          "カフェ"
+        ],
+        "rom": [
+          "sakura",
+          "koohii",
+          "meishi",
+          "namae",
+          "katakana",
+          "yokoso"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:cafe-sakura",
+        "data": {
+          "place": "お寺",
+          "npcId": "sakura"
+        },
+        "text": {
+          "A1": {
+            "target": "さくらは お寺のまえです。コーヒーです。",
+            "pt": "A Sakura está em frente ao templo. É café."
+          },
+          "A2": {
+            "target": "さくらさんはお寺のまえのカフェで、コーヒーを出します。めいしには名前と国が書いてあります。",
+            "pt": "A Sakura atende no café em frente ao templo e serve café. No cartão de visita dela estão escritos o nome e o país."
+          },
+          "B1": {
+            "target": "さくらさんは初心者にやさしく、ゆっくりと繰り返します。日本語、ドイツ語、英語を聞いて、カタカナの看板コーヒーを指さします。",
+            "pt": "A Sakura é paciente com iniciantes e repete devagar. Pergunta que línguas você fala (japonês, alemão, inglês) e aponta a placa em katakana: コーヒー."
+          }
+        }
+      },
+      "owners": [
+        "sakura"
+      ],
+      "referral": {
+        "npcId": "sakura",
+        "npcName": "Sakura",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:familia-yuki",
+      "city": "kyoto",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "ユウキさんはどこに住んでいますか？",
+        "pt": "Onde o Yuki mora e quantos anos ele tem?"
+      },
+      "aliases": {
+        "pt": [
+          "yuki",
+          "neto da tanaka",
+          "foto da familia",
+          "onde o yuki mora",
+          "quantos anos o yuki tem",
+          "osaka",
+          "familia do yuki",
+          "post do amigo"
+        ],
+        "ja": [
+          "ユウキ",
+          "ゆうき",
+          "大阪",
+          "おおさか",
+          "写真",
+          "家族",
+          "はたち",
+          "猫",
+          "孫"
+        ],
+        "rom": [
+          "yuki",
+          "yuuki",
+          "oosaka",
+          "osaka",
+          "shashin",
+          "kazoku",
+          "hatachi",
+          "neko",
+          "mago"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:familia-yuki",
+        "data": {
+          "place": "たなかの おちゃや",
+          "npcId": "yuki"
+        },
+        "text": {
+          "A1": {
+            "target": "ユウキは たなかさんの孫です。いま、大阪に住んでいます。",
+            "pt": "O Yūki é neto da Tanaka-san. Agora mora em Osaka."
+          },
+          "A2": {
+            "target": "ユウキさんは大学の近く、大阪に住んでいます。父と母は京都のお寺の近くなので、よく会いに行きます。",
+            "pt": "O Yūki mora em Osaka, perto da faculdade. Os pais dele moram em Kyoto, perto do templo, e ele vai visitá-los com frequência."
+          },
+          "B1": {
+            "target": "ユウキは20歳で学生です。家族の写真では8歳でした。大阪の友だちの投稿では子どもは5歳です。たなかさんのおちゃとだんごが大好きです。",
+            "pt": "O Yūki tem 20 anos e é estudante. Na foto da família ele tinha 8 anos; no post do amigo de Osaka, a criança tem 5 anos. Ele adora o chá e o dango da Tanaka-san."
+          }
+        }
+      },
+      "owners": [
+        "yuki"
+      ],
+      "referral": {
+        "npcId": "yuki",
+        "npcName": "Yūki",
+        "place": "たなかの おちゃや"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
+      }
+    },
+    {
+      "intentId": "kyoto:barraca-daiki",
+      "city": "kyoto",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "だいきさんの店はどこですか？",
+        "pt": "Onde fica a barraca do Daiki e o que tem para comer aqui ou levar?"
+      },
+      "aliases": {
+        "pt": [
+          "daiki",
+          "barraca do daiki",
+          "comer aqui ou levar",
+          "tem udon",
+          "nao tem udon",
+          "carne preferida",
+          "recomendacao do festival"
+        ],
+        "ja": [
+          "だいき",
+          "肉",
+          "にく",
+          "うどん",
+          "店内で",
+          "てんない",
+          "持ち帰り",
+          "もちかえり",
+          "おすすめ"
+        ],
+        "rom": [
+          "daiki",
+          "niku",
+          "udon",
+          "tennai",
+          "mochikaeri",
+          "osusume",
+          "barraca"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:barraca-daiki",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "daiki"
+        },
+        "text": {
+          "A1": {
+            "target": "だいきは お寺の通りです。魚と肉とだんご。うどんはありません。",
+            "pt": "O Daiki fica na rua do templo. Tem peixe, carne e dango. Não tem udon."
+          },
+          "A2": {
+            "target": "だいきさんの店では魚と肉とだんごがあります。店内で、ひとつ・ふたつ・みっつ。おちゃもあります。",
+            "pt": "Na barraca do Daiki tem peixe, carne e dango. Dá para comer ali (ひとつ、ふたつ、みっつ) e também tem chá."
+          },
+          "B1": {
+            "target": "だいきさんは店内で食べたり、持ち帰りにしたりできます。肉が好きです。おすすめはだんごで、祭りにも持っていきます。",
+            "pt": "Na barraca do Daiki dá para comer ali (店内で) ou levar (持ち帰りで). Ele gosta de carne; a recomendação é o dango, que ele leva também para o festival do templo."
+          }
+        }
+      },
+      "owners": [
+        "daiki"
+      ],
+      "referral": {
+        "npcId": "daiki",
+        "npcName": "Daiki",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:ferramentas-ren",
+      "city": "kyoto",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "れんさんの道具屋では何をかりますか？",
+        "pt": "O que se pega emprestado na loja de ferramentas do Ren e quando devolver?"
+      },
+      "aliases": {
+        "pt": [
+          "ren",
+          "loja de ferramentas",
+          "ferramentas do ren",
+          "pegar emprestado",
+          "devolver as 9h",
+          "lista do haruto",
+          "tres folhas de papel",
+          "ventilador parado"
+        ],
+        "ja": [
+          "れん",
+          "道具屋",
+          "かりる",
+          "借りる",
+          "かえす",
+          "リスト",
+          "三枚",
+          "9時",
+          "扇風機"
+        ],
+        "rom": [
+          "ren",
+          "douguya",
+          "kariru",
+          "kaesu",
+          "risuto",
+          "sanmai",
+          "senpuuki",
+          "kuji"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:ferramentas-ren",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "ren"
+        },
+        "text": {
+          "A1": {
+            "target": "れんは 道具屋です。かんなを ふたつ かします。あした 朝 9時に かえします。",
+            "pt": "O Ren é da loja de ferramentas. Empresta duas plainas (kanna). A devolução é amanhã às 9h da manhã."
+          },
+          "A2": {
+            "target": "れんさんの道具屋では、はるとさんのメモでかんなをふたつ借ります。リストはかんなふたつと紙三枚で、お寺へは1時半です。",
+            "pt": "Na loja de ferramentas do Ren, você pega emprestadas duas plainas com o bilhete do Haruto. A lista pede duas plainas e três folhas de papel; a entrega no templo é às 13h30."
+          },
+          "B1": {
+            "target": "れんさんは道具屋で、はるとさんのメモを見てかんなをふたつ貸し、箱の中身をリストと比べます。朝9時に返し、古い扇風機が動かない時も見てくれます。",
+            "pt": "Na loja de ferramentas, o Ren lê o bilhete do Haruto, empresta duas plainas e confere a caixa pela lista (2 plainas e 3 folhas de papel, entrega ao templo às 13h30, devolução às 9h da manhã). Também ajuda quando o ventilador antigo para."
+          }
+        }
+      },
+      "owners": [
+        "ren"
+      ],
+      "referral": {
+        "npcId": "ren",
+        "npcName": "Ren",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:hobbies-aoi",
+      "city": "kyoto",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "あおいさんの趣味は何ですか？",
+        "pt": "Quais são os hobbies da Aoi perto do templo?"
+      },
+      "aliases": {
+        "pt": [
+          "aoi",
+          "hobbies da aoi",
+          "livros sobre kyoto",
+          "ouve musica",
+          "nao gosta de jogos",
+          "amiga da mei",
+          "dia de folga da aoi",
+          "banco do templo"
+        ],
+        "ja": [
+          "あおい",
+          "趣味",
+          "しゅみ",
+          "本",
+          "音楽",
+          "おんがく",
+          "ゲーム",
+          "休み",
+          "カード"
+        ],
+        "rom": [
+          "aoi",
+          "shumi",
+          "hon",
+          "ongaku",
+          "geemu",
+          "yasumi",
+          "kaado"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:hobbies-aoi",
+        "data": {
+          "place": "お寺",
+          "npcId": "aoi"
+        },
+        "text": {
+          "A1": {
+            "target": "あおいは お寺のまえに います。よく 本を よみます。ゲームは あまり すきじゃないです。",
+            "pt": "A Aoi fica em frente ao templo. Lê livros com frequência. Não gosta muito de jogos."
+          },
+          "A2": {
+            "target": "あおいさんの趣味は本と音楽です。京都の本が大好きで、休みの日はうちでゆっくりしたり、友だちとお寺でおちゃを飲んだりします。",
+            "pt": "Os hobbies da Aoi são leitura e música. Ela adora livros sobre Kyoto; no dia de folga descansa em casa ou toma chá com amigos no templo, e não liga muito para jogos."
+          },
+          "B1": {
+            "target": "あおいさんはメイさんの友だちで、よくお寺の前の静かな庭で京都の歴史の本を読みます。夜は音楽を聞き、ゲームはあまりしません。友だちのメイさんの紹介カードも見せてくれます。",
+            "pt": "A Aoi é amiga da Mei e costuma ler livros sobre a história de Kyoto no jardim silencioso em frente ao templo. À noite ouve música, quase não joga videogame e também mostra o cartão de perfil da Mei."
+          }
+        }
+      },
+      "owners": [
+        "aoi"
+      ],
+      "referral": {
+        "npcId": "aoi",
+        "npcName": "Aoi",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:festival-sora",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "お寺の祭りはいつですか？",
+        "pt": "Quando é o festival do templo do Sora?"
+      },
+      "aliases": {
+        "pt": [
+          "sora",
+          "festival do templo",
+          "8 de maio",
+          "festa no templo",
+          "aviso na parede",
+          "evento gratuito",
+          "voluntario do festival",
+          "ir ao festival"
+        ],
+        "ja": [
+          "そら",
+          "祭り",
+          "まつり",
+          "5月8日",
+          "ごがつようか",
+          "イベント",
+          "案内",
+          "あんない",
+          "3時",
+          "無料"
+        ],
+        "rom": [
+          "sora",
+          "matsuri",
+          "gogatsu youka",
+          "ibento",
+          "annai",
+          "sanji",
+          "muryou"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:festival-sora",
+        "data": {
+          "place": "お寺",
+          "npcId": "sora"
+        },
+        "text": {
+          "A1": {
+            "target": "そらは 祭りの ボランティアです。5月8日、3時に お寺で 祭りが あります。",
+            "pt": "O Sora é voluntário do festival. No dia 8 de maio, às 3h, tem festival no templo."
+          },
+          "A2": {
+            "target": "今年のお寺の祭りは5月8日午後3時からです。無料で、お寺の庭に音楽とたなかさんのだんごとおちゃがあります。",
+            "pt": "O festival do templo deste ano é dia 8 de maio, a partir das 3h da tarde. É gratuito e tem música no jardim do templo, além de chá e dango da Tanaka-san."
+          },
+          "B1": {
+            "target": "そらさんがお寺の壁に案内を出した祭りは、5月8日午後3時からお寺の庭で開かれます。音楽やだんごがあり、はるとさんやメイさんも来ます。だいきさんとも1時にお寺で会う約束をします。",
+            "pt": "O festival cujo aviso o Sora colocou na parede do templo acontece em 8 de maio, às 3h da tarde, no jardim do templo. Tem música e dango, com presença do Haruto e da Mei, e o Sora combina com o Daiki de se encontrarem às 13h no templo."
+          }
+        }
+      },
+      "owners": [
+        "sora"
+      ],
+      "referral": {
+        "npcId": "sora",
+        "npcName": "Sora",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:trens-sota",
+      "city": "kyoto",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "そうたさん、嵐山まで何番線ですか？",
+        "pt": "Qual é a plataforma do trem para Arashiyama, segundo o Sota?"
+      },
+      "aliases": {
+        "pt": [
+          "sota",
+          "plataforma do trem",
+          "qual plataforma",
+          "baldeacao",
+          "catraca da estacao",
+          "saida leste ou oeste",
+          "anuncio do trem",
+          "treino de trem na estacao"
+        ],
+        "ja": [
+          "そうた",
+          "何番線",
+          "二番線",
+          "あらしやま",
+          "乗り換え",
+          "改札",
+          "出口",
+          "つぎはあらしやま"
+        ],
+        "rom": [
+          "sota",
+          "nanbansen",
+          "nibansen",
+          "arashiyama",
+          "norikae",
+          "kaisatsu",
+          "deguchi",
+          "tsugi wa arashiyama"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:trens-sota",
+        "data": {
+          "place": "京都駅",
+          "npcId": "sota"
+        },
+        "text": {
+          "A1": {
+            "target": "そうたは 京都駅に います。何番線ですか、と 聞きます。二番線は 嵐山です。改札は 出口の 前です。西の 出口へ 行きます。お寺は 西です。",
+            "pt": "O Sota fica na estação 京都駅. Ele ajuda com as plataformas: por exemplo, o trem para Arashiyama sai da plataforma 2. A catraca fica antes da saída, e a saída oeste leva ao templo."
+          },
+          "A2": {
+            "target": "そうたさんは京都駅で電車の練習を手伝います。嵐山まで何番線ですか、と聞くと二番線です。改札は出口の前で、出口は東と西にあります。お寺は駅の西なので、西の出口へ行きます。乗り換えもあそこにあります。",
+            "pt": "Na estação 京都駅, o Sota ajuda a ensaiar a viagem de trem. Pergunte “qual é a plataforma para Arashiyama?” e ele responde: plataforma 2. A catraca fica antes da saída, e há saídas a leste e a oeste; como o templo fica a oeste da estação, vai-se pela saída oeste. A baldeação também fica ali."
+          },
+          "B1": {
+            "target": "そうたさんは京都駅で電車に乗る練習を手伝います。嵐山行きは二番線、乗り換えはあそこ、改札は出口の前、出口は東と西で、お寺は駅の西なので西の出口へ行きます。彼は会社へは電車で来て、一時間ぐらいかかると言います。",
+            "pt": "Na estação 京都駅, o Sota ajuda quem ensaia a viagem de trem: para Arashiyama, plataforma 2; a baldeação fica ali, a catraca antes da saída, e as saídas são a leste e a oeste — como o templo fica a oeste, pega-se a saída oeste. Ele conta que vem trabalhar de trem, levando cerca de uma hora."
+          }
+        }
+      },
+      "owners": [
+        "sota"
+      ],
+      "referral": {
+        "npcId": "sota",
+        "npcName": "Sota",
+        "place": "京都駅"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "京都駅",
+        "label": "京都駅"
+      }
+    },
+    {
+      "intentId": "kyoto:placas-naoko",
+      "city": "kyoto",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "なおこさん、営業中はどういう意味ですか？",
+        "pt": "O que significa a placa 営業中, segundo a Naoko?"
+      },
+      "aliases": {
+        "pt": [
+          "naoko",
+          "onde fica o banheiro na estacao",
+          "banheiro dentro da estacao",
+          "atm ao lado da estacao",
+          "placa de aberto",
+          "placa em preparacao",
+          "folga regular da loja",
+          "cidade animada"
+        ],
+        "ja": [
+          "なおこ",
+          "駅の中",
+          "駅の横",
+          "改札の横",
+          "ATM",
+          "営業中",
+          "準備中",
+          "定休日",
+          "もしもし",
+          "お寺の前",
+          "にぎやかな町"
+        ],
+        "rom": [
+          "naoko",
+          "toire wa eki no naka ni arimasu",
+          "atm wa eki no yoko ni arimasu",
+          "eigyouchu",
+          "junbichu",
+          "teikyubi",
+          "moshi moshi",
+          "nigiyaka na machi"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:placas-naoko",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "naoko"
+        },
+        "text": {
+          "A1": {
+            "target": "なおこは 駅の ことを よく 知って います。トイレは 駅の 中に あります。ATMは 駅の 横に あります。営業中は 今 入れます。準備中は まだ 入れません。定休日は 休みです。",
+            "pt": "A Naoko conhece bem a estação e o bairro. O banheiro fica dentro da estação, e o caixa eletrônico fica ao lado dela. 営業中 significa “aberto”: pode entrar agora. 準備中 é “em preparação”: ainda não dá para entrar. 定休日 é a folga regular: dia fechado."
+          },
+          "A2": {
+            "target": "なおこさんは駅周辺をよく知っています。トイレは駅の中の改札の横にあり、ATMは駅の中ではなく駅の横にあります。店のドアの「営業中」は今入れます、「準備中」はまだ入れません、「定休日」は休みです。京都はにぎやかな町だと言います。",
+            "pt": "A Naoko conhece bem os arredores da estação. O banheiro fica dentro da estação, junto à catraca, e o caixa eletrônico não fica dentro: fica ao lado da estação. Na porta das lojas, 営業中 quer dizer “aberto” (pode entrar agora), 準備中 é “em preparação” (ainda não dá para entrar) e 定休日 é a folga regular (dia fechado). Ela diz que Kyoto é uma cidade animada."
+          },
+          "B1": {
+            "target": "なおこさんはお寺の前の通りに住み、駅周辺のことをよく知っています。トイレは駅の中の改札の横、ATMは駅の中ではなく駅の横にあります。「もしもし、いまお寺の前にいます」と電話で場所を言う練習を手伝います。京都はにぎやかな町で、店の「営業中」「準備中」「定休日」の意味も教えてくれます。",
+            "pt": "A Naoko mora na rua do templo e conhece bem a região da estação. O banheiro fica dentro da estação, junto à catraca, e o caixa eletrônico não fica dentro: fica ao lado da estação. Ela ajuda a ensaiar a telefonema “もしもし、いまお寺の前にいます”, diz que Kyoto é uma cidade animada (にぎやかな町) e explica as placas de horário das lojas: 営業中 (aberto), 準備中 (em preparação) e 定休日 (folga regular)."
+          }
+        }
+      },
+      "owners": [
+        "naoko"
+      ],
+      "referral": {
+        "npcId": "naoko",
+        "npcName": "Naoko",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:loja-sato",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "さとうさんの店で、のみはいくらですか？",
+        "pt": "Quanto custa o formão na loja do Sato-san?"
+      },
+      "aliases": {
+        "pt": [
+          "sato",
+          "loja do sato",
+          "formao do sato",
+          "quanto custa o formao",
+          "formao 600 ienes",
+          "1o andar ferramentas",
+          "2o andar bolsas",
+          "3o andar livros"
+        ],
+        "ja": [
+          "さとう",
+          "のみ",
+          "のみはいくら",
+          "1階",
+          "2階",
+          "3階",
+          "押す",
+          "引く",
+          "かばん"
+        ],
+        "rom": [
+          "sato",
+          "sato no mise",
+          "nomi wa ikura",
+          "nomi 600 en",
+          "ikkai",
+          "nikai",
+          "sangai",
+          "osu",
+          "hiku"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:loja-sato",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "sato",
+          "nomiCents": 600
+        },
+        "text": {
+          "A1": {
+            "target": "さとうは 道具屋です。1階は のみと かんなです。2階は かばんと 服です。3階は 本です。のみは 600円です。入口は「押す」、出口は「引く」です。",
+            "pt": "O Sato é da loja de ferramentas. No 1º andar ficam formões e plainas. No 2º andar ficam bolsas e roupas. No 3º andar ficam livros. O formão custa 600 ienes. Na entrada, a placa diz 押す (“empurrar”); na saída, 引く (“puxar”)."
+          },
+          "A2": {
+            "target": "さとうさんの道具屋では、1階にのみやかんな、2階にかばんや服、3階に本があります。のみは600円です。ドアの入口は「押す」、出口は「引く」と読むと教えてくれます。",
+            "pt": "Na loja de ferramentas do Sato-san, o 1º andar tem formões e plainas, o 2º tem bolsas e roupas e o 3º tem livros. O formão custa 600 ienes. Ele ensina a ler a porta: entrada “押す” (empurrar) e saída “引く” (puxar)."
+          },
+          "B1": {
+            "target": "さとうさんははるとさんに聞いて来た客を迎え、道具屋の案内をします。1階はのみやかんな、2階はかばんや服、3階は本で、のみは600円です。帰る時は出口の「引く」を引くと教えてくれます。",
+            "pt": "O Sato-san recebe o cliente de quem o Haruto falou e guia pela loja: 1º andar com formões e plainas, 2º com bolsas e roupas, 3º com livros; o formão custa 600 ienes. Na saída, ele ensina a puxar a porta “引く”."
+          }
+        }
+      },
+      "owners": [
+        "sato"
+      ],
+      "referral": {
+        "npcId": "sato",
+        "npcName": "Sato-san",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:konbini-kenji",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "けんじさんのコンビニで、おべんとうはいくらですか？",
+        "pt": "Quanto custa a marmita no konbini do Kenji?"
+      },
+      "aliases": {
+        "pt": [
+          "kenji",
+          "konbini do kenji",
+          "marmita no konbini do kenji",
+          "obento no konbini do kenji",
+          "hangaku",
+          "waribiki",
+          "meio preco no konbini do kenji",
+          "fukuro no caixa do kenji",
+          "hashi no caixa do kenji",
+          "dango com desconto no konbini do kenji"
+        ],
+        "ja": [
+          "けんじ",
+          "コンビニ",
+          "おべんとう",
+          "お弁当",
+          "わりびき",
+          "はんがく",
+          "半額",
+          "割引",
+          "ふくろ",
+          "おはし",
+          "あたためますか",
+          "けんじのコンビニ",
+          "だんごわりびき",
+          "だんごはんがく"
+        ],
+        "rom": [
+          "kenji",
+          "kenji no kombini",
+          "obento wa ikura",
+          "waribiki",
+          "hangaku",
+          "fukuro wa irimasu ka",
+          "ohashi wa irimasu ka",
+          "atatamemasu ka"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:konbini-kenji",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "kenji",
+          "obentoCents": 500,
+          "mizuCents": 100,
+          "dangoCents": 200,
+          "dangoMeioCents": 100,
+          "totalCents": 600
+        },
+        "text": {
+          "A1": {
+            "target": "けんじはコンビニにいます。おべんとうは500円です。みずは100円です。だんごは200円です。きょうはわりびきで、だんごは半額100円です。おべんとうとだんごで600円です。",
+            "pt": "O Kenji fica no konbini. A marmita custa 500 ienes. A água custa 100 ienes. O dango custa 200 ienes. Hoje está com desconto: o dango sai por 100 ienes (metade do preço). Marmita e dango juntos custam 600 ienes."
+          },
+          "A2": {
+            "target": "にねんざかのコンビニのけんじさんです。おべんとうは500円、水は100円、だんごは200円ですが、きょうは割引で半額の100円です。だんごは一、二、三の3つ入りです。おべんとうとだんごを選ぶとぜんぶで600円で、ふくろはいるか、と聞きます。おべんとう、あたためますか、おはしも聞きます。",
+            "pt": "O Kenji é do konbini da Ninenzaka. A marmita custa 500 ienes, a água 100 ienes e o dango 200 ienes, mas hoje está com desconto (waribiki) e sai pela metade (hangaku), 100 ienes. O dango tem 3 bolinhas (一、二、三). Marmita e dango juntos custam 600 ienes. No caixa ele pergunta se precisa de sacola (ふくろ), se quer esquentar a marmita (あたためますか) e se precisa de hashi (おはし)."
+          },
+          "B1": {
+            "target": "にねんざかのコンビニのけんじさんは、さとうさんの店で買った客にも声をかけます。おべんとう500円、水100円、だんごは200円で、きょうは割引で半額の100円です。ぜんぶで600円で、ふくろはいるか、あたためますか、おはしはいるかと聞きます。おちゃは200グラムでも頼めます。",
+            "pt": "O Kenji, do konbini da Ninenzaka, reconhece quem comprou na loja do Sato-san. A marmita custa 500 ienes, a água 100 ienes e o dango 200 ienes, mas hoje está com desconto e sai pela metade, 100 ienes. No total 600 ienes; ele pergunta se precisa de sacola, se esquenta e se inclui hashi. O chá a granel também era pedido em 200 gramas."
+          }
+        }
+      },
+      "owners": [
+        "kenji"
+      ],
+      "referral": {
+        "npcId": "kenji",
+        "npcName": "Kenji",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:templo-yamada",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "やまださんの料金は、大人何円ですか？",
+        "pt": "Quanto paga um adulto para entrar no templo, segundo o Yamada-san?"
+      },
+      "aliases": {
+        "pt": [
+          "yamada",
+          "zelador do templo yamada",
+          "entrada do templo com o yamada",
+          "ingresso do templo",
+          "quanto paga adulto no templo",
+          "adulto 100 ienes no templo",
+          "crianca gratis no templo",
+          "foto do templo e do cha com o yamada"
+        ],
+        "ja": [
+          "やまだ",
+          "料金",
+          "大人",
+          "子ども無料",
+          "お寺の料金",
+          "大人百円",
+          "お寺のやまだ",
+          "お寺の入り口",
+          "お寺の写真"
+        ],
+        "rom": [
+          "yamada",
+          "yamada no ryokin",
+          "otona hyaku en",
+          "kodomo muryo",
+          "otona wa hyaku en desu",
+          "kodomo wa muryo desu",
+          "otera no yamada",
+          "otera to ocha no shashin"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:templo-yamada",
+        "data": {
+          "place": "お寺",
+          "npcId": "yamada",
+          "otonaCents": 100,
+          "kodomoCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "やまだはお寺にいます。大人は100円です。子どもは無料です。きのうは休みで、はやくお寺に行きました。雨じゃなかったです。おちゃはおいしかったです。写真も撮りました。",
+            "pt": "O Yamada fica no templo. Adulto paga 100 ienes. Criança é grátis. Ontem foi sua folga: ele foi cedo ao templo. Não choveu. O chá estava delicioso. Ele também tirou fotos."
+          },
+          "A2": {
+            "target": "お寺のやまださんは、大人100円、子ども無料の料金を案内します。きのうの休みは朝早くお寺に行きました。雨じゃなくて、いい天気で、静かでした。おちゃは高くなくて、おいしかったです。お寺とおちゃの写真も撮りました。友だちのみかさんは旅行が好きです。",
+            "pt": "O Yamada-san, do templo, orienta sobre o preço: adulto 100 ienes e criança grátis. Na folga de ontem, foi bem cedo ao templo: não choveu, o tempo estava bom e estava tranquilo. O chá não era caro e estava delicioso. Ele também tirou fotos do templo e do chá. A amiga Mika adora viajar."
+          },
+          "B1": {
+            "target": "やまださんはお寺の入口で料金を案内します。大人は100円で、子どもは無料です。きのうの休みは朝早くお寺に行って、雨じゃなくて、いい天気で、人が少なくて静かでした。おちゃは安くて、おいしかったです。やまださんは写真も撮りました。お寺とおちゃの写真です。友だちのみかさんは旅行が大好きです。",
+            "pt": "O Yamada-san orienta sobre o preço na entrada do templo: adulto paga 100 ienes e criança é grátis. Na folga de ontem, foi bem cedo ao templo: não choveu, o tempo estava ótimo, com pouca gente e tranquilo. O chá era barato e delicioso. O Yamada tirou fotos: do templo e do chá. A amiga Mika adora viajar."
+          }
+        }
+      },
+      "owners": [
+        "yamada"
+      ],
+      "referral": {
+        "npcId": "yamada",
+        "npcName": "Yamada-san",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:viagens-mika",
+      "city": "kyoto",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "みかさんの温泉への旅行はいつですか？",
+        "pt": "Quando a Mika vai viajar de novo para uma fonte termal?"
+      },
+      "aliases": {
+        "pt": [
+          "mika",
+          "viagens da mika",
+          "fonte termal com a mika",
+          "onsen com a mika",
+          "relato de viagem da mika",
+          "planos de folga da mika",
+          "o que a mika quer fazer no japao",
+          "proxima folga da mika",
+          "amiga do yamada mika"
+        ],
+        "ja": [
+          "みか",
+          "温泉",
+          "旅行",
+          "りょこう",
+          "みかの温泉",
+          "休みの予定",
+          "旅行の話",
+          "また温泉へ行きたいです"
+        ],
+        "rom": [
+          "mika",
+          "mika no ryoko",
+          "mika no onsen",
+          "onsen e ikitai desu",
+          "mata onsen e ikitai desu",
+          "ryoko no hanashi",
+          "yasumi no yotei",
+          "hajimete onsen ni ikimashita"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:viagens-mika",
+        "data": {
+          "place": "お寺",
+          "npcId": "mika"
+        },
+        "text": {
+          "A1": {
+            "target": "みかはお寺の近くにいます。旅行が好きです。温泉へ行きたいです。去年、初めて温泉に行きました。そのあと、おちゃを飲みました。",
+            "pt": "A Mika fica perto do templo. Ela adora viajar. Quer ir a uma fonte termal. No ano passado, foi a uma fonte termal pela primeira vez. Depois tomou chá."
+          },
+          "A2": {
+            "target": "みかさんは旅行の話をよく書きます。去年、初めて温泉に行きました。そのあと、おちゃを飲みました。でも、時間がありませんでした。今度の休みは、また温泉へ行きます。あと、だんごを食べたいです。友だちに会います。",
+            "pt": "A Mika escreve muito sobre viagens. No ano passado, foi a uma fonte termal pela primeira vez. Depois tomou chá, mas não teve tempo. Na próxima folga vai de novo a uma fonte termal. Também quer comer dango e encontrar uma amiga."
+          },
+          "B1": {
+            "target": "やまださんの友だちのみかさんは旅行が大好きで、旅行の話をよく書きます。去年、初めて京都の近くの温泉に入りました。そのあと、おちゃを飲みました。すごくよかったですが、時間が全然ありませんでした。来週、また温泉へ行きます。近くのお店でだんごを食べたいです。それに、むこうで友だちに会います。メイさんはお寺にいます。",
+            "pt": "A Mika, amiga do Yamada-san, adora viajar e escreve muito sobre viagens. No ano passado, entrou pela primeira vez numa fonte termal pertinho de Kyoto e depois tomou chá. Foi ótimo, mas não teve tempo nenhum. Semana que vem vai de novo à fonte termal, quer comer dango numa loja ali perto e encontrar uma amiga. A Mei fica no templo."
+          }
+        }
+      },
+      "owners": [
+        "mika"
+      ],
+      "referral": {
+        "npcId": "mika",
+        "npcName": "Mika",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    }
+  ]
+}

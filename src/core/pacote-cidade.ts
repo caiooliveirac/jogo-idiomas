@@ -10,6 +10,7 @@ import type { AtividadeDef } from './atividades/index.ts'
 import type { StoryletDef } from './storylets.ts'
 import type { ChallengeDef } from './pedagogia.ts'
 import type { Reward } from './rpg.ts'
+import type { InstanciaTarefa } from './conversa/tarefa.ts'
 
 /** Gatilho cultural ao pisar numa trilha do mapa (ex.: uma lenda local ao tocar a água). */
 export interface GatilhoTrilha {
@@ -85,6 +86,8 @@ export interface PacoteCidade {
   cultura: PacoteCultura
   atividades: AtividadeDef[]
   quests: { fios: Fio[]; storylets: StoryletDef[]; desafios: ChallengeDef[] }
+  /** Instâncias de missão-tarefa comunicativa declaradas pela cidade. */
+  tarefas: InstanciaTarefa[]
   eventos: Record<string, Reward | undefined>
   comercio: Record<string, ComercioDef>
   recursos: string[]
@@ -162,6 +165,7 @@ export function pacoteDe(city: CityContent, map: MapData): PacoteCidade {
       } },
     atividades: city.atividades ?? [],
     quests: { fios: city.fios ?? [], storylets: city.storylets ?? [], desafios: city.challenges ?? [] },
+    tarefas: city.tarefas ?? [],
     eventos: city.eventRewards ?? {},
     comercio: city.comercio ?? {},
     recursos: city.pacote?.recursos ?? [],

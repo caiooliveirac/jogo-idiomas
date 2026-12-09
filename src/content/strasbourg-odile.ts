@@ -82,7 +82,7 @@ function cenas(n: Level): Dialog {
         ok: true,
         producoes: por(
           ['J’ai mal à la tête.', 'Oui, j’ai mal à la tête.', 'Le médicament, s’il vous plaît.', 'Je prends le médicament.'],
-          ['J’ai mal à la tête, je prends le médicament.', 'Oui, j’ai mal à la tête.', 'Je prends le médicament, merci.', 'Je suis malade : j’ai mal à la tête.'],
+          ['J’ai mal à la tête, je prends le médicament, s’il vous plaît.', 'Oui, j’ai mal à la tête.', 'Je prends le médicament, merci.', 'Je suis malade : j’ai mal à la tête.'],
           ['J’ai mal à la tête depuis ce matin.', 'Oui, je suis malade : j’ai mal à la tête.', 'Je prends le médicament matin et soir.', 'Je prends ce médicament avec de l’eau, merci.'],
         ),
         set: ['odile:conseil'], effect: 'fechar',

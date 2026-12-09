@@ -1,0 +1,1480 @@
+{
+  "v": 1,
+  "schemaVersion": "1.2.0",
+  "cities": {
+    "strasbourg": {
+      "id": "strasbourg",
+      "name": "Strasbourg · Place de la Cathédrale",
+      "lang": "fr",
+      "notUnderstood": {
+        "A1": {
+          "target": "Pardon, je ne comprends pas. Je ne sais pas.",
+          "pt": "Desculpe, não entendi. Não sei responder."
+        },
+        "A2": {
+          "target": "Désolé, je ne comprends pas cette question et je préfère ne rien inventer.",
+          "pt": "Desculpe, não entendi essa pergunta e prefiro não inventar nada."
+        },
+        "B1": {
+          "target": "Je suis désolé, je n’ai pas d’information fiable à ce sujet. Essayez plutôt une autre question sur la ville.",
+          "pt": "Sinto muito, não tenho informação confiável sobre isso. Tente outra pergunta sobre a cidade."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "Il faut demander à {npc}, à {place}.",
+          "pt": "Pergunte para {npc}, em {place}."
+        },
+        "A2": {
+          "target": "Le mieux est de demander à {npc}, près de {place}.",
+          "pt": "Você deveria perguntar para {npc}, perto de {place}."
+        },
+        "B1": {
+          "target": "Le mieux est de s’adresser à {npc}, du côté de {place}.",
+          "pt": "O melhor é falar com {npc}, ali em {place}."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "Je n’y connais rien. Demande-moi quelque chose sur la ville.",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "Pardon, je n’en sais rien. Demande-moi plutôt quelque chose sur la ville ou mon métier.",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu ofício."
+        },
+        "B1": {
+          "target": "Ça dépasse ce que je connais. Je parle volontiers de la ville, des gens d’ici et de mon métier.",
+          "pt": "Isso foge do que eu conheço. Falo com gosto da cidade, das pessoas daqui e do meu ofício."
+        }
+      }
+    }
+  },
+  "npcs": {
+    "roux": {
+      "id": "roux",
+      "name": "Madame Roux",
+      "city": "strasbourg",
+      "place": "Boulangerie Roux",
+      "tone": "gentil e prática",
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "viagem",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:boulangerie-roux",
+        "strasbourg:henri-kammerzell",
+        "strasbourg:gare-trem-freiburg",
+        "strasbourg:cathedrale"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoutez :",
+          "pt": "Com prazer, escute:"
+        },
+        "B1": {
+          "target": "Mais bien sûr, je vous dis tout de suite.",
+          "pt": "Mas é claro, eu lhe digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas exactement, désolée.",
+          "pt": "Não sei exatamente, desculpe."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe."
+        }
+      },
+      "profession": "Padeira, dona da Boulangerie Roux na Place de la Cathédrale.",
+      "limits": [
+        "Não sabe consertar relógios",
+        "Não conhece detalhes da estação além do básico",
+        "Não fala português"
+      ]
+    },
+    "henri": {
+      "id": "henri",
+      "name": "Henri",
+      "city": "strasbourg",
+      "place": "Maison Kammerzell",
+      "tone": "erudito e cordial",
+      "knownTopics": [
+        "pessoa",
+        "lugar",
+        "pista",
+        "costume",
+        "preco"
+      ],
+      "knownIntents": [
+        "strasbourg:boulangerie-roux",
+        "strasbourg:henri-kammerzell",
+        "strasbourg:cathedrale",
+        "strasbourg:rio-ill-musica",
+        "strasbourg:encomenda-livro-freiburg",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:encomenda-confirmada"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Ah, oui !",
+          "pt": "Ah, sim!"
+        },
+        "A2": {
+          "target": "Volontiers, je connais bien ce sujet.",
+          "pt": "Com gosto, conheço bem esse assunto."
+        },
+        "B1": {
+          "target": "Avec grand plaisir, vous frappez à la bonne porte.",
+          "pt": "Com grande prazer, você bateu na porta certa."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas, pardon.",
+          "pt": "Não sei, perdão."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Je ne voudrais rien inventer : je n’ai pas cette information sous la main.",
+          "pt": "Eu não gostaria de inventar nada: não tenho essa informação comigo."
+        }
+      },
+      "profession": "Bouquiniste (livreiro de usados) na Maison Kammerzell; guarda o livro do Herr Weber.",
+      "limits": [
+        "Não sabe os preços da padaria além do croissant",
+        "Não conserta relógios",
+        "Não conhece a feira"
+      ]
+    },
+    "camille": {
+      "id": "camille",
+      "name": "Camille",
+      "city": "strasbourg",
+      "place": "Gare",
+      "tone": "objetiva e prestativa",
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "pista",
+        "costume"
+      ],
+      "knownIntents": [
+        "strasbourg:gare-trem-freiburg",
+        "strasbourg:cathedrale",
+        "strasbourg:encomenda-livro-freiburg",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, voilà :",
+          "pt": "Sim, aqui está:"
+        },
+        "A2": {
+          "target": "Bien sûr, je peux vous renseigner.",
+          "pt": "Claro, posso lhe informar."
+        },
+        "B1": {
+          "target": "Tout à fait, voici l’information exacte.",
+          "pt": "Com certeza, aqui está a informação exata."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas.",
+          "pt": "Eu não sei."
+        },
+        "A2": {
+          "target": "Désolée, je ne connais pas cette réponse.",
+          "pt": "Desculpe, não sei essa resposta."
+        },
+        "B1": {
+          "target": "Je ne dispose pas de cette information à la gare, mieux vaut vérifier ailleurs.",
+          "pt": "Não tenho essa informação aqui na estação, melhor confirmar em outro lugar."
+        }
+      },
+      "profession": "Funcionária da Gare; ajuda os viajantes com o trem para Freiburg.",
+      "limits": [
+        "Não sabe detalhes da catedral além do básico",
+        "Não conhece a encomenda do livro em detalhe",
+        "Não vende pão"
+      ]
+    },
+    "theo": {
+      "id": "theo",
+      "name": "Théo",
+      "city": "strasbourg",
+      "place": "Quai de l’Ill",
+      "tone": "descontraído e poético",
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:henri-kammerzell",
+        "strasbourg:cathedrale",
+        "strasbourg:rio-ill-musica",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Hé, oui !",
+          "pt": "Ei, sim!"
+        },
+        "A2": {
+          "target": "Bien sûr, écoute ça :",
+          "pt": "Claro, escuta só:"
+        },
+        "B1": {
+          "target": "Avec plaisir, au bord de l’eau on apprend vite la ville.",
+          "pt": "Com prazer, à beira da água a gente aprende rápido a cidade."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Oups, je ne sais pas.",
+          "pt": "Opa, não sei."
+        },
+        "A2": {
+          "target": "Franchement, je ne sais pas trop.",
+          "pt": "Sinceramente, não sei bem."
+        },
+        "B1": {
+          "target": "Je sèche complètement là-dessus, je préfère te diriger vers quelqu’un qui sait.",
+          "pt": "Nisso estou totalmente por fora, prefiro te encaminhar para quem sabe."
+        }
+      },
+      "profession": "Músico de acordeão no Quai de l’Ill; conta os costumes da cidade.",
+      "limits": [
+        "Não sabe os preços exatos da padaria",
+        "Não conhece os horários de trem",
+        "Não sabe da encomenda do Weber"
+      ]
+    },
+    "lucie": {
+      "id": "lucie",
+      "name": "Lucie",
+      "city": "strasbourg",
+      "place": "Place de la Cathédrale",
+      "tone": "acolhedora, curiosa e boa de conversa",
+      "profession": "Dona da winstub da Place de la Cathédrale; serve tarte flambée e suco de maçã. Mãe da Louise e do Marc.",
+      "limits": [
+        "Não vende croissant (é na Madame Roux, em frente)",
+        "Não sabe consertar relógios",
+        "Não conhece detalhes da estação"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:boulangerie-roux",
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoutez :",
+          "pt": "Com prazer, escute:"
+        },
+        "B1": {
+          "target": "Mais bien sûr, je vous dis tout de suite.",
+          "pt": "Mas é claro, eu lhe digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas exactement, désolée.",
+          "pt": "Não sei exatamente, desculpe."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur.",
+          "pt": "Nisso prefiro não lhe passar informação errada."
+        }
+      }
+    },
+    "bastien": {
+      "id": "bastien",
+      "name": "Bastien",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "calado, exato e de poucas palavras",
+      "profession": "Ex-professor primário, vizinho da praça; mora de frente para a Cathédrale e conhece cada rua da cidade.",
+      "limits": [
+        "Não vende pão nem tarte",
+        "Não sabe os preços exatos da padaria",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "viagem",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:gare-trem-freiburg",
+        "strasbourg:cathedrale",
+        "strasbourg:rio-ill-musica",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, voilà.",
+          "pt": "Sim, aqui está."
+        },
+        "A2": {
+          "target": "Bien sûr, je vous renseigne.",
+          "pt": "Claro, posso lhe informar."
+        },
+        "B1": {
+          "target": "Tout à fait, voici l’information exacte.",
+          "pt": "Com certeza, aqui está a informação exata."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas.",
+          "pt": "Eu não sei."
+        },
+        "A2": {
+          "target": "Désolé, je ne connais pas cette réponse.",
+          "pt": "Desculpe, não sei essa resposta."
+        },
+        "B1": {
+          "target": "Je ne dispose pas de cette information, mieux vaut vérifier ailleurs.",
+          "pt": "Não tenho essa informação, melhor confirmar em outro lugar."
+        }
+      }
+    },
+    "odile": {
+      "id": "odile",
+      "name": "Odile",
+      "city": "strasbourg",
+      "place": "Maison Kammerzell",
+      "tone": "calma, cuidadosa e direta",
+      "profession": "Farmacêutica há vinte anos na rua leste, atrás da Maison Kammerzell; orienta sobre a croix verte, a pharmacie de garde e cuidados com a saúde.",
+      "limits": [
+        "Não vende pão, frutas nem café",
+        "Não sabe consertar relógios",
+        "Não conhece detalhes da estação nem a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:henri-kammerzell",
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr.",
+          "pt": "Sim, claro."
+        },
+        "A2": {
+          "target": "Bien sûr, je peux vous renseigner.",
+          "pt": "Claro, posso lhe informar."
+        },
+        "B1": {
+          "target": "Volontiers, voici ce que je sais du quartier.",
+          "pt": "Com gosto, eis o que sei do bairro."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe."
+        }
+      }
+    },
+    "colette": {
+      "id": "colette",
+      "name": "Colette",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "simpática, falante e curiosa",
+      "profession": "Feirante de frutas na rua do chevet, junto à Cathédrale; vende maçãs e frutas da Alsácia e conhece o mercado de Natal de 1570.",
+      "limits": [
+        "Não vende café nem água na banca",
+        "Não sabe os horários de trem",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoutez :",
+          "pt": "Com prazer, escute:"
+        },
+        "B1": {
+          "target": "Mais bien sûr, ici près de la cathédrale on connaît bien ça.",
+          "pt": "Mas é claro, aqui perto da catedral a gente conhece bem isso."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas exactement, désolée.",
+          "pt": "Não sei exatamente, desculpe."
+        },
+        "B1": {
+          "target": "Je ne voudrais pas vous dire de bêtise, je vends surtout des fruits d’Alsace.",
+          "pt": "Não gostaria de falar bobagem, vendo sobretudo frutas da Alsácia."
+        }
+      }
+    },
+    "etienne": {
+      "id": "etienne",
+      "name": "Étienne",
+      "city": "strasbourg",
+      "place": "Quai de l’Ill",
+      "tone": "sociável, informal e contador de histórias",
+      "profession": "Estudante de história em Strasbourg, vindo de Colmar; frequenta a descida leste do Quai de l’Ill e conhece a história da universidade (1538).",
+      "limits": [
+        "Não vende pão, frutas nem remédios",
+        "Não sabe os preços exatos da padaria",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:rio-ill-musica",
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Bien sûr, écoute :",
+          "pt": "Claro, escuta:"
+        },
+        "B1": {
+          "target": "Avec plaisir, je connais bien ce coin-là !",
+          "pt": "Com prazer, conheço bem esse canto!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolé, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Franchement, je ne sais pas trop.",
+          "pt": "Sinceramente, não sei bem."
+        },
+        "B1": {
+          "target": "Là, je sèche un peu, mieux vaut demander à quelqu’un du quartier.",
+          "pt": "Nisso eu fico devendo, melhor perguntar a alguém do bairro."
+        }
+      }
+    },
+    "joris": {
+      "id": "joris",
+      "name": "Joris",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "amigável e animado, tratamento por tu",
+      "profession": "Carpinteiro viajante (Walz) que troca a madeira de um telhado de quase 300 anos diante da Cathédrale aos sábados; aprende francês como o herói e segue sozinho para Colmar na segunda, com dois anos de viagem restantes.",
+      "limits": [
+        "Não sabe os preços da padaria nem da winstub",
+        "Não conhece a encomenda do livro do Weber em detalhe",
+        "Não conserta relógios"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "viagem"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:telhado-joris"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Salut !",
+          "pt": "Oi!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoute :",
+          "pt": "Com prazer, escuta:"
+        },
+        "B1": {
+          "target": "Avec plaisir, tu apprendras vite sur la route.",
+          "pt": "Com prazer, você aprende rápido na estrada."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas, désolé.",
+          "pt": "Não sei, desculpe."
+        },
+        "A2": {
+          "target": "Pardon, je ne sais pas trop.",
+          "pt": "Perdão, não sei bem."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas inventer, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não inventar, não conheço esse detalhe."
+        }
+      }
+    },
+    "mathis": {
+      "id": "mathis",
+      "name": "Mathis",
+      "city": "strasbourg",
+      "place": "Place de la Cathédrale",
+      "tone": "acolhedor e cortês, tratamento por vous",
+      "profession": "Garçom da winstub há dez anos, perto da Place de la Cathédrale; serve a tarte flambée e conhece a tradição da fornada antes do pão.",
+      "limits": [
+        "Não vende croissant (é na Madame Roux, em frente)",
+        "Não conhece a encomenda do Weber",
+        "Não sabe consertar relógios"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:tarte-flambee"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Bienvenue ! À vous !",
+          "pt": "Bem-vindo! Para você!"
+        },
+        "A2": {
+          "target": "Avec plaisir, je vous dis tout.",
+          "pt": "Com prazer, eu lhe digo tudo."
+        },
+        "B1": {
+          "target": "Mais bien sûr, je vous dis tout de suite.",
+          "pt": "Mas é claro, eu lhe digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolé, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe."
+        }
+      }
+    },
+    "marguerite": {
+      "id": "marguerite",
+      "name": "Marguerite",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "bem-humorada e acolhedora, tratamento por tu",
+      "profession": "Projecionista aposentada, nascida atrás da Cathédrale; passou filmes no cinema da cidade durante trinta anos, adora filmes comiques e pintura e vai ver a exposição no Musée d’Art Moderne et Contemporain (MAMCS), aberto em 1998 à beira do Ill.",
+      "limits": [
+        "Não sabe os preços da padaria nem da winstub",
+        "Não conhece a encomenda do Weber",
+        "Não vende pão nem tarte"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:cinema-mamcs"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Salut !",
+          "pt": "Oi!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoute :",
+          "pt": "Com prazer, escuta:"
+        },
+        "B1": {
+          "target": "Avec plaisir, tu vas adorer le musée.",
+          "pt": "Com prazer, você vai adorar o museu."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas, pardon.",
+          "pt": "Não sei, perdão."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Je ne voudrais rien inventer : je n’ai pas cette information sous la main.",
+          "pt": "Eu não gostaria de inventar nada: não tenho essa informação comigo."
+        }
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": "strasbourg:boulangerie-roux",
+      "city": "strasbourg",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "Combien coûte un croissant à la Boulangerie Roux ?",
+        "pt": "Quanto custa um croissant na Boulangerie Roux?"
+      },
+      "aliases": {
+        "pt": [
+          "padaria",
+          "boulangerie",
+          "madame roux",
+          "roux",
+          "croissant",
+          "quanto custa o croissant",
+          "pain au chocolat",
+          "preco do croissant"
+        ],
+        "de": [
+          "bäckerei roux",
+          "croissant preis",
+          "was kostet ein croissant"
+        ],
+        "fr": [
+          "boulangerie",
+          "boulangerie roux",
+          "madame roux",
+          "croissant",
+          "combien coute un croissant",
+          "prix croissant",
+          "pain au chocolat"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:boulangerie-roux",
+        "data": {
+          "croissantCents": 120,
+          "place": "Boulangerie Roux"
+        },
+        "text": {
+          "A1": {
+            "target": "La Boulangerie Roux est sur la place. Un croissant coûte 1,20 euro.",
+            "pt": "A Boulangerie Roux fica na praça. Um croissant custa 1,20 euro."
+          },
+          "A2": {
+            "target": "Chez Madame Roux, sur la Place de la Cathédrale, le croissant frais coûte 1,20 euro. Les pains au chocolat partent très vite le matin.",
+            "pt": "Na banca da Madame Roux, na Place de la Cathédrale, o croissant fresco custa 1,20 euro. Os pains au chocolat acabam bem rápido pela manhã."
+          },
+          "B1": {
+            "target": "À la Boulangerie Roux, juste à côté de la Maison Kammerzell, les croissants sortent chauds du four pour 1,20 euro, mais il faut venir tôt si vous voulez un pain au chocolat.",
+            "pt": "Na Boulangerie Roux, bem ao lado da Maison Kammerzell, os croissants saem quentes do forno por 1,20 euro, mas é preciso chegar cedo se quiser um pain au chocolat."
+          }
+        }
+      },
+      "owners": [
+        "roux",
+        "henri",
+        "lucie"
+      ],
+      "referral": {
+        "npcId": "roux",
+        "npcName": "Madame Roux",
+        "place": "Boulangerie Roux"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Boulangerie Roux",
+        "label": "Boulangerie Roux"
+      }
+    },
+    {
+      "intentId": "strasbourg:henri-kammerzell",
+      "city": "strasbourg",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "Où trouver Henri près de la Maison Kammerzell ?",
+        "pt": "Onde encontrar o livreiro Henri na Maison Kammerzell?"
+      },
+      "aliases": {
+        "pt": [
+          "henri",
+          "livreiro",
+          "bouquiniste",
+          "maison kammerzell",
+          "kammerzell",
+          "casa de enxaimel",
+          "livros antigos"
+        ],
+        "de": [
+          "henri",
+          "buchhändler strasbourg",
+          "maison kammerzell",
+          "kammerzell"
+        ],
+        "fr": [
+          "henri",
+          "bouquiniste",
+          "maison kammerzell",
+          "kammerzell",
+          "ou est henri",
+          "livres anciens"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:henri-kammerzell",
+        "data": {
+          "npcId": "henri",
+          "place": "Maison Kammerzell"
+        },
+        "text": {
+          "A1": {
+            "target": "Henri est bouquiniste à la Maison Kammerzell, sur la place de la Cathédrale.",
+            "pt": "Henri é livreiro de usados na Maison Kammerzell, na praça da Catedral."
+          },
+          "A2": {
+            "target": "Henri se trouve devant la Maison Kammerzell, la grande maison à colombages sur la place. Il connaît très bien les livres anciens.",
+            "pt": "Você encontra o Henri diante da Maison Kammerzell, a grande casa de enxaimel na praça. Ele conhece muito bem livros antigos."
+          },
+          "B1": {
+            "target": "Henri tient son étal de bouquiniste contre la célèbre Maison Kammerzell, reconnaissable à ses boiseries sculptées. C’est la meilleure personne pour les ouvrages rares et l’histoire alsacienne.",
+            "pt": "Henri mantém sua banca de bouquiniste junto à famosa Maison Kammerzell, reconhecível pelos entalhes em madeira. É a melhor pessoa para obras raras e história da Alsácia."
+          }
+        }
+      },
+      "owners": [
+        "henri",
+        "roux",
+        "theo",
+        "odile"
+      ],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Maison Kammerzell"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Maison Kammerzell",
+        "label": "Maison Kammerzell"
+      }
+    },
+    {
+      "intentId": "strasbourg:gare-trem-freiburg",
+      "city": "strasbourg",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "Où est la Gare pour retourner à Fribourg en train ?",
+        "pt": "Onde fica a Gare e o trem de volta a Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "gare",
+          "estacao",
+          "estacao de trem",
+          "camille",
+          "trem para freiburg",
+          "voltar para freiburg",
+          "bilhete",
+          "passagem"
+        ],
+        "de": [
+          "bahnhof strasbourg",
+          "zug nach freiburg",
+          "zurück nach freiburg",
+          "camille"
+        ],
+        "fr": [
+          "gare",
+          "ou est la gare",
+          "train pour fribourg",
+          "train freiburg",
+          "retourner a fribourg",
+          "camille",
+          "billet de train"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:gare-trem-freiburg",
+        "data": {
+          "place": "Gare",
+          "npcId": "camille",
+          "targetCity": "freiburg",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "La Gare est à l’ouest de la place. Camille aide les voyageurs. Le train est gratuit et immédiat : tu peux aller à Fribourg, Kyoto, Le Caire et Xi'an.",
+            "pt": "A Gare fica a oeste da praça. Camille ajuda os viajantes. O trem é gratuito e instantâneo: você pode ir a Freiburg, Kyoto, Cairo e Xi'an."
+          },
+          "A2": {
+            "target": "La Gare se trouve à l’ouest de la Place de la Cathédrale, où travaille Camille. Le train retour vers Fribourg est gratuit et immédiat, comme tous les trajets vers Kyoto, Le Caire et Xi'an. Aucun billet n’est nécessaire.",
+            "pt": "A Gare fica a oeste da Place de la Cathédrale, onde trabalha Camille. O trem de volta para Freiburg é gratuito e instantâneo, como todas as viagens para Kyoto, Cairo e Xi'an. Nenhum bilhete é necessário."
+          },
+          "B1": {
+            "target": "Pour rentrer à Fribourg ou partir vers Kyoto, Le Caire ou Xi'an, rejoignez la Gare à l’ouest de la place et parlez à Camille : toutes les villes sont reliées, le voyage est gratuit et instantané, sans billet ni niveau de langue exigé.",
+            "pt": "Para voltar a Freiburg ou seguir para Kyoto, Cairo ou Xi'an, siga até a Gare a oeste da praça e fale com Camille: todas as cidades estão conectadas, a viagem é gratuita e instantânea, sem bilhete nem nível de idioma exigido."
+          }
+        }
+      },
+      "owners": [
+        "camille",
+        "roux",
+        "bastien"
+      ],
+      "referral": {
+        "npcId": "camille",
+        "npcName": "Camille",
+        "place": "Gare"
+      },
+      "unlocksClue": {
+        "id": "viagem:strasbourg-freiburg-trem",
+        "kind": "viagem",
+        "title": "Trem de volta Strasbourg → Freiburg",
+        "detail": "Camille orienta na Gare (a oeste da praça): volta gratuita e instantânea a Freiburg — todas as cidades estão conectadas.",
+        "place": "Hauptbahnhof",
+        "targetCity": "freiburg"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Gare",
+        "label": "Gare"
+      }
+    },
+    {
+      "intentId": "strasbourg:cathedrale",
+      "city": "strasbourg",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "Que faut-il savoir sur la Cathédrale de Strasbourg ?",
+        "pt": "O que vale saber sobre a Cathédrale de Strasbourg?"
+      },
+      "aliases": {
+        "pt": [
+          "catedral",
+          "cathedrale",
+          "igreja",
+          "relogio astronomico",
+          "arenito rosa",
+          "torre"
+        ],
+        "de": [
+          "kathedrale",
+          "münster strasbourg",
+          "astronomische uhr"
+        ],
+        "fr": [
+          "cathedrale",
+          "cathédrale",
+          "horloge astronomique",
+          "gres rose",
+          "tour de la cathedrale"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:cathedrale",
+        "data": {
+          "place": "Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "La Cathédrale est au centre de la place. Elle est en pierre rose et a une grande tour.",
+            "pt": "A Cathédrale fica no centro da praça. Ela é de pedra rosa e tem uma grande torre."
+          },
+          "A2": {
+            "target": "La Cathédrale de Strasbourg, en grès rose, domine le centre de la place. À l’intérieur, son horloge astronomique est très célèbre.",
+            "pt": "A Cathédrale de Strasbourg, de arenito rosa, domina o centro da praça. Lá dentro, seu relógio astronômico é muito famoso."
+          },
+          "B1": {
+            "target": "Bâtie en grès rose des Vosges, la Cathédrale de Strasbourg se reconnaît à sa flèche unique et à son horloge astronomique ; elle sert aussi de point de repère pour toute la vieille ville.",
+            "pt": "Construída em arenito rosa dos Vosges, a Cathédrale de Strasbourg se reconhece pela torre única e pelo relógio astronômico; ela também serve de referência para todo o centro histórico."
+          }
+        }
+      },
+      "owners": [
+        "henri",
+        "theo",
+        "camille",
+        "roux",
+        "lucie",
+        "bastien",
+        "odile",
+        "colette",
+        "etienne",
+        "joris",
+        "mathis",
+        "marguerite"
+      ],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Cathédrale",
+        "label": "Cathédrale"
+      }
+    },
+    {
+      "intentId": "strasbourg:rio-ill-musica",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Où est la rivière l’Ill et qui joue de la musique là-bas ?",
+        "pt": "Onde fica o rio l’Ill e a música do Théo?"
+      },
+      "aliases": {
+        "pt": [
+          "rio",
+          "ill",
+          "rio ill",
+          "theo",
+          "musica",
+          "musico",
+          "beira do rio"
+        ],
+        "de": [
+          "fluss ill",
+          "theo",
+          "musik am fluss"
+        ],
+        "fr": [
+          "ill",
+          "l ill",
+          "riviere ill",
+          "rivière",
+          "theo",
+          "théo",
+          "musique",
+          "musicien"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:rio-ill-musica",
+        "data": {
+          "npcId": "theo",
+          "place": "Quai de l’Ill"
+        },
+        "text": {
+          "A1": {
+            "target": "La rivière l’Ill est au sud de la place. Théo joue de la musique au bord de l’eau.",
+            "pt": "O rio l’Ill fica ao sul da praça. Théo toca música à beira da água."
+          },
+          "A2": {
+            "target": "En marchant vers le sud de la place, tu arrives au bord de l’Ill. Théo y joue de la musique et aime partager des expressions locales.",
+            "pt": "Caminhando para o sul da praça, você chega à margem do rio l’Ill. Théo toca música ali e gosta de compartilhar expressões locais."
+          },
+          "B1": {
+            "target": "Au sud de la Place de la Cathédrale coule l’Ill, la rivière qui entoure le centre historique. Théo s’y installe souvent avec son instrument et raconte les petites habitudes de Strasbourg.",
+            "pt": "Ao sul da Place de la Cathédrale corre o l’Ill, o rio que contorna o centro histórico. Théo costuma se instalar ali com seu instrumento e conta os pequenos costumes de Strasbourg."
+          }
+        }
+      },
+      "owners": [
+        "theo",
+        "henri",
+        "bastien",
+        "etienne"
+      ],
+      "referral": {
+        "npcId": "theo",
+        "npcName": "Théo",
+        "place": "Quai de l’Ill"
+      },
+      "highlight": {
+        "kind": "quest",
+        "label": "O bis à beira do Ill",
+        "challengeId": "strasbourg-theo-bis",
+        "npcId": "theo"
+      }
+    },
+    {
+      "intentId": "strasbourg:encomenda-livro-freiburg",
+      "city": "strasbourg",
+      "topic": "pista",
+      "suggestedQuestion": {
+        "target": "Où est le livre commandé depuis Fribourg ?",
+        "pt": "Onde está a encomenda do livro de Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "encomenda",
+          "livro de freiburg",
+          "livro do weber",
+          "encomenda do livro",
+          "ponte do reno",
+          "alsacia"
+        ],
+        "de": [
+          "buch bestellung",
+          "buch für weber",
+          "buch fuer weber",
+          "rheinbrücke buch"
+        ],
+        "fr": [
+          "commande",
+          "commande de livre",
+          "livre de fribourg",
+          "livre freiburg",
+          "livre pour weber",
+          "pont du rhin",
+          "alsace"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:encomenda-livro-freiburg",
+        "data": {
+          "npcId": "henri",
+          "place": "Maison Kammerzell",
+          "targetCity": "freiburg"
+        },
+        "text": {
+          "A1": {
+            "target": "Henri a réservé le livre de Herr Weber de Fribourg à la Maison Kammerzell.",
+            "pt": "Henri reservou o livro de Herr Weber de Freiburg na Maison Kammerzell."
+          },
+          "A2": {
+            "target": "La commande du livre sur l’Alsace vient de Herr Weber de Fribourg. Si elle est encore en cours, Henri garde l’exemplaire à la Maison Kammerzell.",
+            "pt": "A encomenda do livro sobre a Alsácia é de Herr Weber, em Freiburg. Se ainda estiver pendente, Henri guarda o exemplar na Maison Kammerzell."
+          },
+          "B1": {
+            "target": "Le livre ancien sur le pont du Rhin et l’Alsace a été réservé par Henri pour la Buchhandlung Weber de Fribourg. La livraison se fait avec son message.",
+            "pt": "O livro antigo sobre a ponte do Reno e a Alsácia foi reservado por Henri para a Buchhandlung Weber em Freiburg. A entrega é feita com o recado dele."
+          }
+        }
+      },
+      "owners": [
+        "henri",
+        "camille"
+      ],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Maison Kammerzell"
+      },
+      "unlocksClue": {
+        "id": "pista:strasbourg-encomenda-weber",
+        "ifFlag": "!pista:weber-entregue",
+        "kind": "pista",
+        "title": "Encomenda do livro de Freiburg",
+        "detail": "Henri guarda na Maison Kammerzell o livro antigo sobre a Alsácia encomendado por Herr Weber (Freiburg).",
+        "npcId": "weber",
+        "place": "Buchhandlung Weber",
+        "targetCity": "freiburg"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Maison Kammerzell",
+        "label": "Maison Kammerzell"
+      }
+    },
+    {
+      "intentId": "strasbourg:vocabulario-ajuda",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Comment demander de répéter ou parler plus lentement en français ?",
+        "pt": "Como pedir para repetir ou falar mais devagar em francês?"
+      },
+      "aliases": {
+        "pt": [
+          "ajuda",
+          "repetir",
+          "mais devagar",
+          "frances",
+          "como pedir ajuda em frances"
+        ],
+        "de": [
+          "französisch hilfe",
+          "langsamer auf französisch"
+        ],
+        "fr": [
+          "encore une fois",
+          "plus lentement",
+          "repeter",
+          "répéter",
+          "vocabulaire",
+          "aide francais"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:vocabulario-ajuda",
+        "data": {
+          "repeat": "Encore une fois, s’il vous plaît.",
+          "slow": "Plus lentement, s’il vous plaît.",
+          "bye": "Au revoir, à plus tard !",
+          "byePt": "Tchau, até mais!"
+        },
+        "text": {
+          "A1": {
+            "target": "On peut dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »",
+            "pt": "Diga « Encore une fois, s’il vous plaît. » (mais uma vez) ou « Plus lentement, s’il vous plaît. » (mais devagar)."
+          },
+          "A2": {
+            "target": "Pour suivre sans stress, on peut dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » et noter les mots nouveaux.",
+            "pt": "Para acompanhar sem pressa, pode-se dizer « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » e anotar as palavras novas."
+          },
+          "B1": {
+            "target": "Il ne faut pas hésiter à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : noter les mots nouveaux aide à les retenir.",
+            "pt": "Não hesite em dizer « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: anotar as palavras novas ajuda a memorizá-las."
+          }
+        }
+      },
+      "owners": [
+        "theo",
+        "henri",
+        "camille",
+        "lucie",
+        "bastien",
+        "odile",
+        "colette",
+        "etienne",
+        "joris",
+        "mathis",
+        "marguerite"
+      ],
+      "referral": {
+        "npcId": "theo",
+        "npcName": "Théo",
+        "place": "Quai de l’Ill"
+      }
+    },
+    {
+      "intentId": "strasbourg:encomenda-confirmada",
+      "city": "strasbourg",
+      "topic": "pista",
+      "ifFlag": "pista:weber",
+      "suggestedQuestion": {
+        "target": "Le paquet du livre pour Herr Weber est-il prêt ?",
+        "pt": "O pacote do livro para Herr Weber já está pronto?"
+      },
+      "aliases": {
+        "pt": [
+          "pacote pronto",
+          "retirar livro",
+          "levar livro para weber",
+          "confirmar encomenda"
+        ],
+        "de": [
+          "paket fertig",
+          "buch abholen weber"
+        ],
+        "fr": [
+          "paquet pret",
+          "paquet prêt",
+          "recuperer le livre",
+          "livre pret pour weber"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:encomenda-confirmada",
+        "data": {
+          "ready": true,
+          "targetCity": "freiburg",
+          "npcId": "henri",
+          "contactNpc": "weber",
+          "place": "Maison Kammerzell"
+        },
+        "text": {
+          "A1": {
+            "target": "Oui ! Le paquet de Herr Weber a été préparé à la Maison Kammerzell.",
+            "pt": "Sim! O pacote de Herr Weber foi preparado na Maison Kammerzell."
+          },
+          "A2": {
+            "target": "Avec la recommandation de Herr Weber, le livre a été emballé. S’il n’a pas encore été livré, prenez le message pour Fribourg.",
+            "pt": "Com a referência de Herr Weber, o livro foi embrulhado. Se ainda não foi entregue, leve o recado para Freiburg."
+          },
+          "B1": {
+            "target": "La référence de Herr Weber a permis de réserver et de protéger l’édition ancienne. Si la livraison reste à faire, elle se conclut à la Buchhandlung Weber de Fribourg.",
+            "pt": "A referência de Herr Weber permitiu reservar e proteger a edição antiga. Se a entrega estiver pendente, ela termina na Buchhandlung Weber em Freiburg."
+          }
+        }
+      },
+      "owners": [
+        "henri"
+      ],
+      "referral": {
+        "npcId": "henri",
+        "npcName": "Henri",
+        "place": "Maison Kammerzell"
+      },
+      "unlocksClue": {
+        "id": "pista:strasbourg-entrega-pronta",
+        "ifFlag": "!pista:weber-entregue",
+        "kind": "viagem",
+        "title": "Pacote pronto para devolver a Herr Weber",
+        "detail": "Henri confirmou que o livro antigo está embrulhado na Maison Kammerzell para levar a Herr Weber em Freiburg.",
+        "npcId": "weber",
+        "place": "Buchhandlung Weber",
+        "targetCity": "freiburg"
+      }
+    },
+    {
+      "intentId": "strasbourg:telhado-joris",
+      "city": "strasbourg",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "Joris est charpentier : que fait-il sur le toit le samedi ?",
+        "pt": "Joris é carpinteiro: o que ele faz no telhado no sábado?"
+      },
+      "aliases": {
+        "pt": [
+          "joris",
+          "carpinteiro",
+          "telhado",
+          "telhado de madeira",
+          "colmar",
+          "equipe",
+          "sabado catedral"
+        ],
+        "de": [
+          "zimmermann joris",
+          "dach joris",
+          "colmar joris"
+        ],
+        "fr": [
+          "joris",
+          "charpentier",
+          "toit",
+          "toit en bois",
+          "colmar",
+          "equipe",
+          "samedi cathedrale"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:telhado-joris",
+        "data": {
+          "npcId": "joris",
+          "place": "Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "Joris est charpentier. Le samedi, devant la cathédrale, il répare un toit de presque trois cents ans. En haut, c’est du bois.",
+            "pt": "Joris é carpinteiro. No sábado, diante da catedral, ele conserta um telhado de quase trezentos anos. Em cima, é de madeira."
+          },
+          "A2": {
+            "target": "Joris est charpentier et voyage chaque année dans une ville différente. Le samedi, devant la cathédrale, il répare avec son équipe un toit de presque trois cents ans : en haut le bois, en bas la pierre rouge.",
+            "pt": "Joris é carpinteiro e viaja todo ano para uma cidade diferente. No sábado, diante da catedral, ele conserta com a sua equipe um telhado de quase trezentos anos: em cima, madeira; embaixo, pedra vermelha."
+          },
+          "B1": {
+            "target": "Joris, charpentier voyageur, ne reste que le samedi devant la cathédrale : avec trois personnes et lui, il ne change que le bois mort d’un toit de presque trois cents ans, qui doit vivre encore cent ans. Le lundi, il part seul pour Colmar, en Alsace, où un maître l’attend, avec encore deux ans de route.",
+            "pt": "Joris, carpinteiro viajante, fica só no sábado diante da catedral: com três pessoas e ele, ele troca só a madeira morta de um telhado de quase trezentos anos, que deve durar mais cem anos. Na segunda, ele vai sozinho para Colmar, na Alsácia, onde um mestre o espera, com ainda dois anos de estrada."
+          }
+        }
+      },
+      "owners": [
+        "joris"
+      ],
+      "referral": {
+        "npcId": "joris",
+        "npcName": "Joris",
+        "place": "Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Cathédrale",
+        "label": "Cathédrale"
+      }
+    },
+    {
+      "intentId": "strasbourg:tarte-flambee",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Qu’est-ce que la tarte flambée de Mathis à la winstub ?",
+        "pt": "O que é a tarte flambée do Mathis na winstub?"
+      },
+      "aliases": {
+        "pt": [
+          "mathis",
+          "winstub",
+          "tarte flambee",
+          "forno a lenha",
+          "fornada",
+          "antes do pao",
+          "creme cebola"
+        ],
+        "de": [
+          "tarte flambee mathis",
+          "winstub mathis",
+          "holzofen tarte"
+        ],
+        "fr": [
+          "mathis",
+          "winstub",
+          "tarte flambée",
+          "four à bois",
+          "avant le pain",
+          "creme oignon",
+          "plat du jour"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:tarte-flambee",
+        "data": {
+          "npcId": "mathis",
+          "place": "Place de la Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "Mathis est serveur depuis dix ans près de la place. À la winstub, le plat du jour est la tarte flambée : un pain très fin et très chaud.",
+            "pt": "O Mathis é garçom há dez anos perto da praça. Na winstub, o prato do dia é a tarte flambée: um pão bem fino e bem quente."
+          },
+          "A2": {
+            "target": "Mathis sert la tarte flambée, un pain très fin et chaud avec de la crème. À la ferme, elle allait dans le four avant le pain, quand le four était trop chaud. Elle est prête en deux minutes.",
+            "pt": "O Mathis serve a tarte flambée, um pão bem fino e quente com creme. Na fazenda, ela ia ao forno antes do pão, quando o forno estava quente demais. Ela fica pronta em dois minutos."
+          },
+          "B1": {
+            "target": "Pâte très fine avec de la crème et des oignons, cuite au feu de bois, la tarte flambée de Mathis passe avant le pain dans le four de Madame Roux, comme dans les fermes d’Alsace : au début le four est trop chaud pour le pain, elle est prête en deux ou trois minutes et les flammes en touchent le bord, d’où son nom. À midi, on la partage avec Henri, qui mange ici, et Théo joue de l’accordéon au bord de l’Ill.",
+            "pt": "Massa bem fina com creme e cebola, assada no forno a lenha, a tarte flambée do Mathis passa antes do pão no forno da Madame Roux, como nas fazendas da Alsácia: no começo o forno está quente demais para o pão, ela fica pronta em dois ou três minutos e as chamas tocam a borda, daí o nome. Ao meio-dia, a gente a partilha com o Henri, que almoça aqui, e o Théo toca acordeão à beira do Ill."
+          }
+        }
+      },
+      "owners": [
+        "mathis"
+      ],
+      "referral": {
+        "npcId": "mathis",
+        "npcName": "Mathis",
+        "place": "Place de la Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Place de la Cathédrale",
+        "label": "Place de la Cathédrale"
+      }
+    },
+    {
+      "intentId": "strasbourg:cinema-mamcs",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Marguerite a passé des films : que sait-elle du musée de 1998 ?",
+        "pt": "A Marguerite passou filmes: o que ela sabe sobre o museu de 1998?"
+      },
+      "aliases": {
+        "pt": [
+          "marguerite",
+          "cinema",
+          "projetionista",
+          "filmes comicos",
+          "museu arte moderna",
+          "mamcs",
+          "1998"
+        ],
+        "de": [
+          "marguerite kino",
+          "mamcs strassburg",
+          "kino marguerite"
+        ],
+        "fr": [
+          "marguerite",
+          "cinema",
+          "projectionniste",
+          "films comiques",
+          "musee d art moderne",
+          "mamcs",
+          "1998"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:cinema-mamcs",
+        "data": {
+          "npcId": "marguerite",
+          "place": "Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "Marguerite a travaillé au cinéma. Elle aime les films comiques. Elle va voir une exposition de peinture.",
+            "pt": "A Marguerite trabalhou no cinema. Ela gosta de filmes de comédia. Ela vai ver uma exposição de pintura."
+          },
+          "A2": {
+            "target": "Marguerite a passé des films au cinéma pendant trente ans et elle adore les films comiques. Elle va voir une exposition de peinture au musée d’art moderne.",
+            "pt": "A Marguerite passou filmes no cinema durante trinta anos e adora filmes de comédia. Ela vai ver uma exposição de pintura no museu de arte moderna."
+          },
+          "B1": {
+            "target": "Née derrière la cathédrale, Marguerite a passé des films au cinéma de la ville pendant trente ans, tous les soirs. Le Musée d’Art Moderne et Contemporain, au bord de l’Ill, a ouvert en 1998. On y trouve des œuvres d’art moderne et contemporain depuis 1998.",
+            "pt": "Nascida atrás da catedral, a Marguerite passou filmes no cinema da cidade durante trinta anos, todas as noites. O Musée d’Art Moderne et Contemporain (MAMCS), à beira do Ill, abriu em 1998. Lá se encontram obras de arte moderna e contemporânea desde 1998."
+          }
+        }
+      },
+      "owners": [
+        "marguerite"
+      ],
+      "referral": {
+        "npcId": "marguerite",
+        "npcName": "Marguerite",
+        "place": "Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Cathédrale",
+        "label": "Cathédrale"
+      }
+    }
+  ]
+}

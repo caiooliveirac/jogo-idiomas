@@ -71,10 +71,10 @@ const starter: Licao[] = [
     ['ler-cardapio-fast-food', 'l', 'Ler cardápio de lanchonete e ver o que tem', undefined, undefined, true],
     ['pedir-em-lanchonete', 'fe', 'Fazer pedido em lanchonete (comer aqui ou levar)', ['店内で', '持ち帰りで'], ['tennai de', 'mochikaeri de'], true],
     ['escolher-prato', 'fe', 'Dizer o que vai comer quando come com outras pessoas', ['〜にします'], ['~ ni shimasu']],
-    ['pedir-comida', 'fe', 'Pedir comida em restaurante e pedir prato ou copo', ['〜をください', '〜、おねがいします', 'おさら、ください'], ['~ o kudasai', '~, onegai shimasu', 'osara, kudasai'], true],
+    ['pedir-comida', 'fe', 'Pedir comida em restaurante e pedir prato ou copo', ['〜をください', '〜、おねがいします', 'おさら、ください', '〜、お願いします'], ['~ o kudasai', '~, onegai shimasu', 'osara, kudasai'], true],
     ['ler-letreiros-de-restaurante', 'l', 'Ler letreiros e entender que tipo de restaurante é', undefined, undefined, true],
   ], gram: [
-    ['onegaishimasu-kudasai', 'N、おねがいします / N、ください: pedir', ['おねがいします', 'ください'], ['onegai shimasu', 'kudasai']],
+    ['onegaishimasu-kudasai', 'N、おねがいします / N、ください: pedir', ['おねがいします', 'ください', 'お願いします'], ['onegai shimasu', 'kudasai']],
     ['ni-shimasu', 'N にします: escolher', ['にします'], ['ni shimasu']],
     ['contar-no-pedido', 'N、[número] ください: pedir quantidade (ひとつ、ふたつ…)', ['ひとつ', 'ふたつ', 'みっつ'], ['hitotsu', 'futatsu', 'mittsu']],
     ['arimasu-ka', 'N（は）ありますか: perguntar se tem', ['ありますか'], ['arimasu ka']],
@@ -425,7 +425,7 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['めいし', 'meishi', 'cartão de visita', 11, { fonte: 'jogo-kyoto', secao: 'haruto_oi' }],
   ['くぎ', 'kugi', 'prego', 12, { fonte: 'jogo-kyoto', secao: 'haruto_oficina' }],
   ['こうぼう', 'kōbō', 'oficina', 13, { fonte: 'jogo-kyoto', secao: 'haruto_oficina' }],
-  ['だんご', 'dango', 'bolinho de arroz', 14, { fonte: 'jogo-kyoto', secao: 'tanaka_oi' }],
+  ['だんご', 'dango', 'bolinho de arroz', 14, { fonte: 'jogo-kyoto', secao: 'tanaka_oi' }, { formas: ['団子'] }],
   ['大工', 'daiku', 'carpinteiro', 15, { fonte: 'jogo-kyoto', secao: 'haruto_oi' }],
   ['ドイツ語', 'doitsugo', 'alemão (língua)', 16, { fonte: 'jogo-kyoto', secao: 'haruto_oi' }],
   // Conversa livre (07/12): objetos e reações das fichas de Kyoto (src/content/conversa/kyoto.ts).
@@ -467,11 +467,24 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['バス停', 'basutei', 'ponto de ônibus', 148, { fonte: 'jogo-kyoto', secao: 'sato_michi' }, { formas: ['バスてい', 'ばすてい'] }],
   ['晴れ', 'hare', 'tempo ensolarado', 149, { fonte: 'jogo-kyoto', secao: 'yamada_shiki' }, { formas: ['はれ'] }],
   ['季節', 'kisetsu', 'estação do ano', 150, { fonte: 'jogo-kyoto', secao: 'yamada_shiki' }, { formas: ['きせつ'] }],
+  // #831: glosas para palavras dos fios aji e omiyage.
+  ['原材料', 'genzairyō', 'ingredientes do rótulo', 151, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 4' }, { formas: ['げんざいりょう'] }],
+  ['卵', 'tamago', 'ovo', 152, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 3' }, { formas: ['たまご'] }],
+  ['小麦', 'komugi', 'trigo', 153, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 4' }, { formas: ['こむぎ'] }],
+  ['お土産', 'omiyage', 'lembrança, presente de viagem', 154, { fonte: 'irodori-a2-1', secao: 'Lesson 17 · Can-do 2' }, { formas: ['おみやげ'] }],
+  // #888: glosas para palavras dos fios shigoto e genki.
+  ['電気', 'denki', 'eletricidade, luz elétrica', 155, { fonte: 'irodori-a2-1', secao: 'Lesson 13 · escrita' }, { formas: ['でんき'] }],
+  ['用事', 'yōji', 'compromisso, afazer', 156, { fonte: 'irodori-a2-1', secao: 'Lesson 14 · escrita' }, { formas: ['ようじ'] }],
+  ['熱', 'netsu', 'febre', 157, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · escrita' }, { formas: ['ねつ'] }],
+  ['薬', 'kusuri', 'remédio', 158, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · escrita' }, { formas: ['くすり'] }],
+  ['食後', 'shokugo', 'após as refeições', 159, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · Can-do 5' }, { formas: ['しょくご'] }],
+  ['扇風機', 'senpūki', 'ventilador', 161, { fonte: 'jogo-kyoto', secao: 'ren_shigoto' }, { formas: ['せんぷうき'] }],
+  ['一日三回', 'ichinichi sankai', 'três vezes ao dia', 160, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · Can-do 5' }, { formas: ['いちにちさんかい'] }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {
   lang: 'ja',
-  versao: 'ja-2026.12.4',
+  versao: 'ja-2026.12.5',
   cidade: 'kyoto',
   fontes: [
     { id: 'irodori-a1', obra: 'いろどり 生活の日本語 入門（A1） · Irodori: Japanese for Life in Japan, Starter (A1)', edicao: '第1版, 30/11/2020', editora: 'The Japan Foundation (Japanese-Language Institute, Urawa)', ano: 2020, url: 'https://www.irodori.jpf.go.jp/en/starter/pdf.html', papel: 'sequência principal A1: can-dos, gramática e kanji por lição (18 lições)' },

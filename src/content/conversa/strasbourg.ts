@@ -653,8 +653,8 @@ export const FICHAS_STRASBOURG: Record<string, Ficha> = {
 const fp = (secao: string) => ({ fonte: 'francais-pour-tous', secao })
 const jogo = (secao: string) => ({ fonte: 'jogo-strasbourg', secao })
 
-/** Percurso de francês em Strasbourg: A1 (7 unidades) segue Le français pour tous; A2 (3) + situações da cidade.
- *  Distribuído entre roux, lucie e bastien. Todo alvo casa por acharItens('fr', …) numa frase natural em francês. */
+/** Percurso de francês em Strasbourg: A1 (10 unidades) segue Le français pour tous; A2 (6) + situações da cidade.
+ *  Distribuído entre roux, lucie, bastien, odile, colette e etienne. Todo alvo casa por acharItens('fr', …) numa frase natural em francês. */
 export const UNIDADES_FR: Unidade[] = [
   { id: 'fr-a1-01', lang: 'fr', nivel: 'A1', ordem: 1, npc: 'roux', titulo: 'Bonjour !', objetivo: 'cumprimentar, agradecer e se despedir no balcão da padaria',
     can: ['fr.can.cumprimentar'], requer: [], alvos: ['fr.can.cumprimentar'],
@@ -706,6 +706,39 @@ export const UNIDADES_FR: Unidade[] = [
     oportunidades: ['a Madame Roux lembra o domingo passado, o pão e as tartes no forno', 'dar opinião sobre o forno a lenha e a praça'],
     retorno: ['a Lucie conta que a mãe ensinou a receita da tarte flambée', 'o Bastien diz que o relógio de Schwilgué é de 1842'],
     fontes: [fp('Unité 10'), fp('Unité 9'), jogo('conversa livre · balcão da Madame Roux')] },
+  { id: 'fr-a1-08', lang: 'fr', nivel: 'A1', ordem: 8, npc: 'etienne', titulo: 'Je viens de Colmar', objetivo: 'dizer de onde vem com venir de e falar da universidade e do cais',
+    can: ['fr.gram.venir-de'], requer: ['fr.can.apresentar-se'], alvos: ['fr.gram.venir-de', 'fr.lex.université', 'fr.lex.quai'],
+    oportunidades: ['o Étienne pergunta tu viens d’où na descida leste do Quai de l’Ill', 'perguntar sobre a universidade de Strasbourg à beira do cais'],
+    retorno: ['a Odile comenta que o Étienne contou de onde o jogador veio', 'a Colette diz que o Étienne sempre passa à tarde vindo do cais'],
+    fontes: [fp('Unité 1'), jogo('conversa livre · Quai de l’Ill com Étienne')] },
+  { id: 'fr-a1-09', lang: 'fr', nivel: 'A1', ordem: 9, npc: 'colette', titulo: 'Un kilo de pommes', objetivo: 'pedir quantidade de frutas usando de (un kilo de pommes)',
+    can: ['fr.can.comprar-alimentos', 'fr.gram.quantidade'], requer: ['fr.can.pedir-comida'], alvos: ['fr.gram.quantidade', 'fr.lex.kilo', 'fr.lex.pomme'],
+    oportunidades: ['a banca da Colette perto da catedral (maçãs dos vilarejos da Alsácia)', 'pedir um quilo de maçãs usando de, não des'],
+    retorno: ['o Étienne conta que a irmã dele adora as maçãs da Alsácia da Colette', 'a Odile passa na banca da Colette às nove da manhã'],
+    fontes: [fp('Unité 4'), jogo('conversa livre · banca da Colette')] },
+  { id: 'fr-a1-10', lang: 'fr', nivel: 'A1', ordem: 10, npc: 'odile', titulo: 'La croix verte', objetivo: 'fazer perguntas simples e dizer o que há no bairro (il y a) na farmácia',
+    can: ['fr.can.perguntar', 'fr.gram.il-y-a'], requer: ['fr.can.localizar'], alvos: ['fr.can.perguntar', 'fr.gram.il-y-a', 'fr.lex.pharmacie', 'fr.lex.croix-verte'],
+    oportunidades: ['perguntar à Odile o que é a croix verte das farmácias francesas', 'saber se há uma pharmacie de garde aberta à noite no bairro'],
+    retorno: ['a Colette fala da farmácia da Odile na rua leste', 'o Étienne passa pela farmácia da Odile no fim da tarde'],
+    fontes: [fp('Unité 5'), fp('Unité 3'), jogo('conversa livre · pharmacie da Odile')] },
+  { id: 'fr-a2-04', lang: 'fr', nivel: 'A2', ordem: 104, npc: 'odile', titulo: 'J’ai mal à la tête', objetivo: 'descrever um sintoma e entender a orientação da farmacêutica sobre o medicamento e a água',
+    can: ['fr.can.saude', 'fr.can.orientacao-medica'], requer: ['fr.can.perguntar'], alvos: ['fr.can.saude', 'fr.lex.médicament', 'fr.lex.eau'],
+    oportunidades: ['dizer j’ai mal à la tête (nunca à ma tête) no balcão da Odile', 'confirmar que vai tomar o medicamento com água'],
+    retorno: ['a Colette pergunta se a Odile deu um bom medicamento e recomenda seguir o conselho dela', 'o Étienne comenta que a irmã é enfermeira perto do cais'],
+    fontes: [fp('Unité 6'), jogo('conversa livre · pharmacie da Odile')] },
+  { id: 'fr-a2-05', lang: 'fr', nivel: 'A2', ordem: 105, npc: 'colette', titulo: 'Les fruits du marché', objetivo: 'expressar gostos e preferências sobre frutas e o mercado de Strasbourg',
+    can: ['fr.can.preferencias'], requer: ['fr.gram.quantidade'], alvos: ['fr.can.preferencias', 'fr.lex.marché', 'fr.lex.fruits'],
+    oportunidades: ['dizer de que frutas gosta na banca da Colette', 'conversar sobre o mercado de Natal de Strasbourg (1570)'],
+    retorno: ['a Odile diz que prefere as maçãs da Alsácia da banca da Colette', 'o Étienne comenta que a irmã prefere as maçãs da Alsácia'],
+    fontes: [fp('Unité 5'), jogo('conversa livre · banca da Colette')] },
+  { id: 'fr-a2-06', lang: 'fr', nivel: 'A2', ordem: 106, npc: 'etienne', titulo: 'L’histoire au bord de la rivière', objetivo: 'comentar o tempo à beira do rio e conversar sobre a história da universidade',
+    can: ['fr.can.tempo'], requer: ['fr.gram.venir-de'], alvos: ['fr.can.tempo', 'fr.lex.rivière', 'fr.lex.histoire'],
+    oportunidades: ['comentar o tempo no Quai de l’Ill com o Étienne', 'conversar sobre a história da universidade que começa em 1538'],
+    retorno: ['a Odile comenta como o tempo muda no bairro à noite', 'a Colette lembra que o relógio da catedral também tem séculos de história'],
+    fontes: [fp('Unité 10'), jogo('conversa livre · Quai de l’Ill com Étienne')] },
 ]
 
 export const PERCURSO_FR: Percurso = { lang: 'fr', unidades: UNIDADES_FR }
+
+// A 3ª unidade (fr-a1-03, balcão da Roux) dispara a tarefa da boulangerie. A ordem do percurso não muda.
+Object.assign(UNIDADES_FR.find(u => u.id === 'fr-a1-03')!, { tarefaId: 'strasbourg-padaria-troco-a1' })

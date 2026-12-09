@@ -1,6 +1,6 @@
 // Motor determinístico de base canônica de conhecimento, Guia/FAQ e perguntas a NPCs (regras 5 e 12 — issue #26).
 // Módulo 100% puro: zero DOM, three.js, áudio ou chamadas de rede/IA paga em runtime.
-import rawKnowledge from '../content/data/conhecimento.json' with { type: 'json' }
+import { BASE_CONHECIMENTO as rawKnowledge, chavePerfil } from './conhecimento-partes.ts'
 import type { Level } from './types.ts'
 import type { DiaryEntryInput, DiaryKind } from './diario.ts'
 import { ehFormaAr, grafiaAr, hiragana, normalizarJa, normalizarZh, romajiParaKana } from './conversa/escrita.ts'
@@ -267,6 +267,10 @@ export function cityLangOf(base: KnowledgeBase, cityId: string): string {
 const NATIVE_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u
 const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u
 const ARABIC = /\p{Script=Arabic}/u
+const HAN_CHAR = /\p{Script=Han}/u
+const ROM_ALIAS_CHARS = /^[\p{Script=Latin}\s'’0-9-]+$/u
+const ASCII_ALNUM = /^[a-z0-9]+$/
+const EMPTY_FLAGS: ReadonlySet<string> = new Set()
 
 /**
  * Normalização determinística multilíngue (`pt`, `de`, `fr`, `en`, `ja`, `zh`, `arz`):
@@ -310,16 +314,21 @@ function extractContentTokens(tokens: readonly string[], extraStop?: ReadonlySet
   return out
 }
 
-function tokenMatchStrength(a: string, b: string): number {
+function tokenMatchStrengthPre(
+  a: string,
+  fa: string,
+  aAr: boolean,
+  b: string,
+  fb: string,
+  bAr: boolean,
+): number {
   if (a === b) return 1
-  if (ARABIC.test(a) || ARABIC.test(b)) {
+  if (aAr || bAr) {
     // Árabe: mesma palavra com clíticos do egípcio (ال، و، ب، posse, plural), nunca prefixo solto.
-    if (!ARABIC.test(a) || !ARABIC.test(b)) return 0
+    if (!aAr || !bAr) return 0
     return ehFormaAr({ w: a, ta: false }, b) || ehFormaAr({ w: b, ta: false }, a) ? 0.9 : 0
   }
   if (a.length >= 4 && b.length >= 4) {
-    const fa = foldGermanDigraphs(a)
-    const fb = foldGermanDigraphs(b)
     if (fa === fb) return 0.95
     const minLen = Math.min(fa.length, fb.length)
     const maxLen = Math.max(fa.length, fb.length)
@@ -330,15 +339,11 @@ function tokenMatchStrength(a: string, b: string): number {
   return 0
 }
 
-function containsWholePhrase(haystack: string, needle: string): boolean {
-  if (!haystack || !needle) return false
-  if (haystack === needle) return true
-  return ` ${haystack} `.includes(` ${needle} `)
-}
-
-function toFlagSet(flags: WorldFlags): Set<string> {
-  if (!flags) return new Set()
-  return flags instanceof Set ? new Set(flags) : new Set(flags)
+function toFlagSet(flags: WorldFlags): ReadonlySet<string> {
+  if (!flags) return EMPTY_FLAGS
+  if (flags instanceof Set) return flags
+  if (Array.isArray(flags)) return flags.length ? new Set(flags) : EMPTY_FLAGS
+  return new Set(flags)
 }
 
 /** Avalia condição `ifFlag` (`'flag'` exige presente; `'!flag'` exige ausente). */
@@ -363,7 +368,47 @@ export function parseKnowledgeBase(raw: unknown): KnowledgeBase {
 
 export const CANONICAL_KNOWLEDGE = parseKnowledgeBase(rawKnowledge)
 
-function collectIntentAliases(intent: KnowledgeIntent): string[] {
+interface PreparedAlias {
+  alias: string
+  padded: string
+  content: readonly string[]
+  folded: readonly string[]
+  arabic: readonly boolean[]
+  hasSubstantive: boolean
+}
+
+interface PreparedIntentContext {
+  aliases: readonly PreparedAlias[]
+  bag: readonly string[]
+  bagFolded: readonly string[]
+  bagArabic: readonly boolean[]
+  bagUniqueFolded: readonly string[]
+}
+
+interface PreparedScriptKey {
+  key: string
+  native: boolean
+  weight: number
+}
+
+interface PreparedScriptKeys {
+  keys: readonly PreparedScriptKey[]
+  exactForNative: ReadonlySet<string>
+  exactAll: ReadonlySet<string>
+}
+
+interface IntentCache {
+  aliases: readonly string[]
+  exactSet: ReadonlySet<string>
+  byContext: Map<string, PreparedIntentContext>
+  byScript: Map<string, PreparedScriptKeys>
+}
+
+const intentCacheMap = new WeakMap<KnowledgeIntent, IntentCache>()
+
+function getIntentCache(intent: KnowledgeIntent): IntentCache {
+  let cached = intentCacheMap.get(intent)
+  if (cached) return cached
   const all = [
     ...intent.aliases.pt,
     ...(intent.aliases.de ?? []),
@@ -376,16 +421,65 @@ function collectIntentAliases(intent: KnowledgeIntent): string[] {
     intent.suggestedQuestion.pt,
     intent.suggestedQuestion.target,
   ]
-  const seen = new Set<string>()
-  const out: string[] = []
+  const exactSet = new Set<string>()
+  const aliases: string[] = []
   for (const raw of all) {
     const norm = normalizeText(raw)
-    if (norm && !seen.has(norm)) {
-      seen.add(norm)
-      out.push(norm)
+    if (norm && !exactSet.has(norm)) {
+      exactSet.add(norm)
+      aliases.push(norm)
     }
   }
-  return out
+  cached = {
+    aliases,
+    exactSet,
+    byContext: new Map(),
+    byScript: new Map(),
+  }
+  intentCacheMap.set(intent, cached)
+  return cached
+}
+
+function getIntentContext(cache: IntentCache, cityId: string, cityLang: string): PreparedIntentContext {
+  const ctxKey = `${cityId}\0${cityLang}`
+  let ctx = cache.byContext.get(ctxKey)
+  if (ctx) return ctx
+
+  const extraStop = LANG_STOPWORDS[cityLang]
+  const selfTokens = CITY_SELF_TOKENS[cityId]
+  const aliases: PreparedAlias[] = []
+  const bagSet = new Set<string>()
+
+  for (let i = 0; i < cache.aliases.length; i++) {
+    const alias = cache.aliases[i]
+    const content = extractContentTokens(alias.split(' '), extraStop)
+    if (!content.length) continue
+    const folded = content.map(foldGermanDigraphs)
+    const arabic = content.map(t => ARABIC.test(t))
+    let hasSubstantive = false
+    for (let j = 0; j < content.length; j++) {
+      const tok = content[j]
+      bagSet.add(tok)
+      if (!hasSubstantive && tok.length >= 3 && !selfTokens?.has(tok)) hasSubstantive = true
+    }
+    aliases.push({
+      alias,
+      padded: ` ${alias} `,
+      content,
+      folded,
+      arabic,
+      hasSubstantive,
+    })
+  }
+
+  const bag = [...bagSet]
+  const bagFolded = bag.map(foldGermanDigraphs)
+  const bagArabic = bag.map(t => ARABIC.test(t))
+  const bagUniqueFolded = [...new Set(bagFolded)]
+
+  ctx = { aliases, bag, bagFolded, bagArabic, bagUniqueFolded }
+  cache.byContext.set(ctxKey, ctx)
+  return ctx
 }
 
 /** A intenção é ajuda da interface do jogo (só o Guia responde)? */
@@ -394,11 +488,27 @@ export function isInterfaceIntent(intent: KnowledgeIntent): boolean {
 }
 
 function activeCityIntents(base: KnowledgeBase, cityId: string, flags: WorldFlags): KnowledgeIntent[] {
-  return base.intents.filter(i => i.city === cityId && !isInterfaceIntent(i) && matchesFlag(i.ifFlag, flags))
+  const flagSet = toFlagSet(flags)
+  const out: KnowledgeIntent[] = []
+  for (let i = 0; i < base.intents.length; i++) {
+    const intent = base.intents[i]
+    if (intent.city === cityId && !isInterfaceIntent(intent) && (!intent.ifFlag || matchesFlag(intent.ifFlag, flagSet))) {
+      out.push(intent)
+    }
+  }
+  return out
 }
 
 function activeInterfaceIntents(base: KnowledgeBase, flags: WorldFlags): KnowledgeIntent[] {
-  return base.intents.filter(i => isInterfaceIntent(i) && matchesFlag(i.ifFlag, flags))
+  const flagSet = toFlagSet(flags)
+  const out: KnowledgeIntent[] = []
+  for (let i = 0; i < base.intents.length; i++) {
+    const intent = base.intents[i]
+    if (isInterfaceIntent(intent) && (!intent.ifFlag || matchesFlag(intent.ifFlag, flagSet))) {
+      out.push(intent)
+    }
+  }
+  return out
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -411,7 +521,7 @@ type ScriptLang = 'ja' | 'zh'
 /** Peso de uma chave compacta: ideograma carrega mais informação que kana/letra. */
 function keyWeight(key: string): number {
   let w = 0
-  for (const ch of key) w += /\p{Script=Han}/u.test(ch) ? 2 : 1
+  for (const ch of key) w += HAN_CHAR.test(ch) ? 2 : 1
   return w
 }
 
@@ -420,25 +530,182 @@ function scriptKey(raw: string, lang: ScriptLang): string {
 }
 
 /** Aliases que viram chave compacta no idioma: nativos (`ja`/`zh`), romanização e a pergunta-alvo da cidade. */
-function scriptAliasKeys(intent: KnowledgeIntent, lang: ScriptLang, cityLang: string): { key: string; native: boolean }[] {
+function getIntentScriptKeys(
+  intent: KnowledgeIntent,
+  cache: IntentCache,
+  lang: ScriptLang,
+  cityLang: string,
+): PreparedScriptKeys {
+  const sKey = `${lang}\0${cityLang}`
+  let prepared = cache.byScript.get(sKey)
+  if (prepared) return prepared
+
   const raws = [
     ...((lang === 'ja' ? intent.aliases.ja : intent.aliases.zh) ?? []),
     ...(cityLang === lang ? intent.aliases.rom ?? [] : []),
     ...(cityLang === lang && !isInterfaceIntent(intent) ? [intent.suggestedQuestion.target] : []),
   ]
-  const seen = new Set<string>()
-  const out: { key: string; native: boolean }[] = []
-  for (const raw of raws) {
+  const exactAll = new Set<string>()
+  const exactForNative = new Set<string>()
+  const keys: PreparedScriptKey[] = []
+  for (let i = 0; i < raws.length; i++) {
+    const raw = raws[i]
     const native = NATIVE_SCRIPT.test(raw)
     // Alias latino só serve como romanização (romaji/pinyin) se não tiver nada além de letras e espaços.
-    if (!native && !/^[\p{Script=Latin}\s'’0-9-]+$/u.test(raw)) continue
+    if (!native && !ROM_ALIAS_CHARS.test(raw)) continue
     const key = scriptKey(raw, lang)
-    if (key && !seen.has(key)) {
-      seen.add(key)
-      out.push({ key, native })
+    if (key && !exactAll.has(key)) {
+      exactAll.add(key)
+      if (native || lang !== 'zh') exactForNative.add(key)
+      keys.push({ key, native, weight: keyWeight(key) })
     }
   }
-  return out
+
+  prepared = { keys, exactForNative, exactAll }
+  cache.byScript.set(sKey, prepared)
+  return prepared
+}
+
+interface PreparedQuery {
+  query: string
+  normQuery: string
+  paddedQuery: string
+  cityId: string
+  cityLang: string
+  selfTokens: ReadonlySet<string> | undefined
+  queryAllTokens: readonly string[]
+  queryContent: readonly string[]
+  queryFolded: readonly string[] | null
+  queryArabic: readonly boolean[] | null
+  querySubstantive: readonly boolean[] | null
+  queryHasSubstantive: boolean
+  hasNative: boolean
+  scriptLang: ScriptLang | null
+  nativeScriptReady: boolean
+  qKey: string
+  qW: number
+  romScriptReady: boolean
+  scriptTokens: readonly string[] | null
+  scriptTotal: string
+  scriptRunKeys: ReadonlySet<string> | null
+}
+
+function prepareQuery(base: KnowledgeBase, cityId: string, query: string): PreparedQuery | null {
+  const normQuery = normalizeText(query)
+  if (normQuery.length < 2 && !NATIVE_SCRIPT.test(normQuery)) return null
+
+  const cityLang = cityLangOf(base, cityId)
+  const extraStop = LANG_STOPWORDS[cityLang]
+  const selfTokens = CITY_SELF_TOKENS[cityId]
+  const queryAllTokens = normQuery.split(' ')
+  const queryContent = extractContentTokens(queryAllTokens, extraStop)
+  const hasNative = NATIVE_SCRIPT.test(query)
+  const scriptLang: ScriptLang | null = hasNative
+    ? (KANA.test(query) || cityLang === 'ja' ? 'ja' : 'zh')
+    : cityLang === 'ja' || cityLang === 'zh' ? cityLang : null
+
+  return {
+    query,
+    normQuery,
+    paddedQuery: ` ${normQuery} `,
+    cityId,
+    cityLang,
+    selfTokens,
+    queryAllTokens,
+    queryContent,
+    queryFolded: null,
+    queryArabic: null,
+    querySubstantive: null,
+    queryHasSubstantive: false,
+    hasNative,
+    scriptLang,
+    nativeScriptReady: false,
+    qKey: '',
+    qW: 0,
+    romScriptReady: false,
+    scriptTokens: null,
+    scriptTotal: '',
+    scriptRunKeys: null,
+  }
+}
+
+function ensureQueryTokensPrepared(pq: PreparedQuery): void {
+  if (pq.queryFolded !== null) return
+  const content = pq.queryContent
+  const selfTokens = pq.selfTokens
+  const len = content.length
+  const folded = new Array<string>(len)
+  const arabic = new Array<boolean>(len)
+  const substantive = new Array<boolean>(len)
+  let hasSubstantive = false
+  for (let i = 0; i < len; i++) {
+    const t = content[i]
+    folded[i] = foldGermanDigraphs(t)
+    arabic[i] = ARABIC.test(t)
+    const isSub = !selfTokens?.has(t)
+    substantive[i] = isSub
+    if (!hasSubstantive && t.length >= 3 && isSub) hasSubstantive = true
+  }
+  pq.queryFolded = folded
+  pq.queryArabic = arabic
+  pq.querySubstantive = substantive
+  pq.queryHasSubstantive = hasSubstantive
+}
+
+function ensureNativeScriptPrepared(pq: PreparedQuery): void {
+  if (pq.nativeScriptReady) return
+  pq.nativeScriptReady = true
+  if (!pq.scriptLang || !pq.hasNative) return
+  const qKey = scriptKey(pq.query, pq.scriptLang)
+  pq.qKey = qKey
+  pq.qW = qKey ? keyWeight(qKey) : 0
+}
+
+function ensureRomScriptPrepared(pq: PreparedQuery): void {
+  if (pq.romScriptReady) return
+  pq.romScriptReady = true
+  if (!pq.scriptLang || pq.hasNative) return
+  const tokens = pq.queryAllTokens.filter(t => ASCII_ALNUM.test(t))
+  pq.scriptTokens = tokens
+  pq.scriptTotal = tokens.length ? scriptKey(tokens.join(' '), pq.scriptLang) : ''
+}
+
+function getScriptRunKeys(pq: PreparedQuery): ReadonlySet<string> {
+  if (pq.scriptRunKeys) return pq.scriptRunKeys
+  ensureRomScriptPrepared(pq)
+  const runKeys = new Set<string>()
+  const lang = pq.scriptLang
+  const tokens = pq.scriptTokens
+  if (lang && tokens && tokens.length) {
+    for (let i = 0; i < tokens.length; i++) {
+      const limit = Math.min(tokens.length, i + 6)
+      let charLen = 0
+      let joined = ''
+      for (let j = i; j < limit; j++) {
+        const tok = tokens[j]
+        charLen += tok.length
+        joined = j === i ? tok : `${joined} ${tok}`
+        if (charLen < 3) continue
+        const rk = scriptKey(joined, lang)
+        if (rk) runKeys.add(rk)
+      }
+    }
+  }
+  pq.scriptRunKeys = runKeys
+  return runKeys
+}
+
+function hasScriptExact(intent: KnowledgeIntent, cache: IntentCache, pq: PreparedQuery): boolean {
+  const lang = pq.scriptLang
+  if (!lang) return false
+  const aliases = getIntentScriptKeys(intent, cache, lang, pq.cityLang)
+  if (!aliases.keys.length) return false
+  if (pq.hasNative) {
+    ensureNativeScriptPrepared(pq)
+    return Boolean(pq.qKey) && aliases.exactForNative.has(pq.qKey)
+  }
+  ensureRomScriptPrepared(pq)
+  return Boolean(pq.scriptTotal) && aliases.exactAll.has(pq.scriptTotal)
 }
 
 /**
@@ -446,55 +713,68 @@ function scriptAliasKeys(intent: KnowledgeIntent, lang: ScriptLang, cityLang: st
  * ponderado pela cobertura. Romanizada: o alias tem de ser igual a uma sequência de palavras inteiras da pergunta
  * (nada de casar sílabas que atravessam palavras, ex.: "que kilo" ≠ "eki").
  */
-function scriptScore(
-  intent: KnowledgeIntent,
-  query: string,
-  normQuery: string,
-  cityLang: string,
-): number {
-  const hasNative = NATIVE_SCRIPT.test(query)
-  const lang: ScriptLang | null = hasNative
-    ? (KANA.test(query) || cityLang === 'ja' ? 'ja' : 'zh')
-    : cityLang === 'ja' || cityLang === 'zh' ? cityLang : null
+function scoreScriptPrepared(intent: KnowledgeIntent, cache: IntentCache, pq: PreparedQuery): number {
+  const lang = pq.scriptLang
   if (!lang) return 0
-  const aliases = scriptAliasKeys(intent, lang, cityLang)
-  if (!aliases.length) return 0
-  let best = 0
+  const aliases = getIntentScriptKeys(intent, cache, lang, pq.cityLang)
+  if (!aliases.keys.length) return 0
 
-  if (hasNative) {
-    const qKey = scriptKey(query, lang)
-    const qW = keyWeight(qKey)
+  if (pq.hasNative) {
+    ensureNativeScriptPrepared(pq)
+    const qKey = pq.qKey
     if (!qKey) return 0
-    for (const { key, native } of aliases) {
+    if (aliases.exactForNative.has(qKey)) return 100
+    const qW = pq.qW
+    let best = 0
+    const keys = aliases.keys
+    for (let i = 0; i < keys.length; i++) {
+      const entry = keys[i]
       // Em mandarim, pinyin não casa com hanzi (não há tabela de leitura); em japonês o romaji já virou kana.
-      if (!native && lang === 'zh') continue
-      if (key === qKey) return 100
-      const aW = keyWeight(key)
-      if (aW >= 2 && qKey.includes(key)) best = Math.max(best, 50 + 46 * (aW / qW))
-      else if (qW >= 2 && key.includes(qKey)) best = Math.max(best, 46 + 40 * (qW / aW))
-    }
-    return Math.min(96, best)
-  }
-
-  const tokens = normQuery.split(' ').filter(t => /^[a-z0-9]+$/.test(t))
-  if (!tokens.length) return 0
-  const join = (ts: readonly string[]) => scriptKey(ts.join(' '), lang)
-  const total = join(tokens)
-  if (!total) return 0
-  for (const { key } of aliases) {
-    if (key === total) return 100
-  }
-  for (let i = 0; i < tokens.length; i++) {
-    for (let j = i + 1; j <= Math.min(tokens.length, i + 6); j++) {
-      const run = tokens.slice(i, j)
-      if (run.join('').length < 3) continue
-      const runKey = join(run)
-      for (const { key } of aliases) {
-        if (key === runKey) best = Math.max(best, 52 + 40 * Math.min(1, key.length / total.length))
+      if (!entry.native && lang === 'zh') continue
+      const aW = entry.weight
+      if (aW >= 2 && qKey.includes(entry.key)) {
+        const s = 50 + 46 * (aW / qW)
+        if (s > best) best = s
+      } else if (qW >= 2 && entry.key.includes(qKey)) {
+        const s = 46 + 40 * (qW / aW)
+        if (s > best) best = s
       }
     }
+    return best > 96 ? 96 : best
   }
-  return Math.min(94, best)
+
+  ensureRomScriptPrepared(pq)
+  const total = pq.scriptTotal
+  if (!total) return 0
+  if (aliases.exactAll.has(total)) return 100
+
+  const runKeys = getScriptRunKeys(pq)
+  if (!runKeys.size) return 0
+  let best = 0
+  const totalLen = total.length
+  const keys = aliases.keys
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i].key
+    if (runKeys.has(key)) {
+      const ratio = key.length < totalLen ? key.length / totalLen : 1
+      const s = 52 + 40 * ratio
+      if (s > best) best = s
+    }
+  }
+  return best > 94 ? 94 : best
+}
+
+/** Resolve o perfil de um morador NA CIDADE informada sobre o mapa `npcs` (o mesmo id pode se repetir entre cidades). */
+export function npcProfileFromMap(npcs: Record<string, NpcKnowledgeProfile>, cityId: string, npcId: string): NpcKnowledgeProfile | undefined {
+  const composto = npcs[chavePerfil(cityId, npcId)]
+  if (composto?.city === cityId) return composto
+  const simples = npcs[npcId]
+  return simples?.city === cityId ? simples : undefined
+}
+
+/** Idem, sobre a base inteira. */
+export function npcProfileFor(base: KnowledgeBase, cityId: string, npcId: string): NpcKnowledgeProfile | undefined {
+  return npcProfileFromMap(base.npcs, cityId, npcId)
 }
 
 /** Verifica se o NPC domina a intenção canônica. */
@@ -504,8 +784,48 @@ export function npcKnowsIntent(
   intent: KnowledgeIntent,
 ): boolean {
   if (intent.owners.includes(npcId)) return true
-  const profile = base.npcs[npcId]
+  const profile = npcProfileFor(base, intent.city, npcId)
   return Boolean(profile && profile.knownIntents.includes(intent.intentId))
+}
+
+interface PoolExactScan {
+  caches: IntentCache[]
+  exactByAlias: KnowledgeIntent[]
+  hasScriptExactOnly: boolean
+}
+
+function isBetterCandidate(candidate: MatchCandidate, best: MatchCandidate | null): boolean {
+  return (
+    !best ||
+    candidate.score > best.score ||
+    (candidate.score === best.score && Boolean(candidate.intent.ifFlag) && !best.intent.ifFlag) ||
+    (candidate.score === best.score && candidate.matchedTokens > best.matchedTokens) ||
+    (candidate.score === best.score &&
+      candidate.matchedTokens === best.matchedTokens &&
+      candidate.intent.intentId < best.intent.intentId)
+  )
+}
+
+function scanExactMatches(candidates: readonly KnowledgeIntent[], pq: PreparedQuery): PoolExactScan {
+  const len = candidates.length
+  const caches = new Array<IntentCache>(len)
+  const exactByAlias: KnowledgeIntent[] = []
+  let hasScriptExactOnly = false
+  const normQuery = pq.normQuery
+  const checkScript = pq.scriptLang !== null
+
+  for (let i = 0; i < len; i++) {
+    const intent = candidates[i]
+    const cache = getIntentCache(intent)
+    caches[i] = cache
+    if (cache.exactSet.has(normQuery)) {
+      exactByAlias.push(intent)
+    } else if (checkScript && !hasScriptExactOnly && hasScriptExact(intent, cache, pq)) {
+      hasScriptExactOnly = true
+    }
+  }
+
+  return { caches, exactByAlias, hasScriptExactOnly }
 }
 
 /**
@@ -519,187 +839,259 @@ export function matchIntent(
   flags?: WorldFlags,
   opts: { scope?: KnowledgeScope | 'all' } = {},
 ): MatchCandidate | null {
+  const pq = prepareQuery(base, cityId, query)
+  if (!pq) return null
+
   const scope = opts.scope ?? 'all'
-  const world = scope === 'interface' ? null : scorePool(base, activeCityIntents(base, cityId, flags), cityId, query)
-  if (scope === 'world') return world
-  const iface = scorePool(base, activeInterfaceIntents(base, flags), cityId, query)
-  if (scope === 'interface') return iface
+  const flagSet = toFlagSet(flags)
+
+  if (scope === 'world') {
+    const worldCandidates = activeCityIntents(base, cityId, flagSet)
+    return scorePoolWithScan(worldCandidates, pq, scanExactMatches(worldCandidates, pq))
+  }
+
+  if (scope === 'interface') {
+    const ifaceCandidates = activeInterfaceIntents(base, flagSet)
+    return scorePoolWithScan(ifaceCandidates, pq, scanExactMatches(ifaceCandidates, pq))
+  }
+
+  const worldCandidates = activeCityIntents(base, cityId, flagSet)
+  const worldScan = scanExactMatches(worldCandidates, pq)
+  // Se o mundo já atinge score 100, interface nunca vence (score <= 100 e empate fica com o mundo).
+  if (worldScan.exactByAlias.length > 0 || worldScan.hasScriptExactOnly) {
+    return scorePoolWithScan(worldCandidates, pq, worldScan)
+  }
+
+  // Sem casamento exato no mundo, world.score <= 99: um casamento exato na interface (score 100) vence sempre.
+  const ifaceCandidates = activeInterfaceIntents(base, flagSet)
+  const ifaceScan = scanExactMatches(ifaceCandidates, pq)
+  if (ifaceScan.exactByAlias.length > 0 || ifaceScan.hasScriptExactOnly) {
+    return scorePoolWithScan(ifaceCandidates, pq, ifaceScan)
+  }
+
+  const world = scorePoolWithScan(worldCandidates, pq, worldScan)
+  const iface = scorePoolWithScan(ifaceCandidates, pq, ifaceScan)
   // Empate fica com o mundo: a ajuda da interface só ganha com sinal estritamente mais forte.
   if (iface && (!world || iface.score > world.score)) return iface
   return world
 }
 
 /** Pontua um conjunto fechado de intenções (IDF calculado só dentro dele). */
-function scorePool(
-  base: KnowledgeBase,
-  candidates: KnowledgeIntent[],
-  cityId: string,
-  query: string,
+function scorePoolWithScan(
+  candidates: readonly KnowledgeIntent[],
+  pq: PreparedQuery,
+  scan: PoolExactScan,
 ): MatchCandidate | null {
-  const normQuery = normalizeText(query)
-  if (normQuery.length < 2 && !NATIVE_SCRIPT.test(normQuery)) return null
-  if (!candidates.length) return null
+  const totalDocs = candidates.length
+  if (!totalDocs) return null
 
-  const cityLang = cityLangOf(base, cityId)
-  const extraStop = LANG_STOPWORDS[cityLang]
-  const queryAllTokens = normQuery.split(' ')
-  const queryContent = extractContentTokens(queryAllTokens, extraStop)
+  const qContent = pq.queryContent
+  const qLen = qContent.length
 
-  // Calcula frequência documental (IDF) dos tokens de conteúdo nesta cidade.
-  const prepared = candidates.map(intent => {
-    const aliases = collectIntentAliases(intent)
-    const bagSet = new Set<string>()
-    for (const alias of aliases) {
-      for (const tok of extractContentTokens(alias.split(' '), extraStop)) bagSet.add(tok)
+  // Atalho matematicamente equivalente: nenhum caminho não-exato ultrapassa 96 + 3 = 99 < 100.
+  if (scan.exactByAlias.length > 0 && !scan.hasScriptExactOnly) {
+    const matchedTokens = qLen || 1
+    let best: MatchCandidate | null = null
+    for (let i = 0; i < scan.exactByAlias.length; i++) {
+      const candidate: MatchCandidate = {
+        intent: scan.exactByAlias[i],
+        score: 100,
+        matchedTokens,
+      }
+      if (isBetterCandidate(candidate, best)) best = candidate
     }
-    return { intent, aliases, bag: [...bagSet] }
-  })
+    return best
+  }
 
+  const cityId = pq.cityId
+  const cityLang = pq.cityLang
+  const selfTokens = pq.selfTokens
+  const contexts = new Array<PreparedIntentContext>(totalDocs)
   const docFreq = new Map<string, number>()
-  for (const item of prepared) {
-    const seenFolded = new Set<string>()
-    for (const tok of item.bag) {
-      const key = foldGermanDigraphs(tok)
-      if (seenFolded.has(key)) continue
-      seenFolded.add(key)
+
+  for (let i = 0; i < totalDocs; i++) {
+    const ctx = getIntentContext(scan.caches[i], cityId, cityLang)
+    contexts[i] = ctx
+    const unique = ctx.bagUniqueFolded
+    for (let j = 0; j < unique.length; j++) {
+      const key = unique[j]
       docFreq.set(key, (docFreq.get(key) ?? 0) + 1)
     }
   }
 
-  const totalDocs = prepared.length
-  const selfTokens = CITY_SELF_TOKENS[cityId]
-  const tokenIdf = (tok: string): number => {
+  const logBase = totalDocs + 1
+  const tokenIdfPre = (tok: string, folded: string): number => {
     if (selfTokens?.has(tok)) return 0.25
-    const df = docFreq.get(foldGermanDigraphs(tok)) ?? 0
-    return Math.log((totalDocs + 1) / (df + 0.5)) + 1
+    const df = docFreq.get(folded) ?? 0
+    return Math.log(logBase / (df + 0.5)) + 1
   }
+
+  ensureQueryTokensPrepared(pq)
+  const qFolded = pq.queryFolded!
+  const qArabic = pq.queryArabic!
+  const qSubstantive = pq.querySubstantive!
+  const queryHasSubstantive = pq.queryHasSubstantive
+  const paddedQuery = pq.paddedQuery
+  const normQuery = pq.normQuery
+
+  const queryIdf = qLen > 0 ? new Float64Array(qLen) : null
+  const queryMax = qLen > 0 ? new Float64Array(qLen) : null
+  let totalQueryW = 0
+  if (queryIdf) {
+    for (let qi = 0; qi < qLen; qi++) {
+      const w = tokenIdfPre(qContent[qi], qFolded[qi])
+      queryIdf[qi] = w
+      totalQueryW += w
+    }
+  }
+  const queryPhraseScore =
+    qLen > 0 ? Math.min(90, 60 + qLen * 6 + Math.round((totalQueryW / qLen) * 4)) : 0
 
   let best: MatchCandidate | null = null
 
-  for (const { intent, aliases, bag } of prepared) {
+  for (let idx = 0; idx < totalDocs; idx++) {
+    const intent = candidates[idx]
+    const cache = scan.caches[idx]
     let bestScore = 0
     let bestMatchedTokens = 0
 
-    for (const alias of aliases) {
-      if (normQuery === alias) {
-        bestScore = 100
-        bestMatchedTokens = Math.max(bestMatchedTokens, queryContent.length || 1)
-        break
+    if (cache.exactSet.has(normQuery)) {
+      bestScore = 100
+      bestMatchedTokens = qLen || 1
+    } else {
+      const ctx = contexts[idx]
+      const aliases = ctx.aliases
+
+      for (let aIdx = 0; aIdx < aliases.length; aIdx++) {
+        const a = aliases[aIdx]
+        const aContent = a.content
+        const aLen = aContent.length
+        const aFolded = a.folded
+        const aArabic = a.arabic
+
+        // Frase canônica contida por palavra inteira na pergunta do jogador.
+        if (a.hasSubstantive && paddedQuery.includes(a.padded)) {
+          let aliasSum = 0
+          for (let ai = 0; ai < aLen; ai++) aliasSum += tokenIdfPre(aContent[ai], aFolded[ai])
+          const aliasRarity = aliasSum / aLen
+          const score = Math.min(96, 68 + aLen * 7 + Math.round(aliasRarity * 4))
+          if (score > bestScore) {
+            bestScore = score
+            if (aLen > bestMatchedTokens) bestMatchedTokens = aLen
+          }
+        } else if (queryHasSubstantive && qLen >= 1 && a.padded.includes(paddedQuery)) {
+          if (queryPhraseScore > bestScore) {
+            bestScore = queryPhraseScore
+            if (qLen > bestMatchedTokens) bestMatchedTokens = qLen
+          }
+        }
+
+        // Sobreposição ponderada por IDF entre consulta e este alias específico.
+        if (qLen > 0) {
+          queryMax!.fill(0)
+          let matchedAliasW = 0
+          let totalAliasW = 0
+          for (let ai = 0; ai < aLen; ai++) {
+            const at = aContent[ai]
+            const af = aFolded[ai]
+            const aAr = aArabic[ai]
+            const w = tokenIdfPre(at, af)
+            totalAliasW += w
+            let aliasMax = 0
+            for (let qi = 0; qi < qLen; qi++) {
+              const s = tokenMatchStrengthPre(qContent[qi], qFolded[qi], qArabic[qi], at, af, aAr)
+              if (s > aliasMax) aliasMax = s
+              if (s > queryMax![qi]) queryMax![qi] = s
+            }
+            if (aliasMax > 0) matchedAliasW += aliasMax * w
+          }
+          let matchedQueryW = 0
+          let strongCount = 0
+          let substantiveStrong = 0
+          for (let qi = 0; qi < qLen; qi++) {
+            const m = queryMax![qi]
+            if (m > 0) {
+              matchedQueryW += m * queryIdf![qi]
+              if (m >= 0.78) {
+                strongCount++
+                if (qSubstantive[qi]) substantiveStrong++
+              }
+            }
+          }
+          if (substantiveStrong > 0 && totalAliasW > 0 && totalQueryW > 0) {
+            const aCov = matchedAliasW / totalAliasW
+            const qCov = matchedQueryW / totalQueryW
+            // Evita falso positivo quando apenas 1 palavra genérica coincide em consulta e alias multi-palavra.
+            const weakSingleCollision =
+              strongCount === 1 && qLen >= 2 && aLen >= 2 && qCov < 0.55
+            if (!weakSingleCollision) {
+              const score = (0.55 * aCov + 0.45 * qCov) * 76
+              if (score > bestScore) {
+                bestScore = score
+                if (strongCount > bestMatchedTokens) bestMatchedTokens = strongCount
+              }
+            }
+          }
+        }
       }
 
-      const aliasTokens = alias.split(' ')
-      const aliasContent = extractContentTokens(aliasTokens, extraStop)
-      if (!aliasContent.length) continue
-
-      const aliasHasSubstantive = aliasContent.some(t => t.length >= 3 && !selfTokens?.has(t))
-      const queryHasSubstantive = queryContent.some(t => t.length >= 3 && !selfTokens?.has(t))
-
-      // Frase canônica contida por palavra inteira na pergunta do jogador.
-      if (aliasHasSubstantive && containsWholePhrase(normQuery, alias)) {
-        const aliasRarity = aliasContent.reduce((acc, t) => acc + tokenIdf(t), 0) / aliasContent.length
-        const score = Math.min(96, 68 + aliasContent.length * 7 + Math.round(aliasRarity * 4))
-        if (score > bestScore) {
-          bestScore = score
-          bestMatchedTokens = Math.max(bestMatchedTokens, aliasContent.length)
-        }
-      } else if (queryHasSubstantive && queryContent.length >= 1 && containsWholePhrase(alias, normQuery)) {
-        const queryRarity = queryContent.reduce((acc, t) => acc + tokenIdf(t), 0) / queryContent.length
-        const score = Math.min(90, 60 + queryContent.length * 6 + Math.round(queryRarity * 4))
-        if (score > bestScore) {
-          bestScore = score
-          bestMatchedTokens = Math.max(bestMatchedTokens, queryContent.length)
-        }
-      }
-
-      // Sobreposição ponderada por IDF entre consulta e este alias específico.
-      if (queryContent.length > 0) {
-        let matchedAliasW = 0
-        let totalAliasW = 0
-        for (const at of aliasContent) {
-          const w = tokenIdf(at)
-          totalAliasW += w
-          let m = 0
-          for (const qt of queryContent) m = Math.max(m, tokenMatchStrength(qt, at))
-          if (m > 0) matchedAliasW += m * w
-        }
-        let matchedQueryW = 0
-        let totalQueryW = 0
-        let strongCount = 0
+      // Pontuação IDF contra o conjunto completo de palavras-chave multilíngues da intenção
+      // (permite perguntas misturando PT + DE/FR, ex.: "quanto custa a brezel").
+      const bag = ctx.bag
+      const bLen = bag.length
+      if (qLen > 0 && bLen > 0) {
+        const bagFolded = ctx.bagFolded
+        const bagArabic = ctx.bagArabic
+        let matchedWeight = 0
+        let strongMatches = 0
         let substantiveStrong = 0
-        for (const qt of queryContent) {
-          const w = tokenIdf(qt)
-          totalQueryW += w
+        let maxStrength = 0
+        for (let qi = 0; qi < qLen; qi++) {
+          const qt = qContent[qi]
+          const qf = qFolded[qi]
+          const qAr = qArabic[qi]
           let m = 0
-          for (const at of aliasContent) m = Math.max(m, tokenMatchStrength(qt, at))
+          for (let bi = 0; bi < bLen; bi++) {
+            const s = tokenMatchStrengthPre(qt, qf, qAr, bag[bi], bagFolded[bi], bagArabic[bi])
+            if (s > m) {
+              m = s
+              if (m === 1) break
+            }
+          }
           if (m > 0) {
-            matchedQueryW += m * w
+            matchedWeight += m * queryIdf![qi]
+            if (m > maxStrength) maxStrength = m
             if (m >= 0.78) {
-              strongCount++
-              if (!selfTokens?.has(qt)) substantiveStrong++
+              strongMatches++
+              if (qSubstantive[qi]) substantiveStrong++
             }
           }
         }
-        if (substantiveStrong > 0 && totalAliasW > 0 && totalQueryW > 0) {
-          const aCov = matchedAliasW / totalAliasW
-          const qCov = matchedQueryW / totalQueryW
-          // Evita falso positivo quando apenas 1 palavra genérica coincide em consulta e alias multi-palavra.
-          const weakSingleCollision =
-            strongCount === 1 && queryContent.length >= 2 && aliasContent.length >= 2 && qCov < 0.55
-          if (!weakSingleCollision) {
-            const score = (0.55 * aCov + 0.45 * qCov) * 76
-            if (score > bestScore) {
-              bestScore = score
-              bestMatchedTokens = Math.max(bestMatchedTokens, strongCount)
+
+        if (substantiveStrong > 0 && totalQueryW > 0) {
+          const qCov = matchedWeight / totalQueryW
+          const hasEnoughSignal =
+            (qLen === 1 && maxStrength >= 0.78) ||
+            substantiveStrong >= 2 ||
+            qCov >= 0.62
+          if (hasEnoughSignal) {
+            const bagScore = qCov * 74 + Math.min(12, (substantiveStrong - 1) * 5)
+            if (bagScore > bestScore) {
+              bestScore = bagScore
+              if (strongMatches > bestMatchedTokens) bestMatchedTokens = strongMatches
             }
           }
         }
       }
-    }
 
-    // Pontuação IDF contra o conjunto completo de palavras-chave multilíngues da intenção
-    // (permite perguntas misturando PT + DE/FR, ex.: "quanto custa a brezel").
-    if (queryContent.length > 0 && bag.length > 0) {
-      let matchedWeight = 0
-      let totalWeight = 0
-      let strongMatches = 0
-      let substantiveStrong = 0
-      let maxStrength = 0
-      for (const qt of queryContent) {
-        const w = tokenIdf(qt)
-        totalWeight += w
-        let m = 0
-        for (const bt of bag) m = Math.max(m, tokenMatchStrength(qt, bt))
-        if (m > 0) {
-          matchedWeight += m * w
-          maxStrength = Math.max(maxStrength, m)
-          if (m >= 0.78) {
-            strongMatches++
-            if (!selfTokens?.has(qt)) substantiveStrong++
-          }
+      // Japonês e mandarim: escrita nativa (kana/kanji/hanzi) ou romanização por palavras inteiras.
+      if (pq.scriptLang !== null) {
+        const script = scoreScriptPrepared(intent, cache, pq)
+        if (script > bestScore) {
+          bestScore = script
+          if (bestMatchedTokens < 1) bestMatchedTokens = 1
         }
       }
-
-      if (substantiveStrong > 0 && totalWeight > 0) {
-        const qCov = matchedWeight / totalWeight
-        const hasEnoughSignal =
-          (queryContent.length === 1 && maxStrength >= 0.78) ||
-          substantiveStrong >= 2 ||
-          qCov >= 0.62
-        if (hasEnoughSignal) {
-          const bagScore = qCov * 74 + Math.min(12, (substantiveStrong - 1) * 5)
-          if (bagScore > bestScore) {
-            bestScore = bagScore
-            bestMatchedTokens = Math.max(bestMatchedTokens, strongMatches)
-          }
-        }
-      }
-    }
-
-    // Japonês e mandarim: escrita nativa (kana/kanji/hanzi) ou romanização por palavras inteiras.
-    const script = scriptScore(intent, query, normQuery, cityLang)
-    if (script > bestScore) {
-      bestScore = script
-      bestMatchedTokens = Math.max(bestMatchedTokens, 1)
     }
 
     if (bestScore < MIN_MATCH_SCORE) continue
@@ -712,15 +1104,7 @@ function scorePool(
       matchedTokens: bestMatchedTokens,
     }
 
-    if (
-      !best ||
-      candidate.score > best.score ||
-      (candidate.score === best.score && Boolean(candidate.intent.ifFlag) && !best.intent.ifFlag) ||
-      (candidate.score === best.score && candidate.matchedTokens > best.matchedTokens) ||
-      (candidate.score === best.score &&
-        candidate.matchedTokens === best.matchedTokens &&
-        candidate.intent.intentId < best.intent.intentId)
-    ) {
+    if (isBetterCandidate(candidate, best)) {
       best = candidate
     }
   }
@@ -749,8 +1133,8 @@ function buildFactEntry(intent: KnowledgeIntent, query: string, level: Level): D
   }
 }
 
-function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral): KnowledgeReferral {
-  const npcName = referral.npcName ?? (referral.npcId ? base.npcs[referral.npcId]?.name : undefined)
+function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral, cityId: string): KnowledgeReferral {
+  const npcName = referral.npcName ?? (referral.npcId ? npcProfileFor(base, referral.city ?? cityId, referral.npcId)?.name : undefined)
   return {
     npcId: referral.npcId,
     npcName,
@@ -763,7 +1147,7 @@ function resolveReferral(base: KnowledgeBase, referral: KnowledgeReferral): Know
 export function intentHighlight(base: KnowledgeBase, intent: KnowledgeIntent): GuideHighlight | undefined {
   if (intent.highlight) return { ...intent.highlight }
   if (isInterfaceIntent(intent) || !intent.referral) return undefined
-  const r = resolveReferral(base, intent.referral)
+  const r = resolveReferral(base, intent.referral, intent.city)
   return {
     kind: 'mapa',
     label: r.npcName ? `${r.npcName} · ${r.place}` : r.place,
@@ -962,7 +1346,7 @@ export function askGuide(
     }
   }
 
-  const referral = intent.referral ? resolveReferral(base, intent.referral) : undefined
+  const referral = intent.referral ? resolveReferral(base, intent.referral, cityId) : undefined
   const clue = intent.unlocksClue && matchesFlag(intent.unlocksClue.ifFlag, flags) ? buildClueEntry(cityId, intent.unlocksClue) : undefined
 
   return {
@@ -1009,7 +1393,7 @@ export function askNpc(
 ): NpcAnswer {
   const cityMeta = base.cities[cityId]
   const lang = cityLangOf(base, cityId)
-  const npc = base.npcs[npcId]?.city === cityId ? base.npcs[npcId] : undefined
+  const npc = npcProfileFor(base, cityId, npcId)
   const npcName = npc?.name ?? npcId
   const npcTone = npc?.tone ?? 'local'
   const persona = {
@@ -1107,7 +1491,7 @@ export function askNpc(
     : cityMeta
       ? cityMeta.notUnderstood[level]
       : fallbackNotUnderstood(level, lang)
-  const referral = intent.referral ? resolveReferral(base, intent.referral) : undefined
+  const referral = intent.referral ? resolveReferral(base, intent.referral, cityId) : undefined
   if (!referral) {
     // Intenção de mundo sem encaminhamento (dado incompleto): admite que não sabe, sem inventar destino.
     return {

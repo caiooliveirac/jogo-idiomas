@@ -25,6 +25,9 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     roux: { id: 'd3AXX0BlgJHYFCuH9X88', nome: 'Emilie - Friendly podcast voice' }, // padeira
     lucie: { id: 'fBpCO0Kf0krKLYGOu65w', nome: 'Émilie - conseillère service client' }, // dona da winstub
     bastien: { id: 'fEtpdogpDkBrq53KdupV', nome: 'David - Professional Narrator' }, // ex-professor, mais velho
+    odile: { id: '5OnMHwgTFgvPVwE8jP6B', nome: 'Anaïs' }, // farmacêutica, meia-idade (acervo ElevenLabs fr)
+    colette: { id: 'K7gx0ylJdff0yjM2uVQS', nome: 'Jeanne Mance' }, // feirante de frutas (acervo fr, sotaque franco-canadense)
+    etienne: { id: 'nbiTBaMRdSobTQJDzIWm', nome: 'Antoine' }, // estudante do cais (acervo fr)
   },
   kyoto: {
     haruto: { id: '4oeIbMTUt5QeJy4ZX1FC', nome: 'Koichi – Deep Cinematic Japanese Voice' }, // carpinteiro, 46
@@ -57,6 +60,7 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     maeve: { id: 'MiL1BpyB6cgn4Az2CPc8', nome: 'Ruth - Warm & Natural' }, // guia de manuscritos, didática
     orla: { id: 'VB4JW7V2WFSp1tEyWbj5', nome: 'Shauna' }, // loja da Arcade, contadora de histórias
     seamus: { id: 'Yg7BKOYPrU9JNQAHZV3V', nome: 'Jemmy | Gentle Irish Storyteller' }, // Merrion Square, calmo
+    eoin: { id: 'GFyWqnwcF2mv6dWlo3u1', nome: 'John - Irish Man' }, // Merrion Square / Trinity, dono da mala verde
   },
 }
 

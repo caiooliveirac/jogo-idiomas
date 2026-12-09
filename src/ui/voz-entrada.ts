@@ -2,6 +2,7 @@
 // Usa só o reconhecimento de voz do próprio navegador (SpeechRecognition / webkitSpeechRecognition): zero API paga.
 // A fábrica é injetável para que tudo seja testável sem navegador. O jogador alterna entre o idioma da cidade e o
 // português (iniciante pode perguntar em PT); o estado "ouvindo" vira `aria-pressed` + classe `.on` no botão.
+import { ic } from './icones.ts'
 import { esc } from './vocab.ts'
 import { langDisplayName, speechLang } from './direcao-texto.ts'
 
@@ -75,10 +76,10 @@ export function renderVozHtml(o: OpcoesVozHtml): string {
   const nomeAlvo = langDisplayName(o.lang)
   const suportado = o.suportado ?? true
   if (!suportado) {
-    return `<button type="button" class="${o.prefixo}-mic alvo-toque sem-voz" disabled aria-disabled="true" aria-label="Voz indisponível neste navegador: escreva a pergunta" title="Este navegador não reconhece voz. Escreva a pergunta.">🎤</button>`
+    return `<button type="button" class="${o.prefixo}-mic alvo-toque sem-voz" disabled aria-disabled="true" aria-label="Voz indisponível neste navegador: escreva a pergunta" title="Este navegador não reconhece voz. Escreva a pergunta.">${ic('mic')}</button>`
   }
   const falarEm = idioma === 'pt' ? 'português' : nomeAlvo
-  return `<button type="button" class="${o.prefixo}-mic alvo-toque" data-voz-mic aria-pressed="false" aria-label="${esc(`Perguntar por voz em ${falarEm}`)}" title="${esc(`Falar em ${falarEm}`)}">🎤</button>`
+  return `<button type="button" class="${o.prefixo}-mic alvo-toque" data-voz-mic aria-pressed="false" aria-label="${esc(`Perguntar por voz em ${falarEm}`)}" title="${esc(`Falar em ${falarEm}`)}">${ic('mic')}</button>`
     + `<button type="button" class="${o.prefixo}-voz-idioma voz-idioma alvo-toque" data-voz-idioma="${idioma}" aria-label="${esc(`Idioma da voz: ${falarEm}. Tocar para alternar entre ${nomeAlvo} e português`)}" title="Alternar idioma da voz">`
     + `<span lang="${esc(o.lang)}"${idioma === 'alvo' ? ' class="on"' : ''}>${esc(rotuloIdiomaVoz(o.lang))}</span>/<span lang="pt"${idioma === 'pt' ? ' class="on"' : ''}>PT</span></button>`
 }

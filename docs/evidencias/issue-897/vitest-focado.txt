@@ -1,0 +1,26 @@
+=== vitest focado (5 arquivos de conhecimento) ===
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/conhecimento-revisao.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 9167[2mms[22m[39m
+   [32m✓[39m revisão adversarial #648: sondagem multilíngue e não-invenção nas 5 cidades [2m(3)[22m
+     [33m[2m✓[22m[39m rejeita falsos positivos curtos, palavras soltas genéricas e perguntas absurdas em todas as 5 cidades[33m 449[2mms[22m[39m
+     [33m[2m✓[22m[39m zero contradição entre Guia e todo NPC dono da intenção nos 3 níveis das 5 cidades[33m 7107[2mms[22m[39m
+   [32m✓[39m revisão adversarial #648: fronteira estrita Guia × NPC e texto limpo da interface [2m(2)[22m
+     [33m[2m✓[22m[39m toda pergunta de interface funciona no Guia nas 5 cidades (lang=pt, com destaque) e é recusada por todo NPC[33m 1362[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 2268[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1656[2mms[22m[39m
+   [32m✓[39m integridade da base canônica (src/content/data/conhecimento/<cidade>.json) [2m(3)[22m
+     [33m[2m✓[22m[39m toda pergunta sugerida casa deterministicamente com a própria intenção canônica[33m 1373[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-conhecimento.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 1444[2mms[22m[39m
+   [32m✓[39m Kyoto · Guia responde em japonês, romaji e português, nos três níveis [2m(28)[22m
+     [33m[2m✓[22m[39m as consultas antigas de Kyoto não sofreram regressão[33m 432[2mms[22m[39m
+   [32m✓[39m Kyoto · perguntar a um morador (askNpc) [2m(4)[22m
+     [33m[2m✓[22m[39m Sakura, Yūki e Daiki respondem o fato canônico no tom deles, sem contradizer o Guia[33m 330[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento-partes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m109 passed[39m[22m[90m (109)[39m
+[2m   Start at [22m 05:06:28
+[2m   Duration [22m 17.57s[2m (tests 90%, import 8%, transform 2%)[22m
+

@@ -1,0 +1,76 @@
+# Verificação completa final — #958
+$ npm run check && npm run build
+exit=0
+
+
+> check
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+manifesto de vozes: 7926 clipes de 6 cidades → public/voz/manifest.json
+índice de perfis: 160 ativos (128 modelos + 0 texturas mobile, 36 ms) → public/perfis-assets.json
+
+ RUN  v5.1.2 /work/repo
+
+não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
+
+ Test Files  296 passed (296)
+      Tests  5189 passed | 1 expected fail | 1 skipped (5191)
+   Start at  12:37:09
+   Duration  830.82s (tests 87%, import 12%, transform 1%)
+
+    Isolate  296 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~37.06s faster with isolate: false — reuses workers across files instead of one per file
+
+matriz do currículo em dia
+lista-alvo de A1: em dia
+lista-alvo de A2: em dia
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 5632 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+  [PASS] cairo (arz) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 19 locais nomeados / 15 placas (meta 6–8) · áudio: 0/480 MP3 (0%), 21474 chars pendentes
+  [PASS] xian (zh) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 31 locais nomeados / 23 placas (meta 6–8) · áudio: 0/1010 MP3 (0%), 17248 chars pendentes
+  [PASS] dublin (en) — densidade: 14 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 27 locais nomeados / 12 placas (meta 6–8) · áudio: 0/383 MP3 (0%), 20121 chars pendentes
+Áudio (read-only public/voz/): 6 MP3 em disco · manifest.json: 6/7926 marcados com bytes · total mundo: 1/7921 MP3, 330687 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (602 arquivos)
+Constituição: 43 links relativos verificados (0 quebrados)
+
+Checklist de prova no jogo (regras não automatizáveis estaticamente):
+  [ ] Princípio #8 (teste criativo): uma pessoa fluente no idioma ainda teria vontade de jogar?
+  [ ] Princípio #9 (desempenho real): 30–60 FPS estáveis no celular testando empiricamente 4 / 8 / 12 NPCs animados.
+  [ ] Princípio #11 (julgamento humano): sensação, ergonomia, ritmo e arte no link de preview (após aprovação).
+  [ ] Percorrer barco/padaria e Strasbourg: escolhas, falha recuperável, retorno, save/reload e previsão/evidência por idioma.
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+  [ ] Legado `idiomas`: inventariar áudios ElevenLabs, narrativas Fable, gramática e FSRS no Mac/magalu antes de gerar novo áudio/texto pago.
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+
+## Build (fim da saída)
+dist/assets/input-iLO1ViK0.js          1,579.01 kB │ gzip: 497.21 kB
+dist/assets/main-ByT2xNiR.js           2,415.61 kB │ gzip: 691.04 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+
+✓ built in 1.53s
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 562 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:     0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:    34.90 kB
+dist-server/conversa.mjs             4,906.60 kB │ gzip: 1,156.18 kB
+
+✓ built in 444ms

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FICHAS } from '../content/conversa/index.ts'
 import { world } from '../content/world.ts'
-import { EIXOS, META_PADRAO, faltas, medir, type Medida } from './metas.ts'
+import { EIXOS, META_PADRAO, faltas, medir, metaDaCidade, type Medida } from './metas.ts'
 
 const kyoto = world.cities.kyoto
 
@@ -39,7 +39,8 @@ describe('metas das cidades', () => {
     for (const [id, city] of Object.entries(world.cities)) {
       const m = medir(city.map, city.content, Object.keys(FICHAS[id] ?? {}).length)
       for (const item of faltas(id, city.content.name ?? id, m)) {
-        expect(m[item.eixo], `${id} ${item.id}`).toBeLessThan(META_PADRAO[item.eixo])
+        // #847: guia tem meta da cidade (= moradores com corpo, pode exceder o padrão 10).
+        expect(m[item.eixo], `${id} ${item.id}`).toBeLessThan(metaDaCidade(m)[item.eixo])
         expect(item.alvo, `${id} ${item.id}`).toBeGreaterThan(m[item.eixo])
       }
     }
@@ -51,5 +52,29 @@ describe('metas das cidades', () => {
     expect(m.missoes).toBeGreaterThanOrEqual(4)
     expect(m.nomes.missoes).toEqual(expect.arrayContaining(['jiaren', 'meitian', 'zhonglou', 'bangmang']))
     expect(faltas('xian', city.content.name ?? 'xian', m).map(i => i.id)).not.toContain('xian-missoes-4')
+  })
+})
+
+// Regra do Caio (09/12): ganho de uma cidade vai para o motor e vira eixo de meta para todas.
+describe('eixos levados de Dublin ao motor (guia e desafios)', () => {
+  it('Dublin, a régua, já bate guia (todo morador com corpo no Guia) e desafios', () => {
+    const d = world.cities.dublin
+    const m = medir(d.map, d.content)
+    expect(metaDaCidade(m).guia).toBe(m.npcs)
+    expect(m.guia).toBe(m.npcs)
+    expect(m.desafios).toBeGreaterThanOrEqual(META_PADRAO.desafios)
+    expect(faltas('dublin', 'Dublin', m).map(i => i.eixo)).not.toEqual(expect.arrayContaining(['guia']))
+  })
+  it('cidade sem desafios nem perfis completos gera lote com id determinístico e o modelo de Dublin no corpo', () => {
+    const base = medir(kyoto.map, kyoto.content)
+    // Kyoto bateu guia (18/18, #971); simula uma cidade com perfis incompletos para gerar o lote de guia.
+    const m = { ...base, guia: Math.max(0, base.guia - 3) }
+    const itens = faltas('kyoto', 'Kyoto', m)
+    const des = itens.find(i => i.eixo === 'desafios')!
+    expect(des.id).toBe(`kyoto-desafios-${Math.min(8, m.desafios + 2)}`)
+    expect(des.corpo).toContain('dublin-storylets.json')
+    const g = itens.find(i => i.eixo === 'guia')!
+    expect(g.corpo).toContain('src/content/data/conhecimento/<cidade>.json')
+    expect(g.titulo).toContain(`meta ${m.npcs}`)
   })
 })

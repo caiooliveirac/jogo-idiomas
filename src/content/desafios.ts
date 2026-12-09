@@ -5,6 +5,8 @@ import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'jso
 import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 import { QUESTS_DUBLIN } from './dublin-desafios.ts'
+import { QUESTS_KYOTO } from './kyoto-desafios.ts'
+import { QUESTS_XIAN } from './xian-desafios.ts'
 
 export const DESAFIO_BARCO: ChallengeDef = {
   // ID estável da proposta original; sem mp3 do barco a modalidade entregue é textual.
@@ -230,4 +232,8 @@ export const QUESTS: QuestDef[] = [
   questFor('strasbourg', DESAFIO_THEO_BIS),
   // Dublin (#674): 7 quests das atividades.
   ...QUESTS_DUBLIN,
+  // Xi'an (#889): 2 quests dos desafios pedagógicos (qingzhensi e liangpi).
+  ...QUESTS_XIAN,
+  // Kyoto (#926): 2 quests dos desafios pedagógicos (michi e shiki).
+  ...QUESTS_KYOTO,
 ]

@@ -1,0 +1,219 @@
+[
+ {
+  "peca": "hapenny",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/hapenny-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/hapenny/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/hapenny/02.jpg",
+   "arte/cidades/dublin/refs/hapenny/04.jpg",
+   "arte/cidades/dublin/refs/hapenny/05.jpg",
+   "arte/cidades/dublin/refs/hapenny/06.jpg",
+   "arte/cidades/dublin/refs/hapenny/07.jpg",
+   "arte/cidades/dublin/refs/hapenny/08.jpg"
+  ]
+ },
+ {
+  "peca": "hapenny",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/hapenny-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/hapenny/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/hapenny/beauty.png",
+   "arte/cidades/dublin/refs/hapenny/02.jpg",
+   "arte/cidades/dublin/refs/hapenny/04.jpg"
+  ]
+ },
+ {
+  "peca": "trinity",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/trinity-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/trinity/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/trinity/05.jpg",
+   "arte/cidades/dublin/refs/trinity/06.jpg",
+   "arte/cidades/dublin/refs/trinity/07.jpg",
+   "arte/cidades/dublin/refs/trinity/08.jpg"
+  ]
+ },
+ {
+  "peca": "trinity",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/trinity-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/trinity/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/trinity/beauty.png",
+   "arte/cidades/dublin/refs/trinity/05.jpg",
+   "arte/cidades/dublin/refs/trinity/06.jpg"
+  ]
+ },
+ {
+  "peca": "templebar",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/templebar-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/templebar/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/templebar/01.jpg",
+   "arte/cidades/dublin/refs/templebar/06.jpg",
+   "arte/cidades/dublin/refs/templebar/02.jpg",
+   "arte/cidades/dublin/refs/templebar/04.jpg"
+  ]
+ },
+ {
+  "peca": "templebar",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/templebar-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/templebar/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/templebar/beauty.png",
+   "arte/cidades/dublin/refs/templebar/01.jpg",
+   "arte/cidades/dublin/refs/templebar/06.jpg"
+  ]
+ },
+ {
+  "peca": "christchurch",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/christchurch-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/christchurch/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/christchurch/01.jpg",
+   "arte/cidades/dublin/refs/christchurch/03.jpg",
+   "arte/cidades/dublin/refs/christchurch/02.jpg",
+   "arte/cidades/dublin/refs/christchurch/06.jpg"
+  ]
+ },
+ {
+  "peca": "christchurch",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/christchurch-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/christchurch/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/christchurch/beauty.png",
+   "arte/cidades/dublin/refs/christchurch/01.jpg",
+   "arte/cidades/dublin/refs/christchurch/03.jpg"
+  ]
+ },
+ {
+  "peca": "castelo",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/castelo-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/castelo/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/castelo/01.jpg",
+   "arte/cidades/dublin/refs/castelo/03.jpg",
+   "arte/cidades/dublin/refs/castelo/05.jpg",
+   "arte/cidades/dublin/refs/castelo/08.jpg"
+  ]
+ },
+ {
+  "peca": "castelo",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/castelo-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/castelo/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/castelo/beauty.png",
+   "arte/cidades/dublin/refs/castelo/01.jpg",
+   "arte/cidades/dublin/refs/castelo/03.jpg"
+  ]
+ },
+ {
+  "peca": "connolly",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/connolly-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/connolly/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/connolly/05.jpg",
+   "arte/cidades/dublin/refs/connolly/06.jpg",
+   "arte/cidades/dublin/refs/connolly/01.jpg",
+   "arte/cidades/dublin/refs/connolly/02.jpg"
+  ]
+ },
+ {
+  "peca": "connolly",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/connolly-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/connolly/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/connolly/beauty.png",
+   "arte/cidades/dublin/refs/connolly/05.jpg",
+   "arte/cidades/dublin/refs/connolly/06.jpg"
+  ]
+ },
+ {
+  "peca": "guinness",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/guinness-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/guinness/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/guinness/01.jpg",
+   "arte/cidades/dublin/refs/guinness/02.jpg",
+   "arte/cidades/dublin/refs/guinness/05.jpg",
+   "arte/cidades/dublin/refs/guinness/07.jpg"
+  ]
+ },
+ {
+  "peca": "guinness",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/guinness-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/guinness/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/guinness/beauty.png",
+   "arte/cidades/dublin/refs/guinness/01.jpg",
+   "arte/cidades/dublin/refs/guinness/02.jpg"
+  ]
+ },
+ {
+  "peca": "beckett",
+  "tipo": "beauty",
+  "prompt": "arte/cidades/dublin/prompts/beckett-beauty.txt",
+  "saida": "arte/cidades/dublin/conceitos/beckett/beauty.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/refs/beckett/02.jpg",
+   "arte/cidades/dublin/refs/beckett/05.jpg",
+   "arte/cidades/dublin/refs/beckett/08.jpg",
+   "arte/cidades/dublin/refs/beckett/03.jpg"
+  ]
+ },
+ {
+  "peca": "beckett",
+  "tipo": "sheet",
+  "prompt": "arte/cidades/dublin/prompts/beckett-sheet.txt",
+  "saida": "arte/cidades/dublin/conceitos/beckett/sheet.png",
+  "refs": [
+   "arte/marcos/kaufhaus/beauty.png",
+   "arte/cidades/dublin/conceitos/beckett/beauty.png",
+   "arte/cidades/dublin/refs/beckett/02.jpg",
+   "arte/cidades/dublin/refs/beckett/05.jpg"
+  ]
+ },
+ {
+  "peca": "casas",
+  "tipo": "kit",
+  "prompt": "arte/cidades/dublin/prompts/casas-kit.txt",
+  "saida": "arte/cidades/dublin/conceitos/casas/kit.png",
+  "refs": [
+   "arte/casas/kitA.png",
+   "arte/cidades/dublin/refs/casas/06.jpg",
+   "arte/cidades/dublin/refs/casas/08.jpg",
+   "arte/cidades/dublin/refs/casas/10.jpg",
+   "arte/cidades/dublin/refs/casas/05.jpg",
+   "arte/cidades/dublin/refs/casas/01.jpg",
+   "arte/cidades/dublin/refs/casas/03.jpg"
+  ]
+ }
+]

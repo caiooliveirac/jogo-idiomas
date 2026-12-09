@@ -1,0 +1,1465 @@
+{
+  "v": 1,
+  "schemaVersion": "1.2.0",
+  "cities": {
+    "cairo": {
+      "id": "cairo",
+      "name": "Cairo · Shari' al-Muizz",
+      "lang": "arz",
+      "notUnderstood": {
+        "A1": {
+          "target": "آسف يا باشا، ما فهمتش.",
+          "pt": "Desculpe, chefe, não entendi."
+        },
+        "A2": {
+          "target": "آسف يا حبيبي، ما فهمتش وما بحبش أخترع.",
+          "pt": "Desculpe, meu querido, não entendi e não gosto de inventar."
+        },
+        "B1": {
+          "target": "يا باشا، دي ما عنديش عنها معلومة أكيدة. اسأل عن حاجة تانية في الشارع.",
+          "pt": "Chefe, não tenho informação confiável sobre isso. Pergunte outra coisa sobre a rua."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "اسأل {npc} في {place}.",
+          "pt": "Pergunte a {npc} em {place}."
+        },
+        "A2": {
+          "target": "الأحسن تسأل {npc} في {place}.",
+          "pt": "O melhor é perguntar para {npc} em {place}."
+        },
+        "B1": {
+          "target": "يا باشا، {npc} في {place} يعرف يساعدك أكتر.",
+          "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "مش فاهم في ده. اسألني عن البلد.",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "معلش، معرفش حاجة عن ده. اسألني عن البلد أو عن شغلي.",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "ده بعيد عن اللي أعرفه. أقدر أحكيلك عن البلد والناس وصنعتي.",
+          "pt": "Isso foge do que eu conheço. Posso contar sobre a cidade, as pessoas e o meu ofício."
+        }
+      }
+    }
+  },
+  "npcs": {
+    "sayyid": {
+      "knownIntents": [
+        "cairo:ahwa-sayyid",
+        "cairo:frutas-nadia",
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "sayyid",
+      "name": "ʿAmm Sayyid",
+      "city": "cairo",
+      "place": "ahwa do ʿAmm Sayyid",
+      "tone": "contador de histórias, caloroso, chama todos de ya basha",
+      "profession": "Dono da ahwa (قهوة, café popular) na Shari' al-Muizz, perto do Complexo de Qalawun; a ahwa era do pai dele.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا باشا! أعرف.",
+          "pt": "Olá, chefe! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! اسأل، أنا أعرف.",
+          "pt": "Olá, meu querido! Pergunte, eu sei."
+        },
+        "B1": {
+          "target": "يا باشا، سؤال جميل! القهوة دي بتاعتي، أعرف كل حاجة عنها.",
+          "pt": "Chefe, que pergunta boa! A ahwa é minha, sei tudo sobre ela."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف يا باشا، ما أعرفش.",
+          "pt": "Desculpe, chefe, não sei."
+        },
+        "A2": {
+          "target": "والله يا حبيبي، دي ما أعرفهاش.",
+          "pt": "Por Deus, meu querido, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا باشا، دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Chefe, isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "hasan": {
+      "knownIntents": [
+        "cairo:ahwa-sayyid",
+        "cairo:qalawun-sabil",
+        "cairo:farmacia-tarek",
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "hasan",
+      "name": "Ḥasan",
+      "city": "cairo",
+      "place": "محطة مصر",
+      "tone": "curioso, prestativo e perguntador",
+      "profession": "Filho do ʿAmm Sayyid; ajuda na ahwa e recebe quem chega da estação محطة مصر, no começo da Shari' al-Muizz.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "viagem",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أعرف.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا! اسأل، أنا أعرف الشارع.",
+          "pt": "Olá! Pergunte, eu conheço a rua."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! أنا أستقبل الناس من المحطة، أعرف الشارع كله.",
+          "pt": "Meu querido, que pergunta boa! Recebo o pessoal da estação, conheço a rua toda."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي. اسأل أبويا عم سيد أو اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área. Pergunte ao meu pai, ʿAmm Sayyid, ou a quem sabe."
+        }
+      }
+    },
+    "salma": {
+      "knownIntents": [
+        "cairo:ahwa-sayyid",
+        "cairo:qalawun-sabil",
+        "cairo:frutas-nadia",
+        "cairo:celular-karim",
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "salma",
+      "name": "Salma",
+      "city": "cairo",
+      "place": "Shari' al-Muizz",
+      "tone": "prestativa, curiosa e contadora de casos",
+      "profession": "Jovem moradora da Shari' al-Muizz; achou a bolsa (شنطة) do ʿAmm Sayyid no banco (دكة) perto da ahwa e quer devolver.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "pessoa",
+        "lugar",
+        "costume",
+        "pista"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أعرف.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا! بص، أنا أعرف الحكاية.",
+          "pt": "Olá! Veja, eu sei a história."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! أنا أعرف الشارع والناس، اسألني.",
+          "pt": "Meu querido, que pergunta boa! Conheço a rua e as pessoas, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área. Pergunte a quem sabe."
+        }
+      }
+    },
+    "nadia": {
+      "knownIntents": [
+        "cairo:frutas-nadia",
+        "cairo:celular-karim",
+        "cairo:farmacia-tarek",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "nadia",
+      "name": "Nadia",
+      "city": "cairo",
+      "place": "Complexo de Qalawun",
+      "tone": "animada, perguntadora e boa de pechincha",
+      "profession": "Dona da banca de frutas (موز e بلح مصري) na calçada leste, em frente ao Complexo de Qalawun; tudo em جنيه.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além de futebol e praia",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أعرف.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا! اسأل، أنا أعرف الأسعار.",
+          "pt": "Olá! Pergunte, eu sei os preços."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! الموز والبلح بتاعي، أعرف كل حاجة عن السوق.",
+          "pt": "Meu querido, que pergunta boa! As bananas e tâmaras são minhas, sei tudo do mercado."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área. Pergunte a quem sabe."
+        }
+      }
+    },
+    "karim": {
+      "knownIntents": [
+        "cairo:qalawun-sabil",
+        "cairo:celular-karim",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "karim",
+      "name": "Karim",
+      "city": "cairo",
+      "place": "Sabil-Kuttab de Katkhuda",
+      "tone": "calado, rápido e honesto",
+      "profession": "Consertador de celulares (بصلح تليفونات) na calçada oeste da Shari' al-Muizz, junto ao Sabil-Kuttab de Katkhuda.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (nunca saiu do Cairo)",
+        "Não sabe vender fruta (isso é com a Nadia)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "pessoa",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا. أعرف.",
+          "pt": "Olá. Eu sei."
+        },
+        "A2": {
+          "target": "أهلا. اسأل، أنا أصلح تليفونات.",
+          "pt": "Olá. Pergunte, eu conserto celulares."
+        },
+        "B1": {
+          "target": "أهلا. التليفونات دي بتاعتي، أعرف كل حاجة عنها. اسأل.",
+          "pt": "Olá. Os celulares são da minha área, sei tudo sobre eles. Pergunte."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف، ما أعرفش.",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "tarek": {
+      "knownIntents": [
+        "cairo:qalawun-sabil",
+        "cairo:farmacia-tarek",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "tarek",
+      "name": "Dr. Tarek",
+      "city": "cairo",
+      "place": "Shari' al-Muizz",
+      "tone": "calmo, honesto e de poucas palavras",
+      "profession": "Farmacêutico veterano (صيدلي) na calçada leste da Shari' al-Muizz, entre a banca da Nadia e o Sabil-Kuttab de Katkhuda.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "preco",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا. أعرف.",
+          "pt": "Olá. Eu sei."
+        },
+        "A2": {
+          "target": "أهلا. اسأل، دي صيدلية.",
+          "pt": "Olá. Pergunte, isto é uma farmácia."
+        },
+        "B1": {
+          "target": "أهلا. الصيدلية دي بتاعتي، أعرف الدوا والروشتة. اسأل.",
+          "pt": "Olá. A farmácia é minha, conheço o remédio e a receita. Pergunte."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف، ما أعرفش.",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش.",
+          "pt": "Por Deus, isso eu não sei."
+        },
+        "B1": {
+          "target": "دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "zeinab": {
+      "id": "zeinab",
+      "name": "Sitt Zeinab",
+      "city": "cairo",
+      "place": "Sabil-Kuttab de Katkhuda",
+      "tone": "carinhosa, antiga moradora da rua, chama todos de ya habibi",
+      "profession": "Moradora antiga da Shari' al-Muizz desde menina, na calçada oeste em frente ao Sabil-Kuttab de Katkhuda; conhece cada canto da rua e mostra qualquer caminho.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "viagem",
+        "costume"
+      ],
+      "knownIntents": [
+        "cairo:caminho-zeinab",
+        "cairo:qalawun-sabil",
+        "cairo:farmacia-tarek",
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أنا زينب، عارفة الشارع.",
+          "pt": "Olá, meu querido! Sou a Zeinab, conheço a rua."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! اسأل، أنا عارفة كل حتة هنا.",
+          "pt": "Olá, meu querido! Pergunte, conheço cada canto aqui."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! أنا ساكنة هنا من زمان، أعرف كل حتة في الشارع.",
+          "pt": "Meu querido, que pergunta boa! Moro aqui há muito tempo, conheço cada canto da rua."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله يا حبيبي، دي ما أعرفهاش.",
+          "pt": "Por Deus, meu querido, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "hoda": {
+      "id": "hoda",
+      "name": "Hoda",
+      "city": "cairo",
+      "place": "Shari' al-Muizz",
+      "tone": "calorosa, ama o próprio kushari, chama todos de ya habibi",
+      "profession": "Dona da barraca de kushari na calçada leste da Shari' al-Muizz, em frente à ahwa do ʿAmm Sayyid; serve prato quente (arroz, lentilha, macarrão e cebola) e não gosta de chá.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não serve chá (isso é com o ʿAmm Sayyid)"
+      ],
+      "knownTopics": [
+        "preco",
+        "costume"
+      ],
+      "knownIntents": [
+        "cairo:kushari-hoda",
+        "cairo:ajuda-costumes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أنا هدى.",
+          "pt": "Olá, meu querido! Eu sou a Hoda."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! اسأل، أنا صاحبة الكشري.",
+          "pt": "Olá, meu querido! Pergunte, eu sou a dona do kushari."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! الكشري بتاعي، أعرف كل حاجة عنه.",
+          "pt": "Meu querido, que pergunta boa! O kushari é meu, sei tudo sobre ele."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله يا حبيبي، دي ما أعرفهاش.",
+          "pt": "Por Deus, meu querido, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "omar": {
+      "id": "omar",
+      "name": "Omar",
+      "city": "cairo",
+      "place": "Suq al-Sagha",
+      "tone": "aberto, direto, chama todos de ya basha",
+      "profession": "Motorista de táxi e vendedor de passagens de trem na entrada sul do Suq al-Sagha, perto da estação Masr (محطة مصر); acorda às 6h, toma café no mercado e trabalha o dia inteiro de táxi.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não serve comida (isso é com a Hoda)"
+      ],
+      "knownTopics": [
+        "viagem",
+        "preco",
+        "costume"
+      ],
+      "knownIntents": [
+        "cairo:taksi-omar",
+        "cairo:ajuda-costumes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا باشا! أنا عمر، سواق تاكسي.",
+          "pt": "Olá, chefe! Eu sou o Omar, motorista de táxi."
+        },
+        "A2": {
+          "target": "أهلا يا باشا! اسأل، أنا أعرف التاكسي والتذاكر.",
+          "pt": "Olá, chefe! Pergunte, sei do táxi e das passagens."
+        },
+        "B1": {
+          "target": "يا باشا، سؤال جميل! التاكسي والتذاكر بتاعتي، أعرف كل حاجة عنهم.",
+          "pt": "Chefe, que pergunta boa! O táxi e as passagens são da minha área, sei tudo sobre eles."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف يا باشا، ما أعرفش.",
+          "pt": "Desculpe, chefe, não sei."
+        },
+        "A2": {
+          "target": "والله يا باشا، دي ما أعرفهاش.",
+          "pt": "Por Deus, chefe, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا باشا، دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Chefe, isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "amira": {
+      "id": "amira",
+      "name": "Amira",
+      "city": "cairo",
+      "place": "Largo do Khan",
+      "tone": "carinhosa, hospitaleira e acolhedora, chama todos de ya habibi",
+      "profession": "Artesã de lanternas de cobre coloridas (فوانيس نحاس ملونة) com ateliê/salinha (أوضة) no Largo do Khan; deixa o livro na mesa (ترابيزة) na sala e recebe visitas com chá ou água, sem café.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não serve café (isso é com o ʿAmm Sayyid na ahwa)",
+        "Não conserta celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume"
+      ],
+      "knownIntents": [
+        "cairo:lanternas-amira",
+        "cairo:ajuda-costumes"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أنا أميرة.",
+          "pt": "Olá, meu querido! Eu sou a Amira."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! أنا أميرة، ساكنة هنا في ساحة الخان.",
+          "pt": "Olá, meu querido! Eu sou a Amira, moro aqui no Largo do Khan."
+        },
+        "B1": {
+          "target": "يا حبيبي، سؤال جميل! أنا أميرة، ساكنة هنا وعندي أوضة صغيرة للشغل.",
+          "pt": "Meu querido, que pergunta boa! Eu moro aqui e tenho uma salinha para o trabalho."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله يا حبيبي، دي ما أعرفهاش.",
+          "pt": "Por Deus, meu querido, isso eu não sei."
+        },
+        "B1": {
+          "target": "يا حبيبي، دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Meu querido, isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": "cairo:ahwa-sayyid",
+      "city": "cairo",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "الشاي بكام في قهوة عم سيد؟",
+        "pt": "Quanto custa o chá na ahwa do ʿAmm Sayyid?"
+      },
+      "aliases": {
+        "pt": [
+          "ahwa",
+          "sayyid",
+          "cha",
+          "cafe",
+          "quanto custa o cha",
+          "shai",
+          "copo de cha",
+          "gamao",
+          "preco de bairro"
+        ],
+        "arz": [
+          "شاي",
+          "الشاي",
+          "قهوة",
+          "القهوة",
+          "عم سيد",
+          "بكام الشاي",
+          "طاولة",
+          "كوباية"
+        ],
+        "rom": [
+          "shay",
+          "shai",
+          "ahwa",
+          "amm sayyid",
+          "bikam il shay",
+          "tawla",
+          "kubaya"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:ahwa-sayyid",
+        "data": {
+          "shaiCents": 150,
+          "place": "ahwa do ʿAmm Sayyid",
+          "npcId": "sayyid"
+        },
+        "text": {
+          "A1": {
+            "target": "قهوة عم سيد في شارع المعز. كوباية الشاي بـ1,50 يورو، سعر الحي مش السياح.",
+            "pt": "A ahwa do ʿAmm Sayyid fica na Shari' al-Muizz. Um copo de chá custa 1,50 € na moeda do jogo — preço de bairro, não de turista."
+          },
+          "A2": {
+            "target": "الشاي قوي وحلو في كوباية إزاز. السعر سعر الحي. القهوة بتقفل الجمعة الظهر للصلاة. الرجالة يلعبوا طاولة.",
+            "pt": "O chá é forte e doce, no copo de vidro, a preço de bairro. A ahwa fecha na sexta ao meio-dia para a oração; os velhos jogam gamão (tawla) na mesa do canto."
+          },
+          "B1": {
+            "target": "القهوة كانت بتاعة أبوه. عم سيد يقول «يا باشا» لكل حد. الشاي عنده يشفي الشوق. حسن ابنه يساعده.",
+            "pt": "A ahwa era do pai dele. O ʿAmm Sayyid chama todos de «ya basha» e diz que o chá dele cura saudade. O filho Ḥasan ajuda e recebe quem chega da estação."
+          }
+        }
+      },
+      "owners": [
+        "sayyid",
+        "hasan",
+        "salma"
+      ],
+      "referral": {
+        "npcId": "sayyid",
+        "npcName": "ʿAmm Sayyid",
+        "place": "ahwa do ʿAmm Sayyid"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "ahwa do ʿAmm Sayyid",
+        "label": "ahwa do ʿAmm Sayyid"
+      }
+    },
+    {
+      "intentId": "cairo:qalawun-sabil",
+      "city": "cairo",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "مجموعة قلاوون والسبيل فين؟",
+        "pt": "Onde ficam o Complexo de Qalawun e o Sabil-Kuttab de Katkhuda?"
+      },
+      "aliases": {
+        "pt": [
+          "qalawun",
+          "sabil",
+          "kuttab",
+          "katkhuda",
+          "complexo",
+          "madrasa",
+          "mausoleu",
+          "fonte",
+          "escola",
+          "bayn al-qasrayn"
+        ],
+        "arz": [
+          "قلاوون",
+          "مجموعة قلاوون",
+          "سبيل",
+          "كتاب",
+          "كتخدا",
+          "سبيل وكتاب",
+          "مدرسة",
+          "بيمارستان"
+        ],
+        "rom": [
+          "qalawun",
+          "sabil",
+          "kuttab",
+          "katkhuda",
+          "madrasa",
+          "bimaristan"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:qalawun-sabil",
+        "data": {
+          "place": "Complexo de Qalawun"
+        },
+        "text": {
+          "A1": {
+            "target": "مجموعة قلاوون على الغرب. السبيل والكتاب على الشرق. السبيل مش جامع.",
+            "pt": "O Complexo de Qalawun fica a oeste; o Sabil-Kuttab de Katkhuda a leste. O sabil é fonte e escola, não mesquita."
+          },
+          "A2": {
+            "target": "مجموعة قلاوون فيها مدرسة وضريح وبيمارستان، على غرب شارع المعز. سبيل وكتاب كتخدا على الشرق، fuente pública e escola.",
+            "pt": "O Complexo de Qalawun (madrasa, mausoléu e bimaristan) toma a frente oeste da Shari' al-Muizz, no trecho Bayn al-Qasrayn. O Sabil-Kuttab de Katkhuda fica solto a leste: é fonte pública e escola, não mesquita."
+          },
+          "B1": {
+            "target": "قلاوون هو معلم الحي. السبيل فيه grade برونز ولوجيا للكتاب. حسن يعرف الشارع كله.",
+            "pt": "Qalawun é o marco do trecho Bayn al-Qasrayn. O sabil tem grade de bronze e a loggia do kuttab. O Ḥasan conhece a rua toda e aponta os dois monumentos."
+          }
+        }
+      },
+      "owners": [
+        "hasan",
+        "salma",
+        "karim",
+        "tarek",
+        "zeinab"
+      ],
+      "referral": {
+        "npcId": "hasan",
+        "npcName": "Ḥasan",
+        "place": "Complexo de Qalawun"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Complexo de Qalawun",
+        "label": "Complexo de Qalawun"
+      }
+    },
+    {
+      "intentId": "cairo:frutas-nadia",
+      "city": "cairo",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "الكيلو موز بكام عند نادية؟",
+        "pt": "Quanto custa o quilo de bananas na banca da Nadia?"
+      },
+      "aliases": {
+        "pt": [
+          "nadia",
+          "banana",
+          "mouz",
+          "tâmara",
+          "balah",
+          "quilo",
+          "libra",
+          "guineh",
+          "quanto custa o quilo",
+          "feira",
+          "ghali"
+        ],
+        "arz": [
+          "موز",
+          "بلح",
+          "نادية",
+          "كيلو",
+          "الكيلو",
+          "بكام الكيلو",
+          "عشرين جنيه",
+          "جنيه",
+          "غالي",
+          "عايز"
+        ],
+        "rom": [
+          "mooz",
+          "balah",
+          "nadia",
+          "kilu",
+          "bikam il kilu",
+          "ishrin gineh",
+          "gineh",
+          "ghali",
+          "aayiz"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:frutas-nadia",
+        "data": {
+          "bananaKiloLibras": 20,
+          "place": "Complexo de Qalawun",
+          "npcId": "nadia"
+        },
+        "text": {
+          "A1": {
+            "target": "نادية تبيع موز وبلح قدام قلاوون. الكيلو موز بعشرين جنيه. مش غالي!",
+            "pt": "A Nadia vende bananas e tâmaras em frente ao Qalawun. O quilo de bananas custa 20 libras. Não é caro!"
+          },
+          "A2": {
+            "target": "كل حاجة بالجنيه هنا، مش بالدولار. السعر تسأله بـ«بكام الكيلو؟». غالي يعني caro. عايز للراجل، عايزة للست.",
+            "pt": "Tudo na banca é em libras egípcias (gineh), nunca em dólar. O preço pergunta-se com «bikam il-kilu?»; caro é «ghali». «Aayiz» é querer (homem), «ayza» (mulher)."
+          },
+          "B1": {
+            "target": "بلح مصري حلو أوي. نادية تقول «اللي يشتكي غالي قبل ما يسمع السعر ما داقش البلح بتاعي». كريم شاطر يصلح أي تليفون.",
+            "pt": "As tâmaras egípcias (balah masri) são bem doces. A Nadia diz que quem reclama «ghali» antes de ouvir o preço ainda não provou o balah dela. Ela acha o Karim «shater» (habilidoso) para consertar celular."
+          }
+        }
+      },
+      "owners": [
+        "nadia",
+        "salma",
+        "sayyid"
+      ],
+      "referral": {
+        "npcId": "nadia",
+        "npcName": "Nadia",
+        "place": "Complexo de Qalawun"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Complexo de Qalawun",
+        "label": "Complexo de Qalawun"
+      }
+    },
+    {
+      "intentId": "cairo:celular-karim",
+      "city": "cairo",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "كريم يصلح تليفونات فين؟",
+        "pt": "Onde o Karim conserta celulares e como combina a retirada?"
+      },
+      "aliases": {
+        "pt": [
+          "karim",
+          "celular",
+          "tilifon",
+          "consertar",
+          "numero",
+          "raqam",
+          "amanha a tarde",
+          "hora marcada",
+          "sabil"
+        ],
+        "arz": [
+          "كريم",
+          "تليفون",
+          "بصلح",
+          "رقم",
+          "رقم تليفونك",
+          "بكرة",
+          "بعد الظهر",
+          "الميعاد",
+          "الساعة كام"
+        ],
+        "rom": [
+          "karim",
+          "tilifon",
+          "basallah",
+          "raam",
+          "bukra",
+          "bad il duhr",
+          "miad",
+          "il saa kam"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:celular-karim",
+        "data": {
+          "place": "Sabil-Kuttab de Katkhuda",
+          "npcId": "karim"
+        },
+        "text": {
+          "A1": {
+            "target": "كريم بصلح تليفونات جنب السبيل. يقول «رقم تليفونك كام؟». بكرة بعد الظهر.",
+            "pt": "O Karim conserta celulares junto ao sabil. Pede «qual é o número do seu celular?». Fica pronto amanhã à tarde."
+          },
+          "A2": {
+            "target": "كريم يصلح تليفونات على الرصيف الغربي جنب سبيل كتخدا. يطلب الرقم عشان يتصل لما يخلص. «تيجي بكرة الساعة كام؟».",
+            "pt": "O Karim conserta celulares na calçada oeste, junto ao Sabil-Kuttab de Katkhuda. Pede o número (raqam) para ligar quando ficar pronto e marca a hora de voltar: «você vem amanhã a que horas?»."
+          },
+          "B1": {
+            "target": "«تعالى في الميعاد» — hora marcada é hora cumprida. كريم قليل الكلام بس شاطر. سلمى ونادية يبعتوا له ناس.",
+            "pt": "«Venha no horário combinado» — hora marcada é hora cumprida. O Karim fala pouco mas é habilidoso; a Salma e a Nadia mandam gente para ele."
+          }
+        }
+      },
+      "owners": [
+        "karim",
+        "salma",
+        "nadia"
+      ],
+      "referral": {
+        "npcId": "karim",
+        "npcName": "Karim",
+        "place": "Sabil-Kuttab de Katkhuda"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Sabil-Kuttab de Katkhuda",
+        "label": "Sabil-Kuttab de Katkhuda"
+      }
+    },
+    {
+      "intentId": "cairo:farmacia-tarek",
+      "city": "cairo",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "فيه صيدلية هنا؟ دكتور طارق فين؟",
+        "pt": "Onde fica a farmácia do Dr. Tarek na Shari' al-Muizz?"
+      },
+      "aliases": {
+        "pt": [
+          "tarek",
+          "farmacia",
+          "saydaliyya",
+          "remedio",
+          "dawa",
+          "receita",
+          "roshtta",
+          "agua",
+          "mayya",
+          "banco",
+          "dikka"
+        ],
+        "arz": [
+          "طارق",
+          "دكتور طارق",
+          "صيدلية",
+          "دوا",
+          "روشتة",
+          "مية",
+          "بنك",
+          "دكة",
+          "صيدلي"
+        ],
+        "rom": [
+          "tarek",
+          "doktor tarek",
+          "saydaliyya",
+          "dawa",
+          "roshitta",
+          "mayya",
+          "bank",
+          "dikka",
+          "saydali"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:farmacia-tarek",
+        "data": {
+          "place": "Shari' al-Muizz",
+          "npcId": "tarek"
+        },
+        "text": {
+          "A1": {
+            "target": "دي صيدلية دكتور طارق على الرصيف الشرقي. الدوا يتاخد مع مية.",
+            "pt": "Esta é a farmácia do Dr. Tarek, na calçada leste. O remédio toma-se com água."
+          },
+          "A2": {
+            "target": "الصيدلية بين بنك نادية والسبيل. عنده دوا وروشتة ومية. البنك هو بنك الفلوس، الدكة بتاعة سلمى للقعاد.",
+            "pt": "A farmácia fica entre a banca da Nadia e o Sabil-Kuttab, na calçada leste. Ele tem remédio (dawa), receita (roshitta) e água (mayya). O banco de dinheiro é «il-bank»; o banco de sentar da Salma é «dikka»."
+          },
+          "B1": {
+            "target": "دكتور طارق صيدلي من زمان. حسن يجيب له شاي من القهوة الساعة عشرة. «خده مع مية» — ياخد الدوا مع مية.",
+            "pt": "O Dr. Tarek é farmacêutico há muito tempo. O Ḥasan traz chá da ahwa às dez da manhã. «Khodu maʿa mayya» — tome o remédio com água."
+          }
+        }
+      },
+      "owners": [
+        "tarek",
+        "hasan",
+        "nadia",
+        "zeinab"
+      ],
+      "referral": {
+        "npcId": "tarek",
+        "npcName": "Dr. Tarek",
+        "place": "Shari' al-Muizz"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Shari' al-Muizz",
+        "label": "Shari' al-Muizz"
+      }
+    },
+    {
+      "intentId": "cairo:estacao-viagem",
+      "city": "cairo",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "محطة مصر فين؟ أروح Freiburg إزاي؟",
+        "pt": "Onde fica a estação محطة مصر e como viajar para Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "estacao",
+          "mahattat masr",
+          "mahatta",
+          "trem",
+          "viajar para freiburg",
+          "ir para freiburg",
+          "bilhete",
+          "passagem",
+          "محطة مصر"
+        ],
+        "arz": [
+          "محطة",
+          "محطة مصر",
+          "المحطة",
+          "قطر",
+          "تذكرة",
+          "فين المحطة"
+        ],
+        "rom": [
+          "mahatta",
+          "mahattat masr",
+          "qatr",
+          "tazkira",
+          "fen il mahatta"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:estacao-viagem",
+        "data": {
+          "place": "محطة مصر",
+          "targetCity": "freiburg",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "محطة مصر في جنوب الشارع. القطر ببلاش وعلى طول: تقدر تسافر Freiburg وStrasbourg وKyoto وXi'an.",
+            "pt": "A estação محطة مصر fica ao sul da rua. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Kyoto e Xi'an."
+          },
+          "A2": {
+            "target": "محطة مصر في أول شارع المعز، وحسن يستقبل الناس هناك. السفر لأي مدينة ببلاش وعلى طول، من غير تذكرة ولا مستوى لغة.",
+            "pt": "A estação محطة مصر (Maḥaṭṭat Maṣr) fica no começo sul da Shari' al-Muizz, onde o Ḥasan recebe quem chega. A viagem para qualquer cidade é gratuita e instantânea, sem bilhete nem nível de idioma."
+          },
+          "B1": {
+            "target": "من محطة مصر تمشي على طول في شارع المعز، وحسن يقول «إنت منين؟» لكل حد يوصل. كل المدن مربوطة ببعض، والقطر مجاني وفوري من غير تذكرة ولا شرط مستوى.",
+            "pt": "Da estação محطة مصر segue-se reto pela Shari' al-Muizz, e o Ḥasan pergunta «de onde você é?» a cada um que chega. Todas as cidades estão conectadas: o trem é gratuito e instantâneo, sem bilhete nem nível de idioma exigido."
+          }
+        }
+      },
+      "owners": [
+        "hasan",
+        "sayyid",
+        "salma",
+        "zeinab"
+      ],
+      "referral": {
+        "npcId": "hasan",
+        "npcName": "Ḥasan",
+        "place": "محطة مصر"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "محطة مصر",
+        "label": "محطة مصر"
+      }
+    },
+    {
+      "intentId": "cairo:ajuda-costumes",
+      "city": "cairo",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "إزاي أطلب مساعدة أو إعادة بالعربي؟",
+        "pt": "Como peço ajuda ou para repetir mais devagar em árabe egípcio?"
+      },
+      "aliases": {
+        "pt": [
+          "ajuda",
+          "repetir",
+          "mais devagar",
+          "nao entendi",
+          "como pedir ajuda",
+          "arabe",
+          "cumprimento",
+          "salam",
+          "ahlan",
+          "de onde",
+          "brasileiro"
+        ],
+        "arz": [
+          "تاني",
+          "لو سمحت",
+          "شوية شوية",
+          "مش فاهم",
+          "السلام عليكم",
+          "أهلا",
+          "منين",
+          "برازيلي",
+          "شكرا"
+        ],
+        "rom": [
+          "tani",
+          "law samaht",
+          "shwayya shwayya",
+          "mish fahim",
+          "issalam alayku",
+          "ahlan",
+          "minen",
+          "barazili",
+          "shukran"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:ajuda-costumes",
+        "data": {
+          "repeat": "تاني، لو سمحت.",
+          "slow": "شوية شوية، لو سمحت.",
+          "bye": "مع السلامة!",
+          "byePt": "Tchau! (vai em paz)"
+        },
+        "text": {
+          "A1": {
+            "target": "قول «تاني، لو سمحت» أو «شوية شوية، لو سمحت». المس الكلمات عشان تحفظها.",
+            "pt": "Diga «Tani, law samaht» (de novo, por favor) ou «Shwayya shwayya, law samaht» (devagarzinho). Toque nas palavras para salvar."
+          },
+          "A2": {
+            "target": "السلام عليكم ردّها وعليكم السلام. أهلا يعني مرحبا. «إنت منين؟» تسأل من أين. برازيلي للراجل، برازيلية للست. ج تنطق g في القاهرة.",
+            "pt": "Ao «issalam alayku» responde-se «wa alayku issalam». «Ahlan» é bem-vindo. «Inta minen?» pergunta de onde você é. Brasileiro é «barazili» (homem) / «baraziliyya» (mulher); no Cairo ج soa g."
+          },
+          "B1": {
+            "target": "«تاني» و«شوية شوية» تطلب الإعادة. عم سيد يقول «يا باشا» وحسن «يا حبيبي». الكلمات المعلمة تتلمس وتتحفظ من غير تكرار.",
+            "pt": "Com «tani» e «shwayya shwayya» pede-se repetição. O ʿAmm Sayyid chama de «ya basha» e o Ḥasan de «ya habibi». As palavras destacadas podem ser tocadas e salvas sem duplicatas."
+          }
+        }
+      },
+      "owners": [
+        "hasan",
+        "sayyid",
+        "salma",
+        "nadia",
+        "karim",
+        "tarek",
+        "zeinab",
+        "hoda",
+        "omar",
+        "amira"
+      ],
+      "referral": {
+        "npcId": "hasan",
+        "npcName": "Ḥasan",
+        "place": "Shari' al-Muizz"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Shari' al-Muizz",
+        "label": "Shari' al-Muizz"
+      }
+    },
+    {
+      "intentId": "cairo:caminho-zeinab",
+      "city": "cairo",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "أروح المحطة إزاي يا ست زينب؟",
+        "pt": "Como vou à estação pelas direções da Sitt Zeinab?"
+      },
+      "aliases": {
+        "pt": [
+          "zeinab",
+          "sitt zeinab",
+          "direcoes da sitt zeinab",
+          "direcoes da zeinab",
+          "caminho ate a estacao",
+          "como chegar a estacao",
+          "andar reto",
+          "estacao a pe",
+          "a pe ate a estacao"
+        ],
+        "arz": [
+          "زينب",
+          "ست زينب",
+          "أروح المحطة إزاي",
+          "الطريق للمحطة",
+          "امشي على طول",
+          "ماتلفش",
+          "يمين ولا شمال",
+          "بعيدة شوية",
+          "السبيل ببلاش",
+          "ببلاش",
+          "عارفة كل حتة",
+          "عارفة الشارع"
+        ],
+        "rom": [
+          "zeinab",
+          "sitt zeinab",
+          "imshi ala tol",
+          "arouh il mahatta ezzay",
+          "ala tol",
+          "bablash",
+          "tarik il mahatta"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:caminho-zeinab",
+        "data": {
+          "place": "Sabil-Kuttab de Katkhuda",
+          "npcId": "zeinab"
+        },
+        "text": {
+          "A1": {
+            "target": "السبيل قدامك على يمينك، جنب القوس. السبيل ببلاش، مش بفلوس.",
+            "pt": "O sabil está à sua frente, à sua direita, perto do arco. O sabil é de graça, não se paga."
+          },
+          "A2": {
+            "target": "امشي على طول في الشارع، وماتلفش يمين ولا شمال. المحطة قدامك في آخر الشارع.",
+            "pt": "Ande reto na rua, e não vire à direita nem à esquerda. A estação está à sua frente, no fim da rua."
+          },
+          "B1": {
+            "target": "المحطة بعيدة شوية، بس على طول. الطريق سهل، والمحطة في آخر شارع المعز.",
+            "pt": "A estação é um pouco longe, mas reto. O caminho é fácil, e a estação fica no fim da rua al-Muizz."
+          }
+        }
+      },
+      "owners": [
+        "zeinab"
+      ],
+      "referral": {
+        "npcId": "zeinab",
+        "npcName": "Sitt Zeinab",
+        "place": "Sabil-Kuttab de Katkhuda"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Sabil-Kuttab de Katkhuda",
+        "label": "Sabil-Kuttab de Katkhuda"
+      }
+    },
+    {
+      "intentId": "cairo:kushari-hoda",
+      "city": "cairo",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "الكشري عند هدى بكام؟",
+        "pt": "Quanto custa o kushari da Hoda?"
+      },
+      "aliases": {
+        "pt": [
+          "kushari",
+          "hoda",
+          "kushari da hoda",
+          "prato de kushari",
+          "quero um prato de kushari",
+          "conta do kushari",
+          "picante",
+          "ingredientes do kushari",
+          "arroz lentilha macarrao cebola"
+        ],
+        "arz": [
+          "كشري",
+          "هدى",
+          "طبق كشري",
+          "رز وعدس ومكرونة وبصل",
+          "حار",
+          "عشرين جنيه",
+          "كشري سخن",
+          "جنيه"
+        ],
+        "rom": [
+          "kushari",
+          "hoda",
+          "taba koshari",
+          "rozz w addas",
+          "ishrin gineh"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:kushari-hoda",
+        "data": {
+          "kushariLibras": 20,
+          "place": "Shari' al-Muizz",
+          "npcId": "hoda"
+        },
+        "text": {
+          "A1": {
+            "target": "طبق كشري سخن. الحساب عشرين جنيه. شكرا يا حبيبي!",
+            "pt": "Um prato de kushari quente. A conta são vinte libras. Obrigada, meu querido!"
+          },
+          "A2": {
+            "target": "رز وعدس ومكرونة وبصل. الحساب عشرين جنيه بس. الشاي عند عم سيد قدام.",
+            "pt": "Arroz, lentilha, macarrão e cebola. A conta são só vinte libras. O chá é com o ʿAmm Sayyid, em frente."
+          },
+          "B1": {
+            "target": "الكشري سخن معمول على الأصول، وشوية حار بس مش حار أوي. الحساب عشرين جنيه بس، رخيص. الشاي عند عم سيد في القهوة.",
+            "pt": "O kushari está quente e bem feito, um pouco picante e não muito. A conta são só vinte libras, barato. O chá é com o ʿAmm Sayyid na ahwa."
+          }
+        }
+      },
+      "owners": [
+        "hoda"
+      ],
+      "referral": {
+        "npcId": "hoda",
+        "npcName": "Hoda",
+        "place": "Shari' al-Muizz"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Shari' al-Muizz",
+        "label": "Shari' al-Muizz"
+      }
+    },
+    {
+      "intentId": "cairo:taksi-omar",
+      "city": "cairo",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "التذكرة بكام عند عمر؟",
+        "pt": "Quanto custa a passagem de trem com o Omar?"
+      },
+      "aliases": {
+        "pt": [
+          "taksi",
+          "taxi",
+          "omar",
+          "suq al-sagha",
+          "passagem de trem",
+          "preco da passagem de trem",
+          "passagem para alexandria",
+          "trem para alexandria",
+          "trem para luxor",
+          "trem regional",
+          "trem as 6h"
+        ],
+        "arz": [
+          "تاكسي",
+          "عمر",
+          "سوق الصاغة",
+          "إسكندرية",
+          "الأقصر",
+          "أسوان",
+          "تذكرة القطر",
+          "التذكرة بكام",
+          "بكام التذكرة",
+          "خمسين جنيه",
+          "سواق",
+          "تاكسي للمحطة",
+          "الساعة ستة"
+        ],
+        "rom": [
+          "taksi",
+          "omar",
+          "suq al-sagha",
+          "alexandria",
+          "luxor",
+          "el tazkara bekam",
+          "tazkara el qatr",
+          "khamsin gineh",
+          "sawaq"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:taksi-omar",
+        "data": {
+          "ticketLibras": 50,
+          "place": "Suq al-Sagha",
+          "npcId": "omar"
+        },
+        "text": {
+          "A1": {
+            "target": "التذكرة بخمسين جنيه. والتاكسي للمحطة رخيص.",
+            "pt": "A passagem custa cinquenta libras. E o táxi para a estação é barato."
+          },
+          "A2": {
+            "target": "التذكرة بخمسين جنيه بس، والتاكسي للمحطة قريب ورخيص.",
+            "pt": "A passagem custa só cinquenta libras, e o táxi para a estação é perto e barato."
+          },
+          "B1": {
+            "target": "القطر بيروح إسكندرية والأقصر وأسوان كل يوم من محطة مصر. أنا كل يوم باصحى الساعة ستة، بشرب قهوة في السوق وبشتغل طول اليوم بالتاكسي.",
+            "pt": "O trem vai para Alexandria, Luxor e Assuã todo dia a partir da estação Masr. Todo dia eu acordo às seis horas, tomo café no mercado e trabalho o dia inteiro de táxi."
+          }
+        }
+      },
+      "owners": [
+        "omar"
+      ],
+      "referral": {
+        "npcId": "omar",
+        "npcName": "Omar",
+        "place": "Suq al-Sagha"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Suq al-Sagha",
+        "label": "Suq al-Sagha"
+      }
+    },
+    {
+      "intentId": "cairo:lanternas-amira",
+      "city": "cairo",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "أميرة بتعمل فوانيس نحاس في ساحة الخان؟",
+        "pt": "A Amira faz lanternas de cobre no Largo do Khan?"
+      },
+      "aliases": {
+        "pt": [
+          "amira",
+          "lanterna da amira",
+          "lanternas da amira",
+          "lanternas de cobre",
+          "lanterna de cobre",
+          "fanoos",
+          "fawanis",
+          "largo do khan",
+          "atelie da amira",
+          "sala da amira",
+          "faz lanternas"
+        ],
+        "arz": [
+          "أميرة",
+          "فانوس",
+          "فوانيس",
+          "الفانوس ده بتاعك",
+          "الفوانيس هنا في الخان",
+          "فوانيس نحاس",
+          "فوانيس نحاس ملونة",
+          "ساحة الخان",
+          "أوضة أميرة",
+          "الخان"
+        ],
+        "rom": [
+          "amira",
+          "fanoos",
+          "fawanis",
+          "el fanoos",
+          "el fawanis",
+          "sahet el khan",
+          "oda amira",
+          "fawanees nuhas"
+        ]
+      },
+      "fact": {
+        "id": "fact:cairo:lanternas-amira",
+        "data": {
+          "place": "Largo do Khan",
+          "npcId": "amira"
+        },
+        "text": {
+          "A1": {
+            "target": "أميرة بتعمل فوانيس في ساحة الخان.",
+            "pt": "A Amira faz lanternas no Largo do Khan."
+          },
+          "A2": {
+            "target": "أميرة بتعمل فوانيس نحاس في ساحة الخان، وعندها أوضة هناك.",
+            "pt": "A Amira faz lanternas de cobre no Largo do Khan e tem uma sala lá."
+          },
+          "B1": {
+            "target": "أميرة بتعمل فوانيس نحاس ملونة في ساحة الخان، وعندها أوضة صغيرة للشغل. الصبح الساحة هادية وجميلة، وبالليل بتبقى زحمة شوية بالناس والفوانيس.",
+            "pt": "A Amira faz lanternas de cobre coloridas no Largo do Khan e tem uma salinha para o trabalho. De manhã a praça é tranquila e bonita; à noite fica um pouco movimentada com gente e lanternas."
+          }
+        }
+      },
+      "owners": [
+        "amira"
+      ],
+      "referral": {
+        "npcId": "amira",
+        "npcName": "Amira",
+        "place": "Largo do Khan"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Largo do Khan",
+        "label": "Largo do Khan"
+      }
+    }
+  ]
+}

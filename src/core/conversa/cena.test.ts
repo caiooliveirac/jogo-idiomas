@@ -4,10 +4,16 @@ import { describe, expect, it } from 'vitest'
 import { FICHAS } from '../../content/conversa/index.ts'
 import { rpg } from '../../content/rpg.ts'
 import { world } from '../../content/world.ts'
-import { newGame, type Game } from '../game.ts'
-import { cenaPendente, fecharCenaPelaConversa } from './cena.ts'
+import { choose, encerrarConversa, newGame, openDialogNode, type Game } from '../game.ts'
+import { dueWords } from '../vocab.ts'
+import { beatsDaPauta, cenaPendente, estadoBeatDaPauta, fecharCenaPelaConversa } from './cena.ts'
 import { enredoDoMorador } from './enredo.ts'
-import { substituiCena } from './gatilho.ts'
+import {
+  arvoreSegurancaAtiva, conversaLivreAutoral, forcarArvoreSeguranca, limparArvoreSeguranca,
+  pautaAtivaParaCena, pautaParaCena, substituiCena, voltarParaArvoreDeAula,
+} from './gatilho.ts'
+import { aplicarRecapitulacaoAula } from './ponte.ts'
+import type { PautaAula } from './tipos.ts'
 
 const T0 = Date.UTC(2026, 11, 7, 12)
 // Como o jogo de verdade: exploração livre (uma cena que termina a aventura não encerra a partida).
@@ -172,5 +178,136 @@ describe('a conversa livre fecha a cena que ela substitui', () => {
     expect(antes).not.toContain(p!.certas[0].de)
     viver(g, npc.id)
     if (g.state.flags.includes(npc.done!)) expect(enredoDoMorador(g, npc.id)).not.toContain('Cena que ainda não aconteceu')
+  })
+})
+
+describe('cena-aula (#846/#912): gatilho com pauta, avanço de beats e árvore de segurança', () => {
+  const pautaMala: PautaAula = {
+    id: 'dublin-mala-ciaran',
+    npc: 'ciaran',
+    node: 'ciaran_mala',
+    beats: ['ciaran_mala', 'ciaran_etiqueta', 'ciaran_achados'],
+    done: 'ciaran:mala',
+    funcao: 'oferecer ajuda, ler etiqueta e decidir destino da mala',
+    itensCaderno: [
+      { orig: 'Can I help?', pt: 'Posso ajudar?', nota: 'oferta direta de ajuda' },
+      { orig: 'a green bag', pt: 'uma mala verde', nota: 'adjetivo antes do substantivo' },
+      { orig: 'Lost and Found', pt: 'Achados e Perdidos', nota: 'balcão de objetos perdidos' },
+    ],
+  }
+
+  const dublinComPauta = (): Game => {
+    const base = world.cities.dublin.content
+    const content = { ...base, pautas: [pautaMala] }
+    return newGame(content, world.cities.dublin.map, 'A1', { now: T0, freeExplore: true }, rpg)
+  }
+
+  it('sem pauta, substituiCena e conversaLivreAutoral preservam 100% o comportamento atual', () => {
+    const g = jogo('dublin')
+    expect(pautaParaCena(g.city, 'ciaran', 'ciaran_mala')).toBeNull()
+    expect(openDialogNode(g, 'ciaran_mala', 'ciaran')).toBe(true)
+    // Ciarán tem `capitulos`: sem pauta, abre sempre pela árvore roteirizada
+    expect(substituiCena(g, 'ciaran', false)).toBe(false)
+    encerrarConversa(g)
+    // Perto do Ciarán com capítulo pendente na rua: conversaLivreAutoral continua retornando null
+    const ciaran = g.city.npcs.find(n => n.id === 'ciaran')!
+    g.state.player = { ...ciaran.at }
+    g.state.closedNear = null
+    g.state.modoConvite = false
+    expect(conversaLivreAutoral(g, npc => Boolean(FICHAS.dublin[npc]))).toBeNull()
+  })
+
+  it('com pauta ativa, substituiCena retorna true para ficha autoral (mesmo com capitulos) e respeita árvore de segurança', () => {
+    const g = dublinComPauta()
+    expect(pautaParaCena(g.city, 'ciaran', 'ciaran_mala')?.id).toBe('dublin-mala-ciaran')
+    expect(openDialogNode(g, 'ciaran_mala', 'ciaran')).toBe(true)
+    expect(pautaAtivaParaCena(g, 'ciaran', 'ciaran_mala')?.id).toBe('dublin-mala-ciaran')
+    expect(substituiCena(g, 'ciaran', false)).toBe(true)
+    // Ficha derivada nunca entra pela pauta autoral
+    expect(substituiCena(g, 'ciaran', true)).toBe(false)
+
+    // Modo árvore de segurança forçado bloqueia a substituição em todo o capítulo da pauta
+    forcarArvoreSeguranca(g, 'ciaran', 'ciaran_mala', 'sem-rede')
+    expect(arvoreSegurancaAtiva(g, 'ciaran', 'ciaran_mala')).toBe(true)
+    expect(arvoreSegurancaAtiva(g, 'ciaran', 'ciaran_etiqueta')).toBe(true)
+    expect(substituiCena(g, 'ciaran', false)).toBe(false)
+
+    // Limpar ou fechar o diálogo libera novamente
+    limparArvoreSeguranca(g, 'ciaran')
+    expect(substituiCena(g, 'ciaran', false)).toBe(true)
+
+    // Quando a pauta já foi concluída, substituiCena volta ao padrão (false para NPC com capitulos)
+    g.state.flags.push('ciaran:mala')
+    expect(pautaAtivaParaCena(g, 'ciaran', 'ciaran_mala')).toBeNull()
+    expect(substituiCena(g, 'ciaran', false)).toBe(false)
+  })
+
+  it('voltarParaArvoreDeAula reabre exatamente no beatAtual e mantém árvore até fechar o diálogo', () => {
+    const g = dublinComPauta()
+    expect(voltarParaArvoreDeAula(g, 'ciaran', 'ciaran_etiqueta', 'teto-diario')).toBe(true)
+    expect(g.state.phase).toBe('dialogo')
+    expect(g.state.talking).toBe('ciaran')
+    expect(g.state.node).toBe('ciaran_etiqueta')
+    expect(substituiCena(g, 'ciaran', false)).toBe(false)
+
+    // Avançando na árvore para ciaran_achados, a rede de segurança continua segurando a cena na árvore
+    const rotaB = g.city.dialog.A1.ciaran_etiqueta.choices.find(c => c.next === 'ciaran_achados')!
+    choose(g, rotaB)
+    expect(g.state.node).toBe('ciaran_achados')
+    expect(substituiCena(g, 'ciaran', false)).toBe(false)
+
+    // Ao encerrar o diálogo, a trava temporária é limpa
+    encerrarConversa(g)
+    expect(arvoreSegurancaAtiva(g, 'ciaran', 'ciaran_achados')).toBe(false)
+  })
+
+  it('avança beats da mala pela Rota A (ciaran_mala → ciaran_etiqueta) sem fechar a aula nem vazar para ciaran_busca', () => {
+    const g = dublinComPauta()
+    const beats = beatsDaPauta(g, pautaMala)
+    expect(beats).toEqual(['ciaran_mala', 'ciaran_etiqueta', 'ciaran_achados'])
+    expect(estadoBeatDaPauta(g, 'ciaran', pautaMala)).toEqual({
+      pautaId: 'dublin-mala-ciaran', beatAtual: 'ciaran_mala', beatResolvido: false,
+    })
+
+    const p1 = fecharCenaPelaConversa(g, 'ciaran', { texto: 'Can I help?', entrada: 'escrita', somenteNos: beats })
+    expect(p1).toMatchObject({ node: 'ciaran_mala', terminou: false, beatAtual: 'ciaran_etiqueta', beatResolvido: false })
+    expect(g.state.flags).toContain('mala:aberta')
+    expect(g.state.flags).not.toContain('ciaran:mala')
+    expect(estadoBeatDaPauta(g, 'ciaran', pautaMala)).toEqual({
+      pautaId: 'dublin-mala-ciaran', beatAtual: 'ciaran_etiqueta', beatResolvido: false,
+    })
+
+    const p2 = fecharCenaPelaConversa(g, 'ciaran', { texto: 'I can find the owner.', entrada: 'escrita', somenteNos: beats })
+    expect(p2).toMatchObject({ node: 'ciaran_etiqueta', terminou: true, beatAtual: 'ciaran_etiqueta', beatResolvido: true })
+    expect(g.state.flags).toEqual(expect.arrayContaining(['mala:aberta', 'mala:investigar', 'mala:decidiu', 'ciaran:mala']))
+    expect(g.state.hero.items['dublin-luggage-tag']).toBe(1)
+
+    // Na fase 4 (variação), mesmo dizendo "Lost and Found, please.", a cena-aula NÃO vaza para `ciaran_busca`
+    expect(fecharCenaPelaConversa(g, 'ciaran', { texto: 'Lost and Found, please.', entrada: 'escrita', somenteNos: beats })).toBeNull()
+    expect(g.state.flags).not.toContain('mala:achados')
+    expect(estadoBeatDaPauta(g, 'ciaran', pautaMala, { beatAtual: p2!.beatAtual, beatResolvido: p2!.beatResolvido })).toEqual({
+      pautaId: 'dublin-mala-ciaran', beatAtual: 'ciaran_etiqueta', beatResolvido: true,
+    })
+  })
+
+  it('avança beats da mala pela Rota B (ciaran_mala → ciaran_etiqueta → ciaran_achados) e salva recapitulação no caderno', () => {
+    const g = dublinComPauta()
+    const beats = beatsDaPauta(g, pautaMala)
+    const p1 = fecharCenaPelaConversa(g, 'ciaran', { texto: 'Can I help?', entrada: 'escrita', somenteNos: beats })
+    expect(p1).toMatchObject({ node: 'ciaran_mala', beatAtual: 'ciaran_etiqueta', beatResolvido: false })
+
+    const p2 = fecharCenaPelaConversa(g, 'ciaran', { texto: 'Lost and Found, please.', entrada: 'escrita', somenteNos: beats })
+    expect(p2).toMatchObject({ node: 'ciaran_etiqueta', terminou: false, beatAtual: 'ciaran_achados', beatResolvido: false })
+
+    const p3 = fecharCenaPelaConversa(g, 'ciaran', { texto: 'My name is Caio. Thank you!', entrada: 'escrita', somenteNos: beats })
+    expect(p3).toMatchObject({ node: 'ciaran_achados', terminou: true, beatAtual: 'ciaran_achados', beatResolvido: true })
+    expect(g.state.flags).toEqual(expect.arrayContaining(['mala:aberta', 'mala:achados', 'mala:decidiu', 'mala:resolvida', 'ciaran:mala']))
+    expect(g.state.hero.items['dublin-lost-found-receipt']).toBe(1)
+
+    // Recapitulação da fase 5 entra no vocab.ts e na fila de revisão espaçada (saveWord normaliza pontuação final)
+    const salvos = aplicarRecapitulacaoAula(g, pautaMala.itensCaderno!, { lang: 'en', npc: 'ciaran', pautaId: pautaMala.id, agora: T0 })
+    expect(salvos).toBe(3)
+    const vencidas = dueWords(g.state.vocab, { lang: 'en', now: T0, limit: 10 }).map(e => e.termo)
+    expect(vencidas).toEqual(expect.arrayContaining(['Can I help', 'a green bag', 'Lost and Found']))
   })
 })

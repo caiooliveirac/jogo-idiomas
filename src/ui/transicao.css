@@ -5,8 +5,8 @@
   background:
     radial-gradient(circle at 20% 15%, rgba(255,255,255,.55), transparent 55%),
     repeating-linear-gradient(0deg, rgba(120,90,50,.035) 0 2px, transparent 2px 26px),
-    #e8d9c0;
-  color: var(--tinta, #2b2420);
+    var(--papel-3);
+  color: var(--tinta);
   opacity: 1; transition: opacity .2s ease-out;
   overflow: auto;
 }
@@ -17,54 +17,56 @@
 
 .tr-postal {
   position: relative; width: min(520px, 100%);
-  background: var(--papel, #fbf5ea); border: 2px solid var(--borda, #d8c6a8); border-radius: 18px;
+  background: var(--papel); border: 2px solid var(--borda); border-radius: var(--raio-g);
   padding: 18px 20px 16px; box-shadow: 0 10px 40px rgba(60,40,20,.22);
   display: grid; gap: 12px;
 }
 /* selo de correio no canto: borda serrilhada feita só com gradiente */
 .tr-postal::after {
-  content: '🚉'; position: absolute; top: 14px; right: 16px; width: 44px; height: 52px;
-  display: grid; place-items: center; font-size: 22px; transform: rotate(4deg);
-  background: #fff; border: 2px dashed var(--borda, #d8c6a8); border-radius: 4px;
+  content: ''; position: absolute; top: 14px; right: 16px; width: 44px; height: 52px;
+  display: grid; place-items: center; transform: rotate(4deg);
+  background: var(--branco); border: 2px dashed var(--borda); border-radius: var(--raio-p);
 }
+.tr-selo { position: absolute; top: 27px; right: 27px; z-index: 1; color: var(--acento); transform: rotate(4deg); line-height: 0; }
+.tr-selo .ic { width: 22px; height: 22px; }
 .tr-cab { padding-right: 56px; }
-.tr-kicker { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #7a6650; }
-.tr-cidade { margin: 2px 0 0; font: 700 clamp(22px, 5.6vw, 28px)/1.15 Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
-.tr-estacao { margin: 4px 0 0; font-size: 15px; }
-.tr-estacao small, .tr-idioma { color: #6b5a48; }
-.tr-idioma { margin: 4px 0 0; font-size: 14px; }
+.tr-kicker { margin: 0; font-size: var(--fs-mini); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.tr-cidade { margin: 2px 0 0; font: 700 clamp(22px, 5.6vw, 28px)/1.15 var(--letra-titulo); }
+.tr-estacao { margin: 4px 0 0; font-size: var(--fs-base); }
+.tr-estacao small, .tr-idioma { color: var(--tinta-2); }
+.tr-idioma { margin: 4px 0 0; font-size: var(--fs-leitura); }
 
 .tr-progresso { display: grid; gap: 4px; }
-.tr-barra { height: 10px; border-radius: 6px; background: #efe3cf; border: 1px solid var(--borda, #d8c6a8); overflow: hidden; }
-.tr-barra > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #c9873a, var(--acento, #b8432f)); transition: width .25s linear; }
-.tr-etapa { margin: 0; display: flex; justify-content: space-between; font-size: 13px; color: #6b5a48; font-variant-numeric: tabular-nums; }
+.tr-barra { height: 10px; border-radius: var(--raio-p); background: #efe3cf; border: 1px solid var(--borda); overflow: hidden; }
+.tr-barra > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #c9873a, var(--acento)); transition: width .25s linear; }
+.tr-etapa { margin: 0; display: flex; justify-content: space-between; font-size: var(--fs-pequena); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 
-.tr-dica { border-top: 2px dotted var(--borda, #d8c6a8); padding-top: 12px; display: grid; gap: 4px; }
-.tr-dica-rotulo { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #7a6650; }
+.tr-dica { border-top: 2px dotted var(--borda); padding-top: 12px; display: grid; gap: 4px; }
+.tr-dica-rotulo { margin: 0; font-size: var(--fs-mini); text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
 .tr-frase { margin: 2px 0 0; font-size: clamp(19px, 4.8vw, 23px); line-height: 1.4; font-weight: 600; unicode-bidi: isolate; }
 .tr-frase:lang(ja) { font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', system-ui, sans-serif; line-break: strict; }
 .tr-frase:lang(zh) { font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; }
 .tr-frase:lang(arz), .tr-frase:lang(ar) { font-family: 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', system-ui, sans-serif; font-size: clamp(22px, 5.4vw, 26px); line-height: 1.6; text-align: right; }
 .tr-leitura { margin: 0; font-style: italic; color: #5b4a3a; }
 .tr-pt { margin: 0; }
-.tr-nota { margin: 4px 0 0; font-size: 13.5px; color: #6b5a48; }
+.tr-nota { margin: 4px 0 0; font-size: var(--fs-pequena); color: var(--tinta-2); }
 [dir="rtl"] { unicode-bidi: isolate; }
 
 .tr-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .tr-btn {
-  min-height: 44px; padding: 8px 14px; font: inherit; font-size: 15px; color: var(--tinta, #2b2420);
-  background: #fff; border: 2px solid var(--borda, #d8c6a8); border-radius: 12px; cursor: pointer;
+  min-height: 44px; padding: 8px 14px; font: inherit; font-size: var(--fs-base); color: var(--tinta);
+  background: var(--branco); border: 2px solid var(--borda); border-radius: var(--raio-m); cursor: pointer;
 }
-.tr-btn:focus-visible { outline: 3px solid var(--acento, #b8432f); outline-offset: 2px; }
-.tr-discreto { background: transparent; border-width: 1px; font-size: 14px; }
+.tr-btn:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.tr-discreto { background: transparent; border-width: 1px; font-size: var(--fs-leitura); }
 .tr-salva { color: #2f6a3a; border-color: #9cc4a3; background: #eef6ef; }
-.tr-principal { background: var(--acento, #b8432f); border-color: var(--acento, #b8432f); color: #fff; font-weight: 600; }
+.tr-principal { background: var(--acento); border-color: var(--acento); color: var(--branco); font-weight: 600; }
 .tr-erro p { margin: 0 0 6px; }
 .tr-falha { border-color: #d9a48f; }
 
 @media (max-width: 420px) {
   .tr-postal { padding: 14px 14px 12px; }
-  .tr-postal::after { width: 36px; height: 42px; font-size: 18px; }
+  .tr-postal::after { width: 36px; height: 42px; font-size: var(--fs-cl-fala); }
 }
 
 /* Hidratação (#663): o cartão já veio pintado no HTML; a dica entra no fim dele sem piscar o resto. */

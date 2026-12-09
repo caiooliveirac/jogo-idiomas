@@ -1,5 +1,6 @@
 // Cartão-postal de viagem (#595) em HTML puro: sem CSS, sem DOM, sem three. Fica separado de
 // transicao.ts para o bootstrap (src/entry.ts) mostrar a falha do motor 3D sem baixar mais nada (#663).
+import { ic } from './icones.ts'
 import type { ProgressoCena } from './viagem.ts'
 import type { DicaEstacao } from '../core/dicas-estacao.ts'
 import { CARTOES_CHEGADA, type CartaoChegada } from '../content/cartoes-chegada.ts'
@@ -57,8 +58,8 @@ export function renderTransicaoHtml(e: EstadoTransicao): string {
   const estacao = d.estacao
     ? `<p class="tr-estacao"><span lang="${esc(d.lang)}"${dir}>${esc(d.estacao)}</span>${d.estacaoPt ? ` <small>· ${esc(d.estacaoPt)}</small>` : ''}</p>`
     : ''
-  const cab = `<header class="tr-cab">` +
-    `<p class="tr-kicker">🚆 Próxima parada</p>` +
+  const cab = `<header class="tr-cab"><span class="tr-selo" aria-hidden="true">${ic('estacao')}</span>` +
+    `<p class="tr-kicker">${ic('trem')} Próxima parada</p>` +
     `<h2 class="tr-cidade">${esc(d.cidade)}</h2>${estacao}` +
     `<p class="tr-idioma">Idioma: <b>${esc(langDisplayName(d.lang))}</b></p>` +
     `</header>`
@@ -79,7 +80,7 @@ export function renderDicaHtml(e: EstadoTransicao): string {
   const dica = e.dica!
   const dir = rtlAttr(dica.lang)
   const acoes = [
-    e.audio ? `<button type="button" class="tr-btn tr-discreto" data-transicao="ouvir">🔊 Ouvir</button>` : '',
+    e.audio ? `<button type="button" class="tr-btn tr-discreto" data-transicao="ouvir">${ic('som')} Ouvir</button>` : '',
     dica.vocab
       ? e.salva
         ? `<button type="button" class="tr-btn tr-discreto tr-salva" data-transicao="salvar" disabled aria-pressed="true">✓ Salva: <span lang="${esc(dica.lang)}"${dir}>${esc(dica.vocab.termo)}</span></button>`

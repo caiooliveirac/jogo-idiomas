@@ -1,0 +1,8 @@
+     [33m[2m✓[22m[39m toda pergunta sugerida casa deterministicamente com a própria intenção canônica[33m 1178[2mms[22m[39m
+ [32m✓[39m src/core/xian-conhecimento.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 431[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m43 passed[39m[22m[90m (43)[39m
+[2m   Start at [22m 03:09:59
+[2m   Duration [22m 13.87s[2m (tests 84%, import 12%, transform 4%)[22m
+

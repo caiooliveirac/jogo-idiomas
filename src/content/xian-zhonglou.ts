@@ -90,9 +90,9 @@ function cenas(n: Level): Dialog {
         de: por('师傅，去鼓楼。', '师傅，去鼓楼，谢谢。', '师傅，去鼓楼。今天很冷，我想去看钟楼。'),
         pt: por('«Shīfu, qù Gǔlóu.» Motorista, à Torre do Tambor.', 'Motorista, à Torre do Tambor, obrigado.', 'Motorista, à Torre do Tambor. Hoje está muito frio; quero ir ver a Torre do Sino.'), ok: true,
         producoes: por(
-          ['师傅，去鼓楼。', '师傅，我去鼓楼。', '师傅，去鼓楼，谢谢。'],
+          ['师傅，我去鼓楼。', '师傅，去鼓楼，谢谢。', '去鼓楼，师傅！'],
           ['师傅，去鼓楼。', '师傅，我去鼓楼，谢谢。', '师傅，去鼓楼。今天很冷。'],
-          ['师傅，去鼓楼。', '师傅，我去鼓楼。', '师傅，去鼓楼。今天很冷，我想去看钟楼。', '师傅，去鼓楼，谢谢。'],
+          ['师傅，去鼓楼。', '师傅，我去鼓楼。', '师傅，去鼓楼，谢谢。'],
         ),
         set: ['zhonglou:liushifu'], reward: { xp: 10, friend: 'Liú Shīfu', stat: { cultura: 1 } }, rewardOnce: 'zhonglou:liushifu:xp', effect: 'fechar',
         reply: [diz('liushifu', {
@@ -184,8 +184,8 @@ function cenas(n: Level): Dialog {
         de: por('今天很冷，多喝热茶！', '今天很冷，你多喝热茶！', '今天很冷，风很大。你多喝热茶！'),
         pt: por('«Jīntiān hěn lěng, duō hē rèchá!» Hoje está muito frio, beba bastante chá quente!', 'Hoje está muito frio, beba bastante chá quente!', 'Hoje está muito frio e venta muito. Beba bastante chá quente!'), ok: true,
         producoes: por(
-          ['今天很冷，多喝热茶！', '今天很冷。你喝热茶！', '风很大，今天很冷。多喝热茶！'],
-          ['今天很冷，多喝热茶！', '今天很冷，你多喝热茶！', '今天很冷，风很大。多喝热茶！'],
+          ['今天很冷。你喝热茶！', '风很大，今天很冷。多喝热茶！', '今天很冷，你也多喝热茶！'],
+          ['今天很冷，多喝热茶！', '今天很冷，风很大。多喝热茶！', '今天很冷，你也多喝热茶！'],
           ['今天很冷，多喝热茶！', '今天很冷，你多喝热茶，别喝冷的。', '风很大，今天很冷。你多喝热茶！'],
         ),
         set: ['zhonglou:laozhou'], reward: { xp: 10, friend: 'Lǎo Zhōu', stat: { cultura: 1 } }, rewardOnce: 'zhonglou:laozhou:xp', effect: 'fechar',
@@ -263,7 +263,7 @@ function cenas(n: Level): Dialog {
         de: por('我周末喜欢打鼓。', '我周末喜欢打鼓，你教我！', '我周末喜欢打鼓。我七点起床，坐地铁来打鼓！'),
         pt: por('«Wǒ zhōumò xǐhuan dǎ gǔ.» Eu gosto de tocar tambor no fim de semana.', 'Eu gosto de tocar tambor no fim de semana; me ensina!', 'Eu gosto de tocar tambor no fim de semana. Levanto às sete e venho de metrô tocar tambor!'), ok: true,
         producoes: por(
-          ['我周末喜欢打鼓。', '我喜欢打鼓，周末也打鼓。', '我周末打鼓，每天七点起床。', '我喜欢周末打鼓。'],
+          ['我喜欢打鼓，周末也打鼓。', '我周末打鼓，每天七点起床。', '我喜欢周末打鼓。'],
           ['我周末喜欢打鼓。', '我喜欢打鼓，周末你教我。', '我周末喜欢打鼓，也喜欢听鼓。', '我喜欢周末打鼓。'],
           ['我周末喜欢打鼓。', '我周末喜欢打鼓，你每天早上教我！', '我喜欢打鼓。我七点起床，坐地铁来打鼓！', '我喜欢周末打鼓。'],
         ),

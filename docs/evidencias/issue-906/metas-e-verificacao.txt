@@ -1,0 +1,22 @@
+Issue #906 — Strasbourg · Place de la Cathédrale: desafios pedagógicos com situação (7 → 8)
+Branch: agente/906-agente-strasbourg-place-de-la-cathedrale
+
+1) Metas após a entrega (`npm run metas -- strasbourg --eixo desafios --minimo 8` e `npm run metas -- strasbourg`):
+- desafios pedagógicos com situação: 8 / 8 (banca-roux, strasbourg-henri-livro, strasbourg-camille-gare, strasbourg-theo-musica, strasbourg-mathis-winstub, strasbourg-bastien-frontiere, strasbourg-odile-pharmacie, strasbourg-theo-bis)
+- código de saída (`--eixo desafios --minimo 8`): 0
+
+2) Zona (`npm run zonas -- --base origin/main --zona cidade:strasbourg`):
+- dentro da zona cidade:strasbourg (0 arquivos fora da zona; `docs/evidencias/**` pertence à zona `livre`)
+
+3) Suíte dedicada (`npx vitest run src/core/strasbourg-desafios.test.ts src/core/strasbourg-moradores-7.test.ts src/core/strasbourg-moradores-10.test.ts`):
+- 3 arquivos · 76 testes aprovados (6 em `src/core/strasbourg-desafios.test.ts`, 41 em `src/core/strasbourg-moradores-7.test.ts`, 29 em `src/core/strasbourg-moradores-10.test.ts`)
+
+4) Verificação completa (`npm run check && npm run build`):
+- `tsc -p .`: OK
+- `vitest run`: 289 arquivos aprovados (289), 4935 testes aprovados, 1 expected fail, 1 skipped (4937)
+- `peso.mjs`: peso fixo por sessão: 7253 B ≈ 2072 tokens
+- `curriculo.mjs --checar`: matriz do currículo em dia
+- `lista-alvo.mjs de --checar` e `--nivel A2 --checar`: em dia
+- `validar-entrega.mjs`: PASS (Cidades validadas: 6 · Quests: 25 · Desafios: 27)
+- `escala.mjs`: calibração 3D OK
+- `npm run build` (`vite build` + `escala.mjs --json` + `metas.mjs --json` + `vite build -c server/vite.config.ts`): OK (código 0)

@@ -1,0 +1,19 @@
+# Rodada de correção: merge de main 7924954d na mission/625
+
+$ npm run check && npm run build
+ Test Files  272 passed (272)
+      Tests  4415 passed | 1 expected fail | 1 skipped (4417)
+matriz do currículo em dia
+✓ built in 1.57s
+✓ built in 408ms
+saida=0
+
+$ npm run metas -- strasbourg --eixo conversa --minimo 6
+Strasbourg · Place de la Cathédrale · moradores na conversa livre: 6 / 6 ✓ bateu, pare aqui
+saida=0
+
+$ npm run zonas -- --base 7924954d --zona cidade:strasbourg
+fora da zona cidade:strasbourg:
+  motor: server/vozes-catalogo.ts, server/vozes.ts, src/core/conversa/escrita.ts, src/core/conversa/local.ts
+  comum: src/content/data/conhecimento.json
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.

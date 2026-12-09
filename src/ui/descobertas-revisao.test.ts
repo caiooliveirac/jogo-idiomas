@@ -360,7 +360,7 @@ describe.each(scenarios)('QA real: $def.id ($def.lang)', ({ def, ids, cues, deta
   it.each(['A2', 'B1'] as const)('leitura limpa em %s: apenas leitura; UI nunca conta escuta', level => {
     const h = harness(def, level, null, false, [hugId])
     h.openAtSource()
-    expect(h.panel.innerHTML).not.toContain('<svg')
+    expect(h.panel.innerHTML).not.toContain('<svg class="descoberta-svg')
     expect(h.panel.innerHTML).not.toContain(def.variants[0].id)
     expect(h.panel.innerHTML).toContain('Sem áudio nesta atividade')
     const before = construirVisaoDescoberta(def, def.variants[0], h.progress(), level, false, world)

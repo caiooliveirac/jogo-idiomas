@@ -4,7 +4,7 @@ import type { PacoteIdioma } from './tipo.ts'
 
 export const pacote: PacoteIdioma = {
   romanizacao: 'vazio (""): francês já usa alfabeto latino',
-  escrita: 'francês padrão natural, com acentos corretos; vous com quem acabou de conhecer',
+  escrita: 'francês padrão natural, com acentos corretos; vous com quem acabou de conhecer, tu só se a ficha ou o jogador puxar',
   // #555: francês de Strasbourg. Sem isto o prompt de fr herdava o japonês (だんごを ください, wakarimasen).
   // #563: o exemplo de correção não pode tratar acento omitido como erro (naoErros diz o contrário): corrige gênero.
   dicas: {

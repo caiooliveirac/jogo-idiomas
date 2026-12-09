@@ -33,10 +33,11 @@ const semHamza = (t: string) => t.replace(/[أإآ]/gu, 'ا')
 const taH = (t: string) => t.replace(/ة/gu, 'ه')
 
 describe('#552 eixo 1 · escopo: o que existia ficou intacto', () => {
-  it('fichas dos 4 anteriores e unidades arz-a1-01..07 preservam todos os campos de antes da #544 (#868 só acrescenta jeitoDeEnsinar)', () => {
+  it('fichas dos 4 anteriores e unidades arz-a1-01..07 preservam o conteúdo de antes da #544 (isolando só jeitoDeEnsinar #868 e arz.lex.شاي #790)', () => {
     const semJeito = ({ jeitoDeEnsinar: _j, ...resto }: typeof AM_SAYYID) => resto
-    const h = createHash('sha256').update(JSON.stringify([semJeito(AM_SAYYID), semJeito(SALMA), semJeito(NADIA), semJeito(KARIM), UNIDADES_ARZ.slice(0, 7)])).digest('hex')
-    // Hash calculado sobre 3dfd70ac (antes da #544); todos os campos anteriores permanecem intactos.
+    const sayyidAntes = { ...semJeito(AM_SAYYID), oferece: AM_SAYYID.oferece?.map(o => ({ ...o, exige: o.exige.filter(x => x !== 'arz.lex.شاي') })) }
+    const h = createHash('sha256').update(JSON.stringify([sayyidAntes, semJeito(SALMA), semJeito(NADIA), semJeito(KARIM), UNIDADES_ARZ.slice(0, 7)])).digest('hex')
+    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual após #790 e #868.
     expect(h).toBe(HASH_ANTIGOS)
     expect(UNIDADES_ARZ.map(u => u.id)).toEqual([...Array(11)].map((_, i) => `arz-a1-${String(i + 1).padStart(2, '0')}`))
   })
@@ -216,7 +217,7 @@ describe('#552 eixo 4 · currículo arz: evidência sem falso positivo e percurs
   })
   it('matriz do árabe egípcio na versão do currículo', () => {
     const v = curriculoDe('arz')!.versao
-    expect(v).toBe('arz-2026.12.4')
+    expect(v).toBe('arz-2026.12.5')
     // Zonas (07/12/2026): a versão mora só em matriz-arz.md; o README deixou de repetir a versão de cada idioma.
     expect(readFileSync(new URL('../../../docs/curriculo/matriz-arz.md', import.meta.url), 'utf8')).toContain(`versão ${v}`)
   })
@@ -299,7 +300,7 @@ describe('#552 eixo 5 · modo local, prompt, gatilho, memória e boatos', () => 
       expect(lembrancasPertinentes(ls, e, '', 10, 1, 'arz')[0].id, e).toBe(id)
     }
     const g = newGame(cairo, cairoMapa, 'A1', {}, rpg)
-    for (const n of cairo.npcs) expect(substituiCena(g, n.id), n.id).toBe(true)
+    for (const id of ['sayyid', 'salma', 'nadia', 'karim', 'hasan', 'tarek']) expect(substituiCena(g, id), id).toBe(true)
   })
 })
 

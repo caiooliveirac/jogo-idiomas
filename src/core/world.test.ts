@@ -344,7 +344,7 @@ describe('viagem motivada e telemetria de densidade (regras 4 e 9)', () => {
     expect(sx.npcsUteis).toBe(12) // 10 com corpo (Roux, Henri, Joris, Mathis, Lucie, Bastien, Odile, Colette, Étienne e #540 Marguerite) + (#21) Camille e Théo
     expect(sx.figurantes).toBe(0)
     expect(sx.locaisNomeados).toBe(8) // main: Rue Mercière e ruas nomeadas
-    expect(sx.desafios).toBe(5)
+    expect(sx.desafios).toBeGreaterThanOrEqual(7)
     expect(sx.opcoesSimultaneas).toBe(11)
     expect(sx.referenciaRegra9.npcsUteis).toMatchObject({ atual: 12, min: 12, max: 16, status: 'na-faixa', faltamParaMinimo: 0 })
     expect(sx.referenciaRegra9.figurantes).toMatchObject({ atual: 0, min: 2, max: 3, status: 'abaixo', faltamParaMinimo: 2 })

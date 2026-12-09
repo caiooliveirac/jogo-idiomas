@@ -1,0 +1,18 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/mundo-integridade.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3901[2mms[22m[39m
+   [32m✓[39m gate #44/#14: integridade completa do conteúdo, flags, desafios, áudio e CEFR [2m(5)[22m
+     [33m[2m✓[22m[39m manifesto offline cobre todas as falas das cidades e metadados de MP3 batem com o arquivo real[33m 1081[2mms[22m[39m
+     [33m[2m✓[22m[39m provas negativas: rejeita nó ausente/ciclo, skill obrigatória, reply vazio, flag circular, áudio fictício e NPC bloqueado[33m 1186[2mms[22m[39m
+   [32m✓[39m rede canônica #7: todos os moradores, todas as intenções e os três níveis [2m(3)[22m
+     [33m[2m✓[22m[39m cada pergunta sugerida resolve a mesma intenção no Guia e em cada NPC; quem não sabe encaminha corretamente[33m 880[2mms[22m[39m
+     [33m[2m✓[22m[39m FAQ de interface: o Guia responde em todas as 5 cidades e todo morador recusa (fora do universo)[33m 304[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-conhecimento.test.ts [2m([22m[2m98 tests[22m[2m)[22m[32m 236[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 232[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m121 passed[39m[22m[90m (121)[39m
+[2m   Start at [22m 12:45:30
+[2m   Duration [22m 6.58s[2m (tests 81%, import 14%, transform 6%)[22m
+

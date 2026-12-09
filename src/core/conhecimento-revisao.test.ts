@@ -3,7 +3,7 @@
 // ausência de seletores CSS no texto do jogador, resolução real de todos os destaques e cobertura de FICHAS.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CANONICAL_KNOWLEDGE, askGuide, askNpc } from './conhecimento.ts'
+import { CANONICAL_KNOWLEDGE, askGuide, askNpc, npcProfileFor } from './conhecimento.ts'
 import {
   applyGuideHighlight,
   clearGuideHighlight,
@@ -187,10 +187,8 @@ describe('revisão adversarial #648: destaques reais e cobertura de FICHAS', () 
   it('todos os moradores da conversa livre (FICHAS) das 5 cidades têm perfil canônico completo', () => {
     for (const [cityId, fichas] of Object.entries(FICHAS)) {
       expect(base.cities[cityId], cityId).toBeDefined()
-      for (const [npcId, ficha] of Object.entries(fichas)) {
-        // #866 / #819: moradores promovidos com `cenaPrimeiro: true` ainda podem não ter perfil no guia determinístico (conhecimento.json, zona comum).
-        if (ficha.cenaPrimeiro && !base.npcs[npcId]) continue
-        const perfil = base.npcs[npcId]
+      for (const npcId of Object.keys(fichas)) {
+        const perfil = npcProfileFor(base, cityId, npcId)!
         expect(perfil, `${cityId}/${npcId}`).toBeDefined()
         // Moradores viajantes presentes em duas cidades (ex.: Haruto em Kyoto/Freiburg, Joris em Freiburg/Strasbourg)
         // mantêm um perfil canônico único em base.npcs vinculado a uma das cidades onde atuam.

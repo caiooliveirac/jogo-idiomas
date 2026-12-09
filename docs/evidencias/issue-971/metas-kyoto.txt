@@ -1,0 +1,37 @@
+
+> metas
+> node scripts/metas.mjs kyoto
+
+
+Kyoto · rua do templo (kyoto): 8/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: Sannenzaka, Ninenzaka, Yasaka-dōri
+  ✓ área caminhável (m²)                              15125 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    190 / 24
+  ✓ moradores com corpo do elenco                        18 / 10
+      já existe: haruto, tanaka, mei, sakura, yuki, fumiko, daiki, kazuo, kosei, ren, aoi, sora, sota, naoko, sato, kenji, yamada, mika
+  ✓ moradores na conversa livre                           6 / 6
+  ✓ missões (fios do caderno)                             8 / 8
+      já existe: kara, matsuri, michi, shiki, aji, omiyage, shigoto, genki
+  ✓ moradores no Guia (perfil de conhecimento)           18 / 18
+      já existe: haruto, tanaka, mei, sakura, yuki, fumiko, daiki, kazuo, kosei, ren, aoi, sora, sota, naoko, sato, kenji, yamada, mika
+  · desafios pedagógicos com situação                     4 / 8
+      já existe: kyoto-michi, kyoto-shiki, kyoto-aji, kyoto-omiyage
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: kyoto-yasaka-no-to, kyoto-oficina-haruto, kyoto-chaya-tanaka
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: kyoto-casa1, kyoto-casa2, kyoto-casa3, kyoto-casa4, kyoto-casa5, kyoto-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: chaya-tanaka
+  → próximo: kyoto-desafios-6 [mission, grupo kyoto:gente]
+  → próximo: kyoto-kit-12 [motor, grupo kyoto:motor]
+  → próximo: kyoto-marcos-5 [motor, grupo kyoto:motor]
+  → próximo: kyoto-interiores-2 [motor, grupo kyoto:motor]
+  → próximo: kyoto-enfeites-3 [motor, grupo kyoto:motor]
+
+> metas
+> node scripts/metas.mjs kyoto --eixo guia --minimo 18
+
+Kyoto · rua do templo · moradores no Guia (perfil de conhecimento): 18 / 18 ✓ bateu, pare aqui

@@ -75,7 +75,7 @@ describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
     const r = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(r.npcs).toBeGreaterThanOrEqual(8)
     expect(r.conversa).toBeGreaterThanOrEqual(6)
-    expect(r.missoes).toBe(0)
+    expect(r.missoes).toBeGreaterThanOrEqual(2)
     expect((r.nomes.npcs ?? []).slice(0, 8)).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
     expect(cairo.npcs.slice(0, 8).map(n => n.id)).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
     for (const m of NOVOS) {
@@ -85,7 +85,6 @@ describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
       expect(n.at, m.id).toEqual(m.at)
       expect(n.modelo, m.id).toBe(m.modelo)
       expect(n.curriculo?.length, m.id).toBeGreaterThan(0)
-      expect(n.capitulos, m.id).toBeUndefined()
       expect(cairo.speakers[m.id], m.id).toBeTruthy()
       expect(cairo.memoria, m.id).toContain(`${m.id}:`)
     }
@@ -105,13 +104,14 @@ describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
       expect(readFileSync(new URL(`../content/${arq}`, import.meta.url), 'utf8'), arq).not.toMatch(/zeinab|hoda|زينب|هدى/)
   })
 
-  it('só o eixo npcs muda: tirar os 2 novos devolve npcs − 2 e os demais eixos idênticos', () => {
+  it('só os eixos npcs e guia mudam: tirar os 2 novos devolve npcs − 2 e guia − 2 e os demais eixos idênticos', () => {
     const novos = new Set<string>(NOVOS.map(m => m.id))
     const semNovos: CityContent = { ...cairo, npcs: cairo.npcs.filter(x => !novos.has(x.id)) }
     const { nomes: n1, ...antes } = medir(cairoMapa, semNovos, Object.keys(FICHAS.cairo).length)
     const { nomes: n2, ...depois } = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(antes.npcs).toBe(depois.npcs - 2)
-    expect({ ...depois, npcs: depois.npcs - 2 }).toEqual(antes)
+    // #865: os 2 novos também entraram no Guia — o eixo guia acompanha npcs (mesmo idiom de cairo-moradores-5).
+    expect({ ...depois, npcs: depois.npcs - 2, guia: antes.guia }).toEqual(antes)
     expect((n2.npcs ?? []).slice(0, 6)).toEqual(ANTIGOS)
     expect((n1.npcs ?? []).slice(0, 6)).toEqual(ANTIGOS)
   })

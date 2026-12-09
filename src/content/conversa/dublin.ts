@@ -1,4 +1,4 @@
-// Conversa livre em Dublin (#683, #854): fichas autorais completas dos 14 moradores da cidade —
+// Conversa livre em Dublin (#683, #854, #946): fichas autorais completas dos 14 moradores da cidade —
 // Ciarán (Connolly Station), Aoife (The Liffey Lantern), Niamh (Moore Street Market), Maeve (Trinity College),
 // Orla (George’s Street Arcade), Séamus (Merrion Bookshop & Tea Room), Siobhán (Ha’penny Bridge),
 // Declan (Temple Bar), Pádraig (Moore Street Market), Aisling (Grafton Street), Eoin (Merrion Square / Trinity),
@@ -32,6 +32,7 @@ export const CIARAN: FichaDublin = {
     'Niamh: a feirante da Moore Street; compra dela o soda bread de manhã, às oito, a caminho da estação',
     'Aoife: dona da The Liffey Lantern; toma chá lá às sete da noite, depois do turno',
     'Maeve: a estudante de Trinity que pega o DART para Howth no fim de semana e sempre ajuda com pistas de história',
+    'Eoin: o estudante que perdeu uma mala em Connolly; encontra-o às oito e meia no balcão',
     'Séamus: o livreiro de Merrion Square; manda para ele quem pergunta por guias de bolso e mapas',
     'Colin: colega da Irish Rail em Connolly; trocam turno e novidades das quays às seis da tarde',
     'Siobhán: a guia da Ha’penny Bridge; repara em todo mundo que atravessa o rio e costuma ajudar quando um viajante perde algo',
@@ -41,7 +42,7 @@ export const CIARAN: FichaDublin = {
     'A estação foi inaugurada em 1844 (Amiens Street) e renomeada em 1966 em homenagem a James Connolly, líder do Levante de 1916.',
     'Connolly Station é o terminal do trem Enterprise Dublin–Belfast, da linha costeira DART (que vai ao norte até Howth) e do bonde Luas Red Line.',
     'No jogo, a viagem pelo portal de Connolly Station é gratuita e instantânea: zero euro, zero minuto.',
-    'Hoje alguém deixou uma mala verde (green bag) na plataforma dois depois que o trem partiu; na etiqueta há as iniciais E. D. e o trem das 10:15 vindo de Belfast, e dentro há um recibo de uma banca do mercado da Moore Street.',
+    'Hoje alguém deixou uma mala verde (green bag ou green suitcase) na plataforma dois depois que o trem partiu; na etiqueta há as iniciais E. D. e o trem das 10:15 vindo de Belfast, e dentro há um recibo de uma banca do mercado da Moore Street. O enredo confirma se foi registrada ou devolvida; não presumir o desfecho.',
     'Sobre a mala verde, dá ao visitante duas opções reais: investigar pela cidade para achar o dono (perguntando à Siobhán na Ha’penny Bridge, à Aoife no pub ou à Maeve no Trinity) ou registrar no Lost & Found logo atrás da bilheteria (pedindo o nome e onde está hospedado, com protocolo para o dono retirar até as dez da noite).',
     'Para entregar uma mala perdida ao dono, confere sempre a descrição dela, o horário do trem ou um recibo com o nome.',
     'Não vende nada: comida é com a Niamh na Moore Street ou com a Aoife na The Liffey Lantern; guias e mapas, com o Séamus ou a Orla.',
@@ -61,7 +62,7 @@ export const CIARAN: FichaDublin = {
     { orig: 'the platform', rom: '', pt: 'a plataforma', nota: '"Which platform?" — "Platform two, for the Belfast train."' },
     { orig: 'the timetable', rom: '', pt: 'o quadro de horários', nota: 'O painel de partidas da estação. "What time is the next train to Howth?"' },
   ],
-  encontros: [{ com: 'niamh', hora: 8 }, { com: 'colin', hora: 18 }, { com: 'aoife', hora: 19 }],
+  encontros: [{ com: 'niamh', hora: 8 }, { com: 'eoin', hora: 8.5 }, { com: 'maeve', hora: 9 }, { com: 'colin', hora: 18 }, { com: 'aoife', hora: 19 }],
   oportunidades: [{
     situacao: 'Perguntar pela plataforma',
     objetivo: 'en.can.localizar',
@@ -71,6 +72,15 @@ export const CIARAN: FichaDublin = {
     aberta: { orig: 'Where do you need to go?', rom: '', pt: 'Para onde você precisa ir?' },
     alternativas: [{ orig: 'Which train goes to Howth?', rom: '', pt: 'Que trem vai para Howth?' }],
     reencontro: 'A Maeve pergunta a mesma coisa quando vai a Howth no fim de semana.',
+  }, {
+    situacao: 'Retomar a notícia da mala esquecida',
+    objetivo: 'en.can.descrever-objeto',
+    motivo: 'Se a memória trouxer a mala, pergunta pelo dono ou pelo protocolo sem presumir o resultado.',
+    expressoes: ['en.lex.green-bag', 'en.lex.luggage-tag', 'en.lex.owner', 'en.lex.receipt', 'en.lex.lost-and-found'],
+    fechada: { orig: 'Was the suitcase green?', rom: '', pt: 'A mala era verde?' },
+    aberta: { orig: 'Any news from the owner?', rom: '', pt: 'Alguma notícia do dono?' },
+    alternativas: [{ orig: 'Could I help you find the owner?', rom: '', pt: 'Eu poderia ajudar a encontrar o dono?' }],
+    reencontro: 'Maeve comenta o que ouviu do Ciarán; Eoin identifica a própria mala.',
   }],
   local: {
     saudacao: [{ orig: 'Hello. Welcome to Connolly. Can I help you?', rom: '', pt: 'Olá. Bem-vindo a Connolly. Posso ajudar?' }, { orig: 'Morning. Where are you going?', rom: '', pt: 'Bom dia. Para onde você vai?' }],
@@ -236,6 +246,7 @@ export const MAEVE: FichaDublin = {
     'O Book of Kells é um manuscrito iluminado dos quatro Evangelhos em latim feito por vários monges ao longo de anos, por volta do ano 800.',
     'O Long Room da Old Library tem quase 65 metros e milhares de livros antigos.',
     'Não vende nada; para comprar guia ou mapa, manda o jogador ao Séamus ou à Orla.',
+    'Eoin é colega da turma de história à noite. Se ouvir de Ciarán sobre a mala verde com etiqueta E. D., pode ligar as iniciais ao colega; não presume que a mala foi devolvida.',
     'No fim de semana pega o DART em Connolly Station para Howth.',
   ],
   improvisavel: ['quantos visitantes vieram hoje', 'o que está estudando para a prova', 'qual página do manuscrito está aberta', 'o movimento no pátio de College Green'],
@@ -252,7 +263,7 @@ export const MAEVE: FichaDublin = {
     { orig: 'the Book of Kells', rom: '', pt: 'o Livro de Kells', nota: 'Manuscrito dos Evangelhos, por volta do ano 800.' },
     { orig: 'the manuscript', rom: '', pt: 'o manuscrito', nota: 'Escrito e pintado à mão por monges.' },
   ],
-  encontros: [{ com: 'seamus', hora: 10 }, { com: 'aoife', hora: 17 }, { com: 'eoin', hora: 19 }],
+  encontros: [{ com: 'ciaran', hora: 9 }, { com: 'seamus', hora: 10 }, { com: 'aoife', hora: 17 }, { com: 'eoin', hora: 19 }],
   oportunidades: [{
     situacao: 'Dar uma opinião',
     objetivo: 'en.can.opiniao',
@@ -262,6 +273,15 @@ export const MAEVE: FichaDublin = {
     aberta: { orig: 'What do you think of the Book of Kells?', rom: '', pt: 'O que você acha do Livro de Kells?' },
     alternativas: [{ orig: 'It’s beautiful!', rom: '', pt: 'É lindo!' }],
     reencontro: 'O Séamus pergunta o que o jogador achou da biblioteca na manhã seguinte.',
+  }, {
+    situacao: 'Comentar uma notícia da estação',
+    objetivo: 'en.can.contar-passado',
+    motivo: 'Se ouviu de Ciarán sobre a mala verde, pergunta ao jogador o que aconteceu.',
+    expressoes: ['en.lex.green-bag', 'en.lex.train', 'en.lex.owner', 'en.lex.luggage-tag'],
+    fechada: { orig: 'Was it the train from Belfast?', rom: '', pt: 'Era o trem de Belfast?' },
+    aberta: { orig: 'Where did you find the green bag?', rom: '', pt: 'Onde você encontrou a mala verde?' },
+    alternativas: [{ orig: 'I found it on platform two.', rom: '', pt: 'Encontrei na plataforma dois.' }],
+    reencontro: 'Eoin pode confirmar os detalhes da viagem.',
   }],
   local: {
     saudacao: [{ orig: 'Hi! Welcome to Trinity! Have you seen the library?', rom: '', pt: 'Oi! Bem-vindo ao Trinity! Você já viu a biblioteca?' }],
@@ -693,6 +713,7 @@ export const EOIN: FichaDublin = {
     'Estuda a arquitetura georgiana de Dublin (século XVIII, planejada a partir da década de 1760): tijolo vermelho ou marrom, proporção clássica das janelas (maiores no primeiro andar nobre e diminuindo nos andares de cima), portas coloridas com fanlights semicirculares de vidro em leque e grades de ferro forjado.',
     'Conhece bem Merrion Square (onde moraram Oscar Wilde no nº 1 e Daniel O’Connell no nº 58, além do parque central com a estátua de Wilde) e a National Gallery em Merrion Square West (entrada gratuita).',
     'Quando recupera a mala, retribui com um bilhete de agradecimento e recomenda a palestra da Maeve no Trinity College às quintas-feiras.',
+    'Só agradece pela devolução ou registro se o enredo ou as lembranças confirmarem o que o jogador fez; antes disso, pede ajuda.',
     'Não vende nada; agradece com gratidão genuína quem o ajuda.',
   ],
   improvisavel: ['qual porta georgiana desenhou na hora do almoço', 'como estava o tempo em Belfast nesta semana', 'um trabalho difícil da aula da noite no Trinity', 'uma correria recente no escritório'],
@@ -700,7 +721,7 @@ export const EOIN: FichaDublin = {
   curiosidades: ['como são as casas antigas ou a arquitetura no Brasil', 'se o jogador trabalha ou estuda também', 'se o jogador já reparou na diferença de tamanho das janelas de Merrion Square'],
   motivo: 'Sabe como é se sentir perdido e sem tempo numa cidade movimentada; quando o jogador puxa conversa em inglês ou ajuda com a mala, ele para um minuto para retribuir de verdade.',
   rotina: {
-    manha: 'chega ao escritório em Merrion Square (nas sextas, volta no trem das 10:15 de Belfast)',
+    manha: 'passa pelo balcão de Connolly às oito e meia e chega ao escritório em Merrion Square (nas sextas, volta no trem das 10:15 de Belfast)',
     tarde: 'no intervalo da uma, passa na livraria do Séamus e desenha portas na praça até voltar ao trabalho até as seis',
     noite: 'vai para a turma da noite no Trinity College com a Maeve às sete',
   },
@@ -709,12 +730,21 @@ export const EOIN: FichaDublin = {
     { orig: 'the door', rom: '', pt: 'a porta', nota: 'As portas georgianas coloridas de Merrion Square que ele desenha no caderno.' },
     { orig: 'the notebook', rom: '', pt: 'o caderno', nota: 'Caderno quadriculado com medidas de janelas e fachadas de Dublin.' },
   ],
-  encontros: [{ com: 'seamus', hora: 13 }, { com: 'maeve', hora: 19 }],
+  encontros: [{ com: 'ciaran', hora: 8.5 }, { com: 'seamus', hora: 13 }, { com: 'maeve', hora: 19 }],
   oportunidades: [{
+    situacao: 'Descrever a mala perdida',
+    objetivo: 'en.can.descrever-objeto',
+    motivo: 'Precisa confirmar que a mala encontrada é a sua sem confundir com outra.',
+    expressoes: ['en.lex.green-bag', 'en.lex.suitcase', 'en.lex.luggage-tag', 'en.lex.receipt'],
+    fechada: { orig: 'Was the bag green or red?', rom: '', pt: 'A mala era verde ou vermelha?' },
+    aberta: { orig: 'What was on the luggage tag?', rom: '', pt: 'O que estava na etiqueta da mala?' },
+    alternativas: [{ orig: 'It was a green bag.', rom: '', pt: 'Era uma mala verde.' }],
+    reencontro: 'Ciarán confere a descrição no balcão.',
+  }, {
     situacao: 'Contar o que aconteceu no passado',
     objetivo: 'en.can.contar-passado',
     motivo: 'Vive correndo entre Belfast, o escritório e o Trinity e precisa relatar fatos passados com clareza.',
-    expressoes: ['en.lex.suitcase', 'en.lex.notebook'],
+    expressoes: ['en.lex.suitcase', 'en.lex.notebook', 'en.lex.train', 'en.lex.platform', 'en.lex.owner', 'en.lex.lost-and-found'],
     fechada: { orig: 'Did you arrive by train today?', rom: '', pt: 'Você chegou de trem hoje?' },
     aberta: { orig: 'What did you do this morning in Dublin?', rom: '', pt: 'O que você fez hoje de manhã em Dublin?' },
     alternativas: [{ orig: 'I walked around the city.', rom: '', pt: 'Eu caminhei pela cidade.' }],
@@ -722,8 +752,8 @@ export const EOIN: FichaDublin = {
   }],
   local: {
     saudacao: [
-      { orig: 'Hi! Sorry, I’m a bit busy — just heading back to Merrion Square.', rom: '', pt: 'Oi! Desculpe, estou meio corrido — voltando agora para Merrion Square.' },
       { orig: 'Hello! Taking a quick breather between the office and Trinity. Enjoying Merrion Square?', rom: '', pt: 'Olá! Dando uma pausa rápida entre o escritório e o Trinity. Curtindo Merrion Square?' },
+      { orig: 'Hi! Sorry, I’m a bit busy — just heading back to Merrion Square.', rom: '', pt: 'Oi! Desculpe, estou meio corrido — voltando agora para Merrion Square.' },
     ],
     retorno: [{ orig: 'Oh, hi again! Good to see you. How’s Dublin treating you?', rom: '', pt: 'Ah, oi de novo! Bom te ver. Como Dublin está te tratando?' }],
     obrigado: [{ orig: 'Thanks a million — you’re a star!', rom: '', pt: 'Muitíssimo obrigado — você é demais!' }],
@@ -955,7 +985,7 @@ export const FICHAS_DUBLIN: Record<string, FichaDublin> = {
 
 const jogo = (secao: string) => ({ fonte: 'jogo-dublin', secao })
 
-/** Percurso de inglês em Dublin: A1 (6 unidades) → A2 (3) → B1 (3), distribuído entre os moradores do núcleo central.
+/** Percurso de inglês em Dublin: A1 (6 unidades) → A2 (3) → B1 (3), distribuído entre os moradores do núcleo central e Eoin.
  *  Todo id `can`/`gram` vem do currículo de inglês; todo `en.lex.*`, de src/content/dublin-lexico.ts. */
 export const UNIDADES_EN: Unidade[] = [
   { id: 'en-a1-01', lang: 'en', nivel: 'A1', ordem: 1, npc: 'ciaran', titulo: 'Hello!', objetivo: 'cumprimentar, agradecer e se despedir no balcão da estação',
@@ -1013,10 +1043,10 @@ export const UNIDADES_EN: Unidade[] = [
     oportunidades: ['o Séamus mostra o guia de bolso (4,00 €) e pergunta aonde o jogador vai', 'perguntar ao Ciarán pelo DART para Howth'],
     retorno: ['o Ciarán confere o horário do DART', 'a Maeve recomenda Howth no fim de semana'],
     fontes: [jogo('conversa livre · Merrion Bookshop & Tea Room')] },
-  { id: 'en-b1-03', lang: 'en', nivel: 'B1', ordem: 203, npc: 'ciaran', titulo: 'The forgotten suitcase', objetivo: 'relatar um problema no passado com detalhes (horário, plataforma, recibo) e resolver',
+  { id: 'en-b1-03', lang: 'en', nivel: 'B1', ordem: 203, npc: 'eoin', titulo: 'The forgotten suitcase', objetivo: 'relatar um problema no passado com detalhes (horário, plataforma, recibo) e resolver',
     can: ['en.can.contar-passado', 'en.can.descrever'], requer: ['en.can.horas', 'en.can.descrever'], alvos: ['en.can.contar-passado', 'en.can.descrever', 'en.lex.suitcase', 'en.lex.platform'],
-    oportunidades: ['o Ciarán pergunta quando e onde a mala foi esquecida', 'cruzar a pista do recibo com a Siobhán, a Aoife ou a Maeve'],
-    retorno: ['a Niamh lembra quem passou com uma mala verde de manhã', 'a Orla conta que já recebeu objetos sem dono do Ciarán'],
+    oportunidades: ['o Eoin e o Ciarán perguntam quando e onde a mala foi esquecida', 'cruzar a pista do recibo com a Siobhán, a Aoife, a Maeve ou a Niamh'],
+    retorno: ['o Ciarán pergunta pelo dono da mala verde e a Niamh lembra quem passou de manhã', 'a Maeve retoma a notícia do trem de Belfast'],
     fontes: [jogo('conversa livre · achados e perdidos de Connolly Station')] },
 ]
 

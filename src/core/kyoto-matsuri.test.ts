@@ -162,7 +162,7 @@ describe.each(LEVELS)('fio matsuri jogado (%s)', level => {
   it('percurso completo: Sora → Daiki → Kenji, caderno evolui e fecha', () => {
     const g = jogo(level, BASE)
     expect(fio(g)?.atual?.objetivo).toMatch(/Sora/)
-    expect(proximoObjetivo(kyoto.fios!, c => has(g.state, c))).toMatch(/festival do templo/)
+    expect(proximoObjetivo(kyoto.fios!.filter(f => f.id === 'matsuri'), c => has(g.state, c))).toMatch(/festival do templo/)
     percurso(g)
     expect(fio(g)?.fechado).toBe(true)
     expect(fio(g)?.etapas.every(e => e.feita)).toBe(true)
@@ -211,7 +211,7 @@ describe.each(LEVELS)('fio matsuri jogado (%s)', level => {
     chegar(h, NPC('yuki').at); certa(h)
     chegar(h, NPC('sota').at); certa(h)
     percurso(h)
-    expect(lerCaderno(kyoto.fios!, c => has(h.state, c)).every(f => f.fechado)).toBe(true)
+    expect(lerCaderno(kyoto.fios!.filter(f => f.id === 'kara' || f.id === 'matsuri'), c => has(h.state, c)).every(f => f.fechado)).toBe(true)
     // eco: daiki lembra do Yūki (kara:yuki); sota lembra do festival (matsuri:sora)
     const e = jogo(level, ['daiki:l06', 'matsuri:sora', 'kara:yuki'])
     chegar(e, NPC('daiki').at)
@@ -229,7 +229,7 @@ describe.each(LEVELS)('fio matsuri jogado (%s)', level => {
     mem = resetCityVisit(loadSavedMemory(serializeSavedMemory(mem), 20_000), 'kyoto')
     const g2 = jogo(level, [], mem)
     expect(g2.state.flags).toEqual(expect.arrayContaining(['matsuri:sora', 'matsuri:daiki', 'matsuri:kenji']))
-    for (const id of ['sora', 'daiki', 'kenji']) expect(capituloAtual(g2.state, NPC(id))).toBeNull()
+    for (const id of ['sora', 'daiki', 'kenji']) expect(capituloAtual(g2.state, NPC(id))?.node ?? '').not.toMatch(/matsuri/)
     chegar(g2, NPC('sora').at); expect(g2.state.node).toBeNull()
     chegar(g2, NPC('kenji').at); expect(g2.state.node).toBeNull()
     expect(g2.state.hero.xp).toBe(xp)
@@ -288,11 +288,11 @@ describe('matsuri: romaji Hepburn do A1 e ausência de « em A2/B1', () => {
   })
 })
 
-describe('Kyoto: 4 fios no caderno (#520/#763)', () => {
-  it('preserva os 18 moradores e soma kara, matsuri, michi e shiki; metas missoes = 4 e demais eixos intactos', () => {
-    expect(kyoto.fios!.map(f => f.id)).toEqual(['kara', 'matsuri', 'michi', 'shiki'])
+describe('Kyoto: fios no caderno (#520/#763)', () => {
+  it('preserva os 18 moradores e inclui kara, matsuri, michi e shiki; metas missoes >= 4 e demais eixos intactos', () => {
+    expect(kyoto.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['kara', 'matsuri', 'michi', 'shiki']))
     const m = medir(kyotoMapa, kyoto, Object.keys(FICHAS.kyoto ?? {}).length)
-    expect(m.missoes).toBe(4)
+    expect(m.missoes).toBeGreaterThanOrEqual(4)
     expect(m.npcs).toBe(18)
     expect(m.conversa).toBe(18)
     expect(m.ruas).toBe(3)

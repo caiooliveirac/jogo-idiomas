@@ -41,6 +41,15 @@ const LINHAS: [string, string[], string, number, string][] = [
   ['watercolours', ['watercolours', 'the watercolours', 'watercolour', 'a watercolour', 'watercolors', 'the watercolors', 'watercolor', 'a watercolor'], 'aquarelas', 31, 'conversa livre · Grafton Street'],
   ['bicycle', ['bicycle', 'a bicycle', 'the bicycle', 'my bicycle', 'bicycles', 'a bike', 'the bike', 'my bike', 'bikes'], 'bicicleta', 32, 'conversa livre · Liffey Quays'],
   ['quay-wall', ['quay wall', 'a quay wall', 'the quay wall', 'quay walls', 'the quays', 'liffey quays'], 'muro do cais', 33, 'conversa livre · Liffey Quays'],
+  ['train', ['train', 'trains'], 'trem', 34, 'cena-aula · Connolly Station'],
+  ['green-bag', ['green bag', 'green suitcase'], 'mala verde', 35, 'cena-aula · Connolly Station'],
+  ['luggage-tag', ['luggage tag', 'luggage tags', 'the tag', 'the tags'], 'etiqueta da mala', 36, 'cena-aula · Connolly Station'],
+  ['receipt', ['receipt', 'receipts'], 'recibo', 37, 'cena-aula · Connolly Station'],
+  ['owner', ['owner', 'owners'], 'dono', 38, 'cena-aula · Connolly Station'],
+  ['lost-and-found', ['lost and found', 'lost & found'], 'achados e perdidos', 39, 'cena-aula · Connolly Station'],
+  ['help-with', ['help with', 'give you a hand'], 'ajudar com', 40, 'cena-aula · Connolly Station'],
+  ['left-behind', ['left behind', 'left my bag', 'left the bag'], 'deixou para trás', 41, 'cena-aula · Connolly Station'],
+  ['collect-bag', ['collect the bag', 'collect my bag', 'pick up the bag'], 'retirar a mala', 42, 'cena-aula · Connolly Station'],
 ]
 
 /** Itens `en.lex.*` de Dublin (nível A1, fonte `jogo-dublin`, ordem 6000+ como o léxico de Strasbourg). */

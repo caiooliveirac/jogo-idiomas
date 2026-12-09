@@ -160,10 +160,12 @@ function criarLodAdornos(centro: THREE.Vector3, distancia = 38): { lod: THREE.LO
   return { lod, detalhe }
 }
 
-/** Lanterna de fachada/ponte cujo bulbo se chama `entrance-lantern` para acender à noite. */
+/** Lanterna de fachada/ponte cujo bulbo se chama `entrance-lantern` para acender à noite.
+ * Marcada com `preservarComModelo: true` para sobreviver quando um GLB substitui a casca procedural. */
 function criarLanterna(corLuz = '#ffcf7d', escalaGlobo = 0.13): THREE.Group {
   const g = new THREE.Group()
   g.name = 'lanterna-dublin'
+  g.userData = { preservarComModelo: true }
   const ferro = new THREE.MeshStandardMaterial({ color: PALETA_IRLANDA.ferroFundido, roughness: 0.5, metalness: 0.6 })
   const chapeu = new THREE.Mesh(unitCyl8, ferro)
   chapeu.scale.set(escalaGlobo * 1.1, 0.08, escalaGlobo * 1.1)
@@ -515,13 +517,17 @@ export function pubDublin(b: Box, group: THREE.Group) {
 }
 
 /**
- * Ha'penny Bridge: ponte peatonal branca de ferro fundido em arco com guarda-corpos treliçados
- * e 3 lampiões centrais (`entrance-lantern`). O tabuleiro central é 100% transitável a pé.
+ * Pontes pedonais de Dublin sobre o Rio Liffey (fallback procedural explícito; `agua-sob-ponte` e lanternas
+ * noturnas permanecem visíveis quando o GLB substitui a casca):
+ * - Ha'penny Bridge: ponte branca de ferro fundido em arco com guarda-corpos treliçados e 3 lampiões centrais;
+ * - Samuel Beckett Bridge: ponte estaiada em harpa inclinada (Calatrava) rumo às Docklands.
+ * Em ambas o tabuleiro central é 100% transitável a pé (y = 0).
  */
 export function ponteDublin(b: Box, group: THREE.Group) {
   const aoZ = b.d >= b.w
   const comp = aoZ ? b.d : b.w
   const larg = aoZ ? b.w : b.d
+  const ehSamuelBeckett = /samuel beckett|beckett/i.test(b.name ?? '')
   const raiz = new THREE.Group()
   raiz.name = 'ponte-dublin'
   raiz.position.set(b.x, 0, b.z)
@@ -539,7 +545,7 @@ export function ponteDublin(b: Box, group: THREE.Group) {
     arr.push({ m: pose.matrix.clone(), c })
   }
 
-  // Lâmina escura do Liffey sob as bordas da ponte (conecta visualmente os canais oeste/leste)
+  // Lâmina escura do Liffey sob as bordas da ponte (conecta visualmente os canais oeste/leste; preservada com GLB)
   const agua = new THREE.Mesh(
     new THREE.PlaneGeometry(larg + 0.4, comp * 0.78),
     new THREE.MeshStandardMaterial({ color: PALETA_IRLANDA.aguaLiffey, roughness: 0.2, metalness: 0.15 }),
@@ -547,6 +553,7 @@ export function ponteDublin(b: Box, group: THREE.Group) {
   agua.rotation.x = -Math.PI / 2
   agua.position.y = 0.012
   agua.name = 'agua-sob-ponte'
+  agua.userData = { preservarComModelo: true }
   raiz.add(agua)
 
   // Tabuleiro caminhável rente ao chão (y = 0.04, sem enterrar nem elevar o herói em y = 0)
@@ -559,8 +566,83 @@ export function ponteDublin(b: Box, group: THREE.Group) {
     put(detalhes, 0, 0.062, z, vaoLivre + 0.08, 0.012, 0.08, PALETA_IRLANDA.granito)
   }
 
-  // Pilares de granito nas cabeceiras (alinhados nos dois guarda-corpos)
   const xLado = larg / 2 - GUARDA_CORPO_PONTE / 2
+
+  if (ehSamuelBeckett) {
+    // Samuel Beckett Bridge (Calatrava, 2009): tabuleiro limpo, guarda-corpos de aço, pilar curvo em harpa
+    // apoiado na borda leste (`+xLado`, sem invadir o vão livre) e leque de cabos estaiados.
+    for (const sx of [-1, 1]) {
+      const x = sx * xLado
+      put(partes, x, 0.14, 0, 0.2, 0.28, comp, PALETA_IRLANDA.ferroBranco)
+      put(partes, x, 1.08, 0, 0.09, 0.07, comp, PALETA_IRLANDA.ferroBranco)
+      put(detalhes, x, 0.62, 0, 0.04, 0.04, comp, PALETA_IRLANDA.granitoClaro)
+      const nPostes = 10
+      for (let i = 0; i <= nPostes; i++) {
+        const zp = -comp / 2 + 0.25 + ((comp - 0.5) * i) / nPostes
+        put(partes, x, 0.6, zp, 0.06, 0.96, 0.06, PALETA_IRLANDA.ferroBranco)
+      }
+    }
+
+    // Mastro curvo em forma de harpa irlandesa na borda +xLado (totalmente dentro do comprimento da ponte)
+    const bezier = (t: number) => {
+      const u = 1 - t
+      const y = u * u * 0.15 + 2 * u * t * 6.4 + t * t * 11.4
+      const z = u * u * (-1.4) + 2 * u * t * (-5.6) + t * t * (-2.3)
+      return { y, z }
+    }
+    const harpaPartes: Parte[] = []
+    const estaisPartes: Parte[] = []
+    const nSegHarpa = 10
+    for (let i = 0; i < nSegHarpa; i++) {
+      const a = bezier(i / nSegHarpa)
+      const c = bezier((i + 1) / nSegHarpa)
+      const dy = c.y - a.y
+      const dz = c.z - a.z
+      const len = Math.hypot(dy, dz)
+      const esp = 0.42 - (i / nSegHarpa) * 0.2
+      put(harpaPartes, xLado, (a.y + c.y) / 2, (a.z + c.z) / 2, esp * 0.72, len + 0.06, esp, PALETA_IRLANDA.ferroBranco, Math.atan2(dz, dy))
+    }
+    // Estais frontais (leque da harpa ao longo do tabuleiro) e contra-estais traseiros
+    const nEstais = 10
+    for (let i = 0; i < nEstais; i++) {
+      const t = 0.28 + (i / (nEstais - 1)) * 0.7
+      const topo = bezier(t)
+      const zDeck = -0.3 + (i / (nEstais - 1)) * (comp / 2 - 0.6)
+      const dy = topo.y - 0.24
+      const dz = topo.z - zDeck
+      const len = Math.hypot(dy, dz)
+      const destino = i % 2 === 0 ? estaisPartes : detalhes
+      put(destino, xLado, (topo.y + 0.24) / 2, (topo.z + zDeck) / 2, 0.036, len, 0.036, PALETA_IRLANDA.ferroBranco, Math.atan2(dz, dy))
+    }
+    for (let i = 0; i < 3; i++) {
+      const t = 0.55 + i * 0.18
+      const topo = bezier(t)
+      const zBack = -comp / 2 + 0.45 + i * 0.75
+      const dy = topo.y - 0.24
+      const dz = topo.z - zBack
+      const len = Math.hypot(dy, dz)
+      put(estaisPartes, xLado, (topo.y + 0.24) / 2, (topo.z + zBack) / 2, 0.042, len, 0.042, PALETA_IRLANDA.ferroBranco, Math.atan2(dz, dy))
+    }
+
+    // Dois postes de iluminação noturna Docklands no guarda-corpo oposto (preservados com GLB)
+    for (const zl of [-comp * 0.25, comp * 0.25]) {
+      put(partes, -xLado, 1.75, zl, 0.07, 3.3, 0.07, PALETA_IRLANDA.ferroFundido)
+      const lanterna = criarLanterna('#e6f2ff', 0.13)
+      lanterna.position.set(-xLado, 3.45, zl)
+      raiz.add(lanterna)
+    }
+
+    instanciar(raiz, partes, 'ponte-dublin-estrutura', { roughness: 0.48, metalness: 0.3 })
+    instanciar(raiz, harpaPartes, 'harpa-samuel-beckett', { roughness: 0.38, metalness: 0.35 })
+    instanciar(raiz, estaisPartes, 'estais-samuel-beckett', { roughness: 0.35, metalness: 0.55 })
+    const { lod, detalhe } = criarLodAdornos(new THREE.Vector3(0, 3.0, 0), 46)
+    const inv = new THREE.Matrix4().makeTranslation(0, -3.0, 0)
+    instanciar(detalhe, detalhes.map(p => ({ m: inv.clone().multiply(p.m), c: p.c })), 'ponte-samuel-beckett-detalhes', { roughness: 0.45, metalness: 0.45 })
+    raiz.add(lod)
+    return
+  }
+
+  // Pilares de granito nas cabeceiras (alinhados nos dois guarda-corpos)
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
       put(partes, sx * xLado, 0.62, sz * (comp / 2 - 0.28), 0.34, 1.24, 0.56, PALETA_IRLANDA.granitoClaro)
@@ -764,16 +846,125 @@ export function porticoDublin(b: Box, group: THREE.Group) {
 }
 
 /**
- * Torre medieval de pedra de Dublin:
+ * Marcos monumentais de Dublin (fallback procedural explícito até GLB aprovado):
  * - Record Tower (Dublin Castle): torre cilíndrica medieval com ameias e torreta lateral;
  * - Christ Church Cathedral (retangular ou nome Cathedral/Christ Church): nave gótica com arcobotantes,
- *   rosácea frontal e torre sineira quadrada ameada.
+ *   rosácea frontal e torre sineira quadrada ameada;
+ * - Guinness Storehouse (nome Guinness/Storehouse): armazém industrial vitoriano de tijolo e ferro
+ *   de St James's Gate coroado pela rotunda envidraçada do Gravity Bar.
  */
 export function torreDublin(b: Box, group: THREE.Group) {
   const altura = wallHeight(b)
-  const ehCatedral = /cathedral|christ church/i.test(b.name ?? '') || Math.max(b.w, b.d) / Math.min(b.w, b.d) >= 1.35
+  const ehGuinness = /guinness|storehouse/i.test(b.name ?? '')
+  const ehCatedral = !ehGuinness && (/cathedral|christ church/i.test(b.name ?? '') || Math.max(b.w, b.d) / Math.min(b.w, b.d) >= 1.35)
   const matPedra = new THREE.MeshStandardMaterial({ color: b.color || PALETA_IRLANDA.granito, roughness: 0.92 })
   const matEscuro = new THREE.MeshStandardMaterial({ color: PALETA_IRLANDA.ardosia, roughness: 0.82 })
+
+  if (ehGuinness) {
+    // Guinness Storehouse (St James's Gate, 1904): tijolo escuro, pilastras de ferro, portal St James's Gate e Gravity Bar
+    const partes: Parte[] = []
+    const detalhes: Parte[] = []
+    const { add, ponto, angulo, largura, fundo } = criarFachada(b)
+
+    // Soco de granito + cornijas industriais de pedra e ferro
+    add(partes, 0, 0.5, 0.03, largura + 0.1, 1.0, 0.08, PALETA_IRLANDA.granito)
+    for (const yFaixa of [3.3, 6.8, 10.2, altura - 0.16]) {
+      if (yFaixa < altura) add(partes, 0, yFaixa, 0.05, largura + 0.18, 0.22, 0.12, PALETA_IRLANDA.calcario)
+    }
+    // Pilastras verticais de tijolo/ferro marcando o ritmo da fachada estilo Chicago-school
+    const nPil = Math.max(4, Math.min(6, Math.round(largura / 2.2) + 1))
+    for (let i = 0; i < nPil; i++) {
+      const px = -largura / 2 + 0.25 + ((largura - 0.5) * i) / (nPil - 1)
+      add(partes, px, altura / 2, 0.06, 0.34, altura, 0.14, PALETA_IRLANDA.ferroFundido)
+    }
+    // Portal escuro de St James's Gate + janelas industriais nos andares superiores
+    add(partes, 0, 1.45, 0.06, 2.3, 2.9, 0.12, PALETA_IRLANDA.ferroFundido)
+    add(partes, 0, 1.4, 0.12, 1.75, 2.55, 0.04, '#1b1d20')
+    add(detalhes, 0, 2.96, 0.12, 2.45, 0.14, 0.1, PALETA_IRLANDA.ouroLetreiro)
+    const colunas = Math.max(3, Math.min(5, Math.floor(largura / 2.3)))
+    const passo = largura / colunas
+    const meio = (colunas - 1) / 2
+    for (const yJan of [5.0, 8.5, 11.7]) {
+      if (yJan + 0.9 > altura - 0.25) continue
+      for (let i = 0; i < colunas; i++) {
+        const x = (i - meio) * passo
+        adicionarSashWindow(partes, detalhes, add, x, yJan, Math.min(1.18, passo * 0.56), 1.65)
+      }
+    }
+
+    // Platibanda industrial + rotunda panorâmica envidraçada do Gravity Bar no topo
+    const raioBar = Math.min(b.w, b.d) * 0.35
+    const baseBar = new THREE.Mesh(
+      new THREE.CylinderGeometry(raioBar * 1.04, raioBar * 1.04, 0.38, 16),
+      new THREE.MeshStandardMaterial({ color: PALETA_IRLANDA.ferroFundido, roughness: 0.55, metalness: 0.45 }),
+    )
+    baseBar.position.set(b.x, altura + 0.19, b.z)
+    group.add(baseBar)
+
+    const gravityBar = new THREE.Mesh(
+      new THREE.CylinderGeometry(raioBar, raioBar, 2.1, 16),
+      new THREE.MeshStandardMaterial({
+        color: PALETA_IRLANDA.vidroArco,
+        emissive: '#ffdf9e',
+        emissiveIntensity: 0.28,
+        roughness: 0.18,
+        metalness: 0.22,
+        transparent: true,
+        opacity: 0.78,
+      }),
+    )
+    gravityBar.name = 'gravity-bar-guinness'
+    gravityBar.position.set(b.x, altura + 1.42, b.z)
+    gravityBar.castShadow = true
+    group.add(gravityBar)
+
+    const coberturaBar = new THREE.Mesh(
+      new THREE.CylinderGeometry(raioBar * 1.14, raioBar * 1.1, 0.28, 16),
+      matEscuro,
+    )
+    coberturaBar.name = 'teto-gravity-bar'
+    coberturaBar.position.set(b.x, altura + 2.6, b.z)
+    coberturaBar.castShadow = true
+    group.add(coberturaBar)
+
+    // Letreiro clássico preto e dourado + 2 lanternas noturnas de entrada (preservadas com GLB)
+    const placa = letreiroFachada(
+      'GUINNESS STOREHOUSE',
+      Math.min(largura * 0.82, 7.2),
+      0.56,
+      '#14171a',
+      PALETA_IRLANDA.ouroLetreiro,
+      'placa-guinness',
+    )
+    placa.position.copy(ponto(0, 3.65, 0.14))
+    placa.rotation.y = angulo
+    group.add(placa)
+
+    for (const s of [-1, 1]) {
+      const lanterna = criarLanterna('#ffcf7d', 0.14)
+      lanterna.position.copy(ponto(s * 1.5, 2.75, 0.24))
+      group.add(lanterna)
+    }
+
+    // Montantes metálicos do Gravity Bar e detalhes finos sob LOD
+    const pose = new THREE.Object3D()
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI * 2) / 12
+      pose.rotation.set(0, -a, 0)
+      pose.position.set(b.x + Math.cos(a) * (raioBar + 0.03), altura + 1.42, b.z + Math.sin(a) * (raioBar + 0.03))
+      pose.scale.set(0.08, 2.1, 0.08)
+      pose.updateMatrix()
+      detalhes.push({ m: pose.matrix.clone(), c: PALETA_IRLANDA.ferroFundido })
+    }
+
+    void fundo
+    instanciar(group, partes, 'guinness-storehouse', { roughness: 0.84 })
+    const { lod, detalhe } = criarLodAdornos(new THREE.Vector3(b.x, altura / 2, b.z), 46)
+    const inv = new THREE.Matrix4().makeTranslation(-b.x, -altura / 2, -b.z)
+    instanciar(detalhe, detalhes.map(p => ({ m: inv.clone().multiply(p.m), c: p.c })), 'guinness-storehouse-detalhes')
+    group.add(lod)
+    return
+  }
 
   if (ehCatedral) {
     // Variação gótica: Christ Church Cathedral

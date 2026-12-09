@@ -245,6 +245,15 @@ const lexDublin: [string, string[], string, NivelCurriculo, number, string, stri
   ['watercolours', ['watercolours', 'the watercolours', 'watercolour', 'a watercolour', 'watercolors', 'the watercolors', 'watercolor', 'a watercolor'], 'aquarelas', 'A2', 34, 'conversa livre · objetos de Dublin'],
   ['bicycle', ['bicycle', 'a bicycle', 'the bicycle', 'my bicycle', 'bicycles', 'a bike', 'the bike', 'my bike', 'bikes'], 'bicicleta', 'A1', 35, 'conversa livre · objetos de Dublin', 'en-a1.json'],
   ['quay-wall', ['quay wall', 'a quay wall', 'the quay wall', 'quay walls', 'the quays', 'liffey quays'], 'muro do cais', 'A2', 36, 'conversa livre · objetos de Dublin'],
+  ['train', ['train', 'trains'], 'trem', 'A1', 37, 'cena-aula · Connolly Station'],
+  ['green-bag', ['green bag', 'green suitcase'], 'mala verde', 'A1', 38, 'cena-aula · Connolly Station'],
+  ['luggage-tag', ['luggage tag', 'luggage tags', 'the tag', 'the tags'], 'etiqueta da mala', 'A1', 39, 'cena-aula · Connolly Station'],
+  ['receipt', ['receipt', 'receipts'], 'recibo', 'A1', 40, 'cena-aula · Connolly Station'],
+  ['owner', ['owner', 'owners'], 'dono', 'A1', 41, 'cena-aula · Connolly Station'],
+  ['lost-and-found', ['lost and found', 'lost & found'], 'achados e perdidos', 'A1', 42, 'cena-aula · Connolly Station'],
+  ['help-with', ['help with', 'give you a hand'], 'ajudar com', 'A1', 43, 'cena-aula · Connolly Station'],
+  ['left-behind', ['left behind', 'left my bag', 'left the bag'], 'deixou para trás', 'A1', 44, 'cena-aula · Connolly Station'],
+  ['collect-bag', ['collect the bag', 'collect my bag', 'pick up the bag'], 'retirar a mala', 'A1', 45, 'cena-aula · Connolly Station'],
 ]
 
 export const curriculoEn: CurriculoIdioma = {

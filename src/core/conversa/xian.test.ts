@@ -66,7 +66,7 @@ describe("Xi'an: fichas canônicas", () => {
     expect(F.laoma).toBe(LAO_MA)
     expect(LAO_MA.encontros).toEqual([])
     expect(LAO_MA.cadencia).toBe('perguntador')
-    expect(LAO_MA.oferece).toEqual([{ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍', exige: ['zh.can.pedir-comida'] }])
+    expect(LAO_MA.oferece).toEqual([{ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍', exige: ['zh.can.pedir-comida', 'zh.lex.泡馍'] }])
     expect(LAO_MA.objetos.map(o => o.orig)).toEqual(['泡馍', '碗', '辣子'])
     expect(UNIDADES_ZH[0]).toMatchObject({ id: 'zh-a1-01', nivel: 'A1', ordem: 1, npc: 'laoma', titulo: 'Uma tigela, por favor', alvos: ['zh.can.cumprimentar', 'zh.can.pedir-comida'] })
   })
@@ -354,10 +354,17 @@ describe("Xi'an: modo local (sem API) em hanzi e pinyin", () => {
     expect(respostaLocal({ ficha: FICHAS.kyoto.haruto, memoria: memoriaVazia(), entrada: 'arigatou', turno: 0, sugestoes: [], itens: curriculoDe('ja')!.itens }).sentido).toBe('agradeceu')
     expect(respostaLocal({ ficha: FICHAS_FREIBURG.hug, memoria: memoriaVazia(), entrada: 'Danke!', turno: 0, sugestoes: [], itens: curriculoDe('de')!.itens }).sentido).toBe('agradeceu')
   })
-  it('Lǎo Mǎ segue vendendo paomo no modo local; os novos nunca propõem venda', () => {
-    // Pedido sem citar objeto (citar 泡馍 ensina o objeto: comportamento do modo local de antes, preservado).
-    expect(local('laoma', '我要这个').acao).toBe('oferecer_item')
-    expect(local('laoma', '我要这个').item).toBe('paomo')
+  it('Lǎo Mǎ vende paomo no modo local ao pedir citando o item (hanzi e pinyin); negação, pergunta e os 5 novos não propõem venda', () => {
+    // #823: pedir citando o item (com ou sem classificador, com ou sem cortesia) vende; antes, citar 泡馍 ensinava o objeto.
+    for (const t of ['我要这个', '我要一碗泡馍', '我要泡馍', '来一个泡馍', '来一碗泡馍', '一碗泡馍', 'wo yao zhege', 'wo yao yi wan paomo', 'wǒ yào yì wǎn pàomó', '我要一碗泡馍，谢谢']) {
+      const r = local('laoma', t)
+      expect(r.acao, t).toBe('oferecer_item')
+      expect(r.item, t).toBe('paomo')
+    }
+    for (const t of ['不要辣的', '不要辣子', '泡馍是什么？', '泡馍多少钱？'])
+      expect(local('laoma', t).acao, t).not.toBe('oferecer_item')
+    // pergunta ensina o objeto, não vende
+    expect(local('laoma', '泡馍是什么？').fala[0].orig).toBe('这是泡馍。')
     for (const id of TODOS_NOVOS) for (const t of ['我要肉夹馍', '我要一个皮影', 'wo yao liangpi']) expect(local(id, t).acao, `${id}: ${t}`).not.toBe('oferecer_item')
     // #519: nem o remédio nem o chá viram venda pelo motor (não existem em rpg.ts)
     for (const t of ['我要药', '我要感冒药', 'wo yao yao', '我要热茶']) {
@@ -393,19 +400,39 @@ describe("Xi'an: turno completo (motor + memória + evidência)", () => {
     await processarTurno(p, ped('t-xa-xy-01', '我叫卡伊奥', { npc: 'xiaoyun' }), deps())
     expect(JSON.stringify(relacao(p, 'xian', 'xiaoyun').lembrancas)).toContain('o jogador se chama 卡伊奥')
   })
-  it('venda: só o Lǎo Mǎ vende paomo (300); os 5 novos recusam mesmo se o modelo propuser', async () => {
+  it('venda (#823): Lǎo Mǎ confirma paomo (300) citando o item no modo local e com API; recusas, saldo e os 5 outros devolvem null', async () => {
     const vende: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item: 'paomo' }), m: metricaApi })
-    // 来一个… e o pinyin "wo yao" provam zh.can.pedir-comida (o hanzi 我要… sozinho tem 2 caracteres, abaixo do piso de forma com …).
-    for (const [i, t] of ['来一个泡馍', 'wo yao yi wan paomo'].entries()) {
-      const r = await processarTurno(partidaVazia(), ped(`t-xa-lm-0${i}`, t, { npc: 'laoma' }), deps(vende))
-      expect(r.venda, t).toMatchObject({ item: 'paomo', preco: 300 })
+    const pedidos = ['我要这个', '我要一碗泡馍', '我要泡馍', '来一个泡馍', '来一碗泡馍', '一碗泡馍', 'wo yao zhege', 'wo yao yi wan paomo', 'wǒ yào yì wǎn pàomó', '我要一碗泡馍，谢谢']
+    for (const [i, t] of pedidos.entries()) {
+      const rLocal = await processarTurno(partidaVazia(), ped(`t-xa-lm-loc-${i}`, t, { npc: 'laoma' }), deps())
+      expect(rLocal.venda, `local: ${t}`).toEqual({ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍' })
+      const rApi = await processarTurno(partidaVazia(), ped(`t-xa-lm-api-${i}`, t, { npc: 'laoma' }), deps(vende))
+      expect(rApi.venda, `api: ${t}`).toEqual({ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍' })
     }
-    const pobre = await processarTurno(partidaVazia(), ped('t-xa-lm-09', '来一个泡馍', { npc: 'laoma', dinheiro: 100 }), deps(vende))
-    expect(pobre.venda).toBeNull()
-    for (const id of TODOS_NOVOS) for (const item of ['paomo', 'roujiamo', 'piying']) {
-      const prop: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item }), m: metricaApi })
-      const x = await processarTurno(partidaVazia(), ped(`t-xa-nv-${id}-${item}`, '我要一个肉夹馍', { npc: id }), deps(prop))
-      expect(x.venda, `${id}/${item}`).toBeNull()
+    // recusas no modo local: negações e perguntas de objeto/preço nunca vendem
+    for (const [i, t] of ['不要辣的', '不要辣子', '泡馍是什么？', '泡馍多少钱？'].entries()) {
+      const rLocal = await processarTurno(partidaVazia(), ped(`t-xa-lm-rec-${i}`, t, { npc: 'laoma' }), deps())
+      expect(rLocal.venda, `local recusa: ${t}`).toBeNull()
+    }
+    // mesmo se o modelo propuser venda, negações nunca passam no validarAcao (não trazem exige)
+    for (const [i, t] of ['不要辣的', '不要辣子'].entries()) {
+      const rApi = await processarTurno(partidaVazia(), ped(`t-xa-lm-rec-api-${i}`, t, { npc: 'laoma' }), deps(vende))
+      expect(rApi.venda, `api recusa: ${t}`).toBeNull()
+    }
+    // falta de dinheiro (100 < 300): local e API
+    const pobreLocal = await processarTurno(partidaVazia(), ped('t-xa-lm-pobre-loc', '我要一碗泡馍', { npc: 'laoma', dinheiro: 100 }), deps())
+    expect(pobreLocal.venda).toBeNull()
+    const pobreApi = await processarTurno(partidaVazia(), ped('t-xa-lm-pobre-api', '我要一碗泡馍', { npc: 'laoma', dinheiro: 100 }), deps(vende))
+    expect(pobreApi.venda).toBeNull()
+    // os 5 outros moradores recusam tanto no modo local quanto com o modelo propondo
+    for (const id of TODOS_NOVOS) {
+      const xLoc = await processarTurno(partidaVazia(), ped(`t-xa-nv-loc-${id}`, '我要一碗泡馍', { npc: id }), deps())
+      expect(xLoc.venda, `local ${id}`).toBeNull()
+      for (const item of ['paomo', 'roujiamo', 'piying']) {
+        const prop: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item }), m: metricaApi })
+        const x = await processarTurno(partidaVazia(), ped(`t-xa-nv-${id}-${item}`, '我要一碗泡馍', { npc: id }), deps(prop))
+        expect(x.venda, `${id}/${item}`).toBeNull()
+      }
     }
   })
   it('boatos: o que o jogador contou à Xiǎo Yún chega ao Lǎo Bái depois das 7h e à Yáng Āyí só depois das 16h; o privado não; Lǎo Mǎ não ouve', () => {

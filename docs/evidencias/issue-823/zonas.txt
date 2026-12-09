@@ -1,0 +1,5 @@
+
+> zonas
+> node scripts/zonas.mjs --base ee6b6e74 --zona cidade:xian
+
+dentro da zona cidade:xian (11 arquivos)

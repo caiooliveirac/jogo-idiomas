@@ -18,6 +18,53 @@ import { armazenamentoDaSessao, gravarDadoLocal, valorValido } from './dados-loc
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 const VISTO = 'jogo-idiomas:carimbosVistos' as const
+export const CHAVE_TAMANHO_LETRA = 'jogo-idiomas:tamanhoLetra' as const
+
+export type TamanhoLetra = 'padrao' | 'grande' | 'maior'
+export const TAMANHOS_LETRA: readonly { id: TamanhoLetra; rotulo: string; nome: string; escala: number }[] = Object.freeze([
+  { id: 'padrao', rotulo: 'A-', nome: 'Letra padrão', escala: 1 },
+  { id: 'grande', rotulo: 'A', nome: 'Letra grande', escala: 1.12 },
+  { id: 'maior', rotulo: 'A+', nome: 'Letra maior', escala: 1.25 },
+])
+
+export function normalizarTamanhoLetra(v: unknown): TamanhoLetra {
+  return v === 'grande' || v === 'maior' ? v : 'padrao'
+}
+
+export function lerTamanhoLetra(st: Pick<Storage, 'getItem'> | null): TamanhoLetra {
+  try {
+    const raw = st?.getItem(CHAVE_TAMANHO_LETRA)
+    return valorValido(CHAVE_TAMANHO_LETRA, raw) ? normalizarTamanhoLetra(raw) : 'padrao'
+  } catch { return 'padrao' }
+}
+
+export function aplicarTamanhoLetra(
+  tam: TamanhoLetra,
+  root: Pick<HTMLElement, 'setAttribute'> | null = typeof document !== 'undefined' ? document.documentElement : null,
+): TamanhoLetra {
+  const valido = normalizarTamanhoLetra(tam)
+  root?.setAttribute('data-letra', valido)
+  return valido
+}
+
+export function renderControleLetraHtml(atual: TamanhoLetra = 'padrao'): string {
+  const ativo = normalizarTamanhoLetra(atual)
+  const botoes = TAMANHOS_LETRA.map(op =>
+    `<button type="button" class="letra-btn alvo-toque" data-letra-opcao="${op.id}" aria-pressed="${op.id === ativo}" aria-label="${esc(op.nome)}" title="${esc(op.nome)}">${esc(op.rotulo)}</button>`
+  ).join('')
+  return `<span class="letra-rotulo">Tamanho da letra</span><div class="letra-opcoes">${botoes}</div>`
+}
+
+/** Aplica a preferência salva ao abrir e persiste trocas via `gravarDadoLocal` (sem fechar o menu). */
+export function escolherTamanhoLetra(
+  tam: unknown,
+  st: Pick<Storage, 'getItem' | 'setItem'> | null,
+  root: Pick<HTMLElement, 'setAttribute'> | null = typeof document !== 'undefined' ? document.documentElement : null,
+): TamanhoLetra {
+  const valido = aplicarTamanhoLetra(normalizarTamanhoLetra(tam), root)
+  if (st) gravarDadoLocal(st, CHAVE_TAMANHO_LETRA, valido)
+  return valido
+}
 
 /** Teclas do painel (as do herói vêm de src/content/atalhos.ts, lista única da thread de movimento). */
 export const ATALHOS_PAINEL: readonly Atalho[] = [
@@ -58,12 +105,12 @@ const iniciais = (nome: string) => nome.replace(/^(Frau|Herr|Dr\.|Madame|Monsieu
 export function seloSvg(c: Pick<Carimbo, 'id' | 'nome' | 'cor' | 'conhecido'>, lado = 56): string {
   const giro = (hash(c.id) % 25) - 12
   if (!c.conhecido) {
-    return `<svg class="selo vazio" width="${lado}" height="${lado}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><text x="28" y="35" text-anchor="middle" font-size="20" font-family="Georgia, serif" fill="currentColor">?</text></svg>`
+    return `<svg class="selo vazio" width="${lado}" height="${lado}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><text x="28" y="35" text-anchor="middle" font-size="20" font-family="Fraunces, Georgia, serif" fill="currentColor">?</text></svg>`
   }
   return `<svg class="selo" width="${lado}" height="${lado}" viewBox="0 0 56 56" style="color:${esc(c.cor)};transform:rotate(${giro}deg)" aria-hidden="true">
     <circle cx="28" cy="28" r="24.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
     <circle cx="28" cy="28" r="19.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/>
-    <text x="28" y="34.5" text-anchor="middle" font-size="17" font-weight="700" font-family="Georgia, serif" fill="currentColor">${esc(iniciais(c.nome))}</text>
+    <text x="28" y="34.5" text-anchor="middle" font-size="17" font-weight="700" font-family="Fraunces, Georgia, serif" fill="currentColor">${esc(iniciais(c.nome))}</text>
   </svg>`
 }
 
@@ -192,6 +239,24 @@ export function createPainel(o: PainelOpts): Painel {
   let toqueParaMundo: ((x: number, y: number) => Vec) | null = null
 
   const st = armazenamentoDaSessao(o.bot, () => localStorage)
+  let tamanhoLetra: TamanhoLetra = aplicarTamanhoLetra(lerTamanhoLetra(st))
+  const letraControle = menu.querySelector<HTMLElement>('#letraControle')
+  const sincronizarLetraControle = () => {
+    if (!letraControle) return
+    letraControle.querySelectorAll<HTMLButtonElement>('[data-letra-opcao]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.letraOpcao === tamanhoLetra))
+    })
+  }
+  if (letraControle) {
+    if (!letraControle.querySelector('[data-letra-opcao]')) letraControle.innerHTML = renderControleLetraHtml(tamanhoLetra)
+    sincronizarLetraControle()
+    letraControle.addEventListener('click', e => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-letra-opcao]')
+      if (!btn) return
+      tamanhoLetra = escolherTamanhoLetra(btn.dataset.letraOpcao, st)
+      sincronizarLetraControle()
+    })
+  }
   const lerVistos = (): Record<string, number> => {
     try { const raw = st?.getItem(VISTO); if (valorValido(VISTO, raw)) return JSON.parse(raw) } catch { /* sem armazenamento */ }
     return {}

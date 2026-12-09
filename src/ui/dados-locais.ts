@@ -14,6 +14,7 @@ export const CHAVES_DADOS_LOCAIS = Object.freeze([
   'jogo-idiomas:conversa-continua',
   'jogo-idiomas:fila',
   'jogo-idiomas:conta',
+  'jogo-idiomas:tamanhoLetra',
   'jogo-idiomas:ajudas',
   'jogo-idiomas:fila-ajudas',
   'jogo-idiomas:voz-teste',
@@ -83,6 +84,7 @@ export function valorValido(chave: string, valor: unknown): valor is string {
   if (typeof valor !== 'string' || !valor.trim()) return false
   if (chave === 'jogo-idiomas:estiloAndar') return /^\d+$/.test(valor) && contador(Number(valor))
   if (chave === 'jogo-idiomas:conversa-continua') return valor === '0' || valor === '1'
+  if (chave === 'jogo-idiomas:tamanhoLetra') return valor === 'padrao' || valor === 'grande' || valor === 'maior'
   const o = json(valor)
   if (chave === 'jogo-idiomas:fila') return Array.isArray(o) && o.every(objeto)
   if (!objeto(o)) return false
