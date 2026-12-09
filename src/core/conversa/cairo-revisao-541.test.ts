@@ -33,13 +33,14 @@ const semHamza = (t: string) => t.replace(/[أإآ]/gu, 'ا')
 const taH = (t: string) => t.replace(/ة/gu, 'ه')
 
 describe('#552 eixo 1 · escopo: o que existia ficou intacto', () => {
-  it('fichas dos 4 anteriores e unidades arz-a1-01..07 com o mesmo conteúdo de antes da #544', () => {
-    const h = createHash('sha256').update(JSON.stringify([AM_SAYYID, SALMA, NADIA, KARIM, UNIDADES_ARZ.slice(0, 7)])).digest('hex')
-    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual depois dela.
+  it('fichas dos 4 anteriores e unidades arz-a1-01..07 preservam todos os campos de antes da #544 (#868 só acrescenta jeitoDeEnsinar)', () => {
+    const semJeito = ({ jeitoDeEnsinar: _j, ...resto }: typeof AM_SAYYID) => resto
+    const h = createHash('sha256').update(JSON.stringify([semJeito(AM_SAYYID), semJeito(SALMA), semJeito(NADIA), semJeito(KARIM), UNIDADES_ARZ.slice(0, 7)])).digest('hex')
+    // Hash calculado sobre 3dfd70ac (antes da #544); todos os campos anteriores permanecem intactos.
     expect(h).toBe(HASH_ANTIGOS)
     expect(UNIDADES_ARZ.map(u => u.id)).toEqual([...Array(11)].map((_, i) => `arz-a1-${String(i + 1).padStart(2, '0')}`))
   })
-  it('6 moradores anteriores na mesma ordem/posição/nó; o Dr. Tarek é o 6º; conversa = 6 e npcs ≥ 6 (#561)', () => {
+  it('6 moradores anteriores na mesma ordem/posição/nó; o Dr. Tarek é o 6º; conversa ≥ 6 e npcs ≥ 6 (#561, #868)', () => {
     // #561: Zeinab e Hoda entram em [6] e [7]; os 6 primeiros seguem idênticos (.slice(0, 6)).
     expect(cairo.npcs.map(n => n.id).slice(0, 6)).toEqual(['hasan', 'sayyid', 'salma', 'nadia', 'karim', 'tarek'])
     expect(cairo.npcs.slice(0, 6).map(n => [n.id, n.at, n.node, n.done, n.modelo])).toEqual([
@@ -51,7 +52,7 @@ describe('#552 eixo 1 · escopo: o que existia ficou intacto', () => {
       ['tarek', { x: 3.2, z: -32 }, 'tarek_saydaliyya', 'tarek:saydaliyya', 'base_old'],
     ])
     const m = medir(cairoMapa, cairo, Object.keys(F).length)
-    expect(m.conversa).toBe(6)
+    expect(m.conversa).toBeGreaterThanOrEqual(6)
     expect(m.npcs).toBeGreaterThanOrEqual(6)
   })
 })

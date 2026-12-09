@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
-import { FICHAS_CAIRO, AM_SAYYID, SALMA, NADIA, KARIM, HASAN, TAREK, PERCURSO_ARZ, UNIDADES_ARZ } from '../../content/conversa/cairo.ts'
+import { FICHAS_CAIRO, AM_SAYYID, SALMA, NADIA, KARIM, HASAN, TAREK, ZEINAB, HODA, OMAR, AMIRA, PERCURSO_ARZ, UNIDADES_ARZ } from '../../content/conversa/cairo.ts'
 import { FICHAS_FREIBURG } from '../../content/conversa/freiburg.ts'
 import { FICHAS_KYOTO } from '../../content/conversa/kyoto.ts'
 import { FICHAS_XIAN } from '../../content/conversa/xian.ts'
@@ -15,10 +15,12 @@ import { cairo } from '../../content/cairo.ts'
 import { cairoMapa } from '../../content/cairo-mapa.ts'
 import { rpg } from '../../content/rpg.ts'
 import { world } from '../../content/world.ts'
+import { CANONICAL_KNOWLEDGE } from '../conhecimento.ts'
 import { newGame } from '../game.ts'
 import { medir } from '../metas.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
-import { substituiCena } from './gatilho.ts'
+import { fichasDaCidade } from './ficha-derivada.ts'
+import { conversaLivreDerivada, substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, aplicarMemoria, lembrancasPertinentes, memoriaVazia, registroVazio, unidadeAtual } from './motor.ts'
 import { REGRAS_VERSAO, sistemaEstavel } from './prompt.ts'
@@ -28,8 +30,11 @@ import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } fr
 const ITENS = curriculoDe('arz')!.itens
 const IDS = new Set(ITENS.map(i => i.id))
 const F = FICHAS_CAIRO
-// #544: hasan e tarek entram na conversa livre; NOVOS agora são os 5 não-sayyid (o sayyid é conferido à parte).
+// #544: hasan e tarek entram na conversa livre; NOVOS são os 5 não-sayyid do percurso arz-a1-02..11.
 const NOVOS = ['salma', 'nadia', 'karim', 'hasan', 'tarek'] as const
+// #868: 4 moradores antes derivados promovidos a fichas autorais completas com cenaPrimeiro: true.
+const PROMOVIDOS = ['zeinab', 'hoda', 'omar', 'amira'] as const
+const TODOS_CAIRO = ['amira', 'hasan', 'hoda', 'karim', 'nadia', 'omar', 'salma', 'sayyid', 'tarek', 'zeinab'] as const
 const ARABE = /[؀-ۿ]/u
 const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'تمام!', rom: 'Tamām!', pt: 'Combinado!' }], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', ...over })
 const ped = (turno: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({ turno, cidade: 'cairo', npc: 'salma', entrada, nivel: 'A1', hora: 9, tJogo: Date.UTC(2026, 11, 7, 9), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: true, pt: true }, sugestoesMostradas: [], ...over })
@@ -49,17 +54,25 @@ const LATIM_OBJ: Record<string, string> = {
 const fem = (orig: string) => orig.endsWith('ة')
 
 describe('Cairo: fichas canônicas', () => {
-  it('exatamente 6 moradores que já existem na cidade, com corpo do elenco (#544: hasan e tarek entram)', () => {
-    expect(Object.keys(FICHAS.cairo).sort()).toEqual(['hasan', 'karim', 'nadia', 'salma', 'sayyid', 'tarek'])
+  it('todos os 10 moradores da cidade têm ficha autoral (0 derivados em fichasDaCidade) e corpo do elenco (#868)', () => {
+    expect(Object.keys(FICHAS.cairo).sort()).toEqual([...TODOS_CAIRO])
     expect(FICHAS.cairo).toBe(F)
     expect(FICHAS.cairo.hasan).toBe(HASAN)
     expect(FICHAS.cairo.tarek).toBe(TAREK)
+    expect(FICHAS.cairo.zeinab).toBe(ZEINAB)
+    expect(FICHAS.cairo.hoda).toBe(HODA)
+    expect(FICHAS.cairo.omar).toBe(OMAR)
+    expect(FICHAS.cairo.amira).toBe(AMIRA)
     const npcs = world.cities.cairo!.content.npcs
     for (const id of Object.keys(F)) {
       const n = npcs.find(x => x.id === id)
       expect(n?.modelo, id).toBeTruthy()
       expect(F[id]).toMatchObject({ id, cidade: 'cairo', lang: 'arz' })
+      expect(F[id].derivada, id).toBeUndefined()
     }
+    const resolvidas = fichasDaCidade(cairo, FICHAS.cairo, CANONICAL_KNOWLEDGE.npcs)
+    expect(Object.keys(resolvidas).sort()).toEqual([...TODOS_CAIRO])
+    expect(Object.values(resolvidas).filter(f => f.derivada)).toEqual([])
     expect(PERCURSOS.arz).toBe(PERCURSO_ARZ)
   })
   it('AM_SAYYID e arz-a1-01 preservados', () => {
@@ -70,21 +83,30 @@ describe('Cairo: fichas canônicas', () => {
     expect(AM_SAYYID.objetos.map(o => o.orig)).toEqual(['قهوة', 'طاولة', 'شاي'])
     expect(UNIDADES_ARZ[0]).toMatchObject({ id: 'arz-a1-01', nivel: 'A1', ordem: 1, npc: 'sayyid', titulo: 'Ahlan, ya basha', alvos: ['arz.can.cumprimentar', 'arz.can.apresentar-se'] })
   })
-  it('cadências 2/2/2: contadores Sayyid+Salma, perguntadores Nadia+Ḥasan, lacônicos Karim+Dr. Tarek', () => {
-    const cad: Record<string, number> = {}
-    for (const f of Object.values(F)) cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
-    expect(cad).toEqual({ contador: 2, perguntador: 2, lacônico: 2 })
+  it('cadências dos 6 originais preservadas (2/2/2) e 10/10 equilibradas (4 contadores, 4 perguntadores, 2 lacônicos)', () => {
+    const cad6: Record<string, number> = {}
+    for (const id of ['sayyid', ...NOVOS] as const) cad6[F[id].cadencia] = (cad6[F[id].cadencia] ?? 0) + 1
+    expect(cad6).toEqual({ contador: 2, perguntador: 2, lacônico: 2 })
     expect(NOVOS.map(id => F[id].cadencia)).toEqual(['contador', 'perguntador', 'lacônico', 'perguntador', 'lacônico'])
+    expect(PROMOVIDOS.map(id => F[id].cadencia)).toEqual(['contador', 'perguntador', 'perguntador', 'contador'])
+    const cad10: Record<string, number> = {}
+    for (const f of Object.values(F)) cad10[f.cadencia] = (cad10[f.cadencia] ?? 0) + 1
+    expect(cad10).toEqual({ contador: 4, perguntador: 4, lacônico: 2 })
     expect(F.salma).toBe(SALMA); expect(F.nadia).toBe(NADIA); expect(F.karim).toBe(KARIM)
     expect(F.hasan).toBe(HASAN); expect(F.tarek).toBe(TAREK)
   })
-  it('encontros simétricos entre os 5 não-sayyid (hasan ↔ tarek às 10h); Sayyid sem encontros', () => {
-    for (const id of NOVOS) for (const e of F[id].encontros) {
-      expect(NOVOS as readonly string[], `${id} → ${e.com}`).toContain(e.com)
-      expect(F[e.com].encontros, `${e.com} ↔ ${id}`).toContainEqual({ com: id, hora: e.hora })
+  it('encontros simétricos nos 5 originais e nos 4 promovidos (sem conflito de hora); Sayyid sem encontros', () => {
+    for (const id of [...NOVOS, ...PROMOVIDOS]) {
+      const horas = F[id].encontros.map(e => e.hora)
+      expect(new Set(horas).size, `${id} sem hora repetida`).toBe(horas.length)
+      for (const e of F[id].encontros) {
+        expect(F[e.com].encontros, `${e.com} ↔ ${id}`).toContainEqual({ com: id, hora: e.hora })
+      }
     }
     const pares = new Set(Object.values(F).flatMap(f => f.encontros.map(e => [f.id, e.com].sort().join('-'))))
-    expect([...pares].sort()).toEqual(['hasan-tarek', 'karim-nadia', 'karim-salma', 'nadia-salma'])
+    expect([...pares].sort()).toEqual([
+      'amira-omar', 'amira-zeinab', 'hasan-tarek', 'hoda-omar', 'hoda-zeinab', 'karim-nadia', 'karim-salma', 'nadia-salma',
+    ])
     // #544: o Ḥasan leva chá da ahwa à farmácia às dez; coerente com a rotina.manha dos dois
     expect(F.hasan.encontros).toEqual([{ com: 'tarek', hora: 10 }])
     expect(F.tarek.encontros).toEqual([{ com: 'hasan', hora: 10 }])
@@ -92,6 +114,55 @@ describe('Cairo: fichas canônicas', () => {
     // horários coerentes com a rotina de cada ficha
     expect(F.salma.rotina.tarde).toMatch(/quatro/); expect(F.nadia.rotina.tarde).toMatch(/quatro|cinco/)
     expect(F.karim.rotina.manha).toMatch(/onze/); expect(F.salma.rotina.manha).toMatch(/onze/)
+    expect(F.zeinab.rotina.tarde).toMatch(/uma/); expect(F.hoda.rotina.tarde).toMatch(/uma/)
+    expect(F.omar.rotina.tarde).toMatch(/duas/); expect(F.hoda.rotina.tarde).toMatch(/duas/)
+    expect(F.omar.rotina.tarde).toMatch(/três/); expect(F.amira.rotina.tarde).toMatch(/três/)
+    expect(F.zeinab.rotina.noite).toMatch(/seis/); expect(F.amira.rotina.noite).toMatch(/seis/)
+  })
+  it('#868: 4 promovidos com cenaPrimeiro: true, genero, cânone fiel da Shari\' al-Muizz / Khan el-Khalili e feminino estrito', () => {
+    const generos: Record<string, 'f' | 'm'> = { zeinab: 'f', hoda: 'f', omar: 'm', amira: 'f' }
+    for (const id of PROMOVIDOS) {
+      const f = F[id]
+      expect(f.cenaPrimeiro, id).toBe(true)
+      expect(f.genero, id).toBe(generos[id])
+      expect(f.oferece, id).toBeUndefined()
+      for (const k of ['quem', 'personalidade', 'jeitoDeFalar', 'jeitoDeEnsinar', 'humor', 'motivo'] as const) expect(f[k], `${id}.${k}`).toBeTruthy()
+      for (const k of ['gostos', 'opinioes', 'relacoes', 'fatos', 'improvisavel', 'desconhece', 'curiosidades'] as const) expect(f[k].length, `${id}.${k}`).toBeGreaterThan(0)
+      expect(f.rotina.manha && f.rotina.tarde && f.rotina.noite, id).toBeTruthy()
+      expect(f.objetos.length, id).toBeGreaterThanOrEqual(3)
+      expect(f.objetos.length, id).toBeLessThanOrEqual(4)
+      for (const o of f.objetos) {
+        expect(o.orig, `${id}: ${o.orig}`).toMatch(ARABE)
+        expect(o.rom && o.pt && o.nota, `${id}: ${o.orig}`).toBeTruthy()
+      }
+      expect(Object.keys(f.local).sort()).toEqual(['despedida', 'naoEntendi', 'obrigado', 'outro', 'pergunta', 'retorno', 'saudacao'])
+      for (const falas of Object.values(f.local)) {
+        expect(falas.length, id).toBeGreaterThan(0)
+        for (const x of falas) { expect(x.orig, id).toMatch(ARABE); expect(x.rom, id).toBeTruthy(); expect(x.pt, id).toBeTruthy() }
+      }
+    }
+    const roms = PROMOVIDOS.flatMap(id => [...F[id].objetos.map(o => o.rom), ...Object.values(F[id].local).flat().map(x => x.rom)])
+    expect(roms.join(' ')).not.toMatch(/\bqahwa|jamīl|djamil/i)
+    for (const id of ['zeinab', 'hoda', 'amira'] as const) {
+      const txt = JSON.stringify(F[id])
+      expect(txt, id).toMatch(/متشكرة|مبسوطة|ساكنة|عارفة/)
+      for (const falas of Object.values(F[id].local)) for (const x of falas) expect(x.pt, `${id}: ${x.pt}`).not.toMatch(/\bObrigado\b/)
+      expect(txt, id).toMatch(/Obrigada/)
+    }
+    // cânone das cenas e fatos reais do Cairo islâmico
+    const txt = (id: string) => JSON.stringify(F[id])
+    expect(txt('zeinab')).toMatch(/Katkhuda/); expect(txt('zeinab')).toMatch(/ببلاش/); expect(txt('zeinab')).toMatch(/امشي على طول/)
+    expect(txt('hoda')).toMatch(/كشري/); expect(txt('hoda')).toMatch(/عشرين جنيه/); expect(txt('hoda')).toMatch(/مابحبش الشاي/)
+    expect(txt('omar')).toMatch(/سوق الصاغة/); expect(txt('omar')).toMatch(/خمسين جنيه/); expect(txt('omar')).toMatch(/إسكندرية/); expect(txt('omar')).toMatch(/الأقصر/)
+    expect(txt('amira')).toMatch(/ساحة الخان/); expect(txt('amira')).toMatch(/فوانيس|فانوس/); expect(txt('amira')).toMatch(/الترابيزة/); expect(txt('amira')).toMatch(/نورت/)
+  })
+  it('#868: todas as 10 fichas do Cairo possuem jeitoDeEnsinar preenchido, distinto e refletido no prompt estável', () => {
+    const jeitos = Object.values(F).map(f => (f.jeitoDeEnsinar ?? '').trim())
+    for (const f of Object.values(F)) {
+      expect(f.jeitoDeEnsinar?.trim().length ?? 0, f.id).toBeGreaterThan(20)
+      expect(sistemaEstavel(f), f.id).toContain(`Jeito de ensinar: ${f.jeitoDeEnsinar}`)
+    }
+    expect(new Set(jeitos).size).toBe(10)
   })
   it('cânone fiel às cenas: bolsa no banco, livro e caderno do Sayyid, bananas a vinte libras, conserto amanhã', () => {
     const txt = (id: string) => JSON.stringify(F[id])
@@ -411,9 +482,18 @@ describe('Cairo: turno completo (motor + memória + evidência)', () => {
     const top = lembrancasPertinentes(m.lembrancas, 'شنطة دي بتاعة مين؟', '', m.turnos, 1, 'arz')
     expect(top[0].texto).toContain('شنطة')
   })
-  it('gatilho: os 6 moradores do Cairo são de nó único e a conversa livre substitui a cena', () => {
+  it('gatilho: os 6 originais substituem a cena; os 4 promovidos (cenaPrimeiro) preservam a cena e abrem conversa livre depois', () => {
     const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 }, rpg)
-    for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(true)
+    for (const id of ['sayyid', ...NOVOS] as const) expect(substituiCena(g, id, Boolean(F[id].cenaPrimeiro)), id).toBe(true)
+    for (const id of PROMOVIDOS) {
+      expect(substituiCena(g, id, Boolean(F[id].cenaPrimeiro)), id).toBe(false)
+      const n = cairo.npcs.find(x => x.id === id)!
+      const g2 = newGame(cairo, cairoMapa, 'A1', { now: 1000, freeExplore: true }, rpg)
+      g2.state.player = { x: n.at.x + 1, z: n.at.z }
+      expect(conversaLivreDerivada(g2, npc => Boolean(F[npc]?.cenaPrimeiro)), `${id} antes da cena`).toBeNull()
+      g2.state.flags.push(n.done!)
+      expect(conversaLivreDerivada(g2, npc => Boolean(F[npc]?.cenaPrimeiro))?.npc, `${id} após a cena`).toBe(id)
+    }
   })
 })
 
@@ -468,14 +548,13 @@ describe('Cairo: percurso avançável em árabe e latim (#517)', () => {
 })
 
 describe('Cairo: escopo (metas)', () => {
-  it('medir com conversa === 6 e demais eixos intactos; npcs ≥ 6 (#544, #561)', () => {
-    const m6 = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
+  it('medir com conversa === 10 (10/10 autorais, #868) e demais eixos intactos; npcs = 10', () => {
+    const m10 = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     const m1 = medir(cairoMapa, cairo, 1)
-    expect(m6.conversa).toBe(6)
-    // #561: Zeinab e Hoda elevam npcs para 8; a conversa livre segue 6 (sem ficha nova).
-    expect(m6.npcs).toBeGreaterThanOrEqual(6)
-    const { conversa: _c6, ...rest6 } = m6
+    expect(m10.conversa).toBe(10)
+    expect(m10.npcs).toBe(10)
+    const { conversa: _c10, ...rest10 } = m10
     const { conversa: _c1, ...rest1 } = m1
-    expect(rest6).toEqual(rest1) // só o eixo conversa muda com as fichas
+    expect(rest10).toEqual(rest1) // só o eixo conversa muda com as fichas
   })
 })

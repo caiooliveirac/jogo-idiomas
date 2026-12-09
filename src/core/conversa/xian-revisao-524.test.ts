@@ -172,8 +172,8 @@ describe('#524: bateria dos 2 novos moradores (modo local, prompt, boatos, escop
     expect(ouviu('laozhou', 10.5, dez + 1_800_000)).toEqual([])
     for (const id of ANTIGOS) expect(ouviu(id, 20, dez + 10 * 3_600_000), id).not.toEqual(expect.arrayContaining(['o jogador acorda às sete', 'o jogador tem dor de cabeça']))
   })
-  it('escopo: exatamente 6 fichas em Xi\'an (meta 6/6, nada a mais) e 11 unidades zh', () => {
-    expect(Object.keys(FICHAS.xian).sort()).toEqual(['hejie', 'laobai', 'laoma', 'laozhou', 'xiaoyun', 'yangayi'])
+  it('escopo: todas as 10 fichas autorais em Xi\'an (#868) e 11 unidades zh preservadas', () => {
+    expect(Object.keys(FICHAS.xian).sort()).toEqual(['aqiang', 'fangli', 'hejie', 'laobai', 'laoma', 'laozhou', 'liushifu', 'sujing', 'xiaoyun', 'yangayi'])
     expect(UNIDADES_ZH.map(u => u.id)).toEqual(Array.from({ length: 11 }, (_, k) => `zh-a1-${String(k + 1).padStart(2, '0')}`))
   })
 })
