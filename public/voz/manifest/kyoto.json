@@ -5471,14 +5471,14 @@
       "pt": "«Kyō wa, Aoi-san no tanjōbi desu.» Hoje é o aniversário da Aoi."
     },
     {
-      "id": "sato-1mxd2vv",
-      "file": "sato-1mxd2vv.mp3",
+      "id": "sato-1ui74rj",
+      "file": "sato-1ui74rj.mp3",
       "voice": "sato",
       "scene": "A1 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "本が好きと言っていました。",
-      "pt": "«Hon ga suki to itte imashita.» Ela disse que gosta de livros."
+      "de": "本が好きだと言っていました。",
+      "pt": "«Hon ga suki da to itte imashita.» Ela disse que gosta de livros."
     },
     {
       "id": "sato-1r90axv",
@@ -5531,14 +5531,14 @@
       "pt": "«Kirei na Kyōto no hon desu.» É um livro bonito de Kyoto."
     },
     {
-      "id": "sato-1de1f37",
-      "file": "sato-1de1f37.mp3",
+      "id": "sato-mo2tmf",
+      "file": "sato-mo2tmf.mp3",
       "voice": "sato",
       "scene": "A1 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "好きと言っていました。",
-      "pt": "«Suki to itte imashita.» Ela disse que gosta."
+      "de": "好きだと言っていました。",
+      "pt": "«Suki da to itte imashita.» Ela disse que gosta."
     },
     {
       "id": "sato-1lorl27",
@@ -5581,6 +5581,26 @@
       "pt": "«Anata no meishi mo, suteki desu ne.» Seu cartão de visita também é legal, né?"
     },
     {
+      "id": "sota-uhzc1b",
+      "file": "sota-uhzc1b.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんしゅうしましょう！",
+      "pt": "«Renshū shimashō!» Vamos praticar!"
+    },
+    {
+      "id": "sota-5pm17c",
+      "file": "sota-5pm17c.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんのめいしです。",
+      "pt": "«Haruto-san no meishi desu.» Este é o cartão do Haruto."
+    },
+    {
       "id": "sota-g5qzli",
       "file": "sota-g5qzli.mp3",
       "voice": "sota",
@@ -5621,14 +5641,14 @@
       "pt": "«\"Kore, omiyage desu\" desu yo.» Diga “isto é uma lembrança”."
     },
     {
-      "id": "sota-16w3slu",
-      "file": "sota-16w3slu.mp3",
+      "id": "sota-t6710v",
+      "file": "sota-t6710v.mp3",
       "voice": "sota",
       "scene": "A1 sota_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "はい、おちゃをもらいます。",
-      "pt": "«Hai, ocha o moraimasu.» Sim, recebo chá."
+      "de": "はい。聞いてください。",
+      "pt": "«Hai. Kiite kudasai.» Sim, recebo. Experimente perguntar ao Haruto."
     },
     {
       "id": "sota-bgn9ni",
@@ -5671,14 +5691,14 @@
       "pt": "«Kirei na hon! Omiyage desu ka?» Um livro bonito! É uma lembrança?"
     },
     {
-      "id": "aoi-70zsiy",
-      "file": "aoi-70zsiy.mp3",
+      "id": "aoi-1bm66il",
+      "file": "aoi-1bm66il.mp3",
       "voice": "aoi",
       "scene": "A1 aoi_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "こちらへ、どうぞ！",
-      "pt": "«Kochira e, dōzo!» Por aqui, fique à vontade!"
+      "de": "家でのあいさつをれんしゅうしましょう！",
+      "pt": "«Ie de no aisatsu o renshū shimashō!» Vamos praticar também o cumprimento de visita a uma casa!"
     },
     {
       "id": "aoi-l1e1oe",
@@ -10121,13 +10141,13 @@
       "pt": "Vai levar este pão ou o dango?"
     },
     {
-      "id": "kenji-10uh3qs",
-      "file": "kenji-10uh3qs.mp3",
+      "id": "kenji-bgsl8q",
+      "file": "kenji-bgsl8q.mp3",
       "voice": "kenji",
       "scene": "A2 kenji_aji",
       "city": "kyoto",
       "lang": "ja",
-      "de": "パンの原材料には、卵と小麦がありますよ。",
+      "de": "パンの原材料には、卵と小麦が入っていますよ。",
       "pt": "Nos ingredientes do pão há ovo e trigo."
     },
     {
@@ -10301,13 +10321,13 @@
       "pt": "Hoje é o aniversário da Aoi, sabia?"
     },
     {
-      "id": "sato-1iramw0",
-      "file": "sato-1iramw0.mp3",
+      "id": "sato-1dsf5ge",
+      "file": "sato-1dsf5ge.mp3",
       "voice": "sato",
       "scene": "A2 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "メイさんは、本が好きと言っていましたよ。",
+      "de": "メイさんは、本が好きだと言っていましたよ。",
       "pt": "A Mei disse que ela gosta de livros."
     },
     {
@@ -10321,14 +10341,14 @@
       "pt": "O que você vai dar? O que acha bom?"
     },
     {
-      "id": "sato-pmzdo7",
-      "file": "sato-pmzdo7.mp3",
+      "id": "sato-q80sfp",
+      "file": "sato-q80sfp.mp3",
       "voice": "sato",
       "scene": "A2 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "だいきさんの店で、肉を買いましたね。",
-      "pt": "Você comprou carne na barraca do Daiki, né?"
+      "de": "だいきさんの店で、食べ物を選びましたね。",
+      "pt": "Você escolheu comida na barraca do Daiki, né?"
     },
     {
       "id": "sato-rcieio",
@@ -10351,13 +10371,13 @@
       "pt": "Experimente dizer: “Acho que um livro de Kyoto é bom”."
     },
     {
-      "id": "sato-1cgkupb",
-      "file": "sato-1cgkupb.mp3",
+      "id": "sato-1d3do4f",
+      "file": "sato-1d3do4f.mp3",
       "voice": "sato",
       "scene": "A2 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "きれいな京都の本が好きと言っていましたよ。",
+      "de": "きれいな京都の本が好きだと言っていましたよ。",
       "pt": "Ela disse que gosta de livros bonitos de Kyoto."
     },
     {
@@ -10411,6 +10431,26 @@
       "pt": "Esse cartão de visita que você tem, de quem você recebeu?"
     },
     {
+      "id": "sota-xuvubb",
+      "file": "sota-xuvubb.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "めいしの話をれんしゅうしましょう。",
+      "pt": "Vamos praticar falar sobre cartões de visita."
+    },
+    {
+      "id": "sota-hutx2p",
+      "file": "sota-hutx2p.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんからめいしをもらったとします。",
+      "pt": "Imagine que recebeu um cartão do Haruto."
+    },
+    {
       "id": "sota-prbowz",
       "file": "sota-prbowz.mp3",
       "voice": "sota",
@@ -10451,14 +10491,14 @@
       "pt": "Experimente dizer: “Isto é uma lembrança”."
     },
     {
-      "id": "sota-1h0fliv",
-      "file": "sota-1h0fliv.mp3",
+      "id": "sota-16yvvhq",
+      "file": "sota-16yvvhq.mp3",
       "voice": "sota",
       "scene": "A2 sota_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "はい、よく友だちにおちゃやだんごをもらいますよ。",
-      "pt": "Sim, costumo receber chá e dango dos amigos."
+      "de": "はい、友だちにもらいます。聞いてみてください。",
+      "pt": "Sim, recebo dos amigos. Experimente perguntar ao Haruto."
     },
     {
       "id": "sota-st6qag",
@@ -10501,14 +10541,14 @@
       "pt": "Ah, essa sacola bonita é uma lembrança?"
     },
     {
-      "id": "aoi-1rr8o2i",
-      "file": "aoi-1rr8o2i.mp3",
+      "id": "aoi-kjvkrt",
+      "file": "aoi-kjvkrt.mp3",
       "voice": "aoi",
       "scene": "A2 aoi_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "さあ、どうぞ！日本のあいさつ、言えますか？",
-      "pt": "Vamos lá, fique à vontade! Sabe dizer os cumprimentos em japonês?"
+      "de": "ここで家に来たときのあいさつも、れんしゅうしましょう。",
+      "pt": "Vamos praticar aqui também o cumprimento ao visitar uma casa."
     },
     {
       "id": "aoi-od7u61",
@@ -15281,14 +15321,14 @@
       "pt": "Haha, não é peixe! Na lista de ingredientes está escrito ovo e trigo."
     },
     {
-      "id": "kenji-131vixi",
-      "file": "kenji-131vixi.mp3",
+      "id": "kenji-1f910fz",
+      "file": "kenji-1f910fz.mp3",
       "voice": "kenji",
       "scene": "B1 kenji_aji",
       "city": "kyoto",
       "lang": "ja",
-      "de": "「これは卵を使っていますか」と店員に聞くと安心ですよ。",
-      "pt": "É bem seguro perguntar ao atendente: “Isto usa ovo?”."
+      "de": "「これは卵を使っていますか」と店員に聞いてください。",
+      "pt": "Pergunte ao atendente: “Isto usa ovo?”."
     },
     {
       "id": "kenji-1rc5ry",
@@ -15311,14 +15351,14 @@
       "pt": "Este dango não usa ovo. Experimente comer com o Yūki."
     },
     {
-      "id": "yuki-1gof319",
-      "file": "yuki-1gof319.mp3",
+      "id": "yuki-69ykcb",
+      "file": "yuki-69ykcb.mp3",
       "voice": "yuki",
       "scene": "B1 yuki_aji",
       "city": "kyoto",
       "lang": "ja",
-      "de": "こんにちは！だいきさんとけんじさんの店から、だんごを買って来たんですね。",
-      "pt": "Olá! Você trouxe dango da barraca do Daiki e do konbini do Kenji, né?"
+      "de": "こんにちは！けんじさんの店で、だんごを買って来たんですね。",
+      "pt": "Olá! Você trouxe dango do konbini do Kenji, né?"
     },
     {
       "id": "yuki-a97jlr",
@@ -15421,13 +15461,13 @@
       "pt": "Hoje é o aniversário da Aoi lá do templo, então vamos comemorar."
     },
     {
-      "id": "sato-1xf68qp",
-      "file": "sato-1xf68qp.mp3",
+      "id": "sato-1l0lsn0",
+      "file": "sato-1l0lsn0.mp3",
       "voice": "sato",
       "scene": "B1 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "メイさんは、あおいさんは3階の京都の本が好きと言っていましたよ。",
+      "de": "あおいさんは3階の京都の本が好きだと、メイさんが言っていましたよ。",
       "pt": "A Mei disse que a Aoi gosta dos livros de Kyoto do 3º andar."
     },
     {
@@ -15441,14 +15481,14 @@
       "pt": "O que você vai dar para a Aoi? Acha que um livro do 3º andar é uma boa?"
     },
     {
-      "id": "sato-lgtu4w",
-      "file": "sato-lgtu4w.mp3",
+      "id": "sato-jgymim",
+      "file": "sato-jgymim.mp3",
       "voice": "sato",
       "scene": "B1 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "だいきさんの店で、ごはんを選んで買って行ったんですね。おいしそうです。",
-      "pt": "Você escolheu comida na barraca do Daiki para levar, né? Parece ótimo."
+      "de": "だいきさんの店で、食べ物を選んだんですね。おいしそうです。",
+      "pt": "Você escolheu comida na barraca do Daiki, né? Parece ótimo."
     },
     {
       "id": "sato-1p5rub0",
@@ -15471,13 +15511,13 @@
       "pt": "Tente dizer: “Acho que o livro do 3º andar é bom. Vou dar para a Aoi”."
     },
     {
-      "id": "sato-1kcv7h9",
-      "file": "sato-1kcv7h9.mp3",
+      "id": "sato-y5mprz",
+      "file": "sato-y5mprz.mp3",
       "voice": "sato",
       "scene": "B1 sato_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "お寺のきれいな写真がある京都の本が好きと言っていました。3階にあります。",
+      "de": "お寺のきれいな写真がある京都の本が好きだと言っていました。3階にあります。",
       "pt": "Ela disse que gosta de livros de Kyoto com fotos bonitas de templos. Ficam no 3º andar."
     },
     {
@@ -15531,6 +15571,26 @@
       "pt": "Esse cartão de visita que você guarda com cuidado, de quem você recebeu?"
     },
     {
+      "id": "sota-g1xqcz",
+      "file": "sota-g1xqcz.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もらった物について話すれんしゅうをしましょう。",
+      "pt": "Vamos praticar falar de algo que recebemos."
+    },
+    {
+      "id": "sota-1j8itph",
+      "file": "sota-1j8itph.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんからめいしをもらったと考えて、れんしゅうしましょう。",
+      "pt": "Vamos praticar imaginando que você recebeu um cartão do Haruto."
+    },
+    {
       "id": "sota-3o6qe9",
       "file": "sota-3o6qe9.mp3",
       "voice": "sota",
@@ -15541,14 +15601,14 @@
       "pt": "Ah, por acaso você também trouxe uma lembrancinha para mim?"
     },
     {
-      "id": "sota-1qmptj1",
-      "file": "sota-1qmptj1.mp3",
+      "id": "sota-1xy43a6",
+      "file": "sota-1xy43a6.mp3",
       "voice": "sota",
       "scene": "B1 sota_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "けんじさんの店で、原材料を見てだんごを選んだんですね。安心ですね。",
-      "pt": "Você conferiu os ingredientes no konbini do Kenji para escolher o dango, né? Bem seguro."
+      "de": "けんじさんの店で、原材料を見てだんごを選んだんですね。",
+      "pt": "Você conferiu os ingredientes no konbini do Kenji para escolher o dango, né?"
     },
     {
       "id": "sota-nq1nhk",
@@ -15571,14 +15631,14 @@
       "pt": "Tente dizer: “Isto é uma lembrança. Recebi do Haruto”."
     },
     {
-      "id": "sota-1m8kmtg",
-      "file": "sota-1m8kmtg.mp3",
+      "id": "sota-1m7xkhi",
+      "file": "sota-1m7xkhi.mp3",
       "voice": "sota",
       "scene": "B1 sota_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "ええ、よく友だちにお土産をもらいます。はるとさんも木のしおりをくれますよ。",
-      "pt": "Sim, costumo receber lembranças dos amigos. O Haruto também me dá marcadores de madeira."
+      "de": "ええ、友だちにお土産をもらいます。はるとさんにも聞いてみてください。",
+      "pt": "Sim, recebo lembranças dos amigos. Experimente perguntar ao Haruto também."
     },
     {
       "id": "sota-zjc8iu",
@@ -15621,14 +15681,14 @@
       "pt": "Ah, essa sacola bonita é um presente para mim? Que alegria!"
     },
     {
-      "id": "aoi-1s9x1bx",
-      "file": "aoi-1s9x1bx.mp3",
+      "id": "aoi-1awc3lo",
+      "file": "aoi-1awc3lo.mp3",
       "voice": "aoi",
       "scene": "B1 aoi_omiyage",
       "city": "kyoto",
       "lang": "ja",
-      "de": "さあ、どうぞ！お祝いやお礼のあいさつを、ぜひ日本語で言ってみてください。",
-      "pt": "Fique à vontade! Tente dizer os cumprimentos de parabéns e agradecimento em japonês."
+      "de": "家に来たときのあいさつと、お祝いやお礼のあいさつを、ここでれんしゅうしましょう。",
+      "pt": "Vamos praticar aqui o cumprimento de visita, parabéns e agradecimentos."
     },
     {
       "id": "aoi-5mk6c6",
