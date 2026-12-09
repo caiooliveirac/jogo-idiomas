@@ -11,10 +11,22 @@ import {
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
   type RegistroAprendizado,
 } from './motor.ts'
-import type { AjudasDoTurno, Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTurno } from './tipos.ts'
+import type { AjudasDoTurno, Contexto, ContextoTarefa, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTarefaTurno, ResultadoTurno } from './tipos.ts'
 import { adaptacaoPara, avaliarOportunidades, contemFrase, idVariante } from './adaptacao.ts'
 import { idEvidencia, langDe } from './livro.ts'
 import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
+import {
+  avaliarTurnoTarefa,
+  concluirSemNotar,
+  consumirReencontro,
+  MOLDES_TAREFA,
+  progressoTarefasVazio,
+  reencontroAtivoParaNpc,
+  type AvaliacaoTurnoTarefa,
+  type InstanciaTarefa,
+  type ReencontroAgendado,
+  type ReencontroTarefa,
+} from './tarefa.ts'
 
 export interface ResumoConversa {
   id: string
@@ -77,6 +89,70 @@ export interface DepsTurno {
   itens: readonly ItemCurriculo[]
   agora: number
   modelo: Modelo
+  /** Instâncias de missão-tarefa comunicativa da cidade (opcional). */
+  tarefas?: readonly InstanciaTarefa[] | Record<string, InstanciaTarefa>
+}
+
+function resolverInstanciaTarefa(ped: PedidoTurno, deps: { tarefas?: DepsTurno['tarefas'] }): InstanciaTarefa | null {
+  if (!ped.tarefa) return null
+  if (ped.tarefa.instancia) return ped.tarefa.instancia
+  if (!deps.tarefas) return null
+  if (Array.isArray(deps.tarefas)) {
+    return deps.tarefas.find((t: InstanciaTarefa) => t.id === ped.tarefa!.id) ?? null
+  }
+  return (deps.tarefas as Record<string, InstanciaTarefa>)[ped.tarefa.id] ?? null
+}
+
+function resolverReencontroTarefa(ped: PedidoTurno, instancia: InstanciaTarefa, npcId: string): { agendado: ReencontroAgendado | null; dado: ReencontroAgendado | ReencontroTarefa | null } {
+  const prog = ped.tarefa?.progresso
+  if (prog) {
+    const porId = ped.tarefa?.reencontroId
+      ? prog.reencontros.find(r => r.id === ped.tarefa!.reencontroId && !r.consumido) ?? null
+      : null
+    const ativo = porId ?? reencontroAtivoParaNpc(prog, npcId, { tarefaId: instancia.id })
+    if (ativo) return { agendado: ativo, dado: ativo }
+  }
+  const fallback = instancia.reencontro.find(r => r.npc === npcId) ?? null
+  return { agendado: null, dado: fallback }
+}
+
+function montarContextoTarefa(f: Ficha, ped: PedidoTurno, instancia: InstanciaTarefa | null): ContextoTarefa | undefined {
+  if (!ped.tarefa || !instancia) return undefined
+  if (ped.tarefa.modo === 'reencontro') {
+    const { dado } = resolverReencontroTarefa(ped, instancia, f.id)
+    if (!dado) return undefined
+    return {
+      id: instancia.id,
+      modo: 'reencontro',
+      titulo: instancia.titulo,
+      nivel: instancia.nivel,
+      objetivoObservavel: instancia.objetivoObservavel,
+      reencontro: {
+        id: 'id' in dado ? dado.id : `${instancia.id}:r:${f.id}`,
+        situacao: dado.situacao,
+        fala: dado.fala,
+        expressoes: dado.expressoes,
+      },
+    }
+  }
+  const est = ped.tarefa.progresso?.tarefas[instancia.id]
+  const molde = MOLDES_TAREFA[instancia.moldeId]
+  const etapa: ContextoTarefa['etapa'] = est?.fase === 'fechamento' || est?.fase === 'reencontro' || est?.fase === 'concluida'
+    ? 'concluida'
+    : est?.execucao.trocoErradoEntregue
+      ? 'troco'
+      : 'pedido'
+  return {
+    id: instancia.id,
+    modo: 'execucao',
+    titulo: instancia.titulo,
+    nivel: instancia.nivel,
+    objetivoObservavel: instancia.objetivoObservavel,
+    obstaculo: molde?.obstaculo ?? instancia.gancho.consequenciaPt,
+    etapa,
+    oferecerEscolha: Boolean(est?.execucao.oferecendoEscolha),
+    expressoes: instancia.expressoes.slice(0, 6).map(e => e.orig),
+  }
 }
 
 const TETO_TURNOS_GUARDADOS = 120
@@ -141,7 +217,7 @@ function descreverInterrupcao(p: Partida, f: Ficha, ped: PedidoTurno): string | 
 }
 
 /** Monta o contexto curto: só o pertinente desta relação + o que chegou por outros moradores dentro do mundo. */
-export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens'> & { agora?: number }): Contexto {
+export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens' | 'tarefas'> & { agora?: number }): Contexto {
   const m = relacao(p, f.cidade, f.id)
   const forma = (id: string) => deps.itens.find(i => i.id === id)?.formas?.[0] ?? id
   const boatos = f.encontros.flatMap(e => {
@@ -151,6 +227,7 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
   })
   const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
   const interrupcaoAnterior = descreverInterrupcao(p, f, ped)
+  const tarefa = montarContextoTarefa(f, ped, resolverInstanciaTarefa(ped, deps))
   return {
     hora: ped.hora, periodo: periodo(ped.hora), nivel: ped.nivel,
     repertorio: repertorio(p.registro, deps.itens, f.lang, ped.nivel),
@@ -171,6 +248,7 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     ...(ped.enredo ? { enredo: ped.enredo } : {}),
     ...(ped.modoVoz ? { modoVoz: true } : {}),
     ...(interrupcaoAnterior ? { interrupcaoAnterior } : {}),
+    ...(tarefa ? { tarefa } : {}),
   }
 }
 
@@ -234,15 +312,74 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
 
   const contexto = montarContexto(p, f, ped, deps)
+  const instanciaTarefa = resolverInstanciaTarefa(ped, deps)
+  const progressoTarefaBase = ped.tarefa?.progresso ?? progressoTarefasVazio()
+  let avaliacaoTarefa: AvaliacaoTurnoTarefa | undefined
+  let semNotarTarefa: ReturnType<typeof concluirSemNotar> | undefined
+  const reencontroInfo = ped.tarefa?.modo === 'reencontro' && instanciaTarefa
+    ? resolverReencontroTarefa(ped, instanciaTarefa, f.id)
+    : { agendado: null, dado: null }
+  if (ped.tarefa?.modo === 'execucao' && instanciaTarefa && !abrir) {
+    if (ped.tarefa.semNotar) {
+      semNotarTarefa = concluirSemNotar(progressoTarefaBase, instanciaTarefa, { agora: deps.agora })
+    } else {
+      avaliacaoTarefa = avaliarTurnoTarefa(progressoTarefaBase, instanciaTarefa, {
+        entrada,
+        apontou: ped.tarefa.apontou,
+        usouEscolha: ped.tarefa.usouEscolha,
+        sugestoesMostradas: ped.sugestoesMostradas,
+        ajudasDoTurno: ped.ajudasDoTurno,
+        itens: deps.itens,
+        registro: p.registro,
+        canal: ped.canal,
+        agora: deps.agora,
+        turnoId: ped.turno,
+      })
+    }
+  }
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.filter(x => x.texto).slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens, pergunta: perguntaLocal(contexto) }),
+    r: respostaLocal({
+      ficha: f,
+      memoria: m,
+      entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
+      turno: m.turnos,
+      sugestoes: sugestoesLocais(p, deps, ped),
+      itens: deps.itens,
+      pergunta: perguntaLocal(contexto),
+      ...(ped.tarefa && instanciaTarefa ? {
+        tarefa: {
+          modo: ped.tarefa.modo,
+          instancia: instanciaTarefa,
+          progresso: progressoTarefaBase,
+          abrir,
+          apontou: ped.tarefa.apontou,
+          usouEscolha: ped.tarefa.usouEscolha,
+          semNotar: ped.tarefa.semNotar,
+          sugestoesMostradas: ped.sugestoesMostradas,
+          reencontro: reencontroInfo.dado,
+          avaliacao: avaliacaoTarefa,
+        },
+      } : {}),
+    }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
+  if (avaliacaoTarefa?.escolhas.length) {
+    // Hesitação na tarefa: garante as escolhas guiadas no topo das sugestões também no modo online.
+    const vistas = new Set<string>()
+    const mescladas: Fala[] = []
+    for (const s of [...avaliacaoTarefa.escolhas.map(x => x.fala), ...r.sugestoes]) {
+      const forma = normalizar(f.lang, s.orig)
+      if (!forma || vistas.has(forma)) continue
+      vistas.add(forma)
+      mescladas.push(s)
+    }
+    r.sugestoes = mescladas.slice(0, 3)
+  }
   if (r.sugestoes.length < 2) {
     // Uma única sugestão do modelo não satisfaz a régua A1; preserve-a e complete
     // com formas distintas do percurso, como no modo local.
@@ -257,32 +394,44 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const porSugestao = !abrir && entradaDeSugestao(f.lang, entrada, ped.sugestoesMostradas)
+  const tarefaAssistida = !abrir && Boolean(avaliacaoTarefa?.assistido || ped.tarefa?.usouEscolha || ped.tarefa?.apontou)
   const evidencias = observarTurno(p.registro, {
     lang: f.lang, itens: deps.itens, conversa: '', npc: f.id, assunto: r.assunto || m.assuntos[0] || '', t: deps.agora,
     entrada: abrir ? '' : entrada, falasAnteriores: abrir ? [] : m.ultimasFalas, sugestoesMostradas: abrir ? [] : ped.sugestoesMostradas,
     ajudasDoTurno: abrir ? undefined : ped.ajudasDoTurno,
     camadas: ped.camadas, entendeu: r.entendeu, emPortugues, falasNovas: ped.modoVoz ? [] : r.fala,
   })
-  // Blindagem pedagógica: resposta enviada por toque ou cópia integral de sugestão nunca vira recuperação ou domínio.
-  if (porSugestao) {
+  // Blindagem pedagógica: resposta por toque/cópia de sugestão, escolha guiada ou rota mínima (apontar) nunca vira domínio autônomo.
+  if (porSugestao || tarefaAssistida) {
+    const apoioExtra = ped.tarefa?.usouEscolha ? 'escolha' : (ped.tarefa?.apontou || avaliacaoTarefa?.rotaDetectada === 'minima') ? 'apontar' : 'sugestao'
     for (const e of evidencias) {
       if (e.iniciativa !== 'jogador') continue
       e.nivel = 'entendido'
       e.modo = 'assistida'
-      e.apoios = e.apoios.includes('sugestao') ? e.apoios : ['sugestao', ...e.apoios.filter(a => a !== 'eco')]
+      e.apoios = e.apoios.includes(apoioExtra) ? e.apoios : [apoioExtra, ...e.apoios.filter(a => a !== 'eco')]
+      if (ped.tarefa?.usouEscolha) { e.canal = 'escolha'; e.acao = 'escolheu' }
+      else if (ped.tarefa?.apontou || avaliacaoTarefa?.rotaDetectada === 'minima') e.acao = 'apontou'
     }
   }
-  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps, porSugestao))
-  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps, porSugestao))
+  if (avaliacaoTarefa?.evidencias.length) {
+    const jaJogador = new Set(evidencias.filter(e => e.iniciativa === 'jogador').map(e => e.item))
+    for (const ev of avaliacaoTarefa.evidencias) {
+      if (jaJogador.has(ev.item)) continue
+      evidencias.push(ev)
+      jaJogador.add(ev.item)
+    }
+  }
+  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps, porSugestao || tarefaAssistida))
+  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps, porSugestao || tarefaAssistida))
   // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida (ou ouvida no modo voz).
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
     e.tentativa = ped.turno
     e.id = `${ped.turno}#${k}`
-    e.origem = 'conversa'
-    e.canal = e.iniciativa === 'jogador' ? (ped.canal ?? 'escrita') : (ped.modoVoz ? 'escuta' : 'leitura')
+    e.origem = e.origem ?? 'conversa'
+    e.canal = e.canal ?? (e.iniciativa === 'jogador' ? (ped.canal ?? 'escrita') : (ped.modoVoz ? 'escuta' : 'leitura'))
     if (e.iniciativa === 'jogador') {
-      e.acao = e.canal === 'fala' ? 'falou' : 'escreveu'
+      e.acao = e.acao ?? (e.canal === 'fala' ? 'falou' : e.canal === 'escolha' ? 'escolheu' : 'escreveu')
       const pistaAjuda = pistaDasAjudas(e.apoios, ped.ajudasDoTurno)
       if (pistaAjuda) e.pista = pistaAjuda
       else if (e.apoios.includes('sugestao')) e.pista = ped.sugestoesMostradas.map(s => s.orig).join(' · ').slice(0, 160)
@@ -295,6 +444,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   // Erros: acerto do que antes errou (sozinho) e correções novas deste turno.
   const corrigidoAgora = r.correcao.map(c => normalizar(f.lang, c.natural.orig))
   const turnoAssistido = porSugestao
+    || tarefaAssistida
     || evidencias.some(e => e.iniciativa === 'jogador' && e.modo === 'assistida')
     || apoiosNaFrase(f.lang, entrada, ped.ajudasDoTurno).length > 0
   const acertou = abrir ? [] : conferirAcertos(p.registro, entrada, { lang: f.lang, t: deps.agora, assistida: turnoAssistido, corrigidoAgora })
@@ -344,7 +494,86 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   m.ultimoTurno = deps.agora
   conv.resumo = m.resumo
 
-  const resultado: ResultadoTurno = { turno: ped.turno, resposta: r, evidencias: [...escutaAnterior, ...evidencias], venda, metricas, erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false }
+  let resultadoTarefa: ResultadoTarefaTurno | undefined
+  if (ped.tarefa && instanciaTarefa) {
+    if (ped.tarefa.modo === 'execucao') {
+      if (semNotarTarefa) {
+        resultadoTarefa = {
+          id: instanciaTarefa.id,
+          modo: 'execucao',
+          fase: semNotarTarefa.estado.fase,
+          evento: 'sem_notar',
+          concluiu: true,
+          qualidade: 'semNotar',
+          premio: semNotarTarefa.premio,
+          assistido: false,
+          progresso: semNotarTarefa.progresso,
+        }
+      } else if (avaliacaoTarefa) {
+        resultadoTarefa = {
+          id: instanciaTarefa.id,
+          modo: 'execucao',
+          fase: avaliacaoTarefa.estado.fase,
+          evento: avaliacaoTarefa.evento,
+          rotaDetectada: avaliacaoTarefa.rotaDetectada,
+          concluiu: avaliacaoTarefa.concluiu,
+          qualidade: avaliacaoTarefa.qualidade,
+          premio: avaliacaoTarefa.premio,
+          assistido: avaliacaoTarefa.assistido,
+          escolhas: avaliacaoTarefa.escolhas,
+          progresso: avaliacaoTarefa.progresso,
+        }
+      } else {
+        resultadoTarefa = {
+          id: instanciaTarefa.id,
+          modo: 'execucao',
+          fase: progressoTarefaBase.tarefas[instanciaTarefa.id]?.fase ?? 'fazer',
+          assistido: false,
+          progresso: progressoTarefaBase,
+        }
+      }
+    } else if (ped.tarefa.modo === 'reencontro') {
+      if (abrir) {
+        resultadoTarefa = {
+          id: instanciaTarefa.id,
+          modo: 'reencontro',
+          fase: progressoTarefaBase.tarefas[instanciaTarefa.id]?.fase ?? 'reencontro',
+          evento: 'reencontro_disparado',
+          assistido: false,
+          reencontro: reencontroInfo.agendado,
+          progresso: progressoTarefaBase,
+        }
+      } else if (reencontroInfo.agendado) {
+        const cons = consumirReencontro(progressoTarefaBase, reencontroInfo.agendado.id, { agora: deps.agora })
+        resultadoTarefa = {
+          id: instanciaTarefa.id,
+          modo: 'reencontro',
+          fase: cons.tarefaConcluida ? 'concluida' : 'reencontro',
+          evento: 'reencontro_consumido',
+          concluiu: cons.tarefaConcluida,
+          assistido: turnoAssistido,
+          reencontro: cons.consumido,
+          progresso: cons.progresso,
+        }
+      } else {
+        resultadoTarefa = {
+          id: instanciaTarefa.id,
+          modo: 'reencontro',
+          fase: progressoTarefaBase.tarefas[instanciaTarefa.id]?.fase ?? 'reencontro',
+          evento: 'reencontro_consumido',
+          assistido: turnoAssistido,
+          reencontro: null,
+          progresso: progressoTarefaBase,
+        }
+      }
+    }
+  }
+
+  const resultado: ResultadoTurno = {
+    turno: ped.turno, resposta: r, evidencias: [...escutaAnterior, ...evidencias], venda, metricas,
+    erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false,
+    ...(resultadoTarefa ? { tarefa: resultadoTarefa } : {}),
+  }
   p.turnos[ped.turno] = {
     t: deps.agora,
     resultado,

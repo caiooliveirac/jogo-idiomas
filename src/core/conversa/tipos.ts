@@ -2,6 +2,17 @@
 // O modelo escreve as falas; o motor (motor.ts) decide evidência, itens, memória e avanço de percurso.
 import type { EvidenciaCurriculo, ItemCurriculo } from '../curriculo.ts'
 import type { Level } from '../types.ts'
+import type {
+  AvaliacaoTurnoTarefa,
+  FaseTarefa,
+  InstanciaTarefa,
+  OpcaoEscolhaTarefa,
+  PremioQualidade,
+  PremioTarefa,
+  ProgressoTarefas,
+  ReencontroAgendado,
+  RotaTipo,
+} from './tarefa.ts'
 
 /** Uma fala em três camadas; a interface deixa ocultar cada uma. */
 export interface Fala { orig: string; rom: string; pt: string }
@@ -82,6 +93,8 @@ export interface Unidade {
   retorno: string[]
   /** Morador que abre a unidade. */
   npc: string
+  /** Id da missão-tarefa comunicativa vinculada a esta unidade (opcional). */
+  tarefaId?: string
   fontes: { fonte: string; secao: string }[]
 }
 
@@ -179,6 +192,27 @@ export interface Contexto {
   interrupcaoAnterior?: string
   /** Enredo com este jogador, como fato do jogo (capítulos vividos, fios abertos): o modelo cita, não inventa. */
   enredo?: string
+  /** Missão-tarefa comunicativa ativa neste turno (execução do obstáculo ou reencontro agendado). */
+  tarefa?: ContextoTarefa
+}
+
+/** Bloco de contexto dinâmico de missão-tarefa comunicativa enviado ao prompt curto. */
+export interface ContextoTarefa {
+  id: string
+  modo: 'execucao' | 'reencontro'
+  titulo: string
+  nivel: Level
+  objetivoObservavel: string
+  obstaculo?: string
+  etapa?: 'pedido' | 'troco' | 'concluida'
+  oferecerEscolha?: boolean
+  expressoes?: string[]
+  reencontro?: {
+    id: string
+    situacao: string
+    fala: Fala
+    expressoes: string[]
+  }
 }
 
 /** Só fatos do idioma (forma, apoio, canal, há quantos dias): nunca o que o jogador contou a outro morador. */
@@ -314,6 +348,25 @@ export interface PedidoTurno {
   assuntos?: string[]
   /** O aparelho vai tocar a voz do morador (som ligado): o servidor adianta o áudio das falas. */
   voz?: boolean
+  /** Contexto de missão-tarefa comunicativa (Fase 3 execução ou Fase 5 reencontro). */
+  tarefa?: PedidoTarefaTurno
+}
+
+export interface PedidoTarefaTurno {
+  id: string
+  modo: 'execucao' | 'reencontro'
+  /** Instância da tarefa (opcional quando passada via `deps.tarefas`). */
+  instancia?: InstanciaTarefa
+  /** Estado/progresso das tarefas para avaliação determinística no turno. */
+  progresso?: ProgressoTarefas
+  /** Gesto de apontar usado na rota mínima. */
+  apontou?: boolean
+  /** O jogador selecionou uma escolha guiada. */
+  usouEscolha?: boolean
+  /** O jogador optou por encerrar sem notar o troco errado. */
+  semNotar?: boolean
+  /** Id explícito do reencontro agendado, quando `modo === 'reencontro'`. */
+  reencontroId?: string
 }
 
 /** Confirmação de escuta real em modo voz: só balões reproduzidos sem corte geram evidência `canal: 'escuta'`. */
@@ -342,6 +395,23 @@ export interface ResultadoTurno {
   erros: { novos: ErroRegistrado[]; acertou: ErroRegistrado[] }
   /** O turno já tinha sido salvo (tentativa repetida). */
   repetido: boolean
+  /** Resultado autoritativo da missão-tarefa comunicativa neste turno, quando ativa. */
+  tarefa?: ResultadoTarefaTurno
+}
+
+export interface ResultadoTarefaTurno {
+  id: string
+  modo: 'execucao' | 'reencontro'
+  fase: FaseTarefa
+  evento?: AvaliacaoTurnoTarefa['evento'] | 'reencontro_disparado' | 'reencontro_consumido' | 'sem_notar'
+  rotaDetectada?: RotaTipo
+  concluiu?: boolean
+  qualidade?: PremioQualidade
+  premio?: PremioTarefa
+  assistido: boolean
+  escolhas?: OpcaoEscolhaTarefa[]
+  reencontro?: ReencontroAgendado | null
+  progresso?: ProgressoTarefas
 }
 
 export type RespostaServidor = { ok: true; resultado: ResultadoTurno } | { ok: false; erro: string }
