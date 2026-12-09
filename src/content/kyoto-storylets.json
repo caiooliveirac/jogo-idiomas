@@ -66,6 +66,71 @@
           "shiki:mika"
         ]
       }
+    },
+    {
+      "id": "daiki-aji",
+      "npcId": "daiki",
+      "title": "Os sabores da rua",
+      "summary": "Comparar opções para levar na barraca do Daiki, perguntar ingredientes e conferir o rótulo no konbini do Kenji e experimentar o dango com o Yūki comentando aparência e sabor.",
+      "entryNode": "daiki_aji",
+      "nodes": [
+        "kenji_aji",
+        "yuki_aji"
+      ],
+      "interests": [
+        "comida",
+        "rotulo",
+        "cotidiano"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-aji",
+      "conditions": {
+        "ifFlags": [
+          "daiki:l06"
+        ],
+        "notFlags": [
+          "aji:daiki",
+          "aji:yuki"
+        ]
+      }
+    },
+    {
+      "id": "sato-omiyage",
+      "npcId": "sato",
+      "title": "A lembrança de Kyoto",
+      "summary": "Opinar sobre o presente de Kyoto para a Aoi na loja do Sato-san, entregar uma lembrança ao Sota contando de quem recebeu o cartão de visitas e parabenizar e agradecer à Aoi perto do templo.",
+      "entryNode": "sato_omiyage",
+      "nodes": [
+        "sota_omiyage",
+        "aoi_omiyage"
+      ],
+      "interests": [
+        "cultura",
+        "presentes",
+        "etiqueta"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-omiyage",
+      "conditions": {
+        "ifFlags": [
+          "sato:loja"
+        ],
+        "notFlags": [
+          "omiyage:sato",
+          "omiyage:aoi"
+        ]
+      }
     }
   ]
 }
