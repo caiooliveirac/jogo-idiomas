@@ -34,7 +34,7 @@ describe("Xi'an (mandarim) pela API (#461, #519)", () => {
       expect(c.corpo.resultado.venda, npc).toBeNull()
     }
   })
-  it('só o Lǎo Mǎ vende paomo (300) pela API', async () => {
+  it('#823: só o Lǎo Mǎ vende paomo (300) pela API', async () => {
     const ap = (await subir())()
     await ap('POST', '/conta', {})
     const a = await ap('POST', '/conversa/turno', xa('t-xa-lm-1', '我要这个', 'laoma'))
@@ -43,6 +43,9 @@ describe("Xi'an (mandarim) pela API (#461, #519)", () => {
     const b = await ap('POST', '/conversa/turno', xa('t-xa-lm-2', '我要一碗泡馍', 'laoma'))
     expect(b.status).toBe(200)
     expect(b.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
+    const d = await ap('POST', '/conversa/turno', xa('t-xa-lm-7', '来一碗泡馍', 'laoma'))
+    expect(d.status).toBe(200)
+    expect(d.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
     const c = await ap('POST', '/conversa/turno', xa('t-xa-lm-3', '服务员，我要这个', 'laoma'))
     expect(c.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
     // Recusa legítima: negação, pergunta e saldo insuficiente devolvem venda null.
