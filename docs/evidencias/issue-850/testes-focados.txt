@@ -1,20 +1,14 @@
+# Testes focados (após a correção do motor) — verificado em 09/12/2026
+$ npx vitest run src/core/conhecimento.test.ts src/core/conhecimento-partes.test.ts src/core/conhecimento-cidades.test.ts src/core/conhecimento-destaques.test.ts src/core/conhecimento-revisao.test.ts src/core/strasbourg-guia.test.ts src/core/dublin-conhecimento.test.ts
+ Test Files  7 passed (7)
+      Tests  145 passed (145) (inclui regressão: Joris responde em alemão em Freiburg e em francês em Strasbourg)
 
-[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+$ npx vitest run src/core/mundo-integridade.test.ts src/core/conversa/ficha-derivada.test.ts src/core/conversa/strasbourg-revisao.test.ts src/core/validar-conteudo.test.ts
+ Test Files  4 passed (4)
+      Tests  103 passed (103)
 
- [32m✓[39m src/core/conhecimento-cidades.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2061[2mms[22m[39m
-   [32m✓[39m base canônica das 5 cidades (#617) [2m(7)[22m
-     [33m[2m✓[22m[39m consultas reais em escrita nativa, romanização e português resolvem a intenção certa[33m 546[2mms[22m[39m
-     [33m[2m✓[22m[39m perguntas absurdas não inventam fato em nenhum idioma (matched: false, 3 sugestões)[33m 381[2mms[22m[39m
-     [33m[2m✓[22m[39m o Guia responde o FAQ de interface em qualquer cidade; o morador recusa sem inventar[33m 1042[2mms[22m[39m
- [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2273[2mms[22m[39m
-   [32m✓[39m integridade da base canônica (src/content/data/conhecimento/<cidade>.json) [2m(3)[22m
-     [33m[2m✓[22m[39m toda pergunta sugerida casa deterministicamente com a própria intenção canônica[33m 1839[2mms[22m[39m
- [32m✓[39m src/core/strasbourg-guia.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 880[2mms[22m[39m
+$ npm run metas -- strasbourg --eixo guia --minimo 10
+Strasbourg · Place de la Cathédrale · moradores no Guia (perfil de conhecimento): 10 / 10 ✓ bateu, pare aqui
 
-[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
-[2m      Tests [22m [1m[32m26 passed[39m[22m[90m (26)[39m
-[2m   Start at [22m 01:38:07
-[2m   Duration [22m 9.54s[2m (tests 71%, import 17%, transform 11%)[22m
-
-
-exit=0
+$ npm run metas -- freiburg (guia)
+moradores no Guia (perfil de conhecimento)  10 / 15  (sem regressão: Joris de Freiburg segue contado)

@@ -2,6 +2,6 @@
 > zonas
 > node scripts/zonas.mjs --base origin/main --zona cidade:strasbourg
 
-dentro da zona cidade:strasbourg (2 arquivos)
-
-exit=0
+fora da zona cidade:strasbourg:
+  motor: src/core/conhecimento-partes.test.ts, src/core/conhecimento-partes.ts, src/core/conhecimento.test.ts, src/core/conhecimento.ts, src/core/conversa/ficha-derivada.ts, src/core/game.ts, src/core/metas.ts, src/core/mundo-integridade.test.ts, src/core/validar-storylets.ts, src/core/world.ts, src/main.ts, src/ui/hud.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
