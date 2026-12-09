@@ -522,6 +522,159 @@
           "pt": "Nisso eu fico devendo, melhor perguntar a alguém do bairro."
         }
       }
+    },
+    "joris": {
+      "id": "joris",
+      "name": "Joris",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "amigável e animado, tratamento por tu",
+      "profession": "Carpinteiro viajante (Walz) que troca a madeira de um telhado de quase 300 anos diante da Cathédrale aos sábados; aprende francês como o herói e segue sozinho para Colmar na segunda, com dois anos de viagem restantes.",
+      "limits": [
+        "Não sabe os preços da padaria nem da winstub",
+        "Não conhece a encomenda do livro do Weber em detalhe",
+        "Não conserta relógios"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "viagem"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:telhado-joris"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Salut !",
+          "pt": "Oi!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoute :",
+          "pt": "Com prazer, escuta:"
+        },
+        "B1": {
+          "target": "Avec plaisir, tu apprendras vite sur la route.",
+          "pt": "Com prazer, você aprende rápido na estrada."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas, désolé.",
+          "pt": "Não sei, desculpe."
+        },
+        "A2": {
+          "target": "Pardon, je ne sais pas trop.",
+          "pt": "Perdão, não sei bem."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas inventer, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não inventar, não conheço esse detalhe."
+        }
+      }
+    },
+    "mathis": {
+      "id": "mathis",
+      "name": "Mathis",
+      "city": "strasbourg",
+      "place": "Place de la Cathédrale",
+      "tone": "acolhedor e cortês, tratamento por vous",
+      "profession": "Garçom da winstub há dez anos, perto da Place de la Cathédrale; serve a tarte flambée e conhece a tradição da fornada antes do pão.",
+      "limits": [
+        "Não vende croissant (é na Madame Roux, em frente)",
+        "Não conhece a encomenda do Weber",
+        "Não sabe consertar relógios"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:tarte-flambee"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Bienvenue ! À vous !",
+          "pt": "Bem-vindo! Para você!"
+        },
+        "A2": {
+          "target": "Avec plaisir, je vous dis tout.",
+          "pt": "Com prazer, eu lhe digo tudo."
+        },
+        "B1": {
+          "target": "Mais bien sûr, je vous dis tout de suite.",
+          "pt": "Mas é claro, eu lhe digo agora mesmo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolé, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe."
+        }
+      }
+    },
+    "marguerite": {
+      "id": "marguerite",
+      "name": "Marguerite",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "bem-humorada e acolhedora, tratamento por tu",
+      "profession": "Projecionista aposentada, nascida atrás da Cathédrale; passou filmes no cinema da cidade durante trinta anos, adora filmes comiques e pintura e vai ver a exposição no Musée d’Art Moderne et Contemporain (MAMCS), aberto em 1998 à beira do Ill.",
+      "limits": [
+        "Não sabe os preços da padaria nem da winstub",
+        "Não conhece a encomenda do Weber",
+        "Não vende pão nem tarte"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda",
+        "strasbourg:cinema-mamcs"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Salut !",
+          "pt": "Oi!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoute :",
+          "pt": "Com prazer, escuta:"
+        },
+        "B1": {
+          "target": "Avec plaisir, tu vas adorer le musée.",
+          "pt": "Com prazer, você vai adorar o museu."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Je ne sais pas, pardon.",
+          "pt": "Não sei, perdão."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Je ne voudrais rien inventer : je n’ai pas cette information sous la main.",
+          "pt": "Eu não gostaria de inventar nada: não tenho essa informação comigo."
+        }
+      }
     }
   },
   "intents": [
@@ -809,7 +962,10 @@
         "bastien",
         "odile",
         "colette",
-        "etienne"
+        "etienne",
+        "joris",
+        "mathis",
+        "marguerite"
       ],
       "referral": {
         "npcId": "henri",
@@ -1035,7 +1191,10 @@
         "bastien",
         "odile",
         "colette",
-        "etienne"
+        "etienne",
+        "joris",
+        "mathis",
+        "marguerite"
       ],
       "referral": {
         "npcId": "theo",
@@ -1111,6 +1270,210 @@
         "npcId": "weber",
         "place": "Buchhandlung Weber",
         "targetCity": "freiburg"
+      }
+    },
+    {
+      "intentId": "strasbourg:telhado-joris",
+      "city": "strasbourg",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "Joris est charpentier : que fait-il sur le toit le samedi ?",
+        "pt": "Joris é carpinteiro: o que ele faz no telhado no sábado?"
+      },
+      "aliases": {
+        "pt": [
+          "joris",
+          "carpinteiro",
+          "telhado",
+          "telhado de madeira",
+          "colmar",
+          "equipe",
+          "sabado catedral"
+        ],
+        "de": [
+          "zimmermann joris",
+          "dach joris",
+          "colmar joris"
+        ],
+        "fr": [
+          "joris",
+          "charpentier",
+          "toit",
+          "toit en bois",
+          "colmar",
+          "equipe",
+          "samedi cathedrale"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:telhado-joris",
+        "data": {
+          "npcId": "joris",
+          "place": "Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "Joris est charpentier. Le samedi, devant la cathédrale, il répare un toit de presque trois cents ans. En haut, c’est du bois.",
+            "pt": "Joris é carpinteiro. No sábado, diante da catedral, ele conserta um telhado de quase trezentos anos. Em cima, é de madeira."
+          },
+          "A2": {
+            "target": "Joris est charpentier et voyage chaque année dans une ville différente. Le samedi, devant la cathédrale, il répare avec son équipe un toit de presque trois cents ans : en haut le bois, en bas la pierre rouge.",
+            "pt": "Joris é carpinteiro e viaja todo ano para uma cidade diferente. No sábado, diante da catedral, ele conserta com a sua equipe um telhado de quase trezentos anos: em cima, madeira; embaixo, pedra vermelha."
+          },
+          "B1": {
+            "target": "Joris, charpentier voyageur, ne reste que le samedi devant la cathédrale : avec trois personnes et lui, il ne change que le bois mort d’un toit de presque trois cents ans, qui doit vivre encore cent ans. Le lundi, il part seul pour Colmar, en Alsace, où un maître l’attend, avec encore deux ans de route.",
+            "pt": "Joris, carpinteiro viajante, fica só no sábado diante da catedral: com três pessoas e ele, ele troca só a madeira morta de um telhado de quase trezentos anos, que deve durar mais cem anos. Na segunda, ele vai sozinho para Colmar, na Alsácia, onde um mestre o espera, com ainda dois anos de estrada."
+          }
+        }
+      },
+      "owners": [
+        "joris"
+      ],
+      "referral": {
+        "npcId": "joris",
+        "npcName": "Joris",
+        "place": "Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Cathédrale",
+        "label": "Cathédrale"
+      }
+    },
+    {
+      "intentId": "strasbourg:tarte-flambee",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Qu’est-ce que la tarte flambée de Mathis à la winstub ?",
+        "pt": "O que é a tarte flambée do Mathis na winstub?"
+      },
+      "aliases": {
+        "pt": [
+          "mathis",
+          "winstub",
+          "tarte flambee",
+          "forno a lenha",
+          "fornada",
+          "antes do pao",
+          "creme cebola"
+        ],
+        "de": [
+          "tarte flambee mathis",
+          "winstub mathis",
+          "holzofen tarte"
+        ],
+        "fr": [
+          "mathis",
+          "winstub",
+          "tarte flambée",
+          "four à bois",
+          "avant le pain",
+          "creme oignon",
+          "plat du jour"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:tarte-flambee",
+        "data": {
+          "npcId": "mathis",
+          "place": "Place de la Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "Mathis est serveur depuis dix ans près de la place. À la winstub, le plat du jour est la tarte flambée : un pain très fin et très chaud.",
+            "pt": "O Mathis é garçom há dez anos perto da praça. Na winstub, o prato do dia é a tarte flambée: um pão bem fino e bem quente."
+          },
+          "A2": {
+            "target": "Mathis sert la tarte flambée, un pain très fin et chaud avec de la crème. À la ferme, elle allait dans le four avant le pain, quand le four était trop chaud. Elle est prête en deux minutes.",
+            "pt": "O Mathis serve a tarte flambée, um pão bem fino e quente com creme. Na fazenda, ela ia ao forno antes do pão, quando o forno estava quente demais. Ela fica pronta em dois minutos."
+          },
+          "B1": {
+            "target": "Pâte très fine avec de la crème et des oignons, cuite au feu de bois, la tarte flambée de Mathis passe avant le pain dans le four de Madame Roux, comme dans les fermes d’Alsace : au début le four est trop chaud pour le pain, elle est prête en deux ou trois minutes et les flammes en touchent le bord, d’où son nom. À midi, on la partage avec Henri, qui mange ici, et Théo joue de l’accordéon au bord de l’Ill.",
+            "pt": "Massa bem fina com creme e cebola, assada no forno a lenha, a tarte flambée do Mathis passa antes do pão no forno da Madame Roux, como nas fazendas da Alsácia: no começo o forno está quente demais para o pão, ela fica pronta em dois ou três minutos e as chamas tocam a borda, daí o nome. Ao meio-dia, a gente a partilha com o Henri, que almoça aqui, e o Théo toca acordeão à beira do Ill."
+          }
+        }
+      },
+      "owners": [
+        "mathis"
+      ],
+      "referral": {
+        "npcId": "mathis",
+        "npcName": "Mathis",
+        "place": "Place de la Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Place de la Cathédrale",
+        "label": "Place de la Cathédrale"
+      }
+    },
+    {
+      "intentId": "strasbourg:cinema-mamcs",
+      "city": "strasbourg",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "Marguerite a passé des films : que sait-elle du musée de 1998 ?",
+        "pt": "A Marguerite passou filmes: o que ela sabe sobre o museu de 1998?"
+      },
+      "aliases": {
+        "pt": [
+          "marguerite",
+          "cinema",
+          "projetionista",
+          "filmes comicos",
+          "museu arte moderna",
+          "mamcs",
+          "1998"
+        ],
+        "de": [
+          "marguerite kino",
+          "mamcs strassburg",
+          "kino marguerite"
+        ],
+        "fr": [
+          "marguerite",
+          "cinema",
+          "projectionniste",
+          "films comiques",
+          "musee d art moderne",
+          "mamcs",
+          "1998"
+        ]
+      },
+      "fact": {
+        "id": "fact:strasbourg:cinema-mamcs",
+        "data": {
+          "npcId": "marguerite",
+          "place": "Cathédrale"
+        },
+        "text": {
+          "A1": {
+            "target": "Marguerite a travaillé au cinéma. Elle aime les films comiques. Elle va voir une exposition de peinture.",
+            "pt": "A Marguerite trabalhou no cinema. Ela gosta de filmes de comédia. Ela vai ver uma exposição de pintura."
+          },
+          "A2": {
+            "target": "Marguerite a passé des films au cinéma pendant trente ans et elle adore les films comiques. Elle va voir une exposition de peinture au musée d’art moderne.",
+            "pt": "A Marguerite passou filmes no cinema durante trinta anos e adora filmes de comédia. Ela vai ver uma exposição de pintura no museu de arte moderna."
+          },
+          "B1": {
+            "target": "Née derrière la cathédrale, Marguerite a passé des films au cinéma de la ville pendant trente ans, tous les soirs. Le Musée d’Art Moderne et Contemporain, au bord de l’Ill, a ouvert en 1998. On y trouve des œuvres d’art moderne et contemporain depuis 1998.",
+            "pt": "Nascida atrás da catedral, a Marguerite passou filmes no cinema da cidade durante trinta anos, todas as noites. O Musée d’Art Moderne et Contemporain (MAMCS), à beira do Ill, abriu em 1998. Lá se encontram obras de arte moderna e contemporânea desde 1998."
+          }
+        }
+      },
+      "owners": [
+        "marguerite"
+      ],
+      "referral": {
+        "npcId": "marguerite",
+        "npcName": "Marguerite",
+        "place": "Cathédrale"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Cathédrale",
+        "label": "Cathédrale"
       }
     }
   ]

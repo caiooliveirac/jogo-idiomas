@@ -6,6 +6,7 @@ import {
   askNpc,
   normalizeText,
   npcKnowsIntent,
+  npcProfileFor,
   parseKnowledgeBase,
   suggestedQuestions,
 } from './conhecimento.ts'
@@ -47,13 +48,13 @@ describe('integridade da base canônica (src/content/data/conhecimento/<cidade>.
         expect(base.cities[intent.city]).toBeDefined()
         expect(intent.owners.length).toBeGreaterThan(0)
         for (const owner of intent.owners) {
-          expect(base.npcs[owner]).toBeDefined()
-          expect(base.npcs[owner].city).toBe(intent.city)
-          expect(base.npcs[owner].knownIntents).toContain(intent.intentId)
+          expect(npcProfileFor(base, intent.city, owner)).toBeDefined()
+          expect(npcProfileFor(base, intent.city, owner)!.city).toBe(intent.city)
+          expect(npcProfileFor(base, intent.city, owner)!.knownIntents).toContain(intent.intentId)
         }
         expect(intent.referral).toBeDefined()
         if (intent.referral!.npcId) {
-          expect(base.npcs[intent.referral!.npcId]).toBeDefined()
+          expect(npcProfileFor(base, intent.referral!.city ?? intent.city, intent.referral!.npcId)).toBeDefined()
           expect(intent.owners).toContain(intent.referral!.npcId)
         }
       }
@@ -286,5 +287,22 @@ describe('motor determinístico de conhecimento (src/core/conhecimento.ts)', () 
     expect(strasbourgUnknown.matched).toBe(false)
     expect(strasbourgUnknown.known).toBe(false)
     expect(strasbourgUnknown.suggestions).toHaveLength(3)
+  })
+
+  it('morador viajante com um perfil por cidade (Joris: Freiburg em alemão, Strasbourg em francês)', () => {
+    const jorisFreiburg = npcProfileFor(base, 'freiburg', 'joris')!
+    const jorisStrasbourg = npcProfileFor(base, 'strasbourg', 'joris')!
+    expect(jorisFreiburg.city).toBe('freiburg')
+    expect(jorisFreiburg.place).toBe('Münsterplatz')
+    expect(jorisStrasbourg.city).toBe('strasbourg')
+    expect(jorisStrasbourg.place).toBe('Cathédrale')
+    // cada um responde sem sair do seu idioma
+    const freiburg = askNpc(base, 'freiburg', 'joris', 'Was machst du als Zimmermann hier?', 'A2')
+    expect(freiburg.known).toBe(true)
+    expect(freiburg.npcName).toBe('Joris')
+    const strasbourg = askNpc(base, 'strasbourg', 'joris', 'Joris est charpentier : que fait-il sur le toit le samedi ?', 'A2')
+    expect(strasbourg.matched).toBe(true)
+    expect(strasbourg.known).toBe(true)
+    expect(strasbourg.reply.target).toContain('bois')
   })
 })

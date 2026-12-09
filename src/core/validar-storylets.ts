@@ -12,9 +12,10 @@ import { clipId } from './clip.ts'
 import { validateChallenge, type QuestDef } from './pedagogia.ts'
 import type { Reward, RpgCatalog } from './rpg.ts'
 import {
-  CANONICAL_KNOWLEDGE, GUIDE_HIGHLIGHT_OBJECT_KINDS, GUIDE_HIGHLIGHT_PANELS, INTERFACE_CITY,
+  CANONICAL_KNOWLEDGE, GUIDE_HIGHLIGHT_OBJECT_KINDS, GUIDE_HIGHLIGHT_PANELS, INTERFACE_CITY, npcProfileFor,
   type GuideHighlight, type KnowledgeBase, type KnowledgeIntent,
 } from './conhecimento.ts'
+import { chavePerfil } from './conhecimento-partes.ts'
 
 import { DEFAULT_PROFESSION_CATALOG, type ProfessionCatalog } from './profissoes.ts'
 import { destinations, type WorldDef } from './world.ts'
@@ -376,13 +377,13 @@ export function validateStoryletWorld(
     // #617: toda cidade tem recusa em personagem para perguntas sobre a interface (fronteira do Guia).
     for (const level of LEVELS) check(nonempty(meta.interfaceRefusal?.[level]?.target) && nonempty(meta.interfaceRefusal?.[level]?.pt), id, 'knowledge-interface-refusal', level)
   }
-  for (const [id, npc] of Object.entries(base.npcs)) {
-    ref(npc.city, id, npc.place, id)
-    check(npc.id === id, id, 'knowledge-npc-id', npc.id)
+  for (const [chave, npc] of Object.entries(base.npcs)) {
+    ref(npc.city, npc.id, npc.place, chave)
+    check(chave === npc.id || chave === chavePerfil(npc.city, npc.id), chave, 'knowledge-npc-id', npc.id)
     // #617: todo morador tem ofício e limites próprios (nunca inventa fora do recorte).
     const limits = Array.isArray(npc.limits) ? npc.limits : npc.limits ? [npc.limits] : []
-    check(nonempty(npc.profession) && limits.length > 0 && limits.every(nonempty), id, 'knowledge-npc-profile', 'profession/limits')
-    for (const k of npc.knownIntents) check(base.intents.some(i => i.intentId === k && i.city === npc.city && i.owners.includes(id)), id, 'knowledge-intent', k)
+    check(nonempty(npc.profession) && limits.length > 0 && limits.every(nonempty), chave, 'knowledge-npc-profile', 'profession/limits')
+    for (const k of npc.knownIntents) check(base.intents.some(i => i.intentId === k && i.city === npc.city && i.owners.includes(npc.id)), chave, 'knowledge-intent', k)
   }
   check(new Set(base.intents.map(i => i.intentId)).size === base.intents.length, 'knowledge', 'duplicate-intent', 'intenção duplicada')
   // Destaque do Guia (#615): tudo o que ele aponta existe no mundo real.
@@ -448,7 +449,7 @@ export function validateStoryletWorld(
     if (i.highlight) highlightRefs(i.highlight, i.city, scope)
     for (const npc of i.owners) {
       ref(i.city, npc, undefined, scope)
-      check(base.npcs[npc]?.knownIntents.includes(scope), scope, 'knowledge-owner', npc)
+      check(npcProfileFor(base, i.city, npc)?.knownIntents.includes(scope), scope, 'knowledge-owner', npc)
     }
     if (i.referral) ref(i.referral.city ?? i.city, i.referral.npcId, i.referral.place, scope)
     if (i.referral?.npcId) check(i.owners.includes(i.referral.npcId), scope, 'knowledge-referral-owner', i.referral.npcId)

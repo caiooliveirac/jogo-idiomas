@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
 import { QUESTS } from '../content/desafios.ts'
 import { rpg } from '../content/rpg.ts'
-import { CANONICAL_KNOWLEDGE, askGuide, askNpc, parseKnowledgeBase } from './conhecimento.ts'
+import { CANONICAL_KNOWLEDGE, askGuide, askNpc, npcProfileFor, parseKnowledgeBase } from './conhecimento.ts'
 import { DEFAULT_PROFESSION_CATALOG } from './profissoes.ts'
 import { LEVELS } from './types.ts'
 import type { CityPackJson, StoryletPackJson } from './storylets.ts'
@@ -43,7 +43,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
         // Base do Guia em partes por cidade (data/conhecimento/<cidade>.json): cada parte entra inteira na base canônica.
         const parte = parseKnowledgeBase(raw)
         for (const [k, v] of Object.entries(parte.cities)) expect(CANONICAL_KNOWLEDGE.cities[k], file).toEqual(v)
-        for (const [k, v] of Object.entries(parte.npcs)) expect(CANONICAL_KNOWLEDGE.npcs[k], file).toEqual(v)
+        for (const [k, v] of Object.entries(parte.npcs)) expect(npcProfileFor(CANONICAL_KNOWLEDGE, v.city, k), file).toEqual(v)
         for (const i of parte.intents) expect(CANONICAL_KNOWLEDGE.intents.find(x => x.intentId === i.intentId), file).toEqual(i)
         knowledgeFiles++
         continue
