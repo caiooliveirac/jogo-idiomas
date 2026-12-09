@@ -2771,14 +2771,14 @@
       "pt": "«Bú shì! Lǎo Mǎ zuò yángròu pàomó! Nǐ shuō:» Não! O Lǎo Mǎ faz paomo de carneiro! Diga:"
     },
     {
-      "id": "sujing-v8gkr3",
-      "file": "sujing-v8gkr3.mp3",
+      "id": "sujing-1c4a4si",
+      "file": "sujing-1c4a4si.mp3",
       "voice": "sujing",
       "scene": "A1 sujing_liangpi",
       "city": "xian",
       "lang": "zh",
-      "de": "我要一个肉夹馍，一个凉皮。",
-      "pt": "«Wǒ yào yí gè ròujiāmó, yí gè liángpí.» Quero um ròujiāmó e um liángpí."
+      "de": "我要一个肉夹馍，一碗凉皮。",
+      "pt": "«Wǒ yào yí gè ròujiāmó, yì wǎn liángpí.» Quero um ròujiāmó e uma tigela de liángpí."
     },
     {
       "id": "sujing-o9x1i9",
@@ -3051,14 +3051,14 @@
       "pt": "«Nǐ hǎo! Wǒ jiào Ā Qiáng!» Olá! Eu me chamo Ā Qiáng!"
     },
     {
-      "id": "aqiang-1iez9wb",
-      "file": "aqiang-1iez9wb.mp3",
+      "id": "aqiang-1pg6w5l",
+      "file": "aqiang-1pg6w5l.mp3",
       "voice": "aqiang",
       "scene": "A1 aqiang_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "你叫什么名字？你是哪国人？",
-      "pt": "«Nǐ jiào shénme míngzi? Nǐ shì nǎ guó rén?» Como você se chama? De que país você é?"
+      "de": "你是哪国人？",
+      "pt": "«Nǐ shì nǎ guó rén?» De que país você é?"
     },
     {
       "id": "aqiang-frt68m",
@@ -3351,14 +3351,14 @@
       "pt": "«Yǒu gǎnmàoyào hé tǐwēnjì, duō hē rèshuǐ!» Tem remédio para resfriado e termômetro; beba muita água quente!"
     },
     {
-      "id": "liushifu-1k2rw8l",
-      "file": "liushifu-1k2rw8l.mp3",
+      "id": "liushifu-8i3um4",
+      "file": "liushifu-8i3um4.mp3",
       "voice": "liushifu",
       "scene": "A1 liushifu_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "不客气！坐地铁四号线，多喝热水！",
-      "pt": "«Bú kèqi! Zuò dìtiě sì hào xiàn, duō hē rèshuǐ!» De nada! Pegue a linha 4 do metrô e beba muita água quente!"
+      "de": "不客气！坐四号线，再坐六号线！",
+      "pt": "«Bú kèqi! Zuò sì hào xiàn, zài zuò liù hào xiàn!» De nada! Pegue a linha 4 e depois a linha 6!"
     },
     {
       "id": "laoma-qz42x1",
@@ -6131,14 +6131,14 @@
       "pt": "Haha, não! Paomo de carneiro é do Lǎo Mǎ; o Lǎo Bái vende ròujiāmó!"
     },
     {
-      "id": "sujing-1lalco2",
-      "file": "sujing-1lalco2.mp3",
+      "id": "sujing-12nu033",
+      "file": "sujing-12nu033.mp3",
       "voice": "sujing",
       "scene": "A2 sujing_liangpi",
       "city": "xian",
       "lang": "zh",
-      "de": "你说：我要这个肉夹馍，再来一个凉皮。",
-      "pt": "Diga: quero este ròujiāmó, e mais um liángpí."
+      "de": "你说：我要这个肉夹馍，再来一碗凉皮。",
+      "pt": "Diga: quero este ròujiāmó, e mais uma tigela de liángpí."
     },
     {
       "id": "sujing-gmbnge",
@@ -6411,24 +6411,24 @@
       "pt": "Olá! Eu me chamo Ā Qiáng; a Xiǎo Yún disse que você é amigo(a) dela!"
     },
     {
-      "id": "aqiang-5mbo9g",
-      "file": "aqiang-5mbo9g.mp3",
+      "id": "aqiang-1ip8eda",
+      "file": "aqiang-1ip8eda.mp3",
       "voice": "aqiang",
       "scene": "A2 aqiang_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "你叫什么名字？你是从哪儿来的？",
-      "pt": "Como você se chama? De onde você vem?"
+      "de": "你是从哪儿来的？",
+      "pt": "De onde você vem?"
     },
     {
-      "id": "aqiang-1xsnrlf",
-      "file": "aqiang-1xsnrlf.mp3",
+      "id": "aqiang-egxn3x",
+      "file": "aqiang-egxn3x.mp3",
       "voice": "aqiang",
       "scene": "A2 aqiang_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "化觉巷和大皮院都有清真寺，就在药店旁边！",
-      "pt": "Tanto na Huajuexiang quanto no Dapiyuan tem mesquita, bem ao lado da farmácia!"
+      "de": "化觉巷有清真寺，大皮院也有，在药店旁边！",
+      "pt": "Na Huajuexiang tem uma mesquita; no Dapiyuan também tem uma, ao lado da farmácia!"
     },
     {
       "id": "aqiang-bt3cpn",
@@ -6541,13 +6541,13 @@
       "pt": "Entre na farmácia e sente um pouco; aqui tem água quente, beber muita água quente tira o frio!"
     },
     {
-      "id": "hejie-1x6ivuj",
-      "file": "hejie-1x6ivuj.mp3",
+      "id": "hejie-4mguuv",
+      "file": "hejie-4mguuv.mp3",
       "voice": "hejie",
       "scene": "A2 hejie_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "老周吃了肉夹馍和热茶？这样就不冷了！",
+      "de": "老周吃了肉夹馍，也喝热茶？这样就不冷了！",
       "pt": "O Lǎo Zhōu comeu ròujiāmó e tomou chá quente? Assim não passa frio!"
     },
     {
@@ -6711,14 +6711,14 @@
       "pt": "Tem! A farmácia da Hé Jiě tem remédio para resfriado e termômetro; beber muita água quente é o melhor!"
     },
     {
-      "id": "liushifu-1loflqh",
-      "file": "liushifu-1loflqh.mp3",
+      "id": "liushifu-1648rn3",
+      "file": "liushifu-1648rn3.mp3",
       "voice": "liushifu",
       "scene": "A2 liushifu_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "不客气！去清真寺坐地铁四号线最快，多喝热水！",
-      "pt": "De nada! Para a mesquita a linha 4 do metrô é a mais rápida; beba muita água quente!"
+      "de": "不客气！坐地铁四号线，在大差市换六号线！",
+      "pt": "De nada! Pegue a linha 4 do metrô e troque para a linha 6 em Dachaishi!"
     },
     {
       "id": "xiaoyun-z4texi",
@@ -9791,14 +9791,14 @@
       "pt": "Olá! Eu me chamo Ā Qiáng; acabei de ouvir da Xiǎo Yún que chegou um(a) amigo(a) novo(a) na Beiyuanmen!"
     },
     {
-      "id": "aqiang-1gnoy0k",
-      "file": "aqiang-1gnoy0k.mp3",
+      "id": "aqiang-19fbvnj",
+      "file": "aqiang-19fbvnj.mp3",
       "voice": "aqiang",
       "scene": "B1 aqiang_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "你叫什么名字，是从哪儿来西安玩的？",
-      "pt": "Como você se chama e de onde veio visitar Xi'an?"
+      "de": "你是从哪儿来西安玩的？",
+      "pt": "De onde você veio visitar Xi'an?"
     },
     {
       "id": "aqiang-xx5gzi",
@@ -9981,14 +9981,14 @@
       "pt": "Sim, sempre foi vinte yuan! Três vezes ao dia, depois de comer, e o mais importante é beber muita água quente!"
     },
     {
-      "id": "hejie-9xkldv",
-      "file": "hejie-9xkldv.mp3",
+      "id": "hejie-1x5bvmn",
+      "file": "hejie-1x5bvmn.mp3",
       "voice": "hejie",
       "scene": "B1 hejie_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "当然有！多喝热水，头就不疼了。看完清真寺去西安站找刘师傅，问问坐地铁怎么方便！",
-      "pt": "Claro que tem! Beba bastante água quente que a dor passa. Depois da mesquita, passe na Estação de Xi'an falar com o Liú Shīfu sobre o metrô!"
+      "de": "当然有！多喝热水，休息一下。你去西安站找刘师傅，问问坐地铁怎么方便！",
+      "pt": "Claro que tem! Beba água quente e descanse um pouco. Passe na Estação de Xi'an falar com o Liú Shīfu sobre o metrô!"
     },
     {
       "id": "hejie-3phccq",
@@ -10061,13 +10061,13 @@
       "pt": "Haha, eu sou motorista, não vendo comida! Ròujiāmó é com o Lǎo Bái; comigo você pergunta de transporte!"
     },
     {
-      "id": "liushifu-12xltvw",
-      "file": "liushifu-12xltvw.mp3",
+      "id": "liushifu-983pxt",
+      "file": "liushifu-983pxt.mp3",
       "voice": "liushifu",
       "scene": "B1 liushifu_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "你说：师傅，请问去清真寺怎么坐地铁几号线？谢谢你！",
+      "de": "你说：师傅，请问去清真寺坐地铁几号线比较方便？谢谢你！",
       "pt": "Diga: motorista, por favor, qual linha de metrô pego para ir à mesquita? Obrigado!"
     },
     {
@@ -10091,14 +10091,14 @@
       "pt": "Tem! Na farmácia da Hé Jiě tem remédio e termômetro, mas passeando fora de casa, beber muita água quente ajuda muito!"
     },
     {
-      "id": "liushifu-1e1kksp",
-      "file": "liushifu-1e1kksp.mp3",
+      "id": "liushifu-1ormrbf",
+      "file": "liushifu-1ormrbf.mp3",
       "voice": "liushifu",
       "scene": "B1 liushifu_qingzhensi",
       "city": "xian",
       "lang": "zh",
-      "de": "不客气！去清真寺坐地铁四号线最方便，下车一直往前走就到北院门，记得多喝热水！",
-      "pt": "De nada! Para a mesquita a linha 4 do metrô é a mais prática; desça e siga sempre em frente até a Beiyuanmen, e lembre de beber muita água quente!"
+      "de": "不客气！坐四号线到大差市，换六号线，在广济街下车，走路去清真寺！",
+      "pt": "De nada! Pegue a linha 4 até Dachaishi, troque para a linha 6, desça em Guangjijie e caminhe até a mesquita!"
     }
   ]
 }

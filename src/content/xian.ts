@@ -95,6 +95,7 @@ export const xian: CityContent = {
     { de: '不舒服', pt: 'não se sentir bem (bù shūfu); 哪儿不舒服？: o que você está sentindo?', re: '舒服' },
     { de: '多喝热水', pt: 'beba muita água quente (duō hē rè shuǐ): o conselho de todo chinês para qualquer mal-estar', re: '热水' },
     { de: '地铁', pt: 'metrô (dìtiě); 坐地铁: ir de metrô; 四号线: linha 4', re: '地铁' },
+    { de: '六号线', pt: 'linha 6 do metrô (liù hào xiàn)', re: '六号线' },
     { de: '周末', pt: 'fim de semana (zhōumò)', re: '周末' },
     // (#437) conserto de celular e encomenda: nas duas moradoras novas (Fāng Lì e Sū Jìng)
     { de: '快递', pt: 'encomenda, entrega (kuàidì); 送快递: entregar encomendas', re: '快递' },
@@ -118,6 +119,7 @@ export const xian: CityContent = {
     { de: '十块', pt: '10 yuan (shí kuài)', re: '(?<![二三四五六七八九])十块' },
     // (#832) fios liangpi e qingzhensi: comida de rua típica de Xi'an
     { de: '肉夹馍', pt: 'pão recheado de carne típico de Xi\'an (ròujiāmó)', re: '肉夹馍' },
+    { de: '一碗', pt: 'uma tigela (yì wǎn); classificador de uma porção servida numa tigela', re: '一碗' },
     { de: '凉皮', pt: 'macarrão frio típico de Xi\'an, sem carne (liángpí)', re: '凉皮' },
   ],
   helpers: { repeat: '请再说一次。', slow: '请慢慢说。', bye: '再见！', byePt: 'Tchau!' },
