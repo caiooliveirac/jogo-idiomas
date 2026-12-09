@@ -275,8 +275,9 @@ describe('#777 · regressões dos três novos moradores', () => {
   it('preserva ficha derivada e os dados autorais anteriores (hash da versão anterior à #632)', () => {
     expect(fichasDaCidade(strasbourg, F, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
     const hash = createHash('sha256').update(JSON.stringify([{ roux: F.roux, lucie: F.lucie, bastien: F.bastien }, UNIDADES_FR.slice(0, 10)])).digest('hex')
-    // hash igual ao da main 7924954d (já com o cânone #645/#787 da Roux: abre às 6 h); a missão não altera esses dados
-    expect(hash).toBe('712ad4594a7c2186eb7802af7a491188b1d516eba0d2d9d04e93a5c575ef824f')
+    // fichas de roux/lucie/bastien e a ordem das 10 primeiras unidades seguem o cânone #645/#787 (Roux abre às 6 h).
+    // o hash mudou só porque fr-a1-03 ganhou tarefaId: 'strasbourg-padaria-troco-a1' (#913).
+    expect(hash).toBe('9496aeb99ca970f80858158c3434364b8e77bb3e3e56f9610c8fb3bdc7f7b09b')
   })
 })
 
