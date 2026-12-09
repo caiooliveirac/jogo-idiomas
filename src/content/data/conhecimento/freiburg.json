@@ -937,6 +937,160 @@
         "Não conhece história antiga do arquivo",
         "Não fala português"
       ]
+    },
+    "hoffmann": {
+      "id": "hoffmann",
+      "name": "Herr Hoffmann",
+      "city": "freiburg",
+      "place": "Marktstand",
+      "tone": "formal e prestativo",
+      "knownTopics": [
+        "preco",
+        "pessoa",
+        "lugar",
+        "profissao"
+      ],
+      "knownIntents": [
+        "freiburg:brezel-hoffmann",
+        "freiburg:corrida-mia"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Guten Morgen! Kommen Sie, eine kleine Brezel?",
+          "pt": "Bom dia! Chegue mais, um pretzel pequeno?"
+        },
+        "A2": {
+          "target": "Gern, ich sage es Ihnen ganz genau!",
+          "pt": "Com prazer, eu lhe conto com precisão!"
+        },
+        "B1": {
+          "target": "Selbstverständlich, kommen Sie an meinen Stand und probieren Sie!",
+          "pt": "Naturalmente, venha à minha banca e prove!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich leider nicht.",
+          "pt": "Infelizmente não sei isso."
+        },
+        "A2": {
+          "target": "Tut mir leid, damit kenne ich mich nicht aus.",
+          "pt": "Desculpe, não entendo muito disso."
+        },
+        "B1": {
+          "target": "Da muss ich passen, ich bleibe bei meinen Brezeln am Markt.",
+          "pt": "Nisso vou ficar devendo, fico com os meus pretzels na feira."
+        }
+      },
+      "profession": "Padeiro da feira no Münstermarkt; vende pretzels pequenos para as crianças da corrida, pai da Mia e encerra às uma para buscá-la na escola.",
+      "limits": [
+        "Não vende pretzels grandes (os grandes são da Frau Hug, na Bäckerei Hug)",
+        "Não vende queijo nem frutas (queijo é com o Herr Meier e fruta com a Frau Yilmaz)",
+        "Não faz barquinhos nem relógios",
+        "Não fala português"
+      ]
+    },
+    "selin": {
+      "id": "selin",
+      "name": "Selin",
+      "city": "freiburg",
+      "place": "Münster",
+      "tone": "animada e bem-humorada",
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume"
+      ],
+      "knownIntents": [
+        "freiburg:cafe-selin",
+        "freiburg:orientacao-muenster-fischbrunnen"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Hallo! Ich bin Selin. Hilfst du mir heute?",
+          "pt": "Oi! Sou a Selin. Você me ajuda hoje?"
+        },
+        "A2": {
+          "target": "Klar, ich erzähle es dir genau!",
+          "pt": "Claro, eu te conto certinho!"
+        },
+        "B1": {
+          "target": "Super, ich erzähle es dir gern!",
+          "pt": "Demais, eu te conto com gosto!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Keine Ahnung!",
+          "pt": "Não faço ideia!"
+        },
+        "A2": {
+          "target": "Sorry, davon weiß ich nichts.",
+          "pt": "Foi mal, disso eu não sei."
+        },
+        "B1": {
+          "target": "Da bin ich überfragt, ich will nichts Falsches sagen.",
+          "pt": "Aí você me pegou, não quero dizer nada errado."
+        }
+      },
+      "profession": "Atendente do café junto ao Münster; serve Kaffee, Tee e Kuchen e paga 4,00 € a quem ajuda no turno ouvindo os pedidos dos clientes.",
+      "limits": [
+        "Não vende queijo (queijo é com o Herr Meier, na feira)",
+        "Não vende pão nem pretzels grandes (pão é na Frau Hug e pretzel pequeno é com o Herr Hoffmann)",
+        "Não sabe os preços individuais de café, chá ou bolo (só o pagamento de 4,00 € do turno)",
+        "Não fala português"
+      ]
+    },
+    "vogt": {
+      "id": "vogt",
+      "name": "Herr Vogt",
+      "city": "freiburg",
+      "place": "Weinstube am Bächle",
+      "tone": "calmo e orgulhoso",
+      "knownTopics": [
+        "pessoa",
+        "lugar",
+        "profissao"
+      ],
+      "knownIntents": [
+        "freiburg:herr-vogt",
+        "freiburg:oficina-opa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Guten Abend. Ich bin Herr Vogt.",
+          "pt": "Boa noite. Sou o Herr Vogt."
+        },
+        "A2": {
+          "target": "Gern, ich erzähle es Ihnen.",
+          "pt": "Com prazer, eu lhe conto."
+        },
+        "B1": {
+          "target": "Selbstverständlich, setzen Sie sich — ich erzähle es Ihnen gern.",
+          "pt": "Naturalmente, sente-se — eu lhe conto com gosto."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich nicht.",
+          "pt": "Isso eu não sei."
+        },
+        "A2": {
+          "target": "Das ist nicht mein Gebiet.",
+          "pt": "Essa não é a minha área."
+        },
+        "B1": {
+          "target": "Da muss ich passen, ich bleibe lieber bei Holz und Werkstatt.",
+          "pt": "Nisso vou ficar devendo, fico melhor com madeira e oficina."
+        }
+      },
+      "profession": "Marceneiro aposentado, avô da Lena; fez a Walz até Viena com o avô do Herr Meier, esculpiu o Schiffle vermelho da Lena, a forma de pão com o número 1317 e a caixa de madeira do Nico, e senta na Weinstube am Bächle.",
+      "limits": [
+        "Não faz pão nem pretzels (pão é com a Frau Hug e pretzel pequeno é com o Herr Hoffmann)",
+        "Não vende Bergkäse (queijo é com o Herr Meier; ele só adora comer)",
+        "Não sabe os preços da padaria nem da feira",
+        "Não fala português"
+      ]
     }
   },
   "intents": [
@@ -1160,7 +1314,8 @@
       "owners": [
         "opa",
         "lena",
-        "hug"
+        "hug",
+        "vogt"
       ],
       "referral": {
         "npcId": "opa",
@@ -1839,7 +1994,8 @@
         "lena",
         "hanna",
         "klara",
-        "nico"
+        "nico",
+        "selin"
       ],
       "referral": {
         "npcId": "passant",
@@ -2242,7 +2398,8 @@
       },
       "owners": [
         "mia",
-        "joris"
+        "joris",
+        "hoffmann"
       ],
       "referral": {
         "npcId": "mia",
@@ -2253,6 +2410,220 @@
         "kind": "mapa",
         "place": "Bächle",
         "label": "Mia no Bächle"
+      }
+    },
+    {
+      "intentId": "freiburg:brezel-hoffmann",
+      "city": "freiburg",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "Was kostet die kleine Brezel bei Herr Hoffmann?",
+        "pt": "Quanto custa o pretzel pequeno do Herr Hoffmann?"
+      },
+      "aliases": {
+        "pt": [
+          "herr hoffmann",
+          "kleine brezel do herr hoffmann",
+          "pretzel pequeno do herr hoffmann",
+          "quanto custa a kleine brezel",
+          "preco da kleine brezel",
+          "banca de pretzel do herr hoffmann",
+          "mini brezel da feira do herr hoffmann",
+          "pretzel pequeno para as criancas da corrida"
+        ],
+        "de": [
+          "herr hoffmann",
+          "kleine brezel bei herr hoffmann",
+          "was kostet die kleine brezel bei herr hoffmann",
+          "wo steht herr hoffmann am markt",
+          "herr hoffmann marktstand",
+          "münstermarkt kleine brezel",
+          "bretzel für kinder vom rennen bei herr hoffmann"
+        ],
+        "fr": [
+          "herr hoffmann le petit bretzel",
+          "petit bretzel de herr hoffmann",
+          "combien coute la kleine brezel de herr hoffmann"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:brezel-hoffmann",
+        "data": {
+          "kleineBrezelCents": 100,
+          "place": "Marktstand",
+          "npcId": "hoffmann"
+        },
+        "text": {
+          "A1": {
+            "target": "Herr Hoffmann verkauft kleine Brezeln am Marktstand. Eine kleine kostet 1 Euro. Große Brezeln macht Frau Hug. Um eins holt er Mia ab.",
+            "pt": "Herr Hoffmann vende pretzels pequenos na banca do Münstermarkt. Um pequeno custa 1 euro. Os grandes quem faz é a Frau Hug. À uma ele busca a Mia."
+          },
+          "A2": {
+            "target": "Am Marktstand auf dem Münstermarkt verkauft Herr Hoffmann kleine Brezeln für 1,00 Euro; große Brezeln macht Frau Hug. Um eins schließt er und holt Mia von der Schule ab.",
+            "pt": "Na banca do Münstermarkt, Herr Hoffmann vende pretzels pequenos por 1,00 euro; os grandes quem faz é a Frau Hug. À uma ele encerra e busca a Mia na escola."
+          },
+          "B1": {
+            "target": "Herr Hoffmanns Stand auf dem Münstermarkt bietet kleine Brezeln, extra für die Kinder vom Rennen, für 1,00 Euro; die großen Brezeln sind die von Frau Hug. Morgens hat er den Schieber am Bächle geöffnet, um die Blätter zu putzen, und um eins schließt er, um Mia von der Schule abzuholen.",
+            "pt": "A banca de Herr Hoffmann no Münstermarkt oferece pretzels pequenos, feitos para as crianças da corrida, por 1,00 euro; os grandes são os da Frau Hug. De manhã ele abriu a comporta do Bächle para limpar as folhas, e à uma encerra para buscar a Mia na escola."
+          }
+        }
+      },
+      "owners": [
+        "hoffmann"
+      ],
+      "referral": {
+        "npcId": "hoffmann",
+        "npcName": "Herr Hoffmann",
+        "place": "Marktstand"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Marktstand",
+        "label": "Herr Hoffmann no Münstermarkt"
+      }
+    },
+    {
+      "intentId": "freiburg:cafe-selin",
+      "city": "freiburg",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "Was gibt es im Café von Selin und was kostet die Hilfe dort?",
+        "pt": "O que tem no café da Selin e quanto custa o turno lá?"
+      },
+      "aliases": {
+        "pt": [
+          "selin",
+          "cafe da selin",
+          "turno no cafe da selin",
+          "quanto paga o turno no cafe",
+          "ajuda no cafe da selin",
+          "ouvir pedidos no cafe da selin",
+          "cafe junto ao munster da selin",
+          "kaffee tee kuchen bei selin"
+        ],
+        "de": [
+          "selin",
+          "cafe von selin",
+          "was gibt es im cafe von selin",
+          "hilfe im cafe von selin",
+          "turno im cafe am munster",
+          "kaffee tee kuchen bei selin",
+          "wo ist das cafe gleich beim munster"
+        ],
+        "fr": [
+          "cafe de selin pres du munster",
+          "selin et le cafe",
+          "combien coute le turno de selin"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:cafe-selin",
+        "data": {
+          "turnoPayCents": 400,
+          "place": "Münster",
+          "npcId": "selin"
+        },
+        "text": {
+          "A1": {
+            "target": "Selin arbeitet im Café gleich beim Münster. Es gibt Kaffee, Tee und Kuchen. Wer hilft, bekommt 4 Euro.",
+            "pt": "Selin trabalha no café bem ao lado do Münster. Tem café, chá e bolo. Quem ajuda, recebe 4 euros."
+          },
+          "A2": {
+            "target": "Im Café gleich beim Münster gibt es Kaffee, Tee und Kuchen bei Selin. Wer beim Turno hilft und die Bestellungen hört, bekommt 4,00 Euro.",
+            "pt": "No café bem ao lado do Münster, Selin serve café, chá e bolo. Quem ajuda no turno e ouve os pedidos recebe 4,00 euros."
+          },
+          "B1": {
+            "target": "Selins Café liegt gleich beim Münster. Angeboten werden Kaffee, Tee und Kuchen, aber kein Käse. Wer im Turno hilft, indem er genau zuhört, was der Gast bestellt, und es Selin sagt, bekommt 4,00 Euro.",
+            "pt": "O café da Selin fica bem ao lado do Münster. Ela serve café, chá e bolo, mas não queijo. Quem ajuda no turno, ouvindo bem o que o cliente pede e contando à Selin, recebe 4,00 euros."
+          }
+        }
+      },
+      "owners": [
+        "selin"
+      ],
+      "referral": {
+        "npcId": "selin",
+        "npcName": "Selin",
+        "place": "Münster"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Münster",
+        "label": "Café da Selin junto ao Münster"
+      }
+    },
+    {
+      "intentId": "freiburg:herr-vogt",
+      "city": "freiburg",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "Wer ist Herr Vogt und was hat er gemacht?",
+        "pt": "Quem é o Herr Vogt e o que ele fez?"
+      },
+      "aliases": {
+        "pt": [
+          "herr vogt",
+          "opa vogt",
+          "quem e o herr vogt",
+          "avo da lena o herr vogt",
+          "o que o herr vogt fez",
+          "forma 1317 do herr vogt",
+          "schiffle do herr vogt para a lena",
+          "walz de herr vogt ate viena",
+          "caixa de madeira do herr vogt para o nico",
+          "truque de herr vogt para a mia na curva"
+        ],
+        "de": [
+          "herr vogt",
+          "opa vogt",
+          "wer ist herr vogt",
+          "was hat herr vogt gemacht",
+          "herr vogt walz bis wien",
+          "herr vogt und der opa von herr meier",
+          "schiffle von herr vogt für lena",
+          "form mit 1317 von herr vogt",
+          "kiste für nico von herr vogt",
+          "trick für mia von herr vogt an der kurve"
+        ],
+        "fr": [
+          "herr vogt le menuisier",
+          "qui est herr vogt",
+          "la forme 1317 de herr vogt"
+        ]
+      },
+      "fact": {
+        "id": "fact:freiburg:herr-vogt",
+        "data": {
+          "place": "Weinstube am Bächle",
+          "npcId": "vogt"
+        },
+        "text": {
+          "A1": {
+            "target": "Herr Vogt ist Schreiner und Lenas Opa. Er sitzt in der Weinstube am Bächle. Er liebt Bergkäse.",
+            "pt": "Herr Vogt é marceneiro e avô da Lena. Ele senta na Weinstube am Bächle. Ele adora queijo da montanha."
+          },
+          "A2": {
+            "target": "Herr Vogt ist ein pensionierter Schreiner und Lenas Opa. Er hat das rote Schiffle für Lena gemacht, die Holzform mit 1317 für die Oma von Frau Hug und die Kiste aus Holz für Nicos Kaffee. Er sitzt in der Weinstube am Bächle.",
+            "pt": "Herr Vogt é um marceneiro aposentado e avô da Lena. Ele fez o Schiffle vermelho para a Lena, a forma de madeira com 1317 para a avó da Frau Hug e a caixa de madeira para o café do Nico. Ele senta na Weinstube am Bächle."
+          },
+          "B1": {
+            "target": "Der pensionierte Schreiner und Lenas Opa Herr Vogt hat mit dem Opa von Herrn Meier drei Jahre lang die Walz bis nach Wien gemacht. Er hat das rote Schiffle von Lena, die Brotform mit der Zahl 1317 für die Oma von Frau Hug und die Holzkiste für Nicos Fahrrad gemacht, dazu einen Trick für Mia für die Kurve beim Kaufhaus. Er sitzt in der Weinstube am Bächle, liebt Bergkäse vom Markt und erzählt am Donnerstag beim Stammtisch.",
+            "pt": "O marceneiro aposentado e avô da Lena Herr Vogt fez com o avô do Herr Meier três anos de Walz até Viena. Ele fez o Schiffle vermelho da Lena, a forma de pão com o número 1317 para a avó da Frau Hug e a caixa de madeira para a bicicleta do Nico, além de um truque para a Mia na curva do Kaufhaus. Ele senta na Weinstube am Bächle, adora queijo da montanha da feira e conta histórias no Stammtisch de quinta."
+          }
+        }
+      },
+      "owners": [
+        "vogt"
+      ],
+      "referral": {
+        "npcId": "vogt",
+        "npcName": "Herr Vogt",
+        "place": "Weinstube am Bächle"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "Weinstube am Bächle",
+        "label": "Herr Vogt na Weinstube"
       }
     }
   ]
