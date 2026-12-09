@@ -125,6 +125,13 @@ const base: CityContent = {
     { de: '肉夹馍', pt: 'pão recheado de carne típico de Xi\'an (ròujiāmó)', re: '肉夹馍' },
     { de: '一碗', pt: 'uma tigela (yì wǎn); classificador de uma porção servida numa tigela', re: '一碗' },
     { de: '凉皮', pt: 'macarrão frio típico de Xi\'an, sem carne (liángpí)', re: '凉皮' },
+    // (#953) fio jiaren: recado ao telefone e família
+    { de: '手机', pt: 'celular (shǒujī)', re: '手机' },
+    { de: '打电话', pt: 'fazer uma ligação, telefonar (dǎ diànhuà)', re: '打电话' },
+    { de: '妈妈', pt: 'mãe (māma)', re: '妈妈' },
+    { de: '爸爸', pt: 'pai (bàba)', re: '爸爸' },
+    { de: '姐姐', pt: 'irmã mais velha (jiějie)', re: '姐姐' },
+    { de: '几口人', pt: 'quantas pessoas na família (jǐ kǒu rén)', re: '几口人' },
   ],
   helpers: { repeat: '请再说一次。', slow: '请慢慢说。', bye: '再见！', byePt: 'Tchau!' },
 }
