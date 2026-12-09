@@ -1,0 +1,46 @@
+# issue #830 — npm run check && npm run build (após o merge, 2026-12-09T00:54Z)
+## commit de merge
+524109a421141666c9f5cd1aba0a635c6135c84c 58d816e699f97bc0d36ce95efdafc6714c8904c3 7924954d1f67d514a335978f994cb480c68e4342
+Integrar a main na branch da missão #737 (int1, #830)
+
+## npm run check (início e fim da saída)
+
+> check
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+manifesto de vozes: 7274 clipes de 6 cidades → public/voz/manifest.json
+índice de perfis: 160 ativos (128 modelos + 0 texturas mobile, 44 ms) → public/perfis-assets.json
+
+ RUN  v5.1.2 /work/repo
+
+não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
+
+ Test Files  274 passed (274)
+      Tests  4428 passed | 1 expected fail | 1 skipped (4430)
+   Start at  21:42:28
+[...]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+EXIT=0
+
+## npm run build (fim da saída)
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 544 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:     0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:    34.90 kB
+dist-server/conversa.mjs             4,534.90 kB │ gzip: 1,072.51 kB
+
+✓ built in 390ms
+EXIT=0
+
+## marcadores de conflito em src/, index.html, scripts/
+nenhum

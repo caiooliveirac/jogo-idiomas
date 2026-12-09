@@ -1,6 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
-import { grafiaAr } from './conversa/escrita.ts'
+import { fracaoNativa, grafiaAr, parecePortuguesBr } from './conversa/escrita.ts'
 import { segmentar, semEspaco } from './segmentar.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
@@ -171,6 +171,8 @@ export interface State {
   /** Último feedback de ação real de profissão no diálogo ativo. */
   lastProfessionResult: ProfessionActionResult | null
   purchaseError: string | null
+  /** A fala atual é uma ponte em português (reformulação acolhedora sem punir como erro). Transitório. */
+  pontePt?: boolean
   /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
   orders: Record<string, OrderProgress>
   /** Progresso persistível das descobertas de informação orientadas a dados. */
@@ -711,6 +713,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.nodeMistakes = 0
   s.nodePriorAttempt = priorAttempt(s, id)
   s.purchaseError = null
+  s.pontePt = false
   s.nodeAssists = []
   if (glossAgora(g) === 'sempre') {
     recordAssist(g, 'glosa')
@@ -746,6 +749,7 @@ function closeDialog(g: Game, near: string) {
   s.node = null
   s.shown = []
   s.nodeAssists = []
+  s.pontePt = false
   s.phase = 'explorar'
   s.conviteFlags = undefined
   if (s.interior) s.interiorClosedNear = near
@@ -901,6 +905,7 @@ function conferirElosEMedalhas(g: Game) {
 
 function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
   const s = g.state
+  s.pontePt = false
   s.memoryRevision++
   s.nodeText.push(...visibleChoices(g).map(c => c.de))
   const nodeId = s.node
@@ -1085,13 +1090,33 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
+  const emPortugues = fracaoNativa(g.city.lang, text) < 0.3 && parecePortuguesBr(text, g.city.lang)
+  // Uma forma autoral exata tem prioridade (inclusive romanizações). Mas o casamento
+  // aproximado não pode transformar metalinguagem em português numa tentativa errada.
   const best = cs.find(c => c.producoes?.some(p => answerKey(p) === answerKey(text)))
     ?? cs.find(c => c.producoes?.some(p => mesmaProducaoAr(p, text)))
     ?? cs.find(c => answerKey(c.de) === answerKey(text))
-    ?? matchChoice(text, cs, g.city.lang)
+    ?? (emPortugues ? null : matchChoice(text, cs, g.city.lang))
   if (!best) {
-    noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
+    if (emPortugues) {
+      // Português na cena vira ponte acolhedora: reformula no idioma da cidade, sem punir como erro
+      // nem contar como produção própria/domínio (docs/pedagogia.md:10,18,20).
+      recordAssist(g, 'glosa', ch?.id)
+      const assistsPonte: Assist[] = [...new Set([...s.nodeAssists, 'glosa' as Assist])]
+      recordEvidence(g, {
+        challengeId: ch?.id ?? `${g.city.id}:${s.node}`, lang: g.city.lang, skill: input,
+        ok: false, firstTry: s.nodeMistakes === 0 && !s.nodePriorAttempt, assists: assistsPonte, t: clock(s),
+        modalidade: input === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: false,
+        detalhe: `Ponte em português: "${text}"`,
+      }, { texto: text, entrada: input, cena: s.node ?? undefined })
+      s.pontePt = true
+      show(g, [ponteEmPortugues(g, text, cs)])
+      logOnce(s, 'Usou português como ponte para ver a forma no idioma da cidade.')
+      return null
+    }
+    s.pontePt = false
+    noteSaid(s.lex, g.city.lexicon, text, s.t)
     recordWordsFromText(g, text, false, false, ch)
     recordEvidence(g, {
       challengeId: ch?.id ?? `${g.city.id}:${s.node}`, lang: g.city.lang, skill: input,
@@ -1152,6 +1177,55 @@ export function matchChoice(text: string, choices: Choice[], lang?: string): Cho
     if (sc > score) { score = sc; best = c }
   }
   return score >= 0.34 ? best : null
+}
+
+const STOP_PT = new Set(['o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'para', 'por', 'com', 'que', 'se', 'eu', 'voce', 'me', 'te', 'e', 'ou', 'como', 'diz', 'quero', 'gostaria', 'posso', 'pode'])
+const toksPt = (t: string) => {
+  const raw = fold(t).split(/\s+/).filter(w => w.length > 1)
+  const content = raw.filter(w => !STOP_PT.has(w))
+  return content.length ? content : raw
+}
+
+function matchChoicePt(text: string, choices: Choice[]): Choice | null {
+  const said = new Set(toksPt(text))
+  if (!said.size) return null
+  let best: Choice | null = null, score = 0
+  for (const c of choices) {
+    const ct = toksPt(c.pt)
+    if (!ct.length) continue
+    const hit = ct.filter(w => said.has(w) || [...said].some(x => x.length > 3 && (x.startsWith(w.slice(0, 4)) || w.startsWith(x.slice(0, 4))))).length
+    const sc = hit / Math.max(ct.length, Math.min(said.size, 4))
+    if (sc > score) { score = sc; best = c }
+  }
+  return score >= 0.34 ? best : null
+}
+
+function ponteEmPortugues(g: Game, text: string, cs: Choice[]): Line {
+  const s = g.state
+  const npc = g.city.npcs.find(n => n.id === s.talking)
+  const who = npc?.who ?? s.shown[0]?.who ?? s.talking ?? Object.keys(g.city.speakers)[0] ?? 'npc'
+  const idioma = nomeIdioma(g.city.lang, g.city)
+  const casada = matchChoicePt(text, cs)
+  const sugestao = casada ?? cs.find(c => c.ok && !c.info) ?? cs.find(c => !c.info) ?? cs[0]
+  if (casada) {
+    return {
+      who,
+      de: casada.de,
+      pt: `Em ${idioma}, você pode dizer assim ("${casada.pt}"). Tente repetir ou toque numa resposta abaixo.`,
+    }
+  }
+  if (sugestao) {
+    return {
+      who,
+      de: sugestao.de,
+      pt: `Sem problema! Em ${idioma}, experimente dizer isso ("${sugestao.pt}") ou veja a tradução das respostas abaixo.`,
+    }
+  }
+  return {
+    who,
+    de: g.city.helpers.slow,
+    pt: `Sem problema! Tente responder em ${idioma} ou abra a ajuda abaixo.`,
+  }
 }
 
 /** "Noch einmal, bitte" / "Langsamer, bitte": o jogador diz a frase; a UI repete o áudio. */
