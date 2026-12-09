@@ -514,6 +514,56 @@
           "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
         }
       }
+    },
+    "sujing": {
+      "knownIntents": [
+        "xian:kuaidi-sujing"
+      ],
+      "id": "sujing",
+      "name": "Sū Jìng",
+      "city": "xian",
+      "place": "莲湖路",
+      "tone": "prática, ágil e atenciosa",
+      "profession": "Entregadora de encomendas (快递) que roda o bairro de scooter a partir da 莲湖路, ao norte da Torre do Tambor; conhece todo mundo nestas ruas e vive ao telefone atrás de quem não atende.",
+      "limits": [
+        "Não fala português",
+        "Não conserta celular (isso é com a Fāng Lì)",
+        "Não vende comida nem remédio (só entrega encomendas)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我是苏静，我送快递。",
+          "pt": "«Nǐ hǎo! Wǒ shì Sū Jìng, wǒ sòng kuàidì.» Olá! Sou a Sū Jìng, eu entrego encomendas."
+        },
+        "A2": {
+          "target": "你好！我叫苏静，在这几条街送快递。",
+          "pt": "Olá! Me chamo Sū Jìng, entrego encomendas nestas ruas."
+        },
+        "B1": {
+          "target": "你好！我叫苏静，这几条街的快递都是我送的，每个人我都认识。",
+          "pt": "Olá! Me chamo Sū Jìng; as encomendas destas ruas sou eu que entrego, conheço todo mundo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人吧。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
     }
   },
   "intents": [
@@ -1274,6 +1324,84 @@
         "kind": "mapa",
         "place": "北广济街",
         "label": "北广济街"
+      }
+    },
+    {
+      "intentId": "xian:kuaidi-sujing",
+      "city": "xian",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "苏静在哪儿送快递？这里为什么叫北院门？",
+        "pt": "Onde fica a Sū Jìng, entregadora de encomendas, e por que aqui se chama Beiyuanmen?"
+      },
+      "aliases": {
+        "pt": [
+          "sujing",
+          "kuaidi",
+          "encomenda",
+          "encomendas",
+          "entregadora",
+          "lianhulu",
+          "beiyuanmen",
+          "patio do norte",
+          "deixar recado"
+        ],
+        "zh": [
+          "苏静",
+          "快递",
+          "送快递",
+          "莲湖路",
+          "北院门",
+          "北院",
+          "巴西人的快递",
+          "请他给我打电话"
+        ],
+        "rom": [
+          "sujing",
+          "su jing",
+          "kuaidi",
+          "song kuaidi",
+          "lianhulu",
+          "beiyuanmen",
+          "beiyuan",
+          "zhu zai nar"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:kuaidi-sujing",
+        "data": {
+          "place": "莲湖路",
+          "npcId": "sujing",
+          "origemBairro": "北院",
+          "tempoEnvioBrasil": "一个月"
+        },
+        "text": {
+          "A1": {
+            "target": "苏静在莲湖路送快递。她找人常说：请他给我打电话。你的快递从巴西来。",
+            "pt": "A Sū Jìng entrega encomendas (快递) na rua 莲湖路. Quando alguém não atende, ela deixa recado: «peça para ele me ligar» (请他给我打电话). A sua encomenda veio do Brasil."
+          },
+          "A2": {
+            "target": "苏静在鼓楼北边的莲湖路骑车送快递。她问你「你住在哪儿？」，要说「我住在鼓楼附近」。以前陕西的大官住在这里，叫北院。",
+            "pt": "A Sū Jìng entrega encomendas de scooter na 莲湖路, ao norte da Torre do Tambor. Para entregar, ela pergunta «onde você mora?» e você responde «我住在鼓楼附近» (moro perto da Torre). Antigamente (na dinastia Qing), o governador de Shaanxi morava ali e chamavam o lugar de 北院 (pátio do norte)."
+          },
+          "B1": {
+            "target": "苏静每天在莲湖路一带送快递，这几条街每个人都认识。从巴西寄过来的快递在路上走了一个月。北院门因为以前陕西最大的官住在这里、人们叫它北院而得名。",
+            "pt": "A Sū Jìng entrega encomendas todos os dias na região da 莲湖路 e conhece todo mundo nas ruas do bairro. A encomenda mandada do Brasil levou um mês no caminho. A rua 北院门 recebeu esse nome porque, na dinastia Qing, a maior autoridade de Shaanxi morava ali e o lugar era chamado de 北院 («pátio do norte»); a rua fica na entrada dele."
+          }
+        }
+      },
+      "owners": [
+        "sujing"
+      ],
+      "referral": {
+        "npcId": "sujing",
+        "npcName": "Sū Jìng",
+        "place": "莲湖路"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "莲湖路",
+        "label": "莲湖路"
       }
     }
   ]
