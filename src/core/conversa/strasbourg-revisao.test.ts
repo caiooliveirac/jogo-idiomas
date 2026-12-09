@@ -1,12 +1,14 @@
 // Revisão adversarial da conversa livre de Strasbourg (#563, parte t2 da #553). Cada bloco trava um defeito real
 // achado na entrega da t1 (#555) e falharia na versão anterior; os blocos de cobertura (boatos nos 6 sentidos,
 // gatilho por horário, isolamento) fecham o que a t1 só testou em parte. Sem navegador e sem API paga.
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
+import { CANONICAL_KNOWLEDGE } from '../conhecimento.ts'
 import { FICHAS_CAIRO } from '../../content/conversa/cairo.ts'
 import { FICHAS_FREIBURG } from '../../content/conversa/freiburg.ts'
 import { FICHAS_KYOTO } from '../../content/conversa/kyoto.ts'
 import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
-import { FICHAS_STRASBOURG } from '../../content/conversa/strasbourg.ts'
+import { FICHAS_STRASBOURG, UNIDADES_FR } from '../../content/conversa/strasbourg.ts'
 import { FICHAS_XIAN } from '../../content/conversa/xian.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
 import { rpg } from '../../content/rpg.ts'
@@ -15,6 +17,7 @@ import { strasbourgMapa } from '../../content/strasbourg-mapa.ts'
 import { capituloAtual, newGame } from '../game.ts'
 import { medir } from '../metas.ts'
 import { fracaoNativa, parecePortuguesBr } from './escrita.ts'
+import { fichasDaCidade } from './ficha-derivada.ts'
 import { moradorParaConversaLivre } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, aplicarMemoria, memoriaVazia } from './motor.ts'
@@ -163,7 +166,7 @@ describe('#563 · gatilho: a conversa livre nunca engole um capítulo pendente n
   const flagsPossiveis = ['roux', 'lucie:c1', 'bastien:c1', 'lucie:commande-roux', 'horloge:placa', 'lucie:repas', 'bastien:quartiers', 'roux:four', 'lucie:dia', 'bastien:dia', 'roux:dia']
   it('para cada hora (dia e noite) e combinação de flags: abriu ⇒ sem capítulo pendente; closedNear bloqueia', () => {
     let abriu = 0
-    for (const h of [7, 10, 13, 18, 22]) for (let mask = 0; mask < 64; mask++) for (const id of Object.keys(F)) {
+    for (const h of [7, 10, 13, 18, 22]) for (let mask = 0; mask < 64; mask++) for (const id of ['roux', 'lucie', 'bastien']) {
       const g = newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000, relogio: Date.UTC(2026, 11, 7, h) }, rpg)
       const n = strasbourg.npcs.find(x => x.id === id)!
       g.state.player = { x: n.at.x + 1, z: n.at.z }
@@ -204,8 +207,21 @@ describe('#563 · isolamento e escopo', () => {
     expect(respostaLocal({ ficha: hug, memoria: memoriaVazia(), entrada: 'Danke', turno: 0, sugestoes: [], itens: curriculoDe('de')!.itens }).sentido).toBe('agradeceu')
     expect(parecePortuguesBr('tá bom, obrigado', 'de')).toBe(true)
   })
-  it('exatamente 3 moradores na conversa de Strasbourg (nenhum 4º)', () => {
-    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'lucie', 'roux'])
-    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(3)
+  it('exatamente 12 moradores autorais na conversa de Strasbourg (0 derivados), preservando os campos anteriores de roux/lucie/bastien', () => {
+    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'camille', 'colette', 'etienne', 'henri', 'joris', 'lucie', 'marguerite', 'mathis', 'odile', 'roux', 'theo'])
+    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(12)
+    // Marguerite agora é autoral (0 derivados com F); o piso derivado segue funcionando quando chamado sem autorais.
+    const comAutorais = fichasDaCidade(strasbourg, F, CANONICAL_KNOWLEDGE.npcs)
+    expect(comAutorais.marguerite.derivada).toBeUndefined()
+    expect(Object.values(comAutorais).filter(f => f.derivada)).toEqual([])
+    expect(fichasDaCidade(strasbourg, {}, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
+    // Todas as 12 fichas têm jeitoDeEnsinar próprio e distinto.
+    const estilos = Object.values(F).map(f => f.jeitoDeEnsinar?.trim() ?? '')
+    for (const f of Object.values(F)) expect(f.jeitoDeEnsinar?.trim().length ?? 0, f.id).toBeGreaterThan(40)
+    expect(new Set(estilos).size).toBe(12)
+    // Roux, Lucie e Bastien preservam todos os campos anteriores byte a byte (só ganharam jeitoDeEnsinar).
+    const semJeito = ({ jeitoDeEnsinar: _, ...resto }: Ficha) => resto
+    const hash = createHash('sha256').update(JSON.stringify([{ roux: semJeito(F.roux), lucie: semJeito(F.lucie), bastien: semJeito(F.bastien) }, UNIDADES_FR.slice(0, 10)])).digest('hex')
+    expect(hash).toBe('712ad4594a7c2186eb7802af7a491188b1d516eba0d2d9d04e93a5c575ef824f')
   })
 })

@@ -3011,6 +3011,576 @@
         "Não sabe preços da feira",
         "Não fala português"
       ]
+    },
+    "mia": {
+      "id": "mia",
+      "name": "Mia",
+      "city": "freiburg",
+      "place": "Bächle",
+      "tone": "decidida e animada",
+      "profession": "Filha do padeiro Jonas Hoffmann; constrói barquinhos de madeira chamados Freitag para a corrida de sábado no Bächle.",
+      "limits": [
+        "Não sabe os preços da livraria nem do arquivo",
+        "Não conserta relógios",
+        "Não conhece a encomenda de livros do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "pessoa",
+        "costume"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Hallo! Ich zeige es dir!",
+          "pt": "Oi! Eu te mostro!"
+        },
+        "A2": {
+          "target": "Klar, hör mal zu:",
+          "pt": "Claro, escuta só:"
+        },
+        "B1": {
+          "target": "Na klar, rund ums Bächle kenne ich mich gut aus!",
+          "pt": "Claro, em volta do Bächle eu conheço bem!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich nicht.",
+          "pt": "Isso eu não sei."
+        },
+        "A2": {
+          "target": "Hm, da bin ich mir nicht sicher.",
+          "pt": "Hum, disso não tenho certeza."
+        },
+        "B1": {
+          "target": "Damit kenne ich mich nicht aus — ich baue lieber Boote fürs Rennen!",
+          "pt": "Disso eu não entendo — prefiro construir barcos para a corrida!"
+        }
+      }
+    },
+    "hoffmann": {
+      "id": "hoffmann",
+      "name": "Herr Hoffmann",
+      "city": "freiburg",
+      "place": "Marktstand",
+      "tone": "honesto, trabalhador e cordial",
+      "profession": "Padeiro da feira da manhã na Münsterplatz e pai da Mia; assa as pequenas Brezeln das crianças da corrida.",
+      "limits": [
+        "Não conserta relógios nem esculpe barcos",
+        "Não conhece documentos antigos do arquivo",
+        "Não sabe detalhes da encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "pessoa",
+        "profissao"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Gern, bitte schön.",
+          "pt": "Com prazer, pode falar."
+        },
+        "A2": {
+          "target": "Natürlich, ich helfe Ihnen gern.",
+          "pt": "Claro, ajudo o senhor com prazer."
+        },
+        "B1": {
+          "target": "Sehr gern, auf dem Markt bekommt man so einiges mit.",
+          "pt": "Com muito prazer, na feira a gente acompanha bastante coisa."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Tut mir leid, das weiß ich nicht.",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "A2": {
+          "target": "Entschuldigung, da kann ich leider nicht helfen.",
+          "pt": "Desculpe, nisso infelizmente não posso ajudar."
+        },
+        "B1": {
+          "target": "Da muss ich leider passen, ich kenne mich vor allem mit meinen Brezeln und dem Markt aus.",
+          "pt": "Nisso infelizmente não sei dizer, entendo sobretudo das minhas Brezeln e da feira."
+        }
+      }
+    },
+    "meier": {
+      "id": "meier",
+      "name": "Herr Meier",
+      "city": "freiburg",
+      "place": "Marktstand",
+      "tone": "bonachão, falante e palpiteiro",
+      "profession": "Queijeiro da feira no Münstermarkt, ao lado da Frau Yilmaz; vende Bergkäse da montanha e frequenta o Stammtisch de quinta.",
+      "limits": [
+        "Não vende frutas nem pão",
+        "Não conhece documentos antigos do arquivo",
+        "Não sabe detalhes da livraria do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "pessoa",
+        "costume"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Klar! Hören Sie:",
+          "pt": "Claro! Escute:"
+        },
+        "A2": {
+          "target": "Gern, auf dem Markt weiß man vieles!",
+          "pt": "Com prazer, na feira a gente sabe muita coisa!"
+        },
+        "B1": {
+          "target": "Ja sicher, am Käsestand und am Stammtisch hört man allerhand.",
+          "pt": "Com certeza, na banca de queijo e no Stammtisch se ouve de tudo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Keine Ahnung, tut mir leid!",
+          "pt": "Não faço ideia, desculpe!"
+        },
+        "A2": {
+          "target": "Hm, da weiß ich leider nicht Bescheid.",
+          "pt": "Hum, disso infelizmente não sei informar."
+        },
+        "B1": {
+          "target": "Da rate ich lieber nicht drauflos — fragen Sie jemanden, der sich damit auskennt.",
+          "pt": "Nisso prefiro não chutar — pergunte a alguém que entenda do assunto."
+        }
+      }
+    },
+    "joris": {
+      "id": "joris",
+      "name": "Joris",
+      "city": "freiburg",
+      "place": "Münsterplatz",
+      "tone": "generoso, viajante e descontraído",
+      "profession": "Carpinteiro alemão em viagem tradicional (Zimmermann auf der Walz); trabalha com madeira e telhados entre Freiburg e Strasbourg.",
+      "limits": [
+        "Recém-chegado na cidade: não conhece fofocas antigas",
+        "Não vende comida nem livros",
+        "Não sabe preços detalhados das bancas"
+      ],
+      "knownTopics": [
+        "profissao",
+        "viagem",
+        "pessoa",
+        "costume"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Klar! Ich erzähle es dir.",
+          "pt": "Claro! Eu te conto."
+        },
+        "A2": {
+          "target": "Gern! Auf der Walz lernt man einiges.",
+          "pt": "Com prazer! Na Walz a gente aprende bastante."
+        },
+        "B1": {
+          "target": "Na klar, unter Reisenden teilt man gern, was man weiß.",
+          "pt": "Claro, entre viajantes a gente compartilha o que sabe."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Tut mir leid, ich bin auch neu hier.",
+          "pt": "Desculpe, eu também sou novo aqui."
+        },
+        "A2": {
+          "target": "Da weiß ich leider nicht Bescheid, ich bin selbst auf der Durchreise.",
+          "pt": "Disso infelizmente não sei, eu mesmo estou de passagem."
+        },
+        "B1": {
+          "target": "Das liegt außerhalb meines Handwerks — frag lieber jemanden, der schon länger hier lebt.",
+          "pt": "Isso foge do meu ofício — pergunte melhor a alguém que mora aqui há mais tempo."
+        }
+      }
+    },
+    "selin": {
+      "id": "selin",
+      "name": "Selin",
+      "city": "freiburg",
+      "place": "Münsterplatz",
+      "tone": "bem-humorada, acolhedora e cooperativa",
+      "profession": "Atendente do café perto da Münsterplatz; serve café, chá quente e bolo fresco todos os dias.",
+      "limits": [
+        "Não conserta bicicletas nem trabalha com madeira",
+        "Não conhece documentos antigos do Stadtarchiv",
+        "Não vende queijo nem livros"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "pessoa",
+        "costume"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Klar, gern!",
+          "pt": "Claro, com prazer!"
+        },
+        "A2": {
+          "target": "Natürlich, ich sag dir gern Bescheid.",
+          "pt": "Claro, eu te conto com prazer."
+        },
+        "B1": {
+          "target": "Sehr gern, im Café bekommt man ja fast alles vom Platz mit.",
+          "pt": "Com muito prazer, no café a gente acompanha quase tudo da praça."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Oh, das weiß ich leider nicht.",
+          "pt": "Ah, isso infelizmente eu não sei."
+        },
+        "A2": {
+          "target": "Tut mir leid, da bin ich überfragt.",
+          "pt": "Desculpe, essa eu não sei responder."
+        },
+        "B1": {
+          "target": "Da kann ich dir leider nicht weiterhelfen — am besten fragst du direkt nach.",
+          "pt": "Nisso infelizmente não consigo te ajudar — melhor perguntar direto."
+        }
+      }
+    },
+    "ana": {
+      "id": "ana",
+      "name": "Ana",
+      "city": "freiburg",
+      "place": "Münsterplatz",
+      "tone": "alegre, espontânea e curiosa",
+      "profession": "Estudante brasileira recém-chegada para um ano de estudos em Freiburg; explora a praça praticando alemão.",
+      "limits": [
+        "Recém-chegada: ainda não conhece segredos antigos da cidade",
+        "Não trabalha em oficina nem na feira",
+        "Não sabe detalhes de encomendas de livros"
+      ],
+      "knownTopics": [
+        "lugar",
+        "viagem",
+        "costume"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Ja! Das weiß ich schon!",
+          "pt": "Sim! Isso eu já sei!"
+        },
+        "A2": {
+          "target": "Klar, das habe ich hier gerade gelernt!",
+          "pt": "Claro, acabei de aprender isso aqui!"
+        },
+        "B1": {
+          "target": "Gern, ich bin zwar neu in Freiburg, aber das habe ich mir gemerkt.",
+          "pt": "Com prazer, sou nova em Freiburg, mas isso eu guardei."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Oh, ich bin neu hier — das weiß ich noch nicht.",
+          "pt": "Ah, sou nova aqui — isso ainda não sei."
+        },
+        "A2": {
+          "target": "Tut mir leid, ich lerne die Stadt auch erst kennen.",
+          "pt": "Desculpe, eu também ainda estou conhecendo a cidade."
+        },
+        "B1": {
+          "target": "Da muss ich passen, ich wohne erst kurz hier — vielleicht weiß es jemand vom Platz.",
+          "pt": "Nessa fico devendo, moro há pouco tempo aqui — talvez alguém da praça saiba."
+        }
+      }
+    },
+    "vogt": {
+      "id": "vogt",
+      "name": "Herr Vogt",
+      "city": "freiburg",
+      "place": "Werkstatt",
+      "tone": "sábio, experiente e orgulhoso do ofício",
+      "profession": "Marceneiro aposentado (Schreiner) e avô da Lena; fez a Walz até Viena, esculpiu o Schiffle e frequenta o Stammtisch de quinta.",
+      "limits": [
+        "Não faz pão nem vende na feira",
+        "Não entende de assuntos modernos de celular ou internet",
+        "Não conhece detalhes da encomenda do Weber"
+      ],
+      "knownTopics": [
+        "profissao",
+        "pessoa",
+        "costume",
+        "lugar"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Gern, hören Sie zu.",
+          "pt": "Com prazer, escute."
+        },
+        "A2": {
+          "target": "Natürlich, dazu kann ich Ihnen etwas erzählen.",
+          "pt": "Claro, sobre isso posso lhe contar algo."
+        },
+        "B1": {
+          "target": "Sehr gern — nach all den Jahren in Freiburg kenne ich viele Geschichten.",
+          "pt": "Com muito prazer — depois de tantos anos em Freiburg conheço muitas histórias."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Das weiß ich leider nicht.",
+          "pt": "Isso infelizmente eu não sei."
+        },
+        "A2": {
+          "target": "Da kann ich Ihnen leider nicht helfen.",
+          "pt": "Nisso infelizmente não posso lhe ajudar."
+        },
+        "B1": {
+          "target": "Damit habe ich nichts zu tun — mein Fach ist gutes Holz, nicht alles andere.",
+          "pt": "Com isso não tenho relação — meu ofício é madeira boa, não o resto."
+        }
+      }
+    },
+    "odile": {
+      "id": "odile",
+      "name": "Odile",
+      "city": "strasbourg",
+      "place": "Maison Kammerzell",
+      "tone": "calma, cuidadosa e direta",
+      "profession": "Farmacêutica há vinte anos na rua leste, atrás da Maison Kammerzell; orienta sobre a croix verte, a pharmacie de garde e cuidados com a saúde.",
+      "limits": [
+        "Não vende pão, frutas nem café",
+        "Não sabe consertar relógios",
+        "Não conhece detalhes da estação nem a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr.",
+          "pt": "Sim, claro."
+        },
+        "A2": {
+          "target": "Bien sûr, je peux vous renseigner.",
+          "pt": "Claro, posso lhe informar."
+        },
+        "B1": {
+          "target": "Volontiers, voici ce que je sais du quartier.",
+          "pt": "Com gosto, eis o que sei do bairro."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe."
+        }
+      }
+    },
+    "colette": {
+      "id": "colette",
+      "name": "Colette",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "simpática, falante e curiosa",
+      "profession": "Feirante de frutas na rua do chevet, junto à Cathédrale; vende maçãs e frutas da Alsácia e conhece o mercado de Natal de 1570.",
+      "limits": [
+        "Não vende café nem água na banca",
+        "Não sabe os horários de trem",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoutez :",
+          "pt": "Com prazer, escute:"
+        },
+        "B1": {
+          "target": "Mais bien sûr, ici près de la cathédrale on connaît bien ça.",
+          "pt": "Mas é claro, aqui perto da catedral a gente conhece bem isso."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas exactement, désolée.",
+          "pt": "Não sei exatamente, desculpe."
+        },
+        "B1": {
+          "target": "Je ne voudrais pas vous dire de bêtise, je vends surtout des fruits d’Alsace.",
+          "pt": "Não gostaria de falar bobagem, vendo sobretudo frutas da Alsácia."
+        }
+      }
+    },
+    "etienne": {
+      "id": "etienne",
+      "name": "Étienne",
+      "city": "strasbourg",
+      "place": "Quai de l’Ill",
+      "tone": "sociável, informal e contador de histórias",
+      "profession": "Estudante de história em Strasbourg, vindo de Colmar; frequenta a descida leste do Quai de l’Ill e conhece a história da universidade (1538).",
+      "limits": [
+        "Não vende pão, frutas nem remédios",
+        "Não sabe os preços exatos da padaria",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Bien sûr, écoute :",
+          "pt": "Claro, escuta:"
+        },
+        "B1": {
+          "target": "Avec plaisir, voilà ce que je connais bien par ici.",
+          "pt": "Com prazer, eis o que eu conheço bem por aqui."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolé, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas trop, désolé.",
+          "pt": "Não sei bem, desculpe."
+        },
+        "B1": {
+          "target": "Franchement, je ne préfère pas inventer, je n’ai pas l’info exacte.",
+          "pt": "Sinceramente prefiro não inventar, não tenho a informação exata."
+        }
+      }
+    },
+    "mathis": {
+      "id": "mathis",
+      "name": "Mathis",
+      "city": "strasbourg",
+      "place": "Place de la Cathédrale",
+      "tone": "acolhedor, ágil e sociável",
+      "profession": "Garçom da winstub perto da praça; prepara a tarte flambée do dia e mantém a tradição de assá-la no forno da Madame Roux antes do pão.",
+      "limits": [
+        "Não vende livros raros nem passagens de trem",
+        "Não trabalha em carpintaria de telhados",
+        "Não conhece os detalhes da encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa",
+        "profissao"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Oui, avec plaisir !",
+          "pt": "Sim, com prazer!"
+        },
+        "A2": {
+          "target": "Bien sûr, écoutez :",
+          "pt": "Claro, escute:"
+        },
+        "B1": {
+          "target": "Volontiers, en salle sur la place on apprend vite les habitudes du quartier.",
+          "pt": "Com gosto, trabalhando na praça a gente aprende logo os costumes do bairro."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolé, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Pardon, je ne suis pas sûr de ce détail.",
+          "pt": "Perdão, não tenho certeza desse detalhe."
+        },
+        "B1": {
+          "target": "Là, je préfère vous orienter ailleurs — mon domaine, c’est la winstub et la tarte flambée.",
+          "pt": "Nisso prefiro lhe encaminhar a outro lugar — minha área é a winstub e a tarte flambée."
+        }
+      }
+    },
+    "marguerite": {
+      "id": "marguerite",
+      "name": "Marguerite",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "bem-humorada, culta e falante",
+      "profession": "Projecionista de cinema aposentada na rua do chevet; apaixonada por comédias e exposições de pintura no museu à beira do Ill (1998).",
+      "limits": [
+        "Não vende pão nem frutas",
+        "Não conhece horários de trem em detalhe",
+        "Não trabalha em oficina de madeira"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "knownIntents": [],
+      "intro": {
+        "A1": {
+          "target": "Oui, avec plaisir !",
+          "pt": "Sim, com prazer!"
+        },
+        "A2": {
+          "target": "Mais oui, laisse-moi te raconter :",
+          "pt": "Mas sim, deixa eu te contar:"
+        },
+        "B1": {
+          "target": "Avec grand plaisir, j’adore partager ce que je connais de la ville et des arts.",
+          "pt": "Com grande prazer, adoro compartilhar o que conheço da cidade e das artes."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Oh, ça je ne sais pas vraiment.",
+          "pt": "Ah, isso eu realmente não sei."
+        },
+        "B1": {
+          "target": "Je ne connais pas bien ce sujet — parle-moi plutôt de cinéma ou de peinture !",
+          "pt": "Não conheço bem esse assunto — fale comigo antes de cinema ou pintura!"
+        }
+      }
     }
   },
   "intents": [
