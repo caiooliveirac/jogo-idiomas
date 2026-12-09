@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "cityId": "xian",
+  "storylets": [
+    {
+      "id": "aqiang-qingzhensi",
+      "npcId": "aqiang",
+      "title": "A Grande Mesquita",
+      "summary": "Apresentar-se ao Ā Qiáng, pedir o caminho da Grande Mesquita, passar na farmácia da Hé Jiě e conferir o metrô com o Liú Shīfu.",
+      "entryNode": "aqiang_qingzhensi",
+      "nodes": [
+        "hejie_qingzhensi",
+        "liushifu_qingzhensi"
+      ],
+      "interests": [
+        "cultura",
+        "caminho",
+        "saude"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-qingzhensi",
+      "conditions": {
+        "ifFlags": [
+          "xiaoyun:beiyuanmen"
+        ],
+        "notFlags": [
+          "qingzhensi:liushifu"
+        ]
+      }
+    },
+    {
+      "id": "sujing-liangpi",
+      "npcId": "sujing",
+      "title": "O lanche de Xi'an",
+      "summary": "Pedir 肉夹馍 e 一碗凉皮 com a Sū Jìng, levar ao Lǎo Zhōu na Torre do Tambor e acertar a conta pelo celular com a Fāng Lì.",
+      "entryNode": "sujing_liangpi",
+      "nodes": [
+        "laozhou_liangpi",
+        "fangli_liangpi"
+      ],
+      "interests": [
+        "comida",
+        "cotidiano",
+        "vizinhanca"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-liangpi",
+      "conditions": {
+        "ifFlags": [
+          "laoma:paomo"
+        ],
+        "notFlags": [
+          "liangpi:fangli"
+        ]
+      }
+    }
+  ]
+}

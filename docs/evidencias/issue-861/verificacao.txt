@@ -1,0 +1,153 @@
+# Issue #861 — comandos (execução local, saída resumida)
+
+## Vitest alvo na rodada conjunta (133 aprovados)
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  3 passed (3)
+      Tests  133 passed (133)
+   Start at  01:12:21
+   Duration  3.86s (tests 44%, import 41%, transform 15%, worker 1%)
+
+    Isolate  3 workers spawned · ~134ms startup each (spawn + environment, per file)
+             at least ~267ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+## Vitest alvo final (73 aprovados)
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  1 passed (1)
+      Tests  73 passed (73)
+   Start at  01:12:57
+   Duration  2.11s (tests 39%, transform 32%, import 28%)
+
+
+## Metas, zona, currículo e léxico
+
+> metas
+> node scripts/metas.mjs xian --eixo missoes --minimo 8
+
+Xi'an · Beiyuanmen · missões (fios do caderno): 8 / 8 ✓ bateu, pare aqui
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:xian
+
+dentro da zona cidade:xian (10 arquivos)
+
+> curriculo
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia
+
+> lexico
+> node scripts/lexico.mjs --cidade xian
+
+Nada a corrigir em xian.
+
+## npm run check — código 0
+ Test Files  275 passed (275)
+      Tests  4521 passed | 1 expected fail | 1 skipped (4523)
+   Duration  797.33s (tests 86%, import 12%, transform 1%)
+matriz do currículo em dia
+OK    corredorLivreM (centro caminhável no vão) 0.3200 [0.2, 0.6]
+OK    obstaculoBloqueia (avanço contra obstáculo) 1.0000 [1, 1]
+OK    batentesBloqueiam (dois lados do vão) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Bäckerei Hug) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · undefined) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Weinstube am Bächle) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Stadtarchiv) 1.0000 [1, 1]
+OK    entradaJogavel (freiburg · Uhrmacherwerkstatt Sommer) 1.0000 [1, 1]
+OK    entradaJogavel (strasbourg · Boulangerie Roux) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · はるとの こうぼう) 1.0000 [1, 1]
+OK    entradaJogavel (kyoto · たなかの おちゃや) 1.0000 [1, 1]
+OK    entradaJogavel (cairo · قهوة عم سيد · ahwa do ʿAmm Sayyid) 1.0000 [1, 1]
+OK    entradaJogavel (xian · 老马泡馍馆 · Loja de Paomo) 1.0000 [1, 1]
+OK    entradaJogavel (dublin · The Liffey Lantern) 1.0000 [1, 1]
+OK    entradaJogavel (dublin · George's Street Arcade) 1.0000 [1, 1]
+OK    entradaJogavel (dublin · Merrion Bookshop & Tea Room) 1.0000 [1, 1]
+OK    alturaM (ator em repouso) 1.7400 [1.69, 1.8]
+OK    larguraM (ator em repouso) 0.5752 [0.4, 0.66]
+OK    atorCabeNoVao (corpo e arquitetura) 1.0000 [1, 1]
+OK    velocidadeMps (teclado, reta de 10 m) 1.4500 [1.4, 1.5]
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+
+## npm run build — código 0
+dist/assets/ru-a2-_ltWWc3S.js             76.40 kB │ gzip:  24.97 kB
+dist/assets/de-a2-AnqSYiVn.js             78.44 kB │ gzip:  28.36 kB
+dist/assets/de-a1-BZ4E3Rb9.js             78.84 kB │ gzip:  27.84 kB
+dist/assets/es-a2-CD_zdA1U.js             79.03 kB │ gzip:  27.75 kB
+dist/assets/ru-a1-uJYzmfAG.js             83.28 kB │ gzip:  27.53 kB
+dist/assets/three-Pv4ajw7Y.js            794.93 kB │ gzip: 224.93 kB
+dist/assets/input-CR9PmHnC.js          1,459.66 kB │ gzip: 465.69 kB
+dist/assets/main-CMzANxpW.js           2,247.13 kB │ gzip: 648.93 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+
+✓ built in 2.10s
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 546 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:     0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:    34.90 kB
+dist-server/conversa.mjs             4,589.28 kB │ gzip: 1,085.22 kB
+
+✓ built in 717ms
+
+## Escopo após evidências
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:xian
+
+dentro da zona cidade:xian (11 arquivos)

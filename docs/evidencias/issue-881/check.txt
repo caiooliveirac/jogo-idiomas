@@ -1,0 +1,6 @@
+$ npm run check
+exit 0 (observado nesta sessão).
+
+Gates incluídos: vozes --juntar, assets-mobile --indice, tsc -p ., vitest run (suíte completa,
+inclui src/core/xian-conhecimento.test.ts com 19 testes), peso, curriculo --checar,
+lista-alvo de --checar (2x), validar-entrega, escala.

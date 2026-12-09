@@ -134,7 +134,8 @@ it('integra capítulos, quadro livre e save durável sem gravar o relógio virtu
   const { captureMemory, cityNpcStatuses, loadSavedMemory, serializeSavedMemory } = await import('../ui/pedagogia-bridge.ts')
   const g = newGame(freiburg, freiburgMapa, 'A2', { now: 1000, freeExplore: true }, rpg)
   conversar(g, 'joris', de => de.startsWith('Ja, ich bin hier'))
-  expect(cityNpcStatuses(g).find(n => n.npcId === 'joris')?.available).toBe(false)
+  // #847: Joris tem perfil no Guia — disponível para conversa livre logo após o c1 (npcHasKnowledge).
+  expect(cityNpcStatuses(g).find(n => n.npcId === 'joris')?.available).toBe(true)
   conversar(g, 'sommer', de => de.startsWith('Joris, der Zimmermann'))
   expect(cityNpcStatuses(g).find(n => n.npcId === 'joris')?.available).toBe(true)
   const mem = loadSavedMemory(null, 1000)

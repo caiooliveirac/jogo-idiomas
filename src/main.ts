@@ -56,7 +56,7 @@ import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
-import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './core/conversa/gatilho.ts'
+import { conversaLivreAutoral, conversaLivreDerivada, substituiCena } from './core/conversa/gatilho.ts'
 import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
 import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
 import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
@@ -81,11 +81,11 @@ import { createVocabController, type OpenVocabRequest } from './ui/vocab.ts'
 import { createPratica, renderResumoListaHtml } from './ui/pratica.ts'
 import { filaPratica, progressoLista, registrarPratica, type ListaAlvo } from './core/lista-alvo.ts'
 import { carregarLista, temLista } from './ui/lista-alvo-carregar.ts'
-import { renderCityBoardHtml, renderEvidenceCard, renderForecastCard, type CityBoardFilterMode } from './ui/missao.ts'
+import { CITY_BOARD_PAGE_SIZE, missionBadgeText, renderCityBoardHtml, renderEvidenceCard, renderForecastCard, type CityBoardFilterMode } from './ui/missao.ts'
 import { createGuideController, fabBadgeText, npcLimitsOf, npcProfessionOf, type GuideTab } from './ui/guia.ts'
 import { type GuideHighlight, type GuideHighlightOpts } from './ui/guia-destaque.ts'
 import { applyGuideHighlight as applyCoreGuideHighlight, askNpcOutOfQuest } from './core/game.ts'
-import { GUIDE_HIGHLIGHT_OBJECT_KINDS, suggestedQuestions as sugestoesDoMorador, type GuideHighlight as CoreGuideHighlight, type GuideHighlightObjectKind } from './core/conhecimento.ts'
+import { GUIDE_HIGHLIGHT_OBJECT_KINDS, npcProfileFor, suggestedQuestions as sugestoesDoMorador, type GuideHighlight as CoreGuideHighlight, type GuideHighlightObjectKind } from './core/conhecimento.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
@@ -583,10 +583,36 @@ function wireOrderButtons(el: HTMLElement, g: Game) {
 
 let boardMode: CityBoardFilterMode = 'todos'
 let boardValue = ''
+let boardVisibleCount = CITY_BOARD_PAGE_SIZE
+let novidadesMissao: string[] = []
+
+const missaoBtn = document.querySelector('#missaoBtn') as HTMLButtonElement
+const missaoHud = document.querySelector('#missaoHud') as HTMLButtonElement
+function atualizarBadgeMissao() {
+  const texto = missionBadgeText(novidadesMissao.length)
+  const label = `Missões (J)${texto ? ` · ${novidadesMissao.length} ${novidadesMissao.length === 1 ? 'novidade' : 'novidades'}` : ''}`
+  for (const btn of [missaoBtn, missaoHud]) {
+    const badge = btn.querySelector<HTMLElement>('.missao-badge')
+    if (badge) { badge.textContent = texto; badge.hidden = !texto }
+    btn.setAttribute('aria-label', label)
+    btn.classList.toggle('tem-novidade', Boolean(texto))
+  }
+}
+function registrarNovidadeMissao(challengeId: string) {
+  if (!challengeId || novidadesMissao.includes(challengeId)) return
+  novidadesMissao = [...novidadesMissao, challengeId]
+  atualizarBadgeMissao()
+}
+function limparNovidadeMissao() {
+  if (!novidadesMissao.length) return
+  novidadesMissao = []
+  atualizarBadgeMissao()
+}
 
 function showCityBoard() {
   const g = ref.current
   if (!g) return
+  limparNovidadeMissao()
   const prioItems = priorities(g, saved.interesses)
   const hiIds = highlightedChallengeIds(prioItems)
   const ordersHtml = renderOrdersListHtml({
@@ -607,6 +633,7 @@ function showCityBoard() {
     filterMode: boardMode,
     filterValue: boardValue,
     highlightedChallengeIds: hiIds,
+    visibleCount: boardVisibleCount,
     ordersHtml,
     discoveriesHtml,
   })
@@ -616,11 +643,18 @@ function showCityBoard() {
   el.querySelectorAll<HTMLButtonElement>('[data-board-mode]').forEach(b => b.onclick = () => {
     boardMode = (b.dataset.boardMode as CityBoardFilterMode) || 'todos'
     boardValue = ''
+    boardVisibleCount = CITY_BOARD_PAGE_SIZE
     showCityBoard()
   })
   el.querySelectorAll<HTMLButtonElement>('[data-board-value]').forEach(b => b.onclick = () => {
     const val = b.dataset.boardValue ?? ''
     boardValue = boardValue === val ? '' : val
+    boardVisibleCount = CITY_BOARD_PAGE_SIZE
+    showCityBoard()
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-board-more]').forEach(b => b.onclick = () => {
+    const nextCount = Number(b.dataset.boardMore)
+    boardVisibleCount = Number.isFinite(nextCount) && nextCount > 0 ? nextCount : CITY_BOARD_PAGE_SIZE
     showCityBoard()
   })
   el.querySelectorAll<HTMLButtonElement>('[data-board-goto]').forEach(b => b.onclick = () => {
@@ -636,6 +670,7 @@ function showCityBoard() {
 function showForecast(challengeId?: string) {
   const g = ref.current
   if (!g) return
+  limparNovidadeMissao()
   if (!challengeId) {
     showCityBoard()
     return
@@ -724,6 +759,7 @@ function showForecast(challengeId?: string) {
 function showEvidence(challengeId: string) {
   const g = ref.current
   if (!g) return
+  limparNovidadeMissao()
   const ch = challengeById(challengeId)
   if (!ch || ch.lang !== g.city.lang || !cityChallenges(g.city.id).includes(ch)) return
   const ev = questEvidence(g, ch, choiceReasons.get(ch.id))
@@ -741,6 +777,10 @@ function showEvidence(challengeId: string) {
 
   wireVocabTargetsIn(el, g, ch.id, true)
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
+  el.querySelector<HTMLButtonElement>('[data-missao-action="board"]')?.addEventListener('click', () => {
+    boardVisibleCount = CITY_BOARD_PAGE_SIZE
+    showCityBoard()
+  })
   el.querySelector<HTMLButtonElement>('[data-missao-action="preview"]')?.addEventListener('click', b => {
     const cid = (b.currentTarget as HTMLButtonElement).dataset.challenge
     showForecast(cid)
@@ -753,7 +793,7 @@ const hud = createHud(ref, persist, {
   isBlocked: () => overlayOpen(),
   onPersist: () => saveState(ref.current),
   onOpenVocab: openVocab,
-  onShowEvidence: cid => showEvidence(cid),
+  onMissionNotice: cid => registrarNovidadeMissao(cid),
   onDiaryChanged: () => { if (guideCtrl.isOpen()) guideCtrl.render(); ultimoBadge = '-' },
   onNewVisit: g => startNewVisit(g.state.level),
   onOpenGuide: q => {
@@ -1000,18 +1040,24 @@ const novaConversa = (id: string) => {
       // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
       // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
       // o passo pago da cena acontece sem cobrar nem entregar de novo.
-      aplicarVenda(g, r, ficha.nome)
-      const cena = turno.entrada && !r.repetido ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, trocaFeita: Boolean(r.venda) }) : null
+      const vendeu = aplicarVenda(g, r, ficha.nome)
+      const cena = turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
+        ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, itemVendido: vendeu ? r.venda?.item : undefined, assistida: turno.porSugestao }) : null
       aplicarErros(g, r, Date.now())
       saveState(g)
       if (cena?.faltou) return `✗ a história não andou: ${cena.faltou}`
       return cena ? `✓ ${cena.terminou ? 'aconteceu' : 'a história andou'}: ${cena.choice.pt}` : undefined
     },
     aoFechar: () => {
+      vocabCtrl.close()
       conversaQuem = null
       saveState(ref.current)
       aplicarPendenteDaConta()
     },
+    lexicon: world.cities[id]?.content.lexicon ?? [],
+    gloss: () => (ref.current ? ref.current.city.tuning[ref.current.state.level].gloss : 'sempre'),
+    onOpenVocab: openVocab,
+    onCloseVocab: () => vocabCtrl.close(),
     pararAudio: () => stopAudio(),
     voz: vozNpc ?? undefined,
     medir: params.get('medir') === '1',
@@ -1019,7 +1065,7 @@ const novaConversa = (id: string) => {
     conhecimento: npc => {
       const g = ref.current
       if (!g || !CANONICAL_KNOWLEDGE.cities[g.city.id]) return null
-      const perfil = CANONICAL_KNOWLEDGE.npcs[npc]
+      const perfil = npcProfileFor(CANONICAL_KNOWLEDGE, g.city.id, npc)
       const ficha = fichas[npc]
       return {
         perfil: {
@@ -1298,14 +1344,20 @@ function start(level: Level) {
   }
   document.body.dataset.nivel = level
   ;(document.querySelector('#fichaBtn') as HTMLElement).hidden = false
-  ;(document.querySelector('#missaoBtn') as HTMLElement).hidden = false
+  missaoBtn.hidden = false
+  missaoHud.hidden = bot
   ;(document.querySelector('#encomendasBtn') as HTMLElement).hidden = false
   ;(document.querySelector('#guiaBtn') as HTMLElement).hidden = false
   guiaFab.hidden = bot
+  boardMode = 'todos'
+  boardValue = ''
+  boardVisibleCount = CITY_BOARD_PAGE_SIZE
+  novidadesMissao = []
+  atualizarBadgeMissao()
+  ;(document.querySelector('#missao') as HTMLElement).hidden = true
   ultimoBadge = '-'
   atualizarBadgeGuia()
   document.body.dataset.fase = 'explorar'
-  if (!bot) showForecast()
 }
 
 // Vozes online só sobem após a revelação da 1ª cena (nunca competem com a onda inicial nem bloqueiam entrada/offline).
@@ -1580,7 +1632,19 @@ guiaFab.onclick = () => {
   painel.fechar()
   guideCtrl.open('guia')
 }
-;(document.querySelector('#missaoBtn') as HTMLButtonElement).onclick = () => showForecast()
+function abrirMissoesPorToque() {
+  painel.fechar()
+  const recente = novidadesMissao.at(-1)
+  if (recente) {
+    limparNovidadeMissao()
+    showEvidence(recente)
+    return
+  }
+  boardVisibleCount = CITY_BOARD_PAGE_SIZE
+  showForecast()
+}
+missaoBtn.onclick = abrirMissoesPorToque
+missaoHud.onclick = abrirMissoesPorToque
 // #fichaBtn é a guia Herói do caderno (src/ui/painel.ts liga o clique)
 const som = document.querySelector('#som') as HTMLButtonElement
 const syncMuteButton = () => {
@@ -1655,17 +1719,28 @@ function frame(now: number) {
       conversaQuem = quem
       void conversa.abrir(quem)
     }
-    // Morador com história (Freiburg): conversa livre só quando nenhum capítulo dele está pendente na rua.
-    const livre = conversa && !conversa.aberta() && !overlayOpen() ? moradorParaConversaLivre(g, npc => Boolean(conversa?.temFicha(npc)) && !conversa?.derivada(npc)) : null
+    // Morador com história (ficha autoral): conversa livre só quando nenhum capítulo dele está pendente na rua,
+    // sempre por convite (💬) ou intenção explícita quando `modoConvite` está ativo.
+    const autoral = conversa && !conversa.aberta() && !overlayOpen()
+      ? conversaLivreAutoral(g, npc => Boolean(conversa?.temFicha(npc)) && !conversa?.derivada(npc))
+      : null
+    if (autoral && !autoral.abrir) g.state.convite ??= { quem: autoral.npc, node: '', flags: [], livre: true }
     // Ficha derivada: a cena vem primeiro; sem cena, a conversa livre convida (💬) como as cenas, ou abre se o jogador ia até ele.
-    const derivado = conversa && !livre && !conversa.aberta() && !overlayOpen() ? conversaLivreDerivada(g, conversa.derivada) : null
+    const derivado = conversa && !autoral && !conversa.aberta() && !overlayOpen()
+      ? conversaLivreDerivada(g, conversa.derivada)
+      : null
     if (derivado && !derivado.abrir) g.state.convite ??= { quem: derivado.npc, node: '', flags: [], livre: true }
     const aceito = g.state.conviteLivreAceito
     g.state.conviteLivreAceito = null
-    const abrirCom = livre ?? (derivado?.abrir ? derivado.npc : null) ?? (aceito && conversa?.temFicha(aceito) ? aceito : null)
+    const abrirCom = (autoral?.abrir ? autoral.npc : null)
+      ?? (derivado?.abrir ? derivado.npc : null)
+      ?? (aceito && conversa?.temFicha(aceito) ? aceito : null)
     if (conversa && abrirCom) {
       g.state.closedNear = abrirCom
       g.state.convite = null
+      if (g.state.activeNpcFocus === abrirCom) g.state.activeNpcFocus = null
+      g.state.target = null
+      g.state.route = []
       stopAudio()
       conversaQuem = abrirCom
       void conversa.abrir(abrirCom)

@@ -5191,6 +5191,1076 @@
       "pt": "«Ii desu ne! Kondo, issho ni ikimashō!» Que legal! Vamos juntos da próxima vez!"
     },
     {
+      "id": "daiki-pjpivg",
+      "file": "daiki-pjpivg.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！また来ましたね。",
+      "pt": "«Irasshaimase! Mata kimashita ne.» Bem-vindo! Voltou de novo."
+    },
+    {
+      "id": "daiki-1gqwlnu",
+      "file": "daiki-1gqwlnu.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、魚と肉があります。",
+      "pt": "«Kyō wa, sakana to niku ga arimasu.» Hoje tem peixe e carne."
+    },
+    {
+      "id": "daiki-ztcwd1",
+      "file": "daiki-ztcwd1.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺へ持って行きますか？",
+      "pt": "«Otera e motte ikimasu ka?» Vai levar para o templo?"
+    },
+    {
+      "id": "daiki-fxrktc",
+      "file": "daiki-fxrktc.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "魚と肉、どっちがいいですか？",
+      "pt": "«Sakana to niku, dotchi ga ii desu ka?» Peixe ou carne, qual você prefere?"
+    },
+    {
+      "id": "daiki-187vumy",
+      "file": "daiki-187vumy.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さとうさんの店に行きましたね。",
+      "pt": "«Satō-san no mise ni ikimashita ne.» Você foi à loja do Sato, né?"
+    },
+    {
+      "id": "daiki-pm408y",
+      "file": "daiki-pm408y.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "うどんは、ありませんよ！",
+      "pt": "«Udon wa, arimasen yo!» Udon não tem!"
+    },
+    {
+      "id": "daiki-1fgwfy6",
+      "file": "daiki-1fgwfy6.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「肉のほうがいいです」ですよ。",
+      "pt": "«\"Niku no hō ga ii desu\" desu yo.» Diga “carne é melhor”."
+    },
+    {
+      "id": "daiki-dt9swe",
+      "file": "daiki-dt9swe.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは肉が好きです。",
+      "pt": "«Watashi wa niku ga suki desu.» Eu gosto de carne."
+    },
+    {
+      "id": "daiki-48nku4",
+      "file": "daiki-48nku4.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃもいいですよ！",
+      "pt": "«Ocha mo ii desu yo!» Chá também é ótimo!"
+    },
+    {
+      "id": "daiki-4u6x5g",
+      "file": "daiki-4u6x5g.mp3",
+      "voice": "daiki",
+      "scene": "A1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！つぎはけんじさんです。",
+      "pt": "«Hai! Tsugi wa Kenji-san desu.» Certo! O próximo é o Kenji."
+    },
+    {
+      "id": "kenji-9d60z",
+      "file": "kenji-9d60z.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このパン、見てください。",
+      "pt": "«Kono pan, mite kudasai.» Olhe este pão, por favor."
+    },
+    {
+      "id": "kenji-vimp1w",
+      "file": "kenji-vimp1w.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "原材料は、卵と小麦です。",
+      "pt": "«Genzairyō wa, tamago to komugi desu.» Os ingredientes são ovo e trigo."
+    },
+    {
+      "id": "kenji-26bkxd",
+      "file": "kenji-26bkxd.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "食べられない物は、ありますか？",
+      "pt": "«Taberarenai mono wa, arimasu ka?» Há algo que você não pode comer?"
+    },
+    {
+      "id": "kenji-kx4vvh",
+      "file": "kenji-kx4vvh.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうたさんに、会いましたね。",
+      "pt": "«Sōta-san ni, aimashita ne.» Você encontrou o Sota, né?"
+    },
+    {
+      "id": "kenji-19on9aj",
+      "file": "kenji-19on9aj.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、魚じゃないです！",
+      "pt": "«Iie, sakana ja nai desu!» Não, não é peixe!"
+    },
+    {
+      "id": "kenji-1wpmiq0",
+      "file": "kenji-1wpmiq0.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "卵を使っていますか？",
+      "pt": "«Tamago o tsukatte imasu ka?» Usa ovo?"
+    },
+    {
+      "id": "kenji-18847ug",
+      "file": "kenji-18847ug.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このだんごは、小麦なしです。",
+      "pt": "«Kono dango wa, komugi nashi desu.» Este dango não leva trigo."
+    },
+    {
+      "id": "kenji-1ijqjox",
+      "file": "kenji-1ijqjox.mp3",
+      "voice": "kenji",
+      "scene": "A1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "卵なし！ユウキさんへどうぞ。",
+      "pt": "«Tamago nashi! Yūki-san e dōzo.» Sem ovo! Leve para o Yūki."
+    },
+    {
+      "id": "yuki-1wxtt9k",
+      "file": "yuki-1wxtt9k.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わあ、おいしそう！",
+      "pt": "«Wā, oishisō!» Uau, parece gostoso!"
+    },
+    {
+      "id": "yuki-bmez5n",
+      "file": "yuki-bmez5n.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしも、食べてみます。",
+      "pt": "«Watashi mo, tabete mimasu.» Eu também vou experimentar."
+    },
+    {
+      "id": "yuki-oule47",
+      "file": "yuki-oule47.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どうですか？おいしいですか？",
+      "pt": "«Dō desu ka? Oishii desu ka?» Como está? Está gostoso?"
+    },
+    {
+      "id": "yuki-1myoqs8",
+      "file": "yuki-1myoqs8.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんも、元気でしたね。",
+      "pt": "«Aoi-san mo, genki deshita ne.» A Aoi também estava bem, né?"
+    },
+    {
+      "id": "yuki-1m1852f",
+      "file": "yuki-1m1852f.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ？だんごは食べますよ！",
+      "pt": "«E? Dango wa tabemasu yo!» Hã? Dango se come!"
+    },
+    {
+      "id": "yuki-1q5arrb",
+      "file": "yuki-1q5arrb.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「甘くておいしいです」！",
+      "pt": "«\"Amakute oishii desu\"!» Diga “é doce e gostoso”!"
+    },
+    {
+      "id": "yuki-694f4b",
+      "file": "yuki-694f4b.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、辛くないです。甘いです！",
+      "pt": "«Iie, karakunai desu. Amai desu!» Não, não é apimentado. É doce!"
+    },
+    {
+      "id": "yuki-1j0mev3",
+      "file": "yuki-1j0mev3.mp3",
+      "voice": "yuki",
+      "scene": "A1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "よかった！また食べましょう！",
+      "pt": "«Yokatta! Mata tabemashō!» Que bom! Vamos comer de novo!"
+    },
+    {
+      "id": "sato-6jjo8t",
+      "file": "sato-6jjo8t.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！さとうです。",
+      "pt": "«Irasshaimase! Satō desu.» Bem-vindo! Sou o Sato."
+    },
+    {
+      "id": "sato-a9p63s",
+      "file": "sato-a9p63s.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、あおいさんの誕生日です。",
+      "pt": "«Kyō wa, Aoi-san no tanjōbi desu.» Hoje é o aniversário da Aoi."
+    },
+    {
+      "id": "sato-1ui74rj",
+      "file": "sato-1ui74rj.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "本が好きだと言っていました。",
+      "pt": "«Hon ga suki da to itte imashita.» Ela disse que gosta de livros."
+    },
+    {
+      "id": "sato-1r90axv",
+      "file": "sato-1r90axv.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お土産、何をあげますか？",
+      "pt": "«Omiyage, nani o agemasu ka?» De lembrança, o que você vai dar?"
+    },
+    {
+      "id": "sato-uyol7h",
+      "file": "sato-uyol7h.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんに会いましたね。",
+      "pt": "«Daiki-san ni aimashita ne.» Você encontrou o Daiki, né?"
+    },
+    {
+      "id": "sato-1h3ry89",
+      "file": "sato-1h3ry89.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ゲームはあまり好きじゃないですよ！",
+      "pt": "«Gēmu wa amari suki ja nai desu yo!» Ela não gosta muito de jogos!"
+    },
+    {
+      "id": "sato-dj2d8l",
+      "file": "sato-dj2d8l.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「本がいいと思います」ですよ。",
+      "pt": "«\"Hon ga ii to omoimasu\" desu yo.» Diga “acho que um livro é bom”."
+    },
+    {
+      "id": "sato-1or2twg",
+      "file": "sato-1or2twg.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "きれいな京都の本です。",
+      "pt": "«Kirei na Kyōto no hon desu.» É um livro bonito de Kyoto."
+    },
+    {
+      "id": "sato-mo2tmf",
+      "file": "sato-mo2tmf.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "好きだと言っていました。",
+      "pt": "«Suki da to itte imashita.» Ela disse que gosta."
+    },
+    {
+      "id": "sato-1lorl27",
+      "file": "sato-1lorl27.mp3",
+      "voice": "sato",
+      "scene": "A1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！つぎはそうたさんです。",
+      "pt": "«Ii desu ne! Tsugi wa Sōta-san desu.» Que bom! O próximo é o Sota."
+    },
+    {
+      "id": "sota-1vki2li",
+      "file": "sota-1vki2li.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！また会いましたね。",
+      "pt": "«Konnichiwa! Mata aimashita ne.» Olá! Nos encontramos de novo."
+    },
+    {
+      "id": "sota-1o5wwnn",
+      "file": "sota-1o5wwnn.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんがくれました。",
+      "pt": "«Haruto-san ga kuremashita.» O Haruto me deu isto."
+    },
+    {
+      "id": "sota-1eooakp",
+      "file": "sota-1eooakp.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたのめいしも、すてきですね。",
+      "pt": "«Anata no meishi mo, suteki desu ne.» Seu cartão de visita também é legal, né?"
+    },
+    {
+      "id": "sota-uhzc1b",
+      "file": "sota-uhzc1b.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんしゅうしましょう！",
+      "pt": "«Renshū shimashō!» Vamos praticar!"
+    },
+    {
+      "id": "sota-5pm17c",
+      "file": "sota-5pm17c.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんのめいしです。",
+      "pt": "«Haruto-san no meishi desu.» Este é o cartão do Haruto."
+    },
+    {
+      "id": "sota-g5qzli",
+      "file": "sota-g5qzli.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お土産も、ありますか？",
+      "pt": "«Omiyage mo, arimasu ka?» Tem uma lembrança também?"
+    },
+    {
+      "id": "sota-ovx036",
+      "file": "sota-ovx036.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "けんじさんに会いましたね。",
+      "pt": "«Kenji-san ni aimashita ne.» Você encontrou o Kenji, né?"
+    },
+    {
+      "id": "sota-bb66hx",
+      "file": "sota-bb66hx.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、いまは電車じゃないですよ！",
+      "pt": "«Haha, ima wa densha ja nai desu yo!» Haha, agora não estamos falando de trem!"
+    },
+    {
+      "id": "sota-iupu7b",
+      "file": "sota-iupu7b.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「これ、お土産です」ですよ。",
+      "pt": "«\"Kore, omiyage desu\" desu yo.» Diga “isto é uma lembrança”."
+    },
+    {
+      "id": "sota-t6710v",
+      "file": "sota-t6710v.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい。聞いてください。",
+      "pt": "«Hai. Kiite kudasai.» Sim, recebo. Experimente perguntar ao Haruto."
+    },
+    {
+      "id": "sota-bgn9ni",
+      "file": "sota-bgn9ni.mp3",
+      "voice": "sota",
+      "scene": "A1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ありがとう！つぎはあおいさんです。",
+      "pt": "«Arigatō! Tsugi wa Aoi-san desu.» Obrigado! A próxima é a Aoi."
+    },
+    {
+      "id": "aoi-172ww2h",
+      "file": "aoi-172ww2h.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、こんにちは！どうぞ！",
+      "pt": "«A, konnichiwa! Dōzo!» Ah, olá! Pode entrar/sentar!"
+    },
+    {
+      "id": "aoi-ltij4d",
+      "file": "aoi-ltij4d.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、わたしの誕生日です。",
+      "pt": "«Kyō wa, watashi no tanjōbi desu.» Hoje é o meu aniversário."
+    },
+    {
+      "id": "aoi-1y8xdvm",
+      "file": "aoi-1y8xdvm.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "きれいな本！お土産ですか？",
+      "pt": "«Kirei na hon! Omiyage desu ka?» Um livro bonito! É uma lembrança?"
+    },
+    {
+      "id": "aoi-1bm66il",
+      "file": "aoi-1bm66il.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "家でのあいさつをれんしゅうしましょう！",
+      "pt": "«Ie de no aisatsu o renshū shimashō!» Vamos praticar também o cumprimento de visita a uma casa!"
+    },
+    {
+      "id": "aoi-l1e1oe",
+      "file": "aoi-l1e1oe.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ユウキさんと会いましたね。",
+      "pt": "«Yūki-san to aimashita ne.» Você encontrou o Yūki, né?"
+    },
+    {
+      "id": "aoi-1ydyhgx",
+      "file": "aoi-1ydyhgx.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ、もう帰りますか？",
+      "pt": "«E, mō kaerimasu ka?» Ué, já vai embora?"
+    },
+    {
+      "id": "aoi-1qb7t4d",
+      "file": "aoi-1qb7t4d.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「おめでとうございます」！",
+      "pt": "«\"Omedetō gozaimasu\"!» Diga “parabéns”!"
+    },
+    {
+      "id": "aoi-1w5pva6",
+      "file": "aoi-1w5pva6.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！きれいですよ。",
+      "pt": "«Irasshai! Kirei desu yo.» Seja bem-vindo! É bonito mesmo."
+    },
+    {
+      "id": "aoi-1w73hlr",
+      "file": "aoi-1w73hlr.mp3",
+      "voice": "aoi",
+      "scene": "A1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わあ、ありがとう！うれしいです！",
+      "pt": "«Wā, arigatō! Ureshii desu!» Uau, obrigada! Estou muito feliz!"
+    },
+    {
+      "id": "ren-1bksri",
+      "file": "ren-1bksri.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！また来ましたね。",
+      "pt": "«Irasshai! Mata kimashita ne.» Bem-vindo! Voltou de novo."
+    },
+    {
+      "id": "ren-1ga6srf",
+      "file": "ren-1ga6srf.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、机の扇風機を使います。",
+      "pt": "«Kyō wa, tsukue no senpūki o tsukaimasu.» Hoje vamos usar o ventilador da mesa."
+    },
+    {
+      "id": "ren-1ptju2x",
+      "file": "ren-1ptju2x.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ？扇風機は動きますか？",
+      "pt": "«Are? Senpūki wa ugokimasu ka?» Ué? O ventilador funciona?"
+    },
+    {
+      "id": "ren-s1pj8b",
+      "file": "ren-s1pj8b.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どうしましたか？教えてください。",
+      "pt": "«Dō shimashita ka? Oshiete kudasai.» O que houve? Me conte, por favor."
+    },
+    {
+      "id": "ren-12mu62b",
+      "file": "ren-12mu62b.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さくらさんの店に行きましたね。",
+      "pt": "«Sakura-san no mise ni ikimashita ne.» Você foi à loja da Sakura, né?"
+    },
+    {
+      "id": "ren-ksrge9",
+      "file": "ren-ksrge9.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "電気を見てください。",
+      "pt": "«Denki o mite kudasai.» Veja a parte elétrica, por favor."
+    },
+    {
+      "id": "ren-wfq8co",
+      "file": "ren-wfq8co.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「扇風機が動かないんですが」ですよ。",
+      "pt": "«\"Senpūki ga ugokanai n desu ga\" desu yo.» Diga “o ventilador não está funcionando”."
+    },
+    {
+      "id": "ren-ey9tch",
+      "file": "ren-ey9tch.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！ここを押すと、動きますよ。",
+      "pt": "«Hai! Koko o osu to, ugokimasu yo.» Sim! Quando aperta aqui, funciona."
+    },
+    {
+      "id": "ren-1fdpr64",
+      "file": "ren-1fdpr64.mp3",
+      "voice": "ren",
+      "scene": "A1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "直りましたよ！そらさんへどうぞ。",
+      "pt": "«Naorimashita yo! Sora-san e dōzo.» Consertei! Leve ao Sora."
+    },
+    {
+      "id": "sora-igvliq",
+      "file": "sora-igvliq.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！扇風機、ありがとう！",
+      "pt": "«Konnichiwa! Senpūki, arigatō!» Olá! Obrigado pelo ventilador!"
+    },
+    {
+      "id": "sora-14eumwh",
+      "file": "sora-14eumwh.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の仕事、あと少しです。",
+      "pt": "«Otera no shigoto, ato sukoshi desu.» O trabalho do templo já está quase no fim."
+    },
+    {
+      "id": "sora-12dqr0n",
+      "file": "sora-12dqr0n.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、時間、大丈夫ですか？",
+      "pt": "«A, jikan, daijōbu desu ka?» Ah, você está tranquilo com o horário?"
+    },
+    {
+      "id": "sora-1v8hlxx",
+      "file": "sora-1v8hlxx.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "なおこさんに会いましたね。",
+      "pt": "«Naoko-san ni aimashita ne.» Você encontrou a Naoko, né?"
+    },
+    {
+      "id": "sora-1a7yl02",
+      "file": "sora-1a7yl02.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちょっと待ってください！",
+      "pt": "«Chotto matte kudasai!» Espere um pouco, por favor!"
+    },
+    {
+      "id": "sora-10apiv6",
+      "file": "sora-10apiv6.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「少し出てもいいですか」ですよ。",
+      "pt": "«\"Sukoshi dete mo ii desu ka\" desu yo.» Diga “posso sair um instante?”."
+    },
+    {
+      "id": "sora-cwbs0n",
+      "file": "sora-cwbs0n.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！すぐ終わりそうです。",
+      "pt": "«Hai! Sugu owarisō desu.» Sim! Parece que vai terminar já."
+    },
+    {
+      "id": "sora-egjr2g",
+      "file": "sora-egjr2g.mp3",
+      "voice": "sora",
+      "scene": "A1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ！やまださんへどうぞ。",
+      "pt": "«Ii desu yo! Yamada-san e dōzo.» Pode, sim! Vá falar com o Yamada-san."
+    },
+    {
+      "id": "yamada-1cq0i3b",
+      "file": "yamada-1cq0i3b.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは。おつかれさまです。",
+      "pt": "«Konnichiwa. Otsukaresama desu.» Olá. Bom trabalho."
+    },
+    {
+      "id": "yamada-cssja3",
+      "file": "yamada-cssja3.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の仕事、ありがとう。",
+      "pt": "«Otera no shigoto, arigatō.» Obrigado pelo trabalho no templo."
+    },
+    {
+      "id": "yamada-1hh1c62",
+      "file": "yamada-1hh1c62.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何か用事がありますか？",
+      "pt": "«Nanika yōji ga arimasu ka?» Você tem algum compromisso?"
+    },
+    {
+      "id": "yamada-6rgprr",
+      "file": "yamada-6rgprr.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "みかさんと話しましたね。",
+      "pt": "«Mika-san to hanashimashita ne.» Você conversou com a Mika, né?"
+    },
+    {
+      "id": "yamada-1rhcyo",
+      "file": "yamada-1rhcyo.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちょっと待ってください。用事ですか？",
+      "pt": "«Chotto matte kudasai. Yōji desu ka?» Espere um pouco. É um compromisso?"
+    },
+    {
+      "id": "yamada-1j8weia",
+      "file": "yamada-1j8weia.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "早く帰ってもいいでしょうか？",
+      "pt": "«Hayaku kaette mo ii deshō ka?» Posso sair mais cedo?"
+    },
+    {
+      "id": "yamada-92nosi",
+      "file": "yamada-92nosi.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、わたしが伝えますよ。",
+      "pt": "«Iie, watashi ga tsutaemasu yo.» Não, eu aviso."
+    },
+    {
+      "id": "yamada-xgyrsm",
+      "file": "yamada-xgyrsm.mp3",
+      "voice": "yamada",
+      "scene": "A1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ！気をつけて！",
+      "pt": "«Ii desu yo! Ki o tsukete!» Claro! Vá com cuidado!"
+    },
+    {
+      "id": "sakura-uf7b95",
+      "file": "sakura-uf7b95.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！さくらです。",
+      "pt": "«Konnichiwa! Sakura desu.» Olá! Sou a Sakura."
+    },
+    {
+      "id": "sakura-97qdtf",
+      "file": "sakura-97qdtf.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ？大丈夫ですか？",
+      "pt": "«Are? Daijōbu desu ka?» Ué? Você está bem?"
+    },
+    {
+      "id": "sakura-3gl93n",
+      "file": "sakura-3gl93n.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どうしましたか？ゆっくりどうぞ。",
+      "pt": "«Dō shimashita ka? Yukkuri dōzo.» O que houve? Pode falar devagar."
+    },
+    {
+      "id": "sakura-c8lzh3",
+      "file": "sakura-c8lzh3.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんさんの店に行きましたね。",
+      "pt": "«Ren-san no mise ni ikimashita ne.» Você foi à loja do Ren, né?"
+    },
+    {
+      "id": "sakura-81fn34",
+      "file": "sakura-81fn34.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ？大丈夫ですか？",
+      "pt": "«E? Daijōbu desu ka?» Hã? Você está bem?"
+    },
+    {
+      "id": "sakura-18zs73",
+      "file": "sakura-18zs73.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "頭が痛いです。熱があるんです。",
+      "pt": "«Atama ga itai desu. Netsu ga aru n desu.» Estou com dor de cabeça. Estou com febre."
+    },
+    {
+      "id": "sakura-w568f5",
+      "file": "sakura-w568f5.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、薬の店は近いですよ。",
+      "pt": "«Hai, kusuri no mise wa chikai desu yo.» Sim, a loja de remédios é perto."
+    },
+    {
+      "id": "sakura-1qwuufe",
+      "file": "sakura-1qwuufe.mp3",
+      "voice": "sakura",
+      "scene": "A1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大変ですね！なおこさんへどうぞ。",
+      "pt": "«Taihen desu ne! Naoko-san e dōzo.» Que chato! Vá falar com a Naoko."
+    },
+    {
+      "id": "naoko-wuboe9",
+      "file": "naoko-wuboe9.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！さくらさんから聞きました。",
+      "pt": "«Konnichiwa! Sakura-san kara kikimashita.» Olá! A Sakura me contou."
+    },
+    {
+      "id": "naoko-9km82g",
+      "file": "naoko-9km82g.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "薬のはこを見てください。",
+      "pt": "«Kusuri no hako o mite kudasai.» Olhe a caixa do remédio, por favor."
+    },
+    {
+      "id": "naoko-9rq348",
+      "file": "naoko-9rq348.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「食後 · 一日三回」です。",
+      "pt": "«\"Shokugo · ichinichi sankai\" desu.» Diz “após as refeições · três vezes ao dia”."
+    },
+    {
+      "id": "naoko-1h6i2v7",
+      "file": "naoko-1h6i2v7.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いつ薬を飲みますか？",
+      "pt": "«Itsu kusuri o nomimasu ka?» Quando você toma o remédio?"
+    },
+    {
+      "id": "naoko-1qsvgd9",
+      "file": "naoko-1qsvgd9.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そらさんに会いましたね。",
+      "pt": "«Sora-san ni aimashita ne.» Você encontrou o Sora, né?"
+    },
+    {
+      "id": "naoko-1sfn2lw",
+      "file": "naoko-1sfn2lw.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ！食後です！",
+      "pt": "«Chigaimasu yo! Shokugo desu!» Não é isso! É após as refeições!"
+    },
+    {
+      "id": "naoko-37ji5h",
+      "file": "naoko-37ji5h.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "食べたあと、一日三回ですよ。",
+      "pt": "«Tabeta ato, ichinichi sankai desu yo.» Depois de comer, três vezes ao dia."
+    },
+    {
+      "id": "naoko-n8iy2k",
+      "file": "naoko-n8iy2k.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！水で飲んでください。",
+      "pt": "«Hai! Mizu de nonde kudasai.» Sim! Tome com água."
+    },
+    {
+      "id": "naoko-13igl2v",
+      "file": "naoko-13igl2v.mp3",
+      "voice": "naoko",
+      "scene": "A1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！みかさんにも会ってください。",
+      "pt": "«Hai! Mika-san ni mo atte kudasai.» Certo! Fale com a Mika também."
+    },
+    {
+      "id": "mika-dzyjtk",
+      "file": "mika-dzyjtk.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！体は大丈夫？",
+      "pt": "«Konnichiwa! Karada wa daijōbu?» Olá! Como está o corpo?"
+    },
+    {
+      "id": "mika-1w2epvm",
+      "file": "mika-1w2epvm.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしも、よく歩きすぎます。",
+      "pt": "«Watashi mo, yoku arukisugimasu.» Eu também costumo andar demais."
+    },
+    {
+      "id": "mika-1tngxve",
+      "file": "mika-1tngxve.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "毎日、歩くようにしています。",
+      "pt": "«Mainichi, aruku yō ni shite imasu.» Procuro caminhar todo dia."
+    },
+    {
+      "id": "mika-1c5dxd7",
+      "file": "mika-1c5dxd7.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、何をしていますか？",
+      "pt": "«Anata wa, nani o shite imasu ka?» E você, o que faz?"
+    },
+    {
+      "id": "mika-yirk2",
+      "file": "mika-yirk2.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "やまださんから聞きましたよ。",
+      "pt": "«Yamada-san kara kikimashita yo.» O Yamada-san me contou."
+    },
+    {
+      "id": "mika-7j9ete",
+      "file": "mika-7j9ete.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ？それは体に悪いですよ！",
+      "pt": "«E? Sore wa karada ni warui desu yo!» Hã? Isso faz mal para o corpo!"
+    },
+    {
+      "id": "mika-1s0zmbk",
+      "file": "mika-1s0zmbk.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "早く寝るといいですよ！",
+      "pt": "«Hayaku neru to ii desu yo!» É bom dormir cedo!"
+    },
+    {
+      "id": "mika-8rm3m5",
+      "file": "mika-8rm3m5.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、ありがとう！休みますね。",
+      "pt": "«Haha, arigatō! Yasumimasu ne.» Haha, obrigada! Vou descansar."
+    },
+    {
+      "id": "mika-1aox1bv",
+      "file": "mika-1aox1bv.mp3",
+      "voice": "mika",
+      "scene": "A1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！元気でいましょう！",
+      "pt": "«Ii desu ne! Genki de imashō!» Que bom! Vamos ficar bem!"
+    },
+    {
       "id": "tanaka-me0yaz",
       "file": "tanaka-me0yaz.mp3",
       "voice": "tanaka",
@@ -9459,6 +10529,1096 @@
       "lang": "ja",
       "de": "いいですね！こんど、いっしょに温泉に行きましょう！",
       "pt": "Que legal! Vamos juntos à fonte termal da próxima vez!"
+    },
+    {
+      "id": "daiki-1yqu6r1",
+      "file": "daiki-1yqu6r1.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！また来てくれましたね。",
+      "pt": "Bem-vindo! Que bom que voltou."
+    },
+    {
+      "id": "daiki-1nmkdnf",
+      "file": "daiki-1nmkdnf.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、魚と肉とだんごがありますよ。",
+      "pt": "Hoje tem peixe, carne e dango."
+    },
+    {
+      "id": "daiki-1qqp5cn",
+      "file": "daiki-1qqp5cn.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "みんなのために、買って行きますか？",
+      "pt": "Vai comprar para levar para o pessoal?"
+    },
+    {
+      "id": "daiki-19zz3yj",
+      "file": "daiki-19zz3yj.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "魚と肉、どっちがいいですか？えらんでください。",
+      "pt": "Peixe ou carne, qual é melhor? Pode escolher."
+    },
+    {
+      "id": "daiki-1o90937",
+      "file": "daiki-1o90937.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さとうさんの店で、お土産を選びましたね。",
+      "pt": "Você escolheu uma lembrança na loja do Sato, né?"
+    },
+    {
+      "id": "daiki-1g8w29h",
+      "file": "daiki-1g8w29h.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すみません、うちにうどんはありませんよ。",
+      "pt": "Desculpe, aqui nós não temos udon."
+    },
+    {
+      "id": "daiki-8jy0x6",
+      "file": "daiki-8jy0x6.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「肉のほうがいいです」と言ってみましょう。",
+      "pt": "Experimente dizer: “Carne é melhor”."
+    },
+    {
+      "id": "daiki-1bbtk3o",
+      "file": "daiki-1bbtk3o.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは肉が好きですが、魚もおいしいですよ。",
+      "pt": "Eu gosto de carne, mas o peixe também é gostoso."
+    },
+    {
+      "id": "daiki-1svty59",
+      "file": "daiki-1svty59.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あついおちゃもいいですよ。",
+      "pt": "Um chá quente também cai muito bem."
+    },
+    {
+      "id": "daiki-18l5f5o",
+      "file": "daiki-18l5f5o.mp3",
+      "voice": "daiki",
+      "scene": "A2 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい！つぎはけんじさんの店へどうぞ。",
+      "pt": "Certo! Depois passe no konbini do Kenji."
+    },
+    {
+      "id": "kenji-1ipo2mk",
+      "file": "kenji-1ipo2mk.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！だいきさんから聞きましたよ。",
+      "pt": "Bem-vindo! O Daiki me contou."
+    },
+    {
+      "id": "kenji-zrx5wk",
+      "file": "kenji-zrx5wk.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このパンとだんご、どっちを持って行きますか？",
+      "pt": "Vai levar este pão ou o dango?"
+    },
+    {
+      "id": "kenji-bgsl8q",
+      "file": "kenji-bgsl8q.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "パンの原材料には、卵と小麦が入っていますよ。",
+      "pt": "Nos ingredientes do pão há ovo e trigo."
+    },
+    {
+      "id": "kenji-tyjjb6",
+      "file": "kenji-tyjjb6.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "友だちに、卵が食べられない人はいますか？",
+      "pt": "Entre seus amigos, há alguém que não pode comer ovo?"
+    },
+    {
+      "id": "kenji-tar4ci",
+      "file": "kenji-tar4ci.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そうたさんにお土産をあげましたね。",
+      "pt": "Você deu uma lembrança para o Sota, né?"
+    },
+    {
+      "id": "kenji-1l44m17",
+      "file": "kenji-1l44m17.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ちがいますよ、パンです！原材料を見てください。",
+      "pt": "Não é, é pão! Olhe a lista de ingredientes."
+    },
+    {
+      "id": "kenji-1t7eiex",
+      "file": "kenji-1t7eiex.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「卵を使っていますか」と聞いてみてください。",
+      "pt": "Tente perguntar: “Isto usa ovo?”."
+    },
+    {
+      "id": "kenji-ymhdhc",
+      "file": "kenji-ymhdhc.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このだんごはお米で、小麦は入っていませんよ。",
+      "pt": "Este dango é feito de arroz e não contém trigo."
+    },
+    {
+      "id": "kenji-1aq8kfk",
+      "file": "kenji-1aq8kfk.mp3",
+      "voice": "kenji",
+      "scene": "A2 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だんごは卵なしです。ユウキさんとどうぞ。",
+      "pt": "O dango não tem ovo. Coma com o Yūki."
+    },
+    {
+      "id": "yuki-1yu8mvq",
+      "file": "yuki-1yu8mvq.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！だんごを買って来たんですね。",
+      "pt": "Olá! Você trouxe dango, né?"
+    },
+    {
+      "id": "yuki-1l71ab6",
+      "file": "yuki-1l71ab6.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わあ、おいしそうなだんごですね！",
+      "pt": "Uau, que dango com cara de gostoso!"
+    },
+    {
+      "id": "yuki-ms50h5",
+      "file": "yuki-ms50h5.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃといっしょに、食べてみますね。",
+      "pt": "Vou experimentar junto com o chá."
+    },
+    {
+      "id": "yuki-1ppjjqy",
+      "file": "yuki-1ppjjqy.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたも食べてみてください。味はどうですか？",
+      "pt": "Experimente você também. Como está o sabor?"
+    },
+    {
+      "id": "yuki-m87u65",
+      "file": "yuki-m87u65.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんの誕生日、よかったですね。",
+      "pt": "Foi legal o aniversário da Aoi, né?"
+    },
+    {
+      "id": "yuki-d8g2n4",
+      "file": "yuki-d8g2n4.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、だんごは食べますよ！",
+      "pt": "Haha, dango a gente come!"
+    },
+    {
+      "id": "yuki-kp39nm",
+      "file": "yuki-kp39nm.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「甘くておいしいです」と言ってみましょう。",
+      "pt": "Experimente dizer: “É doce e gostoso”."
+    },
+    {
+      "id": "yuki-dlqofr",
+      "file": "yuki-dlqofr.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "辛くないですよ。とても甘くて、おちゃに合います。",
+      "pt": "Não é apimentado, não. É bem doce e combina com o chá."
+    },
+    {
+      "id": "yuki-qe924g",
+      "file": "yuki-qe924g.mp3",
+      "voice": "yuki",
+      "scene": "A2 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "よかった！たなかさんにも話しましょう。",
+      "pt": "Que bom! Vamos contar para a Tanaka-san também."
+    },
+    {
+      "id": "sato-oy1vo0",
+      "file": "sato-oy1vo0.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！今日はお土産ですか？",
+      "pt": "Bem-vindo! Hoje está procurando uma lembrança?"
+    },
+    {
+      "id": "sato-3eb4sz",
+      "file": "sato-3eb4sz.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、あおいさんの誕生日なんですよ。",
+      "pt": "Hoje é o aniversário da Aoi, sabia?"
+    },
+    {
+      "id": "sato-1dsf5ge",
+      "file": "sato-1dsf5ge.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "メイさんは、本が好きだと言っていましたよ。",
+      "pt": "A Mei disse que ela gosta de livros."
+    },
+    {
+      "id": "sato-1j2usn1",
+      "file": "sato-1j2usn1.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "何をあげますか？何がいいと思いますか？",
+      "pt": "O que você vai dar? O que acha bom?"
+    },
+    {
+      "id": "sato-q80sfp",
+      "file": "sato-q80sfp.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんの店で、食べ物を選びましたね。",
+      "pt": "Você escolheu comida na barraca do Daiki, né?"
+    },
+    {
+      "id": "sato-rcieio",
+      "file": "sato-rcieio.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんは、ゲームはあまり好きじゃないですよ。",
+      "pt": "A Aoi não gosta muito de jogos, lembra?"
+    },
+    {
+      "id": "sato-olbldq",
+      "file": "sato-olbldq.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「京都の本がいいと思います」と言ってみましょう。",
+      "pt": "Experimente dizer: “Acho que um livro de Kyoto é bom”."
+    },
+    {
+      "id": "sato-1d3do4f",
+      "file": "sato-1d3do4f.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "きれいな京都の本が好きだと言っていましたよ。",
+      "pt": "Ela disse que gosta de livros bonitos de Kyoto."
+    },
+    {
+      "id": "sato-1djkyzx",
+      "file": "sato-1djkyzx.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "3階にありますよ。",
+      "pt": "Fica no 3º andar."
+    },
+    {
+      "id": "sato-121yl36",
+      "file": "sato-121yl36.mp3",
+      "voice": "sato",
+      "scene": "A2 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですね！駅のそうたさんへどうぞ。",
+      "pt": "Que ótimo! Passe no Sota lá na estação também."
+    },
+    {
+      "id": "sota-1ed11vq",
+      "file": "sota-1ed11vq.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！さとうさんの店から来ましたね。",
+      "pt": "Olá! Você veio da loja do Sato, né?"
+    },
+    {
+      "id": "sota-8x56k2",
+      "file": "sota-8x56k2.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この木のしおり、はるとさんがくれたんです。",
+      "pt": "Este marcador de madeira, o Haruto que me deu."
+    },
+    {
+      "id": "sota-1qgfkl2",
+      "file": "sota-1qgfkl2.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたが持っているめいし、だれにもらったんですか？",
+      "pt": "Esse cartão de visita que você tem, de quem você recebeu?"
+    },
+    {
+      "id": "sota-xuvubb",
+      "file": "sota-xuvubb.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "めいしの話をれんしゅうしましょう。",
+      "pt": "Vamos praticar falar sobre cartões de visita."
+    },
+    {
+      "id": "sota-hutx2p",
+      "file": "sota-hutx2p.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんからめいしをもらったとします。",
+      "pt": "Imagine que recebeu um cartão do Haruto."
+    },
+    {
+      "id": "sota-prbowz",
+      "file": "sota-prbowz.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、わたしのぶんのお土産もあるんですか？",
+      "pt": "Ah, tem uma lembrancinha para mim também?"
+    },
+    {
+      "id": "sota-17aezjg",
+      "file": "sota-17aezjg.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "けんじさんの店で、だんごを選びましたね。",
+      "pt": "Você escolheu dango no konbini do Kenji, né?"
+    },
+    {
+      "id": "sota-lohlj9",
+      "file": "sota-lohlj9.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、今日はお土産の話ですよ！",
+      "pt": "Haha, hoje estamos falando de lembranças!"
+    },
+    {
+      "id": "sota-1ixzn13",
+      "file": "sota-1ixzn13.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「これ、お土産です」と言ってみましょう。",
+      "pt": "Experimente dizer: “Isto é uma lembrança”."
+    },
+    {
+      "id": "sota-16yvvhq",
+      "file": "sota-16yvvhq.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、友だちにもらいます。聞いてみてください。",
+      "pt": "Sim, recebo dos amigos. Experimente perguntar ao Haruto."
+    },
+    {
+      "id": "sota-st6qag",
+      "file": "sota-st6qag.mp3",
+      "voice": "sota",
+      "scene": "A2 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ありがとう！あおいさんがお寺の前で待っていますよ。",
+      "pt": "Obrigado! A Aoi está esperando na frente do templo."
+    },
+    {
+      "id": "aoi-ovpb15",
+      "file": "aoi-ovpb15.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、こんにちは！さとうさんとそうたさんから聞きましたよ。",
+      "pt": "Ah, olá! O Sato e o Sota me contaram."
+    },
+    {
+      "id": "aoi-r9fwjf",
+      "file": "aoi-r9fwjf.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日はわたしの誕生日で、お寺でゆっくりしています。",
+      "pt": "Hoje é meu aniversário e estou descansando no templo."
+    },
+    {
+      "id": "aoi-1qiu7vv",
+      "file": "aoi-1qiu7vv.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、そのきれいなふくろ、お土産ですか？",
+      "pt": "Ah, essa sacola bonita é uma lembrança?"
+    },
+    {
+      "id": "aoi-kjvkrt",
+      "file": "aoi-kjvkrt.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ここで家に来たときのあいさつも、れんしゅうしましょう。",
+      "pt": "Vamos praticar aqui também o cumprimento ao visitar uma casa."
+    },
+    {
+      "id": "aoi-od7u61",
+      "file": "aoi-od7u61.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ユウキさんとだんごを食べましたね。",
+      "pt": "Você comeu dango com o Yūki, né?"
+    },
+    {
+      "id": "aoi-16zlmgo",
+      "file": "aoi-16zlmgo.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ、せっかく来たのに、もう帰りますか？",
+      "pt": "Ué, você acabou de chegar e já vai embora?"
+    },
+    {
+      "id": "aoi-mosys",
+      "file": "aoi-mosys.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「おめでとうございます」と言ってみましょう。",
+      "pt": "Experimente dizer: “Parabéns!”."
+    },
+    {
+      "id": "aoi-vh0dln",
+      "file": "aoi-vh0dln.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！静かで、本を読むのにいい場所ですよ。",
+      "pt": "Seja bem-vindo! É tranquilo e um ótimo lugar para ler."
+    },
+    {
+      "id": "aoi-q37csm",
+      "file": "aoi-q37csm.mp3",
+      "voice": "aoi",
+      "scene": "A2 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わあ、京都の本ですね！ありがとう、とてもうれしいです！",
+      "pt": "Uau, é um livro de Kyoto! Obrigada, estou muito feliz!"
+    },
+    {
+      "id": "ren-10ld3jf",
+      "file": "ren-10ld3jf.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！また来てくれましたね。",
+      "pt": "Bem-vindo! Que bom que voltou."
+    },
+    {
+      "id": "ren-cgcv58",
+      "file": "ren-cgcv58.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、机の古い扇風機を使う予定です。",
+      "pt": "Hoje pretendemos usar o ventilador antigo da mesa."
+    },
+    {
+      "id": "ren-19nildf",
+      "file": "ren-19nildf.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ？さっき電気をつけたのに、調子が悪いですか？",
+      "pt": "Ué? Liguei a energia há pouco; está funcionando mal?"
+    },
+    {
+      "id": "ren-9qt2hj",
+      "file": "ren-9qt2hj.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どうしましたか？何か問題があれば、教えてください。",
+      "pt": "O que aconteceu? Se houver algum problema, me diga, por favor."
+    },
+    {
+      "id": "ren-f7bwrw",
+      "file": "ren-f7bwrw.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さくらさんの店で少し休んだと聞きましたよ。",
+      "pt": "Soube que você descansou um pouco no café da Sakura."
+    },
+    {
+      "id": "ren-1nt6nmc",
+      "file": "ren-1nt6nmc.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もういちど、扇風機を見てください。",
+      "pt": "Olhe mais uma vez o ventilador, por favor."
+    },
+    {
+      "id": "ren-wr6gog",
+      "file": "ren-wr6gog.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「これが動かないんですが」と言ってください。",
+      "pt": "Diga: “Isto não está funcionando”."
+    },
+    {
+      "id": "ren-o25hfs",
+      "file": "ren-o25hfs.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいですよ。このボタンを押すと、扇風機が動きます。",
+      "pt": "Claro. Quando você aperta este botão, o ventilador funciona."
+    },
+    {
+      "id": "ren-j8805y",
+      "file": "ren-j8805y.mp3",
+      "voice": "ren",
+      "scene": "A2 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すぐ直せました！そらさんへ持って行ってください。",
+      "pt": "Deu para consertar na hora! Leve até o Sora, por favor."
+    },
+    {
+      "id": "sora-1v8lno1",
+      "file": "sora-1v8lno1.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！れんさんの店から持って来てくれたんですね。",
+      "pt": "Olá! Você trouxe da loja do Ren, né?"
+    },
+    {
+      "id": "sora-1nyguse",
+      "file": "sora-1nyguse.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の机の準備は、すぐ終わりそうですよ。",
+      "pt": "O preparo da mesa do templo parece que vai terminar logo."
+    },
+    {
+      "id": "sora-15yunb8",
+      "file": "sora-15yunb8.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、このあと何か用事がありますか？",
+      "pt": "Ah, você tem algum compromisso depois daqui?"
+    },
+    {
+      "id": "sora-1ow4nc8",
+      "file": "sora-1ow4nc8.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さっき、なおこさんと薬の話をしていたんですね。",
+      "pt": "Há pouco você estava conversando sobre remédio com a Naoko, né?"
+    },
+    {
+      "id": "sora-1prt1y",
+      "file": "sora-1prt1y.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ、ちょっと待ってください！ちゃんと聞いてくださいね。",
+      "pt": "Ei, espere um pouco! Pergunte antes, por favor."
+    },
+    {
+      "id": "sora-184tixf",
+      "file": "sora-184tixf.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「少し出てもいいですか」と聞いてみてください。",
+      "pt": "Tente perguntar: “Posso sair um instante?”."
+    },
+    {
+      "id": "sora-1a30k1w",
+      "file": "sora-1a30k1w.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、あと5分で終わりそうですよ。",
+      "pt": "Sim, parece que vai terminar em 5 minutos."
+    },
+    {
+      "id": "sora-bfnskp",
+      "file": "sora-bfnskp.mp3",
+      "voice": "sora",
+      "scene": "A2 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もちろんです！お寺のやまださんにも伝えてくださいね。",
+      "pt": "Claro! Avise o Yamada-san no templo também, por favor."
+    },
+    {
+      "id": "yamada-iw762g",
+      "file": "yamada-iw762g.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは。そらさんから聞きましたよ。おつかれさまです。",
+      "pt": "Olá. O Sora me contou. Bom trabalho."
+    },
+    {
+      "id": "yamada-kyeva3",
+      "file": "yamada-kyeva3.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の準備を手伝ってくれて、ありがとうございます。",
+      "pt": "Muito obrigado por ajudar no preparo do templo."
+    },
+    {
+      "id": "yamada-1pnsoqd",
+      "file": "yamada-1pnsoqd.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、何か用事がありますか？",
+      "pt": "Você tem algum compromisso hoje?"
+    },
+    {
+      "id": "yamada-rc5k80",
+      "file": "yamada-rc5k80.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "友だちのみかさんと、健康の話をしたんですね。",
+      "pt": "Você conversou sobre saúde com a minha amiga Mika, né?"
+    },
+    {
+      "id": "yamada-1s6xf0g",
+      "file": "yamada-1s6xf0g.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おや、用事ですね。早く帰りますか？",
+      "pt": "Ora, é um compromisso, né? Vai voltar mais cedo?"
+    },
+    {
+      "id": "yamada-1573wxd",
+      "file": "yamada-1573wxd.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「早く帰ってもいいでしょうか」と聞いてくださいね。",
+      "pt": "Pergunte: “Posso sair mais cedo?”."
+    },
+    {
+      "id": "yamada-330d4p",
+      "file": "yamada-330d4p.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、大丈夫です。わたしから伝えておきますよ。",
+      "pt": "Não precisa, fique tranquilo. Eu mesmo aviso por você."
+    },
+    {
+      "id": "yamada-1v4jzax",
+      "file": "yamada-1v4jzax.mp3",
+      "voice": "yamada",
+      "scene": "A2 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もちろんいいですよ。気をつけて帰ってくださいね。",
+      "pt": "Claro que pode. Volte com cuidado."
+    },
+    {
+      "id": "sakura-be81gp",
+      "file": "sakura-be81gp.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！お寺の前のカフェへ、ようこそ。",
+      "pt": "Olá! Bem-vindo ao café em frente ao templo."
+    },
+    {
+      "id": "sakura-1pln0xp",
+      "file": "sakura-1pln0xp.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ？顔が少し赤いですよ。大丈夫ですか？",
+      "pt": "Ué? Seu rosto está um pouco vermelho. Você está bem?"
+    },
+    {
+      "id": "sakura-5lchw1",
+      "file": "sakura-5lchw1.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どうしましたか？熱がありますか？ゆっくり話してくださいね。",
+      "pt": "O que houve? Está com febre? Pode falar devagar, viu?"
+    },
+    {
+      "id": "sakura-t8x8tw",
+      "file": "sakura-t8x8tw.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんさんの店で、扇風機を直してもらったんですね。",
+      "pt": "Você pediu para o Ren consertar o ventilador na loja dele, né?"
+    },
+    {
+      "id": "sakura-1dmz882",
+      "file": "sakura-1dmz882.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ？無理はだめですよ！",
+      "pt": "Hã? Não pode forçar assim!"
+    },
+    {
+      "id": "sakura-18e3h3u",
+      "file": "sakura-18e3h3u.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「頭が痛いです。熱があるんです」と言ってくださいね。",
+      "pt": "Diga: “Estou com dor de cabeça. Estou com febre”."
+    },
+    {
+      "id": "sakura-9lj3m8",
+      "file": "sakura-9lj3m8.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ええ、駅の近くに病院も薬の店もありますよ。",
+      "pt": "Sim, perto da estação tem hospital e farmácia também."
+    },
+    {
+      "id": "sakura-2vb2n6",
+      "file": "sakura-2vb2n6.mp3",
+      "voice": "sakura",
+      "scene": "A2 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "大変ですね。なおこさんに薬を見てもらってください。",
+      "pt": "Puxa, que chato. Peça à Naoko para ver o remédio com você."
+    },
+    {
+      "id": "naoko-x3e4fj",
+      "file": "naoko-x3e4fj.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！さくらさんから聞いて、待っていましたよ。",
+      "pt": "Olá! A Sakura me contou e eu estava esperando por você."
+    },
+    {
+      "id": "naoko-rfdzx7",
+      "file": "naoko-rfdzx7.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この薬のはこに、飲み方が書いてありますよ。",
+      "pt": "Nesta caixa de remédio está escrito como tomar."
+    },
+    {
+      "id": "naoko-r3ipfm",
+      "file": "naoko-r3ipfm.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「食後 · 一日三回」です。ご飯を食べたあとですよ。",
+      "pt": "Diz “após as refeições · três vezes ao dia”. É depois de comer."
+    },
+    {
+      "id": "naoko-1mbv71u",
+      "file": "naoko-1mbv71u.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "寝る前にコーヒーは飲まないでください。いつですか？",
+      "pt": "Antes de dormir não tome café. Quando se toma?"
+    },
+    {
+      "id": "naoko-7fdsxk",
+      "file": "naoko-7fdsxk.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さっき、そらさんのお寺の準備を手伝っていたんですね。",
+      "pt": "Há pouco você estava ajudando o Sora no preparo do templo, né?"
+    },
+    {
+      "id": "naoko-1iw9hn4",
+      "file": "naoko-1iw9hn4.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、はこを見てください。「食後」ですよ！",
+      "pt": "Não, olhe a caixa. É “após as refeições”!"
+    },
+    {
+      "id": "naoko-1nj3vu",
+      "file": "naoko-1nj3vu.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ご飯を食べたあとで、一日三回飲んでくださいね。",
+      "pt": "Tome três vezes ao dia, depois das refeições, viu?"
+    },
+    {
+      "id": "naoko-2m7uws",
+      "file": "naoko-2m7uws.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、そうです。水で飲んで、早く寝てくださいね。",
+      "pt": "Isso mesmo. Tome com água e durma cedo, viu?"
+    },
+    {
+      "id": "naoko-1gmeclz",
+      "file": "naoko-1gmeclz.mp3",
+      "voice": "naoko",
+      "scene": "A2 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そのとおりです。お寺のみかさんとも話してみてください。",
+      "pt": "Isso mesmo. Converse com a Mika perto do templo também."
+    },
+    {
+      "id": "mika-11byyub",
+      "file": "mika-11byyub.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！なおこさんから聞きましたよ。体は大丈夫ですか？",
+      "pt": "Olá! A Naoko me contou. Você está melhor?"
+    },
+    {
+      "id": "mika-1y4ytde",
+      "file": "mika-1y4ytde.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしも旅行のとき、つい歩きすぎて疲れるんです。",
+      "pt": "Quando viajo, eu também acabo andando demais e me canso."
+    },
+    {
+      "id": "mika-wmjj17",
+      "file": "mika-wmjj17.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "早く起きたり、お寺の近くを歩いたりしています。",
+      "pt": "Eu acordo cedo e caminho perto do templo, entre outras coisas."
+    },
+    {
+      "id": "mika-1iowswu",
+      "file": "mika-1iowswu.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、元気でいるために何をしていますか？",
+      "pt": "O que você faz para manter a saúde?"
+    },
+    {
+      "id": "mika-rvdnkl",
+      "file": "mika-rvdnkl.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "やまださんが、今日は早く帰ったと言っていましたよ。",
+      "pt": "O Yamada-san disse que você voltou mais cedo hoje."
+    },
+    {
+      "id": "mika-yzwjqc",
+      "file": "mika-yzwjqc.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ、それは体に悪いですよ！休みましょう。",
+      "pt": "Nossa, isso faz mal para o corpo! Vamos descansar."
+    },
+    {
+      "id": "mika-tmzsbb",
+      "file": "mika-tmzsbb.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "早く寝るといいですよ。毎日歩くようにしています。",
+      "pt": "É bom dormir cedo. Eu procuro caminhar todo dia."
+    },
+    {
+      "id": "mika-comr0p",
+      "file": "mika-comr0p.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、ありがとう！本当に、今度温泉でゆっくり休みますね。",
+      "pt": "Haha, obrigada! Sério, da próxima vez vou descansar bem na fonte termal."
+    },
+    {
+      "id": "mika-1uhvsl1",
+      "file": "mika-1uhvsl1.mp3",
+      "voice": "mika",
+      "scene": "A2 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すごくいいですね！いっしょに元気でいましょうね。",
+      "pt": "Muito bom! Vamos cuidar da saúde juntos."
     },
     {
       "id": "haruto-mpww8x",
@@ -14019,6 +16179,1096 @@
       "lang": "ja",
       "de": "すてきですね！こんどは、いっしょに温泉とおちゃを楽しみましょう！",
       "pt": "Maravilha! Da próxima vez, vamos curtir juntos a fonte termal e o chá!"
+    },
+    {
+      "id": "daiki-p3wpov",
+      "file": "daiki-p3wpov.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！また来てくれたんですね、うれしいです。",
+      "pt": "Bem-vindo! Que bom que voltou de novo."
+    },
+    {
+      "id": "daiki-1bvww4m",
+      "file": "daiki-1bvww4m.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、焼いた魚と肉、それからだんごとおちゃを用意しています。",
+      "pt": "Hoje preparamos peixe grelhado, carne, dango e chá."
+    },
+    {
+      "id": "daiki-1d7mcgz",
+      "file": "daiki-1d7mcgz.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の近くのみんなのために、何か買って行きますか？",
+      "pt": "Vai comprar algo para levar para o pessoal perto do templo?"
+    },
+    {
+      "id": "daiki-11s4za8",
+      "file": "daiki-11s4za8.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "魚と肉なら、どっちがいいですか？おちゃやだんごもいいですよ。",
+      "pt": "Entre peixe e carne, qual você acha melhor? Chá e dango também são ótimos."
+    },
+    {
+      "id": "daiki-2cikd3",
+      "file": "daiki-2cikd3.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "さとうさんの店で、あおいさんのお土産を選んだと聞きましたよ。",
+      "pt": "Soube que você escolheu uma lembrança para a Aoi na loja do Sato."
+    },
+    {
+      "id": "daiki-avbsqj",
+      "file": "daiki-avbsqj.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すみません、うちはうどんがないんです。魚か肉かだんごです。",
+      "pt": "Desculpe, aqui não temos udon. É peixe, carne ou dango."
+    },
+    {
+      "id": "daiki-1ln0iop",
+      "file": "daiki-1ln0iop.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「魚より、肉のほうがいいです。買って行きます」と言ってみてください。",
+      "pt": "Tente dizer: “Prefiro carne a peixe. Vou comprar e levar”."
+    },
+    {
+      "id": "daiki-u3m607",
+      "file": "daiki-u3m607.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしは肉が好きですが、お寺の近くへ持って行くなら魚もだんごも人気ですよ。",
+      "pt": "Eu gosto de carne, mas para levar até perto do templo o peixe e o dango fazem sucesso."
+    },
+    {
+      "id": "daiki-1s92gyf",
+      "file": "daiki-1s92gyf.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おちゃもいっしょに持って行くと、みんな喜びますよ。",
+      "pt": "Se levar chá junto, todo mundo vai adorar."
+    },
+    {
+      "id": "daiki-1bp1tim",
+      "file": "daiki-1bp1tim.mp3",
+      "voice": "daiki",
+      "scene": "B1 daiki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、どうぞ！けんじさんの店で、だんごの材料も見てみてください。",
+      "pt": "Aqui está! Dê uma olhada nos ingredientes dos doces no konbini do Kenji também."
+    },
+    {
+      "id": "kenji-que4p7",
+      "file": "kenji-que4p7.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！だいきさんの店で、ごはんを買ったんですね。",
+      "pt": "Bem-vindo! Você comprou comida na barraca do Daiki, né?"
+    },
+    {
+      "id": "kenji-1jky2d3",
+      "file": "kenji-1jky2d3.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おやつに、このパンとだんごがあります。後ろの表示を見てください。",
+      "pt": "Para o lanche, temos este pão e dango. Olhe o rótulo atrás, por favor."
+    },
+    {
+      "id": "kenji-rpdh61",
+      "file": "kenji-rpdh61.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このパンの原材料を見ると、卵と小麦を使っていますよ。",
+      "pt": "Olhando os ingredientes deste pão, ele usa ovo e trigo."
+    },
+    {
+      "id": "kenji-sdtmbk",
+      "file": "kenji-sdtmbk.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "友だちの中に、卵や小麦が食べられない人はいませんか？聞いてくださいね。",
+      "pt": "Há alguém entre seus amigos que não pode comer ovo ou trigo? Pode perguntar."
+    },
+    {
+      "id": "kenji-1nw6meo",
+      "file": "kenji-1nw6meo.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "駅のそうたさんにお土産をあげたと聞きましたよ。喜んでいました。",
+      "pt": "Soube que você deu uma lembrança para o Sota na estação. Ele ficou bem feliz."
+    },
+    {
+      "id": "kenji-mkzwky",
+      "file": "kenji-mkzwky.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、魚じゃないですよ！原材料のところに、卵と小麦と書いてあります。",
+      "pt": "Haha, não é peixe! Na lista de ingredientes está escrito ovo e trigo."
+    },
+    {
+      "id": "kenji-1f910fz",
+      "file": "kenji-1f910fz.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「これは卵を使っていますか」と店員に聞いてください。",
+      "pt": "Pergunte ao atendente: “Isto usa ovo?”."
+    },
+    {
+      "id": "kenji-kqi9s",
+      "file": "kenji-kqi9s.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このだんごには小麦が入っていません。原材料を見てください。",
+      "pt": "Este dango não contém trigo. Confira a lista de ingredientes."
+    },
+    {
+      "id": "kenji-26wn38",
+      "file": "kenji-26wn38.mp3",
+      "voice": "kenji",
+      "scene": "B1 kenji_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このだんごは卵を使っていませんよ。ユウキさんと食べてみてください。",
+      "pt": "Este dango não usa ovo. Experimente comer com o Yūki."
+    },
+    {
+      "id": "yuki-69ykcb",
+      "file": "yuki-69ykcb.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！けんじさんの店で、だんごを買って来たんですね。",
+      "pt": "Olá! Você trouxe dango do konbini do Kenji, né?"
+    },
+    {
+      "id": "yuki-a97jlr",
+      "file": "yuki-a97jlr.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わあ、とてもおいしそうなだんごですね！見るだけでうれしいです。",
+      "pt": "Uau, que dango com aparência deliciosa! Só de olhar já fico feliz."
+    },
+    {
+      "id": "yuki-qv7kc4",
+      "file": "yuki-qv7kc4.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "たなかさんのおちゃといっしょに、ひとつ食べてみますね。大阪の友だちにも話します。",
+      "pt": "Vou experimentar um junto com o chá da Tanaka-san. Vou contar aos amigos em Osaka também."
+    },
+    {
+      "id": "yuki-l35m7a",
+      "file": "yuki-l35m7a.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたもぜひ食べてみてください。食べてみて、味はどうですか？",
+      "pt": "Experimente você também, por favor. Depois de provar, o que achou do sabor?"
+    },
+    {
+      "id": "yuki-s9yxkc",
+      "file": "yuki-s9yxkc.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の前で、あおいさんに誕生日おめでとうと言ったと聞きましたよ。すてきですね。",
+      "pt": "Soube que você deu parabéns de aniversário à Aoi em frente ao templo. Que legal!"
+    },
+    {
+      "id": "yuki-s3zm9y",
+      "file": "yuki-s3zm9y.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、おちゃは飲んで、だんごは食べるんですよ！食べてみてください。",
+      "pt": "Haha, chá se bebe e dango se come! Experimente comer."
+    },
+    {
+      "id": "yuki-b7otrs",
+      "file": "yuki-b7otrs.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「食べてみます。甘くておいしいです」と感想を言ってみましょう。",
+      "pt": "Experimente comentar: “Vou provar. É doce e gostoso”."
+    },
+    {
+      "id": "yuki-1yj0vc0",
+      "file": "yuki-1yj0vc0.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "全然辛くないですよ。やさしい甘さで、あついおちゃとよく合います。",
+      "pt": "Não é nada apimentado. Tem um doce suave que combina muito bem com chá quente."
+    },
+    {
+      "id": "yuki-oyeh93",
+      "file": "yuki-oyeh93.mp3",
+      "voice": "yuki",
+      "scene": "B1 yuki_aji",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "よかった！父と母にも、今日のだんごを話します。また食べましょう！",
+      "pt": "Que bom! Vou contar para meus pais sobre o dango de hoje. Vamos comer de novo!"
+    },
+    {
+      "id": "sato-gr0y1d",
+      "file": "sato-gr0y1d.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃいませ！今日はだれかへのお土産を探していますか？",
+      "pt": "Bem-vindo! Hoje está procurando um presente para alguém?"
+    },
+    {
+      "id": "sato-1nfjj56",
+      "file": "sato-1nfjj56.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日はお寺の前のあおいさんの誕生日なので、みんなでお祝いします。",
+      "pt": "Hoje é o aniversário da Aoi lá do templo, então vamos comemorar."
+    },
+    {
+      "id": "sato-1l0lsn0",
+      "file": "sato-1l0lsn0.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんは3階の京都の本が好きだと、メイさんが言っていましたよ。",
+      "pt": "A Mei disse que a Aoi gosta dos livros de Kyoto do 3º andar."
+    },
+    {
+      "id": "sato-zv1gvw",
+      "file": "sato-zv1gvw.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんに何をあげますか？3階の本がいいと思いますか？",
+      "pt": "O que você vai dar para a Aoi? Acha que um livro do 3º andar é uma boa?"
+    },
+    {
+      "id": "sato-jgymim",
+      "file": "sato-jgymim.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "だいきさんの店で、食べ物を選んだんですね。おいしそうです。",
+      "pt": "Você escolheu comida na barraca do Daiki, né? Parece ótimo."
+    },
+    {
+      "id": "sato-1p5rub0",
+      "file": "sato-1p5rub0.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんはゲームはあまり好きじゃないと、メイさんが言っていましたよ。",
+      "pt": "A Mei disse que a Aoi não gosta muito de jogos."
+    },
+    {
+      "id": "sato-16t99pu",
+      "file": "sato-16t99pu.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「3階の本がいいと思います。あおいさんにあげます」と言ってみてください。",
+      "pt": "Tente dizer: “Acho que o livro do 3º andar é bom. Vou dar para a Aoi”."
+    },
+    {
+      "id": "sato-y5mprz",
+      "file": "sato-y5mprz.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺のきれいな写真がある京都の本が好きだと言っていました。3階にあります。",
+      "pt": "Ela disse que gosta de livros de Kyoto com fotos bonitas de templos. Ficam no 3º andar."
+    },
+    {
+      "id": "sato-xewfuc",
+      "file": "sato-xewfuc.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あおいさんにもきっと合いますよ。",
+      "pt": "Com certeza combina com a Aoi também."
+    },
+    {
+      "id": "sato-19af0gz",
+      "file": "sato-19af0gz.mp3",
+      "voice": "sato",
+      "scene": "B1 sato_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すてきなお土産ですね！駅のそうたさんにも、ぜひ挨拶して行ってください。",
+      "pt": "Que bela lembrança! Passe também para cumprimentar o Sota lá na estação."
+    },
+    {
+      "id": "sota-rytthb",
+      "file": "sota-rytthb.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！さとうさんの店で、あおいさんのお土産を選んだんですね。",
+      "pt": "Olá! Você escolheu uma lembrança para a Aoi na loja do Sato, né?"
+    },
+    {
+      "id": "sota-1t5t9uf",
+      "file": "sota-1t5t9uf.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "このきれいな木のしおりは、はるとさんがこうぼうで作ってくれたんです。",
+      "pt": "Este belo marcador de madeira o Haruto fez e me deu lá na oficina."
+    },
+    {
+      "id": "sota-18ucs9l",
+      "file": "sota-18ucs9l.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたが大事に持っているそのめいしは、だれにもらったんですか？",
+      "pt": "Esse cartão de visita que você guarda com cuidado, de quem você recebeu?"
+    },
+    {
+      "id": "sota-g1xqcz",
+      "file": "sota-g1xqcz.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もらった物について話すれんしゅうをしましょう。",
+      "pt": "Vamos praticar falar de algo que recebemos."
+    },
+    {
+      "id": "sota-1j8itph",
+      "file": "sota-1j8itph.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はるとさんからめいしをもらったと考えて、れんしゅうしましょう。",
+      "pt": "Vamos praticar imaginando que você recebeu um cartão do Haruto."
+    },
+    {
+      "id": "sota-3o6qe9",
+      "file": "sota-3o6qe9.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、もしかして、わたしのぶんのお土産も買って来てくれたんですか？",
+      "pt": "Ah, por acaso você também trouxe uma lembrancinha para mim?"
+    },
+    {
+      "id": "sota-1xy43a6",
+      "file": "sota-1xy43a6.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "けんじさんの店で、原材料を見てだんごを選んだんですね。",
+      "pt": "Você conferiu os ingredientes no konbini do Kenji para escolher o dango, né?"
+    },
+    {
+      "id": "sota-nq1nhk",
+      "file": "sota-nq1nhk.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、電車の質問はもうばっちりですよ！今日はお土産やめいしの話です。",
+      "pt": "Haha, você já domina as perguntas de trem! Hoje o assunto é lembrança e cartão."
+    },
+    {
+      "id": "sota-a7ww2k",
+      "file": "sota-a7ww2k.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「これ、お土産です。はるとさんにもらったんです」と言ってみてください。",
+      "pt": "Tente dizer: “Isto é uma lembrança. Recebi do Haruto”."
+    },
+    {
+      "id": "sota-1m7xkhi",
+      "file": "sota-1m7xkhi.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ええ、友だちにお土産をもらいます。はるとさんにも聞いてみてください。",
+      "pt": "Sim, recebo lembranças dos amigos. Experimente perguntar ao Haruto também."
+    },
+    {
+      "id": "sota-zjc8iu",
+      "file": "sota-zjc8iu.mp3",
+      "voice": "sota",
+      "scene": "B1 sota_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ありがとうございます！お寺の前で、あおいさんが待っていますよ。ぜひ会って来てください。",
+      "pt": "Muito obrigado! A Aoi está esperando em frente ao templo. Vá encontrá-la!"
+    },
+    {
+      "id": "aoi-f6a42l",
+      "file": "aoi-f6a42l.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、こんにちは！お寺の庭で待っていましたよ。どうぞこちらへ。",
+      "pt": "Ah, olá! Estava esperando no jardim do templo. Por favor, venha cá."
+    },
+    {
+      "id": "aoi-ke9q9u",
+      "file": "aoi-ke9q9u.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日はわたしの誕生日なので、お寺の前の静かな庭で本を読んでいました。",
+      "pt": "Como hoje é meu aniversário, eu estava lendo no jardim silencioso em frente ao templo."
+    },
+    {
+      "id": "aoi-sngjgu",
+      "file": "aoi-sngjgu.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あ、そのきれいなふくろは、わたしへのお土産ですか？うれしいです。",
+      "pt": "Ah, essa sacola bonita é um presente para mim? Que alegria!"
+    },
+    {
+      "id": "aoi-1awc3lo",
+      "file": "aoi-1awc3lo.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "家に来たときのあいさつと、お祝いやお礼のあいさつを、ここでれんしゅうしましょう。",
+      "pt": "Vamos praticar aqui o cumprimento de visita, parabéns e agradecimentos."
+    },
+    {
+      "id": "aoi-5mk6c6",
+      "file": "aoi-5mk6c6.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ユウキさんとたなかさんの店のそばで、だんごを食べたと聞きましたよ。",
+      "pt": "Soube que você comeu dango com o Yūki perto da loja da Tanaka-san."
+    },
+    {
+      "id": "aoi-f7ga76",
+      "file": "aoi-f7ga76.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あら、せっかくお祝いしに来てくれたのに、まだ話していませんよ。",
+      "pt": "Ora, você veio justamente comemorar e ainda nem conversamos!"
+    },
+    {
+      "id": "aoi-1tvd21m",
+      "file": "aoi-1tvd21m.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「おめでとうございます。いろいろお世話になりました」と言ってみましょう。",
+      "pt": "Experimente dizer: “Parabéns! Muito obrigado por tudo”."
+    },
+    {
+      "id": "aoi-aenaiz",
+      "file": "aoi-aenaiz.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！お寺の前は静かで、誕生日をゆっくり過ごすのにぴったりなんですよ。",
+      "pt": "Seja bem-vindo! A frente do templo é silenciosa e perfeita para passar o aniversário com calma."
+    },
+    {
+      "id": "aoi-1rebmt2",
+      "file": "aoi-1rebmt2.mp3",
+      "voice": "aoi",
+      "scene": "B1 aoi_omiyage",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わあ、京都のきれいな本ですね！本当にありがとうございます。お寺の前で大切に読みますね。",
+      "pt": "Uau, que livro lindo de Kyoto! Muito obrigada mesmo. Vou lê-lo com carinho aqui em frente ao templo."
+    },
+    {
+      "id": "ren-fm66kk",
+      "file": "ren-fm66kk.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いらっしゃい！はるとさんのかんなを借りたあと、また来てくれたんですね。",
+      "pt": "Bem-vindo! Que bom que voltou depois de pegar emprestadas as plainas do Haruto."
+    },
+    {
+      "id": "ren-w04n7d",
+      "file": "ren-w04n7d.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "今日は、お寺の祭りのために机の古い扇風機を使う予定なんです。",
+      "pt": "Hoje pretendemos usar o ventilador antigo da mesa para o festival do templo."
+    },
+    {
+      "id": "ren-9hq4ud",
+      "file": "ren-9hq4ud.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ？さっき電気をつけたんですが、何か変な音がしていませんか？",
+      "pt": "Ué? Liguei a energia agora há pouco, mas não está fazendo um barulho estranho?"
+    },
+    {
+      "id": "ren-61j6ix",
+      "file": "ren-61j6ix.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どうしましたか？うまく動かないところがあれば、遠慮なく教えてくださいね。",
+      "pt": "O que aconteceu? Se algo não estiver funcionando bem, pode me avisar sem cerimônia."
+    },
+    {
+      "id": "ren-h4t4ue",
+      "file": "ren-h4t4ue.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の前のさくらさんの店で、少し休んだと聞きましたよ。体は大丈夫ですか？",
+      "pt": "Soube que você descansou um pouco no café da Sakura em frente ao templo. Está se sentindo bem?"
+    },
+    {
+      "id": "ren-fztm3g",
+      "file": "ren-fztm3g.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "扇風機のどこに問題があるか、もういちど見てください。",
+      "pt": "Veja mais uma vez onde está o problema no ventilador."
+    },
+    {
+      "id": "ren-1fkg19y",
+      "file": "ren-1fkg19y.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「扇風機が動かないんですが、使い方を教えてもらえませんか」と聞いてください。",
+      "pt": "Pergunte: “O ventilador não funciona; pode me ensinar como usar?”."
+    },
+    {
+      "id": "ren-teb5j4",
+      "file": "ren-teb5j4.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もちろんです。横のボタンを押すと、扇風機が動いて、小さい音がしますよ。",
+      "pt": "Com certeza. Quando você aperta o botão lateral, o ventilador funciona e faz um ruído baixo."
+    },
+    {
+      "id": "ren-l40np8",
+      "file": "ren-l40np8.mp3",
+      "voice": "ren",
+      "scene": "B1 ren_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ありがとう、すぐ直せました！お寺のそらさんが待っているので、持って行ってください。",
+      "pt": "Obrigado, consegui consertar logo! O Sora está esperando no templo, leve lá por favor."
+    },
+    {
+      "id": "sora-1oacf8i",
+      "file": "sora-1oacf8i.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！れんさんの店から直した扇風機を持って来てくれたんですね、助かります！",
+      "pt": "Olá! Você trouxe o ventilador consertado da loja do Ren, salvou a gente!"
+    },
+    {
+      "id": "sora-15ghals",
+      "file": "sora-15ghals.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "涼しくなりましたね。お寺の机の準備も、もうすぐ終わりそうですよ。",
+      "pt": "Ficou mais fresco. O preparo da mesa do templo também parece que vai terminar logo."
+    },
+    {
+      "id": "sora-1vryjnw",
+      "file": "sora-1vryjnw.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ところで、このあと何か用事や予定がありますか？急いでいますか？",
+      "pt": "Aliás, você tem algum compromisso ou plano depois daqui? Está com pressa?"
+    },
+    {
+      "id": "sora-1a5u89r",
+      "file": "sora-1a5u89r.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "なおこさんと薬の話をしていたと聞きましたよ。無理しないでくださいね。",
+      "pt": "Soube que você estava conversando sobre remédio com a Naoko. Não se esforce demais, viu?"
+    },
+    {
+      "id": "sora-1d543cn",
+      "file": "sora-1d543cn.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ、ちょっと待ってください！抜けるときは、ちゃんと聞いてくださいね。",
+      "pt": "Ei, espere um pouco! Quando precisar sair, pergunte antes, por favor."
+    },
+    {
+      "id": "sora-oqhfh1",
+      "file": "sora-oqhfh1.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「用事があるので、少し出てもいいですか」と聞いてみてください。",
+      "pt": "Tente perguntar: “Tenho um compromisso, posso sair um instante?”."
+    },
+    {
+      "id": "sora-o2nhwm",
+      "file": "sora-o2nhwm.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、あと5分くらいで全部終わりそうですよ。",
+      "pt": "Sim, parece que tudo vai terminar em uns 5 minutos."
+    },
+    {
+      "id": "sora-1k5tjib",
+      "file": "sora-1k5tjib.mp3",
+      "voice": "sora",
+      "scene": "B1 sora_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もちろんです！あとは僕がやっておくので、お寺のやまださんにも伝えておいてくださいね。",
+      "pt": "Claro! Eu cuido do resto, então avise o Yamada-san no templo também, por favor."
+    },
+    {
+      "id": "yamada-91ktt2",
+      "file": "yamada-91ktt2.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは。そらさんから、扇風機を運んでくれたと聞きましたよ。本当におつかれさまです。",
+      "pt": "Olá. O Sora me contou que você trouxe o ventilador. Muito obrigado pelo trabalho."
+    },
+    {
+      "id": "yamada-6gi92b",
+      "file": "yamada-6gi92b.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の準備を手伝ってくれて、本当にありがとうございます。とても助かりましたよ。",
+      "pt": "Muito obrigado mesmo por ajudar no preparo do templo. Ajudou demais."
+    },
+    {
+      "id": "yamada-15591i3",
+      "file": "yamada-15591i3.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "そらさんから少し聞いたんですが、今日はこのあと何か用事があるんですか？",
+      "pt": "Ouvi um pouco do Sora; você tem algum compromisso depois daqui hoje?"
+    },
+    {
+      "id": "yamada-8yy2ui",
+      "file": "yamada-8yy2ui.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "友だちのみかさんから聞きましたよ。毎日歩く話をして、楽しそうでしたね。",
+      "pt": "Minha amiga Mika me contou. Vocês conversaram sobre caminhar todo dia e pareceu bem legal."
+    },
+    {
+      "id": "yamada-dv5i1t",
+      "file": "yamada-dv5i1t.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "おや、大事な用事があるんですね。早く帰らなければなりませんか？",
+      "pt": "Ora, você tem um compromisso importante, né? Precisa voltar mais cedo?"
+    },
+    {
+      "id": "yamada-26wgvw",
+      "file": "yamada-26wgvw.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺の仕事では、「それで、早く帰ってもいいでしょうか」と丁寧に聞くとよいですよ。",
+      "pt": "No trabalho do templo, é bom perguntar com educação: “Por isso, posso sair mais cedo?”."
+    },
+    {
+      "id": "yamada-1sk1947",
+      "file": "yamada-1sk1947.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、心配しないでください。はるとさんにもれんさんにも、わたしから伝えておきますよ。",
+      "pt": "Não se preocupe. Eu mesmo aviso o Haruto e o Ren por você."
+    },
+    {
+      "id": "yamada-12gnjpp",
+      "file": "yamada-12gnjpp.mp3",
+      "voice": "yamada",
+      "scene": "B1 yamada_shigoto",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "もちろんいいですよ。よく手伝ってくれましたね。また今度ゆっくり来てください。",
+      "pt": "Claro que pode. Você ajudou muito. Volte com calma outro dia."
+    },
+    {
+      "id": "sakura-1t6y8sa",
+      "file": "sakura-1t6y8sa.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！お寺の前のカフェへ、ようこそ。ゆっくりしていってくださいね。",
+      "pt": "Olá! Bem-vindo ao café em frente ao templo. Fique à vontade e descanse."
+    },
+    {
+      "id": "sakura-1pqnoqx",
+      "file": "sakura-1pqnoqx.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あれ？なんだか顔が少し赤くて、疲れているように見えますよ。大丈夫ですか？",
+      "pt": "Ué? Seu rosto parece um pouco vermelho e você parece cansado. Está tudo bem?"
+    },
+    {
+      "id": "sakura-1q7arpq",
+      "file": "sakura-1q7arpq.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "どうしましたか？熱や痛みがありますか？あついおちゃもあるので、ゆっくり話してくださいね。",
+      "pt": "O que houve? Está com febre ou dor? Tenho chá quentinho também, então pode falar com calma."
+    },
+    {
+      "id": "sakura-ahk0nv",
+      "file": "sakura-ahk0nv.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "れんさんの店で、扇風機を直してもらったと聞きましたよ。がんばりましたね。",
+      "pt": "Soube que você pediu para o Ren consertar o ventilador na loja dele. Você se esforçou bastante, né?"
+    },
+    {
+      "id": "sakura-opw5w5",
+      "file": "sakura-opw5w5.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ、顔が赤いですよ。無理をしないでくださいね！",
+      "pt": "Hã, seu rosto está vermelho. Não force a barra, por favor!"
+    },
+    {
+      "id": "sakura-14zv9i6",
+      "file": "sakura-14zv9i6.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "具合が悪いときは、「頭が痛いです。少し熱があるんです」と正直に教えてくださいね。",
+      "pt": "Quando estiver mal, diga com sinceridade: “Estou com dor de cabeça. Estou com um pouco de febre”."
+    },
+    {
+      "id": "sakura-1xvs2e3",
+      "file": "sakura-1xvs2e3.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ええ、駅の近くに病院も薬局もあります。なおこさんは字を読むのが得意ですよ。",
+      "pt": "Sim, perto da estação tem hospital e farmácia. A Naoko sabe ler bem."
+    },
+    {
+      "id": "sakura-18pvf2l",
+      "file": "sakura-18pvf2l.mp3",
+      "voice": "sakura",
+      "scene": "B1 sakura_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "それは大変ですね。なおこさんと薬のはこの字を読んでみてください。",
+      "pt": "Puxa, que chato. Tente ler a caixa do remédio com a Naoko."
+    },
+    {
+      "id": "naoko-1o7e1my",
+      "file": "naoko-1o7e1my.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！さくらさんから、少し熱があると聞いて心配していたんですよ。",
+      "pt": "Olá! Fiquei preocupada quando a Sakura contou que você estava com um pouco de febre."
+    },
+    {
+      "id": "naoko-1khxeio",
+      "file": "naoko-1khxeio.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "この薬のはこの後ろに、とても大事な飲み方が書いてありますよ。いっしょに読みましょう。",
+      "pt": "Atrás desta caixa de remédio está escrito como tomar, é bem importante. Vamos ler juntos."
+    },
+    {
+      "id": "naoko-78oxrr",
+      "file": "naoko-78oxrr.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「食後 · 一日三回」とありますね。朝・昼・晩のご飯を食べたあとで、水で飲んでください。",
+      "pt": "Diz “após as refeições · três vezes ao dia”. Tome com água depois do café, almoço e jantar."
+    },
+    {
+      "id": "naoko-1r4u89t",
+      "file": "naoko-1r4u89t.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "それから、寝る前にコーヒーは飲まないでくださいね。さて、この薬はいつ、何回飲みますか？",
+      "pt": "Além disso, não tome café antes de dormir, viu? Então, quando e quantas vezes se toma este remédio?"
+    },
+    {
+      "id": "naoko-vs00ah",
+      "file": "naoko-vs00ah.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "お寺でそらさんを手伝っていたと聞きましたよ。今日は休んでくださいね。",
+      "pt": "Soube que você estava ajudando o Sora no templo. Hoje descanse bem, viu?"
+    },
+    {
+      "id": "naoko-1e0mb07",
+      "file": "naoko-1e0mb07.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "いいえ、はこをもういちど見てください。「食後 · 一日三回」とありますよ。",
+      "pt": "Não, olhe a caixa mais uma vez. Está escrito “após as refeições · três vezes ao dia”."
+    },
+    {
+      "id": "naoko-1k74auz",
+      "file": "naoko-1k74auz.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ご飯を食べたあとで、一日三回です。間違えないでくださいね。",
+      "pt": "É depois das refeições, três vezes ao dia. Não confunda, por favor."
+    },
+    {
+      "id": "naoko-2apaik",
+      "file": "naoko-2apaik.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はい、そのとおりです。薬は水で飲んで、夜はコーヒーをやめて早く寝るといいですよ。",
+      "pt": "Isso mesmo. Tome o remédio com água, evite café à noite e durma cedo."
+    },
+    {
+      "id": "naoko-kuhx7t",
+      "file": "naoko-kuhx7t.mp3",
+      "voice": "naoko",
+      "scene": "B1 naoko_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "ばっちりです！お寺のみかさんもよく歩くので、あとで話してみてください。",
+      "pt": "Perfeito! A Mika, no templo, também caminha bastante; converse com ela depois."
+    },
+    {
+      "id": "mika-q3xzvp",
+      "file": "mika-q3xzvp.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "こんにちは！なおこさんから薬の話を聞きましたよ。そのあと、体の具合は大丈夫ですか？",
+      "pt": "Olá! A Naoko me contou sobre o remédio. Depois disso, você está se sentindo melhor?"
+    },
+    {
+      "id": "mika-3vzsjn",
+      "file": "mika-3vzsjn.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "わたしも京都や温泉へ旅行すると、楽しくてつい歩きすぎてしまうんです。",
+      "pt": "Quando viajo por Kyoto ou para fontes termais, me empolgo e acabo andando demais."
+    },
+    {
+      "id": "mika-snzxeq",
+      "file": "mika-snzxeq.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "普段から早く起きたり、お寺の周りを歩いたりして、体に気をつけるようにしています。",
+      "pt": "No dia a dia costumo acordar cedo, caminhar em volta do templo e procurar cuidar do corpo."
+    },
+    {
+      "id": "mika-12flcno",
+      "file": "mika-12flcno.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "あなたは、旅行や毎日の生活で元気でいるために、どんなことをしていますか？",
+      "pt": "O que você procura fazer nas viagens e no dia a dia para se manter saudável?"
+    },
+    {
+      "id": "mika-1wzru6u",
+      "file": "mika-1wzru6u.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "やまださんから、用事で早く帰ったと聞きましたよ。休めてよかったです。",
+      "pt": "O Yamada-san me contou que você saiu mais cedo por um compromisso. Que bom que deu para descansar."
+    },
+    {
+      "id": "mika-w5ixcj",
+      "file": "mika-w5ixcj.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "えっ、それは体に悪いですよ！無理をしないで、ちゃんと休まないとだめです。",
+      "pt": "Nossa, isso faz mal para o corpo! Não exagere, precisa descansar direito."
+    },
+    {
+      "id": "mika-1cve6dd",
+      "file": "mika-1cve6dd.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "「早く寝るといいですよ」「毎日歩くようにしています」と健康の話をしましょう。",
+      "pt": "Vamos falar de saúde usando “é bom dormir cedo” e “procuro caminhar todo dia”."
+    },
+    {
+      "id": "mika-1lm8s2x",
+      "file": "mika-1lm8s2x.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "はは、ありがとう！いいアドバイスですね。今度の休みは、温泉とおちゃでゆっくりします。",
+      "pt": "Haha, obrigada! Ótimo conselho. Na próxima folga vou relaxar com fonte termal e chá."
+    },
+    {
+      "id": "mika-1kdz32s",
+      "file": "mika-1kdz32s.mp3",
+      "voice": "mika",
+      "scene": "B1 mika_genki",
+      "city": "kyoto",
+      "lang": "ja",
+      "de": "すてきな習慣ですね！やまださんにも話しますね。また元気でお寺を歩きましょう！",
+      "pt": "Que ótimo hábito! Vou contar para o Yamada-san também. Vamos caminhar pelo templo com saúde de novo!"
     }
   ]
 }

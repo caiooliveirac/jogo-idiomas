@@ -33,9 +33,10 @@ const semHamza = (t: string) => t.replace(/[أإآ]/gu, 'ا')
 const taH = (t: string) => t.replace(/ة/gu, 'ه')
 
 describe('#552 eixo 1 · escopo: o que existia ficou intacto', () => {
-  it('fichas dos 4 anteriores e unidades arz-a1-01..07 com o mesmo conteúdo de antes da #544', () => {
-    const h = createHash('sha256').update(JSON.stringify([AM_SAYYID, SALMA, NADIA, KARIM, UNIDADES_ARZ.slice(0, 7)])).digest('hex')
-    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual depois dela.
+  it('fichas dos 4 anteriores e unidades arz-a1-01..07 com o mesmo conteúdo de antes da #544 (exceto arz.lex.شاي em AM_SAYYID.oferece, #790)', () => {
+    const sayyidAntes = { ...AM_SAYYID, oferece: AM_SAYYID.oferece?.map(o => ({ ...o, exige: o.exige.filter(x => x !== 'arz.lex.شاي') })) }
+    const h = createHash('sha256').update(JSON.stringify([sayyidAntes, SALMA, NADIA, KARIM, UNIDADES_ARZ.slice(0, 7)])).digest('hex')
+    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual depois dela (e após #790, isolando só arz.lex.شاي).
     expect(h).toBe(HASH_ANTIGOS)
     expect(UNIDADES_ARZ.map(u => u.id)).toEqual([...Array(11)].map((_, i) => `arz-a1-${String(i + 1).padStart(2, '0')}`))
   })
@@ -215,7 +216,7 @@ describe('#552 eixo 4 · currículo arz: evidência sem falso positivo e percurs
   })
   it('matriz do árabe egípcio na versão do currículo', () => {
     const v = curriculoDe('arz')!.versao
-    expect(v).toBe('arz-2026.12.4')
+    expect(v).toBe('arz-2026.12.5')
     // Zonas (07/12/2026): a versão mora só em matriz-arz.md; o README deixou de repetir a versão de cada idioma.
     expect(readFileSync(new URL('../../../docs/curriculo/matriz-arz.md', import.meta.url), 'utf8')).toContain(`versão ${v}`)
   })

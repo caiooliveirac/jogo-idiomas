@@ -3,7 +3,7 @@
 // que falta em itens com id determinístico (cidade-eixo-alvo), que a fila do Mission abre uma única vez.
 // Bateu a meta → o item some → ninguém cria mais nada daquele eixo. Sem DOM, sem rede (T-06).
 import { casario } from './casario.ts'
-import { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
+import { CANONICAL_KNOWLEDGE, npcProfileFor } from './conhecimento.ts'
 import type { MapData } from './map.ts'
 import type { CityContent } from './types.ts'
 
@@ -51,7 +51,7 @@ export function medir(map: MapData, content: CityContent, fichasConversa = 0): M
   const enfeites = [...(map.enfeites ?? []).map(x => x.nome), ...barracas, ...map.props.filter(p => p.modelo).map(p => p.modelo!.nome)]
   const npcs = [...new Set(content.npcs.filter(n => n.modelo).map(n => n.id))]
   const fios = (content.fios ?? []).map(f => f.id)
-  const guia = npcs.filter(id => CANONICAL_KNOWLEDGE.npcs[id]?.city === content.id)
+  const guia = npcs.filter(id => npcProfileFor(CANONICAL_KNOWLEDGE, content.id, id) !== undefined)
   const desafios = (content.challenges ?? []).map(c => c.id)
   return {
     marcos: marcos.length, fachadas, kit: kit.length, ruas: ruas.length,

@@ -4,7 +4,7 @@
 import type { Hero, RpgEvent } from './rpg.ts'
 import { newHero, recordItemProvenance } from './rpg.ts'
 import type { MapData } from './map.ts'
-import { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
+import { CANONICAL_KNOWLEDGE, npcProfileFor } from './conhecimento.ts'
 import type { CityContent } from './types.ts'
 import type { DiaryEntry, DiaryStore } from './diario.ts'
 import { hasFlag, npcIsInteractive, resolveNpcNode } from './storylets.ts'
@@ -282,7 +282,7 @@ export function cityDensityMetrics(w: WorldDef): Record<string, CityDensityMetri
     const { content, map, country } = entry
     // Morador conduzido por atividade conta como útil e como opção aberta desde o começo (se a atividade oferece).
     const deAtividade = (n: CityContent['npcs'][number]) => atividadesDe(content).find(a => a.def.npcId === n.id)
-    const useful = (n: CityContent['npcs'][number]) => npcIsInteractive(content, n) || Boolean(deAtividade(n)) || CANONICAL_KNOWLEDGE.npcs[n.id]?.city === cityId
+    const useful = (n: CityContent['npcs'][number]) => npcIsInteractive(content, n) || Boolean(deAtividade(n)) || npcProfileFor(CANONICAL_KNOWLEDGE, cityId, n.id) !== undefined
     const npcsUteis = content.npcs.filter(useful).length
     const figurantes = content.npcs.filter(n => !useful(n)).length
     const locaisNomeados = countNamedPlaces(map)

@@ -35,10 +35,16 @@ const NOME = "شارع المعز · Shari' al-Muizz" // mesmo texto do rótulo 
 const ruas = cairoMapa.ruas!
 
 describe("Cairo · شارع المعز · Shari' al-Muizz no mapa", () => {
-  it('labels intactos: o rótulo solto da al-Muizz segue nos dados', () => {
+  it('labels intactos: o rótulo solto da al-Muizz e os 9 originais seguem nos dados', () => {
     expect(ruas.map(r => r.nome)).toEqual([NOME])
     expect(cairoMapa.labels.filter(l => l.text === NOME)).toHaveLength(1)
-    expect(cairoMapa.labels).toHaveLength(9)
+    expect(cairoMapa.labels.length).toBeGreaterThanOrEqual(9)
+    expect(cairoMapa.labels.slice(0, 9).map(l => l.text)).toEqual([
+      NOME, 'قهوة · ahwa do ʿAmm Sayyid', 'مجموعة قلاوون · Complexo de Qalawun',
+      'سبيل كتخدا · Sabil-Kuttab de Katkhuda', 'محطة مصر · estação',
+      'سوق الصاغة · Suq al-Sagha', 'حارة الدرب الأصفر · Harat al-Darb al-Asfar',
+      'خان الخليلي · Khan el-Khalili', 'ساحة الخان · Largo do Khan',
+    ])
   })
 
   it('mapa grande: a faixa desenhada, o nome escrito exatamente 1 vez e legível em 16 giros', () => {

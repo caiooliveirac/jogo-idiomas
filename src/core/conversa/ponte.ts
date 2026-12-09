@@ -69,9 +69,14 @@ export function aplicarErroDePratica(g: Game, o: { lang: string; termo: string; 
 
 /** Venda validada pelo motor: paga e entrega o item (com eventos de RPG para a interface). */
 export function aplicarVenda(g: Game, r: ResultadoTurno, npcNome: string) {
-  if (!r.venda) return
+  if (!r.venda) return false
   const s = g.state
+  // Uma resposta repetida pode ser a primeira que chegou ao aparelho. O recibo local,
+  // e não o marcador do servidor, diz se o bolso já foi alterado.
+  if (s.hero.vendasConversa?.includes(r.turno) || s.hero.money < r.venda.preco) return false
+  s.hero.vendasConversa = [...(s.hero.vendasConversa ?? []), r.turno].slice(-256)
   const ev = applyReward(s.hero, { money: -r.venda.preco, item: r.venda.item, provenance: { city: g.city.id, npc: npcNome, story: `Comprado de ${npcNome} pedindo na conversa.` } }, g.rpg)
   for (const e of ev) s.events.push({ ...e, t: s.t })
   s.memoryRevision++
+  return true
 }

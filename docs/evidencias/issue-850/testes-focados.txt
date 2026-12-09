@@ -1,0 +1,14 @@
+# Testes focados (após a correção do motor) — verificado em 09/12/2026
+$ npx vitest run src/core/conhecimento.test.ts src/core/conhecimento-partes.test.ts src/core/conhecimento-cidades.test.ts src/core/conhecimento-destaques.test.ts src/core/conhecimento-revisao.test.ts src/core/strasbourg-guia.test.ts src/core/dublin-conhecimento.test.ts
+ Test Files  7 passed (7)
+      Tests  145 passed (145) (inclui regressão: Joris responde em alemão em Freiburg e em francês em Strasbourg)
+
+$ npx vitest run src/core/mundo-integridade.test.ts src/core/conversa/ficha-derivada.test.ts src/core/conversa/strasbourg-revisao.test.ts src/core/validar-conteudo.test.ts
+ Test Files  4 passed (4)
+      Tests  103 passed (103)
+
+$ npm run metas -- strasbourg --eixo guia --minimo 10
+Strasbourg · Place de la Cathédrale · moradores no Guia (perfil de conhecimento): 10 / 10 ✓ bateu, pare aqui
+
+$ npm run metas -- freiburg (guia)
+moradores no Guia (perfil de conhecimento)  10 / 15  (sem regressão: Joris de Freiburg segue contado)

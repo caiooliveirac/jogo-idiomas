@@ -48,6 +48,10 @@ export interface Hero {
   items: Record<string, number>
   /** Procedência autobiográfica por item (cidade, NPC, história e nota). Opcional para retrocompatibilidade. */
   itemProvenance?: Record<string, ItemProvenance[]>
+  /** Recibos de turnos de compra já aplicados, inclusive após reconexão/save. */
+  vendasConversa?: string[]
+  /** Produto já pago na conversa, aguardando o passo pago da cena (por cidade/morador). */
+  trocasCena?: Record<string, string>
   collection: string[]
   friends: Record<string, number>
   city: string
@@ -138,6 +142,8 @@ export function normalizeHero(h: Partial<Hero> | undefined, city = 'freiburg'): 
     friends: countMap(h.friends),
     skills: stringIds(h.skills),
     collection: stringIds(h.collection),
+    ...(h.vendasConversa ? { vendasConversa: stringIds(h.vendasConversa).slice(-256) } : {}),
+    ...(h.trocasCena && typeof h.trocasCena === 'object' ? { trocasCena: Object.fromEntries(Object.entries(h.trocasCena).filter(([, v]) => typeof v === 'string')) } : {}),
     city: typeof h.city === 'string' && h.city.trim() ? h.city : city,
     ...(itemProvenance ? { itemProvenance } : {}),
     ...(elo ? { elo } : {}),
