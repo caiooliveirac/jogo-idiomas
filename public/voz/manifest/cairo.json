@@ -1261,6 +1261,476 @@
       "pt": "«Iṣ-ṣubḥ hadya w-gamīla. Bil-lēl bitibʾa zaḥma šuwayya.» De manhã é tranquila e bonita. À noite fica um pouco movimentada."
     },
     {
+      "id": "amira-vpjgus",
+      "file": "amira-vpjgus.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! عملت فانوس لجامع قلاوون.",
+      "pt": "«Ahlan ya ḥabībi! ʿAmalt fānūs li-gāmiʿ ʾAlāwūn.» Olá, meu querido! Fiz uma lanterna para a mesquita do Complexo de Qalawun."
+    },
+    {
+      "id": "amira-1dvoswy",
+      "file": "amira-1dvoswy.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وعندي فانوس صغير ليك. بميتين جنيه!",
+      "pt": "«W-ʿandi fānūs ṣuġayyar līk. Bi-mitēn ginēh!» E tenho uma lanterna pequena para você. Por duzentas libras!"
+    },
+    {
+      "id": "amira-181peex",
+      "file": "amira-181peex.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إن هدى لقت شنطة على الدكة!",
+      "pt": "«Simiʿt inn Hoda laʾit šanṭa ʿala d-dikka!» Ouvi que a Hoda achou uma bolsa no banco!"
+    },
+    {
+      "id": "amira-5beajk",
+      "file": "amira-5beajk.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! هنا بالجنيه، مش بالدولار.",
+      "pt": "«Laʾ ya ḥabībi! Hina bil-ginēh, miš bid-dolār.» Não, meu querido! Aqui é em libras, não em dólares."
+    },
+    {
+      "id": "amira-1cccek1",
+      "file": "amira-1cccek1.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: غالي أوي! آخر كلام مية جنيه.",
+      "pt": "«ʾŪl: ġāli ʾawi! Āxir kalām mīt ginēh.» Diga: caro demais! Preço final cem libras."
+    },
+    {
+      "id": "amira-im7c4a",
+      "file": "amira-im7c4a.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر يا حبيبي! خلاص، مية جنيه. شكرا!",
+      "pt": "«Šāṭir ya ḥabībi! Xalāṣ, mīt ginēh. Šukran!» Esperto, meu querido! Fechado, cem libras. Obrigada!"
+    },
+    {
+      "id": "amira-1vic2cw",
+      "file": "amira-1vic2cw.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل هدى عند الكشري عن جامع قلاوون!",
+      "pt": "«Isʾal Hoda ʿand il-kušari ʿan gāmiʿ ʾAlāwūn!» Pergunte à Hoda perto do kushari sobre a mesquita do Complexo de Qalawun!"
+    },
+    {
+      "id": "amira-19mt14t",
+      "file": "amira-19mt14t.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه! لجامع قلاوون في شارع المعز.",
+      "pt": "«Aywa! Li-gāmiʿ ʾAlāwūn fi šāriʿ il-muʿizz.» Sim! Para a mesquita do Complexo de Qalawun na rua al-Muizz."
+    },
+    {
+      "id": "hoda-ous98y",
+      "file": "hoda-ous98y.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أميرة بعتتك عشان الفانوس؟",
+      "pt": "«Ahlan ya ḥabībi! Amīra baʿatitak ʿašān il-fānūs?» Olá, meu querido! A Amira te mandou por causa da lanterna?"
+    },
+    {
+      "id": "hoda-5h3bek",
+      "file": "hoda-5h3bek.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف مكان جامع قلاوون؟ اسألني!",
+      "pt": "«ʿĀyiz tiʿraf makān gāmiʿ ʾAlāwūn? Isʾalni!» Quer saber o lugar da mesquita do Complexo de Qalawun? Pergunte-me!"
+    },
+    {
+      "id": "hoda-gz5b0w",
+      "file": "hoda-gz5b0w.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا تاني على الشنطة اللي على الدكة!",
+      "pt": "«Šukran tāni ʿala š-šanṭa illi ʿala d-dikka!» Obrigada de novo pela bolsa que estava no banco!"
+    },
+    {
+      "id": "hoda-1hnl04q",
+      "file": "hoda-1hnl04q.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! المحطة ورا في آخر الشارع.",
+      "pt": "«Laʾ ya ḥabībi! Il-maḥaṭṭa wara fi āxir iš-šāriʿ.» Não, meu querido! A estação fica lá atrás, no fim da rua."
+    },
+    {
+      "id": "hoda-1kueupw",
+      "file": "hoda-1kueupw.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اسأل: الجامع فين؟ جنب القهوة؟",
+      "pt": "«Isʾal: il-gāmiʿ fēn? Gamb il-ʾahwa?» Pergunte: onde fica a mesquita? Perto da ahwa?"
+    },
+    {
+      "id": "hoda-leabrl",
+      "file": "hoda-leabrl.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الجامع بعد القهوة، على الناحية التانية.",
+      "pt": "«Il-gāmiʿ baʿd il-ʾahwa, ʿala n-nāḥya t-tānya.» A mesquita fica depois da ahwa, do outro lado."
+    },
+    {
+      "id": "hoda-d3a5fg",
+      "file": "hoda-d3a5fg.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "روح لعمر في سوق الصاغة! هو حيوصل الفانوس.",
+      "pt": "«Rūḥ li-ʿOmar fi sūʾ iṣ-ṣāġa! Huwwa ḥaywaṣṣal il-fānūs.» Vá falar com o Omar no Suq al-Sagha! Ele vai levar a lanterna."
+    },
+    {
+      "id": "hoda-1eypjpe",
+      "file": "hoda-1eypjpe.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، قديم أوي وجميل! قلب شارع المعز.",
+      "pt": "«Aywa, ʾadīm ʾawi w-gamīl! ʾAlb šāriʿ il-muʿizz.» Sim, muito antiga e bonita! O coração da rua al-Muizz."
+    },
+    {
+      "id": "omar-6vg3bp",
+      "file": "omar-6vg3bp.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! هدى قالت لي على الفانوس.",
+      "pt": "«Ahlan ya bāša! Hoda ʾālit li ʿala l-fānūs.» Olá, chefe! A Hoda me contou sobre a lanterna."
+    },
+    {
+      "id": "omar-1gbps9n",
+      "file": "omar-1gbps9n.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "التاكسي جاهز. حنروح فين؟",
+      "pt": "«It-taksi gāhiz. Ḥanrūḥ fēn?» O táxi está pronto. Para onde vamos?"
+    },
+    {
+      "id": "omar-1fyg456",
+      "file": "omar-1fyg456.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة قالت لي الشنطة في الأوضة. تمام!",
+      "pt": "«Amīra ʾālit li š-šanṭa fi l-ʾōḍa. Tamām!» A Amira me disse que a bolsa está na sala. Ótimo!"
+    },
+    {
+      "id": "omar-bhqksp",
+      "file": "omar-bhqksp.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مع السلامة وإنت لسه جاي يا باشا؟",
+      "pt": "«Maʿa s-salāma w-inta lissa gayy ya bāša?» Tchau e você acabou de chegar, chefe?"
+    },
+    {
+      "id": "omar-1hohgnn",
+      "file": "omar-1hohgnn.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: السلام عليكم! عايز أروح الجامع.",
+      "pt": "«ʾŪl: is-salāmu ʿalēku! ʿĀyiz arūḥ il-gāmiʿ.» Diga: a paz esteja com vocês! Quero ir à mesquita."
+    },
+    {
+      "id": "omar-1w1wcvv",
+      "file": "omar-1w1wcvv.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وعليكم السلام! حاضر، حروح معاك للجامع.",
+      "pt": "«W-ʿalēku s-salām! Ḥāḍir, ḥarūḥ maʿāk lil-gāmiʿ.» E a paz esteja com você! Pois não, vou com você até a mesquita."
+    },
+    {
+      "id": "omar-6ntocn",
+      "file": "omar-6ntocn.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الفانوس حينور الشارع! مع السلامة!",
+      "pt": "«Il-fānūs ḥaynawwar iš-šāriʿ! Maʿa s-salāma!» A lanterna vai iluminar a rua! Vá em paz!"
+    },
+    {
+      "id": "omar-91xjpc",
+      "file": "omar-91xjpc.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ببلاش يا باشا! أميرة وهدى جيراني.",
+      "pt": "«Bibalāš ya bāša! Amīra w-Hoda gīrāni.» De graça, chefe! A Amira e a Hoda são minhas vizinhas."
+    },
+    {
+      "id": "hoda-1qyo4xy",
+      "file": "hoda-1qyo4xy.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! زبون نسي شنطة هنا.",
+      "pt": "«Ahlan ya ḥabībi! Zibūn nisi šanṭa hina.» Olá, meu querido! Um cliente esqueceu uma bolsa aqui."
+    },
+    {
+      "id": "hoda-1mj7kyf",
+      "file": "hoda-1mj7kyf.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إنت شايف الشنطة فين؟",
+      "pt": "«Inta šāyif iš-šanṭa fēn?» Onde você está vendo a bolsa?"
+    },
+    {
+      "id": "hoda-bzpca",
+      "file": "hoda-bzpca.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "فانوس أميرة للجامع جميل أوي!",
+      "pt": "«Fānūs Amīra lil-gāmiʿ gamīl ʾawi!» A lanterna da Amira para a mesquita é muito bonita!"
+    },
+    {
+      "id": "hoda-1of71de",
+      "file": "hoda-1of71de.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! البنك للفلوس. اللي هنا دكة!",
+      "pt": "«Laʾ ya ḥabībi! Il-bank lil-fulūs. Illi hina dikka!» Não, meu querido! Banco é para dinheiro. O daqui é um banco de madeira!"
+    },
+    {
+      "id": "hoda-lce0zb",
+      "file": "hoda-lce0zb.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: الشنطة على الدكة، جنب الكشري.",
+      "pt": "«ʾŪl: iš-šanṭa ʿala d-dikka, gamb il-kušari.» Diga: a bolsa está no banco, ao lado do kushari."
+    },
+    {
+      "id": "hoda-1kpqmh2",
+      "file": "hoda-1kpqmh2.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، هي دي! شكرا يا حبيبي!",
+      "pt": "«Aywa, hiyya di! Šukran ya ḥabībi!» Sim, é essa! Obrigada, meu querido!"
+    },
+    {
+      "id": "hoda-159349i",
+      "file": "hoda-159349i.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الزبون راح لعمر في سوق الصاغة. خد الشنطة لعمر!",
+      "pt": "«Iz-zibūn rāḥ li-ʿOmar fi sūʾ iṣ-ṣāġa. Xud iš-šanṭa li-ʿOmar!» O cliente foi falar com o Omar no Suq al-Sagha. Leve a bolsa ao Omar!"
+    },
+    {
+      "id": "hoda-w2y3a4",
+      "file": "hoda-w2y3a4.mp3",
+      "voice": "hoda",
+      "scene": "A1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعة زبون كل كشري هنا. رايح المحطة مع عمر.",
+      "pt": "«Bitāʿit zibūn kal kušari hina. Rāyiḥ il-maḥaṭṭa maʿa ʿOmar.» É de um cliente que comeu kushari aqui. Ele está indo para a estação com o Omar."
+    },
+    {
+      "id": "omar-q5gpcb",
+      "file": "omar-q5gpcb.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! إزيك؟ إيه في إيدك؟",
+      "pt": "«Ahlan ya bāša! Izzayyak? ʾĒ fi īdak?» Olá, chefe! Tudo bem? O que há na sua mão?"
+    },
+    {
+      "id": "omar-f8jgng",
+      "file": "omar-f8jgng.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة عملت فانوس لجامع قلاوون!",
+      "pt": "«Amīra ʿamalit fānūs li-gāmiʿ ʾAlāwūn!» A Amira fez uma lanterna para a mesquita do Complexo de Qalawun!"
+    },
+    {
+      "id": "omar-1q70qdf",
+      "file": "omar-1q70qdf.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إنت لسه جاي يا باشا! ودي شنطة، مش تذكرة.",
+      "pt": "«Inta lissa gayy ya bāša! W-di šanṭa, miš tazkara.» Você acabou de chegar, chefe! E isso é uma bolsa, não uma passagem."
+    },
+    {
+      "id": "omar-1v9dkk",
+      "file": "omar-1v9dkk.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: صباح الخير! عندي الشنطة من على الدكة.",
+      "pt": "«ʾŪl: ṣabāḥ il-xēr! ʿAndi š-šanṭa min ʿala d-dikka.» Diga: bom dia! Estou com a bolsa lá do banco."
+    },
+    {
+      "id": "omar-1p6epqg",
+      "file": "omar-1p6epqg.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور! صاحبها ركب القطر. بس هو صاحب أميرة!",
+      "pt": "«Ṣabāḥ in-nūr! Ṣāḥibha rikib il-ʾaṭr. Bass huwwa ṣāḥib Amīra!» Bom dia! O dono pegou o trem. Mas ele é amigo da Amira!"
+    },
+    {
+      "id": "omar-1t5epok",
+      "file": "omar-1t5epok.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "هي كل يوم بتفتح بدري. سيب الشنطة عند أميرة!",
+      "pt": "«Hiyya kull yōm bitiftaḥ badri. Sīb iš-šanṭa ʿand Amīra!» Ela abre cedo todo dia. Deixe a bolsa com a Amira!"
+    },
+    {
+      "id": "omar-1bdy20c",
+      "file": "omar-1bdy20c.mp3",
+      "voice": "omar",
+      "scene": "A1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ركب القطر من محطة مصر. حيرجع بكرة!",
+      "pt": "«Rikib il-ʾaṭr min maḥaṭṭit maṣr. Ḥayirgaʿ bukra!» Pegou o trem na estação Masr. Ele vai voltar amanhã!"
+    },
+    {
+      "id": "amira-1rmog59",
+      "file": "amira-1rmog59.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! نورت الأوضة. دي شنطة صاحبي!",
+      "pt": "«Itfaḍḍal ya ḥabībi! Nawwart il-ʾōḍa. Di šanṭit ṣaḥbi!» Entre, meu querido! Que bom que você veio. Essa é a bolsa do meu amigo!"
+    },
+    {
+      "id": "amira-izqw9s",
+      "file": "amira-izqw9s.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آسفة على التعب! نحط الشنطة فين؟",
+      "pt": "«Āsfa ʿala t-taʿab! Niḥuṭṭ iš-šanṭa fēn?» Desculpe pelo trabalho! Onde colocamos a bolsa?"
+    },
+    {
+      "id": "amira-sd08hv",
+      "file": "amira-sd08hv.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عمر وصل الفانوس للجامع! شكرا يا حبيبي!",
+      "pt": "«ʿOmar waṣṣal il-fānūs lil-gāmiʿ! Šukran ya ḥabībi!» O Omar levou a lanterna para a mesquita! Obrigada, meu querido!"
+    },
+    {
+      "id": "amira-1t8hier",
+      "file": "amira-1t8hier.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! مش في الشارع. جوه في الأوضة!",
+      "pt": "«Laʾ ya ḥabībi! Miš fi š-šāriʿ. Guwwa fi l-ʾōḍa!» Não, meu querido! Na rua não. Lá dentro na sala!"
+    },
+    {
+      "id": "amira-mm2qho",
+      "file": "amira-mm2qho.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "قول: مفيش مشكلة! الشنطة على الترابيزة في الأوضة.",
+      "pt": "«ʾŪl: mafīš muškila! Iš-šanṭa ʿala t-tarabēza fi l-ʾōḍa.» Diga: sem problema! A bolsa está na mesa, na sala."
+    },
+    {
+      "id": "amira-1w7ecbg",
+      "file": "amira-1w7ecbg.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا يا حبيبي! أنا مبسوطة أوي. الشنطة في أمان!",
+      "pt": "«Šukran ya ḥabībi! Ana mabsūṭa ʾawi. Iš-šanṭa fi ʾamān!» Obrigada, meu querido! Estou muito feliz. A bolsa está segura!"
+    },
+    {
+      "id": "amira-1xx5b25",
+      "file": "amira-1xx5b25.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نورت ساحة الخان! مع السلامة!",
+      "pt": "«Nawwart sāḥit il-xān! Maʿa s-salāma!» Que bom que você veio ao Largo do Khan! Vá em paz!"
+    },
+    {
+      "id": "amira-17cyq87",
+      "file": "amira-17cyq87.mp3",
+      "voice": "amira",
+      "scene": "A1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بكرة الصبح بدري. حيفرح أوي!",
+      "pt": "«Bukra ṣ-ṣubḥ badri. Ḥayifraḥ ʾawi!» Amanhã de manhã cedo. Ele vai ficar muito feliz!"
+    },
+    {
       "id": "sayyid-ajw9dt",
       "file": "sayyid-ajw9dt.mp3",
       "voice": "sayyid",
@@ -2391,6 +2861,416 @@
       "pt": "De manhã o Largo do Khan é tranquilo e muito bonito. À noite fica um pouco movimentado com gente."
     },
     {
+      "id": "amira-o1j507",
+      "file": "amira-o1j507.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! عملت فانوس كبير لجامع قلاوون في شارع المعز.",
+      "pt": "Olá, meu querido! Fiz uma lanterna grande para a mesquita do Complexo de Qalawun na rua al-Muizz."
+    },
+    {
+      "id": "amira-kyi5za",
+      "file": "amira-kyi5za.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وعندي فانوس صغير ليك كمان. السعر في الخان ميتين جنيه!",
+      "pt": "E tenho uma lanterna pequena para você também. O preço no Khan é duzentas libras!"
+    },
+    {
+      "id": "amira-13d28rm",
+      "file": "amira-13d28rm.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إن هدى لقت شنطة على الدكة جنب الكشري!",
+      "pt": "Ouvi que a Hoda achou uma bolsa no banco ao lado do kushari!"
+    },
+    {
+      "id": "amira-fctda5",
+      "file": "amira-fctda5.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! في الخان بالجنيه المصري، مش بالدولار. لازم تفاصل!",
+      "pt": "Não, meu querido! No Khan é em libra egípcia, não em dólar. Tem que pechinchar!"
+    },
+    {
+      "id": "amira-j5oto8",
+      "file": "amira-j5oto8.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر أوي يا حبيبي! خلاص، اتفقنا على مية جنيه. شكرا!",
+      "pt": "Muito esperto, meu querido! Fechado, combinamos cem libras. Obrigada!"
+    },
+    {
+      "id": "amira-gadxb8",
+      "file": "amira-gadxb8.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ممكن تسأل هدى عند الكشري في شارع المعز عن مكان جامع قلاوون؟",
+      "pt": "Pode perguntar à Hoda perto do kushari na rua al-Muizz sobre o lugar da mesquita do Complexo de Qalawun?"
+    },
+    {
+      "id": "amira-n6sww",
+      "file": "amira-n6sww.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي! لجامع قلاوون الكبير في شارع المعز.",
+      "pt": "Sim, meu querido! Para a grande mesquita do Complexo de Qalawun na rua al-Muizz."
+    },
+    {
+      "id": "hoda-aklzr9",
+      "file": "hoda-aklzr9.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أميرة بعتتك عشان الفانوس الكبير بتاع الجامع؟",
+      "pt": "Olá, meu querido! A Amira te mandou por causa da lanterna grande da mesquita?"
+    },
+    {
+      "id": "hoda-1fvo7ky",
+      "file": "hoda-1fvo7ky.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف فين جامع قلاوون بالظبط؟ اسألني يا حبيبي!",
+      "pt": "Quer saber exatamente onde fica a mesquita do Complexo de Qalawun? Pergunte-me, meu querido!"
+    },
+    {
+      "id": "hoda-1f84wb1",
+      "file": "hoda-1f84wb1.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا تاني يا حبيبي إنك ساعدتني في الشنطة اللي على الدكة!",
+      "pt": "Obrigada de novo, meu querido, por ter me ajudado com a bolsa que estava no banco!"
+    },
+    {
+      "id": "hoda-13nd5kp",
+      "file": "hoda-13nd5kp.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! المحطة في آخر الشارع جنوب، مش عند الجامع.",
+      "pt": "Não, meu querido! A estação fica no fim da rua ao sul, não na mesquita."
+    },
+    {
+      "id": "hoda-mrky1g",
+      "file": "hoda-mrky1g.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جامع قلاوون بعد القهوة بشوية ناحية الشمال في شارع المعز.",
+      "pt": "A mesquita do Complexo de Qalawun fica um pouco ao norte da ahwa na rua al-Muizz."
+    },
+    {
+      "id": "hoda-7a600m",
+      "file": "hoda-7a600m.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "روح لعمر سواق التاكسي في سوق الصاغة! الفانوس تقيل، وهو حيوصله للجامع.",
+      "pt": "Vá falar com o Omar, motorista de táxi no Suq al-Sagha! A lanterna é pesada, e ele vai levá-la até a mesquita."
+    },
+    {
+      "id": "hoda-rj7lnv",
+      "file": "hoda-rj7lnv.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي، قديم أوي وجميل! الناس بتيجي تشوفه كل يوم.",
+      "pt": "Sim, meu querido, muito antiga e bonita! As pessoas vêm vê-la todo dia."
+    },
+    {
+      "id": "omar-1jful6t",
+      "file": "omar-1jful6t.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! هدى بعتت لي خبر عن الفانوس بتاع أميرة.",
+      "pt": "Olá, chefe! A Hoda me mandou recado sobre a lanterna da Amira."
+    },
+    {
+      "id": "omar-ohqw34",
+      "file": "omar-ohqw34.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "التاكسي جاهز هنا في السوق. سلم وقول لي حنروح فين!",
+      "pt": "O táxi está pronto aqui no mercado. Cumprimente e me diga para onde vamos!"
+    },
+    {
+      "id": "omar-1h45gjh",
+      "file": "omar-1h45gjh.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة قالت لي إنك وصلت الشنطة للأوضة بتاعتها. تسلم إيدك!",
+      "pt": "A Amira me disse que você levou a bolsa para a sala dela. Valeu mesmo!"
+    },
+    {
+      "id": "omar-949xz0",
+      "file": "omar-949xz0.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مع السلامة ده لما تمشي يا باشا! والشاي عند عم سيد.",
+      "pt": "Tchau é quando você vai embora, chefe! E o chá é com o ʿAmm Sayyid."
+    },
+    {
+      "id": "omar-a2nw1z",
+      "file": "omar-a2nw1z.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وعليكم السلام يا باشا! حاضر، حروح معاك بالتاكسي لحد جامع قلاوون.",
+      "pt": "E a paz esteja com você, chefe! Pois não, vou com você de táxi até a mesquita do Complexo de Qalawun."
+    },
+    {
+      "id": "omar-1a29epo",
+      "file": "omar-1a29epo.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الفانوس حينور شارع المعز بالليل! شكرا يا باشا، مع السلامة!",
+      "pt": "A lanterna vai iluminar a rua al-Muizz à noite! Obrigado, chefe, vá em paz!"
+    },
+    {
+      "id": "omar-1ept80r",
+      "file": "omar-1ept80r.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ببلاش يا باشا، مفيش فلوس! أميرة وهدى جيراني في الشارع.",
+      "pt": "De graça, chefe, sem dinheiro! A Amira e a Hoda são minhas vizinhas na rua."
+    },
+    {
+      "id": "hoda-wivc94",
+      "file": "hoda-wivc94.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! فيه زبون كل كشري ومشي بسرعة، ونسي شنطة هنا.",
+      "pt": "Olá, meu querido! Teve um cliente que comeu kushari e saiu depressa, e esqueceu uma bolsa aqui."
+    },
+    {
+      "id": "hoda-l2t3xn",
+      "file": "hoda-l2t3xn.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إنت شايف الشنطة فين يا حبيبي؟ مش شايفاها.",
+      "pt": "Onde você está vendo a bolsa, meu querido? Não estou vendo."
+    },
+    {
+      "id": "hoda-p8ncjc",
+      "file": "hoda-p8ncjc.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إنك فاصلت أميرة على الفانوس! الفانوس بتاع الجامع جميل أوي.",
+      "pt": "Ouvi que você pechinchou a lanterna com a Amira! A lanterna da mesquita é muito bonita."
+    },
+    {
+      "id": "hoda-1b3ik90",
+      "file": "hoda-1b3ik90.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! البنك بتاع الفلوس. الكرسي الخشب في الشارع اسمه دكة!",
+      "pt": "Não, meu querido! Banco é o de dinheiro. O assento de madeira na rua se chama dikka!"
+    },
+    {
+      "id": "hoda-9xaojq",
+      "file": "hoda-9xaojq.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، هي دي الشنطة! شكرا أوي يا حبيبي!",
+      "pt": "Sim, é essa a bolsa! Muito obrigada, meu querido!"
+    },
+    {
+      "id": "hoda-1uhivx1",
+      "file": "hoda-1uhivx1.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الزبون قال إنه رايح لعمر سواق التاكسي في سوق الصاغة. خد الشنطة لعمر بسرعة!",
+      "pt": "O cliente disse que ia falar com o Omar, motorista de táxi no Suq al-Sagha. Leve a bolsa ao Omar rápido!"
+    },
+    {
+      "id": "hoda-xxdtmz",
+      "file": "hoda-xxdtmz.mp3",
+      "voice": "hoda",
+      "scene": "A2 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعة زبون طيب كل طبق كشري هنا، وقال إنه رايح المحطة مع عمر.",
+      "pt": "É de um cliente simpático que comeu um prato de kushari aqui, e disse que ia para a estação com o Omar."
+    },
+    {
+      "id": "omar-4hyxua",
+      "file": "omar-4hyxua.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! إزيك النهارده؟ إيه الشنطة اللي في إيدك دي؟",
+      "pt": "Olá, chefe! Tudo bem hoje? Que bolsa é essa na sua mão?"
+    },
+    {
+      "id": "omar-ycx2ql",
+      "file": "omar-ycx2ql.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة عملت فانوس كبير لجامع قلاوون في شارع المعز!",
+      "pt": "A Amira fez uma lanterna grande para a mesquita do Complexo de Qalawun na rua al-Muizz!"
+    },
+    {
+      "id": "omar-rqkpnm",
+      "file": "omar-rqkpnm.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سلم الأول يا باشا! وإنت جايب شنطة من عند هدى، مش عايز تذكرة.",
+      "pt": "Cumprimente primeiro, chefe! E você está trazendo uma bolsa lá da Hoda, não quer uma passagem."
+    },
+    {
+      "id": "omar-1b22vol",
+      "file": "omar-1b22vol.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور يا باشا! الزبون ركب القطر خلاص، بس هو صاحب أميرة في ساحة الخان.",
+      "pt": "Bom dia, chefe! O cliente já pegou o trem, mas ele é amigo da Amira no Largo do Khan."
+    },
+    {
+      "id": "omar-1cbvh6q",
+      "file": "omar-1cbvh6q.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة كل يوم بتفتح بدري في ساحة الخان. خد الشنطة لها وهي حتشيلها!",
+      "pt": "A Amira abre cedo todo dia no Largo do Khan. Leve a bolsa para ela e ela vai guardar!"
+    },
+    {
+      "id": "omar-4va5x",
+      "file": "omar-4va5x.mp3",
+      "voice": "omar",
+      "scene": "A2 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ركب القطر من محطة مصر الصبح بدري، وحيرجع القاهرة بكرة ياخدها.",
+      "pt": "Pegou o trem na estação Masr de manhã cedo, e vai voltar ao Cairo amanhã para pegá-la."
+    },
+    {
+      "id": "amira-1c9yq0u",
+      "file": "amira-1c9yq0u.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! نورت الأوضة. عمر كلمني، دي شنطة صاحبي اللي بيشتغل في النحاس!",
+      "pt": "Entre, meu querido! Que bom que você veio. O Omar me avisou, essa é a bolsa do meu amigo artesão de cobre!"
+    },
+    {
+      "id": "amira-439ke6",
+      "file": "amira-439ke6.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آسفة على التعب يا حبيبي! تشرب إيه؟ ونحط الشنطة فين في الأوضة؟",
+      "pt": "Desculpe pelo trabalho, meu querido! O que você bebe? E onde colocamos a bolsa na sala?"
+    },
+    {
+      "id": "amira-nk7a1s",
+      "file": "amira-nk7a1s.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عمر وصل الفانوس الكبير لجامع قلاوون! شكرا أوي يا حبيبي!",
+      "pt": "O Omar levou a lanterna grande para a mesquita do Complexo de Qalawun! Muito obrigada, meu querido!"
+    },
+    {
+      "id": "amira-1fcabt",
+      "file": "amira-1fcabt.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي، مش بره على الدكة! جوه في الأوضة أحسن وفي أمان أكتر.",
+      "pt": "Não, meu querido, fora no banco não! Aqui dentro na sala é melhor e mais seguro."
+    },
+    {
+      "id": "amira-3s717w",
+      "file": "amira-3s717w.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا أوي يا حبيبي! أنا مبسوطة بجد، الشنطة هنا في أمان.",
+      "pt": "Muito obrigada, meu querido! Estou feliz de verdade, a bolsa fica segura aqui."
+    },
+    {
+      "id": "amira-1gv743w",
+      "file": "amira-1gv743w.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نورت ساحة الخان يا حبيبي! تعالى تاني أي وقت، مع السلامة!",
+      "pt": "Que bom que você veio ao Largo do Khan, meu querido! Venha de novo qualquer hora, vá em paz!"
+    },
+    {
+      "id": "amira-1uqtefw",
+      "file": "amira-1uqtefw.mp3",
+      "voice": "amira",
+      "scene": "A2 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بكرة الصبح بدري، قبل ما السوق يتزحم. حيفرح أوي بالشنطة!",
+      "pt": "Amanhã de manhã cedo, antes de o mercado ficar cheio. Ele vai ficar muito feliz com a bolsa!"
+    },
+    {
       "id": "sayyid-90ub8s",
       "file": "sayyid-90ub8s.mp3",
       "voice": "sayyid",
@@ -3509,6 +4389,416 @@
       "lang": "arz",
       "de": "الصبح ساحة الخان هادية وجميلة أوي، بنقعد فيها. بالليل بتبقى زحمة شوية بالناس والفوانيس.",
       "pt": "De manhã o Largo do Khan é tranquilo e muito bonito, a gente senta lá. À noite fica um pouco movimentado com gente e lanternas."
+    },
+    {
+      "id": "amira-wu8zoz",
+      "file": "amira-wu8zoz.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! خلصت فانوس نحاس كبير لجامع قلاوون في شارع المعز.",
+      "pt": "Olá, meu querido! Terminei uma lanterna grande de cobre para a mesquita do Complexo de Qalawun na rua al-Muizz."
+    },
+    {
+      "id": "amira-wfw3zg",
+      "file": "amira-wfw3zg.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وعندي فانوس صغير زيه ليك تذكار للرحلة. السعر في الخان ميتين جنيه!",
+      "pt": "E tenho uma lanterna pequena igual para você de lembrança da viagem. O preço no Khan é duzentas libras!"
+    },
+    {
+      "id": "amira-1nlymqn",
+      "file": "amira-1nlymqn.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إن هدى لقت شنطة على الدكة جنب الكشري بتاعها وبعتتك لعمر!",
+      "pt": "Ouvi que a Hoda achou uma bolsa no banco ao lado do kushari dela e te mandou falar com o Omar!"
+    },
+    {
+      "id": "amira-12rl5d2",
+      "file": "amira-12rl5d2.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! في خان الخليلي بنتعامل بالجنيه المصري، مش بالدولار. ولازم تفاصل بشطارة!",
+      "pt": "Não, meu querido! No Khan el-Khalili a gente usa libra egípcia, não dólar. E tem que pechinchar com jeito!"
+    },
+    {
+      "id": "amira-eqwn7q",
+      "file": "amira-eqwn7q.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شاطر أوي في الفصال يا حبيبي! خلاص، اتفقنا على مية جنيه عشانك. شكرا!",
+      "pt": "Muito esperto para pechinchar, meu querido! Fechado, combinamos cem libras para você. Obrigada!"
+    },
+    {
+      "id": "amira-uxkuq5",
+      "file": "amira-uxkuq5.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ممكن تسأل هدى بتاعة الكشري في شارع المعز عن مكان جامع قلاوون عشان نبعت الفانوس الكبير؟",
+      "pt": "Pode perguntar à Hoda do kushari na rua al-Muizz sobre o lugar da mesquita do Complexo de Qalawun para a gente mandar a lanterna grande?"
+    },
+    {
+      "id": "amira-kxmfy",
+      "file": "amira-kxmfy.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي! لجامع قلاوون في شارع المعز، هدية لباب الجامع بالليل.",
+      "pt": "Sim, meu querido! Para a mesquita do Complexo de Qalawun na rua al-Muizz, um presente para a porta da mesquita à noite."
+    },
+    {
+      "id": "hoda-1m23m1t",
+      "file": "hoda-1m23m1t.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! أميرة بعتتك من ساحة الخان عشان الفانوس النحاس بتاع جامع قلاوون؟",
+      "pt": "Olá, meu querido! A Amira te mandou do Largo do Khan por causa da lanterna de cobre da mesquita do Complexo de Qalawun?"
+    },
+    {
+      "id": "hoda-134f50w",
+      "file": "hoda-134f50w.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عايز تعرف جامع قلاوون فين بالظبط في شارع المعز؟ اسألني وأنا أوصفلك من هنا!",
+      "pt": "Quer saber exatamente onde fica a mesquita do Complexo de Qalawun na rua al-Muizz? Pergunte-me e eu te explico daqui!"
+    },
+    {
+      "id": "hoda-148wkkf",
+      "file": "hoda-148wkkf.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا تاني يا حبيبي إنك ساعدتني في الشنطة اللي لقيناها على الدكة جنب الكشري!",
+      "pt": "Obrigada de novo, meu querido, por ter me ajudado com a bolsa que achamos no banco ao lado do kushari!"
+    },
+    {
+      "id": "hoda-1w86t8s",
+      "file": "hoda-1w86t8s.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي! محطة مصر ورا في آخر الشارع خالص، لكن جامع قلاوون قريب مننا هنا.",
+      "pt": "Não, meu querido! A estação Masr fica lá atrás no fim da rua, mas a mesquita do Complexo de Qalawun é perto de nós aqui."
+    },
+    {
+      "id": "hoda-1w0qg4o",
+      "file": "hoda-1w0qg4o.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "جامع قلاوون بعد قهوة عم سيد ناحية الشمال، على نفس الرصيف الغربي من شارع المعز.",
+      "pt": "A mesquita do Complexo de Qalawun fica ao norte da ahwa do ʿAmm Sayyid, na mesma calçada oeste da rua al-Muizz."
+    },
+    {
+      "id": "hoda-vmalkq",
+      "file": "hoda-vmalkq.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "روح لعمر سواق التاكسي في أول سوق الصاغة! الفانوس النحاس تقيل أوي، وعمر حيوصله بالتاكسي لحد باب الجامع.",
+      "pt": "Vá falar com o Omar, motorista de táxi no começo do Suq al-Sagha! A lanterna de cobre é muito pesada, e o Omar vai levá-la de táxi até a porta da mesquita."
+    },
+    {
+      "id": "hoda-uz2q49",
+      "file": "hoda-uz2q49.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه يا حبيبي، قديم أوي من أيام السلاطين، وجميل! الناس من كل حتة بتيجي تشوفه كل يوم.",
+      "pt": "Sim, meu querido, muito antiga dos tempos dos sultões, e linda! Gente de todo canto vem vê-la todo dia."
+    },
+    {
+      "id": "omar-rtdjng",
+      "file": "omar-rtdjng.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! هدى بتاعة الكشري بعتت لي خبر عن الفانوس الكبير اللي أميرة عملته.",
+      "pt": "Olá, chefe! A Hoda do kushari me mandou recado sobre a lanterna grande que a Amira fez."
+    },
+    {
+      "id": "omar-r9xm8t",
+      "file": "omar-r9xm8t.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "التاكسي جاهز هنا في أول سوق الصاغة. سلم الأول يا باشا وقول لي حنروح فين بالفانوس!",
+      "pt": "O táxi está pronto aqui no começo do Suq al-Sagha. Cumprimente primeiro, chefe, e me diga para onde vamos com a lanterna!"
+    },
+    {
+      "id": "omar-dge3ig",
+      "file": "omar-dge3ig.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة قالت لي إنك وصلت الشنطة بتاعة صاحبنا للأوضة بتاعتها في ساحة الخان. تسلم إيدك يا باشا!",
+      "pt": "A Amira me disse que você levou a bolsa do nosso amigo para a sala dela no Largo do Khan. Valeu mesmo, chefe!"
+    },
+    {
+      "id": "omar-87ap02",
+      "file": "omar-87ap02.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "مع السلامة بنقولها لما نمشي يا باشا، مش لما نوصل! والشاي عند عم سيد في القهوة.",
+      "pt": "Tchau a gente diz quando vai embora, chefe, não quando chega! E o chá é com o ʿAmm Sayyid na ahwa."
+    },
+    {
+      "id": "omar-87dqgj",
+      "file": "omar-87dqgj.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "وعليكم السلام يا باشا! حاضر، حروح معاك بالتاكسي حالا ونوصل فانوس أميرة لباب جامع قلاوون.",
+      "pt": "E a paz esteja com você, chefe! Pois não, vou com você de táxi agora mesmo e entregamos a lanterna da Amira na porta da mesquita do Complexo de Qalawun."
+    },
+    {
+      "id": "omar-10fe5ly",
+      "file": "omar-10fe5ly.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الفانوس النحاس حينور شارع المعز كله بالليل! شكرا على مساعدتك يا باشا، مع السلامة!",
+      "pt": "A lanterna de cobre vai iluminar a rua al-Muizz inteira à noite! Obrigado pela sua ajuda, chefe, vá em paz!"
+    },
+    {
+      "id": "omar-1izc0ee",
+      "file": "omar-1izc0ee.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_fanus",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ببلاش يا باشا، مفيش فلوس بين الجيران! أميرة وهدى جيراني من زمان.",
+      "pt": "De graça, chefe, não tem dinheiro entre vizinhos! A Amira e a Hoda são minhas vizinhas há muito tempo."
+    },
+    {
+      "id": "hoda-wmtjtz",
+      "file": "hoda-wmtjtz.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا حبيبي! فيه زبون كل كشري ومشي بسرعة ناحية السوق، ونسي الشنطة بتاعته بره هنا.",
+      "pt": "Olá, meu querido! Teve um cliente que comeu kushari e saiu depressa em direção ao mercado, e esqueceu a bolsa dele aqui fora."
+    },
+    {
+      "id": "hoda-oq3elo",
+      "file": "hoda-oq3elo.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "إنت شايف الشنطة فين يا حبيبي؟ عشان مش قادرة أسيب الكشري، بص حواليك!",
+      "pt": "Onde você está vendo a bolsa, meu querido? Porque não posso largar o kushari — olhe em volta!"
+    },
+    {
+      "id": "hoda-1y3avmd",
+      "file": "hoda-1y3avmd.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سمعت إنك فاصلت أميرة في خان الخليلي على الفانوس! الفانوس بتاع جامع قلاوون حينور الشارع.",
+      "pt": "Ouvi que você pechinchou a lanterna com a Amira no Khan el-Khalili! A lanterna da mesquita do Complexo de Qalawun vai iluminar a rua."
+    },
+    {
+      "id": "hoda-1ixf23u",
+      "file": "hoda-1ixf23u.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي، البنك ده بتاع الفلوس! لكن الكرسي الخشب اللي في الشارع ده اسمه دكة!",
+      "pt": "Não, meu querido, banco é o de dinheiro! Já esse banco de madeira aqui na rua se chama dikka!"
+    },
+    {
+      "id": "hoda-1i7l6h1",
+      "file": "hoda-1i7l6h1.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أيوه، هي دي الشنطة اللي نسيها! شكرا أوي يا حبيبي إنك شفتها!",
+      "pt": "Sim, é essa a bolsa que ele esqueceu! Muito obrigada, meu querido, por ter visto!"
+    },
+    {
+      "id": "hoda-1lrs8li",
+      "file": "hoda-1lrs8li.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "الزبون قال وهو ماشي إنه رايح لعمر سواق التاكسي في أول سوق الصاغة. ممكن تاخد الشنطة لعمر قبل ما يمشي؟",
+      "pt": "O cliente disse ao sair que ia falar com o Omar, motorista de táxi no começo do Suq al-Sagha. Pode levar a bolsa ao Omar antes de ele ir embora?"
+    },
+    {
+      "id": "hoda-ubyfb6",
+      "file": "hoda-ubyfb6.mp3",
+      "voice": "hoda",
+      "scene": "B1 hoda_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بتاعة زبون طيب كل طبق كشري عندي، وقال إنه مستعجل عشان يلحق القطر مع عمر في سوق الصاغة.",
+      "pt": "É de um cliente simpático que comeu um prato de kushari comigo, e disse que estava com pressa para pegar o trem com o Omar no Suq al-Sagha."
+    },
+    {
+      "id": "omar-c31oka",
+      "file": "omar-c31oka.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أهلا يا باشا! إزيك النهارده؟ شايفك جاي بسرعة ومعاك شنطة، خير؟",
+      "pt": "Olá, chefe! Tudo bem hoje? Estou te vendo vir depressa com uma bolsa, tudo certo?"
+    },
+    {
+      "id": "omar-1d5syh8",
+      "file": "omar-1d5syh8.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة عملت فانوس نحاس كبير لجامع قلاوون في شارع المعز، شغلها حلو أوي!",
+      "pt": "A Amira fez uma lanterna grande de cobre para a mesquita do Complexo de Qalawun na rua al-Muizz, o trabalho dela é muito bom!"
+    },
+    {
+      "id": "omar-17va6lz",
+      "file": "omar-17va6lz.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "سلم الأول يا باشا قبل ما تقول مع السلامة! دي الشنطة اللي الزبون نسيها عند هدى، مش تذكرة قطر.",
+      "pt": "Cumprimente primeiro, chefe, antes de dizer tchau! Essa é a bolsa que o cliente esqueceu na Hoda, não uma passagem de trem."
+    },
+    {
+      "id": "omar-kz5u6x",
+      "file": "omar-kz5u6x.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "صباح النور يا باشا! الزبون لحق القطر في محطة مصر خلاص، بس هو صاحب أميرة وبيجي لها كتير.",
+      "pt": "Bom dia, chefe! O cliente já pegou o trem na estação Masr, mas ele é amigo da Amira e passa lá muitas vezes."
+    },
+    {
+      "id": "omar-1s2zwdo",
+      "file": "omar-1s2zwdo.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "أميرة كل يوم بتفتح الأوضة بتاعتها بدري في ساحة الخان. خد الشنطة لها، وهو حيجي ياخدها منها بكرة.",
+      "pt": "A Amira abre a sala dela cedo todo dia no Largo do Khan. Leve a bolsa para ela, e ele vai vir buscá-la amanhã."
+    },
+    {
+      "id": "omar-1tv7ga6",
+      "file": "omar-1tv7ga6.mp3",
+      "voice": "omar",
+      "scene": "B1 omar_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "ركب القطر من محطة مصر الصبح بدري رايح شغل، وحيرجع القاهرة بكرة ياخد الشنطة من أميرة.",
+      "pt": "Pegou o trem na estação Masr de manhã cedo a trabalho, e vai voltar ao Cairo amanhã para pegar a bolsa com a Amira."
+    },
+    {
+      "id": "amira-12y3hq7",
+      "file": "amira-12y3hq7.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "اتفضل يا حبيبي! نورت الأوضة وساحة الخان. عمر كلمني، دي فعلا شنطة صاحبي اللي بيشتغل في النحاس!",
+      "pt": "Entre, meu querido! Que bom que você veio ao Largo do Khan. O Omar me avisou, essa é mesmo a bolsa do meu amigo que trabalha com cobre!"
+    },
+    {
+      "id": "amira-17m5k1g",
+      "file": "amira-17m5k1g.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "آسفة على التعب يا حبيبي! تشرب إيه شاي ولا مية؟ وقولي نحط الشنطة فين عشان تبقى في أمان.",
+      "pt": "Desculpe pelo trabalho, meu querido! O que você bebe, chá ou água? E me diga onde colocar a bolsa para ficar segura."
+    },
+    {
+      "id": "amira-1a7ojid",
+      "file": "amira-1a7ojid.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "عمر لسه قايلي إنه وصل الفانوس النحاس لباب جامع قلاوون! شكرا أوي على مساعدتك يا حبيبي!",
+      "pt": "O Omar acabou de me dizer que levou a lanterna de cobre até a porta da mesquita do Complexo de Qalawun! Muito obrigada pela sua ajuda, meu querido!"
+    },
+    {
+      "id": "amira-ei8eje",
+      "file": "amira-ei8eje.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "لأ يا حبيبي، مش حنسيبها تاني بره على الدكة في الشارع! جوه الأوضة أحسن وفي أمان أكتر.",
+      "pt": "Não, meu querido, não vamos deixá-la de novo fora no banco na rua! Dentro da sala é melhor e mais seguro."
+    },
+    {
+      "id": "amira-1487rs6",
+      "file": "amira-1487rs6.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "شكرا أوي يا حبيبي! أنا مبسوطة بجد، الشنطة على الترابيزة في أمان لحد ما صاحبي يرجع بكرة.",
+      "pt": "Muito obrigada, meu querido! Estou feliz de verdade, a bolsa fica segura na mesa até o meu amigo voltar amanhã."
+    },
+    {
+      "id": "amira-19zttjs",
+      "file": "amira-19zttjs.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "نورت ساحة الخان والأوضة يا حبيبي! هدى وعمر حيفرحوا إن الشنطة وصلت، مع السلامة!",
+      "pt": "Que bom que você veio ao Largo do Khan e à sala, meu querido! A Hoda e o Omar vão ficar felizes que a bolsa chegou, vá em paz!"
+    },
+    {
+      "id": "amira-nbhnix",
+      "file": "amira-nbhnix.mp3",
+      "voice": "amira",
+      "scene": "B1 amira_dikka",
+      "city": "cairo",
+      "lang": "arz",
+      "de": "بكرة الصبح بدري، أول ما يرجع من المحطة. حيفرح أوي لما يلاقي الشنطة جاهزة على الترابيزة!",
+      "pt": "Amanhã de manhã cedo, assim que voltar da estação. Ele vai ficar muito feliz quando encontrar a bolsa pronta na mesa!"
     }
   ]
 }

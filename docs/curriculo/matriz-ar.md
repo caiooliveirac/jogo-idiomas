@@ -49,15 +49,15 @@ Legenda e regras: [matriz.md](matriz.md).
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
 | `ar.esc.alfabeto-visao-geral` Como funciona a escrita árabe (direita para a esquerda, letras ligadas, falado × formal) | A1 | alif-baa-3 · Unidade 1 | — | — | — | sem forma |
-| `ar.esc.alif-baa-u02` Ler e escrever: alif, bāʾ, tāʾ, thāʾ, vogais longas e curtas | A1 | alif-baa-3 · Unidade 2 | — | cairo/ajuda, cairo/amira_oda, cairo/amira_oda_diyafa +20 ≈ | — | ouve e diz |
-| `ar.esc.alif-baa-u03` Ler e escrever: jīm (g no Cairo), ḥāʾ, khāʾ, sukūn | A1 | alif-baa-3 · Unidade 3 | — | cairo/ajuda, cairo/amira_oda, cairo/amira_oda_diyafa +20 ≈ | — | ouve e diz |
-| `ar.esc.alif-baa-u04` Ler e escrever: hamza, dāl, dhāl, rāʾ, zāy e algarismos | A1 | alif-baa-3 · Unidade 4 | — | cairo/amira_oda, cairo/amira_oda_diyafa, cairo/hasan_minen +19 ≈ | — | ouve e diz |
-| `ar.esc.alif-baa-u05` Ler e escrever: shadda, sīn, shīn, ṣād, ḍād | A1 | alif-baa-3 · Unidade 5 | — | cairo/ajuda, cairo/amira_oda, cairo/amira_oda_diyafa +20 ≈ | — | ouve e diz |
-| `ar.esc.alif-baa-u06` Ler e escrever: tāʾ marbūṭa, ṭāʾ, ẓāʾ, ʿayn, ghayn | A1 | alif-baa-3 · Unidade 6 | — | cairo/ajuda, cairo/amira_oda, cairo/amira_oda_diyafa +20 ≈ | — | ouve e diz |
-| `ar.esc.alif-baa-u07` Ler e escrever: fāʾ, qāf, kāf, lām, lām-alif | A1 | alif-baa-3 · Unidade 7 | — | cairo/ajuda, cairo/amira_oda, cairo/amira_oda_diyafa +19 | — | ouve e diz |
-| `ar.esc.alif-baa-u08` Ler e escrever: mīm, nūn, hāʾ e formas da hamza | A1 | alif-baa-3 · Unidade 8 | — | cairo/ajuda, cairo/amira_oda, cairo/amira_oda_diyafa +20 ≈ | — | ouve e diz |
-| `ar.esc.alif-baa-u09` Ler e escrever: artigo definido e hamzat al-waṣl | A1 | alif-baa-3 · Unidade 9 | — | cairo/ajuda, cairo/amira_oda, cairo/amira_oda_diyafa +20 | — | ouve e diz |
-| `ar.esc.alif-baa-u10` Ler e escrever: alif maqṣūra e alif curto | A1 | alif-baa-3 · Unidade 10 | — | cairo/amira_oda, cairo/amira_oda_diyafa, cairo/hasan_minen +13 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u02` Ler e escrever: alif, bāʾ, tāʾ, thāʾ, vogais longas e curtas | A1 | alif-baa-3 · Unidade 2 | — | cairo/ajuda, cairo/amira_dikka, cairo/amira_fanus +26 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u03` Ler e escrever: jīm (g no Cairo), ḥāʾ, khāʾ, sukūn | A1 | alif-baa-3 · Unidade 3 | — | cairo/ajuda, cairo/amira_dikka, cairo/amira_fanus +26 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u04` Ler e escrever: hamza, dāl, dhāl, rāʾ, zāy e algarismos | A1 | alif-baa-3 · Unidade 4 | — | cairo/amira_dikka, cairo/amira_fanus, cairo/amira_oda +25 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u05` Ler e escrever: shadda, sīn, shīn, ṣād, ḍād | A1 | alif-baa-3 · Unidade 5 | — | cairo/ajuda, cairo/amira_dikka, cairo/amira_fanus +26 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u06` Ler e escrever: tāʾ marbūṭa, ṭāʾ, ẓāʾ, ʿayn, ghayn | A1 | alif-baa-3 · Unidade 6 | — | cairo/ajuda, cairo/amira_dikka, cairo/amira_fanus +26 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u07` Ler e escrever: fāʾ, qāf, kāf, lām, lām-alif | A1 | alif-baa-3 · Unidade 7 | — | cairo/ajuda, cairo/amira_dikka, cairo/amira_fanus +25 | — | ouve e diz |
+| `ar.esc.alif-baa-u08` Ler e escrever: mīm, nūn, hāʾ e formas da hamza | A1 | alif-baa-3 · Unidade 8 | — | cairo/ajuda, cairo/amira_dikka, cairo/amira_fanus +26 ≈ | — | ouve e diz |
+| `ar.esc.alif-baa-u09` Ler e escrever: artigo definido e hamzat al-waṣl | A1 | alif-baa-3 · Unidade 9 | — | cairo/ajuda, cairo/amira_dikka, cairo/amira_fanus +26 | — | ouve e diz |
+| `ar.esc.alif-baa-u10` Ler e escrever: alif maqṣūra e alif curto | A1 | alif-baa-3 · Unidade 10 | — | cairo/amira_dikka, cairo/amira_fanus, cairo/amira_oda +19 ≈ | — | ouve e diz |
 | `ar.can.dizer-onde-mora` Dizer onde mora e de onde é (fuṣḥā, reconhecendo o egípcio) | A1 | al-kitaab-1-3 · Lição 1 · tema (gramática: gênero, nisba, interrogativos, artigo definido) | ACTFL Novice High Speaking* | — | — | sem forma |
 | `ar.gram.genero-e-nisba` Gênero do substantivo e adjetivo de origem (nisba) | A1 | al-kitaab-1-3 · Lição 1 · gramática | — | — | — | sem forma |
 | `ar.can.falar-de-si-e-da-casa` Falar de si e das tarefas de casa (fuṣḥā, reconhecendo o egípcio) | A1 | al-kitaab-1-3 · Lição 2 · tema (gramática: pronomes, conjugação no plural, plurais) | ACTFL Novice High Speaking* | — | — | sem forma |
