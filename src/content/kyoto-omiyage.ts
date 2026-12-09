@@ -39,9 +39,9 @@ function cenas(n: Level): Dialog {
         B1: ['今日はお寺の前のあおいさんの誕生日なので、みんなでお祝いします。', 'Hoje é o aniversário da Aoi lá do templo, então vamos comemorar.'],
       }),
       diz('sato', {
-        A1: ['本が好きと言っていました。', '«Hon ga suki to itte imashita.» Ela disse que gosta de livros.'],
-        A2: ['メイさんは、本が好きと言っていましたよ。', 'A Mei disse que ela gosta de livros.'],
-        B1: ['メイさんは、あおいさんは3階の京都の本が好きと言っていましたよ。', 'A Mei disse que a Aoi gosta dos livros de Kyoto do 3º andar.'],
+        A1: ['本が好きだと言っていました。', '«Hon ga suki da to itte imashita.» Ela disse que gosta de livros.'],
+        A2: ['メイさんは、本が好きだと言っていましたよ。', 'A Mei disse que ela gosta de livros.'],
+        B1: ['あおいさんは3階の京都の本が好きだと、メイさんが言っていましたよ。', 'A Mei disse que a Aoi gosta dos livros de Kyoto do 3º andar.'],
       }),
       diz('sato', {
         A1: ['お土産、何をあげますか？', '«Omiyage, nani o agemasu ka?» De lembrança, o que você vai dar?'],
@@ -51,8 +51,8 @@ function cenas(n: Level): Dialog {
       // eco cruzado do fio aji: escolha na barraca do Daiki
       diz('sato', {
         A1: ['だいきさんに会いましたね。', '«Daiki-san ni aimashita ne.» Você encontrou o Daiki, né?'],
-        A2: ['だいきさんの店で、肉を買いましたね。', 'Você comprou carne na barraca do Daiki, né?'],
-        B1: ['だいきさんの店で、ごはんを選んで買って行ったんですね。おいしそうです。', 'Você escolheu comida na barraca do Daiki para levar, né? Parece ótimo.'],
+        A2: ['だいきさんの店で、食べ物を選びましたね。', 'Você escolheu comida na barraca do Daiki, né?'],
+        B1: ['だいきさんの店で、食べ物を選んだんですね。おいしそうです。', 'Você escolheu comida na barraca do Daiki, né? Parece ótimo.'],
       }, 'aji:daiki'),
     ],
     choices: [
@@ -74,22 +74,22 @@ function cenas(n: Level): Dialog {
         pt: por('«Mei-san wa, nan to itte imashita ka? Kirei na hon desu ka?» O que a Mei disse? É um livro bonito?', 'O que mais a Mei disse? É um livro bonito?', 'Sato-san, o que a Mei disse sobre a Aoi? É um livro bonito?'), ok: true, info: true,
         reply: [diz('sato', {
           A1: ['きれいな京都の本です。', '«Kirei na Kyōto no hon desu.» É um livro bonito de Kyoto.'],
-          A2: ['きれいな京都の本が好きと言っていましたよ。', 'Ela disse que gosta de livros bonitos de Kyoto.'],
-          B1: ['お寺のきれいな写真がある京都の本が好きと言っていました。3階にあります。', 'Ela disse que gosta de livros de Kyoto com fotos bonitas de templos. Ficam no 3º andar.'],
+          A2: ['きれいな京都の本が好きだと言っていましたよ。', 'Ela disse que gosta de livros bonitos de Kyoto.'],
+          B1: ['お寺のきれいな写真がある京都の本が好きだと言っていました。3階にあります。', 'Ela disse que gosta de livros de Kyoto com fotos bonitas de templos. Ficam no 3º andar.'],
         }), diz('sato', {
-          A1: ['好きと言っていました。', '«Suki to itte imashita.» Ela disse que gosta.'],
+          A1: ['好きだと言っていました。', '«Suki da to itte imashita.» Ela disse que gosta.'],
           A2: ['3階にありますよ。', 'Fica no 3º andar.'],
           B1: ['あおいさんにもきっと合いますよ。', 'Com certeza combina com a Aoi também.'],
         })],
       },
       { // certa: と思います + あげます na boca do jogador; grava omiyage:sato e manda ao Sota
-        de: por('本がいいと思います。あおいさんにあげます。', '京都の本がいいと思います。あおいさんにあげます。', '3階のきれいな本がいいと思います。あおいさんにお土産であげます。'),
+        de: por('本がいいと思います。あおいさんにあげます。', '京都の本がいいと思います。あおいさんにあげます。', '3階のきれいな本がいいと思います。あおいさんにお土産としてあげます。'),
         pt: por('«Hon ga ii to omoimasu. Aoi-san ni agemasu.» Acho que um livro é bom. Vou dar para a Aoi.', 'Acho que um livro de Kyoto é bom. Vou dar para a Aoi.', 'Acho que o livro bonito do 3º andar é bom. Vou dar de presente para a Aoi.'), ok: true,
         producoes: [
           'ほんがいいとおもいます。あおいさんにあげます。',
           'きょうとのほんがいいとおもいます。',
           'きれいなほんをあげます。',
-          'あおいさんに京都の本をあげます。いいと思います。',
+          'あおいさんには京都の本がいいと思います。プレゼントします。',
         ],
         set: ['omiyage:sato'], reward: { xp: 10, friend: 'Sato', stat: { cultura: 1 } }, rewardOnce: 'omiyage:sato:xp', effect: 'fechar',
         reply: [diz('sato', {
@@ -128,7 +128,17 @@ function cenas(n: Level): Dialog {
         A1: ['あなたのめいしも、すてきですね。', '«Anata no meishi mo, suteki desu ne.» Seu cartão de visita também é legal, né?'],
         A2: ['あなたが持っているめいし、だれにもらったんですか？', 'Esse cartão de visita que você tem, de quem você recebeu?'],
         B1: ['あなたが大事に持っているそのめいしは、だれにもらったんですか？', 'Esse cartão de visita que você guarda com cuidado, de quem você recebeu?'],
-      }),
+      }, 'haruto:meishi'),
+      diz('sota', {
+        A1: ['れんしゅうしましょう！', '«Renshū shimashō!» Vamos praticar!'],
+        A2: ['めいしの話をれんしゅうしましょう。', 'Vamos praticar falar sobre cartões de visita.'],
+        B1: ['もらった物について話すれんしゅうをしましょう。', 'Vamos praticar falar de algo que recebemos.'],
+      }, '!haruto:meishi'),
+      diz('sota', {
+        A1: ['はるとさんのめいしです。', '«Haruto-san no meishi desu.» Este é o cartão do Haruto.'],
+        A2: ['はるとさんからめいしをもらったとします。', 'Imagine que recebeu um cartão do Haruto.'],
+        B1: ['はるとさんからめいしをもらったと考えて、れんしゅうしましょう。', 'Vamos praticar imaginando que você recebeu um cartão do Haruto.'],
+      }, '!haruto:meishi'),
       diz('sota', {
         A1: ['お土産も、ありますか？', '«Omiyage mo, arimasu ka?» Tem uma lembrança também?'],
         A2: ['あ、わたしのぶんのお土産もあるんですか？', 'Ah, tem uma lembrancinha para mim também?'],
@@ -138,7 +148,7 @@ function cenas(n: Level): Dialog {
       diz('sota', {
         A1: ['けんじさんに会いましたね。', '«Kenji-san ni aimashita ne.» Você encontrou o Kenji, né?'],
         A2: ['けんじさんの店で、だんごを選びましたね。', 'Você escolheu dango no konbini do Kenji, né?'],
-        B1: ['けんじさんの店で、原材料を見てだんごを選んだんですね。安心ですね。', 'Você conferiu os ingredientes no konbini do Kenji para escolher o dango, né? Bem seguro.'],
+        B1: ['けんじさんの店で、原材料を見てだんごを選んだんですね。', 'Você conferiu os ingredientes no konbini do Kenji para escolher o dango, né?'],
       }, 'aji:kenji'),
     ],
     choices: [
@@ -156,20 +166,20 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: もらいます + くれます na boca do jogador
-        de: por('お土産をもらいますか？はるとさんがくれますか？', 'そうたさんも、友だちにお土産をもらいますか？はるとさんがくれますか？', 'そうたさんも、よく友だちにお土産をもらいますか？はるとさんも何かくれますか？'),
-        pt: por('«Omiyage o moraimasu ka? Haruto-san ga kuremasu ka?» Você recebe lembranças? O Haruto dá a você?', 'Sota, você também recebe lembranças de amigos? O Haruto dá coisas a você?', 'Sota, você costuma receber lembranças dos amigos? O Haruto também costuma dar algo a você?'), ok: true, info: true,
+        de: por('お土産をもらいますか？はるとさんはわたしにもくれますか？', 'そうたさんも、友だちにお土産をもらいますか？はるとさんはわたしにもくれますか？', 'そうたさんも、よく友だちにお土産をもらいますか？はるとさんはわたしにも何かくれますか？'),
+        pt: por('«Omiyage o moraimasu ka? Haruto-san wa watashi ni mo kuremasu ka?» Você recebe lembranças? O Haruto dá para mim também?', 'Sota, você também recebe lembranças de amigos? O Haruto dá para mim também?', 'Sota, você costuma receber lembranças dos amigos? O Haruto também costuma dar algo para mim?'), ok: true, info: true,
         reply: [diz('sota', {
-          A1: ['はい、おちゃをもらいます。', '«Hai, ocha o moraimasu.» Sim, recebo chá.'],
-          A2: ['はい、よく友だちにおちゃやだんごをもらいますよ。', 'Sim, costumo receber chá e dango dos amigos.'],
-          B1: ['ええ、よく友だちにお土産をもらいます。はるとさんも木のしおりをくれますよ。', 'Sim, costumo receber lembranças dos amigos. O Haruto também me dá marcadores de madeira.'],
+          A1: ['はい。聞いてください。', '«Hai. Kiite kudasai.» Sim, recebo. Experimente perguntar ao Haruto.'],
+          A2: ['はい、友だちにもらいます。聞いてみてください。', 'Sim, recebo dos amigos. Experimente perguntar ao Haruto.'],
+          B1: ['ええ、友だちにお土産をもらいます。はるとさんにも聞いてみてください。', 'Sim, recebo lembranças dos amigos. Experimente perguntar ao Haruto também.'],
         })],
       },
       { // certa: これ、お土産です + にもらったんです na boca do jogador; grava omiyage:sota e manda à Aoi
-        de: por('これ、お土産です！はるとさんにもらったんです。', 'そうたさん、これ、お土産です！めいしははるとさんにもらったんです。', 'いつもありがとう。これ、お土産です！このめいしは、はるとさんにもらったんです。'),
-        pt: por('«Kore, omiyage desu! Haruto-san ni moratta n desu.» Isto é uma lembrança! Recebi do Haruto.', 'Sota, isto é uma lembrança! Recebi o cartão de visitas do Haruto.', 'Obrigado por tudo. Isto é uma lembrança! Este cartão de visitas eu recebi do Haruto.'), ok: true,
+        de: por('これ、お土産です！めいしははるとさんにもらったんです。', 'そうたさん、これ、お土産です！めいしははるとさんにもらったんです。', 'いつもありがとう。これ、お土産です！このめいしは、はるとさんにもらったんです。'),
+        pt: por('«Kore, omiyage desu! Meishi wa Haruto-san ni moratta n desu.» Isto é uma lembrança! Recebi o cartão do Haruto.', 'Sota, isto é uma lembrança! Recebi o cartão de visitas do Haruto.', 'Obrigado por tudo. Isto é uma lembrança! Este cartão de visitas eu recebi do Haruto.'), ok: true,
         producoes: [
-          'これ、おみやげです！はるとさんにもらったんです。',
-          'めいしは、はるとさんにもらったんです。',
+          'これ、おみやげです！めいしははるとさんにもらったんです。',
+          'はるとさんからめいしをもらいました。これ、おみやげです！',
           'これ、おみやげです。どうぞ！',
           'そうたさん、これ、お土産です。ありがとう！',
         ],
@@ -211,9 +221,9 @@ function cenas(n: Level): Dialog {
         B1: ['あ、そのきれいなふくろは、わたしへのお土産ですか？うれしいです。', 'Ah, essa sacola bonita é um presente para mim? Que alegria!'],
       }),
       diz('aoi', {
-        A1: ['こちらへ、どうぞ！', '«Kochira e, dōzo!» Por aqui, fique à vontade!'],
-        A2: ['さあ、どうぞ！日本のあいさつ、言えますか？', 'Vamos lá, fique à vontade! Sabe dizer os cumprimentos em japonês?'],
-        B1: ['さあ、どうぞ！お祝いやお礼のあいさつを、ぜひ日本語で言ってみてください。', 'Fique à vontade! Tente dizer os cumprimentos de parabéns e agradecimento em japonês.'],
+        A1: ['家でのあいさつをれんしゅうしましょう！', '«Ie de no aisatsu o renshū shimashō!» Vamos praticar também o cumprimento de visita a uma casa!'],
+        A2: ['ここで家に来たときのあいさつも、れんしゅうしましょう。', 'Vamos praticar aqui também o cumprimento ao visitar uma casa.'],
+        B1: ['家に来たときのあいさつと、お祝いやお礼のあいさつを、ここでれんしゅうしましょう。', 'Vamos praticar aqui o cumprimento de visita, parabéns e agradecimentos.'],
       }),
       // eco cruzado do fio aji: degustação de dango com o Yūki
       diz('aoi', {

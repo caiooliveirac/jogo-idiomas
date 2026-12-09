@@ -83,8 +83,8 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: のほうがいいです + 買って行きます na boca do jogador; grava aji:daiki e manda ao Kenji
-        de: por('肉のほうがいいです。買って行きます。', '魚より、肉のほうがいいです。買って行きます。', '今日は魚より肉のほうがいいです。だんごも買って行きます。'),
-        pt: por('«Niku no hō ga ii desu. Katte ikimasu.» Carne é melhor. Vou comprar e levar.', 'Prefiro carne a peixe. Vou comprar e levar.', 'Hoje prefiro carne a peixe. Vou comprar dango para levar também.'), ok: true,
+        de: por('肉のほうがいいです。買って行きます。', '魚より、肉のほうがいいです。買って行きます。', '今日は魚より肉のほうがいいです。肉とだんごを買って行きます。'),
+        pt: por('«Niku no hō ga ii desu. Katte ikimasu.» Carne é melhor. Vou comprar e levar.', 'Prefiro carne a peixe. Vou comprar e levar.', 'Hoje prefiro carne a peixe. Vou comprar carne e dango para levar.'), ok: true,
         producoes: [
           'にくのほうがいいです。かっていきます。',
           'さかなのほうがいいです。かっていきます。',
@@ -124,7 +124,7 @@ function cenas(n: Level): Dialog {
       }),
       diz('kenji', {
         A1: ['原材料は、卵と小麦です。', '«Genzairyō wa, tamago to komugi desu.» Os ingredientes são ovo e trigo.'],
-        A2: ['パンの原材料には、卵と小麦がありますよ。', 'Nos ingredientes do pão há ovo e trigo.'],
+        A2: ['パンの原材料には、卵と小麦が入っていますよ。', 'Nos ingredientes do pão há ovo e trigo.'],
         B1: ['このパンの原材料を見ると、卵と小麦を使っていますよ。', 'Olhando os ingredientes deste pão, ele usa ovo e trigo.'],
       }),
       diz('kenji', {
@@ -150,25 +150,25 @@ function cenas(n: Level): Dialog {
         }), diz('kenji', {
           A1: ['卵を使っていますか？', '«Tamago o tsukatte imasu ka?» Usa ovo?'],
           A2: ['「卵を使っていますか」と聞いてみてください。', 'Tente perguntar: “Isto usa ovo?”.'],
-          B1: ['「これは卵を使っていますか」と店員に聞くと安心ですよ。', 'É bem seguro perguntar ao atendente: “Isto usa ovo?”.'],
+          B1: ['「これは卵を使っていますか」と店員に聞いてください。', 'Pergunte ao atendente: “Isto usa ovo?”.'],
         })],
       },
       { // curiosidade: 原材料 + 小麦 na boca do jogador
-        de: por('原材料は？小麦もありますか？', 'すみません、原材料に小麦もありますか？', 'けんじさん、このだんごの原材料に、小麦も入っていますか？'),
-        pt: por('«Genzairyō wa? Komugi mo arimasu ka?» Quais os ingredientes? Tem trigo também?', 'Com licença, nos ingredientes tem trigo também?', 'Kenji, nos ingredientes deste dango também entra trigo?'), ok: true, info: true,
+        de: por('だんごの原材料は？小麦も入っていますか？', 'すみません、だんごの原材料に小麦も入っていますか？', 'けんじさん、このだんごの原材料に、小麦も入っていますか？'),
+        pt: por('«Dango no genzairyō wa? Komugi mo haitte imasu ka?» Quais os ingredientes do dango? Tem trigo também?', 'Com licença, nos ingredientes do dango tem trigo também?', 'Kenji, nos ingredientes deste dango também entra trigo?'), ok: true, info: true,
         reply: [diz('kenji', {
-          A1: ['パンは卵と小麦です。', '«Pan wa tamago to komugi desu.» O pão tem ovo e trigo.'],
-          A2: ['パンは卵と小麦ですが、だんごはお米ですよ。', 'O pão leva ovo e trigo, mas o dango é feito de arroz.'],
-          B1: ['パンには卵と小麦が入っていますが、このだんごは卵を使っていませんよ。', 'O pão contém ovo e trigo, mas este dango não usa ovo.'],
+          A1: ['このだんごは、小麦なしです。', '«Kono dango wa, komugi nashi desu.» Este dango não leva trigo.'],
+          A2: ['このだんごはお米で、小麦は入っていませんよ。', 'Este dango é feito de arroz e não contém trigo.'],
+          B1: ['このだんごには小麦が入っていません。原材料を見てください。', 'Este dango não contém trigo. Confira a lista de ingredientes.'],
         })],
       },
       { // certa: 卵を使っていますか + 卵 + 小麦 / 原材料 na boca do jogador; grava aji:kenji e manda ao Yūki
-        de: por('卵を使っていますか？だんごにします。', 'すみません、これ、卵を使っていますか？だんごにします。', 'けんじさん、これは卵を使っていますか？原材料を見て、だんごにします。'),
-        pt: por('«Tamago o tsukatte imasu ka? Dango ni shimasu.» Usa ovo? Vou levar dango.', 'Com licença, isto usa ovo? Vou levar dango.', 'Kenji, isto usa ovo? Olhando os ingredientes, vou levar dango.'), ok: true,
+        de: por('だんごは卵を使っていますか？だんごにします。', 'すみません、このだんごは卵を使っていますか？だんごにします。', 'けんじさん、このだんごは卵を使っていますか？原材料を見て、だんごにします。'),
+        pt: por('«Dango wa tamago o tsukatte imasu ka? Dango ni shimasu.» O dango leva ovo? Vou levar dango.', 'Com licença, este dango leva ovo? Vou levar dango.', 'Kenji, este dango leva ovo? Olhando os ingredientes, vou levar dango.'), ok: true,
         producoes: [
-          'たまごをつかっていますか？',
-          'げんざいりょうに、たまごはありますか？',
-          'こむぎとたまごをつかっていますか？',
+          'たまごをつかっていますか？このだんごをください。',
+          'げんざいりょうに、たまごははいっていますか？だんごにします。',
+          'こむぎとたまごをつかっていますか？だんごをください。',
           'これは卵を使っていますか？だんごを買います。',
         ],
         set: ['aji:kenji'], reward: { xp: 10, friend: 'Kenji', stat: { leitura: 1 } }, rewardOnce: 'aji:kenji:xp', effect: 'fechar',
@@ -197,7 +197,7 @@ function cenas(n: Level): Dialog {
       diz('yuki', {
         A1: ['こんにちは！ユウキです。', '«Konnichiwa! Yūki desu.» Olá! Sou o Yūki.'],
         A2: ['こんにちは！だんごを買って来たんですね。', 'Olá! Você trouxe dango, né?'],
-        B1: ['こんにちは！だいきさんとけんじさんの店から、だんごを買って来たんですね。', 'Olá! Você trouxe dango da barraca do Daiki e do konbini do Kenji, né?'],
+        B1: ['こんにちは！けんじさんの店で、だんごを買って来たんですね。', 'Olá! Você trouxe dango do konbini do Kenji, né?'],
       }),
       diz('yuki', {
         A1: ['わあ、おいしそう！', '«Wā, oishisō!» Uau, parece gostoso!'],
@@ -250,7 +250,7 @@ function cenas(n: Level): Dialog {
         producoes: [
           'おいしそうですね！たべてみます。あまくておいしいです！',
           'だんごをたべてみます。あまくておいしいです。',
-          'おちゃをのんでみます。おいしそうですね！',
+          'だんご、おいしそうですね。たべてみたら、あまくておいしいです！',
           'わあ、おいしそうですね！甘くておいしいです！',
         ],
         set: ['aji:yuki'], reward: { xp: 20, friend: 'Yūki', stat: { cultura: 1 } }, rewardOnce: 'aji:yuki:xp', effect: 'fechar',

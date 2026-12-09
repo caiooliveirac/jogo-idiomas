@@ -151,10 +151,11 @@ describe('missão omiyage: estrutura, pureza e norte do currículo', () => {
     }
   })
 
-  it('todo Line.if de omiyage é flag própria de aji (eco cruzado sem mexer nos 4 fios anteriores)', () => {
+  it('Line.if de omiyage usa somente ecos de aji ou a condição canônica do cartão', () => {
     const validas = new Set(kyoto.fios!.flatMap(f => f.etapas.map(e => String(e.feito))))
     for (const n of LEVELS) for (const [id] of NOS) for (const l of falasDe(OMIYAGE[n][id])) {
       for (const c of ([] as unknown[]).concat(l.if ?? [])) {
+        if (id === 'sota_omiyage' && ['haruto:meishi', '!haruto:meishi'].includes(String(c))) continue
         expect(validas.has(String(c)), `${n} ${id} ${String(c)}`).toBe(true)
         expect(String(c), `${n} ${id}`).toMatch(/^aji:/)
       }
