@@ -35,7 +35,7 @@ import {
   normalizeCityProgress, capituloAtual, resolveNpcNode, resolveNpcStorylet, type CityProgress as StoryletCityProgress, type NpcMemory,
 } from './storylets.ts'
 import { addDiaryEntry, normalizeDiary, resolveDiaryEntry, type DiaryStore } from './diario.ts'
-import { askNpc, CANONICAL_KNOWLEDGE, type GuideHighlight, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
+import { askNpc, CANONICAL_KNOWLEDGE, npcProfileFor, type GuideHighlight, type KnowledgeBase, type NpcAnswer } from './conhecimento.ts'
 import type { OrderDef } from './encomendas.ts'
 import type { DiscoveryDef } from './descobertas.ts'
 import { executeProfessionAction, type ProfessionActionResult } from './profissoes.ts'
@@ -1668,7 +1668,7 @@ function wantsToTalk(g: Game, at: Vec, npcId: string): boolean {
 
 /** Morador com conhecimento continua conversável após a missão, incluindo o passante. */
 export function npcHasKnowledge(g: Game, id: string): boolean {
-  return CANONICAL_KNOWLEDGE.npcs[id]?.city === g.city.id
+  return npcProfileFor(CANONICAL_KNOWLEDGE, g.city.id, id) !== undefined
 }
 
 function openKnowledgeConversation(g: Game, npcId: string) {

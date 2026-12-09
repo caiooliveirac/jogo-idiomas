@@ -7,6 +7,7 @@ import {
   npcHasKnowledge, npcPos, npcStatusAtividade, sayFree, subtituloFim, triggerProfessionAction,
   useGloss, visibleChoices, visibleMotifs,
 } from '../core/game.ts'
+import { npcProfileFor } from '../core/conhecimento.ts'
 import { cityOrderProps, nearbyOrderPoint, type NearbyOrderMatch, type OrderDef } from '../core/encomendas.ts'
 import {
   activeDiscoveryDestination,
@@ -474,7 +475,7 @@ export function renderDialogHtml(
   // (a) Bloco "Perguntar fora de missão" só monta seu campo/🎤 quando está ativo (evita 2 inputs / 2 🎤 simultâneos).
   const askInnerHtml = (() => {
     if (!npcId || activeSubpanel !== 'perguntar') return ''
-    const npcProfile = CANONICAL_KNOWLEDGE.npcs[npcId]
+    const npcProfile = npcProfileFor(CANONICAL_KNOWLEDGE, g.city.id, npcId)
     const npcName = npcProfile?.name ?? names[npcId] ?? npcId
     const npcTone = npcProfile?.tone ?? 'morador local'
     const suggestions = suggestedQuestions(CANONICAL_KNOWLEDGE, g.city.id, npcId, s.flags, 4)
