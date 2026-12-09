@@ -4,9 +4,9 @@ import { curriculoDe } from '../../content/curriculo/index.ts'
 import { normalizarJa, romajiParaKana } from './escrita.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, boatosDentroDoMundo, lembrancasPertinentes, memoriaVazia, observarTurno, registroVazio, repertorio, unidadeAtual, validarAcao, dispensarPorNivel, aplicarMemoria } from './motor.ts'
-import { contextoCurto, sistemaEstavel } from './prompt.ts'
+import { contextoCurto, fichaDoMorador, REGRAS_VERSAO, regrasComuns, sistemaEstavel } from './prompt.ts'
 import { lerResposta } from './resposta.ts'
-import type { PedidoTurno, RespostaNpc } from './tipos.ts'
+import type { Contexto, Pauta, PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
 
 const ITENS = curriculoDe('ja')!.itens
@@ -92,11 +92,15 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     expect(tempoDesde(1000, 1000 + 24 * h)).toBe('ontem')
     expect(tempoDesde(1000, 1000 + 72 * h)).toBe('há 3 dias')
   })
-  it('lê JSON do modelo e descarta o que não serve; aceita até 4 balões curtos', () => {
+  it('lê JSON do modelo e descarta o que não serve; aceita até 4 balões e até 3 itens de ensino com nota longa', () => {
     expect(lerResposta('lixo')).toBeNull()
     const r = lerResposta('```json\n{"fala":[{"orig":"はい","rom":"hai","pt":"sim"}],"acao":"roubar","lembrar":[{"tipo":"contou","texto":"gosta de ipê","importancia":5}]}\n```')
     expect(r?.acao).toBe('nenhuma')
     expect(r?.lembrar[0]).toMatchObject({ importancia: 2, privada: false })
+    const nota1100 = 'Explicação detalhada do aparte do professor. '.repeat(25).trim()
+    expect(nota1100.length).toBeGreaterThan(1000)
+    expect(nota1100.length).toBeLessThan(1200)
+    const nota1400 = 'a'.repeat(1400)
     const r4 = lerResposta(JSON.stringify({
       fala: [
         { orig: '1', rom: '', pt: 'um' },
@@ -105,24 +109,77 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
         { orig: '4', rom: '', pt: 'quatro' },
         { orig: '5', rom: '', pt: 'cinco' },
       ],
+      ensino: [
+        { orig: '', rom: '', pt: 'inválido sem orig', nota: 'descartar' },
+        { orig: 'Could I have a coffee, please?', rom: '', pt: 'Eu poderia pedir um café, por favor?', nota: nota1100 },
+        { orig: 'Can I get a coffee?', rom: '', pt: 'Posso pegar um café?', nota: nota1400 },
+        { orig: 'A coffee, please.', rom: '', pt: 'Um café, por favor.', nota: 'Mais direto no balcão.' },
+        { orig: 'Quarto item excedente', rom: '', pt: 'Não deve entrar', nota: 'cortado pelo teto de 3' },
+      ],
     }))
     expect(r4?.fala).toHaveLength(4)
     expect(r4?.fala.map(x => x.orig)).toEqual(['1', '2', '3', '4'])
+    expect(r4?.ensino).toHaveLength(3)
+    expect(r4?.ensino.map(x => x.orig)).toEqual(['Could I have a coffee, please?', 'Can I get a coffee?', 'A coffee, please.'])
+    expect(r4?.ensino[0].nota).toBe(nota1100)
+    expect(r4?.ensino[1].nota).toHaveLength(1200)
+    expect(r4?.ensino[2].nota).toBe('Mais direto no balcão.')
   })
-  it('prompt (#835): prioriza resposta real, proíbe repetição, torna ensino opcional e libera 2 a 4 balões curtos', async () => {
-    const { REGRAS_VERSAO, regrasComuns } = await import('./prompt.ts')
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.14')
-    const regras = regrasComuns('en')
-    expect(regras).toContain('conversa vem PRIMEIRO')
-    expect(regras).toMatch(/RESPONDA DE FATO/)
-    expect(regras).toMatch(/Proibido repetir|NUNCA fuja da pergunta nem repita/)
-    expect(regras).toMatch(/ENSINO OPCIONAL/)
-    expect(regras).toMatch(/1 a 4 balões curtos/)
+  it('prompt (#852 / T-20): dois canais, premissa da relação, correção focada, continuidade e sem ensino opcional', () => {
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.15')
+    for (const lang of ['en', 'de', 'fr', 'ja', 'zh', 'arz']) {
+      const regras = regrasComuns(lang)
+      expect(regras, lang).toContain('Premissa da relação')
+      expect(regras, lang).toMatch(/brasileiro turista que está aprendendo/)
+      expect(regras, lang).toContain('Jeito de ensinar')
+      expect(regras, lang).toContain('Canal 1')
+      expect(regras, lang).toContain('Canal 2')
+      expect(regras, lang).toMatch(/Aparte do professor/i)
+      expect(regras, lang).toMatch(/NÃO é opcional/)
+      expect(regras, lang).toMatch(/NÃO tem teto de palavras/)
+      expect(regras, lang).toMatch(/até 3 itens/)
+      expect(regras, lang).toMatch(/pelo menos 2 variações úteis/)
+      expect(regras, lang).toMatch(/RESPONDA PRIMEIRO E DE FATO/)
+      expect(regras, lang).toMatch(/Proibido repetir/)
+      expect(regras, lang).toMatch(/1 a 4 balões curtos/)
+      expect(regras, lang).toMatch(/Correção focada/i)
+      expect(regras, lang).toMatch(/NUNCA invente erro/)
+      expect(regras, lang).toMatch(/Conversa não encerra cedo/)
+      expect(regras, lang).toMatch(/NÃO encerre a conversa/)
+      expect(regras, lang).toMatch(/reusando vocabulário recém-ensinado/)
+      expect(regras, lang).not.toMatch(/ENSINO OPCIONAL|não force aula em todo turno/i)
+    }
+  })
+  it('fichaDoMorador emite "Jeito de ensinar:" quando presente e omite quando ausente', () => {
+    const sem = { ...FICHAS_KYOTO.haruto, jeitoDeEnsinar: undefined }
+    const vazio = { ...FICHAS_KYOTO.haruto, jeitoDeEnsinar: '   ' }
+    const com = { ...FICHAS_KYOTO.haruto, jeitoDeEnsinar: 'Explica comparando com ferramentas da oficina e mostra duas formas naturais.' }
+    expect(fichaDoMorador(sem)).not.toContain('Jeito de ensinar:')
+    expect(fichaDoMorador(vazio)).not.toContain('Jeito de ensinar:')
+    expect(fichaDoMorador(com)).toContain('\nJeito de ensinar: Explica comparando com ferramentas da oficina e mostra duas formas naturais.\n')
+  })
+  it('contextoCurto: idioma do aparte por nível e hooks pauta/fase sem efeito quando ausentes', () => {
     const p = partidaVazia()
     const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-prompt01', ''), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
+    expect(c.pauta).toBeUndefined()
+    expect(c.fase).toBeUndefined()
     const ctx = contextoCurto(c)
     expect(ctx).toContain('não o conteúdo útil')
-    expect(ctx).toContain('2 a 4 balões')
+    expect(ctx).toContain('1 a 4 balões curtos')
+    expect(ctx).toContain('Aparte do professor ("ensino", até 3 itens, sem teto de palavras): em português do Brasil claro.')
+    expect(ctx).not.toContain('Pauta:')
+    expect(ctx).not.toContain('Fase:')
+    // Com pauta/fase explicitamente undefined, saída byte a byte idêntica
+    const cSemHooks: Contexto = { ...c, pauta: undefined, fase: undefined }
+    expect(contextoCurto(cSemHooks)).toBe(ctx)
+    // Em A2, aparte do professor pede idioma-alvo simples
+    const cA2 = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-prompt02', '', { nivel: 'A2' }), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
+    expect(contextoCurto(cA2)).toContain('no idioma-alvo simples (apoio curto em português só se necessário)')
+    // Quando preenchidos no futuro, os tipos Pauta e fase são aceitos pelo Contexto
+    const pauta: Pauta = { funcao: 'descrever objeto perdido', palavras: ['bag', 'blue'], gramatica: ['I lost my...'], variacoes: ['My bag is missing'] }
+    const ctxComHooks = contextoCurto({ ...c, pauta, fase: 'desenvolvimento' })
+    expect(ctxComHooks).toContain('Pauta: descrever objeto perdido · palavras: bag, blue · gramática: I lost my... · variações: My bag is missing.')
+    expect(ctxComHooks).toContain('Fase: desenvolvimento.')
   })
 })
 

@@ -203,6 +203,17 @@ export function fichaDerivada(city: CityContent, n: NpcDef, perfil?: NpcKnowledg
     ...(limites.some(x => /portugu[eê]s/i.test(x)) ? [] : ['Português: só entende o idioma da cidade.']),
     `Fatos do enredo, segredos de missões ou acontecimentos futuros do jogo que não estão nesta ficha nem no contexto (isso nunca inventa). Sobre o mundo real — cotidiano, cultura, comida, lugares e história local de ${nomeCidade} — sabe o que um morador real dessa cidade saberia e pode responder de verdade.`,
   ]
+  const estiloEnsino = cadencia === 'lacônico'
+    ? 'direto ao ponto, com exemplos curtos e práticos'
+    : cadencia === 'contador'
+      ? 'com pequenas histórias do dia a dia, comparações vivas e variações usadas na rua'
+      : 'paciente e curioso, propondo variações úteis e convidando o visitante a experimentar a frase'
+  const contextoEnsino = prof
+    ? `partindo de situações reais do próprio ofício (${curto(prof, 90)})`
+    : lugar
+      ? `usando cenas reais de ${lugar}`
+      : `usando situações do cotidiano de ${nomeCidade}`
+  const jeitoDeEnsinar = `Ensina ${estiloEnsino}, ${contextoEnsino}${tom ? `, mantendo o tom ${tom.toLowerCase()}` : ''}; mostra como se fala de verdade em ${nomeCidade} e sugere jeitos alternativos de dizer a mesma coisa.`
   return {
     id: n.id, nome, cidade: city.id, lang: city.lang, derivada: true, cenaPrimeiro: true,
     quem: partesQuem.length ? `${partesQuem.join('. ')}.` : `Morador de ${nomeCidade}; o jogador conhece este morador da cena em que diz: ${curto(semPonto(fala(falas[0]).pt))}.`,
@@ -214,6 +225,7 @@ export function fichaDerivada(city: CityContent, n: NpcDef, perfil?: NpcKnowledg
     jeitoDeFalar: estiloVoz
       ? `${estiloVoz}. Mantém o mesmo registro e tratamento (formal ou informal) das falas das cenas, falando com naturalidade e detalhes concretos.`
       : 'Mantém o mesmo registro, tratamento (formal ou informal) e expressões naturais das falas das cenas, respondendo com conteúdo útil e concreto.',
+    jeitoDeEnsinar,
     cadencia,
     humor: tom ? `Natural e coerente com o temperamento (${tom}).` : 'Natural e coerente com as falas das cenas.',
     gostos,

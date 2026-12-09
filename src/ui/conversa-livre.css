@@ -17,10 +17,14 @@
 .cl-orig { font-size: 18px }
 .cl-rom { color: #7a6a58; font-size: 13px; font-style: italic }
 .cl-pt { color: #4a5b4a; font-size: 13px }
-.cl-reform, .cl-ensino, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: 8px; font-size: 13px; display: flex; flex-direction: column }
+.cl-reform, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: 8px; font-size: 13px; display: flex; flex-direction: column }
 .cl-reform { background: #eef3ea }
-.cl-ensino { background: #eaf0f7 }
-.cl-ensino small { color: #44556a; margin-top: 2px }
+.cl-ensino-grupo { margin: 6px 0 4px; padding: 8px 10px; border-radius: 10px; background: #eaf0f7; border: 1px solid #cddae8; border-left: 3px solid #4a6fa5; display: flex; flex-direction: column; gap: 8px }
+.cl-ensino-titulo { font-size: 11.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #36527a; direction: ltr; text-align: left }
+.cl-ensino { margin: 0; padding: 0; font-size: 13px; display: flex; flex-direction: column; gap: 2px; background: transparent }
+.cl-ensino + .cl-ensino { border-top: 1px solid #d4e0ee; padding-top: 8px }
+.cl-ensino .cl-orig { font-size: 16px; font-weight: 600; color: #1f2d3d; overflow-wrap: anywhere }
+.cl-ensino small { color: #36475c; font-size: 13px; line-height: 1.45; margin-top: 3px; white-space: pre-line; overflow-wrap: anywhere }
 .cl-evento { background: #f7efd9 }
 .cl-jogador { align-self: flex-end; max-width: 85%; margin: 0; padding: 8px 10px; background: #6a3d2a; color: #fff; border-radius: 12px 4px 12px 12px }
 .cl-ajuda { padding: 0 12px }
@@ -38,8 +42,8 @@
 .cl-caderno ul { margin: 0; padding-left: 1.1rem; } .cl-caderno small { opacity: .7; }
 .cl-ap-form { display: flex; gap: .4rem; margin-top: .4rem; } .cl-ap-form input { flex: 1; text-transform: uppercase; }
 
-.cl [dir="rtl"] { unicode-bidi: isolate; text-align: right; }
-.cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left; }
+.cl [dir="rtl"] { direction: rtl; unicode-bidi: isolate; text-align: right; }
+.cl-rom, .cl-pt, .cl-ensino small:not([dir="rtl"]) { direction: ltr; unicode-bidi: isolate; text-align: left; }
 /* placeholder em português no campo RTL: lê-se da esquerda para a direita, encostado à direita (como no .livre do HUD) */
 .cl-form input[dir="rtl"]::placeholder { direction: ltr; text-align: right; }
 .cl-correcao { margin: .2rem 0 .4rem 1.6rem; font-size: .88rem; color: #7a3b16; } .cl-correcao s { opacity: .7; } .cl-correcao small { display: block; opacity: .8; }
@@ -154,6 +158,8 @@
 .cl-ajudas :focus-visible, .cl-form :focus-visible { outline: 3px solid #b8432f; outline-offset: 2px }
 
 @media (max-width: 640px) {
+  .cl-npc { max-width: 96% }
+  .cl-ensino-grupo { padding: 8px 9px; gap: 7px }
   .cl-ajudas { max-height: min(38vh, calc(var(--cl-altura, 100dvh) * .38)); min-height: 0; padding: 4px 8px 0 }
   .cl-aj-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px }
   .cl-aj-acao { font-size: 12.5px; padding: 4px 8px }
