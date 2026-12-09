@@ -5,6 +5,8 @@ import { CURRICULOS, itemCurriculo } from '../content/curriculo/index.ts'
 import { world } from '../content/world.ts'
 import { cobertura, normalizar, normalizarPalavras, trechosDaCidade, validarCurriculo, licoesDe, progressoLicoes, conferirNorte, servidoPor, contemFragmento, fragmentosDoItem, ID_CURRICULO } from './curriculo.ts'
 import { acharItens } from './conversa/motor.ts'
+import { percursoDoIdioma } from './conversa/consulta.ts'
+import { renderTrilhaHtml } from '../ui/trilha.ts'
 import { LEVELS } from './types.ts'
 import { FICHAS_STRASBOURG, PERCURSO_FR } from '../content/conversa/strasbourg.ts'
 
@@ -181,5 +183,32 @@ describe('francês na conversa livre de Strasbourg (#555)', () => {
     expect(acharItens('fr', CURRICULOS.fr.itens, 'Je voudrais un café.')).toContain('fr.lex.café')
     expect(acharItens('fr', CURRICULOS.fr.itens, 'Je voudrais un croissant.')).toContain('fr.lex.croissant')
     expect(acharItens('fr', CURRICULOS.fr.itens, 'Ma soeur vient à table.')).toContain('fr.can.familia')
+  })
+  it('cânone #645/#787: fr.licao.jogo-strasbourg-00 aponta roux, lucie e bastien na trilha sem alterar os assuntos (.can.) dos moradores', () => {
+    const city = world.cities.strasbourg!.content
+    const serve = servidoPor(city)
+    const esperados: Record<string, string[]> = {
+      roux: ['fr.lex.croissant', 'fr.lex.pain', 'fr.lex.café', 'fr.lex.four'],
+      lucie: ['fr.lex.tarte-flambée', 'fr.lex.jus-de-pomme', 'fr.lex.dîner', 'fr.lex.table'],
+      bastien: ['fr.lex.horloge', 'fr.lex.tram', 'fr.lex.cathédrale', 'fr.lex.apôtres'],
+    }
+    for (const [idNpc, lexIds] of Object.entries(esperados)) {
+      const npc = city.npcs.find(n => n.id === idNpc)!
+      for (const lexId of lexIds) {
+        expect(npc.curriculo, `${idNpc} declara ${lexId}`).toContain(lexId)
+        expect(serve.get(lexId), `${lexId} servido por ${idNpc}`).toContain(`strasbourg/morador:${idNpc}`)
+      }
+      // assuntos da conversa livre (src/main.ts) filtram apenas `.can.` — não são contaminados por `fr.lex.*`
+      const assuntos = (npc.curriculo ?? []).filter(id => id.includes('.can.'))
+      expect(assuntos.every(id => !id.startsWith('fr.lex.')), idNpc).toBe(true)
+      expect(assuntos.length, idNpc).toBe(4)
+    }
+    const per = percursoDoIdioma(CURRICULOS.fr, new Map(), city)
+    const l0 = per.licoes.find(l => l.id === 'fr.licao.jogo-strasbourg-00')!
+    expect(l0.onde).toEqual(['strasbourg/morador:roux', 'strasbourg/morador:lucie', 'strasbourg/morador:bastien'])
+    const html = renderTrilhaHtml(CURRICULOS.fr, new Map(), city)
+    const blocoL0 = html.slice(html.indexOf('data-licao="fr.licao.jogo-strasbourg-00"'))
+    expect(blocoL0).toContain('Onde praticar: Madame Roux, Lucie, Bastien')
+    expect(conferirNorte(city, CURRICULOS.fr)).toEqual([])
   })
 })

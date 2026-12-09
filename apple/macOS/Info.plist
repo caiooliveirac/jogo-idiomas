@@ -32,6 +32,10 @@
 	<string>desktop</string>
 	<key>JOGO_CLOUD_API_BASE</key>
 	<string>https://idiomas.mnrs.com.br/jogo/api</string>
+	<key>JOGO_ACCESS_CLIENT_ID</key>
+	<string>$(JOGO_ACCESS_CLIENT_ID)</string>
+	<key>JOGO_ACCESS_CLIENT_SECRET</key>
+	<string>$(JOGO_ACCESS_CLIENT_SECRET)</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Usado opcionalmente para praticar pronúncia e conversa por voz com os moradores.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

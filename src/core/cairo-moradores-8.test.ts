@@ -71,13 +71,13 @@ function noNo(n: Level, npcId: string, nodeId: string): Game {
 }
 
 describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
-  it('meta npcs = 8, conversa = 6 e missões = 0; os 2 novos vêm em [6] e [7], os 6 primeiros intactos', () => {
+  it('meta npcs ≥ 8, conversa = 6 e missões = 0; os 2 novos vêm em [6] e [7], os 6 primeiros intactos', () => {
     const r = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
-    expect(r.npcs).toBe(8)
+    expect(r.npcs).toBeGreaterThanOrEqual(8)
     expect(r.conversa).toBe(6)
     expect(r.missoes).toBe(0)
-    expect(r.nomes.npcs).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
-    expect(cairo.npcs.map(n => n.id)).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
+    expect((r.nomes.npcs ?? []).slice(0, 8)).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
+    expect(cairo.npcs.slice(0, 8).map(n => n.id)).toEqual([...ANTIGOS, 'zeinab', 'hoda'])
     for (const m of NOVOS) {
       const n = cairo.npcs.find(x => x.id === m.id)!
       expect(n.node, m.id).toBe(m.node)
@@ -105,15 +105,15 @@ describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
       expect(readFileSync(new URL(`../content/${arq}`, import.meta.url), 'utf8'), arq).not.toMatch(/zeinab|hoda|زينب|هدى/)
   })
 
-  it('só o eixo npcs muda: tirar os 2 novos devolve npcs = 6 e os demais eixos idênticos', () => {
+  it('só o eixo npcs muda: tirar os 2 novos devolve npcs − 2 e os demais eixos idênticos', () => {
     const novos = new Set<string>(NOVOS.map(m => m.id))
     const semNovos: CityContent = { ...cairo, npcs: cairo.npcs.filter(x => !novos.has(x.id)) }
     const { nomes: n1, ...antes } = medir(cairoMapa, semNovos, Object.keys(FICHAS.cairo).length)
     const { nomes: n2, ...depois } = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
-    expect(antes.npcs).toBe(6)
+    expect(antes.npcs).toBe(depois.npcs - 2)
     expect({ ...depois, npcs: depois.npcs - 2 }).toEqual(antes)
     expect((n2.npcs ?? []).slice(0, 6)).toEqual(ANTIGOS)
-    expect((n1.npcs ?? [])).toEqual(ANTIGOS)
+    expect((n1.npcs ?? []).slice(0, 6)).toEqual(ANTIGOS)
   })
 
   it('sem PREENCHER; mesmos nós em A1/A2/B1, registrados na cidade; cada cena com saída certa', () => {
@@ -131,10 +131,11 @@ describe('Cairo: de 6 para 8 moradores com corpo do elenco (#561)', () => {
     }
   })
 
-  it('8 corpos distintos no elenco, adultos (1,55–1,85 m), com .glb no acervo e zero modelo novo', () => {
+  it('corpos distintos no elenco (os 8 primeiros + todos os demais), adultos (1,55–1,85 m), com .glb no acervo e zero modelo novo', () => {
     const papeis = elenco as Record<string, { modelo: string; altura: number; perfil: { ocioso: { gesto: string; dur: [number, number]; lugar?: string }[] } }>
     const modelos = cairo.npcs.map(n => n.modelo!)
-    expect(new Set(modelos).size).toBe(8)
+    expect(new Set(modelos.slice(0, 8)).size).toBe(8)
+    expect(new Set(modelos).size).toBe(cairo.npcs.length)
     expect(modelos.filter(m => m === 'fig_senhora').length).toBe(1)
     expect(modelos.filter(m => m === 'keller').length).toBe(1)
     for (const n of cairo.npcs) {

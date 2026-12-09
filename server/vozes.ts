@@ -19,6 +19,7 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     nico: { id: 'aTTiK3YzK3dXETpuDE2h', nome: 'Ben - Effortless and Casual' }, // rapaz do café
     seidel: { id: 'NkMe1eztMQReztnhYfeX', nome: 'Irene - Friendly and Approachable' }, // dona da Weinstube
     lenz: { id: '87AwpS6yC86wa2WglbsK', nome: 'Michael Danisch' }, // arquivista, mais velho
+    lena: { id: 'N6qqKFFNwjlxdW6BXD71', nome: 'Lena (biblioteca, jovem, personagem animado)' }, // neta da Frau Hug (a mesma dos clipes gravados)
   },
   strasbourg: {
     roux: { id: 'd3AXX0BlgJHYFCuH9X88', nome: 'Emilie - Friendly podcast voice' }, // padeira

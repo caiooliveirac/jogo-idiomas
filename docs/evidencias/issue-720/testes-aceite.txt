@@ -1,0 +1,64 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22maprendizado da conta: os casos de Freiburg[2m > [22mselecionar "ohne Milch" com a Frau Hug registra apoio; dias depois, escrever ao Nico registra recuperação por escrito[32m 71[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22maprendizado da conta: os casos de Freiburg[2m > [22mescrita autônoma na conversa pontua como escrita, nunca como fala[32m 69[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22maprendizado da conta: os casos de Freiburg[2m > [22m"Schwarz, bitte" também resolve a intenção e deixa a evidência de "ohne" intacta[32m 57[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22maprendizado da conta: os casos de Freiburg[2m > [22m"lembrou depois de sete dias" exige recuperação observada depois do intervalo[32m 61[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mjanela de evidências e marcos[2m > [22mum idioma novo não apaga o antigo: a janela é por idioma e o índice guarda o que saiu dela[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mjanela de evidências e marcos[2m > [22mmarco antigo, contagens por período e exemplos continuam consultáveis depois de mais de 4.000 evidências[32m 27[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mjanela de evidências e marcos[2m > [22ma mesma tentativa reenviada não conta de novo[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mjanela de evidências e marcos[2m > [22mmigra o que o histórico prova: conta antiga ganha índice a partir das evidências guardadas[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mjanela de evidências e marcos[2m > [22mmigração do save: recuperação escrita gravada como fala volta para escrita[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mcena de missão e prática do Caderno[2m > [22mtocar numa opção é apoio; escrever uma variante que não estava na tela é recuperação por escrito[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mcena de missão e prática do Caderno[2m > [22m"tentar em outra situação" usa cena real da cidade; revelar, copiar e ter acabado de ver a forma registram ajuda[32m 46[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22mprática de palavras e revisão[2m > [22mver o sentido é contato, escolher é apoio, escrever a partir do português é recuperação por escrito[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/aprendizado.test.ts[2m > [22ma próxima conversa aproveita o que aconteceu[2m > [22mconta nova ouve a pergunta fechada do Nico; quem já pede sozinho ouve a aberta; o contexto só leva fatos do idioma[32m 66[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mescrita: o jogador pode escrever em kana, romaji ou português[2m > [22mromaji vira kana (Hepburn, mácron, n, consoante dobrada)[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mescrita: o jogador pode escrever em kana, romaji ou português[2m > [22macha os mesmos itens em escrita nativa e em romaji[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mevidência: exposição, resposta assistida e recuperação autônoma ficam separadas[2m > [22musar a sugestão aberta é assistida; ecoar a fala do morador também; sozinho é recuperado[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mevidência: exposição, resposta assistida e recuperação autônoma ficam separadas[2m > [22mrecuperado de novo com outro morador vira reutilizado[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mevidência: exposição, resposta assistida e recuperação autônoma ficam separadas[2m > [22mentender a fala anterior conta como entendido, com os apoios que estavam à vista[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mrepertório e percurso[2m > [22mA1 recém-chegado e A1 depois de vinte horas falam diferente[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mrepertório e percurso[2m > [22mperfil A1 novo começa no primeiro encontro; quem já usou os alvos segue; A2 começa no A2[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mprompt: ficha estável em cache, contexto curto separado[2m > [22mo prefixo não muda com hora, memória ou jogador[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mprompt: ficha estável em cache, contexto curto separado[2m > [22mcontexto diz há quanto tempo foi a última conversa[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mprompt: ficha estável em cache, contexto curto separado[2m > [22mlê JSON do modelo e descarta o que não serve[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mmemória da relação[2m > [22mcorrigir um fato atualiza a lembrança; promessa abre e cumpre; teto não apaga promessa aberta[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mmemória da relação[2m > [22mlembrança mencionada há pouco cede lugar; assunto puxado agora sobe[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mmemória da relação[2m > [22mmandarim: a palavra chinesa segmentada puxa a lembrança certa (o bloco inteiro não casava)[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mmemória da relação[2m > [22moutro morador só sabe o que não é privado e chegou pelo encontro do dia[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mturno no servidor[2m > [22mrepetir o mesmo turno devolve o mesmo resultado e não grava de novo[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mturno no servidor[2m > [22msem API, o modo local responde e registra; a venda só sai com pedido na fala[32m 11[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mturno no servidor[2m > [22ma segunda visita não é primeiro encontro e traz as lembranças[32m 16[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mturno no servidor[2m > [22mmodo local: "como se diz" e objeto à vista ensinam a palavra[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mcurrículo oficial: unidades e vendas só citam ids que existem[2m > [22malvos, requisitos, can e exige estão no currículo de japonês[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mcurrículo oficial: unidades e vendas só citam ids que existem[2m > [22mpartícula solta não vira evidência; pedido de dango em romaji casa[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mcaderno: registro contra o currículo[2m > [22mmostra fonte, evidência, lacuna, viagem e prova[32m 29[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mXi'an e Cairo: exemplos com ids reais do currículo[2m > [22munidade e venda de zh e arz citam itens que existem; normalização aceita pinyin e hanzi[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mXi'an e Cairo: exemplos com ids reais do currículo[2m > [22ma venda na conversa cobra o mesmo que a cena (paomo 300) e o prompt não chama a moeda de Xi'an de iene[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mdemo real de 07/12: falsos positivos que apareceram[2m > [22m"kara kimashita" não vira kara-motivo nem estação preferida; "nan desu ka" não é んです; romaji não prova katakana[32m 8[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22mdemo real de 07/12: falsos positivos que apareceram[2m > [22ma primeira visita continua primeira depois do primeiro turno[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22merros viram revisão (estilo Duolingo)[2m > [22mcorreção vira erro guardado; repetir o erro conta vezes; acertar sozinho depois espaça a revisão[32m 28[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22merros viram revisão (estilo Duolingo)[2m > [22macerto em romaji conta (ohayou = ohayō) e correção de frase já certa é descartada[32m 20[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22merros viram revisão (estilo Duolingo)[2m > [22mcorreção de duas frases fecha quando ele acerta só a frase que tinha errado[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/conversa/conversa.test.ts[2m > [22merros viram revisão (estilo Duolingo)[2m > [22mlerResposta aceita a correção e descarta a malformada[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mpersistência, idempotência e sincronização offline[2m > [22mdeduplica eventos por id e turnos elegíveis por turno (rerender, retry e sync repetida)[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mpersistência, idempotência e sincronização offline[2m > [22matualiza desfecho final de forma determinística sem duplicar contagem e sem regredir após enviou[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mpersistência, idempotência e sincronização offline[2m > [22mnovo ensaio deliberado com id novo conta separadamente, mas no mesmo turno conta 1 turno distinto[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mpersistência, idempotência e sincronização offline[2m > [22mnormaliza entradas corrompidas e faz merge multiaparelho idempotente sem duplicação[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mestatísticas por idioma e nível (zh A1, zh A2, de A1, ja A1), múltiplas ajudas no mesmo turno e abandono[2m > [22mduas ajudas no mesmo turno somam +1 em cada função e exatamente +1 no total de turnos assistidos, com percentuais exatos por (lang, nivel)[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mestatísticas por idioma e nível (zh A1, zh A2, de A1, ja A1), múltiplas ajudas no mesmo turno e abandono[2m > [22mcruza recuperações independentes posteriores reais (janela e índice permanente) e pagina ocorrências[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mgeração de prática relacionada sob demanda (gerarPraticaDeOcorrencia)[2m > [22mreutiliza cena cadastrada evitando o morador e a cena originais (Freiburg) e sintetiza quando só há cena do mesmo morador (Xi'an)[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mgeração de prática relacionada sob demanda (gerarPraticaDeOcorrencia)[2m > [22msintetiza Situacao sob demanda com outro morador de Xi'an e fecha ciclo com avaliarPratica → recuperação posterior[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mgeração de prática relacionada sob demanda (gerarPraticaDeOcorrencia)[2m > [22mfunciona mesmo sem fichas/cidade (cenário alternativo) evitando sempre o npc original[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mhonestidade pedagógica em motor.ts e turno.ts[2m > [22mconsulta de intenção (entender/ideias) NÃO impede recuperação autônoma; exposição de forma marca apoio específico[32m 15[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mhonestidade pedagógica em motor.ts e turno.ts[2m > [22majuda parcial (falta_palavra) marca só o item exposto como assistida e mantém o restante autônomo[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mhonestidade pedagógica em motor.ts e turno.ts[2m > [22mfluxo ponta a ponta em Xi'an: tradutor gera produção assistida; depois só com ideias vira recuperação independente posterior[32m 35[2mms[22m[39m
+ [32m✓[39m src/core/conversa/memoria-ajudas.test.ts[2m > [22mhonestidade pedagógica em motor.ts e turno.ts[2m > [22mprocessarTurno integra ajudasDoTurno em evidências, pista, oportunidades, objetivos julgados e revisão de erros[32m 134[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m55 passed[39m[22m[90m (55)[39m
+[2m   Start at [22m 12:03:20
+[2m   Duration [22m 2.47s[2m (tests 59%, import 29%, transform 11%, worker 1%)[22m
+

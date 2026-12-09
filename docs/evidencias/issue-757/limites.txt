@@ -1,0 +1,12 @@
+Limites conferidos por código:
+deploy/nginx.conf: client_max_body_size 512k
+server/app.ts: MAX_CORPO_CONTA = MAX_CORPO_SAVE = 512 * 1024; MAX_CORPO = 64 * 1024; MAX_CORPO_EVIDENCIAS = 256 * 1024; lerEvidencias aceita até 400 entradas.
+src/ui/conta.ts: fatias normais 44.000 bytes; evidências por tentativas inteiras, até 400 entradas; limite total save 524.288 bytes (conta + envelope); keepalive 56.000 bytes compartilhados.
+server/conta-sinc.test.ts: 413 para >512 KiB; código clássico e save válido.
+src/ui/progresso.test.ts: fila de 300 tentativas em japonês, 400 entradas de vocab e relação de morador; cada pedido fica abaixo de 64 KiB.
+src/ui/conta-sinc.test.ts: prazo de 5.000 ms, inclusive leitura do corpo, preservando fila.
+apple/Shared/GameSchemeHandler.swift: 1 MiB como limite nativo (o nginx continua sendo o limite efetivo); request 5 s; sem redirect/cache de API.
+Não houve benchmark de FPS, navegador, captura nem execução nativa WebKit neste Linux.
+
+Busca de URLs/chaves de APIs Anthropic, ElevenLabs, OpenAI em src/ (git grep filename-only): 0 arquivos.
+Busca de DOM (document., window., localStorage., HTMLElement, DOMParser) nos arquivos core alterados: 1 ocorrência em comentário preexistente que descreve ausência de localStorage; 0 referências executáveis.

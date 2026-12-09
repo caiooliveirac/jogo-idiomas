@@ -1,0 +1,5 @@
+- Estado: #761 t5 da #673, revisão local da integração (sem publicar).
+- Mudou: contrato, escuta honesta, fronteira TTS, cancelamento, catálogo/UI e telemetria; E2E HTTP loopback.
+- Verificado: 62 testes de aceite e check 3604/3604, build frontend+servidor, evidências nesta pasta; métricas SIMULADAS.
+- Próximo: orquestrador integra/publica; testar Safari iPhone em alto-falante e fone e copiar relatório.
+- Pendências: auditar disponibilidade/timbres Lena/Hug, escolher vozes egípcias confirmadas; vault e produção inacessíveis aqui.
