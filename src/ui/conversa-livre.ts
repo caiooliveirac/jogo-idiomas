@@ -133,7 +133,7 @@ export interface ControleTarefasConversa {
 export interface OpcoesAbrir { voz?: boolean; modoTeste?: boolean }
 
 /** Pedido com os campos da voz contínua e contexto opcional de tarefa comunicativa. */
-export type PedidoTurnoVoz = PedidoTurno & { tarefa?: TarefaTurno }
+export type PedidoTurnoVoz = Omit<PedidoTurno, 'tarefa'> & { tarefa?: TarefaTurno | PedidoTurno['tarefa'] }
 
 const ESTADO_VOZ: Record<EstadoVoz, string> = {
   parado: '', ouvindo: '● ouvindo', pensando: '… pensando', falando: '🔊 falando', interrompido: '✋ interrompido', texto: '📝 texto',
@@ -326,7 +326,10 @@ export function criarTransporteTurno(
     // se juntam à conta na próxima conexão.
     conta.inicioTurnoLocal()
     try {
-      const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
+      const pedLocal: PedidoTurno = ped.tarefa && 'modo' in ped.tarefa
+        ? (ped as PedidoTurno)
+        : { ...ped, tarefa: undefined }
+      const res = await processarTurno(conta.partida(), pedLocal, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
       conta.enfileirar(res.evidencias)
       conta.salvar()
       return { resultado: res }
@@ -343,11 +346,11 @@ export function respostaVoz(res: ResultadoTurno, voz?: VozDoTurno): RespostaVoz<
 
 /** Mesmo adaptador de PedidoTurno usado pela sessão real e pelo E2E sem navegador. */
 export function criarEnvioVoz(
-  pedido: (entrada: string, falado: boolean, turno: string) => PedidoTurno,
+  pedido: (entrada: string, falado: boolean, turno: string) => PedidoTurnoVoz,
   transporte: ReturnType<typeof criarTransporteTurno>,
 ) {
   return async (entrada: string, o: OpcoesEnvio) => {
-    const ped: PedidoTurno = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
+    const ped: PedidoTurnoVoz = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
     const x = await transporte(ped, o.sinal, true)
     return x ? respostaVoz(x.resultado, x.voz) : null
   }

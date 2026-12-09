@@ -585,9 +585,10 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
         reencontro: { tarefaId: 'strasbourg-padaria-troco-a1', npc: 'lucie', situacao: 'Pergunta o preço do pão', expressao: 'fr.can.preco' },
       },
     }) as PedidoTurnoVoz
-    expect(pedLimpo.tarefa?.id).toBe('strasbourg-padaria-troco-a1')
-    expect(pedLimpo.tarefa?.fase).toBe('reencontro')
-    expect(pedLimpo.tarefa?.reencontro?.npc).toBe('lucie')
+    const tarefaLimpa = pedLimpo.tarefa as TarefaTurno | undefined
+    expect(tarefaLimpa?.id).toBe('strasbourg-padaria-troco-a1')
+    expect(tarefaLimpa?.fase).toBe('reencontro')
+    expect(tarefaLimpa?.reencontro?.npc).toBe('lucie')
 
     // Payload inválido de tarefa é descartado sem quebrar o turno
     const pedInvalido = lerPedido({
