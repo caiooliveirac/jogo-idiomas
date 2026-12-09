@@ -275,7 +275,8 @@ describe('#777 · regressões dos três novos moradores', () => {
   it('preserva ficha derivada e os dados autorais anteriores (hash da versão anterior à #632)', () => {
     expect(fichasDaCidade(strasbourg, F, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
     const hash = createHash('sha256').update(JSON.stringify([{ roux: F.roux, lucie: F.lucie, bastien: F.bastien }, UNIDADES_FR.slice(0, 10)])).digest('hex')
-    expect(hash).toBe('c8dadf2c554f0ace4246f6454104423e73da77b36d50854edf8e136a270216fc')
+    // hash igual ao da main 7924954d (já com o cânone #645/#787 da Roux: abre às 6 h); a missão não altera esses dados
+    expect(hash).toBe('712ad4594a7c2186eb7802af7a491188b1d516eba0d2d9d04e93a5c575ef824f')
   })
 })
 
