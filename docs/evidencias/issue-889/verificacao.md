@@ -27,3 +27,13 @@
 | --- | --- | --- | --- | --- | --- |
 | `xian-qingzhensi` | `aqiang-qingzhensi` (`npcId: aqiang`) | `leitura-identificar` / `leitura` | Não (0) | `aqiang_qingzhensi`, `hejie_qingzhensi`, `liushifu_qingzhensi` | `qingzhensi:liushifu` |
 | `xian-liangpi` | `sujing-liangpi` (`npcId: sujing`) | `fala-livre` / `fala` (`exigeProducao: true`) | Não (0) | `sujing_liangpi`, `laozhou_liangpi`, `fangli_liangpi` | `liangpi:fangli` |
+
+## Zonas (`npm run zonas -- --base origin/main --zona cidade:xian`)
+
+```text
+fora da zona cidade:xian:
+  comum: src/content/desafios.ts
+```
+
+Apenas `src/content/desafios.ts` (+3 linhas: import de `QUESTS_XIAN`, comentário e spread `...QUESTS_XIAN` em `QUESTS`) está fora de `cidade:xian` (e `docs/evidencias/issue-889/verificacao.md` está em `livre`). Essa alteração mínima é indispensável porque `src/core/validar-storylets.ts` (`challenge-without-quest`) e `src/core/mundo-integridade.test.ts` exigem que todo desafio em `city.challenges` pertença a uma `QuestDef` registrada no catálogo global `QUESTS`.
+
