@@ -22,6 +22,7 @@ import {
   type CityProgress as StoryletCityProgress,
 } from '../core/storylets.ts'
 import type { CityContent, Level } from '../core/types.ts'
+import { normalizarProgressoTarefas, temProgressoTarefas } from '../core/conversa/tarefa-estado.ts'
 import { dueWords, vocabKey, vocabToLex, type VocabStore } from '../core/vocab.ts'
 
 export type { ChallengeDef, ChoiceReason, CityProgress, DiscoveryProgress, OrderProgress, SavedState, SavedWorldCity } from '../core/pedagogia.ts'
@@ -376,6 +377,9 @@ export function captureMemory(
   const discoveries = normalizeDiscoveriesMap(g.state.discoveries)
   if (Object.keys(discoveries).length > 0) mem.discoveries = discoveries
   else delete mem.discoveries
+  const tarefas = g.state.tarefas ? normalizarProgressoTarefas(g.state.tarefas) : undefined
+  if (tarefas && temProgressoTarefas(tarefas)) mem.tarefas = tarefas
+  else delete mem.tarefas
   mem.relogio = agoraJogo(g.state)
   mem.ultimaSessao = g.state.clockBase + Math.round(g.state.t * 1000)
   const cityInteriors = captureCityInteriors(g)
