@@ -14,6 +14,7 @@ import { atividadeEmAndamento, capituloAtual, newGame, npcPos, npcStatusAtividad
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { contemPalavras, fracaoNativa, normalizar, parecePortuguesBr } from './escrita.ts'
 import { conferirAcertos, correcoesValidas, registrarErros } from './erros.ts'
+import { fichasDaCidade } from './ficha-derivada.ts'
 import { moradorParaConversaLivre, substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, aplicarMemoria, boatosDentroDoMundo, dispensarPorNivel, memoriaVazia, registroVazio, unidadeAtual } from './motor.ts'
@@ -30,22 +31,64 @@ const semApi: Modelo = async () => null
 const deps = (modelo: Modelo = semApi, agora = 1_800_000_000_000) => ({ fichas: F, percurso: PERCURSO_DE, itens: ITENS, agora, modelo })
 const local = (npc: string, entrada: string, turno = 0) => respostaLocal({ ficha: F[npc], memoria: memoriaVazia(), entrada, turno, sugestoes: [], itens: ITENS })
 
+const ORIGINAIS_7 = ['hug', 'lena', 'lenz', 'nico', 'seidel', 'sommer', 'yilmaz'] as const
+const NOVOS_14 = ['ana', 'hanna', 'haruto', 'hoffmann', 'jonas', 'joris', 'klara', 'lukas', 'meier', 'mia', 'opa', 'selin', 'vogt', 'weber'] as const
+const SEM_MODELO = new Set(['jonas', 'hanna', 'opa', 'klara', 'lukas', 'weber'])
+const COM_IF = new Set(['ana', 'vogt'])
+const NO_UNICO_NOVOS = ['hanna', 'opa', 'klara', 'lukas', 'weber'] as const
+
 describe('Freiburg: fichas canônicas', () => {
-  it('exatamente 7 moradores que já existem na cidade, com corpo, preservando os 6 anteriores e Lena', () => {
-    expect(Object.keys(FICHAS.freiburg).sort()).toEqual(['hug', 'lena', 'lenz', 'nico', 'seidel', 'sommer', 'yilmaz'])
+  it('todos os 21 moradores com cena são autorais (0 derivados), preservando os 7 originais e adicionando os 14 novos', () => {
+    expect(Object.keys(FICHAS.freiburg).sort()).toEqual([...ORIGINAIS_7, ...NOVOS_14].sort())
     const npcs = world.cities.freiburg!.content.npcs
     for (const id of Object.keys(F)) {
       const n = npcs.find(x => x.id === id)
+      expect(n, id).toBeDefined()
+      expect(F[id]).toMatchObject({ id, cidade: 'freiburg', lang: 'de' })
+      expect(F[id].derivada, id).toBeUndefined()
+    }
+    // 7 originais mantêm modelo, sem `if`, e cadências exatas 2/2/3.
+    const cadOrig: Record<string, number> = {}
+    for (const id of ORIGINAIS_7) {
+      const n = npcs.find(x => x.id === id)
       expect(n?.modelo, id).toBeTruthy()
       expect(n?.if, id).toBeUndefined()
-      expect(F[id]).toMatchObject({ id, cidade: 'freiburg', lang: 'de' })
+      cadOrig[F[id].cadencia] = (cadOrig[F[id].cadencia] ?? 0) + 1
     }
-    const cad: Record<string, number> = {}
-    for (const f of Object.values(F)) cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
-    expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 3 })
+    expect(cadOrig).toEqual({ contador: 2, lacônico: 2, perguntador: 3 })
     expect([F.seidel.cadencia, F.lenz.cadencia, F.yilmaz.cadencia]).toEqual(['contador', 'lacônico', 'perguntador'])
     expect(F.lena.cadencia).toBe('perguntador')
+    // 14 novos coerentes com os metadados reais de freiburg.ts (sem modelo nos 6 previstos; `if` em ana e vogt; sem `oferece`).
+    for (const id of NOVOS_14) {
+      const n = npcs.find(x => x.id === id)!
+      if (SEM_MODELO.has(id)) expect(n.modelo, id).toBeUndefined()
+      else expect(n.modelo, id).toBeTruthy()
+      if (COM_IF.has(id)) expect(n.if, id).toBeTruthy()
+      else expect(n.if, id).toBeUndefined()
+      expect(F[id].oferece, id).toBeUndefined()
+    }
+    // Zero derivados restam em Freiburg.
+    const todas = fichasDaCidade(freiburg, FICHAS_FREIBURG)
+    expect(Object.keys(todas)).toHaveLength(21)
+    expect(Object.values(todas).filter(f => f.derivada)).toEqual([])
     expect(PERCURSOS.de).toBe(PERCURSO_DE)
+  })
+  it('#859: todas as 21 fichas têm jeitoDeEnsinar único e preenchido, e os 14 novos respeitam du/Sie das cenas', () => {
+    const estilos = Object.values(F).map(f => f.jeitoDeEnsinar?.trim() ?? '')
+    for (const f of Object.values(F)) {
+      expect(f.jeitoDeEnsinar?.trim().length ?? 0, f.id).toBeGreaterThan(40)
+    }
+    expect(new Set(estilos).size).toBe(21)
+    for (const id of ['hoffmann', 'meier', 'haruto', 'vogt', 'weber']) {
+      expect(F[id].jeitoDeFalar, id).toMatch(/\bSie\b/)
+      const falas = Object.values(F[id].local).flat().map(f => f.orig).join(' ')
+      expect(falas, id).not.toMatch(/\b(du|dich|dir|kommst|hast|bist)\b/)
+    }
+    for (const id of ['jonas', 'mia', 'joris', 'selin', 'ana', 'hanna', 'opa', 'klara', 'lukas']) {
+      expect(F[id].jeitoDeFalar, id).toMatch(/\bdu\b/)
+      const falas = Object.values(F[id].local).flat().map(f => f.orig).join(' ')
+      expect(falas, id).not.toMatch(/\b(Sie|Ihnen)\b/)
+    }
   })
   it('contraste de tratamento: Hug e Sommer de Sie, Nico e Lena de du', () => {
     expect(F.hug.jeitoDeFalar).toMatch(/\bSie\b/)
@@ -76,10 +119,13 @@ describe('Freiburg: fichas canônicas', () => {
       expect(F[e.com], `${f.id} → ${e.com}`).toBeDefined()
       expect(F[e.com].encontros, `${e.com} ↔ ${f.id}`).toContainEqual({ com: f.id, hora: e.hora })
     }
-    const pares = new Set(Object.values(F).flatMap(f => f.encontros.map(e => [f.id, e.com].sort().join('-'))))
-    expect([...pares].sort()).toEqual(['hug-nico', 'hug-sommer', 'lenz-seidel', 'lenz-yilmaz', 'nico-sommer', 'seidel-yilmaz'])
-    // Os 3 originais seguem sem encontro com os novos (fichas intocadas).
+    const paresOrig = new Set(ORIGINAIS_7.flatMap(id => F[id].encontros.map(e => [id, e.com].sort().join('-'))))
+    expect([...paresOrig].sort()).toEqual(['hug-nico', 'hug-sommer', 'lenz-seidel', 'lenz-yilmaz', 'nico-sommer', 'seidel-yilmaz'])
+    // Os 7 originais seguem sem encontro com os novos (pares originais intocados).
     for (const id of ['hug', 'sommer', 'nico']) expect(F[id].encontros.every(e => ['hug', 'sommer', 'nico'].includes(e.com)), id).toBe(true)
+    for (const id of ['seidel', 'lenz', 'yilmaz']) expect(F[id].encontros.every(e => ['seidel', 'lenz', 'yilmaz'].includes(e.com)), id).toBe(true)
+    expect(F.lena.encontros).toEqual([])
+    for (const id of NOVOS_14) expect(F[id].encontros.every(e => (NOVOS_14 as readonly string[]).includes(e.com)), id).toBe(true)
   })
   it('objetos e falas locais: alemão sem romanização, português preenchido, 7 campos', () => {
     for (const f of Object.values(F)) {
@@ -345,12 +391,17 @@ describe('Freiburg: turno completo (motor + memória + evidência)', () => {
 describe('Freiburg: gatilho não engole a história', () => {
   const novo = () => newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
   const temFicha = (id: string) => Boolean(F[id])
-  it('Kyoto (nó único) segue virando conversa livre; os 7 moradores de Freiburg (capítulos ou atividade) não', () => {
+  it('Kyoto (6 originais de nó único) segue virando conversa livre; em Freiburg os 7 originais e 9 novos com capítulos dão false, e os 5 novos de nó único dão true', () => {
     const g = novo()
-    for (const id of Object.keys(F)) expect(substituiCena(g, id, Boolean(F[id].cenaPrimeiro)), id).toBe(false)
+    for (const id of ORIGINAIS_7) expect(substituiCena(g, id, Boolean(F[id].cenaPrimeiro)), id).toBe(false)
+    for (const id of NOVOS_14) {
+      const esperado = (NO_UNICO_NOVOS as readonly string[]).includes(id)
+      expect(substituiCena(g, id, Boolean(F[id].cenaPrimeiro)), id).toBe(esperado)
+    }
     expect(substituiCena(g, 'lena')).toBe(false)
     const k = world.cities.kyoto!.content
-    expect(k.npcs.filter(n => FICHAS.kyoto[n.id] && !FICHAS.kyoto[n.id]?.cenaPrimeiro).every(n => !n.capitulos?.length)).toBe(true)
+    const kyotoOrig = new Set(['haruto', 'tanaka', 'mei', 'fumiko', 'kazuo', 'kosei'])
+    expect(k.npcs.filter(n => kyotoOrig.has(n.id) && FICHAS.kyoto[n.id] && !FICHAS.kyoto[n.id]?.cenaPrimeiro).every(n => !n.capitulos?.length)).toBe(true)
   })
   it('#675: Lena (atividade do barquinho) nunca é engolida durante a missão; conversa livre só abre após concluir', () => {
     const g = novo()

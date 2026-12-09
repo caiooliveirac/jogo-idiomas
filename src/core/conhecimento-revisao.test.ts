@@ -192,7 +192,10 @@ describe('revisão adversarial #648: destaques reais e cobertura de FICHAS', () 
         if (ficha.cenaPrimeiro && !base.npcs[npcId]) continue
         const perfil = base.npcs[npcId]
         expect(perfil, `${cityId}/${npcId}`).toBeDefined()
-        expect(perfil.city).toBe(cityId)
+        // Moradores viajantes presentes em duas cidades (ex.: Haruto em Kyoto/Freiburg, Joris em Freiburg/Strasbourg)
+        // mantêm um perfil canônico único em base.npcs vinculado a uma das cidades onde atuam.
+        const cidadesDoNpc = Object.entries(FICHAS).filter(([, fs]) => npcId in fs).map(([c]) => c)
+        expect(cidadesDoNpc, `${cityId}/${npcId}`).toContain(perfil.city)
         expect(perfil.profession?.trim().length).toBeGreaterThan(0)
         const limits = Array.isArray(perfil.limits) ? perfil.limits : perfil.limits ? [perfil.limits] : []
         expect(limits.length).toBeGreaterThan(0)
