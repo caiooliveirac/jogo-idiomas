@@ -50,8 +50,14 @@ import {
 const CHAVE_CAMADAS = 'jogo-idiomas:camadas' as const
 const CHAVE_CONTINUA = 'jogo-idiomas:conversa-continua' as const
 const CHAVE_VOZ = 'jogo-idiomas:voz-teste' as const
-/** Tempo máximo de espera do servidor (#657/#879): 20 s para Opus com esforço médio em rede móvel (nginx usa 30 s). */
-export const TIMEOUT_CONVERSA_MS = 20_000
+/**
+ * Tempo máximo de espera do servidor (#657/#879/#988): sem internet, a conversa cai no motor local em vez de travar.
+ * Precisa cobrir um turno real do modelo (Opus 5.5: 8–15 s com ficha rica no esforço low, mais no medium). Com 5 s o
+ * aparelho desistia de TODO turno, o servidor cancelava a chamada ao modelo junto e o jogador só via as falas de
+ * reserva do motor local, repetidas. 30 s acompanha o `proxy_read_timeout` do nginx. Sem rede de verdade,
+ * `navigator.onLine` já corta na hora.
+ */
+export const TIMEOUT_CONVERSA_MS = 30_000
 
 export interface Camadas { orig: boolean; rom: boolean; pt: boolean }
 

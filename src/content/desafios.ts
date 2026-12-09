@@ -7,6 +7,7 @@ import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
 import { QUESTS_DUBLIN } from './dublin-desafios.ts'
 import { QUESTS_KYOTO } from './kyoto-desafios.ts'
 import { QUESTS_XIAN } from './xian-desafios.ts'
+import { QUESTS_CAIRO } from './cairo-desafios.ts'
 
 export const DESAFIO_BARCO: ChallengeDef = {
   // ID estável da proposta original; sem mp3 do barco a modalidade entregue é textual.
@@ -236,4 +237,6 @@ export const QUESTS: QuestDef[] = [
   ...QUESTS_XIAN,
   // Kyoto (#926): 2 quests dos desafios pedagógicos (michi e shiki).
   ...QUESTS_KYOTO,
+  // Cairo (#986): 2 quests dos desafios pedagógicos (fanus e dikka).
+  ...QUESTS_CAIRO,
 ]

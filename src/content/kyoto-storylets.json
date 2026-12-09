@@ -131,6 +131,138 @@
           "omiyage:aoi"
         ]
       }
+    },
+    {
+      "id": "ren-shigoto",
+      "npcId": "ren",
+      "title": "Imprevisto no trabalho",
+      "summary": "Avisar o Ren sobre o ventilador parado e perguntar como usar, pedir licença rápida ao Sora no templo e combinar com o Yamada-san para sair mais cedo por causa de um compromisso.",
+      "entryNode": "ren_shigoto",
+      "nodes": [
+        "sora_shigoto",
+        "yamada_shigoto"
+      ],
+      "interests": [
+        "trabalho",
+        "etiqueta",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-shigoto",
+      "conditions": {
+        "ifFlags": [
+          "ren:kanna",
+          "michi:ren"
+        ],
+        "notFlags": [
+          "shigoto:ren",
+          "shigoto:yamada"
+        ]
+      }
+    },
+    {
+      "id": "sakura-genki",
+      "npcId": "sakura",
+      "title": "Cuidar da saúde",
+      "summary": "Explicar sintomas leves à Sakura no café em frente ao templo, ler a bula do remédio com a Naoko na Ninenzaka e trocar conselhos e hábitos de saúde com a Mika.",
+      "entryNode": "sakura_genki",
+      "nodes": [
+        "naoko_genki",
+        "mika_genki"
+      ],
+      "interests": [
+        "saude",
+        "rotulo",
+        "cotidiano"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-genki",
+      "conditions": {
+        "ifFlags": [
+          "sakura:l02",
+          "kara:sakura"
+        ],
+        "notFlags": [
+          "genki:sakura",
+          "genki:mika"
+        ]
+      }
+    },
+    {
+      "id": "sakura-kara",
+      "npcId": "sakura",
+      "title": "De onde viemos?",
+      "summary": "Perguntar a origem da Sakura e dizer a sua diante do cartão de visitas no café, conversar com o Yūki de Osaka na casa de chá da Tanaka e indicar onde fica a catraca ao Sota na estação.",
+      "entryNode": "sakura_kara",
+      "nodes": [
+        "yuki_kara",
+        "sota_kara"
+      ],
+      "interests": [
+        "apresentacao",
+        "cultura",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-kara",
+      "conditions": {
+        "ifFlags": [
+          "sakura:l02"
+        ],
+        "notFlags": [
+          "kara:sakura",
+          "kara:sota"
+        ]
+      }
+    },
+    {
+      "id": "sora-matsuri",
+      "npcId": "sora",
+      "title": "O festival do templo",
+      "summary": "Combinar com o Sora a hora e o local do encontro para o festival do templo, pedir a recomendação e o dango na barraca do Daiki e comprar chá contando do seu trabalho no konbini do Kenji.",
+      "entryNode": "sora_matsuri",
+      "nodes": [
+        "daiki_matsuri",
+        "kenji_matsuri"
+      ],
+      "interests": [
+        "festival",
+        "comida",
+        "cotidiano"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "kyoto-matsuri",
+      "conditions": {
+        "ifFlags": [
+          "sora:l12"
+        ],
+        "notFlags": [
+          "matsuri:sora",
+          "matsuri:kenji"
+        ]
+      }
     }
   ]
 }

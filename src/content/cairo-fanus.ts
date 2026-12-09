@@ -94,7 +94,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Il-fānūs il-kibīr lil-gāmiʿ?» A lanterna grande é para a mesquita?', 'A lanterna grande é para a mesquita?', 'A lanterna grande é para a mesquita?'),
         ok: true,
         info: true,
-        producoes: ['الفانوس الكبير للجامع', 'الفانوس للجامع', 'الفانوس ده للجامع', 'el fanoos lel gami3'],
+        producoes: ['الفانوس للجامع', 'الفانوس ده للجامع', 'el fanoos lel gami3'],
         reply: [diz('amira', {
           A1: ['أيوه! لجامع قلاوون في شارع المعز.', '«Aywa! Li-gāmiʿ ʾAlāwūn fi šāriʿ il-muʿizz.» Sim! Para a mesquita do Complexo de Qalawun na rua al-Muizz.'],
           A2: ['أيوه يا حبيبي! لجامع قلاوون الكبير في شارع المعز.', 'Sim, meu querido! Para a grande mesquita do Complexo de Qalawun na rua al-Muizz.'],
@@ -130,7 +130,7 @@ function cenas(n: Level): Dialog {
         de: 'الجامع في المحطة؟',
         pt: por('«Il-gāmiʿ fi l-maḥaṭṭa?» A mesquita fica na estação?', 'A mesquita fica na estação?', 'A mesquita fica na estação?'),
         ok: false,
-        producoes: ['الجامع في المحطة', 'جامع قلاوون في المحطة', 'في المحطة', 'el gami3 fel mahatta'],
+        producoes: ['جامع قلاوون في المحطة', 'في المحطة', 'el gami3 fel mahatta'],
         reply: [
           diz('hoda', {
             A1: ['لأ يا حبيبي! المحطة ورا في آخر الشارع.', '«Laʾ ya ḥabībi! Il-maḥaṭṭa wara fi āxir iš-šāriʿ.» Não, meu querido! A estação fica lá atrás, no fim da rua.'],
@@ -176,7 +176,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Gāmiʿ ʾAlāwūn ʾadīm?» A mesquita do Complexo de Qalawun é antiga?', 'A mesquita do Complexo de Qalawun é antiga?', 'A mesquita do Complexo de Qalawun é antiga?'),
         ok: true,
         info: true,
-        producoes: ['جامع قلاوون قديم', 'الجامع قديم', 'هو الجامع قديم', 'gami3 qalawun adim', 'el gami3 adim'],
+        producoes: ['الجامع قديم', 'هو الجامع قديم', 'gami3 qalawun adim', 'el gami3 adim'],
         reply: [diz('hoda', {
           A1: ['أيوه، قديم أوي وجميل! قلب شارع المعز.', '«Aywa, ʾadīm ʾawi w-gamīl! ʾAlb šāriʿ il-muʿizz.» Sim, muito antiga e bonita! O coração da rua al-Muizz.'],
           A2: ['أيوه يا حبيبي، قديم أوي وجميل! الناس بتيجي تشوفه كل يوم.', 'Sim, meu querido, muito antiga e bonita! As pessoas vêm vê-la todo dia.'],
@@ -212,7 +212,7 @@ function cenas(n: Level): Dialog {
         de: 'مع السلامة! عايز شاي.',
         pt: por('«Maʿa s-salāma! ʿĀyiz šāy.» Tchau! Quero chá.', 'Tchau! Quero chá.', 'Tchau! Quero chá.'),
         ok: false,
-        producoes: ['مع السلامة عايز شاي', 'مع السلامة', 'عايز شاي', 'ma3a salama ayez shay'],
+        producoes: ['مع السلامة', 'عايز شاي', 'ma3a salama ayez shay'],
         reply: [
           diz('omar', {
             A1: ['مع السلامة وإنت لسه جاي يا باشا؟', '«Maʿa s-salāma w-inta lissa gayy ya bāša?» Tchau e você acabou de chegar, chefe?'],
@@ -258,7 +258,7 @@ function cenas(n: Level): Dialog {
         pt: por('«It-taksi lil-gāmiʿ bikām?» Quanto custa o táxi até a mesquita?', 'Quanto custa o táxi até a mesquita?', 'Quanto custa o táxi até a mesquita?'),
         ok: true,
         info: true,
-        producoes: ['التاكسي للجامع بكام', 'بكام التاكسي للجامع', 'بكام للجامع', 'el taxi lel gami3 bekam'],
+        producoes: ['بكام التاكسي للجامع', 'بكام للجامع', 'el taxi lel gami3 bekam'],
         reply: [diz('omar', {
           A1: ['ببلاش يا باشا! أميرة وهدى جيراني.', '«Bibalāš ya bāša! Amīra w-Hoda gīrāni.» De graça, chefe! A Amira e a Hoda são minhas vizinhas.'],
           A2: ['ببلاش يا باشا، مفيش فلوس! أميرة وهدى جيراني في الشارع.', 'De graça, chefe, sem dinheiro! A Amira e a Hoda são minhas vizinhas na rua.'],

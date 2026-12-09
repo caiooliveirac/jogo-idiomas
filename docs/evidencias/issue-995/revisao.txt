@@ -1,0 +1,10 @@
+$ npx vitest run src/core/cairo-fios-6-revisao.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  1 passed (1)
+      Tests  53 passed (53)
+   Start at  19:13:51
+   Duration  4.99s (tests 81%, import 10%, transform 8%)
+

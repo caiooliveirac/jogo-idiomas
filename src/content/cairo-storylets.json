@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "cityId": "cairo",
+  "storylets": [
+    {
+      "id": "amira-fanus",
+      "npcId": "amira",
+      "title": "A lanterna da mesquita",
+      "summary": "Pechinchar uma lanterna de cobre com a Amira no Largo do Khan, perguntar à Hoda onde fica a mesquita do Complexo de Qalawun e combinar a corrida de táxi com o Omar no Suq al-Sagha.",
+      "entryNode": "amira_fanus",
+      "nodes": [
+        "hoda_fanus",
+        "omar_fanus"
+      ],
+      "interests": [
+        "mercado",
+        "caminho",
+        "oficio"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-fanus",
+      "conditions": {
+        "ifFlags": [
+          "amira:oda"
+        ],
+        "notFlags": [
+          "fanus:amira",
+          "fanus:omar"
+        ]
+      }
+    },
+    {
+      "id": "hoda-dikka",
+      "npcId": "hoda",
+      "title": "A bolsa no banco",
+      "summary": "Ajudar a Hoda a localizar a bolsa esquecida no banco da calçada, avisar o Omar na entrada sul do Suq al-Sagha e deixar a bolsa em segurança na mesa da sala da Amira.",
+      "entryNode": "hoda_dikka",
+      "nodes": [
+        "omar_dikka",
+        "amira_dikka"
+      ],
+      "interests": [
+        "vizinhanca",
+        "cotidiano",
+        "caminho"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-dikka",
+      "conditions": {
+        "ifFlags": [
+          "hoda:kushari"
+        ],
+        "notFlags": [
+          "dikka:hoda",
+          "dikka:amira"
+        ]
+      }
+    }
+  ]
+}

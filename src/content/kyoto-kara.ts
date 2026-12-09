@@ -83,9 +83,9 @@ function cenas(n: Level): Dialog {
         de: por('どちらからですか？わたしはブラジルから来ました。', 'わたしは、ブラジルから来ました。さくらさんは、どちらからですか？', 'ご出身は、どちらですか？わたしはブラジルから来ました。'),
         pt: por('«Dochira kara desu ka? Watashi wa Burajiru kara kimashita.» De onde você vem? Eu vim do Brasil.', 'Eu vim do Brasil. E você, Sakura, de onde é?', 'Qual é a sua origem? Eu vim do Brasil.'), ok: true,
         producoes: por(
-          ['どちらからですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'どちらからきましたか？'],
+          ['わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'どちらからきましたか？'],
           ['どちらからですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'さくらさんは、どちらからきましたか？'],
-          ['ご出身は、どちらですか？', 'わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'ごしゅっしんは、どちらですか？'],
+          ['わたしはブラジルから来ました。', 'ブラジルから来ましたよ。', 'ブラジルからきました。', 'ごしゅっしんは、どちらですか？'],
         ),
         set: ['kara:sakura'], reward: { xp: 10, friend: 'Sakura', stat: { cultura: 1 } }, rewardOnce: 'kara:sakura:xp', effect: 'fechar',
         reply: [diz('sakura', {
@@ -214,7 +214,7 @@ function cenas(n: Level): Dialog {
         de: por('改札は、あそこです。', '改札は、あそこです。出口の前です。', 'あそこです。改札は、出口の前にあります。'),
         pt: por('«Kaisatsu wa, asoko desu.» A catraca é ali.', 'A catraca é ali. Fica antes da saída.', 'É ali. A catraca fica antes da saída.'), ok: true,
         producoes: por(
-          ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。', 'かいさつは、あそこです。', 'あそこですよ。'],
+          ['あそこです。', '改札は、あそこですね。', 'かいさつは、あそこです。', 'あそこですよ。'],
           ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。', 'かいさつは、あそこです。', 'あそこですよ。'],
           ['改札は、あそこです。', 'あそこです。', '改札は、あそこですね。', 'かいさつは、あそこです。', 'あそこですよ。'],
         ),

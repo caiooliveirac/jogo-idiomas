@@ -25,10 +25,15 @@ const fichasDe = (cidade: string) => fichasDaCidade(world.cities[cidade].content
 /** Piso derivado puro (sem fichas autorais): testa o motor diretamente, mesmo quando todas as cidades tiverem fichas autorais. */
 const pisoDerivado = (cidade: string) => Object.values(fichasDaCidade(world.cities[cidade].content, {}, CANONICAL_KNOWLEDGE.npcs))
 const jogo = (cidade: string): Game => newGame(world.cities[cidade].content, world.cities[cidade].map, 'A1', { now: T0, freeExplore: true }, rpg)
-/** Morador com cena que termina (`done`) e sem capítulos, avaliado pelo piso derivado. */
+/**
+ * Morador com cena que termina (`done`), avaliado pelo piso derivado; prefere sem capítulos, aceitando com
+ * capítulos quando todos os derivados da cidade já os têm (#984/#997 deram capítulos a moradores do Cairo).
+ */
 function comCenaQueTermina(cidade: string) {
   const fs = fichasDaCidade(world.cities[cidade].content, {}, CANONICAL_KNOWLEDGE.npcs)
-  return world.cities[cidade].content.npcs.find(n => fs[n.id]?.derivada && n.done && !n.capitulos?.length && !n.if)!
+  const npcs = world.cities[cidade].content.npcs
+  return npcs.find(n => fs[n.id]?.derivada && n.done && !n.capitulos?.length && !n.if)
+    ?? npcs.find(n => fs[n.id]?.derivada && n.done && !n.if)!
 }
 
 describe('todo morador com cena própria tem ficha', () => {
@@ -256,7 +261,7 @@ describe('gatilho: a cena vem primeiro (`cenaPrimeiro` e derivada); a conversa l
       perto(g, n.id)
       expect(resolveNpcNode(g.state, g.city, n.id), cidade).toBe(n.node)
       expect(conversaLivreDerivada(g, cenaPrimeiro), cidade).toBeNull()
-      g.state.flags.push(n.done!)
+      g.state.flags.push(n.done!, ...(n.capitulos?.map(c => c.done).filter((d): d is string => Boolean(d)) ?? []))
       expect(resolveNpcNode(g.state, g.city, n.id), cidade).toBeNull()
       // testes e robô (sem modo convite): abre direto
       expect(conversaLivreDerivada(g, cenaPrimeiro), cidade).toEqual({ npc: n.id, abrir: true })
