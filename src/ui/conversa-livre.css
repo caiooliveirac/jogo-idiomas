@@ -21,11 +21,27 @@
 .cl-rom { color: #7a6a58; font-size: var(--fs-leitura, 14px); font-style: italic }
 .cl-pt { color: #4a5b4a; font-size: var(--fs-leitura, 14px) }
 .cl .vocab-alvo { cursor: pointer; min-width: 44px; min-height: 44px }
-.cl-reform, .cl-ensino, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: 8px; font-size: var(--fs-leitura, 14px); display: flex; flex-direction: column }
+.cl-reform, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: 8px; font-size: var(--fs-leitura, 14px); display: flex; flex-direction: column }
 .cl-reform { background: #eef3ea }
-.cl-ensino { background: #eaf0f7 }
-.cl-ensino small { color: #44556a; margin-top: 2px; font-size: var(--fs-leitura, 14px) }
+.cl-ensino-grupo { margin: 6px 0 4px; padding: 8px 10px; border-radius: 10px; background: #eaf0f7; border: 1px solid #cddae8; border-left: 3px solid #4a6fa5; display: flex; flex-direction: column; gap: 8px }
+.cl-ensino-titulo { font-size: 11.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #36527a; direction: ltr; text-align: left }
+.cl-ensino { margin: 0; padding: 0; font-size: var(--fs-leitura, 14px); display: flex; flex-direction: column; gap: 2px; background: transparent }
+.cl-ensino + .cl-ensino { border-top: 1px solid #d4e0ee; padding-top: 8px }
+.cl-ensino .cl-orig { font-size: var(--fs-escolha, 16px); font-weight: 600; color: #1f2d3d; overflow-wrap: anywhere }
+.cl-ensino small { color: #36475c; margin-top: 3px; font-size: var(--fs-leitura, 14px); line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere }
 .cl-evento { background: #f7efd9 }
+.cl-aula-barra { padding: 4px 12px; background: #f4ecdd; border-bottom: 1px solid #e4d8c4; flex-shrink: 0 }
+.cl-aula-progresso { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #5b4938 }
+.cl-aula-passos { display: inline-flex; gap: 4px; align-items: center }
+.cl-aula-ponto { width: 7px; height: 7px; border-radius: 50%; background: #d6c8b0 }
+.cl-aula-ponto-feita { background: #4a6fa5 }
+.cl-aula-ponto-atual { background: #6a3d2a; box-shadow: 0 0 0 2px #6a3d2a33 }
+.cl-aula-recap { margin: 6px 0 4px; padding: 8px 10px; border-radius: 10px; background: #f5f0e2; border: 1px solid #dfd2b6; border-left: 3px solid #8a6432; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-leitura, 14px) }
+.cl-aula-recap-titulo { font-size: 12px; font-weight: 700; color: #5d421e }
+.cl-aula-recap-texto { margin: 0; color: #3d3126 }
+.cl-aula-recap-lista { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 4px }
+.cl-aula-recap-lista li { display: flex; flex-direction: column; gap: 1px }
+.cl-aula-recap-nota { color: #5f503f; font-size: 12.5px }
 .cl-jogador { align-self: flex-end; max-width: 85%; margin: 0; padding: 8px 10px; background: #6a3d2a; color: #fff; border-radius: 12px 4px 12px 12px; font-size: var(--fs-base, 15px) }
 
 /* Chips de resposta rápida em A1 (1 toque envia direto como apoio) */
@@ -72,8 +88,8 @@ body:has(#conversaLivre) #vocab-painel { z-index: 70 }
 .cl-ap-form { display: flex; gap: .4rem; margin-top: .4rem } .cl-ap-form input { flex: 1; min-height: 44px; padding: 8px 10px; font-size: var(--fs-input, 16px); text-transform: uppercase; border-radius: 10px; border: 1px solid #c9b99f }
 .cl-ap-form button { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 0; background: #6a3d2a; color: #fff; cursor: pointer }
 
-.cl [dir="rtl"] { unicode-bidi: isolate; text-align: right }
-.cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left }
+.cl [dir="rtl"] { direction: rtl; unicode-bidi: isolate; text-align: right }
+.cl-rom, .cl-pt, .cl-ensino small:not([dir="rtl"]) { direction: ltr; unicode-bidi: isolate; text-align: left }
 /* placeholder em português no campo RTL: lê-se da esquerda para a direita, encostado à direita (como no .livre do HUD) */
 .cl-form input[dir="rtl"]::placeholder { direction: ltr; text-align: right }
 .cl-correcao { margin: .2rem 0 .4rem 1.6rem; font-size: var(--fs-leitura, 14px); color: #7a3b16 } .cl-correcao s { opacity: .7 } .cl-correcao small { display: block; opacity: .85; font-size: var(--fs-leitura, 14px) }
