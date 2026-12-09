@@ -1,0 +1,7 @@
+#847 Freiburg guia 7->10 — verificação (02/09/2026)
+npm run metas -- freiburg -> moradores no Guia 10/15: lena, hug, mia, yilmaz, meier, joris, sommer, lenz, seidel, nico
+npm run metas -- freiburg --eixo guia --minimo 10 -> 10/10 bateu, exit 0
+npx vitest run src/core/freiburg-conhecimento.test.ts -> 16/16 passou
+npx vitest run conhecimento* + ficha-derivada + freiburg-conhecimento -> 7 arquivos, 134/134 passou
+npm run zonas -- --base origin/main --zona cidade:freiburg -> dentro da zona, exit 0 (após commit)
+npm run check -> (completo, ao final) verde
