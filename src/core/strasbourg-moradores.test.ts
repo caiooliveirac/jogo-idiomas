@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { elenco } from '../content/elenco.ts'
 import { rpg } from '../content/rpg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
-import { WINSTUB } from '../content/strasbourg-winstub.ts'
+import { ECOS_MATHIS, WINSTUB } from '../content/strasbourg-winstub.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import CAMILLE from '../content/descobertas/camille-orientacao-gare.json'
 import WEBER from '../content/encomendas/weber-alsacia.json'
@@ -325,5 +325,24 @@ describe('Strasbourg: de 1 para 4 moradores com corpo do elenco (#453)', () => {
     expect(marcasDoMapa(g).some(m => m.nome === 'Mathis' && (m.tipo === 'morador' || m.tipo === 'aberto'))).toBe(true)
     // mas nunca toma o objetivo da trilha (Roux continua sendo o alvo)
     expect(objectivePos(g)).toEqual(ROUX.at)
+  })
+
+  it('cânone #645/#787: ECOS_MATHIS.B1.henri não atribui o preparo da tarte ao garçom Mathis (sem "Il la fait")', () => {
+    expect(WINSTUB.A2.mathis_winstub.lines[0].de).toMatch(/je suis serveur/i)
+    expect(WINSTUB.B1.mathis_winstub.lines[0].de).toMatch(/je suis serveur/i)
+    const eco = ECOS_MATHIS.B1.henri
+    expect(eco.who).toBe('henri')
+    expect(eco.if).toBe('mathis:winstub')
+    expect(eco.de).not.toMatch(/Il la fait/i)
+    expect(eco.de).not.toContain("'")
+    expect(eco.de).toMatch(/\btu\b/)
+    expect(eco.de).toContain('Elle est cuite au feu de bois')
+    expect(eco.pt).not.toMatch(/Ele faz|tarte flambée dele/i)
+    expect(eco.pt).toMatch(/forno a lenha/i)
+    // propagado em henri_c2 e henri_metier em B1
+    for (const no of ['henri_c2', 'henri_metier'] as const) {
+      const linha = strasbourg.dialog.B1[no].lines.find(l => l.if === 'mathis:winstub')
+      expect(linha, no).toEqual(eco)
+    }
   })
 })

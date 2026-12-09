@@ -228,19 +228,20 @@ describe('Cairo: norte pedagógico arz (Kallimni Bishweesh, Módulo 1)', () => {
 })
 
 describe("Cairo: mapa da Shari' al-Muizz", () => {
-  it('estilo egípcio: sem água, sem Bächle, sem telhado europeu, sem kit de casas nem mosaicos', () => {
+  it('estilo egípcio: sem água, sem Bächle, sem telhado europeu, kit e marcos só do próprio Cairo, sem mosaicos', () => {
     expect(cairoMapa.estilo).toBe('egito')
     expect(cairoMapa.water).toBeUndefined()
     expect(cairoMapa.branchOk).toBeUndefined()
     expect(cairoMapa.branchWrong).toBeUndefined()
-    expect(cairoMapa.kitCasas).toBeUndefined()
+    expect(cairoMapa.kitCasas?.length).toBeGreaterThan(0)
+    expect(cairoMapa.kitCasas?.every(k => k.startsWith('cairo-'))).toBe(true)
     expect(cairoMapa.mosaicos).toBeUndefined()
     expect(cairoMapa.canais).toBeUndefined()
     expect(cairoMapa.enfeites).toBeUndefined()
     for (const b of cairoMapa.boxes) {
       expect(['cairo', 'mesquita', 'arco'], b.name).toContain(b.kind)
       expect(b.roof, b.name).toBeUndefined()
-      expect(b.modelo, b.name).toBeUndefined()
+      expect(b.modelo === undefined || b.modelo.nome.startsWith('cairo-'), b.name).toBe(true)
     }
     expect(cairoMapa.stations).toEqual([{ id: 'cairo', at: expect.any(Object), label: 'محطة مصر' }])
   })

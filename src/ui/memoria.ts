@@ -29,6 +29,11 @@ export function memoryStorage(bot: boolean, storage: () => Pick<Storage, 'getIte
       if (bot) return
       try { descarregarEspelho(storage()) } catch { /* sem armazenamento */ }
     },
+    /** Expõe o armazenamento da sessão para preferências/conta sem tocar `localStorage` fora daqui. Bot: `null`. */
+    armazenamento(): Pick<Storage, 'getItem' | 'setItem'> | null {
+      if (bot) return null
+      try { return storage() } catch { return null }
+    },
     save(mem: SavedState) {
       if (bot || !readable) return
       // Grava e espelha no app nativo (#657); armazenamento indisponível: a sessão continua jogável.

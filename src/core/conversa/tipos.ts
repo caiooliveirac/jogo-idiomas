@@ -173,6 +173,10 @@ export interface Contexto {
   erros: { natural: Fala; porque: string; vezes: number }[]
   /** O que o perfil do idioma (da conta, comum a todos os moradores) pede a ESTE morador agora. */
   adaptacao?: Adaptacao
+  /** Turno em conversa por voz: `fala[].orig` vai direto para leitura em voz alta e legenda. */
+  modoVoz?: boolean
+  /** Aviso objetivo de que o jogador interrompeu a fala anterior do morador antes do fim. */
+  interrupcaoAnterior?: string
   /** Enredo com este jogador, como fato do jogo (capítulos vividos, fios abertos): o modelo cita, não inventa. */
   enredo?: string
 }
@@ -269,6 +273,14 @@ export interface Metricas {
   origem: 'api' | 'local'
 }
 
+/** Ajudas do assistente usadas antes de enviar este turno (retrocompatível: ausente = só `sugestoesMostradas`). */
+export interface AjudasDoTurno {
+  /** Exposições à forma linguística (traduzir, falta_palavra, comeco, parecido, ensaiar, naturalidade). */
+  exposicoes: { funcao: string; texto: string }[]
+  /** Consultas apenas de intenção em português (entender, ideias): nunca bloqueiam recuperação autônoma. */
+  intencoesConsultadas?: string[]
+}
+
 /** Pedido de um turno ao servidor. O servidor identifica a conta pela sessão e monta o resto. */
 export interface PedidoTurno {
   /** Id único do turno (gerado no aparelho); repetir o mesmo id devolve o mesmo resultado, sem novo registro. */
@@ -288,14 +300,36 @@ export interface PedidoTurno {
   camadas: { rom: boolean; pt: boolean }
   /** Sugestões que o jogador abriu antes de escrever ([] = não pediu ajuda). */
   sugestoesMostradas: Fala[]
+  /** Ajudas usadas neste turno: separa consulta de intenção de exposição à forma linguística. */
+  ajudasDoTurno?: AjudasDoTurno
   /** Como a frase foi produzida (padrão: escrita; voz só quando o aparelho de fato ouviu). */
   canal?: 'escrita' | 'fala'
+  /** Turno em conversa por voz: a exposição de escuta das falas do NPC só é confirmada após reprodução real. */
+  modoVoz?: boolean
+  /** O jogador interrompeu o turno anterior deste NPC antes do fim da fala. */
+  interrompeu?: { turno: string; falasOuvidas: number; trechoOuvido?: string }
   /** Enredo do morador com este jogador (enredo.ts), montado pelo jogo a partir dos capítulos e fios. */
   enredo?: string
   /** Objetivos (`can`) que a cidade declara para este morador (`npcs[].curriculo`). */
   assuntos?: string[]
   /** O aparelho vai tocar a voz do morador (som ligado): o servidor adianta o áudio das falas. */
   voz?: boolean
+}
+
+/** Confirmação de escuta real em modo voz: só balões reproduzidos sem corte geram evidência `canal: 'escuta'`. */
+export interface PedidoEscutaTurno {
+  turno: string
+  cidade: string
+  npc: string
+  indicesOuvidos: number[]
+  cortada?: boolean
+  trechoOuvido?: string
+}
+
+export interface ResultadoEscutaTurno {
+  turno: string
+  evidencias: Evidencia[]
+  repetido: boolean
 }
 
 export interface ResultadoTurno {

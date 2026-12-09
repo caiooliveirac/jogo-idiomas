@@ -1,0 +1,29 @@
+Issue #757 — gate de entrega final (Ubuntu 24.04 / Node 24, sem navegador).
+Comando: npm run check && npm run build
+Código de saída: 0 (check e build concluídos).
+
+> check
+manifesto de vozes: 6808 clipes de 6 cidades → public/voz/manifest.json
+índice de perfis: 147 ativos (115 modelos + 0 texturas mobile, 37 ms) → public/perfis-assets.json
+ Test Files  252 passed (252)
+      Tests  3942 passed | 1 skipped (3943)
+   Duration  611.84s (tests 87%, import 12%, transform 1%)
+matriz do currículo em dia
+lista-alvo de A1: em dia
+lista-alvo de A2: em dia
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 6 · Quests: 20 · Desafios: 22
+Custos / fronteira: 0 referências a APIs pagas em src/ (540 arquivos)
+Constituição: 42 links relativos verificados (0 quebrados)
+> build
+manifesto de vozes: 6808 clipes de 6 cidades → public/voz/manifest.json
+✓ built in 1.75s
+✓ built in 529ms
+
+1 skip: compilação/regressão Swift nativa, indisponível no Linux.
+
+Avisos não bloqueantes: geração de missão Kyoto, tamanho de chunks, importação dinâmica compartilhada, uso de __dirname na configuração do Vite. Vault real ausente; patch auditado.
+
+Build web e SSR concluídos. Nenhum navegador executado.

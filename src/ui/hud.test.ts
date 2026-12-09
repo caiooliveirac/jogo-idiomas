@@ -4,11 +4,14 @@ import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
+import { cairo } from '../content/cairo.ts'
 import { rpg } from '../content/rpg.ts'
 import {
   CANONICAL_KNOWLEDGE, askNpcOutOfQuest, choose, consultWord, focusNpc, hint, newGame, npcPos,
-  objectivePos, saveWordInGame, sayFree, step, triggerProfessionAction, visibleChoices,
+  objectivePos, openDialogNode, saveWordInGame, sayFree, step, triggerProfessionAction, visibleChoices,
 } from '../core/game.ts'
+import { clipId } from '../core/clip.ts'
+import { _reiniciarVozes, loadVoices } from '../audio.ts'
 import { SAVE_VERSION } from '../core/pedagogia.ts'
 import { DAY_MS, review } from '../core/vocab.ts'
 import { botTick, runBot } from '../core/bot.ts'
@@ -1086,5 +1089,144 @@ describe('cena #dialogo numa tela só: barra única, sub-painel exclusivo, alvo-
     expect(css).toContain('.dialogo-corpo')
     expect(css).toContain('.dialogo-barra')
     expect(css).toContain('.dialogo-drawer')
+  })
+})
+
+describe('balão multilinha e multi-falante', () => {
+  it('renderBubbleHtml preserva compatibilidade para 1 fala (Line ou [Line]) e formata múltiplas falas sem repetir o mesmo falante', () => {
+    const reply = freiburg.dialog.A1.hoffmann_c2.choices.find(c => c.ok)!.reply!
+    const single = renderBubbleHtml(reply[0], freiburg, 'sempre')
+    const singleArr = renderBubbleHtml([reply[0]], freiburg, 'sempre')
+    expect(singleArr).toBe(single)
+    expect(single).not.toContain('balao-fala')
+    expect(single).toContain('<b>Herr Hoffmann</b> ')
+
+    const multi = renderBubbleHtml(reply, freiburg, 'sempre')
+    expect(multi.match(/class="balao-fala"/g)).toHaveLength(4)
+    expect(multi.match(/<b>Herr Hoffmann<\/b>/g)).toHaveLength(1)
+    expect(multi).toContain('data-line="0"')
+    expect(multi).toContain('data-line="1"')
+    expect(multi).toContain('Für die Kinder vom')
+    expect(multi).toContain('Ich sage es Frau Hug.')
+    expect(multi).toContain('<small>Para as crianças da corrida.</small>')
+    expect(multi).toContain('<small>Vou contar à Frau Hug.</small>')
+  })
+
+  it('renderBubbleHtml exibe novo falante quando who muda (meier → seidel)', () => {
+    const reply = freiburg.dialog.A1.seidel_oi.choices.find(c => c.de === 'Ich komme zum Stammtisch.')!.reply!
+    const html = renderBubbleHtml(reply, freiburg, 'sempre')
+    expect(html.match(/class="balao-fala"/g)).toHaveLength(2)
+    expect(html).toContain('<b>Herr Meier</b> ')
+    expect(html).toContain('<b>Martina Seidel</b> ')
+    expect(html.indexOf('<b>Herr Meier</b>')).toBeLessThan(html.indexOf('<b>Martina Seidel</b>'))
+  })
+
+  it('renderBubbleHtml em idioma RTL (Cairo arz) isola span dir="rtl" e <small> em cada fala', () => {
+    const reply = cairo.dialog.A1.nadia_souk_hisab.choices.find(c => c.ok && !c.next && !c.info && (c.reply?.length ?? 0) > 1)!.reply!
+    const html = renderBubbleHtml(reply, cairo, 'sempre')
+    const blocks = html.split('<div class="balao-fala">').slice(1)
+    expect(blocks).toHaveLength(reply.length)
+    for (let i = 0; i < reply.length; i++) {
+      expect(blocks[i]).toContain('<span lang="arz" dir="rtl">')
+      expect(blocks[i]).toContain(`<small>${reply[i].pt}</small>`)
+      expect(blocks[i].indexOf('<small>')).toBeGreaterThan(blocks[i].indexOf('</span>'))
+    }
+  })
+
+  it('createHud().update() renderiza balão multilinha, abre vocabulário da 2ª fala com contexto certo e dispara áudio em sequência', async () => {
+    class BubbleStub {
+      hidden = false
+      textContent = ''
+      private _html = ''
+      vocabButtons: { dataset: Record<string, string>; onclick: (() => void) | null }[] = []
+      className = ''
+      style: Record<string, string> = {}
+      children: BubbleStub[] = []
+      dataset: Record<string, string> = {}
+      onclick: (() => void) | null = null
+      get innerHTML() { return this._html }
+      set innerHTML(v: string) {
+        this._html = v
+        this.vocabButtons = []
+        const re = /<button[^>]*class="[^"]*vocab-alvo[^"]*"[^>]*>/g
+        let m: RegExpExecArray | null
+        while ((m = re.exec(v)) !== null) {
+          const tag = m[0]
+          const vocab = /data-vocab="([^"]+)"/.exec(tag)?.[1]
+          const line = /data-line="([^"]+)"/.exec(tag)?.[1]
+          const dataset: Record<string, string> = {}
+          if (vocab !== undefined) dataset.vocab = vocab
+          if (line !== undefined) dataset.line = line
+          this.vocabButtons.push({ dataset, onclick: null })
+        }
+      }
+      appendChild(child: BubbleStub) { this.children.push(child) }
+      querySelector() { return null }
+      querySelectorAll(sel: string) { return sel === '.vocab-alvo' ? this.vocabButtons : [] }
+    }
+
+    const elements = new Map<string, BubbleStub>()
+    const get = (sel: string) => {
+      if (!elements.has(sel)) elements.set(sel, new BubbleStub())
+      return elements.get(sel)!
+    }
+    const playedSrcs: string[] = []
+    class FakeAudio {
+      src: string
+      playbackRate = 1
+      onended: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor(src: string) { this.src = src }
+      play() {
+        playedSrcs.push(this.src)
+        this.onended?.()
+        return Promise.resolve()
+      }
+      pause() {}
+    }
+
+    vi.stubGlobal('document', { querySelector: get, createElement: () => new BubbleStub() })
+    vi.stubGlobal('Audio', FakeAudio)
+    _reiniciarVozes()
+    try {
+      const reply = freiburg.dialog.A1.hoffmann_c2.choices.find(c => c.ok)!.reply!
+      const clips = reply.map(l => ({ id: clipId(l), bytes: 100, sha256: 'abc' }))
+      await loadVoices(1, async () => ({ ok: true, status: 200, json: async () => ({ clips }) }) as unknown as Response)
+
+      const g = newGame(freiburg, freiburgMapa, 'A1', { now: 1000 }, rpg)
+      expect(openDialogNode(g, 'hoffmann_c2', 'hoffmann')).toBe(true)
+      choose(g, visibleChoices(g).find(c => c.ok)!)
+
+      const opened: { wordDe: string; context?: string; contextPt?: string; lineDe?: string }[] = []
+      const hud = createHud({ current: g }, () => ({}), {
+        choiceReasons: new Map(), bot: true, isBlocked: () => false,
+        onPersist() {},
+        onOpenVocab(req) { opened.push({ wordDe: req.word.de, context: req.context, contextPt: req.contextPt, lineDe: req.line?.de }) },
+        onShowEvidence() {},
+      })
+      const view = { project: () => ({ x: 100, y: 100, visible: true }) } as unknown as View
+      hud.update(g, view)
+
+      const balao = get('#balao')
+      expect(balao.hidden).toBe(false)
+      expect(balao.innerHTML.match(/class="balao-fala"/g)).toHaveLength(4)
+
+      const btnRennen = balao.vocabButtons.find(b => b.dataset.vocab === 'das Rennen')
+      expect(btnRennen).toBeDefined()
+      expect(btnRennen?.dataset.line).toBe('1')
+      btnRennen?.onclick?.()
+      expect(opened).toEqual([{
+        wordDe: 'das Rennen',
+        context: reply[1].de,
+        contextPt: reply[1].pt,
+        lineDe: reply[1].de,
+      }])
+
+      // Áudio disparado para todas as 4 falas em sequência.
+      expect(playedSrcs).toEqual(reply.map(l => expect.stringContaining(`${clipId(l)}.mp3`)))
+    } finally {
+      _reiniciarVozes()
+      vi.unstubAllGlobals()
+    }
   })
 })

@@ -1,7 +1,7 @@
 // Interior da ahwa do ʿAmm Sayyid (Shari' al-Muizz, Cairo), missão #309.
 // Café popular egípcio: balcão de chá, mesinhas baixas, narguilé e cardápio de parede em árabe.
-// Greybox próprio (sem `modelo`): nenhuma peça pintada de Freiburg/Strasbourg/Kyoto emprestada; o motor visual
-// troca depois. O portal fica no vestíbulo da caixa `CAIRO_NOMES.ahwa` (entry 'east', borda em x = -5).
+// Móveis pintados próprios do Cairo (`interior/ahwa_*`), sem peças emprestadas de Freiburg/Strasbourg/Kyoto.
+// O portal fica no vestíbulo da caixa `CAIRO_NOMES.ahwa` (entry 'east', borda em x = -5).
 // O NPC interno usa o mesmo id do morador da rua: dentro, o Sayyid abre a cena da ahwa como na calçada.
 import type { InteriorDef } from '../core/interiores.ts'
 import { escala } from './escala.ts'
@@ -44,7 +44,7 @@ export const ahwaSayyidInterior: InteriorDef = {
       },
     },
     {
-      id: 'ahwa-cardapio', label: 'Cardápio de parede', kind: 'quadro', x: 3.375, z: -0.9, w: 0.25, d: 1.6, bottom: 0, top: 2.0, solid: true, stock: 'nenhum',
+      id: 'ahwa-cardapio', label: 'Cardápio de parede', kind: 'quadro', x: 3.375, z: -0.9, w: 0.25, d: 1.6, bottom: 0, top: 2.0, solid: true, modelo: 'interior/ahwa_quadro', stock: 'nenhum',
       sign: 'المشروبات', interactAt: { x: 2.6, z: -0.9 }, interactRadius: 1.4,
       interaction: {
         kind: 'inspect', id: 'ahwa-cardapio', actionLabel: 'Ler o cardápio',
@@ -62,7 +62,7 @@ export const ahwaSayyidInterior: InteriorDef = {
       },
     },
     {
-      id: 'ahwa-mesa-tawla', label: 'Mesinha com tabuleiro de gamão', kind: 'mesa', x: -2.1, z: -0.6, w: 0.9, d: 0.9, bottom: 0, top: 0.55, solid: true,
+      id: 'ahwa-mesa-tawla', label: 'Mesinha com tabuleiro de gamão', kind: 'mesa', x: -2.1, z: -0.6, w: 0.9, d: 0.9, bottom: 0, top: 0.55, solid: true, modelo: 'interior/ahwa_mesa',
       interactAt: { x: -1.0, z: -0.6 }, interactRadius: 1.3,
       interaction: {
         kind: 'inspect', id: 'ahwa-mesa-tawla', actionLabel: 'Olhar o tabuleiro',
@@ -75,7 +75,7 @@ export const ahwaSayyidInterior: InteriorDef = {
         },
       },
     },
-    { id: 'ahwa-mesa-2', label: 'Mesinha baixa', kind: 'mesa', x: -2.1, z: 1.7, w: 0.9, d: 0.9, bottom: 0, top: 0.55, solid: true },
+    { id: 'ahwa-mesa-2', label: 'Mesinha baixa', kind: 'mesa', x: -2.1, z: 1.7, w: 0.9, d: 0.9, bottom: 0, top: 0.55, solid: true, modelo: 'interior/ahwa_cadeiras' },
     { id: 'ahwa-shisha', label: 'Narguilé', kind: 'decor', x: -3.25, z: -2.95, w: 0.5, d: 0.5, bottom: 0, top: 0.9, solid: true },
   ],
   npcs: [

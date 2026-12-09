@@ -1,0 +1,5 @@
+$ curl -s "https://api.elevenlabs.io/v1/shared-voices?page_size=5&language=ar&accent=egyptian"
+{"detail":{"type":"authentication_error","code":"unauthorized","message":"You must be logged in to use filters.","status":"not_logged_in","request_id":"…"}}
+$ curl -s https://api.elevenlabs.io/v1/shared-voices
+{"detail":{"type":"authentication_error","code":"unauthorized","message":"You must be logged in to fetch more than 3 voices.","status":"not_logged_in","request_id":"…"}}
+(07/12/2026, sem ELEVENLABS_API_KEY no ambiente)

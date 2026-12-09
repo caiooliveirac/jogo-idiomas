@@ -20,6 +20,125 @@ private final class RecordingTask: NSObject, WKURLSchemeTask {
     func didFailWithError(_ error: Error) { failed = true }
 }
 
+private final class MockCloudURLProtocol: URLProtocol {
+    struct RecordedRequest {
+        let method: String
+        let url: URL
+        let headers: [String: String]
+        let body: Data
+    }
+
+    struct StubResponse {
+        let statusCode: Int
+        let headers: [String: String]
+        let body: Data
+        let redirectLocation: String?
+    }
+
+    private static let lock = NSLock()
+    private static var _recorded: [RecordedRequest] = []
+    private static var _handler: ((RecordedRequest) -> StubResponse)?
+
+    static func reset(handler: @escaping (RecordedRequest) -> StubResponse) {
+        lock.lock()
+        _recorded = []
+        _handler = handler
+        lock.unlock()
+    }
+
+    static func recordedRequests() -> [RecordedRequest] {
+        lock.lock()
+        let copy = _recorded
+        lock.unlock()
+        return copy
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool {
+        true
+    }
+
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest {
+        request
+    }
+
+    override func startLoading() {
+        guard let url = request.url else {
+            client?.urlProtocol(self, didFailWithError: URLError(.badURL))
+            return
+        }
+
+        let bodyData: Data
+        if let httpBody = request.httpBody {
+            bodyData = httpBody
+        } else if let stream = request.httpBodyStream {
+            stream.open()
+            defer { stream.close() }
+            var acc = Data()
+            var buf = [UInt8](repeating: 0, count: 4096)
+            while true {
+                let n = stream.read(&buf, maxLength: buf.count)
+                if n <= 0 { break }
+                acc.append(buf, count: n)
+            }
+            bodyData = acc
+        } else {
+            bodyData = Data()
+        }
+
+        var normalizedHeaders: [String: String] = [:]
+        for (k, v) in request.allHTTPHeaderFields ?? [:] {
+            normalizedHeaders[k.lowercased()] = v
+        }
+        let recorded = RecordedRequest(
+            method: request.httpMethod ?? "GET",
+            url: url,
+            headers: normalizedHeaders,
+            body: bodyData
+        )
+
+        Self.lock.lock()
+        Self._recorded.append(recorded)
+        let handler = Self._handler
+        Self.lock.unlock()
+
+        guard let handler = handler else {
+            client?.urlProtocol(self, didFailWithError: URLError(.cannotConnectToHost))
+            return
+        }
+
+        let stub = handler(recorded)
+        var headers = stub.headers
+        if let location = stub.redirectLocation {
+            headers["Location"] = location
+        }
+        guard let response = HTTPURLResponse(
+            url: url,
+            statusCode: stub.statusCode,
+            httpVersion: "HTTP/1.1",
+            headerFields: headers
+        ) else {
+            client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
+            return
+        }
+
+        if (300..<400).contains(stub.statusCode),
+           let location = stub.redirectLocation,
+           let redirectURL = URL(string: location, relativeTo: url)?.absoluteURL {
+            var redirected = URLRequest(url: redirectURL)
+            redirected.httpMethod = "GET"
+            client?.urlProtocol(self, wasRedirectedTo: redirected, redirectResponse: response)
+        }
+
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        if !stub.body.isEmpty {
+            client?.urlProtocol(self, didLoad: stub.body)
+        }
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    override func stopLoading() {}
+}
+
 @main
 struct AppleRegression {
     static func waitFor(_ condition: () -> Bool) {
@@ -128,6 +247,160 @@ struct AppleRegression {
         precondition(!escaped.contains("<") && !escaped.contains("&") && !escaped.contains("\u{2028}") && !escaped.contains("\u{2029}"))
         let decoded = try JSONSerialization.jsonObject(with: Data(escaped.utf8)) as? [String: String]
         precondition(decoded?["fala"] == unsafe)
-        print("AppleRegression OK: Range/headers, cancelamento, API offline, merge atômico, reabertura e escape.")
+
+        // (a) Repasse /jogo/api/* com Service Token do Access + sessão via cookie jogo_sessao.
+        let cloudConfig = URLSessionConfiguration.ephemeral
+        cloudConfig.protocolClasses = [MockCloudURLProtocol.self]
+        cloudConfig.httpShouldSetCookies = true
+        cloudConfig.httpCookieAcceptPolicy = .always
+        let testCookieStorage = cloudConfig.httpCookieStorage
+        precondition(testCookieStorage != nil)
+
+        let accessId = "test-client-id-741.access"
+        let accessSecret = "test-client-secret-741-nao-expor"
+        MockCloudURLProtocol.reset { req in
+            if req.method == "POST" && req.url.path == "/jogo/api/conta" {
+                return MockCloudURLProtocol.StubResponse(
+                    statusCode: 200,
+                    headers: [
+                        "Content-Type": "application/json; charset=utf-8",
+                        "Set-Cookie": "jogo_sessao=sessao-apple-741; Path=/jogo/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600",
+                    ],
+                    body: Data("{\"conta\":\"c-apple\",\"aparelhos\":1}".utf8),
+                    redirectLocation: nil
+                )
+            }
+            if req.method == "GET" && req.url.path == "/jogo/api/conta/partida" {
+                let temSessao = (req.headers["cookie"] ?? "").contains("jogo_sessao=sessao-apple-741")
+                let status = temSessao ? 200 : 401
+                let payload = temSessao ? "{\"conta\":\"c-apple\",\"partida\":{\"v\":1}}" : "{\"erro\":\"sem sessao\"}"
+                return MockCloudURLProtocol.StubResponse(
+                    statusCode: status,
+                    headers: ["Content-Type": "application/json; charset=utf-8"],
+                    body: Data(payload.utf8),
+                    redirectLocation: nil
+                )
+            }
+            return MockCloudURLProtocol.StubResponse(
+                statusCode: 404,
+                headers: ["Content-Type": "application/json; charset=utf-8"],
+                body: Data("{\"erro\":\"nao encontrado\"}".utf8),
+                redirectLocation: nil
+            )
+        }
+
+        let cloudHandler = GameSchemeHandler(
+            webBundleURL: dir,
+            cloudAPIBaseString: "https://idiomas.mnrs.com.br/jogo/api",
+            accessClientId: accessId,
+            accessClientSecret: accessSecret,
+            urlSessionConfiguration: cloudConfig
+        )
+
+        var contaReq = URLRequest(url: URL(string: "jogo-idiomas://app/jogo/api/conta")!)
+        contaReq.httpMethod = "POST"
+        contaReq.httpBody = Data("{\"aparelho\":\"Mac\"}".utf8)
+        contaReq.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        contaReq.setValue("forjado-id", forHTTPHeaderField: "CF-Access-Client-Id")
+        contaReq.setValue("forjado-secret", forHTTPHeaderField: "CF-Access-Client-Secret")
+        contaReq.setValue("forjado-jwt", forHTTPHeaderField: "CF-Access-Jwt-Assertion")
+        contaReq.setValue("jogo_sessao=forjado", forHTTPHeaderField: "Cookie")
+
+        let contaTask = RecordingTask(contaReq)
+        cloudHandler.startTask(contaTask)
+        waitFor { contaTask.finished }
+        precondition(contaTask.response?.statusCode == 200)
+        precondition(contaTask.response?.value(forHTTPHeaderField: "Set-Cookie") == nil)
+        precondition(String(data: contaTask.data, encoding: .utf8)?.contains("\"conta\":\"c-apple\"") == true)
+
+        var partidaReq = URLRequest(url: URL(string: "jogo-idiomas://app/jogo/api/conta/partida")!)
+        partidaReq.httpMethod = "GET"
+        let partidaTask = RecordingTask(partidaReq)
+        cloudHandler.startTask(partidaTask)
+        waitFor { partidaTask.finished }
+        precondition(partidaTask.response?.statusCode == 200)
+        precondition(String(data: partidaTask.data, encoding: .utf8)?.contains("\"partida\"") == true)
+
+        let cloudRequests = MockCloudURLProtocol.recordedRequests()
+        precondition(cloudRequests.count == 2)
+        precondition(cloudRequests[0].url.absoluteString == "https://idiomas.mnrs.com.br/jogo/api/conta")
+        precondition(cloudRequests[0].headers["cf-access-client-id"] == accessId)
+        precondition(cloudRequests[0].headers["cf-access-client-secret"] == accessSecret)
+        precondition(cloudRequests[0].headers["cf-access-jwt-assertion"] == nil)
+        precondition(cloudRequests[0].headers["cookie"] == nil)
+        precondition(cloudRequests[1].url.absoluteString == "https://idiomas.mnrs.com.br/jogo/api/conta/partida")
+        precondition(cloudRequests[1].headers["cf-access-client-id"] == accessId)
+        precondition(cloudRequests[1].headers["cf-access-client-secret"] == accessSecret)
+        precondition((cloudRequests[1].headers["cookie"] ?? "").contains("jogo_sessao=sessao-apple-741"))
+
+        // (b) Recusa de 302 do Cloudflare Access -> 503 offline sem seguir redirect nem vazar tokens/cookies.
+        let redirectConfig = URLSessionConfiguration.ephemeral
+        redirectConfig.protocolClasses = [MockCloudURLProtocol.self]
+        redirectConfig.httpShouldSetCookies = true
+        redirectConfig.httpCookieAcceptPolicy = .always
+        let redirectCookieStorage = redirectConfig.httpCookieStorage
+        precondition(redirectCookieStorage != nil)
+
+        MockCloudURLProtocol.reset { _ in
+            MockCloudURLProtocol.StubResponse(
+                statusCode: 302,
+                headers: [
+                    "Content-Type": "text/html; charset=utf-8",
+                    "Set-Cookie": "CF_AppSession=nao-guardar; Path=/; Secure",
+                ],
+                body: Data(),
+                redirectLocation: "https://team.cloudflareaccess.com/cdn-cgi/access/login"
+            )
+        }
+
+        let redirectHandler = GameSchemeHandler(
+            webBundleURL: dir,
+            cloudAPIBaseString: "https://idiomas.mnrs.com.br/jogo/api",
+            accessClientId: accessId,
+            accessClientSecret: accessSecret,
+            urlSessionConfiguration: redirectConfig
+        )
+        let redirectTask = task("api/conta/partida")
+        redirectHandler.startTask(redirectTask)
+        waitFor { redirectTask.finished }
+        precondition(redirectTask.response?.statusCode == 503)
+        precondition(String(data: redirectTask.data, encoding: .utf8) == "{\"erro\":\"offline\"}")
+        let redirectRequests = MockCloudURLProtocol.recordedRequests()
+        precondition(redirectRequests.count == 1)
+        precondition(redirectRequests[0].url.host == "idiomas.mnrs.com.br")
+        precondition((redirectCookieStorage?.cookies ?? []).isEmpty)
+
+        // (c) GameAppConfig ignora vazios/placeholders $(...) e makeBootstrapUserScript() nunca expõe tokens.
+        let placeholderCfg = GameAppConfig.fromInfoDictionary([
+            "JOGO_PLATFORM": "macos",
+            "JOGO_PROFILE": "desktop",
+            "JOGO_CLOUD_API_BASE": "https://idiomas.mnrs.com.br/jogo/api",
+            "JOGO_ACCESS_CLIENT_ID": "$(JOGO_ACCESS_CLIENT_ID)",
+            "JOGO_ACCESS_CLIENT_SECRET": "   ",
+        ])
+        precondition(placeholderCfg.accessClientId == nil)
+        precondition(placeholderCfg.accessClientSecret == nil)
+
+        let secretCfg = GameAppConfig.fromInfoDictionary([
+            "JOGO_PLATFORM": "macos",
+            "JOGO_PROFILE": "desktop",
+            "JOGO_CLOUD_API_BASE": "https://idiomas.mnrs.com.br/jogo/api",
+            "JOGO_ACCESS_CLIENT_ID": accessId,
+            "JOGO_ACCESS_CLIENT_SECRET": accessSecret,
+        ])
+        precondition(secretCfg.accessClientId == accessId)
+        precondition(secretCfg.accessClientSecret == accessSecret)
+
+        let secretBridge = GameStorageBridge(config: secretCfg, storageDirectory: storage)
+        let bootstrapSource = secretBridge.makeBootstrapUserScript().source
+        precondition(bootstrapSource.contains("window.__JOGO_APP__"))
+        precondition(!bootstrapSource.contains(accessId))
+        precondition(!bootstrapSource.contains(accessSecret))
+        precondition(!bootstrapSource.contains("accessClientId"))
+        precondition(!bootstrapSource.contains("accessClientSecret"))
+        precondition(!bootstrapSource.contains("JOGO_ACCESS_CLIENT"))
+        precondition(!bootstrapSource.contains("CF-Access"))
+
+        print("AppleRegression OK: Range/headers, cancelamento, API offline, Access/sessão, bloqueio 3xx, bootstrap sem segredos, merge atômico, reabertura e escape.")
     }
 }

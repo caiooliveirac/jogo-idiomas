@@ -15,6 +15,9 @@ export const CHAVES_DADOS_LOCAIS = Object.freeze([
   'jogo-idiomas:fila',
   'jogo-idiomas:conta',
   'jogo-idiomas:tamanhoLetra',
+  'jogo-idiomas:ajudas',
+  'jogo-idiomas:fila-ajudas',
+  'jogo-idiomas:voz-teste',
 ] as const)
 
 /** Prefixo das chaves dinâmicas do livro local do Caderno por idioma (`jogo-idiomas:livro:<lang>`). */
@@ -37,6 +40,34 @@ export const CHAVE_MARCA_LOCAL = 'jogo-idiomas:dadosLocais:marca'
 type Leitura = Pick<Storage, 'getItem'>
 type Escrita = Pick<Storage, 'getItem' | 'setItem'>
 export interface PonteDadosLocais { postMessage(msg: SnapshotDadosLocais): void }
+
+/** Chaves fixas das preferências do jogador que sincronizam na conta. */
+export const CHAVES_PREFERENCIAS = Object.freeze([
+  'jogo-idiomas:camadas',
+  'jogo-idiomas:carimbosVistos',
+  'jogo-idiomas:estiloAndar',
+  'jogo-idiomas:conversa-continua',
+] as const)
+
+export type ChavePreferencia = (typeof CHAVES_PREFERENCIAS)[number]
+
+/** Preferências sincronizadas com a conta (mesmo contrato de SaveConta.preferencias). */
+export interface PreferenciasLocais {
+  camadas?: { orig: boolean; rom: boolean; pt: boolean }
+  estiloAndar?: number
+  conversaContinua?: boolean
+  carimbosVistos?: Record<string, number>
+}
+
+const PREFS_SET: ReadonlySet<string> = new Set(CHAVES_PREFERENCIAS)
+const ehChavePreferencia = (k: string): k is ChavePreferencia => PREFS_SET.has(k)
+const observadoresPrefs = new Set<(chave: ChavePreferencia) => void>()
+
+/** Observa gravações locais nas chaves de preferência (para acionar sync de save sem acoplar os donos). */
+export function observarPreferenciasLocais(fn: (chave: ChavePreferencia) => void): () => void {
+  observadoresPrefs.add(fn)
+  return () => { observadoresPrefs.delete(fn) }
+}
 
 const CATALOGO: ReadonlySet<string> = new Set(CHAVES_DADOS_LOCAIS)
 export const ehChaveDadoLocal = (k: string): k is ChaveDadoLocal => CATALOGO.has(k) || CHAVE_LIVRO_RE.test(k)
@@ -83,6 +114,22 @@ export function valorValido(chave: string, valor: unknown): valor is string {
       return typeof o.id === 'string' && contador(o.sincronizadoEm)
         && typeof o.legadoEnviado === 'boolean' && typeof o.partidaSuja === 'boolean'
         && typeof o.vocab === 'string'
+        && (o.aparelhos === undefined || contador(o.aparelhos))
+        && (o.ultimoAparelho === undefined || o.ultimoAparelho === null || typeof o.ultimoAparelho === 'string')
+        && (o.identidadeAtiva === undefined || typeof o.identidadeAtiva === 'boolean')
+        && (o.saveAssinatura === undefined || typeof o.saveAssinatura === 'string')
+        && (o.saveSujo === undefined || typeof o.saveSujo === 'boolean')
+        && (o.saveAtualizadoEm === undefined || contador(o.saveAtualizadoEm))
+        && (o.saveEditadoEm === undefined || contador(o.saveEditadoEm))
+    case 'jogo-idiomas:ajudas':
+      return o.v === 1 && Array.isArray(o.eventos) && o.eventos.every(objeto)
+        && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)
+        && (o.vistos === undefined || (Array.isArray(o.vistos) && o.vistos.every(x => typeof x === 'string')))
+    case 'jogo-idiomas:fila-ajudas':
+      return Array.isArray(o.eventos) && o.eventos.every(objeto)
+        && Array.isArray(o.turnosElegiveis) && o.turnosElegiveis.every(objeto)
+    case 'jogo-idiomas:voz-teste':
+      return (o.perfil === 'alto-falante' || o.perfil === 'fone') && contador(o.pausa)
     default: return false
   }
 }
@@ -223,7 +270,80 @@ export function gravarDadoLocal(storage: Escrita, chave: ChaveDadoLocal, valor: 
   try { storage.setItem(chave, valor) } catch { return false }
   try { storage.setItem(CHAVE_MARCA_LOCAL, String(Math.max(Date.now(), marcaLocal(storage) + 1))) } catch { /* ok */ }
   agendarEspelho(storage, bridge)
+  if (ehChavePreferencia(chave)) {
+    for (const fn of observadoresPrefs) { try { fn(chave) } catch { /* observador isolado */ } }
+  }
   return true
+}
+
+/** Lê as preferências válidas presentes no armazenamento local. */
+export function lerPreferenciasLocais(storage: Leitura | null | undefined): PreferenciasLocais {
+  const out: PreferenciasLocais = {}
+  if (!storage) return out
+  try {
+    const rawCam = storage.getItem('jogo-idiomas:camadas')
+    if (valorValido('jogo-idiomas:camadas', rawCam)) {
+      const c = json(rawCam) as { orig: boolean; rom: boolean; pt: boolean }
+      out.camadas = { orig: c.orig, rom: c.rom, pt: c.pt }
+    }
+  } catch { /* sem armazenamento */ }
+  try {
+    const rawEst = storage.getItem('jogo-idiomas:estiloAndar')
+    if (valorValido('jogo-idiomas:estiloAndar', rawEst)) out.estiloAndar = Number(rawEst)
+  } catch { /* sem armazenamento */ }
+  try {
+    const rawCont = storage.getItem('jogo-idiomas:conversa-continua')
+    if (valorValido('jogo-idiomas:conversa-continua', rawCont)) out.conversaContinua = rawCont === '1'
+  } catch { /* sem armazenamento */ }
+  try {
+    const rawCar = storage.getItem('jogo-idiomas:carimbosVistos')
+    if (valorValido('jogo-idiomas:carimbosVistos', rawCar)) {
+      const o = json(rawCar) as Record<string, number>
+      const limpo: Record<string, number> = {}
+      for (const [k, v] of Object.entries(o)) {
+        if (k && k !== '__proto__' && k !== 'constructor' && k !== 'prototype' && contador(v)) limpo[k] = v
+      }
+      if (Object.keys(limpo).length > 0) out.carimbosVistos = limpo
+    }
+  } catch { /* sem armazenamento */ }
+  return out
+}
+
+/**
+ * Grava no armazenamento local apenas as preferências válidas que mudaram (via `gravarDadoLocal`,
+ * mantendo a marca local e o espelho nativo). Devolve `true` se alguma chave mudou.
+ */
+export function gravarPreferenciasLocais(
+  storage: Escrita | null | undefined,
+  prefs: PreferenciasLocais,
+  bridge: PonteDadosLocais | null | undefined = undefined,
+): boolean {
+  if (!storage) return false
+  let mudou = false
+  const gravar = (chave: ChavePreferencia, valor: string) => {
+    try { if (storage.getItem(chave) === valor) return } catch { /* segue */ }
+    const ok = bridge === undefined ? gravarDadoLocal(storage, chave, valor) : gravarDadoLocal(storage, chave, valor, bridge)
+    if (ok) mudou = true
+  }
+  if (prefs.camadas) {
+    gravar('jogo-idiomas:camadas', JSON.stringify({ orig: Boolean(prefs.camadas.orig), rom: Boolean(prefs.camadas.rom), pt: Boolean(prefs.camadas.pt) }))
+  }
+  if (prefs.estiloAndar !== undefined && contador(prefs.estiloAndar)) {
+    gravar('jogo-idiomas:estiloAndar', String(prefs.estiloAndar))
+  }
+  if (typeof prefs.conversaContinua === 'boolean') {
+    gravar('jogo-idiomas:conversa-continua', prefs.conversaContinua ? '1' : '0')
+  }
+  if (prefs.carimbosVistos) {
+    const limpo: Record<string, number> = {}
+    for (const [k, v] of Object.entries(prefs.carimbosVistos)) {
+      if (k && k !== '__proto__' && k !== 'constructor' && k !== 'prototype' && contador(v)) limpo[k] = v
+    }
+    if (Object.keys(limpo).length > 0) {
+      gravar('jogo-idiomas:carimbosVistos', JSON.stringify(limpo))
+    }
+  }
+  return mudou
 }
 
 /** Bot não resolve sequer o accessor do armazenamento real (incluindo preferências). */
