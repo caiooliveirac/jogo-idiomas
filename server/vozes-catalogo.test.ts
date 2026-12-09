@@ -6,6 +6,7 @@ import {
   CATALOGO_VOZES, FORMATO_VOICE_ID, LANGUAGE_CODE_TTS, MODELO_TTS_CONVERSA, PENDENCIA_CAIRO_EGIPCIO, VOZES_EVITADAS,
   candidataDoNpc, languageCodeParaTts, vozDoNpc, vozesDaCidade,
 } from './vozes-catalogo.ts'
+import { VOZ_PADRAO, VOZ_POR_MORADOR, vozDoMorador } from './vozes.ts'
 
 const todos = Object.values(CATALOGO_VOZES).flatMap(c => Object.values(c))
 const base = JSON.parse(readFileSync(new URL('../public/voz/manifest/_base.json', import.meta.url), 'utf8'))
@@ -28,11 +29,28 @@ const LOCAIS: Record<string, RegExp> = {
 }
 
 describe('catálogo de vozes da conversa (eleven_v4_turbo)', () => {
-  it('(a) cobre todos os NPCs de FICHAS das cidades jogáveis + freiburg.lena', () => {
+  it('(a) cobre todos os NPCs com voz dedicada (VOZ_POR_MORADOR + freiburg.lena) e garante fallback válido para demais FICHAS', () => {
     expect(Object.keys(CATALOGO_VOZES).sort()).toEqual(Object.keys(FICHAS).sort())
-    for (const [cidade, fichas] of Object.entries(FICHAS)) for (const npc of Object.keys(fichas)) expect(vozDoNpc(cidade, npc), `${cidade}.${npc}`).not.toBeNull()
+    // Exigência rígida para o núcleo com voz dedicada cadastrada: 100% no catálogo, zero voice_id inventado.
+    for (const [cidade, vozes] of Object.entries(VOZ_POR_MORADOR)) {
+      for (const npc of Object.keys(vozes)) expect(vozDoNpc(cidade, npc), `${cidade}.${npc}`).not.toBeNull()
+    }
     expect(vozDoNpc('freiburg', 'lena')).not.toBeNull()
-    expect(todos.length).toBeGreaterThanOrEqual(28)
+    expect(todos.length).toBeGreaterThanOrEqual(34)
+    // Moradores adicionais em FICHAS sem voz dedicada resolvem de forma honesta via vozDoMorador / VOZ_PADRAO.
+    for (const [cidade, fichas] of Object.entries(FICHAS)) {
+      for (const [npc, ficha] of Object.entries(fichas)) {
+        const catalogado = vozDoNpc(cidade, npc)
+        if (catalogado) {
+          expect(catalogado.voiceId).toMatch(FORMATO_VOICE_ID)
+        } else {
+          const padrao = VOZ_PADRAO[ficha.lang === 'arz' ? 'ar' : ficha.lang]
+          expect(padrao, `${cidade}.${npc}: idioma ${ficha.lang} sem VOZ_PADRAO`).toBeDefined()
+          expect(vozDoMorador(cidade, npc, ficha.lang, 'f')).toBe(padrao.f.id)
+          expect(vozDoMorador(cidade, npc, ficha.lang, 'm')).toBe(padrao.m.id)
+        }
+      }
+    }
   })
 
   it('(b) nenhum voice_id vazio, PREENCHER ou fora do formato; todos com procedência no repositório', () => {

@@ -13,7 +13,14 @@ import { REGRAS_VERSAO } from '../src/core/conversa/prompt.ts'
 import { criarVerificadorAccess } from './access.ts'
 import { criarApp } from './app.ts'
 import { criarArmazem } from './armazem.ts'
-import { criarAssistenteModelo, criarModelo, resolverPensamento, type ConfigModelo, type EsforcoModelo, type ModoPensamento } from './modelo.ts'
+import {
+  criarAssistenteModelo, criarControleOrcamento, criarModelo,
+  ESFORCO_PADRAO_ASSISTENTE, ESFORCO_PADRAO_CONVERSA,
+  gastoNoLog as gastoNoLogDir,
+  resolverEsforco, resolverPensamento, resolverTetoUsd,
+  TETO_PADRAO_ASSISTENTE_USD_DIA, TETO_PADRAO_CONVERSA_USD_DIA,
+  type ConfigModelo, type EscopoOrcamento, type ModoPensamento,
+} from './modelo.ts'
 import { criarServicoStt } from './stt.ts'
 import { charsTtsNoLog, criarServicoTts } from './tts.ts'
 import { criarVoz } from './voz.ts'
@@ -26,22 +33,30 @@ mkdirSync(LOG, { recursive: true })
 
 const modelo = env.CONVERSA_MODELO ?? 'claude-opus-5-5'
 const raciocinio = env.CONVERSA_RACIOCINIO === 'on'
-const esforco: EsforcoModelo = (['low', 'medium', 'high', 'xhigh', 'max'] as const).find(e => e === env.CONVERSA_ESFORCO) ?? 'low'
+const esforcoConversa = resolverEsforco(env.CONVERSA_ESFORCO, ESFORCO_PADRAO_CONVERSA)
+const esforcoAssistente = resolverEsforco(env.ASSISTENTE_ESFORCO, ESFORCO_PADRAO_ASSISTENTE)
 const pensamentoCfg: ModoPensamento | undefined = (['disabled', 'adaptive', 'between_tools', 'omitir'] as const).find(e => e === env.CONVERSA_PENSAMENTO)
 const pensamento = resolverPensamento({ modelo, raciocinio, pensamento: pensamentoCfg })
-const teto = Number(env.CONVERSA_TETO_USD_DIA ?? '3')
+const tetoConversa = resolverTetoUsd(env.CONVERSA_TETO_USD_DIA, TETO_PADRAO_CONVERSA_USD_DIA)
+const tetoAssistente = resolverTetoUsd(env.ASSISTENTE_TETO_USD_DIA, TETO_PADRAO_ASSISTENTE_USD_DIA)
 const precos = { ...precosDoModeloCompat(modelo), ...(env.CONVERSA_PRECOS ? JSON.parse(env.CONVERSA_PRECOS) : {}) }
 const hoje = () => new Date().toISOString().slice(0, 10)
 
-/** Gasto do dia lido do log: reiniciar o serviço (deploy) não zera o teto. */
-function gastoNoLog(dia: string): number {
-  try {
-    return readFileSync(join(LOG, `${dia}.jsonl`), 'utf8').split('\n').reduce((s, l) => {
-      try { return s + (Number(JSON.parse(l).custoUsd) || 0) } catch { return s }
-    }, 0)
-  } catch { return 0 }
-}
-const gasto = { dia: hoje(), usd: gastoNoLog(hoje()) }
+/** Gasto do dia lido do log separadamente por escopo: reiniciar o serviço (deploy) não zera o teto. */
+const gastoNoLog = (dia: string, escopo: EscopoOrcamento): number => gastoNoLogDir(LOG, dia, escopo)
+const diaInicial = hoje()
+const gastoConversa = criarControleOrcamento({
+  tetoUsdDia: tetoConversa,
+  diaInicial,
+  gastoInicial: gastoNoLog(diaInicial, 'conversa'),
+  hoje,
+})
+const gastoAssistente = criarControleOrcamento({
+  tetoUsdDia: tetoAssistente,
+  diaInicial,
+  gastoInicial: gastoNoLog(diaInicial, 'assistente'),
+  hoje,
+})
 
 /** Caracteres de voz já gerados hoje, lidos do log: reiniciar o serviço (deploy) não zera o teto. */
 function vozNoLog(dia: string): number {
@@ -66,13 +81,22 @@ const access = criarVerificadorAccess({
 const apiKey = (env.CONVERSA_API_KEY ?? env.ANTHROPIC_API_KEY ?? '').trim()
 const elevenKey = (env.ELEVENLABS_API_KEY ?? env.VOZ_API_KEY ?? '').trim()
 const clienteAnthropic = apiKey ? new Anthropic({ apiKey, ...(env.CONVERSA_BASE_URL ? { baseURL: env.CONVERSA_BASE_URL } : {}) }) : null
-const cfgModelo: ConfigModelo = {
+const cfgBase = {
   modelo, raciocinio, maxTokens: Number(env.CONVERSA_MAX_TOKENS ?? '1200'), precos, registrar,
-  podeGastar: () => { if (gasto.dia !== hoje()) { gasto.dia = hoje(); gasto.usd = 0 } return gasto.usd < teto },
-  gastou: usd => { gasto.usd += usd },
-  formato: env.CONVERSA_FORMATO === 'texto' ? 'texto' : 'schema',
-  esforco,
+  formato: (env.CONVERSA_FORMATO === 'texto' ? 'texto' : 'schema') as 'schema' | 'texto',
   pensamento: pensamentoCfg,
+}
+const cfgModeloConversa: ConfigModelo = {
+  ...cfgBase,
+  podeGastar: () => gastoConversa.podeGastar(),
+  gastou: usd => gastoConversa.gastou(usd),
+  esforco: esforcoConversa,
+}
+const cfgModeloAssistente: ConfigModelo = {
+  ...cfgBase,
+  podeGastar: () => gastoAssistente.podeGastar(),
+  gastou: usd => gastoAssistente.gastou(usd),
+  esforco: esforcoAssistente,
 }
 
 const tts = elevenKey ? criarServicoTts({
@@ -101,7 +125,10 @@ const app = criarApp({
   info: {
     modelo,
     raciocinio,
-    esforco,
+    esforco: esforcoConversa,
+    esforcoAssistente,
+    tetoUsdDia: tetoConversa,
+    tetoAssistenteUsdDia: tetoAssistente,
     pensamento,
     regras: REGRAS_VERSAO,
     apiConfigurada: Boolean(apiKey),
@@ -111,8 +138,8 @@ const app = criarApp({
     base: env.CONVERSA_BASE_URL ? 'compatível' : 'anthropic',
     accessAtivo: access.ativo(),
   },
-  modelo: clienteAnthropic ? criarModelo(cfgModelo, clienteAnthropic) : async () => null,
-  assistenteModelo: clienteAnthropic ? criarAssistenteModelo(cfgModelo, clienteAnthropic) : async () => null,
+  modelo: clienteAnthropic ? criarModelo(cfgModeloConversa, clienteAnthropic) : async () => null,
+  assistenteModelo: clienteAnthropic ? criarAssistenteModelo(cfgModeloAssistente, clienteAnthropic) : async () => null,
   tts,
   stt,
   // Voz dos moradores (assistente / modo texto): ELEVENLABS_API_KEY no mesmo arquivo de ambiente.
@@ -130,5 +157,5 @@ const app = criarApp({
 
 const porta = Number(env.CONVERSA_PORTA ?? '4181')
 createServer((req, res) => { void app(req, res) }).listen(porta, '127.0.0.1', () => {
-  console.log(`conversa livre em 127.0.0.1:${porta} · ${modelo} (effort=${esforco}, thinking=${pensamento}) · teto US$ ${teto}/dia · tts ${tts ? tts.modelo : 'desligado'} · stt ${stt ? stt.modelo : 'desligado'}`)
+  console.log(`conversa livre em 127.0.0.1:${porta} · ${modelo} (effort=${esforcoConversa}, assistente=${esforcoAssistente}, thinking=${pensamento}) · teto US$ ${tetoConversa}/dia (assistente US$ ${tetoAssistente}/dia) · tts ${tts ? tts.modelo : 'desligado'} · stt ${stt ? stt.modelo : 'desligado'}`)
 })

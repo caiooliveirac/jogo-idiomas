@@ -70,10 +70,10 @@ export const VOZ_PADRAO: Record<string, { f: VozMorador; m: VozMorador }> = {
   ar: { f: { id: 'YwQu4f7UeJh7h0uWMnEn', nome: 'Seham-Egyptian Women' }, m: { id: 'oOge1k8044i7H9hCreX6', nome: 'Mahmoud Soliman - Egyptian Story' } },
 }
 
-/** Voz do morador; sem voz própria, a padrão do idioma (árabe egípcio usa as de `ar`). */
-export function vozDoMorador(cidade: string, npc: string, lang: string): string {
+/** Voz do morador; sem voz própria, a padrão do idioma respeitando o gênero (árabe egípcio usa as de `ar`). */
+export function vozDoMorador(cidade: string, npc: string, lang: string, genero: 'f' | 'm' = 'f'): string {
   const propria = VOZ_POR_MORADOR[cidade]?.[npc]?.id
   if (propria) return propria
   const padrao = VOZ_PADRAO[lang] ?? VOZ_PADRAO[lang === 'arz' ? 'ar' : lang]
-  return padrao?.f.id ?? VOZ_POR_MORADOR.freiburg.hug.id
+  return padrao?.[genero]?.id ?? VOZ_POR_MORADOR.freiburg.hug.id
 }
