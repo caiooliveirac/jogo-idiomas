@@ -1,6 +1,8 @@
 // API da conversa livre: Kyoto. Arquivo da zona da cidade (ajudante em server/teste-api.ts).
 import { describe, expect, it } from 'vitest'
+import { FICHAS_KYOTO } from '../src/content/conversa/kyoto.ts'
 import { subir } from './teste-api.ts'
+import { VOZ_PADRAO, VOZ_POR_MORADOR, vozDoMorador } from './vozes.ts'
 
 const turno = (id: string, entrada: string, npc = 'haruto') => ({ turno: id, cidade: 'kyoto', npc, entrada, nivel: 'A1', hora: 10, tJogo: 1, dinheiro: 500 })
 
@@ -52,5 +54,22 @@ describe('Kyoto (japonês) pela API — #476: Fumiko, Kazuo-san e Kōsei', () =>
     const c = await ap('GET', '/conta/caderno?lang=ja')
     expect(c.status).toBe(200)
     expect(c.corpo.caderno.itens.map((i: { id: string }) => i.id)).toEqual(expect.arrayContaining(['ja.lex.さかな', 'ja.lex.つくえ', 'ja.lex.朝ご飯']))
+  })
+  it('#866: os 12 moradores promovidos respondem pela API sem erro nem venda, e todas as 18 vozes resolvem por gênero', async () => {
+    const promovidos = ['sakura', 'yuki', 'daiki', 'ren', 'aoi', 'sora', 'sota', 'naoko', 'sato', 'kenji', 'yamada', 'mika'] as const
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const npc of promovidos) {
+      const r = await ap('POST', '/conversa/turno', turno(`t-866-${npc}-1`, '', npc))
+      expect(r.status, npc).toBe(200)
+      expect(r.corpo.resultado.metricas.origem, npc).toBe('local')
+      expect(r.corpo.resultado.resposta.fala[0].orig, npc).toBeTruthy()
+      expect(r.corpo.resultado.venda, npc).toBeNull()
+      const genero = FICHAS_KYOTO[npc].genero!
+      expect(vozDoMorador('kyoto', npc, 'ja', genero), npc).toBe(VOZ_PADRAO.ja[genero].id)
+    }
+    for (const npc of ['haruto', 'tanaka', 'mei', 'fumiko', 'kazuo', 'kosei'] as const) {
+      expect(vozDoMorador('kyoto', npc, 'ja', FICHAS_KYOTO[npc].genero), npc).toBe(VOZ_POR_MORADOR.kyoto[npc].id)
+    }
   })
 })

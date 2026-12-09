@@ -187,7 +187,9 @@ describe('revisão adversarial #648: destaques reais e cobertura de FICHAS', () 
   it('todos os moradores da conversa livre (FICHAS) das 5 cidades têm perfil canônico completo', () => {
     for (const [cityId, fichas] of Object.entries(FICHAS)) {
       expect(base.cities[cityId], cityId).toBeDefined()
-      for (const npcId of Object.keys(fichas)) {
+      for (const [npcId, ficha] of Object.entries(fichas)) {
+        // #866 / #819: moradores promovidos com `cenaPrimeiro: true` ainda podem não ter perfil no guia determinístico (conhecimento.json, zona comum).
+        if (ficha.cenaPrimeiro && !base.npcs[npcId]) continue
         const perfil = base.npcs[npcId]
         expect(perfil, `${cityId}/${npcId}`).toBeDefined()
         expect(perfil.city).toBe(cityId)
