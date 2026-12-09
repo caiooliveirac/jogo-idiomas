@@ -1,4 +1,4 @@
-// Desafios pedagógicos versionados de Kyoto · rua do templo (issue #926: 0 → 2; issue #965: 2 → 4 de 8).
+// Desafios pedagógicos versionados de Kyoto · rua do templo (issue #926: 0 → 2; issue #965: 2 → 4; issue #978: 4 → 6 de 8).
 // Nenhum desafio bloqueia por nível (`bloqueadaPorNivel: false`); cada um prevê oportunidades por habilidade
 // e separa demonstração observável de exposição/ajuda.
 // Honestidade de modalidade: não há arquivos .mp3 físicos de Kyoto em `public/voz/` hoje, portanto nenhum
@@ -22,6 +22,14 @@
 //   - `sato_omiyage`: ja.gram.ageru, ja.gram.to-omoimasu, ja.gram.to-itte-imashita, ja.lex.お土産, ja.lex.きれい
 //   - `sota_omiyage`: ja.can.entregar-presente, ja.can.falar-dos-pertences, ja.gram.morau, ja.gram.kureru, ja.lex.お土産, ja.lex.めいし, ja.lex.ありがとう
 //   - `aoi_omiyage`: ja.can.visitar-uma-casa, ja.can.parabenizar, ja.can.agradecer-por-tudo, ja.lex.お土産, ja.lex.お寺, ja.lex.きれい
+// - `kyoto-shigoto` (`src/content/kyoto-shigoto.ts`):
+//   - `ren_shigoto`: ja.can.avisar-problema-no-trabalho, ja.can.perguntar-como-usar-maquina, ja.gram.n-desu-ga, ja.gram.to-condicional, ja.esc.kanji-a2-l13, ja.lex.電気, ja.lex.扇風機, ja.lex.つくえ, ja.lex.くぎ
+//   - `sora_shigoto`: ja.gram.sou-previsao, ja.can.pedir-licenca-rapida, ja.gram.te-mo-ii, ja.esc.kanji-a2-l14, ja.lex.用事, ja.lex.お寺
+//   - `yamada_shigoto`: ja.can.pedir-para-sair-mais-cedo, ja.gram.nakereba-naranai, ja.gram.sorede, ja.esc.kanji-a2-l14, ja.lex.用事, ja.lex.お寺
+// - `kyoto-genki` (`src/content/kyoto-genki.ts`):
+//   - `sakura_genki`: ja.can.explicar-sintomas, ja.gram.n-desu-explicar, ja.gram.naide-kudasai, ja.esc.kanji-a2-l15, ja.lex.熱, ja.lex.薬, ja.lex.おちゃ
+//   - `naoko_genki`: ja.can.ler-bula, ja.gram.mae-ni-ta-ato, ja.gram.naide-kudasai, ja.esc.kanji-a2-l15, ja.lex.食後, ja.lex.一日三回, ja.lex.薬
+//   - `mika_genki`: ja.can.dar-conselho-de-saude, ja.can.falar-de-habitos-de-saude, ja.gram.to-ii, ja.gram.sugiru, ja.gram.tari-tari, ja.gram.you-ni-shite-iru, ja.esc.kanji-a2-l16, ja.lex.おちゃ
 import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/pedagogia.ts'
 
 const ASSIST: ChallengeDef['assistPermitida'] = ['nenhuma', 'glosa', 'repetir', 'devagar', 'escolha-guiada', 'painel']
@@ -48,6 +56,18 @@ const EVID_FALA_OMIYAGE: ChallengeDef['evidencia'] = {
   demonstrado: 'Produção própria em japonês (teclado ou voz) aceita pelas variantes da cena (opinar sobre o presente com と思います/あげます, entregar lembrança e contar de quem recebeu o めいし com これ、お土産です/もらったんです e parabenizar/agradecer à Aoi com おめでとうございます/いろいろお世話になりました), sem escolha guiada e sem ajuda na primeira tentativa.',
   exposicao: 'Clique na opção pronta, consulta à glosa ou resposta após a reformulação do morador.',
   exigeProducao: true,
+}
+
+const EVID_FALA_SHIGOTO: ChallengeDef['evidencia'] = {
+  demonstrado: 'Produção própria em japonês (teclado ou voz) aceita pelas variantes da cena (avisar o Ren sobre o ventilador parado com 扇風機が動かないんですが/電気をつけると, pedir licença rápida ao Sora com 少し出てもいいですか e pedir ao Yamada-san para sair mais cedo por um compromisso com 用事があります/それで/早く帰らなければなりません/帰ってもいいでしょうか), sem escolha guiada e sem ajuda na primeira tentativa.',
+  exposicao: 'Clique na opção pronta, consulta à glosa ou resposta após a reformulação do morador.',
+  exigeProducao: true,
+}
+
+const EVID_LEITURA_GENKI: ChallengeDef['evidencia'] = {
+  demonstrado: 'Identifica as pistas escritas em japonês (sintomas leves com 熱があります/頭が痛いです no café da Sakura, leitura da bula 食後 · 一日三回 na caixa do remédio com a Naoko distinguindo antes/depois das refeições e troca de conselhos e hábitos de saúde com 〜といいですよ/〜たり/〜ようにしています com a Mika) sem abrir a glosa nem recorrer à reformulação.',
+  exposicao: 'Leitura com glosa aberta, escolha guiada assistida ou acerto depois da reformulação do morador.',
+  exigeProducao: false,
 }
 
 export const DESAFIOS_KYOTO: ChallengeDef[] = [
@@ -227,6 +247,94 @@ export const DESAFIOS_KYOTO: ChallengeDef[] = [
       detalhe: 'Escolher presentes em Kyoto, contar de quem recebeu um objeto e praticar cumprimentos de visita, parabéns e agradecimento.',
     },
   },
+  {
+    id: 'kyoto-shigoto',
+    v: CHALLENGE_SCHEMA,
+    lang: 'ja',
+    titulo: 'Imprevisto no trabalho',
+    modalidade: 'fala-livre',
+    skill: 'fala',
+    skillsSecundarias: ['escrita', 'leitura', 'vocabulario', 'gramatica'],
+    mecanismo: 'Avisar o Ren na loja de ferramentas sobre o ventilador parado e o barulho ao ligar a energia (扇風機が動かないんですが / 電気をつけると、音がします / 使い方を教えてもらえませんか), pedir licença rápida ao Sora no preparo do templo (終わりそうですね / 少し出てもいいですか) e pedir ao Yamada-san para sair mais cedo por causa de um compromisso (用事があります / それで / 早く帰らなければなりません / 帰ってもいいでしょうか) por produção própria em japonês (teclado ou voz). Opções guiadas contam só como exposição.',
+    contexto: {
+      quest: 'kyoto-shigoto',
+      no: 'ren_shigoto',
+      nos: ['sora_shigoto', 'yamada_shigoto'],
+      npc: 'ren',
+      fimFlags: ['shigoto:yamada'],
+      cena: 'Da loja de ferramentas com o Ren ao leste do torii com o Sora e ao templo com o Yamada-san.',
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Romaji Hepburn entre «» e tradução sempre visíveis; opções guiadas disponíveis como apoio de exposição.',
+        complexidade: 'Avisar o defeito (扇風機が動かないんですが), pedir licença rápida (少し出てもいいですか) e pedir para sair cedo (用事があります / 帰ってもいいでしょうか) em frases diretas.',
+        assistPadrao: ['glosa', 'escolha-guiada'],
+      },
+      A2: {
+        suporte: 'Tradução disponível ao tocar, sem romaji na glosa, e campo aberto para escrita ou fala em japonês.',
+        complexidade: 'Conectar causa e efeito com 〜ると (電気をつけると、変な音がします), combinar previsão (終わりそうですね) com pedido de licença e justificar saída com それで e 〜なければなりません.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Sem tradução automática; campo aberto para produção própria em japonês (teclado ou microfone).',
+        complexidade: 'Descrever a pane completa do ventilador do templo, negociar saída breve com o Sora diante de 用事 e formalizar o pedido polido de saída antecipada ao Yamada-san.',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_FALA_SHIGOTO,
+    assistPermitida: ASSIST,
+    oportunidades: { fala: 3, escrita: 2, leitura: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['電気', '扇風機', 'くぎ', '用事', 'お寺'],
+    interesse: {
+      id: 'interesse:kyoto-trabalho',
+      titulo: 'Trabalho e etiqueta no templo',
+      detalhe: 'Avisar imprevistos com equipamentos na oficina, pedir licença rápida e combinar saída antecipada no templo.',
+    },
+  },
+  {
+    id: 'kyoto-genki',
+    v: CHALLENGE_SCHEMA,
+    lang: 'ja',
+    titulo: 'Cuidar da saúde',
+    modalidade: 'leitura-identificar',
+    skill: 'leitura',
+    skillsSecundarias: ['fala', 'vocabulario', 'gramatica'],
+    mecanismo: 'Acompanhar as pistas textuais da Sakura para explicar sintomas leves (頭が痛いです / 少し熱があるんです / 心配しないでください), ler a bula da caixa de remédio com a Naoko na Ninenzaka identificando momento e frequência corretos (食後 · 一日三回 / ご飯を食べたあと / 寝る前に飲まないでください) e trocar conselhos e hábitos de saúde com a Mika perto do templo (〜といいですよ / 歩きすぎます / 〜たり、〜たり / 〜ようにしています). Sem cobertura de áudio em Kyoto: a evidência entregue é textual (leitura e produção), nunca escuta.',
+    contexto: {
+      quest: 'kyoto-genki',
+      no: 'sakura_genki',
+      nos: ['naoko_genki', 'mika_genki'],
+      npc: 'sakura',
+      fimFlags: ['genki:mika'],
+      cena: 'Do café em frente ao templo com a Sakura à alameda da Ninenzaka com a Naoko e perto do templo com a Mika.',
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Romaji Hepburn entre «» e tradução sempre visíveis, com escolhas guiadas e seta até o morador.',
+        complexidade: 'Relatar febre e dor de cabeça (頭が痛いです / 熱があるんです), confirmar a bula (食後 · 一日三回) e citar hábitos simples (毎日歩くようにしています) em frases curtas.',
+        assistPadrao: ['glosa', 'seta'],
+      },
+      A2: {
+        suporte: 'Sem romaji na glosa; tradução ao tocar e campo aberto para responder em japonês.',
+        complexidade: 'Combinar explicação com 〜んです e pedido de 薬, distinguir 食後/食べたあと de 前に na bula da Naoko e encadear hábitos com 〜たり、〜たり e 〜ようにしています.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Tradução só sob ajuda e campo aberto para leitura de bula e formulação própria em japonês (kana e kanji).',
+        complexidade: 'Detalhar sintomas encadeados com a Sakura, conferir restrições da bula (食後 · 一日三回 com água, sem café antes de dormir) e articular conselhos e rotina de bem-estar com a Mika.',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_LEITURA_GENKI,
+    assistPermitida: ASSIST,
+    oportunidades: { leitura: 3, fala: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['熱', '薬', '食後', '一日三回', 'おちゃ'],
+    interesse: {
+      id: 'interesse:kyoto-saude',
+      titulo: 'Saúde e rotina em Higashiyama',
+      detalhe: 'Explicar sintomas leves, ler instruções de bula em japonês e trocar hábitos saudáveis com os moradores.',
+    },
+  },
 ]
 
 const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: string[] }> = {
@@ -249,6 +357,16 @@ const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: s
     titulo: 'A lembrança de Kyoto',
     resumo: 'Escolha um livro de presente para a Aoi com o Sato-san, entregue uma lembrança ao Sota contando de quem recebeu o cartão e parabenize e agradeça à Aoi perto do templo.',
     interesses: ['interesse:kyoto-lembrancas', 'cultura', 'presentes'],
+  },
+  'kyoto-shigoto': {
+    titulo: 'Imprevisto no trabalho',
+    resumo: 'Avise o Ren sobre o ventilador parado e pergunte como usar, peça licença rápida ao Sora no templo e combine com o Yamada-san para sair mais cedo por causa de um compromisso.',
+    interesses: ['interesse:kyoto-trabalho', 'trabalho', 'cotidiano'],
+  },
+  'kyoto-genki': {
+    titulo: 'Cuidar da saúde',
+    resumo: 'Explique sintomas leves à Sakura no café em frente ao templo, leia a bula do remédio com a Naoko na Ninenzaka e troque conselhos e hábitos de saúde com a Mika.',
+    interesses: ['interesse:kyoto-saude', 'saude', 'cotidiano'],
   },
 }
 
