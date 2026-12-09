@@ -5,21 +5,30 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import type { ListaAlvo } from '../lista-alvo.ts'
 import type { Reward, RpgCatalog, RpgEvent } from '../rpg.ts'
 import { LEVELS, type CityContent, type Level } from '../types.ts'
-import { contemFrase } from './adaptacao.ts'
 import { normalizar } from './escrita.ts'
 import { acharItens } from './motor.ts'
 import {
-  ehEncerramentoVoluntario,
+  avaliarTurnoTarefa,
+  casaFrase as fraseCombina,
+  criarEstadoInicial,
+  gerarFechamentoTarefa,
+  progressoTarefasVazio as progressoMotorVazio,
+  type InstanciaTarefa as InstanciaMotor,
+  type ProgressoTarefas as ProgressoMotor,
+  type FalasObstaculoTarefa,
+  type IntencaoTarefa,
+  type PapelExpressaoTarefa,
   falaDeItem,
-  selecionarAparteTarefa,
   validarExtensoesTarefa,
+  premioSuperior,
+  temPalavraErrado,
   type AparteProfessorItem,
   type ElementoVariacaoTarefa,
   type EtapaAparteTarefa,
   type EtapaFazerTarefa,
   type FechamentoEtapaTarefa,
 } from './tarefa.ts'
-import type { Fala, Ficha, PedidoTarefaTurno } from './tipos.ts'
+import type { Fala, Ficha, PedidoTarefaTurno, PedidoTurno, ResultadoTarefaTurno } from './tipos.ts'
 export type {
   AparteProfessorItem,
   ElementoVariacaoTarefa,
@@ -95,6 +104,9 @@ export interface RotaTarefa {
   apontar?: boolean
   qualidade: QualidadeTarefa
   fechamento: FechamentoRotaTarefa
+  aceita?: string[]
+  palavraCurta?: string
+  curriculo?: string[]
 }
 
 export interface PremioTarefa {
@@ -140,8 +152,9 @@ export interface InstanciaTarefa {
   gancho: { npc: string; situacao: string; fala: Fala }
   expressoes: ExpressaoEnsinadaTarefa[]
   rotas: Partial<Record<RotaId, RotaTarefa>>
-  alternativasValidas: Fala[]
+  alternativasValidas: (Fala & { intencao?: IntencaoTarefa; rota?: RotaId; apontar?: boolean; curriculo?: string[]; variantes?: string[] })[]
   fazer?: { npc: string; fala: Fala }
+  falasObstaculo?: Partial<FalasObstaculoTarefa>
   /** Variação opcional dentro da Fase 3 (`fazer`) (T-20: troca cor, quantidade, horário ou elemento livre). */
   variacao?: VariacaoTarefa
   /** Continuação opcional no personagem na Fase 4 (`fechamento`) depois de resolver o obstáculo (T-20). */
@@ -204,6 +217,11 @@ export interface EstadoTarefaSalvo {
   turnosPosProblema?: number
   apontou?: boolean
   usouAjuda?: boolean
+  hesitacoes?: number
+  oferecendoEscolha?: boolean
+  trocoConferido?: boolean
+  perguntouPreco?: boolean
+  expressoesUsadas?: string[]
   variacaoConcluida?: boolean
   variacaoAssistida?: boolean
   variacaoAutonoma?: boolean
@@ -415,6 +433,11 @@ export function normalizarProgressoTarefas(raw: unknown): ProgressoTarefas {
         ...(turnosPosProblema !== undefined ? { turnosPosProblema } : {}),
         ...(v.apontou ? { apontou: true } : {}),
         ...(v.usouAjuda ? { usouAjuda: true } : {}),
+        ...(typeof v.hesitacoes === 'number' && Number.isFinite(v.hesitacoes) ? { hesitacoes: Math.max(0, Math.min(100, Math.trunc(v.hesitacoes))) } : {}),
+        ...(v.oferecendoEscolha ? { oferecendoEscolha: true } : {}),
+        ...(typeof v.trocoConferido === 'boolean' ? { trocoConferido: v.trocoConferido } : {}),
+        ...(v.perguntouPreco ? { perguntouPreco: true } : {}),
+        ...(Array.isArray(v.expressoesUsadas) ? { expressoesUsadas: v.expressoesUsadas.map(x => str(x, 260)).filter(Boolean).slice(0, 30) } : {}),
         ...(v.variacaoConcluida ? { variacaoConcluida: true } : {}),
         ...(v.variacaoAssistida ? { variacaoAssistida: true } : {}),
         ...(typeof v.variacaoAutonoma === 'boolean' ? { variacaoAutonoma: v.variacaoAutonoma } : {}),
@@ -585,16 +608,19 @@ export function normalizarInstanciaTarefa(raw: unknown, defaults: { cidade?: str
     const fechObj = isObj(r.fechamento) ? r.fechamento : (isObj(rawFechPorRota[rid]) ? rawFechPorRota[rid] as Record<string, unknown> : rawFechGlobal)
     const nativo = lerFala(fechObj.nativo ?? fechObj.nativoDiria)
     const tambem = lerFala(fechObj.tambem ?? fechObj.tambemDaParaDizer ?? fechObj.tambemPodeDizer)
-    const padraoQual: QualidadeTarefa = rid === 'completa' ? 'sozinho' : rid === 'curta' ? 'comAjuda' : 'semNotar'
+    const padraoQual: QualidadeTarefa = rid === 'completa' ? 'sozinho' : 'comAjuda'
     rotas[rid] = {
       id: rid,
       fala,
       ...(r.apontar === true ? { apontar: true } : {}),
       qualidade: normalizarQualidade(r.qualidade) ?? padraoQual,
+      ...(Array.isArray(r.aceita) ? { aceita: r.aceita.map(x => str(x, 260)).filter(Boolean) } : {}),
+      ...(str(r.palavraCurta, 80) ? { palavraCurta: str(r.palavraCurta, 80) } : {}),
+      ...(Array.isArray(r.curriculo) ? { curriculo: r.curriculo.map(x => str(x, 80)).filter(Boolean) } : {}),
       fechamento: {
         disse: str(fechObj.disse, 260) || fala.orig,
-        nativo: nativo ?? fala,
-        tambem: tambem ?? fala,
+        nativo: nativo ?? lerFala(rawFechGlobal.nativoDiria) ?? lerFala((rawRotas.completa as Record<string, unknown> | undefined)?.fala) ?? fala,
+        tambem: tambem ?? lerFala(rawFechGlobal.tambemPodeDizer) ?? lerFala((rawRotas.curta as Record<string, unknown> | undefined)?.fala) ?? fala,
       },
     }
   }
@@ -604,7 +630,15 @@ export function normalizarInstanciaTarefa(raw: unknown, defaults: { cidade?: str
     : Array.isArray(molde.alternativasValidas)
       ? molde.alternativasValidas
       : []
-  const alternativasValidas = rawAlts.map(lerFala).filter((x): x is Fala => x !== null)
+  const alternativasValidas: InstanciaTarefa['alternativasValidas'] = rawAlts.flatMap(a => {
+    const fala = lerFala(a)
+    if (!fala) return []
+    if (!isObj(a)) return [fala]
+    const intencao = ['pedido', 'preco', 'troco', 'variacao', 'pos_problema', 'ajuda', 'reencontro'].includes(String(a.intencao)) ? a.intencao as IntencaoTarefa : undefined
+    return [{ ...fala, intencao, rota: normalizarRotaId(a.rota), apontar: a.apontar === true,
+      curriculo: Array.isArray(a.curriculo) ? a.curriculo.map(x => str(x, 80)).filter(Boolean) : undefined,
+      variantes: Array.isArray(a.variantes) ? a.variantes.map(x => str(x, 260)).filter(Boolean) : undefined }]
+  })
 
   const rawPremios = isObj(raw.premios) ? raw.premios : isObj(molde.premios) ? molde.premios : {}
   const premios: Partial<Record<QualidadeTarefa, PremioTarefa>> = {}
@@ -690,6 +724,11 @@ export function normalizarInstanciaTarefa(raw: unknown, defaults: { cidade?: str
 
   const falasObstObj = isObj(raw.falasObstaculo) ? raw.falasObstaculo : {}
   const fazerFala = lerFala(fazerObj.fala ?? falasObstObj.entregaTrocoErrado)
+  const falasObstaculo: Partial<FalasObstaculoTarefa> = {}
+  for (const chave of ['abertura', 'entregaTrocoErrado', 'respostaPreco', 'reformulaPedido', 'reformulaTroco', 'ofereceEscolhaPedido', 'ofereceEscolhaTroco'] as const) {
+    const fala = lerFala(falasObstObj[chave])
+    if (fala) falasObstaculo[chave] = fala
+  }
   const rawVocabLocal = Array.isArray(raw.vocabLocal) ? raw.vocabLocal : Array.isArray(raw.objetosLocais) ? raw.objetosLocais : undefined
   const vocabLocal = rawVocabLocal ? rawVocabLocal.map(x => str(x, 60)).filter(Boolean) : undefined
 
@@ -853,6 +892,7 @@ export function normalizarInstanciaTarefa(raw: unknown, defaults: { cidade?: str
     expressoes,
     rotas,
     alternativasValidas,
+    ...(Object.keys(falasObstaculo).length ? { falasObstaculo } : {}),
     ...(fazerFala ? { fazer: { npc: obstaculoNpc, fala: fazerFala } } : {}),
     ...(variacao ? { variacao } : {}),
     ...(conversaPosProblema ? { conversaPosProblema } : {}),
@@ -994,143 +1034,116 @@ export function marcarReencontroCumprido(
 const tokensSimples = (lang: string, s: string): string[] =>
   normalizar(lang, s).split(/[^a-z0-9\u00c0-\u024f\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff]+/i).filter(Boolean)
 
-function fraseCombina(lang: string, entrada: string, alvo: string): boolean {
-  if (!entrada.trim() || !alvo.trim()) return false
-  if (contemFrase(lang, entrada, alvo) || contemFrase(lang, alvo, entrada)) return true
-  const a = new Set(tokensSimples(lang, entrada))
-  const b = tokensSimples(lang, alvo).filter(w => w.length > 1)
-  if (!b.length) return false
-  const hits = b.filter(w => a.has(w)).length
-  return hits >= Math.max(2, Math.ceil(b.length * 0.7))
+/** Adaptador do formato publicado pelas cidades ao motor único — não decide rota nem consequência. */
+export function instanciaParaMotor(inst: InstanciaTarefa): InstanciaMotor {
+  const falaVazia: Fala = { orig: '', rom: '', pt: '' }
+  const p = inst.pedido
+  const rotas = Object.fromEntries(ROTAS_TAREFA.map(tipo => {
+    const rota = inst.rotas[tipo]
+    return [tipo, {
+      tipo, fala: rota?.fala ?? falaVazia, apontar: rota?.apontar,
+      palavraCurta: rota?.palavraCurta, aceita: rota?.aceita,
+      curriculo: rota?.curriculo ?? inst.expressoes.filter(e => e.papel === tipo).flatMap(e => e.itens),
+    }]
+  })) as InstanciaMotor['rotas']
+  const premios = Object.fromEntries(QUALIDADES_TAREFA.map(qualidade => {
+    const premio = inst.premios[qualidade]
+    return [qualidade, {
+      qualidade, descricaoPt: premio?.texto ?? '', fala: premio?.fala ?? falaVazia,
+      reward: premio?.reward ?? { xp: premio?.xp ?? ({ sozinho: 35, comAjuda: 20, semNotar: 10 })[qualidade], ...(premio?.item ? { item: premio.item } : {}) },
+      trocoCentavos: premio?.trocoCentavos, comentaNpc: premio?.comenta,
+    }]
+  })) as InstanciaMotor['premios']
+  const entrega = inst.fazer?.fala ?? falaVazia
+  const falas = inst.falasObstaculo
+  const v = inst.variacao
+  const pos = inst.conversaPosProblema
+  return {
+    id: inst.id, moldeId: inst.moldeId, unidadeId: inst.unidadeId, titulo: inst.objetivoObservavel,
+    lang: inst.lang, nivel: inst.nivel, can: inst.can, lugar: inst.lugar ?? '',
+    ganchoNpc: inst.ganchoNpc, mentorNpc: inst.mentorNpc, obstaculoNpc: inst.obstaculoNpc,
+    objetivoObservavel: inst.objetivoObservavel,
+    gancho: { resumoPt: inst.gancho.situacao, consequenciaPt: inst.objetivoObservavel, fala: inst.gancho.fala,
+      orcamentoCentavos: p?.pagoCentavos ?? 0, custoEsperadoCentavos: p?.totalCentavos ?? 0,
+      trocoCertoCentavos: p?.trocoCertoCentavos ?? 0, trocoErradoCentavos: p?.trocoErradoCentavos ?? p?.trocoCertoCentavos ?? 0 },
+    pedido: { itens: (p?.linhas ?? []).map(l => ({ nome: l.item, pt: l.item, quantidade: l.qtd, precoCentavos: l.precoCentavos })) },
+    rotas, premios,
+    expressoes: inst.expressoes.map(e => ({
+      ...e.fala, papel: (ROTAS_TAREFA.includes(e.papel as RotaId) ? `pedido-${e.papel}` : e.papel === 'extra' ? 'apoio' : e.papel) as PapelExpressaoTarefa,
+      curriculo: e.itens, alvosLista: [],
+    })),
+    alternativasValidas: inst.alternativasValidas.map(a => ({ ...a, intencao: a.intencao ?? 'troco',
+      curriculo: a.curriculo ?? inst.expressoes.filter(e => e.papel === 'troco').flatMap(e => e.itens) })),
+    falasObstaculo: {
+      abertura: falas?.abertura ?? falaVazia, entregaTrocoErrado: entrega,
+      respostaPreco: falas?.respostaPreco ?? falaVazia, reformulaPedido: falas?.reformulaPedido ?? falaVazia,
+      reformulaTroco: falas?.reformulaTroco ?? falaVazia, ...falas,
+    },
+    fechamento: {
+      nativoDiria: rotas.completa.fala, tambemPodeDizer: rotas.curta.fala,
+      porRota: Object.fromEntries(ROTAS_TAREFA.map(r => [r, {
+        nativoDiria: inst.rotas[r]?.fechamento.nativo, tambemPodeDizer: inst.rotas[r]?.fechamento.tambem,
+      }])),
+    },
+    ...(v ? { variacao: { ...v, aceita: [...v.aceita, ...(v.escolhasGuiadas ?? [])] } } : {}),
+    ...(pos ? { conversaPosProblema: { ...pos, expressoesEsperadas: [...pos.expressoesEsperadas, ...(pos.escolhasGuiadas ?? [])] } } : {}),
+    aparte: [
+      ...(v?.ensino ?? []).map(x => ({ ...x, etapa: 'variacao' as const })),
+      ...(pos?.ensino ?? []).map(x => ({ ...x, etapa: 'fechamento' as const })),
+      ...(inst.aparte ?? []),
+    ],
+    reencontro: inst.reencontro.map(r => ({ ...r, expressoes: [r.expressao], curriculo: r.expressao ? [r.expressao] : [] })),
+  }
 }
 
-function pareceAceitarTroco(lang: string, entrada: string): boolean {
-  const n = normalizar(lang, entrada)
-  return /\b(merci|danke|ok|okay|gut|bien|parfait|super|tschuss|tschüss|au revoir|tchau|obrigado|obrigada|valeu|alles klar|c est bon|d accord)\b/.test(n)
+/** Projeção retrocompatível do save/HTTP ao estado puro das cinco fases. */
+export function progressoParaMotor(inst: InstanciaMotor, salvo: EstadoTarefaSalvo): ProgressoMotor {
+  const p = progressoMotorVazio()
+  const estado = criarEstadoInicial(inst, salvo.iniciadaEm)
+  const etapa = salvo.etapaFazer ?? 'pedido'
+  const conferido = salvo.trocoConferido ?? (etapa === 'variacao' && inst.variacao?.momento !== 'apos_pedido')
+  estado.fase = salvo.fase
+  estado.atualizadaEm = salvo.atualizadaEm
+  estado.qualidade = salvo.qualidade
+  estado.premio = salvo.qualidade ? inst.premios[salvo.qualidade] : undefined
+  estado.fechamentoEtapa = salvo.fechamentoEtapa
+  estado.posProblemaTurnos = salvo.turnosPosProblema
+  Object.assign(estado.execucao, {
+    etapa, pedidoFeito: Boolean(salvo.rotaUsada), rotaPedido: salvo.rotaUsada,
+    trocoErradoEntregue: etapa === 'troco' || conferido, trocoConferido: conferido, notouTroco: conferido,
+    perguntouPreco: Boolean(salvo.perguntouPreco), hesitacoes: salvo.hesitacoes ?? 0,
+    oferecendoEscolha: Boolean(salvo.oferecendoEscolha), usouAjuda: Boolean(salvo.usouAjuda),
+    usouRotaMinima: salvo.rotaUsada === 'minima', emVariacao: etapa === 'variacao',
+    variacaoConcluida: salvo.variacaoConcluida, variacaoAssistida: salvo.variacaoAssistida,
+    falasJogador: [...(salvo.falasJogador ?? [])], expressoesUsadas: [...(salvo.expressoesUsadas ?? [])],
+  })
+  p.tarefas[inst.id] = estado
+  return p
 }
 
-function pareceReclamarTroco(instancia: InstanciaTarefa, entrada: string, itensReconhecidos: readonly string[]): boolean {
-  const lang = instancia.lang
-  if (instancia.alternativasValidas.some(a => fraseCombina(lang, entrada, a.orig))) return true
-  const exprsTroco = instancia.expressoes.filter(e => e.papel === 'troco')
-  if (exprsTroco.some(e => fraseCombina(lang, entrada, e.fala.orig))) return true
-  const n = normalizar(lang, entrada)
-  // Formas naturais de conferência de troco (alemão, francês, inglês, português ou número do troco certo)
-  if (/\b(stimmt nicht|nicht richtig|falsch|pas juste|pas bon|pas ca|erreur|wechselgeld|monnaie|change|wrong|troco|errado|falta)\b/.test(n)) {
-    return true
-  }
-  if (instancia.pedido) {
-    const euros = (instancia.pedido.trocoCertoCentavos / 100).toFixed(2).replace('.', ',')
-    const eurosPt = (instancia.pedido.trocoCertoCentavos / 100).toFixed(2)
-    if (entrada.includes(euros) || entrada.includes(eurosPt)) return true
-  }
-  const canPreco = instancia.can.find(id => id.endsWith('.preco'))
-  if (canPreco && itensReconhecidos.includes(canPreco) && /\b(nicht|pas|no|non|nao|não|nein)\b/.test(n)) {
-    return true
-  }
-  return false
-}
-
-function detectarRotaPedido(
-  instancia: InstanciaTarefa,
-  entrada: string,
-  opts: { apontou?: boolean; assistida?: boolean; itensReconhecidos?: readonly string[]; resolveu?: readonly string[] },
-): RotaId | null {
-  const lang = instancia.lang
-  const rComp = instancia.rotas.completa
-  const rCurta = instancia.rotas.curta
-  const rMin = instancia.rotas.minima
-
-  if (opts.apontou) {
-    if (rMin && fraseCombina(lang, entrada, rMin.fala.orig)) return 'minima'
-    if (entrada.trim().length > 0) return 'minima'
-  }
-  if (rComp && fraseCombina(lang, entrada, rComp.fala.orig)) return 'completa'
-
-  const n = normalizar(lang, entrada)
-  const itensPedido = instancia.pedido?.linhas.map(l => normalizar(lang, l.item)).filter(Boolean) ?? []
-  const itensCitados = itensPedido.filter(item => n.includes(item) || n.includes(item.slice(0, Math.max(4, item.length - 1))))
-
-  if (itensPedido.length >= 2 && itensCitados.length >= itensPedido.length) {
-    return opts.assistida ? 'curta' : 'completa'
-  }
-  if (rCurta && fraseCombina(lang, entrada, rCurta.fala.orig)) return 'curta'
-  if (itensCitados.length >= 1) return 'curta'
-  if (rMin && fraseCombina(lang, entrada, rMin.fala.orig)) return 'minima'
-  if (opts.resolveu?.some(id => instancia.can.includes(id))) {
-    return opts.assistida ? 'curta' : 'completa'
-  }
-  if (opts.itensReconhecidos?.some(id => instancia.can.includes(id))) {
-    return opts.assistida ? 'curta' : 'curta'
-  }
-  return null
-}
-
-/** Constrói o fechamento "você disse / um nativo diria / também dá para dizer" + expressões usadas e faltantes. */
+/** Fechamento usa a mesma seleção de expressões do motor, no formato do Caderno. */
 export function montarFechamentoTarefa(
   instancia: InstanciaTarefa,
-  opts: { rota: RotaId; falasJogador: readonly string[]; itensUsados?: readonly string[] },
+  opts: { rota: RotaId; falasJogador: readonly string[]; itensUsados?: readonly string[]; expressoesUsadas?: string[] },
 ): FechamentoTarefaRegistrado {
-  const rota = instancia.rotas[opts.rota] ?? instancia.rotas.completa ?? instancia.rotas.curta ?? instancia.rotas.minima
-  const falas = opts.falasJogador.map(x => x.trim()).filter(Boolean)
-  const voceDisse = falas.length ? falas.join(' · ') : (rota?.fechamento.disse ?? rota?.fala.orig ?? '')
-  const nativoDiria = rota?.fechamento.nativo ?? instancia.rotas.completa?.fala ?? { orig: voceDisse, rom: '', pt: '' }
-  const tambemDaParaDizer = rota?.fechamento.tambem ?? instancia.rotas.curta?.fala ?? nativoDiria
-
-  const textoJunto = falas.join(' ')
-  const usadas: ExpressaoFechamento[] = []
-  const faltantes: ExpressaoFechamento[] = []
-  const chavesVistas = new Set<string>()
-  const itensSet = new Set(opts.itensUsados ?? [])
-
-  for (const exp of instancia.expressoes) {
-    const chave = normalizar(instancia.lang, exp.fala.orig) || exp.fala.orig.toLowerCase()
-    if (chavesVistas.has(chave)) continue
-    chavesVistas.add(chave)
-    const usou = falas.some(f => fraseCombina(instancia.lang, f, exp.fala.orig))
-      || (exp.papel === opts.rota && textoJunto.length > 0 && fraseCombina(instancia.lang, textoJunto, exp.fala.orig))
-      || (exp.papel === 'troco' && falas.some(f => instancia.alternativasValidas.some(a => fraseCombina(instancia.lang, f, a.orig)) && fraseCombina(instancia.lang, f, exp.fala.orig)))
-      || (exp.itens.length > 0 && exp.itens.every(id => itensSet.has(id)) && fraseCombina(instancia.lang, textoJunto, exp.fala.orig))
-    const item: ExpressaoFechamento = {
-      termo: exp.fala.orig,
-      pt: exp.fala.pt,
-      ...(exp.fala.rom ? { rom: exp.fala.rom } : {}),
-      ...(exp.itens[0] ? { itemId: exp.itens[0] } : {}),
-    }
-    if (usou) usadas.push(item)
-    else faltantes.push(item)
-  }
-
-  // Se o jogador usou uma alternativa válida de reclamação de troco que não estava nas expressões do mentor, inclua em usadas.
+  const motor = instanciaParaMotor(instancia)
+  const p = progressoMotorVazio()
+  const e = criarEstadoInicial(motor, 0)
+  e.execucao.rotaPedido = opts.rota
+  e.execucao.falasJogador = [...opts.falasJogador]
+  e.execucao.expressoesUsadas = opts.expressoesUsadas ?? []
+  p.tarefas[motor.id] = e
+  const { resumo } = gerarFechamentoTarefa(p, motor)
+  const converter = (x: typeof resumo.usadas[number]) => ({ termo: x.orig, pt: x.pt, rom: x.rom, itemId: x.curriculo[0] as string | undefined })
+  const usadas: ExpressaoFechamento[] = resumo.usadas.map(converter)
   for (const alt of instancia.alternativasValidas) {
-    const chave = normalizar(instancia.lang, alt.orig) || alt.orig.toLowerCase()
-    if (chavesVistas.has(chave)) continue
-    if (falas.some(f => fraseCombina(instancia.lang, f, alt.orig))) {
-      chavesVistas.add(chave)
-      usadas.push({ termo: alt.orig, pt: alt.pt, ...(alt.rom ? { rom: alt.rom } : {}) })
+    if (!usadas.some(e => fraseCombina(instancia.lang, e.termo, alt.orig)) && opts.falasJogador.some(f => fraseCombina(instancia.lang, f, alt.orig))) {
+      usadas.push({ termo: alt.orig, pt: alt.pt, rom: alt.rom, itemId: alt.curriculo?.[0] })
     }
   }
-
-  // Garante que pelo menos a fala da rota concluída entre em `expressoesUsadas` se o jogador concluiu por apontar/mínima.
-  if (!usadas.length && rota) {
-    usadas.push({ termo: voceDisse || rota.fala.orig, pt: rota.fala.pt, ...(rota.fala.rom ? { rom: rota.fala.rom } : {}) })
-  }
-
-  const recapFala = instancia.conversaPosProblema?.respostaEncerramento?.orig
-    ? instancia.conversaPosProblema.respostaEncerramento
-    : instancia.conversaPosProblema?.recapitulacao?.orig
-      ? instancia.conversaPosProblema.recapitulacao
-      : undefined
-
-  return {
-    voceDisse,
-    nativoDiria,
-    tambemDaParaDizer,
-    expressoesUsadas: usadas,
-    expressoesFaltantes: faltantes,
-    gravadoNoCaderno: false,
-    ...(recapFala ? { recapitulacaoNpc: { ...recapFala } } : {}),
-  }
+  return { voceDisse: resumo.voceDisse, nativoDiria: resumo.nativoDiria, tambemDaParaDizer: resumo.tambemPodeDizer,
+    expressoesUsadas: usadas, expressoesFaltantes: resumo.faltantes.map(converter), gravadoNoCaderno: false,
+    recapitulacaoNpc: resumo.recapitulacaoNpc }
 }
 
 export interface ResultadoAvaliacaoFazer {
@@ -1148,64 +1161,6 @@ export interface ResultadoAvaliacaoFazer {
   /** Alias canônico (`ResultadoTarefaTurno.aparte`) apontando para os mesmos itens do Canal 2. */
   aparte?: AparteProfessor[]
   conclusao?: ConclusaoTarefa
-}
-
-const HESITACAO_FAZER_RE = /^(?:\?+|\.{2,}|hmm+|uh+|eh+|nao entendi|não entendi|ajuda|socorro|como|o que|oque)$/i
-
-function escolhasDaVariacao(v: VariacaoTarefa): Fala[] {
-  if (v.escolhasGuiadas?.length) return v.escolhasGuiadas.slice(0, 3)
-  if (v.respostasValidas.length) return v.respostasValidas.slice(0, 3)
-  return v.aceita.map(falaDeItem).filter(f => f.orig).slice(0, 3)
-}
-
-function escolhasDaPosProblema(pos: ConversaPosProblemaTarefa): Fala[] {
-  if (pos.escolhasGuiadas?.length) return pos.escolhasGuiadas.slice(0, 3)
-  return pos.expressoesEsperadas.map(falaDeItem).filter(f => f.orig).slice(0, 3)
-}
-
-function apartesParaEtapa(instancia: InstanciaTarefa, etapa: EtapaAparteTarefa): AparteProfessor[] {
-  const out: AparteProfessor[] = []
-  const vistos = new Set<string>()
-  const add = (item: AparteProfessor) => {
-    if (out.length >= 3) return
-    const orig = item.orig.trim()
-    const nota = item.nota.trim()
-    if (!orig && !nota) return
-    const chave = `${normalizar(instancia.lang, orig)}|${nota.slice(0, 48)}`
-    if (vistos.has(chave)) return
-    vistos.add(chave)
-    out.push({ orig, rom: item.rom?.trim() ?? '', pt: item.pt?.trim() ?? '', nota })
-  }
-  if (etapa === 'variacao') {
-    for (const item of instancia.variacao?.ensino ?? []) add(item)
-  } else if (etapa === 'fechamento') {
-    for (const item of instancia.conversaPosProblema?.ensino ?? []) add(item)
-  }
-  if (instancia.aparte?.length) {
-    for (const item of instancia.aparte) if (item.etapa === etapa) add(item)
-    for (const item of instancia.aparte) if (!item.etapa) add(item)
-  }
-  if (out.length === 0) {
-    for (const item of selecionarAparteTarefa(instancia, etapa)) add(item)
-  }
-  return out.slice(0, 3)
-}
-
-function combinaVariacaoEstado(instancia: InstanciaTarefa, entrada: string, apontou: boolean): boolean {
-  const v = instancia.variacao
-  if (!v || !entrada.trim() || HESITACAO_FAZER_RE.test(entrada.trim())) return false
-  const opcoes = [
-    ...v.aceita.map(falaDeItem),
-    ...v.respostasValidas,
-    ...(v.escolhasGuiadas ?? []),
-  ].filter(f => f.orig)
-  if (opcoes.some(f => fraseCombina(instancia.lang, entrada, f.orig) || (f.rom && fraseCombina(instancia.lang, entrada, f.rom)))) {
-    return true
-  }
-  if (apontou && normalizar(instancia.lang, entrada)) {
-    return opcoes.some(f => contemFrase(instancia.lang, f.orig, entrada) || (f.rom && contemFrase(instancia.lang, f.rom, entrada)))
-  }
-  return false
 }
 
 function montarExpressoesExtras(
@@ -1230,7 +1185,7 @@ function montarExpressoesExtras(
   }
   if (instancia.variacao) {
     const falaVar = variacaoFala ?? ''
-    for (const resp of instancia.variacao.respostasValidas.slice(0, 3)) {
+    for (const resp of [...instancia.variacao.respostasValidas, ...(instancia.variacao.escolhasGuiadas ?? [])]) {
       const usada = Boolean(falaVar && fraseCombina(instancia.lang, falaVar, resp.orig))
         || falasJogador.some(f => fraseCombina(instancia.lang, f, resp.orig))
       adicionar(resp, 'variacao', usada)
@@ -1277,6 +1232,7 @@ function construirConclusaoTarefa(
     rota: opts.rota,
     falasJogador: opts.falasJogador,
     itensUsados: opts.itensReconhecidos,
+    expressoesUsadas: estado.expressoesUsadas,
   })
   const extras = montarExpressoesExtras(
     instancia,
@@ -1325,366 +1281,83 @@ function construirConclusaoTarefa(
 }
 
 /** Avalia um turno da Fase 3 (Fazer de verdade) e da continuação pós-problema no fechamento — funciona em modo local e com API. */
-export function avaliarTurnoFazer(
-  instancia: InstanciaTarefa,
-  estado: EstadoTarefaSalvo,
-  turno: {
-    entrada: string
-    itensReconhecidos?: readonly string[]
-    assistida?: boolean
-    apontou?: boolean
-    usouEscolha?: boolean
-    usouEscolhaVariacao?: boolean
-    resolveu?: readonly string[]
-    aceitarTroco?: boolean
-    encerrarFechamento?: boolean
-    canal?: 'escrita' | 'fala'
-    npcNome?: string
-  },
-): ResultadoAvaliacaoFazer {
+type TurnoFazer = {
+  entrada: string
+  itensReconhecidos?: readonly string[]
+  assistida?: boolean
+  apontou?: boolean
+  usouEscolha?: boolean
+  usouEscolhaVariacao?: boolean
+  /** Compatibilidade da interface: o modelo não decide o sucesso da tarefa. */
+  resolveu?: readonly string[]
+  aceitarTroco?: boolean
+  encerrarFechamento?: boolean
+  canal?: 'escrita' | 'fala'
+  npcNome?: string
+  resultadoMotor?: ResultadoTarefaTurno
+}
+
+/** UI e save projetam o mesmo resultado puro usado pelo modo local/servidor. */
+export function avaliarTurnoFazer(instancia: InstanciaTarefa, estado: EstadoTarefaSalvo, turno: TurnoFazer): ResultadoAvaliacaoFazer {
   if (estado.premioAplicado) return { status: 'aguardando' }
-  const etapa = estado.etapaFazer ?? 'pedido'
-  const apontou = Boolean(turno.apontou || estado.apontou)
-  const usouEscolha = Boolean(turno.usouEscolha || turno.usouEscolhaVariacao)
-  const assistida = Boolean(turno.assistida || usouEscolha || estado.usouAjuda)
-  const falasAntes = [...(estado.falasJogador ?? [])]
-  if (turno.entrada.trim()) falasAntes.push(turno.entrada.trim())
-
-  const temTrocoErrado = Boolean(
-    instancia.pedido
-    && typeof instancia.pedido.trocoErradoCentavos === 'number'
-    && instancia.pedido.trocoErradoCentavos < instancia.pedido.trocoCertoCentavos,
-  )
-
-  const concluirOuPosProblema = (
-    rota: RotaId,
-    qualidade: QualidadeTarefa,
-    falaPreferida?: Fala,
-    etapaAparte: EtapaAparteTarefa = 'fechamento',
-  ): ResultadoAvaliacaoFazer => {
-    estado.rotaUsada = rota
-    estado.qualidade = qualidade
-    estado.apontou = apontou || rota === 'minima'
-    estado.usouAjuda = assistida || estado.usouAjuda
-    estado.falasJogador = falasAntes
-    estado.etapaFazer = 'concluida'
-    if (instancia.conversaPosProblema && !estado.conversaPosProblemaConcluida && estado.fechamentoEtapa !== 'resumo') {
-      const pos = instancia.conversaPosProblema
-      estado.fase = 'fechamento'
-      estado.subetapa = 'conversa_pos_problema'
-      estado.fechamentoEtapa = 'conversa'
-      estado.turnosPosProblema = 0
-      const escolhasPos = escolhasDaPosProblema(pos)
-      const apartePos = apartesParaEtapa(instancia, 'fechamento')
-      return {
-        status: 'conversa_pos_problema',
-        subetapa: 'conversa_pos_problema',
-        rota,
-        qualidade,
-        falaNpc: pos.abertura.orig ? pos.abertura : pos.fala,
-        dica: pos.situacaoPt || `Continue a conversa (${pos.assunto}) usando as expressões recém-aprendidas — ou encerre quando quiser.`,
-        ...(escolhasPos.length ? { escolhas: escolhasPos, escolhasGuiadas: escolhasPos } : {}),
-        assistido: Boolean(assistida || estado.usouAjuda || estado.variacaoAssistida || estado.variacaoAutonoma === false || qualidade !== 'sozinho'),
-        ...(apartePos.length ? { ensino: apartePos, aparte: apartePos } : {}),
-      }
-    }
-    const conclusao = construirConclusaoTarefa(instancia, estado, {
-      rota,
-      qualidade,
-      falasJogador: falasAntes,
-      itensReconhecidos: turno.itensReconhecidos,
-      assistida,
-      apontou,
-      canal: turno.canal,
-      npcNome: turno.npcNome,
-    })
-    const aparte = apartesParaEtapa(instancia, etapaAparte)
-    return {
-      status: 'concluida',
-      rota,
-      qualidade,
-      falaNpc: falaPreferida ?? conclusao.premio.fala,
-      assistido: conclusao.assistida,
-      ...(aparte.length ? { ensino: aparte, aparte } : {}),
-      conclusao,
-    }
-  }
-
-  // Subetapa pós-problema no fechamento: delega para `avaliarConversaPosProblema` (fonte única, sem duplicação).
-  if (
-    estado.fase === 'fechamento'
-    && (estado.fechamentoEtapa === 'conversa' || estado.subetapa === 'conversa_pos_problema')
-    && instancia.conversaPosProblema
-  ) {
-    return avaliarConversaPosProblema(instancia, estado, {
-      entrada: turno.entrada,
-      pular: turno.encerrarFechamento,
-      assistida: Boolean(turno.assistida || usouEscolha),
-      itensReconhecidos: turno.itensReconhecidos,
-      canal: turno.canal,
-      npcNome: turno.npcNome,
-    })
-  }
-
-  if (etapa === 'pedido') {
-    const rota = detectarRotaPedido(instancia, turno.entrada, {
-      apontou,
-      assistida,
-      itensReconhecidos: turno.itensReconhecidos,
-      resolveu: turno.resolveu,
-    })
-    if (!rota) {
-      return {
-        status: 'aguardando',
-        dica: `Sem pressa! Você pode usar a frase completa, a curta, ou tocar em "👆 Apontar" e dizer só "${instancia.rotas.minima?.fala.orig ?? ''}".`,
-      }
-    }
-    estado.rotaUsada = rota
-    estado.apontou = apontou || rota === 'minima'
-    estado.usouAjuda = assistida
-    estado.falasJogador = falasAntes
-    if (instancia.variacao && !estado.variacaoConcluida && (!temTrocoErrado || instancia.variacao.momento === 'apos_pedido')) {
-      const v = instancia.variacao
-      estado.etapaFazer = 'variacao'
-      estado.subetapa = 'variacao'
-      const escolhasVar = escolhasDaVariacao(v)
-      const aparteVar = apartesParaEtapa(instancia, 'variacao')
-      return {
-        status: 'variacao',
-        subetapa: 'variacao',
-        rota,
-        falaNpc: v.fala,
-        dica: v.descricaoPt || `Variação (${v.elemento}): ${v.situacao}`,
-        ...(escolhasVar.length ? { escolhas: escolhasVar, escolhasGuiadas: escolhasVar } : {}),
-        ...(aparteVar.length ? { ensino: aparteVar, aparte: aparteVar } : {}),
-      }
-    }
-    if (temTrocoErrado) {
-      estado.etapaFazer = 'troco'
-      estado.subetapa = undefined
-      // Na rota mínima, se o jogador apontou e disse só uma palavra, ainda dá chance de conferir o troco ou aceitar e sair.
-      return {
-        status: 'troco',
-        rota,
-        falaNpc: instancia.fazer?.fala,
-        dica: 'Confira o troco! Se notar que falta dinheiro, reclame — ou aceite o troco para seguir.',
-      }
-    }
-    const qualidade: QualidadeTarefa = rota === 'completa' && !assistida && !apontou
-      ? 'sozinho'
-      : rota === 'minima'
-        ? 'semNotar'
-        : 'comAjuda'
-    return concluirOuPosProblema(rota, qualidade)
-  }
-
-  if (etapa === 'variacao') {
-    const rota = estado.rotaUsada ?? (apontou ? 'minima' : 'curta')
-    const v = instancia.variacao
-    if (!v) {
-      estado.variacaoConcluida = true
-      estado.subetapa = undefined
-      if (temTrocoErrado) {
-        estado.etapaFazer = 'troco'
-        return {
-          status: 'troco',
-          rota,
-          falaNpc: instancia.fazer?.fala,
-          dica: 'Confira o troco! Se notar que falta dinheiro, reclame — ou aceite o troco para seguir.',
-        }
-      }
-      const qualidade: QualidadeTarefa = rota === 'completa' && !assistida && !apontou ? 'sozinho' : 'comAjuda'
-      return concluirOuPosProblema(rota, qualidade)
-    }
-
-    const escolhasVar = escolhasDaVariacao(v)
-    const aparteVar = apartesParaEtapa(instancia, 'variacao')
-    const resolveuVariacao = Boolean(turno.usouEscolhaVariacao)
-      || combinaVariacaoEstado(instancia, turno.entrada, apontou)
-    if (!resolveuVariacao) {
-      return {
-        status: 'variacao',
-        subetapa: 'variacao',
-        rota,
-        falaNpc: v.reformula ?? v.fala,
-        dica: v.descricaoPt
-          ? `Sem pressa! ${v.descricaoPt} Responda no campo da conversa ou escolha uma ajuda guiada.`
-          : `Sem pressa! Responda à mudança (${v.elemento}) ou escolha uma das opções sugeridas.`,
-        ...(escolhasVar.length ? { escolhas: escolhasVar, escolhasGuiadas: escolhasVar } : {}),
-        assistido: true,
-        ...(aparteVar.length ? { ensino: aparteVar, aparte: aparteVar } : {}),
-      }
-    }
-
-    const usouApoioVariacao = Boolean(turno.assistida || usouEscolha || turno.apontou)
-    const variacaoAutonoma = !usouApoioVariacao
-    if (usouApoioVariacao) {
-      estado.usouAjuda = true
-      estado.variacaoAssistida = true
-    }
-    estado.variacaoConcluida = true
-    estado.variacaoAutonoma = variacaoAutonoma
+  const motor = instanciaParaMotor(instancia)
+  const etapaAnterior = estado.etapaFazer ?? 'pedido'
+  const posAnterior = estado.fechamentoEtapa === 'conversa'
+  const resultado = turno.resultadoMotor
+  const estadoMotor = resultado?.id === instancia.id && resultado.evento ? resultado.progresso?.tarefas[instancia.id] : undefined
+  const av = estadoMotor && resultado?.evento ? {
+    estado: estadoMotor, evento: resultado.evento,
+    concluiu: resultado.concluiu, qualidade: resultado.qualidade, assistido: resultado.assistido,
+    falaNpc: resultado.falaNpc ?? { orig: '', rom: '', pt: '' }, escolhas: resultado.escolhas ?? [], aparte: resultado.aparte,
+  } : avaliarTurnoTarefa(progressoParaMotor(motor, estado), motor, {
+    entrada: turno.entrada, apontou: etapaAnterior === 'pedido' ? Boolean(turno.apontou || estado.apontou) : Boolean(turno.apontou && etapaAnterior === 'variacao'),
+    usouAjuda: turno.assistida, usouEscolha: turno.usouEscolha || turno.usouEscolhaVariacao,
+    aceitarTroco: turno.aceitarTroco, encerrarFechamento: turno.encerrarFechamento,
+    canal: turno.canal, agora: estado.atualizadaEm,
+  })
+  const e = av.estado.execucao
+  const fase = av.estado.fase
+  const etapa = e.etapa ?? 'pedido'
+  const emPos = fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa'
+  Object.assign(estado, {
+    fase: av.concluiu ? 'fechamento' : fase, etapaFazer: etapa,
+    subetapa: emPos ? 'conversa_pos_problema' : etapa === 'variacao' ? 'variacao' : undefined,
+    fechamentoEtapa: av.estado.fechamentoEtapa, turnosPosProblema: av.estado.posProblemaTurnos,
+    rotaUsada: e.rotaPedido, qualidade: av.qualidade, apontou: Boolean(estado.apontou || e.usouRotaMinima),
+    usouAjuda: e.usouAjuda || e.usouEscolha, hesitacoes: e.hesitacoes, oferecendoEscolha: e.oferecendoEscolha,
+    trocoConferido: e.trocoConferido, perguntouPreco: e.perguntouPreco,
+    expressoesUsadas: e.expressoesUsadas, falasJogador: e.falasJogador,
+    variacaoConcluida: e.variacaoConcluida, variacaoAssistida: e.variacaoAssistida,
+  })
+  if (etapaAnterior === 'variacao' && av.evento === 'variacao_concluida') {
+    estado.variacaoAutonoma = !av.assistido
     estado.variacaoFalaJogador = turno.entrada.trim()
-    estado.subetapa = undefined
-    estado.falasJogador = falasAntes
-
-    if (temTrocoErrado && v.momento === 'apos_pedido') {
-      estado.etapaFazer = 'troco'
-      return {
-        status: 'troco',
-        rota,
-        falaNpc: instancia.fazer?.fala,
-        dica: 'Confira o troco! Se notar que falta dinheiro, reclame — ou aceite o troco para seguir.',
-        assistido: usouApoioVariacao,
-        ...(aparteVar.length ? { ensino: aparteVar, aparte: aparteVar } : {}),
-      }
-    }
-    const assistidaFinal = Boolean(assistida || estado.usouAjuda || estado.variacaoAssistida || usouApoioVariacao)
-    const qualidade: QualidadeTarefa = rota === 'completa' && !assistidaFinal && !apontou
-      ? 'sozinho'
-      : rota === 'minima' && !temTrocoErrado
-        ? 'semNotar'
-        : 'comAjuda'
-    return concluirOuPosProblema(rota, qualidade, v.respostaLocal)
   }
-
-  // Etapa 'troco'
-  const rota = estado.rotaUsada ?? (apontou ? 'minima' : 'curta')
-  estado.falasJogador = falasAntes
-  if (turno.aceitarTroco) {
-    return concluirOuPosProblema(rota, 'semNotar')
+  if (posAnterior && (av.evento === 'pos_problema_continuacao' || av.evento === 'fechamento_concluido')) {
+    if (turno.entrada.trim()) estado.conversaPosProblemaFalaJogador = turno.entrada.trim()
+    estado.conversaPosProblemaConcluida = av.concluiu
   }
-  if (pareceReclamarTroco(instancia, turno.entrada, turno.itensReconhecidos ?? [])) {
-    if (instancia.variacao && !estado.variacaoConcluida) {
-      const v = instancia.variacao
-      estado.etapaFazer = 'variacao'
-      estado.subetapa = 'variacao'
-      estado.usouAjuda = assistida
-      const escolhasVar = escolhasDaVariacao(v)
-      const aparteVar = apartesParaEtapa(instancia, 'variacao')
-      return {
-        status: 'variacao',
-        subetapa: 'variacao',
-        rota,
-        falaNpc: v.fala,
-        dica: v.descricaoPt || `Variação (${v.elemento}): ${v.situacao}`,
-        ...(escolhasVar.length ? { escolhas: escolhasVar, escolhasGuiadas: escolhasVar } : {}),
-        ...(aparteVar.length ? { ensino: aparteVar, aparte: aparteVar } : {}),
-      }
-    }
-    const assistidaFinal = Boolean(assistida || estado.usouAjuda || estado.variacaoAssistida || estado.variacaoAutonoma === false)
-    const qualidade: QualidadeTarefa = rota === 'completa' && !assistidaFinal && !apontou
-      ? 'sozinho'
-      : 'comAjuda'
-    return concluirOuPosProblema(rota, qualidade)
-  }
-  if (pareceAceitarTroco(instancia.lang, turno.entrada)) {
-    return concluirOuPosProblema(rota, 'semNotar')
-  }
+  const escolhas = av.escolhas.map(x => x.fala)
+  const status = av.concluiu ? 'concluida' : emPos ? 'conversa_pos_problema' : etapa === 'variacao' ? 'variacao' : etapa === 'troco' ? 'troco' : 'aguardando'
+  const conclusao = av.concluiu ? construirConclusaoTarefa(instancia, estado, {
+    rota: e.rotaPedido ?? 'minima', qualidade: av.qualidade ?? 'comAjuda', falasJogador: e.falasJogador,
+    assistida: av.assistido, apontou: estado.apontou, canal: turno.canal, npcNome: turno.npcNome,
+  }) : undefined
   return {
-    status: 'aguardando',
-    dica: `Quer reclamar do troco (ex.: "${instancia.alternativasValidas[0]?.orig ?? ''}") ou aceitar o troco e sair?`,
+    status, subetapa: estado.subetapa, rota: e.rotaPedido, qualidade: av.qualidade,
+    falaNpc: av.falaNpc.orig ? av.falaNpc : undefined,
+    assistido: av.assistido, escolhas, escolhasGuiadas: escolhas,
+    ...(av.aparte?.length ? { ensino: av.aparte, aparte: av.aparte } : {}),
+    ...(conclusao ? { conclusao } : {}),
+    ...(status === 'variacao' && escolhas.length ? { dica: `Sem pressa! ${instancia.variacao?.descricaoPt ?? ''} Ou escolha uma ajuda guiada.` } : {}),
+    ...(status === 'conversa_pos_problema' && escolhas.length ? { dica: 'Sem pressa! Responda ou encerre quando quiser.' } : {}),
+    ...(status === 'troco' ? { dica: 'Confira o troco ou aceite para seguir.' } : {}),
+    ...(escolhas.length && status === 'aguardando' ? { dica: 'Sem pressa! Escolha uma das rotas ou aponte e diga a palavra.' } : {}),
   }
 }
 
-/** Avalia a resposta (ou conclusão explícita) da conversa depois do problema na Fase 4 (`fechamento`). */
-export function avaliarConversaPosProblema(
-  instancia: InstanciaTarefa,
-  estado: EstadoTarefaSalvo,
-  turno: {
-    entrada: string
-    pular?: boolean
-    assistida?: boolean
-    itensReconhecidos?: readonly string[]
-    canal?: 'escrita' | 'fala'
-    npcNome?: string
-  },
-): ResultadoAvaliacaoFazer {
-  if (estado.premioAplicado) return { status: 'aguardando' }
-  const pos = instancia.conversaPosProblema
-  const entradaLimpa = turno.entrada.trim()
-  const rota = estado.rotaUsada ?? (estado.apontou ? 'minima' : 'curta')
-  const assistidaBase = Boolean(estado.usouAjuda || estado.variacaoAssistida || estado.variacaoAutonoma === false)
-  const qualidade = estado.qualidade ?? (rota === 'completa' && !assistidaBase && !estado.apontou ? 'sozinho' : 'comAjuda')
-  const escolhasPos = pos ? escolhasDaPosProblema(pos) : []
-  const apartePos = apartesParaEtapa(instancia, 'fechamento')
-  const minTurnos = Math.max(1, pos?.minimoTurnos ?? 1)
-
-  const concluir = (): ResultadoAvaliacaoFazer => {
-    const falasAntes = [...(estado.falasJogador ?? [])]
-    if (entradaLimpa) falasAntes.push(entradaLimpa)
-    estado.falasJogador = falasAntes
-    estado.conversaPosProblemaConcluida = true
-    if (entradaLimpa) estado.conversaPosProblemaFalaJogador = entradaLimpa
-    estado.fechamentoEtapa = 'resumo'
-    estado.subetapa = undefined
-    const conclusao = construirConclusaoTarefa(instancia, estado, {
-      rota,
-      qualidade,
-      falasJogador: falasAntes,
-      itensReconhecidos: turno.itensReconhecidos,
-      assistida: assistidaBase,
-      apontou: Boolean(estado.apontou),
-      canal: turno.canal,
-      npcNome: turno.npcNome,
-      conversaPosProblemaConcluida: true,
-      conversaPosProblemaFalaJogador: entradaLimpa || undefined,
-    })
-    const falaEnc = pos?.recapitulacao?.orig
-      ? pos.recapitulacao
-      : pos?.respostaEncerramento?.orig
-        ? pos.respostaEncerramento
-        : conclusao.premio.fala
-    return {
-      status: 'concluida',
-      rota,
-      qualidade,
-      falaNpc: falaEnc,
-      assistido: conclusao.assistida,
-      ...(apartePos.length ? { ensino: apartePos, aparte: apartePos } : {}),
-      conclusao,
-    }
-  }
-
-  if (turno.pular || (entradaLimpa && ehEncerramentoVoluntario(instancia.lang, entradaLimpa))) {
-    return concluir()
-  }
-
-  if (!entradaLimpa || HESITACAO_FAZER_RE.test(entradaLimpa)) {
-    return {
-      status: 'conversa_pos_problema',
-      subetapa: 'conversa_pos_problema',
-      rota,
-      qualidade,
-      falaNpc: pos?.abertura?.orig ? pos.abertura : pos?.fala,
-      dica: pos?.assunto
-        ? `Sem pressa! Você pode responder sobre "${pos.assunto}" com uma das opções sugeridas ou encerrar a conversa.`
-        : (pos?.situacaoPt ?? 'Responda no campo da conversa ou clique em concluir para ver o resumo.'),
-      ...(escolhasPos.length ? { escolhas: escolhasPos, escolhasGuiadas: escolhasPos } : {}),
-      assistido: true,
-      ...(apartePos.length ? { ensino: apartePos, aparte: apartePos } : {}),
-    }
-  }
-
-  estado.turnosPosProblema = (estado.turnosPosProblema ?? 0) + 1
-  if (estado.turnosPosProblema >= minTurnos) {
-    return concluir()
-  }
-
-  const falasAntes = [...(estado.falasJogador ?? []), entradaLimpa]
-  estado.falasJogador = falasAntes
-  estado.conversaPosProblemaFalaJogador = entradaLimpa
-  return {
-    status: 'conversa_pos_problema',
-    subetapa: 'conversa_pos_problema',
-    rota,
-    qualidade,
-    falaNpc: pos?.abertura?.orig ? pos.abertura : pos?.fala,
-    dica: `Ótimo! Continue mais um turno sobre "${pos?.assunto || 'a conversa'}" ou encerre quando quiser.`,
-    ...(escolhasPos.length ? { escolhas: escolhasPos, escolhasGuiadas: escolhasPos } : {}),
-    assistido: Boolean(turno.assistida),
-    ...(apartePos.length ? { ensino: apartePos, aparte: apartePos } : {}),
-  }
+export function avaliarConversaPosProblema(instancia: InstanciaTarefa, estado: EstadoTarefaSalvo, turno: TurnoFazer & { pular?: boolean }): ResultadoAvaliacaoFazer {
+  return avaliarTurnoFazer(instancia, estado, { ...turno, encerrarFechamento: turno.pular || turno.encerrarFechamento })
 }
 
 /** Sanitiza `PedidoTurno.tarefa` no servidor (`server/app.ts`) sem hardcoding de cidade. */
@@ -1775,9 +1448,14 @@ export function sanitizarTarefaTurno(raw: unknown): TarefaTurno | undefined {
       }
     }
   }
+  const estado = isObj(raw.estado)
+    ? normalizarProgressoTarefas({ porId: { [id]: { ...raw.estado, id, fase } } }).porId[id]
+    : undefined
   return {
     id,
     fase,
+    ...(estado ? { estado } : {}),
+    ...(raw.usouEscolha === true ? { usouEscolha: true } : {}),
     ...(subetapa ? { subetapa } : {}),
     ...(papel ? { papel } : {}),
     ...(rota ? { rota } : {}),
@@ -1791,6 +1469,35 @@ export function sanitizarTarefaTurno(raw: unknown): TarefaTurno | undefined {
     ...(conversaPosProblema ? { conversaPosProblema } : {}),
     ...(reencontro ? { reencontro } : {}),
   }
+}
+
+/** Mesmo encaixe no servidor e fallback do aparelho; só o catálogo fornece a instância. */
+export function prepararPedidoTarefa(ped: PedidoTurno, instancias: readonly InstanciaTarefa[]): PedidoTurno {
+  const t = ped.tarefa
+  if (!t) return ped
+  const inst = instancias.find(i => i.id === t.id && i.cidade === ped.cidade)
+  if (!inst) return { ...ped, tarefa: undefined }
+  const motor = instanciaParaMotor(inst)
+  if (t.fase === 'reencontro' && inst.reencontro.some(r => r.npc === ped.npc)) {
+    return { ...ped, tarefa: { id: inst.id, modo: 'reencontro', instancia: motor } }
+  }
+  if (ped.npc !== inst.obstaculoNpc || (t.fase !== 'fazer' && t.fase !== 'fechamento')) {
+    return { ...ped, tarefa: undefined }
+  }
+  const est = t.estado ?? {
+    id: inst.id, cidade: inst.cidade, lang: inst.lang, fase: 'fazer' as const,
+    iniciadaEm: 0, atualizadaEm: 0, etapaFazer: 'pedido' as const,
+  }
+  // Uma conclusão não volta a conceder prêmio e uma fase sem pedido não inventa troco.
+  if (est.premioAplicado || est.fase === 'concluida' || est.fase === 'reencontro') return { ...ped, tarefa: undefined }
+  const modo = est.fase === 'fechamento' && est.fechamentoEtapa === 'conversa' && motor.conversaPosProblema ? 'fechamento' : 'execucao'
+  const salvo = { ...est, fase: modo === 'fechamento' ? 'fechamento' as const : 'fazer' as const }
+  if (!salvo.rotaUsada) salvo.etapaFazer = 'pedido'
+  return { ...ped, nivel: inst.nivel, tarefa: {
+    id: inst.id, modo, instancia: motor, progresso: progressoParaMotor(motor, salvo),
+    apontou: (salvo.etapaFazer ?? 'pedido') === 'pedido' && !!t.apontou,
+    usouEscolha: t.usouEscolha, encerrarFechamento: t.encerrarFechamento,
+  } }
 }
 
 // ── Validador de instâncias de tarefa (usado por scripts/validar-entrega.mjs e testes) ──
@@ -1925,11 +1632,10 @@ export function validarInstanciaTarefa(raw: unknown, ctx: ContextoValidacaoTaref
     }
   }
   if (QUALIDADES_TAREFA.every(q => Boolean(inst.premios[q]))) {
-    const ass = QUALIDADES_TAREFA.map(q => {
-      const p = inst.premios[q]!
-      return `${p.item ?? ''}|${p.trocoCentavos ?? ''}|${p.xp ?? ''}|${p.comenta ?? ''}|${p.reward ? JSON.stringify(p.reward) : ''}`
-    })
-    if (new Set(ass).size < 2) er('prêmios por qualidade não diferenciam a rota')
+    const p = instanciaParaMotor(inst).premios
+    if (!premioSuperior(p.sozinho, p.comAjuda) || !premioSuperior(p.comAjuda, p.semNotar)) {
+      er('prêmios por qualidade devem obedecer sozinho > comAjuda > semNotar')
+    }
   }
 
   // Pedido / matemática do troco (quando presente)
@@ -1943,17 +1649,27 @@ export function validarInstanciaTarefa(raw: unknown, ctx: ContextoValidacaoTaref
   }
 
   // Reencontro obrigatório (Fase 5)
-  if (!inst.reencontro.length) {
-    er('reencontro ausente (Fase 5 obrigatória)')
+  if (inst.reencontro.length < 2) {
+    er('reencontro ausente ou insuficiente (Fase 5: pelo menos dois outros moradores)')
   } else {
     const npcsRe = new Set<string>()
     for (const r of inst.reencontro) {
+      if (r.npc === inst.obstaculoNpc) er('reencontro deve ocorrer com outro morador, não o obstáculo')
       if (!temNpc(r.npc)) er(`reencontro com NPC inválido: ${r.npc}`)
       if (npcsRe.has(r.npc)) er(`reencontro repete NPC: ${r.npc}`)
       npcsRe.add(r.npc)
       if (!r.situacao) er(`reencontro ${r.npc} sem situacao`)
       if (!r.fala.orig) er(`reencontro ${r.npc} sem fala`)
     }
+  }
+
+  for (const [campo, fala] of [
+    ['gancho', inst.gancho.fala], ['fazer', inst.fazer?.fala],
+    ...Object.entries(inst.falasObstaculo ?? {}),
+    ...QUALIDADES_TAREFA.map(q => [`premio:${q}`, inst.premios[q]?.fala] as const),
+    ...inst.reencontro.map(r => [`reencontro:${r.npc}`, r.fala] as const),
+  ] as readonly (readonly [string, Fala | undefined])[]) {
+    if (temPalavraErrado(fala)) er(`${campo}: morador nunca diz "errado"`)
   }
 
   // Currículo (quando a cidade tem currículo)
@@ -2001,10 +1717,11 @@ export function validarInstanciaTarefa(raw: unknown, ctx: ContextoValidacaoTaref
     for (const alt of inst.alternativasValidas) checarFrase('alternativa', alt.orig)
     for (const r of inst.reencontro) checarFrase(`reencontro:${r.npc}`, r.fala.orig)
     if (inst.variacao) {
-      for (const resp of inst.variacao.respostasValidas) checarFrase('variacao.resposta', resp.orig)
+      for (const resp of inst.variacao.aceita.map(falaDeItem)) checarFrase('variacao.resposta', resp.orig)
       for (const esc of inst.variacao.escolhasGuiadas ?? []) checarFrase('variacao.escolha', esc.orig)
     }
     if (inst.conversaPosProblema) {
+      for (const exp of inst.conversaPosProblema.expressoesEsperadas.map(falaDeItem)) checarFrase('conversaPosProblema.expressao', exp.orig)
       for (const esc of inst.conversaPosProblema.escolhasGuiadas ?? []) checarFrase('conversaPosProblema.escolha', esc.orig)
     }
   }

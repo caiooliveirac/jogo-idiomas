@@ -421,7 +421,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
         apontou: ped.tarefa?.apontou,
         usouEscolha: ped.tarefa?.usouEscolha,
         encerrarFechamento: ped.tarefa?.encerrarFechamento,
-        sugestoesMostradas: ped.sugestoesMostradas,
+        sugestoesMostradas: [...ped.sugestoesMostradas, ...m.ultimasFalas],
         ajudasDoTurno: ped.ajudasDoTurno,
         itens: deps.itens,
         registro: p.registro,
@@ -471,6 +471,19 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     && (avaliacaoTarefa.estado.execucao.emVariacao || avaliacaoTarefa.estado.fechamentoEtapa === 'conversa')
   ) {
     r.acao = 'nenhuma'
+  }
+  if (avaliacaoTarefa) {
+    r.resolveu = avaliacaoTarefa.itensCumpridos
+    r.acao = 'nenhuma'
+    // O NPC pode conversar, mas o jogo (não o modelo) anuncia a transição e o troco.
+    if (doModelo && avaliacaoTarefa.falaNpc.orig) {
+      r.fala = [avaliacaoTarefa.falaNpc]
+      r.entendeu = !avaliacaoTarefa.evento.startsWith('hesitacao')
+    }
+    if (avaliacaoTarefa.aparte?.length) {
+      const vistos = new Set(r.ensino.map(e => e.orig + '|' + e.nota))
+      r.ensino = [...r.ensino, ...avaliacaoTarefa.aparte.filter(e => !vistos.has(e.orig + '|' + e.nota))].slice(0, 3)
+    }
   }
   if (avaliacaoTarefa?.escolhas.length) {
     // Hesitação na tarefa: garante as escolhas guiadas no topo das sugestões também no modo online.
@@ -525,8 +538,8 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
       jaJogador.add(ev.item)
     }
   }
-  if (!abrir) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps, porSugestao || tarefaAssistida))
-  if (!abrir && !emPortugues) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps, porSugestao || tarefaAssistida))
+  if (!abrir && !avaliacaoTarefa) evidencias.push(...evidenciasDeOportunidade(p, f, entrada, evidencias, ped, deps, porSugestao || tarefaAssistida))
+  if (!abrir && !emPortugues && !avaliacaoTarefa) evidencias.push(...evidenciasJulgadas(p, f, entrada, evidencias, r, contexto, ped, deps, porSugestao || tarefaAssistida))
   // Identidade e modalidade real de cada evidência do turno: o jogador digitou (ou falou); a fala do morador foi lida (ou ouvida no modo voz).
   const natural = r.reformulacao[0]?.orig || r.correcao[0]?.natural.orig || ''
   evidencias.forEach((e, k) => {
@@ -564,7 +577,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     : null
   // "عايز" sozinho não informa o que deseja; nem um julgamento do modelo completa o pedido.
   const arzIncompleto = f.lang === 'arz' && /^(?:عايز|عايزه|عاوز|عاوزه)$/.test(normalizar(f.lang, entrada))
-  const venda = abrir || arzIncompleto || (exigePedido && (!r.entendeu || !pedido || pedido.item !== r.item))
+  const venda = abrir || (instanciaTarefa && modoTarefa !== 'reencontro') || arzIncompleto || (exigePedido && (!r.entendeu || !pedido || pedido.item !== r.item))
     ? null : validarAcao(f, r, itensDaVenda, ped.dinheiro)
 
   // Conversa: turnos com intervalo < 30 min fazem parte da mesma; abrir sempre começa outra.
@@ -640,6 +653,7 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
           ...(aparteTurno?.length ? { aparte: aparteTurno } : {}),
           assistido: avaliacaoTarefa.assistido,
           escolhas: avaliacaoTarefa.escolhas,
+          falaNpc: avaliacaoTarefa.falaNpc,
           progresso: avaliacaoTarefa.progresso,
         }
       } else {

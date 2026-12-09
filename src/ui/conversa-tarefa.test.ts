@@ -31,7 +31,7 @@ import { migrate, scoreEvidence } from '../core/pedagogia.ts'
 import { mesclarSaveConta, normalizarSaveConta } from '../core/save-conta.ts'
 import { cleanTerm, dueWords, emptyVocabStore } from '../core/vocab.ts'
 import { lerPedido, sanitizarTarefaTurno } from '../../server/app.ts'
-import { subir } from '../../server/teste-api.ts'
+import { MUNDO, subir } from '../../server/teste-api.ts'
 import { criarConta } from './conta.ts'
 import { criarConversaLivre, renderEnsinoHtml, rotaConversaDaUrl, type PedidoTurnoVoz } from './conversa-livre.ts'
 import { captureMemory, serializeSavedMemory } from './pedagogia-bridge.ts'
@@ -544,9 +544,9 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
   })
 
   it('funciona via API (server/app.ts): sanitiza PedidoTurno.tarefa e envia Fase 5 (Reencontro) automaticamente ao servidor', async () => {
-    const contextosRecebidos: (Contexto & { tarefa?: TarefaTurno })[] = []
+    const contextosRecebidos: Contexto[] = []
     const srv = await subir(async c => {
-      contextosRecebidos.push(c.contexto as Contexto & { tarefa?: TarefaTurno })
+      contextosRecebidos.push(c.contexto)
       const resp: RespostaNpc = {
         fala: [{ orig: 'Bonjour ! Ça fait combien ?', rom: '', pt: 'Bom dia! Quanto dá?' }],
         sentido: 'ok',
@@ -568,7 +568,7 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
         item: '',
       }
       return { r: resp, m: { modelo: 'teste-api', latenciaMs: 5, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } }
-    })
+    }, { mundo: { ...MUNDO, tarefas: { strasbourg: tarefasDaCidade(world.cities.strasbourg.content) } } })
     const ap = srv()
 
     // Validação/sanitização direta de lerPedido em server/app.ts
@@ -609,7 +609,7 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
       const raiz = body.querySelector('#conversaLivre')!
       // Abertura já enviou contexto de fase 'fazer' ao servidor
       expect(contextosRecebidos.at(-1)?.tarefa?.id).toBe('strasbourg-padaria-troco-a1')
-      expect(contextosRecebidos.at(-1)?.tarefa?.fase).toBe('fazer')
+      expect(contextosRecebidos.at(-1)?.tarefa?.modo).toBe('execucao')
 
       await enviarPelaBarra(raiz, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
       await enviarPelaBarra(raiz, 'Ce n’est pas juste.')
@@ -619,10 +619,10 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
       // Fase 5: abrir Lucie envia automaticamente o reencontro pendente em PedidoTurno.tarefa
       await cl.abrir('lucie')
       const ctxReencontro = contextosRecebidos.at(-1)
-      expect(ctxReencontro?.tarefa?.fase).toBe('reencontro')
-      expect(ctxReencontro?.tarefa?.reencontro?.tarefaId).toBe('strasbourg-padaria-troco-a1')
-      expect(ctxReencontro?.tarefa?.reencontro?.npc).toBe('lucie')
-      expect(ctxReencontro?.tarefa?.reencontro?.expressao).toBe('fr.can.preco')
+      expect(ctxReencontro?.tarefa?.modo).toBe('reencontro')
+      expect(ctxReencontro?.tarefa?.id).toBe('strasbourg-padaria-troco-a1')
+      expect(ctxReencontro?.tarefa?.reencontro?.fala?.orig).toContain('pain')
+      expect(ctxReencontro?.tarefa?.reencontro).toMatchObject({ expressoes: ['fr.can.preco'] })
       cl.fechar()
     })
   })
@@ -815,18 +815,11 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
         expect(cardVar.textContent).toContain('três pães')
         // Nenhum campo duplicado dentro do cartão da tarefa
         expect(cardVar.querySelectorAll('input, textarea').length).toBe(0)
-        // Todos os botões de ajuda guiada da variação têm .alvo-toque (>= 44px)
-        const btnsAjuda = cardVar.querySelectorAll('[data-tarefa-acao="ajuda-variacao"]')
-        expect(btnsAjuda.length).toBe(2)
-        for (const b of btnsAjuda) expect(b.classList.contains('alvo-toque')).toBe(true)
+        // Não mostra a solução antes da tentativa de recuperação.
+        expect(cardVar.querySelectorAll('[data-tarefa-acao="ajuda-variacao"]').length).toBe(0)
 
-        // Hesitação na variação: nunca diz "errado" e mantém ajudas disponíveis
-        await enviarPelaBarra(raizAut, 'hmm...')
-        expect(raizAut.querySelector('[data-tarefa-subetapa="variacao"]')).toBeTruthy()
-        expect(raizAut.querySelector('.cl-tarefa-dica')!.textContent.toLowerCase()).not.toContain('errado')
-
-        // Responde a variação autonomamente pelo campo único da conversa
-        await enviarPelaBarra(raizAut, 'Trois pains, s’il vous plaît.')
+        // Responde no campo único com uma alternativa diferente da mostrada no aparte.
+        await enviarPelaBarra(raizAut, 'Oui, trois pains.')
         expect(gAut.state.tarefas?.porId[instSoVar.id]?.variacaoConcluida).toBe(true)
         expect(gAut.state.tarefas?.porId[instSoVar.id]?.variacaoAutonoma).toBe(true)
         expect(raizAut.querySelector('[data-tarefa-etapa="troco"]')).toBeTruthy()
@@ -843,7 +836,7 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
         expect(scoreEvidence(evVarAut).nivel).toBe('recuperacao-plena')
         expect(scoreEvidence(evVarAut).demonstrado).toBe(1)
         // Expressão da variação foi gravada no vocab.ts (sem SRS paralelo)
-        const entVar = Object.values(gAut.state.vocab.entries).find(e => e.termo === cleanTerm('Trois pains, s’il vous plaît.'))!
+        const entVar = Object.values(gAut.state.vocab.entries).find(e => e.termo === cleanTerm('Oui, trois pains.'))!
         expect(entVar).toBeTruthy()
         expect(entVar.recuperacoes).toBeGreaterThan(0)
         clAut.fechar()
@@ -854,7 +847,12 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
         expect(await clAj.abrir('roux')).toBe(true)
         const raizAj = body.querySelector('#conversaLivre')!
         await enviarPelaBarra(raizAj, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
-        const btnAjuda = raizAj.querySelector('[data-tarefa-acao="ajuda-variacao"]')!
+        await enviarPelaBarra(raizAj, 'hmm...')
+        expect(raizAj.querySelector('.cl-tarefa-dica')!.textContent.toLowerCase()).not.toContain('errado')
+        const btnsAjuda = raizAj.querySelectorAll('[data-tarefa-acao="ajuda-variacao"]')
+        expect(btnsAjuda.length).toBe(2)
+        for (const b of btnsAjuda) expect(b.classList.contains('alvo-toque')).toBe(true)
+        const btnAjuda = btnsAjuda[0]
         btnAjuda.click()
         await aguardarTurnoLivre(raizAj)
         expect(gAj.state.tarefas?.porId[instSoVar.id]?.variacaoConcluida).toBe(true)
@@ -895,7 +893,7 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
       const cardPos = raiz1.querySelector('[data-tarefa-fase="fechamento"][data-tarefa-subetapa="conversa_pos_problema"]')!
       expect(cardPos).toBeTruthy()
       expect(cardPos.textContent).toContain('C’est pour Bastien ?')
-      expect(cardPos.textContent).toContain('Expressões para retomar')
+      expect(cardPos.textContent).not.toContain('Expressões para retomar')
       expect(cardPos.querySelectorAll('input, textarea').length).toBe(0)
       const form1 = raiz1.querySelector('form.cl-form')!
       expect(form1.hidden).toBe(false)
@@ -1010,9 +1008,9 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
       expect(sanInvalida?.subetapa).toBeUndefined()
 
       // Fluxo via servidor HTTP real (server/app.ts): repassa subetapas e exibe Canal 2 retornado pela API sem truncar
-      const contextosRecebidos: (Contexto & { tarefa?: TarefaTurno })[] = []
+      const contextosRecebidos: Contexto[] = []
       const srv = await subir(async c => {
-        contextosRecebidos.push(c.contexto as Contexto & { tarefa?: TarefaTurno })
+        contextosRecebidos.push(c.contexto)
         const resp: RespostaNpc = {
           fala: [{ orig: 'D’accord !', rom: '', pt: 'Tudo bem!' }],
           sentido: 'ok',
@@ -1031,7 +1029,7 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
           item: '',
         }
         return { r: resp, m: { modelo: 'teste-aparte', latenciaMs: 4, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } }
-      })
+      }, { mundo: { ...MUNDO, tarefas: { strasbourg: [criarInstanciaComVariacaoEPosProblema()] } } })
       const ap = srv()
 
       await comDom(async body => {
@@ -1050,12 +1048,12 @@ describe('Variação em fazer, conversa pós-problema no fechamento, aparte do p
         // Entra em variação → próximo turno envia subetapa 'variacao' ao servidor
         await enviarPelaBarra(raiz, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
         await enviarPelaBarra(raiz, 'Trois pains, s’il vous plaît.')
-        expect(contextosRecebidos.some(c => c.tarefa?.subetapa === 'variacao')).toBe(true)
+        expect(contextosRecebidos.some(c => c.tarefa && 'etapa' in c.tarefa && c.tarefa.etapa === 'variacao')).toBe(true)
 
         // Resolve troco → entra em 'conversa_pos_problema' → próximo turno envia subetapa 'conversa_pos_problema' ao servidor
         await enviarPelaBarra(raiz, 'Ce n’est pas juste.')
         await enviarPelaBarra(raiz, 'Oui, merci !')
-        expect(contextosRecebidos.some(c => c.tarefa?.subetapa === 'conversa_pos_problema')).toBe(true)
+        expect(contextosRecebidos.some(c => c.tarefa && 'modo' in c.tarefa && c.tarefa.modo === 'fechamento')).toBe(true)
         expect(raiz.querySelectorAll('form.cl-form input').length).toBe(1)
         cl.fechar()
       })

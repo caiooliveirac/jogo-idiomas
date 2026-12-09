@@ -82,6 +82,7 @@ export interface InstanciaTarefaStrasbourg {
   /** Reclamações de troco que contam, em francês A1. */
   alternativasValidas: Fala[]
   fazer: { npc: string; fala: Fala }
+  falasObstaculo: { abertura: Fala; respostaPreco: Fala; reformulaPedido: Fala; reformulaTroco: Fala }
   premios: Record<QualidadeTarefa, PremioTarefa>
   reencontro: ReencontroTarefa[]
 }
@@ -175,6 +176,12 @@ export const STRASBOURG_PADARIA_TROCO_A1: InstanciaTarefaStrasbourg = {
   fazer: {
     npc: 'roux',
     fala: f('Voilà. 0,60 €.', 'Aqui. 0,60 €.'),
+  },
+  falasObstaculo: {
+    abertura: f('Bonjour ! Vous désirez ?', 'Bom dia! O que deseja?'),
+    respostaPreco: f('Ça fait 3,90 €.', 'São 3,90 €.'),
+    reformulaPedido: f('Deux croissants et un pain ?', 'Dois croissants e um pão?'),
+    reformulaTroco: f('C’est juste ?', 'Está certo?'),
   },
   premios: {
     sozinho: {

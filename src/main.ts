@@ -1062,8 +1062,10 @@ const novaConversa = (id: string) => {
       // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
       // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
       // o passo pago da cena acontece sem cobrar nem entregar de novo.
-      const vendeu = aplicarVenda(g, r, ficha.nome)
-      const cena = turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
+      const emTarefa = r.tarefa?.modo === 'execucao' || r.tarefa?.modo === 'fechamento'
+        || tarefaParaNpc(instanciasTarefas, g.state.tarefas ?? progressoTarefasVazio(), ficha.id)?.papel === 'obstaculo'
+      const vendeu = !emTarefa && aplicarVenda(g, r, ficha.nome)
+      const cena = !emTarefa && turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
         ? fecharCenaPelaConversa(g, ficha.id, { texto: turno.entrada, entrada: turno.canal, objetivosResolvidos: r.resposta.resolveu, itemVendido: vendeu ? r.venda?.item : undefined, assistida: turno.porSugestao }) : null
       aplicarErros(g, r, Date.now())
       saveState(g)
@@ -1098,7 +1100,7 @@ const novaConversa = (id: string) => {
         concluir: c => {
           const g = ref.current
           if (!g) return { aplicada: false, eventos: [], evidenciasRegistradas: 0, termosSalvos: [], autonoma: false }
-          fecharCenaPelaConversa(g, c.npcObstaculo, {
+          if (!g.state.tarefas?.porId[c.tarefaId]?.premioAplicado) fecharCenaPelaConversa(g, c.npcObstaculo, {
             texto: c.fechamento.voceDisse,
             entrada: c.canal ?? 'escrita',
             objetivosResolvidos: c.can,

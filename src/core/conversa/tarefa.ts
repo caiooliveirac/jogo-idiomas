@@ -570,7 +570,7 @@ function clonarProgresso(p: ProgressoTarefas): ProgressoTarefas {
   return structuredClone(p)
 }
 
-function criarEstadoInicial(instancia: InstanciaTarefa, agora: number): EstadoTarefa {
+export function criarEstadoInicial(instancia: InstanciaTarefa, agora: number): EstadoTarefa {
   return {
     tarefaId: instancia.id,
     moldeId: instancia.moldeId,
@@ -780,6 +780,7 @@ export interface EntradaTurnoTarefa {
   usouAjuda?: boolean
   /** Encerramento voluntário da conversa depois do problema no fechamento (ninguém trava). */
   encerrarFechamento?: boolean
+  aceitarTroco?: boolean
   sugestoesMostradas?: readonly Fala[]
   ajudasDoTurno?: AjudasDoTurno
   itens?: readonly ItemCurriculo[]
@@ -951,7 +952,7 @@ function fraseIgual(lang: string, a: string, b: string): boolean {
   return Boolean(na && nb && na === nb)
 }
 
-function casaFrase(lang: string, entrada: string, alvo: string): boolean {
+export function casaFrase(lang: string, entrada: string, alvo: string): boolean {
   if (!entrada.trim() || !alvo.trim()) return false
   if (fraseIgual(lang, entrada, alvo)) return true
   return contemFrase(lang, entrada, alvo)
@@ -960,15 +961,6 @@ function casaFrase(lang: string, entrada: string, alvo: string): boolean {
 function casaFalaOuVariantes(lang: string, entrada: string, alvo: { orig: string; rom?: string; variantes?: string[]; aceita?: string[] }): boolean {
   const candidatas = [alvo.orig, alvo.rom ?? '', ...(alvo.variantes ?? []), ...(alvo.aceita ?? [])].filter(Boolean)
   return candidatas.some(c => casaFrase(lang, entrada, c))
-}
-
-function formatarCentavosCandidatos(centavos: number): string[] {
-  const inteiro = Math.floor(centavos / 100)
-  const dec = String(centavos % 100).padStart(2, '0')
-  const out = [`${inteiro},${dec}`, `${inteiro}.${dec}`]
-  if (centavos % 100 === 0) out.push(String(inteiro))
-  if (centavos % 10 === 0 && centavos % 100 !== 0) out.push(`${inteiro},${dec[0]}`, `${inteiro}.${dec[0]}`)
-  return out
 }
 
 function detectarApoiosExternos(lang: string, entrada: string, opts: EntradaTurnoTarefa): string[] {
@@ -994,18 +986,12 @@ function reconhecerExpressoes(instancia: InstanciaTarefa, entrada: string): Expr
   )
 }
 
-function detectarTroco(instancia: InstanciaTarefa, entrada: string, trocoEntregue: boolean): AlternativaValida | ExpressaoTarefa | null {
+function detectarTroco(instancia: InstanciaTarefa, entrada: string): AlternativaValida | ExpressaoTarefa | null {
   const lang = instancia.lang
   const alt = instancia.alternativasValidas.find(a => a.intencao === 'troco' && casaFalaOuVariantes(lang, entrada, a))
   if (alt) return alt
   const expr = instancia.expressoes.find(e => e.papel === 'troco' && casaFalaOuVariantes(lang, entrada, e))
   if (expr) return expr
-  if (trocoEntregue && instancia.gancho.trocoCertoCentavos > 0) {
-    const valores = formatarCentavosCandidatos(instancia.gancho.trocoCertoCentavos)
-    if (valores.some(v => entrada.includes(v))) {
-      return instancia.expressoes.find(e => e.papel === 'troco') ?? instancia.alternativasValidas.find(a => a.intencao === 'troco') ?? null
-    }
-  }
   return null
 }
 
@@ -1036,14 +1022,6 @@ function detectarRotaPedido(
   ) {
     return { rota: 'completa', curriculo: rComp.curriculo ?? [] }
   }
-  if (
-    !apontou
-    && instancia.pedido.itens.length > 1
-    && instancia.pedido.itens.every(it => casaFrase(lang, entrada, it.nome))
-  ) {
-    return { rota: 'completa', curriculo: rComp.curriculo ?? [] }
-  }
-
   // 2. Rota curta
   if (
     casaFalaOuVariantes(lang, entrada, { orig: rCurta.fala.orig, rom: rCurta.fala.rom, aceita: rCurta.aceita })
@@ -1071,12 +1049,10 @@ function detectarRotaPedido(
     if (casaMinimaFrase || casaCurta || casaPedacoMinima || casaItem) {
       return { rota: 'minima', curriculo: rMin.curriculo ?? [] }
     }
-  } else if (casaMinimaFrase) {
-    return { rota: 'minima', curriculo: rMin.curriculo ?? [] }
   }
 
   // 4. Alternativa genérica de pedido declarada na instância
-  const altGenerica = instancia.alternativasValidas.find(a => a.intencao === 'pedido' && (!a.apontar || apontou) && casaFalaOuVariantes(lang, entrada, a))
+  const altGenerica = instancia.alternativasValidas.find(a => a.intencao === 'pedido' && ((!a.apontar && a.rota !== 'minima') || apontou) && casaFalaOuVariantes(lang, entrada, a))
   if (altGenerica) return { rota: altGenerica.rota ?? (altGenerica.apontar ? 'minima' : 'curta'), curriculo: altGenerica.curriculo ?? [] }
 
   return null
@@ -1248,14 +1224,16 @@ export function avaliarTurnoTarefa(
 
   const finalizarFazer = (opts: {
     evento: 'pedido_aceito' | 'troco_corrigido' | 'variacao_concluida'
+    semNotar?: boolean
     assistidoNoTurno: boolean
     evidencias: Evidencia[]
     itensCumpridos: string[]
     falaConclusaoPreferida?: Fala
     etapaAparte: EtapaAparteTarefa
   }): AvaliacaoTurnoTarefa => {
-    const qualidade: PremioQualidade = (
-      !estado.execucao.usouAjuda
+    const qualidade: PremioQualidade = opts.semNotar ? 'semNotar' : (
+      estado.execucao.rotaPedido === 'completa'
+      && !estado.execucao.usouAjuda
       && !estado.execucao.usouEscolha
       && !estado.execucao.usouRotaMinima
       && !estado.execucao.variacaoAssistida
@@ -1305,7 +1283,7 @@ export function avaliarTurnoTarefa(
       premio,
       ...(aparte.length ? { aparte } : {}),
       assistido: opts.assistidoNoTurno,
-      falaNpc: opts.falaConclusaoPreferida ?? premio.fala,
+      falaNpc: opts.falaConclusaoPreferida ?? (opts.semNotar ? instancia.falasObstaculo.entregaTrocoErrado : premio.fala),
       escolhas: [],
       evidencias: opts.evidencias,
       expressoesReconhecidas: expressoesRec,
@@ -1402,7 +1380,7 @@ export function avaliarTurnoTarefa(
     const assistido = apoiosBase.length > 0
     estado.execucao.falasJogador.push(texto)
     registrarExpressaoUsada(expressoesRec)
-    estado.posProblemaTurnos = (estado.posProblemaTurnos ?? 0) + 1
+    estado.posProblemaTurnos = (estado.posProblemaTurnos ?? 0) + (usouEsperada ? 1 : 0)
     estado.execucao.hesitacoes = 0
     estado.execucao.oferecendoEscolha = false
     estado.execucao.tentativas.push({
@@ -1417,7 +1395,7 @@ export function avaliarTurnoTarefa(
     ])]
     const evidencias = montarEvidenciasTurno(instancia, entradaOpts, itensCumpridos, assistido, apoiosBase, agora, estado.execucao.tentativas.length)
 
-    if (estado.posProblemaTurnos >= minTurnos) {
+    if (usouEsperada && estado.posProblemaTurnos >= minTurnos) {
       return fecharPosProblema(false, evidencias, itensCumpridos, assistido)
     }
 
@@ -1528,7 +1506,14 @@ export function avaliarTurnoTarefa(
 
   // Etapa B: o pedido já foi feito e o troco errado foi entregue -> espera conferência do troco (ou pergunta de preço)
   if (estado.execucao.pedidoFeito && estado.execucao.trocoErradoEntregue && !estado.execucao.trocoConferido) {
-    const trocoMatch = !ehHesitacaoExplicita ? detectarTroco(instancia, texto, true) : null
+    if (entradaOpts.aceitarTroco || ehEncerramentoVoluntario(instancia.lang, texto)) {
+      if (texto) estado.execucao.falasJogador.push(texto)
+      return finalizarFazer({
+        evento: 'troco_corrigido', semNotar: true, assistidoNoTurno: true,
+        evidencias: [], itensCumpridos: [], etapaAparte: 'troco',
+      })
+    }
+    const trocoMatch = !ehHesitacaoExplicita ? detectarTroco(instancia, texto) : null
     if (trocoMatch) {
       const assistido = apoiosBase.length > 0
       if (assistido) estado.execucao.usouAjuda = true
@@ -2120,7 +2105,7 @@ function pontuacaoNumerica(p: PremioTarefa): { xp: number; money: number; troco:
   }
 }
 
-function premioSuperior(a: PremioTarefa, b: PremioTarefa): boolean {
+export function premioSuperior(a: PremioTarefa, b: PremioTarefa): boolean {
   const pa = pontuacaoNumerica(a)
   const pb = pontuacaoNumerica(b)
   if (pa.xp < pb.xp || pa.money < pb.money || pa.troco < pb.troco || pa.pontos < pb.pontos) return false

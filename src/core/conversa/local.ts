@@ -155,8 +155,14 @@ function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNp
         acao: 'nenhuma',
       })
     }
+    if (estadoAtual?.execucao.etapa === 'troco') {
+      return base({
+        fala: [inst.falasObstaculo.entregaTrocoErrado], ensino: selecionarAparteTarefa(inst, 'troco'),
+        sentido: 'conferência do troco', assunto: inst.titulo, sugestoes: sugTroco,
+      })
+    }
     return base({
-      fala: [inst.falasObstaculo.abertura],
+      fala: [inst.falasObstaculo.abertura.orig ? inst.falasObstaculo.abertura : sorteio(L.saudacao, e.turno)],
       ensino: selecionarAparteTarefa(inst, 'pedido'),
       sentido: 'abertura da tarefa',
       assunto: inst.titulo,

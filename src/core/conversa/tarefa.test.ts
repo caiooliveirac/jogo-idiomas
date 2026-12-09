@@ -616,7 +616,7 @@ describe('ciclo completo das 5 fases (fixture neutra, sem modelo)', () => {
     // 3 rotas (completa, curta, mínima com apontar + palavra curta) + reclamação de troco
     for (const caso of [
       { rota: 'completa' as const, entrada: inst.rotas.completa.fala.orig, apontou: false, qualidade: 'sozinho' as const },
-      { rota: 'curta' as const, entrada: inst.rotas.curta.fala.orig, apontou: false, qualidade: 'sozinho' as const },
+      { rota: 'curta' as const, entrada: inst.rotas.curta.fala.orig, apontou: false, qualidade: 'comAjuda' as const },
       { rota: 'minima' as const, entrada: 'Due', apontou: true, qualidade: 'comAjuda' as const },
     ]) {
       const avPed = avaliarTurnoTarefa(baseProg, inst, { entrada: caso.entrada, apontou: caso.apontou, itens: CURRICULO_NEUTRO })
