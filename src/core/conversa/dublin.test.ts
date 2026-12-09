@@ -19,7 +19,7 @@ import { fichasDaCidade } from './ficha-derivada.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, memoriaVazia } from './motor.ts'
 import { fichaDoMorador } from './prompt.ts'
-import type { Ficha, PedidoTurno } from './tipos.ts'
+import type { PedidoTurno } from './tipos.ts'
 import { partidaVazia, processarTurno, type Modelo } from './turno.ts'
 
 // ── Itens do currículo ──────────────────────────────────────────────────────────────────────────
@@ -75,9 +75,6 @@ const ped = (turno: string, npc: string, entrada: string, over: Partial<PedidoTu
   turno, cidade: 'dublin', npc, entrada, nivel: 'A1', hora: 10, tJogo: T0, dinheiro: 2000, missao: '', revisar: [], camadas: { rom: false, pt: true }, sugestoesMostradas: [], ...over,
 })
 const local = (npc: string, entrada: string, turno = 0) => respostaLocal({ ficha: F[npc], memoria: memoriaVazia(), entrada, turno, sugestoes: [], itens: ITENS })
-
-/** Detecta se o motor (`prompt.ts` · parte r2t4) já renderiza o bloco `Jeito de ensinar:` em `fichaDoMorador`. */
-const SUPORTA_JEITO_DE_ENSINAR = fichaDoMorador({ ...CIARAN, jeitoDeEnsinar: '__probe_jeito__' } as Ficha).includes('Jeito de ensinar:')
 
 /** Ids do currículo citados pelas fichas e pelo percurso. */
 function idsCitados(): string[] {
@@ -155,7 +152,7 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
     expect(RONAN.jeitoDeEnsinar).toMatch(/patos/i)
   })
 
-  it.runIf(SUPORTA_JEITO_DE_ENSINAR)('fichaDoMorador expõe "Jeito de ensinar:" para Ciarán, Aoife, Maeve, Rónán e todos os 14', () => {
+  it('fichaDoMorador expõe "Jeito de ensinar:" para Ciarán, Aoife, Maeve, Rónán e todos os 14', () => {
     for (const id of ['ciaran', 'aoife', 'maeve', 'ronan'] as const) {
       const txt = fichaDoMorador(F[id])
       expect(txt, id).toContain('Jeito de ensinar:')
