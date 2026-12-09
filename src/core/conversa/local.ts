@@ -77,7 +77,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const pt = parecePortuguesBr(e.entrada, lang)
   const finalizar = (over: Partial<RespostaNpc>): RespostaNpc => {
     const r = base(over)
-    const existentes = e.sugestoes.slice(0, 3)
+    const existentes = e.sugestoes.filter(s => Boolean(s?.orig?.trim())).slice(0, 3)
     r.sugestoes = existentes.length >= 2
       ? existentes
       : sugestoesContextuais({
@@ -549,6 +549,7 @@ function accDe(orig: string): string {
 function deFr(orig: string): string {
   if (/^le\s+/i.test(orig)) return `du ${orig.slice(3)}`
   if (/^les\s+/i.test(orig)) return `des ${orig.slice(4)}`
+  if (/^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(orig)) return `d’${orig}`
   return `de ${orig}`
 }
 
@@ -596,7 +597,7 @@ function objetoCasaExpressao(f: Ficha, o: Ficha['objetos'][number], expressoes: 
 function falaSobreObjeto(lang: string, o: Ficha['objetos'][number]): Fala | null {
   const pt = limparPtObjeto(o.pt)
   if (!o.orig || !pt) return null
-  if (!ehLatino(lang) && !o.rom.trim()) return null
+  if (!ehLatino(lang) && !(o.rom ?? '').trim()) return null
   if (lang === 'en') return { orig: `Tell me about ${o.orig}.`, rom: '', pt: `Me fale sobre ${pt}.` }
   if (lang === 'de') return { orig: `Erzähl mir mehr über ${accDe(o.orig)}.`, rom: '', pt: `Me fale mais sobre ${pt}.` }
   if (lang === 'fr') return { orig: `Parlez-moi ${deFr(o.orig)}.`, rom: '', pt: `Me fale sobre ${pt}.` }
@@ -608,7 +609,7 @@ function falaSobreObjeto(lang: string, o: Ficha['objetos'][number]): Fala | null
 function falaOqueObjeto(lang: string, o: Ficha['objetos'][number]): Fala | null {
   const pt = limparPtObjeto(o.pt)
   if (!o.orig || !pt) return null
-  if (!ehLatino(lang) && !o.rom.trim()) return null
+  if (!ehLatino(lang) && !(o.rom ?? '').trim()) return null
   const pl = lang === 'en' ? enPlural(o.orig, o.pt) : ptPlural(pt)
   const ptPerg = `${pl ? 'O que são' : 'O que é'} ${pt}?`
   if (lang === 'en') return { orig: `${pl ? 'What are' : 'What is'} ${o.orig}?`, rom: '', pt: ptPerg }
@@ -623,7 +624,7 @@ function falaReacaoOuPedidoObjeto(f: Ficha, o: Ficha['objetos'][number], itens: 
   const lang = f.lang
   const pt = limparPtObjeto(o.pt)
   if (!o.orig || !pt) return null
-  if (!ehLatino(lang) && !o.rom.trim()) return null
+  if (!ehLatino(lang) && !(o.rom ?? '').trim()) return null
   const of = ofertaDoObjeto(f, o)
   if (of) {
     const ptOf = limparPtObjeto(of.pt)
@@ -662,7 +663,7 @@ function pontuarObjeto(
     const opTexto = normalizar(lang, `${opAtiva.fechada.orig} ${opAtiva.aberta.orig}`)
     if (origNorm && opTexto.includes(origNorm)) pts += 2
   }
-  const notaPt = semAcento(o.nota.toLowerCase())
+  const notaPt = semAcento((o.nota ?? '').toLowerCase())
   const palavrasTexto = textoRecente.toLowerCase().match(/\p{L}{5,}/gu) ?? []
   if (palavrasTexto.some(w => notaPt.includes(semAcento(w)))) pts += 1
   return pts
@@ -709,9 +710,9 @@ export function sugestoesContextuais(ctx: ContextoSugestoes): Fala[] {
   const chaveDe = (orig: string) => normalizar(lang, orig) || orig.trim().toLowerCase()
   const add = (s: Fala | null | undefined, preservarRomVazia = false) => {
     if (!s || out.length >= 3) return
-    const orig = s.orig.trim()
-    const pt = s.pt.trim()
-    const rom = latino ? '' : s.rom.trim()
+    const orig = (s.orig ?? '').trim()
+    const pt = (s.pt ?? '').trim()
+    const rom = latino ? '' : (s.rom ?? '').trim()
     if (!orig || (!preservarRomVazia && (!pt || (!latino && !rom)))) return
     const k = chaveDe(orig)
     if (vistos.has(k)) return

@@ -232,9 +232,9 @@ describe('motivo estruturado do modo local no provedor e POST /conversa/turno (#
     expect(rTeto.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
     expect(logs.at(-1)).toMatchObject({ npc: 'nico', erro: 'teto-diario', motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
 
-    // 3. erro-api (nunca vaza chave/segredo no detalheLocal nem no log)
+    // 3. erro-api (nunca vaza chave/segredo no detalheLocal nem no log, inclusive tokens terminados em = ou /)
     const clienteErro = {
-      messages: { create: async () => { throw new Error('500 upstream error Bearer sk-ant-segredo-123456789') } },
+      messages: { create: async () => { throw new Error('500 upstream error Bearer tok.abc/123= sk-ant-segredo-123456789') } },
     } as unknown as Anthropic
     const mErro = criarModelo(cfgBase(logs), clienteErro)
     const rErro = await capturar(mErro)
@@ -242,6 +242,7 @@ describe('motivo estruturado do modo local no provedor e POST /conversa/turno (#
     expect(rErro.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'erro-api' })
     expect(logs.at(-1)).toMatchObject({ npc: 'nico', motivoLocal: 'provedor', detalheLocal: 'erro-api' })
     expect(String(logs.at(-1)?.erro)).not.toContain('sk-ant-segredo-123456789')
+    expect(String(logs.at(-1)?.erro)).not.toContain('tok.abc/123=')
 
     // 4. resposta-invalida (JSON inválido e refusal)
     const clienteInvalido = {
@@ -275,12 +276,20 @@ describe('motivo estruturado do modo local no provedor e POST /conversa/turno (#
     expect(rRecusa.r).toBeNull()
     expect(rRecusa.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' })
 
-    // 5. abortado
+    // 5. abortado (antes da chamada e durante chamada em voo)
     const ac = new AbortController()
     ac.abort()
     const rAbort = await capturar(mSemChave, ac.signal)
     expect(rAbort.r).toBeNull()
     expect(rAbort.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'abortado' })
+    expect(logs.at(-1)).toMatchObject({ npc: 'nico', erro: 'abortado', motivoLocal: 'provedor', detalheLocal: 'abortado' })
+
+    const clienteAbortVoo = {
+      messages: { create: async () => { const e = new Error('aborted'); e.name = 'AbortError'; throw e } },
+    } as unknown as Anthropic
+    const rAbortVoo = await capturar(criarModelo(cfgBase(logs), clienteAbortVoo))
+    expect(rAbortVoo.r).toBeNull()
+    expect(rAbortVoo.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'abortado' })
     expect(logs.at(-1)).toMatchObject({ npc: 'nico', erro: 'abortado', motivoLocal: 'provedor', detalheLocal: 'abortado' })
   })
 

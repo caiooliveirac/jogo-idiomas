@@ -507,11 +507,11 @@ describe('fallback local honesto, motivo estruturado e sugestões no assunto (#8
     const amostras: [string, string, string][] = [
       ['dublin', 'maeve', "What's good to eat around here?"],
       ['dublin', 'ronan', "What's the history of this park?"],
-      ['freiburg', 'nico', 'Woher kommen die Kaffeebohnen?'],
+      ['freiburg', 'nico', 'Wann hat es hier zuletzt so stark geregnet?'],
       ['strasbourg', 'bastien', 'Depuis quand travaillez-vous ici ?'],
-      ['kyoto', 'haruto', 'この辺でおいしい店はどこですか？'],
-      ['xian', 'laoma', '你平时几点开门？'],
-      ['cairo', 'salma', 'فين أحسن مطعم قريب من هنا؟'],
+      ['kyoto', 'haruto', '週末はいつもどこへ散歩に行きますか？'],
+      ['xian', 'laoma', '你平时周末喜欢去哪里散步？'],
+      ['cairo', 'salma', 'الجو هنا بيكون هادي إمتى؟'],
     ]
     for (const [cidade, npc, pergunta] of amostras) {
       const f = FICHAS[cidade][npc]
@@ -547,15 +547,31 @@ describe('fallback local honesto, motivo estruturado e sugestões no assunto (#8
     expect(s.length).toBeGreaterThanOrEqual(2)
     expect(s.map(x => x.orig).join(' ')).toMatch(/my name is|i am from/i)
 
-    // Propaga sessao / servidor / erro de exceção do modelo no processarTurno
+    // Sugestões vazias passadas na entrada não bloqueiam o seletor contextual, e elisão em francês (d’un) funciona
+    const rVazio = respostaLocal({
+      ficha: MAEVE, memoria: memoriaVazia(), entrada: PERGUNTA_MAEVE, turno: 0,
+      sugestoes: [{ orig: '   ', rom: '', pt: '' }, { orig: '', rom: '', pt: '' }], itens: ITENS_EN,
+    })
+    expect(rVazio.sugestoes.length).toBeGreaterThanOrEqual(2)
+    const frElisao = sugestoesContextuais({
+      ficha: { ...FICHAS.strasbourg.bastien, objetos: [{ orig: 'un carnet', rom: '', pt: 'um caderno', nota: 'caderno' }], oportunidades: undefined, oferece: undefined },
+      memoria: memoriaVazia(), itens: curriculoDe('fr')!.itens, assunto: 'caderno',
+    })
+    expect(frElisao[0].orig).toBe('Parlez-moi d’un carnet.')
+
+    // Propaga sessao / servidor / erro síncrono ou assíncrono do modelo no processarTurno e sanitiza segredos em detalheLocal
+    const modeloSyncThrow = (() => { throw new Error('sync boom') }) as unknown as Modelo
     return Promise.all([
       processarTurno(partidaVazia(), ped('t-mot-sessao', 'konnichiwa'), { ...deps(async () => null), motivoLocal: 'sessao', detalheLocal: 'sem-sessao' }),
-      processarTurno(partidaVazia(), ped('t-mot-serv', 'konnichiwa'), { ...deps(async () => null), motivoLocal: 'servidor', detalheLocal: 'http-503' }),
+      processarTurno(partidaVazia(), ped('t-mot-serv', 'konnichiwa'), { ...deps(async () => null), motivoLocal: 'servidor', detalheLocal: 'Bearer segredo.tok/123=' }),
       processarTurno(partidaVazia(), ped('t-mot-throw', 'konnichiwa'), deps(async () => { throw new Error('boom') })),
-    ]).then(([rSessao, rServ, rThrow]) => {
+      processarTurno(partidaVazia(), ped('t-mot-sync', 'konnichiwa'), deps(modeloSyncThrow)),
+    ]).then(([rSessao, rServ, rThrow, rSync]) => {
       expect(rSessao.metricas).toMatchObject({ origem: 'local', motivoLocal: 'sessao', detalheLocal: 'sem-sessao' })
-      expect(rServ.metricas).toMatchObject({ origem: 'local', motivoLocal: 'servidor', detalheLocal: 'http-503' })
+      expect(rServ.metricas.motivoLocal).toBe('servidor')
+      expect(rServ.metricas.detalheLocal).toBeUndefined()
       expect(rThrow.metricas).toMatchObject({ origem: 'local', motivoLocal: 'provedor', detalheLocal: 'erro-api' })
+      expect(rSync.metricas).toMatchObject({ origem: 'local', motivoLocal: 'provedor', detalheLocal: 'erro-api' })
     })
   })
 })

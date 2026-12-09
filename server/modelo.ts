@@ -159,7 +159,7 @@ export function sistema(c: ChamadaModelo): Anthropic.TextBlockParam[] {
 function sanitizarErroLog(e: unknown): string {
   const bruto = e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : String(e)
   return bruto
-    .replace(/\b(?:sk-[a-zA-Z0-9_-]{8,}|Bearer\s+\S+)\b/gi, '[redigido]')
+    .replace(/(?:\bsk-[a-zA-Z0-9_-]{8,}|\bBearer\s+\S+)/gi, '[redigido]')
     .replace(/(?:api[_-]?key|authorization|x-api-key)\s*[:=]\s*\S+/gi, '[redigido]')
     .replace(/\s+/g, ' ')
     .trim()

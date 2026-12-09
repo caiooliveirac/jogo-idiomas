@@ -192,7 +192,7 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
 function sanitizarDetalheLocal(detalhe?: string): string | undefined {
   if (!detalhe) return undefined
   const limpo = detalhe
-    .replace(/\b(?:sk-[a-zA-Z0-9_-]{8,}|Bearer\s+\S+)\b/gi, '')
+    .replace(/(?:\bsk-[a-zA-Z0-9_-]{8,}|\bBearer\s+\S+)/gi, '')
     .replace(/[^\w.:-]/g, '')
     .trim()
     .slice(0, 64)
@@ -229,13 +229,15 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   const t0 = Date.now()
   let falhaModelo: FalhaModelo | undefined
   let modeloLancou = false
-  const doModelo = await deps.modelo({
-    ficha: f,
-    historico: m.recentes.filter(x => x.texto).slice(-12),
-    contexto,
-    entrada: abrir ? ABRIR : entrada,
-    aoFalhar: falha => { falhaModelo = falha },
-  }).catch(() => { modeloLancou = true; return null })
+  const doModelo = await Promise.resolve()
+    .then(() => deps.modelo({
+      ficha: f,
+      historico: m.recentes.filter(x => x.texto).slice(-12),
+      contexto,
+      entrada: abrir ? ABRIR : entrada,
+      aoFalhar: falha => { falhaModelo = falha },
+    }))
+    .catch(() => { modeloLancou = true; return null })
   const motivoLocal = falhaModelo?.motivoLocal ?? (modeloLancou ? (deps.motivoLocal ?? 'provedor') : deps.motivoLocal)
   const detalheLocal = sanitizarDetalheLocal(falhaModelo?.detalheLocal ?? (modeloLancou ? 'erro-api' : deps.detalheLocal))
   const metricasLocal: Metricas = {
