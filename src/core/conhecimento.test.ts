@@ -4,6 +4,7 @@ import { LEVELS } from './types.ts'
 import {
   askGuide,
   askNpc,
+  matchIntent,
   normalizeText,
   npcKnowsIntent,
   npcProfileFor,
@@ -304,5 +305,157 @@ describe('motor determinístico de conhecimento (src/core/conhecimento.ts)', () 
     expect(strasbourg.matched).toBe(true)
     expect(strasbourg.known).toBe(true)
     expect(strasbourg.reply.target).toContain('bois')
+  })
+
+  it('isola o cache entre bases clonadas/customizadas sem vazamento de aliases ou contexto', () => {
+    const padariaOrig = base.intents.find(i => i.intentId === 'freiburg:padaria-precos')!
+    const exactQuery = padariaOrig.suggestedQuestion.pt
+
+    // Aquece o cache na base canônica (caminho exato e caminho fuzzy) antes de clonar/customizar.
+    const origExact = matchIntent(base, 'freiburg', exactQuery)
+    expect(origExact?.intent.intentId).toBe('freiburg:padaria-precos')
+    expect(origExact?.score).toBe(100)
+    const origFuzzy = matchIntent(base, 'freiburg', 'Quanto custa a Brezel na padaria?')
+    expect(origFuzzy?.intent.intentId).toBe('freiburg:padaria-precos')
+
+    const cloned = structuredClone(base)
+    const padariaClone = cloned.intents.find(i => i.intentId === 'freiburg:padaria-precos')!
+    padariaClone.aliases.pt = ['alias exclusivo do clone']
+    padariaClone.aliases.de = ['exklusiver klon alias']
+    padariaClone.suggestedQuestion = { pt: 'Pergunta exclusiva do clone?', target: 'Exklusive Klonfrage?' }
+
+    // Consulta no clone resolve o novo alias e não herda os aliases antigos da base canônica.
+    const clonedNew = matchIntent(cloned, 'freiburg', 'alias exclusivo do clone')
+    expect(clonedNew?.intent.intentId).toBe('freiburg:padaria-precos')
+    expect(clonedNew?.score).toBe(100)
+
+    const clonedOldExact = matchIntent(cloned, 'freiburg', exactQuery)
+    expect(clonedOldExact?.intent.intentId).not.toBe('freiburg:padaria-precos')
+
+    const origNew = matchIntent(base, 'freiburg', 'alias exclusivo do clone')
+    expect(origNew).toBeNull()
+
+    // Base canônica continua resolvendo normalmente o alias original.
+    const origAgain = matchIntent(base, 'freiburg', exactQuery)
+    expect(origAgain?.intent.intentId).toBe('freiburg:padaria-precos')
+    expect(origAgain?.score).toBe(100)
+  })
+
+  it('preserva desempates determinísticos em score 100 (ifFlag, mundo vs interface e scriptExact)', () => {
+    const sampleWorld = base.intents.find(i => i.city === 'freiburg' && i.scope !== 'interface')!
+    const sampleIface = base.intents.find(i => i.scope === 'interface')!
+    const sampleKyoto = base.intents.find(i => i.city === 'kyoto' && i.scope !== 'interface')!
+
+    const custom = structuredClone(base)
+    custom.intents.push(
+      {
+        ...structuredClone(sampleWorld),
+        intentId: 'freiburg:empate-a-base',
+        ifFlag: undefined,
+        suggestedQuestion: { pt: 'Pergunta empatada especial?', target: 'Spezielle Gleichstandsfrage?' },
+        aliases: { pt: ['pergunta empatada especial'] },
+      },
+      {
+        ...structuredClone(sampleWorld),
+        intentId: 'freiburg:empate-z-flag',
+        ifFlag: 'flag_desempate',
+        suggestedQuestion: { pt: 'Pergunta empatada especial?', target: 'Spezielle Gleichstandsfrage?' },
+        aliases: { pt: ['pergunta empatada especial'] },
+      },
+      {
+        ...structuredClone(sampleWorld),
+        intentId: 'freiburg:empate-mundo-iface',
+        ifFlag: undefined,
+        suggestedQuestion: { pt: 'Comando ambíguo de teste?', target: 'Testbefehl mehrdeutig?' },
+        aliases: { pt: ['comando ambiguo de teste'] },
+      },
+      {
+        ...structuredClone(sampleIface),
+        intentId: 'interface:empate-mundo-iface',
+        ifFlag: undefined,
+        suggestedQuestion: { pt: 'Comando ambíguo de teste?', target: 'Comando ambíguo de teste?' },
+        aliases: { pt: ['comando ambiguo de teste'] },
+      },
+      {
+        ...structuredClone(sampleKyoto),
+        intentId: 'kyoto:ponte-script-a',
+        ifFlag: undefined,
+        suggestedQuestion: { pt: 'Ponte secreta de teste?', target: '秘密の橋テスト' },
+        aliases: { pt: ['ponte secreta de teste'], ja: ['ひみつのはしてすと'], rom: ['himitsu no hashi tesuto'] },
+      },
+    )
+
+    // Sem flag: só a intenção base está ativa.
+    const semFlag = matchIntent(custom, 'freiburg', 'pergunta empatada especial', [])
+    expect(semFlag?.intent.intentId).toBe('freiburg:empate-a-base')
+    expect(semFlag?.score).toBe(100)
+
+    // Com flag (Array e Set equivalentes): a intenção com ifFlag vence o empate em score 100.
+    const comFlagArr = matchIntent(custom, 'freiburg', 'pergunta empatada especial', ['flag_desempate'])
+    const comFlagSet = matchIntent(custom, 'freiburg', 'pergunta empatada especial', new Set(['flag_desempate']))
+    expect(comFlagArr?.intent.intentId).toBe('freiburg:empate-z-flag')
+    expect(comFlagArr?.score).toBe(100)
+    expect(comFlagSet?.intent.intentId).toBe(comFlagArr?.intent.intentId)
+    expect(comFlagSet?.score).toBe(comFlagArr?.score)
+    expect(comFlagSet?.matchedTokens).toBe(comFlagArr?.matchedTokens)
+
+    // Empate em score 100 entre mundo e interface: mundo vence no escopo 'all'; interface responde no escopo 'interface'.
+    const empateAll = matchIntent(custom, 'freiburg', 'comando ambiguo de teste')
+    expect(empateAll?.intent.intentId).toBe('freiburg:empate-mundo-iface')
+    expect(empateAll?.score).toBe(100)
+    const empateIface = matchIntent(custom, 'freiburg', 'comando ambiguo de teste', undefined, { scope: 'interface' })
+    expect(empateIface?.intent.intentId).toBe('interface:empate-mundo-iface')
+    expect(empateIface?.score).toBe(100)
+
+    // Interface exata (score 100) vence mundo fuzzy (score <= 99).
+    const ifaceExact = matchIntent(base, 'freiburg', 'Como abro o mapa?')
+    expect(ifaceExact?.intent.scope).toBe('interface')
+    expect(ifaceExact?.score).toBe(100)
+
+    // Escrita japonesa via katakana/romaji resolve score 100 via chave de script mesmo fora de exactSet.
+    const katakanaMatch = matchIntent(custom, 'kyoto', 'ヒミツノハシテスト')
+    expect(katakanaMatch?.intent.intentId).toBe('kyoto:ponte-script-a')
+    expect(katakanaMatch?.score).toBe(100)
+  })
+
+  it('mantém consistência idêntica entre cache frio e aquecido em consultas exatas, fuzzy, ja/zh/arz e absurdas', () => {
+    const fresh = structuredClone(base)
+    const casos: [string, string, string[] | undefined][] = [
+      ['freiburg', 'Quanto custa a Brezel na padaria?', undefined],
+      ['freiburg', 'preço do pretzel na backerei hug', undefined],
+      ['freiburg', 'Bekomme ich etwas aufs Haus?', ['devolvido']],
+      ['strasbourg', 'croissant preço boulangerie', undefined],
+      ['dublin', 'Where can I get tea or Irish stew?', undefined],
+      ['kyoto', 'だんごはいくらですか', undefined],
+      ['kyoto', 'ダンゴはいくら？', undefined],
+      ['kyoto', 'dango wa ikura desu ka', undefined],
+      ['kyoto', 'otera souji nanji', undefined],
+      ['xian', '羊肉泡馍多少钱', undefined],
+      ['xian', 'yángròu pàomó duōshao qián?', undefined],
+      ['xian', 'gǔlóu torre do tambor', undefined],
+      ['cairo', 'بِكَامِ الشَّايِ؟', undefined],
+      ['cairo', 'شاي عم سيد', undefined],
+      ['cairo', 'bikam il shay', undefined],
+      ['kyoto', 'Como abro o mapa?', undefined],
+      ['cairo', 'افتح الخريطة', undefined],
+      ['freiburg', 'quanto custa um dragão?', undefined],
+      ['kyoto', 'ドラゴンはいくらですか', undefined],
+      ['xian', '恐龙多少钱', undefined],
+      ['cairo', 'بكام التنين', undefined],
+    ]
+
+    const snap = (m: ReturnType<typeof matchIntent>) =>
+      m ? { intentId: m.intent.intentId, score: m.score, matchedTokens: m.matchedTokens } : null
+
+    for (const [cityId, query, flags] of casos) {
+      const cold = snap(matchIntent(fresh, cityId, query, flags))
+      const warm = snap(matchIntent(fresh, cityId, query, flags))
+      const withSet = snap(matchIntent(fresh, cityId, query, flags ? new Set(flags) : undefined))
+      const canonical = snap(matchIntent(base, cityId, query, flags))
+
+      expect(warm, `warm ${cityId}/${query}`).toEqual(cold)
+      expect(withSet, `set ${cityId}/${query}`).toEqual(cold)
+      expect(canonical, `canonical ${cityId}/${query}`).toEqual(cold)
+    }
   })
 })
