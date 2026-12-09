@@ -1,0 +1,72 @@
+=== metas: aceite mínimo ===
+
+> metas
+> node scripts/metas.mjs cairo --eixo missoes --minimo 4
+
+Cairo · Shari' al-Muizz · missões (fios do caderno): 4 / 4 ✓ bateu, pare aqui
+exit=0
+=== metas: cidade ===
+
+> metas
+> node scripts/metas.mjs cairo
+
+
+Cairo · Shari' al-Muizz (cairo): 7/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: شارع المعز · Shari' al-Muizz, سوق الصاغة · Suq al-Sagha, حارة الدرب الأصفر · Harat al-Darb al-Asfar
+  ✓ área caminhável (m²)                              15168 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    130 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  ✓ moradores na conversa livre                           6 / 6
+  · missões (fios do caderno)                             4 / 8
+      já existe: fanus, dikka, roshitta, kora
+  ✓ moradores no Guia (perfil de conhecimento)           10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  · desafios pedagógicos com situação                     0 / 8
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: cairo-ahwa, cairo-qalawun, cairo-sabil-katkhuda
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: cairo-casa1, cairo-casa2, cairo-casa3, cairo-casa4, cairo-casa5, cairo-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: ahwa-sayyid
+  → próximo: cairo-missoes-6 [mission, grupo cairo:gente]
+  → próximo: cairo-kit-12 [motor, grupo cairo:motor]
+  → próximo: cairo-marcos-5 [motor, grupo cairo:motor]
+  → próximo: cairo-interiores-2 [motor, grupo cairo:motor]
+  → próximo: cairo-desafios-2 [mission, grupo cairo:gente]
+  → próximo: cairo-enfeites-3 [motor, grupo cairo:motor]
+exit=0
+=== lexico ===
+
+> lexico
+> node scripts/lexico.mjs cairo
+
+Nada a corrigir em cairo.
+exit=0
+=== curriculo ===
+matriz do currículo em dia
+exit=0
+| `arz.lex.كورة` bola (futebol) | A1 | jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação | — | cairo/amira_roshitta, cairo/hasan_minen_abuya, cairo/hoda_kora +6 | cairo/omar_kora, cairo/zeinab_kora, cairo/hoda_kora | ouve e diz |
+| `arz.lex.روشتة` receita | A1 | jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste | — | cairo/amira_roshitta, cairo/hoda_kora, cairo/hoda_roshitta +5 | cairo/zeinab_roshitta, cairo/hoda_roshitta, cairo/amira_roshitta | ouve e diz |
+=== zonas: desde main ===
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:cairo
+
+fora da zona cidade:cairo:
+  motor: src/core/conversa/ficha-derivada.test.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+exit=1
+=== zonas: desde integração ===
+
+> zonas
+> node scripts/zonas.mjs --base mission/974 --zona cidade:cairo
+
+dentro da zona cidade:cairo (4 arquivos)
+exit=0
+=== cenas antigas / fios intactos ===
+src/content/cairo-kora.ts
+src/content/cairo-roshitta.ts

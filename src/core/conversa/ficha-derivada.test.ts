@@ -20,10 +20,12 @@ const CIDADES = Object.keys(world.cities)
 const fichasDe = (cidade: string) => fichasDaCidade(world.cities[cidade].content, FICHAS[cidade], CANONICAL_KNOWLEDGE.npcs)
 const jogo = (cidade: string): Game => newGame(world.cities[cidade].content, world.cities[cidade].map, 'A1', { now: T0, freeExplore: true }, rpg)
 const derivadas = (cidade: string) => Object.values(fichasDe(cidade)).filter(f => f.derivada)
-/** Morador de ficha derivada, sem capítulos, cuja cena termina (`done`): o caso simples para o gatilho. */
+/** Morador de ficha derivada cuja cena termina (`done`); prefere sem capítulos, aceitando com capítulos quando todos os derivados da cidade já os têm. */
 function comCenaQueTermina(cidade: string) {
   const fs = fichasDe(cidade)
-  return world.cities[cidade].content.npcs.find(n => fs[n.id]?.derivada && n.done && !n.capitulos?.length && !n.if)!
+  const npcs = world.cities[cidade].content.npcs
+  return npcs.find(n => fs[n.id]?.derivada && n.done && !n.capitulos?.length && !n.if)
+    ?? npcs.find(n => fs[n.id]?.derivada && n.done && !n.if)!
 }
 
 describe('todo morador com cena própria tem ficha', () => {
@@ -187,7 +189,7 @@ describe('gatilho: a cena vem primeiro; a conversa livre convida', () => {
       perto(g, n.id)
       expect(resolveNpcNode(g.state, g.city, n.id), cidade).toBe(n.node)
       expect(conversaLivreDerivada(g, id => id === n.id), cidade).toBeNull()
-      g.state.flags.push(n.done!)
+      g.state.flags.push(n.done!, ...(n.capitulos?.map(c => c.done).filter((d): d is string => Boolean(d)) ?? []))
       expect(resolveNpcNode(g.state, g.city, n.id), cidade).toBeNull()
       // testes e robô (sem modo convite): abre direto
       expect(conversaLivreDerivada(g, id => id === n.id), cidade).toEqual({ npc: n.id, abrir: true })
