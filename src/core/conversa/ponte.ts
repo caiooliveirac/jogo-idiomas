@@ -2,10 +2,15 @@
 // evidência e elo (recordEvidence), dinheiro e itens (rpg.ts). Nada de SRS paralelo.
 import type { ItemCurriculo } from '../curriculo.ts'
 import { recordEvidence, type Game } from '../game.ts'
-import { applyReward } from '../rpg.ts'
+import { applyReward, type Reward } from '../rpg.ts'
 import { dueWords, review, saveWord } from '../vocab.ts'
 import type { Evidencia, ResultadoTurno } from './tipos.ts'
 import { langDe } from './livro.ts'
+import {
+  normalizarProgressoTarefas, progressoTarefasVazio,
+  type ConclusaoTarefa, type ResultadoConclusaoTarefa,
+} from './tarefa-estado.ts'
+export type { ConclusaoTarefa, ResultadoConclusaoTarefa } from './tarefa-estado.ts'
 
 /** Formas que a revisão espaçada pede hoje neste idioma (para o morador reusar, se couber). */
 export function revisarHoje(g: Game, lang: string, agora: number, teto = 3): string[] {
@@ -79,4 +84,152 @@ export function aplicarVenda(g: Game, r: ResultadoTurno, npcNome: string) {
   for (const e of ev) s.events.push({ ...e, t: s.t })
   s.memoryRevision++
   return true
+}
+
+/**
+ * Conclui uma tarefa comunicativa das 5 fases no núcleo do jogo (idempotente):
+ * 1) aplica o prêmio por qualidade via `applyReward`;
+ * 2) registra evidência pedagógica honesta via `recordEvidence` (separando recuperação autônoma de ajuda/rota mínima);
+ * 3) grava no `vocab.ts` (sem SRS paralelo) todas as expressões usadas e faltantes do fechamento;
+ * 4) atualiza `g.state.tarefas` e agenda os reencontros (Fase 5) para as próximas 3 missões.
+ */
+export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agora: number): ResultadoConclusaoTarefa {
+  const s = g.state
+  const progresso = s.tarefas ? normalizarProgressoTarefas(s.tarefas) : progressoTarefasVazio()
+  s.tarefas = progresso
+  const existente = progresso.porId[conclusao.tarefaId]
+  if (existente?.premioAplicado) {
+    return { aplicada: false, eventos: [], evidenciasRegistradas: 0, termosSalvos: [], autonoma: false }
+  }
+
+  const lang = (conclusao.lang || g.city.lang).trim().toLowerCase()
+  const cidade = (conclusao.cidade || g.city.id).trim().toLowerCase()
+  const autonoma = conclusao.qualidade === 'sozinho'
+    && !conclusao.assistida
+    && !conclusao.apontou
+    && conclusao.rota !== 'minima'
+
+  // 1) Prêmio por qualidade via applyReward
+  const xpPadrao = conclusao.qualidade === 'sozinho' ? 35 : conclusao.qualidade === 'comAjuda' ? 20 : 10
+  const provenance = {
+    city: cidade,
+    npc: conclusao.npcObstaculoNome ?? conclusao.npcObstaculo,
+    story: conclusao.premio.texto || `Tarefa comunicativa ${conclusao.tarefaId}.`,
+  }
+  const rewardBase: Reward = conclusao.premio.reward
+    ? { ...conclusao.premio.reward, ...(conclusao.premio.reward.item ? { provenance: conclusao.premio.reward.provenance ?? provenance } : {}) }
+    : {
+      xp: conclusao.premio.xp ?? xpPadrao,
+      ...(typeof conclusao.premio.trocoCentavos === 'number' && conclusao.premio.trocoCentavos > 0
+        ? { money: conclusao.premio.trocoCentavos } : {}),
+      ...(conclusao.premio.item ? { item: conclusao.premio.item, provenance } : {}),
+    }
+  const eventos = applyReward(s.hero, rewardBase, g.rpg)
+  for (const e of eventos) s.events.push({ ...e, t: s.t })
+
+  // 2) Evidência pedagógica honesta via recordEvidence (ajuda / rota mínima ≠ domínio)
+  const falado = conclusao.canal === 'fala'
+  const skill = falado ? 'fala' : 'escrita'
+  const assists = autonoma
+    ? (['nenhuma'] as const)
+    : (conclusao.apontou || conclusao.rota === 'minima' ? (['seta', 'escolha-guiada'] as const) : (['escolha-guiada'] as const))
+  const detalhe = autonoma
+    ? `Concluiu tarefa ${conclusao.tarefaId} sozinho (${conclusao.rota}) com ${conclusao.npcObstaculoNome ?? conclusao.npcObstaculo}.`
+    : `Concluiu tarefa ${conclusao.tarefaId} com apoio (${conclusao.rota} · ${conclusao.qualidade}) com ${conclusao.npcObstaculoNome ?? conclusao.npcObstaculo}.`
+  recordEvidence(g, {
+    challengeId: `tarefa:${conclusao.tarefaId}`,
+    lang,
+    skill,
+    ok: true,
+    firstTry: true,
+    assists: [...assists],
+    t: agora,
+    modalidade: autonoma ? (falado ? 'fala-livre' : 'escrita-curta') : 'escolha-dialogo',
+    producaoPropria: autonoma,
+    detalhe,
+  }, {
+    alvo: `tarefa:${conclusao.tarefaId}`,
+    cena: `conversa:${conclusao.npcObstaculo}`,
+    frase: conclusao.fechamento.voceDisse,
+  })
+  const evidenciasRegistradas = 1
+
+  // 3) Gravar no vocab.ts (sem SRS paralelo) todas as expressões usadas e faltantes do fechamento
+  const termosSalvos: string[] = []
+  const chavesSalvas = new Set<string>()
+  const salvarTermo = (termo: string, pt: string, contexto: string, outcome: 'recuperou' | 'reconheceu-assistido') => {
+    const limpo = termo.trim()
+    if (!limpo) return
+    const entrada = saveWord(s.vocab, {
+      lang,
+      termo: limpo,
+      pt,
+      contexto,
+      fonte: 'quest',
+      now: agora,
+      saved: true,
+      heard: false,
+    })
+    if (!chavesSalvas.has(entrada.key)) {
+      chavesSalvas.add(entrada.key)
+      termosSalvos.push(entrada.termo)
+      review(s.vocab, entrada.key, outcome, { now: agora })
+    }
+  }
+
+  for (const exp of conclusao.fechamento.expressoesUsadas) {
+    salvarTermo(exp.termo, exp.pt, `tarefa ${conclusao.tarefaId}: usada (${conclusao.rota})`, autonoma ? 'recuperou' : 'reconheceu-assistido')
+  }
+  for (const exp of conclusao.fechamento.expressoesFaltantes) {
+    salvarTermo(exp.termo, exp.pt, `tarefa ${conclusao.tarefaId}: faltante (praticar no Caderno)`, 'reconheceu-assistido')
+  }
+  // Garante também as formas do fechamento ("Um nativo diria" / "Também dá para dizer") no Caderno.
+  salvarTermo(conclusao.fechamento.nativoDiria.orig, conclusao.fechamento.nativoDiria.pt, `tarefa ${conclusao.tarefaId}: um nativo diria`, 'reconheceu-assistido')
+  salvarTermo(conclusao.fechamento.tambemDaParaDizer.orig, conclusao.fechamento.tambemDaParaDizer.pt, `tarefa ${conclusao.tarefaId}: também dá para dizer`, 'reconheceu-assistido')
+
+  // 4) Atualizar ProgressoTarefas + janela de 3 missões dos reencontros (Fase 5)
+  progresso.reencontros = progresso.reencontros
+    .map(r => (r.tarefaId !== conclusao.tarefaId && !r.cumprido ? { ...r, missoesRestantes: Math.max(0, r.missoesRestantes - 1) } : r))
+    .filter(r => r.cumprido || r.missoesRestantes > 0)
+
+  const novosReencontros = (conclusao.reencontros ?? []).map(r => ({
+    tarefaId: conclusao.tarefaId,
+    cidade,
+    lang,
+    npc: r.npc,
+    situacao: r.situacao,
+    fala: r.fala,
+    expressao: r.expressao,
+    missoesRestantes: 3,
+  }))
+  for (const nr of novosReencontros) {
+    if (!progresso.reencontros.some(x => x.tarefaId === nr.tarefaId && x.npc === nr.npc)) {
+      progresso.reencontros.push(nr)
+    }
+  }
+  progresso.missoesConcluidas++
+  progresso.porId[conclusao.tarefaId] = {
+    ...(existente ?? { id: conclusao.tarefaId, cidade, lang, iniciadaEm: agora }),
+    id: conclusao.tarefaId,
+    cidade,
+    lang,
+    fase: novosReencontros.length ? 'reencontro' : 'concluida',
+    rotaUsada: conclusao.rota,
+    qualidade: conclusao.qualidade,
+    etapaFazer: 'concluida',
+    ...(conclusao.apontou ? { apontou: true } : {}),
+    ...(conclusao.assistida ? { usouAjuda: true } : {}),
+    fechamento: { ...conclusao.fechamento, gravadoNoCaderno: true },
+    concluidaEm: agora,
+    atualizadaEm: agora,
+    premioAplicado: true,
+  }
+
+  const flagFeita = `tarefa:${conclusao.tarefaId}:feita`
+  const flagQual = `tarefa:${conclusao.tarefaId}:${conclusao.qualidade}`
+  if (!s.flags.includes(flagFeita)) s.flags.push(flagFeita)
+  if (!s.flags.includes(flagQual)) s.flags.push(flagQual)
+
+  s.memoryRevision++
+  return { aplicada: true, eventos, evidenciasRegistradas, termosSalvos, autonoma }
 }

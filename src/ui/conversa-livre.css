@@ -36,7 +36,8 @@
 .cl-sugestao .cl-rom, .cl-sugestao .cl-pt { font-size: var(--fs-leitura, 14px) }
 
 /* Sub-painéis exclusivos (nunca mais de um aberto: ajuda, cidade, caderno) */
-.cl[data-subpainel="cidade"] .cl-falas, .cl[data-subpainel="caderno"] .cl-falas { display: none }
+.cl[data-subpainel="cidade"] .cl-falas, .cl[data-subpainel="caderno"] .cl-falas,
+.cl[data-subpainel="cidade"] .cl-tarefa, .cl[data-subpainel="caderno"] .cl-tarefa { display: none }
 .cl-subpainel-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px }
 .cl-subpainel-acoes { display: flex; align-items: center; gap: 4px }
 .cl-subpainel-fechar, .cl-voltar-ajuda { border: 1px solid #c9b99f; background: #fff; color: #2b2420; border-radius: 10px; min-width: 44px; min-height: 44px; padding: 0 10px; font-size: var(--fs-escolha, 16px); cursor: pointer; display: inline-flex; align-items: center; justify-content: center }
@@ -197,4 +198,47 @@ body:has(#conversaLivre) #vocab-painel { z-index: 70 }
   .cl-form .cl-traduzir, .cl-form .cl-mic, .cl-form .cl-voz-idioma { order: 2 }
   .cl-form .cl-traduzir { flex: 1 1 auto }
   .cl-aj-botoes button, .cl-aj-tons button { flex: 1 1 auto }
+}
+
+/* ── Cartões das 5 fases da tarefa comunicativa (#924): compacto, legível (>= 14px) e alvos >= 44px ── */
+.cl-tarefa { padding: 8px 12px; border-bottom: 1px solid #d9c7a7; background: #fff9ee; max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; flex-shrink: 0 }
+.cl-tarefa-card { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-leitura, 14px); color: #2b2420 }
+.cl-tarefa-compacto { gap: 4px }
+.cl-tarefa-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.cl-tarefa-selo { display: inline-block; background: #6a3d2a; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: var(--fs-leitura, 14px); font-weight: 700 }
+.cl-tarefa-nivel, .cl-tarefa-passo { font-size: var(--fs-leitura, 14px); font-weight: 600; color: #6b5a48 }
+.cl-tarefa-ok { font-size: var(--fs-leitura, 14px); font-weight: 700; color: #2f7a3b }
+.cl-tarefa-situacao, .cl-tarefa-obj, .cl-tarefa-fala, .cl-tarefa-premio, .cl-tarefa-dica, .cl-tarefa-caderno-ok, .cl-tarefa-sub { margin: 0; font-size: var(--fs-leitura, 14px) }
+.cl-tarefa-fala { background: #fff; border: 1px solid #e4d8c4; border-radius: 10px; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px }
+.cl-tarefa-orig { font-size: var(--fs-escolha, 16px); font-weight: 600; color: #2b2420 }
+.cl-tarefa-rom { font-size: var(--fs-leitura, 14px); color: #7a6a58; font-style: italic }
+.cl-tarefa-pt { font-size: var(--fs-leitura, 14px); color: #4a5b4a }
+.cl-tarefa-dica { background: #f7efd9; border-radius: 8px; padding: 6px 10px; color: #5b3b16 }
+.cl-tarefa-premio { background: #eef6eb; border-radius: 8px; padding: 6px 10px; color: #245c2d; font-weight: 600 }
+.cl-tarefa-caderno-ok { background: #eaf0f7; border-radius: 8px; padding: 6px 10px; color: #2b4462; font-weight: 600 }
+.cl-tarefa-abas { display: flex; flex-wrap: wrap; gap: 6px }
+.cl-tarefa-aba { min-width: 44px; min-height: 44px; padding: 4px 10px; border-radius: 10px; border: 1px solid #b9a789; background: #fff; color: #3a2c22; font-size: var(--fs-leitura, 14px); font-weight: 600; cursor: pointer }
+.cl-tarefa-aba[aria-selected="true"] { background: #6a3d2a; color: #fff; border-color: #6a3d2a }
+.cl-tarefa-rota-destaque { display: flex; flex-direction: column; gap: 4px }
+.cl-tarefa-ensaio-box { background: #f7efe1; border: 1px dashed #b9a789; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px }
+.cl-tarefa-oculto { font-style: italic; color: #6b5a48; font-size: var(--fs-leitura, 14px) }
+.cl-tarefa-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 150px; overflow-y: auto }
+.cl-tarefa-expr { display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: #fff; border: 1px solid #eadec9; border-radius: 8px }
+.cl-tarefa-expr-destaque { border-color: #6a3d2a; background: #fdf5e8 }
+.cl-tarefa-expr-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0 }
+.cl-tarefa-tag { font-size: var(--fs-leitura, 14px); font-weight: 700; color: #6a3d2a }
+.cl-tarefa-audio { min-width: 44px; min-height: 44px; border: 1px solid #c9b99f; background: #fbf7ef; border-radius: 10px; font-size: var(--fs-escolha, 16px); cursor: pointer; flex-shrink: 0 }
+.cl-tarefa-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.cl-tarefa-primario { min-width: 44px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 10px; background: #6a3d2a; color: #fff; font-size: var(--fs-leitura, 14px); font-weight: 700; cursor: pointer }
+.cl-tarefa-sec, .cl-tarefa-apontar { min-width: 44px; min-height: 44px; padding: 6px 12px; border: 1px solid #b9a789; border-radius: 10px; background: #fff; color: #3a2c22; font-size: var(--fs-leitura, 14px); font-weight: 600; cursor: pointer }
+.cl-tarefa-apontar[aria-pressed="true"] { background: #efe4d2; border-color: #6a3d2a; color: #2b2420 }
+.cl-tarefa-comparacao { margin: 0; padding: 8px 10px; background: #fff; border: 1px solid #e4d8c4; border-radius: 10px; display: flex; flex-direction: column; gap: 6px }
+.cl-tarefa-comparacao div { display: flex; flex-direction: column; gap: 1px }
+.cl-tarefa-comparacao dt { font-size: var(--fs-leitura, 14px); font-weight: 700; color: #6a3d2a }
+.cl-tarefa-comparacao dd { margin: 0; font-size: var(--fs-base, 15px); display: flex; flex-direction: column }
+.cl-tarefa-listas-fech { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px }
+.cl-tarefa-listas-fech ul { margin: 4px 0 0; padding-left: 1.1rem }
+.cl-caderno-tarefas { margin: 6px 0 10px; padding: 8px 10px; background: #fff; border: 1px solid #e4d8c4; border-radius: 10px }
+@media (max-width: 640px) {
+  .cl-tarefa { max-height: min(34vh, calc(var(--cl-altura, 100dvh) * .34)); padding: 6px 8px }
 }

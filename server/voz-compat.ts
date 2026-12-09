@@ -1,10 +1,11 @@
 // Fronteira dos serviços de voz após a integração de t1 + t2. Sem catálogo ou motor paralelo.
 import * as catalogo from './vozes-catalogo.ts'
 import type { PedidoTurno } from '../src/core/conversa/tipos.ts'
+import type { TarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
 import type { TurnoGuardado } from '../src/core/conversa/turno.ts'
 import { precosDoModelo } from '../src/core/conversa/resposta.ts'
 
-export type PedidoTurnoVoz = PedidoTurno
+export type PedidoTurnoVoz = PedidoTurno & { tarefa?: TarefaTurno }
 export type TurnoGuardadoServidor = TurnoGuardado & { validadoServidor?: boolean }
 export type CatalogoVozes = Pick<typeof catalogo, 'MODELO_TTS_CONVERSA' | 'vozDoNpc' | 'vozesDaCidade' | 'candidataDoNpc' | 'languageCodeParaTts'>
 export const CATALOGO_VOZES_PADRAO: CatalogoVozes = catalogo

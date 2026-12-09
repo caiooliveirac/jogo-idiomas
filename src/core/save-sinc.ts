@@ -30,6 +30,7 @@ import {
   normalizeWorldProgress, type CityProgress as StoryletCityProgress, type NpcMemory,
 } from './storylets.ts'
 import { LEVELS, type Level } from './types.ts'
+import { mesclarProgressoTarefas, normalizarProgressoTarefas, temProgressoTarefas } from './conversa/tarefa-estado.ts'
 import { cloneVocabStore, normalizeVocabStore } from './vocab.ts'
 
 export const SAVE_CONTA_VERSAO = 1 as const
@@ -78,7 +79,7 @@ const PROTOTYPE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const CAMPOS_SAVED_STATE = [
   'visitas', 'lenaAmiga', 'lex', 'hero', 'level', 'profile', 'vocab',
   'interesses', 'progresso', 'world', 'diary', 'orders', 'discoveries',
-  'interiors', 'relogio', 'posicao', 'ultimaSessao', 'pedagogia',
+  'interiors', 'relogio', 'posicao', 'ultimaSessao', 'pedagogia', 'tarefas',
 ] as const
 
 const cmpStr = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
@@ -630,6 +631,7 @@ function normalizarJogoSemVocab(raw: unknown): SaveJogoSemVocab {
   if (isPlainObject(obj.diary)) pre.diary = obj.diary
   if (isPlainObject(obj.orders)) pre.orders = stripUnsafeRecord(obj.orders)
   if (isPlainObject(obj.discoveries)) pre.discoveries = stripUnsafeRecord(obj.discoveries)
+  if (isPlainObject(obj.tarefas)) pre.tarefas = obj.tarefas
   if (isPlainObject(obj.interiors)) pre.interiors = stripUnsafeRecord(obj.interiors)
   const relogio = cleanPositiveTimestamp(obj.relogio)
   if (relogio !== undefined) pre.relogio = relogio
@@ -677,6 +679,7 @@ function normalizarJogoSemVocab(raw: unknown): SaveJogoSemVocab {
   for (const id of Object.keys(discoveriesRaw).sort(cmpStr)) {
     if (isSafeKey(id)) discoveries[id] = canonicalizeDiscovery(discoveriesRaw[id])
   }
+  const tarefas = migrated.tarefas ? normalizarProgressoTarefas(migrated.tarefas) : undefined
 
   const interiorsRaw = normalizeInteriorsMap(migrated.interiors)
   const interiors: Record<string, SavedCityInteriors> = {}
@@ -704,6 +707,7 @@ function normalizarJogoSemVocab(raw: unknown): SaveJogoSemVocab {
     ...(diary ? { diary } : {}),
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
     ...(Object.keys(discoveries).length > 0 ? { discoveries } : {}),
+    ...(tarefas && temProgressoTarefas(tarefas) ? { tarefas } : {}),
     ...(Object.keys(interiors).length > 0 ? { interiors } : {}),
     ...(migrated.relogio !== undefined ? { relogio: cleanPositiveTimestamp(migrated.relogio) } : {}),
     ...(migrated.posicao ? { posicao: migrated.posicao } : {}),
@@ -1596,6 +1600,7 @@ export function mesclarSaves(
   const hero = mesclarHero(a.hero, b.hero, recebidoVence, presenca)
   const orders = mesclarOrdersMap(a.orders, b.orders, recebidoVence, empateCarimbo)
   const discoveries = mesclarDiscoveriesMap(a.discoveries, b.discoveries, recebidoVence, empateCarimbo)
+  const tarefas = mesclarProgressoTarefas(a.tarefas, b.tarefas)
   const diary = mesclarDiary(a.diary, b.diary, recebidoVence, empateCarimbo)
   const interiors = mesclarInteriorsMap(
     a.interiors,
@@ -1633,6 +1638,7 @@ export function mesclarSaves(
     ...(diary ? { diary } : {}),
     ...(Object.keys(orders).length > 0 ? { orders } : {}),
     ...(Object.keys(discoveries).length > 0 ? { discoveries } : {}),
+    ...(temProgressoTarefas(tarefas) ? { tarefas } : {}),
     ...(Object.keys(interiors).length > 0 ? { interiors } : {}),
     ...(relogio !== undefined ? { relogio } : {}),
     ...(posicao ? { posicao } : {}),

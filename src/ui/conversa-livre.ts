@@ -11,6 +11,17 @@ import { rtlAttr } from './direcao-texto.ts'
 import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { acharItens } from '../core/conversa/motor.ts'
 import { entradaDeSugestao, processarTurno } from '../core/conversa/turno.ts'
+import {
+  avaliarTurnoFazer, iniciarTarefa, marcarApontarTarefa, marcarReencontroCumprido,
+  reencontroPendenteParaNpc, registrarMentorVisto, tarefaParaNpc,
+  type ConclusaoTarefa, type InstanciaTarefa, type ProgressoTarefas,
+  type ResultadoConclusaoTarefa, type RotaId, type TarefaTurno,
+} from '../core/conversa/tarefa-estado.ts'
+import {
+  renderCadernoTarefasHtml, renderComentarioSemNotarHtml, renderFaseFazerHtml,
+  renderFaseFechamentoHtml, renderFaseGanchoHtml, renderFaseMentorHtml, renderFaseReencontroHtml,
+} from './conversa-tarefa.ts'
+import type { VocabStore } from '../core/vocab.ts'
 import type { Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../core/curriculo.ts'
@@ -102,13 +113,26 @@ export interface DepsConversaLivre {
   conhecimento?(npc: string): ConsultaCidade | null
   /** Áudio e microfone da conversa por voz (padrão: WebAudio do navegador; testes injetam). */
   adaptadoresVoz?: () => { audio: AdaptadorAudio; microfone: AdaptadorMicrofone }
+  /** Motor/UI das tarefas comunicativas de 5 fases (opcional: cidades sem tarefas continuam iguais). */
+  tarefas?: ControleTarefasConversa
+}
+
+export interface ControleTarefasConversa {
+  instancias(): readonly InstanciaTarefa[]
+  progresso(): ProgressoTarefas
+  atualizar(fn: (p: ProgressoTarefas) => void): void
+  concluir(c: ConclusaoTarefa): ResultadoConclusaoTarefa
+  temAudio?(npc: string, orig: string): boolean
+  tocarAudio?(npc: string, orig: string, pt?: string): boolean
+  abrirNpc?(npc: string): void
+  vocab?(): VocabStore
 }
 
 /** Como abrir a conversa: `voz` destaca o 🎙️ de 1 toque; `modoTeste` abre o painel ⏱️ com métricas e amostras. */
 export interface OpcoesAbrir { voz?: boolean; modoTeste?: boolean }
 
-/** Pedido com os campos da voz contínua (o servidor aceita `modoVoz` e `interrompeu`). */
-export type PedidoTurnoVoz = PedidoTurno
+/** Pedido com os campos da voz contínua e contexto opcional de tarefa comunicativa. */
+export type PedidoTurnoVoz = PedidoTurno & { tarefa?: TarefaTurno }
 
 const ESTADO_VOZ: Record<EstadoVoz, string> = {
   parado: '', ouvindo: '● ouvindo', pensando: '… pensando', falando: '🔊 falando', interrompido: '✋ interrompido', texto: '📝 texto',
@@ -133,13 +157,27 @@ export function renderBalaoHtml(f: Fala, c: Camadas, lang: string, i: number, le
 /** Marca discreta do balão cortado: o jogador vê onde interrompeu. */
 export const MARCA_INTERROMPIDA = '<small class="cl-interrompida">(interrompida)</small>'
 
-/** Rota jogável direta: `?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1`. Devolve null se o morador não tem ficha. */
-export function rotaConversaDaUrl(busca: URLSearchParams, fichas: Record<string, unknown> | undefined): { npc: string; nivel: Level; voz: boolean; teste: boolean } | null {
-  const npc = busca.get('conversa')
-  if (!npc || !fichas || !Object.prototype.hasOwnProperty.call(fichas, npc)) return null
+/** Rota jogável direta: `?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1` ou `&tarefa=<id>`. Devolve null se o morador não tem ficha. */
+export function rotaConversaDaUrl(
+  busca: URLSearchParams,
+  fichas: Record<string, unknown> | undefined,
+  tarefas?: readonly InstanciaTarefa[],
+): { npc: string; nivel: Level; voz: boolean; teste: boolean; tarefa?: string } | null {
+  if (!fichas) return null
   const n = busca.get('nivel')
   const nivel = LEVELS.find(x => x === n) ?? 'A1'
-  return { npc, nivel, voz: busca.get('voz') === '1', teste: busca.get('teste') === '1' }
+  const tarefaParam = busca.get('tarefa')?.trim() || ''
+  const npcParam = busca.get('conversa')
+  if (npcParam && Object.prototype.hasOwnProperty.call(fichas, npcParam)) {
+    return { npc: npcParam, nivel, voz: busca.get('voz') === '1', teste: busca.get('teste') === '1', ...(tarefaParam ? { tarefa: tarefaParam } : {}) }
+  }
+  if (tarefaParam && tarefas?.length) {
+    const inst = tarefas.find(t => t.id === tarefaParam)
+    if (inst && Object.prototype.hasOwnProperty.call(fichas, inst.ganchoNpc)) {
+      return { npc: inst.ganchoNpc, nivel, voz: busca.get('voz') === '1', teste: busca.get('teste') === '1', tarefa: inst.id }
+    }
+  }
+  return null
 }
 
 /** Ligação da conversa livre com o motor determinístico de conhecimento (sem rede, sem modelo). */
@@ -352,6 +390,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-teste" hidden></div>
       <div class="cl-cidade" data-subpainel="cidade" hidden></div>
       <div class="cl-voz-slot"></div>
+      <div class="cl-tarefa" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-chips" role="group" aria-label="Respostas sugeridas" hidden></div>
       <div class="cl-painel-ajuda" data-subpainel="ajuda" hidden></div>
@@ -397,6 +436,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     let abrindo = true
     const acTela = new AbortController()
     const vozSlot = raiz.querySelector('.cl-voz-slot') as HTMLElement
+    const tarefaEl = raiz.querySelector('.cl-tarefa') as HTMLElement
     const testeEl = raiz.querySelector('.cl-teste') as HTMLElement
     const testeBtn = raiz.querySelector<HTMLButtonElement>('.cl-teste-btn')!
     let estadoVoz: EstadoVoz = 'parado'
@@ -424,6 +464,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (!camadas.orig && !(camadas.rom && temRomanizacao(ficha.lang)) && !camadas.pt) camadas.orig = true
       gravar(CHAVE_CAMADAS, JSON.stringify(camadas))
       aplicarCamadas()
+      desenharTarefa()
     })
 
     // Alternância folha de baixo ↔ tela cheia no celular (sem foco automático).
@@ -677,6 +718,233 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       void a.play().catch(falhou)
     }
 
+    // Tarefas comunicativas das 5 fases (Gancho → Mentor → Fazer → Fechamento → Reencontro).
+    let rotaMentor: RotaId = 'completa'
+    let ensaiandoMentor = false
+    let ocultarEnsaio = false
+    let dicaFazer = ''
+    let fechamentoRecenteId: string | null = null
+    let reencontroCumpridoNesta = false
+    const nomeDeNpc = (id: string) => d.fichas[id]?.nome ?? id
+    const temAudioExpressao = (npcId: string, orig: string) => Boolean(d.tarefas?.temAudio?.(npcId, orig) || d.voz)
+
+    const payloadTarefaAtual = (): TarefaTurno | undefined => {
+      if (!d.tarefas) return undefined
+      const prog = d.tarefas.progresso()
+      const reenc = reencontroPendenteParaNpc(prog, ficha.cidade, ficha.id)
+      const papelAtivo = tarefaParaNpc(d.tarefas.instancias(), prog, ficha.id)
+      if (reenc && (!papelAtivo || papelAtivo.papel === 'comenta' || papelAtivo.estado?.premioAplicado)) {
+        return {
+          id: reenc.tarefaId,
+          fase: 'reencontro',
+          papel: 'reencontro',
+          reencontro: {
+            tarefaId: reenc.tarefaId,
+            npc: reenc.npc,
+            situacao: reenc.situacao,
+            expressao: reenc.expressao,
+            fala: reenc.fala,
+          },
+        }
+      }
+      if (!papelAtivo || papelAtivo.papel === 'comenta') return undefined
+      const { instancia: inst, papel, estado } = papelAtivo
+      const fase: TarefaTurno['fase'] = papel === 'gancho' ? 'gancho' : papel === 'mentor' ? 'mentor' : 'fazer'
+      return {
+        id: inst.id,
+        fase,
+        papel,
+        ...(estado?.rotaUsada ? { rota: estado.rotaUsada } : {}),
+        ...(estado?.apontou ? { apontou: true } : {}),
+        objetivo: inst.objetivoObservavel,
+        expressoes: inst.expressoes.map(e => e.fala.orig).slice(0, 10),
+      }
+    }
+
+    const concluirEtapaTarefa = (inst: InstanciaTarefa, av: ReturnType<typeof avaliarTurnoFazer>, bloco?: HTMLElement) => {
+      if (av.status === 'concluida' && av.conclusao) {
+        d.tarefas?.concluir(av.conclusao)
+        fechamentoRecenteId = inst.id
+        dicaFazer = ''
+        const destino = bloco ?? falas
+        if (av.falaNpc) {
+          const p = document.createElement('p')
+          p.className = 'cl-balao'
+          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, d.lexicon?.length ? d.lexicon : undefined)
+          destino.append(p)
+        }
+        const ev = document.createElement('p')
+        ev.className = 'cl-evento'
+        ev.textContent = `✓ ${av.conclusao.premio.texto}`
+        destino.append(ev)
+        falas.scrollTop = falas.scrollHeight
+        desenharTarefa()
+        return
+      }
+      if (av.status === 'troco') {
+        dicaFazer = av.dica ?? ''
+        if (av.falaNpc) {
+          const destino = bloco ?? falas
+          const p = document.createElement('p')
+          p.className = 'cl-balao'
+          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, d.lexicon?.length ? d.lexicon : undefined)
+          destino.append(p)
+          falas.scrollTop = falas.scrollHeight
+        }
+        desenharTarefa()
+        return
+      }
+      if (av.dica) {
+        dicaFazer = av.dica
+        desenharTarefa()
+      }
+    }
+
+    const desenharTarefa = () => {
+      if (!d.tarefas) { tarefaEl.hidden = true; tarefaEl.innerHTML = ''; return }
+      const prog = d.tarefas.progresso()
+      const insts = d.tarefas.instancias()
+      const cTarefa = { orig: camadas.orig, rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }
+      let html = ''
+      let instAtiva: InstanciaTarefa | null = null
+
+      if (fechamentoRecenteId) {
+        const inst = insts.find(x => x.id === fechamentoRecenteId)
+        const est = prog.porId[fechamentoRecenteId]
+        if (inst && est?.fechamento) {
+          instAtiva = inst
+          html = renderFaseFechamentoHtml({
+            instancia: inst,
+            estado: est,
+            camadas: cTarefa,
+            reencontroNomes: inst.reencontro.map(r => nomeDeNpc(r.npc)),
+          })
+        }
+      }
+
+      if (!html) {
+        const reenc = reencontroPendenteParaNpc(prog, ficha.cidade, ficha.id)
+        const papelAtivo = tarefaParaNpc(insts, prog, ficha.id)
+        if (reenc && (!papelAtivo || papelAtivo.papel === 'comenta' || papelAtivo.estado?.premioAplicado)) {
+          html = renderFaseReencontroHtml({ reencontro: reenc, camadas: cTarefa, cumprido: reencontroCumpridoNesta })
+        } else if (papelAtivo) {
+          instAtiva = papelAtivo.instancia
+          const { instancia: inst, papel, estado } = papelAtivo
+          if (papel === 'comenta') {
+            html = renderComentarioSemNotarHtml({ instancia: inst, camadas: cTarefa })
+          } else if (papel === 'gancho') {
+            html = renderFaseGanchoHtml({
+              instancia: inst,
+              estado,
+              mentorNome: nomeDeNpc(inst.mentorNpc),
+              obstaculoNome: nomeDeNpc(inst.obstaculoNpc),
+              camadas: cTarefa,
+              podeTrocarNpc: Boolean(d.tarefas.abrirNpc),
+            })
+          } else if (papel === 'mentor') {
+            html = renderFaseMentorHtml({
+              instancia: inst,
+              estado,
+              mentorNome: nomeDeNpc(inst.mentorNpc),
+              obstaculoNome: nomeDeNpc(inst.obstaculoNpc),
+              rotaAtiva: rotaMentor,
+              ensaiando: ensaiandoMentor,
+              ocultarEnsaio,
+              camadas: cTarefa,
+              temAudio: orig => temAudioExpressao(inst.mentorNpc, orig),
+              podeTrocarNpc: Boolean(d.tarefas.abrirNpc),
+            })
+          } else if (papel === 'obstaculo') {
+            html = renderFaseFazerHtml({
+              instancia: inst,
+              estado,
+              apontou: Boolean(estado?.apontou),
+              dica: dicaFazer || undefined,
+              camadas: cTarefa,
+            })
+          }
+        }
+      }
+
+      tarefaEl.innerHTML = html
+      tarefaEl.hidden = !html
+      if (!html) return
+
+      tarefaEl.querySelectorAll<HTMLButtonElement>('[data-tarefa-rota]').forEach(b => {
+        b.onclick = () => {
+          const rid = b.dataset.tarefaRota as RotaId
+          if (rid === 'completa' || rid === 'curta' || rid === 'minima') {
+            rotaMentor = rid
+            desenharTarefa()
+          }
+        }
+      })
+      tarefaEl.querySelectorAll<HTMLButtonElement>('[data-tarefa-ouvir]').forEach(b => {
+        b.onclick = () => {
+          if (!instAtiva) return
+          const exp = instAtiva.expressoes[Number(b.dataset.tarefaOuvir)]
+          if (!exp) return
+          try {
+            if (d.tarefas?.tocarAudio?.(instAtiva.mentorNpc, exp.fala.orig, exp.fala.pt)) return
+            if (d.voz) void tocador.tocar(exp.fala.orig, ritmo(), 'ensaio').catch(() => {})
+          } catch { /* degrada limpo sem áudio */ }
+        }
+      })
+      tarefaEl.querySelectorAll<HTMLButtonElement>('[data-tarefa-acao]').forEach(b => {
+        b.onclick = () => {
+          const acao = b.dataset.tarefaAcao
+          if (acao === 'abrir-caderno') { definirSubpainel('caderno'); return }
+          if (acao === 'ir-npc') {
+            const alvo = b.dataset.npc
+            if (alvo && d.tarefas?.abrirNpc) { fechar(); d.tarefas.abrirNpc(alvo) }
+            return
+          }
+          if (!instAtiva || !d.tarefas) return
+          const inst = instAtiva
+          if (acao === 'iniciar') {
+            d.tarefas.atualizar(p => { iniciarTarefa(p, inst, Date.now()) })
+            desenharTarefa()
+          } else if (acao === 'ensaiar') {
+            ensaiandoMentor = !ensaiandoMentor
+            ocultarEnsaio = false
+            d.tarefas.atualizar(p => { registrarMentorVisto(p, inst, Date.now()) })
+            desenharTarefa()
+          } else if (acao === 'ensaio-ocultar') {
+            ocultarEnsaio = !ocultarEnsaio
+            desenharTarefa()
+          } else if (acao === 'confirmar-ensaio') {
+            ensaiandoMentor = false
+            ocultarEnsaio = false
+            d.tarefas.atualizar(p => { registrarMentorVisto(p, inst, Date.now(), { ensaiou: true, avancar: true }) })
+            desenharTarefa()
+          } else if (acao === 'avancar-fazer') {
+            d.tarefas.atualizar(p => { registrarMentorVisto(p, inst, Date.now(), { avancar: true }) })
+            desenharTarefa()
+          } else if (acao === 'apontar') {
+            const atual = Boolean(d.tarefas.progresso().porId[inst.id]?.apontou)
+            d.tarefas.atualizar(p => { marcarApontarTarefa(p, inst, !atual, Date.now()) })
+            desenharTarefa()
+          } else if (acao === 'usar-minima') {
+            const falaMin = inst.rotas.minima?.fala.orig
+            if (!falaMin) return
+            d.tarefas.atualizar(p => { marcarApontarTarefa(p, inst, true, Date.now()) })
+            void enviar(falaMin, { falado: false })
+          } else if (acao === 'aceitar-troco') {
+            let av: ReturnType<typeof avaliarTurnoFazer> | null = null
+            d.tarefas.atualizar(p => {
+              const est = p.porId[inst.id] ?? {
+                id: inst.id, cidade: inst.cidade, lang: inst.lang, fase: 'fazer', etapaFazer: 'troco',
+                iniciadaEm: Date.now(), atualizadaEm: Date.now(),
+              }
+              p.porId[inst.id] = est
+              av = avaliarTurnoFazer(inst, est, { entrada: '', aceitarTroco: true, npcNome: ficha.nome })
+            })
+            if (av) concluirEtapaTarefa(inst, av)
+          }
+        }
+      })
+    }
+
     const mostrar = (
       r: ResultadoTurno,
       opts: { voz?: VozDoTurno; falarAgora?: boolean; entrada?: string; falado?: boolean; enviadoEm?: number; porSugestao?: boolean } = {},
@@ -717,6 +985,50 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       status.textContent = r.metricas.origem === 'local' ? 'sem conexão: conversa local (fica guardada)' : ''
       const aviso = d.aoResultado(r, ficha, { entrada: opts.entrada ?? '', canal: opts.falado ? 'fala' : 'escrita', ...(opts.porSugestao ? { porSugestao: true } : {}) })
       if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p); falas.scrollTop = falas.scrollHeight }
+      if (d.tarefas) {
+        const entradaLimpa = (opts.entrada ?? '').trim()
+        if (entradaLimpa) {
+          const progAntes = d.tarefas.progresso()
+          const papel = tarefaParaNpc(d.tarefas.instancias(), progAntes, ficha.id)
+          if (papel && papel.papel === 'obstaculo' && !papel.estado?.premioAplicado) {
+            let av: ReturnType<typeof avaliarTurnoFazer> | null = null
+            const itensReconhecidos = r.evidencias.filter(e => e.iniciativa === 'jogador').map(e => e.item)
+            d.tarefas.atualizar(p => {
+              const est = p.porId[papel.instancia.id] ?? {
+                id: papel.instancia.id,
+                cidade: papel.instancia.cidade,
+                lang: papel.instancia.lang,
+                fase: 'fazer',
+                etapaFazer: 'pedido',
+                iniciadaEm: Date.now(),
+                atualizadaEm: Date.now(),
+              }
+              if (est.fase === 'gancho' || est.fase === 'mentor') est.fase = 'fazer'
+              p.porId[papel.instancia.id] = est
+              av = avaliarTurnoFazer(papel.instancia, est, {
+                entrada: entradaLimpa,
+                itensReconhecidos,
+                assistida: opts.porSugestao,
+                apontou: est.apontou,
+                resolveu: rp.resolveu,
+                canal: opts.falado ? 'fala' : 'escrita',
+                npcNome: ficha.nome,
+              })
+              est.atualizadaEm = Date.now()
+            })
+            if (av) concluirEtapaTarefa(papel.instancia, av, bloco)
+          } else {
+            const reenc = reencontroPendenteParaNpc(progAntes, ficha.cidade, ficha.id)
+            if (reenc) {
+              reencontroCumpridoNesta = true
+              d.tarefas.atualizar(p => { marcarReencontroCumprido(p, reenc.tarefaId, ficha.id, Date.now()) })
+              desenharTarefa()
+            }
+          }
+        } else {
+          desenharTarefa()
+        }
+      }
       if (rp.acao === 'despedir') status.textContent = 'a conversa terminou (pode continuar se quiser)'
     }
 
@@ -737,6 +1049,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const pedido = (entrada: string, falado = false, concl?: string | { turno?: string; ajudasDoTurno?: AjudasDoTurno }, mostradas: Fala[] = mostradasAgora()): PedidoTurnoVoz => {
       const info = typeof concl === 'string' ? { turno: concl } : concl
       const emModoVoz = Boolean(sessao?.ativa() || (!entrada && opcoes.voz))
+      const tarefa = payloadTarefaAtual()
       return {
         turno: info?.turno ?? novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
         dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
@@ -747,6 +1060,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         enredo: d.enredo?.(ficha.id) ?? '', assuntos: d.assuntos?.(ficha.id) ?? [],
         // Modo texto com som ligado (fora da sessão de voz contínua): o servidor adianta o áudio das falas.
         ...(voz && !voz.mudo() && camadas.orig && !emModoVoz ? { voz: true } : {}),
+        ...(tarefa ? { tarefa } : {}),
       }
     }
 
@@ -805,6 +1119,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (b) { b.disabled = abrindo; if (abrindo) b.textContent = '… preparando conversa'; b.onclick = ligarVoz }
     }
     desenharBarra()
+    desenharTarefa()
 
     // ⏱️ Teste: tempos por turno, perfil de áudio, pausa de aprendiz, troca de morador e amostras de voz
     const guardarPref = () => gravar(CHAVE_VOZ, JSON.stringify({ perfil: perfilVoz, pausa: pausaVoz }))
@@ -1091,7 +1406,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const c = caderno(conta.partida().registro, d.itens, lang, d.percurso)
     const n = c.porNivel
     const li = (x: string) => `<li>${x}</li>`
+    const blocoTarefas = d.tarefas ? renderCadernoTarefasHtml(d.tarefas.progresso(), d.tarefas.vocab?.(), lang) : ''
     return `<p>${n.visto} vistos · ${n.entendido} entendidos · ${n.recuperado} ditos sozinho · ${n.reutilizado} reutilizados com outra pessoa</p>
+      ${blocoTarefas}
       <h4>Percurso</h4><ul>${c.unidades.map(u => li(`${u.estado === 'feita' ? '✓' : u.estado === 'em curso' ? '✱' : u.estado === 'dispensada' ? '⤼' : '○'} ${esc(u.titulo)} <small>${u.nivel}</small>`)).join('')}</ul>
       ${c.erros.length ? `<h4>Meus erros (voltam até eu acertar)</h4><ul>${c.erros.map(e => li(`${esc(e.natural)} <small>${esc(e.pt)} · errei ${e.vezes}x, acertei ${e.acertos}x · ${esc(e.porque)}</small>`)).join('')}</ul>` : ''}
       ${c.lacunas.length ? `<h4>Ainda falta</h4><ul>${c.lacunas.map(l => li(`${esc(l.titulo)} <small>${esc(l.porque)}</small>`)).join('')}</ul>` : ''}

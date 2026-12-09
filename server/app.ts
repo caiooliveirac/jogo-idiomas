@@ -12,6 +12,7 @@ import {
   type EventoAjuda, type FiltroAjudas, type MemoriaAjudas, type TurnoElegivel,
 } from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, registrarEscutaTurno } from '../src/core/conversa/turno.ts'
+import { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
 import type { AjudasDoTurno, Fala, Ficha, Percurso } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
@@ -246,6 +247,7 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurnoVoz | string {
       }
     }
   }
+  const tarefa = sanitizarTarefaTurno(o.tarefa)
   return {
     turno, cidade: texto(o.cidade, 20), npc: texto(o.npc, 20), entrada: texto(o.entrada, 300), nivel,
     hora: num(o.hora, 0, 23.99, 12), tJogo: num(o.tJogo, 0, 9e15, 0), dinheiro: num(o.dinheiro, 0, 1e7, 0),
@@ -259,6 +261,7 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurnoVoz | string {
     assuntos: (Array.isArray(o.assuntos) ? o.assuntos : []).slice(0, 8).map(x => texto(x, 100)).filter(id => /^[a-z]{2,3}\.can\.[a-z0-9-]+$/.test(id)),
     ...(o.voz === true ? { voz: true } : {}),
     ...(ajudasDoTurno ? { ajudasDoTurno } : {}),
+    ...(tarefa ? { tarefa } : {}),
   }
 }
 
@@ -1009,7 +1012,10 @@ export function criarApp(d: DepsApp) {
 
         const modeloComSinal: ModeloComSinal = (c, opts) => {
           const sig = c.signal ?? opts?.signal ?? ac.signal
-          return d.modelo({ ...c, signal: sig }, { signal: sig })
+          const contexto = ped.tarefa && !('tarefa' in c.contexto)
+            ? { ...c.contexto, tarefa: ped.tarefa }
+            : c.contexto
+          return d.modelo({ ...c, contexto, signal: sig }, { signal: sig })
         }
 
         const resultado = await d.armazem.alterar(sessao.conta, async c => {

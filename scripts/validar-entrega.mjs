@@ -111,6 +111,47 @@ for (const discovery of DISCOVERIES) {
 }
 console.log(`Descobertas validadas: ${DISCOVERIES.length} · variantes: ${DISCOVERIES.reduce((n, d) => n + d.variants.length, 0)}`)
 
+// Tarefas comunicativas das 5 fases (city.tarefas) + lista-alvo do idioma/nível.
+const { validarInstanciaTarefa } = await import('../src/core/conversa/tarefa-estado.ts')
+const { FICHAS } = await import('../src/content/conversa/index.ts')
+const { curriculoDe } = await import('../src/content/curriculo/index.ts')
+const { fichasDaCidade } = await import('../src/core/conversa/ficha-derivada.ts')
+const { CANONICAL_KNOWLEDGE } = await import('../src/core/conhecimento.ts')
+const listaCache = new Map()
+const carregarListaAlvo = (lang, nivel) => {
+  const chave = `${lang}-${nivel.toLowerCase()}`
+  if (listaCache.has(chave)) return listaCache.get(chave)
+  const arq = join(root, 'src/content/lista-alvo', `${chave}.json`)
+  const dado = existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')) : null
+  listaCache.set(chave, dado)
+  return dado
+}
+const tarefaIds = new Set()
+let totalTarefas = 0
+let cidadesComTarefas = 0
+for (const entry of Object.values(world.cities)) {
+  const city = entry.content
+  const rawTarefas = Array.isArray(city.tarefas) ? city.tarefas : []
+  if (!rawTarefas.length) continue
+  cidadesComTarefas++
+  const fichas = fichasDaCidade(city, FICHAS[city.id], CANONICAL_KNOWLEDGE.npcs)
+  const curriculo = curriculoDe(city.lang)
+  for (const raw of rawTarefas) {
+    totalTarefas++
+    const tid = typeof raw?.id === 'string' && raw.id.trim() ? raw.id.trim() : `(sem-id-${totalTarefas})`
+    if (tarefaIds.has(tid)) failures.push(`[tarefa] id duplicado: ${tid}`)
+    tarefaIds.add(tid)
+    const nivel = typeof raw?.nivel === 'string' && raw.nivel.trim() ? raw.nivel.trim().toLowerCase() : 'a1'
+    const listaAlvo = carregarListaAlvo(city.lang, nivel)
+    if (!listaAlvo && (nivel === 'a1' || nivel === 'a2')) {
+      failures.push(`[tarefa] ${city.id}/${tid}: lista-alvo ausente (src/content/lista-alvo/${city.lang}-${nivel}.json)`)
+    }
+    const erros = validarInstanciaTarefa(raw, { city, fichas, curriculo, listaAlvo, rpg })
+    for (const err of erros) failures.push(`[tarefa] ${city.id}/${tid}: ${err}`)
+  }
+}
+console.log(`Tarefas comunicativas validadas: ${totalTarefas} (${cidadesComTarefas} cidade(s))`)
+
 // 4. Integridade dos links relativos da constituição e contratos
 const constitutionDocs = ['docs/constituicao.md', 'docs/pedagogia.md', 'docs/direcao.md', 'docs/vault-patch.md', 'README.md']
 const contractsDir = join(root, 'docs/contratos')

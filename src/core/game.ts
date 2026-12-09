@@ -43,6 +43,10 @@ import {
   activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, restoreInteriorSession,
   type InteriorHistory, type InteriorSession, type SavedCityInteriors,
 } from './interiores.ts'
+import {
+  normalizarProgressoTarefas, temProgressoTarefas, type ProgressoTarefas,
+} from './conversa/tarefa-estado.ts'
+export type { ProgressoTarefas } from './conversa/tarefa-estado.ts'
 export { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
 
 /** Fases do jogo. `regata` é a fase de movimento das atividades (nome mantido pelo save e pelo render). */
@@ -188,6 +192,8 @@ export interface State {
   guideHighlight: GuideHighlightState | null
   /** Palavras que voltam hoje na boca dos moradores (`rev:<palavra>`); sorteadas na 1ª conversa do dia, não vão ao save. */
   rev?: { dia: string; flags: string[] }
+  /** Progresso persistível das tarefas comunicativas (5 fases + reencontros nas próximas 3 missões). */
+  tarefas?: ProgressoTarefas
 }
 
 /** Destaque ativo do Guia já resolvido contra o mundo real da cidade. */
@@ -255,6 +261,8 @@ export interface Memory {
   posicao?: PosicaoSalva
   /** Instante real da sessão anterior (para as boas-vindas de quem sumiu). */
   ultimaSessao?: number
+  /** Progresso persistido das tarefas comunicativas de 5 fases. */
+  tarefas?: ProgressoTarefas
 }
 
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
@@ -328,6 +336,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     }
   }
   const discoveries = normalizeDiscoveriesMap(memory.discoveries)
+  const tarefas = memory.tarefas ? normalizarProgressoTarefas(memory.tarefas) : undefined
   const rawCityInteriors = memory.interiors && typeof memory.interiors === 'object'
     ? ('visited' in memory.interiors || 'inspected' in memory.interiors || 'active' in memory.interiors)
       ? memory.interiors as SavedCityInteriors
@@ -358,6 +367,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null, discoveries,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
       guideHighlight: null,
+      ...(tarefas && temProgressoTarefas(tarefas) ? { tarefas } : {}),
     },
   }
   const host = hostAtividade(g)
