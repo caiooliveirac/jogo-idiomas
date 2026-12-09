@@ -1,6 +1,7 @@
 // Integração do Guia flutuante (#612, parte t3) sem navegador: botão #guiaFab e tecla G, destaques de mapa,
 // missão, objeto e HUD, fronteira interface × mundo nos moradores, RTL do árabe, escape XSS e voz na conversa livre.
 // Fixture local de KnowledgeBase (ja/zh/arz + interface), independente da expansão do conhecimento.json (t2).
+import { ic } from './icones.ts'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { askGuide, askNpc, CANONICAL_KNOWLEDGE, type KnowledgeBase, type LeveledText } from '../core/conhecimento.ts'
@@ -389,7 +390,7 @@ describe('Conversa livre: 🎤 e consulta canônica', () => {
       lang: 'arz', level: 'A1', suggestions: [{ intentId: 'cairo:cafe', topic: 'lugar', target: 'فين القهوة؟', pt: 'Onde fica o café?' }],
     })
     expect(html).toContain('<details class="cl-perguntar">')
-    expect(html).toContain('💬 Perguntar sobre a cidade')
+    expect(html).toContain(`${ic('conversa')} Perguntar sobre a cidade`)
     expect(html).toContain('<b>Ofício</b> dono do café')
     expect(html).toContain('data-npc-suggest="فين القهوة؟"')
     expect(html).toContain('<span lang="arz" dir="rtl">')

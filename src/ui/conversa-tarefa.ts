@@ -12,6 +12,7 @@ import type {
 import type { Fala } from '../core/conversa/tipos.ts'
 import type { VocabStore } from '../core/vocab.ts'
 import { rotuloDir, rtlAttr } from './direcao-texto.ts'
+import { ic } from './icones.ts'
 import { esc } from './vocab.ts'
 
 export interface CamadasTarefa {
@@ -125,7 +126,7 @@ export function renderFaseMentorHtml(o: {
     const destaque = exp.papel === rotaAtiva ? ' cl-tarefa-expr-destaque' : ''
     return `<li class="cl-tarefa-expr${destaque}" data-papel="${esc(exp.papel)}">
       ${podeOuvir
-        ? `<button type="button" class="cl-tarefa-audio alvo-toque" data-tarefa-ouvir="${i}" aria-label="Ouvir expressão">🔊</button>`
+        ? `<button type="button" class="cl-tarefa-audio alvo-toque" data-tarefa-ouvir="${i}" aria-label="Ouvir expressão">${ic('som')}</button>`
         : ''}
       <div class="cl-tarefa-expr-txt">
         <span class="cl-tarefa-tag">${esc(ROTULO_PAPEL_EXPR[exp.papel])}</span>
@@ -144,7 +145,7 @@ export function renderFaseMentorHtml(o: {
           ? `<span class="cl-tarefa-oculto">Frase oculta — tente lembrar: ${esc(rota.fala.pt)}</span>`
           : renderFalaSimples(rota.fala, t.lang, camadas)}</p>
         <div class="cl-tarefa-acoes">
-          ${audioRota && idxRota >= 0 ? `<button type="button" class="cl-tarefa-sec alvo-toque" data-tarefa-ouvir="${idxRota}">🔊 Ouvir modelo</button>` : ''}
+          ${audioRota && idxRota >= 0 ? `<button type="button" class="cl-tarefa-sec alvo-toque" data-tarefa-ouvir="${idxRota}">${ic('som')} Ouvir modelo</button>` : ''}
           <button type="button" class="cl-tarefa-sec alvo-toque" data-tarefa-acao="ensaio-ocultar">${ocultarEnsaio ? 'Mostrar frase' : 'Testar de memória'}</button>
           <button type="button" class="cl-tarefa-primario alvo-toque" data-tarefa-acao="confirmar-ensaio">✓ Concluir ensaio</button>
         </div>
@@ -164,7 +165,7 @@ export function renderFaseMentorHtml(o: {
     ${blocoEnsaio}
     <ul class="cl-tarefa-lista">${listaExpr}</ul>
     <div class="cl-tarefa-acoes">
-      <button type="button" class="cl-tarefa-sec alvo-toque" data-tarefa-acao="ensaiar" aria-pressed="${ensaiando}">🎤 ${ensaiando ? 'Fechar ensaio' : 'Ensaiar'}</button>
+      <button type="button" class="cl-tarefa-sec alvo-toque" data-tarefa-acao="ensaiar" aria-pressed="${ensaiando}">${ic('mic')} ${ensaiando ? 'Fechar ensaio' : 'Ensaiar'}</button>
       <button type="button" class="cl-tarefa-primario alvo-toque" data-tarefa-acao="avancar-fazer">Pronto · fazer de verdade</button>
       ${podeTrocarNpc ? `<button type="button" class="cl-tarefa-sec alvo-toque" data-tarefa-acao="ir-npc" data-npc="${esc(t.obstaculoNpc)}">Ir falar com ${esc(obstaculoNome)}</button>` : ''}
     </div>
@@ -192,7 +193,7 @@ export function renderAparteProfessorHtml(
       : ''
     return `<p class="cl-ensino">${corpoFala}${nota ? `<small class="cl-ensino-nota"${attrNota}>${esc(nota)}</small>` : ''}</p>`
   }).join('')
-  return `<aside class="cl-ensino-grupo" aria-label="Aparte do professor"><span class="cl-ensino-titulo">📘 Aparte do professor</span>${itens}</aside>`
+  return `<aside class="cl-ensino-grupo" aria-label="Aparte do professor"><span class="cl-ensino-titulo">${ic('livro')} Aparte do professor</span>${itens}</aside>`
 }
 
 /** Fase 3 (Fazer de verdade): lembrete discreto do objetivo + variação opcional + gesto "Apontar" + etapa do troco. */
@@ -248,7 +249,7 @@ export function renderFaseFazerHtml(o: {
     ${dica ? `<p class="cl-tarefa-dica" role="status">${esc(dica)}</p>` : ''}
     <div class="cl-tarefa-acoes">
       ${etapa === 'pedido'
-        ? `<button type="button" class="cl-tarefa-apontar alvo-toque" data-tarefa-acao="apontar" aria-pressed="${apontou}">👆 Apontar${apontou ? ' (ativo)' : ''}</button>
+        ? `<button type="button" class="cl-tarefa-apontar alvo-toque" data-tarefa-acao="apontar" aria-pressed="${apontou}">${ic('pino')} Apontar${apontou ? ' (ativo)' : ''}</button>
            ${apontou && minima ? `<button type="button" class="cl-tarefa-primario alvo-toque" data-tarefa-acao="usar-minima">${esc(minima.fala.orig)} <small>(${esc(minima.fala.pt)})</small></button>` : ''}`
         : `<button type="button" class="cl-tarefa-sec alvo-toque" data-tarefa-acao="aceitar-troco">Aceitar o troco e sair</button>`}
     </div>
@@ -338,10 +339,10 @@ export function renderFaseFechamentoHtml(o: {
           : '<p class="cl-tarefa-sub">Você usou todas as expressões da tarefa!</p>'}
       </div>
     </div>
-    <p class="cl-tarefa-caderno-ok">📒 ${f.gravadoNoCaderno ? `Gravado no Caderno (${totalGravadas} expressões no seu vocabulário).` : 'Pronto para o Caderno.'}</p>
+    <p class="cl-tarefa-caderno-ok">${ic('caderno')} ${f.gravadoNoCaderno ? `Gravado no Caderno (${totalGravadas} expressões no seu vocabulário).` : 'Pronto para o Caderno.'}</p>
     ${reencontroNomes?.length ? `<p class="cl-tarefa-sub">Fase 5 · Reencontro: estas expressões voltam nas próximas 3 missões com ${esc(reencontroNomes.join(', '))}.</p>` : ''}
     <div class="cl-tarefa-acoes">
-      <button type="button" class="cl-tarefa-primario alvo-toque" data-tarefa-acao="abrir-caderno">📒 Ver no Caderno</button>
+      <button type="button" class="cl-tarefa-primario alvo-toque" data-tarefa-acao="abrir-caderno">${ic('caderno')} Ver no Caderno</button>
     </div>
   </div>`
 }
@@ -417,8 +418,8 @@ export function renderTarefasPracaHtml(o: {
       <p><b>${esc(t.nivel)} · ${esc(t.lugar || t.id)}</b> — ${esc(status)}</p>
       <p>${esc(t.objetivoObservavel)}</p>
       <div class="missao-tarefa-acoes">
-        <button type="button" class="alvo-toque" data-tarefa-praca-abrir="${esc(t.id)}" data-npc="${esc(npcAlvo)}">💬 Abrir tarefa (${esc(o.nomeNpc(npcAlvo))})</button>
-        <button type="button" class="alvo-toque" data-tarefa-praca-ir="${esc(npcAlvo)}">🧭 Ir até ${esc(o.nomeNpc(npcAlvo))}</button>
+        <button type="button" class="alvo-toque" data-tarefa-praca-abrir="${esc(t.id)}" data-npc="${esc(npcAlvo)}">${ic('conversa')} Abrir tarefa (${esc(o.nomeNpc(npcAlvo))})</button>
+        <button type="button" class="alvo-toque" data-tarefa-praca-ir="${esc(npcAlvo)}">${ic('bussola')} Ir até ${esc(o.nomeNpc(npcAlvo))}</button>
       </div>
     </div>`
   }).join('')

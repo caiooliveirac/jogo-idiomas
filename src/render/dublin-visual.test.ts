@@ -1,26 +1,30 @@
-// Auditoria visual, geométrica e de orçamento de Dublin sem navegador (missão #674, t2):
-// kit procedural irlandês/georgiano, contagem real de triângulos (<= 10.000/marco), LOD,
-// Connolly Station distinta das 5 estações existentes, textura de chão <= 1024 px com sha256,
-// horizonte/ambiente próprios, createView + dispose() limpo e zero 404 de modelos.
+// Auditoria visual, geométrica, de integração de GLBs e orçamento mobile de Dublin sem navegador (#674 / #802 · t2):
+// kit procedural irlandês/georgiano (fallback explícito dos 8 marcos + casario + Connolly Station),
+// contagem real de triângulos (<= 10.000/marco), LOD, textura de chão <= 1024 px com sha256,
+// manifesto mobile `public/perfis-assets.json` (<= 1024 px), rastreabilidade SHA256 em CREDITOS.md,
+// montagem simulada (loader mockado) via `createView`/`montarEstacoes` ocultando cascas procedurais preservando apoio/lanternas
+// e `dispose()` limpo.
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 import { cairoMapa } from '../content/cairo-mapa.ts'
+import { dublin } from '../content/dublin.ts'
+import { elencoDublin } from '../content/dublin-elenco.ts'
 import { dublinInteriors } from '../content/dublin-interiores.ts'
-import { dublinMapa, ESTACAO_VISUAL_DUBLIN, PAVILHAO_DUBLIN } from '../content/dublin-mapa.ts'
+import { dublinMapa, ESTACAO_VISUAL_DUBLIN, MARCOS_DUBLIN, PAVILHAO_DUBLIN } from '../content/dublin-mapa.ts'
 import { ESTACOES_VISUAIS } from '../content/estacoes.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { kyotoMapa } from '../content/kyoto-mapa.ts'
 import { FIGURANTES_DUBLIN } from '../content/multidao-dublin.ts'
 import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { xianMapa } from '../content/xian-mapa.ts'
+import { casasComuns } from '../core/casario.ts'
 import { buildingSolids } from '../core/entrada.ts'
 import { escala, wallHeight } from '../core/escala.ts'
 import { PAVILHOES } from '../core/estacoes.ts'
 import { newGame } from '../core/game.ts'
-import type { Box } from '../core/map.ts'
-import type { CityContent } from '../core/types.ts'
+import type { Box, MapData } from '../core/map.ts'
 import { AMBIENTE_PADRAO } from './ambiente.ts'
 import { montarEstacao } from './estacao.ts'
 import { anguloDeAzimute, montarHorizonte, perfilCrista } from './horizonte.ts'
@@ -37,11 +41,20 @@ import {
   torreDublin,
 } from './irlanda.ts'
 import { createView } from './scene.ts'
+// @ts-expect-error script .mjs sem declaração .d.ts
+import { inspecionarGeometriaGlbArquivo } from '../../scripts/assets-mobile.mjs'
 
 const MAX_TRIS_MARCO = 10_000
 const IDS_EXISTENTES = ['freiburg', 'strasbourg', 'kyoto', 'cairo', 'xian'] as const
 
-const regs = vi.hoisted(() => ({ lampioes: 0, disposeAmbiente: 0 }))
+const regs = vi.hoisted(() => ({
+  lampioes: 0,
+  disposeAmbiente: 0,
+  scene: null as THREE.Scene | null,
+  marcosPedidos: [] as { nome: string; x: number; z: number; w: number; d: number; giro?: number }[],
+  casasPedidas: [] as { modelo: string; x: number; z: number; frente: string }[],
+  falharMarcos: new Set<string>(),
+}))
 
 vi.mock('three', async importOriginal => {
   const three = await importOriginal<typeof THREE>()
@@ -55,7 +68,7 @@ vi.mock('three', async importOriginal => {
       setPixelRatio() {}
       setSize() {}
       getPixelRatio() { return 1 }
-      render(scene: THREE.Scene) { scene.updateMatrixWorld(true) }
+      render(scene: THREE.Scene) { scene.updateMatrixWorld(true); regs.scene = scene }
       dispose() {}
     },
   }
@@ -85,8 +98,26 @@ vi.mock('./modelo.ts', async () => {
   return {
     ator: async () => null,
     objeto: async () => null,
-    marco: async () => { const g = new three.Group(); g.add(new three.Mesh()); return g },
-    casaNaVaga: async () => null,
+    marco: async (nome: string, x: number, z: number, w: number, d: number, giro?: number) => {
+      regs.marcosPedidos.push({ nome, x, z, w, d, giro })
+      if (regs.falharMarcos.has(nome)) return null
+      const g = new three.Group()
+      const m = new three.Mesh(new three.BoxGeometry(1, 1, 1), new three.MeshStandardMaterial())
+      m.name = `malha-glb:${nome}`
+      g.add(m)
+      g.position.set(x, 0, z)
+      return g
+    },
+    casaNaVaga: async (v: { modelo: string; x: number; z: number; frente: string }) => {
+      regs.casasPedidas.push({ modelo: v.modelo, x: v.x, z: v.z, frente: v.frente })
+      if (regs.falharMarcos.has(v.modelo)) return null
+      const g = new three.Group()
+      const m = new three.Mesh(new three.BoxGeometry(1, 1, 1), new three.MeshStandardMaterial())
+      m.name = `malha-casario:${v.modelo}`
+      g.add(m)
+      g.position.set(v.x, 0, v.z)
+      return g
+    },
     ajustarMateriais() {},
     usarPreparoGpu() {},
     usarRecorte() {},
@@ -97,6 +128,10 @@ afterEach(() => {
   vi.unstubAllGlobals()
   regs.lampioes = 0
   regs.disposeAmbiente = 0
+  regs.scene = null
+  regs.marcosPedidos = []
+  regs.casasPedidas = []
+  regs.falharMarcos.clear()
 })
 
 function caixaDe(o: THREE.Object3D) {
@@ -186,12 +221,13 @@ describe('kit modular procedural irlandês/georgiano (src/render/irlanda.ts)', (
     expect(contarTriangulos(g)).toBeLessThanOrEqual(MAX_TRIS_MARCO)
   })
 
-  it('ponteDublin (Ha\'penny Bridge): arco branco, 3 lampiões acima da cabeça e tabuleiro livre', () => {
-    const ponte = dublinMapa.boxes.find(b => b.kind === 'ponte-dublin')!
+  it('ponteDublin (Ha\'penny Bridge e Samuel Beckett Bridge): silhuetas próprias, apoio preservado com GLB e <= 10.000 tris', () => {
+    const hapenny = dublinMapa.boxes.find(b => b.name === "Ha'penny Bridge")!
     const g = new THREE.Group()
-    ponteDublin(ponte, g)
+    ponteDublin(hapenny, g)
     expect(contarNome(g, 'entrance-lantern')).toBe(3)
     expect(contarNome(g, 'arco-lampiao-ponte')).toBe(3)
+    expect(g.getObjectByName('agua-sob-ponte')?.userData?.preservarComModelo).toBe(true)
     expect(temLod(g)).toBe(true)
     const bb = caixaDe(g)
     expect(bb.min.y).toBeGreaterThanOrEqual(-1e-4)
@@ -201,9 +237,22 @@ describe('kit modular procedural irlandês/georgiano (src/render/irlanda.ts)', (
       if (o.name === 'arco-lampiao-ponte') expect(caixaDe(o).min.y).toBeGreaterThanOrEqual(3.1)
     })
     expect(contarTriangulos(g)).toBeLessThanOrEqual(MAX_TRIS_MARCO)
+
+    const beckett = dublinMapa.boxes.find(b => b.name === 'Samuel Beckett Bridge')!
+    const gb = new THREE.Group()
+    ponteDublin(beckett, gb)
+    expect(nomesDe(gb).has('harpa-samuel-beckett')).toBe(true)
+    expect(nomesDe(gb).has('estais-samuel-beckett')).toBe(true)
+    expect(gb.getObjectByName('agua-sob-ponte')?.userData?.preservarComModelo).toBe(true)
+    expect(contarNome(gb, 'entrance-lantern')).toBe(2)
+    expect(temLod(gb)).toBe(true)
+    const bbBeckett = caixaDe(gb)
+    expect(bbBeckett.min.y).toBeGreaterThanOrEqual(-1e-4)
+    expect(bbBeckett.max.y).toBeGreaterThan(10)
+    expect(contarTriangulos(gb)).toBeLessThanOrEqual(MAX_TRIS_MARCO)
   })
 
-  it('porticoDublin, torreDublin (Record Tower + Christ Church) e galeriaDublin respeitam escala, LOD e <= 10.000 triângulos', () => {
+  it('porticoDublin, torreDublin (Record Tower + Christ Church + Guinness Storehouse) e galeriaDublin respeitam escala, LOD e <= 10.000 triângulos', () => {
     const medidos: Record<string, number> = {}
     const builders: Record<string, (b: Box, g: THREE.Group) => void> = {
       georgiana: casaGeorgiana,
@@ -227,7 +276,7 @@ describe('kit modular procedural irlandês/georgiano (src/render/irlanda.ts)', (
       expect(temLod(g), `${chave} sem LOD`).toBe(true)
     }
 
-    // Verificações específicas de silhueta dos 3 marcos restantes
+    // Verificações específicas de silhueta dos marcos monumentais
     const trinity = dublinMapa.boxes.find(b => b.kind === 'portico-dublin')!
     const gTrinity = new THREE.Group(); adicionarParedesBase(trinity, gTrinity); porticoDublin(trinity, gTrinity)
     expect(nomesDe(gTrinity).has('frontao-trinity')).toBe(true)
@@ -245,6 +294,14 @@ describe('kit modular procedural irlandês/georgiano (src/render/irlanda.ts)', (
     expect(nomesDe(gCatedral).has('rosacea-catedral')).toBe(true)
     expect(contarNome(gCatedral, 'pinaculo-catedral')).toBe(4)
 
+    const guinness = dublinMapa.boxes.find(b => b.name === 'Guinness Storehouse')!
+    const gGuinness = new THREE.Group(); adicionarParedesBase(guinness, gGuinness); torreDublin(guinness, gGuinness)
+    expect(nomesDe(gGuinness).has('guinness-storehouse')).toBe(true)
+    expect(nomesDe(gGuinness).has('gravity-bar-guinness')).toBe(true)
+    expect(nomesDe(gGuinness).has('placa-guinness')).toBe(true)
+    expect(contarNome(gGuinness, 'entrance-lantern')).toBe(2)
+    expect(caixaDe(gGuinness).max.y).toBeGreaterThan(wallHeight(guinness) + 2)
+
     const arcade = dublinMapa.boxes.find(b => b.kind === 'galeria-dublin')!
     const gArcade = new THREE.Group(); adicionarParedesBase(arcade, gArcade); galeriaDublin(arcade, gArcade)
     expect(nomesDe(gArcade).has('arco-envidracado-galeria')).toBe(true)
@@ -252,7 +309,7 @@ describe('kit modular procedural irlandês/georgiano (src/render/irlanda.ts)', (
     expect(caixaDe(gArcade.getObjectByName('abobada-vidro-galeria')!).max.y).toBeGreaterThan(wallHeight(arcade) + 1)
     expect(contarNome(gArcade, 'entrance-lantern')).toBe(2)
 
-    expect(Object.keys(medidos).length).toBeGreaterThanOrEqual(20)
+    expect(Object.keys(medidos).length).toBeGreaterThanOrEqual(22)
   })
 })
 
@@ -399,63 +456,230 @@ describe('ambiente, textura de chão, horizonte, createView/dispose e zero 404 d
     hz.dispose()
   })
 
-  it('zero 404: todos os modelos .glb referenciados por mapa, interiores, multidão e estação existem em disco', () => {
-    const modelos = new Set<string>()
-    for (const b of dublinMapa.boxes) if (b.modelo) modelos.add(b.modelo.nome)
-    for (const p of dublinMapa.props) if (p.modelo) modelos.add(p.modelo.nome)
-    for (const e of dublinMapa.enfeites ?? []) modelos.add(e.nome)
-    for (const k of dublinMapa.kitCasas ?? []) modelos.add(k)
-    for (const intr of dublinInteriors) {
-      for (const f of intr.fixtures) if (f.modelo) modelos.add(f.modelo)
-      for (const n of intr.npcs) if (n.modelo) modelos.add(n.modelo)
+  it('rastreabilidade, zero 404, SHA256 em CREDITOS.md e manifesto mobile (<= 1024 px) para todos os ativos de Dublin', () => {
+    const creditos = readFileSync('public/modelos/CREDITOS.md', 'utf8')
+    expect(existsSync('public/perfis-assets.json'), 'rode npm run assets:mobile / --indice').toBe(true)
+    const perfis = JSON.parse(readFileSync('public/perfis-assets.json', 'utf8')) as {
+      limiteTexturaMobilePx: number
+      ativos: { tipo: string; chave: string; maxPxOriginal: number; maxPxMobile: number; temVarianteMobile: boolean }[]
     }
-    for (const f of FIGURANTES_DUBLIN) modelos.add(f.modelo)
-    if (ESTACAO_VISUAL_DUBLIN.modelo) modelos.add(ESTACAO_VISUAL_DUBLIN.modelo)
+    expect(perfis.limiteTexturaMobilePx).toBeLessThanOrEqual(1024)
+    const porChave = new Map(perfis.ativos.map(a => [`${a.tipo}:${a.chave}`, a]))
 
-    expect(modelos.size).toBeGreaterThanOrEqual(3)
-    for (const nome of modelos) {
+    // Chão de Dublin no manifesto mobile <= 1024 px sem ampliação nem duplicação
+    const chaoEntry = porChave.get(`textura:${dublinMapa.ambiente!.chao!}`)
+    expect(chaoEntry, 'chao_dublin.jpg ausente em perfis-assets.json').toBeDefined()
+    expect(chaoEntry!.maxPxMobile).toBeLessThanOrEqual(1024)
+    expect(chaoEntry!.temVarianteMobile).toBe(false)
+
+    // Todos os modelos referenciados por mapa, interiores, multidão, elenco e estação existem e respeitam mobile <= 1024 px
+    const todosModelos = new Set<string>()
+    const arquitetonicos = new Set<string>()
+    for (const b of dublinMapa.boxes) if (b.modelo) { todosModelos.add(b.modelo.nome); arquitetonicos.add(b.modelo.nome) }
+    for (const p of dublinMapa.props) if (p.modelo) { todosModelos.add(p.modelo.nome); arquitetonicos.add(p.modelo.nome) }
+    for (const e of dublinMapa.enfeites ?? []) { todosModelos.add(e.nome); arquitetonicos.add(e.nome) }
+    for (const k of dublinMapa.kitCasas ?? []) { todosModelos.add(k); arquitetonicos.add(k) }
+    for (const intr of dublinInteriors) {
+      for (const f of intr.fixtures) if (f.modelo) todosModelos.add(f.modelo)
+      for (const n of intr.npcs) if (n.modelo) todosModelos.add(n.modelo)
+    }
+    for (const f of FIGURANTES_DUBLIN) todosModelos.add(f.modelo)
+    for (const n of dublin.npcs) if (n.modelo) todosModelos.add(n.modelo)
+    for (const papel of Object.values(elencoDublin)) {
+      todosModelos.add(papel.modelo)
+      for (const c of papel.clipes) todosModelos.add(c)
+    }
+    if (ESTACAO_VISUAL_DUBLIN.modelo) {
+      todosModelos.add(ESTACAO_VISUAL_DUBLIN.modelo)
+      arquitetonicos.add(ESTACAO_VISUAL_DUBLIN.modelo)
+    }
+
+    expect(todosModelos.size).toBeGreaterThanOrEqual(12)
+    for (const nome of todosModelos) {
       const arq = `public/modelos/${nome}.glb`
       expect(existsSync(arq), `modelo ausente (404): ${arq}`).toBe(true)
+      expect(creditos, `${nome}.glb ausente em public/modelos/CREDITOS.md`).toContain(`${nome}.glb`)
+      const entry = porChave.get(`modelo:${nome}`)
+      expect(entry, `${nome}.glb ausente em public/perfis-assets.json`).toBeDefined()
+      expect(entry!.maxPxMobile, `${nome}.glb excede 1024 px no perfil mobile`).toBeLessThanOrEqual(1024)
+      if (!nome.startsWith('anim/')) {
+        const geo = inspecionarGeometriaGlbArquivo(arq) as { triangulos: number; drawCalls: number; bytes: number }
+        expect(geo.triangulos, `${nome}.glb sem triângulos`).toBeGreaterThan(0)
+        expect(geo.drawCalls, `${nome}.glb sem draw calls`).toBeGreaterThan(0)
+        expect(geo.bytes, `${nome}.glb vazio`).toBeGreaterThan(0)
+      }
+    }
+
+    // Honestidade entre disco e mapa: nenhum GLB dublin-*.glb entregue pode ficar órfão, nem modelo fantasma declarado
+    const glbsDublinEmDisco = readdirSync('public/modelos')
+      .filter(f => f.startsWith('dublin-') && f.endsWith('.glb'))
+      .map(f => f.replace(/\.glb$/, ''))
+    for (const m of MARCOS_DUBLIN) {
+      const existe = existsSync(`public/modelos/${m.modeloEsperado}.glb`)
+      expect(m.modeloAtivo, `marco ${m.id}: slug canônico declarado ⇔ arquivo em disco`).toBe(existe ? m.modeloEsperado : null)
+    }
+    for (const nome of glbsDublinEmDisco) {
+      expect(arquitetonicos.has(nome), `GLB Dublin órfão: ${nome}`).toBe(true)
+    }
+    for (const nome of arquitetonicos) {
+      const arq = `public/modelos/${nome}.glb`
+      expect(existsSync(arq), `GLB arquitetônico ausente: ${arq}`).toBe(true)
+      const sha = createHash('sha256').update(readFileSync(arq)).digest('hex')
+      const linha = creditos.split('\n').find(l => l.startsWith(`| ${nome}.glb |`))
+      expect(linha, `${nome}.glb sem linha própria e sha256 ${sha}`).toContain(sha)
+      const geo = inspecionarGeometriaGlbArquivo(arq) as { triangulos: number; drawCalls: number; maxPx: number }
+      expect(geo.triangulos, `${nome}.glb sem triângulos`).toBeGreaterThan(0)
+      expect(geo.drawCalls, `${nome}.glb sem draw calls`).toBeGreaterThan(0)
+      if (nome.startsWith('dublin-')) expect(geo.maxPx, `${nome}.glb sem textura embutida`).toBeGreaterThan(0)
+      expect(geo.triangulos, `${nome}.glb acima de 10.000 triângulos`).toBeLessThanOrEqual(MAX_TRIS_MARCO)
+      const entry = porChave.get(`modelo:${nome}`)
+      expect(entry, `${nome}.glb ausente no manifesto mobile`).toBeDefined()
+      expect(entry!.maxPxMobile, `${nome}.glb textura mobile > 1024 px`).toBeLessThanOrEqual(1024)
     }
   })
 
-  it('createView monta dublinMapa com todos os prédios irlandeses e faz dispose() limpo sem erro', () => {
+  it('createView com loader simulado monta dublinMapa, solicita apenas GLBs declarados e descarta a cena', async () => {
     const ctx = new Proxy({}, { get: () => () => {} })
     vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
     vi.stubGlobal('window', { devicePixelRatio: 1, innerWidth: 1280, innerHeight: 720 })
     const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
-    const cidadeMinima: CityContent = {
-      id: 'dublin',
-      name: 'Dublin',
-      lang: 'en',
-      speakers: {},
-      npcs: [],
-      spots: [],
-      intro: 'Dublin',
-      dialog: { A1: {}, A2: {}, B1: {} },
-      barks: {
-        A1: { wie_bitte: { who: 'ciaran', de: 'Sorry?', pt: 'Como?' } },
-        A2: { wie_bitte: { who: 'ciaran', de: 'Sorry?', pt: 'Como?' } },
-        B1: { wie_bitte: { who: 'ciaran', de: 'Sorry?', pt: 'Como?' } },
-      },
-      tuning: {
-        A1: { marker: true, gloss: 'sempre' },
-        A2: { marker: true, gloss: 'toque' },
-        B1: { marker: false, gloss: 'ajuda' },
-      },
-      lexicon: [],
-      helpers: { repeat: 'Again, please?', slow: 'Slower, please?' },
-    }
-    const view = createView(canvas, dublinMapa, cidadeMinima, [], { aguardarCriticos: false })
-    const g = newGame(cidadeMinima, dublinMapa, 'A1', { now: 1000 })
+    const view = createView(canvas, dublinMapa, dublin, [], { ondas: false, aguardarCriticos: false })
+    await view.ready
+    const g = newGame(dublin, dublinMapa, 'A1', { now: 1000 })
     view.resize()
+    await view.prepararPrimeiroQuadro(g)
     view.draw(g, 1 / 30)
-    // Lanternas de pub (2), ponte (3), galeria (2) e entradas de interior (3) registradas para o relógio noturno
-    expect(regs.lampioes).toBeGreaterThanOrEqual(7)
+
+    const streetRoot = regs.scene!.getObjectByName('street-root')!
+    expect(streetRoot).toBeTruthy()
+    // Todos os GLBs arquitetônicos declarados em dublinMapa/ESTACAO_VISUAL_DUBLIN foram solicitados e montados
+    for (const b of dublinMapa.boxes) {
+      if (!b.modelo) continue
+      expect(regs.marcosPedidos.some(p => p.nome === b.modelo!.nome), b.modelo.nome).toBe(true)
+      expect(streetRoot.getObjectByName(`marco-modelo:${b.modelo.nome}`), b.modelo.nome).toBeTruthy()
+    }
+    if (ESTACAO_VISUAL_DUBLIN.modelo) {
+      expect(regs.marcosPedidos.some(p => p.nome === ESTACAO_VISUAL_DUBLIN.modelo)).toBe(true)
+      expect(streetRoot.getObjectByName('estacao-modelo:dublin')).toBeTruthy()
+      expect(streetRoot.getObjectByName('estacao:dublin')?.getObjectByName('estacao-casca')?.visible).toBe(false)
+    }
+    // Lanternas: pub (2), Ha'penny (3), Samuel Beckett (2), Guinness (2), galeria (2), entradas de interior (3) e Connolly (2)
+    expect(regs.lampioes).toBeGreaterThanOrEqual(11)
     expect(Number.isFinite(view.frente().x)).toBe(true)
     expect(Number.isFinite(view.frente().z)).toBe(true)
     expect(() => view.dispose()).not.toThrow()
     expect(regs.disposeAmbiente).toBe(1)
+  })
+
+  it('SIMULAÇÃO (sem GLBs reais): 8 marcos + kitCasas ocultam cascas e preservam água, lanternas e fallback', async () => {
+    const ctx = new Proxy({}, { get: () => () => {} })
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => ctx }) })
+    vi.stubGlobal('window', { devicePixelRatio: 1, innerWidth: 1280, innerHeight: 720 })
+    const canvas = { clientWidth: 1280, clientHeight: 720 } as HTMLCanvasElement
+
+    const porNome = new Map(MARCOS_DUBLIN.filter(m => m.origem === 'box').map(m => [m.nome, m.modeloEsperado]))
+    const mapaSimulado: MapData = {
+      ...dublinMapa,
+      kitCasas: ['dublin-casa1', 'dublin-casa2'],
+      boxes: dublinMapa.boxes.map(box => (box.name && porNome.has(box.name)
+        ? { ...box, modelo: { nome: porNome.get(box.name)!, giro: 0 } }
+        : box)),
+    }
+
+    expect(porNome.size).toBe(7)
+    expect(mapaSimulado.boxes.filter(b => b.modelo && porNome.has(b.name ?? ''))).toHaveLength(7)
+    const modeloEstAnterior = ESTACAO_VISUAL_DUBLIN.modelo
+    const frenteEstAnterior = ESTACAO_VISUAL_DUBLIN.frenteModelo
+    try {
+      ESTACAO_VISUAL_DUBLIN.modelo = 'dublin-estacao'
+      ESTACAO_VISUAL_DUBLIN.frenteModelo = '+x'
+
+      const view = createView(canvas, mapaSimulado, dublin, [], { ondas: false, aguardarCriticos: false })
+      await view.ready
+      const g = newGame(dublin, mapaSimulado, 'A1', { now: 1000 })
+      view.draw(g, 1 / 30)
+
+      const streetRoot = regs.scene!.getObjectByName('street-root')!
+      // 1) Os 7 grupos sintéticos retornados pelo mock de marco ocultam a casca procedural.
+      for (const [nomeBox, slugGlb] of porNome.entries()) {
+        expect(regs.marcosPedidos.some(p => p.nome === slugGlb), `pedido ${slugGlb}`).toBe(true)
+        expect(streetRoot.getObjectByName(`marco-modelo:${slugGlb}`), `montado ${slugGlb}`).toBeTruthy()
+        const casca = streetRoot.getObjectByName(`casca:${nomeBox}`)!
+        expect(casca, `casca:${nomeBox}`).toBeTruthy()
+        let visiveisCasca = 0
+        let preservadosVisiveis = 0
+        casca.traverse(o => {
+          if (o === casca || (o as THREE.Group).isGroup) return
+          let preservado = false
+          let cur: THREE.Object3D | null = o
+          while (cur && cur !== casca) {
+            if (cur.userData?.preservarComModelo === true) { preservado = true; break }
+            cur = cur.parent
+          }
+          if (preservado) {
+            if (o.visible) preservadosVisiveis++
+          } else if (o.visible) {
+            visiveisCasca++
+          }
+        })
+        expect(visiveisCasca, `casca procedural ainda visível em ${nomeBox}`).toBe(0)
+        if (nomeBox === "Ha'penny Bridge" || nomeBox === 'Samuel Beckett Bridge') {
+          expect(casca.getObjectByName('agua-sob-ponte')?.visible, `água sob ${nomeBox}`).toBe(true)
+          expect(preservadosVisiveis, `lanternas + água preservadas em ${nomeBox}`).toBeGreaterThan(1)
+        }
+        if (nomeBox === 'The Liffey Lantern' || nomeBox === 'Guinness Storehouse') {
+          expect(preservadosVisiveis, `lanternas preservadas em ${nomeBox}`).toBeGreaterThan(0)
+        }
+      }
+
+      // 2) Connolly Station: GLB montado com giro calibrado (+x → +z = -π/2), casca oculta, kit/letreiro/lanternas visíveis
+      const pedEst = regs.marcosPedidos.find(p => p.nome === 'dublin-estacao')
+      expect(pedEst).toBeDefined()
+      expect(pedEst!.giro).toBeCloseTo(-Math.PI / 2, 6)
+      expect(streetRoot.getObjectByName('estacao-modelo:dublin')).toBeTruthy()
+      const estGrupo = streetRoot.getObjectByName('estacao:dublin')!
+      expect(estGrupo.getObjectByName('estacao-casca')!.visible).toBe(false)
+      expect(estGrupo.getObjectByName('estacao-kit')!.visible).toBe(true)
+      expect(estGrupo.getObjectByName('placa-estacao')!.visible).toBe(true)
+
+      // 3) Casario georgiano (`kitCasas`): todas as caixas georgianas sem nome receberam modelos e ocultaram a casca procedural
+      const comuns = casasComuns(mapaSimulado)
+      expect(regs.casasPedidas.length).toBeGreaterThanOrEqual(comuns.length)
+      for (const c of comuns) {
+        const cascaCasa = streetRoot.getObjectByName(`casca:${c.kind}@${c.x},${c.z}`)!
+        expect(cascaCasa).toBeTruthy()
+        let visiveis = 0
+        cascaCasa.traverse(o => { if (o !== cascaCasa && !(o as THREE.Group).isGroup && o.visible) visiveis++ })
+        expect(visiveis, `casca georgiana ainda visível em (${c.x},${c.z})`).toBe(0)
+      }
+      const amostra = streetRoot.getObjectByName('malha-glb:dublin-hapenny-bridge') as THREE.Mesh
+      const descartarGeo = vi.spyOn(amostra.geometry, 'dispose')
+      const descartarMat = vi.spyOn(amostra.material as THREE.Material, 'dispose')
+      expect(() => view.dispose()).not.toThrow()
+      expect(streetRoot.children).toHaveLength(0)
+      expect(descartarGeo).toHaveBeenCalledTimes(1)
+      expect(descartarMat).toHaveBeenCalledTimes(1)
+      view.dispose()
+      expect(descartarGeo).toHaveBeenCalledTimes(1)
+
+      // 4) Fallback explícito: se um GLB falhar/retornar null, a casca procedural permanece visível (sem buraco na cena)
+      regs.marcosPedidos = []
+      regs.casasPedidas = []
+      regs.falharMarcos.add('dublin-hapenny-bridge')
+      regs.falharMarcos.add('dublin-estacao')
+      const viewFallback = createView(canvas, mapaSimulado, dublin, [], { ondas: false, aguardarCriticos: false })
+      await viewFallback.ready
+      viewFallback.draw(g, 1 / 30)
+      const rootFb = regs.scene!.getObjectByName('street-root')!
+      expect(rootFb.getObjectByName('marco-modelo:dublin-hapenny-bridge')).toBeFalsy()
+      expect(rootFb.getObjectByName("casca:Ha'penny Bridge")?.getObjectByName('ponte-dublin-estrutura')?.visible).toBe(true)
+      expect(rootFb.getObjectByName('estacao-modelo:dublin')).toBeFalsy()
+      expect(rootFb.getObjectByName('estacao:dublin')?.getObjectByName('estacao-casca')?.visible).toBe(true)
+      expect(() => viewFallback.dispose()).not.toThrow()
+    } finally {
+      ESTACAO_VISUAL_DUBLIN.modelo = modeloEstAnterior
+      ESTACAO_VISUAL_DUBLIN.frenteModelo = frenteEstAnterior
+    }
   })
 
   it('os 3 interiores de Dublin montam pelo kit 3D (buildInteriorScene) dentro do orçamento e fazem dispose() limpo', () => {

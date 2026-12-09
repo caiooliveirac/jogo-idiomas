@@ -175,6 +175,10 @@ export interface MemoriaNpc {
 
 /** Hook opcional (T-20 / #819): pauta didática de uma conversa (função comunicativa, vocabulário, gramática e variações). Sem efeito quando ausente. */
 export interface Pauta {
+  /** Identificador opcional da pauta (compatível com `PautaAula`). */
+  id?: string
+  /** Título opcional da pauta. */
+  titulo?: string
   /** Função comunicativa trabalhada (ex.: "descrever objeto perdido", "pedir uma bebida"). */
   funcao: string
   /** Palavras-chave previstas para a situação. */
@@ -210,10 +214,12 @@ export interface Contexto {
   interrupcaoAnterior?: string
   /** Enredo com este jogador, como fato do jogo (capítulos vividos, fios abertos): o modelo cita, não inventa. */
   enredo?: string
-  /** Pauta didática opcional para a conversa (hook inerte quando ausente; compatível com #819). */
-  pauta?: Pauta
-  /** Fase atual de uma conversa guiada (hook inerte quando ausente; compatível com #819). */
-  fase?: string
+  /** Pauta didática opcional para a conversa (compatível com #819 e cena-aula T-20 / #846). */
+  pauta?: Pauta | string | { id?: string; funcao?: string; titulo?: string }
+  /** Fase atual da cena-aula ou conversa guiada (1..5 ou rótulo; ausente em conversas comuns). */
+  fase?: FaseAula
+  /** Estado detalhado da cena-aula no contexto, quando preenchido. */
+  aula?: EstadoAula
   /** Missão-tarefa comunicativa ativa neste turno (execução do obstáculo, fechamento ou reencontro agendado). */
   tarefa?: ContextoTarefa | PedidoTarefaTurno
 }
@@ -403,6 +409,12 @@ export interface PedidoTurno {
   voz?: boolean
   /** Contexto de missão-tarefa comunicativa (Fase 3 execução ou Fase 5 reencontro). */
   tarefa?: PedidoTarefaTurno
+  /** Id da pauta da cena-aula ativa (opcional; ausente = conversa livre comum). */
+  pautaId?: string
+  /** Nó/beat atual da árvore roteirizada que ancora a cena-aula. */
+  beatAtual?: string
+  /** true quando os beats da árvore desta cena-aula já foram resolvidos pelo jogo. */
+  beatResolvido?: boolean
 }
 
 export interface PedidoTarefaTurno {
@@ -490,6 +502,8 @@ export interface ResultadoTurno {
   repetido: boolean
   /** Resultado autoritativo da missão-tarefa comunicativa neste turno, quando ativa. */
   tarefa?: ResultadoTarefaTurno
+  /** Estado da cena-aula neste turno (presente somente em cena-aula com pauta). */
+  aula?: EstadoAula
 }
 
 export interface ResultadoTarefaTurno {
@@ -572,4 +586,58 @@ export interface Oportunidade {
   alternativas: Fala[]
   /** Ocasião de reencontro: onde isso volta, com outra pessoa ou em outro dia. */
   reencontro: string
+}
+
+/** Fase da cena-aula em 5 tempos (T-20 / #846). */
+export type FaseAula = 1 | 2 | 3 | 4 | 5 | 'situacao' | 'modelo' | 'tentativa' | 'variacao' | 'fechamento' | (string & {})
+
+/** Item de recapitulação da cena-aula (3–6 itens salvos no Caderno e na revisão espaçada). */
+export interface ItemCadernoAula {
+  orig: string
+  rom?: string
+  pt: string
+  nota?: string
+  /** Id opcional do item curricular associado. */
+  item?: string
+}
+
+/**
+ * Pauta didática de uma cena-aula (dado da cidade, T-20 / #846).
+ * Opcional: cidades e cenas sem pauta preservam 100% do fluxo anterior.
+ */
+export interface PautaAula {
+  id: string
+  npc: string
+  /** Nó de abertura da cena roteirizada associada (aceita `node` ou `noInicial`). */
+  node?: string
+  noInicial?: string
+  /** Lista explícita de nós/beats da árvore cobertos por esta pauta. */
+  beats?: string[]
+  /** Flag que indica conclusão da cena/pauta para este jogador. */
+  done?: string
+  concluidaQuando?: string | readonly string[]
+  /** Função comunicativa trabalhada na aula. */
+  funcao?: string
+  titulo?: string
+  /** Vocabulário previsto pela pauta (10–15 palavras). */
+  palavras?: readonly (string | { orig: string; pt: string; rom?: string })[]
+  /** Pontos de gramática trabalhados (1–2). */
+  gramatica?: readonly string[]
+  /** Variações de registro ou formas alternativas. */
+  variacoes?: readonly (string | { orig: string; pt: string; registro?: string })[]
+  /** Itens de recapitulação sugeridos para o Caderno (3–6). */
+  itensCaderno?: readonly ItemCadernoAula[]
+}
+
+/** Estado da cena-aula devolvido no turno (UI + ponte com o Caderno). */
+export interface EstadoAula {
+  pautaId: string
+  fase: FaseAula
+  numeroFase?: 1 | 2 | 3 | 4 | 5
+  rotuloFase?: string
+  beatAtual?: string
+  beatResolvido?: boolean
+  concluida?: boolean
+  recapitulacao?: string
+  itensCaderno?: ItemCadernoAula[]
 }

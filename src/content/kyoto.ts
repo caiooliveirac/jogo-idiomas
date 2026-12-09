@@ -3,6 +3,7 @@
 // Japonês sem espaço entre palavras: a régua e a resposta livre segmentam com Intl.Segmenter (core/segmentar.ts).
 // A1 traz o romaji entre «» na glosa em português; A2/B1 não (romaji é ajuda que some, roteiro/japao).
 import type { Capitulo, CityContent, Dialog, Level } from '../core/types.ts'
+import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { LICOES_KYOTO } from './kyoto-licoes/index.ts'
 import { FIO_KARA, KARA } from './kyoto-kara.ts'
 import { FIO_MATSURI, MATSURI } from './kyoto-matsuri.ts'
@@ -12,6 +13,8 @@ import { AJI, FIO_AJI } from './kyoto-aji.ts'
 import { FIO_OMIYAGE, OMIYAGE } from './kyoto-omiyage.ts'
 import { FIO_SHIGOTO, SHIGOTO } from './kyoto-shigoto.ts'
 import { FIO_GENKI, GENKI } from './kyoto-genki.ts'
+import { DESAFIOS_KYOTO } from './kyoto-desafios.ts'
+import kyotoPack from './kyoto-storylets.json' with { type: 'json' }
 
 type T = Record<Level, string>
 /** Mesmo nó nos três níveis: só o texto muda. */
@@ -136,7 +139,7 @@ const CAPITULOS_FIOS: Record<string, Capitulo[]> = {
   ],
 }
 
-export const kyoto: CityContent = {
+const base: CityContent = {
   id: 'kyoto',
   name: 'Kyoto · rua do templo',
   lang: 'ja',
@@ -164,6 +167,7 @@ export const kyoto: CityContent = {
   // os demais prefixos guardam os gatilhos de abertura e o `done` de cada morador participante após resetCityVisit.
   memoria: ['genki:', 'shigoto:', 'omiyage:', 'aji:', 'shiki:', 'michi:', 'matsuri:', 'kara:', 'haruto:', 'mei:', 'sakura:', 'yuki:', 'sora:', 'daiki:', 'kenji:', 'ren:', 'sato:', 'aoi:', 'yamada:', 'mika:', 'kyoto:'],
   fios: [FIO_KARA, FIO_MATSURI, FIO_MICHI, FIO_SHIKI, FIO_AJI, FIO_OMIYAGE, FIO_SHIGOTO, FIO_GENKI],
+  challenges: DESAFIOS_KYOTO,
   dialog: {
     A1: { ...dialogo('A1'), ...licoes('A1'), ...KARA.A1, ...MATSURI.A1, ...MICHI.A1, ...SHIKI.A1, ...AJI.A1, ...OMIYAGE.A1, ...SHIGOTO.A1, ...GENKI.A1 },
     A2: { ...dialogo('A2'), ...licoes('A2'), ...KARA.A2, ...MATSURI.A2, ...MICHI.A2, ...SHIKI.A2, ...AJI.A2, ...OMIYAGE.A2, ...SHIGOTO.A2, ...GENKI.A2 },
@@ -212,3 +216,5 @@ export const kyoto: CityContent = {
   ],
   helpers: { repeat: 'もういちど、おねがいします。', slow: 'ゆっくり、おねがいします。', bye: 'さようなら！', byePt: 'Tchau!' },
 }
+
+export const kyoto: CityContent = loadStoryletPack(base, kyotoPack as StoryletPackJson)

@@ -1,7 +1,7 @@
-// Issue #893: desafios pedagógicos com situação em Strasbourg · Place de la Cathédrale (5 → 7 de 8).
-// Valida contrato versionado (`CHALLENGE_SCHEMA`), preservação dos 5 desafios existentes,
-// honestidade de modalidade (sem escuta sem .mp3), ancoragem real nas cenas `mathis_winstub` e
-// `bastien_ecole` / `bastien_frontiere` em A1/A2/B1, currículo `fr`, `vocabAlvo` no lexicon,
+// Issues #893 e #906: desafios pedagógicos com situação em Strasbourg · Place de la Cathédrale (7 → 8 de 8).
+// Valida contrato versionado (`CHALLENGE_SCHEMA`), preservação dos 7 desafios existentes,
+// honestidade de modalidade (sem escuta sem .mp3), ancoragem real nas cenas `mathis_winstub`,
+// `bastien_ecole` / `bastien_frontiere` e `odile_pharmacie` em A1/A2/B1, currículo `fr`, `vocabAlvo` no lexicon,
 // storylets correspondentes, `QUESTS` global, `forecast`, `npcProgress`, `activeChallenge`,
 // produção própria (`sayFree` / `choose`) e preservação dos capítulos existentes dos moradores.
 import { readdirSync } from 'node:fs'
@@ -29,30 +29,33 @@ const DESAFIOS_EXISTENTES = [
   'strasbourg-henri-livro',
   'strasbourg-camille-gare',
   'strasbourg-theo-musica',
+  'strasbourg-mathis-winstub',
+  'strasbourg-bastien-frontiere',
   'strasbourg-theo-bis',
 ] as const
 
-const DESAFIOS_NOVOS = [
+const DESAFIOS_PACOTE = [
   'strasbourg-mathis-winstub',
   'strasbourg-bastien-frontiere',
+  'strasbourg-odile-pharmacie',
 ] as const
 
-const STORYLETS_NOVOS = ['mathis-winstub', 'bastien-frontiere'] as const
+const STORYLETS_PACOTE = ['mathis-winstub', 'bastien-frontiere', 'odile-pharmacie'] as const
 
 const SEG_MANHA = new Date(2026, 11, 7, 9, 0).getTime()
 
-describe('Strasbourg · Place de la Cathédrale: desafios pedagógicos com situação (5 → 7)', () => {
-  it('expõe exatamente 7 desafios (5 existentes preservados + 2 novos) e bate medir().desafios === 7', () => {
+describe('Strasbourg · Place de la Cathédrale: desafios pedagógicos com situação (7 → 8)', () => {
+  it('expõe exatamente 8 desafios (7 existentes preservados + strasbourg-odile-pharmacie) e bate medir().desafios === 8', () => {
     const ids = (strasbourg.challenges ?? []).map(c => c.id)
-    expect(ids).toHaveLength(7)
+    expect(ids).toHaveLength(8)
     for (const id of DESAFIOS_EXISTENTES) expect(ids).toContain(id)
-    for (const id of DESAFIOS_NOVOS) expect(ids).toContain(id)
-    expect(medir(strasbourgMapa, strasbourg).desafios).toBe(7)
+    expect(ids).toContain('strasbourg-odile-pharmacie')
+    expect(medir(strasbourgMapa, strasbourg).desafios).toBe(8)
   })
 
-  it('valida schema versionado, lang fr, porNivel distinto em A1/A2/B1 e zero bloqueio por nível nos 2 novos desafios', () => {
-    const novosDesafios = (strasbourg.challenges ?? []).filter(c => (DESAFIOS_NOVOS as readonly string[]).includes(c.id))
-    expect(novosDesafios).toHaveLength(2)
+  it('valida schema versionado, lang fr, porNivel distinto em A1/A2/B1 e zero bloqueio por nível nos desafios do pacote', () => {
+    const novosDesafios = (strasbourg.challenges ?? []).filter(c => (DESAFIOS_PACOTE as readonly string[]).includes(c.id))
+    expect(novosDesafios).toHaveLength(3)
 
     for (const d of novosDesafios) {
       expect(d.v).toBe(CHALLENGE_SCHEMA)
@@ -84,16 +87,16 @@ describe('Strasbourg · Place de la Cathédrale: desafios pedagógicos com situa
     }
   })
 
-  it('honestidade de modalidade: nenhum dos 2 novos desafios ou storylets declara escuta sem cobertura de .mp3', () => {
-    const novosDesafios = (strasbourg.challenges ?? []).filter(c => (DESAFIOS_NOVOS as readonly string[]).includes(c.id))
+  it('honestidade de modalidade: nenhum dos desafios ou storylets novos declara escuta sem cobertura de .mp3', () => {
+    const novosDesafios = (strasbourg.challenges ?? []).filter(c => (DESAFIOS_PACOTE as readonly string[]).includes(c.id))
     for (const d of novosDesafios) {
       expect(d.modalidade, d.id).not.toBe('escuta-identificar')
       expect(d.skill, d.id).not.toBe('escuta')
       expect(d.skillsSecundarias ?? [], d.id).not.toContain('escuta')
       expect(d.oportunidades?.escuta ?? 0, d.id).toBe(0)
     }
-    const novosStorylets = (strasbourg.storylets ?? []).filter(s => (STORYLETS_NOVOS as readonly string[]).includes(s.id))
-    expect(novosStorylets).toHaveLength(2)
+    const novosStorylets = (strasbourg.storylets ?? []).filter(s => (STORYLETS_PACOTE as readonly string[]).includes(s.id))
+    expect(novosStorylets).toHaveLength(3)
     for (const st of novosStorylets) {
       expect(st.skills ?? [], st.id).not.toContain('escuta')
     }
@@ -102,7 +105,7 @@ describe('Strasbourg · Place de la Cathédrale: desafios pedagógicos com situa
   it('ancoragem real: nós existem em A1/A2/B1 com currículo fr válido, vocabAlvo no lexicon e storylets casam challengeId/npcId', () => {
     const curriculoFrIds = new Set(CURRICULOS.fr.itens.map(i => i.id))
     const lexiconForms = new Set(strasbourg.lexicon.map(w => w.de))
-    const novosDesafios = (strasbourg.challenges ?? []).filter(c => (DESAFIOS_NOVOS as readonly string[]).includes(c.id))
+    const novosDesafios = (strasbourg.challenges ?? []).filter(c => (DESAFIOS_PACOTE as readonly string[]).includes(c.id))
 
     for (const d of novosDesafios) {
       const nos = [d.contexto.no, ...(d.contexto.nos ?? [])]
@@ -139,11 +142,16 @@ describe('Strasbourg · Place de la Cathédrale: desafios pedagógicos com situa
 
   it('caminho real no motor: activeChallenge, npcProgress, produção própria (sayFree) e capítulos preservados', () => {
     // 1. Início da cidade: Mathis já abre mathis_winstub com storylet mathis-winstub ativo;
+    //    Odile já abre odile_pharmacie com storylet odile-pharmacie ativo;
     //    Bastien preserva bastien_oi e o storylet bastien-frontiere aguarda bastien:quartiers.
     const g0 = newGame(strasbourg, strasbourgMapa, 'A1', { now: SEG_MANHA }, rpg)
     expect(resolveNpcNode(g0.state, strasbourg, 'mathis')).toBe('mathis_winstub')
     expect(resolveNpcStorylet(g0.state, strasbourg, 'mathis')?.id).toBe('mathis-winstub')
     expect(npcProgress(g0.state, strasbourg, 'mathis').activeStorylet?.id).toBe('mathis-winstub')
+
+    expect(resolveNpcNode(g0.state, strasbourg, 'odile')).toBe('odile_pharmacie')
+    expect(resolveNpcStorylet(g0.state, strasbourg, 'odile')?.id).toBe('odile-pharmacie')
+    expect(npcProgress(g0.state, strasbourg, 'odile').activeStorylet?.id).toBe('odile-pharmacie')
 
     expect(resolveNpcNode(g0.state, strasbourg, 'bastien')).toBe('bastien_oi')
     expect(resolveNpcStorylet(g0.state, strasbourg, 'bastien')).toBeNull()
@@ -155,14 +163,37 @@ describe('Strasbourg · Place de la Cathédrale: desafios pedagógicos com situa
     expect(resolveNpcNode(g1.state, strasbourg, 'bastien')).toBe('bastien_ecole')
     expect(npcProgress(g1.state, strasbourg, 'bastien').activeStorylet?.id).toBe('bastien-frontiere')
 
-    // 3. Abrir cada nó dos 2 desafios nos 3 níveis associa activeChallenge e aceita produção própria (`sayFree`).
+    // 3. Abrir cada nó dos 3 desafios nos 3 níveis associa activeChallenge e aceita produção própria (`sayFree`).
     const producoesMathis: Record<Level, string> = {
       A1: 'Je prends le plat du jour.',
       A2: 'Je prends le plat du jour, merci.',
       B1: 'Je prends la tarte flambée, en terrasse.',
     }
 
+    const producoesOdile: Record<Level, string> = {
+      A1: 'Le médicament, s’il vous plaît.',
+      A2: 'J’ai mal à la tête, je prends le médicament, s’il vous plaît.',
+      B1: 'Oui, je suis malade : j’ai mal à la tête.',
+    }
+
     for (const lv of LEVELS) {
+      // Odile: odile_pharmacie
+      const go = newGame(strasbourg, strasbourgMapa, lv, { now: SEG_MANHA }, rpg)
+      expect(resolveNpcNode(go.state, strasbourg, 'odile')).toBe('odile_pharmacie')
+      expect(resolveNpcStorylet(go.state, strasbourg, 'odile')?.id).toBe('odile-pharmacie')
+      expect(npcProgress(go.state, strasbourg, 'odile').activeStorylet?.id).toBe('odile-pharmacie')
+      expect(openDialogNode(go, 'odile_pharmacie', 'odile')).toBe(true)
+      expect(activeChallenge(go)?.id, `${lv}/odile_pharmacie`).toBe('strasbourg-odile-pharmacie')
+      const mOdile = sayFree(go, producoesOdile[lv], 'fala')
+      expect(mOdile?.ok, `${lv}/odile_pharmacie sayFree`).toBe(true)
+      for (let i = 0; i < 5; i++) step(go, 1 / 30)
+      expect(go.state.flags).toContain('odile:conseil')
+      const evOdile = go.state.evidence.find(e => e.challengeId === 'strasbourg-odile-pharmacie' && e.producaoPropria)
+      expect(evOdile, `${lv}/odile_pharmacie evidência`).toBeDefined()
+      expect(evOdile!.lang).toBe('fr')
+      expect(npcProgress(go.state, strasbourg, 'odile').done).toBe(true)
+      expect(npcProgress(go.state, strasbourg, 'odile').activeStorylet).toBeNull()
+
       // Mathis: mathis_winstub
       const gm = newGame(strasbourg, strasbourgMapa, lv, { now: SEG_MANHA }, rpg)
       expect(openDialogNode(gm, 'mathis_winstub', 'mathis')).toBe(true)
@@ -207,7 +238,15 @@ describe('Strasbourg · Place de la Cathédrale: desafios pedagógicos com situa
       expect(npcProgress(gbf.state, strasbourg, 'bastien').activeStorylet).toBeNull()
     }
 
-    // 4. Também cobre conclusão via `choose` em bastien_ecole + bastien_frontiere e mathis_winstub.
+    // 4. Também cobre conclusão via `choose` em odile_pharmacie, bastien_ecole + bastien_frontiere e mathis_winstub.
+    const gChooseO = newGame(strasbourg, strasbourgMapa, 'A2', { now: SEG_MANHA }, rpg)
+    openDialogNode(gChooseO, 'odile_pharmacie', 'odile')
+    const okOdile = visibleChoices(gChooseO).find(c => c.ok && !c.info)!
+    choose(gChooseO, okOdile)
+    expect(gChooseO.state.flags).toContain('odile:conseil')
+    expect(npcProgress(gChooseO.state, strasbourg, 'odile').done).toBe(true)
+    expect(npcProgress(gChooseO.state, strasbourg, 'odile').activeStorylet).toBeNull()
+
     const gChoose = newGame(strasbourg, strasbourgMapa, 'A2', { now: SEG_MANHA }, rpg)
     openDialogNode(gChoose, 'mathis_winstub', 'mathis')
     const okMathis = visibleChoices(gChoose).find(c => c.ok && !c.info)!

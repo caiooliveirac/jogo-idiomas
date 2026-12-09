@@ -167,15 +167,19 @@ export function contextoCurto(c: Contexto): string {
   const voz = c.modoVoz ? 'Modo voz: em fala[].orig use apenas palavras faladas em voz alta (sem ações entre asteriscos ou parênteses), em frases curtas e naturais.\n' : ''
   const interr = c.interrupcaoAnterior ? `Interrupção anterior: ${c.interrupcaoAnterior}\n` : ''
   const limparLista = (xs?: string[]) => (xs ?? []).map(x => x.trim()).filter(Boolean)
-  const pauta = c.pauta?.funcao?.trim()
-    ? (() => {
-        const palavras = limparLista(c.pauta.palavras)
-        const gramatica = limparLista(c.pauta.gramatica)
-        const variacoes = limparLista(c.pauta.variacoes)
-        return `Pauta: ${c.pauta.funcao.trim()}${palavras.length ? ` · palavras: ${palavras.join(', ')}` : ''}${gramatica.length ? ` · gramática: ${gramatica.join('; ')}` : ''}${variacoes.length ? ` · variações: ${variacoes.join(' / ')}` : ''}.\n`
-      })()
-    : ''
-  const fase = c.fase?.trim() ? `Fase: ${c.fase.trim()}.\n` : ''
+  const pauta = (() => {
+    const p = c.pauta
+    if (!p) return ''
+    if (typeof p === 'string') return p.trim() ? `Pauta: ${p.trim()}.\n` : ''
+    const funcao = (p.funcao ?? ('titulo' in p ? p.titulo : undefined) ?? ('id' in p ? p.id : undefined))?.trim()
+    if (!funcao) return ''
+    const palavras = 'palavras' in p ? limparLista(p.palavras) : []
+    const gramatica = 'gramatica' in p ? limparLista(p.gramatica) : []
+    const variacoes = 'variacoes' in p ? limparLista(p.variacoes) : []
+    return `Pauta: ${funcao}${palavras.length ? ` · palavras: ${palavras.join(', ')}` : ''}${gramatica.length ? ` · gramática: ${gramatica.join('; ')}` : ''}${variacoes.length ? ` · variações: ${variacoes.join(' / ')}` : ''}.\n`
+  })()
+  const faseStr = c.fase != null ? String(c.fase).trim() : ''
+  const fase = faseStr ? `Fase: ${faseStr}.\n` : ''
   const tarefa = (() => {
     const t = c.tarefa
     if (!t) return ''

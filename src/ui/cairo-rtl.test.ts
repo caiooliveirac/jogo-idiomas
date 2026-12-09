@@ -1,6 +1,7 @@
 // Cairo (#309): RTL real com o conteúdo do Cairo (não com dublês): diálogo da ahwa, balão, resposta livre,
 // placas/rótulos do mapa da Shari' al-Muizz e cartão de inspeção da ahwa. Glosa/romanização ficam LTR isoladas;
 // Freiburg e Kyoto continuam sem `dir`. Sem navegador.
+import { ic } from './icones.ts'
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { world } from '../content/world.ts'
@@ -53,8 +54,8 @@ describe('Cairo: RTL no diálogo da ahwa', () => {
     // escolhas: árabe RTL, português em <small> fora do span
     expect(html).toContain(`<span ${RTL}>وعليكم السلام! الحمد لله.</span><small>E sobre vocês a paz! Tudo bem, graças a Deus.</small>`)
     // apoio e despedida
-    expect(html).toContain(`data-h="repeat">🔁 <span ${RTL}>${cairo.helpers.repeat}</span>`)
-    expect(html).toContain(`data-h="slow">🐢 <span ${RTL}>${cairo.helpers.slow}</span>`)
+    expect(html).toContain(`data-h="repeat">${ic('repetir')} <span ${RTL}>${cairo.helpers.repeat}</span>`)
+    expect(html).toContain(`data-h="slow">${ic('devagar')} <span ${RTL}>${cairo.helpers.slow}</span>`)
     expect(html).toContain(`<span ${RTL}>${cairo.helpers.bye}</span><small>sair da conversa</small>`)
     // campo de resposta livre: o cursor anda da direita para a esquerda
     expect(html).toMatch(new RegExp(`<input name="t"[^>]*${RTL}>`))

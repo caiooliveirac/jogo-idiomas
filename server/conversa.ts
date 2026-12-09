@@ -97,7 +97,13 @@ const app = criarApp({
   armazem: criarArmazem(DADOS),
   access,
   // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (as mesmas que o jogo monta).
-  mundo: { fichas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, fichasDaCidade(c.content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs)])), tarefas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, tarefasDaCidade(c.content)])), percursos: PERCURSOS, itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])) },
+  mundo: {
+    fichas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, fichasDaCidade(c.content, FICHAS[id], CANONICAL_KNOWLEDGE.npcs)])),
+    tarefas: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, tarefasDaCidade(c.content)])),
+    percursos: PERCURSOS,
+    itens: Object.fromEntries(Object.entries(CURRICULOS).map(([l, c]) => [l, c.itens])),
+    pautas: Object.fromEntries(Object.entries(world.cities).flatMap(([id, c]) => (c.content.pautas?.length ? [[id, c.content.pautas]] : []))),
+  },
   agora: Date.now,
   info: {
     modelo,

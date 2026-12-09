@@ -25,6 +25,15 @@ const LINHAS: [string, string[], string, number, string][] = [
   ['stamp', ['stamp', 'a stamp', 'the stamp', 'stamps'], 'selo', 15, 'conversa livre · George’s Street Arcade'],
   ['guidebook', ['guidebook', 'a guidebook', 'the guidebook', 'pocket guide', 'a pocket guide', 'the pocket guide', 'guide book'], 'guia de bolso', 16, 'conversa livre · Merrion Bookshop & Tea Room'],
   ['door', ['door', 'the door', 'doors', 'the doors', 'red door', 'georgian door', 'georgian doors'], 'porta', 17, 'conversa livre · Merrion Square'],
+  ['train', ['train', 'trains'], 'trem', 18, 'cena-aula · Connolly Station'],
+  ['green-bag', ['green bag', 'green suitcase'], 'mala verde', 19, 'cena-aula · Connolly Station'],
+  ['luggage-tag', ['luggage tag', 'luggage tags', 'the tag', 'the tags'], 'etiqueta da mala', 20, 'cena-aula · Connolly Station'],
+  ['receipt', ['receipt', 'receipts'], 'recibo', 21, 'cena-aula · Connolly Station'],
+  ['owner', ['owner', 'owners'], 'dono', 22, 'cena-aula · Connolly Station'],
+  ['lost-and-found', ['lost and found', 'lost & found'], 'achados e perdidos', 23, 'cena-aula · Connolly Station'],
+  ['help-with', ['help with', 'give you a hand'], 'ajudar com', 24, 'cena-aula · Connolly Station'],
+  ['left-behind', ['left behind', 'left my bag', 'left the bag'], 'deixou para trás', 25, 'cena-aula · Connolly Station'],
+  ['collect-bag', ['collect the bag', 'collect my bag', 'pick up the bag'], 'retirar a mala', 26, 'cena-aula · Connolly Station'],
 ]
 
 /** Itens `en.lex.*` de Dublin (nível A1, fonte `jogo-dublin`, ordem 6000+ como o léxico de Strasbourg). */

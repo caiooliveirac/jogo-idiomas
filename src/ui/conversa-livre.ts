@@ -7,8 +7,9 @@
 // Toda resposta por toque em sugestão entra como apoio (sugestoesMostradas), nunca como domínio.
 // O aparelho só manda o turno; quem responde e guarda a memória é o servidor (conta). Sem rede, o modo local
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
-import { rtlAttr } from './direcao-texto.ts'
-import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
+import { ic } from './icones.ts'
+import { rotuloDir, rtlAttr } from './direcao-texto.ts'
+import type { AjudasDoTurno, EstadoAula, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { acharItens } from '../core/conversa/motor.ts'
 import { entradaDeSugestao, processarTurno } from '../core/conversa/turno.ts'
 import {
@@ -116,6 +117,10 @@ export interface DepsConversaLivre {
   adaptadoresVoz?: () => { audio: AdaptadorAudio; microfone: AdaptadorMicrofone }
   /** Motor/UI das tarefas comunicativas de 5 fases (opcional: cidades sem tarefas continuam iguais). */
   tarefas?: ControleTarefasConversa
+  /** Cena-aula (T-20 / #846): pauta e beat ativo da árvore para este morador (null = conversa livre comum). */
+  pautaPara?(npc: string): { pautaId: string; beatAtual: string; beatResolvido: boolean } | null
+  /** Rede de segurança da cena-aula: fecha a conversa livre e retoma a árvore roteirizada no `beatAtual`. */
+  voltarParaArvore?(npc: string, beatAtual: string, motivo: string): void
 }
 
 export interface ControleTarefasConversa {
@@ -144,7 +149,7 @@ export const rotuloEstadoVoz = (e: EstadoVoz) => ESTADO_VOZ[e]
 export function renderBarraVozHtml(o: { ativa: boolean; destaque: boolean; estado: EstadoVoz; suportado: boolean }): string {
   if (!o.suportado) return '<div class="cl-voz"><small class="cl-voz-dica">Conversa por voz indisponível neste navegador: escreva.</small></div>'
   return `<div class="cl-voz${o.destaque ? ' cl-voz-destaque' : ''}" data-estado="${o.estado}">
-        <button type="button" class="cl-voz-btn alvo-toque" aria-pressed="${o.ativa}">${o.ativa ? '⏹ Parar voz' : '🎙️ Conversa por voz'}</button>
+        <button type="button" class="cl-voz-btn alvo-toque" aria-pressed="${o.ativa}">${o.ativa ? `${ic('parar')} Parar voz` : `${ic('microfone-voz')} Conversa por voz`}</button>
         <span class="cl-voz-estado" role="status" aria-live="polite">${esc(rotuloEstadoVoz(o.estado))}</span>
         ${o.destaque || o.ativa ? '<small class="cl-voz-dica">Toque uma vez e fale. Pode interromper a qualquer momento.</small>' : ''}
       </div>`
@@ -152,7 +157,70 @@ export function renderBarraVozHtml(o: { ativa: boolean; destaque: boolean; estad
 
 /** Balão da fala do morador, endereçável por turno e índice (para tocar, marcar o que tocou e o que foi cortado). */
 export function renderBalaoHtml(f: Fala, c: Camadas, lang: string, i: number, lexicon?: readonly Word[]): string {
-  return `<p class="cl-balao" data-i="${i}"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">🔊</button>${renderFala(f, c, lang, lexicon)}</p>`
+  return `<p class="cl-balao" data-i="${i}"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">${ic('som')}</button>${renderFala(f, c, lang, lexicon)}</p>`
+}
+
+const FASES_AULA: Record<number, string> = {
+  1: 'Situação',
+  2: 'Modelo',
+  3: 'Tentativa',
+  4: 'Variação',
+  5: 'Recapitulação',
+}
+
+/** Normaliza fase da cena-aula (número 1..5 ou nome) para exibição discreta na barra de progresso. Função pura. */
+export function rotuloFaseAula(aula: Pick<EstadoAula, 'fase' | 'numeroFase' | 'rotuloFase'>): { passo: number; total: 5; rotulo: string } {
+  let passo = aula.numeroFase ?? 0
+  if (!passo) {
+    if (typeof aula.fase === 'number' && aula.fase >= 1 && aula.fase <= 5) passo = aula.fase
+    else if (typeof aula.fase === 'string') {
+      const f = aula.fase.trim().toLowerCase()
+      if (f === '1' || f.startsWith('sit')) passo = 1
+      else if (f === '2' || f.startsWith('mod')) passo = 2
+      else if (f === '3' || f.startsWith('tent')) passo = 3
+      else if (f === '4' || f.startsWith('var')) passo = 4
+      else if (f === '5' || f.startsWith('fech') || f.startsWith('recap')) passo = 5
+    }
+  }
+  const clamped = passo >= 1 && passo <= 5 ? passo : 1
+  const rotulo = aula.rotuloFase?.trim() || `${clamped}/5 · ${FASES_AULA[clamped]}`
+  return { passo: clamped, total: 5, rotulo }
+}
+
+/** Barra discreta de progresso da cena-aula em 5 tempos (oculta fora de cena-aula). Função pura. */
+export function renderProgressoAulaHtml(aula: EstadoAula | null | undefined): string {
+  if (!aula) return ''
+  const { passo, total, rotulo } = rotuloFaseAula(aula)
+  const pontos = Array.from({ length: total }, (_, idx) => {
+    const n = idx + 1
+    const cls = n < passo ? 'feita' : n === passo ? 'atual' : 'pendente'
+    return `<span class="cl-aula-ponto cl-aula-ponto-${cls}" aria-hidden="true"></span>`
+  }).join('')
+  return `<div class="cl-aula-progresso" role="status" aria-label="Progresso da aula" data-fase="${passo}" data-pauta="${esc(aula.pautaId)}">
+    <span class="cl-aula-passos">${pontos}</span>
+    <span class="cl-aula-rotulo">Aula · ${esc(rotulo)}${aula.concluida ? ' · ✓ concluída' : ''}</span>
+  </div>`
+}
+
+/** Bloco discreto de recapitulação da cena-aula (fase 5): resume e lista os 3–6 itens salvos no Caderno. Função pura. */
+export function renderRecapitulacaoAulaHtml(
+  aula: EstadoAula | null | undefined,
+  c: Camadas,
+  lang: string,
+  lexicon?: readonly Word[],
+): string {
+  if (!aula) return ''
+  const texto = aula.recapitulacao?.trim() ?? ''
+  const itens = (aula.itensCaderno ?? []).filter(it => it?.orig?.trim())
+  if (!texto && !itens.length) return ''
+  const listaHtml = itens.length
+    ? `<ul class="cl-aula-recap-lista">${itens.map(it => `<li>${renderFala({ orig: it.orig, rom: it.rom ?? '', pt: it.pt }, { ...c, orig: true }, lang, lexicon)}${it.nota ? `<small class="cl-aula-recap-nota">${esc(it.nota)}</small>` : ''}</li>`).join('')}</ul>`
+    : ''
+  return `<section class="cl-aula-recap" aria-label="Recapitulação da aula">
+    <strong class="cl-aula-recap-titulo">${ic('caderno')} Recapitulação no caderno${itens.length ? ` (${itens.length})` : ''}</strong>
+    ${texto ? `<p class="cl-aula-recap-texto">${esc(texto)}</p>` : ''}
+    ${listaHtml}
+  </section>`
 }
 
 /** Aparte do professor (Canal 2, compatível com #819): agrupa itens de ensino sem truncar o texto didático. Função pura. */
@@ -238,16 +306,16 @@ export interface ConsultaCidade {
 
 /** Barra única de resposta na base: ajuda (💡), campo de texto, 🌐 Traduzir, 🎤 (idioma da cidade ou PT) e enviar (➤). Função pura. */
 export function renderClFormHtml(lang: string, voz: { suportado: boolean; idioma: IdiomaVoz } = { suportado: true, idioma: 'alvo' }): string {
-  return `<form class="cl-form"><button type="button" class="cl-ajuda-btn alvo-toque" aria-expanded="false" aria-label="Ajuda para responder" title="Ajuda para responder">💡</button><input class="alvo-toque" name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
+  return `<form class="cl-form"><button type="button" class="cl-ajuda-btn alvo-toque" aria-expanded="false" aria-label="Ajuda para responder" title="Ajuda para responder">${ic('ideia')}</button><input class="alvo-toque" name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
         ${renderBotaoTraduzirHtml()}
         ${renderVozHtml({ prefixo: 'cl', lang, idioma: voz.idioma, suportado: voz.suportado })}
-        <button type="submit" class="alvo-toque" aria-label="enviar">➤</button></form>`
+        <button type="submit" class="alvo-toque" aria-label="enviar">${ic('enviar')}</button></form>`
 }
 
 /** Bloco retrátil "💬 Perguntar sobre a cidade" (mesma UI do diálogo clássico). Função pura. */
 export function renderPerguntarCidadeHtml(view: NpcAskView, aberto = false): string {
   return `<details class="cl-perguntar"${aberto ? ' open' : ''}>
-        <summary class="alvo-toque">💬 Perguntar sobre a cidade</summary>
+        <summary class="alvo-toque">${ic('conversa')} Perguntar sobre a cidade</summary>
         <div class="cl-perguntar-corpo">${renderNpcAskHtml(view)}</div>
       </details>`
 }
@@ -282,6 +350,22 @@ export const temRomanizacao = (lang: string) => !ehLatino(lang)
 export const vozDe = (lang: string) => VOZ[lang] ?? 'ar-EG'
 export const placeholderDe = (lang: string) => `Escreva em ${PLACEHOLDER[lang] ?? 'outro idioma'} ou português…`
 
+export type MotivoFallbackTransporte = 'sem-rede' | 'timeout' | 'erro-http' | 'conta-indisponivel'
+
+const resultadoFallbackAula = (turno: string): ResultadoTurno => ({
+  turno,
+  resposta: {
+    fala: [], sentido: '', entendeu: false, reformulacao: [], ensino: [], correcao: [],
+    sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [],
+    assunto: '', acao: 'nenhuma', item: '',
+  },
+  evidencias: [],
+  venda: null,
+  metricas: { modelo: 'local', latenciaMs: 0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' },
+  erros: { novos: [], acertou: [] },
+  repetido: false,
+})
+
 /** Transporte real da tela, separado do DOM para o teste HTTP ponta a ponta. */
 export function criarTransporteTurno(
   d: Pick<DepsConversaLivre, 'conta' | 'fichas' | 'percurso' | 'itens' | 'tarefas'>,
@@ -292,36 +376,55 @@ export function criarTransporteTurno(
   const api = (opts.apiBase ?? '/jogo/api').replace(/\/+$/, '')
   const semRede = opts.semRede ?? (() => false)
   /** Turno com a voz que o servidor preparou (`voz`) e cancelamento (`sinal`); abortado = null (sem cair no local). */
-  async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno }>
-  async function turnoCompleto(ped: PedidoTurnoVoz, sinal: AbortSignal | undefined, abortavel: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno } | null>
-  async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal, _abortavel?: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno } | null> {
+  async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte }>
+  async function turnoCompleto(ped: PedidoTurnoVoz, sinal: AbortSignal | undefined, abortavel: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte } | null>
+  async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal, _abortavel?: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte } | null> {
+    let motivoFalha: MotivoFallbackTransporte | undefined
     try {
-      if (semRede()) throw new Error('sem rede')
+      if (semRede()) { motivoFalha = 'sem-rede'; throw new Error('sem rede') }
       // Houve turno sem rede: antes do próximo, a memória do morador feita aqui sobe para a conta.
-      if ((!conta.contaId() || conta.temPartidaParaSubir() || conta.erroSinc()) && !await conta.conectar()) throw new Error('conta indisponível')
+      if ((!conta.contaId() || conta.temPartidaParaSubir() || conta.erroSinc()) && !await conta.conectar()) {
+        motivoFalha = 'conta-indisponivel'
+        throw new Error('conta indisponível')
+      }
       if (sinal?.aborted) return null
       // Mesmo id de turno em nova tentativa: o servidor devolve o mesmo resultado (um só registro).
       for (let tentativa = 0; tentativa < 2; tentativa++) {
         if (sinal?.aborted) return null
         const headers: Record<string, string> = { 'content-type': 'application/json' }
         if (conta.contaId()) headers['x-jogo-conta'] = conta.contaId()
+        let erroFetch: unknown = null
         const r = await f(`${api}/conversa/turno`, {
           method: 'POST', credentials: 'same-origin', headers, redirect: 'error',
           body: JSON.stringify(ped), ...(sinal ? { signal: sinal } : {}),
-        }).catch(() => null)
+        }).catch(err => { erroFetch = err; return null })
         if (sinal?.aborted) return null
-        if (r?.status === 401) { if (!await conta.conectar()) break; continue }
-        if (r?.ok) {
+        if (!r) {
+          motivoFalha = erroFetch instanceof Error && /tempo esgotado|timeout/i.test(erroFetch.message) ? 'timeout' : 'sem-rede'
+          continue
+        }
+        if (r.status === 401) { if (!await conta.conectar()) { motivoFalha = 'conta-indisponivel'; break } continue }
+        if (r.ok) {
           const b = await r.json() as { resultado: ResultadoTurno; voz?: VozDoTurno }
           if (sinal?.aborted) return null
+          // Em cena-aula, se o servidor respondeu no modo local (API falhou ou teto diário esgotado), não espelha
+          // evidência descartada: a tela fecha a conversa livre e volta para a árvore roteirizada.
+          if (ped.pautaId && b.resultado.metricas.origem === 'local') {
+            return { resultado: b.resultado, ...(b.voz ? { voz: b.voz } : {}) }
+          }
           // A conta já guardou o turno; o aparelho atualiza o espelho (índice e livro) para o Caderno ver na hora.
           // O primeiro HTTP pode ter chegado à conta e perdido a resposta. O espelho deduplica por evidência.
           conta.espelhar(b.resultado.evidencias)
           return { resultado: b.resultado, ...(b.voz ? { voz: b.voz } : {}) }
         }
+        motivoFalha = 'erro-http'
       }
-    } catch { /* cai no local */ }
+    } catch { /* cai no local (ou fallback para árvore se for cena-aula) */ }
     if (sinal?.aborted) return null
+    // Em cena-aula, sem rede/timeout/erro HTTP aciona a rede de segurança (árvore roteirizada) sem poluir a partida local.
+    if (ped.pautaId) {
+      return { resultado: resultadoFallbackAula(ped.turno), falhaTransporte: motivoFalha ?? 'erro-http' }
+    }
     // Sem servidor: conversa local na partida do aparelho; as evidências entram na fila de envio e as relações
     // se juntam à conta na próxima conexão.
     conta.inicioTurnoLocal()
@@ -428,14 +531,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           <button type="button" class="alvo-toque" data-cam="pt" aria-pressed="${camadas.pt}">PT tradução</button>
         </div>
         <button type="button" class="cl-teste-btn alvo-toque" aria-label="Teste da voz: tempos por turno e amostras" aria-pressed="false">⏱️ Teste</button>
-        ${d.voz && fabricaVoz ? '<button type="button" class="cl-continua alvo-toque" aria-pressed="false" aria-label="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho" title="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho">🎧</button>' : ''}
-        <button type="button" class="cl-caderno-btn alvo-toque" aria-expanded="false" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">📒</button>
+        ${d.voz && fabricaVoz ? `<button type="button" class="cl-continua alvo-toque" aria-pressed="false" aria-label="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho" title="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho">${ic('fones')}</button>` : ''}
+        <button type="button" class="cl-caderno-btn alvo-toque" aria-expanded="false" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">${ic('caderno')}</button>
         <button type="button" class="cl-expandir alvo-toque" aria-expanded="false" aria-label="Expandir conversa para tela cheia" title="Expandir conversa para tela cheia">▲</button>
         <button type="button" class="cl-fechar alvo-toque" aria-label="Sair da conversa (Esc)">✕</button></header>
       <div class="cl-caderno" data-subpainel="caderno" hidden></div>
       <div class="cl-teste" hidden></div>
       <div class="cl-cidade" data-subpainel="cidade" hidden></div>
       <div class="cl-voz-slot"></div>
+      <div class="cl-aula-barra" hidden></div>
       <div class="cl-tarefa" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-chips" role="group" aria-label="Respostas sugeridas" hidden></div>
@@ -474,6 +578,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const ajudaEl = raiz.querySelector('.cl-painel-ajuda') as HTMLElement
     const cidadeEl = raiz.querySelector('.cl-cidade') as HTMLElement
     const cadEl = raiz.querySelector('.cl-caderno') as HTMLElement
+    const aulaEl = raiz.querySelector('.cl-aula-barra') as HTMLElement | null
+    const pautaAtiva = () => d.pautaPara?.(ficha.id) ?? null
     let sugestoes: Fala[] = []
     let sugestoesVistasNoTurno = false
     let ensinoTarefaExposto: Fala[] = []
@@ -603,11 +709,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const sugHtml = renderSugestoesHtml(sugestoes, camadas, ficha.lang)
         || '<small class="cl-ajuda-vazio">Escreva do seu jeito, em português se quiser.</small>'
       ajudaEl.innerHTML = `<div class="cl-subpainel-topo">
-          <strong>💡 Ajuda para responder</strong>
+          <strong>${ic('ideia')} Ajuda para responder</strong>
           <button type="button" class="cl-subpainel-fechar alvo-toque" aria-label="Fechar ajuda">✕</button>
         </div>
         <div class="cl-sugestoes">${sugHtml}</div>
-        ${consulta ? '<button type="button" class="cl-abrir-cidade alvo-toque">💬 Perguntar sobre a cidade</button>' : ''}
+        ${consulta ? `<button type="button" class="cl-abrir-cidade alvo-toque">${ic('conversa')} Perguntar sobre a cidade</button>` : ''}
         <div class="cl-ajuda-slot" data-slot="ajuda-718"></div>`
       ajudaEl.hidden = false
       ligarSugestoes(ajudaEl)
@@ -625,9 +731,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         voz: { suportado: Boolean(fabricaVoz), idioma: vozCidade.idioma },
       }
       cidadeEl.innerHTML = `<div class="cl-subpainel-topo">
-          <strong>💬 Perguntar sobre a cidade</strong>
+          <strong>${ic('conversa')} Perguntar sobre a cidade</strong>
           <div class="cl-subpainel-acoes">
-            <button type="button" class="cl-voltar-ajuda alvo-toque" aria-label="Voltar para ajuda" title="Voltar para ajuda">💡</button>
+            <button type="button" class="cl-voltar-ajuda alvo-toque" aria-label="Voltar para ajuda" title="Voltar para ajuda">${ic('ideia')}</button>
             <button type="button" class="cl-subpainel-fechar alvo-toque" aria-label="Voltar à conversa">✕</button>
           </div>
         </div>
@@ -670,7 +776,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
     const desenharCaderno = () => {
       cadEl.innerHTML = `<div class="cl-subpainel-topo">
-          <strong>📒 Caderno</strong>
+          <strong>${ic('caderno')} Caderno</strong>
           <button type="button" class="cl-subpainel-fechar alvo-toque" aria-label="Fechar caderno">✕</button>
         </div>
         ${htmlCaderno(ficha.lang)}`
@@ -1096,6 +1202,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         + rp.correcao.map(c => `<p class="cl-correcao">✎ <s>${esc(c.disse)}</s> → ${renderFala(c.natural, { ...camadas, orig: true }, ficha.lang, lex)}<small>${esc(c.porque)}</small></p>`).join('')
         + r.erros.acertou.map(e => `<p class="cl-evento">✓ acertou sozinho: ${esc(e.natural.orig)}</p>`).join('')
         + renderEnsinoHtml(ensinosTurno, camadas, ficha.lang, lex)
+        + renderRecapitulacaoAulaHtml(r.aula, camadas, ficha.lang, lex)
         + (r.venda ? `<p class="cl-evento">🍡 ${esc(r.venda.pt)} na bolsa (−${r.venda.preco})</p>` : '')
       // 🔊: toca pelo AudioContext da sessão ativa quando ligada, por VozNpc (servidor) ou pela URL da fala validada.
       bloco.querySelectorAll<HTMLButtonElement>('.cl-ouvir').forEach((b, i) => b.onclick = async () => {
@@ -1120,6 +1227,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       }
       if (subpainel === 'ajuda') definirSubpainel('nenhum')
       else atualizarChips()
+      if (aulaEl) {
+        const barraAula = renderProgressoAulaHtml(r.aula)
+        aulaEl.innerHTML = barraAula
+        aulaEl.hidden = !barraAula
+      }
       status.textContent = r.metricas.origem === 'local' ? 'sem conexão: conversa local (fica guardada)' : ''
       const aviso = d.aoResultado(r, ficha, { entrada: opts.entrada ?? '', canal: opts.falado ? 'fala' : 'escrita', ...(opts.porSugestao ? { porSugestao: true } : {}) })
       if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p); falas.scrollTop = falas.scrollHeight }
@@ -1214,6 +1326,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const info = typeof concl === 'string' ? { turno: concl } : concl
       const emModoVoz = Boolean(sessao?.ativa() || (!entrada && opcoes.voz))
       const tarefa = payloadTarefaAtual()
+      const pauta = pautaAtiva()
       return {
         turno: info?.turno ?? novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
         dinheiro: d.dinheiro(), missao: d.missao(ficha.id), revisar: d.revisar(ficha.lang),
@@ -1222,10 +1335,25 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         ...(emModoVoz ? { modoVoz: true } : {}),
         ...(info?.ajudasDoTurno ? { ajudasDoTurno: info.ajudasDoTurno } : {}),
         enredo: d.enredo?.(ficha.id) ?? '', assuntos: d.assuntos?.(ficha.id) ?? [],
+        ...(pauta ? { pautaId: pauta.pautaId, beatAtual: pauta.beatAtual, beatResolvido: pauta.beatResolvido } : {}),
         // Modo texto com som ligado (fora da sessão de voz contínua): o servidor adianta o áudio das falas.
         ...(voz && !voz.mudo() && camadas.orig && !emModoVoz ? { voz: true } : {}),
         ...(tarefa ? { tarefa } : {}),
       }
+    }
+
+    /**
+     * Rede de segurança da cena-aula: sem rede, timeout, erro HTTP ou `origem === 'local'` (API falhou / teto diário),
+     * fecha a folha da conversa livre e devolve a cena à árvore roteirizada exatamente no `beatAtual`.
+     */
+    const acionarFallbackSeAula = (res: ResultadoTurno, falhaTransporte?: MotivoFallbackTransporte): boolean => {
+      const pauta = pautaAtiva()
+      if (!pauta) return false
+      if (!falhaTransporte && res.metricas.origem !== 'local') return false
+      const motivo = falhaTransporte ?? 'local'
+      fechar()
+      d.voltarParaArvore?.(ficha.id, pauta.beatAtual, motivo)
+      return true
     }
 
     // 🎙️ Conversa por voz (#678): um toque liga áudio + microfone; a sessão manda um turno por fala
@@ -1245,7 +1373,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         ...ad, api: API, fetch: fVoz, cidade: () => ficha.cidade, npc: () => ficha.id, lang: () => ficha.lang,
         perfil: perfilVoz, pausaAprendizMs: pausaVoz, reconhecedor: fabricaVoz,
         enviarTurno: criarEnvioVoz((ent, fl, t) => pedido(ent, fl, t), transporteVoz),
-        aoResposta: rv => mostrar(rv.dados, { voz: rv.voz, falarAgora: false, entrada: ultimaEntradaVoz, falado: ultimoCanalVoz === 'fala', porSugestao: ultimoPorSugestaoVoz }),
+        aoResposta: rv => {
+          if (acionarFallbackSeAula(rv.dados)) return
+          mostrar(rv.dados, { voz: rv.voz, falarAgora: false, entrada: ultimaEntradaVoz, falado: ultimoCanalVoz === 'fala', porSugestao: ultimoPorSugestaoVoz })
+        },
         aoEscuta: evs => conta.espelhar(evs),
         aoTranscricao: t => { ultimaEntradaVoz = t; ultimoCanalVoz = 'fala'; ultimoPorSugestaoVoz = false; historico.push({ quem: 'jogador', texto: t }); meuBalao(t) },
         aoEstado: (e, msg) => { estadoVoz = e; desenharBarra(); if (msg !== undefined && e !== 'parado') status.textContent = msg },
@@ -1474,7 +1605,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         const ped = pedido(t, falado, concl, sugMostradas)
         if (ped.tarefa && opts.escolhaVariacao) ped.tarefa.usouEscolha = true
         const x = await turnoCompleto(ped, acTela.signal, true)
-        if (x && aberta && el === raiz) mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao, escolhaVariacao: opts.escolhaVariacao })
+        if (x && aberta && el === raiz) {
+          if (acionarFallbackSeAula(x.resultado, x.falhaTransporte)) return
+          mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao, escolhaVariacao: opts.escolhaVariacao })
+        }
       } finally { ocupado = false }
     }
 
@@ -1557,6 +1691,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     try {
       const x = await turnoCompleto(pedido(''), acTela.signal, true)
       if (!x || !aberta || el !== raiz) return true
+      if (acionarFallbackSeAula(x.resultado, x.falhaTransporte)) return false
       // com voz pedida, a saudação espera o toque (o iPhone só toca áudio depois de um gesto)
       mostrar(x.resultado, { voz: x.voz, falarAgora: !opcoes.voz && !sessaoViva()?.ativa() })
       const rv = respostaVoz(x.resultado, x.voz)

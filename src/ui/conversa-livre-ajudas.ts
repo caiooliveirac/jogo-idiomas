@@ -3,6 +3,7 @@
 // a voz e o registro entram por parâmetro; o HTML sai de funções puras (testável sem navegador).
 // Contrato do servidor (t3): POST /conversa/assistente → { ok, resultado }, POST /conversa/assistente/voz → áudio.
 // Sem servidor, um fallback local honesto responde com o que o aparelho tem (fala do morador, ficha, Caderno).
+import { ic } from './icones.ts'
 import type { ResultadoAssistente } from '../core/conversa/assistente.ts'
 import type { AjudasDoTurno, Evidencia, Fala } from '../core/conversa/tipos.ts'
 import {
@@ -307,13 +308,13 @@ export const nomeCurto = (nome: string) => nome.replace(/\s*\([^)]*\)\s*$/, '').
 export function rotulosAjudas(nome: string): Record<AcaoAjuda | 'naturalidade', { icone: string; rotulo: string; dica: string }> {
   const n = nomeCurto(nome)
   return {
-    entender: { icone: '🤔', rotulo: `O que ${n} quis dizer?`, dica: 'intenção e situação, em português' },
-    ideias: { icone: '💭', rotulo: 'Me dá uma ideia', dica: 'três rumos para a conversa' },
-    falta_palavra: { icone: '🧩', rotulo: 'Só me falta uma palavra', dica: 'completa o trecho marcado' },
-    comeco: { icone: '✏️', rotulo: 'Me dá só o começo', dica: 'uma abertura, você continua' },
-    parecido: { icone: '📒', rotulo: 'Já sei dizer algo parecido?', dica: 'busca no seu Caderno' },
-    ensaiar: { icone: '🎙️', rotulo: 'Quero ensaiar antes de falar', dica: `${n} não ouve o ensaio` },
-    naturalidade: { icone: '✨', rotulo: `Soa natural para falar com ${n}?`, dica: 'confere e ajusta o tom' },
+    entender: { icone: ic('duvida'), rotulo: `O que ${n} quis dizer?`, dica: 'intenção e situação, em português' },
+    ideias: { icone: ic('balao-ideia'), rotulo: 'Me dá uma ideia', dica: 'três rumos para a conversa' },
+    falta_palavra: { icone: ic('quebra-cabeca'), rotulo: 'Só me falta uma palavra', dica: 'completa o trecho marcado' },
+    comeco: { icone: ic('lapis'), rotulo: 'Me dá só o começo', dica: 'uma abertura, você continua' },
+    parecido: { icone: ic('caderno'), rotulo: 'Já sei dizer algo parecido?', dica: 'busca no seu Caderno' },
+    ensaiar: { icone: ic('microfone-voz'), rotulo: 'Quero ensaiar antes de falar', dica: `${n} não ouve o ensaio` },
+    naturalidade: { icone: ic('brilho'), rotulo: `Soa natural para falar com ${n}?`, dica: 'confere e ajusta o tom' },
   }
 }
 
@@ -1188,7 +1189,7 @@ export function renderFalaAjuda(f: Fala, lang: string, o: { ocultarOrig?: boolea
 
 /** Botão "Traduzir" que fica no formulário, junto ao campo (separado de "Me ajuda a responder"). */
 export const renderBotaoTraduzirHtml = (aberto = false) =>
-  `<button type="button" class="cl-traduzir ${ALVO}" data-a="tr-alternar" aria-expanded="${aberto}" aria-controls="cl-tradutor" title="Traduzir o que você quer dizer">🌐 <span>Traduzir</span></button>`
+  `<button type="button" class="cl-traduzir ${ALVO}" data-a="tr-alternar" aria-expanded="${aberto}" aria-controls="cl-tradutor" title="Traduzir o que você quer dizer">${ic('traduzir')} <span>Traduzir</span></button>`
 
 export function renderTradutorHtml(t: EstadoTradutor, lang: string): string {
   if (!t.aberto) return ''
@@ -1198,7 +1199,7 @@ export function renderTradutorHtml(t: EstadoTradutor, lang: string): string {
   const previa = t.previa
     ? `<div class="cl-tr-previa" aria-live="polite">
         <p class="cl-tr-titulo">Em ${esc(langDisplayName(lang))} (${esc(ESCRITA[lang] ?? 'escrita do idioma')}${apoio ? ` + ${esc(apoio)}` : ''})${t.simplificada ? ' · versão mais fácil' : ''}</p>
-        <div class="cl-tr-linha">${btn('tr-ouvir', '🔊', ' aria-label="Ouvir a tradução"')}${renderFalaAjuda(t.previa, lang)}</div>
+        <div class="cl-tr-linha">${btn('tr-ouvir', ic('som'), ' aria-label="Ouvir a tradução"')}${renderFalaAjuda(t.previa, lang)}</div>
         <label class="cl-tr-rotulo">Editar antes de enviar
           <textarea class="cl-tr-editar" data-campo="tr-editar" rows="2" maxlength="300" lang="${esc(lang)}"${rtlAttr(lang)}>${esc(t.editado)}</textarea></label>
         <div class="cl-aj-botoes">
@@ -1299,9 +1300,9 @@ export function renderResultadoHtml(e: EstadoAjudas, lang: string, nome: string)
           <p class="cl-aj-sub">Ensaio privado: ${esc(n)} não ouve nem responde até você enviar.</p>
           <div class="cl-ensaio-frase">${renderFalaAjuda(en.frase, lang, { ocultarOrig: en.textoOculto })}${en.textoOculto ? '<span class="cl-ensaio-oculto">texto oculto</span>' : ''}</div>
           <div class="cl-aj-botoes">
-            ${btn('ensaio-normal', '🔊 Ouvir normal')}${btn('ensaio-devagar', '🐢 Ouvir devagar')}
+            ${btn('ensaio-normal', `${ic('som')} Ouvir normal`)}${btn('ensaio-devagar', `${ic('devagar')} Ouvir devagar`)}
             ${btn('ensaio-texto', en.textoOculto ? 'Mostrar texto' : 'Ocultar texto', ` aria-pressed="${en.textoOculto}"`)}
-            ${btn('ensaio-gravar', en.gravando ? '⏹ Parar' : '🎤 Gravar', ` aria-pressed="${en.gravando}"`)}
+            ${btn('ensaio-gravar', en.gravando ? `${ic('parar')} Parar` : `${ic('mic')} Gravar`, ` aria-pressed="${en.gravando}"`)}
             ${btn('ensaio-repetir', '↻ Repetir ensaio')}
           </div>
           ${en.avisoMic ? `<p class="cl-aj-aviso" role="status">${esc(en.avisoMic)}</p>` : ''}

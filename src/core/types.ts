@@ -9,6 +9,7 @@ import type { AtividadeDef } from './atividades/index.ts'
 import type { ComercioDef } from './comercio.ts'
 import type { GatilhoTrilha, PacoteCidadeMeta } from './pacote-cidade.ts'
 import type { InstanciaTarefa } from './conversa/tarefa.ts'
+import type { PautaAula } from './conversa/tipos.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
@@ -234,4 +235,6 @@ export interface CityContent {
   aoPassar?: AmbientLine[]
   /** Instâncias de missão-tarefa comunicativa desta cidade (só dados; molde neutro em core/conversa/tarefa.ts). */
   tarefas?: InstanciaTarefa[]
+  /** Pautas didáticas de cenas-aula da cidade (T-20 / #846). Opcional: cidades sem pauta seguem o fluxo atual. */
+  pautas?: PautaAula[]
 }
