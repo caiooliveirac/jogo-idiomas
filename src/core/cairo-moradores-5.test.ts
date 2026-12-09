@@ -366,12 +366,12 @@ describe('Cairo: revisão adversarial dos 3 moradores novos (#500)', () => {
     expect(casos).toBeGreaterThanOrEqual(3 * 9 * 50)
   })
 
-  it('sayFree: يا / لو سمحت em volta de uma produção casam com ela mesmo quando o casamento aproximado erraria', () => {
+  it('sayFree e matchChoice: يا / لو سمحت em volta da resposta casam com a certa sem confundir بتاع com بتاعي', () => {
     for (const n of LEVELS) {
       const g = noNo(n, 'salma', 'salma_shanta_kitab')
       const certa = cairo.dialog[n].salma_shanta_kitab.choices.find(c => c.ok && !c.info)!
-      // sem a regra, "بتاع سيد" + "لو سمحت" puxava para ده بتاعي! (prefixo بتاع) e a Salma dizia "Seu? Não".
-      expect(matchChoice('بتاع سيد لو سمحت', cairo.dialog[n].salma_shanta_kitab.choices, 'arz')?.ok).toBe(false)
+      // (#793) Com a correção do prefixo árabe em casamento.ts, o próprio matchChoice já acerta (antes confundia بتاع com بتاعي).
+      expect(matchChoice('بتاع سيد لو سمحت', cairo.dialog[n].salma_shanta_kitab.choices, 'arz')).toBe(certa)
       expect(sayFree(g, 'بتاع سيد لو سمحت')).toBe(certa)
       expect(sayFree(noNo(n, 'salma', 'salma_shanta_kitab'), 'لو سمحت')).toBeNull()
     }
