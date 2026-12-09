@@ -1,6 +1,6 @@
-// Issues #889 (0 → 2) e #905 (2 → 4 de 8): desafios pedagógicos com situação em Xi'an · Beiyuanmen.
+// Issues #889 (0 → 2), #905 (2 → 4) e #919 (4 → 6 de 8): desafios pedagógicos com situação em Xi'an · Beiyuanmen.
 // Valida contrato versionado (`CHALLENGE_SCHEMA`), honestidade de modalidade (sem escuta sem .mp3),
-// ancoragem real nos fios `qingzhensi`, `liangpi`, `zhonglou` e `bangmang` em A1/A2/B1, currículo `zh`,
+// ancoragem real nos fios `qingzhensi`, `liangpi`, `zhonglou`, `bangmang`, `lazi` e `ditu` em A1/A2/B1, currículo `zh`,
 // `vocabAlvo` no lexicon, storylets correspondentes, `QUESTS` global, previsão (`forecast`), `npcProgress`,
 // `activeChallenge`, produção própria (`sayFree` / `choose`) e preservação dos capítulos existentes dos moradores.
 import { readdirSync } from 'node:fs'
@@ -23,18 +23,20 @@ import { validateStoryletWorld } from './validar-storylets.ts'
 
 const mp3 = (): string[] => readdirSync(join(process.cwd(), 'public/voz')).filter(f => f.endsWith('.mp3'))
 
-describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (2 → 4)", () => {
-  it('expõe exatamente 4 desafios e bate a meta desafios === 4 em medir()', () => {
-    expect(DESAFIOS_XIAN).toHaveLength(4)
-    expect(QUESTS_XIAN).toHaveLength(4)
-    expect(xian.challenges).toHaveLength(4)
+describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (4 → 6)", () => {
+  it('expõe exatamente 6 desafios e bate a meta desafios === 6 em medir()', () => {
+    expect(DESAFIOS_XIAN).toHaveLength(6)
+    expect(QUESTS_XIAN).toHaveLength(6)
+    expect(xian.challenges).toHaveLength(6)
     expect(xian.challenges?.map(c => c.id)).toEqual([
       'xian-qingzhensi',
       'xian-liangpi',
       'xian-zhonglou',
       'xian-bangmang',
+      'xian-lazi',
+      'xian-ditu',
     ])
-    expect(medir(xianMapa, xian).desafios).toBe(4)
+    expect(medir(xianMapa, xian).desafios).toBe(6)
   })
 
   it('valida schema versionado, lang zh, porNivel distinto em A1/A2/B1 e zero bloqueio por nível', () => {
@@ -76,7 +78,7 @@ describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (2 → 4)", 
       expect(d.skillsSecundarias ?? [], d.id).not.toContain('escuta')
       expect(d.oportunidades?.escuta ?? 0, d.id).toBe(0)
     }
-    expect(xian.storylets).toHaveLength(4)
+    expect(xian.storylets).toHaveLength(6)
     for (const st of xian.storylets ?? []) {
       expect(st.skills ?? [], st.id).not.toContain('escuta')
     }
@@ -144,7 +146,19 @@ describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (2 → 4)", 
     expect(npcProgress(g0.state, xian, 'liushifu').activeStorylet?.id).toBe('liushifu-zhonglou')
     expect(npcProgress(g0.state, xian, 'fangli').activeStorylet?.id).toBe('fangli-bangmang')
 
-    // 3. Abrir cada nó dos 4 desafios associa o activeChallenge correspondente nos 3 níveis
+    // 2b. Abertura dos fios `lazi` (laobai:roujiamo) e `ditu` (yangayi:piying) ativa `sujing-lazi` e `aqiang-ditu`
+    // sem atropelar os capítulos iniciais (`sujing_kuaidi` e `aqiang_dagu`), e avança após o capítulo inicial.
+    const gNovos = newGame(xian, xianMapa, 'A1', { now: 1200 }, rpg)
+    gNovos.state.flags.push('laobai:roujiamo', 'yangayi:piying')
+    expect(resolveNpcNode(gNovos.state, xian, 'sujing')).toBe('sujing_kuaidi')
+    expect(resolveNpcNode(gNovos.state, xian, 'aqiang')).toBe('aqiang_dagu')
+    expect(npcProgress(gNovos.state, xian, 'sujing').activeStorylet?.id).toBe('sujing-lazi')
+    expect(npcProgress(gNovos.state, xian, 'aqiang').activeStorylet?.id).toBe('aqiang-ditu')
+    gNovos.state.flags.push('sujing:kuaidi', 'jiaren:recado', 'aqiang:dagu', 'meitian:aqiang')
+    expect(resolveNpcNode(gNovos.state, xian, 'sujing')).toBe('sujing_lazi')
+    expect(resolveNpcNode(gNovos.state, xian, 'aqiang')).toBe('aqiang_ditu')
+
+    // 3. Abrir cada nó dos 6 desafios associa o activeChallenge correspondente nos 3 níveis
     // e aceita produção própria (`sayFree`) e escolha (`choose`) registrando evidência do desafio.
     const cenarios: Array<{
       challengeId: string
@@ -200,6 +214,30 @@ describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (2 → 4)", 
           B1: '何姐怎么了？她不舒服吗？我要去看看她。',
         },
       },
+      {
+        challengeId: 'xian-lazi',
+        npc: 'sujing',
+        node: 'sujing_lazi',
+        fimFlag: 'lazi:sujing',
+        distintaDoDe: true,
+        producao: {
+          A1: '太贵了，能不能便宜一点儿？',
+          A2: '辣子和牛肉太贵了，请便宜一点儿！',
+          B1: '这辣子和牛肉太贵了，能少一点儿吗？',
+        },
+      },
+      {
+        challengeId: 'xian-ditu',
+        npc: 'aqiang',
+        node: 'aqiang_ditu',
+        fimFlag: 'ditu:aqiang',
+        distintaDoDe: true,
+        producao: {
+          A1: '我喜欢大鼓，也会说一点儿中文。',
+          A2: '我会说一点儿中文，也很喜欢皮影。',
+          B1: '我会说一点儿中文，也很喜欢大鼓，但不会用刻刀。',
+        },
+      },
     ]
 
     for (const lv of LEVELS) {
@@ -232,7 +270,7 @@ describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (2 → 4)", 
 
     // 4. Também cobre os nós secundários (`nos`) e conclusão via `choose` encerrando os storylets em npcProgress.
     const gFim = newGame(xian, xianMapa, 'A2', { now: 3000 }, rpg)
-    gFim.state.flags.push('xiaoyun:beiyuanmen', 'laoma:paomo', 'liushifu:chuzuche', 'fangli:shouji')
+    gFim.state.flags.push('xiaoyun:beiyuanmen', 'laoma:paomo', 'liushifu:chuzuche', 'fangli:shouji', 'laobai:roujiamo', 'yangayi:piying')
     for (const [node, npc, expectedId] of [
       ['hejie_qingzhensi', 'hejie', 'xian-qingzhensi'],
       ['liushifu_qingzhensi', 'liushifu', 'xian-qingzhensi'],
@@ -242,6 +280,10 @@ describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (2 → 4)", 
       ['aqiang_zhonglou', 'aqiang', 'xian-zhonglou'],
       ['hejie_bangmang', 'hejie', 'xian-bangmang'],
       ['sujing_bangmang', 'sujing', 'xian-bangmang'],
+      ['hejie_lazi', 'hejie', 'xian-lazi'],
+      ['fangli_lazi', 'fangli', 'xian-lazi'],
+      ['laozhou_ditu', 'laozhou', 'xian-ditu'],
+      ['liushifu_ditu', 'liushifu', 'xian-ditu'],
     ] as const) {
       openDialogNode(gFim, node, npc)
       expect(activeChallenge(gFim)?.id, node).toBe(expectedId)
@@ -250,7 +292,14 @@ describe("Xi'an · Beiyuanmen: desafios pedagógicos com situação (2 → 4)", 
       for (let i = 0; i < 5; i++) step(gFim, 1 / 30)
     }
     expect(gFim.state.flags).toEqual(
-      expect.arrayContaining(['qingzhensi:liushifu', 'liangpi:fangli', 'zhonglou:aqiang', 'bangmang:sujing']),
+      expect.arrayContaining([
+        'qingzhensi:liushifu',
+        'liangpi:fangli',
+        'zhonglou:aqiang',
+        'bangmang:sujing',
+        'lazi:fangli',
+        'ditu:liushifu',
+      ]),
     )
     expect(npcProgress(gFim.state, xian, 'aqiang').done).toBe(true)
     expect(npcProgress(gFim.state, xian, 'aqiang').activeStorylet).toBeNull()
