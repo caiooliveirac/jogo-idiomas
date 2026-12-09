@@ -1,0 +1,77 @@
+$ npm run lexico
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 102 cenas, 877 falas, 5.7 palavras/fala, 99.3% na faixa do nível · palavras-alvo em uso: 102, em um lugar só 1, nunca ditas pelo jogador 5
+freiburg A2: 102 cenas, 879 falas, 8.6 palavras/fala, 99% na faixa do nível · palavras-alvo em uso: 107, em um lugar só 1, nunca ditas pelo jogador 1
+freiburg B1: 102 cenas, 881 falas, 11.2 palavras/fala, 98.9% na faixa do nível · palavras-alvo em uso: 106, em um lugar só 0, nunca ditas pelo jogador 3
+strasbourg A1: 87 cenas, 701 falas, 7.1 palavras/fala, 99.5% na faixa do nível · palavras-alvo em uso: 77, em um lugar só 3, nunca ditas pelo jogador 2
+strasbourg A2: 87 cenas, 700 falas, 11 palavras/fala, 99.4% na faixa do nível · palavras-alvo em uso: 76, em um lugar só 1, nunca ditas pelo jogador 1
+strasbourg B1: 87 cenas, 700 falas, 16.3 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 77, em um lugar só 3, nunca ditas pelo jogador 1
+kyoto A1: 91 cenas, 648 falas, 6.1 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 44, em um lugar só 12, nunca ditas pelo jogador 4
+kyoto A2: 91 cenas, 651 falas, 9.1 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 12, nunca ditas pelo jogador 5
+kyoto B1: 91 cenas, 652 falas, 12.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 10, nunca ditas pelo jogador 5
+cairo A1: 39 cenas, 269 falas, 7.3 palavras/fala, 86.9% na faixa do nível · palavras-alvo em uso: 64, em um lugar só 3, nunca ditas pelo jogador 6
+cairo A2: 39 cenas, 269 falas, 10.9 palavras/fala, 87.5% na faixa do nível · palavras-alvo em uso: 64, em um lugar só 3, nunca ditas pelo jogador 6
+cairo B1: 39 cenas, 269 falas, 14.5 palavras/fala, 89% na faixa do nível · palavras-alvo em uso: 64, em um lugar só 2, nunca ditas pelo jogador 6
+xian A1: 37 cenas, 344 falas, 5.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 2, nunca ditas pelo jogador 3
+xian A2: 37 cenas, 344 falas, 9.5 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 2, nunca ditas pelo jogador 1
+xian B1: 37 cenas, 344 falas, 14.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 2, nunca ditas pelo jogador 1
+dublin A1: 35 cenas, 127 falas, 6.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 21, em um lugar só 0, nunca ditas pelo jogador 5
+dublin A2: 35 cenas, 127 falas, 10.4 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 21, em um lugar só 0, nunca ditas pelo jogador 3
+dublin B1: 35 cenas, 127 falas, 15 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 21, em um lugar só 0, nunca ditas pelo jogador 2
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+Código de saída: 0
+
+$ npm run metas -- cairo --eixo missoes --minimo 6
+
+> metas
+> node scripts/metas.mjs cairo --eixo missoes --minimo 6
+
+Cairo · Shari' al-Muizz · missões (fios do caderno): 6 / 6 ✓ bateu, pare aqui
+Código de saída: 0
+
+
+> metas
+> node scripts/metas.mjs cairo
+
+
+Cairo · Shari' al-Muizz (cairo): 7/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: شارع المعز · Shari' al-Muizz, سوق الصاغة · Suq al-Sagha, حارة الدرب الأصفر · Harat al-Darb al-Asfar
+  ✓ área caminhável (m²)                              15168 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    130 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  ✓ moradores com ficha rica na conversa livre            6 / 6
+  · missões (fios do caderno)                             6 / 8
+      já existe: fanus, dikka, roshitta, kora, balah, tilifon
+  ✓ moradores no Guia (perfil de conhecimento)           10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  · desafios pedagógicos com situação                     2 / 8
+      já existe: cairo-fanus, cairo-dikka
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: cairo-ahwa, cairo-qalawun, cairo-sabil-katkhuda
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: cairo-casa1, cairo-casa2, cairo-casa3, cairo-casa4, cairo-casa5, cairo-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: ahwa-sayyid
+  → próximo: cairo-missoes-8 [mission, grupo cairo:gente]
+  → próximo: cairo-kit-12 [motor, grupo cairo:motor]
+  → próximo: cairo-marcos-5 [motor, grupo cairo:motor]
+  → próximo: cairo-interiores-2 [motor, grupo cairo:motor]
+  → próximo: cairo-desafios-4 [mission, grupo cairo:gente]
+  → próximo: cairo-enfeites-3 [motor, grupo cairo:motor]
+
+$ npm run zonas -- --base origin/main --zona cidade:cairo
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:cairo
+
+dentro da zona cidade:cairo (12 arquivos)
+Código de saída: 0

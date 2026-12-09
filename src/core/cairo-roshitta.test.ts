@@ -118,12 +118,20 @@ describe('missão roshitta: estrutura e norte', () => {
     expect(NPC('hoda').node).toBe('hoda_kushari')
     expect(NPC('amira').node).toBe('amira_oda')
     for (const id of ['hasan', 'sayyid', 'salma', 'nadia', 'karim', 'tarek']) expect(NPC(id).capitulos, id).toBeUndefined()
-    // continuações vêm antes de inícios nos 4 moradores derivados
+    // continuações dos fios 1–4 vêm antes do início base nos 4 moradores derivados (lotes posteriores seguem depois)
+    const FIOS_1_4 = /^(fanus|dikka|roshitta|kora):/
     for (const id of ['zeinab', 'hoda', 'omar', 'amira']) {
       const m = NPC(id)
       const baseFlag = m.done
       const idxBase = m.capitulos!.findIndex(c => c.if === baseFlag)
-      expect(idxBase, id).toBe(m.capitulos!.length - 1)
+      expect(idxBase, id).toBeGreaterThanOrEqual(0)
+      m.capitulos!.forEach((c, idx) => {
+        if (FIOS_1_4.test(String(c.if))) expect(idx, `${id} ${c.node}`).toBeLessThan(idxBase)
+        if (idx > idxBase) {
+          // Lotes seguintes têm sua própria flag de conclusão; não podem esconder um capítulo antigo.
+          expect(c.done, `${id} ${c.node}`).not.toMatch(FIOS_1_4)
+        }
+      })
     }
   })
 
