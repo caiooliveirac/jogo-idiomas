@@ -5351,14 +5351,14 @@
       "pt": "«Tamago o tsukatte imasu ka?» Usa ovo?"
     },
     {
-      "id": "kenji-smirv9",
-      "file": "kenji-smirv9.mp3",
+      "id": "kenji-18847ug",
+      "file": "kenji-18847ug.mp3",
       "voice": "kenji",
       "scene": "A1 kenji_aji",
       "city": "kyoto",
       "lang": "ja",
-      "de": "パンは卵と小麦です。",
-      "pt": "«Pan wa tamago to komugi desu.» O pão tem ovo e trigo."
+      "de": "このだんごは、小麦なしです。",
+      "pt": "«Kono dango wa, komugi nashi desu.» Este dango não leva trigo."
     },
     {
       "id": "kenji-1ijqjox",
@@ -10191,14 +10191,14 @@
       "pt": "Tente perguntar: “Isto usa ovo?”."
     },
     {
-      "id": "kenji-xwpgzr",
-      "file": "kenji-xwpgzr.mp3",
+      "id": "kenji-ymhdhc",
+      "file": "kenji-ymhdhc.mp3",
       "voice": "kenji",
       "scene": "A2 kenji_aji",
       "city": "kyoto",
       "lang": "ja",
-      "de": "パンは卵と小麦ですが、だんごはお米ですよ。",
-      "pt": "O pão leva ovo e trigo, mas o dango é feito de arroz."
+      "de": "このだんごはお米で、小麦は入っていませんよ。",
+      "pt": "Este dango é feito de arroz e não contém trigo."
     },
     {
       "id": "kenji-1aq8kfk",
@@ -15331,14 +15331,14 @@
       "pt": "Pergunte ao atendente: “Isto usa ovo?”."
     },
     {
-      "id": "kenji-1rc5ry",
-      "file": "kenji-1rc5ry.mp3",
+      "id": "kenji-kqi9s",
+      "file": "kenji-kqi9s.mp3",
       "voice": "kenji",
       "scene": "B1 kenji_aji",
       "city": "kyoto",
       "lang": "ja",
-      "de": "パンには卵と小麦が入っていますが、このだんごは卵を使っていませんよ。",
-      "pt": "O pão contém ovo e trigo, mas este dango não usa ovo."
+      "de": "このだんごには小麦が入っていません。原材料を見てください。",
+      "pt": "Este dango não contém trigo. Confira a lista de ingredientes."
     },
     {
       "id": "kenji-26wn38",

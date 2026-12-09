@@ -93,6 +93,9 @@ describe('Kyoto: seis fios, invariantes', () => {
       expect(d.sato_omiyage.lines.some(l => l.de.includes('好きだと'))).toBe(true)
       expect(d.sato_omiyage.choices[1].reply!.some(l => l.de.includes('2階'))).toBe(false)
       expect(d.aoi_omiyage.lines.some(l => l.de.includes('家') && l.de.includes('れんしゅう'))).toBe(true)
+      const trigo = d.kenji_aji.choices.find(c => c.info)!
+      expect(trigo.de).toContain('小麦')
+      expect(trigo.reply!.some(l => /小麦(?:なし|は入っていません|が入っていません)/.test(l.de))).toBe(true)
       expect(d.kenji_aji.choices.find(c => c.ok && !c.info)!.de).toContain('だんごは卵を使っていますか')
       const base = [...bases, 'kara:sakura', 'kara:yuki', 'kara:sota', 'omiyage:sato']
       for (const temCartao of [false, true]) {
