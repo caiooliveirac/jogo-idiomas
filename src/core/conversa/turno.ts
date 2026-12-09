@@ -5,7 +5,7 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
 import { normalizar } from './escrita.ts'
 import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
-import { respostaLocal, sugestoesDosItens } from './local.ts'
+import { respostaLocal, sugestoesContextuais } from './local.ts'
 import {
   acharItens, APOIO_POR_FUNCAO_AJUDA, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
@@ -174,11 +174,6 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
   }
 }
 
-function sugestoesLocais(p: Partida, deps: DepsTurno, ped: PedidoTurno): Fala[] {
-  const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
-  return sugestoesDosItens(deps.itens, u?.alvos ?? [])
-}
-
 /** Processa um turno. Mesmo `ped.turno` duas vezes = mesmo resultado e nenhum registro novo. */
 export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTurno): Promise<ResultadoTurno> {
   const salvo = p.turnos[ped.turno]
@@ -205,16 +200,41 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
 
   const contexto = montarContexto(p, f, ped, deps)
+  const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.filter(x => x.texto).slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens, pergunta: perguntaLocal(contexto) }),
+    r: respostaLocal({
+      ficha: f,
+      memoria: m,
+      entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
+      turno: m.turnos,
+      sugestoes: [],
+      itens: deps.itens,
+      pergunta: perguntaLocal(contexto),
+      adaptacao: contexto.adaptacao,
+      assuntosNpc: ped.assuntos,
+      unidadeAlvos: u?.alvos,
+    }),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
-  if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
+  if (r.sugestoes.length < 2) {
+    r.sugestoes = sugestoesContextuais({
+      ficha: f,
+      itens: deps.itens,
+      ultimasFalas: [...r.fala, ...m.ultimasFalas],
+      assunto: r.assunto || m.assuntos[0] || '',
+      entrada: abrir ? '' : entrada,
+      adaptacao: contexto.adaptacao,
+      assuntosNpc: ped.assuntos,
+      unidadeAlvos: u?.alvos,
+      existentes: r.sugestoes,
+      abrir,
+    })
+  }
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const evidencias = observarTurno(p.registro, {
