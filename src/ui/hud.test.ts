@@ -1,3 +1,4 @@
+import { ic } from './icones.ts'
 import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { freiburg } from '../content/freiburg.ts'
@@ -759,7 +760,7 @@ describe('tela inicial e HUD portáteis: Strasbourg e cidade sintética sem camp
       g.state.convite = { quem: 'nico', node: '', flags: [], livre: true }
       hud.update(g, view)
       expect(get('#acao').hidden).toBe(false)
-      expect(get('#acao').textContent).toBe('💬 Nico')
+      expect(get('#acao').innerHTML).toBe(`${ic('conversa')} Nico`)
       get('#acao').onclick?.()
       expect(g.state.conviteLivreAceito).toBe('nico')
       expect(g.state.convite).toBeNull()
@@ -797,7 +798,7 @@ describe('direção do texto-alvo', () => {
       const attr = `lang="${lang}" dir="rtl"`
       expect(html).toContain(`<span class="de" ${attr}>أهلا</span>`)
       expect(html).toContain(`data-c="0"><span ${attr}>أهلا</span><small>Olá</small>`)
-      expect(html).toContain(`data-h="repeat">🔁 <span ${attr}>تاني</span>`)
+      expect(html).toContain(`data-h="repeat">${ic('repetir')} <span ${attr}>تاني</span>`)
       expect(html).toContain(`<span ${attr}>سلام</span><small>sair da conversa</small>`)
       expect(html).toMatch(new RegExp(`<input name="t"[^>]*${attr}>`))
       expect(bubble).toContain(`<span ${attr}>أهلا</span><small>Olá</small>`)
@@ -861,7 +862,7 @@ describe('cena #dialogo numa tela só: barra única, sub-painel exclusivo, alvo-
       .map(m => m[1])
 
   const countInputs = (html: string) => (html.match(/<input\b/g) ?? []).length
-  const countMics = (html: string) => (html.match(/>🎤<\/button>/g) ?? []).length
+  const countMics = (html: string) => (html.match(/data-ic="mic"/g) ?? []).length
 
   it('mantém no máximo 1 campo de texto, 1 botão 🎤 e <= 1 sub-painel aberto em todos os estados', () => {
     const g = newGame(freiburg, freiburgMapa, 'A2', { freeExplore: true, now: 2000 }, rpg)

@@ -7,6 +7,7 @@
 // Toda resposta por toque em sugestão entra como apoio (sugestoesMostradas), nunca como domínio.
 // O aparelho só manda o turno; quem responde e guarda a memória é o servidor (conta). Sem rede, o modo local
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
+import { ic } from './icones.ts'
 import { rtlAttr } from './direcao-texto.ts'
 import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { acharItens } from '../core/conversa/motor.ts'
@@ -119,7 +120,7 @@ export const rotuloEstadoVoz = (e: EstadoVoz) => ESTADO_VOZ[e]
 export function renderBarraVozHtml(o: { ativa: boolean; destaque: boolean; estado: EstadoVoz; suportado: boolean }): string {
   if (!o.suportado) return '<div class="cl-voz"><small class="cl-voz-dica">Conversa por voz indisponível neste navegador: escreva.</small></div>'
   return `<div class="cl-voz${o.destaque ? ' cl-voz-destaque' : ''}" data-estado="${o.estado}">
-        <button type="button" class="cl-voz-btn alvo-toque" aria-pressed="${o.ativa}">${o.ativa ? '⏹ Parar voz' : '🎙️ Conversa por voz'}</button>
+        <button type="button" class="cl-voz-btn alvo-toque" aria-pressed="${o.ativa}">${o.ativa ? `${ic('parar')} Parar voz` : `${ic('microfone-voz')} Conversa por voz`}</button>
         <span class="cl-voz-estado" role="status" aria-live="polite">${esc(rotuloEstadoVoz(o.estado))}</span>
         ${o.destaque || o.ativa ? '<small class="cl-voz-dica">Toque uma vez e fale. Pode interromper a qualquer momento.</small>' : ''}
       </div>`
@@ -127,7 +128,7 @@ export function renderBarraVozHtml(o: { ativa: boolean; destaque: boolean; estad
 
 /** Balão da fala do morador, endereçável por turno e índice (para tocar, marcar o que tocou e o que foi cortado). */
 export function renderBalaoHtml(f: Fala, c: Camadas, lang: string, i: number, lexicon?: readonly Word[]): string {
-  return `<p class="cl-balao" data-i="${i}"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">🔊</button>${renderFala(f, c, lang, lexicon)}</p>`
+  return `<p class="cl-balao" data-i="${i}"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">${ic('som')}</button>${renderFala(f, c, lang, lexicon)}</p>`
 }
 
 /** Marca discreta do balão cortado: o jogador vê onde interrompeu. */
@@ -155,16 +156,16 @@ export interface ConsultaCidade {
 
 /** Barra única de resposta na base: ajuda (💡), campo de texto, 🌐 Traduzir, 🎤 (idioma da cidade ou PT) e enviar (➤). Função pura. */
 export function renderClFormHtml(lang: string, voz: { suportado: boolean; idioma: IdiomaVoz } = { suportado: true, idioma: 'alvo' }): string {
-  return `<form class="cl-form"><button type="button" class="cl-ajuda-btn alvo-toque" aria-expanded="false" aria-label="Ajuda para responder" title="Ajuda para responder">💡</button><input class="alvo-toque" name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
+  return `<form class="cl-form"><button type="button" class="cl-ajuda-btn alvo-toque" aria-expanded="false" aria-label="Ajuda para responder" title="Ajuda para responder">${ic('ideia')}</button><input class="alvo-toque" name="t" autocomplete="off" maxlength="300" placeholder="${placeholderDe(lang)}" lang="${esc(lang)}"${rtlAttr(lang)}>
         ${renderBotaoTraduzirHtml()}
         ${renderVozHtml({ prefixo: 'cl', lang, idioma: voz.idioma, suportado: voz.suportado })}
-        <button type="submit" class="alvo-toque" aria-label="enviar">➤</button></form>`
+        <button type="submit" class="alvo-toque" aria-label="enviar">${ic('enviar')}</button></form>`
 }
 
 /** Bloco retrátil "💬 Perguntar sobre a cidade" (mesma UI do diálogo clássico). Função pura. */
 export function renderPerguntarCidadeHtml(view: NpcAskView, aberto = false): string {
   return `<details class="cl-perguntar"${aberto ? ' open' : ''}>
-        <summary class="alvo-toque">💬 Perguntar sobre a cidade</summary>
+        <summary class="alvo-toque">${ic('conversa')} Perguntar sobre a cidade</summary>
         <div class="cl-perguntar-corpo">${renderNpcAskHtml(view)}</div>
       </details>`
 }
@@ -344,8 +345,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
           <button type="button" class="alvo-toque" data-cam="pt" aria-pressed="${camadas.pt}">PT tradução</button>
         </div>
         <button type="button" class="cl-teste-btn alvo-toque" aria-label="Teste da voz: tempos por turno e amostras" aria-pressed="false">⏱️ Teste</button>
-        ${d.voz && fabricaVoz ? '<button type="button" class="cl-continua alvo-toque" aria-pressed="false" aria-label="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho" title="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho">🎧</button>' : ''}
-        <button type="button" class="cl-caderno-btn alvo-toque" aria-expanded="false" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">📒</button>
+        ${d.voz && fabricaVoz ? `<button type="button" class="cl-continua alvo-toque" aria-pressed="false" aria-label="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho" title="Conversa contínua: quando o morador termina de falar, o microfone abre sozinho">${ic('fones')}</button>` : ''}
+        <button type="button" class="cl-caderno-btn alvo-toque" aria-expanded="false" aria-label="Caderno: o que aprendi, viagem e prova, outro aparelho">${ic('caderno')}</button>
         <button type="button" class="cl-expandir alvo-toque" aria-expanded="false" aria-label="Expandir conversa para tela cheia" title="Expandir conversa para tela cheia">▲</button>
         <button type="button" class="cl-fechar alvo-toque" aria-label="Sair da conversa (Esc)">✕</button></header>
       <div class="cl-caderno" data-subpainel="caderno" hidden></div>
@@ -512,11 +513,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       const sugHtml = renderSugestoesHtml(sugestoes, camadas, ficha.lang)
         || '<small class="cl-ajuda-vazio">Escreva do seu jeito, em português se quiser.</small>'
       ajudaEl.innerHTML = `<div class="cl-subpainel-topo">
-          <strong>💡 Ajuda para responder</strong>
+          <strong>${ic('ideia')} Ajuda para responder</strong>
           <button type="button" class="cl-subpainel-fechar alvo-toque" aria-label="Fechar ajuda">✕</button>
         </div>
         <div class="cl-sugestoes">${sugHtml}</div>
-        ${consulta ? '<button type="button" class="cl-abrir-cidade alvo-toque">💬 Perguntar sobre a cidade</button>' : ''}
+        ${consulta ? `<button type="button" class="cl-abrir-cidade alvo-toque">${ic('conversa')} Perguntar sobre a cidade</button>` : ''}
         <div class="cl-ajuda-slot" data-slot="ajuda-718"></div>`
       ajudaEl.hidden = false
       ligarSugestoes(ajudaEl)
@@ -534,9 +535,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         voz: { suportado: Boolean(fabricaVoz), idioma: vozCidade.idioma },
       }
       cidadeEl.innerHTML = `<div class="cl-subpainel-topo">
-          <strong>💬 Perguntar sobre a cidade</strong>
+          <strong>${ic('conversa')} Perguntar sobre a cidade</strong>
           <div class="cl-subpainel-acoes">
-            <button type="button" class="cl-voltar-ajuda alvo-toque" aria-label="Voltar para ajuda" title="Voltar para ajuda">💡</button>
+            <button type="button" class="cl-voltar-ajuda alvo-toque" aria-label="Voltar para ajuda" title="Voltar para ajuda">${ic('ideia')}</button>
             <button type="button" class="cl-subpainel-fechar alvo-toque" aria-label="Voltar à conversa">✕</button>
           </div>
         </div>
@@ -579,7 +580,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
     const desenharCaderno = () => {
       cadEl.innerHTML = `<div class="cl-subpainel-topo">
-          <strong>📒 Caderno</strong>
+          <strong>${ic('caderno')} Caderno</strong>
           <button type="button" class="cl-subpainel-fechar alvo-toque" aria-label="Fechar caderno">✕</button>
         </div>
         ${htmlCaderno(ficha.lang)}`

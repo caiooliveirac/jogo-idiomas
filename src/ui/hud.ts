@@ -1,4 +1,5 @@
 // Interface HTML por cima do canvas (T-03 + issues #3, #4, #7, #25 e #28). Português na UI, idioma alvo no conteúdo.
+import { ic } from './icones.ts'
 import { aplicarRotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { Game } from '../core/game.ts'
 import {
@@ -404,11 +405,11 @@ export function renderDialogHtml(
     renderVocabText(w.de, [w], { source: 'dialogo', context: cs.find(c => new RegExp(w.re, 'iu').test(c.de))?.de })).join(' ')}</p>` : ''
   const locked = lockedChoices(g).map(c => {
     const sk = g.rpg.skills.find(k => k.id === c.skill)
-    return `<button type="button" class="escolha trancada alvo-toque" disabled>🔒 ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '')}</small></button>`
+    return `<button type="button" class="escolha trancada alvo-toque" disabled>${ic('cadeado')} ${esc(sk?.pt ?? c.skill ?? '')} <small>skill de ${esc(g.rpg.jobs.find(j => j.id === sk?.job)?.pt ?? '')}</small></button>`
   }).join('')
   const bye = g.city.helpers.bye
   const sair = bye
-    ? `<button type="button" class="escolha despedida alvo-toque" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">👋 <span lang="${esc(g.city.lang)}"${dir}>${esc(bye)}</span><small>sair da conversa</small></button>`
+    ? `<button type="button" class="escolha despedida alvo-toque" data-sair aria-label="${esc(`Despedir-se e sair: ${bye}`)}">${ic('tchau')} <span lang="${esc(g.city.lang)}"${dir}>${esc(bye)}</span><small>sair da conversa</small></button>`
     : ''
 
   // (b) Ações reais de profissão disponíveis para este NPC (#4)
@@ -495,9 +496,9 @@ export function renderDialogHtml(
   })()
 
   const tabLabels: Record<DialogSubpanel, string> = {
-    palavras: '📖 Palavras',
-    profissao: '🛠️ Profissão',
-    perguntar: '💬 Perguntar fora de missão',
+    palavras: `${ic('livro')} Palavras`,
+    profissao: `${ic('ferramentas')} Profissão`,
+    perguntar: `${ic('conversa')} Perguntar fora de missão`,
   }
   const drawerHtml = availableSubpanels.length
     ? `<div id="dialogo-drawer" class="dialogo-drawer"${activeSubpanel ? '' : ' hidden'}>
@@ -511,17 +512,17 @@ export function renderDialogHtml(
     : ''
 
   const apoioHtml = s.node
-    ? `<div class="apoio"><button type="button" class="alvo-toque" data-h="repeat">🔁 ${alvo(g.city.helpers.repeat)}</button><button type="button" class="alvo-toque" data-h="slow">🐢 ${alvo(g.city.helpers.slow)}</button></div>`
+    ? `<div class="apoio"><button type="button" class="alvo-toque" data-h="repeat">${ic('repetir')} ${alvo(g.city.helpers.repeat)}</button><button type="button" class="alvo-toque" data-h="slow">${ic('devagar')} ${alvo(g.city.helpers.slow)}</button></div>`
     : ''
 
   const barraPrincipal = s.node && activeSubpanel !== 'perguntar'
-    ? `<form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"${dir}><button type="button" class="mic alvo-toque" title="falar" aria-label="falar resposta">🎤</button><button type="submit" class="enviar alvo-toque" aria-label="enviar resposta">➤</button></form>`
+    ? `<form class="livre"><input name="t" placeholder="Ou responda com suas palavras…" autocomplete="off" lang="${esc(g.city.lang)}"${dir}><button type="button" class="mic alvo-toque" title="falar" aria-label="falar resposta">${ic('mic')}</button><button type="submit" class="enviar alvo-toque" aria-label="enviar resposta">${ic('enviar')}</button></form>`
     : s.node && activeSubpanel === 'perguntar'
-      ? `<button type="button" class="dialogo-voltar alvo-toque" data-fechar-subpainel aria-label="Voltar para a barra de resposta">↩ Voltar à resposta</button>`
+      ? `<button type="button" class="dialogo-voltar alvo-toque" data-fechar-subpainel aria-label="Voltar para a barra de resposta">${ic('voltar')} Voltar à resposta</button>`
       : ''
 
   const maisBtn = availableSubpanels.length
-    ? `<button type="button" class="dialogo-mais alvo-toque" data-dialogo-mais aria-expanded="${activeSubpanel !== null}" aria-controls="dialogo-drawer" aria-label="${activeSubpanel !== null ? 'Fechar ajuda e mais opções' : 'Abrir ajuda e mais opções'}" title="Ajuda e mais opções">💡</button>`
+    ? `<button type="button" class="dialogo-mais alvo-toque" data-dialogo-mais aria-expanded="${activeSubpanel !== null}" aria-controls="dialogo-drawer" aria-label="${activeSubpanel !== null ? 'Fechar ajuda e mais opções' : 'Abrir ajuda e mais opções'}" title="Ajuda e mais opções">${ic('ideia')}</button>`
     : ''
 
   const barraHtml = barraPrincipal || maisBtn
@@ -534,7 +535,7 @@ export function renderDialogHtml(
 
   return `<div class="dialogo-topo">
       ${apoioHtml}
-      <button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">✕</button>
+      <button type="button" class="dialogo-fechar alvo-toque" data-sair aria-label="Sair da conversa (Esc)">${ic('fechar')}</button>
     </div>
     <div class="dialogo-corpo">
       <div class="falas">${lines}</div>
@@ -1031,12 +1032,16 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const convite = !c && s.phase === 'explorar' ? s.convite : null
       btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
       btn.classList?.toggle('falar', Boolean(convite))
-      if (c) btn.textContent = interacaoAtividade(g)?.rotulo ?? 'Pegar'
-      else if (convite) btn.textContent = `💬 ${g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'}`
-      else if (nearAct) btn.textContent = nearAct.label
-      else if (nearPortal) btn.textContent = nearPortal.label
-      else if (nearOrder) btn.textContent = nearOrder.actionLabel
-      else if (nearDiscovery) btn.textContent = nearDiscovery.actionLabel
+      // convite ganha o ícone de conversa; o HTML só é refeito quando o rótulo muda (isto roda a cada quadro)
+      const rotuloAcao = c ? interacaoAtividade(g)?.rotulo ?? 'Pegar'
+        : convite ? g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'
+        : nearAct ? nearAct.label : nearPortal ? nearPortal.label : nearOrder ? nearOrder.actionLabel : nearDiscovery ? nearDiscovery.actionLabel : null
+      const chaveAcao = rotuloAcao === null ? null : `${convite ? 'c' : 't'}:${rotuloAcao}`
+      if (chaveAcao !== null && btn.dataset.rotulo !== chaveAcao) {
+        btn.dataset.rotulo = chaveAcao
+        if (convite) btn.innerHTML = `${ic('conversa')} ${esc(rotuloAcao!)}`
+        else btn.textContent = rotuloAcao
+      }
 
       const banner = document.querySelector<HTMLElement>('#interior-banner')
       if (banner) {

@@ -1,6 +1,7 @@
 // Interface HTML/SVG local das descobertas de informação orientadas a dados
 // (sem hardcoding de personagem, cidade ou ID).
 // Renderizadores puros testáveis sem navegador + controlador DOM leve para #descoberta.
+import { ic } from './icones.ts'
 import {
   activeDiscoveryDestination,
   activeDiscoveryPointInCity,
@@ -307,7 +308,7 @@ export function renderDiscoveryPanelHtml(opts: RenderDiscoveryPanelOpts): string
       <h3>Produção própria opcional <small>teclado registra escrita · microfone registra fala</small></h3>
       <form class="livre descoberta-form" data-discovery-form="production">
         <input name="t" type="text" autocomplete="off" lang="${esc(discovery.lang)}" placeholder="${esc(placeholder)}" aria-label="${esc(`Escrever resposta em ${langName}`)}">
-        ${speechSupported ? `<button type="button" class="mic alvo-toque" data-discovery-action="mic" title="Falar resposta (registra fala)" aria-label="Falar resposta pelo microfone">🎤</button>` : ''}
+        ${speechSupported ? `<button type="button" class="mic alvo-toque" data-discovery-action="mic" title="Falar resposta (registra fala)" aria-label="Falar resposta pelo microfone">${ic('mic')}</button>` : ''}
         <button type="submit" class="missao-ir alvo-toque" data-discovery-action="submit-writing" aria-label="Enviar resposta escrita">Enviar escrita</button>
       </form>
     </section>`

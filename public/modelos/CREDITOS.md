@@ -196,3 +196,9 @@ Tripo Studio (conta do Caio), multivista HD v3.5 ou imagem única HD v3.1, textu
 Nenhum `<cidade>-estacao.glb` ainda: a execução de 07/12/2026 não tinha o cliente Tripo nem credencial (0 créditos
 consumidos, 0 gerações). As cinco estações usam o kit diorama de `src/render/estacao.ts`. Ao gerar, registrar aqui
 uma linha por estação (task/model ID, créditos, sha256) — `src/render/estacoes.test.ts` confere.
+
+## Interface: fontes e ícones (09/12/2026)
+
+Fontes Nunito e Fraunces (SIL Open Font License 1.1) pelo npm `@fontsource/nunito` e `@fontsource/fraunces` 5.3.1,
+só latim e latim estendido (`src/ui/fontes.css`). Ícones dos botões copiados do Lucide 1.89 (licença ISC,
+https://lucide.dev) para `src/ui/icones.ts`. Nenhum gasto pago.

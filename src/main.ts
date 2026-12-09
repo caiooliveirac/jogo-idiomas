@@ -49,7 +49,9 @@ import { normalizeHero } from './core/rpg.ts'
 import { toasts } from './ui/ficha.ts'
 import { createMinimap } from './ui/minimapa.ts'
 import { createPainel } from './ui/painel.ts'
+import './ui/fontes.css' // Nunito e Fraunces (tema da interface); o cartão de chegada usa o fallback até o motor baixar
 import './ui/painel.css'
+import { ic } from './ui/icones.ts'
 import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
 import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
@@ -1648,7 +1650,7 @@ missaoHud.onclick = abrirMissoesPorToque
 // #fichaBtn é a guia Herói do caderno (src/ui/painel.ts liga o clique)
 const som = document.querySelector('#som') as HTMLButtonElement
 const syncMuteButton = () => {
-  som.textContent = muted ? '🔇' : '🔊'
+  som.innerHTML = ic(muted ? 'mudo' : 'som')
   som.setAttribute('aria-pressed', String(muted))
   som.setAttribute('aria-label', muted ? 'Som desligado (modo mudo)' : 'Som ligado')
   som.classList.toggle('mudo', muted)
