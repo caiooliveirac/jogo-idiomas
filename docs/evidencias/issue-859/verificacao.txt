@@ -1,0 +1,93 @@
+# Evidências da issue #859 (r2t6 da missão #819)
+Branch: agente/859-escrever-20-fichas-autorais-e-jeito-de-e
+Commit implementação: f21490a7
+
+## 1. Contagem de fichas autorais × derivadas e unicidade de jeitoDeEnsinar
+freiburg: autorais=21, derivadas=0, jeitosUnicos=21
+  ids: ana, hanna, haruto, hoffmann, hug, jonas, joris, klara, lena, lenz, lukas, meier, mia, nico, opa, seidel, selin, sommer, vogt, weber, yilmaz
+strasbourg: autorais=12, derivadas=0, jeitosUnicos=12
+  ids: bastien, camille, colette, etienne, henri, joris, lucie, marguerite, mathis, odile, roux, theo
+
+## 2. Metas das cidades (Freiburg e Strasbourg)
+
+Freiburg · Münsterplatz (freiburg): 11/11 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: Konviktstraße, Fischerau, Salzstraße
+  ✓ área caminhável (m²)                              15620 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)     56 / 24
+  ✓ moradores com corpo do elenco                        15 / 10
+      já existe: lena, hug, mia, hoffmann, yilmaz, meier, joris, sommer, lenz, seidel, nico, selin, ana, haruto, vogt
+  ✓ moradores na conversa livre                          21 / 6
+  ✓ missões (fios do caderno)                            22 / 8
+      já existe: prova-elo, quinta, corrida, oficina, pao, barco, forma, estrada, temporada, bicicleta, cafe, meu-barco, cafe-nico, stammtisch-semanal, stempelkarte, feira, dia-e-noite, kyoto, carimbos, praca, kroko, mosaik
+  ✓ prédios realistas (modelo próprio)                    8 / 8  (motor visual)
+      já existe: muenster, kaufhaus, weinstube, schwabentor, martinstor, archiv, kornhaus, werkstatt
+  ✓ variações do kit de casario                          20 / 12  (motor visual)
+      já existe: casa1, casa2, casa3, casa4, casa5, casa6, casa7, casa8, casa9, casa10, casa11, casa12, casa13, casa14, casa15, casa16, casa17, casa18, canal_casa1, canal_casa2
+  ✓ enfeites e barracas modelados                        14 / 8  (motor visual)
+      já existe: canal_ponte, crocodilo, placa_brezel, placa_uva, cucos, bonde, gargula, mercado6, mercado1, mercado2, mercado3, mercado4, mercado5, fischbrunnen
+  ✓ interiores visitáveis                                 6 / 3  (motor visual)
+      já existe: padaria-hug, antiquario-weber, weinstube-seidel, werkstatt-sommer, stadtarchiv, quarto-heroi
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: Rue Mercière, Rue du Vieux-Marché-aux-Poissons, Rue des Moulins
+  ✓ área caminhável (m²)                              15330 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)     68 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: roux, henri, joris, mathis, lucie, bastien, odile, colette, etienne, marguerite
+  ✓ moradores na conversa livre                          12 / 6
+  ✓ missões (fios do caderno)                            13 / 8
+      já existe: dedicace, metier, dimanche-place, metier-henri, route-joris, table-lucie, guide-bastien, lettre, ponts, gravure, fenetres, horloge, fournee
+  · prédios realistas (modelo próprio)                    4 / 8  (motor visual)
+      já existe: strasbourg-cathedrale, strasbourg-kammerzell, strasbourg-roux, strasbourg-ponts-couverts
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: strasbourg-casa1, strasbourg-casa2, strasbourg-casa3, strasbourg-casa4, strasbourg-casa5, strasbourg-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: boulangerie-roux
+  → próximo: strasbourg-marcos-6 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-kit-12 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-interiores-2 [motor, grupo strasbourg:motor]
+  → próximo: strasbourg-enfeites-3 [motor, grupo strasbourg:motor]
+
+## 3. Resumo do npm run check && npm run build (exit 0)
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+   ✓ elenco: escala, passo e gestos (71)
+ ✓ src/core/validar-entrega.test.ts (1 test) 14181ms
+ ✓ src/core/validar-conteudo.test.ts (23 tests) 5635ms
+     ✓ aprova todos os interiores em escala, porta, balcão, corredores, spawn, retorno e alcançabilidade 516ms
+   ✓ validarRuas (4)
+     ✓ o validador de conteúdo (npm run validar) reprova rua quebrada 684ms
+     ✓ validarRuas e validateWorldContent aprovam 343ms
+ ✓ src/core/curriculo.test.ts (38 tests) 950ms
+   ✓ runBot na escala humana (1,45 m/s andar / 4,5 m/s perseguição) (1)
+ ✓ src/core/strasbourg-curriculo.test.ts (16 tests) 562ms
+     ✓ validarRuas e validateWorldContent aprovam 323ms
+ ✓ src/core/dublin-curriculo.test.ts (13 tests) 126ms
+ ✓ src/core/kyoto-curriculo.test.ts (6 tests) 76ms
+ ✓ scripts/validar-offline-apple.test.ts (5 tests) 97ms
+ ✓ src/core/cairo-curriculo.test.ts (4 tests) 62ms
+ ✓ src/core/lista-alvo.test.ts (8 tests) 28ms
+ ✓ src/core/xian-curriculo.test.ts (3 tests) 15ms
+ ✓ src/core/freiburg-curriculo.test.ts (3 tests) 10ms
+ Test Files  273 passed (273)
+      Tests  4400 passed | 1 expected fail | 1 skipped (4402)
+   Duration  780.45s (tests 88%, import 12%)
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+lista-alvo de A1: em dia
+lista-alvo de A2: em dia
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+  [ ] Vault Obsidian: sincronizar docs/vault-patch.md em ~/Idiomas/Idiomas no Mac e rodar `npm run peso`.
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs && vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts
+✓ built in 1.52s
+✓ built in 465ms
+
+## 4. Conferência de zonas (vs origin/mission/819)
+src/content/conversa/freiburg.ts
+src/content/conversa/strasbourg.ts
+src/content/data/conhecimento.json
+src/core/conhecimento-revisao.test.ts
+src/core/conversa/freiburg.test.ts
+src/core/conversa/strasbourg-revisao.test.ts
+src/core/conversa/strasbourg.test.ts
+src/core/strasbourg-curriculo.test.ts
