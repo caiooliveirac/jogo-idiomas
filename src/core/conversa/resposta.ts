@@ -18,7 +18,7 @@ export function lerResposta(texto: string): RespostaNpc | null {
   let o: Record<string, unknown>
   try { o = JSON.parse(texto.slice(ini, fim + 1)) } catch { return null }
   const r: RespostaNpc = {
-    fala: falas(o.fala, 3),
+    fala: falas(o.fala, 4),
     sentido: str(o.sentido, 200),
     entendeu: o.entendeu !== false,
     reformulacao: falas(o.reformulacao, 1),

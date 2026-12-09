@@ -113,6 +113,24 @@ export function renderBalaoHtml(f: Fala, c: Camadas, lang: string, i: number): s
 /** Marca discreta do balão cortado: o jogador vê onde interrompeu. */
 export const MARCA_INTERROMPIDA = '<small class="cl-interrompida">(interrompida)</small>'
 
+/** Texto do selo discreto exibido no cabeçalho quando o turno veio do motor local (sem internet ou fallback do servidor). */
+export const TEXTO_MODO_OFFLINE = 'modo offline · conversa limitada'
+
+/** Selo discreto de modo offline no cabeçalho da conversa. Função pura. */
+export function renderAvisoOfflineHtml(offline: boolean): string {
+  return `<span class="cl-offline" role="status" aria-live="polite"${offline ? '' : ' hidden'}>${offline ? TEXTO_MODO_OFFLINE : ''}</span>`
+}
+
+/** Mostra o selo discreto quando o turno veio de `origem === 'local'` e oculta assim que voltar para `origem === 'api'`. */
+export function atualizarAvisoOffline(el: Pick<HTMLElement, 'hidden' | 'textContent'> | null, origem: 'api' | 'local'): boolean {
+  const offline = origem === 'local'
+  if (el) {
+    el.hidden = !offline
+    el.textContent = offline ? TEXTO_MODO_OFFLINE : ''
+  }
+  return offline
+}
+
 /** Rota jogável direta: `?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1`. Devolve null se o morador não tem ficha. */
 export function rotaConversaDaUrl(busca: URLSearchParams, fichas: Record<string, unknown> | undefined): { npc: string; nivel: Level; voz: boolean; teste: boolean } | null {
   const npc = busca.get('conversa')
@@ -307,6 +325,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     el.setAttribute('role', 'dialog')
     el.setAttribute('aria-label', `Conversa com ${ficha.nome}`)
     el.innerHTML = `<header><b>${esc(ficha.nome)}</b>
+        ${renderAvisoOfflineHtml(false)}
         <div class="cl-camadas" role="group" aria-label="mostrar">
           <button type="button" data-cam="orig" aria-pressed="${camadas.orig}">${ROTULO_ORIG[ficha.lang] ?? 'あ'} original</button>
           ${temRomanizacao(ficha.lang) ? `<button type="button" data-cam="rom" aria-pressed="${camadas.rom}">Aa ${ROMANIZACAO_UI[ficha.lang] ?? 'romanização'}</button>` : ''}
@@ -356,6 +375,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     vv?.addEventListener('scroll', ajustarViewport)
     const falas = raiz.querySelector('.cl-falas') as HTMLElement
     const status = raiz.querySelector('.cl-status') as HTMLElement
+    const offlineEl = raiz.querySelector<HTMLElement>('.cl-offline')
     const input = raiz.querySelector('form.cl-form input') as HTMLInputElement
     const formEl = raiz.querySelector<HTMLFormElement>('form.cl-form')!
     let sugestoes: Fala[] = []
@@ -468,7 +488,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         historico.push({ quem: 'npc', texto: ultimaFala.orig })
         if (historico.length > 8) historico.splice(0, historico.length - 8)
       }
-      status.textContent = r.metricas.origem === 'local' ? 'sem conexão: conversa local (fica guardada)' : ''
+      atualizarAvisoOffline(offlineEl, r.metricas.origem)
+      status.textContent = ''
       const aviso = d.aoResultado(r, ficha, { entrada: opts.entrada ?? '', canal: opts.falado ? 'fala' : 'escrita' })
       if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p); falas.scrollTop = falas.scrollHeight }
       if (rp.acao === 'despedir') status.textContent = 'a conversa terminou (pode continuar se quiser)'
@@ -901,6 +922,6 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     encerrarVoz: () => sessaoAtual?.encerrar(),
     telemetria, conectar, turno, codigoParaOutroAparelho, vincular, partida: () => conta.partida(),
     temFicha: (npc: string) => Boolean(d.fichas[npc]),
-    derivada: (npc: string) => Boolean(d.fichas[npc]?.derivada),
+    derivada: (npc: string) => Boolean(d.fichas[npc]?.cenaPrimeiro || d.fichas[npc]?.derivada),
   }
 }

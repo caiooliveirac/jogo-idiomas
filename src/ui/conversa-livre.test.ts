@@ -1,7 +1,7 @@
 // Interface da conversa livre (sem navegador): camadas por idioma; alemão não tem romanização.
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { MARCA_INTERROMPIDA, placeholderDe, renderBalaoHtml, renderBarraVozHtml, renderClFormHtml, renderFala, renderPerguntarCidadeHtml, rotaConversaDaUrl, rotuloEstadoVoz, temRomanizacao, vozDe } from './conversa-livre.ts'
+import { atualizarAvisoOffline, MARCA_INTERROMPIDA, placeholderDe, renderAvisoOfflineHtml, renderBalaoHtml, renderBarraVozHtml, renderClFormHtml, renderFala, renderPerguntarCidadeHtml, rotaConversaDaUrl, rotuloEstadoVoz, temRomanizacao, TEXTO_MODO_OFFLINE, vozDe } from './conversa-livre.ts'
 import { criarTelemetria, moradoresParaTeste, normalizarVozes, renderPainelTesteHtml, type MetricaTurnoVoz } from './voz-metricas.ts'
 import { FICHAS } from '../content/conversa/index.ts'
 
@@ -230,5 +230,67 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     const { cl } = await base({ fetch: f, apiBase: '/outra/api/' })
     await cl.conectar()
     expect(urls).toEqual(['/outra/api/conta'])
+  })
+
+  it('selo discreto de modo offline (#835): aparece com origem local e some ao voltar para api', async () => {
+    expect(renderAvisoOfflineHtml(false)).toBe('<span class="cl-offline" role="status" aria-live="polite" hidden></span>')
+    expect(renderAvisoOfflineHtml(true)).toBe(`<span class="cl-offline" role="status" aria-live="polite">${TEXTO_MODO_OFFLINE}</span>`)
+
+    const selo: Pick<HTMLElement, 'hidden' | 'textContent'> = { hidden: true, textContent: '' }
+    expect(atualizarAvisoOffline(selo, 'local')).toBe(true)
+    expect(selo).toEqual({ hidden: false, textContent: TEXTO_MODO_OFFLINE })
+    expect(atualizarAvisoOffline(selo, 'api')).toBe(false)
+    expect(selo).toEqual({ hidden: true, textContent: '' })
+    expect(atualizarAvisoOffline(selo, 'local')).toBe(true)
+    expect(selo).toEqual({ hidden: false, textContent: TEXTO_MODO_OFFLINE })
+
+    // Simula fallback do servidor (`origem: 'local'`) seguido de recuperação (`origem: 'api'`)
+    let turnoN = 0
+    const respServidor = (origem: 'api' | 'local') => ({
+      resultado: {
+        turno: `t-srv-${turnoN}`,
+        resposta: { fala: [{ orig: 'こんにちは', rom: 'Konnichiwa', pt: 'Olá' }], sentido: 'oi', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'oi', acao: 'nenhuma', item: '', resolveu: [] },
+        evidencias: [], venda: null,
+        metricas: { modelo: origem === 'local' ? 'local' : 'claude-opus', latenciaMs: 10, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem },
+        erros: { novos: [], acertou: [] }, repetido: false,
+      },
+    })
+    const f = (async (u: string) => {
+      if (String(u).endsWith('/conta')) return new Response(JSON.stringify({ ok: true, conta: 'c-teste', partida: { registro: { evidencias: [], segundos: {}, erros: [] }, relacoes: {}, turnos: {} } }), { status: 200, headers: { 'content-type': 'application/json' } })
+      turnoN++
+      return new Response(JSON.stringify(respServidor(turnoN === 1 ? 'local' : 'api')), { status: 200, headers: { 'content-type': 'application/json' } })
+    }) as typeof fetch
+    const { cl } = await base({ fetch: f, apiBase: '/jogo/api' })
+    const rLocal = await cl.turno(ped('t-srv-1', 'olá'))
+    expect(rLocal.metricas.origem).toBe('local')
+    atualizarAvisoOffline(selo, rLocal.metricas.origem)
+    expect(selo.hidden).toBe(false)
+    const rApi = await cl.turno(ped('t-srv-2', 'tudo bem?'))
+    expect(rApi.metricas.origem).toBe('api')
+    atualizarAvisoOffline(selo, rApi.metricas.origem)
+    expect(selo.hidden).toBe(true)
+
+    // Ligação real no painel e no CSS (sem navegador)
+    const src = readFileSync(new URL('./conversa-livre.ts', import.meta.url), 'utf8')
+    expect(src).toContain('${renderAvisoOfflineHtml(false)}')
+    expect(src).toContain('atualizarAvisoOffline(offlineEl, r.metricas.origem)')
+    const css = readFileSync(new URL('./conversa-livre.css', import.meta.url), 'utf8')
+    expect(css).toContain('.cl-offline {')
+    expect(css).toContain('.cl-offline[hidden] { display: none }')
+  })
+
+  it('contrato cenaPrimeiro (#835): derivada() respeita tanto cenaPrimeiro quanto derivada', async () => {
+    const { FICHAS_KYOTO } = await import('../content/conversa/kyoto.ts')
+    const { cl } = await base({
+      fichas: {
+        autoralNormal: { ...FICHAS_KYOTO.haruto, id: 'autoralNormal' },
+        autoralCenaPrimeiro: { ...FICHAS_KYOTO.haruto, id: 'autoralCenaPrimeiro', cenaPrimeiro: true },
+        fichaDerivada: { ...FICHAS_KYOTO.haruto, id: 'fichaDerivada', derivada: true },
+      },
+    })
+    expect(cl.derivada('autoralNormal')).toBe(false)
+    expect(cl.derivada('autoralCenaPrimeiro')).toBe(true)
+    expect(cl.derivada('fichaDerivada')).toBe(true)
+    expect(cl.derivada('inexistente')).toBe(false)
   })
 })
