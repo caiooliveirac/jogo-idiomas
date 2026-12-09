@@ -2,7 +2,7 @@
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
 import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel } from './escrita.ts'
-import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
+import type { Adaptacao, Fala, Ficha, MemoriaNpc, Oportunidade, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
 const sorteio = <T>(xs: T[], semente: number) => xs[Math.abs(semente) % xs.length]
@@ -14,34 +14,34 @@ const sorteio = <T>(xs: T[], semente: number) => xs[Math.abs(semente) % xs.lengt
  */
 export const FALAS_OCUPADO: Record<string, readonly Fala[]> = {
   en: [
-    { orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: 'Desculpe, estou um pouco ocupado agora. Fala comigo daqui a pouco!' },
-    { orig: 'Apologies, I haven’t a second at the moment. Let’s have a proper chat later!', rom: '', pt: 'Desculpe, não tenho um segundo agora. A gente conversa direito depois!' },
-    { orig: 'Bit flat out here just now — come back in a few minutes and we’ll talk!', rom: '', pt: 'Estou na correria aqui agora — volta em alguns minutos que a gente conversa!' },
+    { orig: 'Sorry, I can’t answer that properly right now. Ask me again in a moment!', rom: '', pt: 'Desculpe, não consigo responder a isso direito agora. Pergunte de novo daqui a pouco!' },
+    { orig: 'Sorry, I’m a bit busy to explain that right now. Let’s talk properly in a minute!', rom: '', pt: 'Desculpe, estou ocupado demais para explicar isso agora. Conversamos direito daqui a pouco!' },
+    { orig: 'Apologies, I can’t give you a proper answer just now. Catch me again in a minute!', rom: '', pt: 'Desculpe, não consigo te dar uma boa resposta agora. Fale comigo de novo daqui a pouco!' },
   ],
   de: [
-    { orig: 'Entschuldigung, ich habe gerade viel zu tun. Sprechen wir später weiter!', rom: '', pt: 'Desculpe, estou bem ocupado agora. Conversamos mais tarde!' },
-    { orig: 'Tut mir leid, im Moment habe ich leider keine Zeit. Komm später gern wieder vorbei!', rom: '', pt: 'Sinto muito, no momento não tenho tempo. Volta depois com calma!' },
-    { orig: 'Gerade ist hier viel los — lass uns ein bisschen später in Ruhe reden.', rom: '', pt: 'Está bem corrido aqui agora — vamos conversar com calma um pouco mais tarde.' },
+    { orig: 'Entschuldigung, das kann ich gerade nicht richtig beantworten. Frag mich gleich noch einmal!', rom: '', pt: 'Desculpe, não consigo responder a isso direito agora. Me pergunte de novo daqui a pouco!' },
+    { orig: 'Tut mir leid, im Moment habe ich leider keine Zeit dafür. Sprechen wir gleich in Ruhe weiter!', rom: '', pt: 'Sinto muito, no momento não tenho tempo para explicar isso. Conversamos com calma daqui a pouco!' },
+    { orig: 'Gerade ist hier viel los — ich kann das jetzt nicht gut erklären. Komm gleich wieder vorbei!', rom: '', pt: 'Está bem corrido aqui agora — não consigo explicar isso bem no momento. Volta daqui a pouco!' },
   ],
   fr: [
-    { orig: 'Désolé, je suis un peu occupé là. On en reparle un peu plus tard !', rom: '', pt: 'Desculpe, estou um pouco ocupado agora. A gente conversa um pouco mais tarde!' },
-    { orig: 'Pardon, je n’ai pas trop le temps en ce moment. Revenez me voir tout à l’heure !', rom: '', pt: 'Perdão, não tenho muito tempo neste momento. Volte falar comigo daqui a pouco!' },
-    { orig: 'Je suis un peu pris maintenant — on prendra le temps d’en discuter plus tard.', rom: '', pt: 'Estou um pouco enrolado agora — depois conversamos sobre isso com calma.' },
+    { orig: 'Désolé, je ne peux pas bien répondre à ça maintenant. Redemandez-moi tout à l’heure !', rom: '', pt: 'Desculpe, não consigo responder bem a isso agora. Pergunte de novo daqui a pouco!' },
+    { orig: 'Pardon, je n’ai pas assez de temps pour expliquer ça maintenant. On en reparle vite !', rom: '', pt: 'Perdão, não tenho tempo suficiente para explicar isso agora. A gente conversa logo!' },
+    { orig: 'Je suis un peu pris pour répondre en détail là — revenez me voir dans un instant !', rom: '', pt: 'Estou um pouco ocupado para responder em detalhes agora — fale comigo de novo num instante!' },
   ],
   ja: [
-    { orig: 'すみません、今ちょっと手が離せません。またあとで話しましょう。', rom: 'Sumimasen, ima chotto te ga hanasemasen. Mata ato de hanashimashō.', pt: 'Desculpe, agora estou sem tempo livre. Vamos conversar mais tarde.' },
-    { orig: 'ごめんなさい、今少しバタバタしています。あとでゆっくり話しましょう。', rom: 'Gomen nasai, ima sukoshi batabata shite imasu. Ato de yukkuri hanashimashō.', pt: 'Desculpe, estou um pouco na correria agora. Vamos conversar com calma depois.' },
-    { orig: '今ちょっと急いでいます。また声をかけてくださいね。', rom: 'Ima chotto isoide imasu. Mata koe o kakete kudasai ne.', pt: 'Estou um pouco apressado agora. Pode falar comigo de novo depois.' },
+    { orig: 'すみません、今はうまく答えられません。またすぐ聞いてくださいね。', rom: 'Sumimasen, ima wa umaku kotaeraremasen. Mata sugu kiite kudasai ne.', pt: 'Desculpe, agora não consigo responder bem a isso. Pergunte de novo daqui a pouco.' },
+    { orig: 'ごめんなさい、今ちょっと手が離せません。あとでゆっくり話しましょう。', rom: 'Gomen nasai, ima chotto te ga hanasemasen. Ato de yukkuri hanashimashō.', pt: 'Desculpe, agora estou sem tempo para explicar. Vamos conversar com calma depois.' },
+    { orig: '今は詳しく話せません。少ししたらまた声をかけてくださいね。', rom: 'Ima wa kuwashiku hanasemasen. Sukoshi shitara mata koe o kakete kudasai ne.', pt: 'Agora não consigo falar com detalhes. Fale comigo de novo daqui a pouco.' },
   ],
   zh: [
-    { orig: '不好意思，我现在有点儿忙，等会儿再聊吧。', rom: 'Bù hǎoyìsi, wǒ xiànzài yǒudiǎnr máng, děnghuìr zài liáo ba.', pt: 'Desculpe, estou um pouco ocupado agora, conversamos daqui a pouco.' },
-    { orig: '抱歉，这会儿手头有点事，回头咱们慢慢聊。', rom: 'Bàoqiàn, zhèhuìr shǒutóu yǒudiǎn shì, huítóu zánmen mànmàn liáo.', pt: 'Desculpe, estou resolvendo umas coisas agora, depois conversamos com calma.' },
-    { orig: '真对不起，现在没空细说，过一会儿再来找我吧。', rom: 'Zhēn duìbuqǐ, xiànzài méikòng xìshuō, guò yíhuìr zài lái zhǎo wǒ ba.', pt: 'Desculpe mesmo, agora não tenho tempo para conversar direito, passa aqui daqui a pouco.' },
+    { orig: '不好意思，我现在没法好好回答这个问题，过一会儿再问我吧。', rom: 'Bù hǎoyìsi, wǒ xiànzài méifǎ hǎohāo huídá zhège wèntí, guò yíhuìr zài wèn wǒ ba.', pt: 'Desculpe, agora não consigo responder bem a essa pergunta, me pergunte de novo daqui a pouco.' },
+    { orig: '抱歉，我现在有点儿忙，没空细说，等会儿咱们慢慢聊。', rom: 'Bàoqiàn, wǒ xiànzài yǒudiǎnr máng, méikòng xìshuō, děnghuìr zánmen mànmàn liáo.', pt: 'Desculpe, estou um pouco ocupado agora e sem tempo para explicar, depois conversamos com calma.' },
+    { orig: '真对不起，这会儿说不清楚，过一会儿再来找我吧。', rom: 'Zhēn duìbuqǐ, zhèhuìr shuō bù qīngchu, guò yíhuìr zài lái zhǎo wǒ ba.', pt: 'Desculpe mesmo, agora não consigo explicar direito, fale comigo de novo daqui a pouco.' },
   ],
   arz: [
-    { orig: 'معلش، أنا مشغول شوية دلوقتي. نتكلم بعدين على رواقة!', rom: 'Maʿleš, ana mašġūl šwayya dilwaʾti. Nitkallim baʿdēn ʿala rawāʾa!', pt: 'Desculpe, estou um pouco ocupado agora. Conversamos depois com calma!' },
-    { orig: 'آسف، معنديش وقت دلوقتي خالص. ارجعلي كمان شوية نتكلم!', rom: 'Āsif, maʿandīš waʾt dilwaʾti khāliṣ. Irgaʿli kamān šwayya nitkallim!', pt: 'Desculpe, estou sem tempo nenhum agora. Volta daqui a pouco para a gente conversar!' },
-    { orig: 'معلش يا سيدي، الدنيا زحمة معايا دلوقتي. نتكلم تاني بعد شوية.', rom: 'Maʿleš ya sīdi, id-dunya zaḥma maʿāya dilwaʾti. Nitkallim tāni baʿd šwayya.', pt: 'Desculpe, estou na correria agora. A gente conversa de novo daqui a pouco.' },
+    { orig: 'معلش، مش هقدر أجاوبك كويس دلوقتي. اسألني تاني كمان شوية!', rom: 'Maʿleš, miš haʾdar agāwbak kuwayyis dilwaʾti. Isʾalni tāni kamān šwayya!', pt: 'Desculpe, não vou conseguir te responder bem agora. Me pergunte de novo daqui a pouco!' },
+    { orig: 'آسف، أنا مشغول شوية ومش فاضي أشرح ده دلوقتي. نتكلم بعدين على رواقة!', rom: 'Āsif, ana mašġūl šwayya wi miš fāḍi ašraḥ da dilwaʾti. Nitkallim baʿdēn ʿala rawāʾa!', pt: 'Desculpe, estou um pouco ocupado e sem tempo para explicar isso agora. Conversamos depois com calma!' },
+    { orig: 'معلش يا سيدي، مفيش وقت أرد بالتفصيل دلوقتي. ارجعلي كمان شوية!', rom: 'Maʿleš ya sīdi, mafīš waʾt arudd bit-tafṣīl dilwaʾti. Irgaʿli kamān šwayya!', pt: 'Desculpe, não tenho tempo para responder em detalhes agora. Fale comigo de novo daqui a pouco!' },
   ],
 }
 
@@ -58,9 +58,13 @@ export interface EntradaLocal {
   ficha: Ficha; memoria: MemoriaNpc; entrada: string; turno: number; sugestoes: Fala[]; itens: readonly ItemCurriculo[]
   /** Pergunta na medida do perfil do idioma (adaptacao.ts): a mesma regra do contexto do modelo. */
   pergunta?: { fala: Fala; simples: Fala }
+  /** Contexto opcional para gerar sugestões vinculadas ao assunto atual. */
+  adaptacao?: Adaptacao
+  assuntosNpc?: readonly string[]
+  unidadeAlvos?: readonly string[]
 }
 
-/** Resposta sem modelo. `sugestoes` vem da unidade em foco (itens do currículo). */
+/** Resposta sem modelo. Sugestões são sempre vinculadas ao assunto/oportunidade/objetos do morador. */
 export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const { ficha: f, memoria: m } = e
   const lang = f.lang
@@ -71,7 +75,26 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   const fr = lang === 'fr'
   const en = lang === 'en'
   const pt = parecePortuguesBr(e.entrada, lang)
-  const sug = e.sugestoes.slice(0, 3)
+  const finalizar = (over: Partial<RespostaNpc>): RespostaNpc => {
+    const r = base(over)
+    const existentes = e.sugestoes.slice(0, 3)
+    r.sugestoes = existentes.length >= 2
+      ? existentes
+      : sugestoesContextuais({
+          ficha: f,
+          memoria: m,
+          itens: e.itens,
+          assunto: r.assunto || m.assuntos[0] || '',
+          entrada: e.entrada,
+          falasRecentes: [...r.fala, ...m.ultimasFalas],
+          adaptacao: e.adaptacao,
+          assuntosNpc: e.assuntosNpc,
+          unidadeAlvos: e.unidadeAlvos,
+          turno: e.turno,
+          existentes,
+        })
+    return r
+  }
   const kana = (...xs: string[]) => xs.map(x => normalizar(lang, x)).filter(Boolean)
   // Alfabeto latino: palavra inteira, com ou sem trema/ß ("Tschuss" = "Tschüss", "heisse" = "heiße").
   const diz = (...xs: string[]) => latino && xs.some(x => contemPalavras(t, x))
@@ -132,27 +155,29 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // "Cheers" funciona como agradecimento sem pedido ativo e como despedida com marcador de saída ("Cheers, bye", "Cheers then").
   // "Sorry?" / "Pardon?" curtos (<= 2 palavras) viram "não entendi"; "Sorry, where's…?" / "Sorry, could I get…?" seguem adiante.
   const enPedido = en && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
-  const enOque = en && diz('What is', "What's", 'Whats', 'What are', 'How do you say', 'What do you call')
+  // Sem objeto citado na frase, só dispara "apontar objeto" para perguntas demonstrativas ("What's this?", "What are these?"):
+  // evita que perguntas abertas ("What's good to eat?", "What is the history of these monks?") sejam respondidas com um objeto aleatório.
+  const enOque = en && diz('What is this', 'What is that', "What's this", "What's that", 'Whats this', 'Whats that', 'What are these', 'What are those', 'How do you say this', 'How do you say that', 'What do you call this', 'What do you call that')
   const enTchau = en && (diz('Goodbye', 'Bye', 'Bye bye', 'See you', 'See you later', 'See you soon', 'See ya', 'Take care', 'Have a good day', 'Have a nice day', 'Have a lovely day', 'Good night', 'Goodnight', 'Slán')
     || (diz('Cheers') && diz('then', 'later', 'mate', 'folks', 'off', 'gotta go', 'leaving')))
   const enObrigado = en && diz('Thank you', 'Thanks', 'Thanks a million', 'Thanks so much', 'Thanks a lot', 'Cheers', 'Cheers for that', 'Go raibh maith agat')
   const enNaoEntendi = en && (diz("I don't understand", 'I dont understand', 'I do not understand', "Don't understand", 'Dont understand', "I don't get it", 'I dont get it',
     'Again please', 'Say that again', 'One more time', 'Slower please', 'Slowly please', 'More slowly', 'Speak slower', 'Could you repeat', 'Can you repeat', 'Repeat please', 'What does that mean')
-    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOque && !enPedido && t.trim().split(' ').filter(Boolean).length <= 2))
+    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOque && !diz('What is', "What's", 'Whats', 'What are') && !enPedido && t.trim().split(' ').filter(Boolean).length <= 2))
   const enOi = en && (diz('Hello', 'Hi', 'Hiya', 'Hey', 'Good morning', 'Good afternoon', 'Good evening', 'How are you', "How's it going", 'Hows it going', 'How is it going', 'How are things', 'Dia duit')
     || (diz('Morning') && t.trim().split(' ').filter(Boolean).length <= 2))
 
   if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || enTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
-    return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
+    return finalizar({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir' })
   }
   if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido) {
-    return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
+    return finalizar({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '' })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
     || arNaoEntendi || frNaoEntendi || enNaoEntendi || diz('Wie bitte', 'Ich verstehe nicht', 'Ich verstehe das nicht', 'Noch einmal', 'Nochmal', 'Langsamer', 'Was bedeutet')) {
     // Pediu para repetir a pergunta do morador: a MESMA ideia, mais simples (a pergunta fechada), sem assunto novo.
     const repetia = e.pergunta && m.ultimasFalas.some(x => x.orig === e.pergunta!.fala.orig || x.orig === e.pergunta!.simples.orig)
-    return base({ fala: [repetia ? e.pergunta!.simples : sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
+    return finalizar({ fala: [repetia ? e.pergunta!.simples : sorteio(L.naoEntendi, e.turno)], sentido: 'não entendeu', assunto: m.assuntos[0] ?? '' })
   }
   // "Como se diz X?" / "o que é X?": procura entre os objetos à vista. Romanização vazia (alemão) não casa com tudo.
   // Em alfabeto latino o objeto é citado pelo substantivo ("Was ist eine Brezel?", "o que é brezel?"), não pelo
@@ -180,7 +205,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
           : latino ? { orig: `${o.orig}.`, rom: '', pt: `É ${o.pt}.` }
             // #517: demonstrativo concorda com o gênero: feminino (terminado em ة) leva دي/Di, masculino ده/Da.
             : { orig: `${o.orig.endsWith('ة') ? 'دي' : 'ده'} ${o.orig}.`, rom: `${o.orig.endsWith('ة') ? 'Di' : 'Da'} ${o.rom}.`, pt: `Isto é ${o.pt}.` }
-    return base({ fala: [fala], ensino: [{ ...fala, nota: o.nota }], sentido: `perguntou sobre ${o.pt}`, assunto: o.pt, sugestoes: sug })
+    return finalizar({ fala: [fala], ensino: [{ ...fala, nota: o.nota }], sentido: `perguntou sobre ${o.pt}`, assunto: o.pt })
   }
   // "Ich bin Caio" só vale com nome próprio (maiúscula). Profissão/origem/estado capitalizado não é nome
   // ("Ich bin Brasilianer", "Ich bin Lehrerin"); a lista evita rejeitar nomes reais terminados em -er/-e (Peter, Walter, Jennifer).
@@ -210,26 +235,34 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
           // #680/#683: saudação em inglês ao nome.
           : en ? { orig: `Nice to meet you, ${nome}!`, rom: '', pt: `Prazer em conhecer você, ${nome}!` }
           : { orig: `${nome}！`, rom: latino ? '' : `${nome}!`, pt: `${nome}!` }
-    return base({ fala: [f2], lembrar: [{ tipo: 'contou', texto: `o jogador se chama ${nome}`, importancia: 3, privada: false, quem: '', corrige: '' }], sentido: 'disse o nome', assunto: 'apresentação', sugestoes: sug })
+    return finalizar({ fala: [f2], lembrar: [{ tipo: 'contou', texto: `o jogador se chama ${nome}`, importancia: 3, privada: false, quem: '', corrige: '' }], sentido: 'disse o nome', assunto: 'apresentação' })
   }
   if (pedido) {
     const fala: Fala = lang === 'de' ? { orig: `Gern! Hier, ${pedido.nome}. Bitte schön!`, rom: '', pt: `Claro! Aqui, ${pedido.pt}. Pronto!` }
       : lang === 'fr' ? { orig: `Avec plaisir ! Voilà ${pedido.nome}.`, rom: '', pt: `Com prazer! Aqui, ${pedido.pt}.` }
         : en ? { orig: `Here you go: ${pedido.nome}. Enjoy!`, rom: '', pt: `Aqui está: ${pedido.pt}. Aproveite!` }
         : sorteio(L.obrigado, e.turno)
-    return base({ fala: [fala], sentido: `pediu ${pedido.pt}`, assunto: 'pedido', acao: 'oferecer_item', item: pedido.item, sugestoes: sug })
+    return finalizar({ fala: [fala], sentido: `pediu ${pedido.pt}`, assunto: 'pedido', acao: 'oferecer_item', item: pedido.item })
   }
   if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
-    return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
+    return finalizar({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item })
   }
   if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
-    return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
+    return finalizar({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento' })
   }
+  // Queda livre: qualquer morador (autoral ou derivado) reconhece honestamente o limite do modo local,
+  // nunca finge que entendeu e nunca repete literalmente falas do último turno nem L.outro + pergunta em loop.
   const ocupadas = FALAS_OCUPADO[lang] ?? (lang === 'ar' ? FALAS_OCUPADO.arz : FALAS_OCUPADO.en)
-  return base({
-    fala: [{ ...sorteio([...ocupadas], e.turno) }],
-    entendeu: !pt, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
+  const anteriores = new Set(m.ultimasFalas.map(x => normalizar(lang, x.orig) || x.orig.trim().toLowerCase()).filter(Boolean))
+  const disponiveis = ocupadas.filter(x => !anteriores.has(normalizar(lang, x.orig) || x.orig.trim().toLowerCase()))
+  const pool = disponiveis.length ? disponiveis : ocupadas
+  return finalizar({
+    fala: [{ ...sorteio([...pool], e.turno) }],
+    entendeu: false,
+    limiteLocal: true,
+    sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende',
+    assunto: m.assuntos[0] ?? '',
   })
 }
 
@@ -444,4 +477,337 @@ function umDoItem(f: Ficha, item: string): string {
 export function sugestoesDosItens(itens: readonly ItemCurriculo[], ids: readonly string[]): Fala[] {
   return ids.map(id => itens.find(i => i.id === id)).filter((i): i is ItemCurriculo => Boolean(i?.formas?.length))
     .map(i => ({ orig: i.formas![0], rom: i.romanizacao?.[0] ?? '', pt: i.pt ?? i.titulo })).slice(0, 3)
+}
+
+export interface ContextoSugestoes {
+  ficha: Ficha
+  memoria: MemoriaNpc
+  itens: readonly ItemCurriculo[]
+  assunto?: string
+  entrada?: string
+  falasRecentes?: readonly Fala[]
+  adaptacao?: Adaptacao
+  assuntosNpc?: readonly string[]
+  unidadeAlvos?: readonly string[]
+  turno?: number
+  existentes?: readonly Fala[]
+}
+
+const ID_APRESENTACAO = /\.(?:cumprimentar|apresentar-se|nacionalidade|falar-de-paises-e-linguas|despedir-se)$/
+const ARTIGO_ACC_DE: Record<string, string> = { der: 'einen', die: 'eine', das: 'ein' }
+
+const SUGESTOES_GERAIS: Record<string, readonly Fala[]> = {
+  en: [
+    { orig: 'Could you say that again, please?', rom: '', pt: 'Você pode repetir isso, por favor?' },
+    { orig: 'Tell me more about this place.', rom: '', pt: 'Me fale mais sobre este lugar.' },
+    { orig: 'Thank you very much!', rom: '', pt: 'Muito obrigado!' },
+  ],
+  de: [
+    { orig: 'Können Sie das bitte wiederholen?', rom: '', pt: 'Pode repetir isso, por favor?' },
+    { orig: 'Erzähl mir mehr über diesen Ort.', rom: '', pt: 'Me fale mais sobre este lugar.' },
+    { orig: 'Vielen Dank!', rom: '', pt: 'Muito obrigado!' },
+  ],
+  fr: [
+    { orig: 'Pouvez-vous répéter, s’il vous plaît ?', rom: '', pt: 'Pode repetir, por favor?' },
+    { orig: 'Parlez-moi un peu de cet endroit.', rom: '', pt: 'Me fale um pouco sobre este lugar.' },
+    { orig: 'Merci beaucoup !', rom: '', pt: 'Muito obrigado!' },
+  ],
+  ja: [
+    { orig: 'もういちどおねがいします。', rom: 'Mō ichido onegai shimasu.', pt: 'Mais uma vez, por favor.' },
+    { orig: 'この場所について教えてください。', rom: 'Kono basho ni tsuite oshiete kudasai.', pt: 'Me fale sobre este lugar, por favor.' },
+    { orig: 'ありがとうございます！', rom: 'Arigatō gozaimasu!', pt: 'Muito obrigado!' },
+  ],
+  zh: [
+    { orig: '请再说一遍。', rom: 'Qǐng zài shuō yí biàn.', pt: 'Diga mais uma vez, por favor.' },
+    { orig: '能讲讲这个地方吗？', rom: 'Néng jiǎngjiang zhège dìfang ma?', pt: 'Pode falar sobre este lugar?' },
+    { orig: '非常感谢！', rom: 'Fēicháng gǎnxiè!', pt: 'Muito obrigado!' },
+  ],
+  arz: [
+    { orig: 'تاني لو سمحت.', rom: 'Tāni law samaḥt.', pt: 'De novo, por favor.' },
+    { orig: 'احكيلي عن المكان ده.', rom: 'Iḥkīli ʿan il-makān da.', pt: 'Me fale sobre este lugar.' },
+    { orig: 'شكرا جزيلا!', rom: 'Šukran gazīlan!', pt: 'Muito obrigado!' },
+  ],
+}
+
+const limparPtObjeto = (pt: string): string => pt.replace(/\s*\([^)]*\)/g, '').split(',')[0].trim() || pt.trim()
+const ptPlural = (pt: string): boolean => /^(?:os|as|uns|umas)\s+/i.test(pt.trim())
+const cap = (s: string): string => (s ? s[0].toUpperCase() + s.slice(1) : s)
+
+function dePt(pt: string): string {
+  const p = limparPtObjeto(pt)
+  if (/^os\s/i.test(p)) return `dos ${p.slice(3)}`
+  if (/^as\s/i.test(p)) return `das ${p.slice(3)}`
+  if (/^o\s/i.test(p)) return `do ${p.slice(2)}`
+  if (/^a\s/i.test(p)) return `da ${p.slice(2)}`
+  return `de ${p}`
+}
+
+function accDe(orig: string): string {
+  return /^der\s+/i.test(orig) ? `den ${orig.slice(4)}` : orig
+}
+
+function deFr(orig: string): string {
+  if (/^le\s+/i.test(orig)) return `du ${orig.slice(3)}`
+  if (/^les\s+/i.test(orig)) return `des ${orig.slice(4)}`
+  return `de ${orig}`
+}
+
+function umDoItemAccDe(f: Ficha, o: NonNullable<Ficha['oferece']>[number], itens: readonly ItemCurriculo[]): string {
+  const plural = /^(dois|duas) /.test(o.pt) ? formasLex(o, itens)[1] : undefined
+  if (plural) return `zwei ${plural}`
+  const [art, ...resto] = objetoDoItem(f, o.item)?.orig.split(' ') ?? []
+  const indef = art && ARTIGO_ACC_DE[art.toLowerCase()]
+  return indef && resto.length ? `${indef} ${resto.join(' ')}` : nomeDoItem(f, o.item)
+}
+
+function ofertaDoObjeto(f: Ficha, o: Ficha['objetos'][number]): NonNullable<Ficha['oferece']>[number] | undefined {
+  if (!f.oferece?.length) return undefined
+  if (f.lang === 'en') {
+    const slug = enSlug(o.orig)
+    return f.oferece.find(of => of.exige.includes(`en.lex.${slug}`) || slug === of.item.toLowerCase())
+  }
+  if (f.lang === 'fr') {
+    const slug = frSlug(frCore(o.orig))
+    return f.oferece.find(of => of.exige.includes(`fr.lex.${slug}`) || slug === of.item.toLowerCase())
+  }
+  if (f.lang === 'de') {
+    const noun = normalizar('de', o.orig.split(' ').at(-1) ?? '').trim()
+    return f.oferece.find(of => normalizar('de', of.item).trim() === noun || of.exige.some(id => normalizar('de', id.split('.').at(-1) ?? '').trim() === noun))
+  }
+  const romNorm = o.rom ? normalizarLatino(o.rom).replace(/\s+/g, '') : ''
+  return f.oferece.find(of =>
+    of.exige.includes(`${f.lang}.lex.${o.orig}`)
+    || of.pt.includes(o.orig)
+    || (romNorm.length >= 3 && normalizarLatino(of.item).replace(/\s+/g, '') === romNorm),
+  )
+}
+
+function objetoCasaExpressao(f: Ficha, o: Ficha['objetos'][number], expressoes: readonly string[]): boolean {
+  if (!expressoes.length) return false
+  if (f.lang === 'en') return expressoes.includes(`en.lex.${enSlug(o.orig)}`)
+  if (f.lang === 'fr') return expressoes.includes(`fr.lex.${frSlug(frCore(o.orig))}`)
+  if (f.lang === 'de') {
+    const noun = normalizar('de', o.orig.split(' ').at(-1) ?? '')
+    return expressoes.some(id => id.startsWith('de.lex.') && normalizar('de', id.slice('de.lex.'.length)) === noun)
+  }
+  return expressoes.includes(`${f.lang}.lex.${o.orig}`)
+}
+
+function falaSobreObjeto(lang: string, o: Ficha['objetos'][number]): Fala | null {
+  const pt = limparPtObjeto(o.pt)
+  if (!o.orig || !pt) return null
+  if (!ehLatino(lang) && !o.rom.trim()) return null
+  if (lang === 'en') return { orig: `Tell me about ${o.orig}.`, rom: '', pt: `Me fale sobre ${pt}.` }
+  if (lang === 'de') return { orig: `Erzähl mir mehr über ${accDe(o.orig)}.`, rom: '', pt: `Me fale mais sobre ${pt}.` }
+  if (lang === 'fr') return { orig: `Parlez-moi ${deFr(o.orig)}.`, rom: '', pt: `Me fale sobre ${pt}.` }
+  if (lang === 'ja') return { orig: `${o.orig}について教えてください。`, rom: `${o.rom} ni tsuite oshiete kudasai.`, pt: `Me fale sobre ${pt}, por favor.` }
+  if (lang === 'zh') return { orig: `能讲讲${o.orig}吗？`, rom: `Néng jiǎngjiang ${o.rom} ma?`, pt: `Pode falar sobre ${pt}?` }
+  return { orig: `احكيلي عن ${o.orig}.`, rom: `Iḥkīli ʿan ${o.rom}.`, pt: `Me fale sobre ${pt}.` }
+}
+
+function falaOqueObjeto(lang: string, o: Ficha['objetos'][number]): Fala | null {
+  const pt = limparPtObjeto(o.pt)
+  if (!o.orig || !pt) return null
+  if (!ehLatino(lang) && !o.rom.trim()) return null
+  const pl = lang === 'en' ? enPlural(o.orig, o.pt) : ptPlural(pt)
+  const ptPerg = `${pl ? 'O que são' : 'O que é'} ${pt}?`
+  if (lang === 'en') return { orig: `${pl ? 'What are' : 'What is'} ${o.orig}?`, rom: '', pt: ptPerg }
+  if (lang === 'de') return { orig: `${pl ? 'Was sind' : 'Was ist'} ${o.orig}?`, rom: '', pt: ptPerg }
+  if (lang === 'fr') return { orig: `C’est quoi, ${o.orig} ?`, rom: '', pt: ptPerg }
+  if (lang === 'ja') return { orig: `${o.orig}は何ですか？`, rom: `${o.rom} wa nan desu ka?`, pt: ptPerg }
+  if (lang === 'zh') return { orig: `${o.orig}是什么？`, rom: `${o.rom} shì shénme?`, pt: ptPerg }
+  return { orig: `يعني إيه ${o.orig}؟`, rom: `Yaʿni ēh ${o.rom}?`, pt: ptPerg }
+}
+
+function falaReacaoOuPedidoObjeto(f: Ficha, o: Ficha['objetos'][number], itens: readonly ItemCurriculo[]): Fala | null {
+  const lang = f.lang
+  const pt = limparPtObjeto(o.pt)
+  if (!o.orig || !pt) return null
+  if (!ehLatino(lang) && !o.rom.trim()) return null
+  const of = ofertaDoObjeto(f, o)
+  if (of) {
+    const ptOf = limparPtObjeto(of.pt)
+    if (lang === 'en') return { orig: `Could I have ${umDoItemEn(f, of)}, please?`, rom: '', pt: `Eu poderia pedir ${ptOf}, por favor?` }
+    if (lang === 'de') return { orig: `${cap(umDoItemAccDe(f, of, itens))}, bitte.`, rom: '', pt: `${cap(ptOf)}, por favor.` }
+    if (lang === 'fr') return { orig: `Je voudrais ${umDoItemFr(f, of)}, s’il vous plaît.`, rom: '', pt: `Eu gostaria de ${ptOf}, por favor.` }
+    if (lang === 'ja') return { orig: `${o.orig}をください。`, rom: `${o.rom} o kudasai.`, pt: `${cap(ptOf)}, por favor.` }
+    if (lang === 'zh') return { orig: `我要${o.orig}。`, rom: `Wǒ yào ${o.rom}.`, pt: `Eu quero ${ptOf}.` }
+    return { orig: `عايز ${o.orig}، لو سمحت.`, rom: `ʿĀyiz ${o.rom}, law samaḥt.`, pt: `Quero ${ptOf}, por favor.` }
+  }
+  if (lang === 'en') return { orig: `I like ${o.orig}!`, rom: '', pt: `Eu gosto ${dePt(pt)}!` }
+  if (lang === 'de') return { orig: `Ich mag ${accDe(o.orig)}!`, rom: '', pt: `Eu gosto ${dePt(pt)}!` }
+  if (lang === 'fr') return { orig: `J’aime bien ${o.orig} !`, rom: '', pt: `Eu gosto ${dePt(pt)}!` }
+  if (lang === 'ja') return { orig: `${o.orig}が好きです！`, rom: `${o.rom} ga suki desu!`, pt: `Eu gosto ${dePt(pt)}!` }
+  if (lang === 'zh') return { orig: `我喜欢${o.orig}！`, rom: `Wǒ xǐhuan ${o.rom}!`, pt: `Eu gosto ${dePt(pt)}!` }
+  return { orig: `بحب ${o.orig}!`, rom: `Baḥibb ${o.rom}!`, pt: `Eu gosto ${dePt(pt)}!` }
+}
+
+function pontuarObjeto(
+  f: Ficha,
+  o: Ficha['objetos'][number],
+  opAtiva: Oportunidade | undefined,
+  textoRecente: string,
+  textoRecenteNorm: string,
+  textoRecentePt: string,
+): number {
+  let pts = 0
+  const lang = f.lang
+  const core = lang === 'en' ? enCore(o.orig) : lang === 'fr' ? frCore(o.orig) : lang === 'de' ? o.orig.replace(/^(?:der|die|das)\s+/i, '').trim() : o.orig
+  const origNorm = normalizar(lang, core).trim()
+  const ptBase = semAcento(limparPtObjeto(o.pt).toLowerCase()).replace(/^(?:o|a|os|as|um|uma)\s+/, '').trim()
+  if (origNorm && textoRecenteNorm.includes(origNorm)) pts += 4
+  if (ptBase.length >= 3 && textoRecentePt.includes(ptBase)) pts += 4
+  if (opAtiva) {
+    if (objetoCasaExpressao(f, o, opAtiva.expressoes)) pts += 3
+    const opTexto = normalizar(lang, `${opAtiva.fechada.orig} ${opAtiva.aberta.orig}`)
+    if (origNorm && opTexto.includes(origNorm)) pts += 2
+  }
+  const notaPt = semAcento(o.nota.toLowerCase())
+  const palavrasTexto = textoRecente.toLowerCase().match(/\p{L}{5,}/gu) ?? []
+  if (palavrasTexto.some(w => notaPt.includes(semAcento(w)))) pts += 1
+  return pts
+}
+
+function sugestoesDosObjetivos(itens: readonly ItemCurriculo[], ids: readonly string[], lang: string): Fala[] {
+  const latino = ehLatino(lang)
+  const vistos = new Set<string>()
+  const out: Fala[] = []
+  const empurrar = (i: ItemCurriculo) => {
+    if (vistos.has(i.id) || i.obsoleto || !i.formas?.length) return
+    if (i.tipo === 'esc' || i.tipo === 'hab' || i.tipo === 'pron') return
+    const orig = i.formas[0].trim()
+    const rom = latino ? '' : (i.romanizacao?.[0]?.trim() ?? '')
+    const pt = (i.pt ?? i.titulo).trim()
+    if (!orig || !pt || (!latino && !rom)) return
+    vistos.add(i.id)
+    out.push({ orig, rom, pt })
+  }
+  for (const id of ids) {
+    const direto = itens.find(i => i.id === id)
+    if (direto) empurrar(direto)
+    for (const i of itens) {
+      if (i.serve?.includes(id) && i.tipo !== 'lex') empurrar(i)
+    }
+  }
+  return out
+}
+
+/**
+ * Seleciona 2 a 3 sugestões vinculadas ao assunto atual da conversa, nesta ordem:
+ * 1) Alternativas e expressões da oportunidade ativa da ficha;
+ * 2) Perguntas/reações naturais construídas a partir dos `f.objetos` (e `f.oferece`) ranqueados pelo assunto/falas recentes;
+ * 3) Itens do currículo associados aos objetivos/assuntos deste morador (evitando apresentação solta em outro tema);
+ * 4) `unidadeAtual` apenas quando o tema for de apresentação/cumprimento ou sem alternativa contextual, e frases gerais por último.
+ */
+export function sugestoesContextuais(ctx: ContextoSugestoes): Fala[] {
+  const { ficha: f, memoria: m, itens } = ctx
+  const lang = f.lang
+  const latino = ehLatino(lang)
+  const out: Fala[] = []
+  const vistos = new Set<string>()
+
+  const chaveDe = (orig: string) => normalizar(lang, orig) || orig.trim().toLowerCase()
+  const add = (s: Fala | null | undefined, preservarRomVazia = false) => {
+    if (!s || out.length >= 3) return
+    const orig = s.orig.trim()
+    const pt = s.pt.trim()
+    const rom = latino ? '' : s.rom.trim()
+    if (!orig || (!preservarRomVazia && (!pt || (!latino && !rom)))) return
+    const k = chaveDe(orig)
+    if (vistos.has(k)) return
+    vistos.add(k)
+    out.push({ orig, rom, pt })
+  }
+
+  for (const s of ctx.existentes ?? []) add(s, true)
+  if (out.length >= 3) return out
+
+  const assuntoAtual = (ctx.assunto || m.assuntos[0] || '').trim().toLowerCase()
+  const falas = [...(ctx.falasRecentes ?? []), ...m.ultimasFalas]
+  const textoRecente = [
+    assuntoAtual,
+    ctx.entrada ?? '',
+    ...falas.map(x => `${x.orig} ${x.pt}`),
+    ...m.recentes.slice(-4).map(x => x.texto),
+  ].join(' ')
+  const textoRecenteNorm = normalizar(lang, textoRecente)
+  const textoRecentePt = semAcento(textoRecente.toLowerCase())
+
+  const ops = f.oportunidades ?? []
+  const opAtiva = (ctx.adaptacao?.pergunta?.objetivo ? ops.find(o => o.objetivo === ctx.adaptacao!.pergunta!.objetivo) : undefined)
+    ?? ops.find(o => falas.some(x => x.orig === o.fechada.orig || x.orig === o.aberta.orig))
+    ?? ops[0]
+
+  // 1) Alternativas da oportunidade ativa (e demais oportunidades da ficha)
+  if (opAtiva) for (const alt of opAtiva.alternativas) add(alt)
+  for (const op of ops) if (op !== opAtiva) for (const alt of op.alternativas) add(alt)
+
+  // 2) Perguntas/reações curtas construídas a partir dos `f.objetos` ranqueados pelo contexto atual
+  if (out.length < 3 && f.objetos.length) {
+    const turno = Math.abs(ctx.turno ?? m.turnos ?? 0)
+    const ranqueados = f.objetos
+      .map((o, idx) => ({ o, idx, pts: pontuarObjeto(f, o, opAtiva, textoRecente, textoRecenteNorm, textoRecentePt) }))
+      .sort((a, b) => b.pts - a.pts || a.idx - b.idx)
+    const temRelevante = ranqueados[0].pts > 0
+    const ordenados = temRelevante
+      ? ranqueados.map(x => x.o)
+      : ranqueados.map((_, i) => ranqueados[(i + turno) % ranqueados.length].o)
+
+    const [o0, o1, o2] = ordenados
+    if (o0) {
+      if (ofertaDoObjeto(f, o0)) add(falaReacaoOuPedidoObjeto(f, o0, itens))
+      else add(falaSobreObjeto(lang, o0))
+    }
+    if (o1) add(falaOqueObjeto(lang, o1))
+    else if (o0) add(falaOqueObjeto(lang, o0))
+    if (o2) add(falaReacaoOuPedidoObjeto(f, o2, itens))
+    else if (o0) add(falaReacaoOuPedidoObjeto(f, o0, itens))
+    // Caso ainda falte (ex.: objeto sem rom ou duplicado com existente), percorre os demais formatos
+    for (const o of ordenados) {
+      if (out.length >= 3) break
+      add(falaSobreObjeto(lang, o))
+      add(falaOqueObjeto(lang, o))
+      add(falaReacaoOuPedidoObjeto(f, o, itens))
+    }
+  }
+
+  // 3) Expressões não-lex da oportunidade ativa e itens do currículo dos objetivos/assuntos DESTE morador
+  const cansNpc = [...new Set([
+    ...(opAtiva ? [opAtiva.objetivo] : []),
+    ...ops.map(o => o.objetivo),
+    ...(ctx.assuntosNpc ?? []),
+    ...(ctx.adaptacao?.objetivos.map(o => o.id) ?? []),
+  ])]
+  const cansContextuais = cansNpc.filter(id => !ID_APRESENTACAO.test(id))
+  const cansApresentacao = cansNpc.filter(id => ID_APRESENTACAO.test(id))
+  const ehApresentacao = /^(?:cumprimento|apresenta[çc][ãa]o|sauda[çc][ãa]o|despedida)$/.test(assuntoAtual)
+
+  if (out.length < 3 && opAtiva) {
+    const expsNaoLex = opAtiva.expressoes.filter(id => !id.includes('.lex.'))
+    for (const s of sugestoesDosObjetivos(itens, expsNaoLex, lang)) {
+      if (s.orig.split(/\s+/).length >= 2 || !latino) add(s)
+    }
+  }
+  if (out.length < 3 && cansContextuais.length) {
+    for (const s of sugestoesDosObjetivos(itens, cansContextuais, lang)) add(s)
+  }
+
+  // 4) unidadeAtual / apresentação só quando o tema é efetivamente apresentação/cumprimento ou não há alternativa contextual
+  const semAlternativaContextual = out.length === 0
+  if (out.length < 2 && (ehApresentacao || semAlternativaContextual)) {
+    if (cansApresentacao.length) {
+      for (const s of sugestoesDosObjetivos(itens, cansApresentacao, lang)) add(s)
+    }
+    if (out.length < 2 && ctx.unidadeAlvos?.length) {
+      for (const s of sugestoesDosObjetivos(itens, ctx.unidadeAlvos, lang)) add(s)
+    }
+  }
+
+  // Garante sempre 2–3 sugestões válidas no idioma (ex.: ficha derivada sem objetos nem unidade)
+  if (out.length < 2) {
+    const gerais = SUGESTOES_GERAIS[lang] ?? (lang === 'ar' ? SUGESTOES_GERAIS.arz : SUGESTOES_GERAIS.en)
+    for (const s of gerais) add(s)
+  }
+
+  return out.slice(0, 3)
 }

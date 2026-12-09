@@ -15,8 +15,10 @@ import {
   ESFORCO_PADRAO_ASSISTENTE, ESFORCO_PADRAO_CONVERSA,
   gastoNoLog, resolverEsforco, resolverTetoUsd, sistema,
   TETO_PADRAO_ASSISTENTE_USD_DIA, TETO_PADRAO_CONVERSA_USD_DIA,
-  type PedidoAssistenteLlm,
+  type ConfigModelo, type PedidoAssistenteLlm,
 } from './modelo.ts'
+import { subir } from './teste-api.ts'
+import type { FalhaModelo } from '../src/core/conversa/turno.ts'
 
 const contexto: Contexto = {
   hora: 10, periodo: 'manha', nivel: 'A1',
@@ -193,5 +195,169 @@ describe('orçamento e esforço separados entre conversa e assistente (#833)', (
     const rAssLivre = await assistente(pedidoAssistenteTraduzir())
     expect(rAssLivre).not.toBeNull()
     expect(logs.at(-1)).toMatchObject({ assistente: 'traduzir', ok: true, esforco: 'low' })
+  })
+})
+
+describe('motivo estruturado do modo local no provedor e POST /conversa/turno (#876)', () => {
+  const cfgBase = (logs: Record<string, unknown>[], over: Partial<ConfigModelo> = {}): ConfigModelo => ({
+    modelo: 'claude-opus-5-5',
+    raciocinio: false,
+    maxTokens: 1200,
+    precos: PRECO_HAIKU_55,
+    registrar: l => logs.push(l),
+    podeGastar: () => true,
+    gastou: () => undefined,
+    ...over,
+  })
+
+  it('criarModelo propaga motivoLocal="provedor" e detalheLocal seguro para sem-chave, teto-diario, erro-api, resposta-invalida e abortado', async () => {
+    const logs: Record<string, unknown>[] = []
+    const capturar = async (m: ReturnType<typeof criarModelo>, signal?: AbortSignal) => {
+      let falha: FalhaModelo | undefined
+      const r = await m({ ...chamada('nico'), ...(signal ? { signal } : {}), aoFalhar: f => { falha = f } })
+      return { r, falha }
+    }
+
+    // 1. sem-chave (cliente null)
+    const mSemChave = criarModelo(cfgBase(logs), null)
+    const rSemChave = await capturar(mSemChave)
+    expect(rSemChave.r).toBeNull()
+    expect(rSemChave.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'sem-chave' })
+    expect(logs.at(-1)).toMatchObject({ npc: 'nico', erro: 'sem-chave', motivoLocal: 'provedor', detalheLocal: 'sem-chave' })
+
+    // 2. teto-diario
+    const mTeto = criarModelo(cfgBase(logs, { podeGastar: () => false }), {} as Anthropic)
+    const rTeto = await capturar(mTeto)
+    expect(rTeto.r).toBeNull()
+    expect(rTeto.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
+    expect(logs.at(-1)).toMatchObject({ npc: 'nico', erro: 'teto-diario', motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
+
+    // 3. erro-api (nunca vaza chave/segredo no detalheLocal nem no log)
+    const clienteErro = {
+      messages: { create: async () => { throw new Error('500 upstream error Bearer sk-ant-segredo-123456789') } },
+    } as unknown as Anthropic
+    const mErro = criarModelo(cfgBase(logs), clienteErro)
+    const rErro = await capturar(mErro)
+    expect(rErro.r).toBeNull()
+    expect(rErro.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'erro-api' })
+    expect(logs.at(-1)).toMatchObject({ npc: 'nico', motivoLocal: 'provedor', detalheLocal: 'erro-api' })
+    expect(String(logs.at(-1)?.erro)).not.toContain('sk-ant-segredo-123456789')
+
+    // 4. resposta-invalida (JSON inválido e refusal)
+    const clienteInvalido = {
+      messages: {
+        create: async () => ({
+          model: 'claude-opus-5-5',
+          stop_reason: 'end_turn',
+          content: [{ type: 'text', text: 'nao eh json valido' }],
+          usage: { input_tokens: 10, output_tokens: 5, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 },
+        }),
+      },
+    } as unknown as Anthropic
+    const mInvalido = criarModelo(cfgBase(logs), clienteInvalido)
+    const rInvalido = await capturar(mInvalido)
+    expect(rInvalido.r).toBeNull()
+    expect(rInvalido.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' })
+    expect(logs.at(-1)).toMatchObject({ npc: 'nico', ok: false, motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' })
+    expect(logs.at(-1)).not.toHaveProperty('erro')
+
+    const clienteRecusa = {
+      messages: {
+        create: async () => ({
+          model: 'claude-opus-5-5',
+          stop_reason: 'refusal',
+          content: [{ type: 'text', text: '{"fala":[{"orig":"Hallo!","rom":"","pt":"Oi!"}]}' }],
+          usage: { input_tokens: 10, output_tokens: 5, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 },
+        }),
+      },
+    } as unknown as Anthropic
+    const rRecusa = await capturar(criarModelo(cfgBase(logs), clienteRecusa))
+    expect(rRecusa.r).toBeNull()
+    expect(rRecusa.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' })
+
+    // 5. abortado
+    const ac = new AbortController()
+    ac.abort()
+    const rAbort = await capturar(mSemChave, ac.signal)
+    expect(rAbort.r).toBeNull()
+    expect(rAbort.falha).toEqual({ motivoLocal: 'provedor', detalheLocal: 'abortado' })
+    expect(logs.at(-1)).toMatchObject({ npc: 'nico', erro: 'abortado', motivoLocal: 'provedor', detalheLocal: 'abortado' })
+  })
+
+  const casosTurnoProvedor: {
+    nome: 'sem-chave' | 'teto-diario' | 'erro-api' | 'resposta-invalida'
+    montar: (logsModelo: Record<string, unknown>[]) => ReturnType<typeof criarModelo>
+  }[] = [
+    { nome: 'sem-chave', montar: l => criarModelo(cfgBase(l), null) },
+    { nome: 'teto-diario', montar: l => criarModelo(cfgBase(l, { podeGastar: () => false }), {} as Anthropic) },
+    {
+      nome: 'erro-api',
+      montar: l => criarModelo(cfgBase(l), {
+        messages: { create: async () => { throw new Error('503 overloaded api_key=sk-ant-segredo-xyz999') } },
+      } as unknown as Anthropic),
+    },
+    {
+      nome: 'resposta-invalida',
+      montar: l => criarModelo(cfgBase(l), {
+        messages: {
+          create: async () => ({
+            model: 'claude-opus-5-5',
+            stop_reason: 'end_turn',
+            content: [{ type: 'text', text: '{quebrado' }],
+            usage: { input_tokens: 12, output_tokens: 4, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 },
+          }),
+        },
+      } as unknown as Anthropic),
+    },
+  ]
+
+  it.each(casosTurnoProvedor)('POST /conversa/turno propaga motivoLocal="provedor" e detalheLocal="$nome" com log seguro', async caso => {
+    const logsModelo: Record<string, unknown>[] = []
+    const logsApp: Record<string, unknown>[] = []
+    const ap = (await subir({ modelo: caso.montar(logsModelo), registrar: l => logsApp.push(l) }))()
+    expect((await ap('POST', '/conta', { aparelho: 'mac' })).status).toBe(200)
+    const r = await ap('POST', '/conversa/turno', {
+      turno: `t-prov-${caso.nome}`,
+      cidade: 'dublin',
+      npc: 'maeve',
+      entrada: 'Yes, I love it! What can you tell me about these monks?',
+      nivel: 'A1',
+      hora: 10,
+      tJogo: 1,
+      dinheiro: 1000,
+    })
+    expect(r.status).toBe(200)
+    expect(r.corpo.resultado.metricas).toMatchObject({
+      origem: 'local',
+      motivoLocal: 'provedor',
+      detalheLocal: caso.nome,
+    })
+    expect(r.corpo.resultado.resposta.limiteLocal).toBe(true)
+    const sugTxt = (r.corpo.resultado.resposta.sugestoes as { orig: string }[]).map(s => s.orig).join(' ')
+    expect(sugTxt).toMatch(/manuscript|Book of Kells|library|beautiful/i)
+    expect(sugTxt).not.toMatch(/my name is|i am from/i)
+    expect(logsApp.at(-1)).toMatchObject({
+      tipo: 'turno-local',
+      cidade: 'dublin',
+      morador: 'maeve',
+      motivoLocal: 'provedor',
+      detalheLocal: caso.nome,
+      limiteLocal: true,
+    })
+    expect(JSON.stringify(r.corpo)).not.toContain('sk-ant-segredo')
+    expect(JSON.stringify(logsApp)).not.toContain('sk-ant-segredo')
+    expect(JSON.stringify(logsModelo)).not.toContain('sk-ant-segredo')
+  })
+
+  it('POST /conversa/turno mantém 100% retrocompatibilidade com mock modelo: async () => null', async () => {
+    const logsApp: Record<string, unknown>[] = []
+    const ap = (await subir({ modelo: async () => null, info: { apiConfigurada: false }, registrar: l => logsApp.push(l) }))()
+    await ap('POST', '/conta', {})
+    const r = await ap('POST', '/conversa/turno', {
+      turno: 't-compat-null', cidade: 'kyoto', npc: 'haruto', entrada: 'konnichiwa', nivel: 'A1', hora: 10, tJogo: 1, dinheiro: 500,
+    })
+    expect(r.status).toBe(200)
+    expect(r.corpo.resultado.metricas).toMatchObject({ origem: 'local', motivoLocal: 'provedor', detalheLocal: 'sem-chave' })
+    expect(logsApp.at(-1)).toMatchObject({ tipo: 'turno-local', cidade: 'kyoto', morador: 'haruto', motivoLocal: 'provedor', detalheLocal: 'sem-chave' })
   })
 })

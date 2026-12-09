@@ -5,13 +5,13 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
 import { normalizar } from './escrita.ts'
 import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
-import { respostaLocal, sugestoesDosItens } from './local.ts'
+import { respostaLocal, sugestoesContextuais } from './local.ts'
 import {
   acharItens, APOIO_POR_FUNCAO_AJUDA, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
   type RegistroAprendizado,
 } from './motor.ts'
-import type { AjudasDoTurno, Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTurno } from './tipos.ts'
+import type { AjudasDoTurno, Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, MotivoLocal, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTurno } from './tipos.ts'
 import { adaptacaoPara, avaliarOportunidades, contemFrase, idVariante } from './adaptacao.ts'
 import { idEvidencia, langDe } from './livro.ts'
 import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
@@ -68,7 +68,19 @@ export function normalizarPartida(raw: unknown): Partida {
   return { v: 1, registro: normalizarRegistro(o.registro), relacoes, conversas: [...(o.conversas ?? [])].slice(-300), turnos: { ...(o.turnos ?? {}) } }
 }
 
-export interface ChamadaModelo { ficha: Ficha; historico: { quem: 'jogador' | 'npc'; texto: string }[]; contexto: Contexto; entrada: string }
+export interface FalhaModelo {
+  motivoLocal: MotivoLocal
+  detalheLocal?: string
+}
+
+export interface ChamadaModelo {
+  ficha: Ficha
+  historico: { quem: 'jogador' | 'npc'; texto: string }[]
+  contexto: Contexto
+  entrada: string
+  /** Opcional: quando o modelo devolve `null`, informa o motivo estruturado (sem segredos) para `metricas`. */
+  aoFalhar?: (falha: FalhaModelo) => void
+}
 export type Modelo = (c: ChamadaModelo) => Promise<{ r: RespostaNpc; m: Metricas } | null>
 
 export interface DepsTurno {
@@ -77,6 +89,9 @@ export interface DepsTurno {
   itens: readonly ItemCurriculo[]
   agora: number
   modelo: Modelo
+  /** Motivo e detalhe padrão usados em `metricas` quando `modelo` devolve `null` sem reportar `aoFalhar`. */
+  motivoLocal?: MotivoLocal
+  detalheLocal?: string
 }
 
 const TETO_TURNOS_GUARDADOS = 120
@@ -174,9 +189,14 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
   }
 }
 
-function sugestoesLocais(p: Partida, deps: DepsTurno, ped: PedidoTurno): Fala[] {
-  const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
-  return sugestoesDosItens(deps.itens, u?.alvos ?? [])
+function sanitizarDetalheLocal(detalhe?: string): string | undefined {
+  if (!detalhe) return undefined
+  const limpo = detalhe
+    .replace(/\b(?:sk-[a-zA-Z0-9_-]{8,}|Bearer\s+\S+)\b/gi, '')
+    .replace(/[^\w.:-]/g, '')
+    .trim()
+    .slice(0, 64)
+  return limpo || undefined
 }
 
 /** Processa um turno. Mesmo `ped.turno` duas vezes = mesmo resultado e nenhum registro novo. */
@@ -205,16 +225,57 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
 
   const contexto = montarContexto(p, f, ped, deps)
+  const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
   const t0 = Date.now()
-  const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.filter(x => x.texto).slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
+  let falhaModelo: FalhaModelo | undefined
+  let modeloLancou = false
+  const doModelo = await deps.modelo({
+    ficha: f,
+    historico: m.recentes.filter(x => x.texto).slice(-12),
+    contexto,
+    entrada: abrir ? ABRIR : entrada,
+    aoFalhar: falha => { falhaModelo = falha },
+  }).catch(() => { modeloLancou = true; return null })
+  const motivoLocal = falhaModelo?.motivoLocal ?? (modeloLancou ? (deps.motivoLocal ?? 'provedor') : deps.motivoLocal)
+  const detalheLocal = sanitizarDetalheLocal(falhaModelo?.detalheLocal ?? (modeloLancou ? 'erro-api' : deps.detalheLocal))
+  const metricasLocal: Metricas = {
+    modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local',
+    ...(motivoLocal ? { motivoLocal } : {}),
+    ...(detalheLocal ? { detalheLocal } : {}),
+  }
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({ ficha: f, memoria: m, entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada, turno: m.turnos, sugestoes: sugestoesLocais(p, deps, ped), itens: deps.itens, pergunta: perguntaLocal(contexto) }),
-    m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
+    r: respostaLocal({
+      ficha: f,
+      memoria: m,
+      entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
+      turno: m.turnos,
+      sugestoes: [],
+      itens: deps.itens,
+      pergunta: perguntaLocal(contexto),
+      adaptacao: contexto.adaptacao,
+      assuntosNpc: ped.assuntos,
+      unidadeAlvos: u?.alvos,
+    }),
+    m: metricasLocal,
   }
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
-  if (!r.sugestoes.length) r.sugestoes = sugestoesLocais(p, deps, ped)
+  if (r.sugestoes.length < 2) {
+    r.sugestoes = sugestoesContextuais({
+      ficha: f,
+      memoria: m,
+      itens: deps.itens,
+      assunto: r.assunto || m.assuntos[0] || '',
+      entrada: abrir ? '' : entrada,
+      falasRecentes: [...r.fala, ...m.ultimasFalas],
+      adaptacao: contexto.adaptacao,
+      assuntosNpc: ped.assuntos,
+      unidadeAlvos: u?.alvos,
+      turno: m.turnos,
+      existentes: r.sugestoes,
+    })
+  }
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const evidencias = observarTurno(p.registro, {

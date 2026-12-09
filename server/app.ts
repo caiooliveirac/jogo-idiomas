@@ -65,6 +65,8 @@ export interface DepsApp {
   assistenteModelo?: AssistenteModelo
   /** Teto de chamadas ao assistente por conta por minuto. */
   assistentePorMinuto?: number
+  /** Registro estruturado de eventos no servidor (ex.: motivo real do modo local em /conversa/turno). */
+  registrar?: (linha: Record<string, unknown>) => void
 }
 
 const COOKIE = 'jogo_sessao'
@@ -1016,19 +1018,35 @@ export function criarApp(d: DepsApp) {
           return d.modelo({ ...c, signal: sig }, { signal: sig })
         }
 
+        const detalhePadraoLocal = d.info.apiConfigurada === false ? 'sem-chave' : 'indisponivel'
         const resultado = await d.armazem.alterar(sessao.conta, async c => {
           if (ac.signal.aborted) throw new ErroAbortado()
           const anterior = c.partida.turnos[ped.turno] as TurnoGuardadoServidor | undefined
           if (anterior && (!anterior.validadoServidor || anterior.cidade !== ped.cidade || anterior.npc !== ped.npc)) {
             throw new ErroHttp(409, 'turno incompatível')
           }
-          const r = await processarTurno(c.partida, ped, { fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora, modelo: modeloComSinal })
+          const r = await processarTurno(c.partida, ped, {
+            fichas, percurso: d.mundo.percursos[lang], itens: d.mundo.itens[lang], agora,
+            modelo: modeloComSinal,
+            motivoLocal: 'provedor',
+            detalheLocal: detalhePadraoLocal,
+          })
           if (ac.signal.aborted) throw new ErroAbortado()
           const salvo = c.partida.turnos[ped.turno] as TurnoGuardadoServidor
           salvo.validadoServidor = true
           if (!r.repetido) registrarNoLivro(livroDaConta(c, lang), r.evidencias)
           return r
         })
+        if (resultado.metricas.origem === 'local' && !resultado.repetido) {
+          d.registrar?.({
+            tipo: 'turno-local',
+            cidade: ped.cidade,
+            morador: ped.npc,
+            motivoLocal: resultado.metricas.motivoLocal ?? 'provedor',
+            ...(resultado.metricas.detalheLocal ? { detalheLocal: resultado.metricas.detalheLocal } : {}),
+            ...(resultado.resposta.limiteLocal ? { limiteLocal: true } : {}),
+          })
+        }
         // Modo texto com som ligado quando apenas d.voz atende /conversa/voz: adianta o áudio enquanto a resposta viaja.
         // Quando d.tts está ativo, /conversa/voz serve pelo d.tts no GET cancelável (evita síntese duplicada na ElevenLabs).
         if (!d.tts && ped.voz && !ped.modoVoz && d.voz?.ligada() && !resultado.repetido) {

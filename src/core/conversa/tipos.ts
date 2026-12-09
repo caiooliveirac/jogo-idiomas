@@ -282,7 +282,12 @@ export interface RespostaNpc {
    * Opcional: resposta antiga, conversa local ou modelo sem o campo = nenhuma.
    */
   resolveu?: string[]
+  /** True quando o modo local atingiu seu limite para uma entrada aberta do jogador (UI pode preservar e oferecer retomada da pergunta). */
+  limiteLocal?: boolean
 }
+
+/** Causa estruturada de um turno ter rodado no modo local (sem presumir causa única). */
+export type MotivoLocal = 'sessao' | 'rede' | 'servidor' | 'provedor'
 
 export interface Metricas {
   modelo: string
@@ -293,6 +298,10 @@ export interface Metricas {
   cacheEscrita: number
   custoUsd: number
   origem: 'api' | 'local'
+  /** Causa estruturada quando `origem === 'local'` (ausente quando `origem === 'api'`). */
+  motivoLocal?: MotivoLocal
+  /** Detalhe curto e seguro (sem segredos) do motivo local (ex.: 'sem-chave', 'teto-diario', 'erro-api', 'resposta-invalida', 'abortado'). */
+  detalheLocal?: string
 }
 
 /** Ajudas do assistente usadas antes de enviar este turno (retrocompatível: ausente = só `sugestoesMostradas`). */

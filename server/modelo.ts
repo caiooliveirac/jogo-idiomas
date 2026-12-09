@@ -17,6 +17,7 @@ export type ModoPensamento = 'disabled' | 'adaptive' | 'between_tools' | 'omitir
 export const ESFORCOS_MODELO = ['low', 'medium', 'high', 'xhigh', 'max'] as const
 export type EsforcoModelo = (typeof ESFORCOS_MODELO)[number]
 export type EscopoOrcamento = 'conversa' | 'assistente'
+export type DetalheLocalProvedor = 'sem-chave' | 'teto-diario' | 'erro-api' | 'resposta-invalida' | 'abortado'
 
 export const ESFORCO_PADRAO_CONVERSA: EsforcoModelo = 'medium'
 export const ESFORCO_PADRAO_ASSISTENTE: EsforcoModelo = 'low'
@@ -154,15 +155,43 @@ export function sistema(c: ChamadaModelo): Anthropic.TextBlockParam[] {
   ]
 }
 
-export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): ModeloComSinal {
+/** Remove possíveis segredos/tokens de mensagens de erro antes de gravar no log JSONL. */
+function sanitizarErroLog(e: unknown): string {
+  const bruto = e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : String(e)
+  return bruto
+    .replace(/\b(?:sk-[a-zA-Z0-9_-]{8,}|Bearer\s+\S+)\b/gi, '[redigido]')
+    .replace(/(?:api[_-]?key|authorization|x-api-key)\s*[:=]\s*\S+/gi, '[redigido]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 200)
+}
+
+export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): ModeloComSinal {
+  const sdk = client === undefined ? new Anthropic() : client
   const esforco = cfg.esforco ?? ESFORCO_PADRAO_CONVERSA
+  const reportarFalha = (c: ChamadaModeloComSinal, detalheLocal: DetalheLocalProvedor) => {
+    c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal })
+  }
   return async (c, opts) => {
     const signal = c.signal ?? opts?.signal
-    if (signal?.aborted) { cfg.registrar({ npc: c.ficha.id, esforco, erro: 'abortado', latenciaMs: 0 }); return null }
-    if (!cfg.podeGastar()) { cfg.registrar({ npc: c.ficha.id, esforco, erro: 'teto-diario' }); return null }
+    if (signal?.aborted) {
+      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'abortado', motivoLocal: 'provedor', detalheLocal: 'abortado', latenciaMs: 0 })
+      reportarFalha(c, 'abortado')
+      return null
+    }
+    if (!sdk) {
+      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'sem-chave', motivoLocal: 'provedor', detalheLocal: 'sem-chave', latenciaMs: 0 })
+      reportarFalha(c, 'sem-chave')
+      return null
+    }
+    if (!cfg.podeGastar()) {
+      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'teto-diario', motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
+      reportarFalha(c, 'teto-diario')
+      return null
+    }
     const t0 = Date.now()
     try {
-      const resp = await client.messages.create({
+      const resp = await sdk.messages.create({
         model: cfg.modelo,
         max_tokens: cfg.maxTokens,
         // Thinking explícito também no modo texto: o Qwen raciocina por padrão e gastava o max_tokens pensando.
@@ -181,17 +210,27 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       const usd = custo(uso, cfg.precos)
       cfg.gastou(usd)
       const r = resp.stop_reason === 'refusal' ? null : lerResposta(texto)
-      cfg.registrar({ npc: c.ficha.id, modelo: resp.model, esforco, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
-      if (!r) return null
+      cfg.registrar({
+        npc: c.ficha.id, modelo: resp.model, esforco, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r),
+        ...(!r ? { motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' } : {}),
+      })
+      if (!r) {
+        reportarFalha(c, 'resposta-invalida')
+        return null
+      }
       return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
     } catch (e) {
       const abortado = Boolean(signal?.aborted || (e instanceof Error && (e.name === 'AbortError' || e.name === 'APIUserAbortError')))
+      const detalhe: DetalheLocalProvedor = abortado ? 'abortado' : 'erro-api'
       cfg.registrar({
         npc: c.ficha.id,
         esforco,
-        erro: abortado ? 'abortado' : e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        erro: abortado ? 'abortado' : sanitizarErroLog(e),
+        motivoLocal: 'provedor',
+        detalheLocal: detalhe,
         latenciaMs: Date.now() - t0,
       })
+      reportarFalha(c, detalhe)
       return null
     }
   }
@@ -248,7 +287,7 @@ export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic(
         assistente: pedido.acao,
         npc: npcId,
         esforco,
-        erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        erro: sanitizarErroLog(e),
         latenciaMs: Date.now() - t0,
       })
       return null

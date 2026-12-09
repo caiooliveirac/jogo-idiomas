@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
 import { FICHAS_KYOTO, PERCURSO_JA } from '../../content/conversa/kyoto.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
-import { normalizarJa, romajiParaKana } from './escrita.ts'
-import { respostaLocal } from './local.ts'
+import { ehLatino, normalizarJa, romajiParaKana } from './escrita.ts'
+import { FALAS_OCUPADO, respostaLocal, sugestoesContextuais } from './local.ts'
 import { acharItens, boatosDentroDoMundo, lembrancasPertinentes, memoriaVazia, observarTurno, registroVazio, repertorio, unidadeAtual, validarAcao, dispensarPorNivel, aplicarMemoria } from './motor.ts'
 import { contextoCurto, fichaDoMorador, REGRAS_VERSAO, regrasComuns, sistemaEstavel } from './prompt.ts'
 import { lerResposta } from './resposta.ts'
-import type { Contexto, Pauta, PedidoTurno, RespostaNpc } from './tipos.ts'
+import type { Contexto, Ficha, Pauta, PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
 
 const ITENS = curriculoDe('ja')!.itens
@@ -125,8 +126,8 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     expect(r4?.ensino[1].nota).toHaveLength(1200)
     expect(r4?.ensino[2].nota).toBe('Mais direto no balcão.')
   })
-  it('prompt (#852 / T-20): dois canais, premissa da relação, correção focada, continuidade e sem ensino opcional', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.15')
+  it('prompt (#852 / T-20 + #876): dois canais, premissa da relação, correção focada, continuidade e sugestões no assunto', () => {
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.16')
     for (const lang of ['en', 'de', 'fr', 'ja', 'zh', 'arz']) {
       const regras = regrasComuns(lang)
       expect(regras, lang).toContain('Premissa da relação')
@@ -147,6 +148,8 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
       expect(regras, lang).toMatch(/Conversa não encerra cedo/)
       expect(regras, lang).toMatch(/NÃO encerre a conversa/)
       expect(regras, lang).toMatch(/reusando vocabulário recém-ensinado/)
+      expect(regras, lang).toMatch(/SEMPRE ligadas ao assunto imediato/)
+      expect(regras, lang).toMatch(/NUNCA apresentações soltas/)
       expect(regras, lang).not.toMatch(/ENSINO OPCIONAL|não force aula em todo turno/i)
     }
   })
@@ -402,5 +405,157 @@ describe('erros viram revisão (estilo Duolingo)', () => {
   it('lerResposta aceita a correção e descarta a malformada', () => {
     const r = lerResposta(JSON.stringify({ fala: [{ orig: 'はい', rom: 'hai', pt: 'sim' }], correcao: [{ disse: 'x', natural: { orig: 'y', rom: 'y', pt: 'y' }, porque: 'p', tipo: 'gramatica' }, { disse: 'z' }] }))!
     expect(r.correcao).toHaveLength(1)
+  })
+})
+
+describe('fallback local honesto, motivo estruturado e sugestões no assunto (#876)', () => {
+  const ITENS_EN = curriculoDe('en')!.itens
+  const MAEVE = FICHAS.dublin.maeve
+  const BALOES_ANTERIORES_MAEVE = [
+    { orig: 'Brilliant! The monks wrote it by hand, you know.', rom: '', pt: 'Que ótimo! Os monges escreveram à mão, sabia?' },
+    { orig: 'Do you like the manuscript?', rom: '', pt: 'Você gosta do manuscrito?' },
+  ]
+  const PERGUNTA_MAEVE = 'Yes, I love it! What can you tell me about these monks?'
+
+  it('regressão Maeve em modo local: não repete balões anteriores, indica limite local e sugere sobre o manuscrito/Book of Kells (sem my name is / i am from)', async () => {
+    const p = partidaVazia()
+    const mem = relacao(p, 'dublin', 'maeve')
+    mem.visitas = 1
+    mem.turnos = 1
+    mem.ultimasFalas = structuredClone(BALOES_ANTERIORES_MAEVE)
+    mem.recentes = [{ quem: 'npc', texto: BALOES_ANTERIORES_MAEVE.map(f => f.orig).join(' ') }]
+
+    // 1) Chamada direta a respostaLocal
+    const direto = respostaLocal({
+      ficha: MAEVE, memoria: mem, entrada: PERGUNTA_MAEVE, turno: 1, sugestoes: [], itens: ITENS_EN,
+    })
+    const origsDireto = direto.fala.map(f => f.orig)
+    for (const ant of BALOES_ANTERIORES_MAEVE) expect(origsDireto).not.toContain(ant.orig)
+    expect(FALAS_OCUPADO.en.map(f => f.orig)).toContain(direto.fala[0].orig)
+    expect(direto.fala[0].pt.length).toBeGreaterThan(10)
+    expect(direto.limiteLocal).toBe(true)
+    expect(direto.entendeu).toBe(false)
+    expect(direto.sugestoes.length).toBeGreaterThanOrEqual(2)
+    expect(direto.sugestoes.length).toBeLessThanOrEqual(3)
+    const textoSugDireto = direto.sugestoes.map(s => `${s.orig} ${s.pt}`).join(' ')
+    expect(textoSugDireto).toMatch(/manuscript|Book of Kells|library|beautiful/i)
+    expect(textoSugDireto).not.toMatch(/my name is|i am from|i['’]m from/i)
+
+    // 2) Turno completo via processarTurno com falha do provedor
+    const t1 = await processarTurno(p, {
+      turno: 't-maeve-876-1', cidade: 'dublin', npc: 'maeve', entrada: PERGUNTA_MAEVE,
+      nivel: 'A1', hora: 10, tJogo: Date.UTC(2026, 11, 9, 10), dinheiro: 1000, missao: '', revisar: [],
+      camadas: { rom: false, pt: true }, sugestoesMostradas: [],
+    }, {
+      fichas: FICHAS.dublin, percurso: PERCURSOS.en, itens: ITENS_EN, agora: 1_800_000_000_000,
+      modelo: async c => { c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'teto-diario' }); return null },
+    })
+
+    const origsT1 = t1.resposta.fala.map(f => f.orig)
+    for (const ant of BALOES_ANTERIORES_MAEVE) expect(origsT1).not.toContain(ant.orig)
+    expect(t1.resposta.limiteLocal).toBe(true)
+    expect(t1.resposta.entendeu).toBe(false)
+    expect(t1.metricas).toMatchObject({ origem: 'local', motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
+    expect(t1.resposta.sugestoes.length).toBeGreaterThanOrEqual(2)
+    expect(t1.resposta.sugestoes.length).toBeLessThanOrEqual(3)
+    const textoSugT1 = t1.resposta.sugestoes.map(s => `${s.orig} ${s.pt}`).join(' ')
+    expect(textoSugT1).toMatch(/manuscript|Book of Kells|library|beautiful/i)
+    expect(textoSugT1).not.toMatch(/my name is|i am from|i['’]m from/i)
+
+    // 3) Novo turno aberto em seguida não repete o balão anterior de limite local
+    const t2 = await processarTurno(p, {
+      turno: 't-maeve-876-2', cidade: 'dublin', npc: 'maeve', entrada: 'And how old is the Long Room?',
+      nivel: 'A1', hora: 10, tJogo: Date.UTC(2026, 11, 9, 10) + 60_000, dinheiro: 1000, missao: '', revisar: [],
+      camadas: { rom: false, pt: true }, sugestoesMostradas: [],
+    }, {
+      fichas: FICHAS.dublin, percurso: PERCURSOS.en, itens: ITENS_EN, agora: 1_800_000_060_000,
+      modelo: async () => null, motivoLocal: 'rede', detalheLocal: 'offline',
+    })
+    expect(t2.resposta.limiteLocal).toBe(true)
+    expect(t2.resposta.fala[0].orig).not.toBe(t1.resposta.fala[0].orig)
+    expect(t2.metricas).toMatchObject({ origem: 'local', motivoLocal: 'rede', detalheLocal: 'offline' })
+  })
+
+  it('complementa sugestões no assunto quando o modelo devolve menos de 2 sugestões', async () => {
+    const p = partidaVazia()
+    const mem = relacao(p, 'dublin', 'maeve')
+    mem.ultimasFalas = structuredClone(BALOES_ANTERIORES_MAEVE)
+    const modeloUmaSug: Modelo = async () => ({
+      r: resp({
+        fala: [{ orig: 'The monks worked in scriptoria using natural pigments.', rom: '', pt: 'Os monges trabalhavam em escritórios usando pigmentos naturais.' }],
+        assunto: 'manuscrito',
+        sugestoes: [{ orig: 'Really? How long did it take?', rom: '', pt: 'Sério? Quanto tempo levou?' }],
+      }),
+      m: { modelo: 'claude-opus-5-5', latenciaMs: 120, entrada: 50, saida: 40, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0.001, origem: 'api' },
+    })
+    const res = await processarTurno(p, {
+      turno: 't-maeve-api-1', cidade: 'dublin', npc: 'maeve', entrada: PERGUNTA_MAEVE,
+      nivel: 'A1', hora: 10, tJogo: Date.UTC(2026, 11, 9, 10), dinheiro: 1000, missao: '', revisar: [],
+      camadas: { rom: false, pt: true }, sugestoesMostradas: [],
+    }, { fichas: FICHAS.dublin, percurso: PERCURSOS.en, itens: ITENS_EN, agora: 1_800_000_000_000, modelo: modeloUmaSug })
+
+    expect(res.metricas.origem).toBe('api')
+    expect(res.metricas.motivoLocal).toBeUndefined()
+    expect(res.resposta.sugestoes.length).toBe(3)
+    expect(res.resposta.sugestoes[0].orig).toBe('Really? How long did it take?')
+    const texto = res.resposta.sugestoes.map(s => s.orig).join(' ')
+    expect(texto).toMatch(/manuscript|Book of Kells|beautiful/i)
+    expect(texto).not.toMatch(/my name is|i am from/i)
+  })
+
+  it('sugestões contextuais funcionam nos 6 idiomas com orig/rom/pt coerentes e preservam ramos determinísticos sem limiteLocal', () => {
+    const amostras: [string, string, string][] = [
+      ['dublin', 'maeve', "What's good to eat around here?"],
+      ['dublin', 'ronan', "What's the history of this park?"],
+      ['freiburg', 'nico', 'Woher kommen die Kaffeebohnen?'],
+      ['strasbourg', 'bastien', 'Depuis quand travaillez-vous ici ?'],
+      ['kyoto', 'haruto', 'この辺でおいしい店はどこですか？'],
+      ['xian', 'laoma', '你平时几点开门？'],
+      ['cairo', 'salma', 'فين أحسن مطعم قريب من هنا؟'],
+    ]
+    for (const [cidade, npc, pergunta] of amostras) {
+      const f = FICHAS[cidade][npc]
+      const itens = curriculoDe(f.lang)!.itens
+      const r = respostaLocal({ ficha: f, memoria: memoriaVazia(), entrada: pergunta, turno: 0, sugestoes: [], itens })
+      expect(r.limiteLocal, `${cidade}/${npc}`).toBe(true)
+      expect(r.sugestoes.length, `${cidade}/${npc}`).toBeGreaterThanOrEqual(2)
+      expect(r.sugestoes.length, `${cidade}/${npc}`).toBeLessThanOrEqual(3)
+      for (const s of r.sugestoes) {
+        expect(s.orig.trim().length, `${cidade}/${npc}`).toBeGreaterThan(0)
+        expect(s.pt.trim().length, `${cidade}/${npc}`).toBeGreaterThan(0)
+        if (ehLatino(f.lang)) expect(s.rom, `${cidade}/${npc}: ${s.orig}`).toBe('')
+        else expect(s.rom.trim().length, `${cidade}/${npc}: ${s.orig}`).toBeGreaterThan(0)
+      }
+      expect(r.sugestoes.map(s => s.orig).join(' '), `${cidade}/${npc}`).not.toMatch(/my name is|i am from/i)
+    }
+
+    // Ramos determinísticos seguem reconhecidos e NÃO marcam limiteLocal
+    expect(respostaLocal({ ficha: MAEVE, memoria: memoriaVazia(), entrada: 'Hello!', turno: 0, sugestoes: [], itens: ITENS_EN }).limiteLocal).toBeUndefined()
+    expect(respostaLocal({ ficha: MAEVE, memoria: memoriaVazia(), entrada: "What's the Book of Kells?", turno: 0, sugestoes: [], itens: ITENS_EN }).limiteLocal).toBeUndefined()
+    expect(respostaLocal({ ficha: MAEVE, memoria: memoriaVazia(), entrada: 'My name is Caio', turno: 0, sugestoes: [], itens: ITENS_EN }).limiteLocal).toBeUndefined()
+    expect(respostaLocal({ ficha: MAEVE, memoria: memoriaVazia(), entrada: 'Thank you!', turno: 0, sugestoes: [], itens: ITENS_EN }).limiteLocal).toBeUndefined()
+    expect(respostaLocal({ ficha: MAEVE, memoria: memoriaVazia(), entrada: 'Bye!', turno: 0, sugestoes: [], itens: ITENS_EN }).limiteLocal).toBeUndefined()
+    expect(respostaLocal({ ficha: FICHAS.dublin.aoife, memoria: memoriaVazia(), entrada: 'A cup of tea, please', turno: 0, sugestoes: [], itens: ITENS_EN }).limiteLocal).toBeUndefined()
+  })
+
+  it('só recorre à unidadeAtual quando o morador/assunto é de apresentação ou não há alternativa contextual', () => {
+    const fichaSemContexto: Ficha = { ...MAEVE, objetos: [], oportunidades: undefined, oferece: undefined }
+    const s = sugestoesContextuais({
+      ficha: fichaSemContexto, memoria: memoriaVazia(), itens: ITENS_EN,
+      assunto: 'apresentação', unidadeAlvos: ['en.can.apresentar-se', 'en.can.nacionalidade'],
+    })
+    expect(s.length).toBeGreaterThanOrEqual(2)
+    expect(s.map(x => x.orig).join(' ')).toMatch(/my name is|i am from/i)
+
+    // Propaga sessao / servidor / erro de exceção do modelo no processarTurno
+    return Promise.all([
+      processarTurno(partidaVazia(), ped('t-mot-sessao', 'konnichiwa'), { ...deps(async () => null), motivoLocal: 'sessao', detalheLocal: 'sem-sessao' }),
+      processarTurno(partidaVazia(), ped('t-mot-serv', 'konnichiwa'), { ...deps(async () => null), motivoLocal: 'servidor', detalheLocal: 'http-503' }),
+      processarTurno(partidaVazia(), ped('t-mot-throw', 'konnichiwa'), deps(async () => { throw new Error('boom') })),
+    ]).then(([rSessao, rServ, rThrow]) => {
+      expect(rSessao.metricas).toMatchObject({ origem: 'local', motivoLocal: 'sessao', detalheLocal: 'sem-sessao' })
+      expect(rServ.metricas).toMatchObject({ origem: 'local', motivoLocal: 'servidor', detalheLocal: 'http-503' })
+      expect(rThrow.metricas).toMatchObject({ origem: 'local', motivoLocal: 'provedor', detalheLocal: 'erro-api' })
+    })
   })
 })
