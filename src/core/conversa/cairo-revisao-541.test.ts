@@ -299,7 +299,7 @@ describe('#552 eixo 5 · modo local, prompt, gatilho, memória e boatos', () => 
       expect(lembrancasPertinentes(ls, e, '', 10, 1, 'arz')[0].id, e).toBe(id)
     }
     const g = newGame(cairo, cairoMapa, 'A1', {}, rpg)
-    for (const n of cairo.npcs) expect(substituiCena(g, n.id), n.id).toBe(true)
+    for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(true)
   })
 })
 
