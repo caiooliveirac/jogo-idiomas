@@ -7,7 +7,7 @@ import { freiburg } from '../content/freiburg.ts'
 import { freiburgMapa } from '../content/freiburg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
-import { CANONICAL_KNOWLEDGE, KNOWLEDGE_TOPICS, askGuide, askNpc, parseKnowledgeBase } from './conhecimento.ts'
+import { CANONICAL_KNOWLEDGE, KNOWLEDGE_TOPICS, askGuide, askNpc, npcProfileFor, parseKnowledgeBase } from './conhecimento.ts'
 import { newGame, resolveHighlightPosition } from './game.ts'
 import { addDiaryEntry, emptyDiary } from './diario.ts'
 import { placeExists } from './validar-storylets.ts'
@@ -410,5 +410,221 @@ describe('Freiburg · não-invenção, recusa de interface e destaques dos novos
     expect(vogtIntent.highlight).not.toHaveProperty('npcId')
     expect(vogtIntent.highlight!.kind).toBe('mapa')
     expect((vogtIntent.highlight as { place?: unknown }).place).toBe('Weinstube am Bächle')
+  })
+})
+
+describe('Freiburg · perfis novos do Guia (ana, haruto) — #897', () => {
+  const NOVOS897 = ['ana', 'haruto']
+  const ANTERIORES13 = ['lena', 'hug', 'mia', 'hoffmann', 'yilmaz', 'meier', 'joris', 'sommer', 'lenz', 'seidel', 'nico', 'selin', 'vogt']
+
+  it('presença, profissão, limites (≥ 3), lugar, conhecidos e voz nos 3 níveis', () => {
+    for (const id of NOVOS897) {
+      const n = freiburgKb.npcs[id]
+      expect(n, id).toBeDefined()
+      expect(n.city).toBe('freiburg')
+      expect(n.profession?.length, id).toBeGreaterThan(10)
+      expect(Array.isArray(n.limits) && n.limits.length >= 3, id).toBe(true)
+      expect(n.tone.trim(), id).not.toBe('')
+      expect(placeExists(world, 'freiburg', n.place), `${id}: ${n.place}`).toBe(true)
+      expect(n.knownIntents.length, id).toBeGreaterThanOrEqual(2)
+      for (const t of n.knownTopics) expect(KNOWLEDGE_TOPICS, id).toContain(t)
+      for (const l of LEVELS) {
+        expect(n.intro[l].target.trim(), `${id}.${l}`).not.toBe('')
+        expect(n.intro[l].pt.trim(), `${id}.${l}`).not.toBe('')
+        expect(n.dontKnowLine[l].target.trim(), `${id}.${l}`).not.toBe('')
+        expect(n.dontKnowLine[l].pt.trim(), `${id}.${l}`).not.toBe('')
+      }
+    }
+    expect(freiburgKb.npcs.ana.name).toBe('Ana')
+    expect(freiburgKb.npcs.ana.place).toBe('Bächle')
+    expect(freiburgKb.npcs.haruto.name).toBe('Haruto')
+    expect(freiburgKb.npcs.haruto.place).toBe('Fischbrunnen')
+  })
+
+  it('tratamento du (Ana) × Sie (Haruto) respeitado nos 3 níveis', () => {
+    for (const l of LEVELS) {
+      const anaIntro = freiburgKb.npcs.ana.intro[l].target
+      const anaDont = freiburgKb.npcs.ana.dontKnowLine[l].target
+      expect(anaIntro.toLowerCase(), `ana.intro.${l}`).toMatch(/\bdu\b|\bdir\b|\bdich\b/)
+      expect(`${anaIntro} ${anaDont}`, `ana.${l} não deve usar Sie/Ihnen`).not.toMatch(/\bSie\b|\bIhnen\b/)
+
+      const harutoIntro = freiburgKb.npcs.haruto.intro[l].target
+      const harutoDont = freiburgKb.npcs.haruto.dontKnowLine[l].target
+      expect(harutoIntro, `haruto.intro.${l}`).toMatch(/\bSie\b|\bIhnen\b/)
+      expect(`${harutoIntro} ${harutoDont}`.toLowerCase(), `haruto.${l} não deve usar du/dir/dich`).not.toMatch(/\bdu\b|\bdir\b|\bdich\b/)
+    }
+  })
+
+  it('preserva intactos os 13 perfis anteriores e os legados', () => {
+    for (const id of ANTERIORES13) {
+      expect(freiburgKb.npcs[id]?.city, id).toBe('freiburg')
+    }
+    for (const legado of ['jonas', 'passant', 'hanna', 'opa', 'klara', 'lukas', 'weber']) {
+      expect(freiburgKb.npcs[legado]?.city, legado).toBe('freiburg')
+    }
+  })
+
+  it('owners coerentes bidirecionalmente com knownIntents (ana, haruto e vocabulario-ajuda)', () => {
+    const novos: [string, string][] = [
+      ['freiburg:ana-chegada', 'ana'],
+      ['freiburg:haruto-kyoto', 'haruto'],
+    ]
+    for (const [intentId, npcId] of novos) {
+      const intent = freiburgKb.intents.find(i => i.intentId === intentId)!
+      expect(intent, intentId).toBeDefined()
+      expect(intent.owners).toContain(npcId)
+      expect(freiburgKb.npcs[npcId].knownIntents).toContain(intentId)
+      expect(intent.referral).toMatchObject({ npcId, npcName: freiburgKb.npcs[npcId].name, place: freiburgKb.npcs[npcId].place })
+    }
+    const vocab = freiburgKb.intents.find(i => i.intentId === 'freiburg:vocabulario-ajuda')!
+    expect(vocab.owners).toContain('ana')
+    expect(vocab.owners).toContain('haruto')
+    expect(freiburgKb.npcs.ana.knownIntents).toContain('freiburg:vocabulario-ajuda')
+    expect(freiburgKb.npcs.haruto.knownIntents).toContain('freiburg:vocabulario-ajuda')
+  })
+
+  it('não-invenção: zero campos de preço em fact.data e zero valores inventados no texto', () => {
+    for (const intentId of ['freiburg:ana-chegada', 'freiburg:haruto-kyoto']) {
+      const intent = freiburgKb.intents.find(i => i.intentId === intentId)!
+      expect(Object.keys(intent.fact.data ?? {}).sort()).toEqual(['npcId', 'place'])
+      for (const level of LEVELS) {
+        const txt = `${intent.fact.text[level].target} ${intent.fact.text[level].pt}`
+        expect(txt, `${intentId}.${level}`).not.toMatch(/€|\beuro\b|\bcent\b|\bcentavo/i)
+        expect(txt, `${intentId}.${level}`).not.toMatch(/\d+[,.]\d+/)
+      }
+    }
+  })
+})
+
+describe('Freiburg · Guia e askNpc sem contradição — ana e haruto (3 níveis, pt+de) — #897', () => {
+  const casos: [string, string][] = [
+    ['Quem é a Ana e o que ela procura perto do Bächle?', 'freiburg:ana-chegada'],
+    ['Wer ist Ana und was sucht sie am Bächle?', 'freiburg:ana-chegada'],
+    ['Quem é o Haruto de Kyoto e o que ele constrói sem prego?', 'freiburg:haruto-kyoto'],
+    ['Wer ist Haruto aus Kyoto und was baut er ohne Nagel?', 'freiburg:haruto-kyoto'],
+  ]
+
+  it.each(casos)('"%s" → %s', (query, esperado) => {
+    for (const level of LEVELS) {
+      const g = askGuide(base, 'freiburg', query, level)
+      expect(g.matched, `${query}/${level}`).toBe(true)
+      expect(g.intentId, `${query}/${level}`).toBe(esperado)
+      expect(g.reply).toEqual(base.intents.find(i => i.intentId === esperado)!.fact.text[level])
+    }
+  })
+
+  it('aliases livres de pt e de resolvem sem colidir com intenções anteriores', () => {
+    for (const level of LEVELS) {
+      expect(askGuide(base, 'freiburg', 'estudante brasileira ana', level).intentId).toBe('freiburg:ana-chegada')
+      expect(askGuide(base, 'freiburg', 'ana aus brasilien', level).intentId).toBe('freiburg:ana-chegada')
+      expect(askGuide(base, 'freiburg', 'cartao da ana', level).intentId).toBe('freiburg:ana-chegada')
+      expect(askGuide(base, 'freiburg', 'carpinteiro de kyoto', level).intentId).toBe('freiburg:haruto-kyoto')
+      expect(askGuide(base, 'freiburg', 'tempel ohne nagel', level).intentId).toBe('freiburg:haruto-kyoto')
+      expect(askGuide(base, 'freiburg', 'cartao do haruto', level).intentId).toBe('freiburg:haruto-kyoto')
+    }
+  })
+
+  it('sem regressão nas intenções anteriores (padaria, baechle, kornhaus, vogt, oficina, vocabulario)', () => {
+    for (const level of LEVELS) {
+      expect(askGuide(base, 'freiburg', 'Quanto custa um pretzel na Bäckerei Hug?', level).intentId).toBe('freiburg:padaria-precos')
+      expect(askGuide(base, 'freiburg', 'Qual é a lenda do Bächle?', level).intentId).toBe('freiburg:baechle-lenda')
+      expect(askGuide(base, 'freiburg', 'O que é o Kornhaus?', level).intentId).toBe('freiburg:kornhaus')
+      expect(askGuide(base, 'freiburg', 'Quem é o Herr Vogt e o que ele fez?', level).intentId).toBe('freiburg:herr-vogt')
+      expect(askGuide(base, 'freiburg', 'Onde fica a oficina do Opa?', level).intentId).toBe('freiburg:oficina-opa')
+      expect(askGuide(base, 'freiburg', 'Como peço ajuda ou para falar mais devagar em alemão?', level).intentId).toBe('freiburg:vocabulario-ajuda')
+    }
+  })
+
+  it('askNpc concorda com o Guia nos 3 níveis para ana e haruto (próprias e vocabulario-ajuda)', () => {
+    for (const level of LEVELS) {
+      const a = askNpc(base, 'freiburg', 'ana', 'Quem é a Ana e o que ela procura perto do Bächle?', level)
+      expect(a).toMatchObject({ matched: true, known: true, intentId: 'freiburg:ana-chegada' })
+      expect(a.canonicalFact).toEqual(askGuide(base, 'freiburg', 'Quem é a Ana e o que ela procura perto do Bächle?', level).canonicalFact)
+
+      const h = askNpc(base, 'freiburg', 'haruto', 'Wer ist Haruto aus Kyoto und was baut er ohne Nagel?', level)
+      expect(h).toMatchObject({ matched: true, known: true, intentId: 'freiburg:haruto-kyoto' })
+      expect(h.canonicalFact).toEqual(askGuide(base, 'freiburg', 'Wer ist Haruto aus Kyoto und was baut er ohne Nagel?', level).canonicalFact)
+
+      expect(askNpc(base, 'freiburg', 'ana', 'Como peço ajuda ou para falar mais devagar em alemão?', level).known).toBe(true)
+      expect(askNpc(base, 'freiburg', 'haruto', 'Wie bitte ich auf Deutsch um Hilfe oder langsamer zu sprechen?', level).known).toBe(true)
+    }
+  })
+})
+
+describe('Freiburg · encaminhamento honesto, recusa, destaques e Haruto multi-cidade — #897', () => {
+  it('encaminhamento honesto com gravação no diário: ana → hug/haruto; haruto → meier/vogt/ana', () => {
+    for (const level of LEVELS) {
+      const a1 = askNpc(base, 'freiburg', 'ana', 'Quanto custa um pretzel na Bäckerei Hug?', level)
+      expect(a1).toMatchObject({ matched: true, known: false, intentId: 'freiburg:padaria-precos' })
+      expect(a1.referral).toMatchObject({ npcId: 'hug', npcName: 'Frau Hug', place: 'Bäckerei Hug' })
+      expect(a1.canonicalFact).toBeUndefined()
+      expect(a1.reply.target).toContain(freiburgKb.npcs.ana.dontKnowLine[level].target)
+      expect(a1.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'freiburg', npcId: 'hug', place: 'Bäckerei Hug' })
+
+      const a2 = askNpc(base, 'freiburg', 'ana', 'Quem é o Haruto de Kyoto e o que ele constrói sem prego?', level)
+      expect(a2).toMatchObject({ matched: true, known: false, intentId: 'freiburg:haruto-kyoto' })
+      expect(a2.referral).toMatchObject({ npcId: 'haruto', npcName: 'Haruto', place: 'Fischbrunnen' })
+      expect(a2.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'freiburg', npcId: 'haruto', place: 'Fischbrunnen' })
+
+      const h1 = askNpc(base, 'freiburg', 'haruto', 'Quanto custa o Bergkäse do Herr Meier?', level)
+      expect(h1).toMatchObject({ matched: true, known: false, intentId: 'freiburg:queijo-meier' })
+      expect(h1.referral).toMatchObject({ npcId: 'meier', npcName: 'Herr Meier', place: 'Marktstand' })
+      expect(h1.reply.target).toContain(freiburgKb.npcs.haruto.dontKnowLine[level].target)
+      expect(h1.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'freiburg', npcId: 'meier', place: 'Marktstand' })
+
+      const h2 = askNpc(base, 'freiburg', 'haruto', 'Quem é o Herr Vogt e o que ele fez?', level)
+      expect(h2).toMatchObject({ matched: true, known: false, intentId: 'freiburg:herr-vogt' })
+      expect(h2.referral).toMatchObject({ npcId: 'vogt', npcName: 'Herr Vogt', place: 'Weinstube am Bächle' })
+
+      const h3 = askNpc(base, 'freiburg', 'haruto', 'Quem é a Ana e o que ela procura perto do Bächle?', level)
+      expect(h3).toMatchObject({ matched: true, known: false, intentId: 'freiburg:ana-chegada' })
+      expect(h3.referral).toMatchObject({ npcId: 'ana', npcName: 'Ana', place: 'Bächle' })
+    }
+    const diario = addDiaryEntry(emptyDiary(), askNpc(base, 'freiburg', 'ana', 'Quem é o Haruto de Kyoto e o que ele constrói sem prego?', 'A2').diaryEntry!, 1_800_000_000_000)
+    expect(diario.entries.some(x => x.kind === 'encaminhamento' && x.npcId === 'haruto' && x.place === 'Fischbrunnen')).toBe(true)
+  })
+
+  it('recusa de interface (outOfUniverse: true) para ana e haruto nos 3 níveis', () => {
+    for (const npcId of ['ana', 'haruto']) {
+      for (const level of LEVELS) {
+        const r = askNpc(base, 'freiburg', npcId, 'Quais são os controles do teclado?', level)
+        expect(r).toMatchObject({ matched: true, known: false, outOfUniverse: true })
+      }
+    }
+  })
+
+  it('os 2 destaques novos resolvem no mapa real (ana sem flag joris:abschied e sem npcId)', () => {
+    const jogo = newGame(freiburg, freiburgMapa, 'A1', { now: Date.UTC(2026, 11, 9, 10), freeExplore: true, convite: true }, rpg)
+    for (const id of ['freiburg:ana-chegada', 'freiburg:haruto-kyoto']) {
+      const intent = base.intents.find(i => i.intentId === id)!
+      expect(intent.highlight, id).toBeDefined()
+      expect(intent.highlight!.kind, id).toBe('mapa')
+      expect(resolveHighlightPosition(jogo, intent.highlight!)).not.toBeNull()
+    }
+    const anaIntent = base.intents.find(i => i.intentId === 'freiburg:ana-chegada')!
+    expect(anaIntent.highlight).not.toHaveProperty('npcId')
+    expect((anaIntent.highlight as { place?: unknown }).place).toBe('Bächle')
+  })
+
+  it('convivência multi-cidade do Haruto: Freiburg (de) × Kyoto (ja) sem interferência', () => {
+    const deHaruto = npcProfileFor(base, 'freiburg', 'haruto')
+    const jaHaruto = npcProfileFor(base, 'kyoto', 'haruto')
+    expect(deHaruto).toBeDefined()
+    expect(jaHaruto).toBeDefined()
+    expect(deHaruto!.city).toBe('freiburg')
+    expect(deHaruto!.place).toBe('Fischbrunnen')
+    expect(jaHaruto!.city).toBe('kyoto')
+    expect(jaHaruto!.place).toBe('はるとの こうぼう')
+    expect(deHaruto!.tone).not.toBe(jaHaruto!.tone)
+
+    for (const level of LEVELS) {
+      const rDe = askNpc(base, 'freiburg', 'haruto', 'Quem é o Haruto de Kyoto e o que ele constrói sem prego?', level)
+      expect(rDe).toMatchObject({ matched: true, known: true, intentId: 'freiburg:haruto-kyoto', lang: 'de' })
+      expect(rDe.reply.target).toContain(deHaruto!.intro[level].target)
+
+      const rJa = askNpc(base, 'kyoto', 'haruto', '春人さんの工房はどこですか？', level)
+      expect(rJa).toMatchObject({ matched: true, known: true, intentId: 'kyoto:oficina-haruto', lang: 'ja' })
+      expect(rJa.reply.target).toContain(jaHaruto!.intro[level].target)
+    }
   })
 })
