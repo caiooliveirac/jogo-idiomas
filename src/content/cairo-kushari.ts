@@ -75,7 +75,8 @@ function cenas(n: Level): Dialog {
   }
 
   // Falar de gostos + pedir a conta: o erro plausível é dizer que gosta de chá (fora do assunto); a Hoda reformula
-  // com a forma certa (بحب الكشري. الحساب لو سمحت). A curiosidade pergunta se o kushari é picante.
+  // com a forma certa (بحب الكشري. الحساب لو سمحت). A cena aceita tanto gostar quanto a resposta honesta com negação
+  // (مابحبش الكشري), reagindo com naturalidade e seguindo até a conta sem punir (#645). A curiosidade pergunta se é picante.
   const hoda_kushari_hisab: DialogNode = {
     curriculo: ['arz.can.falar-de-gostos', 'arz.gram.negacao-ma-sh', 'arz.can.pedir-comida'],
     lines: [
@@ -124,6 +125,30 @@ function cenas(n: Level): Dialog {
             A1: ['تعالى تاني! الكشري مستنيك.', '«Taʿāla tāni! Il-kušari mistannīk.» Venha de novo! O kushari te espera.'],
             A2: ['تعالى تاني يا حبيبي! الكشري مستنيك.', 'Venha de novo, meu querido! O kushari te espera.'],
             B1: ['تعالى تاني يا حبيبي! الكشري مستنيك كل يوم.', 'Venha de novo, meu querido! O kushari te espera todo dia.'],
+          }),
+        ],
+      },
+      { // certa (honesta, #645): diz que não gosta com a negação مابحبش e segue até a conta, sem punir
+        de: 'مابحبش الكشري. الحساب لو سمحت.', pt: por('«Mabaḥibbiš il-kušari. Il-ḥisāb law samaḥt.» Não gosto de kushari. A conta, por favor.', 'Não gosto de kushari. A conta, por favor.', 'Não gosto de kushari. A conta, por favor.'),
+        ok: true, producoes: [
+          'مابحبش الكشري. الحساب لو سمحت.', 'مابحبش الكشري. الحساب لو سمحت', 'مابحبش الكشري',
+          'أنا مابحبش الكشري', 'أنا مابحبش الكشري. الحساب لو سمحت', 'أنا مابحبش الكشري. الحساب لو سمحت.',
+          'مابحبش الكشري أوي', 'مابحبش الكشري. الحساب كام', 'لأ، مابحبش الكشري', 'لأ، أنا مابحبش الكشري', 'لأ، مابحبش الكشري. الحساب لو سمحت',
+          'ما بحبش الكشري', 'أنا ما بحبش الكشري', 'ما بحبش الكشري. الحساب لو سمحت', 'أنا ما بحبش الكشري. الحساب لو سمحت',
+          'مابحبهوش', 'لأ، مابحبهوش', 'أنا مابحبهوش', 'مابحبهوش. الحساب لو سمحت', 'لأ، مابحبهوش. الحساب لو سمحت',
+          'مش بحب الكشري', 'أنا مش بحب الكشري', 'مش بحب الكشري. الحساب لو سمحت', 'أنا مش بحب الكشري. الحساب لو سمحت',
+        ],
+        set: ['hoda:kushari'], reward: { xp: 10, friend: 'Hoda', stat: { cultura: 1 } }, effect: 'fechar',
+        reply: [
+          diz('hoda', {
+            A1: ['عادي يا حبيبي! الحساب عشرين جنيه. شكرا!', '«ʿĀdi ya ḥabībi! Il-ḥisāb ʿišrīn ginēh. Šukran!» Tudo bem, meu querido! A conta são vinte libras. Obrigada!'],
+            A2: ['عادي يا حبيبي، مفيش مشكلة! الحساب عشرين جنيه بس. شكرا!', 'Tudo bem, meu querido, sem problema! A conta são só vinte libras. Obrigada!'],
+            B1: ['عادي يا حبيبي، مفيش مشكلة خالص! كل واحد وذوقه. الحساب عشرين جنيه بس، شكرا!', 'Tudo bem, meu querido, sem problema nenhum! Cada um tem o seu gosto. A conta são só vinte libras, obrigada!'],
+          }),
+          diz('hoda', {
+            A1: ['مش كل الناس بتحبه. الشاي عند عم سيد!', '«Miš kull in-nās bitḥibbu. Iš-šāy ʿand ʿAmm Sayyid!» Nem todo mundo gosta dele. O chá é com o ʿAmm Sayyid!'],
+            A2: ['مش كل الناس بتحب الكشري. الشاي عند عم سيد قدام، مع السلامة!', 'Nem todo mundo gosta de kushari. O chá está com o ʿAmm Sayyid em frente, tchau!'],
+            B1: ['مش كل الناس بتحب الكشري. جرب الشاي عند عم سيد قدام في القهوة، مع السلامة!', 'Nem todo mundo gosta de kushari. Experimente o chá com o ʿAmm Sayyid em frente na ahwa, tchau!'],
           }),
         ],
       },

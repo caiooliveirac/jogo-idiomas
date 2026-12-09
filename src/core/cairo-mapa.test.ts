@@ -1,5 +1,7 @@
 // Lote cairo-area-8416 (#479): o Cairo cresce para leste com o bairro do Suq al-Sagha / Khan el-Khalili,
 // sem mexer no traçado antigo da Shari' al-Muizz. Geometria, escala humana e conectividade, sem navegador.
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { cairoMapa } from '../content/cairo-mapa.ts'
 import { cairo } from '../content/cairo.ts'
@@ -36,9 +38,10 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     // base atual da main: céu, luz e chão próprios do Cairo (#493, ambiente = 3); este lote não toca ambiente
     expect(md.ambiente).toBe(3)
     expect(md.ruas).toBeGreaterThanOrEqual(1) // #575: شارع المعز · Shari' al-Muizz (lotes seguintes sobem mais)
-    expect(md.fachadas).toBe(0) // sem kitCasas ainda: o greybox continua desenhado
-    expect(md.kit).toBe(0)
-    expect(md.marcos).toBe(0)
+    // arte do motor visual do Cairo (#412 / #780): kit de 6 casas egípcias enche 67 fachadas comuns; Qalawun, sabil e ahwa pintados
+    expect(md.fachadas).toBe(67)
+    expect(md.kit).toBe(6)
+    expect(md.marcos).toBe(3)
     expect(md.enfeites).toBe(0)
     expect(md.interiores).toBe(1)
     // 10 moradores com corpo (#628: Omar e Amira somam aos 8 anteriores e batem a meta 10/10); a conversa livre segue em 6 (sem ficha nova)
@@ -46,7 +49,7 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     expect(md.conversa).toBe(6)
     expect(md.missoes).toBe(0)
     expect(m.estilo).toBe('egito')
-    expect(m.kitCasas).toBeUndefined()
+    expect(m.kitCasas).toEqual(['cairo-casa1', 'cairo-casa2', 'cairo-casa3', 'cairo-casa4', 'cairo-casa5', 'cairo-casa6'])
     expect(m.water).toBeUndefined()
     expect(m.multidao).toBe(multidaoCairo)
   })
@@ -222,12 +225,12 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
     }
   })
 
-  it('casario: sem kit nada muda; com o kit futuro do Cairo as casas comuns viram fileiras válidas', () => {
-    expect(casario(m)).toEqual([])
+  it('casario: sem kit retorna vazio; com o kit do Cairo o mapa real produz 67 vagas válidas', () => {
+    expect(casario({ ...m, kitCasas: undefined })).toEqual([])
     const comuns = casasComuns(m)
     for (const b of novos.filter(b => b.kind === 'cairo')) expect(comuns, JSON.stringify(b)).toContain(b)
-    const vagas = casario({ ...m, kitCasas: ['cairo-casa1', 'cairo-casa2', 'cairo-casa3'] })
-    expect(vagas.length).toBeGreaterThan(0)
+    const vagas = casario(m)
+    expect(vagas).toHaveLength(67)
     const novasComuns = new Set(novos.filter(b => b.kind === 'cairo'))
     for (const v of vagas.filter(v => novasComuns.has(v.box))) {
       expect(v.frente).toBe(v.box.frente)
@@ -241,6 +244,34 @@ describe("Cairo · Shari' al-Muizz: área caminhável (lote 8416)", () => {
       expect(minhas.length, JSON.stringify(b)).toBeGreaterThan(0)
       const ao = b.frente === '+z' || b.frente === '-z' ? b.w : b.d
       expect(minhas.reduce((s, v) => s + v.largura, 0)).toBeCloseTo(ao, 6)
+    }
+  })
+
+  it('os 13 .glb do Cairo existem, têm cabeçalho GLB válido e sha256 registrado em CREDITOS.md (Motor visual)', () => {
+    const marcos = m.boxes.filter(b => b.modelo).map(b => `${b.modelo!.nome}.glb`)
+    const kit = (m.kitCasas ?? []).map(k => `${k}.glb`)
+    const moveisAhwa = cairoInteriors.flatMap(i => i.fixtures.filter(f => f.modelo).map(f => `${f.modelo!}.glb`))
+    const todos = [...marcos, ...kit, ...moveisAhwa, 'interior/ahwa_bandeja.glb']
+    expect(marcos).toHaveLength(3)
+    expect(kit).toHaveLength(6)
+    expect(moveisAhwa).toHaveLength(3)
+    expect(new Set(todos).size).toBe(13)
+
+    const creditos = readFileSync(new URL('../../public/modelos/CREDITOS.md', import.meta.url), 'utf8')
+    const secaoEstacoes = creditos.indexOf('## Estações de trem')
+    expect(secaoEstacoes).toBeGreaterThan(0)
+    const tabelaMotorVisual = creditos.slice(0, secaoEstacoes)
+
+    for (const rel of todos) {
+      const buf = readFileSync(new URL(`../../public/modelos/${rel}`, import.meta.url))
+      expect(buf.length, rel).toBeGreaterThan(12)
+      expect(buf.toString('ascii', 0, 4), `${rel} magic glTF`).toBe('glTF')
+      expect(buf.readUInt32LE(4), `${rel} versão GLB`).toBe(2)
+      expect(buf.readUInt32LE(8), `${rel} tamanho no cabeçalho`).toBe(buf.length)
+      const sha = createHash('sha256').update(buf).digest('hex')
+      const linha = tabelaMotorVisual.split('\n').find(l => l.startsWith(`| ${rel} |`))
+      expect(linha, `${rel} na tabela de Motor visual de CREDITOS.md`).toBeDefined()
+      expect(linha, `${rel} sha256 em CREDITOS.md`).toContain(sha)
     }
   })
 })

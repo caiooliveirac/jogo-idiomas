@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
 import { FICHAS_STRASBOURG, PERCURSO_FR, UNIDADES_FR } from '../../content/conversa/strasbourg.ts'
+import { rouxInterior } from '../../content/interiores.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
 import { strasbourg } from '../../content/strasbourg.ts'
 import { strasbourgMapa } from '../../content/strasbourg-mapa.ts'
@@ -63,10 +64,10 @@ describe('Strasbourg: fichas canônicas', () => {
     expect(F.roux.fatos.join(' ')).toMatch(/1,20 €.*1,50 €.*1,80 €/)
     expect(F.roux.fatos.join(' ')).toMatch(/baguette bem assada.*Henri/)
     expect(F.roux.fatos.join(' ')).toMatch(/forno.*lenha/)
-    // não contradiz roux_four (pronto às seis) vs rouxInterior (lousa 7 h–19 h): pronto ≠ aberto
+    // alinhado à cena roux_four (A2/B1 abrem a porta às seis) e à lousa de rouxInterior (6 h–19 h)
     expect(F.roux.fatos.join(' ')).toMatch(/às seis tudo já está pronto/)
-    expect(F.roux.fatos.join(' ')).toMatch(/7 h à 19 h/)
-    expect(F.roux.fatos.join(' ')).not.toMatch(/abre às seis|ouvrir à six/)
+    expect(F.roux.fatos.join(' ')).toMatch(/6 h à 19 h/)
+    expect(F.roux.fatos.join(' ')).not.toMatch(/7 h à 19 h/)
     expect(F.lucie.fatos.join(' ')).toMatch(/Louise, nove anos, e Marc, sete/)
     expect(F.lucie.fatos.join(' ')).toMatch(/9 euros.*3 euros/)
     expect(F.lucie.fatos.join(' ')).toMatch(/mãe.*receita da tarte flambée/)
@@ -78,6 +79,23 @@ describe('Strasbourg: fichas canônicas', () => {
     expect(F.bastien.fatos.join(' ')).toMatch(/tram D.*Kehl/)
     expect(F.bastien.fatos.join(' ')).toMatch(/Racing Club de Strasbourg.*1979/)
     expect(F.bastien.fatos.join(' ')).toMatch(/Louise e Marc.*alunos/)
+  })
+  it('cânone #645/#787: horário de abertura da Boulangerie Roux alinhado em 6 h na cena, na lousa e na ficha', () => {
+    const a2 = strasbourg.dialog.A2.roux_four
+    const b1 = strasbourg.dialog.B1.roux_four
+    expect(a2.lines.map(l => l.de).join(' ')).toMatch(/À six heures, il faut ouvrir la porte/)
+    expect(b1.lines.map(l => l.de).join(' ')).toMatch(/À six heures pile, il faut ouvrir la porte/)
+    expect(a2.choices.flatMap(c => c.producoes ?? []).join(' ')).toMatch(/Vous ouvrez à six heures \?/)
+    const lousa = rouxInterior.fixtures.find(f => f.id === 'roux-chevalet')
+    expect(lousa?.interaction?.kind).toBe('inspect')
+    const payload = lousa?.interaction?.kind === 'inspect' ? lousa.interaction.payload : null
+    expect(payload?.textDe).toMatch(/Ouvert de 6 h à 19 h/)
+    expect(payload?.textPt).toMatch(/Aberto das 6h às 19h/)
+    expect(payload?.textDe).not.toMatch(/7 h/)
+    expect(payload?.textPt).not.toMatch(/7h/)
+    const fatosRoux = F.roux.fatos.join(' ')
+    expect(fatosRoux).toMatch(/ouvert de 6 h à 19 h/)
+    expect(fatosRoux).not.toMatch(/7 h à 19 h/)
   })
   it('encontros simétricos e só entre os 3, coerentes com a rotina', () => {
     for (const f of Object.values(F)) for (const e of f.encontros) {

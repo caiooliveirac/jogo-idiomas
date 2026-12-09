@@ -121,6 +121,6 @@ export const ECOS_MATHIS: Record<Level, { roux: Line; henri: Line }> = {
   },
   B1: {
     roux: { who: 'roux', de: 'Mathis m’a raconté que vous avez commandé le plat du jour en très bon français. Mais le pain, c’est chez moi !', pt: 'O Mathis me contou que você pediu o prato do dia num francês muito bom. Mas o pão é comigo!', if: 'mathis:winstub' },
-    henri: { who: 'henri', de: 'Mathis m’a dit que tu as commandé sa tarte flambée. Il la fait au feu de bois, la meilleure de la ville.', pt: 'O Mathis me disse que você pediu a tarte flambée dele. Ele faz no forno a lenha, a melhor da cidade.', if: 'mathis:winstub' },
+    henri: { who: 'henri', de: 'Mathis m’a dit que tu as commandé la tarte flambée. Elle est cuite au feu de bois, la meilleure de la ville.', pt: 'O Mathis me disse que você pediu a tarte flambée. Ela é assada no forno a lenha, a melhor da cidade.', if: 'mathis:winstub' },
   },
 }
