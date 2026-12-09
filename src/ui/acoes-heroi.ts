@@ -10,6 +10,7 @@ import type { View } from '../render/scene.ts'
 import { estilosAndar, gestosHeroi } from '../content/elenco.ts'
 import type { Gesto } from '../core/comportamento.ts'
 import { armazenamentoDaSessao, gravarDadoLocal, valorValido } from './dados-locais.ts'
+import { ic, type NomeIcone } from './icones.ts'
 
 const ESTILO = 'jogo-idiomas:estiloAndar' as const
 
@@ -42,17 +43,17 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean, 
   // botões de toque (e mouse): coluna à direita, acima do botão de ação
   const caixa = document.createElement('div')
   caixa.id = 'acoesHeroi'
-  const botao = (rotulo: string, aria: string, fn: () => void) => {
+  const botao = (icone: NomeIcone, aria: string, fn: () => void) => {
     const b = document.createElement('button')
-    b.className = 'alvo-toque'; b.textContent = rotulo; b.setAttribute('aria-label', aria)
+    b.className = 'alvo-toque'; b.innerHTML = ic(icone); b.title = aria; b.setAttribute('aria-label', aria)
     b.addEventListener('click', e => { e.stopPropagation(); fn() })
     caixa.append(b); return b
   }
   let jogo: Game | null = null
   let estavaDentro = false
-  const bCorrer = botao('🏃', 'correr (Shift)', () => { if (!jogo || !pode(jogo)) return; correrToque = !correrToque; bCorrer.setAttribute('aria-pressed', String(correrToque)) })
-  botao('⤴', 'pular (Espaço)', () => jogo && tentar(jogo, 'pular'))
-  botao('↻', 'rolar (R)', () => jogo && tentar(jogo, 'rolar'))
+  const bCorrer = botao('correr', 'correr (Shift)', () => { if (!jogo || !pode(jogo)) return; correrToque = !correrToque; bCorrer.setAttribute('aria-pressed', String(correrToque)) })
+  botao('pular', 'pular (Espaço)', () => jogo && tentar(jogo, 'pular'))
+  botao('rolar', 'rolar (R)', () => jogo && tentar(jogo, 'rolar'))
   // B: monta perto da bicicleta, desce devagar (ela fica estacionada); longe, o herói caminha até ela
   const bicicletaTecla = (g: Game) => {
     const r = alternarBicicleta(ac, g.state.player, view.frente().x || view.frente().z ? Math.atan2(view.frente().x, view.frente().z) : 0)
@@ -63,10 +64,10 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean, 
     bSino.hidden = !ac.bicicleta
     return r !== 'ocupado'
   }
-  const bBike = botao('🚲', 'bicicleta (B)', () => { if (jogo && pode(jogo)) bicicletaTecla(jogo) })
+  const bBike = botao('bicicleta', 'bicicleta (B)', () => { if (jogo && pode(jogo)) bicicletaTecla(jogo) })
   // a campainha também avisa a multidão (quem está perto se vira; criança acena)
   const tocar = () => { campainha(); if (jogo) view.acaoHeroi.campainhaEm = jogo.state.t }
-  const bSino = botao('🔔', 'campainha (Espaço)', () => { if (jogo && pode(jogo) && ac.bicicleta) tocar() })
+  const bSino = botao('sino', 'campainha (Espaço)', () => { if (jogo && pode(jogo) && ac.bicicleta) tocar() })
   bSino.hidden = true
   // F ou 🪑 perto de um banco: senta e vê a cidade passar; andar levanta
   let lugares: Assento[] | null = null
@@ -79,7 +80,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean, 
     g.state.player = { ...a.pos }; g.state.target = null; g.state.route = []
     return true
   }
-  const bSentar = botao('🪑', 'sentar (F)', () => { if (jogo && pode(jogo)) sentarPerto(jogo) })
+  const bSentar = botao('sentar', 'sentar (F)', () => { if (jogo && pode(jogo)) sentarPerto(jogo) })
   bSentar.hidden = true
   const menu = document.createElement('div')
   menu.id = 'gestosMenu'; menu.hidden = true
@@ -94,7 +95,7 @@ export function acoesHeroi(view: View, keys: Set<string>, livre: () => boolean, 
   menu.append(bEstilo)
   const rotular = () => { bEstilo.textContent = `T · andar: ${estilosAndar[ac.estiloAndar % estilosAndar.length].nome}` }
   rotular()
-  botao('😊', 'gestos (1–6) e jeito de andar (T)', () => { if (jogo && pode(jogo)) menu.hidden = !menu.hidden })
+  botao('gestos', 'gestos (1–6) e jeito de andar (T)', () => { if (jogo && pode(jogo)) menu.hidden = !menu.hidden })
   document.body.append(caixa, menu)
 
   // Bicicleta/rolagem/pulo da praça não foram calibrados para os cômodos.
