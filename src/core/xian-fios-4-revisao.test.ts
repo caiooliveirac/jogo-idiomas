@@ -336,11 +336,11 @@ describe.each(LEVELS)('revisão #543: os 4 fios intercalados (%s)', level => {
 })
 
 describe('revisão #543: integridade', () => {
-  it('metas: missoes >= 4, npcs 10, conversa 6', () => {
+  it('metas: missoes >= 4, npcs 10, conversa 10 (#868)', () => {
     const m = medir(xianMapa, xian)
     expect(m.missoes).toBeGreaterThanOrEqual(4)
     expect(m.npcs).toBe(10)
-    expect(Object.keys(FICHAS_XIAN)).toHaveLength(6)
+    expect(Object.keys(FICHAS_XIAN)).toHaveLength(10)
     expect(xian.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['jiaren', 'meitian', 'zhonglou', 'bangmang']))
     expect(xian.memoria).toEqual(expect.arrayContaining(['jiaren:', 'meitian:', 'zhonglou:', 'bangmang:']))
   })

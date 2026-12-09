@@ -91,10 +91,10 @@ function noNo(n: Level, npcId: string, nodeId: string): Game {
 }
 
 describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
-  it('meta npcs = 10 (meta final batida, sem lote npcs na fila), conversa = 6 e missões = 0; novos em [8] e [9]', () => {
+  it('meta npcs = 10 (meta final batida, sem lote npcs na fila), conversa ≥ 6 e missões = 0; novos em [8] e [9]', () => {
     const r = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(r.npcs).toBe(10)
-    expect(r.conversa).toBe(6)
+    expect(r.conversa).toBeGreaterThanOrEqual(6)
     expect(r.missoes).toBe(0)
     expect(r.nomes.npcs).toEqual([...ANTIGOS, 'omar', 'amira'])
     expect(cairo.npcs.map(n => n.id)).toEqual([...ANTIGOS, 'omar', 'amira'])

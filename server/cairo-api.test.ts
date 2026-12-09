@@ -110,4 +110,25 @@ describe('Cairo (árabe egípcio) pela API (#517)', () => {
     const c = await ap('GET', '/conta/caderno?lang=arz')
     expect(c.corpo.caderno.itens.map((i: { id: string }) => i.id)).not.toContain('arz.lex.دكة')
   })
+  it('#868: os 4 promovidos (zeinab, hoda, omar, amira) respondem pela API em árabe, ensinam objetos e nunca vendem', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const [npc, obj, esperado] of [
+      ['zeinab', 'سبيل', 'ده سبيل.'],
+      ['hoda', 'كشري', 'ده كشري.'],
+      ['omar', 'تذكرة', 'دي تذكرة.'],
+      ['amira', 'ترابيزة', 'دي ترابيزة.'],
+    ] as const) {
+      const a = await ap('POST', '/conversa/turno', ca(`t-868-${npc}-0`, '', npc))
+      expect(a.status, npc).toBe(200)
+      expect(a.corpo.resultado.resposta.fala[0].orig, npc).toMatch(/[؀-ۿ]/u)
+      const b = await ap('POST', '/conversa/turno', ca(`t-868-${npc}-obj`, obj, npc))
+      expect(b.status, npc).toBe(200)
+      expect(b.corpo.resultado.resposta.fala[0].orig, npc).toBe(esperado)
+      expect(b.corpo.resultado.venda, npc).toBeNull()
+      const v = await ap('POST', '/conversa/turno', ca(`t-868-${npc}-nv`, 'عايز طبق كشري', npc))
+      expect(v.status, npc).toBe(200)
+      expect(v.corpo.resultado.venda, npc).toBeNull()
+    }
+  })
 })

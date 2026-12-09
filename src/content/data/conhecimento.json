@@ -1970,6 +1970,212 @@
         }
       }
     },
+    "liushifu": {
+      "knownIntents": [
+        "xian:estacao-viagem",
+        "xian:gulou-laozhou",
+        "xian:yaodian-hejie"
+      ],
+      "id": "liushifu",
+      "name": "Liú Shīfu",
+      "city": "xian",
+      "place": "站前街",
+      "tone": "franco, bem-humorado e prestativo",
+      "profession": "Taxista veterano na 站前街 diante da saída da Estação de Trem de Xi'an (西安站); vizinho da Xiǎo Yún.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do futebol",
+        "Não sabe consertar celular (isso é com a Fāng Lì no 北广济街)"
+      ],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "pessoa",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道！",
+          "pt": "Olá, eu sei!"
+        },
+        "A2": {
+          "target": "哈哈，路上的事问我就对了。",
+          "pt": "Haha, sobre caminhos pode perguntar a mim."
+        },
+        "B1": {
+          "target": "刚下火车吧？西安的路和地铁我熟得很，问吧。",
+          "pt": "Acabou de descer do trem? Conheço bem as ruas e o metrô de Xi'an, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我真不清楚。",
+          "pt": "Isso aí eu realmente não sei."
+        },
+        "B1": {
+          "target": "这事我可不瞎说，去问问附近懂行的人吧。",
+          "pt": "Sobre isso eu não vou inventar; pergunte a quem entende aqui por perto."
+        }
+      }
+    },
+    "aqiang": {
+      "knownIntents": [
+        "xian:gulou-laozhou",
+        "xian:piying-yangayi"
+      ],
+      "id": "aqiang",
+      "name": "Ā Qiáng",
+      "city": "xian",
+      "place": "鼓楼东广场",
+      "tone": "entusiasmado, generoso e musical",
+      "profession": "Estudante universitário e percussionista do grupo de tambores (西安鼓乐) da Torre do Tambor nos fins de semana.",
+      "limits": [
+        "Não fala português",
+        "Não conhece os ritmos brasileiros pessoalmente",
+        "Não sabe consertar eletrônicos (isso é com a Fāng Lì)"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa",
+        "profissao"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我知道！",
+          "pt": "Olá! Eu sei!"
+        },
+        "A2": {
+          "target": "问得好！鼓楼和打鼓的事我最熟了。",
+          "pt": "Boa pergunta! Torre do Tambor e música de tambor eu conheço muito bem."
+        },
+        "B1": {
+          "target": "来听鼓楼打鼓吧！西安鼓乐和街上的事我都乐意告诉你。",
+          "pt": "Venha ouvir o tambor na Torre! Adoro contar sobre o 西安鼓乐 e o bairro."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "不好意思，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个我不太清楚，抱歉！",
+          "pt": "Isso eu não sei direito, desculpe!"
+        },
+        "B1": {
+          "target": "这个我还真不会，我还是学生呢，去问问老街坊吧。",
+          "pt": "Isso eu realmente não sei, ainda sou estudante; pergunte aos vizinhos antigos."
+        }
+      }
+    },
+    "fangli": {
+      "knownIntents": [
+        "xian:saoma-pagamento",
+        "xian:yaodian-hejie"
+      ],
+      "id": "fangli",
+      "name": "Fāng Lì",
+      "city": "xian",
+      "place": "北广济街",
+      "tone": "direta, competente e serena",
+      "profession": "Técnica dona da banca de conserto de celulares no 北广济街 há dez anos; conhece de cor o código 029.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além de curiosidade sobre pagamento por celular",
+        "Não toca instrumentos musicais (isso é com o Ā Qiáng)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "preco",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道。",
+          "pt": "Olá, eu sei."
+        },
+        "A2": {
+          "target": "手机和扫码的事，我清楚。",
+          "pt": "Celular e pagamento por QR eu domino."
+        },
+        "B1": {
+          "target": "北广济街修手机十年了，这事我能告诉你。",
+          "pt": "Conserto celulares no Běiguǎngjì Jiē há dez anos; posso te responder isso."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这不在我行当里，我不乱说，去问问懂的人。",
+          "pt": "Isso não é da minha área, não vou chutar; pergunte a quem sabe."
+        }
+      }
+    },
+    "sujing": {
+      "knownIntents": [
+        "xian:roujiamo-laobai",
+        "xian:gulou-laozhou",
+        "xian:estacao-viagem"
+      ],
+      "id": "sujing",
+      "name": "Sū Jìng",
+      "city": "xian",
+      "place": "莲湖路",
+      "tone": "ágil, prática e bem-informada",
+      "profession": "Entregadora de encomendas (送快递) de scooter elétrica no bairro muçulmano, com ponto na 莲湖路.",
+      "limits": [
+        "Não fala português",
+        "Não sabe como funcionam entregas dentro do Brasil",
+        "Não sabe consertar celular (isso é com a Fāng Lì)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "pessoa",
+        "viagem",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我知道！",
+          "pt": "Olá! Eu sei!"
+        },
+        "A2": {
+          "target": "这几条街我都送快递，问我吧！",
+          "pt": "Eu entrego encomendas em todas essas ruas, pode perguntar!"
+        },
+        "B1": {
+          "target": "每天骑电动车跑这几条街，地址和街坊的事我都知道。",
+          "pt": "Rodo essas ruas todo dia de scooter; endereços e coisas dos vizinhos eu conheço bem."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "不好意思，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我还真不清楚。",
+          "pt": "Isso aí eu realmente não sei."
+        },
+        "B1": {
+          "target": "这事我可没送过，不知道，去问问别家吧！",
+          "pt": "Disso eu nunca fiz entrega, não sei; pergunte a outro morador!"
+        }
+      }
+    },
     "sayyid": {
       "knownIntents": [
         "cairo:ahwa-sayyid",
@@ -2285,6 +2491,211 @@
         "B1": {
           "target": "دي مش بتاعتي، ما أعرفهاش. اسأل اللي يعرف.",
           "pt": "Isso não é da minha área, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "zeinab": {
+      "knownIntents": [
+        "cairo:qalawun-sabil",
+        "cairo:farmacia-tarek",
+        "cairo:estacao-viagem"
+      ],
+      "id": "zeinab",
+      "name": "Zeinab",
+      "city": "cairo",
+      "place": "Sabil-Kuttab de Katkhuda",
+      "tone": "carinhosa, atenta e contadora de histórias da rua",
+      "profession": "Moradora antiga da Shari' al-Muizz (ست الشارع); conhece cada esquina e ensina o caminho em frente ao sabil.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil além do que os viajantes contam",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "viagem",
+        "pessoa",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أنا عارفة.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! بعرف الشارع كله، اسأل.",
+          "pt": "Olá, meu querido! Conheço a rua toda, pergunte."
+        },
+        "B1": {
+          "target": "أنا ساكنة هنا من زمان وبعرف كل حتة في شارع المعز. اسأل يا حبيبي.",
+          "pt": "Moro aqui há muito tempo e conheço cada canto da Shari' al-Muizz. Pergunte, meu querido."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش يا حبيبي.",
+          "pt": "Por Deus, isso eu não sei, meu querido."
+        },
+        "B1": {
+          "target": "دي ما أعرفهاش يا حبيبي، اسأل حد من أهل الشارع اللي يعرفها.",
+          "pt": "Isso eu não sei, meu querido; pergunte a alguém da rua que saiba."
+        }
+      }
+    },
+    "hoda": {
+      "knownIntents": [
+        "cairo:ahwa-sayyid",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "hoda",
+      "name": "Hoda",
+      "city": "cairo",
+      "place": "Shari' al-Muizz",
+      "tone": "calorosa, expansiva e sincera",
+      "profession": "Dona da barraca de kushari (صاحبة الكشري) na calçada leste da Shari' al-Muizz, em frente à ahwa do ʿAmm Sayyid.",
+      "limits": [
+        "Não fala português",
+        "Não serve chá nem café (isso é na ahwa do ʿAmm Sayyid em frente)",
+        "Não sabe horários de trem (isso é com o Omar)"
+      ],
+      "knownTopics": [
+        "costume",
+        "preco",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أنا عارفة.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا يا حبيبي! في الأكل والشارع اسألني.",
+          "pt": "Olá, meu querido! Sobre comida e a rua, pode me perguntar."
+        },
+        "B1": {
+          "target": "أهلا يا حبيبي! أنا بعمل كشري هنا من زمان وأعرف الشارع كويس، اسأل.",
+          "pt": "Olá, meu querido! Faço kushari aqui há muito tempo e conheço bem a rua, pergunte."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش يا حبيبي.",
+          "pt": "Por Deus, isso eu não sei, meu querido."
+        },
+        "B1": {
+          "target": "دي مش بتاعتي يا حبيبي، أنا بتاعة الكشري! اسأل اللي يعرف.",
+          "pt": "Isso não é comigo, meu querido, eu sou do kushari! Pergunte a quem sabe."
+        }
+      }
+    },
+    "omar": {
+      "knownIntents": [
+        "cairo:estacao-viagem",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "omar",
+      "name": "Omar",
+      "city": "cairo",
+      "place": "Suq al-Sagha",
+      "tone": "despachado, amigável e madrugador",
+      "profession": "Motorista de táxi (سواق تاكسي) e despachante de passagens de trem no Suq al-Sagha, perto da estação Masr.",
+      "limits": [
+        "Não fala português",
+        "Não vende comida (kushari é com a Hoda)",
+        "Não sabe consertar celular (isso é com o Karim)"
+      ],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "preco",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا باشا! أعرف.",
+          "pt": "Olá, chefe! Eu sei."
+        },
+        "A2": {
+          "target": "أهلا يا باشا! في الطرق والمحطة اسألني.",
+          "pt": "Olá, chefe! Sobre caminhos e a estação, pergunte a mim."
+        },
+        "B1": {
+          "target": "أهلا يا باشا! أنا سواق تاكسي وبعرف القاهرة والمحطة كويس، اسأل.",
+          "pt": "Olá, chefe! Sou motorista de táxi e conheço bem o Cairo e a estação, pergunte."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسف يا باشا، ما أعرفش.",
+          "pt": "Desculpe, chefe, não sei."
+        },
+        "A2": {
+          "target": "والله دي ما أعرفهاش يا باشا.",
+          "pt": "Por Deus, isso eu não sei, chefe."
+        },
+        "B1": {
+          "target": "دي مش شغلي يا باشا، ما أعرفهاش. اسأل اللي يعرف.",
+          "pt": "Isso não é do meu trabalho, chefe, não sei. Pergunte a quem sabe."
+        }
+      }
+    },
+    "amira": {
+      "knownIntents": [
+        "cairo:qalawun-sabil",
+        "cairo:ajuda-costumes"
+      ],
+      "id": "amira",
+      "name": "Amira",
+      "city": "cairo",
+      "place": "Largo do Khan",
+      "tone": "acolhedora, caprichosa e hospitaleira",
+      "profession": "Artesã de lanternas tradicionais de cobre (فوانيس) com ateliê na calçada norte do Largo do Khan.",
+      "limits": [
+        "Não fala português",
+        "Não tem café no ateliê (só chá quente e água gelada; café é com o ʿAmm Sayyid)",
+        "Não sabe horários dos trens (isso é com o Omar)"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "profissao",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "أهلا يا حبيبي! أنا عارفة.",
+          "pt": "Olá, meu querido! Eu sei."
+        },
+        "A2": {
+          "target": "اتفضل يا حبيبي! أنا عارفة الحاجة دي.",
+          "pt": "Fique à vontade, meu querido! Eu sei disso."
+        },
+        "B1": {
+          "target": "نورت الأوضة يا حبيبي! أنا ساكنة هنا في ساحة الخان وعارفة المكان، اسأل.",
+          "pt": "Que bom que você veio, meu querido! Moro aqui no Largo do Khan e conheço o lugar, pergunte."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "آسفة يا حبيبي، ما أعرفش.",
+          "pt": "Desculpe, meu querido, não sei."
+        },
+        "A2": {
+          "target": "آسفة يا حبيبي، دي ما أعرفهاش.",
+          "pt": "Desculpe, meu querido, isso eu não sei."
+        },
+        "B1": {
+          "target": "آسفة يا حبيبي، دي مش عندي ولا أعرفها. اسأل اللي يعرف.",
+          "pt": "Desculpe, meu querido, isso eu não sei. Pergunte a quem sabe."
         }
       }
     },
@@ -5959,7 +6370,8 @@
         "laobai",
         "xiaoyun",
         "laoma",
-        "yangayi"
+        "yangayi",
+        "sujing"
       ],
       "referral": {
         "npcId": "laobai",
@@ -6034,7 +6446,8 @@
       "owners": [
         "yangayi",
         "laobai",
-        "xiaoyun"
+        "xiaoyun",
+        "aqiang"
       ],
       "referral": {
         "npcId": "yangayi",
@@ -6112,7 +6525,10 @@
       "owners": [
         "laozhou",
         "xiaoyun",
-        "hejie"
+        "hejie",
+        "liushifu",
+        "aqiang",
+        "sujing"
       ],
       "referral": {
         "npcId": "laozhou",
@@ -6192,7 +6608,9 @@
       "owners": [
         "hejie",
         "laozhou",
-        "xiaoyun"
+        "xiaoyun",
+        "liushifu",
+        "fangli"
       ],
       "referral": {
         "npcId": "hejie",
@@ -6265,7 +6683,9 @@
       "owners": [
         "xiaoyun",
         "laozhou",
-        "laoma"
+        "laoma",
+        "liushifu",
+        "sujing"
       ],
       "referral": {
         "npcId": "xiaoyun",
@@ -6336,7 +6756,8 @@
       "owners": [
         "xiaoyun",
         "laoma",
-        "laobai"
+        "laobai",
+        "fangli"
       ],
       "referral": {
         "npcId": "xiaoyun",
@@ -6414,7 +6835,8 @@
       "owners": [
         "sayyid",
         "hasan",
-        "salma"
+        "salma",
+        "hoda"
       ],
       "referral": {
         "npcId": "sayyid",
@@ -6491,7 +6913,9 @@
         "hasan",
         "salma",
         "karim",
-        "tarek"
+        "tarek",
+        "zeinab",
+        "amira"
       ],
       "referral": {
         "npcId": "hasan",
@@ -6736,7 +7160,8 @@
       "owners": [
         "tarek",
         "hasan",
-        "nadia"
+        "nadia",
+        "zeinab"
       ],
       "referral": {
         "npcId": "tarek",
@@ -6811,7 +7236,9 @@
       "owners": [
         "hasan",
         "sayyid",
-        "salma"
+        "salma",
+        "zeinab",
+        "omar"
       ],
       "referral": {
         "npcId": "hasan",
@@ -6898,7 +7325,10 @@
         "salma",
         "nadia",
         "karim",
-        "tarek"
+        "tarek",
+        "hoda",
+        "omar",
+        "amira"
       ],
       "referral": {
         "npcId": "hasan",
