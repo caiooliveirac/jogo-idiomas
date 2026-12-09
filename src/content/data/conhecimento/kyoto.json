@@ -668,6 +668,159 @@
           "pt": "Desculpe, isso não é da minha parte; pergunte a quem entende."
         }
       }
+    },
+    "sota": {
+      "knownIntents": [
+        "kyoto:trens-sota",
+        "kyoto:estacao-viagem"
+      ],
+      "id": "sota",
+      "name": "Sota",
+      "city": "kyoto",
+      "place": "京都駅",
+      "tone": "prestativo, paciente e bem-humorado",
+      "profession": "Ajuda os passageiros na estação 京都駅: plataformas, anúncios, baldeação e saídas; vem trabalhar de trem (cerca de uma hora).",
+      "limits": [
+        "Não vende comida nem produtos (dango e chá são da Tanaka-san; ferramentas são com o Ren e o Sato)",
+        "Não sabe onde ficam o banheiro, o ATM ou as lojas (isso é com a Naoko, na rua do templo)",
+        "Não lê placas de horário de lojas nem explica 営業中, 準備中 ou 定休日 (isso também é com a Naoko)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは。そうたです。",
+          "pt": "Olá. Sou o Sota."
+        },
+        "A2": {
+          "target": "こんにちは。京都駅のそうたです。",
+          "pt": "Olá! Sou o Sota, da estação de Kyoto."
+        },
+        "B1": {
+          "target": "こんにちは。京都駅で電車の案内をしている、そうたです。",
+          "pt": "Olá! Sou o Sota, que orienta sobre os trens na estação de Kyoto."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわからないですね。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それは駅の案内の範囲ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da alçada da estação; pergunte a quem sabe."
+        }
+      }
+    },
+    "naoko": {
+      "knownIntents": [
+        "kyoto:placas-naoko",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "naoko",
+      "name": "Naoko",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "observadora, gentil e falante sobre o bairro",
+      "profession": "Vizinha da rua do templo que conhece o bairro: banheiro dentro da estação, ATM ao lado dela, placas de aberto e fechado; acha Kyoto animada.",
+      "limits": [
+        "Não vende comida nem produtos (dango e chá são da Tanaka-san; ferramentas e bolsas são com o Ren e o Sato)",
+        "Não conhece plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não sabe preços de produtos nem de comidas; só lê as placas de horário",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは。なおこです。",
+          "pt": "Olá. Sou a Naoko."
+        },
+        "A2": {
+          "target": "こんにちは！駅のことをよく知っている、なおこです。",
+          "pt": "Olá! Sou a Naoko, que conhece bem a estação e o bairro."
+        },
+        "B1": {
+          "target": "こんにちは！お寺の前の通りで、駅周辺のことをよく知っているなおこです。",
+          "pt": "Olá! Sou a Naoko, moradora da rua do templo que conhece bem a região da estação."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは私の担当ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da minha parte; pergunte a quem entende."
+        }
+      }
+    },
+    "sato": {
+      "knownIntents": [
+        "kyoto:loja-sato",
+        "kyoto:oficina-haruto"
+      ],
+      "id": "sato",
+      "name": "Sato-san",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "entusiasmado, vendedor e direto",
+      "profession": "Dono da loja de ferramentas da rua do templo (Sato-san): formões e plainas no 1º andar, bolsas e roupas no 2º e livros no 3º; vende o formão por 600 ienes.",
+      "limits": [
+        "Não vende dango nem chá (isso é na casa de chá da Tanaka-san)",
+        "Não empresta ferramentas como o Ren (só vende; a loja tem folga regular)",
+        "Não sabe de plataformas nem anúncios de trem (isso é com o Sota, na estação)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "preco",
+        "profissao",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃいませ！さとうです。",
+          "pt": "Seja bem-vindo! Sou o Sato."
+        },
+        "A2": {
+          "target": "いらっしゃいませ！道具屋のさとうです。",
+          "pt": "Seja bem-vindo! Sou o Sato, da loja de ferramentas."
+        },
+        "B1": {
+          "target": "いらっしゃいませ！道具屋のさとうです。はるとさんから聞きましたよ。",
+          "pt": "Seja bem-vindo! Sou o Sato, da loja de ferramentas. O Haruto me falou de você!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは店の案内ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é do atendimento da loja; pergunte a quem sabe."
+        }
+      }
     }
   },
   "intents": [
@@ -819,7 +972,8 @@
         "haruto",
         "mei",
         "kazuo",
-        "ren"
+        "ren",
+        "sato"
       ],
       "referral": {
         "npcId": "haruto",
@@ -1054,7 +1208,8 @@
       "owners": [
         "haruto",
         "kazuo",
-        "tanaka"
+        "tanaka",
+        "sota"
       ],
       "referral": {
         "npcId": "haruto",
@@ -1137,7 +1292,8 @@
         "mei",
         "kazuo",
         "sakura",
-        "aoi"
+        "aoi",
+        "naoko"
       ],
       "referral": {
         "npcId": "tanaka",
@@ -1676,6 +1832,237 @@
         "kind": "mapa",
         "place": "お寺",
         "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:trens-sota",
+      "city": "kyoto",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "そうたさん、嵐山まで何番線ですか？",
+        "pt": "Qual é a plataforma do trem para Arashiyama, segundo o Sota?"
+      },
+      "aliases": {
+        "pt": [
+          "sota",
+          "plataforma do trem",
+          "qual plataforma",
+          "baldeacao",
+          "catraca da estacao",
+          "saida leste ou oeste",
+          "anuncio do trem",
+          "treino de trem na estacao"
+        ],
+        "ja": [
+          "そうた",
+          "何番線",
+          "二番線",
+          "あらしやま",
+          "乗り換え",
+          "改札",
+          "出口",
+          "つぎはあらしやま"
+        ],
+        "rom": [
+          "sota",
+          "nanbansen",
+          "nibansen",
+          "arashiyama",
+          "norikae",
+          "kaisatsu",
+          "deguchi",
+          "tsugi wa arashiyama"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:trens-sota",
+        "data": {
+          "place": "京都駅",
+          "npcId": "sota"
+        },
+        "text": {
+          "A1": {
+            "target": "そうたは 京都駅に います。何番線ですか、と 聞きます。二番線は 嵐山です。改札は 出口の 前です。西の 出口へ 行きます。お寺は 西です。",
+            "pt": "O Sota fica na estação 京都駅. Ele ajuda com as plataformas: por exemplo, o trem para Arashiyama sai da plataforma 2. A catraca fica antes da saída, e a saída oeste leva ao templo."
+          },
+          "A2": {
+            "target": "そうたさんは京都駅で電車の練習を手伝います。嵐山まで何番線ですか、と聞くと二番線です。改札は出口の前で、出口は東と西にあります。お寺は駅の西なので、西の出口へ行きます。乗り換えもあそこにあります。",
+            "pt": "Na estação 京都駅, o Sota ajuda a ensaiar a viagem de trem. Pergunte “qual é a plataforma para Arashiyama?” e ele responde: plataforma 2. A catraca fica antes da saída, e há saídas a leste e a oeste; como o templo fica a oeste da estação, vai-se pela saída oeste. A baldeação também fica ali."
+          },
+          "B1": {
+            "target": "そうたさんは京都駅で電車に乗る練習を手伝います。嵐山行きは二番線、乗り換えはあそこ、改札は出口の前、出口は東と西で、お寺は駅の西なので西の出口へ行きます。彼は会社へは電車で来て、一時間ぐらいかかると言います。",
+            "pt": "Na estação 京都駅, o Sota ajuda quem ensaia a viagem de trem: para Arashiyama, plataforma 2; a baldeação fica ali, a catraca antes da saída, e as saídas são a leste e a oeste — como o templo fica a oeste, pega-se a saída oeste. Ele conta que vem trabalhar de trem, levando cerca de uma hora."
+          }
+        }
+      },
+      "owners": [
+        "sota"
+      ],
+      "referral": {
+        "npcId": "sota",
+        "npcName": "Sota",
+        "place": "京都駅"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "京都駅",
+        "label": "京都駅"
+      }
+    },
+    {
+      "intentId": "kyoto:placas-naoko",
+      "city": "kyoto",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "なおこさん、営業中はどういう意味ですか？",
+        "pt": "O que significa a placa 営業中, segundo a Naoko?"
+      },
+      "aliases": {
+        "pt": [
+          "naoko",
+          "onde fica o banheiro na estacao",
+          "banheiro dentro da estacao",
+          "atm ao lado da estacao",
+          "placa de aberto",
+          "placa em preparacao",
+          "folga regular da loja",
+          "cidade animada"
+        ],
+        "ja": [
+          "なおこ",
+          "駅の中",
+          "駅の横",
+          "改札の横",
+          "ATM",
+          "営業中",
+          "準備中",
+          "定休日",
+          "もしもし",
+          "お寺の前",
+          "にぎやかな町"
+        ],
+        "rom": [
+          "naoko",
+          "toire wa eki no naka ni arimasu",
+          "atm wa eki no yoko ni arimasu",
+          "eigyouchu",
+          "junbichu",
+          "teikyubi",
+          "moshi moshi",
+          "nigiyaka na machi"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:placas-naoko",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "naoko"
+        },
+        "text": {
+          "A1": {
+            "target": "なおこは 駅の ことを よく 知って います。トイレは 駅の 中に あります。ATMは 駅の 横に あります。営業中は 今 入れます。準備中は まだ 入れません。定休日は 休みです。",
+            "pt": "A Naoko conhece bem a estação e o bairro. O banheiro fica dentro da estação, e o caixa eletrônico fica ao lado dela. 営業中 significa “aberto”: pode entrar agora. 準備中 é “em preparação”: ainda não dá para entrar. 定休日 é a folga regular: dia fechado."
+          },
+          "A2": {
+            "target": "なおこさんは駅周辺をよく知っています。トイレは駅の中の改札の横にあり、ATMは駅の中ではなく駅の横にあります。店のドアの「営業中」は今入れます、「準備中」はまだ入れません、「定休日」は休みです。京都はにぎやかな町だと言います。",
+            "pt": "A Naoko conhece bem os arredores da estação. O banheiro fica dentro da estação, junto à catraca, e o caixa eletrônico não fica dentro: fica ao lado da estação. Na porta das lojas, 営業中 quer dizer “aberto” (pode entrar agora), 準備中 é “em preparação” (ainda não dá para entrar) e 定休日 é a folga regular (dia fechado). Ela diz que Kyoto é uma cidade animada."
+          },
+          "B1": {
+            "target": "なおこさんはお寺の前の通りに住み、駅周辺のことをよく知っています。トイレは駅の中の改札の横、ATMは駅の中ではなく駅の横にあります。「もしもし、いまお寺の前にいます」と電話で場所を言う練習を手伝います。京都はにぎやかな町で、店の「営業中」「準備中」「定休日」の意味も教えてくれます。",
+            "pt": "A Naoko mora na rua do templo e conhece bem a região da estação. O banheiro fica dentro da estação, junto à catraca, e o caixa eletrônico não fica dentro: fica ao lado da estação. Ela ajuda a ensaiar a telefonema “もしもし、いまお寺の前にいます”, diz que Kyoto é uma cidade animada (にぎやかな町) e explica as placas de horário das lojas: 営業中 (aberto), 準備中 (em preparação) e 定休日 (folga regular)."
+          }
+        }
+      },
+      "owners": [
+        "naoko"
+      ],
+      "referral": {
+        "npcId": "naoko",
+        "npcName": "Naoko",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:loja-sato",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "さとうさんの店で、のみはいくらですか？",
+        "pt": "Quanto custa o formão na loja do Sato-san?"
+      },
+      "aliases": {
+        "pt": [
+          "sato",
+          "loja do sato",
+          "formao do sato",
+          "quanto custa o formao",
+          "formao 600 ienes",
+          "1o andar ferramentas",
+          "2o andar bolsas",
+          "3o andar livros"
+        ],
+        "ja": [
+          "さとう",
+          "のみ",
+          "のみはいくら",
+          "1階",
+          "2階",
+          "3階",
+          "押す",
+          "引く",
+          "かばん"
+        ],
+        "rom": [
+          "sato",
+          "sato no mise",
+          "nomi wa ikura",
+          "nomi 600 en",
+          "ikkai",
+          "nikai",
+          "sangai",
+          "osu",
+          "hiku"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:loja-sato",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "sato",
+          "nomiCents": 600
+        },
+        "text": {
+          "A1": {
+            "target": "さとうは 道具屋です。1階は のみと かんなです。2階は かばんと 服です。3階は 本です。のみは 600円です。入口は「押す」、出口は「引く」です。",
+            "pt": "O Sato é da loja de ferramentas. No 1º andar ficam formões e plainas. No 2º andar ficam bolsas e roupas. No 3º andar ficam livros. O formão custa 600 ienes. Na entrada, a placa diz 押す (“empurrar”); na saída, 引く (“puxar”)."
+          },
+          "A2": {
+            "target": "さとうさんの道具屋では、1階にのみやかんな、2階にかばんや服、3階に本があります。のみは600円です。ドアの入口は「押す」、出口は「引く」と読むと教えてくれます。",
+            "pt": "Na loja de ferramentas do Sato-san, o 1º andar tem formões e plainas, o 2º tem bolsas e roupas e o 3º tem livros. O formão custa 600 ienes. Ele ensina a ler a porta: entrada “押す” (empurrar) e saída “引く” (puxar)."
+          },
+          "B1": {
+            "target": "さとうさんははるとさんに聞いて来た客を迎え、道具屋の案内をします。1階はのみやかんな、2階はかばんや服、3階は本で、のみは600円です。帰る時は出口の「引く」を引くと教えてくれます。",
+            "pt": "O Sato-san recebe o cliente de quem o Haruto falou e guia pela loja: 1º andar com formões e plainas, 2º com bolsas e roupas, 3º com livros; o formão custa 600 ienes. Na saída, ele ensina a puxar a porta “引く”."
+          }
+        }
+      },
+      "owners": [
+        "sato"
+      ],
+      "referral": {
+        "npcId": "sato",
+        "npcName": "Sato-san",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
       }
     }
   ]
