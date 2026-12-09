@@ -282,7 +282,12 @@ export interface RespostaNpc {
    * Opcional: resposta antiga, conversa local ou modelo sem o campo = nenhuma.
    */
   resolveu?: string[]
+  /** Marca que o fallback local atingiu o limite ou recusou fingir conversa (consumido pela UI e pelo log). */
+  limiteLocal?: boolean
 }
+
+/** Origem estruturada de um turno ter caído no modo local (consumida pela UI e pelos logs do servidor). */
+export type MotivoLocal = 'sessao' | 'rede' | 'servidor' | 'provedor'
 
 export interface Metricas {
   modelo: string
@@ -293,6 +298,10 @@ export interface Metricas {
   cacheEscrita: number
   custoUsd: number
   origem: 'api' | 'local'
+  /** Causa estruturada quando `origem === 'local'`. */
+  motivoLocal?: MotivoLocal
+  /** Código curto e sanitizado da causa (sem segredos; ex.: `sem-chave`, `teto-diario`, `erro-api`). */
+  detalheLocal?: string
 }
 
 /** Ajudas do assistente usadas antes de enviar este turno (retrocompatível: ausente = só `sugestoesMostradas`). */

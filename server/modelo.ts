@@ -154,12 +154,42 @@ export function sistema(c: ChamadaModelo): Anthropic.TextBlockParam[] {
   ]
 }
 
-export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): ModeloComSinal {
+function ehErroAbortado(e: unknown): boolean {
+  if (e instanceof Anthropic.APIUserAbortError) return true
+  if (!e || typeof e !== 'object' || !('name' in e)) return false
+  const nome = (e as { name?: unknown }).name
+  return nome === 'AbortError' || nome === 'APIUserAbortError'
+}
+
+function sanitizarErroLog(e: unknown): string {
+  const bruto = e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : String(e)
+  return bruto
+    .replace(/\bauthorization["']?\s*[:=]\s*["']?bearer\s+[^\s"',}]+/gi, 'authorization=[redacted]')
+    .replace(/\bbearer\s+[^\s"',}]+/gi, 'Bearer [redacted]')
+    .replace(/\b([a-z0-9_-]*api[_-]?key|authorization)["']?\s*[:=]\s*["']?[^\s"',}]+/gi, '$1=[redacted]')
+    .replace(/\bsk[-_][^\s"',}]+/gi, '[redacted]')
+    .slice(0, 200)
+}
+
+export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): ModeloComSinal {
   const esforco = cfg.esforco ?? ESFORCO_PADRAO_CONVERSA
   return async (c, opts) => {
     const signal = c.signal ?? opts?.signal
-    if (signal?.aborted) { cfg.registrar({ npc: c.ficha.id, esforco, erro: 'abortado', latenciaMs: 0 }); return null }
-    if (!cfg.podeGastar()) { cfg.registrar({ npc: c.ficha.id, esforco, erro: 'teto-diario' }); return null }
+    if (signal?.aborted) {
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'abortado' })
+      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'abortado', latenciaMs: 0 })
+      return null
+    }
+    if (!client) {
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'sem-chave' })
+      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'sem-chave' })
+      return null
+    }
+    if (!cfg.podeGastar()) {
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
+      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'teto-diario' })
+      return null
+    }
     const t0 = Date.now()
     try {
       const resp = await client.messages.create({
@@ -182,14 +212,18 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       cfg.gastou(usd)
       const r = resp.stop_reason === 'refusal' ? null : lerResposta(texto)
       cfg.registrar({ npc: c.ficha.id, modelo: resp.model, esforco, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
-      if (!r) return null
+      if (!r) {
+        c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' })
+        return null
+      }
       return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
     } catch (e) {
-      const abortado = Boolean(signal?.aborted || (e instanceof Error && (e.name === 'AbortError' || e.name === 'APIUserAbortError')))
+      const abortado = Boolean(signal?.aborted || ehErroAbortado(e))
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: abortado ? 'abortado' : 'erro-api' })
       cfg.registrar({
         npc: c.ficha.id,
         esforco,
-        erro: abortado ? 'abortado' : e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        erro: abortado ? 'abortado' : sanitizarErroLog(e),
         latenciaMs: Date.now() - t0,
       })
       return null
