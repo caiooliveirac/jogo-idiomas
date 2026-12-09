@@ -4,6 +4,7 @@
 // Cenas criadas com `npm run novo` (xian-beiyuanmen.ts, xian-paomo.ts). Mandarim sem espaço entre palavras:
 // régua e resposta livre segmentam com Intl.Segmenter('zh'). A1 traz o pinyin entre «» na glosa; A2/B1 não.
 import type { CityContent } from '../core/types.ts'
+import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { BEIYUANMEN } from './xian-beiyuanmen.ts'
 import { PAOMO } from './xian-paomo.ts'
 import { ROUJIAMO } from './xian-roujiamo.ts'
@@ -22,10 +23,12 @@ import { FIO_LAZI, LAZI } from './xian-lazi.ts'
 import { FIO_DITU, DITU } from './xian-ditu.ts'
 import { FIO_LIANGPI, LIANGPI } from './xian-liangpi.ts'
 import { FIO_QINGZHENSI, QINGZHENSI } from './xian-qingzhensi.ts'
+import { DESAFIOS_XIAN } from './xian-desafios.ts'
+import xianPack from './xian-storylets.json' with { type: 'json' }
 
 const bark = { wie_bitte: { who: 'laoma' as const, de: '对不起，请再说一次。', pt: 'Desculpe, diga de novo, por favor.' } }
 
-export const xian: CityContent = {
+const base: CityContent = {
   id: 'xian',
   name: "Xi'an · Beiyuanmen",
   lang: 'zh',
@@ -68,6 +71,7 @@ export const xian: CityContent = {
   speakers: { xiaoyun: 'Xiǎo Yún', laoma: 'Lǎo Mǎ', laobai: 'Lǎo Bái', yangayi: 'Yáng Āyí', laozhou: 'Lǎo Zhōu', hejie: 'Hé Jiě', liushifu: 'Liú Shīfu', aqiang: 'Ā Qiáng', fangli: 'Fāng Lì', sujing: 'Sū Jìng' },
   memoria: ['qingzhensi:', 'liangpi:', 'meitian:', 'jiaren:', 'zhonglou:', 'bangmang:', 'lazi:', 'ditu:', 'laoma:', 'xiaoyun:', 'laobai:', 'yangayi:', 'laozhou:', 'hejie:', 'liushifu:', 'aqiang:', 'fangli:', 'sujing:'],
   fios: [FIO_JIAREN, FIO_MEITIAN, FIO_ZHONGLOU, FIO_BANGMANG, FIO_LAZI, FIO_DITU, FIO_LIANGPI, FIO_QINGZHENSI],
+  challenges: DESAFIOS_XIAN,
   dialog: { A1: { ...BEIYUANMEN.A1, ...PAOMO.A1, ...ROUJIAMO.A1, ...PIYING.A1, ...GULOU.A1, ...YAODIAN.A1, ...CHUZUCHE.A1, ...DAGU.A1, ...SHOUJI.A1, ...KUAIDI.A1, ...JIAREN.A1, ...MEITIAN.A1, ...ZHONGLOU.A1, ...BANGMANG.A1, ...LAZI.A1, ...DITU.A1, ...LIANGPI.A1, ...QINGZHENSI.A1 }, A2: { ...BEIYUANMEN.A2, ...PAOMO.A2, ...ROUJIAMO.A2, ...PIYING.A2, ...GULOU.A2, ...YAODIAN.A2, ...CHUZUCHE.A2, ...DAGU.A2, ...SHOUJI.A2, ...KUAIDI.A2, ...JIAREN.A2, ...MEITIAN.A2, ...ZHONGLOU.A2, ...BANGMANG.A2, ...LAZI.A2, ...DITU.A2, ...LIANGPI.A2, ...QINGZHENSI.A2 }, B1: { ...BEIYUANMEN.B1, ...PAOMO.B1, ...ROUJIAMO.B1, ...PIYING.B1, ...GULOU.B1, ...YAODIAN.B1, ...CHUZUCHE.B1, ...DAGU.B1, ...SHOUJI.B1, ...KUAIDI.B1, ...JIAREN.B1, ...MEITIAN.B1, ...ZHONGLOU.B1, ...BANGMANG.B1, ...LAZI.B1, ...DITU.B1, ...LIANGPI.B1, ...QINGZHENSI.B1 } },
   barks: { A1: bark, A2: bark, B1: bark },
   tuning: {
@@ -124,3 +128,5 @@ export const xian: CityContent = {
   ],
   helpers: { repeat: '请再说一次。', slow: '请慢慢说。', bye: '再见！', byePt: 'Tchau!' },
 }
+
+export const xian: CityContent = loadStoryletPack(base, xianPack as StoryletPackJson)

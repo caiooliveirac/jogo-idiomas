@@ -1,0 +1,5 @@
+# Build — 09/12/2026
+$ npm run build
+✓ built in 2.84s (cliente)
+✓ 556 modules transformed / built in 612ms (SSR, dist-server/conversa.mjs)
+Avisos: chunk > 900 kB, dynamic import ineficaz em render/modelo.ts e __dirname no vite.config — pré-existentes, alheios a esta mudança.

@@ -2374,6 +2374,159 @@
         "titulo": "Música de rua e cultura alsaciana",
         "detalhe": "Ouvir o acordeão de Théo perto do rio l’Ill."
       }
+    },
+    {
+      "id": "strasbourg-mathis-winstub",
+      "v": 1,
+      "lang": "fr",
+      "titulo": "Prato do dia na winstub do Mathis",
+      "modalidade": "fala-livre",
+      "skill": "fala",
+      "skillsSecundarias": [
+        "escrita",
+        "gramatica",
+        "leitura",
+        "vocabulario"
+      ],
+      "mecanismo": "Ler o prato do dia na lousa da winstub (la tarte flambée), evitar o decalque do português je suis faim usando j’ai faim e pedir com cortesia (s’il vous plaît) por fala/escrita livre ou diálogo guiado.",
+      "contexto": {
+        "quest": "strasbourg-mathis",
+        "no": "mathis_winstub",
+        "npc": "mathis",
+        "fimFlags": [
+          "mathis:winstub"
+        ],
+        "cena": "Na Rue du Vieux-Marché-aux-Poissons, Mathis escreve la tarte flambée na lousa e atende os pedidos com cortesia."
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Tradução sempre visível e escolhas guiadas curtas, além de campo aberto.",
+          "complexidade": "Compreender a oferta de la tarte flambée, evitar je suis faim e pedir o prato do dia com s’il vous plaît.",
+          "assistPadrao": [
+            "glosa",
+            "escolha-guiada"
+          ]
+        },
+        "A2": {
+          "suporte": "Tradução disponível ao tocar e campo aberto para resposta em francês.",
+          "complexidade": "Combinar j’ai faim com o pedido educado de la tarte flambée e questionar o prato do dia.",
+          "assistPadrao": []
+        },
+        "B1": {
+          "suporte": "Tradução sob pedido e produção livre por fala ou escrita sem apoio visual.",
+          "complexidade": "Interagir com nuances na winstub, compreender a receita alsaciana na lousa e formular o pedido completo com cortesia.",
+          "assistPadrao": []
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Produção própria em francês validada por fala ou escrita livre ao pedir o prato do dia com j’ai faim e s’il vous plaît na primeira tentativa e sem ajuda.",
+        "exposicao": "Escolhas guiadas, consulta de tradução ou resposta após a reformulação do decalque je suis faim.",
+        "exigeProducao": true
+      },
+      "assistPermitida": [
+        "nenhuma",
+        "glosa",
+        "repetir",
+        "devagar",
+        "escolha-guiada",
+        "painel"
+      ],
+      "oportunidades": {
+        "fala": 2,
+        "escrita": 2,
+        "gramatica": 2,
+        "leitura": 2,
+        "vocabulario": 2
+      },
+      "vocabAlvo": [
+        "bonjour",
+        "bienvenue",
+        "la tarte flambée",
+        "s’il vous plaît",
+        "le bouquiniste"
+      ],
+      "interesse": {
+        "id": "interesse:gastronomia-winstub",
+        "titulo": "Culinária alsaciana e winstub",
+        "detalhe": "Pedir la tarte flambée na winstub do Mathis usando j’ai faim e s’il vous plaît."
+      }
+    },
+    {
+      "id": "strasbourg-bastien-frontiere",
+      "v": 1,
+      "lang": "fr",
+      "titulo": "Escola, Racing e fronteira do Reno com Bastien",
+      "modalidade": "leitura-identificar",
+      "skill": "leitura",
+      "skillsSecundarias": [
+        "gramatica",
+        "fala",
+        "vocabulario"
+      ],
+      "mecanismo": "Compreender os relatos do Bastien sobre os anos de escola, o futebol do Racing, a história da fronteira França–Alemanha (1871–1918) e o bonde até Kehl sobre o Reno, reagindo em francês sobre preferências, origem (venir de) e transporte entre as duas margens.",
+      "contexto": {
+        "quest": "strasbourg-bastien",
+        "no": "bastien_ecole",
+        "nos": [
+          "bastien_frontiere"
+        ],
+        "npc": "bastien",
+        "fimFlags": [
+          "bastien:frontiere"
+        ],
+        "cena": "Diante da Cathédrale, Bastien lembra a escola, o Racing e a travessia do Reno em le tram até Kehl."
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Tradução sempre visível e escolhas guiadas diretas.",
+          "complexidade": "Identificar gostos (j’aime le football), distinguir o ofício de professor e ligar o bonde à fronteira alemã.",
+          "assistPadrao": [
+            "glosa",
+            "escolha-guiada"
+          ]
+        },
+        "A2": {
+          "suporte": "Tradução ao tocar e campo aberto para reações curtas.",
+          "complexidade": "Compreender o relato sobre o Racing e o tram sobre o Reno até Kehl e responder com preferências e venir de.",
+          "assistPadrao": []
+        },
+        "B1": {
+          "suporte": "Tradução sob pedido e leitura autônoma das referências históricas.",
+          "complexidade": "Interpretar nuances históricas (1871–1918), uso de venir de e bilinguismo na fronteira sem apoio visual.",
+          "assistPadrao": []
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Compreender os relatos sobre escola, esporte e fronteira franco-alemã identificando a resposta adequada na primeira tentativa sem ajuda.",
+        "exposicao": "Confirmar a leitura com glosa aberta ou após correção guiada.",
+        "exigeProducao": false
+      },
+      "assistPermitida": [
+        "nenhuma",
+        "glosa",
+        "repetir",
+        "devagar",
+        "escolha-guiada",
+        "painel"
+      ],
+      "oportunidades": {
+        "leitura": 3,
+        "gramatica": 2,
+        "fala": 2,
+        "vocabulario": 2
+      },
+      "vocabAlvo": [
+        "le tram",
+        "le pont",
+        "l’équipe",
+        "apprendre",
+        "la route"
+      ],
+      "interesse": {
+        "id": "interesse:cultura-fronteira",
+        "titulo": "História local e fronteira do Reno",
+        "detalhe": "Ouvir as memórias do Bastien sobre escola, futebol e o bonde entre França e Alemanha."
+      }
     }
   ],
   "storylets": [
@@ -2528,6 +2681,66 @@
       "skills": [
         "leitura"
       ]
+    },
+    {
+      "id": "mathis-winstub",
+      "npcId": "mathis",
+      "title": "Prato do dia na winstub do Mathis",
+      "summary": "Na Rue du Vieux-Marché-aux-Poissons, leia a lousa de la tarte flambée, evite je suis faim e peça com cortesia.",
+      "entryNode": "mathis_winstub",
+      "nodes": [
+        "mathis_winstub"
+      ],
+      "priority": 10,
+      "challengeId": "strasbourg-mathis-winstub",
+      "interests": [
+        "gastronomia",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "gramatica",
+        "leitura",
+        "vocabulario"
+      ],
+      "conditions": {
+        "notFlags": [
+          "mathis:winstub"
+        ]
+      }
+    },
+    {
+      "id": "bastien-frontiere",
+      "npcId": "bastien",
+      "title": "Escola, Racing e fronteira do Reno com Bastien",
+      "summary": "Diante da Cathédrale, converse com Bastien sobre a escola, o futebol e o bonde até Kehl sobre o Reno.",
+      "entryNode": "bastien_ecole",
+      "nodes": [
+        "bastien_ecole",
+        "bastien_frontiere"
+      ],
+      "priority": 10,
+      "challengeId": "strasbourg-bastien-frontiere",
+      "interests": [
+        "cultura",
+        "historia",
+        "viagem"
+      ],
+      "skills": [
+        "leitura",
+        "gramatica",
+        "fala",
+        "vocabulario"
+      ],
+      "conditions": {
+        "ifFlags": [
+          "bastien:quartiers"
+        ],
+        "notFlags": [
+          "bastien:frontiere"
+        ]
+      }
     }
   ],
   "clueAliases": {

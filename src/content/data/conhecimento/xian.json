@@ -366,6 +366,204 @@
           "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
         }
       }
+    },
+    "liushifu": {
+      "knownIntents": [
+        "xian:chuzuche-liushifu"
+      ],
+      "id": "liushifu",
+      "name": "Liú Shīfu",
+      "city": "xian",
+      "place": "站前街",
+      "tone": "honesto, direto e paciente",
+      "profession": "Taxista que espera passageiro na saída da estação 西安站, na rua 站前街; honesto, manda de metrô quando compensa e é vizinho da Xiǎo Yún.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (só que tem futebol)",
+        "Não conhece as lojas do bairro (isso é com a Xiǎo Yún)"
+      ],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我是刘师傅。",
+          "pt": "Olá! Eu sou o motorista Liú Shīfu."
+        },
+        "A2": {
+          "target": "你好，我是刘师傅。打车的事，问我。",
+          "pt": "Olá, eu sou o Liú Shīfu. Sobre táxi, pergunte a mim."
+        },
+        "B1": {
+          "target": "好，问得好。我开出租车，车的事问我没错。去大雁塔，坐地铁更快。",
+          "pt": "Boa pergunta. Sou motorista de táxi, sobre viagens de carro pode perguntar. Para o Pagode, o metrô é mais rápido."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人吧。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "aqiang": {
+      "knownIntents": [
+        "xian:dagu-aqiang"
+      ],
+      "id": "aqiang",
+      "name": "Ā Qiáng",
+      "city": "xian",
+      "place": "鼓楼东广场",
+      "tone": "entusiasmado, generoso e bom de ensino",
+      "profession": "Estudante que toca no grupo de tambores da Torre nos fins de semana, como o avô lhe ensinou; quer tocar todo dia e se oferece para ensinar.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (só que tem futebol)",
+        "Não é profissional de tambor (ainda é estudante)"
+      ],
+      "knownTopics": [
+        "costume",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我是阿强，我会打鼓！",
+          "pt": "«Nǐ hǎo! Wǒ shì Ā Qiáng, wǒ huì dǎ gǔ!» Olá! Sou o Ā Qiáng, eu sei tocar tambor!"
+        },
+        "A2": {
+          "target": "你好！我叫阿强，是学生。我会打鼓，周末在鼓楼打。",
+          "pt": "Olá! Me chamo Ā Qiáng, sou estudante. Sei tocar tambor e toco na Torre no fim de semana."
+        },
+        "B1": {
+          "target": "好，问得好。打鼓是我爷爷教的，周末来鼓楼听，我们教你。",
+          "pt": "Boa pergunta. Aprendi tambor com o meu avô; venha no fim de semana que a gente te ensina."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，不能瞎说。去问问懂的人吧。",
+          "pt": "Isso eu não sei, não posso inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "fangli": {
+      "knownIntents": [
+        "xian:shouji-fangli"
+      ],
+      "id": "fangli",
+      "name": "Fāng Lì",
+      "city": "xian",
+      "place": "北广济街",
+      "tone": "direta e segura do que faz",
+      "profession": "Conserta celulares numa banca no 北广济街 há dez anos; sei consertar qualquer celular e ajuda os vizinhos, como a Hé Jiě.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (só que tem futebol)",
+        "Não vende celular novo (só conserta)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我是方丽，我会修手机。",
+          "pt": "«Nǐ hǎo! Wǒ shì Fāng Lì, wǒ huì xiū shǒujī.» Olá! Sou a Fāng Lì, eu sei consertar celular."
+        },
+        "A2": {
+          "target": "你好！我叫方丽，在北广济街修手机。",
+          "pt": "Olá! Me chamo Fāng Lì, conserto celular no Běiguǎngjì Jiē."
+        },
+        "B1": {
+          "target": "好，问得好。我修手机十年了，什么手机都会修。手机坏了，问我没错。",
+          "pt": "Boa pergunta. Conserto celular há dez anos; sei consertar qualquer celular. Se quebrou, pergunte a mim."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人吧。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "sujing": {
+      "knownIntents": [
+        "xian:kuaidi-sujing"
+      ],
+      "id": "sujing",
+      "name": "Sū Jìng",
+      "city": "xian",
+      "place": "莲湖路",
+      "tone": "prática, ágil e atenciosa",
+      "profession": "Entregadora de encomendas (快递) que roda o bairro de scooter a partir da 莲湖路, ao norte da Torre do Tambor; conhece todo mundo nestas ruas e vive ao telefone atrás de quem não atende.",
+      "limits": [
+        "Não fala português",
+        "Não conserta celular (isso é com a Fāng Lì)",
+        "Não vende comida nem remédio (só entrega encomendas)"
+      ],
+      "knownTopics": [
+        "profissao",
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我是苏静，我送快递。",
+          "pt": "«Nǐ hǎo! Wǒ shì Sū Jìng, wǒ sòng kuàidì.» Olá! Sou a Sū Jìng, eu entrego encomendas."
+        },
+        "A2": {
+          "target": "你好！我叫苏静，在这几条街送快递。",
+          "pt": "Olá! Me chamo Sū Jìng, entrego encomendas nestas ruas."
+        },
+        "B1": {
+          "target": "你好！我叫苏静，这几条街的快递都是我送的，每个人我都认识。",
+          "pt": "Olá! Me chamo Sū Jìng; as encomendas destas ruas sou eu que entrego, conheço todo mundo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人吧。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
     }
   },
   "intents": [
@@ -899,6 +1097,311 @@
         "kind": "mapa",
         "place": "老马泡馍馆",
         "label": "老马泡馍馆"
+      }
+    },
+    {
+      "intentId": "xian:chuzuche-liushifu",
+      "city": "xian",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "师傅，去大雁塔怎么走？",
+        "pt": "Como vou de táxi ou de metrô da estação para o Grande Pagode do Ganso Selvagem 大雁塔?"
+      },
+      "aliases": {
+        "pt": [
+          "shifu",
+          "liushifu",
+          "taxi",
+          "chuzuche",
+          "metro linha 4",
+          "grande pagode",
+          "dayanta",
+          "zhanqianjie"
+        ],
+        "zh": [
+          "师傅",
+          "刘师傅",
+          "打车",
+          "出租车",
+          "地铁",
+          "大雁塔",
+          "站前街",
+          "四号线"
+        ],
+        "rom": [
+          "shifu",
+          "liushifu",
+          "dache",
+          "chuzuche",
+          "ditie",
+          "dayanta",
+          "zhanqianjie",
+          "sihao xian"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:chuzuche-liushifu",
+        "data": {
+          "place": "站前街",
+          "npcId": "liushifu",
+          "destino": "大雁塔",
+          "linhaMetro": 4,
+          "minutes": 20
+        },
+        "text": {
+          "A1": {
+            "target": "刘师傅在站前街。打车叫「师傅，去大雁塔」。坐地铁四号线，很快！",
+            "pt": "O Liú Shīfu fica na rua 站前街. Para pegar um táxi, chame «shīfu, qù Dàyàntǎ» (motorista, para o Pagode). Pegue a linha 4 do metrô, é bem rápido!"
+          },
+          "A2": {
+            "target": "站前街是车站前面的街。刘师傅说：今天车多，打车不快，坐四号线，在大雁塔下车。",
+            "pt": "A rua 站前街 fica em frente à estação. O Liú Shīfu diz: hoje há muito carro na rua; de táxi vai demorar. Pegue a linha 4 e desça na estação Dàyàntǎ."
+          },
+          "B1": {
+            "target": "刘师傅是小云的邻居。他说：大雁塔在城墙的南边，地铁三号线和四号线都到。今天是周末，人很多，打车会慢。坐四号线，二十分钟就到。",
+            "pt": "O Liú Shīfu é vizinho da Xiǎo Yún. Ele diz: o Dàyàntǎ fica ao sul da muralha e as linhas 3 e 4 do metrô chegam lá. Hoje é fim de semana e fica lotado; de táxi vai demorar. Pegue a linha 4: em vinte minutos você chega."
+          }
+        }
+      },
+      "owners": [
+        "liushifu"
+      ],
+      "referral": {
+        "npcId": "liushifu",
+        "npcName": "Liú Shīfu",
+        "place": "站前街"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "站前街",
+        "label": "站前街"
+      }
+    },
+    {
+      "intentId": "xian:dagu-aqiang",
+      "city": "xian",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "西安鼓乐周末几点？阿强在哪儿？",
+        "pt": "A que horas toca a música de tambores de Xi'an no fim de semana e onde fica o Ā Qiáng?"
+      },
+      "aliases": {
+        "pt": [
+          "dagu",
+          "aqiang",
+          "musica de tambores",
+          "a qiang",
+          "avo",
+          "aprender tambor",
+          "xian gule",
+          "largo leste"
+        ],
+        "zh": [
+          "阿强",
+          "西安鼓乐",
+          "鼓乐",
+          "爷爷",
+          "鼓楼东广场"
+        ],
+        "rom": [
+          "a qiang",
+          "xian gule",
+          "gule",
+          "yeye",
+          "gulou dong guangchang"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:dagu-aqiang",
+        "data": {
+          "place": "鼓楼东广场",
+          "npcId": "aqiang",
+          "tamborHora": 18,
+          "anosDeTradicao": 1000
+        },
+        "text": {
+          "A1": {
+            "target": "阿强在鼓楼东广场。他会打鼓！周末六点打鼓。",
+            "pt": "O Ā Qiáng fica no largo leste da Torre do Tambor. Ele sabe tocar tambor! No fim de semana tocam às seis."
+          },
+          "A2": {
+            "target": "阿强是学生，会打鼓。他爷爷教他的。西安鼓乐有很长的历史，周末来鼓楼听。",
+            "pt": "O Ā Qiáng é estudante e sabe tocar tambor; foi o avô dele que ensinou. A música de tambores de Xi'an (西安鼓乐) tem uma história muito longa; venha ouvir no fim de semana."
+          },
+          "B1": {
+            "target": "西安鼓乐是西安的音乐，已经有很长的历史了。阿强爷爷以前也打鼓，是他教阿强。周末六点开始，你来，我教你打鼓。",
+            "pt": "A música de tambores de Xi'an (西安鼓乐) é uma tradição de mais de mil anos. O avô do Ā Qiáng também tocava; foi ele que ensinou. No fim de semana começa às seis — venha que eu te ensino tambor."
+          }
+        }
+      },
+      "owners": [
+        "aqiang"
+      ],
+      "referral": {
+        "npcId": "aqiang",
+        "npcName": "Ā Qiáng",
+        "place": "鼓楼东广场"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "鼓楼东广场",
+        "label": "鼓楼东广场"
+      }
+    },
+    {
+      "intentId": "xian:shouji-fangli",
+      "city": "xian",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "手机坏了，在哪儿修？方丽的店在哪儿？",
+        "pt": "Onde fica a banca da Fāng Lì para consertar o celular quebrado?"
+      },
+      "aliases": {
+        "pt": [
+          "shouji",
+          "fangli",
+          "conserto de celular",
+          "celular quebrou",
+          "consertar",
+          "codigo de area",
+          "029",
+          "beiguangjijie",
+          "banca"
+        ],
+        "zh": [
+          "修手机",
+          "手机坏了",
+          "方丽",
+          "北广济街",
+          "区号",
+          "零二九",
+          "能修吗",
+          "方丽的店"
+        ],
+        "rom": [
+          "shouji",
+          "fangli",
+          "xiu shouji",
+          "shouji huai le",
+          "quhao",
+          "ling er jiu",
+          "beiguangjijie",
+          "neng xiu ma"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:shouji-fangli",
+        "data": {
+          "place": "北广济街",
+          "npcId": "fangli",
+          "quhao": "029",
+          "anosDeOficio": 10
+        },
+        "text": {
+          "A1": {
+            "target": "方丽在北广济街修手机。手机坏了，来找她。",
+            "pt": "A Fāng Lì conserta celular no Běiguǎngjì Jiē. Se o seu celular quebrou, venha procurá-la."
+          },
+          "A2": {
+            "target": "方丽说：手机坏了，能修吗？她修手机，能修。请等一下，很快就好。",
+            "pt": "A Fāng Lì diz: se o celular quebrou, dá para consertar? Ela conserta, sim. Espere um pouco, logo fica pronto."
+          },
+          "B1": {
+            "target": "西安的区号是零二九。从外地打电话来，要先打029。方丽修手机十年了，什么手机都会修。",
+            "pt": "O código de área de Xi'an é 029. Para ligar de outra cidade, primeiro se disca 029. A Fāng Lì conserta celular há dez anos; sei consertar qualquer celular."
+          }
+        }
+      },
+      "owners": [
+        "fangli"
+      ],
+      "referral": {
+        "npcId": "fangli",
+        "npcName": "Fāng Lì",
+        "place": "北广济街"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "北广济街",
+        "label": "北广济街"
+      }
+    },
+    {
+      "intentId": "xian:kuaidi-sujing",
+      "city": "xian",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "苏静在哪儿送快递？这里为什么叫北院门？",
+        "pt": "Onde fica a Sū Jìng, entregadora de encomendas, e por que aqui se chama Beiyuanmen?"
+      },
+      "aliases": {
+        "pt": [
+          "sujing",
+          "kuaidi",
+          "encomenda",
+          "encomendas",
+          "entregadora",
+          "lianhulu",
+          "beiyuanmen",
+          "patio do norte",
+          "deixar recado"
+        ],
+        "zh": [
+          "苏静",
+          "快递",
+          "送快递",
+          "莲湖路",
+          "北院门",
+          "北院",
+          "巴西人的快递",
+          "请他给我打电话"
+        ],
+        "rom": [
+          "sujing",
+          "su jing",
+          "kuaidi",
+          "song kuaidi",
+          "lianhulu",
+          "beiyuanmen",
+          "beiyuan",
+          "zhu zai nar"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:kuaidi-sujing",
+        "data": {
+          "place": "莲湖路",
+          "npcId": "sujing",
+          "origemBairro": "北院",
+          "tempoEnvioBrasil": "一个月"
+        },
+        "text": {
+          "A1": {
+            "target": "苏静在莲湖路送快递。她找人常说：请他给我打电话。你的快递从巴西来。",
+            "pt": "A Sū Jìng entrega encomendas (快递) na rua 莲湖路. Quando alguém não atende, ela deixa recado: «peça para ele me ligar» (请他给我打电话). A sua encomenda veio do Brasil."
+          },
+          "A2": {
+            "target": "苏静在鼓楼北边的莲湖路骑车送快递。她问你「你住在哪儿？」，要说「我住在鼓楼附近」。以前陕西的大官住在这里，叫北院。",
+            "pt": "A Sū Jìng entrega encomendas de scooter na 莲湖路, ao norte da Torre do Tambor. Para entregar, ela pergunta «onde você mora?» e você responde «我住在鼓楼附近» (moro perto da Torre). Antigamente (na dinastia Qing), o governador de Shaanxi morava ali e chamavam o lugar de 北院 (pátio do norte)."
+          },
+          "B1": {
+            "target": "苏静每天在莲湖路一带送快递，这几条街每个人都认识。从巴西寄过来的快递在路上走了一个月。北院门因为以前陕西最大的官住在这里、人们叫它北院而得名。",
+            "pt": "A Sū Jìng entrega encomendas todos os dias na região da 莲湖路 e conhece todo mundo nas ruas do bairro. A encomenda mandada do Brasil levou um mês no caminho. A rua 北院门 recebeu esse nome porque, na dinastia Qing, a maior autoridade de Shaanxi morava ali e o lugar era chamado de 北院 («pátio do norte»); a rua fica na entrada dele."
+          }
+        }
+      },
+      "owners": [
+        "sujing"
+      ],
+      "referral": {
+        "npcId": "sujing",
+        "npcName": "Sū Jìng",
+        "place": "莲湖路"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "莲湖路",
+        "label": "莲湖路"
       }
     }
   ]
