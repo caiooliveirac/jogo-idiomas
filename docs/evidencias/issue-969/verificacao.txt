@@ -1,0 +1,68 @@
+# Evidências — Issue #969 (Cairo · Shari' al-Muizz: ruas nomeadas 2 → 3)
+
+## 1. Metas (`npm run metas -- cairo --eixo ruas --minimo 3` e `npm run metas -- cairo`)
+
+```
+Cairo · Shari' al-Muizz · ruas nomeadas: 3 / 3 ✓ bateu, pare aqui
+
+Cairo · Shari' al-Muizz (cairo): 7/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: شارع المعز · Shari' al-Muizz, سوق الصاغة · Suq al-Sagha, حارة الدرب الأصفر · Harat al-Darb al-Asfar
+  ✓ área caminhável (m²)                              15168 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    130 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  ✓ moradores na conversa livre                           6 / 6
+  · missões (fios do caderno)                             2 / 8
+      já existe: fanus, dikka
+  ✓ moradores no Guia (perfil de conhecimento)           10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  · desafios pedagógicos com situação                     0 / 8
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: cairo-ahwa, cairo-qalawun, cairo-sabil-katkhuda
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: cairo-casa1, cairo-casa2, cairo-casa3, cairo-casa4, cairo-casa5, cairo-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: ahwa-sayyid
+```
+
+## 2. Testes direcionados (`npx vitest run src/core/cairo-ruas.test.ts src/render/cairo-ruas.test.ts src/ui/cairo-ruas-minimapa.test.ts src/core/cairo-mapa.test.ts`)
+
+```
+ ✓ src/core/cairo-ruas.test.ts (24 tests)
+ ✓ src/core/cairo-mapa.test.ts (13 tests)
+ ✓ src/render/cairo-ruas.test.ts (10 tests)
+ ✓ src/ui/cairo-ruas-minimapa.test.ts (3 tests)
+
+ Test Files  4 passed (4)
+      Tests  50 passed (50)
+```
+
+## 3. Zonas (`npm run zonas -- --base origin/main --zona cidade:cairo`)
+
+```
+dentro da zona cidade:cairo (4 arquivos)
+exit 0
+```
+
+## 4. Verificação completa (`npm run check && npm run build`)
+
+```
+npm run check: exit 0 (tsc + vitest completo + peso + currículo + escala OK)
+npm run build: exit 0 (vite client ✓ 1.41s, vite ssr ✓ 444ms)
+```
+
+## 5. Geometria e folgas conferidas por teste (sem navegador)
+
+- Rua adicionada: `{ nome: 'حارة الدرب الأصفر · Harat al-Darb al-Asfar', de: { x: 42, z: 31 }, ate: { x: 42, z: -37 }, largura: 3 }`
+- Slug no render (`montarRuas`): `rua:harat-al-darb-al-asfar`
+- Dimensões: `68 m × 3 m` (`x ∈ [40,5, 43,5]`, `z ∈ [-37, 31]`), eixo sul → norte (`uz = -1`), 1 m de margem antes de `bounds.maxZ = 32`
+- Calçadas: `2,0 m` até as fachadas da fileira C (`x = 38,5`) e fileira D (`x = 45,5`)
+- Arco sul (`{ x: 42, z: 29.5, w: 7, d: 0.9 }`): pilares com faces internas em `x = 39,4` e `x = 44,6` a `1,1 m` da faixa; ponta sul (`z = 31`) a `1,05 m` ao sul da face sul do arco (`z = 29,95`); vão livre caminhável
+- Árvore mais próxima no Largo (`{ x: 40, z: -44.5, r: 0.6 }`): ~6,9 m de folga da faixa
+- Separação da Shari' al-Muizz: exatamente `38,5 m`; do Suq al-Sagha: exatamente `17 m`
+- Textura de calçamento (`paleta egito`, `LADO_TEXTURA = 2`): repetição `34 × 1,5`, cor das guias `#d6c3a0`
+- Rotas caminháveis (`walkingRoute`): `anchors.start` e estação `محطة مصر` → `de` → `ate` (100% dentro da faixa) → Amira (Largo do Khan), Sabil-Kuttab de Katkhuda e Omar (pelas travessas)
+- Minimapa e mapa grande: 3 faixas desenhadas, os 3 nomes únicos e legíveis em 16 giros (sem duplicar `labels[0]`, `labels[5]` nem `labels[6]`), minimapa circular sem texto de rua
