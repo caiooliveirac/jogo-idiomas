@@ -1041,7 +1041,6 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       } else {
         falas.append(bloco)
       }
-      falas.scrollTop = falas.scrollHeight
       if ((opts.falarAgora ?? true) && camadas.orig) ouvir(r, rp.fala.map((_, i) => i), opts.enviadoEm)
       sugestoes = sugestoesParaExibir(ficha, r, entrada)
       sugestoesVistasNoTurno = false
@@ -1056,7 +1055,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       atualizarAvisoOffline(offlineEl, r.metricas.origem, motivo ?? undefined)
       atualizarStatusTurno(status, r.metricas.origem, motivo, rp.acao)
       const aviso = d.aoResultado(r, ficha, { entrada, canal: opts.falado ? 'fala' : 'escrita', ...(opts.porSugestao ? { porSugestao: true } : {}) })
-      if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p); falas.scrollTop = falas.scrollHeight }
+      if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p) }
+      // Rola somente depois de atualizar chips, selo e rodapé para que o último balão fique visível na área real de .cl-falas.
+      if (limite && typeof bloco.offsetHeight === 'number' && typeof falas.clientHeight === 'number' && falas.clientHeight > 0 && bloco.offsetHeight > falas.clientHeight) {
+        falas.scrollTop = Math.max(0, (bloco.offsetTop ?? 0) - (falas.offsetTop ?? 0) - 4)
+      } else {
+        falas.scrollTop = falas.scrollHeight
+      }
     }
 
     /** Sugestões do morador que alguma ajuda pôs à vista neste turno (o servidor trata como apoio, não autonomia). */

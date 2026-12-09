@@ -79,9 +79,14 @@
 .cl-status[data-motivo-local="sessao"] { color: #8f2d1b; font-weight: 600 }
 .cl-status[data-motivo-local="servidor"], .cl-status[data-motivo-local="provedor"] { color: #6e4e24; font-weight: 500 }
 
-/* Celular (≤ 640 px): folha de baixo (~60% da tela, morador visível acima) com botão para expandir a tela cheia. */
+/* Celular (≤ 640 px): folha de baixo (~74% da tela, morador visível acima) com botão para expandir a tela cheia. */
 @media (max-width: 640px) {
-  .cl { left: 0; right: 0; top: auto; bottom: var(--cl-fundo, 0px); width: auto; height: min(60dvh, var(--cl-altura, 60dvh)); max-height: min(var(--cl-altura, 100dvh), var(--vv-altura, 100dvh)); border-radius: 18px 18px 0 0 }
+  .cl { left: 0; right: 0; top: auto; bottom: var(--cl-fundo, 0px); width: auto; height: min(74dvh, var(--cl-altura, 74dvh)); max-height: min(var(--cl-altura, 100dvh), var(--vv-altura, 100dvh)); border-radius: 18px 18px 0 0 }
+  .cl header { padding: 6px 8px; gap: 4px }
+  .cl-voz { padding: 4px 8px; gap: 4px 8px }
+  .cl-falas { min-height: 120px; padding: 8px 10px }
+  .cl-chips { padding: 4px 8px; max-height: 28% }
+  .cl-retomar { padding: 8px; gap: 5px }
   .cl.cl-expandida { top: auto; bottom: var(--cl-fundo, 0px); height: var(--cl-altura, 100dvh); max-height: min(var(--cl-altura, 100dvh), var(--vv-altura, 100dvh)); border-radius: 0 }
   .cl.cl-expandida header { padding-top: max(10px, env(safe-area-inset-top)) }
 }
