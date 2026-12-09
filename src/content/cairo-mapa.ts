@@ -260,8 +260,15 @@ export const cairoMapa: MapData = {
   //   meio-fio) e sobe o corredor de 7 m (fachadas em x 18,5 e 25,5; calçadas de 2 m) até desembocar no Largo do
   //   Khan (z −37, levando à Amira e à travessa de Katkhuda). Faixa x ∈ [20,5, 23,5] (68 m × 3 m), separada 18,5 m
   //   da Shari' al-Muizz. Textura repetida 34 × 1,5 (LADO_TEXTURA = 2).
+  // - lote 3 (#969): o حارة الدرب الأصفر · Harat al-Darb al-Asfar sai da faixa sul junto à estação (z 31, 1 m antes
+  //   de maxZ = 32 e 1,05 m ao sul da face sul do arco em z 29,95), atravessa o vão livre do arco sul (x 42, z 29,5,
+  //   pilares com faces internas em x 39,4 e 44,6 a 1,1 m da faixa) e sobe o corredor de 7 m (fachadas em x 38,5 e
+  //   45,5; calçadas de 2 m) até desembocar no Largo do Khan (z −37, levando à Amira e à travessa de Katkhuda).
+  //   Faixa x ∈ [40,5, 43,5] (68 m × 3 m), separada 38,5 m da Shari' al-Muizz e 17 m do Suq al-Sagha. Textura
+  //   repetida 34 × 1,5 (LADO_TEXTURA = 2).
   ruas: [
     { nome: "شارع المعز · Shari' al-Muizz", de: { x: 0, z: 26 }, ate: { x: 0, z: -54 }, largura: 4 },
     { nome: 'سوق الصاغة · Suq al-Sagha', de: { x: 22, z: 31 }, ate: { x: 22, z: -37 }, largura: 3 },
+    { nome: 'حارة الدرب الأصفر · Harat al-Darb al-Asfar', de: { x: 42, z: 31 }, ate: { x: 42, z: -37 }, largura: 3 },
   ],
 }
