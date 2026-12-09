@@ -1,6 +1,6 @@
 // Motor determinístico de base canônica de conhecimento, Guia/FAQ e perguntas a NPCs (regras 5 e 12 — issue #26).
 // Módulo 100% puro: zero DOM, three.js, áudio ou chamadas de rede/IA paga em runtime.
-import rawKnowledge from '../content/data/conhecimento.json' with { type: 'json' }
+import { BASE_CONHECIMENTO as rawKnowledge } from './conhecimento-partes.ts'
 import type { Level } from './types.ts'
 import type { DiaryEntryInput, DiaryKind } from './diario.ts'
 import { ehFormaAr, grafiaAr, hiragana, normalizarJa, normalizarZh, romajiParaKana } from './conversa/escrita.ts'

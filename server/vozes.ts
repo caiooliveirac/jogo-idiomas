@@ -25,6 +25,9 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     roux: { id: 'd3AXX0BlgJHYFCuH9X88', nome: 'Emilie - Friendly podcast voice' }, // padeira
     lucie: { id: 'fBpCO0Kf0krKLYGOu65w', nome: 'Émilie - conseillère service client' }, // dona da winstub
     bastien: { id: 'fEtpdogpDkBrq53KdupV', nome: 'David - Professional Narrator' }, // ex-professor, mais velho
+    odile: { id: '5OnMHwgTFgvPVwE8jP6B', nome: 'Anaïs' }, // farmacêutica, meia-idade (acervo ElevenLabs fr)
+    colette: { id: 'K7gx0ylJdff0yjM2uVQS', nome: 'Jeanne Mance' }, // feirante de frutas (acervo fr, sotaque franco-canadense)
+    etienne: { id: 'nbiTBaMRdSobTQJDzIWm', nome: 'Antoine' }, // estudante do cais (acervo fr)
   },
   kyoto: {
     haruto: { id: '4oeIbMTUt5QeJy4ZX1FC', nome: 'Koichi – Deep Cinematic Japanese Voice' }, // carpinteiro, 46
