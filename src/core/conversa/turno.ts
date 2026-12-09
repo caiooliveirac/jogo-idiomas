@@ -5,7 +5,7 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
 import { normalizar } from './escrita.ts'
 import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
-import { respostaLocal, sugestoesDosItens } from './local.ts'
+import { pedidoLocalNaoLatino, respostaLocal, sugestoesDosItens } from './local.ts'
 import {
   acharItens, APOIO_POR_FUNCAO_AJUDA, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
@@ -179,7 +179,15 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     ...acharItens(f.lang, deps.itens, entrada),
     ...evidencias.filter(e => e.iniciativa === 'jogador' && e.resolveu).map(e => e.item),
   ])]
-  const venda = abrir ? null : validarAcao(f, r, itensDaVenda, ped.dinheiro)
+  // Ocorrência lexical ou objetivo julgado não prova intenção de compra.
+  const exigePedido = ['zh', 'arz', 'ja'].includes(f.lang)
+  const pedido = exigePedido && !abrir
+    ? pedidoLocalNaoLatino(f, normalizar(f.lang, entrada), entrada.toLowerCase(), entrada, deps.itens)
+    : null
+  // "عايز" sozinho não informa o que deseja; nem um julgamento do modelo completa o pedido.
+  const arzIncompleto = f.lang === 'arz' && /^(?:عايز|عايزه|عاوز|عاوزه)$/.test(normalizar(f.lang, entrada))
+  const venda = abrir || arzIncompleto || (exigePedido && (!r.entendeu || !pedido || pedido.item !== r.item))
+    ? null : validarAcao(f, r, itensDaVenda, ped.dinheiro)
 
   // Conversa: turnos com intervalo < 30 min fazem parte da mesma; abrir sempre começa outra.
   let conv = [...p.conversas].reverse().find(c => c.npc === f.id && c.cidade === f.cidade)
