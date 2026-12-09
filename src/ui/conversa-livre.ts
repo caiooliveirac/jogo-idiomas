@@ -12,6 +12,18 @@ import { rotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { AjudasDoTurno, EstadoAula, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { acharItens } from '../core/conversa/motor.ts'
 import { entradaDeSugestao, processarTurno } from '../core/conversa/turno.ts'
+import {
+  prepararPedidoTarefa, avaliarConversaPosProblema, avaliarTurnoFazer, iniciarTarefa, marcarApontarTarefa, marcarReencontroCumprido,
+  reencontroPendenteParaNpc, registrarMentorVisto, tarefaParaNpc,
+  type AparteProfessor, type ConclusaoTarefa, type InstanciaTarefa, type ProgressoTarefas,
+  type ResultadoConclusaoTarefa, type RotaId, type TarefaTurno,
+} from '../core/conversa/tarefa-estado.ts'
+import {
+  renderAparteProfessorHtml, renderCadernoTarefasHtml, renderComentarioSemNotarHtml,
+  renderFaseConversaPosProblemaHtml, renderFaseFazerHtml, renderFaseFechamentoHtml,
+  renderFaseGanchoHtml, renderFaseMentorHtml, renderFaseReencontroHtml,
+} from './conversa-tarefa.ts'
+import type { VocabStore } from '../core/vocab.ts'
 import type { Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../core/curriculo.ts'
@@ -103,17 +115,30 @@ export interface DepsConversaLivre {
   conhecimento?(npc: string): ConsultaCidade | null
   /** Áudio e microfone da conversa por voz (padrão: WebAudio do navegador; testes injetam). */
   adaptadoresVoz?: () => { audio: AdaptadorAudio; microfone: AdaptadorMicrofone }
+  /** Motor/UI das tarefas comunicativas de 5 fases (opcional: cidades sem tarefas continuam iguais). */
+  tarefas?: ControleTarefasConversa
   /** Cena-aula (T-20 / #846): pauta e beat ativo da árvore para este morador (null = conversa livre comum). */
   pautaPara?(npc: string): { pautaId: string; beatAtual: string; beatResolvido: boolean } | null
   /** Rede de segurança da cena-aula: fecha a conversa livre e retoma a árvore roteirizada no `beatAtual`. */
   voltarParaArvore?(npc: string, beatAtual: string, motivo: string): void
 }
 
+export interface ControleTarefasConversa {
+  instancias(): readonly InstanciaTarefa[]
+  progresso(): ProgressoTarefas
+  atualizar(fn: (p: ProgressoTarefas) => void): void
+  concluir(c: ConclusaoTarefa): ResultadoConclusaoTarefa
+  temAudio?(npc: string, orig: string): boolean
+  tocarAudio?(npc: string, orig: string, pt?: string): boolean
+  abrirNpc?(npc: string): void
+  vocab?(): VocabStore
+}
+
 /** Como abrir a conversa: `voz` destaca o 🎙️ de 1 toque; `modoTeste` abre o painel ⏱️ com métricas e amostras. */
 export interface OpcoesAbrir { voz?: boolean; modoTeste?: boolean }
 
-/** Pedido com os campos da voz contínua (o servidor aceita `modoVoz` e `interrompeu`). */
-export type PedidoTurnoVoz = PedidoTurno
+/** Pedido com os campos da voz contínua e contexto opcional de tarefa comunicativa. */
+export type PedidoTurnoVoz = Omit<PedidoTurno, 'tarefa'> & { tarefa?: TarefaTurno | PedidoTurno['tarefa'] }
 
 const ESTADO_VOZ: Record<EstadoVoz, string> = {
   parado: '', ouvindo: '● ouvindo', pensando: '… pensando', falando: '🔊 falando', interrompido: '✋ interrompido', texto: '📝 texto',
@@ -133,18 +158,6 @@ export function renderBarraVozHtml(o: { ativa: boolean; destaque: boolean; estad
 /** Balão da fala do morador, endereçável por turno e índice (para tocar, marcar o que tocou e o que foi cortado). */
 export function renderBalaoHtml(f: Fala, c: Camadas, lang: string, i: number, lexicon?: readonly Word[]): string {
   return `<p class="cl-balao" data-i="${i}"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">${ic('som')}</button>${renderFala(f, c, lang, lexicon)}</p>`
-}
-
-/** Aparte do professor (Canal 2, #819): agrupa 1 a 3 itens de ensino de forma legível, preservando `.cl-ensino` e direção RTL. Função pura. */
-export function renderEnsinoHtml(ensino: readonly (Fala & { nota?: string })[], c: Camadas, lang: string, lexicon?: readonly Word[]): string {
-  if (!ensino.length) return ''
-  const itens = ensino.map(x => {
-    const nota = x.nota?.trim() ?? ''
-    const dirNota = nota ? rotuloDir(nota, lang) : {}
-    const attrNota = dirNota.dir ? ` lang="${esc(dirNota.lang ?? lang)}" dir="rtl"` : ''
-    return `<p class="cl-ensino">${renderFala(x, c, lang, lexicon)}${nota ? `<small class="cl-ensino-nota"${attrNota}>${esc(nota)}</small>` : ''}</p>`
-  }).join('')
-  return `<aside class="cl-ensino-grupo" aria-label="Aparte do professor"><span class="cl-ensino-titulo">${ic('livro')} Aparte do professor</span>${itens}</aside>`
 }
 
 const FASES_AULA: Record<number, string> = {
@@ -210,16 +223,74 @@ export function renderRecapitulacaoAulaHtml(
   </section>`
 }
 
+/** Aparte do professor (Canal 2, compatível com #819): agrupa itens de ensino sem truncar o texto didático. Função pura. */
+export function renderEnsinoHtml(
+  ensino: readonly (Fala & { nota?: string })[],
+  c: Camadas,
+  lang: string,
+  lexicon?: readonly Word[],
+): string {
+  return renderAparteProfessorHtml(ensino, { orig: c.orig, rom: c.rom && temRomanizacao(lang), pt: c.pt }, lang, f => renderFala(f, c, lang, lexicon))
+}
+
+/** Extrai itens do Canal 2 (ensino / aparte do professor) de `r.resposta.ensino` e de `r.tarefa` sem duplicar nem truncar. */
+function extrairEnsinosDoTurno(r: ResultadoTurno): (Fala & { nota?: string })[] {
+  const out: (Fala & { nota?: string })[] = []
+  const vistos = new Set<string>()
+  const add = (item: unknown) => {
+    if (typeof item === 'string' && item.trim()) {
+      const nota = item.trim()
+      const chave = `|${nota}`
+      if (!vistos.has(chave)) { vistos.add(chave); out.push({ orig: '', rom: '', pt: '', nota }) }
+      return
+    }
+    if (!item || typeof item !== 'object') return
+    const o = item as Record<string, unknown>
+    const orig = typeof o.orig === 'string' ? o.orig.trim() : ''
+    const rom = typeof o.rom === 'string' ? o.rom.trim() : ''
+    const pt = typeof o.pt === 'string' ? o.pt.trim() : ''
+    const nota = typeof o.nota === 'string' ? o.nota.trim() : typeof o.texto === 'string' ? o.texto.trim() : ''
+    if (!orig && !nota) return
+    const chave = `${orig}|${nota}`
+    if (vistos.has(chave)) return
+    vistos.add(chave)
+    out.push({ orig, rom, pt, nota })
+  }
+  for (const x of r.resposta.ensino ?? []) add(x)
+  const rTarefa = (r as ResultadoTurno & { tarefa?: Record<string, unknown> }).tarefa
+  if (rTarefa && typeof rTarefa === 'object') {
+    for (const campo of [rTarefa.ensino, rTarefa.aparte, rTarefa.apartes]) {
+      if (Array.isArray(campo)) for (const x of campo) add(x)
+      else if (campo) add(campo)
+    }
+  }
+  return out
+}
+
 /** Marca discreta do balão cortado: o jogador vê onde interrompeu. */
 export const MARCA_INTERROMPIDA = '<small class="cl-interrompida">(interrompida)</small>'
 
-/** Rota jogável direta: `?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1`. Devolve null se o morador não tem ficha. */
-export function rotaConversaDaUrl(busca: URLSearchParams, fichas: Record<string, unknown> | undefined): { npc: string; nivel: Level; voz: boolean; teste: boolean } | null {
-  const npc = busca.get('conversa')
-  if (!npc || !fichas || !Object.prototype.hasOwnProperty.call(fichas, npc)) return null
+/** Rota jogável direta: `?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1` ou `&tarefa=<id>`. Devolve null se o morador não tem ficha. */
+export function rotaConversaDaUrl(
+  busca: URLSearchParams,
+  fichas: Record<string, unknown> | undefined,
+  tarefas?: readonly InstanciaTarefa[],
+): { npc: string; nivel: Level; voz: boolean; teste: boolean; tarefa?: string } | null {
+  if (!fichas) return null
   const n = busca.get('nivel')
   const nivel = LEVELS.find(x => x === n) ?? 'A1'
-  return { npc, nivel, voz: busca.get('voz') === '1', teste: busca.get('teste') === '1' }
+  const tarefaParam = busca.get('tarefa')?.trim() || ''
+  const npcParam = busca.get('conversa')
+  if (npcParam && Object.prototype.hasOwnProperty.call(fichas, npcParam)) {
+    return { npc: npcParam, nivel, voz: busca.get('voz') === '1', teste: busca.get('teste') === '1', ...(tarefaParam ? { tarefa: tarefaParam } : {}) }
+  }
+  if (tarefaParam && tarefas?.length) {
+    const inst = tarefas.find(t => t.id === tarefaParam)
+    if (inst && Object.prototype.hasOwnProperty.call(fichas, inst.ganchoNpc)) {
+      return { npc: inst.ganchoNpc, nivel, voz: busca.get('voz') === '1', teste: busca.get('teste') === '1', tarefa: inst.id }
+    }
+  }
+  return null
 }
 
 /** Ligação da conversa livre com o motor determinístico de conhecimento (sem rede, sem modelo). */
@@ -297,7 +368,7 @@ const resultadoFallbackAula = (turno: string): ResultadoTurno => ({
 
 /** Transporte real da tela, separado do DOM para o teste HTTP ponta a ponta. */
 export function criarTransporteTurno(
-  d: Pick<DepsConversaLivre, 'conta' | 'fichas' | 'percurso' | 'itens'>,
+  d: Pick<DepsConversaLivre, 'conta' | 'fichas' | 'percurso' | 'itens' | 'tarefas'>,
   f: typeof fetch,
   opts: { apiBase?: string; semRede?: () => boolean } = {},
 ) {
@@ -358,7 +429,8 @@ export function criarTransporteTurno(
     // se juntam à conta na próxima conexão.
     conta.inicioTurnoLocal()
     try {
-      const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
+      const pedLocal = prepararPedidoTarefa(ped, d.tarefas?.instancias() ?? [])
+      const res = await processarTurno(conta.partida(), pedLocal, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
       conta.enfileirar(res.evidencias)
       conta.salvar()
       return { resultado: res }
@@ -375,11 +447,11 @@ export function respostaVoz(res: ResultadoTurno, voz?: VozDoTurno): RespostaVoz<
 
 /** Mesmo adaptador de PedidoTurno usado pela sessão real e pelo E2E sem navegador. */
 export function criarEnvioVoz(
-  pedido: (entrada: string, falado: boolean, turno: string) => PedidoTurno,
+  pedido: (entrada: string, falado: boolean, turno: string) => PedidoTurnoVoz,
   transporte: ReturnType<typeof criarTransporteTurno>,
 ) {
   return async (entrada: string, o: OpcoesEnvio) => {
-    const ped: PedidoTurno = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
+    const ped: PedidoTurnoVoz = { ...pedido(entrada, o.canal === 'fala', o.turno), modoVoz: true, ...(o.interrompeu ? { interrompeu: o.interrompeu } : {}) }
     const x = await transporte(ped, o.sinal, true)
     return x ? respostaVoz(x.resultado, x.voz) : null
   }
@@ -468,6 +540,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       <div class="cl-cidade" data-subpainel="cidade" hidden></div>
       <div class="cl-voz-slot"></div>
       <div class="cl-aula-barra" hidden></div>
+      <div class="cl-tarefa" hidden></div>
       <div class="cl-falas" aria-live="polite"></div>
       <div class="cl-chips" role="group" aria-label="Respostas sugeridas" hidden></div>
       <div class="cl-painel-ajuda" data-subpainel="ajuda" hidden></div>
@@ -509,12 +582,14 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const pautaAtiva = () => d.pautaPara?.(ficha.id) ?? null
     let sugestoes: Fala[] = []
     let sugestoesVistasNoTurno = false
+    let ensinoTarefaExposto: Fala[] = []
     let subpainel: SubpainelConversa = 'nenhum'
     let expandida = false
     let ocupado = false
     let abrindo = true
     const acTela = new AbortController()
     const vozSlot = raiz.querySelector('.cl-voz-slot') as HTMLElement
+    const tarefaEl = raiz.querySelector('.cl-tarefa') as HTMLElement
     const testeEl = raiz.querySelector('.cl-teste') as HTMLElement
     const testeBtn = raiz.querySelector<HTMLButtonElement>('.cl-teste-btn')!
     let estadoVoz: EstadoVoz = 'parado'
@@ -542,6 +617,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (!camadas.orig && !(camadas.rom && temRomanizacao(ficha.lang)) && !camadas.pt) camadas.orig = true
       gravar(CHAVE_CAMADAS, JSON.stringify(camadas))
       aplicarCamadas()
+      desenharTarefa()
     })
 
     // Alternância folha de baixo ↔ tela cheia no celular (sem foco automático).
@@ -613,7 +689,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     }
 
     const atualizarChips = () => {
+      const papel = d.tarefas && tarefaParaNpc(d.tarefas.instancias(), d.tarefas.progresso(), ficha.id)
+      const emTarefa = papel?.papel === 'obstaculo' && !papel.estado?.premioAplicado
       const mostrarA1 = subpainel === 'nenhum' && d.nivel() === 'A1' && sugestoes.length > 0
+        && (!emTarefa || papel.estado?.oferecendoEscolha)
       if (!mostrarA1) {
         chipsEl.hidden = true
         chipsEl.innerHTML = ''
@@ -795,12 +874,326 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       void a.play().catch(falhou)
     }
 
+    // Tarefas comunicativas das 5 fases (Gancho → Mentor → Fazer → Fechamento → Reencontro).
+    let rotaMentor: RotaId = 'completa'
+    let ensaiandoMentor = false
+    let ocultarEnsaio = false
+    let dicaFazer = ''
+    let fechamentoRecenteId: string | null = null
+    let reencontroCumpridoNesta = false
+    const nomeDeNpc = (id: string) => d.fichas[id]?.nome ?? id
+    const temAudioExpressao = (npcId: string, orig: string) => Boolean(d.tarefas?.temAudio?.(npcId, orig) || d.voz)
+
+    const payloadTarefaAtual = (): TarefaTurno | undefined => {
+      if (!d.tarefas) return undefined
+      const prog = d.tarefas.progresso()
+      const reenc = reencontroPendenteParaNpc(prog, ficha.cidade, ficha.id)
+      const papelAtivo = tarefaParaNpc(d.tarefas.instancias(), prog, ficha.id)
+      if (reenc && (!papelAtivo || papelAtivo.papel === 'comenta' || papelAtivo.estado?.premioAplicado)) {
+        return {
+          id: reenc.tarefaId,
+          fase: 'reencontro',
+          papel: 'reencontro',
+          reencontro: {
+            tarefaId: reenc.tarefaId,
+            npc: reenc.npc,
+            situacao: reenc.situacao,
+            expressao: reenc.expressao,
+            fala: reenc.fala,
+          },
+        }
+      }
+      if (!papelAtivo || papelAtivo.papel === 'comenta') return undefined
+      const { instancia: inst, papel, estado } = papelAtivo
+      const emPosProblema = papel === 'obstaculo' && estado?.fase === 'fechamento' && estado.subetapa === 'conversa_pos_problema' && !estado.premioAplicado
+      const emVariacao = papel === 'obstaculo' && (estado?.subetapa === 'variacao' || estado?.etapaFazer === 'variacao') && !estado?.premioAplicado
+      const fase: TarefaTurno['fase'] = papel === 'gancho'
+        ? 'gancho'
+        : papel === 'mentor'
+          ? 'mentor'
+          : emPosProblema
+            ? 'fechamento'
+            : 'fazer'
+      const subetapa = emPosProblema ? 'conversa_pos_problema' as const : emVariacao ? 'variacao' as const : undefined
+      return {
+        id: inst.id,
+        fase,
+        ...(subetapa ? { subetapa } : {}),
+        papel,
+        ...(estado?.rotaUsada ? { rota: estado.rotaUsada } : {}),
+        ...(estado && papel === 'obstaculo' ? { estado, etapaFazer: estado.etapaFazer, fechamentoEtapa: estado.fechamentoEtapa } : {}),
+        ...(estado?.apontou && estado.etapaFazer === 'pedido' ? { apontou: true } : {}),
+        objetivo: inst.objetivoObservavel,
+        expressoes: inst.expressoes.map(e => e.fala.orig).slice(0, 10),
+        ...(emVariacao && inst.variacao ? {
+          variacao: {
+            ...(inst.variacao.tipo ? { tipo: inst.variacao.tipo } : {}),
+            descricaoPt: inst.variacao.descricaoPt,
+            fala: inst.variacao.fala,
+          },
+        } : {}),
+        ...(emPosProblema && inst.conversaPosProblema ? {
+          conversaPosProblema: {
+            ...(inst.conversaPosProblema.situacaoPt ? { situacaoPt: inst.conversaPosProblema.situacaoPt } : {}),
+            abertura: inst.conversaPosProblema.abertura,
+            ...(inst.conversaPosProblema.expressoesAlvo?.length ? { expressoesAlvo: inst.conversaPosProblema.expressoesAlvo } : {}),
+          },
+        } : {}),
+      }
+    }
+
+    const anexarApartesTarefa = (destino: HTMLElement, apartes?: readonly AparteProfessor[], jaMostrados?: readonly (Fala & { nota?: string })[]) => {
+      if (!apartes?.length) return
+      const chaves = new Set((jaMostrados ?? []).map(x => `${x.orig.trim()}|${(x.nota ?? '').trim()}`))
+      const novos = apartes.filter(x => !chaves.has(`${x.orig.trim()}|${x.nota.trim()}`))
+      if (!novos.length) return
+      const htmlEnsino = renderEnsinoHtml(novos, camadas, ficha.lang, d.lexicon?.length ? d.lexicon : undefined)
+      if (!htmlEnsino) return
+      const wrap = document.createElement('div')
+      wrap.innerHTML = htmlEnsino
+      for (const filho of [...wrap.children]) destino.append(filho)
+    }
+
+    const concluirEtapaTarefa = (
+      inst: InstanciaTarefa,
+      av: ReturnType<typeof avaliarTurnoFazer>,
+      bloco?: HTMLElement,
+      ensinosJaMostrados?: readonly (Fala & { nota?: string })[],
+      falasJaMostradas: readonly Fala[] = [],
+    ) => {
+      const destino = bloco ?? falas
+      const lex = d.lexicon?.length ? d.lexicon : undefined
+      if (av.status === 'concluida' && av.conclusao) {
+        d.tarefas?.concluir(av.conclusao)
+        fechamentoRecenteId = inst.id
+        dicaFazer = ''
+        if (av.falaNpc && !falasJaMostradas.some(f => f.orig === av.falaNpc?.orig)) {
+          const p = document.createElement('p')
+          p.className = 'cl-balao'
+          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
+          destino.append(p)
+        }
+        anexarApartesTarefa(destino, av.ensino, ensinosJaMostrados)
+        const ev = document.createElement('p')
+        ev.className = 'cl-evento'
+        ev.textContent = `✓ ${av.conclusao.premio.texto}`
+        destino.append(ev)
+        falas.scrollTop = falas.scrollHeight
+        desenharTarefa()
+        return
+      }
+      if (av.status === 'variacao' || av.status === 'troco' || av.status === 'conversa_pos_problema') {
+        dicaFazer = av.dica ?? ''
+        if (av.falaNpc && !falasJaMostradas.some(f => f.orig === av.falaNpc?.orig)) {
+          const p = document.createElement('p')
+          p.className = 'cl-balao'
+          p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
+          destino.append(p)
+        }
+        anexarApartesTarefa(destino, av.ensino, ensinosJaMostrados)
+        falas.scrollTop = falas.scrollHeight
+        desenharTarefa()
+        return
+      }
+      if (av.falaNpc && !falasJaMostradas.some(f => f.orig === av.falaNpc?.orig)) {
+        const p = document.createElement('p')
+        p.className = 'cl-balao'
+        p.innerHTML = renderFala(av.falaNpc, camadas, ficha.lang, lex)
+        destino.append(p)
+      }
+      if (av.dica) {
+        dicaFazer = av.dica
+        anexarApartesTarefa(destino, av.ensino, ensinosJaMostrados)
+        desenharTarefa()
+      }
+    }
+
+    const desenharTarefa = () => {
+      if (!d.tarefas) { tarefaEl.hidden = true; tarefaEl.innerHTML = ''; return }
+      const prog = d.tarefas.progresso()
+      const insts = d.tarefas.instancias()
+      const cTarefa = { orig: camadas.orig, rom: camadas.rom && temRomanizacao(ficha.lang), pt: camadas.pt }
+      let html = ''
+      let instAtiva: InstanciaTarefa | null = null
+
+      if (fechamentoRecenteId) {
+        const inst = insts.find(x => x.id === fechamentoRecenteId)
+        const est = prog.porId[fechamentoRecenteId]
+        if (inst && est?.fechamento) {
+          instAtiva = inst
+          html = renderFaseFechamentoHtml({
+            instancia: inst,
+            estado: est,
+            camadas: cTarefa,
+            reencontroNomes: inst.reencontro.map(r => nomeDeNpc(r.npc)),
+          })
+        }
+      }
+
+      if (!html) {
+        const reenc = reencontroPendenteParaNpc(prog, ficha.cidade, ficha.id)
+        const papelAtivo = tarefaParaNpc(insts, prog, ficha.id)
+        if (reenc && (!papelAtivo || papelAtivo.papel === 'comenta' || papelAtivo.estado?.premioAplicado)) {
+          // O mesmo morador pode conferir o troco na volta e trazer um reencontro.
+          // Não esconda a consequência do pedido atrás da nova oportunidade.
+          html = (papelAtivo?.papel === 'comenta'
+            ? renderComentarioSemNotarHtml({ instancia: papelAtivo.instancia, camadas: cTarefa })
+            : '') + renderFaseReencontroHtml({ reencontro: reenc, camadas: cTarefa, cumprido: reencontroCumpridoNesta })
+        } else if (papelAtivo) {
+          instAtiva = papelAtivo.instancia
+          const { instancia: inst, papel, estado } = papelAtivo
+          if (papel === 'comenta') {
+            html = renderComentarioSemNotarHtml({ instancia: inst, camadas: cTarefa })
+          } else if (papel === 'gancho') {
+            html = renderFaseGanchoHtml({
+              instancia: inst,
+              estado,
+              mentorNome: nomeDeNpc(inst.mentorNpc),
+              obstaculoNome: nomeDeNpc(inst.obstaculoNpc),
+              camadas: cTarefa,
+              podeTrocarNpc: Boolean(d.tarefas.abrirNpc),
+            })
+          } else if (papel === 'mentor') {
+            html = renderFaseMentorHtml({
+              instancia: inst,
+              estado,
+              mentorNome: nomeDeNpc(inst.mentorNpc),
+              obstaculoNome: nomeDeNpc(inst.obstaculoNpc),
+              rotaAtiva: rotaMentor,
+              ensaiando: ensaiandoMentor,
+              ocultarEnsaio,
+              camadas: cTarefa,
+              temAudio: orig => temAudioExpressao(inst.mentorNpc, orig),
+              podeTrocarNpc: Boolean(d.tarefas.abrirNpc),
+            })
+          } else if (papel === 'obstaculo') {
+            if (estado?.fase === 'fechamento' && estado.subetapa === 'conversa_pos_problema' && !estado.premioAplicado && inst.conversaPosProblema) {
+              html = renderFaseConversaPosProblemaHtml({
+                instancia: inst,
+                estado,
+                dica: dicaFazer || undefined,
+                camadas: cTarefa,
+              })
+            } else {
+              html = renderFaseFazerHtml({
+                instancia: inst,
+                estado,
+                apontou: Boolean(estado?.apontou),
+                dica: dicaFazer || undefined,
+                camadas: cTarefa,
+              })
+            }
+          }
+        }
+      }
+
+      tarefaEl.innerHTML = html
+      tarefaEl.hidden = !html
+      if (!html) return
+
+      tarefaEl.querySelectorAll<HTMLButtonElement>('[data-tarefa-rota]').forEach(b => {
+        b.onclick = () => {
+          const rid = b.dataset.tarefaRota as RotaId
+          if (rid === 'completa' || rid === 'curta' || rid === 'minima') {
+            rotaMentor = rid
+            desenharTarefa()
+          }
+        }
+      })
+      tarefaEl.querySelectorAll<HTMLButtonElement>('[data-tarefa-ouvir]').forEach(b => {
+        b.onclick = () => {
+          if (!instAtiva) return
+          const exp = instAtiva.expressoes[Number(b.dataset.tarefaOuvir)]
+          if (!exp) return
+          try {
+            if (d.tarefas?.tocarAudio?.(instAtiva.mentorNpc, exp.fala.orig, exp.fala.pt)) return
+            if (d.voz) void tocador.tocar(exp.fala.orig, ritmo(), 'ensaio').catch(() => {})
+          } catch { /* degrada limpo sem áudio */ }
+        }
+      })
+      tarefaEl.querySelectorAll<HTMLButtonElement>('[data-tarefa-acao]').forEach(b => {
+        b.onclick = () => {
+          const acao = b.dataset.tarefaAcao
+          if (acao === 'abrir-caderno') { definirSubpainel('caderno'); return }
+          if (acao === 'ir-npc') {
+            const alvo = b.dataset.npc
+            if (alvo && d.tarefas?.abrirNpc) { fechar(); d.tarefas.abrirNpc(alvo) }
+            return
+          }
+          if (!instAtiva || !d.tarefas) return
+          const inst = instAtiva
+          if (acao === 'iniciar') {
+            d.tarefas.atualizar(p => { iniciarTarefa(p, inst, Date.now()) })
+            desenharTarefa()
+          } else if (acao === 'ensaiar') {
+            ensaiandoMentor = !ensaiandoMentor
+            ocultarEnsaio = false
+            d.tarefas.atualizar(p => { registrarMentorVisto(p, inst, Date.now()) })
+            desenharTarefa()
+          } else if (acao === 'ensaio-ocultar') {
+            ocultarEnsaio = !ocultarEnsaio
+            desenharTarefa()
+          } else if (acao === 'confirmar-ensaio') {
+            ensaiandoMentor = false
+            ocultarEnsaio = false
+            d.tarefas.atualizar(p => { registrarMentorVisto(p, inst, Date.now(), { ensaiou: true, avancar: true }) })
+            desenharTarefa()
+          } else if (acao === 'avancar-fazer') {
+            d.tarefas.atualizar(p => { registrarMentorVisto(p, inst, Date.now(), { avancar: true }) })
+            desenharTarefa()
+          } else if (acao === 'apontar') {
+            const atual = Boolean(d.tarefas.progresso().porId[inst.id]?.apontou)
+            d.tarefas.atualizar(p => { marcarApontarTarefa(p, inst, !atual, Date.now()) })
+            desenharTarefa()
+          } else if (acao === 'usar-minima') {
+            const falaMin = inst.rotas.minima?.fala.orig
+            if (!falaMin) return
+            d.tarefas.atualizar(p => { marcarApontarTarefa(p, inst, true, Date.now()) })
+            void enviar(falaMin, { falado: false })
+          } else if (acao === 'ajuda-variacao') {
+            const v = inst.variacao
+            if (!v) return
+            const lista = v.escolhasGuiadas?.length ? v.escolhasGuiadas : v.respostasValidas.slice(0, 2)
+            const escolha = lista[Number(b.dataset.tarefaEscolha ?? 0)]
+            if (!escolha) return
+            void enviar(escolha.orig, { falado: false, sugestaoTocada: escolha, escolhaVariacao: true })
+          } else if (acao === 'ajuda-pos-problema') {
+            const lista = inst.conversaPosProblema?.escolhasGuiadas ?? []
+            const escolha = lista[Number(b.dataset.tarefaEscolha ?? 0)]
+            if (!escolha) return
+            void enviar(escolha.orig, { falado: false, sugestaoTocada: escolha })
+          } else if (acao === 'concluir-pos-problema') {
+            let av: ReturnType<typeof avaliarTurnoFazer> | null = null
+            d.tarefas.atualizar(p => {
+              const est = p.porId[inst.id]
+              if (!est || est.premioAplicado) return
+              av = avaliarConversaPosProblema(inst, est, { entrada: '', pular: true, npcNome: ficha.nome })
+              est.atualizadaEm = Date.now()
+            })
+            if (av) concluirEtapaTarefa(inst, av)
+          } else if (acao === 'aceitar-troco') {
+            let av: ReturnType<typeof avaliarTurnoFazer> | null = null
+            d.tarefas.atualizar(p => {
+              const est = p.porId[inst.id] ?? {
+                id: inst.id, cidade: inst.cidade, lang: inst.lang, fase: 'fazer', etapaFazer: 'troco',
+                iniciadaEm: Date.now(), atualizadaEm: Date.now(),
+              }
+              p.porId[inst.id] = est
+              av = avaliarTurnoFazer(inst, est, { entrada: '', aceitarTroco: true, npcNome: ficha.nome })
+            })
+            if (av) concluirEtapaTarefa(inst, av)
+          }
+        }
+      })
+    }
+
     const mostrar = (
       r: ResultadoTurno,
-      opts: { voz?: VozDoTurno; falarAgora?: boolean; entrada?: string; falado?: boolean; enviadoEm?: number; porSugestao?: boolean } = {},
+      opts: { voz?: VozDoTurno; falarAgora?: boolean; entrada?: string; falado?: boolean; enviadoEm?: number; porSugestao?: boolean; escolhaVariacao?: boolean } = {},
     ) => {
       const rp = r.resposta
       const lex = d.lexicon?.length ? d.lexicon : undefined
+      const ensinosTurno = extrairEnsinosDoTurno(r)
       const bloco = document.createElement('div')
       bloco.className = 'cl-npc'
       bloco.dataset.turno = r.turno
@@ -808,7 +1201,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         + rp.reformulacao.map(x => `<p class="cl-reform" title="forma natural do que você disse">↺ ${renderFala(x, camadas, ficha.lang, lex)}</p>`).join('')
         + rp.correcao.map(c => `<p class="cl-correcao">✎ <s>${esc(c.disse)}</s> → ${renderFala(c.natural, { ...camadas, orig: true }, ficha.lang, lex)}<small>${esc(c.porque)}</small></p>`).join('')
         + r.erros.acertou.map(e => `<p class="cl-evento">✓ acertou sozinho: ${esc(e.natural.orig)}</p>`).join('')
-        + renderEnsinoHtml(rp.ensino, camadas, ficha.lang, lex)
+        + renderEnsinoHtml(ensinosTurno, camadas, ficha.lang, lex)
         + renderRecapitulacaoAulaHtml(r.aula, camadas, ficha.lang, lex)
         + (r.venda ? `<p class="cl-evento">🍡 ${esc(r.venda.pt)} na bolsa (−${r.venda.preco})</p>` : '')
       // 🔊: toca pelo AudioContext da sessão ativa quando ligada, por VozNpc (servidor) ou pela URL da fala validada.
@@ -823,6 +1216,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falas.append(bloco)
       falas.scrollTop = falas.scrollHeight
       if ((opts.falarAgora ?? true) && camadas.orig) ouvir(r, rp.fala.map((_, i) => i), opts.enviadoEm)
+      ensinoTarefaExposto = r.tarefa?.modo === 'execucao' || r.tarefa?.modo === 'fechamento' ? ensinosTurno : []
       sugestoes = rp.sugestoes
       sugestoesVistasNoTurno = false
       if (rp.fala.length) {
@@ -841,7 +1235,68 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       status.textContent = r.metricas.origem === 'local' ? 'sem conexão: conversa local (fica guardada)' : ''
       const aviso = d.aoResultado(r, ficha, { entrada: opts.entrada ?? '', canal: opts.falado ? 'fala' : 'escrita', ...(opts.porSugestao ? { porSugestao: true } : {}) })
       if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p); falas.scrollTop = falas.scrollHeight }
-      if (rp.acao === 'despedir') status.textContent = 'a conversa terminou (pode continuar se quiser)'
+      if (d.tarefas) {
+        const entradaLimpa = (opts.entrada ?? '').trim()
+        if (entradaLimpa) {
+          const progAntes = d.tarefas.progresso()
+          const papel = tarefaParaNpc(d.tarefas.instancias(), progAntes, ficha.id)
+          if (papel && papel.papel === 'obstaculo' && !papel.estado?.premioAplicado) {
+            let av: ReturnType<typeof avaliarTurnoFazer> | null = null
+            const itensReconhecidos = r.evidencias.filter(e => e.iniciativa === 'jogador').map(e => e.item)
+            d.tarefas.atualizar(p => {
+              const est = p.porId[papel.instancia.id] ?? {
+                id: papel.instancia.id,
+                cidade: papel.instancia.cidade,
+                lang: papel.instancia.lang,
+                fase: 'fazer',
+                etapaFazer: 'pedido',
+                iniciadaEm: Date.now(),
+                atualizadaEm: Date.now(),
+              }
+              if (est.fase === 'gancho' || est.fase === 'mentor') est.fase = 'fazer'
+              p.porId[papel.instancia.id] = est
+              if (est.fase === 'fechamento' && est.subetapa === 'conversa_pos_problema') {
+                av = avaliarConversaPosProblema(papel.instancia, est, {
+                  entrada: entradaLimpa,
+                  assistida: opts.porSugestao,
+                  resultadoMotor: r.tarefa,
+                  itensReconhecidos,
+                  canal: opts.falado ? 'fala' : 'escrita',
+                  npcNome: ficha.nome,
+                })
+              } else {
+                av = avaliarTurnoFazer(papel.instancia, est, {
+                  entrada: entradaLimpa,
+                  itensReconhecidos,
+                  assistida: opts.porSugestao,
+                  resultadoMotor: r.tarefa,
+                  apontou: est.etapaFazer === 'pedido' && est.apontou,
+                  usouEscolhaVariacao: opts.escolhaVariacao,
+                  canal: opts.falado ? 'fala' : 'escrita',
+                  npcNome: ficha.nome,
+                })
+              }
+              est.atualizadaEm = Date.now()
+            })
+            if (av) concluirEtapaTarefa(papel.instancia, av, bloco, ensinosTurno, rp.fala)
+          } else {
+            const reenc = reencontroPendenteParaNpc(progAntes, ficha.cidade, ficha.id)
+            if (reenc && r.tarefa?.evento === 'reencontro_consumido') {
+              reencontroCumpridoNesta = true
+              d.tarefas.atualizar(p => { marcarReencontroCumprido(p, reenc.tarefaId, ficha.id, Date.now()) })
+              desenharTarefa()
+            }
+          }
+        } else {
+          desenharTarefa()
+        }
+      }
+      if (subpainel === 'ajuda') definirSubpainel('nenhum')
+      else atualizarChips()
+      const emPosProblema = Boolean(
+        d.tarefas && tarefaParaNpc(d.tarefas.instancias(), d.tarefas.progresso(), ficha.id)?.estado?.subetapa === 'conversa_pos_problema',
+      )
+      if (rp.acao === 'despedir' && !emPosProblema) status.textContent = 'a conversa terminou (pode continuar se quiser)'
     }
 
     /** Sugestões do morador que alguma ajuda pôs à vista neste turno (o servidor trata como apoio, não autonomia). */
@@ -851,7 +1306,16 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     // Modalidade real do turno: a frase que o 🎤 transcreveu foi falada; a digitada, escrita.
     let veioDaVoz = false
     /** Sugestões que o jogador tem à vista agora (chips de A1 ou 💡): copiá-las é apoio, nunca domínio. */
-    const mostradasAgora = (): Fala[] => (sugestoesVistasNoTurno ? sugestoes.slice(0, 3) : [])
+    const mostradasAgora = (): Fala[] => {
+      const papel = d.tarefas && tarefaParaNpc(d.tarefas.instancias(), d.tarefas.progresso(), ficha.id)
+      const estado = papel && papel.estado
+      const inst = papel && papel.instancia
+      const guiadas = estado?.oferecendoEscolha && inst
+        ? estado.etapaFazer === 'variacao' ? inst.variacao?.escolhasGuiadas ?? inst.variacao?.respostasValidas ?? []
+          : estado.fechamentoEtapa === 'conversa' ? inst.conversaPosProblema?.escolhasGuiadas ?? [] : []
+        : []
+      return unirSugestoes(sugestoesVistasNoTurno ? sugestoes.slice(0, 3) : [], [...guiadas, ...ensinoTarefaExposto])
+    }
     const unirSugestoes = (a: readonly Fala[], b: readonly Fala[]): Fala[] => [...a, ...b.filter(x => !a.some(y => y.orig === x.orig))]
     let ultimoPorSugestaoVoz = false
     /**
@@ -861,6 +1325,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const pedido = (entrada: string, falado = false, concl?: string | { turno?: string; ajudasDoTurno?: AjudasDoTurno }, mostradas: Fala[] = mostradasAgora()): PedidoTurnoVoz => {
       const info = typeof concl === 'string' ? { turno: concl } : concl
       const emModoVoz = Boolean(sessao?.ativa() || (!entrada && opcoes.voz))
+      const tarefa = payloadTarefaAtual()
       const pauta = pautaAtiva()
       return {
         turno: info?.turno ?? novoTurno(), cidade: ficha.cidade, npc: ficha.id, entrada, nivel: d.nivel(), hora: d.hora(), tJogo: d.tJogo(),
@@ -873,6 +1338,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         ...(pauta ? { pautaId: pauta.pautaId, beatAtual: pauta.beatAtual, beatResolvido: pauta.beatResolvido } : {}),
         // Modo texto com som ligado (fora da sessão de voz contínua): o servidor adianta o áudio das falas.
         ...(voz && !voz.mudo() && camadas.orig && !emModoVoz ? { voz: true } : {}),
+        ...(tarefa ? { tarefa } : {}),
       }
     }
 
@@ -948,6 +1414,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (b) { b.disabled = abrindo; if (abrindo) b.textContent = '… preparando conversa'; b.onclick = ligarVoz }
     }
     desenharBarra()
+    desenharTarefa()
 
     // ⏱️ Teste: tempos por turno, perfil de áudio, pausa de aprendiz, troca de morador e amostras de voz
     const guardarPref = () => gravar(CHAVE_VOZ, JSON.stringify({ perfil: perfilVoz, pausa: pausaVoz }))
@@ -1092,7 +1559,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       ev.preventDefault()
       ajudas.ideiaAutoral(fm.querySelector<HTMLInputElement>('input[name="autoral"]')?.value ?? '')
     })
-    async function enviar(texto: string, opts: { falado: boolean; sugestaoTocada?: Fala }) {
+    async function enviar(texto: string, opts: { falado: boolean; sugestaoTocada?: Fala; escolhaVariacao?: boolean }) {
       const t = texto.trim()
       if (!t) return
       const falado = opts.falado
@@ -1135,10 +1602,12 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       status.textContent = '…'
       historico.push({ quem: 'jogador', texto: t })
       try {
-        const x = await turnoCompleto(pedido(t, falado, concl, sugMostradas), acTela.signal, true)
+        const ped = pedido(t, falado, concl, sugMostradas)
+        if (ped.tarefa && opts.escolhaVariacao) ped.tarefa.usouEscolha = true
+        const x = await turnoCompleto(ped, acTela.signal, true)
         if (x && aberta && el === raiz) {
           if (acionarFallbackSeAula(x.resultado, x.falhaTransporte)) return
-          mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao })
+          mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao, escolhaVariacao: opts.escolhaVariacao })
         }
       } finally { ocupado = false }
     }
@@ -1238,7 +1707,9 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const c = caderno(conta.partida().registro, d.itens, lang, d.percurso)
     const n = c.porNivel
     const li = (x: string) => `<li>${x}</li>`
+    const blocoTarefas = d.tarefas ? renderCadernoTarefasHtml(d.tarefas.progresso(), d.tarefas.vocab?.(), lang) : ''
     return `<p>${n.visto} vistos · ${n.entendido} entendidos · ${n.recuperado} ditos sozinho · ${n.reutilizado} reutilizados com outra pessoa</p>
+      ${blocoTarefas}
       <h4>Percurso</h4><ul>${c.unidades.map(u => li(`${u.estado === 'feita' ? '✓' : u.estado === 'em curso' ? '✱' : u.estado === 'dispensada' ? '⤼' : '○'} ${esc(u.titulo)} <small>${u.nivel}</small>`)).join('')}</ul>
       ${c.erros.length ? `<h4>Meus erros (voltam até eu acertar)</h4><ul>${c.erros.map(e => li(`${esc(e.natural)} <small>${esc(e.pt)} · errei ${e.vezes}x, acertei ${e.acertos}x · ${esc(e.porque)}</small>`)).join('')}</ul>` : ''}
       ${c.lacunas.length ? `<h4>Ainda falta</h4><ul>${c.lacunas.map(l => li(`${esc(l.titulo)} <small>${esc(l.porque)}</small>`)).join('')}</ul>` : ''}

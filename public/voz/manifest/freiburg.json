@@ -23441,6 +23441,106 @@
       "voice_id": "Seca2SXp7hIZ3wdrjhWc",
       "city": "freiburg",
       "lang": "de"
+    },
+    {
+      "id": "nico-yomef6",
+      "file": "nico-yomef6.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich hätte gern zwei Brezeln und einen Nusszopf.",
+      "pt": "Eu gostaria de dois pretzels e uma trança de nozes."
+    },
+    {
+      "id": "nico-qosxod",
+      "file": "nico-qosxod.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zwei Brezeln, bitte.",
+      "pt": "Dois pretzels, por favor."
+    },
+    {
+      "id": "nico-1q6qj1d",
+      "file": "nico-1q6qj1d.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zwei, bitte.",
+      "pt": "Dois, por favor."
+    },
+    {
+      "id": "nico-gboz2y",
+      "file": "nico-gboz2y.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was kostet das?",
+      "pt": "Quanto custa isso?"
+    },
+    {
+      "id": "nico-175upzq",
+      "file": "nico-175upzq.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das stimmt nicht.",
+      "pt": "Isso não está certo."
+    },
+    {
+      "id": "nico-155ptez",
+      "file": "nico-155ptez.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Einen Nusszopf, bitte.",
+      "pt": "Uma trança de nozes, por favor."
+    },
+    {
+      "id": "nico-152p040",
+      "file": "nico-152p040.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist nicht richtig.",
+      "pt": "Isso não está certo."
+    },
+    {
+      "id": "nico-1m41sn2",
+      "file": "nico-1m41sn2.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wie viel kostet das?",
+      "pt": "Quanto custa isso?"
+    },
+    {
+      "id": "nico-1wkt89i",
+      "file": "nico-1wkt89i.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Entschuldigung, noch vierzig Cent, bitte.",
+      "pt": "Com licença, mais quarenta centavos, por favor."
+    },
+    {
+      "id": "nico-10eica2",
+      "file": "nico-10eica2.mp3",
+      "voice": "nico",
+      "scene": "tarefa:freiburg-padaria-troco-a1 mentor",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke schön!",
+      "pt": "Muito obrigado!"
     }
   ]
 }

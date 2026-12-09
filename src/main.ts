@@ -61,6 +61,7 @@ import { niveisPorItem } from './core/conversa/motor.ts'
 import { conversaLivreAutoral, conversaLivreDerivada, pautaAtivaParaCena, pautaConcluida, substituiCena, voltarParaArvoreDeAula } from './core/conversa/gatilho.ts'
 import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
 import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
+import { renderTarefasPracaHtml } from './ui/conversa-tarefa.ts'
 import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
 import { instanteDaEdicao } from './core/save-conta.ts'
 import { criarVozNpc } from './ui/voz-npc.ts'
@@ -70,7 +71,8 @@ import { langDisplayName } from './ui/direcao-texto.ts'
 import { evidenciaDeMissao, evidenciaDePalavra, evidenciasDeCena } from './core/conversa/fontes.ts'
 import { enredoDoMorador } from './core/conversa/enredo.ts'
 import { beatsDaPauta, cenaPendente, estadoBeatDaPauta, fecharCenaPelaConversa } from './core/conversa/cena.ts'
-import { aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarRecapitulacaoAula, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { aplicarConclusaoTarefa, aplicarErroDePratica, aplicarErros, aplicarEvidencias, aplicarRecapitulacaoAula, aplicarVenda, revisarHoje } from './core/conversa/ponte.ts'
+import { progressoTarefasVazio, reencontroPendenteParaNpc, tarefaParaNpc, tarefasDaCidade } from './core/conversa/tarefa-estado.ts'
 import { agoraJogo } from './core/tempo.ts'
 import { hasAudio, availableVoiceIds, isSpeaking, loadVoices, onAudioMute, playLine, setMuted, muted, stop as stopAudio, bindAudioLifecycle } from './audio.ts'
 import './audio-motivos.ts'
@@ -166,8 +168,8 @@ let cityId = cidadeDaUrl(params) ?? (() => {
   return !bot && c && world.cities[c] ? c : 'freiburg'
 })()
 let { content: city, map: cityMap } = world.cities[cityId]
-// Rota jogável direta (#678): ?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1 pula a tela inicial e abre a conversa.
-const rotaConversa = bot ? null : rotaConversaDaUrl(params, fichasDaCidade(city, FICHAS[cityId], CANONICAL_KNOWLEDGE.npcs))
+// Rota jogável direta (#678/#924): ?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1 ou ?cidade=strasbourg&tarefa=strasbourg-padaria-troco-a1.
+const rotaConversa = bot ? null : rotaConversaDaUrl(params, fichasDaCidade(city, FICHAS[cityId], CANONICAL_KNOWLEDGE.npcs), tarefasDaCidade(city))
 document.title = city.name
 
 const cityNames = Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content.name]))
@@ -630,6 +632,11 @@ function showCityBoard() {
     cityNames,
   })
   const el = document.querySelector('#missao') as HTMLElement
+  const tarefasPracaHtml = renderTarefasPracaHtml({
+    instancias: tarefasDaCidade(g.city),
+    progresso: g.state.tarefas,
+    nomeNpc: id => fichasCompletasDaCidade(g.city.id)?.[id]?.nome ?? g.city.speakers[id as keyof typeof g.city.speakers] ?? id,
+  })
   el.innerHTML = renderCityBoardHtml({
     game: g,
     filterMode: boardMode,
@@ -637,10 +644,24 @@ function showCityBoard() {
     highlightedChallengeIds: hiIds,
     visibleCount: boardVisibleCount,
     ordersHtml,
-    discoveriesHtml,
+    discoveriesHtml: `${tarefasPracaHtml}${discoveriesHtml}`,
   })
   el.hidden = false
   wireOrderButtons(el, g)
+  el.querySelectorAll<HTMLButtonElement>('[data-tarefa-praca-abrir]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.npc
+    el.hidden = true
+    if (npcId && conversa?.temFicha(npcId)) {
+      stopAudio()
+      conversaQuem = npcId
+      void conversa.abrir(npcId)
+    }
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-tarefa-praca-ir]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.tarefaPracaIr
+    el.hidden = true
+    if (npcId) focusStreetNpc(g, npcId)
+  })
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
   el.querySelectorAll<HTMLButtonElement>('[data-board-mode]').forEach(b => b.onclick = () => {
     boardMode = (b.dataset.boardMode as CityBoardFilterMode) || 'todos'
@@ -1015,6 +1036,7 @@ const novaConversa = (id: string) => {
   // Registro único de quem conversa: fichas autorais mais as derivadas pelo motor (o servidor monta as mesmas).
   const fichas = fichasCompletasDaCidade(id) ?? {}
   const langConversa = world.cities[id]?.content.lang ?? ''
+  const instanciasTarefas = tarefasDaCidade(world.cities[id]?.content)
   return Object.keys(fichas).length && conta ? criarConversaLivre({
     conta,
     fichas, percurso: PERCURSOS[langConversa], itens: curriculoDe(langConversa)?.itens ?? [],
@@ -1064,9 +1086,11 @@ const novaConversa = (id: string) => {
       // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
       // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
       // o passo pago da cena acontece sem cobrar nem entregar de novo.
-      const vendeu = aplicarVenda(g, r, ficha.nome)
+      const emTarefa = r.tarefa?.modo === 'execucao' || r.tarefa?.modo === 'fechamento'
+        || tarefaParaNpc(instanciasTarefas, g.state.tarefas ?? progressoTarefasVazio(), ficha.id)?.papel === 'obstaculo'
+      const vendeu = !emTarefa && aplicarVenda(g, r, ficha.nome)
       const aulaDoNpc = aulaAtiva && aulaAtiva.npc === ficha.id ? aulaAtiva : null
-      const podeFecharCena = turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
+      const podeFecharCena = !emTarefa && turno.entrada && (!r.repetido || vendeu) && (r.resposta.acao !== 'oferecer_item' || vendeu)
         && (!aulaDoNpc || !aulaDoNpc.beatResolvido)
       const cena = podeFecharCena
         ? fecharCenaPelaConversa(g, ficha.id, {
@@ -1103,6 +1127,44 @@ const novaConversa = (id: string) => {
     pararAudio: () => stopAudio(),
     voz: vozNpc ?? undefined,
     medir: params.get('medir') === '1',
+    ...(instanciasTarefas.length ? {
+      tarefas: {
+        instancias: () => instanciasTarefas,
+        progresso: () => ref.current?.state.tarefas ?? saved.tarefas ?? progressoTarefasVazio(),
+        atualizar: fn => {
+          const g = ref.current
+          if (!g) return
+          g.state.tarefas ??= progressoTarefasVazio()
+          fn(g.state.tarefas)
+          g.state.memoryRevision++
+          saveState(g)
+        },
+        concluir: c => {
+          const g = ref.current
+          if (!g) return { aplicada: false, eventos: [], evidenciasRegistradas: 0, termosSalvos: [], autonoma: false }
+          const missoesAntes = g.state.tarefas?.missoesConcluidas ?? 0
+          if (!g.state.tarefas?.porId[c.tarefaId]?.premioAplicado) fecharCenaPelaConversa(g, c.npcObstaculo, {
+            texto: c.fechamento.voceDisse,
+            entrada: c.canal ?? 'escrita',
+            objetivosResolvidos: c.can,
+            assistida: c.assistida,
+          })
+          const res = aplicarConclusaoTarefa(g, c, Date.now(), { contarMissao: (g.state.tarefas?.missoesConcluidas ?? 0) === missoesAntes })
+          saveState(g)
+          return res
+        },
+        temAudio: (npcId, orig) => hasAudio({ who: npcId, de: orig }),
+        tocarAudio: (npcId, orig, pt = '') => playLine({ who: npcId, de: orig, pt }),
+        abrirNpc: alvo => {
+          const conv = conversaDe(id)
+          if (conv?.temFicha(alvo)) {
+            conversaQuem = alvo
+            void conv.abrir(alvo)
+          }
+        },
+        vocab: () => ref.current?.state.vocab ?? saved.vocab,
+      },
+    } : {}),
     // 💬 Perguntar sobre a cidade: só em cidade que já tem base canônica (as outras ganham sozinhas quando tiverem)
     conhecimento: npc => {
       const g = ref.current
@@ -1753,7 +1815,14 @@ function frame(now: number) {
     const emCena = g.state.phase === 'dialogo' ? g.state.talking : null
     const abriuAgora = emCena !== cenaAnterior
     cenaAnterior = emCena
-    if (conversa && emCena && conversa.temFicha(emCena) && (abriuAgora || !conversa.derivada(emCena)) && substituiCena(g, emCena, conversa.derivada(emCena)) && !conversa.aberta()) {
+    const tarefaAtivaNoNpc = Boolean(emCena && g.state.tarefas && (
+      reencontroPendenteParaNpc(g.state.tarefas, g.city.id, emCena)
+      || (() => {
+        const tp = tarefaParaNpc(tarefasDaCidade(g.city), g.state.tarefas, emCena)
+        return Boolean(tp?.estado && (tp.estado.fase === 'mentor' || tp.estado.fase === 'fazer'))
+      })()
+    ))
+    if (conversa && emCena && conversa.temFicha(emCena) && (abriuAgora || !conversa.derivada(emCena)) && (substituiCena(g, emCena, conversa.derivada(emCena)) || tarefaAtivaNoNpc) && !conversa.aberta()) {
       const quem = emCena
       const noAbertura = g.state.node
       const pauta = !conversa.derivada(quem) ? pautaAtivaParaCena(g, quem, noAbertura) : null

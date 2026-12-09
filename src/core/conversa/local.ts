@@ -2,6 +2,19 @@
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
 import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel, temTomPinyin } from './escrita.ts'
+import {
+  avaliarTurnoTarefa,
+  falaDeItem,
+  progressoTarefasVazio,
+  reencontroAtivoParaNpc,
+  selecionarAparteTarefa,
+  temPalavraErrado,
+  type AvaliacaoTurnoTarefa,
+  type InstanciaTarefa,
+  type ProgressoTarefas,
+  type ReencontroAgendado,
+  type ReencontroTarefa,
+} from './tarefa.ts'
 import type { Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
@@ -11,14 +24,307 @@ function base(over: Partial<RespostaNpc>): RespostaNpc {
   return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', resolveu: [], ...over }
 }
 
+export interface EntradaTarefaLocal {
+  modo: 'execucao' | 'fechamento' | 'reencontro'
+  instancia: InstanciaTarefa
+  progresso?: ProgressoTarefas
+  /** True quando o jogador apenas abriu a conversa (sem fala enviada). */
+  abrir?: boolean
+  /** Gesto de apontar usado na rota mínima. */
+  apontou?: boolean
+  /** O jogador selecionou uma escolha guiada. */
+  usouEscolha?: boolean
+  /** O jogador recorreu a ajuda antes deste turno. */
+  usouAjuda?: boolean
+  /** O jogador encerrou sem notar o troco errado. */
+  semNotar?: boolean
+  /** Encerramento voluntário da conversa depois do problema no fechamento. */
+  encerrarFechamento?: boolean
+  /** Sugestões efetivamente abertas pelo jogador antes de escrever. */
+  sugestoesMostradas?: readonly Fala[]
+  /** Reencontro ativo (Fase 5), quando já resolvido. */
+  reencontro?: ReencontroAgendado | ReencontroTarefa | null
+  /** Avaliação da Fase 3/4 já computada pelo chamador (`turno.ts`), evitando recomputar. */
+  avaliacao?: AvaliacaoTurnoTarefa
+}
+
 export interface EntradaLocal {
   ficha: Ficha; memoria: MemoriaNpc; entrada: string; turno: number; sugestoes: Fala[]; itens: readonly ItemCurriculo[]
   /** Pergunta na medida do perfil do idioma (adaptacao.ts): a mesma regra do contexto do modelo. */
   pergunta?: { fala: Fala; simples: Fala }
+  /** Missão-tarefa comunicativa orientada a dados (Fase 3 execução ou Fase 5 reencontro). */
+  tarefa?: EntradaTarefaLocal
+}
+
+function sugestoesTarefa(inst: InstanciaTarefa, etapa: 'pedido' | 'troco' | 'variacao' | 'pos_problema', fallback: Fala[]): Fala[] {
+  if (etapa === 'pedido') {
+    return [inst.rotas.completa.fala, inst.rotas.curta.fala, inst.rotas.minima.fala]
+  }
+  const out: Fala[] = []
+  const vistas = new Set<string>()
+  const add = (fala: Fala) => {
+    const k = normalizar(inst.lang, fala.orig)
+    if (!k || vistas.has(k)) return
+    vistas.add(k)
+    out.push({ orig: fala.orig, rom: fala.rom, pt: fala.pt })
+  }
+  if (etapa === 'variacao') {
+    for (const item of inst.variacao?.aceita ?? []) add(falaDeItem(item))
+    return (out.length ? out : fallback).slice(0, 3)
+  }
+  if (etapa === 'pos_problema') {
+    for (const item of inst.conversaPosProblema?.expressoesEsperadas ?? []) add(falaDeItem(item))
+    return (out.length ? out : fallback).slice(0, 3)
+  }
+  for (const e of inst.expressoes) if (e.papel === 'troco') add(e)
+  for (const a of inst.alternativasValidas) if (a.intencao === 'troco') add(a)
+  for (const e of inst.expressoes) if (e.papel === 'preco') add(e)
+  return (out.length ? out : fallback).slice(0, 3)
+}
+
+/** Resposta local orientada a dados para qualquer `InstanciaTarefa` (zero hardcoding de cidade ou NPC). */
+function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNpc | null {
+  const inst = t.instancia
+  const L = e.ficha.local
+  const fallbackSug = e.sugestoes.slice(0, 3)
+
+  if (t.modo === 'reencontro') {
+    const re = t.reencontro
+      ?? (t.progresso ? reencontroAtivoParaNpc(t.progresso, e.ficha.id, { tarefaId: inst.id }) : null)
+      ?? inst.reencontro.find(r => r.npc === e.ficha.id)
+      ?? null
+    if (!re) return null
+    const sugRe = sugestoesTarefa(inst, 'troco', fallbackSug)
+    const ensinoRe = selecionarAparteTarefa(inst, 'reencontro')
+    const entradaLimpa = e.entrada.trim()
+    if (t.abrir || !entradaLimpa) {
+      const saud = sorteio(e.memoria.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)
+      return base({
+        fala: saud && !temPalavraErrado(saud) ? [saud, re.fala] : [re.fala],
+        ensino: ensinoRe,
+        sentido: 'reencontro de tarefa',
+        assunto: inst.titulo,
+        sugestoes: sugRe,
+      })
+    }
+    if (/^(?:[?.]+|hmm+|uh+|eh+|não entendi|nao entendi|ajuda|socorro)$/i.test(entradaLimpa)) {
+      return base({
+        fala: [re.fala],
+        entendeu: false,
+        ensino: ensinoRe,
+        sentido: 'repetiu reencontro sem dizer errado',
+        assunto: inst.titulo,
+        sugestoes: sugRe,
+      })
+    }
+    const resposta = re.respostaLocal ?? sorteio(L.outro, e.turno)
+    return base({
+      fala: [resposta && !temPalavraErrado(resposta) ? resposta : re.fala],
+      ensino: ensinoRe,
+      sentido: 'respondeu ao reencontro',
+      assunto: inst.titulo,
+      sugestoes: sugRe,
+    })
+  }
+
+  const sugPedido = sugestoesTarefa(inst, 'pedido', fallbackSug)
+  const sugTroco = sugestoesTarefa(inst, 'troco', fallbackSug)
+  const sugVariacao = sugestoesTarefa(inst, 'variacao', fallbackSug)
+  const sugPos = sugestoesTarefa(inst, 'pos_problema', fallbackSug)
+  const estadoAtual = t.progresso?.tarefas[inst.id]
+  const emFechamentoConversa = t.modo === 'fechamento'
+    || (estadoAtual?.fase === 'fechamento' && estadoAtual?.fechamentoEtapa === 'conversa')
+
+  if (t.abrir) {
+    if (emFechamentoConversa && inst.conversaPosProblema) {
+      return base({
+        fala: [inst.conversaPosProblema.fala],
+        ensino: selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: 'conversa pós-problema no fechamento',
+        assunto: inst.conversaPosProblema.assunto,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    if ((estadoAtual?.execucao.emVariacao || estadoAtual?.execucao.etapa === 'variacao') && inst.variacao) {
+      return base({
+        fala: [inst.variacao.fala],
+        ensino: selecionarAparteTarefa(inst, 'variacao'),
+        sentido: `variação da tarefa (${inst.variacao.elemento})`,
+        assunto: inst.titulo,
+        sugestoes: sugVariacao,
+        acao: 'nenhuma',
+      })
+    }
+    if (estadoAtual?.execucao.etapa === 'troco') {
+      return base({
+        fala: [inst.falasObstaculo.entregaTrocoErrado], ensino: selecionarAparteTarefa(inst, 'troco'),
+        sentido: 'conferência do troco', assunto: inst.titulo, sugestoes: sugTroco,
+      })
+    }
+    return base({
+      fala: [inst.falasObstaculo.abertura.orig ? inst.falasObstaculo.abertura : sorteio(L.saudacao, e.turno)],
+      ensino: selecionarAparteTarefa(inst, 'pedido'),
+      sentido: 'abertura da tarefa',
+      assunto: inst.titulo,
+      sugestoes: sugPedido,
+    })
+  }
+  const av = t.avaliacao ?? avaliarTurnoTarefa(t.progresso ?? progressoTarefasVazio(), inst, {
+    entrada: e.entrada,
+    apontou: t.apontou,
+    usouEscolha: t.usouEscolha,
+    usouAjuda: t.usouAjuda,
+    aceitarTroco: t.semNotar,
+    encerrarFechamento: t.encerrarFechamento,
+    sugestoesMostradas: t.sugestoesMostradas,
+    itens: e.itens,
+  })
+  if (av.evento === 'variacao_iniciada') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'variacao'),
+      sentido: `iniciou variação (${inst.variacao?.elemento ?? 'mudança'})`,
+      assunto: inst.titulo,
+      sugestoes: sugVariacao,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'variacao_concluida') {
+    if (av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa') {
+      return base({
+        fala: inst.variacao?.respostaLocal ? [inst.variacao.respostaLocal, av.falaNpc] : [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: 'concluiu variação e iniciou conversa pós-problema',
+        assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    if (av.estado.execucao.etapa === 'troco') {
+      return base({
+        fala: [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'troco'),
+        sentido: 'concluiu variação e seguiu para conferência',
+        assunto: inst.titulo,
+        sugestoes: sugTroco,
+        acao: 'nenhuma',
+      })
+    }
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'variacao'),
+      sentido: `concluiu variação (${av.qualidade ?? 'comAjuda'})`,
+      assunto: inst.titulo,
+      sugestoes: fallbackSug,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'pos_problema_continuacao') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+      sentido: 'continuou conversa depois do problema',
+      assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+      sugestoes: sugPos,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'fechamento_concluido') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+      sentido: 'recapitulação no personagem e fechamento concluído',
+      assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+      sugestoes: fallbackSug,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'pedido_aceito') {
+    if (av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa') {
+      return base({
+        fala: [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: `pediu (${av.rotaDetectada ?? 'curta'}) e seguiu para conversa pós-problema`,
+        assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'pedido'),
+      sentido: `pediu (${av.rotaDetectada ?? 'curta'})`,
+      assunto: inst.titulo,
+      sugestoes: av.concluiu ? fallbackSug : sugTroco,
+    })
+  }
+  if (av.evento === 'preco_respondido') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: selecionarAparteTarefa(inst, av.estado.execucao.pedidoFeito ? 'troco' : 'pedido'),
+      sentido: 'perguntou o preço',
+      assunto: inst.titulo,
+      sugestoes: av.estado.execucao.pedidoFeito ? sugTroco : sugPedido,
+    })
+  }
+  if (av.evento === 'sem_notar') {
+    return base({
+      fala: [av.falaNpc], ensino: av.aparte ?? [],
+      sentido: 'aceitou o troco sem conferir', assunto: inst.titulo,
+      sugestoes: av.concluiu ? fallbackSug : sugPos,
+    })
+  }
+  if (av.evento === 'troco_corrigido') {
+    if (av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa') {
+      return base({
+        fala: av.premio?.fala ? [av.premio.fala, av.falaNpc] : [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: `conferiu o troco (${av.qualidade ?? 'comAjuda'}) e iniciou conversa pós-problema`,
+        assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'troco'),
+      sentido: `conferiu o troco (${av.qualidade ?? 'comAjuda'})`,
+      assunto: inst.titulo,
+      sugestoes: fallbackSug,
+    })
+  }
+  if (av.evento === 'ja_concluida') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+      sentido: `tarefa concluída (${av.qualidade ?? 'comAjuda'})`,
+      assunto: inst.titulo,
+      sugestoes: fallbackSug,
+    })
+  }
+  const emPos = av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa'
+  const emVar = Boolean(av.estado.execucao.emVariacao || av.estado.execucao.etapa === 'variacao')
+  const etapaAtual = emPos ? 'fechamento' : emVar ? 'variacao' : av.estado.execucao.pedidoFeito ? 'troco' : 'pedido'
+  const sugFallbackEtapa = emPos ? sugPos : emVar ? sugVariacao : av.estado.execucao.pedidoFeito ? sugTroco : sugPedido
+  const escolhas = av.escolhas.length ? av.escolhas.map(x => x.fala).slice(0, 3) : sugFallbackEtapa
+  return base({
+    fala: [av.falaNpc],
+    entendeu: false,
+    ensino: av.aparte ?? selecionarAparteTarefa(inst, etapaAtual),
+    sentido: 'hesitou; reformulou e ofereceu escolha',
+    assunto: emPos ? (inst.conversaPosProblema?.assunto ?? inst.titulo) : inst.titulo,
+    sugestoes: escolhas,
+    acao: 'nenhuma',
+  })
 }
 
 /** Resposta sem modelo. `sugestoes` vem da unidade em foco (itens do currículo). */
 export function respostaLocal(e: EntradaLocal): RespostaNpc {
+  if (e.tarefa) {
+    const respTarefa = respostaLocalTarefa(e, e.tarefa)
+    if (respTarefa) return respTarefa
+  }
   const { ficha: f, memoria: m } = e
   const lang = f.lang
   const crua = e.entrada.toLowerCase()

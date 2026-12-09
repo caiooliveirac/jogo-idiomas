@@ -1,0 +1,31 @@
+Evidências de verificação — Issue #943 (r2t6 da #844)
+Branch: agente/943-expor-variacao-conversa-de-fechamento-e
+Data: 2026-12-09
+
+1. Testes direcionados (Vitest, sem navegador)
+Comando: npx vitest run src/ui/conversa-tarefa.test.ts src/core/conversa/tarefa.test.ts src/core/freiburg-tarefas.test.ts src/ui/conversa-livre.test.ts
+Resultado: 4/4 arquivos verdes, 57/57 testes passando (0 console.error, 0 console.warn).
+- src/ui/conversa-tarefa.test.ts: 10 passed (fluxo 5 fases #924 + 4 suítes #943: variação em fazer autônoma vs ajuda guiada, conversa pós-problema sem encerrar cedo por resposta e por botão explícito, aparte do professor Canal 2 sem truncamento + sanitizarTarefaTurno via HTTP real em server/app.ts, regressão Freiburg e Strasbourg incluindo URLs diretas ?cidade=freiburg&tarefa=freiburg-padaria-troco-a1 e ?cidade=strasbourg&tarefa=strasbourg-padaria-troco-a1)
+- src/core/conversa/tarefa.test.ts: 18 passed
+- src/core/freiburg-tarefas.test.ts: 4 passed
+- src/ui/conversa-livre.test.ts: 25 passed
+
+2. Verificação completa (npm run check)
+Comando: npm run check
+Resultado: PASS (código 0)
+- tsc -p .: 0 erros
+- vitest run: Test Files 296 passed (296) | Tests 5056 passed | 1 expected fail | 1 skipped (5058)
+- scripts/validar-entrega.mjs:
+  Tarefas comunicativas validadas: 2 (2 cidade(s); variação: 0, pós-problema: 0)
+  === VALIDAÇÃO DE ENTREGA: PASS ===
+
+3. Build de produção (npm run build)
+Comando: npm run build
+Resultado: PASS (código 0)
+- Cliente (Vite): built in 1.62s
+- Servidor SSR (Vite): built in 547ms
+
+4. Verificações estáticas de UX e fronteiras
+- Campo de entrada único (form.cl-form): 0 inputs/textareas dentro dos cartões .cl-tarefa.
+- Alvos de toque: todos os botões interativos dos cartões usam classe .alvo-toque (>= 44px) e tipografia >= 14px (--fs-leitura).
+- Dados de cidades preservados: nenhuma alteração em src/content/freiburg-tarefas.ts ou src/content/strasbourg-tarefas.ts.

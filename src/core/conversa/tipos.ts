@@ -1,7 +1,22 @@
+import type { EstadoTarefaSalvo } from './tarefa-estado.ts'
 // Conversa livre com moradores (07/12, pedido do Caio): tipos compartilhados por jogo, servidor e testes.
 // O modelo escreve as falas; o motor (motor.ts) decide evidência, itens, memória e avanço de percurso.
 import type { EvidenciaCurriculo, ItemCurriculo } from '../curriculo.ts'
 import type { Level } from '../types.ts'
+import type {
+  AvaliacaoTurnoTarefa,
+  EtapaFazerTarefa,
+  FaseTarefa,
+  FechamentoEtapaTarefa,
+  InstanciaTarefa,
+  OpcaoEscolhaTarefa,
+  PremioQualidade,
+  PremioTarefa,
+  ProgressoTarefas,
+  ReencontroAgendado,
+  ResumoFechamento,
+  RotaTipo,
+} from './tarefa.ts'
 
 /** Uma fala em três camadas; a interface deixa ocultar cada uma. */
 export interface Fala { orig: string; rom: string; pt: string }
@@ -19,6 +34,8 @@ export interface Ficha {
   quem: string
   personalidade: string
   jeitoDeFalar: string
+  /** Como este morador ensina no aparte do professor: estilo, recurso favorito, tom (opcional, compatível com #819). */
+  jeitoDeEnsinar?: string
   cadencia: Cadencia
   humor: string
   gostos: string[]
@@ -82,6 +99,8 @@ export interface Unidade {
   retorno: string[]
   /** Morador que abre a unidade. */
   npc: string
+  /** Id da missão-tarefa comunicativa vinculada a esta unidade (opcional). */
+  tarefaId?: string
   fontes: { fonte: string; secao: string }[]
 }
 
@@ -154,6 +173,22 @@ export interface MemoriaNpc {
   ultimoTurno: number
 }
 
+/** Hook opcional (T-20 / #819): pauta didática de uma conversa (função comunicativa, vocabulário, gramática e variações). Sem efeito quando ausente. */
+export interface Pauta {
+  /** Identificador opcional da pauta (compatível com `PautaAula`). */
+  id?: string
+  /** Título opcional da pauta. */
+  titulo?: string
+  /** Função comunicativa trabalhada (ex.: "descrever objeto perdido", "pedir uma bebida"). */
+  funcao: string
+  /** Palavras-chave previstas para a situação. */
+  palavras?: string[]
+  /** Pontos gramaticais ou padrões previstos. */
+  gramatica?: string[]
+  /** Variações naturais da mesma intenção. */
+  variacoes?: string[]
+}
+
 /** Contexto dinâmico curto que vai depois da ficha em cache. */
 export interface Contexto {
   hora: number
@@ -179,12 +214,64 @@ export interface Contexto {
   interrupcaoAnterior?: string
   /** Enredo com este jogador, como fato do jogo (capítulos vividos, fios abertos): o modelo cita, não inventa. */
   enredo?: string
-  /** Pauta ativa da cena-aula (T-20 / #846). Ausente em conversas comuns. */
-  pauta?: string | { id?: string; funcao?: string; titulo?: string }
-  /** Fase atual da cena-aula (1..5 ou rótulo). Ausente em conversas comuns. */
+  /** Pauta didática opcional para a conversa (compatível com #819 e cena-aula T-20 / #846). */
+  pauta?: Pauta | string | { id?: string; funcao?: string; titulo?: string }
+  /** Fase atual da cena-aula ou conversa guiada (1..5 ou rótulo; ausente em conversas comuns). */
   fase?: FaseAula
-  /** Estado detalhado da cena-aula no contexto, quando o motor de aula (t1) o preencher. */
+  /** Estado detalhado da cena-aula no contexto, quando preenchido. */
   aula?: EstadoAula
+  /** Missão-tarefa comunicativa ativa neste turno (execução do obstáculo, fechamento ou reencontro agendado). */
+  tarefa?: ContextoTarefa | PedidoTarefaTurno
+}
+
+/** Orientação opcional do Canal 2 (aparte do professor, compatível com `RespostaNpc.ensino` da #819, sem teto de palavras). */
+export interface AparteContextoTarefa {
+  /** Idioma da nota didática: português claro no A1; idioma-alvo simples no A2/B1. */
+  idiomaNota: 'pt' | 'alvo'
+  /** Estilo próprio do morador ao ensinar (`Ficha.jeitoDeEnsinar`), quando declarado. */
+  jeitoDeEnsinar?: string
+  /** Foco didático desta etapa da tarefa. */
+  foco?: string
+  /** Itens de referência do aparte da tarefa (até 3, sem teto de palavras). */
+  itens?: (Fala & { nota: string })[]
+}
+
+/** Bloco de contexto dinâmico de missão-tarefa comunicativa enviado ao prompt curto. */
+export interface ContextoTarefa {
+  id: string
+  modo: 'execucao' | 'fechamento' | 'reencontro'
+  titulo: string
+  nivel: Level
+  objetivoObservavel: string
+  obstaculo?: string
+  etapa?: EtapaFazerTarefa
+  fechamentoEtapa?: FechamentoEtapaTarefa
+  oferecerEscolha?: boolean
+  expressoes?: string[]
+  /** Variação ativa dentro de `fazer`, quando `etapa === 'variacao'`. */
+  variacao?: {
+    elemento: string
+    situacao: string
+    fala: Fala
+    aceita: string[]
+  }
+  /** Conversa depois do problema ativa no `fechamento` (não encerra cedo; recapitulação no personagem). */
+  conversaPosProblema?: {
+    assunto: string
+    fala: Fala
+    expressoesEsperadas: string[]
+    respostaEncerramento: Fala
+    turnosFeitos: number
+    minimoTurnos: number
+  }
+  /** Ponto de encaixe do Canal 2 (aparte do professor) compatível com a #819. */
+  aparte?: AparteContextoTarefa
+  reencontro?: {
+    id: string
+    situacao: string
+    fala: Fala
+    expressoes: string[]
+  }
 }
 
 /** Só fatos do idioma (forma, apoio, canal, há quantos dias): nunca o que o jogador contou a outro morador. */
@@ -244,7 +331,7 @@ export interface RespostaNpc {
   entendeu: boolean
   /** Forma natural do que o jogador tentou dizer, quando havia erro compreensível. */
   reformulacao: Fala[]
-  /** Uma novidade ensinada de propósito, quando houve oportunidade. */
+  /** Aparte do professor (Canal 2, sem teto de palavras, compatível com #819): até 3 itens com variações, explicação de regra/trocas ou nota cultural. */
   ensino: (Fala & { nota: string })[]
   /** Avaliação explícita do que o jogador escreveu: erro, forma natural e porquê (vira item de revisão). */
   correcao: Correcao[]
@@ -320,12 +407,71 @@ export interface PedidoTurno {
   assuntos?: string[]
   /** O aparelho vai tocar a voz do morador (som ligado): o servidor adianta o áudio das falas. */
   voz?: boolean
+  /** Contexto de missão-tarefa comunicativa (Fase 3 execução ou Fase 5 reencontro). */
+  tarefa?: PedidoTarefaTurno
   /** Id da pauta da cena-aula ativa (opcional; ausente = conversa livre comum). */
   pautaId?: string
   /** Nó/beat atual da árvore roteirizada que ancora a cena-aula. */
   beatAtual?: string
   /** true quando os beats da árvore desta cena-aula já foram resolvidos pelo jogo. */
   beatResolvido?: boolean
+}
+
+export interface PedidoTarefaTurno {
+  id: string
+  /** Modo da avaliação no motor (`execucao`, `fechamento` ou `reencontro`); quando omitido, deriva de `fase`. */
+  modo?: 'execucao' | 'fechamento' | 'reencontro'
+  /** Fase atual enviada pela UI/API (`gancho`, `mentor`, `fazer`, `fechamento`, `reencontro`). */
+  fase?: Exclude<FaseTarefa, 'concluida'>
+  /** Subetapa ativa enviada pela UI (`variacao` em `fazer` ou `conversa_pos_problema` em `fechamento`). */
+  subetapa?: 'variacao' | 'conversa_pos_problema'
+  papel?: 'gancho' | 'mentor' | 'obstaculo' | 'reencontro'
+  rota?: RotaTipo
+  etapaFazer?: EtapaFazerTarefa
+  fechamentoEtapa?: FechamentoEtapaTarefa
+  /** Instância da tarefa (opcional quando passada via `deps.tarefas`). */
+  instancia?: InstanciaTarefa
+  /** Estado/progresso das tarefas para avaliação determinística no turno. */
+  progresso?: ProgressoTarefas
+  /** Estado compacto do save; instância e falas vêm do catálogo confiável. */
+  estado?: EstadoTarefaSalvo
+  /** Gesto de apontar usado na rota mínima. */
+  apontou?: boolean
+  /** O jogador selecionou uma escolha guiada. */
+  usouEscolha?: boolean
+  /** O jogador optou por encerrar sem notar o troco errado. */
+  semNotar?: boolean
+  /** Encerramento voluntário da conversa depois do problema no fechamento (ninguém trava). */
+  encerrarFechamento?: boolean
+  objetivo?: string
+  expressoes?: string[]
+  variacao?: {
+    elemento?: string
+    tipo?: 'cor' | 'quantidade' | 'horario' | 'item' | 'outro'
+    situacao?: string
+    descricaoPt?: string
+    fala?: Fala
+    aceita?: string[]
+  }
+  conversaPosProblema?: {
+    assunto?: string
+    situacaoPt?: string
+    fala?: Fala
+    abertura?: Fala
+    expressoesEsperadas?: string[]
+    expressoesAlvo?: string[]
+    minimoTurnos?: number
+  }
+  /** Id explícito do reencontro agendado, quando `modo === 'reencontro'`. */
+  reencontroId?: string
+  /** Contexto leve de reencontro enviado pela UI/servidor (`TarefaTurno`). */
+  reencontro?: {
+    tarefaId: string
+    npc: string
+    situacao?: string
+    expressao?: string
+    fala?: Fala
+  }
 }
 
 /** Confirmação de escuta real em modo voz: só balões reproduzidos sem corte geram evidência `canal: 'escuta'`. */
@@ -354,8 +500,31 @@ export interface ResultadoTurno {
   erros: { novos: ErroRegistrado[]; acertou: ErroRegistrado[] }
   /** O turno já tinha sido salvo (tentativa repetida). */
   repetido: boolean
+  /** Resultado autoritativo da missão-tarefa comunicativa neste turno, quando ativa. */
+  tarefa?: ResultadoTarefaTurno
   /** Estado da cena-aula neste turno (presente somente em cena-aula com pauta). */
   aula?: EstadoAula
+}
+
+export interface ResultadoTarefaTurno {
+  id: string
+  modo: 'execucao' | 'fechamento' | 'reencontro'
+  fase: FaseTarefa
+  etapa?: EtapaFazerTarefa
+  fechamentoEtapa?: FechamentoEtapaTarefa
+  evento?: AvaliacaoTurnoTarefa['evento'] | 'reencontro_disparado' | 'reencontro_consumido' | 'sem_notar'
+  rotaDetectada?: RotaTipo
+  concluiu?: boolean
+  qualidade?: PremioQualidade
+  premio?: PremioTarefa
+  fechamento?: ResumoFechamento
+  /** Aparte do professor entregue neste turno (Canal 2, compatível com `RespostaNpc.ensino` da #819). */
+  aparte?: (Fala & { nota: string })[]
+  assistido: boolean
+  escolhas?: OpcaoEscolhaTarefa[]
+  falaNpc?: Fala
+  reencontro?: ReencontroAgendado | null
+  progresso?: ProgressoTarefas
 }
 
 export type RespostaServidor = { ok: true; resultado: ResultadoTurno } | { ok: false; erro: string }
