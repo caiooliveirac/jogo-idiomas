@@ -65,8 +65,8 @@ function cenas(n: Level): Dialog {
         de: por('请他给我打电话。', '请他给我打电话，谢谢。', '他不在吗？那请他给我打电话，谢谢。'),
         pt: por('«Qǐng tā gěi wǒ dǎ diànhuà.» Peça para ele me ligar.', 'Peça para ele me ligar, obrigado.', 'Ele não está? Então peça para ele me ligar, obrigado.'), ok: true,
         producoes: por(
-          ['请他给我打电话。', '请他给我打电话，谢谢。', '喂，请他给我打电话。'],
-          ['请他给我打电话。', '请他给我打电话，谢谢。', '喂，请他给我打电话，谢谢。'],
+          ['请他给我打电话，谢谢。', '喂，请他给我打电话。', '你好，请他给我打电话。'],
+          ['请他给我打电话。', '喂，请他给我打电话。', '喂，请他给我打电话，谢谢。'],
           ['请他给我打电话。', '喂，请他给我打电话。', '那请他给我打电话。'],
         ),
         set: ['jiaren:recado'], reward: { xp: 10, friend: 'Sū Jìng', stat: { cultura: 1 } }, rewardOnce: 'jiaren:recado:xp', effect: 'fechar',
@@ -138,9 +138,9 @@ function cenas(n: Level): Dialog {
         de: por('你家有几口人？', '你家有几口人？都有谁？', '你家有几口人？爸爸妈妈都在西安吗？'),
         pt: por('«Nǐ jiā yǒu jǐ kǒu rén?» Quantas pessoas tem sua família?', 'Quantas pessoas tem sua família? Quem são?', 'Quantas pessoas tem sua família? Seu pai e sua mãe estão em Xi\'an?'), ok: true,
         producoes: por(
-          ['你家有几口人？', '你家有几口人？都有谁？', '方丽，你家有几口人？'],
-          ['你家有几口人？', '你家有几口人？都有谁？', '方丽，你家有几口人？爸爸妈妈呢？'],
-          ['你家有几口人？', '方丽，你家有几口人？', '你家有几口人？爸爸妈妈都在西安吗？'],
+          ['你家有几口人？都有谁？', '方丽，你家有几口人？', '请问，你家有几口人？'],
+          ['你家有几口人？', '方丽，你家有几口人？', '方丽，你家有几口人？爸爸妈妈呢？'],
+          ['你家有几口人？', '方丽，你家有几口人？', '你家有几口人？都有谁？'],
         ),
         set: ['jiaren:fangli'], reward: { xp: 10, friend: 'Fāng Lì', stat: { cultura: 1 } }, rewardOnce: 'jiaren:fangli:xp', effect: 'fechar',
         reply: [diz('fangli', {
@@ -208,7 +208,7 @@ function cenas(n: Level): Dialog {
         de: por('这是老白的快递。', '这是老白的快递，他妈妈给的。', '这是老白的快递，他妈妈给的，麻烦你送过去。'),
         pt: por('«Zhè shì Lǎo Bái de kuàidì.» Esta é a encomenda do Lǎo Bái.', 'Esta é a encomenda do Lǎo Bái; a mãe dele mandou.', 'Esta é a encomenda do Lǎo Bái, que a mãe dele mandou; por favor, leve.'), ok: true,
         producoes: por(
-          ['这是老白的快递。', '老白的快递，他妈妈给的。', '这是老白的快递，麻烦你送过去。'],
+          ['老白的快递，他妈妈给的。', '这是老白的快递，麻烦你送过去。', '这是老白的快递，谢谢！'],
           ['这是老白的快递。', '老白的快递，他妈妈给的。', '这是老白的快递，他妈妈给的，麻烦你送。'],
           ['这是老白的快递。', '老白的快递，他妈妈给的。', '这是老白的快递，麻烦你送过去，谢谢。'],
         ),

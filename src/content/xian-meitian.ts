@@ -64,8 +64,8 @@ function cenas(n: Level): Dialog {
         de: por('我七点起床。', '我每天七点起床。', '我七点起床，每天坐地铁来打鼓！'),
         pt: por('«Wǒ qī diǎn qǐchuáng.» Eu levanto às sete.', 'Eu levanto às sete todo dia.', 'Eu levanto às sete e venho de metrô todo dia tocar tambor!'), ok: true,
         producoes: por(
-          ['我七点起床。', '我每天七点起床。', '我七点起床，坐地铁来打鼓。'],
-          ['我七点起床。', '我每天七点起床。', '我早上七点起床，坐地铁来。'],
+          ['我每天七点起床。', '我早上七点起床。', '我七点起床，坐地铁来打鼓。'],
+          ['我七点起床。', '我早上七点起床。', '我早上七点起床，坐地铁来。'],
           ['我七点起床。', '我每天七点起床，坐地铁来打鼓。', '我早上七点起床。'],
         ),
         set: ['meitian:aqiang'], reward: { xp: 10, friend: 'Ā Qiáng', stat: { cultura: 1 } }, rewardOnce: 'meitian:aqiang:xp', effect: 'fechar',
@@ -152,9 +152,9 @@ function cenas(n: Level): Dialog {
         de: por('现在几点？', '现在几点？我要去药店。', '现在几点？我得去大皮院买药。'),
         pt: por('«Xiànzài jǐ diǎn?» Que horas são agora?', 'Que horas são agora? Preciso ir à farmácia.', 'Que horas são agora? Tenho de ir ao Dapiyuan comprar remédio.'), ok: true,
         producoes: por(
-          ['现在几点？', '现在几点了？', '老周，现在几点？'],
+          ['现在几点了？', '老周，现在几点？', '请问，现在几点？'],
           ['现在几点？', '现在几点了？', '老周，现在几点？我要去药店。'],
-          ['现在几点？', '老周，现在几点？', '现在几点？我得去大皮院买药。'],
+          ['现在几点？', '老周，现在几点？', '老周，现在几点了？我要去买药。'],
         ),
         set: ['meitian:laozhou'], reward: { xp: 10, friend: 'Lǎo Zhōu', stat: { cultura: 1 } }, rewardOnce: 'meitian:laozhou:xp', effect: 'fechar',
         reply: [
@@ -230,11 +230,11 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: o sintoma e o pedido do remédio; grava a flag final do fio
-        de: por('我头疼。有药吗？', '我头疼，有药吗？', '我头疼，一晚上没睡。有药吗？'),
-        pt: por('«Wǒ tóu téng. Yǒu yào ma?» Estou com dor de cabeça. Tem remédio?', 'Estou com dor de cabeça, tem remédio?', 'Estou com dor de cabeça; não dormi a noite inteira. Tem remédio?'), ok: true,
+        de: por('我头疼，有药吗？', '我头疼，有药吗？', '我头疼，一晚上没睡。有药吗？'),
+        pt: por('«Wǒ tóu téng, yǒu yào ma?» Estou com dor de cabeça, tem remédio?', 'Estou com dor de cabeça, tem remédio?', 'Estou com dor de cabeça; não dormi a noite inteira. Tem remédio?'), ok: true,
         producoes: por(
-          ['我头疼。', '我头疼，有药吗？', '我头很疼，有药吗？'],
-          ['我头疼。', '我头疼，有药吗？', '我头很疼，有药吗？'],
+          ['我头疼。', '我头很疼，有药吗？', '何姐，我头疼，有药吗？'],
+          ['我头疼。', '我头很疼，有药吗？', '何姐，我头疼，有药吗？'],
           ['我头疼。', '我头疼，有药吗？', '我头很疼，有药吗？', '我头很疼，一晚上没睡。'],
         ),
         set: ['meitian:hejie'], reward: { xp: 20, friend: 'Hé Jiě', stat: { cultura: 1 } }, rewardOnce: 'meitian:hejie:xp', effect: 'fechar',
