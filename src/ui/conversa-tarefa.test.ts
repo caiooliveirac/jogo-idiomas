@@ -545,6 +545,43 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
     })
   })
 
+  it('Freiburg: rotas curta e mínima no campo único, comentário de Sommer não some quando também há reencontro', async () => {
+    await comDom(async body => {
+      const gCurta = criarJogoFreiburg()
+      const { cl: curta } = montarConversaCidade({ cidade: 'freiburg', g: gCurta })
+      const saldoCurta = gCurta.state.hero.money
+      expect(await curta.abrir('hug')).toBe(true)
+      let raiz = body.querySelector('#conversaLivre')!
+      await enviarPelaBarra(raiz, FREIBURG_PADARIA_TROCO_A1.rotas.curta.fala.orig)
+      await enviarPelaBarra(raiz, 'Das stimmt nicht.')
+      expect(raiz.querySelector('[data-tarefa-fase="fechamento"]')).toBeTruthy()
+      expect(gCurta.state.hero.money).toBe(saldoCurta + 60)
+      expect(gCurta.state.hero.items['keks-hug']).toBeUndefined()
+      expect(gCurta.state.tarefas?.porId['freiburg-padaria-troco-a1']?.qualidade).toBe('comAjuda')
+      curta.fechar()
+
+      const gMin = criarJogoFreiburg()
+      const saldoMin = gMin.state.hero.money
+      const { cl: minima } = montarConversaCidade({ cidade: 'freiburg', g: gMin })
+      expect(await minima.abrir('hug')).toBe(true)
+      raiz = body.querySelector('#conversaLivre')!
+      raiz.querySelector('[data-tarefa-acao="apontar"]')!.click()
+      raiz.querySelector('[data-tarefa-acao="usar-minima"]')!.click()
+      await new Promise(r => setTimeout(r, 30))
+      expect(gMin.state.tarefas?.porId['freiburg-padaria-troco-a1']?.etapaFazer).toBe('troco')
+      raiz.querySelector('[data-tarefa-acao="aceitar-troco"]')!.click()
+      expect(gMin.state.hero.money).toBe(saldoMin + 20)
+      expect(gMin.state.tarefas?.porId['freiburg-padaria-troco-a1']?.qualidade).toBe('semNotar')
+      minima.fechar()
+
+      expect(await minima.abrir('sommer')).toBe(true)
+      raiz = body.querySelector('#conversaLivre')!
+      expect(raiz.querySelector('[data-tarefa-fase="comenta"]')?.textContent).toContain('0,60')
+      expect(raiz.querySelector('[data-tarefa-fase="reencontro"]')).toBeTruthy()
+      minima.fechar()
+    })
+  })
+
   it('funciona via API (server/app.ts): sanitiza PedidoTurno.tarefa e envia Fase 5 (Reencontro) automaticamente ao servidor', async () => {
     const contextosRecebidos: Contexto[] = []
     const srv = await subir(async c => {

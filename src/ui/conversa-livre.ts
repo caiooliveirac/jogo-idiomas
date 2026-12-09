@@ -928,7 +928,11 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         const reenc = reencontroPendenteParaNpc(prog, ficha.cidade, ficha.id)
         const papelAtivo = tarefaParaNpc(insts, prog, ficha.id)
         if (reenc && (!papelAtivo || papelAtivo.papel === 'comenta' || papelAtivo.estado?.premioAplicado)) {
-          html = renderFaseReencontroHtml({ reencontro: reenc, camadas: cTarefa, cumprido: reencontroCumpridoNesta })
+          // O mesmo morador pode conferir o troco na volta e trazer um reencontro.
+          // Não esconda a consequência do pedido atrás da nova oportunidade.
+          html = (papelAtivo?.papel === 'comenta'
+            ? renderComentarioSemNotarHtml({ instancia: papelAtivo.instancia, camadas: cTarefa })
+            : '') + renderFaseReencontroHtml({ reencontro: reenc, camadas: cTarefa, cumprido: reencontroCumpridoNesta })
         } else if (papelAtivo) {
           instAtiva = papelAtivo.instancia
           const { instancia: inst, papel, estado } = papelAtivo
