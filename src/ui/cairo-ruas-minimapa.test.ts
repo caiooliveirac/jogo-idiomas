@@ -1,5 +1,5 @@
-// Cairo · شارع المعز · Shari' al-Muizz (#575) e سوق الصاغة · Suq al-Sagha (#907) no mapa: faixas desenhadas, cada
-// nome uma única vez no mapa grande (os rótulos soltos de labels[0] e labels[5] não se repetem) e legível em qualquer
+// Cairo · شارع المعز · Shari' al-Muizz (#575), سوق الصاغة · Suq al-Sagha (#907) e حارة الدرب الأصفر · Harat al-Darb al-Asfar (#969) no mapa: faixas desenhadas, cada
+// nome uma única vez no mapa grande (os rótulos soltos de labels[0], labels[5] e labels[6] não se repetem) e legível em qualquer
 // giro; minimapa circular sem texto das ruas. Canvas 2D de mentira.
 import { describe, expect, it } from 'vitest'
 import { cairo } from '../content/cairo.ts'
@@ -33,14 +33,16 @@ const casa = (a: { x: number; y: number }[], b: { x: number; y: number }[]) =>
 
 const NOME = "شارع المعز · Shari' al-Muizz" // mesmo texto do rótulo solto labels[0]: só o nome da rua é escrito
 const NOME2 = 'سوق الصاغة · Suq al-Sagha' // mesmo texto do rótulo solto labels[5]: só o nome da rua é escrito
+const NOME3 = 'حارة الدرب الأصفر · Harat al-Darb al-Asfar' // mesmo texto do rótulo solto labels[6]: só o nome da rua é escrito
 const ruas = cairoMapa.ruas!
-const nomes = [NOME, NOME2]
+const nomes = [NOME, NOME2, NOME3]
 
-describe("Cairo · شارع المعز · Shari' al-Muizz e سوق الصاغة · Suq al-Sagha no mapa", () => {
-  it('labels intactos: os rótulos soltos das 2 ruas e os 9 originais seguem nos dados', () => {
+describe("Cairo · شارع المعز · Shari' al-Muizz, سوق الصاغة · Suq al-Sagha e حارة الدرب الأصفر · Harat al-Darb al-Asfar no mapa", () => {
+  it('labels intactos: os rótulos soltos das 3 ruas e os 9 originais seguem nos dados', () => {
     expect(ruas.map(r => r.nome)).toEqual(nomes)
     expect(cairoMapa.labels.filter(l => l.text === NOME)).toHaveLength(1)
     expect(cairoMapa.labels.filter(l => l.text === NOME2)).toHaveLength(1)
+    expect(cairoMapa.labels.filter(l => l.text === NOME3)).toHaveLength(1)
     expect(cairoMapa.labels.length).toBeGreaterThanOrEqual(9)
     expect(cairoMapa.labels.slice(0, 9).map(l => l.text)).toEqual([
       NOME, 'قهوة · ahwa do ʿAmm Sayyid', 'مجموعة قلاوون · Complexo de Qalawun',
@@ -50,7 +52,7 @@ describe("Cairo · شارع المعز · Shari' al-Muizz e سوق الصاغة 
     ])
   })
 
-  it('mapa grande: as 2 faixas desenhadas, cada nome escrito exatamente 1 vez e legível em 16 giros', () => {
+  it('mapa grande: as 3 faixas desenhadas, cada nome escrito exatamente 1 vez e legível em 16 giros', () => {
     const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 })
     for (let a = 0; a < Math.PI * 2 - 1e-9; a += Math.PI / 8) {
       const f = { x: Math.sin(a), z: -Math.cos(a) }
@@ -64,14 +66,14 @@ describe("Cairo · شارع المعز · Shari' al-Muizz e سوق الصاغة 
         expect(n, `nome único ${rua.nome} em ${a.toFixed(2)}`).toHaveLength(1)
         expect(Math.abs(n[0].rot)).toBeLessThanOrEqual(Math.PI / 2 + 1e-9)
       }
-      // os rótulos soltos labels[0] e labels[5] não se sobrepõem aos nomes das ruas; os demais continuam, uma vez cada
+      // os rótulos soltos labels[0], labels[5] e labels[6] não se sobrepõem aos nomes das ruas; os demais continuam, uma vez cada
       for (const l of cairoMapa.labels.filter(l => !nomes.includes(l.text)))
         expect(c.textos.filter(x => x.texto === l.text), l.text).toHaveLength(1)
     }
   })
 
   it('minimapa circular: jogador em cada rua vê a faixa, sem texto de rua', () => {
-    for (const [rua, jogador] of [[ruas[0], { x: 0, z: 10 }], [ruas[1], { x: 22, z: 10 }]] as const) {
+    for (const [rua, jogador] of [[ruas[0], { x: 0, z: 10 }], [ruas[1], { x: 22, z: 10 }], [ruas[2], { x: 42, z: 10 }]] as const) {
       const g = newGame(cairo, cairoMapa, 'A1', { now: 1000 })
       g.state.player = { ...jogador }
       const f = { x: 0, z: -1 }
