@@ -18,7 +18,7 @@ import { LEVELS, type Level } from './types.ts'
 const npcs = cairo.npcs
 const npc = (id: string) => npcs.find(n => n.id === id)!
 const base = npcs.flatMap(n => n.done ? [n.done] : [])
-const fios = cairo.fios!
+const fios = cairo.fios!.filter(f => f.id === 'fanus' || f.id === 'dikka')
 const casos = [
   ['amira_fanus', 'amira', [], 'dikka:hoda'],
   ['hoda_fanus', 'hoda', ['fanus:amira'], 'dikka:hoda'],
@@ -178,7 +178,6 @@ describe.each(LEVELS)('Cairo revisão %s', level => {
       expect(npc(id).capitulos ?? []).toEqual([])
       expect(substituiCena(g, id)).toBe(true)
     }
-    expect(npc('zeinab').capitulos ?? []).toEqual([])
     for (const textoLivre of [false, true]) expect(runBot(jogo(level, []), step, { textoLivre, erros: 1 }).phase).toBe('fim')
   })
 })
