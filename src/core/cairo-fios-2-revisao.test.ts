@@ -173,10 +173,16 @@ describe.each(LEVELS)('Cairo revisão %s', level => {
   })
   it('conversa livre e bot preservados', () => {
     const g = jogo(level, [])
-    expect(Object.keys(FICHAS.cairo).sort()).toEqual(['hasan', 'karim', 'nadia', 'salma', 'sayyid', 'tarek'])
-    for (const id of Object.keys(FICHAS.cairo)) {
+    const originais6 = ['hasan', 'karim', 'nadia', 'salma', 'sayyid', 'tarek']
+    const promovidos4 = ['amira', 'hoda', 'omar', 'zeinab']
+    expect(Object.keys(FICHAS.cairo).sort()).toEqual([...originais6, ...promovidos4].sort())
+    for (const id of originais6) {
       expect(npc(id).capitulos ?? []).toEqual([])
       expect(substituiCena(g, id)).toBe(true)
+    }
+    for (const id of promovidos4) {
+      expect(FICHAS.cairo[id].cenaPrimeiro, id).toBe(true)
+      expect(substituiCena(g, id, true), id).toBe(false)
     }
     expect(npc('zeinab').capitulos ?? []).toEqual([])
     for (const textoLivre of [false, true]) expect(runBot(jogo(level, []), step, { textoLivre, erros: 1 }).phase).toBe('fim')

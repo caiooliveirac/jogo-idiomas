@@ -71,8 +71,10 @@ describe('Kyoto: seis fios, invariantes', () => {
     expect(todosFios.map(f => f.id)).toEqual(expect.arrayContaining(['kara', 'matsuri', 'michi', 'shiki', 'aji', 'omiyage']))
     expect(conferirNorte(kyoto, CURRICULOS.ja)).toEqual([])
     expect(kyoto.npcs).toHaveLength(18)
-    expect(Object.keys(FICHAS.kyoto!).sort()).toEqual(['fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'tanaka'])
-    for (const id of Object.keys(FICHAS.kyoto!)) expect(NPC(id).capitulos ?? []).toEqual([])
+    expect(Object.keys(FICHAS.kyoto!)).toHaveLength(18)
+    const originais6 = Object.values(FICHAS.kyoto!).filter(f => !f.cenaPrimeiro).map(f => f.id).sort()
+    expect(originais6).toEqual(['fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'tanaka'])
+    for (const id of originais6) expect(NPC(id).capitulos ?? []).toEqual([])
     expect(kyotoMapa.interiors?.map(i => i.id)).toEqual(['chaya-tanaka'])
     for (const flag of [...todasEtapas, ...todasEtapas.map(e => e + ':xp'), ...todosFios.map(f => String(f.abre)), ...kyoto.npcs.filter(n => todasEtapas.some(e => e.endsWith(':' + n.id))).flatMap(n => n.done ? [String(n.done)] : [])]) {
       expect(kyoto.memoria?.some(p => flag.startsWith(p)), flag).toBe(true)
@@ -188,7 +190,7 @@ describe.each(LEVELS)('revisão adversarial %s', level => {
     expect(proximoObjetivo(fios, c => has(g.state, c))).toBeNull()
     for (const node of ordem) expect(resolveNpcNode(g.state, kyoto, node.split('_')[0])).not.toBe(node)
     const fs = fichasDaCidade(kyoto, FICHAS.kyoto)
-    const moradores = kyoto.npcs.filter(n => fs[n.id]?.derivada)
+    const moradores = kyoto.npcs.filter(n => fs[n.id]?.cenaPrimeiro || fs[n.id]?.derivada)
     expect(moradores).toHaveLength(12)
     // Depois de fechar os seis fios, nenhuma ficha derivada pode reabrir um deles.
     for (const n of moradores) {
@@ -223,14 +225,15 @@ it('pacote portável preserva os seis fios e suas recompensas', () => {
   }
 })
 describe.each(LEVELS)('fichas derivadas %s', level => {
-  it('mantém as 12 derivadas e seis autorais; capítulos têm prioridade', () => {
+  it('mantém as 12 cenaPrimeiro e seis originais sem cenaPrimeiro; capítulos têm prioridade', () => {
     const fs = fichasDaCidade(kyoto, FICHAS.kyoto)
-    expect(Object.values(fs).filter(f => f.derivada)).toHaveLength(12)
+    expect(Object.values(fs).filter(f => f.cenaPrimeiro || f.derivada)).toHaveLength(12)
+    expect(Object.values(fs).filter(f => f.derivada)).toEqual([])
     for (const id of Object.keys(FICHAS.kyoto!)) expect(fs[id]).toBe(FICHAS.kyoto![id])
     for (const [node, npc, flags] of novos) {
       const g = jogo(level, [...bases, ...etapas.filter(e => /^(kara|matsuri|michi|shiki):/.test(e)), ...flags])
       g.state.player = { ...NPC(npc).at }
-      const derivada = (id: string) => id === npc && Boolean(fs[id]?.derivada)
+      const derivada = (id: string) => id === npc && Boolean(fs[id]?.cenaPrimeiro || fs[id]?.derivada)
       expect(resolveNpcNode(g.state, kyoto, npc)).toBe(node)
       expect(conversaLivreDerivada(g, derivada)).toBeNull()
       fazer(g, npc, node)
