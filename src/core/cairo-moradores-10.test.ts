@@ -166,13 +166,14 @@ describe('Cairo: de 8 para 10 moradores com corpo do elenco (#628)', () => {
       }
     })
 
-  it('só o eixo npcs muda: tirar os 2 novos devolve npcs = 8 e os demais eixos idênticos', () => {
+  it('só os eixos npcs e guia mudam: tirar os 2 novos devolve npcs = 8 e guia = 8 e os demais eixos idênticos', () => {
     const novos = new Set<string>(NOVOS.map(m => m.id))
     const semNovos: CityContent = { ...cairo, npcs: cairo.npcs.filter(x => !novos.has(x.id)) }
     const { nomes: n1, ...antes } = medir(cairoMapa, semNovos, Object.keys(FICHAS.cairo).length)
     const { nomes: n2, ...depois } = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(antes.npcs).toBe(8)
-    expect({ ...depois, npcs: depois.npcs - 2 }).toEqual(antes)
+    // #865: o Omar entrou no Guia (a Amira fica para o lote cairo-guia-10) — o eixo guia acompanha npcs.
+    expect({ ...depois, npcs: depois.npcs - 2, guia: antes.guia }).toEqual(antes)
     expect((n2.npcs ?? []).slice(0, 8)).toEqual(ANTIGOS)
     expect(n1.npcs ?? []).toEqual(ANTIGOS)
   })

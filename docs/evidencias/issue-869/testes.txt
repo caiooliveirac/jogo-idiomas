@@ -1,0 +1,28 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/conhecimento-revisao.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 9729[2mms[22m[39m
+   [32m✓[39m revisão adversarial #648: sondagem multilíngue e não-invenção nas 5 cidades [2m(3)[22m
+     [33m[2m✓[22m[39m rejeita falsos positivos curtos, palavras soltas genéricas e perguntas absurdas em todas as 5 cidades[33m 475[2mms[22m[39m
+     [33m[2m✓[22m[39m zero contradição entre Guia e todo NPC dono da intenção nos 3 níveis das 5 cidades[33m 6784[2mms[22m[39m
+   [32m✓[39m revisão adversarial #648: fronteira estrita Guia × NPC e texto limpo da interface [2m(2)[22m
+     [33m[2m✓[22m[39m toda pergunta de interface funciona no Guia nas 5 cidades (lang=pt, com destaque) e é recusada por todo NPC[33m 2106[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento-cidades.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2329[2mms[22m[39m
+   [32m✓[39m base canônica das 5 cidades (#617) [2m(7)[22m
+     [33m[2m✓[22m[39m consultas reais em escrita nativa, romanização e português resolvem a intenção certa[33m 631[2mms[22m[39m
+     [33m[2m✓[22m[39m perguntas absurdas não inventam fato em nenhum idioma (matched: false, 3 sugestões)[33m 342[2mms[22m[39m
+     [33m[2m✓[22m[39m o Guia responde o FAQ de interface em qualquer cidade; o morador recusa sem inventar[33m 1292[2mms[22m[39m
+ [32m✓[39m src/core/kyoto-conhecimento.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 2393[2mms[22m[39m
+   [32m✓[39m Kyoto · Guia responde em japonês, romaji e português, nos três níveis [2m(28)[22m
+     [33m[2m✓[22m[39m as consultas antigas de Kyoto não sofreram regressão[33m 703[2mms[22m[39m
+   [32m✓[39m Kyoto · perguntar a um morador (askNpc) [2m(4)[22m
+     [33m[2m✓[22m[39m Sakura, Yūki e Daiki respondem o fato canônico no tom deles, sem contradizer o Guia[33m 542[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2196[2mms[22m[39m
+   [32m✓[39m integridade da base canônica (src/content/data/conhecimento/<cidade>.json) [2m(3)[22m
+     [33m[2m✓[22m[39m toda pergunta sugerida casa deterministicamente com a própria intenção canônica[33m 1835[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m60 passed[39m[22m[90m (60)[39m
+[2m   Start at [22m 01:49:51
+[2m   Duration [22m 20.18s[2m (tests 90%, import 7%, transform 3%)[22m
+
