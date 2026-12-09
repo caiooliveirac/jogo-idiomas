@@ -472,6 +472,14 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['卵', 'tamago', 'ovo', 152, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 3' }, { formas: ['たまご'] }],
   ['小麦', 'komugi', 'trigo', 153, { fonte: 'irodori-a2-1', secao: 'Lesson 11 · Can-do 4' }, { formas: ['こむぎ'] }],
   ['お土産', 'omiyage', 'lembrança, presente de viagem', 154, { fonte: 'irodori-a2-1', secao: 'Lesson 17 · Can-do 2' }, { formas: ['おみやげ'] }],
+  // #888: glosas para palavras dos fios shigoto e genki.
+  ['電気', 'denki', 'eletricidade, luz elétrica', 155, { fonte: 'irodori-a2-1', secao: 'Lesson 13 · escrita' }, { formas: ['でんき'] }],
+  ['用事', 'yōji', 'compromisso, afazer', 156, { fonte: 'irodori-a2-1', secao: 'Lesson 14 · escrita' }, { formas: ['ようじ'] }],
+  ['熱', 'netsu', 'febre', 157, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · escrita' }, { formas: ['ねつ'] }],
+  ['薬', 'kusuri', 'remédio', 158, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · escrita' }, { formas: ['くすり'] }],
+  ['食後', 'shokugo', 'após as refeições', 159, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · Can-do 5' }, { formas: ['しょくご'] }],
+  ['扇風機', 'senpūki', 'ventilador', 161, { fonte: 'jogo-kyoto', secao: 'ren_shigoto' }, { formas: ['せんぷうき'] }],
+  ['一日三回', 'ichinichi sankai', 'três vezes ao dia', 160, { fonte: 'irodori-a2-1', secao: 'Lesson 15 · Can-do 5' }, { formas: ['いちにちさんかい'] }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {

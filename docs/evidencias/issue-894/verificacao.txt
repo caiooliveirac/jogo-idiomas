@@ -1,0 +1,64 @@
+Issue #894 — verificação final dos commits b69576b4 e 06f25177
+
+$ npx vitest run src/core/kyoto-fios-8-revisao.test.ts
+
+ RUN  v5.1.2 /work/repo
+
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  05:05:29
+   Duration  2.74s (tests 63%, import 19%, transform 17%)
+
+
+$ npm run lexico -- ren_shigoto
+Nada a corrigir em ren_shigoto.
+$ npm run lexico -- sora_shigoto
+Nada a corrigir em sora_shigoto.
+$ npm run lexico -- yamada_shigoto
+Nada a corrigir em yamada_shigoto.
+$ npm run lexico -- sakura_genki
+Nada a corrigir em sakura_genki.
+$ npm run lexico -- naoko_genki
+Nada a corrigir em naoko_genki.
+$ npm run lexico -- mika_genki
+Nada a corrigir em mika_genki.
+
+$ npm run lexico -- --checar
+kyoto A1: 91 cenas, 648 falas, 6.1 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 44, em um lugar só 12, nunca ditas pelo jogador 4
+kyoto A2: 91 cenas, 651 falas, 9.1 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 12, nunca ditas pelo jogador 5
+kyoto B1: 91 cenas, 652 falas, 12.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 10, nunca ditas pelo jogador 5
+Nós novos: dentro da régua.
+
+$ npm run curriculo -- --checar
+> node scripts/curriculo.mjs --checar
+
+matriz do currículo em dia
+
+$ npm run metas -- kyoto --eixo missoes --minimo 8
+Kyoto · rua do templo · missões (fios do caderno): 8 / 8 ✓ bateu, pare aqui
+$ npm run metas -- kyoto
+  ✓ missões (fios do caderno)                             8 / 8
+      já existe: kara, matsuri, michi, shiki, aji, omiyage, shigoto, genki
+
+$ npm run check && npm run build
+ Test Files  288 passed (288)
+      Tests  4938 passed | 1 expected fail | 1 skipped (4940)
+   Duration  780.84s (tests 86%, import 12%, transform 1%)
+matriz do currículo em dia
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+Cidades validadas: 6 · Quests: 20 · Desafios: 22
+check: exit 0 (tsc, vitest, peso, currículo, listas, validação de entrega e escala)
+(!) Some chunks are larger than 900 kB after minification. Consider:
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+✓ built in 2.03s
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+✓ built in 471ms
+build: exit 0 (cliente e servidor)
+
+$ git diff --check origin/main...HEAD
+exit 0
+
+$ npm run zonas -- --base origin/main --zona cidade:kyoto
+dentro da zona cidade:kyoto (13 arquivos)
