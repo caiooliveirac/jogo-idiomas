@@ -136,3 +136,22 @@ Teste focado: npx vitest run server/voz.test.ts server/vozes-catalogo.test.ts (e
 Falhas: server/voz.test.ts:105 — dublin: eoin; server/vozes-catalogo.test.ts:33 — dublin.eoin.
 Zona cidade:dublin: exit 0 (9 arquivos).
 Check integral não repetido sobre código idêntico: falhas reproduzidas isoladamente; build anterior permanece válida.
+
+Rodada de correção — cadastro histórico de voz de Eoin
+Fonte: commit local d1b882cd (issue #836), Cillian - Low, Calm and Authentic.
+Commit isolado 473fa42f: sete linhas, somente dois registros de servidor.
+npx vitest run server/voz.test.ts server/vozes-catalogo.test.ts
+  Test Files 2 passed (2)
+  Tests 17 passed (17)
+  Duration 1.69s
+npm run check && npm run build — exit 0
+  Test Files 293 passed (293)
+  Tests 5024 passed | 1 expected fail | 1 skipped (5026)
+  Duration 879.77s
+  Etapas pós-testes: concluídas.
+  Build cliente: 2.81s; servidor: 815ms. Avisos Vite não fatais.
+npm run zonas -- --base origin/main --zona cidade:dublin — exit 1
+  fora da zona cidade:dublin:
+    motor: server/vozes-catalogo.ts, server/vozes.ts
+  Exceção indispensável à correção; integrar esse commit pelo motor ou
+  substituir pelo cadastro equivalente de t2. Não alterar a regra de zonas.
