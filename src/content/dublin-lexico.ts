@@ -34,6 +34,13 @@ const LINHAS: [string, string[], string, number, string][] = [
   ['bench', ['bench', 'a bench', 'the bench', 'green bench', 'the green bench', 'park bench', 'benches'], 'banco (de parque)', 24, 'conversa livre · St Stephen’s Green'],
   ['lake', ['lake', 'a lake', 'the lake', 'lakes', 'park lake'], 'lago', 25, 'conversa livre · St Stephen’s Green'],
   ['flowerbed', ['flowerbed', 'a flowerbed', 'the flowerbed', 'flowerbeds', 'flower bed', 'flower beds'], 'canteiro de flores', 26, 'conversa livre · St Stephen’s Green'],
+  ['tune-sheet', ['tune sheet', 'a tune sheet', 'the tune sheet', 'tune sheets', 'sheet music'], 'partitura da melodia', 27, 'conversa livre · Temple Bar'],
+  ['bow', ['bow', 'a bow', 'the bow', 'fiddle bow', 'bows'], 'arco (de violino)', 28, 'conversa livre · Temple Bar'],
+  ['scales', ['scales', 'the scales', 'a scale', 'the scale', 'market scales', 'weighing scales'], 'balança (de feira)', 29, 'conversa livre · Moore Street Market'],
+  ['sketchbook', ['sketchbook', 'a sketchbook', 'the sketchbook', 'my sketchbook', 'sketchbooks', 'sketch book', 'sketch books'], 'caderno de desenhos', 30, 'conversa livre · Grafton Street'],
+  ['watercolours', ['watercolours', 'the watercolours', 'watercolour', 'a watercolour', 'watercolors', 'the watercolors', 'watercolor', 'a watercolor'], 'aquarelas', 31, 'conversa livre · Grafton Street'],
+  ['bicycle', ['bicycle', 'a bicycle', 'the bicycle', 'my bicycle', 'bicycles', 'a bike', 'the bike', 'my bike', 'bikes'], 'bicicleta', 32, 'conversa livre · Liffey Quays'],
+  ['quay-wall', ['quay wall', 'a quay wall', 'the quay wall', 'quay walls', 'the quays', 'liffey quays'], 'muro do cais', 33, 'conversa livre · Liffey Quays'],
 ]
 
 /** Itens `en.lex.*` de Dublin (nível A1, fonte `jogo-dublin`, ordem 6000+ como o léxico de Strasbourg). */

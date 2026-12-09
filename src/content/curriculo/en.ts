@@ -238,6 +238,13 @@ const lexDublin: [string, string[], string, NivelCurriculo, number, string, stri
   ['bench', ['bench', 'a bench', 'the bench', 'green bench', 'the green bench', 'park bench', 'benches'], 'banco (de parque)', 'A1', 27, 'conversa livre · objetos de Dublin'],
   ['lake', ['lake', 'a lake', 'the lake', 'lakes', 'park lake'], 'lago', 'A1', 28, 'conversa livre · objetos de Dublin', 'en-a1.json'],
   ['flowerbed', ['flowerbed', 'a flowerbed', 'the flowerbed', 'flowerbeds', 'flower bed', 'flower beds'], 'canteiro de flores', 'A1', 29, 'conversa livre · objetos de Dublin'],
+  ['tune-sheet', ['tune sheet', 'a tune sheet', 'the tune sheet', 'tune sheets', 'sheet music'], 'partitura da melodia', 'A2', 30, 'conversa livre · objetos de Dublin'],
+  ['bow', ['bow', 'a bow', 'the bow', 'fiddle bow', 'bows'], 'arco (de violino)', 'A2', 31, 'conversa livre · objetos de Dublin'],
+  ['scales', ['scales', 'the scales', 'a scale', 'the scale', 'market scales', 'weighing scales'], 'balança (de feira)', 'A1', 32, 'conversa livre · objetos de Dublin'],
+  ['sketchbook', ['sketchbook', 'a sketchbook', 'the sketchbook', 'my sketchbook', 'sketchbooks', 'sketch book', 'sketch books'], 'caderno de desenhos', 'A1', 33, 'conversa livre · objetos de Dublin'],
+  ['watercolours', ['watercolours', 'the watercolours', 'watercolour', 'a watercolour', 'watercolors', 'the watercolors', 'watercolor', 'a watercolor'], 'aquarelas', 'A2', 34, 'conversa livre · objetos de Dublin'],
+  ['bicycle', ['bicycle', 'a bicycle', 'the bicycle', 'my bicycle', 'bicycles', 'a bike', 'the bike', 'my bike', 'bikes'], 'bicicleta', 'A1', 35, 'conversa livre · objetos de Dublin', 'en-a1.json'],
+  ['quay-wall', ['quay wall', 'a quay wall', 'the quay wall', 'quay walls', 'the quays', 'liffey quays'], 'muro do cais', 'A2', 36, 'conversa livre · objetos de Dublin'],
 ]
 
 export const curriculoEn: CurriculoIdioma = {

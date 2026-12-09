@@ -177,6 +177,9 @@ describe('currículo de inglês A1–B1 (Dublin)', () => {
       'onde fica o lago, o banco e o canteiro de flores do parque?',
       'meu cachorro perdeu a coleira vermelha e a guia perto do arco',
       'escrevi no caderno sobre o rio e as casas antigas',
+      'gosto de partitura, arco de violino e balança de feira',
+      'meu caderno de desenhos tem aquarelas da cidade',
+      'vou andar de bike e de bicicleta pelas quays perto do muro do cais',
     ]) {
       expect(acharItens('en', curriculoEn.itens, frasePt).filter(id => id.startsWith('en.lex.')), frasePt).toEqual([])
     }
@@ -194,6 +197,12 @@ describe('currículo de inglês A1–B1 (Dublin)', () => {
     )
     expect(acharItens('en', curriculoEn.itens, 'I drew the Georgian door in my notebook.')).toEqual(
       expect.arrayContaining(['en.lex.door', 'en.lex.notebook']),
+    )
+    expect(acharItens('en', curriculoEn.itens, 'He placed the fiddle bow beside the tune sheet and the scales.')).toEqual(
+      expect.arrayContaining(['en.lex.fiddle', 'en.lex.bow', 'en.lex.tune-sheet', 'en.lex.scales']),
+    )
+    expect(acharItens('en', curriculoEn.itens, 'She brought her sketchbook and watercolours on her bicycle along the quay wall.')).toEqual(
+      expect.arrayContaining(['en.lex.sketchbook', 'en.lex.watercolours', 'en.lex.bicycle', 'en.lex.quay-wall']),
     )
     // Proteção de palavra inteira: nenhum fragmento casa colado
     for (const it of curriculoEn.itens) for (const f of fragmentosDoItem(it)) {
