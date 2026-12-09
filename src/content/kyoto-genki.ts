@@ -57,9 +57,9 @@ function cenas(n: Level): Dialog {
         // Contrastes de intenção: não confundir semelhança textual com resposta correta.
         producoes: ['頭が痛くないです。熱もないんです。', 'あたまがいたくないです。ねつもないんです。'],
         reply: [diz('sakura', {
-          A1: ['えっ？コーヒーは、だめですよ！', '«E? Kōhī wa, dame desu yo!» Hã? Café não faz bem agora!'],
-          A2: ['えっ、コーヒーをみっつ？無理はだめですよ！', 'Hã, três cafés? Não pode forçar assim!'],
-          B1: ['えっ、そんな顔でコーヒーをみっつも？無理をしないでくださいね！', 'Hã, três cafés com essa cara? Não force a barra, por favor!'],
+          A1: ['えっ？大丈夫ですか？', '«E? Daijōbu desu ka?» Hã? Você está bem?'],
+          A2: ['えっ？無理はだめですよ！', 'Hã? Não pode forçar assim!'],
+          B1: ['えっ、顔が赤いですよ。無理をしないでくださいね！', 'Hã, seu rosto está vermelho. Não force a barra, por favor!'],
         }), diz('sakura', {
           A1: ['頭が痛いです。熱があるんです。', '«Atama ga itai desu. Netsu ga aru n desu.» Estou com dor de cabeça. Estou com febre.'],
           A2: ['「頭が痛いです。熱があるんです」と言ってくださいね。', 'Diga: “Estou com dor de cabeça. Estou com febre”.'],
@@ -138,11 +138,20 @@ function cenas(n: Level): Dialog {
         de: por('食べる前に、一日一回飲みます。', 'ご飯を食べる前に、一日一回だけ飲みます。', '朝、ご飯を食べる前に、一日一回だけ薬を飲みます。'),
         pt: por('«Taberu mae ni, ichinichi ikkai nomimasu.» Tomo antes de comer, uma vez por dia.', 'Tomo só uma vez por dia, antes de comer.', 'De manhã, antes de comer, tomo o remédio só uma vez por dia.'), ok: false,
         // Contrastes de intenção: não confundir semelhança textual com resposta correta.
-        producoes: ['食後ですね。食べたあと、一日一回飲みます。', 'しょくごですね。たべたあと、いちにちいっかいのみます。', 'しょくぜんにいちにちさんかいのみます。', '食前に一日三回飲みます。'],
+        producoes: [
+          'しょくぜんにいちにちさんかいのみます。', '食前に一日三回飲みます。',
+          // Mesma leitura, mas frequência errada: o número é parte da intenção.
+          ...['一', '二', '四', '五', '六', '七', '八', '九', '十', '1', '2', '4', '5', '6', '7', '8', '9', '10'].flatMap(k => [
+            `食後ですね。食べたあと、一日${k}回飲みます。`,
+            `わかりました。食後ですね。ご飯を食べたあと、一日${k}回、薬を飲みます。`,
+            `なるほど、食後ですね。ご飯を食べたあとで、一日${k}回、水で薬を飲みます。`,
+          ]),
+          ...['いっかい', 'にかい', 'よんかい', 'ごかい', 'ろっかい', 'ななかい', 'はっかい', 'きゅうかい', 'じゅっかい'].map(k => `しょくごですね。たべたあと、いちにち${k}のみます。`),
+        ],
         reply: [diz('naoko', {
           A1: ['ちがいますよ！食後です！', '«Chigaimasu yo! Shokugo desu!» Não é isso! É após as refeições!'],
-          A2: ['いいえ、食べる前じゃありません。「食後」ですよ！', 'Não, não é antes de comer. É “após as refeições”!'],
-          B1: ['いいえ、食べる前じゃなくて「食後」ですよ。はこをもういちど見てください。', 'Não, não é antes de comer, é “após as refeições”. Olhe a caixa mais uma vez.'],
+          A2: ['いいえ、はこを見てください。「食後」ですよ！', 'Não, olhe a caixa. É “após as refeições”!'],
+          B1: ['いいえ、はこをもういちど見てください。「食後 · 一日三回」とありますよ。', 'Não, olhe a caixa mais uma vez. Está escrito “após as refeições · três vezes ao dia”.'],
         }), diz('naoko', {
           A1: ['食べたあと、一日三回ですよ。', '«Tabeta ato, ichinichi sankai desu yo.» Depois de comer, três vezes ao dia.'],
           A2: ['ご飯を食べたあとで、一日三回飲んでくださいね。', 'Tome três vezes ao dia, depois das refeições, viu?'],

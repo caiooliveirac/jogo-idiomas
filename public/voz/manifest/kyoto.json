@@ -5801,14 +5801,14 @@
       "pt": "«Sakura-san no mise ni ikimashita ne.» Você foi à loja da Sakura, né?"
     },
     {
-      "id": "ren-10lvprl",
-      "file": "ren-10lvprl.mp3",
+      "id": "ren-ksrge9",
+      "file": "ren-ksrge9.mp3",
       "voice": "ren",
       "scene": "A1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "くぎじゃないですよ！電気です。",
-      "pt": "«Kugi ja nai desu yo! Denki desu.» Não é prego! É eletricidade."
+      "de": "電気を見てください。",
+      "pt": "«Denki o mite kudasai.» Veja a parte elétrica, por favor."
     },
     {
       "id": "ren-wfq8co",
@@ -6041,14 +6041,14 @@
       "pt": "«Ren-san no mise ni ikimashita ne.» Você foi à loja do Ren, né?"
     },
     {
-      "id": "sakura-1s29e93",
-      "file": "sakura-1s29e93.mp3",
+      "id": "sakura-81fn34",
+      "file": "sakura-81fn34.mp3",
       "voice": "sakura",
       "scene": "A1 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "えっ？コーヒーは、だめですよ！",
-      "pt": "«E? Kōhī wa, dame desu yo!» Hã? Café não faz bem agora!"
+      "de": "えっ？大丈夫ですか？",
+      "pt": "«E? Daijōbu desu ka?» Hã? Você está bem?"
     },
     {
       "id": "sakura-18zs73",
@@ -11161,14 +11161,14 @@
       "pt": "Soube que você descansou um pouco no café da Sakura."
     },
     {
-      "id": "ren-sr8ob2",
-      "file": "ren-sr8ob2.mp3",
+      "id": "ren-1nt6nmc",
+      "file": "ren-1nt6nmc.mp3",
       "voice": "ren",
       "scene": "A2 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "くぎじゃなくて、扇風機ですよ。",
-      "pt": "Não é caso de prego, é um ventilador."
+      "de": "もういちど、扇風機を見てください。",
+      "pt": "Olhe mais uma vez o ventilador, por favor."
     },
     {
       "id": "ren-wr6gog",
@@ -11401,14 +11401,14 @@
       "pt": "Você pediu para o Ren consertar o ventilador na loja dele, né?"
     },
     {
-      "id": "sakura-3cqon2",
-      "file": "sakura-3cqon2.mp3",
+      "id": "sakura-1dmz882",
+      "file": "sakura-1dmz882.mp3",
       "voice": "sakura",
       "scene": "A2 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "えっ、コーヒーをみっつ？無理はだめですよ！",
-      "pt": "Hã, três cafés? Não pode forçar assim!"
+      "de": "えっ？無理はだめですよ！",
+      "pt": "Hã? Não pode forçar assim!"
     },
     {
       "id": "sakura-18e3h3u",
@@ -11491,14 +11491,14 @@
       "pt": "Há pouco você estava ajudando o Sora no preparo do templo, né?"
     },
     {
-      "id": "naoko-9ruyg",
-      "file": "naoko-9ruyg.mp3",
+      "id": "naoko-1iw9hn4",
+      "file": "naoko-1iw9hn4.mp3",
       "voice": "naoko",
       "scene": "A2 naoko_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いいえ、食べる前じゃありません。「食後」ですよ！",
-      "pt": "Não, não é antes de comer. É “após as refeições”!"
+      "de": "いいえ、はこを見てください。「食後」ですよ！",
+      "pt": "Não, olhe a caixa. É “após as refeições”!"
     },
     {
       "id": "naoko-1nj3vu",
@@ -16811,14 +16811,14 @@
       "pt": "Soube que você descansou um pouco no café da Sakura em frente ao templo. Está se sentindo bem?"
     },
     {
-      "id": "ren-15mbw93",
-      "file": "ren-15mbw93.mp3",
+      "id": "ren-fztm3g",
+      "file": "ren-fztm3g.mp3",
       "voice": "ren",
       "scene": "B1 ren_shigoto",
       "city": "kyoto",
       "lang": "ja",
-      "de": "はは、くぎでは扇風機は直せませんよ！",
-      "pt": "Haha, com prego não dá para consertar ventilador!"
+      "de": "扇風機のどこに問題があるか、もういちど見てください。",
+      "pt": "Veja mais uma vez onde está o problema no ventilador."
     },
     {
       "id": "ren-1fkg19y",
@@ -17051,14 +17051,14 @@
       "pt": "Soube que você pediu para o Ren consertar o ventilador na loja dele. Você se esforçou bastante, né?"
     },
     {
-      "id": "sakura-1t9kgxc",
-      "file": "sakura-1t9kgxc.mp3",
+      "id": "sakura-opw5w5",
+      "file": "sakura-opw5w5.mp3",
       "voice": "sakura",
       "scene": "B1 sakura_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "えっ、そんな顔でコーヒーをみっつも？無理をしないでくださいね！",
-      "pt": "Hã, três cafés com essa cara? Não force a barra, por favor!"
+      "de": "えっ、顔が赤いですよ。無理をしないでくださいね！",
+      "pt": "Hã, seu rosto está vermelho. Não force a barra, por favor!"
     },
     {
       "id": "sakura-14zv9i6",
@@ -17141,14 +17141,14 @@
       "pt": "Soube que você estava ajudando o Sora no templo. Hoje descanse bem, viu?"
     },
     {
-      "id": "naoko-1pt1vgj",
-      "file": "naoko-1pt1vgj.mp3",
+      "id": "naoko-1e0mb07",
+      "file": "naoko-1e0mb07.mp3",
       "voice": "naoko",
       "scene": "B1 naoko_genki",
       "city": "kyoto",
       "lang": "ja",
-      "de": "いいえ、食べる前じゃなくて「食後」ですよ。はこをもういちど見てください。",
-      "pt": "Não, não é antes de comer, é “após as refeições”. Olhe a caixa mais uma vez."
+      "de": "いいえ、はこをもういちど見てください。「食後 · 一日三回」とありますよ。",
+      "pt": "Não, olhe a caixa mais uma vez. Está escrito “após as refeições · três vezes ao dia”."
     },
     {
       "id": "naoko-1k74auz",

@@ -65,9 +65,9 @@ function cenas(n: Level): Dialog {
         // Contrastes de intenção: não confundir semelhança textual com resposta correta.
         producoes: ['扇風機が動くんですが。電気をつけると、音がしません。', 'せんぷうきがうごくんですが。でんきをつけると、おとがしません。'],
         reply: [diz('ren', {
-          A1: ['くぎじゃないですよ！電気です。', '«Kugi ja nai desu yo! Denki desu.» Não é prego! É eletricidade.'],
-          A2: ['くぎじゃなくて、扇風機ですよ。', 'Não é caso de prego, é um ventilador.'],
-          B1: ['はは、くぎでは扇風機は直せませんよ！', 'Haha, com prego não dá para consertar ventilador!'],
+          A1: ['電気を見てください。', '«Denki o mite kudasai.» Veja a parte elétrica, por favor.'],
+          A2: ['もういちど、扇風機を見てください。', 'Olhe mais uma vez o ventilador, por favor.'],
+          B1: ['扇風機のどこに問題があるか、もういちど見てください。', 'Veja mais uma vez onde está o problema no ventilador.'],
         }), diz('ren', {
           A1: ['「扇風機が動かないんですが」ですよ。', '«"Senpūki ga ugokanai n desu ga" desu yo.» Diga “o ventilador não está funcionando”.'],
           A2: ['「これが動かないんですが」と言ってください。', 'Diga: “Isto não está funcionando”.'],
