@@ -8,9 +8,9 @@ Legenda e regras: [matriz.md](matriz.md).
 |---|---:|---:|---:|---:|---:|
 | `cefr-cv-2020` | 49 | 21 | 9 | 15 | 4 |
 | `english-profile` | 45 | 21 | 9 | 15 | 0 |
-| `lista-alvo-en` | 14 | 8 | 3 | 3 | 0 |
+| `lista-alvo-en` | 15 | 9 | 3 | 3 | 0 |
 | `cambridge-a2-b1` | 8 | 0 | 0 | 0 | 8 |
-| `jogo-dublin` | 30 | 14 | 5 | 10 | 1 |
+| `jogo-dublin` | 37 | 15 | 6 | 15 | 1 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -38,7 +38,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.licao.cefr-cv-2020-10` cefr-cv-2020 · Module 10 (Clarifying & Recommendations) | B1 | 3 | 0 | — |
 | `en.licao.cambridge-a2-b1-02` cambridge-a2-b1 · A2 Key · prática fora do chat | A1 | 4 | 0 | — |
 | `en.licao.cambridge-a2-b1-01-04` cambridge-a2-b1 · B1 Preliminary · 4 modalidades | B1 | 4 | 0 | — |
-| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 29 | 19 | — |
+| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 36 | 21 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
@@ -128,4 +128,11 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.lex.bench` banco (de parque) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/fiona_coleira, dublin/ronan_green | — | ouve e diz |
 | `en.lex.lake` lago | A1 | jogo-dublin · conversa livre · objetos de Dublin<br>lista-alvo-en · en-a1.json | — | dublin/fiona_coleira, dublin/fiona_green, dublin/lexicon +1 | — | ouve e diz |
 | `en.lex.flowerbed` canteiro de flores | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.tune-sheet` partitura da melodia | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.bow` arco (de violino) | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.scales` balança (de feira) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.sketchbook` caderno de desenhos | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.watercolours` aquarelas | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.bicycle` bicicleta | A1 | jogo-dublin · conversa livre · objetos de Dublin<br>lista-alvo-en · en-a1.json | — | dublin/colin_quays, dublin/colin_recado | — | ouve e diz |
+| `en.lex.quay-wall` muro do cais | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/colin_quays | — | só ouve |
 

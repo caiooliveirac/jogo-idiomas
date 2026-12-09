@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { ItemCurriculo } from '../curriculo.ts'
-import { AOIFE, CIARAN, EOIN, FICHAS_DUBLIN, FIONA, MAEVE, PERCURSO_EN, RONAN, SIOBHAN, UNIDADES_EN } from '../../content/conversa/dublin.ts'
+import { AISLING, AOIFE, CIARAN, COLIN, DECLAN, EOIN, FICHAS_DUBLIN, FIONA, MAEVE, PADRAIG, PERCURSO_EN, RONAN, SIOBHAN, UNIDADES_EN } from '../../content/conversa/dublin.ts'
 import { FICHAS } from '../../content/conversa/index.ts'
 import { dublin } from '../../content/dublin.ts'
 import { LEX_DUBLIN } from '../../content/dublin-lexico.ts'
@@ -64,7 +64,6 @@ const ITENS: readonly ItemCurriculo[] = curriculoEn?.itens ?? [...FIXTURE_CAN, .
 const IDS = new Set(ITENS.map(i => i.id))
 
 const ORIGINAIS_6 = ['aoife', 'ciaran', 'maeve', 'niamh', 'orla', 'seamus'] as const
-const LOTE_1_4 = ['eoin', 'fiona', 'ronan', 'siobhan'] as const
 const EX_DERIVADOS_8 = ['aisling', 'colin', 'declan', 'eoin', 'fiona', 'padraig', 'ronan', 'siobhan'] as const
 const TODOS_14 = [...ORIGINAIS_6, ...EX_DERIVADOS_8].sort()
 
@@ -263,6 +262,105 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
     expect(tudoSiobhan).toMatch(/Eoin/)
   })
 
+  it('Declan, Pádraig, Aisling e Colin têm fichas autorais ricas, alinhadas às cenas e sem falas locais engessadas', () => {
+    // Declan (Temple Bar / The Liffey Lantern — alinhado a dublin-mercado-pub.ts)
+    const tudoDeclan = [DECLAN.quem, DECLAN.personalidade, DECLAN.jeitoDeEnsinar, DECLAN.humor, ...DECLAN.gostos, ...DECLAN.opinioes, ...DECLAN.relacoes, ...DECLAN.fatos].join(' ')
+    expect(DECLAN).toMatchObject({ cenaPrimeiro: true, genero: 'm' })
+    expect(DECLAN.oferece).toBeUndefined()
+    expect(DECLAN.jeitoDeEnsinar).toMatch(/compasso|entonação|ritmo/i)
+    expect(DECLAN.jeitoDeEnsinar).toMatch(/slow air.*jig|craic/i)
+    expect(tudoDeclan).toMatch(/Temple Bar/)
+    expect(tudoDeclan).toMatch(/The Liffey Lantern/)
+    expect(tudoDeclan).toMatch(/oito/)
+    expect(tudoDeclan).toMatch(/slow air/i)
+    expect(tudoDeclan).toMatch(/jig/i)
+    expect(tudoDeclan).toMatch(/dueto|segundo verso/i)
+    expect(tudoDeclan).toMatch(/partitura|tune sheet/i)
+    expect(tudoDeclan).toMatch(/buskers.*Grafton Street|Grafton Street/i)
+    expect(tudoDeclan).toMatch(/Windmill Lane/)
+    expect(tudoDeclan).toMatch(/Aoife/)
+    expect(tudoDeclan).toMatch(/Aisling/)
+    expect(tudoDeclan).toMatch(/Ciarán/)
+    expect(DECLAN.local.saudacao.length).toBeGreaterThanOrEqual(2)
+    expect(DECLAN.local.outro.length).toBeGreaterThanOrEqual(2)
+    expect(Object.values(DECLAN.local).flat().map(f => f.orig).join(' ')).not.toMatch(/bring your dancing shoes/i)
+
+    // Pádraig (Moore Street Market — alinhado a dublin-mercado-pub.ts)
+    const tudoPadraig = [PADRAIG.quem, PADRAIG.personalidade, PADRAIG.jeitoDeEnsinar, PADRAIG.humor, ...PADRAIG.gostos, ...PADRAIG.opinioes, ...PADRAIG.relacoes, ...PADRAIG.fatos].join(' ')
+    expect(PADRAIG).toMatchObject({ cenaPrimeiro: true, genero: 'm' })
+    expect(PADRAIG.oferece).toEqual([expect.objectContaining({ item: 'dublin-stew-veg', preco: 450 })])
+    expect(PADRAIG.jeitoDeEnsinar).toMatch(/preços quebrados|four fifty/i)
+    expect(PADRAIG.jeitoDeEnsinar).toMatch(/comparativos/i)
+    expect(PADRAIG.jeitoDeEnsinar).toMatch(/barganhar|negociação/i)
+    expect(tudoPadraig).toMatch(/Moore Street/)
+    expect(tudoPadraig).toMatch(/4,50 €/)
+    expect(tudoPadraig).toMatch(/4,00 €/)
+    expect(tudoPadraig).toMatch(/North County Dublin/)
+    expect(tudoPadraig).toMatch(/Rush/)
+    expect(tudoPadraig).toMatch(/Lusk/)
+    expect(tudoPadraig).toMatch(/Henry Street/)
+    expect(tudoPadraig).toMatch(/O’Connell Street/)
+    expect(tudoPadraig).toMatch(/GPO/)
+    expect(tudoPadraig).toMatch(/1916/)
+    expect(tudoPadraig).toMatch(/Spire/)
+    expect(tudoPadraig).toMatch(/Niamh/)
+    expect(tudoPadraig).toMatch(/Aoife/)
+    expect(tudoPadraig).toMatch(/Ciarán/)
+    expect(PADRAIG.local.saudacao.length).toBeGreaterThanOrEqual(2)
+    expect(PADRAIG.local.outro.length).toBeGreaterThanOrEqual(2)
+    expect(Object.values(PADRAIG.local).flat().map(f => f.orig).join(' ')).not.toMatch(/potatoes, carrots, onions/i)
+
+    // Aisling (Grafton Street — alinhada a dublin-mercado-pub.ts)
+    const tudoAisling = [AISLING.quem, AISLING.personalidade, AISLING.jeitoDeEnsinar, AISLING.humor, ...AISLING.gostos, ...AISLING.opinioes, ...AISLING.relacoes, ...AISLING.fatos].join(' ')
+    expect(AISLING).toMatchObject({ cenaPrimeiro: true, genero: 'f' })
+    expect(AISLING.oferece).toBeUndefined()
+    expect(AISLING.jeitoDeEnsinar).toMatch(/cores.*clima.*luz|cores, adjetivos de clima e luz/i)
+    expect(AISLING.jeitoDeEnsinar).toMatch(/gostos pessoais/i)
+    expect(AISLING.jeitoDeEnsinar).toMatch(/passar recados/i)
+    expect(tudoAisling).toMatch(/Grafton Street/)
+    expect(tudoAisling).toMatch(/busker/i)
+    expect(tudoAisling).toMatch(/aquarela/i)
+    expect(tudoAisling).toMatch(/2,00 €/)
+    expect(tudoAisling).toMatch(/segundo verso/i)
+    expect(tudoAisling).toMatch(/oito/)
+    expect(tudoAisling).toMatch(/Fusiliers’ Arch/)
+    expect(tudoAisling).toMatch(/National Gallery/)
+    expect(tudoAisling).toMatch(/Orla/)
+    expect(tudoAisling).toMatch(/Declan/)
+    expect(tudoAisling).toMatch(/Rónán/)
+    expect(AISLING.local.saudacao.length).toBeGreaterThanOrEqual(2)
+    expect(AISLING.local.outro.length).toBeGreaterThanOrEqual(2)
+    expect(Object.values(AISLING.local).flat().map(f => f.orig).join(' ')).not.toMatch(/i sing and draw on grafton street every day/i)
+
+    // Colin (Liffey Quays / Connolly Station — alinhado a dublin-cultura-parque.ts)
+    const tudoColin = [COLIN.quem, COLIN.personalidade, COLIN.jeitoDeEnsinar, COLIN.humor, ...COLIN.gostos, ...COLIN.opinioes, ...COLIN.relacoes, ...COLIN.fatos].join(' ')
+    expect(COLIN).toMatchObject({ cenaPrimeiro: true, genero: 'm' })
+    expect(COLIN.oferece).toBeUndefined()
+    expect(COLIN.jeitoDeEnsinar).toMatch(/direções.*rio/i)
+    expect(COLIN.jeitoDeEnsinar).toMatch(/transporte/i)
+    expect(COLIN.jeitoDeEnsinar).toMatch(/gírias.*inglês neutro/i)
+    expect(tudoColin).toMatch(/Irish Rail/)
+    expect(tudoColin).toMatch(/Connolly Station/)
+    expect(tudoColin).toMatch(/Liffey Quays/)
+    expect(tudoColin).toMatch(/Sra\. Byrne/)
+    expect(tudoColin).toMatch(/porta azul/)
+    expect(tudoColin).toMatch(/18/)
+    expect(tudoColin).toMatch(/Merrion Square/)
+    expect(tudoColin).toMatch(/bilhete do Séamus/i)
+    expect(tudoColin).toMatch(/de graça|gratuita/i)
+    expect(tudoColin).toMatch(/North Quays/)
+    expect(tudoColin).toMatch(/South Quays/)
+    expect(tudoColin).toMatch(/Custom House/)
+    expect(tudoColin).toMatch(/Docklands/)
+    expect(tudoColin).toMatch(/DART/)
+    expect(tudoColin).toMatch(/Luas/)
+    expect(tudoColin).toMatch(/Siobhán/)
+    expect(tudoColin).toMatch(/Ciarán/)
+    expect(tudoColin).toMatch(/Séamus/)
+    expect(COLIN.local.saudacao.length).toBeGreaterThanOrEqual(2)
+    expect(COLIN.local.outro.length).toBeGreaterThanOrEqual(2)
+  })
+
   it('preços da tabela canônica (centavos) e quem não vende', () => {
     const tabela = Object.fromEntries(Object.values(F).map(f => [f.id, (f.oferece ?? []).map(o => [o.item, o.preco])]))
     expect(tabela).toEqual({
@@ -304,10 +402,10 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
     }
   })
 
-  it('objetos das 6 originais e do lote 1 (ronan, fiona, eoin, siobhan) têm en.lex.* em LEX_DUBLIN e curriculoEn, sem falsos positivos em pt', () => {
+  it('objetos de todos os 14 moradores (100% de Dublin) têm en.lex.* em LEX_DUBLIN e curriculoEn, sem falsos positivos em pt', () => {
     const lexIds = new Set(LEX_DUBLIN.map(i => i.id))
     const slugsCobertos = new Set<string>()
-    for (const id of [...ORIGINAIS_6, ...LOTE_1_4]) for (const o of F[id].objetos) {
+    for (const id of TODOS_14) for (const o of F[id].objetos) {
       const slug = o.orig.replace(/^(?:the|a|an)\s+/i, '').toLowerCase().replace(/\s+/g, '-')
       const lexId = `en.lex.${slug}`
       expect(lexIds.has(lexId), `${id}: ${o.orig} (${lexId}) em LEX_DUBLIN`).toBe(true)
@@ -315,7 +413,8 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
       expect(acharItens('en', ITENS, o.orig), `${id}: acharItens("${o.orig}")`).toContain(lexId)
       slugsCobertos.add(lexId)
     }
-    expect(slugsCobertos.size).toBeGreaterThanOrEqual(25)
+    expect(slugsCobertos.size).toBe(LEX_DUBLIN.length)
+    expect(slugsCobertos.size).toBeGreaterThanOrEqual(33)
     expect(acharItens('en', ITENS, 'A cup of tea, please.')).toEqual(expect.arrayContaining(['en.lex.tea', 'en.can.pedir-comida']))
     expect(acharItens('en', ITENS, 'Could I have an Irish stew?')).toContain('en.lex.irish-stew')
     expect(acharItens('en', ITENS, 'Where is the Book of Kells?')).toEqual(expect.arrayContaining(['en.lex.book-of-kells', 'en.can.localizar']))
@@ -328,6 +427,22 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
     expect(acharItens('en', ITENS, 'He drew the Georgian door in his notebook.')).toEqual(
       expect.arrayContaining(['en.lex.door', 'en.lex.notebook']),
     )
+    expect(acharItens('en', ITENS, 'Declan put the fiddle bow on the tune sheet.')).toEqual(
+      expect.arrayContaining(['en.lex.fiddle', 'en.lex.bow', 'en.lex.tune-sheet']),
+    )
+    expect(acharItens('en', ITENS, 'Pádraig weighed the vegetables on the scales.')).toEqual(
+      expect.arrayContaining(['en.lex.vegetables', 'en.lex.scales']),
+    )
+    expect(acharItens('en', ITENS, 'Aisling painted postcards in her sketchbook with watercolours.')).toEqual(
+      expect.arrayContaining(['en.lex.postcard', 'en.lex.sketchbook', 'en.lex.watercolours']),
+    )
+    expect(acharItens('en', ITENS, 'She uses watercolors too.')).toContain('en.lex.watercolours')
+    expect(acharItens('en', ITENS, 'Colin parked his bicycle by the quay wall along the Liffey Quays.')).toEqual(
+      expect.arrayContaining(['en.lex.bicycle', 'en.lex.quay-wall']),
+    )
+    expect(acharItens('en', ITENS, 'I ride my bike by the quays.')).toEqual(
+      expect.arrayContaining(['en.lex.bicycle', 'en.lex.quay-wall']),
+    )
     // português não gera evidência falsa de en.lex
     for (const t of [
       'quero um chá',
@@ -337,6 +452,9 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
       'o cachorro perdeu a coleira vermelha e a guia perto do banco do lago',
       'atravessei a ponte sobre o rio pelo arco até o canteiro de flores',
       'anotei no meu caderno a porta da praça',
+      'gosto de partitura, arco de violino e balança de feira',
+      'meu caderno de desenhos tem aquarelas da cidade',
+      'vou andar de bike e de bicicleta pelas quays perto do muro do cais',
     ]) {
       expect(acharItens('en', ITENS, t).filter(id => id.startsWith('en.lex.')), t).toEqual([])
     }
@@ -443,11 +561,13 @@ describe('Dublin: modo local (sem API) em inglês', () => {
     expect(local('seamus', 'A guidebook, please')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-pocket-guide' })
     expect(local('seamus', 'A pot of tea, please')).toMatchObject({ acao: 'oferecer_item', item: 'dublin-tea' })
   })
-  it('recusa de venda: Ciarán, Maeve, Rónán, Fiona, Eoin e Siobhán não vendem nada, nem com pedido explícito', () => {
-    for (const npc of ['ciaran', 'maeve', 'ronan', 'fiona', 'eoin', 'siobhan']) for (const t of ['A cup of tea, please', "I'd like a guidebook", 'Can I have a map, please?']) {
-      const r = local(npc, t)
-      expect(r.acao, `${npc}: ${t}`).not.toBe('oferecer_item')
-      expect(r.item, `${npc}: ${t}`).toBe('')
+  it('recusa de venda: os 9 moradores que não vendem recusam mesmo com pedido explícito', () => {
+    for (const npc of ['ciaran', 'maeve', 'ronan', 'fiona', 'eoin', 'siobhan', 'declan', 'aisling', 'colin']) {
+      for (const t of ['A cup of tea, please', "I'd like a guidebook", 'Can I have a bag of vegetables, please?', 'Can I have a map, please?']) {
+        const r = local(npc, t)
+        expect(r.acao, `${npc}: ${t}`).not.toBe('oferecer_item')
+        expect(r.item, `${npc}: ${t}`).toBe('')
+      }
     }
   })
 })
@@ -479,19 +599,32 @@ describe('Dublin: turno completo (processarTurno) com venda e evidência en.*', 
     for (const id of [op.objetivo, ...op.expressoes]) expect(IDS.has(id), id).toBe(true)
     expect(op.fechada.orig).not.toMatch(/\btea\b/i)
   })
-  it('processarTurno registra evidência en.lex.* dos novos objetos de ronan, fiona, eoin e siobhan', async () => {
-    const casos: [string, string, string[]][] = [
+  it('processarTurno registra evidência en.lex.* dos objetos dos 8 ex-derivados e venda canônica do Pádraig (450c)', async () => {
+    const casosSemVenda: [string, string, string[]][] = [
       ['ronan', 'Where is the flowerbed next to the lake and the bench?', ['en.lex.flowerbed', 'en.lex.lake', 'en.lex.bench']],
       ['fiona', 'I saw a small red collar and a dog lead behind the bench.', ['en.lex.red-collar', 'en.lex.lead', 'en.lex.bench']],
       ['eoin', 'Nice notebook! Did you draw the Georgian door?', ['en.lex.notebook', 'en.lex.door']],
       ['siobhan', 'Cross the bridge over the river and go through the arch.', ['en.lex.bridge', 'en.lex.river', 'en.lex.arch']],
+      ['declan', 'Can I see the tune sheet and the bow for the fiddle?', ['en.lex.tune-sheet', 'en.lex.bow', 'en.lex.fiddle']],
+      ['aisling', 'I love the watercolours in your sketchbook and that postcard.', ['en.lex.watercolours', 'en.lex.sketchbook', 'en.lex.postcard']],
+      ['colin', 'I parked my bicycle next to the quay wall by the bridge.', ['en.lex.bicycle', 'en.lex.quay-wall', 'en.lex.bridge']],
     ]
-    for (const [i, [npc, entrada, esperados]] of casos.entries()) {
-      const r = await processarTurno(partidaVazia(), ped(`t-dub-lote1-${i}`, npc, entrada), deps(T0 + i * 60_000))
+    for (const [i, [npc, entrada, esperados]] of casosSemVenda.entries()) {
+      const r = await processarTurno(partidaVazia(), ped(`t-dub-exderiv-${i}`, npc, entrada), deps(T0 + i * 60_000))
       expect(r.venda, npc).toBeFalsy()
       for (const item of esperados) {
         expect(r.evidencias.some(e => e.item === item && e.iniciativa === 'jogador'), `${npc}: ${item}`).toBe(true)
       }
+    }
+
+    const rPadraig = await processarTurno(
+      partidaVazia(),
+      ped('t-dub-padraig-veg', 'padraig', 'Can I have a bag of vegetables from the scales, please?'),
+      deps(T0 + 600_000),
+    )
+    expect(rPadraig.venda).toMatchObject({ item: 'dublin-stew-veg', preco: 450 })
+    for (const item of ['en.lex.vegetables', 'en.lex.scales', 'en.can.pedir-comida']) {
+      expect(rPadraig.evidencias.some(e => e.item === item && e.iniciativa === 'jogador'), `padraig: ${item}`).toBe(true)
     }
   })
 })
