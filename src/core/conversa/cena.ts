@@ -6,6 +6,7 @@
 import { capituloAtual, choose, encerrarConversa, has, openDialogNode, type Game } from '../game.ts'
 import type { Choice } from '../types.ts'
 import { contemFrase } from './adaptacao.ts'
+import type { PautaAula } from './tipos.ts'
 
 export interface CenaPendente {
   /** Passo atual (nó do diálogo). */
@@ -16,8 +17,27 @@ export interface CenaPendente {
   objetivos: string[]
 }
 
+/** Todos os nós/beats da árvore que pertencem a uma pauta de cena-aula (na ordem de alcance a partir do início). */
+export function beatsDaPauta(g: Game, pauta: PautaAula): string[] {
+  if (pauta.beats?.length) return [...pauta.beats]
+  const inicio = pauta.node ?? pauta.noInicial
+  if (!inicio) return []
+  const dialogo = g.city.dialog[g.state.level] ?? {}
+  const ordem: string[] = []
+  const vistos = new Set<string>()
+  const fila = [inicio]
+  while (fila.length) {
+    const id = fila.shift()!
+    if (vistos.has(id) || !dialogo[id]) continue
+    vistos.add(id)
+    ordem.push(id)
+    for (const ch of dialogo[id].choices) if (ch.next && !vistos.has(ch.next)) fila.push(ch.next)
+  }
+  return ordem.length ? ordem : [inicio]
+}
+
 /** Passo pendente da cena que o morador ainda não viveu com o jogador (null = nada pendente). */
-export function cenaPendente(g: Game, npcId: string): CenaPendente | null {
+export function cenaPendente(g: Game, npcId: string, opts?: { somenteNos?: readonly string[] }): CenaPendente | null {
   const s = g.state
   const npc = g.city.npcs.find(n => n.id === npcId)
   const cap = npc ? capituloAtual(s, npc) : null
@@ -25,10 +45,32 @@ export function cenaPendente(g: Game, npcId: string): CenaPendente | null {
   const cenas = g.city.dialog[s.level] ?? {}
   // Continua do passo em que a conversa parou; se ele sumiu (nível trocado), volta ao começo da cena.
   const id = s.cenaLivre?.[npcId] && cenas[s.cenaLivre[npcId]] ? s.cenaLivre[npcId] : cap.node
+  if (opts?.somenteNos?.length && !opts.somenteNos.includes(id)) return null
   const node = cenas[id]
   if (!node) return null
   const certas = node.choices.filter(c => c.ok && !c.info && has(s, c.if))
   return certas.length ? { node: id, certas, objetivos: (node.curriculo ?? []).filter(x => x.includes('.can.')) } : null
+}
+
+/**
+ * Estado atual do beat da árvore para enviar no `PedidoTurno` durante uma cena-aula.
+ * Quando os beats desta pauta já concluíram (`beatResolvido: true`), mantém o estado resolvido sem vazar
+ * para capítulos futuros do mesmo morador durante as fases 4 e 5.
+ */
+export function estadoBeatDaPauta(
+  g: Game,
+  npcId: string,
+  pauta: PautaAula,
+  anterior?: { beatAtual: string; beatResolvido: boolean } | null,
+): { pautaId: string; beatAtual: string; beatResolvido: boolean } {
+  if (anterior?.beatResolvido) {
+    return { pautaId: pauta.id, beatAtual: anterior.beatAtual, beatResolvido: true }
+  }
+  const beats = beatsDaPauta(g, pauta)
+  const pend = cenaPendente(g, npcId, { somenteNos: beats })
+  if (pend) return { pautaId: pauta.id, beatAtual: pend.node, beatResolvido: false }
+  const fallbackBeat = anterior?.beatAtual || pauta.node || pauta.noInicial || beats[0] || ''
+  return { pautaId: pauta.id, beatAtual: fallbackBeat, beatResolvido: true }
 }
 
 const troca = (c: Choice) => Boolean(c.cost || c.reward?.item)
@@ -40,7 +82,7 @@ const CREDITO = 1e9
  * texto = o jogo recusou (falta dinheiro) e o passo continua pendente; null = a cena não abriu.
  * `semTroca`: a conversa já cobrou e entregou neste turno; o passo conta, mas não cobra nem entrega de novo.
  */
-function passo(g: Game, npcId: string, p: CenaPendente, choice: Choice, texto: string | undefined, entrada: 'escrita' | 'fala', semTroca: boolean): { terminou: boolean } | string | null {
+function passo(g: Game, npcId: string, p: CenaPendente, choice: Choice, texto: string | undefined, entrada: 'escrita' | 'fala', semTroca: boolean): { terminou: boolean; proximo: string | null } | string | null {
   const s = g.state
   const cenasAntes = s.cenas?.length ?? 0
   if (!openDialogNode(g, p.node, npcId)) return null
@@ -65,7 +107,7 @@ function passo(g: Game, npcId: string, p: CenaPendente, choice: Choice, texto: s
   if (recusa) { s.purchaseError = null; return recusa }
   if (proximo) (s.cenaLivre ??= {})[npcId] = proximo
   else if (s.cenaLivre) delete s.cenaLivre[npcId]
-  return { terminou: !proximo }
+  return { terminou: !proximo, proximo }
 }
 
 /**
@@ -75,13 +117,27 @@ function passo(g: Game, npcId: string, p: CenaPendente, choice: Choice, texto: s
  * `terminou` = a cena acabou (não havia `next`). `faltou` = o jogo recusou o passo (sem dinheiro): nada mudou.
  * `trocaFeita`: a conversa já vendeu neste turno. O passo pago da cena (este ou o seguinte) acontece sem cobrar
  * nem entregar de novo: uma compra, uma cobrança.
+ * `somenteNos`: restringe o avanço aos nós da pauta ativa na cena-aula (nunca vaza para capítulos seguintes,
+ * e devolve `beatAtual` + `beatResolvido` para o próximo `PedidoTurno` sem encerrar a conversa antes da fase 5).
  */
-export function fecharCenaPelaConversa(g: Game, npcId: string, o: { texto: string; entrada: 'escrita' | 'fala'; objetivosResolvidos?: readonly string[]; trocaFeita?: boolean; itemVendido?: string; assistida?: boolean }): { node: string; choice: Choice; porIntencao: boolean; terminou: boolean; faltou?: string } | null {
+export function fecharCenaPelaConversa(
+  g: Game,
+  npcId: string,
+  o: {
+    texto: string
+    entrada: 'escrita' | 'fala'
+    objetivosResolvidos?: readonly string[]
+    trocaFeita?: boolean
+    itemVendido?: string
+    assistida?: boolean
+    somenteNos?: readonly string[]
+  },
+): { node: string; choice: Choice; porIntencao: boolean; terminou: boolean; faltou?: string; beatAtual: string; beatResolvido: boolean } | null {
   const s = g.state
   if (s.phase !== 'explorar') return null
-  const p = cenaPendente(g, npcId)
+  const p = cenaPendente(g, npcId, o.somenteNos?.length ? { somenteNos: o.somenteNos } : undefined)
   const chave = `${g.city.id}:${npcId}`
-  if (!p) { if (s.hero.trocasCena) delete s.hero.trocasCena[chave]; return null }
+  if (!p) { if (s.hero.trocasCena && !o.somenteNos?.length) delete s.hero.trocasCena[chave]; return null }
   if (o.itemVendido) (s.hero.trocasCena ??= {})[chave] = o.itemVendido
   const pago = (c: Choice) => Boolean(o.trocaFeita && !o.itemVendido)
     || Boolean(c.reward?.item && c.reward.item === s.hero.trocasCena?.[chave])
@@ -103,18 +159,20 @@ export function fecharCenaPelaConversa(g: Game, npcId: string, o: { texto: strin
   // Por intenção ou toque em sugestão, o passo conclui como resposta escolhida (sem crédito de produção da frase-modelo).
   const r = passo(g, npcId, p, choice, porIntencao || o.assistida ? undefined : o.texto, o.entrada, pago(choice) && troca(choice))
   if (!r) return null
-  if (typeof r === 'string') return { node: p.node, choice, porIntencao, terminou: false, faltou: r }
+  if (typeof r === 'string') return { node: p.node, choice, porIntencao, terminou: false, faltou: r, beatAtual: p.node, beatResolvido: false }
   consumir(choice)
   let terminou = r.terminou
+  let ultimoBeat = r.proximo ?? p.node
   // A conversa já vendeu: os passos pagos que restam (o "obrigado" que cobra) acontecem agora, sem cobrar de novo.
   for (let k = 0; (o.trocaFeita || s.hero.trocasCena?.[chave]) && !troca(choice) && !terminou && k < 3; k++) {
-    const q = cenaPendente(g, npcId)
+    const q = cenaPendente(g, npcId, o.somenteNos?.length ? { somenteNos: o.somenteNos } : undefined)
     const paga = q?.certas.find(c => troca(c) && pago(c))
     if (!q || !paga) break
     const rq = passo(g, npcId, q, paga, undefined, o.entrada, true)
     if (!rq || typeof rq === 'string') break
     consumir(paga)
     terminou = rq.terminou
+    ultimoBeat = rq.proximo ?? q.node
   }
-  return { node: p.node, choice, porIntencao, terminou }
+  return { node: p.node, choice, porIntencao, terminou, beatAtual: ultimoBeat, beatResolvido: terminou }
 }
