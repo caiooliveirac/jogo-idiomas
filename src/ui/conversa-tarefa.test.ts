@@ -8,31 +8,35 @@ import { world } from '../content/world.ts'
 import { rpg } from '../content/rpg.ts'
 import { FICHAS, PERCURSOS } from '../content/conversa/index.ts'
 import { curriculoDe } from '../content/curriculo/index.ts'
+import { FREIBURG_PADARIA_TROCO_A1 } from '../content/freiburg-tarefas.ts'
 import { STRASBOURG_PADARIA_TROCO_A1 } from '../content/strasbourg-tarefas.ts'
 import { CANONICAL_KNOWLEDGE } from '../core/conhecimento.ts'
 import { fichasDaCidade } from '../core/conversa/ficha-derivada.ts'
 import { aplicarConclusaoTarefa } from '../core/conversa/ponte.ts'
 import { fecharCenaPelaConversa } from '../core/conversa/cena.ts'
 import {
+  normalizarInstanciaTarefa,
   progressoTarefasVazio,
   tarefasDaCidade,
   validarInstanciaTarefa,
   type ConclusaoTarefa,
+  type InstanciaTarefa,
   type TarefaTurno,
 } from '../core/conversa/tarefa-estado.ts'
-import { renderTarefasPracaHtml } from './conversa-tarefa.ts'
+import { renderAparteProfessorHtml, renderTarefasPracaHtml } from './conversa-tarefa.ts'
 import type { Contexto, PedidoTurno, RespostaNpc } from '../core/conversa/tipos.ts'
 import { newGame, type Game } from '../core/game.ts'
 import type { ListaAlvo } from '../core/lista-alvo.ts'
 import { migrate, scoreEvidence } from '../core/pedagogia.ts'
 import { mesclarSaveConta, normalizarSaveConta } from '../core/save-conta.ts'
 import { cleanTerm, dueWords, emptyVocabStore } from '../core/vocab.ts'
-import { lerPedido } from '../../server/app.ts'
+import { lerPedido, sanitizarTarefaTurno } from '../../server/app.ts'
 import { subir } from '../../server/teste-api.ts'
 import { criarConta } from './conta.ts'
-import { criarConversaLivre, rotaConversaDaUrl, type PedidoTurnoVoz } from './conversa-livre.ts'
+import { criarConversaLivre, renderEnsinoHtml, rotaConversaDaUrl, type PedidoTurnoVoz } from './conversa-livre.ts'
 import { captureMemory, serializeSavedMemory } from './pedagogia-bridge.ts'
 
+const listaDeA1 = JSON.parse(readFileSync(new URL('../content/lista-alvo/de-a1.json', import.meta.url), 'utf8')) as ListaAlvo
 const listaFrA1 = JSON.parse(readFileSync(new URL('../content/lista-alvo/fr-a1.json', import.meta.url), 'utf8')) as ListaAlvo
 
 // ── DOM mínimo sem navegador (mesmo padrão de conversa-livre.test.ts) ──
@@ -109,7 +113,7 @@ class FakeEl {
   append(...nodes: (FakeEl | string)[]) {
     for (const n of nodes) {
       if (typeof n === 'string') this._text += n
-      else { n.parent = this; this.children.push(n) }
+      else { if (n.parent) n.remove(); n.parent = this; this.children.push(n) }
     }
   }
   remove() {
@@ -244,21 +248,28 @@ function criarJogoStrasbourg(agora = Date.UTC(2026, 11, 9, 10)): Game {
   return newGame(content, map, 'A1', { now: agora }, rpg)
 }
 
-function montarConversaStrasbourg(opts: {
+function criarJogoFreiburg(agora = Date.UTC(2026, 11, 9, 10)): Game {
+  const { content, map } = world.cities.freiburg
+  return newGame(content, map, 'A1', { now: agora }, rpg)
+}
+
+function montarConversaCidade(opts: {
+  cidade: 'strasbourg' | 'freiburg'
   g: Game
   agora?: number
+  instanciasCustom?: readonly InstanciaTarefa[]
   temAudio?: (npc: string, orig: string) => boolean
   tocarAudio?: (npc: string, orig: string, pt?: string) => boolean
   fetch?: typeof fetch
   semRede?: boolean
   apiBase?: string
-} = { g: criarJogoStrasbourg() }) {
-  const { g } = opts
+}) {
+  const { g, cidade } = opts
   const agora = opts.agora ?? Date.UTC(2026, 11, 9, 10)
-  const fichas = fichasDaCidade(g.city, FICHAS.strasbourg, CANONICAL_KNOWLEDGE.npcs)
-  const percurso = PERCURSOS.fr
-  const itens = curriculoDe('fr')!.itens
-  const instancias = tarefasDaCidade(g.city)
+  const fichas = fichasDaCidade(g.city, FICHAS[cidade], CANONICAL_KNOWLEDGE.npcs)
+  const percurso = PERCURSOS[g.city.lang]
+  const itens = curriculoDe(g.city.lang)!.itens
+  const instancias = opts.instanciasCustom ?? tarefasDaCidade(g.city)
   const store = new Map<string, string>()
   const armazenamento = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v) } }
   const conta = criarConta({
@@ -312,12 +323,35 @@ function montarConversaStrasbourg(opts: {
   return { cl, g, fichas, instancias, conta }
 }
 
+function montarConversaStrasbourg(opts: {
+  g: Game
+  agora?: number
+  instanciasCustom?: readonly InstanciaTarefa[]
+  temAudio?: (npc: string, orig: string) => boolean
+  tocarAudio?: (npc: string, orig: string, pt?: string) => boolean
+  fetch?: typeof fetch
+  semRede?: boolean
+  apiBase?: string
+} = { g: criarJogoStrasbourg() }) {
+  return montarConversaCidade({ cidade: 'strasbourg', ...opts })
+}
+
+async function aguardarTurnoLivre(raiz: FakeEl) {
+  const status = raiz.querySelector('.cl-status')
+  const inicio = Date.now()
+  while (Date.now() - inicio < 1500) {
+    await new Promise(r => setTimeout(r, 10))
+    if (!status || status.textContent !== '…') break
+  }
+  await new Promise(r => setTimeout(r, 10))
+}
+
 async function enviarPelaBarra(raiz: FakeEl, texto: string) {
   const form = raiz.querySelector('form.cl-form')!
   const input = form.querySelector('input')!
   input.value = texto
   form.requestSubmit()
-  await new Promise(r => setTimeout(r, 30))
+  await aguardarTurnoLivre(raiz)
 }
 
 describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
@@ -704,5 +738,432 @@ describe('UI das 5 fases da tarefa comunicativa (#924)', () => {
     expect(erros.some(e => e.includes('ganchoNpc inválido'))).toBe(true)
     expect(erros.some(e => e.includes('can inexistente'))).toBe(true)
     expect(erros.some(e => e.includes('item de prêmio inexistente'))).toBe(true)
+  })
+})
+
+describe('Variação em fazer, conversa pós-problema no fechamento, aparte do professor e regressão (#943)', () => {
+  function criarInstanciaComVariacaoEPosProblema(): InstanciaTarefa {
+    const raw = {
+      ...STRASBOURG_PADARIA_TROCO_A1,
+      id: 'strasbourg-padaria-variacao-pos-a1',
+      variacao: {
+        tipo: 'quantidade',
+        descricaoPt: 'A Madame Roux avisa que o último croissant acabou e pede para mudar a quantidade para três pães.',
+        fala: { orig: 'Pardon ! Trois pains, d’accord ?', rom: '', pt: 'Desculpe! Três pães, tudo bem?' },
+        respostasValidas: [
+          { orig: 'Trois pains, s’il vous plaît.', rom: '', pt: 'Três pães, por favor.' },
+          { orig: 'Je voudrais trois pains, s’il vous plaît.', rom: '', pt: 'Eu queria três pães, por favor.' },
+        ],
+        escolhasGuiadas: [
+          { orig: 'Trois pains, s’il vous plaît.', rom: '', pt: 'Três pães, por favor.' },
+          { orig: 'Oui, trois pains.', rom: '', pt: 'Sim, três pães.' },
+        ],
+        ensino: [
+          {
+            orig: 'Trois pains, s’il vous plaît.',
+            rom: '',
+            pt: 'Três pães, por favor.',
+            nota: 'Para mudar a quantidade em francês A1, basta trocar o número antes do substantivo e manter "s’il vous plaît". O plural "pains" leva -s na escrita, mas o -s final não se pronuncia; o número "trois" já mostra ao ouvinte que são vários.',
+          },
+        ],
+      },
+      conversaPosProblema: {
+        situacaoPt: 'Com o troco corrigido, a Madame Roux puxa assunto no personagem usando as expressões recém-ensinadas.',
+        abertura: { orig: 'Voilà la monnaie ! Le pain est chaud. C’est pour Bastien ?', rom: '', pt: 'Aqui está o troco! O pão está quentinho. É para o Bastien?' },
+        expressoesAlvo: ['Merci !', 'Un pain, s’il vous plaît.', 'Combien ça coûte ?'],
+        escolhasGuiadas: [
+          { orig: 'Oui, merci !', rom: '', pt: 'Sim, obrigado!' },
+          { orig: 'Merci, au revoir !', rom: '', pt: 'Obrigado, até logo!' },
+        ],
+        recapitulacao: { orig: 'Très bien ! À bientôt à la boulangerie !', rom: '', pt: 'Muito bem! Até breve na padaria!' },
+        ensino: [
+          {
+            orig: 'C’est pour Bastien ?',
+            rom: '',
+            pt: 'É para o Bastien?',
+            nota: 'Repare em "C’est pour..." seguido do nome da pessoa: você usa essa mesma estrutura simples para dizer para quem é uma compra ou um presente em qualquer loja.',
+          },
+        ],
+      },
+    }
+    return normalizarInstanciaTarefa(raw, { cidade: 'strasbourg', lang: 'fr' })!
+  }
+
+  it('(a) variação dentro de fazer: mostra mudança, aceita resposta autônoma no campo único OU ajuda guiada sem travar e separa evidência em ponte.ts', async () => {
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      await comDom(async body => {
+        const inst = criarInstanciaComVariacaoEPosProblema()
+        // Removemos conversaPosProblema aqui para isolar o fluxo da variação até o fechamento.
+        const instSoVar: InstanciaTarefa = { ...inst, conversaPosProblema: undefined }
+
+        // 1) Recuperação autônoma na variação (digitando no campo único da conversa)
+        const gAut = criarJogoStrasbourg()
+        const { cl: clAut } = montarConversaStrasbourg({ g: gAut, instanciasCustom: [instSoVar] })
+        expect(await clAut.abrir('roux')).toBe(true)
+        const raizAut = body.querySelector('#conversaLivre')!
+        // Campo único de entrada (sem input duplicado)
+        expect(raizAut.querySelectorAll('form.cl-form input').length).toBe(1)
+
+        // Passo 1: primeiro acerto → entra na subetapa 'variacao'
+        await enviarPelaBarra(raizAut, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
+        const cardVar = raizAut.querySelector('[data-tarefa-fase="fazer"][data-tarefa-subetapa="variacao"]')!
+        expect(cardVar).toBeTruthy()
+        expect(cardVar.textContent).toContain('Mudança de quantidade')
+        expect(cardVar.textContent).toContain('três pães')
+        // Nenhum campo duplicado dentro do cartão da tarefa
+        expect(cardVar.querySelectorAll('input, textarea').length).toBe(0)
+        // Todos os botões de ajuda guiada da variação têm .alvo-toque (>= 44px)
+        const btnsAjuda = cardVar.querySelectorAll('[data-tarefa-acao="ajuda-variacao"]')
+        expect(btnsAjuda.length).toBe(2)
+        for (const b of btnsAjuda) expect(b.classList.contains('alvo-toque')).toBe(true)
+
+        // Hesitação na variação: nunca diz "errado" e mantém ajudas disponíveis
+        await enviarPelaBarra(raizAut, 'hmm...')
+        expect(raizAut.querySelector('[data-tarefa-subetapa="variacao"]')).toBeTruthy()
+        expect(raizAut.querySelector('.cl-tarefa-dica')!.textContent.toLowerCase()).not.toContain('errado')
+
+        // Responde a variação autonomamente pelo campo único da conversa
+        await enviarPelaBarra(raizAut, 'Trois pains, s’il vous plaît.')
+        expect(gAut.state.tarefas?.porId[instSoVar.id]?.variacaoConcluida).toBe(true)
+        expect(gAut.state.tarefas?.porId[instSoVar.id]?.variacaoAutonoma).toBe(true)
+        expect(raizAut.querySelector('[data-tarefa-etapa="troco"]')).toBeTruthy()
+
+        // Reclama do troco e conclui
+        await enviarPelaBarra(raizAut, 'Ce n’est pas juste.')
+        const fechAut = raizAut.querySelector('[data-tarefa-fase="fechamento"]')!
+        expect(fechAut).toBeTruthy()
+        expect(fechAut.textContent).toContain('resolvida sozinho')
+
+        // Evidência honesta em ponte.ts: variação autônoma = recuperacao-plena (demonstrado = 1)
+        const evVarAut = gAut.state.evidence.find(e => e.challengeId === `tarefa:${instSoVar.id}:variacao`)!
+        expect(evVarAut).toBeTruthy()
+        expect(scoreEvidence(evVarAut).nivel).toBe('recuperacao-plena')
+        expect(scoreEvidence(evVarAut).demonstrado).toBe(1)
+        // Expressão da variação foi gravada no vocab.ts (sem SRS paralelo)
+        const entVar = Object.values(gAut.state.vocab.entries).find(e => e.termo === cleanTerm('Trois pains, s’il vous plaît.'))!
+        expect(entVar).toBeTruthy()
+        expect(entVar.recuperacoes).toBeGreaterThan(0)
+        clAut.fechar()
+
+        // 2) Resolução da variação via botão de ajuda guiada (não trava; evidência separada como assistida)
+        const gAj = criarJogoStrasbourg()
+        const { cl: clAj } = montarConversaStrasbourg({ g: gAj, instanciasCustom: [instSoVar] })
+        expect(await clAj.abrir('roux')).toBe(true)
+        const raizAj = body.querySelector('#conversaLivre')!
+        await enviarPelaBarra(raizAj, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
+        const btnAjuda = raizAj.querySelector('[data-tarefa-acao="ajuda-variacao"]')!
+        btnAjuda.click()
+        await aguardarTurnoLivre(raizAj)
+        expect(gAj.state.tarefas?.porId[instSoVar.id]?.variacaoConcluida).toBe(true)
+        expect(gAj.state.tarefas?.porId[instSoVar.id]?.variacaoAutonoma).toBe(false)
+        await enviarPelaBarra(raizAj, 'Ce n’est pas juste.')
+        const evVarAj = gAj.state.evidence.find(e => e.challengeId === `tarefa:${instSoVar.id}:variacao`)!
+        expect(evVarAj).toBeTruthy()
+        expect(scoreEvidence(evVarAj).nivel).toBe('reconhecimento-assistido')
+        expect(scoreEvidence(evVarAj).demonstrado).toBe(0)
+        expect(evVarAj.assists).toContain('escolha-guiada')
+        clAj.fechar()
+      })
+      expect(errSpy).not.toHaveBeenCalled()
+      expect(warnSpy).not.toHaveBeenCalled()
+    } finally {
+      errSpy.mockRestore()
+      warnSpy.mockRestore()
+    }
+  })
+
+  it('(b) conversa depois do problema no fechamento: não encerra cedo, mantém campo único, exibe recapitulação + resumo e conclui de forma idempotente (por resposta e por botão explícito)', async () => {
+    await comDom(async body => {
+      const agora = Date.UTC(2026, 11, 9, 10)
+      const inst = criarInstanciaComVariacaoEPosProblema()
+
+      // Fluxo 1: jogador responde no campo único da conversa após o obstáculo
+      const g1 = criarJogoStrasbourg(agora)
+      const { cl: cl1 } = montarConversaStrasbourg({ g: g1, agora, instanciasCustom: [inst] })
+      expect(await cl1.abrir('roux')).toBe(true)
+      const raiz1 = body.querySelector('#conversaLivre')!
+
+      await enviarPelaBarra(raiz1, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
+      await enviarPelaBarra(raiz1, 'Trois pains, s’il vous plaît.')
+      await enviarPelaBarra(raiz1, 'Ce n’est pas juste.')
+
+      // Abre na subetapa conversa_pos_problema SEM encerrar cedo nem esconder o campo único
+      expect(cl1.aberta()).toBe(true)
+      const cardPos = raiz1.querySelector('[data-tarefa-fase="fechamento"][data-tarefa-subetapa="conversa_pos_problema"]')!
+      expect(cardPos).toBeTruthy()
+      expect(cardPos.textContent).toContain('C’est pour Bastien ?')
+      expect(cardPos.textContent).toContain('Expressões para retomar')
+      expect(cardPos.querySelectorAll('input, textarea').length).toBe(0)
+      const form1 = raiz1.querySelector('form.cl-form')!
+      expect(form1.hidden).toBe(false)
+      expect(raiz1.querySelectorAll('form.cl-form input').length).toBe(1)
+      expect(g1.state.tarefas?.porId[inst.id]?.premioAplicado).toBeFalsy()
+
+      // Botões da conversa pós-problema têm .alvo-toque
+      for (const b of cardPos.querySelectorAll('button')) {
+        expect(b.classList.contains('alvo-toque')).toBe(true)
+      }
+
+      // Jogador responde no personagem pelo campo único
+      await enviarPelaBarra(raiz1, 'Oui, merci !')
+      const cardFechFinal = raiz1.querySelector('[data-tarefa-fase="fechamento"]')!
+      expect(cardFechFinal).toBeTruthy()
+      expect(cardFechFinal.dataset.tarefaSubetapa).toBeUndefined()
+      expect(cardFechFinal.querySelector('[data-tarefa-recap]')!.textContent).toContain('À bientôt à la boulangerie !')
+      expect(cardFechFinal.textContent).toContain('Você disse:')
+      expect(cardFechFinal.textContent).toContain('Um nativo diria:')
+      expect(cardFechFinal.textContent).toContain('Também dá para dizer:')
+      expect(cardFechFinal.textContent).toContain('Gravado no Caderno')
+      expect(cardFechFinal.textContent).toContain('Fase 5 · Reencontro')
+
+      // Conclusão gravou no vocab.ts, agendou reencontros e é idempotente
+      expect(g1.state.tarefas?.porId[inst.id]?.premioAplicado).toBe(true)
+      expect(g1.state.tarefas?.porId[inst.id]?.conversaPosProblemaConcluida).toBe(true)
+      expect(g1.state.tarefas?.reencontros.length).toBe(3)
+      const termosVocab = Object.values(g1.state.vocab.entries).map(e => e.termo)
+      expect(termosVocab).toContain(cleanTerm('Trois pains, s’il vous plaît.'))
+      expect(termosVocab).toContain(cleanTerm('Oui, merci !'))
+      const repetido = aplicarConclusaoTarefa(g1, {
+        tarefaId: inst.id,
+        lang: 'fr',
+        cidade: 'strasbourg',
+        npcObstaculo: 'roux',
+        rota: 'completa',
+        qualidade: 'sozinho',
+        variacaoConcluida: true,
+        variacaoAutonoma: true,
+        conversaPosProblemaConcluida: true,
+        premio: STRASBOURG_PADARIA_TROCO_A1.premios.sozinho,
+        fechamento: {
+          voceDisse: 'teste',
+          nativoDiria: STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fechamento.nativo,
+          tambemDaParaDizer: STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fechamento.tambem,
+          expressoesUsadas: [],
+          expressoesFaltantes: [],
+        },
+        reencontros: STRASBOURG_PADARIA_TROCO_A1.reencontro,
+      }, agora + 500)
+      expect(repetido.aplicada).toBe(false)
+      cl1.fechar()
+
+      // Fluxo 2: botão explícito "Concluir e ver resumo" encerra sem nunca travar
+      const g2 = criarJogoStrasbourg(agora)
+      const { cl: cl2 } = montarConversaStrasbourg({ g: g2, agora, instanciasCustom: [inst] })
+      expect(await cl2.abrir('roux')).toBe(true)
+      const raiz2 = body.querySelector('#conversaLivre')!
+      await enviarPelaBarra(raiz2, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
+      await enviarPelaBarra(raiz2, 'Trois pains, s’il vous plaît.')
+      await enviarPelaBarra(raiz2, 'Ce n’est pas juste.')
+      const btnConcluir = raiz2.querySelector('[data-tarefa-acao="concluir-pos-problema"]')!
+      expect(btnConcluir).toBeTruthy()
+      expect(btnConcluir.classList.contains('alvo-toque')).toBe(true)
+      btnConcluir.click()
+      expect(raiz2.querySelector('[data-tarefa-recap]')!.textContent).toContain('À bientôt à la boulangerie !')
+      expect(g2.state.tarefas?.porId[inst.id]?.premioAplicado).toBe(true)
+      cl2.fechar()
+    })
+  })
+
+  it('(c) aparte do professor (Canal 2, compatível com #819) exibe texto longo sem truncar, sem erro de console nem campo duplicado, e server/app.ts sanitiza novas subetapas', async () => {
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const notaLonga = 'Explicação completa sem teto de palavras: quando o morador pede uma mudança de quantidade na padaria, você mantém a mesma estrutura polida com "s’il vous plaît" e só troca o numeral antes do produto. Esse padrão funciona também para horários e cores em qualquer cidade do jogo, sem precisar decorar frases isoladas.'
+    try {
+      // Renderização pura do Canal 2 (sem truncamento)
+      const htmlPuro = renderAparteProfessorHtml(
+        [{ orig: 'Trois pains, s’il vous plaît.', rom: '', pt: 'Três pães, por favor.', nota: notaLonga }],
+        { orig: true, rom: false, pt: true },
+        'fr',
+      )
+      expect(htmlPuro).toContain('cl-ensino-grupo')
+      expect(htmlPuro).toContain('Aparte do professor')
+      expect(decodeHtml(htmlPuro)).toContain(notaLonga)
+      expect(decodeHtml(renderEnsinoHtml([{ orig: 'Trois pains, s’il vous plaît.', rom: '', pt: 'Três pães, por favor.', nota: notaLonga }], { orig: true, rom: false, pt: true }, 'fr'))).toContain(notaLonga)
+
+      // Sanitização direta em server/app.ts para as novas subetapas (sem hardcoding de cidade)
+      const sanVar = sanitizarTarefaTurno({
+        id: 'qualquer-cidade-tarefa-a1',
+        fase: 'fazer',
+        subetapa: 'variacao',
+        papel: 'obstaculo',
+        variacao: { tipo: 'horario', descricaoPt: 'Mudou o horário para 15h.', fala: { orig: 'À quinze heures ?', rom: '', pt: 'Às 15h?' } },
+      })
+      expect(sanVar?.subetapa).toBe('variacao')
+      expect(sanVar?.variacao?.tipo).toBe('horario')
+
+      const sanPos = sanitizarTarefaTurno({
+        id: 'qualquer-cidade-tarefa-a1',
+        fase: 'fechamento',
+        subetapa: 'conversa_pos_problema',
+        papel: 'obstaculo',
+        conversaPosProblema: { situacaoPt: 'Conversa de fechamento', abertura: { orig: 'C’est bon ?', rom: '', pt: 'Tudo certo?' }, expressoesAlvo: ['Merci !'] },
+      })
+      expect(sanPos?.subetapa).toBe('conversa_pos_problema')
+      expect(sanPos?.conversaPosProblema?.expressoesAlvo).toEqual(['Merci !'])
+
+      // Subetapa inválida é descartada sem quebrar o payload
+      const sanInvalida = sanitizarTarefaTurno({ id: 'tarefa-x', fase: 'fazer', subetapa: 'subetapa-falsa' })
+      expect(sanInvalida?.id).toBe('tarefa-x')
+      expect(sanInvalida?.subetapa).toBeUndefined()
+
+      // Fluxo via servidor HTTP real (server/app.ts): repassa subetapas e exibe Canal 2 retornado pela API sem truncar
+      const contextosRecebidos: (Contexto & { tarefa?: TarefaTurno })[] = []
+      const srv = await subir(async c => {
+        contextosRecebidos.push(c.contexto as Contexto & { tarefa?: TarefaTurno })
+        const resp: RespostaNpc = {
+          fala: [{ orig: 'D’accord !', rom: '', pt: 'Tudo bem!' }],
+          sentido: 'ok',
+          entendeu: true,
+          reformulacao: [],
+          correcao: [],
+          ensino: [{ orig: 'Trois pains, s’il vous plaît.', rom: '', pt: 'Três pães, por favor.', nota: notaLonga }],
+          sugestoes: [],
+          lembrar: [],
+          mencionadas: [],
+          cumpridas: [],
+          apelido: '',
+          improvisos: [],
+          assunto: 'padaria',
+          acao: 'nenhuma',
+          item: '',
+        }
+        return { r: resp, m: { modelo: 'teste-aparte', latenciaMs: 4, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } }
+      })
+      const ap = srv()
+
+      await comDom(async body => {
+        const inst = criarInstanciaComVariacaoEPosProblema()
+        const g = criarJogoStrasbourg()
+        const { cl } = montarConversaStrasbourg({ g, instanciasCustom: [inst], fetch: ap.fetch, apiBase: srv.base, semRede: false })
+        expect(await cl.abrir('roux')).toBe(true)
+        const raiz = body.querySelector('#conversaLivre')!
+        // Canal 2 exibido na abertura sem truncar
+        const grupo = raiz.querySelector('.cl-ensino-grupo')!
+        expect(grupo).toBeTruthy()
+        expect(grupo.textContent).toContain('Aparte do professor')
+        expect(grupo.textContent).toContain(notaLonga)
+        expect(raiz.querySelectorAll('form.cl-form input').length).toBe(1)
+
+        // Entra em variação → próximo turno envia subetapa 'variacao' ao servidor
+        await enviarPelaBarra(raiz, STRASBOURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
+        await enviarPelaBarra(raiz, 'Trois pains, s’il vous plaît.')
+        expect(contextosRecebidos.some(c => c.tarefa?.subetapa === 'variacao')).toBe(true)
+
+        // Resolve troco → entra em 'conversa_pos_problema' → próximo turno envia subetapa 'conversa_pos_problema' ao servidor
+        await enviarPelaBarra(raiz, 'Ce n’est pas juste.')
+        await enviarPelaBarra(raiz, 'Oui, merci !')
+        expect(contextosRecebidos.some(c => c.tarefa?.subetapa === 'conversa_pos_problema')).toBe(true)
+        expect(raiz.querySelectorAll('form.cl-form input').length).toBe(1)
+        cl.fechar()
+      })
+
+      // Validador de entrega valida variacao e conversaPosProblema quando declarados
+      const city = world.cities.strasbourg.content
+      const fichas = fichasDaCidade(city, FICHAS.strasbourg, CANONICAL_KNOWLEDGE.npcs)
+      const ctxVal = { city, fichas, curriculo: curriculoDe('fr')!, listaAlvo: listaFrA1, rpg }
+      expect(validarInstanciaTarefa({
+        ...STRASBOURG_PADARIA_TROCO_A1,
+        variacao: {
+          tipo: 'quantidade',
+          descricaoPt: 'Mudar para três pães.',
+          fala: { orig: 'Trois pains ?', rom: '', pt: 'Três pães?' },
+          respostasValidas: [{ orig: 'Trois pains, s’il vous plaît.', rom: '', pt: 'Três pães, por favor.' }],
+        },
+        conversaPosProblema: {
+          abertura: { orig: 'C’est bon ?', rom: '', pt: 'Tudo bem?' },
+          recapitulacao: { orig: 'Merci, au revoir !', rom: '', pt: 'Obrigado, até logo!' },
+        },
+      }, ctxVal)).toEqual([])
+
+      const errosOpc = validarInstanciaTarefa({
+        ...STRASBOURG_PADARIA_TROCO_A1,
+        variacao: { descricaoPt: '', fala: { orig: '', rom: '', pt: '' }, respostasValidas: [] },
+        conversaPosProblema: { abertura: { orig: '', rom: '', pt: '' }, recapitulacao: { orig: '', rom: '', pt: '' } },
+      }, ctxVal)
+      expect(errosOpc.some(e => e.includes('variacao'))).toBe(true)
+      expect(errosOpc.some(e => e.includes('conversaPosProblema'))).toBe(true)
+
+      expect(errSpy).not.toHaveBeenCalled()
+      expect(warnSpy).not.toHaveBeenCalled()
+    } finally {
+      errSpy.mockRestore()
+      warnSpy.mockRestore()
+    }
+  })
+
+  it('(d) regressão Freiburg e Strasbourg: URLs diretas, validador limpo e fluxo ponta-a-ponta de Freiburg sem alterar dados das cidades', async () => {
+    // URLs diretas
+    const fichasFr = fichasDaCidade(world.cities.strasbourg.content, FICHAS.strasbourg, CANONICAL_KNOWLEDGE.npcs)
+    const tarefasFr = tarefasDaCidade(world.cities.strasbourg.content)
+    expect(rotaConversaDaUrl(new URLSearchParams('cidade=strasbourg&tarefa=strasbourg-padaria-troco-a1'), fichasFr, tarefasFr))
+      .toEqual({ npc: 'bastien', nivel: 'A1', voz: false, teste: false, tarefa: 'strasbourg-padaria-troco-a1' })
+
+    const fichasDe = fichasDaCidade(world.cities.freiburg.content, FICHAS.freiburg, CANONICAL_KNOWLEDGE.npcs)
+    const tarefasDe = tarefasDaCidade(world.cities.freiburg.content)
+    expect(rotaConversaDaUrl(new URLSearchParams('cidade=freiburg&tarefa=freiburg-padaria-troco-a1'), fichasDe, tarefasDe))
+      .toEqual({ npc: 'sommer', nivel: 'A1', voz: false, teste: false, tarefa: 'freiburg-padaria-troco-a1' })
+
+    // Validador de entrega passa em ambas as cidades
+    expect(validarInstanciaTarefa(FREIBURG_PADARIA_TROCO_A1, {
+      city: world.cities.freiburg.content,
+      fichas: fichasDe,
+      curriculo: curriculoDe('de')!,
+      listaAlvo: listaDeA1,
+      rpg,
+    })).toEqual([])
+    expect(validarInstanciaTarefa(STRASBOURG_PADARIA_TROCO_A1, {
+      city: world.cities.strasbourg.content,
+      fichas: fichasFr,
+      curriculo: curriculoDe('fr')!,
+      listaAlvo: listaFrA1,
+      rpg,
+    })).toEqual([])
+
+    // Fluxo ponta-a-ponta em Freiburg (sommer → nico → hug → fechamento + keks-hug + vocab.ts → reencontro yilmaz)
+    await comDom(async body => {
+      const agora = Date.UTC(2026, 11, 9, 10)
+      const g = criarJogoFreiburg(agora)
+      const saldoInicial = g.state.hero.money
+      const { cl } = montarConversaCidade({ cidade: 'freiburg', g, agora })
+
+      expect(await cl.abrir('sommer')).toBe(true)
+      let raiz = body.querySelector('#conversaLivre')!
+      expect(raiz.querySelector('[data-tarefa-fase="gancho"]')!.textContent).toContain('Frau Sommer')
+      raiz.querySelector('[data-tarefa-acao="iniciar"]')!.click()
+      expect(g.state.tarefas?.porId['freiburg-padaria-troco-a1']?.fase).toBe('mentor')
+      cl.fechar()
+
+      expect(await cl.abrir('nico')).toBe(true)
+      raiz = body.querySelector('#conversaLivre')!
+      expect(raiz.querySelector('[data-tarefa-fase="mentor"]')).toBeTruthy()
+      raiz.querySelector('[data-tarefa-acao="avancar-fazer"]')!.click()
+      expect(g.state.tarefas?.porId['freiburg-padaria-troco-a1']?.fase).toBe('fazer')
+      cl.fechar()
+
+      expect(await cl.abrir('hug')).toBe(true)
+      raiz = body.querySelector('#conversaLivre')!
+      expect(raiz.querySelector('[data-tarefa-fase="fazer"]')).toBeTruthy()
+      expect(raiz.querySelectorAll('form.cl-form input').length).toBe(1)
+      await enviarPelaBarra(raiz, FREIBURG_PADARIA_TROCO_A1.rotas.completa.fala.orig)
+      expect(g.state.tarefas?.porId['freiburg-padaria-troco-a1']?.etapaFazer).toBe('troco')
+      await enviarPelaBarra(raiz, 'Das stimmt nicht.')
+      const fech = raiz.querySelector('[data-tarefa-fase="fechamento"]')!
+      expect(fech).toBeTruthy()
+      expect(fech.textContent).toContain('Você disse:')
+      expect(fech.textContent).toContain('Gravado no Caderno')
+      expect(g.state.hero.money).toBe(saldoInicial + 60)
+      expect(g.state.hero.items['keks-hug']).toBe(1)
+      cl.fechar()
+
+      // Fase 5: reencontro com Frau Yilmaz
+      expect(await cl.abrir('yilmaz')).toBe(true)
+      raiz = body.querySelector('#conversaLivre')!
+      expect(raiz.querySelector('[data-tarefa-fase="reencontro"]')).toBeTruthy()
+      await enviarPelaBarra(raiz, 'Das stimmt nicht.')
+      expect(g.state.tarefas?.reencontros.find(r => r.npc === 'yilmaz')?.cumprido).toBe(true)
+      cl.fechar()
+    })
   })
 })

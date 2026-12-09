@@ -108,6 +108,7 @@ export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agor
     && !conclusao.assistida
     && !conclusao.apontou
     && conclusao.rota !== 'minima'
+    && conclusao.variacaoAutonoma !== false
 
   // 1) Prêmio por qualidade via applyReward
   const xpPadrao = conclusao.qualidade === 'sozinho' ? 35 : conclusao.qualidade === 'comAjuda' ? 20 : 10
@@ -152,7 +153,31 @@ export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agor
     cena: `conversa:${conclusao.npcObstaculo}`,
     frase: conclusao.fechamento.voceDisse,
   })
-  const evidenciasRegistradas = 1
+  let evidenciasRegistradas = 1
+
+  // Evidência separada para a subetapa de variação em `fazer` (recuperação autônoma ≠ ajuda guiada).
+  if (conclusao.variacaoConcluida) {
+    const varAutonoma = conclusao.variacaoAutonoma === true
+    recordEvidence(g, {
+      challengeId: `tarefa:${conclusao.tarefaId}:variacao`,
+      lang,
+      skill,
+      ok: true,
+      firstTry: varAutonoma,
+      assists: varAutonoma ? ['nenhuma'] : ['escolha-guiada'],
+      t: agora,
+      modalidade: varAutonoma ? (falado ? 'fala-livre' : 'escrita-curta') : 'escolha-dialogo',
+      producaoPropria: varAutonoma,
+      detalhe: varAutonoma
+        ? `Recuperou sozinho a variação da tarefa ${conclusao.tarefaId} com ${conclusao.npcObstaculoNome ?? conclusao.npcObstaculo}.`
+        : `Resolveu a variação da tarefa ${conclusao.tarefaId} com ajuda guiada com ${conclusao.npcObstaculoNome ?? conclusao.npcObstaculo}.`,
+    }, {
+      alvo: `tarefa:${conclusao.tarefaId}:variacao`,
+      cena: `conversa:${conclusao.npcObstaculo}`,
+      frase: conclusao.variacaoFalaJogador ?? conclusao.fechamento.voceDisse,
+    })
+    evidenciasRegistradas++
+  }
 
   // 3) Gravar no vocab.ts (sem SRS paralelo) todas as expressões usadas e faltantes do fechamento
   const termosSalvos: string[] = []
@@ -186,6 +211,14 @@ export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agor
   // Garante também as formas do fechamento ("Um nativo diria" / "Também dá para dizer") no Caderno.
   salvarTermo(conclusao.fechamento.nativoDiria.orig, conclusao.fechamento.nativoDiria.pt, `tarefa ${conclusao.tarefaId}: um nativo diria`, 'reconheceu-assistido')
   salvarTermo(conclusao.fechamento.tambemDaParaDizer.orig, conclusao.fechamento.tambemDaParaDizer.pt, `tarefa ${conclusao.tarefaId}: também dá para dizer`, 'reconheceu-assistido')
+  // Expressões adicionais da variação e da conversa pós-problema entram na mesma fila única de vocab.ts.
+  for (const exp of conclusao.expressoesExtras ?? []) {
+    const varAut = exp.origem === 'variacao' && conclusao.variacaoAutonoma === true && exp.usada === true
+    const ctx = exp.origem === 'variacao'
+      ? `tarefa ${conclusao.tarefaId}: variação (${varAut ? 'sozinho' : 'apoio'})`
+      : `tarefa ${conclusao.tarefaId}: conversa de fechamento`
+    salvarTermo(exp.termo, exp.pt, ctx, varAut ? 'recuperou' : 'reconheceu-assistido')
+  }
 
   // 4) Atualizar ProgressoTarefas + janela de 3 missões dos reencontros (Fase 5)
   progresso.reencontros = progresso.reencontros
@@ -217,8 +250,14 @@ export function aplicarConclusaoTarefa(g: Game, conclusao: ConclusaoTarefa, agor
     rotaUsada: conclusao.rota,
     qualidade: conclusao.qualidade,
     etapaFazer: 'concluida',
+    subetapa: undefined,
     ...(conclusao.apontou ? { apontou: true } : {}),
     ...(conclusao.assistida ? { usouAjuda: true } : {}),
+    ...(conclusao.variacaoConcluida ? { variacaoConcluida: true } : {}),
+    ...(typeof conclusao.variacaoAutonoma === 'boolean' ? { variacaoAutonoma: conclusao.variacaoAutonoma } : {}),
+    ...(conclusao.variacaoFalaJogador ? { variacaoFalaJogador: conclusao.variacaoFalaJogador } : {}),
+    ...(conclusao.conversaPosProblemaConcluida ? { conversaPosProblemaConcluida: true } : {}),
+    ...(conclusao.conversaPosProblemaFalaJogador ? { conversaPosProblemaFalaJogador: conclusao.conversaPosProblemaFalaJogador } : {}),
     fechamento: { ...conclusao.fechamento, gravadoNoCaderno: true },
     concluidaEm: agora,
     atualizadaEm: agora,

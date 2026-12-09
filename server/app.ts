@@ -13,6 +13,7 @@ import {
 } from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, registrarEscutaTurno } from '../src/core/conversa/turno.ts'
 import { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
+export { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
 import type { AjudasDoTurno, Fala, Ficha, Percurso } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
