@@ -108,6 +108,8 @@ npm exec vite -- build --base=/jogo-preview/dublin-802/ --outDir=dist-preview
 # Alternativa local, sem deploy: npm exec vite -- preview --base=/jogo-preview/dublin-802/ --outDir=dist-preview --host=127.0.0.1 --port=4170
 ```
 
+O build com essa base foi executado localmente sem publicação: [preview-build.txt](../issue-818/preview-build.txt), HTML aponta para `/jogo-preview/dublin-802/assets/`. A verificação completa `npm run check && npm run build` retornou 0: 274 arquivos de teste, 4.385 testes passaram, 1 falha esperada, 1 pulado; escala, gate 70/70 e builds client/SSR verdes ([check-build.txt](../issue-818/check-build.txt)).
+
 Abrir em janela/perfil isolado, sem conta, pois previews e produção no mesmo host compartilham armazenamento local. O preview estático não replica serviços de conta/voz/conversa do servidor; para arte, caminhar sem login. Evitar modo bot, que muda o gameplay.
 
 **Percurso para julgamento humano:** Connolly Station (32,-42.5) → Bachelors Walk (margem norte) → Ha'penny Bridge (0,0) → Temple Bar (-12,14.2) → Trinity (26,24) → Dublin Castle (-34,22) → Christ Church (-29,45) → Guinness (-36,59) → Samuel Beckett (46.5,0). Caminhar pelas ruas, não em linha reta cruzando paredes. Repetir ambas travessias nos dois sentidos, visitar os três interiores e conversar com moradores.
