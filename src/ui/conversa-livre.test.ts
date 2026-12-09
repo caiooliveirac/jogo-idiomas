@@ -1,7 +1,13 @@
 // Interface da conversa livre (sem navegador): camadas por idioma; alemão não tem romanização.
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { atualizarAvisoOffline, MARCA_INTERROMPIDA, placeholderDe, renderAvisoOfflineHtml, renderBalaoHtml, renderBarraVozHtml, renderClFormHtml, renderEnsinoHtml, renderFala, renderPerguntarCidadeHtml, rotaConversaDaUrl, rotuloEstadoVoz, temRomanizacao, TEXTO_MODO_OFFLINE, vozDe } from './conversa-livre.ts'
+import {
+  atualizarAvisoOffline, atualizarStatusTurno, ehLimiteLocal, MARCA_INTERROMPIDA, placeholderDe,
+  renderAvisoOfflineHtml, renderBalaoHtml, renderBarraVozHtml, renderClFormHtml, renderControleRetomarHtml,
+  renderEnsinoHtml, renderFala, renderPerguntarCidadeHtml, renderSugestoesHtml, rotaConversaDaUrl,
+  rotuloEstadoVoz, sugestoesParaExibir, temRomanizacao, TEXTO_MODO_OFFLINE, TEXTO_STATUS_LOCAL,
+  TIMEOUT_CONVERSA_MS, vozDe, type MotivoLocal,
+} from './conversa-livre.ts'
 import { criarTelemetria, moradoresParaTeste, normalizarVozes, renderPainelTesteHtml, type MetricaTurnoVoz } from './voz-metricas.ts'
 import { FICHAS } from '../content/conversa/index.ts'
 
@@ -85,7 +91,7 @@ describe('conversa por voz na tela existente (#678)', () => {
   })
   it('balão endereçável por índice; a marca (interrompida) é discreta', () => {
     const h = renderBalaoHtml({ orig: 'Langsamer?', rom: '', pt: 'Mais devagar?' }, { orig: true, rom: false, pt: true }, 'de', 2)
-    expect(h).toMatch(/^<p class="cl-balao" data-i="2"><button type="button" class="cl-ouvir" aria-label="ouvir">🔊<\/button>/)
+    expect(h).toMatch(/^<p class="cl-balao" data-i="2"><button type="button" class="cl-ouvir alvo-toque" aria-label="ouvir">🔊<\/button>/)
     expect(MARCA_INTERROMPIDA).toBe('<small class="cl-interrompida">(interrompida)</small>')
   })
   it('rota jogável: ?conversa=<npc> só com ficha na cidade; nível da URL ou A1; voz e teste', () => {
@@ -273,7 +279,7 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     // Ligação real no painel e no CSS (sem navegador)
     const src = readFileSync(new URL('./conversa-livre.ts', import.meta.url), 'utf8')
     expect(src).toContain('${renderAvisoOfflineHtml(false)}')
-    expect(src).toContain('atualizarAvisoOffline(offlineEl, r.metricas.origem)')
+    expect(src).toContain('atualizarAvisoOffline(offlineEl, r.metricas.origem, motivo ?? undefined)')
     const css = readFileSync(new URL('./conversa-livre.css', import.meta.url), 'utf8')
     expect(css).toContain('.cl-offline {')
     expect(css).toContain('.cl-offline[hidden] { display: none }')
@@ -335,5 +341,727 @@ describe('aparte do professor (#852): 1 a 3 itens agrupados, notas longas e RTL 
     expect(css).toContain('.cl-ensino + .cl-ensino {')
     expect(css).toContain('overflow-wrap: anywhere')
     expect(css).toContain('.cl-offline {')
+    expect(css).toContain('.cl-retomar {')
+  })
+})
+
+// ── Dublê enxuto de DOM para testar abrir(), origem/motivo local e retomada sem navegador ──
+const decodeHtml = (s: string) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+const VOID_TAGS = new Set(['input', 'br', 'hr', 'img', 'meta', 'link'])
+
+class FakeEl {
+  tagName: string
+  id = ''
+  className = ''
+  hidden = false
+  disabled = false
+  value = ''
+  title = ''
+  scrollTop = 0
+  scrollHeight = 0
+  parent: FakeEl | null = null
+  children: FakeEl[] = []
+  nodes: Array<FakeEl | string> = []
+  attrs: Record<string, string> = {}
+  dataset: Record<string, string> = {}
+  styleProps: Record<string, string> = {}
+  onclick: ((ev?: unknown) => unknown) | null = null
+  onsubmit: ((ev: { preventDefault(): void }) => unknown) | null = null
+  listeners: Record<string, Array<(ev: unknown) => unknown>> = {}
+  focusCalls = 0
+
+  constructor(tag: string) {
+    this.tagName = tag.toUpperCase()
+  }
+
+  get parentElement() { return this.parent }
+
+  style = {
+    setProperty: (k: string, v: string) => { this.styleProps[k] = v },
+    getPropertyValue: (k: string) => this.styleProps[k] ?? '',
+  }
+
+  classList = {
+    contains: (c: string) => this.className.split(/\s+/).includes(c),
+    add: (c: string) => { if (!this.classList.contains(c)) this.className = `${this.className} ${c}`.trim() },
+    remove: (c: string) => { this.className = this.className.split(/\s+/).filter(x => x && x !== c).join(' ') },
+    toggle: (c: string, force?: boolean) => {
+      const on = force ?? !this.classList.contains(c)
+      if (on) this.classList.add(c)
+      else this.classList.remove(c)
+      return on
+    },
+  }
+
+  setAttribute(name: string, val: string) {
+    this.attrs[name] = val
+    if (name === 'id') this.id = val
+    else if (name === 'class') this.className = val
+    else if (name === 'hidden') this.hidden = true
+    else if (name === 'disabled') this.disabled = true
+    else if (name === 'title') this.title = val
+    else if (name === 'value') this.value = val
+    else if (name.startsWith('data-')) {
+      const key = name.slice(5).replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())
+      this.dataset[key] = val
+    }
+  }
+
+  getAttribute(name: string): string | null {
+    if (name === 'id') return this.id || null
+    if (name === 'class') return this.className || null
+    if (name === 'title') return this.title || null
+    if (name.startsWith('data-')) {
+      const key = name.slice(5).replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())
+      return this.dataset[key] ?? null
+    }
+    return this.attrs[name] ?? null
+  }
+
+  get textContent(): string {
+    return this.nodes.map(n => (typeof n === 'string' ? n : n.textContent)).join('')
+  }
+
+  set textContent(v: string) {
+    this.children = []
+    this.nodes = v ? [v] : []
+  }
+
+  set innerHTML(html: string) {
+    this.children = []
+    this.nodes = []
+    if (!html) return
+    parseInto(this, html)
+  }
+
+  appendText(s: string) {
+    if (s) this.nodes.push(s)
+  }
+
+  append(...nodes: FakeEl[]) {
+    for (const n of nodes) {
+      n.parent = this
+      this.children.push(n)
+      this.nodes.push(n)
+    }
+  }
+
+  replaceWith(other: FakeEl) {
+    if (!this.parent) return
+    const idx = this.parent.children.indexOf(this)
+    if (idx < 0) return
+    other.parent = this.parent
+    this.parent.children[idx] = other
+    const nIdx = this.parent.nodes.indexOf(this)
+    if (nIdx >= 0) this.parent.nodes[nIdx] = other
+    this.parent = null
+  }
+
+  remove() {
+    if (!this.parent) return
+    this.parent.children = this.parent.children.filter(c => c !== this)
+    this.parent.nodes = this.parent.nodes.filter(n => n !== this)
+    this.parent = null
+  }
+
+  contains(other: unknown): boolean {
+    if (other === this) return true
+    return this.children.some(c => c.contains(other))
+  }
+
+  focus() { this.focusCalls++ }
+
+  addEventListener(type: string, fn: (ev: unknown) => unknown) {
+    ;(this.listeners[type] ??= []).push(fn)
+  }
+
+  click() {
+    this.onclick?.({ target: this, preventDefault() {}, stopPropagation() {} })
+    for (const fn of this.listeners.click ?? []) fn({ target: this, preventDefault() {}, stopPropagation() {} })
+  }
+
+  requestSubmit() {
+    const ev = { preventDefault() {}, stopPropagation() {} }
+    this.onsubmit?.(ev)
+    for (const fn of this.listeners.submit ?? []) fn(ev)
+  }
+
+  matchesSimple(sel: string): boolean {
+    let rest = sel.trim()
+    const tagMatch = /^[a-z][a-z0-9-]*/i.exec(rest)
+    if (tagMatch) {
+      if (this.tagName !== tagMatch[0].toUpperCase()) return false
+      rest = rest.slice(tagMatch[0].length)
+    }
+    const idMatch = /#([a-z0-9_-]+)/gi
+    let m: RegExpExecArray | null
+    while ((m = idMatch.exec(rest)) !== null) {
+      if (this.id !== m[1]) return false
+    }
+    const clsMatch = /\.([a-z0-9_-]+)/gi
+    while ((m = clsMatch.exec(rest)) !== null) {
+      if (!this.classList.contains(m[1])) return false
+    }
+    const attrMatch = /\[([a-z0-9_-]+)(?:="([^"]*)")?\]/gi
+    while ((m = attrMatch.exec(rest)) !== null) {
+      const k = m[1], v = m[2]
+      const actual = k === 'hidden' ? (this.hidden ? '' : undefined)
+        : k.startsWith('data-') ? this.dataset[k.slice(5).replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())]
+        : this.attrs[k]
+      if (actual === undefined) return false
+      if (v !== undefined && actual !== v) return false
+    }
+    return true
+  }
+
+  matchesChain(parts: string[]): boolean {
+    if (!this.matchesSimple(parts[parts.length - 1])) return false
+    if (parts.length === 1) return true
+    let cur = this.parent
+    let idx = parts.length - 2
+    while (cur && idx >= 0) {
+      if (cur.matchesSimple(parts[idx])) idx--
+      cur = cur.parent
+    }
+    return idx < 0
+  }
+
+  matches(selector: string): boolean {
+    return selector.split(',').some(s => this.matchesChain(s.trim().split(/\s+/).filter(Boolean)))
+  }
+
+  closest(selector: string): FakeEl | null {
+    let cur: FakeEl | null = this
+    while (cur) {
+      if (cur.matches(selector)) return cur
+      cur = cur.parent
+    }
+    return null
+  }
+
+  querySelectorAll(selector: string): FakeEl[] {
+    const out: FakeEl[] = []
+    const walk = (n: FakeEl) => {
+      for (const c of n.children) {
+        if (c.matches(selector)) out.push(c)
+        walk(c)
+      }
+    }
+    walk(this)
+    return out
+  }
+
+  querySelector(selector: string): FakeEl | null {
+    return this.querySelectorAll(selector)[0] ?? null
+  }
+}
+
+function parseInto(root: FakeEl, html: string) {
+  const stack: FakeEl[] = [root]
+  const re = /<(\/)?([a-z][a-z0-9-]*)([^>]*)>|([^<]+)/gi
+  let m: RegExpExecArray | null
+  while ((m = re.exec(html)) !== null) {
+    const [, closing, tag, attrsRaw, text] = m
+    const cur = stack[stack.length - 1]
+    if (text !== undefined) {
+      if (text) cur.appendText(decodeHtml(text))
+      continue
+    }
+    const lower = tag.toLowerCase()
+    if (closing) {
+      for (let i = stack.length - 1; i > 0; i--) {
+        if (stack[i].tagName === lower.toUpperCase()) { stack.splice(i); break }
+      }
+      continue
+    }
+    const el = new FakeEl(lower)
+    const attrRe = /([a-z0-9_:-]+)(?:="([^"]*)")?/gi
+    let am: RegExpExecArray | null
+    while ((am = attrRe.exec(attrsRaw || '')) !== null) {
+      el.setAttribute(am[1], decodeHtml(am[2] ?? ''))
+    }
+    cur.append(el)
+    if (!VOID_TAGS.has(lower) && !/\/\s*$/.test(attrsRaw || '')) stack.push(el)
+  }
+}
+
+async function comDomFalso<T>(fn: (ctx: { body: FakeEl }) => Promise<T>): Promise<T> {
+  const body = new FakeEl('body')
+  const prevDoc = (globalThis as { document?: unknown }).document
+  const prevCss = (globalThis as { CSS?: unknown }).CSS
+  ;(globalThis as { document?: unknown }).document = {
+    body,
+    createElement: (tag: string) => new FakeEl(tag),
+  }
+  ;(globalThis as { CSS?: unknown }).CSS = { escape: (s: string) => s }
+  try {
+    return await fn({ body })
+  } finally {
+    if (prevDoc === undefined) delete (globalThis as { document?: unknown }).document
+    else (globalThis as { document?: unknown }).document = prevDoc
+    if (prevCss === undefined) delete (globalThis as { CSS?: unknown }).CSS
+    else (globalThis as { CSS?: unknown }).CSS = prevCss
+  }
+}
+
+async function esperarMicrotarefas() {
+  for (let i = 0; i < 6; i++) await new Promise(r => setTimeout(r, 0))
+}
+
+describe('origem do modo local e preservação/retomada sem duplicar (#879)', () => {
+  const montarDublin = async (opts: {
+    fetch?: typeof fetch
+    semRede?: () => boolean
+    timeoutMs?: number
+    nivel?: () => 'A1' | 'A2' | 'B1'
+  }) => {
+    const { criarConversaLivre } = await import('./conversa-livre.ts')
+    const { criarConta } = await import('./conta.ts')
+    const { FICHAS_DUBLIN, PERCURSO_EN } = await import('../content/conversa/dublin.ts')
+    const { curriculoDe } = await import('../content/curriculo/index.ts')
+    const { emptyVocabStore } = await import('../core/vocab.ts')
+    const mapa = new Map<string, string>()
+    const armazenamento = { getItem: (k: string) => mapa.get(k) ?? null, setItem: (k: string, v: string) => { mapa.set(k, v) } }
+    const conta = criarConta({
+      vocabLocal: () => emptyVocabStore(),
+      aoVocabDaConta: () => {},
+      armazenamento,
+      fetch: opts.fetch,
+      apiBase: '/jogo/api',
+      timeoutMs: opts.timeoutMs,
+      semRede: opts.semRede,
+      ponteDados: null,
+    })
+    const cl = criarConversaLivre({
+      conta,
+      fichas: FICHAS_DUBLIN,
+      percurso: PERCURSO_EN,
+      itens: curriculoDe('en')!.itens,
+      nivel: opts.nivel ?? (() => 'A1'),
+      hora: () => 14,
+      tJogo: () => Date.UTC(2026, 11, 9, 14),
+      dinheiro: () => 2000,
+      missao: () => '',
+      revisar: () => [],
+      aoResultado: () => {},
+      aoFechar: () => {},
+      armazenamento,
+      fetch: opts.fetch,
+      apiBase: '/jogo/api',
+      timeoutMs: opts.timeoutMs,
+      semRede: opts.semRede,
+      fabricaVoz: null,
+      ponteDados: null,
+    })
+    return { cl, conta }
+  }
+
+  const respostaJson = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
+
+  const turnoBase = (turno: string, over: {
+    fala: { orig: string; rom: string; pt: string }[]
+    origem?: 'api' | 'local'
+    motivoLocal?: MotivoLocal
+    detalheLocal?: string
+    sugestoes?: { orig: string; rom: string; pt: string }[]
+    entendeu?: boolean
+    sentido?: string
+  }) => ({
+    resultado: {
+      turno,
+      resposta: {
+        fala: over.fala,
+        sentido: over.sentido ?? 'conversa',
+        entendeu: over.entendeu ?? true,
+        reformulacao: [],
+        correcao: [],
+        ensino: [],
+        sugestoes: over.sugestoes ?? [],
+        lembrar: [],
+        mencionadas: [],
+        cumpridas: [],
+        apelido: '',
+        improvisos: [],
+        assunto: 'Book of Kells',
+        acao: 'nenhuma',
+        item: '',
+        resolveu: [],
+      },
+      evidencias: [],
+      venda: null,
+      metricas: {
+        modelo: over.origem === 'local' ? 'local' : 'claude-opus-5-5',
+        latenciaMs: 120,
+        entrada: 100,
+        saida: 80,
+        cacheLeitura: 0,
+        cacheEscrita: 0,
+        custoUsd: 0.01,
+        origem: over.origem ?? 'api',
+        ...(over.motivoLocal ? { motivoLocal: over.motivoLocal } : {}),
+        ...(over.detalheLocal ? { detalheLocal: over.detalheLocal } : {}),
+      },
+      erros: { novos: [], acertou: [] },
+      repetido: false,
+    },
+  })
+
+  it('TIMEOUT_CONVERSA_MS é 20_000 ms e redações honestas jamais dizem "sem conexão" para sessao/servidor/provedor', () => {
+    expect(TIMEOUT_CONVERSA_MS).toBe(20_000)
+    expect(TEXTO_STATUS_LOCAL.rede).toMatch(/sem conexão|local|offline/i)
+    for (const m of ['sessao', 'servidor', 'provedor'] as const) {
+      expect(TEXTO_STATUS_LOCAL[m].toLowerCase()).not.toContain('sem conexão')
+    }
+    expect(TEXTO_STATUS_LOCAL.sessao).toMatch(/sessão|recarreg/i)
+    expect(TEXTO_STATUS_LOCAL.servidor).toMatch(/servidor/i)
+    expect(TEXTO_STATUS_LOCAL.provedor).toMatch(/modelo|limite/i)
+
+    const st = { textContent: '', dataset: {} as Record<string, string | undefined> }
+    atualizarStatusTurno(st, 'local', 'sessao')
+    expect(st.dataset.origem).toBe('local')
+    expect(st.dataset.motivoLocal).toBe('sessao')
+    expect(st.textContent).toBe(TEXTO_STATUS_LOCAL.sessao)
+    atualizarStatusTurno(st, 'api', null)
+    expect(st.dataset.origem).toBe('api')
+    expect(st.dataset.motivoLocal).toBeUndefined()
+    expect(st.textContent).toBe('')
+    expect(renderControleRetomarHtml('What about the monks?', 'provedor')).toContain('↻ Tentar novamente')
+  })
+
+  it('distingue os 4 motivos (sessao via 401/409/opaqueredirect, rede via semRede/fetch/timeout, servidor via 503/429, provedor via 200 local)', async () => {
+    const casos: Array<{
+      nome: string
+      esperado: MotivoLocal
+      detalheEsperado?: string
+      semRede?: () => boolean
+      timeoutMs?: number
+      fetch: typeof fetch
+    }> = [
+      {
+        nome: 'sessao via opaqueredirect no /conversa/turno',
+        esperado: 'sessao',
+        detalheEsperado: 'redirect-sessao',
+        fetch: (async (u, init) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-1', aparelhos: 1 })
+          expect(init?.redirect).toBe('manual')
+          return { ok: false, status: 0, type: 'opaqueredirect' } as Response
+        }) as typeof fetch,
+      },
+      {
+        nome: 'sessao via 401 persistente',
+        esperado: 'sessao',
+        detalheEsperado: 'http-401',
+        fetch: (async () => respostaJson({ erro: 'nao-autenticado' }, 401)) as typeof fetch,
+      },
+      {
+        nome: 'sessao via 409',
+        esperado: 'sessao',
+        detalheEsperado: 'http-409',
+        fetch: (async () => respostaJson({ erro: 'conflito' }, 409)) as typeof fetch,
+      },
+      {
+        nome: 'rede via semRede()',
+        esperado: 'rede',
+        detalheEsperado: 'sem-rede',
+        semRede: () => true,
+        fetch: (async () => { throw new Error('não deveria chamar') }) as typeof fetch,
+      },
+      {
+        nome: 'rede via falha de fetch',
+        esperado: 'rede',
+        detalheEsperado: 'erro-transporte',
+        fetch: (async (u) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-2', aparelhos: 1 })
+          throw new TypeError('Failed to fetch')
+        }) as typeof fetch,
+      },
+      {
+        nome: 'rede via timeout',
+        esperado: 'rede',
+        detalheEsperado: 'timeout',
+        timeoutMs: 15,
+        fetch: ((u, init) => {
+          if (String(u).endsWith('/conta')) return Promise.resolve(respostaJson({ conta: 'c-3', aparelhos: 1 }))
+          return new Promise((_res, rej) => { init?.signal?.addEventListener('abort', () => rej(new Error('abort'))) })
+        }) as typeof fetch,
+      },
+      {
+        nome: 'servidor via 503',
+        esperado: 'servidor',
+        detalheEsperado: 'http-503',
+        fetch: (async (u) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-4', aparelhos: 1 })
+          return respostaJson({ erro: 'indisponivel' }, 503)
+        }) as typeof fetch,
+      },
+      {
+        nome: 'servidor via 429',
+        esperado: 'servidor',
+        detalheEsperado: 'http-429',
+        fetch: (async (u) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-5', aparelhos: 1 })
+          return respostaJson({ erro: 'muitas-requisicoes' }, 429)
+        }) as typeof fetch,
+      },
+      {
+        nome: 'provedor via HTTP 200 com origem local',
+        esperado: 'provedor',
+        fetch: (async (u, init) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-6', aparelhos: 1 })
+          const ped = JSON.parse(String(init?.body ?? '{}')) as { turno: string }
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'local',
+            fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: 'Desculpe, estou ocupada agora.' }],
+          }))
+        }) as typeof fetch,
+      },
+    ]
+
+    for (const caso of casos) {
+      await comDomFalso(async ({ body }) => {
+        const { cl } = await montarDublin({ fetch: caso.fetch, semRede: caso.semRede, timeoutMs: caso.timeoutMs })
+        await cl.abrir('maeve')
+        const raiz = body.querySelector('#conversaLivre')!
+        const bloco = raiz.querySelector('.cl-npc')!
+        const status = raiz.querySelector('.cl-status')!
+
+        expect(bloco.dataset.origem, caso.nome).toBe('local')
+        expect(bloco.dataset.motivoLocal, caso.nome).toBe(caso.esperado)
+        if (caso.detalheEsperado) expect(bloco.dataset.detalheLocal, caso.nome).toBe(caso.detalheEsperado)
+        expect(status.dataset.origem, caso.nome).toBe('local')
+        expect(status.dataset.motivoLocal, caso.nome).toBe(caso.esperado)
+        expect(status.textContent, caso.nome).toBe(TEXTO_STATUS_LOCAL[caso.esperado])
+        if (caso.esperado === 'rede') {
+          expect(status.textContent, caso.nome).toMatch(/sem conexão|local|offline/i)
+        } else {
+          expect(status.textContent.toLowerCase(), caso.nome).not.toContain('sem conexão')
+        }
+        raiz.querySelector('.cl-fechar')!.click()
+      })
+    }
+  })
+
+  it('caso completo da Maeve: falha simulada indica limite, preserva pergunta, sugestões do assunto e retomada sem duplicar', async () => {
+    await comDomFalso(async ({ body }) => {
+      const pergunta = 'Yes, I love it! What can you tell me about these monks?'
+      const baloesAbertura = [
+        { orig: 'Hi! Welcome to Trinity! Have you seen the Book of Kells yet?', rom: '', pt: 'Oi! Bem-vindo ao Trinity! Você já viu o Livro de Kells?' },
+        { orig: 'The monks spent years illuminating every single page by hand.', rom: '', pt: 'Os monges passaram anos iluminando cada página à mão.' },
+      ]
+      const pedidosRecebidos: Array<{ turno: string; entrada: string }> = []
+      let fase: 'abertura' | 'falha' | 'recuperado' = 'abertura'
+
+      const fetchSim: typeof fetch = async (u, init) => {
+        if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-maeve', aparelhos: 1 })
+        const ped = JSON.parse(String(init?.body ?? '{}')) as { turno: string; entrada: string }
+        pedidosRecebidos.push(ped)
+        if (fase === 'abertura') {
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'api',
+            fala: baloesAbertura,
+            sugestoes: [
+              { orig: 'Yes, I love it!', rom: '', pt: 'Sim, eu adorei!' },
+              { orig: 'What is the Book of Kells?', rom: '', pt: 'O que é o Livro de Kells?' },
+            ],
+          }))
+        }
+        if (fase === 'falha') {
+          // Simula servidor caindo no modo local por limite/falha do provedor com sugestões antigas genéricas
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'local',
+            motivoLocal: 'provedor',
+            detalheLocal: 'teto-diario',
+            entendeu: false,
+            sentido: 'algo que o modo local não entende',
+            fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: 'Desculpe, estou um pouco ocupada agora.' }],
+            sugestoes: [
+              { orig: 'My name is Caio.', rom: '', pt: 'Meu nome é Caio.' },
+              { orig: 'I am from Brazil.', rom: '', pt: 'Eu sou do Brasil.' },
+            ],
+          }))
+        }
+        return respostaJson(turnoBase(ped.turno, {
+          origem: 'api',
+          fala: [
+            { orig: 'The monks worked in scriptoria for years using lapis lazuli and gold leaf.', rom: '', pt: 'Os monges trabalharam em scriptoria por anos usando lápis-lazúli e folha de ouro.' },
+            { orig: 'They even drew little cats and mice in the margins when they got distracted!', rom: '', pt: 'Eles até desenhavam gatinhos e ratos nas margens quando se distraíam!' },
+          ],
+          sugestoes: [
+            { orig: 'Did they draw cats in the book?', rom: '', pt: 'Eles desenhavam gatos no livro?' },
+            { orig: 'Can we see the Long Room?', rom: '', pt: 'Podemos ver o Long Room?' },
+          ],
+        }))
+      }
+
+      const { cl, conta } = await montarDublin({ fetch: fetchSim })
+      await cl.abrir('maeve')
+      const raiz = body.querySelector('#conversaLivre')!
+      const form = raiz.querySelector('form.cl-form')!
+      const input = form.querySelector('input')!
+      const status = raiz.querySelector('.cl-status')!
+
+      // Abertura veio da API com 2 balões
+      const blocoAbertura = raiz.querySelectorAll('.cl-npc')[0]!
+      expect(blocoAbertura.dataset.origem).toBe('api')
+      expect(blocoAbertura.querySelectorAll('.cl-balao')).toHaveLength(2)
+
+      // 1) Envia pergunta da Maeve sob falha simulada do provedor
+      fase = 'falha'
+      input.value = pergunta
+      form.requestSubmit()
+      await esperarMicrotarefas()
+
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      expect(raiz.querySelector('.cl-jogador')!.textContent).toBe(pergunta)
+
+      const blocosAposFalha = raiz.querySelectorAll('.cl-npc')
+      expect(blocosAposFalha).toHaveLength(2)
+      const blocoFalha = blocosAposFalha[1]!
+      expect(blocoFalha.dataset.origem).toBe('local')
+      expect(blocoFalha.dataset.motivoLocal).toBe('provedor')
+      expect(blocoFalha.dataset.limiteLocal).toBe('true')
+      expect(status.dataset.origem).toBe('local')
+      expect(status.dataset.motivoLocal).toBe('provedor')
+      expect(status.textContent.toLowerCase()).not.toContain('sem conexão')
+
+      // Não repete os dois balões anteriores da abertura
+      const textoFalha = blocoFalha.textContent
+      expect(textoFalha).not.toContain(baloesAbertura[0].orig)
+      expect(textoFalha).not.toContain(baloesAbertura[1].orig)
+
+      // Sugestões visíveis vinculadas ao assunto (sem "my name is" / "i am from")
+      const chipsTextos = raiz.querySelectorAll('.cl-chips [data-s]').map(c => c.textContent.toLowerCase())
+      expect(chipsTextos.length).toBeGreaterThanOrEqual(2)
+      expect(chipsTextos.join(' ')).not.toMatch(/my name is|i am from|i'm from/)
+      expect(chipsTextos.join(' ')).toMatch(/book of kells|manuscript|library|beautiful/)
+
+      // Pergunta preservada e editável no campo sem perder o texto
+      const retomarBox = blocoFalha.querySelector('.cl-retomar')!
+      expect(retomarBox.dataset.perguntaPreservada).toBe(pergunta)
+      blocoFalha.querySelector('.cl-editar-btn')!.click()
+      expect(input.value).toBe(pergunta)
+      expect(input.focusCalls).toBe(1)
+
+      // 2) Retomada com modelo ativo gera novo turnoId, mantém exatamente 1 .cl-jogador e substitui o aviso
+      fase = 'recuperado'
+      blocoFalha.querySelector('.cl-retomar-btn')!.click()
+      await esperarMicrotarefas()
+
+      expect(pedidosRecebidos).toHaveLength(3)
+      const turnoFalha = pedidosRecebidos[1].turno
+      const turnoRetomada = pedidosRecebidos[2].turno
+      expect(turnoRetomada).not.toBe(turnoFalha)
+      expect(pedidosRecebidos[2].entrada).toBe(pergunta)
+
+      // Exatamente 1 balão do jogador no DOM e zero blocos temporários de limite restantes
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      expect(raiz.querySelectorAll('.cl-npc[data-limite-local="true"]')).toHaveLength(0)
+
+      const blocosFinais = raiz.querySelectorAll('.cl-npc')
+      expect(blocosFinais).toHaveLength(2)
+      const blocoFinal = blocosFinais[1]!
+      expect(blocoFinal.dataset.origem).toBe('api')
+      expect(blocoFinal.dataset.motivoLocal).toBeUndefined()
+      expect(blocoFinal.textContent).toContain('scriptoria')
+      expect(blocoFinal.textContent).toContain('cats and mice')
+      expect(status.dataset.origem).toBe('api')
+      expect(status.dataset.motivoLocal).toBeUndefined()
+      expect(status.textContent).toBe('')
+      expect(raiz.querySelector('.cl-offline')!.hidden).toBe(true)
+
+      // Sem duplicação no histórico da relação
+      const recentes = conta.partida().relacoes['dublin:maeve']?.recentes ?? []
+      expect(recentes.filter(x => x.quem === 'jogador' && x.texto === pergunta).length).toBeLessThanOrEqual(1)
+
+      raiz.querySelector('.cl-fechar')!.click()
+    })
+  })
+
+  it('reenviar a mesma pergunta pendente pelo formulário (após falha client-side 503) também retoma sem duplicar balão nem histórico', async () => {
+    await comDomFalso(async ({ body }) => {
+      const pergunta = 'Yes, I love it! What can you tell me about these monks?'
+      const pedidosTurno: Array<{ turno: string; entrada: string }> = []
+      let servidorCaiu = true
+
+      const fetchSim: typeof fetch = async (u, init) => {
+        const url = String(u)
+        if (url.includes('/conta/progresso/evidencias')) {
+          const corpo = JSON.parse(String(init?.body ?? '{}')) as { evidencias?: Array<{ tentativa?: string }> }
+          const aceitas = [...new Set((corpo.evidencias ?? []).map(e => e.tentativa).filter(Boolean))]
+          return respostaJson({ aceitas, repetidas: [] })
+        }
+        if (url.includes('/conta')) return respostaJson({ conta: 'c-maeve-503', aparelhos: 1 })
+        const ped = JSON.parse(String(init?.body ?? '{}')) as { turno: string; entrada: string }
+        if (!ped.entrada) {
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'api',
+            fala: [{ orig: 'Have you seen the Book of Kells?', rom: '', pt: 'Você já viu o Livro de Kells?' }],
+          }))
+        }
+        pedidosTurno.push(ped)
+        if (servidorCaiu) return respostaJson({ erro: 'indisponivel' }, 503)
+        return respostaJson(turnoBase(ped.turno, {
+          origem: 'api',
+          fala: [{ orig: 'The monks copied the Gospels on vellum with incredible care.', rom: '', pt: 'Os monges copiaram os Evangelhos em pergaminho com cuidado incrível.' }],
+        }))
+      }
+
+      const { cl, conta } = await montarDublin({ fetch: fetchSim })
+      await cl.abrir('maeve')
+      const raiz = body.querySelector('#conversaLivre')!
+      const form = raiz.querySelector('form.cl-form')!
+      const input = form.querySelector('input')!
+
+      input.value = pergunta
+      form.requestSubmit()
+      await esperarMicrotarefas()
+
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      const blocoAviso = raiz.querySelector('.cl-npc[data-limite-local="true"]')!
+      expect(blocoAviso.dataset.motivoLocal).toBe('servidor')
+      expect(ehLimiteLocal(
+        {
+          turno: 't1',
+          resposta: { fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: '' }], sentido: 'algo que o modo local não entende', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '' },
+          evidencias: [],
+          venda: null,
+          metricas: { modelo: 'local', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' },
+          erros: { novos: [], acertou: [] },
+          repetido: false,
+        },
+        pergunta,
+      )).toBe(true)
+
+      // Servidor volta e jogador reenvia exatamente o mesmo texto pelo formulário
+      servidorCaiu = false
+      input.value = pergunta
+      form.requestSubmit()
+      await esperarMicrotarefas()
+
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      expect(raiz.querySelectorAll('.cl-npc[data-limite-local="true"]')).toHaveLength(0)
+      const ultimo = raiz.querySelectorAll('.cl-npc').at(-1)!
+      expect(ultimo.dataset.origem).toBe('api')
+      expect(ultimo.textContent).toContain('vellum')
+      expect(pedidosTurno.at(-1)!.turno).not.toBe(pedidosTurno[0].turno)
+      // Fallback local anterior foi retirado de `recentes` antes da retomada
+      const recentes = conta.partida().relacoes['dublin:maeve']?.recentes ?? []
+      expect(recentes.filter(x => x.quem === 'jogador' && x.texto === pergunta)).toHaveLength(0)
+
+      // Funções puras de sugestões vinculadas ao assunto e chips
+      expect(sugestoesParaExibir(FICHAS.dublin.maeve, {
+        turno: 't2',
+        resposta: { fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: '' }], sentido: 'algo que o modo local não entende', entendeu: false, reformulacao: [], correcao: [], ensino: [], sugestoes: [{ orig: 'My name is Caio.', rom: '', pt: 'Meu nome é Caio.' }], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '' },
+        evidencias: [],
+        venda: null,
+        metricas: { modelo: 'local', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' },
+        erros: { novos: [], acertou: [] },
+        repetido: false,
+      }, pergunta).map(s => s.orig).join(' ')).not.toMatch(/My name is/i)
+      expect(renderSugestoesHtml([{ orig: 'What is the Book of Kells?', rom: '', pt: 'O que é o Livro de Kells?' }], tudo, 'en')).toContain('class="cl-sugestao alvo-toque"')
+
+      raiz.querySelector('.cl-fechar')!.click()
+    })
   })
 })

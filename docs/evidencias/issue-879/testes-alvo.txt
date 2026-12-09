@@ -1,0 +1,17 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/ui/conta-sinc.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 859[2mms[22m[39m
+   [32m✓[39m sincronização bidirecional de conta e save inteiro (#747) [2m(13)[22m
+     [33m[2m✓[22m[39m pull ao vivo: A faz novos progressos e B recebe via jogo:app-ativo, visibilitychange e timer periódico sem recarregar[33m 344[2mms[22m[39m
+ [32m✓[39m src/ui/conversa-livre.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 328[2mms[22m[39m
+ [32m✓[39m scripts/medir-conversa-mobile.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m49 passed[39m[22m[90m (49)[39m
+[2m   Start at [22m 03:01:59
+[2m   Duration [22m 3.92s[2m (tests 43%, import 39%, transform 17%, worker 1%)[22m
+
+[2m    Isolate [22m [33m3 workers spawned[39m[2m · ~131ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~262ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
