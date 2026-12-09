@@ -1,6 +1,6 @@
-// Guia de Kyoto · rua do templo (#869, lote kyoto-guia-9): os 6 perfis existentes (haruto, tanaka, mei,
-// fumiko, kazuo, kosei) mais Sakura, Yūki e Daiki (9 de 18), 3 intenções novas fiéis às cenas
-// (licao-02/04/06, kara, aji, matsuri), consultas em japonês/romaji/português nos três níveis,
+// Guia de Kyoto · rua do templo (#908, lote kyoto-guia-12): os 9 perfis preservados (haruto, tanaka, mei,
+// fumiko, kazuo, kosei, sakura, yuki, daiki) mais Ren, Aoi e Sora (12 de 18), 3 intenções novas fiéis às cenas
+// (licao-10/11/12, michi, shigoto, shiki, matsuri), consultas em japonês/romaji/português nos três níveis,
 // encaminhamento honesto, não-invenção e não-regressão das consultas antigas. Sem navegador.
 import { describe, expect, it } from 'vitest'
 import rawKyoto from '../content/data/conhecimento/kyoto.json' with { type: 'json' }
@@ -17,7 +17,7 @@ const kyoto = parseKnowledgeBase(rawKyoto)
 /** A base canônica mesclada (inclui Kyoto) — é o que o jogo e `conhecimento.test.ts` veem. */
 const base: KnowledgeBase = CANONICAL_KNOWLEDGE
 const intent = (id: string) => kyoto.intents.find(i => i.intentId === id)!
-const TODOS = ['daiki', 'fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'sakura', 'tanaka', 'yuki']
+const TODOS = ['aoi', 'daiki', 'fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'ren', 'sakura', 'sora', 'tanaka', 'yuki']
 
 describe('Kyoto · base canônica do Guia (schema)', () => {
   it('cities.kyoto em japonês, com não-entendi, encaminhamento e recusa de interface em A1/A2/B1', () => {
@@ -37,7 +37,7 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
     expect(cityLangOf(base, 'kyoto')).toBe('ja')
   })
 
-  it('os 9 perfis (os 6 originais preservados + Sakura, Yūki e Daiki) com profissão, limites, lugar e voz A1/A2/B1', () => {
+  it('os 12 perfis (os 9 preservados + Ren, Aoi e Sora) com profissão, limites, lugar e voz A1/A2/B1', () => {
     expect(Object.keys(kyoto.npcs).sort()).toEqual(TODOS)
     const intentIds = new Set(kyoto.intents.map(i => i.intentId))
     for (const n of Object.values(kyoto.npcs)) {
@@ -55,17 +55,24 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
         expect(n.intro[l].target.trim(), `${n.id}.${l}`).not.toBe('')
       }
     }
-    // os 3 novos têm voz própria e ao menos 2 intenções conhecidas (recorte menor que a cidade)
-    for (const id of ['sakura', 'yuki', 'daiki']) {
-      expect(kyoto.npcs[id].knownIntents.length, id).toBeGreaterThanOrEqual(2)
-      expect(intentIds.has(`kyoto:${id === 'sakura' ? 'cafe-sakura' : id === 'yuki' ? 'familia-yuki' : 'barraca-daiki'}`), id).toBe(true)
+    // os perfis adicionados nos lotes 9 e 12 têm voz própria e ao menos 2 intenções conhecidas
+    const proprio: Record<string, string> = {
+      sakura: 'kyoto:cafe-sakura',
+      yuki: 'kyoto:familia-yuki',
+      daiki: 'kyoto:barraca-daiki',
+      ren: 'kyoto:ferramentas-ren',
+      aoi: 'kyoto:hobbies-aoi',
+      sora: 'kyoto:festival-sora',
     }
-    // os falecidos da lição (Sakura/Yūki/Daiki) não têm ficha de conversa livre: não viram ficha aqui
-    expect(Object.keys(kyoto.npcs)).toHaveLength(9)
+    for (const [id, ownIntent] of Object.entries(proprio)) {
+      expect(kyoto.npcs[id].knownIntents.length, id).toBeGreaterThanOrEqual(2)
+      expect(intentIds.has(ownIntent), id).toBe(true)
+    }
+    expect(Object.keys(kyoto.npcs)).toHaveLength(12)
   })
 
-  it('knownIntents ↔ owners nas 10 intenções de Kyoto, com encaminhamento e destaque válidos', () => {
-    expect(kyoto.intents.length).toEqual(10)
+  it('knownIntents ↔ owners nas 13 intenções de Kyoto, com encaminhamento e destaque válidos', () => {
+    expect(kyoto.intents.length).toEqual(13)
     const ids = new Set<string>()
     for (const i of kyoto.intents) {
       expect(ids.has(i.intentId), i.intentId).toBe(false)
@@ -102,8 +109,15 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
     }
   })
 
-  it('as 3 intenções novas não inventam preço: fato sem campo de preço, fiel às cenas', () => {
-    for (const id of ['kyoto:cafe-sakura', 'kyoto:familia-yuki', 'kyoto:barraca-daiki']) {
+  it('as intenções sem preço nas cenas não inventam preço: fato sem campo de preço, fiel às cenas', () => {
+    for (const id of [
+      'kyoto:cafe-sakura',
+      'kyoto:familia-yuki',
+      'kyoto:barraca-daiki',
+      'kyoto:ferramentas-ren',
+      'kyoto:hobbies-aoi',
+      'kyoto:festival-sora',
+    ]) {
       const i = intent(id)
       expect(Object.keys(i.fact.data ?? {}).sort()).toEqual(['npcId', 'place'])
       const texto = LEVELS.map(l => `${i.fact.text[l].target} ${i.fact.text[l].pt}`).join(' ')
@@ -112,10 +126,16 @@ describe('Kyoto · base canônica do Guia (schema)', () => {
     expect(intent('kyoto:cafe-sakura').owners).toEqual(['sakura'])
     expect(intent('kyoto:familia-yuki').owners).toEqual(['yuki'])
     expect(intent('kyoto:barraca-daiki').owners).toEqual(['daiki'])
-    // os 3 novos dominam também uma intenção existente (sem tocar no restante dela)
+    expect(intent('kyoto:ferramentas-ren').owners).toEqual(['ren'])
+    expect(intent('kyoto:hobbies-aoi').owners).toEqual(['aoi'])
+    expect(intent('kyoto:festival-sora').owners).toEqual(['sora'])
+    // os novos dominam também uma intenção existente compatível (sem tocar no restante dela)
     expect(intent('kyoto:ajuda-costumes').owners).toContain('sakura')
     expect(intent('kyoto:chaya-tanaka').owners).toContain('yuki')
     expect(intent('kyoto:fumiko-cafe').owners).toContain('daiki')
+    expect(intent('kyoto:oficina-haruto').owners).toContain('ren')
+    expect(intent('kyoto:ajuda-costumes').owners).toContain('aoi')
+    expect(intent('kyoto:templo-kosei').owners).toContain('sora')
   })
 })
 
@@ -150,6 +170,33 @@ describe('Kyoto · Guia responde em japonês, romaji e português, nos três ní
     ['店内で', 'kyoto:barraca-daiki'],
     ['持ち帰り', 'kyoto:barraca-daiki'],
     ['daiki no mise', 'kyoto:barraca-daiki'],
+    // Ren: loja de ferramentas, duas plainas, lista (3 folhas), devolução às 9h, ventilador
+    ['れんさんの道具屋では何をかりますか？', 'kyoto:ferramentas-ren'],
+    ['O que se pega emprestado na loja de ferramentas do Ren e quando devolver?', 'kyoto:ferramentas-ren'],
+    ['loja de ferramentas', 'kyoto:ferramentas-ren'],
+    ['ferramentas do ren', 'kyoto:ferramentas-ren'],
+    ['道具屋', 'kyoto:ferramentas-ren'],
+    ['リスト', 'kyoto:ferramentas-ren'],
+    ['douguya', 'kyoto:ferramentas-ren'],
+    ['ren', 'kyoto:ferramentas-ren'],
+    // Aoi: banco do templo, leitura (livros sobre Kyoto), música, não gosta de jogos
+    ['あおいさんの趣味は何ですか？', 'kyoto:hobbies-aoi'],
+    ['Quais são os hobbies da Aoi perto do templo?', 'kyoto:hobbies-aoi'],
+    ['hobbies da aoi', 'kyoto:hobbies-aoi'],
+    ['livros sobre kyoto', 'kyoto:hobbies-aoi'],
+    ['趣味', 'kyoto:hobbies-aoi'],
+    ['音楽', 'kyoto:hobbies-aoi'],
+    ['shumi', 'kyoto:hobbies-aoi'],
+    ['aoi', 'kyoto:hobbies-aoi'],
+    // Sora: festival do templo em 8 de maio às 3h, gratuito, aviso na parede
+    ['お寺の祭りはいつですか？', 'kyoto:festival-sora'],
+    ['Quando é o festival do templo do Sora?', 'kyoto:festival-sora'],
+    ['festival do templo', 'kyoto:festival-sora'],
+    ['8 de maio', 'kyoto:festival-sora'],
+    ['5月8日', 'kyoto:festival-sora'],
+    ['祭り', 'kyoto:festival-sora'],
+    ['matsuri', 'kyoto:festival-sora'],
+    ['gogatsu youka', 'kyoto:festival-sora'],
   ]
   it.each(casos)('"%s" → %s', (query, esperado) => {
     for (const level of LEVELS) {
@@ -204,7 +251,7 @@ describe('Kyoto · Guia responde em japonês, romaji e português, nos três ní
 })
 
 describe('Kyoto · perguntar a um morador (askNpc)', () => {
-  it('Sakura, Yūki e Daiki respondem o fato canônico no tom deles, sem contradizer o Guia', () => {
+  it('Sakura, Yūki, Daiki, Ren, Aoi e Sora respondem o fato canônico no tom deles, sem contradizer o Guia', () => {
     const casos: [string, string, string][] = [
       ['sakura', 'O que a Sakura mostra no café dela?', 'kyoto:cafe-sakura'],
       ['sakura', 'さくらさんのコーヒーはどこですか？', 'kyoto:cafe-sakura'],
@@ -212,6 +259,12 @@ describe('Kyoto · perguntar a um morador (askNpc)', () => {
       ['yuki', 'ユウキさんはどこに住んでいますか？', 'kyoto:familia-yuki'],
       ['daiki', 'Onde fica a barraca do Daiki e o que tem para comer aqui ou levar?', 'kyoto:barraca-daiki'],
       ['daiki', 'だいきさんの店はどこですか？', 'kyoto:barraca-daiki'],
+      ['ren', 'O que se pega emprestado na loja de ferramentas do Ren e quando devolver?', 'kyoto:ferramentas-ren'],
+      ['ren', 'れんさんの道具屋では何をかりますか？', 'kyoto:ferramentas-ren'],
+      ['aoi', 'Quais são os hobbies da Aoi perto do templo?', 'kyoto:hobbies-aoi'],
+      ['aoi', 'あおいさんの趣味は何ですか？', 'kyoto:hobbies-aoi'],
+      ['sora', 'Quando é o festival do templo do Sora?', 'kyoto:festival-sora'],
+      ['sora', 'お寺の祭りはいつですか？', 'kyoto:festival-sora'],
     ]
     for (const [npcId, query, esperado] of casos) for (const level of LEVELS) {
       const r = askNpc(base, 'kyoto', npcId, query, level)
@@ -241,23 +294,42 @@ describe('Kyoto · perguntar a um morador (askNpc)', () => {
     // Daiki não sabe da limpeza do templo: encaminha para o Kōsei
     const d = askNpc(base, 'kyoto', 'daiki', 'お寺のそうじはなんじですか', 'B1')
     expect(d).toMatchObject({ known: false, referral: { npcId: 'kosei', place: 'お寺' } })
+    // Ren não vende dango nem chá: encaminha para a Tanaka-san e grava encaminhamento
+    const rRen = askNpc(base, 'kyoto', 'ren', 'だんごはいくらですか', 'A2')
+    expect(rRen).toMatchObject({ matched: true, known: false, intentId: 'kyoto:chaya-tanaka', referral: { npcId: 'tanaka', place: 'たなかの おちゃや' } })
+    expect(rRen.reply.target.startsWith(kyoto.npcs.ren.dontKnowLine.A2.target)).toBe(true)
+    expect(rRen.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'kyoto', npcId: 'tanaka', place: 'たなかの おちゃや' })
+    // Aoi não cuida da escala de limpeza às 5h: encaminha para o Kōsei
+    const rAoi = askNpc(base, 'kyoto', 'aoi', 'お寺のそうじはなんじですか', 'A2')
+    expect(rAoi).toMatchObject({ matched: true, known: false, intentId: 'kyoto:templo-kosei', referral: { npcId: 'kosei', place: 'お寺' } })
+    expect(rAoi.reply.target.startsWith(kyoto.npcs.aoi.dontKnowLine.A2.target)).toBe(true)
+    expect(rAoi.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'kyoto', npcId: 'kosei', place: 'お寺' })
+    // Sora não cuida da oficina do Haruto: encaminha para o Haruto
+    const rSora = askNpc(base, 'kyoto', 'sora', 'はるとさんの こうぼうは どこですか？', 'B1')
+    expect(rSora).toMatchObject({ matched: true, known: false, intentId: 'kyoto:oficina-haruto', referral: { npcId: 'haruto', place: 'はるとの こうぼう' } })
+    expect(rSora.reply.target.startsWith(kyoto.npcs.sora.dontKnowLine.B1.target)).toBe(true)
+    expect(rSora.diaryEntry).toMatchObject({ kind: 'encaminhamento', city: 'kyoto', npcId: 'haruto', place: 'はるとの こうぼう' })
   })
 
   it('pergunta absurda a um morador: matched false, 3 sugestões, sem diário', () => {
-    const r = askNpc(base, 'kyoto', 'sakura', 'Quanto custa um dragão?', 'A2')
-    expect(r).toMatchObject({ matched: false, known: false })
-    expect(r.suggestions).toHaveLength(3)
-    expect(r.diaryEntry).toBeUndefined()
+    for (const id of ['sakura', 'ren', 'aoi', 'sora']) {
+      const r = askNpc(base, 'kyoto', id, 'Quanto custa um dragão?', 'A2')
+      expect(r, id).toMatchObject({ matched: false, known: false })
+      expect(r.suggestions, id).toHaveLength(3)
+      expect(r.diaryEntry, id).toBeUndefined()
+    }
   })
 
   it('pergunta sobre a interface: o morador recusa dentro do universo; o Guia responde a ajuda', () => {
-    for (const level of LEVELS) {
-      const r = askNpc(base, 'kyoto', 'daiki', 'Quais são os controles do teclado?', level)
-      expect(r).toMatchObject({ matched: true, known: false, outOfUniverse: true })
-      expect(r.reply.target).toContain(kyoto.cities.kyoto.interfaceRefusal![level].target)
-      expect(r.diaryEntry).toBeUndefined()
-      expect(r.referral).toBeUndefined()
-      expect(askGuide(base, 'kyoto', 'Quais são os controles do teclado?', level).scope).toBe('interface')
+    for (const id of ['daiki', 'ren', 'aoi', 'sora']) {
+      for (const level of LEVELS) {
+        const r = askNpc(base, 'kyoto', id, 'Quais são os controles do teclado?', level)
+        expect(r, `${id}/${level}`).toMatchObject({ matched: true, known: false, outOfUniverse: true })
+        expect(r.reply.target, `${id}/${level}`).toContain(kyoto.cities.kyoto.interfaceRefusal![level].target)
+        expect(r.diaryEntry, `${id}/${level}`).toBeUndefined()
+        expect(r.referral, `${id}/${level}`).toBeUndefined()
+        expect(askGuide(base, 'kyoto', 'Quais são os controles do teclado?', level).scope).toBe('interface')
+      }
     }
   })
 })

@@ -1,0 +1,39 @@
+Comando: npm run check && npm run build
+Status final: 0 (ambos concluíram)
+ Test Files  274 passed (274)
+      Tests  4385 passed | 1 expected fail | 1 skipped (4387)
+   Duration  750.93s (tests 86%, import 12%, transform 2%)
+peso fixo por sessão: 7236 B ≈ 2067 tokens (sem contrato sob demanda)
+peso fixo por sessão: 7236 B ≈ 2067 tokens (sem contrato sob demanda)
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Modelos arquitetônicos: 70/70 GLBs verificados com SHA256 em CREDITOS.md
+Constituição: 44 links relativos verificados (0 quebrados)
+OK    entradaJogavel (dublin · The Liffey Lantern) 1.0000 [1, 1]
+OK    entradaJogavel (dublin · George's Street Arcade) 1.0000 [1, 1]
+OK    entradaJogavel (dublin · Merrion Bookshop & Tea Room) 1.0000 [1, 1]
+
+=== Escala (final) ===
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+
+=== Build ===
+assets mobile: 147 ativos (0 geradas, 115 em cache, 0 removidas, 438 ms) · desktop 138.33 MB → mobile 53.84 MB (-61.1%)
+✓ 379 modules transformed.
+dist/assets/input-C9h6qsdm.js          1,465.65 kB │ gzip: 467.49 kB
+dist/assets/main-CUpUv_CK.js           2,193.67 kB │ gzip: 636.16 kB
+✓ built in 1.45s
+✓ 544 modules transformed.
+✓ built in 439ms
+(!) Some chunks are larger than 900 kB after minification. Consider:
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:

@@ -1,5 +1,9 @@
-// Cairo · ruas nomeadas, lote 1 (#575): a شارع المعز · Shari' al-Muizz liga a estação محطة مصر ao arco norte,
-// passando diante da ahwa do ʿAmm Sayyid, do Complexo de Qalawun e do Sabil-Kuttab de Katkhuda. Só números: sem navegador.
+// Cairo · ruas nomeadas:
+// - lote 1 (#575): a شارع المعز · Shari' al-Muizz liga a estação محطة مصر ao arco norte, passando diante da ahwa do
+//   ʿAmm Sayyid, do Complexo de Qalawun e do Sabil-Kuttab de Katkhuda.
+// - lote 2 (#907): o سوق الصاغة · Suq al-Sagha sai da faixa sul junto à estação, atravessa o arco sul passando pelo
+//   Omar na calçada oeste e sobe até desembocar no Largo do Khan (Amira e travessa de Katkhuda).
+// Só números: sem navegador.
 import { describe, expect, it } from 'vitest'
 import { cairo } from '../content/cairo.ts'
 import { cairoMapa as m } from '../content/cairo-mapa.ts'
@@ -19,6 +23,7 @@ import { validateWorldContent } from './validar-conteudo.ts'
 
 const FOLGA = 0.6
 const NOME = "شارع المعز · Shari' al-Muizz"
+const NOME2 = 'سوق الصاغة · Suq al-Sagha'
 const rua = m.ruas![0]
 const g = geometriaRua(rua)
 const solidos = [...m.boxes.flatMap(buildingSolids), ...furnishings(m), ...(m.extraSolids ?? [])].filter(s => s.top > 0)
@@ -26,7 +31,7 @@ const infla = (s: { x: number; z: number; w: number; d: number }, f: number) => 
 
 describe("Cairo · شارع المعز · Shari' al-Muizz (ruas 0 → 1, #575)", () => {
   it('1ª rua: 80 m × 4 m, da estação (sul) ao arco norte, dentro dos bounds', () => {
-    expect(m.ruas).toHaveLength(1)
+    expect(m.ruas).toHaveLength(2)
     expect(rua).toEqual({ nome: NOME, de: { x: 0, z: 26 }, ate: { x: 0, z: -54 }, largura: 4 })
     expect(g.comprimento).toBeCloseTo(80, 9)
     expect(g.largura).toBe(4)
@@ -141,6 +146,115 @@ describe("Cairo · شارع المعز · Shari' al-Muizz (ruas 0 → 1, #575)",
       rotaValida(rua.de, ahwa)
       rotaValida(origem, qalawun)
       rotaValida(origem, katkhuda)
+    }
+  })
+})
+
+describe('Cairo · سوق الصاغة · Suq al-Sagha (ruas 1 → 2, #907)', () => {
+  const rua2 = m.ruas![1]
+  const g2 = geometriaRua(rua2)
+  const omar = { x: 20.3, z: 21 }
+  const amira = { x: 34, z: -49.5 }
+
+  it('2ª rua: 68 m × 3 m, da faixa sul sob o arco até o Largo do Khan, dentro dos bounds', () => {
+    expect(m.ruas).toHaveLength(2)
+    expect(m.ruas![0]).toEqual({ nome: NOME, de: { x: 0, z: 26 }, ate: { x: 0, z: -54 }, largura: 4 })
+    expect(rua2).toEqual({ nome: NOME2, de: { x: 22, z: 31 }, ate: { x: 22, z: -37 }, largura: 3 })
+    expect(g2.comprimento).toBeCloseTo(68, 9)
+    expect(g2.largura).toBe(3)
+    expect(g2.uz).toBeCloseTo(-1, 9) // sobe para o norte (−z)
+    const cs = cantosRua(rua2), xs = cs.map(c => c.x), zs = cs.map(c => c.z)
+    expect([Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)].map(v => v + 0)).toEqual([20.5, 23.5, -37, 31])
+    for (const c of cs) {
+      expect(c.x).toBeGreaterThan(m.bounds.minX); expect(c.x).toBeLessThan(m.bounds.maxX)
+      expect(c.z).toBeGreaterThan(m.bounds.minZ); expect(c.z).toBeLessThan(m.bounds.maxZ)
+    }
+    expect(m.bounds.maxZ - rua2.de.z).toBeCloseTo(1, 9) // 1 m de margem antes de maxZ = 32
+  })
+
+  it('metas: ruas = 2 (Shari\' al-Muizz e Suq al-Sagha), sem regressão nos demais eixos', () => {
+    const r = medir(m, cairo, Object.keys(FICHAS.cairo ?? {}).length)
+    expect(r.ruas).toBe(2)
+    expect(r.nomes.ruas).toEqual([NOME, NOME2])
+    expect(r.area).toBeGreaterThanOrEqual(15000)
+    expect(r.fachadas).toBeGreaterThanOrEqual(24)
+    expect(r.ambiente).toBeGreaterThanOrEqual(3)
+    expect(r.interiores).toBeGreaterThanOrEqual(1)
+    expect(r.npcs).toBeGreaterThanOrEqual(10)
+    expect(r.conversa).toBeGreaterThanOrEqual(6)
+    // o rótulo solto labels[5] segue nos dados; o mapa grande só não o repete
+    expect(m.labels.filter(l => l.text === NOME2)).toHaveLength(1)
+  })
+
+  it('validarRuas e validateWorldContent aprovam com as 2 ruas', () => {
+    expect(validarRuas(m)).toEqual([])
+    expect(validateWorldContent(world, QUESTS, rpg).errors).toEqual([])
+  })
+
+  it('toda a faixa é caminhável (amostra a 0,25 m)', () => {
+    const pts = amostrasRua(rua2, 0.25)
+    expect(pts.length).toBeGreaterThan(1000) // 68 m × 3 m
+    expect(pts.filter(p => isBlocked(m, p))).toEqual([])
+  })
+
+  it(`folga ≥ ${FOLGA} m de prédios, móveis, árvores, portal da ahwa e estação; calçadas de 2 m e pilares do arco sul a 1,1 m`, () => {
+    for (const s of solidos) expect(faixaTocaRetangulo(g2, infla(s, FOLGA)), `${s.x},${s.z}`).toBe(false)
+    for (const p of m.props.filter(o => o.kind === 'arvore' || o.kind === 'fonte'))
+      expect(distanciaFaixa(g2, p) - (p.r ?? 0.6), `${p.x},${p.z}`).toBeGreaterThanOrEqual(FOLGA)
+    expect(distanciaFaixa(g2, ahwaSayyidInterior.portal.at)).toBeGreaterThanOrEqual(FOLGA)
+    expect(distanciaFaixa(g2, ahwaSayyidInterior.portal.returnAt)).toBeGreaterThanOrEqual(FOLGA)
+    for (const v of stationCameraSolids(m))
+      expect(faixaTocaRetangulo(g2, infla(v, FOLGA))).toBe(false)
+    // calçadas de 2 m até as fachadas da fileira A (x = 18,5) e da fileira B (x = 25,5)
+    expect(distanciaFaixa(g2, { x: 18.5, z: 0 })).toBeCloseTo(2, 9)
+    expect(distanciaFaixa(g2, { x: 25.5, z: 0 })).toBeCloseTo(2, 9)
+    // arco sul em { x: 22, z: 29.5, w: 7, d: 0.9 }: pilares com faces internas em x 19,4 e 24,6 (1,1 m da faixa)
+    const arcoSul = m.boxes.find(b => b.kind === 'arco' && b.x === 22 && b.z === 29.5)!
+    expect(arcoSul).toBeTruthy()
+    const pilares = buildingSolids(arcoSul)
+    expect(pilares).toHaveLength(2)
+    for (const p of pilares) {
+      expect(faixaTocaRetangulo(g2, infla(p, FOLGA))).toBe(false)
+      const faceInterna = p.x < rua2.de.x ? p.x + p.w / 2 : p.x - p.w / 2
+      expect(distanciaFaixa(g2, { x: faceInterna, z: p.z })).toBeCloseTo(1.1, 9)
+    }
+    expect(rua2.de.z - (arcoSul.z + arcoSul.d / 2)).toBeCloseTo(1.05, 9) // face sul em z 29,95; início em z 31
+    expect(isBlocked(m, { x: 22, z: arcoSul.z })).toBe(false) // passa-se por baixo do vão livre
+  })
+
+  it('não sobrepõe a Shari\' al-Muizz: separação exata de 18,5 m', () => {
+    const cs2 = cantosRua(rua2)
+    for (const c of cs2) expect(distanciaFaixa(g, c)).toBeGreaterThanOrEqual(18.5 - 1e-9)
+    expect(Math.min(...cs2.map(c => distanciaFaixa(g, c)))).toBeCloseTo(18.5, 9)
+    for (const c of cantosRua(rua)) expect(distanciaFaixa(g2, c)).toBeGreaterThanOrEqual(18.5 - 1e-9)
+    expect(amostrasRua(rua2, 0.25).filter(p => distanciaFaixa(g, p) < 18.5 - 1e-9)).toEqual([])
+  })
+
+  it('Omar segue intacto na calçada oeste, a 0,2 m fora do meio-fio', () => {
+    const posOmar = cairo.npcs.find(n => n.id === 'omar')!.at
+    expect(posOmar).toEqual(omar)
+    expect(posOmar.x).toBeLessThan(rua2.de.x - rua2.largura / 2)
+    expect(distanciaFaixa(g2, posOmar)).toBeCloseTo(0.2, 9)
+  })
+
+  const rotaValida = (de: Vec, para: Vec) => {
+    const r = walkingRoute(m, de, para)
+    expect(r.at(-1), `${para.x},${para.z}`).toEqual(para)
+    for (const p of r) expect(isBlocked(m, p), `${p.x},${p.z}`).toBe(false)
+    return r
+  }
+
+  it('do início e da estação se entra no Suq al-Sagha, sobe toda a faixa e alcança Omar, Amira (Largo do Khan) e Katkhuda', () => {
+    const katkhuda = { x: 4.4, z: -44 }
+    expect(cairo.npcs.find(n => n.id === 'amira')!.at).toEqual(amira)
+    for (const origem of [m.anchors.start, m.stations![0].at]) {
+      rotaValida(origem, rua2.de)
+      const subida = rotaValida(rua2.de, rua2.ate)
+      for (const p of subida) expect(distanciaFaixa(g2, p)).toBeLessThanOrEqual(1e-9)
+      expect(dist(subida.at(-1)!, rua2.ate)).toBe(0)
+      rotaValida(rua2.de, omar)
+      rotaValida(rua2.ate, amira)
+      rotaValida(rua2.ate, katkhuda)
     }
   })
 })

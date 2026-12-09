@@ -1,0 +1,5 @@
+Comando: npm exec vite -- build --base=/jogo-preview/dublin-802/ --outDir=/tmp/818-preview
+Status: 0; build local, sem servidor/navegador.
+✓ 379 modules transformed.
+✓ built in 1.25s
+Base no HTML gerado: /jogo-preview/dublin-802/assets/index-D_4w_fiF.js

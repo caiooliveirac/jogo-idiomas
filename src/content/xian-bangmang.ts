@@ -89,7 +89,7 @@ function cenas(n: Level): Dialog {
         de: por('何姐怎么了？', '何姐怎么了？手机坏了吗？', '何姐怎么了？她的手机坏了，不能扫码了吗？'),
         pt: por('«Hé Jiě zěnme le?» O que houve com a Hé Jiě?', 'O que houve com a Hé Jiě? O celular quebrou?', 'O que houve com a Hé Jiě? O celular dela quebrou e não escaneia mais o QR?'), ok: true,
         producoes: por(
-          ['何姐怎么了？', '怎么了？何姐的手机怎么了？', '何姐怎么了？她不舒服吗？'],
+          ['怎么了？何姐的手机怎么了？', '何姐怎么了？她不舒服吗？', '方丽，何姐怎么了？'],
           ['何姐怎么了？', '怎么了？何姐的手机坏了吗？', '何姐怎么了？她不舒服吗？'],
           ['何姐怎么了？', '何姐的手机怎么了？不能扫码了吗？', '何姐怎么了？她不舒服吗？我要去看看她。'],
         ),
@@ -187,8 +187,8 @@ function cenas(n: Level): Dialog {
         de: por('你做什么工作？', '何姐，你做什么工作？', '何姐，你做什么工作？是医生吗？'),
         pt: por('«Nǐ zuò shénme gōngzuò?» Qual é o seu trabalho?', 'Hé Jiě, qual é o seu trabalho?', 'Hé Jiě, qual é o seu trabalho? Você é médica?'), ok: true,
         producoes: por(
-          ['你做什么工作？', '何姐，你做什么工作？', '你做什么工作？你是医生吗？'],
-          ['你做什么工作？', '何姐，你做什么工作？', '你做什么工作？你是医生吗？'],
+          ['何姐，你做什么工作？', '你做什么工作？你是医生吗？', '何姐，你做什么工作？你是医生吗？'],
+          ['你做什么工作？', '你做什么工作？你是医生吗？', '何姐，你做什么工作？你是医生吗？'],
           ['你做什么工作？', '何姐，你做什么工作？', '你做什么工作？你是医生，还是开药店的？'],
         ),
         set: ['bangmang:hejie'], reward: { xp: 10, friend: 'Hé Jiě', stat: { cultura: 1 } }, rewardOnce: 'bangmang:hejie:xp', effect: 'fechar',
@@ -282,9 +282,9 @@ function cenas(n: Level): Dialog {
         de: por('请帮我，送快递去药店。', '麻烦你，送快递去大皮院。', '麻烦你，把快递送到大皮院的药店。'),
         pt: por('«Qǐng bāng wǒ, sòng kuàidì qù yàodiàn.» Por favor, leve a encomenda à farmácia.', 'Por favor, leve a encomenda ao Dapiyuan.', 'Por favor, entregue a encomenda na farmácia do Dapiyuan.'), ok: true,
         producoes: por(
-          ['请帮我，送快递去药店。', '请帮我送快递去何姐的药店。', '请帮我，给何姐送快递。'],
-          ['麻烦你，送快递去大皮院。', '请帮我送快递去何姐的药店。', '麻烦你，送快递去大皮院的药店。'],
-          ['麻烦你，把快递送到大皮院的药店。', '请帮我，送快递去何姐的药店。', '麻烦你，送快递去大皮院，何姐等着呢。'],
+          ['请帮我送快递去何姐的药店。', '请帮我，给何姐送快递。', '请帮我，送快递去大皮院。'],
+          ['请帮我送快递去何姐的药店。', '麻烦你，送快递去大皮院的药店。', '请帮我，送快递去大皮院。'],
+          ['请帮我，送快递去何姐的药店。', '麻烦你，送快递去大皮院，何姐等着呢。', '麻烦你，送快递去大皮院的药店。'],
         ),
         set: ['bangmang:sujing'], reward: { xp: 20, friend: 'Sū Jìng', stat: { cultura: 1 } }, rewardOnce: 'bangmang:sujing:xp', effect: 'fechar',
         reply: [diz('sujing', {
