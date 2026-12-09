@@ -80,7 +80,7 @@ export function respostaLocal(e: EntradaLocal): RespostaNpc {
   // #563: só curtos ("Pardon ?", "Comment ?", "Comment ça ?"): "Comment vous appelez-vous ?", "Comment ça va ?" e
   // "Pardon, où est la gare ?" são perguntas de verdade, não pedido de repetição.
   const frNaoEntendi = fr && (diz('Je ne comprends pas', 'Je comprends pas', 'Encore une fois', 'Plus lentement', 'Répétez', 'Répète', 'Répéter')
-    || ((diz('Pardon') || (diz('Comment') && !diz('Comment dit-on', 'Comment on dit', 'Comment allez'))) && t.trim().split(' ').filter(Boolean).length <= 2))
+    || /^(?:pardon(?: madame| monsieur)?|comment(?: ca)?)$/.test(t.trim()))
   const frOque = fr && diz("Qu'est-ce que c'est", "C'est quoi", 'Comment on dit', 'Comment dit-on')
   const frTchau = fr && diz('Au revoir', 'À bientôt', 'Bonne journée', 'Bonne soirée', 'Bonne nuit', 'À demain', 'À plus tard', 'À tout à l’heure', 'Adieu')
   // #563, #680, #789: pedido (latino e não latino) avaliado antes do agradecimento e do ramo de objetos,

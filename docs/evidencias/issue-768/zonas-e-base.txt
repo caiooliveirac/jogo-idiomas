@@ -1,0 +1,45 @@
+## Base e zona
+Branch inicial da missão: 2c3286156d8d2b7d144b281abcf1fb06ab508753
+Base comum: 566051e494ca8d4a2a661f455e58e3639eb8a7ca
+origin/main local: bf0ef71ecc0a7e182f43a4b31705ff66e110bdfc
+git diff --name-only origin/main: 635 caminhos (inclui mudanças exclusivas da main; não são alterações desta missão)
+git diff --name-only origin/main...HEAD (mudanças da missão):
+docs/curriculo/matriz-ar.md
+docs/curriculo/matriz-arz.md
+docs/evidencias/issue-628/verificacao.md
+public/voz/manifest/cairo.json
+scripts/dados/regua/arz.json
+src/content/cairo-elenco.ts
+src/content/cairo-oda.ts
+src/content/cairo-taksi.ts
+src/content/cairo.ts
+src/core/cairo-conteudo.test.ts
+src/core/cairo-mapa.test.ts
+src/core/cairo-moradores-10.test.ts
+src/core/cairo-moradores-8.test.ts
+git diff --name-only mission/627...HEAD (mudanças da revisão):
+public/voz/manifest/cairo.json
+src/content/cairo-oda.ts
+src/content/cairo-taksi.ts
+src/content/cairo.ts
+src/core/cairo-moradores-10.test.ts
+Simulação de aplicação do patch da missão sobre origin/main (worktree descartável):
+<stdin>:178: trailing whitespace.
+Branch: `agente/628-adicionar-2-moradores-com-corpo-do-elenc`
+Applied patch to 'docs/curriculo/matriz-ar.md' cleanly.
+Applied patch to 'docs/curriculo/matriz-arz.md' cleanly.
+Falling back to direct application...
+Applied patch to 'public/voz/manifest/cairo.json' cleanly.
+Applied patch to 'scripts/dados/regua/arz.json' cleanly.
+Applied patch to 'src/content/cairo-elenco.ts' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'src/content/cairo.ts' with conflicts.
+Applied patch to 'src/core/cairo-conteudo.test.ts' cleanly.
+Applied patch to 'src/core/cairo-mapa.test.ts' cleanly.
+Falling back to direct application...
+Applied patch to 'src/core/cairo-moradores-8.test.ts' cleanly.
+U src/content/cairo.ts
+warning: 2 lines add whitespace errors.
+Resolução local para teste: preservada a linha da Hoda de origin/main com role e summary; acrescentados Omar e Amira a seguir, sem apagar os metadados e pacote da main.
+Nenhuma alteração às refs da main/mission; sem push, PR, merge ou deploy.

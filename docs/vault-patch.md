@@ -1,6 +1,6 @@
 # Patch do vault (`~/Idiomas/Idiomas`)
 
-> Sem vault. Reconcilie no Mac, rode `npm run peso` e remova blocos copiados.
+> Sem vault. Reconcilie no Mac, rode `npm run peso` e remova blocos copiados. Reconciliar também [handoffs anteriores](evidencias/issue-773/handoffs-vault-anteriores.md).
 
 ## `00-decisoes.md`
 ```markdown
@@ -28,6 +28,11 @@
 - P-32 Custo: roteador barato de intenção (#7) ou só determinístico?
 - P-33 Pesquisa: agente web + revisão independente por ideia?
 - P-34 Japão/China: escolher cidades só após Strasbourg provar pacote (#8).
+- #737 — validar quadro sob demanda: selo; 6 moradores ou 7 opções com exploração; restante sob pedido.
+- #737 — validar folha de baixo (~60%), expansível, com morador à vista.
+- #737 — validar 2–3 chips à vista no A1, sob 💡 no A2/B1; tocar envia como apoio, nunca domínio.
+- #737 — validar letra persistente (100/112/125%), zoom e alvos de 44 px.
+- #737 — validar ponte PT na cena: reformulação no idioma local, sem erro/domínio.
 ```
 
 ## `specs/pedagogia.md`
@@ -42,29 +47,16 @@ Aceite:
 - `validar-conteudo.test.ts › aprova o conteúdo real (Freiburg, Strasbourg, QUESTS, RPG e public/voz/) e reporta telemetria`
 ```
 
-## `handoffs/2026-12-06-2-bis-ill-main.md`
-```markdown
-- #48 (#74/#80): escala/3ª pessoa, #60 e #47/#71 conciliados; áudio para em resposta/encomenda; save v3 mantém pistas, bis, world/diary/orders.
-- Prova: `docs/evidencias/issue-48/revisao-pos-merge.txt`.
-- Preview: Strasbourg (estojo Ill, mudo, dedicatória, Henri), Freiburg (Hug).
-```
-
-## `handoffs/2026-12-06-1-encomendas.md`
-```markdown
-- #47 t3: 2 encomendas por dados; pista/ajuda/erro persistem; prêmio único; escuta: MP3 em só áudio; passagem de prática no replay sem saldo.
-- Prova: `docs/evidencias/issue-47/verificacao.md`; escala no check.
-```
-
-## `handoffs/2026-12-06-codex-revisao-descobertas.md`
-```markdown
-- Estado: #93/r2t6 (#136), main f64b515 incorporada por merge real; revisão local.
-- Mudou: atalhos conciliados, rotas guiadas evitam moradores e a ronda inteira; gate de âncora reforçado.
-- Verificado: check/build/turista e provas em docs/evidencias/issue-136/.
-- Próximo: orquestrador integra em mission/93; dono confere preview do PR #119.
-- Pendências: vault inacessível, julgamento visual/áudio real, NPCs #46 e FSRS-6.
-```
-
 ## `specs/elos-e-conquistas.md`
 ```markdown
 - Anti-repetição (#203): máx. 1×/dia real por par/cena; repetir volta após 1, 3, 7, 14 dias ou (outro dia) palavra-alvo nova; bloqueio = só exposição; nunca rebaixa; saves antigos válidos. `elos.test.ts › intervalo crescente: o ritual em 5 dias seguidos soma no máximo 3 vezes; em 8 dias não chega a Prata`
+```
+
+## `handoffs/2026-12-08-codex-revisao-conversa-737.md`
+```markdown
+- Estado: revisão t5 da #737 (#773), vault indisponível.
+- Mudou: teclado da cena, chips compactos, cópia assistida, ponte PT antes de casamento aproximado, paginação de pontos e régua numérica.
+- Verificado: comandos e resultados em docs/evidencias/issue-773/.
+- Próximo: integrar após check do orquestrador; validar ergonomia/teclado no celular real.
+- Pendências: reconciliar as cinco decisões #737 acima no vault e verificar convivência com #718 quando integrada.
 ```

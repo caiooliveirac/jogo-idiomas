@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import rawBase from '../content/data/conhecimento.json'
+import { BASE_CONHECIMENTO as rawBase } from './conhecimento-partes.ts'
 import { LEVELS } from './types.ts'
 import {
   askGuide,
@@ -13,7 +13,7 @@ import { addDiaryEntry, emptyDiary, travelCluesFromDiary } from './diario.ts'
 
 const base = parseKnowledgeBase(rawBase)
 
-describe('integridade da base canônica (src/content/data/conhecimento.json)', () => {
+describe('integridade da base canônica (src/content/data/conhecimento/<cidade>.json)', () => {
   it('cobre ao menos 12 intenções em Freiburg, 6 em Strasbourg e todos os NPCs canônicos', () => {
     const freiburgIntents = base.intents.filter(i => i.city === 'freiburg')
     const strasbourgIntents = base.intents.filter(i => i.city === 'strasbourg')

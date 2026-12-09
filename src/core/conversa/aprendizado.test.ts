@@ -11,7 +11,10 @@ import { aplicarEvidencias } from './ponte.ts'
 import { contextoCurto } from './prompt.ts'
 import { niveisPorItem, normalizarRegistro, registrar, registroVazio, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
 import type { Evidencia, PedidoTurno } from './tipos.ts'
-import { montarContexto, normalizarPartida, partidaVazia, processarTurno, type Partida } from './turno.ts'
+import { entradaDeSugestao, montarContexto, normalizarPartida, partidaVazia, processarTurno, type Partida } from './turno.ts'
+import { caderno } from './caderno.ts'
+import { registrarErros } from './erros.ts'
+import { cenaPendente, fecharCenaPelaConversa } from './cena.ts'
 import { reatribuirEscritaDaConversa, emptyLangProfile, type CityProgress } from '../pedagogia.ts'
 import { avaliarPratica, evidenciaDePalavra, evidenciasDeCena, situacoesPara } from './fontes.ts'
 import { DIA_MS, lembrouDepoisDe, livroVazio, paginaDoHistorico, registrarNoLivro, resumoPeriodo } from './livro.ts'
@@ -293,5 +296,81 @@ describe('a próxima conversa aproveita o que aconteceu', () => {
     const r3 = await processarTurno(conta, ped('t-volta-0003', 'nico', 'Was ist das Fahrrad?'), deps(t1 + 60_000))
     expect(r3.resposta.fala[0].orig).toContain('Fahrrad')
     expect(r3.resposta.assunto).toBe('a bicicleta')
+  })
+})
+
+describe('blindagem pedagógica: resposta por toque em sugestão nunca vira domínio (#753)', () => {
+  it('toque em sugestão não promove itens em observarTurno, evidenciasDeOportunidade, evidenciasJulgadas nem conferirAcertos', async () => {
+    const p = partidaVazia()
+    // Erro anterior vencido há 2 dias para provar que tocar na sugestão não conta como "acertou sozinho".
+    registrarErros(p.registro, [{
+      disse: 'Ich will schwarz',
+      natural: { orig: 'Schwarz, bitte', rom: '', pt: 'Preto, por favor' },
+      porque: 'mais educado com bitte',
+      tipo: 'registro',
+    }], { lang: 'de', npc: 'nico', t: T0 - 2 * DIA_MS, itens: ITENS })
+
+    await processarTurno(p, ped('t-sug-0001', 'nico', ''), deps(T0))
+
+    // 1) Toque numa sugestão com expressão-alvo (OHNE) + oportunidade (PEDIR) + modelo julgando resolveu
+    const sugOhne = [{ orig: 'Ohne Milch, bitte.', rom: '', pt: 'Sem leite, por favor.' }]
+    const modeloJulga = async () => ({
+      r: {
+        fala: [{ orig: 'Gern!', rom: '', pt: 'Claro!' }], sentido: 'pediu sem leite', entendeu: true,
+        reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [],
+        apelido: '', improvisos: [], assunto: 'café', acao: 'nenhuma' as const, item: '', resolveu: [PEDIR],
+      },
+      m: { modelo: 'teste', latenciaMs: 5, entrada: 1, saida: 1, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' as const },
+    })
+    const rOhne = await processarTurno(p, ped('t-sug-0002', 'nico', 'Ohne Milch, bitte.', { sugestoesMostradas: sugOhne }), { ...deps(T0 + 60_000), modelo: modeloJulga })
+    const jogOhne = rOhne.evidencias.filter(e => e.iniciativa === 'jogador')
+    expect(jogOhne.length).toBeGreaterThan(0)
+    expect(jogOhne.every(e => e.modo === 'assistida' && e.nivel === 'entendido' && e.apoios.includes('sugestao'))).toBe(true)
+    expect(jogOhne.some(e => e.nivel === 'recuperado' || e.nivel === 'reutilizado' || e.modo === 'autonoma')).toBe(false)
+
+    // 2) Toque numa sugestão que bate em alternativa de oportunidade ("Schwarz, bitte") + erro anterior
+    const sugAlt = [{ orig: 'Schwarz, bitte', rom: '', pt: 'Preto, por favor' }]
+    const rAlt = await processarTurno(p, ped('t-sug-0003', 'nico', 'Schwarz, bitte', { sugestoesMostradas: sugAlt }), { ...deps(T0 + 120_000), modelo: modeloJulga })
+    const jogAlt = rAlt.evidencias.filter(e => e.iniciativa === 'jogador')
+    expect(jogAlt.length).toBeGreaterThan(0)
+    expect(jogAlt.every(e => e.modo === 'assistida' && e.nivel === 'entendido' && e.apoios.includes('sugestao'))).toBe(true)
+    // Não pode contar como "acertou sozinho" o erro anterior
+    expect(rAlt.erros.acertou).toEqual([])
+    expect(p.registro.erros![0].acertos).toBe(0)
+
+    // Caderno e ponte para o jogo: zero recuperado, zero produção própria
+    const cad = caderno(p.registro, ITENS, 'de', PERCURSOS.de)
+    expect(cad.porNivel.recuperado).toBe(0)
+    expect(cad.porNivel.reutilizado).toBe(0)
+    expect(cad.porNivel.entendido).toBeGreaterThan(0)
+    const g = newGame(freiburg, freiburgMapa, 'A1', { now: T0 }, rpg)
+    aplicarEvidencias(g, [...rOhne.evidencias, ...rAlt.evidencias], ITENS, T0)
+    expect(g.state.evidence.filter(e => e.challengeId.startsWith('conversa:'))).toEqual([])
+  })
+
+  it('A1 com chips curtos visíveis não bloqueia recuperação autônoma quando o jogador escreve outra expressão própria', async () => {
+    const chipsA1 = [{ orig: 'Hallo!', rom: '', pt: 'Olá!' }, { orig: 'Danke!', rom: '', pt: 'Obrigado!' }]
+    expect(entradaDeSugestao('de', 'Hallo!', chipsA1)).toBe(true)
+    expect(entradaDeSugestao('de', 'Hallo! Ohne Milch, bitte.', chipsA1)).toBe(false)
+
+    const p = partidaVazia()
+    await processarTurno(p, ped('t-a1-0001', 'nico', ''), deps(T0))
+    const r = await processarTurno(p, ped('t-a1-0002', 'nico', 'Hallo! Ohne Milch, bitte.', { sugestoesMostradas: chipsA1 }), deps(T0 + 60_000))
+    expect(r.evidencias.find(e => e.item === OHNE && e.iniciativa === 'jogador')).toMatchObject({ modo: 'autonoma', nivel: 'recuperado' })
+  })
+
+  it('fecharCenaPelaConversa com assistida: true não concede producaoPropria na cena roteirizada', () => {
+    const gAut = newGame(freiburg, freiburgMapa, 'A1', { now: T0 }, rpg)
+    const pendente = cenaPendente(gAut, 'hug')!
+    const variante = pendente.certas.find(c => c.producoes?.length)?.producoes?.[0]
+    expect(variante).toBeTruthy()
+    const aut = fecharCenaPelaConversa(gAut, 'hug', { texto: variante!, entrada: 'escrita' })
+    expect(aut).toBeTruthy()
+    expect(gAut.state.evidence.at(-1)).toMatchObject({ producaoPropria: true, modalidade: 'escrita-curta' })
+
+    const gAss = newGame(freiburg, freiburgMapa, 'A1', { now: T0 }, rpg)
+    const ass = fecharCenaPelaConversa(gAss, 'hug', { texto: variante!, entrada: 'escrita', assistida: true })
+    expect(ass).toBeTruthy()
+    expect(gAss.state.evidence.at(-1)).toMatchObject({ producaoPropria: false, modalidade: 'escolha-dialogo' })
   })
 })

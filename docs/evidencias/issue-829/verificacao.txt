@@ -1,0 +1,33 @@
+$ npm run check && npm run build
+Código de saída: 0
+> check
+ Test Files  259 passed (259)
+      Tests  4108 passed | 1 skipped (4109)
+   Duration  648.98s (tests 86%, import 13%, transform 1%)
+Vault real ausente: somente patch auditado (não sincronizado).
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+Vault real ausente: somente patch auditado (não sincronizado).
+peso fixo por sessão: 7253 B ≈ 2072 tokens (sem contrato sob demanda)
+> build
+✓ 372 modules transformed.
+✓ built in 2.42s
+✓ 535 modules transformed.
+✓ built in 655ms
+
+Últimos 16 registros da compilação:
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+
+✓ built in 2.42s
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 535 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:     0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:    34.90 kB
+dist-server/conversa.mjs             4,323.34 kB │ gzip: 1,021.08 kB
+
+✓ built in 655ms

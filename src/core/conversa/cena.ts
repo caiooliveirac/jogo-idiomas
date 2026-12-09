@@ -76,7 +76,7 @@ function passo(g: Game, npcId: string, p: CenaPendente, choice: Choice, texto: s
  * `trocaFeita`: a conversa já vendeu neste turno. O passo pago da cena (este ou o seguinte) acontece sem cobrar
  * nem entregar de novo: uma compra, uma cobrança.
  */
-export function fecharCenaPelaConversa(g: Game, npcId: string, o: { texto: string; entrada: 'escrita' | 'fala'; objetivosResolvidos?: readonly string[]; trocaFeita?: boolean; itemVendido?: string }): { node: string; choice: Choice; porIntencao: boolean; terminou: boolean; faltou?: string } | null {
+export function fecharCenaPelaConversa(g: Game, npcId: string, o: { texto: string; entrada: 'escrita' | 'fala'; objetivosResolvidos?: readonly string[]; trocaFeita?: boolean; itemVendido?: string; assistida?: boolean }): { node: string; choice: Choice; porIntencao: boolean; terminou: boolean; faltou?: string } | null {
   const s = g.state
   if (s.phase !== 'explorar') return null
   const p = cenaPendente(g, npcId)
@@ -100,8 +100,8 @@ export function fecharCenaPelaConversa(g: Game, npcId: string, o: { texto: strin
     }
   }
   if (!choice) return null
-  // Por intenção, o passo conclui como resposta escolhida (sem crédito de produção da frase-modelo).
-  const r = passo(g, npcId, p, choice, porIntencao ? undefined : o.texto, o.entrada, pago(choice) && troca(choice))
+  // Por intenção ou toque em sugestão, o passo conclui como resposta escolhida (sem crédito de produção da frase-modelo).
+  const r = passo(g, npcId, p, choice, porIntencao || o.assistida ? undefined : o.texto, o.entrada, pago(choice) && troca(choice))
   if (!r) return null
   if (typeof r === 'string') return { node: p.node, choice, porIntencao, terminou: false, faltou: r }
   consumir(choice)

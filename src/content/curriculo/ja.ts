@@ -462,6 +462,11 @@ const lexKyoto: [string, string, string, number, { fonte: string; secao: string 
   ['営業中', 'eigyōchū', 'aberto', 143, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
   ['準備中', 'junbichū', 'em preparação', 144, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
   ['定休日', 'teikyūbi', 'folga regular', 145, { fonte: 'jogo-kyoto', secao: 'lição 14 · vocabulário' }],
+  // #779: glosas para palavras dos fios michi e shiki.
+  ['けずる', 'kezuru', 'desbastar, aplainar', 147, { fonte: 'jogo-kyoto', secao: 'ren_michi' }, { formas: ['けずります', '削る', '削ります'] }],
+  ['バス停', 'basutei', 'ponto de ônibus', 148, { fonte: 'jogo-kyoto', secao: 'sato_michi' }, { formas: ['バスてい', 'ばすてい'] }],
+  ['晴れ', 'hare', 'tempo ensolarado', 149, { fonte: 'jogo-kyoto', secao: 'yamada_shiki' }, { formas: ['はれ'] }],
+  ['季節', 'kisetsu', 'estação do ano', 150, { fonte: 'jogo-kyoto', secao: 'yamada_shiki' }, { formas: ['きせつ'] }],
 ]
 
 export const curriculoJa: CurriculoIdioma = {

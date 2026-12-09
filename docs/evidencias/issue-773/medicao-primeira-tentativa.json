@@ -1,0 +1,233 @@
+{
+  "geradoEm": "2026-12-08T23:19:30.584Z",
+  "cidade": "freiburg",
+  "nivel": "A1",
+  "limiares": {
+    "leituraMinPx": 14,
+    "falaMinPx": 16,
+    "alvoMinPx": 44,
+    "maxSubpaineis": 1,
+    "margemCenaMinPx": 80
+  },
+  "viewports": [
+    {
+      "viewport": {
+        "id": "mobile",
+        "largura": 390,
+        "altura": 844,
+        "mobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "errosConsole": [],
+      "entrada": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "pertoMorador": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "cena": {
+        "aberto": true,
+        "totalTextos": 14,
+        "totalFalas": 2,
+        "totalAlvos": 11,
+        "menorLeituraPx": 14,
+        "menorFalaPx": 17,
+        "menorAlvoLarguraPx": 44,
+        "menorAlvoAlturaPx": 44,
+        "menorAlvoPx": 44,
+        "textosAbaixoPiso": [],
+        "falasAbaixoPiso": [],
+        "alvosAbaixoPiso": [],
+        "subpaineisAbertos": 0,
+        "maxSubpaineisObservados": 0,
+        "maxCamposObservados": 1,
+        "maxMicsObservados": 1,
+        "campoDentroViewport": true,
+        "falaVisivel": true,
+        "respostasVisiveis": 2,
+        "respostasTotal": 2,
+        "focoAutomatico": false,
+        "cenaVisivel": true,
+        "painelRect": {
+          "left": 10,
+          "top": 366.015625,
+          "right": 380,
+          "bottom": 832,
+          "width": 370,
+          "height": 465.984375
+        },
+        "campoRect": {
+          "left": 26,
+          "top": 774,
+          "right": 214,
+          "bottom": 818,
+          "width": 188,
+          "height": 44
+        }
+      },
+      "erro": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#dialogo [data-abrir-subpainel=\"perguntar\"]').first()\n    - locator resolved to <button role=\"tab\" type=\"button\" aria-selected=\"false\" class=\"dialogo-aba alvo-toque\" data-abrir-subpainel=\"perguntar\">💬 Perguntar fora de missão</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n"
+    },
+    {
+      "viewport": {
+        "id": "desktop",
+        "largura": 1440,
+        "altura": 900,
+        "mobile": false,
+        "hasTouch": false,
+        "deviceScaleFactor": 1
+      },
+      "errosConsole": [],
+      "entrada": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "pertoMorador": {
+        "paineisAbertos": 0,
+        "abertos": []
+      },
+      "erro": "page.waitForFunction: Timeout 15000ms exceeded."
+    }
+  ],
+  "invariantes": {
+    "aprovado": false,
+    "totalInvariantes": 21,
+    "falhas": [
+      "[mobile] percursoCompleto: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#dialogo [data-abrir-subpainel=\"perguntar\"]').first()\n    - locator resolved to <button role=\"tab\" type=\"button\" aria-selected=\"false\" class=\"dialogo-aba alvo-toque\" data-abrir-subpainel=\"perguntar\">💬 Perguntar fora de missão</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n",
+      "[mobile] livreAberta: medição da conversa livre ausente",
+      "[desktop] percursoCompleto: page.waitForFunction: Timeout 15000ms exceeded.",
+      "[desktop] cenaAberta: medição da cena ausente",
+      "[desktop] livreAberta: medição da conversa livre ausente"
+    ],
+    "detalhes": [
+      {
+        "viewport": "mobile",
+        "id": "percursoCompleto",
+        "ok": false,
+        "detalhe": "locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#dialogo [data-abrir-subpainel=\"perguntar\"]').first()\n    - locator resolved to <button role=\"tab\" type=\"button\" aria-selected=\"false\" class=\"dialogo-aba alvo-toque\" data-abrir-subpainel=\"perguntar\">💬 Perguntar fora de missão</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n"
+      },
+      {
+        "viewport": "mobile",
+        "id": "zeroPaineisNaEntrada",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "zeroPaineisAoAndarPerto",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaAberta",
+        "ok": true,
+        "detalhe": "aberto=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaPisoLeitura14px",
+        "ok": true,
+        "detalhe": "menor=14px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaPisoFala16px",
+        "ok": true,
+        "detalhe": "menor=17px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaAlvos44px",
+        "ok": true,
+        "detalhe": "menor=44px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaCampoNoViewport",
+        "ok": true,
+        "detalhe": "campoRect={\"left\":26,\"top\":774,\"right\":214,\"bottom\":818,\"width\":188,\"height\":44}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaMoradorVisivel",
+        "ok": true,
+        "detalhe": "painelRect={\"left\":10,\"top\":366.015625,\"right\":380,\"bottom\":832,\"width\":370,\"height\":465.984375}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaMaxUmSubpainel",
+        "ok": true,
+        "detalhe": "maxSubpaineis=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreAberta",
+        "ok": false,
+        "detalhe": "medição da conversa livre ausente"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaBarraUnica",
+        "ok": true,
+        "detalhe": "campos=1, mics=1"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaSemFocoAutomatico",
+        "ok": true,
+        "detalhe": "foco=false"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenaFalaVisivel",
+        "ok": true,
+        "detalhe": "falaVisivel=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "zeroErrosConsole",
+        "ok": true,
+        "detalhe": "0 erro(s)"
+      },
+      {
+        "viewport": "desktop",
+        "id": "percursoCompleto",
+        "ok": false,
+        "detalhe": "page.waitForFunction: Timeout 15000ms exceeded."
+      },
+      {
+        "viewport": "desktop",
+        "id": "zeroPaineisNaEntrada",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "zeroPaineisAoAndarPerto",
+        "ok": true,
+        "detalhe": "paineisAbertos=0"
+      },
+      {
+        "viewport": "desktop",
+        "id": "cenaAberta",
+        "ok": false,
+        "detalhe": "medição da cena ausente"
+      },
+      {
+        "viewport": "desktop",
+        "id": "livreAberta",
+        "ok": false,
+        "detalhe": "medição da conversa livre ausente"
+      },
+      {
+        "viewport": "desktop",
+        "id": "zeroErrosConsole",
+        "ok": true,
+        "detalhe": "0 erro(s)"
+      }
+    ]
+  }
+}

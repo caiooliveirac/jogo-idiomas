@@ -926,7 +926,7 @@ const strasbourgBase: CityContent = {
   },
   intro: 'Strasbourg! Agora a língua é francês: a banca da Madame Roux fica na praça da catedral, e o estojo de acordeão do Théo espera à beira do rio l’Ill.',
   npcs: [{
-    id: 'roux', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.preferencias'], who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
+    id: 'roux', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.preferencias', 'fr.lex.croissant', 'fr.lex.pain', 'fr.lex.café', 'fr.lex.four'], who: 'roux', at: { x: 6, z: 9.6 }, node: 'roux_oi', done: 'roux', color: '#3a5f8a', apron: '#f0e6d0', work: true, modelo: 'fig_senhora',
     role: 'Padeira (Boulangerie Roux)',
     summary: 'Atende na praça da catedral com croissants quentinhos e conversas em francês.',
     storyletIds: ['roux-encontro', 'roux-retorno'],
@@ -991,14 +991,14 @@ const strasbourgBase: CityContent = {
     ] },
   // strasbourg-praca.ts: moradores sempre presentes (sem `pista:strassburg`), para quem entra direto em Strasbourg.
   // O 1º encontro abre a qualquer hora; capítulos e ritual só de dia, como Roux e Henri (a seta não fica presa neles à noite).
-  { id: 'lucie', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.comprar-alimentos'], who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', opcional: true, at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, modelo: 'player_f', capitulos: [
+  { id: 'lucie', curriculo: ['fr.can.cumprimentar', 'fr.can.pedir-comida', 'fr.can.preco', 'fr.can.comprar-alimentos', 'fr.lex.tarte-flambée', 'fr.lex.jus-de-pomme', 'fr.lex.dîner', 'fr.lex.table'], who: 'lucie', node: 'lucie_oi', done: 'lucie:c1', opcional: true, at: { x: 18, z: 10.5 }, color: '#7a2e3a', apron: '#f4efe4', work: true, modelo: 'player_f', capitulos: [
     { node: 'lucie_repas', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:repas', outroDia: true },
     { node: 'lucie_famille', if: ['lucie:repas', '!periodo:noite'], done: 'lucie:famille', outroDia: true },
     { node: 'lucie_roux', if: ['lucie:famille', '!periodo:noite'], done: 'lucie:roux', outroDia: true },
     { node: 'lucie_merci', if: ['lucie:roux', 'roux:lucie', '!periodo:noite'], done: 'lucie:merci' },
     { node: 'lucie_dia', if: ['lucie:c1', '!periodo:noite'], done: 'lucie:dia', diario: true },
   ] },
-  { id: 'bastien', curriculo: ['fr.can.cumprimentar', 'fr.can.localizar', 'fr.can.marcar-encontro', 'fr.can.horas'], who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', opcional: true, at: { x: -5, z: -18 }, color: '#4b5d3a', modelo: 'base_m', capitulos: [
+  { id: 'bastien', curriculo: ['fr.can.cumprimentar', 'fr.can.localizar', 'fr.can.marcar-encontro', 'fr.can.horas', 'fr.lex.horloge', 'fr.lex.tram', 'fr.lex.cathédrale', 'fr.lex.apôtres'], who: 'bastien', node: 'bastien_oi', done: 'bastien:c1', opcional: true, at: { x: -5, z: -18 }, color: '#4b5d3a', modelo: 'base_m', capitulos: [
     { node: 'bastien_quartiers', if: ['bastien:c1', '!periodo:noite'], done: 'bastien:quartiers', outroDia: true },
     { node: 'bastien_ecole', if: ['bastien:quartiers', '!periodo:noite'], done: 'bastien:ecole', outroDia: true },
     { node: 'bastien_frontiere', if: ['bastien:ecole', '!periodo:noite'], done: 'bastien:frontiere', outroDia: true },
@@ -1009,7 +1009,7 @@ const strasbourgBase: CityContent = {
   // seta e a dica do enredo seguem Roux → Estojo → Gare). Posições 6, 7 e 8; os seis anteriores ficam intactos.
   { id: 'odile', role: 'Farmacêutica', summary: 'Atende no balcão da pharmacie da cruz verde; cuidadosa, manda beber água com o remédio e sabe as novidades do Henri e do Étienne.', who: 'odile', at: { x: 38.5, z: -28 }, node: 'odile_pharmacie', done: 'odile:conseil', color: '#2e6b5a', modelo: 'keller', opcional: true, curriculo: CURRICULO_ODILE },
   { id: 'colette', role: 'Vendedora de frutas', summary: 'Vende maçãs da Alsácia numa banca junto à catedral; simpática e orgulhosa da cidade, fala do relógio da catedral e do mercado de Natal de 1570.', who: 'colette', at: { x: -20, z: -85 }, node: 'colette_marche', done: 'colette:pommes', color: '#8a5a2e', modelo: 'base_young', opcional: true, curriculo: CURRICULO_COLETTE },
-  { id: 'etienne', role: 'Estudante, veio de Colmar', summary: 'Estuda em Strasbourg e fica no Quai de l’Ill; sociável, gosta do acordeão alegre do Théo e tem irmã e irmão morando na cidade.', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
+  { id: 'etienne', role: 'Estudante, veio de Colmar', summary: 'Estuda em Strasbourg e fica no Quai de l’Ill; sociável, gosta do acordeão alegre do Théo e tem irmã morando na cidade e irmão em Colmar.', who: 'etienne', at: { x: 27.5, z: 18 }, node: 'etienne_quai', done: 'etienne:rencontre', color: '#3a4a7a', modelo: 'fig_estudante', opcional: true, curriculo: CURRICULO_ETIENNE },
   // Moradora de bairro (#540): o 10º corpo do elenco (meta final 10), fig_turista (5 mulheres / 5 homens).
   // `opcional`: conversa ao chegar perto, mas a seta e a dica do enredo seguem Roux → Estojo → Gare. Posição 9;
   // os nove anteriores ficam intactos. Metade leste da rua do chevet, atrás da Cathédrale.

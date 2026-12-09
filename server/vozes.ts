@@ -19,11 +19,15 @@ export const VOZ_POR_MORADOR: Record<string, Record<string, VozMorador>> = {
     nico: { id: 'aTTiK3YzK3dXETpuDE2h', nome: 'Ben - Effortless and Casual' }, // rapaz do café
     seidel: { id: 'NkMe1eztMQReztnhYfeX', nome: 'Irene - Friendly and Approachable' }, // dona da Weinstube
     lenz: { id: '87AwpS6yC86wa2WglbsK', nome: 'Michael Danisch' }, // arquivista, mais velho
+    lena: { id: 'N6qqKFFNwjlxdW6BXD71', nome: 'Lena (biblioteca, jovem, personagem animado)' }, // neta da Frau Hug (a mesma dos clipes gravados)
   },
   strasbourg: {
     roux: { id: 'd3AXX0BlgJHYFCuH9X88', nome: 'Emilie - Friendly podcast voice' }, // padeira
     lucie: { id: 'fBpCO0Kf0krKLYGOu65w', nome: 'Émilie - conseillère service client' }, // dona da winstub
     bastien: { id: 'fEtpdogpDkBrq53KdupV', nome: 'David - Professional Narrator' }, // ex-professor, mais velho
+    odile: { id: '5OnMHwgTFgvPVwE8jP6B', nome: 'Anaïs' }, // farmacêutica, meia-idade (acervo ElevenLabs fr)
+    colette: { id: 'K7gx0ylJdff0yjM2uVQS', nome: 'Jeanne Mance' }, // feirante de frutas (acervo fr, sotaque franco-canadense)
+    etienne: { id: 'nbiTBaMRdSobTQJDzIWm', nome: 'Antoine' }, // estudante do cais (acervo fr)
   },
   kyoto: {
     haruto: { id: '4oeIbMTUt5QeJy4ZX1FC', nome: 'Koichi – Deep Cinematic Japanese Voice' }, // carpinteiro, 46

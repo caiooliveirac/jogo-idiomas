@@ -1,0 +1,12 @@
+# issue #808 — npm run check && npm run build no tree final (1fb13e9f)
+
+> check
+ Test Files  271 passed (271)
+      Tests  4404 passed | 1 expected fail | 1 skipped (4406)
+check exit 0
+
+## build
+dist-server/conversa.mjs             4,560.94 kB │ gzip: 1,079.15 kB
+
+✓ built in 455ms
+build exit 0

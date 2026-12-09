@@ -1,0 +1,1 @@
+índice de perfis: 160 ativos (128 modelos + 0 texturas mobile, 61 ms) → public/perfis-assets.json

@@ -25,7 +25,7 @@ export const ROUX: Ficha = {
   fatos: [
     'É a dona da Boulangerie Roux, na praça da catedral; foi a mãe dela quem abriu a padaria, há mais de trinta anos, e com ela aprendeu o ofício e o nome de cada freguês.',
     'Começa a trabalhar às quatro da manhã, quando a cidade ainda dorme; às seis tudo já está pronto.',
-    'A lousa da padaria anuncia: ouvert de 7 h à 19 h, fermé le lundi; em dezembro, bredele de Noël a partir do dia 1º.',
+    'A lousa da padaria anuncia: ouvert de 6 h à 19 h, fermé le lundi; em dezembro, bredele de Noël a partir do dia 1º.',
     'Um croissant custa 1,20 €, um pão (pain de campagne) 1,50 € e um café crème 1,80 €; o preço do pão é sempre o mesmo, menos de dois euros, até no domingo.',
     'A vitrine mostra croissants, pains au chocolat e o kougelhopf, o bolo da Alsácia assado na forma de barro canelada.',
     'Separa todo dia uma baguette bem assada (bien cuite) para o Henri, o bouquiniste.',
@@ -181,13 +181,167 @@ export const BASTIEN: Ficha = {
   },
 }
 
-export const FICHAS_STRASBOURG: Record<string, Ficha> = { roux: ROUX, lucie: LUCIE, bastien: BASTIEN }
+export const ODILE: Ficha = {
+  id: 'odile', nome: 'Odile', cidade: 'strasbourg', lang: 'fr',
+  quem: 'Farmacêutica há vinte anos na rua leste, atrás da Maison Kammerzell; atende atrás do balcão sob a cruz verde da pharmacie.',
+  personalidade: 'Calma, cuidadosa e direta; fala pouco, mas escuta com atenção e não deixa ninguém sair sem entender como tomar o remédio.',
+  jeitoDeFalar: 'Trata o jogador por vous sempre ("Vous avez mal à la tête ?"). Frases curtas, claras e precisas de balcão de farmácia; reformula sem rodeios ("On dit : j’ai mal à la tête, jamais à ma tête.").',
+  cadencia: 'lacônico',
+  humor: 'Seco e tranquilo: diz que quem procura croissants na farmácia errou de rua ("La boulangerie est sur la place !") e que a cruz verde acesa de noite não é enfeite de Natal.',
+  gostos: ['o silêncio do bairro cedo, antes de abrir a farmácia', 'passar na banca da Colette pela manhã para comprar maçãs', 'fregueses que seguem bem a orientação e voltam curados', 'a vista da rua leste atrás da Maison Kammerzell'],
+  opinioes: ['dor de cabeça pede água, repouso e o medicamento certo — nunca descuido', 'a pharmacie de garde em rodízio é essencial para o bairro à noite', 'em francês, parte do corpo leva artigo definido: j’ai mal à la tête, nunca à ma tête'],
+  relacoes: [
+    'Colette: a feirante de frutas da rua do chevet; encontra com ela às nove da manhã e compra maçãs da Alsácia na banca dela',
+    'Étienne: o estudante de história do Quai de l’Ill; passa na farmácia no fim da tarde, por volta das dezoito horas, no caminho de volta do cais',
+    'Henri: o bouquiniste; passou na farmácia pelos remédios dele e comentou, muito contente, a carta do Joris',
+  ],
+  fatos: [
+    'Trabalha como farmacêutica há vinte anos na pharmacie da rua leste, atrás da Maison Kammerzell.',
+    'A croix verte (cruz verde) é o sinal real das farmácias na França: dá para vê-la de longe, do fim da rua, e à noite também.',
+    'À noite há sempre uma pharmacie de garde (farmácia de plantão) aberta: as farmácias do bairro se revezam em rodízio.',
+    'Para dizer dor de cabeça em francês se diz "j’ai mal à la tête" (com "la", nunca "à ma tête").',
+    'Quando o freguês está com dor de cabeça, orienta: "prenez ce médicament" de manhã e à noite, com bastante água, e descansar na cama se precisar.',
+    'Conhece Henri, o bouquiniste: ele passou na farmácia pelos remédios dele e falou, muito contente, da carta que o Joris mandou.',
+    'Conhece Étienne, o estudante do Quai de l’Ill, que passa na farmácia no fim do dia, e Colette, a feirante de frutas perto da catedral.',
+    'Não vende pão, frutas nem café; atende no balcão da farmácia.',
+  ],
+  improvisavel: ['qual farmácia do bairro está de plantão hoje à noite', 'quem passou na farmácia esta manhã', 'se o tempo úmido trouxe muita dor de cabeça no bairro', 'qual chá ou descanso recomenda hoje'],
+  desconhece: ['português', 'o Brasil além do que os viajantes contam', 'consertar relógios ou vender frutas'],
+  curiosidades: ['como são as farmácias no Brasil e se lá também têm cruz verde', 'se o jogador está se sentindo bem depois da viagem', 'o que o jogador já conheceu em Strasbourg'],
+  motivo: 'O jogador chegou à rua leste e conversou em francês no balcão; ela gosta de cuidar de quem passa pelo bairro e ensinar o francês claro do dia a dia.',
+  rotina: {
+    manha: 'passa às nove na banca da Colette perto da catedral e depois atende os primeiros fregueses atrás do balcão da farmácia',
+    tarde: 'organiza os medicamentos e orienta quem entra na pharmacie da rua leste',
+    noite: 'conversa com o Étienne quando ele passa por volta das dezoito horas e confere a escala da pharmacie de garde do bairro',
+  },
+  objetos: [
+    { orig: 'la pharmacie', rom: '', pt: 'a farmácia', nota: 'Fica na rua leste, atrás da Maison Kammerzell. À noite há uma pharmacie de garde em rodízio.' },
+    { orig: 'le médicament', rom: '', pt: 'o medicamento', nota: 'Orientação comum: "Prenez ce médicament matin et soir, avec de l’eau."' },
+    { orig: 'la croix verte', rom: '', pt: 'a cruz verde', nota: 'Sinal das farmácias na França: vê-se de longe, do fim da rua, de noite também.' },
+    { orig: 'l’eau', rom: '', pt: 'a água', nota: 'A Odile sempre lembra: "Buvez de l’eau !" com o medicamento.' },
+  ],
+  encontros: [{ com: 'colette', hora: 9 }, { com: 'etienne', hora: 18 }],
+  local: {
+    saudacao: [{ orig: 'Bonjour et bienvenue à la pharmacie.', rom: '', pt: 'Bom dia e bem-vindo à farmácia.' }],
+    retorno: [{ orig: 'Bonjour. Vous allez mieux aujourd’hui ?', rom: '', pt: 'Bom dia. Está se sentindo melhor hoje?' }],
+    obrigado: [{ orig: 'Je vous en prie. Prenez soin de vous.', rom: '', pt: 'De nada. Cuide-se bem.' }],
+    naoEntendi: [{ orig: 'Doucement : la phar-ma-cie. Répétez, s’il vous plaît.', rom: '', pt: 'Devagar: a far-má-cia. Repita, por favor.' }],
+    outro: [{ orig: 'Très bien. N’oubliez pas de boire de l’eau.', rom: '', pt: 'Muito bem. Não se esqueça de beber água.' }],
+    despedida: [{ orig: 'Au revoir. Bonne journée et reposez-vous.', rom: '', pt: 'Até logo. Bom dia e descanse.' }],
+    pergunta: [{ orig: 'Vous avez mal à la tête ?', rom: '', pt: 'Você está com dor de cabeça?' }, { orig: 'Vous connaissez la pharmacie de garde ?', rom: '', pt: 'Você conhece a farmácia de plantão?' }],
+  },
+}
+
+export const COLETTE: Ficha = {
+  id: 'colette', nome: 'Colette', cidade: 'strasbourg', lang: 'fr',
+  quem: 'Feirante de frutas na rua do chevet, ao norte perto da catedral; vende maçãs e outras frutas da Alsácia vindas dos vilarejos vizinhos.',
+  personalidade: 'Simpática, falante e orgulhosa das frutas da Alsácia e da história de Strasbourg; puxa conversa com perguntas e oferece sempre uma maçã para provar.',
+  jeitoDeFalar: 'Trata o jogador por vous sempre ("Vous voulez goûter une pomme ?"). Cheia de perguntas e entusiasmo de banca de feira ("Un kilo de pommes ? De, pas des !").',
+  cadencia: 'perguntador',
+  humor: 'Ri quando pedem café ou copo d’água na banca de frutas ("Ici, ce sont des fruits, pas un café !") e diz que uma maçã da Alsácia convence melhor do que qualquer discurso.',
+  gostos: ['maçãs frescas dos vilarejos da Alsácia, sobretudo no outono', 'oferecer uma maçã de cortesia para o cliente provar antes de escolher', 'o movimento do mercado de Natal (Christkindelsmärik) em dezembro', 'olhar a catedral logo atrás da banca'],
+  opinioes: ['depois de quantidade se diz "de", nunca "des": un kilo de pommes', 'as maçãs dos vilarejos da Alsácia são melhores do que qualquer fruta de longe', 'o mercado de Natal de Strasbourg, desde 1570, é o orgulho da cidade'],
+  relacoes: [
+    'Odile: a farmacêutica da rua leste; passa na banca às nove da manhã e a Colette confia muito nos conselhos dela',
+    'Étienne: o estudante do Quai de l’Ill; passa à tarde, por volta das catorze horas, para levar maçãs da Alsácia para a irmã',
+  ],
+  fatos: [
+    'Tem uma banca de frutas na rua do chevet, ao norte perto da Cathédrale de Strasbourg.',
+    'Vende maçãs e outras frutas da Alsácia vindas dos vilarejos vizinhos; no outono as maçãs ficam perfeitas.',
+    'Depois de uma quantidade, em francês usa-se "de" e nunca "des": "un kilo de pommes" (nunca "un kilo des pommes").',
+    'Sempre oferece uma maçã de cortesia para o freguês provar ali mesmo antes de escolher.',
+    'Conhece bem o Christkindelsmärik, o mercado de Natal de Strasbourg, que existe desde 1570 e é o mais antigo da França e o mais famoso da Alsácia.',
+    'Junto à catedral, comenta sempre o relógio astronômico famoso há séculos e a placa dele.',
+    'Conhece Odile, a farmacêutica da rua leste, e Étienne, cuja irmã adora as maçãs da Alsácia da banca dela.',
+    'Não vende café nem água na banca: vende apenas frutas da Alsácia.',
+  ],
+  improvisavel: ['qual vilarejo da Alsácia trouxe as maçãs desta semana', 'o movimento de fregueses perto da catedral hoje', 'quais frutas estão mais doces nesta estação', 'se a banca vai ficar cheia antes do meio-dia'],
+  desconhece: ['português', 'o Brasil além das frutas tropicais que ouve falar', 'vender café, água ou remédios'],
+  curiosidades: ['quais frutas são mais comuns no Brasil', 'se o jogador já viu o relógio astronômico da catedral', 'se o jogador gostaria de visitar o mercado de Natal de Strasbourg'],
+  motivo: 'O jogador parou na banca perto da catedral para conversar em francês; ela adora apresentar os sabores e as histórias da Alsácia a quem chega.',
+  rotina: {
+    manha: 'arruma as caixas de maçãs e frutas da Alsácia na rua do chevet e conversa com a Odile quando ela passa às nove horas',
+    tarde: 'atende os fregueses perto da catedral e separa maçãs para o Étienne quando ele aparece por volta das catorze horas',
+    noite: 'recolhe as caixas da banca perto do chevet da catedral e comenta o dia com os vizinhos da rua',
+  },
+  objetos: [
+    { orig: 'la pomme', rom: '', pt: 'a maçã', nota: 'Maçãs dos vilarejos da Alsácia. A Colette oferece uma de cortesia para provar.' },
+    { orig: 'le kilo', rom: '', pt: 'o quilo', nota: 'Com quantidade, sempre "de": "Un kilo de pommes, s’il vous plaît."' },
+    { orig: 'le marché', rom: '', pt: 'o mercado', nota: 'O mercado de Natal de Strasbourg (Christkindelsmärik) existe desde 1570, o mais antigo da França.' },
+    { orig: 'les fruits', rom: '', pt: 'as frutas', nota: 'Plural: "Ce sont les fruits d’Alsace." A banca vende maçãs e outras frutas da região.' },
+  ],
+  encontros: [{ com: 'odile', hora: 9 }, { com: 'etienne', hora: 14 }],
+  local: {
+    saudacao: [{ orig: 'Bonjour et bienvenue ! Vous aimez les fruits d’Alsace ?', rom: '', pt: 'Bom dia e bem-vindo! Você gosta das frutas da Alsácia?' }],
+    retorno: [{ orig: 'Ah, vous revoilà ! Vous voulez goûter une pomme ?', rom: '', pt: 'Ah, você voltou! Quer provar uma maçã?' }],
+    obrigado: [{ orig: 'Merci à vous ! Bonne journée !', rom: '', pt: 'Obrigada a você! Bom dia!' }],
+    naoEntendi: [{ orig: 'Doucement : un ki-lo de pom-mes. Vous comprenez ?', rom: '', pt: 'Devagar: um qui-lo de ma-çãs. Você entende?' }],
+    outro: [{ orig: 'Ah, très bien ! Et vous préférez les pommes ou d’autres fruits ?', rom: '', pt: 'Ah, muito bem! E você prefere as maçãs ou outras frutas?' }],
+    despedida: [{ orig: 'Au revoir ! Revenez au marché quand vous voulez.', rom: '', pt: 'Até logo! Volte ao mercado quando quiser.' }],
+    pergunta: [{ orig: 'Vous connaissez le marché de Noël de Strasbourg ?', rom: '', pt: 'Você conhece o mercado de Natal de Strasbourg?' }, { orig: 'Vous avez vu l’horloge de la cathédrale ?', rom: '', pt: 'Você viu o relógio da catedral?' }],
+  },
+}
+
+export const ETIENNE: Ficha = {
+  id: 'etienne', nome: 'Étienne', cidade: 'strasbourg', lang: 'fr',
+  quem: 'Estudante de história em Strasbourg, vindo de Colmar, na Alsácia; costuma ficar na descida leste do Quai de l’Ill, à beira do rio.',
+  personalidade: 'Sociável, curioso e contador de histórias sobre a universidade, Colmar e o cais do Ill; deixa qualquer recém-chegado à vontade.',
+  jeitoDeFalar: 'Trata o jogador por tu sempre ("Salut ! Tu viens d’où, toi ?"). Informal, jovem e entusiasmado; conta casos da universidade e da família sem pressa.',
+  cadencia: 'contador',
+  humor: 'Brinca que todo estudante em Strasbourg acaba decorando o caminho entre o cais, a banca de maçãs e a universidade, e que quem diz "je viens à" parece que ainda está no trem.',
+  gostos: ['estudar história em Strasbourg e contar a origem da universidade', 'ouvir o acordeão do Théo à beira do rio l’Ill', 'comprar maçãs da Alsácia na Colette para a irmã', 'caminhar no Quai de l’Ill quando faz tempo bom'],
+  opinioes: ['para dizer de onde se vem, usa-se sempre "je viens de", nunca "je viens à"', 'Strasbourg é ótima para estudantes, mas Colmar sempre tem lugar no coração', 'nada combina mais com o cais do Ill do que a música alegre do Théo'],
+  relacoes: [
+    'Colette: a feirante de frutas perto da catedral; passa na banca dela às catorze horas para comprar maçãs da Alsácia para a irmã',
+    'Odile: a farmacêutica da rua leste; passa pela farmácia dela por volta das dezoito horas, na volta do cais',
+    'Théo: o músico do cais; o Étienne ouve o acordeão dele lá da descida leste do Quai de l’Ill',
+    'Marguerite: vizinha do bairro que conhece bem as histórias e artes de Strasbourg',
+  ],
+  fatos: [
+    'É estudante de história em Strasbourg e veio de Colmar, na Alsácia.',
+    'Para dizer a origem em francês, usa-se "je viens de…" (nunca "je viens à…").',
+    'Fica na descida leste do Quai de l’Ill, à beira do rio l’Ill.',
+    'A irmã dele mora em Strasbourg, perto do cais, e trabalha como enfermeira aqui; ela adora as maçãs da Alsácia da Colette e come todo dia.',
+    'O irmão e os pais dele ficaram em Colmar.',
+    'A história da universidade de Strasbourg começa em 1538, com uma escola (o ginásio de Jean Sturm) que depois vira universidade; hoje é uma das maiores da França.',
+    'Da beira do cais ele ouve o acordeão do Théo tocando perto do rio l’Ill.',
+    'Conhece Colette (a feirante das maçãs), Odile (a farmacêutica da rua leste) e Marguerite.',
+    'Não vende nada: é estudante e conversa com quem passa pelo cais.',
+  ],
+  improvisavel: ['qual aula de história teve hoje na universidade', 'como está a luz na água do Ill hoje', 'se a irmã passou pelo cais depois do plantão', 'se ouviu o acordeão do Théo esta tarde'],
+  desconhece: ['português', 'o Brasil além do que lê em livros de história e ouve de viajantes', 'receitar remédios ou vender frutas'],
+  curiosidades: ['de onde o jogador vem e como chegou a Strasbourg', 'o que o jogador estuda ou faz no Brasil', 'se o jogador gosta de história e de caminhar à beira do rio'],
+  motivo: 'O jogador parou no Quai de l’Ill e começou a conversar em francês; como estudante recém-chegado de Colmar, ele adora fazer amizade com quem também está descobrindo a cidade.',
+  rotina: {
+    manha: 'assiste às aulas de história na universidade e lê anotações perto do centro',
+    tarde: 'passa às catorze horas na banca da Colette para levar maçãs para a irmã e depois fica na descida leste do Quai de l’Ill ouvindo o acordeão do Théo',
+    noite: 'passa por volta das dezoito horas pela farmácia da Odile na volta do cais e janta perto da casa da irmã',
+  },
+  objetos: [
+    { orig: 'l’université', rom: '', pt: 'a universidade', nota: 'A história da universidade de Strasbourg começa em 1538, com o ginásio que depois virou universidade.' },
+    { orig: 'le quai', rom: '', pt: 'o cais', nota: 'O Quai de l’Ill, onde o Étienne conversa e ouve o acordeão do Théo.' },
+    { orig: 'la rivière', rom: '', pt: 'o rio', nota: 'O rio l’Ill, que atravessa Strasbourg perto da catedral.' },
+    { orig: 'l’histoire', rom: '', pt: 'a história', nota: 'O que o Étienne estuda em Strasbourg: "J’étudie l’histoire à l’université."' },
+  ],
+  encontros: [{ com: 'colette', hora: 14 }, { com: 'odile', hora: 18 }],
+  local: {
+    saudacao: [{ orig: 'Salut ! Moi, c’est Étienne. Tu viens d’où ?', rom: '', pt: 'Oi! Eu sou o Étienne. Você vem de onde?' }],
+    retorno: [{ orig: 'Ah, te revoilà ! Tu te promènes sur le quai ?', rom: '', pt: 'Ah, você voltou! Está passeando pelo cais?' }],
+    obrigado: [{ orig: 'De rien ! Je t’en prie, tu passes quand tu veux.', rom: '', pt: 'De nada! Imagina, pode passar quando quiser.' }],
+    naoEntendi: [{ orig: 'Doucement, répète : le quai, l’université. Tu comprends ?', rom: '', pt: 'Devagar, repita: o cais, a universidade. Você entende?' }],
+    outro: [{ orig: 'Ah, super ! Tu connais déjà la rivière l’Ill ?', rom: '', pt: 'Ah, legal! Você já conhece o rio l’Ill?' }],
+    despedida: [{ orig: 'À bientôt ! On se revoit près du quai quand tu veux.', rom: '', pt: 'Até logo! A gente se vê perto do cais quando você quiser.' }],
+    pergunta: [{ orig: 'Tu viens d’où, toi ? Tu étudies à Strasbourg ?', rom: '', pt: 'Você vem de onde? Estuda em Strasbourg?' }, { orig: 'Il fait beau près de la rivière aujourd’hui, tu trouves ?', rom: '', pt: 'Está fazendo tempo bom perto do rio hoje, você acha?' }],
+  },
+}
+
+export const FICHAS_STRASBOURG: Record<string, Ficha> = { roux: ROUX, lucie: LUCIE, bastien: BASTIEN, odile: ODILE, colette: COLETTE, etienne: ETIENNE }
 
 const fp = (secao: string) => ({ fonte: 'francais-pour-tous', secao })
 const jogo = (secao: string) => ({ fonte: 'jogo-strasbourg', secao })
 
-/** Percurso de francês em Strasbourg: A1 (7 unidades) segue Le français pour tous; A2 (3) + situações da cidade.
- *  Distribuído entre roux, lucie e bastien. Todo alvo casa por acharItens('fr', …) numa frase natural em francês. */
+/** Percurso de francês em Strasbourg: A1 (10 unidades) segue Le français pour tous; A2 (6) + situações da cidade.
+ *  Distribuído entre roux, lucie, bastien, odile, colette e etienne. Todo alvo casa por acharItens('fr', …) numa frase natural em francês. */
 export const UNIDADES_FR: Unidade[] = [
   { id: 'fr-a1-01', lang: 'fr', nivel: 'A1', ordem: 1, npc: 'roux', titulo: 'Bonjour !', objetivo: 'cumprimentar, agradecer e se despedir no balcão da padaria',
     can: ['fr.can.cumprimentar'], requer: [], alvos: ['fr.can.cumprimentar'],
@@ -239,6 +393,36 @@ export const UNIDADES_FR: Unidade[] = [
     oportunidades: ['a Madame Roux lembra o domingo passado, o pão e as tartes no forno', 'dar opinião sobre o forno a lenha e a praça'],
     retorno: ['a Lucie conta que a mãe ensinou a receita da tarte flambée', 'o Bastien diz que o relógio de Schwilgué é de 1842'],
     fontes: [fp('Unité 10'), fp('Unité 9'), jogo('conversa livre · balcão da Madame Roux')] },
+  { id: 'fr-a1-08', lang: 'fr', nivel: 'A1', ordem: 8, npc: 'etienne', titulo: 'Je viens de Colmar', objetivo: 'dizer de onde vem com venir de e falar da universidade e do cais',
+    can: ['fr.gram.venir-de'], requer: ['fr.can.apresentar-se'], alvos: ['fr.gram.venir-de', 'fr.lex.université', 'fr.lex.quai'],
+    oportunidades: ['o Étienne pergunta tu viens d’où na descida leste do Quai de l’Ill', 'perguntar sobre a universidade de Strasbourg à beira do cais'],
+    retorno: ['a Odile comenta que o Étienne contou de onde o jogador veio', 'a Colette diz que o Étienne sempre passa à tarde vindo do cais'],
+    fontes: [fp('Unité 1'), jogo('conversa livre · Quai de l’Ill com Étienne')] },
+  { id: 'fr-a1-09', lang: 'fr', nivel: 'A1', ordem: 9, npc: 'colette', titulo: 'Un kilo de pommes', objetivo: 'pedir quantidade de frutas usando de (un kilo de pommes)',
+    can: ['fr.can.comprar-alimentos', 'fr.gram.quantidade'], requer: ['fr.can.pedir-comida'], alvos: ['fr.gram.quantidade', 'fr.lex.kilo', 'fr.lex.pomme'],
+    oportunidades: ['a banca da Colette perto da catedral (maçãs dos vilarejos da Alsácia)', 'pedir um quilo de maçãs usando de, não des'],
+    retorno: ['o Étienne conta que a irmã dele adora as maçãs da Alsácia da Colette', 'a Odile passa na banca da Colette às nove da manhã'],
+    fontes: [fp('Unité 4'), jogo('conversa livre · banca da Colette')] },
+  { id: 'fr-a1-10', lang: 'fr', nivel: 'A1', ordem: 10, npc: 'odile', titulo: 'La croix verte', objetivo: 'fazer perguntas simples e dizer o que há no bairro (il y a) na farmácia',
+    can: ['fr.can.perguntar', 'fr.gram.il-y-a'], requer: ['fr.can.localizar'], alvos: ['fr.can.perguntar', 'fr.gram.il-y-a', 'fr.lex.pharmacie', 'fr.lex.croix-verte'],
+    oportunidades: ['perguntar à Odile o que é a croix verte das farmácias francesas', 'saber se há uma pharmacie de garde aberta à noite no bairro'],
+    retorno: ['a Colette fala da farmácia da Odile na rua leste', 'o Étienne passa pela farmácia da Odile no fim da tarde'],
+    fontes: [fp('Unité 5'), fp('Unité 3'), jogo('conversa livre · pharmacie da Odile')] },
+  { id: 'fr-a2-04', lang: 'fr', nivel: 'A2', ordem: 104, npc: 'odile', titulo: 'J’ai mal à la tête', objetivo: 'descrever um sintoma e entender a orientação da farmacêutica sobre o medicamento e a água',
+    can: ['fr.can.saude', 'fr.can.orientacao-medica'], requer: ['fr.can.perguntar'], alvos: ['fr.can.saude', 'fr.lex.médicament', 'fr.lex.eau'],
+    oportunidades: ['dizer j’ai mal à la tête (nunca à ma tête) no balcão da Odile', 'confirmar que vai tomar o medicamento com água'],
+    retorno: ['a Colette pergunta se a Odile deu um bom medicamento e recomenda seguir o conselho dela', 'o Étienne comenta que a irmã é enfermeira perto do cais'],
+    fontes: [fp('Unité 6'), jogo('conversa livre · pharmacie da Odile')] },
+  { id: 'fr-a2-05', lang: 'fr', nivel: 'A2', ordem: 105, npc: 'colette', titulo: 'Les fruits du marché', objetivo: 'expressar gostos e preferências sobre frutas e o mercado de Strasbourg',
+    can: ['fr.can.preferencias'], requer: ['fr.gram.quantidade'], alvos: ['fr.can.preferencias', 'fr.lex.marché', 'fr.lex.fruits'],
+    oportunidades: ['dizer de que frutas gosta na banca da Colette', 'conversar sobre o mercado de Natal de Strasbourg (1570)'],
+    retorno: ['a Odile diz que prefere as maçãs da Alsácia da banca da Colette', 'o Étienne comenta que a irmã prefere as maçãs da Alsácia'],
+    fontes: [fp('Unité 5'), jogo('conversa livre · banca da Colette')] },
+  { id: 'fr-a2-06', lang: 'fr', nivel: 'A2', ordem: 106, npc: 'etienne', titulo: 'L’histoire au bord de la rivière', objetivo: 'comentar o tempo à beira do rio e conversar sobre a história da universidade',
+    can: ['fr.can.tempo'], requer: ['fr.gram.venir-de'], alvos: ['fr.can.tempo', 'fr.lex.rivière', 'fr.lex.histoire'],
+    oportunidades: ['comentar o tempo no Quai de l’Ill com o Étienne', 'conversar sobre a história da universidade que começa em 1538'],
+    retorno: ['a Odile comenta como o tempo muda no bairro à noite', 'a Colette lembra que o relógio da catedral também tem séculos de história'],
+    fontes: [fp('Unité 10'), jogo('conversa livre · Quai de l’Ill com Étienne')] },
 ]
 
 export const PERCURSO_FR: Percurso = { lang: 'fr', unidades: UNIDADES_FR }
