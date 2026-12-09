@@ -1,7 +1,7 @@
 // Interface da conversa livre (sem navegador): camadas por idioma; alemão não tem romanização.
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { atualizarAvisoOffline, MARCA_INTERROMPIDA, placeholderDe, renderAvisoOfflineHtml, renderBalaoHtml, renderBarraVozHtml, renderClFormHtml, renderFala, renderPerguntarCidadeHtml, rotaConversaDaUrl, rotuloEstadoVoz, temRomanizacao, TEXTO_MODO_OFFLINE, vozDe } from './conversa-livre.ts'
+import { atualizarAvisoOffline, MARCA_INTERROMPIDA, placeholderDe, renderAvisoOfflineHtml, renderBalaoHtml, renderBarraVozHtml, renderClFormHtml, renderEnsinoHtml, renderFala, renderPerguntarCidadeHtml, rotaConversaDaUrl, rotuloEstadoVoz, temRomanizacao, TEXTO_MODO_OFFLINE, vozDe } from './conversa-livre.ts'
 import { criarTelemetria, moradoresParaTeste, normalizarVozes, renderPainelTesteHtml, type MetricaTurnoVoz } from './voz-metricas.ts'
 import { FICHAS } from '../content/conversa/index.ts'
 
@@ -292,5 +292,48 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     expect(cl.derivada('autoralCenaPrimeiro')).toBe(true)
     expect(cl.derivada('fichaDerivada')).toBe(true)
     expect(cl.derivada('inexistente')).toBe(false)
+  })
+})
+
+describe('aparte do professor (#852): 1 a 3 itens agrupados, notas longas e RTL árabe', () => {
+  it('renderEnsinoHtml devolve vazio para lista vazia e agrupa 1 a 3 itens preservando .cl-ensino', () => {
+    expect(renderEnsinoHtml([], tudo, 'en')).toBe('')
+    const notaLonga = `${'Explicação completa de uso real em Dublin.\n'.repeat(22)}Troque o substantivo conforme o pedido.`
+    const html = renderEnsinoHtml([
+      { orig: 'Could I have a ticket, please?', rom: '', pt: 'Eu poderia pegar um bilhete, por favor?', nota: notaLonga },
+      { orig: 'Can I get a ticket?', rom: '', pt: 'Posso pegar um bilhete?', nota: 'Mais informal no dia a dia; <tag> escapada.' },
+      { orig: 'A single to the centre, please.', rom: '', pt: 'Só ida para o centro, por favor.', nota: 'Muito usado no ônibus e no DART.' },
+    ], tudo, 'en')
+    expect(html).toContain('<aside class="cl-ensino-grupo" aria-label="Aparte do professor">')
+    expect(html).toContain('<span class="cl-ensino-titulo">📘 Aparte do professor</span>')
+    expect(html.match(/class="cl-ensino"/g)).toHaveLength(3)
+    expect(html).not.toContain('cl-rom')
+    expect(html).toContain('&lt;tag&gt; escapada.')
+    expect(html).toContain('Troque o substantivo conforme o pedido.')
+    // Camadas ocultas continuam funcionando dentro do aparte
+    const soOrig = renderEnsinoHtml([{ orig: 'こんにちは', rom: 'Konnichiwa', pt: 'Olá', nota: 'Cumprimento diurno.' }], { orig: true, rom: false, pt: false }, 'ja')
+    expect(soOrig).toContain('<span class="cl-rom" hidden>Konnichiwa</span>')
+    expect(soOrig).toContain('<span class="cl-pt" hidden>Olá</span>')
+  })
+
+  it('árabe (arz): .cl-orig recebe dir="rtl", nota em português fica LTR e nota em árabe (A2/B1) recebe dir="rtl"', () => {
+    const html = renderEnsinoHtml([
+      { orig: 'لو سمحت، فين المحطة؟', rom: 'Law samaḥt, fēn il-maḥaṭṭa?', pt: 'Com licença, onde fica a estação?', nota: 'Em A1 a explicação vem em português, sempre da esquerda para a direita.' },
+      { orig: 'ممكن تساعدني؟', rom: 'Mumkin tisāʿidni?', pt: 'Pode me ajudar?', nota: 'ممكن تستخدمها مع أي فعل للمساعدة.' },
+    ], tudo, 'arz')
+    expect(html).toContain('<span class="cl-orig" lang="arz" dir="rtl">لو سمحت، فين المحطة؟</span>')
+    expect(html).toContain('<small class="cl-ensino-nota">Em A1 a explicação vem em português, sempre da esquerda para a direita.</small>')
+    expect(html).toContain('<small class="cl-ensino-nota" lang="arz" dir="rtl">ممكن تستخدمها مع أي فعل للمساعدة.</small>')
+    expect(html).not.toContain('<span class="cl-ensino-titulo" dir="rtl">')
+  })
+
+  it('painel usa renderEnsinoHtml e CSS mantém agrupamento, quebra segura e aviso offline', () => {
+    const src = readFileSync(new URL('./conversa-livre.ts', import.meta.url), 'utf8')
+    expect(src).toContain('renderEnsinoHtml(rp.ensino, camadas, ficha.lang)')
+    const css = readFileSync(new URL('./conversa-livre.css', import.meta.url), 'utf8')
+    expect(css).toContain('.cl-ensino-grupo {')
+    expect(css).toContain('.cl-ensino + .cl-ensino {')
+    expect(css).toContain('overflow-wrap: anywhere')
+    expect(css).toContain('.cl-offline {')
   })
 })

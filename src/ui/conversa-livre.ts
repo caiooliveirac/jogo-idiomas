@@ -3,7 +3,7 @@
 // ajudas distintas + ensaio privado) e no botão "Traduzir" junto ao campo (ui/conversa-livre-ajudas.ts, #724).
 // O aparelho só manda o turno; quem responde e guarda a memória é o servidor (conta). Sem rede, o modo local
 // do motor continua a conversa e a partida é juntada à conta na próxima vez.
-import { rtlAttr } from './direcao-texto.ts'
+import { rotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { AjudasDoTurno, Ficha, Fala, PedidoTurno, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { acharItens } from '../core/conversa/motor.ts'
 import { processarTurno } from '../core/conversa/turno.ts'
@@ -108,6 +108,18 @@ export function renderBarraVozHtml(o: { ativa: boolean; destaque: boolean; estad
 /** Balão da fala do morador, endereçável por turno e índice (para tocar, marcar o que tocou e o que foi cortado). */
 export function renderBalaoHtml(f: Fala, c: Camadas, lang: string, i: number): string {
   return `<p class="cl-balao" data-i="${i}"><button type="button" class="cl-ouvir" aria-label="ouvir">🔊</button>${renderFala(f, c, lang)}</p>`
+}
+
+/** Aparte do professor (Canal 2): agrupa 1 a 3 itens de ensino de forma legível, preservando `.cl-ensino` e direção RTL. Função pura. */
+export function renderEnsinoHtml(ensino: readonly (Fala & { nota?: string })[], c: Camadas, lang: string): string {
+  if (!ensino.length) return ''
+  const itens = ensino.map(x => {
+    const nota = x.nota?.trim() ?? ''
+    const dirNota = nota ? rotuloDir(nota, lang) : {}
+    const attrNota = dirNota.dir ? ` lang="${esc(dirNota.lang ?? lang)}" dir="rtl"` : ''
+    return `<p class="cl-ensino">${renderFala(x, c, lang)}${nota ? `<small class="cl-ensino-nota"${attrNota}>${esc(nota)}</small>` : ''}</p>`
+  }).join('')
+  return `<aside class="cl-ensino-grupo" aria-label="Aparte do professor"><span class="cl-ensino-titulo">📘 Aparte do professor</span>${itens}</aside>`
 }
 
 /** Marca discreta do balão cortado: o jogador vê onde interrompeu. */
@@ -468,7 +480,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         + rp.reformulacao.map(x => `<p class="cl-reform" title="forma natural do que você disse">↺ ${renderFala(x, camadas, ficha.lang)}</p>`).join('')
         + rp.correcao.map(c => `<p class="cl-correcao">✎ <s>${esc(c.disse)}</s> → ${renderFala(c.natural, { ...camadas, orig: true }, ficha.lang)}<small>${esc(c.porque)}</small></p>`).join('')
         + r.erros.acertou.map(e => `<p class="cl-evento">✓ acertou sozinho: ${esc(e.natural.orig)}</p>`).join('')
-        + rp.ensino.map(x => `<p class="cl-ensino">📘 ${renderFala(x, camadas, ficha.lang)}${x.nota ? `<small>${esc(x.nota)}</small>` : ''}</p>`).join('')
+        + renderEnsinoHtml(rp.ensino, camadas, ficha.lang)
         + (r.venda ? `<p class="cl-evento">🍡 ${esc(r.venda.pt)} na bolsa (−${r.venda.preco})</p>` : '')
       // 🔊: toca pelo AudioContext da sessão ativa quando ligada, por VozNpc (servidor) ou pela URL da fala validada.
       bloco.querySelectorAll<HTMLButtonElement>('.cl-ouvir').forEach((b, i) => b.onclick = async () => {
