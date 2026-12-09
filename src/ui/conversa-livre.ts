@@ -962,12 +962,12 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (sessao?.ativa() && !sessao.pronta()) sessao.encerrar()
       if (sessao?.ativa()) {
         // modo voz: o texto digitado (ou o chip tocado) corta o que estiver tocando e vira UM turno da sessão
-        ajudas.concluirTurno(t)
+        const conclVoz = ajudas.concluirTurno(t)
         if (subpainel === 'ajuda') definirSubpainel('nenhum')
         chipsEl.hidden = true
         ultimaEntradaVoz = t
         ultimoCanalVoz = falado ? 'fala' : 'escrita'
-        ultimoPorSugestaoVoz = assistida
+        ultimoPorSugestaoVoz = assistida || entradaDeSugestao(ficha.lang, t, sugestoesExpostas(conclVoz?.ajudasDoTurno))
         historico.push({ quem: 'jogador', texto: t })
         meuBalao(t)
         if (!opts.sugestaoTocada) input.value = ''
@@ -983,6 +983,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       ocupado = true
       // Fecha as ajudas do turno (desfechos, turno elegível) e manda o que ficou exposto junto com a fala.
       const concl = ajudas.concluirTurno(t)
+      // Cópia de uma sugestão que as seis ajudas (#744) deixaram à vista também é apoio, nunca domínio.
+      const porSugestao = assistida || entradaDeSugestao(ficha.lang, t, sugestoesExpostas(concl?.ajudasDoTurno))
       if (subpainel === 'ajuda') definirSubpainel('nenhum')
       chipsEl.hidden = true
       meuBalao(t)
@@ -991,7 +993,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       historico.push({ quem: 'jogador', texto: t })
       try {
         const x = await turnoCompleto(pedido(t, falado, concl, sugMostradas), acTela.signal, true)
-        if (x && aberta && el === raiz) mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao: assistida })
+        if (x && aberta && el === raiz) mostrar(x.resultado, { voz: x.voz, entrada: t, falado, enviadoEm, porSugestao })
       } finally { ocupado = false }
     }
 
