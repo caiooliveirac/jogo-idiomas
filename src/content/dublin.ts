@@ -14,6 +14,7 @@ import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { ARCO_MALA, CAPS_MALA, FIO_MALA } from './dublin-arco-mala.ts'
 import { CAPS_MERCADO_PUB, COMERCIO_MOORE, FIO_JANTAR, FIO_SESSAO, MERCADO_PUB } from './dublin-mercado-pub.ts'
 import { CAPS_CULTURA_PARQUE, CULTURA_PARQUE, FIOS_CULTURA_PARQUE, SPOT_PORTAS } from './dublin-cultura-parque.ts'
+import { CAPS_ROTEIRO, FIO_ROTEIRO, ROTEIRO_DUBLIN } from './dublin-roteiro.ts'
 import { DESAFIOS_DUBLIN } from './dublin-desafios.ts'
 // Fora de src/content/data/ até a t5 registrar Dublin no `world` (mundo-integridade exige cidade registrada para todo JSON de lá).
 import dublinPack from './dublin-storylets.json' with { type: 'json' }
@@ -77,13 +78,14 @@ const caps = <K extends string>(id: K) => [
   ...((CAPS_MALA as Record<string, NpcDef['capitulos']>)[id] ?? []),
   ...((CAPS_MERCADO_PUB as Record<string, NpcDef['capitulos']>)[id] ?? []),
   ...((CAPS_CULTURA_PARQUE as Record<string, NpcDef['capitulos']>)[id] ?? []),
+  ...((CAPS_ROTEIRO as Record<string, NpcDef['capitulos']>)[id] ?? []),
 ]
 
 const npcs: NpcDef[] = [
   { id: 'ciaran', who: 'ciaran', at: P.ciaran, node: 'ciaran_mala', done: 'ciaran:mala', capitulos: caps('ciaran'), color: '#1f4e3d', modelo: 'base_m',
     role: 'Irish Rail · Connolly Station', summary: 'Mala esquecida na plataforma 2; Lost & Found.', curriculo: ['en.can.cumprimentar', 'en.can.viajar-trem', 'en.can.pedir-ajuda', 'en.can.horarios'] },
   { id: 'siobhan', who: 'siobhan', at: P.siobhan, node: 'siobhan_ponte', done: 'siobhan:ponte', capitulos: caps('siobhan'), color: '#6b3f6e', modelo: 'sommer',
-    role: 'Guia a pé · Ha’penny Bridge', summary: 'Caminhos, fatos da ponte e a pista do dono da mala.', curriculo: ['en.can.perguntar-caminho', 'en.can.fato-boato'] },
+    role: 'Guia a pé · Ha’penny Bridge', summary: 'Caminhos, fatos da ponte e a pista do dono da mala.', curriculo: ['en.can.perguntar-caminho', 'en.can.fato-boato', 'en.can.pedir-recomendacao', 'en.gram.relative-clauses', 'en.can.rotina'] },
   { id: 'aoife', who: 'aoife', at: P.aoife, node: 'aoife_lantern', done: 'aoife:lantern', capitulos: caps('aoife'), color: '#8a3324', apron: '#efe6d2', modelo: 'keller',
     role: 'The Liffey Lantern · Temple Bar', summary: 'Chá, Irish stew e o jantar comunitário com dez euros.', curriculo: ['en.can.pedir-comida', 'en.can.precos', 'en.can.combinar-encontro'] },
   { id: 'declan', who: 'declan', at: P.declan, node: 'declan_sessao', done: 'declan:sessao', capitulos: caps('declan'), color: '#2e4a7a', modelo: 'fig_estudante',
@@ -95,7 +97,7 @@ const npcs: NpcDef[] = [
   { id: 'orla', who: 'orla', at: P.orla, node: 'orla_arcade', done: 'orla:arcade', capitulos: caps('orla'), color: '#5c2e46', modelo: 'fig_turista',
     role: 'Antiquário · George’s Street Arcade', summary: 'Medalhão: fato ou boato? Mapa antigo a €5,00.', curriculo: ['en.can.descrever-objetos', 'en.can.fato-boato', 'en.can.negociar'] },
   { id: 'aisling', who: 'aisling', at: P.aisling, node: 'aisling_grafton', done: 'aisling:grafton', capitulos: caps('aisling'), color: '#b0573a', modelo: 'player_f',
-    role: 'Cantora de rua · Grafton Street', summary: 'Canta com o Declan se você contar da sessão.', curriculo: ['en.can.gostos', 'en.can.recado'] },
+    role: 'Cantora de rua · Grafton Street', summary: 'Canta com o Declan se você contar da sessão.', curriculo: ['en.can.gostos', 'en.can.recado', 'en.can.musica-evento', 'en.gram.conditionals-b1', 'en.lex.fiddle', 'en.can.convite-estudo'] },
   { id: 'maeve', who: 'maeve', at: P.maeve, node: 'maeve_trinity', done: 'maeve:trinity', capitulos: caps('maeve'), color: '#2f5f6e', modelo: 'player_f',
     role: 'Estudante de história · Trinity College', summary: 'Aviso da palestra, Book of Kells e arquivos.', curriculo: ['en.can.ler-avisos', 'en.can.horarios', 'en.can.fato-boato'] },
   { id: 'eoin', who: 'eoin', at: P.eoin, node: 'eoin_oi', done: 'eoin:oi', capitulos: caps('eoin'), color: '#4a4a6a', modelo: 'fig_estudante',
@@ -106,9 +108,9 @@ const npcs: NpcDef[] = [
     role: 'Passeia com o Biscuit · St Stephen’s Green', summary: 'A coleira vermelha perdida no parque.', curriculo: ['en.can.pedir-ajuda', 'en.can.localizar'],
     ronda: { pontos: [{ x: -4.5, z: 51.5 }, { x: 2.5, z: 51.5 }, { x: 2.5, z: 57.5 }, { x: -4.5, z: 57.5 }], velocidade: 1.1, parada: 6 } },
   { id: 'ronan', who: 'ronan', at: P.ronan, node: 'ronan_green', done: 'ronan:green', capitulos: caps('ronan'), color: '#2c4f2c', modelo: 'meier',
-    role: 'Guarda do parque · lago', summary: 'Viu a coleira: atrás do banco, ao lado do lago.', curriculo: ['en.can.localizar', 'en.gram.preposicoes-lugar'] },
+    role: 'Guarda do parque · lago', summary: 'Viu a coleira: atrás do banco, ao lado do lago.', curriculo: ['en.can.localizar', 'en.gram.preposicoes-lugar', 'en.can.orientar-parque', 'en.can.mediar-mal-entendido'] },
   { id: 'colin', who: 'colin', at: P.colin, node: 'colin_quays', done: 'colin:quays', capitulos: caps('colin'), color: '#c25b2a', modelo: 'player_m',
-    role: 'Ciclista das quays · Irish Rail', summary: 'Caminho pelas quays; trem grátis por Connolly depois do recado.', curriculo: ['en.can.perguntar-caminho', 'en.can.viajar-trem'],
+    role: 'Ciclista das quays · Irish Rail', summary: 'Caminho pelas quays; trem grátis por Connolly depois do recado.', curriculo: ['en.can.perguntar-caminho', 'en.can.viajar-trem', 'en.can.transporte', 'en.can.planejar-viagem', 'en.lex.timetable'],
     ronda: { pontos: [{ x: 38, z: -10.5 }, { x: 10, z: -10.5 }, { x: -24, z: -10.5 }, { x: 10, z: -10.5 }], velocidade: 4, parada: 8 }, bicicleta: true },
 ]
 
@@ -122,7 +124,7 @@ function semCopia(d: Dialog): Dialog {
     return { ...c, producoes }
   }) }]))
 }
-const dialog = Object.fromEntries(LEVELS.map(n => [n, semCopia({ ...ARCO_MALA[n], ...MERCADO_PUB[n], ...CULTURA_PARQUE[n] })])) as CityContent['dialog']
+const dialog = Object.fromEntries(LEVELS.map(n => [n, semCopia({ ...ARCO_MALA[n], ...MERCADO_PUB[n], ...CULTURA_PARQUE[n], ...ROTEIRO_DUBLIN[n] })])) as CityContent['dialog']
 
 const bark = (n: Level) => ({ wie_bitte: { who: 'ciaran', de: n === 'A1' ? 'Sorry? Say that again, please.' : 'Sorry, can you say that again?', pt: 'Desculpe? Pode repetir?' } })
 
@@ -139,7 +141,7 @@ const base: CityContent = {
     ],
     conexoes: { ligacoes: ['freiburg', 'strasbourg'] },
     recursos: ['public/modelos/'],
-    preservarEmNovaVisita: { desafios: [], flags: ['mala:', 'jantar:', 'moore:', 'sessao:', 'orla:', 'green:', 'trinity:', 'merrion:'], nos: [] },
+    preservarEmNovaVisita: { desafios: [], flags: ['mala:', 'jantar:', 'moore:', 'sessao:', 'orla:', 'green:', 'trinity:', 'merrion:', 'roteiro:'], nos: [] },
   },
   intro: 'Dublin! Agora a língua é inglês. Você desce em Connolly Station; o Ciarán está na plataforma com uma mala esquecida. Do outro lado do Liffey: Temple Bar, Trinity, a Moore Street, a Arcade, o St Stephen’s Green e Merrion Square.',
   npcs,
@@ -151,8 +153,8 @@ const base: CityContent = {
     orla: 'Orla', aisling: 'Aisling', maeve: 'Maeve', eoin: 'Eoin', seamus: 'Séamus', fiona: 'Fiona',
     ronan: 'Rónán', colin: 'Colin', merrion: 'Merrion Square',
   },
-  memoria: ['mala:', 'jantar:', 'moore:', 'sessao:', 'orla:', 'green:', 'trinity:', 'merrion:', 'ciaran:', 'siobhan:', 'aoife:', 'declan:', 'niamh:', 'padraig:', 'aisling:', 'maeve:', 'eoin:', 'seamus:', 'fiona:', 'ronan:', 'colin:'],
-  fios: [FIO_MALA, FIO_JANTAR, FIO_SESSAO, ...FIOS_CULTURA_PARQUE],
+  memoria: ['mala:', 'jantar:', 'moore:', 'sessao:', 'orla:', 'green:', 'trinity:', 'merrion:', 'roteiro:', 'ciaran:', 'siobhan:', 'aoife:', 'declan:', 'niamh:', 'padraig:', 'aisling:', 'maeve:', 'eoin:', 'seamus:', 'fiona:', 'ronan:', 'colin:'],
+  fios: [FIO_MALA, FIO_JANTAR, FIO_SESSAO, ...FIOS_CULTURA_PARQUE, FIO_ROTEIRO],
   comercio: COMERCIO_MOORE,
   challenges: DESAFIOS_DUBLIN,
   dialog,

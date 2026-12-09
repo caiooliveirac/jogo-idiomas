@@ -1271,6 +1271,246 @@
       "pt": "Atravesse a ponte. Temple Bar é ali!"
     },
     {
+      "id": "siobhan-1q1c73x",
+      "file": "siobhan-1q1c73x.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I walk to the bridge every morning.",
+      "pt": "Eu caminho até a ponte toda manhã."
+    },
+    {
+      "id": "siobhan-1gdtov3",
+      "file": "siobhan-1gdtov3.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ask Aisling or Rónán first. Any order!",
+      "pt": "Pergunte à Aisling ou ao Rónán primeiro. Qualquer ordem!"
+    },
+    {
+      "id": "siobhan-j7sgz",
+      "file": "siobhan-j7sgz.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! Ask: where should I go today?",
+      "pt": "Não! Pergunte: para onde devo ir hoje?"
+    },
+    {
+      "id": "siobhan-1s7j1nk",
+      "file": "siobhan-1s7j1nk.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes! Dublin Castle and Christ Church are close.",
+      "pt": "Sim! O Dublin Castle e a Christ Church ficam perto."
+    },
+    {
+      "id": "siobhan-nrb6rr",
+      "file": "siobhan-nrb6rr.mp3",
+      "voice": "siobhan",
+      "scene": "A1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Talk to Aisling and Rónán, then Colin.",
+      "pt": "Ótimo! Fale com a Aisling e o Rónán, depois com o Colin."
+    },
+    {
+      "id": "aisling-z0a27t",
+      "file": "aisling-z0a27t.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A walk? Grafton Street has live music!",
+      "pt": "Um roteiro? A Grafton Street tem música ao vivo!"
+    },
+    {
+      "id": "aisling-1t244i3",
+      "file": "aisling-1t244i3.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "If it rains, hear the fiddle tonight.",
+      "pt": "Se chover, ouça o violino hoje à noite."
+    },
+    {
+      "id": "aisling-aeyiqc",
+      "file": "aisling-aeyiqc.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You heard our tune at the Lantern!",
+      "pt": "Você ouviu nossa música no Lantern!"
+    },
+    {
+      "id": "aisling-1wjz8f1",
+      "file": "aisling-1wjz8f1.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! If it rains, find live music inside.",
+      "pt": "Não! Se chover, ache música ao vivo lá dentro."
+    },
+    {
+      "id": "aisling-udpj5g",
+      "file": "aisling-udpj5g.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Singers, guitar and fiddle! Every afternoon, free.",
+      "pt": "Cantores, violão e violino! Toda tarde, de graça."
+    },
+    {
+      "id": "aisling-l11qy",
+      "file": "aisling-l11qy.mp3",
+      "voice": "aisling",
+      "scene": "A1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Enjoy the tune tonight.",
+      "pt": "Ótimo! Aproveite a música hoje à noite."
+    },
+    {
+      "id": "ronan-t6o25e",
+      "file": "ronan-t6o25e.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Walk around the park, by the pond!",
+      "pt": "Caminhe pelo parque, junto ao lago!"
+    },
+    {
+      "id": "ronan-sxdf0n",
+      "file": "ronan-sxdf0n.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "What I meant was: meet near the gate.",
+      "pt": "O que eu quis dizer foi: encontre perto do portão."
+    },
+    {
+      "id": "ronan-1ofatts",
+      "file": "ronan-1ofatts.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You found Biscuit’s collar behind the bench!",
+      "pt": "Você achou a coleira do Biscuit atrás do banco!"
+    },
+    {
+      "id": "ronan-58f7a9",
+      "file": "ronan-58f7a9.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no! Just to be sure: near the gate.",
+      "pt": "Ha, não! Só para ter certeza: perto do portão."
+    },
+    {
+      "id": "ronan-1y02mxm",
+      "file": "ronan-1y02mxm.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No bread! Only fresh veg for ducks.",
+      "pt": "Sem pão! Só legumes frescos para os patos."
+    },
+    {
+      "id": "ronan-1kb3x2f",
+      "file": "ronan-1kb3x2f.mp3",
+      "voice": "ronan",
+      "scene": "A1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Tell Colin: rest by the pond.",
+      "pt": "Ótimo! Diga ao Colin: descansar junto ao lago."
+    },
+    {
+      "id": "colin-aplz3g",
+      "file": "colin-aplz3g.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Aisling said music, Rónán said the park!",
+      "pt": "A Aisling disse música, o Rónán disse o parque!"
+    },
+    {
+      "id": "colin-1qf54ww",
+      "file": "colin-1qf54ww.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Cross the bridge on foot. Check the timetable!",
+      "pt": "Atravesse a ponte a pé. Confira o quadro de horários!"
+    },
+    {
+      "id": "colin-mjchzf",
+      "file": "colin-mjchzf.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Your next train from Connolly is free!",
+      "pt": "Seu próximo trem saindo de Connolly é grátis!"
+    },
+    {
+      "id": "colin-9fnypf",
+      "file": "colin-9fnypf.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Visit Trinity too! You have Maeve’s pass.",
+      "pt": "Visite o Trinity também! Você tem o passe da Maeve."
+    },
+    {
+      "id": "colin-qeev",
+      "file": "colin-qeev.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no! On foot, by bike, or the DART.",
+      "pt": "Ha, não! A pé, de bicicleta ou de DART."
+    },
+    {
+      "id": "colin-twn8sy",
+      "file": "colin-twn8sy.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "At Connolly! The DART is a direct train.",
+      "pt": "Em Connolly! O DART é um trem direto."
+    },
+    {
+      "id": "colin-vm0y0d",
+      "file": "colin-vm0y0d.mp3",
+      "voice": "colin",
+      "scene": "A1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Enjoy Dublin! Thanks a million.",
+      "pt": "Ótimo! Aproveite Dublin! Muitíssimo obrigado."
+    },
+    {
       "id": "ciaran-90z781",
       "file": "ciaran-90z781.mp3",
       "voice": "ciaran",
@@ -2551,6 +2791,246 @@
       "pt": "Atravesse a ponte e siga reto: Temple Bar é logo ali."
     },
     {
+      "id": "siobhan-ovega4",
+      "file": "siobhan-ovega4.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I walk to the bridge every morning, and Dublin is always worth seeing.",
+      "pt": "Eu caminho até a ponte toda manhã, e Dublin sempre vale a pena ver."
+    },
+    {
+      "id": "siobhan-1lt9in2",
+      "file": "siobhan-1lt9in2.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Aisling is the person who knows Grafton Street; Rónán knows the park.",
+      "pt": "A Aisling é a pessoa que conhece a Grafton Street; o Rónán conhece o parque."
+    },
+    {
+      "id": "siobhan-1rqgs0e",
+      "file": "siobhan-1rqgs0e.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! Ask me: what do you suggest, or would you recommend a walk?",
+      "pt": "Não! Me pergunte: o que você sugere, ou você recomendaria um passeio?"
+    },
+    {
+      "id": "siobhan-1cjl1bd",
+      "file": "siobhan-1cjl1bd.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes, Dublin Castle and Christ Church are close, south of the bridge.",
+      "pt": "Sim, o Dublin Castle e a Christ Church ficam perto, ao sul da ponte."
+    },
+    {
+      "id": "siobhan-xejjz9",
+      "file": "siobhan-xejjz9.mp3",
+      "voice": "siobhan",
+      "scene": "A2 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Talk to Aisling and Rónán in any order, then meet Colin.",
+      "pt": "Ótimo! Fale com a Aisling e o Rónán em qualquer ordem, depois encontre o Colin."
+    },
+    {
+      "id": "aisling-x4o87x",
+      "file": "aisling-x4o87x.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Siobhán sent you? Grafton Street has live music, and Declan plays the fiddle.",
+      "pt": "A Siobhán mandou você? A Grafton Street tem música ao vivo, e o Declan toca violino."
+    },
+    {
+      "id": "aisling-wdki7t",
+      "file": "aisling-wdki7t.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "If it rains, go inside: a trad session starts at eight, with great atmosphere.",
+      "pt": "Se chover, entre num lugar coberto: uma sessão tradicional começa às oito, com ótimo clima."
+    },
+    {
+      "id": "aisling-419ggd",
+      "file": "aisling-419ggd.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You already heard our favourite tune at the Liffey Lantern, didn’t you?",
+      "pt": "Você já ouviu nossa música favorita no Liffey Lantern, não ouviu?"
+    },
+    {
+      "id": "aisling-d5ewh5",
+      "file": "aisling-d5ewh5.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No! If it rains, pubs have live music and a folk song inside.",
+      "pt": "Não! Se chover, os pubs têm música ao vivo e canção folk lá dentro."
+    },
+    {
+      "id": "aisling-n8kzxj",
+      "file": "aisling-n8kzxj.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Singers, guitar and fiddle players every afternoon; it has a great atmosphere.",
+      "pt": "Cantores, violão e violinistas toda tarde; tem um clima ótimo."
+    },
+    {
+      "id": "aisling-34vquc",
+      "file": "aisling-34vquc.mp3",
+      "voice": "aisling",
+      "scene": "A2 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Put Grafton Street on your route, and enjoy the tune.",
+      "pt": "Ótimo! Coloque a Grafton Street no seu roteiro e aproveite a música."
+    },
+    {
+      "id": "ronan-fxnwks",
+      "file": "ronan-fxnwks.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "A Dublin walk? Walk around the park, sit on the bench by the pond.",
+      "pt": "Um roteiro em Dublin? Caminhe pelo parque, sente no banco junto ao lago."
+    },
+    {
+      "id": "ronan-3yf9bt",
+      "file": "ronan-3yf9bt.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "What I meant was: start near the gate, then go next to the lake.",
+      "pt": "O que eu quis dizer foi: comece perto do portão, depois vá ao lado do lago."
+    },
+    {
+      "id": "ronan-3yg890",
+      "file": "ronan-3yg890.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You already know this bench: you found Biscuit’s collar behind it!",
+      "pt": "Você já conhece este banco: achou a coleira do Biscuit atrás dele!"
+    },
+    {
+      "id": "ronan-117xyii",
+      "file": "ronan-117xyii.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No worries at all! Just to be sure: near the gate, by the pond.",
+      "pt": "Sem problema nenhum! Só para ter certeza: perto do portão, junto ao lago."
+    },
+    {
+      "id": "ronan-1kjq99r",
+      "file": "ronan-1kjq99r.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No bread, please; fresh veg is grand for the ducks.",
+      "pt": "Sem pão, por favor; legumes frescos são ótimos para os patos."
+    },
+    {
+      "id": "ronan-xqqv6m",
+      "file": "ronan-xqqv6m.mp3",
+      "voice": "ronan",
+      "scene": "A2 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Tell Colin to keep a quiet break on the bench.",
+      "pt": "Ótimo! Diga ao Colin para manter uma pausa calma no banco."
+    },
+    {
+      "id": "colin-hn0lh1",
+      "file": "colin-hn0lh1.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "So Aisling suggested Grafton Street music, and Rónán suggested St Stephen’s Green on foot.",
+      "pt": "Então a Aisling sugeriu música na Grafton Street, e o Rónán sugeriu o St Stephen’s Green a pé."
+    },
+    {
+      "id": "colin-6qvrr5",
+      "file": "colin-6qvrr5.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Cross the bridge on foot or by bike, then take the DART: a direct train!",
+      "pt": "Atravesse a ponte a pé ou de bicicleta, depois pegue o DART: um trem direto!"
+    },
+    {
+      "id": "colin-16jlgkx",
+      "file": "colin-16jlgkx.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Remember, after helping my gran, your next train from Connolly is free!",
+      "pt": "Lembre-se, depois de ajudar minha avó, seu próximo trem em Connolly é grátis!"
+    },
+    {
+      "id": "colin-uo543y",
+      "file": "colin-uo543y.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Trinity is worth visiting too, since you have Maeve’s pass.",
+      "pt": "O Trinity vale a visita também, já que você tem o passe da Maeve."
+    },
+    {
+      "id": "colin-5r51hl",
+      "file": "colin-5r51hl.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no! Walk on foot, ride by bike, or change at Connolly.",
+      "pt": "Ha, não! Caminhe a pé, vá de bicicleta ou faça baldeação em Connolly."
+    },
+    {
+      "id": "colin-aosdn4",
+      "file": "colin-aosdn4.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes, Howth is worth visiting! Check the timetable at Connolly; no booking needed.",
+      "pt": "Sim, Howth vale a visita! Confira o quadro de horários em Connolly; não precisa reservar."
+    },
+    {
+      "id": "colin-jtxqup",
+      "file": "colin-jtxqup.mp3",
+      "voice": "colin",
+      "scene": "A2 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s a grand Dublin route! Enjoy every stop, and thanks a million.",
+      "pt": "Esse é um ótimo roteiro por Dublin! Aproveite cada parada, e muitíssimo obrigado."
+    },
+    {
       "id": "ciaran-1ckye2g",
       "file": "ciaran-1ckye2g.mp3",
       "voice": "ciaran",
@@ -3829,6 +4309,246 @@
       "lang": "en",
       "de": "Cross the bridge, go straight through the arch, and you’re in Temple Bar.",
       "pt": "Atravesse a ponte, siga reto pelo arco, e você está em Temple Bar."
+    },
+    {
+      "id": "siobhan-1w48pkc",
+      "file": "siobhan-1w48pkc.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "I walk to the bridge which opened in 1816 every morning, and Dublin is always worth seeing on foot.",
+      "pt": "Eu caminho toda manhã até a ponte que abriu em 1816, e Dublin sempre vale a pena ver a pé."
+    },
+    {
+      "id": "siobhan-s219sf",
+      "file": "siobhan-s219sf.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ask Aisling on Grafton Street and Rónán in St Stephen’s Green, in any order; each knows the place where locals go.",
+      "pt": "Pergunte à Aisling na Grafton Street e ao Rónán no St Stephen’s Green, em qualquer ordem; cada um sabe o lugar onde os moradores vão."
+    },
+    {
+      "id": "siobhan-1xjczh0",
+      "file": "siobhan-1xjczh0.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Not at all! Try asking: what do you suggest, or any tips for a walk?",
+      "pt": "De jeito nenhum! Tente perguntar: o que você sugere, ou alguma dica para um passeio?"
+    },
+    {
+      "id": "siobhan-1rcawne",
+      "file": "siobhan-1rcawne.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Yes, Dublin Castle and Christ Church are just south of the bridge, and both are true sights worth seeing.",
+      "pt": "Sim, o Dublin Castle e a Christ Church ficam logo ao sul da ponte, e ambos são marcos reais que valem a pena ver."
+    },
+    {
+      "id": "siobhan-651ml1",
+      "file": "siobhan-651ml1.mp3",
+      "voice": "siobhan",
+      "scene": "B1 siobhan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Talk to Aisling on Grafton Street and Rónán in the Green, in any order, then plan with Colin.",
+      "pt": "Ótimo! Fale com a Aisling na Grafton Street e com o Rónán no Green, em qualquer ordem, depois planeje com o Colin."
+    },
+    {
+      "id": "aisling-xx7wnz",
+      "file": "aisling-xx7wnz.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Siobhán sent you for the walk? Grafton Street has live music all afternoon, and a trad session starts at eight.",
+      "pt": "A Siobhán mandou você para o roteiro? A Grafton Street tem música ao vivo à tarde toda, e uma sessão tradicional começa às oito."
+    },
+    {
+      "id": "aisling-1s6o796",
+      "file": "aisling-1s6o796.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "If it rains, go into the Arcade or a pub with a fiddle and a folk song; would you like to try?",
+      "pt": "Se chover, entre na Arcade ou num pub com violino e canção folk; você gostaria de experimentar?"
+    },
+    {
+      "id": "aisling-hhqt0z",
+      "file": "aisling-hhqt0z.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You already know the great atmosphere at the Liffey Lantern from our session; Declan still plays that tune.",
+      "pt": "Você já conhece o ótimo clima do Liffey Lantern da nossa sessão; o Declan ainda toca aquela música."
+    },
+    {
+      "id": "aisling-b9fknh",
+      "file": "aisling-b9fknh.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Never in Dublin! If it rains, go into a pub where someone plays the fiddle; the session goes on.",
+      "pt": "Nunca em Dublin! Se chover, entre num pub onde alguém toca violino; a sessão continua."
+    },
+    {
+      "id": "aisling-ol196f",
+      "file": "aisling-ol196f.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Everything from a quiet folk song to fiddle tunes; Grafton Street has been full of street singers for years.",
+      "pt": "De tudo, de canção folk calma a melodias de violino; a Grafton Street vive cheia de cantores de rua há anos."
+    },
+    {
+      "id": "aisling-9z6k7k",
+      "file": "aisling-9z6k7k.mp3",
+      "voice": "aisling",
+      "scene": "B1 aisling_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Keep Grafton Street on your route; tell Colin I picked live music for you.",
+      "pt": "Ótimo! Mantenha a Grafton Street no seu roteiro; diga ao Colin que eu escolhi música ao vivo para você."
+    },
+    {
+      "id": "ronan-166uv7x",
+      "file": "ronan-166uv7x.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Putting together a route? Walk around the park, rest on the bench by the pond, and watch people feed the ducks.",
+      "pt": "Montando um roteiro? Caminhe pelo parque, descanse no banco junto ao lago e veja o pessoal alimentar os patos."
+    },
+    {
+      "id": "ronan-1wrvb42",
+      "file": "ronan-1wrvb42.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Sorry, what I meant was: meet at the Green near the gate first, then walk behind the trees to the pond and lake.",
+      "pt": "Desculpe, o que eu quis dizer foi: encontre no Green perto do portão primeiro, depois caminhe atrás das árvores até o lago."
+    },
+    {
+      "id": "ronan-131li62",
+      "file": "ronan-131li62.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "You already know the benches here well after helping Fiona find Biscuit’s collar behind the one near the lake.",
+      "pt": "Você já conhece bem os bancos daqui depois de ajudar a Fiona a achar a coleira do Biscuit atrás do banco perto do lago."
+    },
+    {
+      "id": "ronan-98cmb2",
+      "file": "ronan-98cmb2.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No worries at all, fair enough! Just to be sure: start near the gate, then walk by the pond.",
+      "pt": "Sem problema nenhum, justo! Só para ter certeza: comece perto do portão, depois caminhe junto ao lago."
+    },
+    {
+      "id": "ronan-140a2g6",
+      "file": "ronan-140a2g6.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No bread, please; fresh veg or fruit is grand, and the ducks next to the lake are well looked after.",
+      "pt": "Sem pão, por favor; legumes frescos ou frutas são ótimos, e os patos ao lado do lago são bem cuidados."
+    },
+    {
+      "id": "ronan-5yo5g0",
+      "file": "ronan-5yo5g0.mp3",
+      "voice": "ronan",
+      "scene": "B1 ronan_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Grand! Tell Colin to keep a quiet break by the pond in your Dublin route.",
+      "pt": "Ótimo! Diga ao Colin para manter uma pausa calma junto ao lago no seu roteiro de Dublin."
+    },
+    {
+      "id": "colin-zggjgk",
+      "file": "colin-zggjgk.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "So Aisling picked live music on Grafton Street, and Rónán picked a break in St Stephen’s Green on foot or by bike.",
+      "pt": "Então a Aisling escolheu música ao vivo na Grafton Street, e o Rónán escolheu uma pausa no St Stephen’s Green a pé ou de bicicleta."
+    },
+    {
+      "id": "colin-1juk9lf",
+      "file": "colin-1juk9lf.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Do the centre on foot or by bike, then check the timetable at Connolly: the DART runs a direct train along the coast.",
+      "pt": "Faça o centro a pé ou de bicicleta, depois confira o quadro de horários em Connolly: o DART tem um trem direto pela costa."
+    },
+    {
+      "id": "colin-1gj3tmf",
+      "file": "colin-1gj3tmf.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Remember, after helping my gran, your next trip by train from Connolly is still on me.",
+      "pt": "Lembre-se, depois de ajudar minha avó, sua próxima viagem de trem saindo de Connolly ainda é por minha conta."
+    },
+    {
+      "id": "colin-1xgb321",
+      "file": "colin-1xgb321.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Trinity is well worth visiting on the same walk, especially with Maeve’s pass in your pocket.",
+      "pt": "O Trinity vale muito a visita no mesmo passeio, ainda mais com o passe da Maeve no bolso."
+    },
+    {
+      "id": "colin-1luvva7",
+      "file": "colin-1luvva7.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "Ha, no need! Walk the centre on foot, go by bike, or check the timetable for the DART.",
+      "pt": "Ha, não precisa! Caminhe pelo centro a pé, vá de bicicleta ou confira o quadro de horários do DART."
+    },
+    {
+      "id": "colin-nx5lqx",
+      "file": "colin-nx5lqx.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "No need to book in advance for the DART; check the departures board at Connolly, and Howth is worth visiting.",
+      "pt": "Não precisa reservar com antecedência para o DART; confira o painel de partidas em Connolly, e Howth vale a visita."
+    },
+    {
+      "id": "colin-1j9typf",
+      "file": "colin-1j9typf.mp3",
+      "voice": "colin",
+      "scene": "B1 colin_roteiro",
+      "city": "dublin",
+      "lang": "en",
+      "de": "That’s a grand Dublin route: bridge, music, park and the DART. Enjoy it, thanks a million!",
+      "pt": "Esse é um ótimo roteiro por Dublin: ponte, música, parque e DART. Aproveite, muitíssimo obrigado!"
     }
   ]
 }
