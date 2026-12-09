@@ -1,0 +1,26 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/cairo-moradores-10.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 1745[2mms[22m[39m
+   [32m✓[39m Cairo: de 8 para 10 moradores com corpo do elenco (#628) [2m(19)[22m
+     [33m[2m✓[22m[39m sonda sayFree: 9 variações naturais da certa avançam nos 3 níveis; erros e curiosidades seguem corretos[33m 957[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento-destaques.test.ts [2m([22m[2m71 tests[22m[2m)[22m[33m 1611[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento-cidades.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1492[2mms[22m[39m
+   [32m✓[39m base canônica das 5 cidades (#617) [2m(7)[22m
+     [33m[2m✓[22m[39m consultas reais em escrita nativa, romanização e português resolvem a intenção certa[33m 338[2mms[22m[39m
+     [33m[2m✓[22m[39m o Guia responde o FAQ de interface em qualquer cidade; o morador recusa sem inventar[33m 859[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1340[2mms[22m[39m
+   [32m✓[39m integridade da base canônica (src/content/data/conhecimento/<cidade>.json) [2m(3)[22m
+     [33m[2m✓[22m[39m toda pergunta sugerida casa deterministicamente com a própria intenção canônica[33m 1108[2mms[22m[39m
+ [32m✓[39m src/core/cairo-conhecimento.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1219[2mms[22m[39m
+   [32m✓[39m Guia do Cairo: consultas reais em árabe egípcio, romanização e português [2m(4)[22m
+     [33m[2m✓[22m[39m as novas intenções casam nos 3 idiomas (Zeinab, Hoda, Omar e Amira)[33m 511[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m118 passed[39m[22m[90m (118)[39m
+[2m   Start at [22m 03:29:28
+[2m   Duration [22m 10.67s[2m (tests 80%, import 16%, transform 4%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~137ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~548ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
