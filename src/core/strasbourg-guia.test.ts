@@ -6,13 +6,15 @@
 // strasbourg-fournee.ts, strasbourg-marguerite.ts); nada inventado, sem preço novo.
 // Sem alterar src/core/conhecimento.test.ts nem outros testes compartilhados. Sem navegador.
 import { describe, expect, it } from 'vitest'
-import { CANONICAL_KNOWLEDGE, askGuide, askNpc } from './conhecimento.ts'
+import { CANONICAL_KNOWLEDGE, askGuide, askNpc, npcProfileFor } from './conhecimento.ts'
 import { addDiaryEntry, emptyDiary } from './diario.ts'
 import { LEVELS } from './types.ts'
 import { world } from '../content/world.ts'
 import { placeExists } from './validar-storylets.ts'
 
 const base = CANONICAL_KNOWLEDGE
+// Um perfil por (cidade, morador): joris também mora em Freiburg, sempre com o perfil de Strasbourg aqui.
+const perfil = (id: string) => npcProfileFor(base, 'strasbourg', id)!
 
 const CORPO = ['roux', 'henri', 'joris', 'mathis', 'lucie', 'bastien', 'odile', 'colette', 'etienne', 'marguerite'] as const
 const NOVOS = ['joris', 'mathis', 'marguerite'] as const
@@ -48,7 +50,7 @@ describe('Strasbourg · Guia 10/10: os 10 moradores com corpo têm perfil comple
   it('10 moradores com corpo presentes na base canônica, com profession, limits, intro/dontKnowLine A1/A2/B1 e placeExists', () => {
     expect(base.cities.strasbourg).toBeDefined()
     for (const id of CORPO) {
-      const npc = base.npcs[id]
+      const npc = perfil(id)
       expect(npc, id).toBeDefined()
       expect(npc.city, id).toBe('strasbourg')
       expect(npc.profession?.trim().length ?? 0, id).toBeGreaterThan(10)
@@ -65,15 +67,15 @@ describe('Strasbourg · Guia 10/10: os 10 moradores com corpo têm perfil comple
       expect(placeExists(world, 'strasbourg', npc.place), `${id}: ${npc.place}`).toBe(true)
     }
     // os 3 novos têm o lugar canônico do cânone (validado por placeExists)
-    expect(base.npcs.joris.place).toBe('Cathédrale')
-    expect(base.npcs.mathis.place).toBe('Place de la Cathédrale')
-    expect(base.npcs.marguerite.place).toBe('Cathédrale')
+    expect(perfil('joris').place).toBe('Cathédrale')
+    expect(perfil('mathis').place).toBe('Place de la Cathédrale')
+    expect(perfil('marguerite').place).toBe('Cathédrale')
     // camille e theo já existiam no JSON e não são moradores com corpo: seguem intactos (não contam no eixo guia)
-    expect(base.npcs.camille.city).toBe('strasbourg')
-    expect(base.npcs.theo.city).toBe('strasbourg')
+    expect(perfil('camille').city).toBe('strasbourg')
+    expect(perfil('theo').city).toBe('strasbourg')
     // consistência bidirecional owners <-> knownIntents nos 3 novos
     for (const id of NOVOS) {
-      const npc = base.npcs[id]
+      const npc = perfil(id)
       for (const intentId of npc.knownIntents) {
         const intent = base.intents.find(i => i.intentId === intentId)
         expect(intent, `${id} → ${intentId}`).toBeDefined()
@@ -84,12 +86,12 @@ describe('Strasbourg · Guia 10/10: os 10 moradores com corpo têm perfil comple
 
   it('tratamento: tu sem vous para joris/marguerite; vous para mathis (fr)', () => {
     for (const id of ['joris', 'marguerite'] as const) {
-      const npc = base.npcs[id]
+      const npc = perfil(id)
       const fr = LEVELS.map(l => `${npc.intro[l].target} ${npc.dontKnowLine[l].target}`).join(' ')
       expect(fr, id).not.toMatch(/\bvous\b/i)
       expect(fr, id).toMatch(/\btu\b/)
     }
-    const mathis = base.npcs.mathis
+    const mathis = perfil('mathis')
     const fr = LEVELS.map(l => `${mathis.intro[l].target} ${mathis.dontKnowLine[l].target}`).join(' ')
     expect(fr).toMatch(/\bvous\b/i)
     expect(fr).not.toMatch(/\btu\b/)
@@ -102,7 +104,7 @@ describe('Strasbourg · novas intenções: askGuide e askNpc concordam nos 3 ní
     expect(intent).toBeDefined()
     expect(intent.city).toBe('strasbourg')
     expect(intent.owners).toContain(npcId)
-    expect(base.npcs[npcId].knownIntents).toContain(intentId)
+    expect(perfil(npcId).knownIntents).toContain(intentId)
     expect(intent.aliases.pt.length).toBeGreaterThan(0)
     expect((intent.aliases.fr ?? []).length).toBeGreaterThan(0)
     for (const level of LEVELS) {
@@ -180,7 +182,7 @@ describe('Strasbourg · encaminhamento honesto + diário fora do recorte', () =>
       expect(ans.intentId, id).toBe('strasbourg:boulangerie-roux')
       expect(ans.canonicalFact, id).toBeUndefined()
       expect(ans.referral, id).toMatchObject({ npcId: 'roux', npcName: 'Madame Roux', place: 'Boulangerie Roux' })
-      expect(ans.reply.target, id).toContain(base.npcs[id].dontKnowLine.A2.target)
+      expect(ans.reply.target, id).toContain(perfil(id).dontKnowLine.A2.target)
       expect(ans.reply.target, id).toContain('Madame Roux')
       expect(ans.diaryEntry, id).toMatchObject({ kind: 'encaminhamento', city: 'strasbourg', npcId: 'roux', place: 'Boulangerie Roux' })
       const diary = addDiaryEntry(emptyDiary(), ans.diaryEntry!, 1_800_000_000_000)
