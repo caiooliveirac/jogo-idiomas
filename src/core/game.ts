@@ -43,6 +43,10 @@ import {
   activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, restoreInteriorSession,
   type InteriorHistory, type InteriorSession, type SavedCityInteriors,
 } from './interiores.ts'
+import {
+  avancarJanelaReencontros, normalizarProgressoTarefas, temProgressoTarefas, type ProgressoTarefas,
+} from './conversa/tarefa-estado.ts'
+export type { ProgressoTarefas } from './conversa/tarefa-estado.ts'
 export { CANONICAL_KNOWLEDGE } from './conhecimento.ts'
 
 /** Fases do jogo. `regata` é a fase de movimento das atividades (nome mantido pelo save e pelo render). */
@@ -155,6 +159,8 @@ export interface State {
   cenas?: CenaRegistrada[]
   /** Passo em que está a cena que a conversa livre vem fechando, por morador (conversa/cena.ts; não persiste). */
   cenaLivre?: Record<string, string>
+  /** Fallback temporário da cena-aula para a árvore roteirizada, por NPC (não persiste; limpo ao encerrar o diálogo). */
+  arvoreSeguranca?: Record<string, { beat: string; pautaId?: string; motivo?: string }>
   /** Palavras explicitamente salvas por desafio nesta sessão. */
   savedByChallenge: Record<string, string[]>
   /** Memória persistível por NPC (afinidade, tags, desconto/preço, pistas, concluídos). */
@@ -188,6 +194,8 @@ export interface State {
   guideHighlight: GuideHighlightState | null
   /** Palavras que voltam hoje na boca dos moradores (`rev:<palavra>`); sorteadas na 1ª conversa do dia, não vão ao save. */
   rev?: { dia: string; flags: string[] }
+  /** Progresso persistível das tarefas comunicativas (5 fases + reencontros nas próximas 3 missões). */
+  tarefas?: ProgressoTarefas
 }
 
 /** Destaque ativo do Guia já resolvido contra o mundo real da cidade. */
@@ -255,6 +263,8 @@ export interface Memory {
   posicao?: PosicaoSalva
   /** Instante real da sessão anterior (para as boas-vindas de quem sumiu). */
   ultimaSessao?: number
+  /** Progresso persistido das tarefas comunicativas de 5 fases. */
+  tarefas?: ProgressoTarefas
 }
 
 const EMPTY_RPG: RpgCatalog = { jobs: [{ id: 'viajante', name: 'Reisende', pt: 'Viajante' }], skills: [], items: [] }
@@ -328,6 +338,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     }
   }
   const discoveries = normalizeDiscoveriesMap(memory.discoveries)
+  const tarefas = memory.tarefas ? normalizarProgressoTarefas(memory.tarefas) : undefined
   const rawCityInteriors = memory.interiors && typeof memory.interiors === 'object'
     ? ('visited' in memory.interiors || 'inspected' in memory.interiors || 'active' in memory.interiors)
       ? memory.interiors as SavedCityInteriors
@@ -358,6 +369,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null, discoveries,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
       guideHighlight: null,
+      ...(tarefas && temProgressoTarefas(tarefas) ? { tarefas } : {}),
     },
   }
   const host = hostAtividade(g)
@@ -759,6 +771,7 @@ function closeDialog(g: Game, near: string) {
   s.lastNpcAsk = null
   s.lastProfessionResult = null
   s.purchaseError = null
+  if (s.arvoreSeguranca && near) delete s.arvoreSeguranca[near]
   if (s.activeNpcFocus === near && !ativs(g).some(({ def, rt }) => rt.mantemFoco(g, def, near))) {
     s.activeNpcFocus = null
   }
@@ -872,7 +885,22 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
     return
   }
   s.purchaseError = null
+  const storyletsAntes = s.completedStorylets.length
+  const flagsAntes = s.tarefas ? new Set(s.flags) : null
+  const capitulo = flagsAntes && s.talking ? g.city.npcs.find(n => n.id === s.talking) : undefined
+  const doneCapitulo = capitulo ? capituloAtual(s, capitulo)?.done : undefined
+  const interacao = activeInterior(g)?.npcs.find(n => n.id === s.talking)?.interaction
+  const doneInterior = interacao?.kind === 'dialog' ? interacao.doneFlag : undefined
   try { escolher(g, choice, ownWords, input) } finally {
+    if (s.tarefas && flagsAntes) {
+      const concluiuFlag = [doneCapitulo, doneInterior, ...(g.city.spots ?? []).map(p => p.doneFlag)]
+        .some(f => f && !flagsAntes.has(f) && s.flags.includes(f))
+      const concluidas = Math.max(s.completedStorylets.length - storyletsAntes, concluiuFlag ? 1 : 0)
+      if (concluidas > 0) {
+        avancarJanelaReencontros(s.tarefas, s.clockBase + s.t * 1000, concluidas)
+        s.memoryRevision++
+      }
+    }
     conferirElosEMedalhas(g)
   }
 }
@@ -1620,7 +1648,14 @@ export function step(g: Game, dt: number) {
   // fica parado (retoma do mesmo ponto).
   const pausado = interlocutor(s)
   if (pausado) { const p = s.npcPausa ??= {}; p[pausado] = (p[pausado] ?? 0) + dt }
+  const storyletsAntes = s.completedStorylets.length
+  const missoesAntes = s.tarefas?.missoesConcluidas ?? 0
   passo(g, dt, interior, navMap)
+  const novas = s.completedStorylets.length - storyletsAntes
+  if (s.tarefas && novas > 0 && s.tarefas.missoesConcluidas === missoesAntes) {
+    avancarJanelaReencontros(s.tarefas, s.clockBase + s.t * 1000, novas)
+    s.memoryRevision++
+  }
 }
 
 function passo(g: Game, dt: number, interior: ReturnType<typeof activeInterior>, navMap: MapData) {

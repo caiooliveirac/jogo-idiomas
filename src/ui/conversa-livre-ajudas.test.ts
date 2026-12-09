@@ -1,4 +1,5 @@
 // Tradutor + "Me ajuda a responder" (#724): tudo sem navegador (campo, fetch, voz e registro são stubs).
+import { ic } from './icones.ts'
 import { describe, expect, it } from 'vitest'
 import {
   IDIOMAS_CONVERSA_UI, acharLacuna, analisarRascunho, assistenteLocal, criarAjudasConversa, criarClienteAssistente,
@@ -565,7 +566,7 @@ describe('idiomas e direção do texto', () => {
       expect(vozDe(lang)).toMatch(/^[a-z]{2}-[A-Z]{2}$/)
       const form = renderClFormHtml(lang)
       expect(form).toContain('class="cl-traduzir alvo-toque"')
-      expect(form).toContain('<button type="submit" class="alvo-toque" aria-label="enviar">➤</button>')
+      expect(form).toContain(`<button type="submit" class="alvo-toque" aria-label="enviar">${ic('enviar')}</button>`)
       expect(form).toContain('class="cl-mic alvo-toque" data-voz-mic aria-pressed="false"')
       expect(form).toContain('/<span lang="pt">PT</span>')
       const ficha: FichaAjudas = { id: 'n', nome: 'Alex', cidade: 'c', lang }

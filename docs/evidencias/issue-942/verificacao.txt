@@ -1,0 +1,38 @@
+# Evidência de verificação — Issue #942 (Parte r2t5 da missão #844)
+Branch: agente/942-adicionar-variacao-pos-problema-e-aparte
+Commit do motor + testes: 33a97bf4
+
+## 1. Testes direcionados (critério de aceite)
+Comando:
+  npx vitest run src/core/conversa/tarefa.test.ts src/core/freiburg-tarefas.test.ts src/core/strasbourg-tarefas.test.ts
+Resultado:
+  ✓ src/core/freiburg-tarefas.test.ts (4 tests) 313ms
+  ✓ src/core/strasbourg-tarefas.test.ts (3 tests) 158ms
+  ✓ src/core/conversa/tarefa.test.ts (24 tests) 173ms
+  Test Files  3 passed (3)
+       Tests  31 passed (31)
+
+## 2. Suite completa de conversa livre (src/core/conversa/)
+Comando:
+  npx vitest run src/core/conversa/
+Resultado:
+  Test Files  21 passed (21)
+       Tests  494 passed (494)
+
+## 3. Verificação completa (npm run check && npm run build)
+Comando:
+  npm run check && npm run build
+Resultado (EXIT_CODE=0):
+  - tsc --noEmit: 0 erros
+  - Vitest: Test Files 296 passed (296) · Tests 5058 passed | 1 expected fail | 1 skipped (5060)
+  - validar-entrega.mjs: Tarefas comunicativas validadas: 2 (2 cidade(s)) · === VALIDAÇÃO DE ENTREGA: PASS ===
+  - Custos / fronteira: 0 referências a APIs pagas em src/ (606 arquivos)
+  - vite build (cliente): ✓ built in 1.58s
+  - vite build (servidor): ✓ built in 450ms
+
+## 4. Verificação de zona
+Comando:
+  npm run zonas -- --base origin/mission/844 --zona motor
+Resultado:
+  dentro da zona motor (8 arquivos)
+  (mais esta evidência em docs/evidencias/issue-942/, zona livre)

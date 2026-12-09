@@ -42,6 +42,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
+    "@fontsource/fraunces": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
     "n8ao": "^2.1.1",
     "three": "^0.187.0"
   }

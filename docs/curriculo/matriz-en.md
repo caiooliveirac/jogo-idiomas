@@ -10,7 +10,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `english-profile` | 45 | 21 | 9 | 15 | 0 |
 | `lista-alvo-en` | 11 | 7 | 2 | 2 | 0 |
 | `cambridge-a2-b1` | 8 | 0 | 0 | 0 | 8 |
-| `jogo-dublin` | 22 | 11 | 3 | 7 | 1 |
+| `jogo-dublin` | 31 | 16 | 5 | 9 | 1 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -38,7 +38,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.licao.cefr-cv-2020-10` cefr-cv-2020 · Module 10 (Clarifying & Recommendations) | B1 | 3 | 0 | — |
 | `en.licao.cambridge-a2-b1-02` cambridge-a2-b1 · A2 Key · prática fora do chat | A1 | 4 | 0 | — |
 | `en.licao.cambridge-a2-b1-01-04` cambridge-a2-b1 · B1 Preliminary · 4 modalidades | B1 | 4 | 0 | — |
-| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 21 | 14 | — |
+| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 30 | 21 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
@@ -120,4 +120,13 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.lex.library` biblioteca | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/maeve_kells, dublin/maeve_trinity | — | ouve e diz |
 | `en.lex.book-of-kells` Livro de Kells (manuscrito medieval) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/maeve_kells, dublin/maeve_trinity | — | só ouve |
 | `en.lex.stamp` selo | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.train` trem | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/ciaran_achados, dublin/ciaran_eco, dublin/ciaran_etiqueta +6 | — | ouve e diz |
+| `en.lex.green-bag` mala verde | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/aoife_mala, dublin/ciaran_busca, dublin/ciaran_etiqueta +4 | — | ouve e diz |
+| `en.lex.luggage-tag` etiqueta da mala | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/ciaran_achados, dublin/ciaran_etiqueta, dublin/eoin_devolver +2 | — | ouve e diz |
+| `en.lex.receipt` recibo | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/aoife_mala, dublin/ciaran_achados, dublin/ciaran_etiqueta +2 | — | só ouve |
+| `en.lex.owner` dono | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/ciaran_achados, dublin/ciaran_busca, dublin/ciaran_eco +3 | — | ouve e diz |
+| `en.lex.lost-and-found` achados e perdidos | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/ciaran_achados, dublin/ciaran_busca, dublin/ciaran_etiqueta +1 | — | ouve e diz |
+| `en.lex.help-with` ajudar com | A1 | jogo-dublin · cena-aula · Connolly Station | — | — | — | falta |
+| `en.lex.left-behind` deixou para trás | A1 | jogo-dublin · cena-aula · Connolly Station | — | — | — | falta |
+| `en.lex.collect-bag` retirar a mala | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/ciaran_achados | — | só ouve |
 

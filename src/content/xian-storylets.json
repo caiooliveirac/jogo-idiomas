@@ -129,6 +129,136 @@
           "bangmang:sujing"
         ]
       }
+    },
+    {
+      "id": "sujing-lazi",
+      "npcId": "sujing",
+      "title": "A pimenta de Xi'an",
+      "summary": "Perguntar o preço e pechinchar 辣子 e 牛肉 com a Sū Jìng, dizer sua restrição alimentar à Hé Jiě na farmácia e fechar a conta para levar com a Fāng Lì.",
+      "entryNode": "sujing_lazi",
+      "nodes": [
+        "hejie_lazi",
+        "fangli_lazi"
+      ],
+      "interests": [
+        "comida",
+        "compras",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-lazi",
+      "conditions": {
+        "ifFlags": [
+          "laobai:roujiamo"
+        ],
+        "notFlags": [
+          "lazi:sujing",
+          "lazi:fangli"
+        ]
+      }
+    },
+    {
+      "id": "aqiang-ditu",
+      "npcId": "aqiang",
+      "title": "O mapa do bairro",
+      "summary": "Conversar com o Ā Qiáng sobre o couro do tambor e do teatro de sombras, ler o mapa de papel com o Lǎo Zhōu na Torre e combinar a data da apresentação com o Liú Shīfu.",
+      "entryNode": "aqiang_ditu",
+      "nodes": [
+        "laozhou_ditu",
+        "liushifu_ditu"
+      ],
+      "interests": [
+        "cultura",
+        "caminho",
+        "artes"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-ditu",
+      "conditions": {
+        "ifFlags": [
+          "yangayi:piying"
+        ],
+        "notFlags": [
+          "ditu:aqiang",
+          "ditu:liushifu"
+        ]
+      }
+    },
+    {
+      "id": "sujing-jiaren",
+      "npcId": "sujing",
+      "title": "A encomenda da mãe",
+      "summary": "Ligar do celular da Sū Jìng para deixar recado ao Lǎo Bái, perguntar sobre a família da Fāng Lì e entregar a encomenda ao Liú Shīfu.",
+      "entryNode": "sujing_jiaren",
+      "nodes": [
+        "fangli_jiaren",
+        "liushifu_jiaren"
+      ],
+      "interests": [
+        "familia",
+        "vizinhanca",
+        "cotidiano"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-jiaren",
+      "conditions": {
+        "ifFlags": [
+          "sujing:kuaidi"
+        ],
+        "notFlags": [
+          "jiaren:recado",
+          "jiaren:liushifu"
+        ]
+      }
+    },
+    {
+      "id": "aqiang-meitian",
+      "npcId": "aqiang",
+      "title": "O tambor de cada dia",
+      "summary": "Contar ao Ā Qiáng a sua rotina matinal, perguntar as horas ao Lǎo Zhōu na Torre do Tambor e comprar remédio para a dor de cabeça com a Hé Jiě.",
+      "entryNode": "aqiang_meitian",
+      "nodes": [
+        "laozhou_meitian",
+        "hejie_meitian"
+      ],
+      "interests": [
+        "rotina",
+        "saude",
+        "cultura"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "xian-meitian",
+      "conditions": {
+        "ifFlags": [
+          "aqiang:dagu"
+        ],
+        "notFlags": [
+          "meitian:aqiang",
+          "meitian:hejie"
+        ]
+      }
     }
   ]
 }

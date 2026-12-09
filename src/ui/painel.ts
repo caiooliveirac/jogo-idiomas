@@ -105,12 +105,12 @@ const iniciais = (nome: string) => nome.replace(/^(Frau|Herr|Dr\.|Madame|Monsieu
 export function seloSvg(c: Pick<Carimbo, 'id' | 'nome' | 'cor' | 'conhecido'>, lado = 56): string {
   const giro = (hash(c.id) % 25) - 12
   if (!c.conhecido) {
-    return `<svg class="selo vazio" width="${lado}" height="${lado}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><text x="28" y="35" text-anchor="middle" font-size="20" font-family="Georgia, serif" fill="currentColor">?</text></svg>`
+    return `<svg class="selo vazio" width="${lado}" height="${lado}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/><text x="28" y="35" text-anchor="middle" font-size="20" font-family="Fraunces, Georgia, serif" fill="currentColor">?</text></svg>`
   }
   return `<svg class="selo" width="${lado}" height="${lado}" viewBox="0 0 56 56" style="color:${esc(c.cor)};transform:rotate(${giro}deg)" aria-hidden="true">
     <circle cx="28" cy="28" r="24.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
     <circle cx="28" cy="28" r="19.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/>
-    <text x="28" y="34.5" text-anchor="middle" font-size="17" font-weight="700" font-family="Georgia, serif" fill="currentColor">${esc(iniciais(c.nome))}</text>
+    <text x="28" y="34.5" text-anchor="middle" font-size="17" font-weight="700" font-family="Fraunces, Georgia, serif" fill="currentColor">${esc(iniciais(c.nome))}</text>
   </svg>`
 }
 

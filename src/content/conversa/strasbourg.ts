@@ -426,3 +426,6 @@ export const UNIDADES_FR: Unidade[] = [
 ]
 
 export const PERCURSO_FR: Percurso = { lang: 'fr', unidades: UNIDADES_FR }
+
+// A 3ª unidade (fr-a1-03, balcão da Roux) dispara a tarefa da boulangerie. A ordem do percurso não muda.
+Object.assign(UNIDADES_FR.find(u => u.id === 'fr-a1-03')!, { tarefaId: 'strasbourg-padaria-troco-a1' })

@@ -1,0 +1,217 @@
+// Issue #926 (0 → 2 de 8): desafios pedagógicos com situação em Kyoto · rua do templo.
+// Valida contrato versionado (`CHALLENGE_SCHEMA`), honestidade de modalidade (sem escuta sem .mp3),
+// ancoragem real nos fios `michi` e `shiki` em A1/A2/B1, currículo `ja`, `vocabAlvo` no lexicon,
+// storylets correspondentes, `QUESTS` global, previsão (`forecast`), `npcProgress`, `activeChallenge`,
+// produção própria (`sayFree` / `choose`) e preservação dos capítulos existentes dos moradores.
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { CURRICULOS } from '../content/curriculo/index.ts'
+import { QUESTS } from '../content/desafios.ts'
+import { DESAFIOS_KYOTO, QUESTS_KYOTO } from '../content/kyoto-desafios.ts'
+import { kyotoMapa } from '../content/kyoto-mapa.ts'
+import { kyoto } from '../content/kyoto.ts'
+import { rpg } from '../content/rpg.ts'
+import { world } from '../content/world.ts'
+import { activeChallenge, choose, newGame, openDialogNode, sayFree, step, visibleChoices } from './game.ts'
+import { medir } from './metas.ts'
+import { CHALLENGE_SCHEMA, canPlayQuest, forecast, validateChallenge } from './pedagogia.ts'
+import { npcProgress, resolveNpcNode, resolveNpcStorylet } from './storylets.ts'
+import { LEVELS, type Level } from './types.ts'
+import { validateWorldContent } from './validar-conteudo.ts'
+import { validateStoryletWorld } from './validar-storylets.ts'
+
+const mp3 = (): string[] => readdirSync(join(process.cwd(), 'public/voz')).filter(f => f.endsWith('.mp3'))
+
+describe('Kyoto · rua do templo: desafios pedagógicos com situação (0 → 2)', () => {
+  it('expõe exatamente 2 desafios e bate a meta desafios === 2 em medir()', () => {
+    expect(DESAFIOS_KYOTO).toHaveLength(2)
+    expect(QUESTS_KYOTO).toHaveLength(2)
+    expect(kyoto.challenges).toHaveLength(2)
+    expect(kyoto.challenges?.map(c => c.id)).toEqual(['kyoto-michi', 'kyoto-shiki'])
+    expect(medir(kyotoMapa, kyoto).desafios).toBe(2)
+  })
+
+  it('valida schema versionado, lang ja, porNivel distinto em A1/A2/B1 e zero bloqueio por nível', () => {
+    for (const d of DESAFIOS_KYOTO) {
+      expect(d.v).toBe(CHALLENGE_SCHEMA)
+      expect(d.lang).toBe('ja')
+      expect(validateChallenge(d)).toEqual({ ok: true, erros: [] })
+      expect(Object.keys(d.porNivel).sort()).toEqual(['A1', 'A2', 'B1'])
+      expect(new Set(LEVELS.map(l => d.porNivel[l].suporte.trim())).size).toBe(3)
+      expect(new Set(LEVELS.map(l => d.porNivel[l].complexidade.trim())).size).toBe(3)
+      expect(d.evidencia.demonstrado.trim().length).toBeGreaterThan(10)
+      expect(d.evidencia.exposicao?.trim().length ?? 0).toBeGreaterThan(10)
+      const totalOp = Object.values(d.oportunidades ?? {}).reduce((a, b) => a + (b ?? 0), 0)
+      expect(totalOp, d.id).toBeGreaterThan(0)
+    }
+
+    for (const q of QUESTS_KYOTO) {
+      expect(q.v).toBe(CHALLENGE_SCHEMA)
+      expect(q.city).toBe('kyoto')
+      expect(q.lang).toBe('ja')
+      expect(q.bloqueadaPorNivel).toBe(false)
+      expect(QUESTS.some(g => g.id === q.id)).toBe(true)
+      for (const lv of LEVELS) {
+        expect(canPlayQuest(q, undefined, lv)).toEqual({ allowed: true })
+        const fc = forecast(q, lv)
+        expect(fc.bloqueada).toBe(false)
+        expect(fc.lang).toBe('ja')
+        expect(fc.totalOportunidades).toBeGreaterThan(0)
+        expect(fc.porSkill.escuta).toBe(0)
+        expect(fc.desafios).toHaveLength(1)
+      }
+    }
+  })
+
+  it('honestidade de modalidade: nenhum desafio ou storylet declara escuta sem cobertura de .mp3', () => {
+    for (const d of DESAFIOS_KYOTO) {
+      expect(d.modalidade, d.id).not.toBe('escuta-identificar')
+      expect(d.skill, d.id).not.toBe('escuta')
+      expect(d.skillsSecundarias ?? [], d.id).not.toContain('escuta')
+      expect(d.oportunidades?.escuta ?? 0, d.id).toBe(0)
+    }
+    expect(kyoto.storylets).toHaveLength(2)
+    for (const st of kyoto.storylets ?? []) {
+      expect(st.skills ?? [], st.id).not.toContain('escuta')
+    }
+  })
+
+  it('ancoragem real: nós existem em A1/A2/B1 com currículo ja válido, vocabAlvo no lexicon e storylets casam challengeId/npcId', () => {
+    const curriculoJaIds = new Set(CURRICULOS.ja.itens.map(i => i.id))
+    const lexiconForms = new Set(kyoto.lexicon.map(w => w.de))
+
+    for (const d of DESAFIOS_KYOTO) {
+      const nos = [d.contexto.no, ...(d.contexto.nos ?? [])]
+      expect(nos.length, d.id).toBe(3)
+      for (const lv of LEVELS) {
+        for (const nid of nos) {
+          const node = kyoto.dialog[lv][nid]
+          expect(node, `${lv}/${nid}`).toBeDefined()
+          expect(node.curriculo?.length ?? 0, `${lv}/${nid} curriculo`).toBeGreaterThan(0)
+          for (const cid of node.curriculo ?? []) {
+            expect(curriculoJaIds.has(cid), `${lv}/${nid} item inválido ${cid}`).toBe(true)
+          }
+        }
+      }
+      expect(d.vocabAlvo?.length ?? 0, d.id).toBeGreaterThan(0)
+      for (const termo of d.vocabAlvo ?? []) {
+        expect(lexiconForms.has(termo), `${d.id} vocabAlvo ausente no lexicon: ${termo}`).toBe(true)
+      }
+      const st = (kyoto.storylets ?? []).find(s => s.challengeId === d.id)
+      expect(st, `storylet para ${d.id}`).toBeDefined()
+      expect(st!.npcId).toBe(d.contexto.npc)
+      expect(st!.entryNode).toBe(d.contexto.no)
+      expect(st!.nodes).toEqual(d.contexto.nos)
+    }
+  })
+
+  it('validadores globais (validateWorldContent e validateStoryletWorld) aprovam sem erros', () => {
+    const audio = mp3()
+    expect(validateStoryletWorld(world, QUESTS, rpg, audio)).toEqual([])
+    const res = validateWorldContent(world, QUESTS, rpg, { availableAudioFiles: audio })
+    expect(res.errors).toEqual([])
+    expect(res.ok).toBe(true)
+  })
+
+  it('caminho real no motor: activeChallenge, npcProgress, produção própria (sayFree) e capítulos preservados', () => {
+    // 1. Início da cidade preserva capítulos base dos NPCs (`ren_oi` e `aoi_hobby`) sem atropelo dos storylets.
+    const g0 = newGame(kyoto, kyotoMapa, 'A1', { now: 1000 }, rpg)
+    expect(resolveNpcNode(g0.state, kyoto, 'ren')).toBe('ren_oi')
+    expect(resolveNpcNode(g0.state, kyoto, 'aoi')).toBe('aoi_hobby')
+    expect(resolveNpcStorylet(g0.state, kyoto, 'ren')).toBeNull()
+    expect(resolveNpcStorylet(g0.state, kyoto, 'aoi')).toBeNull()
+
+    // 2. Depois das flags de abertura (`ren:kanna` e `aoi:l11`), ambos avançam para os nós dos fios
+    // e seus storylets ficam ativos em `npcProgress`.
+    g0.state.flags.push('ren:kanna', 'aoi:l11')
+    expect(resolveNpcNode(g0.state, kyoto, 'ren')).toBe('ren_michi')
+    expect(resolveNpcNode(g0.state, kyoto, 'aoi')).toBe('aoi_shiki')
+    expect(npcProgress(g0.state, kyoto, 'ren').activeStorylet?.id).toBe('ren-michi')
+    expect(npcProgress(g0.state, kyoto, 'aoi').activeStorylet?.id).toBe('aoi-shiki')
+
+    // 3. Abrir cada um dos 6 nós dos 2 desafios associa o `activeChallenge` correspondente nos 3 níveis
+    // e aceita produção própria (`sayFree`) distinta do `de` visível registrando evidência em `ja`.
+    const cenarios: Array<{
+      challengeId: string
+      npc: string
+      node: string
+      fimFlag: string
+      producao: Record<Level, string>
+    }> = [
+      {
+        challengeId: 'kyoto-michi',
+        npc: 'ren',
+        node: 'ren_michi',
+        fimFlag: 'michi:ren',
+        producao: {
+          A1: 'かんなのつかいかたをおしえてもらえませんか？',
+          A2: 'よみかたをおしえてもらえませんか？',
+          B1: 'この道具の使い方を教えてもらえませんか？',
+        },
+      },
+      {
+        challengeId: 'kyoto-shiki',
+        npc: 'aoi',
+        node: 'aoi_shiki',
+        fimFlag: 'shiki:aoi',
+        producao: {
+          A1: 'しゅみはしゃしんをとることです。',
+          A2: 'おてらをみるのがすきです。',
+          B1: '写真を撮るのが大好きです。',
+        },
+      },
+    ]
+
+    for (const lv of LEVELS) {
+      for (const d of DESAFIOS_KYOTO) {
+        for (const nid of [d.contexto.no, ...(d.contexto.nos ?? [])]) {
+          const gNode = newGame(kyoto, kyotoMapa, lv, { now: 1500 }, rpg)
+          openDialogNode(gNode, nid, d.contexto.npc)
+          expect(activeChallenge(gNode)?.id, `${lv}/${nid}`).toBe(d.id)
+        }
+      }
+
+      for (const c of cenarios) {
+        const g = newGame(kyoto, kyotoMapa, lv, { now: 2000 }, rpg)
+        openDialogNode(g, c.node, c.npc)
+        expect(activeChallenge(g)?.id, `${lv}/${c.node}`).toBe(c.challengeId)
+        const visibleDe = visibleChoices(g).map(ch => ch.de)
+        expect(visibleDe, `${lv}/${c.node} produção distinta do de visível`).not.toContain(c.producao[lv])
+
+        const matched = sayFree(g, c.producao[lv], 'fala')
+        expect(matched?.ok, `${lv}/${c.node} sayFree`).toBe(true)
+        for (let i = 0; i < 5; i++) step(g, 1 / 30)
+        expect(g.state.flags).toContain(c.fimFlag)
+        const ev = g.state.evidence.find(e => e.challengeId === c.challengeId && e.producaoPropria)
+        expect(ev, `${lv}/${c.node} evidência de produção própria`).toBeDefined()
+        expect(ev!.lang).toBe('ja')
+      }
+    }
+
+    // 4. Concluir os nós secundários via `choose` fecha os dois fios e encerra os storylets em `npcProgress`.
+    const gFim = newGame(kyoto, kyotoMapa, 'A2', { now: 3000 }, rpg)
+    gFim.state.flags.push('ren:kanna', 'aoi:l11')
+    for (const [node, npc, expectedId] of [
+      ['ren_michi', 'ren', 'kyoto-michi'],
+      ['sato_michi', 'sato', 'kyoto-michi'],
+      ['naoko_michi', 'naoko', 'kyoto-michi'],
+      ['aoi_shiki', 'aoi', 'kyoto-shiki'],
+      ['yamada_shiki', 'yamada', 'kyoto-shiki'],
+      ['mika_shiki', 'mika', 'kyoto-shiki'],
+    ] as const) {
+      openDialogNode(gFim, node, npc)
+      expect(activeChallenge(gFim)?.id, node).toBe(expectedId)
+      const okChoice = visibleChoices(gFim).find(ch => ch.ok && !ch.info)!
+      choose(gFim, okChoice)
+      for (let i = 0; i < 5; i++) step(gFim, 1 / 30)
+    }
+    expect(gFim.state.flags).toEqual(
+      expect.arrayContaining(['michi:ren', 'michi:sato', 'michi:naoko', 'shiki:aoi', 'shiki:yamada', 'shiki:mika']),
+    )
+    expect(npcProgress(gFim.state, kyoto, 'ren').done).toBe(true)
+    expect(npcProgress(gFim.state, kyoto, 'ren').activeStorylet).toBeNull()
+    expect(npcProgress(gFim.state, kyoto, 'aoi').done).toBe(true)
+    expect(npcProgress(gFim.state, kyoto, 'aoi').activeStorylet).toBeNull()
+  })
+})
