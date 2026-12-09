@@ -38,7 +38,7 @@ const a1: Licao[] = [
   ], gram: [['il-y-a', 'Existência com il y a', ['il y a', "il n’y a pas"]], ['adjetivos', 'Acordo do adjetivo com o substantivo', ['une vieille maison', 'un vieux livre', 'une musique joyeuse']]] },
   { secao: 'Unité 4', can: [
     ['pedir-comida', 'fe', 'Comprar alimentos com cortesia', ["s'il vous plaît", 'je voudrais un croissant', 'un croissant, merci'], undefined, true],
-    ['preco', 'fe', 'Perguntar e entender o preço', ['combien ça coûte', 'un euro vingt', 'ça fait combien'], undefined, true],
+    ['preco', 'fe', 'Perguntar e entender o preço', ['combien ça coûte', 'un euro vingt', 'ça fait combien', 'ce n’est pas juste', 'ce n’est pas bon', 'ce n’est pas ça'], undefined, true],
     ['comprar-alimentos', 'fe', 'Nomear alimentos e bebidas', ['des croissants', 'un café', 'une pomme', 'un verre d’eau']],
   ], gram: [['quantidade', 'Quantidade com de e unidades', ['un kilo de pommes', 'une bouteille d’eau']]] },
   { secao: 'Unité 5', can: [

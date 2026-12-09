@@ -24,6 +24,7 @@ import { CURRICULO_ODILE, ODILE } from './strasbourg-odile.ts'
 import { CURRICULO_COLETTE, COLETTE } from './strasbourg-colette.ts'
 import { CURRICULO_ETIENNE, ETIENNE } from './strasbourg-etienne.ts'
 import { CURRICULO_MARGUERITE, ECOS_MARGUERITE, MARGUERITE } from './strasbourg-marguerite.ts'
+import { TAREFAS_STRASBOURG } from './strasbourg-tarefas.ts'
 
 const ESTREIA_MOTIFS: MotifCue[] = [
   { id: 'valsa', label: 'Prévia: valsa tranquila' },
@@ -1177,3 +1178,5 @@ const strasbourgExtras: StoryletPackJson = {
 }
 
 export const strasbourg: CityContent = loadStoryletPack(strasbourgBase, strasbourgExtras)
+// Campo da instância de tarefa (o tipo entra no motor). O objeto da cidade carrega os dados sem ramo novo.
+Object.assign(strasbourg, { tarefas: TAREFAS_STRASBOURG })
