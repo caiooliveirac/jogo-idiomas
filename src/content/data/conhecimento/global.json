@@ -1,0 +1,586 @@
+{
+  "v": 1,
+  "schemaVersion": "1.2.0",
+  "cities": {},
+  "npcs": {},
+  "intents": [
+    {
+      "intentId": "interface:mapa",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como abro o mapa e o minimapa?",
+        "pt": "Como abro o mapa e o minimapa?"
+      },
+      "aliases": {
+        "pt": [
+          "mapa",
+          "minimapa",
+          "abrir o mapa",
+          "como abro o mapa",
+          "ver o mapa",
+          "mapa da cidade",
+          "onde fica o mapa",
+          "mapa grande"
+        ],
+        "de": [
+          "karte",
+          "minikarte",
+          "karte oeffnen",
+          "stadtplan"
+        ],
+        "fr": [
+          "carte",
+          "ouvrir la carte",
+          "plan de la ville"
+        ],
+        "ja": [
+          "地図",
+          "ちず",
+          "マップ",
+          "地図を開く"
+        ],
+        "zh": [
+          "地图",
+          "打开地图",
+          "小地图"
+        ],
+        "arz": [
+          "الخريطة",
+          "خريطة",
+          "افتح الخريطة"
+        ],
+        "rom": [
+          "chizu",
+          "ditu",
+          "kharita"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:mapa",
+        "text": {
+          "A1": {
+            "target": "Toque no botão ⤢ ao lado do minimapa (ou aperte M) para abrir o mapa da cidade. O minimapa mostra onde você está e para onde ir.",
+            "pt": "Toque no botão ⤢ ao lado do minimapa (ou aperte M) para abrir o mapa da cidade. O minimapa mostra onde você está e para onde ir."
+          },
+          "A2": {
+            "target": "O botão ⤢ junto ao minimapa (ou a tecla M) abre o mapa grande da cidade; o minimapa no canto mostra sua posição, os moradores e os lugares. Toque em qualquer ponto do mapa para caminhar até lá.",
+            "pt": "O botão ⤢ junto ao minimapa (ou a tecla M) abre o mapa grande da cidade; o minimapa no canto mostra sua posição, os moradores e os lugares. Toque em qualquer ponto do mapa para caminhar até lá."
+          },
+          "B1": {
+            "target": "O minimapa fica sempre visível no canto inferior esquerdo; tocar no ⤢ (ou apertar M) abre o mapa completo com ruas, nomes dos lugares, moradores e estação. É a bússola da cidade: dá para planejar o caminho até qualquer morador ou missão.",
+            "pt": "O minimapa fica sempre visível no canto inferior esquerdo; tocar no ⤢ (ou apertar M) abre o mapa completo com ruas, nomes dos lugares, moradores e estação. É a bússola da cidade: dá para planejar o caminho até qualquer morador ou missão."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#mapaMini",
+        "panel": "mapa",
+        "label": "Mapa e minimapa"
+      }
+    },
+    {
+      "intentId": "interface:controles",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como ando, corro, pulo, sento e uso a bicicleta?",
+        "pt": "Como ando, corro, pulo, sento e uso a bicicleta?"
+      },
+      "aliases": {
+        "pt": [
+          "controles",
+          "controle",
+          "teclas",
+          "tecla",
+          "teclado",
+          "atalho",
+          "atalhos",
+          "comandos",
+          "andar",
+          "correr",
+          "pular",
+          "sentar",
+          "bicicleta",
+          "como andar",
+          "como correr",
+          "acoes do heroi",
+          "movimento",
+          "gestos"
+        ],
+        "de": [
+          "steuerung",
+          "tasten",
+          "fahrrad",
+          "springen"
+        ],
+        "fr": [
+          "controles",
+          "touches",
+          "raccourcis",
+          "velo"
+        ],
+        "ja": [
+          "操作",
+          "そうさ",
+          "自転車",
+          "じてんしゃ"
+        ],
+        "zh": [
+          "操作",
+          "按键",
+          "自行车"
+        ],
+        "arz": [
+          "التحكم",
+          "الازرار",
+          "العجلة"
+        ],
+        "rom": [
+          "sousa",
+          "jitensha",
+          "caozuo",
+          "zixingche"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:controles",
+        "text": {
+          "A1": {
+            "target": "Use os botões de ação no canto direito para andar, correr, pular, sentar e pegar a bicicleta. No teclado, as setas ou WASD movem o herói e H mostra todos os atalhos.",
+            "pt": "Use os botões de ação no canto direito para andar, correr, pular, sentar e pegar a bicicleta. No teclado, as setas ou WASD movem o herói e H mostra todos os atalhos."
+          },
+          "A2": {
+            "target": "Os botões de ação reúnem correr, pular, sentar e a bicicleta. No celular são botões de toque; no desktop há atalhos de teclado (aperte H para a lista). Sentar só funciona em bancos e lugares próprios.",
+            "pt": "Os botões de ação reúnem correr, pular, sentar e a bicicleta. No celular são botões de toque; no desktop há atalhos de teclado (aperte H para a lista). Sentar só funciona em bancos e lugares próprios."
+          },
+          "B1": {
+            "target": "Os controles ficam nos botões de ação à direita: andar/correr (segurar para correr), pular, sentar em assentos e montar na bicicleta. A bicicleta e o pulo não valem dentro de interiores; aperte H no teclado para consultar todos os atalhos.",
+            "pt": "Os controles ficam nos botões de ação à direita: andar/correr (segurar para correr), pular, sentar em assentos e montar na bicicleta. A bicicleta e o pulo não valem dentro de interiores; aperte H no teclado para consultar todos os atalhos."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#acoesHeroi",
+        "panel": "atalhos",
+        "label": "Ações do herói"
+      }
+    },
+    {
+      "intentId": "interface:missoes",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Onde vejo as missões, o quadro da cidade e os fios abertos?",
+        "pt": "Onde vejo as missões, o quadro da cidade e os fios abertos?"
+      },
+      "aliases": {
+        "pt": [
+          "missao",
+          "missoes",
+          "quest",
+          "quests",
+          "quadro",
+          "quadro da cidade",
+          "fios",
+          "fios abertos",
+          "aventuras",
+          "objetivo",
+          "objetivos",
+          "o que fazer na cidade",
+          "proxima missao",
+          "caderno de missoes"
+        ],
+        "de": [
+          "aufgaben",
+          "missionen",
+          "auftraege"
+        ],
+        "fr": [
+          "missions",
+          "quetes",
+          "objectifs"
+        ],
+        "ja": [
+          "ミッション",
+          "クエスト",
+          "もくひょう"
+        ],
+        "zh": [
+          "任务",
+          "目标"
+        ],
+        "arz": [
+          "المهمات",
+          "مهمة"
+        ],
+        "rom": [
+          "misshon",
+          "renwu",
+          "muhimma"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:missoes",
+        "text": {
+          "A1": {
+            "target": "Toque no retrato do herói no topo (ou aperte J) para abrir as missões da cidade e os fios abertos. Cada missão mostra o morador e o lugar.",
+            "pt": "Toque no retrato do herói no topo (ou aperte J) para abrir as missões da cidade e os fios abertos. Cada missão mostra o morador e o lugar."
+          },
+          "A2": {
+            "target": "O caderno de viagem no topo da tela (ou a tecla J) mostra o quadro da cidade, os fios abertos e o próximo passo de cada aventura, com o morador e o lugar destacados.",
+            "pt": "O caderno de viagem no topo da tela (ou a tecla J) mostra o quadro da cidade, os fios abertos e o próximo passo de cada aventura, com o morador e o lugar destacados."
+          },
+          "B1": {
+            "target": "No caderno de viagem (Tab) e no quadro de missões (J) ficam os fios abertos — arcos que atravessam moradores e dias. Cada fio mostra em que passo você está, quem procurar e onde; nada bloqueia por nível CEFR.",
+            "pt": "No caderno de viagem (Tab) e no quadro de missões (J) ficam os fios abertos — arcos que atravessam moradores e dias. Cada fio mostra em que passo você está, quem procurar e onde; nada bloqueia por nível CEFR."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#quadro",
+        "panel": "missoes",
+        "label": "Quadro de missões"
+      }
+    },
+    {
+      "intentId": "interface:vocabulario",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como toco nas palavras para ver a tradução e revisar?",
+        "pt": "Como toco nas palavras para ver a tradução e revisar?"
+      },
+      "aliases": {
+        "pt": [
+          "vocabulario",
+          "caderno",
+          "palavras tocaveis",
+          "tocar nas palavras",
+          "traducao",
+          "traduzir",
+          "revisao",
+          "revisar",
+          "salvar palavra",
+          "lista de palavras",
+          "glosa"
+        ],
+        "de": [
+          "vokabelliste",
+          "uebersetzung",
+          "woerterbuch"
+        ],
+        "fr": [
+          "traduction",
+          "carnet de mots",
+          "reviser les mots"
+        ],
+        "ja": [
+          "単語",
+          "たんご",
+          "翻訳",
+          "ほんやく"
+        ],
+        "zh": [
+          "词汇",
+          "翻译",
+          "生词本"
+        ],
+        "arz": [
+          "الترجمة",
+          "الكلمات",
+          "قاموس"
+        ],
+        "rom": [
+          "tango",
+          "honyaku",
+          "cihui",
+          "fanyi",
+          "targama"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:vocabulario",
+        "text": {
+          "A1": {
+            "target": "Toque nas palavras destacadas na fala para ver a tradução e salvar no caderno de viagem. Lá você revisa depois.",
+            "pt": "Toque nas palavras destacadas na fala para ver a tradução e salvar no caderno de viagem. Lá você revisa depois."
+          },
+          "A2": {
+            "target": "As palavras destacadas são tocáveis: um toque mostra a tradução e a romanização (no A1) e salva no caderno. Abra o caderno de viagem (Tab) para revisar sua lista sem duplicatas.",
+            "pt": "As palavras destacadas são tocáveis: um toque mostra a tradução e a romanização (no A1) e salva no caderno. Abra o caderno de viagem (Tab) para revisar sua lista sem duplicatas."
+          },
+          "B1": {
+            "target": "No diálogo, toque em qualquer palavra destacada para ver tradução e romanização e guardá-la no caderno de viagem (Tab). A lista de revisão não duplica palavras; no A1 a glosa traz romaji/pinyin/transliteração, que some no A2/B1.",
+            "pt": "No diálogo, toque em qualquer palavra destacada para ver tradução e romanização e guardá-la no caderno de viagem (Tab). A lista de revisão não duplica palavras; no A1 a glosa traz romaji/pinyin/transliteração, que some no A2/B1."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#quadro",
+        "panel": "caderno",
+        "label": "Vocabulário no caderno"
+      }
+    },
+    {
+      "intentId": "interface:viagem",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como viajo para outra cidade na estação?",
+        "pt": "Como viajo para outra cidade na estação?"
+      },
+      "aliases": {
+        "pt": [
+          "viajar para outra cidade",
+          "trocar de cidade",
+          "ir para outra cidade",
+          "como viajar",
+          "viagem entre cidades",
+          "estacao para viajar",
+          "mudar de cidade",
+          "outra cidade",
+          "trem para outra cidade"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:viagem",
+        "text": {
+          "A1": {
+            "target": "Vá até a estação de trem da cidade e escolha qualquer destino. A viagem é gratuita, instantânea e nunca bloqueia por nível.",
+            "pt": "Vá até a estação de trem da cidade e escolha qualquer destino. A viagem é gratuita, instantânea e nunca bloqueia por nível."
+          },
+          "A2": {
+            "target": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. Todas as cidades estão conectadas: o trem é gratuito, não gasta tempo no jogo e nunca exige bilhete nem nível de idioma.",
+            "pt": "Chegue à estação de trem da cidade, abra o painel de viagem e escolha o destino. Todas as cidades estão conectadas: o trem é gratuito, não gasta tempo no jogo e nunca exige bilhete nem nível de idioma."
+          },
+          "B1": {
+            "target": "A viagem entre cidades parte da estação de cada mapa e liga todas as cidades entre si: abra o painel e escolha o destino. É gratuita e instantânea no relógio do jogo, sem bilhete nem bloqueio por nível CEFR; na chegada, o cartão-postal traz dicas no idioma do destino.",
+            "pt": "A viagem entre cidades parte da estação de cada mapa e liga todas as cidades entre si: abra o painel e escolha o destino. É gratuita e instantânea no relógio do jogo, sem bilhete nem bloqueio por nível CEFR; na chegada, o cartão-postal traz dicas no idioma do destino."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "objeto",
+        "objectKind": "station",
+        "objectId": "station",
+        "label": "Estação de trem"
+      }
+    },
+    {
+      "intentId": "interface:niveis",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Preciso desbloquear os níveis A1, A2 e B1? Tem tradução e romanização?",
+        "pt": "Preciso desbloquear os níveis A1, A2 e B1? Tem tradução e romanização?"
+      },
+      "aliases": {
+        "pt": [
+          "nivel",
+          "niveis",
+          "a1",
+          "a2",
+          "b1",
+          "cefr",
+          "bloqueio",
+          "desbloquear",
+          "romanizacao",
+          "romaji",
+          "pinyin",
+          "ajuda de leitura",
+          "traducao de nivel"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:niveis",
+        "text": {
+          "A1": {
+            "target": "Não precisa desbloquear nada: A1, A2 e B1 ficam livres. No A1 a tradução e a romanização aparecem sempre; no A2/B1 você toca para ver.",
+            "pt": "Não precisa desbloquear nada: A1, A2 e B1 ficam livres. No A1 a tradução e a romanização aparecem sempre; no A2/B1 você toca para ver."
+          },
+          "A2": {
+            "target": "Os três níveis (A1/A2/B1) são escolhidos livremente, sem bloqueio. No A1 a glosa traz romanização (romaji, pinyin, transliteração) e tradução; no A2/B1 a ajuda some e você toca nas palavras quando precisar.",
+            "pt": "Os três níveis (A1/A2/B1) são escolhidos livremente, sem bloqueio. No A1 a glosa traz romanização (romaji, pinyin, transliteração) e tradução; no A2/B1 a ajuda some e você toca nas palavras quando precisar."
+          },
+          "B1": {
+            "target": "Nenhum nível, cidade ou missão bloqueia por CEFR: A1/A2/B1 são livres. O suporte de tradução e romanização é progressivo — sempre visível no A1, sob toque no A2 e como ajuda no B1 — para você ler a escrita nativa (alemão, francês, japonês, mandarim, árabe) sem travar.",
+            "pt": "Nenhum nível, cidade ou missão bloqueia por CEFR: A1/A2/B1 são livres. O suporte de tradução e romanização é progressivo — sempre visível no A1, sob toque no A2 e como ajuda no B1 — para você ler a escrita nativa (alemão, francês, japonês, mandarim, árabe) sem travar."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#quadro",
+        "panel": "caderno",
+        "label": "Níveis e tradução"
+      }
+    },
+    {
+      "intentId": "interface:perguntar",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Como pergunto por escrito ou por voz aos moradores e ao Guia?",
+        "pt": "Como pergunto por escrito ou por voz aos moradores e ao Guia?"
+      },
+      "aliases": {
+        "pt": [
+          "como perguntar ao guia",
+          "como perguntar aos moradores",
+          "voz",
+          "microfone",
+          "mic",
+          "falar com o guia",
+          "pergunta livre",
+          "digitar pergunta",
+          "perguntar por voz",
+          "falar no microfone",
+          "pergunta escrita",
+          "perguntar por escrito"
+        ],
+        "de": [
+          "mikrofon",
+          "spracheingabe"
+        ],
+        "fr": [
+          "microphone",
+          "parler au micro"
+        ],
+        "ja": [
+          "マイク",
+          "音声入力"
+        ],
+        "zh": [
+          "麦克风",
+          "语音输入"
+        ],
+        "arz": [
+          "الميكروفون",
+          "مايك"
+        ],
+        "rom": [
+          "maiku",
+          "maikefeng",
+          "mayk"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:perguntar",
+        "text": {
+          "A1": {
+            "target": "Toque no botão Guia (ou aperte G) para perguntar por escrito ou pelo 🎤 de voz. Aos moradores, use a pergunta livre na conversa.",
+            "pt": "Toque no botão Guia (ou aperte G) para perguntar por escrito ou pelo 🎤 de voz. Aos moradores, use a pergunta livre na conversa."
+          },
+          "A2": {
+            "target": "O botão flutuante Guia (tecla G) abre a pergunta ao Guia: digite ou toque no 🎤 e escolha o idioma da cidade ou português. Na conversa com um morador, a pergunta livre também aceita texto e voz; ele responde só o que cabe no recorte dele.",
+            "pt": "O botão flutuante Guia (tecla G) abre a pergunta ao Guia: digite ou toque no 🎤 e escolha o idioma da cidade ou português. Na conversa com um morador, a pergunta livre também aceita texto e voz; ele responde só o que cabe no recorte dele."
+          },
+          "B1": {
+            "target": "Pergunte por escrito ou por voz (botão 🎤, alternando entre o idioma da cidade e português) tanto no Guia (tecla G) quanto aos moradores (pergunta livre na conversa). O Guia responde sobre o mundo e a interface; o morador responde dentro do universo dele e encaminha o que não sabe — nunca inventa.",
+            "pt": "Pergunte por escrito ou por voz (botão 🎤, alternando entre o idioma da cidade e português) tanto no Guia (tecla G) quanto aos moradores (pergunta livre na conversa). O Guia responde sobre o mundo e a interface; o morador responde dentro do universo dele e encaminha o que não sabe — nunca inventa."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#guiaFab",
+        "panel": "guia",
+        "label": "Perguntar por voz ou texto"
+      }
+    },
+    {
+      "intentId": "interface:diario",
+      "city": "global",
+      "scope": "interface",
+      "topic": "interface",
+      "suggestedQuestion": {
+        "target": "Onde ficam o diário de pistas e os encaminhamentos?",
+        "pt": "Onde ficam o diário de pistas e os encaminhamentos?"
+      },
+      "aliases": {
+        "pt": [
+          "diario",
+          "pistas",
+          "pista",
+          "encaminhamentos",
+          "encaminhamento",
+          "caderno de pistas",
+          "botao guia",
+          "botao do guia",
+          "onde ficam as pistas",
+          "diario de pistas",
+          "diario de viagem"
+        ],
+        "de": [
+          "tagebuch",
+          "hinweise"
+        ],
+        "fr": [
+          "journal",
+          "indices"
+        ],
+        "ja": [
+          "日記",
+          "にっき",
+          "手がかり"
+        ],
+        "zh": [
+          "日记",
+          "线索"
+        ],
+        "arz": [
+          "المفكرة",
+          "اليوميات"
+        ],
+        "rom": [
+          "nikki",
+          "riji",
+          "mufakkira"
+        ]
+      },
+      "fact": {
+        "id": "fact:interface:diario",
+        "text": {
+          "A1": {
+            "target": "Abra o botão Guia (ou aperte G) e toque na aba Diário para ver as pistas e os encaminhamentos que você ganhou conversando.",
+            "pt": "Abra o botão Guia (ou aperte G) e toque na aba Diário para ver as pistas e os encaminhamentos que você ganhou conversando."
+          },
+          "A2": {
+            "target": "Na aba Diário do Guia (tecla G) ficam as pistas, fatos e encaminhamentos: cada entrada liga a pessoa, o lugar e a cidade, para você nunca se perder.",
+            "pt": "Na aba Diário do Guia (tecla G) ficam as pistas, fatos e encaminhamentos: cada entrada liga a pessoa, o lugar e a cidade, para você nunca se perder."
+          },
+          "B1": {
+            "target": "A aba Diário do Guia (tecla G) guarda pistas de viagem, fatos e encaminhamentos gerados nas conversas. Cada entrada aponta morador, lugar e cidade de destino; as pistas de viagem levam até a estação, e os encaminhamentos mostram a quem perguntar em seguida.",
+            "pt": "A aba Diário do Guia (tecla G) guarda pistas de viagem, fatos e encaminhamentos gerados nas conversas. Cada entrada aponta morador, lugar e cidade de destino; as pistas de viagem levam até a estação, e os encaminhamentos mostram a quem perguntar em seguida."
+          }
+        }
+      },
+      "owners": [],
+      "highlight": {
+        "kind": "ui",
+        "selector": "#guiaFab",
+        "panel": "diario",
+        "label": "Diário de pistas"
+      }
+    }
+  ]
+}

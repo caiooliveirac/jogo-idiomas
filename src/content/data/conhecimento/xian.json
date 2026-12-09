@@ -1,0 +1,905 @@
+{
+  "v": 1,
+  "schemaVersion": "1.2.0",
+  "cities": {
+    "xian": {
+      "id": "xian",
+      "name": "Xi'an · Beiyuanmen",
+      "lang": "zh",
+      "notUnderstood": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "抱歉，这个我不清楚，我不想乱说。",
+          "pt": "Desculpe, não entendi isso e não quero inventar nada."
+        },
+        "B1": {
+          "target": "不好意思，这件事我没有可靠的消息。你可以问问别的关于这条街的事。",
+          "pt": "Desculpe, não tenho informação confiável sobre isso. Pergunte outra coisa sobre a rua."
+        }
+      },
+      "referralTemplate": {
+        "A1": {
+          "target": "去{place}问{npc}。",
+          "pt": "Pergunte a {npc} em {place}."
+        },
+        "A2": {
+          "target": "最好去{place}问{npc}。",
+          "pt": "O melhor é perguntar para {npc} em {place}."
+        },
+        "B1": {
+          "target": "这件事，{place}的{npc}能帮你更多。",
+          "pt": "Sobre isso, {npc} em {place} pode ajudar muito melhor."
+        }
+      },
+      "interfaceRefusal": {
+        "A1": {
+          "target": "这个我不懂。问我城里的事吧。",
+          "pt": "Disso eu não entendo. Pergunte sobre a cidade."
+        },
+        "A2": {
+          "target": "不好意思，这个我不知道。问我城里的事或者我的工作吧。",
+          "pt": "Desculpe, disso eu não sei. Pergunte sobre a cidade ou o meu trabalho."
+        },
+        "B1": {
+          "target": "这超出了我知道的范围。城里的事、这里的人和我的手艺，我都可以聊。",
+          "pt": "Isso foge do que eu conheço. Sobre a cidade, as pessoas daqui e o meu ofício eu posso conversar."
+        }
+      }
+    }
+  },
+  "npcs": {
+    "laoma": {
+      "knownIntents": [
+        "xian:paomo-laoma",
+        "xian:roujiamo-laobai",
+        "xian:estacao-viagem",
+        "xian:saoma-pagamento"
+      ],
+      "id": "laoma",
+      "name": "Lǎo Mǎ",
+      "city": "xian",
+      "place": "老马泡馍馆",
+      "tone": "barulhento, generoso e orgulhoso do caldo",
+      "profession": "Dono do 老马泡馍馆; serve 羊肉泡馍 na Beiyuanmen há mais de 40 anos, ferve o caldo desde as cinco da manhã.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (só que tem futebol)",
+        "Não sabe fazer 皮影 (isso é com a Yáng Āyí)"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "profissao",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "好！我知道！",
+          "pt": "Boa! Eu sei!"
+        },
+        "A2": {
+          "target": "哈哈，问得好！我告诉你。",
+          "pt": "Haha, boa pergunta! Eu te conto."
+        },
+        "B1": {
+          "target": "嗯，这个我熟！我的泡馍是最好的，问我没错。",
+          "pt": "Esse assunto eu domino! Meu paomo é o melhor, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "哈哈，这我可不知道，别瞎说。去问问懂的人吧。",
+          "pt": "Haha, isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "xiaoyun": {
+      "knownIntents": [
+        "xian:paomo-laoma",
+        "xian:roujiamo-laobai",
+        "xian:piying-yangayi",
+        "xian:gulou-laozhou",
+        "xian:yaodian-hejie",
+        "xian:estacao-viagem",
+        "xian:saoma-pagamento"
+      ],
+      "id": "xiaoyun",
+      "name": "Xiǎo Yún",
+      "city": "xian",
+      "place": "北院门",
+      "tone": "animada, curiosa e prática",
+      "profession": "Neta do Lǎo Mǎ; recebe quem chega no sul da Beiyuanmen e faz as contas do avô pelo celular (扫码).",
+      "limits": [
+        "Não fala português (só \"obrigado\")",
+        "Não sabe do Brasil além de futebol e praia",
+        "Não sabe fazer 皮影 (isso é com a Yáng Āyí)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "viagem",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好！我知道！",
+          "pt": "Oi! Eu sei!"
+        },
+        "A2": {
+          "target": "嗯，这个我熟！我带你去。",
+          "pt": "Sim, esse assunto eu domino! Eu te levo."
+        },
+        "B1": {
+          "target": "哈哈，问得好！这条街我全认识，问我没错。",
+          "pt": "Haha, boa pergunta! Conheço a rua toda, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "哎呀，这我可不知道。去问问我爷爷或者懂的人吧。",
+          "pt": "Ai, isso eu não sei. Pergunte ao meu avô ou a quem entende."
+        }
+      }
+    },
+    "laobai": {
+      "knownIntents": [
+        "xian:paomo-laoma",
+        "xian:roujiamo-laobai",
+        "xian:piying-yangayi",
+        "xian:saoma-pagamento"
+      ],
+      "id": "laobai",
+      "name": "Lǎo Bái",
+      "city": "xian",
+      "place": "化觉巷",
+      "tone": "seco, rápido e honesto",
+      "profession": "Dono da barraca de 肉夹馍 e 凉皮 na boca da viela 化觉巷; rival e amigo do Lǎo Mǎ há 30 anos, irmão da Yáng Āyí.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (nunca saiu de Xi'an)",
+        "Não usa celular além do QR da barraca"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "嗯，知道。",
+          "pt": "Hum, sei."
+        },
+        "A2": {
+          "target": "好，我告诉你。",
+          "pt": "Certo, eu te conto."
+        },
+        "B1": {
+          "target": "嗯，这个我熟。肉夹馍的事，问我。",
+          "pt": "Esse assunto eu domino. Sobre ròujiāmó, pergunte a mim."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "不知道。",
+          "pt": "Não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "yangayi": {
+      "knownIntents": [
+        "xian:roujiamo-laobai",
+        "xian:piying-yangayi"
+      ],
+      "id": "yangayi",
+      "name": "Yáng Āyí",
+      "city": "xian",
+      "place": "化觉巷",
+      "tone": "calma, caprichosa e boa contadora de histórias",
+      "profession": "Artesã de 皮影 (teatro de sombras de couro de boi) na viela 化觉巷, ao lado da Grande Mesquita; irmã mais velha do Lǎo Bái.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (quer saber se lá tem teatro de bonecos)",
+        "Não sabe pagar com celular sem ajuda (a Xiǎo Yún ajuda)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "profissao",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道。",
+          "pt": "Olá, eu sei."
+        },
+        "A2": {
+          "target": "嗯，这个我熟，慢慢讲给你听。",
+          "pt": "Sim, esse assunto eu domino, vou contar devagar."
+        },
+        "B1": {
+          "target": "孩子，问得好。皮影的事，我知道很多，讲给你听。",
+          "pt": "Querido, boa pergunta. Sobre 皮影 eu sei muito, vou te contar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "这我可不知道，不能瞎说。去问问懂的人吧。",
+          "pt": "Isso eu não sei, não posso inventar. Pergunte a quem entende."
+        }
+      }
+    },
+    "laozhou": {
+      "knownIntents": [
+        "xian:gulou-laozhou",
+        "xian:yaodian-hejie",
+        "xian:estacao-viagem"
+      ],
+      "id": "laozhou",
+      "name": "Lǎo Zhōu",
+      "city": "xian",
+      "place": "鼓楼",
+      "tone": "calmo, contador de casos e orgulhoso da Torre",
+      "profession": "Aposentado que passa o dia na praça da Torre do Tambor (鼓楼); não usa celular e pergunta as horas a quem passa.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (só que tem futebol)",
+        "Não usa celular nem paga por QR"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "viagem",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道。",
+          "pt": "Olá, eu sei."
+        },
+        "A2": {
+          "target": "嗯，这个我熟，慢慢讲给你听。",
+          "pt": "Sim, esse assunto eu domino, vou contar devagar."
+        },
+        "B1": {
+          "target": "哈哈，问得好。鼓楼的事，我知道很多，讲给你听。",
+          "pt": "Haha, boa pergunta. Sobre a Torre do Tambor eu sei muito, vou te contar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不太清楚。",
+          "pt": "Isso eu não sei bem."
+        },
+        "B1": {
+          "target": "这我可不知道，不能瞎说。我没有手机，去问问懂的人吧。",
+          "pt": "Isso eu não sei, não posso inventar. Não tenho celular; pergunte a quem entende."
+        }
+      }
+    },
+    "hejie": {
+      "knownIntents": [
+        "xian:gulou-laozhou",
+        "xian:yaodian-hejie"
+      ],
+      "id": "hejie",
+      "name": "Hé Jiě",
+      "city": "xian",
+      "place": "大皮院",
+      "tone": "prática, direta e cuidadosa",
+      "profession": "Dona da farmácia (药店) no 大皮院, há 20 anos no mesmo balcão, ao lado da antiga mesquita do Dapiyuan.",
+      "limits": [
+        "Não fala português",
+        "Não sabe do Brasil (nunca saiu de Xi'an)",
+        "Não sabe pagar por QR sem ajuda (prefere dinheiro)"
+      ],
+      "knownTopics": [
+        "lugar",
+        "preco",
+        "profissao",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "你好，我知道。",
+          "pt": "Olá, eu sei."
+        },
+        "A2": {
+          "target": "嗯，这个我熟。药的事，问我。",
+          "pt": "Sim, esse assunto eu domino. Sobre remédio, pergunte a mim."
+        },
+        "B1": {
+          "target": "好，问得好。药店的事我开了二十年，问我没错。",
+          "pt": "Boa pergunta. Tenho a farmácia há vinte anos, pode perguntar."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "对不起，我不知道。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "这个嘛，我不清楚。",
+          "pt": "Isso eu não sei."
+        },
+        "B1": {
+          "target": "这我可不知道，别瞎说。去问问懂的人。",
+          "pt": "Isso eu não sei, não vou inventar. Pergunte a quem entende."
+        }
+      }
+    }
+  },
+  "intents": [
+    {
+      "intentId": "xian:paomo-laoma",
+      "city": "xian",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "羊肉泡馍多少钱？",
+        "pt": "Quanto custa o paomo de carneiro na loja do Lǎo Mǎ?"
+      },
+      "aliases": {
+        "pt": [
+          "paomo",
+          "laoma",
+          "pao no caldo",
+          "carneiro",
+          "tigela",
+          "quanto custa o paomo",
+          "yangrou paomo",
+          "baimo"
+        ],
+        "zh": [
+          "羊肉泡馍",
+          "泡馍",
+          "老马",
+          "二十块",
+          "掰馍"
+        ],
+        "rom": [
+          "paomo",
+          "yangrou paomo",
+          "laoma",
+          "ershi kuai",
+          "baimo"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:paomo-laoma",
+        "data": {
+          "paomoYuan": 20,
+          "paomoCents": 300,
+          "place": "老马泡馍馆",
+          "npcId": "laoma"
+        },
+        "text": {
+          "A1": {
+            "target": "老马泡馍馆。一个羊肉泡馍，二十块。可以扫码。",
+            "pt": "Loja de paomo do Lǎo Mǎ. Uma tigela de paomo de carneiro custa 20 yuan. Pode pagar pelo QR code."
+          },
+          "A2": {
+            "target": "老马的羊肉泡馍二十块一碗。你先掰馍，我再放热的汤。扫码就可以。",
+            "pt": "O paomo de carneiro do Lǎo Mǎ custa 20 yuan a tigela. Você parte o pão (baimo) com os dedos, ele põe o caldo quente; paga-se escaneando o QR (saoma)."
+          },
+          "B1": {
+            "target": "老马泡馍馆在北院门。羊肉泡馍二十块，牛肉泡馍也有，糖蒜配着吃。馍要掰得小，汤才好。扫码付钱，小云帮爷爷算账。",
+            "pt": "A loja 老马泡馍馆 fica na Beiyuanmen. O paomo de carneiro custa 20 yuan (há também de boi e alho doce). O pão deve ser partido bem miudinho para o caldo pegar; paga-se com QR e a Xiǎo Yún faz a conta do avô."
+          }
+        }
+      },
+      "owners": [
+        "laoma",
+        "xiaoyun",
+        "laobai"
+      ],
+      "referral": {
+        "npcId": "laoma",
+        "npcName": "Lǎo Mǎ",
+        "place": "老马泡馍馆"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "老马泡馍馆",
+        "label": "老马泡馍馆"
+      }
+    },
+    {
+      "intentId": "xian:roujiamo-laobai",
+      "city": "xian",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "肉夹馍和凉皮多少钱？",
+        "pt": "Quanto custam o ròujiāmó e o liángpí do Lǎo Bái?"
+      },
+      "aliases": {
+        "pt": [
+          "roujiamo",
+          "laobai",
+          "liangpi",
+          "pao recheado",
+          "macarrao frio",
+          "sem carne",
+          "pimenta",
+          "quanto custa o roujiamo"
+        ],
+        "zh": [
+          "肉夹馍",
+          "凉皮",
+          "老白",
+          "二十块",
+          "牛肉",
+          "羊肉",
+          "辣子",
+          "打包",
+          "不吃肉"
+        ],
+        "rom": [
+          "roujiamo",
+          "liangpi",
+          "laobai",
+          "ershi kuai",
+          "niurou",
+          "yangrou",
+          "lazi",
+          "dabao",
+          "bu chi rou"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:roujiamo-laobai",
+        "data": {
+          "comboYuan": 20,
+          "comboCents": 300,
+          "place": "化觉巷",
+          "npcId": "laobai"
+        },
+        "text": {
+          "A1": {
+            "target": "老白的肉夹馍和凉皮，二十块。扫码。要辣的吗？",
+            "pt": "O ròujiāmó e o liángpí do Lǎo Bái custam 20 yuan. Paga pelo QR. Quer apimentado?"
+          },
+          "A2": {
+            "target": "一个肉夹馍加一个凉皮，一共二十块。这里是牛肉或羊肉，没有猪肉。不吃肉就吃凉皮。",
+            "pt": "Um ròujiāmó mais um liángpí custam 20 yuan no total. No bairro muçulmano o recheio é de boi ou carneiro, nunca de porco; quem não come carne pede o liángpí (macarrão frio)."
+          },
+          "B1": {
+            "target": "老白的摊子在化觉巷口。肉夹馍和凉皮二十块，扫码。他总是问「要辣的吗？」，不吃肉就推荐凉皮。可以打包带走。",
+            "pt": "A barraca do Lǎo Bái fica na boca da viela 化觉巷. Ròujiāmó e liángpí custam 20 yuan, paga-se com QR. Ele sempre pergunta «quer apimentado?»; quem não come carne leva o liángpí. Dá para embrulhar e levar (dabao)."
+          }
+        }
+      },
+      "owners": [
+        "laobai",
+        "xiaoyun",
+        "laoma",
+        "yangayi"
+      ],
+      "referral": {
+        "npcId": "laobai",
+        "npcName": "Lǎo Bái",
+        "place": "化觉巷"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "化觉巷",
+        "label": "化觉巷"
+      }
+    },
+    {
+      "intentId": "xian:piying-yangayi",
+      "city": "xian",
+      "topic": "profissao",
+      "suggestedQuestion": {
+        "target": "皮影在哪里？化觉巷的店怎么走？",
+        "pt": "Onde fica a loja de teatro de sombras 皮影 da Yáng Āyí?"
+      },
+      "aliases": {
+        "pt": [
+          "piying",
+          "yangayi",
+          "teatro de sombras",
+          "figura de couro",
+          "viela",
+          "mesquita",
+          "huajuexiang",
+          "shengxinlou"
+        ],
+        "zh": [
+          "皮影",
+          "杨阿姨",
+          "化觉巷",
+          "清真寺",
+          "省心楼",
+          "牛皮",
+          "刻刀"
+        ],
+        "rom": [
+          "piying",
+          "yang ayi",
+          "huajuexiang",
+          "qingzhensi",
+          "shengxinlou",
+          "niupi",
+          "kedao"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:piying-yangayi",
+        "data": {
+          "place": "化觉巷",
+          "npcId": "yangayi"
+        },
+        "text": {
+          "A1": {
+            "target": "杨阿姨做皮影。店在化觉巷，清真寺旁边。",
+            "pt": "A Yáng Āyí faz teatro de sombras. A loja fica na viela 化觉巷, ao lado da mesquita."
+          },
+          "A2": {
+            "target": "皮影是牛皮做的，剪出来再上色。店在化觉巷，清真寺在旁边，省心楼在里面。",
+            "pt": "O 皮影 é feito de couro de boi recortado e pintado, tradição de Shaanxi. A loja fica na viela 化觉巷, ao lado da Grande Mesquita; o pavilhão 省心楼 fica lá dentro."
+          },
+          "B1": {
+            "target": "杨阿姨是白老的姐姐，做皮影很多年了。小皮影在门口，大皮影在对面。她问每个客人「你做什么工作？」。",
+            "pt": "A Yáng Āyí é a irmã mais velha do Lǎo Bái e faz 皮影 há muitos anos. As figuras pequenas ficam na entrada, as grandes em frente. Ela pergunta a cada visitante «você trabalha com quê?»."
+          }
+        }
+      },
+      "owners": [
+        "yangayi",
+        "laobai",
+        "xiaoyun"
+      ],
+      "referral": {
+        "npcId": "yangayi",
+        "npcName": "Yáng Āyí",
+        "place": "化觉巷"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "化觉巷",
+        "label": "化觉巷"
+      }
+    },
+    {
+      "intentId": "xian:gulou-laozhou",
+      "city": "xian",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "鼓楼有什么故事？几点打鼓？",
+        "pt": "O que vale saber sobre a Torre do Tambor 鼓楼 e a que horas tocam?"
+      },
+      "aliases": {
+        "pt": [
+          "gulou",
+          "laozhou",
+          "torre do tambor",
+          "tambor",
+          "1380",
+          "seis da tarde",
+          "cha quente",
+          "torre do sino"
+        ],
+        "zh": [
+          "鼓楼",
+          "老周",
+          "打鼓",
+          "六点",
+          "1380",
+          "晨钟暮鼓",
+          "热茶",
+          "钟楼"
+        ],
+        "rom": [
+          "gulou",
+          "laozhou",
+          "dagu",
+          "liu dian",
+          "chen zhong mu gu",
+          "recha",
+          "zhonglou"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:gulou-laozhou",
+        "data": {
+          "place": "鼓楼",
+          "npcId": "laozhou",
+          "ano": 1380,
+          "tamborHora": 18
+        },
+        "text": {
+          "A1": {
+            "target": "鼓楼在北院门的北头。1380年的。六点打鼓。",
+            "pt": "A Torre do Tambor fica no fim norte da Beiyuanmen. É de 1380. Tocam o tambor às seis da tarde."
+          },
+          "A2": {
+            "target": "鼓楼是1380年的。以前晨钟暮鼓：早上敲钟，晚上打鼓。现在六点打鼓。老周七点起床，每天来广场。",
+            "pt": "A Torre do Tambor é de 1380. Antigamente 晨钟暮鼓 (sino de manhã, tambor à noite); hoje tocam o tambor às 18h. O Lǎo Zhōu acorda às 7h e passa o dia na praça."
+          },
+          "B1": {
+            "target": "鼓楼下面风很大，老周说多喝热茶。他没有手机，总问「现在几点？」。阿强在鼓楼东广场打鼓。",
+            "pt": "Venta muito embaixo da torre; o Lǎo Zhōu aconselha beber chá quente (recha). Ele não tem celular e vive perguntando «que horas são?». O Ā Qiáng toca o tambor grande no largo leste."
+          }
+        }
+      },
+      "owners": [
+        "laozhou",
+        "xiaoyun",
+        "hejie"
+      ],
+      "referral": {
+        "npcId": "laozhou",
+        "npcName": "Lǎo Zhōu",
+        "place": "鼓楼"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "鼓楼",
+        "label": "鼓楼"
+      }
+    },
+    {
+      "intentId": "xian:yaodian-hejie",
+      "city": "xian",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "药店在哪里？大皮院有药店吗？",
+        "pt": "Onde fica a farmácia da Hé Jiě no 大皮院?"
+      },
+      "aliases": {
+        "pt": [
+          "yaodian",
+          "hejie",
+          "farmacia",
+          "remedio",
+          "dapiyuan",
+          "dor de cabeca",
+          "agua quente",
+          "tres vezes por dia"
+        ],
+        "zh": [
+          "药店",
+          "何姐",
+          "大皮院",
+          "感冒药",
+          "头疼",
+          "热水",
+          "一天三次",
+          "不舒服"
+        ],
+        "rom": [
+          "yaodian",
+          "hejie",
+          "dapiyuan",
+          "yao",
+          "ganmaoyao",
+          "touteng",
+          "reshui",
+          "yi tian san ci",
+          "bu shufu"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:yaodian-hejie",
+        "data": {
+          "place": "大皮院",
+          "npcId": "hejie",
+          "remedioYuan": 20,
+          "dose": "一天三次"
+        },
+        "text": {
+          "A1": {
+            "target": "何姐的药店在大皮院。药一天三次，饭后吃。一共二十块。",
+            "pt": "A farmácia da Hé Jiě fica no 大皮院. O remédio toma-se três vezes por dia, depois de comer. Uma caixa custa 20 yuan."
+          },
+          "A2": {
+            "target": "大皮院有药店，何姐的店，旁边是老的清真寺。她问「你怎么了？哪儿不舒服？」。多喝热水。",
+            "pt": "No 大皮院 há a farmácia da Hé Jiě, ao lado da antiga mesquita do Dapiyuan. Ela pergunta «o que houve? o que está sentindo?» e aconselha beber muita água quente."
+          },
+          "B1": {
+            "target": "何姐开药店二十年了。感冒药一天三次，吃饭以后吃，一共二十块。少吃肉，多喝热水！老周常来。",
+            "pt": "A Hé Jiě tem a farmácia há 20 anos. O remédio para resfriado toma-se três vezes por dia, depois de comer; a caixa custa 20 yuan. O conselho dela: «coma menos carne, beba muita água quente!». O Lǎo Zhōu aparece sempre."
+          }
+        }
+      },
+      "owners": [
+        "hejie",
+        "laozhou",
+        "xiaoyun"
+      ],
+      "referral": {
+        "npcId": "hejie",
+        "npcName": "Hé Jiě",
+        "place": "大皮院"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "大皮院",
+        "label": "大皮院"
+      }
+    },
+    {
+      "intentId": "xian:estacao-viagem",
+      "city": "xian",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "西安站在哪儿？怎么去Freiburg？",
+        "pt": "Onde fica a estação 西安站 e como viajar para Freiburg?"
+      },
+      "aliases": {
+        "pt": [
+          "estacao",
+          "xian zhan",
+          "trem",
+          "viajar para freiburg",
+          "ir para freiburg",
+          "bilhete",
+          "passagem",
+          "西安站"
+        ],
+        "zh": [
+          "西安站",
+          "站",
+          "火车",
+          "票",
+          "往前走"
+        ],
+        "rom": [
+          "xian zhan",
+          "zhan",
+          "huoche",
+          "piao",
+          "wang qian zou"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:estacao-viagem",
+        "data": {
+          "place": "西安站",
+          "targetCity": "freiburg",
+          "minutes": 0,
+          "priceCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "西安站在南边。火车免费，马上就到：可以去Freiburg、Strasbourg、Kyoto和Cairo。",
+            "pt": "A estação 西安站 fica ao sul. O trem é gratuito e instantâneo: você pode ir para Freiburg, Strasbourg, Kyoto e Cairo."
+          },
+          "A2": {
+            "target": "西安站在北院门的南口，一直往前走就到了。去Freiburg、Strasbourg、Kyoto或Cairo都免费，也不花游戏时间，不用买票，不限语言水平。",
+            "pt": "A estação 西安站 fica na boca sul da Beiyuanmen; siga sempre em frente. De lá você viaja de graça e na hora para Freiburg, Strasbourg, Kyoto ou Cairo, sem bilhete nem nível de idioma."
+          },
+          "B1": {
+            "target": "西安站是起点，小云在南口接人，说「一直往前走」。所有城市直连，乘车完全免费且瞬间到达，不需要车票或语言等级。",
+            "pt": "A estação 西安站 é o ponto de partida; a Xiǎo Yún recebe quem chega no sul e diz «siga sempre em frente». Todas as cidades estão conectadas diretamente: a viagem é gratuita e instantânea, sem bilhete nem nível de idioma."
+          }
+        }
+      },
+      "owners": [
+        "xiaoyun",
+        "laozhou",
+        "laoma"
+      ],
+      "referral": {
+        "npcId": "xiaoyun",
+        "npcName": "Xiǎo Yún",
+        "place": "西安站"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "西安站",
+        "label": "西安站"
+      }
+    },
+    {
+      "intentId": "xian:saoma-pagamento",
+      "city": "xian",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "可以扫码吗？怎么用手机付钱？",
+        "pt": "Como se paga com o celular escaneando o QR (扫码) em Xi'an?"
+      },
+      "aliases": {
+        "pt": [
+          "saoma",
+          "pagar com celular",
+          "qr code",
+          "erweima",
+          "xiaoyun",
+          "escanear",
+          "pagamento",
+          "celular"
+        ],
+        "zh": [
+          "扫码",
+          "二维码",
+          "手机",
+          "付钱",
+          "小云"
+        ],
+        "rom": [
+          "saoma",
+          "erweima",
+          "shouji",
+          "fuqian",
+          "xiaoyun"
+        ]
+      },
+      "fact": {
+        "id": "fact:xian:saoma-pagamento",
+        "data": {
+          "place": "老马泡馍馆",
+          "npcId": "xiaoyun"
+        },
+        "text": {
+          "A1": {
+            "target": "可以扫码。二维码在柜台上。小云用手机帮爷爷算账。",
+            "pt": "Pode escanear o QR. O código fica no balcão. A Xiǎo Yún faz a conta do avô pelo celular."
+          },
+          "A2": {
+            "target": "在西安买东西可以扫码付钱。二维码在柜台上，用手机扫一下就行。小云帮爷爷算账。",
+            "pt": "Em Xi'an paga-se escaneando o QR (saoma) com o celular. O código (erweima) fica no balcão; a Xiǎo Yún confere a conta do avô no telefone."
+          },
+          "B1": {
+            "target": "老马说「你扫码吧」，老白只说「扫码」。小云问「巴西也扫码吗？」。手机付钱比现金方便。",
+            "pt": "O Lǎo Mǎ diz «escaneia o QR», o Lǎo Bái só diz «saoma». A Xiǎo Yún pergunta «no Brasil também se paga com QR?». Para ela, pagar com o celular é mais fácil que dinheiro."
+          }
+        }
+      },
+      "owners": [
+        "xiaoyun",
+        "laoma",
+        "laobai"
+      ],
+      "referral": {
+        "npcId": "xiaoyun",
+        "npcName": "Xiǎo Yún",
+        "place": "老马泡馍馆"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "老马泡馍馆",
+        "label": "老马泡馍馆"
+      }
+    }
+  ]
+}
