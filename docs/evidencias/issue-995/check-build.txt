@@ -1,0 +1,41 @@
+$ npm run check && npm run build
+Trechos da saída observada da execução final (código de saída 0).
+
+ Test Files  315 passed (315)
+      Tests  5598 passed | 1 expected fail | 1 skipped (5600)
+   Start at  19:14:16
+   Duration  730.28s (tests 83%, import 15%, transform 1%)
+
+matriz do currículo em dia
+lista-alvo de A1: em dia
+lista-alvo de A2: em dia
+Encomendas validadas: 2 · variantes: 4
+Descobertas validadas: 2 · variantes: 6
+Tarefas comunicativas validadas: 2 (2 cidade(s); variação: 0, pós-problema: 0)
+
+=== VALIDAÇÃO DE ENTREGA: PASS ===
+Cidades validadas: 6 · Quests: 39 · Desafios: 41
+  [PASS] cairo (arz) — densidade: 10 NPCs úteis (meta 12–16), 0 figurantes (meta 2–3), 19 locais nomeados / 15 placas (meta 6–8) · áudio: 0/744 MP3 (0%), 38708 chars pendentes
+Custos / fronteira: 0 referências a APIs pagas em src/ (633 arquivos)
+Modelos arquitetônicos: 79/79 GLBs verificados com SHA256 em CREDITOS.md
+Constituição: 45 links relativos verificados (0 quebrados)
+
+Calibração 3D • metros, segundos e frações da tela • 30 Hz
+Reta no teclado • 10.005 m em 6.90 s • porta/adulto 1.22× em altura
+1280×720 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+390×844 • circuito 24.79 m em 17.10 s • deslocamento do pé apoiado 0.029 m
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+
+> build
+manifesto de vozes: 8209 clipes de 6 cidades → public/voz/manifest.json
+assets mobile: 160 ativos (128 geradas, 0 em cache, 0 removidas, encoder=convert, 14027 ms) · desktop 156.64 MB → mobile 59.02 MB (-62.3%)
+vite v8.4.1 building client environment for production...
+✓ 412 modules transformed.
+✓ built in 1.51s
+vite v8.4.1 building ssr environment for production...
+✓ 575 modules transformed.
+✓ built in 429ms
+
+Avisos não bloqueantes do build: chunks >900 kB, import dinâmico inefetivo de src/render/modelo.ts e __dirname em server/vite.config.ts para futuro configLoader native. Sem mudanças de motor/comum.
+Sem navegador, FPS ou publicação.
