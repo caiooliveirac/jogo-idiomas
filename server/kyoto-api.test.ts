@@ -42,6 +42,21 @@ describe('Kyoto (japonês) pela API — #476: Fumiko, Kazuo-san e Kōsei', () =>
     const ids = c.corpo.caderno.itens.map((i: { id: string }) => i.id)
     expect(ids).toEqual(expect.arrayContaining(['ja.lex.さかな', 'ja.lex.トイレ', 'ja.lex.そうじ']))
   })
+  it('#791: Tanaka confirma venda pela API (dango 200) em kana e romaji; pergunta e saldo insuficiente recusam', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const [id, txt] of [['t-791-01', 'だんごをください'], ['t-791-02', 'dango o kudasai']] as const) {
+      const r = await ap('POST', '/conversa/turno', turno(id, txt, 'tanaka'))
+      expect(r.status, txt).toBe(200)
+      expect(r.corpo.resultado.venda, txt).toEqual({ item: 'dango', preco: 200, pt: 'dango' })
+    }
+    const q = await ap('POST', '/conversa/turno', turno('t-791-03', 'だんごはなんですか？', 'tanaka'))
+    expect(q.status).toBe(200)
+    expect(q.corpo.resultado.venda).toBeNull()
+    const pobre = await ap('POST', '/conversa/turno', { ...turno('t-791-04', 'だんごをください', 'tanaka'), dinheiro: 100 })
+    expect(pobre.status).toBe(200)
+    expect(pobre.corpo.resultado.venda).toBeNull()
+  })
   it('#492: a grafia em kanji das lições (魚, 机, 朝ごはん) gera evidência pela API e entra no caderno', async () => {
     const ap = (await subir())()
     await ap('POST', '/conta', {})

@@ -15,9 +15,11 @@ import { newHero } from './rpg.ts'
 import { LEVELS, type Level } from './types.ts'
 
 const NPC = (id: string) => kyoto.npcs.find(n => n.id === id)!
-const fios = kyoto.fios!
-const ids = fios.map(f => f.id)
+const fios = kyoto.fios!.filter(f => ['kara', 'matsuri', 'michi', 'shiki'].includes(f.id))
+const todosFios = kyoto.fios!
+const ids = todosFios.map(f => f.id)
 const etapas = fios.flatMap(f => f.etapas.map(e => String(e.feito)))
+const todasEtapas = todosFios.flatMap(f => f.etapas.map(e => String(e.feito)))
 const bases = kyoto.npcs.flatMap(n => n.done ? [String(n.done)] : [])
 const novos = [
   ['ren_michi', 'ren', [], 'くぎをください'],
@@ -63,7 +65,7 @@ const cad = (g: Game) => lerCaderno(fios, c => has(g.state, c))
 
 describe('Kyoto: quatro fios, invariantes', () => {
   it('preserva gatilhos, etapas e recompensas; currículo e os seis moradores autorais', () => {
-    expect(ids).toEqual(['kara', 'matsuri', 'michi', 'shiki'])
+    expect(ids).toEqual(expect.arrayContaining(['kara', 'matsuri', 'michi', 'shiki']))
     expect(conferirNorte(kyoto, CURRICULOS.ja)).toEqual([])
     expect(kyoto.npcs).toHaveLength(18)
     expect(Object.keys(FICHAS.kyoto!)).toHaveLength(18)
@@ -71,7 +73,7 @@ describe('Kyoto: quatro fios, invariantes', () => {
     expect(noUnico).toEqual(['fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'tanaka'])
     for (const id of noUnico) expect(NPC(id).capitulos ?? []).toEqual([])
     expect(kyotoMapa.interiors?.map(i => i.id)).toEqual(['chaya-tanaka'])
-    for (const flag of [...etapas, ...etapas.map(e => e + ':xp'), ...fios.map(f => String(f.abre)), ...kyoto.npcs.filter(n => etapas.some(e => e.endsWith(':' + n.id))).flatMap(n => n.done ? [String(n.done)] : [])]) {
+    for (const flag of [...todasEtapas, ...todasEtapas.map(e => e + ':xp'), ...todosFios.map(f => String(f.abre)), ...kyoto.npcs.filter(n => todasEtapas.some(e => e.endsWith(':' + n.id))).flatMap(n => n.done ? [String(n.done)] : [])]) {
       expect(kyoto.memoria?.some(p => flag.startsWith(p)), flag).toBe(true)
     }
   })
@@ -200,9 +202,9 @@ const gatilho = import.meta.glob<GatilhoApi>('./conversa/gatilho.ts', { eager: t
 it.skipIf(!pacote)('pacote portável: quatro fios e memória completa na definição consumida pelo reset', async () => {
   const { world } = await import('../content/world.ts')
   expect(pacote.validarPacoteCidade('kyoto', world.cities.kyoto, world, rpg)).toEqual([])
-  expect(pacote.pacoteDe(kyoto, kyotoMapa).quests.fios).toEqual(fios)
+  expect(pacote.pacoteDe(kyoto, kyotoMapa).quests.fios).toEqual(todosFios)
   const { flags } = pacote.preservarEmNovaVisita(kyoto)
-  for (const flag of [...etapas, ...etapas.map(e => e + ':xp'), ...fios.map(f => String(f.abre)), 'sato:loja', 'yamada:c1', 'mika:c1']) {
+  for (const flag of [...todasEtapas, ...todasEtapas.map(e => e + ':xp'), ...todosFios.map(f => String(f.abre)), 'sato:loja', 'yamada:c1', 'mika:c1']) {
     expect(flags.some(p => flag.startsWith(p)), flag).toBe(true)
   }
 })

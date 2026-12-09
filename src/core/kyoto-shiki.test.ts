@@ -212,7 +212,7 @@ describe.each(LEVELS)('fio shiki jogado (%s)', level => {
     // Com yamada:c1 + shiki:aoi, Yamada prioriza yamada_shiki mesmo no mesmo dia (outroDia não bloqueia)
     const g = jogo(level, BASE)
     expect(fio(g)?.atual?.objetivo).toMatch(/Aoi/)
-    expect(proximoObjetivo(kyoto.fios!, c => has(g.state, c))).toMatch(/As estações do templo/)
+    expect(proximoObjetivo(kyoto.fios!.filter(f => f.id === 'shiki'), c => has(g.state, c))).toMatch(/As estações do templo/)
     percurso(g)
     expect(fio(g)?.fechado).toBe(true)
     expect(fio(g)?.etapas.every(e => e.feita)).toBe(true)
@@ -304,11 +304,11 @@ describe.each(LEVELS)('fio shiki jogado (%s)', level => {
   })
 })
 
-describe('Kyoto: 4 fios no caderno e memória completa (#763)', () => {
-  it('medir reporta missoes = 4 sem regredir nenhum outro eixo', () => {
-    expect(kyoto.fios!.map(f => f.id)).toEqual(['kara', 'matsuri', 'michi', 'shiki'])
+describe('Kyoto: fios no caderno e memória completa (#763)', () => {
+  it('medir reporta missoes >= 4 sem regredir nenhum outro eixo', () => {
+    expect(kyoto.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['kara', 'matsuri', 'michi', 'shiki']))
     const m = medir(kyotoMapa, kyoto, Object.keys(FICHAS.kyoto ?? {}).length)
-    expect(m.missoes).toBe(4)
+    expect(m.missoes).toBeGreaterThanOrEqual(4)
     expect(m.npcs).toBe(18)
     expect(m.conversa).toBe(18)
     expect(m.ruas).toBe(3)

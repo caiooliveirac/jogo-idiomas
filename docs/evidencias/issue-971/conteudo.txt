@@ -1,0 +1,8 @@
+npcs (18): aoi, daiki, fumiko, haruto, kazuo, kenji, kosei, mei, mika, naoko, ren, sakura, sato, sora, sota, tanaka, yamada, yuki
+intents (19): kyoto:chaya-tanaka, kyoto:oficina-haruto, kyoto:templo-kosei, kyoto:machiya-kazuo, kyoto:estacao-viagem, kyoto:ajuda-costumes, kyoto:fumiko-cafe, kyoto:cafe-sakura, kyoto:familia-yuki, kyoto:barraca-daiki, kyoto:ferramentas-ren, kyoto:hobbies-aoi, kyoto:festival-sora, kyoto:trens-sota, kyoto:placas-naoko, kyoto:loja-sato, kyoto:konbini-kenji, kyoto:templo-yamada, kyoto:viagens-mika
+kyoto:templo-kosei owners=['kosei', 'mei', 'fumiko', 'sora', 'yamada'] data={'place': 'お寺', 'npcId': 'kosei'}
+kyoto:estacao-viagem owners=['haruto', 'kazuo', 'tanaka', 'sota', 'mika'] data={'place': '京都駅', 'targetCity': 'freiburg', 'minutes': 0, 'priceCents': 0}
+kyoto:ajuda-costumes owners=['tanaka', 'fumiko', 'kosei', 'haruto', 'mei', 'kazuo', 'sakura', 'aoi', 'naoko', 'kenji'] data={'repeat': 'もういちど、おねがいします。', 'slow': 'ゆっくり、おねがいします。', 'bye': 'さようなら！', 'byePt': 'Tchau!'}
+kyoto:konbini-kenji owners=['kenji'] data={'place': 'rua do templo', 'npcId': 'kenji', 'obentoCents': 500, 'mizuCents': 100, 'dangoCents': 200, 'dangoMeioCents': 100, 'totalCents': 600}
+kyoto:templo-yamada owners=['yamada'] data={'place': 'お寺', 'npcId': 'yamada', 'otonaCents': 100, 'kodomoCents': 0}
+kyoto:viagens-mika owners=['mika'] data={'place': 'お寺', 'npcId': 'mika'}

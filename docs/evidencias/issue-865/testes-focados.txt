@@ -1,0 +1,33 @@
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/conhecimento-revisao.test.ts (8 tests) 7748ms
+   ✓ revisão adversarial #648: sondagem multilíngue e não-invenção nas 5 cidades (3)
+     ✓ resolve perguntas de borda (acentos, caixa, mistura PT+alvo, kanji/katakana/romaji, pinyin com tom, árabe com harakat) 319ms
+     ✓ rejeita falsos positivos curtos, palavras soltas genéricas e perguntas absurdas em todas as 5 cidades 562ms
+     ✓ zero contradição entre Guia e todo NPC dono da intenção nos 3 níveis das 5 cidades 5588ms
+   ✓ revisão adversarial #648: fronteira estrita Guia × NPC e texto limpo da interface (2)
+     ✓ toda pergunta de interface funciona no Guia nas 5 cidades (lang=pt, com destaque) e é recusada por todo NPC 1202ms
+ ✓ src/core/conhecimento-cidades.test.ts (7 tests) 2362ms
+   ✓ base canônica das 5 cidades (#617) (7)
+     ✓ consultas reais em escrita nativa, romanização e português resolvem a intenção certa 925ms
+     ✓ perguntas absurdas não inventam fato em nenhum idioma (matched: false, 3 sugestões) 319ms
+     ✓ o Guia responde o FAQ de interface em qualquer cidade; o morador recusa sem inventar 1050ms
+ ✓ src/core/conhecimento.test.ts (9 tests) 2022ms
+   ✓ integridade da base canônica (src/content/data/conhecimento/<cidade>.json) (3)
+     ✓ toda pergunta sugerida casa deterministicamente com a própria intenção canônica 1635ms
+ ✓ src/core/cairo-conhecimento.test.ts (11 tests) 1101ms
+   ✓ Guia do Cairo: consultas reais em árabe egípcio, romanização e português (4)
+     ✓ as 3 intenções novas casam nos 3 idiomas 453ms
+   ✓ Guia do Cairo: não-invenção e recusa de interface para Zeinab, Hoda e Omar (2)
+     ✓ perguntas absurdas não inventam fato (matched: false, 3 sugestões) 311ms
+ ✓ src/core/conhecimento-partes.test.ts (2 tests) 35ms
+
+ Test Files  5 passed (5)
+      Tests  37 passed (37)
+   Start at  01:29:49
+   Duration  18.39s (tests 83%, import 14%, transform 3%)
+
+    Isolate  5 workers spawned · ~234ms startup each (spawn + environment, per file)
+             at least ~937ms faster with isolate: false — reuses workers across files instead of one per file
+

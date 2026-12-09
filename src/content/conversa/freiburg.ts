@@ -1127,10 +1127,10 @@ export const UNIDADES_DE: Unidade[] = [
     oportunidades: ['a Frau Hug fala de Sie; o Nico fala de du desde o começo', 'perguntar "Haben Sie…?" no balcão e "Hast du…?" na bicicleta'],
     retorno: ['depois de muitas visitas, a Frau Hug propõe "Sagen wir doch du?"'],
     fontes: [jogo('Freiburg · pronúncia e registro'), a1('Kapitel 2 (Freunde, Kollegen und ich)')] },
-  { id: 'de-a1-04', lang: 'de', nivel: 'A1', ordem: 4, npc: 'hug', titulo: 'Eine Brezel, bitte!', objetivo: 'pedir pão na padaria e entender o preço',
-    can: ['de.can.fazer-compras-de-alimentos'], requer: ['de.can.cumprimentar'], alvos: ['de.can.fazer-compras-de-alimentos', 'de.lex.Brezel', 'de.gram.artigo-indefinido-e-negacao'],
-    oportunidades: ['o balcão da Frau Hug (o motor só entrega a Brezel se o pedido vier na fala)', 'levar um Nusszopf para alguém'],
-    retorno: ['o Nico pergunta se a Brezel da Frau Hug estava boa', 'a Frau Sommer quer saber o preço do pão hoje'],
+  { id: 'de-a1-04', lang: 'de', nivel: 'A1', ordem: 4, npc: 'hug', titulo: 'Eine Brezel, bitte!', objetivo: 'pedir pão na padaria, entender o preço e conferir o troco',
+    can: ['de.can.fazer-compras-de-alimentos', 'de.can.pagar-e-pedir-a-conta'], requer: ['de.can.cumprimentar'], alvos: ['de.can.fazer-compras-de-alimentos', 'de.can.pagar-e-pedir-a-conta', 'de.lex.Brezel', 'de.lex.Nusszopf', 'de.gram.artigo-indefinido-e-negacao'],
+    oportunidades: ['o balcão da Frau Hug (o motor só entrega a Brezel se o pedido vier na fala)', 'buscar 2 Brezeln e 1 Nusszopf para a Frau Sommer com 5,00 € e conferir o troco de 0,60 €', 'ensaiar as três rotas do pedido com o Nico na bicicleta de café'],
+    retorno: ['o Nico pergunta quanto custa o pão da Frau Hug hoje', 'a Frau Yilmaz erra a conta na banca de frutas da feira', 'a Frau Sommer confere o troco na oficina e comenta o preço do pão'],
     fontes: [a1('Kapitel 4 (Guten Appetit!)'), a1('Kapitel 3 (In Hamburg)')] },
   { id: 'de-a1-05', lang: 'de', nivel: 'A1', ordem: 5, npc: 'nico', titulo: 'Einen Kaffee, bitte', objetivo: 'pedir uma bebida, com leite ou sem, e pagar',
     can: ['de.can.pedir-comida-e-bebida', 'de.can.pagar-e-pedir-a-conta'], requer: ['de.can.fazer-compras-de-alimentos'], alvos: ['de.can.pedir-comida-e-bebida', 'de.gram.acusativo-basico', 'de.lex.Kaffee'],
@@ -1196,3 +1196,6 @@ export const UNIDADES_DE: Unidade[] = [
 ]
 
 export const PERCURSO_DE: Percurso = { lang: 'de', unidades: UNIDADES_DE }
+
+// A 4ª unidade (de-a1-04, balcão da Frau Hug) dispara a tarefa da padaria com troco. A ordem do percurso não muda.
+Object.assign(UNIDADES_DE.find(u => u.id === 'de-a1-04')!, { tarefaId: 'freiburg-padaria-troco-a1' })

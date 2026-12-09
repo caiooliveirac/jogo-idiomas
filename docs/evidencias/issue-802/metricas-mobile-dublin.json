@@ -1,0 +1,556 @@
+{
+  "missao": 802,
+  "issue": 806,
+  "parte": "t2",
+  "data": "2026-12-08",
+  "tetoTriangulosPorMarco": 10000,
+  "tetoTexturaMobilePx": 1024,
+  "statusArtistico": "bloqueado-pendente-glbs-t1",
+  "dependenciaT1": {
+    "issueT1": 805,
+    "dossieVisualEsperado": "docs/evidencias/issue-802/dossie-visual-dublin.md",
+    "dossieVisualPresente": false,
+    "glbsArquitetonicosDublinEmDisco": [],
+    "marcosGlbIntegrados": 0,
+    "marcosTotalAprovados": 8,
+    "observacao": "t1 (#805) executou em paralelo nesta rodada e ainda não estava mesclada em mission/802; nenhum campo `modelo` fantasma foi declarado em dublinMapa ou ESTACAO_VISUAL_DUBLIN."
+  },
+  "mapa": {
+    "larguraM": 120,
+    "profundidadeM": 125,
+    "areaM2": 15000,
+    "caixas": 26,
+    "canaisLiffey": 3,
+    "pontesTransitaveis": 2,
+    "ruasNomeadas": 5,
+    "interiores": 3,
+    "ancorasNpc": 14,
+    "figurantesMultidao": 3,
+    "casasComunsGeorgianas": 5,
+    "kitCasasDeclarado": []
+  },
+  "marcos": [
+    {
+      "id": "hapenny-bridge",
+      "nome": "Ha'penny Bridge",
+      "eixo": "Centro · Rio Liffey",
+      "origem": "box",
+      "ancora": "hapennyBridge",
+      "coordenadas": {
+        "x": 0,
+        "z": 0
+      },
+      "pegada": {
+        "w": 6,
+        "d": 13
+      },
+      "frente": "travessia-ns",
+      "modeloEsperado": "dublin-hapenny-bridge",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 3062,
+        "drawCalls": 15,
+        "lod": true,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    },
+    {
+      "id": "trinity-college",
+      "nome": "Trinity College · Campanile",
+      "eixo": "Leste · College Green",
+      "origem": "box",
+      "ancora": "trinityCollege",
+      "coordenadas": {
+        "x": 40,
+        "z": 24
+      },
+      "pegada": {
+        "w": 16,
+        "d": 14
+      },
+      "frente": "-x",
+      "modeloEsperado": "dublin-trinity-campanile",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 1586,
+        "drawCalls": 17,
+        "lod": true,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    },
+    {
+      "id": "temple-bar",
+      "nome": "The Liffey Lantern",
+      "eixo": "Sul do Liffey · Temple Bar",
+      "origem": "box",
+      "ancora": "templeBar",
+      "coordenadas": {
+        "x": -12,
+        "z": 20
+      },
+      "pegada": {
+        "w": 12,
+        "d": 8
+      },
+      "frente": "-z",
+      "modeloEsperado": "dublin-temple-bar",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 2678,
+        "drawCalls": 15,
+        "lod": true,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    },
+    {
+      "id": "christ-church",
+      "nome": "Christ Church Cathedral",
+      "eixo": "Oeste · Dublin Medieval",
+      "origem": "box",
+      "ancora": "christChurch",
+      "coordenadas": {
+        "x": -42,
+        "z": 45
+      },
+      "pegada": {
+        "w": 18,
+        "d": 11
+      },
+      "frente": "+x",
+      "modeloEsperado": "dublin-christ-church",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 660,
+        "drawCalls": 9,
+        "lod": true,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    },
+    {
+      "id": "dublin-castle",
+      "nome": "Dublin Castle · Record Tower",
+      "eixo": "Oeste · Dublin Medieval",
+      "origem": "box",
+      "ancora": "dublinCastle",
+      "coordenadas": {
+        "x": -42,
+        "z": 22
+      },
+      "pegada": {
+        "w": 9,
+        "d": 9
+      },
+      "frente": "+x",
+      "modeloEsperado": "dublin-record-tower",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 604,
+        "drawCalls": 7,
+        "lod": true,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    },
+    {
+      "id": "connolly-station",
+      "nome": "Connolly Station",
+      "eixo": "Norte · Amiens Street",
+      "origem": "estacao",
+      "ancora": "connollyStation",
+      "coordenadas": {
+        "x": 32,
+        "z": -48
+      },
+      "pegada": {
+        "w": 9.2,
+        "d": 5
+      },
+      "frente": "+z",
+      "modeloEsperado": "dublin-estacao",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 2038,
+        "drawCalls": 49,
+        "lod": false,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    },
+    {
+      "id": "guinness-storehouse",
+      "nome": "Guinness Storehouse",
+      "eixo": "Sudoeste · The Liberties",
+      "origem": "box",
+      "ancora": "guinnessStorehouse",
+      "coordenadas": {
+        "x": -48,
+        "z": 59
+      },
+      "pegada": {
+        "w": 16,
+        "d": 9
+      },
+      "frente": "+x",
+      "modeloEsperado": "dublin-guinness-storehouse",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 1658,
+        "drawCalls": 13,
+        "lod": true,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    },
+    {
+      "id": "samuel-beckett-bridge",
+      "nome": "Samuel Beckett Bridge",
+      "eixo": "Leste · Rio Liffey / Docklands",
+      "origem": "box",
+      "ancora": "samuelBeckettBridge",
+      "coordenadas": {
+        "x": 46.5,
+        "z": 0
+      },
+      "pegada": {
+        "w": 6,
+        "d": 13
+      },
+      "frente": "travessia-ns",
+      "modeloEsperado": "dublin-samuel-beckett-bridge",
+      "modeloAtivo": null,
+      "status": "fallback-procedural-pendente-t1",
+      "fallbackProcedural": {
+        "triangulos": 1058,
+        "drawCalls": 11,
+        "lod": true,
+        "tetoTriangulos": 10000,
+        "dentroDoTeto": true
+      },
+      "glb": null
+    }
+  ],
+  "totaisProcedurais": {
+    "ruaEEstacaoTriangulos": 53254,
+    "ruaEEstacaoDrawCalls": 340,
+    "interiores": {
+      "dublin-pub-temple-bar": {
+        "triangulos": 4202,
+        "drawCalls": 81,
+        "dentroDoTeto": true
+      },
+      "dublin-arcade-antiquario": {
+        "triangulos": 3914,
+        "drawCalls": 76,
+        "dentroDoTeto": true
+      },
+      "dublin-merrion-livraria": {
+        "triangulos": 4298,
+        "drawCalls": 82,
+        "dentroDoTeto": true
+      }
+    }
+  },
+  "pipelineMobile": {
+    "comando": "npm run assets:mobile && node scripts/assets-mobile.mjs --checar",
+    "verificadoOk": true,
+    "ativosTotaisRepositorio": 147,
+    "variantesMobileGeradas": 115,
+    "totalBytesDesktopRepositorio": 145046095,
+    "totalBytesMobileRepositorio": 56454723,
+    "economiaPctRepositorio": 61.1,
+    "chaoDublin": {
+      "arquivo": "public/texturas/chao_dublin.jpg",
+      "sha256": "3a3d539b8de12ebdefc91ac844ff8b4a3ef09f547e207e593e707278fde5f592",
+      "bytesDesktop": 223664,
+      "bytesMobile": 223664,
+      "maxPxOriginal": 1024,
+      "maxPxMobile": 1024,
+      "temVarianteMobile": false
+    },
+    "glbsDublinEmUso": [
+      {
+        "nome": "anim/acoes",
+        "arquivo": "public/modelos/anim/acoes.glb",
+        "triangulos": 0,
+        "drawCalls": 0,
+        "bytesDesktop": 620540,
+        "bytesMobile": 620540,
+        "maxPxOriginal": 0,
+        "maxPxMobile": 0,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "anim/heroi",
+        "arquivo": "public/modelos/anim/heroi.glb",
+        "triangulos": 0,
+        "drawCalls": 0,
+        "bytesDesktop": 903164,
+        "bytesMobile": 903164,
+        "maxPxOriginal": 0,
+        "maxPxMobile": 0,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "anim/homem",
+        "arquivo": "public/modelos/anim/homem.glb",
+        "triangulos": 0,
+        "drawCalls": 0,
+        "bytesDesktop": 598384,
+        "bytesMobile": 598384,
+        "maxPxOriginal": 0,
+        "maxPxMobile": 0,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "anim/mulher",
+        "arquivo": "public/modelos/anim/mulher.glb",
+        "triangulos": 0,
+        "drawCalls": 0,
+        "bytesDesktop": 1187560,
+        "bytesMobile": 1187560,
+        "maxPxOriginal": 0,
+        "maxPxMobile": 0,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "anim/variacoes",
+        "arquivo": "public/modelos/anim/variacoes.glb",
+        "triangulos": 0,
+        "drawCalls": 0,
+        "bytesDesktop": 890392,
+        "bytesMobile": 890392,
+        "maxPxOriginal": 0,
+        "maxPxMobile": 0,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "base_m",
+        "arquivo": "public/modelos/base_m.glb",
+        "triangulos": 30000,
+        "drawCalls": 1,
+        "bytesDesktop": 503576,
+        "bytesMobile": 503576,
+        "maxPxOriginal": 1024,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "base_old",
+        "arquivo": "public/modelos/base_old.glb",
+        "triangulos": 30000,
+        "drawCalls": 1,
+        "bytesDesktop": 553052,
+        "bytesMobile": 553052,
+        "maxPxOriginal": 1024,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "base_young",
+        "arquivo": "public/modelos/base_young.glb",
+        "triangulos": 30000,
+        "drawCalls": 1,
+        "bytesDesktop": 596524,
+        "bytesMobile": 596524,
+        "maxPxOriginal": 1024,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "fig_estudante",
+        "arquivo": "public/modelos/fig_estudante.glb",
+        "triangulos": 49780,
+        "drawCalls": 1,
+        "bytesDesktop": 1048368,
+        "bytesMobile": 569432,
+        "maxPxOriginal": 2048,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": true
+      },
+      {
+        "nome": "fig_senhora",
+        "arquivo": "public/modelos/fig_senhora.glb",
+        "triangulos": 49782,
+        "drawCalls": 1,
+        "bytesDesktop": 1009580,
+        "bytesMobile": 563044,
+        "maxPxOriginal": 2048,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": true
+      },
+      {
+        "nome": "fig_trabalhador",
+        "arquivo": "public/modelos/fig_trabalhador.glb",
+        "triangulos": 49568,
+        "drawCalls": 1,
+        "bytesDesktop": 1033700,
+        "bytesMobile": 554880,
+        "maxPxOriginal": 2048,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": true
+      },
+      {
+        "nome": "fig_turista",
+        "arquivo": "public/modelos/fig_turista.glb",
+        "triangulos": 49272,
+        "drawCalls": 1,
+        "bytesDesktop": 1018028,
+        "bytesMobile": 564972,
+        "maxPxOriginal": 2048,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": true
+      },
+      {
+        "nome": "keller",
+        "arquivo": "public/modelos/keller.glb",
+        "triangulos": 30000,
+        "drawCalls": 1,
+        "bytesDesktop": 491112,
+        "bytesMobile": 491112,
+        "maxPxOriginal": 1024,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "meier",
+        "arquivo": "public/modelos/meier.glb",
+        "triangulos": 48546,
+        "drawCalls": 1,
+        "bytesDesktop": 1124012,
+        "bytesMobile": 575376,
+        "maxPxOriginal": 2048,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": true
+      },
+      {
+        "nome": "player_f",
+        "arquivo": "public/modelos/player_f.glb",
+        "triangulos": 60000,
+        "drawCalls": 1,
+        "bytesDesktop": 854580,
+        "bytesMobile": 854580,
+        "maxPxOriginal": 1024,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "player_m",
+        "arquivo": "public/modelos/player_m.glb",
+        "triangulos": 60000,
+        "drawCalls": 1,
+        "bytesDesktop": 799428,
+        "bytesMobile": 799428,
+        "maxPxOriginal": 1024,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": false
+      },
+      {
+        "nome": "sommer",
+        "arquivo": "public/modelos/sommer.glb",
+        "triangulos": 47862,
+        "drawCalls": 1,
+        "bytesDesktop": 1042584,
+        "bytesMobile": 559340,
+        "maxPxOriginal": 2048,
+        "maxPxMobile": 1024,
+        "temVarianteMobile": true
+      }
+    ],
+    "totalBytesGlbsDublinDesktop": 14274584,
+    "totalBytesGlbsDublinMobile": 11385356
+  },
+  "ondasPreload": {
+    "atual": {
+      "inicial": [
+        "estacao:dublin",
+        "npc:ciaran"
+      ],
+      "corredor": [],
+      "resto": [
+        "npc:siobhan",
+        "npc:aoife",
+        "npc:declan",
+        "npc:niamh",
+        "npc:padraig",
+        "npc:orla",
+        "npc:aisling",
+        "npc:maeve",
+        "npc:eoin",
+        "npc:seamus",
+        "npc:fiona",
+        "npc:ronan",
+        "npc:colin"
+      ],
+      "modelosIniciais": [
+        "anim/acoes",
+        "anim/heroi",
+        "anim/homem",
+        "anim/variacoes",
+        "base_m"
+      ]
+    },
+    "simulacaoCom8MarcosEKit": {
+      "inicial": [
+        "casario:24,-24",
+        "estacao:dublin",
+        "npc:ciaran"
+      ],
+      "corredor": [],
+      "resto": [
+        "box:dublin-hapenny-bridge:0,0",
+        "box:dublin-temple-bar:-12,20",
+        "box:dublin-trinity-campanile:40,24",
+        "box:dublin-record-tower:-42,22",
+        "box:dublin-christ-church:-42,45",
+        "box:dublin-guinness-storehouse:-48,59",
+        "box:dublin-samuel-beckett-bridge:46.5,0",
+        "casario:50,-46",
+        "casario:46,-24",
+        "casario:-18,-53",
+        "casario:-42,-34",
+        "npc:siobhan",
+        "npc:aoife",
+        "npc:declan",
+        "npc:niamh",
+        "npc:padraig",
+        "npc:orla",
+        "npc:aisling",
+        "npc:maeve",
+        "npc:eoin",
+        "npc:seamus",
+        "npc:fiona",
+        "npc:ronan",
+        "npc:colin"
+      ],
+      "modelosIniciais": [
+        "anim/acoes",
+        "anim/heroi",
+        "anim/homem",
+        "anim/variacoes",
+        "base_m",
+        "dublin-casa2",
+        "dublin-casa3",
+        "dublin-estacao"
+      ]
+    }
+  },
+  "excecoesTriangulos": []
+}

@@ -10,7 +10,7 @@ import {
 } from '../src/core/conversa/assistente.ts'
 import { ESQUEMA_RESPOSTA, contextoCurto, fichaDoMorador, regrasComuns } from '../src/core/conversa/prompt.ts'
 import { custo, lerResposta, type Precos } from '../src/core/conversa/resposta.ts'
-import type { Metricas, RespostaNpc } from '../src/core/conversa/tipos.ts'
+import type { Contexto, Metricas, RespostaNpc } from '../src/core/conversa/tipos.ts'
 import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
 
 export type ModoPensamento = 'disabled' | 'adaptive' | 'between_tools' | 'omitir'
@@ -171,23 +171,121 @@ function sanitizarErroLog(e: unknown): string {
     .slice(0, 200)
 }
 
+/** Extrai `pauta` e `fase` do contexto quando presentes (cenas-aula), para rastreamento de custo no JSONL. */
+function metaAulaDoContexto(ctx: Contexto): { pauta?: string; fase?: string | number } {
+  const pauta = ctx.aula?.pautaId
+    ?? (typeof ctx.pauta === 'string' ? ctx.pauta : ctx.pauta?.id ?? ctx.pauta?.funcao)
+  const fase = ctx.aula?.fase ?? ctx.fase
+  return {
+    ...(pauta ? { pauta } : {}),
+    ...(fase !== undefined && fase !== '' ? { fase } : {}),
+  }
+}
+
+export interface CustoCenaResumo {
+  /** Chave de agrupamento (`pauta`, ou `conversa`, ou `npc`). */
+  cena: string
+  pauta?: string
+  conversa?: string
+  npc?: string
+  turnos: number
+  custoUsd: number
+  entrada: number
+  saida: number
+  cacheLeitura: number
+  cacheEscrita: number
+  /** Fases observadas nos turnos desta cena (sem repetição, em ordem de aparição). */
+  fases: (string | number)[]
+}
+
+export interface ResultadoCustoLog {
+  totalUsd: number
+  totalTurnos: number
+  porCena: Record<string, CustoCenaResumo>
+  cenas: CustoCenaResumo[]
+}
+
+const arred8 = (n: number) => Math.round(n * 1e8) / 1e8
+
+/**
+ * Soma `custoUsd` por cena diretamente a partir das linhas JSONL do log do servidor.
+ * Agrupa pela primeira chave presente na linha: `pauta`, depois `conversa`, depois `npc`.
+ * Ignora linhas vazias, inválidas ou sem `custoUsd` numérico (ex.: linhas de voz ou erro sem cobrança).
+ */
+export function somarCustoPorCenaNoLog(linhasJsonl: readonly string[]): ResultadoCustoLog {
+  const porCena: Record<string, CustoCenaResumo> = {}
+  let totalUsd = 0
+  let totalTurnos = 0
+  for (const raw of linhasJsonl) {
+    const linha = raw.trim()
+    if (!linha) continue
+    let o: Record<string, unknown>
+    try {
+      const parsed = JSON.parse(linha)
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) continue
+      o = parsed as Record<string, unknown>
+    } catch {
+      continue
+    }
+    const usd = typeof o.custoUsd === 'number' && Number.isFinite(o.custoUsd) ? o.custoUsd : null
+    if (usd === null) continue
+    const pauta = typeof o.pauta === 'string' && o.pauta.trim() ? o.pauta.trim() : undefined
+    const conversa = typeof o.conversa === 'string' && o.conversa.trim() ? o.conversa.trim() : undefined
+    const npc = typeof o.npc === 'string' && o.npc.trim() ? o.npc.trim() : undefined
+    const chave = pauta ?? conversa ?? npc
+    if (!chave) continue
+    let acc = porCena[chave]
+    if (!acc) {
+      acc = {
+        cena: chave,
+        ...(pauta ? { pauta } : {}),
+        ...(conversa ? { conversa } : {}),
+        ...(npc ? { npc } : {}),
+        turnos: 0,
+        custoUsd: 0,
+        entrada: 0,
+        saida: 0,
+        cacheLeitura: 0,
+        cacheEscrita: 0,
+        fases: [],
+      }
+      porCena[chave] = acc
+    }
+    acc.turnos++
+    acc.custoUsd = arred8(acc.custoUsd + usd)
+    if (typeof o.entrada === 'number' && Number.isFinite(o.entrada)) acc.entrada += o.entrada
+    if (typeof o.saida === 'number' && Number.isFinite(o.saida)) acc.saida += o.saida
+    if (typeof o.cacheLeitura === 'number' && Number.isFinite(o.cacheLeitura)) acc.cacheLeitura += o.cacheLeitura
+    if (typeof o.cacheEscrita === 'number' && Number.isFinite(o.cacheEscrita)) acc.cacheEscrita += o.cacheEscrita
+    if ((typeof o.fase === 'string' && o.fase.trim()) || (typeof o.fase === 'number' && Number.isFinite(o.fase))) {
+      const faseVal = typeof o.fase === 'string' ? o.fase.trim() : o.fase
+      if (!acc.fases.includes(faseVal)) acc.fases.push(faseVal)
+    }
+    totalUsd = arred8(totalUsd + usd)
+    totalTurnos++
+  }
+  const cenas = Object.values(porCena).sort((a, b) => (b.custoUsd - a.custoUsd) || a.cena.localeCompare(b.cena))
+  return { totalUsd, totalTurnos, porCena, cenas }
+}
+
 export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): ModeloComSinal {
   const esforco = cfg.esforco ?? ESFORCO_PADRAO_CONVERSA
   return async (c, opts) => {
     const signal = c.signal ?? opts?.signal
+    const aulaMeta = metaAulaDoContexto(c.contexto)
     if (signal?.aborted) {
       c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'abortado' })
-      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'abortado', latenciaMs: 0 })
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, esforco, erro: 'abortado', latenciaMs: 0 })
       return null
     }
     if (!client) {
       c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'sem-chave' })
-      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'sem-chave' })
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, esforco, erro: 'sem-chave' })
       return null
     }
     if (!cfg.podeGastar()) {
       c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
-      cfg.registrar({ npc: c.ficha.id, esforco, erro: 'teto-diario' })
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, esforco, erro: 'teto-diario' })
       return null
     }
     const t0 = Date.now()
@@ -211,7 +309,7 @@ export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): Model
       const usd = custo(uso, cfg.precos)
       cfg.gastou(usd)
       const r = resp.stop_reason === 'refusal' ? null : lerResposta(texto)
-      cfg.registrar({ npc: c.ficha.id, modelo: resp.model, esforco, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, modelo: resp.model, esforco, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
       if (!r) {
         c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' })
         return null
@@ -222,6 +320,7 @@ export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): Model
       c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: abortado ? 'abortado' : 'erro-api' })
       cfg.registrar({
         npc: c.ficha.id,
+        ...aulaMeta,
         esforco,
         erro: abortado ? 'abortado' : sanitizarErroLog(e),
         latenciaMs: Date.now() - t0,

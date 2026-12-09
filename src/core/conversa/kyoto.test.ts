@@ -63,7 +63,7 @@ describe('Kyoto: fichas canônicas', () => {
     expect(HARUTO.encontros).toEqual([{ com: 'tanaka', hora: 15 }, { com: 'mei', hora: 9 }])
     expect(HARUTO.oferece).toBeUndefined()
     expect(TANAKA).toMatchObject({ id: 'tanaka', cadencia: 'perguntador' })
-    expect(TANAKA.oferece).toEqual([{ item: 'dango', preco: 200, pt: 'dango', exige: ['ja.can.pedir-comida', 'ja.gram.onegaishimasu-kudasai'] }])
+    expect(TANAKA.oferece).toEqual([{ item: 'dango', preco: 200, pt: 'dango', exige: ['ja.can.pedir-comida', 'ja.gram.onegaishimasu-kudasai', 'ja.can.escolher-prato', 'ja.lex.だんご'] }])
     expect(TANAKA.encontros).toEqual([{ com: 'haruto', hora: 15 }, { com: 'mei', hora: 18 }])
     expect(MEI).toMatchObject({ id: 'mei', cadencia: 'lacônico' })
     expect(MEI.objetos.map(o => o.orig)).toEqual(['ほうき', 'スケッチブック'])
@@ -349,6 +349,57 @@ describe('Kyoto: turno completo (motor + memória + evidência), sem venda', () 
     const hora = F.kosei.encontros.find(e => e.com === 'kazuo')!.hora
     expect(boatosDentroDoMundo({ nome: 'Kazuo-san', memoria: mZ, horaEncontro: hora }, base + 3 * h, 15)).toEqual([])
     expect(boatosDentroDoMundo({ nome: 'Kazuo-san', memoria: mZ, horaEncontro: hora }, base + 5 * h, 17).map(b => b.texto)).toEqual(['o jogador mora num apartamento'])
+  })
+})
+
+describe('Kyoto #791: Tanaka confirma venda citando o dango (local e API); pergunta, negação, português, falta de dinheiro e os outros recusam', () => {
+  const PEDIDOS = ['だんごをください', 'だんごください', 'だんご、おねがいします', '団子をお願いします', 'だんごにします', 'だんごをひとつください', 'だんごをください、ありがとう', 'dango o kudasai', 'dango onegai shimasu', 'dango ni shimasu'] as const
+  const vende: Modelo = async () => ({ r: resp({ acao: 'oferecer_item', item: 'dango' }), m: { modelo: 'x', latenciaMs: 1, entrada: 1, saida: 1, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' } })
+  it('modo local: as 10 formas de pedir citando o dango propõem oferecer_item (kana, kanji e romaji)', () => {
+    for (const t of PEDIDOS) {
+      expect(local('tanaka', t), t).toMatchObject({ acao: 'oferecer_item', item: 'dango' })
+    }
+  })
+  it('processarTurno local (sem API): as 10 formas vendem dango por 200', async () => {
+    for (const [i, t] of PEDIDOS.entries()) {
+      const r = await processarTurno(partidaVazia(), ped(`t-791-local-${i}`, t, { npc: 'tanaka' }), deps())
+      expect(r.venda, t).toEqual({ item: 'dango', preco: 200, pt: 'dango' })
+    }
+  })
+  it('processarTurno API (modelo propõe oferecer_item): as 10 formas vendem dango por 200', async () => {
+    for (const [i, t] of PEDIDOS.entries()) {
+      const r = await processarTurno(partidaVazia(), ped(`t-791-api-${i}`, t, { npc: 'tanaka' }), deps(vende))
+      expect(r.venda, t).toEqual({ item: 'dango', preco: 200, pt: 'dango' })
+    }
+  })
+  it('recusa no modo local: pergunta, item solto, negação e português puro não propõem venda', () => {
+    for (const t of ['だんごはなんですか？', 'だんご？', 'だんごを食べないでください', 'quero um bolinho de arroz'] as const) {
+      expect(local('tanaka', t).acao, t).not.toBe('oferecer_item')
+    }
+    // pergunta e negação ensinam o objeto, não vendem
+    expect(local('tanaka', 'だんごはなんですか？').fala[0].orig).toBe('だんごです。')
+  })
+  it('recusa no turno local: pergunta, negação e português puro devolvem venda null', async () => {
+    for (const [i, t] of ['だんごはなんですか？', 'だんご？', 'だんごを食べないでください', 'quero um bolinho de arroz'].entries()) {
+      const r = await processarTurno(partidaVazia(), ped(`t-791-neg-${i}`, t, { npc: 'tanaka' }), deps())
+      expect(r.venda, t).toBeNull()
+    }
+  })
+  it('saldo insuficiente (100) não vende no modo local nem com modelo propondo', async () => {
+    const rLocal = await processarTurno(partidaVazia(), ped('t-791-pobre-local', 'だんごをください', { npc: 'tanaka', dinheiro: 100 }), deps())
+    expect(rLocal.venda).toBeNull()
+    const rApi = await processarTurno(partidaVazia(), ped('t-791-pobre-api', 'だんごをください', { npc: 'tanaka', dinheiro: 100 }), deps(vende))
+    expect(rApi.venda).toBeNull()
+  })
+  it('os 5 que não vendem recusam no modo local e mesmo se o modelo propuser', async () => {
+    const outros = ['haruto', 'mei', 'fumiko', 'kazuo', 'kosei'] as const
+    for (const npc of outros) {
+      expect(local(npc, 'だんごをください').acao, npc).not.toBe('oferecer_item')
+      const rLocal = await processarTurno(partidaVazia(), ped(`t-791-out-${npc}-local`, 'だんごをください', { npc }), deps())
+      expect(rLocal.venda, npc).toBeNull()
+      const rApi = await processarTurno(partidaVazia(), ped(`t-791-out-${npc}-api`, 'だんごをください', { npc }), deps(vende))
+      expect(rApi.venda, npc).toBeNull()
+    }
   })
 })
 

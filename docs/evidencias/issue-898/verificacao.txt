@@ -1,0 +1,62 @@
+=== npm run metas -- xian --eixo guia --minimo 10 ===
+
+> metas
+> node scripts/metas.mjs xian --eixo guia --minimo 10
+
+Xi'an · Beiyuanmen · moradores no Guia (perfil de conhecimento): 10 / 10 ✓ bateu, pare aqui
+
+=== npm run metas -- xian ===
+
+> metas
+> node scripts/metas.mjs xian
+
+
+Xi'an · Beiyuanmen (xian): 8/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: 北院门 · Beiyuanmen, 化觉巷 · Huajuexiang, 大皮院 · Dapiyuan
+  ✓ área caminhável (m²)                              15180 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    153 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: xiaoyun, laoma, laobai, yangayi, laozhou, hejie, liushifu, aqiang, fangli, sujing
+  ✓ moradores na conversa livre                           6 / 6
+  ✓ missões (fios do caderno)                             8 / 8
+      já existe: jiaren, meitian, zhonglou, bangmang, lazi, ditu, liangpi, qingzhensi
+  ✓ moradores no Guia (perfil de conhecimento)           10 / 10
+      já existe: xiaoyun, laoma, laobai, yangayi, laozhou, hejie, liushifu, aqiang, fangli, sujing
+  · desafios pedagógicos com situação                     2 / 8
+      já existe: xian-qingzhensi, xian-liangpi
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: xian-gulou, xian-mesquita, xian-loja-paomo
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: xian-casa1, xian-casa2, xian-casa3, xian-casa4, xian-casa5, xian-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: paomo-laoma
+  → próximo: xian-kit-12 [motor, grupo xian:motor]
+  → próximo: xian-marcos-5 [motor, grupo xian:motor]
+  → próximo: xian-interiores-2 [motor, grupo xian:motor]
+  → próximo: xian-desafios-4 [mission, grupo xian:gente]
+  → próximo: xian-enfeites-3 [motor, grupo xian:motor]
+
+=== npx vitest run src/core/conhecimento.test.ts src/core/xian-conhecimento.test.ts ===
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/conhecimento.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1999[2mms[22m[39m
+   [32m✓[39m integridade da base canônica (src/content/data/conhecimento/<cidade>.json) [2m(3)[22m
+     [33m[2m✓[22m[39m toda pergunta sugerida casa deterministicamente com a própria intenção canônica[33m 1685[2mms[22m[39m
+ [32m✓[39m src/core/xian-conhecimento.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 695[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 05:19:01
+[2m   Duration [22m 4.76s[2m (tests 75%, import 12%, transform 12%)[22m
+
+
+=== npm run zonas -- --base origin/main --zona cidade:xian ===
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:xian
+
+dentro da zona cidade:xian (0 arquivos)

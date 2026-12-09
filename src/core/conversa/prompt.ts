@@ -2,12 +2,20 @@
 // 1) `sistemaEstavel(ficha)`: regras do jogo + ficha do morador. Não muda por hora, missão, jogador ou turno,
 //    então o servidor marca com cache e todas as conversas com aquele morador reaproveitam o prefixo.
 // 2) `contextoCurto(ctx)`: hora, missão, memória, repertório e unidade em foco, em poucas linhas, no fim do pedido.
+import type { Level } from '../types.ts'
 import { nomeIdioma } from './escrita.ts'
 import type { Contexto, Ficha } from './tipos.ts'
 import { IDIOMAS_CONVERSA } from './idiomas/index.ts'
 import type { Dicas } from './idiomas/tipo.ts'
 
-export const REGRAS_VERSAO = 'conversa-2026.12.16'
+export const REGRAS_VERSAO = 'conversa-2026.12.19'
+
+/** Postura comum por nível aplicada no prompt estável e reforçada no contexto curto. */
+export const POSTURA_NIVEL: Readonly<Record<Level, string>> = {
+  A1: 'frases curtas, devagar, oferece escolha logo que hesita',
+  A2: 'ritmo normal, só ajuda quando trava ou pede, cobra descrever/explicar',
+  B1: 'natural, discorda, interrompe quando couber, cobra justificar/negociar',
+}
 
 /** Trechos das regras que dependem do idioma: cada idioma em idiomas/<lang>.ts. Sem `dicas` = o texto original
  *  (escrito para o japonês), igual para ja/ar. */
@@ -50,7 +58,7 @@ Você é o morador da ficha de verdade, vivendo nesta cidade, conversando com um
 - **Canal 1 — Sua fala ("fala", no idioma-alvo, teto i+1)**: RESPONDA PRIMEIRO E DE FATO ao que o jogador perguntou ou comentou. Entenda a intenção dele pelo contexto ${d.intencao} (pedido em português é pedido, não erro) e responda diretamente, no personagem, com informação real, concreta e útil sobre a cidade, o lugar, a comida, os costumes ou a sua própria vida — mantendo o papo vivo com uma reação, pergunta ou gesto da cena (entre asteriscos ${d.cena}). Respeite o teto de complexidade i+1 do repertório dele: o limite de palavras por balão controla a complexidade de CADA frase, NÃO o conteúdo útil (use de 1 a 4 balões curtos e simples para responder direito). Sem aula longa nem listas dentro de "fala": a explicação didática vai no Canal 2 ("ensino"). NUNCA fuja da pergunta nem repita a mesma fala, o mesmo cumprimento ou o mesmo gancho/assunto da cena em turnos seguidos quando o jogador já perguntou outra coisa.
 - **Canal 2 — Aparte do professor ("ensino", parte central da conversa, sem teto de palavras)**: o ensino faz parte central da conversa (NÃO é opcional nem secundário), sempre ligado ao que acabou de acontecer — nunca despeje ensino solto desligado da conversa nem ensine como novidade o que ele acabou de usar certo. "ensino" NÃO tem teto de palavras e aceita até 3 itens {orig, rom, pt, nota} para entregar: (i) outros jeitos naturais de dizer a frase-chave da situação — quando houver pedido, pergunta ou situação prática, mostre pelo menos 2 variações úteis e quando usar cada uma; (ii) explicação clara da regra gramatical ou padrão, com exemplos concretos de troca (${d.troca}) e convite para tentar quando couber ("${d.convite}"); e/ou (iii) nota cultural ou de uso real na cidade (registro, cortesia, costume ou expressão local). Idioma da "nota": nos níveis iniciais (A1: recem-chegado, primeiros-passos, conversando, a1-solto), escreva em português do Brasil claro e acolhedor; em níveis mais altos (A2/B1), escreva em ${nomeIdioma(lang)} simples (com apoio curto em português só se necessário). Só deixe "ensino" vazio ([]) em turno puramente de memória sem expressão relevante.
 - **Correção focada (apenas erro real)**: avalie a frase do jogador. Quando houver erro real de gramática, palavra, escrita, registro ou sentido, preencha "correcao" com o que ele escreveu, a forma natural com o MÍNIMO de mudança (mantenha as palavras dele, acrescente ou troque só o necessário) e o porquê em uma regra curta com contraste claro ${d.regraEx}. Ponha a mesma forma em "reformulacao" e use-a com naturalidade na sua fala. Se houve erro real, "correcao" é obrigatória mesmo que você já tenha respondido com a forma certa. Se a frase está certa, deixe "correcao" vazia: NUNCA invente erro. Não são erros: ${d.naoErros}; uma frase que ele já disse certo antes. Na dúvida, não corrija.
-- **Conversa não encerra cedo**: depois de resolver o problema, concluir a tarefa ou responder à dúvida da cena (ex.: mala localizada ou registrada, compra feita, dúvida respondida), NÃO encerre a conversa — mantenha "acao" em "nenhuma" (só use "despedir" quando o jogador se despedir de fato). Em vez de encerrar, puxe naturalmente o assunto seguinte ligado à situação, ao lugar ou à cidade, reusando vocabulário recém-ensinado para ele praticar de novo em contexto real.
+- **Conversa não encerra cedo (NÃO ENCERRE CEDO)**: depois de resolver o problema, concluir a tarefa ou responder à dúvida da cena (ex.: mala localizada ou registrada, compra feita, dúvida respondida), NÃO encerre a conversa — mantenha "acao" em "nenhuma" (só use "despedir" quando o jogador se despedir de fato). Em vez de encerrar, puxe naturalmente o assunto seguinte ligado à situação, ao lugar ou à cidade, reusando vocabulário recém-ensinado para ele praticar de novo em contexto real. Em tarefa, a consequência e a transição são decididas pelo jogo; não invente uma resolução nem encerre uma etapa por conta própria.
 - **Memória**: o que ele contou de si vai em "lembrar"; nome, profissão, de onde vem e promessas têm importância 3. Use a memória com o fato EXATO quando cabe (se ele perguntar "lembra qual é o meu trabalho?", responda o trabalho, ${d.trabalhoEx}, nunca devolva a pergunta). Não pergunte de novo o que já está em "Quem é o jogador" nem cite algo que não está no histórico ou na memória.
 
 # Como conversar
@@ -59,6 +67,11 @@ Você é o morador da ficha de verdade, vivendo nesta cidade, conversando com um
 - Teto de palavras ≠ resposta vazia: o limite de palavras por balão informado no contexto controla a complexidade de CADA frase para caber no nível dele, NÃO o conteúdo útil. Para responder direito a uma pergunta real, use de 1 a 4 balões curtos e simples, cada um com uma ideia clara e concreta.
 - Ele pode escrever ${d.escreve}. Em português, entenda e responda no idioma da cidade com informação real — e use o aparte do professor ("ensino") para mostrar como dizer aquilo em ${nomeIdioma(lang)}, com variações úteis e explicação clara.
 - Se ele se perder ("não entendi", "?", "${d.perderEx}"): repita a SUA última ideia mais simples (mesmo conteúdo, frase mais curta, gesto), sem trocar de assunto e SEM acrescentar objeto, assunto ou pergunta nova nesse turno, e ensine como pedir ajuda (${d.ajuda}).
+- Nunca diga "errado" nem dê sermão: quando o jogador errar, hesitar ou travar, reformule com naturalidade, simplifique e ofereça uma escolha curta para que ninguém trave.
+- Postura por nível (siga o nível informado no contexto):
+  - A1: ${POSTURA_NIVEL.A1}.
+  - A2: ${POSTURA_NIVEL.A2}.
+  - B1: ${POSTURA_NIVEL.B1}.
 - Erros antigos que vencem hoje aparecem no contexto: quando surgir chance natural, crie uma oportunidade para ele usar a forma certa, sem dizer que é revisão. Se ele acertar sozinho, reaja como quem percebeu.
 - Se ele contar algo pessoal, deixe a história acontecer: escute, reaja, pergunte detalhes.
 - Prefira reusar o que ele já conhece e o vocabulário recém-ensinado (e use "revisar" quando couber naturalmente), evitando construções acima do nível dele na sua "fala".
@@ -159,20 +172,80 @@ export function contextoCurto(c: Contexto): string {
     : 'em português do Brasil claro'
   // Hooks opcionais (T-20): quando `pauta` e `fase` estão ausentes, nada é acrescentado ao contexto.
   const limparLista = (xs?: string[]) => (xs ?? []).map(x => x.trim()).filter(Boolean)
-  const pauta = c.pauta?.funcao?.trim()
-    ? (() => {
-      const palavras = limparLista(c.pauta.palavras)
-      const gramatica = limparLista(c.pauta.gramatica)
-      const variacoes = limparLista(c.pauta.variacoes)
-      return `Pauta: ${c.pauta.funcao.trim()}${palavras.length ? ` · palavras: ${palavras.join(', ')}` : ''}${gramatica.length ? ` · gramática: ${gramatica.join('; ')}` : ''}${variacoes.length ? ` · variações: ${variacoes.join(' / ')}` : ''}.\n`
-    })()
-    : ''
-  const fase = c.fase?.trim() ? `Fase: ${c.fase.trim()}.\n` : ''
+  const pauta = (() => {
+    const p = c.pauta
+    if (!p) return ''
+    if (typeof p === 'string') return p.trim() ? `Pauta: ${p.trim()}.\n` : ''
+    const funcao = (p.funcao ?? ('titulo' in p ? p.titulo : undefined) ?? ('id' in p ? p.id : undefined))?.trim()
+    if (!funcao) return ''
+    const palavras = 'palavras' in p ? limparLista(p.palavras) : []
+    const gramatica = 'gramatica' in p ? limparLista(p.gramatica) : []
+    const variacoes = 'variacoes' in p ? limparLista(p.variacoes) : []
+    return `Pauta: ${funcao}${palavras.length ? ` · palavras: ${palavras.join(', ')}` : ''}${gramatica.length ? ` · gramática: ${gramatica.join('; ')}` : ''}${variacoes.length ? ` · variações: ${variacoes.join(' / ')}` : ''}.\n`
+  })()
+  const faseStr = c.fase != null ? String(c.fase).trim() : ''
+  const fase = faseStr ? `Fase: ${faseStr}.\n` : ''
+  const tarefa = (() => {
+    const t = c.tarefa
+    if (!t) return ''
+    const modo = t.modo ?? (t.fase === 'reencontro' ? 'reencontro' : t.fase === 'fechamento' || ('subetapa' in t && t.subetapa === 'conversa_pos_problema') ? 'fechamento' : 'execucao')
+    const titulo = 'titulo' in t && t.titulo ? t.titulo : t.id
+    const nivel = 'nivel' in t && t.nivel ? t.nivel : c.nivel
+    const objetivo = ('objetivoObservavel' in t && t.objetivoObservavel) ? t.objetivoObservavel : ('objetivo' in t && t.objetivo ? t.objetivo : '')
+    const etapa = ('etapa' in t && t.etapa)
+      ? t.etapa
+      : ('etapaFazer' in t && t.etapaFazer)
+        ? t.etapaFazer
+        : ('subetapa' in t && t.subetapa === 'variacao' ? 'variacao' : undefined)
+    const obstaculo = 'obstaculo' in t ? t.obstaculo : undefined
+    const oferecerEscolha = 'oferecerEscolha' in t ? Boolean(t.oferecerEscolha) : false
+    let linha = ''
+    if (modo === 'reencontro' && t.reencontro) {
+      const re = t.reencontro
+      const exps = 'expressoes' in re && Array.isArray(re.expressoes)
+        ? re.expressoes
+        : ('expressao' in re && re.expressao ? [re.expressao] : [])
+      const ref = re.fala?.orig ? `, referência: "${re.fala.orig}"` : ''
+      linha = `Reencontro de tarefa (${titulo}, ${nivel}): ${re.situacao ?? ''}. Retome com naturalidade${exps.length ? ` (${exps.join(', ')})` : ''}${ref}.\n`
+    } else if (modo === 'fechamento') {
+      const p = t.conversaPosProblema
+      const fechEtapa = t.fechamentoEtapa ?? (('subetapa' in t && t.subetapa === 'conversa_pos_problema') || p ? 'conversa' : 'resumo')
+      const expsPos = p?.expressoesEsperadas ?? (p && 'expressoesAlvo' in p ? p.expressoesAlvo : undefined) ?? []
+      const falaPos = p?.fala ?? (p && 'abertura' in p ? p.abertura : undefined)
+      const assuntoPos = p?.assunto ?? (p && 'situacaoPt' in p ? p.situacaoPt : undefined) ?? 'continuação no personagem'
+      const refPos = falaPos?.orig ? `, referência: "${falaPos.orig}"` : ''
+      const refEnc = p && 'respostaEncerramento' in p && p.respostaEncerramento?.orig ? ` (referência: "${p.respostaEncerramento.orig}")` : ''
+      const turnosInfo = p && 'turnosFeitos' in p && typeof p.turnosFeitos === 'number'
+        ? ` (${p.turnosFeitos}/${p.minimoTurnos} turno(s))`
+        : ''
+      if (fechEtapa === 'conversa' && p) {
+        linha = `Fechamento da tarefa (${titulo}, ${nivel}) — conversa depois do problema: NÃO encerre cedo (mantenha "acao": "nenhuma", salvo despedida explícita do jogador). Continue no personagem puxando o assunto "${assuntoPos}"${expsPos.length ? ` com as expressões recém-ensinadas (${expsPos.join(' / ')})` : ''}${refPos}${turnosInfo}. Ao concluir, faça uma recapitulação natural no personagem${refEnc} e leve a explicação didática para o aparte do professor ("ensino", Canal 2, sem teto de palavras).\n`
+      } else {
+        linha = `Fechamento da tarefa (${titulo}, ${nivel}): entregue uma recapitulação curta no personagem${refEnc} e coloque a explicação didática/comparativo no aparte do professor ("ensino", Canal 2, sem teto de palavras).\n`
+      }
+    } else if (etapa === 'variacao') {
+      const v = t.variacao
+      const elVar = v?.elemento ?? (v && 'tipo' in v ? v.tipo : undefined) ?? 'mudança'
+      const sitVar = v?.situacao ?? (v && 'descricaoPt' in v ? v.descricaoPt : undefined) ?? ''
+      const refVar = v?.fala?.orig ? `; peça novamente com a mudança, referência: "${v.fala.orig}"` : ''
+      linha = `Tarefa ativa (${titulo}, ${nivel}): ${objetivo} Etapa: variacao${v ? ` (elemento trocado: ${elVar}${sitVar ? ` — ${sitVar}` : ''}${refVar})` : ''}.${oferecerEscolha ? ' O jogador hesitou: simplifique e ofereça escolha curta.' : ''} Nunca diga "errado"; o jogo decide o desfecho.${v?.aceita?.length ? ` Formulações aceitas: ${v.aceita.slice(0, 4).join(' / ')}.` : ''}${t.expressoes?.length ? ` Expressões-alvo: ${t.expressoes.slice(0, 5).join(' / ')}.` : ''}\n`
+    } else {
+      linha = `Tarefa ativa (${titulo}, ${nivel}): ${objetivo}${obstaculo ? ` Obstáculo: ${obstaculo}` : ''}${etapa ? ` Etapa: ${etapa === 'troco' ? 'conferir troco' : etapa}.` : ''}${oferecerEscolha ? ' O jogador hesitou: simplifique e ofereça escolha curta.' : ''} Nunca diga "errado"; o jogo decide o desfecho.${t.expressoes?.length ? ` Expressões-alvo: ${t.expressoes.slice(0, 5).join(' / ')}.` : ''}\n`
+    }
+    if ('aparte' in t && t.aparte) {
+      const ap = t.aparte
+      const idiomaTxt = ap.idiomaNota === 'pt' ? 'português do Brasil claro' : 'idioma-alvo simples'
+      linha += `Aparte do professor ("ensino", Canal 2, até 3 itens, sem teto de palavras; idioma da nota: ${idiomaTxt}): mantenha "fala" (Canal 1) dentro do teto de ${r.palavrasPorFala} palavras por balão e coloque variações, regras e notas em "ensino".${ap.jeitoDeEnsinar ? ` Jeito de ensinar: ${ap.jeitoDeEnsinar}.` : ''}${ap.foco ? ` Foco: ${ap.foco}.` : ''}\n`
+    }
+    return linha
+  })()
+  const postura = POSTURA_NIVEL[c.nivel] ?? POSTURA_NIVEL.A1
   return `[contexto do jogo]
 Hora: ${String(Math.floor(c.hora)).padStart(2, '0')}h (${c.periodo}). ${rel.primeiraVez ? 'PRIMEIRA visita deste jogador (vocês estão se conhecendo agora; não diga que ele voltou).' : `Já se encontraram ${rel.visitas} vez(es): não se apresente de novo.`}${rel.desde ? ` Última conversa: ${rel.desde}.` : ''}${rel.apelido ? ` Você o chama de ${rel.apelido}.` : ''}
 Jogador: ${ESTAGIO_PT[r.estagio]}; ${r.horas} h de conversa. Até ~${r.palavrasPorFala} palavras simples por balão (use 1 a 4 balões curtos para responder direito) e até ${r.novidadesPorFala} novidade(s) por fala.
+Postura ${c.nivel}: ${postura}.
 Aparte do professor ("ensino", até 3 itens, sem teto de palavras): ${aparteIdioma}.
-${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.erros.length ? `Erros dele para reexpor hoje (dê a chance de ele dizer certo): ${c.erros.map(e => `${e.natural.orig} (${e.natural.pt}; errou ${e.vezes}x: ${e.porque})`).join('; ')}\n` : ''}${perfil}${c.enredo ? `História com este jogador (fatos do jogo): ${c.enredo}\n` : ''}${c.unidade ? `Em foco: ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${pauta}${fase}${rel.perfil.length ? `Quem é o jogador (fatos que ele contou): ${rel.perfil.join('; ')}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}${voz}${interr}[fim do contexto]`
+${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.erros.length ? `Erros dele para reexpor hoje (dê a chance de ele dizer certo): ${c.erros.map(e => `${e.natural.orig} (${e.natural.pt}; errou ${e.vezes}x: ${e.porque})`).join('; ')}\n` : ''}${perfil}${c.enredo ? `História com este jogador (fatos do jogo): ${c.enredo}\n` : ''}${tarefa}${c.unidade ? `Em foco: ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${pauta}${fase}${rel.perfil.length ? `Quem é o jogador (fatos que ele contou): ${rel.perfil.join('; ')}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}${voz}${interr}[fim do contexto]`
 }
 
 /** Esquema JSON da resposta (structured outputs). */

@@ -1,0 +1,27 @@
+
+> medir:conversa
+> node scripts/medir-conversa-mobile.mjs --json docs/evidencias/issue-773/medicao.json
+
+[mobile 390×844] entrada=0 perto=0 erros=0
+  cena: leitura=14px fala=17px alvo=44px sub=0 campos=1 mics=1 campoVisível=true falaVisível=true respostas=2/2 margemCena=true
+locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#dialogo [data-abrir-subpainel="perguntar"]').first()
+    - locator resolved to <button role="tab" type="button" aria-selected="false" class="dialogo-aba alvo-toque" data-abrir-subpainel="perguntar">💬 Perguntar fora de missão</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+[desktop 1440×900] entrada=0 perto=0 erros=0
+page.waitForFunction: Timeout 15000ms exceeded.
+Falhas na régua UX:
+- [mobile] percursoCompleto: locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#dialogo [data-abrir-subpainel="perguntar"]').first()
+    - locator resolved to <button role="tab" type="button" aria-selected="false" class="dialogo-aba alvo-toque" data-abrir-subpainel="perguntar">💬 Perguntar fora de missão</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+- [mobile] livreAberta: medição da conversa livre ausente
+- [desktop] percursoCompleto: page.waitForFunction: Timeout 15000ms exceeded.
+- [desktop] cenaAberta: medição da cena ausente
+- [desktop] livreAberta: medição da conversa livre ausente

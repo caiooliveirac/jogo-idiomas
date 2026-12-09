@@ -34,14 +34,31 @@ describe("Xi'an (mandarim) pela API (#461, #519)", () => {
       expect(c.corpo.resultado.venda, npc).toBeNull()
     }
   })
-  it('só o Lǎo Mǎ vende paomo (300) pela API', async () => {
+  it('#823: só o Lǎo Mǎ vende paomo (300) pela API', async () => {
     const ap = (await subir())()
     await ap('POST', '/conta', {})
     const a = await ap('POST', '/conversa/turno', xa('t-xa-lm-1', '我要这个', 'laoma'))
     expect(a.status).toBe(200)
-    expect(a.corpo.resultado.venda).toBeNull() // sem forma de pedir-comida na entrada: o motor não confirma
-    const b = await ap('POST', '/conversa/turno', xa('t-xa-lm-2', '服务员，我要这个', 'laoma'))
+    expect(a.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
+    const b = await ap('POST', '/conversa/turno', xa('t-xa-lm-2', '我要一碗泡馍', 'laoma'))
+    expect(b.status).toBe(200)
     expect(b.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
+    const d = await ap('POST', '/conversa/turno', xa('t-xa-lm-7', '来一碗泡馍', 'laoma'))
+    expect(d.status).toBe(200)
+    expect(d.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
+    const c = await ap('POST', '/conversa/turno', xa('t-xa-lm-3', '服务员，我要这个', 'laoma'))
+    expect(c.corpo.resultado.venda).toMatchObject({ item: 'paomo', preco: 300 })
+    // Recusa legítima: negação, pergunta e saldo insuficiente devolvem venda null.
+    const neg = await ap('POST', '/conversa/turno', xa('t-xa-lm-4', '不要辣的', 'laoma'))
+    expect(neg.status).toBe(200)
+    expect(neg.corpo.resultado.venda).toBeNull()
+    const perg = await ap('POST', '/conversa/turno', xa('t-xa-lm-5', '泡馍是什么？', 'laoma'))
+    expect(perg.status).toBe(200)
+    expect(perg.corpo.resultado.resposta.fala[0].orig).toBe('这是泡馍。')
+    expect(perg.corpo.resultado.venda).toBeNull()
+    const pobre = await ap('POST', '/conversa/turno', { ...xa('t-xa-lm-6', '我要一碗泡馍', 'laoma'), dinheiro: 100 })
+    expect(pobre.status).toBe(200)
+    expect(pobre.corpo.resultado.venda).toBeNull()
   })
   it('GET /conta/caderno?lang=zh devolve 200 com evidências zh.*', async () => {
     const ap = (await subir())()

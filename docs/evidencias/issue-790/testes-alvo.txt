@@ -1,0 +1,21 @@
+# #790 — Testes-alvo do Cairo + typecheck + currículo
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/conversa/cairo-revisao-541.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 378[2mms[22m[39m
+ [32m✓[39m src/core/conversa/cairo.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 473[2mms[22m[39m
+ [32m✓[39m server/cairo-api.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 394[2mms[22m[39m
+ [32m✓[39m src/core/conversa/cairo-revisao.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m src/core/cairo-curriculo.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m92 passed[39m[22m[90m (92)[39m
+[2m   Start at [22m 19:33:49
+[2m   Duration [22m 3.79s[2m (tests 57%, import 30%, transform 12%, worker 1%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~117ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~467ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+# tsc -p . && node scripts/curriculo.mjs --checar
+matriz do currículo em dia

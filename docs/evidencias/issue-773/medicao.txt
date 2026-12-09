@@ -1,0 +1,13 @@
+
+> medir:conversa
+> node scripts/medir-conversa-mobile.mjs --json docs/evidencias/issue-773/medicao.json
+
+[mobile 390×844] entrada=0 perto=0 erros=0
+  cena: leitura=14px fala=17px alvo=44px sub=1 campos=1 mics=1 campoVisível=true falaVisível=true respostas=2/2 margemCena=true
+  livre: leitura=14px fala=18px alvo=44px sub=1 campos=1 mics=1 campoVisível=true falaVisível=true respostas=2/2 margemCena=true
+  escalas: { padrao: 17, grande: 19.04, maior: 21.25 }
+[desktop 1440×900] entrada=0 perto=0 erros=0
+  cena: leitura=14px fala=17px alvo=44px sub=1 campos=1 mics=1 campoVisível=true falaVisível=true respostas=2/2 margemCena=true
+  livre: leitura=14px fala=18px alvo=44px sub=1 campos=1 mics=1 campoVisível=true falaVisível=true respostas=2/2 margemCena=true
+  escalas: { padrao: 17, grande: 19.04, maior: 21.25 }
+OK: 50 invariantes aprovados (sem capturas de tela).

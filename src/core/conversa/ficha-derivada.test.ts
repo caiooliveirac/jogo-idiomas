@@ -12,7 +12,7 @@ import { aceitarConvite, choose, encerrarConversa, newGame, npcPos, openDialogNo
 import { resolveNpcNode } from '../storylets.ts'
 import { ehLatino } from './escrita.ts'
 import { fichaDerivada, fichasDaCidade } from './ficha-derivada.ts'
-import { conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './gatilho.ts'
+import { conversaLivreAutoral, conversaLivreDerivada, moradorParaConversaLivre, substituiCena } from './gatilho.ts'
 import { FALAS_OCUPADO, respostaLocal } from './local.ts'
 import { memoriaVazia } from './motor.ts'
 import { fichaDoMorador, regrasComuns, sistemaEstavel } from './prompt.ts'
@@ -276,6 +276,53 @@ describe('gatilho: a cena vem primeiro (`cenaPrimeiro` e derivada); a conversa l
       g.state.closedNear = null
       expect(moradorParaConversaLivre(g, id => id === n.id && !cenaPrimeiro(id)), cidade).toBeNull()
     }
+  })
+
+  it('ficha autoral com modoConvite ativo: chegar perto só emite convite 💬; passando não para; indo até ele abre (#743)', () => {
+    const g = jogo('freiburg')
+    const temAutoral = (id: string) => Boolean(FICHAS.freiburg[id])
+    const onde = npcPos(g, 'nico')
+    perto(g, 'nico')
+    g.state.flags.push('nico:c1') // 1º capítulo feito, próximo aguarda nico:weg
+
+    // sem modoConvite (robô / testes legados): mantém compatibilidade e devolve o id
+    expect(g.state.modoConvite).toBe(false)
+    expect(conversaLivreAutoral(g, temAutoral)).toEqual({ npc: 'nico', abrir: true })
+    expect(moradorParaConversaLivre(g, temAutoral)).toBe('nico')
+
+    // com modoConvite ativo: chegar perto não abre sozinho, apenas emite convite livre
+    g.state.modoConvite = true
+    expect(conversaLivreAutoral(g, temAutoral)).toEqual({ npc: 'nico', abrir: false })
+    expect(moradorParaConversaLivre(g, temAutoral)).toBeNull()
+    expect(g.state.convite).toEqual({ quem: 'nico', node: '', flags: [], livre: true })
+
+    // aceitar o convite sinaliza a interface para abrir
+    expect(aceitarConvite(g)).toBe(true)
+    expect(g.state.conviteLivreAceito).toBe('nico')
+    expect(g.state.convite).toBeNull()
+
+    // passando a caminho de outro ponto: não interrompe nem emite convite
+    g.state.conviteLivreAceito = null
+    g.state.target = { x: onde.x + 30, z: onde.z + 30 }
+    expect(conversaLivreAutoral(g, temAutoral)).toBeNull()
+    expect(moradorParaConversaLivre(g, temAutoral)).toBeNull()
+    expect(g.state.convite).toBeNull()
+
+    // indo intencionalmente até o morador (toque no morador ou foco ativo): abre direto
+    g.state.target = { ...onde }
+    expect(conversaLivreAutoral(g, temAutoral)).toEqual({ npc: 'nico', abrir: true })
+    expect(moradorParaConversaLivre(g, temAutoral)).toBe('nico')
+
+    g.state.target = null
+    g.state.activeNpcFocus = 'nico'
+    expect(conversaLivreAutoral(g, temAutoral)).toEqual({ npc: 'nico', abrir: true })
+    expect(moradorParaConversaLivre(g, temAutoral)).toBe('nico')
+
+    // convite de cena roteirizada já ativo tem prioridade e não é sobrescrito
+    g.state.activeNpcFocus = null
+    g.state.convite = { quem: 'hug', node: 'hug_oi', flags: [] }
+    expect(conversaLivreAutoral(g, temAutoral)).toBeNull()
+    expect(moradorParaConversaLivre(g, temAutoral)).toBeNull()
   })
 
   it('o convite da conversa livre usa o botão das cenas: aceito, vira sinal para a interface e não abre nó', () => {

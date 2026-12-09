@@ -1,0 +1,54 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mintegridade da base canônica (src/content/data/conhecimento/<cidade>.json)[2m > [22mcobre ao menos 12 intenções em Freiburg, 6 em Strasbourg e todos os NPCs canônicos[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mintegridade da base canônica (src/content/data/conhecimento/<cidade>.json)[2m > [22mmantém consistência entre owners, knownIntents, referrals e os 3 níveis CEFR[32m 38[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mintegridade da base canônica (src/content/data/conhecimento/<cidade>.json)[2m > [22mtoda pergunta sugerida casa deterministicamente com a própria intenção canônica[33m 1332[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mmotor determinístico de conhecimento (src/core/conhecimento.ts)[2m > [22m(a) Guia e NPC que domina o tema retornam exatamente o mesmo fato canônico (zero contradição)[32m 54[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mmotor determinístico de conhecimento (src/core/conhecimento.ts)[2m > [22m(b) NPC fora do recorte admite honestamente que não sabe e encaminha para quem sabe + gera entrada no diário[32m 26[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mmotor determinístico de conhecimento (src/core/conhecimento.ts)[2m > [22m(c) pergunta desconhecida nunca inventa fato (matched: false) e devolve 3 sugestões da cidade[32m 54[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mmotor determinístico de conhecimento (src/core/conhecimento.ts)[2m > [22m(d) normaliza acentos/caixa/pontuação/ß->ss, funciona em pt/de/fr e respeita flags de estado do mundo[32m 65[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mmotor determinístico de conhecimento (src/core/conhecimento.ts)[2m > [22msuggestedQuestions prioriza temas que o NPC domina e filtra intenções por flags[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conhecimento.test.ts[2m > [22mmotor determinístico de conhecimento (src/core/conhecimento.ts)[2m > [22msuporta condição ifFlag negada (!flag) e rejeita perguntas fora do escopo em Strasbourg[32m 21[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · perfis novos do Guia (meier, joris, mia)[2m > [22mpresença, profissão, limites, lugar, conhecidos e voz nos 3 níveis[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · perfis novos do Guia (meier, joris, mia)[2m > [22mpreserva os 7 perfis anteriores com os mesmos lugares[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Bergkäse: preço igual à cena[2m > [22m300 centavos no Guia e na cena meier_dia[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22m"Quanto custa o Bergkäse do Herr Meier?" → freiburg:queijo-meier[32m 47[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22m"Was kostet der Bergkäse bei Herr Meier?" → freiburg:queijo-meier[32m 33[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22m"Quem é o Joris e o que é a Walz?" → freiburg:joris-walz[32m 23[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22m"Wer ist Joris und was ist die Walz?" → freiburg:joris-walz[32m 22[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22m"O que é a corrida de barquinhos do Bächle e quem faz o Freitag?" → freiburg:corrida-mia[32m 36[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22m"Was ist das Bächleboot-Rennen und wer baut Freitag?" → freiburg:corrida-mia[32m 30[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22maliases de pt e de resolvem sem depender só da pergunta sugerida[32m 107[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22mpreserva intenções anteriores[32m 85[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição (3 níveis, pt+de)[2m > [22mquem sabe responde o fato canônico do Guia, em pt e de[32m 126[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · encaminhamento honesto dos 3 moradores[2m > [22mmia → meier sobre Bergkäse; meier → joris sobre a Walz; joris → hug sobre a Brezel[32m 67[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · não-invenção, recusa de interface e destaques[2m > [22mpergunta absurda → matched false, 3 sugestões de Freiburg[32m 31[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · não-invenção, recusa de interface e destaques[2m > [22mpergunta de interface ao morador: outOfUniverse true[32m 18[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · não-invenção, recusa de interface e destaques[2m > [22mos 3 destaques novos resolvem no mapa real[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · perfis novos do Guia (hoffmann, selin, vogt) — #882[2m > [22mpresença, profissão, limites, lugar, conhecidos e voz nos 3 níveis[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · perfis novos do Guia (hoffmann, selin, vogt) — #882[2m > [22mtratamento Sie/du respeitado nos 3 níveis[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · perfis novos do Guia (hoffmann, selin, vogt) — #882[2m > [22mpreserva os perfis do lote anterior e os legados[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · perfis novos do Guia (hoffmann, selin, vogt) — #882[2m > [22mowners coerentes bidirecionalmente com knownIntents (novos)[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · valores iguais às cenas (hoffmann_dia, selin_dia) — #882[2m > [22m100 centavos no Guia e na cena hoffmann_dia (kleine Brezel)[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · valores iguais às cenas (hoffmann_dia, selin_dia) — #882[2m > [22m400 centavos no Guia e na cena selin_dia (turno do café)[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22m"Quanto custa o pretzel pequeno do Herr Hoffmann?" → freiburg:brezel-hoffmann[32m 27[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22m"Was kostet die kleine Brezel bei Herr Hoffmann?" → freiburg:brezel-hoffmann[32m 25[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22m"O que tem no café da Selin e quanto custa o turno lá?" → freiburg:cafe-selin[32m 22[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22m"Was gibt es im Café von Selin und was kostet die Hilfe dort?" → freiburg:cafe-selin[32m 26[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22m"Quem é o Herr Vogt e o que ele fez?" → freiburg:herr-vogt[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22m"Wer ist Herr Vogt und was hat er gemacht?" → freiburg:herr-vogt[32m 22[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22maliases livres de pt e de resolvem sem depender só da pergunta sugerida[32m 141[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22msem regressão nas intenções anteriores[32m 93[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · Guia e askNpc sem contradição — novos (3 níveis, pt+de) — #882[2m > [22mquem sabe responde o fato canônico do Guia, em pt e de[32m 164[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · encaminhamento honesto dos 3 moradores novos — #882[2m > [22mhoffmann → selin e vogt; selin → hoffmann e vogt; vogt → hoffmann e selin; novos ↔ existentes[32m 127[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · não-invenção, recusa de interface e destaques dos novos — #882[2m > [22mpergunta absurda → matched false, 3 sugestões de Freiburg[32m 31[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · não-invenção, recusa de interface e destaques dos novos — #882[2m > [22mpergunta de interface aos 3 novos: outOfUniverse true[32m 54[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · não-invenção, recusa de interface e destaques dos novos — #882[2m > [22mnão-invenção: fato da Selin não inventa preço individual (só o turno de 4,00 €)[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/freiburg-conhecimento.test.ts[2m > [22mFreiburg · não-invenção, recusa de interface e destaques dos novos — #882[2m > [22mos 3 destaques novos resolvem no mapa real (vogt sem npcId)[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m45 passed[39m[22m[90m (45)[39m
+[2m   Start at [22m 03:33:54
+[2m   Duration [22m 4.66s[2m (tests 82%, import 10%, transform 8%)[22m
+

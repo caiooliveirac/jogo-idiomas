@@ -1,5 +1,5 @@
-// Conversa livre em Dublin (#683, #854): 14 fichas autorais (0 derivadas), `jeitoDeEnsinar` único por morador,
-// alinhamento do Ciarán à mala verde (`dublin-arco-mala.ts`), riqueza do Rónán em St Stephen’s Green,
+// Conversa livre em Dublin (#683, #854, #946): 14 fichas autorais (0 derivadas), `jeitoDeEnsinar` único por morador,
+// alinhamento do Ciarán/Maeve/Eoin à mala verde (`dublin-arco-mala.ts` e `PAUTA_MALA`), riqueza do Rónán em St Stephen’s Green,
 // motor local em inglês (sem API), venda com o preço da tabela canônica e evidência `en.*`,
 // recusa de venda em quem não vende, encontros simétricos, exemplos dois canais em `en.ts` e percurso A1 → A2 → B1.
 // Sem navegador.
@@ -10,6 +10,8 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { AISLING, AOIFE, CIARAN, COLIN, DECLAN, EOIN, FICHAS_DUBLIN, FIONA, MAEVE, PADRAIG, PERCURSO_EN, RONAN, SIOBHAN, UNIDADES_EN } from '../../content/conversa/dublin.ts'
 import { FICHAS } from '../../content/conversa/index.ts'
 import { dublin } from '../../content/dublin.ts'
+import { PAUTA_MALA } from '../../content/dublin-pauta-mala.ts'
+import { ARCO_MALA } from '../../content/dublin-arco-mala.ts'
 import { LEX_DUBLIN } from '../../content/dublin-lexico.ts'
 import { CANONICAL_KNOWLEDGE } from '../conhecimento.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
@@ -96,7 +98,6 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
     const resolvidas = fichasDaCidade(dublin, FICHAS.dublin, CANONICAL_KNOWLEDGE.npcs)
     expect(Object.keys(resolvidas).sort()).toEqual(TODOS_14)
     expect(Object.values(resolvidas).filter(f => f.derivada)).toEqual([])
-
     const cad: Record<string, number> = {}
     for (const [id, f] of Object.entries(F)) {
       expect(f).toMatchObject({ id, cidade: 'dublin', lang: 'en' })
@@ -413,8 +414,13 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
       expect(acharItens('en', ITENS, o.orig), `${id}: acharItens("${o.orig}")`).toContain(lexId)
       slugsCobertos.add(lexId)
     }
-    expect(slugsCobertos.size).toBe(LEX_DUBLIN.length)
+    const lexObjetos = LEX_DUBLIN.filter(i => !i.fontes.some(f => f.secao.startsWith('cena-aula')))
+    expect(slugsCobertos.size).toBe(lexObjetos.length)
     expect(slugsCobertos.size).toBeGreaterThanOrEqual(33)
+    for (const id of PAUTA_MALA.palavras) {
+      expect(lexIds.has(id), id).toBe(true)
+      expect(IDS.has(id), id).toBe(true)
+    }
     expect(acharItens('en', ITENS, 'A cup of tea, please.')).toEqual(expect.arrayContaining(['en.lex.tea', 'en.can.pedir-comida']))
     expect(acharItens('en', ITENS, 'Could I have an Irish stew?')).toContain('en.lex.irish-stew')
     expect(acharItens('en', ITENS, 'Where is the Book of Kells?')).toEqual(expect.arrayContaining(['en.lex.book-of-kells', 'en.can.localizar']))
@@ -475,7 +481,7 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
   })
 
   it('conteúdo puro (sem DOM e sem API paga)', () => {
-    for (const arq of ['content/conversa/dublin.ts', 'content/dublin-lexico.ts']) {
+    for (const arq of ['content/conversa/dublin.ts', 'content/dublin-lexico.ts', 'content/dublin-pauta-mala.ts']) {
       expect(validateContentPurity(arq, readFileSync(fileURLToPath(new URL(`../../${arq}`, import.meta.url)), 'utf8')), arq).toEqual([])
     }
   })
@@ -506,7 +512,7 @@ describe('Dublin: currículo (ids reais)', () => {
       for (const c of u.can) expect(u.alvos.includes(c) || u.can.length > 1, `${u.id}: ${c}`).toBe(true)
       for (const id of [...u.can, ...u.alvos]) vistos.add(id)
     }
-    expect(new Set(UNIDADES_EN.map(u => u.npc))).toEqual(new Set(ORIGINAIS_6))
+    expect(new Set(UNIDADES_EN.map(u => u.npc))).toEqual(new Set([...ORIGINAIS_6, 'eoin']))
   })
 })
 
@@ -658,5 +664,24 @@ describe('Dublin: turno completo (processarTurno) com venda e evidência en.*', 
     for (const item of ['en.lex.vegetables', 'en.lex.scales', 'en.can.pedir-comida']) {
       expect(rPadraig.evidencias.some(e => e.item === item && e.iniciativa === 'jogador'), `padraig: ${item}`).toBe(true)
     }
+  })
+})
+
+describe('Dublin: pauta autoral da mala', () => {
+  it('ancora os três beats existentes e referencia apenas itens reais do currículo', () => {
+    for (const dialogo of Object.values(ARCO_MALA)) for (const no of PAUTA_MALA.nos) expect(dialogo[no]).toBeDefined()
+    expect(PAUTA_MALA.palavras.length).toBeGreaterThanOrEqual(10)
+    expect(PAUTA_MALA.palavras.length).toBeLessThanOrEqual(15)
+    expect(new Set(PAUTA_MALA.palavras).size).toBe(PAUTA_MALA.palavras.length)
+    for (const id of [...PAUTA_MALA.palavras, ...PAUTA_MALA.gramatica]) expect(IDS.has(id), id).toBe(true)
+    for (const id of PAUTA_MALA.palavras) expect(LEX_DUBLIN.some(i => i.id === id), id).toBe(true)
+    expect(PAUTA_MALA.gramatica).toHaveLength(2)
+    expect(PAUTA_MALA.registros).toHaveLength(3)
+    expect(PAUTA_MALA.variacoes).toHaveLength(2)
+    expect(PAUTA_MALA.variacoes.every(v => v.cor !== ('green' as string) && v.horario !== ('10:15' as string))).toBe(true)
+    expect(PAUTA_MALA.itensCaderno).toHaveLength(5)
+    for (const id of PAUTA_MALA.itensCaderno) expect(PAUTA_MALA.palavras).toContain(id)
+    expect(PAUTA_MALA.lembrancaMundo).toMatchObject({ importancia: 3, privada: false })
+    expect(acharItens('en', ITENS, 'a mala verde, a tag, o recibo e o dono do trem').filter(id => id.startsWith('en.lex.'))).toEqual([])
   })
 })

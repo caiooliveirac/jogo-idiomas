@@ -1,0 +1,8 @@
+#847 Freiburg · Münsterplatz: moradores no Guia 7 → 10
+npm run metas -- freiburg -> moradores no Guia 10/15: lena, hug, mia, yilmaz, meier, joris, sommer, lenz, seidel, nico
+npm run metas -- freiburg --eixo guia --minimo 10 -> 10/10 bateu, exit 0
+npx vitest run src/core/freiburg-conhecimento.test.ts -> 16/16 passou
+npx vitest run conhecimento.test + conhecimento-cidades + conhecimento-destaques + conhecimento-partes + conhecimento-revisao + ficha-derivada + freiburg-conhecimento -> 7 arquivos, 134/134 passou
+npm run check -> exit 0 (277 arquivos, 4582 testes; repetido 3x até verde)
+npm run build -> exit 0
+npm run zonas -- --base origin/main --zona cidade:freiburg -> 3 arquivos em cidade:freiburg + 2 em motor (exceção indispensável: moradores.test.ts e metas.test.ts, 1 linha cada, motivo no RESUMO)

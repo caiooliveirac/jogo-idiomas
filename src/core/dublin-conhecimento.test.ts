@@ -1,11 +1,11 @@
-// Base canônica do Guia de Dublin (#683): src/content/dublin-conhecimento.json mesclada à base comum (como t5 fará
+// Base canônica do Guia de Dublin (#683): src/content/data/conhecimento/dublin.json mesclada à base comum (como t5 fará
 // em conhecimento.json), consultas em inglês e português nos três níveis, encaminhamento honesto gravado no diário,
 // não-invenção, recusa de interface por morador, preços iguais às fichas da conversa livre, lugares que existem no
 // mapa de Dublin e as 12 dicas CEFR de Connolly Station. Sem navegador.
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import rawDublin from '../content/dublin-conhecimento.json' with { type: 'json' }
+import rawDublin from '../content/data/conhecimento/dublin.json' with { type: 'json' }
 import { FICHAS_DUBLIN } from '../content/conversa/dublin.ts'
 import { DICAS_VIAGEM_DUBLIN } from '../content/dublin-dicas.ts'
 import {

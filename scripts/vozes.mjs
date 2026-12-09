@@ -4,12 +4,14 @@
 // public/voz/manifest.json que o jogo lê é gerado (fora do git). Detalhes: scripts/voz-manifesto.mjs.
 //   node scripts/vozes.mjs              recria a partir do conteúdo e junta
 //   node scripts/vozes.mjs --juntar     só junta as partes em manifest.json (check, build, dev, test)
+//   node scripts/vozes.mjs --tarefas   atualiza só as falas dos mentores de tarefas
 //   node scripts/vozes.mjs --separar    manifest.json → partes (depois de gerar mp3 com gerar-vozes.mjs)
 import { existsSync, readFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { world } from '../src/content/world.ts'
 import { clipId } from '../src/core/clip.ts'
+import { falasMentorTarefas } from '../src/core/conversa/tarefa-estado.ts'
 import { juntar, lerPartes, montar, separar } from './voz-manifesto.mjs'
 
 const dir = fileURLToPath(new URL('../public/voz/', import.meta.url))
@@ -42,7 +44,11 @@ const voices = old?.voices ?? {
   kind: { id: 'PREENCHER______KIND', name: '', role: 'menino' },
 }
 
+const somenteTarefas = args.includes('--tarefas')
 const seen = new Map()
+if (somenteTarefas) {
+  for (const c of old?.clips ?? []) if (!c.scene?.startsWith('tarefa:')) seen.set(c.id, c)
+}
 const add = (l, scene, city) => {
   const id = clipId(l)
   if (seen.has(id)) return
@@ -50,14 +56,17 @@ const add = (l, scene, city) => {
   seen.set(id, { ...(p ?? {}), id, file: `${id}.mp3`, voice: l.who, scene, city: city.id, lang: city.lang, de: l.de, pt: l.pt })
 }
 for (const { content: city } of Object.values(world.cities)) {
-  for (const [level, dialog] of Object.entries(city.dialog)) {
-    for (const [node, n] of Object.entries(dialog)) {
-      for (const l of n.lines) add(l, `${level} ${node}`, city)
-      for (const c of n.choices) for (const l of c.reply ?? []) add(l, `${level} ${node}`, city)
+  if (!somenteTarefas) {
+    for (const [level, dialog] of Object.entries(city.dialog)) {
+      for (const [node, n] of Object.entries(dialog)) {
+        for (const l of n.lines) add(l, `${level} ${node}`, city)
+        for (const c of n.choices) for (const l of c.reply ?? []) add(l, `${level} ${node}`, city)
+      }
+      for (const [k, l] of Object.entries(city.barks[level])) if (l) add(l, `${level} ${k}`, city)
     }
-    for (const [k, l] of Object.entries(city.barks[level])) if (l) add(l, `${level} ${k}`, city)
+    for (const l of city.aoPassar ?? []) add(l, `aoPassar ${l.npc}`, city)
   }
-  for (const l of city.aoPassar ?? []) add(l, `aoPassar ${l.npc}`, city)
+  for (const { line, scene } of falasMentorTarefas(city)) add(line, scene, city)
 }
 
 const clips = [...seen.values()]

@@ -1,0 +1,11 @@
+npm run check — exit 0 (completo: tsc + vitest + peso + curriculo + lista-alvo + validar-entrega + escala)
+npm run build — exit 0 (vite build + metas.json + server build)
+testes do conhecimento (novo + existentes): 60 passed (tail)
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m60 passed[39m[22m[90m (60)[39m
+[2m   Start at [22m 01:49:51
+[2m   Duration [22m 20.18s[2m (tests 90%, import 7%, transform 3%)[22m
+
+Kyoto · rua do templo · moradores no Guia (perfil de conhecimento): 9 / 9 ✓ bateu, pare aqui
+dentro da zona cidade:kyoto (2 arquivos)

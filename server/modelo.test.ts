@@ -14,7 +14,7 @@ import { partidaVazia, processarTurno, sanitizarDetalheLocal, type ChamadaModelo
 import {
   criarAssistenteModelo, criarControleOrcamento, criarModelo,
   ESFORCO_PADRAO_ASSISTENTE, ESFORCO_PADRAO_CONVERSA,
-  gastoNoLog, resolverEsforco, resolverTetoUsd, sistema,
+  gastoNoLog, resolverEsforco, resolverTetoUsd, sistema, somarCustoPorCenaNoLog,
   TETO_PADRAO_ASSISTENTE_USD_DIA, TETO_PADRAO_CONVERSA_USD_DIA,
   type PedidoAssistenteLlm,
 } from './modelo.ts'
@@ -55,6 +55,64 @@ describe('prompt em dois blocos estáveis', () => {
     expect(Array.isArray(p.system) && p.system.length).toBe(2)
     expect((p.output_config as unknown as { format: { schema: { required: string[] } } }).format.schema.required).toContain('resolveu')
     expect('thinking' in p).toBe(false) // Opus 5.5 não aceita desligar o raciocínio: o parâmetro é omitido
+  })
+
+  it('registra pauta e fase no log JSONL quando presentes no contexto e omite quando ausentes', async () => {
+    const linhas: Record<string, unknown>[] = []
+    const cliente = { messages: { create: async () => ({
+      model: 'claude-opus-5-5', stop_reason: 'end_turn',
+      content: [{ type: 'text', text: '{"fala":[{"orig":"Can I help?","rom":"","pt":"Posso ajudar?"}]}' }],
+      usage: { input_tokens: 120, output_tokens: 45, cache_creation_input_tokens: 0, cache_read_input_tokens: 2000 },
+    }) } } as unknown as Anthropic
+    const modelo = criarModelo({
+      modelo: 'claude-opus-5-5', raciocinio: false, pensamento: 'omitir', maxTokens: 1200, precos: PRECO_HAIKU_55,
+      registrar: l => { linhas.push(l) }, podeGastar: () => true, gastou: () => undefined,
+    }, cliente)
+
+    // Sem pauta: não acrescenta `pauta` nem `fase`
+    await modelo(chamada('nico'))
+    expect('pauta' in linhas[0]).toBe(false)
+    expect('fase' in linhas[0]).toBe(false)
+
+    // Com pauta e fase no contexto: registra ambos ao lado de `npc` e `custoUsd`
+    await modelo({
+      ...chamada('nico'),
+      contexto: { ...contexto, pauta: { id: 'dublin-mala-ciaran', funcao: 'mala perdida' }, fase: 2 },
+    })
+    expect(linhas[1]).toMatchObject({ npc: 'nico', pauta: 'dublin-mala-ciaran', fase: 2, ok: true })
+    expect(typeof linhas[1].custoUsd).toBe('number')
+  })
+
+  it('somarCustoPorCenaNoLog soma custoUsd por cena (pauta → conversa → npc) e ignora ruído do JSONL', () => {
+    const linhas = [
+      '',
+      '{invalido',
+      JSON.stringify({ t: 1, npc: 'ciaran', vozCaracteres: 42 }),
+      JSON.stringify({ t: 2, npc: 'ciaran', pauta: 'dublin-mala', fase: 1, erro: 'teto-diario' }),
+      JSON.stringify({ t: 3, npc: 'ciaran', pauta: 'dublin-mala', fase: 1, entrada: 200, saida: 80, cacheLeitura: 1000, cacheEscrita: 0, custoUsd: 0.0015 }),
+      JSON.stringify({ t: 4, npc: 'ciaran', pauta: 'dublin-mala', fase: 2, entrada: 240, saida: 110, cacheLeitura: 1200, cacheEscrita: 0, custoUsd: 0.0020 }),
+      JSON.stringify({ t: 5, npc: 'ciaran', pauta: 'dublin-mala', fase: 5, entrada: 260, saida: 140, cacheLeitura: 1500, cacheEscrita: 0, custoUsd: 0.0025 }),
+      JSON.stringify({ t: 6, npc: 'haruto', conversa: 'haruto-1', entrada: 100, saida: 50, cacheLeitura: 500, cacheEscrita: 0, custoUsd: 0.0008 }),
+      JSON.stringify({ t: 7, npc: 'hug', entrada: 90, saida: 40, cacheLeitura: 400, cacheEscrita: 0, custoUsd: 0.0004 }),
+    ]
+    const res = somarCustoPorCenaNoLog(linhas)
+    expect(res.totalTurnos).toBe(5)
+    expect(res.totalUsd).toBe(0.0072)
+    expect(res.porCena['dublin-mala']).toEqual({
+      cena: 'dublin-mala',
+      pauta: 'dublin-mala',
+      npc: 'ciaran',
+      turnos: 3,
+      custoUsd: 0.006,
+      entrada: 700,
+      saida: 330,
+      cacheLeitura: 3700,
+      cacheEscrita: 0,
+      fases: [1, 2, 5],
+    })
+    expect(res.porCena['haruto-1']).toMatchObject({ cena: 'haruto-1', conversa: 'haruto-1', npc: 'haruto', turnos: 1, custoUsd: 0.0008 })
+    expect(res.porCena.hug).toMatchObject({ cena: 'hug', npc: 'hug', turnos: 1, custoUsd: 0.0004 })
+    expect(res.cenas.map(c => c.cena)).toEqual(['dublin-mala', 'haruto-1', 'hug'])
   })
 })
 

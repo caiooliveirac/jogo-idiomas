@@ -12,7 +12,9 @@ import {
   type EventoAjuda, type FiltroAjudas, type MemoriaAjudas, type TurnoElegivel,
 } from '../src/core/conversa/memoria-ajudas.ts'
 import { juntarPartidas, normalizarPartida, processarTurno, registrarEscutaTurno } from '../src/core/conversa/turno.ts'
-import type { AjudasDoTurno, Fala, Ficha, Percurso } from '../src/core/conversa/tipos.ts'
+import { sanitizarTarefaTurno, prepararPedidoTarefa, type InstanciaTarefa } from '../src/core/conversa/tarefa-estado.ts'
+export { sanitizarTarefaTurno } from '../src/core/conversa/tarefa-estado.ts'
+import type { AjudasDoTurno, Fala, Ficha, PautaAula, Percurso } from '../src/core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../src/core/curriculo.ts'
 import { LEVELS, type Level } from '../src/core/types.ts'
 import { mergeVocab, normalizeVocabStore } from '../src/core/vocab.ts'
@@ -24,7 +26,8 @@ import { APOIO_POR_FUNCAO_AJUDA, nivelAutonomo, registrar } from '../src/core/co
 import type { CanalEvidencia, Evidencia, ModoEvidencia, OrigemEvidencia } from '../src/core/conversa/tipos.ts'
 import type { Partida } from '../src/core/conversa/turno.ts'
 import { langDe, livroVazio, ORIGENS, paginaDoHistorico, registrarNoLivro, resumoPeriodo, tentativaDe, tentativasNovas } from '../src/core/conversa/livro.ts'
-import type { AssistenteModelo, ModeloComSinal } from './modelo.ts'
+import { somarCustoPorCenaNoLog, type AssistenteModelo, type CustoCenaResumo, type ModeloComSinal, type ResultadoCustoLog } from './modelo.ts'
+export { somarCustoPorCenaNoLog, type CustoCenaResumo, type ResultadoCustoLog }
 import { AUDIO_MIMES_ACEITOS, type ServicoStt } from './stt.ts'
 import type { ResultadoTts, ServicoTts } from './tts.ts'
 import type { Voz } from './voz.ts'
@@ -36,7 +39,14 @@ import {
   type TurnoGuardadoServidor,
 } from './voz-compat.ts'
 
-export interface Mundo { fichas: Record<string, Record<string, Ficha>>; percursos: Record<string, Percurso>; itens: Record<string, readonly ItemCurriculo[]> }
+export interface Mundo {
+  fichas: Record<string, Record<string, Ficha>>
+  percursos: Record<string, Percurso>
+  itens: Record<string, readonly ItemCurriculo[]>
+  tarefas?: Record<string, readonly InstanciaTarefa[]>
+  /** Pautas de cena-aula por cidade (opcional para retrocompatibilidade com cidades sem pauta e testes existentes). */
+  pautas?: Record<string, readonly PautaAula[]>
+}
 
 export interface DepsApp {
   armazem: Armazem
@@ -80,6 +90,7 @@ export const MAX_CORPO_AUDIO = 512 * 1024
 /** Evidências cruas por idioma que o aparelho espelha (o índice vai inteiro; o detalhe ele pede por item). */
 const JANELA_DO_APARELHO = 300
 const TURNO_RE = /^[\w-]{8,64}$/
+const SLUG_AULA_RE = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,63}$/
 
 class ErroHttp extends Error {
   readonly status: number
@@ -253,6 +264,7 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurnoVoz | string {
       }
     }
   }
+  const tarefa = sanitizarTarefaTurno(o.tarefa)
   return {
     turno, ...(TURNO_RE.test(retoma) && retoma !== turno ? { retoma } : {}), cidade: texto(o.cidade, 20), npc: texto(o.npc, 20), entrada: texto(o.entrada, 300), nivel,
     hora: num(o.hora, 0, 23.99, 12), tJogo: num(o.tJogo, 0, 9e15, 0), dinheiro: num(o.dinheiro, 0, 1e7, 0),
@@ -266,6 +278,10 @@ export function lerPedido(o: Record<string, unknown>): PedidoTurnoVoz | string {
     assuntos: (Array.isArray(o.assuntos) ? o.assuntos : []).slice(0, 8).map(x => texto(x, 100)).filter(id => /^[a-z]{2,3}\.can\.[a-z0-9-]+$/.test(id)),
     ...(o.voz === true ? { voz: true } : {}),
     ...(ajudasDoTurno ? { ajudasDoTurno } : {}),
+    ...(tarefa ? { tarefa } : {}),
+    ...(typeof o.pautaId === 'string' && SLUG_AULA_RE.test(o.pautaId) ? { pautaId: o.pautaId } : {}),
+    ...(typeof o.beatAtual === 'string' && SLUG_AULA_RE.test(o.beatAtual) ? { beatAtual: o.beatAtual } : {}),
+    ...(typeof o.beatResolvido === 'boolean' ? { beatResolvido: o.beatResolvido } : {}),
   }
 }
 
@@ -1026,7 +1042,9 @@ export function criarApp(d: DepsApp) {
           if (anterior && (!anterior.validadoServidor || anterior.cidade !== ped.cidade || anterior.npc !== ped.npc)) {
             throw new ErroHttp(409, 'turno incompatível')
           }
-          const r = await processarTurno(c.partida, ped, {
+          const pedMotor = prepararPedidoTarefa(ped, d.mundo.tarefas?.[ped.cidade] ?? [])
+          const pautas = d.mundo.pautas?.[ped.cidade]
+          const r = await processarTurno(c.partida, pedMotor as Parameters<typeof processarTurno>[1], {
             fichas,
             percurso: d.mundo.percursos[lang],
             itens: d.mundo.itens[lang],
@@ -1034,6 +1052,7 @@ export function criarApp(d: DepsApp) {
             modelo: modeloComSinal,
             motivoLocal: 'provedor',
             detalheLocal: detalheLocalPadrao,
+            ...(pautas?.length ? { pautas } : {}),
           })
           if (ac.signal.aborted) throw new ErroAbortado()
           const salvo = c.partida.turnos[ped.turno] as TurnoGuardadoServidor

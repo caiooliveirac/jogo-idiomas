@@ -73,11 +73,14 @@ const latim = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
  *  Romanização casa por palavra inteira (sem isso, "o que é" vira う+え e acha 上). Escrita (kanji) só na nativa. */
 function formasDe(lang: string, it: ItemCurriculo): { nativas: string[][]; rom: string[][] } {
   // Gramática e pedaço de forma com 〜 ("〜から") pedem ≥ 3 caracteres: から, の, です soltos casariam com tudo.
-  const min = (f: string) => it.tipo === 'gram' || /[〜~…]/.test(f) ? 3 : 2
-  const nativas = (it.formas ?? []).map(f => ({ f, ps: partes(lang, f) })).filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= min(f)).map(x => x.ps)
-  // Romanização: em latim a régua é maior (kara, kore e made passam de 3 letras).
+  // Em mandarim (`zh`), 2 hanzi de item não gramatical com … ("我要…", "我叫…", "…在吗", "…坏了") já são
+  // duas palavras/morfemas inteiros; `zh.gram.*` e formas de 1 hanzi ("…块", "…里") seguem bloqueados.
+  const minNativa = (f: string) => it.tipo === 'gram' || (lang !== 'zh' && /[〜~…]/.test(f)) ? 3 : 2
+  const minRom = (f: string) => (it.tipo === 'gram' || /[〜~…]/.test(f) ? 3 : 2) + 2
+  const nativas = (it.formas ?? []).map(f => ({ f, ps: partes(lang, f) })).filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= minNativa(f)).map(x => x.ps)
+  // Romanização: em latim a régua é maior (kara, kore, made e fragmentos curtos de pinyin como "… kuài" ficam de fora).
   const rom = it.tipo === 'esc' ? [] : (it.romanizacao ?? []).map(f => ({ f, ps: f.split(/[〜~…]+/).map(latim).filter(Boolean) }))
-    .filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= min(f) + 2).map(x => x.ps)
+    .filter(({ f, ps }) => ps.length > 0 && ps.join('').replace(/ /g, '').length >= minRom(f)).map(x => x.ps)
   return { nativas, rom }
 }
 

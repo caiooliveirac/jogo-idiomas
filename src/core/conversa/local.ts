@@ -1,7 +1,20 @@
 // Conversa local: quando a API não responde (sem rede, teto de gasto, erro), o morador continua conversando
 // com falas da ficha e regras simples. Mais pobre, mas utilizável, e registra evidência do mesmo jeito.
 import type { ItemCurriculo } from '../curriculo.ts'
-import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel } from './escrita.ts'
+import { contemPalavras, ehFormaAr, ehLatino, grafiaAr, normalizar, palavrasAr, normalizarLatino, parecePortuguesBr, pinyinCompativel, temTomPinyin } from './escrita.ts'
+import {
+  avaliarTurnoTarefa,
+  falaDeItem,
+  progressoTarefasVazio,
+  reencontroAtivoParaNpc,
+  selecionarAparteTarefa,
+  temPalavraErrado,
+  type AvaliacaoTurnoTarefa,
+  type InstanciaTarefa,
+  type ProgressoTarefas,
+  type ReencontroAgendado,
+  type ReencontroTarefa,
+} from './tarefa.ts'
 import type { Adaptacao, Fala, Ficha, MemoriaNpc, RespostaNpc } from './tipos.ts'
 
 const tem = (t: string, ...xs: string[]) => xs.some(x => t.includes(x))
@@ -75,6 +88,30 @@ function base(over: Partial<RespostaNpc>): RespostaNpc {
   return { fala: [], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '', resolveu: [], ...over }
 }
 
+export interface EntradaTarefaLocal {
+  modo: 'execucao' | 'fechamento' | 'reencontro'
+  instancia: InstanciaTarefa
+  progresso?: ProgressoTarefas
+  /** True quando o jogador apenas abriu a conversa (sem fala enviada). */
+  abrir?: boolean
+  /** Gesto de apontar usado na rota mínima. */
+  apontou?: boolean
+  /** O jogador selecionou uma escolha guiada. */
+  usouEscolha?: boolean
+  /** O jogador recorreu a ajuda antes deste turno. */
+  usouAjuda?: boolean
+  /** O jogador encerrou sem notar o troco errado. */
+  semNotar?: boolean
+  /** Encerramento voluntário da conversa depois do problema no fechamento. */
+  encerrarFechamento?: boolean
+  /** Sugestões efetivamente abertas pelo jogador antes de escrever. */
+  sugestoesMostradas?: readonly Fala[]
+  /** Reencontro ativo (Fase 5), quando já resolvido. */
+  reencontro?: ReencontroAgendado | ReencontroTarefa | null
+  /** Avaliação da Fase 3/4 já computada pelo chamador (`turno.ts`), evitando recomputar. */
+  avaliacao?: AvaliacaoTurnoTarefa
+}
+
 export interface EntradaLocal {
   ficha: Ficha; memoria: MemoriaNpc; entrada: string; turno: number; sugestoes: Fala[]; itens: readonly ItemCurriculo[]
   /** Pergunta na medida do perfil do idioma (adaptacao.ts): a mesma regra do contexto do modelo. */
@@ -82,6 +119,8 @@ export interface EntradaLocal {
   adaptacao?: Adaptacao
   assuntosNpc?: readonly string[]
   unidadeAlvos?: readonly string[]
+  /** Missão-tarefa comunicativa orientada a dados (Fase 3 execução ou Fase 5 reencontro). */
+  tarefa?: EntradaTarefaLocal
 }
 
 export interface ContextoSugestoes {
@@ -97,8 +136,275 @@ export interface ContextoSugestoes {
   abrir?: boolean
 }
 
+function sugestoesTarefa(inst: InstanciaTarefa, etapa: 'pedido' | 'troco' | 'variacao' | 'pos_problema', fallback: Fala[]): Fala[] {
+  if (etapa === 'pedido') {
+    return [inst.rotas.completa.fala, inst.rotas.curta.fala, inst.rotas.minima.fala]
+  }
+  const out: Fala[] = []
+  const vistas = new Set<string>()
+  const add = (fala: Fala) => {
+    const k = normalizar(inst.lang, fala.orig)
+    if (!k || vistas.has(k)) return
+    vistas.add(k)
+    out.push({ orig: fala.orig, rom: fala.rom, pt: fala.pt })
+  }
+  if (etapa === 'variacao') {
+    for (const item of inst.variacao?.aceita ?? []) add(falaDeItem(item))
+    return (out.length ? out : fallback).slice(0, 3)
+  }
+  if (etapa === 'pos_problema') {
+    for (const item of inst.conversaPosProblema?.expressoesEsperadas ?? []) add(falaDeItem(item))
+    return (out.length ? out : fallback).slice(0, 3)
+  }
+  for (const e of inst.expressoes) if (e.papel === 'troco') add(e)
+  for (const a of inst.alternativasValidas) if (a.intencao === 'troco') add(a)
+  for (const e of inst.expressoes) if (e.papel === 'preco') add(e)
+  return (out.length ? out : fallback).slice(0, 3)
+}
+
+/** Resposta local orientada a dados para qualquer `InstanciaTarefa` (zero hardcoding de cidade ou NPC). */
+function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNpc | null {
+  const inst = t.instancia
+  const L = e.ficha.local
+  const fallbackSug = e.sugestoes.slice(0, 3)
+
+  if (t.modo === 'reencontro') {
+    const re = t.reencontro
+      ?? (t.progresso ? reencontroAtivoParaNpc(t.progresso, e.ficha.id, { tarefaId: inst.id }) : null)
+      ?? inst.reencontro.find(r => r.npc === e.ficha.id)
+      ?? null
+    if (!re) return null
+    const sugRe = sugestoesTarefa(inst, 'troco', fallbackSug)
+    const ensinoRe = selecionarAparteTarefa(inst, 'reencontro')
+    const entradaLimpa = e.entrada.trim()
+    if (t.abrir || !entradaLimpa) {
+      const saud = sorteio(e.memoria.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)
+      return base({
+        fala: saud && !temPalavraErrado(saud) ? [saud, re.fala] : [re.fala],
+        ensino: ensinoRe,
+        sentido: 'reencontro de tarefa',
+        assunto: inst.titulo,
+        sugestoes: sugRe,
+      })
+    }
+    if (/^(?:[?.]+|hmm+|uh+|eh+|não entendi|nao entendi|ajuda|socorro)$/i.test(entradaLimpa)) {
+      return base({
+        fala: [re.fala],
+        entendeu: false,
+        ensino: ensinoRe,
+        sentido: 'repetiu reencontro sem dizer errado',
+        assunto: inst.titulo,
+        sugestoes: sugRe,
+      })
+    }
+    const resposta = re.respostaLocal ?? sorteio(L.outro, e.turno)
+    return base({
+      fala: [resposta && !temPalavraErrado(resposta) ? resposta : re.fala],
+      ensino: ensinoRe,
+      sentido: 'respondeu ao reencontro',
+      assunto: inst.titulo,
+      sugestoes: sugRe,
+    })
+  }
+
+  const sugPedido = sugestoesTarefa(inst, 'pedido', fallbackSug)
+  const sugTroco = sugestoesTarefa(inst, 'troco', fallbackSug)
+  const sugVariacao = sugestoesTarefa(inst, 'variacao', fallbackSug)
+  const sugPos = sugestoesTarefa(inst, 'pos_problema', fallbackSug)
+  const estadoAtual = t.progresso?.tarefas[inst.id]
+  const emFechamentoConversa = t.modo === 'fechamento'
+    || (estadoAtual?.fase === 'fechamento' && estadoAtual?.fechamentoEtapa === 'conversa')
+
+  if (t.abrir) {
+    if (emFechamentoConversa && inst.conversaPosProblema) {
+      return base({
+        fala: [inst.conversaPosProblema.fala],
+        ensino: selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: 'conversa pós-problema no fechamento',
+        assunto: inst.conversaPosProblema.assunto,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    if ((estadoAtual?.execucao.emVariacao || estadoAtual?.execucao.etapa === 'variacao') && inst.variacao) {
+      return base({
+        fala: [inst.variacao.fala],
+        ensino: selecionarAparteTarefa(inst, 'variacao'),
+        sentido: `variação da tarefa (${inst.variacao.elemento})`,
+        assunto: inst.titulo,
+        sugestoes: sugVariacao,
+        acao: 'nenhuma',
+      })
+    }
+    if (estadoAtual?.execucao.etapa === 'troco') {
+      return base({
+        fala: [inst.falasObstaculo.entregaTrocoErrado], ensino: selecionarAparteTarefa(inst, 'troco'),
+        sentido: 'conferência do troco', assunto: inst.titulo, sugestoes: sugTroco,
+      })
+    }
+    return base({
+      fala: [inst.falasObstaculo.abertura.orig ? inst.falasObstaculo.abertura : sorteio(L.saudacao, e.turno)],
+      ensino: selecionarAparteTarefa(inst, 'pedido'),
+      sentido: 'abertura da tarefa',
+      assunto: inst.titulo,
+      sugestoes: sugPedido,
+    })
+  }
+  const av = t.avaliacao ?? avaliarTurnoTarefa(t.progresso ?? progressoTarefasVazio(), inst, {
+    entrada: e.entrada,
+    apontou: t.apontou,
+    usouEscolha: t.usouEscolha,
+    usouAjuda: t.usouAjuda,
+    aceitarTroco: t.semNotar,
+    encerrarFechamento: t.encerrarFechamento,
+    sugestoesMostradas: t.sugestoesMostradas,
+    itens: e.itens,
+  })
+  if (av.evento === 'variacao_iniciada') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'variacao'),
+      sentido: `iniciou variação (${inst.variacao?.elemento ?? 'mudança'})`,
+      assunto: inst.titulo,
+      sugestoes: sugVariacao,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'variacao_concluida') {
+    if (av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa') {
+      return base({
+        fala: inst.variacao?.respostaLocal ? [inst.variacao.respostaLocal, av.falaNpc] : [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: 'concluiu variação e iniciou conversa pós-problema',
+        assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    if (av.estado.execucao.etapa === 'troco') {
+      return base({
+        fala: [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'troco'),
+        sentido: 'concluiu variação e seguiu para conferência',
+        assunto: inst.titulo,
+        sugestoes: sugTroco,
+        acao: 'nenhuma',
+      })
+    }
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'variacao'),
+      sentido: `concluiu variação (${av.qualidade ?? 'comAjuda'})`,
+      assunto: inst.titulo,
+      sugestoes: fallbackSug,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'pos_problema_continuacao') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+      sentido: 'continuou conversa depois do problema',
+      assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+      sugestoes: sugPos,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'fechamento_concluido') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+      sentido: 'recapitulação no personagem e fechamento concluído',
+      assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+      sugestoes: fallbackSug,
+      acao: 'nenhuma',
+    })
+  }
+  if (av.evento === 'pedido_aceito') {
+    if (av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa') {
+      return base({
+        fala: [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: `pediu (${av.rotaDetectada ?? 'curta'}) e seguiu para conversa pós-problema`,
+        assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'pedido'),
+      sentido: `pediu (${av.rotaDetectada ?? 'curta'})`,
+      assunto: inst.titulo,
+      sugestoes: av.concluiu ? fallbackSug : sugTroco,
+    })
+  }
+  if (av.evento === 'preco_respondido') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: selecionarAparteTarefa(inst, av.estado.execucao.pedidoFeito ? 'troco' : 'pedido'),
+      sentido: 'perguntou o preço',
+      assunto: inst.titulo,
+      sugestoes: av.estado.execucao.pedidoFeito ? sugTroco : sugPedido,
+    })
+  }
+  if (av.evento === 'sem_notar') {
+    return base({
+      fala: [av.falaNpc], ensino: av.aparte ?? [],
+      sentido: 'aceitou o troco sem conferir', assunto: inst.titulo,
+      sugestoes: av.concluiu ? fallbackSug : sugPos,
+    })
+  }
+  if (av.evento === 'troco_corrigido') {
+    if (av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa') {
+      return base({
+        fala: av.premio?.fala ? [av.premio.fala, av.falaNpc] : [av.falaNpc],
+        ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+        sentido: `conferiu o troco (${av.qualidade ?? 'comAjuda'}) e iniciou conversa pós-problema`,
+        assunto: inst.conversaPosProblema?.assunto ?? inst.titulo,
+        sugestoes: sugPos,
+        acao: 'nenhuma',
+      })
+    }
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'troco'),
+      sentido: `conferiu o troco (${av.qualidade ?? 'comAjuda'})`,
+      assunto: inst.titulo,
+      sugestoes: fallbackSug,
+    })
+  }
+  if (av.evento === 'ja_concluida') {
+    return base({
+      fala: [av.falaNpc],
+      ensino: av.aparte ?? selecionarAparteTarefa(inst, 'fechamento'),
+      sentido: `tarefa concluída (${av.qualidade ?? 'comAjuda'})`,
+      assunto: inst.titulo,
+      sugestoes: fallbackSug,
+    })
+  }
+  const emPos = av.estado.fase === 'fechamento' && av.estado.fechamentoEtapa === 'conversa'
+  const emVar = Boolean(av.estado.execucao.emVariacao || av.estado.execucao.etapa === 'variacao')
+  const etapaAtual = emPos ? 'fechamento' : emVar ? 'variacao' : av.estado.execucao.pedidoFeito ? 'troco' : 'pedido'
+  const sugFallbackEtapa = emPos ? sugPos : emVar ? sugVariacao : av.estado.execucao.pedidoFeito ? sugTroco : sugPedido
+  const escolhas = av.escolhas.length ? av.escolhas.map(x => x.fala).slice(0, 3) : sugFallbackEtapa
+  return base({
+    fala: [av.falaNpc],
+    entendeu: false,
+    ensino: av.aparte ?? selecionarAparteTarefa(inst, etapaAtual),
+    sentido: 'hesitou; reformulou e ofereceu escolha',
+    assunto: emPos ? (inst.conversaPosProblema?.assunto ?? inst.titulo) : inst.titulo,
+    sugestoes: escolhas,
+    acao: 'nenhuma',
+  })
+}
+
 /** Resposta sem modelo. Preenche sugestões contextuais sempre que `e.sugestoes` tiver menos de 2 itens válidos. */
 export function respostaLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean } {
+  if (e.tarefa) {
+    const respTarefa = respostaLocalTarefa(e, e.tarefa)
+    if (respTarefa) return respTarefa
+  }
   const r = responderLocal(e)
   const ctx: ContextoSugestoes = {
     ficha: e.ficha,
@@ -154,7 +460,8 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
     || (arz && (palavraAr('فين', 'ليه', 'امتى', 'احكيلي', 'حكاية', 'أكتر عن') || dizAr('fein', 'feen', 'leh', 'emta', 'ihkili', 'hikayit', 'aktar an')))
     || /\b(?:onde fica|onde esta|onde estao|por que|quanto tempo|desde quando|me fale (?:mais )?sobre|me conte (?:mais )?sobre)\b/.test(normalizarLatino(crua))
   // Objeto à vista citado em latim via romanização do item `arz.lex.<lema>` (shanta, mooz, gineh…).
-  const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => contemPalavras(e.entrada, r)))
+  // #790: piso de 4 letras (como `formasDe` no motor) evita que 'šāy' → 'say' case a palavra inglesa 'say'.
+  const casaLexArz = (o: Ficha['objetos'][number]) => arz && Boolean(e.itens.find(i => i.id === `arz.lex.${o.orig}`)?.romanizacao?.some(r => normalizarLatino(r).trim().length >= 4 && contemPalavras(e.entrada, r)))
   // Objeto em escrita árabe dentro de UMA palavra (com artigo/preposição: الشنطة، بالكيلو; com sufixo: شنطتي، كراستك).
   // #552: por palavra com clíticos (ehFormaAr), não por substring: "الجامعة" não é جامع, "أهمية"/"كمية" não são مية.
   const palavrasEntrada = arz ? palavrasAr(e.entrada) : []
@@ -188,16 +495,18 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
   // #563: só curtos ("Pardon ?", "Comment ?", "Comment ça ?"): "Comment vous appelez-vous ?", "Comment ça va ?" e
   // "Pardon, où est la gare ?" são perguntas de verdade, não pedido de repetição.
   const frNaoEntendi = fr && (diz('Je ne comprends pas', 'Je comprends pas', 'Encore une fois', 'Plus lentement', 'Répétez', 'Répète', 'Répéter')
-    || ((diz('Pardon') || (diz('Comment') && !diz('Comment dit-on', 'Comment on dit', 'Comment allez'))) && t.trim().split(' ').filter(Boolean).length <= 2))
+    || /^(?:pardon(?: madame| monsieur)?|comment(?: ca)?)$/.test(t.trim()))
   const frOque = fr && diz("Qu'est-ce que c'est", "C'est quoi", 'Comment on dit', 'Comment dit-on')
   const frTchau = fr && diz('Au revoir', 'À bientôt', 'Bonne journée', 'Bonne soirée', 'Bonne nuit', 'À demain', 'À plus tard', 'À tout à l’heure', 'Adieu')
-  // #563: "Un croissant, merci" / "Je voudrais un pain, merci" é pedido com cortesia: a venda passa na frente do "merci".
-  const frPedido = fr && !perguntaNaoLexical && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
+  // #563, #680, #789, #922: pedido (latino e não latino) avaliado antes do agradecimento e do ramo de objetos,
+  // sem capturar perguntas informacionais (`!perguntaNaoLexical`), para que pedidos com cortesia
+  // ("Un croissant, merci", "我要一碗泡馍，谢谢", "عايز شاي، شكرا", "だんごをください、ありがとう")
+  // e pedidos citando o item ("我要一碗泡馍", "عايز شاي", "だんごをください") proponham a venda.
+  const pedido = f.oferece?.length && !arNaoEntendi && !perguntaNaoLexical ? pedidoLocal(f, t, crua, e.entrada, latino, e.itens) : null
   const frOi = fr && diz('Bonsoir', 'Coucou')
   // #680/#683: inglês de Dublin, estritamente isolado a `en` (não toca de/fr/ja/zh/arz).
   // "Cheers" funciona como agradecimento sem pedido ativo e como despedida com marcador de saída ("Cheers, bye", "Cheers then").
   // "Sorry?" / "Pardon?" curtos (<= 2 palavras) viram "não entendi"; "Sorry, where's…?" / "Sorry, could I get…?" seguem adiante.
-  const enPedido = en && !perguntaNaoLexical && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
   // #922: sem objeto citado, só demonstrativo aponta um objeto. "What's good to eat…?" e
   // "What are the monks famous for?" não são "What's this?". "What?" curto segue "não entendi";
   // "What is" / "What's" / "Whats" / "What are" (mesmo curtos) não caem nesse ramo.
@@ -211,14 +520,14 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
   const enObrigado = en && diz('Thank you', 'Thanks', 'Thanks a million', 'Thanks so much', 'Thanks a lot', 'Cheers', 'Cheers for that', 'Go raibh maith agat')
   const enNaoEntendi = en && (diz("I don't understand", 'I dont understand', 'I do not understand', "Don't understand", 'Dont understand', "I don't get it", 'I dont get it',
     'Again please', 'Say that again', 'One more time', 'Slower please', 'Slowly please', 'More slowly', 'Speak slower', 'Could you repeat', 'Can you repeat', 'Repeat please', 'What does that mean')
-    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOqueCurto && !enPedido && t.trim().split(' ').filter(Boolean).length <= 2))
+    || (diz('Sorry', 'Pardon', 'Excuse me', 'Again', 'Slower', 'What') && !enOqueCurto && !pedido && t.trim().split(' ').filter(Boolean).length <= 2))
   const enOi = en && (diz('Hello', 'Hi', 'Hiya', 'Hey', 'Good morning', 'Good afternoon', 'Good evening', 'How are you', "How's it going", 'Hows it going', 'How is it going', 'How are things', 'Dia duit')
     || (diz('Morning') && t.trim().split(' ').filter(Boolean).length <= 2))
 
   if (tem(crua, 'tchau', 'até logo', 'ate logo') || tem(t, ...kana('さようなら', 'またね', 'じゃあね', '再见', 'مع السلامة')) || pinyin('zaijian') || arTchau || frTchau || enTchau || diz('Tschüss', 'Tschüs', 'Auf Wiedersehen', 'Bis morgen', 'Bis später', 'Bis bald', 'Ciao', 'Ade')) {
     return base({ fala: [sorteio(L.despedida, e.turno)], sentido: 'despedida', assunto: 'despedida', acao: 'despedir', sugestoes: sug })
   }
-  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !frPedido && !enPedido && !perguntaLivreEn && !perguntaNaoLexical) {
+  if ((tem(crua, 'obrigad') || tem(t, ...kana('ありがとう', '谢谢', 'شكرا')) || pinyin('xiexie') || arObrigado || enObrigado || diz('danke', 'Dankeschön', 'vielen Dank', 'merci')) && !pedido && !perguntaLivreEn && !perguntaNaoLexical) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'agradeceu', assunto: m.assuntos[0] ?? '', sugestoes: sug })
   }
   if (tem(crua, 'não entendi', 'nao entendi', '?', '؟') && crua.trim().length <= 3 || tem(crua, 'não entendi', 'nao entendi') || tem(t, ...kana('わかりません', '听不懂', '慢慢说', '再说一次', '请再说一遍')) || pinyin('tingbudong', 'manmanshuo', 'zaishuoyici')
@@ -240,19 +549,13 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
     || (latino ? citaObjetoLatino(t, o, lang, e.itens) : arz ? citaObjetoAr(o) : citaObjetoNativo(t, e.entrada, o, lang, e.itens))
     || casaLexArz(o)
     || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
-  const pedido = !perguntaNaoLexical && f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
-  const pedidoNativo = !perguntaNaoLexical && Boolean(f.oferece?.length) && (
-    (lang === 'ja' && tem(t, ...kana('ください', 'おねがいします', 'お願いします')))
-    || (lang === 'zh' && (tem(t, '我要', '我想要') || pinyin('woyao', 'woxiangyao') || t === '要'))
-    || (arz && (palavraAr('عايز', 'عايزة') || dizAr('aayiz', 'ayiz', '3ayiz', 'ayez')))
-  )
   const o = obj ?? (f.objetos.length ? sorteio(f.objetos, e.turno) : undefined)
   // Em inglês, citar uma mala não é pedir seu nome ("Where is the suitcase?").
   // Só a identificação explícita ou o nome isolado é atendido por este repertório determinístico.
   const vocabEn = en && (enOque || (obj && nomeObjetoEn(
     t.trim().replace(/^(?:what (?:is|are) |what s |whats |how do you say |what do you call |o que e |como se diz )/, ''), obj, e.itens,
   )))
-  if (!pedido && !pedidoNativo && o && !perguntaNaoLexical && (en ? vocabEn : (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man')))) {
+  if (!pedido && o && !perguntaNaoLexical && (en ? vocabEn : (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man')))) {
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
         : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
@@ -301,9 +604,6 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
         : en ? { orig: `Here you go: ${pedido.nome}. Enjoy!`, rom: '', pt: `Aqui está: ${pedido.pt}. Aproveite!` }
         : sorteio(L.obrigado, e.turno)
     return base({ fala: [fala], sentido: `pediu ${pedido.pt}`, assunto: 'pedido', acao: 'oferecer_item', item: pedido.item, sugestoes: sug })
-  }
-  if (pedidoNativo) {
-    return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece![0].item, sugestoes: sug })
   }
   if (!perguntaLivreEn && !perguntaNaoLexical && (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
     || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut'))) {
@@ -380,11 +680,13 @@ function compostoCitado(crua: string, pt: string): boolean {
   return new RegExp(`(?:^|[^a-z])${n}(?![a-z])`).test(semAcento(crua))
 }
 
-/** Pedido em alfabeto latino ("Eine Brezel, bitte", "Ich möchte einen Kaffee", "um café, por favor"): qual item ele citou.
+/** Pedido no modo local: cobre alfabeto latino (`de`, `fr`, `en`) e escritas não latinas (`zh`, `arz`, `ja`).
  *  #555: em francês ("Un croissant, s’il vous plaît", "Je voudrais une tarte flambée", "Donnez-moi un jus de pomme").
- *  #680: em inglês ("Could I have...", "Could I get...", "I'd like...", "Can I have...", "... please"). */
-function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
-  if (!latino || !f.oferece?.length) return null
+ *  #680: em inglês ("Could I have...", "Could I get...", "I'd like...", "Can I have...", "... please").
+ *  #789: em mandarim, árabe egípcio e japonês, com guardas contra perguntas e negações e sem português puro. */
+function pedidoLocal(f: Ficha, t: string, crua: string, entrada: string, latino: boolean, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
+  if (!f.oferece?.length) return null
+  if (!latino) return pedidoLocalNaoLatino(f, t, crua, entrada, itens)
   const fr = f.lang === 'fr'
   const en = f.lang === 'en'
   const ptPede = /por favor|quero|me (?:vê|ve|dá|da)/.test(crua)
@@ -407,6 +709,155 @@ function pedidoLocal(f: Ficha, t: string, crua: string, latino: boolean, itens: 
   const plural = /^(dois|duas) /.test(o.pt) ? formasLex(o, itens)[1] : undefined
   const nome = fr ? umDoItemFr(f, o) : en ? umDoItemEn(f, o) : (plural ? `zwei ${plural}` : umDoItem(f, o.item))
   return { item: o.item, nome, pt: o.pt }
+}
+
+/** Pinyin em palavras inteiras, sem tons nem dígitos 1–5 (v/ü → u), para não casar substrings acidentais. */
+function zhPalavras(s: string): string {
+  const n = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/([a-zü])[1-5]/g, '$1').replace(/ü|v/g, 'u')
+    .replace(/[^a-z]+/g, ' ').trim()
+  return n ? ` ${n} ` : ''
+}
+
+/** Transliteração cairotina sem diacríticos com `š → sh` ("šāy" → "shay"), para casar grafia usual em `arz`. */
+const romArz = (r: string) => normalizarLatino(r.replace(/š/gi, 'sh')).trim()
+
+const RECIPIENTE_PT = /^(?:a |o |uma |um )?(?:tigela|copo|x[ií]cara|prato)\b/i
+
+/** Pedido em escrita não latina (`zh`, `arz`, `ja`): reconhece escrita nativa e romanização com guardas contra
+ *  perguntas de identificação/preço e negações, sem aceitar português puro. */
+export function pedidoLocalNaoLatino(f: Ficha, t: string, crua: string, entrada: string, itens: readonly ItemCurriculo[]): { item: string; nome: string; pt: string } | null {
+  const lang = f.lang
+  if ((lang !== 'zh' && lang !== 'arz' && lang !== 'ja') || !f.oferece?.length) return null
+  if (tem(crua, 'o que é', 'o que e', 'como se diz')) return null
+
+  const zhLat = lang === 'zh' ? zhPalavras(entrada) : ''
+  const tonsZh = lang === 'zh' && temTomPinyin(entrada)
+  const casaPinyin = (re: RegExp, rom: string) => re.test(zhLat) && (!tonsZh || pinyinCompativel(entrada, rom))
+
+  const arEsp = lang === 'arz' ? ` ${grafiaAr(entrada).split(/[^\u0621-\u064A0-9a-z]+/).filter(Boolean).join(' ')} ` : ''
+  const palavraAr = (...xs: string[]) => xs.some(x => arEsp.includes(` ${grafiaAr(x)} `))
+  const arPalavras = lang === 'arz' ? palavrasAr(entrada) : []
+  const arLat = lang === 'arz' ? normalizarLatino(entrada) : ''
+  const arLatRe = (re: RegExp) => re.test(arLat)
+
+  // Guardas explícitas: nunca transformar pergunta de identificação/preço ou negação em venda.
+  if (lang === 'zh') {
+    if (/[?？]/.test(entrada) || tem(t, '什么', '多少钱', '吗') || / (?:shen ?me|duo ?shao) /.test(zhLat)) return null
+    if (tem(t, '不要', '不想', '不需要', '没要') || / bu ?(?:yao|xiang|xu ?yao) /.test(zhLat) || / ma $/.test(zhLat)) return null
+  } else if (lang === 'arz') {
+    if ((/[?؟]/.test(entrada) && !palavraAr('ممكن') && !arLatRe(/ m[ou]mk[ie]n /))
+      || palavraAr('ايه', 'ايش', 'بكام', 'كام', 'فين', 'مين', 'ليه', 'امتى')
+      || ['eh da', 'eh de', 'ey da', 'eih da', 'eh di', 'da eh', 'di eh', 'bikam', 'bekam', 'bkam', 'kam'].some(x => contemPalavras(entrada, x))
+      || arLatRe(/ (?:b[ie]?kam|kam|f[ei]+n|m[ie]+n|leh) /)) return null
+    if (palavraAr('مش', 'مفيش', 'بلاش', 'لا')
+      || arLatRe(/ (?:m[aei]?sh?|maf[ie]+sh|balash|la2?) /)) return null
+  } else {
+    if (/[?？]/.test(entrada) || t.includes('なんですか') || t.includes('何ですか') || t.includes('ですか') || t.includes('いくら')) return null
+    if (tem(t, 'ないで', 'なくて', 'ません', 'ほしくない', '欲しくない') || t.includes('いらない') || t.includes('要らない')
+      || t.includes('だいじょうぶ') || t.includes('大丈夫') || t.includes('ごめんください') || t.includes('よろしく')) return null
+  }
+
+  const citaObjNoIdioma = (ob: Ficha['objetos'][number]): boolean => {
+    if (lang === 'arz') {
+      const g = grafiaAr(ob.orig)
+      if (g.includes(' ') ? arEsp.includes(` ${g} `) : arPalavras.some(p => ehFormaAr(p, g))) return true
+      // #790: piso de 4 letras (como `formasDe` no motor) evita que 'šāy' → 'say' case a palavra inglesa 'say'.
+      if (itens.find(i => i.id === `arz.lex.${ob.orig}`)?.romanizacao?.some(r => normalizarLatino(r).trim().length >= 4 && contemPalavras(entrada, r))) return true
+      return Boolean(ob.rom && ((normalizarLatino(ob.rom).trim().length >= 4 && contemPalavras(entrada, ob.rom))
+        || (romArz(ob.rom).length >= 4 && contemPalavras(entrada, romArz(ob.rom)))))
+    }
+    if (lang === 'zh') {
+      return citaObjetoNativo(t, entrada, ob, 'zh', itens)
+        || Boolean(ob.rom && t.includes(normalizar('zh', ob.rom)) && (!tonsZh || pinyinCompativel(entrada, ob.rom)))
+    }
+    return citaObjetoNativo(t, entrada, ob, 'ja', itens)
+  }
+
+  const ehObjetoDaOferta = (o: NonNullable<Ficha['oferece']>[number], ob: Ficha['objetos'][number]): boolean => {
+    if (o.exige.includes(`${lang}.lex.${ob.orig}`)) return true
+    if (ob.rom && normalizar(lang, ob.rom) === normalizar(lang, o.item)) return true
+    if (ob.rom && lang === 'arz' && romArz(ob.rom) === normalizarLatino(o.item).trim()) return true
+    if (o.pt.includes(ob.orig)) return true
+    return citaEmPortugues(o.pt.toLowerCase(), ob.pt) && !RECIPIENTE_PT.test(ob.pt)
+  }
+  const ehRecipienteDaOferta = (o: NonNullable<Ficha['oferece']>[number], ob: Ficha['objetos'][number]): boolean =>
+    RECIPIENTE_PT.test(ob.pt) && citaEmPortugues(o.pt.toLowerCase(), ob.pt)
+
+  const citaOferta = (o: NonNullable<Ficha['oferece']>[number]): boolean => {
+    const obsDaOferta = f.objetos.filter(ob => ehObjetoDaOferta(o, ob))
+    if (obsDaOferta.some(citaObjNoIdioma)) return true
+    if (lang === 'arz'
+      ? contemPalavras(entrada, o.item)
+      : lang === 'zh'
+        ? (t.includes(normalizar('zh', o.item)) && (!tonsZh || !obsDaOferta.some(ob => ob.rom) || obsDaOferta.some(ob => ob.rom && pinyinCompativel(entrada, ob.rom))))
+        : t.includes(normalizar('ja', o.item))) return true
+    for (const lx of itens.filter(i => i.id.includes('.lex.') && o.exige.includes(i.id))) {
+      if (lang === 'arz') {
+        if (lx.formas?.some(x => { const g = grafiaAr(x); return g.includes(' ') ? arEsp.includes(` ${g} `) : arPalavras.some(p => ehFormaAr(p, g)) })) return true
+        if (lx.romanizacao?.some(r => normalizarLatino(r).trim().length >= 4 && contemPalavras(entrada, r))) return true
+      } else if (lang === 'zh') {
+        if (lx.formas?.some(x => [...x].length === 1 ? entrada.includes(x) : t.includes(normalizar('zh', x)))) return true
+        if (lx.romanizacao?.some(r => t.includes(normalizar('zh', r)) && (!tonsZh || pinyinCompativel(entrada, r)))) return true
+      } else {
+        if (lx.formas?.some(x => [...x].length === 1 ? entrada.includes(x) : t.includes(normalizar('ja', x)))) return true
+        if (lx.romanizacao?.some(r => t.includes(normalizar('ja', r)))) return true
+      }
+    }
+    return false
+  }
+
+  const citado = f.oferece.find(citaOferta) ?? null
+  const citouOutroObjeto = !citado && f.objetos.some(ob =>
+    !f.oferece!.some(o => ehObjetoDaOferta(o, ob) || ehRecipienteDaOferta(o, ob))
+    && citaObjNoIdioma(ob))
+
+  let pedeDireto = false
+  let pedeComItem = false
+  if (lang === 'zh') {
+    pedeDireto = t.includes('我要') || t.includes('来一个') || t.includes('来一碗') || t.includes('来一份')
+      || t.includes('来两碗') || t.includes('来两个')
+      || t.includes('要一碗') || t.includes('要一个') || t.includes('要一份') || t.includes('要这个')
+      || (t.includes('给我') && (Boolean(citado) || /[一二两三四五][碗个份]|这个/.test(t)))
+      || casaPinyin(/ wo ?yao /, 'wǒ yào')
+      || casaPinyin(/ lai ?yi ?ge /, 'lái yí gè')
+      || casaPinyin(/ lai ?yi ?wan /, 'lái yì wǎn')
+      || casaPinyin(/ lai ?yi ?fen /, 'lái yí fèn')
+      || casaPinyin(/ yao ?yi ?wan /, 'yào yì wǎn')
+      || casaPinyin(/ yao ?yi ?ge /, 'yào yí gè')
+      || casaPinyin(/ yao ?zhe ?ge /, 'yào zhège')
+      || (casaPinyin(/ gei ?wo /, 'gěi wǒ') && (Boolean(citado) || / (?:yi ?(?:wan|ge|fen)|zhe ?ge) /.test(zhLat)))
+    pedeComItem = /[一二两三四五][碗个份]/.test(t)
+      || casaPinyin(/ yi ?wan /, 'yì wǎn')
+      || casaPinyin(/ yi ?ge /, 'yí gè')
+      || casaPinyin(/ yi ?fen /, 'yí fèn')
+  } else if (lang === 'arz') {
+    pedeDireto = palavraAr('عايز', 'عايزه', 'عاوز', 'عاوزه', 'لو سمحت', 'لو سمحتي', 'من فضلك', 'من فضلكي', 'هات', 'هاتلي', 'اديني')
+      || arLatRe(/ 3?(?:a+y[ie]?z|aw[ie]?z)(?:a|ah|eh)? /)
+      || arLatRe(/ l[ao]?w sama[7h]t[iy]? /)
+      || arLatRe(/ m[ie]n fadl[aei]k /)
+    pedeComItem = palavraAr('ممكن', 'واحد', 'واحده', 'اتنين', 'كوبايه')
+      || arLatRe(/ (?:m[ou]mk[ie]n|wa[7h][ei]d[ae]?|[ei]tn[aei]+n|k[ou]b+a+y+(?:a|ah|et|at)) /)
+  } else {
+    pedeDireto = t.includes('ください') || t.includes('下さい')
+      || t.includes('おねがいします') || t.includes('お願いします')
+      || t.includes('にします') || t.includes('がほしい') || t.includes('が欲しい')
+    pedeComItem = t.includes('ひとつ') || t.includes('一つ')
+      || t.includes('ふたつ') || t.includes('二つ')
+      || t.includes('みっつ') || t.includes('三つ')
+  }
+
+  // Sem produto citado, não converta outro prato desconhecido na oferta única.
+  const generico = lang === 'zh'
+    ? /^(?:服务员|老板)?(?:我要(?:这个|一个|一碗|一份)?|来(?:一个|一碗|一份)|要(?:这个|一个|一碗|一份))(?:谢谢)?$/.test(t)
+      || /^(?:fuwuyuan|laoban)?(?:woyao(?:zhege|yige|yiwan|yifen)?|lai(?:yige|yiwan|yifen)|yao(?:zhege|yige|yiwan|yifen))(?:xiexie)?$/.test(t)
+    : lang === 'arz'
+      ? palavraAr('عايز', 'عايزه', 'عاوز', 'عاوزه') && arPalavras.length === 1
+        || /^(?:عايز طبق كشري|ممكن كوبايه من فضلك|لو سمحت|من فضلك)$/.test(arEsp.trim())
+      : /^(?:はい)?(?:これを?)?(?:ください|下さい|おねがいします|お願いします)$/.test(t)
+  const o = citado ?? (pedeDireto && generico && !citouOutroObjeto && f.oferece.length === 1 ? f.oferece[0] : null)
+  if (!o || (!pedeDireto && !(pedeComItem && citado))) return null
+  return { item: o.item, nome: o.item, pt: o.pt }
 }
 
 /** #555: nome de entrega em francês com artigo indefinido ("un croissant", "une tarte flambée", "un jus de pomme").

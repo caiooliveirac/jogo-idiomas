@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs freiburg --eixo guia --minimo 13
+
+Freiburg · Münsterplatz · moradores no Guia (perfil de conhecimento): 13 / 13 ✓ bateu, pare aqui

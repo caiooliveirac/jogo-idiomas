@@ -146,7 +146,7 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
   }
 
   if (!mini) {
-    ctx.font = `italic ${Math.round(12 * k)}px Georgia, serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3 * k
+    ctx.font = `italic ${Math.round(12 * k)}px Fraunces, Georgia, serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3 * k
     // nome de rua nomeada sai só ao longo da faixa: rótulo solto do mesmo lugar (mesmo nome antes do '·', ex.
     // '化觉巷 · viela da Mesquita' para a rua '化觉巷 · Huajuexiang') não é desenhado de novo
     const chave = (s: string) => s.split('·')[0].trim().toLocaleLowerCase()
@@ -157,7 +157,7 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
       ctx.strokeStyle = 'rgba(251,245,234,.85)'; ctx.strokeText(l.text, x, y)
       ctx.fillStyle = TINTA; ctx.fillText(l.text, x, y)
     }
-    ctx.font = `600 ${Math.round(11 * k)}px Georgia, serif`; ctx.textBaseline = 'middle'
+    ctx.font = `600 ${Math.round(11 * k)}px Fraunces, Georgia, serif`; ctx.textBaseline = 'middle'
     for (const r of m.ruas ?? []) {
       const [x, y] = P(geometriaRua(r).centro), [ax, ay] = P(r.de), [bx, by] = P(r.ate)
       ctx.save(); ctx.translate(x, y); ctx.rotate(anguloLegivel(bx - ax, by - ay))
@@ -262,7 +262,7 @@ function desenhar(ctx: CanvasRenderingContext2D, g: Game, t: Transformacao, W: n
     const n = paraTela({ f: t.f, escala: 1, cx: 0, cy: 0 }, { x: 0, z: -1 })
     const nx = c + n.x * (W / 2 - 11 * k), ny = c + n.y * (W / 2 - 11 * k)
     ctx.fillStyle = 'rgba(251,245,234,.92)'; ctx.beginPath(); ctx.arc(nx, ny, 8 * k, 0, Math.PI * 2); ctx.fill()
-    ctx.fillStyle = '#b8432f'; ctx.font = `bold ${Math.round(10 * k)}px Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.fillStyle = '#b8432f'; ctx.font = `bold ${Math.round(10 * k)}px Fraunces, Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
     ctx.fillText('N', nx, ny + 0.5 * k); ctx.textBaseline = 'alphabetic'
   }
   ctx.restore()

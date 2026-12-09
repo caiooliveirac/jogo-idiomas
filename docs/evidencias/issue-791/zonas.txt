@@ -1,0 +1,13 @@
+# #791 — npm run zonas -- --base origin/main --zona cidade:kyoto
+
+ZONAS_EXIT:1
+
+fora da zona cidade:kyoto:
+  motor: src/core/conversa/local.ts
+
+Detalhe por zona (npm run zonas -- --base origin/main):
+cidade:kyoto: docs/curriculo/matriz-ja.md, server/kyoto-api.test.ts, src/content/conversa/kyoto.ts, src/content/curriculo/ja.ts, src/core/conversa/kyoto.test.ts, src/core/kyoto-curriculo.test.ts
+livre: docs/evidencias/issue-791/build.txt, docs/evidencias/issue-791/check.txt, docs/evidencias/issue-791/probe.txt, docs/evidencias/issue-791/testes-alvo.txt
+motor: src/core/conversa/local.ts
+
+Motivo: t1 (motor não latino) ainda não está em origin/main (fca4858e). Sem o hunk de local.ts, pedir citando o item ensinava だんごです。 e nunca vendia no modo local. Quando t1 entrar, descartar o commit 2572bab3 e a zona sai 0.
