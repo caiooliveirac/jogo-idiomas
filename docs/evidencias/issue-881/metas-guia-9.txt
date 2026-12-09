@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs xian --eixo guia --minimo 9
+
+Xi'an · Beiyuanmen · moradores no Guia (perfil de conhecimento): 9 / 9 ✓ bateu, pare aqui
