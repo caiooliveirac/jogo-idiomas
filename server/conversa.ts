@@ -138,8 +138,9 @@ const app = criarApp({
     base: env.CONVERSA_BASE_URL ? 'compatível' : 'anthropic',
     accessAtivo: access.ativo(),
   },
-  modelo: clienteAnthropic ? criarModelo(cfgModeloConversa, clienteAnthropic) : async () => null,
+  modelo: criarModelo(cfgModeloConversa, clienteAnthropic),
   assistenteModelo: clienteAnthropic ? criarAssistenteModelo(cfgModeloAssistente, clienteAnthropic) : async () => null,
+  registrar,
   tts,
   stt,
   // Voz dos moradores (assistente / modo texto): ELEVENLABS_API_KEY no mesmo arquivo de ambiente.
