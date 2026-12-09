@@ -124,4 +124,18 @@ describe('catálogo de vozes da conversa (eleven_v4_turbo)', () => {
     }
     expect(vozesDaCidade('nenhuma')).toEqual([])
   })
+
+  it('(h) Dublin inclui Eoin com voz irlandesa masculina distinta e metadados coerentes (#912)', () => {
+    const eoin = vozDoNpc('dublin', 'eoin')
+    expect(eoin).not.toBeNull()
+    expect(eoin!.voiceId).toBe('GFyWqnwcF2mv6dWlo3u1')
+    expect(eoin!.lang).toBe('en')
+    expect(eoin!.personaAlvo.startsWith('rapaz jovem')).toBe(true)
+    expect(eoin!.candidatas[0].genero).toBe('m')
+    expect(eoin!.candidatas[0].ouvidaHumano).toBe(false)
+    expect(eoin!.fraseTeste).toMatch(/Trinity College|Merrion Square/)
+    expect(eoin!.fraseTeste).toContain('Dublin')
+    const idsDublin = vozesDaCidade('dublin').map(r => r.voiceId)
+    expect(new Set(idsDublin).size).toBe(idsDublin.length)
+  })
 })
