@@ -21,11 +21,27 @@
 .cl-rom { color: var(--tinta-2); font-size: var(--fs-leitura, 14px); font-style: italic }
 .cl-pt { color: #4a5b4a; font-size: var(--fs-leitura, 14px) }
 .cl .vocab-alvo { cursor: pointer; min-width: 44px; min-height: 44px }
-.cl-reform, .cl-ensino, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: var(--raio-p); font-size: var(--fs-leitura, 14px); display: flex; flex-direction: column }
+.cl-reform, .cl-evento { margin: 2px 0; padding: 6px 10px; border-radius: var(--raio-p); font-size: var(--fs-leitura, 14px); display: flex; flex-direction: column }
 .cl-reform { background: #eef3ea }
-.cl-ensino { background: #eaf0f7 }
-.cl-ensino small { color: #44556a; margin-top: 2px; font-size: var(--fs-leitura, 14px) }
-.cl-evento { background: #f7efd9 }
+.cl-ensino-grupo { margin: 6px 0 4px; padding: 8px 10px; border-radius: var(--raio-m); background: var(--ardosia-claro); border: 1px solid var(--borda); border-left: 3px solid var(--ardosia); display: flex; flex-direction: column; gap: 8px }
+.cl-ensino-titulo { font-size: var(--fs-leitura, 14px); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--ardosia); direction: ltr; text-align: left }
+.cl-ensino { margin: 0; padding: 0; font-size: var(--fs-leitura, 14px); display: flex; flex-direction: column; gap: 2px; background: transparent }
+.cl-ensino + .cl-ensino { border-top: 1px solid var(--borda); padding-top: 8px }
+.cl-ensino .cl-orig { font-size: var(--fs-escolha, 16px); font-weight: 600; color: var(--tinta); overflow-wrap: anywhere }
+.cl-ensino small { color: var(--ardosia); margin-top: 3px; font-size: var(--fs-leitura, 14px); line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere }
+.cl-evento { background: var(--mostarda-claro) }
+.cl-aula-barra { padding: 4px 12px; background: var(--papel-2); border-bottom: 1px solid var(--borda); flex-shrink: 0 }
+.cl-aula-progresso { display: flex; align-items: center; gap: 8px; font-size: var(--fs-leitura, 14px); color: var(--tinta-2) }
+.cl-aula-passos { display: inline-flex; gap: 4px; align-items: center }
+.cl-aula-ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--borda-forte) }
+.cl-aula-ponto-feita { background: var(--ardosia) }
+.cl-aula-ponto-atual { background: var(--madeira); box-shadow: 0 0 0 2px var(--borda) }
+.cl-aula-recap { margin: 6px 0 4px; padding: 8px 10px; border-radius: var(--raio-m); background: var(--papel-2); border: 1px solid var(--borda); border-left: 3px solid var(--ouro); display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-leitura, 14px) }
+.cl-aula-recap-titulo { font-size: var(--fs-leitura, 14px); font-weight: 700; color: var(--madeira) }
+.cl-aula-recap-texto { margin: 0; color: var(--tinta) }
+.cl-aula-recap-lista { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 4px }
+.cl-aula-recap-lista li { display: flex; flex-direction: column; gap: 1px }
+.cl-aula-recap-nota { color: var(--tinta-2); font-size: var(--fs-leitura, 14px) }
 .cl-jogador { align-self: flex-end; max-width: 85%; margin: 0; padding: 8px 10px; background: var(--madeira); color: var(--branco); border-radius: 12px 4px 12px 12px; font-size: var(--fs-base, 15px) }
 
 /* Chips de resposta rápida em A1 (1 toque envia direto como apoio) */
@@ -72,8 +88,8 @@ body:has(#conversaLivre) #vocab-painel { z-index: 70 }
 .cl-ap-form { display: flex; gap: .4rem; margin-top: .4rem } .cl-ap-form input { flex: 1; min-height: 44px; padding: 8px 10px; font-size: var(--fs-input, 16px); text-transform: uppercase; border-radius: var(--raio-m); border: 1px solid var(--borda-forte) }
 .cl-ap-form button { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: var(--raio-m); border: 0; background: var(--madeira); color: var(--branco); cursor: pointer }
 
-.cl [dir="rtl"] { unicode-bidi: isolate; text-align: right }
-.cl-rom, .cl-pt, .cl-ensino small { direction: ltr; unicode-bidi: isolate; text-align: left }
+.cl [dir="rtl"] { direction: rtl; unicode-bidi: isolate; text-align: right }
+.cl-rom, .cl-pt, .cl-ensino small:not([dir="rtl"]) { direction: ltr; unicode-bidi: isolate; text-align: left }
 /* placeholder em português no campo RTL: lê-se da esquerda para a direita, encostado à direita (como no .livre do HUD) */
 .cl-form input[dir="rtl"]::placeholder { direction: ltr; text-align: right }
 .cl-correcao { margin: .2rem 0 .4rem 1.6rem; font-size: var(--fs-leitura, 14px); color: #7a3b16 } .cl-correcao s { opacity: .7 } .cl-correcao small { display: block; opacity: .85; font-size: var(--fs-leitura, 14px) }

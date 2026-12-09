@@ -8,6 +8,7 @@ import type { StoryletConsequence, StoryletDef, TravelLead } from './storylets.t
 import type { AtividadeDef } from './atividades/index.ts'
 import type { ComercioDef } from './comercio.ts'
 import type { GatilhoTrilha, PacoteCidadeMeta } from './pacote-cidade.ts'
+import type { PautaAula } from './conversa/tipos.ts'
 export type Level = 'A1' | 'A2' | 'B1'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
@@ -231,4 +232,6 @@ export interface CityContent {
   clueAliases?: Record<string, string[]>
   /** Falas ouvidas ao passar perto de um morador, em rodízio, no máximo uma a cada AMBIENT_GAP s. */
   aoPassar?: AmbientLine[]
+  /** Pautas didáticas de cenas-aula da cidade (T-20 / #846). Opcional: cidades sem pauta seguem o fluxo atual. */
+  pautas?: PautaAula[]
 }

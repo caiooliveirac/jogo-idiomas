@@ -11,7 +11,7 @@ import {
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
   type RegistroAprendizado,
 } from './motor.ts'
-import type { AjudasDoTurno, Contexto, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTurno } from './tipos.ts'
+import type { AjudasDoTurno, Contexto, EstadoAula, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PautaAula, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTurno } from './tipos.ts'
 import { adaptacaoPara, avaliarOportunidades, contemFrase, idVariante } from './adaptacao.ts'
 import { idEvidencia, langDe } from './livro.ts'
 import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
@@ -77,6 +77,43 @@ export interface DepsTurno {
   itens: readonly ItemCurriculo[]
   agora: number
   modelo: Modelo
+  /** Pautas de cena-aula da cidade (opcional: sem efeito em cidades ou cenas sem pauta). */
+  pautas?: readonly PautaAula[] | Record<string, PautaAula>
+}
+
+function buscarPauta(pautas: DepsTurno['pautas'], pautaId?: string): PautaAula | null {
+  if (!pautaId || !pautas) return null
+  if (Array.isArray(pautas)) return pautas.find(p => p.id === pautaId) ?? null
+  return Object.prototype.hasOwnProperty.call(pautas, pautaId) ? (pautas as Record<string, PautaAula>)[pautaId] ?? null : null
+}
+
+const ROTULO_FASE_AULA: Record<1 | 2 | 3 | 4 | 5, string> = {
+  1: '1/5 · Situação',
+  2: '2/5 · Modelo',
+  3: '3/5 · Tentativa',
+  4: '4/5 · Variação',
+  5: '5/5 · Recapitulação',
+}
+
+function calcularEstadoAula(ped: PedidoTurno, pauta: PautaAula | null, turnoNaConversa: number): EstadoAula | undefined {
+  if (!ped.pautaId) return undefined
+  let numeroFase: 1 | 2 | 3 | 4 | 5
+  if (!ped.entrada.trim()) numeroFase = 1
+  else if (ped.beatResolvido) numeroFase = turnoNaConversa >= 4 ? 5 : 4
+  else if (turnoNaConversa <= 1) numeroFase = 2
+  else numeroFase = 3
+  const concluida = numeroFase === 5
+  const itensCaderno = concluida && pauta?.itensCaderno?.length ? [...pauta.itensCaderno] : undefined
+  return {
+    pautaId: ped.pautaId,
+    fase: numeroFase,
+    numeroFase,
+    rotuloFase: ROTULO_FASE_AULA[numeroFase],
+    ...(ped.beatAtual ? { beatAtual: ped.beatAtual } : {}),
+    ...(typeof ped.beatResolvido === 'boolean' ? { beatResolvido: ped.beatResolvido } : {}),
+    concluida,
+    ...(itensCaderno ? { itensCaderno } : {}),
+  }
 }
 
 const TETO_TURNOS_GUARDADOS = 120
@@ -141,7 +178,7 @@ function descreverInterrupcao(p: Partida, f: Ficha, ped: PedidoTurno): string | 
 }
 
 /** Monta o contexto curto: só o pertinente desta relação + o que chegou por outros moradores dentro do mundo. */
-export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens'> & { agora?: number }): Contexto {
+export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens' | 'pautas'> & { agora?: number }): Contexto {
   const m = relacao(p, f.cidade, f.id)
   const forma = (id: string) => deps.itens.find(i => i.id === id)?.formas?.[0] ?? id
   const boatos = f.encontros.flatMap(e => {
@@ -151,6 +188,10 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
   })
   const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
   const interrupcaoAnterior = descreverInterrupcao(p, f, ped)
+  const pauta = buscarPauta(deps.pautas, ped.pautaId)
+  const convAtual = [...p.conversas].reverse().find(c => c.npc === f.id && c.cidade === f.cidade)
+  const turnoNaAula = !ped.entrada.trim() ? 0 : ((convAtual?.turnos ?? 0) + 1)
+  const aula = calcularEstadoAula(ped, pauta, turnoNaAula)
   return {
     hora: ped.hora, periodo: periodo(ped.hora), nivel: ped.nivel,
     repertorio: repertorio(p.registro, deps.itens, f.lang, ped.nivel),
@@ -171,6 +212,7 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     ...(ped.enredo ? { enredo: ped.enredo } : {}),
     ...(ped.modoVoz ? { modoVoz: true } : {}),
     ...(interrupcaoAnterior ? { interrupcaoAnterior } : {}),
+    ...(aula ? { pauta: pauta ? { id: pauta.id, funcao: pauta.funcao, titulo: pauta.titulo } : ped.pautaId, fase: aula.fase, aula } : {}),
   }
 }
 
@@ -344,7 +386,11 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   m.ultimoTurno = deps.agora
   conv.resumo = m.resumo
 
-  const resultado: ResultadoTurno = { turno: ped.turno, resposta: r, evidencias: [...escutaAnterior, ...evidencias], venda, metricas, erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false }
+  const resultado: ResultadoTurno = {
+    turno: ped.turno, resposta: r, evidencias: [...escutaAnterior, ...evidencias], venda, metricas,
+    erros: { novos: structuredClone(novos), acertou: structuredClone(acertou) }, repetido: false,
+    ...(contexto.aula && metricas.origem === 'api' ? { aula: contexto.aula } : {}),
+  }
   p.turnos[ped.turno] = {
     t: deps.agora,
     resultado,
