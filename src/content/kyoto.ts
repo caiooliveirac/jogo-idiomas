@@ -206,6 +206,7 @@ export const kyoto: CityContent = {
     { de: '熱', pt: 'febre (netsu)', re: '熱' },
     { de: '薬', pt: 'remédio (kusuri)', re: '薬' },
     { de: '食後', pt: 'após as refeições (shokugo)', re: '食後' },
+    { de: '扇風機', pt: 'ventilador (senpūki)', re: '扇風機' },
     { de: '一日三回', pt: 'três vezes ao dia (ichinichi sankai)', re: '一日三回' },
     ...LICOES_KYOTO.flatMap(l => l.lexicon ?? []),
   ],

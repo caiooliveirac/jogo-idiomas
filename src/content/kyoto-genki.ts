@@ -46,14 +46,16 @@ function cenas(n: Level): Dialog {
       // eco cruzado do fio shigoto: passagem pela loja de ferramentas do Ren
       diz('sakura', {
         A1: ['れんさんの店に行きましたね。', '«Ren-san no mise ni ikimashita ne.» Você foi à loja do Ren, né?'],
-        A2: ['れんさんの店で、ライトを直してもらったんですね。', 'Você pediu para o Ren consertar a luminária na loja dele, né?'],
-        B1: ['れんさんの店で、ライトを直してもらったと聞きましたよ。がんばりましたね。', 'Soube que você pediu para o Ren consertar a luminária na loja dele. Você se esforçou bastante, né?'],
+        A2: ['れんさんの店で、扇風機を直してもらったんですね。', 'Você pediu para o Ren consertar o ventilador na loja dele, né?'],
+        B1: ['れんさんの店で、扇風機を直してもらったと聞きましたよ。がんばりましたね。', 'Soube que você pediu para o Ren consertar o ventilador na loja dele. Você se esforçou bastante, né?'],
       }, 'shigoto:ren'),
     ],
     choices: [
       { // errada: pede três cafés fortes sem explicar o mal-estar; Sakura reformula com 頭が痛いです / 熱があります / んです
         de: por('コーヒーをみっつください。', '元気です！あついコーヒーをみっつください。', 'ぜんぜん元気です！強いコーヒーをみっつ飲みます。'),
         pt: por('«Kōhī o mittsu kudasai.» Três cafés, por favor.', 'Estou ótimo! Três cafés quentes, por favor.', 'Estou super bem! Vou tomar três cafés fortes.'), ok: false,
+        // Contrastes de intenção: não confundir semelhança textual com resposta correta.
+        producoes: ['頭が痛くないです。熱もないんです。', 'あたまがいたくないです。ねつもないんです。'],
         reply: [diz('sakura', {
           A1: ['えっ？コーヒーは、だめですよ！', '«E? Kōhī wa, dame desu yo!» Hã? Café não faz bem agora!'],
           A2: ['えっ、コーヒーをみっつ？無理はだめですよ！', 'Hã, três cafés? Não pode forçar assim!'],
@@ -70,7 +72,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('sakura', {
           A1: ['はい、薬の店は近いですよ。', '«Hai, kusuri no mise wa chikai desu yo.» Sim, a loja de remédios é perto.'],
           A2: ['ええ、駅の近くに病院も薬の店もありますよ。', 'Sim, perto da estação tem hospital e farmácia também.'],
-          B1: ['ええ、駅の近くに病院も薬局もありますし、なおこさんが薬の飲み方に詳しいですよ。', 'Sim, perto da estação tem hospital e farmácia, e a Naoko entende super bem de como tomar remédio.'],
+          B1: ['ええ、駅の近くに病院も薬局もあります。なおこさんは字を読むのが得意ですよ。', 'Sim, perto da estação tem hospital e farmácia. A Naoko sabe ler bem.'],
         })],
       },
       { // certa: 頭が痛いです + 熱があります + んです + 熱・痛い na boca do jogador; grava genki:sakura e manda à Naoko
@@ -86,7 +88,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('sakura', {
           A1: ['大変ですね！なおこさんへどうぞ。', '«Taihen desu ne! Naoko-san e dōzo.» Que chato! Vá falar com a Naoko.'],
           A2: ['大変ですね。なおこさんに薬を見てもらってください。', 'Puxa, que chato. Peça à Naoko para ver o remédio com você.'],
-          B1: ['それは大変ですね。あついおちゃをどうぞ。薬の飲み方は、なおこさんがよく教えてくれますよ。', 'Puxa, que chato. Aceite um chá quentinho. A Naoko vai explicar super bem como tomar o remédio.'],
+          B1: ['それは大変ですね。なおこさんと薬のはこの字を読んでみてください。', 'Puxa, que chato. Tente ler a caixa do remédio com a Naoko.'],
         })],
       },
     ],
@@ -117,7 +119,7 @@ function cenas(n: Level): Dialog {
       diz('naoko', {
         A1: ['「食後 · 一日三回」です。', '«"Shokugo · ichinichi sankai" desu.» Diz “após as refeições · três vezes ao dia”.'],
         A2: ['「食後 · 一日三回」です。ご飯を食べたあとですよ。', 'Diz “após as refeições · três vezes ao dia”. É depois de comer.'],
-        B1: ['「食後 · 一日三回」とありますね。朝・昼・晩のご飯を食べたあとで、水と飲んでください。', 'Diz “após as refeições · três vezes ao dia”. Tome com água depois do café, almoço e jantar.'],
+        B1: ['「食後 · 一日三回」とありますね。朝・昼・晩のご飯を食べたあとで、水で飲んでください。', 'Diz “após as refeições · três vezes ao dia”. Tome com água depois do café, almoço e jantar.'],
       }),
       diz('naoko', {
         A1: ['いつ薬を飲みますか？', '«Itsu kusuri o nomimasu ka?» Quando você toma o remédio?'],
@@ -135,6 +137,8 @@ function cenas(n: Level): Dialog {
       { // errada: lê errado a bula (antes de comer, uma vez ao dia); Naoko reformula com 食後 / 一日三回 / 食べたあと
         de: por('食べる前に、一日一回飲みます。', 'ご飯を食べる前に、一日一回だけ飲みます。', '朝、ご飯を食べる前に、一日一回だけ薬を飲みます。'),
         pt: por('«Taberu mae ni, ichinichi ikkai nomimasu.» Tomo antes de comer, uma vez por dia.', 'Tomo só uma vez por dia, antes de comer.', 'De manhã, antes de comer, tomo o remédio só uma vez por dia.'), ok: false,
+        // Contrastes de intenção: não confundir semelhança textual com resposta correta.
+        producoes: ['食後ですね。食べたあと、一日一回飲みます。', 'しょくごですね。たべたあと、いちにちいっかいのみます。', 'しょくぜんにいちにちさんかいのみます。', '食前に一日三回飲みます。'],
         reply: [diz('naoko', {
           A1: ['ちがいますよ！食後です！', '«Chigaimasu yo! Shokugo desu!» Não é isso! É após as refeições!'],
           A2: ['いいえ、食べる前じゃありません。「食後」ですよ！', 'Não, não é antes de comer. É “após as refeições”!'],
@@ -146,8 +150,8 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // curiosidade: 前に + ないでください + 寝る na boca do jogador
-        de: por('寝る前に、飲まないでください、ですね？', '薬を飲む前に、コーヒーは飲まないでください、ですね？', 'なおこさん、寝る前にコーヒーは飲まないでください、ということですね？'),
-        pt: por('«Neru mae ni, nomanaide kudasai, desu ne?» Antes de dormir, não devo tomar, né?', 'Antes de tomar o remédio, não devo tomar café, né?', 'Naoko, então quer dizer que antes de dormir não devo tomar café, certo?'), ok: true, info: true,
+        de: por('コーヒーは飲まないでください、ですね？', '寝る前にコーヒーは飲まないでください、ですね？', 'なおこさん、寝る前にコーヒーは飲まないでください、ということですね？'),
+        pt: por('«Kōhī wa nomanaide kudasai, desu ne?» Não devo tomar café, certo?', 'Antes de dormir, não devo tomar café, né?', 'Naoko, então quer dizer que antes de dormir não devo tomar café, certo?'), ok: true, info: true,
         reply: [diz('naoko', {
           A1: ['はい！水で飲んでください。', '«Hai! Mizu de nonde kudasai.» Sim! Tome com água.'],
           A2: ['はい、そうです。水で飲んで、早く寝てくださいね。', 'Isso mesmo. Tome com água e durma cedo, viu?'],
@@ -155,19 +159,19 @@ function cenas(n: Level): Dialog {
         })],
       },
       { // certa: 食後 + 一日三回 + たあと + 薬 na boca do jogador; grava genki:naoko e manda à Mika
-        de: por('食後ですね。食べたあと、一日三回飲みます。', 'わかりました。食後ですね。ご飯を食べたあと、一日三回、薬を飲みます。', 'なるほど、食後ですね。ご飯を食べたあとで、一日三回、水といっしょに薬を飲みます。'),
+        de: por('食後ですね。食べたあと、一日三回飲みます。', 'わかりました。食後ですね。ご飯を食べたあと、一日三回、薬を飲みます。', 'なるほど、食後ですね。ご飯を食べたあとで、一日三回、水で薬を飲みます。'),
         pt: por('«Shokugo desu ne. Tabeta ato, ichinichi sankai nomimasu.» É após as refeições. Depois de comer, tomo três vezes ao dia.', 'Entendi. É após as refeições. Depois de comer, tomo o remédio três vezes ao dia.', 'Entendi, é após as refeições. Depois de comer, vou tomar o remédio com água três vezes ao dia.'), ok: true,
         producoes: [
           'しょくごですね。たべたあと、いちにちさんかいのみます。',
           'ごはんをたべたあとで、くすりをさんかいのみます。',
           'いちにちさんかい、しょくごにみずでのみます。',
-          '食べたあと、一日三回薬を飲みます。',
+          '食後に一日三回、薬を飲みます。',
         ],
         set: ['genki:naoko'], reward: { xp: 10, friend: 'Naoko', stat: { leitura: 1 } }, rewardOnce: 'genki:naoko:xp', effect: 'fechar',
         reply: [diz('naoko', {
           A1: ['はい！みかさんにも会ってください。', '«Hai! Mika-san ni mo atte kudasai.» Certo! Fale com a Mika também.'],
           A2: ['そのとおりです。お寺のみかさんとも話してみてください。', 'Isso mesmo. Converse com a Mika perto do templo também.'],
-          B1: ['ばっちりです！お寺のみかさんも健康に詳しいので、あとで話してみてください。', 'Perfeito! A Mika, no templo, também entende de saúde; converse com ela depois.'],
+          B1: ['ばっちりです！お寺のみかさんもよく歩くので、あとで話してみてください。', 'Perfeito! A Mika, no templo, também caminha bastante; converse com ela depois.'],
         })],
       },
     ],
@@ -220,6 +224,8 @@ function cenas(n: Level): Dialog {
       { // errada: exagera e não dorme; Mika reformula com 体 / といいですよ / ようにしています
         de: por('夜まで働きすぎます。', '毎日、寝ないで歩きすぎます。', '休まないで、夜遅くまで毎日働きすぎます。'),
         pt: por('«Yoru made hatarakisugimasu.» Trabalho demais até a noite.', 'Todo dia ando demais sem dormir.', 'Sem descansar, trabalho demais até tarde da noite todo dia.'), ok: false,
+        // Contrastes de intenção: não confundir semelhança textual com resposta correta.
+        producoes: ['歩いたり、休んだりしません。毎日歩かないようにしています。', 'あるいたり、やすんだりしません。まいにちあるかないようにしています。'],
         reply: [diz('mika', {
           A1: ['えっ？それは体に悪いですよ！', '«E? Sore wa karada ni warui desu yo!» Hã? Isso faz mal para o corpo!'],
           A2: ['えっ、それは体に悪いですよ！休みましょう。', 'Nossa, isso faz mal para o corpo! Vamos descansar.'],
