@@ -155,6 +155,8 @@ export interface State {
   cenas?: CenaRegistrada[]
   /** Passo em que está a cena que a conversa livre vem fechando, por morador (conversa/cena.ts; não persiste). */
   cenaLivre?: Record<string, string>
+  /** Fallback temporário da cena-aula para a árvore roteirizada, por NPC (não persiste; limpo ao encerrar o diálogo). */
+  arvoreSeguranca?: Record<string, { beat: string; pautaId?: string; motivo?: string }>
   /** Palavras explicitamente salvas por desafio nesta sessão. */
   savedByChallenge: Record<string, string[]>
   /** Memória persistível por NPC (afinidade, tags, desconto/preço, pistas, concluídos). */
@@ -759,6 +761,7 @@ function closeDialog(g: Game, near: string) {
   s.lastNpcAsk = null
   s.lastProfessionResult = null
   s.purchaseError = null
+  if (s.arvoreSeguranca && near) delete s.arvoreSeguranca[near]
   if (s.activeNpcFocus === near && !ativs(g).some(({ def, rt }) => rt.mantemFoco(g, def, near))) {
     s.activeNpcFocus = null
   }

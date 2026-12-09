@@ -4,7 +4,7 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { recordEvidence, type Game } from '../game.ts'
 import { applyReward } from '../rpg.ts'
 import { dueWords, review, saveWord } from '../vocab.ts'
-import type { Evidencia, ResultadoTurno } from './tipos.ts'
+import type { Evidencia, ItemCadernoAula, ResultadoTurno } from './tipos.ts'
 import { langDe } from './livro.ts'
 
 /** Formas que a revisão espaçada pede hoje neste idioma (para o morador reusar, se couber). */
@@ -79,4 +79,38 @@ export function aplicarVenda(g: Game, r: ResultadoTurno, npcNome: string) {
   for (const e of ev) s.events.push({ ...e, t: s.t })
   s.memoryRevision++
   return true
+}
+
+/**
+ * Recapitulação da cena-aula (fase 5): salva 3–6 itens no Caderno e na revisão espaçada (`vocab.ts`),
+ * sem criar SRS paralelo. Aceita objetos `ItemCadernoAula` ou strings simples.
+ */
+export function aplicarRecapitulacaoAula(
+  g: Game,
+  itens: readonly (ItemCadernoAula | string)[],
+  opts: { lang: string; npc: string; pautaId?: string; agora: number },
+): number {
+  const s = g.state
+  let salvos = 0
+  for (const bruto of itens) {
+    const orig = (typeof bruto === 'string' ? bruto : bruto.orig ?? '').trim()
+    if (!orig) continue
+    const pt = typeof bruto === 'string' ? '' : (bruto.pt ?? '').trim()
+    const nota = typeof bruto === 'string' ? '' : (bruto.nota ?? '').trim()
+    const prefixo = opts.pautaId ? `aula (${opts.pautaId}) com ${opts.npc}` : `aula com ${opts.npc}`
+    const contexto = (nota ? `${prefixo}: ${nota}` : prefixo).slice(0, 160)
+    saveWord(s.vocab, {
+      lang: opts.lang,
+      termo: orig,
+      pt: pt || orig,
+      contexto,
+      fonte: 'dialogo',
+      now: opts.agora,
+      saved: true,
+      heard: true,
+    })
+    salvos++
+  }
+  if (salvos > 0) s.memoryRevision++
+  return salvos
 }
