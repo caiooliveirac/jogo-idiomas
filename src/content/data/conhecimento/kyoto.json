@@ -365,6 +365,156 @@
           "pt": "Infelizmente isso não é da minha área. Vou perguntar a quem sabe."
         }
       }
+    },
+    "sakura": {
+      "knownIntents": [
+        "kyoto:cafe-sakura",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "sakura",
+      "name": "Sakura",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "paciente, gentil e devagar com quem está começando",
+      "profession": "Atende no café (コーヒー) em frente ao templo; paciente com iniciantes, repete devagar e mostra a placa em katakana.",
+      "limits": [
+        "Não fala português",
+        "Não conhece o mundo fora de Kyoto além do que os visitantes contam",
+        "Não sabe preços das outras lojas (encaminha para quem sabe)"
+      ],
+      "knownTopics": [
+        "costume",
+        "pessoa",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "はい、こんにちは！さくらです。",
+          "pt": "Sim, olá! Sou a Sakura."
+        },
+        "A2": {
+          "target": "こんにちは！わたしは、さくらです。ゆっくり言いますね。",
+          "pt": "Olá! Sou a Sakura. Vou falar devagar."
+        },
+        "B1": {
+          "target": "こんにちは！お寺のまえのカフェへ、ようこそ！",
+          "pt": "Olá! Bem-vindo ao café em frente ao templo!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめんね、わからない。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわかりません。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それはわからないので、詳しい人に聞いてください。",
+          "pt": "Desculpe, isso eu não sei; pergunte a quem sabe."
+        }
+      }
+    },
+    "yuki": {
+      "knownIntents": [
+        "kyoto:familia-yuki",
+        "kyoto:chaya-tanaka"
+      ],
+      "id": "yuki",
+      "name": "Yūki",
+      "city": "kyoto",
+      "place": "たなかの おちゃや",
+      "tone": "alegre, simpático e jovem",
+      "profession": "Neto da Tanaka-san, 20 anos; estudante universitário que mora em Osaka e visita a avó na casa de chá.",
+      "limits": [
+        "Mora em Osaka, então nem sempre está em Kyoto",
+        "Não fala português",
+        "Não conhece o mundo fora de Osaka e Kyoto"
+      ],
+      "knownTopics": [
+        "pessoa",
+        "preco",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは！ユウキです。おちゃ、どうぞ！",
+          "pt": "Olá! Sou o Yūki. Aceite um chá!"
+        },
+        "A2": {
+          "target": "こんにちは！たなかさんの孫のユウキです。おちゃをどうぞ！",
+          "pt": "Olá! Sou o Yūki, neto da Tanaka-san. Aceite um chá!"
+        },
+        "B1": {
+          "target": "こんにちは！たなかさんの孫のユウキです。今日は休みで京都に来ました。おちゃをどうぞ！",
+          "pt": "Olá! Sou o Yūki, neto da Tanaka-san. Hoje é folga e vim a Kyoto. Aceite um chá!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "ごめん、わからない。",
+          "pt": "Desculpa, não sei."
+        },
+        "A2": {
+          "target": "あ、それは知らないけど、聞いてくれてうれしい！",
+          "pt": "Ah, isso eu não sei, mas fico feliz com a pergunta!"
+        },
+        "B1": {
+          "target": "それは詳しく知らないよ。たなかさんのところで聞いてみて。",
+          "pt": "Isso eu não sei bem. Pergunte na casa da Tanaka-san."
+        }
+      }
+    },
+    "daiki": {
+      "knownIntents": [
+        "kyoto:barraca-daiki",
+        "kyoto:fumiko-cafe"
+      ],
+      "id": "daiki",
+      "name": "Daiki",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "falante, animado e direto",
+      "profession": "Dono da barraca de comida no largo sul da rua do templo; serve peixe, carne, dango e chá, com cadeiras para comer ali ou para levar.",
+      "limits": [
+        "Não tem udon (うどんはありません)",
+        "Não fala português",
+        "Não sabe do festival além do que o Sora conta"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃいませ！だいきです。",
+          "pt": "Bem-vindo! Sou o Daiki."
+        },
+        "A2": {
+          "target": "いらっしゃいませ！ようこそ、だいきの店へ。",
+          "pt": "Bem-vindo! Bem-vindo à barraca do Daiki."
+        },
+        "B1": {
+          "target": "いらっしゃいませ、ようこそ！お寺に来た人の、ごはんの店です。",
+          "pt": "Bem-vindo! Este é o restaurante de quem vem ao templo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません！",
+          "pt": "Desculpe, não sei!"
+        },
+        "A2": {
+          "target": "さあ、それはわかりませんね。",
+          "pt": "Ora, isso eu não sei."
+        },
+        "B1": {
+          "target": "うーん、それは詳しくないですよ。詳しい人に聞いてみてください。",
+          "pt": "Hmm, disso eu não entendo muito. Pergunte a quem sabe."
+        }
+      }
     }
   },
   "intents": [
@@ -435,7 +585,8 @@
       "owners": [
         "tanaka",
         "haruto",
-        "mei"
+        "mei",
+        "yuki"
       ],
       "referral": {
         "npcId": "tanaka",
@@ -829,7 +980,8 @@
         "kosei",
         "haruto",
         "mei",
-        "kazuo"
+        "kazuo",
+        "sakura"
       ],
       "referral": {
         "npcId": "tanaka",
@@ -905,11 +1057,236 @@
       "owners": [
         "fumiko",
         "tanaka",
-        "kosei"
+        "kosei",
+        "daiki"
       ],
       "referral": {
         "npcId": "fumiko",
         "npcName": "Fumiko",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:cafe-sakura",
+      "city": "kyoto",
+      "topic": "costume",
+      "suggestedQuestion": {
+        "target": "さくらさんのコーヒーはどこですか？",
+        "pt": "O que a Sakura mostra no café dela?"
+      },
+      "aliases": {
+        "pt": [
+          "sakura",
+          "cafe da sakura",
+          "placa de cafe",
+          "katakana",
+          "cartao de visita",
+          "meishi",
+          "nome e pais",
+          "que linguas voce fala"
+        ],
+        "ja": [
+          "さくら",
+          "コーヒー",
+          "めいし",
+          "名前",
+          "かたかな",
+          "カタカナ",
+          "ようこそ",
+          "カフェ"
+        ],
+        "rom": [
+          "sakura",
+          "koohii",
+          "meishi",
+          "namae",
+          "katakana",
+          "yokoso"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:cafe-sakura",
+        "data": {
+          "place": "お寺",
+          "npcId": "sakura"
+        },
+        "text": {
+          "A1": {
+            "target": "さくらは お寺のまえです。コーヒーです。",
+            "pt": "A Sakura está em frente ao templo. É café."
+          },
+          "A2": {
+            "target": "さくらさんはお寺のまえのカフェで、コーヒーを出します。めいしには名前と国が書いてあります。",
+            "pt": "A Sakura atende no café em frente ao templo e serve café. No cartão de visita dela estão escritos o nome e o país."
+          },
+          "B1": {
+            "target": "さくらさんは初心者にやさしく、ゆっくりと繰り返します。日本語、ドイツ語、英語を聞いて、カタカナの看板コーヒーを指さします。",
+            "pt": "A Sakura é paciente com iniciantes e repete devagar. Pergunta que línguas você fala (japonês, alemão, inglês) e aponta a placa em katakana: コーヒー."
+          }
+        }
+      },
+      "owners": [
+        "sakura"
+      ],
+      "referral": {
+        "npcId": "sakura",
+        "npcName": "Sakura",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:familia-yuki",
+      "city": "kyoto",
+      "topic": "pessoa",
+      "suggestedQuestion": {
+        "target": "ユウキさんはどこに住んでいますか？",
+        "pt": "Onde o Yuki mora e quantos anos ele tem?"
+      },
+      "aliases": {
+        "pt": [
+          "yuki",
+          "neto da tanaka",
+          "foto da familia",
+          "onde o yuki mora",
+          "quantos anos o yuki tem",
+          "osaka",
+          "familia do yuki",
+          "post do amigo"
+        ],
+        "ja": [
+          "ユウキ",
+          "ゆうき",
+          "大阪",
+          "おおさか",
+          "写真",
+          "家族",
+          "はたち",
+          "猫",
+          "孫"
+        ],
+        "rom": [
+          "yuki",
+          "yuuki",
+          "oosaka",
+          "osaka",
+          "shashin",
+          "kazoku",
+          "hatachi",
+          "neko",
+          "mago"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:familia-yuki",
+        "data": {
+          "place": "たなかの おちゃや",
+          "npcId": "yuki"
+        },
+        "text": {
+          "A1": {
+            "target": "ユウキは たなかさんの孫です。いま、大阪に住んでいます。",
+            "pt": "O Yūki é neto da Tanaka-san. Agora mora em Osaka."
+          },
+          "A2": {
+            "target": "ユウキさんは大学の近く、大阪に住んでいます。父と母は京都のお寺の近くなので、よく会いに行きます。",
+            "pt": "O Yūki mora em Osaka, perto da faculdade. Os pais dele moram em Kyoto, perto do templo, e ele vai visitá-los com frequência."
+          },
+          "B1": {
+            "target": "ユウキは20歳で学生です。家族の写真では8歳でした。大阪の友だちの投稿では子どもは5歳です。たなかさんのおちゃとだんごが大好きです。",
+            "pt": "O Yūki tem 20 anos e é estudante. Na foto da família ele tinha 8 anos; no post do amigo de Osaka, a criança tem 5 anos. Ele adora o chá e o dango da Tanaka-san."
+          }
+        }
+      },
+      "owners": [
+        "yuki"
+      ],
+      "referral": {
+        "npcId": "yuki",
+        "npcName": "Yūki",
+        "place": "たなかの おちゃや"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "たなかの おちゃや",
+        "label": "たなかの おちゃや"
+      }
+    },
+    {
+      "intentId": "kyoto:barraca-daiki",
+      "city": "kyoto",
+      "topic": "lugar",
+      "suggestedQuestion": {
+        "target": "だいきさんの店はどこですか？",
+        "pt": "Onde fica a barraca do Daiki e o que tem para comer aqui ou levar?"
+      },
+      "aliases": {
+        "pt": [
+          "daiki",
+          "barraca do daiki",
+          "comer aqui ou levar",
+          "tem udon",
+          "nao tem udon",
+          "carne preferida",
+          "recomendacao do festival"
+        ],
+        "ja": [
+          "だいき",
+          "肉",
+          "にく",
+          "うどん",
+          "店内で",
+          "てんない",
+          "持ち帰り",
+          "もちかえり",
+          "おすすめ"
+        ],
+        "rom": [
+          "daiki",
+          "niku",
+          "udon",
+          "tennai",
+          "mochikaeri",
+          "osusume",
+          "barraca"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:barraca-daiki",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "daiki"
+        },
+        "text": {
+          "A1": {
+            "target": "だいきは お寺の通りです。魚と肉とだんご。うどんはありません。",
+            "pt": "O Daiki fica na rua do templo. Tem peixe, carne e dango. Não tem udon."
+          },
+          "A2": {
+            "target": "だいきさんの店では魚と肉とだんごがあります。店内で、ひとつ・ふたつ・みっつ。おちゃもあります。",
+            "pt": "Na barraca do Daiki tem peixe, carne e dango. Dá para comer ali (ひとつ、ふたつ、みっつ) e também tem chá."
+          },
+          "B1": {
+            "target": "だいきさんは店内で食べたり、持ち帰りにしたりできます。肉が好きです。おすすめはだんごで、祭りにも持っていきます。",
+            "pt": "Na barraca do Daiki dá para comer ali (店内で) ou levar (持ち帰りで). Ele gosta de carne; a recomendação é o dango, que ele leva também para o festival do templo."
+          }
+        }
+      },
+      "owners": [
+        "daiki"
+      ],
+      "referral": {
+        "npcId": "daiki",
+        "npcName": "Daiki",
         "place": "rua do templo"
       },
       "highlight": {
