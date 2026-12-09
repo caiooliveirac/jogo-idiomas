@@ -821,6 +821,159 @@
           "pt": "Desculpe, isso não é do atendimento da loja; pergunte a quem sabe."
         }
       }
+    },
+    "kenji": {
+      "knownIntents": [
+        "kyoto:konbini-kenji",
+        "kyoto:ajuda-costumes"
+      ],
+      "id": "kenji",
+      "name": "Kenji",
+      "city": "kyoto",
+      "place": "rua do templo",
+      "tone": "brincalhão, direto e amistoso",
+      "profession": "Atendente do konbini na Ninenzaka, na rua do templo: marmita 500 ienes, água 100 ienes, dango 200 ienes (hoje com desconto pela metade, 100 ienes); no caixa pergunta sobre sacola, esquentar a marmita e hashi.",
+      "limits": [
+        "Não serve a casa de chá da Tanaka-san (o dango mitarashi com chá verde é lá)",
+        "Não empresta ferramentas nem vende formão (isso é com o Ren e o Sato)",
+        "Não conhece plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "preco",
+        "profissao",
+        "lugar"
+      ],
+      "intro": {
+        "A1": {
+          "target": "いらっしゃいませ！けんじです。",
+          "pt": "Bem-vindo! Sou o Kenji."
+        },
+        "A2": {
+          "target": "いらっしゃいませ！コンビニのけんじです。",
+          "pt": "Bem-vindo! Sou o Kenji, do konbini."
+        },
+        "B1": {
+          "target": "いらっしゃいませ！にねんざかのコンビニのけんじです。",
+          "pt": "Bem-vindo! Sou o Kenji, do konbini da Ninenzaka."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それはコンビニの案内ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é do atendimento do konbini; pergunte a quem sabe."
+        }
+      }
+    },
+    "yamada": {
+      "knownIntents": [
+        "kyoto:templo-yamada",
+        "kyoto:templo-kosei"
+      ],
+      "id": "yamada",
+      "name": "Yamada-san",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "calmo, prestativo e tranquilo",
+      "profession": "Zelador do templo: recebe quem entra (adulto 100 ienes, criança grátis); na folga de ontem foi cedo ao templo com tempo bom, tomou um chá gostoso e barato, tirou foto do templo e do chá e é amigo da Mika.",
+      "limits": [
+        "Não vende comida nem produtos (dango, marmita e chá são da Tanaka-san e do Kenji)",
+        "Não conhece plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não sabe preços das lojas da rua do templo (isso é com o Kenji e o Sato)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "preco",
+        "lugar",
+        "costume"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは。やまだです。",
+          "pt": "Olá. Sou o Yamada."
+        },
+        "A2": {
+          "target": "こんにちは。お寺のやまだです。",
+          "pt": "Olá! Sou o Yamada, do templo."
+        },
+        "B1": {
+          "target": "こんにちは。このお寺のやまだです。",
+          "pt": "Olá! Sou o Yamada, deste templo."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それはわからないですね。",
+          "pt": "Desculpe, isso eu não sei."
+        },
+        "B1": {
+          "target": "すみません、それはお寺の案内の範囲ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da alçada do templo; pergunte a quem sabe."
+        }
+      }
+    },
+    "mika": {
+      "knownIntents": [
+        "kyoto:viagens-mika",
+        "kyoto:estacao-viagem"
+      ],
+      "id": "mika",
+      "name": "Mika",
+      "city": "kyoto",
+      "place": "お寺",
+      "tone": "curiosa, animada e acolhedora",
+      "profession": "Amiga do Yamada-san, perto do templo: adora viajar e escreve relatos sobre os passeios; ano passado foi pela primeira vez a uma fonte termal e depois tomou chá (com pouco tempo); na próxima folga planeja voltar à fonte termal, comer dango e encontrar uma amiga; conhece o Yamada-san e a Mei.",
+      "limits": [
+        "Não vende comida nem produtos (dango e chá são da Tanaka-san e do Kenji)",
+        "Não conhece preços de lojas nem a entrada do templo (isso é com o Kenji e o Yamada-san)",
+        "Não orienta sobre plataformas nem anúncios de trens (isso é com o Sota, na estação)",
+        "Não fala português"
+      ],
+      "knownTopics": [
+        "viagem",
+        "lugar",
+        "pessoa"
+      ],
+      "intro": {
+        "A1": {
+          "target": "こんにちは、みかです。",
+          "pt": "Olá, sou a Mika."
+        },
+        "A2": {
+          "target": "こんにちは！みかです。",
+          "pt": "Olá! Sou a Mika."
+        },
+        "B1": {
+          "target": "あ、こんにちは。みかです。",
+          "pt": "Ah, olá! Sou a Mika."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "すみません、わかりません。",
+          "pt": "Desculpe, não sei."
+        },
+        "A2": {
+          "target": "すみません、それは詳しくないです。",
+          "pt": "Desculpe, disso eu não entendo muito."
+        },
+        "B1": {
+          "target": "すみません、それは私の担当ではないので、詳しい人に聞いてみてください。",
+          "pt": "Desculpe, isso não é da minha parte; pergunte a quem entende."
+        }
+      }
     }
   },
   "intents": [
@@ -1056,7 +1209,8 @@
         "kosei",
         "mei",
         "fumiko",
-        "sora"
+        "sora",
+        "yamada"
       ],
       "referral": {
         "npcId": "kosei",
@@ -1209,7 +1363,8 @@
         "haruto",
         "kazuo",
         "tanaka",
-        "sota"
+        "sota",
+        "mika"
       ],
       "referral": {
         "npcId": "haruto",
@@ -1293,7 +1448,8 @@
         "kazuo",
         "sakura",
         "aoi",
-        "naoko"
+        "naoko",
+        "kenji"
       ],
       "referral": {
         "npcId": "tanaka",
@@ -2063,6 +2219,248 @@
         "kind": "mapa",
         "place": "rua do templo",
         "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:konbini-kenji",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "けんじさんのコンビニで、おべんとうはいくらですか？",
+        "pt": "Quanto custa a marmita no konbini do Kenji?"
+      },
+      "aliases": {
+        "pt": [
+          "kenji",
+          "konbini do kenji",
+          "marmita no konbini do kenji",
+          "obento no konbini do kenji",
+          "hangaku",
+          "waribiki",
+          "meio preco no konbini do kenji",
+          "fukuro no caixa do kenji",
+          "hashi no caixa do kenji",
+          "dango com desconto no konbini do kenji"
+        ],
+        "ja": [
+          "けんじ",
+          "コンビニ",
+          "おべんとう",
+          "お弁当",
+          "わりびき",
+          "はんがく",
+          "半額",
+          "割引",
+          "ふくろ",
+          "おはし",
+          "あたためますか",
+          "けんじのコンビニ",
+          "だんごわりびき",
+          "だんごはんがく"
+        ],
+        "rom": [
+          "kenji",
+          "kenji no kombini",
+          "obento wa ikura",
+          "waribiki",
+          "hangaku",
+          "fukuro wa irimasu ka",
+          "ohashi wa irimasu ka",
+          "atatamemasu ka"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:konbini-kenji",
+        "data": {
+          "place": "rua do templo",
+          "npcId": "kenji",
+          "obentoCents": 500,
+          "mizuCents": 100,
+          "dangoCents": 200,
+          "dangoMeioCents": 100,
+          "totalCents": 600
+        },
+        "text": {
+          "A1": {
+            "target": "けんじはコンビニにいます。おべんとうは500円です。みずは100円です。だんごは200円です。きょうはわりびきで、だんごは半額100円です。おべんとうとだんごで600円です。",
+            "pt": "O Kenji fica no konbini. A marmita custa 500 ienes. A água custa 100 ienes. O dango custa 200 ienes. Hoje está com desconto: o dango sai por 100 ienes (metade do preço). Marmita e dango juntos custam 600 ienes."
+          },
+          "A2": {
+            "target": "にねんざかのコンビニのけんじさんです。おべんとうは500円、水は100円、だんごは200円ですが、きょうは割引で半額の100円です。だんごは一、二、三の3つ入りです。おべんとうとだんごを選ぶとぜんぶで600円で、ふくろはいるか、と聞きます。おべんとう、あたためますか、おはしも聞きます。",
+            "pt": "O Kenji é do konbini da Ninenzaka. A marmita custa 500 ienes, a água 100 ienes e o dango 200 ienes, mas hoje está com desconto (waribiki) e sai pela metade (hangaku), 100 ienes. O dango tem 3 bolinhas (一、二、三). Marmita e dango juntos custam 600 ienes. No caixa ele pergunta se precisa de sacola (ふくろ), se quer esquentar a marmita (あたためますか) e se precisa de hashi (おはし)."
+          },
+          "B1": {
+            "target": "にねんざかのコンビニのけんじさんは、さとうさんの店で買った客にも声をかけます。おべんとう500円、水100円、だんごは200円で、きょうは割引で半額の100円です。ぜんぶで600円で、ふくろはいるか、あたためますか、おはしはいるかと聞きます。おちゃは200グラムでも頼めます。",
+            "pt": "O Kenji, do konbini da Ninenzaka, reconhece quem comprou na loja do Sato-san. A marmita custa 500 ienes, a água 100 ienes e o dango 200 ienes, mas hoje está com desconto e sai pela metade, 100 ienes. No total 600 ienes; ele pergunta se precisa de sacola, se esquenta e se inclui hashi. O chá a granel também era pedido em 200 gramas."
+          }
+        }
+      },
+      "owners": [
+        "kenji"
+      ],
+      "referral": {
+        "npcId": "kenji",
+        "npcName": "Kenji",
+        "place": "rua do templo"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "rua do templo",
+        "label": "rua do templo"
+      }
+    },
+    {
+      "intentId": "kyoto:templo-yamada",
+      "city": "kyoto",
+      "topic": "preco",
+      "suggestedQuestion": {
+        "target": "やまださんの料金は、大人何円ですか？",
+        "pt": "Quanto paga um adulto para entrar no templo, segundo o Yamada-san?"
+      },
+      "aliases": {
+        "pt": [
+          "yamada",
+          "zelador do templo yamada",
+          "entrada do templo com o yamada",
+          "ingresso do templo",
+          "quanto paga adulto no templo",
+          "adulto 100 ienes no templo",
+          "crianca gratis no templo",
+          "foto do templo e do cha com o yamada"
+        ],
+        "ja": [
+          "やまだ",
+          "料金",
+          "大人",
+          "子ども無料",
+          "お寺の料金",
+          "大人百円",
+          "お寺のやまだ",
+          "お寺の入り口",
+          "お寺の写真"
+        ],
+        "rom": [
+          "yamada",
+          "yamada no ryokin",
+          "otona hyaku en",
+          "kodomo muryo",
+          "otona wa hyaku en desu",
+          "kodomo wa muryo desu",
+          "otera no yamada",
+          "otera to ocha no shashin"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:templo-yamada",
+        "data": {
+          "place": "お寺",
+          "npcId": "yamada",
+          "otonaCents": 100,
+          "kodomoCents": 0
+        },
+        "text": {
+          "A1": {
+            "target": "やまだはお寺にいます。大人は100円です。子どもは無料です。きのうは休みで、はやくお寺に行きました。雨じゃなかったです。おちゃはおいしかったです。写真も撮りました。",
+            "pt": "O Yamada fica no templo. Adulto paga 100 ienes. Criança é grátis. Ontem foi sua folga: ele foi cedo ao templo. Não choveu. O chá estava delicioso. Ele também tirou fotos."
+          },
+          "A2": {
+            "target": "お寺のやまださんは、大人100円、子ども無料の料金を案内します。きのうの休みは朝早くお寺に行きました。雨じゃなくて、いい天気で、静かでした。おちゃは高くなくて、おいしかったです。お寺とおちゃの写真も撮りました。友だちのみかさんは旅行が好きです。",
+            "pt": "O Yamada-san, do templo, orienta sobre o preço: adulto 100 ienes e criança grátis. Na folga de ontem, foi bem cedo ao templo: não choveu, o tempo estava bom e estava tranquilo. O chá não era caro e estava delicioso. Ele também tirou fotos do templo e do chá. A amiga Mika adora viajar."
+          },
+          "B1": {
+            "target": "やまださんはお寺の入口で料金を案内します。大人は100円で、子どもは無料です。きのうの休みは朝早くお寺に行って、雨じゃなくて、いい天気で、人が少なくて静かでした。おちゃは安くて、おいしかったです。やまださんは写真も撮りました。お寺とおちゃの写真です。友だちのみかさんは旅行が大好きです。",
+            "pt": "O Yamada-san orienta sobre o preço na entrada do templo: adulto paga 100 ienes e criança é grátis. Na folga de ontem, foi bem cedo ao templo: não choveu, o tempo estava ótimo, com pouca gente e tranquilo. O chá era barato e delicioso. O Yamada tirou fotos: do templo e do chá. A amiga Mika adora viajar."
+          }
+        }
+      },
+      "owners": [
+        "yamada"
+      ],
+      "referral": {
+        "npcId": "yamada",
+        "npcName": "Yamada-san",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
+      }
+    },
+    {
+      "intentId": "kyoto:viagens-mika",
+      "city": "kyoto",
+      "topic": "viagem",
+      "suggestedQuestion": {
+        "target": "みかさんの温泉への旅行はいつですか？",
+        "pt": "Quando a Mika vai viajar de novo para uma fonte termal?"
+      },
+      "aliases": {
+        "pt": [
+          "mika",
+          "viagens da mika",
+          "fonte termal com a mika",
+          "onsen com a mika",
+          "relato de viagem da mika",
+          "planos de folga da mika",
+          "o que a mika quer fazer no japao",
+          "proxima folga da mika",
+          "amiga do yamada mika"
+        ],
+        "ja": [
+          "みか",
+          "温泉",
+          "旅行",
+          "りょこう",
+          "みかの温泉",
+          "休みの予定",
+          "旅行の話",
+          "また温泉へ行きたいです"
+        ],
+        "rom": [
+          "mika",
+          "mika no ryoko",
+          "mika no onsen",
+          "onsen e ikitai desu",
+          "mata onsen e ikitai desu",
+          "ryoko no hanashi",
+          "yasumi no yotei",
+          "hajimete onsen ni ikimashita"
+        ]
+      },
+      "fact": {
+        "id": "fact:kyoto:viagens-mika",
+        "data": {
+          "place": "お寺",
+          "npcId": "mika"
+        },
+        "text": {
+          "A1": {
+            "target": "みかはお寺の近くにいます。旅行が好きです。温泉へ行きたいです。去年、初めて温泉に行きました。そのあと、おちゃを飲みました。",
+            "pt": "A Mika fica perto do templo. Ela adora viajar. Quer ir a uma fonte termal. No ano passado, foi a uma fonte termal pela primeira vez. Depois tomou chá."
+          },
+          "A2": {
+            "target": "みかさんは旅行の話をよく書きます。去年、初めて温泉に行きました。そのあと、おちゃを飲みました。でも、時間がありませんでした。今度の休みは、また温泉へ行きます。あと、だんごを食べたいです。友だちに会います。",
+            "pt": "A Mika escreve muito sobre viagens. No ano passado, foi a uma fonte termal pela primeira vez. Depois tomou chá, mas não teve tempo. Na próxima folga vai de novo a uma fonte termal. Também quer comer dango e encontrar uma amiga."
+          },
+          "B1": {
+            "target": "やまださんの友だちのみかさんは旅行が大好きで、旅行の話をよく書きます。去年、初めて京都の近くの温泉に入りました。そのあと、おちゃを飲みました。すごくよかったですが、時間が全然ありませんでした。来週、また温泉へ行きます。近くのお店でだんごを食べたいです。それに、むこうで友だちに会います。メイさんはお寺にいます。",
+            "pt": "A Mika, amiga do Yamada-san, adora viajar e escreve muito sobre viagens. No ano passado, entrou pela primeira vez numa fonte termal pertinho de Kyoto e depois tomou chá. Foi ótimo, mas não teve tempo nenhum. Semana que vem vai de novo à fonte termal, quer comer dango numa loja ali perto e encontrar uma amiga. A Mei fica no templo."
+          }
+        }
+      },
+      "owners": [
+        "mika"
+      ],
+      "referral": {
+        "npcId": "mika",
+        "npcName": "Mika",
+        "place": "お寺"
+      },
+      "highlight": {
+        "kind": "mapa",
+        "place": "お寺",
+        "label": "お寺"
       }
     }
   ]
