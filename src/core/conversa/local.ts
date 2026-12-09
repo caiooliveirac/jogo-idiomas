@@ -233,7 +233,12 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
     || (o.rom && t.includes(normalizar(lang, o.rom)) && (lang !== 'zh' || pinyinCompativel(e.entrada, o.rom))))
   const pedido = f.oferece?.length ? pedidoLocal(f, t, crua, latino, e.itens) : null
   const o = obj ?? (f.objetos.length ? sorteio(f.objetos, e.turno) : undefined)
-  if (!pedido && o && (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || enOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man'))) {
+  // Em inglês, citar uma mala não é pedir seu nome ("Where is the suitcase?").
+  // Só a identificação explícita ou o nome isolado é atendido por este repertório determinístico.
+  const vocabEn = en && (enOque || (obj && nomeObjetoEn(
+    t.trim().replace(/^(?:what (?:is|are) |what s |whats |how do you say |what do you call |o que e |como se diz )/, ''), obj, e.itens,
+  )))
+  if (!pedido && o && (en ? vocabEn : (obj || tem(t, ...kana('なんですか', '什么')) || pinyin('shenme') || arOque || frOque || tem(crua, 'o que é', 'o que e', 'como se diz') || diz('Was ist das', 'Was ist', 'Wie heißt das', 'Wie sagt man')))) {
     const fala: Fala = lang === 'ja' ? { orig: `${o.orig}です。`, rom: `${o.rom} desu.`, pt: `É ${o.pt}.` }
       : lang === 'zh' ? { orig: `这是${o.orig}。`, rom: `Zhè shì ${o.rom}.`, pt: `Isto é ${o.pt}.` }
         : lang === 'de' ? { orig: `Das ist ${o.orig}.`, rom: '', pt: `Isto é ${o.pt}.` }
@@ -286,11 +291,13 @@ function responderLocal(e: EntradaLocal): RespostaNpc & { limiteLocal?: boolean 
   if (f.oferece?.length && tem(t, ...kana('ください', 'おねがいします', '要', 'عايز'))) {
     return base({ fala: [sorteio(L.obrigado, e.turno)], sentido: 'pediu algo', assunto: 'pedido', acao: 'oferecer_item', item: f.oferece[0].item, sugestoes: sug })
   }
-  if (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
-    || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut')) {
+  if ((!en || !/[?？]/.test(e.entrada) || ehEntradaApresentacao(e.entrada, lang)) && (tem(t, ...kana('こんにちは', 'おはよう', 'こんばんは', '你好', '您好', '早上好', 'اهلا', 'السلام')) || pinyin('nihao', 'ninhao', 'zaoshanghao') || arOi || frOi || enOi || OI_PT.test(crua)
+    || diz('Hallo', 'Guten Morgen', 'Guten Tag', 'Guten Abend', 'Grüß Gott', 'Moin', 'Servus', 'Hi', 'Bonjour', 'Salut'))) {
     return base({ fala: [sorteio(m.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno), ...(e.pergunta ? [e.pergunta.fala] : [])], sentido: 'cumprimentou', assunto: 'cumprimento', sugestoes: sug })
   }
-  const ocupadas = poolOcupado(lang, m.ultimasFalas)
+  const falasRecentes = m.recentes.filter(x => x.quem === 'npc' && x.texto).slice(-2)
+    .map(x => ({ orig: x.texto, rom: '', pt: '' }))
+  const ocupadas = poolOcupado(lang, [...m.ultimasFalas, ...falasRecentes])
   return marcarLimite(base({
     fala: [{ ...sorteio([...ocupadas], e.turno) }],
     entendeu: false, sentido: pt ? 'escreveu em português' : 'algo que o modo local não entende', assunto: m.assuntos[0] ?? '', sugestoes: sug,
@@ -485,6 +492,14 @@ function citaObjetoLatino(t: string, o: Ficha['objetos'][number], lang: string, 
   return Boolean(lex?.formas?.some(forma => contemPalavras(t, forma)))
 }
 
+// Identificação/vocabulário: o objeto inteiro (ou uma forma lexical/alias) sozinho.
+function nomeObjetoEn(texto: string, o: Ficha['objetos'][number], itens: readonly ItemCurriculo[]): boolean {
+  const limpar = (s: string) => normalizarLatino(s).trim().replace(/^(?:the|a|an|some|o|os|as|um|uma) /, '')
+  const chave = limpar(texto)
+  const lex = itens.find(i => i.id === `en.lex.${enSlug(o.orig)}`)
+  return [o.orig, o.pt, ...(lex?.formas ?? [])].some(s => limpar(s) === chave)
+}
+
 /** O nome do item como palavra inteira, no singular ou no plural alemão (Brezel/Brezeln, Nusszopf/Nusszöpfe, Kaffee/Kaffees).
  *  O plural importa: "Zwei Brezeln, bitte" é pedido A1 e o motor com API já o aceita (de.lex.Brezel tem a forma no plural). */
 function casaItem(t: string, nome: string): boolean {
@@ -592,9 +607,9 @@ function ehEntradaApresentacao(entrada: string, lang: string): boolean {
 function ehTurnoApresentacao(ctx: ContextoSugestoes): boolean {
   const lang = ctx.ficha.lang
   const assuntoNorm = semAcento((ctx.assunto ?? '').trim().toLowerCase())
-  if (assuntoNorm && ASSUNTO_APRESENTACAO.test(assuntoNorm)) return true
   const ent = (ctx.entrada ?? '').trim()
   if (ent) return ehEntradaApresentacao(ent, lang)
+  if (assuntoNorm && ASSUNTO_APRESENTACAO.test(assuntoNorm)) return true
   if (assuntoNorm) return false
   if (ctx.abrir) return true
   const ultimas = ctx.ultimasFalas ?? []
@@ -643,6 +658,9 @@ function citaObjetoNoTexto(
   itens: readonly ItemCurriculo[],
 ): boolean {
   if (compostoCitado(textoPt, o.pt) || citaEmPortugues(textoPt, o.pt)) return true
+  // Para sugestões, "bag" também retoma a mala da ficha (green bag no enredo),
+  // sem transformar esse sinônimo genérico em evidência de domínio de "suitcase".
+  if (lang === 'en' && enSlug(o.orig) === 'suitcase' && contemPalavras(textoNativoNorm, 'bag')) return true
   if (ehLatino(lang)) return citaObjetoLatino(textoNativoNorm, o, lang, itens)
   if (lang === 'arz') {
     const arEsp = ` ${grafiaAr(textoNativo).split(/[^\u0621-\u064A0-9a-z]+/).filter(Boolean).join(' ')} `
@@ -866,6 +884,7 @@ export function sugestoesContextuais(ctx: ContextoSugestoes): Fala[] {
 
   // (a) Sugestões já presentes, filtrando apresentação solta fora de abertura/cumprimento.
   for (const s of ctx.existentes ?? []) add(s)
+  if (out.length >= 2) return out
 
   const ultimas = ctx.ultimasFalas ?? []
   const textoNativo = [ctx.entrada ?? '', ...ultimas.map(f => f.orig)].join(' ')
@@ -875,6 +894,18 @@ export function sugestoesContextuais(ctx: ContextoSugestoes): Fala[] {
   // (b) Alternativas/respostas das oportunidades relacionadas ao assunto/turno recente.
   const opsRanqueadas = ranquearOportunidades(ficha, itens, ultimas, textoNativo, textoNativoNorm, textoPt, ctx.adaptacao, ctx.assuntosNpc)
   const opsDiretas = opsRanqueadas.filter(x => x.score >= 4).map(x => x.op)
+  const entradaPt = semAcento((ctx.entrada ?? '').toLowerCase())
+  const objetosDiretos = ficha.objetos.filter(o => entradaNorm && (
+    citaObjetoNoTexto(lang, o, ctx.entrada ?? '', entradaNorm, entradaPt, itens)
+    || tokensConteudo(o.nota).some(tok => contemPalavras(entradaPt, tok))
+  ))
+  // A pergunta nova tem prioridade sobre a unidade em estudo e os objetos mencionados na abertura.
+  // Duas formas sobre o mesmo objeto evitam preencher os chips com assunto alheio.
+  if (!permiteApres && objetosDiretos.length) {
+    for (const o of objetosDiretos) add(fraseSobreObjeto(ficha, o, 0))
+    for (const o of objetosDiretos) add(fraseSobreObjeto(ficha, o, 2))
+    if (out.length >= 2) return out
+  }
   for (const op of opsDiretas) {
     for (const alt of op.alternativas) {
       const altNorm = normalizar(lang, alt.orig)

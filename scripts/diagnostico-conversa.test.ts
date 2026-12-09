@@ -124,6 +124,7 @@ describe('scripts/diagnostico-conversa.mjs', () => {
     expect(diag.logs.conversa.ok).toBe(24)
     expect(diag.logs.conversa.falhas).toEqual({
       tetoDiario: 1,
+      semChave: 0,
       erroApi: 1,
       abortado: 1,
       recusa: 1,
@@ -176,6 +177,35 @@ describe('scripts/diagnostico-conversa.mjs', () => {
     expect(cli.status).toBe(0)
     expect(cli.stdout).toContain('Diagnóstico da conversa livre')
     expect(cli.stdout).toContain('conta-caio')
+  })
+
+  it('isola o episódio das 09:25 BRT, separa fallback do servidor de chamada LLM e mede esforço', () => {
+    const dir = criarFixture()
+    const t = Date.UTC(2026, 11, 9, 12, 25)
+    gravarJsonl(dir, '2026-12-09', [
+      { t: t - 60_000, npc: 'eoin', ok: true, esforco: 'medium', custoUsd: 0.05, latenciaMs: 800 },
+      { t: t, npc: 'eoin', erro: 'teto-diario' },
+      { t: t + 1, tipo: 'turno-local', morador: 'eoin', motivoLocal: 'provedor', detalheLocal: 'teto-diario' },
+      { t: t + 2000, npc: 'eoin', erro: 'sem-chave' },
+      { t: t + 3000, npc: 'eoin', erro: '500 erro' },
+      { t: t + 4000, tipo: 'turno-local', morador: 'eoin', motivoLocal: 'provedor', detalheLocal: 'erro-api' },
+      { t: t + 5000, npc: 'eoin', ok: true, esforco: 'medium', custoUsd: 0.07, latenciaMs: 2000 },
+      { t: t + 5001, npc: 'maeve', erro: 'abortado' },
+      { t: t + 5002, tipo: 'tts', npc: 'eoin', erro: 'teto-diario' },
+      { t: t + 6 * 60_000, npc: 'eoin', ok: true, esforco: 'low', custoUsd: 0.02, latenciaMs: 500 },
+    ])
+    const opts = { dados: dir, ate: '2026-12-09', episodio: '2026-12-09T09:25:00-03:00', minutos: 5, npc: 'eoin' }
+    const d = diagnosticarDados(opts)
+    expect(d.logs.conversa).toMatchObject({ chamadas: 7, ok: 3, falhas: { total: 4, tetoDiario: 1, semChave: 1, erroApi: 1, abortado: 1 } })
+    expect(d.logs.turnosLocaisServidor).toEqual({ total: 2, porMotivo: { 'provedor/teto-diario': 1, 'provedor/erro-api': 1 } })
+    expect(d.logs.conversa.latenciaPorEsforco.medium).toMatchObject({ ok: 2, custoUsd: 0.12, p50Ms: 800, p90Ms: 2000 })
+    expect(d.episodio?.centroUtc).toBe('2026-12-09T12:25:00.000Z')
+    expect(d.episodio?.eventos).toHaveLength(7)
+    expect(d.episodio?.eventos.every(e => e.npc === 'eoin')).toBe(true)
+    const cli = spawnSync(process.execPath, [SCRIPT, '--dados', dir, '--ate', opts.ate, '--episodio', opts.episodio, '--minutos', '5', '--npc', 'eoin'], { encoding: 'utf8' })
+    expect(cli.status).toBe(0)
+    expect(cli.stdout).toContain('2026-12-09T12:25:00.001Z · eoin · turno-local/provedor/teto-diario')
+    expect(cli.stdout).toContain('ausência de chamada não prova problema de rede/sessão')
   })
 
   it('falha com mensagem honesta e exit 1 quando o diretório de dados não existe', () => {

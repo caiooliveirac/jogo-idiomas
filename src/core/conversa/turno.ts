@@ -310,20 +310,19 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
-  if (r.sugestoes.length < 2) {
-    r.sugestoes = sugestoesContextuais({
-      ficha: f,
-      itens: deps.itens,
-      ultimasFalas: [...r.fala, ...m.ultimasFalas],
-      assunto: r.assunto || m.assuntos[0] || '',
-      entrada: abrir ? '' : entrada,
-      adaptacao: contexto.adaptacao,
-      assuntosNpc: ped.assuntos,
-      unidadeAlvos: u?.alvos,
-      existentes: r.sugestoes,
-      abrir,
-    })
-  }
+  // Valida também quando o modelo devolve 2–3 chips (não repassar apresentações soltas).
+  r.sugestoes = sugestoesContextuais({
+    ficha: f,
+    itens: deps.itens,
+    ultimasFalas: [...r.fala, ...m.ultimasFalas],
+    assunto: r.assunto || m.assuntos[0] || '',
+    entrada: abrir ? '' : entrada,
+    adaptacao: contexto.adaptacao,
+    assuntosNpc: ped.assuntos,
+    unidadeAlvos: u?.alvos,
+    existentes: r.sugestoes,
+    abrir,
+  })
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
   const evidencias = observarTurno(p.registro, {
@@ -375,7 +374,8 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
   conv.fim = deps.agora
   conv.custoUsd = Math.round((conv.custoUsd + metricas.custoUsd) * 1e8) / 1e8
-  if (metricas.origem === 'local') conv.turnosLocais++
+  // turnos conta perguntas do jogador, não a abertura; o numerador usa a mesma unidade.
+  if (!abrir && metricas.origem === 'local') conv.turnosLocais++
   for (const e of evidencias) {
     if (e.iniciativa === 'jogador' && nivelIndex(e.nivel) >= nivelIndex('recuperado')) { if (!conv.progresso.includes(e.item)) conv.progresso.push(e.item) }
     else if (!conv.revisar.includes(e.item) && !conv.progresso.includes(e.item)) conv.revisar.push(e.item)

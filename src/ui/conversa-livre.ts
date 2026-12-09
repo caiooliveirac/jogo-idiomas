@@ -9,7 +9,7 @@
 import { rotuloDir, rtlAttr } from './direcao-texto.ts'
 import type { AjudasDoTurno, Ficha, Fala, Metricas, PedidoTurno, RespostaNpc, ResultadoTurno } from '../core/conversa/tipos.ts'
 import { acharItens } from '../core/conversa/motor.ts'
-import { FALAS_OCUPADO } from '../core/conversa/local.ts'
+import { FALAS_OCUPADO, sugestoesContextuais } from '../core/conversa/local.ts'
 import { processarTurno } from '../core/conversa/turno.ts'
 import { classificarFalhaHttp, ehRedirectResposta, type Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
@@ -268,56 +268,12 @@ export function renderControleRetomarHtml(pergunta: string, motivo: MotivoLocal)
       </div>`
 }
 
-const SUGESTAO_APRESENTACAO_GENERICA = /^(?:my name is|i['’]?m from|i am from|hello!?$|hi!?$|ich hei(?:ß|ss)e|ich komme aus|je m['’]appelle|je viens de)/i
-
-function perguntaSobreObjeto(ficha: Ficha, obj: Ficha['objetos'][number]): Fala {
-  const lang = ficha.lang
-  if (lang === 'en') return { orig: `What is ${obj.orig}?`, rom: '', pt: `O que é ${obj.pt}?` }
-  if (lang === 'de') return { orig: `Was ist ${obj.orig}?`, rom: '', pt: `O que é ${obj.pt}?` }
-  if (lang === 'fr') return { orig: `C’est quoi, ${obj.orig} ?`, rom: '', pt: `O que é ${obj.pt}?` }
-  if (lang === 'ja') return { orig: `${obj.orig}はなんですか？`, rom: `${obj.rom} wa nan desu ka?`, pt: `O que é ${obj.pt}?` }
-  if (lang === 'zh') return { orig: `${obj.orig}是什么？`, rom: `${obj.rom} shì shénme?`, pt: `O que é ${obj.pt}?` }
-  if (lang === 'arz' || lang === 'ar') return { orig: `إيه ${obj.orig}؟`, rom: `Eh ${obj.rom}?`, pt: `O que é ${obj.pt}?` }
-  return { orig: `${obj.orig}?`, rom: obj.rom, pt: `${obj.pt}?` }
-}
-
-function sugestoesDoAssuntoDaFicha(ficha: Ficha): Fala[] {
-  const out: Fala[] = []
-  const vistos = new Set<string>()
-  const add = (f: Fala | undefined) => {
-    if (!f?.orig?.trim()) return
-    const k = f.orig.trim().toLowerCase()
-    if (vistos.has(k)) return
-    vistos.add(k)
-    out.push({ orig: f.orig.trim(), rom: f.rom ?? '', pt: f.pt ?? '' })
-  }
-  for (const op of ficha.oportunidades ?? []) {
-    for (const alt of op.alternativas ?? []) add(alt)
-  }
-  for (const obj of ficha.objetos ?? []) add(perguntaSobreObjeto(ficha, obj))
-  return out.slice(0, 3)
-}
-
-/**
- * Garante sugestões vinculadas ao assunto do morador quando o turno caiu no modo local sem sugestões temáticas
- * (evita exibir "My name is" / "I am from" no meio de uma conversa sobre o Book of Kells / monges).
- */
-export function sugestoesParaExibir(ficha: Ficha, r: ResultadoTurno, entrada: string): Fala[] {
-  const recebidas = (r.resposta.sugestoes ?? []).filter(s => s?.orig?.trim()).slice(0, 3)
-  if (r.metricas.origem !== 'local') {
-    if (recebidas.length >= 2) return recebidas
-    return [...recebidas, ...sugestoesDoAssuntoDaFicha(ficha).filter(x => !recebidas.some(y => y.orig.toLowerCase() === x.orig.toLowerCase()))].slice(0, 3)
-  }
-  const limite = ehLimiteLocal(r, entrada)
-  const temGenerica = recebidas.some(s => SUGESTAO_APRESENTACAO_GENERICA.test(s.orig.trim()))
-  const temAssuntoNaFicha = (ficha.objetos?.length ?? 0) > 0 || (ficha.oportunidades?.length ?? 0) > 0
-  if (temAssuntoNaFicha && (recebidas.length < 2 || (temGenerica && (limite || entrada.trim().length > 0)))) {
-    const filtradas = recebidas.filter(s => !SUGESTAO_APRESENTACAO_GENERICA.test(s.orig.trim()))
-    const doAssunto = sugestoesDoAssuntoDaFicha(ficha)
-    const combinadas = [...filtradas, ...doAssunto.filter(x => !filtradas.some(y => y.orig.toLowerCase() === x.orig.toLowerCase()))]
-    if (combinadas.length) return combinadas.slice(0, 3)
-  }
-  return recebidas
+/** Compatibilidade com servidor anterior: a mesma régua contextual do motor, inclusive nos seis idiomas. */
+export function sugestoesParaExibir(ficha: Ficha, r: ResultadoTurno, entrada: string, itens: readonly ItemCurriculo[] = []): Fala[] {
+  return sugestoesContextuais({
+    ficha, itens, entrada, assunto: r.resposta.assunto, ultimasFalas: r.resposta.fala,
+    existentes: r.resposta.sugestoes, abrir: !entrada.trim(),
+  })
 }
 
 /** Rota jogável direta: `?cidade=freiburg&nivel=A1&conversa=lena&voz=1&teste=1`. Devolve null se o morador não tem ficha. */
@@ -524,12 +480,10 @@ export function criarTransporteTurno(
     // se juntam à conta na próxima conexão.
     conta.inicioTurnoLocal()
     try {
-      const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null })
-      const metricas = { ...res.metricas, motivoLocal, detalheLocal } as MetricasComMotivo
-      const resultado: ResultadoTurno = { ...res, metricas }
+      const res = await processarTurno(conta.partida(), ped, { fichas: d.fichas, percurso: d.percurso, itens: d.itens, agora: Date.now(), modelo: async () => null, motivoLocal, detalheLocal })
       conta.enfileirar(res.evidencias)
       conta.salvar()
-      return { resultado }
+      return { resultado: res }
     } finally { conta.fimTurnoLocal() }
   }
   return turnoCompleto
@@ -1042,7 +996,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         falas.append(bloco)
       }
       if ((opts.falarAgora ?? true) && camadas.orig) ouvir(r, rp.fala.map((_, i) => i), opts.enviadoEm)
-      sugestoes = sugestoesParaExibir(ficha, r, entrada)
+      sugestoes = sugestoesParaExibir(ficha, r, entrada, d.itens)
       sugestoesVistasNoTurno = false
       if (rp.fala.length && !limite) {
         const sep = ehLatino(ficha.lang) ? ' ' : ''

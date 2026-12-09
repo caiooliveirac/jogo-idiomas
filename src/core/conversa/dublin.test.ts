@@ -573,6 +573,38 @@ describe('Dublin: modo local (sem API) em inglês', () => {
 })
 
 describe('Dublin: turno completo (processarTurno) com venda e evidência en.*', () => {
+  it('Eoin: três perguntas livres sobre a mala e Merrion Square após a abertura local, sem voltar à fala da cena', async () => {
+    const p = partidaVazia()
+    // A lição em foco ainda é apresentação/nacionalidade, como no incidente das 09:25.
+    p.registro.evidencias.push({
+      item: 'en.can.cumprimentar', nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1,
+      onde: 'conversa:eoin:cumprimento', modo: 'autonoma', npc: 'eoin', trecho: 'Hello', conversa: 'anterior',
+    })
+    const localDeps = (i: number) => ({ ...deps(T0 + i * 60_000), motivoLocal: 'provedor' as const, detalheLocal: 'teto-diario' })
+    const abertura = await processarTurno(p, ped('eoin-968-0', 'eoin', ''), localDeps(0))
+    const casos = [
+      ['Where is the green suitcase?', /suitcase|bag/i],
+      ['Did you leave your bag at the station?', /suitcase|bag/i],
+      ['Can you tell me about Merrion Square?', /door|notebook|Merrion Square/i],
+    ] as const
+    const falas = new Set(abertura.resposta.fala.map(f => f.orig))
+    for (const [i, [entrada, tema]] of casos.entries()) {
+      const r = await processarTurno(p, ped(`eoin-968-${i + 1}`, 'eoin', entrada), localDeps(i + 1))
+      expect(r.metricas, entrada).toMatchObject({ origem: 'local', motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
+      expect(r.resposta, entrada).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
+      for (const f of r.resposta.fala) {
+        expect(f.orig, entrada).not.toMatch(/Is it at the station\?/i)
+        expect(falas.has(f.orig), entrada).toBe(false)
+        falas.add(f.orig)
+      }
+      expect(r.resposta.sugestoes.length, entrada).toBeGreaterThanOrEqual(2)
+      const sugs = r.resposta.sugestoes.map(s => s.orig)
+      expect(sugs.join(' '), entrada).not.toMatch(/my name is|i am from|i['’]m from/i)
+      expect(sugs.filter(s => tema.test(s)).length, entrada).toBeGreaterThanOrEqual(2)
+    }
+    expect(p.conversas[0]).toMatchObject({ turnos: 3, turnosLocais: 3 })
+  })
+
   it('abre com a saudação em inglês, vende o chá da Aoife por 250 e registra evidência en.lex.tea do jogador', async () => {
     const p = partidaVazia()
     const abre = await processarTurno(p, ped('t-dub-00001', 'aoife', ''), deps())
