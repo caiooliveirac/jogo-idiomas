@@ -175,7 +175,7 @@ const PALAVRAS_FR = new Set(('je moi toi lui eux elle elles nous vous on il ils 
   + 'cherche chercher trouve trouver donner donne donnez prendre prends prend prenons mettre mets met '
   + 'partir pars part sortir sors sort entrer reste rester arriver arrive tomber tombe porter porte '
   + 'ouvrir ouvre fermer ferme commencer commence finir finit choisir choisis choisit jouer joue joues '
-  + 'chanter chante danser danse marcher marche courir cours dors dort lire lis lit ecrire ecris ecrit '
+  + 'chanter chante danser danse marcher courir cours dors dort lire lis lit ecrire ecris ecrit '
   + 'manger mange boire bois gouter goutte aimer aime adore adorer preferer prefere acheter achete vendre vends '
   + 'payer paie couter coute coutera parler parle parlez venir viens vient aller '
   + 'et ni donc or car aussi alors ainsi puis apres avant pendant depuis jusqu chez vers sous sur dans avec sans pour par contre parmi '
@@ -187,7 +187,7 @@ const PALAVRAS_FR = new Set(('je moi toi lui eux elle elles nous vous on il ils 
   + 'pain pains four fours boulangerie patisserie lait eau jus pomme pommes tarte tartes flambee flambees diner diners table tables repas carte cartes prix centime centimes monnaie billet billets '
   + 'gare train trains tram trams bus autobus voiture voitures velo velos pied pieds rue rues avenue avenues place places pont ponts riviere rivieres fleuve ville villes village villages quartier quartiers '
   + 'maison maisons appartement appartements chambre chambres porte portes fenetre fenetres mur murs toit toits escalier escaliers etage etages jardin jardins cour eglise eglises cathedrale cathedrales chateau chateaux musee musees '
-  + 'marche marches magasin magasins pharmacie pharmacies banque banques ecole ecoles maitre maitres maitresse maitresses eleve eleves professeur professeurs etudiant etudiants '
+  + 'magasin magasins pharmacie pharmacies banque banques ecole ecoles maitre maitres maitresse maitresses eleve eleves professeur professeurs etudiant etudiants '
   + 'cahier cahiers page pages lettre lettres mot mots journal journaux musique musiques chanson chansons valse valses accordeon accordeons film films theatre theatres photo photos image images gravure gravures '
   + 'horloge horloges apotre apotres christ dieu ciel soleil lune etoile etoiles pluie neige vent vents temps saison saisons printemps ete automne hiver '
   + 'jour jours annee annees mois semaine semaines lundi mardi mercredi jeudi vendredi samedi dimanche matin matins midi minuit soir soirs nuit nuits heure heures minute minutes seconde secondes '
@@ -239,7 +239,9 @@ const PALAVRAS_PT = /\b(o|a|que|é|eu|você|voce|não|nao|isso|como|se|diz|qual|
 /** O jogador escreveu em português (ponte)? Heurística barata: palavras-função do português.
  *  Com `lang` latino, alemão curto ("Ist sie da?", "Um zehn!") não conta: palavras do idioma pesam contra. */
 export function parecePortuguesBr(texto: string, lang = ''): boolean {
-  const n = (texto.match(PALAVRAS_PT) ?? []).length
+  // Em francês, «quais» também existe (cais), mas a pergunta brasileira
+  // «quais são as ruas?» precisa da ponte. Artigos/verbos franceses ainda pesam contra.
+  const n = (texto.match(PALAVRAS_PT) ?? []).length + (lang === 'fr' ? (texto.match(/\b(?:quais|são|sao)\b/gi) ?? []).length : 0)
   const total = texto.split(/\s+/).filter(Boolean).length
   if (!total || n / total < 0.3) return false
   if (ehLatino(lang) && fracaoNativa(lang, texto) * total >= n) return false

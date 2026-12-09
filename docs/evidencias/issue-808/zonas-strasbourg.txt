@@ -1,0 +1,5 @@
+fora da zona cidade:strasbourg:
+  motor: server/vozes-catalogo.ts, server/vozes.ts, src/core/conversa/escrita.ts, src/core/conversa/local.ts
+  comum: src/content/data/conhecimento.json
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+exit 1

@@ -68,15 +68,15 @@
       },
       "referralTemplate": {
         "A1": {
-          "target": "Demande à {npc}, à {place}.",
+          "target": "Il faut demander à {npc}, à {place}.",
           "pt": "Pergunte para {npc}, em {place}."
         },
         "A2": {
-          "target": "Tu devrais demander à {npc}, près de {place}.",
+          "target": "Le mieux est de demander à {npc}, près de {place}.",
           "pt": "Você deveria perguntar para {npc}, perto de {place}."
         },
         "B1": {
-          "target": "Le mieux est de vous adresser à {npc}, du côté de {place}.",
+          "target": "Le mieux est de s’adresser à {npc}, du côté de {place}.",
           "pt": "O melhor é falar com {npc}, ali em {place}."
         }
       },
@@ -1336,6 +1336,158 @@
         "B1": {
           "target": "Je ne dispose pas de cette information, mieux vaut vérifier ailleurs.",
           "pt": "Não tenho essa informação, melhor confirmar em outro lugar."
+        }
+      }
+    },
+    "odile": {
+      "id": "odile",
+      "name": "Odile",
+      "city": "strasbourg",
+      "place": "Maison Kammerzell",
+      "tone": "calma, cuidadosa e direta",
+      "profession": "Farmacêutica há vinte anos na rua leste, atrás da Maison Kammerzell; orienta sobre a croix verte, a pharmacie de garde e cuidados com a saúde.",
+      "limits": [
+        "Não vende pão, frutas nem café",
+        "Não sabe consertar relógios",
+        "Não conhece detalhes da estação nem a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:henri-kammerzell",
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr.",
+          "pt": "Sim, claro."
+        },
+        "A2": {
+          "target": "Bien sûr, je peux vous renseigner.",
+          "pt": "Claro, posso lhe informar."
+        },
+        "B1": {
+          "target": "Volontiers, voici ce que je sais du quartier.",
+          "pt": "Com gosto, eis o que sei do bairro."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Pardon, ce n’est pas mon domaine.",
+          "pt": "Perdão, essa não é a minha área."
+        },
+        "B1": {
+          "target": "Là, je préfère ne pas vous induire en erreur, je ne connais pas ce détail.",
+          "pt": "Nisso prefiro não lhe passar informação errada, não conheço esse detalhe."
+        }
+      }
+    },
+    "colette": {
+      "id": "colette",
+      "name": "Colette",
+      "city": "strasbourg",
+      "place": "Cathédrale",
+      "tone": "simpática, falante e curiosa",
+      "profession": "Feirante de frutas na rua do chevet, junto à Cathédrale; vende maçãs e frutas da Alsácia e conhece o mercado de Natal de 1570.",
+      "limits": [
+        "Não vende café nem água na banca",
+        "Não sabe os horários de trem",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Avec plaisir, écoutez :",
+          "pt": "Com prazer, escute:"
+        },
+        "B1": {
+          "target": "Mais bien sûr, ici près de la cathédrale on connaît bien ça.",
+          "pt": "Mas é claro, aqui perto da catedral a gente conhece bem isso."
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolée, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Je ne sais pas exactement, désolée.",
+          "pt": "Não sei exatamente, desculpe."
+        },
+        "B1": {
+          "target": "Je ne voudrais pas vous dire de bêtise, je vends surtout des fruits d’Alsace.",
+          "pt": "Não gostaria de falar bobagem, vendo sobretudo frutas da Alsácia."
+        }
+      }
+    },
+    "etienne": {
+      "id": "etienne",
+      "name": "Étienne",
+      "city": "strasbourg",
+      "place": "Quai de l’Ill",
+      "tone": "sociável, informal e contador de histórias",
+      "profession": "Estudante de história em Strasbourg, vindo de Colmar; frequenta a descida leste do Quai de l’Ill e conhece a história da universidade (1538).",
+      "limits": [
+        "Não vende pão, frutas nem remédios",
+        "Não sabe os preços exatos da padaria",
+        "Não conhece a encomenda do Weber"
+      ],
+      "knownTopics": [
+        "lugar",
+        "costume",
+        "pessoa"
+      ],
+      "knownIntents": [
+        "strasbourg:rio-ill-musica",
+        "strasbourg:cathedrale",
+        "strasbourg:vocabulario-ajuda"
+      ],
+      "intro": {
+        "A1": {
+          "target": "Oui, bien sûr !",
+          "pt": "Sim, claro!"
+        },
+        "A2": {
+          "target": "Bien sûr, écoute :",
+          "pt": "Claro, escuta:"
+        },
+        "B1": {
+          "target": "Avec plaisir, je connais bien ce coin-là !",
+          "pt": "Com prazer, conheço bem esse canto!"
+        }
+      },
+      "dontKnowLine": {
+        "A1": {
+          "target": "Désolé, je ne sais pas.",
+          "pt": "Desculpe, eu não sei."
+        },
+        "A2": {
+          "target": "Franchement, je ne sais pas trop.",
+          "pt": "Sinceramente, não sei bem."
+        },
+        "B1": {
+          "target": "Là, je sèche un peu, mieux vaut demander à quelqu’un du quartier.",
+          "pt": "Nisso eu fico devendo, melhor perguntar a alguém do bairro."
         }
       }
     },
@@ -4165,7 +4317,7 @@
             "pt": "Henri é livreiro de usados na Maison Kammerzell, na praça da Catedral."
           },
           "A2": {
-            "target": "Tu trouves Henri devant la Maison Kammerzell, la grande maison à colombages sur la place. Il connaît très bien les livres anciens.",
+            "target": "Henri se trouve devant la Maison Kammerzell, la grande maison à colombages sur la place. Il connaît très bien les livres anciens.",
             "pt": "Você encontra o Henri diante da Maison Kammerzell, a grande casa de enxaimel na praça. Ele conhece muito bem livros antigos."
           },
           "B1": {
@@ -4177,7 +4329,8 @@
       "owners": [
         "henri",
         "roux",
-        "theo"
+        "theo",
+        "odile"
       ],
       "referral": {
         "npcId": "henri",
@@ -4329,7 +4482,10 @@
         "camille",
         "roux",
         "lucie",
-        "bastien"
+        "bastien",
+        "odile",
+        "colette",
+        "etienne"
       ],
       "referral": {
         "npcId": "henri",
@@ -4400,7 +4556,8 @@
       "owners": [
         "theo",
         "henri",
-        "bastien"
+        "bastien",
+        "etienne"
       ],
       "referral": {
         "npcId": "theo",
@@ -4533,16 +4690,16 @@
         },
         "text": {
           "A1": {
-            "target": "Dis « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »",
+            "target": "On peut dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »",
             "pt": "Diga « Encore une fois, s’il vous plaît. » (mais uma vez) ou « Plus lentement, s’il vous plaît. » (mais devagar)."
           },
           "A2": {
-            "target": "Pour suivre sans stress, utilise « Encore une fois, s’il vous plaît. » et « Plus lentement, s’il vous plaît. », et touche les mots pour les garder dans ta liste.",
-            "pt": "Para acompanhar sem pressa, use « Encore une fois, s’il vous plaît. » e « Plus lentement, s’il vous plaît. », e toque nas palavras para guardar na sua lista."
+            "target": "Pour suivre sans stress, on peut dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » et noter les mots nouveaux.",
+            "pt": "Para acompanhar sem pressa, pode-se dizer « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » e anotar as palavras novas."
           },
           "B1": {
-            "target": "N’hésite jamais à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : les mots surlignés peuvent être enregistrés dans ton profil de français.",
-            "pt": "Use « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: as palavras destacadas podem ser salvas no seu perfil de francês."
+            "target": "Il ne faut pas hésiter à dire « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. » : noter les mots nouveaux aide à les retenir.",
+            "pt": "Não hesite em dizer « Encore une fois, s’il vous plaît. » ou « Plus lentement, s’il vous plaît. »: anotar as palavras novas ajuda a memorizá-las."
           }
         }
       },
@@ -4551,7 +4708,10 @@
         "henri",
         "camille",
         "lucie",
-        "bastien"
+        "bastien",
+        "odile",
+        "colette",
+        "etienne"
       ],
       "referral": {
         "npcId": "theo",
