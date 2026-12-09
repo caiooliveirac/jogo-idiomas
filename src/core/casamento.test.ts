@@ -205,7 +205,22 @@ describe('pares mínimos sem depender de producoes exata (6 idiomas)', () => {
       { de: 'J’aime ce film, surtout pour sa musique.', pt: 'Certa B1', ok: true, producoes: ['J’aime ce film.'] },
     ]
     expect(matchChoice('Oui, j’aime ce film', csB1, 'fr')).toBe(csB1[1])
+    expect(matchChoice('Oui, j’aime bien ce film', csB1, 'fr')).toBe(csB1[1])
     expect(matchChoice('Oui, j’aime de ce film', csB1, 'fr')).toBe(csB1[0])
+
+    // Tag question ", non ?" não vira negação e cortesia composta "merci beaucoup" não quebra producoes:
+    const fournee: Choice[] = [
+      { de: 'Après le pain, s’il vous plaît : quand le four est moins chaud, non ?', pt: 'Errada', ok: false },
+      { de: 'Avant le pain, s’il vous plaît : quand le four est très chaud.', pt: 'Certa', ok: true },
+    ]
+    expect(matchChoice('Après le pain, quand le four est moins chaud.', fournee, 'fr')).toBe(fournee[0])
+    expect(matchChoice('Avant le pain, quand le four est très chaud.', fournee, 'fr')).toBe(fournee[1])
+
+    const cortesiaFr: Choice[] = [
+      { de: 'Aïe ! J’ai mal à ma tête. Le médicament, merci.', pt: 'Errada', ok: false },
+      { de: 'J’ai mal à la tête. Le médicament, merci.', pt: 'Certa', ok: true, producoes: ['Je prends le médicament.'] },
+    ]
+    expect(matchChoice('Oui, je prends le médicament, merci beaucoup', cortesiaFr, 'fr')).toBe(cortesiaFr[1])
   })
 
   it('mandarim: 何姐怎么了 × 何姐怎么 e 我喜欢周末打鼓 × 我喜欢周末打鼓吗', () => {
@@ -251,6 +266,21 @@ describe('pares mínimos sem depender de producoes exata (6 idiomas)', () => {
     ]
     expect(matchChoice('بحب', sufixo, 'arz')).toBe(sufixo[1])
     expect(matchChoice('بحبه', sufixo, 'arz')).toBe(sufixo[0])
+
+    // Posse de mesmo dono em gênero oposto (بتاعي ↔ بتاعتي) e alif medial MSA↔egípcio (بكم ↔ بكام):
+    const polar: Choice[] = [
+      { de: 'آه، بتاعي.', pt: 'Sim, é minha.', ok: false },
+      { de: 'لأ، مش بتاعي. بتاعة مين؟', pt: 'Não, não é minha.', ok: true, producoes: ['مش بتاعي'] },
+    ]
+    expect(matchChoice('ايوه بتاعي', polar, 'arz')).toBe(polar[0])
+    expect(matchChoice('مش بتاعتي', polar, 'arz')).toBe(polar[1])
+
+    const alifMedial: Choice[] = [
+      { de: 'بكام السبيل؟', pt: 'Quanto custa o sabil?', ok: false },
+      { de: 'السبيل فين؟', pt: 'Onde fica o sabil?', ok: true },
+    ]
+    expect(matchChoice('بكم السبيل', alifMedial, 'arz')).toBe(alifMedial[0])
+    expect(matchChoice('السبيل فين', alifMedial, 'arz')).toBe(alifMedial[1])
   })
 
   it('inglês (Dublin): contraste de negação, preposições e possessivos', () => {

@@ -199,7 +199,11 @@ export function tokensBrutos(t: string, lang?: string): string[] {
   if (idioma === 'ja') return tokenizarJa(t)
   if (idioma === 'zh') return tokenizarZh(t)
   if (idioma === 'arz') return tokenizarAr(t)
-  const folded = idioma === 'en' ? expandirIngles(foldLatino(t)) : foldLatino(t)
+  let folded = idioma === 'en' ? expandirIngles(foldLatino(t)) : foldLatino(t)
+  // Fórmulas compostas de cortesia colapsadas para o núcleo de cortesia sem apagar palavras em outros contextos.
+  if (idioma === 'fr') folded = folded.replace(/\bmerci\s+beaucoup\b/g, 'merci')
+  else if (idioma === 'de') folded = folded.replace(/\bvielen\s+dank\b/g, 'danke').replace(/\bbitte\s+scho?en\b/g, 'bitte')
+  else if (idioma === 'en') folded = folded.replace(/\bthank\s+you(?:\s+(?:very|so)\s+much)?\b|\bthanks\s+a\s+lot\b/g, 'thanks')
   return folded.replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean)
 }
 
@@ -224,7 +228,11 @@ function ehCortesia(w: string, idioma: IdiomaCasamento): boolean {
 
 function temNegacao(raw: readonly string[], idioma: IdiomaCasamento): boolean {
   if (idioma === 'de') return raw.some(w => NEG_DE.has(w))
-  if (idioma === 'fr') return raw.some(w => NEG_FR.has(w))
+  if (idioma === 'fr') {
+    // Em francês, ", non ?" no fim de uma frase longa é confirmação ("não é?"), não negação da frase.
+    const semTag = raw.length >= 4 && raw[raw.length - 1] === 'non' ? raw.slice(0, -1) : raw
+    return semTag.some(w => NEG_FR.has(w))
+  }
   if (idioma === 'en') return raw.some(w => NEG_EN.has(w))
   if (idioma === 'ja') return raw.some(w => NEG_JA.has(w) || w.endsWith('ません') || w.endsWith('ない'))
   if (idioma === 'zh') return raw.some(w => !EXCECOES_NEG_ZH.has(w) && (w === '不' || w === '没' || w === '别' || w.startsWith('不') || w.startsWith('没')))
@@ -281,10 +289,23 @@ function mesmaPosseOutroGeneroAr(a: string, b: string): boolean {
   return false
 }
 
+/**
+ * Em árabe, alternância ortográfica egípcio ↔ MSA com vogal longa `ا` estritamente no meio da palavra
+ * (`بكم` ↔ `بكام`, `كم` ↔ `كام`). Nunca casa acréscimo no final (`بتاع` × `بتاعي`, `بحب` × `بحبه`).
+ */
+function alifMedialAr(a: string, b: string): boolean {
+  const [curta, longa] = a.length < b.length ? [a, b] : [b, a]
+  if (longa.length !== curta.length + 1 || curta.length < 2) return false
+  for (let i = 1; i < curta.length; i++) {
+    if (`${curta.slice(0, i)}ا${curta.slice(i)}` === longa) return true
+  }
+  return false
+}
+
 function pesoToken(w: string, conjunto: ReadonlySet<string>, idioma: IdiomaCasamento): number {
   if (conjunto.has(w)) return 1
   if (idioma === 'arz') {
-    for (const x of conjunto) if (mesmaPosseOutroGeneroAr(w, x)) return PESO_GENERO_POSSE_AR
+    for (const x of conjunto) if (mesmaPosseOutroGeneroAr(w, x) || alifMedialAr(w, x)) return PESO_GENERO_POSSE_AR
     return 0
   }
   if (!ehIdiomaLatino(idioma) || w.length < 4) return 0
@@ -482,12 +503,7 @@ function deltaContrastivo(
   saidNeg: boolean,
   idioma: IdiomaCasamento,
 ): { delta: number; conflito?: boolean } {
-  // 1. Polaridade (negação vs afirmação): entre duas escolhas competidoras de polaridade oposta, a negação decide.
-  if (a.melhor.forma.neg !== b.melhor.forma.neg) {
-    const favoreceA = a.melhor.forma.neg === saidNeg
-    return { delta: favoreceA ? 1 : -1 }
-  }
-
+  // 1. Escolhe o par de formas que forma o par mínimo mais próximo entre `a` e `b`.
   const pares: [FormaAnalisada, FormaAnalisada][] = [
     [a.deForma, b.deForma],
     [a.melhor.forma, b.melhor.forma],
@@ -495,7 +511,6 @@ function deltaContrastivo(
     [a.melhor.forma, b.deForma],
   ]
 
-  // 2. Escolhe o par de formas que forma o par mínimo mais próximo entre `a` e `b`.
   let melhorPar: {
     pA: FormaAnalisada
     pB: FormaAnalisada
@@ -534,12 +549,18 @@ function deltaContrastivo(
     }
   }
 
-  if (!melhorPar) return { delta: 0 }
+  // Polaridade (negação vs afirmação): quando duas escolhas competidoras têm polaridades opostas
+  // e não há contraste lexical não-polaridade decidindo contra, a presença/ausência de negação decide.
+  const polaridade = a.melhor.forma.neg !== b.melhor.forma.neg ? (a.melhor.forma.neg === saidNeg ? 1 : -1) : 0
+
+  if (!melhorPar) return { delta: polaridade }
   const { pA, pB, onlyA, onlyB } = melhorPar
 
   if (onlyA.length > 0 && onlyB.length > 0) {
     const rA = onlyA.filter(t => saidRawSet.has(t)).length / onlyA.length
     const rB = onlyB.filter(t => saidRawSet.has(t)).length / onlyB.length
+    if (rA !== rB) return { delta: rA - rB }
+    if (polaridade !== 0) return { delta: polaridade }
     // Par mínimo estreito entre as formas ativas em que o jogador omitiu os traços discriminantes dos dois lados:
     // não deixa assimetria de comprimento/stopword decidir entre ok:true e ok:false.
     if (
@@ -549,17 +570,19 @@ function deltaContrastivo(
     ) {
       return { delta: 0, conflito: true }
     }
-    return { delta: rA - rB }
+    return { delta: 0 }
   }
   if (onlyA.length > 0 && onlyB.length === 0) {
     const rA = onlyA.filter(t => saidRawSet.has(t)).length / onlyA.length
     if (rA > 0) return { delta: rA }
+    if (polaridade !== 0) return { delta: polaridade }
     if (temSubstituicaoNoSlot(saidRaw, pA, pB, onlyA, idioma)) return { delta: 0, conflito: true }
     return { delta: -1 }
   }
   if (onlyB.length > 0 && onlyA.length === 0) {
     const rB = onlyB.filter(t => saidRawSet.has(t)).length / onlyB.length
     if (rB > 0) return { delta: -rB }
+    if (polaridade !== 0) return { delta: polaridade }
     if (temSubstituicaoNoSlot(saidRaw, pB, pA, onlyB, idioma)) return { delta: 0, conflito: true }
     return { delta: 1 }
   }
