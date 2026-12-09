@@ -1,6 +1,6 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
-import { answerKey, matchChoice, mesmaProducaoAr } from './casamento.ts'
+import { answerKey, matchChoice } from './casamento.ts'
 export { matchChoice } from './casamento.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
 import { agoraJogo } from './tempo.ts'
@@ -1073,12 +1073,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   const cs = visibleChoices(g)
-  const lang = g.city.lang
-  const key = answerKey(text, lang)
-  const best = (key ? cs.find(c => c.producoes?.some(p => answerKey(p, lang) === key)) : undefined)
-    ?? cs.find(c => c.producoes?.some(p => mesmaProducaoAr(p, text)))
-    ?? (key ? cs.find(c => answerKey(c.de, lang) === key) : undefined)
-    ?? matchChoice(text, cs, lang)
+  const best = matchChoice(text, cs, g.city.lang)
   if (!best) {
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     const ch = challengeForNode(g, s.node)
@@ -1086,7 +1081,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
     recordEvidence(g, {
       challengeId: ch?.id ?? `${g.city.id}:${s.node}`, lang: g.city.lang, skill: input,
       ok: false, firstTry: s.nodeMistakes === 0 && !s.nodePriorAttempt, assists: [...s.nodeAssists], t: clock(s),
-      modalidade: input === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: true,
+      modalidade: input === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: false,
       detalhe: `Resposta não reconhecida: "${text}"`,
     }, { texto: text, entrada: input, cena: s.node ?? undefined })
     rememberAttempt(s)
