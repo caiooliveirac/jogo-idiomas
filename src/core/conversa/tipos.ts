@@ -19,6 +19,8 @@ export interface Ficha {
   quem: string
   personalidade: string
   jeitoDeFalar: string
+  /** Como este morador ensina no aparte do professor: estilo, recurso favorito, tom (opcional). */
+  jeitoDeEnsinar?: string
   cadencia: Cadencia
   humor: string
   gostos: string[]
@@ -158,6 +160,18 @@ export interface MemoriaNpc {
   ultimoTurno: number
 }
 
+/** Hook opcional (T-20): pauta didática de uma conversa (função comunicativa, vocabulário, gramática e variações). Sem efeito quando ausente. */
+export interface Pauta {
+  /** Função comunicativa trabalhada (ex.: "descrever objeto perdido", "pedir uma bebida"). */
+  funcao: string
+  /** Palavras-chave previstas para a situação. */
+  palavras?: string[]
+  /** Pontos gramaticais ou padrões previstos. */
+  gramatica?: string[]
+  /** Variações naturais da mesma intenção. */
+  variacoes?: string[]
+}
+
 /** Contexto dinâmico curto que vai depois da ficha em cache. */
 export interface Contexto {
   hora: number
@@ -183,6 +197,10 @@ export interface Contexto {
   interrupcaoAnterior?: string
   /** Enredo com este jogador, como fato do jogo (capítulos vividos, fios abertos): o modelo cita, não inventa. */
   enredo?: string
+  /** Pauta didática opcional para a conversa (hook inerte quando ausente). */
+  pauta?: Pauta
+  /** Fase atual de uma conversa guiada (hook inerte quando ausente). */
+  fase?: string
 }
 
 /** Só fatos do idioma (forma, apoio, canal, há quantos dias): nunca o que o jogador contou a outro morador. */
@@ -242,7 +260,7 @@ export interface RespostaNpc {
   entendeu: boolean
   /** Forma natural do que o jogador tentou dizer, quando havia erro compreensível. */
   reformulacao: Fala[]
-  /** Uma novidade ensinada de propósito, quando houve oportunidade. */
+  /** Aparte do professor (Canal 2, sem teto de palavras): até 3 itens com variações, explicação de regra/padrão com trocas ou nota cultural/uso real. */
   ensino: (Fala & { nota: string })[]
   /** Avaliação explícita do que o jogador escreveu: erro, forma natural e porquê (vira item de revisão). */
   correcao: Correcao[]

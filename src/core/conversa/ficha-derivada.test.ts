@@ -78,12 +78,14 @@ describe('todo morador com cena própria tem ficha', () => {
             else expect(x.rom.trim().length, onde).toBeGreaterThan(0)
           }
         }
-        // Não engessa mais o morador às falas da cena
+        // Não engessa mais o morador às falas da cena e preenche jeitoDeEnsinar coerente
         expect(f.desconhece.join(' '), onde).not.toContain('O que não está nas cenas nem nesta ficha')
         expect(f.desconhece.join(' '), onde).toMatch(/morador real|cotidiano|história local/i)
         expect(f.opinioes.join(' '), onde).not.toContain('Só as que aparecem nas cenas')
         expect(f.jeitoDeFalar, onde).not.toContain('; frases curtas.')
+        expect(f.jeitoDeEnsinar?.trim().length, onde).toBeGreaterThan(20)
         const texto = fichaDoMorador(f)
+        expect(texto, onde).toContain(`Jeito de ensinar: ${f.jeitoDeEnsinar}`)
         expect(texto, onde).not.toMatch(/undefined|\[object|\.\./)
         expect(texto.length, onde).toBeLessThan(6000)
         // as regras são o mesmo bloco comum do idioma (cache compartilhado entre moradores); só a ficha muda
@@ -107,6 +109,8 @@ describe('todo morador com cena própria tem ficha', () => {
     expect(ronan.gostos.join(' ')).toContain("St Stephen's Green")
     expect(ronan.gostos.join(' ')).toContain('lugares, ruas e cantos da cidade')
     expect(ronan.improvisavel.join(' ')).toContain('Dublin')
+    expect(ronan.jeitoDeEnsinar).toContain('Dublin')
+    expect(ronan.jeitoDeEnsinar).toContain(ronanPerfil.tone.toLowerCase())
 
     // Aisling também tem cena curta e tom não lacônico: não vira lacônica
     const aisling = fichaDerivada(dublin, dublin.npcs.find(n => n.id === 'aisling')!, CANONICAL_KNOWLEDGE.npcs.aisling)!
@@ -116,6 +120,7 @@ describe('todo morador com cena própria tem ficha', () => {
     const freiburg = world.cities.freiburg.content
     const sommer = fichaDerivada(freiburg, freiburg.npcs.find(n => n.id === 'sommer')!, CANONICAL_KNOWLEDGE.npcs.sommer)!
     expect(sommer.cadencia).toBe('lacônico')
+    expect(sommer.jeitoDeEnsinar).toContain('direto ao ponto')
 
     // Morador sem perfil na base canônica aproveita n.role e n.summary
     const miaDef = freiburg.npcs.find(n => n.id === 'mia')!
@@ -157,6 +162,20 @@ describe('todo morador com cena própria tem ficha', () => {
     expect(fichaDerivada(city, city.npcs.find(n => n.id === 'lena')!)).toBeNull()
     expect(fichaDerivada(city, { ...city.npcs.find(n => n.id === 'hanna')!, node: undefined })).toBeNull()
     expect(fichaDerivada(city, city.npcs.find(n => n.id === 'hanna')!, CANONICAL_KNOWLEDGE.npcs.hanna)).toMatchObject({ id: 'hanna', derivada: true, cenaPrimeiro: true, personalidade: expect.stringContaining(CANONICAL_KNOWLEDGE.npcs.hanna.tone) })
+  })
+
+  it('funciona igualmente quando autorais cobre 100% dos moradores da cidade', () => {
+    const city = world.cities.dublin.content
+    const todasDerivadas = fichasDaCidade(city, {}, CANONICAL_KNOWLEDGE.npcs)
+    // Simula cobertura autoral de 100% da cidade (sem marcar derivada)
+    const autorais100 = Object.fromEntries(
+      Object.entries(todasDerivadas).map(([id, f]) => [id, { ...f, derivada: undefined }]),
+    )
+    const resultado = fichasDaCidade(city, autorais100, CANONICAL_KNOWLEDGE.npcs)
+    expect(Object.keys(resultado).sort()).toEqual(Object.keys(todasDerivadas).sort())
+    expect(Object.values(resultado).every(f => f.derivada === undefined)).toBe(true)
+    // E o piso derivado chamado com {} segue intacto
+    expect(Object.values(todasDerivadas).every(f => f.derivada === true && f.cenaPrimeiro === true && Boolean(f.jeitoDeEnsinar))).toBe(true)
   })
 })
 
