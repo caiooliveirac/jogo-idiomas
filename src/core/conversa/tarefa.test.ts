@@ -1463,8 +1463,15 @@ describe('extensões T-20 (#942): variação, pós-problema no fechamento e apar
     const mundoTarefa = { fichas: { ...FICHAS_NEUTRAS, padeiro: fichaProf }, percurso: PERCURSO_NEUTRO, itens: CURRICULO_NEUTRO, agora: 9000, tarefas: [inst], modelo: async () => null }
     const modeloFalsoAcerto = async () => {
       const resp = await modeloApressado()
-      return { ...resp, r: { ...resp.r, resolveu: [...inst.can], acao: 'oferecer_item' as const } }
+      return { ...resp, r: { ...resp.r, fala: [fala('No!', 'Errado!')], resolveu: [...inst.can], acao: 'oferecer_item' as const } }
     }
+    const aberturaOnline = await processarTurno(
+      partidaVazia(),
+      pedBase({ turno: 't-abertura-falsa', entrada: '', tarefa: { id: inst.id, modo: 'execucao', progresso: prog0 } }),
+      { ...mundoTarefa, modelo: modeloFalsoAcerto },
+    )
+    expect(aberturaOnline.resposta.fala[0].orig).toBe(inst.falasObstaculo.abertura.orig)
+    expect(aberturaOnline.resposta.acao).toBe('nenhuma')
     const falso = await processarTurno(
       partidaVazia(),
       pedBase({ turno: 't-falso-acerto', entrada: 'troco', tarefa: { id: inst.id, modo: 'execucao', progresso: prog0 } }),

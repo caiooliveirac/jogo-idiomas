@@ -830,7 +830,7 @@ export interface AvaliacaoTurnoTarefa {
 }
 
 const HESITACAO_RE = /^(?:\?+|\.{2,}|hmm+|uh+|eh+|nao entendi|não entendi|ajuda|socorro|como|o que|oque)$/i
-const ERRADO_RE = /\berrad[oa]\b/i
+const ERRADO_RE = /\berrad[oa]s?\b/i
 const CURRICULO_ID_RE = /^[a-z]{2,3}\.(?:can|gram|voc|esc|pron|hab|lex)\./
 
 const DESPEDIDAS_VOLUNTARIAS = [

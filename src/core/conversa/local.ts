@@ -8,6 +8,7 @@ import {
   progressoTarefasVazio,
   reencontroAtivoParaNpc,
   selecionarAparteTarefa,
+  temPalavraErrado,
   type AvaliacaoTurnoTarefa,
   type InstanciaTarefa,
   type ProgressoTarefas,
@@ -99,7 +100,7 @@ function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNp
     if (t.abrir || !entradaLimpa) {
       const saud = sorteio(e.memoria.visitas > 1 && L.retorno.length ? L.retorno : L.saudacao, e.turno)
       return base({
-        fala: saud ? [saud, re.fala] : [re.fala],
+        fala: saud && !temPalavraErrado(saud) ? [saud, re.fala] : [re.fala],
         ensino: ensinoRe,
         sentido: 'reencontro de tarefa',
         assunto: inst.titulo,
@@ -116,8 +117,9 @@ function respostaLocalTarefa(e: EntradaLocal, t: EntradaTarefaLocal): RespostaNp
         sugestoes: sugRe,
       })
     }
+    const resposta = re.respostaLocal ?? sorteio(L.outro, e.turno)
     return base({
-      fala: [re.respostaLocal ?? sorteio(L.outro, e.turno)],
+      fala: [resposta && !temPalavraErrado(resposta) ? resposta : re.fala],
       ensino: ensinoRe,
       sentido: 'respondeu ao reencontro',
       assunto: inst.titulo,

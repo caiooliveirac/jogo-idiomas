@@ -23,6 +23,7 @@ import {
   progressoTarefasVazio,
   reencontroAtivoParaNpc,
   selecionarAparteTarefa,
+  temPalavraErrado,
   type AvaliacaoTurnoTarefa,
   type EtapaAparteTarefa,
   type InstanciaTarefa,
@@ -421,51 +422,44 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
   const t0 = Date.now()
   const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.filter(x => x.texto).slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
+  const respostaSemModelo = () => respostaLocal({
+    ficha: f,
+    memoria: m,
+    entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
+    turno: m.turnos,
+    sugestoes: sugestoesLocais(p, deps, ped),
+    itens: deps.itens,
+    pergunta: perguntaLocal(contexto),
+    ...(ped.tarefa && instanciaTarefa ? {
+      tarefa: {
+        modo: modoTarefa ?? 'execucao',
+        instancia: instanciaTarefa,
+        progresso: progressoTarefaBase,
+        abrir,
+        apontou: ped.tarefa.apontou,
+        usouEscolha: ped.tarefa.usouEscolha,
+        semNotar: ped.tarefa.semNotar,
+        encerrarFechamento: ped.tarefa.encerrarFechamento,
+        sugestoesMostradas: ped.sugestoesMostradas,
+        reencontro: reencontroInfo.dado,
+        avaliacao: avaliacaoTarefa,
+      },
+    } : {}),
+  })
   const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaLocal({
-      ficha: f,
-      memoria: m,
-      entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
-      turno: m.turnos,
-      sugestoes: sugestoesLocais(p, deps, ped),
-      itens: deps.itens,
-      pergunta: perguntaLocal(contexto),
-      ...(ped.tarefa && instanciaTarefa ? {
-        tarefa: {
-          modo: modoTarefa ?? 'execucao',
-          instancia: instanciaTarefa,
-          progresso: progressoTarefaBase,
-          abrir,
-          apontou: ped.tarefa.apontou,
-          usouEscolha: ped.tarefa.usouEscolha,
-          semNotar: ped.tarefa.semNotar,
-          encerrarFechamento: ped.tarefa.encerrarFechamento,
-          sugestoesMostradas: ped.sugestoesMostradas,
-          reencontro: reencontroInfo.dado,
-          avaliacao: avaliacaoTarefa,
-        },
-      } : {}),
-    }),
+    r: respostaSemModelo(),
     m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
   }
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
-  // Proteção contra encerramento precoce: enquanto há variação ativa ou conversa pós-problema aberta, o modelo não despede cedo.
-  if (
-    r.acao === 'despedir'
-    && avaliacaoTarefa
-    && !avaliacaoTarefa.concluiu
-    && (avaliacaoTarefa.estado.execucao.emVariacao || avaliacaoTarefa.estado.fechamentoEtapa === 'conversa')
-  ) {
-    r.acao = 'nenhuma'
-  }
+  // Só o avaliador da tarefa decide se o objetivo/fechamento foi concluído.
   if (avaliacaoTarefa) {
     r.resolveu = avaliacaoTarefa.itensCumpridos
     r.acao = 'nenhuma'
     // O NPC pode conversar, mas o jogo (não o modelo) anuncia a transição e o troco.
     if (doModelo && avaliacaoTarefa.falaNpc.orig && (
-      avaliacaoTarefa.evento !== 'pos_problema_continuacao' || !r.fala.length || r.fala.some(f => /\berrad[oa]\b/i.test(f.orig + ' ' + f.pt))
+      avaliacaoTarefa.evento !== 'pos_problema_continuacao' || !r.fala.length || r.fala.some(temPalavraErrado)
     )) {
       r.fala = [avaliacaoTarefa.falaNpc]
       r.entendeu = !avaliacaoTarefa.evento.startsWith('hesitacao')
@@ -474,6 +468,16 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
       const vistos = new Set(r.ensino.map(e => e.orig + '|' + e.nota))
       r.ensino = [...r.ensino, ...avaliacaoTarefa.aparte.filter(e => !vistos.has(e.orig + '|' + e.nota))].slice(0, 3)
     }
+  }
+  // Reabrir um passo da tarefa deve restaurar a fala de situação, não inventar outro obstáculo.
+  // Mesmo sem avaliação (abertura/reencontro), a fala do morador não pode julgar a resposta como "errada".
+  if (instanciaTarefa && doModelo && !avaliacaoTarefa && (
+    (abrir && modoTarefa !== 'reencontro') || r.fala.some(temPalavraErrado)
+  )) {
+    const local = respostaSemModelo()
+    r.fala = local.fala
+    r.entendeu = local.entendeu
+    r.acao = 'nenhuma'
   }
   // O reencontro precisa realmente expor a expressão autoral, inclusive com modelo.
   if (modoTarefa === 'reencontro' && abrir && reencontroInfo.dado) {
