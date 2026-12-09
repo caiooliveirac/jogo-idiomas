@@ -41,4 +41,4 @@ Cairo · Shari' al-Muizz (cairo): 4/13 metas batidas
 > zonas
 > node scripts/zonas.mjs --base origin/main --zona cidade:cairo
 
-dentro da zona cidade:cairo (0 arquivos)
+dentro da zona cidade:cairo (6 arquivos)
