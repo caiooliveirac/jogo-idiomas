@@ -8,10 +8,22 @@ import { pacoteDe } from '../pacote-cidade.ts'
 import type { RpgCatalog } from '../rpg.ts'
 import type { CityContent, Level } from '../types.ts'
 import { validateModuleBoundary } from '../validar-fronteiras.ts'
+import { newGame } from '../game.ts'
+import { scoreEvidence } from '../pedagogia.ts'
 import { cleanTerm, emptyVocabStore, paraReencontrar } from '../vocab.ts'
 import { respostaLocal } from './local.ts'
 import { memoriaVazia, registroVazio } from './motor.ts'
-import { contextoCurto, POSTURA_NIVEL, REGRAS_VERSAO, regrasComuns } from './prompt.ts'
+import { aplicarConclusaoTarefa } from './ponte.ts'
+import { contextoCurto, fichaDoMorador, POSTURA_NIVEL, REGRAS_VERSAO, regrasComuns } from './prompt.ts'
+import { lerResposta } from './resposta.ts'
+import {
+  avaliarTurnoFazer,
+  normalizarInstanciaTarefa,
+  normalizarProgressoTarefas as normalizarProgressoEstado,
+  sanitizarTarefaTurno,
+  validarInstanciaTarefa as validarInstanciaEstado,
+  type EstadoTarefaSalvo,
+} from './tarefa-estado.ts'
 import {
   agendarReencontros,
   avaliarTurnoTarefa,
@@ -26,6 +38,7 @@ import {
   progressoTarefasVazio,
   reencontroAtivoParaNpc,
   registrarEnsaioMentor,
+  selecionarAparteTarefa,
   validarInstanciaTarefa,
   type ContextoValidacaoTarefa,
   type InstanciaTarefa,
@@ -789,12 +802,17 @@ describe('ciclo completo das 5 fases (fixture neutra, sem modelo)', () => {
 })
 
 describe('prompt comum: postura A1/A2/B1, nova REGRAS_VERSAO e bloco c.tarefa', () => {
-  it('REGRAS_VERSAO atualizada e regrasComuns trazem postura A1/A2/B1 e regra de nunca dizer "errado"', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.14')
+  it('REGRAS_VERSAO atualizada e regrasComuns trazem postura A1/A2/B1, dois canais (#819) e regra de nunca dizer "errado"', () => {
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.17')
     expect(REGRAS_VERSAO).toMatch(/^conversa-\d{4}\.\d{2}\.\d{2}/)
+    expect(REGRAS_VERSAO > 'conversa-2026.12.15').toBe(true)
     const regras = regrasComuns('it')
     expect(regras).toContain(REGRAS_VERSAO)
     expect(regras).toContain('Nunca diga "errado"')
+    expect(regras).toContain('Canal 1')
+    expect(regras).toContain('Canal 2 — Aparte do professor')
+    expect(regras).toContain('sem teto de palavras')
+    expect(regras).toContain('NÃO ENCERRE CEDO')
     expect(regras).toContain(`A1: ${POSTURA_NIVEL.A1}`)
     expect(regras).toContain(`A2: ${POSTURA_NIVEL.A2}`)
     expect(regras).toContain(`B1: ${POSTURA_NIVEL.B1}`)
@@ -967,5 +985,552 @@ describe('validarInstanciaTarefa (positivo e provas negativas)', () => {
       },
     }
     expect(validarInstanciaTarefa(falaComErrado, CTX_VALIDACAO).some(e => e.includes('nunca deve dizer "errado"'))).toBe(true)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Extensões T-20 (#942): variação em `fazer`, conversa pós-problema no `fechamento`
+// e aparte do professor (Canal 2, compatível com #819)
+// ---------------------------------------------------------------------------
+
+function criarInstanciaCenaAula(opts: { comTroco?: boolean; minimoTurnos?: number; nivel?: Level } = {}): InstanciaTarefa {
+  const comTroco = opts.comTroco ?? true
+  const base = criarInstanciaNeutra(opts.nivel ?? 'A1')
+  return {
+    ...base,
+    id: comTroco ? 'solaria-cena-aula-padaria-a1' : 'solaria-cena-aula-balcao-a1',
+    gancho: comTroco
+      ? base.gancho
+      : {
+          ...base.gancho,
+          orcamentoCentavos: 0,
+          custoEsperadoCentavos: 0,
+          trocoCertoCentavos: 0,
+          trocoErradoCentavos: 0,
+        },
+    variacao: {
+      elemento: comTroco ? 'quantidade' : 'cor',
+      situacao: comTroco
+        ? 'O padeiro avisa que acabou a rosca doce e pergunta se pode trocar por três pães.'
+        : 'O atendente pergunta se prefere o pão escuro ou dois pães claros no lugar.',
+      fala: comTroco
+        ? fala('Tre pani, va bene?', 'Três pães, tudo bem?')
+        : fala('Due pani chiari?', 'Dois pães claros?'),
+      reformula: comTroco
+        ? fala('Può dire "Tre pani, per favore."', 'Pode dizer "Três pães, por favor."')
+        : fala('Può dire "Due pani, per favore."', 'Pode dizer "Dois pães, por favor."'),
+      aceita: comTroco
+        ? [
+            fala('Vorrei tre pani, per favore.', 'Eu gostaria de três pães, por favor.'),
+            fala('Tre pani, per favore.', 'Três pães, por favor.'),
+            fala('Tre, per favore.', 'Três, por favor.'),
+          ]
+        : [
+            fala('Vorrei due pani chiari, per favore.', 'Eu gostaria de dois pães claros, por favor.'),
+            fala('Due pani, per favore.', 'Dois pães, por favor.'),
+          ],
+      respostaLocal: fala('Perfetto! Ecco subito.', 'Perfeito! Aqui na hora.'),
+      curriculo: ['it.can.pedir-comida', 'it.lex.pane'],
+    },
+    conversaPosProblema: {
+      assunto: 'horário do forno e preço do pão amanhã',
+      fala: fala('Torna domani per il pane?', 'Volta amanhã para o pão?'),
+      expressoesEsperadas: [
+        fala('Quanto costa il pane?', 'Quanto custa o pão?'),
+        fala('Vorrei due pani, per favore.', 'Eu gostaria de dois pães, por favor.'),
+      ],
+      respostaEncerramento: fala('Bravo! Ha controllato tutto benissimo.', 'Muito bem! Você conferiu tudo muito bem.'),
+      minimoTurnos: opts.minimoTurnos ?? 1,
+      curriculo: ['it.can.preco'],
+    },
+    aparte: [
+      {
+        orig: 'Un pane, per favore.',
+        rom: '',
+        pt: 'Um pão, por favor.',
+        etapa: 'variacao',
+        nota: 'Para trocar a quantidade sem mudar a estrutura do pedido, basta substituir o numeral antes do substantivo: "un pane" no singular, "due pani" para dois ou "tre pani" para três. Você também pode abrir com "Vorrei..." para soar ainda mais polido no balcão ou usar a forma curta quando houver fila.',
+      },
+      {
+        orig: 'Quattro pani, per favore.',
+        rom: '',
+        pt: 'Quatro pães, por favor.',
+        etapa: 'variacao',
+        nota: 'Exemplo adicional de troca de quantidade mantendo a mesma estrutura curta e educada do dia a dia.',
+      },
+      {
+        orig: 'Quanto costa il pane?',
+        rom: '',
+        pt: 'Quanto custa o pão?',
+        etapa: 'fechamento',
+        nota: 'Na conversa depois do problema, reutilizar "Quanto costa..." seguido do artigo + produto ("il pane", "la ciambella") fixa o padrão em contexto real. Se quiser variar, também funciona "Quanto viene?" no cotidiano da praça, sem soar formal demais.',
+      },
+    ],
+    reencontro: base.reencontro.map((r, i) =>
+      i === 1
+        ? { ...r, fala: fala('Quanto costa? Due chili fanno cinque euro... non è giusto?', 'Quanto custa? Dois quilos dão cinco euros... não está certo?') }
+        : r,
+    ),
+  }
+}
+
+describe('extensões T-20 (#942): variação, pós-problema no fechamento e aparte do professor', () => {
+  it('fronteira limpa em tarefa-estado.ts (sem DOM, rede ou referência a cidade específica)', () => {
+    const fonteEstado = readFileSync(new URL('./tarefa-estado.ts', import.meta.url), 'utf8')
+    expect(validateModuleBoundary('src/core/conversa/tarefa-estado.ts', fonteEstado, 'core')).toEqual([])
+    const fonteTarefa = readFileSync(new URL('./tarefa.ts', import.meta.url), 'utf8')
+    expect(validateModuleBoundary('src/core/conversa/tarefa.ts', fonteTarefa, 'core')).toEqual([])
+    for (const cidade of ['freiburg', 'strasbourg', 'dublin', 'kyoto', 'cairo', 'xian']) {
+      expect(fonteTarefa.toLowerCase()).not.toContain(cidade)
+    }
+  })
+
+  it('executa ponta-a-ponta nas 3 rotas sem modelo (local.ts e turno.ts) com variação, pós-problema e aparte opcional', async () => {
+    const inst = criarInstanciaCenaAula({ comTroco: true, minimoTurnos: 1 })
+    const deps = {
+      fichas: FICHAS_NEUTRAS,
+      percurso: PERCURSO_NEUTRO,
+      itens: CURRICULO_NEUTRO,
+      agora: 8000,
+      modelo: async () => null,
+      tarefas: [inst],
+    }
+
+    // --- Rota 1: completa (autônoma ponta-a-ponta: pedido -> troco -> variação -> pós-problema -> fechamento + reencontros) ---
+    let prog1 = avancarParaExecucao(iniciarGancho(progressoTarefasVazio(), inst, { agora: 1 }).progresso, inst, { agora: 2 }).progresso
+    const p1 = partidaVazia()
+    const t1Ped = await processarTurno(p1, pedBase({ turno: 't-ca-1-1', entrada: inst.rotas.completa.fala.orig, tarefa: { id: inst.id, modo: 'execucao', progresso: prog1 } }), deps)
+    expect(t1Ped.tarefa?.evento).toBe('pedido_aceito')
+    expect(t1Ped.tarefa?.etapa).toBe('troco')
+
+    // Após o troco certo, entra em 'variacao' em vez de concluir imediatamente!
+    const t1Troco = await processarTurno(p1, pedBase({ turno: 't-ca-1-2', entrada: 'Non è giusto.', tarefa: { id: inst.id, modo: 'execucao', progresso: t1Ped.tarefa!.progresso } }), deps)
+    expect(t1Troco.tarefa?.evento).toBe('variacao_iniciada')
+    expect(t1Troco.tarefa?.concluiu).toBe(false)
+    expect(t1Troco.tarefa?.etapa).toBe('variacao')
+    expect(t1Troco.resposta.fala[0].orig).toBe(inst.variacao!.fala.orig)
+    expect(t1Troco.resposta.acao).toBe('nenhuma')
+    // Canal 2 (aparte) presente com nota longa sem violar o teto do Canal 1!
+    expect(t1Troco.resposta.ensino.length).toBeGreaterThanOrEqual(2)
+    expect(t1Troco.resposta.ensino[0].nota.split(/\s+/).length).toBeGreaterThan(25)
+    expect(t1Troco.tarefa?.aparte).toEqual(t1Troco.resposta.ensino)
+
+    // Jogador recupera a variação sozinho -> entra em fechamentoEtapa: 'conversa' (NÃO encerra cedo!)
+    const t1Var = await processarTurno(p1, pedBase({ turno: 't-ca-1-3', entrada: 'Vorrei tre pani, per favore.', tarefa: { id: inst.id, modo: 'execucao', progresso: t1Troco.tarefa!.progresso } }), deps)
+    expect(t1Var.tarefa?.evento).toBe('variacao_concluida')
+    expect(t1Var.tarefa?.concluiu).toBe(false)
+    expect(t1Var.tarefa?.fase).toBe('fechamento')
+    expect(t1Var.tarefa?.fechamentoEtapa).toBe('conversa')
+    expect(t1Var.tarefa?.modo).toBe('fechamento')
+    expect(t1Var.resposta.acao).toBe('nenhuma')
+    expect(t1Var.resposta.fala.some(x => x.orig === inst.conversaPosProblema!.fala.orig)).toBe(true)
+    expect(t1Var.tarefa?.assistido).toBe(false)
+    expect(t1Var.evidencias.some(e => e.iniciativa === 'jogador' && e.item === 'it.gram.vorrei' && e.modo === 'autonoma')).toBe(true)
+
+    // Round-trip de serialização no meio da conversa pós-problema preserva o estado exato
+    const progMid = t1Var.tarefa!.progresso!
+    expect(normalizarProgressoTarefas(JSON.parse(JSON.stringify(progMid)))).toEqual(progMid)
+
+    // Jogador responde no personagem na conversa pós-problema -> entrega recapitulação + resumo estruturado + agenda reencontros
+    const t1Pos = await processarTurno(p1, pedBase({ turno: 't-ca-1-4', entrada: 'Quanto costa il pane?', tarefa: { id: inst.id, modo: 'fechamento', progresso: progMid } }), deps)
+    expect(t1Pos.tarefa?.evento).toBe('fechamento_concluido')
+    expect(t1Pos.tarefa?.concluiu).toBe(true)
+    expect(t1Pos.tarefa?.fechamentoEtapa).toBe('resumo')
+    expect(t1Pos.tarefa?.qualidade).toBe('sozinho')
+    expect(t1Pos.tarefa?.premio?.reward?.item).toBe('biscoito-cortesia')
+    expect(t1Pos.resposta.fala[0].orig).toBe(inst.conversaPosProblema!.respostaEncerramento.orig)
+    expect(t1Pos.tarefa?.fechamento?.voceDisse).toContain('Vorrei tre pani, per favore.')
+    expect(t1Pos.tarefa?.fechamento?.nativoDiria.orig).toBe(inst.fechamento!.nativoDiria.orig)
+    expect(t1Pos.tarefa?.fechamento?.tambemPodeDizer.orig).toBe(inst.fechamento!.tambemPodeDizer.orig)
+    expect(t1Pos.tarefa?.fechamento?.recapitulacaoNpc?.orig).toBe(inst.conversaPosProblema!.respostaEncerramento.orig)
+    expect(t1Pos.tarefa?.progresso?.reencontros.filter(r => r.tarefaId === inst.id)).toHaveLength(3)
+    expect(t1Pos.tarefa?.fase).toBe('reencontro')
+
+    // --- Rota 2: curta + hesitação e escolha guiada na variação (gera evidência assistida, nunca autônoma) ---
+    let prog2 = avancarParaExecucao(iniciarGancho(progressoTarefasVazio(), inst, { agora: 10 }).progresso, inst, { agora: 11 }).progresso
+    const p2 = partidaVazia()
+    const t2Ped = await processarTurno(p2, pedBase({ turno: 't-ca-2-1', entrada: inst.rotas.curta.fala.orig, tarefa: { id: inst.id, modo: 'execucao', progresso: prog2 } }), deps)
+    const t2Troco = await processarTurno(p2, pedBase({ turno: 't-ca-2-2', entrada: 'Scusi, manca il resto.', tarefa: { id: inst.id, modo: 'execucao', progresso: t2Ped.tarefa!.progresso } }), deps)
+    expect(t2Troco.tarefa?.evento).toBe('variacao_iniciada')
+
+    // Hesita na variação -> nunca diz "errado", reformula e oferece escolhas guiadas
+    const t2Hes = await processarTurno(p2, pedBase({ turno: 't-ca-2-3', entrada: '?', tarefa: { id: inst.id, modo: 'execucao', progresso: t2Troco.tarefa!.progresso } }), deps)
+    expect(t2Hes.tarefa?.evento).toBe('hesitacao_escolha')
+    expect(t2Hes.tarefa?.escolhas?.length).toBeGreaterThanOrEqual(2)
+    expect(t2Hes.resposta.fala.map(x => `${x.orig} ${x.pt}`).join(' ').toLowerCase()).not.toMatch(/errado/)
+
+    // Escolhe opção guiada na variação -> evidência ASSISTIDA (nunca autônoma) e qualidade rebaixada para comAjuda
+    const escolhaVar = t2Hes.tarefa!.escolhas![0].fala.orig
+    const t2VarEsc = await processarTurno(p2, pedBase({
+      turno: 't-ca-2-4',
+      entrada: escolhaVar,
+      tarefa: { id: inst.id, modo: 'execucao', usouEscolha: true, progresso: t2Hes.tarefa!.progresso },
+    }), deps)
+    expect(t2VarEsc.tarefa?.evento).toBe('variacao_concluida')
+    expect(t2VarEsc.tarefa?.assistido).toBe(true)
+    expect(t2VarEsc.tarefa?.qualidade).toBe('comAjuda')
+    const evsVarEsc = t2VarEsc.evidencias.filter(e => e.iniciativa === 'jogador')
+    expect(evsVarEsc.length).toBeGreaterThan(0)
+    expect(evsVarEsc.every(e => e.modo === 'assistida' && e.nivel === 'entendido')).toBe(true)
+
+    // Conclui conversa pós-problema também mantendo modo: 'execucao' (detecção automática de fechamentoEtapa: 'conversa')
+    const t2Pos = await processarTurno(p2, pedBase({
+      turno: 't-ca-2-5',
+      entrada: 'Quanto costa il pane?',
+      tarefa: { id: inst.id, modo: 'execucao', progresso: t2VarEsc.tarefa!.progresso },
+    }), deps)
+    expect(t2Pos.tarefa?.evento).toBe('fechamento_concluido')
+    expect(t2Pos.tarefa?.concluiu).toBe(true)
+    expect(t2Pos.tarefa?.qualidade).toBe('comAjuda')
+
+    // --- Rota 3: mínima (apontar + palavra curta) + encerramento voluntário no fechamento (ninguém trava) ---
+    let prog3 = avancarParaExecucao(iniciarGancho(progressoTarefasVazio(), inst, { agora: 20 }).progresso, inst, { agora: 21 }).progresso
+    const p3 = partidaVazia()
+    const t3Ped = await processarTurno(p3, pedBase({ turno: 't-ca-3-1', entrada: 'Due', tarefa: { id: inst.id, modo: 'execucao', apontou: true, progresso: prog3 } }), deps)
+    expect(t3Ped.tarefa?.rotaDetectada).toBe('minima')
+    const t3Troco = await processarTurno(p3, pedBase({ turno: 't-ca-3-2', entrada: 'Non è giusto.', tarefa: { id: inst.id, modo: 'execucao', progresso: t3Ped.tarefa!.progresso } }), deps)
+    expect(t3Troco.tarefa?.evento).toBe('variacao_iniciada')
+    const t3Var = await processarTurno(p3, pedBase({ turno: 't-ca-3-3', entrada: 'Tre', tarefa: { id: inst.id, modo: 'execucao', apontou: true, progresso: t3Troco.tarefa!.progresso } }), deps)
+    expect(t3Var.tarefa?.evento).toBe('variacao_concluida')
+    expect(t3Var.tarefa?.assistido).toBe(true)
+    expect(t3Var.tarefa?.fechamentoEtapa).toBe('conversa')
+    // Encerramento voluntário na conversa pós-problema -> conclui sem travar
+    const t3Enc = await processarTurno(p3, pedBase({ turno: 't-ca-3-4', entrada: 'Arrivederci!', tarefa: { id: inst.id, modo: 'fechamento', encerrarFechamento: true, progresso: t3Var.tarefa!.progresso } }), deps)
+    expect(t3Enc.tarefa?.evento).toBe('fechamento_concluido')
+    expect(t3Enc.tarefa?.concluiu).toBe(true)
+    expect(t3Enc.tarefa?.progresso?.tarefas[inst.id].posProblemaEncerradoVoluntariamente).toBe(true)
+  })
+
+  it('instância sem obstáculo de troco transita para variação logo após o pedido inicial (respostaLocal direta e avaliarTurnoTarefa)', () => {
+    const inst = criarInstanciaCenaAula({ comTroco: false, minimoTurnos: 2 })
+    const prog0 = avancarParaExecucao(iniciarGancho(progressoTarefasVazio(), inst).progresso, inst).progresso
+
+    const avPed = avaliarTurnoTarefa(prog0, inst, { entrada: inst.rotas.completa.fala.orig, itens: CURRICULO_NEUTRO, agora: 1 })
+    expect(avPed.evento).toBe('variacao_iniciada')
+    expect(avPed.concluiu).toBe(false)
+    expect(avPed.estado.execucao.etapa).toBe('variacao')
+    expect(avPed.falaNpc.orig).toBe(inst.variacao!.fala.orig)
+
+    // respostaLocal direta na abertura da variação
+    const rAbreVar = respostaLocal({
+      ficha: FICHAS_NEUTRAS.padeiro, memoria: memoriaVazia(), entrada: '', turno: 1, sugestoes: [], itens: CURRICULO_NEUTRO,
+      tarefa: { modo: 'execucao', instancia: inst, progresso: avPed.progresso, abrir: true },
+    })
+    expect(rAbreVar.fala[0].orig).toBe(inst.variacao!.fala.orig)
+    expect(rAbreVar.ensino.length).toBeGreaterThan(0)
+
+    const avVar = avaliarTurnoTarefa(avPed.progresso, inst, { entrada: 'Vorrei due pani chiari, per favore.', itens: CURRICULO_NEUTRO, agora: 2 })
+    expect(avVar.evento).toBe('variacao_concluida')
+    expect(avVar.concluiu).toBe(false)
+    expect(avVar.estado.fechamentoEtapa).toBe('conversa')
+
+    // minimoTurnos = 2: hesitação na conversa pós-problema oferece escolhas sem dizer "errado" nem encerrar cedo
+    const avPosHes = avaliarTurnoTarefa(avVar.progresso, inst, { entrada: '?', itens: CURRICULO_NEUTRO, agora: 2.5 })
+    expect(avPosHes.evento).toBe('hesitacao_escolha')
+    expect(avPosHes.concluiu).toBe(false)
+    expect(avPosHes.estado.fechamentoEtapa).toBe('conversa')
+    expect(avPosHes.escolhas.length).toBeGreaterThanOrEqual(2)
+    expect(`${avPosHes.falaNpc.orig} ${avPosHes.falaNpc.pt}`.toLowerCase()).not.toMatch(/errado/)
+
+    // 1º turno mantém conversa aberta; 2º turno conclui!
+    const avPos1 = avaliarTurnoTarefa(avPosHes.progresso, inst, { entrada: 'Quanto costa il pane?', itens: CURRICULO_NEUTRO, agora: 3 })
+    expect(avPos1.evento).toBe('pos_problema_continuacao')
+    expect(avPos1.concluiu).toBe(false)
+    expect(avPos1.estado.fechamentoEtapa).toBe('conversa')
+    expect(avPos1.estado.posProblemaTurnos).toBe(1)
+
+    const avPos2 = avaliarTurnoTarefa(avPos1.progresso, inst, { entrada: 'Vorrei due pani, per favore.', itens: CURRICULO_NEUTRO, agora: 4 })
+    expect(avPos2.evento).toBe('fechamento_concluido')
+    expect(avPos2.concluiu).toBe(true)
+    expect(avPos2.estado.fechamentoEtapa).toBe('resumo')
+    expect(avPos2.fechamento?.recapitulacaoNpc?.orig).toBe(inst.conversaPosProblema!.respostaEncerramento.orig)
+    expect(avPos2.reencontrosAgendados).toHaveLength(3)
+
+    // Variação com momento: 'apos_pedido' em instância COM troco: pedido -> variação -> troco -> fechamento
+    const instAposPed = criarInstanciaCenaAula({ comTroco: true })
+    instAposPed.variacao = { ...instAposPed.variacao!, momento: 'apos_pedido' }
+    const pApos0 = avancarParaExecucao(iniciarGancho(progressoTarefasVazio(), instAposPed).progresso, instAposPed).progresso
+    const pApos1 = avaliarTurnoTarefa(pApos0, instAposPed, { entrada: instAposPed.rotas.completa.fala.orig, itens: CURRICULO_NEUTRO })
+    expect(pApos1.evento).toBe('variacao_iniciada')
+    expect(pApos1.estado.execucao.etapa).toBe('variacao')
+    const pApos2 = avaliarTurnoTarefa(pApos1.progresso, instAposPed, { entrada: 'Vorrei tre pani, per favore.', itens: CURRICULO_NEUTRO })
+    expect(pApos2.evento).toBe('variacao_concluida')
+    expect(pApos2.concluiu).toBe(false)
+    expect(pApos2.estado.execucao.etapa).toBe('troco')
+    const pApos3 = avaliarTurnoTarefa(pApos2.progresso, instAposPed, { entrada: 'Non è giusto.', itens: CURRICULO_NEUTRO })
+    expect(pApos3.evento).toBe('troco_corrigido')
+    expect(pApos3.concluiu).toBe(false)
+    expect(pApos3.estado.fechamentoEtapa).toBe('conversa')
+  })
+
+  it('tarefa-estado.ts (normalizarInstanciaTarefa + avaliarTurnoFazer + ponte/pedagogia.ts): ajuda na variação vira evidência assistida e fechamento não encerra cedo', () => {
+    const instCanonica = criarInstanciaCenaAula({ comTroco: true, minimoTurnos: 1 })
+    const inst = normalizarInstanciaTarefa(instCanonica, { cidade: 'solaria', lang: 'it' })!
+    expect(inst).not.toBeNull()
+    expect(inst.variacao?.elemento).toBe('quantidade')
+    expect(inst.conversaPosProblema?.assunto).toBe('horário do forno e preço do pão amanhã')
+    expect(inst.aparte?.length).toBe(3)
+
+    // Fluxo com ajuda na variação (mesmo após pedido completo sozinho!) -> evidência assistida em pedagogia.ts
+    const estado: EstadoTarefaSalvo = {
+      id: inst.id, cidade: 'solaria', lang: 'it', fase: 'fazer', etapaFazer: 'pedido', iniciadaEm: 1, atualizadaEm: 1,
+    }
+    const rPed = avaliarTurnoFazer(inst, estado, { entrada: instCanonica.rotas.completa.fala.orig, npcNome: 'Bruno' })
+    expect(rPed.status).toBe('troco')
+    const rTroco = avaliarTurnoFazer(inst, estado, { entrada: 'Non è giusto.', npcNome: 'Bruno' })
+    expect(rTroco.status).toBe('variacao')
+    expect(estado.etapaFazer).toBe('variacao')
+    expect(rTroco.falaNpc?.orig).toBe(inst.variacao!.fala.orig)
+    expect(rTroco.aparte?.length).toBeGreaterThanOrEqual(2)
+
+    // Hesitação na variação oferece escolhas guiadas e nunca diz "errado"
+    const rHes = avaliarTurnoFazer(inst, estado, { entrada: '?', npcNome: 'Bruno' })
+    expect(rHes.status).toBe('variacao')
+    expect(rHes.escolhas?.length).toBeGreaterThanOrEqual(2)
+    expect(`${rHes.falaNpc?.orig ?? ''} ${rHes.falaNpc?.pt ?? ''}`.toLowerCase()).not.toMatch(/errado/)
+
+    // Aceita variação com ajuda (escolha guiada) -> entra em 'conversa_pos_problema' (NÃO conclui cedo!)
+    const rVar = avaliarTurnoFazer(inst, estado, { entrada: rHes.escolhas![0].orig, usouEscolha: true, npcNome: 'Bruno' })
+    expect(rVar.status).toBe('conversa_pos_problema')
+    expect(rVar.subetapa).toBe('conversa_pos_problema')
+    expect(rVar.conclusao).toBeUndefined()
+    expect(estado.fase).toBe('fechamento')
+    expect(estado.fechamentoEtapa).toBe('conversa')
+    expect(estado.subetapa).toBe('conversa_pos_problema')
+    expect(estado.variacaoAssistida).toBe(true)
+    expect(estado.variacaoAutonoma).toBe(false)
+
+    // Save/reload retrocompatível em tarefa-estado.ts preserva etapaFazer, variacaoAssistida e fechamentoEtapa
+    const progEstado = normalizarProgressoEstado({ v: 1, porId: { [inst.id]: estado }, reencontros: [], missoesConcluidas: 0 })
+    expect(progEstado.porId[inst.id].variacaoAssistida).toBe(true)
+    expect(progEstado.porId[inst.id].fechamentoEtapa).toBe('conversa')
+
+    // Responde na conversa pós-problema -> conclui e aplica em pedagogia.ts como ASSISTIDA (demonstrado === 0)
+    const rFim = avaliarTurnoFazer(inst, estado, { entrada: 'Quanto costa il pane?', npcNome: 'Bruno' })
+    expect(rFim.status).toBe('concluida')
+    expect(rFim.qualidade).toBe('comAjuda')
+    expect(rFim.falaNpc?.orig).toBe(inst.conversaPosProblema!.respostaEncerramento.orig)
+    expect(rFim.conclusao?.assistida).toBe(true)
+    expect(rFim.conclusao?.fechamento.recapitulacaoNpc?.orig).toBe(inst.conversaPosProblema!.respostaEncerramento.orig)
+
+    const game = newGame(CIDADE_NEUTRA, MAPA_NEUTRO, 'A1', undefined, RPG_NEUTRO)
+    const resPonte = aplicarConclusaoTarefa(game, rFim.conclusao!, 5000)
+    expect(resPonte.aplicada).toBe(true)
+    expect(resPonte.autonoma).toBe(false)
+    const evPed = game.state.evidence.find(e => e.challengeId === `tarefa:${inst.id}`)!
+    expect(evPed).toBeDefined()
+    expect(scoreEvidence(evPed).nivel).toBe('reconhecimento-assistido')
+    expect(scoreEvidence(evPed).demonstrado).toBe(0)
+    expect(evPed.producaoPropria).toBe(false)
+    expect(game.state.tarefas?.reencontros.filter(r => r.tarefaId === inst.id)).toHaveLength(3)
+
+    // Contraste: o mesmo percurso sem ajuda na variação gera recuperação plena (demonstrado === 1)
+    const estadoAuto: EstadoTarefaSalvo = {
+      id: inst.id, cidade: 'solaria', lang: 'it', fase: 'fazer', etapaFazer: 'pedido', iniciadaEm: 10, atualizadaEm: 10,
+    }
+    expect(avaliarTurnoFazer(inst, estadoAuto, { entrada: instCanonica.rotas.completa.fala.orig, npcNome: 'Bruno' }).status).toBe('troco')
+    expect(avaliarTurnoFazer(inst, estadoAuto, { entrada: 'Non è giusto.', npcNome: 'Bruno' }).status).toBe('variacao')
+    expect(avaliarTurnoFazer(inst, estadoAuto, { entrada: 'Vorrei tre pani, per favore.', npcNome: 'Bruno' }).status).toBe('conversa_pos_problema')
+    expect(estadoAuto.variacaoAutonoma).toBe(true)
+    const rFimAuto = avaliarTurnoFazer(inst, estadoAuto, { entrada: 'Quanto costa il pane?', npcNome: 'Bruno' })
+    expect(rFimAuto.status).toBe('concluida')
+    expect(rFimAuto.qualidade).toBe('sozinho')
+    const gameAuto = newGame(CIDADE_NEUTRA, MAPA_NEUTRO, 'A1', undefined, RPG_NEUTRO)
+    const resAuto = aplicarConclusaoTarefa(gameAuto, rFimAuto.conclusao!, 6000)
+    expect(resAuto.autonoma).toBe(true)
+    const evAuto = gameAuto.state.evidence.find(e => e.challengeId === `tarefa:${inst.id}`)!
+    expect(scoreEvidence(evAuto).nivel).toBe('recuperacao-plena')
+    expect(scoreEvidence(evAuto).demonstrado).toBe(1)
+  })
+
+  it('canal opcional de aparte (#819) funciona sem violar teto do Canal 1, orienta prompt em variacao/fechamento e impede despedida precoce', async () => {
+    const inst = criarInstanciaCenaAula({ comTroco: true })
+    const fichaProf: Ficha = {
+      ...FICHAS_NEUTRAS.padeiro,
+      jeitoDeEnsinar: 'usa comparações curtas do balcão e convida o visitante a repetir trocando o número',
+    }
+    expect(fichaDoMorador(fichaProf)).toContain('Jeito de ensinar: usa comparações curtas do balcão')
+
+    // lerResposta aceita até 3 itens em ensino com nota longa (> 600 chars, compatível com #819)
+    const notaLonga = 'Explicação didática completa do aparte do professor. '.repeat(18).trim()
+    expect(notaLonga.length).toBeGreaterThan(600)
+    const lida = lerResposta(JSON.stringify({
+      fala: [fala('Tre pani, va bene?', 'Três pães, tudo bem?')],
+      ensino: [
+        { orig: 'Tre pani, per favore.', rom: '', pt: 'Três pães, por favor.', nota: notaLonga },
+        { orig: 'Vorrei tre pani.', rom: '', pt: 'Eu gostaria de três pães.', nota: 'Variação mais polida.' },
+        { orig: 'Tre, per favore.', rom: '', pt: 'Três, por favor.', nota: 'Forma mínima apontando.' },
+        { orig: 'Quarto item cortado', rom: '', pt: 'Quarto', nota: 'Deve cortar no 3º.' },
+      ],
+    }))!
+    expect(lida.ensino).toHaveLength(3)
+    expect(lida.ensino[0].nota).toBe(notaLonga)
+
+    // Canal 1 (fala) respeita o teto de palavras do nível A1 enquanto Canal 2 (ensino) não tem teto
+    const prog0 = avancarParaExecucao(iniciarGancho(progressoTarefasVazio(), inst).progresso, inst).progresso
+    const p = partidaVazia()
+    const ctxBase = montarContexto(p, fichaProf, pedBase({ tarefa: { id: inst.id, modo: 'execucao', progresso: prog0 } }), {
+      fichas: { ...FICHAS_NEUTRAS, padeiro: fichaProf }, percurso: PERCURSO_NEUTRO, itens: CURRICULO_NEUTRO, tarefas: [inst],
+    })
+    const tetoCanal1 = ctxBase.repertorio.palavrasPorFala
+    const rVarLocal = respostaLocal({
+      ficha: fichaProf, memoria: memoriaVazia(), entrada: 'Non è giusto.', turno: 2, sugestoes: [], itens: CURRICULO_NEUTRO,
+      tarefa: {
+        modo: 'execucao',
+        instancia: inst,
+        progresso: avaliarTurnoTarefa(prog0, inst, { entrada: inst.rotas.completa.fala.orig }).progresso,
+      },
+    })
+    const palavrasCanal1 = rVarLocal.fala[0].orig.trim().split(/\s+/).length
+    const palavrasCanal2 = rVarLocal.ensino[0].nota.trim().split(/\s+/).length
+    expect(palavrasCanal1).toBeLessThanOrEqual(tetoCanal1)
+    expect(palavrasCanal2).toBeGreaterThan(tetoCanal1 * 3)
+    expect(selecionarAparteTarefa(inst, 'variacao')).toHaveLength(2)
+
+    // contextoCurto orienta explicitamente etapa: 'variacao' e modo: 'fechamento' + hooks pauta/fase
+    const progVar = avaliarTurnoTarefa(
+      avaliarTurnoTarefa(prog0, inst, { entrada: inst.rotas.completa.fala.orig }).progresso,
+      inst,
+      { entrada: 'Non è giusto.' },
+    ).progresso
+    const ctxVar = montarContexto(p, fichaProf, pedBase({ tarefa: { id: inst.id, modo: 'execucao', progresso: progVar } }), {
+      fichas: { ...FICHAS_NEUTRAS, padeiro: fichaProf }, percurso: PERCURSO_NEUTRO, itens: CURRICULO_NEUTRO, tarefas: [inst],
+    })
+    const txtVar = contextoCurto({ ...ctxVar, pauta: { funcao: 'trocar quantidade no pedido', variacoes: ['Tre pani, per favore.'] }, fase: 'variacao' })
+    expect(txtVar).toContain('Etapa: variacao')
+    expect(txtVar).toContain('elemento trocado: quantidade')
+    expect(txtVar).toContain('Aparte do professor')
+    expect(txtVar).toContain('Jeito de ensinar:')
+    expect(txtVar).toContain('Pauta: trocar quantidade no pedido')
+    expect(txtVar).toContain('Fase: variacao.')
+
+    const progFech = avaliarTurnoTarefa(progVar, inst, { entrada: 'Vorrei tre pani, per favore.' }).progresso
+    const ctxFech = montarContexto(p, fichaProf, pedBase({ tarefa: { id: inst.id, modo: 'fechamento', progresso: progFech } }), {
+      fichas: { ...FICHAS_NEUTRAS, padeiro: fichaProf }, percurso: PERCURSO_NEUTRO, itens: CURRICULO_NEUTRO, tarefas: [inst],
+    })
+    const txtFech = contextoCurto(ctxFech)
+    expect(txtFech).toContain('Fechamento da tarefa')
+    expect(txtFech).toContain('NÃO encerre cedo')
+    expect(txtFech).toContain('recapitulação natural no personagem')
+    expect(txtFech).toContain('aparte do professor')
+
+    // contextoCurto também entende o formato de subetapa enviado pela UI (`conversa-livre.ts` / `server/app.ts`)
+    const txtUiVar = contextoCurto({
+      ...ctxBase,
+      tarefa: {
+        id: inst.id,
+        fase: 'fazer',
+        subetapa: 'variacao',
+        objetivo: inst.objetivoObservavel,
+        variacao: { tipo: 'horario', descricaoPt: 'Mudar o horário para 15h.', fala: fala('Alle quindici?', 'Às quinze horas?') },
+      },
+    })
+    expect(txtUiVar).toContain('Etapa: variacao')
+    expect(txtUiVar).toContain('elemento trocado: horario')
+    expect(txtUiVar).toContain('Mudar o horário para 15h.')
+
+    const txtUiPos = contextoCurto({
+      ...ctxBase,
+      tarefa: {
+        id: inst.id,
+        fase: 'fechamento',
+        subetapa: 'conversa_pos_problema',
+        conversaPosProblema: {
+          situacaoPt: 'Puxa conversa sobre o pão amanhã',
+          abertura: fala('Torni domani?', 'Volta amanhã?'),
+          expressoesAlvo: ['Quanto costa il pane?'],
+        },
+      },
+    })
+    expect(txtUiPos).toContain('Fechamento da tarefa')
+    expect(txtUiPos).toContain('NÃO encerre cedo')
+    expect(txtUiPos).toContain('Puxa conversa sobre o pão amanhã')
+    expect(txtUiPos).toContain('Quanto costa il pane?')
+
+    // Modo online: bloqueia despedida precoce do modelo enquanto ainda está na conversa pós-problema
+    const modeloApressado = async () => ({
+      r: {
+        fala: [fala('Tutto risolto! Torna domani?', 'Tudo resolvido! Volta amanhã?')],
+        sentido: 'variação aceita', entendeu: true, reformulacao: [], correcao: [],
+        ensino: [{ orig: 'Vorrei tre pani, per favore.', rom: '', pt: 'Eu gostaria de três pães.', nota: notaLonga }],
+        sugestoes: [fala('Quanto costa il pane?', 'Quanto custa o pão?')],
+        lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'padaria', acao: 'despedir' as const, item: '', resolveu: [],
+      },
+      m: { modelo: 'mock', latenciaMs: 1, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'api' as const },
+    })
+    const resOnline = await processarTurno(
+      partidaVazia(),
+      pedBase({ turno: 't-online-pos', entrada: 'Vorrei tre pani, per favore.', tarefa: { id: inst.id, modo: 'execucao', progresso: progVar } }),
+      { fichas: { ...FICHAS_NEUTRAS, padeiro: fichaProf }, percurso: PERCURSO_NEUTRO, itens: CURRICULO_NEUTRO, agora: 9000, modelo: modeloApressado, tarefas: [inst] },
+    )
+    expect(resOnline.resposta.acao).toBe('nenhuma')
+    expect(resOnline.tarefa?.fechamentoEtapa).toBe('conversa')
+    expect(resOnline.tarefa?.aparte?.[0]?.nota).toBe(notaLonga)
+  })
+
+  it('validador unificado (tarefa.ts e tarefa-estado.ts) aprova extensões válidas e rejeita variação/pós-problema/aparte malformados', () => {
+    const valida = criarInstanciaCenaAula({ comTroco: true })
+    const ctxEstado = { city: CIDADE_NEUTRA, fichas: FICHAS_NEUTRAS, curriculo: { itens: CURRICULO_NEUTRO }, rpg: RPG_NEUTRO }
+
+    expect(validarInstanciaTarefa(valida, CTX_VALIDACAO)).toEqual([])
+    expect(validarInstanciaEstado(valida, ctxEstado)).toEqual([])
+
+    const malformada: InstanciaTarefa = {
+      ...valida,
+      variacao: {
+        elemento: '',
+        situacao: '',
+        fala: fala('', 'Errado! Tente outra coisa.'),
+        reformula: fala('No.', 'Está errado.'),
+        aceita: [],
+        curriculo: ['it.can.inexistente'],
+      },
+      conversaPosProblema: {
+        assunto: '',
+        fala: fala('Sbagliato', 'Errado, acabou.'),
+        expressoesEsperadas: ['it.can.fantasma'],
+        respostaEncerramento: fala('', ''),
+        minimoTurnos: 0,
+        curriculo: ['it.lex.fantasma'],
+      },
+      aparte: [
+        { orig: 'Due pani', rom: '', pt: 'Dois pães', nota: '', etapa: 'invalida' as never },
+      ],
+    }
+
+    const errosMotor = validarInstanciaTarefa(malformada, CTX_VALIDACAO)
+    const errosEstado = validarInstanciaEstado(malformada, ctxEstado)
+    for (const lista of [errosMotor, errosEstado]) {
+      expect(lista.some(e => e.includes('variacao.elemento ausente'))).toBe(true)
+      expect(lista.some(e => e.includes('variacao.situacao ausente'))).toBe(true)
+      expect(lista.some(e => e.includes('variacao.fala: orig/pt ausente'))).toBe(true)
+      expect(lista.some(e => e.includes('variacao.reformula: morador nunca deve dizer "errado"'))).toBe(true)
+      expect(lista.some(e => e.includes('variacao.aceita'))).toBe(true)
+      expect(lista.some(e => e.includes('it.can.inexistente'))).toBe(true)
+      expect(lista.some(e => e.includes('conversaPosProblema.assunto ausente'))).toBe(true)
+      expect(lista.some(e => e.includes('conversaPosProblema.fala: morador nunca deve dizer "errado"'))).toBe(true)
+      expect(lista.some(e => e.includes('conversaPosProblema.respostaEncerramento: orig/pt ausente'))).toBe(true)
+      expect(lista.some(e => e.includes('it.can.fantasma'))).toBe(true)
+      expect(lista.some(e => e.includes('conversaPosProblema.minimoTurnos'))).toBe(true)
+      expect(lista.some(e => e.includes('it.lex.fantasma'))).toBe(true)
+      expect(lista.some(e => e.includes('aparte[0]: nota didática ausente'))).toBe(true)
+      expect(lista.some(e => e.includes('aparte[0]: etapa inválida'))).toBe(true)
+    }
+
+    // Sanitizador de payload HTTP aceita variação/fechamento sem perder campos nem aceitar lixo
+    const san = sanitizarTarefaTurno({
+      id: valida.id,
+      fase: 'fechamento',
+      etapaFazer: 'variacao',
+      fechamentoEtapa: 'conversa',
+      encerrarFechamento: true,
+      variacao: { elemento: 'quantidade', situacao: 'Troca de 2 para 3', fala: valida.variacao!.fala, aceita: ['Tre pani, per favore.'] },
+      conversaPosProblema: { assunto: 'horário', fala: valida.conversaPosProblema!.fala, expressoesEsperadas: ['Quanto costa?'], minimoTurnos: 2 },
+    })
+    expect(san?.etapaFazer).toBe('variacao')
+    expect(san?.fechamentoEtapa).toBe('conversa')
+    expect(san?.encerrarFechamento).toBe(true)
+    expect(san?.variacao?.elemento).toBe('quantidade')
+    expect(san?.conversaPosProblema?.minimoTurnos).toBe(2)
   })
 })
