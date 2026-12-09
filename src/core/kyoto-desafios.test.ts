@@ -1,8 +1,8 @@
-// Issues #926 (0 → 2) e #965 (2 → 4 de 8): desafios pedagógicos com situação em Kyoto · rua do templo.
+// Issues #926 (0 → 2), #965 (2 → 4) e #978 (4 → 6 de 8): desafios pedagógicos com situação em Kyoto · rua do templo.
 // Valida contrato versionado (`CHALLENGE_SCHEMA`), honestidade de modalidade (sem escuta sem .mp3),
-// ancoragem real nos fios `michi`, `shiki`, `aji` e `omiyage` em A1/A2/B1, currículo `ja`, `vocabAlvo` no lexicon,
-// storylets correspondentes, `QUESTS` global, previsão (`forecast`), `npcProgress`, `activeChallenge`,
-// produção própria (`sayFree` / `choose`) e preservação dos capítulos existentes dos moradores.
+// ancoragem real nos fios `michi`, `shiki`, `aji`, `omiyage`, `shigoto` e `genki` em A1/A2/B1, currículo `ja`,
+// `vocabAlvo` no lexicon, storylets correspondentes, `QUESTS` global, previsão (`forecast`), `npcProgress`,
+// `activeChallenge`, produção própria (`sayFree` / `choose`) e preservação dos capítulos existentes dos moradores.
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -23,13 +23,20 @@ import { validateStoryletWorld } from './validar-storylets.ts'
 
 const mp3 = (): string[] => readdirSync(join(process.cwd(), 'public/voz')).filter(f => f.endsWith('.mp3'))
 
-describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)', () => {
-  it('expõe exatamente 4 desafios e bate a meta desafios === 4 em medir()', () => {
-    expect(DESAFIOS_KYOTO).toHaveLength(4)
-    expect(QUESTS_KYOTO).toHaveLength(4)
-    expect(kyoto.challenges).toHaveLength(4)
-    expect(kyoto.challenges?.map(c => c.id)).toEqual(['kyoto-michi', 'kyoto-shiki', 'kyoto-aji', 'kyoto-omiyage'])
-    expect(medir(kyotoMapa, kyoto).desafios).toBe(4)
+describe('Kyoto · rua do templo: desafios pedagógicos com situação (4 → 6)', () => {
+  it('expõe exatamente 6 desafios e bate a meta desafios === 6 em medir()', () => {
+    expect(DESAFIOS_KYOTO).toHaveLength(6)
+    expect(QUESTS_KYOTO).toHaveLength(6)
+    expect(kyoto.challenges).toHaveLength(6)
+    expect(kyoto.challenges?.map(c => c.id)).toEqual([
+      'kyoto-michi',
+      'kyoto-shiki',
+      'kyoto-aji',
+      'kyoto-omiyage',
+      'kyoto-shigoto',
+      'kyoto-genki',
+    ])
+    expect(medir(kyotoMapa, kyoto).desafios).toBe(6)
   })
 
   it('valida schema versionado, lang ja, porNivel distinto em A1/A2/B1 e zero bloqueio por nível', () => {
@@ -71,7 +78,7 @@ describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)
       expect(d.skillsSecundarias ?? [], d.id).not.toContain('escuta')
       expect(d.oportunidades?.escuta ?? 0, d.id).toBe(0)
     }
-    expect(kyoto.storylets).toHaveLength(4)
+    expect(kyoto.storylets).toHaveLength(6)
     for (const st of kyoto.storylets ?? []) {
       expect(st.skills ?? [], st.id).not.toContain('escuta')
     }
@@ -115,27 +122,37 @@ describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)
   })
 
   it('caminho real no motor: activeChallenge, npcProgress, produção própria (sayFree) e capítulos preservados', () => {
-    // 1. Início da cidade preserva capítulos base dos NPCs (`ren_oi`, `aoi_hobby`, `daiki_menu`, `sato_loja`)
+    // 1. Início da cidade preserva capítulos base dos NPCs (`ren_oi`, `aoi_hobby`, `daiki_menu`, `sato_loja`, `sakura_oi`)
     // sem atropelo dos storylets.
     const g0 = newGame(kyoto, kyotoMapa, 'A1', { now: 1000 }, rpg)
     expect(resolveNpcNode(g0.state, kyoto, 'ren')).toBe('ren_oi')
     expect(resolveNpcNode(g0.state, kyoto, 'aoi')).toBe('aoi_hobby')
     expect(resolveNpcNode(g0.state, kyoto, 'daiki')).toBe('daiki_menu')
     expect(resolveNpcNode(g0.state, kyoto, 'sato')).toBe('sato_loja')
+    expect(resolveNpcNode(g0.state, kyoto, 'sakura')).toBe('sakura_oi')
     expect(resolveNpcStorylet(g0.state, kyoto, 'ren')).toBeNull()
     expect(resolveNpcStorylet(g0.state, kyoto, 'aoi')).toBeNull()
     expect(resolveNpcStorylet(g0.state, kyoto, 'daiki')).toBeNull()
     expect(resolveNpcStorylet(g0.state, kyoto, 'sato')).toBeNull()
+    expect(resolveNpcStorylet(g0.state, kyoto, 'sakura')).toBeNull()
 
-    // 1b. Capítulos anteriores em `daiki` (`daiki_matsuri`) e `sato` (`sato_michi`) não são atropelados
-    // pelos storylets `daiki-aji` e `sato-omiyage` quando seus gatilhos anteriores estão ativos.
+    // 1b. Capítulos anteriores em `daiki` (`daiki_matsuri`), `sato` (`sato_michi`), `sakura` (`sakura_kara`),
+    // `ren` (`ren_michi`) e `sora` (`sora_matsuri`) não são atropelados pelos storylets posteriores quando
+    // seus gatilhos anteriores estão ativos.
     const gPrio = newGame(kyoto, kyotoMapa, 'A1', { now: 1200 }, rpg)
-    gPrio.state.flags.push('daiki:l06', 'matsuri:sora', 'sato:loja', 'michi:ren')
+    gPrio.state.flags.push('daiki:l06', 'matsuri:sora', 'sato:loja', 'michi:ren', 'sakura:l02')
     expect(resolveNpcNode(gPrio.state, kyoto, 'daiki')).toBe('daiki_matsuri')
     expect(resolveNpcNode(gPrio.state, kyoto, 'sato')).toBe('sato_michi')
+    expect(resolveNpcNode(gPrio.state, kyoto, 'sakura')).toBe('sakura_kara')
+    expect(resolveNpcStorylet(gPrio.state, kyoto, 'sakura')).toBeNull()
 
-    // 2. Depois das flags de abertura (`ren:kanna`, `aoi:l11`, `daiki:l06`, `sato:loja`), os 4 moradores
-    // avançam para os nós dos fios e seus storylets ficam ativos em `npcProgress`.
+    const gPrioSora = newGame(kyoto, kyotoMapa, 'A1', { now: 1250 }, rpg)
+    gPrioSora.state.flags.push('sora:l12', 'shigoto:ren')
+    expect(resolveNpcNode(gPrioSora.state, kyoto, 'sora')).toBe('sora_matsuri')
+
+    // 2. Depois das flags de abertura (`ren:kanna`, `aoi:l11`, `daiki:l06`, `sato:loja`), os 4 primeiros moradores
+    // avançam para os nós dos fios e seus storylets ficam ativos em `npcProgress` (com `ren` ainda em `ren-michi`
+    // antes de `michi:ren`).
     g0.state.flags.push('ren:kanna', 'aoi:l11', 'daiki:l06', 'sato:loja')
     expect(resolveNpcNode(g0.state, kyoto, 'ren')).toBe('ren_michi')
     expect(resolveNpcNode(g0.state, kyoto, 'aoi')).toBe('aoi_shiki')
@@ -146,7 +163,16 @@ describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)
     expect(npcProgress(g0.state, kyoto, 'daiki').activeStorylet?.id).toBe('daiki-aji')
     expect(npcProgress(g0.state, kyoto, 'sato').activeStorylet?.id).toBe('sato-omiyage')
 
-    // 3. Abrir cada um dos 12 nós dos 4 desafios associa o `activeChallenge` correspondente nos 3 níveis
+    // 2b. Após concluir o capítulo anterior (`michi:ren` em `ren`; `sakura:l02` + `kara:sakura` em `sakura`),
+    // `ren` avança para `ren_shigoto` / `ren-shigoto` e `sakura` avança para `sakura_genki` / `sakura-genki`.
+    const gLote3 = newGame(kyoto, kyotoMapa, 'A1', { now: 1300 }, rpg)
+    gLote3.state.flags.push('ren:kanna', 'michi:ren', 'sakura:l02', 'kara:sakura')
+    expect(resolveNpcNode(gLote3.state, kyoto, 'ren')).toBe('ren_shigoto')
+    expect(resolveNpcNode(gLote3.state, kyoto, 'sakura')).toBe('sakura_genki')
+    expect(npcProgress(gLote3.state, kyoto, 'ren').activeStorylet?.id).toBe('ren-shigoto')
+    expect(npcProgress(gLote3.state, kyoto, 'sakura').activeStorylet?.id).toBe('sakura-genki')
+
+    // 3. Abrir cada um dos 18 nós dos 6 desafios associa o `activeChallenge` correspondente nos 3 níveis
     // e aceita produção própria (`sayFree`) distinta do `de` visível registrando evidência em `ja`.
     const cenarios: Array<{
       challengeId: string
@@ -199,6 +225,28 @@ describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)
           B1: 'あおいさんには京都の本がいいと思います。プレゼントします。',
         },
       },
+      {
+        challengeId: 'kyoto-shigoto',
+        npc: 'ren',
+        node: 'ren_shigoto',
+        fimFlag: 'shigoto:ren',
+        producao: {
+          A1: 'すみません、せんぷうきがうごかないんですが。',
+          A2: 'でんきをつけると、おとがします。うごかないんですが。',
+          B1: '扇風機が動かないんですが、見てもらえますか？',
+        },
+      },
+      {
+        challengeId: 'kyoto-genki',
+        npc: 'sakura',
+        node: 'sakura_genki',
+        fimFlag: 'genki:sakura',
+        producao: {
+          A1: 'あたまがいたいです。すこしねつがあるんです。',
+          A2: 'すこしねつがあります。くすりがいるんです。',
+          B1: '少し熱があります。おちゃをもらえますか？',
+        },
+      },
     ]
 
     for (const lv of LEVELS) {
@@ -227,9 +275,9 @@ describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)
       }
     }
 
-    // 4. Concluir todos os nós via `choose` fecha os 4 fios e encerra os 4 storylets em `npcProgress`.
+    // 4. Concluir todos os nós via `choose` fecha os 6 fios e encerra os 6 storylets em `npcProgress`.
     const gFim = newGame(kyoto, kyotoMapa, 'A2', { now: 3000 }, rpg)
-    gFim.state.flags.push('ren:kanna', 'aoi:l11', 'daiki:l06', 'sato:loja')
+    gFim.state.flags.push('ren:kanna', 'aoi:l11', 'daiki:l06', 'sato:loja', 'sakura:l02', 'kara:sakura')
     for (const [node, npc, expectedId] of [
       ['ren_michi', 'ren', 'kyoto-michi'],
       ['sato_michi', 'sato', 'kyoto-michi'],
@@ -243,6 +291,12 @@ describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)
       ['sato_omiyage', 'sato', 'kyoto-omiyage'],
       ['sota_omiyage', 'sota', 'kyoto-omiyage'],
       ['aoi_omiyage', 'aoi', 'kyoto-omiyage'],
+      ['ren_shigoto', 'ren', 'kyoto-shigoto'],
+      ['sora_shigoto', 'sora', 'kyoto-shigoto'],
+      ['yamada_shigoto', 'yamada', 'kyoto-shigoto'],
+      ['sakura_genki', 'sakura', 'kyoto-genki'],
+      ['naoko_genki', 'naoko', 'kyoto-genki'],
+      ['mika_genki', 'mika', 'kyoto-genki'],
     ] as const) {
       openDialogNode(gFim, node, npc)
       expect(activeChallenge(gFim)?.id, node).toBe(expectedId)
@@ -256,9 +310,11 @@ describe('Kyoto · rua do templo: desafios pedagógicos com situação (2 → 4)
         'shiki:aoi', 'shiki:yamada', 'shiki:mika',
         'aji:daiki', 'aji:kenji', 'aji:yuki',
         'omiyage:sato', 'omiyage:sota', 'omiyage:aoi',
+        'shigoto:ren', 'shigoto:sora', 'shigoto:yamada',
+        'genki:sakura', 'genki:naoko', 'genki:mika',
       ]),
     )
-    for (const npc of ['ren', 'aoi', 'daiki', 'sato'] as const) {
+    for (const npc of ['ren', 'aoi', 'daiki', 'sato', 'sakura'] as const) {
       expect(npcProgress(gFim.state, kyoto, npc).done, npc).toBe(true)
       expect(npcProgress(gFim.state, kyoto, npc).activeStorylet, npc).toBeNull()
     }
