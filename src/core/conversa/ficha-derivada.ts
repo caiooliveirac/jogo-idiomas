@@ -4,7 +4,7 @@
 // "objetos à vista": o motor não sabe o que está na mão dele (palavra do léxico não é objeto; sem rede a
 // conversa local apontava para "um bom-dia"). Capítulos seguintes ficam de fora (podem não ter acontecido com este jogador): o que
 // já foi vivido chega por turno, em `enredo`.
-import type { NpcKnowledgeProfile } from '../conhecimento.ts'
+import { npcProfileFromMap, type NpcKnowledgeProfile } from '../conhecimento.ts'
 import type { CityContent, Line, NpcDef } from '../types.ts'
 import type { Fala, Ficha } from './tipos.ts'
 
@@ -98,7 +98,7 @@ export function fichasDaCidade(city: CityContent, autorais: Readonly<Record<stri
   const out: Record<string, Ficha> = {}
   for (const n of city.npcs) {
     if (autorais[n.id] || out[n.id]) continue
-    const perfil = perfis[n.id]?.city === city.id ? perfis[n.id] : undefined
+    const perfil = npcProfileFromMap(perfis, city.id, n.id)
     const f = fichaDerivada(city, n, perfil)
     if (f) out[n.id] = f
   }

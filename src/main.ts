@@ -85,7 +85,7 @@ import { CITY_BOARD_PAGE_SIZE, missionBadgeText, renderCityBoardHtml, renderEvid
 import { createGuideController, fabBadgeText, npcLimitsOf, npcProfessionOf, type GuideTab } from './ui/guia.ts'
 import { type GuideHighlight, type GuideHighlightOpts } from './ui/guia-destaque.ts'
 import { applyGuideHighlight as applyCoreGuideHighlight, askNpcOutOfQuest } from './core/game.ts'
-import { GUIDE_HIGHLIGHT_OBJECT_KINDS, suggestedQuestions as sugestoesDoMorador, type GuideHighlight as CoreGuideHighlight, type GuideHighlightObjectKind } from './core/conhecimento.ts'
+import { GUIDE_HIGHLIGHT_OBJECT_KINDS, npcProfileFor, suggestedQuestions as sugestoesDoMorador, type GuideHighlight as CoreGuideHighlight, type GuideHighlightObjectKind } from './core/conhecimento.ts'
 import { createOrderController, renderOrdersListHtml } from './ui/encomendas.ts'
 import { createDiscoveryController, discoveryVocabCallbacks, renderDiscoveriesListHtml } from './ui/descobertas.ts'
 import { createInteriorController, createInteriorHost } from './ui/interior.ts'
@@ -1065,7 +1065,7 @@ const novaConversa = (id: string) => {
     conhecimento: npc => {
       const g = ref.current
       if (!g || !CANONICAL_KNOWLEDGE.cities[g.city.id]) return null
-      const perfil = CANONICAL_KNOWLEDGE.npcs[npc]
+      const perfil = npcProfileFor(CANONICAL_KNOWLEDGE, g.city.id, npc)
       const ficha = fichas[npc]
       return {
         perfil: {
