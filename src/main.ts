@@ -59,6 +59,7 @@ import { niveisPorItem } from './core/conversa/motor.ts'
 import { conversaLivreAutoral, conversaLivreDerivada, substituiCena } from './core/conversa/gatilho.ts'
 import { fichasDaCidade } from './core/conversa/ficha-derivada.ts'
 import { criarConversaLivre, rotaConversaDaUrl } from './ui/conversa-livre.ts'
+import { renderTarefasPracaHtml } from './ui/conversa-tarefa.ts'
 import { aplicarSaveNoJogo, criarConta, ehSaveVazio, mesclarSaveConta, type Conta, type SaveConta } from './ui/conta.ts'
 import { instanteDaEdicao } from './core/save-conta.ts'
 import { criarVozNpc } from './ui/voz-npc.ts'
@@ -629,6 +630,11 @@ function showCityBoard() {
     cityNames,
   })
   const el = document.querySelector('#missao') as HTMLElement
+  const tarefasPracaHtml = renderTarefasPracaHtml({
+    instancias: tarefasDaCidade(g.city),
+    progresso: g.state.tarefas,
+    nomeNpc: id => fichasCompletasDaCidade(g.city.id)?.[id]?.nome ?? g.city.speakers[id as keyof typeof g.city.speakers] ?? id,
+  })
   el.innerHTML = renderCityBoardHtml({
     game: g,
     filterMode: boardMode,
@@ -636,10 +642,24 @@ function showCityBoard() {
     highlightedChallengeIds: hiIds,
     visibleCount: boardVisibleCount,
     ordersHtml,
-    discoveriesHtml,
+    discoveriesHtml: `${tarefasPracaHtml}${discoveriesHtml}`,
   })
   el.hidden = false
   wireOrderButtons(el, g)
+  el.querySelectorAll<HTMLButtonElement>('[data-tarefa-praca-abrir]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.npc
+    el.hidden = true
+    if (npcId && conversa?.temFicha(npcId)) {
+      stopAudio()
+      conversaQuem = npcId
+      void conversa.abrir(npcId)
+    }
+  })
+  el.querySelectorAll<HTMLButtonElement>('[data-tarefa-praca-ir]').forEach(b => b.onclick = () => {
+    const npcId = b.dataset.tarefaPracaIr
+    el.hidden = true
+    if (npcId) focusStreetNpc(g, npcId)
+  })
   el.querySelectorAll<HTMLButtonElement>('[data-missao-action="close"]').forEach(b => b.onclick = () => { el.hidden = true })
   el.querySelectorAll<HTMLButtonElement>('[data-board-mode]').forEach(b => b.onclick = () => {
     boardMode = (b.dataset.boardMode as CityBoardFilterMode) || 'todos'

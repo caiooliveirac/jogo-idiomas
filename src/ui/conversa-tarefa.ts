@@ -282,3 +282,36 @@ export function renderCadernoTarefasHtml(
     ).join('')}</ul>` : ''}
   </div>`
 }
+
+/** Cartão das tarefas comunicativas no quadro de missões da praça (#missao). */
+export function renderTarefasPracaHtml(o: {
+  instancias: readonly InstanciaTarefa[]
+  progresso?: ProgressoTarefas
+  nomeNpc: (id: string) => string
+}): string {
+  if (!o.instancias.length) return ''
+  const itens = o.instancias.map(t => {
+    const est = o.progresso?.porId[t.id]
+    const npcAlvo = !est || est.fase === 'gancho'
+      ? t.ganchoNpc
+      : est.fase === 'mentor'
+        ? t.mentorNpc
+        : t.obstaculoNpc
+    const status = est?.premioAplicado
+      ? `✓ Concluída (${est.rotaUsada ?? est.qualidade ?? 'feita'})`
+      : est?.fase === 'fazer'
+        ? `Em andamento · falar com ${o.nomeNpc(t.obstaculoNpc)}`
+        : est?.fase === 'mentor'
+          ? `Em andamento · aprender com ${o.nomeNpc(t.mentorNpc)}`
+          : `Disponível · falar com ${o.nomeNpc(t.ganchoNpc)}`
+    return `<div class="missao-tarefa-item" data-tarefa-praca="${esc(t.id)}">
+      <p><b>${esc(t.nivel)} · ${esc(t.lugar || t.id)}</b> — ${esc(status)}</p>
+      <p>${esc(t.objetivoObservavel)}</p>
+      <div class="missao-tarefa-acoes">
+        <button type="button" class="alvo-toque" data-tarefa-praca-abrir="${esc(t.id)}" data-npc="${esc(npcAlvo)}">💬 Abrir tarefa (${esc(o.nomeNpc(npcAlvo))})</button>
+        <button type="button" class="alvo-toque" data-tarefa-praca-ir="${esc(npcAlvo)}">🧭 Ir até ${esc(o.nomeNpc(npcAlvo))}</button>
+      </div>
+    </div>`
+  }).join('')
+  return `<section class="missao-tarefas" data-missao-tarefas><h4>Tarefas comunicativas (5 fases)</h4>${itens}</section>`
+}
