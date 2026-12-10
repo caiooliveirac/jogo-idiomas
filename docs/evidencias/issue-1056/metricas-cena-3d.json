@@ -1,0 +1,114 @@
+{
+  "issue": 1056,
+  "orcamento": {
+    "maxTriangulosPorMapa": 35000,
+    "maxObjetosRenderizaveisPorMapa": 220,
+    "maxPixelRatio": 2,
+    "maxShadowMap": 1024,
+    "pitchGraus": [
+      45,
+      55
+    ],
+    "fovGraus": [
+      36,
+      42
+    ]
+  },
+  "anguloDialogoGraus": 47,
+  "cenas": [
+    {
+      "mapaId": "exterior",
+      "triangulos": 27687,
+      "objetosRenderizaveis": 129,
+      "instancedMeshes": 24,
+      "materiaisUnicos": 79,
+      "geometriasUnicas": 107,
+      "pixelRatio": 2,
+      "shadowMapTamanho": 1024,
+      "fovGraus": 38,
+      "anguloCameraGraus": 50
+    },
+    {
+      "mapaId": "interior-connolly",
+      "triangulos": 3685,
+      "objetosRenderizaveis": 65,
+      "instancedMeshes": 3,
+      "materiaisUnicos": 47,
+      "geometriasUnicas": 55,
+      "pixelRatio": 2,
+      "shadowMapTamanho": 1024,
+      "fovGraus": 38,
+      "anguloCameraGraus": 50
+    },
+    {
+      "mapaId": "interior-lantern",
+      "triangulos": 5802,
+      "objetosRenderizaveis": 67,
+      "instancedMeshes": 9,
+      "materiaisUnicos": 44,
+      "geometriasUnicas": 56,
+      "pixelRatio": 2,
+      "shadowMapTamanho": 1024,
+      "fovGraus": 38,
+      "anguloCameraGraus": 50
+    }
+  ],
+  "chibis": [
+    {
+      "id": "jogador",
+      "alturaTotal": 1.3,
+      "alturaCabeca": 0.608,
+      "razaoCabecaPct": 46.7,
+      "triangulos": 1474,
+      "meshes": 15
+    },
+    {
+      "id": "ciaran",
+      "alturaTotal": 1.3,
+      "alturaCabeca": 0.608,
+      "razaoCabecaPct": 46.7,
+      "triangulos": 1203,
+      "meshes": 14
+    },
+    {
+      "id": "aoife",
+      "alturaTotal": 1.3,
+      "alturaCabeca": 0.608,
+      "razaoCabecaPct": 46.7,
+      "triangulos": 1267,
+      "meshes": 13
+    },
+    {
+      "id": "niamh",
+      "alturaTotal": 1.3,
+      "alturaCabeca": 0.608,
+      "razaoCabecaPct": 46.7,
+      "triangulos": 1295,
+      "meshes": 15
+    },
+    {
+      "id": "maeve",
+      "alturaTotal": 1.3,
+      "alturaCabeca": 0.608,
+      "razaoCabecaPct": 46.7,
+      "triangulos": 1483,
+      "meshes": 14
+    },
+    {
+      "id": "eoin",
+      "alturaTotal": 1.302,
+      "alturaCabeca": 0.609,
+      "razaoCabecaPct": 46.8,
+      "triangulos": 1171,
+      "meshes": 14
+    },
+    {
+      "id": "seamus",
+      "alturaTotal": 1.3,
+      "alturaCabeca": 0.61,
+      "razaoCabecaPct": 46.9,
+      "triangulos": 1299,
+      "meshes": 14
+    }
+  ]
+}
