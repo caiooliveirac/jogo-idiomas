@@ -2,7 +2,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import type Anthropic from '@anthropic-ai/sdk'
 import { describe, expect, it } from 'vitest'
 import { criarAmbienteTeste2D, concluirCaminhoToque, drenarMicrotarefas } from './ambiente-teste-2d.ts'
 import { criarSessao2d, MAPA_2D, SPRITES_2D } from './ponte2d.ts'
@@ -179,7 +178,8 @@ describe('auditoria integrada de Dublin 2D', () => {
     const logs: Record<string, unknown>[] = []
     const medicoes: { bytes: number; entradaEstimada: number }[] = []
     const nomeModelo = 'claude-opus-5-5' // default de server/conversa.ts
-    const cliente = { messages: { create: async (p: Anthropic.MessageCreateParamsNonStreaming) => {
+    type ClienteModelo = NonNullable<Parameters<typeof criarModelo>[1]>
+    const cliente = { messages: { create: async (p: { system?: unknown; messages: unknown; output_config?: unknown }) => {
       // Serialização integral dos blocos reais, incluindo schema; sem tokenizer oficial
       // offline, 4 bytes/token é uma hipótese (não contagem exata). Saída no teto do servidor.
       const bytes = Buffer.byteLength(JSON.stringify({ system: p.system, messages: p.messages, output_config: p.output_config }))
@@ -187,7 +187,7 @@ describe('auditoria integrada de Dublin 2D', () => {
       medicoes.push({ bytes, entradaEstimada })
       return { model: nomeModelo, stop_reason: 'end_turn', content: [{ type: 'text', text: '{"fala":[{"orig":"Hello!","rom":"","pt":"Olá!"}]}' }],
         usage: { input_tokens: entradaEstimada, output_tokens: 1200, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 } }
-    } } } as unknown as Anthropic
+    } } } as unknown as ClienteModelo
     let gasto = 0
     const modelo = criarModelo({ modelo: nomeModelo, raciocinio: false, maxTokens: 1200, precos: precosDoModelo(nomeModelo),
       registrar: linha => logs.push(linha), podeGastar: () => true, gastou: usd => { gasto += usd } }, cliente)
