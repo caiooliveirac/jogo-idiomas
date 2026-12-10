@@ -33,11 +33,18 @@ const semHamza = (t: string) => t.replace(/[أإآ]/gu, 'ا')
 const taH = (t: string) => t.replace(/ة/gu, 'ه')
 
 describe('#552 eixo 1 · escopo: o que existia ficou intacto', () => {
-  it('fichas dos 4 anteriores e unidades arz-a1-01..07 preservam o conteúdo de antes da #544 (isolando só jeitoDeEnsinar #868 e arz.lex.شاي #790)', () => {
-    const semJeito = ({ jeitoDeEnsinar: _j, ...resto }: typeof AM_SAYYID) => resto
-    const sayyidAntes = { ...semJeito(AM_SAYYID), oferece: AM_SAYYID.oferece?.map(o => ({ ...o, exige: o.exige.filter(x => x !== 'arz.lex.شاي') })) }
-    const h = createHash('sha256').update(JSON.stringify([sayyidAntes, semJeito(SALMA), semJeito(NADIA), semJeito(KARIM), UNIDADES_ARZ.slice(0, 7)])).digest('hex')
-    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual após #790 e #868.
+  it('fichas dos 4 anteriores e unidades arz-a1-01..07 preservam o conteúdo de antes da #544 (isolando só jeitoDeEnsinar #868, arz.lex.شاي #790 e campos de ficha rica #1043)', () => {
+    const semExtras = ({ jeitoDeEnsinar: _j, genero: _g, oportunidades: _op, ...resto }: typeof AM_SAYYID) => resto
+    const sayyidAntes = {
+      ...semExtras(AM_SAYYID),
+      gostos: AM_SAYYID.gostos.slice(0, 3),
+      opinioes: AM_SAYYID.opinioes.slice(0, 2),
+      relacoes: AM_SAYYID.relacoes.slice(0, 2),
+      fatos: AM_SAYYID.fatos.slice(0, 3),
+      oferece: AM_SAYYID.oferece?.map(o => ({ ...o, exige: o.exige.filter(x => x !== 'arz.lex.شاي') })),
+    }
+    const h = createHash('sha256').update(JSON.stringify([sayyidAntes, semExtras(SALMA), semExtras(NADIA), semExtras(KARIM), UNIDADES_ARZ.slice(0, 7)])).digest('hex')
+    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual após #790, #868 e #1043.
     expect(h).toBe(HASH_ANTIGOS)
     expect(UNIDADES_ARZ.map(u => u.id)).toEqual([...Array(11)].map((_, i) => `arz-a1-${String(i + 1).padStart(2, '0')}`))
   })
