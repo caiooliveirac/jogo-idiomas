@@ -66,6 +66,71 @@
           "dikka:amira"
         ]
       }
+    },
+    {
+      "id": "zeinab-roshitta",
+      "npcId": "zeinab",
+      "title": "A receita da Sitt Zeinab",
+      "summary": "Ajudar a Sitt Zeinab a buscar sua receita médica na barraca de kushari da Hoda, seguir o caminho até o Largo do Khan e entregá-la à Amira aceitando um copo de água.",
+      "entryNode": "zeinab_roshitta",
+      "nodes": [
+        "hoda_roshitta",
+        "amira_roshitta"
+      ],
+      "interests": [
+        "servicos",
+        "caminho",
+        "vizinhanca"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-roshitta",
+      "conditions": {
+        "ifFlags": [
+          "zeinab:sabil"
+        ],
+        "notFlags": [
+          "roshitta:zeinab",
+          "roshitta:amira"
+        ]
+      }
+    },
+    {
+      "id": "omar-kora",
+      "npcId": "omar",
+      "title": "A bola da rua",
+      "summary": "Ajudar o Omar a levar a bola das crianças do Suq al-Sagha até a Sitt Zeinab em frente ao sabil e fechar a entrega conversando sobre gostos na barraca de kushari da Hoda.",
+      "entryNode": "omar_kora",
+      "nodes": [
+        "zeinab_kora",
+        "hoda_kora"
+      ],
+      "interests": [
+        "cotidiano",
+        "caminho",
+        "gostos"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-kora",
+      "conditions": {
+        "ifFlags": [
+          "omar:taksi"
+        ],
+        "notFlags": [
+          "kora:omar",
+          "kora:hoda"
+        ]
+      }
     }
   ]
 }

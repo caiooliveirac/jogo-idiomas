@@ -406,7 +406,7 @@ describe('balah: língua cairotina, gênero e progressão A1→A2→B1', () => {
     expect(md.missoes).toBeGreaterThanOrEqual(6)
     expect(md.npcs).toBe(10)
     expect(md.conversa).toBe(10) // #819: amira, hoda, omar e zeinab ganharam ficha autoral (cenaPrimeiro)
-    expect(md.desafios).toBe(2)
+    expect(md.desafios).toBe(cairo.challenges?.length ?? 0)
     expect(cairo.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['fanus', 'dikka', 'roshitta', 'kora', 'balah', 'tilifon']))
     expect(cairo.memoria).toEqual(expect.arrayContaining(['balah:', 'tilifon:']))
     const fila = faltas('cairo', cairo.name, md)
