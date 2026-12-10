@@ -1,0 +1,127 @@
+=== METAS CAIRO ===
+
+> metas
+> node scripts/metas.mjs cairo
+
+
+Cairo · Shari' al-Muizz (cairo): 7/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: شارع المعز · Shari' al-Muizz, سوق الصاغة · Suq al-Sagha, حارة الدرب الأصفر · Harat al-Darb al-Asfar
+  ✓ área caminhável (m²)                              15168 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    130 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  ✓ moradores na conversa livre                           6 / 6
+  · missões (fios do caderno)                             4 / 8
+      já existe: fanus, dikka, roshitta, kora
+  ✓ moradores no Guia (perfil de conhecimento)           10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  · desafios pedagógicos com situação                     0 / 8
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: cairo-ahwa, cairo-qalawun, cairo-sabil-katkhuda
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: cairo-casa1, cairo-casa2, cairo-casa3, cairo-casa4, cairo-casa5, cairo-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: ahwa-sayyid
+  → próximo: cairo-missoes-6 [mission, grupo cairo:gente]
+  → próximo: cairo-kit-12 [motor, grupo cairo:motor]
+  → próximo: cairo-marcos-5 [motor, grupo cairo:motor]
+  → próximo: cairo-interiores-2 [motor, grupo cairo:motor]
+  → próximo: cairo-desafios-2 [mission, grupo cairo:gente]
+  → próximo: cairo-enfeites-3 [motor, grupo cairo:motor]
+
+=== METAS ACEITE (missoes >= 4) ===
+
+> metas
+> node scripts/metas.mjs cairo --eixo missoes --minimo 4
+
+Cairo · Shari' al-Muizz · missões (fios do caderno): 4 / 4 ✓ bateu, pare aqui
+
+=== LEXICO CAIRO ===
+
+> lexico
+> node scripts/lexico.mjs cairo
+
+Nada a corrigir em cairo.
+
+=== MAPA LEXICAL CAIRO ===
+# cairo A1 · 57 palavras-alvo em uso
+Dose de encontros escritos: semente (1–2) 7 · broto (3–7) 30 · firme (8+) 20
+Reusar na próxima cena (1 encontro só): آخر كلام, غالي أوي, منين
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): شمال, امشي, يمين, نورت, ورا, حبيبي
+Uma voz só (2+ encontros): باصحى, بشرب, شمال, الحساب, ترابيزة, طبق, مفيش مشكلة, قطر, مابحبش, بحب, تاكسي, تذكرة, رقم, كل يوم … (+1)
+Voltam sozinhas na boca de um morador (fala com rev:): —
+Parecidas com o português (mais leves): —
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): ترابيزة, إزيك, برازيلي, مابحبش, أوضة, صيدلية, اتفضل, فانوس, روشتة
+
+
+=== CURRICULO ARZ (lacunas e itens de roshitta/kora) ===
+   10 arz.pron.sons-faringais                      ouve e diz kallimni-bishweesh · Módulo 1 · tópico 1
+   11 arz.pron.g-e-hamza-do-cairo                  ouve e diz kallimni-bishweesh · Módulo 1 · tópico 1
+  100 arz.can.cumprimentar                         ouve e diz kallimni-bishweesh · Módulo 1 · tópico 1 · objetivo do tópico
+  200 arz.can.apresentar-se                        ouve e diz kallimni-bishweesh · Módulo 1 · tópico 2 · objetivo do tópico
+  250 arz.gram.nisba                               ouve e diz kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 1
+  251 arz.gram.pronomes                            ouve e diz kallimni-bishweesh · Módulo 1 · tópico 2 · gramática 2
+  300 arz.can.nomear-objetos                       ouve e diz kallimni-bishweesh · Módulo 2 · tópico 1 · objetivo do tópico
+  350 arz.gram.da-di                               ouve e diz kallimni-bishweesh · Módulo 2 · tópico 1 · gramática 1
+  400 arz.can.falar-de-pertences                   ouve e diz kallimni-bishweesh · Módulo 2 · tópico 2 · objetivo do tópico
+  450 arz.gram.bitaa                               ouve e diz kallimni-bishweesh · Módulo 2 · tópico 2 · gramática 1
+  500 arz.can.dar-numeros                          ouve e diz kallimni-bishweesh · Módulo 3 · tópico 1 · objetivo do tópico
+  600 arz.can.marcar-horario                       ouve e diz kallimni-bishweesh · Módulo 3 · tópico 2 · objetivo do tópico
+  650 arz.gram.kam                                 ouve e diz kallimni-bishweesh · Módulo 3 · tópico 2 · gramática 1
+  700 arz.can.perguntar-preco                      ouve e diz kallimni-bishweesh · Módulo 4 · tópico 1 · objetivo do tópico
+  800 arz.can.fazer-compras-no-mercado             ouve e diz kallimni-bishweesh · Módulo 4 · tópico 2 · objetivo do tópico
+  850 arz.gram.aayiz                               ouve e diz kallimni-bishweesh · Módulo 4 · tópico 2 · gramática 1
+  900 arz.can.perguntar-onde-fica                  ouve e diz kallimni-bishweesh · Módulo 5 · tópico 1 · objetivo do tópico
+  950 arz.gram.fen                                 ouve e diz kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 1
+  951 arz.gram.preposicoes-de-lugar                ouve e diz kallimni-bishweesh · Módulo 5 · tópico 1 · gramática 2
+ 1000 arz.can.localizar-na-casa                    ouve e diz kallimni-bishweesh · Módulo 5 · tópico 2 · objetivo do tópico
+ 1100 arz.can.perguntar-caminho                    ouve e diz kallimni-bishweesh · Módulo 6 · tópico 1 · objetivo do tópico
+ 1150 arz.gram.imperativo                          ouve e diz kallimni-bishweesh · Módulo 6 · tópico 1 · gramática 1
+ 1200 arz.can.perguntar-por-servicos               ouve e diz kallimni-bishweesh · Módulo 6 · tópico 2 · objetivo do tópico
+ 1250 arz.gram.fih                                 ouve e diz kallimni-bishweesh · Módulo 6 · tópico 2 · gramática 1
+ 1300 arz.can.falar-de-habitos                     ouve e diz kallimni-bishweesh · Módulo 7 · tópico 1 · objetivo do tópico
+ 1350 arz.gram.bi-presente                         ouve e diz kallimni-bishweesh · Módulo 7 · tópico 1 · gramática 1
+ 1400 arz.can.contar-o-dia                         sem forma  kallimni-bishweesh · Módulo 7 · tópico 2 · objetivo do tópico
+ 1450 arz.gram.negacao-ma-sh                       ouve e diz kallimni-bishweesh · Módulo 7 · tópico 2 · gramática 1
+ 1500 arz.can.falar-do-trabalho                    ouve e diz kallimni-bishweesh · Módulo 8 · tópico 1 · objetivo do tópico
+ 1600 arz.can.visitar-e-convidar                   ouve e diz kallimni-bishweesh · Módulo 8 · tópico 2 · objetivo do tópico
+ 1700 arz.can.oferecer-e-aceitar                   ouve e diz kallimni-bishweesh · Módulo 9 · tópico 1 · objetivo do tópico
+ 1800 arz.can.falar-de-gostos                      ouve e diz kallimni-bishweesh · Módulo 9 · tópico 2 · objetivo do tópico
+ 1900 arz.can.pedir-servico                        ouve e diz kallimni-bishweesh · Módulo 10 · tópico 1 · objetivo do tópico
+ 1950 arz.gram.futuro-ha                           ouve e diz kallimni-bishweesh · Módulo 10 · tópico 1 · gramática 1
+ 2000 arz.can.pedir-comida                         ouve e diz kallimni-bishweesh · Módulo 10 · tópico 2 · objetivo do tópico
+ 3000 arz.can.negociar-no-khan                     ouve e diz jogo-cairo · mercado (planejado)
+ 6001 arz.lex.شنطة                                 ouve e diz jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma
+ 6002 arz.lex.كتاب                                 ouve e diz jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma
+ 6003 arz.lex.كراسة                                ouve e diz jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma
+ 6004 arz.lex.دكة                                  ouve e diz jogo-cairo · conversa livre · banco ao norte da ahwa com a Salma
+ 6005 arz.lex.موز                                  ouve e diz jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun
+ 6006 arz.lex.بلح                                  ouve e diz jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun
+ 6007 arz.lex.كيلو                                 ouve e diz jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun
+ 6008 arz.lex.جنيه                                 ouve e diz jogo-cairo · conversa livre · banca de frutas da Nadia em frente ao Qalawun
+ 6009 arz.lex.تليفون                               ouve e diz jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda
+ 6010 arz.lex.ساعة                                 ouve e diz jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda
+ 6011 arz.lex.سبيل                                 ouve e diz jogo-cairo · conversa livre · bancada do Karim junto ao Sabil-Kuttab de Katkhuda
+ 6012 arz.lex.محطة                                 ouve e diz jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação
+ 6013 arz.lex.شارع                                 ouve e diz jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação
+ 6014 arz.lex.كورة                                 ouve e diz jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação
+ 6015 arz.lex.جامع                                 ouve e diz jogo-cairo · conversa livre · calçada da ahwa com o Ḥasan, perto da estação
+ 6016 arz.lex.صيدلية                               ouve e diz jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste
+ 6017 arz.lex.دوا                                  ouve e diz jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste
+ 6018 arz.lex.روشتة                                ouve e diz jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste
+ 6019 arz.lex.مية                                  ouve e diz jogo-cairo · conversa livre · farmácia do Dr. Tarek na calçada leste
+ 6020 arz.lex.شاي                                  ouve e diz jogo-cairo · conversa livre · ahwa do ʿAmm Sayyid
+
+=== ZONAS ===
+
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:cairo
+
+fora da zona cidade:cairo:
+  motor: src/core/conversa/ficha-derivada.test.ts
+Separe essa parte numa missão da zona dela (motor/comum: uma por vez). Ver zonas.json.
+
+=== ARQUIVOS PROTEGIDOS (git diff origin/main) ===

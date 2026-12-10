@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { world } from '../src/content/world.ts'
 import { FICHAS } from '../src/content/conversa/index.ts'
-import { EIXOS, META_PADRAO, medir, faltas, metaDaCidade } from '../src/core/metas.ts'
+import { EIXOS, META_PADRAO, medir, faltas, metaDaCidade, reguaRicaAtiva } from '../src/core/metas.ts'
 
 const PLANEJADAS = { freiburg: 'Freiburg', strasbourg: 'Strasbourg', kyoto: 'Kyoto', xian: "Xi'an", cairo: 'Cairo', dublin: 'Dublin' }
 const args = process.argv.slice(2)
@@ -18,7 +18,7 @@ const cidades = {}
 for (const id of new Set([...Object.keys(PLANEJADAS), ...Object.keys(world.cities)])) {
   const c = world.cities[id]
   if (!c) { cidades[id] = { nome: PLANEJADAS[id], aberta: false }; continue }
-  const m = medir(c.map, c.content, Object.keys(FICHAS[id] ?? {}).length)
+  const m = medir(c.map, c.content, FICHAS[id] ?? {}, reguaRicaAtiva(Object.assign({}, ...Object.values(FICHAS))))
   const meta = metaDaCidade(m)
   cidades[id] = { nome: c.content.name ?? PLANEJADAS[id] ?? id, aberta: true, medida: m, meta, itens: faltas(id, c.content.name ?? id, m, meta) }
 }

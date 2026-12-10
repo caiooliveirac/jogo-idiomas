@@ -67,8 +67,8 @@ describe('eixos levados de Dublin ao motor (guia e desafios)', () => {
   })
   it('cidade sem desafios nem perfis completos gera lote com id determinístico e o modelo de Dublin no corpo', () => {
     const base = medir(kyoto.map, kyoto.content)
-    // Kyoto bateu guia (18/18, #971); simula uma cidade com perfis incompletos para gerar o lote de guia.
-    const m = { ...base, guia: Math.max(0, base.guia - 3) }
+    // Kyoto bateu guia (18/18, #971) e desafios (8/8, #985); simula uma cidade sem desafios nem perfis completos.
+    const m = { ...base, guia: Math.max(0, base.guia - 3), desafios: 0 }
     const itens = faltas('kyoto', 'Kyoto', m)
     const des = itens.find(i => i.eixo === 'desafios')!
     expect(des.id).toBe(`kyoto-desafios-${Math.min(8, m.desafios + 2)}`)

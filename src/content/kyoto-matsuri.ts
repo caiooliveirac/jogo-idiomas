@@ -73,9 +73,9 @@ function cenas(n: Level): Dialog {
         de: por('暑いですね。1時はどうですか？', '暑いですね。1時はどうですか？お寺で、会いましょう。', '暑いですね。では、1時にお寺で会いましょう。'),
         pt: por('«Atsui desu ne. Ichiji wa dō desu ka?» Está quente, né? Que tal 1 hora?', 'Está quente, né? Que tal 1 hora? Vamos encontrar no templo.', 'Está quente, né? Então, vamos encontrar no templo à 1 hora.'), ok: true,
         producoes: por(
-          ['暑いですね。', '1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじはどうですか？'],
-          ['暑いですね。', '1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじはどうですか？'],
-          ['暑いですね。', '1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじにおてらで、あいましょう。'],
+          ['1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじはどうですか？'],
+          ['1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじはどうですか？'],
+          ['1時はどうですか？', '1時にお寺ですね。', 'いちじはどうですか？', 'あついですね。いちじにおてらで、あいましょう。'],
         ),
         set: ['matsuri:sora'], reward: { xp: 10, friend: 'Sora', stat: { cultura: 1 } }, rewardOnce: 'matsuri:sora:xp', effect: 'fechar',
         reply: [diz('sora', {
@@ -151,7 +151,7 @@ function cenas(n: Level): Dialog {
         de: por('おすすめは、何ですか？だんごを、ください。', 'おすすめは、何ですか？だんごを、ふたつください。', 'おすすめは、何ですか？だんごを、ください。祭りに、持っていきます。'),
         pt: por('«Osusume wa, nan desu ka? Dango o, kudasai.» Qual é a recomendação? Um dango, por favor.', 'Qual é a recomendação? Dois dangos, por favor.', 'Qual é a recomendação? Um dango, por favor. Vou levar ao festival.'), ok: true,
         producoes: por(
-          ['おすすめは何ですか？', 'だんごをください。', 'おすすめは、何ですか？だんごを、ください。', 'おすすめはなんですか？'],
+          ['おすすめは何ですか？', 'だんごをください。', 'おすすめはなんですか？'],
           ['おすすめは何ですか？', 'だんごをください。', 'だんごを、ひとつください。', 'おすすめはなんですか？'],
           ['おすすめは何ですか？', 'だんごをください。', 'だんごを、ふたつください。', 'おすすめはなんですか？'],
         ),

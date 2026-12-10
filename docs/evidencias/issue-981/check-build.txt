@@ -1,0 +1,65 @@
+=== npm run check (exit 0) ===
+
+> check
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+manifesto de vozes: 8077 clipes de 6 cidades → public/voz/manifest.json
+índice de perfis: 160 ativos (128 modelos + 0 texturas mobile, 36 ms) → public/perfis-assets.json
+
+ RUN  v5.1.2 /work/repo
+
+não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
+
+ Test Files  310 passed (310)
+      Tests  5438 passed | 1 expected fail | 1 skipped (5440)
+   Start at  16:25:38
+   Duration  735.70s (tests 83%, import 15%, transform 1%)
+
+    Isolate  310 workers spawned · ~123ms startup each (spawn + environment, per file)
+             at least ~38.16s faster with isolate: false — reuses workers across files instead of one per file
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+=== npm run build (exit 0) ===
+dist/assets/ru-a2-_ltWWc3S.js                                76.40 kB │ gzip:  24.97 kB
+dist/assets/de-a2-AnqSYiVn.js                                78.44 kB │ gzip:  28.36 kB
+dist/assets/de-a1-BZ4E3Rb9.js                                78.84 kB │ gzip:  27.84 kB
+dist/assets/es-a2-CD_zdA1U.js                                79.03 kB │ gzip:  27.75 kB
+dist/assets/ru-a1-uJYzmfAG.js                                83.28 kB │ gzip:  27.53 kB
+dist/assets/three-Pv4ajw7Y.js                               794.93 kB │ gzip: 224.93 kB
+dist/assets/input-D3bmnSfK.js                             1,706.08 kB │ gzip: 534.38 kB
+dist/assets/main-Djl9352m.js                              2,511.14 kB │ gzip: 714.09 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+
+✓ built in 2.00s
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 571 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-server/assets/node-CRn3wBCo.js      0.72 kB │ gzip:     0.39 kB
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:    34.90 kB
+dist-server/conversa.mjs             5,146.37 kB │ gzip: 1,209.67 kB
+
+✓ built in 448ms

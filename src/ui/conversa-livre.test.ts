@@ -241,6 +241,10 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     expect(mapa.get('jogo-idiomas:conversa')).toBeTruthy()
   })
 
+  it('o tempo máximo padrão cobre um turno real do modelo (Opus leva 8–15 s; 5 s mandava tudo para o motor local)', () => {
+    expect(TIMEOUT_CONVERSA_MS).toBeGreaterThanOrEqual(20_000)
+  })
+
   it('fetch injetado (testes, app com rede) ignora navigator.onLine e usa a apiBase configurada', async () => {
     const urls: string[] = []
     const f = (async (u: string) => { urls.push(String(u)); return new Response('{}', { status: 500 }) }) as typeof fetch
@@ -749,8 +753,8 @@ describe('origem do modo local e preservação/retomada sem duplicar (#879)', ()
     },
   })
 
-  it('TIMEOUT_CONVERSA_MS é 20_000 ms e redações honestas jamais dizem "sem conexão" para sessao/servidor/provedor', () => {
-    expect(TIMEOUT_CONVERSA_MS).toBe(20_000)
+  it('TIMEOUT_CONVERSA_MS é 30_000 ms (o proxy_read_timeout do nginx, #988) e redações honestas jamais dizem "sem conexão" para sessao/servidor/provedor', () => {
+    expect(TIMEOUT_CONVERSA_MS).toBe(30_000)
     expect(TEXTO_STATUS_LOCAL.rede).toMatch(/sem conexão|local|offline/i)
     for (const m of ['sessao', 'servidor', 'provedor'] as const) {
       expect(TEXTO_STATUS_LOCAL[m].toLowerCase()).not.toContain('sem conexão')
