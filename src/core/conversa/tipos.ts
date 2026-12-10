@@ -210,6 +210,8 @@ export interface Contexto {
   revisar: string[]
   /** Erros do jogador que vencem hoje: o morador cria chance de ele usar a forma certa. */
   erros: { natural: Fala; porque: string; vezes: number }[]
+  /** O que o aparte do professor já ensinou a este jogador nesta cidade (mais recente primeiro): o modelo não repete. */
+  jaEnsinado?: string[]
   /** O que o perfil do idioma (da conta, comum a todos os moradores) pede a ESTE morador agora. */
   adaptacao?: Adaptacao
   /** Turno em conversa por voz: `fala[].orig` vai direto para leitura em voz alta e legenda. */

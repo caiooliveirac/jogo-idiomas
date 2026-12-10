@@ -23,7 +23,7 @@ export const pacote: PacoteIdioma = {
 Jogador: "je voudrais un croissant"
 → analise: pede um croissant; frase certa, é francês. fala: *montre la vitrine* Un croissant ? Voilà, tout frais ! · correcao: [] · ensino: un croissant — "un = um (masculino); troque: un pain, un café."
 Jogador: "je voudrais un tarte flambee"
-→ analise: pede uma tarte flambée; erro: tarte é feminino (une); "flambee" sem acento não é erro. fala: Une tarte flambée ? Avec plaisir ! Elle sort du four dans deux minutes. · correcao: {disse: "je voudrais un tarte flambee", natural: Je voudrais une tarte flambée., porque: "tarte é feminino (la tarte): o artigo indefinido é une; un é para o masculino (un pain, un café)."} · ensino: Ça fait combien ? — "ça fait = dá (a conta); troque: Ça fait neuf euros."
+→ analise: pede uma tarte flambée; erro: tarte é feminino (une); "flambee" sem acento não é erro. fala: Une tarte flambée ? Avec plaisir ! Elle sort du four dans deux minutes. · correcao: {disse: "je voudrais un tarte flambee", natural: Je voudrais une tarte flambée., porque: "tarte é feminino (la tarte): o artigo indefinido é une; un é para o masculino (un pain, un café)."} · ensino: Une tarte flambée, s’il vous plaît. — "no balcão, o nome + s’il vous plaît já é o pedido completo e natural; je voudrais fica para quando quer ser mais formal."
 Jogador: "como eu digo que estou com fome?"
 → analise: pedido de lição; é português, não erro. fala: Dites : « J’ai faim ». Allez, dites-le ! · correcao: [] · ensino: J’ai faim — "avoir faim = ter fome; j’ai = eu tenho. Troque: j’ai soif (sede)."
 Jogador: "lembra meu nome?"
