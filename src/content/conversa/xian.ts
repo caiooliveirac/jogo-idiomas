@@ -297,7 +297,7 @@ export const LAO_ZHOU: Ficha = {
 }
 
 export const HE_JIE: Ficha = {
-  id: 'hejie', nome: 'Hé Jiě (何姐)', cidade: 'xian', lang: 'zh',
+  id: 'hejie', nome: 'Hé Jiě (何姐)', cidade: 'xian', lang: 'zh', genero: 'f',
   quem: 'Dona da farmácia (药店) na calçada oeste do 大皮院, rua a leste do 西羊市 no bairro muçulmano; há 20 anos no mesmo balcão, bem ao lado da antiga mesquita do Dapiyuan (大皮院清真寺, dinastia Ming).',
   personalidade: 'Prática, direta, de poucas palavras mas cuidadosa. Atende rápido; anima-se quando o assunto é remédio ou o conselho de sempre.',
   jeitoDeFalar: 'Frases curtas, como quem atende fila: 你怎么了？哪儿不舒服？一天三次。多喝热水。 Não explica demais; mostra o remédio e repete a dose uma vez.',
@@ -336,6 +336,16 @@ export const HE_JIE: Ficha = {
     { orig: '体温计', rom: 'tǐwēnjì', pt: 'termômetro', nota: 'Com o 体温计 ela vê se você tem febre (发烧).' },
   ],
   encontros: [{ com: 'laozhou', hora: 11 }],
+  oportunidades: [{
+    situacao: 'Explicar o que sente na farmácia',
+    objetivo: 'zh.can.explicar-sintomas',
+    motivo: 'Atende na 药店 do 大皮院 há 20 anos quem chega do frio da praça da Torre e pergunta logo o que o freguês está sentindo.',
+    expressoes: ['zh.can.explicar-sintomas', 'zh.lex.感冒药'],
+    fechada: { orig: '外面风大，你感冒了吗？', rom: 'Wàimiàn fēng dà, nǐ gǎnmào le ma?', pt: 'Lá fora venta forte, você pegou um resfriado?' },
+    aberta: { orig: '今天身体怎么样？', rom: 'Jīntiān shēntǐ zěnmeyàng?', pt: 'Como você está se sentindo hoje?' },
+    alternativas: [{ orig: '我感冒了。', rom: 'Wǒ gǎnmào le.', pt: 'Eu peguei um resfriado.' }],
+    reencontro: 'O Lǎo Zhōu indica a farmácia dela a quem passa frio na praça da Torre e o Ā Qiáng aparece lá quando exagera nos ensaios.',
+  }],
   local: {
     saudacao: [{ orig: '你好！这是药店。你怎么了？', rom: 'Nǐ hǎo! Zhè shì yàodiàn. Nǐ zěnme le?', pt: 'Olá! Aqui é a farmácia. O que houve?' }],
     retorno: [{ orig: '又来了？哪儿不舒服？', rom: 'Yòu lái le? Nǎr bù shūfu?', pt: 'De novo? O que está sentindo?' }],
@@ -394,6 +404,16 @@ export const LIU_SHIFU: Ficha = {
     { orig: '火车站', rom: 'huǒchēzhàn', pt: 'estação de trem', nota: '西安站 (Xī\'ān Zhàn), logo atrás do ponto dele na 站前街.' },
   ],
   encontros: [{ com: 'fangli', hora: 13 }, { com: 'aqiang', hora: 17 }],
+  oportunidades: [{
+    situacao: 'Dizer o destino ao taxista ou ir de metrô',
+    objetivo: 'zh.can.pegar-taxi-ou-metro',
+    motivo: 'Espera passageiros na 站前街 diante do 西安站 e pergunta o destino para orientar se compensa ir de táxi ou pela linha 4 do metrô.',
+    expressoes: ['zh.can.pegar-taxi-ou-metro', 'zh.lex.钟楼'],
+    fechada: { orig: '你打车去大雁塔吗？', rom: 'Nǐ dǎchē qù Dàyàntǎ ma?', pt: 'Você vai pegar táxi para o Dàyàntǎ?' },
+    aberta: { orig: '今天想去西安什么地方？', rom: 'Jīntiān xiǎng qù Xī\'ān shénme dìfang?', pt: 'A que lugar de Xi\'an você quer ir hoje?' },
+    alternativas: [{ orig: '我想去大雁塔。', rom: 'Wǒ xiǎng qù Dàyàntǎ.', pt: 'Eu quero ir ao Dàyàntǎ.' }],
+    reencontro: 'A Xiǎo Yún orienta quem chega a pé na Beiyuanmen e o Lǎo Zhōu conta das duas torres no centro de Xi\'an.',
+  }],
   local: {
     saudacao: [
       { orig: '你好！刚下火车吧？去哪儿？上车吧！', rom: 'Nǐ hǎo! Gāng xià huǒchē ba? Qù nǎr? Shàng chē ba!', pt: 'Olá! Acabou de descer do trem, né? Para onde vai? Pode entrar!' },
@@ -456,6 +476,16 @@ export const A_QIANG: Ficha = {
     { orig: '地图', rom: 'dìtú', pt: 'mapa do bairro', nota: 'Mapa das ruas ao redor da Torre, ligando Beiyuanmen, Huajuexiang e Dapiyuan.' },
   ],
   encontros: [{ com: 'sujing', hora: 15 }, { com: 'liushifu', hora: 17 }],
+  oportunidades: [{
+    situacao: 'Dizer o que sabe ou não sabe fazer',
+    objetivo: 'zh.can.dizer-o-que-sabe-fazer',
+    motivo: 'Ensaia 西安鼓乐 no largo leste da Torre do Tambor e incentiva todo visitante a experimentar, distinguindo o que já sabe fazer do que ainda vai aprender.',
+    expressoes: ['zh.can.dizer-o-que-sabe-fazer', 'zh.lex.大鼓'],
+    fechada: { orig: '你学过打鼓吗？要不要试试？', rom: 'Nǐ xué guo dǎ gǔ ma? Yào bú yào shìshi?', pt: 'Você já aprendeu a tocar tambor? Quer tentar?' },
+    aberta: { orig: '你还会做什么？', rom: 'Nǐ hái huì zuò shénme?', pt: 'O que mais você sabe fazer?' },
+    alternativas: [{ orig: '我还没学过。', rom: 'Wǒ hái méi xué guo.', pt: 'Ainda não aprendi.' }],
+    reencontro: 'A Yáng Āyí pergunta do que o visitante gosta na loja de 皮影 e o Lǎo Zhōu comenta os ensaios do Ā Qiáng na Torre.',
+  }],
   local: {
     saudacao: [
       { orig: '你好！我是阿强，我会打鼓！要不要试试？', rom: 'Nǐ hǎo! Wǒ shì Ā Qiáng, wǒ huì dǎ gǔ! Yào bú yào shìshi?', pt: 'Olá! Sou o Ā Qiáng, eu sei tocar tambor! Quer experimentar?' },
@@ -518,6 +548,16 @@ export const FANG_LI: Ficha = {
     { orig: '螺丝刀', rom: 'luósīdāo', pt: 'chave de fenda', nota: 'Ferramenta de precisão que ela usa na bancada para abrir o aparelho.' },
   ],
   encontros: [{ com: 'sujing', hora: 10 }, { com: 'liushifu', hora: 13 }],
+  oportunidades: [{
+    situacao: 'Pedir conserto de celular na banca',
+    objetivo: 'zh.can.pedir-conserto',
+    motivo: 'Conserta celulares há dez anos na banca do 北广济街 e pergunta direto qual é o defeito para resolver rápido e testar o 扫码.',
+    expressoes: ['zh.can.pedir-conserto', 'zh.lex.手机'],
+    fechada: { orig: '屏幕不亮了吗？给我看看。', rom: 'Píngmù bú liàng le ma? Gěi wǒ kànkan.', pt: 'A tela não acende? Deixe eu dar uma olhada.' },
+    aberta: { orig: '今天带什么过来修？', rom: 'Jīntiān dài shénme guòlái xiū?', pt: 'O que você trouxe para consertar hoje?' },
+    alternativas: [{ orig: '屏幕不亮，请看一下。', rom: 'Píngmù bú liàng, qǐng kàn yíxià.', pt: 'A tela não acende, dê uma olhada por favor.' }],
+    reencontro: 'A Sū Jìng confia na Fāng Lì quando algum morador fica sem sinal e a Hé Jiě leva o aparelho dela na banca quando dá problema.',
+  }],
   local: {
     saudacao: [
       { orig: '你好！我是方丽，我会修手机。你的手机怎么了？', rom: 'Nǐ hǎo! Wǒ shì Fāng Lì, wǒ huì xiū shǒujī. Nǐ de shǒujī zěnme le?', pt: 'Olá! Sou a Fāng Lì, conserto celulares. O que houve com o seu?' },
@@ -580,6 +620,16 @@ export const SU_JING: Ficha = {
     { orig: '电话', rom: 'diànhuà', pt: 'telefone / ligação', nota: '请他给我打电话 = peça para ele me ligar. 喂？ = alô?' },
   ],
   encontros: [{ com: 'fangli', hora: 10 }, { com: 'aqiang', hora: 15 }],
+  oportunidades: [{
+    situacao: 'Dizer onde mora para receber encomenda',
+    objetivo: 'zh.can.descrever-onde-mora',
+    motivo: 'Entrega encomendas de scooter pelo bairro muçulmano e sempre confirma o endereço certo usando 住在 antes de fechar a rota.',
+    expressoes: ['zh.can.descrever-onde-mora', 'zh.lex.鼓楼'],
+    fechada: { orig: '有你的快递，你住北院门吗？', rom: 'Yǒu nǐ de kuàidì, nǐ zhù Běiyuànmén ma?', pt: 'Tem uma encomenda para você, você mora na Beiyuanmen?' },
+    aberta: { orig: '你的快递送到哪条街？', rom: 'Nǐ de kuàidì sòng dào nǎ tiáo jiē?', pt: 'Em qual rua devo entregar sua encomenda?' },
+    alternativas: [{ orig: '对，在北院门。', rom: 'Duì, zài Běiyuànmén.', pt: 'Isso, na Beiyuanmen.' }],
+    reencontro: 'O Liú Shīfu confere endereços perto das duas torres e a Fāng Lì troca recados de entrega com a Sū Jìng no 北广济街.',
+  }],
   local: {
     saudacao: [
       { orig: '你好！我是苏静，在这几条街送快递。', rom: 'Nǐ hǎo! Wǒ shì Sū Jìng, zài zhè jǐ tiáo jiē sòng kuàidì.', pt: 'Olá! Sou a Sū Jìng, entrego encomendas nestas ruas.' },

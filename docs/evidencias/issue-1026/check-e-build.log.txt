@@ -1,0 +1,83 @@
+# 2026-12-09 — npm run check (exit 0) e npm run build (exit 0)
+
+## `npm run check` — exit_code 0 (verde)
+
+Tail observado (40 últimas linhas, `scripts/escala.mjs` — todas OK):
+
+```
+OK    erroPercursoM (teclado, reta de 10 m) 0.0050 [0, 0.06]
+OK    cicloM (bota, de um máximo ao seguinte) 1.4983 [1.3, 1.7]
+OK    orbitaResponde (1280×720 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (1280×720 órbita manual) 0.1315 [0, 0.68]
+OK    giroCameraRad (1280×720 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (1280×720 órbita manual) 0.0000 [0, 0.3]
+OK    orbitaResponde (390×844 órbita manual) 1.0000 [1, 1]
+OK    passoCameraM (390×844 órbita manual) 0.1451 [0, 0.68]
+OK    giroCameraRad (390×844 órbita manual) 0.0349 [0, 0.26]
+OK    invisivelS (390×844 órbita manual) 0.0000 [0, 0.3]
+OK    alturaTela (1280×720 parado) 0.4070 [0.33, 0.53]
+OK    portaTelaPx (1280×720 vão na partida) 50.3545 [24, 180]
+OK    viaAdianteVisivel (1280×720 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (1280×720 reta) 1.0000 [1, 1]
+OK    alturaTela (1280×720 reta, mínimo) 0.3797 [0.33, 0.53]
+OK    alturaTela (1280×720 reta, máximo) 0.4347 [0.33, 0.53]
+OK    margemFrente (1280×720 reta) 0.4070 [0.12, 0.75]
+OK    invisivelS (1280×720) 0.0000 [0, 0.3]
+OK    passoCameraM (1280×720) 0.4464 [0, 0.68]
+OK    giroCameraRad (1280×720) 0.1200 [0, 0.26]
+OK    apoioM (1280×720) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (1280×720 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (1280×720 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (1280×720) 1.0000 [1, 1]
+OK    percursoCompleto (1280×720) 1.0000 [1, 1]
+OK    alturaTela (390×844 parado) 0.3707 [0.33, 0.53]
+OK    portaTelaPx (390×844 vão na partida) 57.4394 [24, 180]
+OK    viaAdianteVisivel (390×844 piso 3 m à frente) 1.0000 [1, 1]
+OK    corpoInteiroEmQuadro (390×844 reta) 1.0000 [1, 1]
+OK    alturaTela (390×844 reta, mínimo) 0.3464 [0.33, 0.53]
+OK    alturaTela (390×844 reta, máximo) 0.3928 [0.33, 0.53]
+OK    margemFrente (390×844 reta) 0.4468 [0.12, 0.75]
+OK    invisivelS (390×844) 0.0000 [0, 0.3]
+OK    passoCameraM (390×844) 0.4931 [0, 0.68]
+OK    giroCameraRad (390×844) 0.1200 [0, 0.26]
+OK    apoioM (390×844) 0.0000 [0, 0.025]
+OK    deslizamentoPeM (390×844 apoio contínuo, trecho reto) 0.0291 [0, 0.1]
+OK    velocidadeMps (390×844 clique) 1.4500 [1.4, 1.5]
+OK    distanciaDoCircuito (390×844) 1.0000 [1, 1]
+OK    percursoCompleto (390×844) 1.0000 [1, 1]
+```
+
+## Aceite (rodado após o check, mesma árvore)
+
+```
+npx vitest run src/core/conversa/strasbourg-ficha-rica.test.ts \
+  src/core/conversa/strasbourg.test.ts src/core/conversa/strasbourg-revisao.test.ts \
+  src/core/strasbourg-curriculo.test.ts
+→ Test Files 4 passed (4) · Tests 122 passed (122)
+  strasbourg.test.ts (35), strasbourg-revisao.test.ts (49),
+  strasbourg-curriculo.test.ts (16), strasbourg-ficha-rica.test.ts (22)
+```
+
+```
+npm run metas -- strasbourg --eixo conversa --minimo 10 → exit 0
+"moradores com ficha rica na conversa livre: 10 / 10 ✓ bateu, pare aqui"
+npm run zonas -- --base origin/main --zona cidade:strasbourg → exit 0
+"dentro da zona cidade:strasbourg (2 arquivos)"
+```
+
+## `npm run build` — exit_code 0 (verde)
+
+Tail observado (client + server):
+
+```
+dist/assets/three-Pv4ajw7Y.js                               794.93 kB │ gzip: 224.93 kB
+dist/assets/input-CJBkYEOD.js                             1,164.14 kB │ gzip: 366.49 kB
+dist/assets/main-IiFe_3Jb.js                              2,604.33 kB │ gzip: 742.06 kB
+✓ built in 3.47s
+dist-server/assets/node-DCiMQIdU.js    132.02 kB │ gzip:  34.90 kB
+dist-server/conversa.mjs             5,670.69 kB │ gzip: 1,357.80 kB
+✓ built in 1.14s
+```
+
+(Avisos de chunk > 900 kB e INEFFECTIVE_DYNAMIC_IMPORT são pré-existentes do
+projeto, sem relação com esta mudança.)

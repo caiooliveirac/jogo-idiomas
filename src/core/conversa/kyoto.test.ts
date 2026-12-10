@@ -66,7 +66,8 @@ describe('Kyoto: fichas canônicas', () => {
     expect(TANAKA.oferece).toEqual([{ item: 'dango', preco: 200, pt: 'dango', exige: ['ja.can.pedir-comida', 'ja.gram.onegaishimasu-kudasai', 'ja.can.escolher-prato', 'ja.lex.だんご'] }])
     expect(TANAKA.encontros).toEqual([{ com: 'haruto', hora: 15 }, { com: 'mei', hora: 18 }])
     expect(MEI).toMatchObject({ id: 'mei', cadencia: 'lacônico' })
-    expect(MEI.objetos.map(o => o.orig)).toEqual(['ほうき', 'スケッチブック'])
+    // #1028: preserva os 2 objetos originais na frente e completa com といし e えんぴつ para a régua de ficha rica (≥ 3)
+    expect(MEI.objetos.map(o => o.orig)).toEqual(['ほうき', 'スケッチブック', 'といし', 'えんぴつ'])
     expect(MEI.encontros).toEqual([{ com: 'haruto', hora: 9 }, { com: 'tanaka', hora: 18 }])
   })
   it('encontros simétricos nos 6 triângulos (2 originais intactos + 4 fios); originais não cruzam com novos nem promovidos', () => {

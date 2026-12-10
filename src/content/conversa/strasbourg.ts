@@ -394,6 +394,19 @@ export const ETIENNE: Ficha = {
     { orig: 'l’histoire', rom: '', pt: 'a história', nota: 'O que o Étienne estuda em Strasbourg: "J’étudie l’histoire à l’université."' },
   ],
   encontros: [{ com: 'colette', hora: 14 }, { com: 'odile', hora: 18 }],
+  oportunidades: [{
+    situacao: 'Dizer de onde vem e onde estuda no Quai de l’Ill',
+    objetivo: 'fr.can.apresentar-se',
+    motivo: 'Estudante de história recém-chegado de Colmar; adora perguntar de onde o outro vem e onde estuda no cais.',
+    expressoes: ['fr.gram.venir-de', 'fr.lex.université', 'fr.lex.quai'],
+    fechada: { orig: 'Tu étudies ici, c’est ça ?', rom: '', pt: 'Você estuda aqui, é isso?' },
+    aberta: { orig: 'Tu viens d’où, et tu étudies quoi ici ?', rom: '', pt: 'Você vem de onde e estuda o quê aqui?' },
+    alternativas: [
+      { orig: 'Oui, j’étudie l’histoire !', rom: '', pt: 'Sim, estudo história!' },
+      { orig: 'De Colmar, je viens !', rom: '', pt: 'De Colmar, eu venho!' },
+    ],
+    reencontro: 'A Colette separa maçãs para a irmã dele às catorze horas e a Odile o encontra na farmácia da rua leste por volta das dezoito.',
+  }],
   local: {
     saudacao: [{ orig: 'Salut ! Moi, c’est Étienne. Tu viens d’où ?', rom: '', pt: 'Oi! Eu sou o Étienne. Você vem de onde?' }],
     retorno: [{ orig: 'Ah, te revoilà ! Tu te promènes sur le quai ?', rom: '', pt: 'Ah, você voltou! Está passeando pelo cais?' }],
@@ -448,6 +461,19 @@ export const HENRI: Ficha = {
     { orig: 'la carte', rom: '', pt: 'o cartão-postal / mapa', nota: 'Em francês, "une carte" pode ser cartão-postal ou mapa; a da Maison Kammerzell mostra músicos em madeira.' },
   ],
   encontros: [{ com: 'camille', hora: 10 }, { com: 'mathis', hora: 12 }, { com: 'joris', hora: 17 }],
+  oportunidades: [{
+    situacao: 'Procurar um livro antigo na banca diante da Maison Kammerzell',
+    objetivo: 'fr.can.descrever',
+    motivo: 'Guarda livros antigos, mapas e gravuras na banca e adora ajudar a descrever o que o visitante procura.',
+    expressoes: ['fr.gram.adjetivos', 'fr.lex.cathédrale', 'fr.lex.histoire'],
+    fechada: { orig: 'Tu cherches un livre ancien, c’est ça ?', rom: '', pt: 'Você procura um livro antigo, é isso?' },
+    aberta: { orig: 'Tu cherches quoi dans mes livres, aujourd’hui ?', rom: '', pt: 'O que você procura nos meus livros, hoje?' },
+    alternativas: [
+      { orig: 'J’aime les livres anciens.', rom: '', pt: 'Gosto de livros antigos.' },
+      { orig: 'Une gravure de la ville, peut-être.', rom: '', pt: 'Uma gravura da cidade, talvez.' },
+    ],
+    reencontro: 'O Mathis almoça com ele ao meio-dia e o Joris passa na banca às 17h depois do telhado.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour ! Bienvenue devant la Maison Kammerzell.', rom: '', pt: 'Bom dia! Bem-vindo diante da Maison Kammerzell.' }],
     retorno: [{ orig: 'Ah, te voilà ! Ton français est encore meilleur aujourd’hui.', rom: '', pt: 'Ah, aí está você! Seu francês está ainda melhor hoje.' }],
@@ -498,6 +524,19 @@ export const JORIS: Ficha = {
     { orig: 'le cahier', rom: '', pt: 'o caderno', nota: 'O caderno de viagem com os carimbos de Freiburg e Strasbourg.' },
   ],
   encontros: [{ com: 'henri', hora: 17 }],
+  oportunidades: [{
+    situacao: 'Falar do ofício de carpinteiro no canteiro do telhado',
+    objetivo: 'fr.can.falar-do-trabalho',
+    motivo: 'Restaura um telhado de madeira de trezentos anos diante da catedral e gosta de contar o ofício a quem passa.',
+    expressoes: ['fr.gram.etre', 'fr.gram.venir-de'],
+    fechada: { orig: 'Tu es charpentier, c’est vrai ?', rom: '', pt: 'Você é carpinteiro, é verdade?' },
+    aberta: { orig: 'Tu travailles sur quel toit, toi, ici à Strasbourg ?', rom: '', pt: 'Em que telhado você trabalha, aí, aqui em Strasbourg?' },
+    alternativas: [
+      { orig: 'Oui, je travaille le bois.', rom: '', pt: 'Sim, trabalho a madeira.' },
+      { orig: 'Je restaure un vieux toit.', rom: '', pt: 'Restauro um telhado velho.' },
+    ],
+    reencontro: 'O Henri espera a visita dele na banca às 17h e o Mathis comenta a ida a Colmar.',
+  }],
   local: {
     saudacao: [{ orig: 'Ah, te voilà ! Salut, mon ami !', rom: '', pt: 'Ah, aí está você! Oi, meu amigo!' }],
     retorno: [{ orig: 'Salut ! Tu as toujours ton cahier avec toi ?', rom: '', pt: 'Oi! Você continua com o seu caderno com você?' }],
@@ -549,6 +588,19 @@ export const MATHIS: Ficha = {
     { orig: 'le four à bois', rom: '', pt: 'o forno a lenha', nota: 'Onde a tarte flambée assa em dois minutos, antes do pão.' },
   ],
   encontros: [{ com: 'henri', hora: 12 }, { com: 'theo', hora: 15 }],
+  oportunidades: [{
+    situacao: 'Decidir onde almoçar na winstub',
+    objetivo: 'fr.can.escolher-prato',
+    motivo: 'Serve a tarte flambée do dia e arruma as mesas da calçada na winstub perto da praça.',
+    expressoes: ['fr.lex.tarte-flambée', 'fr.lex.four', 'fr.lex.table'],
+    fechada: { orig: 'Vous restez déjeuner avec nous ?', rom: '', pt: 'Você fica para almoçar com a gente?' },
+    aberta: { orig: 'Vous avez envie de manger quoi, à midi ?', rom: '', pt: 'Você quer comer o quê, ao meio-dia?' },
+    alternativas: [
+      { orig: 'Je reste pour le déjeuner, merci.', rom: '', pt: 'Fico para o almoço, obrigado.' },
+      { orig: 'Un petit café, juste pour attendre un ami.', rom: '', pt: 'Um cafezinho, só para esperar um amigo.' },
+    ],
+    reencontro: 'O Henri almoça com ele ao meio-dia e a Madame Roux assa a tarte flambée no forno a lenha antes do pão.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour et bienvenue ! Vous avez faim aujourd’hui ?', rom: '', pt: 'Bom dia e bem-vindo! Você está com fome hoje?' }],
     retorno: [{ orig: 'Ah, vous voilà ! Une table au soleil vous attend.', rom: '', pt: 'Ah, aí está você! Uma mesa ao sol espera por você.' }],
@@ -599,6 +651,19 @@ export const MARGUERITE: Ficha = {
     { orig: 'le musée', rom: '', pt: 'o museu', nota: 'O museu à beira do Ill (MAMCS) abriu em 1998.' },
   ],
   encontros: [{ com: 'theo', hora: 16 }],
+  oportunidades: [{
+    situacao: 'Escolher um programa de cinema ou exposição',
+    objetivo: 'fr.can.cinema-artes',
+    motivo: 'Projecionista aposentada apaixonada por comédias e pela exposição de pintura do museu à beira do Ill.',
+    expressoes: ['fr.lex.rivière', 'fr.lex.histoire'],
+    fechada: { orig: 'Tu connais bien le musée, toi ?', rom: '', pt: 'Você conhece bem o museu, né?' },
+    aberta: { orig: 'Tu aimes plus les comédies ou les expositions, toi ?', rom: '', pt: 'Você gosta mais de comédias ou de exposições?' },
+    alternativas: [
+      { orig: 'Oui, les comédies françaises !', rom: '', pt: 'Sim, as comédias francesas!' },
+      { orig: 'J’y vais chaque semaine !', rom: '', pt: 'Vou lá toda semana!' },
+    ],
+    reencontro: 'O Théo conversa com ela às 16h sobre as músicas do cais e o Étienne comenta com ela quem chega de Freiburg.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour ! Moi, c’est Marguerite. Tu aimes le cinéma ?', rom: '', pt: 'Oi! Eu sou a Marguerite. Você gosta de cinema?' }],
     retorno: [{ orig: 'Ah, salut ! Tu viens parler de films ou de peinture ?', rom: '', pt: 'Ah, oi! Veio falar de filmes ou de pintura?' }],
