@@ -1,4 +1,5 @@
-/* Conversa livre: painel lateral no desktop, folha de baixo expansível no celular. */
+/* Conversa livre: painel lateral no desktop, folha de baixo expansível no celular.
+   Respeita os pisos mobile: leitura >= 14 px, fala >= 16 px, alvos tocáveis >= 44 px. */
 .cl { position: fixed; z-index: 60; right: 12px; bottom: 12px; top: 12px; width: min(430px, calc(100vw - 24px)); max-height: calc(var(--vv-altura, 100dvh) - 24px); display: flex; flex-direction: column;
   background: var(--papel); color: var(--tinta); border: 2px solid var(--borda); border-radius: var(--raio-g); box-shadow: var(--sombra-g); font-family: var(--letra-texto); font-size: var(--fs-base, 15px); line-height: 1.4; overflow: hidden }
 .cl [hidden] { display: none !important }
@@ -7,6 +8,12 @@
 .cl input { min-height: 44px }
 .cl header { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--papel-2); border-bottom: 2px solid var(--borda); flex-wrap: wrap }
 .cl header b { flex: 1; min-width: 80px; font: 600 var(--fs-fala)/1.2 var(--letra-titulo) }
+.cl-offline { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: var(--raio-pilula); font-size: var(--fs-leitura, 14px); font-weight: 500; line-height: 1.3; color: var(--mostarda); background: var(--mostarda-claro); border: 1px solid var(--borda-forte); white-space: nowrap }
+.cl-offline::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ouro); flex-shrink: 0 }
+.cl-offline[data-motivo-local="sessao"] { color: var(--acento-escuro); background: var(--acento-claro); border-color: var(--acento) }
+.cl-offline[data-motivo-local="sessao"]::before { background: var(--acento) }
+.cl-offline[data-motivo-local="servidor"], .cl-offline[data-motivo-local="provedor"] { color: var(--mostarda); background: var(--mostarda-claro); border-color: var(--borda-forte) }
+.cl-offline[hidden] { display: none }
 .cl-camadas { display: flex; gap: 4px; flex-wrap: wrap }
 .cl-camadas button { font-size: var(--fs-leitura, 14px); padding: 6px 10px; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--borda-forte); background: var(--branco); color: var(--tinta-2); cursor: pointer }
 .cl-camadas button[aria-pressed="true"] { background: var(--madeira); color: var(--branco); border-color: var(--madeira) }
@@ -44,6 +51,18 @@
 .cl-aula-recap-nota { color: var(--tinta-2); font-size: var(--fs-leitura, 14px) }
 .cl-jogador { align-self: flex-end; max-width: 85%; margin: 0; padding: 8px 10px; background: var(--madeira); color: var(--branco); border-radius: 12px 4px 12px 12px; font-size: var(--fs-base, 15px) }
 
+/* Controle de pergunta preservada e retomada sem duplicar (#879) */
+.cl-retomar { margin: 6px 0 2px; padding: 10px; border-radius: var(--raio-m); background: var(--mostarda-claro); border: 1px solid var(--borda-forte); display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-leitura, 14px); color: var(--tinta) }
+.cl-retomar[data-motivo-local="sessao"] { background: var(--acento-claro); border-color: var(--acento) }
+.cl-retomar-texto { margin: 0; font-size: var(--fs-leitura, 14px); line-height: 1.35; color: var(--mostarda) }
+.cl-retomar[data-motivo-local="sessao"] .cl-retomar-texto { color: var(--acento-escuro) }
+.cl-retomar-pergunta { margin: 0; padding: 6px 8px; border-radius: var(--raio-p); background: var(--branco); border: 1px dashed var(--borda-forte); font-size: var(--fs-leitura, 14px); color: var(--tinta); overflow-wrap: anywhere }
+.cl-retomar-acoes { display: flex; flex-wrap: wrap; gap: 6px }
+.cl-retomar-btn, .cl-editar-btn { min-width: 44px; min-height: 44px; padding: 6px 12px; border-radius: var(--raio-m); font-size: var(--fs-leitura, 14px); font-weight: 600; cursor: pointer; flex: 1 1 auto }
+.cl-retomar-btn { border: 0; background: var(--madeira); color: var(--branco) }
+.cl-retomar-btn[disabled], .cl-editar-btn[disabled] { opacity: .6; cursor: progress }
+.cl-editar-btn { border: 1px solid var(--borda-forte); background: var(--branco); color: var(--tinta) }
+
 /* Chips de resposta rápida em A1 (1 toque envia direto como apoio) */
 .cl-chips { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; padding: 6px 10px; border-top: 1px solid var(--borda); background: var(--papel-2); flex-shrink: 0; max-height: 42%; overflow-y: auto }
 .cl-chips .cl-sugestao { min-width: 44px; overflow-wrap: anywhere; padding-inline: 6px }
@@ -69,12 +88,19 @@
 .cl-form button { border: 0; border-radius: var(--raio-m); background: var(--madeira); color: var(--branco); padding: 0 12px; font-size: var(--fs-cl-fala); cursor: pointer; min-width: 44px; min-height: 44px }
 .cl-form .cl-ajuda-btn { background: var(--branco); color: var(--tinta); border: 1px solid var(--borda-forte); padding: 0 10px; font-size: var(--fs-leitura, 14px) }
 .cl-form .cl-ajuda-btn[aria-expanded="true"] { background: var(--papel-2); border-color: var(--madeira) }
-.cl-status { margin: 0; padding: 0 12px max(6px, env(safe-area-inset-bottom)); font-size: var(--fs-leitura, 14px); color: var(--tinta-2); min-height: 1em; flex-shrink: 0 }
+.cl-status { margin: 0; padding: 2px 12px max(6px, env(safe-area-inset-bottom)); font-size: var(--fs-leitura, 14px); color: var(--tinta-2); min-height: 1em; flex-shrink: 0 }
 .cl-status:empty { display: none }
+.cl-status[data-motivo-local="sessao"] { color: var(--acento-escuro); font-weight: 600 }
+.cl-status[data-motivo-local="servidor"], .cl-status[data-motivo-local="provedor"] { color: var(--mostarda); font-weight: 500 }
 
 /* Celular (≤ 640 px): folha de baixo (~60% da tela, morador visível acima) com botão para expandir a tela cheia. */
 @media (max-width: 640px) {
   .cl { left: 0; right: 0; top: auto; bottom: var(--cl-fundo, 0px); width: auto; height: min(60dvh, var(--cl-altura, 60dvh)); max-height: min(var(--cl-altura, 100dvh), var(--vv-altura, 100dvh)); border-radius: 18px 18px 0 0 }
+  .cl header { padding: 6px 8px; gap: 4px }
+  .cl-voz { padding: 4px 8px; gap: 4px 8px }
+  .cl-falas { min-height: 120px; padding: 8px 10px }
+  .cl-chips { padding: 4px 8px; max-height: 28% }
+  .cl-retomar { padding: 8px; gap: 5px }
   .cl.cl-expandida { top: auto; bottom: var(--cl-fundo, 0px); height: var(--cl-altura, 100dvh); max-height: min(var(--cl-altura, 100dvh), var(--vv-altura, 100dvh)); border-radius: 0 }
   .cl.cl-expandida header { padding-top: max(10px, env(safe-area-inset-top)) }
 }
@@ -202,9 +228,11 @@ body:has(#conversaLivre) #vocab-painel { z-index: 70 }
 /* Árabe: a frase fica isolada à direita; os botões e o português seguem da esquerda para a direita. */
 .cl-ajudas [dir="rtl"] { unicode-bidi: isolate; direction: rtl; text-align: right }
 .cl-aj-palavra [dir="rtl"] { display: inline-block }
-.cl-ajudas :focus-visible, .cl-form :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px }
+.cl-ajudas :focus-visible, .cl-form :focus-visible, .cl-retomar :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px }
 
 @media (max-width: 640px) {
+  .cl-npc { max-width: 96% }
+  .cl-ensino-grupo { padding: 8px 9px; gap: 7px }
   .cl-ajudas { max-height: min(38vh, calc(var(--cl-altura, 100dvh) * .38)); min-height: 0; padding: 4px 8px 0 }
   .cl-aj-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px }
   .cl-aj-acao { font-size: var(--fs-leitura, 14px); padding: 4px 8px }

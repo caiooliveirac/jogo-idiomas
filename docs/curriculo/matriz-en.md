@@ -8,9 +8,9 @@ Legenda e regras: [matriz.md](matriz.md).
 |---|---:|---:|---:|---:|---:|
 | `cefr-cv-2020` | 49 | 21 | 9 | 15 | 4 |
 | `english-profile` | 45 | 21 | 9 | 15 | 0 |
-| `lista-alvo-en` | 11 | 7 | 2 | 2 | 0 |
+| `lista-alvo-en` | 15 | 9 | 3 | 3 | 0 |
 | `cambridge-a2-b1` | 8 | 0 | 0 | 0 | 8 |
-| `jogo-dublin` | 31 | 16 | 5 | 9 | 1 |
+| `jogo-dublin` | 46 | 20 | 8 | 17 | 1 |
 
 <details><summary>Fontes (obra, edição)</summary>
 
@@ -38,7 +38,7 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.licao.cefr-cv-2020-10` cefr-cv-2020 · Module 10 (Clarifying & Recommendations) | B1 | 3 | 0 | — |
 | `en.licao.cambridge-a2-b1-02` cambridge-a2-b1 · A2 Key · prática fora do chat | A1 | 4 | 0 | — |
 | `en.licao.cambridge-a2-b1-01-04` cambridge-a2-b1 · B1 Preliminary · 4 modalidades | B1 | 4 | 0 | — |
-| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 30 | 21 | — |
+| `en.licao.jogo-dublin-00` jogo-dublin · conversa livre · objetos de Dublin | A1 | 45 | 28 | — |
 
 | Id | Nível | Fonte · seção | Exame | No jogo | Cenas que seguem | Estado |
 |---|---|---|---|---|---|---|
@@ -120,6 +120,21 @@ Legenda e regras: [matriz.md](matriz.md).
 | `en.lex.library` biblioteca | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/maeve_kells, dublin/maeve_trinity | — | ouve e diz |
 | `en.lex.book-of-kells` Livro de Kells (manuscrito medieval) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/maeve_kells, dublin/maeve_trinity | — | só ouve |
 | `en.lex.stamp` selo | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.river` rio | A1 | jogo-dublin · conversa livre · objetos de Dublin<br>lista-alvo-en · en-a1.json | — | dublin/aoife_lantern, dublin/siobhan_ponte | — | só ouve |
+| `en.lex.arch` arco | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/siobhan_ponte | — | só ouve |
+| `en.lex.notebook` caderno | A1 | jogo-dublin · conversa livre · objetos de Dublin<br>lista-alvo-en · en-a1.json | — | — | — | falta |
+| `en.lex.red-collar` coleira vermelha | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/fiona_coleira, dublin/fiona_green, dublin/ronan_green | — | ouve e diz |
+| `en.lex.lead` guia (de cachorro) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.bench` banco (de parque) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/fiona_coleira, dublin/ronan_green | — | ouve e diz |
+| `en.lex.lake` lago | A1 | jogo-dublin · conversa livre · objetos de Dublin<br>lista-alvo-en · en-a1.json | — | dublin/fiona_coleira, dublin/fiona_green, dublin/lexicon +1 | — | ouve e diz |
+| `en.lex.flowerbed` canteiro de flores | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.tune-sheet` partitura da melodia | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.bow` arco (de violino) | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.scales` balança (de feira) | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.sketchbook` caderno de desenhos | A1 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.watercolours` aquarelas | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | — | — | falta |
+| `en.lex.bicycle` bicicleta | A1 | jogo-dublin · conversa livre · objetos de Dublin<br>lista-alvo-en · en-a1.json | — | dublin/colin_quays, dublin/colin_recado | — | ouve e diz |
+| `en.lex.quay-wall` muro do cais | A2 | jogo-dublin · conversa livre · objetos de Dublin | — | dublin/colin_quays | — | só ouve |
 | `en.lex.train` trem | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/ciaran_achados, dublin/ciaran_eco, dublin/ciaran_etiqueta +6 | — | ouve e diz |
 | `en.lex.green-bag` mala verde | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/aoife_mala, dublin/ciaran_busca, dublin/ciaran_etiqueta +4 | — | ouve e diz |
 | `en.lex.luggage-tag` etiqueta da mala | A1 | jogo-dublin · cena-aula · Connolly Station | — | dublin/ciaran_achados, dublin/ciaran_etiqueta, dublin/eoin_devolver +2 | — | ouve e diz |

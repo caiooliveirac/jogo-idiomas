@@ -1,0 +1,14 @@
+Medição determinística do conteúdo carregado pelo jogo (nenhuma chamada de modelo)
+kyoto 18 derivadas=0 jeitos=18 objetos=73
+xian 10 derivadas=0 jeitos=10 objetos=39
+cairo 10 derivadas=0 jeitos=10 objetos=38
+freiburg 21 derivadas=0 jeitos=21 objetos=84
+strasbourg 12 derivadas=0 jeitos=12 objetos=48
+dublin 14 derivadas=0 jeitos=14 objetos=42 léxico=42 (distintos=33)
+
+Eoin — fixture de 3 turnos consecutivos com causa teto-diario SIMULADA, não produção.
+{"entrada":"(abertura)","origem":"local","motivo":"provedor","detalhe":"teto-diario","limite":false,"fala":["Hi! Sorry, I’m a bit busy — just heading back to Merrion Square.","Did you arrive by train today?"],"sugestoes":["I walked around the city.","Tell me about the suitcase.","my name is"]}
+{"entrada":"Where is the green suitcase?","origem":"local","motivo":"provedor","detalhe":"teto-diario","limite":true,"fala":["I haven’t a good answer for that at the moment. Ask me again in a bit!"],"sugestoes":["Tell me about the suitcase.","Can you tell me more about the suitcase?"]}
+{"entrada":"Did you leave your bag at the station?","origem":"local","motivo":"provedor","detalhe":"teto-diario","limite":true,"fala":["Sorry, I can’t answer that well just now. Ask me again in a minute!"],"sugestoes":["Tell me about the suitcase.","Can you tell me more about the suitcase?"]}
+{"entrada":"Can you tell me about Merrion Square?","origem":"local","motivo":"provedor","detalhe":"teto-diario","limite":true,"fala":["I can’t answer that properly right now. Come back and ask me again shortly!"],"sugestoes":["Tell me about the door.","Can you tell me more about the door?"]}
+[{"turnos":3,"turnosLocais":3}]

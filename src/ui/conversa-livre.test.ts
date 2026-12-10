@@ -5,19 +5,11 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   alternarSubpainel,
-  MARCA_INTERROMPIDA,
-  placeholderDe,
-  renderBalaoHtml,
-  renderBarraVozHtml,
-  renderClFormHtml,
-  renderFala,
-  renderPerguntarCidadeHtml,
-  renderSugestoesHtml,
-  rotaConversaDaUrl,
-  rotuloEstadoVoz,
-  temRomanizacao,
-  vozDe,
-  type DepsConversaLivre,
+  atualizarAvisoOffline, atualizarStatusTurno, ehLimiteLocal, MARCA_INTERROMPIDA, placeholderDe,
+  renderAvisoOfflineHtml, renderBalaoHtml, renderBarraVozHtml, renderClFormHtml, renderControleRetomarHtml,
+  renderEnsinoHtml, renderFala, renderPerguntarCidadeHtml, renderSugestoesHtml, rotaConversaDaUrl,
+  rotuloEstadoVoz, sugestoesParaExibir, temRomanizacao, TEXTO_MODO_OFFLINE, TEXTO_STATUS_LOCAL,
+  TIMEOUT_CONVERSA_MS, vozDe, type DepsConversaLivre, type MotivoLocal,
 } from './conversa-livre.ts'
 import { criarTelemetria, moradoresParaTeste, normalizarVozes, renderPainelTesteHtml, type MetricaTurnoVoz } from './voz-metricas.ts'
 import type { OpenVocabRequest } from './vocab.ts'
@@ -249,6 +241,10 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     expect(mapa.get('jogo-idiomas:conversa')).toBeTruthy()
   })
 
+  it('o tempo máximo padrão cobre um turno real do modelo (Opus leva 8–15 s; 5 s mandava tudo para o motor local)', () => {
+    expect(TIMEOUT_CONVERSA_MS).toBeGreaterThanOrEqual(20_000)
+  })
+
   it('fetch injetado (testes, app com rede) ignora navigator.onLine e usa a apiBase configurada', async () => {
     const urls: string[] = []
     const f = (async (u: string) => { urls.push(String(u)); return new Response('{}', { status: 500 }) }) as typeof fetch
@@ -256,9 +252,115 @@ describe('conversa livre offline (#657): sem rede não espera o servidor e prese
     await cl.conectar()
     expect(urls).toEqual(['/outra/api/conta'])
   })
+
+  it('selo discreto de modo offline (#835): aparece com origem local e some ao voltar para api', async () => {
+    expect(renderAvisoOfflineHtml(false)).toBe('<span class="cl-offline" role="status" aria-live="polite" hidden></span>')
+    expect(renderAvisoOfflineHtml(true)).toBe(`<span class="cl-offline" role="status" aria-live="polite">${TEXTO_MODO_OFFLINE}</span>`)
+
+    const selo: Pick<HTMLElement, 'hidden' | 'textContent'> = { hidden: true, textContent: '' }
+    expect(atualizarAvisoOffline(selo, 'local')).toBe(true)
+    expect(selo).toEqual({ hidden: false, textContent: TEXTO_MODO_OFFLINE })
+    expect(atualizarAvisoOffline(selo, 'api')).toBe(false)
+    expect(selo).toEqual({ hidden: true, textContent: '' })
+    expect(atualizarAvisoOffline(selo, 'local')).toBe(true)
+    expect(selo).toEqual({ hidden: false, textContent: TEXTO_MODO_OFFLINE })
+
+    // Simula fallback do servidor (`origem: 'local'`) seguido de recuperação (`origem: 'api'`)
+    let turnoN = 0
+    const respServidor = (origem: 'api' | 'local') => ({
+      resultado: {
+        turno: `t-srv-${turnoN}`,
+        resposta: { fala: [{ orig: 'こんにちは', rom: 'Konnichiwa', pt: 'Olá' }], sentido: 'oi', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'oi', acao: 'nenhuma', item: '', resolveu: [] },
+        evidencias: [], venda: null,
+        metricas: { modelo: origem === 'local' ? 'local' : 'claude-opus', latenciaMs: 10, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem },
+        erros: { novos: [], acertou: [] }, repetido: false,
+      },
+    })
+    const f = (async (u: string) => {
+      if (String(u).endsWith('/conta')) return new Response(JSON.stringify({ ok: true, conta: 'c-teste', partida: { registro: { evidencias: [], segundos: {}, erros: [] }, relacoes: {}, turnos: {} } }), { status: 200, headers: { 'content-type': 'application/json' } })
+      turnoN++
+      return new Response(JSON.stringify(respServidor(turnoN === 1 ? 'local' : 'api')), { status: 200, headers: { 'content-type': 'application/json' } })
+    }) as typeof fetch
+    const { cl } = await base({ fetch: f, apiBase: '/jogo/api' })
+    const rLocal = await cl.turno(ped('t-srv-1', 'olá'))
+    expect(rLocal.metricas.origem).toBe('local')
+    atualizarAvisoOffline(selo, rLocal.metricas.origem)
+    expect(selo.hidden).toBe(false)
+    const rApi = await cl.turno(ped('t-srv-2', 'tudo bem?'))
+    expect(rApi.metricas.origem).toBe('api')
+    atualizarAvisoOffline(selo, rApi.metricas.origem)
+    expect(selo.hidden).toBe(true)
+
+    // Ligação real no painel e no CSS (sem navegador)
+    const src = readFileSync(new URL('./conversa-livre.ts', import.meta.url), 'utf8')
+    expect(src).toContain('${renderAvisoOfflineHtml(false)}')
+    expect(src).toContain('atualizarAvisoOffline(offlineEl, r.metricas.origem, motivo ?? undefined)')
+    const css = readFileSync(new URL('./conversa-livre.css', import.meta.url), 'utf8')
+    expect(css).toContain('.cl-offline {')
+    expect(css).toContain('.cl-offline[hidden] { display: none }')
+  })
+
+  it('contrato cenaPrimeiro (#835): derivada() respeita tanto cenaPrimeiro quanto derivada', async () => {
+    const { FICHAS_KYOTO } = await import('../content/conversa/kyoto.ts')
+    const { cl } = await base({
+      fichas: {
+        autoralNormal: { ...FICHAS_KYOTO.haruto, id: 'autoralNormal' },
+        autoralCenaPrimeiro: { ...FICHAS_KYOTO.haruto, id: 'autoralCenaPrimeiro', cenaPrimeiro: true },
+        fichaDerivada: { ...FICHAS_KYOTO.haruto, id: 'fichaDerivada', derivada: true },
+      },
+    })
+    expect(cl.derivada('autoralNormal')).toBe(false)
+    expect(cl.derivada('autoralCenaPrimeiro')).toBe(true)
+    expect(cl.derivada('fichaDerivada')).toBe(true)
+    expect(cl.derivada('inexistente')).toBe(false)
+  })
 })
 
-// ── Dublê enxuto de DOM/visualViewport para exercitar o controlador real sem navegador ──
+describe('aparte do professor (#852): 1 a 3 itens agrupados, notas longas e RTL árabe', () => {
+  it('renderEnsinoHtml devolve vazio para lista vazia e agrupa 1 a 3 itens preservando .cl-ensino', () => {
+    expect(renderEnsinoHtml([], tudo, 'en')).toBe('')
+    const notaLonga = `${'Explicação completa de uso real em Dublin.\n'.repeat(22)}Troque o substantivo conforme o pedido.`
+    const html = renderEnsinoHtml([
+      { orig: 'Could I have a ticket, please?', rom: '', pt: 'Eu poderia pegar um bilhete, por favor?', nota: notaLonga },
+      { orig: 'Can I get a ticket?', rom: '', pt: 'Posso pegar um bilhete?', nota: 'Mais informal no dia a dia; <tag> escapada.' },
+      { orig: 'A single to the centre, please.', rom: '', pt: 'Só ida para o centro, por favor.', nota: 'Muito usado no ônibus e no DART.' },
+    ], tudo, 'en')
+    expect(html).toContain('<aside class="cl-ensino-grupo" aria-label="Aparte do professor">')
+    expect(html).toContain(`<span class="cl-ensino-titulo">${ic('livro')} Aparte do professor</span>`)
+    expect(html.match(/class="cl-ensino"/g)).toHaveLength(3)
+    expect(html).not.toContain('cl-rom')
+    expect(html).toContain('&lt;tag&gt; escapada.')
+    expect(html).toContain('Troque o substantivo conforme o pedido.')
+    // Camadas ocultas continuam funcionando dentro do aparte
+    const soOrig = renderEnsinoHtml([{ orig: 'こんにちは', rom: 'Konnichiwa', pt: 'Olá', nota: 'Cumprimento diurno.' }], { orig: true, rom: false, pt: false }, 'ja')
+    expect(soOrig).toContain('<span class="cl-rom" hidden>Konnichiwa</span>')
+    expect(soOrig).toContain('<span class="cl-pt" hidden>Olá</span>')
+  })
+
+  it('árabe (arz): .cl-orig recebe dir="rtl", nota em português fica LTR e nota em árabe (A2/B1) recebe dir="rtl"', () => {
+    const html = renderEnsinoHtml([
+      { orig: 'لو سمحت، فين المحطة؟', rom: 'Law samaḥt, fēn il-maḥaṭṭa?', pt: 'Com licença, onde fica a estação?', nota: 'Em A1 a explicação vem em português, sempre da esquerda para a direita.' },
+      { orig: 'ممكن تساعدني؟', rom: 'Mumkin tisāʿidni?', pt: 'Pode me ajudar?', nota: 'ممكن تستخدمها مع أي فعل للمساعدة.' },
+    ], tudo, 'arz')
+    expect(html).toContain('<span class="cl-orig" lang="arz" dir="rtl">لو سمحت، فين المحطة؟</span>')
+    expect(html).toContain('<small class="cl-ensino-nota">Em A1 a explicação vem em português, sempre da esquerda para a direita.</small>')
+    expect(html).toContain('<small class="cl-ensino-nota" lang="arz" dir="rtl">ممكن تستخدمها مع أي فعل للمساعدة.</small>')
+    expect(html).not.toContain('<span class="cl-ensino-titulo" dir="rtl">')
+  })
+
+  it('painel usa renderEnsinoHtml e CSS mantém agrupamento, quebra segura e aviso offline', () => {
+    const src = readFileSync(new URL('./conversa-livre.ts', import.meta.url), 'utf8')
+    expect(src).toContain('renderEnsinoHtml(ensinosTurno, camadas, ficha.lang, lex)')
+    const css = readFileSync(new URL('./conversa-livre.css', import.meta.url), 'utf8')
+    expect(css).toContain('.cl-ensino-grupo {')
+    expect(css).toContain('.cl-ensino + .cl-ensino {')
+    expect(css).toContain('overflow-wrap: anywhere')
+    expect(css).toContain('.cl-offline {')
+    expect(css).toContain('.cl-retomar {')
+  })
+})
+
+// ── Dublê enxuto de DOM para testar abrir(), origem/motivo local e retomada sem navegador ──
 const decodeHtml = (s: string) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
 const VOID_TAGS = new Set(['input', 'br', 'hr', 'img', 'meta', 'link'])
 
@@ -274,6 +376,7 @@ class FakeEl {
   scrollHeight = 0
   parent: FakeEl | null = null
   children: FakeEl[] = []
+  nodes: Array<FakeEl | string> = []
   attrs: Record<string, string> = {}
   dataset: Record<string, string> = {}
   styleProps: Record<string, string> = {}
@@ -282,11 +385,12 @@ class FakeEl {
   listeners: Record<string, Array<(ev: unknown) => unknown>> = {}
   focusCalls = 0
   scrollIntoViewCalls = 0
-  private _text = ''
 
   constructor(tag: string) {
     this.tagName = tag.toUpperCase()
   }
+
+  get parentElement() { return this.parent }
 
   style = {
     setProperty: (k: string, v: string) => { this.styleProps[k] = v },
@@ -323,36 +427,56 @@ class FakeEl {
     if (name === 'id') return this.id || null
     if (name === 'class') return this.className || null
     if (name === 'title') return this.title || null
+    if (name.startsWith('data-')) {
+      const key = name.slice(5).replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())
+      return this.dataset[key] ?? null
+    }
     return this.attrs[name] ?? null
   }
 
   get textContent(): string {
-    if (!this.children.length) return this._text
-    return this._text + this.children.map(c => c.textContent).join('')
+    return this.nodes.map(n => (typeof n === 'string' ? n : n.textContent)).join('')
   }
 
   set textContent(v: string) {
     this.children = []
-    this._text = v
+    this.nodes = v ? [v] : []
   }
 
   set innerHTML(html: string) {
     this.children = []
-    this._text = ''
+    this.nodes = []
     if (!html) return
     parseInto(this, html)
+  }
+
+  appendText(s: string) {
+    if (s) this.nodes.push(s)
   }
 
   append(...nodes: FakeEl[]) {
     for (const n of nodes) {
       n.parent = this
       this.children.push(n)
+      this.nodes.push(n)
     }
+  }
+
+  replaceWith(other: FakeEl) {
+    if (!this.parent) return
+    const idx = this.parent.children.indexOf(this)
+    if (idx < 0) return
+    other.parent = this.parent
+    this.parent.children[idx] = other
+    const nIdx = this.parent.nodes.indexOf(this)
+    if (nIdx >= 0) this.parent.nodes[nIdx] = other
+    this.parent = null
   }
 
   remove() {
     if (!this.parent) return
     this.parent.children = this.parent.children.filter(c => c !== this)
+    this.parent.nodes = this.parent.nodes.filter(n => n !== this)
     this.parent = null
   }
 
@@ -361,13 +485,9 @@ class FakeEl {
     return this.children.some(c => c.contains(other))
   }
 
-  focus() {
-    this.focusCalls++
-  }
+  focus() { this.focusCalls++ }
 
-  scrollIntoView() {
-    this.scrollIntoViewCalls++
-  }
+  scrollIntoView() { this.scrollIntoViewCalls++ }
 
   addEventListener(type: string, fn: (ev: unknown) => unknown) {
     ;(this.listeners[type] ??= []).push(fn)
@@ -429,12 +549,24 @@ class FakeEl {
     return idx < 0
   }
 
+  matches(selector: string): boolean {
+    return selector.split(',').some(s => this.matchesChain(s.trim().split(/\s+/).filter(Boolean)))
+  }
+
+  closest(selector: string): FakeEl | null {
+    let cur: FakeEl | null = this
+    while (cur) {
+      if (cur.matches(selector)) return cur
+      cur = cur.parent
+    }
+    return null
+  }
+
   querySelectorAll(selector: string): FakeEl[] {
-    const groups = selector.split(',').map(s => s.trim().split(/\s+/).filter(Boolean))
     const out: FakeEl[] = []
     const walk = (n: FakeEl) => {
       for (const c of n.children) {
-        if (groups.some(g => c.matchesChain(g))) out.push(c)
+        if (c.matches(selector)) out.push(c)
         walk(c)
       }
     }
@@ -470,24 +602,9 @@ function parseInto(root: FakeEl, html: string) {
       top.append(el)
       if (!m[4] && !VOID_TAGS.has(tag)) stack.push(el)
     } else if (m[5]) {
-      const text = decodeHtml(m[5])
-      if (top.children.length === 0) top.textContent = (top.textContent || '') + text
-      else {
-        const span = new FakeEl('#text')
-        span.textContent = text
-        top.append(span)
-      }
+      top.appendText(decodeHtml(m[5]))
     }
   }
-}
-
-function isVisivel(el: FakeEl): boolean {
-  let cur: FakeEl | null = el
-  while (cur) {
-    if (cur.hidden) return false
-    cur = cur.parent
-  }
-  return true
 }
 
 function comDomFalso<T>(fn: (env: {
@@ -509,6 +626,7 @@ function comDomFalso<T>(fn: (env: {
   const origDoc = Object.getOwnPropertyDescriptor(globalThis, 'document')
   const origWin = Object.getOwnPropertyDescriptor(globalThis, 'window')
   const origVV = Object.getOwnPropertyDescriptor(globalThis, 'visualViewport')
+  const origCss = Object.getOwnPropertyDescriptor(globalThis, 'CSS')
   Object.defineProperty(globalThis, 'document', {
     value: {
       body,
@@ -519,6 +637,7 @@ function comDomFalso<T>(fn: (env: {
   })
   Object.defineProperty(globalThis, 'window', { value: { innerHeight: 844 }, configurable: true })
   Object.defineProperty(globalThis, 'visualViewport', { value: vv, configurable: true })
+  Object.defineProperty(globalThis, 'CSS', { value: { escape: (s: string) => s }, configurable: true })
   return fn({ body, vv, setActive: el => { activeEl = el } }).finally(() => {
     if (origDoc) Object.defineProperty(globalThis, 'document', origDoc)
     else delete (globalThis as { document?: unknown }).document
@@ -526,7 +645,481 @@ function comDomFalso<T>(fn: (env: {
     else delete (globalThis as { window?: unknown }).window
     if (origVV) Object.defineProperty(globalThis, 'visualViewport', origVV)
     else delete (globalThis as { visualViewport?: unknown }).visualViewport
+    if (origCss) Object.defineProperty(globalThis, 'CSS', origCss)
+    else delete (globalThis as { CSS?: unknown }).CSS
   })
+}
+
+async function esperarMicrotarefas() {
+  for (let i = 0; i < 6; i++) await new Promise(r => setTimeout(r, 0))
+}
+
+describe('origem do modo local e preservação/retomada sem duplicar (#879)', () => {
+  const montarDublin = async (opts: {
+    fetch?: typeof fetch
+    semRede?: () => boolean
+    timeoutMs?: number
+    nivel?: () => 'A1' | 'A2' | 'B1'
+  }) => {
+    const { criarConversaLivre } = await import('./conversa-livre.ts')
+    const { criarConta } = await import('./conta.ts')
+    const { FICHAS_DUBLIN, PERCURSO_EN } = await import('../content/conversa/dublin.ts')
+    const { curriculoDe } = await import('../content/curriculo/index.ts')
+    const { emptyVocabStore } = await import('../core/vocab.ts')
+    const mapa = new Map<string, string>()
+    const armazenamento = { getItem: (k: string) => mapa.get(k) ?? null, setItem: (k: string, v: string) => { mapa.set(k, v) } }
+    const conta = criarConta({
+      vocabLocal: () => emptyVocabStore(),
+      aoVocabDaConta: () => {},
+      armazenamento,
+      fetch: opts.fetch,
+      apiBase: '/jogo/api',
+      timeoutMs: opts.timeoutMs,
+      semRede: opts.semRede,
+      ponteDados: null,
+    })
+    const cl = criarConversaLivre({
+      conta,
+      fichas: FICHAS_DUBLIN,
+      percurso: PERCURSO_EN,
+      itens: curriculoDe('en')!.itens,
+      nivel: opts.nivel ?? (() => 'A1'),
+      hora: () => 14,
+      tJogo: () => Date.UTC(2026, 11, 9, 14),
+      dinheiro: () => 2000,
+      missao: () => '',
+      revisar: () => [],
+      aoResultado: () => {},
+      aoFechar: () => {},
+      armazenamento,
+      fetch: opts.fetch,
+      apiBase: '/jogo/api',
+      timeoutMs: opts.timeoutMs,
+      semRede: opts.semRede,
+      fabricaVoz: null,
+      ponteDados: null,
+    })
+    return { cl, conta }
+  }
+
+  const respostaJson = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
+
+  const turnoBase = (turno: string, over: {
+    fala: { orig: string; rom: string; pt: string }[]
+    origem?: 'api' | 'local'
+    motivoLocal?: MotivoLocal
+    detalheLocal?: string
+    sugestoes?: { orig: string; rom: string; pt: string }[]
+    entendeu?: boolean
+    sentido?: string
+  }) => ({
+    resultado: {
+      turno,
+      resposta: {
+        fala: over.fala,
+        sentido: over.sentido ?? 'conversa',
+        entendeu: over.entendeu ?? true,
+        reformulacao: [],
+        correcao: [],
+        ensino: [],
+        sugestoes: over.sugestoes ?? [],
+        lembrar: [],
+        mencionadas: [],
+        cumpridas: [],
+        apelido: '',
+        improvisos: [],
+        assunto: 'Book of Kells',
+        acao: 'nenhuma',
+        item: '',
+        resolveu: [],
+      },
+      evidencias: [],
+      venda: null,
+      metricas: {
+        modelo: over.origem === 'local' ? 'local' : 'claude-opus-5-5',
+        latenciaMs: 120,
+        entrada: 100,
+        saida: 80,
+        cacheLeitura: 0,
+        cacheEscrita: 0,
+        custoUsd: 0.01,
+        origem: over.origem ?? 'api',
+        ...(over.motivoLocal ? { motivoLocal: over.motivoLocal } : {}),
+        ...(over.detalheLocal ? { detalheLocal: over.detalheLocal } : {}),
+      },
+      erros: { novos: [], acertou: [] },
+      repetido: false,
+    },
+  })
+
+  it('TIMEOUT_CONVERSA_MS é 30_000 ms (o proxy_read_timeout do nginx, #988) e redações honestas jamais dizem "sem conexão" para sessao/servidor/provedor', () => {
+    expect(TIMEOUT_CONVERSA_MS).toBe(30_000)
+    expect(TEXTO_STATUS_LOCAL.rede).toMatch(/sem conexão|local|offline/i)
+    for (const m of ['sessao', 'servidor', 'provedor'] as const) {
+      expect(TEXTO_STATUS_LOCAL[m].toLowerCase()).not.toContain('sem conexão')
+    }
+    expect(TEXTO_STATUS_LOCAL.sessao).toMatch(/sessão|recarreg/i)
+    expect(TEXTO_STATUS_LOCAL.servidor).toMatch(/servidor/i)
+    expect(TEXTO_STATUS_LOCAL.provedor).toMatch(/modelo|limite/i)
+
+    const st = { textContent: '', dataset: {} as Record<string, string | undefined> }
+    atualizarStatusTurno(st, 'local', 'sessao')
+    expect(st.dataset.origem).toBe('local')
+    expect(st.dataset.motivoLocal).toBe('sessao')
+    expect(st.textContent).toBe(TEXTO_STATUS_LOCAL.sessao)
+    atualizarStatusTurno(st, 'api', null)
+    expect(st.dataset.origem).toBe('api')
+    expect(st.dataset.motivoLocal).toBeUndefined()
+    expect(st.textContent).toBe('')
+    expect(renderControleRetomarHtml('What about the monks?', 'provedor')).toContain('↻ Tentar novamente')
+  })
+
+  it('distingue os 4 motivos (sessao via 401/409/opaqueredirect, rede via semRede/fetch/timeout, servidor via 503/429, provedor via 200 local)', async () => {
+    const casos: Array<{
+      nome: string
+      esperado: MotivoLocal
+      detalheEsperado?: string
+      semRede?: () => boolean
+      timeoutMs?: number
+      fetch: typeof fetch
+    }> = [
+      {
+        nome: 'sessao via opaqueredirect no /conversa/turno',
+        esperado: 'sessao',
+        detalheEsperado: 'redirect-sessao',
+        fetch: (async (u, init) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-1', aparelhos: 1 })
+          expect(init?.redirect).toBe('manual')
+          return { ok: false, status: 0, type: 'opaqueredirect' } as Response
+        }) as typeof fetch,
+      },
+      {
+        nome: 'sessao via 401 persistente',
+        esperado: 'sessao',
+        detalheEsperado: 'http-401',
+        fetch: (async () => respostaJson({ erro: 'nao-autenticado' }, 401)) as typeof fetch,
+      },
+      {
+        nome: 'sessao via 409',
+        esperado: 'sessao',
+        detalheEsperado: 'http-409',
+        fetch: (async () => respostaJson({ erro: 'conflito' }, 409)) as typeof fetch,
+      },
+      {
+        nome: 'rede via semRede()',
+        esperado: 'rede',
+        detalheEsperado: 'sem-rede',
+        semRede: () => true,
+        fetch: (async () => { throw new Error('não deveria chamar') }) as typeof fetch,
+      },
+      {
+        nome: 'rede via falha de fetch',
+        esperado: 'rede',
+        detalheEsperado: 'erro-transporte',
+        fetch: (async (u) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-2', aparelhos: 1 })
+          throw new TypeError('Failed to fetch')
+        }) as typeof fetch,
+      },
+      {
+        nome: 'rede via timeout',
+        esperado: 'rede',
+        detalheEsperado: 'timeout',
+        timeoutMs: 15,
+        fetch: ((u, init) => {
+          if (String(u).endsWith('/conta')) return Promise.resolve(respostaJson({ conta: 'c-3', aparelhos: 1 }))
+          return new Promise((_res, rej) => { init?.signal?.addEventListener('abort', () => rej(new Error('abort'))) })
+        }) as typeof fetch,
+      },
+      {
+        nome: 'servidor via 503',
+        esperado: 'servidor',
+        detalheEsperado: 'http-503',
+        fetch: (async (u) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-4', aparelhos: 1 })
+          return respostaJson({ erro: 'indisponivel' }, 503)
+        }) as typeof fetch,
+      },
+      {
+        nome: 'servidor via 429',
+        esperado: 'servidor',
+        detalheEsperado: 'http-429',
+        fetch: (async (u) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-5', aparelhos: 1 })
+          return respostaJson({ erro: 'muitas-requisicoes' }, 429)
+        }) as typeof fetch,
+      },
+      {
+        nome: 'provedor via HTTP 200 com origem local',
+        esperado: 'provedor',
+        fetch: (async (u, init) => {
+          if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-6', aparelhos: 1 })
+          const ped = JSON.parse(String(init?.body ?? '{}')) as { turno: string }
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'local',
+            fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: 'Desculpe, estou ocupada agora.' }],
+          }))
+        }) as typeof fetch,
+      },
+    ]
+
+    for (const caso of casos) {
+      await comDomFalso(async ({ body }) => {
+        const { cl } = await montarDublin({ fetch: caso.fetch, semRede: caso.semRede, timeoutMs: caso.timeoutMs })
+        await cl.abrir('maeve')
+        const raiz = body.querySelector('#conversaLivre')!
+        const bloco = raiz.querySelector('.cl-npc')!
+        const status = raiz.querySelector('.cl-status')!
+
+        expect(bloco.dataset.origem, caso.nome).toBe('local')
+        expect(bloco.dataset.motivoLocal, caso.nome).toBe(caso.esperado)
+        if (caso.detalheEsperado) expect(bloco.dataset.detalheLocal, caso.nome).toBe(caso.detalheEsperado)
+        expect(status.dataset.origem, caso.nome).toBe('local')
+        expect(status.dataset.motivoLocal, caso.nome).toBe(caso.esperado)
+        expect(status.textContent, caso.nome).toBe(TEXTO_STATUS_LOCAL[caso.esperado])
+        if (caso.esperado === 'rede') {
+          expect(status.textContent, caso.nome).toMatch(/sem conexão|local|offline/i)
+        } else {
+          expect(status.textContent.toLowerCase(), caso.nome).not.toContain('sem conexão')
+        }
+        raiz.querySelector('.cl-fechar')!.click()
+      })
+    }
+  })
+
+  it('caso completo da Maeve: falha simulada indica limite, preserva pergunta, sugestões do assunto e retomada sem duplicar', async () => {
+    await comDomFalso(async ({ body }) => {
+      const pergunta = 'Yes, I love it! What can you tell me about these monks?'
+      const baloesAbertura = [
+        { orig: 'Hi! Welcome to Trinity! Have you seen the Book of Kells yet?', rom: '', pt: 'Oi! Bem-vindo ao Trinity! Você já viu o Livro de Kells?' },
+        { orig: 'The monks spent years illuminating every single page by hand.', rom: '', pt: 'Os monges passaram anos iluminando cada página à mão.' },
+      ]
+      const pedidosRecebidos: Array<{ turno: string; entrada: string }> = []
+      let fase: 'abertura' | 'falha' | 'recuperado' = 'abertura'
+
+      const fetchSim: typeof fetch = async (u, init) => {
+        if (String(u).endsWith('/conta')) return respostaJson({ conta: 'c-maeve', aparelhos: 1 })
+        const ped = JSON.parse(String(init?.body ?? '{}')) as { turno: string; entrada: string }
+        pedidosRecebidos.push(ped)
+        if (fase === 'abertura') {
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'api',
+            fala: baloesAbertura,
+            sugestoes: [
+              { orig: 'Yes, I love it!', rom: '', pt: 'Sim, eu adorei!' },
+              { orig: 'What is the Book of Kells?', rom: '', pt: 'O que é o Livro de Kells?' },
+            ],
+          }))
+        }
+        if (fase === 'falha') {
+          // Simula servidor caindo no modo local por limite/falha do provedor com sugestões antigas genéricas
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'local',
+            motivoLocal: 'provedor',
+            detalheLocal: 'teto-diario',
+            entendeu: false,
+            sentido: 'algo que o modo local não entende',
+            fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: 'Desculpe, estou um pouco ocupada agora.' }],
+            sugestoes: [
+              { orig: 'My name is Caio.', rom: '', pt: 'Meu nome é Caio.' },
+              { orig: 'I am from Brazil.', rom: '', pt: 'Eu sou do Brasil.' },
+            ],
+          }))
+        }
+        return respostaJson(turnoBase(ped.turno, {
+          origem: 'api',
+          fala: [
+            { orig: 'The monks worked in scriptoria for years using lapis lazuli and gold leaf.', rom: '', pt: 'Os monges trabalharam em scriptoria por anos usando lápis-lazúli e folha de ouro.' },
+            { orig: 'They even drew little cats and mice in the margins when they got distracted!', rom: '', pt: 'Eles até desenhavam gatinhos e ratos nas margens quando se distraíam!' },
+          ],
+          sugestoes: [
+            { orig: 'Did they draw cats in the book?', rom: '', pt: 'Eles desenhavam gatos no livro?' },
+            { orig: 'Can we see the Long Room?', rom: '', pt: 'Podemos ver o Long Room?' },
+          ],
+        }))
+      }
+
+      const { cl, conta } = await montarDublin({ fetch: fetchSim })
+      await cl.abrir('maeve')
+      const raiz = body.querySelector('#conversaLivre')!
+      const form = raiz.querySelector('form.cl-form')!
+      const input = form.querySelector('input')!
+      const status = raiz.querySelector('.cl-status')!
+
+      // Abertura veio da API com 2 balões
+      const blocoAbertura = raiz.querySelectorAll('.cl-npc')[0]!
+      expect(blocoAbertura.dataset.origem).toBe('api')
+      expect(blocoAbertura.querySelectorAll('.cl-balao')).toHaveLength(2)
+
+      // 1) Envia pergunta da Maeve sob falha simulada do provedor
+      fase = 'falha'
+      input.value = pergunta
+      form.requestSubmit()
+      await esperarMicrotarefas()
+
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      expect(raiz.querySelector('.cl-jogador')!.textContent).toBe(pergunta)
+
+      const blocosAposFalha = raiz.querySelectorAll('.cl-npc')
+      expect(blocosAposFalha).toHaveLength(2)
+      const blocoFalha = blocosAposFalha[1]!
+      expect(blocoFalha.dataset.origem).toBe('local')
+      expect(blocoFalha.dataset.motivoLocal).toBe('provedor')
+      expect(blocoFalha.dataset.limiteLocal).toBe('true')
+      expect(status.dataset.origem).toBe('local')
+      expect(status.dataset.motivoLocal).toBe('provedor')
+      expect(status.textContent.toLowerCase()).not.toContain('sem conexão')
+
+      // Não repete os dois balões anteriores da abertura
+      const textoFalha = blocoFalha.textContent
+      expect(textoFalha).not.toContain(baloesAbertura[0].orig)
+      expect(textoFalha).not.toContain(baloesAbertura[1].orig)
+
+      // Sugestões visíveis vinculadas ao assunto (sem "my name is" / "i am from")
+      const chipsTextos = raiz.querySelectorAll('.cl-chips [data-s]').map(c => c.textContent.toLowerCase())
+      expect(chipsTextos.length).toBeGreaterThanOrEqual(2)
+      expect(chipsTextos.join(' ')).not.toMatch(/my name is|i am from|i'm from/)
+      expect(chipsTextos.join(' ')).toMatch(/book of kells|manuscript|library|beautiful/)
+
+      // Pergunta preservada e editável no campo sem perder o texto
+      const retomarBox = blocoFalha.querySelector('.cl-retomar')!
+      expect(retomarBox.dataset.perguntaPreservada).toBe(pergunta)
+      blocoFalha.querySelector('.cl-editar-btn')!.click()
+      expect(input.value).toBe(pergunta)
+      expect(input.focusCalls).toBe(1)
+
+      // 2) Retomada com modelo ativo gera novo turnoId, mantém exatamente 1 .cl-jogador e substitui o aviso
+      fase = 'recuperado'
+      blocoFalha.querySelector('.cl-retomar-btn')!.click()
+      await esperarMicrotarefas()
+
+      expect(pedidosRecebidos).toHaveLength(3)
+      const turnoFalha = pedidosRecebidos[1].turno
+      const turnoRetomada = pedidosRecebidos[2].turno
+      expect(turnoRetomada).not.toBe(turnoFalha)
+      expect(pedidosRecebidos[2].entrada).toBe(pergunta)
+      expect(pedidosRecebidos[2]).toMatchObject({ retoma: turnoFalha })
+
+      // Exatamente 1 balão do jogador no DOM e zero blocos temporários de limite restantes
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      expect(raiz.querySelectorAll('.cl-npc[data-limite-local="true"]')).toHaveLength(0)
+
+      const blocosFinais = raiz.querySelectorAll('.cl-npc')
+      expect(blocosFinais).toHaveLength(2)
+      const blocoFinal = blocosFinais[1]!
+      expect(blocoFinal.dataset.origem).toBe('api')
+      expect(blocoFinal.dataset.motivoLocal).toBeUndefined()
+      expect(blocoFinal.textContent).toContain('scriptoria')
+      expect(blocoFinal.textContent).toContain('cats and mice')
+      expect(status.dataset.origem).toBe('api')
+      expect(status.dataset.motivoLocal).toBeUndefined()
+      expect(status.textContent).toBe('')
+      expect(raiz.querySelector('.cl-offline')!.hidden).toBe(true)
+
+      // Sem duplicação no histórico da relação
+      const recentes = conta.partida().relacoes['dublin:maeve']?.recentes ?? []
+      expect(recentes.filter(x => x.quem === 'jogador' && x.texto === pergunta).length).toBeLessThanOrEqual(1)
+
+      raiz.querySelector('.cl-fechar')!.click()
+    })
+  })
+
+  it('reenviar a mesma pergunta pendente pelo formulário (após falha client-side 503) também retoma sem duplicar balão nem histórico', async () => {
+    await comDomFalso(async ({ body }) => {
+      const pergunta = 'Yes, I love it! What can you tell me about these monks?'
+      const pedidosTurno: Array<{ turno: string; entrada: string }> = []
+      let servidorCaiu = true
+
+      const fetchSim: typeof fetch = async (u, init) => {
+        const url = String(u)
+        if (url.includes('/conta/progresso/evidencias')) {
+          const corpo = JSON.parse(String(init?.body ?? '{}')) as { evidencias?: Array<{ tentativa?: string }> }
+          const aceitas = [...new Set((corpo.evidencias ?? []).map(e => e.tentativa).filter(Boolean))]
+          return respostaJson({ aceitas, repetidas: [] })
+        }
+        if (url.includes('/conta')) return respostaJson({ conta: 'c-maeve-503', aparelhos: 1 })
+        const ped = JSON.parse(String(init?.body ?? '{}')) as { turno: string; entrada: string }
+        if (!ped.entrada) {
+          return respostaJson(turnoBase(ped.turno, {
+            origem: 'api',
+            fala: [{ orig: 'Have you seen the Book of Kells?', rom: '', pt: 'Você já viu o Livro de Kells?' }],
+          }))
+        }
+        pedidosTurno.push(ped)
+        if (servidorCaiu) return respostaJson({ erro: 'indisponivel' }, 503)
+        return respostaJson(turnoBase(ped.turno, {
+          origem: 'api',
+          fala: [{ orig: 'The monks copied the Gospels on vellum with incredible care.', rom: '', pt: 'Os monges copiaram os Evangelhos em pergaminho com cuidado incrível.' }],
+        }))
+      }
+
+      const { cl, conta } = await montarDublin({ fetch: fetchSim })
+      await cl.abrir('maeve')
+      const raiz = body.querySelector('#conversaLivre')!
+      const form = raiz.querySelector('form.cl-form')!
+      const input = form.querySelector('input')!
+
+      input.value = pergunta
+      form.requestSubmit()
+      await esperarMicrotarefas()
+
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      const blocoAviso = raiz.querySelector('.cl-npc[data-limite-local="true"]')!
+      expect(blocoAviso.dataset.motivoLocal).toBe('servidor')
+      expect(ehLimiteLocal(
+        {
+          turno: 't1',
+          resposta: { fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: '' }], sentido: 'algo que o modo local não entende', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '' },
+          evidencias: [],
+          venda: null,
+          metricas: { modelo: 'local', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' },
+          erros: { novos: [], acertou: [] },
+          repetido: false,
+        },
+        pergunta,
+      )).toBe(true)
+
+      // Servidor volta e jogador reenvia exatamente o mesmo texto pelo formulário
+      servidorCaiu = false
+      input.value = pergunta
+      form.requestSubmit()
+      await esperarMicrotarefas()
+
+      expect(raiz.querySelectorAll('.cl-jogador')).toHaveLength(1)
+      expect(raiz.querySelectorAll('.cl-npc[data-limite-local="true"]')).toHaveLength(0)
+      const ultimo = raiz.querySelectorAll('.cl-npc').at(-1)!
+      expect(ultimo.dataset.origem).toBe('api')
+      expect(ultimo.textContent).toContain('vellum')
+      expect(pedidosTurno.at(-1)!.turno).not.toBe(pedidosTurno[0].turno)
+      // Fallback local anterior foi retirado de `recentes` antes da retomada
+      const recentes = conta.partida().relacoes['dublin:maeve']?.recentes ?? []
+      expect(recentes.filter(x => x.quem === 'jogador' && x.texto === pergunta)).toHaveLength(0)
+
+      // Funções puras de sugestões vinculadas ao assunto e chips
+      expect(sugestoesParaExibir(FICHAS.dublin.maeve, {
+        turno: 't2',
+        resposta: { fala: [{ orig: 'Sorry, I’m a bit tied up right now. Catch me in a minute!', rom: '', pt: '' }], sentido: 'algo que o modo local não entende', entendeu: false, reformulacao: [], correcao: [], ensino: [], sugestoes: [{ orig: 'My name is Caio.', rom: '', pt: 'Meu nome é Caio.' }], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: '', acao: 'nenhuma', item: '' },
+        evidencias: [],
+        venda: null,
+        metricas: { modelo: 'local', latenciaMs: 1, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' },
+        erros: { novos: [], acertou: [] },
+        repetido: false,
+      }, pergunta).map(s => s.orig).join(' ')).not.toMatch(/My name is/i)
+      expect(renderSugestoesHtml([{ orig: 'What is the Book of Kells?', rom: '', pt: 'O que é o Livro de Kells?' }], tudo, 'en')).toContain('class="cl-sugestao alvo-toque"')
+
+      raiz.querySelector('.cl-fechar')!.click()
+    })
+  })
+})
+
+function isVisivel(el: FakeEl): boolean {
+  let cur: FakeEl | null = el
+  while (cur) {
+    if (cur.hidden) return false
+    cur = cur.parent
+  }
+  return true
 }
 
 async function montarConversaTeste(over: Partial<DepsConversaLivre> & { cidade?: keyof typeof FICHAS; respostaServidor?: (ped: PedidoTurno) => Partial<RespostaNpc> } = {}) {

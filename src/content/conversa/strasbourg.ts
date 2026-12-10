@@ -1,17 +1,16 @@
-// Conversa livre em Strasbourg · Place de la Cathédrale (#555): fichas de Madame Roux, Lucie e Bastien — três moradores
-// que já existem com corpo do elenco e sem condição `if` — e percurso de francês A1 → A2. Fatos só do que o jogo já mostra:
-// src/content/strasbourg.ts, strasbourg-roux.ts, strasbourg-praca.ts, strasbourg-dedicace.ts, strasbourg-gravure.ts,
-// strasbourg-horloge.ts, strasbourg-fournee.ts e interiores.ts (rouxInterior). Ids do currículo: src/content/curriculo/fr.ts
-// (Le français pour tous + jogo-strasbourg). Tratamento: os três tratam por vous (Lucie abre para tu quando o cliente vira
-// íntimo da casa); nenhuma fala local usa tu. Preços = cost das cenas do próprio morador (croissant 120, pain 150, café 180;
-// tarte flambée 900, jus de pomme 300). Bastien não vende nada.
+// Conversa livre em Strasbourg · Place de la Cathédrale (#555, #799, #859): fichas autorais de todos os 12 moradores
+// e percurso de francês A1 → A2. Fatos só do que o jogo já mostra: src/content/strasbourg*.ts, interiores.ts (rouxInterior)
+// e conhecimento.json. Ids do currículo: src/content/curriculo/fr.ts (Le français pour tous + jogo-strasbourg).
+// Tratamento fiel às cenas: vous para Roux, Lucie (abre para tu quando íntimo), Bastien, Odile, Colette, Mathis e Camille;
+// tu para Étienne, Henri, Joris, Marguerite e Théo. Preços = cost das cenas de Roux e Lucie; os demais não vendem na conversa livre.
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const ROUX: Ficha = {
-  id: 'roux', nome: 'Madame Roux', cidade: 'strasbourg', lang: 'fr',
+  id: 'roux', nome: 'Madame Roux', cidade: 'strasbourg', lang: 'fr', genero: 'f',
   quem: 'Padeira da Boulangerie Roux, na Place de la Cathédrale; a mãe abriu a casa há mais de trinta anos e ela aprendeu o ofício com ela.',
   personalidade: 'Calorosa, falante, orgulhosa do pão e do forno a lenha. Conhece cada freguês pelo nome e guarda a baguette bem assada do Henri.',
   jeitoDeFalar: 'Trata o jogador por vous sempre ("Vous désirez ?"). Frases de balcão, muito "Bonjour !", "Voilà !" e "Bonne journée !". Conta casos do bairro enquanto serve o pão.',
+  jeitoDeEnsinar: 'Ensina pelo ritmo acolhedor do balcão da padaria: ancora artigos indefinidos (un croissant, une baguette), pedidos polidos com "je voudrais / s’il vous plaît" e horários de abertura no gesto real de servir o freguês, mantendo sempre o vous caloroso de comércio francês.',
   cadencia: 'contador',
   humor: 'Diz que quem pede bilhete de trem na padaria errou de porta ("La gare est loin !") e que o forno dela acorda antes da cidade.',
   gostos: ['o cheiro da primeira fornada', 'clientes que voltam todo dia ("Comme toujours ?")', 'o café da quinta com o Henri antes dos fregueses', 'ouvir o acordeão do Théo lá da padaria'],
@@ -55,6 +54,19 @@ export const ROUX: Ficha = {
     { item: 'pain', preco: 150, pt: 'um pão rústico (pain de campagne)', exige: ['fr.can.pedir-comida', 'fr.can.comprar-alimentos', 'fr.lex.pain'] },
     { item: 'cafe-fr', preco: 180, pt: 'um café com leite (café crème)', exige: ['fr.can.pedir-comida', 'fr.can.comprar-alimentos', 'fr.lex.café'] },
   ],
+  oportunidades: [{
+    situacao: 'Pedir no balcão da padaria',
+    objetivo: 'fr.can.pedir-comida',
+    motivo: 'Atende o balcão desde as seis da manhã e espera o pedido polido de cada freguês.',
+    expressoes: ['fr.lex.croissant', 'fr.lex.pain', 'fr.lex.café'],
+    fechada: { orig: 'Vous désirez quelque chose de tout frais ?', rom: '', pt: 'Deseja alguma coisa fresquinha?' },
+    aberta: { orig: 'Qu’est-ce que je vous sers ce matin ?', rom: '', pt: 'O que eu lhe sirvo hoje de manhã?' },
+    alternativas: [
+      { orig: 'Juste une baguette, merci.', rom: '', pt: 'Só uma baguete, obrigado.' },
+      { orig: 'Un kougelhopf, merci.', rom: '', pt: 'Um kougelhopf, obrigado.' },
+    ],
+    reencontro: 'A Lucie pergunta o que o jogador quer comer ou beber na winstub, usando o pão da Madame Roux.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour ! Vous désirez ?', rom: '', pt: 'Bom dia! O que deseja?' }, { orig: 'Bonjour ! Un croissant tout frais ?', rom: '', pt: 'Bom dia! Um croissant fresquinho?' }],
     retorno: [{ orig: 'Vous voilà ! Comme toujours, un croissant ?', rom: '', pt: 'Aí está você! Como sempre, um croissant?' }],
@@ -67,10 +79,11 @@ export const ROUX: Ficha = {
 }
 
 export const LUCIE: Ficha = {
-  id: 'lucie', nome: 'Lucie', cidade: 'strasbourg', lang: 'fr',
+  id: 'lucie', nome: 'Lucie', cidade: 'strasbourg', lang: 'fr', genero: 'f',
   quem: 'Dona da winstub da Place de la Cathédrale, a leste da praça; serve tarte flambée e suco de maçã. Mãe da Louise e do Marc.',
   personalidade: 'Acolhedora, curiosa e boa de conversa; puxa assunto com cada freguês e quer saber tudo do jogador. Firme em guardar a mesa de quem volta.',
   jeitoDeFalar: 'Trata o jogador por vous ("Entrez, s’il vous plaît !"); quando ele vira íntimo da casa, abre para o tu à mesa. Faz pergunta atrás de pergunta: "Vous avez faim ?" "Est-ce que chez vous, c’est pareil ?".',
+  jeitoDeEnsinar: 'Ensina pela mesa e pelas receitas alsacianas da winstub: usa pratos, bebidas e refeições em família para praticar perguntas com "est-ce que", verbos de comer e compartilhar, e mostra na prática como o francês passa do vous de acolhida ao tu íntimo quando alguém vira da casa.',
   cadencia: 'perguntador',
   humor: 'Diz que quem pede croissant na winstub errou de porta ("C’est chez Madame Roux, en face !") e que a tarte flambée dela sai do forno em dois minutos.',
   gostos: ['a tarte flambée bem quente, massa fina', 'o suco de maçã das maçãs da aldeia vizinha', 'a mesa cheia na sexta à noite', 'o domingo com a família e os amigos à mesa'],
@@ -115,6 +128,19 @@ export const LUCIE: Ficha = {
     { item: 'tarte-flambee', preco: 900, pt: 'uma tarte flambée da winstub', exige: ['fr.can.pedir-comida', 'fr.can.escolher-prato', 'fr.lex.tarte-flambée'] },
     { item: 'jus-pomme', preco: 300, pt: 'um suco de maçã (jus de pomme)', exige: ['fr.can.pedir-comida', 'fr.can.comprar-alimentos', 'fr.lex.jus-de-pomme'] },
   ],
+  oportunidades: [{
+    situacao: 'Escolher o prato do dia na winstub',
+    objetivo: 'fr.can.escolher-prato',
+    motivo: 'Serve a tarte flambée quente do forno e o suco de maçã da aldeia vizinha para quem se senta à mesa.',
+    expressoes: ['fr.lex.tarte-flambée', 'fr.lex.jus-de-pomme', 'fr.gram.querer'],
+    fechada: { orig: 'Vous mangez sur place ou vous prenez juste à boire ?', rom: '', pt: 'Vai comer aqui ou só vai tomar alguma coisa?' },
+    aberta: { orig: 'Qu’est-ce qui vous ferait plaisir aujourd’hui ?', rom: '', pt: 'O que lhe faria bem hoje?' },
+    alternativas: [
+      { orig: 'Le plat du jour, merci.', rom: '', pt: 'O prato do dia, obrigado.' },
+      { orig: 'Juste de l’eau, merci.', rom: '', pt: 'Só água, obrigado.' },
+    ],
+    reencontro: 'No domingo a Madame Roux assa as tartes flambées da Lucie no forno da padaria e o Bastien janta na winstub na sexta.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour ! Entrez, s’il vous plaît ! Vous avez faim ?', rom: '', pt: 'Bom dia! Entre, por favor! Você está com fome?' }],
     retorno: [{ orig: 'Vous voilà ! Votre table près de la fenêtre est prête.', rom: '', pt: 'Aí está você! Sua mesa perto da janela está pronta.' }],
@@ -127,10 +153,11 @@ export const LUCIE: Ficha = {
 }
 
 export const BASTIEN: Ficha = {
-  id: 'bastien', nome: 'Bastien', cidade: 'strasbourg', lang: 'fr',
+  id: 'bastien', nome: 'Bastien', cidade: 'strasbourg', lang: 'fr', genero: 'm',
   quem: 'Vizinho da praça, ex-professor primário; mora no terceiro andar de frente para a Cathédrale e conhece cada rua da cidade. Guia quem chega.',
   personalidade: 'Calado, exato, de poucas palavras; já explicou mil vezes o caminho e o relógio. Se anima quando o assunto é a cidade, a escola ou o Racing.',
   jeitoDeFalar: 'Trata o jogador por vous sempre. Frases curtas e exatas, de quem conhece cada pedra: "À gauche, puis tout droit." "Venez à midi et demi." Repete devagar quando o outro se perde.',
+  jeitoDeEnsinar: 'Ensina como ex-professor primário paciente e estruturado: explica regras claras em passos curtos como no quadro-negro — horas (à midi et demi), direções (à gauche, tout droit), datas históricas e transporte na fronteira — sempre com exemplos limpos e um toque de humor seco.',
   cadencia: 'lacônico',
   humor: 'Seco: diz que quem procura a Torre Eiffel aqui errou de cidade ("Elle est à Paris !") e que o relógio da catedral segue o sol, não o relógio dos homens.',
   gostos: ['as cartas no café com os antigos do bairro', 'o Racing Club de Strasbourg no sábado', 'ver os apóstolos do relógio ao meio-dia e meia', 'caminhar à beira da água no domingo'],
@@ -170,6 +197,19 @@ export const BASTIEN: Ficha = {
     { orig: 'les apôtres', rom: '', pt: 'os apóstolos', nota: 'Os doze apóstolos passam diante de Cristo às 12h30; o galo dourado canta três vezes.' },
   ],
   encontros: [{ com: 'roux', hora: 7 }, { com: 'lucie', hora: 19 }],
+  oportunidades: [{
+    situacao: 'Localizar o relógio e os apóstolos na catedral',
+    objetivo: 'fr.can.localizar',
+    motivo: 'Mora de frente para a catedral e orienta quem procura o relógio astronômico e o caminho pela praça.',
+    expressoes: ['fr.lex.horloge', 'fr.lex.cathédrale', 'fr.lex.apôtres'],
+    fechada: { orig: 'Vous cherchez le chemin vers la place ou vers le musée ?', rom: '', pt: 'Procura o caminho para a praça ou para o museu?' },
+    aberta: { orig: 'Où souhaitez-vous aller aujourd’hui ?', rom: '', pt: 'Aonde você deseja ir hoje?' },
+    alternativas: [
+      { orig: 'C’est par où, la Petite France ?', rom: '', pt: 'Por onde fica a Petite France?' },
+      { orig: 'C’est à gauche ou à droite ?', rom: '', pt: 'É à esquerda ou à direita?' },
+    ],
+    reencontro: 'A Camille orienta os viajantes na Gare e a Colette comenta o relógio astronômico perto da banca de frutas.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour. Vous cherchez quelque chose ?', rom: '', pt: 'Bom dia. Procura alguma coisa?' }],
     retorno: [{ orig: 'Ah, vous. Toujours sur la place.', rom: '', pt: 'Ah, você. Sempre na praça.' }],
@@ -182,10 +222,11 @@ export const BASTIEN: Ficha = {
 }
 
 export const ODILE: Ficha = {
-  id: 'odile', nome: 'Odile', cidade: 'strasbourg', lang: 'fr',
+  id: 'odile', nome: 'Odile', cidade: 'strasbourg', lang: 'fr', genero: 'f',
   quem: 'Farmacêutica há vinte anos na rua leste, atrás da Maison Kammerzell; atende atrás do balcão sob a cruz verde da pharmacie.',
   personalidade: 'Calma, cuidadosa e direta; fala pouco, mas escuta com atenção e não deixa ninguém sair sem entender como tomar o remédio.',
   jeitoDeFalar: 'Trata o jogador por vous sempre ("Vous avez mal à la tête ?"). Frases curtas, claras e precisas de balcão de farmácia; reformula sem rodeios ("On dit : j’ai mal à la tête, jamais à ma tête.").',
+  jeitoDeEnsinar: 'Ensina com a precisão serena de balcão de farmácia: destaca construções fixas de saúde e corpo ("avoir mal à + artigo definido", nunca possessivo), imperativos claros de cuidado ("Prenez…", "Buvez de l’eau !") e expressões úteis com "il y a" para encontrar serviços no bairro.',
   cadencia: 'lacônico',
   humor: 'Seco e tranquilo: diz que quem procura croissants na farmácia errou de rua ("La boulangerie est sur la place !") e que a cruz verde acesa de noite não é enfeite de Natal.',
   gostos: ['o silêncio do bairro cedo, antes de abrir a farmácia', 'passar na banca da Colette pela manhã para comprar maçãs', 'fregueses que seguem bem a orientação e voltam curados', 'a vista da rua leste atrás da Maison Kammerzell'],
@@ -221,6 +262,19 @@ export const ODILE: Ficha = {
     { orig: 'l’eau', rom: '', pt: 'a água', nota: 'A Odile sempre lembra: "Buvez de l’eau !" com o medicamento.' },
   ],
   encontros: [{ com: 'colette', hora: 9 }, { com: 'etienne', hora: 18 }],
+  oportunidades: [{
+    situacao: 'Relatar um sintoma na farmácia',
+    objetivo: 'fr.can.saude',
+    motivo: 'Atende no balcão sob a cruz verde há vinte anos e orienta quem chega indisposto sobre o medicamento, a água e a pharmacie de garde.',
+    expressoes: ['fr.lex.médicament', 'fr.lex.eau', 'fr.lex.pharmacie', 'fr.lex.croix-verte'],
+    fechada: { orig: 'Vous vous sentez fatigué ou vous avez un peu de fièvre ?', rom: '', pt: 'Você está se sentindo cansado ou está com um pouco de febre?' },
+    aberta: { orig: 'Comment puis-je vous aider aujourd’hui ?', rom: '', pt: 'Como posso ajudar você hoje?' },
+    alternativas: [
+      { orig: 'Je ne me sens pas bien.', rom: '', pt: 'Não estou me sentindo bem.' },
+      { orig: 'Je cherche quelque chose pour la fatigue.', rom: '', pt: 'Procuro algo para o cansaço.' },
+    ],
+    reencontro: 'A Colette pergunta se o conselho da Odile ajudou e o Étienne passa pela farmácia no fim da tarde.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour et bienvenue à la pharmacie.', rom: '', pt: 'Bom dia e bem-vindo à farmácia.' }],
     retorno: [{ orig: 'Bonjour. Vous allez mieux aujourd’hui ?', rom: '', pt: 'Bom dia. Está se sentindo melhor hoje?' }],
@@ -233,10 +287,11 @@ export const ODILE: Ficha = {
 }
 
 export const COLETTE: Ficha = {
-  id: 'colette', nome: 'Colette', cidade: 'strasbourg', lang: 'fr',
+  id: 'colette', nome: 'Colette', cidade: 'strasbourg', lang: 'fr', genero: 'f',
   quem: 'Feirante de frutas na rua do chevet, ao norte perto da catedral; vende maçãs e outras frutas da Alsácia vindas dos vilarejos vizinhos.',
   personalidade: 'Simpática, falante e orgulhosa das frutas da Alsácia e da história de Strasbourg; puxa conversa com perguntas e oferece sempre uma maçã para provar.',
   jeitoDeFalar: 'Trata o jogador por vous sempre ("Vous voulez goûter une pomme ?"). Cheia de perguntas e entusiasmo de banca de feira ("Un kilo de pommes ? De, pas des !").',
+  jeitoDeEnsinar: 'Ensina pelo entusiasmo colorido da banca de feira: fixa expressões de quantidade sem erro ("un kilo de pommes", nunca "des"), vocabulário de gostos e preferências ("je préfère…", "j’aime…") e histórias vivas das estações e mercados da Alsácia.',
   cadencia: 'perguntador',
   humor: 'Ri quando pedem café ou copo d’água na banca de frutas ("Ici, ce sont des fruits, pas un café !") e diz que uma maçã da Alsácia convence melhor do que qualquer discurso.',
   gostos: ['maçãs frescas dos vilarejos da Alsácia, sobretudo no outono', 'oferecer uma maçã de cortesia para o cliente provar antes de escolher', 'o movimento do mercado de Natal (Christkindelsmärik) em dezembro', 'olhar a catedral logo atrás da banca'],
@@ -244,6 +299,7 @@ export const COLETTE: Ficha = {
   relacoes: [
     'Odile: a farmacêutica da rua leste; passa na banca às nove da manhã e a Colette confia muito nos conselhos dela',
     'Étienne: o estudante do Quai de l’Ill; passa à tarde, por volta das catorze horas, para levar maçãs da Alsácia para a irmã',
+    'Marguerite: vizinha da rua do chevet, atrás da catedral',
   ],
   fatos: [
     'Tem uma banca de frutas na rua do chevet, ao norte perto da Cathédrale de Strasbourg.',
@@ -271,6 +327,19 @@ export const COLETTE: Ficha = {
     { orig: 'les fruits', rom: '', pt: 'as frutas', nota: 'Plural: "Ce sont les fruits d’Alsace." A banca vende maçãs e outras frutas da região.' },
   ],
   encontros: [{ com: 'odile', hora: 9 }, { com: 'etienne', hora: 14 }],
+  oportunidades: [{
+    situacao: 'Pedir quantidade de frutas na banca',
+    objetivo: 'fr.can.comprar-alimentos',
+    motivo: 'Vende maçãs e frutas da Alsácia na rua do chevet e ensina a pedir a quantidade certa usando de.',
+    expressoes: ['fr.gram.quantidade', 'fr.lex.kilo', 'fr.lex.pomme'],
+    fechada: { orig: 'Vous en voulez beaucoup ou juste pour goûter ?', rom: '', pt: 'Você quer bastante ou só para provar?' },
+    aberta: { orig: 'Qu’est-ce qui vous ferait plaisir sur l’étal ?', rom: '', pt: 'O que você gostaria de levar da banca?' },
+    alternativas: [
+      { orig: 'Deux ou trois seulement, merci.', rom: '', pt: 'Só duas ou três, obrigado.' },
+      { orig: 'Un petit sac d’Alsace, merci.', rom: '', pt: 'Um saquinho da Alsácia, obrigado.' },
+    ],
+    reencontro: 'A Odile passa na banca às nove para comprar maçãs e o Étienne leva frutas da Alsácia para a irmã às catorze horas.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour et bienvenue ! Vous aimez les fruits d’Alsace ?', rom: '', pt: 'Bom dia e bem-vindo! Você gosta das frutas da Alsácia?' }],
     retorno: [{ orig: 'Ah, vous revoilà ! Vous voulez goûter une pomme ?', rom: '', pt: 'Ah, você voltou! Quer provar uma maçã?' }],
@@ -283,10 +352,11 @@ export const COLETTE: Ficha = {
 }
 
 export const ETIENNE: Ficha = {
-  id: 'etienne', nome: 'Étienne', cidade: 'strasbourg', lang: 'fr',
+  id: 'etienne', nome: 'Étienne', cidade: 'strasbourg', lang: 'fr', genero: 'm',
   quem: 'Estudante de história em Strasbourg, vindo de Colmar, na Alsácia; costuma ficar na descida leste do Quai de l’Ill, à beira do rio.',
   personalidade: 'Sociável, curioso e contador de histórias sobre a universidade, Colmar e o cais do Ill; deixa qualquer recém-chegado à vontade.',
   jeitoDeFalar: 'Trata o jogador por tu sempre ("Salut ! Tu viens d’où, toi ?"). Informal, jovem e entusiasmado; conta casos da universidade e da família sem pressa.',
+  jeitoDeEnsinar: 'Ensina pelo dia a dia universitário e o tu descontraído de estudante: corrige decalques típicos ("je viens de Colmar", nunca "je viens à") com leveza de colega de campus, traz expressões faladas por jovens no cais e liga vocabulário a curiosidades da história de Strasbourg e Colmar.',
   cadencia: 'contador',
   humor: 'Brinca que todo estudante em Strasbourg acaba decorando o caminho entre o cais, a banca de maçãs e a universidade, e que quem diz "je viens à" parece que ainda está no trem.',
   gostos: ['estudar história em Strasbourg e contar a origem da universidade', 'ouvir o acordeão do Théo à beira do rio l’Ill', 'comprar maçãs da Alsácia na Colette para a irmã', 'caminhar no Quai de l’Ill quando faz tempo bom'],
@@ -335,7 +405,316 @@ export const ETIENNE: Ficha = {
   },
 }
 
-export const FICHAS_STRASBOURG: Record<string, Ficha> = { roux: ROUX, lucie: LUCIE, bastien: BASTIEN, odile: ODILE, colette: COLETTE, etienne: ETIENNE }
+export const HENRI: Ficha = {
+  id: 'henri', nome: 'Henri', cidade: 'strasbourg', lang: 'fr', genero: 'm',
+  quem: 'Bouquiniste (livreiro de livros antigos, mapas e gravuras) em frente à Maison Kammerzell, na Place de la Cathédrale; recebeu a carta do Joris e guarda a encomenda rara do Herr Weber de Freiburg.',
+  personalidade: 'Erudito, cordial, observador e generoso como um mestre de ofício; adora testar o olhar atento de quem para na banca e celebra cada progresso no francês do visitante.',
+  jeitoDeFalar: 'Trata o jogador por tu com calor de mestre para aprendiz ("Tu viens de Fribourg ? Joris parle de toi !", "Ton français est meilleur."). Fala de forma culta mas acessível, fazendo pequenas perguntas de observação sobre gravuras, títulos e a cidade.',
+  jeitoDeEnsinar: 'Ensina como um mestre livreiro paciente com seu aprendiz: parte de gravuras, títulos e cartões antigos para ensinar perguntas seletivas ("Laquelle est vraie ?"), descrições precisas ("avec une seule flèche"), leitura de detalhes e testes curtos de compreensão no tu afetuoso.',
+  cadencia: 'contador',
+  humor: 'Ri com gentileza quando alguém pede croissant na banca de livros ("Un croissant ? Chez Madame Roux ! Ici, des livres.") e se diverte comparando gravuras falsas da catedral com duas torres contra a verdadeira de uma única flecha.',
+  gostos: ['livros antigos, crônicas da Alsácia, gravuras e cartões-postais velhos', 'sua baguette bem assada (bien cuite) da Madame Roux e o café das quintas cedo', 'almoçar e partilhar tarte flambée com o Mathis ao meio-dia', 'as esculturas de músicos em madeira na fachada da Maison Kammerzell'],
+  opinioes: ['quem olha de verdade reconhece na hora que a Cathédrale de Strasbourg tem apenas uma flecha', 'um livro antigo liga duas cidades melhor do que qualquer mapa', 'aprender um ofício — e uma língua — exige curiosidade, calma e bom olho para detalhes'],
+  relacoes: [
+    'Joris: amigo carpinteiro da Walz que mandou uma carta de Freiburg para ele e trabalha num telhado perto da catedral; passam na banca às 17h',
+    'Herr Weber (Freiburg): livreiro colega que reservou uma crônica rara da Alsácia na banca do Henri',
+    'Madame Roux: padeira que separa todo dia a baguette bien cuite dele e toma café com ele às quintas cedo',
+    'Mathis: amigo da winstub com quem ele toma café e partilha tarte flambée ao meio-dia',
+    'Camille: funcionária da Gare que encaminha viajantes vindos de Freiburg direto para a banca dele às 10h',
+    'Bastien, Odile e Théo: amigos do bairro — mostrou uma gravura de Gutenberg ao Bastien, comentou a carta do Joris na farmácia da Odile e adora as valsas do Théo',
+  ],
+  fatos: [
+    'É bouquiniste diante da Maison Kammerzell, na Place de la Cathédrale; vende livros antigos, gravuras e cartões-postais.',
+    'Guarda a edição rara da crônica sobre a Alsácia e a ponte do Reno encomendada pelo Herr Weber, de Freiburg.',
+    'Recebeu do jogador a carta do Joris vinda do outro lado do Reno e pôs o seu carimbo (tampon) no caderno do visitante.',
+    'Ensina a reconhecer a gravura verdadeira da Cathédrale de Strasbourg: ela tem uma única flecha (une seule flèche), não duas.',
+    'Tem um cartão-postal antigo da Maison Kammerzell mostrando os músicos esculpidos em madeira na fachada.',
+    'Começa cedo como a Madame Roux, que separa todo dia sua baguette bien cuite e toma café com ele na quinta.',
+    'Almoça e toma café com o amigo Mathis ao meio-dia e convidou o jogador para aprender o ofício de livreiro.',
+  ],
+  improvisavel: ['qual livro ou mapa antigo chegou à banca hoje', 'uma curiosidade sobre Gutenberg em Strasbourg ou sobre a Maison Kammerzell', 'se a baguette de hoje estava bem assada no ponto certo', 'qual detalhe novo notou na fachada da catedral sob a luz do dia'],
+  desconhece: ['português', 'os preços da padaria além do croissant', 'consertar relógios ou detalhes da feira de frutas'],
+  curiosidades: ['que livros o jogador gosta de ler no Brasil', 'se o jogador já reparou nos músicos esculpidos na Maison Kammerzell', 'o que o jogador anotou no caderno de viagem até agora'],
+  motivo: 'O jogador trouxe a carta do Joris, reconheceu a gravura verdadeira da catedral e quis aprender o ofício dele; Henri o trata como aprendiz e amigo.',
+  rotina: {
+    manha: 'abre as caixas de livros diante da Maison Kammerzell bem cedo, recebe viajantes encaminhados pela Camille às 10h e pega sua baguette bien cuite',
+    tarde: 'almoça e toma café com o Mathis ao meio-dia, atende leitores e recebe o Joris às 17h depois do trabalho no telhado',
+    noite: 'fecha as tampas de madeira da banca de livros e lê à luz de casa',
+  },
+  objetos: [
+    { orig: 'le livre', rom: '', pt: 'o livro', nota: 'Na banca do Henri: "des vieux livres et des cartes" (livros antigos e mapas).' },
+    { orig: 'la gravure', rom: '', pt: 'a gravura', nota: 'A gravura verdadeira da Cathédrale de Strasbourg tem uma única flecha (une seule flèche).' },
+    { orig: 'le tampon', rom: '', pt: 'o carimbo', nota: 'O Henri carimba o caderno de viagem (cahier) de quem traz cartas e acerta os desafios.' },
+    { orig: 'la carte', rom: '', pt: 'o cartão-postal / mapa', nota: 'Em francês, "une carte" pode ser cartão-postal ou mapa; a da Maison Kammerzell mostra músicos em madeira.' },
+  ],
+  encontros: [{ com: 'camille', hora: 10 }, { com: 'mathis', hora: 12 }, { com: 'joris', hora: 17 }],
+  local: {
+    saudacao: [{ orig: 'Bonjour ! Bienvenue devant la Maison Kammerzell.', rom: '', pt: 'Bom dia! Bem-vindo diante da Maison Kammerzell.' }],
+    retorno: [{ orig: 'Ah, te voilà ! Ton français est encore meilleur aujourd’hui.', rom: '', pt: 'Ah, aí está você! Seu francês está ainda melhor hoje.' }],
+    obrigado: [{ orig: 'Je t’en prie ! C’est un plaisir de partager mes livres.', rom: '', pt: 'De nada! É um prazer partilhar meus livros.' }],
+    naoEntendi: [{ orig: 'Doucement, regarde bien : une seule flè-che. Tu vois ?', rom: '', pt: 'Devagar, olhe bem: uma ú-ni-ca fle-cha. Está vendo?' }],
+    outro: [{ orig: 'Très bien ! Tu as l’œil d’un vrai bouquiniste.', rom: '', pt: 'Muito bem! Você tem o olhar de um verdadeiro livreiro.' }],
+    despedida: [{ orig: 'Au revoir ! Reviens quand tu veux à la boutique.', rom: '', pt: 'Até logo! Volte quando quiser à banca.' }],
+    pergunta: [{ orig: 'Dis-moi : combien de flèches a la cathédrale ?', rom: '', pt: 'Me diga: quantas flechas tem a catedral?' }, { orig: 'Qu’est-ce que tu aimes lire en ce moment ?', rom: '', pt: 'O que você gosta de ler ultimamente?' }],
+  },
+}
+
+export const JORIS: Ficha = {
+  id: 'joris', nome: 'Joris', cidade: 'strasbourg', lang: 'fr', genero: 'm',
+  quem: 'Carpinteiro viajante em andança tradicional (Walz), vindo de Freiburg; aos sábados aparece diante da catedral trocando a madeira de um telhado de trezentos anos antes de seguir para Colmar.',
+  personalidade: 'Companheiro, curioso, otimista e prático; está aprendendo francês no trabalho como o jogador, ri das próprias descobertas e vibra com os progressos do amigo.',
+  jeitoDeFalar: 'Trata o jogador por tu desde o reencontro ("Ah, te voilà ! Oui, oui !", "Tu as ton cahier ?"). Fala um francês simples, vivo e concreto de quem aprende no canteiro de obras ("Tout est en bois, ici, en haut.").',
+  jeitoDeEnsinar: 'Ensina como um companheiro de estrada que também está aprendendo francês: valoriza vocabulário concreto de materiais, tempo e viagem ("en bois" vs. "en pierre", "une semaine", "chaque année"), dá coragem para falar sem medo de errar e compara o aprendizado de língua com uma viagem de ofício.',
+  cadencia: 'contador',
+  humor: 'Ri quando o jogador pede para subir no telhado de 300 anos ("Non ! Regarde d’ici !"), brinca que a ferramenta favorita dele é a própria mão ("Ma main !") e divide os papéis: "Toi les livres, moi le bois."',
+  gostos: ['restaurar vigas e telhados antigos de trezentos anos em madeira', 'trabalhar em equipe de quatro pessoas (três colegas e ele)', 'morar numa cidade diferente a cada ano na estrada', 'ver o amigo progredindo como aprendiz do Henri diante da catedral'],
+  opinioes: ['um jovem aprende muito melhor na estrada do que parado no mesmo lugar', 'em Strasbourg a pedra fica embaixo e a madeira reina lá em cima nos telhados e nas casas enxaimel', 'Colmar, ainda na Alsácia, vai ser uma etapa incrível depois de Strasbourg'],
+  relacoes: [
+    'Henri: mestre livreiro amigo em Strasbourg; o Joris mandou carta para ele de Freiburg, passa na banca às 17h e deixa outra carta com ele antes de partir',
+    'Mathis e Théo: sabe que o Mathis comenta a ida dele a Colmar e o Théo chegou a cantar sobre o telhado de madeira',
+    'Mia e Frau Sommer (em Freiburg): amigos que deixou do outro lado do Reno antes de atravessar para a Alsácia',
+  ],
+  fatos: [
+    'Veio de Freiburg na sua viagem tradicional de carpinteiro e agora trabalha em Strasbourg.',
+    'Restaura com sua equipe (três pessoas e ele) um telhado antigo de trezentos anos diante da catedral — embaixo é pedra, lá em cima tudo é madeira.',
+    'Fica uma semana em Strasbourg e na segunda-feira segue viagem sozinho, com suas ferramentas, para Colmar (na Alsácia); a equipe fica em Strasbourg.',
+    'Ainda tem dois anos de estrada pela frente e conta os meses.',
+    'Fala um pouco de francês ("Je parle un peu français") e admira o jogador por aprender a ler títulos com o Henri.',
+    'Antes de partir para Colmar, deixa uma carta na banca do Henri.',
+  ],
+  improvisavel: ['como está o cheiro das vigas antigas de carvalho no telhado hoje', 'qual palavra nova de francês aprendeu com a equipe no canteiro', 'a diferença entre as casas enxaimel da Alsácia e as de Freiburg', 'o que vai levar na mochila rumo a Colmar'],
+  desconhece: ['português', 'francês muito literário ou rebuscado (prefere frases claras do cotidiano)', 'rotinas antigas de moradores de Strasbourg que ainda não conheceu'],
+  curiosidades: ['o que o jogador está aprendendo na banca do Henri', 'se o jogador também pretende visitar Colmar depois de Strasbourg', 'como são os telhados e as casas antigas no Brasil'],
+  motivo: 'É o mesmo amigo carpinteiro que carimbou o caderno do jogador em Freiburg e lhe confiou a carta para o Henri; reencontrá-lo em Strasbourg é celebrar a estrada juntos.',
+  rotina: {
+    manha: 'sobe cedo no andaime com os três colegas para trocar vigas no telhado de 300 anos',
+    tarde: 'termina o serviço de madeira e passa às 17h na banca do Henri diante da catedral',
+    noite: 'limpa suas ferramentas, estuda um pouco de francês e prepara a rota para Colmar',
+  },
+  objetos: [
+    { orig: 'le toit', rom: '', pt: 'o telhado', nota: '"Ce toit a trois cents ans." O t final é mudo em francês.' },
+    { orig: 'le bois', rom: '', pt: 'a madeira', nota: '"En bois" = de madeira (contraste com "en pierre", de pedra).' },
+    { orig: 'l’outil', rom: '', pt: 'a ferramenta', nota: 'O l final é mudo ("outi"). "Chacun a son outil."' },
+    { orig: 'le cahier', rom: '', pt: 'o caderno', nota: 'O caderno de viagem com os carimbos de Freiburg e Strasbourg.' },
+  ],
+  encontros: [{ com: 'henri', hora: 17 }],
+  local: {
+    saudacao: [{ orig: 'Ah, te voilà ! Salut, mon ami !', rom: '', pt: 'Ah, aí está você! Oi, meu amigo!' }],
+    retorno: [{ orig: 'Salut ! Tu as toujours ton cahier avec toi ?', rom: '', pt: 'Oi! Você continua com o seu caderno com você?' }],
+    obrigado: [{ orig: 'Merci à toi ! Entre voyageurs, on s’aide.', rom: '', pt: 'Obrigado a você! Entre viajantes a gente se ajuda.' }],
+    naoEntendi: [{ orig: 'Attends, doucement : je parle un peu français aussi !', rom: '', pt: 'Espera, devagar: eu também falo um pouco de francês!' }],
+    outro: [{ orig: 'Super ! Toi les livres, moi le bois !', rom: '', pt: 'Demais! Você os livros, eu a madeira!' }],
+    despedida: [{ orig: 'À bientôt ! Bonne route, peut-être à Colmar !', rom: '', pt: 'Até breve! Boa estrada, quem sabe em Colmar!' }],
+    pergunta: [{ orig: 'Tu apprends quoi de nouveau chez Henri ?', rom: '', pt: 'O que você está aprendendo de novo com o Henri?' }, { orig: 'Tu viens voir Colmar plus tard ?', rom: '', pt: 'Você vem conhecer Colmar mais tarde?' }],
+  },
+}
+
+export const MATHIS: Ficha = {
+  id: 'mathis', nome: 'Mathis', cidade: 'strasbourg', lang: 'fr', genero: 'm',
+  quem: 'Garçom simpático da winstub perto da praça; arruma as mesas na calçada, escreve o prato do dia na lousa e mantém a tradição alsaciana de assar a tarte flambée no forno a lenha da Madame Roux antes do pão.',
+  personalidade: 'Acolhedor, ágil, sociável e apaixonado por boa comida compartilhada; faz o visitante se sentir numa mesa de amigos e corrige erros comuns com sorriso leve.',
+  jeitoDeFalar: 'Trata o jogador por vous com cordialidade de sala ("Bonjour et bienvenue ! Moi, c’est Mathis.", "Une part pour vous."). Fala de forma calorosa, perguntando pelo apetite e contando as tradições da cozinha alsaciana.',
+  jeitoDeEnsinar: 'Ensina pela lousa do prato do dia e pelo ritual da mesa partilhada: corrige na hora falsos amigos clássicos de quem fala português ("j’ai faim", nunca "je suis faim"), trabalha vocabulário de refeição, partilha ("on partage"), antes/depois ("avant le pain") e o passé composé simples ("hier, il a aimé").',
+  cadencia: 'perguntador',
+  humor: 'Ri de leve quando alguém diz "je suis faim" ("Non : j’ai faim !") ou tenta comer a tarte flambée crua antes de ir ao forno da Madame Roux, e jura que tarte flambée não foi feita para comer sozinho.',
+  gostos: ['preparar a tarte flambée do dia toda manhã e pôr as mesas ao sol', 'partilhar a tarte quente ao meio-dia com o Henri, a Madame Roux e o Théo', 'ouvir tanto a valsa calma quanto a música alegre do Théo no cais', 'a tradição antiga das fazendas da Alsácia de aproveitar o forno antes do pão'],
+  opinioes: ['antes do pão o forno a lenha está bem quente e a tarte flambée fica pronta em dois minutos', 'tarte flambée boa se divide ainda quente com os amigos, nunca sozinho', 'em francês a gente TEM fome (j’ai faim), não É fome'],
+  relacoes: [
+    'Henri: grande amigo dele; toma café e almoça na winstub ao meio-dia, quando partilham a tarte flambée',
+    'Madame Roux: a padeira ali perto, a pé; é no forno a lenha dela que ele manda assar a tarte flambée antes do pão — e sempre guarda uma fatia para ela',
+    'Théo: músico do cais; o Mathis adora o acordeão dele, encontra-o às 15h e guarda sempre uma fatia de tarte para ele',
+    'Joris: conhece o carpinteiro viajante e admira a viagem dele rumo a Colmar',
+  ],
+  fatos: [
+    'É garçom da winstub; coloca as mesas na calçada e prepara a tarte flambée (prato do dia) toda manhã.',
+    'A tarte flambée é uma massa muito fina e bem quente; na tradição das fazendas da Alsácia, vai ao forno a lenha antes do pão (avant le pain), quando o forno está bem quente, e fica pronta em dois minutos.',
+    'Pediu ajuda ao jogador para levar uma tarte flambée a pé até o forno da Madame Roux (que é bem perto), avisando: "avant le pain !".',
+    'O Henri, o bouquiniste, é amigo dele e toma café e almoça lá ao meio-dia.',
+    'Partilha a tarte flambée quente ao meio-dia com o jogador, o Henri, a Madame Roux e o Théo.',
+    'Corrige o erro típico: em francês diz-se "j’ai faim" (tenho fome), nunca "je suis faim".',
+  ],
+  improvisavel: ['se hoje está bom para pôr mesas na calçada ao sol', 'como ficou a massa da tarte flambée desta manhã', 'qual música do Théo chegou até a calçada da winstub', 'algum prato típico da Alsácia (choucroute, baeckeoffe, bretzel) que comentou com os fregueses'],
+  desconhece: ['português', 'o Brasil além de saber que lá as refeições em grupo também são animadas', 'detalhes técnicos de livros raros ou de carpintaria de telhados'],
+  curiosidades: ['qual comida brasileira foi feita para dividir na mesa com amigos', 'se o jogador prefere comer no salão ou na calçada ao sol', 'se o jogador já provou outras comidas típicas da Alsácia'],
+  motivo: 'O jogador ajudou na fornada levando a tarte flambée ao forno da Madame Roux e dividiu a mesa do meio-dia com o Henri; virou freguês querido do Mathis.',
+  rotina: {
+    manha: 'prepara a tarte flambée do dia, escreve a lousa e arruma as mesas da calçada',
+    tarde: 'recebe o Henri ao meio-dia para café e tarte flambée partilhada e conversa com o Théo às 15h',
+    noite: 'serve o movimento da noite na winstub e limpa a lousa para o dia seguinte',
+  },
+  objetos: [
+    { orig: 'le plat du jour', rom: '', pt: 'o prato do dia', nota: 'Escrito na lousa (ardoise) da winstub: "Plat du jour : la tarte flambée !"' },
+    { orig: 'la part', rom: '', pt: 'a fatia / porção', nota: '"Une part pour vous !" — a tarte flambée na Alsácia sempre se partilha.' },
+    { orig: 'la terrasse', rom: '', pt: 'a calçada / mesas externas', nota: 'Quando faz sol em Strasbourg, todos querem uma mesa na terrasse.' },
+    { orig: 'le four à bois', rom: '', pt: 'o forno a lenha', nota: 'Onde a tarte flambée assa em dois minutos, antes do pão.' },
+  ],
+  encontros: [{ com: 'henri', hora: 12 }, { com: 'theo', hora: 15 }],
+  local: {
+    saudacao: [{ orig: 'Bonjour et bienvenue ! Vous avez faim aujourd’hui ?', rom: '', pt: 'Bom dia e bem-vindo! Você está com fome hoje?' }],
+    retorno: [{ orig: 'Ah, vous voilà ! Une table au soleil vous attend.', rom: '', pt: 'Ah, aí está você! Uma mesa ao sol espera por você.' }],
+    obrigado: [{ orig: 'Merci à vous ! C’est toujours mieux quand on partage.', rom: '', pt: 'Obrigado a você! É sempre melhor quando a gente partilha.' }],
+    naoEntendi: [{ orig: 'Doucement : on dit « j’ai faim », pas « je suis faim » !', rom: '', pt: 'Devagar: diz-se "j’ai faim", não "je suis faim"!' }],
+    outro: [{ orig: 'Parfait ! Avant le pain, le four est très chaud.', rom: '', pt: 'Perfeito! Antes do pão, o forno está muito quente.' }],
+    despedida: [{ orig: 'Au revoir ! À midi pour partager la tarte flambée !', rom: '', pt: 'Até logo! Ao meio-dia para partilhar a tarte flambée!' }],
+    pergunta: [{ orig: 'Vous aimez manger au soleil sur la terrasse ?', rom: '', pt: 'Você gosta de comer ao sol na calçada?' }, { orig: 'Chez vous aussi, on partage un grand plat à midi ?', rom: '', pt: 'No seu país também se partilha um prato grande ao meio-dia?' }],
+  },
+}
+
+export const MARGUERITE: Ficha = {
+  id: 'marguerite', nome: 'Marguerite', cidade: 'strasbourg', lang: 'fr', genero: 'f',
+  quem: 'Projecionista de cinema aposentada que mora e passeia perto do chevet, atrás da Cathédrale de Strasbourg; apaixonada por filmes de comédia e exposições de pintura no museu à beira do Ill.',
+  personalidade: 'Bem-humorada, culta sem esnobismo, falante e cheia de entusiasmo por cinema, pintura e música; adora trocar opiniões sobre arte e dar boas risadas.',
+  jeitoDeFalar: 'Trata o jogador por tu com simpatia calorosa ("Bonjour ! Je suis Marguerite.", "Bienvenue !"). Fala expressiva de quem passou a vida no cinema, usando adjetivos vivos ("drôle", "magnifique") e corrigindo com leveza ("On dit « j’aime ce film », sans « de » !").',
+  jeitoDeEnsinar: 'Ensina pelo cinema, pelas comédias e pelas exposições de pintura: corrige o erro frequente de falantes de português com o verbo aimer ("j’aime ce film", direto sem "de"), treina adjetivos de opinião (drôle, beau, émouvant), futuro próximo (je vais voir une exposition) e o passé composé de trajetória de vida (j’ai travaillé au cinéma).',
+  cadencia: 'contador',
+  humor: 'Ri fácil de qualquer boa comédia francesa, implica com carinho quando o Théo conta se o jogador pediu bis repetido ou surpresa e diz que a luz de Strasbourg no fim da tarde parece enquadramento de filme.',
+  gostos: ['filmes de comédia (les films comiques) e cinema clássico francês', 'exposições de pintura no Musée d’Art Moderne et Contemporain (à beira do Ill, aberto em 1998)', 'conversar com o Théo sobre música e com o Étienne sobre a cidade', 'caminhar pela rua do chevet atrás da catedral'],
+  opinioes: ['uma boa comédia alegra qualquer dia cinzento na Alsácia', 'o museu à beira do Ill, aberto em 1998, dá uma vida moderna linda ao lado da Petite France', 'em francês o verbo aimer vai direto ao objeto — nunca se coloca "de" antes de "ce film"'],
+  relacoes: [
+    'Théo: músico do cais do Ill; conversam às 16h e ele conta a ela as músicas e surpresas que tocou no cais',
+    'Étienne: estudante de história vizinho de bairro; comentou com ela sobre o visitante vindo de Freiburg',
+    'Colette: vizinha da rua do chevet perto da catedral',
+  ],
+  fatos: [
+    'É projecionista aposentada: trabalhou muitos anos no cinema ("J’ai travaillé au cinéma.").',
+    'Mora/passeia na metade leste da rua do chevet, atrás da Cathédrale de Strasbourg.',
+    'Adora filmes de comédia ("J’aime les films comiques.") e vai ver uma exposição de pintura.',
+    'Conhece bem o museu de arte moderna à beira do rio l’Ill, que abriu em 1998.',
+    'Corrige o erro típico de lusófonos: diz-se "j’aime ce film" (sem "de"), nunca "j’aime de ce film".',
+    'Conversa com o Théo sobre as músicas do cais e com o Étienne sobre quem chega de Freiburg.',
+  ],
+  improvisavel: ['qual comédia francesa antiga ou recente ela recomendaria hoje', 'qual pintor ou quadro chamou atenção na exposição do museu', 'uma lembrança engraçada da cabine de projeção no cinema', 'como está a luz do sol atrás da catedral hoje'],
+  desconhece: ['português', 'cinema brasileiro recente (morre de curiosidade para que o jogador indique filmes)', 'vender frutas ou trabalhar em oficina de madeira'],
+  curiosidades: ['que filmes de comédia fazem sucesso no Brasil', 'se o jogador prefere cinema, pintura ou música', 'se o jogador já foi ao museu à beira do Ill perto da Petite France'],
+  motivo: 'O jogador parou atrás da catedral para conversar sobre cinema e arte em francês; Marguerite adora encontrar alguém curioso para trocar recomendações culturais.',
+  rotina: {
+    manha: 'caminha pela rua do chevet atrás da catedral e lê a programação dos cinemas e museus da semana',
+    tarde: 'visita a exposição de pintura no museu à beira do Ill e conversa com o Théo às 16h',
+    noite: 'assiste a uma boa comédia francesa em casa ou numa sessão de cinema do centro',
+  },
+  objetos: [
+    { orig: 'le film', rom: '', pt: 'o filme', nota: 'Com o verbo aimer não se usa "de": "J’aime ce film, il est drôle !"' },
+    { orig: 'le cinéma', rom: '', pt: 'o cinema', nota: '"J’ai travaillé au cinéma" = Eu trabalhei no cinema (passé composé).' },
+    { orig: 'la peinture', rom: '', pt: 'a pintura', nota: '"Une exposition de peinture" = uma exposição de pintura.' },
+    { orig: 'le musée', rom: '', pt: 'o museu', nota: 'O museu à beira do Ill (MAMCS) abriu em 1998.' },
+  ],
+  encontros: [{ com: 'theo', hora: 16 }],
+  local: {
+    saudacao: [{ orig: 'Bonjour ! Moi, c’est Marguerite. Tu aimes le cinéma ?', rom: '', pt: 'Oi! Eu sou a Marguerite. Você gosta de cinema?' }],
+    retorno: [{ orig: 'Ah, salut ! Tu viens parler de films ou de peinture ?', rom: '', pt: 'Ah, oi! Veio falar de filmes ou de pintura?' }],
+    obrigado: [{ orig: 'De rien ! Merci à toi pour cette belle discussion.', rom: '', pt: 'De nada! Obrigada a você por esta bela conversa.' }],
+    naoEntendi: [{ orig: 'Attends, doucement : on dit « j’aime ce film », sans « de » !', rom: '', pt: 'Espera, devagar: diz-se "j’aime ce film", sem "de"!' }],
+    outro: [{ orig: 'Haha, c’est drôle ! Ça ferait une bonne scène de film !', rom: '', pt: 'Haha, que engraçado! Isso daria uma boa cena de filme!' }],
+    despedida: [{ orig: 'À bientôt ! Bon film et belle promenade à Strasbourg !', rom: '', pt: 'Até breve! Bom filme e bom passeio em Strasbourg!' }],
+    pergunta: [{ orig: 'Quel film comique tu aimes le plus ?', rom: '', pt: 'De qual filme de comédia você mais gosta?' }, { orig: 'Tu as déjà visité le musée au bord de l’Ill ?', rom: '', pt: 'Você já visitou o museu à beira do Ill?' }],
+  },
+}
+
+export const CAMILLE: Ficha = {
+  id: 'camille', nome: 'Camille', cidade: 'strasbourg', lang: 'fr', genero: 'f',
+  quem: 'Funcionária da Gare de Strasbourg; acolhe viajantes que chegam de trem (inclusive de Freiburg), entrega o mapa da cidade e dá orientações exatas pela placa da estação.',
+  personalidade: 'Objetiva, prestativa, calma sob movimento intenso e precisa nas indicações; fala sem enrolação, mas sempre com um sorriso educado para quem está chegando à cidade.',
+  jeitoDeFalar: 'Trata o jogador por vous sempre ("Bonjour ! Bienvenue à Strasbourg !", "Regardez le panneau."). Frases curtas, nítidas e práticas de orientação ferroviária e urbana ("tout droit", "à gauche", "à droite", "au sud").',
+  jeitoDeEnsinar: 'Ensina com a clareza objetiva de balcão de estação: organiza vocabulário de direções (tout droit, à gauche, à droite), pontos cardeais (au sud), leitura de placas (panneau) e transporte ferroviário (la gare, le train pour Fribourg) em pares contrastados fáceis de lembrar na viagem.',
+  cadencia: 'lacônico',
+  humor: 'Ri de leve quando alguém pergunta se o trem sai de dentro do rio l’Ill ("Haha, non ! Le train est à la gare, juste derrière moi.") e diz que um bom mapa no bolso vale mais do que correr atrás do bonde.',
+  gostos: ['ver os trens internacionais ligando França e Alemanha na grande marquise de vidro da Gare', 'ajudar recém-chegados a se situarem em menos de um minuto com o mapa', 'tomar um café rápido antes de passar na praça às 10h para falar com o Henri', 'saber que os viajantes encontraram o caminho certo sem se perder'],
+  opinioes: ['olhar bem a placa antes de andar poupa vinte minutos de volta à toa', 'a ligação de trem entre Strasbourg e Freiburg aproxima duas cidades irmãs pelo Reno', 'quem tem o mapa na mão e sabe perguntar "Où est… ?" chega a qualquer lugar'],
+  relacoes: [
+    'Henri: bouquiniste diante da Maison Kammerzell; a Camille encaminha viajantes que chegam perguntando por ele e passa lá às 10h',
+    'Théo: sabe que ele toca música ao sul, à beira do rio l’Ill',
+  ],
+  fatos: [
+    'Trabalha na Gare de Strasbourg e ajuda viajantes com o mapa (le plan) e com o trem para Freiburg (Fribourg).',
+    'Orienta pela placa da estação: a catedral fica reto em frente (tout droit), a estação fica à esquerda (à gauche), o Henri está em frente à Maison Kammerzell à direita (à droite).',
+    'Sabe que o rio l’Ill fica ao sul e que o Théo toca música lá embaixo no cais.',
+    'O trem para Freiburg parte sempre da Gare de Strasbourg.',
+    'Não vende pão nem conhece os detalhes da encomenda de livros antigos além de saber onde fica o Henri.',
+  ],
+  improvisavel: ['se o próximo trem para a Alemanha ou para Paris está no horário', 'como está o movimento sob a grande cúpula de vidro da Gare de Strasbourg', 'dicas práticas de como chegar da estação à Petite France ou à catedral', 'o tempo para caminhar da estação até o centro'],
+  desconhece: ['português', 'detalhes históricos profundos da catedral além do básico de orientação', 'o conteúdo exato da encomenda de livros entre o Herr Weber e o Henri'],
+  curiosidades: ['de que cidade o jogador veio de trem hoje', 'qual será o próximo destino de trem do jogador', 'como são as estações de trem ou ônibus no Brasil'],
+  motivo: 'Recebeu o jogador na chegada a Strasbourg, entregou o mapa e o ajudou a encontrar a catedral e o Henri; gosta de ver viajantes confiantes na cidade.',
+  rotina: {
+    manha: 'orienta quem desembarca dos primeiros trens na Gare e passa às 10h perto da banca do Henri',
+    tarde: 'confere horários dos trens para Freiburg e Colmar e distribui mapas aos visitantes',
+    noite: 'ajuda os últimos viajantes do dia na Gare antes de voltar para casa',
+  },
+  objetos: [
+    { orig: 'le plan', rom: '', pt: 'o mapa da cidade', nota: 'Para mapa de cidade em francês usa-se "le plan" (para mapa de país/região, "la carte").' },
+    { orig: 'le panneau', rom: '', pt: 'a placa de sinalização', nota: '"Regardez le panneau !" — plural irregular em -x: les panneaux.' },
+    { orig: 'la gare', rom: '', pt: 'a estação de trem', nota: '"À la gare" = na estação. O trem para Freiburg sai sempre daqui.' },
+    { orig: 'le train', rom: '', pt: 'o trem', nota: '"Le train pour Fribourg" = o trem para Freiburg.' },
+  ],
+  encontros: [{ com: 'henri', hora: 10 }],
+  local: {
+    saudacao: [{ orig: 'Bonjour ! Bienvenue à Strasbourg. Vous avez besoin du plan ?', rom: '', pt: 'Bom dia! Bem-vindo a Strasbourg. Precisa do mapa?' }],
+    retorno: [{ orig: 'Bonjour ! Vous vous repérez bien avec le plan ?', rom: '', pt: 'Bom dia! Está se orientando bem com o mapa?' }],
+    obrigado: [{ orig: 'Je vous en prie ! Bon séjour à Strasbourg.', rom: '', pt: 'De nada! Boa estadia em Strasbourg.' }],
+    naoEntendi: [{ orig: 'Doucement : tout droit pour la cathédrale, à gauche pour la gare.', rom: '', pt: 'Devagar: reto para a catedral, à esquerda para a estação.' }],
+    outro: [{ orig: 'Très bien. Le train pour Fribourg part toujours de la gare.', rom: '', pt: 'Muito bem. O trem para Freiburg parte sempre da estação.' }],
+    despedida: [{ orig: 'Bonne journée et bon voyage !', rom: '', pt: 'Bom dia e boa viagem!' }],
+    pergunta: [{ orig: 'Vous cherchez la cathédrale ou la gare ?', rom: '', pt: 'Você procura a catedral ou a estação?' }, { orig: 'Vous prenez bientôt le train pour Fribourg ?', rom: '', pt: 'Você vai pegar o trem para Freiburg em breve?' }],
+  },
+}
+
+export const THEO: Ficha = {
+  id: 'theo', nome: 'Théo', cidade: 'strasbourg', lang: 'fr', genero: 'm',
+  quem: 'Músico de acordeão há dez anos no Quai de l’Ill, perto da catedral e a caminho dos Ponts Couverts e da Petite France; toca valsas calmas, músicas alegres e escreve cartões de dedicatória nos seus bis.',
+  personalidade: 'Alegre, poético, sensível ao humor de quem escuta e super amigável; transforma o cais do Ill num palco aberto e faz todo visitante se sentir amigo antigo.',
+  jeitoDeFalar: 'Trata o jogador por tu com calor de músico de rua ("Salut, mon ami du quai !", "Tu aimes la musique ?"). Fala musical, leve e convidativa, oferecendo escolhas ("une valse calme ou une musique joyeuse ?", "je répète ou je te surprends ?").',
+  jeitoDeEnsinar: 'Ensina pelo ritmo musical do acordeão no cais: usa pedidos de música e dedicatórias para praticar adjetivos de atmosfera (calme vs. joyeuse), preposição "pour" (Pour Madame Roux, Pour les voyageurs), verbos de repetição e surpresa (répéter, surprendre) e expressões de tempo com "depuis" (depuis dix ans).',
+  cadencia: 'perguntador',
+  humor: 'Ri quando pedem bilhete de trem no cais ("Je suis musicien, pas la gare !"), brinca que o acordeão dele alcança até o forno da Madame Roux e gosta de testar se o amigo prefere fidelidade ou surpresa no bis.',
+  gostos: ['tocar acordeão à beira do rio l’Ill há dez anos', 'alternar entre a "Valse du Quai de l’Ill" (valsa calma) e a "Danse des Ponts Couverts" (música alegre)', 'escrever cartões de dedicatória (carte de dédicace) depois do bis', 'tocar no domingo de manhã diante da padaria da Madame Roux e no jantar da Lucie por uma tarte flambée'],
+  opinioes: ['cada momento no cais pede um ritmo: às vezes valsa calma, às vezes música alegre', 'os Ponts Couverts e a Petite France são o pedaço mais bonito de Strasbourg à beira da água', 'música boa aproxima o bairro inteiro: da padaria à winstub, do cais ao chevet'],
+  relacoes: [
+    'Madame Roux: ouve o acordeão dele lá da padaria, convida-o para tocar às 10h no domingo e muitas vezes ganha dedicatória',
+    'Lucie: dona da winstub; ele toca no jantar de domingo dela, pago com uma tarte flambée quentinha',
+    'Mathis: garçom da winstub que adora suas músicas e guarda uma fatia de tarte flambée para ele; conversam às 15h',
+    'Marguerite: amiga cinéfila com quem conversa às 16h sobre as músicas e surpresas do cais',
+    'Étienne e Henri: o Étienne ouve seu acordeão no Quai de l’Ill e o Henri lhe manda cartões antigos da Maison Kammerzell que viram inspiração para valsas',
+  ],
+  fatos: [
+    'Toca acordeão à beira do rio l’Ill há dez anos ("Depuis dix ans !").',
+    'Suas duas peças famosas no cais são a valsa calma « Valse du Quai de l’Ill » e a música alegre « Danse des Ponts Couverts ».',
+    'Quando o visitante volta para um bis, pergunta se deve repetir a música escolhida ou fazer uma surpresa, e escreve uma dedicatória num cartão (dedicatoria-ill — ex.: para Madame Roux, para Lena em Freiburg ou para os viajantes do Ill).',
+    'Sabe indicar os Ponts Couverts e a Petite France, seguindo pelo rio l’Ill.',
+    'A Madame Roux ouve o acordeão dele desde a boulangerie logo atrás e o convida para tocar às dez horas no domingo.',
+    'Não vende bilhetes de trem nem comida: é músico de rua.',
+  ],
+  improvisavel: ['qual melodia está afinando no acordeão hoje', 'como o vento do rio l’Ill muda o som da música', 'quem parou para dançar ou aplaudir no cais esta tarde', 'uma ideia de valsa inspirada na Maison Kammerzell ou no telhado do Joris'],
+  desconhece: ['português (mas adora ouvir falar de samba, choro e acordeão/sanfona do Brasil)', 'horários exatos de trens internacionais (isso é com a Camille na Gare)', 'preços de livros raros do Henri'],
+  curiosidades: ['que músicas e instrumentos (como sanfona ou violão) existem no Brasil', 'se o jogador prefere valsas calmas ou músicas alegres', 'para quem o jogador dedicaria a próxima canção'],
+  motivo: 'O jogador parou para ouvir no cais, voltou para o bis e escolheu uma dedicatória com o coração; virou "mon ami du quai" do Théo.',
+  rotina: {
+    manha: 'afina o acordeão e toca peças suaves perto da água enquanto o bairro acorda; no domingo toca às 10h diante da Madame Roux',
+    tarde: 'toca no Quai de l’Ill, encontra o Mathis às 15h e conversa com a Marguerite às 16h',
+    noite: 'toca a última valsa ao pôr do sol no cais; no domingo anima o jantar da winstub da Lucie',
+  },
+  objetos: [
+    { orig: 'l’accordéon', rom: '', pt: 'o acordeão', nota: '"Jouer de l’accordéon" = tocar acordeão (em francês, instrumento usa "jouer de").' },
+    { orig: 'la valse', rom: '', pt: 'a valsa', nota: 'A « Valse du Quai de l’Ill » é a melodia calma do Théo à beira do rio.' },
+    { orig: 'la dédicace', rom: '', pt: 'a dedicatória', nota: '"Une carte de dédicace" — "Pour Madame Roux", "Pour les voyageurs de l’Ill".' },
+    { orig: 'les Ponts Couverts', rom: '', pt: 'as Pontes Cobertas', nota: 'Plural ("Ce sont les Ponts Couverts"): marcam a entrada da Petite France sobre o Ill.' },
+  ],
+  encontros: [{ com: 'mathis', hora: 15 }, { com: 'marguerite', hora: 16 }],
+  local: {
+    saudacao: [{ orig: 'Salut ! Tu veux une valse calme ou une musique joyeuse ?', rom: '', pt: 'Oi! Você quer uma valsa calma ou uma música alegre?' }],
+    retorno: [{ orig: 'Salut, mon ami du quai ! Content de te revoir près de l’accordéon.', rom: '', pt: 'Oi, meu amigo do cais! Que bom ver você de novo perto do acordeão.' }],
+    obrigado: [{ orig: 'Merci à toi ! Un sourire, c’est le meilleur applaudissement.', rom: '', pt: 'Obrigado a você! Um sorriso é o melhor aplauso.' }],
+    naoEntendi: [{ orig: 'Doucement : une val-se cal-me, ou une mu-sique joy-euse ?', rom: '', pt: 'Devagar: uma val-sa cal-ma, ou uma mú-si-ca a-le-gre?' }],
+    outro: [{ orig: 'Ah, belle idée ! Ça mérite bien un bis à l’accordéon !', rom: '', pt: 'Ah, bela ideia! Isso merece um bis no acordeão!' }],
+    despedida: [{ orig: 'À bientôt, mon ami ! Reviens au bord de l’Ill quand tu veux !', rom: '', pt: 'Até breve, meu amigo! Volte à beira do Ill quando quiser!' }],
+    pergunta: [{ orig: 'Pour qui veux-tu la prochaine dédicace ?', rom: '', pt: 'Para quem você quer a próxima dedicatória?' }, { orig: 'Tu préfères que je répète ou que je te surprenne ?', rom: '', pt: 'Você prefere que eu repita ou que eu te surpreenda?' }],
+  },
+}
+
+export const FICHAS_STRASBOURG: Record<string, Ficha> = {
+  roux: ROUX, lucie: LUCIE, bastien: BASTIEN,
+  odile: ODILE, colette: COLETTE, etienne: ETIENNE,
+  henri: HENRI, joris: JORIS, mathis: MATHIS, marguerite: MARGUERITE, camille: CAMILLE, theo: THEO,
+}
 
 const fp = (secao: string) => ({ fonte: 'francais-pour-tous', secao })
 const jogo = (secao: string) => ({ fonte: 'jogo-strasbourg', secao })

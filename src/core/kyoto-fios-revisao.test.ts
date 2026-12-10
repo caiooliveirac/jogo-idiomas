@@ -348,7 +348,8 @@ describe('revisão #533: integridade de Kyoto', () => {
   it('18 moradores; só os 6 dos fios ganharam 1 capítulo; os 6 da conversa livre (com ficha) sem capítulos', () => {
     expect(kyoto.npcs.length).toBe(18)
     expect(new Set(kyoto.npcs.map(n => n.id)).size).toBe(18)
-    expect(Object.keys(FICHAS.kyoto ?? {}).sort()).toEqual([...LIVRES].sort())
+    expect(Object.keys(FICHAS.kyoto ?? {})).toHaveLength(18)
+    expect(Object.values(FICHAS.kyoto ?? {}).filter(f => !f.cenaPrimeiro).map(f => f.id).sort()).toEqual([...LIVRES].sort())
     for (const id of LIVRES) expect(NPC(id).capitulos ?? [], id).toEqual([])
     const ESPERADO: Record<string, [string, string, string]> = {
       sakura: ['sakura_oi', 'sakura_kara', 'sakura:l02'], yuki: ['yuki_foto', 'yuki_kara', 'kara:sakura'],
@@ -394,7 +395,7 @@ describe('revisão #533: integridade de Kyoto', () => {
     const m = medir(kyotoMapa, kyoto, Object.keys(FICHAS.kyoto ?? {}).length)
     expect(m.missoes).toBeGreaterThanOrEqual(4)
     expect(m.npcs).toBe(18)
-    expect(m.conversa).toBe(6)
+    expect(m.conversa).toBe(18)
     expect(m.interiores).toBe(1)
   })
 })

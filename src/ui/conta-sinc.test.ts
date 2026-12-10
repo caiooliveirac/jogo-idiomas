@@ -861,3 +861,98 @@ describe('sincronização bidirecional de conta e save inteiro (#747)', () => {
     expect(agoraJogo(g.state)).toBe(T0 + 3_600_000)
   })
 })
+
+describe('diagnóstico real de falha na conta (#879): redirect manual e ultimaFalha()', () => {
+  const criarContaTeste = (opts: { fetch?: typeof fetch; semRede?: () => boolean; timeoutMs?: number }) => {
+    const storage = armazenamentoMemoria()
+    const conta = criarConta({
+      armazenamento: storage,
+      ponteDados: null,
+      agora: () => T0,
+      vocabLocal: () => emptyVocabStore(),
+      aoVocabDaConta: () => undefined,
+      fetch: opts.fetch,
+      semRede: opts.semRede,
+      timeoutMs: opts.timeoutMs,
+    })
+    contasParaDesligar.push(conta)
+    return conta
+  }
+
+  it('envia redirect: "manual" e classifica opaqueredirect e 302 como sessao (não rede)', async () => {
+    const inits: RequestInit[] = []
+    const contaOpaca = criarContaTeste({
+      fetch: (async (_u, init) => {
+        if (init) inits.push(init)
+        return { ok: false, status: 0, type: 'opaqueredirect' } as Response
+      }) as typeof fetch,
+    })
+    expect(await contaOpaca.conectar()).toBe(false)
+    expect(inits[0]?.redirect).toBe('manual')
+    expect(contaOpaca.ultimaFalha()).toEqual({ motivo: 'sessao', detalhe: 'redirect-sessao' })
+
+    const conta302 = criarContaTeste({
+      fetch: (async () => ({ ok: false, status: 302, type: 'basic', json: async () => null }) as Response) as typeof fetch,
+    })
+    expect(await conta302.conectar()).toBe(false)
+    expect(conta302.ultimaFalha()).toEqual({ motivo: 'sessao', detalhe: 'http-302' })
+  })
+
+  it('classifica 401, 403, 409 e conflito de conta como sessao; 429/5xx/400/404 como servidor; semRede/erro/timeout como rede', async () => {
+    for (const status of [401, 403, 409]) {
+      const c = criarContaTeste({
+        fetch: (async () => ({ ok: false, status, json: async () => ({ erro: `e${status}` }) }) as Response) as typeof fetch,
+      })
+      expect(await c.conectar()).toBe(false)
+      expect(c.ultimaFalha()).toEqual({ motivo: 'sessao', detalhe: `http-${status}` })
+    }
+
+    for (const status of [400, 404, 429, 500, 503]) {
+      const c = criarContaTeste({
+        fetch: (async () => ({ ok: false, status, json: async () => ({ erro: `e${status}` }) }) as Response) as typeof fetch,
+      })
+      expect(await c.conectar()).toBe(false)
+      expect(c.ultimaFalha()).toEqual({ motivo: 'servidor', detalhe: `http-${status}` })
+    }
+
+    const cSemRede = criarContaTeste({ semRede: () => true, fetch: (async () => { throw new Error('não deveria chamar') }) as typeof fetch })
+    expect(await cSemRede.conectar()).toBe(false)
+    expect(cSemRede.ultimaFalha()).toEqual({ motivo: 'rede', detalhe: 'sem-rede' })
+
+    const cTransporte = criarContaTeste({ fetch: (async () => { throw new TypeError('Failed to fetch') }) as typeof fetch })
+    expect(await cTransporte.conectar()).toBe(false)
+    expect(cTransporte.ultimaFalha()).toEqual({ motivo: 'rede', detalhe: 'erro-transporte' })
+
+    const cTimeout = criarContaTeste({
+      timeoutMs: 15,
+      fetch: ((_u, init) => new Promise((_res, rej) => {
+        init?.signal?.addEventListener('abort', () => rej(new Error('abort')))
+      })) as typeof fetch,
+    })
+    expect(await cTimeout.conectar()).toBe(false)
+    expect(cTimeout.ultimaFalha()).toEqual({ motivo: 'rede', detalhe: 'timeout' })
+  })
+
+  it('limpa ultimaFalha() quando a conexão se recupera e detecta conflito de identidade ativa como sessao', async () => {
+    let falhar = true
+    let contaRetornada = 'c-ident-1'
+    const c = criarContaTeste({
+      fetch: (async () => {
+        if (falhar) return { ok: false, status: 503, json: async () => ({ erro: 'indisponivel' }) } as Response
+        return new Response(JSON.stringify({ conta: contaRetornada, aparelhos: 1, identidadeAtiva: true }), { status: 200, headers: { 'content-type': 'application/json' } })
+      }) as typeof fetch,
+    })
+    expect(await c.conectar()).toBe(false)
+    expect(c.ultimaFalha()).toEqual({ motivo: 'servidor', detalhe: 'http-503' })
+
+    falhar = false
+    expect(await c.conectar()).toBe(true)
+    expect(c.ultimaFalha()).toBeNull()
+
+    // Troca de identidade ativa no servidor gera conflitoConta -> motivo 'sessao'
+    contaRetornada = 'c-ident-2'
+    expect(await c.conectar()).toBe(false)
+    expect(c.erroSinc()).toMatch(/Conta diferente/)
+    expect(c.ultimaFalha()).toEqual({ motivo: 'sessao', detalhe: 'conflito-conta' })
+  })
+})

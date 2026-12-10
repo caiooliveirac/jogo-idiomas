@@ -1,0 +1,6 @@
+[mobile 390×844] cenário=maeve (dublin/maeve) erros=0
+  livre: leitura=14px fala=18px alvo=44px sub=1 campos=1 mics=1 campoVisível=true falaVisível=true respostas=3/3 margemCena=true
+  turno 1 (abertura) origem=api | NPC="Hi! Welcome to Trinity! Have you seen the Book of Kells yet? / The monks spent years illuminating every single page by h" | sugestões=[Yes, I love it! | What is the Book of Kells? | Who wrote the manuscript?] | rodapé=""
+  turno 2 (falha-simulada) origem=local(provedor:teto-diario) | entrada="Yes, I love it! What can you tell me about these monks?" | NPC="Sorry, I’m a bit tied up right now. Catch me in a minute!" | sugestões=[It’s beautiful! | What is the library? | What is the Book of Kells?] | rodapé="modelo indisponível ou no limite agora: modo local" | limite=true preservada=true baloesJogador=1
+  turno 3 (retomada) origem=api | entrada="Yes, I love it! What can you tell me about these monks?" | NPC="The monks worked in scriptoria for years using lapis lazuli and gold leaf. / They even drew little cats and mice in the " | sugestões=[Did they use real gold? | Can we see the Long Room?] | rodapé="" | baloesJogador=1 turnoNovo=true avisoSubstituido=true
+OK: 15 invariantes aprovados (sem capturas de tela).

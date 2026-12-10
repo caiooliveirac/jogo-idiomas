@@ -317,11 +317,11 @@ describe('fanus: língua cairotina, gênero feminino e progressão A1→A2→B1'
     }
   })
 
-  it('metas: ao menos 2 missões no Cairo, 10 moradores, 6 conversa livre, memória guarda fanus: e dikka:', () => {
+  it('metas: ao menos 2 missões no Cairo, 10 moradores, 10 conversa livre, memória guarda fanus: e dikka:', () => {
     const md = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(md.missoes).toBeGreaterThanOrEqual(2)
     expect(md.npcs).toBe(10)
-    expect(md.conversa).toBe(6)
+    expect(md.conversa).toBe(10)
     expect(cairo.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['fanus', 'dikka']))
     expect(cairo.memoria).toEqual(expect.arrayContaining(['fanus:', 'dikka:']))
   })

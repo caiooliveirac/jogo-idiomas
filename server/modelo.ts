@@ -1,6 +1,8 @@
-// Chamada ao Claude (Opus 5.5 effort low por padrão) para a fala do morador. Só no servidor: a chave nunca vai ao aparelho.
+// Chamada ao Claude (Opus 5.5 effort medium na conversa e low no assistente por padrão) para a fala do morador. Só no servidor: a chave nunca vai ao aparelho.
 // Prefixo estável em dois blocos com cache: regras comuns do idioma (iguais para todos os moradores) e ficha.
 // Contexto curto e a fala do jogador no fim.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import Anthropic from '@anthropic-ai/sdk'
 import {
   lerRespostaAssistente, montarPromptAssistente,
@@ -12,7 +14,77 @@ import type { Contexto, Metricas, RespostaNpc } from '../src/core/conversa/tipos
 import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
 
 export type ModoPensamento = 'disabled' | 'adaptive' | 'between_tools' | 'omitir'
-export type EsforcoModelo = 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+export const ESFORCOS_MODELO = ['low', 'medium', 'high', 'xhigh', 'max'] as const
+export type EsforcoModelo = (typeof ESFORCOS_MODELO)[number]
+export type EscopoOrcamento = 'conversa' | 'assistente'
+
+export const ESFORCO_PADRAO_CONVERSA: EsforcoModelo = 'medium'
+export const ESFORCO_PADRAO_ASSISTENTE: EsforcoModelo = 'low'
+export const TETO_PADRAO_CONVERSA_USD_DIA = 10
+export const TETO_PADRAO_ASSISTENTE_USD_DIA = 3
+
+/** Resolve esforço a partir de variável de ambiente, caindo no padrão do escopo. */
+export function resolverEsforco(valor: string | undefined, padrao: EsforcoModelo): EsforcoModelo {
+  return ESFORCOS_MODELO.find(e => e === valor) ?? padrao
+}
+
+/** Resolve teto diário em USD a partir de variável de ambiente, aceitando 0 e ignorando inválidos. */
+export function resolverTetoUsd(valor: string | undefined, padrao: number): number {
+  if (valor === undefined || valor.trim() === '') return padrao
+  const n = Number(valor)
+  return Number.isFinite(n) && n >= 0 ? n : padrao
+}
+
+/**
+ * Lê o gasto diário em USD no log JSONL de forma isolada por escopo:
+ * - `'conversa'`: linhas sem campo `assistente` (exclui registros de voz/TTS/STT);
+ * - `'assistente'`: linhas com campo `assistente` preenchido.
+ * Reiniciar o serviço (deploy) não zera o teto e o assistente nunca consome o teto da conversa.
+ */
+export function gastoNoLog(logDir: string, dia: string, escopo: EscopoOrcamento): number {
+  try {
+    return readFileSync(join(logDir, `${dia}.jsonl`), 'utf8').split('\n').reduce((soma, linha) => {
+      if (!linha.trim()) return soma
+      try {
+        const j = JSON.parse(linha) as { custoUsd?: unknown; assistente?: unknown; tipo?: unknown; voz?: unknown; vozCaracteres?: unknown }
+        if (j.tipo === 'tts' || j.tipo === 'stt' || j.tipo === 'turno-local' || j.voz !== undefined || j.vozCaracteres !== undefined) return soma
+        const ehAssistente = typeof j.assistente === 'string' && j.assistente.length > 0
+        if ((escopo === 'assistente') !== ehAssistente) return soma
+        const usd = Number(j.custoUsd)
+        return Number.isFinite(usd) && usd > 0 ? soma + usd : soma
+      } catch { return soma }
+    }, 0)
+  } catch { return 0 }
+}
+
+export interface ControleOrcamento {
+  readonly tetoUsdDia: number
+  podeGastar(): boolean
+  gastou(usd: number): void
+  gastoHoje(): number
+}
+
+/** Controle de gasto diário isolado (vira o dia automaticamente sem reiniciar o processo). */
+export function criarControleOrcamento(opts: {
+  tetoUsdDia: number
+  gastoInicial?: number
+  diaInicial?: string
+  hoje?: () => string
+}): ControleOrcamento {
+  const hoje = opts.hoje ?? (() => new Date().toISOString().slice(0, 10))
+  const teto = Number.isFinite(opts.tetoUsdDia) && opts.tetoUsdDia >= 0 ? opts.tetoUsdDia : 0
+  const estado = { dia: opts.diaInicial ?? hoje(), usd: opts.gastoInicial ?? 0 }
+  const sincronizarDia = () => {
+    const d = hoje()
+    if (estado.dia !== d) { estado.dia = d; estado.usd = 0 }
+  }
+  return {
+    tetoUsdDia: teto,
+    podeGastar() { sincronizarDia(); return estado.usd < teto },
+    gastou(usd: number) { sincronizarDia(); if (Number.isFinite(usd) && usd > 0) estado.usd += usd },
+    gastoHoje() { sincronizarDia(); return estado.usd },
+  }
+}
 
 export type ChamadaModeloComSinal = ChamadaModelo & { signal?: AbortSignal }
 export type OpcoesChamadaModelo = { signal?: AbortSignal }
@@ -32,7 +104,7 @@ export interface ConfigModelo {
   gastou(usd: number): void
   /** "schema" (Claude: structured outputs + thinking desligado) ou "texto" (endpoints compatíveis que não aceitam output_config). */
   formato?: 'schema' | 'texto'
-  /** Esforço (structured outputs). Padrão 'low'. */
+  /** Esforço (structured outputs). Padrão 'medium' na conversa e 'low' no assistente. */
   esforco?: EsforcoModelo
   /** Força o modo de pensamento: Sonnet 5.5 recusa 'disabled' (usa 'between_tools'); Opus 5.5 não desliga ('omitir'). */
   pensamento?: ModoPensamento
@@ -80,6 +152,23 @@ export function sistema(c: ChamadaModelo): Anthropic.TextBlockParam[] {
     { type: 'text', text: regrasComuns(c.ficha.lang), cache_control: { type: 'ephemeral' } },
     { type: 'text', text: fichaDoMorador(c.ficha), cache_control: { type: 'ephemeral' } },
   ]
+}
+
+function ehErroAbortado(e: unknown): boolean {
+  if (e instanceof Anthropic.APIUserAbortError) return true
+  if (!e || typeof e !== 'object' || !('name' in e)) return false
+  const nome = (e as { name?: unknown }).name
+  return nome === 'AbortError' || nome === 'APIUserAbortError'
+}
+
+function sanitizarErroLog(e: unknown): string {
+  const bruto = e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : String(e)
+  return bruto
+    .replace(/\bauthorization["']?\s*[:=]\s*["']?bearer\s+[^\s"',}]+/gi, 'authorization=[redacted]')
+    .replace(/\bbearer\s+[^\s"',}]+/gi, 'Bearer [redacted]')
+    .replace(/\b([a-z0-9_-]*api[_-]?key|authorization)["']?\s*[:=]\s*["']?[^\s"',}]+/gi, '$1=[redacted]')
+    .replace(/\bsk[-_][^\s"',}]+/gi, '[redacted]')
+    .slice(0, 200)
 }
 
 /** Extrai `pauta` e `fase` do contexto quando presentes (cenas-aula), para rastreamento de custo no JSONL. */
@@ -179,12 +268,26 @@ export function somarCustoPorCenaNoLog(linhasJsonl: readonly string[]): Resultad
   return { totalUsd, totalTurnos, porCena, cenas }
 }
 
-export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): ModeloComSinal {
+export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): ModeloComSinal {
+  const esforco = cfg.esforco ?? ESFORCO_PADRAO_CONVERSA
   return async (c, opts) => {
     const signal = c.signal ?? opts?.signal
     const aulaMeta = metaAulaDoContexto(c.contexto)
-    if (signal?.aborted) { cfg.registrar({ npc: c.ficha.id, ...aulaMeta, erro: 'abortado', latenciaMs: 0 }); return null }
-    if (!cfg.podeGastar()) { cfg.registrar({ npc: c.ficha.id, ...aulaMeta, erro: 'teto-diario' }); return null }
+    if (signal?.aborted) {
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'abortado' })
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, esforco, erro: 'abortado', latenciaMs: 0 })
+      return null
+    }
+    if (!client) {
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'sem-chave' })
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, esforco, erro: 'sem-chave' })
+      return null
+    }
+    if (!cfg.podeGastar()) {
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'teto-diario' })
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, esforco, erro: 'teto-diario' })
+      return null
+    }
     const t0 = Date.now()
     try {
       const resp = await client.messages.create({
@@ -193,7 +296,7 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
         // Thinking explícito também no modo texto: o Qwen raciocina por padrão e gastava o max_tokens pensando.
         ...pensamento(cfg),
         ...(cfg.formato === 'texto' ? {} : {
-          output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
+          output_config: { effort: esforco, format: { type: 'json_schema' as const, schema: ESQUEMA_RESPOSTA as unknown as Record<string, unknown> } },
         }),
         // Dois pontos de cache: o das regras é lido por qualquer morador do mesmo idioma; o da ficha, pelo mesmo morador.
         system: sistema(c),
@@ -206,15 +309,20 @@ export function criarModelo(cfg: ConfigModelo, client = new Anthropic()): Modelo
       const usd = custo(uso, cfg.precos)
       cfg.gastou(usd)
       const r = resp.stop_reason === 'refusal' ? null : lerResposta(texto)
-      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
-      if (!r) return null
+      cfg.registrar({ npc: c.ficha.id, ...aulaMeta, modelo: resp.model, esforco, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
+      if (!r) {
+        c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: 'resposta-invalida' })
+        return null
+      }
       return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
     } catch (e) {
-      const abortado = Boolean(signal?.aborted || (e instanceof Error && (e.name === 'AbortError' || e.name === 'APIUserAbortError')))
+      const abortado = Boolean(signal?.aborted || ehErroAbortado(e))
+      c.aoFalhar?.({ motivoLocal: 'provedor', detalheLocal: abortado ? 'abortado' : 'erro-api' })
       cfg.registrar({
         npc: c.ficha.id,
         ...aulaMeta,
-        erro: abortado ? 'abortado' : e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        esforco,
+        erro: abortado ? 'abortado' : sanitizarErroLog(e),
         latenciaMs: Date.now() - t0,
       })
       return null
@@ -237,13 +345,14 @@ export function sistemaDoAssistente(prompt: PromptAssistente): Anthropic.TextBlo
 
 /**
  * Chamada server-side ao modelo para o assistente (tradutor + 6 ajudas + naturalidade).
- * Compartilha o teto diário (`podeGastar`/`gastou`) e o log JSONL com a conversa; em falha ou teto devolve `null`
- * para o servidor cair sem erro em `executarAssistenteLocal`.
+ * Usa orçamento diário (`podeGastar`/`gastou`) e esforço próprios na `ConfigModelo`, registrando `assistente: pedido.acao`
+ * no log JSONL; em falha ou teto devolve `null` para o servidor cair sem erro em `executarAssistenteLocal`.
  */
 export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic()): AssistenteModelo {
+  const esforco = cfg.esforco ?? ESFORCO_PADRAO_ASSISTENTE
   return async (pedido) => {
     const npcId = pedido.contexto?.ficha?.id ?? pedido.contexto?.npcId ?? ''
-    if (!cfg.podeGastar()) { cfg.registrar({ assistente: pedido.acao, npc: npcId, erro: 'teto-diario' }); return null }
+    if (!cfg.podeGastar()) { cfg.registrar({ assistente: pedido.acao, npc: npcId, esforco, erro: 'teto-diario' }); return null }
     const prompt = montarPromptAssistente(pedido)
     const t0 = Date.now()
     try {
@@ -252,7 +361,7 @@ export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic(
         max_tokens: Math.min(cfg.maxTokens, 900),
         ...pensamento(cfg),
         ...(cfg.formato === 'texto' ? {} : {
-          output_config: { effort: cfg.esforco ?? 'low', format: { type: 'json_schema' as const, schema: prompt.esquema } },
+          output_config: { effort: esforco, format: { type: 'json_schema' as const, schema: prompt.esquema } },
         }),
         system: sistemaDoAssistente(prompt),
         messages: [{ role: 'user', content: prompt.usuario }],
@@ -264,14 +373,15 @@ export function criarAssistenteModelo(cfg: ConfigModelo, client = new Anthropic(
       const usd = custo(uso, cfg.precos)
       cfg.gastou(usd)
       const r = resp.stop_reason === 'refusal' ? null : lerRespostaAssistente(texto, pedido)
-      cfg.registrar({ assistente: pedido.acao, npc: npcId, modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
+      cfg.registrar({ assistente: pedido.acao, npc: npcId, modelo: resp.model, esforco, latenciaMs, ...uso, custoUsd: usd, stop: resp.stop_reason, ok: Boolean(r) })
       if (!r) return null
       return { r, m: { modelo: resp.model, latenciaMs, ...uso, custoUsd: usd, origem: 'api' } }
     } catch (e) {
       cfg.registrar({
         assistente: pedido.acao,
         npc: npcId,
-        erro: e instanceof Anthropic.APIError ? `${e.status} ${e.message}`.slice(0, 200) : String(e).slice(0, 200),
+        esforco,
+        erro: ehErroAbortado(e) ? 'abortado' : sanitizarErroLog(e),
         latenciaMs: Date.now() - t0,
       })
       return null

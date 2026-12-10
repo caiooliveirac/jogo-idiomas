@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import { FICHAS, PERCURSOS } from '../../content/conversa/index.ts'
 import { FICHAS_KYOTO, PERCURSO_JA } from '../../content/conversa/kyoto.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
 import { normalizarJa, romajiParaKana } from './escrita.ts'
-import { respostaLocal } from './local.ts'
+import { FALAS_OCUPADO, respostaLocal, sugestoesContextuais } from './local.ts'
 import { acharItens, boatosDentroDoMundo, lembrancasPertinentes, memoriaVazia, observarTurno, registroVazio, repertorio, unidadeAtual, validarAcao, dispensarPorNivel, aplicarMemoria } from './motor.ts'
-import { contextoCurto, sistemaEstavel } from './prompt.ts'
+import { contextoCurto, fichaDoMorador, REGRAS_VERSAO, regrasComuns, sistemaEstavel } from './prompt.ts'
 import { lerResposta } from './resposta.ts'
-import type { PedidoTurno, RespostaNpc } from './tipos.ts'
+import type { Contexto, Fala, Pauta, PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } from './turno.ts'
 
 const ITENS = curriculoDe('ja')!.itens
@@ -92,11 +93,96 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     expect(tempoDesde(1000, 1000 + 24 * h)).toBe('ontem')
     expect(tempoDesde(1000, 1000 + 72 * h)).toBe('há 3 dias')
   })
-  it('lê JSON do modelo e descarta o que não serve', () => {
+  it('lê JSON do modelo e descarta o que não serve; aceita até 4 balões e até 3 itens de ensino com nota longa', () => {
     expect(lerResposta('lixo')).toBeNull()
     const r = lerResposta('```json\n{"fala":[{"orig":"はい","rom":"hai","pt":"sim"}],"acao":"roubar","lembrar":[{"tipo":"contou","texto":"gosta de ipê","importancia":5}]}\n```')
     expect(r?.acao).toBe('nenhuma')
     expect(r?.lembrar[0]).toMatchObject({ importancia: 2, privada: false })
+    const nota1100 = 'Explicação detalhada do aparte do professor. '.repeat(25).trim()
+    expect(nota1100.length).toBeGreaterThan(1000)
+    expect(nota1100.length).toBeLessThan(1200)
+    const nota1400 = 'a'.repeat(1400)
+    const r4 = lerResposta(JSON.stringify({
+      fala: [
+        { orig: '1', rom: '', pt: 'um' },
+        { orig: '2', rom: '', pt: 'dois' },
+        { orig: '3', rom: '', pt: 'três' },
+        { orig: '4', rom: '', pt: 'quatro' },
+        { orig: '5', rom: '', pt: 'cinco' },
+      ],
+      ensino: [
+        { orig: '', rom: '', pt: 'inválido sem orig', nota: 'descartar' },
+        { orig: 'Could I have a coffee, please?', rom: '', pt: 'Eu poderia pedir um café, por favor?', nota: nota1100 },
+        { orig: 'Can I get a coffee?', rom: '', pt: 'Posso pegar um café?', nota: nota1400 },
+        { orig: 'A coffee, please.', rom: '', pt: 'Um café, por favor.', nota: 'Mais direto no balcão.' },
+        { orig: 'Quarto item excedente', rom: '', pt: 'Não deve entrar', nota: 'cortado pelo teto de 3' },
+      ],
+    }))
+    expect(r4?.fala).toHaveLength(4)
+    expect(r4?.fala.map(x => x.orig)).toEqual(['1', '2', '3', '4'])
+    expect(r4?.ensino).toHaveLength(3)
+    expect(r4?.ensino.map(x => x.orig)).toEqual(['Could I have a coffee, please?', 'Can I get a coffee?', 'A coffee, please.'])
+    expect(r4?.ensino[0].nota).toBe(nota1100)
+    expect(r4?.ensino[1].nota).toHaveLength(1200)
+    expect(r4?.ensino[2].nota).toBe('Mais direto no balcão.')
+  })
+  it('prompt (#852 / T-20): dois canais, premissa da relação, correção focada, continuidade e sem ensino opcional', () => {
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.19')
+    for (const lang of ['en', 'de', 'fr', 'ja', 'zh', 'arz']) {
+      const regras = regrasComuns(lang)
+      expect(regras, lang).toContain('Premissa da relação')
+      expect(regras, lang).toMatch(/brasileiro turista que está aprendendo/)
+      expect(regras, lang).toContain('Jeito de ensinar')
+      expect(regras, lang).toContain('Canal 1')
+      expect(regras, lang).toContain('Canal 2')
+      expect(regras, lang).toMatch(/Aparte do professor/i)
+      expect(regras, lang).toMatch(/NÃO é opcional/)
+      expect(regras, lang).toMatch(/NÃO tem teto de palavras/)
+      expect(regras, lang).toMatch(/até 3 itens/)
+      expect(regras, lang).toMatch(/pelo menos 2 variações úteis/)
+      expect(regras, lang).toMatch(/RESPONDA PRIMEIRO E DE FATO/)
+      expect(regras, lang).toMatch(/Proibido repetir/)
+      expect(regras, lang).toMatch(/1 a 4 balões curtos/)
+      expect(regras, lang).toMatch(/Correção focada/i)
+      expect(regras, lang).toMatch(/NUNCA invente erro/)
+      expect(regras, lang).toMatch(/Conversa não encerra cedo/)
+      expect(regras, lang).toMatch(/NÃO encerre a conversa/)
+      expect(regras, lang).toMatch(/reusando vocabulário recém-ensinado/)
+      expect(regras, lang).toMatch(/SEMPRE ligadas ao assunto imediato da conversa/)
+      expect(regras, lang).toMatch(/NUNCA apresentações soltas/)
+      expect(regras, lang).not.toMatch(/ENSINO OPCIONAL|não force aula em todo turno/i)
+    }
+  })
+  it('fichaDoMorador emite "Jeito de ensinar:" quando presente e omite quando ausente', () => {
+    const sem = { ...FICHAS_KYOTO.haruto, jeitoDeEnsinar: undefined }
+    const vazio = { ...FICHAS_KYOTO.haruto, jeitoDeEnsinar: '   ' }
+    const com = { ...FICHAS_KYOTO.haruto, jeitoDeEnsinar: 'Explica comparando com ferramentas da oficina e mostra duas formas naturais.' }
+    expect(fichaDoMorador(sem)).not.toContain('Jeito de ensinar:')
+    expect(fichaDoMorador(vazio)).not.toContain('Jeito de ensinar:')
+    expect(fichaDoMorador(com)).toContain('\nJeito de ensinar: Explica comparando com ferramentas da oficina e mostra duas formas naturais.\n')
+  })
+  it('contextoCurto: idioma do aparte por nível e hooks pauta/fase sem efeito quando ausentes', () => {
+    const p = partidaVazia()
+    const c = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-prompt01', ''), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
+    expect(c.pauta).toBeUndefined()
+    expect(c.fase).toBeUndefined()
+    const ctx = contextoCurto(c)
+    expect(ctx).toContain('não o conteúdo útil')
+    expect(ctx).toContain('1 a 4 balões curtos')
+    expect(ctx).toContain('Aparte do professor ("ensino", até 3 itens, sem teto de palavras): em português do Brasil claro.')
+    expect(ctx).not.toContain('Pauta:')
+    expect(ctx).not.toContain('Fase:')
+    // Com pauta/fase explicitamente undefined, saída byte a byte idêntica
+    const cSemHooks: Contexto = { ...c, pauta: undefined, fase: undefined }
+    expect(contextoCurto(cSemHooks)).toBe(ctx)
+    // Em A2, aparte do professor pede idioma-alvo simples
+    const cA2 = montarContexto(p, FICHAS_KYOTO.haruto, ped('t-prompt02', '', { nivel: 'A2' }), { fichas: FICHAS_KYOTO, percurso: PERCURSO_JA, itens: ITENS })
+    expect(contextoCurto(cA2)).toContain('no idioma-alvo simples (apoio curto em português só se necessário)')
+    // Quando preenchidos no futuro, os tipos Pauta e fase são aceitos pelo Contexto
+    const pauta: Pauta = { funcao: 'descrever objeto perdido', palavras: ['bag', 'blue'], gramatica: ['I lost my...'], variacoes: ['My bag is missing'] }
+    const ctxComHooks = contextoCurto({ ...c, pauta, fase: 'desenvolvimento' })
+    expect(ctxComHooks).toContain('Pauta: descrever objeto perdido · palavras: bag, blue · gramática: I lost my... · variações: My bag is missing.')
+    expect(ctxComHooks).toContain('Fase: desenvolvimento.')
   })
 })
 
@@ -319,6 +405,408 @@ describe('erros viram revisão (estilo Duolingo)', () => {
   it('lerResposta aceita a correção e descarta a malformada', () => {
     const r = lerResposta(JSON.stringify({ fala: [{ orig: 'はい', rom: 'hai', pt: 'sim' }], correcao: [{ disse: 'x', natural: { orig: 'y', rom: 'y', pt: 'y' }, porque: 'p', tipo: 'gramatica' }, { disse: 'z' }] }))!
     expect(r.correcao).toHaveLength(1)
+  })
+})
+
+describe('fallback local (#922): não repete a última fala nem captura pergunta aberta', () => {
+  const ITENS_EN = curriculoDe('en')!.itens
+  const MAEVE = FICHAS.dublin.maeve
+  const RONAN = FICHAS.dublin.ronan
+  const AOIFE = FICHAS.dublin.aoife
+  const NIAMH = FICHAS.dublin.niamh
+  const fala = (orig: string, pt = ''): Fala => ({ orig, rom: '', pt })
+  const comUltimas = (ultimas: Fala[]) => ({ ...memoriaVazia(), ultimasFalas: ultimas })
+  const localEn = (ficha: typeof MAEVE, entrada: string, turno = 0, ultimas: Fala[] = []) => respostaLocal({
+    ficha, memoria: comUltimas(ultimas), entrada, turno, sugestoes: [], itens: ITENS_EN,
+  })
+
+  it('as 3 variantes nos 6 idiomas dizem que não dá para responder agora e convidam a perguntar de novo', () => {
+    for (const lang of ['en', 'de', 'fr', 'ja', 'zh', 'arz']) {
+      const xs = FALAS_OCUPADO[lang]
+      expect(xs, lang).toHaveLength(3)
+      const origens = new Set(xs.map(f => f.orig))
+      expect(origens.size, lang).toBe(3)
+      for (const f of xs) {
+        expect(f.pt.toLowerCase(), `${lang}: ${f.pt}`).toMatch(/não consigo responder bem/)
+        expect(f.pt.toLowerCase(), `${lang}: ${f.pt}`).toMatch(/pergunt/)
+        if (lang === 'ja' || lang === 'zh' || lang === 'arz') expect(f.rom.trim().length, lang).toBeGreaterThan(8)
+        else expect(f.rom, lang).toBe('')
+      }
+    }
+  })
+
+  it('Maeve: pergunta aberta depois das falas da cena cai no limite, sem repetir, e o turno seguinte muda a variante', () => {
+    const anteriores = [
+      fala('Brilliant! The monks wrote it by hand, you know.', 'Que ótimo! Os monges escreveram à mão, sabia?'),
+      fala('Do you like the manuscript?', 'Você gosta do manuscrito?'),
+    ]
+    const entrada = 'Yes, I love it! What can you tell me about these monks?'
+    const r1 = localEn(MAEVE, entrada, 0, anteriores)
+    expect(r1.limiteLocal).toBe(true)
+    expect(r1.entendeu).toBe(false)
+    expect(r1.sentido).toBe('algo que o modo local não entende')
+    expect(r1.fala).toHaveLength(1)
+    expect(r1.ensino).toEqual([])
+    expect(r1.acao).toBe('nenhuma')
+    expect(FALAS_OCUPADO.en.map(f => f.orig)).toContain(r1.fala[0].orig)
+    for (const antiga of anteriores) {
+      expect(r1.fala[0].orig).not.toBe(antiga.orig)
+      expect(r1.fala[0].orig).not.toContain(antiga.orig)
+    }
+    expect(r1.fala[0].orig).not.toMatch(/monks|manuscript|Brilliant|duck/i)
+    expect(r1.fala[0].orig).not.toMatch(/^This is |^These are /)
+
+    const r2 = localEn(MAEVE, 'And what about the history of the college?', 0, [...anteriores, r1.fala[0]])
+    expect(r2.limiteLocal).toBe(true)
+    expect(r2.entendeu).toBe(false)
+    expect(r2.fala).toHaveLength(1)
+    expect(r2.fala[0].orig).not.toBe(r1.fala[0].orig)
+    expect(FALAS_OCUPADO.en.map(f => f.orig)).toContain(r2.fala[0].orig)
+    for (const antiga of anteriores) expect(r2.fala[0].orig).not.toBe(antiga.orig)
+  })
+
+  it('Maeve: "What are the monks famous for?" não sorteia o manuscrito', () => {
+    const r = localEn(MAEVE, 'What are the monks famous for?')
+    expect(r).toMatchObject({ limiteLocal: true, entendeu: false, sentido: 'algo que o modo local não entende' })
+    expect(r.fala[0].orig).not.toMatch(/Book of Kells|manuscript|This is|These are/)
+    expect(FALAS_OCUPADO.en.map(f => f.orig)).toContain(r.fala[0].orig)
+  })
+
+  it('uma pergunta sobre objeto não vira vocabulário, mesmo com demonstrativo ou cumprimento inicial', () => {
+    for (const entrada of [
+      'What is this book used for?', 'Thanks, where is the Book of Kells?',
+      'Hi, tell me about the monks', 'What is this manuscript used for?',
+    ]) {
+      const r = localEn(MAEVE, entrada)
+      expect(r, entrada).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
+    }
+  })
+
+  it('pergunta de localização/causa não é identificação de objeto no fallback dos outros cinco idiomas', () => {
+    const casos = [
+      [FICHAS.freiburg.lenz, 'Wo ist das Archiv?'],
+      [FICHAS.strasbourg.bastien, 'Où est le tram ?'],
+      [FICHAS.kyoto.haruto, 'かんなはどこですか？'],
+      [FICHAS.xian.laoma, '泡馍在哪里？'],
+      [FICHAS.cairo.sayyid, 'فين القهوة؟'],
+    ] as const
+    for (const [ficha, entrada] of casos) {
+      expect(ficha, entrada).toBeDefined()
+      const r = respostaLocal({ ficha, memoria: memoriaVazia(), entrada, turno: 0, sugestoes: [], itens: curriculoDe(ficha.lang)!.itens })
+      expect(r, entrada).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
+    }
+  })
+
+  it('os chips de pedir informação não identificam nem vendem objetos por engano, mesmo com cortesia', () => {
+    const casos = [
+      [FICHAS.dublin.aoife, 'Tell me more about the tea, please.', 'A tea, please.'],
+      [FICHAS.freiburg.hug, 'Erzähl mir mehr über die Brezel, bitte.', 'Eine Brezel, bitte.'],
+      [FICHAS.strasbourg.roux, 'Parlez-moi du croissant, s’il vous plaît.', 'Un croissant, s’il vous plaît.'],
+      [FICHAS.kyoto.tanaka, 'だんごについて教えてください。', 'だんごをください。'],
+      [FICHAS.kyoto.tanaka, 'Dango ni tsuite oshiete kudasai.', 'Dango o kudasai.'],
+      [FICHAS.xian.laoma, '请跟我说说泡馍。', '我要泡馍。'],
+      [FICHAS.xian.laoma, 'Qǐng gēn wǒ shuōshuo pàomó.', 'Wǒ yào pàomó.'],
+      [FICHAS.cairo.sayyid, 'احكيلي عن الشاي، لو سمحت.', 'عايز شاي.'],
+    ] as const
+    for (const [ficha, pergunta, pedido] of casos) {
+      const entradaLocal = { ficha, memoria: memoriaVazia(), turno: 0, sugestoes: [], itens: curriculoDe(ficha.lang)!.itens }
+      const resposta = respostaLocal({ ...entradaLocal, entrada: pergunta })
+      expect(resposta, pergunta).toMatchObject({ limiteLocal: true, entendeu: false, acao: 'nenhuma' })
+      const oferta = respostaLocal({ ...entradaLocal, entrada: pedido })
+      expect(oferta, pedido).toMatchObject({ acao: 'oferecer_item', item: ficha.oferece![0].item })
+    }
+  })
+
+  it('Rónán: "What\'s good to eat around here?" admite o limite e não devolve o lago nem os patos', () => {
+    const r = localEn(RONAN, "What's good to eat around here?")
+    expect(r.limiteLocal).toBe(true)
+    expect(r.entendeu).toBe(false)
+    expect(r.fala).toHaveLength(1)
+    expect(r.fala[0].orig).not.toBe('This is the lake.')
+    expect(r.fala[0].orig.toLowerCase()).not.toMatch(/duck|lake|pato/)
+    expect(r.ensino).toEqual([])
+    expect(FALAS_OCUPADO.en.map(f => f.orig)).toContain(r.fala[0].orig)
+  })
+
+  it('pergunta em português no limite local marca entendeu falso e o sentido de ponte', () => {
+    const r = localEn(MAEVE, 'o que você acha dos monges?')
+    expect(r).toMatchObject({ limiteLocal: true, entendeu: false, sentido: 'escreveu em português' })
+    expect(r.fala).toHaveLength(1)
+  })
+
+  it('"What?" continua não entendi; "What is" / "What\'s" / "Whats" / "What are" não', () => {
+    const curto = localEn(MAEVE, 'What?')
+    expect(curto.sentido).toBe('não entendeu')
+    expect(curto.limiteLocal).toBeUndefined()
+    expect(curto.fala[0].orig).toBe(MAEVE.local.naoEntendi[0].orig)
+    for (const entrada of ['What is', "What's", 'Whats', 'What are', 'What is?', "What's?"]) {
+      const r = localEn(MAEVE, entrada)
+      expect(r.sentido, entrada).not.toBe('não entendeu')
+      expect(r.limiteLocal, entrada).toBe(true)
+      expect(r.entendeu, entrada).toBe(false)
+      expect(r.fala[0].orig, entrada).not.toMatch(/^This is |^These are /)
+    }
+  })
+
+  it('demonstrativo sem nome de objeto ainda aponta; objeto citado, nome, venda, oi, obrigado e tchau não marcam limite', () => {
+    const isto = localEn(RONAN, "What's this?")
+    expect(isto.limiteLocal).toBeUndefined()
+    expect(isto.fala[0].orig).toBe('This is the lake.')
+    expect(isto.sentido).toBe('perguntou sobre o lago')
+    for (const entrada of ['What is this?', 'What is that?', 'Whats this?', 'Whats that?', 'What are these?', 'What are those?', 'How do you say this?', 'How do you say that?', 'What do you call this?', 'What do you call that?']) {
+      const r = localEn(RONAN, entrada)
+      expect(r.limiteLocal, entrada).toBeUndefined()
+      expect(r.sentido, entrada).toMatch(/^perguntou sobre /)
+      expect(r.entendeu, entrada).toBe(true)
+    }
+    const soda = localEn(NIAMH, 'What is the soda bread?')
+    expect(soda.limiteLocal).toBeUndefined()
+    expect(soda.fala[0].orig).toBe('This is the soda bread.')
+    const kells = localEn(MAEVE, "What's the Book of Kells?")
+    expect(kells.limiteLocal).toBeUndefined()
+    expect(kells.fala[0].orig).toBe('This is the Book of Kells.')
+    const lago = localEn(RONAN, 'What is the lake?')
+    expect(lago.limiteLocal).toBeUndefined()
+    expect(lago.fala[0].orig).toBe('This is the lake.')
+    const nome = localEn(MAEVE, 'My name is Caio')
+    expect(nome.limiteLocal).toBeUndefined()
+    expect(nome.sentido).toBe('disse o nome')
+    expect(nome.fala[0].orig).toBe('Nice to meet you, Caio!')
+    const oi = localEn(RONAN, 'Hello!')
+    expect(oi.limiteLocal).toBeUndefined()
+    expect(oi.sentido).toBe('cumprimentou')
+    expect(oi.fala[0]).toEqual(RONAN.local.saudacao[0])
+    const obrigado = localEn(RONAN, 'Thank you!')
+    expect(obrigado.limiteLocal).toBeUndefined()
+    expect(obrigado.sentido).toBe('agradeceu')
+    const tchau = localEn(RONAN, 'Bye!')
+    expect(tchau.limiteLocal).toBeUndefined()
+    expect(tchau).toMatchObject({ sentido: 'despedida', acao: 'despedir' })
+    const venda = localEn(AOIFE, 'A cup of tea, please')
+    expect(venda.limiteLocal).toBeUndefined()
+    expect(venda).toMatchObject({ acao: 'oferecer_item', item: 'dublin-tea' })
+    expect(venda.fala[0].orig).toBe('Here you go: a tea. Enjoy!')
+  })
+
+  it('nos 6 idiomas o desconhecido marca limite e não repete a variante; o cumprimento não marca', () => {
+    const casos = [
+      ['en', 'dublin', 'maeve', 'Hello'],
+      ['de', 'freiburg', 'hug', 'Hallo'],
+      ['fr', 'strasbourg', 'roux', 'Bonjour'],
+      ['ja', 'kyoto', 'haruto', 'こんにちは'],
+      ['zh', 'xian', 'laoma', '你好'],
+      ['arz', 'cairo', 'salma', 'ازيك'],
+    ] as const
+    for (const [lang, cidade, npc, oi] of casos) {
+      const ficha = FICHAS[cidade][npc]
+      const itens = curriculoDe(lang === 'arz' ? 'arz' : lang)!.itens
+      const pedir = (entrada: string, ultimas: Fala[] = []) => respostaLocal({
+        ficha, memoria: comUltimas(ultimas), entrada, turno: 0, sugestoes: [], itens,
+      })
+      const cumprimento = pedir(oi)
+      expect(cumprimento.sentido, lang).toBe('cumprimentou')
+      expect(cumprimento.limiteLocal, lang).toBeUndefined()
+      expect(cumprimento.entendeu, lang).toBe(true)
+      const r1 = pedir('zzzqqq')
+      expect(r1.limiteLocal, lang).toBe(true)
+      expect(r1.entendeu, lang).toBe(false)
+      expect(r1.sentido, lang).toBe('algo que o modo local não entende')
+      expect(r1.fala, lang).toHaveLength(1)
+      expect(FALAS_OCUPADO[lang].map(f => f.orig), lang).toContain(r1.fala[0].orig)
+      const r2 = pedir('zzzqqq', [r1.fala[0]])
+      expect(r2.fala[0].orig, lang).not.toBe(r1.fala[0].orig)
+      const cheias = pedir('zzzqqq', FALAS_OCUPADO[lang].map(f => ({ ...f })))
+      expect(FALAS_OCUPADO[lang].map(f => f.orig), lang).toContain(cheias.fala[0].orig)
+      expect(cheias.limiteLocal, lang).toBe(true)
+      expect(cheias.fala, lang).toHaveLength(1)
+    }
+  })
+})
+
+describe('sugestões contextuais (#930): ligadas ao assunto ativo nos seis idiomas', () => {
+  const ITENS_EN = curriculoDe('en')!.itens
+  const MAEVE = FICHAS.dublin.maeve
+  const RE_APRES_EN = /\b(?:my name is|i am from|i'm from|i’m from)\b/i
+
+  const conferirSugestoes = (sugestoes: Fala[], lang: string, rotulo: string) => {
+    expect(sugestoes.length, rotulo).toBeGreaterThanOrEqual(2)
+    expect(sugestoes.length, rotulo).toBeLessThanOrEqual(3)
+    const origens = new Set(sugestoes.map(s => s.orig.trim().toLowerCase()))
+    expect(origens.size, `${rotulo}: deduplicadas`).toBe(sugestoes.length)
+    for (const s of sugestoes) {
+      expect(s.orig.trim().length, `${rotulo}: orig`).toBeGreaterThan(0)
+      expect(s.pt.trim().length, `${rotulo}: pt`).toBeGreaterThan(0)
+      if (lang === 'en' || lang === 'de' || lang === 'fr') {
+        expect(s.rom, `${rotulo}: rom latino`).toBe('')
+      } else {
+        expect(s.rom.trim().length, `${rotulo}: rom não latino (${s.orig})`).toBeGreaterThan(0)
+      }
+    }
+  }
+
+  it('regressão Maeve: pergunta sobre monges devolve 2-3 sugestões de manuscrito/Book of Kells e zero "my name is"/"i am from"', async () => {
+    const anteriores: Fala[] = [
+      { orig: 'Brilliant! The monks wrote it by hand, you know.', rom: '', pt: 'Que ótimo! Os monges escreveram à mão, sabia?' },
+      { orig: 'Do you like the manuscript?', rom: '', pt: 'Você gosta do manuscrito?' },
+    ]
+    const entrada = 'Yes, I love it! What can you tell me about these monks?'
+
+    // 1) Direto em respostaLocal, mesmo recebendo unidadeAlvos de apresentação e sugestões genéricas antigas
+    const rLocal = respostaLocal({
+      ficha: MAEVE,
+      memoria: { ...memoriaVazia(), ultimasFalas: anteriores, assuntos: ['manuscrito'] },
+      entrada,
+      turno: 2,
+      sugestoes: [
+        { orig: 'my name is', rom: '', pt: 'Apresentar-se' },
+        { orig: 'i am from', rom: '', pt: 'Nacionalidade' },
+      ],
+      itens: ITENS_EN,
+      unidadeAlvos: ['en.can.apresentar-se', 'en.can.nacionalidade'],
+    })
+    conferirSugestoes(rLocal.sugestoes, 'en', 'Maeve respostaLocal')
+    expect(rLocal.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(rLocal.sugestoes.map(s => s.orig)).toContain('It’s beautiful!')
+    expect(rLocal.sugestoes.some(s => /manuscript|Book of Kells/i.test(s.orig))).toBe(true)
+
+    // 2) Via processarTurno com a unidade en-a1-02 ativa (alvos: apresentar-se, nacionalidade) e sem API
+    const p = partidaVazia()
+    p.registro.evidencias.push({
+      item: 'en.can.cumprimentar', nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1,
+      onde: 'conversa:ciaran:cumprimento', modo: 'autonoma', npc: 'ciaran', trecho: 'Hello', conversa: 'c0',
+    })
+    expect(unidadeAtual(PERCURSOS.en, p.registro, 'A1')?.alvos).toEqual(['en.can.apresentar-se', 'en.can.nacionalidade'])
+    const m = relacao(p, 'dublin', 'maeve')
+    m.visitas = 1
+    m.ultimasFalas = anteriores
+    m.assuntos = ['Book of Kells']
+    const turno = await processarTurno(p, {
+      turno: 't-maeve-930', cidade: 'dublin', npc: 'maeve', entrada, nivel: 'A1', hora: 11,
+      tJogo: Date.UTC(2026, 11, 8, 11), dinheiro: 1000, missao: '', revisar: [],
+      camadas: { rom: false, pt: true }, sugestoesMostradas: [],
+    }, { fichas: FICHAS.dublin, percurso: PERCURSOS.en, itens: ITENS_EN, agora: 1_800_000_000_000, modelo: async () => null })
+
+    conferirSugestoes(turno.resposta.sugestoes, 'en', 'Maeve processarTurno local')
+    expect(turno.resposta.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(turno.resposta.sugestoes.some(s => /manuscript|Book of Kells/i.test(s.orig))).toBe(true)
+  })
+
+  it('processarTurno completa sugestões via sugestoesContextuais quando a API devolve menos de 2 itens', async () => {
+    const p = partidaVazia()
+    // Deixa a unidade ativa em en-a1-02 (apresentar-se / nacionalidade) para provar que o complemento não vaza apresentação
+    p.registro.evidencias.push({
+      item: 'en.can.cumprimentar', nivel: 'recuperado', iniciativa: 'jogador', apoios: [], t: 1,
+      onde: 'conversa:ciaran:cumprimento', modo: 'autonoma', npc: 'ciaran', trecho: 'Hello', conversa: 'c0',
+    })
+    const depsDublin = (modelo: Modelo) => ({
+      fichas: FICHAS.dublin, percurso: PERCURSOS.en, itens: ITENS_EN, agora: 1_800_000_000_000, modelo,
+    })
+    const pedMaeve = (turno: string, entrada: string): PedidoTurno => ({
+      turno, cidade: 'dublin', npc: 'maeve', entrada, nivel: 'A1', hora: 11,
+      tJogo: Date.UTC(2026, 11, 8, 11), dinheiro: 1000, missao: '', revisar: [],
+      camadas: { rom: false, pt: true }, sugestoesMostradas: [],
+    })
+
+    // API devolve apenas 1 sugestão válida: preserva-a e completa para 2-3 sobre o assunto
+    const umaSugestao: Modelo = async () => ({
+      r: resp({
+        fala: [{ orig: 'The monks painted the Book of Kells around the year 800.', rom: '', pt: 'Os monges pintaram o Livro de Kells por volta do ano 800.' }],
+        assunto: 'Book of Kells',
+        sugestoes: [{ orig: 'How long did it take?', rom: '', pt: 'Quanto tempo levou?' }],
+      }),
+      m: { modelo: 'x', latenciaMs: 10, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0.0001, origem: 'api' },
+    })
+    const r1 = await processarTurno(p, pedMaeve('t-api-1sug', 'What can you tell me about these monks?'), depsDublin(umaSugestao))
+    conferirSugestoes(r1.resposta.sugestoes, 'en', 'API com 1 sugestão')
+    expect(r1.resposta.sugestoes[0].orig).toBe('How long did it take?')
+    expect(r1.resposta.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(r1.resposta.sugestoes.some(s => /Book of Kells|manuscript/i.test(s.orig))).toBe(true)
+
+    // API devolve 0 sugestões: preenche 2-3 sugestões ligadas à fala/objeto
+    const zeroSugestoes: Modelo = async () => ({
+      r: resp({
+        fala: [{ orig: 'Look at the illuminated letters in the manuscript.', rom: '', pt: 'Olhe as letras iluminadas no manuscrito.' }],
+        assunto: 'manuscrito',
+        sugestoes: [],
+      }),
+      m: { modelo: 'x', latenciaMs: 10, entrada: 10, saida: 10, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0.0001, origem: 'api' },
+    })
+    const r0 = await processarTurno(p, pedMaeve('t-api-0sug', 'Tell me more about the pages.'), depsDublin(zeroSugestoes))
+    conferirSugestoes(r0.resposta.sugestoes, 'en', 'API com 0 sugestões')
+    expect(r0.resposta.sugestoes.some(s => RE_APRES_EN.test(s.orig))).toBe(false)
+    expect(r0.resposta.sugestoes.some(s => /manuscript|Book of Kells/i.test(s.orig))).toBe(true)
+  })
+
+  it('gera sugestões contextuais válidas nos 6 idiomas (rom vazio em latinos e preenchido em ja/zh/arz)', () => {
+    const casos = [
+      { lang: 'en', cidade: 'dublin', npc: 'maeve', assunto: 'manuscrito', entrada: 'Tell me about these monks.' },
+      { lang: 'de', cidade: 'freiburg', npc: 'hug', assunto: 'padaria', entrada: 'Was backen Sie heute?' },
+      { lang: 'fr', cidade: 'strasbourg', npc: 'roux', assunto: 'padaria', entrada: 'Qu’est-ce qui est bon ici ?' },
+      { lang: 'ja', cidade: 'kyoto', npc: 'haruto', assunto: 'ferramentas', entrada: 'それは何の道具ですか？' },
+      { lang: 'zh', cidade: 'xian', npc: 'laoma', assunto: 'comida', entrada: '这里有什么好吃的？' },
+      { lang: 'arz', cidade: 'cairo', npc: 'sayyid', assunto: 'livraria', entrada: 'عندك كتب قديمة؟' },
+    ] as const
+
+    for (const c of casos) {
+      const ficha = FICHAS[c.cidade][c.npc]
+      const itens = curriculoDe(c.lang)!.itens
+      const unidadeApres = PERCURSOS[c.lang].unidades[0]?.alvos ?? []
+
+      // Com objetos da ficha
+      const sugs = sugestoesContextuais({
+        ficha, itens, assunto: c.assunto, entrada: c.entrada, unidadeAlvos: unidadeApres,
+        ultimasFalas: ficha.objetos[0] ? [{ orig: ficha.objetos[0].orig, rom: ficha.objetos[0].rom, pt: ficha.objetos[0].pt }] : [],
+      })
+      conferirSugestoes(sugs, c.lang, `${c.lang} com objetos`)
+
+      // Sem objetos nem oportunidades (fallback geral do idioma, nunca apresentação solta)
+      const fichaSemObjetos = { ...ficha, objetos: [], oportunidades: [], oferece: [] }
+      const gerais = sugestoesContextuais({
+        ficha: fichaSemObjetos, itens, assunto: c.assunto, entrada: c.entrada, unidadeAlvos: unidadeApres,
+      })
+      conferirSugestoes(gerais, c.lang, `${c.lang} fallback geral`)
+    }
+  })
+
+  it('restringe itens de apresentação da unidadeAtual apenas a cumprimento/apresentação', () => {
+    const alvosApres = ['en.can.cumprimentar', 'en.can.apresentar-se', 'en.can.nacionalidade']
+    const fichaSemObjetos = { ...MAEVE, objetos: [], oportunidades: [], oferece: [] }
+
+    // Em cumprimento/apresentação: os alvos de apresentação são permitidos
+    const noCumprimento = sugestoesContextuais({
+      ficha: fichaSemObjetos,
+      itens: ITENS_EN,
+      assunto: 'cumprimento',
+      entrada: 'Hello!',
+      unidadeAlvos: alvosApres,
+    })
+    conferirSugestoes(noCumprimento, 'en', 'cumprimento')
+    expect(noCumprimento.some(s => /\b(?:hello|my name is|i am from)\b/i.test(s.orig))).toBe(true)
+
+    // Fora de cumprimento/apresentação: os mesmos alvos são bloqueados (mesmo sem objetos na ficha)
+    const foraDoCumprimento = sugestoesContextuais({
+      ficha: fichaSemObjetos,
+      itens: ITENS_EN,
+      assunto: 'manuscrito',
+      entrada: 'What can you tell me about these monks?',
+      unidadeAlvos: alvosApres,
+      existentes: [{ orig: 'My name is Caio.', rom: '', pt: 'Meu nome é Caio.' }],
+    })
+    conferirSugestoes(foraDoCumprimento, 'en', 'fora de cumprimento')
+    expect(foraDoCumprimento.some(s => /\b(?:hello|my name is|i am from|i'm from)\b/i.test(s.orig))).toBe(false)
+
+    // Também vale para despedir-se em alemão
+    const itensDe = curriculoDe('de')!.itens
+    const hugSemObj = { ...FICHAS.freiburg.hug, objetos: [], oportunidades: [], oferece: [] }
+    const deFora = sugestoesContextuais({
+      ficha: hugSemObj,
+      itens: itensDe,
+      assunto: 'padaria',
+      entrada: 'Was gibt es heute?',
+      unidadeAlvos: ['de.can.cumprimentar', 'de.can.despedir-se', 'de.can.apresentar-se'],
+    })
+    conferirSugestoes(deFora, 'de', 'de fora de cumprimento')
+    expect(deFora.some(s => /\b(?:hallo|tschüss|ich bin|ich heiße)\b/i.test(s.orig))).toBe(false)
   })
 })
 
