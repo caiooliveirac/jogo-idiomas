@@ -213,9 +213,11 @@ export function montarCliente2D(opcoes: OpcoesCliente2D = {}): Cliente2DHandle {
 
     if (alvo.tipo === 'npc') {
       ui.abrirConversaNpc(alvo.npc.id, alvo.npc.rotulo, alvo.npc.papel, null)
-      const turno = await sessao.abrirConversa(alvo.npc.id)
-      if (ui.painelAtivo() === 'dialogo' && ui.npcAtual() === alvo.npc.id) {
-        ui.exibirTurnoNpc(turno)
+      try {
+        const turno = await sessao.abrirConversa(alvo.npc.id)
+        if (ui.painelAtivo() === 'dialogo' && ui.npcAtual() === alvo.npc.id) ui.exibirTurnoNpc(turno)
+      } catch {
+        ui.falhaAbertura()
       }
       sincronizarHud()
       return alvo
@@ -400,7 +402,7 @@ export function montarCliente2D(opcoes: OpcoesCliente2D = {}): Cliente2DHandle {
   const bootCard = doc.getElementById('boot-2d')
   if (bootCard) bootCard.hidden = true
   const statusEl = doc.getElementById('boot-2d-status')
-  if (statusEl) statusEl.textContent = 'Motor 2D pronto (Canvas 2D · sem Three.js).'
+  if (statusEl) statusEl.textContent = 'Motor 2D pronto (Canvas 2D · Canvas puro).'
 
   return {
     canvas: canvasEl,

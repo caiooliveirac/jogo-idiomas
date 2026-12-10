@@ -171,14 +171,18 @@ async function fetchComTimeout(
   url: string,
   init: RequestInit,
   timeoutMs: number,
-): Promise<{ ok: true; resp: Response } | { ok: false; motivo: 'timeout' | 'erro-rede' }> {
+): Promise<{ ok: true; resp: Response; corpo: string } | { ok: false; motivo: 'timeout' | 'erro-rede' }> {
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null
   let timer: ReturnType<typeof setTimeout> | undefined
   let expirou = false
-  const promessaFetch = f(url, { ...init, ...(ctl ? { signal: ctl.signal } : {}) })
+  // O timeout cobre também o corpo HTTP: headers sem JSON completo não podem prender a UI.
+  const promessaFetch = Promise.resolve().then(async () => {
+    const resp = await f(url, { ...init, ...(ctl ? { signal: ctl.signal } : {}) })
+    return { resp, corpo: resp.ok ? await resp.text() : '' }
+  })
   if (!(timeoutMs > 0)) {
     try {
-      return { ok: true, resp: await promessaFetch }
+      return { ok: true, ...await promessaFetch }
     } catch {
       return { ok: false, motivo: 'erro-rede' }
     }
@@ -191,8 +195,8 @@ async function fetchComTimeout(
     }, timeoutMs)
   })
   try {
-    const resp = await Promise.race([promessaFetch, promessaTimeout])
-    return { ok: true, resp }
+    const resposta = await Promise.race([promessaFetch, promessaTimeout])
+    return { ok: true, ...resposta }
   } catch (err) {
     const msg = err instanceof Error ? err.message : ''
     return { ok: false, motivo: expirou || /timeout|abort/i.test(msg) ? 'timeout' : 'erro-rede' }
@@ -248,7 +252,7 @@ async function tentarTurnoServidor(
   if (!tentativa.resp.ok) return { motivo: 'erro-http' }
   let dado: unknown
   try {
-    dado = await tentativa.resp.json()
+    dado = JSON.parse(tentativa.corpo)
   } catch {
     return { motivo: 'resposta-invalida' }
   }

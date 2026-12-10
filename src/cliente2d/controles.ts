@@ -334,6 +334,9 @@ export function criarControles2D(opcoes: OpcoesControles2D): Controlador2D {
     if (estaBloqueado()) return
 
     if (e.key === 'Enter' || e.key === ' ') {
+      // Preserve a ativação nativa de botões e links focados pelo teclado.
+      const tag = (e.target as HTMLElement | null)?.tagName?.toUpperCase()
+      if (tag === 'BUTTON' || tag === 'A') return
       e.preventDefault?.()
       if (!e.repeat) aoInteragir()
       return
