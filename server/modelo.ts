@@ -87,19 +87,22 @@ export function criarControleOrcamento(opts: {
 }
 
 export type ChamadaModeloComSinal = ChamadaModelo & { signal?: AbortSignal }
-/** `aoFala`: chamada UMA vez, assim que o array "fala" do JSON termina de chegar (streaming), antes do resto. */
+/** `aoFala`: chamada a cada balão novo da fala (lista acumulada), enquanto o resto do JSON ainda chega (streaming). */
 export type OpcoesChamadaModelo = { signal?: AbortSignal; aoFala?: (fala: Fala[]) => void }
 
 /**
- * Lê o array "fala" de um JSON ainda incompleto (texto parcial do streaming). Devolve as falas só quando o array
- * já fechou; antes disso, null. Varre respeitando strings e escapes para não confundir colchete dentro de texto.
+ * Lê as falas já completas do array "fala" de um JSON ainda incompleto (texto parcial do streaming): cada balão
+ * entra assim que o objeto dele fecha, mesmo com o array ainda aberto. Varre respeitando strings e escapes para
+ * não confundir chave ou colchete dentro de texto. Sem nenhum balão pronto: null.
  */
 export function falaDoJsonParcial(texto: string): Fala[] | null {
   const m = /"fala"\s*:\s*\[/.exec(texto)
   if (!m) return null
   const ini = m.index + m[0].length - 1
+  const falas: Fala[] = []
   let prof = 0
   let emStr = false
+  let inicioObj = -1
   for (let i = ini; i < texto.length; i++) {
     const ch = texto[i]
     if (emStr) {
@@ -108,22 +111,24 @@ export function falaDoJsonParcial(texto: string): Fala[] | null {
       continue
     }
     if (ch === '"') emStr = true
-    else if (ch === '[' || ch === '{') prof++
-    else if (ch === ']' || ch === '}') {
+    else if (ch === '[' || ch === '{') {
+      prof++
+      if (ch === '{' && prof === 2) inicioObj = i
+    } else if (ch === ']' || ch === '}') {
       prof--
-      if (prof === 0) {
+      if (ch === '}' && prof === 1 && inicioObj >= 0) {
         try {
-          const arr = JSON.parse(texto.slice(ini, i + 1)) as unknown
-          if (!Array.isArray(arr)) return null
-          const falas = arr.filter((x): x is Fala => Boolean(x) && typeof x === 'object'
-            && typeof (x as Fala).orig === 'string' && (x as Fala).orig.trim() !== '')
-            .map(x => ({ orig: x.orig, rom: typeof x.rom === 'string' ? x.rom : '', pt: typeof x.pt === 'string' ? x.pt : '' }))
-          return falas.length ? falas : null
-        } catch { return null }
+          const x = JSON.parse(texto.slice(inicioObj, i + 1)) as Partial<Fala> | null
+          if (x && typeof x.orig === 'string' && x.orig.trim()) {
+            falas.push({ orig: x.orig, rom: typeof x.rom === 'string' ? x.rom : '', pt: typeof x.pt === 'string' ? x.pt : '' })
+          }
+        } catch { /* objeto malformado: ignora */ }
+        inicioObj = -1
       }
+      if (prof === 0) break
     }
   }
-  return null
+  return falas.length ? falas : null
 }
 export type ModeloComSinal = (c: ChamadaModeloComSinal, opts?: OpcoesChamadaModelo) => Promise<{ r: RespostaNpc; m: Metricas } | null>
 export type { Modelo }
@@ -347,19 +352,19 @@ export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): Model
         // Streaming: a fala do morador sai assim que o array "fala" fecha (2–3 s), o resto (ensino, sugestões,
         // memória) segue chegando. O resultado final é o mesmo da chamada sem streaming.
         const st = client.messages.stream(params, signal ? { signal } : undefined)
-        let avisou = false
+        // Avisa a cada balão novo que fecha (lista acumulada): o primeiro aparece sem esperar os outros.
+        let avisadas = 0
         st.on('text', (_delta: string, snapshot: string) => {
-          if (avisou) return
           const f = falaDoJsonParcial(snapshot)
-          if (!f) return
-          avisou = true
+          if (!f || f.length <= avisadas) return
+          avisadas = f.length
           try { aoFala(f) } catch { /* quem escuta não derruba o turno */ }
         })
         try {
           resp = await st.finalMessage()
         } catch (e) {
           // Streaming falhou sem ser cancelamento e sem a fala ter saído: tenta uma vez do jeito clássico.
-          if (avisou || signal?.aborted || ehErroAbortado(e)) throw e
+          if (avisadas > 0 || signal?.aborted || ehErroAbortado(e)) throw e
           resp = await client.messages.create(params, signal ? { signal } : undefined)
         }
       } else {
