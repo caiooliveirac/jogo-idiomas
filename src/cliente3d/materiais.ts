@@ -875,6 +875,31 @@ export function obterMaterialBasico(
   return mat
 }
 
+/** Libera recursos que não pertencem à cena ativa; o gradiente toon é compartilhado. */
+export function descartarMateriaisForaDaCena(cena: THREE.Object3D): void {
+  const usados = new Set<THREE.Material>()
+  const texturasUsadas = new Set<THREE.Texture>()
+  cena.traverse(obj => {
+    if (!(obj instanceof THREE.Mesh)) return
+    for (const mat of Array.isArray(obj.material) ? obj.material : [obj.material]) {
+      usados.add(mat)
+      for (const valor of Object.values(mat)) {
+        if (valor instanceof THREE.Texture) texturasUsadas.add(valor)
+      }
+    }
+  })
+  for (const [chave, mat] of cacheMateriais) {
+    if (usados.has(mat)) continue
+    mat.dispose()
+    cacheMateriais.delete(chave)
+  }
+  for (const [chave, tex] of cacheTexturas) {
+    if (texturasUsadas.has(tex)) continue
+    tex.dispose()
+    cacheTexturas.delete(chave)
+  }
+}
+
 /** Descarta todos os materiais e texturas compartilhados em cache para liberar memória GPU. */
 export function descartarCacheMateriais(): void {
   for (const mat of cacheMateriais.values()) {

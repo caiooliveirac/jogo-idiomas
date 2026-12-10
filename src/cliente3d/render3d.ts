@@ -17,11 +17,13 @@ import {
 import {
   ESCALA_TILE_3D,
   construirMapa3D,
+  alturaPiso3D,
   type Mapa3DConstruido,
 } from './cenarios.ts'
 import {
   PALETA_DIORAMA,
   descartarCacheMateriais,
+  descartarMateriaisForaDaCena,
   obterMaterialBasico,
 } from './materiais.ts'
 import {
@@ -95,6 +97,8 @@ export interface MetricasCena3D {
   readonly triangulos: number
   readonly objetosRenderizaveis: number
   readonly instancedMeshes: number
+  readonly objetosComSombra: number
+  readonly triangulosComSombra: number
   readonly materiaisUnicos: number
   readonly geometriasUnicas: number
   readonly pixelRatio: number
@@ -159,6 +163,8 @@ export function medirCena3D(
   let triangulos = 0
   let objetosRenderizaveis = 0
   let instancedMeshes = 0
+  let objetosComSombra = 0
+  let triangulosComSombra = 0
   const materiais = new Set<THREE.Material>()
   const geometrias = new Set<THREE.BufferGeometry>()
 
@@ -168,7 +174,12 @@ export function medirCena3D(
       const ehInstanciado = obj instanceof THREE.InstancedMesh
       if (ehInstanciado) instancedMeshes++
       const qtdInstancias = ehInstanciado ? obj.count : 1
-      triangulos += calcularTriangulosGeometria(obj.geometry) * qtdInstancias
+      const tris = calcularTriangulosGeometria(obj.geometry) * qtdInstancias
+      triangulos += tris
+      if (obj.castShadow) {
+        objetosComSombra++
+        triangulosComSombra += tris
+      }
       geometrias.add(obj.geometry)
       if (Array.isArray(obj.material)) {
         for (const m of obj.material) materiais.add(m)
@@ -183,6 +194,8 @@ export function medirCena3D(
     triangulos,
     objetosRenderizaveis,
     instancedMeshes,
+    objetosComSombra,
+    triangulosComSombra,
     materiaisUnicos: materiais.size,
     geometriasUnicas: geometrias.size,
     pixelRatio: meta.pixelRatio,
@@ -241,9 +254,8 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
   const doc = opcoes.doc ?? (typeof document !== 'undefined' ? document : undefined)
   const win = opcoes.win !== undefined ? opcoes.win : (doc?.defaultView ?? (typeof window !== 'undefined' ? window : null))
 
-  motoresAtivos++
-
   const renderer = (opcoes.criarRenderer ?? criarRendererPadrao)(canvas)
+  motoresAtivos++
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -315,6 +327,7 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
   let pixelRatioAtual = 1
   let mapaConstruido: Mapa3DConstruido | null = null
   let cameraInicializada = false
+  let metricasSujas = true
 
   const alvoCameraAtual = new THREE.Vector3(0, 0, 0)
   let distanciaAtual: number = DISTANCIA_INTERIOR
@@ -324,6 +337,8 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
     triangulos: 0,
     objetosRenderizaveis: 0,
     instancedMeshes: 0,
+    objetosComSombra: 0,
+    triangulosComSombra: 0,
     materiaisUnicos: 0,
     geometriasUnicas: 0,
     pixelRatio: 1,
@@ -366,8 +381,11 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
     const mapa = obterMapa(mapaId)
     mapaConstruido = construirMapa3D(mapa)
     cena.add(mapaConstruido.grupo)
+    // O cache é global; só podar com um único motor para não invalidar outra cena.
+    if (motoresAtivos === 1) descartarMateriaisForaDaCena(cena)
     aplicarAtmosferaMapa(mapa)
     cameraInicializada = false
+    metricasSujas = true
     return mapaConstruido
   }
 
@@ -420,6 +438,7 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
     const larguraCss = Math.max(1, Math.floor(canvas.clientWidth || win?.innerWidth || 640))
     const alturaCss = Math.max(1, Math.floor(canvas.clientHeight || win?.innerHeight || 360))
 
+    metricasSujas = true
     camera.aspect = larguraCss / alturaCss
     camera.updateProjectionMatrix()
 
@@ -445,7 +464,11 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
     const { vx, vy } = posicaoVisualJogador3D(estado.jogador)
     const worldX = (vx + 0.5) * ESCALA_TILE_3D
     const worldZ = (vy + 0.5) * ESCALA_TILE_3D
-    const alturaPisoJogador = atual.mapa.id === 'interior-connolly' && vy <= 3.2 ? 0.055 : 0.025
+    const alturaPisoJogador = THREE.MathUtils.lerp(
+      alturaPiso3D(atual.mapa, estado.jogador.deX, estado.jogador.deY),
+      alturaPiso3D(atual.mapa, estado.jogador.x, estado.jogador.y),
+      THREE.MathUtils.clamp(estado.jogador.progressoPasso, 0, 1),
+    )
 
     chibiJogador.grupo.position.set(worldX, alturaPisoJogador, worldZ)
     atualizarAnimacaoChibi(chibiJogador, {
@@ -461,7 +484,7 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
     if (dest && dest.mapa === atual.mapa.id) {
       anelDestino.visible = true
       const pulso = 0.88 + Math.sin(tempoAtual * 0.008) * 0.14
-      anelDestino.position.set(dest.x + 0.5, 0.055, dest.y + 0.5)
+      anelDestino.position.set(dest.x + 0.5, alturaPiso3D(atual.mapa, dest.x, dest.y) + 0.012, dest.y + 0.5)
       anelDestino.scale.set(pulso, pulso, pulso)
       matAnelDestino.opacity = 0.65 + Math.sin(tempoAtual * 0.008) * 0.25
     } else {
@@ -488,18 +511,24 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
 
     renderer.render(cena, camera)
 
-    ultimasMetricas = medirCena3D(cena, atual.mapa.id, {
-      pixelRatio: pixelRatioAtual,
-      shadowMapTamanho: TAMANHO_SHADOW_MAP,
-      fovGraus: camera.fov,
-      anguloCameraGraus: calcularPitchCameraGraus(camera),
-    })
+    if (metricasSujas) {
+      metricasSujas = false
+      ultimasMetricas = medirCena3D(cena, atual.mapa.id, {
+        pixelRatio: pixelRatioAtual,
+        shadowMapTamanho: TAMANHO_SHADOW_MAP,
+        fovGraus: camera.fov,
+        anguloCameraGraus: pitchAtualGraus,
+      })
+    } else if (ultimasMetricas.anguloCameraGraus !== pitchAtualGraus) {
+      ultimasMetricas = { ...ultimasMetricas, anguloCameraGraus: pitchAtualGraus }
+    }
     return ultimasMetricas
   }
 
+  const raf = win?.requestAnimationFrame?.bind(win) ?? globalThis.requestAnimationFrame
+  const caf = win?.cancelAnimationFrame?.bind(win) ?? globalThis.cancelAnimationFrame
   const agendarProximo = () => {
     if (!rodando || pausado || destruido) return
-    const raf = win?.requestAnimationFrame ?? globalThis.requestAnimationFrame
     if (typeof raf !== 'function') return
     rafId = raf(ts => {
       rafId = null
@@ -514,7 +543,6 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
 
   const cancelarRaf = () => {
     if (rafId === null) return
-    const caf = win?.cancelAnimationFrame ?? globalThis.cancelAnimationFrame
     if (typeof caf === 'function') caf(rafId)
     rafId = null
   }
@@ -529,7 +557,7 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
 
   const aoResize = () => {
     redimensionar()
-    renderizarQuadro()
+    if (!pausado) renderizarQuadro()
   }
 
   const iniciar = () => {
@@ -614,6 +642,28 @@ export function criarRender3D(opcoes: OpcoesRender3D): MotorRender3D {
     camera.updateMatrixWorld(true)
     raycaster.setFromCamera(ndc, camera)
 
+    // Tocar no rosto do morador não equivale a tocar no piso atrás dele.
+    atual.grupo.updateMatrixWorld(true)
+    const alvos: THREE.Object3D[] = [...atual.npcs.values()].map(npc => npc.grupo)
+    if (estado.mostrarMala && atual.malaGrupo) alvos.push(atual.malaGrupo)
+    alvos.push(...atual.placasGrupos)
+    for (const hit of raycaster.intersectObjects(alvos, true)) {
+      let raiz = hit.object
+      while (raiz.parent && raiz.parent !== atual.grupo) raiz = raiz.parent
+      if (!alvos.includes(raiz)) continue
+      if (atual.placasGrupos.includes(raiz)) {
+        if (raiz instanceof THREE.InstancedMesh && hit.instanceId !== undefined) {
+          const placa = atual.mapa.placas[hit.instanceId]
+          if (placa) return { x: placa.x, y: placa.y }
+        }
+        // Placas internas podem compartilhar um painel físico (partidas).
+        const placa = atual.mapa.placas.reduce((melhor, p) =>
+          Math.hypot(p.x + 0.5 - hit.point.x, p.y + 0.5 - hit.point.z) <
+          Math.hypot(melhor.x + 0.5 - hit.point.x, melhor.y + 0.5 - hit.point.z) ? p : melhor)
+        return { x: placa.x, y: placa.y }
+      }
+      return { x: Math.floor(raiz.position.x), y: Math.floor(raiz.position.z) }
+    }
     const acerto = raycaster.ray.intersectPlane(planoChao, pontoImpacto)
     if (!acerto) return null
 

@@ -289,6 +289,15 @@ describe('auditoria estática, de licenças e de bundle do cliente /jogo/3d/', (
       expect(bundle2d.jsBruto).toBeGreaterThan(0)
       expect(bundle2d.chunksThree, 'dist/2d/index.html não pode carregar o chunk three').toEqual([])
       expect(bundle2d.threeBruto).toBe(0)
+      expect(existsSync(join(DIST_DIR, 'index.html'))).toBe(true)
+      if (process.env.METRICAS_3D) {
+        const proprio = bundle3d.arquivos.find(a => /\/cliente3d-[^/]+\.js$/.test(a))!
+        const buf = readFileSync(join(DIST_DIR, proprio))
+        console.log('BUNDLE_3D ' + JSON.stringify({
+          cliente3d: bundle3d, cliente2d: bundle2d, principal: medirGrafoBuild('index.html'),
+          assetsPublic3d, chunkProprio: { bruto: buf.length, gzip: gzipSync(buf).length },
+        }))
+      }
     },
   )
 })

@@ -13,7 +13,7 @@ import {
   SPAWN_INICIAL,
   type MapaId,
 } from '../cliente2d/mapa.ts'
-import { construirMapa3D } from './cenarios.ts'
+import { alturaPiso3D, construirMapa3D } from './cenarios.ts'
 import {
   contarCacheMateriais,
   descartarCacheMateriais,
@@ -409,6 +409,11 @@ describe('cena 3D de Dublin estilo diorama chibi', () => {
     expect(anguloDialogo).toBeGreaterThanOrEqual(45)
     expect(anguloDialogo).toBeLessThanOrEqual(55)
 
+    const mala = cenaInicial.getObjectByName('objeto-mala-verde')!
+    const materialMala = (mala.children.find(o => o instanceof THREE.Mesh) as THREE.Mesh).material as THREE.Material
+    const descarteMala = vi.fn()
+    materialMala.addEventListener('dispose', descarteMala)
+
     // Verifica orçamento 60fps para cada um dos 3 mapas e alternância da mala
     const mapasParaMedir: readonly { readonly id: MapaId; readonly x: number; readonly y: number }[] = [
       { id: 'exterior', x: 11, y: 10 },
@@ -436,6 +441,7 @@ describe('cena 3D de Dublin estilo diorama chibi', () => {
       }
 
       const metricas = motor.renderizarQuadro(2000)
+      if (process.env.METRICAS_3D) console.log("CENA_3D " + JSON.stringify(metricas))
       expect(metricas.mapaId).toBe(alvo.id)
       expect(metricas.triangulos, `triângulos em ${alvo.id}`).toBeLessThanOrEqual(35_000)
       expect(metricas.objetosRenderizaveis, `objetos em ${alvo.id}`).toBeLessThanOrEqual(220)
@@ -451,6 +457,8 @@ describe('cena 3D de Dublin estilo diorama chibi', () => {
         expect(stub.ultimaCena?.fog).toBeNull()
       }
     }
+
+    expect(descarteMala).toHaveBeenCalledOnce()
 
     // Pausa automática em visibilitychange e retomada limpa
     expect(motor.estaRodando()).toBe(true)
@@ -471,6 +479,21 @@ describe('cena 3D de Dublin estilo diorama chibi', () => {
     expect(dom.pendentesRaf()).toBe(0)
     expect(stub.chamadasDispose).toBe(1)
     expect(contarCacheMateriais()).toEqual({ materiais: 0, texturas: 0 })
+  })
+
+  it('mantém o canal aberto, pés na ponte e libera buffers instanciados', () => {
+    const mapa = MAPAS_DUBLIN_2D.exterior
+    const construido = construirMapa3D(mapa)
+    construido.grupo.updateMatrixWorld(true)
+    const agua = construido.grupo.getObjectByName('ext-rio-superficie')!
+    const raio = new THREE.Raycaster(new THREE.Vector3(5.5, 10, 10.5), new THREE.Vector3(0, -1, 0))
+    expect(raio.intersectObject(construido.grupo, true)[0]?.object).toBe(agua)
+    expect(alturaPiso3D(mapa, 11, 10)).toBeCloseTo(0.12)
+    const inst = construido.grupo.getObjectByName('ext-flores-inst') as THREE.InstancedMesh
+    const dispose = vi.fn()
+    inst.addEventListener('dispose', dispose)
+    construido.descartar()
+    expect(dispose).toHaveBeenCalledOnce()
   })
 
   it('projeta telaParaTile via Raycaster no centro da tela para o tile do jogador e devolve null fora do mapa', () => {
@@ -505,6 +528,12 @@ describe('cena 3D de Dublin estilo diorama chibi', () => {
 
     // Centro exato do retângulo do canvas (left=40, top=20, 800×600 -> centro = 440, 320)
     expect(motor.telaParaTile(440, 320)).toEqual({ x: 6, y: 7 })
+
+    // O toque na cabeça deve identificar o morador, não o piso ao fundo.
+    const npc = MAPAS_DUBLIN_2D['interior-connolly'].npcs[0]
+    const ponto = new THREE.Vector3(npc.x + 0.5, 0.95, npc.y + 0.5).project(stub.ultimaCamera!)
+    expect(motor.telaParaTile(40 + (ponto.x + 1) * 400, 20 + (1 - ponto.y) * 300))
+      .toEqual({ x: npc.x, y: npc.y })
 
     // Troca para o exterior em (11, 10) na Ha'penny Bridge
     estado = {
