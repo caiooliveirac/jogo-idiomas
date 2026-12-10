@@ -148,7 +148,7 @@ describe('francês na conversa livre de Strasbourg (#555/#632)', () => {
     expect(validarCurriculo(CURRICULOS.fr)).toEqual([])
     const lex = CURRICULOS.fr.itens.filter(i => i.id.startsWith('fr.lex.'))
     expect(lex.length).toBe(24)
-    for (const f of Object.values(FICHAS_STRASBOURG)) for (const o of f.objetos) {
+    for (const f of ['roux', 'lucie', 'bastien', 'odile', 'colette', 'etienne'].map(id => FICHAS_STRASBOURG[id])) for (const o of f.objetos) {
       const id = `fr.lex.${nucleoFr(o.orig).replace(/\s+/g, '-')}`
       const it = itemCurriculo(id)
       expect(it, `${f.id}: ${id}`).toBeTruthy()

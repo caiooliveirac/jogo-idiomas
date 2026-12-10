@@ -2,12 +2,16 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
+  CENARIOS_SUPORTADOS,
   LIMIARES_UX,
+  PERGUNTA_CENARIO_MAEVE,
   VIEWPORTS_CONVERSA,
   avaliarInvariantesConversa,
   cenaVisivelComPainel,
+  montarUrlJogo,
   parseArgs,
   resumirMedicaoPainel,
+  resumirTranscricaoCurta,
   retanguloNoViewport,
 } from './medir-conversa-mobile.mjs'
 
@@ -47,16 +51,28 @@ describe('scripts/medir-conversa-mobile.mjs (sem navegador)', () => {
   it('define viewports 390×844 e 1440×900, limiares UX e não gera capturas de tela', () => {
     expect(VIEWPORTS_CONVERSA.map(v => `${v.largura}x${v.altura}`)).toEqual(['390x844', '1440x900'])
     expect(LIMIARES_UX).toMatchObject({ leituraMinPx: 14, falaMinPx: 16, alvoMinPx: 44, maxSubpaineis: 1 })
+    expect(CENARIOS_SUPORTADOS).toContain('maeve')
     const src = readFileSync(new URL('./medir-conversa-mobile.mjs', import.meta.url), 'utf8')
     expect(src).not.toMatch(/\.screenshot\s*\(/)
   })
 
-  it('parseArgs aceita flags esperadas e rejeita --nivel inválido', () => {
-    expect(parseArgs([])).toMatchObject({ dist: 'dist', cidade: 'freiburg', nivel: 'A1', json: null, viewports: ['mobile', 'desktop'] })
+  it('parseArgs aceita --url, --npc, --cenario maeve e rejeita valores inválidos', () => {
+    expect(parseArgs([])).toMatchObject({ dist: 'dist', url: null, cidade: 'freiburg', npc: null, cenario: null, nivel: 'A1', json: null, viewports: ['mobile', 'desktop'] })
     expect(parseArgs(['--dist', 'out', '--cidade=cairo', '--nivel', 'B1', '--json=rel.json', '--so-mobile']))
       .toMatchObject({ dist: 'out', cidade: 'cairo', nivel: 'B1', json: 'rel.json', viewports: ['mobile'] })
+    expect(parseArgs(['--cenario', 'maeve', '--so-mobile']))
+      .toMatchObject({ cenario: 'maeve', cidade: 'dublin', npc: 'maeve', viewports: ['mobile'] })
+    expect(parseArgs(['--url', 'https://idiomas.mnrs.com.br/jogo/', '--cidade', 'dublin', '--npc', 'maeve', '--cenario=maeve']))
+      .toMatchObject({ url: 'https://idiomas.mnrs.com.br/jogo/', cidade: 'dublin', npc: 'maeve', cenario: 'maeve' })
     expect(parseArgs(['--so-desktop']).viewports).toEqual(['desktop'])
     expect(() => parseArgs(['--nivel', 'C2'])).toThrow(/--nivel inválido/)
+    expect(() => parseArgs(['--cenario', 'desconhecido'])).toThrow(/--cenario inválido/)
+    expect(() => parseArgs(['--url', 'ftp://invalido'])).toThrow(/--url inválido/)
+
+    const urlMontada = montarUrlJogo('https://idiomas.mnrs.com.br/jogo-preview/p1/?foo=1', { cidade: 'dublin', nivel: 'A1' })
+    expect(urlMontada).toContain('foo=1')
+    expect(urlMontada).toContain('cidade=dublin')
+    expect(urlMontada).toContain('nivel=A1')
   })
 
   it('retanguloNoViewport e cenaVisivelComPainel validam enquadramento em mobile e desktop', () => {
@@ -142,10 +158,113 @@ describe('scripts/medir-conversa-mobile.mjs (sem navegador)', () => {
     }, VP_MOBILE)
     expect(painel.campoDentroViewport).toBe(false)
     expect(painel.alvosAbaixoPiso).toHaveLength(1)
-    const rel = avaliarInvariantesConversa({ nivel: 'A1', viewports: [{
-      viewport: VP_MOBILE, entrada: { paineisAbertos: 0 }, pertoMorador: { paineisAbertos: 0 },
-      cena: painel, conversaLivre: painel, errosConsole: [],
-    }] })
+    const rel = avaliarInvariantesConversa({
+      nivel: 'A1',
+      viewports: [{
+        viewport: VP_MOBILE,
+        entrada: { paineisAbertos: 0 },
+        pertoMorador: { paineisAbertos: 0 },
+        cena: painel,
+        conversaLivre: painel,
+        errosConsole: [],
+      }],
+    })
     expect(rel.falhas).toEqual(expect.arrayContaining([expect.stringContaining('livreRespostasA1Visiveis')]))
+  })
+
+  it('avalia cenário Maeve (falha simulada, preservação, retomada sem duplicar) e imprime transcrição curta com origem/motivo', () => {
+    const cenarioOk = {
+      nome: 'maeve',
+      npc: 'maeve',
+      turnos: [
+        {
+          etapa: 'abertura',
+          entrada: '',
+          turnoId: 't-0',
+          origem: 'api',
+          motivoLocal: null,
+          detalheLocal: '',
+          falas: ['Hi! Welcome to Trinity! Have you seen the Book of Kells yet?'],
+          sugestoesVisiveis: ['Yes, I love it!', 'What is the Book of Kells?'],
+          rodape: '',
+        },
+        {
+          etapa: 'falha-simulada',
+          entrada: PERGUNTA_CENARIO_MAEVE,
+          turnoId: 't-1',
+          origem: 'local',
+          motivoLocal: 'provedor',
+          detalheLocal: 'teto-diario',
+          limiteLocal: true,
+          perguntaPreservada: true,
+          controleRetomarVisivel: true,
+          baloesJogador: 1,
+          repetiuAbertura: false,
+          sugestoesSemApresentacaoGenerica: true,
+          falas: ['Sorry, I’m a bit tied up right now. Catch me in a minute!'],
+          sugestoesVisiveis: ['It’s beautiful!', 'What is the Book of Kells?'],
+          rodape: 'modelo indisponível ou no limite agora: modo local',
+        },
+        {
+          etapa: 'retomada',
+          entrada: PERGUNTA_CENARIO_MAEVE,
+          turnoIdAnterior: 't-1',
+          turnoId: 't-2',
+          turnoIdNovo: true,
+          origem: 'api',
+          motivoLocal: null,
+          detalheLocal: '',
+          baloesJogador: 1,
+          avisoSubstituido: true,
+          falas: ['The monks worked in scriptoria for years using lapis lazuli and gold leaf.'],
+          sugestoesVisiveis: ['Did they use real gold?', 'Can we see the Long Room?'],
+          rodape: '',
+        },
+      ],
+    }
+
+    const linhas = resumirTranscricaoCurta(cenarioOk)
+    expect(linhas).toHaveLength(3)
+    expect(linhas[0]).toContain('origem=api')
+    expect(linhas[1]).toContain('origem=local(provedor:teto-diario)')
+    expect(linhas[1]).toContain('preservada=true')
+    expect(linhas[2]).toContain('baloesJogador=1')
+    expect(linhas[2]).toContain('turnoNovo=true')
+
+    const ok = avaliarInvariantesConversa({
+      cenario: 'maeve',
+      nivel: 'A1',
+      urlRemota: false,
+      viewports: [{
+        viewport: VP_MOBILE,
+        conversaLivre: resumirMedicaoPainel(amostraConforme(VP_MOBILE), VP_MOBILE),
+        cenario: cenarioOk,
+        errosConsole: [],
+      }],
+    })
+    expect(ok.aprovado).toBe(true)
+    expect(ok.falhas).toEqual([])
+
+    // Reprova falso "sem conexão" em erro de provedor e duplicação de balão na retomada
+    const cenarioRuim = structuredClone(cenarioOk)
+    cenarioRuim.turnos[1].rodape = 'sem conexão: conversa local'
+    cenarioRuim.turnos[2].baloesJogador = 2
+    cenarioRuim.turnos[1].falas.push(cenarioRuim.turnos[0].falas[0])
+    cenarioRuim.turnos[1].sugestoesVisiveis = ['Do you like music?', 'I like the park.']
+    cenarioRuim.turnos[2].falas.push(cenarioRuim.turnos[1].falas[0])
+    const ruim = avaliarInvariantesConversa({
+      cenario: 'maeve',
+      nivel: 'A1',
+      urlRemota: false,
+      viewports: [{
+        viewport: VP_MOBILE,
+        conversaLivre: resumirMedicaoPainel(amostraConforme(VP_MOBILE), VP_MOBILE),
+        cenario: cenarioRuim,
+        errosConsole: [],
+      }],
+    })
+    expect(ruim.aprovado).toBe(false)
+    expect(ruim.falhas.some(f => f.includes('cenarioFalhaIndicaLimite'))).toBe(true)
+    expect(ruim.falhas.some(f => f.includes('cenarioRetomadaSemDuplicar'))).toBe(true)
   })
 })

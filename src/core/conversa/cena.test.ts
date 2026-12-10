@@ -21,7 +21,7 @@ const jogo = (cidade: string): Game => newGame(world.cities[cidade].content, wor
 /** Moradores com ficha cuja cena roteirizada a conversa livre substitui, e que têm cena pendente fechável. */
 function substituidos(cidade: string) {
   const g = jogo(cidade)
-  return g.city.npcs.filter(n => FICHAS[cidade]?.[n.id] && substituiCena(g, n.id)).map(n => ({ npc: n, p: cenaPendente(g, n.id) })).filter(x => x.p)
+  return g.city.npcs.filter(n => FICHAS[cidade]?.[n.id] && !FICHAS[cidade]?.[n.id]?.cenaPrimeiro && substituiCena(g, n.id)).map(n => ({ npc: n, p: cenaPendente(g, n.id) })).filter(x => x.p)
 }
 
 /** Diz, passo a passo, a primeira resposta certa de cada passo, como o jogador faria na conversa livre. */

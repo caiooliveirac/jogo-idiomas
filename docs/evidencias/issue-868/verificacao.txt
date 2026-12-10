@@ -1,0 +1,39 @@
+Issue #868 (parte r3r3t2 da missão #819) — Evidências de verificação
+Data: 2026-12-09
+Branch: agente/868-escrever-8-fichas-autorais-e-jeito-de-en
+
+1) Cobertura autoral (0 fichas derivadas restantes):
+- Cairo (src/content/conversa/cairo.ts): 10/10 fichas autorais
+  - 6 existentes enriquecidas com jeitoDeEnsinar distinto: sayyid, salma, nadia, karim, hasan, tarek
+  - 4 promovidas de derivadas para autorais com cenaPrimeiro: true e genero: zeinab (f), hoda (f), omar (m), amira (f)
+  - Venda preservada exclusivamente no sayyid (shai, 150)
+  - 10/10 valores de jeitoDeEnsinar não vazios e distintos
+- Xi'an (src/content/conversa/xian.ts): 10/10 fichas autorais
+  - 6 existentes enriquecidas com jeitoDeEnsinar distinto: laoma, xiaoyun, laobai, yangayi, laozhou, hejie
+  - 4 promovidas de derivadas para autorais com cenaPrimeiro: true e genero: liushifu (m), aqiang (m), fangli (f), sujing (f)
+  - Venda preservada exclusivamente no laoma (paomo, 300)
+  - 10/10 valores de jeitoDeEnsinar não vazios e distintos
+- Base canônica (src/content/data/conhecimento.json):
+  - Adicionados os 8 perfis canônicos (zeinab, hoda, omar, amira, liushifu, aqiang, fangli, sujing) com place existente no mapa e simetria completa entre knownIntents e owners (exigido por src/core/conhecimento-revisao.test.ts).
+
+2) Testes direcionados:
+$ npx vitest run src/core/conversa/cairo.test.ts src/core/conversa/xian.test.ts server/cairo-api.test.ts server/xian-api.test.ts
+  ✓ src/core/conversa/cairo.test.ts (37 tests)
+  ✓ src/core/conversa/xian.test.ts (43 tests)
+  ✓ server/cairo-api.test.ts (8 tests)
+  ✓ server/xian-api.test.ts (8 tests)
+  Test Files  4 passed (4) | Tests  96 passed (96)
+
+$ npx vitest run src/core/conhecimento.test.ts src/core/conhecimento-cidades.test.ts src/core/conhecimento-revisao.test.ts src/core/conhecimento-destaques.test.ts src/ui/hud.test.ts
+  Test Files  5 passed (5) | Tests  130 passed (130)
+
+3) Verificação completa e build:
+$ npm run check && npm run build
+  - scripts/vozes.mjs --juntar: 7274 clipes de 6 cidades → public/voz/manifest.json
+  - scripts/assets-mobile.mjs --indice: 160 ativos → public/perfis-assets.json
+  - tsc -p .: 0 erros
+  - vitest run: Test Files 273 passed (273) | Tests 4410 passed | 1 expected fail | 1 skipped (4412)
+  - scripts/peso.mjs, curriculo.mjs --checar, lista-alvo.mjs --checar, validar-entrega.mjs, escala.mjs: OK
+  - vite build (client): built in 1.42s
+  - vite build (server SSR): built in 416ms
+  Exit code: 0

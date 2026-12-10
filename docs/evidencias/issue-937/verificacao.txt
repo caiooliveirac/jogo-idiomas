@@ -1,0 +1,50 @@
+Issue #937 (parte r5t1 da #819) — Evidências de verificação
+Branch: agente/937-consolidar-e-completar-4-fichas-de-dubli
+Commit principal: 87044fd9
+
+1. Verificação de zona
+Comando: npm run zonas -- --base origin/mission/819 --zona cidade:dublin
+Resultado: exit 0 — "dentro da zona cidade:dublin (6 arquivos)"
+Arquivos alterados na zona cidade:dublin:
+- src/content/conversa/dublin.ts
+- src/content/dublin-lexico.ts
+- src/content/curriculo/en.ts
+- docs/curriculo/matriz-en.md
+- src/core/conversa/dublin.test.ts
+- src/core/dublin-curriculo.test.ts
+
+2. Testes direcionados da zona cidade:dublin
+Comando: npx vitest run src/core/conversa/dublin.test.ts src/core/dublin-curriculo.test.ts src/core/dublin-conhecimento.test.ts server/dublin-api.test.ts
+Resultado: exit 0 — 4 passed (4), 76 passed (76)
+- src/core/conversa/dublin.test.ts: 24 passed
+- src/core/dublin-curriculo.test.ts: 13 passed
+- src/core/dublin-conhecimento.test.ts: 36 passed
+- server/dublin-api.test.ts: 3 passed
+
+3. Currículo e matriz EN
+Comando: npm run curriculo -- --checar
+Resultado: exit 0 — "matriz do currículo em dia"
+Resumo EN: 86 itens (jogo-dublin: 30 itens; lista-alvo-en: 14 itens; en.licao.jogo-dublin-00: 29 itens lex derivados do conteúdo)
+
+4. Novos itens en.lex.* cobertos para Rónán, Fiona, Eoin e Siobhán
+- en.lex.bridge (em LEX_DUBLIN e expandido em curriculoEn)
+- en.lex.river
+- en.lex.arch
+- en.lex.notebook
+- en.lex.red-collar
+- en.lex.lead
+- en.lex.bench
+- en.lex.lake
+- en.lex.flowerbed
+(Mais en.lex.suitcase e en.lex.door já existentes para Eoin.)
+
+5. Verificação completa e build
+Comando: npm run check && npm run build
+Resultado: exit 0
+- tsc -p .: 0 erros
+- vitest run: Test Files 275 passed (275) | Tests 4443 passed | 1 expected fail | 1 skipped (4445)
+- peso fixo por sessão: 7253 B (~2072 tokens)
+- curriculo --checar: matriz do currículo em dia
+- lista-alvo (de A1/A2), validar-entrega, escala: exit 0
+- vite build (app): built in 1.40s
+- vite build (server): built in 432ms

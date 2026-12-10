@@ -1,0 +1,14 @@
+{"t":1796819040000,"npc":"eoin","ok":true,"esforco":"medium","custoUsd":0.05,"latenciaMs":800}
+{"t":1796819100000,"npc":"eoin","erro":"teto-diario"}
+{"t":1796819100001,"tipo":"turno-local","morador":"eoin","motivoLocal":"provedor","detalheLocal":"teto-diario"}
+{"t":1796819102000,"npc":"eoin","erro":"sem-chave"}
+{"t":1796819103000,"npc":"eoin","erro":"500 erro fictício"}
+{"t":1796819104000,"tipo":"turno-local","morador":"eoin","motivoLocal":"provedor","detalheLocal":"erro-api"}
+{"t":1796819105000,"npc":"eoin","ok":true,"esforco":"medium","custoUsd":0.07,"latenciaMs":2000}
+{"t":1796819105001,"npc":"maeve","erro":"abortado"}
+{"t":1796819105002,"tipo":"tts","npc":"eoin","erro":"teto-diario"}
+{"t":1796819106000,"npc":"ronan","ok":false,"stop":"refusal","custoUsd":0.01}
+{"t":1796819107000,"npc":"ronan","ok":false,"stop":"end_turn","custoUsd":0.01}
+{"t":1796819108000,"npc":"maeve","assistente":"traduzir","ok":true,"esforco":"low","custoUsd":0.11,"latenciaMs":300}
+{"t":1796819109000,"npc":"maeve","assistente":"ideias","erro":"teto-diario"}
+{"t":1796819460000,"npc":"eoin","ok":true,"esforco":"low","custoUsd":0.02,"latenciaMs":500}

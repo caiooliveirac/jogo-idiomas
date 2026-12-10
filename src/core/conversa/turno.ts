@@ -5,13 +5,13 @@ import type { ItemCurriculo } from '../curriculo.ts'
 import { conferirAcertos, correcoesValidas, errosParaRever, juntarErros, registrarErros } from './erros.ts'
 import { normalizar } from './escrita.ts'
 import { fracaoNativa, nomeIdioma, parecePortuguesBr, SAUDACAO_LOCAL } from './escrita.ts'
-import { pedidoLocalNaoLatino, respostaLocal, sugestoesDosItens } from './local.ts'
+import { pedidoLocalNaoLatino, respostaLocal, sugestoesContextuais, sugestoesDosItens } from './local.ts'
 import {
   acharItens, APOIO_POR_FUNCAO_AJUDA, aplicarMemoria, boatosDentroDoMundo, lacunas, lembrancasPertinentes, memoriaVazia, nivelIndex,
   normalizarMemoria, normalizarRegistro, observarTurno, registrar, registroVazio, repertorio, unidadeAtual, validarAcao,
   type RegistroAprendizado,
 } from './motor.ts'
-import type { AjudasDoTurno, Contexto, ContextoTarefa, EstadoAula, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, PautaAula, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTarefaTurno, ResultadoTurno } from './tipos.ts'
+import type { AjudasDoTurno, Contexto, ContextoTarefa, EstadoAula, Evidencia, Fala, Ficha, MemoriaNpc, Metricas, MotivoLocal, PautaAula, PedidoEscutaTurno, PedidoTurno, Percurso, RespostaNpc, ResultadoEscutaTurno, ResultadoTarefaTurno, ResultadoTurno } from './tipos.ts'
 import { adaptacaoPara, avaliarOportunidades, contemFrase, idVariante } from './adaptacao.ts'
 import { idEvidencia, langDe } from './livro.ts'
 import { nivelAutonomo, TETO_EVIDENCIAS_IDIOMA } from './motor.ts'
@@ -83,7 +83,19 @@ export function normalizarPartida(raw: unknown): Partida {
   return { v: 1, registro: normalizarRegistro(o.registro), relacoes, conversas: [...(o.conversas ?? [])].slice(-300), turnos: { ...(o.turnos ?? {}) } }
 }
 
-export interface ChamadaModelo { ficha: Ficha; historico: { quem: 'jogador' | 'npc'; texto: string }[]; contexto: Contexto; entrada: string }
+export interface FalhaModelo {
+  motivoLocal: MotivoLocal
+  detalheLocal?: string
+}
+
+export interface ChamadaModelo {
+  ficha: Ficha
+  historico: { quem: 'jogador' | 'npc'; texto: string }[]
+  contexto: Contexto
+  entrada: string
+  /** Reporta a causa estruturada quando o modelo não consegue responder e o turno cai no modo local. */
+  aoFalhar?: (falha: FalhaModelo) => void
+}
 export type Modelo = (c: ChamadaModelo) => Promise<{ r: RespostaNpc; m: Metricas } | null>
 
 export interface DepsTurno {
@@ -92,10 +104,39 @@ export interface DepsTurno {
   itens: readonly ItemCurriculo[]
   agora: number
   modelo: Modelo
+  /** Motivo padrão caso `modelo` devolva `null` sem chamar `aoFalhar`. */
+  motivoLocal?: MotivoLocal
+  /** Detalhe curto padrão caso `modelo` devolva `null` sem chamar `aoFalhar`. */
+  detalheLocal?: string
   /** Instâncias de missão-tarefa comunicativa da cidade (opcional). */
   tarefas?: readonly InstanciaTarefa[] | Record<string, InstanciaTarefa>
   /** Pautas de cena-aula da cidade (opcional: sem efeito em cidades ou cenas sem pauta). */
   pautas?: readonly PautaAula[] | Record<string, PautaAula>
+}
+
+/** Verifica se o erro representa cancelamento (`AbortError` / `APIUserAbortError`), inclusive `DOMException`. */
+function ehErroAbortado(err: unknown): boolean {
+  if (!err || typeof err !== 'object' || !('name' in err)) return false
+  const nome = (err as { name?: unknown }).name
+  return nome === 'AbortError' || nome === 'APIUserAbortError'
+}
+
+/** Sanitiza `detalheLocal`: remove padrões de chave/token (`sk-...`, `Bearer ...`), mantém só `[\w.:-]` e limita a 64 caracteres. */
+export function sanitizarDetalheLocal(detalhe?: string): string | undefined {
+  if (typeof detalhe !== 'string') return undefined
+  const semSegredo = detalhe
+    .replace(/\bauthorization["']?\s*[:=]\s*["']?bearer\s+[^\s"',}]+/gi, ' ')
+    .replace(/\bbearer\s+[^\s"',}]+/gi, ' ')
+    .replace(/\b(?:[a-z0-9_-]*api[_-]?key|authorization)["']?\s*[:=]\s*["']?[^\s"',}]+/gi, ' ')
+    .replace(/\bsk[-_][^\s"',}]+/gi, ' ')
+    .trim()
+  if (!semSegredo) return undefined
+  const limpo = semSegredo
+    .replace(/[^\w.:-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64)
+    .replace(/-+$/, '')
+  return limpo || undefined
 }
 
 function buscarPauta(pautas: DepsTurno['pautas'], pautaId?: string): PautaAula | null {
@@ -419,7 +460,6 @@ export function entradaDeSugestao(lang: string, entrada: string, sugestoes: read
     return false
   })
 }
-
 /** Processa um turno. Mesmo `ped.turno` duas vezes = mesmo resultado e nenhum registro novo. */
 export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTurno): Promise<ResultadoTurno> {
   const salvo = p.turnos[ped.turno]
@@ -445,7 +485,26 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     }
   }
 
+  // A retomada usa um ID novo para tentar o modelo, mas não é uma segunda pergunta no diálogo.
+  // Só remove o par exato de um limite local recente deste próprio morador/conta.
+  if (!abrir && ped.retoma) {
+    const ant = p.turnos[ped.retoma]
+    const n = m.recentes.length
+    const ultimo = m.recentes[n - 1]
+    const pergunta = m.recentes[n - 2]
+    if (ant?.cidade === f.cidade && ant.npc === f.id
+      && ant.resultado.metricas.origem === 'local' && ant.resultado.resposta.limiteLocal
+      && ehUltimoTurnoDoNpc(p, f.cidade, f.id, ped.retoma)
+      && pergunta?.quem === 'jogador' && pergunta.texto === entrada
+      && ultimo?.quem === 'npc'
+      && (ultimo.texto === ant.resultado.resposta.fala.map(x => x.orig).join(' ')
+        || (ant.modoVoz && !ultimo.texto))) {
+      m.recentes.splice(n - 2, 2)
+    }
+  }
+
   const contexto = montarContexto(p, f, ped, deps)
+  const u = unidadeAtual(deps.percurso, p.registro, ped.nivel)
   const instanciaTarefa = resolverInstanciaTarefa(ped, deps)
   const progressoTarefaBase = ped.tarefa?.progresso ?? progressoTarefasVazio()
   let avaliacaoTarefa: AvaliacaoTurnoTarefa | undefined
@@ -462,16 +521,35 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
       agora: deps.agora, turnoId: ped.turno,
     })
   }
+  let falhaModelo: FalhaModelo | undefined
   const t0 = Date.now()
-  const doModelo = await deps.modelo({ ficha: f, historico: m.recentes.filter(x => x.texto).slice(-12), contexto, entrada: abrir ? ABRIR : entrada }).catch(() => null)
+  const doModelo = await Promise.resolve().then(() => deps.modelo({
+    ficha: f,
+    historico: m.recentes.filter(x => x.texto).slice(-12),
+    contexto,
+    entrada: abrir ? ABRIR : entrada,
+    aoFalhar: falha => { falhaModelo = falha },
+  })).catch((err: unknown) => {
+    if (!falhaModelo) {
+      const abortado = ehErroAbortado(err)
+      falhaModelo = {
+        motivoLocal: deps.motivoLocal ?? 'provedor',
+        detalheLocal: abortado ? 'abortado' : 'erro-api',
+      }
+    }
+    return null
+  })
   const respostaSemModelo = () => respostaLocal({
     ficha: f,
     memoria: m,
     entrada: abrir ? (SAUDACAO_LOCAL[f.lang] ?? 'こんにちは') : entrada,
     turno: m.turnos,
-    sugestoes: sugestoesLocais(p, deps, ped),
+    sugestoes: ped.tarefa && instanciaTarefa ? sugestoesLocais(p, deps, ped) : [],
     itens: deps.itens,
     pergunta: perguntaLocal(contexto),
+    adaptacao: contexto.adaptacao,
+    assuntosNpc: ped.assuntos,
+    unidadeAlvos: u?.alvos,
     ...(ped.tarefa && instanciaTarefa ? {
       tarefa: {
         modo: modoTarefa ?? 'execucao',
@@ -488,10 +566,42 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
       },
     } : {}),
   })
-  const { r: r0, m: metricas } = doModelo ?? {
-    r: respostaSemModelo(),
-    m: { modelo: 'local', latenciaMs: Date.now() - t0, entrada: 0, saida: 0, cacheLeitura: 0, cacheEscrita: 0, custoUsd: 0, origem: 'local' as const },
-  }
+  const motivoLocal = falhaModelo?.motivoLocal ?? deps.motivoLocal
+  const detalheLocal = sanitizarDetalheLocal(falhaModelo?.detalheLocal ?? deps.detalheLocal)
+  const metricasDoModelo = doModelo
+    ? doModelo.m.origem === 'local'
+      ? (() => {
+          const motivo = doModelo.m.motivoLocal ?? motivoLocal
+          const detalheBruto = doModelo.m.detalheLocal !== undefined
+            ? doModelo.m.detalheLocal
+            : (falhaModelo?.detalheLocal ?? deps.detalheLocal)
+          const detalheSanitizado = sanitizarDetalheLocal(detalheBruto)
+          const { motivoLocal: _motivoIgnorado, detalheLocal: _detalheIgnorado, ...resto } = doModelo.m
+          return {
+            ...resto,
+            ...(motivo ? { motivoLocal: motivo } : {}),
+            ...(detalheSanitizado ? { detalheLocal: detalheSanitizado } : {}),
+          }
+        })()
+      : doModelo.m
+    : null
+  const { r: r0, m: metricas } = doModelo && metricasDoModelo
+    ? { r: doModelo.r, m: metricasDoModelo }
+    : {
+        r: respostaSemModelo(),
+        m: {
+          modelo: 'local',
+          latenciaMs: Date.now() - t0,
+          entrada: 0,
+          saida: 0,
+          cacheLeitura: 0,
+          cacheEscrita: 0,
+          custoUsd: 0,
+          origem: 'local' as const,
+          ...(motivoLocal ? { motivoLocal } : {}),
+          ...(detalheLocal ? { detalheLocal } : {}),
+        },
+      }
 
   // Correção de frase já certa ("já estava certa") não chega ao jogador nem vira erro.
   const r: RespostaNpc = { ...r0, correcao: abrir ? [] : correcoesValidas(f.lang, r0.correcao, entrada) }
@@ -540,16 +650,32 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
     }
     r.sugestoes = mescladas.slice(0, 3)
   }
-  if (r.sugestoes.length < 2) {
-    // Uma única sugestão do modelo não satisfaz a régua A1; preserve-a e complete
-    // com formas distintas do percurso, como no modo local.
-    const vistas = new Set(r.sugestoes.map(s => normalizar(f.lang, s.orig)))
-    r.sugestoes = [...r.sugestoes, ...sugestoesLocais(p, deps, ped).filter(s => {
-      const forma = normalizar(f.lang, s.orig)
-      if (!forma || vistas.has(forma)) return false
-      vistas.add(forma)
-      return true
-    })].slice(0, 3)
+  if (instanciaTarefa) {
+    if (r.sugestoes.length < 2) {
+      // Uma única sugestão do modelo não satisfaz a régua A1; preserve-a e complete
+      // com formas distintas do percurso, como no modo local.
+      const vistas = new Set(r.sugestoes.map(s => normalizar(f.lang, s.orig)))
+      r.sugestoes = [...r.sugestoes, ...sugestoesLocais(p, deps, ped).filter(s => {
+        const forma = normalizar(f.lang, s.orig)
+        if (!forma || vistas.has(forma)) return false
+        vistas.add(forma)
+        return true
+      })].slice(0, 3)
+    }
+  } else {
+    // Valida também quando o modelo devolve 2–3 chips (não repassar apresentações soltas).
+    r.sugestoes = sugestoesContextuais({
+      ficha: f,
+      itens: deps.itens,
+      ultimasFalas: [...r.fala, ...m.ultimasFalas],
+      assunto: r.assunto || m.assuntos[0] || '',
+      entrada: abrir ? '' : entrada,
+      adaptacao: contexto.adaptacao,
+      assuntosNpc: ped.assuntos,
+      unidadeAlvos: u?.alvos,
+      existentes: r.sugestoes,
+      abrir,
+    })
   }
 
   const emPortugues = !abrir && fracaoNativa(f.lang, entrada) < 0.3 && parecePortuguesBr(entrada, f.lang)
@@ -638,7 +764,8 @@ export async function processarTurno(p: Partida, ped: PedidoTurno, deps: DepsTur
   }
   conv.fim = deps.agora
   conv.custoUsd = Math.round((conv.custoUsd + metricas.custoUsd) * 1e8) / 1e8
-  if (metricas.origem === 'local') conv.turnosLocais++
+  // turnos conta perguntas do jogador, não a abertura; o numerador usa a mesma unidade.
+  if (!abrir && metricas.origem === 'local') conv.turnosLocais++
   for (const e of evidencias) {
     if (e.iniciativa === 'jogador' && nivelIndex(e.nivel) >= nivelIndex('recuperado')) { if (!conv.progresso.includes(e.item)) conv.progresso.push(e.item) }
     else if (!conv.revisar.includes(e.item) && !conv.progresso.includes(e.item)) conv.revisar.push(e.item)
