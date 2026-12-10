@@ -57,8 +57,8 @@ describe('prompt em dois blocos estáveis', () => {
     expect('thinking' in p).toBe(false) // Opus 5.5 não aceita desligar o raciocínio: o parâmetro é omitido
   })
 
-  it('com aoFala usa streaming e avisa a fala uma vez, assim que o array fecha (#1050)', async () => {
-    const texto = '{"analise":"quer cumprimentar","fala":[{"orig":"Hallo!","rom":"","pt":"Oi!"}],"sentido":"cumprimentou","resolveu":[]}'
+  it('com aoFala usa streaming e avisa a cada balão novo, sem repetir (#1050)', async () => {
+    const texto = '{"analise":"quer cumprimentar","fala":[{"orig":"Hallo!","rom":"","pt":"Oi!"},{"orig":"Na?","rom":"","pt":"E aí?"}],"sentido":"cumprimentou","resolveu":[]}'
     const cliente = { messages: { stream: () => {
       const ouvintes: ((d: string, s: string) => void)[] = []
       return {
@@ -73,7 +73,7 @@ describe('prompt em dois blocos estáveis', () => {
     const modelo = criarModelo({ modelo: 'claude-opus-5-5', raciocinio: false, pensamento: 'omitir', maxTokens: 1200, precos: PRECO_HAIKU_55, registrar: () => undefined, podeGastar: () => true, gastou: () => undefined }, cliente)
     const avisos: unknown[] = []
     const r = await modelo(chamada('nico'), { aoFala: f => avisos.push(f) })
-    expect(avisos).toEqual([[{ orig: 'Hallo!', rom: '', pt: 'Oi!' }]])
+    expect(avisos).toEqual([[{ orig: 'Hallo!', rom: '', pt: 'Oi!' }], [{ orig: 'Hallo!', rom: '', pt: 'Oi!' }, { orig: 'Na?', rom: '', pt: 'E aí?' }]])
     expect(r!.r.fala[0].orig).toBe('Hallo!')
   })
 

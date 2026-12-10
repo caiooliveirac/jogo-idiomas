@@ -2050,17 +2050,28 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         // Fala adiantada: o morador aparece assim que o modelo escreve a fala (2–3 s); ensino, correção e
         // sugestões entram no mesmo lugar quando o resto do turno chega.
         let provisorio: HTMLElement | null = null
+        let mostrados = 0
+        // Chega a lista acumulada a cada balão pronto: só os novos entram, antes do aviso "preparando a dica".
         const aoParcial = (fala: Fala[]) => {
-          if (provisorio || !aberta || el !== raiz || acTela.signal.aborted) return
+          if (!aberta || el !== raiz || acTela.signal.aborted) return
+          const novos = fala.slice(mostrados, 4)
+          if (!novos.length) return
           const lex = d.lexicon?.length ? d.lexicon : undefined
-          provisorio = document.createElement('div')
-          provisorio.className = 'cl-npc cl-provisorio'
-          provisorio.innerHTML = fala.slice(0, 4).map((x, i) => renderBalaoHtml(x, camadas, ficha.lang, i, lex)).join('')
-            + '<p class="cl-preparando">… preparando a dica</p>'
-          if (alvoRetomada?.blocoAviso && falas.contains(alvoRetomada.blocoAviso)) alvoRetomada.blocoAviso.after(provisorio)
-          else falas.append(provisorio)
+          const primeiro = !provisorio
+          if (!provisorio) {
+            provisorio = document.createElement('div')
+            provisorio.className = 'cl-npc cl-provisorio'
+            provisorio.innerHTML = '<p class="cl-preparando">… preparando a dica</p>'
+            if (alvoRetomada?.blocoAviso && falas.contains(alvoRetomada.blocoAviso)) alvoRetomada.blocoAviso.after(provisorio)
+            else falas.append(provisorio)
+          }
+          const aviso = provisorio.querySelector('.cl-preparando')
+          const html = novos.map((x, i) => renderBalaoHtml(x, camadas, ficha.lang, mostrados + i, lex)).join('')
+          if (aviso && typeof aviso.insertAdjacentHTML === 'function') aviso.insertAdjacentHTML('beforebegin', html)
+          else provisorio.insertAdjacentHTML?.('afterbegin', html)
+          mostrados += novos.length
           rolarParaNovo(provisorio)
-          status.textContent = ''
+          if (primeiro) status.textContent = ''
         }
         const x = await turnoCompleto(ped, acTela.signal, true, aoParcial)
         const prov = provisorio as HTMLElement | null
