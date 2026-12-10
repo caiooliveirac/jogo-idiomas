@@ -59,7 +59,7 @@ function cenas(n: Level): Dialog {
         de: 'أنا مصري، والسبيل في المحطة؟',
         pt: por('«Ana maṣri, wis-sabīl fi l-maḥaṭṭa?» Eu sou egípcio, e o sabil fica na estação?', 'Eu sou egípcio, e o sabil fica na estação?', 'Eu sou egípcio, e o sabil fica na estação?'),
         ok: false,
-        producoes: ['أنا مصري والسبيل في المحطة', 'أنا مصري', 'السبيل في المحطة', 'ana masri wel sabil fel mahatta'],
+        producoes: ['أنا مصري', 'السبيل في المحطة', 'ana masri wel sabil fel mahatta'],
         reply: [
           diz('zeinab', {
             A1: ['لأ! إنت من البرازيل، والسبيل في شارع المعز.', '«Laʾ! Inta min il-barazīl, wis-sabīl fi šāriʿ il-Muʿizz.» Não! Você é do Brasil, e o sabil fica na rua al-Muizz.'],
@@ -231,7 +231,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز قهوة، وهاخد الفانوس ببلاش.',
         pt: por('«ʿĀyiz ʾahwa, w-hāxud il-fānūs bablāš.» Quero café, e vou levar a lanterna de graça.', 'Quero café, e vou levar a lanterna de graça.', 'Quero café, e vou levar a lanterna de graça.'),
         ok: false,
-        producoes: ['عايز قهوة وهاخد الفانوس ببلاش', 'الفانوس ببلاش', 'عايز قهوة وفانوس ببلاش', 'ayez ahwa wel fanoos bablash'],
+        producoes: ['الفانوس ببلاش', 'عايز قهوة وفانوس ببلاش', 'ayez ahwa wel fanoos bablash'],
         reply: [
           diz('amira', {
             A1: ['لأ يا حبيبي! مفيش قهوة، والفانوس مش ببلاش!', '«Laʾ ya ḥabībi! Mafīš ʾahwa, wil-fānūs miš bablāš!» Não, meu querido! Não tem café, e a lanterna não é de graça!'],
