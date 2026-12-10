@@ -83,3 +83,20 @@ describe('POST /conversa/turno com x-jogo-parcial', () => {
     expect(b?.resultado?.metricas.origem).toBe('api')
   })
 })
+
+describe('jaEnsinadoNaCidade (#1052)', () => {
+  it('lista o que o aparte já mostrou na cidade, do mais recente, sem repetir e sem turnos locais', async () => {
+    const { jaEnsinadoNaCidade, partidaVazia } = await import('../src/core/conversa/turno.ts')
+    const p = partidaVazia()
+    const turno = (t: number, cidade: string, origem: string, ensino: string[]) => ({
+      t, cidade, resultado: { metricas: { origem }, resposta: { ensino: ensino.map(orig => ({ orig, rom: '', pt: '', nota: '' })) } },
+    })
+    Object.assign(p.turnos, {
+      a: turno(1, 'dublin', 'api', ['I lost my bag.', 'Sorry, where\'s X?']),
+      b: turno(2, 'dublin', 'api', ['I lost my bag.', 'lashing']),
+      c: turno(3, 'dublin', 'local', ['fala de reserva']),
+      d: turno(4, 'kyoto', 'api', ['おいしいですね']),
+    })
+    expect(jaEnsinadoNaCidade(p as never, 'dublin')).toEqual(['I lost my bag.', 'lashing', 'Sorry, where\'s X?'])
+  })
+})

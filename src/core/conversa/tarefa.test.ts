@@ -804,7 +804,7 @@ describe('ciclo completo das 5 fases (fixture neutra, sem modelo)', () => {
 
 describe('prompt comum: postura A1/A2/B1, nova REGRAS_VERSAO e bloco c.tarefa', () => {
   it('REGRAS_VERSAO atualizada e regrasComuns trazem postura A1/A2/B1, dois canais (#819) e regra de nunca dizer "errado"', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.20')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.21')
     expect(REGRAS_VERSAO).toMatch(/^conversa-\d{4}\.\d{2}\.\d{2}/)
     expect(REGRAS_VERSAO > 'conversa-2026.12.15').toBe(true)
     const regras = regrasComuns('it')
@@ -812,7 +812,7 @@ describe('prompt comum: postura A1/A2/B1, nova REGRAS_VERSAO e bloco c.tarefa', 
     expect(regras).toContain('Nunca diga "errado"')
     expect(regras).toContain('Canal 1')
     expect(regras).toContain('Canal 2 — Aparte do professor')
-    expect(regras).toContain('sem teto de palavras')
+    expect(regras).toContain('no máximo 2 itens')
     expect(regras).toContain('NÃO ENCERRE CEDO')
     expect(regras).toContain(`A1: ${POSTURA_NIVEL.A1}`)
     expect(regras).toContain(`A2: ${POSTURA_NIVEL.A2}`)
