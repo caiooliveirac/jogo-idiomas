@@ -47,6 +47,17 @@ Todos os `objetivo` são `ja.can.*` existentes no currículo e todas as `express
 reais (`src/content/curriculo/index.ts`, `curriculoDe('ja')`), verificados por
 `acharItens` e pelo teste de integridade curricular da suíte.
 
+## Verificação completa
+
+Comando: `npm run check`
+Resultado: saída 0 (verde) — `tsc -p .`, `vitest run`, `peso`, `curriculo --checar`,
+`lista-alvo de`, `lista-alvo de --nivel A2`, `validar-entrega`, `escala`; sem falha.
+
+Comando: `npm run build`
+Resultado: saída 0 (verde) — `vite build` e build SSR do servidor (`dist-server/conversa.mjs`)
+em 473 ms, além do bundle principal; só avisos pré-existentes de tamanho de chunk
+(>900 kB) e `INEFFECTIVE_DYNAMIC_IMPORT`, sem erro.
+
 ## O que o dono deve olhar jogando (sem navegador nesta rodada)
 
 - Kenji (konbini, Ninenzaka): responder às três perguntas do caixa e ler o adesivo de desconto.
