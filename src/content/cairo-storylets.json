@@ -131,6 +131,73 @@
           "kora:hoda"
         ]
       }
+    },
+    {
+      "id": "zeinab-balah",
+      "npcId": "zeinab",
+      "title": "As tâmaras da Nadia",
+      "summary": "Combinar com a Sitt Zeinab a encomenda de tâmaras e bananas da Nadia em libras, identificar o livro e a posse das tâmaras na salinha da Amira e confirmar o quilo de bananas a vinte libras com o Omar no Suq al-Sagha.",
+      "entryNode": "zeinab_balah",
+      "nodes": [
+        "amira_balah",
+        "omar_balah"
+      ],
+      "interests": [
+        "mercado",
+        "pertences",
+        "vizinhanca"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-balah",
+      "conditions": {
+        "ifFlags": [
+          "zeinab:sabil",
+          "nadia:souk"
+        ],
+        "notFlags": [
+          "balah:zeinab",
+          "balah:omar"
+        ]
+      }
+    },
+    {
+      "id": "omar-tilifon",
+      "npcId": "omar",
+      "title": "O celular do Karim",
+      "summary": "Passar ao Omar o número de telefone e o horário combinados com o Karim, conferir o caderno de horários com a Sitt Zeinab em frente ao sabil e avisar a Hoda que o celular dela fica pronto às três e meia.",
+      "entryNode": "omar_tilifon",
+      "nodes": [
+        "zeinab_tilifon",
+        "hoda_tilifon"
+      ],
+      "interests": [
+        "servicos",
+        "horarios",
+        "vizinhanca"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-tilifon",
+      "conditions": {
+        "ifFlags": [
+          "omar:taksi",
+          "karim:raqam"
+        ],
+        "notFlags": [
+          "tilifon:omar",
+          "tilifon:hoda"
+        ]
+      }
     }
   ]
 }
