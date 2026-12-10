@@ -1,0 +1,9 @@
+{
+  "comando": "METRICAS_3D=1 npx vitest run src/cliente3d/render3d.test.ts --silent=false",
+  "ambiente": "Node/Three.js headless, renderer simulado, sem navegador/GPU",
+  "cenas": [
+    {"mapaId":"exterior","triangulos":27699,"objetosRenderizaveis":130,"instancedMeshes":24,"objetosComSombra":86,"triangulosComSombra":20609,"materiaisUnicos":79,"geometriasUnicas":108,"pixelRatio":2,"shadowMapTamanho":1024,"fovGraus":38,"anguloCameraGraus":50},
+    {"mapaId":"interior-connolly","triangulos":3685,"objetosRenderizaveis":65,"instancedMeshes":3,"objetosComSombra":39,"triangulosComSombra":2725,"materiaisUnicos":47,"geometriasUnicas":55,"pixelRatio":2,"shadowMapTamanho":1024,"fovGraus":38,"anguloCameraGraus":50},
+    {"mapaId":"interior-lantern","triangulos":5802,"objetosRenderizaveis":67,"instancedMeshes":9,"objetosComSombra":44,"triangulosComSombra":4012,"materiaisUnicos":44,"geometriasUnicas":56,"pixelRatio":2,"shadowMapTamanho":1024,"fovGraus":38,"anguloCameraGraus":50}
+  ]
+}
