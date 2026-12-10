@@ -226,9 +226,9 @@ describe('#563 · isolamento e escopo', () => {
     const estilos = Object.values(F).map(f => f.jeitoDeEnsinar?.trim() ?? '')
     for (const f of Object.values(F)) expect(f.jeitoDeEnsinar?.trim().length ?? 0, f.id).toBeGreaterThan(40)
     expect(new Set(estilos).size).toBe(12)
-    // Roux, Lucie e Bastien preservam todos os campos anteriores (só ganharam jeitoDeEnsinar) + tarefaId em fr-a1-03 (#913).
-    const semJeito = ({ jeitoDeEnsinar: _, ...resto }: Ficha) => resto
-    const hash = createHash('sha256').update(JSON.stringify([{ roux: semJeito(F.roux), lucie: semJeito(F.lucie), bastien: semJeito(F.bastien) }, UNIDADES_FR.slice(0, 10)])).digest('hex')
+    // Roux, Lucie e Bastien preservam todos os campos anteriores (só ganharam jeitoDeEnsinar, genero e oportunidades) + tarefaId em fr-a1-03 (#913).
+    const semNovos = ({ jeitoDeEnsinar: _j, genero: _g, oportunidades: _o, ...resto }: Ficha) => resto
+    const hash = createHash('sha256').update(JSON.stringify([{ roux: semNovos(F.roux), lucie: semNovos(F.lucie), bastien: semNovos(F.bastien) }, UNIDADES_FR.slice(0, 10)])).digest('hex')
     expect(hash).toBe('9496aeb99ca970f80858158c3434364b8e77bb3e3e56f9610c8fb3bdc7f7b09b')
   })
 })
@@ -287,8 +287,8 @@ describe('#777 · regressões dos três novos moradores', () => {
   })
   it('preserva piso derivado e os dados autorais anteriores (hash da versão anterior + tarefaId #913)', () => {
     expect(fichasDaCidade(strasbourg, {}, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
-    const semJeito = ({ jeitoDeEnsinar: _, ...resto }: Ficha) => resto
-    const hash = createHash('sha256').update(JSON.stringify([{ roux: semJeito(F.roux), lucie: semJeito(F.lucie), bastien: semJeito(F.bastien) }, UNIDADES_FR.slice(0, 10)])).digest('hex')
+    const semNovos = ({ jeitoDeEnsinar: _j, genero: _g, oportunidades: _o, ...resto }: Ficha) => resto
+    const hash = createHash('sha256').update(JSON.stringify([{ roux: semNovos(F.roux), lucie: semNovos(F.lucie), bastien: semNovos(F.bastien) }, UNIDADES_FR.slice(0, 10)])).digest('hex')
     expect(hash).toBe('9496aeb99ca970f80858158c3434364b8e77bb3e3e56f9610c8fb3bdc7f7b09b')
   })
 })
