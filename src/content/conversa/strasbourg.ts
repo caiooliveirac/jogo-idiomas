@@ -6,7 +6,7 @@
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const ROUX: Ficha = {
-  id: 'roux', nome: 'Madame Roux', cidade: 'strasbourg', lang: 'fr',
+  id: 'roux', nome: 'Madame Roux', cidade: 'strasbourg', lang: 'fr', genero: 'f',
   quem: 'Padeira da Boulangerie Roux, na Place de la Cathédrale; a mãe abriu a casa há mais de trinta anos e ela aprendeu o ofício com ela.',
   personalidade: 'Calorosa, falante, orgulhosa do pão e do forno a lenha. Conhece cada freguês pelo nome e guarda a baguette bem assada do Henri.',
   jeitoDeFalar: 'Trata o jogador por vous sempre ("Vous désirez ?"). Frases de balcão, muito "Bonjour !", "Voilà !" e "Bonne journée !". Conta casos do bairro enquanto serve o pão.',
@@ -54,6 +54,19 @@ export const ROUX: Ficha = {
     { item: 'pain', preco: 150, pt: 'um pão rústico (pain de campagne)', exige: ['fr.can.pedir-comida', 'fr.can.comprar-alimentos', 'fr.lex.pain'] },
     { item: 'cafe-fr', preco: 180, pt: 'um café com leite (café crème)', exige: ['fr.can.pedir-comida', 'fr.can.comprar-alimentos', 'fr.lex.café'] },
   ],
+  oportunidades: [{
+    situacao: 'Pedir no balcão da padaria',
+    objetivo: 'fr.can.pedir-comida',
+    motivo: 'Atende o balcão desde as seis da manhã e espera o pedido polido de cada freguês.',
+    expressoes: ['fr.lex.croissant', 'fr.lex.pain', 'fr.lex.café'],
+    fechada: { orig: 'Vous désirez quelque chose de tout frais ?', rom: '', pt: 'Deseja alguma coisa fresquinha?' },
+    aberta: { orig: 'Qu’est-ce que je vous sers ce matin ?', rom: '', pt: 'O que eu lhe sirvo hoje de manhã?' },
+    alternativas: [
+      { orig: 'Juste une baguette, merci.', rom: '', pt: 'Só uma baguete, obrigado.' },
+      { orig: 'Un kougelhopf, merci.', rom: '', pt: 'Um kougelhopf, obrigado.' },
+    ],
+    reencontro: 'A Lucie pergunta o que o jogador quer comer ou beber na winstub, usando o pão da Madame Roux.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour ! Vous désirez ?', rom: '', pt: 'Bom dia! O que deseja?' }, { orig: 'Bonjour ! Un croissant tout frais ?', rom: '', pt: 'Bom dia! Um croissant fresquinho?' }],
     retorno: [{ orig: 'Vous voilà ! Comme toujours, un croissant ?', rom: '', pt: 'Aí está você! Como sempre, um croissant?' }],
@@ -66,7 +79,7 @@ export const ROUX: Ficha = {
 }
 
 export const LUCIE: Ficha = {
-  id: 'lucie', nome: 'Lucie', cidade: 'strasbourg', lang: 'fr',
+  id: 'lucie', nome: 'Lucie', cidade: 'strasbourg', lang: 'fr', genero: 'f',
   quem: 'Dona da winstub da Place de la Cathédrale, a leste da praça; serve tarte flambée e suco de maçã. Mãe da Louise e do Marc.',
   personalidade: 'Acolhedora, curiosa e boa de conversa; puxa assunto com cada freguês e quer saber tudo do jogador. Firme em guardar a mesa de quem volta.',
   jeitoDeFalar: 'Trata o jogador por vous ("Entrez, s’il vous plaît !"); quando ele vira íntimo da casa, abre para o tu à mesa. Faz pergunta atrás de pergunta: "Vous avez faim ?" "Est-ce que chez vous, c’est pareil ?".',
@@ -115,6 +128,19 @@ export const LUCIE: Ficha = {
     { item: 'tarte-flambee', preco: 900, pt: 'uma tarte flambée da winstub', exige: ['fr.can.pedir-comida', 'fr.can.escolher-prato', 'fr.lex.tarte-flambée'] },
     { item: 'jus-pomme', preco: 300, pt: 'um suco de maçã (jus de pomme)', exige: ['fr.can.pedir-comida', 'fr.can.comprar-alimentos', 'fr.lex.jus-de-pomme'] },
   ],
+  oportunidades: [{
+    situacao: 'Escolher o prato do dia na winstub',
+    objetivo: 'fr.can.escolher-prato',
+    motivo: 'Serve a tarte flambée quente do forno e o suco de maçã da aldeia vizinha para quem se senta à mesa.',
+    expressoes: ['fr.lex.tarte-flambée', 'fr.lex.jus-de-pomme', 'fr.gram.querer'],
+    fechada: { orig: 'Vous mangez sur place ou vous prenez juste à boire ?', rom: '', pt: 'Vai comer aqui ou só vai tomar alguma coisa?' },
+    aberta: { orig: 'Qu’est-ce qui vous ferait plaisir aujourd’hui ?', rom: '', pt: 'O que lhe faria bem hoje?' },
+    alternativas: [
+      { orig: 'Le plat du jour, merci.', rom: '', pt: 'O prato do dia, obrigado.' },
+      { orig: 'Juste de l’eau, merci.', rom: '', pt: 'Só água, obrigado.' },
+    ],
+    reencontro: 'No domingo a Madame Roux assa as tartes flambées da Lucie no forno da padaria e o Bastien janta na winstub na sexta.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour ! Entrez, s’il vous plaît ! Vous avez faim ?', rom: '', pt: 'Bom dia! Entre, por favor! Você está com fome?' }],
     retorno: [{ orig: 'Vous voilà ! Votre table près de la fenêtre est prête.', rom: '', pt: 'Aí está você! Sua mesa perto da janela está pronta.' }],
@@ -127,7 +153,7 @@ export const LUCIE: Ficha = {
 }
 
 export const BASTIEN: Ficha = {
-  id: 'bastien', nome: 'Bastien', cidade: 'strasbourg', lang: 'fr',
+  id: 'bastien', nome: 'Bastien', cidade: 'strasbourg', lang: 'fr', genero: 'm',
   quem: 'Vizinho da praça, ex-professor primário; mora no terceiro andar de frente para a Cathédrale e conhece cada rua da cidade. Guia quem chega.',
   personalidade: 'Calado, exato, de poucas palavras; já explicou mil vezes o caminho e o relógio. Se anima quando o assunto é a cidade, a escola ou o Racing.',
   jeitoDeFalar: 'Trata o jogador por vous sempre. Frases curtas e exatas, de quem conhece cada pedra: "À gauche, puis tout droit." "Venez à midi et demi." Repete devagar quando o outro se perde.',
@@ -171,6 +197,19 @@ export const BASTIEN: Ficha = {
     { orig: 'les apôtres', rom: '', pt: 'os apóstolos', nota: 'Os doze apóstolos passam diante de Cristo às 12h30; o galo dourado canta três vezes.' },
   ],
   encontros: [{ com: 'roux', hora: 7 }, { com: 'lucie', hora: 19 }],
+  oportunidades: [{
+    situacao: 'Localizar o relógio e os apóstolos na catedral',
+    objetivo: 'fr.can.localizar',
+    motivo: 'Mora de frente para a catedral e orienta quem procura o relógio astronômico e o caminho pela praça.',
+    expressoes: ['fr.lex.horloge', 'fr.lex.cathédrale', 'fr.lex.apôtres'],
+    fechada: { orig: 'Vous cherchez le chemin vers la place ou vers le musée ?', rom: '', pt: 'Procura o caminho para a praça ou para o museu?' },
+    aberta: { orig: 'Où souhaitez-vous aller aujourd’hui ?', rom: '', pt: 'Aonde você deseja ir hoje?' },
+    alternativas: [
+      { orig: 'C’est par où, la Petite France ?', rom: '', pt: 'Por onde fica a Petite France?' },
+      { orig: 'C’est à gauche ou à droite ?', rom: '', pt: 'É à esquerda ou à direita?' },
+    ],
+    reencontro: 'A Camille orienta os viajantes na Gare e a Colette comenta o relógio astronômico perto da banca de frutas.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour. Vous cherchez quelque chose ?', rom: '', pt: 'Bom dia. Procura alguma coisa?' }],
     retorno: [{ orig: 'Ah, vous. Toujours sur la place.', rom: '', pt: 'Ah, você. Sempre na praça.' }],
@@ -223,6 +262,19 @@ export const ODILE: Ficha = {
     { orig: 'l’eau', rom: '', pt: 'a água', nota: 'A Odile sempre lembra: "Buvez de l’eau !" com o medicamento.' },
   ],
   encontros: [{ com: 'colette', hora: 9 }, { com: 'etienne', hora: 18 }],
+  oportunidades: [{
+    situacao: 'Relatar um sintoma na farmácia',
+    objetivo: 'fr.can.saude',
+    motivo: 'Atende no balcão sob a cruz verde há vinte anos e orienta quem chega indisposto sobre o medicamento, a água e a pharmacie de garde.',
+    expressoes: ['fr.lex.médicament', 'fr.lex.eau', 'fr.lex.pharmacie', 'fr.lex.croix-verte'],
+    fechada: { orig: 'Vous vous sentez fatigué ou vous avez un peu de fièvre ?', rom: '', pt: 'Você está se sentindo cansado ou está com um pouco de febre?' },
+    aberta: { orig: 'Comment puis-je vous aider aujourd’hui ?', rom: '', pt: 'Como posso ajudar você hoje?' },
+    alternativas: [
+      { orig: 'Je ne me sens pas bien.', rom: '', pt: 'Não estou me sentindo bem.' },
+      { orig: 'Je cherche quelque chose pour la fatigue.', rom: '', pt: 'Procuro algo para o cansaço.' },
+    ],
+    reencontro: 'A Colette pergunta se o conselho da Odile ajudou e o Étienne passa pela farmácia no fim da tarde.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour et bienvenue à la pharmacie.', rom: '', pt: 'Bom dia e bem-vindo à farmácia.' }],
     retorno: [{ orig: 'Bonjour. Vous allez mieux aujourd’hui ?', rom: '', pt: 'Bom dia. Está se sentindo melhor hoje?' }],
@@ -247,6 +299,7 @@ export const COLETTE: Ficha = {
   relacoes: [
     'Odile: a farmacêutica da rua leste; passa na banca às nove da manhã e a Colette confia muito nos conselhos dela',
     'Étienne: o estudante do Quai de l’Ill; passa à tarde, por volta das catorze horas, para levar maçãs da Alsácia para a irmã',
+    'Marguerite: vizinha da rua do chevet, atrás da catedral',
   ],
   fatos: [
     'Tem uma banca de frutas na rua do chevet, ao norte perto da Cathédrale de Strasbourg.',
@@ -274,6 +327,19 @@ export const COLETTE: Ficha = {
     { orig: 'les fruits', rom: '', pt: 'as frutas', nota: 'Plural: "Ce sont les fruits d’Alsace." A banca vende maçãs e outras frutas da região.' },
   ],
   encontros: [{ com: 'odile', hora: 9 }, { com: 'etienne', hora: 14 }],
+  oportunidades: [{
+    situacao: 'Pedir quantidade de frutas na banca',
+    objetivo: 'fr.can.comprar-alimentos',
+    motivo: 'Vende maçãs e frutas da Alsácia na rua do chevet e ensina a pedir a quantidade certa usando de.',
+    expressoes: ['fr.gram.quantidade', 'fr.lex.kilo', 'fr.lex.pomme'],
+    fechada: { orig: 'Vous en voulez beaucoup ou juste pour goûter ?', rom: '', pt: 'Você quer bastante ou só para provar?' },
+    aberta: { orig: 'Qu’est-ce qui vous ferait plaisir sur l’étal ?', rom: '', pt: 'O que você gostaria de levar da banca?' },
+    alternativas: [
+      { orig: 'Deux ou trois seulement, merci.', rom: '', pt: 'Só duas ou três, obrigado.' },
+      { orig: 'Un petit sac d’Alsace, merci.', rom: '', pt: 'Um saquinho da Alsácia, obrigado.' },
+    ],
+    reencontro: 'A Odile passa na banca às nove para comprar maçãs e o Étienne leva frutas da Alsácia para a irmã às catorze horas.',
+  }],
   local: {
     saudacao: [{ orig: 'Bonjour et bienvenue ! Vous aimez les fruits d’Alsace ?', rom: '', pt: 'Bom dia e bem-vindo! Você gosta das frutas da Alsácia?' }],
     retorno: [{ orig: 'Ah, vous revoilà ! Vous voulez goûter une pomme ?', rom: '', pt: 'Ah, você voltou! Quer provar uma maçã?' }],
