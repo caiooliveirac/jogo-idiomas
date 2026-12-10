@@ -6,8 +6,11 @@ import { temperoDoTurno } from '../src/core/conversa/prompt.ts'
 
 describe('falaDoJsonParcial', () => {
   const completo = '{"analise":"ele quer comida [ok]","fala":[{"orig":"Try the stew! \\"Really\\" [good]","rom":"","pt":"Prove o ensopado!"},{"orig":"Do you like fish?","rom":"","pt":"Gosta de peixe?"}],"sentido":"'
-  it('só devolve quando o array fechou, ignorando colchetes e aspas dentro do texto', () => {
-    for (let i = 0; i < completo.indexOf('],"sentido"') + 1; i++) expect(falaDoJsonParcial(completo.slice(0, i))).toBeNull()
+  it('cada balão entra quando o objeto dele fecha, ignorando colchetes, chaves e aspas dentro do texto', () => {
+    const fim1 = completo.indexOf('},{') + 1
+    for (let i = 0; i < fim1; i++) expect(falaDoJsonParcial(completo.slice(0, i))).toBeNull()
+    expect(falaDoJsonParcial(completo.slice(0, fim1))).toEqual([{ orig: 'Try the stew! "Really" [good]', rom: '', pt: 'Prove o ensopado!' }])
+    expect(falaDoJsonParcial(completo.slice(0, completo.indexOf('],"sentido"')))?.length).toBe(2)
     const f = falaDoJsonParcial(completo)
     expect(f).toEqual([
       { orig: 'Try the stew! "Really" [good]', rom: '', pt: 'Prove o ensopado!' },
@@ -23,11 +26,13 @@ describe('falaDoJsonParcial', () => {
 describe('lerCorpoTurno', () => {
   const resultado = { turno: 't1', resposta: { fala: [] }, metricas: { origem: 'api' } }
   it('em linhas: entrega a parcial e devolve o resultado final', async () => {
-    const corpo = `${JSON.stringify({ parcial: { fala: [{ orig: 'Hi!', rom: '', pt: 'Oi!' }] } })}\n${JSON.stringify({ ok: true, resultado })}\n`
+    const um = [{ orig: 'Hi!', rom: '', pt: 'Oi!' }]
+    const dois = [...um, { orig: 'Rain?', rom: '', pt: 'Chuva?' }]
+    const corpo = `${JSON.stringify({ parcial: { fala: um } })}\n${JSON.stringify({ parcial: { fala: dois } })}\n${JSON.stringify({ ok: true, resultado })}\n`
     const r = new Response(corpo, { headers: { 'content-type': 'application/x-ndjson' } })
     const vistas: unknown[] = []
     const b = await lerCorpoTurno(r, f => vistas.push(f))
-    expect(vistas).toEqual([[{ orig: 'Hi!', rom: '', pt: 'Oi!' }]])
+    expect(vistas).toEqual([um, dois])
     expect(b?.resultado).toEqual(resultado)
   })
   it('em linhas com erro no fim: null (o aparelho cai no caminho de falha)', async () => {

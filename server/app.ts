@@ -1040,11 +1040,14 @@ export function criarApp(d: DepsApp) {
         const parcial = req.headers['x-jogo-parcial'] === '1'
         let falaAdiantada = false
         const aoFala = parcial ? (fala: Fala[]) => {
-          if (falaAdiantada || res.headersSent || res.writableEnded || res.destroyed) return
-          falaAdiantada = true
-          res.writeHead(200, {
-            'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no', ...extraCookie,
-          })
+          if (res.writableEnded || res.destroyed) return
+          if (!falaAdiantada) {
+            if (res.headersSent) return
+            falaAdiantada = true
+            res.writeHead(200, {
+              'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no', ...extraCookie,
+            })
+          }
           res.write(JSON.stringify({ parcial: { fala } }) + '\n')
         } : undefined
         const modeloComSinal: ModeloComSinal = (c, opts) => {
