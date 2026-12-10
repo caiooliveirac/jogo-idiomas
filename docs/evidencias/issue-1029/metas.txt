@@ -1,0 +1,30 @@
+
+> metas
+> node scripts/metas.mjs freiburg
+
+
+Freiburg · Münsterplatz (freiburg): 12/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: Konviktstraße, Fischerau, Salzstraße
+  ✓ área caminhável (m²)                              15620 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)     56 / 24
+  ✓ moradores com corpo do elenco                        15 / 10
+      já existe: lena, hug, mia, hoffmann, yilmaz, meier, joris, sommer, lenz, seidel, nico, selin, ana, haruto, vogt
+  · moradores com ficha rica na conversa livre           10 / 15
+      já existe: lena, hug, mia, hoffmann, yilmaz, meier, sommer, lenz, seidel, nico
+  ✓ missões (fios do caderno)                            22 / 8
+      já existe: prova-elo, quinta, corrida, oficina, pao, barco, forma, estrada, temporada, bicicleta, cafe, meu-barco, cafe-nico, stammtisch-semanal, stempelkarte, feira, dia-e-noite, kyoto, carimbos, praca, kroko, mosaik
+  ✓ moradores no Guia (perfil de conhecimento)           15 / 15
+      já existe: lena, hug, mia, hoffmann, yilmaz, meier, joris, sommer, lenz, seidel, nico, selin, ana, haruto, vogt
+  ✓ desafios pedagógicos com situação                     9 / 8
+      já existe: freiburg-barco-escuta, freiburg-padaria-pedido, corrida-baechle, freiburg-jonas-versao, freiburg-hanna-feira, freiburg-opa-oficina, freiburg-klara-kaufhaus, freiburg-lukas-comercio, freiburg-weber-livro
+  ✓ prédios realistas (modelo próprio)                    8 / 8  (motor visual)
+      já existe: muenster, kaufhaus, weinstube, schwabentor, martinstor, archiv, kornhaus, werkstatt
+  ✓ variações do kit de casario                          20 / 12  (motor visual)
+      já existe: casa1, casa2, casa3, casa4, casa5, casa6, casa7, casa8, casa9, casa10, casa11, casa12, casa13, casa14, casa15, casa16, casa17, casa18, canal_casa1, canal_casa2
+  ✓ enfeites e barracas modelados                        14 / 8  (motor visual)
+      já existe: canal_ponte, crocodilo, placa_brezel, placa_uva, cucos, bonde, gargula, mercado6, mercado1, mercado2, mercado3, mercado4, mercado5, fischbrunnen
+  ✓ interiores visitáveis                                 6 / 3  (motor visual)
+      já existe: padaria-hug, antiquario-weber, weinstube-seidel, werkstatt-sommer, stadtarchiv, quarto-heroi
+  → próximo: freiburg-conversa-15 [mission, grupo freiburg:gente]

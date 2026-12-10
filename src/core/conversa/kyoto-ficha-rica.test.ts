@@ -1,11 +1,11 @@
-// Kyoto · rua do templo (#1016): lote 1 de fichas ricas na conversa livre (0 → 5 de 18).
-// Cobre Haruto, Tanaka-san, Fumiko, Kazuo-san e Kōsei: régua `faltasFichaRica`, integridade curricular
-// das `oportunidades`, fluxo real do motor (fechada → resolvida → aberta, e variante x:ja:* por alternativa)
-// e regressões de venda e tamanho do contexto curto.
+// Kyoto · rua do templo (#1016 lote 1: 0 → 5; #1028 lote 2: 5 → 10 de 18).
+// Cobre Haruto, Tanaka-san, Fumiko, Kazuo-san, Kōsei, Mei, Sakura, Yūki, Daiki e Ren: régua `faltasFichaRica`,
+// integridade curricular das `oportunidades`, fluxo real do motor (fechada → resolvida → aberta, e variante
+// x:ja:* por alternativa) e regressões de venda e tamanho do contexto curto.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { FICHAS_KYOTO, PERCURSO_JA, TANAKA } from '../../content/conversa/kyoto.ts'
+import { FICHAS_KYOTO, MEI, PERCURSO_JA, TANAKA } from '../../content/conversa/kyoto.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
 import { kyoto } from '../../content/kyoto.ts'
 import { kyotoMapa } from '../../content/kyoto-mapa.ts'
@@ -13,15 +13,18 @@ import { medir, reguaRicaAtiva } from '../metas.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { adaptacaoPara, avaliarOportunidades, idVariante } from './adaptacao.ts'
 import { faltasFichaRica, fichaRica } from './ficha-rica.ts'
-import { acharItens } from './motor.ts'
+import { respostaLocal } from './local.ts'
+import { acharItens, memoriaVazia } from './motor.ts'
 import { contextoCurto } from './prompt.ts'
 import type { PedidoTurno, RespostaNpc } from './tipos.ts'
 import { montarContexto, partidaVazia, processarTurno, type Modelo } from './turno.ts'
 
 const ITENS = curriculoDe('ja')!.itens
 const POR_ID = new Map(ITENS.map(i => [i.id, i]))
-const CINCO = ['haruto', 'tanaka', 'fumiko', 'kazuo', 'kosei'] as const
-const ROMAJI_PROIBIDO = /\b(douzo|sou desu|mou|arigatou|ohayou|kouhii|youkoso|ryokou|dougu|nichiyoubi|doyoubi|daijoubu|ikimashou|kyou)\b/i
+const LOTE_1 = ['haruto', 'tanaka', 'fumiko', 'kazuo', 'kosei'] as const
+const LOTE_2 = ['mei', 'sakura', 'yuki', 'daiki', 'ren'] as const
+const DEZ = [...LOTE_1, ...LOTE_2] as const
+const ROMAJI_PROIBIDO = /\b(douzo|sou desu|mou|arigatou|ohayou|kouhii|youkoso|ryokou|dougu|nichiyoubi|doyoubi|daijoubu|ikimashou|kyou|shishou|koubou|boud[ou]|boodo|oosaka|kyouto|otousan|hitsuyou)\b/i
 
 const semApi: Modelo = async () => null
 const deps = (modelo: Modelo = semApi, agora = 1_800_000_000_000) => ({
@@ -47,22 +50,27 @@ const ped = (turno: string, npc: string, entrada: string, over: Partial<PedidoTu
   ...over,
 })
 
-// Frases reais de jogador que usam expressões-alvo de cada oportunidade dos 5 moradores.
-const FRASES_ALVO: Record<(typeof CINCO)[number], string[]> = {
+// Frases reais de jogador que usam expressões-alvo de cada oportunidade dos 10 moradores.
+const FRASES_ALVO: Record<(typeof DEZ)[number], string[]> = {
   haruto: ['これは何ですか？かんなですか？', 'お寺で働いています'],
   tanaka: ['だんごをおねがいします', 'だんごが好きです。おいしいです'],
   fumiko: ['わさびはちょっと…さかなが好きです', 'いつも朝ご飯にごはんを食べます'],
   kazuo: ['部屋にトイレはありますか？', 'まちやは広くないです'],
   kosei: ['そうじの予定は日曜日がいいです', 'お寺のそうじをしたことがあります。いっしょにしませんか？'],
+  mei: ['はるとさんはどこですか？あそこにいますか？', '休みの日、絵をかくのが好きです'],
+  sakura: ['もういちど、おねがいします。日本語で何と言いますか？', 'ブラジルから来ました。これがわたしのめいしです'],
+  yuki: ['いま、京都に住んでいます。二十歳です', 'これは何ですか？だれですか？'],
+  daiki: ['店内で、ひとつください', 'さかなにします。だんごも好きです'],
+  ren: ['かんなをかしてください', 'これはどう読みますか？教えてもらえませんか？木をけずりますか？'],
 }
 
-describe('Kyoto #1016: 5 fichas ricas (haruto, tanaka, fumiko, kazuo, kosei)', () => {
-  it('faltasFichaRica vazio e fichaRica === true exatamente para os 5 moradores; medir().conversa === 5', () => {
+describe('Kyoto #1016 + #1028: 10 fichas ricas (haruto, tanaka, fumiko, kazuo, kosei, mei, sakura, yuki, daiki, ren)', () => {
+  it('faltasFichaRica vazio e fichaRica === true exatamente para os 10 moradores; medir().conversa === 10', () => {
     expect(reguaRicaAtiva(FICHAS_KYOTO)).toBe(true)
     const ricas: string[] = []
     for (const [id, ficha] of Object.entries(FICHAS_KYOTO)) {
       const faltas = faltasFichaRica(ficha)
-      if ((CINCO as readonly string[]).includes(id)) {
+      if ((DEZ as readonly string[]).includes(id)) {
         expect(faltas, id).toEqual([])
         expect(fichaRica(ficha), id).toBe(true)
         ricas.push(id)
@@ -71,12 +79,29 @@ describe('Kyoto #1016: 5 fichas ricas (haruto, tanaka, fumiko, kazuo, kosei)', (
         expect(fichaRica(ficha), id).toBe(false)
       }
     }
-    expect(ricas.sort()).toEqual([...CINCO].sort())
+    expect(ricas.sort()).toEqual([...DEZ].sort())
 
     const m = medir(kyotoMapa, kyoto, FICHAS_KYOTO)
     expect(m.conversaRica).toBe(true)
-    expect(m.conversa).toBe(5)
-    expect([...(m.nomes.conversa ?? [])].sort()).toEqual([...CINCO].sort())
+    expect(m.conversa).toBe(10)
+    expect([...(m.nomes.conversa ?? [])].sort()).toEqual([...DEZ].sort())
+  })
+
+  it('MEI preserva os campos originais e completa gostos, opiniões, relações, fatos e objetos canônicos', () => {
+    expect(MEI.gostos.length).toBeGreaterThanOrEqual(4)
+    expect(MEI.opinioes.length).toBeGreaterThanOrEqual(3)
+    expect(MEI.relacoes.length).toBeGreaterThanOrEqual(3)
+    expect(MEI.fatos.length).toBeGreaterThanOrEqual(5)
+    expect(MEI.objetos.map(o => o.orig)).toEqual(['ほうき', 'スケッチブック', 'といし', 'えんぴつ'])
+    const primeiras = MEI.objetos.map(o => o.pt.toLowerCase().split(/[ ,(]/).find(w => w && !['o', 'a', 'os', 'as', 'um', 'uma'].includes(w)))
+    expect(new Set(primeiras).size).toBe(4)
+    expect(MEI.fatos.join(' ')).toContain('segunda-feira')
+    expect(MEI.fatos.join(' ')).toContain('Aoi')
+    for (const o of MEI.objetos) {
+      expect(respostaLocal({ ficha: MEI, memoria: memoriaVazia(), entrada: o.orig, turno: 0, sugestoes: [], itens: ITENS }).fala[0].orig, o.orig).toBe(`${o.orig}です。`)
+      expect(respostaLocal({ ficha: MEI, memoria: memoriaVazia(), entrada: o.rom, turno: 1, sugestoes: [], itens: ITENS }).fala[0].orig, o.rom).toBe(`${o.orig}です。`)
+      expect(respostaLocal({ ficha: MEI, memoria: memoriaVazia(), entrada: `o que é ${o.pt}?`, turno: 2, sugestoes: [], itens: ITENS }).fala[0].orig, o.pt).toBe(`${o.orig}です。`)
+    }
   })
 
   it('TANAKA.fatos tem 5 fatos canônicos coerentes com o preço de 200 ienes e o chá verde', () => {
@@ -92,7 +117,7 @@ describe('Kyoto #1016: 5 fichas ricas (haruto, tanaka, fumiko, kazuo, kosei)', (
   })
 
   it('integridade curricular, romaji Hepburn e não vazamento da expressão-alvo nas oportunidades', () => {
-    for (const id of CINCO) {
+    for (const id of DEZ) {
       const ops = FICHAS_KYOTO[id].oportunidades ?? []
       expect(ops.length, id).toBeGreaterThanOrEqual(1)
       for (const op of ops) {
@@ -146,7 +171,7 @@ describe('Kyoto #1016: 5 fichas ricas (haruto, tanaka, fumiko, kazuo, kosei)', (
   })
 
   it('fluxo real do motor: fechada em conta nova → evidência resolveu:true com expressão-alvo → aberta após dominar', async () => {
-    for (const id of CINCO) {
+    for (const id of DEZ) {
       const ficha = FICHAS_KYOTO[id]
       const ops = ficha.oportunidades!
       const p = partidaVazia()
@@ -183,29 +208,30 @@ describe('Kyoto #1016: 5 fichas ricas (haruto, tanaka, fumiko, kazuo, kosei)', (
   })
 
   it('alternativas válidas resolvem a intenção sem a expressão-alvo e geram variante x:ja:*', async () => {
-    for (const id of CINCO) {
+    for (const id of DEZ) {
       const ficha = FICHAS_KYOTO[id]
       for (const [opIdx, op] of (ficha.oportunidades ?? []).entries()) {
-        const alt = op.alternativas[0]
-        const itensAchados = acharItens('ja', ITENS, alt.orig)
-        const av = avaliarOportunidades(ficha, alt.orig, itensAchados)
-        const achou = av.find(x => x.op.objetivo === op.objetivo)
-        expect(achou, `${id} op ${opIdx} alternativa`).toBeDefined()
-        expect(achou?.expressoes, `${id} op ${opIdx} sem expressao alvo`).toEqual([])
-        expect(achou?.alternativa?.orig, `${id} op ${opIdx} alt orig`).toBe(alt.orig)
+        for (const [altIdx, alt] of op.alternativas.entries()) {
+          const itensAchados = acharItens('ja', ITENS, alt.orig)
+          const av = avaliarOportunidades(ficha, alt.orig, itensAchados)
+          const achou = av.find(x => x.op.objetivo === op.objetivo)
+          expect(achou, `${id} op ${opIdx} alt ${altIdx}`).toBeDefined()
+          expect(achou?.expressoes, `${id} op ${opIdx} alt ${altIdx} sem expressao alvo`).toEqual([])
+          expect(achou?.alternativa?.orig, `${id} op ${opIdx} alt ${altIdx} orig`).toBe(alt.orig)
 
-        const p = partidaVazia()
-        const r = await processarTurno(p, ped(`t-1016-${id}-alt-${opIdx}`, id, alt.orig), deps())
-        const esperadoVariante = idVariante('ja', alt.orig)
-        expect(esperadoVariante.startsWith('x:ja:'), `${id} prefixo variante`).toBe(true)
-        expect(
-          r.evidencias.some(e => e.item === op.objetivo && e.objetivo === op.objetivo && e.resolveu === true),
-          `${id} alt resolveu ${op.objetivo}`,
-        ).toBe(true)
-        expect(
-          r.evidencias.some(e => e.item === esperadoVariante && e.objetivo === op.objetivo && e.resolveu === true),
-          `${id} gerou variante ${esperadoVariante}`,
-        ).toBe(true)
+          const p = partidaVazia()
+          const r = await processarTurno(p, ped(`t-1028-${id}-alt-${opIdx}-${altIdx}`, id, alt.orig), deps())
+          const esperadoVariante = idVariante('ja', alt.orig)
+          expect(esperadoVariante.startsWith('x:ja:'), `${id} prefixo variante`).toBe(true)
+          expect(
+            r.evidencias.some(e => e.item === op.objetivo && e.objetivo === op.objetivo && e.resolveu === true),
+            `${id} alt ${altIdx} resolveu ${op.objetivo}`,
+          ).toBe(true)
+          expect(
+            r.evidencias.some(e => e.item === esperadoVariante && e.objetivo === op.objetivo && e.resolveu === true),
+            `${id} alt ${altIdx} gerou variante ${esperadoVariante}`,
+          ).toBe(true)
+        }
       }
     }
   })
@@ -237,12 +263,12 @@ describe('Kyoto #1016: 5 fichas ricas (haruto, tanaka, fumiko, kazuo, kosei)', (
     const rTanaka = await processarTurno(partidaVazia(), ped('t-1016-venda-tanaka', 'tanaka', 'だんごをください'), deps())
     expect(rTanaka.venda).toEqual({ item: 'dango', preco: 200, pt: 'dango' })
 
-    // Os demais 4 nunca vendem (nem local nem via modelo propondo oferecer_item)
-    for (const id of ['haruto', 'fumiko', 'kazuo', 'kosei'] as const) {
+    // Os demais 9 nunca vendem (nem local nem via modelo propondo oferecer_item)
+    for (const id of DEZ.filter(x => x !== 'tanaka')) {
       expect(FICHAS_KYOTO[id].oferece, id).toBeUndefined()
-      const rLoc = await processarTurno(partidaVazia(), ped(`t-1016-nv-loc-${id}`, id, 'だんごをください'), deps())
+      const rLoc = await processarTurno(partidaVazia(), ped(`t-1028-nv-loc-${id}`, id, 'だんごをください'), deps())
       expect(rLoc.venda, `${id} local`).toBeNull()
-      const rApi = await processarTurno(partidaVazia(), ped(`t-1016-nv-api-${id}`, id, 'だんごをください'), deps(modeloVende))
+      const rApi = await processarTurno(partidaVazia(), ped(`t-1028-nv-api-${id}`, id, 'だんごをください'), deps(modeloVende))
       expect(rApi.venda, `${id} api`).toBeNull()
     }
 
