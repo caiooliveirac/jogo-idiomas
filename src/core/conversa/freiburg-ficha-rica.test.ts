@@ -1,5 +1,5 @@
-// Freiburg · fichas ricas (conversa 5→10): faltasFichaRica vazias nos 10, medida do eixo `conversa`,
-// ids reais do currículo de alemão, Sie estrito nos 7 de tratamento formal, du estrito nos 3 informais
+// Freiburg · fichas ricas (conversa 10→15): faltasFichaRica vazias nos 15, medida do eixo `conversa`,
+// ids reais do currículo de alemão, Sie estrito nos 9 de tratamento formal, du estrito nos 6 informais
 // e fluxo real no motor (processarTurno sem API): fechada → evidência → aberta.
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS } from '../../content/curriculo/index.ts'
@@ -11,9 +11,9 @@ import { faltasFichaRica } from '../../core/conversa/ficha-rica.ts'
 import type { PedidoTurno } from '../../core/conversa/tipos.ts'
 import { partidaVazia, processarTurno } from '../../core/conversa/turno.ts'
 
-const ALVO = ['nico', 'hug', 'sommer', 'yilmaz', 'lenz', 'seidel', 'lena', 'mia', 'hoffmann', 'meier'] as const
-const SIE = ['hug', 'sommer', 'yilmaz', 'lenz', 'seidel', 'hoffmann', 'meier'] as const
-const DU = ['nico', 'lena', 'mia'] as const
+const ALVO = ['nico', 'hug', 'sommer', 'yilmaz', 'lenz', 'seidel', 'lena', 'mia', 'hoffmann', 'meier', 'joris', 'selin', 'ana', 'haruto', 'vogt'] as const
+const SIE = ['hug', 'sommer', 'yilmaz', 'lenz', 'seidel', 'hoffmann', 'meier', 'haruto', 'vogt'] as const
+const DU = ['nico', 'lena', 'mia', 'joris', 'selin', 'ana'] as const
 const ITENS = CURRICULOS.de.itens
 const IDS = new Set(ITENS.map(i => i.id))
 const T0 = Date.UTC(2026, 11, 1, 9)
@@ -23,14 +23,14 @@ const ped = (turno: string, npc: string, entrada: string): PedidoTurno => ({
   turno, cidade: 'freiburg', npc, entrada, nivel: 'A1', hora: 10, tJogo: 1, dinheiro: 1000, missao: '', revisar: [], camadas: { rom: false, pt: true }, sugestoesMostradas: [],
 })
 
-describe('Freiburg · fichas ricas na conversa livre (lote 5→10)', () => {
-  it('faltasFichaRica é vazia nos 10 (nico, hug, sommer, yilmaz, lenz, seidel, lena, mia, hoffmann, meier)', () => {
+describe('Freiburg · fichas ricas na conversa livre (lote 10→15)', () => {
+  it('faltasFichaRica é vazia nos 15 (nico, hug, sommer, yilmaz, lenz, seidel, lena, mia, hoffmann, meier, joris, selin, ana, haruto, vogt)', () => {
     for (const id of ALVO) expect(faltasFichaRica(FICHAS_FREIBURG[id]), id).toEqual([])
   })
 
-  it('o eixo conversa de Freiburg conta exatamente os 10 ids do lote', () => {
+  it('o eixo conversa de Freiburg conta exatamente os 15 ids do lote', () => {
     const m = medir(freiburgMapa, freiburg, FICHAS_FREIBURG)
-    expect(m.conversa).toBe(10)
+    expect(m.conversa).toBe(15)
     expect(m.nomes.conversa?.slice().sort()).toEqual([...ALVO].sort())
   })
 
@@ -48,7 +48,7 @@ describe('Freiburg · fichas ricas na conversa livre (lote 5→10)', () => {
     }
   })
 
-  it('Sie estrito nos 7 de tratamento formal: nenhuma fala nova usa du/dich/dir/kommst/hast/bist', () => {
+  it('Sie estrito nos 9 de tratamento formal: nenhuma fala nova usa du/dich/dir/kommst/hast/bist', () => {
     const re = /\b(du|dich|dir|kommst|hast|bist)\b/
     for (const id of SIE) for (const op of FICHAS_FREIBURG[id].oportunidades ?? []) {
       for (const fala of [op.fechada, op.aberta, ...op.alternativas ?? []]) {
@@ -58,8 +58,8 @@ describe('Freiburg · fichas ricas na conversa livre (lote 5→10)', () => {
     }
   })
 
-  it('a fechada não entrega as formas-alvo das expressões', () => {
-    for (const id of SIE) for (const op of FICHAS_FREIBURG[id].oportunidades ?? []) {
+  it('a fechada não entrega as formas-alvo das expressões (15 fichas)', () => {
+    for (const id of ALVO) for (const op of FICHAS_FREIBURG[id].oportunidades ?? []) {
       const formas = op.expressoes.flatMap(e => ITENS.find(i => i.id === e)?.formas ?? []).map(f => f.toLowerCase())
       const fechada = op.fechada.orig.toLowerCase()
       for (const f of formas) if (f.split(' ').length <= 1) expect(fechada, `${id}:${op.situacao}:${f}`).not.toContain(f)
@@ -121,7 +121,7 @@ describe('Freiburg · fichas ricas na conversa livre (lote 5→10)', () => {
     expect(com2.evidencias.some(e => e.item === 'de.can.ler-avisos-e-placas-locais' && e.resolveu), JSON.stringify(com2.evidencias)).toBe(true)
   })
 
-  it('du estrito nos 3 informais (nico, lena, mia): nada de Sie/Ihnen e aberta com du', () => {
+  it('du estrito nos 6 informais (nico, lena, mia, joris, selin, ana): nada de Sie/Ihnen e aberta com du', () => {
     const reSie = /\b(Sie|Ihnen)\b/
     for (const id of DU) for (const op of FICHAS_FREIBURG[id].oportunidades ?? []) {
       for (const fala of [op.fechada, op.aberta, ...op.alternativas ?? []]) {
@@ -186,5 +186,63 @@ describe('Freiburg · fichas ricas na conversa livre (lote 5→10)', () => {
     await processarTurno(p, ped('t-fr-00101', 'seidel', ''), deps(T0))
     const com = await processarTurno(p, ped('t-fr-00102', 'seidel', 'Gern, ich komme!'), deps(T0 + 60_000))
     expect(com.evidencias.some(e => e.item === 'de.can.dizer-dias-da-semana' && e.resolveu), JSON.stringify(com.evidencias)).toBe(true)
+  })
+
+  it('fluxo real: joris ouve a fechada, "Ich arbeite heute mit Holz!" resolve e depois sai a aberta', async () => {
+    const p = partidaVazia()
+    const abre = await processarTurno(p, ped('t-fr-00111', 'joris', ''), deps(T0))
+    expect(abre.resposta.fala.map(f => f.orig)).toContain('Für das Dach oder für die Bank?')
+    const diz = await processarTurno(p, ped('t-fr-00112', 'joris', 'Ich arbeite heute mit Holz!'), deps(T0 + 60_000))
+    expect(diz.evidencias.some(e => e.item === 'de.lex.Holz' && e.objetivo === 'de.can.falar-de-oficina-e-conserto' && e.resolveu && e.modo === 'autonoma'), JSON.stringify(diz.evidencias)).toBe(true)
+    const volta = await processarTurno(p, ped('t-fr-00113', 'joris', ''), deps(T0 + 2 * DIA))
+    expect(volta.resposta.fala.map(f => f.orig)).toContain('Womit arbeitest du heute?')
+  })
+
+  it('a alternativa resolve sem a expressão-alvo (joris: "Gern, ich helfe mit!")', async () => {
+    const p = partidaVazia()
+    await processarTurno(p, ped('t-fr-00121', 'joris', ''), deps(T0))
+    const com = await processarTurno(p, ped('t-fr-00122', 'joris', 'Gern, ich helfe mit!'), deps(T0 + 60_000))
+    expect(com.evidencias.some(e => e.item === 'de.can.falar-de-oficina-e-conserto' && e.resolveu), JSON.stringify(com.evidencias)).toBe(true)
+    expect(com.evidencias.some(e => e.item === 'de.lex.Holz'), JSON.stringify(com.evidencias)).toBe(false)
+  })
+
+  it('fluxo real: selin ouve a fechada, "Ich möchte einen Kuchen, bitte" resolve e depois sai a aberta', async () => {
+    const p = partidaVazia()
+    const abre = await processarTurno(p, ped('t-fr-00131', 'selin', ''), deps(T0))
+    expect(abre.resposta.fala.map(f => f.orig)).toContain('Heiß oder kalt?')
+    const diz = await processarTurno(p, ped('t-fr-00132', 'selin', 'Ich möchte einen Kuchen, bitte'), deps(T0 + 60_000))
+    expect(diz.evidencias.some(e => e.item === 'de.gram.moegen-e-moechten' && e.objetivo === 'de.can.falar-de-preferencias-alimentares' && e.resolveu && e.modo === 'autonoma'), JSON.stringify(diz.evidencias)).toBe(true)
+    const volta = await processarTurno(p, ped('t-fr-00133', 'selin', ''), deps(T0 + 2 * DIA))
+    expect(volta.resposta.fala.map(f => f.orig)).toContain('Was nimmst du heute im Café?')
+  })
+
+  it('fluxo real: ana ouve a fechada, "Die Bäckerei ist am Münster!" resolve e depois sai a aberta', async () => {
+    const p = partidaVazia()
+    const abre = await processarTurno(p, ped('t-fr-00141', 'ana', ''), deps(T0))
+    expect(abre.resposta.fala.map(f => f.orig)).toContain('Wo suchst du heute?')
+    const diz = await processarTurno(p, ped('t-fr-00142', 'ana', 'Die Bäckerei ist am Münster!'), deps(T0 + 60_000))
+    expect(diz.evidencias.some(e => e.item === 'de.gram.preposicoes-duplas-dativo' && e.objetivo === 'de.can.perguntar-e-dar-caminho' && e.resolveu && e.modo === 'autonoma'), JSON.stringify(diz.evidencias)).toBe(true)
+    const volta = await processarTurno(p, ped('t-fr-00143', 'ana', ''), deps(T0 + 2 * DIA))
+    expect(volta.resposta.fala.map(f => f.orig)).toContain('Kennst du schon den Weg zur Bäckerei?')
+  })
+
+  it('fluxo real: haruto ouve a fechada, "Kein Nagel, alles Holz!" resolve e depois sai a aberta', async () => {
+    const p = partidaVazia()
+    const abre = await processarTurno(p, ped('t-fr-00151', 'haruto', ''), deps(T0))
+    expect(abre.resposta.fala.map(f => f.orig)).toContain('Neu oder alt?')
+    const diz = await processarTurno(p, ped('t-fr-00152', 'haruto', 'Kein Nagel, alles Holz!'), deps(T0 + 60_000))
+    expect(diz.evidencias.some(e => e.item === 'de.lex.Holz' && e.objetivo === 'de.can.falar-de-trabalho-e-profissao' && e.resolveu && e.modo === 'autonoma'), JSON.stringify(diz.evidencias)).toBe(true)
+    const volta = await processarTurno(p, ped('t-fr-00153', 'haruto', ''), deps(T0 + 2 * DIA))
+    expect(volta.resposta.fala.map(f => f.orig)).toContain('Woran arbeiten Sie heute?')
+  })
+
+  it('fluxo real: vogt ouve a fechada, "Ich habe das Boot gemacht!" resolve e depois sai a aberta', async () => {
+    const p = partidaVazia()
+    const abre = await processarTurno(p, ped('t-fr-00161', 'vogt', ''), deps(T0))
+    expect(abre.resposta.fala.map(f => f.orig)).toContain('Damals oder heute?')
+    const diz = await processarTurno(p, ped('t-fr-00162', 'vogt', 'Ich habe das Boot gemacht!'), deps(T0 + 60_000))
+    expect(diz.evidencias.some(e => e.item === 'de.lex.Boot' && e.objetivo === 'de.can.contar-o-que-fez-no-passado' && e.resolveu && e.modo === 'autonoma'), JSON.stringify(diz.evidencias)).toBe(true)
+    const volta = await processarTurno(p, ped('t-fr-00163', 'vogt', ''), deps(T0 + 2 * DIA))
+    expect(volta.resposta.fala.map(f => f.orig)).toContain('Was haben Sie in Wien gebaut?')
   })
 })

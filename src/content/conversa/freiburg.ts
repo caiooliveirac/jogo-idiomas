@@ -737,6 +737,17 @@ export const JORIS: Ficha = {
     { orig: 'das Dach', rom: '', pt: 'o telhado', nota: 'Plural: die Dächer. Carpinteiros da Walz constroem e restauram telhados de madeira.' },
   ],
   encontros: [{ com: 'mia', hora: 15 }],
+  // O que ele dá ao jogador para fazer com o idioma (contrato de oportunidade): dizer com que material trabalha.
+  oportunidades: [{
+    situacao: 'Dizer com que material trabalha',
+    objetivo: 'de.can.falar-de-oficina-e-conserto',
+    motivo: 'Está na Werkstatt da Frau Sommer com madeira na bancada e quer que o jogador diga o material pelo nome, como quem já é da oficina.',
+    expressoes: ['de.lex.Holz', 'de.lex.Werkzeug'],
+    fechada: { orig: 'Für das Dach oder für die Bank?', rom: '', pt: 'Para o telhado ou para o banco?' },
+    aberta: { orig: 'Womit arbeitest du heute?', rom: '', pt: 'Com o que você está trabalhando hoje?' },
+    alternativas: [{ orig: 'Gern, ich helfe mit!', rom: '', pt: 'Com prazer, eu ajudo!' }],
+    reencontro: 'A Mia mostra a madeira que o Joris separou para o barquinho Freitag na oficina da Frau Sommer.',
+  }],
   local: {
     saudacao: [{ orig: 'Hallo! Du bist auch unterwegs, oder?', rom: '', pt: 'Oi! Você também está na estrada, né?' }],
     retorno: [{ orig: 'Hey! Schön, dich zu sehen! Hast du dein Wanderbuch dabei?', rom: '', pt: 'Ei! Bom te ver! Está com o seu caderno de viagem?' }],
@@ -787,6 +798,17 @@ export const SELIN: Ficha = {
     { orig: 'das Fenster', rom: '', pt: 'a janela', nota: '"Am Fenster ist noch ein Platz!" = Na janela ainda tem um lugar!' },
   ],
   encontros: [{ com: 'hoffmann', hora: 7 }, { com: 'ana', hora: 17 }],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): dizer o que gosta no café.
+  oportunidades: [{
+    situacao: 'Dizer o que gosta no café',
+    objetivo: 'de.can.falar-de-preferencias-alimentares',
+    motivo: 'Está no balcão do café perto da Münsterplatz e quer que o jogador diga o que prefere pelo nome, como quem é freguês de casa.',
+    expressoes: ['de.gram.moegen-e-moechten', 'de.gram.verbo-posicao-2'],
+    fechada: { orig: 'Heiß oder kalt?', rom: '', pt: 'Quente ou gelado?' },
+    aberta: { orig: 'Was nimmst du heute im Café?', rom: '', pt: 'O que você vai levar hoje no café?' },
+    alternativas: [{ orig: 'Gern, ich nehme Tee', rom: '', pt: 'Com prazer, eu pego um chá' }],
+    reencontro: 'O Nico passa pedalando no café da Selin e conversa com ela sobre o café de bicicleta.',
+  }],
   local: {
     saudacao: [{ orig: 'Hallo! Schön, dich im Café zu sehen!', rom: '', pt: 'Oi! Que bom te ver no café!' }],
     retorno: [{ orig: 'Hey! Magst du heute wieder helfen oder einfach reden?', rom: '', pt: 'Ei! Quer ajudar de novo hoje ou só conversar?' }],
@@ -836,6 +858,17 @@ export const ANA: Ficha = {
     { orig: 'das Glück', rom: '', pt: 'a sorte', nota: '"Das bringt Glück!" = Isso traz sorte! Usado também em "Viel Glück!" (boa sorte!).' },
   ],
   encontros: [{ com: 'selin', hora: 17 }],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): dizer onde fica a padaria.
+  oportunidades: [{
+    situacao: 'Dizer onde fica a padaria',
+    objetivo: 'de.can.perguntar-e-dar-caminho',
+    motivo: 'Ela ainda se perde nas ruas da Altstadt e quer que o jogador diga o caminho para a Bäckerei, como quem já conhece a praça.',
+    expressoes: ['de.gram.preposicoes-duplas-dativo', 'de.gram.in-com-acusativo'],
+    fechada: { orig: 'Wo suchst du heute?', rom: '', pt: 'Onde você está procurando hoje?' },
+    aberta: { orig: 'Kennst du schon den Weg zur Bäckerei?', rom: '', pt: 'Você já conhece o caminho para a padaria?' },
+    alternativas: [{ orig: 'Gern, ich zeige dir den Weg!', rom: '', pt: 'Com prazer, eu te mostro o caminho!' }],
+    reencontro: 'A Frau Hug dá o primeiro pão do dia para a Ana, que agora sabe onde fica a padaria ao sul da praça.',
+  }],
   local: {
     saudacao: [{ orig: 'Hallo! Schön, dich hier zu treffen!', rom: '', pt: 'Oi! Que bom te encontrar aqui!' }],
     retorno: [{ orig: 'Hey! Wollen wir noch ein bisschen Deutsch üben?', rom: '', pt: 'Ei! Vamos praticar mais um pouquinho de alemão?' }],
@@ -887,6 +920,17 @@ export const HARUTO: Ficha = {
     { orig: 'die Karte', rom: '', pt: 'o cartão de visita', nota: 'No Japão chamado meishi; ele entrega com as duas mãos convidando a visitar Kyoto.' },
   ],
   encontros: [{ com: 'vogt', hora: 10 }],
+  // O que ele dá ao jogador para fazer com o idioma (contrato de oportunidade): dizer como constrói sem pregos.
+  oportunidades: [{
+    situacao: 'Dizer como constrói sem pregos',
+    objetivo: 'de.can.falar-de-trabalho-e-profissao',
+    motivo: 'Veio a Freiburg para conhecer a marcenaria sem pregos e quer que o jogador diga com calma que trabalha sem prego, como quem entendeu o ofício.',
+    expressoes: ['de.lex.Holz', 'de.gram.artigo-indefinido-e-negacao'],
+    fechada: { orig: 'Neu oder alt?', rom: '', pt: 'Novo ou velho?' },
+    aberta: { orig: 'Woran arbeiten Sie heute?', rom: '', pt: 'Em que o senhor está trabalhando hoje?' },
+    alternativas: [{ orig: 'Gern, ich schaue nur!', rom: '', pt: 'Com prazer, eu só olho!' }],
+    reencontro: 'O Opa Vogt mostra o Schiffle que o Haruto elogiou na oficina da Frau Sommer.',
+  }],
   local: {
     saudacao: [{ orig: 'Konnichiwa! Also: guten Tag!', rom: '', pt: 'Konnichiwa! Ou melhor: bom dia!' }],
     retorno: [{ orig: 'Guten Tag! Schön, Sie wiederzusehen.', rom: '', pt: 'Bom dia! Que bom revê-lo.' }],
@@ -941,6 +985,17 @@ export const VOGT: Ficha = {
     { orig: 'die Kiste', rom: '', pt: 'a caixa de madeira', nota: 'Ele fez a caixa de madeira da bicicleta de café do Nico em um dia.' },
   ],
   encontros: [{ com: 'haruto', hora: 10 }, { com: 'meier', hora: 19 }],
+  // O que ele dá ao jogador para fazer com o idioma (contrato de oportunidade): contar o que fez na Walz.
+  oportunidades: [{
+    situacao: 'Contar o que fez na Walz',
+    objetivo: 'de.can.contar-o-que-fez-no-passado',
+    motivo: 'Senta na praça para contar da Walz até Viena e quer que o jogador conte o que fez no passado com o material no nome.',
+    expressoes: ['de.lex.Boot', 'de.lex.Holz'],
+    fechada: { orig: 'Damals oder heute?', rom: '', pt: 'Naquela época ou hoje?' },
+    aberta: { orig: 'Was haben Sie in Wien gebaut?', rom: '', pt: 'O que o senhor construiu em Viena?' },
+    alternativas: [{ orig: 'Gern, ich höre nur zu!', rom: '', pt: 'Com prazer, eu só ouço!' }],
+    reencontro: 'A Lena corre com o barquinho que o Opa Vogt esculpiu no Bächle perto da Fischbrunnen.',
+  }],
   local: {
     saudacao: [{ orig: 'Guten Tag! Schön, Sie zu sehen.', rom: '', pt: 'Bom dia! Que bom ver o senhor.' }],
     retorno: [{ orig: 'Ah, da sind Sie ja wieder! Wie geht es Ihnen?', rom: '', pt: 'Ah, olha o senhor de novo! Como vai?' }],
