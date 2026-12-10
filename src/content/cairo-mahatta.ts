@@ -64,7 +64,7 @@ function cenas(n: Level): Dialog {
           diz('zeinab', {
             A1: ['لأ! إنت من البرازيل، والسبيل في شارع المعز.', '«Laʾ! Inta min il-barazīl, wis-sabīl fi šāriʿ il-Muʿizz.» Não! Você é do Brasil, e o sabil fica na rua al-Muizz.'],
             A2: ['لأ يا حبيبي! إنت من البرازيل مش مصري، والسبيل هنا في شارع المعز مش المحطة.', 'Não, meu querido! Você é do Brasil, não egípcio, e o sabil fica aqui na rua al-Muizz, não na estação.'],
-            B1: ['لأ يا حبيبي! حسن قال إنك برازيلي من البرازيل مش مصري، والسبيل قدامك هنا في شارع المعز أما محطة مصر في الجنوب.', 'Não, meu querido! O Hasan disse que você é brasileiro do Brasil, não egípcio, e o sabil está à sua frente aqui na rua al-Muizz, já a estação Masr fica ao sul.'],
+            B1: ['لأ يا حبيبي! حسن قال إنك برازيلي من البرازيل مش مصري، والسبيل قدامك هنا في شارع المعز ومحطة مصر تحت ناحية الجنوب.', 'Não, meu querido! O Hasan disse que você é brasileiro do Brasil, não egípcio, e o sabil está à sua frente aqui na rua al-Muizz, já a estação Masr fica ao sul.'],
           }),
           diz('zeinab', {
             A1: ['قول: أنا من البرازيل. عمر فين وأروح له إزاي؟', '«ʾŪl: ana min il-barazīl. ʿOmar fēn w-arūḥ lu izzāy?» Diga: eu sou do Brasil. Onde fica o Omar e como vou até ele?'],
@@ -79,9 +79,9 @@ function cenas(n: Level): Dialog {
         ok: true,
         producoes: [
           'جيت من البرازيل، أنا برازيلي. ممكن أعرف مكان عمر وطريقه إزاي؟',
-          'بلدي البرازيل، أنا برازيلية. أوصل لعمر فين ومن أنهي شارع؟',
+          'بلدي البرازيل، أنا برازيلي. أوصل لعمر فين ومن أنهي شارع؟',
           'أنا جاي من البرازيل، قوليلي عمر مكانه فين وأمشي له إزاي؟',
-          'geet men el barazil ana barazili awsal le omar men anhi tariq',
+          'geet men el barazil ana barazili awsal le omar men anhi taree',
         ],
         set: ['mahatta:zeinab'],
         rewardOnce: 'mahatta:zeinab:xp',
@@ -94,9 +94,9 @@ function cenas(n: Level): Dialog {
             B1: ['أهلا بالبرازيل وأهلها الطيبين! عمر واقف عند المدخل الجنوبي لسوق الصاغة قريب من محطة مصر. شكرا أوي يا حبيبي!', 'Bem-vindo o Brasil e seu povo querido! O Omar fica na entrada sul do Suq al-Sagha perto da estação Masr. Muito obrigada, meu querido!'],
           }),
           diz('zeinab', {
-            A1: ['امشي على طول في الشارع، وبعد القهوة لف شمال!', '«Imši ʿala ṭūl fi š-šāriʿ, w-baʿd il-ʾahwa liff šimāl!» Ande reto na rua, e depois da ahwa vire à esquerda!'],
-            A2: ['امشي على طول جنوب في شارع المعز، وبعد القهوة لف شمال لسوق الصاغة تلاقي عمر!', 'Ande reto ao sul na rua al-Muizz, e depois da ahwa vire à esquerda para o Suq al-Sagha e acha o Omar!'],
-            B1: ['امشي على طول ناحية الجنوب في شارع المعز، وبعد قهوة عم سيد وعربية هدى لف شمال ناحية سوق الصاغة تلاقي عمر قدامك!', 'Ande reto para o sul na rua al-Muizz, e depois da ahwa do Amm Sayyid e da barraca da Hoda vire à esquerda rumo ao Suq al-Sagha que você encontra o Omar à sua frente!'],
+            A1: ['امشي لحد المحطة، لف شمال وبعدين خش سوق الصاغة!', '«Imši li-ḥadd il-maḥaṭṭa, liff šimāl w-baʿdēn xušš sūʾ iṣ-ṣāġa!» Ande até a estação, vire à esquerda e depois entre no Suq al-Sagha!'],
+            A2: ['امشي جنوب لحد المحطة، لف شمال وخش من أول قوس على شمالك تلاقي عمر!', 'Ande ao sul até a estação, vire à esquerda e entre pelo primeiro arco à esquerda para achar o Omar!'],
+            B1: ['انزل ناحية المحطة في آخر الشارع، لف شمال عندها، وبعدين خش من أول قوس على شمالك تلاقي عمر على الرصيف الشمال!', 'Desça até a estação no fim da rua, vire à esquerda ali e depois entre pelo primeiro arco à esquerda: o Omar está na calçada à esquerda!'],
           }),
         ],
       },
@@ -109,7 +109,7 @@ function cenas(n: Level): Dialog {
         reply: [diz('zeinab', {
           A1: ['السبيل هنا، ومحطة مصر في آخر الشارع جنوب.', '«Is-sabīl hina, w-maḥaṭṭit Maṣr fi ʾāxir iš-šāriʿ ganūb.» O sabil fica aqui, e a estação Masr no fim sul da rua.'],
           A2: ['السبيل هنا في شمال شارع المعز، ومحطة مصر في آخر الشارع جنوب عند حسن.', 'O sabil fica aqui ao norte da rua al-Muizz, e a estação Masr no fim sul da rua perto do Hasan.'],
-          B1: ['سبيل كتخدا هنا قدامك في شمال شارع المعز جنب القوس، أما محطة مصر ففي آخر الشارع جنوب مكان ما حسن بيستقبل الناس.', 'O sabil de Katkhuda fica aqui à sua frente ao norte da rua al-Muizz perto do arco; já a estação Masr fica no fim sul da rua, onde o Hasan recebe quem chega.'],
+          B1: ['سبيل كتخدا هنا قدامك في شمال شارع المعز جنب القوس، ومحطة مصر في آخر الشارع جنوب مكان ما حسن بيستقبل الناس.', 'O sabil de Katkhuda fica aqui à sua frente ao norte da rua al-Muizz perto do arco; já a estação Masr fica no fim sul da rua, onde o Hasan recebe quem chega.'],
         })],
       },
     ],
@@ -250,10 +250,10 @@ function cenas(n: Level): Dialog {
         pt: por('«Ġāli ʾawi! Āxir kalām kām? Mafīš muškila, nawwarti!» Caro demais! Qual é a última palavra? Sem problema, você iluminou o lugar!', 'Caro demais! Qual é a última palavra? Sem problema, você iluminou o lugar!', 'Caro demais! Qual é a última palavra? Sem problema, você iluminou o lugar!'),
         ok: true,
         producoes: [
-          'السعر ده عالي خالص، تنزلي شوية وتقولي سعر نهائي؟ عادي، الخان منور بيكي',
-          'ميتين جنيه كتير أوي، كام السعر النهائي؟ ولا يهمك، الخان حلو بيكي',
-          'كده كتير أوي على الفانوس، أخر سعر كام عشان المسافر؟ عادي خالص، المكان منور بيكي',
-          'meten gineh ktir awi kam es sear en nehayi adi el khan mnawwar biki',
+          'السعر ده عالي خالص، تنزلي شوية وتقولي آخر سعر؟ عادي، الخان منور بيكي',
+          'ميتين جنيه كتير أوي، كام آخر سعر؟ ولا يهمك، الخان حلو بيكي',
+          'كده كتير أوي على الفانوس، آخر سعر كام عشان المسافر؟ عادي خالص، المكان منور بيكي',
+          'meten gineh ktir awi kam akher sear adi el khan mnawwar biki',
         ],
         set: ['mahatta:amira'],
         rewardOnce: 'mahatta:amira:xp',
@@ -261,14 +261,14 @@ function cenas(n: Level): Dialog {
         effect: 'fechar',
         reply: [
           diz('amira', {
-            A1: ['ضحكتني يا حبيبي! آخر كلام مية جنيه. شكرا!', '«Ḍaḥḥaktini ya ḥabībi! Āxir kalām miyya ginēh. Šukran!» Você me fez rir, meu querido! Última palavra cem libras. Obrigada!'],
+            A1: ['ضحكتني يا حبيبي! آخر كلام مية جنيه. شكرا!', '«Ḍaḥḥaktini ya ḥabībi! Āxir kalām mīt ginēh. Šukran!» Você me fez rir, meu querido! Última palavra cem libras. Obrigada!'],
             A2: ['ضحكتني أوي! عشانك ضيف غالي، آخر كلام مية جنيه، واتفضل شاي أو مية! شكرا!', 'Você me fez rir muito! Porque você é hóspede querido, última palavra cem libras, aceite chá ou água! Obrigada!'],
             B1: ['ضحكتني بجد يا حبيبي! إنت بقيت شاطر في الفصال في الخان، عشانك آخر كلام مية جنيه بس، واتفضل كوباية شاي أو مية! شكرا أوي!', 'Você me fez rir de verdade, meu querido! Você ficou craque na pechincha do Khan, para você a última palavra são só cem libras, e aceite um copo de chá ou água! Muito obrigada!'],
           }),
           diz('amira', {
-            A1: ['رحلة حلوة من محطة مصر بالشارع. مع السلامة!', '«Riḥla ḥilwa min maḥaṭṭit Maṣr biš-šāriʿ. Maʿa s-salāma!» Boa viagem desde a estação Masr pela rua. Vá em paz!'],
-            A2: ['رحلة سعيدة من محطة مصر، وطول ما إنت في شارع المعز المكان منور. مع السلامة!', 'Boa viagem desde a estação Masr, e sempre que estiver na rua al-Muizz o lugar se ilumina. Vá em paz!'],
-            B1: ['رحلة سعيدة بالقطر من محطة مصر، وخلي الفانوس النحاس يفكرك بشارع المعز وبصحابك هنا في ساحة الخان. مع السلامة!', 'Boa viagem de trem desde a estação Masr, e que a lanterna de cobre faça você lembrar da rua al-Muizz e dos seus amigos aqui no Largo do Khan. Vá em paz!'],
+            A1: ['رحلة حلوة بالقطر من محطة مصر. مع السلامة!', '«Riḥla ḥilwa bil-ʾaṭr min maḥaṭṭit Maṣr. Maʿa s-salāma!» Boa viagem de trem desde a estação Masr. Vá em paz!'],
+            A2: ['رحلة حلوة من محطة مصر، وطول ما إنت في شارع المعز المكان منور. مع السلامة!', 'Boa viagem desde a estação Masr, e sempre que estiver na rua al-Muizz o lugar se ilumina. Vá em paz!'],
+            B1: ['رحلة حلوة بالقطر من محطة مصر، وخلي الفانوس النحاس يفكرك بشارع المعز وبصحابك هنا في ساحة الخان. مع السلامة!', 'Boa viagem de trem desde a estação Masr, e que a lanterna de cobre faça você lembrar da rua al-Muizz e dos seus amigos aqui no Largo do Khan. Vá em paz!'],
           }),
         ],
       },
