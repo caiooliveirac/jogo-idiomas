@@ -56,7 +56,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز قهوة من البنك، مفيش دوا.',
         pt: por('«ʿĀyiz ʾahwa min il-bank, mafīš dawa.» Quero café do banco, não tem remédio.', 'Quero café do banco, não tem remédio.', 'Quero café do banco, não tem remédio.'),
         ok: false,
-        producoes: ['عايز قهوة من البنك مفيش دوا', 'عايز قهوة من البنك', 'قهوة من البنك', 'ayez ahwa men el bank'],
+        producoes: ['عايز قهوة من البنك', 'قهوة من البنك', 'ayez ahwa men el bank'],
         reply: [
           diz('amira', {
             A1: ['لأ يا حبيبي! البنك للفلوس والقهوة عند عم سيد.', '«Laʾ ya ḥabībi! Il-bank lil-fulūs wil-ʾahwa ʿand ʿAmm Sayyid.» Não, meu querido! O banco é para dinheiro e o café é com o Amm Sayyid.'],
@@ -141,7 +141,7 @@ function cenas(n: Level): Dialog {
         de: 'ألف يمين عند البنك عشان الكشري.',
         pt: por('«Aliff yimīn ʿand il-bank ʿašān il-kušari.» Viro à direita no banco para o kushari.', 'Viro à direita no banco para o kushari.', 'Viro à direita no banco para o kushari.'),
         ok: false,
-        producoes: ['ألف يمين عند البنك عشان الكشري', 'ألف يمين عند البنك', 'البنك يمين عشان الكشري', 'alef yemin and el bank ashan el koshari'],
+        producoes: ['ألف يمين عند البنك', 'البنك يمين عشان الكشري', 'alef yemin and el bank ashan el koshari'],
         reply: [
           diz('zeinab', {
             A1: ['لأ يا حبيبي! مفيش بنك، هدى ورا الصيدلية.', '«Laʾ ya ḥabībi! Mafīš bank, Hoda wara ṣ-ṣaydaliyya.» Não, meu querido! Não tem banco, a Hoda fica depois da farmácia.'],
@@ -226,7 +226,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز شاي بس، مابحبش الكشري.',
         pt: por('«ʿĀyiz šāy bass, mabaḥibbiš il-kušari.» Quero só chá, não gosto de kushari.', 'Quero só chá, não gosto de kushari.', 'Quero só chá, não gosto de kushari.'),
         ok: false,
-        producoes: ['عايز شاي بس مابحبش الكشري', 'عايز شاي بس', 'مابحبش الكشري عايز شاي', 'ayez shay bass mabahibbesh el koshari'],
+        producoes: ['عايز شاي بس', 'مابحبش الكشري عايز شاي', 'ayez shay bass mabahibbesh el koshari'],
         reply: [
           diz('hoda', {
             A1: ['لأ يا حبيبي! مابحبش الشاي، الشاي عند عم سيد.', '«Laʾ ya ḥabībi! Mabaḥibbiš iš-šāy, iš-šāy ʿand ʿAmm Sayyid.» Não, meu querido! Não gosto de chá, o chá é com o Amm Sayyid.'],
@@ -272,7 +272,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Il-ḥisāb ʿišrīn ginēh liṭ-ṭabaʾ?» A conta são vinte libras pelo prato?', 'A conta são vinte libras pelo prato?', 'A conta são vinte libras pelo prato?'),
         ok: true,
         info: true,
-        producoes: ['الحساب عشرين جنيه للطبق', 'طبق الكشري بعشرين جنيه', 'بكام طبق الكشري', 'el hisab eshrin gineh lel tabaa'],
+        producoes: ['طبق الكشري بعشرين جنيه', 'بكام طبق الكشري', 'el hisab eshrin gineh lel tabaa'],
         reply: [diz('hoda', {
           A1: ['أيوه! عشرين جنيه بس، رز وعدس ومكرونة وبصل.', '«Aywa! ʿIšrīn ginēh bass, ruzz w-ʿadas w-makrūna w-baṣal.» Sim! Só vinte libras, arroz, lentilha, macarrão e cebola.'],
           A2: ['أيوه يا حبيبي! عشرين جنيه بس للطبق، رز وعدس ومكرونة وبصل، مش غالي خالص.', 'Sim, meu querido! Só vinte libras pelo prato, arroz, lentilha, macarrão e cebola, nada caro.'],

@@ -1,4 +1,4 @@
-// Desafios pedagógicos versionados de Cairo · Shari' al-Muizz (issue #986: 0 → 2; issue #1038: 2 → 4; issue #1048: 4 → 6 de 8).
+// Desafios pedagógicos versionados de Cairo · Shari' al-Muizz (issue #986: 0 → 2; issue #1038: 2 → 4; issue #1048: 4 → 6; issue #1053: 6 → 8 de 8).
 // Nenhum desafio bloqueia por nível (`bloqueadaPorNivel: false`); cada um prevê oportunidades por habilidade
 // e separa demonstração observável de exposição/ajuda.
 // Honestidade de modalidade: não há arquivos .mp3 físicos do Cairo em `public/voz/` hoje, portanto nenhum
@@ -30,6 +30,14 @@
 //   - `omar_tilifon`: arz.lex.تليفون, arz.lex.ساعة, arz.can.dar-numeros, arz.can.marcar-horario, arz.gram.kam
 //   - `zeinab_tilifon`: arz.lex.تليفون, arz.lex.كراسة, arz.lex.ساعة, arz.can.nomear-objetos, arz.gram.da-di, arz.can.falar-de-pertences, arz.gram.bitaa
 //   - `hoda_tilifon`: arz.lex.تليفون, arz.lex.ساعة, arz.can.marcar-horario, arz.gram.kam, arz.can.falar-de-pertences, arz.gram.bitaa
+// - `cairo-dawa` (`src/content/cairo-dawa.ts`):
+//   - `amira_dawa`: arz.lex.صيدلية, arz.lex.دوا, arz.lex.مية, arz.lex.شاي, arz.can.perguntar-por-servicos, arz.gram.fih, arz.can.falar-do-trabalho, arz.can.visitar-e-convidar, arz.can.oferecer-e-aceitar
+//   - `zeinab_dawa`: arz.lex.صيدلية, arz.lex.دوا, arz.lex.مية, arz.can.perguntar-caminho, arz.gram.imperativo, arz.gram.preposicoes-de-lugar
+//   - `hoda_dawa`: arz.lex.دوا, arz.lex.مية, arz.lex.شاي, arz.can.pedir-comida, arz.can.falar-de-gostos, arz.gram.negacao-ma-sh
+// - `cairo-mahatta` (`src/content/cairo-mahatta.ts`):
+//   - `zeinab_mahatta`: arz.lex.محطة, arz.lex.شارع, arz.lex.سبيل, arz.can.apresentar-se, arz.gram.nisba, arz.gram.pronomes, arz.can.perguntar-onde-fica, arz.gram.fen, arz.gram.preposicoes-de-lugar, arz.can.perguntar-caminho, arz.gram.imperativo
+//   - `omar_mahatta`: arz.lex.محطة, arz.lex.شارع, arz.can.pedir-servico, arz.gram.futuro-ha, arz.can.falar-de-habitos, arz.gram.bi-presente
+//   - `amira_mahatta`: arz.lex.محطة, arz.lex.شارع, arz.can.apresentar-se, arz.gram.nisba, arz.can.visitar-e-convidar, arz.can.oferecer-e-aceitar, arz.can.negociar-no-khan
 import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/pedagogia.ts'
 
 const ASSIST_FALA: ChallengeDef['assistPermitida'] = ['nenhuma', 'glosa', 'repetir', 'devagar', 'escolha-guiada', 'painel']
@@ -69,6 +77,18 @@ const EVID_LEITURA_TILIFON: ChallengeDef['evidencia'] = {
   demonstrado: 'Identifica as pistas escritas em árabe egípcio sobre o تليفون consertado pelo Karim (passando ao Omar o رقم inicial واحد اتنين تلاتة e o horário الساعة تلاتة ونص sem confundir o motorista com técnico, reconhecendo a كراسة do Karim com a Sitt Zeinab em frente ao سبيل sem confundir com شنطة e avisando a Hoda do horário de retirada às تلاتة ونص sem pedir chá) sem abrir a glosa nem recorrer à reformulação.',
   exposicao: 'Leitura com glosa aberta, escolha guiada assistida ou acerto depois da reformulação do morador.',
   exigeProducao: false,
+}
+
+const EVID_LEITURA_DAWA: ChallengeDef['evidencia'] = {
+  demonstrado: 'Identifica as pistas escritas em árabe egípcio sobre o دوا do Dr. Tarek (aceitando مية e شاي na salinha da Amira com مفيش مشكلة sem pedir قهوة no بنك, confirmando com a Sitt Zeinab o caminho reto ورا الصيدلية sem virar no banco e pedindo um طبق كشري e الحساب na barraca da Hoda sem pedir chá) sem abrir a glosa nem recorrer à reformulação.',
+  exposicao: 'Leitura com glosa aberta, escolha guiada assistida ou acerto depois da reformulação do morador.',
+  exigeProducao: false,
+}
+
+const EVID_FALA_MAHATTA: ChallengeDef['evidencia'] = {
+  demonstrado: 'Produção própria em árabe egípcio (teclado ou voz) aceita pelas variantes da cena (apresentar-se à Sitt Zeinab como برازيلي perto do سبيل perguntando onde fica o Omar e como ir até ele, combinar com o Omar táxi até محطة مصر e تذكرة قطر usando حروح بدري e conduzir com a Amira a pechincha bem-humorada do فانوس com غالي أوي/آخر كلام e نورتي), sem escolha guiada e sem ajuda na primeira tentativa.',
+  exposicao: 'Clique na opção pronta, consulta à glosa ou resposta após a reformulação do morador.',
+  exigeProducao: true,
 }
 
 export const DESAFIOS_CAIRO: ChallengeDef[] = [
@@ -336,6 +356,94 @@ export const DESAFIOS_CAIRO: ChallengeDef[] = [
       detalhe: 'Conferir o número e o horário do celular consertado pelo Karim passando pelo Omar e pela Sitt Zeinab até avisar a Hoda.',
     },
   },
+  {
+    id: 'cairo-dawa',
+    v: CHALLENGE_SCHEMA,
+    lang: 'arz',
+    titulo: 'O remédio do Dr. Tarek',
+    modalidade: 'leitura-identificar',
+    skill: 'leitura',
+    skillsSecundarias: ['fala', 'vocabulario', 'gramatica'],
+    mecanismo: 'Ler as pistas escritas em árabe egípcio da Amira no Largo do Khan para aceitar água e chá acompanhando o remédio do Dr. Tarek sem confundir a farmácia com بنك nem pedir café (مفيش مشكلة! عايز مية للدوا وشاي.), confirmar com a Sitt Zeinab em frente ao sabil o caminho reto ao sul passando atrás da farmácia (أمشي ورا الصيدلية ولا ألف يمين أو شمال؟ / امشي على طول ورا الصيدلية) e pedir à Hoda um prato quente de kushari e a conta antes do remédio sem pedir chá (عايز طبق كشري، بحب الكشري. الحساب لو سمحتي.). Sem cobertura de áudio no Cairo: a evidência entregue é textual (leitura e produção), nunca escuta.',
+    contexto: {
+      quest: 'cairo-dawa',
+      no: 'amira_dawa',
+      nos: ['zeinab_dawa', 'hoda_dawa'],
+      npc: 'amira',
+      fimFlags: ['dawa:hoda'],
+      cena: "Da salinha da Amira no Largo do Khan ao Sabil-Kuttab de Katkhuda com a Sitt Zeinab e à barraca de kushari da Hoda em frente à ahwa.",
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Romanização cairotina entre «» e glosa em português sempre visíveis, com escolhas guiadas e seta até o morador.',
+        complexidade: 'Aceitar مية e شاي para o دوا com مفيش مشكلة na Amira sem pedir قهوة no بنك, confirmar o caminho ورا الصيدلية com a Sitt Zeinab e pedir طبق كشري e الحساب na Hoda em frases diretas.',
+        assistPadrao: ['glosa', 'seta'],
+      },
+      A2: {
+        suporte: 'Tradução disponível ao tocar, sem romanização na glosa, e campo aberto para responder em árabe egípcio.',
+        complexidade: 'Relacionar a orientação da صيدلية do Dr. Tarek (الدوا مع مية بعد الأكل) ao imperativo reto da Zeinab (امشي على طول ورا الصيدلية) e ao contraste de gostos com ما…ش na barraca da Hoda.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Tradução só sob ajuda e campo aberto para leitura e formulação própria em árabe egípcio.',
+        complexidade: 'Acompanhar todo o percurso de cuidado entre o Largo do Khan, o Sabil-Kuttab de Katkhuda e a barraca de kushari em frente à ahwa, integrando hospitalidade, referências espaciais e pedido com conta sem recorrer à glosa.',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_LEITURA_DAWA,
+    assistPermitida: ASSIST_LEITURA,
+    oportunidades: { leitura: 3, fala: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['صيدلية', 'دوا', 'مية', 'شاي', 'مفيش مشكلة', 'ورا', 'امشي', 'على طول', 'كشري', 'طبق', 'الحساب'],
+    interesse: {
+      id: 'interesse:cairo-remedio',
+      titulo: 'Farmácia, cuidado e comida quente na al-Muizz',
+      detalhe: 'Acompanhar o remédio do Dr. Tarek passando pela água e chá da Amira, pelo caminho da Sitt Zeinab e pelo prato de kushari da Hoda.',
+    },
+  },
+  {
+    id: 'cairo-mahatta',
+    v: CHALLENGE_SCHEMA,
+    lang: 'arz',
+    titulo: 'Da estação Masr ao Largo do Khan',
+    modalidade: 'fala-livre',
+    skill: 'fala',
+    skillsSecundarias: ['escrita', 'leitura', 'vocabulario', 'gramatica'],
+    mecanismo: 'Apresentar-se à Sitt Zeinab em frente ao Sabil-Kuttab de Katkhuda dizendo que veio do Brasil e perguntar onde fica o Omar e como ir até ele desde a شارع المعز (أنا من البرازيل. عمر فين وأروح له إزاي؟), combinar com o Omar na entrada sul do Suq al-Sagha táxi até محطة مصر e passagem de trem para Alexandria usando o futuro com حـ diante da rotina matinal dele (عايز أروح المحطة بالتاكسي وتذكرة قطر. حروح بدري!) e fechar na salinha da Amira no Largo do Khan uma pechincha bem-humorada de lanterna de cobre antes da viagem (غالي أوي! آخر كلام كام؟ مفيش مشكلة، نورتي!) por produção própria em árabe egípcio (teclado ou voz). Opções guiadas contam só como exposição; sem cobertura de áudio no Cairo, não há avaliação de escuta.',
+    contexto: {
+      quest: 'cairo-mahatta',
+      no: 'zeinab_mahatta',
+      nos: ['omar_mahatta', 'amira_mahatta'],
+      npc: 'zeinab',
+      fimFlags: ['mahatta:amira'],
+      cena: "Da calçada oeste da Sitt Zeinab em frente ao Sabil-Kuttab de Katkhuda à entrada sul do Suq al-Sagha com o Omar e à oficina da Amira no Largo do Khan.",
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Romanização cairotina entre «» e glosa em português sempre visíveis; opções guiadas disponíveis como apoio de exposição.',
+        complexidade: 'Dizer sua origem (أنا من البرازيل) perguntando عمر فين para a Sitt Zeinab, pedir تاكسي até a محطة e تذكرة قطر com حروح بدري ao Omar e pechinchar o فانوس com غالي أوي e آخر كلام na Amira.',
+        assistPadrao: ['glosa', 'escolha-guiada'],
+      },
+      A2: {
+        suporte: 'Tradução disponível ao tocar, sem romanização na glosa, e campo aberto para escrita ou fala em árabe egípcio.',
+        complexidade: 'Combinar apresentação com nisba (برازيلي) e direções a partir do سبيل na شارع المعز, contratação de transporte e passagem a cinquenta libras reagindo à rotina com بـ do Omar e negociação cordial com acolhimento (نورت) no Khan.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Tradução só sob ajuda; campo aberto para produção própria em árabe egípcio (teclado ou microfone).',
+        complexidade: 'Conduzir a travessia completa da chegada pela estação Masr até o Largo do Khan, articulando origem, orientação espacial, reserva de táxi e trem para Alexandria e pechincha bem-humorada de lembrança em árabe egípcio natural.',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_FALA_MAHATTA,
+    assistPermitida: ASSIST_FALA,
+    oportunidades: { fala: 3, escrita: 2, leitura: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['محطة', 'شارع', 'سبيل', 'برازيلي', 'فين', 'تاكسي', 'تذكرة', 'قطر', 'حروح', 'بدري', 'فانوس', 'غالي أوي', 'آخر كلام', 'نورت'],
+    interesse: {
+      id: 'interesse:cairo-viagem',
+      titulo: 'Chegada pela estação Masr e travessia da al-Muizz',
+      detalhe: 'Apresentar-se à Sitt Zeinab no sabil, combinar táxi e trem com o Omar e fechar uma pechincha bem-humorada com a Amira no Largo do Khan.',
+    },
+  },
 ]
 
 const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: string[] }> = {
@@ -368,6 +476,16 @@ const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: s
     titulo: 'O celular do Karim',
     resumo: 'Passe ao Omar o número e o horário combinados com o Karim, confira o caderno de horários com a Sitt Zeinab no sabil e avise a Hoda que o celular dela fica pronto às três e meia.',
     interesses: ['interesse:cairo-horarios', 'servicos', 'horarios'],
+  },
+  'cairo-dawa': {
+    titulo: 'O remédio do Dr. Tarek',
+    resumo: 'Aceite água e chá na salinha da Amira para acompanhar o remédio do Dr. Tarek, confirme o caminho com a Sitt Zeinab em frente ao sabil e peça um prato de kushari com a conta na Hoda.',
+    interesses: ['interesse:cairo-remedio', 'servicos', 'comida'],
+  },
+  'cairo-mahatta': {
+    titulo: 'Da estação Masr ao Largo do Khan',
+    resumo: 'Apresente-se à Sitt Zeinab no sabil e peça o caminho até o Omar, combine táxi para a estação Masr e passagem de trem a cinquenta libras e pechinche uma lanterna com a Amira no Largo do Khan.',
+    interesses: ['interesse:cairo-viagem', 'caminho', 'mercado'],
   },
 }
 

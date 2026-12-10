@@ -198,6 +198,73 @@
           "tilifon:hoda"
         ]
       }
+    },
+    {
+      "id": "amira-dawa",
+      "npcId": "amira",
+      "title": "O remédio do Dr. Tarek",
+      "summary": "Aceitar água e chá na salinha da Amira no Largo do Khan para acompanhar o remédio do Dr. Tarek, confirmar o caminho com a Sitt Zeinab em frente ao sabil e pedir um prato quente de kushari na barraca da Hoda.",
+      "entryNode": "amira_dawa",
+      "nodes": [
+        "zeinab_dawa",
+        "hoda_dawa"
+      ],
+      "interests": [
+        "servicos",
+        "caminho",
+        "comida"
+      ],
+      "skills": [
+        "leitura",
+        "fala",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-dawa",
+      "conditions": {
+        "ifFlags": [
+          "amira:oda",
+          "tarek:saydaliyya"
+        ],
+        "notFlags": [
+          "dawa:amira",
+          "dawa:hoda"
+        ]
+      }
+    },
+    {
+      "id": "zeinab-mahatta",
+      "npcId": "zeinab",
+      "title": "Da estação Masr ao Largo do Khan",
+      "summary": "Apresentar-se à Sitt Zeinab em frente ao sabil e perguntar o caminho até o Omar, combinar táxi para a estação Masr e passagem de trem a cinquenta libras e fechar uma pechincha bem-humorada de lanterna com a Amira no Largo do Khan.",
+      "entryNode": "zeinab_mahatta",
+      "nodes": [
+        "omar_mahatta",
+        "amira_mahatta"
+      ],
+      "interests": [
+        "caminho",
+        "viagem",
+        "mercado"
+      ],
+      "skills": [
+        "fala",
+        "escrita",
+        "leitura",
+        "vocabulario",
+        "gramatica"
+      ],
+      "challengeId": "cairo-mahatta",
+      "conditions": {
+        "ifFlags": [
+          "zeinab:sabil",
+          "hasan:minen"
+        ],
+        "notFlags": [
+          "mahatta:zeinab",
+          "mahatta:amira"
+        ]
+      }
     }
   ]
 }
