@@ -31,4 +31,5 @@ EXIT:0
 ```
 
 ## Verificação completa (`npm run check && npm run build`)
-- A preencher após a execução.
+- `npm run check`: exit 0 (tsc + vitest + peso + currículo + lista-alvo + validar-entrega + escala; `VALIDAÇÃO DE ENTREGA: PASS`, 6 cidades / 43 quests / 45 desafios, Cairo 10 NPCs úteis).
+- `npm run build`: exit 0 (cliente built in 2.18s, servidor `dist-server/conversa.mjs` built in 883ms, sem erros).
