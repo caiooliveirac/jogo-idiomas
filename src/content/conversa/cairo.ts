@@ -276,7 +276,7 @@ export const HASAN: Ficha = {
 }
 
 export const TAREK: Ficha = {
-  id: 'tarek', nome: 'Dr. Tarek (دكتور طارق)', cidade: 'cairo', lang: 'arz',
+  id: 'tarek', nome: 'Dr. Tarek (دكتور طارق)', cidade: 'cairo', lang: 'arz', genero: 'm',
   quem: "Farmacêutico veterano (صيدلي) na calçada leste da Shari' al-Muizz, entre a banca da Nadia e o Sabil-Kuttab de Katkhuda.",
   personalidade: 'Calmo, honesto e de poucas palavras; cuida da farmácia e responde devagar a quem pergunta em árabe.',
   jeitoDeFalar: 'Egípcio do Cairo (ج = g, ق = ʾ). Frases curtas: دي صيدلية. الدوا عندي. بتشتغل إيه؟ Repete devagar quando o outro trava.',
@@ -309,6 +309,16 @@ export const TAREK: Ficha = {
     { orig: 'مية', rom: 'mayya', pt: 'água', nota: 'Água em egípcio é مية (mayya); o remédio se toma com ela.' },
   ],
   encontros: [{ com: 'hasan', hora: 10 }],
+  oportunidades: [{
+    situacao: 'Perguntar por farmácia e serviços na calçada leste',
+    objetivo: 'arz.can.perguntar-por-servicos',
+    motivo: 'Farmacêutico veterano na calçada leste entre a banca da Nadia e o Sabil-Kuttab; espera o freguês perguntar em árabe por farmácia e serviços.',
+    expressoes: ['arz.can.perguntar-por-servicos', 'arz.lex.صيدلية', 'arz.lex.دوا'],
+    fechada: { orig: 'أهلا يا حبيبي! بتدور على حاجة هنا ولا محتاج أي حاجة؟', rom: 'Ahlan ya ḥabībi! Bitdawwar ʿala ḥāga hina walla muḥtāg ʾayy ḥāga?', pt: 'Olá, meu querido! Está procurando algo aqui ou precisa de alguma coisa?' },
+    aberta: { orig: 'أهلا بيك! أعرفك على المكان هنا، تحب تسأل عن إيه؟', rom: 'Ahlan bīk! Aʿrafak ʿala l-makān hina, tiḥibb tisʾal ʿan ʾē?', pt: 'Bem-vindo! Vou te mostrar o lugar aqui; quer perguntar o quê?' },
+    alternativas: [{ orig: 'عايز مساعدة يا دكتور.', rom: 'ʿĀyiz musāʿada ya doktōr.', pt: 'Quero ajuda, doutor.' }],
+    reencontro: 'O Ḥasan leva chá da ahwa à farmácia às dez, e a Nadia tem a banca de frutas logo ao sul.',
+  }],
   local: {
     saudacao: [{ orig: 'أهلا. دي صيدلية.', rom: 'Ahlan. Di ṣaydaliyya.', pt: 'Olá. Isto é uma farmácia.' }],
     retorno: [{ orig: 'أهلا تاني. تعالى.', rom: 'Ahlan tāni. Taʿāla.', pt: 'Olá de novo. Venha.' }],
@@ -366,6 +376,16 @@ export const ZEINAB: Ficha = {
     { orig: 'شارع', rom: 'šāriʿ', pt: 'rua', nota: "شارع المعز (Shari' al-Muizz), a rua histórica dos sultões no coração do Cairo." },
   ],
   encontros: [{ com: 'hoda', hora: 13 }, { com: 'amira', hora: 18 }],
+  oportunidades: [{
+    situacao: 'Perguntar o caminho junto ao sabil de Katkhuda',
+    objetivo: 'arz.can.perguntar-caminho',
+    motivo: 'Mora há décadas em frente ao Sabil-Kuttab de Katkhuda e gosta de guiar quem se perde; espera o visitante perguntar o caminho em árabe.',
+    expressoes: ['arz.can.perguntar-caminho', 'arz.lex.سبيل'],
+    fechada: { orig: 'أهلا يا حبيبي! عايز تروح فين النهارده؟', rom: 'Ahlan ya ḥabībi! ʿĀyiz tirūḥ fēn innaharda?', pt: 'Olá, meu querido! Quer ir para onde hoje?' },
+    aberta: { orig: 'اسألني على الطريق يا حبيبي، أنا أوريك السكة على طول.', rom: 'Isʾalni ʿala ṭ-ṭarīʾ ya ḥabībi, ana ʾawrīk is-sikka ʿala ṭūl.', pt: 'Pergunte-me o caminho, meu querido; te mostro a rua em frente.' },
+    alternativas: [{ orig: 'السكة دي بتروح فين يا ست زينب؟', rom: 'Is-sikka di bitrūḥ fēn ya Sitt Zēnab?', pt: 'Esta rua vai para onde, Sitt Zeinab?' }],
+    reencontro: 'A Hoda serve kushari logo ali, e a Amira recebe visitas com chá no Largo do Khan.',
+  }],
   local: {
     saudacao: [
       { orig: 'أهلا يا حبيبي! أنا زينب، ساكنة هنا من زمان.', rom: 'Ahlan ya ḥabībi! Ana Zēnab, sakna hina min zamān.', pt: 'Olá, meu querido! Eu sou a Zeinab, moro aqui há muito tempo.' },
@@ -427,6 +447,16 @@ export const HODA: Ficha = {
     { orig: 'بصل', rom: 'baṣal', pt: 'cebola frita', nota: 'Frita até ficar crocante e colocada por cima do prato antes da صلصة (molho).' },
   ],
   encontros: [{ com: 'zeinab', hora: 13 }, { com: 'omar', hora: 14 }],
+  oportunidades: [{
+    situacao: 'Dizer do que gosta ou não no kushari da Hoda',
+    objetivo: 'arz.can.falar-de-gostos',
+    motivo: 'Dona da barraca de kushari em frente à ahwa; adora ouvir o freguês dizer do que gosta ou não e respeita quem diz com sinceridade.',
+    expressoes: ['arz.can.falar-de-gostos'],
+    fechada: { orig: 'أهلا يا حبيبي! عايز تجرب الكشري النهارده؟', rom: 'Ahlan ya ḥabībi! ʿĀyiz tigarrib il-kušari innaharda?', pt: 'Olá, meu querido! Quer experimentar o kushari hoje?' },
+    aberta: { orig: 'الكشري بتاعي سخن وجاهز يا حبيبي، تحب تعرفه أكتر؟', rom: 'Il-kušari bitāʿi suxun w-gāhiz ya ḥabībi, tiḥibb taʿrafu ʾaktar?', pt: 'Meu kushari está quente e pronto, meu querido; quer conhecê-lo mais?' },
+    alternativas: [{ orig: 'الكشري ده تحفة يا هدى، عاجبني أوي.', rom: 'Il-kušari da tuḥfa ya Hoda, ʿagibni ʾawi.', pt: 'Este kushari é uma maravilha, Hoda; gostei muito.' }],
+    reencontro: 'A Sitt Zeinab almoça às uma e o Omar passa às duas para o prato quente.',
+  }],
   local: {
     saudacao: [
       { orig: 'أهلا يا حبيبي! أنا هدى، الكشري بتاعي سخن وجاهز.', rom: 'Ahlan ya ḥabībi! Ana Hoda, il-kušari bitāʿi suxun w-gāhiz.', pt: 'Olá, meu querido! Sou a Hoda, meu kushari está quente e pronto.' },
@@ -488,6 +518,16 @@ export const OMAR: Ficha = {
     { orig: 'سوق', rom: 'sūʾ', pt: 'mercado', nota: 'سوق الصاغة (Suq al-Sagha), a rua dos ourives onde o Omar faz ponto.' },
   ],
   encontros: [{ com: 'hoda', hora: 14 }, { com: 'amira', hora: 15 }],
+  oportunidades: [{
+    situacao: 'Pedir táxi e passagem na calçada do Suq al-Sagha',
+    objetivo: 'arz.can.pedir-servico',
+    motivo: 'Motorista de táxi e despachante de passagens junto ao arco sul do Suq al-Sagha; espera o visitante pedir o transporte em árabe antes de combinar preço.',
+    expressoes: ['arz.can.pedir-servico'],
+    fechada: { orig: 'أهلا يا باشا! رايح فين النهارده؟', rom: 'Ahlan ya bāša! Rāyiḥ fēn innaharda?', pt: 'Olá, chefe! Indo para onde hoje?' },
+    aberta: { orig: 'تحت أمرك يا باشا، أقولك على المحطة والتاكسيات هنا.', rom: 'Taḥt amrak ya bāša, ʾaʾullak ʿala l-maḥaṭṭa wit-taksiyyāt hina.', pt: 'Às suas ordens, chefe; te falo da estação e dos táxis aqui.' },
+    alternativas: [{ orig: 'ممكن توصلني للمحطة؟', rom: 'Mumkin tuwassilni lil-maḥaṭṭa?', pt: 'Pode me levar até a estação?' }],
+    reencontro: 'A Hoda serve almoço às duas e a Amira recebe visitas no Largo do Khan.',
+  }],
   local: {
     saudacao: [
       { orig: 'أهلا يا باشا! أنا عمر، سواق تاكسي. حتروح فين النهارده؟', rom: 'Ahlan ya bāša! Ana ʿOmar, sawwāʾ taksi. Ḥatirūḥ fēn innaharda?', pt: 'Olá, chefe! Sou o Omar, motorista de táxi. Para onde você vai hoje?' },
@@ -548,6 +588,16 @@ export const AMIRA: Ficha = {
     { orig: 'نحاس', rom: 'naḥās', pt: 'cobre', nota: 'O metal batido e recortado à mão nas oficinas antigas do Khan el-Khalili.' },
   ],
   encontros: [{ com: 'omar', hora: 15 }, { com: 'zeinab', hora: 18 }],
+  oportunidades: [{
+    situacao: 'Dizer onde estão as coisas no ateliê do Largo do Khan',
+    objetivo: 'arz.can.localizar-na-casa',
+    motivo: 'Artesã de lanternas no Largo do Khan; gosta de receber visitas e mostrar onde cada coisa fica na sala.',
+    expressoes: ['arz.can.localizar-na-casa'],
+    fechada: { orig: 'أهلا يا حبيبي! عايز تقعد فين النهارده؟', rom: 'Ahlan ya ḥabībi! ʿĀyiz tuʿud fēn innaharda?', pt: 'Olá, meu querido! Quer sentar onde hoje?' },
+    aberta: { orig: 'اتفضل يا حبيبي، بص على الترابيزة، الحاجة كلها في الأوضة.', rom: 'Itfaḍḍal ya ḥabībi, buṣṣ ʿala t-tarabēza, il-ḥāga kullaha fi l-ʾōḍa.', pt: 'Entre, meu querido; olhe a mesa, tudo está na sala.' },
+    alternativas: [{ orig: 'فين الحاجة دي يا أميرة؟', rom: 'Fēn il-ḥāga di ya Amīra?', pt: 'Onde está esta coisa, Amira?' }],
+    reencontro: 'O Omar passa às três e a Sitt Zeinab toma chá às seis no Largo do Khan.',
+  }],
   local: {
     saudacao: [
       { orig: 'أهلا يا حبيبي! أنا أميرة. اتفضل، نورت الأوضة!', rom: 'Ahlan ya ḥabībi! Ana Amīra. Itfaḍḍal, nawwart il-ʾōḍa!', pt: 'Olá, meu querido! Sou a Amira. Entre, que bom que você veio!' },
