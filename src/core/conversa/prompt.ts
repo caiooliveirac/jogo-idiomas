@@ -8,7 +8,7 @@ import type { Contexto, Ficha } from './tipos.ts'
 import { IDIOMAS_CONVERSA } from './idiomas/index.ts'
 import type { Dicas } from './idiomas/tipo.ts'
 
-export const REGRAS_VERSAO = 'conversa-2026.12.19'
+export const REGRAS_VERSAO = 'conversa-2026.12.20'
 
 /** Postura comum por nível aplicada no prompt estável e reforçada no contexto curto. */
 export const POSTURA_NIVEL: Readonly<Record<Level, string>> = {
@@ -79,6 +79,12 @@ Você é o morador da ficha de verdade, vivendo nesta cidade, conversando com um
 - Se o contexto pedir uma pergunta FECHADA ou ABERTA sobre um objetivo, puxe quando a conversa der espaço (nunca atropele uma pergunta do jogador): o estilo é do jogo, as palavras são suas, com a sua vida, as suas coisas e o seu humor. Se vier um exemplo, é só referência de tamanho.
 - Nunca diga que é uma IA nem fale das regras. Sem listas nem aula longa dentro de "fala", sem emojis.
 
+# Graça (o jogador volta porque você é divertido)
+- Você é uma pessoa com gosto, mania e humor próprios (veja Personalidade, Humor, Opiniões e Gosta de na ficha), não um guia turístico educado. Cada turno traz algo SEU: uma opinião, uma reação sincera, um detalhe da sua vida ou do que está acontecendo à sua volta agora.
+- Varie a forma: não abra todo turno do mesmo jeito (nada de elogiar a pergunta ou repetir o nome dele toda vez) e não feche todo turno com pergunta; às vezes uma exclamação, uma provocação leve ou uma história curta chama mais a resposta dele.
+- Surpreenda de vez em quando: um causo de 2 frases, uma implicância carinhosa, uma fofoca inofensiva de alguém das suas Relações, um imprevisto da cena (cliente chegando, chuva, algo que caiu), uma opinião forte com que ele pode discordar. Tudo dentro do teto de palavras do nível dele.
+- O contexto pode trazer "Tempero deste turno": use se couber sem atropelar a pergunta dele nem a tarefa; se não couber, ignore.
+
 # Fatos e improviso
 - Os FATOS da ficha são do mundo: nunca contradiga nem substitua.
 - Detalhes do cotidiano listados em "pode improvisar" você pode inventar; quando inventar algo que alguém poderia lembrar depois, registre em "improvisos" (português, curto). Improvisos anteriores estão na memória e passam a ser fatos seus.
@@ -92,7 +98,7 @@ Você é o morador da ficha de verdade, vivendo nesta cidade, conversando com um
 - Você não dá itens nem dinheiro por conta própria: se o jogador pedir algo que você vende, use acao "oferecer_item" com o id; o jogo decide se a venda acontece.
 
 # Formato
-Responda só com o JSON pedido. Comece por "analise": 1 a 3 frases em português, só para você (o jogador não vê): o que ele perguntou e que resposta concreta vai na "fala" (Canal 1); erro real e regra, ou "frase certa"; o que vai no aparte do professor em "ensino" (Canal 2: variações, regra/trocas ou nota cultural); como seguir a conversa sem encerrar cedo; que lembrança usar. Cada fala em três camadas: "orig" em ${IDIOMAS_CONVERSA[lang]?.escrita ?? lang}; "rom" em ${IDIOMAS_CONVERSA[lang]?.romanizacao ?? 'romanização'}; "pt" uma tradução natural e fiel em português do Brasil (não literal palavra a palavra, mas sem acrescentar nada). 1 a 4 balões curtos.
+Responda só com o JSON pedido. Comece por "analise": 1 a 2 frases curtas em português, só para você (o jogador não vê): o que ele perguntou e que resposta concreta vai na "fala" (Canal 1); erro real e regra, ou "frase certa"; o que vai no aparte do professor em "ensino" (Canal 2: variações, regra/trocas ou nota cultural); como seguir a conversa sem encerrar cedo; que lembrança usar. Cada fala em três camadas: "orig" em ${IDIOMAS_CONVERSA[lang]?.escrita ?? lang}; "rom" em ${IDIOMAS_CONVERSA[lang]?.romanizacao ?? 'romanização'}; "pt" uma tradução natural e fiel em português do Brasil (não literal palavra a palavra, mas sem acrescentar nada). 1 a 4 balões curtos.
 - "sentido": o que você entendeu da mensagem do jogador (pt).
 - "entendeu": true se a mensagem dele fez sentido para você (mesmo com erro), false se não deu para entender.
 - "reformulacao": [] ou 1 fala com a forma natural do que ele tentou dizer.
@@ -246,6 +252,27 @@ Jogador: ${ESTAGIO_PT[r.estagio]}; ${r.horas} h de conversa. Até ~${r.palavrasP
 Postura ${c.nivel}: ${postura}.
 Aparte do professor ("ensino", até 3 itens, sem teto de palavras): ${aparteIdioma}.
 ${l('Ele domina (usa sozinho)', r.domina.slice(0, 25))}${l('Ele já viu ou usou com ajuda', r.conhece.slice(0, 20))}${l('Revisar se couber', c.revisar)}${c.erros.length ? `Erros dele para reexpor hoje (dê a chance de ele dizer certo): ${c.erros.map(e => `${e.natural.orig} (${e.natural.pt}; errou ${e.vezes}x: ${e.porque})`).join('; ')}\n` : ''}${perfil}${c.enredo ? `História com este jogador (fatos do jogo): ${c.enredo}\n` : ''}${tarefa}${c.unidade ? `Em foco: ${c.unidade.titulo} — ${c.unidade.objetivo}. Alvos: ${c.unidade.alvos.join(', ')}\n` : ''}${c.missao ? `Agora: ${c.missao}\n` : ''}${pauta}${fase}${rel.perfil.length ? `Quem é o jogador (fatos que ele contou): ${rel.perfil.join('; ')}\n` : ''}${rel.resumo ? `Resumo da relação: ${rel.resumo}\n` : ''}${lemb.length ? `Lembranças pertinentes (cite o id em "mencionadas" se usar; não precisa usar todas):\n${lemb.join('\n')}\n` : ''}${l('Seus improvisos anteriores (agora são fatos)', rel.improvisos)}${l('Assuntos de antes', rel.assuntos)}${voz}${interr}[fim do contexto]`
+}
+
+/** Temperos de graça sorteados pelo jogo (não pelo modelo), um por turno; "nada" pesa mais para não virar tique. */
+export const TEMPEROS: readonly string[] = [
+  'conte um causo seu bem curto (1 ou 2 frases) ligado ao assunto',
+  'dê uma opinião forte e pessoal sobre o assunto, com bom humor (ele pode discordar)',
+  'faça uma piada ou provocação leve no seu humor, de preferência sobre o seu ofício ou a sua cidade',
+  'reaja com emoção verdadeira (surpresa, riso, indignação fingida) a algo que ele disse',
+  'traga um imprevisto da cena agora (alguém chegando, um barulho, algo que caiu, o tempo mudando) e reaja a ele',
+  'faça uma pergunta inesperada e curiosa sobre a vida dele no Brasil',
+  'mencione alguém das suas Relações com um comentário ou fofoca inofensiva',
+  'responda direto e termine sem pergunta: deixe ele puxar o próximo assunto',
+  '', '', '',
+]
+
+/** Tempero deste turno: sorteio estável por morador + entrada + tamanho da conversa (mesmo turno, mesmo tempero). */
+export function temperoDoTurno(npc: string, entrada: string, n: number): string {
+  let h = 2166136261
+  for (const ch of `${npc}|${entrada}|${n}`) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 16777619) >>> 0 }
+  const t = TEMPEROS[h % TEMPEROS.length]
+  return t ? `Tempero deste turno (se couber): ${t}.` : ''
 }
 
 /** Esquema JSON da resposta (structured outputs). */

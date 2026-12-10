@@ -140,6 +140,11 @@ async function corpo(req: IncomingMessage, max = MAX_CORPO): Promise<Record<stri
 
 function json(res: ServerResponse, status: number, dado: unknown, extra: Record<string, string> = {}) {
   if (res.writableEnded || res.destroyed) return
+  // Resposta em linhas (turno com fala adiantada): o cabeçalho já saiu, então o desfecho vira a última linha.
+  if (res.headersSent) {
+    res.end(JSON.stringify(status >= 400 && dado && typeof dado === 'object' ? { ...dado as object, status } : dado) + '\n')
+    return
+  }
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra })
   res.end(JSON.stringify(dado))
 }
@@ -1030,9 +1035,21 @@ export function criarApp(d: DepsApp) {
         if (janela.length >= limite) return json(res, 429, { erro: 'devagar' }, extraCookie)
         ritmo.set(sessao.conta, [...janela, agora])
 
+        // Aparelho que aceita linhas (x-jogo-parcial: 1) recebe a fala do morador assim que o modelo a escreve,
+        // e o resultado completo (ensino, sugestões, memória) numa segunda linha.
+        const parcial = req.headers['x-jogo-parcial'] === '1'
+        let falaAdiantada = false
+        const aoFala = parcial ? (fala: Fala[]) => {
+          if (falaAdiantada || res.headersSent || res.writableEnded || res.destroyed) return
+          falaAdiantada = true
+          res.writeHead(200, {
+            'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no', ...extraCookie,
+          })
+          res.write(JSON.stringify({ parcial: { fala } }) + '\n')
+        } : undefined
         const modeloComSinal: ModeloComSinal = (c, opts) => {
           const sig = c.signal ?? opts?.signal ?? ac.signal
-          return d.modelo({ ...c, signal: sig }, { signal: sig })
+          return d.modelo({ ...c, signal: sig }, { signal: sig, ...(aoFala ? { aoFala } : {}) })
         }
 
         const detalheLocalPadrao = d.info.apiConfigurada === false ? 'sem-chave' : 'indisponivel'
