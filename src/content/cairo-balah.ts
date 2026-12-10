@@ -50,7 +50,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز شاي بالدولار.',
         pt: por('«ʿĀyiz šāy bid-dolār.» Quero chá em dólar.', 'Quero chá em dólar.', 'Quero chá em dólar.'),
         ok: false,
-        producoes: ['عايز شاي بالدولار', 'شاي بالدولار', 'عايز شاي من عند نادية', 'ayez shay bel dolar'],
+        producoes: ['شاي بالدولار', 'عايز شاي من عند نادية', 'ayez shay bel dolar'],
         reply: [
           diz('zeinab', {
             A1: ['لأ يا حبيبي! نادية بتبيع بلح وموز بالجنيه بس.', '«Laʾ ya ḥabībi! Nadya bitbīʿ balaḥ w-mōz bil-ginēh bass.» Não, meu querido! A Nadia só vende tâmaras e bananas em libras.'],
@@ -96,7 +96,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Il-mōz bi-ʿišrīn ginēh ʿand Nadya?» As bananas custam vinte libras na Nadia?', 'As bananas custam vinte libras na Nadia?', 'As bananas custam vinte libras na Nadia?'),
         ok: true,
         info: true,
-        producoes: ['الموز بعشرين جنيه عند نادية', 'الكيلو موز بعشرين جنيه', 'الموز عند نادية بعشرين جنيه', 'el mooz be eshrin gineh and nadia'],
+        producoes: ['الكيلو موز بعشرين جنيه', 'الموز عند نادية بعشرين جنيه', 'el mooz be eshrin gineh and nadia'],
         reply: [diz('zeinab', {
           A1: ['أيوه! عشرين جنيه للكيلو، والبلح حلو أوي.', '«Aywa! ʿIšrīn ginēh lil-kīlu, wil-balaḥ ḥilw ʾawi.» Sim! Vinte libras o quilo, e as tâmaras são muito doces.'],
           A2: ['أيوه يا حبيبي! كيلو الموز بعشرين جنيه قدام قلاوون، والبلح المصري بتاعها حلو أوي.', 'Sim, meu querido! O quilo de bananas custa vinte libras em frente ao Qalawun, e as tâmaras egípcias dela são muito doces.'],
@@ -132,7 +132,7 @@ function cenas(n: Level): Dialog {
         de: 'دي قهوة بتاعة أميرة.',
         pt: por('«Di ʾahwa bitāʿit Amīra.» Isso é café da Amira.', 'Isso é café da Amira.', 'Isso é café da Amira.'),
         ok: false,
-        producoes: ['دي قهوة بتاعة أميرة', 'القهوة دي بتاعة أميرة', 'دي قهوة هنا', 'di ahwa betaaet amira'],
+        producoes: ['القهوة دي بتاعة أميرة', 'دي قهوة هنا', 'di ahwa betaaet amira'],
         reply: [
           diz('amira', {
             A1: ['لأ يا حبيبي! مفيش قهوة هنا، ده كتاب وبلح.', '«Laʾ ya ḥabībi! Mafīš ʾahwa hina, da kitāb w-balaḥ.» Não, meu querido! Não tem café aqui, isso é um livro e tâmaras.'],
@@ -178,7 +178,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Il-kitāb da bitāʿik?» Esse livro é seu?', 'Esse livro é seu?', 'Esse livro é seu?'),
         ok: true,
         info: true,
-        producoes: ['الكتاب ده بتاعك', 'ده كتابك يا أميرة', 'الكتاب ده بتاعك إنتي', 'el kitab da betaaek'],
+        producoes: ['ده كتابك يا أميرة', 'الكتاب ده بتاعك إنتي', 'el kitab da betaaek'],
         reply: [diz('amira', {
           A1: ['أيوه، بتاعي! فيه رسم الفوانيس بتاعتي.', '«Aywa, bitāʿi! Fīh rasm il-fawānīs bitāʿti.» Sim, é meu! Tem os desenhos das minhas lanternas.'],
           A2: ['أيوه يا حبيبي، الكتاب ده بتاعي، بكتب فيه أفكار الفوانيس وبسيبه على الترابيزة.', 'Sim, meu querido, esse livro é meu, anoto nele ideias das lanternas e deixo sobre a mesa.'],
@@ -214,7 +214,7 @@ function cenas(n: Level): Dialog {
         de: 'غالي أوي! مش عايز موز.',
         pt: por('«Ġāli ʾawi! Miš ʿāyiz mōz.» Caro demais! Não quero bananas.', 'Caro demais! Não quero bananas.', 'Caro demais! Não quero bananas.'),
         ok: false,
-        producoes: ['غالي أوي مش عايز موز', 'غالي أوي', 'مش عايز موز', 'ghali awi mesh ayez mooz'],
+        producoes: ['غالي أوي', 'مش عايز موز', 'ghali awi mesh ayez mooz'],
         reply: [
           diz('omar', {
             A1: ['لأ يا باشا! عشرين جنيه مش غالي خالص.', '«Laʾ ya bāša! ʿIšrīn ginēh miš ġāli xāliṣ.» Não, chefe! Vinte libras não é nada caro.'],
@@ -260,7 +260,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Il-balaḥ ʿand Nadya bikām?» Quanto custam as tâmaras na Nadia?', 'Quanto custam as tâmaras na Nadia?', 'Quanto custam as tâmaras na Nadia?'),
         ok: true,
         info: true,
-        producoes: ['البلح عند نادية بكام', 'سعر البلح عند نادية كام', 'البلح المصري بكام عند نادية', 'el balah and nadia bekam'],
+        producoes: ['سعر البلح عند نادية كام', 'البلح المصري بكام عند نادية', 'el balah and nadia bekam'],
         reply: [diz('omar', {
           A1: ['سعره حلو بالجنيه، مش غالي خالص!', '«Siʿru ḥilw bil-ginēh, miš ġāli xāliṣ!» O preço é bom em libras, nada caro!'],
           A2: ['سعر البلح المصري عند نادية حلو بالجنيه، عمرها ما بتغلي على أهل الشارع.', 'O preço das tâmaras egípcias na Nadia é bom em libras, ela nunca cobra caro do pessoal da rua.'],

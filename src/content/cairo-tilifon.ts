@@ -50,7 +50,7 @@ function cenas(n: Level): Dialog {
         de: 'إنت بتصلح التليفون هنا؟',
         pt: por('«Inta bitṣallaḥ it-tilifōn hina?» Você conserta o celular aqui?', 'Você conserta o celular aqui?', 'Você conserta o celular aqui?'),
         ok: false,
-        producoes: ['إنت بتصلح التليفون هنا', 'بتصلح التليفون هنا', 'صلح التليفون يا عمر', 'enta betsallah el tilifon hena'],
+        producoes: ['بتصلح التليفون هنا', 'صلح التليفون يا عمر', 'enta betsallah el tilifon hena'],
         reply: [
           diz('omar', {
             A1: ['لأ يا باشا! أنا سواق، كريم بس بيصلح تليفونات.', '«Laʾ ya bāša! Ana sawwāʾ, Karīm bass biyṣallaḥ tilifōnāt.» Não, chefe! Sou motorista, só o Karim conserta celulares.'],
@@ -96,7 +96,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Issāʿa kām dilwaʾti ya ʿOmar?» Que horas são agora, Omar?', 'Que horas são agora, Omar?', 'Que horas são agora, Omar?'),
         ok: true,
         info: true,
-        producoes: ['الساعة كام دلوقتي يا عمر', 'الساعة كام دلوقتي', 'الساعة كام عندك', 'el saa kam delwati ya omar'],
+        producoes: ['الساعة كام دلوقتي', 'الساعة كام عندك', 'el saa kam delwati ya omar'],
         reply: [diz('omar', {
           A1: ['مش عارف دلوقتي. بص على ساعتك!', '«Miš ʿārif dilwaʾti. Buṣṣ ʿala sāʿtak!» Não sei agora. Olhe no seu relógio!'],
           A2: ['مش عارف الساعة كام دلوقتي يا باشا، بص على ساعتك قبل ما تروح.', 'Não sei que horas são agora, chefe. Olhe no seu relógio antes de ir.'],
@@ -132,7 +132,7 @@ function cenas(n: Level): Dialog {
         de: 'دي شنطة بتاعة كريم.',
         pt: por('«Di šanṭa bitāʿit Karīm.» Essa é uma bolsa do Karim.', 'Essa é uma bolsa do Karim.', 'Essa é uma bolsa do Karim.'),
         ok: false,
-        producoes: ['دي شنطة بتاعة كريم', 'شنطة بتاعة كريم', 'دي شنطة', 'di shanta betaaet karim'],
+        producoes: ['شنطة بتاعة كريم', 'دي شنطة', 'di shanta betaaet karim'],
         reply: [
           diz('zeinab', {
             A1: ['لأ يا حبيبي! دي كراسة كريم، مش شنطة.', '«Laʾ ya ḥabībi! Di karrāsit Karīm, miš šanṭa.» Não, meu querido! Este é o caderno do Karim, não uma bolsa.'],
@@ -178,7 +178,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Karīm fēn min hina?» Onde fica o Karim daqui?', 'Onde fica o Karim daqui?', 'Onde fica o Karim daqui?'),
         ok: true,
         info: true,
-        producoes: ['كريم فين من هنا', 'كريم فين', 'فين كريم دلوقتي', 'karim fen men hena'],
+        producoes: ['كريم فين', 'فين كريم دلوقتي', 'karim fen men hena'],
         reply: [diz('zeinab', {
           A1: ['جنبي هنا على الرصيف الغربي، ورا شوية.', '«Gambi hina ʿala r-raṣīf il-ġarbi, wara šwayya.» Aqui ao meu lado na calçada oeste, um pouco atrás.'],
           A2: ['قريب أوي يا حبيبي! على نفس الرصيف الغربي جنب السبيل، ورا شوية ناحية الجنوب.', 'Bem perto, meu querido! Na mesma calçada oeste perto do sabil, um pouco atrás rumo ao sul.'],
@@ -214,7 +214,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز شاي، والتليفون ضاع.',
         pt: por('«ʿĀyiz šāy, wit-tilifōn ḍāʿ.» Quero chá, e o celular sumiu.', 'Quero chá, e o celular sumiu.', 'Quero chá, e o celular sumiu.'),
         ok: false,
-        producoes: ['عايز شاي والتليفون ضاع', 'عايز شاي', 'التليفون ضاع', 'ayez shay wel tilifon daa'],
+        producoes: ['عايز شاي', 'التليفون ضاع', 'ayez shay wel tilifon daa'],
         reply: [
           diz('hoda', {
             A1: ['لأ يا حبيبي! مابحبش الشاي، وكريم أمين أوي.', '«Laʾ ya ḥabībi! Mabaḥibbiš iš-šāy, w-Karīm ʾamīn ʾawi.» Não, meu querido! Não gosto de chá, e o Karim é muito honesto.'],
@@ -260,7 +260,7 @@ function cenas(n: Level): Dialog {
         pt: por('«It-tilifōn da bitāʿik min zamān?» Esse celular é seu há muito tempo?', 'Esse celular é seu há muito tempo?', 'Esse celular é seu há muito tempo?'),
         ok: true,
         info: true,
-        producoes: ['التليفون ده بتاعك من زمان', 'تليفونك من زمان', 'ده تليفونك القديم', 'el tilifon da betaaek men zaman'],
+        producoes: ['تليفونك من زمان', 'ده تليفونك القديم', 'el tilifon da betaaek men zaman'],
         reply: [diz('hoda', {
           A1: ['أيوه، بتاعي من زمان! بكلم بيه زينب ونادية.', '«Aywa, bitāʿi min zamān! Bakallim bīh Zēnab w-Nadya.» Sim, é meu há muito tempo! Falo com a Zeinab e a Nadia por ele.'],
           A2: ['أيوه يا حبيبي، بتاعي من زمان أوي وبكلم بيه ست زينب ونادية كل يوم.', 'Sim, meu querido, é meu há muito tempo mesmo e falo com a Sitt Zeinab e a Nadia todo dia por ele.'],

@@ -1,4 +1,4 @@
-// Desafios pedagógicos versionados de Cairo · Shari' al-Muizz (issue #986: 0 → 2; issue #1038: 2 → 4 de 8).
+// Desafios pedagógicos versionados de Cairo · Shari' al-Muizz (issue #986: 0 → 2; issue #1038: 2 → 4; issue #1048: 4 → 6 de 8).
 // Nenhum desafio bloqueia por nível (`bloqueadaPorNivel: false`); cada um prevê oportunidades por habilidade
 // e separa demonstração observável de exposição/ajuda.
 // Honestidade de modalidade: não há arquivos .mp3 físicos do Cairo em `public/voz/` hoje, portanto nenhum
@@ -22,6 +22,14 @@
 //   - `omar_kora`: arz.lex.كورة, arz.lex.شارع, arz.lex.محطة, arz.can.cumprimentar
 //   - `zeinab_kora`: arz.lex.كورة, arz.lex.سبيل, arz.can.perguntar-caminho, arz.gram.imperativo
 //   - `hoda_kora`: arz.lex.كورة, arz.can.falar-de-gostos, arz.gram.negacao-ma-sh, arz.can.cumprimentar
+// - `cairo-balah` (`src/content/cairo-balah.ts`):
+//   - `zeinab_balah`: arz.lex.بلح, arz.lex.موز, arz.lex.كيلو, arz.lex.جنيه, arz.can.fazer-compras-no-mercado, arz.gram.aayiz, arz.can.perguntar-preco, arz.gram.kam
+//   - `amira_balah`: arz.lex.بلح, arz.lex.كتاب, arz.can.nomear-objetos, arz.gram.da-di, arz.can.falar-de-pertences, arz.gram.bitaa
+//   - `omar_balah`: arz.lex.بلح, arz.lex.موز, arz.lex.كيلو, arz.lex.جنيه, arz.can.perguntar-preco, arz.can.fazer-compras-no-mercado, arz.gram.aayiz, arz.gram.kam
+// - `cairo-tilifon` (`src/content/cairo-tilifon.ts`):
+//   - `omar_tilifon`: arz.lex.تليفون, arz.lex.ساعة, arz.can.dar-numeros, arz.can.marcar-horario, arz.gram.kam
+//   - `zeinab_tilifon`: arz.lex.تليفون, arz.lex.كراسة, arz.lex.ساعة, arz.can.nomear-objetos, arz.gram.da-di, arz.can.falar-de-pertences, arz.gram.bitaa
+//   - `hoda_tilifon`: arz.lex.تليفون, arz.lex.ساعة, arz.can.marcar-horario, arz.gram.kam, arz.can.falar-de-pertences, arz.gram.bitaa
 import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/pedagogia.ts'
 
 const ASSIST_FALA: ChallengeDef['assistPermitida'] = ['nenhuma', 'glosa', 'repetir', 'devagar', 'escolha-guiada', 'painel']
@@ -49,6 +57,18 @@ const EVID_FALA_KORA: ChallengeDef['evidencia'] = {
   demonstrado: 'Produção própria em árabe egípcio (teclado ou voz) aceita pelas variantes da cena (cumprimentar o Omar com إزيك perguntando pela كورة na شارع perto da محطة, pedir à Sitt Zeinab o caminho de volta desde o سبيل com امشي على طول até a calçada شمال e contar à Hoda seus gostos com بحب الكورة والكشري ومابحبش الشاي), sem escolha guiada e sem ajuda na primeira tentativa.',
   exposicao: 'Clique na opção pronta, consulta à glosa ou resposta após a reformulação do morador.',
   exigeProducao: true,
+}
+
+const EVID_FALA_BALAH: ChallengeDef['evidencia'] = {
+  demonstrado: 'Produção própria em árabe egípcio (teclado ou voz) aceita pelas variantes da cena (combinar com a Sitt Zeinab um كيلو بلح وموز perguntando بكام الكيلو em جنيه, nomear o كتاب na ترابيزة da Amira com إيه ده e perguntar a posse das tâmaras com بتاع مين e confirmar com o Omar كيلو موز بعشرين جنيه وكيلو بلح), sem escolha guiada e sem ajuda na primeira tentativa.',
+  exposicao: 'Clique na opção pronta, consulta à glosa ou resposta após a reformulação do morador.',
+  exigeProducao: true,
+}
+
+const EVID_LEITURA_TILIFON: ChallengeDef['evidencia'] = {
+  demonstrado: 'Identifica as pistas escritas em árabe egípcio sobre o تليفون consertado pelo Karim (passando ao Omar o رقم inicial واحد اتنين تلاتة e o horário الساعة تلاتة ونص sem confundir o motorista com técnico, reconhecendo a كراسة do Karim com a Sitt Zeinab em frente ao سبيل sem confundir com شنطة e avisando a Hoda do horário de retirada às تلاتة ونص sem pedir chá) sem abrir a glosa nem recorrer à reformulação.',
+  exposicao: 'Leitura com glosa aberta, escolha guiada assistida ou acerto depois da reformulação do morador.',
+  exigeProducao: false,
 }
 
 export const DESAFIOS_CAIRO: ChallengeDef[] = [
@@ -228,6 +248,94 @@ export const DESAFIOS_CAIRO: ChallengeDef[] = [
       detalhe: 'Levar a bola dos meninos do bairro desde o Suq al-Sagha passando pelo sabil até a barraca de kushari da Hoda.',
     },
   },
+  {
+    id: 'cairo-balah',
+    v: CHALLENGE_SCHEMA,
+    lang: 'arz',
+    titulo: 'As tâmaras da Nadia',
+    modalidade: 'fala-livre',
+    skill: 'fala',
+    skillsSecundarias: ['escrita', 'leitura', 'vocabulario', 'gramatica'],
+    mecanismo: 'Encomendar com a Sitt Zeinab em frente ao Sabil-Kuttab de Katkhuda um quilo de tâmaras e bananas da banca da Nadia perguntando o preço em libras (عايز كيلو بلح وموز. بكام الكيلو؟), nomear o livro sobre a mesa na salinha da Amira no Largo do Khan perguntando de quem são as tâmaras (إيه ده؟ ده كتاب، والبلح ده بتاع مين؟) e confirmar com o Omar na entrada sul do Suq al-Sagha o quilo de bananas a vinte libras e o quilo de tâmaras (عايز كيلو موز بعشرين جنيه وكيلو بلح.) por produção própria em árabe egípcio (teclado ou voz). Opções guiadas contam só como exposição; sem cobertura de áudio no Cairo, não há avaliação de escuta.',
+    contexto: {
+      quest: 'cairo-balah',
+      no: 'zeinab_balah',
+      nos: ['amira_balah', 'omar_balah'],
+      npc: 'zeinab',
+      fimFlags: ['balah:omar'],
+      cena: "Da calçada oeste da Sitt Zeinab em frente ao Sabil-Kuttab de Katkhuda à salinha da Amira no Largo do Khan e à entrada sul do Suq al-Sagha com o Omar.",
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Romanização cairotina entre «» e glosa em português sempre visíveis; opções guiadas disponíveis como apoio de exposição.',
+        complexidade: 'Pedir um quilo de بلح e موز com عايز e بكام em جنيه com a Sitt Zeinab, apontar o كتاب com إيه ده e perguntar بتاع مين na Amira e confirmar كيلو موز بعشرين جنيه com o Omar em frases diretas.',
+        assistPadrao: ['glosa', 'escolha-guiada'],
+      },
+      A2: {
+        suporte: 'Tradução disponível ao tocar, sem romanização na glosa, e campo aberto para escrita ou fala em árabe egípcio.',
+        complexidade: 'Combinar quantidades e preços da banca da Nadia em frente ao Qalawun (عشرين جنيه للكيلو), posse com بتاع/بتاعي sobre a ترابيزة da Amira e confirmação do pedido completo para entrega pelo Omar.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Tradução só sob ajuda; campo aberto para produção própria em árabe egípcio (teclado ou microfone).',
+        complexidade: 'Articular a encomenda inteira de tâmaras egípcias e bananas pelo eixo do mercado, distinguindo o preço justo em جنيه, nomeando objetos e pertences na visita à Amira e fechando o cálculo de entrega com o Omar.',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_FALA_BALAH,
+    assistPermitida: ASSIST_FALA,
+    oportunidades: { fala: 3, escrita: 2, leitura: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['بلح', 'موز', 'كيلو', 'جنيه', 'عايز', 'كام', 'إيه ده', 'كتاب', 'بتاع', 'ترابيزة'],
+    interesse: {
+      id: 'interesse:cairo-mercado',
+      titulo: 'Frutas, preços e visitas na al-Muizz',
+      detalhe: 'Combinar a encomenda de tâmaras e bananas da Nadia em libras egípcias entre a Sitt Zeinab, a Amira e o Omar.',
+    },
+  },
+  {
+    id: 'cairo-tilifon',
+    v: CHALLENGE_SCHEMA,
+    lang: 'arz',
+    titulo: 'O celular do Karim',
+    modalidade: 'leitura-identificar',
+    skill: 'leitura',
+    skillsSecundarias: ['fala', 'vocabulario', 'gramatica'],
+    mecanismo: 'Ler as pistas escritas em árabe egípcio do Omar no Suq al-Sagha para informar os três primeiros dígitos e o horário marcado na bancada do Karim sem confundir o motorista com técnico (الرقم بيبدأ بواحد اتنين تلاتة، والساعة تلاتة ونص.), identificar com a Sitt Zeinab em frente ao sabil a كراسة de horários do Karim distinguindo-a de شنطة para descobrir de quem é o celular pronto (إيه ده؟ دي كراسة كريم، والتليفون بتاع مين؟) e avisar a Hoda na barraca de kushari que o celular dela fica pronto às três e meia (التليفون بتاعك جاهز عند كريم الساعة تلاتة ونص.). Sem cobertura de áudio no Cairo: a evidência entregue é textual (leitura e produção), nunca escuta.',
+    contexto: {
+      quest: 'cairo-tilifon',
+      no: 'omar_tilifon',
+      nos: ['zeinab_tilifon', 'hoda_tilifon'],
+      npc: 'omar',
+      fimFlags: ['tilifon:hoda'],
+      cena: "Da entrada sul do Suq al-Sagha com o Omar ao Sabil-Kuttab de Katkhuda com a Sitt Zeinab e à barraca de kushari da Hoda em frente à ahwa.",
+    },
+    porNivel: {
+      A1: {
+        suporte: 'Romanização cairotina entre «» e glosa em português sempre visíveis, com escolhas guiadas e seta até o morador.',
+        complexidade: 'Reconhecer os números واحد اتنين تلاتة e a hora الساعة تلاتة ونص com o Omar, distinguir كراسة de شنطة com a Sitt Zeinab e avisar a Hoda do horário sem pedir chá.',
+        assistPadrao: ['glosa', 'seta'],
+      },
+      A2: {
+        suporte: 'Tradução disponível ao tocar, sem romanização na glosa, e campo aberto para responder em árabe egípcio.',
+        complexidade: 'Conectar o número e horário do conserto do Karim (الساعة كام / الساعة تلاتة ونص) à anotação na كراسة da Sitt Zeinab e confirmar a posse (التليفون بتاعك) para a Hoda.',
+        assistPadrao: [],
+      },
+      B1: {
+        suporte: 'Tradução só sob ajuda e campo aberto para leitura e formulação própria em árabe egípcio.',
+        complexidade: 'Acompanhar o recado completo entre o Suq al-Sagha, o caderno de horários junto ao سبيل e a barraca da Hoda, integrando números, marcação de hora exata e posse com بتاع/بتاعك sem recorrer à glosa.',
+        assistPadrao: [],
+      },
+    },
+    evidencia: EVID_LEITURA_TILIFON,
+    assistPermitida: ASSIST_LEITURA,
+    oportunidades: { leitura: 3, fala: 2, vocabulario: 3, gramatica: 2 },
+    vocabAlvo: ['تليفون', 'رقم', 'ساعة', 'كام', 'كراسة', 'إيه ده', 'بتاع', 'سبيل', 'شكرا'],
+    interesse: {
+      id: 'interesse:cairo-horarios',
+      titulo: 'Números, horários e recados do bairro',
+      detalhe: 'Conferir o número e o horário do celular consertado pelo Karim passando pelo Omar e pela Sitt Zeinab até avisar a Hoda.',
+    },
+  },
 ]
 
 const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: string[] }> = {
@@ -250,6 +358,16 @@ const QUEST_INFO: Record<string, { titulo: string; resumo: string; interesses: s
     titulo: 'A bola da rua',
     resumo: 'Ajude o Omar a levar a bola das crianças do Suq al-Sagha até a Sitt Zeinab no sabil e feche a entrega conversando sobre gostos com a Hoda.',
     interesses: ['interesse:cairo-rua', 'cotidiano', 'gostos'],
+  },
+  'cairo-balah': {
+    titulo: 'As tâmaras da Nadia',
+    resumo: 'Combine com a Sitt Zeinab a encomenda de tâmaras e bananas da Nadia em libras, identifique o livro e as tâmaras na salinha da Amira e confirme o pedido com o Omar no Suq al-Sagha.',
+    interesses: ['interesse:cairo-mercado', 'mercado', 'pertences'],
+  },
+  'cairo-tilifon': {
+    titulo: 'O celular do Karim',
+    resumo: 'Passe ao Omar o número e o horário combinados com o Karim, confira o caderno de horários com a Sitt Zeinab no sabil e avise a Hoda que o celular dela fica pronto às três e meia.',
+    interesses: ['interesse:cairo-horarios', 'servicos', 'horarios'],
   },
 }
 
