@@ -29,8 +29,8 @@ Reprodução: `METRICAS_3D=1 npx vitest run src/cliente3d/auditoria-3d.test.ts s
 | --- | ---: | ---: | ---: | ---: |
 | HTML bruto / gzip (`3d/index.html`, CSS inline) | 19.496 B / 4.743 B | — | 13.998 B / 3.430 B | 61.810 B / 13.846 B |
 | JS total transitivo (bruto) | **1.869.729 B** (1,78 MiB) | ≤ 2.726.298 B (2,6 MiB) | 1.013.324 B (0,97 MiB) | 8.703.538 B (8,30 MiB) |
-| JS total transitivo (gzip) | **555.286 B** (542,3 KiB) | ≤ 768.000 B (750 KiB) | 312.968 B (305,6 KiB) | 2.736.253 B (2,61 MiB) |
-| HTML + JS + CSS total (gzip) | **560.028 B** (546,9 KiB) | ≤ 798.720 B (780 KiB) | 316.398 B (309,0 KiB) | 2.763.424 B (2,64 MiB) |
+| JS total transitivo (gzip) | **555.867 B** (542,8 KiB) | ≤ 768.000 B (750 KiB) | 312.968 B (305,6 KiB) | 2.736.253 B (2,61 MiB) |
+| HTML + JS + CSS total (gzip) | **560.610 B** (547,5 KiB) | ≤ 798.720 B (780 KiB) | 316.398 B (309,0 KiB) | 2.763.424 B (2,64 MiB) |
 | Chunk dedicado `three-*.js` (bruto / gzip) | 797.749 B / 223.903 B | isolado | **0 B / 0 B** | 797.749 B / 223.903 B |
 | Chunk próprio `cliente3d-*.js` (bruto / gzip) | 81.633 B / 26.963 B | — | — | — |
 | Assets externos em `public/3d/` | **0 B** (100% procedural) | ≤ 262.144 B (256 KiB) | 0 B | — |
