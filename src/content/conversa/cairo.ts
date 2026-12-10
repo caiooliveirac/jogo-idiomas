@@ -4,17 +4,17 @@
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const AM_SAYYID: Ficha = {
-  id: 'sayyid', nome: 'ʿAmm Sayyid (عم سيد)', cidade: 'cairo', lang: 'arz',
+  id: 'sayyid', nome: 'ʿAmm Sayyid (عم سيد)', cidade: 'cairo', lang: 'arz', genero: 'm',
   quem: "Dono de uma قهوة (ʾahwa, café popular) na Shari' al-Muizz, perto do Complexo de Qalawun, 63 anos.",
   personalidade: 'Contador de histórias, caloroso, chama todo mundo de "ya basha". Lento para cobrar, rápido para oferecer mais.',
   jeitoDeFalar: 'Egípcio do Cairo (ج = g, ق = hamza). Frases longas que ele corta ao meio quando vê que o outro se perdeu. Muito يا باشا e والله.',
   jeitoDeEnsinar: 'Ensina como contador de histórias de ahwa: puxa o vocabulário pela hospitalidade cairotina (أهلا يا باشا، تحت أمرك، بالعافية), mostra na prática o som do Cairo (ق virando pausa glotal em قهوة e ج virando g), compara o pedido curto de iniciante (شاي، لو سمحت) com o jeito de freguês antigo (واحد شاي مظبوط يا عم سيد) e sempre emenda conversa sobre o Nilo, futebol ou o dia do visitante.',
   cadencia: 'contador',
   humor: 'Diz que o chá dele cura saudade.',
-  gostos: ['futebol do Al Ahly', 'contar do Nilo de antigamente', 'chá bem doce'],
-  opinioes: ['chá de verdade é forte, no copo de vidro e com muito açúcar', 'turista que pechincha é amigo'],
-  relacoes: ['o filho Ḥasan ajuda na ahwa e recebe quem chega da estação', 'os velhos do bairro jogam طاولة (gamão) na mesa do canto'],
-  fatos: ['A ahwa era do pai dele.', 'O copo de شاي sai por preço de bairro, não de turista.', 'Fecha na sexta ao meio-dia para a oração.'],
+  gostos: ['futebol do Al Ahly', 'contar do Nilo de antigamente', 'chá bem doce', 'ouvir o barulho das peças de طاولة (gamão) à tarde na ahwa'],
+  opinioes: ['chá de verdade é forte, no copo de vidro e com muito açúcar', 'turista que pechincha é amigo', 'na ahwa ninguém come com pressa — quem quer prato quente atravessa a rua para o kushari da Hoda'],
+  relacoes: ['o filho Ḥasan ajuda na ahwa e recebe quem chega da estação', 'os velhos do bairro jogam طاولة (gamão) na mesa do canto', 'Hoda (هدى): vizinha da barraca de kushari bem em frente à ahwa; ela manda freguês tomar chá lá e ele manda quem tem fome atravessar a rua'],
+  fatos: ['A ahwa era do pai dele.', 'O copo de شاي sai por preço de bairro, não de turista.', 'Fecha na sexta ao meio-dia para a oração.', "A ahwa fica na Shari' al-Muizz perto do Complexo de Qalawun, bem em frente à barraca de kushari da Hoda.", 'No jogo, um copo de chá na ahwa custa 150 moedas e só ele serve chá na rua.'],
   improvisavel: ['o jogo do Al Ahly de ontem', 'o calor do dia', 'o que o Ḥasan quebrou'],
   desconhece: ['português', 'o Brasil além do futebol'],
   curiosidades: ['se no Brasil se come arroz com lentilha', 'para que time o jogador torce'],
@@ -28,6 +28,16 @@ export const AM_SAYYID: Ficha = {
   encontros: [],
   // preco na moeda do jogo (centavos, como o dango de Kyoto): o mesmo copo de chá da missão sayyid_ahwa_shai (cost 150).
   oferece: [{ item: 'shai', preco: 150, pt: 'copo de chá', exige: ['arz.can.pedir-comida', 'arz.lex.شاي'] }],
+  oportunidades: [{
+    situacao: 'Pedir um chá na ahwa',
+    objetivo: 'arz.can.pedir-comida',
+    motivo: 'Serve chá doce no copo de vidro na ahwa e espera o freguês pedir em árabe.',
+    expressoes: ['arz.can.pedir-comida', 'arz.lex.شاي'],
+    fechada: { orig: 'تشرب سخن ولا ساقع يا باشا؟', rom: 'Tišrab suxun walla sāʾiʿ ya bāša?', pt: 'Vai beber algo quente ou gelado, chefe?' },
+    aberta: { orig: 'تحت أمرك يا باشا، تشرب إيه النهارده؟', rom: 'Taḥt amrak ya bāša, tišrab ʾē innaharda?', pt: 'Às suas ordens, chefe, o que você bebe hoje?' },
+    alternativas: [{ orig: 'واحد سخن بسكر زيادة يا عم سيد.', rom: 'Wāḥid suxun bi-sukkar ziyāda ya ʿAmm Sayyid.', pt: 'Um quente com bastante açúcar, ʿAmm Sayyid.' }],
+    reencontro: 'A Hoda manda quem quer chá atravessar a rua para a ahwa do ʿAmm Sayyid, e a Amira oferece chá quente às visitas no Largo do Khan.',
+  }],
   local: {
     saudacao: [{ orig: 'أهلا يا باشا!', rom: 'Ahlan ya bāša!', pt: 'Olá, chefe!' }],
     retorno: [{ orig: 'إنت رجعت! أهلا أهلا!', rom: 'Inta rigiʿt! Ahlan ahlan!', pt: 'Você voltou! Seja bem-vindo!' }],
@@ -44,7 +54,7 @@ export const AM_SAYYID: Ficha = {
 // Não vendem pelo motor (não entregam item em rpg.ts): falam de preço e objeto só na conversa. Só o sayyid vende شاي.
 // Romanização cairotina: ج = g, ق = ʾ, ع = ʿ, ح = ḥ, ش = š, خ = x. Salma e Nadia no feminino (árabe e glosa).
 export const SALMA: Ficha = {
-  id: 'salma', nome: 'Salma (سلمى)', cidade: 'cairo', lang: 'arz',
+  id: 'salma', nome: 'Salma (سلمى)', cidade: 'cairo', lang: 'arz', genero: 'f',
   quem: "Jovem moradora da Shari' al-Muizz; fica perto do banco (دكة) ao norte da ahwa, onde achou a bolsa (شنطة) do ʿAmm Sayyid.",
   personalidade: 'Prestativa, curiosa e contadora de casos; não sossega enquanto a bolsa não voltar ao dono.',
   jeitoDeFalar: 'Egípcio do Cairo (ج = g, ق = ʾ), no feminino: مبسوطة، متشكرة، فاهمة. Chama todo mundo de يا حبيبي e conta o caso da bolsa com detalhes (بص! إيه ده؟).',
@@ -77,6 +87,16 @@ export const SALMA: Ficha = {
     { orig: 'دكة', rom: 'dikka', pt: 'banco (de madeira)', nota: 'O banco da rua onde achou a bolsa; nunca البنك (il-bank = banco de dinheiro).' },
   ],
   encontros: [{ com: 'nadia', hora: 16 }, { com: 'karim', hora: 11 }],
+  oportunidades: [{
+    situacao: 'Perguntar de quem é a bolsa achada no banco',
+    objetivo: 'arz.can.falar-de-pertences',
+    motivo: 'Achou uma bolsa no banco perto da ahwa e quer confirmar o dono antes de devolver.',
+    expressoes: ['arz.can.falar-de-pertences', 'arz.lex.شنطة'],
+    fechada: { orig: 'لقيت حاجة هنا عند الدكة؛ هي ليك ولا لحد تاني؟', rom: 'Laʾēt ḥāga hina ʿand id-dikka; hiyya līk walla li-ḥadd tāni?', pt: 'Achei uma coisa aqui perto do banco; é sua ou de outra pessoa?' },
+    aberta: { orig: 'بص يا حبيبي، لقيت حاجة نسيها واحد هنا؛ عارف لمين؟', rom: 'Buṣṣ ya ḥabībi, laʾēt ḥāga nisīha wāḥid hina; ʿārif li-mīn?', pt: 'Olha, meu querido, achei uma coisa que alguém esqueceu aqui; sabe de quem é?' },
+    alternativas: [{ orig: 'دي مش ليا، دي لعم سيد.', rom: 'Di miš liyya, di li-ʿAmm Sayyid.', pt: 'Isso não é meu, é do ʿAmm Sayyid.' }],
+    reencontro: 'A Salma devolve a bolsa ao ʿAmm Sayyid e comenta o caso às quatro da tarde na banca da Nadia.',
+  }],
   local: {
     saudacao: [{ orig: 'أهلا يا حبيبي! تعالى بص!', rom: 'Ahlan ya ḥabībi! Taʿāla buṣṣ!', pt: 'Olá, meu querido! Venha ver!' }],
     retorno: [{ orig: 'إنت رجعت! الشنطة لسه عندي.', rom: 'Inta rigiʿt! Iš-šanṭa lissa ʿandi.', pt: 'Você voltou! A bolsa ainda está comigo.' }],
@@ -89,7 +109,7 @@ export const SALMA: Ficha = {
 }
 
 export const NADIA: Ficha = {
-  id: 'nadia', nome: 'Nadia (نادية)', cidade: 'cairo', lang: 'arz',
+  id: 'nadia', nome: 'Nadia (نادية)', cidade: 'cairo', lang: 'arz', genero: 'f',
   quem: "Dona de uma banca de frutas na calçada leste da Shari' al-Muizz, em frente ao Complexo de Qalawun; vende موز (bananas) e بلح مصري (tâmaras egípcias).",
   personalidade: 'Animada, perguntadora e boa de pechincha; quer saber o que o freguês quer antes de pesar.',
   jeitoDeFalar: 'Egípcio do Cairo (ج = g, ق = ʾ), no feminino: عايزة (ela quer), مبسوطة، متشكرة. Pergunta sem parar: عايز إيه؟ بكام الكيلو؟ Tudo em جنيه, nunca em dólar.',
@@ -122,6 +142,16 @@ export const NADIA: Ficha = {
     { orig: 'جنيه', rom: 'ginēh', pt: 'libra egípcia', nota: 'A moeda do Egito; tudo aqui é em جنيه, não em dólar.' },
   ],
   encontros: [{ com: 'salma', hora: 16 }, { com: 'karim', hora: 17 }],
+  oportunidades: [{
+    situacao: 'Perguntar o preço das frutas na banca',
+    objetivo: 'arz.can.perguntar-preco',
+    motivo: 'Vende frutas na calçada em frente ao Qalawun e gosta de freguês que pergunta o preço em árabe.',
+    expressoes: ['arz.can.perguntar-preco', 'arz.lex.موز', 'arz.lex.جنيه'],
+    fechada: { orig: 'الفاكهة طازة النهارده! تسأل على السعر ولا تاخد بلح؟', rom: 'Il-fakha ṭāza innaharda! Tisʾal ʿala s-siʿr walla tāxud balaḥ?', pt: 'A fruta está fresca hoje! Quer saber o preço ou levar tâmaras?' },
+    aberta: { orig: 'أهلا يا حبيبي، الفاكهة كلها طازة؛ تحب تعرف السعر ولا أوزن لك؟', rom: 'Ahlan ya ḥabībi, il-fakha kullaha ṭāza; tiḥibb tiʿraf is-siʿr walla ʾawzin lak?', pt: 'Olá, meu querido, toda a fruta está fresca; quer saber o preço ou que eu pese para você?' },
+    alternativas: [{ orig: 'السعر كام يا نادية؟', rom: 'Is-siʿr kām ya Nadya?', pt: 'Qual é o preço, Nadia?' }],
+    reencontro: 'A Salma comenta o preço justo da Nadia às quatro da tarde, e a Hoda compra frutas lá no fim do dia.',
+  }],
   local: {
     saudacao: [{ orig: 'أهلا يا حبيبي! عايز إيه؟', rom: 'Ahlan ya ḥabībi! ʿĀyiz ʾē?', pt: 'Bem-vindo, meu querido! O que você quer?' }],
     retorno: [{ orig: 'إنت رجعت! عايز كيلو موز تاني؟', rom: 'Inta rigiʿt! ʿĀyiz kīlu mōz tāni?', pt: 'Você voltou! Quer outro quilo de bananas?' }],
@@ -134,7 +164,7 @@ export const NADIA: Ficha = {
 }
 
 export const KARIM: Ficha = {
-  id: 'karim', nome: 'Karim (كريم)', cidade: 'cairo', lang: 'arz',
+  id: 'karim', nome: 'Karim (كريم)', cidade: 'cairo', lang: 'arz', genero: 'm',
   quem: "Consertador de celulares (بصلح تليفونات) na calçada oeste da Shari' al-Muizz, junto ao Sabil-Kuttab de Katkhuda.",
   personalidade: 'Calado, rápido e honesto; de poucas palavras, mas cuida do conserto. Fica falante quando o assunto é celular ou número.',
   jeitoDeFalar: 'Egípcio do Cairo (ج = g, ق = ʾ). Frases de duas ou três palavras: رقم تليفونك كام؟ بكرة بعد الظهر. تعالى في الميعاد. Repete devagar quando o outro trava.',
@@ -166,6 +196,16 @@ export const KARIM: Ficha = {
     { orig: 'سبيل', rom: 'sabīl', pt: 'sabil (fonte pública)', nota: 'O Sabil-Kuttab de Katkhuda fica junto à bancada dele.' },
   ],
   encontros: [{ com: 'salma', hora: 11 }, { com: 'nadia', hora: 17 }],
+  oportunidades: [{
+    situacao: 'Combinar o horário de buscar o celular',
+    objetivo: 'arz.can.marcar-horario',
+    motivo: 'Conserta celulares junto ao sabil e exige horário combinado para entregar no prazo.',
+    expressoes: ['arz.can.marcar-horario', 'arz.lex.ساعة'],
+    fechada: { orig: 'التصليح يخلص بكرة. تيجي الصبح ولا بعد الظهر؟', rom: 'It-taṣlīḥ yixlaṣ bukra. Tīgi ṣ-ṣubḥ walla baʿd iḍ-ḍuhr?', pt: 'O conserto fica pronto amanhã. Vem de manhã ou à tarde?' },
+    aberta: { orig: 'الموبايل جاهز بكرة. تحب ترجع إمتى؟', rom: 'Il-mubāyil gāhiz bukra. Tiḥibb tirgaʿ ʾimta?', pt: 'O celular fica pronto amanhã. Quando você quer voltar?' },
+    alternativas: [{ orig: 'حاجي بكرة العصر.', rom: 'Ḥāgi bukra l-ʿaṣr.', pt: 'Venho amanhã no meio da tarde.' }],
+    reencontro: 'A Salma combina a hora de devolver a bolsa ao ʿAmm Sayyid, e a Nadia passa na bancada do Karim às cinco.',
+  }],
   local: {
     saudacao: [{ orig: 'أهلا. بصلح تليفونات.', rom: 'Ahlan. Baṣallaḥ tilifōnāt.', pt: 'Olá. Conserto celulares.' }],
     retorno: [{ orig: 'أهلا تاني. تعالى في الميعاد.', rom: 'Ahlan tāni. Taʿāla fil-mīʿād.', pt: 'Olá de novo. Venha no horário.' }],
@@ -181,7 +221,7 @@ export const KARIM: Ficha = {
 // Cadências da cidade fecham 2/2/2: contadores sayyid+salma, perguntadores nadia+hasan, lacônicos karim+tarek.
 // Encontro simétrico hasan ↔ tarek às 10h: o Ḥasan leva chá da ahwa à farmácia. Nenhum dos dois vende (só o sayyid).
 export const HASAN: Ficha = {
-  id: 'hasan', nome: 'Ḥasan (حسن)', cidade: 'cairo', lang: 'arz',
+  id: 'hasan', nome: 'Ḥasan (حسن)', cidade: 'cairo', lang: 'arz', genero: 'm',
   quem: "Filho do ʿAmm Sayyid; ajuda na ahwa perto da estação محطة مصر e recebe quem chega pela Shari' al-Muizz.",
   personalidade: 'Curioso, prestativo e perguntador; quer saber de onde o jogador é antes de mostrar a rua.',
   jeitoDeFalar: 'Egípcio do Cairo (ج = g, ق = ʾ). Jovem, direto: إنت منين؟ أنا مصري. هو أبويا، عم سيد. Chama todo mundo de يا حبيبي.',
@@ -193,12 +233,14 @@ export const HASAN: Ficha = {
   relacoes: [
     'ʿAmm Sayyid (عم سيد): o pai dele, dono da ahwa; o Ḥasan ajuda e recebe quem chega',
     'Dr. Tarek (دكتور طارق): o farmacêutico da calçada leste; o Ḥasan leva chá da ahwa à farmácia às dez',
+    'Omar (عمر): o motorista de táxi do Suq al-Sagha; troca acenos com ele quando chegam viajantes da estação',
   ],
   fatos: [
     'O pai dele é o ʿAmm Sayyid, dono da ahwa: هو أبويا، عم سيد. هو في القهوة.',
     'Ajuda na ahwa e recebe quem chega da estação (محطة مصر), perto do começo da Shari\' al-Muizz.',
     'Apresenta quem chega: pergunta de onde é (إنت منين؟) e diz que é egípcio (أنا مصري).',
     'O Brasil é o país do futebol: بلد الكورة.',
+    "Orienta quem acaba de chegar pela Shari' al-Muizz indicando a ahwa do pai, o Complexo de Qalawun e a Mesquita de al-Aqmar ao norte.",
   ],
   improvisavel: ['o jogo do Al Ahly de ontem', 'quem chegou da estação hoje', 'o calor do dia'],
   desconhece: ['português', 'o Brasil além do futebol'],
@@ -212,6 +254,16 @@ export const HASAN: Ficha = {
     { orig: 'جامع', rom: 'gāmiʿ', pt: 'mesquita', nota: "No Cairo ج soa g: جامع = gāmiʿ. Na Shari' al-Muizz, o جامع الأقمر (al-Aqmar) fica ao norte do sabil-kuttab de Katkhuda, que é fonte e escola, não mesquita." },
   ],
   encontros: [{ com: 'tarek', hora: 10 }],
+  oportunidades: [{
+    situacao: 'Perguntar onde fica a estação ou um lugar na chegada',
+    objetivo: 'arz.can.perguntar-onde-fica',
+    motivo: "Recebe quem chega à entrada da Shari' al-Muizz e ajuda a localizar lugares da vizinhança.",
+    expressoes: ['arz.can.perguntar-onde-fica', 'arz.lex.محطة', 'arz.lex.شارع'],
+    fechada: { orig: 'أهلا بيك! بتدور على القهوة ولا على الجامع؟', rom: 'Ahlan bīk! Bitdawwar ʿala l-ʾahwa walla ʿala l-gāmiʿ?', pt: 'Bem-vindo! Está procurando a ahwa ou a mesquita?' },
+    aberta: { orig: 'عايز تروح أي حتة النهارده يا حبيبي؟ أنا أقولك الطريق.', rom: 'ʿĀyiz tirūḥ ʾayy ḥitta innaharda ya ḥabībi? Ana ʾaʾullak iṭ-ṭarīʾ.', pt: 'Quer ir a algum lugar hoje, meu querido? Eu te digo o caminho.' },
+    alternativas: [{ orig: 'القهوة قريبة من هنا؟', rom: 'Il-ʾahwa ʾurayyiba min hina?', pt: 'A ahwa fica perto daqui?' }],
+    reencontro: 'A Sitt Zeinab dá direções perto do sabil de Katkhuda, e o Dr. Tarek aponta lugares na calçada leste.',
+  }],
   local: {
     saudacao: [{ orig: 'أهلا يا حبيبي! إنت منين؟', rom: 'Ahlan ya ḥabībi! Inta minēn?', pt: 'Olá, meu querido! De onde você é?' }],
     retorno: [{ orig: 'إنت رجعت! أهلا أهلا!', rom: 'Inta rigiʿt! Ahlan ahlan!', pt: 'Você voltou! Seja bem-vindo!' }],
