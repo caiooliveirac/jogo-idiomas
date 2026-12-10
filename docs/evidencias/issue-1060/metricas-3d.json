@@ -1,0 +1,111 @@
+{
+  "issue": 1060,
+  "missao": 1055,
+  "dataMedicao": "2026-12-10",
+  "ambiente": "headless (sem navegador / sem GPU)",
+  "orcamentoBundle": {
+    "jsBrutoMaxBytes": 2726298,
+    "jsGzipMaxBytes": 768000,
+    "bundleGzipMaxBytes": 798720,
+    "assetsExternosMaxBytes": 262144
+  },
+  "orcamentoCena3d": {
+    "triangulosMaxPorMapa": 35000,
+    "objetosRenderizaveisMaxPorMapa": 220,
+    "pixelRatioMax": 2,
+    "shadowMapMaxPx": 1024,
+    "pitchGrausMin": 45,
+    "pitchGrausMax": 55
+  },
+  "bundle": {
+    "cliente3d": {
+      "entrada": "3d/index.html",
+      "htmlBruto": 19496,
+      "htmlGzip": 4742,
+      "jsBruto": 1868201,
+      "jsGzip": 555286,
+      "cssBruto": 0,
+      "cssGzip": 0,
+      "totalBruto": 1887697,
+      "totalGzip": 560028,
+      "threeBruto": 797749,
+      "threeGzip": 223903,
+      "arquivos": [
+        { "arquivo": "3d/index.html", "bruto": 19496, "gzip": 4742 },
+        { "arquivo": "assets/caderno-BDylZKb0.js", "bruto": 335247, "gzip": 106003 },
+        { "arquivo": "assets/cliente3d-BNAs94I4.js", "bruto": 80105, "gzip": 26382 },
+        { "arquivo": "assets/controles-sXqdFn-d.js", "bruto": 78748, "gzip": 25130 },
+        { "arquivo": "assets/dublin-desafios-fmqKlHNL.js", "bruto": 575462, "gzip": 173283 },
+        { "arquivo": "assets/modulepreload-polyfill-P2Xu9kJm.js", "bruto": 670, "gzip": 389 },
+        { "arquivo": "assets/rolldown-runtime-P3Pd_6ND.js", "bruto": 220, "gzip": 196 },
+        { "arquivo": "assets/three-D92vStGZ.js", "bruto": 797749, "gzip": 223903 }
+      ]
+    },
+    "cliente2d": {
+      "entrada": "2d/index.html",
+      "htmlBruto": 13998,
+      "htmlGzip": 3430,
+      "jsBruto": 1013324,
+      "jsGzip": 312968,
+      "cssBruto": 0,
+      "cssGzip": 0,
+      "totalBruto": 1027322,
+      "totalGzip": 316398,
+      "threeBruto": 0,
+      "threeGzip": 0
+    },
+    "principal": {
+      "entrada": "index.html",
+      "htmlBruto": 61810,
+      "htmlGzip": 13846,
+      "jsBruto": 8703538,
+      "jsGzip": 2736253,
+      "cssBruto": 69152,
+      "cssGzip": 13325,
+      "totalBruto": 8834500,
+      "totalGzip": 2763424,
+      "threeBruto": 797749,
+      "threeGzip": 223903
+    }
+  },
+  "assetsExternosPublic3d": {
+    "bytes": 0,
+    "arquivos": [],
+    "nota": "100% procedural em Three.js + Canvas 2D/DataTexture + 6 retratos chibi SVG em src/cliente3d/ (licenca CC0-1.0)."
+  },
+  "cenas3d": {
+    "interior-connolly": {
+      "triangulos": 3685,
+      "objetosRenderizaveis": 65,
+      "instancedMeshes": 3,
+      "materiaisUnicos": 47,
+      "geometriasUnicas": 55,
+      "pixelRatio": 2,
+      "shadowMapTamanho": 1024,
+      "fovGraus": 38,
+      "anguloCameraGraus": 50
+    },
+    "exterior": {
+      "triangulos": 27687,
+      "objetosRenderizaveis": 129,
+      "instancedMeshes": 24,
+      "materiaisUnicos": 79,
+      "geometriasUnicas": 107,
+      "pixelRatio": 2,
+      "shadowMapTamanho": 1024,
+      "fovGraus": 38,
+      "anguloCameraGraus": 50
+    },
+    "interior-lantern": {
+      "triangulos": 5802,
+      "objetosRenderizaveis": 67,
+      "instancedMeshes": 9,
+      "materiaisUnicos": 44,
+      "geometriasUnicas": 56,
+      "pixelRatio": 2,
+      "shadowMapTamanho": 1024,
+      "fovGraus": 38,
+      "anguloCameraGraus": 50
+    }
+  }
+}

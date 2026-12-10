@@ -1,0 +1,101 @@
+{
+  "metodo": "Raio da câmera de exploração (pitch 50°, distância 12,2/10,6) à altura 0,95 acima do piso de cada tile não sólido, sem NPC, objeto ou portal. Interseção anterior ao alvo por mais de 0,1u: indicador de oclusão, não captura nem prova visual.",
+  "resultados": [
+    {
+      "mapa": "exterior",
+      "tilesAnalisados": 196,
+      "bloqueados": [
+        {
+          "x": 6,
+          "y": 7,
+          "mesh": "ext-postes-luz-inst"
+        },
+        {
+          "x": 15,
+          "y": 7,
+          "mesh": "ext-postes-luz-inst"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "mesh": "ext-ponte-lanterna"
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "mesh": "predio-liffey-lantern"
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "mesh": "predio-liffey-lantern"
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "mesh": "predio-liffey-lantern"
+        },
+        {
+          "x": 6,
+          "y": 12,
+          "mesh": "predio-liffey-lantern"
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "mesh": "predio-liffey-lantern"
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "mesh": "predio-liffey-lantern"
+        },
+        {
+          "x": 15,
+          "y": 12,
+          "mesh": "predio-merrion-bookshop"
+        },
+        {
+          "x": 16,
+          "y": 12,
+          "mesh": "predio-merrion-bookshop"
+        },
+        {
+          "x": 17,
+          "y": 12,
+          "mesh": "predio-merrion-bookshop"
+        },
+        {
+          "x": 18,
+          "y": 12,
+          "mesh": "predio-merrion-bookshop"
+        },
+        {
+          "x": 19,
+          "y": 12,
+          "mesh": "predio-merrion-bookshop"
+        },
+        {
+          "x": 21,
+          "y": 12,
+          "mesh": "predio-merrion-bookshop"
+        },
+        {
+          "x": 3,
+          "y": 16,
+          "mesh": "ext-arvores-copa3-inst"
+        }
+      ]
+    },
+    {
+      "mapa": "interior-connolly",
+      "tilesAnalisados": 97,
+      "bloqueados": []
+    },
+    {
+      "mapa": "interior-lantern",
+      "tilesAnalisados": 90,
+      "bloqueados": []
+    }
+  ]
+}
