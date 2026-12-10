@@ -1,0 +1,125 @@
+{
+  "haikuMalaUsd": 0.0068891,
+  "haikuPosMalaUsd": 0.002268,
+  "modelo": "claude-opus-5-5",
+  "medicoes": [
+    {
+      "bytes": 21221,
+      "entradaEstimada": 5306
+    },
+    {
+      "bytes": 21657,
+      "entradaEstimada": 5415
+    },
+    {
+      "bytes": 21825,
+      "entradaEstimada": 5457
+    },
+    {
+      "bytes": 22115,
+      "entradaEstimada": 5529
+    },
+    {
+      "bytes": 22290,
+      "entradaEstimada": 5573
+    },
+    {
+      "bytes": 22444,
+      "entradaEstimada": 5611
+    },
+    {
+      "bytes": 22547,
+      "entradaEstimada": 5637
+    },
+    {
+      "bytes": 20171,
+      "entradaEstimada": 5043
+    }
+  ],
+  "resumo": {
+    "totalUsd": 0.457855,
+    "totalTurnos": 8,
+    "porCena": {
+      "dublin-mala-ciaran": {
+        "cena": "dublin-mala-ciaran",
+        "pauta": "dublin-mala-ciaran",
+        "npc": "ciaran",
+        "turnos": 3,
+        "custoUsd": 0.17089,
+        "entrada": 16178,
+        "saida": 3600,
+        "cacheLeitura": 0,
+        "cacheEscrita": 0,
+        "fases": [
+          1,
+          2,
+          3
+        ]
+      },
+      "ciaran": {
+        "cena": "ciaran",
+        "npc": "ciaran",
+        "turnos": 4,
+        "custoUsd": 0.23175,
+        "entrada": 22350,
+        "saida": 4800,
+        "cacheLeitura": 0,
+        "cacheEscrita": 0,
+        "fases": []
+      },
+      "eoin": {
+        "cena": "eoin",
+        "npc": "eoin",
+        "turnos": 1,
+        "custoUsd": 0.055215,
+        "entrada": 5043,
+        "saida": 1200,
+        "cacheLeitura": 0,
+        "cacheEscrita": 0,
+        "fases": []
+      }
+    },
+    "cenas": [
+      {
+        "cena": "ciaran",
+        "npc": "ciaran",
+        "turnos": 4,
+        "custoUsd": 0.23175,
+        "entrada": 22350,
+        "saida": 4800,
+        "cacheLeitura": 0,
+        "cacheEscrita": 0,
+        "fases": []
+      },
+      {
+        "cena": "dublin-mala-ciaran",
+        "pauta": "dublin-mala-ciaran",
+        "npc": "ciaran",
+        "turnos": 3,
+        "custoUsd": 0.17089,
+        "entrada": 16178,
+        "saida": 3600,
+        "cacheLeitura": 0,
+        "cacheEscrita": 0,
+        "fases": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "cena": "eoin",
+        "npc": "eoin",
+        "turnos": 1,
+        "custoUsd": 0.055215,
+        "entrada": 5043,
+        "saida": 1200,
+        "cacheLeitura": 0,
+        "cacheEscrita": 0,
+        "fases": []
+      }
+    ]
+  },
+  "malaUsd": 0.344455,
+  "posMalaUsd": 0.1134
+}
