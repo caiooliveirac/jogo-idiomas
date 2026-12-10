@@ -1,5 +1,6 @@
-// Strasbourg · Place de la Cathédrale (#1015): régua de ficha rica nos 5 primeiros moradores
-// (roux, lucie, bastien, odile e colette), contrato de oportunidades e fluxo local fechada → aberta.
+// Strasbourg · Place de la Cathédrale (#1015, #1026): régua de ficha rica nos 10 moradores com corpo
+// (roux, lucie, bastien, odile, colette, etienne, henri, joris, mathis e marguerite), contrato de
+// oportunidades e fluxo local fechada → aberta. camille e theo não têm modelo e seguem sem ficha rica.
 import { describe, expect, it } from 'vitest'
 import { FICHAS_STRASBOURG, PERCURSO_FR } from '../../content/conversa/strasbourg.ts'
 import { curriculoDe } from '../../content/curriculo/index.ts'
@@ -15,9 +16,11 @@ import { montarContexto, partidaVazia, processarTurno, type Modelo } from './tur
 const ITENS = curriculoDe('fr')!.itens
 const POR_ID = new Map(ITENS.map(i => [i.id, i]))
 const F = FICHAS_STRASBOURG
-const CINCO_RICOS = ['roux', 'lucie', 'bastien', 'odile', 'colette'] as const
-const OUTROS_SETE = ['etienne', 'henri', 'joris', 'mathis', 'marguerite', 'camille', 'theo'] as const
+const DEZ_RICOS = ['roux', 'lucie', 'bastien', 'odile', 'colette', 'etienne', 'henri', 'joris', 'mathis', 'marguerite'] as const
+const SEM_MODELO = ['camille', 'theo'] as const
+const VOUS = ['roux', 'lucie', 'bastien', 'odile', 'colette', 'mathis'] as const
 const RE_TU = /(?<!\p{L})(tu|toi|te|t’|t'|tes|ton|ta)(?!\p{L})/iu
+const RE_VOUS = /(?<!\p{L})(vous|votre|vos)(?!\p{L})/iu
 
 const semApi: Modelo = async () => null
 const T0 = Date.UTC(2026, 11, 9, 9)
@@ -27,23 +30,23 @@ const ped = (turno: string, npc: string, entrada: string): PedidoTurno => ({
   missao: '', revisar: [], camadas: { rom: false, pt: true }, sugestoesMostradas: [],
 })
 
-describe('Strasbourg · fichas ricas (lote 0 → 5)', () => {
-  it('roux, lucie, bastien, odile e colette passam em faltasFichaRica e elevam o eixo conversa para exatamente 5', () => {
-    for (const id of CINCO_RICOS) {
+describe('Strasbourg · fichas ricas (lote 5 → 10)', () => {
+  it('os 10 moradores com corpo passam em faltasFichaRica e elevam o eixo conversa para exatamente 10', () => {
+    for (const id of DEZ_RICOS) {
       expect(faltasFichaRica(F[id]), id).toEqual([])
       expect(fichaRica(F[id]), id).toBe(true)
     }
-    for (const id of OUTROS_SETE) {
+    for (const id of SEM_MODELO) {
       expect(fichaRica(F[id]), id).toBe(false)
     }
     const comCorpo = strasbourg.npcs.filter(n => n.modelo).map(n => n.id)
     expect(comCorpo).toHaveLength(10)
-    expect(comCorpo.filter(id => fichaRica(F[id]))).toEqual([...CINCO_RICOS])
-    expect(medir(strasbourgMapa, strasbourg, F).conversa).toBe(5)
+    expect([...comCorpo.filter(id => fichaRica(F[id]))].sort()).toEqual([...DEZ_RICOS].sort())
+    expect(medir(strasbourgMapa, strasbourg, F).conversa).toBe(10)
   })
 
-  it('oportunidades têm ids reais de curriculoDe("fr"), rom vazio, tratamento vous e fechada sem entregar a expressão-alvo', () => {
-    for (const id of CINCO_RICOS) {
+  it('oportunidades têm ids reais de curriculoDe("fr"), rom vazio, tratamento fiel (vous ↔ tu) e fechada sem entregar a expressão-alvo', () => {
+    for (const id of DEZ_RICOS) {
       const f = F[id]
       expect(f.oportunidades?.length ?? 0, id).toBeGreaterThanOrEqual(1)
       for (const op of f.oportunidades!) {
@@ -63,7 +66,11 @@ describe('Strasbourg · fichas ricas (lote 0 → 5)', () => {
           expect(fala.rom, `${id}: rom`).toBe('')
           expect(fala.orig.trim().length, `${id}: orig`).toBeGreaterThan(0)
           expect(fala.pt.trim().length, `${id}: pt`).toBeGreaterThan(0)
-          expect(fala.orig, `${id}: sem tu (${fala.orig})`).not.toMatch(RE_TU)
+          if ((VOUS as readonly string[]).includes(id)) {
+            expect(fala.orig, `${id}: sem tu (${fala.orig})`).not.toMatch(RE_TU)
+          } else {
+            expect(fala.orig, `${id}: sem vous (${fala.orig})`).not.toMatch(RE_VOUS)
+          }
         }
 
         // A pergunta fechada não entrega a expressão-alvo nem a alternativa pronta.
@@ -84,6 +91,11 @@ describe('Strasbourg · fichas ricas (lote 0 → 5)', () => {
     { npc: 'bastien', fraseAlvo: 'Où est l’horloge de la cathédrale ?', expEsperada: 'fr.lex.horloge', alternativa: 'C’est par où, la Petite France ?' },
     { npc: 'odile', fraseAlvo: 'J’ai besoin d’un médicament avec de l’eau.', expEsperada: 'fr.lex.médicament', alternativa: 'Je ne me sens pas bien.' },
     { npc: 'colette', fraseAlvo: 'Un kilo de pommes, s’il vous plaît.', expEsperada: 'fr.gram.quantidade', alternativa: 'Deux ou trois seulement, merci.' },
+    { npc: 'etienne', fraseAlvo: 'Je viens de Colmar et j’étudie à l’université.', expEsperada: 'fr.gram.venir-de', alternativa: 'Oui, j’étudie l’histoire !' },
+    { npc: 'henri', fraseAlvo: 'Je cherche un vieux livre.', expEsperada: 'fr.gram.adjetivos', alternativa: 'J’aime les livres anciens.' },
+    { npc: 'joris', fraseAlvo: 'Je suis charpentier.', expEsperada: 'fr.gram.etre', alternativa: 'Oui, je travaille le bois.' },
+    { npc: 'mathis', fraseAlvo: 'Je voudrais une tarte flambée.', expEsperada: 'fr.lex.tarte-flambée', alternativa: 'Je reste pour le déjeuner, merci.' },
+    { npc: 'marguerite', fraseAlvo: 'J’aime l’histoire de la rivière Ill.', expEsperada: 'fr.lex.rivière', alternativa: 'Oui, les comédies françaises !' },
   ] as const
 
   it.each(casosFluxo)('$npc: fluxo local fechada → expressão-alvo autônoma → aberta', async ({ npc, fraseAlvo, expEsperada }) => {
