@@ -2761,14 +2761,14 @@
       "pt": "«Rūḥ li-sitt Zēnab ʿand is-sabīl ʿašān ṭarīʾ Hoda!» Vá até a Sitt Zeinab no sabil para o caminho da Hoda!"
     },
     {
-      "id": "amira-uejt1f",
-      "file": "amira-uejt1f.mp3",
+      "id": "amira-uz0pqm",
+      "file": "amira-uz0pqm.mp3",
       "voice": "amira",
       "scene": "A1 amira_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "لأ، هو صيدلي قديم، وحسن يجيب شاي عشرة.",
-      "pt": "«Laʾ, huwwa ṣaydali ʾadīm, w-Ḥasan yigīb šāy ʿašara.» Não, ele é farmacêutico antigo, e o Hasan leva chá às dez."
+      "de": "لأ، هو صيدلي قديم، وحسن بيجيب شاي الساعة عشرة.",
+      "pt": "«Laʾ, huwwa ṣaydali ʾadīm, w-Ḥasan biygīb šāy is-sāʿa ʿašara.» Não, ele é farmacêutico antigo, e o Hasan leva chá às dez."
     },
     {
       "id": "zeinab-19frxjw",
@@ -2791,13 +2791,13 @@
       "pt": "«Hoda ʾuddām il-ʾahwa wara ṣ-ṣaydaliyya. Tisʾal ʿala ṭ-ṭarīʾ?» A Hoda fica em frente à ahwa depois da farmácia. Vai perguntar o caminho?"
     },
     {
-      "id": "zeinab-rvw1vw",
-      "file": "zeinab-rvw1vw.mp3",
+      "id": "zeinab-z6wsn0",
+      "file": "zeinab-z6wsn0.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "عمر جهزلك تذكرة قطر لإسكندرية بخمسين جنيه!",
+      "de": "عمر جهز لك تذكرة قطر لإسكندرية بخمسين جنيه!",
       "pt": "«ʿOmar gahhizlak tazkarit ʾaṭr li-Iskandariyya bi-xamsīn ginēh!» O Omar preparou sua passagem de trem para Alexandria por cinquenta libras!"
     },
     {
@@ -2811,14 +2811,14 @@
       "pt": "«Laʾ ya ḥabībi! Mafīš bank, Hoda wara ṣ-ṣaydaliyya.» Não, meu querido! Não tem banco, a Hoda fica depois da farmácia."
     },
     {
-      "id": "zeinab-iox0c1",
-      "file": "zeinab-iox0c1.mp3",
+      "id": "zeinab-15cpgvj",
+      "file": "zeinab-15cpgvj.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "اسأل: أروح لهدى إزاي؟ امشي ورا، يمين ولا شمال؟",
-      "pt": "«Isʾal: arūḥ li-Hoda izzāy? Imši wara, yimīn wala šimāl?» Pergunte: como vou até a Hoda? Ande para trás, direita ou esquerda?"
+      "de": "اسأل: أمشي ورا الصيدلية ولا ألف يمين أو شمال؟",
+      "pt": "«Isʾal: amši wara ṣ-ṣaydaliyya walla aliff yimīn aw šimāl?» Pergunte: sigo depois da farmácia ou viro à direita ou à esquerda?"
     },
     {
       "id": "zeinab-5tqovp",
@@ -2891,14 +2891,14 @@
       "pt": "«Laʾ ya ḥabībi! Mabaḥibbiš iš-šāy, iš-šāy ʿand ʿAmm Sayyid.» Não, meu querido! Não gosto de chá, o chá é com o Amm Sayyid."
     },
     {
-      "id": "hoda-1ngeond",
-      "file": "hoda-1ngeond.mp3",
+      "id": "hoda-1sxwiip",
+      "file": "hoda-1sxwiip.mp3",
       "voice": "hoda",
       "scene": "A1 hoda_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحت.",
-      "pt": "«ʾŪl: ʿāyiz ṭabaʾ kušari, baḥibb il-kušari. Il-ḥisāb law samaḥt.» Diga: quero um prato de kushari, gosto de kushari. A conta, por favor."
+      "de": "قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحتي.",
+      "pt": "«ʾŪl: ʿāyiz ṭabaʾ kušari, baḥibb il-kušari. Il-ḥisāb law samaḥti.» Diga: quero um prato de kushari, gosto de kushari. A conta, por favor."
     },
     {
       "id": "hoda-17ifhq3",
@@ -2991,14 +2991,14 @@
       "pt": "«Ahlan ya barazīli! ʿOmar gamb maḥaṭṭit Maṣr. Šukran!» Bem-vindo, brasileiro! O Omar fica perto da estação Masr. Obrigada!"
     },
     {
-      "id": "zeinab-bgr2xn",
-      "file": "zeinab-bgr2xn.mp3",
+      "id": "zeinab-1iwim28",
+      "file": "zeinab-1iwim28.mp3",
       "voice": "zeinab",
       "scene": "A1 zeinab_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "امشي على طول في الشارع، وبعد القهوة لف شمال!",
-      "pt": "«Imši ʿala ṭūl fi š-šāriʿ, w-baʿd il-ʾahwa liff šimāl!» Ande reto na rua, e depois da ahwa vire à esquerda!"
+      "de": "امشي لحد المحطة، لف شمال وبعدين خش سوق الصاغة!",
+      "pt": "«Imši li-ḥadd il-maḥaṭṭa, liff šimāl w-baʿdēn xušš sūʾ iṣ-ṣāġa!» Ande até a estação, vire à esquerda e depois entre no Suq al-Sagha!"
     },
     {
       "id": "zeinab-er0sd7",
@@ -3148,17 +3148,17 @@
       "city": "cairo",
       "lang": "arz",
       "de": "ضحكتني يا حبيبي! آخر كلام مية جنيه. شكرا!",
-      "pt": "«Ḍaḥḥaktini ya ḥabībi! Āxir kalām miyya ginēh. Šukran!» Você me fez rir, meu querido! Última palavra cem libras. Obrigada!"
+      "pt": "«Ḍaḥḥaktini ya ḥabībi! Āxir kalām mīt ginēh. Šukran!» Você me fez rir, meu querido! Última palavra cem libras. Obrigada!"
     },
     {
-      "id": "amira-1f8wgyu",
-      "file": "amira-1f8wgyu.mp3",
+      "id": "amira-yuskqz",
+      "file": "amira-yuskqz.mp3",
       "voice": "amira",
       "scene": "A1 amira_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "رحلة حلوة من محطة مصر بالشارع. مع السلامة!",
-      "pt": "«Riḥla ḥilwa min maḥaṭṭit Maṣr biš-šāriʿ. Maʿa s-salāma!» Boa viagem desde a estação Masr pela rua. Vá em paz!"
+      "de": "رحلة حلوة بالقطر من محطة مصر. مع السلامة!",
+      "pt": "«Riḥla ḥilwa bil-ʾaṭr min maḥaṭṭit Maṣr. Maʿa s-salāma!» Boa viagem de trem desde a estação Masr. Vá em paz!"
     },
     {
       "id": "amira-184sl2m",
@@ -5611,13 +5611,13 @@
       "pt": "Passe na Sitt Zeinab em frente ao sabil para perguntar o caminho da Hoda e comer antes do remédio!"
     },
     {
-      "id": "amira-1bopy3p",
-      "file": "amira-1bopy3p.mp3",
+      "id": "amira-1i52zop",
+      "file": "amira-1i52zop.mp3",
       "voice": "amira",
       "scene": "A2 amira_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "لأ يا حبيبي، هو الصيدلي الوحيد بين نادية والسبيل، وحسن يجيب شاي الساعة عشرة.",
+      "de": "لأ يا حبيبي، هو الصيدلي الوحيد بين نادية والسبيل، وحسن بيجيب شاي الساعة عشرة.",
       "pt": "Não, meu querido, ele é o único farmacêutico entre a Nadia e o sabil, e o Hasan leva chá às dez."
     },
     {
@@ -5811,14 +5811,14 @@
       "pt": "Bem-vindo, brasileiro! O Omar fica na entrada do Suq al-Sagha perto da estação Masr. Obrigada!"
     },
     {
-      "id": "zeinab-uvg9vi",
-      "file": "zeinab-uvg9vi.mp3",
+      "id": "zeinab-896czl",
+      "file": "zeinab-896czl.mp3",
       "voice": "zeinab",
       "scene": "A2 zeinab_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "امشي على طول جنوب في شارع المعز، وبعد القهوة لف شمال لسوق الصاغة تلاقي عمر!",
-      "pt": "Ande reto ao sul na rua al-Muizz, e depois da ahwa vire à esquerda para o Suq al-Sagha e acha o Omar!"
+      "de": "امشي جنوب لحد المحطة، لف شمال وخش من أول قوس على شمالك تلاقي عمر!",
+      "pt": "Ande ao sul até a estação, vire à esquerda e entre pelo primeiro arco à esquerda para achar o Omar!"
     },
     {
       "id": "zeinab-tlxzlu",
@@ -5951,13 +5951,13 @@
       "pt": "Você me fez rir muito! Porque você é hóspede querido, última palavra cem libras, aceite chá ou água! Obrigada!"
     },
     {
-      "id": "amira-qmeop1",
-      "file": "amira-qmeop1.mp3",
+      "id": "amira-197mzhh",
+      "file": "amira-197mzhh.mp3",
       "voice": "amira",
       "scene": "A2 amira_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "رحلة سعيدة من محطة مصر، وطول ما إنت في شارع المعز المكان منور. مع السلامة!",
+      "de": "رحلة حلوة من محطة مصر، وطول ما إنت في شارع المعز المكان منور. مع السلامة!",
       "pt": "Boa viagem desde a estação Masr, e sempre que estiver na rua al-Muizz o lugar se ilumina. Vá em paz!"
     },
     {
@@ -8391,13 +8391,13 @@
       "pt": "Aqui está o copo de água fresca e o copo de chá quente, leve a água com você para o remédio! Muito obrigada, meu querido, por essa conversa boa!"
     },
     {
-      "id": "amira-xc2ot",
-      "file": "amira-xc2ot.mp3",
+      "id": "amira-122vb0k",
+      "file": "amira-122vb0k.mp3",
       "voice": "amira",
       "scene": "B1 amira_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "عدي على ست زينب على الرصيف الغربي قدام السبيل، وهي حتقولك الطريق المباشر لهدى عشان تاكل كشري سخن قبل الدوا!",
+      "de": "عدي على ست زينب على الرصيف الغربي قدام السبيل، وهي حتقولك الطريق لهدى على طول عشان تاكل كشري سخن قبل الدوا!",
       "pt": "Passe na Sitt Zeinab na calçada oeste em frente ao sabil, e ela vai te dizer o caminho direto até a Hoda para comer kushari quente antes do remédio!"
     },
     {
@@ -8421,14 +8421,14 @@
       "pt": "Olá, meu querido! A Amira me mandou recado que você pegou água e chá com ela para o remédio do Dr. Tarek e está indo comer na Hoda."
     },
     {
-      "id": "zeinab-1xy3144",
-      "file": "zeinab-1xy3144.mp3",
+      "id": "zeinab-15tyimm",
+      "file": "zeinab-15tyimm.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "عربية الكشري بتاعة هدى قدام قهوة عم سيد، ورا صيدلية الدكتور طارق على الرصيف الشرقي. تعرف تراجع معايا الطريق بالاتجاهات؟",
-      "pt": "A barraca de kushari da Hoda fica em frente à ahwa do Amm Sayyid, depois da farmácia do Dr. Tarek na calçada leste. Sabe revisar comigo o caminho com as direções?"
+      "de": "عربية الكشري بتاعة هدى قدام قهوة عم سيد، ورا صيدلية الدكتور طارق على الرصيف الشرقي. تحب أقولك تمشي إزاي؟",
+      "pt": "A barraca de kushari da Hoda fica em frente à ahwa do Amm Sayyid, depois da farmácia do Dr. Tarek na calçada leste. Quer que eu te diga como ir?"
     },
     {
       "id": "zeinab-m8pxuj",
@@ -8441,13 +8441,13 @@
       "pt": "O Omar me mandou recado do Suq al-Sagha que você combinou com ele táxi para a estação Masr e passagem de trem para Alexandria por cinquenta libras!"
     },
     {
-      "id": "zeinab-x5n5yj",
-      "file": "zeinab-x5n5yj.mp3",
+      "id": "zeinab-63erc",
+      "file": "zeinab-63erc.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_dawa",
       "city": "cairo",
       "lang": "arz",
-      "de": "لأ يا حبيبي! البنك بعيد خالص عن شارع المعز، أما هدى فعلى طول ناحية الجنوب ورا صيدلية الدكتور طارق قدام القهوة.",
+      "de": "لأ يا حبيبي! البنك بعيد خالص عن شارع المعز، هدى بقى على طول ناحية الجنوب ورا صيدلية الدكتور طارق قدام القهوة.",
       "pt": "Não, meu querido! O banco fica bem longe da rua al-Muizz; já a Hoda fica reto para o sul depois da farmácia do Dr. Tarek em frente à ahwa."
     },
     {
@@ -8581,13 +8581,13 @@
       "pt": "A Amira acabou de me mandar recado que te recebeu com água fresca e chá no Largo do Khan para você tomar o remédio do Dr. Tarek!"
     },
     {
-      "id": "zeinab-1m5b18o",
-      "file": "zeinab-1m5b18o.mp3",
+      "id": "zeinab-5mrzwu",
+      "file": "zeinab-5mrzwu.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "لأ يا حبيبي! حسن قال إنك برازيلي من البرازيل مش مصري، والسبيل قدامك هنا في شارع المعز أما محطة مصر في الجنوب.",
+      "de": "لأ يا حبيبي! حسن قال إنك برازيلي من البرازيل مش مصري، والسبيل قدامك هنا في شارع المعز ومحطة مصر تحت ناحية الجنوب.",
       "pt": "Não, meu querido! O Hasan disse que você é brasileiro do Brasil, não egípcio, e o sabil está à sua frente aqui na rua al-Muizz, já a estação Masr fica ao sul."
     },
     {
@@ -8601,23 +8601,23 @@
       "pt": "Bem-vindo o Brasil e seu povo querido! O Omar fica na entrada sul do Suq al-Sagha perto da estação Masr. Muito obrigada, meu querido!"
     },
     {
-      "id": "zeinab-1ww2olq",
-      "file": "zeinab-1ww2olq.mp3",
+      "id": "zeinab-1l4uwda",
+      "file": "zeinab-1l4uwda.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "امشي على طول ناحية الجنوب في شارع المعز، وبعد قهوة عم سيد وعربية هدى لف شمال ناحية سوق الصاغة تلاقي عمر قدامك!",
-      "pt": "Ande reto para o sul na rua al-Muizz, e depois da ahwa do Amm Sayyid e da barraca da Hoda vire à esquerda rumo ao Suq al-Sagha que você encontra o Omar à sua frente!"
+      "de": "انزل ناحية المحطة في آخر الشارع، لف شمال عندها، وبعدين خش من أول قوس على شمالك تلاقي عمر على الرصيف الشمال!",
+      "pt": "Desça até a estação no fim da rua, vire à esquerda ali e depois entre pelo primeiro arco à esquerda: o Omar está na calçada à esquerda!"
     },
     {
-      "id": "zeinab-qtknmz",
-      "file": "zeinab-qtknmz.mp3",
+      "id": "zeinab-1cfnbtl",
+      "file": "zeinab-1cfnbtl.mp3",
       "voice": "zeinab",
       "scene": "B1 zeinab_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "سبيل كتخدا هنا قدامك في شمال شارع المعز جنب القوس، أما محطة مصر ففي آخر الشارع جنوب مكان ما حسن بيستقبل الناس.",
+      "de": "سبيل كتخدا هنا قدامك في شمال شارع المعز جنب القوس، ومحطة مصر في آخر الشارع جنوب مكان ما حسن بيستقبل الناس.",
       "pt": "O sabil de Katkhuda fica aqui à sua frente ao norte da rua al-Muizz perto do arco; já a estação Masr fica no fim sul da rua, onde o Hasan recebe quem chega."
     },
     {
@@ -8741,13 +8741,13 @@
       "pt": "Você me fez rir de verdade, meu querido! Você ficou craque na pechincha do Khan, para você a última palavra são só cem libras, e aceite um copo de chá ou água! Muito obrigada!"
     },
     {
-      "id": "amira-14qwb9q",
-      "file": "amira-14qwb9q.mp3",
+      "id": "amira-9gwz8u",
+      "file": "amira-9gwz8u.mp3",
       "voice": "amira",
       "scene": "B1 amira_mahatta",
       "city": "cairo",
       "lang": "arz",
-      "de": "رحلة سعيدة بالقطر من محطة مصر، وخلي الفانوس النحاس يفكرك بشارع المعز وبصحابك هنا في ساحة الخان. مع السلامة!",
+      "de": "رحلة حلوة بالقطر من محطة مصر، وخلي الفانوس النحاس يفكرك بشارع المعز وبصحابك هنا في ساحة الخان. مع السلامة!",
       "pt": "Boa viagem de trem desde a estação Masr, e que a lanterna de cobre faça você lembrar da rua al-Muizz e dos seus amigos aqui no Largo do Khan. Vá em paz!"
     },
     {

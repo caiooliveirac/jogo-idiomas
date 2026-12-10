@@ -3,9 +3,8 @@
 // farmacêutico explica que o remédio دوا se toma com água مية depois de comer, que البنك é o banco de dinheiro e
 // que o Hasan traz chá às 10h), a Amira (calçada norte do Largo do Khan) acolhe o visitante com água e chá — sem
 // café — para acompanhar o remédio (مفيش مشكلة! عايز مية للدوا وشاي.). Na calçada oeste em frente ao Sabil-Kuttab
-// de Katkhuda, a Sitt Zeinab confirma o caminho reto passando atrás da farmácia até a barraca da Hoda (أروح لهدى
-// إزاي؟ امشي ورا، يمين ولا شمال؟), e na barraca de kushari em frente à ahwa a Hoda serve um prato quente a 20
-// libras (sem chá!) antes do remédio (عايز طبق كشري، بحب الكشري. الحساب لو سمحت.).
+// de Katkhuda, a Sitt Zeinab confirma o caminho reto passando atrás da farmácia até a barraca da Hoda (أمشي ورا الصيدلية ولا ألف يمين أو شمال؟), e na barraca de kushari em frente à ahwa a Hoda serve um prato quente a 20
+// libras (sem chá!) antes do remédio (عايز طبق كشري، بحب الكشري. الحساب لو سمحتي.).
 // Fato real: Dr. Tarek fica na calçada leste (x 3.2, z -32) entre Nadia (z -21) e Katkhuda (z -44); Zeinab fica na
 // calçada oeste em frente ao sabil (x -3.2, z -43.5); Amira fica na calçada norte do Largo do Khan (x 34, z -49.5)
 // e oferece chá ou água, nunca café; Hoda fica na calçada leste em frente à ahwa (x 3.2, z 3), prato a 20 libras e
@@ -78,7 +77,7 @@ function cenas(n: Level): Dialog {
         producoes: [
           'عادي خالص، ممكن كوباية مية عشان الدوا وكوباية شاي',
           'ولا يهمك، هاتي لي مية أشرب بيها الدوا وشوية شاي',
-          'مش مهم القهوة، أديني مية للدوا وشاي سخن',
+          'مش مهمة القهوة، أديني مية للدوا وشاي سخن',
           'adi khales hatili kubayet mayya lil dawa w shay',
         ],
         set: ['dawa:amira'],
@@ -94,7 +93,7 @@ function cenas(n: Level): Dialog {
           diz('amira', {
             A1: ['روح لست زينب عند السبيل عشان طريق هدى!', '«Rūḥ li-sitt Zēnab ʿand is-sabīl ʿašān ṭarīʾ Hoda!» Vá até a Sitt Zeinab no sabil para o caminho da Hoda!'],
             A2: ['عدي على ست زينب قدام السبيل تسألها على طريق هدى عشان تاكل قبل الدوا!', 'Passe na Sitt Zeinab em frente ao sabil para perguntar o caminho da Hoda e comer antes do remédio!'],
-            B1: ['عدي على ست زينب على الرصيف الغربي قدام السبيل، وهي حتقولك الطريق المباشر لهدى عشان تاكل كشري سخن قبل الدوا!', 'Passe na Sitt Zeinab na calçada oeste em frente ao sabil, e ela vai te dizer o caminho direto até a Hoda para comer kushari quente antes do remédio!'],
+            B1: ['عدي على ست زينب على الرصيف الغربي قدام السبيل، وهي حتقولك الطريق لهدى على طول عشان تاكل كشري سخن قبل الدوا!', 'Passe na Sitt Zeinab na calçada oeste em frente ao sabil, e ela vai te dizer o caminho direto até a Hoda para comer kushari quente antes do remédio!'],
           }),
         ],
       },
@@ -105,8 +104,8 @@ function cenas(n: Level): Dialog {
         info: true,
         producoes: ['فيه صيدلية هنا غير دكتور طارق', 'دكتور طارق بيقول أنا دكتور', 'فيه صيدلية تانية هنا', 'fi saydaliyya tanya gher tarek'],
         reply: [diz('amira', {
-          A1: ['لأ، هو صيدلي قديم، وحسن يجيب شاي عشرة.', '«Laʾ, huwwa ṣaydali ʾadīm, w-Ḥasan yigīb šāy ʿašara.» Não, ele é farmacêutico antigo, e o Hasan leva chá às dez.'],
-          A2: ['لأ يا حبيبي، هو الصيدلي الوحيد بين نادية والسبيل، وحسن يجيب شاي الساعة عشرة.', 'Não, meu querido, ele é o único farmacêutico entre a Nadia e o sabil, e o Hasan leva chá às dez.'],
+          A1: ['لأ، هو صيدلي قديم، وحسن بيجيب شاي الساعة عشرة.', '«Laʾ, huwwa ṣaydali ʾadīm, w-Ḥasan biygīb šāy is-sāʿa ʿašara.» Não, ele é farmacêutico antigo, e o Hasan leva chá às dez.'],
+          A2: ['لأ يا حبيبي، هو الصيدلي الوحيد بين نادية والسبيل، وحسن بيجيب شاي الساعة عشرة.', 'Não, meu querido, ele é o único farmacêutico entre a Nadia e o sabil, e o Hasan leva chá às dez.'],
           B1: ['لأ يا حبيبي، دكتور طارق الصيدلي الوحيد على الرصيف الشرقي بين نادية والسبيل، وكل يوم حسن بيجيب له شاي الساعة عشرة الصبح.', 'Não, meu querido, o Dr. Tarek é o único farmacêutico na calçada leste entre a Nadia e o sabil, e todo dia o Hasan leva chá para ele às dez da manhã.'],
         })],
       },
@@ -128,11 +127,11 @@ function cenas(n: Level): Dialog {
       diz('zeinab', {
         A1: ['هدى قدام القهوة ورا الصيدلية. تسأل على الطريق؟', '«Hoda ʾuddām il-ʾahwa wara ṣ-ṣaydaliyya. Tisʾal ʿala ṭ-ṭarīʾ?» A Hoda fica em frente à ahwa depois da farmácia. Vai perguntar o caminho?'],
         A2: ['هدى قدام قهوة عم سيد ورا صيدلية الدكتور طارق في الجنوب. تسألني على الطريق؟', 'A Hoda fica em frente à ahwa do Amm Sayyid depois da farmácia do Dr. Tarek ao sul. Vai me perguntar o caminho?'],
-        B1: ['عربية الكشري بتاعة هدى قدام قهوة عم سيد، ورا صيدلية الدكتور طارق على الرصيف الشرقي. تعرف تراجع معايا الطريق بالاتجاهات؟', 'A barraca de kushari da Hoda fica em frente à ahwa do Amm Sayyid, depois da farmácia do Dr. Tarek na calçada leste. Sabe revisar comigo o caminho com as direções?'],
+        B1: ['عربية الكشري بتاعة هدى قدام قهوة عم سيد، ورا صيدلية الدكتور طارق على الرصيف الشرقي. تحب أقولك تمشي إزاي؟', 'A barraca de kushari da Hoda fica em frente à ahwa do Amm Sayyid, depois da farmácia do Dr. Tarek na calçada leste. Quer que eu te diga como ir?'],
       }),
       // eco exclusivo do fio paralelo `mahatta` (flag própria)
       diz('zeinab', {
-        A1: ['عمر جهزلك تذكرة قطر لإسكندرية بخمسين جنيه!', '«ʿOmar gahhizlak tazkarit ʾaṭr li-Iskandariyya bi-xamsīn ginēh!» O Omar preparou sua passagem de trem para Alexandria por cinquenta libras!'],
+        A1: ['عمر جهز لك تذكرة قطر لإسكندرية بخمسين جنيه!', '«ʿOmar gahhizlak tazkarit ʾaṭr li-Iskandariyya bi-xamsīn ginēh!» O Omar preparou sua passagem de trem para Alexandria por cinquenta libras!'],
         A2: ['عمر بعت خبر إنك حجزت معاه تاكسي وتذكرة القطر لإسكندرية بخمسين جنيه!', 'O Omar mandou recado que você combinou táxi e passagem de trem para Alexandria por cinquenta libras com ele!'],
         B1: ['عمر بعت لي خبر من سوق الصاغة إنك اتفقت معاه على تاكسي لمحطة مصر وتذكرة القطر لإسكندرية بخمسين جنيه!', 'O Omar me mandou recado do Suq al-Sagha que você combinou com ele táxi para a estação Masr e passagem de trem para Alexandria por cinquenta libras!'],
       }, 'mahatta:omar'),
@@ -147,18 +146,18 @@ function cenas(n: Level): Dialog {
           diz('zeinab', {
             A1: ['لأ يا حبيبي! مفيش بنك، هدى ورا الصيدلية.', '«Laʾ ya ḥabībi! Mafīš bank, Hoda wara ṣ-ṣaydaliyya.» Não, meu querido! Não tem banco, a Hoda fica depois da farmácia.'],
             A2: ['لأ يا حبيبي! البنك بعيد ومش هنا، هدى على طول ورا صيدلية الدكتور طارق.', 'Não, meu querido! O banco é longe e não fica aqui, a Hoda fica reto depois da farmácia do Dr. Tarek.'],
-            B1: ['لأ يا حبيبي! البنك بعيد خالص عن شارع المعز، أما هدى فعلى طول ناحية الجنوب ورا صيدلية الدكتور طارق قدام القهوة.', 'Não, meu querido! O banco fica bem longe da rua al-Muizz; já a Hoda fica reto para o sul depois da farmácia do Dr. Tarek em frente à ahwa.'],
+            B1: ['لأ يا حبيبي! البنك بعيد خالص عن شارع المعز، هدى بقى على طول ناحية الجنوب ورا صيدلية الدكتور طارق قدام القهوة.', 'Não, meu querido! O banco fica bem longe da rua al-Muizz; já a Hoda fica reto para o sul depois da farmácia do Dr. Tarek em frente à ahwa.'],
           }),
           diz('zeinab', {
-            A1: ['اسأل: أروح لهدى إزاي؟ امشي ورا، يمين ولا شمال؟', '«Isʾal: arūḥ li-Hoda izzāy? Imši wara, yimīn wala šimāl?» Pergunte: como vou até a Hoda? Ande para trás, direita ou esquerda?'],
-            A2: ['اسأل: أروح لهدى إزاي؟ امشي ورا، يمين ولا شمال؟', 'Pergunte: como vou até a Hoda? Ande para trás, direita ou esquerda?'],
-            B1: ['اسأل: أروح لهدى إزاي؟ امشي ورا، يمين ولا شمال؟', 'Pergunte: como vou até a Hoda? Ande para trás, direita ou esquerda?'],
+            A1: ['اسأل: أمشي ورا الصيدلية ولا ألف يمين أو شمال؟', '«Isʾal: amši wara ṣ-ṣaydaliyya walla aliff yimīn aw šimāl?» Pergunte: sigo depois da farmácia ou viro à direita ou à esquerda?'],
+            A2: ['اسأل: أمشي ورا الصيدلية ولا ألف يمين أو شمال؟', 'Pergunte: sigo depois da farmácia ou viro à direita ou à esquerda?'],
+            B1: ['اسأل: أمشي ورا الصيدلية ولا ألف يمين أو شمال؟', 'Pergunte: sigo depois da farmácia ou viro à direita ou à esquerda?'],
           }),
         ],
       },
       { // certa: confirma o caminho reto passando pela farmácia (يمين/شمال/امشي/ورا); fecha etapa 2
-        de: 'أروح لهدى إزاي؟ امشي ورا، يمين ولا شمال؟',
-        pt: por('«Arūḥ li-Hoda izzāy? Imši wara, yimīn wala šimāl?» Como vou até a Hoda? Ande para trás, direita ou esquerda?', 'Como vou até a Hoda? Ande para trás, direita ou esquerda?', 'Como vou até a Hoda? Ande para trás, direita ou esquerda?'),
+        de: 'أمشي ورا الصيدلية ولا ألف يمين أو شمال؟',
+        pt: por('«Amši wara ṣ-ṣaydaliyya walla aliff yimīn aw šimāl?» Sigo depois da farmácia ou viro à direita ou à esquerda?', 'Sigo depois da farmácia ou viro à direita ou à esquerda?', 'Sigo depois da farmácia ou viro à direita ou à esquerda?'),
         ok: true,
         producoes: [
           'الطريق لهدى إزاي؟ أفضل ماشي طوالي بعد الصيدلية من غير لفة؟',
@@ -235,20 +234,20 @@ function cenas(n: Level): Dialog {
             B1: ['لأ يا حبيبي! إنت عارف إني مابحبش الشاي، الشاي عند عم سيد في القهوة قدام؛ هنا كشري سخن عشان تاكل قبل دوا طارق.', 'Não, meu querido! Você sabe que eu não gosto de chá, o chá é com o Amm Sayyid na ahwa em frente; aqui é kushari quente para comer antes do remédio do Tarek.'],
           }),
           diz('hoda', {
-            A1: ['قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحت.', '«ʾŪl: ʿāyiz ṭabaʾ kušari, baḥibb il-kušari. Il-ḥisāb law samaḥt.» Diga: quero um prato de kushari, gosto de kushari. A conta, por favor.'],
-            A2: ['قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحت.', 'Diga: quero um prato de kushari, gosto de kushari. A conta, por favor.'],
-            B1: ['قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحت.', 'Diga: quero um prato de kushari, gosto de kushari. A conta, por favor.'],
+            A1: ['قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحتي.', '«ʾŪl: ʿāyiz ṭabaʾ kušari, baḥibb il-kušari. Il-ḥisāb law samaḥti.» Diga: quero um prato de kushari, gosto de kushari. A conta, por favor.'],
+            A2: ['قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحتي.', 'Diga: quero um prato de kushari, gosto de kushari. A conta, por favor.'],
+            B1: ['قول: عايز طبق كشري، بحب الكشري. الحساب لو سمحتي.', 'Diga: quero um prato de kushari, gosto de kushari. A conta, por favor.'],
           }),
         ],
       },
       { // certa: pede prato de kushari, diz que gosta e pede a conta; fecha o fio `dawa`
-        de: 'عايز طبق كشري، بحب الكشري. الحساب لو سمحت.',
-        pt: por('«ʿĀyiz ṭabaʾ kušari, baḥibb il-kušari. Il-ḥisāb law samaḥt.» Quero um prato de kushari, gosto de kushari. A conta, por favor.', 'Quero um prato de kushari, gosto de kushari. A conta, por favor.', 'Quero um prato de kushari, gosto de kushari. A conta, por favor.'),
+        de: 'عايز طبق كشري، بحب الكشري. الحساب لو سمحتي.',
+        pt: por('«ʿĀyiz ṭabaʾ kušari, baḥibb il-kušari. Il-ḥisāb law samaḥti.» Quero um prato de kushari, gosto de kushari. A conta, por favor.', 'Quero um prato de kushari, gosto de kushari. A conta, por favor.', 'Quero um prato de kushari, gosto de kushari. A conta, por favor.'),
         ok: true,
         producoes: [
           'هاتي لي طبق كشري سخن عشان بحبه، وبعدين أدفع الحساب',
           'ممكن طبق كشري عشان أكل قبل الدوا، والكشري جميل وبحبه',
-          'أكل طبق كشري سخن الأول، بحبه أوي، وبعدين أحاسبك على الحساب',
+          'أكل طبق كشري سخن الأول، بحبه أوي، وبعدين أحاسبك',
           'hatili tabaa koshari sukhn ashan bahibbu w baden adfa el hisab',
         ],
         set: ['dawa:hoda'],
