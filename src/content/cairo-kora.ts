@@ -48,7 +48,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز تذكرة للقطر.',
         pt: por('«ʿĀyiz tazkara lil-ʾaṭr.» Quero uma passagem para o trem.', 'Quero uma passagem para o trem.', 'Quero uma passagem para o trem.'),
         ok: false,
-        producoes: ['عايز تذكرة للقطر', 'تذكرة للقطر', 'تذكرة لو سمحت', 'ayez tazkara lel atr'],
+        producoes: ['تذكرة للقطر', 'تذكرة لو سمحت', 'ayez tazkara lel atr'],
         reply: [
           diz('omar', {
             A1: ['مش وقت قطر! دي كورة للعب في الشارع.', '«Miš waʾt ʾaṭr! Di kōra lil-liʿb fi š-šāriʿ.» Não é hora de trem! Isso é uma bola para jogar na rua.'],
@@ -94,7 +94,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Laʾēt il-kōra ʿand il-maḥaṭṭa?» Você achou a bola perto da estação?', 'Você achou a bola perto da estação?', 'Você achou a bola perto da estação?'),
         ok: true,
         info: true,
-        producoes: ['لقيت الكورة عند المحطة', 'الكورة من عند المحطة', 'جبت الكورة من المحطة', 'la2et el kora and el mahatta'],
+        producoes: ['الكورة من عند المحطة', 'جبت الكورة من المحطة', 'la2et el kora and el mahatta'],
         reply: [diz('omar', {
           A1: ['أيوه! الولاد سابوها معايا جنب محطة مصر.', '«Aywa! Il-wilād sabūha maʿāya gamb maḥaṭṭit maṣr.» Sim! Os meninos deixaram-na comigo perto da estação Masr.'],
           A2: ['أيوه يا باشا! الولاد كانوا بيجروا جنب محطة مصر وسابوها معايا أمانة.', 'Sim, chefe! Os meninos estavam correndo perto da estação Masr e deixaram-na comigo para eu guardar.'],
@@ -130,7 +130,7 @@ function cenas(n: Level): Dialog {
         de: 'بكام الكورة؟',
         pt: por('«Bikām il-kōra?» Quanto custa a bola?', 'Quanto custa a bola?', 'Quanto custa a bola?'),
         ok: false,
-        producoes: ['بكام الكورة', 'الكورة بكام', 'سعر الكورة كام', 'bekam el kora'],
+        producoes: ['الكورة بكام', 'سعر الكورة كام', 'bekam el kora'],
         reply: [
           diz('zeinab', {
             A1: ['مش للبيع يا حبيبي! دي كورة الولاد. اسألني!', '«Miš lil-bēʿ ya ḥabībi! Di kōrit il-wilād. Isʾalni!» Não está à venda, meu querido! É a bola dos meninos. Pergunte-me!'],
@@ -176,7 +176,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Il-wilād biyilʿabu ʿand is-sabīl?» Os meninos jogam perto do sabil?', 'Os meninos jogam perto do sabil?', 'Os meninos jogam perto do sabil?'),
         ok: true,
         info: true,
-        producoes: ['الولاد بيلعبوا عند السبيل', 'بيلعبوا عند السبيل', 'الولاد هنا عند السبيل', 'el welad beyelabo and el sabil'],
+        producoes: ['بيلعبوا عند السبيل', 'الولاد هنا عند السبيل', 'el welad beyelabo and el sabil'],
         reply: [diz('zeinab', {
           A1: ['أيوه! الصبح بدري عند السبيل، وبعدين كشري!', '«Aywa! Iṣ-ṣubḥ badri ʿand is-sabīl, w-baʿdēn kušari!» Sim! De manhã cedo perto do sabil, e depois kushari!'],
           A2: ['أيوه يا حبيبي! بيلعبوا الصبح بدري قبل الزحمة عند السبيل، وبعدين يجروا على الكشري.', 'Sim, meu querido! Eles jogam de manhã cedo antes do movimento perto do sabil, e depois correm para o kushari.'],
@@ -212,7 +212,7 @@ function cenas(n: Level): Dialog {
         de: 'آسف، عايز شاي من هنا.',
         pt: por('«Āsif, ʿāyiz šāy min hina.» Desculpe, quero chá daqui.', 'Desculpe, quero chá daqui.', 'Desculpe, quero chá daqui.'),
         ok: false,
-        producoes: ['آسف عايز شاي من هنا', 'عايز شاي من هنا', 'عايز شاي هنا', 'asef ayez shay men hena'],
+        producoes: ['عايز شاي من هنا', 'عايز شاي هنا', 'asef ayez shay men hena'],
         reply: [
           diz('hoda', {
             A1: ['لأ يا حبيبي! مابحبش الشاي. الشاي عند عم سيد!', '«Laʾ ya ḥabībi! Mabaḥibbiš iš-šāy. Iš-šāy ʿand ʿAmm Sayyid!» Não, meu querido! Não gosto de chá. O chá é com o ʿAmm Sayyid!'],
@@ -258,7 +258,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Āsif, il-wilād ḥayīgu imta?» Desculpe, quando vêm os meninos?', 'Desculpe, quando vêm os meninos?', 'Desculpe, quando vêm os meninos?'),
         ok: true,
         info: true,
-        producoes: ['آسف الولاد حيجوا إمتى', 'الولاد حيجوا إمتى', 'حيجوا إمتى', 'asef el welad hayigu emta'],
+        producoes: ['الولاد حيجوا إمتى', 'حيجوا إمتى', 'asef el welad hayigu emta'],
         reply: [diz('hoda', {
           A1: ['حالا يا حبيبي! دايما بيجوا بعد اللعب.', '«Ḥālan ya ḥabībi! Dayman biyīgu baʿd il-liʿb.» Já já, meu querido! Eles sempre vêm depois do jogo.'],
           A2: ['حالا يا حبيبي! دايما بيجوا هنا ياكلوا كشري بعد اللعب على طول.', 'Já já, meu querido! Eles sempre vêm aqui comer kushari logo depois do jogo.'],

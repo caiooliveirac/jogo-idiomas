@@ -49,7 +49,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز دوا من البنك.',
         pt: por('«ʿĀyiz dawa min il-bank.» Quero remédio do banco.', 'Quero remédio do banco.', 'Quero remédio do banco.'),
         ok: false,
-        producoes: ['عايز دوا من البنك', 'دوا من البنك', 'في البنك دوا', 'ayez dawa men el bank'],
+        producoes: ['دوا من البنك', 'في البنك دوا', 'ayez dawa men el bank'],
         reply: [
           diz('zeinab', {
             A1: ['لأ يا حبيبي! الدوا من الصيدلية بالروشتة، مش البنك.', '«Laʾ ya ḥabībi! Id-dawa min iṣ-ṣaydaliyya bir-rōšitta, miš il-bank.» Não, meu querido! O remédio é da farmácia com receita, não do banco.'],
@@ -95,7 +95,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Fī ṣaydaliyya hina lid-dawa?» Tem uma farmácia aqui para o remédio?', 'Tem uma farmácia aqui para o remédio?', 'Tem uma farmácia aqui para o remédio?'),
         ok: true,
         info: true,
-        producoes: ['فيه صيدلية هنا للدوا', 'فيه صيدلية هنا', 'صيدلية الدكتور طارق فين', 'fi saydaliyya hena lel dawa'],
+        producoes: ['فيه صيدلية هنا', 'صيدلية الدكتور طارق فين', 'fi saydaliyya hena lel dawa'],
         reply: [diz('zeinab', {
           A1: ['أيوه! صيدلية الدكتور طارق ورا، قبل السبيل.', '«Aywa! Ṣaydaliyyit id-doktōr Ṭāriʾ wara, ʾabl is-sabīl.» Sim! A farmácia do Dr. Tarek fica ali atrás, antes do sabil.'],
           A2: ['أيوه يا حبيبي! صيدلية الدكتور طارق ورا على الرصيف الشرقي، قبل السبيل.', 'Sim, meu querido! A farmácia do Dr. Tarek fica ali atrás na calçada leste, antes do sabil.'],
@@ -131,7 +131,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز طبق كشري بس.',
         pt: por('«ʿĀyiz ṭabaʾ kušari bass.» Quero só um prato de kushari.', 'Quero só um prato de kushari.', 'Quero só um prato de kushari.'),
         ok: false,
-        producoes: ['عايز طبق كشري بس', 'طبق كشري بس', 'عايز كشري بس', 'ayez taba koshari bass'],
+        producoes: ['طبق كشري بس', 'عايز كشري بس', 'ayez taba koshari bass'],
         reply: [
           diz('hoda', {
             A1: ['الكشري بعدين يا حبيبي! الأول روشتة ست زينب.', '«Il-kušari baʿdēn ya ḥabībi! Il-ʾawwil rōšittit sitt Zēnab.» O kushari fica para depois, meu querido! Primeiro a receita da Sitt Zeinab.'],
@@ -177,7 +177,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Sitt Zēnab bitḥibb il-kušari?» A Sitt Zeinab gosta de kushari?', 'A Sitt Zeinab gosta de kushari?', 'A Sitt Zeinab gosta de kushari?'),
         ok: true,
         info: true,
-        producoes: ['ست زينب بتحب الكشري', 'زينب بتحب الكشري', 'هي زينب بتحب الكشري', 'sitt zeinab bethibb el koshari'],
+        producoes: ['زينب بتحب الكشري', 'هي زينب بتحب الكشري', 'sitt zeinab bethibb el koshari'],
         reply: [diz('hoda', {
           A1: ['أيوه! وهي وأميرة صحاب من زمان.', '«Aywa! W-hiyya w-Amīra ṣuḥāb min zamān.» Sim! E ela e a Amira são amigas há muito tempo.'],
           A2: ['أيوه يا حبيبي! بتعدي عليا كتير، وهي وأميرة صحاب من زمان أوي.', 'Sim, meu querido! Ela passa muito por aqui, e ela e a Amira são amigas há muito tempo.'],
@@ -213,7 +213,7 @@ function cenas(n: Level): Dialog {
         de: 'عايز قهوة، مفيش روشتة.',
         pt: por('«ʿĀyiz ʾahwa, mafīš rōšitta.» Quero café, não tem receita.', 'Quero café, não tem receita.', 'Quero café, não tem receita.'),
         ok: false,
-        producoes: ['عايز قهوة مفيش روشتة', 'عايز قهوة', 'مفيش روشتة', 'ayez ahwa mafish roshitta'],
+        producoes: ['عايز قهوة', 'مفيش روشتة', 'ayez ahwa mafish roshitta'],
         reply: [
           diz('amira', {
             A1: ['لأ يا حبيبي! القهوة عند عم سيد. والروشتة مهمة!', '«Laʾ ya ḥabībi! Il-ʾahwa ʿand ʿAmm Sayyid. Wir-rōšitta muhimma!» Não, meu querido! O café é com o ʿAmm Sayyid. E a receita é importante!'],
@@ -259,7 +259,7 @@ function cenas(n: Level): Dialog {
         pt: por('«Sitt Zēnab ṣaḥbitik min zamān?» A Sitt Zeinab é sua amiga há muito tempo?', 'A Sitt Zeinab é sua amiga há muito tempo?', 'A Sitt Zeinab é sua amiga há muito tempo?'),
         ok: true,
         info: true,
-        producoes: ['ست زينب صاحبتك من زمان', 'زينب صاحبتك من زمان', 'هي زينب صاحبتك', 'sitt zeinab sahbetek men zaman'],
+        producoes: ['زينب صاحبتك من زمان', 'هي زينب صاحبتك', 'sitt zeinab sahbetek men zaman'],
         reply: [diz('amira', {
           A1: ['أيوه! صاحبتي من زمان. دايما بنساعد بعض.', '«Aywa! Ṣaḥbiti min zamān. Dayman binsāʿid baʿḍ.» Sim! Minha amiga há muito tempo. Sempre nos ajudamos.'],
           A2: ['أيوه يا حبيبي! صاحبتي من زمان أوي، ودايما بنساعد بعض في الشارع.', 'Sim, meu querido! Minha amiga há muito tempo mesmo, e sempre nos ajudamos na rua.'],
