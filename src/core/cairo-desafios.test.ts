@@ -1,7 +1,7 @@
-// Issue #986 (0 → 2 de 8): desafios pedagógicos com situação em Cairo · Shari' al-Muizz.
+// Issues #986 (0 → 2) e #1038 (2 → 4 de 8): desafios pedagógicos com situação em Cairo · Shari' al-Muizz.
 // Valida contrato versionado (`CHALLENGE_SCHEMA`), honestidade de modalidade (sem escuta sem .mp3 do Cairo),
-// ancoragem real nos fios `fanus` e `dikka` em A1/A2/B1, currículo `arz`, `vocabAlvo` no lexicon, storylets
-// correspondentes, `QUESTS` global, previsão (`forecast`), `npcProgress`, `activeChallenge`, produção própria
+// ancoragem real nos fios `fanus`, `dikka`, `roshitta` e `kora` em A1/A2/B1, currículo `arz`, `vocabAlvo` no lexicon,
+// storylets correspondentes, `QUESTS` global, previsão (`forecast`), `npcProgress`, `activeChallenge`, produção própria
 // (`sayFree` / `choose`) e preservação dos capítulos existentes dos moradores.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -23,15 +23,15 @@ import { validateStoryletWorld } from './validar-storylets.ts'
 
 const mp3 = (): string[] => readdirSync(join(process.cwd(), 'public/voz')).filter(f => f.endsWith('.mp3'))
 
-describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 2)", () => {
-  it('expõe exatamente 2 desafios e bate a meta desafios === 2 em medir()', () => {
-    expect(DESAFIOS_CAIRO).toHaveLength(2)
-    expect(QUESTS_CAIRO).toHaveLength(2)
-    expect(cairo.challenges).toHaveLength(2)
-    expect(cairo.challenges?.map(c => c.id)).toEqual(['cairo-fanus', 'cairo-dikka'])
-    expect(cairo.storylets).toHaveLength(2)
-    expect(cairo.storylets?.map(s => s.id)).toEqual(['amira-fanus', 'hoda-dikka'])
-    expect(medir(cairoMapa, cairo).desafios).toBe(2)
+describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (2 → 4)", () => {
+  it('expõe exatamente 4 desafios e bate a meta desafios === 4 em medir()', () => {
+    expect(DESAFIOS_CAIRO).toHaveLength(4)
+    expect(QUESTS_CAIRO).toHaveLength(4)
+    expect(cairo.challenges).toHaveLength(4)
+    expect(cairo.challenges?.map(c => c.id)).toEqual(['cairo-fanus', 'cairo-dikka', 'cairo-roshitta', 'cairo-kora'])
+    expect(cairo.storylets).toHaveLength(4)
+    expect(cairo.storylets?.map(s => s.id)).toEqual(['amira-fanus', 'hoda-dikka', 'zeinab-roshitta', 'omar-kora'])
+    expect(medir(cairoMapa, cairo).desafios).toBe(4)
   })
 
   it('valida schema versionado, lang arz, porNivel distinto em A1/A2/B1 e zero bloqueio por nível', () => {
@@ -46,6 +46,18 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
       modalidade: 'leitura-identificar',
       skill: 'leitura',
       evidencia: { exigeProducao: false },
+    })
+    expect(DESAFIOS_CAIRO[2]).toMatchObject({
+      id: 'cairo-roshitta',
+      modalidade: 'leitura-identificar',
+      skill: 'leitura',
+      evidencia: { exigeProducao: false },
+    })
+    expect(DESAFIOS_CAIRO[3]).toMatchObject({
+      id: 'cairo-kora',
+      modalidade: 'fala-livre',
+      skill: 'fala',
+      evidencia: { exigeProducao: true },
     })
 
     for (const d of DESAFIOS_CAIRO) {
@@ -93,13 +105,13 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
       expect(d.skillsSecundarias ?? [], d.id).not.toContain('escuta')
       expect(d.oportunidades?.escuta ?? 0, d.id).toBe(0)
     }
-    expect(cairo.storylets).toHaveLength(2)
+    expect(cairo.storylets).toHaveLength(4)
     for (const st of cairo.storylets ?? []) {
       expect(st.skills ?? [], st.id).not.toContain('escuta')
     }
   })
 
-  it('ancoragem real: os 6 nós existem em A1/A2/B1 com currículo arz válido, vocabAlvo no lexicon e storylets casam challengeId/npcId', () => {
+  it('ancoragem real: os 12 nós existem em A1/A2/B1 com currículo arz válido, vocabAlvo no lexicon e storylets casam challengeId/npcId', () => {
     const curriculoArzIds = new Set(CURRICULOS.arz.itens.map(i => i.id))
     const lexiconForms = new Set(cairo.lexicon.map(w => w.de))
 
@@ -137,15 +149,18 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
   })
 
   it('caminho real no motor: capítulos preservados, activeChallenge, npcProgress, produção própria (sayFree) e conclusão', () => {
-    // 1. Início da cidade preserva capítulos base (`amira_oda`, `hoda_kushari`, `omar_taksi`) sem atropelo dos storylets.
+    // 1. Início da cidade preserva capítulos base (`amira_oda`, `hoda_kushari`, `zeinab_sabil`, `omar_taksi`) sem atropelo dos storylets.
     const g0 = newGame(cairo, cairoMapa, 'A1', { now: 1000 }, rpg)
     expect(resolveNpcNode(g0.state, cairo, 'amira')).toBe('amira_oda')
     expect(resolveNpcNode(g0.state, cairo, 'hoda')).toBe('hoda_kushari')
+    expect(resolveNpcNode(g0.state, cairo, 'zeinab')).toBe('zeinab_sabil')
     expect(resolveNpcNode(g0.state, cairo, 'omar')).toBe('omar_taksi')
     expect(resolveNpcStorylet(g0.state, cairo, 'amira')).toBeNull()
     expect(resolveNpcStorylet(g0.state, cairo, 'hoda')).toBeNull()
+    expect(resolveNpcStorylet(g0.state, cairo, 'zeinab')).toBeNull()
+    expect(resolveNpcStorylet(g0.state, cairo, 'omar')).toBeNull()
 
-    // 1b. Capítulos prioritários já declarados em `amira` e `hoda` não são atropelados quando seus gatilhos estão ativos.
+    // 1b. Capítulos prioritários já declarados em `amira`, `hoda`, `zeinab` e `omar` não são atropelados quando seus gatilhos estão ativos.
     const gPrio = newGame(cairo, cairoMapa, 'A1', { now: 1200 }, rpg)
     gPrio.state.flags.push('amira:oda', 'dikka:omar', 'hoda:kushari', 'fanus:amira')
     expect(resolveNpcNode(gPrio.state, cairo, 'amira')).toBe('amira_dikka')
@@ -159,15 +174,31 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
     gPrioRoshittaAmira.state.flags.push('amira:oda', 'roshitta:hoda')
     expect(resolveNpcNode(gPrioRoshittaAmira.state, cairo, 'amira')).toBe('amira_roshitta')
 
-    // 2. Depois das flags de abertura (`amira:oda`, `hoda:kushari`), Amira e Hoda abrem os nós dos fios
-    // e ativam os storylets correspondentes em `npcProgress`.
-    g0.state.flags.push('amira:oda', 'hoda:kushari')
+    const gPrioZeinabKora = newGame(cairo, cairoMapa, 'A1', { now: 1270 }, rpg)
+    gPrioZeinabKora.state.flags.push('zeinab:sabil', 'kora:omar')
+    expect(resolveNpcNode(gPrioZeinabKora.state, cairo, 'zeinab')).toBe('zeinab_kora')
+
+    const gPrioOmarFanus = newGame(cairo, cairoMapa, 'A1', { now: 1280 }, rpg)
+    gPrioOmarFanus.state.flags.push('omar:taksi', 'fanus:hoda')
+    expect(resolveNpcNode(gPrioOmarFanus.state, cairo, 'omar')).toBe('omar_fanus')
+
+    const gPrioOmarDikka = newGame(cairo, cairoMapa, 'A1', { now: 1290 }, rpg)
+    gPrioOmarDikka.state.flags.push('omar:taksi', 'dikka:hoda')
+    expect(resolveNpcNode(gPrioOmarDikka.state, cairo, 'omar')).toBe('omar_dikka')
+
+    // 2. Depois das flags de abertura (`amira:oda`, `hoda:kushari`, `zeinab:sabil`, `omar:taksi`), os 4 moradores
+    // abrem os nós dos fios e ativam os storylets correspondentes em `npcProgress`.
+    g0.state.flags.push('amira:oda', 'hoda:kushari', 'zeinab:sabil', 'omar:taksi')
     expect(resolveNpcNode(g0.state, cairo, 'amira')).toBe('amira_fanus')
     expect(resolveNpcNode(g0.state, cairo, 'hoda')).toBe('hoda_dikka')
+    expect(resolveNpcNode(g0.state, cairo, 'zeinab')).toBe('zeinab_roshitta')
+    expect(resolveNpcNode(g0.state, cairo, 'omar')).toBe('omar_kora')
     expect(npcProgress(g0.state, cairo, 'amira').activeStorylet?.id).toBe('amira-fanus')
     expect(npcProgress(g0.state, cairo, 'hoda').activeStorylet?.id).toBe('hoda-dikka')
+    expect(npcProgress(g0.state, cairo, 'zeinab').activeStorylet?.id).toBe('zeinab-roshitta')
+    expect(npcProgress(g0.state, cairo, 'omar').activeStorylet?.id).toBe('omar-kora')
 
-    // 3. Abrir cada um dos 6 nós dos 2 desafios associa o `activeChallenge` correspondente em A1/A2/B1
+    // 3. Abrir cada um dos 12 nós dos 4 desafios associa o `activeChallenge` correspondente em A1/A2/B1
     // e aceita produção própria (`sayFree`) distinta do `de` visível registrando evidência em `arz`.
     const cenarios: Array<{
       challengeId: string
@@ -198,6 +229,28 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
           B1: 'هي فوق الدكة جنب الكشري',
         },
       },
+      {
+        challengeId: 'cairo-roshitta',
+        npc: 'zeinab',
+        node: 'zeinab_roshitta',
+        fimFlag: 'roshitta:zeinab',
+        producao: {
+          A1: 'معلش، حروح لهدى أجيب الروشتة',
+          A2: 'ماتقلقيش، حرجعلك بالروشتة من عند هدى',
+          B1: 'حروح عند هدى أدور على الروشتة',
+        },
+      },
+      {
+        challengeId: 'cairo-kora',
+        npc: 'omar',
+        node: 'omar_kora',
+        fimFlag: 'kora:omar',
+        producao: {
+          A1: 'عامل إيه؟ ولاد الحارة حيلعبوا بالكورة هنا؟',
+          A2: 'أخبارك إيه؟ الكورة بتاعة العيال في الحارة؟',
+          B1: 'إزيك، هما حيلعبوا كورة فين النهارده؟',
+        },
+      },
     ]
 
     for (const lv of LEVELS) {
@@ -226,9 +279,9 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
       }
     }
 
-    // 4. Concluir todos os 6 nós via `choose` fecha os 2 fios e encerra os 2 storylets em `npcProgress`.
+    // 4. Concluir todos os 12 nós via `choose` fecha os 4 fios e encerra os 4 storylets em `npcProgress`.
     const gFim = newGame(cairo, cairoMapa, 'A2', { now: 3000 }, rpg)
-    gFim.state.flags.push('amira:oda', 'hoda:kushari')
+    gFim.state.flags.push('amira:oda', 'hoda:kushari', 'zeinab:sabil', 'omar:taksi')
     for (const [node, npc, expectedId] of [
       ['amira_fanus', 'amira', 'cairo-fanus'],
       ['hoda_fanus', 'hoda', 'cairo-fanus'],
@@ -236,6 +289,12 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
       ['hoda_dikka', 'hoda', 'cairo-dikka'],
       ['omar_dikka', 'omar', 'cairo-dikka'],
       ['amira_dikka', 'amira', 'cairo-dikka'],
+      ['zeinab_roshitta', 'zeinab', 'cairo-roshitta'],
+      ['hoda_roshitta', 'hoda', 'cairo-roshitta'],
+      ['amira_roshitta', 'amira', 'cairo-roshitta'],
+      ['omar_kora', 'omar', 'cairo-kora'],
+      ['zeinab_kora', 'zeinab', 'cairo-kora'],
+      ['hoda_kora', 'hoda', 'cairo-kora'],
     ] as const) {
       openDialogNode(gFim, node, npc)
       expect(activeChallenge(gFim)?.id, node).toBe(expectedId)
@@ -247,9 +306,11 @@ describe("Cairo · Shari' al-Muizz: desafios pedagógicos com situação (0 → 
       expect.arrayContaining([
         'fanus:amira', 'fanus:hoda', 'fanus:omar',
         'dikka:hoda', 'dikka:omar', 'dikka:amira',
+        'roshitta:zeinab', 'roshitta:hoda', 'roshitta:amira',
+        'kora:omar', 'kora:zeinab', 'kora:hoda',
       ]),
     )
-    for (const npc of ['amira', 'hoda'] as const) {
+    for (const npc of ['amira', 'hoda', 'zeinab', 'omar'] as const) {
       expect(npcProgress(gFim.state, cairo, npc).done, npc).toBe(true)
       expect(npcProgress(gFim.state, cairo, npc).activeStorylet, npc).toBeNull()
     }
