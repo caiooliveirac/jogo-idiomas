@@ -16,6 +16,7 @@ import { newGame, capituloAtual } from '../game.ts'
 import { medir } from '../metas.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
 import { contemPalavras, fracaoNativa, normalizarLatino, parecePortuguesBr } from './escrita.ts'
+import { fichasDaCidade } from './ficha-derivada.ts'
 import { moradorParaConversaLivre, substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, aplicarMemoria, boatosDentroDoMundo, dispensarPorNivel, memoriaVazia, unidadeAtual, unidadeConcluida } from './motor.ts'
@@ -34,36 +35,67 @@ const local = (npc: string, entrada: string, turno = 0) => respostaLocal({ ficha
 
 const COM_CAPITULOS = ['roux', 'lucie', 'bastien'] as const
 const SEM_CAPITULOS = ['odile', 'colette', 'etienne'] as const
+const ORIGINAIS_3 = COM_CAPITULOS
+const ORIGINAIS_6 = ['bastien', 'colette', 'etienne', 'lucie', 'odile', 'roux'] as const
+const NOVOS_6 = ['camille', 'henri', 'joris', 'marguerite', 'mathis', 'theo'] as const
+const TRATA_VOUS = ['roux', 'lucie', 'bastien', 'odile', 'colette', 'mathis', 'camille'] as const
+const TRATA_TU = ['etienne', 'henri', 'joris', 'marguerite', 'theo'] as const
 
 describe('Strasbourg: fichas canônicas', () => {
-  it('exatamente 6 moradores que já existem na cidade, com corpo, sem `if`, e cadências 2/2/2', () => {
-    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'colette', 'etienne', 'lucie', 'odile', 'roux'])
+  it('todos os 12 moradores da cidade são autorais (0 derivados), preservando os 6 anteriores e cadências 2/2/2 neles', () => {
+    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual([...ORIGINAIS_6, ...NOVOS_6].sort())
     const npcs = world.cities.strasbourg!.content.npcs
     for (const id of Object.keys(F)) {
       const n = npcs.find(x => x.id === id)
-      expect(n?.modelo, id).toBeTruthy()
-      expect(n?.if, id).toBeUndefined()
+      expect(n, id).toBeDefined()
       expect(F[id]).toMatchObject({ id, cidade: 'strasbourg', lang: 'fr' })
+      expect(F[id].derivada, id).toBeUndefined()
     }
-    for (const id of COM_CAPITULOS) expect(npcs.find(x => x.id === id)?.capitulos?.length, id).toBeGreaterThan(0)
+    // Os 6 anteriores têm modelo, sem `if`, e cadências exatas 2/2/2 (sendo 1/1/1 nos 3 originais com capítulos).
+    const cad6: Record<string, number> = {}
+    for (const id of ORIGINAIS_6) {
+      const n = npcs.find(x => x.id === id)!
+      expect(n.modelo, id).toBeTruthy()
+      expect(n.if, id).toBeUndefined()
+      cad6[F[id].cadencia] = (cad6[F[id].cadencia] ?? 0) + 1
+    }
+    expect(cad6).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
+    expect([F.roux.cadencia, F.lucie.cadencia, F.bastien.cadencia, F.odile.cadencia, F.colette.cadencia, F.etienne.cadencia])
+      .toEqual(['contador', 'perguntador', 'lacônico', 'lacônico', 'perguntador', 'contador'])
+    for (const id of ORIGINAIS_3) expect(npcs.find(x => x.id === id)?.capitulos?.length, id).toBeGreaterThan(0)
     for (const id of SEM_CAPITULOS) {
       const n = npcs.find(x => x.id === id)
       expect(n?.opcional, id).toBe(true)
       expect(n?.capitulos, id).toBeUndefined()
     }
-    const cad: Record<string, number> = {}
-    for (const f of Object.values(F)) cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
-    expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
-    expect([F.roux.cadencia, F.lucie.cadencia, F.bastien.cadencia, F.odile.cadencia, F.colette.cadencia, F.etienne.cadencia])
-      .toEqual(['contador', 'perguntador', 'lacônico', 'lacônico', 'perguntador', 'contador'])
+    // Os 6 novos respeitam metadados reais: henri/joris têm `if`; camille/theo não têm modelo; nenhum tem `oferece`.
+    for (const id of NOVOS_6) {
+      const n = npcs.find(x => x.id === id)!
+      if (id === 'camille' || id === 'theo') expect(n.modelo, id).toBeUndefined()
+      else expect(n.modelo, id).toBeTruthy()
+      if (id === 'henri' || id === 'joris') expect(n.if, id).toBeTruthy()
+      else expect(n.if, id).toBeUndefined()
+      expect(F[id].oferece, id).toBeUndefined()
+    }
+    // Zero derivados restam em Strasbourg e jeitoDeEnsinar é único em todas as 12 fichas.
+    const todas = fichasDaCidade(strasbourg, FICHAS_STRASBOURG)
+    expect(Object.keys(todas)).toHaveLength(12)
+    expect(Object.values(todas).filter(f => f.derivada)).toEqual([])
+    const estilos = Object.values(F).map(f => f.jeitoDeEnsinar?.trim() ?? '')
+    for (const f of Object.values(F)) expect(f.jeitoDeEnsinar?.trim().length ?? 0, f.id).toBeGreaterThan(40)
+    expect(new Set(estilos).size).toBe(12)
     expect(PERCURSOS.fr).toBe(PERCURSO_FR)
   })
-  it('tratamento: Roux/Lucie/Bastien/Odile/Colette de vous (zero tu no local); Étienne de tu sempre (inclusive nas 7 listas locais)', () => {
-    for (const id of ['roux', 'lucie', 'bastien', 'odile', 'colette'] as const) {
-      const f = F[id]
-      expect(f.jeitoDeFalar, f.id).toMatch(/\bvous\b/)
-      const falas = Object.values(f.local).flat().map(x => x.orig).join(' ')
-      expect(falas, f.id).not.toMatch(/(?<!\p{L})(tu|toi|te|tes|ton|ta)(?!\p{L})/iu)
+  it('tratamento: vous para 7 moradores (nenhuma fala local usa tu) e tu para os 5 informais (nenhuma fala local usa vous)', () => {
+    for (const id of TRATA_VOUS) {
+      expect(F[id].jeitoDeFalar, id).toMatch(/\bvous\b/)
+      const falas = Object.values(F[id].local).flat().map(x => x.orig).join(' ')
+      expect(falas, id).not.toMatch(/(?<!\p{L})(tu|toi|te|tes|ton|ta)(?!\p{L})/iu)
+    }
+    for (const id of TRATA_TU) {
+      expect(F[id].jeitoDeFalar, id).toMatch(/\btu\b/)
+      const falas = Object.values(F[id].local).flat().map(x => x.orig).join(' ')
+      expect(falas, id).not.toMatch(/(?<!\p{L})(vous|votre|vos)(?!\p{L})/iu)
     }
     expect(F.lucie.jeitoDeFalar).toMatch(/tu/)
     for (const id of ['roux', 'bastien', 'odile', 'colette'] as const) expect(F[id].jeitoDeFalar, id).toMatch(/vous sempre/)
@@ -142,7 +174,7 @@ describe('Strasbourg: fichas canônicas', () => {
     expect(fatosRoux).toMatch(/ouvert de 6 h à 19 h/)
     expect(fatosRoux).not.toMatch(/7 h à 19 h/)
   })
-  it('dois triângulos simétricos de encontros (originais intactos sem encontro com os novos), coerentes com a rotina', () => {
+  it('encontros simétricos e coerentes com a rotina, preservando os dois triângulos dos 6 anteriores intactos', () => {
     for (const f of Object.values(F)) for (const e of f.encontros) {
       expect(F[e.com], `${f.id} → ${e.com}`).toBeDefined()
       expect(F[e.com].encontros, `${e.com} ↔ ${f.id}`).toContainEqual({ com: f.id, hora: e.hora })
@@ -153,9 +185,10 @@ describe('Strasbourg: fichas canônicas', () => {
     expect(F.odile.encontros).toEqual([{ com: 'colette', hora: 9 }, { com: 'etienne', hora: 18 }])
     expect(F.colette.encontros).toEqual([{ com: 'odile', hora: 9 }, { com: 'etienne', hora: 14 }])
     expect(F.etienne.encontros).toEqual([{ com: 'colette', hora: 14 }, { com: 'odile', hora: 18 }])
-    const pares = new Set(Object.values(F).flatMap(f => f.encontros.map(e => [f.id, e.com].sort().join('-'))))
-    expect([...pares].sort()).toEqual(['bastien-lucie', 'bastien-roux', 'colette-etienne', 'colette-odile', 'etienne-odile', 'lucie-roux'])
-    // rotina dos 3 novos menciona os pares dos encontros
+    for (const id of NOVOS_6) expect(F[id].encontros.every(e => (NOVOS_6 as readonly string[]).includes(e.com)), id).toBe(true)
+    const pares6 = new Set(ORIGINAIS_6.flatMap(id => F[id].encontros.map(e => [id, e.com].sort().join('-'))))
+    expect([...pares6].sort()).toEqual(['bastien-lucie', 'bastien-roux', 'colette-etienne', 'colette-odile', 'etienne-odile', 'lucie-roux'])
+    // rotina dos 3 anteriores de #799 menciona os pares dos encontros
     expect(Object.values(F.odile.rotina).join(' ')).toMatch(/Colette[\s\S]*Étienne|Étienne[\s\S]*Colette/)
     expect(Object.values(F.colette.rotina).join(' ')).toMatch(/Odile[\s\S]*Étienne|Étienne[\s\S]*Odile/)
     expect(Object.values(F.etienne.rotina).join(' ')).toMatch(/Colette[\s\S]*Odile|Odile[\s\S]*Colette/)
@@ -204,8 +237,8 @@ describe('Strasbourg: fichas canônicas', () => {
   it('o arquivo de fichas é só dado (pureza de src/content)', () => {
     expect(validateContentPurity('conversa/strasbourg.ts', readFileSync(join(process.cwd(), 'src/content/conversa/strasbourg.ts'), 'utf8'))).toEqual([])
   })
-  it('medir: o eixo conversa de Strasbourg bate exatamente 6', () => {
-    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(6)
+  it('medir: o eixo conversa de Strasbourg bate exatamente 12', () => {
+    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(12)
   })
 })
 
@@ -542,8 +575,13 @@ describe('Strasbourg: gatilho não engole a história', () => {
   const noite = () => newGame(strasbourg, strasbourgMapa, 'A1', { now: 1000, relogio: Date.UTC(2026, 11, 7, 22) }, rpg)
   const temFicha = (id: string) => Boolean(F[id])
   const done: Record<string, string> = { roux: 'roux', lucie: 'lucie:c1', bastien: 'bastien:c1' }
-  it('os 3 com capítulos têm substituiCena false; os 3 de nó único (odile, colette, etienne) têm substituiCena true', () => {
+  it('moradores com capítulos têm substituiCena false; moradores de nó único têm true', () => {
     const g = dia()
+    for (const id of Object.keys(F)) {
+      const n = strasbourg.npcs.find(x => x.id === id)!
+      const temCaps = Boolean(n.capitulos?.length)
+      expect(substituiCena(g, id), id).toBe(!temCaps)
+    }
     for (const id of COM_CAPITULOS) expect(substituiCena(g, id), id).toBe(false)
     for (const id of SEM_CAPITULOS) expect(substituiCena(g, id), id).toBe(true)
   })

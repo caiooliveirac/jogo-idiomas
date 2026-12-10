@@ -33,14 +33,15 @@ const semHamza = (t: string) => t.replace(/[أإآ]/gu, 'ا')
 const taH = (t: string) => t.replace(/ة/gu, 'ه')
 
 describe('#552 eixo 1 · escopo: o que existia ficou intacto', () => {
-  it('fichas dos 4 anteriores e unidades arz-a1-01..07 com o mesmo conteúdo de antes da #544 (exceto arz.lex.شاي em AM_SAYYID.oferece, #790)', () => {
-    const sayyidAntes = { ...AM_SAYYID, oferece: AM_SAYYID.oferece?.map(o => ({ ...o, exige: o.exige.filter(x => x !== 'arz.lex.شاي') })) }
-    const h = createHash('sha256').update(JSON.stringify([sayyidAntes, SALMA, NADIA, KARIM, UNIDADES_ARZ.slice(0, 7)])).digest('hex')
-    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual depois dela (e após #790, isolando só arz.lex.شاي).
+  it('fichas dos 4 anteriores e unidades arz-a1-01..07 preservam o conteúdo de antes da #544 (isolando só jeitoDeEnsinar #868 e arz.lex.شاي #790)', () => {
+    const semJeito = ({ jeitoDeEnsinar: _j, ...resto }: typeof AM_SAYYID) => resto
+    const sayyidAntes = { ...semJeito(AM_SAYYID), oferece: AM_SAYYID.oferece?.map(o => ({ ...o, exige: o.exige.filter(x => x !== 'arz.lex.شاي') })) }
+    const h = createHash('sha256').update(JSON.stringify([sayyidAntes, semJeito(SALMA), semJeito(NADIA), semJeito(KARIM), UNIDADES_ARZ.slice(0, 7)])).digest('hex')
+    // Hash calculado sobre 3dfd70ac (antes da #544) e conferido igual após #790 e #868.
     expect(h).toBe(HASH_ANTIGOS)
     expect(UNIDADES_ARZ.map(u => u.id)).toEqual([...Array(11)].map((_, i) => `arz-a1-${String(i + 1).padStart(2, '0')}`))
   })
-  it('6 moradores anteriores na mesma ordem/posição/nó; o Dr. Tarek é o 6º; conversa = 6 e npcs ≥ 6 (#561)', () => {
+  it('6 moradores anteriores na mesma ordem/posição/nó; o Dr. Tarek é o 6º; conversa ≥ 6 e npcs ≥ 6 (#561, #868)', () => {
     // #561: Zeinab e Hoda entram em [6] e [7]; os 6 primeiros seguem idênticos (.slice(0, 6)).
     expect(cairo.npcs.map(n => n.id).slice(0, 6)).toEqual(['hasan', 'sayyid', 'salma', 'nadia', 'karim', 'tarek'])
     expect(cairo.npcs.slice(0, 6).map(n => [n.id, n.at, n.node, n.done, n.modelo])).toEqual([
@@ -52,7 +53,7 @@ describe('#552 eixo 1 · escopo: o que existia ficou intacto', () => {
       ['tarek', { x: 3.2, z: -32 }, 'tarek_saydaliyya', 'tarek:saydaliyya', 'base_old'],
     ])
     const m = medir(cairoMapa, cairo, Object.keys(F).length)
-    expect(m.conversa).toBe(6)
+    expect(m.conversa).toBeGreaterThanOrEqual(6)
     expect(m.npcs).toBeGreaterThanOrEqual(6)
   })
 })
@@ -299,7 +300,7 @@ describe('#552 eixo 5 · modo local, prompt, gatilho, memória e boatos', () => 
       expect(lembrancasPertinentes(ls, e, '', 10, 1, 'arz')[0].id, e).toBe(id)
     }
     const g = newGame(cairo, cairoMapa, 'A1', {}, rpg)
-    for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(true)
+    for (const id of ['sayyid', 'salma', 'nadia', 'karim', 'hasan', 'tarek']) expect(substituiCena(g, id), id).toBe(true)
   })
 })
 

@@ -1,0 +1,62 @@
+$ npx tsc --noEmit
+EXIT: 0
+
+$ npx vitest run server/dublin-api.test.ts src/core/conversa/dublin.test.ts src/core/conversa/ficha-derivada.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m server/dublin-api.test.ts[2m > [22mDublin (inglês) pela API — #920: 8 moradores promovidos, venda e vozes[2m > [22mabertura em POST /conversa/turno para os 8 promovidos retorna 200, fala em inglês válida e venda: null[32m 236[2mms[22m[39m
+ [32m✓[39m server/dublin-api.test.ts[2m > [22mDublin (inglês) pela API — #920: 8 moradores promovidos, venda e vozes[2m > [22mPádraig vende dublin-stew-veg (450 centavos) pela API; os outros 7 promovidos recusam venda mesmo com pedido explícito[32m 217[2mms[22m[39m
+ [32m✓[39m server/dublin-api.test.ts[2m > [22mDublin (inglês) pela API — #920: 8 moradores promovidos, venda e vozes[2m > [22mvozDoMorador resolve voz dedicada para os 6 originais e VOZ_PADRAO.en[genero] para os 8 promovidos[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mcobre todos os 14 moradores em FICHAS.dublin e deixa 0 moradores derivados em fichasDaCidade[32m 44[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mtodas as 14 fichas têm jeitoDeEnsinar (> 30 chars) único e coerente com o personagem[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mfichaDoMorador expõe "Jeito de ensinar:" para Ciarán, Aoife, Maeve, Rónán e todos os 14[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mCiarán alinhado 100% à cena da mala verde (dublin-arco-mala.ts) e sem "mala azul"[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mRónán tem ficha ampla sobre St Stephen’s Green, bairro georgiano, comida e estações além dos patos[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mpreços da tabela canônica (centavos) e quem não vende[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22minglês irlandês sem caricatura e sem português nas falas em inglês[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mencontros simétricos entre os 14, sem conflito de horário, e cada morador cita os parceiros nas relações[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mobjetos das 6 fichas originais têm item en.lex.* em LEX_DUBLIN, e o léxico casa as formas sem falsos positivos em pt[32m 35[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mpacote de idioma en.ts demonstra dois canais (resposta + ensino com 2–3 itens, dois jeitos e gancho)[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: 14 fichas autorais e jeito de ensinar[2m > [22mconteúdo puro (sem DOM e sem API paga)[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: currículo (ids reais)[2m > [22mtodo id citado pelas 14 fichas e por PERCURSO_EN existe no currículo de inglês[32m 3[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: currículo (ids reais)[2m > [22mcom o currículo real: os en.lex.* de Dublin estão lá, com as mesmas formas[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: currículo (ids reais)[2m > [22mpercurso A1 → A2 → B1, ordenado, cada unidade aberta por um morador de FICHAS_DUBLIN e requisitos já vistos antes[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: modo local (sem API) em inglês[2m > [22msaudação, agradecimento, não entendi e despedida funcionam para todos os 14 moradores[32m 98[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: modo local (sem API) em inglês[2m > [22mnome: "My name is Caio" e "I'm Caio"; origem e estado não são nome[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: modo local (sem API) em inglês[2m > [22mpergunta de objeto: "What is the soda bread?" ensina o objeto certo (singular e plural)[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: modo local (sem API) em inglês[2m > [22mpedido: entrega o item certo com artigo inglês e a oferta da ficha[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: modo local (sem API) em inglês[2m > [22mrecusa de venda: Ciarán, Maeve e Rónán não vendem nada, nem com pedido explícito[32m 20[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: turno completo (processarTurno) com venda e evidência en.*[2m > [22mabre com a saudação em inglês, vende o chá da Aoife por 250 e registra evidência en.lex.tea do jogador[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: turno completo (processarTurno) com venda e evidência en.*[2m > [22msem dinheiro não vende; Ciarán nunca vende, nem se o modelo tentar[32m 15[2mms[22m[39m
+ [32m✓[39m src/core/conversa/dublin.test.ts[2m > [22mDublin: turno completo (processarTurno) com venda e evidência en.*[2m > [22ma ficha da Aoife declara "Pedir uma bebida" com objetivo e expressões do currículo[32m 0[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mtodo morador com cena própria tem ficha[2m > [22mquem tem cena e não é conduzido por atividade conversa, em todas as cidades[32m 26[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mtodo morador com cena própria tem ficha[2m > [22ma ficha autoral vence: é o mesmo objeto, e nunca é marcada como derivada[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mtodo morador com cena própria tem ficha[2m > [22ma derivada é uma ficha inteira, marca cenaPrimeiro e aproveita o perfil sem engessar o morador[32m 115[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mtodo morador com cena própria tem ficha[2m > [22maproveita summary, profession, tone, place, knownTopics e voiceStyle; cadência não vira lacônica por cena curta[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mtodo morador com cena própria tem ficha[2m > [22ma primeira cena entra como fato; capítulo seguinte e fala condicionada não vazam; local NUNCA copia fala da cena[32m 30[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mtodo morador com cena própria tem ficha[2m > [22mmorador de atividade ou sem cena não ganha ficha[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mtodo morador com cena própria tem ficha[2m > [22mfunciona igualmente quando autorais cobre 100% dos moradores da cidade[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mregistro único: as fontes do morador apontam para o mesmo morador[2m > [22mtoda ficha autoral é de um morador da cidade, com o id, a cidade e o idioma dele[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mregistro único: as fontes do morador apontam para o mesmo morador[2m > [22mtodo perfil da base de conhecimento é de um morador (ou ponto) da cidade que ele declara[32m 2[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mregistro único: as fontes do morador apontam para o mesmo morador[2m > [22mo perfil só entra na ficha derivada do morador da mesma cidade (ids repetidos entre cidades não se misturam)[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22ma ficha derivada conversa pelo mesmo motor e tem fallback offline honesto[2m > [22mfreiburg: um turno com o modelo e turnos sem rede (honestos, sem repetir cena nem frase seguida)[32m 33[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22ma ficha derivada conversa pelo mesmo motor e tem fallback offline honesto[2m > [22mstrasbourg: um turno com o modelo e turnos sem rede (honestos, sem repetir cena nem frase seguida)[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22ma ficha derivada conversa pelo mesmo motor e tem fallback offline honesto[2m > [22mkyoto: um turno com o modelo e turnos sem rede (honestos, sem repetir cena nem frase seguida)[32m 29[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22ma ficha derivada conversa pelo mesmo motor e tem fallback offline honesto[2m > [22mcairo: um turno com o modelo e turnos sem rede (honestos, sem repetir cena nem frase seguida)[32m 25[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22ma ficha derivada conversa pelo mesmo motor e tem fallback offline honesto[2m > [22mxian: um turno com o modelo e turnos sem rede (honestos, sem repetir cena nem frase seguida)[32m 7[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22ma ficha derivada conversa pelo mesmo motor e tem fallback offline honesto[2m > [22mdublin: um turno com o modelo e turnos sem rede (honestos, sem repetir cena nem frase seguida)[32m 9[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mgatilho: a cena vem primeiro (`cenaPrimeiro` e derivada); a conversa livre convida[2m > [22mcom cena pendente, nada de conversa livre; cena vivida, o morador convida (ou abre, se o jogador ia até ele)[32m 5[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mgatilho: a cena vem primeiro (`cenaPrimeiro` e derivada); a conversa livre convida[2m > [22mo convite da conversa livre usa o botão das cenas: aceito, vira sinal para a interface e não abre nó[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mgatilho: a cena vem primeiro (`cenaPrimeiro` e derivada); a conversa livre convida[2m > [22mcena sem fim (a feirante): primeiro a cena; respondida hoje, a próxima visita do dia é conversa livre[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mgatilho: a cena vem primeiro (`cenaPrimeiro` e derivada); a conversa livre convida[2m > [22mconversa sem missão (base de conhecimento) de morador com cenaPrimeiro vira conversa livre, com ou sem capítulos[32m 6[2mms[22m[39m
+ [32m✓[39m src/core/conversa/ficha-derivada.test.ts[2m > [22mgatilho: a cena vem primeiro (`cenaPrimeiro` e derivada); a conversa livre convida[2m > [22mcena que termina (com `done`) nunca é substituída com cenaPrimeiro; a ficha autoral de nó único continua substituindo[32m 13[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m46 passed[39m[22m[90m (46)[39m
+[2m   Start at [22m 08:27:16
+[2m   Duration [22m 4.16s[2m (tests 44%, import 39%, transform 17%, worker 1%)[22m
+
+[2m    Isolate [22m [33m3 workers spawned[39m[2m · ~198ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~395ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

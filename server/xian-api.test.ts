@@ -115,4 +115,25 @@ describe("Xi'an (mandarim) pela API (#461, #519)", () => {
     expect(ids.every((id: string) => id.startsWith('zh.'))).toBe(true)
     expect(ids).toEqual(expect.arrayContaining(['zh.lex.大鼓', 'zh.lex.体温计']))
   })
+  it('#868: os 4 promovidos (liushifu, aqiang, fangli, sujing) respondem pela API em mandarim, ensinam objetos e nunca vendem', async () => {
+    const ap = (await subir())()
+    await ap('POST', '/conta', {})
+    for (const [npc, obj, esperado] of [
+      ['liushifu', '大雁塔是什么？', '这是大雁塔。'],
+      ['aqiang', '鼓槌是什么？', '这是鼓槌。'],
+      ['fangli', '充电线是什么？', '这是充电线。'],
+      ['sujing', '快递是什么？', '这是快递。'],
+    ] as const) {
+      const a = await ap('POST', '/conversa/turno', xa(`t-868-${npc}-0`, '', npc))
+      expect(a.status, npc).toBe(200)
+      expect(a.corpo.resultado.resposta.fala[0].orig, npc).toMatch(/[一-鿿]/u)
+      const b = await ap('POST', '/conversa/turno', xa(`t-868-${npc}-obj`, obj, npc))
+      expect(b.status, npc).toBe(200)
+      expect(b.corpo.resultado.resposta.fala[0].orig, npc).toBe(esperado)
+      expect(b.corpo.resultado.venda, npc).toBeNull()
+      const v = await ap('POST', '/conversa/turno', xa(`t-868-${npc}-nv`, '服务员，我要这个', npc))
+      expect(v.status, npc).toBe(200)
+      expect(v.corpo.resultado.venda, npc).toBeNull()
+    }
+  })
 })

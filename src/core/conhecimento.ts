@@ -106,6 +106,8 @@ export interface NpcKnowledgeProfile {
   dontKnowLine: LeveledText
   /** Profissão no universo (padeira, barqueiro…). */
   profession?: string
+  /** Estilo de voz/fala declarado no JSON de conhecimento (ex.: Dublin). */
+  voiceStyle?: string
   /** O que este morador não sabe ou não diz (limites próprios, dentro do universo): texto ou lista de recortes. */
   limits?: string | string[]
 }

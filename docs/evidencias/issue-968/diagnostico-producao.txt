@@ -1,0 +1,3 @@
+Erro no diagnóstico: Diretório de dados indisponível: /var/www/jogo/dados
+Passe --dados <caminho> ou defina CONVERSA_DADOS apontando para um diretório legível de produção.
+exit=1

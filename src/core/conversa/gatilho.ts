@@ -3,7 +3,7 @@
 // - Morador com capítulos de história (Freiburg: Frau Hug, Nico, Frau Sommer) ou atividade própria (Lena):
 //   a história/atividade vem primeiro. A conversa livre só abre quando não há capítulo pendente na rua ou quando
 //   a atividade já concluiu e não está em andamento — nunca engole a cena da missão.
-// - Morador de ficha derivada (montada pelo motor, ficha-derivada.ts): a cena roteirizada vem SEMPRE primeiro.
+// - Morador com `cenaPrimeiro` (incluindo ficha derivada, ficha-derivada.ts): a cena roteirizada vem SEMPRE primeiro.
 //   Sem cena para abrir agora, a conversa livre entra pelo contrato das cenas: convite ao chegar perto, abre
 //   direto se o jogador ia até ele, e quem só passa a caminho de outro lugar não é parado.
 import { atividadeEmAndamento, capituloAtual, encerrarConversa, has, npcPos, npcStatusAtividade, openDialogNode, TALK_RADIUS, type Game } from '../game.ts'
@@ -113,25 +113,26 @@ function respondidaHoje(g: Game, node: string): boolean {
 
 /**
  * A cena roteirizada que abriu com este morador pode virar conversa livre?
- * Ficha autoral de nó único: sim (a conversa fecha a cena, cena.ts). Ficha derivada: só a cena que nunca
- * termina (sem `done`, ex.: a feirante) e só depois de respondida hoje; no dia seguinte a cena volta primeiro.
- * Para a derivada, perguntar só na ABERTURA da cena: depois da primeira resposta ela já conta como respondida hoje.
+ * Ficha autoral de nó único (sem `cenaPrimeiro`): sim (a conversa fecha a cena, cena.ts).
+ * Ficha com `cenaPrimeiro` (autoral marcada assim ou derivada): só a cena que nunca termina (sem `done`,
+ * ex.: a feirante) e só depois de respondida hoje; no dia seguinte a cena volta primeiro.
+ * Para `cenaPrimeiro`, perguntar só na ABERTURA da cena: depois da primeira resposta ela já conta como respondida hoje.
  */
-export function substituiCena(g: Game, npc: string, derivada = false): boolean {
+export function substituiCena(g: Game, npc: string, cenaPrimeiro = false): boolean {
   const n = g.city.npcs.find(x => x.id === npc)
   if (n?.atividade) return false
   const s = g.state
-  // Conversa sem missão (base de conhecimento, sem nó de cena): na derivada a conversa livre já a contém
+  // Conversa sem missão (base de conhecimento, sem nó de cena): com `cenaPrimeiro` a conversa livre já a contém
   // ("perguntar sobre a cidade"), tenha o morador capítulos ou não. Cena de verdade nunca passa por aqui.
-  if (derivada && s.phase === 'dialogo' && s.talking === npc && !s.node) return true
-  // Cena-aula (T-20 / #846): morador com ficha autoral em nó com pauta ativa abre como cena-aula, mesmo com
+  if (cenaPrimeiro && s.phase === 'dialogo' && s.talking === npc && !s.node) return true
+  // Cena-aula (T-20 / #846): morador com ficha autoral (sem `cenaPrimeiro`) em nó com pauta ativa abre como cena-aula, mesmo com
   // capítulos — exceto quando a rede de segurança forçou a árvore roteirizada para este beat.
-  if (!derivada && s.phase === 'dialogo' && (!s.talking || s.talking === npc) && s.node) {
+  if (!cenaPrimeiro && s.phase === 'dialogo' && (!s.talking || s.talking === npc) && s.node) {
     const pauta = pautaAtivaParaCena(g, npc, s.node)
     if (pauta) return !arvoreSegurancaAtiva(g, npc, s.node)
   }
   if (n?.capitulos?.length) return false
-  if (!derivada) return true
+  if (!cenaPrimeiro) return true
   return Boolean(n?.node && !n.done && s.node === n.node && respondidaHoje(g, n.node))
 }
 
@@ -151,14 +152,14 @@ function intencaoDeFalar(g: Game, n: Game['city']['npcs'][number], onde: { x: nu
 }
 
 /**
- * Morador de ficha derivada, perto e sem cena para abrir agora: conversa livre.
+ * Morador com `cenaPrimeiro` (ou ficha derivada), perto e sem cena para abrir agora: conversa livre.
  * `abrir` = o jogador ia até ele (ou o modo convite está desligado); senão a interface só convida.
  */
-export function conversaLivreDerivada(g: Game, derivada: (npc: string) => boolean): GatilhoConversaLivre | null {
+export function conversaLivreDerivada(g: Game, cenaPrimeiro: (npc: string) => boolean): GatilhoConversaLivre | null {
   const s = g.state
   if (s.phase !== 'explorar' || s.interior || (s.convite && !s.convite.livre)) return null
   for (const n of g.city.npcs) {
-    if (!derivada(n.id) || n.atividade || s.closedNear === n.id || !has(s, n.if)) continue
+    if (!cenaPrimeiro(n.id) || n.atividade || s.closedNear === n.id || !has(s, n.if)) continue
     if (s.activeNpcFocus && s.activeNpcFocus !== n.id) continue
     const onde = npcPos(g, n.id)
     if (dist(s.player, onde) >= TALK_RADIUS || resolveNpcNode(s, g.city, n.id)) continue

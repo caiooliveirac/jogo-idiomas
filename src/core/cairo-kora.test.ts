@@ -343,7 +343,7 @@ describe('kora: língua cairotina, gênero e progressão A1→A2→B1', () => {
     const md = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(md.missoes).toBeGreaterThanOrEqual(4)
     expect(md.npcs).toBe(10)
-    expect(md.conversa).toBe(6)
+    expect(md.conversa).toBe(10) // #819: amira, hoda, omar e zeinab ganharam ficha autoral (cenaPrimeiro)
     expect(md.desafios).toBe(cairo.challenges?.length ?? 0)
     const fila = faltas('cairo', cairo.name, md)
     expect(fila.some(f => f.id === 'cairo-missoes-4')).toBe(false)

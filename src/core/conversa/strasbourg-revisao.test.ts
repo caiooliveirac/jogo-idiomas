@@ -214,9 +214,22 @@ describe('#563 · isolamento e escopo', () => {
     expect(respostaLocal({ ficha: hug, memoria: memoriaVazia(), entrada: 'Danke', turno: 0, sugestoes: [], itens: curriculoDe('de')!.itens }).sentido).toBe('agradeceu')
     expect(parecePortuguesBr('tá bom, obrigado', 'de')).toBe(true)
   })
-  it('exatamente 6 moradores na conversa de Strasbourg (nenhum 7º)', () => {
-    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'colette', 'etienne', 'lucie', 'odile', 'roux'])
-    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(6)
+  it('exatamente 12 moradores autorais na conversa de Strasbourg (0 derivados), preservando os campos anteriores de roux/lucie/bastien', () => {
+    expect(Object.keys(FICHAS.strasbourg).sort()).toEqual(['bastien', 'camille', 'colette', 'etienne', 'henri', 'joris', 'lucie', 'marguerite', 'mathis', 'odile', 'roux', 'theo'])
+    expect(medir(strasbourgMapa, strasbourg, Object.keys(FICHAS.strasbourg).length).conversa).toBe(12)
+    // Marguerite agora é autoral (0 derivados com F); o piso derivado segue funcionando quando chamado sem autorais.
+    const comAutorais = fichasDaCidade(strasbourg, F, CANONICAL_KNOWLEDGE.npcs)
+    expect(comAutorais.marguerite.derivada).toBeUndefined()
+    expect(Object.values(comAutorais).filter(f => f.derivada)).toEqual([])
+    expect(fichasDaCidade(strasbourg, {}, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
+    // Todas as 12 fichas têm jeitoDeEnsinar próprio e distinto.
+    const estilos = Object.values(F).map(f => f.jeitoDeEnsinar?.trim() ?? '')
+    for (const f of Object.values(F)) expect(f.jeitoDeEnsinar?.trim().length ?? 0, f.id).toBeGreaterThan(40)
+    expect(new Set(estilos).size).toBe(12)
+    // Roux, Lucie e Bastien preservam todos os campos anteriores (só ganharam jeitoDeEnsinar) + tarefaId em fr-a1-03 (#913).
+    const semJeito = ({ jeitoDeEnsinar: _, ...resto }: Ficha) => resto
+    const hash = createHash('sha256').update(JSON.stringify([{ roux: semJeito(F.roux), lucie: semJeito(F.lucie), bastien: semJeito(F.bastien) }, UNIDADES_FR.slice(0, 10)])).digest('hex')
+    expect(hash).toBe('9496aeb99ca970f80858158c3434364b8e77bb3e3e56f9610c8fb3bdc7f7b09b')
   })
 })
 
@@ -272,11 +285,10 @@ describe('#777 · regressões dos três novos moradores', () => {
       for (const antigo of ['roux', 'lucie', 'bastien']) expect(substituiCena(g, antigo)).toBe(false)
     }
   })
-  it('preserva ficha derivada e os dados autorais anteriores (hash da versão anterior à #632)', () => {
-    expect(fichasDaCidade(strasbourg, F, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
-    const hash = createHash('sha256').update(JSON.stringify([{ roux: F.roux, lucie: F.lucie, bastien: F.bastien }, UNIDADES_FR.slice(0, 10)])).digest('hex')
-    // fichas de roux/lucie/bastien e a ordem das 10 primeiras unidades seguem o cânone #645/#787 (Roux abre às 6 h).
-    // o hash mudou só porque fr-a1-03 ganhou tarefaId: 'strasbourg-padaria-troco-a1' (#913).
+  it('preserva piso derivado e os dados autorais anteriores (hash da versão anterior + tarefaId #913)', () => {
+    expect(fichasDaCidade(strasbourg, {}, CANONICAL_KNOWLEDGE.npcs).marguerite.derivada).toBe(true)
+    const semJeito = ({ jeitoDeEnsinar: _, ...resto }: Ficha) => resto
+    const hash = createHash('sha256').update(JSON.stringify([{ roux: semJeito(F.roux), lucie: semJeito(F.lucie), bastien: semJeito(F.bastien) }, UNIDADES_FR.slice(0, 10)])).digest('hex')
     expect(hash).toBe('9496aeb99ca970f80858158c3434364b8e77bb3e3e56f9610c8fb3bdc7f7b09b')
   })
 })
