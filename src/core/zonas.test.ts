@@ -48,13 +48,20 @@ describe('zonas do repositório', () => {
     expect(zonaDe('src/cliente2d/bundle.test.ts', m)).toBe('cliente2d')
     expect(zonaDe('2d/index.html', m)).toBe('cliente2d')
     expect(zonaDe('public/2d/tiles.png', m)).toBe('cliente2d')
+    expect(zonaDe('src/cliente3d/main.ts', m)).toBe('cliente3d')
+    expect(zonaDe('src/cliente3d/render3d.ts', m)).toBe('cliente3d')
+    expect(zonaDe('src/cliente3d/auditoria-3d.test.ts', m)).toBe('cliente3d')
+    expect(zonaDe('3d/index.html', m)).toBe('cliente3d')
+    expect(zonaDe('public/3d/props.json', m)).toBe('cliente3d')
     expect(zonaDe('index.html', m)).toBe('motor')
     expect(zonaDe('src/content/elenco.ts', m)).toBe('comum')
     expect(zonaDe('zonas.json', m)).toBe('comum')
     expect(foraDaZona(['src/content/cairo-mapa.ts', 'public/voz/x.mp3', 'src/core/game.ts'], 'cidade:cairo', m)).toEqual(['src/core/game.ts'])
     expect(foraDaZona(['src/cliente2d/main.ts', '2d/index.html', 'public/2d/tiles.png', 'docs/evidencias/issue-999/ok.txt'], 'cliente2d', m)).toEqual([])
     expect(foraDaZona(['src/cliente2d/main.ts', 'src/render/scene.ts', 'index.html'], 'cliente2d', m)).toEqual(['src/render/scene.ts', 'index.html'])
-    expect(Object.keys(classificar(['src/content/xian.ts', 'src/ui/hud.ts', 'src/cliente2d/main.ts'], m)).sort()).toEqual(['cidade:xian', 'cliente2d', 'motor'])
+    expect(foraDaZona(['src/cliente3d/main.ts', '3d/index.html', 'public/3d/props.json', 'docs/evidencias/issue-1060/ok.txt'], 'cliente3d', m)).toEqual([])
+    expect(foraDaZona(['src/cliente3d/main.ts', 'src/render/scene.ts', '2d/index.html'], 'cliente3d', m)).toEqual(['src/render/scene.ts', '2d/index.html'])
+    expect(Object.keys(classificar(['src/content/xian.ts', 'src/ui/hud.ts', 'src/cliente2d/main.ts', 'src/cliente3d/main.ts'], m)).sort()).toEqual(['cidade:xian', 'cliente2d', 'cliente3d', 'motor'])
   })
 
   it('zona cliente2d é paralela e fica antes de motor e comum', () => {
@@ -63,6 +70,15 @@ describe('zonas do repositório', () => {
     expect(m.zonas.cliente2d.arquivos).toEqual(['src/cliente2d/**', '2d/**', 'public/2d/**'])
     expect(chaves.indexOf('cliente2d')).toBeLessThan(chaves.indexOf('motor'))
     expect(chaves.indexOf('cliente2d')).toBeLessThan(chaves.indexOf('comum'))
+  })
+
+  it('zona cliente3d é paralela e fica logo após cliente2d, antes de motor e comum', () => {
+    const chaves = Object.keys(m.zonas)
+    expect(m.zonas.cliente3d.paralelo).toBe(true)
+    expect(m.zonas.cliente3d.arquivos).toEqual(['src/cliente3d/**', '3d/**', 'public/3d/**'])
+    expect(chaves.indexOf('cliente3d')).toBe(chaves.indexOf('cliente2d') + 1)
+    expect(chaves.indexOf('cliente3d')).toBeLessThan(chaves.indexOf('motor'))
+    expect(chaves.indexOf('cliente3d')).toBeLessThan(chaves.indexOf('comum'))
   })
 
   it('nenhum arquivo do repositório cai em duas cidades', () => {

@@ -2,11 +2,11 @@
 
 ## Licença
 
-Toda a geometria procedural 3D, animações procedurais, texturas procedurais em Canvas 2D / `DataTexture` e materiais toon/standard criados na pasta `src/cliente3d/` são **obra 100% original** desenvolvida especificamente para este repositório e dedicada ao domínio público sob a licença **CC0 1.0 Universal (Creative Commons Zero v1.0 Universal)**:
+Toda a geometria procedural 3D, animações procedurais, texturas procedurais em Canvas 2D / `DataTexture`, materiais toon/standard e retratos vetoriais chibi em SVG criados na pasta `src/cliente3d/` são **obra 100% original** desenvolvida especificamente para este repositório e dedicada ao domínio público sob a licença **CC0 1.0 Universal (Creative Commons Zero v1.0 Universal)**:
 
 - **Identificador SPDX**: `CC0-1.0`
 - **Autoria**: Equipe e colaboradores deste repositório (`jogo-idiomas`)
-- **Origem**: Geração 100% procedural em código TypeScript + Three.js (`src/cliente3d/`)
+- **Origem**: Geração 100% procedural em código TypeScript + Three.js + SVG vetorial (`src/cliente3d/`)
 - **Texto legal**: <https://creativecommons.org/publicdomain/zero/1.0/>
 
 ## Inventário dos modelos 3D procedurais (`src/cliente3d/`)
@@ -21,6 +21,12 @@ Toda a geometria procedural 3D, animações procedurais, texturas procedurais em
 | Interiores em corte diorama | `cenarios.ts` | Connolly Station (trilhos, dormentes, plataforma 2 com faixa amarela, painel de partidas, balcão do Ciarán, bancos, tapete de saída) e The Liffey Lantern (assoalho de madeira, janelas com feixes de luz solar, estantes com livros/bules coloridos, balcão da Aoife, mesas redondas com xícaras, bancos, lousa do cardápio) | `CC0-1.0` · Procedural original |
 | Objeto interativo central (`mala-verde`) | `cenarios.ts` | Mala de couro verde com cintas reforçadas, alça marrom, fechos de latão, etiqueta `E. D.` e halo luminoso suave | `CC0-1.0` · Procedural original |
 | Feedback visual 3D | `personagens.ts`, `render3d.ts` | Bolha/marcador 3D flutuante de interação (`…`, `!`, `?`), anel 3D pulsante de destino ao tocar e sombra de contato macia | `CC0-1.0` · Procedural original |
+
+## Inventário dos retratos vetoriais chibi (`src/cliente3d/retratos.ts`)
+
+| Grupo | Módulo | Elementos | Licença / Origem |
+| --- | --- | --- | --- |
+| Retratos chibi SVG dos 6 moradores | `retratos.ts` | 6 retratos vetoriais em SVG declarativo (sem pixel art): `ciaran` (quepe ferroviário azul-marinho, distintivo dourado e bigode grisalho), `aoife` (coque ruivo e avental verde-esmeralda), `niamh` (lenço mostarda e cardigã bordô), `maeve` (cabelos pretos, óculos redondos e blazer azul-ameixa), `eoin` (cabelo loiro-acobreado despenteado, capa bege e alça de bolsa), `seamus` (boina tweed, óculos finos, barba grisalha e gravata-borboleta vinho) | `CC0-1.0` · Vetorial SVG original |
 
 ## Inventário das texturas procedurais (`src/cliente3d/materiais.ts`)
 
