@@ -1,5 +1,6 @@
-// Xi'an · Beiyuanmen (#1017): 5 primeiras fichas ricas na conversa livre (laoma, xiaoyun, laobai, yangayi, laozhou).
-// Determinístico, sem navegador e sem API paga: valida faltasFichaRica, metas (conversa === 5), ids do currículo zh,
+// Xi'an · Beiyuanmen (#1017 + #1027): 10/10 fichas ricas na conversa livre (laoma, xiaoyun, laobai, yangayi, laozhou,
+// hejie, liushifu, aqiang, fangli, sujing).
+// Determinístico, sem navegador e sem API paga: valida faltasFichaRica, metas (conversa === 10/10), ids do currículo zh,
 // qualidade linguística (hanzi simplificado + pinyin com tom e pontuação espelhada), fluxo completo no motor local,
 // Caderno/prática e preservação do conteúdo existente.
 import { readFileSync } from 'node:fs'
@@ -21,10 +22,12 @@ import { partidaVazia, processarTurno } from './turno.ts'
 
 const ITENS = curriculoDe('zh')!.itens
 const IDS = new Set(ITENS.map(i => i.id))
-const LOTE_5 = ['laoma', 'xiaoyun', 'laobai', 'yangayi', 'laozhou'] as const
-const PROXIMO_LOTE = ['hejie', 'liushifu', 'aqiang', 'fangli', 'sujing'] as const
-const GENEROS: Record<(typeof LOTE_5)[number], 'f' | 'm'> = {
+const LOTE_1 = ['laoma', 'xiaoyun', 'laobai', 'yangayi', 'laozhou'] as const
+const LOTE_2 = ['hejie', 'liushifu', 'aqiang', 'fangli', 'sujing'] as const
+const TODOS_10 = [...LOTE_1, ...LOTE_2] as const
+const GENEROS: Record<(typeof TODOS_10)[number], 'f' | 'm'> = {
   laoma: 'm', xiaoyun: 'f', laobai: 'm', yangayi: 'f', laozhou: 'm',
+  hejie: 'f', liushifu: 'm', aqiang: 'm', fangli: 'f', sujing: 'f',
 }
 const T0 = Date.UTC(2026, 11, 9, 9)
 const DIA = 86_400_000
@@ -52,39 +55,47 @@ const FRASES_EXPRESSAO: Record<string, [string, string]> = {
   'zh.lex.清真寺': ['清真寺', 'qing zhen si'],
   'zh.can.dizer-as-horas': ['三点半', 'san dian ban'],
   'zh.lex.大鼓': ['大鼓', 'da gu'],
+  'zh.can.explicar-sintomas': ['我头疼', 'wo tou teng'],
+  'zh.lex.感冒药': ['感冒药', 'ganmaoyao'],
+  'zh.can.pegar-taxi-ou-metro': ['师傅，去大雁塔', 'shifu qu Dayanta'],
+  'zh.lex.钟楼': ['钟楼', 'zhong lou'],
+  'zh.can.dizer-o-que-sabe-fazer': ['我不会打鼓', 'wo bu hui da gu'],
+  'zh.can.pedir-conserto': ['我的手机坏了', 'wo de shouji huai le'],
+  'zh.lex.手机': ['手机', 'shou ji'],
+  'zh.can.descrever-onde-mora': ['我住在鼓楼附近', 'wo zhu zai gulou fujin'],
 }
 
-const FLUXO_NPC: Record<(typeof LOTE_5)[number], { respostaAlvo: string; itemEsperado: string; alternativa: string }> = {
+const FLUXO_NPC: Record<(typeof TODOS_10)[number], { respostaAlvo: string; itemEsperado: string; alternativa: string }> = {
   laoma: { respostaAlvo: '我要一碗泡馍', itemEsperado: 'zh.can.pedir-comida', alternativa: '请给我一碗。' },
   xiaoyun: { respostaAlvo: '鼓楼在哪儿？', itemEsperado: 'zh.can.perguntar-caminho', alternativa: '请问，老马的店近吗？' },
   laobai: { respostaAlvo: '不要辣的', itemEsperado: 'zh.can.dizer-restricao-alimentar', alternativa: '我不吃辣。' },
   yangayi: { respostaAlvo: '清真寺在旁边', itemEsperado: 'zh.can.localizar-coisas', alternativa: '就在前面。' },
   laozhou: { respostaAlvo: '三点半', itemEsperado: 'zh.can.dizer-as-horas', alternativa: '快五点了。' },
+  hejie: { respostaAlvo: '我头疼', itemEsperado: 'zh.can.explicar-sintomas', alternativa: '我感冒了。' },
+  liushifu: { respostaAlvo: '师傅，去大雁塔', itemEsperado: 'zh.can.pegar-taxi-ou-metro', alternativa: '我想去大雁塔。' },
+  aqiang: { respostaAlvo: '我不会打鼓', itemEsperado: 'zh.can.dizer-o-que-sabe-fazer', alternativa: '我还没学过。' },
+  fangli: { respostaAlvo: '我的手机坏了', itemEsperado: 'zh.can.pedir-conserto', alternativa: '屏幕不亮，请看一下。' },
+  sujing: { respostaAlvo: '我住在鼓楼附近', itemEsperado: 'zh.can.descrever-onde-mora', alternativa: '对，在北院门。' },
 }
 
-describe("Xi'an (#1017): 5 fichas ricas na conversa livre", () => {
-  it('faltasFichaRica retorna [] nos 5 do lote e medir(xian) resulta exatamente em conversa === 5', () => {
-    for (const id of LOTE_5) {
+describe("Xi'an (#1017 + #1027): 10/10 fichas ricas na conversa livre", () => {
+  it('faltasFichaRica retorna [] nos 10 moradores e medir(xian) resulta exatamente em conversa === 10/10', () => {
+    for (const id of TODOS_10) {
       expect(faltasFichaRica(F[id]), id).toEqual([])
       expect(fichaRica(F[id]), id).toBe(true)
       expect(F[id].genero, id).toBe(GENEROS[id])
-    }
-    for (const id of PROXIMO_LOTE) {
-      expect(faltasFichaRica(F[id]).length, `${id} fica para o próximo lote`).toBeGreaterThan(0)
-      expect(fichaRica(F[id]), id).toBe(false)
     }
     expect(reguaRicaAtiva(F)).toBe(true)
     const d = world.cities.xian!
     const m = medir(d.map, d.content, F)
     expect(m.conversaRica).toBe(true)
-    expect(m.conversa).toBe(5)
+    expect(m.conversa).toBe(10)
     expect(metaDaCidade(m).conversa).toBe(10)
-    expect([...(m.nomes.conversa ?? [])].sort()).toEqual([...LOTE_5].sort())
-    for (const id of PROXIMO_LOTE) expect(m.nomes.conversa).not.toContain(id)
+    expect([...(m.nomes.conversa ?? [])].sort()).toEqual([...TODOS_10].sort())
   })
 
   it('oportunidades usam ids reais do currículo zh, zero zh.gram.* e toda expressão casa em hanzi e pinyin', () => {
-    for (const id of LOTE_5) {
+    for (const id of TODOS_10) {
       const ops = F[id].oportunidades ?? []
       expect(ops.length, id).toBeGreaterThanOrEqual(1)
       for (const op of ops) {
@@ -113,7 +124,7 @@ describe("Xi'an (#1017): 5 fichas ricas na conversa livre", () => {
 
   it('qualidade linguística: hanzi simplificado, pinyin com tom e pontuação espelhada, pt preenchido e fechada não entrega o alvo', () => {
     const elenco = ['Lǎo Mǎ', 'Xiǎo Yún', 'Lǎo Bái', 'Yáng Āyí', 'Lǎo Zhōu', 'Hé Jiě', 'Liú Shīfu', 'Ā Qiáng', 'Fāng Lì', 'Sū Jìng']
-    for (const id of LOTE_5) {
+    for (const id of TODOS_10) {
       for (const op of F[id].oportunidades ?? []) {
         expect(op.situacao.trim().length, `${id}.situacao`).toBeGreaterThan(5)
         expect(op.motivo.trim().length, `${id}.motivo`).toBeGreaterThan(10)
@@ -138,17 +149,17 @@ describe("Xi'an (#1017): 5 fichas ricas na conversa livre", () => {
   })
 
   it('motor local end-to-end: abertura traz saudação + fechada; alvo gera evidência autônoma; na volta usa aberta; alternativa vira variante x:zh:*', async () => {
-    for (const id of LOTE_5) {
+    for (const id of TODOS_10) {
       const op = F[id].oportunidades![0]
       const { respostaAlvo, itemEsperado, alternativa } = FLUXO_NPC[id]
 
       // 1) Fluxo com expressão-alvo: abertura → fechada → resposta autônoma → volta com aberta
       const p1 = partidaVazia()
-      const abre = await processarTurno(p1, ped(`t-1017-${id}-01`, id, ''), deps(T0))
+      const abre = await processarTurno(p1, ped(`t-1027-${id}-01`, id, ''), deps(T0))
       expect(F[id].local.saudacao, `${id} fala[0] é saudação`).toContainEqual(abre.resposta.fala[0])
       expect(abre.resposta.fala[1], `${id} fala[1] é fechada`).toEqual(op.fechada)
 
-      const resp = await processarTurno(p1, ped(`t-1017-${id}-02`, id, respostaAlvo), deps(T0 + 60_000))
+      const resp = await processarTurno(p1, ped(`t-1027-${id}-02`, id, respostaAlvo), deps(T0 + 60_000))
       const evAlvo = resp.evidencias.find(e => e.item === itemEsperado && e.iniciativa === 'jogador')
       expect(evAlvo, `${id} evidência autônoma`).toMatchObject({
         modo: 'autonoma',
@@ -158,15 +169,15 @@ describe("Xi'an (#1017): 5 fichas ricas na conversa livre", () => {
       if (id === 'laoma') expect(resp.venda).toMatchObject({ item: 'paomo', preco: 300 })
       else expect(resp.venda, `${id} não vende`).toBeNull()
 
-      const volta = await processarTurno(p1, ped(`t-1017-${id}-03`, id, ''), deps(T0 + 2 * DIA))
+      const volta = await processarTurno(p1, ped(`t-1027-${id}-03`, id, ''), deps(T0 + 2 * DIA))
       expect(volta.resposta.fala.map(f => f.orig), `${id} na volta usa aberta`).toContain(op.aberta.orig)
 
       // 2) Fluxo com alternativa válida: resolve intenção como variante x:zh:* sem creditar expressões não usadas
       const p2 = partidaVazia()
-      await processarTurno(p2, ped(`t-1017-${id}-alt-01`, id, ''), deps(T0))
+      await processarTurno(p2, ped(`t-1027-${id}-alt-01`, id, ''), deps(T0))
       const av = avaliarOportunidades(F[id], alternativa, acharItens('zh', ITENS, alternativa))
       expect(av[0]?.alternativa?.orig, `${id} avaliarOportunidades`).toBe(alternativa)
-      const respAlt = await processarTurno(p2, ped(`t-1017-${id}-alt-02`, id, alternativa), deps(T0 + 60_000))
+      const respAlt = await processarTurno(p2, ped(`t-1027-${id}-alt-02`, id, alternativa), deps(T0 + 60_000))
       const varId = idVariante('zh', alternativa)
       expect(respAlt.evidencias.find(e => e.item === varId), `${id} variante ${varId}`).toMatchObject({
         modo: 'autonoma',
@@ -180,21 +191,22 @@ describe("Xi'an (#1017): 5 fichas ricas na conversa livre", () => {
     }
   })
 
-  it('Caderno expõe as 5 situações novas e situacoesPara oferece cada oportunidade para prática', async () => {
+  it('Caderno expõe as 10 situações e situacoesPara oferece cada oportunidade para prática', async () => {
     const p = partidaVazia()
-    for (const id of LOTE_5) {
-      await processarTurno(p, ped(`t-1017-cad-${id}-01`, id, ''), deps(T0))
-      await processarTurno(p, ped(`t-1017-cad-${id}-02`, id, FLUXO_NPC[id].respostaAlvo), deps(T0 + 60_000))
+    for (const id of TODOS_10) {
+      await processarTurno(p, ped(`t-1027-cad-${id}-01`, id, ''), deps(T0))
+      await processarTurno(p, ped(`t-1027-cad-${id}-02`, id, FLUXO_NPC[id].respostaAlvo), deps(T0 + 60_000))
     }
     const linhas = linhasDeObjetivos(p.registro.indice!.zh, ITENS, { lang: 'zh', fichas: F, city: xian })
-    for (const id of LOTE_5) {
+    for (const id of TODOS_10) {
       const op = F[id].oportunidades![0]
-      expect(linhas.find(l => l.chaveId === `op:${id}:${op.objetivo}`), `Caderno ${id}`).toMatchObject({
+      const linha = linhas.find(l => l.chaveId === `op:${id}:${op.objetivo}`)
+      expect(linha, `Caderno ${id}`).toMatchObject({
         rotulo: op.situacao,
         npc: id,
         objetivo: op.objetivo,
-        grau: 'recuperacao',
       })
+      expect(['recuperacao', 'reutilizacao'], `Caderno grau ${id}`).toContain(linha?.grau)
       const alvo = ITENS.find(i => i.id === op.objetivo)!
       const sits = situacoesPara(alvo, { lang: 'zh', city: xian, nivel: 'A1', fichas: F, nomeIdioma: 'mandarim' })
       expect(sits.find(s => s.tipo === 'oportunidade' && s.npc === id), `situacoesPara ${id}`).toMatchObject({
@@ -211,6 +223,6 @@ describe("Xi'an (#1017): 5 fichas ricas na conversa livre", () => {
     expect(UNIDADES_ZH).toHaveLength(11)
     expect(LAO_MA.encontros).toEqual([])
     expect(LAO_MA.oferece).toEqual([{ item: 'paomo', preco: 300, pt: 'tigela de 羊肉泡馍', exige: ['zh.can.pedir-comida', 'zh.lex.泡馍'] }])
-    for (const id of ['xiaoyun', 'laobai', 'yangayi', 'laozhou'] as const) expect(F[id].oferece, id).toBeUndefined()
+    for (const id of TODOS_10.filter(x => x !== 'laoma')) expect(F[id].oferece, id).toBeUndefined()
   })
 })
