@@ -41,3 +41,8 @@ Toda a geometria procedural 3D, animações procedurais, texturas procedurais em
 
 - **Zero assets pagos**: nenhum modelo, textura ou serviço pago (como Meshy, Tripo ou packs comerciais) é utilizado ou importado por `src/cliente3d/`. Nenhum arquivo de `public/modelos/` ou `src/render/` é importado.
 - **Zero IP da Nintendo ou da Game Freak**: nenhum nome, personagem, textura, malha, paleta proprietária ou elemento de franquias da Nintendo/Game Freak foi copiado ou adaptado. Toda a estética refere-se exclusivamente à técnica artística genérica de diorama 3D estilizado visto de cima com proporções chibi, aplicada a cenários e personagens 100% originais de Dublin.
+
+## Biblioteca de renderização
+
+- **Three.js** (dependência `three` do projeto): autoria dos colaboradores de Three.js, licença MIT, origem [repositório oficial](https://github.com/mrdoob/three.js). A licença CC0 acima cobre a arte procedural e os retratos originais, não a biblioteca de terceiros.
+- A cena não inclui fontes remotas, modelos binários nem texturas importadas. Os dados de mapa, diálogo e controles vêm do cliente 2D existente, cujo código não é relicenciado por este inventário.

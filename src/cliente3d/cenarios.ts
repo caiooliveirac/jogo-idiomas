@@ -223,6 +223,17 @@ function criarObjetoMalaVerde(
 }
 
 /** Constrói a cena 3D completa de um Mapa2D de Dublin (exterior ou interiores em corte diorama). */
+/** Altura da superfície caminhável, compartilhada por personagens e feedback no chão. */
+export function alturaPiso3D(mapa: Mapa2D, x: number, y: number): number {
+  if (mapa.id === 'interior-connolly') return y <= 3 ? 0.05 : 0
+  if (mapa.id !== 'exterior') return 0
+  const tile = mapa.grade[y]?.[x]
+  if (tile === 'ponte') return 0.12
+  if (tile === 'rua') return 0.018
+  if (tile === 'grama') return 0
+  return (y >= 15 && x >= 8 && x <= 15) || (y === 3 && x >= 14 && x <= 18) ? 0.043 : 0.05
+}
+
 export function construirMapa3D(mapa: Mapa2D): Mapa3DConstruido {
   const grupo = new THREE.Group()
   grupo.name = `mapa-${mapa.id}`
@@ -279,7 +290,7 @@ export function construirMapa3D(mapa: Mapa2D): Mapa3DConstruido {
   for (const obj of mapa.objetos) {
     if (obj.id === 'mala-verde') {
       const { grupo: gMala, anelBrilho } = criarObjetoMalaVerde(registrarGeo)
-      gMala.position.set(centroTileX(obj.x), 0.04, centroTileZ(obj.y))
+      gMala.position.set(centroTileX(obj.x), alturaPiso3D(mapa, obj.x, obj.y), centroTileZ(obj.y))
       grupo.add(gMala)
       malaGrupo = gMala
       animadores.push(tempoMs => {
@@ -293,7 +304,7 @@ export function construirMapa3D(mapa: Mapa2D): Mapa3DConstruido {
   // Moradores chibi posicionados exatamente nas coordenadas do Mapa2D
   for (const npc of mapa.npcs) {
     const chibi = criarPersonagemChibi(npc.id)
-    const alturaChao = mapa.id === 'interior-connolly' && npc.y <= 3 ? 0.05 : 0.02
+    const alturaChao = alturaPiso3D(mapa, npc.x, npc.y)
     chibi.grupo.position.set(centroTileX(npc.x), alturaChao, centroTileZ(npc.y))
     atualizarAnimacaoChibi(chibi, {
       andando: false,
@@ -331,6 +342,9 @@ export function construirMapa3D(mapa: Mapa2D): Mapa3DConstruido {
       }
     },
     descartar: () => {
+      grupo.traverse(obj => {
+        if (obj instanceof THREE.InstancedMesh) obj.dispose()
+      })
       for (const chibi of npcs.values()) {
         chibi.descartar()
       }
@@ -376,14 +390,13 @@ function construirExteriorDublin(
   // 1) Base de grama saturada estendida para fora da área jogável (diorama sem bordas vazias)
   const margem = 8
   const baseW = larg + margem * 2
-  const baseH = alt + margem * 2
   const texGrama = obterTexturaProcedural('grama', 14, 12)
   const matGrama = obterMaterialToon('ext-grama', { color: 0xffffff, map: texGrama })
-  const geoBaseGrama = registrarGeo(new THREE.BoxGeometry(baseW, 0.5, baseH))
-  adicionarMesh(geoBaseGrama, matGrama, larg / 2, -0.25, alt / 2, {
-    nome: 'ext-base-grama',
-    receiveShadow: true,
-  })
+  // Duas margens: a grama não pode esconder a água abaixo dela.
+  for (const [nome, inicio, fim] of [['norte', -margem, 9.5], ['sul', 11.5, alt + margem]] as const) {
+    adicionarMesh(registrarGeo(new THREE.BoxGeometry(baseW, 0.5, fim - inicio)),
+      matGrama, larg / 2, -0.25, (inicio + fim) / 2, { nome: 'ext-base-grama-' + nome })
+  }
 
   // 2) Calçadas, caminhos de terra suave e ruas pavimentadas via InstancedMesh
   const tilesCalcada = coletarTilesConjunto(
@@ -406,7 +419,7 @@ function construirExteriorDublin(
     }
   }
 
-  const geoLaje = registrarGeo(new THREE.BoxGeometry(1.01, 0.05, 1.01))
+  const geoLaje = registrarGeo(new THREE.BoxGeometry(1, 0.05, 1))
   if (calcadaPedra.length > 0) {
     const matCalcada = obterMaterialToon('ext-calcada', {
       color: 0xffffff,
@@ -433,7 +446,7 @@ function construirExteriorDublin(
   }
 
   if (tilesRua.length > 0) {
-    const geoRua = registrarGeo(new THREE.BoxGeometry(1.01, 0.02, 1.01))
+    const geoRua = registrarGeo(new THREE.BoxGeometry(1, 0.02, 1))
     const matRua = obterMaterialToon('ext-rua', {
       color: 0xffffff,
       map: obterTexturaProcedural('rua', 1, 1),
@@ -494,7 +507,7 @@ function construirExteriorDublin(
   // Muros de granito do cais via InstancedMesh
   const tilesMuroCais = coletarTiles(mapa, 'muro-cais')
   if (tilesMuroCais.length > 0) {
-    const geoMuro = registrarGeo(new THREE.BoxGeometry(1.02, 0.52, 0.88))
+    const geoMuro = registrarGeo(new THREE.BoxGeometry(1, 0.52, 0.88))
     const matMuro = obterMaterialToon('ext-muro-cais', { color: PALETA_DIORAMA.muroCais })
     grupo.add(
       preencherInstancedMesh(
@@ -504,7 +517,7 @@ function construirExteriorDublin(
         { nome: 'ext-muros-cais-inst', castShadow: true, receiveShadow: true },
       ),
     )
-    const geoCapa = registrarGeo(new THREE.BoxGeometry(1.04, 0.1, 0.96))
+    const geoCapa = registrarGeo(new THREE.BoxGeometry(1, 0.1, 0.96))
     const matCapa = obterMaterialToon('ext-muro-cais-topo', { color: PALETA_DIORAMA.muroCaisTopo })
     grupo.add(
       preencherInstancedMesh(
@@ -531,7 +544,7 @@ function construirExteriorDublin(
     roughness: 0.2,
   })
 
-  const geoTabuleiro = registrarGeo(new THREE.BoxGeometry(3.04, 0.16, 3.04))
+  const geoTabuleiro = registrarGeo(new THREE.BoxGeometry(3, 0.16, 3))
   adicionarMesh(geoTabuleiro, matPontePiso, 11.5, 0.04, 10.5, {
     nome: 'ext-ponte-deck',
     castShadow: true,
