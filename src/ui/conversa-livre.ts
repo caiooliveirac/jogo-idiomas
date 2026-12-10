@@ -515,6 +515,52 @@ const resultadoFallbackAula = (turno: string): ResultadoTurno => ({
 })
 
 /** Transporte real da tela, separado do DOM para o teste HTTP ponta a ponta. */
+type CorpoTurno = { resultado?: ResultadoTurno; voz?: VozDoTurno; status?: number }
+
+/**
+ * Lê a resposta do turno. Em linhas (application/x-ndjson): a primeira traz a fala do morador assim que o modelo a
+ * escreveu (`{parcial: {fala}}`) e vai para `aoParcial`; a última é o resultado completo. Senão, JSON único.
+ */
+export async function lerCorpoTurno(r: Response, aoParcial?: (fala: Fala[]) => void): Promise<CorpoTurno | null> {
+  const tipo = r.headers?.get?.('content-type') ?? ''
+  if (!/ndjson/i.test(tipo)) return await r.json().catch(() => null) as CorpoTurno | null
+  let final: CorpoTurno | null = null
+  const linha = (txt: string) => {
+    const t = txt.trim()
+    if (!t) return
+    let o: unknown
+    try { o = JSON.parse(t) } catch { return }
+    if (!o || typeof o !== 'object') return
+    const p = (o as { parcial?: { fala?: unknown } }).parcial
+    if (p) {
+      if (Array.isArray(p.fala) && p.fala.length) { try { aoParcial?.(p.fala as Fala[]) } catch { /* só exibição */ } }
+      return
+    }
+    final = o as CorpoTurno
+  }
+  try {
+    const corpo = r.body
+    if (corpo && typeof corpo.getReader === 'function' && typeof TextDecoder !== 'undefined') {
+      const leitor = corpo.getReader()
+      const dec = new TextDecoder()
+      let buf = ''
+      for (;;) {
+        const { value, done } = await leitor.read()
+        if (done) break
+        buf += dec.decode(value, { stream: true })
+        let i: number
+        while ((i = buf.indexOf('\n')) >= 0) { linha(buf.slice(0, i)); buf = buf.slice(i + 1) }
+      }
+      linha(buf + dec.decode())
+    } else {
+      for (const l of (await r.text()).split('\n')) linha(l)
+    }
+  } catch { return final }
+  const fim = final as CorpoTurno | null
+  if (fim && typeof fim.status === 'number' && fim.status >= 400) return null
+  return fim
+}
+
 export function criarTransporteTurno(
   d: Pick<DepsConversaLivre, 'conta' | 'fichas' | 'percurso' | 'itens' | 'tarefas'>,
   f: typeof fetch,
@@ -525,8 +571,8 @@ export function criarTransporteTurno(
   const semRede = opts.semRede ?? (() => false)
   /** Turno com a voz que o servidor preparou (`voz`) e cancelamento (`sinal`); abortado = null (sem cair no local). */
   async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte }>
-  async function turnoCompleto(ped: PedidoTurnoVoz, sinal: AbortSignal | undefined, abortavel: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte } | null>
-  async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal, _abortavel?: true): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte } | null> {
+  async function turnoCompleto(ped: PedidoTurnoVoz, sinal: AbortSignal | undefined, abortavel: true, aoParcial?: (fala: Fala[]) => void): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte } | null>
+  async function turnoCompleto(ped: PedidoTurnoVoz, sinal?: AbortSignal, _abortavel?: true, aoParcial?: (fala: Fala[]) => void): Promise<{ resultado: ResultadoTurno; voz?: VozDoTurno; falhaTransporte?: MotivoFallbackTransporte } | null> {
     let motivoLocal: MotivoLocal = 'rede'
     let detalheLocal = 'sem-resposta'
     let motivoFalha: MotivoFallbackTransporte | undefined
@@ -564,6 +610,7 @@ export function criarTransporteTurno(
         if (sinal?.aborted) return null
         const headers: Record<string, string> = { 'content-type': 'application/json' }
         if (conta.contaId()) headers['x-jogo-conta'] = conta.contaId()
+        if (aoParcial) headers['x-jogo-parcial'] = '1'
         let r: Response
         try {
           r = await f(`${api}/conversa/turno`, {
@@ -613,7 +660,7 @@ export function criarTransporteTurno(
           break
         }
         if (r.ok) {
-          const b = await r.json().catch(() => null) as { resultado?: ResultadoTurno; voz?: VozDoTurno } | null
+          const b = await lerCorpoTurno(r, aoParcial)
           if (sinal?.aborted) return null
           if (!b?.resultado?.resposta || !b.resultado.metricas) {
             motivoLocal = 'servidor'
@@ -1466,6 +1513,27 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       })
     }
 
+    /**
+     * Fala nova do morador: ganha ênfase (só ela) e a rolagem mostra o COMEÇO dela, com a fala do jogador logo acima
+     * quando couber. Se a resposta inteira cabe na tela, rola até o fim como antes; se não cabe (vários balões +
+     * aparte do professor), para no início, para ler de cima para baixo.
+     */
+    const rolarParaNovo = (bloco: HTMLElement) => {
+      falas.querySelectorAll?.('.cl-novo').forEach(x => { if (x !== bloco) x.classList.remove('cl-novo') })
+      bloco.classList?.add('cl-novo')
+      const alto = typeof falas.clientHeight === 'number' ? falas.clientHeight : 0
+      const topo = typeof bloco.offsetTop === 'number' ? bloco.offsetTop - (falas.offsetTop ?? 0) : NaN
+      const anterior = bloco.previousElementSibling as HTMLElement | null
+      const doJogador = anterior?.classList?.contains('cl-jogador') && typeof anterior.offsetHeight === 'number' ? anterior.offsetHeight + 6 : 0
+      if (!(alto > 0) || !Number.isFinite(topo) || falas.scrollHeight - topo <= alto) {
+        falas.scrollTop = falas.scrollHeight
+        return
+      }
+      const comJogador = topo - doJogador - 8
+      // Fala do jogador + começo da resposta: só se ainda sobrar pelo menos metade da tela para a resposta.
+      falas.scrollTop = Math.max(0, doJogador && doJogador < alto / 2 ? comJogador : topo - 8)
+    }
+
     const mostrar = (
       r: ResultadoTurno,
       opts: {
@@ -1630,12 +1698,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       )
       atualizarAvisoOffline(offlineEl, r.metricas.origem, motivo ?? undefined)
       atualizarStatusTurno(status, r.metricas.origem, motivo, emPosProblema ? 'nenhuma' : rp.acao)
-      // Rola somente depois de atualizar chips, tarefa, selo e rodapé para que o último balão fique visível na área real de .cl-falas.
-      if (limite && typeof bloco.offsetHeight === 'number' && typeof falas.clientHeight === 'number' && falas.clientHeight > 0 && bloco.offsetHeight > falas.clientHeight) {
-        falas.scrollTop = Math.max(0, (bloco.offsetTop ?? 0) - (falas.offsetTop ?? 0) - 4)
-      } else {
-        falas.scrollTop = falas.scrollHeight
-      }
+      // Rola somente depois de atualizar chips, tarefa, selo e rodapé, para medir a área real de .cl-falas.
+      rolarParaNovo(bloco)
     }
 
     /** Sugestões do morador que alguma ajuda pôs à vista neste turno (o servidor trata como apoio, não autonomia). */
@@ -1983,9 +2047,27 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         const ped = pedido(t, falado, { ...concl, ajudasDoTurno, turno: turnoIdEnvio }, sug)
         if (alvoRetomada) ped.retoma = alvoRetomada.turnoAnterior
         if (ped.tarefa && opts.escolhaVariacao) ped.tarefa.usouEscolha = true
-        const x = await turnoCompleto(ped, acTela.signal, true)
+        // Fala adiantada: o morador aparece assim que o modelo escreve a fala (2–3 s); ensino, correção e
+        // sugestões entram no mesmo lugar quando o resto do turno chega.
+        let provisorio: HTMLElement | null = null
+        const aoParcial = (fala: Fala[]) => {
+          if (provisorio || !aberta || el !== raiz || acTela.signal.aborted) return
+          const lex = d.lexicon?.length ? d.lexicon : undefined
+          provisorio = document.createElement('div')
+          provisorio.className = 'cl-npc cl-provisorio'
+          provisorio.innerHTML = fala.slice(0, 4).map((x, i) => renderBalaoHtml(x, camadas, ficha.lang, i, lex)).join('')
+            + '<p class="cl-preparando">… preparando a dica</p>'
+          if (alvoRetomada?.blocoAviso && falas.contains(alvoRetomada.blocoAviso)) alvoRetomada.blocoAviso.after(provisorio)
+          else falas.append(provisorio)
+          rolarParaNovo(provisorio)
+          status.textContent = ''
+        }
+        const x = await turnoCompleto(ped, acTela.signal, true, aoParcial)
+        const prov = provisorio as HTMLElement | null
+        if (prov && alvoRetomada) prov.remove()
+        if (!(x && aberta && el === raiz)) prov?.remove()
         if (x && aberta && el === raiz) {
-          if (acionarFallbackSeAula(x.resultado, x.falhaTransporte)) return
+          if (acionarFallbackSeAula(x.resultado, x.falhaTransporte)) { prov?.remove(); return }
           mostrar(x.resultado, {
             voz: x.voz,
             entrada: t,
@@ -1993,7 +2075,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
             enviadoEm,
             porSugestao,
             escolhaVariacao: opts.escolhaVariacao,
-            substituirBloco: alvoRetomada?.blocoAviso ?? null,
+            substituirBloco: alvoRetomada?.blocoAviso ?? (prov && falas.contains(prov) ? prov : null),
             balaoJogador,
             pedidoOriginal: ped as PedidoTurno,
           })

@@ -57,6 +57,26 @@ describe('prompt em dois blocos estáveis', () => {
     expect('thinking' in p).toBe(false) // Opus 5.5 não aceita desligar o raciocínio: o parâmetro é omitido
   })
 
+  it('com aoFala usa streaming e avisa a fala uma vez, assim que o array fecha (#1050)', async () => {
+    const texto = '{"analise":"quer cumprimentar","fala":[{"orig":"Hallo!","rom":"","pt":"Oi!"}],"sentido":"cumprimentou","resolveu":[]}'
+    const cliente = { messages: { stream: () => {
+      const ouvintes: ((d: string, s: string) => void)[] = []
+      return {
+        on(ev: string, fn: (d: string, s: string) => void) { if (ev === 'text') ouvintes.push(fn); return this },
+        async finalMessage() {
+          let snap = ''
+          for (let i = 0; i < texto.length; i += 7) { const d = texto.slice(i, i + 7); snap += d; ouvintes.forEach(f => f(d, snap)) }
+          return { model: 'teste', stop_reason: 'end_turn', content: [{ type: 'text', text: texto }], usage: { input_tokens: 10, output_tokens: 5, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 } }
+        },
+      }
+    } } } as unknown as Anthropic
+    const modelo = criarModelo({ modelo: 'claude-opus-5-5', raciocinio: false, pensamento: 'omitir', maxTokens: 1200, precos: PRECO_HAIKU_55, registrar: () => undefined, podeGastar: () => true, gastou: () => undefined }, cliente)
+    const avisos: unknown[] = []
+    const r = await modelo(chamada('nico'), { aoFala: f => avisos.push(f) })
+    expect(avisos).toEqual([[{ orig: 'Hallo!', rom: '', pt: 'Oi!' }]])
+    expect(r!.r.fala[0].orig).toBe('Hallo!')
+  })
+
   it('registra pauta e fase no log JSONL quando presentes no contexto e omite quando ausentes', async () => {
     const linhas: Record<string, unknown>[] = []
     const cliente = { messages: { create: async () => ({

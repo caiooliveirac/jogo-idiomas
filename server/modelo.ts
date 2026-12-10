@@ -8,9 +8,9 @@ import {
   lerRespostaAssistente, montarPromptAssistente,
   type PedidoAssistente, type PromptAssistente, type ResultadoAssistente,
 } from '../src/core/conversa/assistente.ts'
-import { ESQUEMA_RESPOSTA, contextoCurto, fichaDoMorador, regrasComuns } from '../src/core/conversa/prompt.ts'
+import { ESQUEMA_RESPOSTA, contextoCurto, fichaDoMorador, regrasComuns, temperoDoTurno } from '../src/core/conversa/prompt.ts'
 import { custo, lerResposta, type Precos } from '../src/core/conversa/resposta.ts'
-import type { Contexto, Metricas, RespostaNpc } from '../src/core/conversa/tipos.ts'
+import type { Contexto, Fala, Metricas, RespostaNpc } from '../src/core/conversa/tipos.ts'
 import type { ChamadaModelo, Modelo } from '../src/core/conversa/turno.ts'
 
 export type ModoPensamento = 'disabled' | 'adaptive' | 'between_tools' | 'omitir'
@@ -87,7 +87,44 @@ export function criarControleOrcamento(opts: {
 }
 
 export type ChamadaModeloComSinal = ChamadaModelo & { signal?: AbortSignal }
-export type OpcoesChamadaModelo = { signal?: AbortSignal }
+/** `aoFala`: chamada UMA vez, assim que o array "fala" do JSON termina de chegar (streaming), antes do resto. */
+export type OpcoesChamadaModelo = { signal?: AbortSignal; aoFala?: (fala: Fala[]) => void }
+
+/**
+ * Lê o array "fala" de um JSON ainda incompleto (texto parcial do streaming). Devolve as falas só quando o array
+ * já fechou; antes disso, null. Varre respeitando strings e escapes para não confundir colchete dentro de texto.
+ */
+export function falaDoJsonParcial(texto: string): Fala[] | null {
+  const m = /"fala"\s*:\s*\[/.exec(texto)
+  if (!m) return null
+  const ini = m.index + m[0].length - 1
+  let prof = 0
+  let emStr = false
+  for (let i = ini; i < texto.length; i++) {
+    const ch = texto[i]
+    if (emStr) {
+      if (ch === '\\') i++
+      else if (ch === '"') emStr = false
+      continue
+    }
+    if (ch === '"') emStr = true
+    else if (ch === '[' || ch === '{') prof++
+    else if (ch === ']' || ch === '}') {
+      prof--
+      if (prof === 0) {
+        try {
+          const arr = JSON.parse(texto.slice(ini, i + 1)) as unknown
+          if (!Array.isArray(arr)) return null
+          const falas = arr.filter((x): x is Fala => Boolean(x) && typeof x === 'object'
+            && typeof (x as Fala).orig === 'string' && (x as Fala).orig.trim() !== '')
+            .map(x => ({ orig: x.orig, rom: typeof x.rom === 'string' ? x.rom : '', pt: typeof x.pt === 'string' ? x.pt : '' }))
+          return falas.length ? falas : null
+        } catch { return null }
+      }
+    }
+  }
+  return null
+}
 export type ModeloComSinal = (c: ChamadaModeloComSinal, opts?: OpcoesChamadaModelo) => Promise<{ r: RespostaNpc; m: Metricas } | null>
 export type { Modelo }
 
@@ -134,7 +171,9 @@ export function mensagens(c: ChamadaModelo): Msg[] {
     if (ult && ult.role === role) ult.content = `${ult.content as string}\n${t.texto}`
     else out.push({ role, content: t.texto })
   }
-  const final = `${contextoCurto(c.contexto)}\n\nJogador: ${c.entrada}`
+  // Tempero sorteado pelo jogo só em conversa livre (fora de cena-aula e de tarefa, que têm roteiro próprio).
+  const tempero = c.contexto.aula || c.contexto.pauta || c.contexto.tarefa ? '' : temperoDoTurno(c.ficha.id, c.entrada, c.historico.length)
+  const final = `${contextoCurto(c.contexto)}${tempero ? `\n${tempero}` : ''}\n\nJogador: ${c.entrada}`
   const ult = out[out.length - 1]
   if (ult && ult.role === 'user') ult.content = `${ult.content as string}\n${final}`
   else out.push({ role: 'user', content: final })
@@ -290,7 +329,7 @@ export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): Model
     }
     const t0 = Date.now()
     try {
-      const resp = await client.messages.create({
+      const params = {
         model: cfg.modelo,
         max_tokens: cfg.maxTokens,
         // Thinking explícito também no modo texto: o Qwen raciocina por padrão e gastava o max_tokens pensando.
@@ -301,7 +340,31 @@ export function criarModelo(cfg: ConfigModelo, client?: Anthropic | null): Model
         // Dois pontos de cache: o das regras é lido por qualquer morador do mesmo idioma; o da ficha, pelo mesmo morador.
         system: sistema(c),
         messages: mensagens(c),
-      }, signal ? { signal } : undefined)
+      } as Anthropic.MessageCreateParamsNonStreaming
+      const aoFala = opts?.aoFala
+      let resp: Anthropic.Message
+      if (aoFala && typeof client.messages.stream === 'function') {
+        // Streaming: a fala do morador sai assim que o array "fala" fecha (2–3 s), o resto (ensino, sugestões,
+        // memória) segue chegando. O resultado final é o mesmo da chamada sem streaming.
+        const st = client.messages.stream(params, signal ? { signal } : undefined)
+        let avisou = false
+        st.on('text', (_delta: string, snapshot: string) => {
+          if (avisou) return
+          const f = falaDoJsonParcial(snapshot)
+          if (!f) return
+          avisou = true
+          try { aoFala(f) } catch { /* quem escuta não derruba o turno */ }
+        })
+        try {
+          resp = await st.finalMessage()
+        } catch (e) {
+          // Streaming falhou sem ser cancelamento e sem a fala ter saído: tenta uma vez do jeito clássico.
+          if (avisou || signal?.aborted || ehErroAbortado(e)) throw e
+          resp = await client.messages.create(params, signal ? { signal } : undefined)
+        }
+      } else {
+        resp = await client.messages.create(params, signal ? { signal } : undefined)
+      }
       const latenciaMs = Date.now() - t0
       const texto = resp.content.map(b => (b.type === 'text' ? b.text : '')).join('')
       const u = resp.usage

@@ -127,7 +127,7 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     expect(r4?.ensino[2].nota).toBe('Mais direto no balcão.')
   })
   it('prompt (#852 / T-20): dois canais, premissa da relação, correção focada, continuidade e sem ensino opcional', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.19')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.20')
     for (const lang of ['en', 'de', 'fr', 'ja', 'zh', 'arz']) {
       const regras = regrasComuns(lang)
       expect(regras, lang).toContain('Premissa da relação')
