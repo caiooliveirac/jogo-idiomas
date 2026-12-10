@@ -263,19 +263,22 @@ async function tentarTurnoServidor(
 
 function montarEnredo2D(sessao: Sessao2D, npcId: string): string {
   const est = estadoCenaMala(sessao)
-  const base = enredoDoMorador(sessao.game, npcId, 210)
-  const partes: string[] = []
-  if (base) partes.push(base)
-  partes.push('O jogador é turista em Dublin aprendendo inglês; ensine registros e gramática em ensino.')
-  if (est.inspecionada && !est.resolvida) {
-    partes.push(`Etiqueta lida na plataforma 2: ${MALA_VERDE_OBJETO.etiqueta}.`)
-  }
+  const partes: string[] = ['O jogador é turista em Dublin aprendendo inglês; ensine registros e gramática em ensino.']
+  // O servidor recebe o contexto textual mesmo quando a cidade ainda não registra PautaAula.
+  // Priorize fatos/objetivos do MVP antes do resumo longo, respeitando o limite do endpoint.
   if (est.resolvida) {
     const desfecho = est.devolvida
       ? 'Mala verde já devolvida em mãos ao Eoin.'
       : 'Mala verde já registrada nos Achados e Perdidos com Ciarán.'
     partes.push(`${desfecho} Continue naturalmente sem encerrar: ${PAUTA_MALA.depois.assunto}`)
+  } else {
+    if (est.inspecionada) partes.push(`Etiqueta lida na plataforma 2: ${MALA_VERDE_OBJETO.etiqueta}.`)
+    if (npcId === 'ciaran') {
+      partes.push(`Modelos de registro: ${PAUTA_MALA.registros[0].frase} / ${PAUTA_MALA.registros[1].frase}. ${PAUTA_MALA.tentativa.regra}`)
+    }
   }
+  const base = enredoDoMorador(sessao.game, npcId, 210)
+  if (base) partes.push(base)
   return partes.join(' ').slice(0, 400)
 }
 
@@ -283,7 +286,7 @@ function montarMissao2D(sessao: Sessao2D, npcId: string): string {
   const est = estadoCenaMala(sessao)
   if (est.resolvida) return PAUTA_MALA.depois.assunto.slice(0, 160)
   const pend = cenaPendente(sessao.game, npcId)
-  if (pend) return pend.node
+  if (pend) return `${pend.node}: ${PAUTA_MALA.funcao}`.slice(0, 160)
   return PAUTA_MALA.funcao.slice(0, 160)
 }
 
@@ -1003,9 +1006,12 @@ export async function enviarFala2D(
   salvarSessao2D(sessao, agora)
 
   const estadoAtualizado = estadoCenaMala(sessao)
-  const sugestoes = resultado.resposta.sugestoes.length
-    ? resultado.resposta.sugestoes.map(s => ({ ...s }))
-    : sugestoesIniciais2D(sessao, npcId)
+  const alvoDaMala = !estadoAtualizado.resolvida && (
+    npcId === 'ciaran' || (estadoAtualizado.investigando && ['eoin', 'aoife', 'maeve'].includes(npcId))
+  )
+  const sugestoes = alvoDaMala || !resultado.resposta.sugestoes.length
+    ? sugestoesIniciais2D(sessao, npcId)
+    : resultado.resposta.sugestoes.map(s => ({ ...s }))
 
   return {
     resultado,

@@ -608,8 +608,9 @@ export function alvoInterativoAFrente(
 }
 
 /** Tenta dar um passo em grade na direção informada, aplicando portal automaticamente se o tile destino for um portal. */
-export function tentarMover(mapaId: MapaId, x: number, y: number, direcao: Direcao): ResultadoMovimento {
-  const m = obterMapa(mapaId)
+export function tentarMover(mapa: MapaId | Mapa2D, x: number, y: number, direcao: Direcao): ResultadoMovimento {
+  const m = resolverMapa(mapa)
+  const mapaId = m.id
   const { dx, dy } = DELTA_DIRECAO[direcao]
   const nx = x + dx
   const ny = y + dy

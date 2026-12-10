@@ -170,7 +170,6 @@ export function criarSessao2d(opcoes: OpcoesSessao2D = {}): Sessao2D {
   const rodar = async (npc: NpcId2D, texto: string): Promise<TurnoConversa2D> => {
     const antes = estado()
     const t = agora()
-    const notasAntes = new Set(sessao.notasEnsino)
     const r = await enviarFala2D(sessao, npc, texto, {
       agora: t, offline: opcoes.forcarLocal, fetch: opcoes.fetchImpl,
       endpoint: opcoes.apiBase ? opcoes.apiBase.replace(/\/+$/, '') + '/conversa/turno' : undefined,
@@ -183,10 +182,11 @@ export function criarSessao2d(opcoes: OpcoesSessao2D = {}): Sessao2D {
     return {
       npcId: npc, npcNome: n.rotulo, npcPapel: n.papel,
       falas: r.resultado.resposta.fala, sugestoes: r.sugestoes,
-      notas: sessao.notasEnsino.filter(n => n.npc === npc && !notasAntes.has(n)).map(n => ({
-        tipo: n.tipo, titulo: n.tipo === 'correcao' ? 'Correção' : 'Outra forma de dizer',
-        orig: n.orig, pt: n.pt, detalhe: n.nota,
-      })),
+      notas: [
+        ...r.resultado.resposta.ensino.map(n => ({ tipo: 'ensino' as const, titulo: 'Outra forma de dizer', orig: n.orig, pt: n.pt, detalhe: n.nota })),
+        ...r.resultado.resposta.reformulacao.map(n => ({ tipo: 'reformulacao' as const, titulo: 'Forma mais natural', orig: n.orig, pt: n.pt, detalhe: '' })),
+        ...r.resultado.resposta.correcao.map(n => ({ tipo: 'correcao' as const, titulo: 'Correção', orig: n.natural.orig, pt: n.natural.pt, detalhe: n.porque })),
+      ],
       origem: r.origem, custoUsd: r.resultado.metricas.custoUsd ?? 0,
       resolveuMalaAgora: antes !== 'resolvida' && estado() === 'resolvida',
       estadoMala: estado(), resultado: r.resultado,
@@ -197,7 +197,12 @@ export function criarSessao2d(opcoes: OpcoesSessao2D = {}): Sessao2D {
       turnosTotais: sessao.telemetria.turnosTotais, custoUsdTotal: sessao.telemetria.custoUsdTotal,
       totalPalavrasAprendidas: gerarCaderno().totalAprendidas,
       npcsConversados: mapa.listarTodosNpcs().filter(n => sessao.historicoPorNpc[n.id]?.length).map(n => n.id) }),
-    obterObjetivo: () => estadoCenaMala(sessao).objetivoAtual,
+    obterObjetivo: () => {
+      const e = estadoCenaMala(sessao)
+      if (!e.resolvida && e.pistaDono) return 'Encontre Eoin junto à ponte na rua e descreva a mala.'
+      if (!e.resolvida && e.investigando) return 'Pergunte a Maeve ou Aoife no pub The Liffey Lantern, ou volte ao Ciarán.'
+      return e.objetivoAtual
+    },
     definirNivel: n => { trocarNivel2D(sessao, n, agora()); notificar() },
     inspecionarMala: () => {
       const r = inspecionarMalaVerde(sessao, agora())

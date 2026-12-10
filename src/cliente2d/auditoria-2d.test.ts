@@ -13,9 +13,10 @@ import { enviarFala2D, abrirConversa2D } from './conversa.ts'
 import { montarCaderno2D } from './caderno.ts'
 import { partidaVazia, processarTurno } from '../core/conversa/turno.ts'
 import { PERCURSO_EN } from '../content/conversa/dublin.ts'
+import { dublin } from '../content/dublin.ts'
 import { curriculoEn } from '../content/curriculo/en.ts'
 import { criarModelo, somarCustoPorCenaNoLog } from '../../server/modelo.ts'
-import { precosDoModelo } from '../core/conversa/resposta.ts'
+import { custo, precosDoModelo } from '../core/conversa/resposta.ts'
 import type { PedidoTurno } from '../core/conversa/tipos.ts'
 
 const dist = resolve(import.meta.dirname, '../../dist')
@@ -100,6 +101,9 @@ describe('auditoria integrada de Dublin 2D', () => {
     const entrada = mapa.obterMapa('exterior').portais.find(p => p.destinoMapa === 'interior-connolly')!
     await tocar(entrada.x, entrada.y)
     expect(cliente.obterJogador().mapa).toBe('interior-connolly')
+    await tocar(10, 1)
+    expect(cliente.ui.painelAtivo()).toBe('nenhum')
+    expect(cliente.obterJogador()).toMatchObject({ x: 10, y: 1 })
     doc.getElementById('btn-caderno-2d')!.click()
     expect(cliente.ui.painelAtivo()).toBe('caderno')
     expect(doc.getElementById('caderno-2d-corpo')!.textContent).toContain('green bag')
@@ -107,6 +111,56 @@ describe('auditoria integrada de Dublin 2D', () => {
     expect(restaurada.obterObjetivo()).toContain('Cena concluída')
     expect(restaurada.gerarCaderno().vocabulario.some(v => v.termo === 'green bag')).toBe(true)
     cliente.destruir()
+  })
+
+  it('não permite cruzar turnos enquanto a abertura está pendente; falha de rede libera diálogo', async () => {
+    let liberar!: () => void
+    let chamadas = 0
+    const fetchMock = (async () => {
+      chamadas++
+      await new Promise<void>(r => { liberar = r })
+      return new Response('', { status: 503 })
+    }) as typeof fetch
+    const { cliente, doc } = criarAmbienteTeste2D({ forcarLocal: false, fetchImpl: fetchMock })
+    cliente.tocarNoTile(3, 5)
+    concluirCaminhoToque(cliente, 40)
+    await drenarMicrotarefas()
+    expect(cliente.ui.painelAtivo()).toBe('dialogo')
+    const input = doc.getElementById('dialogo-2d-input')!
+    expect(input.disabled).toBe(true)
+    input.value = 'Can I help?'
+    doc.getElementById('dialogo-2d-form')!.dispatch('submit')
+    doc.getElementById('btn-caderno-2d')!.click()
+    expect(cliente.ui.fecharPainelAtivo()).toBe(false)
+    expect(chamadas).toBe(1)
+    liberar()
+    await drenarMicrotarefas()
+    expect(input.disabled).toBe(false)
+    expect(cliente.ui.fecharPainelAtivo()).toBe(true)
+    expect(cliente.sessao.obterEstado().turnosTotais).toBe(1)
+    cliente.destruir()
+  })
+
+  it('timeout inclui corpo HTTP que nunca termina e restaura a conversa local', async () => {
+    const sessao = criarSessao2D({ storage: null })
+    const fetchMock = (async () => new Response(new ReadableStream({ start() {} }))) as typeof fetch
+    const r = await abrirConversa2D(sessao, 'ciaran', { fetch: fetchMock, timeoutMs: 20 })
+    expect(r.motivoFallback).toBe('timeout')
+    expect(r.origem).toBe('local')
+    expect(r.resultado.resposta.fala.length).toBeGreaterThan(0)
+  })
+
+  it('inventário CC0 cobre todos os recursos visuais efetivamente usados', () => {
+    const creditos = readFileSync(resolve(import.meta.dirname, 'CREDITOS-2D.md'), 'utf8')
+    expect(creditos).toContain('CC0-1.0')
+    expect(Object.keys(sprites.TILES_SPRITES).sort()).toEqual(Object.keys(mapa.TILES_META).sort())
+    expect(Object.keys(sprites.TILES_SPRITES)).toHaveLength(28)
+    expect(Object.keys(sprites.TILES_ANIMADOS)).toEqual(['agua'])
+    expect(Object.values(sprites.SPRITE_JOGADOR).flat()).toHaveLength(8)
+    expect(Object.keys(sprites.OBJETOS_SPRITES)).toEqual(['mala-verde'])
+    expect(Object.keys(sprites.SPRITES_NPCS).sort()).toEqual([...mapa.NPCS_DUBLIN_2D].sort())
+    expect(Object.keys(sprites.RETRATOS_NPCS).sort()).toEqual([...mapa.NPCS_DUBLIN_2D].sort())
+    for (const grupo of ['28 tipos (29 frames)', '1 sprite', '8 frames', '6 sprites + 6 retratos']) expect(creditos).toContain(grupo)
   })
 
   it.skipIf(!existsSync(resolve(dist, '2d/index.html')))('audita os chunks reais após build: nenhum renderizador 3D e JS abaixo de 1 MiB', () => {
@@ -142,8 +196,8 @@ describe('auditoria integrada de Dublin 2D', () => {
       // processarTurno chama montarContexto e monta histórico real antes do modelo.
       // Descartamos a fala sintética e usamos o fallback real para manter o roteiro reproduzível.
       const resultado = await processarTurno(partida, ped, {
-        fichas: sessao.fichas, percurso: PERCURSO_EN, itens: curriculoEn.itens, pautas: [sessao.pauta],
-        agora: ped.tJogo, modelo: async c => { await modelo(c); return null },
+        fichas: sessao.fichas, percurso: PERCURSO_EN, itens: curriculoEn.itens, pautas: dublin.pautas, // mesma fonte de server/conversa.ts, sem inventar configuração
+        agora, modelo: async c => { await modelo(c); return null },
       })
       return new Response(JSON.stringify(resultado))
     }) as typeof fetch
@@ -167,8 +221,11 @@ describe('auditoria integrada de Dublin 2D', () => {
     expect(mala.totalUsd + posMala.totalUsd).toBeCloseTo(resumo.totalUsd, 8)
     expect(resumo.totalUsd).toBeCloseTo(gasto, 8)
     expect(resumo.totalUsd).toBeGreaterThan(0)
-    expect(resumo.totalUsd).toBeLessThan(1)
+    expect(resumo.totalUsd).toBeLessThan(0.6)
     expect(logs.every(l => Number.isFinite(l.custoUsd) && l.ok)).toBe(true)
-    console.log('CUSTO_2D', JSON.stringify({ modelo: nomeModelo, medicoes, resumo, malaUsd: mala.totalUsd, posMalaUsd: posMala.totalUsd }))
+    const haiku = (linhas: typeof logs) => linhas.reduce((acc, l) => acc + custo({
+      entrada: Number(l.entrada), saida: Number(l.saida), cacheLeitura: Number(l.cacheLeitura), cacheEscrita: Number(l.cacheEscrita),
+    }, precosDoModelo('claude-haiku-5-5')), 0)
+    console.log('CUSTO_2D', JSON.stringify({ haikuMalaUsd: haiku(logs.slice(0, 6)), haikuPosMalaUsd: haiku(logs.slice(6)), modelo: nomeModelo, medicoes, resumo, malaUsd: mala.totalUsd, posMalaUsd: posMala.totalUsd }))
   })
 })
