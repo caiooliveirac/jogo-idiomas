@@ -1,0 +1,4 @@
+> zonas
+> node scripts/zonas.mjs --base origin/main --zona cidade:freiburg
+
+dentro da zona cidade:freiburg (2 arquivos)
