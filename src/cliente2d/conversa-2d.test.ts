@@ -151,7 +151,8 @@ describe('Cliente 2D · sessão, mala verde e pauta de Dublin', () => {
     expect(estadoCenaMala(restaurada).etapa).toBe('chegada')
     expect(restaurada.game.state.flags).toEqual([])
     expect(Object.keys(restaurada.game.state.vocab.entries)).toHaveLength(0)
-    expect(storage.dados.has(CHAVE_STORAGE_2D)).toBe(false)
+    expect(storage.dados.has(CHAVE_STORAGE_2D)).toBe(true)
+    expect(criarSessao2D({ storage }).nivel).toBe(restaurada.nivel)
   })
 
   it('monta PautaAula fiel a PAUTA_MALA e fornece sugestões iniciais clicáveis para iniciantes', () => {

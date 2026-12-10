@@ -528,6 +528,7 @@ export function reiniciarCena2D(
   sessao.telemetria = telemetriaVazia2D()
   sessao.sequenciaTurno = 0
   sessao.atualizadoEm = agora
+  salvarSessao2D(sessao, agora)
   return sessao
 }
 
@@ -574,6 +575,7 @@ export function inspecionarMalaVerde(sessao: Sessao2D, agora = Date.now()): Resu
     })
     termosSalvos.push({ termo, pt, itemId })
   }
+  if (estadoCenaMala(sessao).resolvida) marcarMalaResolvidaNoDiario2D(sessao)
   s.memoryRevision++
   salvarSessao2D(sessao, agora)
   return {

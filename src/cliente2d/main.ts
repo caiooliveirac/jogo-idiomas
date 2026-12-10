@@ -119,9 +119,22 @@ function criarJogadorInicial(mapaMod: ModuloMapa2D): EstadoJogador2D {
 export function montarCliente2D(opcoes: OpcoesCliente2D = {}): Cliente2DHandle {
   const doc = opcoes.doc ?? document
   const win = opcoes.win !== undefined ? opcoes.win : (doc.defaultView ?? (typeof window !== 'undefined' ? window : null))
-  const mapaMod = opcoes.mapaMod ?? MAPA_2D
+  const mapaBase = opcoes.mapaMod ?? MAPA_2D
   const spritesMod = opcoes.spritesMod ?? SPRITES_2D
   const sessao = opcoes.sessao ?? criarSessao2d(opcoes.sessaoOpcoes)
+  // Depois da entrega, a mala sai fisicamente da plataforma: render, BFS e colisão
+  // consultam a mesma projeção, sem mutar os dados compartilhados do mapa.
+  let malaResolvida = sessao.obterEstado().estadoMala === 'resolvida'
+  const connollySemMala = { ...mapaBase.obterMapa('interior-connolly'), objetos: [] }
+  const obterMapa: ModuloMapa2D['obterMapa'] = id =>
+    id === 'interior-connolly' && malaResolvida
+      ? connollySemMala : mapaBase.obterMapa(id)
+  const mapaMod: ModuloMapa2D = {
+    ...mapaBase,
+    obterMapa,
+    tentarMover: (m, x, y, dir) => mapaBase.tentarMover(typeof m === 'string' ? obterMapa(m) : m, x, y, dir),
+    alvoInterativoAFrente: (m, x, y, dir) => mapaBase.alvoInterativoAFrente(typeof m === 'string' ? obterMapa(m) : m, x, y, dir),
+  }
 
   let app = doc.getElementById('app-2d')
   if (!app) {
@@ -161,8 +174,10 @@ export function montarCliente2D(opcoes: OpcoesCliente2D = {}): Cliente2DHandle {
   }
 
   const sincronizarHud = () => {
+    const estado = sessao.obterEstado()
+    malaResolvida = estado.estadoMala === 'resolvida'
     const mapaAtual = mapaMod.obterMapa(jogador.mapa)
-    ui.atualizarHud(mapaAtual.nome, sessao.obterObjetivo(), sessao.obterEstado())
+    ui.atualizarHud(mapaAtual.nome, sessao.obterObjetivo(), estado)
   }
 
   const ui = criarUI2D({
@@ -213,9 +228,11 @@ export function montarCliente2D(opcoes: OpcoesCliente2D = {}): Cliente2DHandle {
 
     if (alvo.tipo === 'npc') {
       ui.abrirConversaNpc(alvo.npc.id, alvo.npc.rotulo, alvo.npc.papel, null)
-      const turno = await sessao.abrirConversa(alvo.npc.id)
-      if (ui.painelAtivo() === 'dialogo' && ui.npcAtual() === alvo.npc.id) {
-        ui.exibirTurnoNpc(turno)
+      try {
+        const turno = await sessao.abrirConversa(alvo.npc.id)
+        if (ui.painelAtivo() === 'dialogo' && ui.npcAtual() === alvo.npc.id) ui.exibirTurnoNpc(turno)
+      } catch {
+        ui.falhaAbertura()
       }
       sincronizarHud()
       return alvo
@@ -341,7 +358,7 @@ export function montarCliente2D(opcoes: OpcoesCliente2D = {}): Cliente2DHandle {
     obterEstado: () => ({
       jogador,
       destinoToque,
-      mostrarMala: true,
+      mostrarMala: !malaResolvida,
       opacidadeFade,
       tempoMs,
     }),
@@ -400,7 +417,7 @@ export function montarCliente2D(opcoes: OpcoesCliente2D = {}): Cliente2DHandle {
   const bootCard = doc.getElementById('boot-2d')
   if (bootCard) bootCard.hidden = true
   const statusEl = doc.getElementById('boot-2d-status')
-  if (statusEl) statusEl.textContent = 'Motor 2D pronto (Canvas 2D · sem Three.js).'
+  if (statusEl) statusEl.textContent = 'Motor 2D pronto (Canvas 2D · Canvas puro).'
 
   return {
     canvas: canvasEl,

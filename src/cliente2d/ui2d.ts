@@ -35,6 +35,7 @@ export interface OpcoesUI2D {
 export interface ControladorUI2D {
   readonly atualizarHud: (local: string, objetivo: string, estado: EstadoSessao2D) => void
   readonly abrirConversaNpc: (npcId: NpcId2D, nome: string, papel: string, turno?: TurnoConversa2D | null) => void
+  readonly falhaAbertura: () => void
   readonly exibirTurnoNpc: (turno: TurnoConversa2D) => void
   readonly abrirInspecaoMala: (info: InfoMala2D) => void
   readonly abrirInspecaoPlaca: (placa: PlacaNoMapa) => void
@@ -95,6 +96,7 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
   const desinscrever: (() => void)[] = []
 
   const mudarPainel = (novo: PainelAtivo2D) => {
+    if (novo !== 'dialogo') inputResposta.blur?.()
     painel = novo
     caixaDialogo.hidden = novo !== 'dialogo' && novo !== 'inspecao'
     modalCaderno.hidden = novo !== 'caderno'
@@ -128,7 +130,7 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
     btn.type = 'button'
     btn.dataset.nivel = nv
     btn.setAttribute('aria-pressed', nv === 'A1' ? 'true' : 'false')
-    const onClick = () => aoMudarNivel(nv)
+    const onClick = () => { if (!enviando && (painel !== 'dialogo' || ultimoTurno)) aoMudarNivel(nv) }
     btn.addEventListener('click', onClick)
     desinscrever.push(() => btn.removeEventListener('click', onClick))
     botoesNivel.set(nv, btn)
@@ -352,16 +354,18 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
   const enviarTextoAtual = async (texto: string, deSugestao: boolean) => {
     const alvoNpc = npcAtivo
     const limpo = texto.trim()
-    if (!alvoNpc || !limpo || enviando) return
+    if (!alvoNpc || !limpo || enviando || !ultimoTurno) return
     enviando = true
     btnEnviar.disabled = true
-    inputResposta.disabled = true
     try {
       inputResposta.value = ''
       const turno = await aoEnviarFala(alvoNpc, limpo, deSugestao)
       if (painel === 'dialogo' && npcAtivo === alvoNpc) {
         exibirTurnoNpc(turno)
       }
+    } catch {
+      if (!inputResposta.value) inputResposta.value = limpo
+      corpoFalas.appendChild(criarEl(doc, 'p', 'dialogo-gba-en', 'Não foi possível enviar. Tente novamente.'))
     } finally {
       enviando = false
       btnEnviar.disabled = false
@@ -475,6 +479,9 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
   ) => {
     npcAtivo = npcId
     ultimoTurno = turno ?? null
+    inputResposta.disabled = !turno
+    btnEnviar.disabled = !turno
+    inputResposta.value = ''
     retratoWrap.hidden = false
     btnTraducao.hidden = false
     formResposta.hidden = false
@@ -499,6 +506,8 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
 
   const exibirTurnoNpc = (turno: TurnoConversa2D) => {
     ultimoTurno = turno
+    inputResposta.disabled = false
+    btnEnviar.disabled = enviando
     npcAtivo = turno.npcId
     nomeEl.textContent = turno.npcNome
     papelEl.textContent = turno.npcPapel
@@ -560,6 +569,7 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
   }
 
   const abrirCaderno = (resumoPassado?: ResumoCaderno2D) => {
+    if (enviando || (painel === 'dialogo' && !ultimoTurno)) return
     const dados = resumoPassado ?? aoAbrirCaderno()
     limparFilhos(cadernoCorpo)
 
@@ -626,7 +636,7 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
   }
 
   const fecharPainelAtivo = (): boolean => {
-    if (painel === 'nenhum') return false
+    if (painel === 'nenhum' || enviando || (painel === 'dialogo' && !ultimoTurno)) return false
     mudarPainel('nenhum')
     return true
   }
@@ -634,6 +644,7 @@ export function criarUI2D(opcoes: OpcoesUI2D): ControladorUI2D {
   return {
     atualizarHud,
     abrirConversaNpc,
+    falhaAbertura: () => mudarPainel('nenhum'),
     exibirTurnoNpc,
     abrirInspecaoMala,
     abrirInspecaoPlaca,
