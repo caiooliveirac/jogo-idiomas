@@ -1,0 +1,20 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/ui/progresso.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1044[2mms[22m[39m
+   [32m✓[39m telas do Caderno [2m(5)[22m
+     [33m[2m✓[22m[39m habilidades com poucas amostras dizem isso e apontam uma oportunidade que existe; revisões dizem o porquê[33m 406[2mms[22m[39m
+   [32m✓[39m a conta no aparelho [2m(4)[22m
+     [33m[2m✓[22m[39m fila grande, memória dos moradores e vocabulário sobem em pedidos de menos de 64 KB (limite do servidor)[33m 513[2mms[22m[39m
+ [32m✓[39m src/core/conversa/freiburg.test.ts [2m([22m[2m56 tests[22m[2m)[22m[33m 675[2mms[22m[39m
+ [32m✓[39m src/core/conversa/freiburg-ficha-rica.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 516[2mms[22m[39m
+ [32m✓[39m src/core/conversa/freiburg-oportunidade.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 176[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m95 passed[39m[22m[90m (95)[39m
+[2m   Start at [22m 01:26:17
+[2m   Duration [22m 5.35s[2m (tests 60%, import 30%, transform 9%)[22m
+
+[2m    Isolate [22m [33m4 workers spawned[39m[2m · ~130ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~391ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

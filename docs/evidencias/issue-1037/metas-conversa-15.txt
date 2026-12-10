@@ -1,0 +1,5 @@
+
+> metas
+> node scripts/metas.mjs freiburg --eixo conversa --minimo 15
+
+Freiburg · Münsterplatz · moradores com ficha rica na conversa livre: 15 / 15 ✓ bateu, pare aqui
