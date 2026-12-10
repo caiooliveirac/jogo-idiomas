@@ -11,8 +11,10 @@ import { kyoto } from '../../content/kyoto.ts'
 import { kyotoMapa } from '../../content/kyoto-mapa.ts'
 import { rpg } from '../../content/rpg.ts'
 import { world } from '../../content/world.ts'
+import { CANONICAL_KNOWLEDGE } from '../conhecimento.ts'
 import { newGame } from '../game.ts'
 import { validateContentPurity } from '../validar-conteudo.ts'
+import { fichasDaCidade } from './ficha-derivada.ts'
 import { substituiCena } from './gatilho.ts'
 import { respostaLocal } from './local.ts'
 import { acharItens, aplicarMemoria, boatosDentroDoMundo, dispensarPorNivel, memoriaVazia, registroVazio, unidadeAtual, unidadeConcluida, validarAcao } from './motor.ts'
@@ -23,7 +25,9 @@ import { montarContexto, partidaVazia, processarTurno, relacao, type Modelo } fr
 const ITENS = curriculoDe('ja')!.itens
 const IDS = new Set(ITENS.map(i => i.id))
 const F = FICHAS_KYOTO
+const SEIS_NO_UNICO = ['fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'tanaka'] as const
 const NOVOS = ['fumiko', 'kazuo', 'kosei'] as const
+const PROMOVIDOS = ['sakura', 'yuki', 'daiki', 'ren', 'aoi', 'sora', 'sota', 'naoko', 'sato', 'kenji', 'yamada', 'mika'] as const
 const resp = (over: Partial<RespostaNpc> = {}): RespostaNpc => ({ fala: [{ orig: 'そうですか。', rom: 'Sō desu ka.', pt: 'É mesmo?' }], sentido: '', entendeu: true, reformulacao: [], correcao: [], ensino: [], sugestoes: [], lembrar: [], mencionadas: [], cumpridas: [], apelido: '', improvisos: [], assunto: 'casa', acao: 'nenhuma', item: '', ...over })
 const ped = (turno: string, entrada: string, over: Partial<PedidoTurno> = {}): PedidoTurno => ({ turno, cidade: 'kyoto', npc: 'haruto', entrada, nivel: 'A1', hora: 10, tJogo: Date.UTC(2026, 11, 7, 10), dinheiro: 1000, missao: '', revisar: [], camadas: { rom: false, pt: true }, sugestoesMostradas: [], ...over })
 const semApi: Modelo = async () => null
@@ -32,18 +36,23 @@ const local = (npc: string, entrada: string, turno = 0) => respostaLocal({ ficha
 const lem = (texto: string, privada = false) => ({ tipo: 'contou' as const, texto, importancia: 3 as const, privada, quem: '' as const, corrige: '' })
 
 describe('Kyoto: fichas canônicas', () => {
-  it('exatamente 6 moradores que já existem na cidade, com corpo, sem if nem capítulos, e cadências 2/2/2', () => {
-    expect(Object.keys(FICHAS.kyoto).sort()).toEqual(['fumiko', 'haruto', 'kazuo', 'kosei', 'mei', 'tanaka'])
+  it('18/18 moradores com ficha autoral (6 de nó único sem capítulos + 12 promovidos com cenaPrimeiro), cadências 2/2/2 nos 6 originais', () => {
+    expect(Object.keys(FICHAS.kyoto).sort()).toEqual([...SEIS_NO_UNICO, ...PROMOVIDOS].sort())
     const npcs = world.cities.kyoto!.content.npcs
+    expect(Object.keys(F)).toHaveLength(npcs.length)
     for (const id of Object.keys(F)) {
       const n = npcs.find(x => x.id === id)
       expect(n?.modelo, id).toBeTruthy()
       expect(n?.if, id).toBeUndefined()
-      expect(n?.capitulos, id).toBeUndefined()
       expect(F[id]).toMatchObject({ id, cidade: 'kyoto', lang: 'ja' })
     }
+    for (const id of SEIS_NO_UNICO) {
+      const n = npcs.find(x => x.id === id)
+      expect(n?.capitulos, id).toBeUndefined()
+      expect(F[id].cenaPrimeiro, id).toBeUndefined()
+    }
     const cad: Record<string, number> = {}
-    for (const f of Object.values(F)) cad[f.cadencia] = (cad[f.cadencia] ?? 0) + 1
+    for (const id of SEIS_NO_UNICO) cad[F[id].cadencia] = (cad[F[id].cadencia] ?? 0) + 1
     expect(cad).toEqual({ contador: 2, lacônico: 2, perguntador: 2 })
     expect([F.fumiko.cadencia, F.kazuo.cadencia, F.kosei.cadencia]).toEqual(['perguntador', 'contador', 'lacônico'])
     expect(PERCURSOS.ja).toBe(PERCURSO_JA)
@@ -60,15 +69,21 @@ describe('Kyoto: fichas canônicas', () => {
     expect(MEI.objetos.map(o => o.orig)).toEqual(['ほうき', 'スケッチブック'])
     expect(MEI.encontros).toEqual([{ com: 'haruto', hora: 9 }, { com: 'tanaka', hora: 18 }])
   })
-  it('encontros simétricos nos dois triângulos; os originais não se encontram com os novos', () => {
+  it('encontros simétricos nos 6 triângulos (2 originais intactos + 4 fios); originais não cruzam com novos nem promovidos', () => {
     for (const f of Object.values(F)) for (const e of f.encontros) {
       expect(F[e.com], `${f.id} → ${e.com}`).toBeDefined()
       expect(F[e.com].encontros, `${e.com} ↔ ${f.id}`).toContainEqual({ com: f.id, hora: e.hora })
     }
     const pares = new Set(Object.values(F).flatMap(f => f.encontros.map(e => [f.id, e.com].sort().join('-'))))
-    expect([...pares].sort()).toEqual(['fumiko-kazuo', 'fumiko-kosei', 'haruto-mei', 'haruto-tanaka', 'kazuo-kosei', 'mei-tanaka'])
+    expect([...pares].sort()).toEqual([
+      'aoi-mika', 'aoi-yamada', 'daiki-kenji', 'daiki-sora',
+      'fumiko-kazuo', 'fumiko-kosei', 'haruto-mei', 'haruto-tanaka',
+      'kazuo-kosei', 'kenji-sora', 'mei-tanaka', 'mika-yamada',
+      'naoko-ren', 'naoko-sato', 'ren-sato', 'sakura-sota', 'sakura-yuki', 'sota-yuki',
+    ])
     for (const id of ['haruto', 'tanaka', 'mei']) expect(F[id].encontros.every(e => ['haruto', 'tanaka', 'mei'].includes(e.com)), id).toBe(true)
     for (const id of NOVOS) expect(F[id].encontros.every(e => (NOVOS as readonly string[]).includes(e.com)), id).toBe(true)
+    for (const id of PROMOVIDOS) expect(F[id].encontros.every(e => (PROMOVIDOS as readonly string[]).includes(e.com)), id).toBe(true)
     expect(F.fumiko.encontros).toEqual([{ com: 'kosei', hora: 8 }, { com: 'kazuo', hora: 11 }])
     expect(F.kazuo.encontros).toEqual([{ com: 'fumiko', hora: 11 }, { com: 'kosei', hora: 16 }])
     expect(F.kosei.encontros).toEqual([{ com: 'fumiko', hora: 8 }, { com: 'kazuo', hora: 16 }])
@@ -389,11 +404,12 @@ describe('Kyoto #791: Tanaka confirma venda citando o dango (local e API); pergu
 })
 
 describe('Kyoto: gatilho não engole a cena', () => {
-  it('substituiCena é true para os 6 moradores de Kyoto (nó único, sem capítulos)', () => {
+  it('substituiCena é true para os 6 de nó único e false para os 12 promovidos (cenaPrimeiro: true)', () => {
     const g = newGame(kyoto, kyotoMapa, 'A1', { now: 1000 }, rpg)
-    for (const id of Object.keys(F)) expect(substituiCena(g, id), id).toBe(true)
+    for (const id of SEIS_NO_UNICO) expect(substituiCena(g, id), id).toBe(true)
+    for (const id of PROMOVIDOS) expect(substituiCena(g, id, true), id).toBe(false)
     const k = world.cities.kyoto!.content
-    expect(k.npcs.filter(n => FICHAS.kyoto[n.id]).every(n => !n.capitulos?.length)).toBe(true)
+    expect(k.npcs.filter(n => FICHAS.kyoto[n.id] && !FICHAS.kyoto[n.id]?.cenaPrimeiro).every(n => !n.capitulos?.length)).toBe(true)
   })
 })
 
@@ -423,7 +439,9 @@ describe('Kyoto #492: revisão adversarial (regressões)', () => {
     for (const id of Object.keys(F)) for (const t of ['oishii desu', 'toire wa doko desu ka', 'omoshiroi', 'koi']) {
       expect(local(id, t).sentido, `${id}: ${t}`).not.toBe('cumprimentou')
     }
-    expect(local('kazuo', 'toire wa doko desu ka').fala[0].orig).toBe('トイレです。')
+    // "Onde fica o banheiro?" não é identificação de objeto. O modo local deve admitir o limite.
+    expect(local('kazuo', 'toire wa doko desu ka')).toMatchObject({ limiteLocal: true, entendeu: false })
+    expect(local('kazuo', 'toire wa nan desu ka').fala[0].orig).toBe('トイレです。')
     // "oi", "olá", "bom dia" em português continuam cumprimentando
     for (const id of Object.keys(F)) for (const t of ['oi', 'Oi!', 'oii', 'olá', 'ola, tudo bem?', 'bom dia']) {
       expect(local(id, t).sentido, `${id}: ${t}`).toBe('cumprimentou')
@@ -497,5 +515,69 @@ describe('Kyoto #492: revisão adversarial (regressões)', () => {
     expect(u.alvos).toContain('ja.gram.ta-koto-ga-aru')
     expect(u.oportunidades.some(o => o.includes('たことがありますか'))).toBe(true)
     expect(acharItens('ja', ITENS, 'お寺のそうじをしたことがありますか')).toEqual(expect.arrayContaining(['ja.gram.ta-koto-ga-aru', 'ja.lex.そうじ']))
+  })
+})
+
+describe('Kyoto #866: 18/18 fichas autorais, cenaPrimeiro, genero e jeitoDeEnsinar', () => {
+  it('fichasDaCidade retorna 18 fichas autorais e 0 derivadas', () => {
+    const todas = fichasDaCidade(kyoto, FICHAS_KYOTO, CANONICAL_KNOWLEDGE.npcs)
+    expect(Object.keys(todas)).toHaveLength(18)
+    expect(Object.values(todas).filter(f => f.derivada)).toHaveLength(0)
+    for (const n of kyoto.npcs) expect(todas[n.id], n.id).toBe(FICHAS_KYOTO[n.id])
+  })
+
+  it('todas as 18 fichas têm jeitoDeEnsinar preenchido, distinto e emitido no prompt estável', () => {
+    const jeitos = Object.values(F).map(f => f.jeitoDeEnsinar?.trim() ?? '')
+    for (const f of Object.values(F)) {
+      expect(f.jeitoDeEnsinar?.trim().length ?? 0, f.id).toBeGreaterThanOrEqual(40)
+      expect(sistemaEstavel(f), f.id).toContain(`Jeito de ensinar: ${f.jeitoDeEnsinar!.trim()}`)
+      expect(['f', 'm'], `${f.id} genero`).toContain(f.genero)
+    }
+    expect(new Set(jeitos).size).toBe(18)
+  })
+
+  it('os 12 promovidos têm cenaPrimeiro: true, genero coerente, 4 objetos, 7 campos locais e zero venda', () => {
+    const generosEsperados: Record<(typeof PROMOVIDOS)[number], 'f' | 'm'> = {
+      sakura: 'f', yuki: 'm', daiki: 'm', ren: 'm', aoi: 'f', sora: 'm',
+      sota: 'm', naoko: 'f', sato: 'm', kenji: 'm', yamada: 'm', mika: 'f',
+    }
+    for (const id of PROMOVIDOS) {
+      const f = F[id]
+      expect(f.derivada, id).toBeUndefined()
+      expect(f.cenaPrimeiro, id).toBe(true)
+      expect(f.genero, id).toBe(generosEsperados[id])
+      expect(f.oferece, id).toBeUndefined()
+      expect(f.objetos.length, id).toBe(4)
+      for (const o of f.objetos) expect(o.orig && o.rom && o.pt && o.nota, `${id}: ${o.orig}`).toBeTruthy()
+      const primeiras = f.objetos.map(o => o.pt.toLowerCase().split(/[ ,(]/).find(w => w && !['o', 'a', 'os', 'as', 'um', 'uma', 'dois', 'duas'].includes(w)))
+      expect(new Set(primeiras).size, id).toBe(4)
+      expect(Object.keys(f.local).sort(), id).toEqual(['despedida', 'naoEntendi', 'obrigado', 'outro', 'pergunta', 'retorno', 'saudacao'])
+      for (const falas of Object.values(f.local)) {
+        expect(falas.length, id).toBeGreaterThan(0)
+        for (const x of falas) {
+          expect(x.orig && x.rom && x.pt, `${id}: ${x.orig}`).toBeTruthy()
+          expect(x.rom, `${id}: ${x.orig}`).not.toMatch(/\b(douzo|sou desu|mou|arigatou|ohayou|kouhii|youkoso|ryokou)\b/i)
+        }
+      }
+      const s = sistemaEstavel(f)
+      expect(s, id).not.toContain('()')
+      expect(s, id).not.toMatch(/mandarim|árabe/)
+    }
+  })
+
+  it('modo local dos 12 promovidos: saudações, objetos em orig/rom/pt, nome e sem sequestro de frases comuns', () => {
+    for (const id of PROMOVIDOS) {
+      expect(local(id, 'こんにちは').sentido, id).toBe('cumprimentou')
+      expect(local(id, 'ありがとう').sentido, id).toBe('agradeceu')
+      expect(local(id, 'わかりません').sentido, id).toBe('não entendeu')
+      expect(local(id, 'さようなら'), id).toMatchObject({ sentido: 'despedida', acao: 'despedir' })
+      expect(local(id, 'わたしはカイオです').lembrar[0]?.texto, id).toBe('o jogador se chama カイオ')
+      expect(local(id, 'だんごをください').acao, id).toBe('nenhuma')
+      for (const o of F[id].objetos) {
+        expect(local(id, o.orig, 0).fala[0].orig, `${id} orig ${o.orig}`).toBe(`${o.orig}です。`)
+        expect(local(id, o.rom, 1).fala[0].orig, `${id} rom ${o.rom}`).toBe(`${o.orig}です。`)
+        expect(local(id, `o que é ${o.pt}?`, 2).fala[0].orig, `${id} pt ${o.pt}`).toBe(`${o.orig}です。`)
+      }
+    }
   })
 })

@@ -1,0 +1,234 @@
+{
+  "geradoEm": "2026-12-09T06:02:26.862Z",
+  "cidade": "dublin",
+  "npc": "maeve",
+  "cenario": "maeve",
+  "urlRemota": false,
+  "nivel": "A1",
+  "perfilGrafico": "leve (WebGL por software; dimensões CSS inalteradas)",
+  "limiares": {
+    "leituraMinPx": 14,
+    "falaMinPx": 16,
+    "alvoMinPx": 44,
+    "maxSubpaineis": 1,
+    "margemCenaMinPx": 80
+  },
+  "viewports": [
+    {
+      "viewport": {
+        "id": "mobile",
+        "largura": 390,
+        "altura": 844,
+        "mobile": true,
+        "hasTouch": true,
+        "deviceScaleFactor": 2
+      },
+      "conversaLivre": {
+        "aberto": true,
+        "totalTextos": 66,
+        "totalFalas": 9,
+        "totalAlvos": 61,
+        "menorLeituraPx": 14,
+        "menorFalaPx": 18,
+        "menorAlvoLarguraPx": 44,
+        "menorAlvoAlturaPx": 44,
+        "menorAlvoPx": 44,
+        "textosAbaixoPiso": [],
+        "falasAbaixoPiso": [],
+        "alvosAbaixoPiso": [],
+        "subpaineisAbertos": 0,
+        "maxSubpaineisObservados": 1,
+        "maxCamposObservados": 1,
+        "maxMicsObservados": 1,
+        "campoDentroViewport": true,
+        "falaVisivel": true,
+        "respostasVisiveis": 3,
+        "respostasTotal": 3,
+        "focoAutomatico": false,
+        "cenaVisivel": true,
+        "painelRect": {
+          "left": 0,
+          "top": 219.453125,
+          "right": 390,
+          "bottom": 844,
+          "width": 390,
+          "height": 624.546875
+        },
+        "campoRect": {
+          "left": 58,
+          "top": 742,
+          "right": 332,
+          "bottom": 786,
+          "width": 274,
+          "height": 44
+        }
+      },
+      "cenario": {
+        "nome": "maeve",
+        "npc": "maeve",
+        "turnos": [
+          {
+            "etapa": "abertura",
+            "entrada": "",
+            "turnoId": "t-mxfq0vqi-5fiuscw8",
+            "origem": "api",
+            "motivoLocal": null,
+            "detalheLocal": "",
+            "falas": [
+              "Hi! Welcome to Trinity! Have you seen the Book of Kells yet?",
+              "The monks spent years illuminating every single page by hand."
+            ],
+            "sugestoesVisiveis": [
+              "Yes, I love it!",
+              "What is the Book of Kells?",
+              "Who wrote the manuscript?"
+            ],
+            "rodape": ""
+          },
+          {
+            "etapa": "falha-simulada",
+            "entrada": "Yes, I love it! What can you tell me about these monks?",
+            "turnoId": "t-mxfq0y1q-j6y9a6cv",
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "teto-diario",
+            "limiteLocal": true,
+            "perguntaPreservada": true,
+            "controleRetomarVisivel": true,
+            "baloesJogador": 1,
+            "repetiuAbertura": false,
+            "sugestoesSemApresentacaoGenerica": true,
+            "falas": [
+              "Sorry, I’m a bit tied up right now. Catch me in a minute!"
+            ],
+            "sugestoesVisiveis": [
+              "It’s beautiful!",
+              "What is the library?",
+              "What is the Book of Kells?"
+            ],
+            "rodape": "modelo indisponível ou no limite agora: modo local"
+          },
+          {
+            "etapa": "retomada",
+            "entrada": "Yes, I love it! What can you tell me about these monks?",
+            "turnoIdAnterior": "t-mxfq0y1q-j6y9a6cv",
+            "turnoId": "t-mxfq12cb-13b42zef",
+            "turnoIdNovo": true,
+            "origem": "api",
+            "motivoLocal": null,
+            "detalheLocal": "",
+            "baloesJogador": 1,
+            "avisoSubstituido": true,
+            "falas": [
+              "The monks worked in scriptoria for years using lapis lazuli and gold leaf.",
+              "They even drew little cats and mice in the margins when they got distracted!"
+            ],
+            "sugestoesVisiveis": [
+              "Did they use real gold?",
+              "Can we see the Long Room?"
+            ],
+            "rodape": ""
+          }
+        ]
+      },
+      "errosConsole": []
+    }
+  ],
+  "invariantes": {
+    "aprovado": true,
+    "totalInvariantes": 15,
+    "falhas": [],
+    "detalhes": [
+      {
+        "viewport": "mobile",
+        "id": "livreAberta",
+        "ok": true,
+        "detalhe": "aberto=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livrePisoLeitura14px",
+        "ok": true,
+        "detalhe": "menor=14px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livrePisoFala16px",
+        "ok": true,
+        "detalhe": "menor=18px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreAlvos44px",
+        "ok": true,
+        "detalhe": "menor=44px, violacoes=0"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreMaxUmSubpainel",
+        "ok": true,
+        "detalhe": "maxSubpaineis=1"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreCampoNoViewport",
+        "ok": true,
+        "detalhe": "campoRect={\"left\":58,\"top\":742,\"right\":332,\"bottom\":786,\"width\":274,\"height\":44}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreMoradorVisivel",
+        "ok": true,
+        "detalhe": "painelRect={\"left\":0,\"top\":219.453125,\"right\":390,\"bottom\":844,\"width\":390,\"height\":624.546875}"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreBarraUnica",
+        "ok": true,
+        "detalhe": "campos=1, mics=1"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreSemFocoAutomatico",
+        "ok": true,
+        "detalhe": "foco=false"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreFalaVisivel",
+        "ok": true,
+        "detalhe": "falaVisivel=true"
+      },
+      {
+        "viewport": "mobile",
+        "id": "livreRespostasA1Visiveis",
+        "ok": true,
+        "detalhe": "visíveis=3/3"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenarioTurnosRegistrados",
+        "ok": true,
+        "detalhe": "turnos=abertura,falha-simulada,retomada"
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenarioFalhaIndicaLimite",
+        "ok": true,
+        "detalhe": "origem=local, motivo=provedor, limite=true, preservada=true, repetiu=false, semGenerica=true, rodape=\"modelo indisponível ou no limite agora: modo local\""
+      },
+      {
+        "viewport": "mobile",
+        "id": "cenarioRetomadaSemDuplicar",
+        "ok": true,
+        "detalhe": "baloesJogador=1, turnoIdNovo=true, avisoSubstituido=true, origem=api"
+      },
+      {
+        "viewport": "mobile",
+        "id": "zeroErrosConsole",
+        "ok": true,
+        "detalhe": "0 erro(s)"
+      }
+    ]
+  }
+}

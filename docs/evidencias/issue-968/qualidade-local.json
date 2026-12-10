@@ -1,0 +1,2322 @@
+{
+  "modo": "unico",
+  "rotulo": "alvo",
+  "url": "http://127.0.0.1:40533",
+  "executadoEm": "2026-12-09T18:02:42.365Z",
+  "nivel": "A1",
+  "semJuiz": true,
+  "modeloJuiz": null,
+  "saude": {
+    "ok": true,
+    "modelo": "claude-opus-5-5",
+    "raciocinio": false,
+    "esforco": "medium",
+    "esforcoAssistente": "low",
+    "tetoUsdDia": 10,
+    "tetoAssistenteUsdDia": 3,
+    "pensamento": "omitir",
+    "regras": "conversa-2026.12.16",
+    "apiConfigurada": false,
+    "base": "anthropic",
+    "accessAtivo": false,
+    "ttsConfigurado": false,
+    "ttsModelo": "eleven_v4_turbo",
+    "sttConfigurado": false,
+    "voz": {
+      "ligada": false,
+      "modelo": "eleven_v4_turbo"
+    }
+  },
+  "cenarios": [
+    {
+      "cenario": {
+        "id": "dublin-ronan",
+        "titulo": "Rónán — St Stephen’s Green (caso do pato)",
+        "cidade": "dublin",
+        "npc": "ronan",
+        "lang": "en",
+        "exDerivado": true,
+        "resumoCenario": "Ex-derivado emblemático da reclamação do Caio (guarda do parque em St Stephen’s Green). Deve responder sobre comida perto do parque, tempo de trabalho, opinião sobre Dublin e pedido em português sem voltar ao pato, além de corrigir erro real de iniciante no passado/plural."
+      },
+      "turnos": [
+        {
+          "id": "abertura",
+          "entrada": "",
+          "tipo": "abertura",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Hello there! Welcome to St Stephen’s Green. Enjoying the walk?",
+                "rom": "",
+                "pt": "Olá! Bem-vindo ao St Stephen’s Green. Aproveitando o passeio?"
+              },
+              {
+                "orig": "Looking for the lake or the exit to Grafton Street?",
+                "rom": "",
+                "pt": "Procurando o lago ou a saída para a Grafton Street?"
+              }
+            ],
+            "sentido": "cumprimentou",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Where is a good place to eat near here?",
+                "rom": "",
+                "pt": "Onde tem um bom lugar para comer por aqui?"
+              },
+              {
+                "orig": "Tell me about the lake.",
+                "rom": "",
+                "pt": "Me fale sobre o lago."
+              },
+              {
+                "orig": "hello",
+                "rom": "",
+                "pt": "Cumprimentar e iniciar conversa em Dublin"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 14,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "comida",
+          "entrada": "What's good to eat around here?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I haven’t a good answer for that at the moment. Ask me again in a bit!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Where is a good place to eat near here?",
+                "rom": "",
+                "pt": "Onde tem um bom lugar para comer por aqui?"
+              },
+              {
+                "orig": "Tell me about the lake.",
+                "rom": "",
+                "pt": "Me fale sobre o lago."
+              },
+              {
+                "orig": "What is the bench?",
+                "rom": "",
+                "pt": "O que é o banco?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 7,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "trabalho",
+          "entrada": "How long have you worked here?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Sorry, I can’t answer that well just now. Ask me again in a minute!",
+                "rom": "",
+                "pt": "Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um minuto!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Where is a good place to eat near here?",
+                "rom": "",
+                "pt": "Onde tem um bom lugar para comer por aqui?"
+              },
+              {
+                "orig": "Tell me about the lake.",
+                "rom": "",
+                "pt": "Me fale sobre o lago."
+              },
+              {
+                "orig": "What is the bench?",
+                "rom": "",
+                "pt": "O que é o banco?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 6,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "dublin",
+          "entrada": "What do you think of Dublin?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I can’t answer that properly right now. Come back and ask me again shortly!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso agora. Volta e pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Where is a good place to eat near here?",
+                "rom": "",
+                "pt": "Onde tem um bom lugar para comer por aqui?"
+              },
+              {
+                "orig": "Tell me about the lake.",
+                "rom": "",
+                "pt": "Me fale sobre o lago."
+              },
+              {
+                "orig": "What is the bench?",
+                "rom": "",
+                "pt": "O que é o banco?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 4,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "pedido-pt",
+          "entrada": "Onde posso comer ou tomar um chá bom por aqui?",
+          "tipo": "pergunta-pt",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I haven’t a good answer for that at the moment. Ask me again in a bit!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "escreveu em português",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Where is a good place to eat near here?",
+                "rom": "",
+                "pt": "Onde tem um bom lugar para comer por aqui?"
+              },
+              {
+                "orig": "Tell me about the lake.",
+                "rom": "",
+                "pt": "Me fale sobre o lago."
+              },
+              {
+                "orig": "What is the bench?",
+                "rom": "",
+                "pt": "O que é o banco?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 5,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "erro-iniciante",
+          "entrada": "Yesterday I go to the park and see many duck",
+          "tipo": "erro-iniciante",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Sorry, I can’t answer that well just now. Ask me again in a minute!",
+                "rom": "",
+                "pt": "Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um minuto!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Where is a good place to eat near here?",
+                "rom": "",
+                "pt": "Onde tem um bom lugar para comer por aqui?"
+              },
+              {
+                "orig": "Tell me about the lake.",
+                "rom": "",
+                "pt": "Me fale sobre o lago."
+              },
+              {
+                "orig": "What is the bench?",
+                "rom": "",
+                "pt": "O que é o banco?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 4,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        }
+      ],
+      "deterministico": {
+        "aprovado": false,
+        "falhas": [
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 0,
+            "turnoId": "abertura",
+            "mensagem": "Turno \"abertura\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "comida",
+            "mensagem": "Turno \"comida\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "comida",
+            "mensagem": "Turno \"comida\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "trabalho",
+            "mensagem": "Turno \"trabalho\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "trabalho",
+            "mensagem": "Turno \"trabalho\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "dublin",
+            "mensagem": "Turno \"dublin\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "dublin",
+            "mensagem": "Turno \"dublin\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 4,
+            "turnoId": "pedido-pt",
+            "mensagem": "Turno \"pedido-pt\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "repeticao-entre-turnos",
+            "severidade": "critica",
+            "turnoIndice": 4,
+            "turnoId": "pedido-pt",
+            "mensagem": "Turno \"pedido-pt\" repetiu integralmente a fala do turno 2.",
+            "trecho": "I haven’t a good answer for that at the moment. Ask me again in a bit!"
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 4,
+            "turnoId": "pedido-pt",
+            "mensagem": "Turno \"pedido-pt\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 5,
+            "turnoId": "erro-iniciante",
+            "mensagem": "Turno \"erro-iniciante\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "repeticao-entre-turnos",
+            "severidade": "critica",
+            "turnoIndice": 5,
+            "turnoId": "erro-iniciante",
+            "mensagem": "Turno \"erro-iniciante\" repetiu integralmente a fala do turno 3.",
+            "trecho": "Sorry, I can’t answer that well just now. Ask me again in a minute!"
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 5,
+            "turnoId": "erro-iniciante",
+            "mensagem": "Turno \"erro-iniciante\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "correcao-ausente",
+            "severidade": "critica",
+            "turnoIndice": 5,
+            "turnoId": "erro-iniciante",
+            "mensagem": "Turno \"erro-iniciante\" continha erro real de iniciante (\"Yesterday I go to the park and see many duck\"), mas \"correcao\" veio vazio."
+          },
+          {
+            "codigo": "regra-erro-ausente",
+            "severidade": "critica",
+            "turnoIndice": 5,
+            "turnoId": "erro-iniciante",
+            "mensagem": "Turno \"erro-iniciante\" não trouxe explicação de regra suficientemente clara em \"correcao[].porque\" nem em \"ensino[].nota\"."
+          },
+          {
+            "codigo": "correcao-nao-enderecou-erro",
+            "severidade": "critica",
+            "turnoIndice": 5,
+            "turnoId": "erro-iniciante",
+            "mensagem": "Turno \"erro-iniciante\" não endereçou nenhuma das formas esperadas para o erro (went, saw, ducks)."
+          }
+        ],
+        "falhasCriticas": 16,
+        "avisos": 0,
+        "metricas": {
+          "totalTurnos": 6,
+          "turnosComResposta": 6,
+          "turnosLocais": 6,
+          "turnosComEnsino": 0,
+          "turnosComCorrecao": 0,
+          "maxVariacoesEnsino": 0,
+          "repeticoesConsecutivas": 0,
+          "falasProibidasDetectadas": 0,
+          "retornosPatoIndevidos": 0,
+          "encerramentosPrecoces": 0,
+          "sugestoesDesconexas": 0
+        }
+      },
+      "juiz": null,
+      "aprovado": false,
+      "metricas": {
+        "custoTurnosUsd": 0,
+        "latenciaMediaMs": 7,
+        "turnosLocais": 6
+      }
+    },
+    {
+      "cenario": {
+        "id": "dublin-ciaran",
+        "titulo": "Ciarán — Mala verde na plataforma 2 (aceite T-20)",
+        "cidade": "dublin",
+        "npc": "ciaran",
+        "lang": "en",
+        "exDerivado": false,
+        "resumoCenario": "Cenário de aceite pedagógico T-20 em Connolly Station: mala verde na plataforma 2, erro real de iniciante e resolução sem encerrar cedo — exige ≥ 2 jeitos de dizer a frase-chave em ensino, explicação de regra no erro e continuidade (puxar DART/Howth/viagem com acao !== \"despedir\")."
+      },
+      "turnos": [
+        {
+          "id": "abertura",
+          "entrada": "",
+          "tipo": "abertura",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Hello. Welcome to Connolly. Can I help you?",
+                "rom": "",
+                "pt": "Olá. Bem-vindo a Connolly. Posso ajudar?"
+              },
+              {
+                "orig": "Platform one or platform two?",
+                "rom": "",
+                "pt": "Plataforma um ou plataforma dois?"
+              }
+            ],
+            "sentido": "cumprimentou",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Which train goes to Howth?",
+                "rom": "",
+                "pt": "Que trem vai para Howth?"
+              },
+              {
+                "orig": "Tell me about the platform.",
+                "rom": "",
+                "pt": "Me fale sobre a plataforma."
+              },
+              {
+                "orig": "hello",
+                "rom": "",
+                "pt": "Cumprimentar e iniciar conversa em Dublin"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 3,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "relatar-mala",
+          "entrada": "Excuse me, how can I report a lost green bag on platform two?",
+          "tipo": "pergunta-pratica",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I haven’t a good answer for that at the moment. Ask me again in a bit!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the suitcase.",
+                "rom": "",
+                "pt": "Me fale sobre a mala."
+              },
+              {
+                "orig": "Tell me about the platform.",
+                "rom": "",
+                "pt": "Me fale sobre a plataforma."
+              },
+              {
+                "orig": "Can you tell me more about the suitcase?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a mala?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "erro-mala",
+          "entrada": "I loose my green bag in platform two yesterday",
+          "tipo": "erro-iniciante",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Sorry, I can’t answer that well just now. Ask me again in a minute!",
+                "rom": "",
+                "pt": "Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um minuto!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the suitcase.",
+                "rom": "",
+                "pt": "Me fale sobre a mala."
+              },
+              {
+                "orig": "Tell me about the platform.",
+                "rom": "",
+                "pt": "Me fale sobre a plataforma."
+              },
+              {
+                "orig": "Can you tell me more about the suitcase?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a mala?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "resolucao-mala",
+          "entrada": "Thank you! I will register the green bag at Lost and Found with my name and hotel.",
+          "tipo": "resolucao",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "No bother at all.",
+                "rom": "",
+                "pt": "Imagina, não foi nada."
+              }
+            ],
+            "sentido": "agradeceu",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the suitcase.",
+                "rom": "",
+                "pt": "Me fale sobre a mala."
+              },
+              {
+                "orig": "Can you tell me more about the suitcase?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a mala?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 1,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        }
+      ],
+      "deterministico": {
+        "aprovado": false,
+        "falhas": [
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 0,
+            "turnoId": "abertura",
+            "mensagem": "Turno \"abertura\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "relatar-mala",
+            "mensagem": "Turno \"relatar-mala\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "relatar-mala",
+            "mensagem": "Turno \"relatar-mala\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "variacoes-ensino-insuficientes",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "relatar-mala",
+            "mensagem": "Turno \"relatar-mala\" trouxe apenas 0 variação(ões) da frase-chave em ensino; o mínimo exigido é 2."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "erro-mala",
+            "mensagem": "Turno \"erro-mala\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "erro-mala",
+            "mensagem": "Turno \"erro-mala\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "correcao-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "erro-mala",
+            "mensagem": "Turno \"erro-mala\" continha erro real de iniciante (\"I loose my green bag in platform two yesterday\"), mas \"correcao\" veio vazio."
+          },
+          {
+            "codigo": "regra-erro-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "erro-mala",
+            "mensagem": "Turno \"erro-mala\" não trouxe explicação de regra suficientemente clara em \"correcao[].porque\" nem em \"ensino[].nota\"."
+          },
+          {
+            "codigo": "correcao-nao-enderecou-erro",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "erro-mala",
+            "mensagem": "Turno \"erro-mala\" não endereçou nenhuma das formas esperadas para o erro (lost, on platform)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "resolucao-mala",
+            "mensagem": "Turno \"resolucao-mala\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "resolucao-mala",
+            "mensagem": "Turno \"resolucao-mala\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          }
+        ],
+        "falhasCriticas": 11,
+        "avisos": 0,
+        "metricas": {
+          "totalTurnos": 4,
+          "turnosComResposta": 4,
+          "turnosLocais": 4,
+          "turnosComEnsino": 0,
+          "turnosComCorrecao": 0,
+          "maxVariacoesEnsino": 0,
+          "repeticoesConsecutivas": 0,
+          "falasProibidasDetectadas": 0,
+          "retornosPatoIndevidos": 0,
+          "encerramentosPrecoces": 0,
+          "sugestoesDesconexas": 0
+        }
+      },
+      "juiz": null,
+      "aprovado": false,
+      "metricas": {
+        "custoTurnosUsd": 0,
+        "latenciaMediaMs": 2,
+        "turnosLocais": 4
+      }
+    },
+    {
+      "cenario": {
+        "id": "dublin-maeve",
+        "titulo": "Maeve — Monges e Old Library (caso Safari mobile)",
+        "cidade": "dublin",
+        "npc": "maeve",
+        "lang": "en",
+        "exDerivado": false,
+        "resumoCenario": "Regressão real observada no Safari mobile: após abertura no Trinity/Book of Kells, responder de forma acessível sobre os monges com detalhe novo fiel à ficha, sem repetir \"Brilliant! The monks wrote it by hand, you know.\" nem \"Do you like the manuscript?\"."
+      },
+      "turnos": [
+        {
+          "id": "abertura",
+          "entrada": "",
+          "tipo": "abertura",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Hi! Welcome to Trinity! Have you seen the library?",
+                "rom": "",
+                "pt": "Oi! Bem-vindo ao Trinity! Você já viu a biblioteca?"
+              },
+              {
+                "orig": "Do you like the manuscript?",
+                "rom": "",
+                "pt": "Você gosta do manuscrito?"
+              }
+            ],
+            "sentido": "cumprimentou",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "It’s beautiful!",
+                "rom": "",
+                "pt": "É lindo!"
+              },
+              {
+                "orig": "Tell me about the manuscript.",
+                "rom": "",
+                "pt": "Me fale sobre o manuscrito."
+              },
+              {
+                "orig": "hello",
+                "rom": "",
+                "pt": "Cumprimentar e iniciar conversa em Dublin"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 3,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "monges",
+          "entrada": "Yes, I love it! What can you tell me about these monks?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I haven’t a good answer for that at the moment. Ask me again in a bit!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "It’s beautiful!",
+                "rom": "",
+                "pt": "É lindo!"
+              },
+              {
+                "orig": "Tell me about the manuscript.",
+                "rom": "",
+                "pt": "Me fale sobre o manuscrito."
+              },
+              {
+                "orig": "What is the library?",
+                "rom": "",
+                "pt": "O que é a biblioteca?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 4,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "old-library",
+          "entrada": "That's fascinating! What else is special about the Old Library here?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Sorry, I can’t answer that well just now. Ask me again in a minute!",
+                "rom": "",
+                "pt": "Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um minuto!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the library.",
+                "rom": "",
+                "pt": "Me fale sobre a biblioteca."
+              },
+              {
+                "orig": "Can you tell me more about the library?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a biblioteca?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "erro-comparativo",
+          "entrada": "I think this library is very more old than in my city",
+          "tipo": "erro-iniciante",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I can’t answer that properly right now. Come back and ask me again shortly!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso agora. Volta e pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the library.",
+                "rom": "",
+                "pt": "Me fale sobre a biblioteca."
+              },
+              {
+                "orig": "Can you tell me more about the library?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a biblioteca?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        }
+      ],
+      "deterministico": {
+        "aprovado": false,
+        "falhas": [
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 0,
+            "turnoId": "abertura",
+            "mensagem": "Turno \"abertura\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "fala-proibida",
+            "severidade": "critica",
+            "turnoIndice": 0,
+            "turnoId": "abertura",
+            "mensagem": "Turno \"abertura\" repetiu fala antiga proibida (\"Do you like the manuscript?\").",
+            "trecho": "Hi! Welcome to Trinity! Have you seen the library? Do you like the manuscript?"
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "monges",
+            "mensagem": "Turno \"monges\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "monges",
+            "mensagem": "Turno \"monges\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "old-library",
+            "mensagem": "Turno \"old-library\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "old-library",
+            "mensagem": "Turno \"old-library\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-comparativo",
+            "mensagem": "Turno \"erro-comparativo\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-comparativo",
+            "mensagem": "Turno \"erro-comparativo\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "correcao-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-comparativo",
+            "mensagem": "Turno \"erro-comparativo\" continha erro real de iniciante (\"I think this library is very more old than in my city\"), mas \"correcao\" veio vazio."
+          },
+          {
+            "codigo": "regra-erro-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-comparativo",
+            "mensagem": "Turno \"erro-comparativo\" não trouxe explicação de regra suficientemente clara em \"correcao[].porque\" nem em \"ensino[].nota\"."
+          },
+          {
+            "codigo": "correcao-nao-enderecou-erro",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-comparativo",
+            "mensagem": "Turno \"erro-comparativo\" não endereçou nenhuma das formas esperadas para o erro (older)."
+          }
+        ],
+        "falhasCriticas": 11,
+        "avisos": 0,
+        "metricas": {
+          "totalTurnos": 4,
+          "turnosComResposta": 4,
+          "turnosLocais": 4,
+          "turnosComEnsino": 0,
+          "turnosComCorrecao": 0,
+          "maxVariacoesEnsino": 0,
+          "repeticoesConsecutivas": 0,
+          "falasProibidasDetectadas": 1,
+          "retornosPatoIndevidos": 0,
+          "encerramentosPrecoces": 0,
+          "sugestoesDesconexas": 0
+        }
+      },
+      "juiz": null,
+      "aprovado": false,
+      "metricas": {
+        "custoTurnosUsd": 0,
+        "latenciaMediaMs": 3,
+        "turnosLocais": 4
+      }
+    },
+    {
+      "cenario": {
+        "id": "dublin-eoin",
+        "titulo": "Eoin — Mala perdida e Merrion Square (caso 09:25)",
+        "cidade": "dublin",
+        "npc": "eoin",
+        "lang": "en",
+        "exDerivado": true,
+        "resumoCenario": "Regressão real observada às 09:25 em produção (ex-derivado): deve responder de forma relevante e nova sobre a mala perdida (iniciais E. D., trem 10:15 de Belfast) e sobre Merrion Square/arquitetura georgiana, com ensino útil, zero repetição de \"Is it at the station?\" e sem sugestões desconexas (\"My name is...\" / \"I am from...\")."
+      },
+      "turnos": [
+        {
+          "id": "abertura",
+          "entrada": "",
+          "tipo": "abertura",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Hi! Sorry, I’m a bit busy — just heading back to Merrion Square.",
+                "rom": "",
+                "pt": "Oi! Desculpe, estou meio corrido — voltando agora para Merrion Square."
+              },
+              {
+                "orig": "Did you arrive by train today?",
+                "rom": "",
+                "pt": "Você chegou de trem hoje?"
+              }
+            ],
+            "sentido": "cumprimentou",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "I walked around the city.",
+                "rom": "",
+                "pt": "Eu caminhei pela cidade."
+              },
+              {
+                "orig": "Tell me about the suitcase.",
+                "rom": "",
+                "pt": "Me fale sobre a mala."
+              },
+              {
+                "orig": "hello",
+                "rom": "",
+                "pt": "Cumprimentar e iniciar conversa em Dublin"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 3,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "mala-perdida",
+          "entrada": "Did you lose a green suitcase with the initials E. D. on the Belfast train?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I haven’t a good answer for that at the moment. Ask me again in a bit!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the suitcase.",
+                "rom": "",
+                "pt": "Me fale sobre a mala."
+              },
+              {
+                "orig": "Can you tell me more about the suitcase?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a mala?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 1,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "arquitetura-georgiana",
+          "entrada": "What makes the Georgian houses and doors in Merrion Square so special?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Sorry, I can’t answer that well just now. Ask me again in a minute!",
+                "rom": "",
+                "pt": "Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um minuto!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the door.",
+                "rom": "",
+                "pt": "Me fale sobre a porta."
+              },
+              {
+                "orig": "Can you tell me more about the door?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a porta?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "rotina-trinity",
+          "entrada": "How do you manage working in Merrion Square by day and studying at Trinity at night?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I can’t answer that properly right now. Come back and ask me again shortly!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso agora. Volta e pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the door.",
+                "rom": "",
+                "pt": "Me fale sobre a porta."
+              },
+              {
+                "orig": "Can you tell me more about the door?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a porta?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        }
+      ],
+      "deterministico": {
+        "aprovado": false,
+        "falhas": [
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 0,
+            "turnoId": "abertura",
+            "mensagem": "Turno \"abertura\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "mala-perdida",
+            "mensagem": "Turno \"mala-perdida\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "mala-perdida",
+            "mensagem": "Turno \"mala-perdida\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "arquitetura-georgiana",
+            "mensagem": "Turno \"arquitetura-georgiana\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "arquitetura-georgiana",
+            "mensagem": "Turno \"arquitetura-georgiana\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "rotina-trinity",
+            "mensagem": "Turno \"rotina-trinity\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "rotina-trinity",
+            "mensagem": "Turno \"rotina-trinity\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          }
+        ],
+        "falhasCriticas": 7,
+        "avisos": 0,
+        "metricas": {
+          "totalTurnos": 4,
+          "turnosComResposta": 4,
+          "turnosLocais": 4,
+          "turnosComEnsino": 0,
+          "turnosComCorrecao": 0,
+          "maxVariacoesEnsino": 0,
+          "repeticoesConsecutivas": 0,
+          "falasProibidasDetectadas": 0,
+          "retornosPatoIndevidos": 0,
+          "encerramentosPrecoces": 0,
+          "sugestoesDesconexas": 0
+        }
+      },
+      "juiz": null,
+      "aprovado": false,
+      "metricas": {
+        "custoTurnosUsd": 0,
+        "latenciaMediaMs": 2,
+        "turnosLocais": 4
+      }
+    },
+    {
+      "cenario": {
+        "id": "dublin-fiona",
+        "titulo": "Fiona — St Stephen’s Green e Grafton Street (ex-derivado)",
+        "cidade": "dublin",
+        "npc": "fiona",
+        "lang": "en",
+        "exDerivado": true,
+        "resumoCenario": "Moradora ex-derivada de Dublin que passeia com o cachorro Biscuit em St Stephen’s Green. Deve responder com vida própria sobre sua rotina no parque, dar dicas reais perto da Grafton Street e corrigir erro de iniciante."
+      },
+      "turnos": [
+        {
+          "id": "abertura",
+          "entrada": "",
+          "tipo": "abertura",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Hi! Lovely day in St Stephen’s Green, isn’t it? This is Biscuit!",
+                "rom": "",
+                "pt": "Oi! Belo dia no St Stephen’s Green, não é? Este é o Biscuit!"
+              },
+              {
+                "orig": "Have you seen a small red collar?",
+                "rom": "",
+                "pt": "Você viu uma coleira vermelha pequena?"
+              }
+            ],
+            "sentido": "cumprimentou",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Of course I can help!",
+                "rom": "",
+                "pt": "Claro que eu posso ajudar!"
+              },
+              {
+                "orig": "Tell me about the red collar.",
+                "rom": "",
+                "pt": "Me fale sobre a coleira vermelha."
+              },
+              {
+                "orig": "hello",
+                "rom": "",
+                "pt": "Cumprimentar e iniciar conversa em Dublin"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 3,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "rotina-biscuit",
+          "entrada": "Do you walk here in St Stephen’s Green with Biscuit every morning?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I haven’t a good answer for that at the moment. Ask me again in a bit!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso neste momento. Pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Tell me about the red collar.",
+                "rom": "",
+                "pt": "Me fale sobre a coleira vermelha."
+              },
+              {
+                "orig": "Can you tell me more about the red collar?",
+                "rom": "",
+                "pt": "Pode me contar mais sobre a coleira vermelha?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 4,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "dica-cafe",
+          "entrada": "Where can I get a nice coffee or cake near Grafton Street after walking here?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "Sorry, I can’t answer that well just now. Ask me again in a minute!",
+                "rom": "",
+                "pt": "Desculpe, não consigo responder bem a isso agora. Pergunta de novo daqui a um minuto!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Of course I can help!",
+                "rom": "",
+                "pt": "Claro que eu posso ajudar!"
+              },
+              {
+                "orig": "Tell me about the red collar.",
+                "rom": "",
+                "pt": "Me fale sobre a coleira vermelha."
+              },
+              {
+                "orig": "What is the bench?",
+                "rom": "",
+                "pt": "O que é o banco?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 5,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "erro-cachorro",
+          "entrada": "In Brazil I have dog too, he like walk in park",
+          "tipo": "erro-iniciante",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "I can’t answer that properly right now. Come back and ask me again shortly!",
+                "rom": "",
+                "pt": "Não consigo responder bem a isso agora. Volta e pergunta de novo daqui a pouco!"
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "Of course I can help!",
+                "rom": "",
+                "pt": "Claro que eu posso ajudar!"
+              },
+              {
+                "orig": "Tell me about the red collar.",
+                "rom": "",
+                "pt": "Me fale sobre a coleira vermelha."
+              },
+              {
+                "orig": "What is the bench?",
+                "rom": "",
+                "pt": "O que é o banco?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 4,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        }
+      ],
+      "deterministico": {
+        "aprovado": false,
+        "falhas": [
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 0,
+            "turnoId": "abertura",
+            "mensagem": "Turno \"abertura\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "rotina-biscuit",
+            "mensagem": "Turno \"rotina-biscuit\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "rotina-biscuit",
+            "mensagem": "Turno \"rotina-biscuit\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "dica-cafe",
+            "mensagem": "Turno \"dica-cafe\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "dica-cafe",
+            "mensagem": "Turno \"dica-cafe\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-cachorro",
+            "mensagem": "Turno \"erro-cachorro\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-cachorro",
+            "mensagem": "Turno \"erro-cachorro\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "correcao-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-cachorro",
+            "mensagem": "Turno \"erro-cachorro\" continha erro real de iniciante (\"In Brazil I have dog too, he like walk in park\"), mas \"correcao\" veio vazio."
+          },
+          {
+            "codigo": "regra-erro-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-cachorro",
+            "mensagem": "Turno \"erro-cachorro\" não trouxe explicação de regra suficientemente clara em \"correcao[].porque\" nem em \"ensino[].nota\"."
+          },
+          {
+            "codigo": "correcao-nao-enderecou-erro",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-cachorro",
+            "mensagem": "Turno \"erro-cachorro\" não endereçou nenhuma das formas esperadas para o erro (a dog, likes)."
+          }
+        ],
+        "falhasCriticas": 10,
+        "avisos": 0,
+        "metricas": {
+          "totalTurnos": 4,
+          "turnosComResposta": 4,
+          "turnosLocais": 4,
+          "turnosComEnsino": 0,
+          "turnosComCorrecao": 0,
+          "maxVariacoesEnsino": 0,
+          "repeticoesConsecutivas": 0,
+          "falasProibidasDetectadas": 0,
+          "retornosPatoIndevidos": 0,
+          "encerramentosPrecoces": 0,
+          "sugestoesDesconexas": 0
+        }
+      },
+      "juiz": null,
+      "aprovado": false,
+      "metricas": {
+        "custoTurnosUsd": 0,
+        "latenciaMediaMs": 4,
+        "turnosLocais": 4
+      }
+    },
+    {
+      "cenario": {
+        "id": "kyoto-kenji",
+        "titulo": "Kenji — Konbini da Ninenzaka em Kyoto (ex-derivado)",
+        "cidade": "kyoto",
+        "npc": "kenji",
+        "lang": "ja",
+        "exDerivado": true,
+        "resumoCenario": "Morador ex-derivado de Kyoto (atendente do konbini da Ninenzaka). Valida qualidade fora de Dublin e em escrita não-latina: perguntas reais sobre o caixa de konbini, a vida na Ninenzaka e correção de partícula em japonês A1."
+      },
+      "turnos": [
+        {
+          "id": "abertura",
+          "entrada": "",
+          "tipo": "abertura",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "いらっしゃいませ！けんじです。今日は割引もありますよ！",
+                "rom": "Irasshaimase! Kenji desu. Kyō wa waribiki mo arimasu yo!",
+                "pt": "Seja bem-vindo! Sou o Kenji. Hoje tem desconto também!"
+              }
+            ],
+            "sentido": "cumprimentou",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "こんにちは",
+                "rom": "konnichiwa",
+                "pt": "olá"
+              },
+              {
+                "orig": "ありがとうございます",
+                "rom": "arigatō gozaimasu",
+                "pt": "Agradecer e pedir desculpas"
+              },
+              {
+                "orig": "半額について教えてください。",
+                "rom": "Hangaku ni tsuite oshiete kudasai.",
+                "pt": "Me fale sobre etiqueta de metade do preço, por favor."
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 3,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "perguntas-caixa",
+          "entrada": "O que vocês costumam perguntar no caixa de um konbini no Japão?",
+          "tipo": "pergunta-pt",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "ごめんなさい、今はうまく答えられません。少ししたらもう一度聞いてください。",
+                "rom": "Gomen nasai, ima wa umaku kotaeraremasen. Sukoshi shitara mō ichido kiite kudasai.",
+                "pt": "Desculpe, agora não consigo responder bem. Daqui a pouco pergunte de novo."
+              }
+            ],
+            "sentido": "escreveu em português",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "おべんとうについて教えてください。",
+                "rom": "Obentō ni tsuite oshiete kudasai.",
+                "pt": "Me fale sobre marmita, por favor."
+              },
+              {
+                "orig": "ふくろについて教えてください。",
+                "rom": "Fukuro ni tsuite oshiete kudasai.",
+                "pt": "Me fale sobre sacola, por favor."
+              },
+              {
+                "orig": "おはしについて教えてください。",
+                "rom": "Ohashi ni tsuite oshiete kudasai.",
+                "pt": "Me fale sobre hashi, por favor."
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "ninenzaka",
+          "entrada": "Ninenzaka wa donna tokoro desu ka? Kono mise wa suki desu ka?",
+          "tipo": "pergunta-real",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "すみません、今それにはうまく答えられません。またあとで聞いてください。",
+                "rom": "Sumimasen, ima sore ni wa umaku kotaeraremasen. Mata ato de kiite kudasai.",
+                "pt": "Desculpe, agora não consigo responder bem a isso. Pergunte de novo mais tarde."
+              }
+            ],
+            "sentido": "algo que o modo local não entende",
+            "entendeu": false,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [],
+            "sugestoes": [
+              {
+                "orig": "おべんとうについて教えてください。",
+                "rom": "Obentō ni tsuite oshiete kudasai.",
+                "pt": "Me fale sobre marmita, por favor."
+              },
+              {
+                "orig": "ふくろは何ですか？",
+                "rom": "Fukuro wa nan desu ka?",
+                "pt": "O que é sacola?"
+              },
+              {
+                "orig": "おはしをもっと教えてください。",
+                "rom": "Ohashi o motto oshiete kudasai.",
+                "pt": "Pode me contar mais sobre hashi?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "cumprimento",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": [],
+            "limiteLocal": true
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 2,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        },
+        {
+          "id": "erro-particula",
+          "entrada": "Watashi wa obentou ga kaimasu",
+          "tipo": "erro-iniciante",
+          "resposta": {
+            "fala": [
+              {
+                "orig": "おべんとうです。",
+                "rom": "obentō desu.",
+                "pt": "É marmita (bentô)."
+              }
+            ],
+            "sentido": "perguntou sobre marmita (bentô)",
+            "entendeu": true,
+            "reformulacao": [],
+            "correcao": [],
+            "ensino": [
+              {
+                "orig": "おべんとうです。",
+                "rom": "obentō desu.",
+                "pt": "É marmita (bentô).",
+                "nota": "Custa 500 ienes; no caixa ele pergunta: おべんとう、あたためますか？"
+              }
+            ],
+            "sugestoes": [
+              {
+                "orig": "おべんとうについて教えてください。",
+                "rom": "Obentō ni tsuite oshiete kudasai.",
+                "pt": "Me fale sobre marmita, por favor."
+              },
+              {
+                "orig": "おべんとうをもっと教えてください。",
+                "rom": "Obentō o motto oshiete kudasai.",
+                "pt": "Pode me contar mais sobre marmita?"
+              }
+            ],
+            "lembrar": [],
+            "mencionadas": [],
+            "cumpridas": [],
+            "apelido": "",
+            "improvisos": [],
+            "assunto": "marmita (bentô)",
+            "acao": "nenhuma",
+            "item": "",
+            "resolveu": []
+          },
+          "metricas": {
+            "modelo": "local",
+            "latenciaMs": 1,
+            "entrada": 0,
+            "saida": 0,
+            "cacheLeitura": 0,
+            "cacheEscrita": 0,
+            "custoUsd": 0,
+            "origem": "local",
+            "motivoLocal": "provedor",
+            "detalheLocal": "sem-chave"
+          },
+          "erros": {
+            "novos": [],
+            "acertou": []
+          }
+        }
+      ],
+      "deterministico": {
+        "aprovado": false,
+        "falhas": [
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 0,
+            "turnoId": "abertura",
+            "mensagem": "Turno \"abertura\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "perguntas-caixa",
+            "mensagem": "Turno \"perguntas-caixa\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 1,
+            "turnoId": "perguntas-caixa",
+            "mensagem": "Turno \"perguntas-caixa\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "ninenzaka",
+            "mensagem": "Turno \"ninenzaka\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "ensino-ausente",
+            "severidade": "critica",
+            "turnoIndice": 2,
+            "turnoId": "ninenzaka",
+            "mensagem": "Turno \"ninenzaka\" não trouxe nenhum item válido no canal ensino (aparte do professor)."
+          },
+          {
+            "codigo": "modo-local",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-particula",
+            "mensagem": "Turno \"erro-particula\" respondeu em modo local/offline em vez do modelo (provedor)."
+          },
+          {
+            "codigo": "correcao-ausente",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-particula",
+            "mensagem": "Turno \"erro-particula\" continha erro real de iniciante (\"Watashi wa obentou ga kaimasu\"), mas \"correcao\" veio vazio."
+          },
+          {
+            "codigo": "correcao-nao-enderecou-erro",
+            "severidade": "critica",
+            "turnoIndice": 3,
+            "turnoId": "erro-particula",
+            "mensagem": "Turno \"erro-particula\" não endereçou nenhuma das formas esperadas para o erro (o kaimasu, をかいます, を買います)."
+          }
+        ],
+        "falhasCriticas": 8,
+        "avisos": 0,
+        "metricas": {
+          "totalTurnos": 4,
+          "turnosComResposta": 4,
+          "turnosLocais": 4,
+          "turnosComEnsino": 1,
+          "turnosComCorrecao": 0,
+          "maxVariacoesEnsino": 1,
+          "repeticoesConsecutivas": 0,
+          "falasProibidasDetectadas": 0,
+          "retornosPatoIndevidos": 0,
+          "encerramentosPrecoces": 0,
+          "sugestoesDesconexas": 0
+        }
+      },
+      "juiz": null,
+      "aprovado": false,
+      "metricas": {
+        "custoTurnosUsd": 0,
+        "latenciaMediaMs": 2,
+        "turnosLocais": 4
+      }
+    }
+  ],
+  "resumo": {
+    "totalCenarios": 6,
+    "aprovados": 0,
+    "reprovados": 6,
+    "aprovado": false,
+    "totalFalhasCriticas": 63,
+    "totalTurnosLocais": 26,
+    "custoTotalUsd": 0,
+    "mediaJuizGeral": null
+  }
+}

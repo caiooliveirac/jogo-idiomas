@@ -1,0 +1,35 @@
+# Evidências — issue #833 (parte t1 da #819)
+Data: 2026-12-09 (UTC)
+Branch: agente/833-diagnosticar-logs-separar-tetos-esforco
+
+## 1. Tentativa de leitura dos logs reais de produção
+Comando:
+  node scripts/diagnostico-conversa.mjs
+
+Saída (exit 1):
+  Erro no diagnóstico: Diretório de dados indisponível: /var/www/jogo/dados
+  Passe --dados <caminho> ou defina CONVERSA_DADOS apontando para um diretório legível de produção.
+
+Observação: o container de execução não tem acesso ao diretório de produção `/var/www/jogo/dados` (ausente no sandbox). Nenhum número de produção foi estimado ou fabricado.
+Comando exato para rodar no servidor de produção (magalu):
+  node scripts/diagnostico-conversa.mjs --dados /var/www/jogo/dados --dias 7
+
+## 2. Testes direcionados das alterações
+Comando:
+  npx vitest run server/modelo.test.ts server/voz.test.ts server/vozes-catalogo.test.ts server/voz-api.test.ts server/assistente-api.test.ts scripts/diagnostico-conversa.test.ts
+
+Resultado:
+  Test Files  6 passed (6)
+       Tests  52 passed (52)
+    Duration  4.54s
+
+## 3. Verificação completa e build
+Comando:
+  npm run check && npm run build
+
+Resultado (exit 0):
+  - tsc -p .: 0 erros
+  - vitest run: Test Files 273 passed (273) · Tests 4390 passed | 1 expected fail | 1 skipped (4392)
+  - scripts/peso.mjs, curriculo.mjs, lista-alvo.mjs (A1 e A2), validar-entrega.mjs, escala.mjs: todos OK
+  - vite build (cliente): built in 1.89s
+  - vite build -c server/vite.config.ts (servidor dist-server/conversa.mjs): built in 485ms

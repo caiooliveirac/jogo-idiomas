@@ -328,7 +328,7 @@ describe('Kyoto: 8 fios no caderno e memória completa (#888)', () => {
     const m = medir(kyotoMapa, kyoto, Object.keys(FICHAS.kyoto ?? {}).length)
     expect(m.missoes).toBe(8)
     expect(m.npcs).toBe(18)
-    expect(m.conversa).toBe(6)
+    expect(m.conversa).toBe(18)
     expect(m.ruas).toBe(3)
     expect(m.area).toBe(15125)
     expect(m.ambiente).toBe(3)

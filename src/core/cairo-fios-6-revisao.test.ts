@@ -241,12 +241,19 @@ describe.each(LEVELS)('Cairo seis fios — %s', level => {
     expect(cad(g).every(f => f.etapas.length === 3 && f.etapas.every(e => e.feita))).toBe(true)
   })
 
-  it('seis fichas autorais e bot continuam funcionando', () => {
+  it('seis fichas autorais originais, quatro promovidas (#819) e bot continuam funcionando', () => {
     const g = jogo(level)
-    expect(Object.keys(FICHAS.cairo).sort()).toEqual(['hasan', 'karim', 'nadia', 'salma', 'sayyid', 'tarek'])
-    for (const id of Object.keys(FICHAS.cairo)) {
+    const originais6 = ['hasan', 'karim', 'nadia', 'salma', 'sayyid', 'tarek']
+    const promovidos4 = ['amira', 'hoda', 'omar', 'zeinab']
+    expect(Object.keys(FICHAS.cairo).sort()).toEqual([...originais6, ...promovidos4].sort())
+    for (const id of originais6) {
       expect(npc(id).capitulos).toBeUndefined()
       expect(substituiCena(g, id)).toBe(true)
+    }
+    // promovidos pela #819: a cena (e os capítulos dos fios) vem primeiro; a ficha autoral não a engole
+    for (const id of promovidos4) {
+      expect(FICHAS.cairo[id].cenaPrimeiro, id).toBe(true)
+      expect(substituiCena(g, id, true), id).toBe(false)
     }
     for (const textoLivre of [false, true]) expect(runBot(jogo(level), step, { textoLivre, erros: 1 }).phase).toBe('fim')
   })

@@ -34,7 +34,7 @@ export interface Ficha {
   quem: string
   personalidade: string
   jeitoDeFalar: string
-  /** Como este morador ensina no aparte do professor: estilo, recurso favorito, tom (opcional, compatível com #819). */
+  /** Como este morador ensina no aparte do professor: estilo, recurso favorito, tom (opcional). */
   jeitoDeEnsinar?: string
   cadencia: Cadencia
   humor: string
@@ -63,8 +63,12 @@ export interface Ficha {
   oportunidades?: Oportunidade[]
   /** Falas de reserva quando a API não responde (conversa local). */
   local: FalasLocais
-  /** Montada pelo motor a partir das cenas (ficha-derivada.ts), não escrita à mão: a cena roteirizada vem sempre primeiro. */
+  /** Montada pelo motor a partir das cenas (ficha-derivada.ts), não escrita à mão. */
   derivada?: boolean
+  /** Quando true, a cena roteirizada vem sempre primeiro; sem cena pendente, a conversa livre entra por convite. */
+  cenaPrimeiro?: boolean
+  /** Gênero gramatical do morador (para escolha de voz e concordância quando não óbvio pelo nome). */
+  genero?: 'f' | 'm'
 }
 
 export interface FalasLocais {
@@ -331,7 +335,7 @@ export interface RespostaNpc {
   entendeu: boolean
   /** Forma natural do que o jogador tentou dizer, quando havia erro compreensível. */
   reformulacao: Fala[]
-  /** Aparte do professor (Canal 2, sem teto de palavras, compatível com #819): até 3 itens com variações, explicação de regra/trocas ou nota cultural. */
+  /** Aparte do professor (Canal 2, sem teto de palavras): até 3 itens com variações, explicação de regra/padrão com trocas ou nota cultural/uso real. */
   ensino: (Fala & { nota: string })[]
   /** Avaliação explícita do que o jogador escreveu: erro, forma natural e porquê (vira item de revisão). */
   correcao: Correcao[]
@@ -353,7 +357,12 @@ export interface RespostaNpc {
    * Opcional: resposta antiga, conversa local ou modelo sem o campo = nenhuma.
    */
   resolveu?: string[]
+  /** Marca que o fallback local atingiu o limite ou recusou fingir conversa (consumido pela UI e pelo log). */
+  limiteLocal?: boolean
 }
+
+/** Origem estruturada de um turno ter caído no modo local (consumida pela UI e pelos logs do servidor). */
+export type MotivoLocal = 'sessao' | 'rede' | 'servidor' | 'provedor'
 
 export interface Metricas {
   modelo: string
@@ -364,6 +373,10 @@ export interface Metricas {
   cacheEscrita: number
   custoUsd: number
   origem: 'api' | 'local'
+  /** Causa estruturada quando `origem === 'local'`. */
+  motivoLocal?: MotivoLocal
+  /** Código curto e sanitizado da causa (sem segredos; ex.: `sem-chave`, `teto-diario`, `erro-api`). */
+  detalheLocal?: string
 }
 
 /** Ajudas do assistente usadas antes de enviar este turno (retrocompatível: ausente = só `sugestoesMostradas`). */
@@ -378,6 +391,8 @@ export interface AjudasDoTurno {
 export interface PedidoTurno {
   /** Id único do turno (gerado no aparelho); repetir o mesmo id devolve o mesmo resultado, sem novo registro. */
   turno: string
+  /** ID do último limite local que esta tentativa substitui (não reusa o ID para chamar o modelo). */
+  retoma?: string
   cidade: string
   npc: string
   /** '' = abrir a conversa (o morador fala primeiro). */

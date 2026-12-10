@@ -804,7 +804,7 @@ describe('ciclo completo das 5 fases (fixture neutra, sem modelo)', () => {
 
 describe('prompt comum: postura A1/A2/B1, nova REGRAS_VERSAO e bloco c.tarefa', () => {
   it('REGRAS_VERSAO atualizada e regrasComuns trazem postura A1/A2/B1, dois canais (#819) e regra de nunca dizer "errado"', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.18')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.19')
     expect(REGRAS_VERSAO).toMatch(/^conversa-\d{4}\.\d{2}\.\d{2}/)
     expect(REGRAS_VERSAO > 'conversa-2026.12.15').toBe(true)
     const regras = regrasComuns('it')

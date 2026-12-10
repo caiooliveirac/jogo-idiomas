@@ -313,9 +313,9 @@ describe('missão saydaliyya: o 6º morador do Cairo (#544)', () => {
     expect(FICHAS.cairo[NPC].cadencia).toBe('lacônico')
     expect(FICHAS.cairo[NPC].encontros).toEqual([{ com: 'hasan', hora: 10 }])
     const r = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
-    // #561: o eixo npcs subiu para 8 (Zeinab e Hoda); a conversa livre segue 6 (sem ficha nova).
+    // #561/#628/#868: npcs e conversa livre alcançam 10/10 no Cairo.
     expect(r.npcs).toBeGreaterThanOrEqual(6)
-    expect(r.conversa).toBe(6)
+    expect(r.conversa).toBeGreaterThanOrEqual(6)
     expect(r.nomes.npcs).toContain(NPC)
   })
 })

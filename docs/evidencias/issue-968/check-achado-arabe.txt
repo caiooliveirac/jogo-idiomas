@@ -1,0 +1,43 @@
+
+> check
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+
+manifesto de vozes: 7274 clipes de 6 cidades → public/voz/manifest.json
+índice de perfis: 160 ativos (128 modelos + 0 texturas mobile, 39 ms) → public/perfis-assets.json
+
+ RUN  v5.1.2 /work/repo
+
+ ❯ src/core/conversa/cairo-revisao.test.ts (18 tests | 1 failed) 426ms
+   ❯ #526 modo local arz: objeto só por palavra inteira (4)
+     × "دكة" não casa atravessando "عندك هنا"; casa com artigo (الدكة) e sufixo de posse (شنطتي → شنطة) 13ms
+não achei onde somar A1 em src/content/kyoto.ts; registre à mão: ...CHA_QUENTE.A1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/conversa/cairo-revisao.test.ts > #526 modo local arz: objeto só por palavra inteira > "دكة" não casa atravessando "عندك هنا"; casa com artigo (الدكة) e sufixo de posse (شنطتي → شنطة)
+AssertionError: expected 'algo que o modo local não entende' to be 'perguntou sobre bolsa' // Object.is equality
+
+Expected: "perguntou sobre bolsa"
+Received: "algo que o modo local não entende"
+
+ ❯ src/core/conversa/cairo-revisao.test.ts:67:44
+     65|     expect(sentido('salma', 'عندك هنا')).not.toBe('perguntou sobre ban…
+     66|     expect(sentido('salma', 'الدكة دي قديمة')).toBe('perguntou sobre b…
+     67|     expect(sentido('salma', 'فين شنطتي؟')).toBe('perguntou sobre bolsa…
+       |                                            ^
+     68|   })
+     69|   it('gênero do demonstrativo: دي para ة (شنطة، كراسة، دكة، ساعة), ده …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 275 passed (276)
+      Tests  1 failed | 4480 passed | 1 expected fail | 1 skipped (4483)
+   Start at  14:37:35
+   Duration  682.42s (tests 87%, import 12%, transform 1%)
+
+    Isolate  276 workers spawned · ~123ms startup each (spawn + environment, per file)
+             at least ~33.73s faster with isolate: false — reuses workers across files instead of one per file
+
+
+Código de saída de npm run check && npm run build: 1

@@ -423,7 +423,7 @@ describe('dawa: língua cairotina, gênero e progressão A1→A2→B1', () => {
     const md = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(md.missoes).toBe(8)
     expect(md.npcs).toBe(10)
-    expect(md.conversa).toBe(6)
+    expect(md.conversa).toBe(10) // #819: amira, hoda, omar e zeinab ganharam ficha autoral (cenaPrimeiro)
     expect(md.desafios).toBe(2)
     expect(cairo.fios!.map(f => f.id)).toEqual(['fanus', 'dikka', 'roshitta', 'kora', 'balah', 'tilifon', 'dawa', 'mahatta'])
     expect(cairo.memoria).toEqual(expect.arrayContaining(['dawa:', 'mahatta:']))

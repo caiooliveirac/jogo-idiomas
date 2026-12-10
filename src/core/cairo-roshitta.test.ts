@@ -372,7 +372,7 @@ describe('roshitta: língua cairotina, gênero feminino e progressão A1→A2→
     const md = medir(cairoMapa, cairo, Object.keys(FICHAS.cairo).length)
     expect(md.missoes).toBeGreaterThanOrEqual(4)
     expect(md.npcs).toBe(10)
-    expect(md.conversa).toBe(6)
+    expect(md.conversa).toBe(10) // #819: amira, hoda, omar e zeinab ganharam ficha autoral (cenaPrimeiro)
     expect(cairo.fios!.map(f => f.id)).toEqual(expect.arrayContaining(['fanus', 'dikka', 'roshitta', 'kora']))
     expect(cairo.memoria).toEqual(expect.arrayContaining(['roshitta:', 'kora:']))
     const fila = faltas('cairo', cairo.name, md)

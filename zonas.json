@@ -191,6 +191,15 @@
         "docs/missoes/**"
       ]
     },
+    "cliente2d": {
+      "paralelo": true,
+      "nota": "cliente 2D isolado (/jogo/2d/): sem three.js nem src/render/",
+      "arquivos": [
+        "src/cliente2d/**",
+        "2d/**",
+        "public/2d/**"
+      ]
+    },
     "motor": {
       "paralelo": false,
       "nota": "lógica, render, interface e servidor: uma missão por vez",

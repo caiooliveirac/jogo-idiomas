@@ -211,6 +211,34 @@ function assinaturaSaveCompleta(s: SaveConta): string {
 export type EstadoSinc = 'aparelho' | 'aguardando' | 'sincronizado'
 export const ESTADO_ROTULO: Record<EstadoSinc, string> = { aparelho: 'salvo neste aparelho', aguardando: 'aguardando sincronização', sincronizado: 'sincronizado' }
 
+export type MotivoFalhaConta = 'sessao' | 'rede' | 'servidor'
+export interface FalhaConta {
+  motivo: MotivoFalhaConta
+  detalhe: string
+}
+
+/** Detecta redirect HTTP ou resposta opaca (`redirect: 'manual'`, ex.: Cloudflare Access / login no Safari móvel). */
+export function ehRedirectResposta(r: { type?: string; status?: number } | null | undefined): boolean {
+  if (!r) return false
+  return r.type === 'opaqueredirect' || (typeof r.status === 'number' && r.status >= 300 && r.status < 400)
+}
+
+/** Classifica falhas HTTP/redirect sem confundir sessão expirada, erro de servidor e falta de rede. */
+export function classificarFalhaHttp(r: { type?: string; status?: number; ok?: boolean } | null | undefined): FalhaConta {
+  if (!r) return { motivo: 'rede', detalhe: 'erro-transporte' }
+  if (ehRedirectResposta(r)) {
+    return { motivo: 'sessao', detalhe: r.type === 'opaqueredirect' ? 'redirect-sessao' : `http-${r.status}` }
+  }
+  const status = typeof r.status === 'number' ? r.status : 0
+  if (status === 401 || status === 403 || status === 409) {
+    return { motivo: 'sessao', detalhe: `http-${status}` }
+  }
+  if (status === 429 || status >= 500 || status === 400 || status === 404 || (status >= 400 && status < 500)) {
+    return { motivo: 'servidor', detalhe: `http-${status}` }
+  }
+  return { motivo: 'rede', detalhe: status ? `http-${status}` : 'resposta-invalida' }
+}
+
 export interface PainelConta {
   resumo: Record<7 | 30, ResumoPeriodo>
   hab: Record<Habilidade, Amostras>
@@ -318,16 +346,24 @@ export function criarConta(d: DepsConta) {
   // O prazo cobre o JSON inteiro, não só a chegada dos headers.
   const receber = async (url: string, init: RequestInit) => {
     const r = await fetchBase(url, init)
-    const dados = await r.json().catch(() => null)
-    return { status: r.status, ok: r.ok, json: async () => dados }
+    const ehRedirect = ehRedirectResposta(r)
+    const dados = !ehRedirect && typeof r.json === 'function' ? await r.json().catch(() => null) : null
+    return { status: r.status, ok: Boolean(r.ok && !ehRedirect), type: r.type, json: async () => dados }
   }
   const f = (url: string, init: RequestInit) => {
     if (semRede()) return Promise.reject(new Error('sem rede'))
     if (!(timeoutMs > 0) || typeof AbortController === 'undefined') return receber(url, init)
     const ctl = new AbortController()
     let timer: ReturnType<typeof setTimeout> | undefined
-    const limite = new Promise<never>((_, rej) => { timer = setTimeout(() => { ctl.abort(); rej(new Error('tempo esgotado')) }, timeoutMs) })
-    return Promise.race([receber(url, { ...init, signal: ctl.signal }), limite]).finally(() => clearTimeout(timer))
+    let estourou = false
+    const limite = new Promise<never>((_, rej) => { timer = setTimeout(() => { estourou = true; ctl.abort(); rej(new Error('tempo esgotado')) }, timeoutMs) })
+    return Promise.race([
+      receber(url, { ...init, signal: ctl.signal }).catch(err => {
+        if (estourou) throw new Error('tempo esgotado')
+        throw err
+      }),
+      limite,
+    ]).finally(() => clearTimeout(timer))
   }
   const agora = d.agora ?? Date.now
   const ponte = d.ponteDados
@@ -369,6 +405,9 @@ export function criarConta(d: DepsConta) {
   let falhaSinc = false
   let conflitoConta = false
   let saveGrande = false
+  let ultimaFalhaReg: FalhaConta | null = null
+  const registrarFalha = (motivo: MotivoFalhaConta, detalhe: string) => { ultimaFalhaReg = { motivo, detalhe } }
+  const limparFalha = () => { ultimaFalhaReg = null }
   let assinaturaLocalObservada = d.saveLocal ? assinaturaSaveConteudo(normalizarSaveConta(d.saveLocal()) ?? d.saveLocal()) : ''
   // Uma queda entre a gravação da memória e a marca de pendência também é detectada ao reabrir.
   if (meta.saveAssinatura && assinaturaLocalObservada !== meta.saveAssinatura) meta.saveSujo = true
@@ -468,10 +507,29 @@ export function criarConta(d: DepsConta) {
     const headers: Record<string, string> = {}
     if (corpo !== undefined) headers['content-type'] = 'application/json'
     if (!descoberta && meta.id) headers['x-jogo-conta'] = meta.id
-    const r = await f(API + rota, { method: metodo, credentials: 'same-origin', redirect: 'error',
-      headers, ...(corpo !== undefined ? { body: JSON.stringify(corpo) } : {}), ...extra }).catch(() => null)
-    if (r?.status === 409) { conflitoConta = true; falhaSinc = true }
-    return r
+    try {
+      const r = await f(API + rota, {
+        method: metodo, credentials: 'same-origin', redirect: 'manual',
+        headers, ...(corpo !== undefined ? { body: JSON.stringify(corpo) } : {}), ...extra,
+      })
+      if (r.status === 409) { conflitoConta = true; falhaSinc = true }
+      if (!r.ok) {
+        const c = classificarFalhaHttp(r)
+        registrarFalha(c.motivo, c.detalhe)
+      } else {
+        limparFalha()
+      }
+      return r
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err ?? '')
+      const detalhe = semRede() || msg === 'sem rede'
+        ? 'sem-rede'
+        : msg === 'tempo esgotado'
+          ? 'timeout'
+          : 'erro-transporte'
+      registrarFalha('rede', detalhe)
+      return null
+    }
   }
 
   const semEvidencias = (extra: Partial<Partida>): Partida => ({ v: 1, registro: { v: 1, evidencias: [], segundos: {}, dispensadas: [] }, relacoes: {}, conversas: [], turnos: {}, ...extra })
@@ -556,10 +614,10 @@ export function criarConta(d: DepsConta) {
       if (r?.status === 401) return 'sessao'
       if (!r?.ok) return 'rede'
       const ack = await r.json().catch(() => null) as { aceitas?: string[]; repetidas?: string[] } | null
-      if (!ack || !Array.isArray(ack.aceitas) || !Array.isArray(ack.repetidas)) return 'rede'
+      if (!ack || !Array.isArray(ack.aceitas) || !Array.isArray(ack.repetidas)) { registrarFalha('servidor', 'resposta-invalida'); return 'rede' }
       const enviadasIds = new Set(enviadas.map(tentativaDe))
       const confirmadas = new Set([...ack.aceitas, ...ack.repetidas].filter(id => enviadasIds.has(id)))
-      if (!confirmadas.size) return 'rede'
+      if (!confirmadas.size) { registrarFalha('servidor', 'resposta-invalida'); return 'rede' }
       tirarDaFila(confirmadas)
     }
     return fila.length ? 'rede' : 'ok'
@@ -639,12 +697,12 @@ export function criarConta(d: DepsConta) {
     if (!v.ok) return { ok: false, enviou: v.enviou, sessao: v.sessao }
     const corpo = { aparelho: nomeAparelho, save: prepararSaveParaEnvio(bruto) }
     saveGrande = bytes(corpo) > 512 * 1024
-    if (saveGrande) return { ok: false, enviou: false }
+    if (saveGrande) { registrarFalha('servidor', 'save-grande'); return { ok: false, enviou: false } }
     const r = await pedir('/conta/save', corpo, 'PUT')
     if (r?.status === 401) return { ok: false, enviou: true, sessao: true }
     if (!r?.ok) return { ok: false, enviou: true }
     const b = await r.json().catch(() => null) as RespostaConta | null
-    if (!b || b.conta !== meta.id || !normalizarSaveConta(b.save)) return { ok: false, enviou: true }
+    if (!b || b.conta !== meta.id || !normalizarSaveConta(b.save)) { registrarFalha('servidor', 'resposta-invalida'); return { ok: false, enviou: true } }
     if (versaoSaveLocal === vEnvio) {
       meta.saveSujo = false
       meta.saveAssinatura = assinatura
@@ -698,7 +756,8 @@ export function criarConta(d: DepsConta) {
     if (g?.status === 401) return 'sessao'
     if (!g?.ok) return 'rede'
     const b = await g.json().catch(() => null) as RespostaConta | null
-    return b && adotar(b) ? 'ok' : 'rede'
+    if (!b || !adotar(b)) { registrarFalha('servidor', 'resposta-invalida'); return 'rede' }
+    return 'ok'
   }
 
   /**
@@ -709,11 +768,11 @@ export function criarConta(d: DepsConta) {
     const r = await pedir('/conta', { aparelho: nomeAparelho }, 'POST', {}, true)
     if (!r?.ok) return false
     const b = await r.json().catch(() => null) as RespostaConta | null
-    if (!b || typeof b.conta !== 'string' || !b.conta) return false
+    if (!b || typeof b.conta !== 'string' || !b.conta) { registrarFalha('servidor', 'resposta-invalida'); return false }
     if (meta.id && meta.id !== b.conta) {
       // A conta do navegador mudou: não transferir silenciosamente dados privados para outra identidade.
       // A única exceção é recuperação do fluxo anônimo sem Access, historicamente suportado.
-      if (meta.identidadeAtiva || b.identidadeAtiva) { conflitoConta = true; return false }
+      if (meta.identidadeAtiva || b.identidadeAtiva) { conflitoConta = true; registrarFalha('sessao', 'conflito-conta'); return false }
       meta.partidaSuja = true
       meta.legadoEnviado = false
       meta.vocab = ''
@@ -731,12 +790,13 @@ export function criarConta(d: DepsConta) {
 
   function executar(fn: () => Promise<boolean>): Promise<boolean> {
     if (operacao) return operacao
-    if (semRede()) return Promise.resolve(false)
+    if (semRede()) { registrarFalha('rede', 'sem-rede'); return Promise.resolve(false) }
     operacao = (async () => {
       let ok = false
       try { ok = await fn() }
-      catch { /* falha de rede ou resposta incompleta: manter pendências */ }
+      catch { if (!ultimaFalhaReg) registrarFalha('rede', 'erro-transporte') }
       falhaSinc = !ok
+      if (ok) limparFalha()
       if (ok && tudoEmDia()) {
         meta.sincronizadoEm = agora()
         gravar(CHAVE_CONTA, meta)
@@ -967,6 +1027,12 @@ export function criarConta(d: DepsConta) {
     },
     erroSinc: () => conflitoConta ? 'Conta diferente: progresso mantido neste aparelho. Confira o acesso ou use o código da conta certa.' :
       saveGrande ? 'Save grande demais para envio. O progresso continua neste aparelho.' : null,
+    /** Diagnóstico da última falha de comunicação/sessão (`sessao` | `rede` | `servidor`) ou `null` quando em dia. */
+    ultimaFalha: (): FalhaConta | null => (
+      conflitoConta
+        ? { motivo: 'sessao', detalhe: ultimaFalhaReg?.motivo === 'sessao' ? ultimaFalhaReg.detalhe : 'conflito-conta' }
+        : ultimaFalhaReg ? { ...ultimaFalhaReg } : null
+    ),
     /** Houve turno de conversa sem rede: a memória do morador mudou só aqui e sobe na próxima ligação. */
     partidaMudouSemRede() { versaoPartida++; meta.partidaSuja = true; gravar(CHAVE_CONTA, meta) },
     inicioTurnoLocal() { turnosLocaisEmCurso++; versaoPartida++; meta.partidaSuja = true; gravar(CHAVE_CONTA, meta) },
@@ -1014,7 +1080,7 @@ export function criarConta(d: DepsConta) {
     },
     async vincular(codigo: string): Promise<boolean> {
       while (operacao) await operacao
-      if (semRede()) return false
+      if (semRede()) { registrarFalha('rede', 'sem-rede'); return false }
       let vinculou = false
       await executar(async () => {
         const r = await pedir('/conta/vincular', { codigo, aparelho: nomeAparelho }, 'POST', {}, true)

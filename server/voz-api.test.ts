@@ -208,7 +208,10 @@ describe('GET /saude nunca vaza chaves e expõe metadados de voz', () => {
       stt,
       info: {
         modelo: 'claude-opus-5-5',
-        esforco: 'low',
+        esforco: 'medium',
+        esforcoAssistente: 'low',
+        tetoUsdDia: 10,
+        tetoAssistenteUsdDia: 3,
         pensamento: 'omitir',
         regras: 'teste',
         apiConfigurada: true,
@@ -224,7 +227,10 @@ describe('GET /saude nunca vaza chaves e expõe metadados de voz', () => {
     expect(r.corpo).toMatchObject({
       ok: true,
       modelo: 'claude-opus-5-5',
-      esforco: 'low',
+      esforco: 'medium',
+      esforcoAssistente: 'low',
+      tetoUsdDia: 10,
+      tetoAssistenteUsdDia: 3,
       pensamento: 'omitir',
       apiConfigurada: true,
       ttsConfigurado: true,
