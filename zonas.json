@@ -200,6 +200,15 @@
         "public/2d/**"
       ]
     },
+    "cliente3d": {
+      "paralelo": true,
+      "nota": "cliente 3D diorama chibi isolado (/jogo/3d/): Three.js procedural CC0, sem src/render/ nem public/modelos/",
+      "arquivos": [
+        "src/cliente3d/**",
+        "3d/**",
+        "public/3d/**"
+      ]
+    },
     "motor": {
       "paralelo": false,
       "nota": "lógica, render, interface e servidor: uma missão por vez",
