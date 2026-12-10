@@ -1,0 +1,55 @@
+# Issue #1030 — integração da main na branch da missão #1002
+
+## Merge
+2f2e31d2 e5fb3508 b46ef482 Merge remote-tracking branch 'origin/main' into agente/1030-integrar-a-main-na-branch-da-missao-e-co
+
+## npm run metas -- cairo --eixo missoes --minimo 8
+Cairo · Shari' al-Muizz · missões (fios do caderno): 8 / 8 ✓ bateu, pare aqui
+saida=0
+
+## npm run zonas -- --base origin/main --zona cidade:cairo
+dentro da zona cidade:cairo (14 arquivos)
+
+## npm run metas -- cairo
+
+Cairo · Shari' al-Muizz (cairo): 7/13 metas batidas
+  ✓ céu, luz e chão próprios                              3 / 3
+  ✓ ruas nomeadas                                         3 / 3
+      já existe: شارع المعز · Shari' al-Muizz, سوق الصاغة · Suq al-Sagha, حارة الدرب الأصفر · Harat al-Darb al-Asfar
+  ✓ área caminhável (m²)                              15168 / 15000
+  ✓ fachadas figurantes (casario com o kit da cidade)    130 / 24
+  ✓ moradores com corpo do elenco                        10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  · moradores com ficha rica na conversa livre            0 / 10
+  ✓ missões (fios do caderno)                             8 / 8
+      já existe: fanus, dikka, roshitta, kora, balah, tilifon, dawa, mahatta
+  ✓ moradores no Guia (perfil de conhecimento)           10 / 10
+      já existe: hasan, sayyid, salma, nadia, karim, tarek, zeinab, hoda, omar, amira
+  · desafios pedagógicos com situação                     2 / 8
+      já existe: cairo-fanus, cairo-dikka
+  · prédios realistas (modelo próprio)                    3 / 8  (motor visual)
+      já existe: cairo-ahwa, cairo-qalawun, cairo-sabil-katkhuda
+  · variações do kit de casario                           6 / 12  (motor visual)
+      já existe: cairo-casa1, cairo-casa2, cairo-casa3, cairo-casa4, cairo-casa5, cairo-casa6
+  · enfeites e barracas modelados                         0 / 8  (motor visual)
+  · interiores visitáveis                                 1 / 3  (motor visual)
+      já existe: ahwa-sayyid
+  → próximo: cairo-kit-12 [motor, grupo cairo:motor]
+  → próximo: cairo-marcos-5 [motor, grupo cairo:motor]
+  → próximo: cairo-interiores-2 [motor, grupo cairo:motor]
+  → próximo: cairo-desafios-4 [mission, grupo cairo:gente]
+  → próximo: cairo-conversa-5 [mission, grupo cairo:gente]
+  → próximo: cairo-enfeites-3 [motor, grupo cairo:motor]
+
+## npm run check && npm run build (após o merge e a correção)
+ Test Files  329 passed (329)
+      Tests  5866 passed | 1 expected fail | 3 skipped (5870)
+matriz do currículo em dia
+[32m✓ built in 1.53s[39m
+[32m✓ built in 547ms[39m
+saida=0
+
+## Antes da correção (merge puro): testes do Cairo
+Test Files  3 failed | 30 passed (33) · Tests 5 failed | 680 passed (685)
+- cairo-dawa.test.ts / cairo-mahatta.test.ts: md.conversa esperado 6, veio 10
+- cairo-fios-8-revisao.test.ts (A1, A2, B1): FICHAS.cairo esperava 6 ids, veio 10 (amira, hoda, omar, zeinab a mais)
