@@ -335,4 +335,3 @@ export async function drenarMicrotarefas() {
   await Promise.resolve()
   await new Promise(resolve => setTimeout(resolve, 0))
 }
-
