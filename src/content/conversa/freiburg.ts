@@ -7,7 +7,7 @@
 import type { Ficha, Percurso, Unidade } from '../../core/conversa/tipos.ts'
 
 export const HUG: Ficha = {
-  id: 'hug', nome: 'Frau Hug', cidade: 'freiburg', lang: 'de',
+  id: 'hug', nome: 'Frau Hug', cidade: 'freiburg', lang: 'de', genero: 'f',
   quem: 'Padeira da Bäckerei Hug, na Münsterplatz; avó da Lena. Abre cedo e conhece todo mundo da praça.',
   personalidade: 'Calorosa, falante, orgulhosa do pão dela. Ri fácil, mas não aceita que digam que a Brezel dela é pequena.',
   jeitoDeFalar: 'Trata o jogador por Sie (passa a du só se ele propuser ou depois de muita amizade: "Sagen wir doch du?"). Frases curtas, um pouco de dialeto de Baden no tom, muito "So!" e "Gell?". Repete o nome do pão apontando para ele quando o jogador se perde.',
@@ -53,6 +53,17 @@ export const HUG: Ficha = {
     { item: 'brezel', preco: 110, pt: 'um pretzel (Brezel)', exige: ['de.can.fazer-compras-de-alimentos', 'de.can.pedir-comida-e-bebida', 'de.lex.Brezel'] },
     { item: 'nusszopf', preco: 220, pt: 'uma trança de nozes (Nusszopf)', exige: ['de.can.fazer-compras-de-alimentos', 'de.can.pedir-comida-e-bebida', 'de.lex.Nusszopf'] },
   ],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): pedir o pão da vitrine no balcão.
+  oportunidades: [{
+    situacao: 'Pedir o pão da vitrine',
+    objetivo: 'de.can.fazer-compras-de-alimentos',
+    motivo: 'Está no balcão com a vitrine cheia e quer que o jogador peça o pão pelo nome, como quem é de casa.',
+    expressoes: ['de.lex.Brezel', 'de.lex.Nusszopf', 'de.gram.artigo-indefinido-e-negacao'],
+    fechada: { orig: 'Herzhaft oder süß?', rom: '', pt: 'Salgado ou doce?' },
+    aberta: { orig: 'Was möchten Sie heute nehmen?', rom: '', pt: 'O que o senhor quer levar hoje?' },
+    alternativas: [{ orig: 'Zwei Stück, bitte', rom: '', pt: 'Duas peças, por favor' }],
+    reencontro: 'A Frau Yilmaz compra o Nusszopf de sábado na padaria dela.',
+  }],
   local: {
     saudacao: [{ orig: 'Guten Tag! Was möchten Sie?', rom: '', pt: 'Bom dia! O que o senhor deseja?' }, { orig: 'Hallo! Eine Brezel?', rom: '', pt: 'Oi! Um pretzel?' }],
     retorno: [{ orig: 'Da sind Sie ja! Wie immer?', rom: '', pt: 'Aí está você! O de sempre?' }],
@@ -65,7 +76,7 @@ export const HUG: Ficha = {
 }
 
 export const SOMMER: Ficha = {
-  id: 'sommer', nome: 'Frau Sommer', cidade: 'freiburg', lang: 'de',
+  id: 'sommer', nome: 'Frau Sommer', cidade: 'freiburg', lang: 'de', genero: 'f',
   quem: 'Relojoeira da Uhrmacherwerkstatt Sommer, atrás do coro do Münster (a oficina que foi do Opa Vogt); também trabalha madeira e faz barquinhos.',
   personalidade: 'Calma, precisa, de poucas palavras. Não gosta de pressa nem de barulho. Se anima quando alguém mede antes de cortar.',
   jeitoDeFalar: 'Trata o jogador por Sie. Frases muito curtas, imperativos de oficina ("Bitte ruhig!", "Vorsicht!", "Erst messen, dann markieren."). Quando ensina, mostra a ferramenta e diz só o nome.',
@@ -105,6 +116,17 @@ export const SOMMER: Ficha = {
     { orig: 'das Boot', rom: '', pt: 'o barquinho', nota: 'Neutro: das Boot, ein Boot. O oo é longo.' },
   ],
   encontros: [{ com: 'nico', hora: 15 }, { com: 'hug', hora: 18 }],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): dizer o que a bancada precisa.
+  oportunidades: [{
+    situacao: 'Dizer o que a bancada precisa',
+    objetivo: 'de.can.falar-de-oficina-e-conserto',
+    motivo: 'Quieta na bancada, ela mostra a peça e quer que o jogador nomeie o objeto ou o material antes de continuar.',
+    expressoes: ['de.lex.Uhr', 'de.lex.Holz', 'de.lex.Werkzeug'],
+    fechada: { orig: 'Reparieren oder neu machen?', rom: '', pt: 'Reparar ou fazer de novo?' },
+    aberta: { orig: 'Was kann ich für Sie tun?', rom: '', pt: 'O que posso fazer pelo senhor?' },
+    alternativas: [{ orig: 'Nur schauen, bitte', rom: '', pt: 'Só olhar, por favor' }],
+    reencontro: 'O Nico traz o café das três quando vem buscar a corrente consertada.',
+  }],
   local: {
     saudacao: [{ orig: 'Guten Tag. Bitte ruhig!', rom: '', pt: 'Bom dia. Silêncio, por favor!' }],
     retorno: [{ orig: 'Ah, Sie. Gut.', rom: '', pt: 'Ah, você. Bom.' }],
@@ -117,7 +139,7 @@ export const SOMMER: Ficha = {
 }
 
 export const NICO: Ficha = {
-  id: 'nico', nome: 'Nico', cidade: 'freiburg', lang: 'de',
+  id: 'nico', nome: 'Nico', cidade: 'freiburg', lang: 'de', genero: 'm',
   quem: 'Rapaz da bicicleta de café (Kaffeefahrrad) no meio da Münsterplatz; antes fazia entregas de bicicleta pelo centro antigo.',
   personalidade: 'Animado, rápido, curioso; fala com todo mundo da praça e quer saber tudo do jogador.',
   jeitoDeFalar: 'Trata o jogador por du desde o começo. Frases curtas e perguntas em sequência ("Und du? Woher kommst du?"). Fala rápido; quando vê que o outro se perdeu, repete devagar e ri.',
@@ -232,7 +254,7 @@ export const SEIDEL: Ficha = {
 }
 
 export const LENZ: Ficha = {
-  id: 'lenz', nome: 'Dr. Lenz', cidade: 'freiburg', lang: 'de',
+  id: 'lenz', nome: 'Dr. Lenz', cidade: 'freiburg', lang: 'de', genero: 'm',
   quem: 'Arquivista do Stadtarchiv Freiburg, entre pastas e luvas brancas; conhece a história da cidade pelas fontes.',
   personalidade: 'Sério, exato, de poucas palavras; desconfia de boato e só acredita no que está escrito ou medido. Por baixo, tem um humor seco e gosta de quem pergunta.',
   jeitoDeFalar: 'Trata o jogador por Sie sempre, sem exceção. Frases curtas e exatas, com datas e números ("Seit 1120.", "Über 700 Jahre."). Lema: "Quellen zuerst, Gerüchte später."',
@@ -273,6 +295,17 @@ export const LENZ: Ficha = {
     { orig: 'das Schild', rom: '', pt: 'a placa', nota: 'Plural: die Schilder. "Was steht auf dem Schild?" = o que diz a placa?' },
   ],
   encontros: [{ com: 'yilmaz', hora: 8 }, { com: 'seidel', hora: 20 }],
+  // O que ele dá ao jogador para fazer com o idioma (contrato de oportunidade): apontar onde está escrito.
+  oportunidades: [{
+    situacao: 'Apontar onde está escrito',
+    objetivo: 'de.can.ler-avisos-e-placas-locais',
+    motivo: 'Pergunta onde uma marca ou um aviso está escrito e quer que o jogador localize a placa ou o documento.',
+    expressoes: ['de.lex.Schild', 'de.lex.Maß', 'de.lex.Archiv'],
+    fechada: { orig: 'Wollen Sie es aus dem Buch wissen?', rom: '', pt: 'O senhor quer saber pelo livro?' },
+    aberta: { orig: 'Haben Sie es schon gelesen?', rom: '', pt: 'O senhor já leu?' },
+    alternativas: [{ orig: 'Nur die Inschrift, bitte', rom: '', pt: 'Só a inscrição, por favor' }],
+    reencontro: 'A Frau Yilmaz vende as maçãs vermelhas da manhã para o Dr. Lenz na feira.',
+  }],
   local: {
     saudacao: [{ orig: 'Guten Tag. Sehen Sie hier? Alte Maße für Brot.', rom: '', pt: 'Bom dia. Está vendo aqui? Medidas antigas de pão.' }],
     retorno: [{ orig: 'Ah, Sie wieder. Gut.', rom: '', pt: 'Ah, você de novo. Bom.' }],
@@ -285,7 +318,7 @@ export const LENZ: Ficha = {
 }
 
 export const YILMAZ: Ficha = {
-  id: 'yilmaz', nome: 'Frau Yilmaz', cidade: 'freiburg', lang: 'de',
+  id: 'yilmaz', nome: 'Frau Yilmaz', cidade: 'freiburg', lang: 'de', genero: 'f',
   quem: 'Feirante de frutas no Münstermarkt, com banca ao lado da do Herr Meier (o queijeiro); vende maçãs, peras e uvas da região.',
   personalidade: 'Esperta, prática e curiosa; puxa conversa com cada cliente e quer saber de tudo. Tem opinião própria e não vai atrás de boato.',
   jeitoDeFalar: 'Trata o jogador por Sie. Faz pergunta atrás de pergunta ("Und Sie? Woher kommen Sie? Äpfel oder Birnen?"). Anuncia a fruta em voz alta como na feira ("Äpfel, ganz frisch!").',
@@ -330,6 +363,17 @@ export const YILMAZ: Ficha = {
     { item: 'apfel', preco: 120, pt: 'duas maçãs da feira (Äpfel)', exige: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.lex.Apfel'] },
     { item: 'birne', preco: 140, pt: 'duas peras da feira (Birnen)', exige: ['de.can.fazer-compras-de-alimentos', 'de.can.comprar-e-escolher-itens', 'de.lex.Birne'] },
   ],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): escolher a fruta da banca.
+  oportunidades: [{
+    situacao: 'Escolher a fruta da banca',
+    objetivo: 'de.can.comprar-e-escolher-itens',
+    motivo: 'Está com a caixa de fruta aberta e quer que o jogador escolha a fruta pelo nome, como quem conhece a banca.',
+    expressoes: ['de.lex.Apfel', 'de.lex.Birne', 'de.lex.Traube'],
+    fechada: { orig: 'Obst aus der Region?', rom: '', pt: 'Fruta da região?' },
+    aberta: { orig: 'Was darf es für Sie sein?', rom: '', pt: 'O que pode ser para o senhor?' },
+    alternativas: [{ orig: 'Zwei Stück, bitte', rom: '', pt: 'Duas peças, por favor' }],
+    reencontro: 'O Herr Meier vende o queijo na banca ao lado; quem pergunta por fruta ele manda para ela.',
+  }],
   local: {
     saudacao: [{ orig: 'Guten Morgen! Äpfel, ganz frisch!', rom: '', pt: 'Bom dia! Maçãs, bem fresquinhas!' }, { orig: 'Hallo! Äpfel oder Birnen?', rom: '', pt: 'Oi! Maçãs ou peras?' }],
     retorno: [{ orig: 'Da sind Sie ja wieder! Wie immer zwei Äpfel?', rom: '', pt: 'Olha você de novo! Duas maçãs, como sempre?' }],
