@@ -201,7 +201,7 @@ export const NICO: Ficha = {
 }
 
 export const SEIDEL: Ficha = {
-  id: 'seidel', nome: 'Martina Seidel', cidade: 'freiburg', lang: 'de',
+  id: 'seidel', nome: 'Martina Seidel', cidade: 'freiburg', lang: 'de', genero: 'f',
   quem: 'Dona da Weinstube am Bächle, na viela junto ao canal; serve vinho de Baden e suco, e às quintas é a anfitriã do Stammtisch.',
   personalidade: 'Acolhedora, divertida e boa de conversa; adora uma adivinha e uma história contada à mesa. Firme com quem senta no Stammtisch sem ser convidado.',
   jeitoDeFalar: 'Trata o jogador por Sie ("Setzen Sie sich!"); no Stammtisch quem acerta a adivinha passa a ser tratado por du à mesa. Conta tudo com detalhe e emenda uma história na outra. Muito "Prost!" e "Super!".',
@@ -242,6 +242,17 @@ export const SEIDEL: Ficha = {
     { orig: 'der Kamm', rom: '', pt: 'o pente', nota: 'A resposta da adivinha: tem dentes (Zähne), mas não morde. Plural: die Kämme.' },
   ],
   encontros: [{ com: 'yilmaz', hora: 14 }, { com: 'lenz', hora: 20 }],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): dizer quando volta ao Stammtisch.
+  oportunidades: [{
+    situacao: 'Dizer quando volta ao Stammtisch',
+    objetivo: 'de.can.dizer-dias-da-semana',
+    motivo: 'Quer saber se ele volta na quinta e quer que o jogador diga o dia com a palavra da mesa.',
+    expressoes: ['de.lex.Stammtisch', 'de.gram.tempo-am-um-von-bis'],
+    fechada: { orig: 'Haben Sie Lust auf eine Geschichte?', rom: '', pt: 'O senhor quer ouvir uma história?' },
+    aberta: { orig: 'Kommen Sie am Donnerstag zum Stammtisch?', rom: '', pt: 'O senhor vem quinta ao Stammtisch?' },
+    alternativas: [{ orig: 'Gern, ich komme!', rom: '', pt: 'Com prazer, eu venho!' }],
+    reencontro: 'O Herr Meier conta o palpite do próximo jogo no Stammtisch de quinta.',
+  }],
   local: {
     saudacao: [{ orig: 'Willkommen in der Weinstube! Setzen Sie sich!', rom: '', pt: 'Bem-vindo à Weinstube! Sente-se!' }, { orig: 'Guten Abend! Wein oder Saft?', rom: '', pt: 'Boa noite! Vinho ou suco?' }],
     retorno: [{ orig: 'Da sind Sie ja wieder! Am Donnerstag ist Stammtisch!', rom: '', pt: 'Olha você de novo! Quinta tem Stammtisch!' }],
@@ -386,7 +397,7 @@ export const YILMAZ: Ficha = {
 }
 
 export const LENA: Ficha = {
-  id: 'lena', nome: 'Lena', cidade: 'freiburg', lang: 'de',
+  id: 'lena', nome: 'Lena', cidade: 'freiburg', lang: 'de', genero: 'f',
   quem: 'Menina de uns 7 anos, neta da Frau Hug e do Opa Vogt; brinca com o barquinho vermelho (Schiffle) no Bächle, perto da Fischbrunnen.',
   personalidade: 'Animada, curiosa, falante e cheia de energia; fica empolgada falando do barquinho e das corridas no canal, mas desacelera e ajuda com paciência quando alguém pede.',
   jeitoDeFalar: 'Trata o jogador sempre por du desde o começo ("Du bist schnell!", "Schau mal!"). Fala animada e rápida quando está empolgada com o barquinho ou a corrida; se o jogador pedir para ir devagar ("Langsamer, bitte"), ri, pede desculpa e repete devagar, bem claro e com frases curtas em alemão A1.',
@@ -425,6 +436,17 @@ export const LENA: Ficha = {
     { orig: 'das Wasser', rom: '', pt: 'a água', nota: '"Im Wasser" = na água. O barquinho desliza na água do Bächle.' },
   ],
   encontros: [],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): dizer de que cor é o barquinho.
+  oportunidades: [{
+    situacao: 'Dizer de que cor é o barquinho',
+    objetivo: 'de.can.nomear-cores',
+    motivo: 'Ela mostra o Schiffle dela e quer que o jogador pergunte de que cor ele é, como quem brinca com ela.',
+    expressoes: ['de.gram.adjetivo-apos-artigo-definido', 'de.gram.welcher-e-dieser'],
+    fechada: { orig: 'Mein Boot ist heute schnell, oder?', rom: '', pt: 'Meu barquinho é rápido hoje, né?' },
+    aberta: { orig: 'Welche Farbe magst du am liebsten?', rom: '', pt: 'De que cor você gosta mais?' },
+    alternativas: [{ orig: 'Rot, bitte', rom: '', pt: 'Vermelho, por favor' }],
+    reencontro: 'O Jonas quer saber a cor favorita do jogador na corrida do Bächle.',
+  }],
   local: {
     saudacao: [{ orig: 'Hallo! Schau mal, mein rotes Boot!', rom: '', pt: 'Oi! Olha só, meu barquinho vermelho!' }, { orig: 'Hey! Spielen wir am Bächle?', rom: '', pt: 'Ei! Vamos brincar no Bächle?' }],
     retorno: [{ orig: 'Hallo! Du bist wieder da! Noch ein Rennen?', rom: '', pt: 'Oi! Você voltou! Mais uma corrida?' }],
@@ -527,6 +549,17 @@ export const MIA: Ficha = {
     { orig: 'das Rennen', rom: '', pt: 'a corrida', nota: '"Am Samstag ist das Rennen!" = No sábado é a corrida!' },
   ],
   encontros: [{ com: 'hoffmann', hora: 13 }, { com: 'joris', hora: 15 }, { com: 'jonas', hora: 16 }],
+  // O que ela dá ao jogador para fazer com o idioma (contrato de oportunidade): falar da corrida de sábado.
+  oportunidades: [{
+    situacao: 'Falar da corrida de sábado',
+    objetivo: 'de.can.falar-de-esporte-e-competicoes',
+    motivo: 'Está no meio do teste do Freitag e quer que ele diga quando o barco larga e onde ele vai correr.',
+    expressoes: ['de.lex.Boot', 'de.gram.tempo-am-um-von-bis'],
+    fechada: { orig: 'Läuft dein Freitag gut?', rom: '', pt: 'Seu Freitag está indo bem?' },
+    aberta: { orig: 'Kommst du am Samstag mit deinem Boot?', rom: '', pt: 'Você vem no sábado com o seu barco?' },
+    alternativas: [{ orig: 'Ja klar, los!', rom: '', pt: 'Sim, claro, vamos!' }],
+    reencontro: 'O Jonas aposta corrida com o Freitag na tarde de sábado.',
+  }],
   local: {
     saudacao: [{ orig: 'Hallo! Ich baue wieder an Freitag!', rom: '', pt: 'Oi! Estou trabalhando no Freitag de novo!' }],
     retorno: [{ orig: 'Hey, du bist da! Hast du einen Apfel dabei?', rom: '', pt: 'Ei, você chegou! Trouxe uma maçã?' }],
@@ -579,6 +612,17 @@ export const HOFFMANN: Ficha = {
     { orig: 'die Bäckerei', rom: '', pt: 'a padaria', nota: 'A Bäckerei Hug fica na Münsterplatz; lá vendem a Brezel grande.' },
   ],
   encontros: [{ com: 'selin', hora: 7 }, { com: 'mia', hora: 13 }],
+  // O que ele dá ao jogador para fazer com o idioma (contrato de oportunidade): escolher a Brezel pequena na barraca.
+  oportunidades: [{
+    situacao: 'Escolher a Brezel pequena na barraca',
+    objetivo: 'de.can.comprar-e-escolher-itens',
+    motivo: 'Está com a forma cheia de pequenas Brezeln e quer que o jogador escolha pelo tamanho, como quem sabe da barraca.',
+    expressoes: ['de.lex.Brezel', 'de.gram.adjetivo-apos-artigo-indefinido'],
+    fechada: { orig: 'Möchten Sie die große oder eine kleine?', rom: '', pt: 'O senhor quer a grande ou uma pequena?' },
+    aberta: { orig: 'Welche Sorte darf es für Sie sein?', rom: '', pt: 'Qual tipo pode ser para o senhor?' },
+    alternativas: [{ orig: 'Gern die kleine.', rom: '', pt: 'A pequena, com prazer.' }],
+    reencontro: 'A Mia prova as pequenas Brezeln depois da escola.',
+  }],
   local: {
     saudacao: [{ orig: 'Guten Morgen! Ich bin Jonas Hoffmann.', rom: '', pt: 'Bom dia! Sou Jonas Hoffmann.' }],
     retorno: [{ orig: 'Schön, Sie wiederzusehen! Alles gut bei Ihnen?', rom: '', pt: 'Que bom revê-lo! Tudo bem com o senhor?' }],
@@ -631,6 +675,17 @@ export const MEIER: Ficha = {
     { orig: 'das Stück', rom: '', pt: 'o pedaço', nota: '"Ein Stück Bergkäse, bitte." = Um pedaço de queijo da montanha, por favor.' },
   ],
   encontros: [{ com: 'vogt', hora: 19 }],
+  // O que ele dá ao jogador para fazer com o idioma (contrato de oportunidade): dar um palpite sobre o tempo.
+  oportunidades: [{
+    situacao: 'Dar um palpite sobre o tempo',
+    objetivo: 'de.can.falar-do-tempo-e-clima',
+    motivo: 'Quer um palpite de como vai estar o tempo na feira e no Schauinsland, como quem ouve o vizinho todo dia.',
+    expressoes: ['de.gram.adjetivo-com-sein', 'de.gram.tempo-am-um-von-bis'],
+    fechada: { orig: 'Sagen Sie, wird es Regen geben?', rom: '', pt: 'Diga, vai chover?' },
+    aberta: { orig: 'Was sagen Sie: Sonne oder Regen am Samstag?', rom: '', pt: 'O que o senhor diz: sol ou chuva no sábado?' },
+    alternativas: [{ orig: 'Ich weiß es noch nicht', rom: '', pt: 'Ainda não sei' }],
+    reencontro: 'O Opa Vogt conta a história da Walz até Viena no Stammtisch de quinta.',
+  }],
   local: {
     saudacao: [{ orig: 'Guten Morgen! Bergkäse? Probieren Sie!', rom: '', pt: 'Bom dia! Queijo da montanha? Prove!' }],
     retorno: [{ orig: 'Grüße! Da sind Sie ja wieder! Wie ist das Wetter heute?', rom: '', pt: 'Saudações! Olha você de novo! Como está o tempo hoje?' }],
