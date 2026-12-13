@@ -127,7 +127,7 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     expect(r4?.ensino[2].nota).toBe('Mais direto no balcão.')
   })
   it('prompt (#852 / T-20): dois canais, premissa da relação, correção focada, continuidade e sem ensino opcional', () => {
-    expect(REGRAS_VERSAO).toBe('conversa-2026.12.20')
+    expect(REGRAS_VERSAO).toBe('conversa-2026.12.21')
     for (const lang of ['en', 'de', 'fr', 'ja', 'zh', 'arz']) {
       const regras = regrasComuns(lang)
       expect(regras, lang).toContain('Premissa da relação')
@@ -136,10 +136,12 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
       expect(regras, lang).toContain('Canal 1')
       expect(regras, lang).toContain('Canal 2')
       expect(regras, lang).toMatch(/Aparte do professor/i)
-      expect(regras, lang).toMatch(/NÃO é opcional/)
-      expect(regras, lang).toMatch(/NÃO tem teto de palavras/)
-      expect(regras, lang).toMatch(/até 3 itens/)
-      expect(regras, lang).toMatch(/pelo menos 2 variações úteis/)
+      // #1052: aparte centrado na frase do jogador, no máximo 2 itens, sem repetir o já ensinado nem enchimento.
+      expect(regras, lang).toMatch(/no máximo 2 itens/)
+      expect(regras, lang).toMatch(/próximo degrau/)
+      expect(regras, lang).toMatch(/NOVA da sua própria fala/)
+      expect(regras, lang).toMatch(/Já ensinado/)
+      expect(regras, lang).toMatch(/Nunca ensine como responder à SUA pergunta/)
       expect(regras, lang).toMatch(/RESPONDA PRIMEIRO E DE FATO/)
       expect(regras, lang).toMatch(/Proibido repetir/)
       expect(regras, lang).toMatch(/1 a 4 balões curtos/)
@@ -169,7 +171,7 @@ describe('prompt: ficha estável em cache, contexto curto separado', () => {
     const ctx = contextoCurto(c)
     expect(ctx).toContain('não o conteúdo útil')
     expect(ctx).toContain('1 a 4 balões curtos')
-    expect(ctx).toContain('Aparte do professor ("ensino", até 3 itens, sem teto de palavras): em português do Brasil claro.')
+    expect(ctx).toContain('Aparte do professor ("ensino", até 2 itens, nota curta): em português do Brasil claro.')
     expect(ctx).not.toContain('Pauta:')
     expect(ctx).not.toContain('Fase:')
     // Com pauta/fase explicitamente undefined, saída byte a byte idêntica

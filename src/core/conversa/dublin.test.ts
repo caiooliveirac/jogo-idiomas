@@ -466,18 +466,21 @@ describe('Dublin: 14 fichas autorais e jeito de ensinar', () => {
     }
   })
 
-  it('pacote de idioma en.ts demonstra dois canais (resposta + ensino com 2–3 itens, dois jeitos e gancho)', () => {
+  it('pacote de idioma en.ts demonstra dois canais com aparte centrado na frase do jogador (próximo degrau, palavra nova, gramática)', () => {
     const ex = pacoteEn.exemplos ?? ''
     expect(ex).toMatch(/dois canais/i)
     expect(ex).toMatch(/Canal 1/)
     expect(ex).toMatch(/Canal 2/)
-    expect(ex).toMatch(/nota cultural/i)
+    expect(ex).toMatch(/próximo degrau/i)
+    expect(ex).toMatch(/palavra nova da minha fala/i)
+    expect(ex).toMatch(/pergunta de gramática/i)
     expect(ex).toMatch(/correcao: \[\]/)
     expect(ex).toMatch(/ensino: \[\]/)
-    // Cada exemplo pedagógico com ensino oferece múltiplos itens separados por `|`
+    expect(ex).not.toMatch(/nota cultural irlandesa|Lovely! \/ Grand!/)
+    // No máximo 2 itens por aparte (#1052): nada de terceiro item de enchimento
     const blocosEnsino = [...ex.matchAll(/ensino: \[([^\]]+)\]/g)].map(m => m[1])
     expect(blocosEnsino.length).toBeGreaterThanOrEqual(3)
-    for (const bloco of blocosEnsino) expect(bloco.split('|').length).toBeGreaterThanOrEqual(2)
+    for (const bloco of blocosEnsino) expect(bloco.split('|').length).toBeLessThanOrEqual(2)
   })
 
   it('conteúdo puro (sem DOM e sem API paga)', () => {

@@ -385,6 +385,25 @@ function descreverInterrupcao(p: Partida, f: Ficha, ped: PedidoTurno): string | 
     : 'o jogador interrompeu sua fala anterior logo no início, antes de ouvir o fim. Reaja ao que ele disse agora sem supor que ele ouviu o que você ia dizer.'
 }
 
+/** Formas que o aparte do professor já mostrou nesta cidade (turnos do modelo, mais recentes primeiro, sem repetir). */
+export function jaEnsinadoNaCidade(p: Partida, cidade: string, max = 12): string[] {
+  const vistos = new Set<string>()
+  const out: string[] = []
+  const turnos = Object.values(p.turnos ?? {})
+    .filter(t => t.cidade === cidade && t.resultado?.metricas?.origem === 'api')
+    .sort((a, b) => b.t - a.t)
+  for (const t of turnos) {
+    for (const e of t.resultado.resposta?.ensino ?? []) {
+      const forma = (e?.orig ?? '').trim()
+      if (!forma || vistos.has(forma)) continue
+      vistos.add(forma)
+      out.push(forma.length > 60 ? `${forma.slice(0, 57)}...` : forma)
+      if (out.length >= max) return out
+    }
+  }
+  return out
+}
+
 /** Monta o contexto curto: só o pertinente desta relação + o que chegou por outros moradores dentro do mundo. */
 export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pick<DepsTurno, 'fichas' | 'percurso' | 'itens' | 'tarefas' | 'pautas'> & { agora?: number }): Contexto {
   const m = relacao(p, f.cidade, f.id)
@@ -416,6 +435,7 @@ export function montarContexto(p: Partida, f: Ficha, ped: PedidoTurno, deps: Pic
     unidade: u ? { titulo: u.titulo, objetivo: u.objetivo, alvos: u.alvos.map(forma) } : null,
     revisar: [...new Set([...ped.revisar, ...lacunas(p.registro, f.lang).map(forma)])].slice(0, 4),
     erros: errosParaRever(p.registro, f.lang, deps.agora ?? 0).map(e => ({ natural: e.natural, porque: e.porque, vezes: e.vezes })),
+    ...(() => { const j = jaEnsinadoNaCidade(p, f.cidade); return j.length ? { jaEnsinado: j } : {} })(),
     // Perfil do idioma da conta (comum a todos os moradores): só formas, apoios e dias; nada de lembrança pessoal.
     adaptacao: adaptacaoPara(f, p.registro.indice?.[f.lang] ?? {}, deps.itens, { agora: deps.agora ?? 0, percurso: deps.percurso, assuntos: ped.assuntos }),
     // Enredo com este jogador (capítulos vividos, fios abertos): vem do jogo, como fato; o modelo cita, não inventa.

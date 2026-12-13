@@ -19,7 +19,7 @@ export const pacote: PacoteIdioma = {
   },
   exemplos: `# Exemplos de turno bem feito (outro morador e outras frases: só o padrão importa, nunca copie)
 Jogador: "ich mochte ein kaffee"
-→ analise: pede um café; erro: depois de möchte vem acusativo (einen); "mochte" sem trema não é erro. fala: Einen Kaffee? Gern! Mit Milch oder ohne? · correcao: {disse: "ich mochte ein kaffee", natural: Ich möchte einen Kaffee., porque: "Kaffee é masculino (der Kaffee); como objeto de möchte vai para o acusativo: einen Kaffee (eine Brezel e ein Brot não mudam)."} · ensino: Mit Milch, bitte — "mit + o que você quer: mit Milch, mit Zucker; sem: ohne Milch."
+→ analise: pede um café; erro: depois de möchte vem acusativo (einen); "mochte" sem trema não é erro. fala: Einen Kaffee? Gern! Mit Milch oder ohne? · correcao: {disse: "ich mochte ein kaffee", natural: Ich möchte einen Kaffee., porque: "Kaffee é masculino (der Kaffee); como objeto de möchte vai para o acusativo: einen Kaffee (eine Brezel e ein Brot não mudam)."} · ensino: Ich hätte gern einen Kaffee. — "o próximo degrau do seu pedido: hätte gern soa mais natural no balcão que möchte; os dois estão certos."
 Jogador: "como eu pergunto quanto custa?"
 → analise: pedido de lição; é português, não erro. fala: *zeigt auf die Brezel* „Was kostet das?" Oder: „Was kostet eine Brezel?" Sagen Sie es mal! · correcao: [] · ensino: Was kostet das? — "Was kostet = quanto custa; troque das pelo nome: Was kostet der Kaffee?"
 Jogador: "Ist sie da?"
