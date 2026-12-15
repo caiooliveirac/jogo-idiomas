@@ -1,0 +1,44 @@
+Extração somente leitura — issue #1078 (missão polyglot-passport #959, parte t1)
+Repositório: jogo-idiomas
+Branch: agente/1078-extrair-metodo-jogo-ideias-do-repositori
+Data: 2026-12-15
+
+Arquivos lidos (não modificados):
+- .claude/skills/jogo-ideias/SKILL.md (32 linhas; crivo nas linhas 13–22)
+- .claude/skills/jogo-premissa/SKILL.md (prêmios, linha 26)
+- .claude/skills/jogo-semana/SKILL.md
+- docs/pedagogia.md
+- docs/constituicao.md
+- docs/vault-patch.md
+- docs/contratos/agenda-recompensas.md
+- docs/contratos/pipeline-conteudo.md
+- docs/contratos/narrativa-estado.md
+- src/core/elos.ts (cabeçalho, ELO_PISO, somarAoElo, Medalha)
+- src/core/pedagogia.ts (Assist, scoreEvidence)
+- src/core/game.ts (recordEvidence, escolher, conferirElosEMedalhas)
+- src/core/rpg.ts
+- src/content/rpg.ts (medalhas, linhas 200–213)
+- src/core/conversa/livro.ts (Grau, grauDe)
+- src/core/conversa/motor.ts (APOIO_POR_FUNCAO_AJUDA, observarTurno)
+- src/core/conversa/fontes.ts (REVELAM, evidenciasDeCena)
+- src/core/elos.test.ts (trechos dos testes de medalha, elo e prova)
+- src/ui/progresso-ajudas.ts (NOTA_HONESTIDADE_AJUDAS)
+
+Git da skill:
+- 0a94c9d1 Skill jogo-ideias (#108): crivo com 8 perguntas; veto “descartar ou reescrever”
+- 8c5a4c2e 2026-12-06 (#121): acrescenta a pergunta 9 e o estado “portar (legado)”
+- Perguntas 1–8 idênticas nos dois commits
+
+Busca “8 perguntas|oito perguntas” fora de node_modules, docs/evidencias, package-lock e lista-alvo: 0 ocorrências.
+Busca de ideias.md no working tree: 0 arquivos.
+
+Vault (sem gh, sem token):
+curl -sI https://api.github.com/repos/caiooliveirac/jogo-idiomas-vault/contents/ideias.md?ref=main
+→ HTTP/2 404
+
+Nenhum teste de jogo foi alterado. No fim, uma vez:
+npm run check && npm run build
+→ exit 0 em 710 s.
+Vitest: Test Files 335 passed (335); Tests 5925 passed | 1 expected fail | 4 skipped (5930).
+Depois: peso, currículo, lista-alvo A1/A2 e validar-entrega passaram; vite build do cliente e do servidor concluíram.
+Os exemplos de elo e medalha citados no relatório são asserções já versionadas em src/core/elos.test.ts, cobertas por essa suíte.
