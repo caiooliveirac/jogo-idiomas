@@ -55,6 +55,7 @@ import { ic } from './ui/icones.ts'
 import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
 import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
+import { ROTEIROS } from './content/roteiro.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
@@ -1229,6 +1230,17 @@ const progresso = conta ? criarProgresso({
   temAudio: l => hasAudio(l),
   tocar: l => { playLine(l) },
   irAteMorador: npcId => { if (!ref.current || !city.npcs.some(n => n.id === npcId)) return false; focusStreetNpc(ref.current, npcId); return true },
+  roteiro: () => {
+    const g = ref.current, roteiro = ROTEIROS[city.lang]
+    if (!g || !roteiro) return undefined
+    const st = g.state
+    return {
+      roteiro,
+      estado: { flags: st.flags, items: st.hero.items, profile: st.profile, vocab: st.vocab, nivel: st.level, agora: Date.now() },
+      cidades: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content])),
+      cidadeAtual: cityId,
+    }
+  },
 }) : null
 ;(window as unknown as { progresso?: typeof progresso }).progresso = progresso
 ;(document.querySelector('#progressoBtn') as HTMLButtonElement).onclick = () => { painel.fechar(); progresso?.abrir() }

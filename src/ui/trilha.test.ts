@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { CURRICULOS } from '../content/curriculo/index.ts'
 import { licoesDe, progressoLicoes } from '../core/curriculo.ts'
 import { world } from '../content/world.ts'
-import { renderTrilhaHtml } from './trilha.ts'
+import { renderRoteiroHtml, renderTrilhaHtml } from './trilha.ts'
+import { ROTEIRO_DE } from '../content/roteiro.ts'
+import { avaliarRoteiro, recomendarSuporte, type EstadoJogador } from '../core/roteiro.ts'
 
 describe('🧭 trilha', () => {
   const kyoto = world.cities.kyoto!.content
@@ -64,4 +66,44 @@ it('fr: Strasbourg aponta onde praticar perguntas (Henri na prova) e apresentaç
   const medidas = progressoLicoes(CURRICULOS.fr, {}).licoes.filter(l => l.medidos > 0).map(l => l.licao)
   expect(medidas).toHaveLength(14)
   expect([...h.matchAll(/data-licao="(fr\.licao\.[^"]+)"/g)].map(m => m[1])).toEqual(medidas)
+})
+
+describe('🧭 roteiro A1→B1 na aba Percurso', () => {
+  const cidades = Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content]))
+  const SEG = new Date(2026, 11, 14, 10, 0).getTime()
+  const html = (estado: EstadoJogador) => {
+    const av = avaliarRoteiro(ROTEIRO_DE, estado)
+    return { av, h: renderRoteiroHtml(ROTEIRO_DE, av, recomendarSuporte(ROTEIRO_DE, av, estado), cidades, 'freiburg') }
+  }
+
+  it('sem progresso: cabeçalho, a semana 1 como cartão atual com convite e botões de onde praticar; nada trancado', () => {
+    const { h } = html({ flags: [], nivel: 'A1', agora: SEG })
+    expect(h).toContain('🧭 Ano de estrada: de Freiburg a Strasbourg')
+    expect(h).toContain('Nada fica trancado')
+    expect(h.indexOf('class="rt-atual"')).toBeLessThan(h.indexOf("rt-arcos"))
+    expect(h).toMatch(/class="rt-atual" data-semana="s01"[\s\S]*?Palavras emprestadas/)
+    expect(h).toContain('data-acao="procurar" data-npc="opa"')
+    expect(h).toMatch(/class="pg-botao sec alvo-toque rt-onde" data-acao="procurar"/)
+    expect([...h.matchAll(/class="rt-semana /g)]).toHaveLength(12)
+    expect(h).not.toMatch(/disabled|aria-disabled|bloquead/)
+    expect(h).toContain('em preparação')
+  })
+
+  it('arco feito: semana 1 com carimbo e virada, a atual passa adiante e a sugestão vira o ritual (sem trocar o nível)', () => {
+    const flags = ['wb:fr:offen', 'wb:fr:hug', 'wb:fr:sommer', 'wb:fr:seidel', 'wb:fr:stempel', 'wb:fr:probe', 'wb:fr:zurueck']
+    const { av, h } = html({ flags, items: { 'wanderbuch-stempel-opa': 1 }, nivel: 'A1', agora: SEG })
+    expect(av.semanas[0]).toMatchObject({ estado: 'feita', marca: true, virada: 'demonstrada' })
+    expect(h).toMatch(/class="rt-semana feita" data-semana="s01"[\s\S]*?aria-label="carimbo"[\s\S]*?aria-label="virada feita"/)
+    expect(h).toContain('1/6 carimbos · 1 virada feita')
+    expect(h).toMatch(/class="rt-sugestao" data-foco="ritual"/)
+    expect(h).not.toMatch(/class="rt-atual" data-semana="s01"/)
+  })
+
+  it('semanas de Strasbourg mostram a ponte do alemão e o nome dos moradores de lá, sem botão de procurar em Freiburg', () => {
+    const { h } = html({ flags: [], agora: SEG })
+    const s09 = h.slice(h.indexOf('data-semana="s09"'), h.indexOf('data-semana="s10"'))
+    expect(s09).toContain('Ponte:')
+    expect(s09).toContain(cidades.strasbourg!.speakers.joris ?? 'joris')
+    expect(s09).not.toContain('data-acao="procurar"')
+  })
 })

@@ -336,5 +336,8 @@ export function recomendarSuporte(r: Roteiro, av: AvaliacaoRoteiro, e: EstadoJog
     const ritual = jogaveis[jogaveis.length - 1]?.ritual
     if (ritual) return { ...base, foco: 'ritual', titulo: `${ritual.titulo} (${ritual.minutos} min)`, porque: ritual.descricao, onde: [{ npc: ritual.npc, oQue: ritual.titulo }] }
   }
-  return { ...base, foco: 'semana', titulo: semana?.titulo ?? r.titulo, porque: semana?.gancho ?? r.premissa, onde }
+  // 5. Convite da semana: quem abre a semana (o primeiro morador) vem primeiro.
+  const primeiro = semana?.moradores[0]
+  const ordem = [...onde].sort((x, y) => Number(y.npc === primeiro) - Number(x.npc === primeiro))
+  return { ...base, foco: 'semana', titulo: semana?.titulo ?? r.titulo, porque: semana?.gancho ?? r.premissa, onde: ordem }
 }
