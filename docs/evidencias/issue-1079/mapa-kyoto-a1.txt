@@ -1,0 +1,10 @@
+# kyoto A1 · 44 palavras-alvo em uso
+Palavras diferentes nas falas: 608 (ordem de grandeza do nível: ~800 palavras (lista não oficial do JLPT N5)) · dos 300 lemas mais comuns do idioma aparecem 150
+Dose de encontros escritos: semente (1–2) 13 · broto (3–7) 19 · firme (8+) 12
+Reusar na próxima cena (1 encontro só): バス停, けずる, 原材料, 季節, 熱, 電気
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): ようこそ, いらっしゃいませ
+Uma voz só (2+ encontros): 一日三回, 小麦, 晴れ, 用事, 番線, 食後, もしもし, 卵, 乗り換え
+Voltam sozinhas na boca de um morador (fala com rev:): —
+Parecidas com o português (mais leves): —
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): バス停, けずる, 原材料, ドイツ語, 小麦, 用事, 番線, 食後, もしもし, ATM, にぎやか, 扇風機, くぎ, 改札 … (+3)
+Núcleo de frequência que ainda não aparece: 言う, 年, 者, やる, 方, くれる, 分かる, 自分, 所, 多い, 目, 行う, 考える, 知る, 分, 大, 性, 上, 作る, 他, しまう, 聞く, 皆, 奴, 感じ, 数, 必要, 世界, 化, 第 … (+62)
