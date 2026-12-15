@@ -1,0 +1,4 @@
+{"no":"henri_oi","escolha":"J’ai une lettre de Joris.","flags":["pista:strassburg","henri:lettre","pista:henri","henri:stempel","henri:c1","henri:visto@2026-12-14"],"perfilFr":{"leitura":{"demonstrado":0,"exposicao":1,"ultimo":1797253200000},"escuta":{"demonstrado":0,"exposicao":0,"ultimo":0},"fala":{"demonstrado":0,"exposicao":0,"ultimo":0},"escrita":{"demonstrado":0,"exposicao":0,"ultimo":0},"gramatica":{"demonstrado":0,"exposicao":0,"ultimo":0},"vocabulario":{"demonstrado":0,"exposicao":0,"ultimo":0}},"semanasCarimbadas":[{"semana":9,"viradaConcluida":false}]}
+{"cidade":"strasbourg","flag":"henri:c2","semanasCarimbadas":[{"semana":12,"viradaConcluida":false}]}
+{"cidade":"strasbourg","flag":"pista:henri","semanasCarimbadas":[{"semana":9,"viradaConcluida":false}]}
+{"cidade":"freiburg","flag":"mosaik:c2","semanasCarimbadas":[{"semana":3,"viradaConcluida":false}]}

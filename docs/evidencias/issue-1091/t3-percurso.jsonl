@@ -1,0 +1,10 @@
+{"nivel":"A1","cenario":"clique","prova":false,"carimbo":true,"totalPercurso":1,"deltaXP":28,"escrita":0,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"A1","cenario":"erro-e-escrita","prova":false,"carimbo":true,"totalPercurso":1,"deltaXP":25,"escrita":0,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"A1","cenario":"escrita-autonoma","prova":true,"carimbo":true,"totalPercurso":1,"deltaXP":28,"escrita":1,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"A2","cenario":"clique","prova":false,"carimbo":true,"totalPercurso":1,"deltaXP":28,"escrita":0,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"A2","cenario":"erro-e-escrita","prova":false,"carimbo":true,"totalPercurso":1,"deltaXP":25,"escrita":0,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"A2","cenario":"escrita-autonoma","prova":true,"carimbo":true,"totalPercurso":1,"deltaXP":28,"escrita":1,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"B1","cenario":"clique","prova":false,"carimbo":true,"totalPercurso":1,"deltaXP":28,"escrita":0,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"B1","cenario":"erro-e-escrita","prova":false,"carimbo":true,"totalPercurso":1,"deltaXP":25,"escrita":0,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"nivel":"B1","cenario":"escrita-autonoma","prova":true,"carimbo":true,"totalPercurso":1,"deltaXP":28,"escrita":1,"fala":0,"reencontroVirada":"jonas_oi","ritual":null}
+{"htmlRoteiroBytes":8930,"summaries":12,"detailsAbertos":1,"botoes":0,"medianaMsPorRender":0.073,"mp3Locais":["hug-zjgggl.mp3","passant-100m2cr.mp3","passant-19j0422.mp3","passant-1c78hmr.mp3","yilmaz-7qsvv6.mp3","yilmaz-za7y3t.mp3"],"dialogosPorNivel":{"A1":3,"A2":3,"B1":3}}
