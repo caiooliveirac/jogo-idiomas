@@ -1,0 +1,76 @@
+{
+  "issue": 1072,
+  "proposta": "B (Gemini)",
+  "tela": "Meu progresso -> Percurso do idioma (Freiburg / de)",
+  "ambiente": "Chromium headless Playwright (/opt/pw-browsers/chromium_headless_shell-1255), WebGL por software (GLBs bloqueados na medição pura de DOM HTML), flock /cache/navegador.lock",
+  "antes": {
+    "mobile_390x844": {
+      "clientW": 390,
+      "scrollW": 390,
+      "clientH": 707,
+      "scrollH": 2326,
+      "telasJanela": 2.76,
+      "telasCorpo": 3.29,
+      "overflowHorizontal": false,
+      "cabecalhoRoteiroVisivel1aTela": false,
+      "cartaoAtualVisivel1aTela": false,
+      "alvosMenores44px": 0,
+      "elementosEstourandoDireita": 0,
+      "errosJsRuntime": 0,
+      "captura": "docs/evidencias/issue-1072/antes-mobile.jpg",
+      "bytes": 64956
+    },
+    "desktop_1280x800": {
+      "clientW": 716,
+      "scrollW": 716,
+      "clientH": 607,
+      "scrollH": 1909,
+      "telasJanela": 2.39,
+      "telasCorpo": 3.14,
+      "overflowHorizontal": false,
+      "cabecalhoRoteiroVisivel1aTela": false,
+      "cartaoAtualVisivel1aTela": false,
+      "alvosMenores44px": 0,
+      "elementosEstourandoDireita": 0,
+      "errosJsRuntime": 0,
+      "captura": "docs/evidencias/issue-1072/antes-desktop.jpg",
+      "bytes": 120061
+    }
+  },
+  "depois": {
+    "mobile_390x844": {
+      "clientW": 390,
+      "scrollW": 390,
+      "clientH": 707,
+      "scrollH": 1110,
+      "telasJanela": 1.32,
+      "telasCorpo": 1.57,
+      "overflowHorizontal": false,
+      "cabecalhoRoteiro": { "top": 12, "bottom": 93, "height": 81, "visivelNa1aTela": true },
+      "cartaoAtual": { "top": 103, "bottom": 597, "height": 494, "visivelNa1aTela": true },
+      "listaSemanas": { "height": 418, "telasNaJanela": 0.49, "telasNoCorpo": 0.59 },
+      "alvosMenores44px": 0,
+      "elementosEstourandoDireita": 0,
+      "errosJsRuntime": 0,
+      "captura": "docs/evidencias/issue-1072/depois-mobile.jpg",
+      "bytes": 65502
+    },
+    "desktop_1280x800": {
+      "clientW": 716,
+      "scrollW": 716,
+      "clientH": 607,
+      "scrollH": 867,
+      "telasJanela": 1.08,
+      "telasCorpo": 1.43,
+      "overflowHorizontal": false,
+      "cabecalhoRoteiro": { "top": 16, "bottom": 97, "height": 81, "visivelNa1aTela": true },
+      "cartaoAtual": { "top": 107, "bottom": 463, "height": 356, "visivelNa1aTela": true },
+      "listaSemanas": { "height": 306, "telasNaJanela": 0.38, "telasNoCorpo": 0.5 },
+      "alvosMenores44px": 0,
+      "elementosEstourandoDireita": 0,
+      "errosJsRuntime": 0,
+      "captura": "docs/evidencias/issue-1072/depois-desktop.jpg",
+      "bytes": 127168
+    }
+  }
+}

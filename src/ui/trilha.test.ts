@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { CURRICULOS } from '../content/curriculo/index.ts'
 import { licoesDe, progressoLicoes } from '../core/curriculo.ts'
+import { percursoDoIdioma } from '../core/conversa/consulta.ts'
+import { avaliarProgressoRoteiro, recomendarSuporteRoteiro } from '../core/roteiro.ts'
 import { world } from '../content/world.ts'
-import { renderTrilhaHtml } from './trilha.ts'
+import { renderPercurso } from './progresso.ts'
+import { ROTEIRO_PADRAO, renderRoteiroHtml, renderRoteiroParaCidade, renderTrilhaHtml } from './trilha.ts'
 
 describe('🧭 trilha', () => {
   const kyoto = world.cities.kyoto!.content
@@ -64,4 +67,52 @@ it('fr: Strasbourg aponta onde praticar perguntas (Henri na prova) e apresentaç
   const medidas = progressoLicoes(CURRICULOS.fr, {}).licoes.filter(l => l.medidos > 0).map(l => l.licao)
   expect(medidas).toHaveLength(14)
   expect([...h.matchAll(/data-licao="(fr\.licao\.[^"]+)"/g)].map(m => m[1])).toEqual(medidas)
+})
+
+describe('🧭 roteiro A1→B1 (Wanderbuch) na aba Percurso', () => {
+  const freiburg = world.cities.freiburg!.content
+  const strasbourg = world.cities.strasbourg!.content
+
+  it('Freiburg: renderiza cabeçalho, semana atual, suporte sugerido sem trava, 3 arcos e onde praticar', () => {
+    const html = renderRoteiroParaCidade('de', freiburg, { cidadeAtual: 'freiburg', langAtual: 'de', nivelAtual: 'A1' })
+    expect(html).toContain('Roteiro · Wanderbuch')
+    expect(html).toContain('Livre · nada tranca')
+    expect(html).toContain('data-semana-atual="sem-01-morgenrunde"')
+    expect(html).toContain('A Ronda da Manhã')
+    expect(html).toContain('Suporte A1')
+    expect(html).toContain('Primeiro registro sem glosa diante do Kaufhaus')
+    expect(html).toContain('Procurar Hanna na cidade')
+    expect(html).toContain('data-arco="arco-a1-chegada" data-bloqueado="false" open')
+    expect(html).toContain('data-arco="arco-a2-oficio" data-bloqueado="false"')
+    expect(html).toContain('data-arco="arco-b1-fronteira" data-bloqueado="false"')
+    expect(html).not.toContain('data-bloqueada="true"')
+  })
+
+  it('Estrasburgo: destaca a semana da fronteira com suporte independente no francês', () => {
+    const html = renderRoteiroParaCidade('fr', strasbourg, { cidadeAtual: 'strasbourg', langAtual: 'fr', nivelAtual: 'A1' })
+    expect(html).toContain('data-semana-atual="sem-09-ponte-reno"')
+    expect(html).toContain('A Ponte do Reno')
+    expect(html).toContain('Madame Roux')
+    expect(html).toContain('data-arco="arco-b1-fronteira" data-bloqueado="false" open')
+  })
+
+  it('atualiza carimbo conquistado por evidência real e preserva acesso livre às lições em renderPercurso', () => {
+    const prog = avaliarProgressoRoteiro(ROTEIRO_PADRAO, {
+      flagsPorCidade: { freiburg: ['arco1:virada-demonstrada', 'arco1:virada-ok'] },
+      itensHeroi: { 'wanderbuch-eintrag-markt': 1 },
+      cidadeAtual: 'freiburg',
+      langAtual: 'de',
+    })
+    const rec = recomendarSuporteRoteiro(ROTEIRO_PADRAO, prog, { lang: 'de', cidadeAtual: 'freiburg' })
+    const rotHtml = renderRoteiroHtml({ progresso: prog, recomendacao: rec, city: freiburg, nivelAtual: 'A1' })
+    expect(rotHtml).toContain('1/12')
+    expect(rotHtml).toContain('Carimbo ✓')
+
+    const per = percursoDoIdioma(CURRICULOS.de, new Map(), freiburg)
+    const full = renderPercurso(per, freiburg, rotHtml)
+    expect(full).toContain('Roteiro · Wanderbuch')
+    expect(full).toContain('rt-curriculo')
+    expect(full).toContain('Lições do currículo')
+    expect(full).toContain('Kapitel 1 (Guten Tag!)')
+  })
 })

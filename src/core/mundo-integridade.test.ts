@@ -6,10 +6,12 @@ import { falasMentorTarefas } from './conversa/tarefa-estado.ts'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
+import { CURRICULOS } from '../content/curriculo/index.ts'
 import { QUESTS } from '../content/desafios.ts'
 import { rpg } from '../content/rpg.ts'
 import { CANONICAL_KNOWLEDGE, askGuide, askNpc, npcProfileFor, parseKnowledgeBase } from './conhecimento.ts'
 import { DEFAULT_PROFESSION_CATALOG } from './profissoes.ts'
+import { validateRoteiro, type RoteiroDef } from './roteiro.ts'
 import { LEVELS } from './types.ts'
 import type { CityPackJson, StoryletPackJson } from './storylets.ts'
 import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
@@ -56,6 +58,13 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       }
       if ('cenas' in raw) {
         expect(validarEncomendaDados(raw).cenas.length, file).toBeGreaterThan(0)
+        fixtureFiles++
+        continue
+      }
+      if ('arcos' in raw && 'semanas' in raw) {
+        const res = validateRoteiro(raw as unknown as RoteiroDef, { world, curriculos: CURRICULOS, availableAudioFiles: audioFiles(), rpg })
+        expect(res.errors, file).toEqual([])
+        expect(res.ok, file).toBe(true)
         fixtureFiles++
         continue
       }

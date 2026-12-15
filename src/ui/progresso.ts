@@ -13,6 +13,7 @@ import { gerarPraticaDeOcorrencia, listarOcorrenciasAjuda, type FuncaoAjuda } fr
 import { niveisPorItem } from '../core/conversa/motor.ts'
 import type { Evidencia, Ficha, OrigemEvidencia } from '../core/conversa/tipos.ts'
 import type { CurriculoIdioma, ItemCurriculo } from '../core/curriculo.ts'
+import { avaliarProgressoRoteiro, type ProgressoRoteiroInput } from '../core/roteiro.ts'
 import type { CityContent, Level, Line } from '../core/types.ts'
 import type { VocabEntry } from '../core/vocab.ts'
 import { ESTADO_ROTULO, type Conta, type EstadoSinc, type PainelConta } from './conta.ts'
@@ -21,7 +22,7 @@ import {
   buscarOcorrenciaAjuda, estatisticasPorSubacao, idiomasDisponiveisAjudas, lerEstatisticasAjudas, lerMemoriaAjudas,
   POR_PAGINA_AJUDAS, renderDetalheOcorrenciaAjuda, renderPainelAjudas, resumoChamadaAjudas, sincronizarAjudas,
 } from './progresso-ajudas.ts'
-import { nomeDoLugar } from './trilha.ts'
+import { nomeDoLugar, renderRoteiroParaCidade, ROTEIRO_PADRAO } from './trilha.ts'
 import { esc } from './vocab.ts'
 
 export type Area = 'resumo' | 'fazer' | 'habilidades' | 'repertorio' | 'revisoes' | 'percurso' | 'historico' | 'ajudas'
@@ -70,6 +71,8 @@ export interface DepsProgresso {
   tocar?(l: Line): void
   /** Leva o herói até o morador (fecha o Caderno). Devolve false se ele não está na rua. */
   irAteMorador?(npc: string): boolean
+  /** Estado real do jogo para projetar o Roteiro A1→B1 e os carimbos do Wanderbuch. */
+  estadoRoteiro?(): ProgressoRoteiroInput
   aoFechar?(): void
 }
 
@@ -366,13 +369,14 @@ export function renderHabilidades(linhas: ReturnType<typeof linhasDeHabilidade>,
   }).join('')}</ul>`
 }
 
-export function renderPercurso(p: ReturnType<typeof percursoDoIdioma>, city: CityContent | undefined): string {
+export function renderPercurso(p: ReturnType<typeof percursoDoIdioma>, city: CityContent | undefined, roteiroHtml = ''): string {
   const ICONE = { firme: '✓', 'em-curso': '✱', nova: '○' } as const
-  return `<p class="pg-nota">${p.firmes} de ${p.licoes.filter(l => l.medidos > 0).length} lições firmes. Firme = 80% dos itens já saíram de você sem ajuda. Nada fica trancado.</p>
+  const medidas = p.licoes.filter(l => l.medidos > 0)
+  const listaLicoes = `<p class="pg-nota">${p.firmes} de ${medidas.length} lições firmes. Firme = 80% dos itens já saíram de você sem ajuda. Nada fica trancado.</p>
     <details class="pg-sabe"><summary class="alvo-toque" data-k="fontes">Fontes do percurso</summary><ul>${p.fontes.map(f => `<li><b>${esc(f.obra)}</b> · ${esc(f.edicao)} · ${esc(f.editora)}${f.ano ? ` · ${f.ano}` : ''} <small>(${esc(f.papel)})</small></li>`).join('')}</ul></details>
-    <ol class="pg-lista-simples">${p.licoes.filter(l => l.medidos > 0).map(l => {
+    <ol class="pg-lista-simples">${medidas.map(l => {
       const onde = [...new Set(l.onde.map(x => nomeDoLugar(city, x)))]
-      return `<li class="pg-licao ${l.estado}${l.proxima ? ' proxima' : ''}"><details${l.proxima ? ' open' : ''}><summary class="alvo-toque" data-k="lic-${esc(l.id)}"><span aria-hidden="true">${ICONE[l.estado]}</span> <b>${esc(l.secao)}</b> <small>${esc(l.fonte)} · ${l.nivel}</small>${l.proxima ? ' <em class="pg-grau" data-grau="apoio">próxima</em>' : ''}
+      return `<li class="pg-licao ${l.estado}${l.proxima ? ' proxima' : ''}"><details${!roteiroHtml && l.proxima ? ' open' : ''}><summary class="alvo-toque" data-k="lic-${esc(l.id)}"><span aria-hidden="true">${ICONE[l.estado]}</span> <b>${esc(l.secao)}</b> <small>${esc(l.fonte)} · ${l.nivel}</small>${l.proxima ? ' <em class="pg-grau" data-grau="apoio">próxima</em>' : ''}
           <span class="pg-barra" role="img" aria-label="${l.ditos} de ${l.medidos} ditos sem ajuda"><i style="width:${Math.round((100 * l.ditos) / l.medidos)}%"></i></span></summary>
         <p>${l.ditos}/${l.medidos} ditos sem ajuda · ${l.entendidos} entendidos · ${l.vistos} vistos</p>
         <p>Cobertura: esta cidade oferece ${l.cobertos} de ${l.total} itens da lição.</p>
@@ -380,6 +384,12 @@ export function renderPercurso(p: ReturnType<typeof percursoDoIdioma>, city: Cit
         ${l.faltam.length ? `<p>Falta dizer sozinho:</p><ul class="pg-lista-simples">${l.faltam.slice(0, 6).map(f => `<li><button type="button" class="pg-linha alvo-toque" data-ir="ficha" data-id="${esc(f.id)}" data-k="lf-${esc(f.id)}"><span class="pg-rot">${esc(f.titulo)}</span></button></li>`).join('')}</ul>` : ''}
       </details></li>`
     }).join('')}</ol>`
+  if (!roteiroHtml) return listaLicoes
+  return `${roteiroHtml}
+    <details class="pg-secao rt-curriculo">
+      <summary class="alvo-toque" data-k="licoes-curriculo">Lições do currículo · ${p.firmes} de ${medidas.length} firmes (acesso livre)</summary>
+      <div class="rt-curriculo-corpo">${listaLicoes}</div>
+    </details>`
 }
 
 /** Caixa do Caderno (cabeçalho, estado da sincronia, índice de áreas e a página). */
@@ -448,14 +458,29 @@ export function criarProgresso(d: DepsProgresso) {
     const p = d.conta.painel(lang()), l = linhas()
     const soz = (xs: readonly { grau: Grau | null }[]) => xs.filter(x => x.grau === 'recuperacao' || x.grau === 'reutilizacao').length
     const c = d.curriculo()
-    const per = c ? percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, lang()), undefined) : null
+    const reg = d.conta.partida().registro
+    const lAtual = lang()
+    const per = c ? percursoDoIdioma(c, niveisPorItem(reg, lAtual), undefined) : null
+    const roteiroResumo = ROTEIRO_PADRAO.idiomas.includes(lAtual)
+      ? (() => {
+          const base = d.estadoRoteiro?.() ?? {}
+          const prog = avaliarProgressoRoteiro(ROTEIRO_PADRAO, {
+            ...base,
+            evidenciasCurriculo: { ...base.evidenciasCurriculo, [lAtual]: niveisPorItem(reg, lAtual) },
+            cidadeAtual: d.city()?.id,
+            langAtual: lAtual,
+            agora: d.agora(),
+          })
+          return `${prog.carimbosConquistados}/${prog.totalCarimbos} carimbos · `
+        })()
+      : ''
     return {
       resumo: `${p.resumo[7].tentativas} tentativa(s) em 7 dias`,
       fazer: `${l.obj.length} situações e objetivos · ${soz(l.obj)} sozinho`,
       habilidades: `${Object.values(p.hab).filter(a => a.sozinho + a.apoio >= 3).length} de 5 com amostras`,
       repertorio: `${l.rep.length} itens · ${soz(l.rep)} sozinho`,
       revisoes: `${revisoes().length} para reencontrar`,
-      percurso: per ? `${per.firmes} de ${per.licoes.filter(x => x.medidos > 0).length} lições firmes` : 'sem currículo nesta cidade',
+      percurso: per ? `${roteiroResumo}${per.firmes} de ${per.licoes.filter(x => x.medidos > 0).length} lições firmes` : 'sem currículo nesta cidade',
       historico: `${p.tentativas} episódio(s)`,
       ajudas: resumoChamadaAjudas(d.conta, lang()),
     }
@@ -626,7 +651,21 @@ export function criarProgresso(d: DepsProgresso) {
       desenharLista()
     } else if (tela.t === 'habilidades') corpo.innerHTML = renderHabilidades(linhasDeHabilidade(d.conta.painel(l).hab, { city: d.city(), fichas: d.fichas() }), agora)
     else if (tela.t === 'revisoes') corpo.innerHTML = renderRevisoes(revisoes(), l, agora)
-    else if (tela.t === 'percurso') { const c = d.curriculo(); corpo.innerHTML = c ? renderPercurso(percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()), d.city()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>' }
+    else if (tela.t === 'percurso') {
+      const c = d.curriculo()
+      const niv = niveisPorItem(d.conta.partida().registro, l)
+      const baseRot = d.estadoRoteiro?.() ?? {}
+      const roteiroHtml = renderRoteiroParaCidade(l, d.city(), {
+        ...baseRot,
+        evidenciasCurriculo: { ...baseRot.evidenciasCurriculo, [l]: niv },
+        evidenciasDoIdioma: niv,
+        nivelAtual: d.nivel(),
+        agora,
+      })
+      corpo.innerHTML = c
+        ? renderPercurso(percursoDoIdioma(c, niv, d.city()), d.city(), roteiroHtml)
+        : (roteiroHtml || '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>')
+    }
     else if (tela.t === 'historico') desenharHistorico()
     else if (tela.t === 'ajudas') desenharAjudas()
     else if (tela.t === 'ocorrencia-ajuda') {

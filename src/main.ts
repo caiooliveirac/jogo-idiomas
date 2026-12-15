@@ -1229,6 +1229,29 @@ const progresso = conta ? criarProgresso({
   temAudio: l => hasAudio(l),
   tocar: l => { playLine(l) },
   irAteMorador: npcId => { if (!ref.current || !city.npcs.some(n => n.id === npcId)) return false; focusStreetNpc(ref.current, npcId); return true },
+  estadoRoteiro: () => {
+    const g = ref.current
+    const flagsPorCidade: Record<string, readonly string[]> = {}
+    const completedStoryletsPorCidade: Record<string, readonly string[]> = {}
+    for (const [cid, prog] of Object.entries(saved.progresso ?? {})) flagsPorCidade[cid] = prog.flags
+    for (const [cid, w] of Object.entries(saved.world ?? {})) {
+      flagsPorCidade[cid] = [...new Set([...(flagsPorCidade[cid] ?? []), ...w.flags])]
+      completedStoryletsPorCidade[cid] = w.completedStorylets
+    }
+    if (g) {
+      flagsPorCidade[g.city.id] = [...new Set([...(flagsPorCidade[g.city.id] ?? []), ...g.state.flags])]
+      completedStoryletsPorCidade[g.city.id] = [...g.state.completedStorylets]
+    }
+    return {
+      profile: g?.state.profile ?? saved.profile,
+      vocab: g?.state.vocab ?? saved.vocab,
+      flagsPorCidade,
+      completedStoryletsPorCidade,
+      itensHeroi: g?.state.hero.items ?? saved.hero?.items,
+      cidadeAtual: city.id,
+      langAtual: city.lang,
+    }
+  },
 }) : null
 ;(window as unknown as { progresso?: typeof progresso }).progresso = progresso
 ;(document.querySelector('#progressoBtn') as HTMLButtonElement).onclick = () => { painel.fechar(); progresso?.abrir() }

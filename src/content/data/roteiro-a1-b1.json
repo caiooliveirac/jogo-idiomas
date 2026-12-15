@@ -141,7 +141,7 @@
             "titulo": "Recado falado da Hanna na feira",
             "npcId": "hanna",
             "status": "aguardando-gravacao",
-            "motivo": "Aguarda lote de áudio ElevenLabs para ativar escuta-identificar."
+            "motivo": "Aguarda lote de gravação vocal em public/voz/ para ativar escuta-identificar."
           }
         ]
       },

@@ -8,9 +8,10 @@
       "kind": "placa",
       "speaker": "schild",
       "entries": [
-        { "node": "arco1_tafel", "if": "!arco1:virada-ok" }
+        { "node": "arco1_tafel", "if": ["padaria", "!arco1:virada-ok"] }
       ],
-      "doneFlag": "arco1:aberto"
+      "doneFlag": "arco1:aberto",
+      "opcional": true
     }
   ],
   "storylets": [
@@ -68,11 +69,12 @@
       "summary": "Reencontro curto com palavras que voltam e desconto de quem já ajudou na praça.",
       "entryNode": "arco1_ritual_hanna",
       "nodes": ["arco1_ritual_hanna"],
-      "priority": 6,
+      "priority": 12,
       "interests": ["comercio-local", "wanderbuch"],
       "skills": ["leitura", "vocabulario", "escrita"],
       "conditions": {
         "ifFlags": ["arco1:virada-ok"],
+        "notFlags": ["arco1:ritual-feito"],
         "repeatable": true
       }
     }
@@ -99,6 +101,7 @@
       "contexto": {
         "quest": "freiburg-arco1-morgenrunde",
         "no": "arco1_tafel",
+        "npc": "arco1-tafel",
         "cena": "A placa de avisos da praça anuncia a primeira ronda do Wanderbuch.",
         "fimFlags": ["arco1:aberto"]
       },
@@ -171,7 +174,7 @@
         "exigeProducao": true
       },
       "assistPermitida": ["nenhuma", "glosa", "escolha-guiada"],
-      "vocabAlvo": ["das Holz", "die Kiste", "die Werkstatt", "die Tüte"],
+      "vocabAlvo": ["das Holz", "die Kiste", "die Werkstatt"],
       "oportunidades": { "gramatica": 2, "vocabulario": 2 }
     },
     {
@@ -185,11 +188,10 @@
       "mecanismo": "Produção escrita autônoma em cena sem glosa (semGlosa: true), com carimbo condicionado à evidência real.",
       "contexto": {
         "quest": "freiburg-arco1-morgenrunde",
-        "no": "arco1_virada_ohne",
-        "nos": ["arco1_klara_entrada", "arco1_klara_selo"],
+        "no": "arco1_klara_selo",
         "npc": "klara",
-        "cena": "Klara convida a responder sem ajuda diante do Kaufhaus para selar o primeiro registro do Wanderbuch.",
-        "fimFlags": ["arco1:virada-demonstrada"]
+        "cena": "Klara registra o primeiro carimbo no Wanderbuch diante do Kaufhaus após a resposta sem glosa.",
+        "fimFlags": ["arco1:virada-ok"]
       },
       "porNivel": {
         "A1": {
@@ -249,7 +251,7 @@
         ]
       },
       "arco1_hanna": {
-        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.gram.acusativo-basico"],
+        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.can.falar-de-oficina-e-conserto"],
         "lines": [
           { "who": "hanna", "de": "Hallo! Du machst die Runde im Wanderbuch!", "pt": "Olá! Você está fazendo a ronda do Wanderbuch!" },
           { "who": "hanna", "de": "Die Äpfel heute sind frisch und schwer.", "pt": "As maçãs hoje estão frescas e pesadas.", "if": "rev:apfel" },
@@ -407,7 +409,7 @@
             "ok": true,
             "if": "arco1:virada-demonstrada",
             "producoes": ["Vielen Dank für den Stempel!", "Danke, ich freue mich!"],
-            "effect": "fim",
+            "effect": "fechar",
             "reward": { "item": "wanderbuch-eintrag-markt", "xp": 20 },
             "rewardOnce": "arco1:stempel-dado",
             "consequences": {
@@ -428,7 +430,7 @@
             "if": "!arco1:virada-demonstrada",
             "producoes": ["Bis bald, ich übe noch.", "Danke, bis später!"],
             "set": ["arco1:exposicao"],
-            "effect": "fim",
+            "effect": "fechar",
             "reply": [
               { "who": "klara", "de": "Sehr gut! Bis bald am Kaufhaus!", "pt": "Muito bom! Até logo no Kaufhaus!" }
             ]
@@ -501,7 +503,7 @@
         ]
       },
       "arco1_hanna": {
-        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.gram.acusativo-basico"],
+        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.can.falar-de-oficina-e-conserto"],
         "lines": [
           { "who": "hanna", "de": "Guten Morgen! Du hast die Tafel am Kaufhaus gelesen, super!", "pt": "Bom dia! Você leu o quadro no Kaufhaus, ótimo!" },
           { "who": "hanna", "de": "Heute habe ich besonders schwere Äpfel und frischen Honig da.", "pt": "Hoje tenho maçãs bem pesadas e mel fresco aqui.", "if": "rev:apfel" },
@@ -659,7 +661,7 @@
             "ok": true,
             "if": "arco1:virada-demonstrada",
             "producoes": ["Danke für den ersten Stempel!", "Super, vielen Dank, Klara!"],
-            "effect": "fim",
+            "effect": "fechar",
             "reward": { "item": "wanderbuch-eintrag-markt", "xp": 20 },
             "rewardOnce": "arco1:stempel-dado",
             "consequences": {
@@ -680,7 +682,7 @@
             "if": "!arco1:virada-demonstrada",
             "producoes": ["Ich probiere es bald allein.", "Danke, bis bald!"],
             "set": ["arco1:exposicao"],
-            "effect": "fim",
+            "effect": "fechar",
             "reply": [
               { "who": "klara", "de": "Das schaffst du beim nächsten Mal bestimmt! Bis bald.", "pt": "Da próxima vez você consegue com certeza! Até logo." }
             ]
@@ -753,7 +755,7 @@
         ]
       },
       "arco1_hanna": {
-        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.gram.acusativo-basico"],
+        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.can.falar-de-oficina-e-conserto"],
         "lines": [
           { "who": "hanna", "de": "Guten Morgen! Schön, dass du die erste Runde von der Tafel machst.", "pt": "Bom dia! Que bom que você está fazendo a primeira ronda do quadro." },
           { "who": "hanna", "de": "Meine Äpfel und der Honig vom Hof werden jede Woche schwerer, da reicht nichts Kleines.", "pt": "Minhas maçãs e o mel da fazenda ficam mais pesados toda semana, nada pequeno dá conta.", "if": "rev:apfel" },
@@ -911,7 +913,7 @@
             "ok": true,
             "if": "arco1:virada-demonstrada",
             "producoes": ["Herzlichen Dank für den ersten Stempel!", "Das freut mich sehr, danke Klara!"],
-            "effect": "fim",
+            "effect": "fechar",
             "reward": { "item": "wanderbuch-eintrag-markt", "xp": 20 },
             "rewardOnce": "arco1:stempel-dado",
             "consequences": {
@@ -932,7 +934,7 @@
             "if": "!arco1:virada-demonstrada",
             "producoes": ["Ich merke es mir und versuche es bald allein.", "Kein Problem, bis zum nächsten Mal!"],
             "set": ["arco1:exposicao"],
-            "effect": "fim",
+            "effect": "fechar",
             "reply": [
               { "who": "klara", "de": "Genau so lernt man am besten! Das Kaufhaus wartet auf dich.", "pt": "É exatamente assim que melhor se aprende! O Kaufhaus espera por você." }
             ]
