@@ -4,6 +4,7 @@ import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/peda
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
+import freiburgRoteiroArco1 from './data/freiburg-roteiro-arco1.json' with { type: 'json' }
 import { QUESTS_DUBLIN } from './dublin-desafios.ts'
 import { QUESTS_KYOTO } from './kyoto-desafios.ts'
 import { QUESTS_XIAN } from './xian-desafios.ts'
@@ -206,6 +207,7 @@ export const DESAFIO_THEO_BIS: ChallengeDef = {
 export const DESAFIOS_FREIBURG_JSON: ChallengeDef[] = [
   ...(freiburgStorylets.challenges as ChallengeDef[]),
   ...(freiburgMundo.challenges as ChallengeDef[]),
+  ...(freiburgRoteiroArco1.challenges as unknown as ChallengeDef[]),
 ]
 
 export const DESAFIOS_FREIBURG_COMPLETO: ChallengeDef[] = [

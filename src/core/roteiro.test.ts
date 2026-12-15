@@ -107,8 +107,9 @@ describe('roteiro: arco 1 jogável em Freiburg (A1/A2/B1)', () => {
       expect(freiburg.dialog[nivel].lena_oi).toBeDefined() // MVP intacto
     }
     expect(freiburg.storylets?.map(s => s.id)).toEqual(expect.arrayContaining(['roteiro-abertura', 'roteiro-ritual', 'roteiro-virada']))
-    expect(freiburg.challenges?.map(c => c.id)).toEqual(expect.arrayContaining(['freiburg-roteiro-morgenrunde', 'freiburg-roteiro-virada']))
-    expect(freiburg.challenges?.find(c => c.id === 'freiburg-roteiro-virada')?.modalidade).toBe('fala-livre')
+    expect(freiburg.challenges?.map(c => c.id)).toContain('freiburg-roteiro-morgenrunde')
+    // Nenhum ChallengeDef se ancora na cena semGlosa da virada (contrato de sem-glosa.test.ts).
+    expect(freiburg.challenges?.flatMap(c => [c.contexto.no, ...(c.contexto.nos ?? [])])).not.toContain('roteiro_virada')
     expect(freiburg.fios?.find(f => f.id === 'roteiro-wanderbuch')?.etapas).toHaveLength(3)
     expect(rpg.items.map(i => i.id)).toContain('wanderbuch-freiburg')
   })
@@ -116,7 +117,7 @@ describe('roteiro: arco 1 jogável em Freiburg (A1/A2/B1)', () => {
   for (const nivel of LEVELS) {
     it(`${nivel}: abertura → ritual → virada carimbam o Wanderbuch; errar reformula sem travar`, () => {
       const g = newGame(freiburg, freiburgMapa, nivel, { now: 1000 }, rpg)
-      g.state.flags.push('hanna:feito')
+      g.state.flags.push('hanna:feito', 'pista:strasbourg-feira')
       g.state.completedStorylets.push('hanna-feira')
       g.state.player = { ...npcPos(g, 'hanna') }
       step(g, 0.1)

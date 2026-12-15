@@ -115,9 +115,12 @@ mesclado por `loadStoryletPack` em `src/content/freiburg.ts` (MVP intocado), nos
    (`set` + `setIfDemonstrated`) e o primeiro carimbo (`roteiro:carimbo1`); clicar na
    resposta conclui a cena sem demonstrar; errar faz o Jonas reformular, sem travar.
 
-Desafios versionados `freiburg-roteiro-morgenrunde` (leitura) e
-`freiburg-roteiro-virada` (fala-livre) em `ChallengeDef`/`CHALLENGE_SCHEMA`, sem
-nenhuma escuta declarada. Percurso ponta a ponta em A1/A2/B1 provado em
+Desafio versionado `freiburg-roteiro-morgenrunde` (leitura) em
+`ChallengeDef`/`CHALLENGE_SCHEMA`, com quest em `QUESTS`, sem nenhuma escuta
+declarada. A virada não ganha `ChallengeDef` de propósito: o contrato das cenas
+`semGlosa` proíbe desafio ancorado nelas — a evidência dela vem da produção no
+diálogo (`sayFree`/`setIfDemonstrated`). A abertura só aparece depois que a Hanna
+fiel já deu sua pista de Estrasburgo, para não sequestrar `hanna_fiel`. Percurso ponta a ponta em A1/A2/B1 provado em
 `src/core/roteiro.test.ts` via `newGame`/`sayFree`.
 
 ## 5. Motor e tela (entregues)

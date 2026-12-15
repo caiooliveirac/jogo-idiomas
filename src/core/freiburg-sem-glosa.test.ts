@@ -123,7 +123,9 @@ describe('Freiburg: cena "Heute ohne Hilfe!" não ouve a resposta no nó pai (#6
         if (node.semGlosa) semGlosa.add(id)
       }
     }
-    expect([...semGlosa].sort()).toEqual(PARES.map(p => `${p.npc}_ohne`).sort())
+    // As 12 do padrão "_ohne" (PARES) + roteiro_virada, a virada sem glosa do Wanderbuch (#1073),
+    // que não é cena de lacuna deste padrão e é coberta em roteiro.test.ts.
+    expect([...semGlosa].sort()).toEqual([...PARES.map(p => `${p.npc}_ohne`), 'roteiro_virada'].sort())
   })
 
   it('Selin (A1/A2/B1) e Mia (A1/A2/B1): convite visível e nenhuma fala exibida entrega Café ou gewinnen', () => {

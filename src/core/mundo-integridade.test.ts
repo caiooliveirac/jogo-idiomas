@@ -16,6 +16,7 @@ import { paidReferences, validateModuleBoundary } from './validar-fronteiras.ts'
 import { validarEncomendaDados } from './turista.ts'
 import { validateStoryletWorld, worldNpcExists, worldProducedFlags } from './validar-storylets.ts'
 import { cityDensityMetrics } from './world.ts'
+import { validarRoteiro } from './roteiro.ts'
 
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e => {
   const path = join(dir, e.name)
@@ -37,7 +38,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
 
   it('varre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição', () => {
     const rawNodes = new Set<string>(), rawNpcs = new Set<string>(), rawStories = new Set<string>()
-    let knowledgeFiles = 0, professionFiles = 0, packs = 0, fixtureFiles = 0
+    let knowledgeFiles = 0, professionFiles = 0, packs = 0, fixtureFiles = 0, roteiroFiles = 0
     for (const file of dataPaths) {
       const raw = JSON.parse(readFileSync(file, 'utf8'))
       if ('intents' in raw) {
@@ -57,6 +58,13 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       if ('cenas' in raw) {
         expect(validarEncomendaDados(raw).cenas.length, file).toBeGreaterThan(0)
         fixtureFiles++
+        continue
+      }
+      if ('arcos' in raw) {
+        // Roteiro de Aprendizado A1→B1 (#1073): não é pacote de cidade; valida contra o mundo e os mp3 reais.
+        const r = validarRoteiro(raw, { cities: Object.values(world.cities).map(c => c.content), audioFiles: new Set(audioFiles()) })
+        expect(r.erros, file).toEqual([])
+        roteiroFiles++
         continue
       }
       const pack = raw as StoryletPackJson & Partial<CityPackJson>
@@ -130,7 +138,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
     }
     expect(knowledgeFiles).toBe(Object.keys(CANONICAL_KNOWLEDGE.cities).length + 1) // uma parte por cidade + global
     expect(professionFiles).toBe(1)
-    expect(packs + knowledgeFiles + professionFiles + fixtureFiles).toBe(dataPaths.length)
+    expect(packs + knowledgeFiles + professionFiles + fixtureFiles + roteiroFiles).toBe(dataPaths.length)
     expect(packs).toBeGreaterThanOrEqual(3)
   })
 

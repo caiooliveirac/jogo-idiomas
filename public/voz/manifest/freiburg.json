@@ -8223,6 +8223,16 @@
       "pt": "Ótimo! Amanhã de novo, tá?"
     },
     {
+      "id": "hanna-au3s9o",
+      "file": "hanna-au3s9o.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bei Frau Hug! So ist der Morgen hier!",
+      "pt": "Na Frau Hug! Isso é a volta da manhã!"
+    },
+    {
       "id": "hanna-18rll8a",
       "file": "hanna-18rll8a.mp3",
       "voice": "hanna",
@@ -16073,6 +16083,16 @@
       "pt": "Combinado! Até amanhã de manhã."
     },
     {
+      "id": "hanna-1bccjuv",
+      "file": "hanna-1bccjuv.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nichts! Es ist für dich, gratis.",
+      "pt": "Nada! É um presente para você."
+    },
+    {
       "id": "hanna-1f041co",
       "file": "hanna-1f041co.mp3",
       "voice": "hanna",
@@ -23661,6 +23681,16 @@
       "lang": "de",
       "de": "Gut! Der erste Stempel ist der wichtigste.",
       "pt": "Combinado! O primeiro carimbo é o mais importante."
+    },
+    {
+      "id": "hanna-qvhb0i",
+      "file": "hanna-qvhb0i.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gar nichts. Für gute Kunden ist es gratis.",
+      "pt": "Nada mesmo. Bons fregueses ganham de presente."
     },
     {
       "id": "hanna-1makry9",
