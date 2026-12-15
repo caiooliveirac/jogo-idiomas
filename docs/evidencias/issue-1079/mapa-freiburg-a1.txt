@@ -1,0 +1,10 @@
+# freiburg A1 · 102 palavras-alvo em uso
+Palavras diferentes nas falas: 635 (ordem de grandeza do nível: ~650 entradas na lista do Goethe A1) · dos 300 lemas mais comuns do idioma aparecem 217
+Dose de encontros escritos: semente (1–2) 1 · broto (3–7) 54 · firme (8+) 47
+Reusar na próxima cena (1 encontro só): schubsen
+Prontas para pedir ao jogador (2+ encontros, nunca ditas): die Buchhandlung, die Tafel, die Wahrheit, das Elsass, die Geschichte
+Uma voz só (2+ encontros): —
+Voltam sozinhas na boca de um morador (fala com rev:): schubsen, das Gewürz, der Brief, der Zug, die Buchhandlung, die Tafel, die Wahrheit, liefern, beißen, das Elsass, der Preis, der Schieber, der Schreiner, duzen … (+88)
+Parecidas com o português (mais leves): der Preis, das Archiv, frisch, das Café, der Doktor, das Krokodil, der Tempel, der Papa / der Opa, die Brezel
+Raras no idioma (fora dos 6000 lemas; só valem se a cidade pede): schubsen, das Gewürz, die Buchhandlung, das Elsass, der Schieber, der Schreiner, duzen, das Gitter, das Segel, der Bäcker, der Nusszopf, sägen, das Kaufhaus, der Waldhonig … (+14)
+Núcleo de frequência que ainda não aparece: lassen, einfach, Leben, nun, stellen, gerade, Land, Teil, Welt, dafür, bereits, nie, jung, eigentlich, Seite, führen, Fall, Grund, gar, etwa, m, davon, Arbeit, jedoch, Stunde, sicher, Art, Person, erhalten, möglich … (+28)
