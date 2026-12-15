@@ -94,6 +94,14 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
           expect(composed?.storyletIds, key).toEqual(n.storyletIds)
           continue
         }
+        // Pacote de arco (roteiro A1→B1) só acrescenta capítulos `antes` a moradores da main: os dele estão lá e os da main também.
+        if (file.endsWith('roteiro-arco1.json') && n.capitulos) {
+          const composed = city.npcs.find(npc => npc.id === n.id)
+          expect(composed, key).toBeDefined()
+          for (const cap of n.capitulos) expect(composed?.capitulos, key).toContainEqual(cap)
+          expect(composed?.capitulos?.length, key).toBeGreaterThan(n.capitulos.length)
+          continue
+        }
         expect(city.npcs.find(npc => npc.id === n.id), key).toEqual(n)
       }
       for (const st of pack.storylets ?? []) {

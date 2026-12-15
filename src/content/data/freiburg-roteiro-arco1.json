@@ -1,0 +1,2033 @@
+{
+ "cityId": "freiburg",
+ "npcs": [
+  {
+   "id": "hug",
+   "who": "hug",
+   "capitulos": [
+    {
+     "node": "hug_leihwort",
+     "if": [
+      "wb:fr:offen",
+      "padaria"
+     ],
+     "done": "wb:fr:hug",
+     "antes": true
+    }
+   ]
+  },
+  {
+   "id": "sommer",
+   "who": "sommer",
+   "capitulos": [
+    {
+     "node": "sommer_leihwort",
+     "if": [
+      "wb:fr:offen",
+      "sommer:c1"
+     ],
+     "done": "wb:fr:sommer",
+     "antes": true
+    }
+   ]
+  },
+  {
+   "id": "seidel",
+   "who": "seidel",
+   "capitulos": [
+    {
+     "node": "seidel_leihwort",
+     "if": [
+      "wb:fr:offen",
+      "seidel:c1"
+     ],
+     "done": "wb:fr:seidel",
+     "antes": true
+    }
+   ]
+  }
+ ],
+ "storylets": [
+  {
+   "id": "wb-fr-start",
+   "npcId": "opa",
+   "title": "Palavras emprestadas",
+   "summary": "Opa Schreiner vê o Wanderbuch e propõe: três moradores emprestam uma frase; você a devolve quando disser sozinho.",
+   "entryNode": "opa_wanderbuch",
+   "nodes": [
+    "opa_wanderbuch"
+   ],
+   "priority": 30,
+   "interests": [
+    "oficina",
+    "amizade",
+    "viagem"
+   ],
+   "skills": [
+    "leitura",
+    "vocabulario"
+   ],
+   "challengeId": "freiburg-roteiro-convite",
+   "conditions": {
+    "ifFlags": [
+     "opa:feito",
+     "wanderbuch"
+    ],
+    "notFlags": [
+     "wb:fr:offen"
+    ]
+   }
+  },
+  {
+   "id": "wb-fr-probe",
+   "npcId": "opa",
+   "title": "Devolver as palavras",
+   "summary": "Opa faz o turista; você formula a pergunta sem tradução. O carimbo só vem com produção própria; errar reformula e a cena volta.",
+   "entryNode": "opa_probe",
+   "nodes": [
+    "opa_probe",
+    "opa_stempel"
+   ],
+   "priority": 30,
+   "interests": [
+    "oficina",
+    "amizade"
+   ],
+   "skills": [
+    "escrita",
+    "gramatica",
+    "vocabulario"
+   ],
+   "challengeId": "freiburg-roteiro-virada",
+   "conditions": {
+    "ifFlags": [
+     "wb:fr:hug",
+     "wb:fr:sommer",
+     "wb:fr:seidel"
+    ],
+    "notFlags": [
+     "wb:fr:stempel"
+    ],
+    "repeatable": true
+   }
+  },
+  {
+   "id": "wb-fr-ritual",
+   "npcId": "opa",
+   "title": "Um letreiro, uma palavra",
+   "summary": "Ritual curto na oficina: Opa serra um letreiro de ofício e você diz em que porta ele vai.",
+   "entryNode": "opa_wort",
+   "nodes": [
+    "opa_wort"
+   ],
+   "priority": 25,
+   "interests": [
+    "oficina",
+    "artesanato"
+   ],
+   "skills": [
+    "vocabulario",
+    "leitura"
+   ],
+   "challengeId": "freiburg-roteiro-ritual",
+   "conditions": {
+    "ifFlags": [
+     "wb:fr:stempel"
+    ],
+    "repeatable": true
+   }
+  }
+ ],
+ "lexicon": [
+  {
+   "de": "leihen",
+   "pt": "emprestar",
+   "re": "leihen|leihe|leihst|leiht|geliehen"
+  },
+  {
+   "de": "höflich",
+   "pt": "educado, cortês",
+   "re": "höflich|höfliche|höflicher|höflichen"
+  },
+  {
+   "de": "das Brötchen",
+   "pt": "o pãozinho",
+   "re": "Brötchen"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "freiburg-roteiro-convite",
+   "v": 1,
+   "lang": "de",
+   "titulo": "Palavras emprestadas: o convite do Opa",
+   "modalidade": "escolha-dialogo",
+   "skill": "leitura",
+   "skillsSecundarias": [
+    "vocabulario"
+   ],
+   "mecanismo": "Ler a proposta do Opa Schreiner (três moradores emprestam uma frase) e aceitar com uma resposta curta.",
+   "contexto": {
+    "quest": "freiburg-roteiro-arco1",
+    "no": "opa_wanderbuch",
+    "nos": [
+     "opa_wanderbuch"
+    ],
+    "npc": "opa",
+    "fimFlags": [
+     "wb:fr:offen"
+    ],
+    "cena": "Semana 1 do roteiro: Palavras emprestadas, entre a oficina do Opa, a Bäckerei Hug, a Werkstatt da Frau Sommer e a Weinstube."
+   },
+   "porNivel": {
+    "A1": {
+     "suporte": "Tradução disponível; frases de até 9 palavras.",
+     "complexidade": "Aceitar o convite e saber a quem ir primeiro."
+    },
+    "A2": {
+     "suporte": "Tradução ao tocar.",
+     "complexidade": "Entender a regra do empréstimo (emprestado ≠ aprendido)."
+    },
+    "B1": {
+     "suporte": "Tradução só se pedir.",
+     "complexidade": "Negociar o combinado e perguntar o que acontece se esquecer."
+    }
+   },
+   "evidencia": {
+    "demonstrado": "Aceitar com uma frase própria (texto ou voz) sem copiar a opção visível.",
+    "exposicao": "Aceitar escolhendo a opção ou com tradução aberta.",
+    "exigeProducao": false
+   },
+   "assistPermitida": [
+    "nenhuma",
+    "glosa",
+    "repetir",
+    "devagar",
+    "escolha-guiada",
+    "painel"
+   ],
+   "vocabAlvo": [
+    "das Wanderbuch",
+    "der Stempel",
+    "leihen"
+   ],
+   "interesse": {
+    "id": "interesse:palavras-emprestadas",
+    "titulo": "Palavras emprestadas",
+    "detalhe": "Três moradores emprestam uma frase; o carimbo vem quando você a devolve sozinho."
+   }
+  },
+  {
+   "id": "freiburg-roteiro-emprestimo",
+   "v": 1,
+   "lang": "de",
+   "titulo": "Pegar uma frase emprestada",
+   "modalidade": "escolha-dialogo",
+   "skill": "vocabulario",
+   "skillsSecundarias": [
+    "leitura",
+    "gramatica"
+   ],
+   "mecanismo": "Ouvir de três moradores (Hug, Sommer, Seidel) uma frase-bloco e experimentá-la na hora com eles; errar recebe reformulação.",
+   "contexto": {
+    "quest": "freiburg-roteiro-arco1",
+    "no": "hug_leihwort",
+    "nos": [
+     "hug_leihwort",
+     "sommer_leihwort",
+     "seidel_leihwort"
+    ],
+    "npc": "hug",
+    "fimFlags": [
+     "wb:fr:hug",
+     "wb:fr:sommer",
+     "wb:fr:seidel"
+    ],
+    "cena": "Semana 1 do roteiro: Palavras emprestadas, entre a oficina do Opa, a Bäckerei Hug, a Werkstatt da Frau Sommer e a Weinstube."
+   },
+   "porNivel": {
+    "A1": {
+     "suporte": "Tradução sempre visível; o bloco aparece pronto.",
+     "complexidade": "Usar »Wie heißt das?«, »Können Sie mir helfen?« e »Wissen Sie, wo …?« como blocos."
+    },
+    "A2": {
+     "suporte": "Tradução ao tocar; explicação curta da ordem do verbo.",
+     "complexidade": "Usar os blocos com Sie e a pergunta indireta com verbo no fim."
+    },
+    "B1": {
+     "suporte": "Sem tradução inicial; a explicação vem de quem empresta.",
+     "complexidade": "Variar o bloco (wann/wie/wo) e entender quando se usa du ou Sie."
+    }
+   },
+   "evidencia": {
+    "demonstrado": "Experimentar a frase com variação própria (texto ou voz), sem copiar a opção, ainda na cena de empréstimo.",
+    "exposicao": "Escolher a frase pronta; a frase foi mostrada na cena, então conta como contato.",
+    "exigeProducao": false
+   },
+   "assistPermitida": [
+    "nenhuma",
+    "glosa",
+    "repetir",
+    "devagar",
+    "escolha-guiada",
+    "painel"
+   ],
+   "vocabAlvo": [
+    "die Bäckerei",
+    "die Werkstatt",
+    "die Weinstube",
+    "leihen"
+   ],
+   "interesse": {
+    "id": "interesse:palavras-emprestadas",
+    "titulo": "Palavras emprestadas",
+    "detalhe": "Cada morador empresta uma frase num horário diferente do dia."
+   }
+  },
+  {
+   "id": "freiburg-roteiro-virada",
+   "v": 1,
+   "lang": "de",
+   "titulo": "Virada: devolver as palavras sem tradução",
+   "modalidade": "escrita-curta",
+   "skill": "escrita",
+   "skillsSecundarias": [
+    "gramatica",
+    "vocabulario"
+   ],
+   "mecanismo": "Opa inverte os papéis e faz o turista; o jogador formula a pergunta sozinho, sem glosa. Só a produção própria grava o carimbo; clicar na lacuna conta como contato.",
+   "contexto": {
+    "quest": "freiburg-roteiro-arco1",
+    "no": "opa_probe",
+    "nos": [
+     "opa_probe",
+     "opa_stempel"
+    ],
+    "npc": "opa",
+    "fimFlags": [
+     "wb:fr:stempel"
+    ],
+    "cena": "Semana 1 do roteiro: Palavras emprestadas, entre a oficina do Opa, a Bäckerei Hug, a Werkstatt da Frau Sommer e a Weinstube."
+   },
+   "porNivel": {
+    "A1": {
+     "suporte": "Sem tradução; lacuna »Wie … das?« como dica.",
+     "complexidade": "Perguntar o nome de uma coisa com »Wie heißt das?«."
+    },
+    "A2": {
+     "suporte": "Sem tradução; lacuna »Wissen Sie, wo …?«.",
+     "complexidade": "Pergunta indireta com verbo no fim para achar um lugar."
+    },
+    "B1": {
+     "suporte": "Sem tradução; só a moldura »Wissen Sie, wie … und wo …?«.",
+     "complexidade": "Mediar: formular por outra pessoa uma pergunta indireta dupla."
+    }
+   },
+   "evidencia": {
+    "demonstrado": "Pergunta própria digitada (ou dita, quando o microfone estiver ligado) sem glosa, sem copiar a lacuna e na primeira tentativa: só então grava wb:fr:zurueck e o carimbo.",
+    "exposicao": "Clicar na lacuna, errar ou dizer »Ich weiß es nicht mehr« conta como contato; a cena volta sem travar.",
+    "exigeProducao": true
+   },
+   "assistPermitida": [
+    "nenhuma",
+    "repetir",
+    "devagar",
+    "escolha-guiada"
+   ],
+   "vocabAlvo": [
+    "das Wanderbuch",
+    "der Stempel",
+    "die Werkstatt",
+    "das Holz"
+   ],
+   "interesse": {
+    "id": "interesse:palavras-emprestadas",
+    "titulo": "Devolver as palavras",
+    "detalhe": "Inversão de papéis: o Opa é o turista e você é quem pergunta."
+   }
+  },
+  {
+   "id": "freiburg-roteiro-ritual",
+   "v": 1,
+   "lang": "de",
+   "titulo": "Ritual: um letreiro, uma palavra",
+   "modalidade": "escolha-dialogo",
+   "skill": "vocabulario",
+   "skillsSecundarias": [
+    "leitura"
+   ],
+   "mecanismo": "Opa serra um letreiro de ofício (Brezel, Uhr) e o jogador diz em que porta ele vai; a palavra antiga volta com outra intenção.",
+   "contexto": {
+    "quest": "freiburg-roteiro-arco1",
+    "no": "opa_wort",
+    "nos": [
+     "opa_wort"
+    ],
+    "npc": "opa",
+    "fimFlags": [],
+    "cena": "Semana 1 do roteiro: Palavras emprestadas, entre a oficina do Opa, a Bäckerei Hug, a Werkstatt da Frau Sommer e a Weinstube."
+   },
+   "porNivel": {
+    "A1": {
+     "suporte": "Tradução disponível; resposta curta.",
+     "complexidade": "Ligar o letreiro à loja."
+    },
+    "A2": {
+     "suporte": "Tradução ao tocar.",
+     "complexidade": "Dizer para quem é o letreiro."
+    },
+    "B1": {
+     "suporte": "Sem tradução inicial.",
+     "complexidade": "Justificar com weil/deshalb por que o letreiro vai naquela porta."
+    }
+   },
+   "evidencia": {
+    "demonstrado": "Resposta própria (texto ou voz) que liga o letreiro à loja, sem copiar a opção.",
+    "exposicao": "Escolher a opção ou errar e ouvir a reformulação.",
+    "exigeProducao": false
+   },
+   "assistPermitida": [
+    "nenhuma",
+    "glosa",
+    "repetir",
+    "devagar",
+    "escolha-guiada",
+    "painel"
+   ],
+   "vocabAlvo": [
+    "die Brezel",
+    "die Uhr",
+    "das Schild",
+    "das Holz"
+   ],
+   "interesse": {
+    "id": "interesse:palavras-emprestadas",
+    "titulo": "Ritual da oficina",
+    "detalhe": "Toda visita depois do carimbo: um letreiro, uma palavra."
+   }
+  }
+ ],
+ "dialog": {
+  "A1": {
+   "opa_wanderbuch": {
+    "curriculo": [
+     "de.can.falar-de-viagem-e-destinos",
+     "de.can.falar-de-trabalho-e-profissao",
+     "de.gram.deshalb-e-trotzdem"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Ist das ein Wanderbuch? Zeig mal!",
+      "pt": "Isso é um Wanderbuch? Deixa eu ver!"
+     },
+     {
+      "who": "opa",
+      "de": "Ich hatte auch eins. Vor vielen Jahren.",
+      "pt": "Eu também tive um. Muitos anos atrás."
+     },
+     {
+      "who": "opa",
+      "de": "Ein Stempel ist schön. Ein Wort ist besser.",
+      "pt": "Um carimbo é bonito. Uma palavra é melhor."
+     },
+     {
+      "who": "opa",
+      "de": "Drei Leute leihen dir heute ein Wort.",
+      "pt": "Três pessoas vão te emprestar uma palavra hoje."
+     },
+     {
+      "who": "opa",
+      "de": "Frau Hug, Frau Sommer und Martina Seidel.",
+      "pt": "Frau Hug, Frau Sommer e Martina Seidel."
+     },
+     {
+      "who": "opa",
+      "de": "Dann bringst du mir die Wörter zurück.",
+      "pt": "Depois você me traz as palavras de volta."
+     }
+    ],
+    "choices": [
+     {
+      "de": "Gut! Ich gehe zu Frau Hug.",
+      "pt": "Bom! Vou à Frau Hug.",
+      "producoes": [
+       "Ich gehe zuerst zur Bäckerei.",
+       "Gern, ich frage Frau Hug."
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:offen"
+      ],
+      "effect": "fechar",
+      "consequences": {
+       "completeStorylet": "wb-fr-start",
+       "affinityDelta": 1,
+       "log": "Opa Schreiner abriu o arco Palavras emprestadas no Wanderbuch."
+      }
+     },
+     {
+      "de": "Was heißt »leihen«?",
+      "pt": "O que quer dizer »leihen«?",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Du bekommst ein Wort. Später gibst du es zurück.",
+        "pt": "Você ganha uma palavra. Depois devolve."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Einen Stempel, bitte!",
+      "pt": "Um carimbo, por favor!",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Stempel? Später vielleicht. Heute sammeln wir Wörter.",
+        "pt": "Carimbo? Talvez depois. Hoje a gente coleciona palavras."
+       }
+      ],
+      "ok": false
+     }
+    ]
+   },
+   "hug_leihwort": {
+    "curriculo": [
+     "de.can.perguntar-sobre-coisas",
+     "de.gram.perguntas-w"
+    ],
+    "lines": [
+     {
+      "who": "hug",
+      "de": "Opa Schreiner schickt dich? Schön!",
+      "pt": "O Opa Schreiner te mandou? Que bom!"
+     },
+     {
+      "who": "hug",
+      "de": "Mein Wort für dich: »Wie heißt das?«",
+      "pt": "Minha palavra para você: »Como se chama isso?«"
+     },
+     {
+      "who": "hug",
+      "de": "Du zeigst auf etwas. Dann fragst du.",
+      "pt": "Você aponta para algo. Depois pergunta."
+     },
+     {
+      "who": "hug",
+      "de": "Die Brezel kennst du schon. Und das hier?",
+      "pt": "O pretzel você já conhece. E isto aqui?",
+      "if": "rev:brezel"
+     },
+     {
+      "who": "hug",
+      "de": "Zeig auf das Brot hier. Frag mich!",
+      "pt": "Aponte para o pão aqui. Me pergunte!",
+      "if": "!rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Ein Brötchen, bitte.",
+      "pt": "Um pãozinho, por favor.",
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Das ist keine Frage! Frag mich: Wie heißt das?",
+        "pt": "Não, isso não é uma pergunta! Me pergunte: como se chama isso?"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Wie lange leihe ich das Wort?",
+      "pt": "Por quanto tempo eu pego a palavra emprestada?",
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Bis du es allein sagst. Dann gehört es dir.",
+        "pt": "Até você dizê-la sozinho. Aí ela é sua."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Wie heißt das?",
+      "pt": "Como se chama isso?",
+      "producoes": [
+       "Wie heißt das hier?",
+       "Und wie heißt das da?"
+      ],
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Das ist ein Brötchen. Jetzt hast du mein Wort.",
+        "pt": "Isso é um pãozinho. Agora você tem a minha palavra."
+       },
+       {
+        "who": "hug",
+        "de": "Brötchen und Brezel: zwei Wörter, eine Frage!",
+        "pt": "Pãozinho e pretzel: duas palavras, uma pergunta!"
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:hug"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "sommer_leihwort": {
+    "curriculo": [
+     "de.can.pedir-informacao-e-ajuda",
+     "de.can.tratar-por-du-ou-sie"
+    ],
+    "lines": [
+     {
+      "who": "sommer",
+      "de": "Ruhig, bitte. Ich arbeite gerade.",
+      "pt": "Silêncio, por favor. Estou trabalhando."
+     },
+     {
+      "who": "sommer",
+      "de": "Ach so, ein Wort für Opa Schreiner?",
+      "pt": "Ah, uma palavra para o Opa Schreiner?"
+     },
+     {
+      "who": "sommer",
+      "de": "Mein Wort: »Können Sie mir helfen?«",
+      "pt": "Minha palavra: »O senhor/A senhora pode me ajudar?«"
+     },
+     {
+      "who": "sommer",
+      "de": "Mit Sie. Das ist höflich.",
+      "pt": "Com Sie. Isso é educado."
+     }
+    ],
+    "choices": [
+     {
+      "de": "Hilf mir!",
+      "pt": "Me ajuda!",
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "So nicht! Hier sagt man Sie. Noch einmal.",
+        "pt": "Assim não! Aqui se diz Sie. De novo."
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Und mit du?",
+      "pt": "E com du?",
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "»Kannst du mir helfen?« Das ist für Freunde.",
+        "pt": "»Kannst du mir helfen?« Isso é para amigos."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Können Sie mir helfen?",
+      "pt": "Pode me ajudar?",
+      "producoes": [
+       "Können Sie mir bitte helfen?",
+       "Entschuldigung, können Sie helfen?"
+      ],
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "Ja, gern. Siehst du? Höflich geht alles leichter.",
+        "pt": "Sim, claro. Viu? Com educação tudo fica mais fácil."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:sommer"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "seidel_leihwort": {
+    "curriculo": [
+     "de.gram.perguntas-indiretas",
+     "de.can.perguntar-e-dar-caminho"
+    ],
+    "lines": [
+     {
+      "who": "seidel",
+      "de": "Ein Wort für dein Wanderbuch? Gern!",
+      "pt": "Uma palavra para o seu Wanderbuch? Com prazer!"
+     },
+     {
+      "who": "seidel",
+      "de": "Mein Wort: »Wissen Sie, wo …?«",
+      "pt": "Minha palavra: »O senhor sabe onde …?«"
+     },
+     {
+      "who": "seidel",
+      "de": "Zum Beispiel: Wissen Sie, wo das Münster ist?",
+      "pt": "Por exemplo: sabe onde fica o Münster?"
+     },
+     {
+      "who": "seidel",
+      "de": "Und Brezeln? Hier gibt es sie zum Wein.",
+      "pt": "E pretzels? Aqui tem, para acompanhar o vinho.",
+      "if": "rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Wo Münster?",
+      "pt": "Onde Münster?",
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Fast! Ganz: Wissen Sie, wo das Münster ist?",
+        "pt": "Quase! Inteiro: sabe onde fica o Münster?"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Warum nicht einfach »Wo ist …?«",
+      "pt": "Por que não simplesmente »Onde fica …?«",
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Das geht auch. Aber so ist es höflich.",
+        "pt": "Também dá. Mas assim é educado."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Wissen Sie, wo die Bäckerei ist?",
+      "pt": "Sabe onde fica a padaria?",
+      "producoes": [
+       "Wissen Sie, wo der Bahnhof ist?",
+       "Wissen Sie, wo Frau Hug ist?"
+      ],
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Gleich um die Ecke! Gut gefragt.",
+        "pt": "Logo ali na esquina! Boa pergunta."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:seidel"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "opa_probe": {
+    "curriculo": [
+     "de.can.perguntar-sobre-coisas",
+     "de.gram.perguntas-indiretas",
+     "de.can.pedir-informacao-e-ajuda"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Du bist zurück! Jetzt spielen wir.",
+      "pt": "Você voltou! Agora vamos brincar."
+     },
+     {
+      "who": "opa",
+      "de": "Heute bin ich der Gast hier.",
+      "pt": "Hoje eu sou o visitante."
+     },
+     {
+      "who": "opa",
+      "de": "Ich zeige auf das Holz hier.",
+      "pt": "Eu aponto para a madeira aqui."
+     },
+     {
+      "who": "opa",
+      "de": "Das Wort kenne ich nicht. Was frage ich?",
+      "pt": "Não conheço a palavra. O que eu pergunto?"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Das ist Holz.",
+      "pt": "Isso é madeira.",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Das ist die Antwort. Ich brauche die Frage!",
+        "pt": "Isso é a resposta. Eu preciso da pergunta!"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Wie … das?",
+      "pt": "Como … isso?",
+      "producoes": [
+       "Wie heißt das?",
+       "Wie heißt das auf Deutsch?",
+       "Entschuldigung, wie heißt das?"
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:probe",
+       "wb:fr:zurueck"
+      ],
+      "setIfDemonstrated": [
+       "wb:fr:zurueck"
+      ],
+      "next": "opa_stempel"
+     },
+     {
+      "de": "Ich weiß es nicht mehr.",
+      "pt": "Não lembro mais.",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Kein Problem. Frag Frau Hug noch einmal.",
+        "pt": "Sem problema. Pergunte à Frau Hug de novo."
+       }
+      ],
+      "ok": true,
+      "effect": "fechar"
+     }
+    ],
+    "semGlosa": true
+   },
+   "opa_stempel": {
+    "curriculo": [
+     "de.can.despedir-se",
+     "de.can.expressar-agrado-e-desagrado"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Ja! Genau so. Das Wort gehört jetzt dir.",
+      "pt": "Isso! Exatamente assim. A palavra agora é sua.",
+      "if": "wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Gib mir dein Wanderbuch. Hier, mein Stempel!",
+      "pt": "Me dá o seu Wanderbuch. Aqui, meu carimbo!",
+      "if": "wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Gut! Aber das war noch mit Hilfe.",
+      "pt": "Bom! Mas isso ainda foi com ajuda.",
+      "if": "!wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Sag es mir noch einmal, ganz allein.",
+      "pt": "Diga de novo para mim, sozinho.",
+      "if": "!wb:fr:zurueck"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Danke, Opa!",
+      "pt": "Obrigado, Opa!",
+      "producoes": [
+       "Vielen Dank für den Stempel!",
+       "Danke schön, Herr Schreiner!"
+      ],
+      "ok": true,
+      "if": "wb:fr:zurueck",
+      "set": [
+       "wb:fr:stempel"
+      ],
+      "effect": "fechar",
+      "reward": {
+       "xp": 20,
+       "item": "wanderbuch-stempel-opa",
+       "provenance": {
+        "city": "freiburg",
+        "npc": "opa",
+        "story": "Devolveu sem ajuda as palavras emprestadas na oficina do Opa Schreiner",
+        "note": "Carimbo de madeira da Werkstatt Schreiner, ao lado do carimbo do Joris."
+       },
+       "friend": "Opa Schreiner"
+      },
+      "rewardOnce": "wb:fr:stempel:item",
+      "consequences": {
+       "completeStorylet": "wb-fr-probe",
+       "affinityDelta": 2,
+       "log": "Devolveu sozinho as palavras emprestadas e ganhou o carimbo da Werkstatt Schreiner."
+      }
+     },
+     {
+      "de": "Gut, bis später!",
+      "pt": "Certo, até mais!",
+      "producoes": [
+       "Bis später, Opa!",
+       "Ich komme gleich wieder."
+      ],
+      "ok": true,
+      "if": "!wb:fr:zurueck",
+      "effect": "fechar"
+     }
+    ]
+   },
+   "opa_wort": {
+    "curriculo": [
+     "de.can.perguntar-e-dar-caminho",
+     "de.can.falar-de-oficina-e-conserto"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Mein Spiel: ein Schild, ein Wort.",
+      "pt": "Meu jogo: um letreiro, uma palavra."
+     },
+     {
+      "who": "opa",
+      "de": "Eine Brezel aus Holz! Wo hängt das Schild?",
+      "pt": "Um pretzel de madeira! Onde fica o letreiro?",
+      "if": "rev:brezel"
+     },
+     {
+      "who": "opa",
+      "de": "Eine Uhr aus Holz! Wo hängt das Schild?",
+      "pt": "Um relógio de madeira! Onde fica o letreiro?",
+      "if": "!rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Am Münster!",
+      "pt": "No Münster!",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Nein, das Münster braucht kein Schild. Noch einmal!",
+        "pt": "Não, o Münster não precisa de letreiro. De novo!"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "An der Bäckerei!",
+      "pt": "Na padaria!",
+      "producoes": [
+       "An der Bäckerei von Frau Hug.",
+       "Bei Frau Hug!"
+      ],
+      "ok": true,
+      "if": "rev:brezel",
+      "effect": "fechar",
+      "consequences": {
+       "affinityDelta": 1
+      }
+     },
+     {
+      "de": "An der Werkstatt von Frau Sommer!",
+      "pt": "Na oficina da Frau Sommer!",
+      "producoes": [
+       "Bei Frau Sommer!",
+       "An der Werkstatt mit den Uhren."
+      ],
+      "ok": true,
+      "if": "!rev:brezel",
+      "effect": "fechar",
+      "consequences": {
+       "affinityDelta": 1
+      }
+     }
+    ]
+   }
+  },
+  "A2": {
+   "opa_wanderbuch": {
+    "curriculo": [
+     "de.can.falar-de-viagem-e-destinos",
+     "de.can.falar-de-trabalho-e-profissao",
+     "de.gram.deshalb-e-trotzdem"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Ist das ein Wanderbuch? Zeig mal! Ich hatte auch eins, vor vielen Jahren.",
+      "pt": "Isso é um Wanderbuch? Deixa eu ver! Eu também tive um, muitos anos atrás."
+     },
+     {
+      "who": "opa",
+      "de": "Stempel sind schön, aber auf der Reise sammelt man vor allem Wörter.",
+      "pt": "Carimbos são bonitos, mas na viagem a gente coleciona sobretudo palavras."
+     },
+     {
+      "who": "opa",
+      "de": "Drei Leute in Freiburg leihen dir heute je ein Wort.",
+      "pt": "Três pessoas em Freiburg vão te emprestar uma palavra cada hoje."
+     },
+     {
+      "who": "opa",
+      "de": "Frau Hug am Morgen, Frau Sommer am Nachmittag, Martina Seidel am Abend.",
+      "pt": "Frau Hug de manhã, Frau Sommer à tarde, Martina Seidel à noite."
+     },
+     {
+      "who": "opa",
+      "de": "Wenn du die Wörter allein benutzen kannst, bringst du sie mir zurück.",
+      "pt": "Quando você conseguir usar as palavras sozinho, você as traz de volta para mim."
+     },
+     {
+      "who": "opa",
+      "de": "Und vergiss nicht: Geliehen ist noch nicht gelernt.",
+      "pt": "E não esqueça: emprestado ainda não é aprendido."
+     }
+    ],
+    "choices": [
+     {
+      "de": "Abgemacht! Ich fange bei Frau Hug an.",
+      "pt": "Combinado! Começo pela Frau Hug.",
+      "producoes": [
+       "Ich gehe zuerst in die Bäckerei.",
+       "Gern, ich frage zuerst Frau Hug."
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:offen"
+      ],
+      "effect": "fechar",
+      "consequences": {
+       "completeStorylet": "wb-fr-start",
+       "affinityDelta": 1,
+       "log": "Opa Schreiner abriu o arco Palavras emprestadas no Wanderbuch."
+      }
+     },
+     {
+      "de": "Was bedeutet »ein Wort leihen«?",
+      "pt": "O que significa »emprestar uma palavra«?",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Jemand sagt dir ein Wort. Wenn du es allein sagst, gehört es dir.",
+        "pt": "Alguém te diz uma palavra. Quando você a diz sozinho, ela é sua."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Können Sie mir einen Stempel geben?",
+      "pt": "O senhor pode me dar um carimbo?",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Vielleicht später. Heute geht es um Wörter.",
+        "pt": "Talvez depois. Hoje o assunto são palavras."
+       }
+      ],
+      "ok": false
+     }
+    ]
+   },
+   "hug_leihwort": {
+    "curriculo": [
+     "de.can.perguntar-sobre-coisas",
+     "de.gram.perguntas-w"
+    ],
+    "lines": [
+     {
+      "who": "hug",
+      "de": "Opa Schreiner schickt dich? Das macht er mit allen Gästen. Na gut.",
+      "pt": "O Opa Schreiner te mandou? Ele faz isso com todos os visitantes. Tudo bem."
+     },
+     {
+      "who": "hug",
+      "de": "Mein Wort für dich ist eine Frage: »Wie heißt das?«",
+      "pt": "Minha palavra para você é uma pergunta: »Como se chama isso?«"
+     },
+     {
+      "who": "hug",
+      "de": "Du zeigst auf etwas, das du nicht kennst, und fragst einfach.",
+      "pt": "Você aponta para algo que não conhece e simplesmente pergunta."
+     },
+     {
+      "who": "hug",
+      "de": "Die Brezel kennst du ja schon. Aber das hier daneben?",
+      "pt": "O pretzel você já conhece. Mas e isto aqui do lado?",
+      "if": "rev:brezel"
+     },
+     {
+      "who": "hug",
+      "de": "Hier liegt etwas neben dem Brot. Probier es aus!",
+      "pt": "Tem uma coisa aqui do lado do pão. Experimente!",
+      "if": "!rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Ich nehme ein Brötchen.",
+      "pt": "Vou levar um pãozinho.",
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Das ist keine Frage. Zeig darauf und frag mich!",
+        "pt": "Isso não é uma pergunta. Aponte e me pergunte!"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Wie lange darf ich das Wort behalten?",
+      "pt": "Por quanto tempo posso ficar com a palavra?",
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Bis du es ohne mich sagst. Dann gehört es dir.",
+        "pt": "Até você dizê-la sem mim. Aí ela é sua."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Wie heißt das?",
+      "pt": "Como se chama isso?",
+      "producoes": [
+       "Und wie heißt das da?",
+       "Entschuldigung, wie heißt das hier?"
+      ],
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Das ist ein Brötchen. Siehst du? So lernst du jeden Tag ein Wort.",
+        "pt": "Isso é um pãozinho. Viu? Assim você aprende uma palavra por dia."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:hug"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "sommer_leihwort": {
+    "curriculo": [
+     "de.can.pedir-informacao-e-ajuda",
+     "de.can.tratar-por-du-ou-sie"
+    ],
+    "lines": [
+     {
+      "who": "sommer",
+      "de": "Ruhig, bitte, ich arbeite gerade an einer Uhr.",
+      "pt": "Silêncio, por favor, estou trabalhando num relógio."
+     },
+     {
+      "who": "sommer",
+      "de": "Ach, du holst Wörter für Opa Schreiner? Typisch für ihn.",
+      "pt": "Ah, você está buscando palavras para o Opa Schreiner? Bem a cara dele."
+     },
+     {
+      "who": "sommer",
+      "de": "Mein Satz für dich: »Können Sie mir helfen?« Den brauchst du überall.",
+      "pt": "Minha frase para você: »Pode me ajudar?« Você vai precisar dela em todo lugar."
+     },
+     {
+      "who": "sommer",
+      "de": "Mit Sie ist er höflich, für Fremde und in Geschäften.",
+      "pt": "Com Sie ela é educada, para estranhos e em lojas."
+     }
+    ],
+    "choices": [
+     {
+      "de": "Hilf mir mal!",
+      "pt": "Me dá uma ajuda!",
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "So nicht! Ich kenne dich kaum. Mit Sie, bitte, noch einmal.",
+        "pt": "Assim não! Eu mal te conheço. Com Sie, por favor, de novo."
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Und wenn ich jemanden duze?",
+      "pt": "E se eu tratar alguém por du?",
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "Dann sagst du: »Kannst du mir helfen?« Das ist für Freunde.",
+        "pt": "Aí você diz: »Kannst du mir helfen?« Isso é para amigos."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Können Sie mir helfen?",
+      "pt": "Pode me ajudar?",
+      "producoes": [
+       "Entschuldigung, können Sie mir bitte helfen?",
+       "Können Sie mir kurz helfen?"
+      ],
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "Natürlich. Siehst du? Höflich geht in Freiburg alles leichter.",
+        "pt": "Claro. Viu? Com educação tudo fica mais fácil em Freiburg."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:sommer"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "seidel_leihwort": {
+    "curriculo": [
+     "de.gram.perguntas-indiretas",
+     "de.can.perguntar-e-dar-caminho"
+    ],
+    "lines": [
+     {
+      "who": "seidel",
+      "de": "Ein Wort für dein Wanderbuch? Gern, aber bei mir ist es ein ganzer Satz.",
+      "pt": "Uma palavra para o seu Wanderbuch? Com prazer, mas comigo é uma frase inteira."
+     },
+     {
+      "who": "seidel",
+      "de": "Mein Satz: »Wissen Sie, wo …?« Das »ist« kommt dann ans Ende.",
+      "pt": "Minha frase: »Sabe onde …?« O »ist« vai para o fim."
+     },
+     {
+      "who": "seidel",
+      "de": "Zum Beispiel: Wissen Sie, wo das Münster ist? Nicht: wo ist das Münster.",
+      "pt": "Por exemplo: sabe onde fica o Münster? E não: onde fica o Münster."
+     },
+     {
+      "who": "seidel",
+      "de": "Brezeln kennst du schon, oder? Bei uns isst man sie zum Wein.",
+      "pt": "Pretzel você já conhece, né? Aqui a gente come com vinho.",
+      "if": "rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Wissen Sie, wo ist der Bahnhof?",
+      "pt": "Sabe onde fica a estação?",
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Fast! Das »ist« kommt ans Ende. Noch einmal!",
+        "pt": "Quase! O »ist« vai para o fim. De novo!"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Warum nicht einfach »Wo ist …?«",
+      "pt": "Por que não simplesmente »Onde fica …?«",
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Das geht auch, aber mit »Wissen Sie« klingt es freundlicher.",
+        "pt": "Também dá, mas com »Wissen Sie« soa mais simpático."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Wissen Sie, wo die Bäckerei ist?",
+      "pt": "Sabe onde fica a padaria?",
+      "producoes": [
+       "Wissen Sie, wo der Bahnhof ist?",
+       "Wissen Sie, wo die Werkstatt von Frau Sommer ist?"
+      ],
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Gleich um die Ecke. Sehr gut, das »ist« steht schon am Ende.",
+        "pt": "Logo ali na esquina. Muito bem, o »ist« já está no fim."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:seidel"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "opa_probe": {
+    "curriculo": [
+     "de.can.perguntar-sobre-coisas",
+     "de.gram.perguntas-indiretas",
+     "de.can.pedir-informacao-e-ajuda"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Du bist zurück! Jetzt drehen wir das Spiel um.",
+      "pt": "Você voltou! Agora vamos inverter o jogo."
+     },
+     {
+      "who": "opa",
+      "de": "Ich bin heute der Gast und suche die Bäckerei.",
+      "pt": "Hoje eu sou o visitante e procuro a padaria."
+     },
+     {
+      "who": "opa",
+      "de": "Aber ich will höflich fragen, nicht nur »Bäckerei?«.",
+      "pt": "Mas quero perguntar com educação, não só »Padaria?«."
+     },
+     {
+      "who": "opa",
+      "de": "Was sage ich zu einer fremden Person auf der Straße?",
+      "pt": "O que eu digo a um desconhecido na rua?"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Wissen Sie, wo ist die Bäckerei?",
+      "pt": "Sabe onde fica a padaria?",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Fast! Denk an Martina Seidel: Wohin kommt das »ist«?",
+        "pt": "Quase! Lembre da Martina Seidel: para onde vai o »ist«?"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Wissen Sie, wo …?",
+      "pt": "Sabe onde …?",
+      "producoes": [
+       "Wissen Sie, wo die Bäckerei ist?",
+       "Entschuldigung, wissen Sie, wo die Bäckerei ist?",
+       "Können Sie mir helfen? Wo ist die Bäckerei?"
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:probe",
+       "wb:fr:zurueck"
+      ],
+      "setIfDemonstrated": [
+       "wb:fr:zurueck"
+      ],
+      "next": "opa_stempel"
+     },
+     {
+      "de": "Ich weiß es nicht mehr.",
+      "pt": "Não lembro mais.",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Kein Problem. Martina Seidel erklärt es dir gern noch einmal.",
+        "pt": "Sem problema. A Martina Seidel te explica de novo com prazer."
+       }
+      ],
+      "ok": true,
+      "effect": "fechar"
+     }
+    ],
+    "semGlosa": true
+   },
+   "opa_stempel": {
+    "curriculo": [
+     "de.can.despedir-se",
+     "de.can.expressar-agrado-e-desagrado"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Genau so! Das hast du ganz allein gesagt. Jetzt gehört der Satz dir.",
+      "pt": "Exatamente! Você disse isso sozinho. Agora a frase é sua.",
+      "if": "wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Gib mir dein Wanderbuch: Hier kommt mein Stempel aus Holz.",
+      "pt": "Me dá o seu Wanderbuch: aqui vai meu carimbo de madeira.",
+      "if": "wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Gut! Aber du hast die Antwort gewählt, nicht selbst gesagt.",
+      "pt": "Bom! Mas você escolheu a resposta, não disse sozinho.",
+      "if": "!wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Komm noch einmal und sag den Satz ganz allein.",
+      "pt": "Volte e diga a frase sozinho.",
+      "if": "!wb:fr:zurueck"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Danke, Opa Schreiner!",
+      "pt": "Obrigado, Opa Schreiner!",
+      "producoes": [
+       "Vielen Dank für den Stempel!",
+       "Danke, das ist ein schönes Geschenk."
+      ],
+      "ok": true,
+      "if": "wb:fr:zurueck",
+      "set": [
+       "wb:fr:stempel"
+      ],
+      "effect": "fechar",
+      "reward": {
+       "xp": 20,
+       "item": "wanderbuch-stempel-opa",
+       "provenance": {
+        "city": "freiburg",
+        "npc": "opa",
+        "story": "Devolveu sem ajuda as palavras emprestadas na oficina do Opa Schreiner",
+        "note": "Carimbo de madeira da Werkstatt Schreiner, ao lado do carimbo do Joris."
+       },
+       "friend": "Opa Schreiner"
+      },
+      "rewardOnce": "wb:fr:stempel:item",
+      "consequences": {
+       "completeStorylet": "wb-fr-probe",
+       "affinityDelta": 2,
+       "log": "Devolveu sozinho as palavras emprestadas e ganhou o carimbo da Werkstatt Schreiner."
+      }
+     },
+     {
+      "de": "Gut, ich übe noch.",
+      "pt": "Certo, vou praticar mais.",
+      "producoes": [
+       "Ich übe und komme wieder.",
+       "Bis später, ich versuche es noch einmal."
+      ],
+      "ok": true,
+      "if": "!wb:fr:zurueck",
+      "effect": "fechar"
+     }
+    ]
+   },
+   "opa_wort": {
+    "curriculo": [
+     "de.can.perguntar-e-dar-caminho",
+     "de.can.falar-de-oficina-e-conserto"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Unser kleines Spiel: Ich säge ein Schild, und du sagst mir, wohin es gehört.",
+      "pt": "Nosso pequeno jogo: eu serro um letreiro, e você me diz para onde ele vai."
+     },
+     {
+      "who": "opa",
+      "de": "Heute ist es eine Brezel aus Holz. Für welche Tür ist das Schild?",
+      "pt": "Hoje é um pretzel de madeira. Para qual porta é o letreiro?",
+      "if": "rev:brezel"
+     },
+     {
+      "who": "opa",
+      "de": "Heute ist es eine Uhr aus Holz. Für welche Tür ist das Schild?",
+      "pt": "Hoje é um relógio de madeira. Para qual porta é o letreiro?",
+      "if": "!rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Für die Weinstube!",
+      "pt": "Para a Weinstube!",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Hm, Martina Seidel hat schon ein Schild mit einem Glas. Noch einmal!",
+        "pt": "Hum, a Martina Seidel já tem um letreiro com um copo. De novo!"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Für die Bäckerei von Frau Hug!",
+      "pt": "Para a padaria da Frau Hug!",
+      "producoes": [
+       "Für die Bäckerei am Platz.",
+       "Das gehört an die Bäckerei."
+      ],
+      "ok": true,
+      "if": "rev:brezel",
+      "effect": "fechar",
+      "consequences": {
+       "affinityDelta": 1
+      }
+     },
+     {
+      "de": "Für die Werkstatt von Frau Sommer!",
+      "pt": "Para a oficina da Frau Sommer!",
+      "producoes": [
+       "Das gehört an die Werkstatt mit den Uhren.",
+       "Für Frau Sommer, sie repariert Uhren."
+      ],
+      "ok": true,
+      "if": "!rev:brezel",
+      "effect": "fechar",
+      "consequences": {
+       "affinityDelta": 1
+      }
+     }
+    ]
+   }
+  },
+  "B1": {
+   "opa_wanderbuch": {
+    "curriculo": [
+     "de.can.falar-de-viagem-e-destinos",
+     "de.can.falar-de-trabalho-e-profissao",
+     "de.gram.deshalb-e-trotzdem"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Ist das ein Wanderbuch? Zeig mal her, ich hatte selbst eins, vor vielen Jahren, als ich jung und unterwegs war.",
+      "pt": "Isso é um Wanderbuch? Deixa eu ver, eu mesmo tive um, muitos anos atrás, quando era jovem e vivia na estrada."
+     },
+     {
+      "who": "opa",
+      "de": "Stempel sind schön, aber was von einer Reise wirklich bleibt, sind die Wörter der Leute.",
+      "pt": "Carimbos são bonitos, mas o que fica de verdade de uma viagem são as palavras das pessoas."
+     },
+     {
+      "who": "opa",
+      "de": "Deshalb machen wir es so: Drei Leute in Freiburg leihen dir je einen Satz, den du brauchst.",
+      "pt": "Por isso vamos fazer assim: três pessoas em Freiburg te emprestam uma frase de que você precisa."
+     },
+     {
+      "who": "opa",
+      "de": "Frau Hug am Morgen, Frau Sommer am Nachmittag und Martina Seidel am Abend in der Weinstube.",
+      "pt": "Frau Hug de manhã, Frau Sommer à tarde e Martina Seidel à noite na Weinstube."
+     },
+     {
+      "who": "opa",
+      "de": "Wenn du die Sätze ohne Hilfe benutzen kannst, bringst du sie mir zurück, und dann sehen wir weiter.",
+      "pt": "Quando você conseguir usar as frases sem ajuda, você as traz de volta, e aí a gente vê."
+     },
+     {
+      "who": "opa",
+      "de": "Und vergiss nicht: Geliehen ist noch nicht gelernt, erst wenn du es frei sagst, gehört es dir.",
+      "pt": "E não esqueça: emprestado ainda não é aprendido; só quando você diz livremente é que é seu."
+     }
+    ],
+    "choices": [
+     {
+      "de": "Abgemacht, ich fange morgen früh in der Bäckerei an.",
+      "pt": "Combinado, começo amanhã cedo na padaria.",
+      "producoes": [
+       "Einverstanden, ich gehe zuerst zu Frau Hug.",
+       "Gut, ich sammle die drei Sätze und komme zurück."
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:offen"
+      ],
+      "effect": "fechar",
+      "consequences": {
+       "completeStorylet": "wb-fr-start",
+       "affinityDelta": 1,
+       "log": "Opa Schreiner abriu o arco Palavras emprestadas no Wanderbuch."
+      }
+     },
+     {
+      "de": "Und was passiert, wenn ich einen Satz vergesse?",
+      "pt": "E o que acontece se eu esquecer uma frase?",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Dann fragst du noch einmal. Vergessen ist erlaubt, trotzdem bleibt das Wort im Buch.",
+        "pt": "Aí você pergunta de novo. Esquecer é permitido; mesmo assim a palavra fica no caderno."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Können Sie mir nicht einfach gleich einen Stempel geben?",
+      "pt": "O senhor não pode simplesmente me dar logo um carimbo?",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Einfach so? Nein, ein Stempel ohne Geschichte ist nur Farbe auf Papier.",
+        "pt": "Assim, de graça? Não; um carimbo sem história é só tinta no papel."
+       }
+      ],
+      "ok": false
+     }
+    ]
+   },
+   "hug_leihwort": {
+    "curriculo": [
+     "de.can.perguntar-sobre-coisas",
+     "de.gram.perguntas-w"
+    ],
+    "lines": [
+     {
+      "who": "hug",
+      "de": "Opa Schreiner schickt dich mit dem Wanderbuch? Das macht er seit Jahren mit allen, die neu in Freiburg sind.",
+      "pt": "O Opa Schreiner te mandou com o Wanderbuch? Ele faz isso há anos com todo mundo que chega a Freiburg."
+     },
+     {
+      "who": "hug",
+      "de": "Mein Satz für dich ist eigentlich eine Frage, die dir jede Tür öffnet: »Wie heißt das?«",
+      "pt": "Minha frase para você é, na verdade, uma pergunta que abre qualquer porta: »Como se chama isso?«"
+     },
+     {
+      "who": "hug",
+      "de": "Wenn du etwas nicht kennst, zeigst du darauf und fragst, statt einfach zu raten.",
+      "pt": "Quando você não conhece algo, aponta e pergunta, em vez de simplesmente chutar."
+     },
+     {
+      "who": "hug",
+      "de": "Die Brezel kennst du inzwischen, das weiß ich, aber was liegt hier gleich daneben?",
+      "pt": "O pretzel você já conhece, eu sei; mas o que está bem aqui do lado?",
+      "if": "rev:brezel"
+     },
+     {
+      "who": "hug",
+      "de": "Hier neben dem Brot liegt etwas, das du bestimmt noch nicht kennst; probier es aus.",
+      "pt": "Aqui do lado do pão tem uma coisa que você certamente ainda não conhece; experimente.",
+      "if": "!rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Geben Sie mir bitte zwei Brötchen.",
+      "pt": "Me dê dois pãezinhos, por favor.",
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Das ist eine Bestellung, keine Frage; heute will ich hören, wie du fragst.",
+        "pt": "Isso é um pedido, não uma pergunta; hoje quero ouvir como você pergunta."
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Und wann gehört mir das Wort wirklich?",
+      "pt": "E quando a palavra é minha de verdade?",
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Sobald du es ohne mich benutzt, bei jemand anderem. Dann gehört es dir.",
+        "pt": "Assim que você a usar sem mim, com outra pessoa. Aí ela é sua."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Wie heißt das hier neben der Brezel?",
+      "pt": "Como se chama isso aqui do lado do pretzel?",
+      "producoes": [
+       "Entschuldigung, wie heißt das da drüben?",
+       "Und das hier, wie heißt das eigentlich?"
+      ],
+      "reply": [
+       {
+        "who": "hug",
+        "de": "Das ist ein Brötchen. Siehst du, mit einer Frage lernst du mehr als mit zehn Antworten.",
+        "pt": "Isso é um pãozinho. Viu? Com uma pergunta você aprende mais do que com dez respostas."
+       },
+       {
+        "who": "hug",
+        "de": "Brötchen, Brezel, Kuchen: Mit derselben Frage lernst du hier jeden Morgen ein neues Wort.",
+        "pt": "Pãozinho, pretzel, bolo: com a mesma pergunta você aprende aqui uma palavra nova toda manhã."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:hug"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "sommer_leihwort": {
+    "curriculo": [
+     "de.can.pedir-informacao-e-ajuda",
+     "de.can.tratar-por-du-ou-sie"
+    ],
+    "lines": [
+     {
+      "who": "sommer",
+      "de": "Ruhig, bitte, ich arbeite gerade an einer Uhr, die älter ist als wir beide zusammen.",
+      "pt": "Silêncio, por favor, estou trabalhando num relógio mais velho do que nós dois juntos."
+     },
+     {
+      "who": "sommer",
+      "de": "Ach, du holst Sätze für Opa Schreiner? Das passt zu ihm, er liebt Wörter wie andere Leute Holz.",
+      "pt": "Ah, você está buscando frases para o Opa Schreiner? Combina com ele, ama palavras como outros amam madeira."
+     },
+     {
+      "who": "sommer",
+      "de": "Mein Satz ist der wichtigste in jeder Werkstatt: »Können Sie mir helfen?«",
+      "pt": "Minha frase é a mais importante em qualquer oficina: »Pode me ajudar?«"
+     },
+     {
+      "who": "sommer",
+      "de": "Mit Sie bleibt er höflich, deshalb funktioniert er bei Fremden, im Rathaus und in Geschäften.",
+      "pt": "Com Sie ela continua educada; por isso funciona com estranhos, na prefeitura e nas lojas."
+     }
+    ],
+    "choices": [
+     {
+      "de": "Hilf mir mal schnell!",
+      "pt": "Me ajuda rapidinho!",
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "So nicht; wir kennen uns kaum, also bitte mit Sie, und noch einmal von vorn.",
+        "pt": "Assim não; a gente mal se conhece, então com Sie, por favor, e de novo do começo."
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Und wann darf ich jemanden duzen?",
+      "pt": "E quando posso tratar alguém por du?",
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "Wenn die andere Person es dir anbietet; dann sagst du: »Kannst du mir helfen?«",
+        "pt": "Quando a outra pessoa oferecer; aí você diz: »Kannst du mir helfen?«"
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Können Sie mir helfen?",
+      "pt": "Pode me ajudar?",
+      "producoes": [
+       "Entschuldigen Sie, könnten Sie mir kurz helfen?",
+       "Können Sie mir bitte bei etwas helfen?"
+      ],
+      "reply": [
+       {
+        "who": "sommer",
+        "de": "Gern. Siehst du, wer höflich fragt, bekommt hier fast immer eine Antwort.",
+        "pt": "Claro. Viu? Quem pergunta com educação quase sempre recebe resposta aqui."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:sommer"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "seidel_leihwort": {
+    "curriculo": [
+     "de.gram.perguntas-indiretas",
+     "de.can.perguntar-e-dar-caminho"
+    ],
+    "lines": [
+     {
+      "who": "seidel",
+      "de": "Ein Wort für dein Wanderbuch? Gern, aber ich leihe dir lieber einen ganzen Satz als ein Wort.",
+      "pt": "Uma palavra para o seu Wanderbuch? Com prazer, mas prefiro te emprestar uma frase inteira do que uma palavra."
+     },
+     {
+      "who": "seidel",
+      "de": "Mein Satz: »Wissen Sie, wo …?« Damit fragst du höflich, und »ist« steht dann ganz am Ende.",
+      "pt": "Minha frase: »Sabe onde …?« Com ela você pergunta com educação, e o »ist« fica bem no fim."
+     },
+     {
+      "who": "seidel",
+      "de": "Zum Beispiel: Wissen Sie, wo das Münster ist, oder wissen Sie, wann die Weinstube öffnet?",
+      "pt": "Por exemplo: sabe onde fica o Münster, ou sabe quando a Weinstube abre?"
+     },
+     {
+      "who": "seidel",
+      "de": "Die Brezel kennst du ja schon von Frau Hug; bei uns isst man sie abends zum Wein.",
+      "pt": "O pretzel você já conhece da Frau Hug; aqui a gente come à noite, com vinho.",
+      "if": "rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Wissen Sie, wann öffnet die Weinstube?",
+      "pt": "Sabe quando abre a Weinstube?",
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Fast; »öffnet« kommt ans Ende, so wie »ist«. Noch einmal!",
+        "pt": "Quase; »öffnet« vai para o fim, como o »ist«. De novo!"
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Ist »Wo ist …?« denn unhöflich?",
+      "pt": "»Onde fica …?« é mal-educado?",
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Nein, aber mit »Wissen Sie« lässt du dem anderen Raum, und das mögen die Leute hier.",
+        "pt": "Não, mas com »Wissen Sie« você dá espaço ao outro, e o pessoal daqui gosta disso."
+       }
+      ],
+      "ok": true,
+      "info": true
+     },
+     {
+      "de": "Wissen Sie, wann die Weinstube heute öffnet?",
+      "pt": "Sabe quando a Weinstube abre hoje?",
+      "producoes": [
+       "Wissen Sie, wo man hier gut essen kann?",
+       "Können Sie mir sagen, wo der Bahnhof ist?"
+      ],
+      "reply": [
+       {
+        "who": "seidel",
+        "de": "Um sechs, wie jeden Tag. Sehr gut gefragt, und »öffnet« stand genau am Ende.",
+        "pt": "Às seis, como todo dia. Muito bem perguntado, e o »öffnet« ficou bem no fim."
+       }
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:seidel"
+      ],
+      "effect": "fechar"
+     }
+    ]
+   },
+   "opa_probe": {
+    "curriculo": [
+     "de.can.perguntar-sobre-coisas",
+     "de.gram.perguntas-indiretas",
+     "de.can.pedir-informacao-e-ajuda"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Du bist zurück, gut; jetzt drehen wir das Spiel um, und du bist hier die Person, die vermittelt.",
+      "pt": "Você voltou, que bom; agora invertemos o jogo, e você é quem faz a ponte."
+     },
+     {
+      "who": "opa",
+      "de": "Ich spiele einen Gast, der kaum Deutsch spricht: Er zeigt auf dieses Werkzeug und will zwei Dinge wissen.",
+      "pt": "Eu faço um visitante que quase não fala alemão: ele aponta para esta ferramenta e quer saber duas coisas."
+     },
+     {
+      "who": "opa",
+      "de": "Wie es heißt und wo man es in Freiburg kaufen kann; sag seine Frage höflich für ihn.",
+      "pt": "Como se chama e onde se compra em Freiburg; formule a pergunta dele com educação."
+     },
+     {
+      "who": "opa",
+      "de": "Ich warte; nimm dir Zeit, und sag es so, wie du es selbst sagen würdest.",
+      "pt": "Eu espero; não tenha pressa, e diga do jeito que você mesmo diria."
+     }
+    ],
+    "choices": [
+     {
+      "de": "Wissen Sie, wie heißt das?",
+      "pt": "Sabe como se chama isso?",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Fast; das »heißt« kommt ans Ende, so wie bei Martina Seidel.",
+        "pt": "Quase; o »heißt« vai para o fim, como com a Martina Seidel."
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "Wissen Sie, wie … und wo …?",
+      "pt": "Sabe como … e onde …?",
+      "producoes": [
+       "Wissen Sie, wie das heißt und wo man es kaufen kann?",
+       "Entschuldigung, können Sie mir sagen, wie das heißt und wo man es kaufen kann?",
+       "Können Sie mir helfen? Wie heißt das, und wo kann man es kaufen?"
+      ],
+      "ok": true,
+      "set": [
+       "wb:fr:probe",
+       "wb:fr:zurueck"
+      ],
+      "setIfDemonstrated": [
+       "wb:fr:zurueck"
+      ],
+      "next": "opa_stempel"
+     },
+     {
+      "de": "Ich weiß es gerade nicht mehr.",
+      "pt": "Agora não lembro.",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Macht nichts; frag Martina Seidel noch einmal, und dann versuchen wir es wieder.",
+        "pt": "Não tem problema; pergunte à Martina Seidel de novo e depois tentamos outra vez."
+       }
+      ],
+      "ok": true,
+      "effect": "fechar"
+     }
+    ],
+    "semGlosa": true
+   },
+   "opa_stempel": {
+    "curriculo": [
+     "de.can.despedir-se",
+     "de.can.expressar-agrado-e-desagrado"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Genau so, und zwar ganz ohne Hilfe; damit gehört dieser Satz jetzt dir und nicht mehr uns.",
+      "pt": "Exatamente, e sem nenhuma ajuda; com isso a frase agora é sua, e não mais nossa.",
+      "if": "wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Gib mir dein Wanderbuch: Mein Stempel aus Holz kommt neben den von Joris, das hast du dir verdient.",
+      "pt": "Me dá o seu Wanderbuch: meu carimbo de madeira vai ao lado do do Joris; você mereceu.",
+      "if": "wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Gut, aber du hast die Antwort ausgewählt, statt sie selbst zu formulieren; das zählt bei mir noch nicht.",
+      "pt": "Bom, mas você escolheu a resposta em vez de formulá-la; comigo isso ainda não conta.",
+      "if": "!wb:fr:zurueck"
+     },
+     {
+      "who": "opa",
+      "de": "Komm wieder, wenn du willst, und sag es frei; ich habe Zeit, und das Holz läuft nicht weg.",
+      "pt": "Volte quando quiser e diga livremente; eu tenho tempo, e a madeira não sai correndo.",
+      "if": "!wb:fr:zurueck"
+     }
+    ],
+    "choices": [
+     {
+      "de": "Vielen Dank, das bedeutet mir viel.",
+      "pt": "Muito obrigado, isso significa muito para mim.",
+      "producoes": [
+       "Danke, ich passe gut auf den Stempel auf.",
+       "Danke, Herr Schreiner, das war eine gute Idee."
+      ],
+      "ok": true,
+      "if": "wb:fr:zurueck",
+      "set": [
+       "wb:fr:stempel"
+      ],
+      "effect": "fechar",
+      "reward": {
+       "xp": 20,
+       "item": "wanderbuch-stempel-opa",
+       "provenance": {
+        "city": "freiburg",
+        "npc": "opa",
+        "story": "Devolveu sem ajuda as palavras emprestadas na oficina do Opa Schreiner",
+        "note": "Carimbo de madeira da Werkstatt Schreiner, ao lado do carimbo do Joris."
+       },
+       "friend": "Opa Schreiner"
+      },
+      "rewardOnce": "wb:fr:stempel:item",
+      "consequences": {
+       "completeStorylet": "wb-fr-probe",
+       "affinityDelta": 2,
+       "log": "Devolveu sozinho as palavras emprestadas e ganhou o carimbo da Werkstatt Schreiner."
+      }
+     },
+     {
+      "de": "Einverstanden, ich übe noch ein bisschen.",
+      "pt": "Combinado, vou praticar mais um pouco.",
+      "producoes": [
+       "Gut, ich versuche es später noch einmal.",
+       "Ich übe zuerst mit Frau Hug."
+      ],
+      "ok": true,
+      "if": "!wb:fr:zurueck",
+      "effect": "fechar"
+     }
+    ]
+   },
+   "opa_wort": {
+    "curriculo": [
+     "de.can.perguntar-e-dar-caminho",
+     "de.can.falar-de-oficina-e-conserto"
+    ],
+    "lines": [
+     {
+      "who": "opa",
+      "de": "Unser Spiel, kurz wie immer: Ich säge ein Schild für ein Geschäft, und du sagst mir, an welche Tür es gehört.",
+      "pt": "Nosso jogo, curto como sempre: eu serro um letreiro para uma loja, e você me diz em que porta ele vai."
+     },
+     {
+      "who": "opa",
+      "de": "Heute ist es eine Brezel aus Holz, so wie früher, als viele Leute noch nicht lesen konnten.",
+      "pt": "Hoje é um pretzel de madeira, como antigamente, quando muita gente ainda não sabia ler.",
+      "if": "rev:brezel"
+     },
+     {
+      "who": "opa",
+      "de": "Heute ist es eine Uhr aus Holz, so wie früher, als viele Leute noch nicht lesen konnten.",
+      "pt": "Hoje é um relógio de madeira, como antigamente, quando muita gente ainda não sabia ler.",
+      "if": "!rev:brezel"
+     }
+    ],
+    "choices": [
+     {
+      "de": "An die Weinstube, weil man dort die Zeit vergisst.",
+      "pt": "Na Weinstube, porque lá a gente esquece da hora.",
+      "reply": [
+       {
+        "who": "opa",
+        "de": "Schön gesagt, aber Martina Seidel hat schon ein Schild mit einem Glas; noch einmal.",
+        "pt": "Bem dito, mas a Martina Seidel já tem um letreiro com um copo; de novo."
+       }
+      ],
+      "ok": false
+     },
+     {
+      "de": "An die Bäckerei von Frau Hug, weil die Brezel dort jeder sofort versteht.",
+      "pt": "Na padaria da Frau Hug, porque lá todo mundo entende o pretzel na hora.",
+      "producoes": [
+       "Das gehört an die Bäckerei, denn dort backt man Brezeln.",
+       "An die Tür von Frau Hug, deshalb die Brezel."
+      ],
+      "ok": true,
+      "if": "rev:brezel",
+      "effect": "fechar",
+      "consequences": {
+       "affinityDelta": 1
+      }
+     },
+     {
+      "de": "An die Werkstatt von Frau Sommer, weil sie Uhren repariert.",
+      "pt": "Na oficina da Frau Sommer, porque ela conserta relógios.",
+      "producoes": [
+       "Das gehört an die Werkstatt von Frau Sommer.",
+       "An die Tür mit den alten Uhren, also zu Frau Sommer."
+      ],
+      "ok": true,
+      "if": "!rev:brezel",
+      "effect": "fechar",
+      "consequences": {
+       "affinityDelta": 1
+      }
+     }
+    ]
+   }
+  }
+ }
+}

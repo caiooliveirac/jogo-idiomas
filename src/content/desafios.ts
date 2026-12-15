@@ -4,6 +4,7 @@ import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/peda
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
+import freiburgRoteiroArco1 from './data/freiburg-roteiro-arco1.json' with { type: 'json' }
 import { QUESTS_DUBLIN } from './dublin-desafios.ts'
 import { QUESTS_KYOTO } from './kyoto-desafios.ts'
 import { QUESTS_XIAN } from './xian-desafios.ts'
@@ -221,10 +222,28 @@ const questFor = (city: string, ch: ChallengeDef): QuestDef => ({
   desafios: [ch], oportunidades: {}, nivelSugerido: 'A1', bloqueadaPorNivel: false,
 })
 
+// Arco 1 do roteiro A1→B1 (docs/roteiro-aprendizado.md): os quatro passos de "Palavras emprestadas" numa quest só.
+export const DESAFIOS_ROTEIRO_ARCO1: ChallengeDef[] = freiburgRoteiroArco1.challenges as unknown as ChallengeDef[]
+
+export const QUEST_ROTEIRO_ARCO1: QuestDef = {
+  id: 'freiburg-roteiro-arco1',
+  v: CHALLENGE_SCHEMA,
+  city: 'freiburg',
+  lang: 'de',
+  titulo: 'Palavras emprestadas',
+  resumo: 'Três moradores emprestam uma frase ao seu Wanderbuch; o Opa Schreiner a recebe de volta, sem tradução.',
+  interesses: ['wanderbuch', 'cotidiano', 'amizade'],
+  desafios: DESAFIOS_ROTEIRO_ARCO1,
+  oportunidades: {},
+  nivelSugerido: 'A1',
+  bloqueadaPorNivel: false,
+}
+
 export const QUESTS_FREIBURG: QuestDef[] = [
   QUEST_FREIBURG,
   questFor('freiburg', DESAFIO_CORRIDA),
   ...DESAFIOS_FREIBURG_JSON.map(ch => questFor('freiburg', ch)),
+  QUEST_ROTEIRO_ARCO1,
 ]
 
 export const QUESTS: QuestDef[] = [
