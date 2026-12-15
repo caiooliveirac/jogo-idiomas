@@ -8183,6 +8183,356 @@
       "pt": "Maravilha! Você trouxe um recado do Henri! Aqui está o meu agradecimento."
     },
     {
+      "id": "schild-10wc9zn",
+      "file": "schild-10wc9zn.mp3",
+      "voice": "schild",
+      "scene": "A1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was steht auf der Tafel? Die erste Runde!",
+      "pt": "O que diz o quadro? A primeira ronda!"
+    },
+    {
+      "id": "schild-zzd1aq",
+      "file": "schild-zzd1aq.mp3",
+      "voice": "schild",
+      "scene": "A1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hanna braucht eine Kiste. Frag Hanna am Markt!",
+      "pt": "A Hanna precisa de uma caixa. Pergunte à Hanna na feira!"
+    },
+    {
+      "id": "schild-kvkltu",
+      "file": "schild-kvkltu.mp3",
+      "voice": "schild",
+      "scene": "A1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Geld! Geh zu Hanna am Markt.",
+      "pt": "Sem dinheiro! Vá até a Hanna na feira."
+    },
+    {
+      "id": "schild-wbvfk1",
+      "file": "schild-wbvfk1.mp3",
+      "voice": "schild",
+      "scene": "A1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Super! Erst Hanna, dann Opa, dann Klara.",
+      "pt": "Ótimo! Primeiro Hanna, depois Opa, depois Klara."
+    },
+    {
+      "id": "hanna-hvqku1",
+      "file": "hanna-hvqku1.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Du machst die Runde im Wanderbuch!",
+      "pt": "Olá! Você está fazendo a ronda do Wanderbuch!"
+    },
+    {
+      "id": "hanna-5jkynv",
+      "file": "hanna-5jkynv.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Äpfel heute sind frisch und schwer.",
+      "pt": "As maçãs hoje estão frescas e pesadas."
+    },
+    {
+      "id": "hanna-1v0h2g4",
+      "file": "hanna-1v0h2g4.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Tüte ist zu klein für Äpfel.",
+      "pt": "Um saquinho é pequeno demais para maçãs."
+    },
+    {
+      "id": "hanna-ixqq7n",
+      "file": "hanna-ixqq7n.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich brauche eine Kiste aus Holz. Hilfe?",
+      "pt": "Preciso de uma caixa de madeira. Ajuda?"
+    },
+    {
+      "id": "hanna-1h6abf4",
+      "file": "hanna-1h6abf4.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Kein Boot! Ich brauche eine Kiste!",
+      "pt": "Haha, não! Barco não! Eu preciso de uma caixa!"
+    },
+    {
+      "id": "hanna-j2n7tn",
+      "file": "hanna-j2n7tn.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Opa hat eine Werkstatt hinter dem Münster.",
+      "pt": "O Opa tem uma oficina atrás do Münster."
+    },
+    {
+      "id": "hanna-17v5jfr",
+      "file": "hanna-17v5jfr.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Danke! Sag Opa: groß und aus Holz!",
+      "pt": "Obrigada! Diga ao Opa: grande e de madeira!"
+    },
+    {
+      "id": "opa-1tmit0s",
+      "file": "opa-1tmit0s.mp3",
+      "voice": "opa",
+      "scene": "A1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Kommst du von Hanna am Markt?",
+      "pt": "Boa tarde! Você vem da Hanna na feira?"
+    },
+    {
+      "id": "opa-slm93u",
+      "file": "opa-slm93u.mp3",
+      "voice": "opa",
+      "scene": "A1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier liegt gutes Holz in der Werkstatt.",
+      "pt": "Aqui tem boa madeira na oficina."
+    },
+    {
+      "id": "opa-1mcj5wl",
+      "file": "opa-1mcj5wl.mp3",
+      "voice": "opa",
+      "scene": "A1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hanna braucht eine Kiste aus …?",
+      "pt": "A Hanna precisa de uma caixa de …?"
+    },
+    {
+      "id": "opa-1jlbe0r",
+      "file": "opa-1jlbe0r.mp3",
+      "voice": "opa",
+      "scene": "A1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Tüte? Nein! Äpfel sind schwer. Aus Holz!",
+      "pt": "Um saquinho? Não! Maçãs são pesadas. De madeira!"
+    },
+    {
+      "id": "opa-1cky26",
+      "file": "opa-1cky26.mp3",
+      "voice": "opa",
+      "scene": "A1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig, aus Holz! Keine Sorge, geh zu Klara.",
+      "pt": "Certo, de madeira! Não se preocupe, vá até a Klara."
+    },
+    {
+      "id": "klara-1kahzn0",
+      "file": "klara-1kahzn0.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Opa hat geschrieben. Deine Runde ist fertig!",
+      "pt": "Olá! O Opa escreveu. Sua ronda está pronta!"
+    },
+    {
+      "id": "klara-1nhbfkr",
+      "file": "klara-1nhbfkr.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für einen Stempel: versuchst du es heute ohne Hilfe?",
+      "pt": "Para um carimbo: você tenta hoje sem ajuda?"
+    },
+    {
+      "id": "klara-4vxzxm",
+      "file": "klara-4vxzxm.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem! Ich bin hier am Kaufhaus.",
+      "pt": "Sem problema! Estou aqui no Kaufhaus."
+    },
+    {
+      "id": "klara-r1wtks",
+      "file": "klara-r1wtks.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "klara-1iw0pb3",
+      "file": "klara-1iw0pb3.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was baut Opa für Hanna? Sag es selbst!",
+      "pt": "O que o Opa constrói para a Hanna? Diga você mesmo!"
+    },
+    {
+      "id": "klara-a6zr0z",
+      "file": "klara-a6zr0z.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Boot? Nein! Etwas für Äpfel vom Markt!",
+      "pt": "Um barco? Não! Algo para maçãs da feira!"
+    },
+    {
+      "id": "klara-keumlk",
+      "file": "klara-keumlk.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem! Ich zeige es dir kurz.",
+      "pt": "Sem problema! Eu te mostro rapidinho."
+    },
+    {
+      "id": "klara-1ugsjl9",
+      "file": "klara-1ugsjl9.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Richtig! Eine Kiste aus Holz, ganz ohne Hilfe!",
+      "pt": "Certo! Uma caixa de madeira, totalmente sem ajuda!"
+    },
+    {
+      "id": "klara-13j9zrg",
+      "file": "klara-13j9zrg.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier ist ein Stempel für dein Wanderbuch!",
+      "pt": "Aqui está um carimbo para o seu Wanderbuch!"
+    },
+    {
+      "id": "klara-1dgwzu1",
+      "file": "klara-1dgwzu1.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Antwort ist: eine Kiste aus Holz!",
+      "pt": "A resposta é: uma caixa de madeira!"
+    },
+    {
+      "id": "klara-1gi48pr",
+      "file": "klara-1gi48pr.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut gemacht! Für einen Stempel: versuch es frei.",
+      "pt": "Muito bem! Para um carimbo: tente sem apoio."
+    },
+    {
+      "id": "klara-1dwep6w",
+      "file": "klara-1dwep6w.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bis bald! Hanna freut sich am Markt.",
+      "pt": "Até breve! A Hanna vai ficar feliz na feira."
+    },
+    {
+      "id": "klara-i4j5jx",
+      "file": "klara-i4j5jx.mp3",
+      "voice": "klara",
+      "scene": "A1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut! Bis bald am Kaufhaus!",
+      "pt": "Muito bom! Até logo no Kaufhaus!"
+    },
+    {
+      "id": "hanna-142yfw5",
+      "file": "hanna-142yfw5.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Die Kiste aus Holz ist super!",
+      "pt": "Bom dia! A caixa de madeira é ótima!"
+    },
+    {
+      "id": "hanna-16dm4ss",
+      "file": "hanna-16dm4ss.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dein neuer Stempel im Wanderbuch ist schön!",
+      "pt": "Seu carimbo novo no Wanderbuch é bonito!"
+    },
+    {
+      "id": "hanna-w8cvhq",
+      "file": "hanna-w8cvhq.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Holz von Opa hält viele Äpfel!",
+      "pt": "A madeira do Opa aguenta muitas maçãs!"
+    },
+    {
+      "id": "hanna-q69eh6",
+      "file": "hanna-q69eh6.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für dich kosten zwei Äpfel heute weniger!",
+      "pt": "Para você duas maçãs hoje custam menos!"
+    },
+    {
+      "id": "hanna-1lu1m8d",
+      "file": "hanna-1lu1m8d.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Buch hat Weber! Hier gibt es Äpfel.",
+      "pt": "Quem tem livro é o Weber! Aqui tem maçãs."
+    },
+    {
+      "id": "hanna-1fz5xr2",
+      "file": "hanna-1fz5xr2.mp3",
+      "voice": "hanna",
+      "scene": "A1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weber kennt die ganze Stadt und Straßburg!",
+      "pt": "O Weber conhece a cidade toda e Estrasburgo!"
+    },
+    {
       "id": "lena-12q9bsr",
       "file": "lena-12q9bsr.mp3",
       "voice": "lena",
@@ -15863,6 +16213,356 @@
       "pt": "Fantástico! Você trouxe mesmo notícias do Henri lá de Strasbourg!"
     },
     {
+      "id": "schild-18woy4y",
+      "file": "schild-18woy4y.mp3",
+      "voice": "schild",
+      "scene": "A2 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was steht auf der Tafel? Die erste Runde für dein Wanderbuch!",
+      "pt": "O que diz o quadro? A primeira ronda para o seu Wanderbuch!"
+    },
+    {
+      "id": "schild-v0o4l5",
+      "file": "schild-v0o4l5.mp3",
+      "voice": "schild",
+      "scene": "A2 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hanna am Markt braucht eine Kiste. Hol den Wunsch, dann zu Opa und Klara.",
+      "pt": "A Hanna na feira precisa de uma caixa. Pegue o pedido, depois Opa e Klara."
+    },
+    {
+      "id": "schild-pvjdum",
+      "file": "schild-pvjdum.mp3",
+      "voice": "schild",
+      "scene": "A2 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Geld! Sprich zuerst mit Hanna am Markt, dann mit Opa.",
+      "pt": "Sem dinheiro! Fale primeiro com a Hanna na feira, depois com o Opa."
+    },
+    {
+      "id": "schild-mob5t6",
+      "file": "schild-mob5t6.mp3",
+      "voice": "schild",
+      "scene": "A2 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut! Nach Hanna und Opa wartet Klara am Kaufhaus auf dich.",
+      "pt": "Ótimo! Depois da Hanna e do Opa, a Klara espera você no Kaufhaus."
+    },
+    {
+      "id": "hanna-1y27o2b",
+      "file": "hanna-1y27o2b.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Du hast die Tafel am Kaufhaus gelesen, super!",
+      "pt": "Bom dia! Você leu o quadro no Kaufhaus, ótimo!"
+    },
+    {
+      "id": "hanna-g2ajmq",
+      "file": "hanna-g2ajmq.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute habe ich besonders schwere Äpfel und frischen Honig da.",
+      "pt": "Hoje tenho maçãs bem pesadas e mel fresco aqui."
+    },
+    {
+      "id": "hanna-10iffj",
+      "file": "hanna-10iffj.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine normale Tüte geht bei so vielen Äpfeln sofort kaputt.",
+      "pt": "Um saquinho comum rasga na hora com tantas maçãs."
+    },
+    {
+      "id": "hanna-7qwgu2",
+      "file": "hanna-7qwgu2.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Opa baut eine Kiste aus Holz für mich. Kannst du ihm sagen?",
+      "pt": "O Opa faz uma caixa de madeira para mim. Você pode avisá-lo?"
+    },
+    {
+      "id": "hanna-1cngln0",
+      "file": "hanna-1cngln0.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, ein Boot braucht Lena! Ich brauche eine große Kiste aus Holz.",
+      "pt": "Haha, quem precisa de barco é a Lena! Eu preciso de uma caixa grande de madeira."
+    },
+    {
+      "id": "hanna-molkoc",
+      "file": "hanna-molkoc.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Opa hat eine Werkstatt gleich hinter dem Münster, neben viel Holz.",
+      "pt": "O Opa tem uma oficina logo atrás do Münster, junto a muita madeira."
+    },
+    {
+      "id": "hanna-17jajl9",
+      "file": "hanna-17jajl9.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Vielen Dank! Sag ihm bitte: groß genug für Äpfel und Honig!",
+      "pt": "Muito obrigada! Diga a ele: grande o bastante para maçãs e mel!"
+    },
+    {
+      "id": "opa-cejips",
+      "file": "opa-cejips.mp3",
+      "voice": "opa",
+      "scene": "A2 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Du bringst sicher den Wunsch von Hanna vom Markt.",
+      "pt": "Boa tarde! Você certamente traz o pedido da Hanna da feira."
+    },
+    {
+      "id": "opa-1il6iay",
+      "file": "opa-1il6iay.mp3",
+      "voice": "opa",
+      "scene": "A2 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich habe heute frisches Holz und mein Werkzeug schon auf dem Tisch.",
+      "pt": "Hoje já deixei madeira fresca e minhas ferramentas na mesa."
+    },
+    {
+      "id": "opa-1mb29di",
+      "file": "opa-1mb29di.mp3",
+      "voice": "opa",
+      "scene": "A2 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hilf mir kurz: Hanna braucht eine große Kiste aus …?",
+      "pt": "Me ajude rapidinho: a Hanna precisa de uma caixa grande de …?"
+    },
+    {
+      "id": "opa-e30ndk",
+      "file": "opa-e30ndk.mp3",
+      "voice": "opa",
+      "scene": "A2 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Eine Tüte geht bei schweren Äpfeln kaputt. Wir nehmen Holz!",
+      "pt": "Haha, não! Um saquinho rasga com maçãs pesadas. Nós usamos madeira!"
+    },
+    {
+      "id": "opa-14sby00",
+      "file": "opa-14sby00.mp3",
+      "voice": "opa",
+      "scene": "A2 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau, aus Holz! Keine Sorge, ich mache sie fertig. Geh jetzt zu Klara!",
+      "pt": "Exato, de madeira! Não se preocupe, eu deixo pronta. Vá até a Klara agora!"
+    },
+    {
+      "id": "klara-4c6bsl",
+      "file": "klara-4c6bsl.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Opa hat mir von der Runde erzählt. Bereit für dein Wanderbuch?",
+      "pt": "Boa tarde! O Opa me contou da ronda. Pronto para o seu Wanderbuch?"
+    },
+    {
+      "id": "klara-w3qqhp",
+      "file": "klara-w3qqhp.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für deinen ersten Stempel frage ich einmal ganz ohne Hilfe. Wollen wir?",
+      "pt": "Para o seu primeiro carimbo vou perguntar uma vez sem ajuda. Vamos?"
+    },
+    {
+      "id": "klara-6b7k0h",
+      "file": "klara-6b7k0h.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem! Komm einfach wieder ans Kaufhaus, wenn du bereit bist.",
+      "pt": "Sem problema! Volte ao Kaufhaus quando estiver pronto."
+    },
+    {
+      "id": "klara-1shje9e",
+      "file": "klara-1shje9e.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gut, heute ohne Hilfe!",
+      "pt": "Muito bem, hoje sem ajuda!"
+    },
+    {
+      "id": "klara-24cpi5",
+      "file": "klara-24cpi5.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was baut Opa in seiner Werkstatt für Hanna? Sag es selbst!",
+      "pt": "O que o Opa constrói na oficina dele para a Hanna? Diga você mesmo!"
+    },
+    {
+      "id": "klara-fjwq5b",
+      "file": "klara-fjwq5b.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, ein Boot passt nicht zu Äpfeln! Denk an die Werkstatt von Opa.",
+      "pt": "Haha, um barco não combina com maçãs! Pense na oficina do Opa."
+    },
+    {
+      "id": "klara-dma00i",
+      "file": "klara-dma00i.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem! Beim nächsten Mal klappt es bestimmt.",
+      "pt": "Sem problema! Da próxima vez vai dar certo."
+    },
+    {
+      "id": "klara-1vntmfm",
+      "file": "klara-1vntmfm.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ganz richtig! Eine Kiste aus Holz — und ganz allein gesagt!",
+      "pt": "Totalmente certo! Uma caixa de madeira — e dito sozinho!"
+    },
+    {
+      "id": "klara-s3ap2f",
+      "file": "klara-s3ap2f.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du bekommst jetzt einen Stempel für dein Wanderbuch!",
+      "pt": "Você ganha agora um carimbo para o seu Wanderbuch!"
+    },
+    {
+      "id": "klara-2kzcrh",
+      "file": "klara-2kzcrh.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Antwort war: eine Kiste aus Holz! Mit Hilfe ist es Übung.",
+      "pt": "A resposta era: uma caixa de madeira! Com ajuda conta como treino."
+    },
+    {
+      "id": "klara-zg3k02",
+      "file": "klara-zg3k02.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Komm gern wieder und schreib es selbst für einen Stempel!",
+      "pt": "Volte quando quiser e escreva sozinho para ganhar um carimbo!"
+    },
+    {
+      "id": "klara-1ci0648",
+      "file": "klara-1ci0648.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gern! Geh bald wieder bei Hanna am Markt vorbei.",
+      "pt": "De nada! Passe logo de novo na Hanna na feira."
+    },
+    {
+      "id": "klara-55te68",
+      "file": "klara-55te68.mp3",
+      "voice": "klara",
+      "scene": "A2 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das schaffst du beim nächsten Mal bestimmt! Bis bald.",
+      "pt": "Da próxima vez você consegue com certeza! Até logo."
+    },
+    {
+      "id": "hanna-8kv2l9",
+      "file": "hanna-8kv2l9.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Opa hat die Kiste gebracht, sie ist richtig stark!",
+      "pt": "Bom dia! O Opa trouxe a caixa, ela é bem resistente!"
+    },
+    {
+      "id": "hanna-fox5a6",
+      "file": "hanna-fox5a6.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Herzlichen Glückwunsch zu deinem ersten Stempel im Wanderbuch!",
+      "pt": "Parabéns pelo seu primeiro carimbo no Wanderbuch!"
+    },
+    {
+      "id": "hanna-qqkbht",
+      "file": "hanna-qqkbht.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das frische Holz sieht heute gut auf dem ganzen Markt aus.",
+      "pt": "A madeira fresca hoje fica bonita pela feira inteira."
+    },
+    {
+      "id": "hanna-x6mxjv",
+      "file": "hanna-x6mxjv.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Als Dank mache ich für dich einen guten Preis. Zwei Äpfel?",
+      "pt": "Como agradecimento faço um bom preço para você. Duas maçãs?"
+    },
+    {
+      "id": "hanna-1h5pdv5",
+      "file": "hanna-1h5pdv5.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bücher über das Elsass hat Herr Weber in der Buchhandlung! Hier gibt es Äpfel.",
+      "pt": "Livros sobre a Alsácia tem o Herr Weber na livraria! Aqui há maçãs."
+    },
+    {
+      "id": "hanna-tephng",
+      "file": "hanna-tephng.mp3",
+      "voice": "hanna",
+      "scene": "A2 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Herr Weber sucht jemanden für die ganze Stadt und eine Reise nach Straßburg.",
+      "pt": "O Herr Weber procura alguém para a cidade toda e uma viagem a Estrasburgo."
+    },
+    {
       "id": "lena-pg5o5e",
       "file": "lena-pg5o5e.mp3",
       "voice": "lena",
@@ -23281,6 +23981,356 @@
       "lang": "de",
       "de": "Sie sind aus Strasbourg zurück und bringen Henris Nachricht? Das ist eine wunderbare Neuigkeit!",
       "pt": "Você voltou de Strasbourg trazendo o recado do Henri? Que notícia maravilhosa!"
+    },
+    {
+      "id": "schild-sfu0l0",
+      "file": "schild-sfu0l0.mp3",
+      "voice": "schild",
+      "scene": "B1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was steht auf der alten Tafel am Kaufhaus? Die erste Runde für dein Wanderbuch beginnt hier.",
+      "pt": "O que diz o quadro antigo no Kaufhaus? A primeira ronda para o seu Wanderbuch começa aqui."
+    },
+    {
+      "id": "schild-1i9g7o6",
+      "file": "schild-1i9g7o6.mp3",
+      "voice": "schild",
+      "scene": "B1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hanna braucht eine Kiste für den Markt. Bring ihren Wunsch zu Opa in die Werkstatt und sprich mit Klara.",
+      "pt": "A Hanna precisa de uma caixa para a feira. Leve o pedido ao Opa na oficina e fale com a Klara."
+    },
+    {
+      "id": "schild-idi1og",
+      "file": "schild-idi1og.mp3",
+      "voice": "schild",
+      "scene": "B1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Einen Stempel kauft man nicht. Geh erst zu Hanna auf den Markt und hilf bei der Kiste.",
+      "pt": "Não se compra um carimbo. Vá primeiro à Hanna na feira e ajude com a caixa."
+    },
+    {
+      "id": "schild-1lo9ft1",
+      "file": "schild-1lo9ft1.mp3",
+      "voice": "schild",
+      "scene": "B1 arco1_tafel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Viel Erfolg! Wer auf dem Platz hilft, bekommt seinen ersten Stempel im Wanderbuch.",
+      "pt": "Muito sucesso! Quem ajuda na praça ganha o primeiro carimbo no Wanderbuch."
+    },
+    {
+      "id": "hanna-w4a0s8",
+      "file": "hanna-w4a0s8.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Schön, dass du die erste Runde von der Tafel machst.",
+      "pt": "Bom dia! Que bom que você está fazendo a primeira ronda do quadro."
+    },
+    {
+      "id": "hanna-1gtu8mu",
+      "file": "hanna-1gtu8mu.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Meine Äpfel und der Honig vom Hof werden jede Woche schwerer, da reicht nichts Kleines.",
+      "pt": "Minhas maçãs e o mel da fazenda ficam mais pesados toda semana, nada pequeno dá conta."
+    },
+    {
+      "id": "hanna-1uzmaha",
+      "file": "hanna-1uzmaha.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mit einer einfachen Tüte komme ich am vollen Markttag leider nicht mehr weit.",
+      "pt": "Com um saquinho simples infelizmente não vou longe num dia de feira cheia."
+    },
+    {
+      "id": "hanna-1kl4h35",
+      "file": "hanna-1kl4h35.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sagst du Opa in seiner Werkstatt bitte, dass ich eine große Kiste aus Holz für den Markt brauche?",
+      "pt": "Você diz ao Opa na oficina dele, por favor, que preciso de uma caixa grande de madeira para a feira?"
+    },
+    {
+      "id": "hanna-zspxnu",
+      "file": "hanna-zspxnu.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, das wäre etwas für Lena! Nein, ich brauche wirklich eine große Kiste aus Holz.",
+      "pt": "Haha, isso seria para a Lena! Não, eu preciso mesmo de uma caixa grande de madeira."
+    },
+    {
+      "id": "hanna-1avfmk1",
+      "file": "hanna-1avfmk1.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du hörst dort oft das Werkzeug und siehst das frische Holz vor der Tür.",
+      "pt": "Você ouve lá muitas vezes as ferramentas e vê a madeira fresca diante da porta."
+    },
+    {
+      "id": "hanna-yfs47x",
+      "file": "hanna-yfs47x.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wunderbar, danke! Danach kannst du gleich zu Klara am Kaufhaus gehen.",
+      "pt": "Maravilha, obrigada! Depois você já pode ir até a Klara no Kaufhaus."
+    },
+    {
+      "id": "opa-13lqvcc",
+      "file": "opa-13lqvcc.mp3",
+      "voice": "opa",
+      "scene": "B1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Du kommst von Hanna auf dem Markt, oder? Mein Werkzeug liegt schon auf dem Tisch.",
+      "pt": "Boa tarde! Você vem da Hanna na feira, não é? Minhas ferramentas já estão na mesa."
+    },
+    {
+      "id": "opa-e48zge",
+      "file": "opa-e48zge.mp3",
+      "voice": "opa",
+      "scene": "B1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für den Markt nehme ich am liebsten gutes Holz, das hält viele Jahre lang.",
+      "pt": "Para a feira eu prefiro usar boa madeira, que dura muitos anos."
+    },
+    {
+      "id": "opa-140bjyo",
+      "file": "opa-140bjyo.mp3",
+      "voice": "opa",
+      "scene": "B1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bevor ich anfange zu sägen: Aus welchem Material soll die Kiste für Hanna sein?",
+      "pt": "Antes de eu começar a serrar: de qual material deve ser a caixa para a Hanna?"
+    },
+    {
+      "id": "opa-kl5yrq",
+      "file": "opa-kl5yrq.mp3",
+      "voice": "opa",
+      "scene": "B1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Tüte bei so viel Obst und Honig? Nein, das muss schon echtes Holz sein!",
+      "pt": "Um saquinho com tanta fruta e mel? Não, tem que ser madeira de verdade!"
+    },
+    {
+      "id": "opa-my9drf",
+      "file": "opa-my9drf.mp3",
+      "voice": "opa",
+      "scene": "B1 arco1_opa",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ganz richtig, aus Holz! Keine Sorge, morgen steht sie bereit. Klara trägt es im Wanderbuch ein.",
+      "pt": "Exatamente, de madeira! Não se preocupe, amanhã fica pronta. A Klara registra no Wanderbuch."
+    },
+    {
+      "id": "klara-px1832",
+      "file": "klara-px1832.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Tag! Hanna und Opa haben schon von deiner Hilfe erzählt. Dein Wanderbuch ist offen.",
+      "pt": "Boa tarde! A Hanna e o Opa já contaram da sua ajuda. Seu Wanderbuch está aberto."
+    },
+    {
+      "id": "klara-1p7pqnx",
+      "file": "klara-1p7pqnx.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für deinen ersten Stempel stelle ich dir eine Frage ganz ohne Hilfe. Bist du bereit?",
+      "pt": "Para o seu primeiro carimbo vou fazer uma pergunta sem ajuda nenhuma. Está pronto?"
+    },
+    {
+      "id": "klara-bv99l8",
+      "file": "klara-bv99l8.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_entrada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ganz wie du möchtest! Das Kaufhaus läuft nicht weg, wir sehen uns.",
+      "pt": "Como você preferir! O Kaufhaus não sai do lugar, a gente se vê."
+    },
+    {
+      "id": "klara-1yt32zm",
+      "file": "klara-1yt32zm.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wunderbar, heute ohne Hilfe!",
+      "pt": "Maravilha, hoje sem ajuda!"
+    },
+    {
+      "id": "klara-x6qzkq",
+      "file": "klara-x6qzkq.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was genau baut Opa in seiner Werkstatt für Hanna, und aus welchem Material?",
+      "pt": "O que exatamente o Opa constrói na oficina dele para a Hanna, e de qual material?"
+    },
+    {
+      "id": "klara-10sctyh",
+      "file": "klara-10sctyh.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, das würde Frau Hug freuen! Aber Opa arbeitet nicht in der Bäckerei.",
+      "pt": "Haha, isso deixaria a Frau Hug feliz! Mas o Opa não trabalha na padaria."
+    },
+    {
+      "id": "klara-46cgzi",
+      "file": "klara-46cgzi.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_virada_ohne",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Überhaupt kein Problem, wir probieren es einfach bald wieder.",
+      "pt": "Sem problema nenhum, a gente tenta de novo em breve."
+    },
+    {
+      "id": "klara-4c50ik",
+      "file": "klara-4c50ik.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Perfekt! Eine Kiste aus Holz — du hast das ganz ohne Hilfe gesagt!",
+      "pt": "Perfeito! Uma caixa de madeira — você disse isso totalmente sem ajuda!"
+    },
+    {
+      "id": "klara-muekxl",
+      "file": "klara-muekxl.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Damit bekommst du den ersten echten Stempel in deinem Wanderbuch.",
+      "pt": "Com isso você recebe o primeiro carimbo real no seu Wanderbuch."
+    },
+    {
+      "id": "klara-88zskt",
+      "file": "klara-88zskt.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Antwort war: eine Kiste aus Holz. Mit Hilfe zählt das als gute Übung.",
+      "pt": "A resposta era: uma caixa de madeira. Com ajuda isso conta como um bom treino."
+    },
+    {
+      "id": "klara-c5951j",
+      "file": "klara-c5951j.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für einen echten Stempel im Wanderbuch versuch es beim nächsten Besuch einfach frei.",
+      "pt": "Para um carimbo real no Wanderbuch, tente livremente na próxima visita."
+    },
+    {
+      "id": "klara-m4b9xa",
+      "file": "klara-m4b9xa.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gern! Schau am Morgen wieder bei Hanna vorbei, sie wartet auf dich.",
+      "pt": "Com prazer! Passe de manhã novamente na Hanna, ela está esperando você."
+    },
+    {
+      "id": "klara-1big0lu",
+      "file": "klara-1big0lu.mp3",
+      "voice": "klara",
+      "scene": "B1 arco1_klara_selo",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau so lernt man am besten! Das Kaufhaus wartet auf dich.",
+      "pt": "É exatamente assim que melhor se aprende! O Kaufhaus espera por você."
+    },
+    {
+      "id": "hanna-1xxhijt",
+      "file": "hanna-1xxhijt.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Deine Kiste aus Holz steht schon voll mit Äpfeln hier am Stand.",
+      "pt": "Bom dia! Sua caixa de madeira já está cheia de maçãs aqui na banca."
+    },
+    {
+      "id": "hanna-18m0p25",
+      "file": "hanna-18m0p25.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Klara hat mir erzählt, dass du deinen ersten Stempel ganz ohne Hilfe geholt hast.",
+      "pt": "A Klara me contou que você conquistou o primeiro carimbo totalmente sem ajuda."
+    },
+    {
+      "id": "hanna-1fm9n4n",
+      "file": "hanna-1fm9n4n.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gutes Holz aus der Werkstatt von Opa hält auf dem Markt bestimmt zehn Jahre lang.",
+      "pt": "Boa madeira da oficina do Opa aguenta na feira com certeza dez anos."
+    },
+    {
+      "id": "hanna-1csdyan",
+      "file": "hanna-1csdyan.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Für gute Helfer mache ich immer einen fairen Preis. Nimmst du zwei Äpfel mit?",
+      "pt": "Para bons ajudantes eu sempre faço um preço justo. Leva duas maçãs?"
+    },
+    {
+      "id": "hanna-1p716f9",
+      "file": "hanna-1p716f9.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, da musst du zu Herrn Weber in die Buchhandlung! Ich bleibe bei Äpfeln und Honig.",
+      "pt": "Haha, para isso você precisa ir ao Herr Weber na livraria! Eu fico com maçãs e mel."
+    },
+    {
+      "id": "hanna-d06eqv",
+      "file": "hanna-d06eqv.mp3",
+      "voice": "hanna",
+      "scene": "B1 arco1_ritual_hanna",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schau mal bei Herrn Weber vorbei — er kennt die ganze Stadt und hat Kontakte nach Straßburg!",
+      "pt": "Passe no Herr Weber — ele conhece a cidade toda e tem contatos em Estrasburgo!"
     },
     {
       "id": "lena-1ge8mf3",

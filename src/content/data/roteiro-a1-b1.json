@@ -1,0 +1,1335 @@
+{
+  "v": 1,
+  "id": "ano-de-estrada-de-fr",
+  "titulo": "O Ano do Wanderbuch · A Espiral dos Três Papéis",
+  "subtitulo": "Freiburg (DE) ↔ Estrasburgo (FR) · A1 → A2 → B1 sem trancar por nível",
+  "premissa": "Você percorre o Alto Reno em ano de estrada (Auf der Walz) com um Wanderbuch vivo: começa como recém-chegado (A1), ganha ofício e vizinhança (A2) e cruza o Reno como anfitrião e mediador entre Freiburg e Estrasburgo (B1). Cada carimbo pedagógico exige evidência real sem ajuda.",
+  "cidades": ["freiburg", "strasbourg"],
+  "idiomas": ["de", "fr"],
+  "arcos": [
+    {
+      "id": "arco-a1-chegada",
+      "ordem": 1,
+      "titulo": "Arco I · Chegada à Praça",
+      "subtitulo": "Der Gast — sobreviver, observar, entregar recados e conquistar os primeiros carimbos",
+      "papelSocial": "Recém-chegado (Der Gast)",
+      "cidadePrincipal": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A1",
+      "bloqueadoPorNivel": false,
+      "resumo": "Quatro semanas em Freiburg para entrar no ritmo da Münsterplatz, descobrir as histórias da feira, do Bächle e do Stammtisch e vencer as primeiras cenas sem glosa.",
+      "semanasIds": [
+        "sem-01-morgenrunde",
+        "sem-02-brotmass",
+        "sem-03-baechle-spuren",
+        "sem-04-stammtisch"
+      ]
+    },
+    {
+      "id": "arco-a2-oficio",
+      "ordem": 2,
+      "titulo": "Arco II · Ofício e Vizinhança",
+      "subtitulo": "Der Geselle — assumir turnos, construir o próprio barco, ganhar o 'du' e virar anfitrião",
+      "papelSocial": "Aprendiz e vizinho (Der Geselle)",
+      "cidadePrincipal": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A2",
+      "bloqueadoPorNivel": false,
+      "resumo": "Quatro semanas de rotina ativa, oficina multi-dia, virada cultural do 'duzen' com Frau Hug e inversão de papel guiando a recém-chegada Ana antes de cruzar o Reno.",
+      "semanasIds": [
+        "sem-05-turno-praca",
+        "sem-06-oficina-corrida",
+        "sem-07-duzen-stammkunde",
+        "sem-08-anfitriao-reno"
+      ]
+    },
+    {
+      "id": "arco-b1-fronteira",
+      "ordem": 3,
+      "titulo": "Arco III · Duas Margens do Reno",
+      "subtitulo": "Le Passeur — cruzar para Estrasburgo, mediar histórias e unir dois idiomas no mesmo caderno",
+      "papelSocial": "Anfitrião e mediador (Le Passeur)",
+      "cidadePrincipal": "strasbourg",
+      "lang": "fr",
+      "nivelSugerido": "B1",
+      "bloqueadoPorNivel": false,
+      "resumo": "Quatro semanas em Estrasburgo com suporte independente no francês e ponte B1 com Freiburg: cartas, música no Ill, nuances na Winstub e o selo das duas margens.",
+      "semanasIds": [
+        "sem-09-ponte-reno",
+        "sem-10-melodia-relogio",
+        "sem-11-winstub-nuances",
+        "sem-12-selo-duas-margens"
+      ]
+    }
+  ],
+  "semanas": [
+    {
+      "id": "sem-01-morgenrunde",
+      "numero": 1,
+      "arcoId": "arco-a1-chegada",
+      "titulo": "A Ronda da Manhã",
+      "subtitulo": "Ler o quadro do Kaufhaus, levar o pedido da Hanna ao Opa Schreiner e conquistar o 1º carimbo sem ajuda",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Recém-chegado fazendo a primeira ronda da praça",
+      "marcoWanderbuch": {
+        "id": "marco-morgenrunde",
+        "titulo": "Erster Markteintrag (Münsterplatz)",
+        "descricao": "Primeiro registro carimbado pela Klara diante do Historisches Kaufhaus após responder sem ajuda.",
+        "itemId": "wanderbuch-eintrag-markt",
+        "flagsEvidencia": ["arco1:virada-demonstrada"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["hanna", "opa", "klara", "hug", "lena"],
+      "cenarios": ["Wandertafel am Kaufhaus", "Münstermarkt", "Werkstatt", "Historisches Kaufhaus"],
+      "fiosIds": ["arco1-morgenrunde", "praca"],
+      "storyletIds": ["arco1-hanna-recado", "arco1-opa-oficina", "arco1-klara-virada", "arco1-ritual-manha"],
+      "challengeIds": ["freiburg-arco1-tafel", "freiburg-arco1-opa", "freiburg-arco1-virada"],
+      "curriculoIds": [
+        "de.can.cumprimentar",
+        "de.can.perguntar-sobre-coisas",
+        "de.can.pedir-informacao-e-ajuda",
+        "de.can.fazer-compras-de-alimentos",
+        "de.can.falar-de-oficina-e-conserto",
+        "de.can.falar-de-aprendizagem-e-duvidas",
+        "de.gram.acusativo-basico"
+      ],
+      "vocabAlvo": ["das Wanderbuch", "die Tafel", "der Apfel", "die Tüte", "das Holz", "die Kiste", "der Stempel"],
+      "blocosProntos": [
+        { "frase": "Eine Kiste aus Holz, bitte.", "pt": "Uma caixa de madeira, por favor." },
+        { "frase": "Kann ich helfen?", "pt": "Posso ajudar?" },
+        { "frase": "Heute ohne Hilfe!", "pt": "Hoje sem ajuda!" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:apfel",
+          "palavra": "der Apfel",
+          "origemNpc": "yilmaz",
+          "retornoNpc": "hanna",
+          "novaIntencao": "justificar por que o saquinho não aguenta a compra da feira"
+        },
+        {
+          "revFlag": "rev:holz",
+          "palavra": "das Holz",
+          "origemNpc": "hanna",
+          "retornoNpc": "opa",
+          "novaIntencao": "especificar o material na oficina de marcenaria"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-hanna-manha",
+          "titulo": "Passada matinal na banca da Hanna",
+          "frequencia": "retorno",
+          "relogio": ["feira"],
+          "npcId": "hanna",
+          "descricao": "Reencontro curto com desconto de amigo e palavras que voltam na banca."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-placa", "skill": "leitura", "onde": "Wandertafel am Kaufhaus (arco1_tafel)" },
+          { "modalidade": "escolha-dialogo", "skill": "leitura", "onde": "Banca da Hanna (arco1_hanna)" },
+          { "modalidade": "cloze", "skill": "gramatica", "onde": "Oficina do Opa Schreiner (arco1_opa)", "exigeProducao": true },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Virada sem glosa com Klara (arco1_virada_ohne)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "escutaAmbientalMp3": ["hug-zjgggl.mp3", "yilmaz-7qsvv6.mp3", "yilmaz-za7y3t.mp3"],
+        "planejadasEscuta": [
+          {
+            "titulo": "Recado falado da Hanna na feira",
+            "npcId": "hanna",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda lote de áudio ElevenLabs para ativar escuta-identificar."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem01-sem-glosa",
+        "titulo": "Primeiro registro sem glosa diante do Kaufhaus",
+        "tipo": "sem-ajuda",
+        "descricao": "Na cena semGlosa da Klara, responder sem apoio o que o Opa constrói para a Hanna.",
+        "semGlosa": true,
+        "nodeId": "arco1_virada_ohne",
+        "flagEvidencia": "arco1:virada-demonstrada",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Frases curtas (≤9 palavras) e compreensão direta de recado.",
+          "apoio": "Glosa sempre visível até escolher entrar na cena semGlosa da Klara.",
+          "desafio": "Escrever 'Eine Kiste aus Holz.' sem ajuda para conquistar o carimbo."
+        },
+        "A2": {
+          "foco": "Ligação de pedido + motivo ('für Äpfel und Honig').",
+          "apoio": "Glosa somente sob toque (tocar conta como apoio).",
+          "desafio": "Conduzir os três encontros sem consulta e formular a resposta completa."
+        },
+        "B1": {
+          "foco": "Registro natural de oficina e recusa de atalhos pagos.",
+          "apoio": "Sem glosa automática desde o quadro do Kaufhaus.",
+          "desafio": "Negociar o pedido completo e formular resposta autônoma em alemão fluido."
+        }
+      }
+    },
+    {
+      "id": "sem-02-brotmass",
+      "numero": 2,
+      "arcoId": "arco-a1-chegada",
+      "titulo": "A Medida de 1317",
+      "subtitulo": "Investigar o boato do pão que encolheu nas marcas medievais da catedral",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Ouvinte curioso que checa fatos na feira",
+      "marcoWanderbuch": {
+        "id": "marco-brotmass",
+        "titulo": "Carimbo do Arquivo (Dr. Lenz)",
+        "descricao": "Conferir a medida antiga no Münster e esclarecer o boato sem ajuda.",
+        "itemId": "wanderbuch-stempel-lenz",
+        "flagsEvidencia": ["lenz:ohne", "lenz:stempel"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["hoffmann", "lenz", "hug", "meier", "yilmaz"],
+      "cenarios": ["Münster", "Bäckerei Hug", "Münstermarkt", "Stadtarchiv"],
+      "fiosIds": ["pao", "forma"],
+      "curriculoIds": [
+        "de.can.pagar-e-pedir-a-conta",
+        "de.can.contar-ate-vinte",
+        "de.can.falar-de-cultura-e-historia",
+        "de.gram.perguntas-w",
+        "de.gram.verbo-posicao-2"
+      ],
+      "vocabAlvo": ["die Brezel", "das Maß", "messen", "der Doktor", "das Archiv", "richtig", "der Bäcker"],
+      "blocosProntos": [
+        { "frase": "Das Maß stimmt!", "pt": "A medida está certa!" },
+        { "frase": "Wie viel kostet eine Brezel?", "pt": "Quanto custa um pretzel?" },
+        { "frase": "Ich möchte mich entschuldigen.", "pt": "Eu quero pedir desculpas." }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:brezel",
+          "palavra": "die Brezel",
+          "origemNpc": "hug",
+          "retornoNpc": "hoffmann",
+          "novaIntencao": "defender o tamanho da fornada da feira diante do boato"
+        },
+        {
+          "revFlag": "rev:doktor",
+          "palavra": "der Doktor",
+          "origemNpc": "lenz",
+          "retornoNpc": "hoffmann",
+          "novaIntencao": "citar quem confirmou a medida no contraforte"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-feira-manha",
+          "titulo": "Volta na feira matinal",
+          "frequencia": "diario",
+          "relogio": ["feira"],
+          "npcId": "yilmaz",
+          "descricao": "Fruta do dia na Yilmaz, previsão do Meier e Brezel pequena no Hoffmann."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Marcas do pão com Dr. Lenz (lenz_oi)" },
+          { "modalidade": "fala-livre", "skill": "fala", "onde": "Pedido e esclarecimento na Bäckerei Hug (hug_oi)", "exigeProducao": true },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Confirmação sem glosa com Dr. Lenz (lenz_ohne)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "escutaAmbientalMp3": ["hug-zjgggl.mp3", "yilmaz-7qsvv6.mp3"],
+        "planejadasEscuta": [
+          {
+            "titulo": "Explicação histórica do Dr. Lenz no contraforte",
+            "npcId": "lenz",
+            "status": "aguardando-gravacao",
+            "motivo": "Sem gravação vocal do Dr. Lenz em public/voz/."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem02-lenz",
+        "titulo": "Nomear a pedra da medida sem ajuda",
+        "tipo": "sem-ajuda",
+        "descricao": "Responder ao Dr. Lenz sem tradução o que a pedra antiga do Münster mostra.",
+        "semGlosa": true,
+        "nodeId": "lenz_ohne",
+        "flagEvidencia": "lenz:ohne",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Perguntas-W simples e números/preços na feira.",
+          "apoio": "Glosa visível nas falas curtas de investigação.",
+          "desafio": "Lembrar 'das Maß' sem glosa com o Dr. Lenz."
+        },
+        "A2": {
+          "foco": "Explicar quem provou o fato e desfazer o mal-entendido.",
+          "apoio": "Glosa sob toque e pistas no diário da praça.",
+          "desafio": "Pedir retratação educada ao Herr Meier sem ajuda."
+        },
+        "B1": {
+          "foco": "Contrastar boato e evidência histórica (beschuldigen vs entschuldigen).",
+          "apoio": "Sem apoio automático; diálogo completo de arquivo.",
+          "desafio": "Mediar a reconciliação entre padaria e banca usando registro adequado."
+        }
+      }
+    },
+    {
+      "id": "sem-03-baechle-spuren",
+      "numero": 3,
+      "arcoId": "arco-a1-chegada",
+      "titulo": "Pistas no Bächle e nos Mosaicos",
+      "subtitulo": "Ler placas da cidade, checar a aposta do crocodilo e orientar quem passa",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Explorador que lê a cidade sem placa traduzida",
+      "marcoWanderbuch": {
+        "id": "marco-krokodil",
+        "titulo": "Registro do Canal e Mosaicos",
+        "descricao": "Decifrar a placa real do canal e orientar na praça sem apoio.",
+        "itemId": "foto-krokodil",
+        "flagsEvidencia": ["yilmaz:ohne", "mosaik:c2"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["jonas", "passant", "lena", "klara", "yilmaz"],
+      "cenarios": ["Fischbrunnen", "Bächle", "Schild am Kanal", "Mosaicos do chão"],
+      "fiosIds": ["kroko", "mosaik", "barco"],
+      "curriculoIds": [
+        "de.can.nomear-lugares-na-cidade",
+        "de.can.perguntar-e-dar-caminho",
+        "de.can.ler-avisos-e-placas-locais",
+        "de.can.nomear-cores",
+        "de.gram.imperativo-sie"
+      ],
+      "vocabAlvo": ["das Boot", "links", "geradeaus", "das Schild", "das Krokodil", "füttern", "der Schlüssel", "die Traube"],
+      "blocosProntos": [
+        { "frase": "Immer geradeaus, dann links!", "pt": "Sempre em frente, depois à esquerda!" },
+        { "frase": "Bitte nicht füttern!", "pt": "Por favor, não alimente!" },
+        { "frase": "Wo ist das rote Boot?", "pt": "Onde está o barco vermelho?" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:traube",
+          "palavra": "die Traube",
+          "origemNpc": "jonas",
+          "retornoNpc": "yilmaz",
+          "novaIntencao": "passar de desenho no mosaico para fruta real na banca"
+        },
+        {
+          "revFlag": "rev:boot",
+          "palavra": "das Boot",
+          "origemNpc": "lena",
+          "retornoNpc": "jonas",
+          "novaIntencao": "recontar a outra versão do acidente no canal"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-passante-caminho",
+          "titulo": "Indicação rápida ao Passante",
+          "frequencia": "diario",
+          "npcId": "passant",
+          "descricao": "Responder a uma pergunta rápida de orientação na rua."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-placa", "skill": "leitura", "onde": "Placa do canal (kroko_schild) e mosaicos" },
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Versão do Jonas e Bächle" },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Pergunta sem ajuda na Frau Yilmaz (yilmaz_ohne)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "escutaAmbientalMp3": ["passant-100m2cr.mp3", "yilmaz-za7y3t.mp3"],
+        "planejadasEscuta": [
+          {
+            "titulo": "Aposta falada do Jonas perto da Fischbrunnen",
+            "npcId": "jonas",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda gravação de voz do Jonas."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem03-yilmaz",
+        "titulo": "Responder sem glosa na banca da praça",
+        "tipo": "sem-ajuda",
+        "descricao": "Recuperar sem ajuda o vocabulário de praça e direção com Frau Yilmaz.",
+        "semGlosa": true,
+        "nodeId": "yilmaz_ohne",
+        "flagEvidencia": "yilmaz:ohne",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Cores, esquerda/em frente e avisos curtos.",
+          "apoio": "Seta de orientação opcional e glosa à vista.",
+          "desafio": "Interpretar a placa 'Bitte nicht füttern!' e responder sem ajuda na feira."
+        },
+        "A2": {
+          "foco": "Rotas com dois marcos urbanos e comparação de versões.",
+          "apoio": "Sem seta; glosa apenas ao tocar.",
+          "desafio": "Identificar os três mosaicos por pista descritiva."
+        },
+        "B1": {
+          "foco": "Instruções detalhadas e relato do mal-entendido da água.",
+          "apoio": "Navegação livre sem glosa nem seta.",
+          "desafio": "Explicar caminhos alternativos e esclarecer a culpa do barco."
+        }
+      }
+    },
+    {
+      "id": "sem-04-stammtisch",
+      "numero": 4,
+      "arcoId": "arco-a1-chegada",
+      "titulo": "Quinta à Noite na Weinstube",
+      "subtitulo": "Entrar na mesa dos habituais, conhecer Herr Vogt e fechar o ciclo A1",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Convidado aceito à mesa dos habituais",
+      "marcoWanderbuch": {
+        "id": "marco-stammtisch",
+        "titulo": "Carimbo do Herr Vogt (Weinstube)",
+        "descricao": "Participar do Stammtisch e responder à pergunta sem glosa da Martina Seidel.",
+        "itemId": "wanderbuch-stempel-vogt",
+        "flagsEvidencia": ["seidel:ohne", "vogt:stempel"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["seidel", "vogt", "meier", "joris"],
+      "cenarios": ["Weinstube am Bächle", "Münstermarkt"],
+      "fiosIds": ["quinta", "stammtisch-semanal"],
+      "curriculoIds": [
+        "de.can.dizer-dias-da-semana",
+        "de.can.entender-e-dizer-horas",
+        "de.can.pedir-comida-e-bebida",
+        "de.can.falar-de-festas-e-tradicoes",
+        "de.gram.tempo-am-um-von-bis"
+      ],
+      "vocabAlvo": ["die Weinstube", "der Stammtisch", "der Saft", "Prost!", "das Rätsel", "der Kamm", "der Schreiner"],
+      "blocosProntos": [
+        { "frase": "Ist hier noch frei?", "pt": "Este lugar ainda está livre?" },
+        { "frase": "Am Donnerstag am Abend.", "pt": "Na quinta-feira à noite." },
+        { "frase": "Einen Saft, bitte! Prost!", "pt": "Um suco, por favor! Saúde!" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:stammtisch",
+          "palavra": "der Stammtisch",
+          "origemNpc": "seidel",
+          "retornoNpc": "meier",
+          "novaIntencao": "convidar o freguês da feira para a noite de quinta"
+        },
+        {
+          "revFlag": "rev:käse",
+          "palavra": "der Käse",
+          "origemNpc": "meier",
+          "retornoNpc": "vogt",
+          "novaIntencao": "receber Bergkäse como presente de amizade"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-stammtisch-qui",
+          "titulo": "Stammtisch toda quinta à noite",
+          "frequencia": "semanal",
+          "relogio": ["dia:qui", "periodo:noite"],
+          "npcId": "seidel",
+          "descricao": "Mesa semanal com rodízio de 4 assuntos — faltar nunca pune, volta na quinta seguinte."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "escolha-dialogo", "skill": "leitura", "onde": "Convite e chegada na Weinstube (seidel_oi)" },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Virada sem ajuda com Martina Seidel (seidel_ohne)", "exigeProducao": true, "contaComoFala": false },
+          { "modalidade": "fala-livre", "skill": "fala", "onde": "Conversa com Herr Vogt e prova de elo", "exigeProducao": true }
+        ],
+        "planejadasEscuta": [
+          {
+            "titulo": "Adivinhas faladas da Martina no Stammtisch",
+            "npcId": "seidel",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda gravação de voz da Martina Seidel."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem04-seidel",
+        "titulo": "Nomear o encontro de quinta sem ajuda",
+        "tipo": "sem-ajuda",
+        "descricao": "Na cena semGlosa da Martina Seidel, produzir 'Der Stammtisch!' sem tradução.",
+        "semGlosa": true,
+        "nodeId": "seidel_ohne",
+        "flagEvidencia": "seidel:ohne",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Dias da semana, horários e pedidos simples de bebida.",
+          "apoio": "Glosa visível na mesa e entrada voluntária em seidel_ohne.",
+          "desafio": "Responder 'Der Stammtisch!' sem apoio."
+        },
+        "A2": {
+          "foco": "Combinar compromissos e reagir a convites e histórias do Opa Vogt.",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Sustentar a troca na Weinstube e levar o queijo certo ao Vogt."
+        },
+        "B1": {
+          "foco": "Humor, adivinhas com duplo sentido e memória de ofício (Walz).",
+          "apoio": "Zero glosa automática.",
+          "desafio": "Decifrar as adivinhas semanais e conversar sobre a Walz com Herr Vogt."
+        }
+      }
+    },
+    {
+      "id": "sem-05-turno-praca",
+      "numero": 5,
+      "arcoId": "arco-a2-oficio",
+      "titulo": "O Turno da Praça",
+      "subtitulo": "Ajudar a Selin no café, guiar o Nico de bicicleta e dominar pedidos com 'ohne' e 'mit'",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A2",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Ajudante de confiança no ritmo diário dos comércios",
+      "marcoWanderbuch": {
+        "id": "marco-turno-cafe",
+        "titulo": "Folha de Turno e Entregas",
+        "descricao": "Completar pedidos no café da Selin sem ajuda e conectar o conserto da bicicleta do Nico.",
+        "flagsEvidencia": ["selin:ohne", "nico:sommer"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["selin", "nico", "lukas", "sommer"],
+      "cenarios": ["Café ao norte do Münster", "Centro da praça", "Werkstatt"],
+      "fiosIds": ["cafe", "bicicleta", "cafe-nico"],
+      "challengeIds": ["freiburg-lukas-comercio"],
+      "curriculoIds": [
+        "de.can.falar-do-dia-de-trabalho",
+        "de.can.falar-de-transporte",
+        "de.can.pedir-favor-e-resolver-mal-entendido",
+        "de.gram.preposicao-ohne-acusativo",
+        "de.gram.dativo-com-mit-e-lugar"
+      ],
+      "vocabAlvo": ["das Café", "der Tee", "der Kuchen", "die Milch", "das Fahrrad", "die Kette", "liefern", "reparieren"],
+      "blocosProntos": [
+        { "frase": "Einen Kaffee ohne Milch, bitte.", "pt": "Um café sem leite, por favor." },
+        { "frase": "Die Kette am Fahrrad ist kaputt.", "pt": "A corrente da bicicleta quebrou." },
+        { "frase": "Frau Sommer kann das reparieren.", "pt": "A Frau Sommer consegue consertar isso." }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:liefern",
+          "palavra": "liefern",
+          "origemNpc": "nico",
+          "retornoNpc": "hoffmann",
+          "novaIntencao": "comentar como a bicicleta do Nico mudou as entregas da feira"
+        },
+        {
+          "revFlag": "rev:fahrrad",
+          "palavra": "das Fahrrad",
+          "origemNpc": "nico",
+          "retornoNpc": "sommer",
+          "novaIntencao": "combinar o conserto da corrente na oficina"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-selin-turno",
+          "titulo": "Turno diário no café da Selin",
+          "frequencia": "diario",
+          "relogio": ["!periodo:noite"],
+          "npcId": "selin",
+          "descricao": "Atender clientes do dia com pedidos combinados e ganhar 4 euros sem punir ausência."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "cloze", "skill": "gramatica", "onde": "Lacunas de negociação com Lukas (lukas_oi)", "exigeProducao": true },
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Pedidos no café e rota do Nico" },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Pedido sem glosa com Selin (selin_ohne)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "escutaAmbientalMp3": ["passant-1c78hmr.mp3"],
+        "planejadasEscuta": [
+          {
+            "titulo": "Pedidos em voz alta dos clientes no café da Selin",
+            "npcId": "selin",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda gravação de voz da Selin e clientes."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem05-selin",
+        "titulo": "Atender um pedido no café sem glosa",
+        "tipo": "sem-ajuda",
+        "descricao": "Na cena semGlosa da Selin, lembrar e produzir o pedido certo sem apoio.",
+        "semGlosa": true,
+        "nodeId": "selin_ohne",
+        "flagEvidencia": "selin:ohne",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Reconhecer bebida e preferência simples ('ohne Milch').",
+          "apoio": "Glosa visível fora da cena semGlosa e opções claras.",
+          "desafio": "Anotar um pedido de café sem ajuda."
+        },
+        "A2": {
+          "foco": "Encadear favor, transporte e encaminhamento até a oficina.",
+          "apoio": "Glosa apenas ao tocar.",
+          "desafio": "Resolver o imprevisto da corrente do Nico e acertar o turno sem glosa."
+        },
+        "B1": {
+          "foco": "Resolver mal-entendidos de serviço e coordenar entregas entre moradores.",
+          "apoio": "Sem apoio automático.",
+          "desafio": "Negociar prazo e peça para a bicicleta de café do Nico."
+        }
+      }
+    },
+    {
+      "id": "sem-06-oficina-corrida",
+      "numero": 6,
+      "arcoId": "arco-a2-oficio",
+      "titulo": "A Madeira e a Corrida",
+      "subtitulo": "Construir seu próprio Schiffle em dias sucessivos na oficina e correr no Bächle",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A2",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Aprendiz de oficina que constrói com as próprias mãos",
+      "marcoWanderbuch": {
+        "id": "marco-sommer",
+        "titulo": "Carimbo da Mestra (Frau Sommer)",
+        "descricao": "Concluir as etapas do próprio barco e demonstrar vocabulário de oficina sem ajuda.",
+        "itemId": "wanderbuch-stempel-sommer",
+        "flagsEvidencia": ["sommer:ohne", "sommer:stempel"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["sommer", "mia", "joris", "vogt"],
+      "cenarios": ["Werkstatt", "Bächle", "Fischbrunnen"],
+      "fiosIds": ["meu-barco", "corrida", "oficina"],
+      "curriculoIds": [
+        "de.can.falar-de-oficina-e-conserto",
+        "de.can.falar-de-hobbys",
+        "de.can.falar-de-esporte-e-competicoes",
+        "de.can.propor-atividades-e-reagir",
+        "de.gram.perfekt-regulares-e-ieren"
+      ],
+      "vocabAlvo": ["die Werkstatt", "der Zimmermann", "sägen", "malen", "bauen", "das Segel", "das Rennen", "gewinnen"],
+      "blocosProntos": [
+        { "frase": "Zuerst messen, dann sägen.", "pt": "Primeiro medir, depois serrar." },
+        { "frase": "Wollen wir ein Rennen machen?", "pt": "Vamos apostar uma corrida?" },
+        { "frase": "Das Boot ist fertig!", "pt": "O barco está pronto!" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:rennen",
+          "palavra": "das Rennen",
+          "origemNpc": "mia",
+          "retornoNpc": "meier",
+          "novaIntencao": "virar assunto de torcida na feira de sábado"
+        },
+        {
+          "revFlag": "rev:gewinnen",
+          "palavra": "gewinnen",
+          "origemNpc": "lena",
+          "retornoNpc": "meier",
+          "novaIntencao": "passar da corrida de barcos para o jogo do SC Freiburg"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-sommer-tarde",
+          "titulo": "Conserto da tarde na oficina",
+          "frequencia": "diario",
+          "relogio": ["periodo:tarde"],
+          "npcId": "sommer",
+          "descricao": "Pequeno trabalho pago à tarde e projeto multi-dia do Schiffle (outroDia)."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Etapas da oficina (sommer_c2..c4)" },
+          { "modalidade": "escolha-dialogo", "skill": "leitura", "onde": "Corrida de sábado com Mia e Lena" },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Verificação sem ajuda na Frau Sommer (sommer_ohne)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "escutaAmbientalMp3": ["passant-19j0422.mp3"],
+        "planejadasEscuta": [
+          {
+            "titulo": "Instruções de oficina da Frau Sommer",
+            "npcId": "sommer",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda gravação vocal da Frau Sommer."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem06-sommer",
+        "titulo": "Dominar o passo da oficina sem glosa",
+        "tipo": "sem-ajuda",
+        "descricao": "Na cena semGlosa da Frau Sommer, nomear a ferramenta/ação sem tradução.",
+        "semGlosa": true,
+        "nodeId": "sommer_ohne",
+        "flagEvidencia": "sommer:ohne",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Verbos concretos de ação (messen, sägen, malen, bauen).",
+          "apoio": "Glosa visível nas instruções de bancada.",
+          "desafio": "Completar o passo da oficina sem ajuda."
+        },
+        "A2": {
+          "foco": "Relatar etapas concluídas no Perfekt (gemessen, gesägt, gemalt).",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Combinar a oficina do Joris, a madeira da Mia e o próprio barco."
+        },
+        "B1": {
+          "foco": "Comparar técnicas e comentar resultados e planos futuros.",
+          "apoio": "Sem tradução automática.",
+          "desafio": "Explicar cada fase do artesanato sem apoio e negociar a corrida."
+        }
+      }
+    },
+    {
+      "id": "sem-07-duzen-stammkunde",
+      "numero": 7,
+      "arcoId": "arco-a2-oficio",
+      "titulo": "Freguês de Casa e o „Du“",
+      "subtitulo": "Completar o cartão da padaria e viver a virada cultural do 'Wollen wir uns duzen?'",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A2",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Vizinho tratado por 'du' pela dona da padaria",
+      "marcoWanderbuch": {
+        "id": "marco-hug-du",
+        "titulo": "Carimbo da Padaria e o Convite do 'Du'",
+        "descricao": "Conquistar a confiança da Bäckerei Hug e passar na cena sem glosa do balcão.",
+        "itemId": "wanderbuch-stempel-hug",
+        "flagsEvidencia": ["hug:du", "hug:ohne"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["hug", "meier", "lenz", "opa"],
+      "cenarios": ["Bäckerei Hug", "Münstermarkt", "Stadtarchiv"],
+      "fiosIds": ["stempelkarte", "dia-e-noite", "prova-elo"],
+      "curriculoIds": [
+        "de.can.tratar-por-du-ou-sie",
+        "de.can.falar-da-rotina-diaria",
+        "de.can.falar-da-familia",
+        "de.gram.oracao-com-weil",
+        "de.gram.oracao-com-wenn"
+      ],
+      "vocabAlvo": ["duzen", "der Nusszopf", "die Laugenstange", "der Beutel", "süß", "die Oma", "die Enkelin"],
+      "blocosProntos": [
+        { "frase": "Wollen wir uns duzen?", "pt": "Vamos nos tratar por 'du'?" },
+        { "frase": "Ich habe meinen eigenen Beutel dabei.", "pt": "Trouxe minha própria sacola." },
+        { "frase": "Kommst du morgen wieder?", "pt": "Você volta amanhã?" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:duzen",
+          "palavra": "duzen",
+          "origemNpc": "hug",
+          "retornoNpc": "meier",
+          "novaIntencao": "celebrar na feira a honra de passar a tratar Frau Hug por 'du'"
+        },
+        {
+          "revFlag": "rev:nusszopf",
+          "palavra": "der Nusszopf",
+          "origemNpc": "hug",
+          "retornoNpc": "yilmaz",
+          "novaIntencao": "virar o lanche de sábado após a feira"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-hug-stempelkarte",
+          "titulo": "Cartão de carimbos da Bäckerei Hug",
+          "frequencia": "diario",
+          "relogio": ["!periodo:noite"],
+          "npcId": "hug",
+          "descricao": "Começa com 2 carimbos presentes (progresso já começado) e avança a cada dia de visita."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "escolha-dialogo", "skill": "leitura", "onde": "Troca de registro Sie→du (hug_du)" },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Balcão sem glosa (hug_ohne)", "exigeProducao": true, "contaComoFala": false },
+          { "modalidade": "fala-livre", "skill": "fala", "onde": "Prova de elo na padaria (hug_prova)", "exigeProducao": true }
+        ],
+        "escutaAmbientalMp3": ["hug-zjgggl.mp3"],
+        "planejadasEscuta": [
+          {
+            "titulo": "Convite falado do 'duzen' na voz da Frau Hug",
+            "npcId": "hug",
+            "status": "aguardando-gravacao",
+            "motivo": "Apenas hug-zjgggl.mp3 existe gravado; demais falas da Hug aguardam gravação."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem07-duzen",
+        "titulo": "Balcão sem glosa e o convite do 'Du'",
+        "tipo": "duzen",
+        "descricao": "Superar a cena sem glosa da padaria e viver a virada cultural do tratamento informal.",
+        "semGlosa": true,
+        "nodeId": "hug_ohne",
+        "flagEvidencia": "hug:du",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Reconhecer a diferença entre 'Sie' e 'du' e pedidos habituais.",
+          "apoio": "Glosa visível nas falas do dia a dia, oculta em hug_ohne.",
+          "desafio": "Responder no balcão sem ajuda para confirmar o elo."
+        },
+        "A2": {
+          "foco": "Justificar hábitos com 'weil' e comentar laços de vizinhança.",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Sustentar a troca de registro e a prova de perguntas sobre a cidade."
+        },
+        "B1": {
+          "foco": "Etiqueta social alemã (quem oferece o 'du') e nuance de cortesia.",
+          "apoio": "Sem tradução automática.",
+          "desafio": "Conduzir a conversa do domingo no Stadtarchiv e a prova de elo ouro."
+        }
+      }
+    },
+    {
+      "id": "sem-08-anfitriao-reno",
+      "numero": 8,
+      "arcoId": "arco-a2-oficio",
+      "titulo": "De Turista a Anfitrião & A Carta do Reno",
+      "subtitulo": "Guiar a recém-chegada Ana, acolher Haruto e pegar o trem para Estrasburgo com a carta do Joris",
+      "cidade": "freiburg",
+      "lang": "de",
+      "nivelSugerido": "A2",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Anfitrião de Freiburg pronto para atravessar a fronteira",
+      "marcoWanderbuch": {
+        "id": "marco-anfitriao",
+        "titulo": "Carta de Recomendação (Joris → Henri)",
+        "descricao": "Inverter o papel guiando a Ana em alemão e receber a carta para Estrasburgo.",
+        "itemId": "brief-joris",
+        "flagsEvidencia": ["temporada:anfitriao", "joris:abschied"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["ana", "joris", "weber", "haruto"],
+      "cenarios": ["Bächle oeste", "Buchhandlung Weber", "Estação de trem"],
+      "fiosIds": ["temporada", "estrada", "kyoto"],
+      "challengeIds": ["freiburg-weber-livro"],
+      "curriculoIds": [
+        "de.can.falar-de-paises-e-linguas",
+        "de.can.falar-de-viagem-e-destinos",
+        "de.can.dar-e-entender-rotas-detalhadas",
+        "de.can.apresentar-um-tema-curto",
+        "de.gram.pronome-man"
+      ],
+      "vocabAlvo": ["der Brief", "der Zug", "das Elsass", "die Buchhandlung", "die Geschichte", "langsamer", "noch einmal"],
+      "blocosProntos": [
+        { "frase": "Wer ins Bächle tritt, heiratet in Freiburg!", "pt": "Quem pisa no Bächle casa em Freiburg!" },
+        { "frase": "Ich nehme den Zug nach Straßburg.", "pt": "Eu pego o trem para Estrasburgo." },
+        { "frase": "Kein Problem, ich spreche langsamer.", "pt": "Sem problema, eu falo mais devagar." }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:brief",
+          "palavra": "der Brief",
+          "origemNpc": "weber",
+          "retornoNpc": "joris",
+          "novaIntencao": "transformar encomenda de livraria em carta pessoal de recomendação"
+        },
+        {
+          "revFlag": "rev:langsamer",
+          "palavra": "langsamer",
+          "origemNpc": "lena",
+          "retornoNpc": "haruto",
+          "novaIntencao": "agora é o outro viajante quem pede que VOCÊ fale mais devagar"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-haruto-ponte",
+          "titulo": "Conversa de oficina com Haruto",
+          "frequencia": "retorno",
+          "npcId": "haruto",
+          "descricao": "Ajudar o carpinteiro de Kyoto a achar Vogt e Sommer, abrindo o horizonte futuro."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Encomenda do Weber para Estrasburgo (weber_oi)" },
+          { "modalidade": "fala-livre", "skill": "fala", "onde": "Inversão de papel explicando a lenda à Ana (ana_c2)", "exigeProducao": true },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Confirmar o destino com Joris e Weber", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "planejadasEscuta": [
+          {
+            "titulo": "Despedida falada do Joris rumo a Estrasburgo",
+            "npcId": "joris",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda gravação de voz do Joris."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem08-anfitriao",
+        "titulo": "Inversão de papel: apresentar Freiburg à Ana",
+        "tipo": "inversao-papel",
+        "descricao": "Deixar de ser turista e contar à Ana em alemão o caminho e a lenda do Bächle.",
+        "semGlosa": false,
+        "nodeId": "ana_c2",
+        "flagEvidencia": "temporada:anfitriao",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Indicar o caminho da padaria e resumir a lenda em uma frase.",
+          "apoio": "Glosa visível e prompts curtos de direção.",
+          "desafio": "Explicar a lenda do Bächle com produção própria para a Ana."
+        },
+        "A2": {
+          "foco": "Contar costumes com 'man' e planejar a ida de trem a Estrasburgo.",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Conduzir a Ana pela praça e recolher a carta do Joris."
+        },
+        "B1": {
+          "foco": "Adaptar a fala para outro aprendiz (Haruto) e negociar a ponte cultural.",
+          "apoio": "Sem apoio automático.",
+          "desafio": "Mediar o contato entre Weber, Joris e o destino em Estrasburgo."
+        }
+      }
+    },
+    {
+      "id": "sem-09-ponte-reno",
+      "numero": 9,
+      "arcoId": "arco-b1-fronteira",
+      "titulo": "A Ponte do Reno",
+      "subtitulo": "Estrear em Estrasburgo com suporte independente no francês e entregar a carta do Joris ao Henri",
+      "cidade": "strasbourg",
+      "lang": "fr",
+      "nivelSugerido": "B1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Mensageiro entre duas margens (recomeçando o francês com bagagem alemã)",
+      "marcoWanderbuch": {
+        "id": "marco-roux-henri",
+        "titulo": "Tampon da Boulangerie Roux",
+        "descricao": "Concluir o primeiro atendimento sem ajuda em Estrasburgo e entregar a carta de Joris.",
+        "itemId": "wanderbuch-tampon-roux",
+        "flagsEvidencia": ["roux:sans-aide", "pista:henri"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["roux", "henri", "camille", "joris"],
+      "cenarios": ["Boulangerie Roux", "Quai des Bouquinistes", "Gare de Strasbourg"],
+      "fiosIds": ["lettre", "fournee", "route-joris"],
+      "storyletIds": ["roux-encontro", "henri-encontro", "camille-encontro"],
+      "challengeIds": ["banca-roux", "strasbourg-henri-livro", "strasbourg-camille-gare"],
+      "curriculoIds": [
+        "fr.can.cumprimentar",
+        "fr.can.pedir-comida",
+        "fr.can.preco",
+        "fr.can.levar-mensagem",
+        "fr.can.classificar-livro",
+        "fr.gram.etre",
+        "fr.gram.venir-de"
+      ],
+      "vocabAlvo": ["le croissant", "le pain", "le four", "la lettre", "le livre", "le tampon", "le cahier"],
+      "blocosProntos": [
+        { "frase": "Bonjour, un croissant, s’il vous plaît.", "pt": "Bom dia, um croissant, por favor." },
+        { "frase": "J’ai une lettre de Joris, de Fribourg.", "pt": "Tenho uma carta do Joris, de Freiburg." },
+        { "frase": "C’est combien ?", "pt": "Quanto custa?" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:lettre",
+          "palavra": "la lettre",
+          "origemNpc": "camille",
+          "retornoNpc": "henri",
+          "novaIntencao": "passar de pista da estação para entrega pessoal na banca de livros"
+        },
+        {
+          "revFlag": "rev:pain",
+          "palavra": "le pain",
+          "origemNpc": "roux",
+          "retornoNpc": "henri",
+          "novaIntencao": "virar pedido de favor de vizinho entre a banca e a padaria"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-henri-dia",
+          "titulo": "Passada na banca do bouquiniste Henri",
+          "frequencia": "diario",
+          "npcId": "henri",
+          "descricao": "Retomada rápida de vocabulário de livros, ofício e cartas da fronteira."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Classificação de livros com Henri (henri_oi)" },
+          { "modalidade": "fala-livre", "skill": "fala", "onde": "Pedido na banca da Madame Roux (roux_oi)", "exigeProducao": true },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Primeira cena sem glosa em francês (roux_sans_aide)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "planejadasEscuta": [
+          {
+            "titulo": "Boas-vindas faladas da Madame Roux e do Henri em francês",
+            "npcId": "roux",
+            "status": "aguardando-gravacao",
+            "motivo": "Ainda não há arquivos .mp3 gravados para strasbourg (0/1993)."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem09-fronteira",
+        "titulo": "Primeira compra em francês sem glosa",
+        "tipo": "fronteira",
+        "descricao": "Atravessar o Reno e responder à Madame Roux em francês sem tradução visível.",
+        "semGlosa": true,
+        "nodeId": "roux_sans_aide",
+        "flagEvidencia": "roux:sans-aide",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Fórmulas de entrada no novo idioma (cumprimentar, pedir, preço) mesmo sendo A2/B1 em alemão.",
+          "apoio": "Glosa visível em francês até entrar em roux_sans_aide.",
+          "desafio": "Pedir na boulangerie sem ajuda."
+        },
+        "A2": {
+          "foco": "Explicar a origem da carta ('de l’autre côté du Rhin') e marcar sábado com Joris.",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Classificar o livro alsaciano e conduzir o recado completo."
+        },
+        "B1": {
+          "foco": "Comparar costumes das duas margens do Reno com naturalidade.",
+          "apoio": "Zero glosa automática.",
+          "desafio": "Mediar a entrega de Freiburg para Henri e conversar com Joris no telhado."
+        }
+      }
+    },
+    {
+      "id": "sem-10-melodia-relogio",
+      "numero": 10,
+      "arcoId": "arco-b1-fronteira",
+      "titulo": "A Melodia do Ill e o Relógio",
+      "subtitulo": "Escolher a estreia musical do Théo, ler a placa do relógio astronômico e opinar sobre arte",
+      "cidade": "strasbourg",
+      "lang": "fr",
+      "nivelSugerido": "B1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Cúmplice artístico e explorador cultural de Estrasburgo",
+      "marcoWanderbuch": {
+        "id": "marco-theo-dedicace",
+        "titulo": "Dedicatória do Quai de l’Ill (Théo)",
+        "descricao": "Pedir um bis em francês sem ajuda e receber a dedicatória musical que lembra sua escolha.",
+        "itemId": "dedicatoria-ill",
+        "flagsEvidencia": ["theo:sans-aide", "theo:bis-concluido"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["theo", "bastien", "colette", "marguerite"],
+      "cenarios": ["Quai de l’Ill", "Cathédrale & Horloge Astronomique", "Ponts Couverts"],
+      "fiosIds": ["dedicace", "horloge", "ponts"],
+      "storyletIds": ["theo-encontro", "theo-retorno"],
+      "challengeIds": ["strasbourg-theo-musica", "strasbourg-theo-bis"],
+      "curriculoIds": [
+        "fr.can.musica",
+        "fr.can.dedicar",
+        "fr.can.anunciar-bis",
+        "fr.can.horas",
+        "fr.can.localizar",
+        "fr.can.cinema-artes"
+      ],
+      "vocabAlvo": ["le pont", "l’horloge", "la cathédrale", "le soleil", "la pluie", "le cadeau", "le mot"],
+      "blocosProntos": [
+        { "frase": "Je préfère la valse, c’est plus calme.", "pt": "Prefiro a valsa, é mais calma." },
+        { "frase": "À quelle heure sonne l’horloge ?", "pt": "A que horas toca o relógio?" },
+        { "frase": "Encore une fois, s’il te plaît !", "pt": "Mais uma vez, por favor!" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:horloge",
+          "palavra": "l’horloge",
+          "origemNpc": "bastien",
+          "retornoNpc": "colette",
+          "novaIntencao": "ligar o relógio da catedral às histórias da feira da Alsácia"
+        },
+        {
+          "revFlag": "rev:mot",
+          "palavra": "le mot",
+          "origemNpc": "roux",
+          "retornoNpc": "theo",
+          "novaIntencao": "transformar recado de papel em dedicatória da música"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-bastien-dia",
+          "titulo": "Passeio pelo bairro com Bastien",
+          "frequencia": "diario",
+          "npcId": "bastien",
+          "descricao": "Localizar marcos da cidade e praticar horários do relógio astronômico."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-placa", "skill": "leitura", "onde": "Placa do relógio (horloge-plaque) e estojo do acordeão" },
+          { "modalidade": "fala-livre", "skill": "fala", "onde": "Estreia e bis do Théo (theo_estreia)", "exigeProducao": true },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Troca sem ajuda com Théo (theo_sans_aide)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "planejadasEscuta": [
+          {
+            "titulo": "Falas cantadas e convite do Théo no Quai de l’Ill",
+            "npcId": "theo",
+            "status": "aguardando-gravacao",
+            "motivo": "Motivos instrumentais não substituem fala vocal gravada em francês."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem10-theo",
+        "titulo": "Pedir a melodia e o bis sem ajuda",
+        "tipo": "sem-ajuda",
+        "descricao": "Na cena semGlosa do Théo, formular preferência musical sem glosa visível.",
+        "semGlosa": true,
+        "nodeId": "theo_sans_aide",
+        "flagEvidencia": "theo:sans-aide",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Escolher estilo, dizer horas e agradecer a música.",
+          "apoio": "Glosa visível fora da cena semGlosa.",
+          "desafio": "Pedir o bis ao Théo sem apoio."
+        },
+        "A2": {
+          "foco": "Justificar preferência artística e descrever bairros.",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Lembrar o estilo anterior e encomendar uma dedicatória personalizada."
+        },
+        "B1": {
+          "foco": "Conversar sobre cinema, pintura e memória cultural com Marguerite.",
+          "apoio": "Sem apoio automático.",
+          "desafio": "Sustentar nuances de gosto e comentar a exposição à beira do Ill."
+        }
+      }
+    },
+    {
+      "id": "sem-11-winstub-nuances",
+      "numero": 11,
+      "arcoId": "arco-b1-fronteira",
+      "titulo": "Mesa, Conselho e Nuance",
+      "subtitulo": "Comparar pratos na Winstub, seguir orientação na farmácia e sustentar opinião",
+      "cidade": "strasbourg",
+      "lang": "fr",
+      "nivelSugerido": "B1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Interlocutor confiante à mesa, na farmácia e no debate cotidiano",
+      "marcoWanderbuch": {
+        "id": "marco-winstub",
+        "titulo": "Gravura da Catedral e Mesa da Winstub",
+        "descricao": "Concluir a conversa sem ajuda com Lucie e mediar preferências na Winstub.",
+        "itemId": "gravure-cathedrale",
+        "flagsEvidencia": ["lucie:sans-aide", "mathis:winstub"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["mathis", "lucie", "odile", "etienne"],
+      "cenarios": ["Winstub", "Pharmacie da Cruz Verde", "Quai de l’Ill"],
+      "fiosIds": ["table-lucie", "gravure"],
+      "storyletIds": ["mathis-winstub", "odile-pharmacie"],
+      "challengeIds": ["strasbourg-mathis-winstub", "strasbourg-odile-pharmacie"],
+      "curriculoIds": [
+        "fr.can.escolher-prato",
+        "fr.can.opiniao",
+        "fr.can.justificar-opiniao",
+        "fr.can.saude",
+        "fr.can.orientacao-medica",
+        "fr.gram.imperativo",
+        "fr.gram.comparacao"
+      ],
+      "vocabAlvo": ["le dîner", "le prix", "le client", "le métier", "la route", "le kougelhopf"],
+      "blocosProntos": [
+        { "frase": "Qu’est-ce que vous conseillez aujourd’hui ?", "pt": "O que você recomenda hoje?" },
+        { "frase": "Il faut boire beaucoup d’eau.", "pt": "É preciso beber bastante água." },
+        { "frase": "Je trouve ça plus intéressant parce que…", "pt": "Acho isso mais interessante porque…" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:dîner",
+          "palavra": "le dîner",
+          "origemNpc": "lucie",
+          "retornoNpc": "mathis",
+          "novaIntencao": "passar de convite simples para recomendação do prato do dia na lousa"
+        },
+        {
+          "revFlag": "rev:prix",
+          "palavra": "le prix",
+          "origemNpc": "roux",
+          "retornoNpc": "henri",
+          "novaIntencao": "negociar valor cultural de uma gravura antiga"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-lucie-mesa",
+          "titulo": "Refeição do dia com Lucie",
+          "frequencia": "diario",
+          "npcId": "lucie",
+          "descricao": "Conversa curta à mesa com palavras que voltam e nuances de gosto."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "escolha-dialogo", "skill": "leitura", "onde": "Menu da Winstub com Mathis (mathis_winstub)" },
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Orientação de saúde na farmácia da Odile (odile_pharmacie)" },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Pedido sem glosa com Lucie (lucie_sans_aide)", "exigeProducao": true, "contaComoFala": false }
+        ],
+        "planejadasEscuta": [
+          {
+            "titulo": "Conselhos falados da farmacêutica Odile",
+            "npcId": "odile",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda gravação vocal de Estrasburgo."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem11-lucie",
+        "titulo": "Conduzir a refeição em francês sem glosa",
+        "tipo": "sem-ajuda",
+        "descricao": "Na cena semGlosa da Lucie, fazer o pedido e responder sem ajuda.",
+        "semGlosa": true,
+        "nodeId": "lucie_sans_aide",
+        "flagEvidencia": "lucie:sans-aide",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Escolher prato na lousa e entender orientação direta.",
+          "apoio": "Glosa visível fora de lucie_sans_aide.",
+          "desafio": "Confirmar a escolha à mesa sem apoio."
+        },
+        "A2": {
+          "foco": "Comparar opções e usar imperativo educado em conselhos.",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Justificar preferência na Winstub e seguir a orientação da Odile."
+        },
+        "B1": {
+          "foco": "Argumentar, discordar com cortesia e conectar histórias de Colmar e Freiburg.",
+          "apoio": "Sem apoio automático.",
+          "desafio": "Sustentar debate completo sobre gastronomia e ofício com Mathis e Étienne."
+        }
+      }
+    },
+    {
+      "id": "sem-12-selo-duas-margens",
+      "numero": 12,
+      "arcoId": "arco-b1-fronteira",
+      "titulo": "O Selo das Duas Margens",
+      "subtitulo": "Fechar o ciclo Freiburg ↔ Estrasburgo com Henri e Joris e abrir a estrada para Kyoto",
+      "cidade": "strasbourg",
+      "lang": "fr",
+      "nivelSugerido": "B1",
+      "bloqueadaPorNivel": false,
+      "papelSocial": "Mediador bilíngue entre Freiburg e Estrasburgo",
+      "marcoWanderbuch": {
+        "id": "marco-duas-margens",
+        "titulo": "Dedicatória do Bouquiniste Henri (Duas Margens)",
+        "descricao": "Superar a conversa sem glosa com Henri, provar autonomia na fronteira e fechar o ano de estrada do Reno.",
+        "itemId": "wanderbuch-dedicace-henri",
+        "flagsEvidencia": ["henri:sans-aide", "henri:c2"],
+        "exigeEvidencia": true
+      },
+      "moradores": ["henri", "joris", "bastien", "roux"],
+      "cenarios": ["Quai des Bouquinistes", "Cathédrale de Strasbourg", "Fronteira do Reno"],
+      "fiosIds": ["metier-henri", "guide-bastien", "fenetres"],
+      "storyletIds": ["henri-retorno", "bastien-frontiere"],
+      "challengeIds": ["strasbourg-bastien-frontiere"],
+      "curriculoIds": [
+        "fr.can.viagem",
+        "fr.can.contar-passado",
+        "fr.can.falar-do-trabalho",
+        "fr.can.transporte",
+        "fr.gram.imparfait"
+      ],
+      "vocabAlvo": ["le bouquiniste", "le métier", "l’outil", "le bois", "la route", "le tampon", "la page"],
+      "blocosProntos": [
+        { "frase": "Je viens de Fribourg, de l’autre côté du Rhin.", "pt": "Venho de Freiburg, do outro lado do Reno." },
+        { "frase": "J’ai appris ce métier pendant mon voyage.", "pt": "Aprendi este ofício durante a minha viagem." },
+        { "frase": "Merci pour la dédicace dans mon cahier !", "pt": "Obrigado pela dedicatória no meu caderno!" }
+      ],
+      "retomadas": [
+        {
+          "revFlag": "rev:métier",
+          "palavra": "le métier",
+          "origemNpc": "joris",
+          "retornoNpc": "henri",
+          "novaIntencao": "ligar o ofício do carpinteiro à história dos impressores de Estrasburgo"
+        },
+        {
+          "revFlag": "rev:tampon",
+          "palavra": "le tampon",
+          "origemNpc": "roux",
+          "retornoNpc": "henri",
+          "novaIntencao": "fechar a página dupla do Wanderbuch com dedicatória"
+        }
+      ],
+      "rituais": [
+        {
+          "id": "ritual-fronteira-bilingue",
+          "titulo": "Reencontro de sábado com Joris diante da catedral",
+          "frequencia": "semanal",
+          "relogio": ["dia:sab"],
+          "npcId": "joris",
+          "descricao": "Atualizar o caderno entre as duas margens e preparar a próxima etapa da estrada."
+        }
+      ],
+      "modalidades": {
+        "ativas": [
+          { "modalidade": "leitura-identificar", "skill": "leitura", "onde": "Ponte de fronteira com Bastien (bastien_frontiere)" },
+          { "modalidade": "escrita-curta", "skill": "escrita", "onde": "Conversa final sem glosa com Henri (henri_sans_aide)", "exigeProducao": true, "contaComoFala": false },
+          { "modalidade": "fala-livre", "skill": "fala", "onde": "Prova de elo na banca do Henri (henri_prova)", "exigeProducao": true }
+        ],
+        "planejadasEscuta": [
+          {
+            "titulo": "Cerimônia falada da dedicatória do Henri",
+            "npcId": "henri",
+            "status": "aguardando-gravacao",
+            "motivo": "Aguarda gravação de voz do Henri."
+          }
+        ]
+      },
+      "virada": {
+        "id": "virada-sem12-mediacao",
+        "titulo": "Mediação final das duas margens sem glosa",
+        "tipo": "mediacao",
+        "descricao": "Conduzir a troca autônoma sem glosa com Henri ligando Freiburg, Joris e Estrasburgo.",
+        "semGlosa": true,
+        "nodeId": "henri_sans_aide",
+        "flagEvidencia": "henri:sans-aide",
+        "exigeProducaoPropria": true
+      },
+      "suportePorNivel": {
+        "A1": {
+          "foco": "Dizer de onde veio, entregar a mensagem e agradecer a dedicatória.",
+          "apoio": "Glosa visível fora da cena semGlosa.",
+          "desafio": "Responder à pergunta final do Henri sem ajuda."
+        },
+        "A2": {
+          "foco": "Relatar no passado o que viveu em Freiburg e em Estrasburgo.",
+          "apoio": "Glosa sob toque.",
+          "desafio": "Conectar Joris, Weber e Henri sem consultar tradução."
+        },
+        "B1": {
+          "foco": "Narrar a trajetória do Wanderbuch com nuances de passado e planos futuros.",
+          "apoio": "Zero glosa automática.",
+          "desafio": "Conquistar a dedicatória final do Henri e preparar a ponte para Kyoto."
+        }
+      }
+    }
+  ]
+}

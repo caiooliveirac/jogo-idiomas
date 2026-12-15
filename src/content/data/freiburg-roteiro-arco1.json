@@ -1,0 +1,979 @@
+{
+  "cityId": "freiburg",
+  "spots": [
+    {
+      "id": "arco1-tafel",
+      "at": { "x": -29.5, "z": 16.2 },
+      "label": "Wandertafel am Kaufhaus",
+      "kind": "placa",
+      "speaker": "schild",
+      "entries": [
+        { "node": "arco1_tafel", "if": "!arco1:virada-ok" }
+      ],
+      "doneFlag": "arco1:aberto"
+    }
+  ],
+  "storylets": [
+    {
+      "id": "arco1-hanna-recado",
+      "npcId": "hanna",
+      "title": "O recado da caixa (Arco 1)",
+      "summary": "Ouvir o pedido da Hanna na feira e levar a medida certa ao Opa Schreiner.",
+      "entryNode": "arco1_hanna",
+      "nodes": ["arco1_hanna"],
+      "priority": 15,
+      "interests": ["comercio-local", "gastronomia-local", "wanderbuch"],
+      "skills": ["leitura", "vocabulario", "escrita"],
+      "conditions": {
+        "ifFlags": ["arco1:aberto"],
+        "notFlags": ["arco1:hanna-ok"]
+      }
+    },
+    {
+      "id": "arco1-opa-oficina",
+      "npcId": "opa",
+      "title": "A caixa de madeira na oficina (Arco 1)",
+      "summary": "Retomar as palavras da feira na oficina do Opa Schreiner com outra intenção.",
+      "entryNode": "arco1_opa",
+      "nodes": ["arco1_opa"],
+      "priority": 15,
+      "interests": ["artesanato", "wanderbuch"],
+      "skills": ["gramatica", "vocabulario", "escrita"],
+      "challengeId": "freiburg-arco1-opa",
+      "conditions": {
+        "ifFlags": ["arco1:hanna-ok"],
+        "notFlags": ["arco1:opa-ok"]
+      }
+    },
+    {
+      "id": "arco1-klara-virada",
+      "npcId": "klara",
+      "title": "Primeiro carimbo sem ajuda (Arco 1)",
+      "summary": "Momento de virada sem glosa diante do Kaufhaus: demonstrar com suas próprias palavras para selar o Wanderbuch.",
+      "entryNode": "arco1_klara_entrada",
+      "nodes": ["arco1_klara_entrada", "arco1_virada_ohne", "arco1_klara_selo"],
+      "priority": 15,
+      "interests": ["historia-praca", "wanderbuch"],
+      "skills": ["escrita", "vocabulario"],
+      "challengeId": "freiburg-arco1-virada",
+      "conditions": {
+        "ifFlags": ["arco1:opa-ok"],
+        "notFlags": ["arco1:virada-ok"]
+      }
+    },
+    {
+      "id": "arco1-ritual-manha",
+      "npcId": "hanna",
+      "title": "Ritual da manhã com a Hanna",
+      "summary": "Reencontro curto com palavras que voltam e desconto de quem já ajudou na praça.",
+      "entryNode": "arco1_ritual_hanna",
+      "nodes": ["arco1_ritual_hanna"],
+      "priority": 6,
+      "interests": ["comercio-local", "wanderbuch"],
+      "skills": ["leitura", "vocabulario", "escrita"],
+      "conditions": {
+        "ifFlags": ["arco1:virada-ok"],
+        "repeatable": true
+      }
+    }
+  ],
+  "clueNotes": {
+    "pista:arco1-kiste": {
+      "title": "A caixa de madeira da Hanna",
+      "detail": "Hanna pediu ao Opa Schreiner uma caixa grande de madeira para levar maçãs e mel à feira.",
+      "npcId": "hanna",
+      "place": "Werkstatt",
+      "kind": "pista"
+    }
+  },
+  "challenges": [
+    {
+      "id": "freiburg-arco1-tafel",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Quadro da Ronda da Manhã",
+      "modalidade": "leitura-placa",
+      "skill": "leitura",
+      "skillsSecundarias": ["vocabulario"],
+      "mecanismo": "Ler o aviso do Wanderbuch diante do Kaufhaus e identificar o primeiro passo na praça.",
+      "contexto": {
+        "quest": "freiburg-arco1-morgenrunde",
+        "no": "arco1_tafel",
+        "cena": "A placa de avisos da praça anuncia a primeira ronda do Wanderbuch.",
+        "fimFlags": ["arco1:aberto"]
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Glosa sempre visível e frases curtas de até 9 palavras na placa.",
+          "complexidade": "Identificar quem pede ajuda na feira (Hanna) sem confundir carimbo com compra.",
+          "assistPadrao": ["glosa"]
+        },
+        "A2": {
+          "suporte": "Glosa sob toque e pista da sequência completa dos três moradores.",
+          "complexidade": "Compreender o trajeto Hanna → Opa → Klara e responder de forma própria.",
+          "assistPadrao": ["nenhuma"]
+        },
+        "B1": {
+          "suporte": "Sem tradução automática; leitura integral de aviso comunitário.",
+          "complexidade": "Interpretar a regra cultural do registro no Wanderbuch e recusar atalho pago.",
+          "assistPadrao": ["nenhuma"]
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Compreender a placa e aceitar a ronda sem erro nem apoio.",
+        "exposicao": "Ler o aviso com glosa visível ou após reformulação."
+      },
+      "assistPermitida": ["nenhuma", "glosa", "escolha-guiada"],
+      "vocabAlvo": ["die Tafel", "das Wanderbuch", "die Kiste", "der Markt"],
+      "oportunidades": { "leitura": 2, "vocabulario": 1 },
+      "interesse": {
+        "id": "interesse:wanderbuch",
+        "titulo": "Ronda do Wanderbuch",
+        "detalhe": "Começar o ano de estrada resolvendo um pedido real entre moradores da Münsterplatz."
+      }
+    },
+    {
+      "id": "freiburg-arco1-opa",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Especificação na oficina do Opa",
+      "modalidade": "cloze",
+      "skill": "gramatica",
+      "skillsSecundarias": ["vocabulario"],
+      "mecanismo": "Retomar vocabulário da feira na oficina de madeira e completar a estrutura com material correto.",
+      "contexto": {
+        "quest": "freiburg-arco1-morgenrunde",
+        "no": "arco1_opa",
+        "npc": "opa",
+        "cena": "Opa Schreiner confere o material da caixa antes de começar a serrar.",
+        "fimFlags": ["arco1:opa-ok"]
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Lacuna direta com glosa e contraste claro entre saquinho e madeira.",
+          "complexidade": "Completar a construção 'aus Holz' com o objeto pedido na feira.",
+          "assistPadrao": ["glosa"]
+        },
+        "A2": {
+          "suporte": "Lacuna contextual sem tradução fixa; glosa sob toque.",
+          "complexidade": "Unir preposição 'aus' + material + finalidade para maçãs e mel.",
+          "assistPadrao": ["nenhuma"]
+        },
+        "B1": {
+          "suporte": "Pergunta aberta de oficina sobre material resistente sem apoio automático.",
+          "complexidade": "Formular a especificação completa justificando a escolha frente à alternativa frágil.",
+          "assistPadrao": ["nenhuma"]
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Produzir a especificação correta 'aus Holz' na primeira tentativa sem ajuda.",
+        "exposicao": "Completar por escolha guiada ou após reformulação bem-humorada do Opa.",
+        "exigeProducao": true
+      },
+      "assistPermitida": ["nenhuma", "glosa", "escolha-guiada"],
+      "vocabAlvo": ["das Holz", "die Kiste", "die Werkstatt", "die Tüte"],
+      "oportunidades": { "gramatica": 2, "vocabulario": 2 }
+    },
+    {
+      "id": "freiburg-arco1-virada",
+      "v": 1,
+      "lang": "de",
+      "titulo": "Virada sem ajuda: primeiro registro no Wanderbuch",
+      "modalidade": "escrita-curta",
+      "skill": "escrita",
+      "skillsSecundarias": ["vocabulario"],
+      "mecanismo": "Produção escrita autônoma em cena sem glosa (semGlosa: true), com carimbo condicionado à evidência real.",
+      "contexto": {
+        "quest": "freiburg-arco1-morgenrunde",
+        "no": "arco1_virada_ohne",
+        "nos": ["arco1_klara_entrada", "arco1_klara_selo"],
+        "npc": "klara",
+        "cena": "Klara convida a responder sem ajuda diante do Kaufhaus para selar o primeiro registro do Wanderbuch.",
+        "fimFlags": ["arco1:virada-demonstrada"]
+      },
+      "porNivel": {
+        "A1": {
+          "suporte": "Cena semGlosa: glosa oculta até no A1, entrada voluntária e opção de lacuna sem travar.",
+          "complexidade": "Produzir sem apoio 'Eine Kiste aus Holz.' a partir do contexto da ronda.",
+          "assistPadrao": ["nenhuma"]
+        },
+        "A2": {
+          "suporte": "Sem tradução à vista; pergunta não menciona objeto nem material.",
+          "complexidade": "Escrever frase autônoma nomeando objeto e material sem copiar opções.",
+          "assistPadrao": ["nenhuma"]
+        },
+        "B1": {
+          "suporte": "Zero glosa e pergunta aberta sobre encomenda e matéria-prima.",
+          "complexidade": "Redigir resposta completa e natural sem apoio para conquistar o carimbo.",
+          "assistPadrao": ["nenhuma"]
+        }
+      },
+      "evidencia": {
+        "demonstrado": "Escrever uma variante válida em producoes na 1ª tentativa sem glosa nem escolha guiada (grava arco1:virada-demonstrada).",
+        "exposicao": "Clicar na lacuna ou pedir apoio fecha o episódio sem travar e não concede o carimbo.",
+        "exigeProducao": true
+      },
+      "assistPermitida": ["nenhuma", "glosa", "escolha-guiada"],
+      "vocabAlvo": ["die Kiste", "das Holz", "der Stempel", "das Wanderbuch"],
+      "oportunidades": { "escrita": 3, "vocabulario": 2 }
+    }
+  ],
+  "dialog": {
+    "A1": {
+      "arco1_tafel": {
+        "curriculo": ["de.can.perguntar-sobre-coisas", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "schild", "de": "Was steht auf der Tafel? Die erste Runde!", "pt": "O que diz o quadro? A primeira ronda!" },
+          { "who": "schild", "de": "Hanna braucht eine Kiste. Frag Hanna am Markt!", "pt": "A Hanna precisa de uma caixa. Pergunte à Hanna na feira!" }
+        ],
+        "choices": [
+          {
+            "de": "Was kostet ein Stempel?",
+            "pt": "Quanto custa um carimbo?",
+            "ok": false,
+            "reply": [
+              { "who": "schild", "de": "Kein Geld! Geh zu Hanna am Markt.", "pt": "Sem dinheiro! Vá até a Hanna na feira." }
+            ]
+          },
+          {
+            "de": "Ich mache mit! Erst zu Hanna.",
+            "pt": "Eu participo! Primeiro na Hanna.",
+            "ok": true,
+            "producoes": ["Ich gehe zu Hanna.", "Ich mache die Runde!", "Erst zu Hanna am Markt."],
+            "set": ["arco1:aberto"],
+            "effect": "fechar",
+            "reply": [
+              { "who": "schild", "de": "Super! Erst Hanna, dann Opa, dann Klara.", "pt": "Ótimo! Primeiro Hanna, depois Opa, depois Klara." }
+            ]
+          }
+        ]
+      },
+      "arco1_hanna": {
+        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "hanna", "de": "Hallo! Du machst die Runde im Wanderbuch!", "pt": "Olá! Você está fazendo a ronda do Wanderbuch!" },
+          { "who": "hanna", "de": "Die Äpfel heute sind frisch und schwer.", "pt": "As maçãs hoje estão frescas e pesadas.", "if": "rev:apfel" },
+          { "who": "hanna", "de": "Eine Tüte ist zu klein für Äpfel.", "pt": "Um saquinho é pequeno demais para maçãs.", "if": "rev:tüte" },
+          { "who": "hanna", "de": "Ich brauche eine Kiste aus Holz. Hilfe?", "pt": "Preciso de uma caixa de madeira. Ajuda?" }
+        ],
+        "choices": [
+          {
+            "de": "Ein Boot aus Holz?",
+            "pt": "Um barco de madeira?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Haha, nein! Kein Boot! Ich brauche eine Kiste!", "pt": "Haha, não! Barco não! Eu preciso de uma caixa!" }
+            ]
+          },
+          {
+            "de": "Wo ist Opa heute?",
+            "pt": "Onde está o Opa hoje?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "hanna", "de": "Opa hat eine Werkstatt hinter dem Münster.", "pt": "O Opa tem uma oficina atrás do Münster." }
+            ]
+          },
+          {
+            "de": "Ja! Kann ich helfen? Ich gehe zu Opa.",
+            "pt": "Sim! Posso ajudar? Eu vou ao Opa.",
+            "ok": true,
+            "producoes": ["Ich helfe dir gern.", "Ich sage Opa: eine Kiste aus Holz.", "Ich gehe zu Opa in die Werkstatt."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:hanna-ok"],
+              "clues": ["arco1-kiste"],
+              "completeStorylet": "arco1-hanna-recado",
+              "affinityDelta": 1,
+              "rememberTag": "arco1-mensageiro",
+              "log": "Levou o recado da Hanna sobre a caixa de madeira."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Danke! Sag Opa: groß und aus Holz!", "pt": "Obrigada! Diga ao Opa: grande e de madeira!" }
+            ]
+          }
+        ]
+      },
+      "arco1_opa": {
+        "curriculo": ["de.can.falar-de-oficina-e-conserto", "de.gram.artigo-indefinido-e-negacao", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "opa", "de": "Guten Tag! Kommst du von Hanna am Markt?", "pt": "Boa tarde! Você vem da Hanna na feira?" },
+          { "who": "opa", "de": "Hier liegt gutes Holz in der Werkstatt.", "pt": "Aqui tem boa madeira na oficina.", "if": "rev:holz" },
+          { "who": "opa", "de": "Hanna braucht eine Kiste aus …?", "pt": "A Hanna precisa de uma caixa de …?" }
+        ],
+        "choices": [
+          {
+            "de": "Eine Tüte, bitte!",
+            "pt": "Um saquinho, por favor!",
+            "ok": false,
+            "reply": [
+              { "who": "opa", "de": "Eine Tüte? Nein! Äpfel sind schwer. Aus Holz!", "pt": "Um saquinho? Não! Maçãs são pesadas. De madeira!" }
+            ]
+          },
+          {
+            "de": "Eine Kiste aus Holz!",
+            "pt": "Uma caixa de madeira!",
+            "ok": true,
+            "producoes": ["Aus Holz, bitte.", "Hanna braucht eine Kiste aus Holz.", "Eine große Kiste aus Holz."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:opa-ok"],
+              "resolveClues": ["pista:arco1-kiste"],
+              "completeStorylet": "arco1-opa-oficina",
+              "affinityDelta": 1,
+              "rememberTag": "arco1-aprendiz",
+              "log": "Confirmou a medida da caixa de madeira com o Opa Schreiner."
+            },
+            "reply": [
+              { "who": "opa", "de": "Richtig, aus Holz! Keine Sorge, geh zu Klara.", "pt": "Certo, de madeira! Não se preocupe, vá até a Klara." }
+            ]
+          }
+        ]
+      },
+      "arco1_klara_entrada": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-aprendizagem-e-duvidas", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "klara", "de": "Hallo! Opa hat geschrieben. Deine Runde ist fertig!", "pt": "Olá! O Opa escreveu. Sua ronda está pronta!" },
+          { "who": "klara", "de": "Für einen Stempel: versuchst du es heute ohne Hilfe?", "pt": "Para um carimbo: você tenta hoje sem ajuda?" }
+        ],
+        "choices": [
+          {
+            "de": "Ja! Heute ohne Hilfe!",
+            "pt": "Sim! Hoje sem ajuda!",
+            "ok": true,
+            "producoes": ["Ohne Hilfe, bitte.", "Heute ohne Hilfe, bitte."],
+            "next": "arco1_virada_ohne"
+          },
+          {
+            "de": "Später, danke.",
+            "pt": "Mais tarde, obrigado.",
+            "ok": true,
+            "producoes": ["Vielleicht später."],
+            "effect": "fechar",
+            "reply": [
+              { "who": "klara", "de": "Kein Problem! Ich bin hier am Kaufhaus.", "pt": "Sem problema! Estou aqui no Kaufhaus." }
+            ]
+          }
+        ]
+      },
+      "arco1_virada_ohne": {
+        "curriculo": ["de.can.falar-de-aprendizagem-e-duvidas", "de.can.falar-de-oficina-e-conserto"],
+        "semGlosa": true,
+        "lines": [
+          { "who": "klara", "de": "Gut, heute ohne Hilfe!", "pt": "Muito bem, hoje sem ajuda!" },
+          { "who": "klara", "de": "Was baut Opa für Hanna? Sag es selbst!", "pt": "O que o Opa constrói para a Hanna? Diga você mesmo!" }
+        ],
+        "choices": [
+          {
+            "de": "Ein Boot!",
+            "pt": "Um barco!",
+            "ok": false,
+            "reply": [
+              { "who": "klara", "de": "Ein Boot? Nein! Etwas für Äpfel vom Markt!", "pt": "Um barco? Não! Algo para maçãs da feira!" }
+            ]
+          },
+          {
+            "de": "Eine … aus …!",
+            "pt": "Uma … de …!",
+            "ok": true,
+            "producoes": ["Eine Kiste aus Holz!", "Eine Kiste aus Holz.", "Kiste aus Holz.", "Eine große Kiste aus Holz.", "Aus Holz."],
+            "set": ["arco1:virada-demonstrada"],
+            "setIfDemonstrated": ["arco1:virada-demonstrada"],
+            "next": "arco1_klara_selo"
+          },
+          {
+            "de": "Ich weiß es nicht mehr.",
+            "pt": "Não lembro mais.",
+            "ok": true,
+            "next": "arco1_klara_selo",
+            "reply": [
+              { "who": "klara", "de": "Kein Problem! Ich zeige es dir kurz.", "pt": "Sem problema! Eu te mostro rapidinho." }
+            ]
+          }
+        ]
+      },
+      "arco1_klara_selo": {
+        "curriculo": ["de.can.falar-de-oficina-e-conserto", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "klara", "de": "Richtig! Eine Kiste aus Holz, ganz ohne Hilfe!", "pt": "Certo! Uma caixa de madeira, totalmente sem ajuda!", "if": "arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Hier ist ein Stempel für dein Wanderbuch!", "pt": "Aqui está um carimbo para o seu Wanderbuch!", "if": "arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Die Antwort ist: eine Kiste aus Holz!", "pt": "A resposta é: uma caixa de madeira!", "if": "!arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Gut gemacht! Für einen Stempel: versuch es frei.", "pt": "Muito bem! Para um carimbo: tente sem apoio.", "if": "!arco1:virada-demonstrada" }
+        ],
+        "choices": [
+          {
+            "de": "Danke für den Stempel!",
+            "pt": "Obrigado pelo carimbo!",
+            "ok": true,
+            "if": "arco1:virada-demonstrada",
+            "producoes": ["Vielen Dank für den Stempel!", "Danke, ich freue mich!"],
+            "effect": "fim",
+            "reward": { "item": "wanderbuch-eintrag-markt", "xp": 20 },
+            "rewardOnce": "arco1:stempel-dado",
+            "consequences": {
+              "setFlags": ["arco1:virada-ok"],
+              "completeStorylet": "arco1-klara-virada",
+              "affinityDelta": 2,
+              "rememberTag": "arco1-sem-ajuda",
+              "log": "Conquistou o primeiro registro do Wanderbuch sem ajuda."
+            },
+            "reply": [
+              { "who": "klara", "de": "Bis bald! Hanna freut sich am Markt.", "pt": "Até breve! A Hanna vai ficar feliz na feira." }
+            ]
+          },
+          {
+            "de": "Okay, ich komme bald wieder!",
+            "pt": "Certo, eu volto em breve!",
+            "ok": true,
+            "if": "!arco1:virada-demonstrada",
+            "producoes": ["Bis bald, ich übe noch.", "Danke, bis später!"],
+            "set": ["arco1:exposicao"],
+            "effect": "fim",
+            "reply": [
+              { "who": "klara", "de": "Sehr gut! Bis bald am Kaufhaus!", "pt": "Muito bom! Até logo no Kaufhaus!" }
+            ]
+          }
+        ]
+      },
+      "arco1_ritual_hanna": {
+        "curriculo": ["de.can.cumprimentar", "de.can.fazer-compras-de-alimentos", "de.can.falar-de-viagem-e-destinos"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Die Kiste aus Holz ist super!", "pt": "Bom dia! A caixa de madeira é ótima!" },
+          { "who": "hanna", "de": "Dein neuer Stempel im Wanderbuch ist schön!", "pt": "Seu carimbo novo no Wanderbuch é bonito!", "if": "rev:stempel" },
+          { "who": "hanna", "de": "Das Holz von Opa hält viele Äpfel!", "pt": "A madeira do Opa aguenta muitas maçãs!", "if": "rev:holz" },
+          { "who": "hanna", "de": "Für dich kosten zwei Äpfel heute weniger!", "pt": "Para você duas maçãs hoje custam menos!" }
+        ],
+        "choices": [
+          {
+            "de": "Ein Buch, bitte!",
+            "pt": "Um livro, por favor!",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Ein Buch hat Weber! Hier gibt es Äpfel.", "pt": "Quem tem livro é o Weber! Aqui tem maçãs." }
+            ]
+          },
+          {
+            "de": "Zwei Äpfel, bitte! Und was macht Weber?",
+            "pt": "Duas maçãs, por favor! E o que faz o Weber?",
+            "ok": true,
+            "producoes": ["Zwei Äpfel, bitte.", "Ich möchte zwei Äpfel."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:ritual-feito"],
+              "priceDelta": -10,
+              "affinityDelta": 1,
+              "rememberTag": "arco1-ritual"
+            },
+            "reply": [
+              { "who": "hanna", "de": "Weber kennt die ganze Stadt und Straßburg!", "pt": "O Weber conhece a cidade toda e Estrasburgo!" }
+            ]
+          }
+        ]
+      }
+    },
+    "A2": {
+      "arco1_tafel": {
+        "curriculo": ["de.can.perguntar-sobre-coisas", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "schild", "de": "Was steht auf der Tafel? Die erste Runde für dein Wanderbuch!", "pt": "O que diz o quadro? A primeira ronda para o seu Wanderbuch!" },
+          { "who": "schild", "de": "Hanna am Markt braucht eine Kiste. Hol den Wunsch, dann zu Opa und Klara.", "pt": "A Hanna na feira precisa de uma caixa. Pegue o pedido, depois Opa e Klara." }
+        ],
+        "choices": [
+          {
+            "de": "Muss ich für den Stempel Geld bezahlen?",
+            "pt": "Preciso pagar dinheiro pelo carimbo?",
+            "ok": false,
+            "reply": [
+              { "who": "schild", "de": "Kein Geld! Sprich zuerst mit Hanna am Markt, dann mit Opa.", "pt": "Sem dinheiro! Fale primeiro com a Hanna na feira, depois com o Opa." }
+            ]
+          },
+          {
+            "de": "Klar, ich mache die Runde und gehe zu Hanna!",
+            "pt": "Claro, eu faço a ronda e vou até a Hanna!",
+            "ok": true,
+            "producoes": ["Ich gehe jetzt zu Hanna am Markt.", "Gern, ich mache die erste Runde!"],
+            "set": ["arco1:aberto"],
+            "effect": "fechar",
+            "reply": [
+              { "who": "schild", "de": "Gut! Nach Hanna und Opa wartet Klara am Kaufhaus auf dich.", "pt": "Ótimo! Depois da Hanna e do Opa, a Klara espera você no Kaufhaus." }
+            ]
+          }
+        ]
+      },
+      "arco1_hanna": {
+        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Du hast die Tafel am Kaufhaus gelesen, super!", "pt": "Bom dia! Você leu o quadro no Kaufhaus, ótimo!" },
+          { "who": "hanna", "de": "Heute habe ich besonders schwere Äpfel und frischen Honig da.", "pt": "Hoje tenho maçãs bem pesadas e mel fresco aqui.", "if": "rev:apfel" },
+          { "who": "hanna", "de": "Eine normale Tüte geht bei so vielen Äpfeln sofort kaputt.", "pt": "Um saquinho comum rasga na hora com tantas maçãs.", "if": "rev:tüte" },
+          { "who": "hanna", "de": "Opa baut eine Kiste aus Holz für mich. Kannst du ihm sagen?", "pt": "O Opa faz uma caixa de madeira para mim. Você pode avisá-lo?" }
+        ],
+        "choices": [
+          {
+            "de": "Soll Opa ein kleines Boot für das Bächle bauen?",
+            "pt": "O Opa deve fazer um barquinho para o Bächle?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Haha, ein Boot braucht Lena! Ich brauche eine große Kiste aus Holz.", "pt": "Haha, quem precisa de barco é a Lena! Eu preciso de uma caixa grande de madeira." }
+            ]
+          },
+          {
+            "de": "Wo genau finde ich Opa heute?",
+            "pt": "Onde exatamente encontro o Opa hoje?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "hanna", "de": "Opa hat eine Werkstatt gleich hinter dem Münster, neben viel Holz.", "pt": "O Opa tem uma oficina logo atrás do Münster, junto a muita madeira." }
+            ]
+          },
+          {
+            "de": "Gern, kann ich helfen? Ich bestelle die Kiste bei Opa.",
+            "pt": "Com prazer, posso ajudar? Eu peço a caixa ao Opa.",
+            "ok": true,
+            "producoes": ["Klar, ich sage Opa: eine Kiste aus Holz.", "Ich helfe gern und gehe in die Werkstatt."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:hanna-ok"],
+              "clues": ["arco1-kiste"],
+              "completeStorylet": "arco1-hanna-recado",
+              "affinityDelta": 1,
+              "rememberTag": "arco1-mensageiro",
+              "log": "Levou o recado da Hanna sobre a caixa de madeira."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Vielen Dank! Sag ihm bitte: groß genug für Äpfel und Honig!", "pt": "Muito obrigada! Diga a ele: grande o bastante para maçãs e mel!" }
+            ]
+          }
+        ]
+      },
+      "arco1_opa": {
+        "curriculo": ["de.can.falar-de-oficina-e-conserto", "de.gram.artigo-indefinido-e-negacao", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "opa", "de": "Guten Tag! Du bringst sicher den Wunsch von Hanna vom Markt.", "pt": "Boa tarde! Você certamente traz o pedido da Hanna da feira." },
+          { "who": "opa", "de": "Ich habe heute frisches Holz und mein Werkzeug schon auf dem Tisch.", "pt": "Hoje já deixei madeira fresca e minhas ferramentas na mesa.", "if": "rev:holz" },
+          { "who": "opa", "de": "Hilf mir kurz: Hanna braucht eine große Kiste aus …?", "pt": "Me ajude rapidinho: a Hanna precisa de uma caixa grande de …?" }
+        ],
+        "choices": [
+          {
+            "de": "Aus Papier, wie eine Tüte?",
+            "pt": "De papel, como um saquinho?",
+            "ok": false,
+            "reply": [
+              { "who": "opa", "de": "Haha, nein! Eine Tüte geht bei schweren Äpfeln kaputt. Wir nehmen Holz!", "pt": "Haha, não! Um saquinho rasga com maçãs pesadas. Nós usamos madeira!" }
+            ]
+          },
+          {
+            "de": "Eine große Kiste aus Holz, für ihre Äpfel!",
+            "pt": "Uma caixa grande de madeira, para as maçãs dela!",
+            "ok": true,
+            "producoes": ["Aus Holz, für Äpfel und Honig.", "Hanna braucht eine Kiste aus Holz."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:opa-ok"],
+              "resolveClues": ["pista:arco1-kiste"],
+              "completeStorylet": "arco1-opa-oficina",
+              "affinityDelta": 1,
+              "rememberTag": "arco1-aprendiz",
+              "log": "Confirmou a medida da caixa de madeira com o Opa Schreiner."
+            },
+            "reply": [
+              { "who": "opa", "de": "Genau, aus Holz! Keine Sorge, ich mache sie fertig. Geh jetzt zu Klara!", "pt": "Exato, de madeira! Não se preocupe, eu deixo pronta. Vá até a Klara agora!" }
+            ]
+          }
+        ]
+      },
+      "arco1_klara_entrada": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-aprendizagem-e-duvidas", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "klara", "de": "Guten Tag! Opa hat mir von der Runde erzählt. Bereit für dein Wanderbuch?", "pt": "Boa tarde! O Opa me contou da ronda. Pronto para o seu Wanderbuch?" },
+          { "who": "klara", "de": "Für deinen ersten Stempel frage ich einmal ganz ohne Hilfe. Wollen wir?", "pt": "Para o seu primeiro carimbo vou perguntar uma vez sem ajuda. Vamos?" }
+        ],
+        "choices": [
+          {
+            "de": "Ja, heute ohne Hilfe!",
+            "pt": "Sim, hoje sem ajuda!",
+            "ok": true,
+            "producoes": ["Gern, heute ohne Hilfe!", "Ohne Hilfe, bitte."],
+            "next": "arco1_virada_ohne"
+          },
+          {
+            "de": "Lieber ein andermal, danke.",
+            "pt": "Prefiro outra hora, obrigado.",
+            "ok": true,
+            "producoes": ["Später gern, danke."],
+            "effect": "fechar",
+            "reply": [
+              { "who": "klara", "de": "Kein Problem! Komm einfach wieder ans Kaufhaus, wenn du bereit bist.", "pt": "Sem problema! Volte ao Kaufhaus quando estiver pronto." }
+            ]
+          }
+        ]
+      },
+      "arco1_virada_ohne": {
+        "curriculo": ["de.can.falar-de-aprendizagem-e-duvidas", "de.can.falar-de-oficina-e-conserto"],
+        "semGlosa": true,
+        "lines": [
+          { "who": "klara", "de": "Sehr gut, heute ohne Hilfe!", "pt": "Muito bem, hoje sem ajuda!" },
+          { "who": "klara", "de": "Was baut Opa in seiner Werkstatt für Hanna? Sag es selbst!", "pt": "O que o Opa constrói na oficina dele para a Hanna? Diga você mesmo!" }
+        ],
+        "choices": [
+          {
+            "de": "Ein rotes Boot für den Fluss!",
+            "pt": "Um barco vermelho para o rio!",
+            "ok": false,
+            "reply": [
+              { "who": "klara", "de": "Haha, ein Boot passt nicht zu Äpfeln! Denk an die Werkstatt von Opa.", "pt": "Haha, um barco não combina com maçãs! Pense na oficina do Opa." }
+            ]
+          },
+          {
+            "de": "Eine … aus …!",
+            "pt": "Uma … de …!",
+            "ok": true,
+            "producoes": ["Eine Kiste aus Holz!", "Eine Kiste aus Holz.", "Kiste aus Holz.", "Eine große Kiste aus Holz.", "Sie braucht eine Kiste aus Holz."],
+            "set": ["arco1:virada-demonstrada"],
+            "setIfDemonstrated": ["arco1:virada-demonstrada"],
+            "next": "arco1_klara_selo"
+          },
+          {
+            "de": "Ich weiß es nicht mehr.",
+            "pt": "Não lembro mais.",
+            "ok": true,
+            "next": "arco1_klara_selo",
+            "reply": [
+              { "who": "klara", "de": "Kein Problem! Beim nächsten Mal klappt es bestimmt.", "pt": "Sem problema! Da próxima vez vai dar certo." }
+            ]
+          }
+        ]
+      },
+      "arco1_klara_selo": {
+        "curriculo": ["de.can.falar-de-oficina-e-conserto", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "klara", "de": "Ganz richtig! Eine Kiste aus Holz — und ganz allein gesagt!", "pt": "Totalmente certo! Uma caixa de madeira — e dito sozinho!", "if": "arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Du bekommst jetzt einen Stempel für dein Wanderbuch!", "pt": "Você ganha agora um carimbo para o seu Wanderbuch!", "if": "arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Die Antwort war: eine Kiste aus Holz! Mit Hilfe ist es Übung.", "pt": "A resposta era: uma caixa de madeira! Com ajuda conta como treino.", "if": "!arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Komm gern wieder und schreib es selbst für einen Stempel!", "pt": "Volte quando quiser e escreva sozinho para ganhar um carimbo!", "if": "!arco1:virada-demonstrada" }
+        ],
+        "choices": [
+          {
+            "de": "Vielen Dank für den Stempel im Wanderbuch!",
+            "pt": "Muito obrigado pelo carimbo no Wanderbuch!",
+            "ok": true,
+            "if": "arco1:virada-demonstrada",
+            "producoes": ["Danke für den ersten Stempel!", "Super, vielen Dank, Klara!"],
+            "effect": "fim",
+            "reward": { "item": "wanderbuch-eintrag-markt", "xp": 20 },
+            "rewardOnce": "arco1:stempel-dado",
+            "consequences": {
+              "setFlags": ["arco1:virada-ok"],
+              "completeStorylet": "arco1-klara-virada",
+              "affinityDelta": 2,
+              "rememberTag": "arco1-sem-ajuda",
+              "log": "Conquistou o primeiro registro do Wanderbuch sem ajuda."
+            },
+            "reply": [
+              { "who": "klara", "de": "Gern! Geh bald wieder bei Hanna am Markt vorbei.", "pt": "De nada! Passe logo de novo na Hanna na feira." }
+            ]
+          },
+          {
+            "de": "Verstanden! Ich versuche es später noch einmal ohne Hilfe.",
+            "pt": "Entendido! Eu tento de novo mais tarde sem ajuda.",
+            "ok": true,
+            "if": "!arco1:virada-demonstrada",
+            "producoes": ["Ich probiere es bald allein.", "Danke, bis bald!"],
+            "set": ["arco1:exposicao"],
+            "effect": "fim",
+            "reply": [
+              { "who": "klara", "de": "Das schaffst du beim nächsten Mal bestimmt! Bis bald.", "pt": "Da próxima vez você consegue com certeza! Até logo." }
+            ]
+          }
+        ]
+      },
+      "arco1_ritual_hanna": {
+        "curriculo": ["de.can.cumprimentar", "de.can.fazer-compras-de-alimentos", "de.can.falar-de-viagem-e-destinos"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Opa hat die Kiste gebracht, sie ist richtig stark!", "pt": "Bom dia! O Opa trouxe a caixa, ela é bem resistente!" },
+          { "who": "hanna", "de": "Herzlichen Glückwunsch zu deinem ersten Stempel im Wanderbuch!", "pt": "Parabéns pelo seu primeiro carimbo no Wanderbuch!", "if": "rev:stempel" },
+          { "who": "hanna", "de": "Das frische Holz sieht heute gut auf dem ganzen Markt aus.", "pt": "A madeira fresca hoje fica bonita pela feira inteira.", "if": "rev:holz" },
+          { "who": "hanna", "de": "Als Dank mache ich für dich einen guten Preis. Zwei Äpfel?", "pt": "Como agradecimento faço um bom preço para você. Duas maçãs?" }
+        ],
+        "choices": [
+          {
+            "de": "Hast du auch ein Buch über das Elsass?",
+            "pt": "Você também tem um livro sobre a Alsácia?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Bücher über das Elsass hat Herr Weber in der Buchhandlung! Hier gibt es Äpfel.", "pt": "Livros sobre a Alsácia tem o Herr Weber na livraria! Aqui há maçãs." }
+            ]
+          },
+          {
+            "de": "Gern, zwei Äpfel, bitte! Hast du etwas Neues vom Platz?",
+            "pt": "Com prazer, duas maçãs, por favor! Tem novidades da praça?",
+            "ok": true,
+            "producoes": ["Zwei Äpfel, bitte.", "Gern, ich nehme zwei Äpfel."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:ritual-feito"],
+              "priceDelta": -10,
+              "affinityDelta": 1,
+              "rememberTag": "arco1-ritual"
+            },
+            "reply": [
+              { "who": "hanna", "de": "Herr Weber sucht jemanden für die ganze Stadt und eine Reise nach Straßburg.", "pt": "O Herr Weber procura alguém para a cidade toda e uma viagem a Estrasburgo." }
+            ]
+          }
+        ]
+      }
+    },
+    "B1": {
+      "arco1_tafel": {
+        "curriculo": ["de.can.perguntar-sobre-coisas", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "schild", "de": "Was steht auf der alten Tafel am Kaufhaus? Die erste Runde für dein Wanderbuch beginnt hier.", "pt": "O que diz o quadro antigo no Kaufhaus? A primeira ronda para o seu Wanderbuch começa aqui." },
+          { "who": "schild", "de": "Hanna braucht eine Kiste für den Markt. Bring ihren Wunsch zu Opa in die Werkstatt und sprich mit Klara.", "pt": "A Hanna precisa de uma caixa para a feira. Leve o pedido ao Opa na oficina e fale com a Klara." }
+        ],
+        "choices": [
+          {
+            "de": "Kann ich den Stempel einfach direkt hier kaufen?",
+            "pt": "Posso simplesmente comprar o carimbo aqui direto?",
+            "ok": false,
+            "reply": [
+              { "who": "schild", "de": "Einen Stempel kauft man nicht. Geh erst zu Hanna auf den Markt und hilf bei der Kiste.", "pt": "Não se compra um carimbo. Vá primeiro à Hanna na feira e ajude com a caixa." }
+            ]
+          },
+          {
+            "de": "Abgemacht! Ich lese die Tafel und gehe sofort zu Hanna.",
+            "pt": "Combinado! Eu leio o quadro e vou imediatamente à Hanna.",
+            "ok": true,
+            "producoes": ["Ich mache die Runde und frage zuerst Hanna.", "Gern, ich gehe gleich zu Hanna auf den Markt."],
+            "set": ["arco1:aberto"],
+            "effect": "fechar",
+            "reply": [
+              { "who": "schild", "de": "Viel Erfolg! Wer auf dem Platz hilft, bekommt seinen ersten Stempel im Wanderbuch.", "pt": "Muito sucesso! Quem ajuda na praça ganha o primeiro carimbo no Wanderbuch." }
+            ]
+          }
+        ]
+      },
+      "arco1_hanna": {
+        "curriculo": ["de.can.cumprimentar", "de.can.pedir-informacao-e-ajuda", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Schön, dass du die erste Runde von der Tafel machst.", "pt": "Bom dia! Que bom que você está fazendo a primeira ronda do quadro." },
+          { "who": "hanna", "de": "Meine Äpfel und der Honig vom Hof werden jede Woche schwerer, da reicht nichts Kleines.", "pt": "Minhas maçãs e o mel da fazenda ficam mais pesados toda semana, nada pequeno dá conta.", "if": "rev:apfel" },
+          { "who": "hanna", "de": "Mit einer einfachen Tüte komme ich am vollen Markttag leider nicht mehr weit.", "pt": "Com um saquinho simples infelizmente não vou longe num dia de feira cheia.", "if": "rev:tüte" },
+          { "who": "hanna", "de": "Sagst du Opa in seiner Werkstatt bitte, dass ich eine große Kiste aus Holz für den Markt brauche?", "pt": "Você diz ao Opa na oficina dele, por favor, que preciso de uma caixa grande de madeira para a feira?" }
+        ],
+        "choices": [
+          {
+            "de": "Soll er dir lieber ein rotes Boot für die Kinder sägen?",
+            "pt": "Ele deve serrar para você um barco vermelho para as crianças?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Haha, das wäre etwas für Lena! Nein, ich brauche wirklich eine große Kiste aus Holz.", "pt": "Haha, isso seria para a Lena! Não, eu preciso mesmo de uma caixa grande de madeira." }
+            ]
+          },
+          {
+            "de": "Woran erkenne ich seine Werkstatt hinter dem Münster?",
+            "pt": "Como reconheço a oficina dele atrás do Münster?",
+            "ok": true,
+            "info": true,
+            "reply": [
+              { "who": "hanna", "de": "Du hörst dort oft das Werkzeug und siehst das frische Holz vor der Tür.", "pt": "Você ouve lá muitas vezes as ferramentas e vê a madeira fresca diante da porta." }
+            ]
+          },
+          {
+            "de": "Natürlich, kann ich helfen? Ich sage Opa deinen Wunsch.",
+            "pt": "Claro, posso ajudar? Eu passo o seu pedido ao Opa.",
+            "ok": true,
+            "producoes": ["Ich gehe gleich zur Werkstatt und bestelle die Kiste aus Holz.", "Kein Problem, ich sage Opa sofort, was du brauchst."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:hanna-ok"],
+              "clues": ["arco1-kiste"],
+              "completeStorylet": "arco1-hanna-recado",
+              "affinityDelta": 1,
+              "rememberTag": "arco1-mensageiro",
+              "log": "Levou o recado da Hanna sobre a caixa de madeira."
+            },
+            "reply": [
+              { "who": "hanna", "de": "Wunderbar, danke! Danach kannst du gleich zu Klara am Kaufhaus gehen.", "pt": "Maravilha, obrigada! Depois você já pode ir até a Klara no Kaufhaus." }
+            ]
+          }
+        ]
+      },
+      "arco1_opa": {
+        "curriculo": ["de.can.falar-de-oficina-e-conserto", "de.gram.artigo-indefinido-e-negacao", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "opa", "de": "Guten Tag! Du kommst von Hanna auf dem Markt, oder? Mein Werkzeug liegt schon auf dem Tisch.", "pt": "Boa tarde! Você vem da Hanna na feira, não é? Minhas ferramentas já estão na mesa." },
+          { "who": "opa", "de": "Für den Markt nehme ich am liebsten gutes Holz, das hält viele Jahre lang.", "pt": "Para a feira eu prefiro usar boa madeira, que dura muitos anos.", "if": "rev:holz" },
+          { "who": "opa", "de": "Bevor ich anfange zu sägen: Aus welchem Material soll die Kiste für Hanna sein?", "pt": "Antes de eu começar a serrar: de qual material deve ser a caixa para a Hanna?" }
+        ],
+        "choices": [
+          {
+            "de": "Reicht nicht einfach eine große Tüte für den Markt?",
+            "pt": "Não basta simplesmente um saquinho grande para a feira?",
+            "ok": false,
+            "reply": [
+              { "who": "opa", "de": "Eine Tüte bei so viel Obst und Honig? Nein, das muss schon echtes Holz sein!", "pt": "Um saquinho com tanta fruta e mel? Não, tem que ser madeira de verdade!" }
+            ]
+          },
+          {
+            "de": "Sie braucht eine starke Kiste aus Holz für Äpfel und Honig.",
+            "pt": "Ela precisa de uma caixa forte de madeira para maçãs e mel.",
+            "ok": true,
+            "producoes": ["Die Kiste muss aus Holz sein.", "Hanna braucht eine große Kiste aus Holz."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:opa-ok"],
+              "resolveClues": ["pista:arco1-kiste"],
+              "completeStorylet": "arco1-opa-oficina",
+              "affinityDelta": 1,
+              "rememberTag": "arco1-aprendiz",
+              "log": "Confirmou a medida da caixa de madeira com o Opa Schreiner."
+            },
+            "reply": [
+              { "who": "opa", "de": "Ganz richtig, aus Holz! Keine Sorge, morgen steht sie bereit. Klara trägt es im Wanderbuch ein.", "pt": "Exatamente, de madeira! Não se preocupe, amanhã fica pronta. A Klara registra no Wanderbuch." }
+            ]
+          }
+        ]
+      },
+      "arco1_klara_entrada": {
+        "curriculo": ["de.can.cumprimentar", "de.can.falar-de-aprendizagem-e-duvidas", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "klara", "de": "Guten Tag! Hanna und Opa haben schon von deiner Hilfe erzählt. Dein Wanderbuch ist offen.", "pt": "Boa tarde! A Hanna e o Opa já contaram da sua ajuda. Seu Wanderbuch está aberto." },
+          { "who": "klara", "de": "Für deinen ersten Stempel stelle ich dir eine Frage ganz ohne Hilfe. Bist du bereit?", "pt": "Para o seu primeiro carimbo vou fazer uma pergunta sem ajuda nenhuma. Está pronto?" }
+        ],
+        "choices": [
+          {
+            "de": "Klar, versuchen wir es heute ohne Hilfe!",
+            "pt": "Claro, vamos tentar hoje sem ajuda!",
+            "ok": true,
+            "producoes": ["Sehr gern, heute ohne Hilfe.", "Ja, ich versuche es ohne Hilfe."],
+            "next": "arco1_virada_ohne"
+          },
+          {
+            "de": "Ich komme später noch einmal zurück.",
+            "pt": "Eu volto mais uma vez depois.",
+            "ok": true,
+            "producoes": ["Lieber später, danke."],
+            "effect": "fechar",
+            "reply": [
+              { "who": "klara", "de": "Ganz wie du möchtest! Das Kaufhaus läuft nicht weg, wir sehen uns.", "pt": "Como você preferir! O Kaufhaus não sai do lugar, a gente se vê." }
+            ]
+          }
+        ]
+      },
+      "arco1_virada_ohne": {
+        "curriculo": ["de.can.falar-de-aprendizagem-e-duvidas", "de.can.falar-de-oficina-e-conserto"],
+        "semGlosa": true,
+        "lines": [
+          { "who": "klara", "de": "Wunderbar, heute ohne Hilfe!", "pt": "Maravilha, hoje sem ajuda!" },
+          { "who": "klara", "de": "Was genau baut Opa in seiner Werkstatt für Hanna, und aus welchem Material?", "pt": "O que exatamente o Opa constrói na oficina dele para a Hanna, e de qual material?" }
+        ],
+        "choices": [
+          {
+            "de": "Ein großes Brot aus dem Ofen von Frau Hug.",
+            "pt": "Um pão grande do forno da Frau Hug.",
+            "ok": false,
+            "reply": [
+              { "who": "klara", "de": "Haha, das würde Frau Hug freuen! Aber Opa arbeitet nicht in der Bäckerei.", "pt": "Haha, isso deixaria a Frau Hug feliz! Mas o Opa não trabalha na padaria." }
+            ]
+          },
+          {
+            "de": "Eine … aus …!",
+            "pt": "Uma … de …!",
+            "ok": true,
+            "producoes": ["Eine Kiste aus Holz!", "Eine Kiste aus Holz.", "Kiste aus Holz.", "Eine große Kiste aus Holz.", "Eine starke Kiste aus Holz.", "Sie braucht eine Kiste aus Holz."],
+            "set": ["arco1:virada-demonstrada"],
+            "setIfDemonstrated": ["arco1:virada-demonstrada"],
+            "next": "arco1_klara_selo"
+          },
+          {
+            "de": "Ich weiß es nicht mehr.",
+            "pt": "Não lembro mais.",
+            "ok": true,
+            "next": "arco1_klara_selo",
+            "reply": [
+              { "who": "klara", "de": "Überhaupt kein Problem, wir probieren es einfach bald wieder.", "pt": "Sem problema nenhum, a gente tenta de novo em breve." }
+            ]
+          }
+        ]
+      },
+      "arco1_klara_selo": {
+        "curriculo": ["de.can.falar-de-oficina-e-conserto", "de.gram.acusativo-basico"],
+        "lines": [
+          { "who": "klara", "de": "Perfekt! Eine Kiste aus Holz — du hast das ganz ohne Hilfe gesagt!", "pt": "Perfeito! Uma caixa de madeira — você disse isso totalmente sem ajuda!", "if": "arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Damit bekommst du den ersten echten Stempel in deinem Wanderbuch.", "pt": "Com isso você recebe o primeiro carimbo real no seu Wanderbuch.", "if": "arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Die Antwort war: eine Kiste aus Holz. Mit Hilfe zählt das als gute Übung.", "pt": "A resposta era: uma caixa de madeira. Com ajuda isso conta como um bom treino.", "if": "!arco1:virada-demonstrada" },
+          { "who": "klara", "de": "Für einen echten Stempel im Wanderbuch versuch es beim nächsten Besuch einfach frei.", "pt": "Para um carimbo real no Wanderbuch, tente livremente na próxima visita.", "if": "!arco1:virada-demonstrada" }
+        ],
+        "choices": [
+          {
+            "de": "Vielen Dank für den Stempel in mein Wanderbuch!",
+            "pt": "Muito obrigado pelo carimbo no meu Wanderbuch!",
+            "ok": true,
+            "if": "arco1:virada-demonstrada",
+            "producoes": ["Herzlichen Dank für den ersten Stempel!", "Das freut mich sehr, danke Klara!"],
+            "effect": "fim",
+            "reward": { "item": "wanderbuch-eintrag-markt", "xp": 20 },
+            "rewardOnce": "arco1:stempel-dado",
+            "consequences": {
+              "setFlags": ["arco1:virada-ok"],
+              "completeStorylet": "arco1-klara-virada",
+              "affinityDelta": 2,
+              "rememberTag": "arco1-sem-ajuda",
+              "log": "Conquistou o primeiro registro do Wanderbuch sem ajuda."
+            },
+            "reply": [
+              { "who": "klara", "de": "Sehr gern! Schau am Morgen wieder bei Hanna vorbei, sie wartet auf dich.", "pt": "Com prazer! Passe de manhã novamente na Hanna, ela está esperando você." }
+            ]
+          },
+          {
+            "de": "Danke für den Tipp, ich komme bald noch einmal frei zurück.",
+            "pt": "Obrigado pela dica, eu volto logo mais uma vez sem apoio.",
+            "ok": true,
+            "if": "!arco1:virada-demonstrada",
+            "producoes": ["Ich merke es mir und versuche es bald allein.", "Kein Problem, bis zum nächsten Mal!"],
+            "set": ["arco1:exposicao"],
+            "effect": "fim",
+            "reply": [
+              { "who": "klara", "de": "Genau so lernt man am besten! Das Kaufhaus wartet auf dich.", "pt": "É exatamente assim que melhor se aprende! O Kaufhaus espera por você." }
+            ]
+          }
+        ]
+      },
+      "arco1_ritual_hanna": {
+        "curriculo": ["de.can.cumprimentar", "de.can.fazer-compras-de-alimentos", "de.can.falar-de-viagem-e-destinos"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Deine Kiste aus Holz steht schon voll mit Äpfeln hier am Stand.", "pt": "Bom dia! Sua caixa de madeira já está cheia de maçãs aqui na banca." },
+          { "who": "hanna", "de": "Klara hat mir erzählt, dass du deinen ersten Stempel ganz ohne Hilfe geholt hast.", "pt": "A Klara me contou que você conquistou o primeiro carimbo totalmente sem ajuda.", "if": "rev:stempel" },
+          { "who": "hanna", "de": "Gutes Holz aus der Werkstatt von Opa hält auf dem Markt bestimmt zehn Jahre lang.", "pt": "Boa madeira da oficina do Opa aguenta na feira com certeza dez anos.", "if": "rev:holz" },
+          { "who": "hanna", "de": "Für gute Helfer mache ich immer einen fairen Preis. Nimmst du zwei Äpfel mit?", "pt": "Para bons ajudantes eu sempre faço um preço justo. Leva duas maçãs?" }
+        ],
+        "choices": [
+          {
+            "de": "Verkaufst du heute auch Bücher über die Geschichte vom Elsass?",
+            "pt": "Você também vende hoje livros sobre a história da Alsácia?",
+            "ok": false,
+            "reply": [
+              { "who": "hanna", "de": "Haha, da musst du zu Herrn Weber in die Buchhandlung! Ich bleibe bei Äpfeln und Honig.", "pt": "Haha, para isso você precisa ir ao Herr Weber na livraria! Eu fico com maçãs e mel." }
+            ]
+          },
+          {
+            "de": "Sehr gern, zwei Äpfel, bitte! Wer auf dem Platz braucht noch Hilfe?",
+            "pt": "Com muito gosto, duas maçãs, por favor! Quem mais na praça precisa de ajuda?",
+            "ok": true,
+            "producoes": ["Zwei Äpfel, bitte, und vielen Dank!", "Ich nehme gern zwei Äpfel mit."],
+            "effect": "fechar",
+            "consequences": {
+              "setFlags": ["arco1:ritual-feito"],
+              "priceDelta": -10,
+              "affinityDelta": 1,
+              "rememberTag": "arco1-ritual"
+            },
+            "reply": [
+              { "who": "hanna", "de": "Schau mal bei Herrn Weber vorbei — er kennt die ganze Stadt und hat Kontakte nach Straßburg!", "pt": "Passe no Herr Weber — ele conhece a cidade toda e tem contatos em Estrasburgo!" }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

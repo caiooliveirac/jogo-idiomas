@@ -4,6 +4,7 @@ import { CHALLENGE_SCHEMA, type ChallengeDef, type QuestDef } from '../core/peda
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 import strasbourgPack from './data/strasbourg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
+import freiburgRoteiroArco1 from './data/freiburg-roteiro-arco1.json' with { type: 'json' }
 import { QUESTS_DUBLIN } from './dublin-desafios.ts'
 import { QUESTS_KYOTO } from './kyoto-desafios.ts'
 import { QUESTS_XIAN } from './xian-desafios.ts'
@@ -203,10 +204,28 @@ export const DESAFIO_THEO_BIS: ChallengeDef = {
 
 // Catálogo completo de desafios e opções simultâneas em Freiburg (regras 1 e 2: >= 7 opções sem história linear).
 // `DESAFIOS_FREIBURG` acima permanece intacto (2 desafios base do MVP) para total retrocompatibilidade.
+export const DESAFIOS_FREIBURG_ARCO1: ChallengeDef[] =
+  freiburgRoteiroArco1.challenges as ChallengeDef[]
+
 export const DESAFIOS_FREIBURG_JSON: ChallengeDef[] = [
   ...(freiburgStorylets.challenges as ChallengeDef[]),
   ...(freiburgMundo.challenges as ChallengeDef[]),
+  ...DESAFIOS_FREIBURG_ARCO1,
 ]
+
+export const QUEST_FREIBURG_ARCO1: QuestDef = {
+  id: 'freiburg-arco1-morgenrunde',
+  v: CHALLENGE_SCHEMA,
+  city: 'freiburg',
+  lang: 'de',
+  titulo: 'A Ronda da Manhã (Wanderbuch · Arco 1)',
+  resumo: 'Ler o quadro da praça, levar o pedido da Hanna ao Opa Schreiner e conquistar o primeiro carimbo sem ajuda com a Klara.',
+  interesses: ['interesse:wanderbuch', 'comercio-local', 'artesanato'],
+  desafios: DESAFIOS_FREIBURG_ARCO1,
+  oportunidades: { leitura: 2, gramatica: 2, escrita: 3, vocabulario: 5 },
+  nivelSugerido: 'A1',
+  bloqueadaPorNivel: false,
+}
 
 export const DESAFIOS_FREIBURG_COMPLETO: ChallengeDef[] = [
   ...DESAFIOS_FREIBURG,
@@ -224,7 +243,9 @@ const questFor = (city: string, ch: ChallengeDef): QuestDef => ({
 export const QUESTS_FREIBURG: QuestDef[] = [
   QUEST_FREIBURG,
   questFor('freiburg', DESAFIO_CORRIDA),
-  ...DESAFIOS_FREIBURG_JSON.map(ch => questFor('freiburg', ch)),
+  ...(freiburgStorylets.challenges as ChallengeDef[]).map(ch => questFor('freiburg', ch)),
+  ...(freiburgMundo.challenges as ChallengeDef[]).map(ch => questFor('freiburg', ch)),
+  QUEST_FREIBURG_ARCO1,
 ]
 
 export const QUESTS: QuestDef[] = [

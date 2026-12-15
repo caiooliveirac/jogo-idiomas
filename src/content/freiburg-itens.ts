@@ -11,4 +11,12 @@ export const itensFreiburg: ItemDef[] = [
     utility: 'Cortesia da Frau Hug quando o freguês confere o troco sozinho.',
     routes: ['Notar o troco errado na Bäckerei Hug e reclamar sem ajuda'],
   },
+  {
+    id: 'wanderbuch-eintrag-markt',
+    name: 'Erster Markteintrag',
+    pt: 'primeiro registro carimbado da Münsterplatz no Wanderbuch',
+    kind: 'lembranca',
+    utility: 'Comprova a primeira ronda concluída sem ajuda entre Hanna, Opa Schreiner e Klara.',
+    routes: ['Concluir a Ronda da Manhã e responder sem glosa diante do Historisches Kaufhaus'],
+  },
 ]

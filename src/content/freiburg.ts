@@ -6,6 +6,7 @@ import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
+import freiburgRoteiroArco1 from './data/freiburg-roteiro-arco1.json' with { type: 'json' }
 import { MORADORES } from './freiburg-moradores.ts'
 import { KROKODIL } from './freiburg-krokodil.ts'
 import { FIOS_JONAS, MOSAIK, SPOTS_MOSAIK } from './freiburg-mosaik.ts'
@@ -360,7 +361,7 @@ const freiburgBase: CityContent = {
   // A placa do canal (freiburg-krokodil.ts): só abre para quem apostou com o Jonas.
   spots: [{ id: 'krokodil-schild', at: { x: -14.5, z: 62.25 }, label: 'Schild am Kanal', kind: 'placa', speaker: 'schild',
     entries: [{ node: 'kroko_schild', if: ['kroko:wette', '!kroko:gesehen'] }] }, ...SPOTS_MOSAIK, ...SPOTS_PLACAS],
-  memoria: ['wanderbuch', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
+  memoria: ['wanderbuch', 'arco1:', 'joris:', 'yilmaz:', 'meier:', 'hoffmann:', 'mia:', 'sommer:', 'lenz:', 'seidel:', 'vogt:', 'nico:', 'selin:', 'ana:',
     'hug:', 'pao:', 'stammtisch:', 'segredo:', 'rennen:mia', 'rennen:zusage', 'lena:verdade', 'temporada:', 'apfel:', 'bergkaese:', 'boot:', 'haruto:', 'kroko:', 'mosaik:'],
   dialog: {
     A1: comVoltam('A1', comOpcoesExtras({ ...A1, ...MORADORES.A1, ...CAPITULO2.A1, ...CAPITULO3.A1, ...CAPITULO4.A1, ...CAPITULO6.A1, ...PROVA_HUG.A1, ...CAPITULO7.A1, ...CAPITULO8.A1, ...CAPITULO9.A1, ...HARUTO.A1, ...KROKODIL.A1, ...MOSAIK.A1 }, 'A1', EXTRAS_FREIBURG)),
@@ -526,6 +527,7 @@ const freiburgStoryletsPatch: StoryletPackJson = {
   }),
 }
 const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStoryletsPatch)
-export const freiburg: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)
+const freiburgComMundo: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)
+export const freiburg: CityContent = loadStoryletPack(freiburgComMundo, freiburgRoteiroArco1 as StoryletPackJson)
 // Campo da instância de tarefa (o tipo entra no motor). O objeto da cidade carrega os dados sem ramo novo.
 Object.assign(freiburg, { tarefas: TAREFAS_FREIBURG })

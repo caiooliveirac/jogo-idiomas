@@ -5,6 +5,15 @@ import type { Fio } from '../core/types.ts'
 
 export const FIOS_FREIBURG: Fio[] = [
   {
+    id: 'arco1-morgenrunde', titulo: 'A ronda da manhã (Wanderbuch)', abre: 'arco1:aberto',
+    etapas: [
+      { feito: 'arco1:hanna-ok', objetivo: 'Pegue o recado da caixa de madeira com a Hanna', onde: 'banca de mel e maçãs na Münsterplatz' },
+      { feito: 'arco1:opa-ok', objetivo: 'Leve o pedido da caixa de madeira ao Opa Schreiner', onde: 'oficina atrás do Münster' },
+      { feito: 'arco1:virada-demonstrada', objetivo: 'Feche o primeiro registro sem ajuda com a Klara', onde: 'diante do Historisches Kaufhaus' },
+      { feito: 'arco1:ritual-feito', objetivo: 'Volte à banca da Hanna para o ritual da manhã', onde: 'Münstermarkt, perto da catedral' },
+    ],
+  },
+  {
     id: 'prova-elo', titulo: 'Prova de elo', abre: 'elo:de:pronto',
     etapas: [
       { feito: '!elo:de:pronto', objetivo: 'Seu alemão subiu: responda à pergunta da Frau Hug (de dia)', onde: 'no balcão da padaria' },

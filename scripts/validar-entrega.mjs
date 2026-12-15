@@ -159,6 +159,20 @@ for (const entry of Object.values(world.cities)) {
 }
 console.log(`Tarefas comunicativas validadas: ${totalTarefas} (${cidadesComTarefas} cidade(s); variação: ${tarefasComVariacao}, pós-problema: ${tarefasComPosProblema})`)
 
+// Roteiro de aprendizado A1→B1 (Wanderbuch): zero trava CEFR, honestidade de áudio e evidência real.
+const { validateRoteiro } = await import('../src/core/roteiro.ts')
+const { CURRICULOS } = await import('../src/content/curriculo/index.ts')
+const roteiroJson = JSON.parse(readFileSync(join(root, 'src/content/data/roteiro-a1-b1.json'), 'utf8'))
+const roteiroRes = validateRoteiro(roteiroJson, { world, curriculos: CURRICULOS, availableAudioFiles: mp3Files, rpg })
+for (const err of roteiroRes.errors) {
+  failures.push(`[${err.code}] ${err.scope}: ${err.message}`)
+}
+console.log(
+  `Roteiro A1→B1 validado: ${roteiroRes.stats.arcos} arcos · ${roteiroRes.stats.semanas} semanas · ` +
+  `${roteiroRes.stats.cidades} cidades · ${roteiroRes.stats.viradasSemGlosa} viradas semGlosa · ` +
+  `${roteiroRes.stats.mp3ReaisReferenciados} MP3 reais (${roteiroRes.stats.escutasPlanejadas} escutas aguardando gravação)`,
+)
+
 // 3b. Rastreabilidade de modelos arquitetônicos declarados (anti-placeholder, 25 cidades)
 const modelosDir = join(root, 'public/modelos')
 const creditosPath = join(modelosDir, 'CREDITOS.md')
