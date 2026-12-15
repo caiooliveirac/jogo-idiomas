@@ -1,0 +1,12 @@
+# npm run check && npm run build
+
+check (trechos):
+ Test Files  335 passed (335)
+      Tests  5925 passed | 1 expected fail | 4 skipped (5930)
+   Duration  670.02s (tests 81%, import 16%, transform 3%)
+CHECK_EXIT:0
+
+build (trechos):
+✓ built in 2.42s
+✓ built in 891ms
+BUILD_EXIT:0
