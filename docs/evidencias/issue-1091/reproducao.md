@@ -19,7 +19,7 @@ import { pathToFileURL } from 'node:url'
 
 const load = (file) => import(pathToFileURL(`${process.cwd()}/${file}`))
 const variante = process.env.ROTEIRO_AVALIACAO_PARTE
-const { newGame, openDialogNode, choose, sayFree, visibleChoices, clock } = await load('src/core/game.ts')
+const { newGame, openDialogNode, choose, sayFree, visibleChoices } = await load('src/core/game.ts')
 const { resolveNpcNode } = await load('src/core/storylets.ts')
 const { freiburg } = await load('src/content/freiburg.ts')
 const { freiburgMapa } = await load('src/content/freiburg-mapa.ts')
@@ -162,7 +162,7 @@ for (const [cidade, flag] of [['strasbourg', 'henri:c2'], ['strasbourg', 'pista:
 
 ## Retomada e alcance do validador na t1
 
-Execute da raiz da t1 com `TZ=Etc/UTC node --experimental-strip-types /tmp/limites-t1-1091.mjs`. O primeiro caso usa uma cópia em memória do diálogo para verificar se o validador detecta carimbo e item em `consequences`. Os outros casos usam Freiburg como foi entregue e salvam uma palavra vencida no serviço real de vocabulário.
+Execute da raiz da t1 com `TZ=Etc/UTC node --experimental-strip-types /tmp/limites-t1-1091.mjs`. O primeiro caso usa uma cópia em memória do diálogo para verificar se o validador detecta carimbo e item em `consequences`. Os casos seguintes salvam uma palavra vencida no serviço de vocabulário. O último bloco compara glosa, reabertura no mesmo dia e produção autônoma em nova visita nos três níveis.
 
 ```js
 import assert from 'node:assert/strict'
@@ -177,7 +177,7 @@ const { freiburgMapa } = await load('src/content/freiburg-mapa.ts')
 const { ROTEIRO_DE } = await load('src/content/roteiro.ts')
 const { rpg } = await load('src/content/rpg.ts')
 const { world } = await load('src/content/world.ts')
-const { choose, newGame, openDialogNode, visibleChoices } = await load('src/core/game.ts')
+const { choose, newGame, openDialogNode, sayFree, useGloss, visibleChoices } = await load('src/core/game.ts')
 const { revEscritas, sortearRev } = await load('src/core/rev.ts')
 const { avaliarRoteiro, recomendarSuporte, validarRoteiro } = await load('src/core/roteiro.ts')
 const { saveWord } = await load('src/core/vocab.ts')
@@ -221,5 +221,25 @@ for (const [npc, esperado, flags] of [
   assert.ok(openDialogNode(visita, no, npc))
   const frase = visita.state.shown.find(linha => linha.if === 'rev:brezel')
   console.log(JSON.stringify({ caso: 'brezel-vencida', npc, no, flagsRev: visita.state.rev.flags, frase: frase?.de }))
+}
+
+for (const nivel of ['A1', 'A2', 'B1']) {
+  const visita = newGame(freiburg, freiburgMapa, nivel, { now: agora }, rpg)
+  visita.state.flags.push('wb:fr:offen', 'wb:fr:hug', 'wb:fr:sommer', 'wb:fr:seidel')
+  const tentativas = []
+  for (const rodada of ['com-glosa', 'mesmo-dia', 'dia-seguinte']) {
+    if (rodada === 'dia-seguinte') visita.state.clockBase += 86_400_000
+    const no = resolveNpcNode(visita.state, freiburg, 'opa')
+    assert.equal(no, 'opa_probe')
+    assert.ok(openDialogNode(visita, no, 'opa'))
+    if (rodada === 'com-glosa') useGloss(visita)
+    const resposta = visibleChoices(visita).find(c => c.setIfDemonstrated?.includes('wb:fr:zurueck'))
+    assert.ok(sayFree(visita, resposta.producoes[0], 'escrita')?.ok)
+    const saida = visibleChoices(visita).find(c => c.ok && !c.info)
+    assert.ok(saida)
+    choose(visita, saida)
+    tentativas.push({ rodada, prova: visita.state.flags.includes('wb:fr:zurueck'), carimbo: visita.state.flags.includes('wb:fr:stempel') })
+  }
+  console.log(JSON.stringify({ caso: 'glosa-e-retorno', nivel, tentativas }))
 }
 ```

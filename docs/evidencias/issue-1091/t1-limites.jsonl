@@ -2,3 +2,6 @@
 {"caso":"rev-sem-fala-escrita","sugestao":"1 palavra(s) voltam hoje","palavrasListadas":["die Apotheke"],"flagsRevAtivaveis":[],"onde":[{"npc":"seidel","oQue":"A Brezel da manhã volta à noite, com vinho: outra hora, outro uso."}]}
 {"caso":"brezel-vencida","npc":"seidel","no":"seidel_leihwort","flagsRev":["rev:brezel"],"frase":"Und Brezeln? Hier gibt es sie zum Wein."}
 {"caso":"brezel-vencida","npc":"opa","no":"opa_wort","flagsRev":["rev:brezel"],"frase":"Eine Brezel aus Holz! Wo hängt das Schild?"}
+{"caso":"glosa-e-retorno","nivel":"A1","tentativas":[{"rodada":"com-glosa","prova":false,"carimbo":false},{"rodada":"mesmo-dia","prova":false,"carimbo":false},{"rodada":"dia-seguinte","prova":true,"carimbo":true}]}
+{"caso":"glosa-e-retorno","nivel":"A2","tentativas":[{"rodada":"com-glosa","prova":false,"carimbo":false},{"rodada":"mesmo-dia","prova":false,"carimbo":false},{"rodada":"dia-seguinte","prova":true,"carimbo":true}]}
+{"caso":"glosa-e-retorno","nivel":"B1","tentativas":[{"rodada":"com-glosa","prova":false,"carimbo":false},{"rodada":"mesmo-dia","prova":false,"carimbo":false},{"rodada":"dia-seguinte","prova":true,"carimbo":true}]}
