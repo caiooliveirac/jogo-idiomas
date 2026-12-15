@@ -159,3 +159,67 @@ for (const [cidade, flag] of [['strasbourg', 'henri:c2'], ['strasbourg', 'pista:
   console.log(JSON.stringify({ cidade, flag, semanasCarimbadas: resumo(isolado) }))
 }
 ```
+
+## Retomada e alcance do validador na t1
+
+Execute da raiz da t1 com `TZ=Etc/UTC node --experimental-strip-types /tmp/limites-t1-1091.mjs`. O primeiro caso usa uma cópia em memória do diálogo para verificar se o validador detecta carimbo e item em `consequences`. Os outros casos usam Freiburg como foi entregue e salvam uma palavra vencida no serviço real de vocabulário.
+
+```js
+import assert from 'node:assert/strict'
+import { readdirSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+
+const load = path => import(pathToFileURL(`${process.cwd()}/${path}`))
+const { curriculoDe } = await load('src/content/curriculo/index.ts')
+const { QUESTS } = await load('src/content/desafios.ts')
+const { freiburg } = await load('src/content/freiburg.ts')
+const { freiburgMapa } = await load('src/content/freiburg-mapa.ts')
+const { ROTEIRO_DE } = await load('src/content/roteiro.ts')
+const { rpg } = await load('src/content/rpg.ts')
+const { world } = await load('src/content/world.ts')
+const { choose, newGame, openDialogNode, visibleChoices } = await load('src/core/game.ts')
+const { revEscritas, sortearRev } = await load('src/core/rev.ts')
+const { avaliarRoteiro, recomendarSuporte, validarRoteiro } = await load('src/core/roteiro.ts')
+const { saveWord } = await load('src/core/vocab.ts')
+const { resolveNpcNode } = await load('src/core/storylets.ts')
+const agora = new Date(2026, 11, 14, 20).getTime()
+const premios = { setFlags: ['wb:fr:stempel'], reward: { item: 'wanderbuch-stempel-opa', xp: 20 } }
+const dialog = structuredClone(freiburg.dialog)
+const escolha = dialog.A1.opa_probe.choices.find(c => c.setIfDemonstrated?.includes('wb:fr:zurueck'))
+assert.ok(escolha)
+escolha.consequences = premios
+const cidadeMutada = { ...freiburg, dialog }
+const mundoMutado = { ...world, cities: { ...world.cities, freiburg: { ...world.cities.freiburg, content: cidadeMutada } } }
+const audioFiles = readdirSync('public/voz').filter(f => f.endsWith('.mp3'))
+const avisos = validarRoteiro(ROTEIRO_DE, { world: mundoMutado, quests: QUESTS, curriculo: curriculoDe('de'), audioFiles, itens: rpg.items })
+const jogoMutado = newGame(cidadeMutada, freiburgMapa, 'A1', { now: agora }, rpg)
+assert.ok(openDialogNode(jogoMutado, 'opa_probe', 'opa'))
+choose(jogoMutado, visibleChoices(jogoMutado).find(c => c.consequences === premios))
+console.log(JSON.stringify({
+  caso: 'mutacao-apenas-em-memoria', avisos, escrita: jogoMutado.state.profile.de?.escrita?.demonstrado ?? 0,
+  prova: jogoMutado.state.flags.includes('wb:fr:zurueck'), carimbo: jogoMutado.state.flags.includes('wb:fr:stempel'),
+  item: jogoMutado.state.hero.items['wanderbuch-stempel-opa'] ?? 0,
+}))
+
+const jogo = newGame(freiburg, freiburgMapa, 'A1', { now: agora }, rpg)
+assert.ok(!revEscritas(freiburg).includes('rev:apotheke'))
+saveWord(jogo.state.vocab, { lang: 'de', termo: 'die Apotheke', fonte: 'dialogo', contexto: 'passante', now: agora - 1 })
+const estado = { flags: jogo.state.flags, vocab: jogo.state.vocab, agora }
+const avaliacao = avaliarRoteiro(ROTEIRO_DE, estado)
+const suporte = recomendarSuporte(ROTEIRO_DE, avaliacao, estado)
+console.log(JSON.stringify({ caso: 'rev-sem-fala-escrita', sugestao: suporte.titulo, palavrasListadas: avaliacao.voltamHoje, flagsRevAtivaveis: sortearRev(jogo.state.vocab, freiburg, agora), onde: suporte.onde }))
+
+for (const [npc, esperado, flags] of [
+  ['seidel', 'seidel_leihwort', ['wb:fr:offen', 'seidel:c1']],
+  ['opa', 'opa_wort', ['wb:fr:stempel']],
+]) {
+  const visita = newGame(freiburg, freiburgMapa, 'A1', { now: agora }, rpg)
+  visita.state.flags.push(...flags)
+  saveWord(visita.state.vocab, { lang: 'de', termo: 'die Brezel', fonte: 'dialogo', contexto: 'Frau Hug', now: agora - 1 })
+  const no = resolveNpcNode(visita.state, freiburg, npc)
+  assert.equal(no, esperado)
+  assert.ok(openDialogNode(visita, no, npc))
+  const frase = visita.state.shown.find(linha => linha.if === 'rev:brezel')
+  console.log(JSON.stringify({ caso: 'brezel-vencida', npc, no, flagsRev: visita.state.rev.flags, frase: frase?.de }))
+}
+```

@@ -1,0 +1,4 @@
+{"caso":"mutacao-apenas-em-memoria","avisos":[],"escrita":0,"prova":false,"carimbo":true,"item":1}
+{"caso":"rev-sem-fala-escrita","sugestao":"1 palavra(s) voltam hoje","palavrasListadas":["die Apotheke"],"flagsRevAtivaveis":[],"onde":[{"npc":"seidel","oQue":"A Brezel da manhã volta à noite, com vinho: outra hora, outro uso."}]}
+{"caso":"brezel-vencida","npc":"seidel","no":"seidel_leihwort","flagsRev":["rev:brezel"],"frase":"Und Brezeln? Hier gibt es sie zum Wein."}
+{"caso":"brezel-vencida","npc":"opa","no":"opa_wort","flagsRev":["rev:brezel"],"frase":"Eine Brezel aus Holz! Wo hängt das Schild?"}
