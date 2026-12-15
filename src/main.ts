@@ -55,6 +55,7 @@ import { ic } from './ui/icones.ts'
 import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
 import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
+import { ROTEIROS } from './content/roteiro.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
@@ -1229,6 +1230,21 @@ const progresso = conta ? criarProgresso({
   temAudio: l => hasAudio(l),
   tocar: l => { playLine(l) },
   irAteMorador: npcId => { if (!ref.current || !city.npcs.some(n => n.id === npcId)) return false; focusStreetNpc(ref.current, npcId); return true },
+  roteiro: () => {
+    const roteiro = ROTEIROS[city.lang]
+    if (!roteiro) return undefined
+    // Em jogo: o estado vivo. Na tela inicial: o que está salvo (o Caderno abre antes do herói andar).
+    const st = ref.current?.state
+    const estado = st
+      ? { flags: st.flags, items: st.hero.items, profile: st.profile, vocab: st.vocab, nivel: st.level, agora: Date.now() }
+      : { flags: saved.progresso?.[cityId]?.flags ?? [], items: saved.hero?.items, profile: saved.profile, vocab: saved.vocab, nivel: saved.level, agora: Date.now() }
+    return {
+      roteiro,
+      estado,
+      cidades: Object.fromEntries(Object.entries(world.cities).map(([id, c]) => [id, c.content])),
+      cidadeAtual: cityId,
+    }
+  },
 }) : null
 ;(window as unknown as { progresso?: typeof progresso }).progresso = progresso
 ;(document.querySelector('#progressoBtn') as HTMLButtonElement).onclick = () => { painel.fechar(); progresso?.abrir() }

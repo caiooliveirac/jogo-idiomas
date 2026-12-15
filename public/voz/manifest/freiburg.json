@@ -8183,6 +8183,486 @@
       "pt": "Maravilha! Você trouxe um recado do Henri! Aqui está o meu agradecimento."
     },
     {
+      "id": "opa-p78j7b",
+      "file": "opa-p78j7b.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ist das ein Wanderbuch? Zeig mal!",
+      "pt": "Isso é um Wanderbuch? Deixa eu ver!"
+    },
+    {
+      "id": "opa-ijj8xn",
+      "file": "opa-ijj8xn.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich hatte auch eins. Vor vielen Jahren.",
+      "pt": "Eu também tive um. Muitos anos atrás."
+    },
+    {
+      "id": "opa-duxy6d",
+      "file": "opa-duxy6d.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Stempel ist schön. Ein Wort ist besser.",
+      "pt": "Um carimbo é bonito. Uma palavra é melhor."
+    },
+    {
+      "id": "opa-1j4vgxr",
+      "file": "opa-1j4vgxr.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Drei Leute leihen dir heute ein Wort.",
+      "pt": "Três pessoas vão te emprestar uma palavra hoje."
+    },
+    {
+      "id": "opa-1quve3r",
+      "file": "opa-1quve3r.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frau Hug, Frau Sommer und Martina Seidel.",
+      "pt": "Frau Hug, Frau Sommer e Martina Seidel."
+    },
+    {
+      "id": "opa-l8g0g9",
+      "file": "opa-l8g0g9.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dann bringst du mir die Wörter zurück.",
+      "pt": "Depois você me traz as palavras de volta."
+    },
+    {
+      "id": "opa-u6qp09",
+      "file": "opa-u6qp09.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du bekommst ein Wort. Später gibst du es zurück.",
+      "pt": "Você ganha uma palavra. Depois devolve."
+    },
+    {
+      "id": "opa-15itow9",
+      "file": "opa-15itow9.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Stempel? Später vielleicht. Heute sammeln wir Wörter.",
+      "pt": "Carimbo? Talvez depois. Hoje a gente coleciona palavras."
+    },
+    {
+      "id": "hug-7wtjkb",
+      "file": "hug-7wtjkb.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Opa Schreiner schickt dich? Ein Wort leihen? Gern!",
+      "pt": "O Opa Schreiner te mandou? Pegar uma palavra emprestada? Claro!"
+    },
+    {
+      "id": "hug-eq6jyt",
+      "file": "hug-eq6jyt.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Wort für dich: »Wie heißt das?«",
+      "pt": "Minha palavra para você: »Como se chama isso?«"
+    },
+    {
+      "id": "hug-pveeud",
+      "file": "hug-pveeud.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du zeigst auf etwas. Dann fragst du.",
+      "pt": "Você aponta para algo. Depois pergunta."
+    },
+    {
+      "id": "hug-1kvy5sy",
+      "file": "hug-1kvy5sy.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Brezel kennst du schon. Und das hier?",
+      "pt": "O pretzel você já conhece. E isto aqui?"
+    },
+    {
+      "id": "hug-eltpa7",
+      "file": "hug-eltpa7.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zeig auf das Brot hier. Frag mich!",
+      "pt": "Aponte para o pão aqui. Me pergunte!"
+    },
+    {
+      "id": "hug-1y3j09t",
+      "file": "hug-1y3j09t.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist keine Frage! Frag mich: Wie heißt das?",
+      "pt": "Não, isso não é uma pergunta! Me pergunte: como se chama isso?"
+    },
+    {
+      "id": "hug-ft25od",
+      "file": "hug-ft25od.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bis du es allein sagst. Dann gehört es dir.",
+      "pt": "Até você dizê-la sozinho. Aí ela é sua."
+    },
+    {
+      "id": "hug-15cirj0",
+      "file": "hug-15cirj0.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist ein Brötchen. Jetzt hast du mein Wort.",
+      "pt": "Isso é um pãozinho. Agora você tem a minha palavra."
+    },
+    {
+      "id": "hug-18x2uqc",
+      "file": "hug-18x2uqc.mp3",
+      "voice": "hug",
+      "scene": "A1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Brötchen und Brezel: zwei Wörter, eine Frage!",
+      "pt": "Pãozinho e pretzel: duas palavras, uma pergunta!"
+    },
+    {
+      "id": "sommer-1gyajx5",
+      "file": "sommer-1gyajx5.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ruhig, bitte. Ich arbeite gerade.",
+      "pt": "Silêncio, por favor. Estou trabalhando."
+    },
+    {
+      "id": "sommer-faaym2",
+      "file": "sommer-faaym2.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ach so, ein Wort für Opa Schreiner?",
+      "pt": "Ah, uma palavra para o Opa Schreiner?"
+    },
+    {
+      "id": "sommer-hdk7rf",
+      "file": "sommer-hdk7rf.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Wort: »Können Sie mir helfen?«",
+      "pt": "Minha palavra: »O senhor/A senhora pode me ajudar?«"
+    },
+    {
+      "id": "sommer-ty9o7",
+      "file": "sommer-ty9o7.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mit Sie. Das ist höflich.",
+      "pt": "Com Sie. Isso é educado."
+    },
+    {
+      "id": "sommer-3wah3z",
+      "file": "sommer-3wah3z.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "So nicht! Hier sagt man Sie. Noch einmal.",
+      "pt": "Assim não! Aqui se diz Sie. De novo."
+    },
+    {
+      "id": "sommer-1537o5c",
+      "file": "sommer-1537o5c.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "»Kannst du mir helfen?« Das ist für Freunde.",
+      "pt": "»Kannst du mir helfen?« Isso é para amigos."
+    },
+    {
+      "id": "sommer-1jfvl80",
+      "file": "sommer-1jfvl80.mp3",
+      "voice": "sommer",
+      "scene": "A1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja, gern. Siehst du? Höflich geht alles leichter.",
+      "pt": "Sim, claro. Viu? Com educação tudo fica mais fácil."
+    },
+    {
+      "id": "seidel-w37n82",
+      "file": "seidel-w37n82.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Wort für dein Wanderbuch? Gern!",
+      "pt": "Uma palavra para o seu Wanderbuch? Com prazer!"
+    },
+    {
+      "id": "seidel-1jf3p75",
+      "file": "seidel-1jf3p75.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Wort: »Wissen Sie, wo …?«",
+      "pt": "Minha palavra: »O senhor sabe onde …?«"
+    },
+    {
+      "id": "seidel-91yj2o",
+      "file": "seidel-91yj2o.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zum Beispiel: Wissen Sie, wo das Münster ist?",
+      "pt": "Por exemplo: sabe onde fica o Münster?"
+    },
+    {
+      "id": "seidel-1vr8pi1",
+      "file": "seidel-1vr8pi1.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Und Brezeln? Hier gibt es sie zum Wein.",
+      "pt": "E pretzels? Aqui tem, para acompanhar o vinho."
+    },
+    {
+      "id": "seidel-1pnbvd0",
+      "file": "seidel-1pnbvd0.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fast! Ganz: Wissen Sie, wo das Münster ist?",
+      "pt": "Quase! Inteiro: sabe onde fica o Münster?"
+    },
+    {
+      "id": "seidel-yt55hq",
+      "file": "seidel-yt55hq.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das geht auch. Aber so ist es höflich.",
+      "pt": "Também dá. Mas assim é educado."
+    },
+    {
+      "id": "seidel-1d9e4j6",
+      "file": "seidel-1d9e4j6.mp3",
+      "voice": "seidel",
+      "scene": "A1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gleich um die Ecke! Gut gefragt.",
+      "pt": "Logo ali na esquina! Boa pergunta."
+    },
+    {
+      "id": "opa-1tkoj3x",
+      "file": "opa-1tkoj3x.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du bist zurück! Jetzt spielen wir.",
+      "pt": "Você voltou! Agora vamos brincar."
+    },
+    {
+      "id": "opa-136azi7",
+      "file": "opa-136azi7.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute bin ich der Gast hier.",
+      "pt": "Hoje eu sou o visitante."
+    },
+    {
+      "id": "opa-13f8vdy",
+      "file": "opa-13f8vdy.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich zeige auf das Holz hier.",
+      "pt": "Eu aponto para a madeira aqui."
+    },
+    {
+      "id": "opa-1ck5vg7",
+      "file": "opa-1ck5vg7.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das Wort kenne ich nicht. Was frage ich?",
+      "pt": "Não conheço a palavra. O que eu pergunto?"
+    },
+    {
+      "id": "opa-qo1jb8",
+      "file": "opa-qo1jb8.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist die Antwort. Ich brauche die Frage!",
+      "pt": "Isso é a resposta. Eu preciso da pergunta!"
+    },
+    {
+      "id": "opa-1pe71an",
+      "file": "opa-1pe71an.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem. Frag Frau Hug noch einmal.",
+      "pt": "Sem problema. Pergunte à Frau Hug de novo."
+    },
+    {
+      "id": "opa-q26p4v",
+      "file": "opa-q26p4v.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ja! Genau so. Das Wort gehört jetzt dir.",
+      "pt": "Isso! Exatamente assim. A palavra agora é sua."
+    },
+    {
+      "id": "opa-1f2h6bc",
+      "file": "opa-1f2h6bc.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gib mir dein Wanderbuch. Hier, mein Stempel!",
+      "pt": "Me dá o seu Wanderbuch. Aqui, meu carimbo!"
+    },
+    {
+      "id": "opa-k31vua",
+      "file": "opa-k31vua.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut! Aber das war noch mit Hilfe.",
+      "pt": "Bom! Mas isso ainda foi com ajuda."
+    },
+    {
+      "id": "opa-13wq9nf",
+      "file": "opa-13wq9nf.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sag es mir noch einmal, ganz allein.",
+      "pt": "Diga de novo para mim, sozinho."
+    },
+    {
+      "id": "opa-131h9q8",
+      "file": "opa-131h9q8.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Spiel: ein Schild, ein Wort.",
+      "pt": "Meu jogo: um letreiro, uma palavra."
+    },
+    {
+      "id": "opa-yskd7c",
+      "file": "opa-yskd7c.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Brezel aus Holz! Wo hängt das Schild?",
+      "pt": "Um pretzel de madeira! Onde fica o letreiro?"
+    },
+    {
+      "id": "opa-168prwt",
+      "file": "opa-168prwt.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Eine Uhr aus Holz! Wo hängt das Schild?",
+      "pt": "Um relógio de madeira! Onde fica o letreiro?"
+    },
+    {
+      "id": "opa-1pyxlc2",
+      "file": "opa-1pyxlc2.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sie oder du? Bei Fremden ist Sie höflich.",
+      "pt": "Sie ou du? Com desconhecidos, Sie é educado."
+    },
+    {
+      "id": "opa-g5aecd",
+      "file": "opa-g5aecd.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wörter leihen ist gut. Allein sprechen ist besser.",
+      "pt": "Pegar palavras emprestadas é bom. Falar sozinho é melhor."
+    },
+    {
+      "id": "opa-1sdltfu",
+      "file": "opa-1sdltfu.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frau Hug hat ein Brötchen für dich. Geh hin!",
+      "pt": "A Frau Hug tem um pãozinho para você. Vá lá!"
+    },
+    {
+      "id": "opa-fklhnq",
+      "file": "opa-fklhnq.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, das Münster braucht kein Schild. Noch einmal!",
+      "pt": "Não, o Münster não precisa de letreiro. De novo!"
+    },
+    {
       "id": "lena-12q9bsr",
       "file": "lena-12q9bsr.mp3",
       "voice": "lena",
@@ -15863,6 +16343,476 @@
       "pt": "Fantástico! Você trouxe mesmo notícias do Henri lá de Strasbourg!"
     },
     {
+      "id": "opa-sgp63n",
+      "file": "opa-sgp63n.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ist das ein Wanderbuch? Zeig mal! Ich hatte auch eins, vor vielen Jahren.",
+      "pt": "Isso é um Wanderbuch? Deixa eu ver! Eu também tive um, muitos anos atrás."
+    },
+    {
+      "id": "opa-1esfahb",
+      "file": "opa-1esfahb.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Stempel sind schön, aber auf der Reise sammelt man vor allem Wörter.",
+      "pt": "Carimbos são bonitos, mas na viagem a gente coleciona sobretudo palavras."
+    },
+    {
+      "id": "opa-zagkzt",
+      "file": "opa-zagkzt.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Drei Leute in Freiburg leihen dir heute je ein Wort.",
+      "pt": "Três pessoas em Freiburg vão te emprestar uma palavra cada hoje."
+    },
+    {
+      "id": "opa-1lwtb60",
+      "file": "opa-1lwtb60.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frau Hug am Morgen, Frau Sommer am Nachmittag, Martina Seidel am Abend.",
+      "pt": "Frau Hug de manhã, Frau Sommer à tarde, Martina Seidel à noite."
+    },
+    {
+      "id": "opa-h7a051",
+      "file": "opa-h7a051.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wenn du die Wörter allein benutzen kannst, bringst du sie mir zurück.",
+      "pt": "Quando você conseguir usar as palavras sozinho, você as traz de volta para mim."
+    },
+    {
+      "id": "opa-1y1hnx9",
+      "file": "opa-1y1hnx9.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Und vergiss nicht: Geliehen ist noch nicht gelernt.",
+      "pt": "E não esqueça: emprestado ainda não é aprendido."
+    },
+    {
+      "id": "opa-1d9kol7",
+      "file": "opa-1d9kol7.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jemand sagt dir ein Wort. Wenn du es allein sagst, gehört es dir.",
+      "pt": "Alguém te diz uma palavra. Quando você a diz sozinho, ela é sua."
+    },
+    {
+      "id": "opa-1rf8aop",
+      "file": "opa-1rf8aop.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Vielleicht später. Heute geht es um Wörter.",
+      "pt": "Talvez depois. Hoje o assunto são palavras."
+    },
+    {
+      "id": "hug-1allmh1",
+      "file": "hug-1allmh1.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Opa Schreiner schickt dich? Wörter leihen, das macht er mit allen Gästen. Na gut.",
+      "pt": "O Opa Schreiner te mandou? Pegar palavras emprestadas: ele faz isso com todos os visitantes. Tudo bem."
+    },
+    {
+      "id": "hug-15haol1",
+      "file": "hug-15haol1.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Wort für dich ist eine Frage: »Wie heißt das?«",
+      "pt": "Minha palavra para você é uma pergunta: »Como se chama isso?«"
+    },
+    {
+      "id": "hug-ou59ye",
+      "file": "hug-ou59ye.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du zeigst auf etwas, das du nicht kennst, und fragst einfach.",
+      "pt": "Você aponta para algo que não conhece e simplesmente pergunta."
+    },
+    {
+      "id": "hug-fy5nxh",
+      "file": "hug-fy5nxh.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Brezel kennst du ja schon. Aber das hier daneben?",
+      "pt": "O pretzel você já conhece. Mas e isto aqui do lado?"
+    },
+    {
+      "id": "hug-130dh8e",
+      "file": "hug-130dh8e.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier liegt etwas neben dem Brot. Probier es aus!",
+      "pt": "Tem uma coisa aqui do lado do pão. Experimente!"
+    },
+    {
+      "id": "hug-1jmtzst",
+      "file": "hug-1jmtzst.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist keine Frage. Zeig darauf und frag mich!",
+      "pt": "Isso não é uma pergunta. Aponte e me pergunte!"
+    },
+    {
+      "id": "hug-qd84q7",
+      "file": "hug-qd84q7.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bis du es ohne mich sagst. Dann gehört es dir.",
+      "pt": "Até você dizê-la sem mim. Aí ela é sua."
+    },
+    {
+      "id": "hug-1gwk432",
+      "file": "hug-1gwk432.mp3",
+      "voice": "hug",
+      "scene": "A2 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist ein Brötchen. Siehst du? So lernst du jeden Tag ein Wort.",
+      "pt": "Isso é um pãozinho. Viu? Assim você aprende uma palavra por dia."
+    },
+    {
+      "id": "sommer-1wynsey",
+      "file": "sommer-1wynsey.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ruhig, bitte, ich arbeite gerade an einer Uhr.",
+      "pt": "Silêncio, por favor, estou trabalhando num relógio."
+    },
+    {
+      "id": "sommer-1ozhjpe",
+      "file": "sommer-1ozhjpe.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ach, du holst Wörter für Opa Schreiner? Typisch für ihn.",
+      "pt": "Ah, você está buscando palavras para o Opa Schreiner? Bem a cara dele."
+    },
+    {
+      "id": "sommer-5d6s4h",
+      "file": "sommer-5d6s4h.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Satz für dich: »Können Sie mir helfen?« Den brauchst du überall.",
+      "pt": "Minha frase para você: »Pode me ajudar?« Você vai precisar dela em todo lugar."
+    },
+    {
+      "id": "sommer-1l5rtse",
+      "file": "sommer-1l5rtse.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mit Sie ist er höflich, für Fremde und in Geschäften.",
+      "pt": "Com Sie ela é educada, para estranhos e em lojas."
+    },
+    {
+      "id": "sommer-12jup2d",
+      "file": "sommer-12jup2d.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "So nicht! Ich kenne dich kaum. Mit Sie, bitte, noch einmal.",
+      "pt": "Assim não! Eu mal te conheço. Com Sie, por favor, de novo."
+    },
+    {
+      "id": "sommer-19s8vzm",
+      "file": "sommer-19s8vzm.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dann sagst du: »Kannst du mir helfen?« Das ist für Freunde.",
+      "pt": "Aí você diz: »Kannst du mir helfen?« Isso é para amigos."
+    },
+    {
+      "id": "sommer-14b2jax",
+      "file": "sommer-14b2jax.mp3",
+      "voice": "sommer",
+      "scene": "A2 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Natürlich. Siehst du? Höflich geht in Freiburg alles leichter.",
+      "pt": "Claro. Viu? Com educação tudo fica mais fácil em Freiburg."
+    },
+    {
+      "id": "seidel-2fsc74",
+      "file": "seidel-2fsc74.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Wort für dein Wanderbuch? Gern, aber bei mir ist es ein ganzer Satz.",
+      "pt": "Uma palavra para o seu Wanderbuch? Com prazer, mas comigo é uma frase inteira."
+    },
+    {
+      "id": "seidel-18z4ox8",
+      "file": "seidel-18z4ox8.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Satz: »Wissen Sie, wo …?« Das »ist« kommt dann ans Ende.",
+      "pt": "Minha frase: »Sabe onde …?« O »ist« vai para o fim."
+    },
+    {
+      "id": "seidel-1uodt0b",
+      "file": "seidel-1uodt0b.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zum Beispiel: Wissen Sie, wo das Münster ist? Nicht: wo ist das Münster.",
+      "pt": "Por exemplo: sabe onde fica o Münster? E não: onde fica o Münster."
+    },
+    {
+      "id": "seidel-cfphzo",
+      "file": "seidel-cfphzo.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Brezeln kennst du schon, oder? Bei uns isst man sie zum Wein.",
+      "pt": "Pretzel você já conhece, né? Aqui a gente come com vinho."
+    },
+    {
+      "id": "seidel-1ok3m3b",
+      "file": "seidel-1ok3m3b.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fast! Das »ist« kommt ans Ende. Noch einmal!",
+      "pt": "Quase! O »ist« vai para o fim. De novo!"
+    },
+    {
+      "id": "seidel-b5henc",
+      "file": "seidel-b5henc.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das geht auch, aber mit »Wissen Sie« klingt es freundlicher.",
+      "pt": "Também dá, mas com »Wissen Sie« soa mais simpático."
+    },
+    {
+      "id": "seidel-ge0fuu",
+      "file": "seidel-ge0fuu.mp3",
+      "voice": "seidel",
+      "scene": "A2 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gleich um die Ecke. Sehr gut, das »ist« steht schon am Ende.",
+      "pt": "Logo ali na esquina. Muito bem, o »ist« já está no fim."
+    },
+    {
+      "id": "opa-2tjw4c",
+      "file": "opa-2tjw4c.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du bist zurück! Jetzt drehen wir das Spiel um.",
+      "pt": "Você voltou! Agora vamos inverter o jogo."
+    },
+    {
+      "id": "opa-13an5t1",
+      "file": "opa-13an5t1.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich bin heute der Gast und suche die Bäckerei.",
+      "pt": "Hoje eu sou o visitante e procuro a padaria."
+    },
+    {
+      "id": "opa-i07mox",
+      "file": "opa-i07mox.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Aber ich will höflich fragen, nicht nur »Bäckerei?«.",
+      "pt": "Mas quero perguntar com educação, não só »Padaria?«."
+    },
+    {
+      "id": "opa-1y1o11o",
+      "file": "opa-1y1o11o.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was sage ich zu einer fremden Person auf der Straße?",
+      "pt": "O que eu digo a um desconhecido na rua?"
+    },
+    {
+      "id": "opa-1hnkrpb",
+      "file": "opa-1hnkrpb.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fast! Denk an Martina Seidel: Wohin kommt das »ist«?",
+      "pt": "Quase! Lembre da Martina Seidel: para onde vai o »ist«?"
+    },
+    {
+      "id": "opa-1gm58js",
+      "file": "opa-1gm58js.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Kein Problem. Martina Seidel erklärt es dir gern noch einmal.",
+      "pt": "Sem problema. A Martina Seidel te explica de novo com prazer."
+    },
+    {
+      "id": "opa-vwqqx6",
+      "file": "opa-vwqqx6.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau so! Das hast du ganz allein gesagt. Jetzt gehört der Satz dir.",
+      "pt": "Exatamente! Você disse isso sozinho. Agora a frase é sua."
+    },
+    {
+      "id": "opa-1vv7ipl",
+      "file": "opa-1vv7ipl.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gib mir dein Wanderbuch: Hier kommt mein Stempel aus Holz.",
+      "pt": "Me dá o seu Wanderbuch: aqui vai meu carimbo de madeira."
+    },
+    {
+      "id": "opa-w2bj83",
+      "file": "opa-w2bj83.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut! Aber du hast die Antwort gewählt, nicht selbst gesagt.",
+      "pt": "Bom! Mas você escolheu a resposta, não disse sozinho."
+    },
+    {
+      "id": "opa-2wywzd",
+      "file": "opa-2wywzd.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Komm noch einmal und sag den Satz ganz allein.",
+      "pt": "Volte e diga a frase sozinho."
+    },
+    {
+      "id": "opa-ueezld",
+      "file": "opa-ueezld.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Unser kleines Spiel: Ich säge ein Schild, und du sagst mir, wohin es gehört.",
+      "pt": "Nosso pequeno jogo: eu serro um letreiro, e você me diz para onde ele vai."
+    },
+    {
+      "id": "opa-110ohaf",
+      "file": "opa-110ohaf.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute ist es eine Brezel aus Holz. Für welche Tür ist das Schild?",
+      "pt": "Hoje é um pretzel de madeira. Para qual porta é o letreiro?"
+    },
+    {
+      "id": "opa-mie5j8",
+      "file": "opa-mie5j8.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute ist es eine Uhr aus Holz. Für welche Tür ist das Schild?",
+      "pt": "Hoje é um relógio de madeira. Para qual porta é o letreiro?"
+    },
+    {
+      "id": "opa-1kf9e4u",
+      "file": "opa-1kf9e4u.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weißt du noch? Mit Sie bist du bei Fremden höflich.",
+      "pt": "Lembra? Com Sie você é educado com desconhecidos."
+    },
+    {
+      "id": "opa-et4tfo",
+      "file": "opa-et4tfo.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wörter leihen ist leicht. Sie behalten ist die Arbeit.",
+      "pt": "Pegar palavras emprestadas é fácil. Guardá-las é que dá trabalho."
+    },
+    {
+      "id": "opa-1mcjfc7",
+      "file": "opa-1mcjfc7.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hast du bei Frau Hug schon ein Brötchen probiert?",
+      "pt": "Já provou um pãozinho na Frau Hug?"
+    },
+    {
+      "id": "opa-xmyp6f",
+      "file": "opa-xmyp6f.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hm, Martina Seidel hat schon ein Schild mit einem Glas. Noch einmal!",
+      "pt": "Hum, a Martina Seidel já tem um letreiro com um copo. De novo!"
+    },
+    {
       "id": "lena-pg5o5e",
       "file": "lena-pg5o5e.mp3",
       "voice": "lena",
@@ -23281,6 +24231,486 @@
       "lang": "de",
       "de": "Sie sind aus Strasbourg zurück und bringen Henris Nachricht? Das ist eine wunderbare Neuigkeit!",
       "pt": "Você voltou de Strasbourg trazendo o recado do Henri? Que notícia maravilhosa!"
+    },
+    {
+      "id": "opa-i9pus0",
+      "file": "opa-i9pus0.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ist das ein Wanderbuch? Zeig mal her, ich hatte selbst eins, vor vielen Jahren, als ich jung und unterwegs war.",
+      "pt": "Isso é um Wanderbuch? Deixa eu ver, eu mesmo tive um, muitos anos atrás, quando era jovem e vivia na estrada."
+    },
+    {
+      "id": "opa-u6x947",
+      "file": "opa-u6x947.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Stempel sind schön, aber was von einer Reise wirklich bleibt, sind die Wörter der Leute.",
+      "pt": "Carimbos são bonitos, mas o que fica de verdade de uma viagem são as palavras das pessoas."
+    },
+    {
+      "id": "opa-ikkcio",
+      "file": "opa-ikkcio.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Deshalb machen wir es so: Drei Leute in Freiburg leihen dir je einen Satz, den du brauchst.",
+      "pt": "Por isso vamos fazer assim: três pessoas em Freiburg te emprestam uma frase de que você precisa."
+    },
+    {
+      "id": "opa-17chrsf",
+      "file": "opa-17chrsf.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frau Hug am Morgen, Frau Sommer am Nachmittag und Martina Seidel am Abend in der Weinstube.",
+      "pt": "Frau Hug de manhã, Frau Sommer à tarde e Martina Seidel à noite na Weinstube."
+    },
+    {
+      "id": "opa-1gbi5vl",
+      "file": "opa-1gbi5vl.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wenn du die Sätze ohne Hilfe benutzen kannst, bringst du sie mir zurück, und dann sehen wir weiter.",
+      "pt": "Quando você conseguir usar as frases sem ajuda, você as traz de volta, e aí a gente vê."
+    },
+    {
+      "id": "opa-15vhx1d",
+      "file": "opa-15vhx1d.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Und vergiss nicht: Geliehen ist noch nicht gelernt, erst wenn du es frei sagst, gehört es dir.",
+      "pt": "E não esqueça: emprestado ainda não é aprendido; só quando você diz livremente é que é seu."
+    },
+    {
+      "id": "opa-13tq12",
+      "file": "opa-13tq12.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Dann fragst du noch einmal. Vergessen ist erlaubt, trotzdem bleibt das Wort im Buch.",
+      "pt": "Aí você pergunta de novo. Esquecer é permitido; mesmo assim a palavra fica no caderno."
+    },
+    {
+      "id": "opa-1jpo0g1",
+      "file": "opa-1jpo0g1.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wanderbuch",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Einfach so? Nein, ein Stempel ohne Geschichte ist nur Farbe auf Papier.",
+      "pt": "Assim, de graça? Não; um carimbo sem história é só tinta no papel."
+    },
+    {
+      "id": "hug-1hxggbz",
+      "file": "hug-1hxggbz.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Opa Schreiner schickt dich mit dem Wanderbuch? Das macht er seit Jahren mit allen, die neu in Freiburg sind.",
+      "pt": "O Opa Schreiner te mandou com o Wanderbuch? Ele faz isso há anos com todo mundo que chega a Freiburg."
+    },
+    {
+      "id": "hug-1y5ucqb",
+      "file": "hug-1y5ucqb.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Satz für dich ist eigentlich eine Frage, die dir jede Tür öffnet: »Wie heißt das?«",
+      "pt": "Minha frase para você é, na verdade, uma pergunta que abre qualquer porta: »Como se chama isso?«"
+    },
+    {
+      "id": "hug-pixu4",
+      "file": "hug-pixu4.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wenn du etwas nicht kennst, zeigst du darauf und fragst, statt einfach zu raten.",
+      "pt": "Quando você não conhece algo, aponta e pergunta, em vez de simplesmente chutar."
+    },
+    {
+      "id": "hug-1pvd45d",
+      "file": "hug-1pvd45d.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Brezel kennst du inzwischen, das weiß ich, aber was liegt hier gleich daneben?",
+      "pt": "O pretzel você já conhece, eu sei; mas o que está bem aqui do lado?"
+    },
+    {
+      "id": "hug-aqdj13",
+      "file": "hug-aqdj13.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier neben dem Brot liegt etwas, das du bestimmt noch nicht kennst; probier es aus.",
+      "pt": "Aqui do lado do pão tem uma coisa que você certamente ainda não conhece; experimente."
+    },
+    {
+      "id": "hug-mnx2t0",
+      "file": "hug-mnx2t0.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist eine Bestellung, keine Frage; heute will ich hören, wie du fragst.",
+      "pt": "Isso é um pedido, não uma pergunta; hoje quero ouvir como você pergunta."
+    },
+    {
+      "id": "hug-19d1r61",
+      "file": "hug-19d1r61.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sobald du es ohne mich benutzt, bei jemand anderem. Dann gehört es dir.",
+      "pt": "Assim que você a usar sem mim, com outra pessoa. Aí ela é sua."
+    },
+    {
+      "id": "hug-fnbhcw",
+      "file": "hug-fnbhcw.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Das ist ein Brötchen. Siehst du, mit einer Frage lernst du mehr als mit zehn Antworten.",
+      "pt": "Isso é um pãozinho. Viu? Com uma pergunta você aprende mais do que com dez respostas."
+    },
+    {
+      "id": "hug-1d2jfx7",
+      "file": "hug-1d2jfx7.mp3",
+      "voice": "hug",
+      "scene": "B1 hug_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Brötchen, Brezel, Kuchen: Mit derselben Frage lernst du hier jeden Morgen ein neues Wort.",
+      "pt": "Pãozinho, pretzel, bolo: com a mesma pergunta você aprende aqui uma palavra nova toda manhã."
+    },
+    {
+      "id": "sommer-1w8qi8c",
+      "file": "sommer-1w8qi8c.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ruhig, bitte, ich arbeite gerade an einer Uhr, die älter ist als wir beide zusammen.",
+      "pt": "Silêncio, por favor, estou trabalhando num relógio mais velho do que nós dois juntos."
+    },
+    {
+      "id": "sommer-gafylu",
+      "file": "sommer-gafylu.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ach, du holst Sätze für Opa Schreiner? Das passt zu ihm, er liebt Wörter wie andere Leute Holz.",
+      "pt": "Ah, você está buscando frases para o Opa Schreiner? Combina com ele, ama palavras como outros amam madeira."
+    },
+    {
+      "id": "sommer-1t30t1d",
+      "file": "sommer-1t30t1d.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Satz ist der wichtigste in jeder Werkstatt: »Können Sie mir helfen?«",
+      "pt": "Minha frase é a mais importante em qualquer oficina: »Pode me ajudar?«"
+    },
+    {
+      "id": "sommer-q6ehva",
+      "file": "sommer-q6ehva.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mit Sie bleibt er höflich, deshalb funktioniert er bei Fremden, im Rathaus und in Geschäften.",
+      "pt": "Com Sie ela continua educada; por isso funciona com estranhos, na prefeitura e nas lojas."
+    },
+    {
+      "id": "sommer-15eh3hv",
+      "file": "sommer-15eh3hv.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "So nicht; wir kennen uns kaum, also bitte mit Sie, und noch einmal von vorn.",
+      "pt": "Assim não; a gente mal se conhece, então com Sie, por favor, e de novo do começo."
+    },
+    {
+      "id": "sommer-7gq6yj",
+      "file": "sommer-7gq6yj.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wenn die andere Person es dir anbietet; dann sagst du: »Kannst du mir helfen?«",
+      "pt": "Quando a outra pessoa oferecer; aí você diz: »Kannst du mir helfen?«"
+    },
+    {
+      "id": "sommer-bv2u2c",
+      "file": "sommer-bv2u2c.mp3",
+      "voice": "sommer",
+      "scene": "B1 sommer_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gern. Siehst du, wer höflich fragt, bekommt hier fast immer eine Antwort.",
+      "pt": "Claro. Viu? Quem pergunta com educação quase sempre recebe resposta aqui."
+    },
+    {
+      "id": "seidel-mlbqa0",
+      "file": "seidel-mlbqa0.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Wort für dein Wanderbuch? Gern, aber ich leihe dir lieber einen ganzen Satz als ein Wort.",
+      "pt": "Uma palavra para o seu Wanderbuch? Com prazer, mas prefiro te emprestar uma frase inteira do que uma palavra."
+    },
+    {
+      "id": "seidel-1cgp1ac",
+      "file": "seidel-1cgp1ac.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Satz: »Wissen Sie, wo …?« Damit fragst du höflich, und »ist« steht dann ganz am Ende.",
+      "pt": "Minha frase: »Sabe onde …?« Com ela você pergunta com educação, e o »ist« fica bem no fim."
+    },
+    {
+      "id": "seidel-tx4hgp",
+      "file": "seidel-tx4hgp.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Zum Beispiel: Wissen Sie, wo das Münster ist, oder wissen Sie, wann die Weinstube öffnet?",
+      "pt": "Por exemplo: sabe onde fica o Münster, ou sabe quando a Weinstube abre?"
+    },
+    {
+      "id": "seidel-1t381z7",
+      "file": "seidel-1t381z7.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Brezel kennst du ja schon von Frau Hug; bei uns isst man sie abends zum Wein.",
+      "pt": "O pretzel você já conhece da Frau Hug; aqui a gente come à noite, com vinho."
+    },
+    {
+      "id": "seidel-1c1yrk3",
+      "file": "seidel-1c1yrk3.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fast; »öffnet« kommt ans Ende, so wie »ist«. Noch einmal!",
+      "pt": "Quase; »öffnet« vai para o fim, como o »ist«. De novo!"
+    },
+    {
+      "id": "seidel-o2614f",
+      "file": "seidel-o2614f.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, aber mit »Wissen Sie« lässt du dem anderen Raum, und das mögen die Leute hier.",
+      "pt": "Não, mas com »Wissen Sie« você dá espaço ao outro, e o pessoal daqui gosta disso."
+    },
+    {
+      "id": "seidel-ehcfje",
+      "file": "seidel-ehcfje.mp3",
+      "voice": "seidel",
+      "scene": "B1 seidel_leihwort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Um sechs, wie jeden Tag. Sehr gut gefragt, und »öffnet« stand genau am Ende.",
+      "pt": "Às seis, como todo dia. Muito bem perguntado, e o »öffnet« ficou bem no fim."
+    },
+    {
+      "id": "opa-1dn6iun",
+      "file": "opa-1dn6iun.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Du bist zurück, gut; jetzt drehen wir das Spiel um, und du bist hier die Person, die vermittelt.",
+      "pt": "Você voltou, que bom; agora invertemos o jogo, e você é quem faz a ponte."
+    },
+    {
+      "id": "opa-13wy62y",
+      "file": "opa-13wy62y.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich spiele einen Gast, der kaum Deutsch spricht: Er zeigt auf dieses Werkzeug und will zwei Dinge wissen.",
+      "pt": "Eu faço um visitante que quase não fala alemão: ele aponta para esta ferramenta e quer saber duas coisas."
+    },
+    {
+      "id": "opa-1th20kb",
+      "file": "opa-1th20kb.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wie es heißt und wo man es in Freiburg kaufen kann; sag seine Frage höflich für ihn.",
+      "pt": "Como se chama e onde se compra em Freiburg; formule a pergunta dele com educação."
+    },
+    {
+      "id": "opa-x82a6n",
+      "file": "opa-x82a6n.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich warte; nimm dir Zeit, und sag es so, wie du es selbst sagen würdest.",
+      "pt": "Eu espero; não tenha pressa, e diga do jeito que você mesmo diria."
+    },
+    {
+      "id": "opa-10h7laa",
+      "file": "opa-10h7laa.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Fast; das »heißt« kommt ans Ende, so wie bei Martina Seidel.",
+      "pt": "Quase; o »heißt« vai para o fim, como com a Martina Seidel."
+    },
+    {
+      "id": "opa-1f3rqgf",
+      "file": "opa-1f3rqgf.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_probe",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Macht nichts; frag Martina Seidel noch einmal, und dann versuchen wir es wieder.",
+      "pt": "Não tem problema; pergunte à Martina Seidel de novo e depois tentamos outra vez."
+    },
+    {
+      "id": "opa-12cyj13",
+      "file": "opa-12cyj13.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Genau so, und zwar ganz ohne Hilfe; damit gehört dieser Satz jetzt dir und nicht mehr uns.",
+      "pt": "Exatamente, e sem nenhuma ajuda; com isso a frase agora é sua, e não mais nossa."
+    },
+    {
+      "id": "opa-vyqsz3",
+      "file": "opa-vyqsz3.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gib mir dein Wanderbuch: Mein Stempel aus Holz kommt neben den von Joris, das hast du dir verdient.",
+      "pt": "Me dá o seu Wanderbuch: meu carimbo de madeira vai ao lado do do Joris; você mereceu."
+    },
+    {
+      "id": "opa-h93ehp",
+      "file": "opa-h93ehp.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut, aber du hast die Antwort ausgewählt, statt sie selbst zu formulieren; das zählt bei mir noch nicht.",
+      "pt": "Bom, mas você escolheu a resposta em vez de formulá-la; comigo isso ainda não conta."
+    },
+    {
+      "id": "opa-xlghz0",
+      "file": "opa-xlghz0.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_stempel",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Komm wieder, wenn du willst, und sag es frei; ich habe Zeit, und das Holz läuft nicht weg.",
+      "pt": "Volte quando quiser e diga livremente; eu tenho tempo, e a madeira não sai correndo."
+    },
+    {
+      "id": "opa-1fqx3x5",
+      "file": "opa-1fqx3x5.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Unser Spiel, kurz wie immer: Ich säge ein Schild für ein Geschäft, und du sagst mir, an welche Tür es gehört.",
+      "pt": "Nosso jogo, curto como sempre: eu serro um letreiro para uma loja, e você me diz em que porta ele vai."
+    },
+    {
+      "id": "opa-8hrlkl",
+      "file": "opa-8hrlkl.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute ist es eine Brezel aus Holz, so wie früher, als viele Leute noch nicht lesen konnten.",
+      "pt": "Hoje é um pretzel de madeira, como antigamente, quando muita gente ainda não sabia ler."
+    },
+    {
+      "id": "opa-sz34wa",
+      "file": "opa-sz34wa.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Heute ist es eine Uhr aus Holz, so wie früher, als viele Leute noch nicht lesen konnten.",
+      "pt": "Hoje é um relógio de madeira, como antigamente, quando muita gente ainda não sabia ler."
+    },
+    {
+      "id": "opa-1c061v",
+      "file": "opa-1c061v.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Und vergiss nicht: Bei Fremden ist Sie höflich, auch wenn hier viele schnell du sagen.",
+      "pt": "E não esqueça: com desconhecidos Sie é educado, mesmo que aqui muita gente passe logo para o du."
+    },
+    {
+      "id": "opa-rfhp6m",
+      "file": "opa-rfhp6m.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wörter leihen kann jeder; die Kunst ist, sie im richtigen Moment selbst zu sagen.",
+      "pt": "Pegar palavras emprestadas qualquer um faz; a arte é dizê-las você mesmo na hora certa."
+    },
+    {
+      "id": "opa-1w853p4",
+      "file": "opa-1w853p4.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frau Hug hat übrigens gefragt, ob dir ihr Brötchen geschmeckt hat.",
+      "pt": "A Frau Hug, aliás, perguntou se você gostou do pãozinho dela."
+    },
+    {
+      "id": "opa-bggh41",
+      "file": "opa-bggh41.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Schön gesagt, aber Martina Seidel hat schon ein Schild mit einem Glas; noch einmal.",
+      "pt": "Bem dito, mas a Martina Seidel já tem um letreiro com um copo; de novo."
     },
     {
       "id": "lena-1ge8mf3",

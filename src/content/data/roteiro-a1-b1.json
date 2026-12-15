@@ -1,0 +1,1130 @@
+{
+ "v": 1,
+ "id": "roteiro-de-a1-b1",
+ "lang": "de",
+ "titulo": "Ano de estrada: de Freiburg a Strasbourg",
+ "premissa": "Um ano de Wanderbuch na fronteira do Reno: cada mestre empresta uma frase, cada carimbo prova uma frase dita sem ajuda. O nível sugere o suporte; nenhuma porta se fecha.",
+ "bloqueadoPorNivel": false,
+ "arcos": [
+  {
+   "id": "a1-primeiras-marcas",
+   "titulo": "Primeiras marcas",
+   "nivel": "A1",
+   "resumo": "Freiburg ensina a pedir, perguntar e se virar. Cada mestre empresta uma frase; o Wanderbuch ganha o primeiro carimbo quando você a devolve sozinho.",
+   "semanas": [
+    {
+     "id": "s01",
+     "n": 1,
+     "titulo": "Palavras emprestadas",
+     "nivelSugerido": "A1",
+     "cidade": "freiburg",
+     "estado": "jogavel",
+     "gancho": "O Opa Schreiner olha seu Wanderbuch vazio: \"Três pessoas vão te emprestar uma frase. Depois você me devolve.\"",
+     "curriculo": [
+      "de.can.perguntar-sobre-coisas",
+      "de.gram.perguntas-w",
+      "de.can.pedir-informacao-e-ajuda",
+      "de.can.tratar-por-du-ou-sie",
+      "de.can.despedir-se"
+     ],
+     "vocab": [
+      "leihen",
+      "höflich",
+      "das Brötchen",
+      "die Brezel",
+      "die Bäckerei",
+      "die Werkstatt"
+     ],
+     "voltam": [],
+     "estruturas": [
+      "Wie heißt das?",
+      "Können Sie mir helfen? (Sie × du)",
+      "Wissen Sie, wo …? (só reconhecer; produzir é A2)"
+     ],
+     "moradores": [
+      "opa",
+      "hug",
+      "sommer",
+      "seidel"
+     ],
+     "cenarios": [
+      "oficina do Opa atrás do Münster",
+      "Bäckerei Hug",
+      "oficina da Frau Sommer",
+      "Weinstube"
+     ],
+     "modalidades": [
+      {
+       "skill": "leitura",
+       "modalidade": "escolha-dialogo",
+       "desafio": "freiburg-roteiro-convite",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "vocabulario",
+       "modalidade": "escolha-dialogo",
+       "desafio": "freiburg-roteiro-emprestimo",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "desafio": "freiburg-roteiro-virada",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "vocabulario",
+       "modalidade": "escolha-dialogo",
+       "desafio": "freiburg-roteiro-ritual",
+       "contaComo": "exposicao"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:brezel",
+       "npc": "seidel",
+       "intencao": "A Brezel da manhã volta à noite, com vinho: outra hora, outro uso.",
+       "node": "seidel_leihwort"
+      },
+      {
+       "flag": "rev:brezel",
+       "npc": "opa",
+       "intencao": "A Brezel vira placa de guilda: reconhecer o ofício, não comprar.",
+       "node": "opa_wort"
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "hug",
+       "oQue": "Wie heißt das? diante do balcão"
+      },
+      {
+       "npc": "sommer",
+       "oQue": "Sie ou du: pedir ajuda do jeito certo"
+      },
+      {
+       "npc": "seidel",
+       "oQue": "Wissen Sie, wo …? à noite"
+      },
+      {
+       "npc": "opa",
+       "oQue": "devolver as frases sem tradução"
+      }
+     ],
+     "ritual": {
+      "id": "ein-schild-ein-wort",
+      "titulo": "Ein Schild, ein Wort",
+      "npc": "opa",
+      "node": "opa_wort",
+      "minutos": 2,
+      "descricao": "O Opa serra uma placa de ofício e pergunta de quem é. Dois minutos, uma palavra, todo dia que você passar."
+     },
+     "marca": {
+      "id": "stempel-opa",
+      "titulo": "Stempel · Werkstatt Schreiner",
+      "npc": "opa",
+      "flag": "wb:fr:stempel",
+      "item": "wanderbuch-stempel-opa",
+      "evidencia": "demonstrado"
+     },
+     "virada": {
+      "node": "opa_probe",
+      "npc": "opa",
+      "flag": "wb:fr:zurueck",
+      "tentativa": "wb:fr:probe",
+      "desafio": "freiburg-roteiro-virada",
+      "descricao": "o Opa vira visitante e você devolve a pergunta, sem tradução",
+      "seErrar": "O Opa reformula com gestos e fica esperando; a lacuna continua e dá para voltar outro dia."
+     },
+     "fio": "palavras-emprestadas",
+     "etapas": [
+      "wb:fr:offen",
+      "wb:fr:hug",
+      "wb:fr:sommer",
+      "wb:fr:seidel",
+      "wb:fr:stempel"
+     ],
+     "quest": "freiburg-roteiro-arco1"
+    },
+    {
+     "id": "s02",
+     "n": 2,
+     "titulo": "Markt und Zahlen",
+     "nivelSugerido": "A1",
+     "cidade": "freiburg",
+     "estado": "planejada",
+     "gancho": "O Yilmaz grita os preços do dia no Münstermarkt. Quem entende o número leva a fruta mais fresca.",
+     "curriculo": [
+      "de.can.contar-ate-vinte",
+      "de.can.fazer-compras-de-alimentos",
+      "de.gram.moegen-e-moechten",
+      "de.can.pagar-e-pedir-a-conta"
+     ],
+     "vocab": [
+      "das Obst",
+      "das Gemüse",
+      "die Erdbeere",
+      "frisch",
+      "kosten",
+      "der Euro"
+     ],
+     "voltam": [
+      "das Brötchen",
+      "höflich"
+     ],
+     "estruturas": [
+      "Was kostet …?",
+      "Ich möchte …",
+      "números até vinte"
+     ],
+     "moradores": [
+      "yilmaz",
+      "hug",
+      "meier"
+     ],
+     "cenarios": [
+      "Münstermarkt",
+      "Bäckerei Hug"
+     ],
+     "modalidades": [
+      {
+       "skill": "escuta",
+       "modalidade": "escuta-identificar",
+       "audio": "yilmaz-7qsvv6.mp3",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "vocabulario",
+       "modalidade": "escolha-dialogo",
+       "contaComo": "exposicao"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:preis",
+       "npc": "yilmaz",
+       "intencao": "O preço volta como pechincha amigável, não como conta."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "yilmaz",
+       "oQue": "perguntar o preço e repetir a conta"
+      },
+      {
+       "npc": "hug",
+       "oQue": "pedir Brötchen com möchte"
+      }
+     ],
+     "ritual": {
+      "id": "preco-do-dia",
+      "titulo": "Preço do dia",
+      "npc": "yilmaz",
+      "minutos": 2,
+      "descricao": "O Yilmaz anuncia um preço em voz alta; você diz quanto paga por duas."
+     },
+     "marca": {
+      "id": "stempel-markt",
+      "titulo": "Stempel · Münstermarkt",
+      "npc": "yilmaz",
+      "flag": "wb:fr:markt",
+      "evidencia": "demonstrado"
+     }
+    },
+    {
+     "id": "s03",
+     "n": 3,
+     "titulo": "Wege am Bächle",
+     "nivelSugerido": "A1",
+     "cidade": "freiburg",
+     "estado": "planejada",
+     "gancho": "Um passante está perdido entre os Bächle. Você já sabe pedir ajuda; agora é você quem explica o caminho.",
+     "curriculo": [
+      "de.can.perguntar-e-dar-caminho",
+      "de.can.nomear-lugares-na-cidade",
+      "de.gram.dativo-com-mit-e-lugar",
+      "de.can.localizar-com-dativo"
+     ],
+     "vocab": [
+      "der Bahnhof",
+      "die Apotheke",
+      "hinter",
+      "neben",
+      "links",
+      "rechts"
+     ],
+     "voltam": [
+      "die Bäckerei",
+      "leihen"
+     ],
+     "estruturas": [
+      "Wo ist …?",
+      "hinter dem / neben der …",
+      "Gehen Sie links!"
+     ],
+     "moradores": [
+      "passant",
+      "hoffmann",
+      "mia"
+     ],
+     "cenarios": [
+      "Bächle da Altstadt",
+      "Martinstor",
+      "praça do Münster"
+     ],
+     "modalidades": [
+      {
+       "skill": "escuta",
+       "modalidade": "escuta-identificar",
+       "audio": "passant-1c78hmr.mp3",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-placa",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:nebenan",
+       "npc": "hoffmann",
+       "intencao": "\"Nebenan\" volta para falar de vizinho, não de lugar."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "passant",
+       "oQue": "entender \"hinter dem Bahnhof, neben der Apotheke\""
+      },
+      {
+       "npc": "hoffmann",
+       "oQue": "dar o caminho para a Bäckerei"
+      }
+     ],
+     "ritual": {
+      "id": "um-caminho-por-dia",
+      "titulo": "Um caminho por dia",
+      "npc": "passant",
+      "minutos": 3,
+      "descricao": "Alguém pergunta um lugar; você responde com uma preposição só."
+     }
+    },
+    {
+     "id": "s04",
+     "n": 4,
+     "titulo": "Werkstatt-Woche",
+     "nivelSugerido": "A1",
+     "cidade": "freiburg",
+     "estado": "planejada",
+     "gancho": "A Frau Sommer precisa de um aprendiz por uma semana. Ela não traduz nada: o dia de trabalho é a aula.",
+     "curriculo": [
+      "de.can.falar-de-trabalho-e-profissao",
+      "de.can.falar-da-rotina-diaria",
+      "de.gram.verbos-separaveis",
+      "de.can.entender-e-dizer-horas"
+     ],
+     "vocab": [
+      "arbeiten",
+      "die Uhr",
+      "anfangen",
+      "aufhören",
+      "der Meister"
+     ],
+     "voltam": [
+      "die Werkstatt",
+      "frisch",
+      "neben"
+     ],
+     "estruturas": [
+      "Ich fange um acht an.",
+      "Wann hörst du auf?",
+      "verbo separável no fim"
+     ],
+     "moradores": [
+      "sommer",
+      "opa",
+      "lukas"
+     ],
+     "cenarios": [
+      "oficina da Frau Sommer",
+      "oficina do Opa"
+     ],
+     "modalidades": [
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-placa",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:nagel",
+       "npc": "sommer",
+       "intencao": "O prego volta como ferramenta do seu dia, não como palavra solta."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "sommer",
+       "oQue": "contar a rotina da oficina"
+      },
+      {
+       "npc": "opa",
+       "oQue": "dizer a hora certa de abrir"
+      }
+     ],
+     "ritual": {
+      "id": "ein-schild-ein-wort",
+      "titulo": "Ein Schild, ein Wort",
+      "npc": "opa",
+      "node": "opa_wort",
+      "minutos": 2,
+      "descricao": "O Opa serra uma placa de ofício e pergunta de quem é. Dois minutos, uma palavra, todo dia que você passar."
+     },
+     "marca": {
+      "id": "stempel-sommer",
+      "titulo": "Stempel · Werkstatt Sommer",
+      "npc": "sommer",
+      "flag": "wb:fr:alltag",
+      "evidencia": "demonstrado"
+     },
+     "virada": {
+      "node": "sommer_alltag",
+      "npc": "sommer",
+      "flag": "wb:fr:alltag",
+      "descricao": "a Frau Sommer pergunta seu dia e espera a resposta, sem glosa",
+      "seErrar": "Ela mostra o relógio e pergunta de novo, mais devagar; nada se fecha."
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2-rio-acima",
+   "titulo": "Rio acima",
+   "nivel": "A2",
+   "resumo": "Freiburg pede histórias: o que aconteceu, por quê, para quem. O Joris começa a falar do Reno e da ponte para Strasbourg.",
+   "semanas": [
+    {
+     "id": "s05",
+     "n": 5,
+     "titulo": "Was ist passiert?",
+     "nivelSugerido": "A2",
+     "cidade": "freiburg",
+     "estado": "planejada",
+     "gancho": "O Bächle subiu durante a noite. Todo mundo conta a sua versão; a Martina quer ouvir a sua.",
+     "curriculo": [
+      "de.can.contar-o-que-fez-no-passado",
+      "de.gram.perfekt-regulares-e-ieren",
+      "de.gram.perfekt-irregulares-e-sein",
+      "de.can.relatar-passado-e-justificar"
+     ],
+     "vocab": [
+      "gestern",
+      "passiert",
+      "der Fluss",
+      "nass",
+      "das Wasser"
+     ],
+     "voltam": [
+      "der Bahnhof",
+      "die Werkstatt"
+     ],
+     "estruturas": [
+      "Ich habe … gemacht.",
+      "Ich bin … gegangen.",
+      "Was ist passiert?"
+     ],
+     "moradores": [
+      "passant",
+      "seidel",
+      "nico"
+     ],
+     "cenarios": [
+      "beira do Dreisam",
+      "Weinstube"
+     ],
+     "modalidades": [
+      {
+       "skill": "escuta",
+       "modalidade": "escuta-identificar",
+       "audio": "passant-19j0422.mp3",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:wind",
+       "npc": "nico",
+       "intencao": "O vento volta como desculpa do atraso, contado no passado."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "seidel",
+       "oQue": "contar o dia em três frases"
+      },
+      {
+       "npc": "nico",
+       "oQue": "perguntar o que ele viu"
+      }
+     ],
+     "ritual": {
+      "id": "diario-de-bordo",
+      "titulo": "Diário de bordo",
+      "npc": "seidel",
+      "minutos": 3,
+      "descricao": "Na Weinstube, três frases sobre o seu dia, no Perfekt."
+     },
+     "marca": {
+      "id": "stempel-weinstube",
+      "titulo": "Stempel · Weinstube Seidel",
+      "npc": "seidel",
+      "flag": "wb:fr:erzaehlt",
+      "evidencia": "demonstrado"
+     }
+    },
+    {
+     "id": "s06",
+     "n": 6,
+     "titulo": "Weil und deshalb",
+     "nivelSugerido": "A2",
+     "cidade": "freiburg",
+     "estado": "planejada",
+     "gancho": "O Lenz e a Frau Vogt discordam sobre a nova ciclovia. Cada um quer você do lado dele: dê sua razão.",
+     "curriculo": [
+      "de.gram.oracao-com-weil",
+      "de.gram.deshalb-e-trotzdem",
+      "de.can.dar-opiniao-simples",
+      "de.can.expressar-agrado-e-desagrado"
+     ],
+     "vocab": [
+      "weil",
+      "deshalb",
+      "trotzdem",
+      "die Meinung",
+      "lieber"
+     ],
+     "voltam": [
+      "höflich",
+      "frisch"
+     ],
+     "estruturas": [
+      "…, weil ich … (verbo no fim)",
+      "Deshalb …",
+      "Trotzdem …"
+     ],
+     "moradores": [
+      "lenz",
+      "vogt",
+      "sommer"
+     ],
+     "cenarios": [
+      "Rathausplatz",
+      "oficina da Frau Sommer"
+     ],
+     "modalidades": [
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-identificar",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:nagel",
+       "npc": "lenz",
+       "intencao": "O prego da semana 4 volta como argumento sobre consertar em vez de comprar."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "lenz",
+       "oQue": "dar uma razão com weil"
+      },
+      {
+       "npc": "vogt",
+       "oQue": "discordar com trotzdem, sem brigar"
+      }
+     ],
+     "ritual": {
+      "id": "por-que-em-uma-frase",
+      "titulo": "Por quê? em uma frase",
+      "npc": "sommer",
+      "minutos": 2,
+      "descricao": "A Frau Sommer pergunta \"Warum?\"; você responde com weil, uma frase só."
+     }
+    },
+    {
+     "id": "s07",
+     "n": 7,
+     "titulo": "Fragen für andere",
+     "nivelSugerido": "A2",
+     "cidade": "freiburg",
+     "estado": "planejada",
+     "gancho": "O Haruto quer pegar o trem para o Reno e não fala alemão. Você pergunta por ele.",
+     "curriculo": [
+      "de.gram.perguntas-indiretas",
+      "de.can.pedir-favor-e-resolver-mal-entendido",
+      "de.can.falar-de-mobilidade-e-trajetos",
+      "de.can.comprar-bilhete-e-tratar-viagem"
+     ],
+     "vocab": [
+      "die Fahrkarte",
+      "der Zug",
+      "umsteigen",
+      "die Grenze",
+      "die Brücke"
+     ],
+     "voltam": [
+      "der Bahnhof",
+      "leihen"
+     ],
+     "estruturas": [
+      "Wissen Sie, wann der Zug fährt?",
+      "Können Sie mir sagen, ob …?",
+      "Er möchte wissen, …"
+     ],
+     "moradores": [
+      "haruto",
+      "hoffmann",
+      "joris"
+     ],
+     "cenarios": [
+      "Hauptbahnhof",
+      "praça do Münster"
+     ],
+     "modalidades": [
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-placa",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:zug",
+       "npc": "joris",
+       "intencao": "O trem volta como plano de viagem, não como horário."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "haruto",
+       "oQue": "perguntar por ele no guichê"
+      },
+      {
+       "npc": "joris",
+       "oQue": "planejar a ponte para Strasbourg"
+      }
+     ],
+     "ritual": {
+      "id": "pergunta-de-outro",
+      "titulo": "Pergunta de outro",
+      "npc": "joris",
+      "minutos": 2,
+      "descricao": "O Joris diz o que um viajante quer saber; você transforma em pergunta indireta."
+     }
+    },
+    {
+     "id": "s08",
+     "n": 8,
+     "titulo": "Abschied von Freiburg",
+     "nivelSugerido": "A2",
+     "cidade": "freiburg",
+     "estado": "planejada",
+     "gancho": "O Joris parte no sábado. Antes, cada mestre dita uma frase do ofício para o seu Wanderbuch.",
+     "curriculo": [
+      "de.can.falar-de-planos-profissionais",
+      "de.gram.oracao-com-dass",
+      "de.can.parabenizar-e-expressar-emocoes",
+      "de.can.falar-de-oficina-e-conserto"
+     ],
+     "vocab": [
+      "der Abschied",
+      "versprechen",
+      "zurückkommen",
+      "das Handwerk"
+     ],
+     "voltam": [
+      "die Werkstatt",
+      "die Brücke",
+      "trotzdem"
+     ],
+     "estruturas": [
+      "Ich habe gelernt, dass …",
+      "Ich verspreche, dass …",
+      "Bis bald!"
+     ],
+     "moradores": [
+      "opa",
+      "joris",
+      "hug",
+      "yilmaz"
+     ],
+     "cenarios": [
+      "oficina do Opa",
+      "Bäckerei Hug",
+      "Münstermarkt"
+     ],
+     "modalidades": [
+      {
+       "skill": "escuta",
+       "modalidade": "escuta-identificar",
+       "audio": "yilmaz-za7y3t.mp3",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:brezel",
+       "npc": "hug",
+       "intencao": "A Brezel da semana 1 volta como presente de despedida."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "opa",
+       "oQue": "dizer o que aprendeu com dass"
+      },
+      {
+       "npc": "hug",
+       "oQue": "despedir-se e prometer voltar"
+      }
+     ],
+     "ritual": {
+      "id": "ein-schild-ein-wort",
+      "titulo": "Ein Schild, ein Wort",
+      "npc": "opa",
+      "node": "opa_wort",
+      "minutos": 2,
+      "descricao": "O Opa serra uma placa de ofício e pergunta de quem é. Dois minutos, uma palavra, todo dia que você passar."
+     },
+     "marca": {
+      "id": "stempel-abschied",
+      "titulo": "Stempel · Abschied",
+      "npc": "opa",
+      "flag": "wb:fr:gelernt",
+      "evidencia": "demonstrado"
+     },
+     "virada": {
+      "node": "opa_gelernt",
+      "npc": "opa",
+      "flag": "wb:fr:gelernt",
+      "descricao": "o Opa pede que você conte ao Joris, sem glosa, o que aprendeu na oficina",
+      "seErrar": "O Joris pergunta de volta com uma palavra-chave; o Opa espera. Dá para tentar até o sábado e depois."
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1-alem-do-reno",
+   "titulo": "Além do Reno",
+   "nivel": "B1",
+   "resumo": "Strasbourg, do outro lado da ponte: o alemão vira ponte entre pessoas. Mediar, narrar o ano, aconselhar um amigo.",
+   "semanas": [
+    {
+     "id": "s09",
+     "n": 9,
+     "titulo": "Über die Brücke",
+     "nivelSugerido": "B1",
+     "cidade": "strasbourg",
+     "estado": "planejada",
+     "gancho": "Na ponte do Reno, o Joris pergunta: \"Als du in Freiburg angekommen bist, was hast du gedacht?\"",
+     "curriculo": [
+      "de.can.falar-de-viagem-e-destinos",
+      "de.gram.oracao-com-als-e-wenn",
+      "de.can.contar-um-evento"
+     ],
+     "vocab": [
+      "drüben",
+      "früher",
+      "damals",
+      "ankommen"
+     ],
+     "voltam": [
+      "die Brücke",
+      "der Zug",
+      "die Grenze"
+     ],
+     "estruturas": [
+      "Als ich … ankam, …",
+      "Wenn ich … bin, …",
+      "Früher …, heute …"
+     ],
+     "moradores": [
+      "joris",
+      "bastien"
+     ],
+     "cenarios": [
+      "ponte do Reno",
+      "Petite France"
+     ],
+     "modalidades": [
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-placa",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:zug",
+       "npc": "bastien",
+       "intencao": "O trem volta como lembrança da viagem, contado com als."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "joris",
+       "oQue": "contar a chegada em Freiburg com als"
+      },
+      {
+       "npc": "bastien",
+       "oQue": "achar as placas bilíngues da ponte"
+      }
+     ],
+     "ritual": {
+      "id": "palavra-de-fronteira",
+      "titulo": "Palavra de fronteira",
+      "npc": "joris",
+      "minutos": 2,
+      "descricao": "O Joris diz uma palavra em alemão; você acha o par francês numa placa da cidade."
+     },
+     "ponte": "Strasbourg fala francês; o alemão vive na boca do Joris (Wandergeselle), dos vizinhos de Kehl e no Elsässisch dos mais velhos. B1 aqui é mediar: contar em alemão o que se viu em francês.",
+     "lacunaCurriculo": "O currículo de alemão ainda não tem itens B1: a semana reusa itens A2 em tarefas de B1 (mediar, narrar, aconselhar)."
+    },
+    {
+     "id": "s10",
+     "n": 10,
+     "titulo": "Was man hier sagt",
+     "nivelSugerido": "B1",
+     "cidade": "strasbourg",
+     "estado": "planejada",
+     "gancho": "A Marguerite fala Elsässisch com o Joris e francês com o Roux. Você explica a um viajante alemão o que ela quis dizer.",
+     "curriculo": [
+      "de.can.deduzir-sentido-e-explicar",
+      "de.gram.oracao-relativa-nom-akk",
+      "de.can.falar-de-cultura-e-historia"
+     ],
+     "vocab": [
+      "erklären",
+      "bedeuten",
+      "der Dialekt",
+      "die Gegend"
+     ],
+     "voltam": [
+      "höflich",
+      "die Meinung"
+     ],
+     "estruturas": [
+      "Das ist ein Wort, das …",
+      "Sie meint, dass …",
+      "Das bedeutet …"
+     ],
+     "moradores": [
+      "marguerite",
+      "joris",
+      "roux"
+     ],
+     "cenarios": [
+      "Grande Île",
+      "banca do Roux"
+     ],
+     "modalidades": [
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-identificar",
+       "contaComo": "exposicao"
+      },
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:geschichte",
+       "npc": "marguerite",
+       "intencao": "A história volta como memória da região, não como lição."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "marguerite",
+       "oQue": "perguntar o que uma palavra quer dizer"
+      },
+      {
+       "npc": "joris",
+       "oQue": "explicar com uma oração relativa"
+      }
+     ],
+     "ritual": {
+      "id": "uma-palavra-explicada",
+      "titulo": "Uma palavra explicada",
+      "npc": "joris",
+      "minutos": 3,
+      "descricao": "Uma palavra regional por dia, explicada com \"das ist …, das …\"."
+     },
+     "ponte": "Strasbourg fala francês; o alemão vive na boca do Joris (Wandergeselle), dos vizinhos de Kehl e no Elsässisch dos mais velhos. B1 aqui é mediar: contar em alemão o que se viu em francês.",
+     "lacunaCurriculo": "O currículo de alemão ainda não tem itens B1: a semana reusa itens A2 em tarefas de B1 (mediar, narrar, aconselhar)."
+    },
+    {
+     "id": "s11",
+     "n": 11,
+     "titulo": "Ein Rat unter Freunden",
+     "nivelSugerido": "B1",
+     "cidade": "strasbourg",
+     "estado": "planejada",
+     "gancho": "O Théo não sabe se deixa a música por um emprego. Ele pede seu conselho, em alemão, porque \"você é de fora\".",
+     "curriculo": [
+      "de.gram.konjunktiv-ii-sollte",
+      "de.gram.konjunktiv-ii-koennte",
+      "de.can.propor-atividades-e-reagir"
+     ],
+     "vocab": [
+      "der Rat",
+      "vorschlagen",
+      "die Entscheidung",
+      "ehrlich"
+     ],
+     "voltam": [
+      "trotzdem",
+      "weil",
+      "versprechen"
+     ],
+     "estruturas": [
+      "Du solltest …",
+      "An deiner Stelle würde ich …",
+      "Du könntest …"
+     ],
+     "moradores": [
+      "theo",
+      "lucie",
+      "joris"
+     ],
+     "cenarios": [
+      "beira do Ill",
+      "mesa da Lucie"
+     ],
+     "modalidades": [
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-identificar",
+       "contaComo": "exposicao"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:wahrheit",
+       "npc": "lucie",
+       "intencao": "A verdade volta como franqueza entre amigos."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "theo",
+       "oQue": "dar um conselho com sollte"
+      },
+      {
+       "npc": "lucie",
+       "oQue": "propor uma saída com könnte"
+      }
+     ],
+     "ritual": {
+      "id": "conselho-do-dia",
+      "titulo": "Conselho do dia",
+      "npc": "lucie",
+      "minutos": 2,
+      "descricao": "A Lucie conta um problema pequeno; você responde com um conselho só."
+     },
+     "ponte": "Strasbourg fala francês; o alemão vive na boca do Joris (Wandergeselle), dos vizinhos de Kehl e no Elsässisch dos mais velhos. B1 aqui é mediar: contar em alemão o que se viu em francês.",
+     "lacunaCurriculo": "O currículo de alemão ainda não tem itens B1: a semana reusa itens A2 em tarefas de B1 (mediar, narrar, aconselhar)."
+    },
+    {
+     "id": "s12",
+     "n": 12,
+     "titulo": "Das Wanderbuch erzählt",
+     "nivelSugerido": "B1",
+     "cidade": "strasbourg",
+     "estado": "planejada",
+     "gancho": "O Henri quer gravar a placa do seu ano de estrada. Antes, você conta o ano inteiro, carimbo por carimbo.",
+     "curriculo": [
+      "de.can.apresentar-um-tema-curto",
+      "de.can.relatar-passado-e-justificar",
+      "de.gram.oracao-com-dass",
+      "de.gram.oracao-relativa-nom-akk"
+     ],
+     "vocab": [
+      "das Jahr",
+      "die Reise",
+      "unterwegs",
+      "erzählen"
+     ],
+     "voltam": [
+      "leihen",
+      "die Werkstatt",
+      "das Brötchen"
+     ],
+     "estruturas": [
+      "Zuerst …, dann …, am Ende …",
+      "Der Mensch, der mir … geliehen hat, …",
+      "Ich habe gelernt, dass …"
+     ],
+     "moradores": [
+      "henri",
+      "joris",
+      "marguerite"
+     ],
+     "cenarios": [
+      "ateliê do Henri",
+      "Cathédrale"
+     ],
+     "modalidades": [
+      {
+       "skill": "fala",
+       "modalidade": "fala-livre",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "escrita",
+       "modalidade": "escrita-curta",
+       "contaComo": "demonstrado"
+      },
+      {
+       "skill": "leitura",
+       "modalidade": "leitura-identificar",
+       "contaComo": "exposicao"
+      }
+     ],
+     "reencontros": [
+      {
+       "flag": "rev:brezel",
+       "npc": "joris",
+       "intencao": "A Brezel da semana 1 volta como fecho da história."
+      }
+     ],
+     "praticar": [
+      {
+       "npc": "henri",
+       "oQue": "apresentar o Wanderbuch em dois minutos"
+      },
+      {
+       "npc": "joris",
+       "oQue": "lembrar quem emprestou a primeira frase"
+      }
+     ],
+     "ritual": {
+      "id": "um-carimbo-uma-frase",
+      "titulo": "Um carimbo, uma frase",
+      "npc": "henri",
+      "minutos": 3,
+      "descricao": "Para cada carimbo do Wanderbuch, uma frase sobre quem o deu."
+     },
+     "marca": {
+      "id": "stempel-henri",
+      "titulo": "Gravura · Atelier Henri",
+      "npc": "henri",
+      "flag": "wb:sx:erzaehlt",
+      "evidencia": "demonstrado"
+     },
+     "virada": {
+      "node": "henri_wanderbuch",
+      "npc": "henri",
+      "flag": "wb:sx:erzaehlt",
+      "descricao": "contar o ano ao Henri sem glosa, do primeiro carimbo ao último",
+      "seErrar": "O Henri aponta o carimbo seguinte e pergunta só \"Und dann?\"; nada se perde."
+     },
+     "ponte": "Strasbourg fala francês; o alemão vive na boca do Joris (Wandergeselle), dos vizinhos de Kehl e no Elsässisch dos mais velhos. B1 aqui é mediar: contar em alemão o que se viu em francês.",
+     "lacunaCurriculo": "O currículo de alemão ainda não tem itens B1: a semana reusa itens A2 em tarefas de B1 (mediar, narrar, aconselhar)."
+    }
+   ]
+  }
+ ]
+}

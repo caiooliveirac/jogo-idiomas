@@ -13,6 +13,7 @@ import { gerarPraticaDeOcorrencia, listarOcorrenciasAjuda, type FuncaoAjuda } fr
 import { niveisPorItem } from '../core/conversa/motor.ts'
 import type { Evidencia, Ficha, OrigemEvidencia } from '../core/conversa/tipos.ts'
 import type { CurriculoIdioma, ItemCurriculo } from '../core/curriculo.ts'
+import { avaliarRoteiro, recomendarSuporte, type EstadoJogador, type Roteiro } from '../core/roteiro.ts'
 import type { CityContent, Level, Line } from '../core/types.ts'
 import type { VocabEntry } from '../core/vocab.ts'
 import { ESTADO_ROTULO, type Conta, type EstadoSinc, type PainelConta } from './conta.ts'
@@ -21,7 +22,7 @@ import {
   buscarOcorrenciaAjuda, estatisticasPorSubacao, idiomasDisponiveisAjudas, lerEstatisticasAjudas, lerMemoriaAjudas,
   POR_PAGINA_AJUDAS, renderDetalheOcorrenciaAjuda, renderPainelAjudas, resumoChamadaAjudas, sincronizarAjudas,
 } from './progresso-ajudas.ts'
-import { nomeDoLugar } from './trilha.ts'
+import { nomeDoLugar, renderRoteiroHtml } from './trilha.ts'
 import { esc } from './vocab.ts'
 
 export type Area = 'resumo' | 'fazer' | 'habilidades' | 'repertorio' | 'revisoes' | 'percurso' | 'historico' | 'ajudas'
@@ -31,7 +32,7 @@ export const AREAS: readonly { id: Area; titulo: string; sub: string }[] = [
   { id: 'habilidades', titulo: 'Habilidades', sub: 'leitura, escuta, fala, escrita e interação' },
   { id: 'repertorio', titulo: 'Repertório', sub: 'palavras, expressões, construções e variantes' },
   { id: 'revisoes', titulo: 'Revisões e dificuldades', sub: 'o que reencontrar e por quê' },
-  { id: 'percurso', titulo: 'Percurso do idioma', sub: 'lições, fonte, cobertura e onde praticar' },
+  { id: 'percurso', titulo: 'Percurso do idioma', sub: 'roteiro por semanas, lições, fonte e onde praticar' },
   { id: 'historico', titulo: 'Histórico', sub: 'episódios pessoais com evidência' },
   { id: 'ajudas', titulo: 'Ajudas na conversa', sub: 'tradutor, apoios, ocorrências e prática' },
 ]
@@ -68,6 +69,8 @@ export interface DepsProgresso {
   /** Toca o áudio gravado da fala, se existir. */
   temAudio?(l: Line): boolean
   tocar?(l: Line): void
+  /** Roteiro A1→B1 do idioma e o estado do jogo (flags, itens, perfil, vocabulário): mostrado no Percurso, nunca tranca. */
+  roteiro?(): { roteiro: Roteiro; estado: EstadoJogador; cidades: Record<string, CityContent | undefined>; cidadeAtual?: string } | undefined
   /** Leva o herói até o morador (fecha o Caderno). Devolve false se ele não está na rua. */
   irAteMorador?(npc: string): boolean
   aoFechar?(): void
@@ -626,7 +629,13 @@ export function criarProgresso(d: DepsProgresso) {
       desenharLista()
     } else if (tela.t === 'habilidades') corpo.innerHTML = renderHabilidades(linhasDeHabilidade(d.conta.painel(l).hab, { city: d.city(), fichas: d.fichas() }), agora)
     else if (tela.t === 'revisoes') corpo.innerHTML = renderRevisoes(revisoes(), l, agora)
-    else if (tela.t === 'percurso') { const c = d.curriculo(); corpo.innerHTML = c ? renderPercurso(percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()), d.city()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>' }
+    else if (tela.t === 'percurso') {
+      const c = d.curriculo()
+      const rt = d.roteiro?.()
+      const roteiroHtml = rt ? (() => { const av = avaliarRoteiro(rt.roteiro, rt.estado); return renderRoteiroHtml(rt.roteiro, av, recomendarSuporte(rt.roteiro, av, rt.estado), rt.cidades, rt.cidadeAtual) })() : ''
+      const licoes = c ? renderPercurso(percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()), d.city()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>'
+      corpo.innerHTML = roteiroHtml ? `${roteiroHtml}<h3 class="pg-percurso-t">Lições do currículo (livres)</h3>${licoes}` : licoes
+    }
     else if (tela.t === 'historico') desenharHistorico()
     else if (tela.t === 'ajudas') desenharAjudas()
     else if (tela.t === 'ocorrencia-ajuda') {

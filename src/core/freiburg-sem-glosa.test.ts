@@ -116,14 +116,15 @@ const checarSemVazamento = (
 describe('Freiburg: cena "Heute ohne Hilfe!" não ouve a resposta no nó pai (#643/#784)', () => {
   const agora = new Date(2026, 11, 7, 10, 0).getTime()
 
-  it('cobre todas as 12 cenas semGlosa de Freiburg', () => {
+  it('cobre todas as 12 cenas semGlosa de Freiburg (+ a virada do roteiro, testada em roteiro.test.ts)', () => {
     const semGlosa = new Set<string>()
     for (const nivel of NIVEIS) {
       for (const [id, node] of Object.entries(freiburg.dialog[nivel])) {
         if (node.semGlosa) semGlosa.add(id)
       }
     }
-    expect([...semGlosa].sort()).toEqual(PARES.map(p => `${p.npc}_ohne`).sort())
+    expect([...semGlosa].filter(id => id.endsWith('_ohne')).sort()).toEqual(PARES.map(p => `${p.npc}_ohne`).sort())
+    expect([...semGlosa].filter(id => !id.endsWith('_ohne'))).toEqual(['opa_probe'])
   })
 
   it('Selin (A1/A2/B1) e Mia (A1/A2/B1): convite visível e nenhuma fala exibida entrega Café ou gewinnen', () => {
