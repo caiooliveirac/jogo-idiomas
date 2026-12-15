@@ -3,7 +3,47 @@
 // Nada bloqueia (T-15): a "próxima" é sugestão. Regras: skill `jogo-curso`, vault `codigo/curriculo.md`.
 import { licoesDe, progressoLicoes, servidoPor, type CurriculoIdioma, type EvidenciaNivel } from '../core/curriculo.ts'
 import type { CityContent } from '../core/types.ts'
+import { avaliarProgressoRoteiro, recomendarSuporte, type EntradaProgressoRoteiro, type Roteiro } from '../core/roteiro.ts'
+import roteiroJson from '../content/data/roteiro-a1-b1.json' with { type: 'json' }
 import { esc } from './vocab.ts'
+
+/** Roteiro A1→B1 shipped (validado no gate de entrega). */
+export const ROTEIRO_A1_B1 = roteiroJson as unknown as Roteiro
+const PAPEL_ROTULO = { hospede: 'Hóspede — pedir e entender', colega: 'Colega — fazer junto', anfitriao: 'Anfitrião — ensinar quem chega' } as const
+
+/**
+ * Visualização viva do Roteiro no Wanderbuch: cartão da semana atual (suporte sugerido
+ * sem trava, carimbos, próximo passo na cidade) + as 12 semanas recolhidas por arco.
+ * Nada bloqueia: toda semana é sugestão, e as lições do currículo seguem logo abaixo.
+ */
+export function renderRoteiroHtml(entrada: EntradaProgressoRoteiro & { lang?: string } = { flags: [] }, roteiro: Roteiro = ROTEIRO_A1_B1): string {
+  const prog = avaliarProgressoRoteiro(roteiro, entrada)
+  const rec = recomendarSuporte(roteiro, entrada)
+  const atual = prog.atual
+  const cartao = atual ? `<div class="roteiro-atual">
+      <p><b>${esc(atual.semana.titulo)}</b> <small>${atual.semana.nivel} · ${esc(PAPEL_ROTULO[atual.semana.papel])}</small></p>
+      <p>Suporte sugerido: <b>${rec.nivelSuporte}</b> · foco em <b>${esc(rec.focoSkill)}</b>${rec.viradaPronta ? ' · <em>virada pronta: tente sem glosa</em>' : ''} <small>(sugestão — nada fica trancado)</small></p>
+      <p><small>${esc(rec.motivo)}</small></p>
+      <p>Ritual: ${esc(atual.semana.ritual)}</p>
+      <p>Próximo passo na cidade: <b>${esc(atual.semana.ondePraticar)}</b> · ${atual.etapasFeitas}/${atual.etapasTotal} etapas</p>
+    </div>` : '<p class="roteiro-atual">Wanderbuch completo: os 12 carimbos estão com você. 🎉</p>'
+  const arcos = roteiro.arcos.map(arco => {
+    const semanas = arco.semanas.map(s => {
+      const p = prog.semanas.find(x => x.semana.id === s.id)!
+      const carimbo = p.carimbada ? '●' : p.estado === 'em-curso' ? '◐' : '○'
+      return `<li class="roteiro-semana ${p.estado}" data-semana="${esc(s.id)}"><details${atual?.semana.id === s.id ? ' open' : ''}>
+        <summary class="alvo-toque"><span aria-hidden="true">${carimbo}</span> <b>${esc(s.titulo)}</b> <small>${esc(PAPEL_ROTULO[s.papel].split(' — ')[0])}</small></summary>
+        <p>${esc(s.ritual)}</p><p><small>Onde praticar: ${esc(s.ondePraticar)} · Palavras: ${s.vocabulario.map(esc).join(' · ')}</small></p>
+        <p><small>${s.etapas.map(e => `${e.virada ? '↯ ' : ''}${esc(e.titulo)}`).join(' → ')}</small></p>
+      </details></li>`
+    }).join('')
+    return `<h4 class="roteiro-arco">${esc(arco.titulo)}</h4><ol class="roteiro-lista">${semanas}</ol>`
+  }).join('')
+  return `<section class="roteiro" aria-label="Roteiro de aprendizado no Wanderbuch">
+    <h3>📖 Roteiro de aprendizado · Wanderbuch <small>${prog.carimbos} de ${prog.carimbosTotal} carimbos</small></h3>
+    <p><small>Três papéis, uma palavra: você pede como hóspede, faz junto como colega e ensina como anfitrião. O carimbo vem só do que você demonstrou sem ajuda.</small></p>
+    ${cartao}${arcos}</section>`
+}
 
 const ICONE = { firme: '✓', 'em-curso': '✱', nova: '○' } as const
 const NOME_FONTE = (c: CurriculoIdioma, id: string) => (c.fontes.find(f => f.id === id)?.obra ?? id).split(' · ').pop()!.replace(/\s*\(.*$/, '')

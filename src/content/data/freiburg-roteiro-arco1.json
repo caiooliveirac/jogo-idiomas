@@ -1,0 +1,236 @@
+{
+  "cityId": "freiburg",
+  "speakers": { "hanna": "Hanna", "kind": "Jonas" },
+  "npcs": [
+    { "id": "hanna", "who": "hanna", "storyletIds": ["roteiro-abertura", "roteiro-ritual"] },
+    { "id": "jonas", "who": "kind", "storyletIds": ["roteiro-virada"] }
+  ],
+  "lexicon": [
+    { "de": "das Wanderbuch", "pt": "o caderno de viagem do aprendiz (onde cada mestre carimba)", "re": "Wanderbuch" },
+    { "de": "der Stempel", "pt": "o carimbo", "re": "\\bStempel\\b" }
+  ],
+  "storylets": [
+    {
+      "id": "roteiro-abertura", "npcId": "hanna", "title": "A Hanna abre o seu Wanderbuch",
+      "summary": "Depois da primeira compra, a Hanna propõe a volta da manhã: cumprimentar, pedir e agradecer, todo dia com alguém.",
+      "entryNode": "roteiro_abertura", "nodes": ["roteiro_abertura"], "priority": 20,
+      "interests": ["roteiro", "wanderbuch", "feira"], "skills": ["leitura", "vocabulario"],
+      "challengeId": "freiburg-roteiro-morgenrunde",
+      "conditions": { "ifFlags": ["hanna:feito"], "notFlags": ["roteiro:abriu"] }
+    },
+    {
+      "id": "roteiro-ritual", "npcId": "hanna", "title": "Ritual da manhã na feira",
+      "summary": "A volta da manhã em prática: a palavra antiga volta na boca da Hanna, com outra intenção.",
+      "entryNode": "roteiro_ritual", "nodes": ["roteiro_ritual"], "priority": 19,
+      "interests": ["roteiro", "wanderbuch", "feira"], "skills": ["vocabulario", "fala"],
+      "challengeId": "freiburg-roteiro-morgenrunde",
+      "conditions": { "ifFlags": ["roteiro:abriu"], "notFlags": ["roteiro:ritual"] }
+    },
+    {
+      "id": "roteiro-virada", "npcId": "jonas", "title": "Virada: você ensina o Jonas",
+      "summary": "Sem tradução à vista, quem explica as cores dos barcos ao Jonas agora é você. Errar só faz ele perguntar de novo.",
+      "entryNode": "roteiro_virada", "nodes": ["roteiro_virada"], "priority": 20,
+      "interests": ["roteiro", "wanderbuch", "amizade"], "skills": ["fala", "vocabulario"],
+      "challengeId": "freiburg-roteiro-virada",
+      "conditions": { "ifFlags": ["roteiro:ritual"], "notFlags": ["roteiro:virada1"] }
+    }
+  ],
+  "challenges": [
+    {
+      "id": "freiburg-roteiro-morgenrunde", "v": 1, "lang": "de",
+      "titulo": "A volta da manhã no Wanderbuch",
+      "modalidade": "leitura-identificar", "skill": "leitura", "skillsSecundarias": ["vocabulario"],
+      "mecanismo": "Ler o convite da Hanna, aceitar a volta da manhã e cumprir o ritual pedindo na feira com as próprias palavras.",
+      "contexto": { "quest": "freiburg-roteiro-arco1", "no": "roteiro_abertura", "nos": ["roteiro_abertura", "roteiro_ritual"], "npc": "hanna", "fimFlags": ["roteiro:ritual"], "cena": "Na banca amarela da Münsterplatz, a Hanna carimba a primeira página do Wanderbuch." },
+      "porNivel": {
+        "A1": { "suporte": "Tradução sempre visível e frases curtas de cumprimento e pedido.", "complexidade": "Cumprimentar, pedir duas maçãs e agradecer." },
+        "A2": { "suporte": "Tradução ao tocar; a Hanna explica o ritual com mais detalhe.", "complexidade": "Entender por que o ritual se repete e variar o pedido." },
+        "B1": { "suporte": "Sem tradução automática; explicação completa da tradição do Wanderbuch.", "complexidade": "Combinar o ritual, negociar o pedido e reagir ao imprevisto." }
+      },
+      "evidencia": { "demonstrado": "Produzir o cumprimento e o pedido sem ajuda na primeira tentativa (producoes próprias).", "exposicao": "Concluir escolhendo entre opções guiadas ou consultando a tradução.", "exigeProducao": true },
+      "assistPermitida": ["nenhuma", "glosa", "repetir", "devagar", "escolha-guiada", "painel"],
+      "vocabAlvo": ["das Wanderbuch", "der Stempel", "der Apfel", "der Markt"],
+      "oportunidades": { "leitura": 2, "vocabulario": 2, "fala": 1 }
+    },
+    {
+      "id": "freiburg-roteiro-virada", "v": 1, "lang": "de",
+      "titulo": "Virada: ensinar as cores ao Jonas",
+      "modalidade": "fala-livre", "skill": "fala", "skillsSecundarias": ["vocabulario"],
+      "mecanismo": "Sem glosa, explicar ao Jonas as cores dos barcos com produção própria; o erro faz o Jonas reformular, nunca travar.",
+      "contexto": { "quest": "freiburg-roteiro-arco1", "no": "roteiro_virada", "nos": ["roteiro_virada"], "npc": "jonas", "fimFlags": ["roteiro:virada1"], "cena": "Junto ao Bächle, o Jonas segura o barco azul e pede a sua ajuda — agora quem ensina é você." },
+      "porNivel": {
+        "A1": { "suporte": "Cena sem glosa por escolha do jogador; o Jonas aponta e repete devagar.", "complexidade": "Dizer de que cor é cada barco numa frase curta." },
+        "A2": { "suporte": "Sem glosa; o Jonas faz uma segunda pergunta de confirmação.", "complexidade": "Explicar a diferença entre os dois barcos e confirmar." },
+        "B1": { "suporte": "Sem glosa e sem opções de cor à vista além da fala do Jonas.", "complexidade": "Explicar, justificar a escolha da cor e fechar a conversa sozinho." }
+      },
+      "evidencia": { "demonstrado": "Produção autônoma sem ajuda grava roteiro:virada-prova (setIfDemonstrated) e carimba o Wanderbuch.", "exposicao": "Clicar na resposta certa conclui a cena, mas não demonstra produção.", "exigeProducao": true },
+      "assistPermitida": ["nenhuma", "repetir", "devagar"],
+      "vocabAlvo": ["das Boot", "blau", "rot", "das Wanderbuch"],
+      "oportunidades": { "fala": 2, "vocabulario": 2 }
+    }
+  ],
+  "dialog": {
+    "A1": {
+      "roteiro_abertura": {
+        "curriculo": ["de.can.cumprimentar", "de.can.fazer-compras-de-alimentos"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Du bist wieder da!", "pt": "Bom dia! Você voltou!" },
+          { "who": "hanna", "de": "Hier: dein Wanderbuch! Ganz neu!", "pt": "Aqui: o seu caderno de viagem! Novinho!" },
+          { "who": "hanna", "de": "Jeden Morgen: Hallo sagen und kaufen!", "pt": "Toda manhã: dizer oi e fazer compras!" }
+        ],
+        "choices": [
+          { "de": "Guten Morgen, Hanna! Danke!", "pt": "Bom dia, Hanna! Obrigado!", "ok": true, "producoes": ["Guten Morgen! Danke schön!", "Hallo, Hanna! Danke!"], "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "rememberTag": "wanderbuch", "setFlags": ["roteiro:abriu"], "completeStorylet": "roteiro-abertura", "reward": { "xp": 15, "item": "wanderbuch-freiburg" }, "log": "A Hanna abriu o seu Wanderbuch: começa a volta da manhã." },
+            "reply": [{ "who": "hanna", "de": "Super! Morgen wieder, ja?", "pt": "Ótimo! Amanhã de novo, tá?" }] },
+          { "de": "Was ist ein Wanderbuch?", "pt": "O que é um Wanderbuch?", "ok": true, "info": true,
+            "reply": [{ "who": "hanna", "de": "Ein Buch für die Reise. Mit Stempel!", "pt": "Um caderno para a viagem. Com carimbo!" }] },
+          { "de": "Ein Zug, bitte.", "pt": "Um trem, por favor.", "ok": false,
+            "reply": [{ "who": "hanna", "de": "Haha, nein! Hier ist der Markt!", "pt": "Haha, não! Aqui é a feira!" }] }
+        ]
+      },
+      "roteiro_ritual": {
+        "curriculo": ["de.can.fazer-compras-de-alimentos", "de.can.contar-ate-vinte"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Wie immer?", "pt": "Bom dia! Como sempre?" },
+          { "who": "hanna", "de": "Die Äpfel sind heute ganz frisch!", "pt": "As maçãs estão bem fresquinhas hoje!", "if": "rev:apfel" },
+          { "who": "hanna", "de": "Was möchtest du heute?", "pt": "O que você quer hoje?" }
+        ],
+        "choices": [
+          { "de": "Zwei Äpfel, bitte!", "pt": "Duas maçãs, por favor!", "ok": true, "producoes": ["Ich möchte zwei Äpfel, bitte.", "Zwei Äpfel und eine Brezel, bitte."], "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "setFlags": ["roteiro:ritual"], "completeStorylet": "roteiro-ritual", "reward": { "xp": 15 }, "log": "Ritual da manhã cumprido na feira: a palavra antiga voltou em outra boca." },
+            "reply": [{ "who": "hanna", "de": "Hier! Und: ein Stempel ins Wanderbuch!", "pt": "Aqui! E: um carimbo no caderno de viagem!" }] },
+          { "de": "Eine Brezel, bitte!", "pt": "Um pretzel, por favor!", "ok": true, "info": true,
+            "reply": [{ "who": "hanna", "de": "Brezeln? Bei Frau Hug, da drüben!", "pt": "Pretzels? Na Frau Hug, ali do outro lado!" }] },
+          { "de": "Ein Boot, bitte.", "pt": "Um barco, por favor.", "ok": false,
+            "reply": [{ "who": "hanna", "de": "Ein Boot? Nein! Äpfel und Honig!", "pt": "Um barco? Não! Maçãs e mel!" }] }
+        ]
+      },
+      "roteiro_virada": {
+        "curriculo": ["de.can.nomear-cores", "de.can.cumprimentar"],
+        "semGlosa": true,
+        "lines": [
+          { "who": "kind", "de": "Hallo! Hilfe, bitte!", "pt": "Oi! Ajuda, por favor!" },
+          { "who": "kind", "de": "Mein Boot ist blau. Und Lenas Boot?", "pt": "Meu barco é azul. E o barco da Lena?" }
+        ],
+        "choices": [
+          { "de": "Das rote!", "pt": "O vermelho!", "ok": true, "producoes": ["Lenas Boot ist rot!", "Das rote Boot ist Lenas Boot."], "effect": "fechar",
+            "set": ["roteiro:virada-prova"], "setIfDemonstrated": ["roteiro:virada-prova"],
+            "consequences": { "affinityDelta": 1, "rememberTag": "ensinou", "setFlags": ["roteiro:virada1", "roteiro:carimbo1"], "completeStorylet": "roteiro-virada", "reward": { "xp": 25 }, "log": "Virada da semana 1: você ensinou as cores ao Jonas. Primeiro carimbo do Wanderbuch." },
+            "reply": [{ "who": "kind", "de": "Rot! Danke! Jetzt weiß ich es!", "pt": "Vermelho! Obrigado! Agora eu sei!" }] },
+          { "de": "Blau, bitte.", "pt": "Azul, por favor.", "ok": false,
+            "reply": [{ "who": "kind", "de": "Blau? Nein, blau ist meins! Nochmal?", "pt": "Azul? Não, o azul é meu! De novo?" }] },
+          { "de": "Ein Euro, bitte.", "pt": "Um euro, por favor.", "ok": false,
+            "reply": [{ "who": "kind", "de": "Haha! Welche Farbe hat Lenas Boot?", "pt": "Haha! De que cor é o barco da Lena?" }] }
+        ]
+      }
+    },
+    "A2": {
+      "roteiro_abertura": {
+        "curriculo": ["de.can.cumprimentar", "de.can.fazer-compras-de-alimentos"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Schön, dass du wieder da bist!", "pt": "Bom dia! Que bom que você voltou!" },
+          { "who": "hanna", "de": "Früher hatte jeder ein Wanderbuch auf der Reise.", "pt": "Antigamente, todo aprendiz tinha um caderno de viagem." },
+          { "who": "hanna", "de": "Jeden Morgen etwas kaufen, dann ein Stempel!", "pt": "Toda manhã uma comprinha, e então um carimbo!" }
+        ],
+        "choices": [
+          { "de": "Guten Morgen! Ich mache gern mit.", "pt": "Bom dia! Eu topo com prazer.", "ok": true, "producoes": ["Guten Morgen, Hanna! Gern, ich bin dabei!", "Danke! Das Wanderbuch ist eine schöne Idee."], "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "rememberTag": "wanderbuch", "setFlags": ["roteiro:abriu"], "completeStorylet": "roteiro-abertura", "reward": { "xp": 15, "item": "wanderbuch-freiburg" }, "log": "A Hanna abriu o seu Wanderbuch: começa a volta da manhã." },
+            "reply": [{ "who": "hanna", "de": "Gut! Wir sehen uns morgen früh.", "pt": "Combinado! Até amanhã de manhã." }] },
+          { "de": "Wer hat früher so ein Wanderbuch gehabt?", "pt": "Quem tinha um caderno desses antigamente?", "ok": true, "info": true,
+            "reply": [{ "who": "hanna", "de": "Die jungen Leute auf der Reise, von Stadt zu Stadt.", "pt": "Os aprendizes em viagem, de cidade em cidade." }] },
+          { "de": "Ich möchte einen Zug kaufen.", "pt": "Eu queria comprar um trem.", "ok": false,
+            "reply": [{ "who": "hanna", "de": "Einen Zug? Haha! Auf dem Markt gibt es Äpfel.", "pt": "Um trem? Haha! Na feira tem maçãs." }] }
+        ]
+      },
+      "roteiro_ritual": {
+        "curriculo": ["de.can.fazer-compras-de-alimentos", "de.can.contar-ate-vinte"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Der zweite Tag am Morgen!", "pt": "Bom dia! O segundo dia da volta da manhã!" },
+          { "who": "hanna", "de": "Die Äpfel sind heute besonders frisch und süß.", "pt": "As maçãs estão hoje especialmente frescas e doces.", "if": "rev:apfel" },
+          { "who": "hanna", "de": "Was darf es heute für dich sein?", "pt": "O que vai ser para você hoje?" }
+        ],
+        "choices": [
+          { "de": "Ich möchte zwei Äpfel, bitte.", "pt": "Eu queria duas maçãs, por favor.", "ok": true, "producoes": ["Zwei Äpfel, bitte, und ein Glas Honig.", "Heute nehme ich zwei Äpfel, bitte."], "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "setFlags": ["roteiro:ritual"], "completeStorylet": "roteiro-ritual", "reward": { "xp": 15 }, "log": "Ritual da manhã cumprido na feira: a palavra antiga voltou em outra boca." },
+            "reply": [{ "who": "hanna", "de": "Sehr gern! Der Stempel kommt ins Wanderbuch.", "pt": "Com prazer! O carimbo vai para o caderno de viagem." }] },
+          { "de": "Sind die Brezeln auch frisch?", "pt": "Os pretzels também estão frescos?", "ok": true, "info": true,
+            "reply": [{ "who": "hanna", "de": "Brezeln macht Frau Hug, gleich da drüben.", "pt": "Quem assa pretzel é a Frau Hug, logo ali." }] },
+          { "de": "Ich kaufe heute ein Boot hier.", "pt": "Hoje eu compro um barco aqui.", "ok": false,
+            "reply": [{ "who": "hanna", "de": "Ein Boot auf dem Markt? Das wäre neu!", "pt": "Um barco na feira? Isso seria novidade!" }] }
+        ]
+      },
+      "roteiro_virada": {
+        "curriculo": ["de.can.nomear-cores", "de.can.cumprimentar"],
+        "semGlosa": true,
+        "lines": [
+          { "who": "kind", "de": "Hallo! Kannst du mir kurz helfen?", "pt": "Oi! Você pode me ajudar rapidinho?" },
+          { "who": "kind", "de": "Mein Boot ist blau, aber welche Farbe hat Lenas Boot?", "pt": "Meu barco é azul, mas de que cor é o barco da Lena?" }
+        ],
+        "choices": [
+          { "de": "Das rote!", "pt": "O vermelho!", "ok": true, "producoes": ["Lenas Boot ist rot. Deins ist blau.", "Schau: Das rote Boot gehört Lena."], "effect": "fechar",
+            "set": ["roteiro:virada-prova"], "setIfDemonstrated": ["roteiro:virada-prova"],
+            "consequences": { "affinityDelta": 1, "rememberTag": "ensinou", "setFlags": ["roteiro:virada1", "roteiro:carimbo1"], "completeStorylet": "roteiro-virada", "reward": { "xp": 25 }, "log": "Virada da semana 1: você ensinou as cores ao Jonas. Primeiro carimbo do Wanderbuch." },
+            "reply": [{ "who": "kind", "de": "Alles klar: rot für Lena, blau für mich!", "pt": "Entendido: vermelho para a Lena, azul para mim!" }] },
+          { "de": "Es ist auch blau, glaube ich.", "pt": "Ele também é azul, eu acho.", "ok": false,
+            "reply": [{ "who": "kind", "de": "Nein, nur meins ist blau. Versuch es nochmal!", "pt": "Não, só o meu é azul. Tenta de novo!" }] },
+          { "de": "Das kostet einen Euro, Jonas.", "pt": "Isso custa um euro, Jonas.", "ok": false,
+            "reply": [{ "who": "kind", "de": "Haha, ich meine die Farbe von Lenas Boot!", "pt": "Haha, eu quis dizer a cor do barco da Lena!" }] }
+        ]
+      }
+    },
+    "B1": {
+      "roteiro_abertura": {
+        "curriculo": ["de.can.cumprimentar", "de.can.fazer-compras-de-alimentos"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Du gehörst ja schon fast zum Markt dazu.", "pt": "Bom dia! Você já é quase parte da feira." },
+          { "who": "hanna", "de": "Früher sind junge Leute mit einem Wanderbuch von Stadt zu Stadt gereist.", "pt": "Antigamente, os aprendizes viajavam de cidade em cidade com um caderno de viagem." },
+          { "who": "hanna", "de": "Jeder Meister hat einen Stempel gemacht. Zuerst bei mir!", "pt": "Cada mestre punha um carimbo nele. Começa por mim!" }
+        ],
+        "choices": [
+          { "de": "Guten Morgen! Sehr gern, der Morgen auf dem Markt gefällt mir.", "pt": "Bom dia! Com muito prazer, gostei da volta da manhã.", "ok": true, "producoes": ["Guten Morgen, Hanna! Ein Wanderbuch mit Stempeln, das klingt gut.", "Gern! Dann komme ich jetzt jeden Morgen kurz vorbei."], "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "rememberTag": "wanderbuch", "setFlags": ["roteiro:abriu"], "completeStorylet": "roteiro-abertura", "reward": { "xp": 15, "item": "wanderbuch-freiburg" }, "log": "A Hanna abriu o seu Wanderbuch: começa a volta da manhã." },
+            "reply": [{ "who": "hanna", "de": "Gut! Der erste Stempel ist der wichtigste.", "pt": "Combinado! O primeiro carimbo é o mais importante." }] },
+          { "de": "Wie lange waren die Leute unterwegs?", "pt": "Por quanto tempo os aprendizes viajavam?", "ok": true, "info": true,
+            "reply": [{ "who": "hanna", "de": "Oft drei Jahre und einen Tag, so erzählt man es.", "pt": "Muitas vezes três anos e um dia, é o que contam." }] },
+          { "de": "Ich hätte gern einen Zug vom Markt.", "pt": "Eu queria um trem da feira.", "ok": false,
+            "reply": [{ "who": "hanna", "de": "Einen Zug verkaufe ich nicht, aber die Äpfel sind frisch!", "pt": "Trem eu não vendo, mas as maçãs estão frescas!" }] }
+        ]
+      },
+      "roteiro_ritual": {
+        "curriculo": ["de.can.fazer-compras-de-alimentos", "de.can.contar-ate-vinte"],
+        "lines": [
+          { "who": "hanna", "de": "Guten Morgen! Du kommst jetzt jeden Morgen, wie schön!", "pt": "Bom dia! A volta da manhã já está virando hábito." },
+          { "who": "hanna", "de": "Die Äpfel sind heute früh frisch vom Baum gekommen.", "pt": "As maçãs vieram hoje cedo, fresquinhas da árvore.", "if": "rev:apfel" },
+          { "who": "hanna", "de": "Was darf ich dir heute in die Tüte packen?", "pt": "O que posso pôr na sua sacola hoje?" }
+        ],
+        "choices": [
+          { "de": "Ich nehme zwei Äpfel, bitte, wie gestern.", "pt": "Vou levar duas maçãs, por favor, como ontem.", "ok": true, "producoes": ["Zwei Äpfel, bitte. Die waren gestern sehr lecker.", "Heute nehme ich zwei Äpfel und ein Glas Honig."], "effect": "fechar",
+            "consequences": { "affinityDelta": 1, "setFlags": ["roteiro:ritual"], "completeStorylet": "roteiro-ritual", "reward": { "xp": 15 }, "log": "Ritual da manhã cumprido na feira: a palavra antiga voltou em outra boca." },
+            "reply": [{ "who": "hanna", "de": "Bitte schön! Und der Stempel für dein Wanderbuch.", "pt": "Aqui está! E o carimbo para o seu caderno de viagem." }] },
+          { "de": "Hat Frau Hug heute auch Brezeln gebacken?", "pt": "A Frau Hug também assou pretzels hoje?", "ok": true, "info": true,
+            "reply": [{ "who": "hanna", "de": "Bestimmt! Die Bäckerei ist gleich da drüben.", "pt": "Com certeza! A padaria é logo ali do outro lado." }] },
+          { "de": "Ich kaufe am liebsten ein Boot auf dem Markt.", "pt": "Prefiro comprar um barco na feira.", "ok": false,
+            "reply": [{ "who": "hanna", "de": "Boote gibt es am Bächle, hier gibt es Äpfel!", "pt": "Barco é no Bächle, aqui tem maçãs!" }] }
+        ]
+      },
+      "roteiro_virada": {
+        "curriculo": ["de.can.nomear-cores", "de.can.cumprimentar"],
+        "semGlosa": true,
+        "lines": [
+          { "who": "kind", "de": "Hallo! Gut, dass du da bist. Ich brauche deine Hilfe.", "pt": "Oi! Que bom que você está aqui. Preciso da sua ajuda." },
+          { "who": "kind", "de": "Ich weiß es nicht mehr. Welches Boot gehört Lena?", "pt": "Eu confundo os barcos sempre. Qual é o da Lena?" }
+        ],
+        "choices": [
+          { "de": "Das rote gehört Lena. Deins ist das blaue.", "pt": "O vermelho é da Lena. O seu é o azul.", "ok": true, "producoes": ["Lenas Boot ist rot, weil sie Rot am liebsten mag.", "Merk dir: rot für Lena und blau für dich."], "effect": "fechar",
+            "set": ["roteiro:virada-prova"], "setIfDemonstrated": ["roteiro:virada-prova"],
+            "consequences": { "affinityDelta": 1, "rememberTag": "ensinou", "setFlags": ["roteiro:virada1", "roteiro:carimbo1"], "completeStorylet": "roteiro-virada", "reward": { "xp": 25 }, "log": "Virada da semana 1: você ensinou as cores ao Jonas. Primeiro carimbo do Wanderbuch." },
+            "reply": [{ "who": "kind", "de": "Verstanden! Jetzt weiß ich es bestimmt!", "pt": "Entendido! Agora eu não confundo mais, com certeza." }] },
+          { "de": "Beide Boote sind blau, glaube ich.", "pt": "Os dois barcos são azuis, eu acho.", "ok": false,
+            "reply": [{ "who": "kind", "de": "Nein, nur meins ist blau. Erzähl es mir nochmal!", "pt": "Não, só o meu é azul. Conta de novo!" }] },
+          { "de": "Das Boot kostet einen Euro, Jonas.", "pt": "O barco custa um euro, Jonas.", "ok": false,
+            "reply": [{ "who": "kind", "de": "Haha, ich meine doch die Farbe, nicht den Preis!", "pt": "Haha, eu quis dizer a cor, não o preço!" }] }
+        ]
+      }
+    }
+  }
+}

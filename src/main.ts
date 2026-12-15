@@ -1226,6 +1226,12 @@ const progresso = conta ? criarProgresso({
     const cid = cidadeIdParaLang(l, cidadePreferida)
     return cid ? fichasCompletasDaCidade(cid) : undefined
   },
+  roteiroEntrada: () => ({
+    flags: [...new Set([...(ref.current?.state.flags ?? []), ...Object.values(saved.world ?? {}).flatMap(w => w.flags), ...Object.values(saved.progresso).flatMap(p => p.flags)])],
+    profile: ref.current?.state.profile ?? saved.profile,
+    vocab: ref.current?.state.vocab ?? saved.vocab,
+    lang: city.lang,
+  }),
   temAudio: l => hasAudio(l),
   tocar: l => { playLine(l) },
   irAteMorador: npcId => { if (!ref.current || !city.npcs.some(n => n.id === npcId)) return false; focusStreetNpc(ref.current, npcId); return true },

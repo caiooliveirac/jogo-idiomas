@@ -105,6 +105,19 @@
 .pg-aj-rec[data-status='recuperou'] { border-color: var(--verde-escuro); background: var(--verde-claro); }
 .pg-aj-rec[data-status='pendente'] { border-color: var(--ouro); background: var(--mostarda-claro); }
 .pg-aj-rec[data-status='intencao'] { border-color: #2b5b84; background: #eef4fa; }
+/* Roteiro de aprendizado no Wanderbuch (aba Percurso, #1073) */
+.roteiro { margin: 0 0 14px; }
+.roteiro h3 { margin: 0 0 4px; font: 700 17px/1.25 var(--letra-titulo); }
+.roteiro-atual { border: 2px solid var(--tinta); border-radius: var(--raio-m); background: var(--mostarda-claro, #fdf6df); padding: 10px 12px; margin: 8px 0; }
+.roteiro-atual p { margin: 4px 0; overflow-wrap: anywhere; }
+.roteiro-arco { margin: 12px 0 4px; font: 700 15px/1.25 var(--letra-titulo); }
+.roteiro-lista { list-style: none; margin: 0; padding: 0; }
+.roteiro-semana { border-left: 3px solid var(--borda); padding: 2px 8px; margin: 4px 0; }
+.roteiro-semana.carimbada { border-color: #5c8a4a; }
+.roteiro-semana.em-curso { border-color: #c9952e; }
+.roteiro-semana summary { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; overflow-wrap: anywhere; }
+.roteiro-semana p { margin: 4px 0 6px; overflow-wrap: anywhere; }
+
 /* entrada pelo menu principal (caderno de viagem) */
 #progressoBtn { display: flex; align-items: center; gap: 8px; width: calc(100% - 20px); margin: 8px 10px 0; min-height: 48px; padding: 6px 12px; text-align: left; border: 2px solid var(--tinta); border-radius: var(--raio-m); background: var(--branco); box-shadow: 0 2px 0 rgba(43,36,32,.55); }
 #progressoBtn b { font: 700 16px/1.2 var(--letra-titulo); } #progressoBtn small { flex: 1; min-width: 0; color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #progressoBtn i { font-style: normal; font-weight: 700; color: var(--acento); }

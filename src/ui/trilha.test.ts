@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { CURRICULOS } from '../content/curriculo/index.ts'
 import { licoesDe, progressoLicoes } from '../core/curriculo.ts'
 import { world } from '../content/world.ts'
-import { renderTrilhaHtml } from './trilha.ts'
+import { renderRoteiroHtml, renderTrilhaHtml } from './trilha.ts'
+import { renderPercurso } from './progresso.ts'
+import { percursoDoIdioma } from '../core/conversa/consulta.ts'
 
 describe('🧭 trilha', () => {
   const kyoto = world.cities.kyoto!.content
@@ -50,6 +52,34 @@ it('fr: primeira unidade é a próxima e mostra moradores de Strasbourg', () => 
   expect(h).toContain('class="trilha-licao nova proxima" data-licao="fr.licao.francais-pour-tous-01"')
   expect(h).toContain('próxima')
   expect(h).toMatch(/Onde praticar: [^<]*Madame Roux[^<]*Henri[^<]*Joris/)
+})
+
+describe('📖 roteiro no Wanderbuch (aba Percurso)', () => {
+  it('sem evidência: cartão da semana 1 com suporte A1 sem trava, próximo passo e 12 semanas', () => {
+    const h = renderRoteiroHtml({ flags: [] })
+    expect(h).toContain('Roteiro de aprendizado · Wanderbuch')
+    expect(h).toContain('0 de 12 carimbos')
+    expect(h).toContain('Semana 1 · A volta da manhã (Morgenrunde)')
+    expect(h).toContain('Suporte sugerido: <b>A1</b>')
+    expect(h).toContain('nada fica trancado')
+    expect(h).toContain('Próximo passo na cidade:')
+    expect(h).toContain('Hanna')
+    expect([...h.matchAll(/data-semana="/g)]).toHaveLength(12)
+    expect(h).toContain('↯ Virada: você ensina as cores ao Jonas')
+    expect(h).not.toMatch(/bloquead|trancada/i)
+  })
+  it('com as flags do arco 1: semana carimbada e o cartão avança para a semana 2', () => {
+    const h = renderRoteiroHtml({ flags: ['roteiro:abriu', 'roteiro:ritual', 'roteiro:virada1', 'roteiro:carimbo1'] })
+    expect(h).toContain('1 de 12 carimbos')
+    expect(h).toContain('roteiro-semana carimbada" data-semana="a1-s1-morgenrunde"')
+    expect(h).toMatch(/roteiro-atual[\s\S]*?Semana 2 · Freguês do balcão/)
+  })
+  it('renderPercurso abre com o roteiro e mantém as lições do currículo acessíveis abaixo', () => {
+    const freiburg = world.cities.freiburg!.content
+    const h = renderPercurso(percursoDoIdioma(CURRICULOS.de, new Map(), freiburg), freiburg, { flags: [] })
+    expect(h.indexOf('Roteiro de aprendizado')).toBeLessThan(h.indexOf('lições firmes'))
+    expect(h).toContain('Kapitel 1 (Guten Tag!)')
+  })
 })
 
 it('fr: Strasbourg aponta onde praticar perguntas (Henri na prova) e apresentação (Théo) e lista as 14 lições medidas, sem id repetido', () => {

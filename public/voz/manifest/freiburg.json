@@ -8183,6 +8183,176 @@
       "pt": "Maravilha! Você trouxe um recado do Henri! Aqui está o meu agradecimento."
     },
     {
+      "id": "hanna-g5skq6",
+      "file": "hanna-g5skq6.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Du bist wieder da!",
+      "pt": "Bom dia! Você voltou!"
+    },
+    {
+      "id": "hanna-11s55i0",
+      "file": "hanna-11s55i0.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier: dein Wanderbuch! Ganz neu!",
+      "pt": "Aqui: o seu caderno de viagem! Novinho!"
+    },
+    {
+      "id": "hanna-193d14j",
+      "file": "hanna-193d14j.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jeden Morgen: Hallo sagen und kaufen!",
+      "pt": "Toda manhã: dizer oi e fazer compras!"
+    },
+    {
+      "id": "hanna-a1r50f",
+      "file": "hanna-a1r50f.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Super! Morgen wieder, ja?",
+      "pt": "Ótimo! Amanhã de novo, tá?"
+    },
+    {
+      "id": "hanna-18rll8a",
+      "file": "hanna-18rll8a.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Buch für die Reise. Mit Stempel!",
+      "pt": "Um caderno para a viagem. Com carimbo!"
+    },
+    {
+      "id": "hanna-1f9bctf",
+      "file": "hanna-1f9bctf.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, nein! Hier ist der Markt!",
+      "pt": "Haha, não! Aqui é a feira!"
+    },
+    {
+      "id": "hanna-90d8c5",
+      "file": "hanna-90d8c5.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Wie immer?",
+      "pt": "Bom dia! Como sempre?"
+    },
+    {
+      "id": "hanna-18zl53j",
+      "file": "hanna-18zl53j.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Äpfel sind heute ganz frisch!",
+      "pt": "As maçãs estão bem fresquinhas hoje!"
+    },
+    {
+      "id": "hanna-hrh7x3",
+      "file": "hanna-hrh7x3.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was möchtest du heute?",
+      "pt": "O que você quer hoje?"
+    },
+    {
+      "id": "hanna-rxnmkf",
+      "file": "hanna-rxnmkf.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hier! Und: ein Stempel ins Wanderbuch!",
+      "pt": "Aqui! E: um carimbo no caderno de viagem!"
+    },
+    {
+      "id": "hanna-1mtv0j1",
+      "file": "hanna-1mtv0j1.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Brezeln? Bei Frau Hug, da drüben!",
+      "pt": "Pretzels? Na Frau Hug, ali do outro lado!"
+    },
+    {
+      "id": "hanna-m2ymrx",
+      "file": "hanna-m2ymrx.mp3",
+      "voice": "hanna",
+      "scene": "A1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Boot? Nein! Äpfel und Honig!",
+      "pt": "Um barco? Não! Maçãs e mel!"
+    },
+    {
+      "id": "kind-rv0qr9",
+      "file": "kind-rv0qr9.mp3",
+      "voice": "kind",
+      "scene": "A1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Hilfe, bitte!",
+      "pt": "Oi! Ajuda, por favor!"
+    },
+    {
+      "id": "kind-1jw2i4t",
+      "file": "kind-1jw2i4t.mp3",
+      "voice": "kind",
+      "scene": "A1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Boot ist blau. Und Lenas Boot?",
+      "pt": "Meu barco é azul. E o barco da Lena?"
+    },
+    {
+      "id": "kind-f5dwu7",
+      "file": "kind-f5dwu7.mp3",
+      "voice": "kind",
+      "scene": "A1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Rot! Danke! Jetzt weiß ich es!",
+      "pt": "Vermelho! Obrigado! Agora eu sei!"
+    },
+    {
+      "id": "kind-s21u0o",
+      "file": "kind-s21u0o.mp3",
+      "voice": "kind",
+      "scene": "A1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Blau? Nein, blau ist meins! Nochmal?",
+      "pt": "Azul? Não, o azul é meu! De novo?"
+    },
+    {
+      "id": "kind-18py2pd",
+      "file": "kind-18py2pd.mp3",
+      "voice": "kind",
+      "scene": "A1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha! Welche Farbe hat Lenas Boot?",
+      "pt": "Haha! De que cor é o barco da Lena?"
+    },
+    {
       "id": "lena-12q9bsr",
       "file": "lena-12q9bsr.mp3",
       "voice": "lena",
@@ -15863,6 +16033,176 @@
       "pt": "Fantástico! Você trouxe mesmo notícias do Henri lá de Strasbourg!"
     },
     {
+      "id": "hanna-1xalg2x",
+      "file": "hanna-1xalg2x.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Schön, dass du wieder da bist!",
+      "pt": "Bom dia! Que bom que você voltou!"
+    },
+    {
+      "id": "hanna-1l8rd9o",
+      "file": "hanna-1l8rd9o.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Früher hatte jeder ein Wanderbuch auf der Reise.",
+      "pt": "Antigamente, todo aprendiz tinha um caderno de viagem."
+    },
+    {
+      "id": "hanna-1jjrx2x",
+      "file": "hanna-1jjrx2x.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jeden Morgen etwas kaufen, dann ein Stempel!",
+      "pt": "Toda manhã uma comprinha, e então um carimbo!"
+    },
+    {
+      "id": "hanna-i4z3at",
+      "file": "hanna-i4z3at.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut! Wir sehen uns morgen früh.",
+      "pt": "Combinado! Até amanhã de manhã."
+    },
+    {
+      "id": "hanna-1f041co",
+      "file": "hanna-1f041co.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die jungen Leute auf der Reise, von Stadt zu Stadt.",
+      "pt": "Os aprendizes em viagem, de cidade em cidade."
+    },
+    {
+      "id": "hanna-s1rk",
+      "file": "hanna-s1rk.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Einen Zug? Haha! Auf dem Markt gibt es Äpfel.",
+      "pt": "Um trem? Haha! Na feira tem maçãs."
+    },
+    {
+      "id": "hanna-wfu50p",
+      "file": "hanna-wfu50p.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Der zweite Tag am Morgen!",
+      "pt": "Bom dia! O segundo dia da volta da manhã!"
+    },
+    {
+      "id": "hanna-de9q2w",
+      "file": "hanna-de9q2w.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Äpfel sind heute besonders frisch und süß.",
+      "pt": "As maçãs estão hoje especialmente frescas e doces."
+    },
+    {
+      "id": "hanna-7112hk",
+      "file": "hanna-7112hk.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was darf es heute für dich sein?",
+      "pt": "O que vai ser para você hoje?"
+    },
+    {
+      "id": "hanna-18u7oxw",
+      "file": "hanna-18u7oxw.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sehr gern! Der Stempel kommt ins Wanderbuch.",
+      "pt": "Com prazer! O carimbo vai para o caderno de viagem."
+    },
+    {
+      "id": "hanna-145b81e",
+      "file": "hanna-145b81e.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Brezeln macht Frau Hug, gleich da drüben.",
+      "pt": "Quem assa pretzel é a Frau Hug, logo ali."
+    },
+    {
+      "id": "hanna-z41wz2",
+      "file": "hanna-z41wz2.mp3",
+      "voice": "hanna",
+      "scene": "A2 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ein Boot auf dem Markt? Das wäre neu!",
+      "pt": "Um barco na feira? Isso seria novidade!"
+    },
+    {
+      "id": "kind-1iy5xjr",
+      "file": "kind-1iy5xjr.mp3",
+      "voice": "kind",
+      "scene": "A2 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Kannst du mir kurz helfen?",
+      "pt": "Oi! Você pode me ajudar rapidinho?"
+    },
+    {
+      "id": "kind-tpycjd",
+      "file": "kind-tpycjd.mp3",
+      "voice": "kind",
+      "scene": "A2 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Mein Boot ist blau, aber welche Farbe hat Lenas Boot?",
+      "pt": "Meu barco é azul, mas de que cor é o barco da Lena?"
+    },
+    {
+      "id": "kind-df9aur",
+      "file": "kind-df9aur.mp3",
+      "voice": "kind",
+      "scene": "A2 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Alles klar: rot für Lena, blau für mich!",
+      "pt": "Entendido: vermelho para a Lena, azul para mim!"
+    },
+    {
+      "id": "kind-9vvjif",
+      "file": "kind-9vvjif.mp3",
+      "voice": "kind",
+      "scene": "A2 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, nur meins ist blau. Versuch es nochmal!",
+      "pt": "Não, só o meu é azul. Tenta de novo!"
+    },
+    {
+      "id": "kind-1xllyja",
+      "file": "kind-1xllyja.mp3",
+      "voice": "kind",
+      "scene": "A2 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, ich meine die Farbe von Lenas Boot!",
+      "pt": "Haha, eu quis dizer a cor do barco da Lena!"
+    },
+    {
       "id": "lena-pg5o5e",
       "file": "lena-pg5o5e.mp3",
       "voice": "lena",
@@ -23281,6 +23621,176 @@
       "lang": "de",
       "de": "Sie sind aus Strasbourg zurück und bringen Henris Nachricht? Das ist eine wunderbare Neuigkeit!",
       "pt": "Você voltou de Strasbourg trazendo o recado do Henri? Que notícia maravilhosa!"
+    },
+    {
+      "id": "hanna-1btz1f8",
+      "file": "hanna-1btz1f8.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Du gehörst ja schon fast zum Markt dazu.",
+      "pt": "Bom dia! Você já é quase parte da feira."
+    },
+    {
+      "id": "hanna-140splq",
+      "file": "hanna-140splq.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Früher sind junge Leute mit einem Wanderbuch von Stadt zu Stadt gereist.",
+      "pt": "Antigamente, os aprendizes viajavam de cidade em cidade com um caderno de viagem."
+    },
+    {
+      "id": "hanna-byanr3",
+      "file": "hanna-byanr3.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Jeder Meister hat einen Stempel gemacht. Zuerst bei mir!",
+      "pt": "Cada mestre punha um carimbo nele. Começa por mim!"
+    },
+    {
+      "id": "hanna-1jh7cvc",
+      "file": "hanna-1jh7cvc.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Gut! Der erste Stempel ist der wichtigste.",
+      "pt": "Combinado! O primeiro carimbo é o mais importante."
+    },
+    {
+      "id": "hanna-1makry9",
+      "file": "hanna-1makry9.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Oft drei Jahre und einen Tag, so erzählt man es.",
+      "pt": "Muitas vezes três anos e um dia, é o que contam."
+    },
+    {
+      "id": "hanna-1rk59xm",
+      "file": "hanna-1rk59xm.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_abertura",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Einen Zug verkaufe ich nicht, aber die Äpfel sind frisch!",
+      "pt": "Trem eu não vendo, mas as maçãs estão frescas!"
+    },
+    {
+      "id": "hanna-1ldmlsu",
+      "file": "hanna-1ldmlsu.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Guten Morgen! Du kommst jetzt jeden Morgen, wie schön!",
+      "pt": "Bom dia! A volta da manhã já está virando hábito."
+    },
+    {
+      "id": "hanna-1fx4bl2",
+      "file": "hanna-1fx4bl2.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Die Äpfel sind heute früh frisch vom Baum gekommen.",
+      "pt": "As maçãs vieram hoje cedo, fresquinhas da árvore."
+    },
+    {
+      "id": "hanna-io9g8m",
+      "file": "hanna-io9g8m.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Was darf ich dir heute in die Tüte packen?",
+      "pt": "O que posso pôr na sua sacola hoje?"
+    },
+    {
+      "id": "hanna-e55h9h",
+      "file": "hanna-e55h9h.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bitte schön! Und der Stempel für dein Wanderbuch.",
+      "pt": "Aqui está! E o carimbo para o seu caderno de viagem."
+    },
+    {
+      "id": "hanna-bbei1a",
+      "file": "hanna-bbei1a.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Bestimmt! Die Bäckerei ist gleich da drüben.",
+      "pt": "Com certeza! A padaria é logo ali do outro lado."
+    },
+    {
+      "id": "hanna-1ic18xg",
+      "file": "hanna-1ic18xg.mp3",
+      "voice": "hanna",
+      "scene": "B1 roteiro_ritual",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Boote gibt es am Bächle, hier gibt es Äpfel!",
+      "pt": "Barco é no Bächle, aqui tem maçãs!"
+    },
+    {
+      "id": "kind-1sqtodg",
+      "file": "kind-1sqtodg.mp3",
+      "voice": "kind",
+      "scene": "B1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hallo! Gut, dass du da bist. Ich brauche deine Hilfe.",
+      "pt": "Oi! Que bom que você está aqui. Preciso da sua ajuda."
+    },
+    {
+      "id": "kind-1yjzye3",
+      "file": "kind-1yjzye3.mp3",
+      "voice": "kind",
+      "scene": "B1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Ich weiß es nicht mehr. Welches Boot gehört Lena?",
+      "pt": "Eu confundo os barcos sempre. Qual é o da Lena?"
+    },
+    {
+      "id": "kind-12d048h",
+      "file": "kind-12d048h.mp3",
+      "voice": "kind",
+      "scene": "B1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Verstanden! Jetzt weiß ich es bestimmt!",
+      "pt": "Entendido! Agora eu não confundo mais, com certeza."
+    },
+    {
+      "id": "kind-1tdbgg4",
+      "file": "kind-1tdbgg4.mp3",
+      "voice": "kind",
+      "scene": "B1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Nein, nur meins ist blau. Erzähl es mir nochmal!",
+      "pt": "Não, só o meu é azul. Conta de novo!"
+    },
+    {
+      "id": "kind-1s0z3be",
+      "file": "kind-1s0z3be.mp3",
+      "voice": "kind",
+      "scene": "B1 roteiro_virada",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Haha, ich meine doch die Farbe, nicht den Preis!",
+      "pt": "Haha, eu quis dizer a cor, não o preço!"
     },
     {
       "id": "lena-1ge8mf3",

@@ -80,6 +80,23 @@ for (const err of result.errors) {
   failures.push(`[${err.code}] ${err.scope}: ${err.message}`)
 }
 
+// 2b. Roteiro de Aprendizado A1→B1 (#1073): mesmo gate, contra mundo, currículo e mp3 reais.
+{
+  const { validarRoteiro } = await import('../src/core/roteiro.ts')
+  const { CURRICULOS } = await import('../src/content/curriculo/index.ts')
+  const roteiroPath = join(root, 'src/content/data/roteiro-a1-b1.json')
+  if (!existsSync(roteiroPath)) failures.push('[roteiro] src/content/data/roteiro-a1-b1.json ausente')
+  else {
+    const roteiro = JSON.parse(readFileSync(roteiroPath, 'utf8'))
+    const ids = new Set(Object.values(CURRICULOS).flatMap(c => (c?.itens ?? []).map(i => i.id)))
+    const r = validarRoteiro(roteiro, {
+      cities: Object.values(world.cities).map(c => c.content), curriculoIds: ids, audioFiles: new Set(mp3Files),
+    })
+    for (const e of r.erros) failures.push(`[roteiro] ${e}`)
+    console.log(`Roteiro A1→B1 validado: ${roteiro.arcos?.flatMap(a => a.semanas).length ?? 0} semanas`)
+  }
+}
+
 // Encomendas são parte do mesmo gate, inclusive quando uma nova cena entra só por JSON.
 const { validateOrderDef } = await import('../src/core/encomendas.ts')
 const orderIds = new Set()

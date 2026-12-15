@@ -11,4 +11,12 @@ export const itensFreiburg: ItemDef[] = [
     utility: 'Cortesia da Frau Hug quando o freguês confere o troco sozinho.',
     routes: ['Notar o troco errado na Bäckerei Hug e reclamar sem ajuda'],
   },
+  {
+    id: 'wanderbuch-freiburg',
+    name: 'Wanderbuch',
+    pt: 'caderno de viagem do aprendiz, aberto pela Hanna na feira',
+    kind: 'bilhete',
+    utility: 'Guarda os carimbos do Roteiro de Aprendizado: cada semana demonstrada sem ajuda rende um carimbo de um morador.',
+    routes: ['Aceitar a volta da manhã com a Hanna depois da primeira compra na feira'],
+  },
 ]

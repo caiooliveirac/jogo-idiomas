@@ -163,4 +163,12 @@ export const FIOS_FREIBURG: Fio[] = [
       { feito: 'selin:c1', objetivo: 'Conheça a Selin no café', onde: 'norte do Münster' },
     ],
   },
+  {
+    id: 'roteiro-wanderbuch', titulo: 'Wanderbuch: a volta da manhã', abre: 'roteiro:abriu',
+    etapas: [
+      { feito: 'roteiro:ritual', objetivo: 'Cumpra o ritual da manhã na barraca da Hanna', onde: 'barraca amarela na Münsterplatz' },
+      { feito: 'roteiro:virada1', objetivo: 'Ensine as cores dos barcos ao Jonas (sem tradução à vista)', onde: 'junto ao Bächle, perto da Fischbrunnen' },
+      { feito: 'roteiro:carimbo1', objetivo: 'Receba o primeiro carimbo do Wanderbuch', onde: 'com o Jonas, junto ao Bächle' },
+    ],
+  },
 ]

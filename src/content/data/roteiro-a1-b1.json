@@ -1,0 +1,191 @@
+{
+  "v": 1,
+  "id": "roteiro-tres-papeis-reno",
+  "titulo": "Três papéis, uma palavra — o ano de estrada no Wanderbuch (Freiburg → Estrasburgo)",
+  "arcos": [
+    {
+      "id": "arco-a1-chegar", "titulo": "A1 · Chegar e ser reconhecido", "nivel": "A1",
+      "semanas": [
+        {
+          "id": "a1-s1-morgenrunde", "titulo": "Semana 1 · A volta da manhã (Morgenrunde)", "nivel": "A1",
+          "cidade": "freiburg", "lang": "de", "papel": "hospede",
+          "ritual": "Toda manhã: cumprimentar, pedir uma coisa na feira e agradecer — sempre com um morador diferente.",
+          "ondePraticar": "Barraca da Hanna na Münsterplatz, depois o Jonas junto ao Bächle",
+          "moradores": ["hanna", "jonas"],
+          "vocabulario": ["Guten Morgen", "eine Brezel, bitte", "zwei Äpfel", "Danke", "der Markt", "das Boot", "blau", "rot"],
+          "estruturas": ["cumprimentar conforme a hora", "pedir com eine/zwei + bitte", "dizer a cor do que procura"],
+          "carimbo": "roteiro:carimbo1", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a1s1-abertura", "titulo": "A Hanna abre o seu Wanderbuch", "modalidade": "leitura-identificar", "skill": "leitura", "flag": "roteiro:abriu", "nos": ["roteiro_abertura"], "curriculo": ["de.can.cumprimentar", "de.can.fazer-compras-de-alimentos"] },
+            { "id": "a1s1-ritual", "titulo": "Ritual da manhã: a palavra antiga volta na feira", "modalidade": "escolha-dialogo", "skill": "vocabulario", "flag": "roteiro:ritual", "nos": ["roteiro_ritual"], "rev": ["apfel"], "curriculo": ["de.can.fazer-compras-de-alimentos", "de.can.contar-ate-vinte"] },
+            { "id": "a1s1-virada", "titulo": "Virada: você ensina as cores ao Jonas, sem glosa", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:virada1", "nos": ["roteiro_virada"], "virada": true, "rev": ["boot"], "curriculo": ["de.can.nomear-cores", "de.can.cumprimentar"] }
+          ]
+        },
+        {
+          "id": "a1-s2-balcao", "titulo": "Semana 2 · Freguês do balcão", "nivel": "A1",
+          "cidade": "freiburg", "lang": "de", "papel": "hospede",
+          "ritual": "Pedir o café da manhã variando uma palavra por dia (quantidade, tamanho, para quem).",
+          "ondePraticar": "Bäckerei Hug e a banca da Frau Yilmaz",
+          "moradores": ["hug", "yilmaz"],
+          "vocabulario": ["Ich möchte", "ein Euro", "für dich", "die Tüte", "frisch"],
+          "estruturas": ["möchten para pedir com educação", "preço e troco", "für + pessoa"],
+          "carimbo": "roteiro:carimbo2", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a1s2-pedido", "titulo": "Pedir sozinho na padaria", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:a1s2-pedido", "nos": [], "escutaPlanejada": true, "curriculo": ["de.can.fazer-compras-de-alimentos", "de.can.pagar-e-pedir-a-conta"] },
+            { "id": "a1s2-troco", "titulo": "Conferir o troco em voz alta", "modalidade": "cloze", "skill": "gramatica", "flag": "roteiro:a1s2-troco", "nos": [], "rev": ["brezel"], "curriculo": ["de.can.contar-ate-vinte", "de.gram.acusativo-basico"] }
+          ]
+        },
+        {
+          "id": "a1-s3-caminho", "titulo": "Semana 3 · Quem pergunta, chega", "nivel": "A1",
+          "cidade": "freiburg", "lang": "de", "papel": "colega",
+          "ritual": "Uma entrega curta por dia seguindo só a indicação falada/escrita de um morador.",
+          "ondePraticar": "Do Münster ao Bächle, com o Nico de bicicleta",
+          "moradores": ["nico", "lena"],
+          "vocabulario": ["Wo ist …?", "geradeaus", "am Münster", "am Bächle", "Entschuldigung"],
+          "estruturas": ["perguntar onde fica", "entender direção simples", "agradecer e confirmar"],
+          "carimbo": "roteiro:carimbo3", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a1s3-pista", "titulo": "Seguir a pista de caminho sem seta", "modalidade": "leitura-identificar", "skill": "leitura", "flag": "roteiro:a1s3-pista", "nos": [], "escutaPlanejada": true, "curriculo": ["de.can.perguntar-e-dar-caminho", "de.can.nomear-lugares-na-cidade"] },
+            { "id": "a1s3-virada", "titulo": "Virada: indicar o caminho a um recém-chegado", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:a1s3-virada", "nos": [], "virada": true, "rev": ["markt"], "curriculo": ["de.can.perguntar-e-dar-caminho"] }
+          ]
+        },
+        {
+          "id": "a1-s4-mesa", "titulo": "Semana 4 · Lugar à mesa", "nivel": "A1",
+          "cidade": "freiburg", "lang": "de", "papel": "colega",
+          "ritual": "Fechar o dia contando em duas frases o que fez, para quem estiver à mesa.",
+          "ondePraticar": "Weinstube am Bächle, no fim da tarde",
+          "moradores": ["vogt", "hug"],
+          "vocabulario": ["heute", "morgen", "Guten Appetit", "Prost", "meine Enkelin"],
+          "estruturas": ["falar da família", "situar no dia (heute/morgen)", "reagir à mesa"],
+          "carimbo": "roteiro:carimbo4", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a1s4-mesa", "titulo": "Conversar à mesa sem roteiro decorado", "modalidade": "escolha-dialogo", "skill": "vocabulario", "flag": "roteiro:a1s4-mesa", "nos": [], "rev": ["danke"], "curriculo": ["de.can.conversar-a-mesa", "de.can.falar-da-familia"] },
+            { "id": "a1s4-bilhete", "titulo": "Escrever o bilhete de agradecimento", "modalidade": "escrita-curta", "skill": "escrita", "flag": "roteiro:a1s4-bilhete", "nos": [], "curriculo": ["de.can.cumprimentar", "de.can.despedir-se"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arco-a2-ficar", "titulo": "A2 · Ficar, trabalhar e pertencer", "nivel": "A2",
+      "semanas": [
+        {
+          "id": "a2-s5-oficio", "titulo": "Semana 5 · Mãos na oficina", "nivel": "A2",
+          "cidade": "freiburg", "lang": "de", "papel": "colega",
+          "ritual": "Abrir o turno perguntando a ordem do trabalho: o que vem primeiro, o que falta.",
+          "ondePraticar": "Oficina da Frau Sommer e a bancada do Joris",
+          "moradores": ["sommer", "joris"],
+          "vocabulario": ["die Werkstatt", "erst", "dann", "kaputt", "Ich habe … gemacht"],
+          "estruturas": ["Perfekt para contar o que já fez", "sequência com erst/dann", "pedir ferramenta pelo nome"],
+          "carimbo": "roteiro:carimbo5", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a2s5-turno", "titulo": "Entender a ordem do turno sem tradução à vista", "modalidade": "leitura-identificar", "skill": "leitura", "flag": "roteiro:a2s5-turno", "nos": [], "escutaPlanejada": true, "curriculo": ["de.can.falar-do-dia-de-trabalho"] },
+            { "id": "a2s5-relato", "titulo": "Contar ao fim do dia o que consertou", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:a2s5-relato", "nos": [], "rev": ["boot"], "curriculo": ["de.can.contar-o-que-fez-no-passado"] }
+          ]
+        },
+        {
+          "id": "a2-s6-boato", "titulo": "Semana 6 · O boato da praça", "nivel": "A2",
+          "cidade": "freiburg", "lang": "de", "papel": "colega",
+          "ritual": "Ouvir duas versões do mesmo fato por dia e anotar no Wanderbuch o que muda.",
+          "ondePraticar": "Entre a banca do Herr Meier e o arquivo do Dr. Lenz",
+          "moradores": ["meier", "lenz", "hoffmann"],
+          "vocabulario": ["die Wahrheit", "vielleicht", "weil", "aber", "die Geschichte"],
+          "estruturas": ["conectar com aber/weil", "comparar versões", "suavizar com vielleicht"],
+          "carimbo": "roteiro:carimbo6", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a2s6-versoes", "titulo": "Distinguir fato de boato nas duas versões", "modalidade": "cloze", "skill": "gramatica", "flag": "roteiro:a2s6-versoes", "nos": [], "rev": ["wahrheit"], "curriculo": ["de.can.contar-um-evento"] },
+            { "id": "a2s6-virada", "titulo": "Virada: contar a versão conferida a quem espalhou o boato", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:a2s6-virada", "nos": [], "virada": true, "curriculo": ["de.can.contar-um-evento"] }
+          ]
+        },
+        {
+          "id": "a2-s7-carta", "titulo": "Semana 7 · A carta que atravessa o Reno", "nivel": "A2",
+          "cidade": "freiburg", "lang": "de", "papel": "anfitriao",
+          "ritual": "Reler em voz alta uma frase da carta por dia, cada dia para um ouvinte diferente.",
+          "ondePraticar": "Da estação de Freiburg ao trem para Estrasburgo",
+          "moradores": ["joris", "ana"],
+          "vocabulario": ["der Brief", "der Zug", "das Elsass", "bald", "Gute Reise"],
+          "estruturas": ["falar de planos e partidas", "despedir-se com data", "prometer e confirmar"],
+          "carimbo": "roteiro:carimbo7", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a2s7-carta", "titulo": "Ler a carta do Joris e responder por escrito", "modalidade": "escrita-curta", "skill": "escrita", "flag": "roteiro:a2s7-carta", "nos": [], "rev": ["brief"], "curriculo": ["de.can.despedir-se"] },
+            { "id": "a2s7-partida", "titulo": "Combinar a travessia: dia, trem e encontro", "modalidade": "escolha-dialogo", "skill": "vocabulario", "flag": "roteiro:a2s7-partida", "nos": [], "curriculo": ["de.can.combinar-encontro-simples", "de.can.falar-de-transporte"] }
+          ]
+        },
+        {
+          "id": "a2-s8-fronteira", "titulo": "Semana 8 · A ponte das duas línguas", "nivel": "A2",
+          "cidade": "strasbourg", "lang": "fr", "papel": "hospede",
+          "ritual": "Cumprimentar em francês de manhã e conferir à noite, em alemão, o que entendeu do dia.",
+          "ondePraticar": "Chegada a Estrasburgo: a carta encontra o Henri",
+          "moradores": ["henri", "joris"],
+          "vocabulario": ["bonjour", "merci", "la lettre", "le train", "à bientôt"],
+          "estruturas": ["apresentar-se na outra língua", "entregar e confirmar", "comparar as duas margens do Reno"],
+          "carimbo": "roteiro:carimbo8", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "a2s8-chegada", "titulo": "Chegar e apresentar-se em francês", "modalidade": "escolha-dialogo", "skill": "vocabulario", "flag": "roteiro:a2s8-chegada", "nos": [], "escutaPlanejada": true },
+            { "id": "a2s8-virada", "titulo": "Virada: traduzir oralmente, com as próprias palavras, o recado da carta", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:a2s8-virada", "nos": [], "virada": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arco-b1-guiar", "titulo": "B1 · Guiar quem chega depois de você", "nivel": "B1",
+      "semanas": [
+        {
+          "id": "b1-s9-anfitriao", "titulo": "Semana 9 · Anfitrião da praça", "nivel": "B1",
+          "cidade": "freiburg", "lang": "de", "papel": "anfitriao",
+          "ritual": "Receber um recém-chegado por dia e mostrar um canto da cidade contando por que ele importa.",
+          "ondePraticar": "Do Bächle ao Münster, agora com você guiando",
+          "moradores": ["ana", "lena"],
+          "vocabulario": ["früher", "deshalb", "die Geschichte", "berühmt", "meiner Meinung nach"],
+          "estruturas": ["narrar no passado com conectores", "dar opinião com motivo", "explicar costumes"],
+          "carimbo": "roteiro:carimbo9", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "b1s9-guia", "titulo": "Contar a lenda do Bächle sem apoio de texto", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:b1s9-guia", "nos": [], "rev": ["geschichte"], "curriculo": ["de.can.contar-um-evento"] },
+            { "id": "b1s9-opiniao", "titulo": "Defender seu canto favorito da cidade", "modalidade": "escrita-curta", "skill": "escrita", "flag": "roteiro:b1s9-opiniao", "nos": [], "curriculo": ["de.can.nomear-lugares-na-cidade"] }
+          ]
+        },
+        {
+          "id": "b1-s10-conflito", "titulo": "Semana 10 · Resolver sem intérprete", "nivel": "B1",
+          "cidade": "freiburg", "lang": "de", "papel": "anfitriao",
+          "ritual": "Um mal-entendido por dia resolvido reformulando, nunca desistindo para o português.",
+          "ondePraticar": "Feira, oficina e padaria em dia de pressa",
+          "moradores": ["hanna", "sommer", "hug"],
+          "vocabulario": ["eigentlich", "trotzdem", "Entschuldigung, ich meine …", "wichtig"],
+          "estruturas": ["reformular e confirmar entendimento", "negociar com concessões (trotzdem/obwohl)", "pedir desculpas com explicação"],
+          "carimbo": "roteiro:carimbo10", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "b1s10-reforma", "titulo": "Reformular até ser entendido, sem glosa", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:b1s10-reforma", "nos": [], "virada": true, "rev": ["markt"] },
+            { "id": "b1s10-acordo", "titulo": "Fechar um acordo justo entre dois moradores", "modalidade": "escolha-dialogo", "skill": "gramatica", "flag": "roteiro:b1s10-acordo", "nos": [] }
+          ]
+        },
+        {
+          "id": "b1-s11-duas-margens", "titulo": "Semana 11 · Morador das duas margens", "nivel": "B1",
+          "cidade": "strasbourg", "lang": "fr", "papel": "anfitriao",
+          "ritual": "Apresentar um amigo de Freiburg a um amigo de Estrasburgo, mediando as duas línguas.",
+          "ondePraticar": "Estrasburgo, entre a catedral e os canais",
+          "moradores": ["henri", "roux"],
+          "vocabulario": ["d'abord", "ensuite", "pourtant", "raconter", "le quartier"],
+          "estruturas": ["narrar uma viagem inteira", "comparar cidades e hábitos", "mediar apresentações"],
+          "carimbo": "roteiro:carimbo11", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "b1s11-media", "titulo": "Mediar a apresentação entre as duas margens", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:b1s11-media", "nos": [], "escutaPlanejada": true },
+            { "id": "b1s11-diario", "titulo": "Escrever a página do Wanderbuch sobre as duas cidades", "modalidade": "escrita-curta", "skill": "escrita", "flag": "roteiro:b1s11-diario", "nos": [] }
+          ]
+        },
+        {
+          "id": "b1-s12-mestre", "titulo": "Semana 12 · Passar o Wanderbuch adiante", "nivel": "B1",
+          "cidade": "freiburg", "lang": "de", "papel": "anfitriao",
+          "ritual": "Ensinar a um novo viajante, a cada dia, uma palavra que um dia foi difícil para você.",
+          "ondePraticar": "A praça inteira: você é agora um dos rostos dela",
+          "moradores": ["hug", "lena", "jonas", "hanna"],
+          "vocabulario": ["weitergeben", "stolz", "die Reise", "zu Hause", "Auf Wiedersehen"],
+          "estruturas": ["ensinar explicando com exemplos", "contar a própria jornada", "despedir-se como quem fica"],
+          "carimbo": "roteiro:carimbo12", "bloqueadaPorNivel": false,
+          "etapas": [
+            { "id": "b1s12-ensina", "titulo": "Ensinar sua palavra mais difícil a um recém-chegado", "modalidade": "fala-livre", "skill": "fala", "flag": "roteiro:b1s12-ensina", "nos": [], "virada": true, "rev": ["danke"] },
+            { "id": "b1s12-ultima", "titulo": "Última página: contar o ano de estrada em poucas frases", "modalidade": "escrita-curta", "skill": "escrita", "flag": "roteiro:b1s12-ultima", "nos": [] }
+          ]
+        }
+      ]
+    }
+  ]
+}

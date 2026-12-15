@@ -21,7 +21,8 @@ import {
   buscarOcorrenciaAjuda, estatisticasPorSubacao, idiomasDisponiveisAjudas, lerEstatisticasAjudas, lerMemoriaAjudas,
   POR_PAGINA_AJUDAS, renderDetalheOcorrenciaAjuda, renderPainelAjudas, resumoChamadaAjudas, sincronizarAjudas,
 } from './progresso-ajudas.ts'
-import { nomeDoLugar } from './trilha.ts'
+import { nomeDoLugar, renderRoteiroHtml } from './trilha.ts'
+import type { EntradaProgressoRoteiro } from '../core/roteiro.ts'
 import { esc } from './vocab.ts'
 
 export type Area = 'resumo' | 'fazer' | 'habilidades' | 'repertorio' | 'revisoes' | 'percurso' | 'historico' | 'ajudas'
@@ -65,6 +66,8 @@ export interface DepsProgresso {
   curriculoPorLang?(lang: string): CurriculoIdioma | undefined
   cityPorLang?(lang: string, cidade?: string): CityContent | undefined
   fichasPorLang?(lang: string, cidade?: string): Record<string, Ficha> | undefined
+  /** Evidência real (flags/perfil) para o Roteiro no Wanderbuch; sem isto, o cartão parte do zero. */
+  roteiroEntrada?(): EntradaProgressoRoteiro & { lang?: string }
   /** Toca o áudio gravado da fala, se existir. */
   temAudio?(l: Line): boolean
   tocar?(l: Line): void
@@ -366,9 +369,10 @@ export function renderHabilidades(linhas: ReturnType<typeof linhasDeHabilidade>,
   }).join('')}</ul>`
 }
 
-export function renderPercurso(p: ReturnType<typeof percursoDoIdioma>, city: CityContent | undefined): string {
+export function renderPercurso(p: ReturnType<typeof percursoDoIdioma>, city: CityContent | undefined, roteiroEntrada?: EntradaProgressoRoteiro & { lang?: string }): string {
   const ICONE = { firme: '✓', 'em-curso': '✱', nova: '○' } as const
-  return `<p class="pg-nota">${p.firmes} de ${p.licoes.filter(l => l.medidos > 0).length} lições firmes. Firme = 80% dos itens já saíram de você sem ajuda. Nada fica trancado.</p>
+  return `${renderRoteiroHtml(roteiroEntrada ?? { flags: [] })}
+    <p class="pg-nota">${p.firmes} de ${p.licoes.filter(l => l.medidos > 0).length} lições firmes. Firme = 80% dos itens já saíram de você sem ajuda. Nada fica trancado.</p>
     <details class="pg-sabe"><summary class="alvo-toque" data-k="fontes">Fontes do percurso</summary><ul>${p.fontes.map(f => `<li><b>${esc(f.obra)}</b> · ${esc(f.edicao)} · ${esc(f.editora)}${f.ano ? ` · ${f.ano}` : ''} <small>(${esc(f.papel)})</small></li>`).join('')}</ul></details>
     <ol class="pg-lista-simples">${p.licoes.filter(l => l.medidos > 0).map(l => {
       const onde = [...new Set(l.onde.map(x => nomeDoLugar(city, x)))]
@@ -626,7 +630,7 @@ export function criarProgresso(d: DepsProgresso) {
       desenharLista()
     } else if (tela.t === 'habilidades') corpo.innerHTML = renderHabilidades(linhasDeHabilidade(d.conta.painel(l).hab, { city: d.city(), fichas: d.fichas() }), agora)
     else if (tela.t === 'revisoes') corpo.innerHTML = renderRevisoes(revisoes(), l, agora)
-    else if (tela.t === 'percurso') { const c = d.curriculo(); corpo.innerHTML = c ? renderPercurso(percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()), d.city()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>' }
+    else if (tela.t === 'percurso') { const c = d.curriculo(); corpo.innerHTML = c ? renderPercurso(percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()), d.city(), d.roteiroEntrada?.()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>' }
     else if (tela.t === 'historico') desenharHistorico()
     else if (tela.t === 'ajudas') desenharAjudas()
     else if (tela.t === 'ocorrencia-ajuda') {

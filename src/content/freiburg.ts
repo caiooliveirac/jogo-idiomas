@@ -6,6 +6,7 @@ import { loadStoryletPack, type StoryletPackJson } from '../core/storylets.ts'
 import { DESAFIOS_FREIBURG, DESAFIO_CORRIDA } from './desafios.ts'
 import freiburgStorylets from './data/freiburg-storylets.json' with { type: 'json' }
 import freiburgMundo from './data/freiburg-mundo.json' with { type: 'json' }
+import freiburgRoteiroArco1 from './data/freiburg-roteiro-arco1.json' with { type: 'json' }
 import { MORADORES } from './freiburg-moradores.ts'
 import { KROKODIL } from './freiburg-krokodil.ts'
 import { FIOS_JONAS, MOSAIK, SPOTS_MOSAIK } from './freiburg-mosaik.ts'
@@ -526,6 +527,7 @@ const freiburgStoryletsPatch: StoryletPackJson = {
   }),
 }
 const freiburgComStorylets: CityContent = loadStoryletPack(freiburgBase, freiburgStoryletsPatch)
-export const freiburg: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)
+const freiburgComMundo: CityContent = loadStoryletPack(freiburgComStorylets, freiburgMundo as StoryletPackJson)
+export const freiburg: CityContent = loadStoryletPack(freiburgComMundo, freiburgRoteiroArco1 as unknown as StoryletPackJson)
 // Campo da instância de tarefa (o tipo entra no motor). O objeto da cidade carrega os dados sem ramo novo.
 Object.assign(freiburg, { tarefas: TAREFAS_FREIBURG })
