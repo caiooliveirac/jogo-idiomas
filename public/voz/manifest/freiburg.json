@@ -8263,14 +8263,14 @@
       "pt": "Carimbo? Talvez depois. Hoje a gente coleciona palavras."
     },
     {
-      "id": "hug-192srjz",
-      "file": "hug-192srjz.mp3",
+      "id": "hug-7wtjkb",
+      "file": "hug-7wtjkb.mp3",
       "voice": "hug",
       "scene": "A1 hug_leihwort",
       "city": "freiburg",
       "lang": "de",
-      "de": "Opa Schreiner schickt dich? Schön!",
-      "pt": "O Opa Schreiner te mandou? Que bom!"
+      "de": "Opa Schreiner schickt dich? Ein Wort leihen? Gern!",
+      "pt": "O Opa Schreiner te mandou? Pegar uma palavra emprestada? Claro!"
     },
     {
       "id": "hug-eq6jyt",
@@ -8621,6 +8621,36 @@
       "lang": "de",
       "de": "Eine Uhr aus Holz! Wo hängt das Schild?",
       "pt": "Um relógio de madeira! Onde fica o letreiro?"
+    },
+    {
+      "id": "opa-1pyxlc2",
+      "file": "opa-1pyxlc2.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Sie oder du? Bei Fremden ist Sie höflich.",
+      "pt": "Sie ou du? Com desconhecidos, Sie é educado."
+    },
+    {
+      "id": "opa-g5aecd",
+      "file": "opa-g5aecd.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wörter leihen ist gut. Allein sprechen ist besser.",
+      "pt": "Pegar palavras emprestadas é bom. Falar sozinho é melhor."
+    },
+    {
+      "id": "opa-1sdltfu",
+      "file": "opa-1sdltfu.mp3",
+      "voice": "opa",
+      "scene": "A1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frau Hug hat ein Brötchen für dich. Geh hin!",
+      "pt": "A Frau Hug tem um pãozinho para você. Vá lá!"
     },
     {
       "id": "opa-fklhnq",
@@ -16393,14 +16423,14 @@
       "pt": "Talvez depois. Hoje o assunto são palavras."
     },
     {
-      "id": "hug-f0wke8",
-      "file": "hug-f0wke8.mp3",
+      "id": "hug-1allmh1",
+      "file": "hug-1allmh1.mp3",
       "voice": "hug",
       "scene": "A2 hug_leihwort",
       "city": "freiburg",
       "lang": "de",
-      "de": "Opa Schreiner schickt dich? Das macht er mit allen Gästen. Na gut.",
-      "pt": "O Opa Schreiner te mandou? Ele faz isso com todos os visitantes. Tudo bem."
+      "de": "Opa Schreiner schickt dich? Wörter leihen, das macht er mit allen Gästen. Na gut.",
+      "pt": "O Opa Schreiner te mandou? Pegar palavras emprestadas: ele faz isso com todos os visitantes. Tudo bem."
     },
     {
       "id": "hug-15haol1",
@@ -16741,6 +16771,36 @@
       "lang": "de",
       "de": "Heute ist es eine Uhr aus Holz. Für welche Tür ist das Schild?",
       "pt": "Hoje é um relógio de madeira. Para qual porta é o letreiro?"
+    },
+    {
+      "id": "opa-1kf9e4u",
+      "file": "opa-1kf9e4u.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Weißt du noch? Mit Sie bist du bei Fremden höflich.",
+      "pt": "Lembra? Com Sie você é educado com desconhecidos."
+    },
+    {
+      "id": "opa-et4tfo",
+      "file": "opa-et4tfo.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wörter leihen ist leicht. Sie behalten ist die Arbeit.",
+      "pt": "Pegar palavras emprestadas é fácil. Guardá-las é que dá trabalho."
+    },
+    {
+      "id": "opa-1mcjfc7",
+      "file": "opa-1mcjfc7.mp3",
+      "voice": "opa",
+      "scene": "A2 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Hast du bei Frau Hug schon ein Brötchen probiert?",
+      "pt": "Já provou um pãozinho na Frau Hug?"
     },
     {
       "id": "opa-xmyp6f",
@@ -24611,6 +24671,36 @@
       "lang": "de",
       "de": "Heute ist es eine Uhr aus Holz, so wie früher, als viele Leute noch nicht lesen konnten.",
       "pt": "Hoje é um relógio de madeira, como antigamente, quando muita gente ainda não sabia ler."
+    },
+    {
+      "id": "opa-1c061v",
+      "file": "opa-1c061v.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Und vergiss nicht: Bei Fremden ist Sie höflich, auch wenn hier viele schnell du sagen.",
+      "pt": "E não esqueça: com desconhecidos Sie é educado, mesmo que aqui muita gente passe logo para o du."
+    },
+    {
+      "id": "opa-rfhp6m",
+      "file": "opa-rfhp6m.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Wörter leihen kann jeder; die Kunst ist, sie im richtigen Moment selbst zu sagen.",
+      "pt": "Pegar palavras emprestadas qualquer um faz; a arte é dizê-las você mesmo na hora certa."
+    },
+    {
+      "id": "opa-1w853p4",
+      "file": "opa-1w853p4.mp3",
+      "voice": "opa",
+      "scene": "B1 opa_wort",
+      "city": "freiburg",
+      "lang": "de",
+      "de": "Frau Hug hat übrigens gefragt, ob dir ihr Brötchen geschmeckt hat.",
+      "pt": "A Frau Hug, aliás, perguntou se você gostou do pãozinho dela."
     },
     {
       "id": "opa-bggh41",

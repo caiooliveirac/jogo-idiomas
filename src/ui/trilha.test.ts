@@ -78,7 +78,8 @@ describe('🧭 roteiro A1→B1 na aba Percurso', () => {
 
   it('sem progresso: cabeçalho, a semana 1 como cartão atual com convite e botões de onde praticar; nada trancado', () => {
     const { h } = html({ flags: [], nivel: 'A1', agora: SEG })
-    expect(h).toContain('🧭 Ano de estrada: de Freiburg a Strasbourg')
+    expect(h).toContain('Ano de estrada: de Freiburg a Strasbourg')
+    expect(h).toContain('data-ic="bussola"')
     expect(h).toContain('Nada fica trancado')
     expect(h.indexOf('class="rt-atual"')).toBeLessThan(h.indexOf("rt-arcos"))
     expect(h).toMatch(/class="rt-atual" data-semana="s01"[\s\S]*?Palavras emprestadas/)

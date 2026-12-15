@@ -4,6 +4,7 @@
 import { licoesDe, progressoLicoes, servidoPor, type CurriculoIdioma, type EvidenciaNivel } from '../core/curriculo.ts'
 import type { AvaliacaoRoteiro, AvaliacaoSemana, OndePraticar, Roteiro, SugestaoSuporte } from '../core/roteiro.ts'
 import type { CityContent } from '../core/types.ts'
+import { ic } from './icones.ts'
 import { esc } from './vocab.ts'
 
 const ICONE = { firme: '✓', 'em-curso': '✱', nova: '○' } as const
@@ -98,7 +99,7 @@ export function renderRoteiroHtml(r: Roteiro, av: AvaliacaoRoteiro, sug: Sugesta
       <h4 id="rt-atual-t"><span aria-hidden="true">${ICONE_SEMANA[a.estado]}</span> <span lang="${esc(r.lang)}">${esc(s.titulo)}</span></h4>
       <p>${esc(s.gancho)}</p>
       ${a.total ? `<span class="pg-barra" role="img" aria-label="${a.feitas} de ${a.total} passos"><i style="width:${Math.round((100 * a.feitas) / a.total)}%"></i></span>` : ''}
-      <p class="rt-sinais">${a.total ? `<span>${a.feitas}/${a.total} passos</span>` : ''}${s.marca ? `<span>${a.marca ? '🏷 carimbo no Wanderbuch' : '🏷 carimbo à frente'}</span>` : ''}${a.virada !== 'sem-virada' ? `<span>${esc(ROTULO_VIRADA[a.virada])}</span>` : ''}</p>
+      <p class="rt-sinais">${a.total ? `<span>${a.feitas}/${a.total} passos</span>` : ''}${s.marca ? `<span>${ic('selo')} ${a.marca ? 'carimbo no Wanderbuch' : 'carimbo à frente'}</span>` : ''}${a.virada !== 'sem-virada' ? `<span>${esc(ROTULO_VIRADA[a.virada])}</span>` : ''}</p>
       <div class="rt-sugestao" data-foco="${sug.foco}">${sug.foco === 'semana'
         ? `<p><b>Sugestão:</b> comece por ${esc(nomeMorador(cidades, s.cidade, sug.onde[0]?.npc ?? s.moradores[0] ?? ''))}.</p><p class="pg-nota">${esc(nivelTxt)}</p>`
         : `<p><b>Sugestão:</b> ${esc(sug.titulo)}</p><p class="pg-nota">${esc(sug.porque)} ${esc(nivelTxt)}</p>`}</div>
@@ -107,7 +108,7 @@ export function renderRoteiroHtml(r: Roteiro, av: AvaliacaoRoteiro, sug: Sugesta
   const lista = r.arcos.map(arco => `<li class="rt-arco"><p class="rt-arco-t"><b>${esc(arco.titulo)}</b> <small>${esc(arco.nivel)} · ${esc(arco.resumo)}</small></p>
     <ol class="pg-lista-simples">${arco.semanas.map(sem => {
       const v = av.semanas.find(x => x.id === sem.id)!
-      return `<li class="rt-semana ${v.estado}${sem.id === av.atual ? ' atual' : ''}" data-semana="${esc(sem.id)}"><details><summary class="alvo-toque" data-k="rt-${esc(sem.id)}"><span aria-hidden="true">${ICONE_SEMANA[v.estado]}</span> <span class="rt-n">S${String(sem.n).padStart(2, '0')}</span> <span class="rt-t" lang="${esc(r.lang)}">${esc(sem.titulo)}</span>${v.marca ? ' <span aria-label="carimbo">🏷</span>' : ''}${v.virada === 'demonstrada' ? ' <span aria-label="virada feita">⤴</span>' : ''}</summary>
+      return `<li class="rt-semana ${v.estado}${sem.id === av.atual ? ' atual' : ''}" data-semana="${esc(sem.id)}"><details><summary class="alvo-toque" data-k="rt-${esc(sem.id)}"><span aria-hidden="true">${ICONE_SEMANA[v.estado]}</span> <span class="rt-n">S${String(sem.n).padStart(2, '0')}</span> <span class="rt-t" lang="${esc(r.lang)}">${esc(sem.titulo)}</span>${v.marca ? ` <span role="img" aria-label="carimbo">${ic('selo')}</span>` : ''}${v.virada === 'demonstrada' ? ' <span aria-label="virada feita">⤴</span>' : ''}</summary>
         <p>${esc(sem.gancho)}</p>
         <p class="pg-nota">${esc(ROTULO_SEMANA[v.estado])}${v.total ? ` · ${v.feitas}/${v.total} passos` : ''} · moradores: ${sem.moradores.map(m => esc(nomeMorador(cidades, sem.cidade, m))).join(', ')}${sem.ritual ? ` · ritual: ${esc(sem.ritual.titulo)} (${sem.ritual.minutos} min)` : ''}</p>
         ${sem.virada ? `<p class="pg-nota"><b>Virada:</b> ${esc(sem.virada.descricao)} Se errar: ${esc(sem.virada.seErrar)}</p>` : ''}
@@ -117,7 +118,7 @@ export function renderRoteiroHtml(r: Roteiro, av: AvaliacaoRoteiro, sug: Sugesta
       </details></li>`
     }).join('')}</ol></li>`).join('')
   return `<section class="rt" aria-label="Roteiro">
-    <header class="rt-topo"><h3>🧭 ${esc(r.titulo)}</h3>
+    <header class="rt-topo"><h3>${ic('bussola')} ${esc(r.titulo)}</h3>
       <p class="pg-nota">${jogaveis} de ${semanas.length} semanas jogáveis · ${av.marcas}/${comMarca} carimbos · ${av.viradas} virada${av.viradas === 1 ? '' : 's'} feita${av.viradas === 1 ? '' : 's'}${av.voltamHoje.length ? ` · ${av.voltamHoje.length} palavra${av.voltamHoje.length === 1 ? ' volta' : 's voltam'} hoje` : ''}. Nada fica trancado: qualquer semana, qualquer nível, e as lições abaixo continuam livres.</p></header>
     ${atual}
     <h4 class="rt-semanas-t">As ${semanas.length} semanas do ano de estrada</h4><ol class="pg-lista-simples rt-arcos">${lista}</ol>

@@ -411,7 +411,10 @@
  "dialog": {
   "A1": {
    "opa_wanderbuch": {
-    "curriculo": [],
+    "curriculo": [
+     "de.can.nomear-lugares-na-cidade",
+     "de.gram.oracao-com-wenn"
+    ],
     "lines": [
      {
       "who": "opa",
@@ -800,7 +803,10 @@
     "semGlosa": true
    },
    "opa_stempel": {
-    "curriculo": [],
+    "curriculo": [
+     "de.can.entender-elogios-e-reagir",
+     "de.can.combinar-encontro-simples"
+    ],
     "lines": [
      {
       "who": "opa",
@@ -966,7 +972,10 @@
   },
   "A2": {
    "opa_wanderbuch": {
-    "curriculo": [],
+    "curriculo": [
+     "de.can.nomear-lugares-na-cidade",
+     "de.gram.oracao-com-wenn"
+    ],
     "lines": [
      {
       "who": "opa",
@@ -1350,7 +1359,10 @@
     "semGlosa": true
    },
    "opa_stempel": {
-    "curriculo": [],
+    "curriculo": [
+     "de.can.entender-elogios-e-reagir",
+     "de.can.combinar-encontro-simples"
+    ],
     "lines": [
      {
       "who": "opa",
@@ -1516,7 +1528,10 @@
   },
   "B1": {
    "opa_wanderbuch": {
-    "curriculo": [],
+    "curriculo": [
+     "de.can.nomear-lugares-na-cidade",
+     "de.gram.oracao-com-wenn"
+    ],
     "lines": [
      {
       "who": "opa",
@@ -1905,7 +1920,10 @@
     "semGlosa": true
    },
    "opa_stempel": {
-    "curriculo": [],
+    "curriculo": [
+     "de.can.entender-elogios-e-reagir",
+     "de.can.combinar-encontro-simples"
+    ],
     "lines": [
      {
       "who": "opa",
@@ -2008,8 +2026,8 @@
      },
      {
       "who": "opa",
-      "de": "Wörter leihen kann jeder; sie zurückgeben, wenn man sie braucht, ist die Kunst.",
-      "pt": "Pegar palavras emprestadas qualquer um faz; devolvê-las quando precisa é que é a arte.",
+      "de": "Wörter leihen kann jeder; die Kunst ist, sie im richtigen Moment selbst zu sagen.",
+      "pt": "Pegar palavras emprestadas qualquer um faz; a arte é dizê-las você mesmo na hora certa.",
       "if": "rev:leihen"
      },
      {
