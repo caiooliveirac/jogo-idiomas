@@ -26,7 +26,7 @@ export function renderRoteiroHtml(entrada: EntradaProgressoRoteiro & { lang?: st
       <p><small>${esc(rec.motivo)}</small></p>
       <p>Ritual: ${esc(atual.semana.ritual)}</p>
       <p>Próximo passo na cidade: <b>${esc(atual.semana.ondePraticar)}</b> · ${atual.etapasFeitas}/${atual.etapasTotal} etapas</p>
-    </div>` : '<p class="roteiro-atual">Wanderbuch completo: os 12 carimbos estão com você. 🎉</p>'
+    </div>` : '<p class="roteiro-atual">Wanderbuch completo: os 12 carimbos estão com você.</p>'
   const arcos = roteiro.arcos.map(arco => {
     const semanas = arco.semanas.map(s => {
       const p = prog.semanas.find(x => x.semana.id === s.id)!
@@ -40,7 +40,7 @@ export function renderRoteiroHtml(entrada: EntradaProgressoRoteiro & { lang?: st
     return `<h4 class="roteiro-arco">${esc(arco.titulo)}</h4><ol class="roteiro-lista">${semanas}</ol>`
   }).join('')
   return `<section class="roteiro" aria-label="Roteiro de aprendizado no Wanderbuch">
-    <h3>📖 Roteiro de aprendizado · Wanderbuch <small>${prog.carimbos} de ${prog.carimbosTotal} carimbos</small></h3>
+    <h3>Roteiro de aprendizado · Wanderbuch <small>${prog.carimbos} de ${prog.carimbosTotal} carimbos</small></h3>
     <p><small>Três papéis, uma palavra: você pede como hóspede, faz junto como colega e ensina como anfitrião. O carimbo vem só do que você demonstrou sem ajuda.</small></p>
     ${cartao}${arcos}</section>`
 }

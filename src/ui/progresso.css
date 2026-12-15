@@ -108,7 +108,7 @@
 /* Roteiro de aprendizado no Wanderbuch (aba Percurso, #1073) */
 .roteiro { margin: 0 0 14px; }
 .roteiro h3 { margin: 0 0 4px; font: 700 17px/1.25 var(--letra-titulo); }
-.roteiro-atual { border: 2px solid var(--tinta); border-radius: var(--raio-m); background: var(--mostarda-claro, #fdf6df); padding: 10px 12px; margin: 8px 0; }
+.roteiro-atual { border: 2px solid var(--tinta); border-radius: var(--raio-m); background: var(--mostarda-claro); padding: 10px 12px; margin: 8px 0; }
 .roteiro-atual p { margin: 4px 0; overflow-wrap: anywhere; }
 .roteiro-arco { margin: 12px 0 4px; font: 700 15px/1.25 var(--letra-titulo); }
 .roteiro-lista { list-style: none; margin: 0; padding: 0; }
