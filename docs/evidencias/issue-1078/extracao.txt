@@ -36,4 +36,9 @@ Vault (sem gh, sem token):
 curl -sI https://api.github.com/repos/caiooliveirac/jogo-idiomas-vault/contents/ideias.md?ref=main
 → HTTP/2 404
 
-Nenhum teste foi reexecutado nesta parte: o código do jogo não mudou. Os exemplos citados são asserções já versionadas em src/core/elos.test.ts.
+Nenhum teste de jogo foi alterado. No fim, uma vez:
+npm run check && npm run build
+→ exit 0 em 710 s.
+Vitest: Test Files 335 passed (335); Tests 5925 passed | 1 expected fail | 4 skipped (5930).
+Depois: peso, currículo, lista-alvo A1/A2 e validar-entrega passaram; vite build do cliente e do servidor concluíram.
+Os exemplos de elo e medalha citados no relatório são asserções já versionadas em src/core/elos.test.ts, cobertas por essa suíte.
