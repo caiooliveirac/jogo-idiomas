@@ -6,7 +6,7 @@ import { freiburg } from '../content/freiburg.ts'
 import { strasbourg } from '../content/strasbourg.ts'
 import {
   DAY_MS, emptyVocabStore, lexToVocab, lookup, mergeVocab,
-  normalizeTerm, normalizeVocabStore, paraReencontrar, review, saveWord, vocabKey, vocabToLex, dueWords,
+  normalizeTerm, normalizeVocabStore, paraReencontrar, retencaoEstimada, review, saveWord, vocabKey, vocabToLex, dueWords,
 } from './vocab.ts'
 import { mergeLex, noteChoice, noteHeard, noteSaid, toReview, type Lex } from './lexicon.ts'
 
@@ -260,5 +260,121 @@ describe('mandarim (zh) no vocabulário', () => {
     expect(vocabKey('de', 'die Tüte')).toBe('de:tüte')
     expect(vocabKey('fr', "l'eau")).toBe('fr:eau')
     expect(vocabKey('ja', 'ありがとう。')).toBe('ja:ありがとう')
+  })
+})
+
+describe('endurecimento SRS: anti-cramming, intercalação e retenção estimada (#1074)', () => {
+  const t0 = 1_700_000_000_000
+
+  it('review("recuperou") antes de due não infla intervaloDias, ease nem due; após due avança normalmente', () => {
+    const store = emptyVocabStore()
+    const e = saveWord(store, { lang: 'de', termo: 'die Brezel', pt: 'o pretzel', contexto: 'A1 hug_oi', fonte: 'desafio', now: t0 })
+
+    // 1ª recuperação (intervaloDias === 0): avança para 1 dia
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: t0 + 1000 })
+    expect(e.intervaloDias).toBe(1)
+    expect(e.ease).toBe(2.1)
+    expect(e.due).toBe(t0 + 1000 + DAY_MS)
+    expect(e.recuperacoes).toBe(1)
+    expect(e.said).toBe(1)
+
+    const dueAgendado = e.due
+    // Cramming: 3 recuperações precoces no mesmo dia (antes de due)
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: t0 + 5_000 })
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: t0 + 60_000 })
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: dueAgendado - 1 })
+    expect(e.recuperacoes).toBe(4)
+    expect(e.said).toBe(4)
+    expect(e.ultimo).toBe(dueAgendado - 1)
+    expect(e.intervaloDias).toBe(1)
+    expect(e.ease).toBe(2.1)
+    expect(e.due).toBe(dueAgendado)
+
+    // No vencimento exato (now === due): volta a avançar normalmente
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: dueAgendado })
+    expect(e.intervaloDias).toBe(2)
+    expect(e.ease).toBe(2.2)
+    expect(e.due).toBe(dueAgendado + 2 * DAY_MS)
+
+    // Após erro (intervaloDias volta a 0), próxima recuperação avança para 1 dia imediatamente
+    const tErro = dueAgendado + 10_000
+    review(store, 'die Brezel', 'errou', { lang: 'de', now: tErro })
+    expect(e.intervaloDias).toBe(0)
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: tErro + 1000 })
+    expect(e.intervaloDias).toBe(1)
+    expect(e.due).toBe(tErro + 1000 + DAY_MS)
+  })
+
+  it('dueWords({ intercalar: true }) alterna por fonte/contexto primário mantendo prioridade interna e retrocompatibilidade', () => {
+    const store = emptyVocabStore()
+    // 3 palavras da mesma cena de padaria com prioridade mais alta (erros > 0)
+    saveWord(store, { lang: 'de', termo: 'die Brezel', pt: 'o pretzel', contexto: 'A1 hug_oi: Eine Brezel', fonte: 'desafio', now: t0 })
+    saveWord(store, { lang: 'de', termo: 'die Tüte', pt: 'o saquinho', contexto: 'A1 hug_oi: In der Tüte', fonte: 'desafio', now: t0 + 1 })
+    saveWord(store, { lang: 'de', termo: 'der Nusszopf', pt: 'a trança de nozes', contexto: 'A1 hug_oi: Der Nusszopf', fonte: 'desafio', now: t0 + 2 })
+    review(store, 'die Brezel', 'errou', { lang: 'de', now: t0 + 10 })
+    review(store, 'die Tüte', 'errou', { lang: 'de', now: t0 + 11 })
+    review(store, 'der Nusszopf', 'errou', { lang: 'de', now: t0 + 12 })
+
+    // 2 palavras da cena do barco (sem erro)
+    saveWord(store, { lang: 'de', termo: 'das Boot', pt: 'o barco', contexto: 'A1 lena_oi: Das Boot!', fonte: 'dialogo', now: t0 + 20 })
+    saveWord(store, { lang: 'de', termo: 'links', pt: 'esquerda', contexto: 'A1 lena_oi: Nach links!', fonte: 'dialogo', now: t0 + 21 })
+
+    // 1 palavra de quest do Lukas
+    saveWord(store, { lang: 'de', termo: 'der Waldhonig', pt: 'o mel silvestre', contexto: 'lukas_oi', fonte: 'quest', now: t0 + 30 })
+
+    // Sem intercalar (default): bloco homogêneo de 3 itens da padaria primeiro
+    const padrao = dueWords(store, { lang: 'de', now: t0 + 100 }).map(e => e.key)
+    expect(padrao.slice(0, 3)).toEqual(['de:brezel', 'de:tüte', 'de:nusszopf'])
+
+    // Com intercalar: true -> alterna entre os 3 grupos preservando ordem de prioridade interna
+    const intercalada = dueWords(store, { lang: 'de', now: t0 + 100, intercalar: true }).map(e => e.key)
+    expect(intercalada).toEqual([
+      'de:brezel', 'de:boot', 'de:waldhonig',
+      'de:tüte', 'de:links',
+      'de:nusszopf',
+    ])
+    // Determinismo e respeito a limit
+    expect(dueWords(store, { lang: 'de', now: t0 + 100, intercalar: true, limit: 3 }).map(e => e.key))
+      .toEqual(['de:brezel', 'de:boot', 'de:waldhonig'])
+  })
+
+  it('retencaoEstimada decai monotonicamente com o tempo, permanece em [0, 1] e reflete estabilidade', () => {
+    const store = emptyVocabStore()
+    const curta = saveWord(store, { lang: 'de', termo: 'das Boot', pt: 'o barco', contexto: 'lena_oi', fonte: 'desafio', now: t0 })
+    const longa = saveWord(store, { lang: 'de', termo: 'die Brezel', pt: 'o pretzel', contexto: 'hug_oi', fonte: 'desafio', now: t0 })
+    const errada = saveWord(store, { lang: 'de', termo: 'die Tüte', pt: 'o saquinho', contexto: 'hug_tuete', fonte: 'desafio', now: t0 })
+
+    review(store, 'das Boot', 'recuperou', { lang: 'de', now: t0 }) // intervaloDias = 1
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: t0 }) // intervaloDias = 1
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: t0 + DAY_MS }) // intervaloDias = 2
+    review(store, 'die Brezel', 'recuperou', { lang: 'de', now: t0 + 3 * DAY_MS }) // intervaloDias = 4
+    review(store, 'die Tüte', 'errou', { lang: 'de', now: t0 }) // intervaloDias = 0, erros = 1
+
+    const snapshot = structuredClone(curta)
+    const r0 = retencaoEstimada(curta, t0)
+    const r6h = retencaoEstimada(curta, t0 + 0.25 * DAY_MS)
+    const r1d = retencaoEstimada(curta, t0 + DAY_MS)
+    const r7d = retencaoEstimada(curta, t0 + 7 * DAY_MS)
+    const r30d = retencaoEstimada(curta, t0 + 30 * DAY_MS)
+
+    expect(curta).toEqual(snapshot) // função pura
+    expect(r0).toBe(1)
+    expect(r1d).toBeCloseTo(0.9, 5)
+    expect(r0).toBeGreaterThan(r6h)
+    expect(r6h).toBeGreaterThan(r1d)
+    expect(r1d).toBeGreaterThan(r7d)
+    expect(r7d).toBeGreaterThan(r30d)
+    expect(r30d).toBeGreaterThan(0)
+    expect(r30d).toBeLessThanOrEqual(1)
+
+    // Maior estabilidade (intervaloDias = 4 vs 1) tem retenção mais alta após o mesmo delta de 2 dias
+    expect(retencaoEstimada(longa, longa.ultimo + 2 * DAY_MS))
+      .toBeGreaterThan(retencaoEstimada(curta, curta.ultimo + 2 * DAY_MS))
+    // Entrada com erro decai mais rápido que entrada estabilizada
+    expect(retencaoEstimada(errada, t0 + DAY_MS))
+      .toBeLessThan(retencaoEstimada(curta, t0 + DAY_MS))
+    // Entrada sem timestamp (legado zerado) retorna 0 para now > 0
+    expect(retencaoEstimada({ intervaloDias: 0, ultimo: 0, due: 0, erros: 0 }, t0)).toBe(0)
+    expect(retencaoEstimada(curta, Number.NaN)).toBe(0)
   })
 })
