@@ -80,6 +80,17 @@ for (const err of result.errors) {
   failures.push(`[${err.code}] ${err.scope}: ${err.message}`)
 }
 
+// Roteiro A1→B1 (src/core/roteiro.ts): zero trava por nível, escuta só com mp3 real, digitar ≠ falar,
+// ajuda ≠ domínio e marca do Wanderbuch só por evidência demonstrada.
+const { validarRoteiro } = await import('../src/core/roteiro.ts')
+const { ROTEIROS } = await import('../src/content/roteiro.ts')
+const { curriculoDe: curriculoDoRoteiro } = await import('../src/content/curriculo/index.ts')
+for (const [lang, roteiro] of Object.entries(ROTEIROS)) {
+  const erros = validarRoteiro(roteiro, { world, quests: QUESTS, curriculo: curriculoDoRoteiro(lang), audioFiles: mp3Files, itens: rpg.items })
+  for (const e of erros) failures.push(`[roteiro:${e.code}] ${e.scope}: ${e.message}`)
+  console.log(`Roteiro ${roteiro.id} validado: ${roteiro.arcos.length} arcos · ${roteiro.arcos.reduce((n, a) => n + a.semanas.length, 0)} semanas · erros: ${erros.length}`)
+}
+
 // Encomendas são parte do mesmo gate, inclusive quando uma nova cena entra só por JSON.
 const { validateOrderDef } = await import('../src/core/encomendas.ts')
 const orderIds = new Set()

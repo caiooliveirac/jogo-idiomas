@@ -1,0 +1,340 @@
+// 🧭 Roteiro A1→B1 (o "ano de estrada" em semanas): esquema, validador determinístico, avaliação do progresso
+// e sugestão de suporte. Puro (sem DOM). Dados: src/content/data/roteiro-a1-b1.json · desenho: docs/roteiro-aprendizado.md.
+// Regras duras: nada trava por nível (T-15); escuta só com mp3 real; digitar não é falar; ajuda não é domínio;
+// marca/recompensa só por evidência demonstrada (setIfDemonstrated). O nível é sugestão de suporte, nunca porta.
+import type { CurriculoIdioma } from './curriculo.ts'
+import type { Assist, ChallengeDef, Modalidade, ProfileByLang, QuestDef, Skill } from './pedagogia.ts'
+import type { Choice, CityContent, FlagCond, Level } from './types.ts'
+import type { VocabStore } from './vocab.ts'
+import type { WorldDef } from './world.ts'
+
+export const ROTEIRO_SCHEMA = 1
+const NIVEIS: readonly Level[] = ['A1', 'A2', 'B1']
+
+/** Uma modalidade da semana, dita com honestidade: o que ela treina e o que conta como evidência. */
+export interface ModalidadeSemana {
+  skill: Skill
+  modalidade: Modalidade
+  /** Desafio (ChallengeDef) que a sustenta; obrigatório em semana jogável. */
+  desafio?: string
+  /** Escuta só existe com mp3 gravado de verdade (public/voz). */
+  audio?: string
+  /** `demonstrado` só para produção própria; escolher botão é `exposicao`. */
+  contaComo: 'demonstrado' | 'exposicao'
+}
+
+export interface RitualRoteiro { id: string; titulo: string; npc: string; node?: string; minutos: number; descricao: string }
+/** Reencontro espaçado: a palavra `rev:` volta pela boca de outro morador, com outra intenção. */
+export interface Reencontro { flag: string; npc: string; intencao: string; node?: string }
+/** Marca no Wanderbuch: só por evidência. `flag` é a do carimbo; `item` é a lembrança entregue. */
+export interface MarcaWanderbuch { id: string; titulo: string; npc: string; flag: string; item?: string; evidencia: 'demonstrado' }
+/** Virada: cena sem glosa em que o jogador produz sozinho. Erro reformula; nada tranca. */
+export interface ViradaRoteiro { node: string; npc: string; flag: string; tentativa?: string; desafio?: string; descricao: string; seErrar: string }
+export interface OndePraticar { npc: string; oQue: string }
+
+export interface SemanaRoteiro {
+  id: string
+  n: number
+  titulo: string
+  nivelSugerido: Level
+  cidade: string
+  estado: 'jogavel' | 'planejada'
+  /** Convite ao jogador: por que voltar esta semana. */
+  gancho: string
+  curriculo: string[]
+  vocab: string[]
+  /** Palavras de semanas anteriores que voltam (repetição espaçada por reencontro). */
+  voltam: string[]
+  estruturas: string[]
+  moradores: string[]
+  cenarios: string[]
+  modalidades: ModalidadeSemana[]
+  ritual?: RitualRoteiro
+  reencontros: Reencontro[]
+  marca?: MarcaWanderbuch
+  virada?: ViradaRoteiro
+  praticar: OndePraticar[]
+  /** Fio do Caderno e flags das etapas (semana jogável). */
+  fio?: string
+  etapas?: string[]
+  quest?: string
+  /** Cidade de outro idioma: como o alemão continua vivo nela (fronteira do Reno). */
+  ponte?: string
+  /** O currículo de B1 ainda não tem itens: a semana diz com honestidade o que aprofunda. */
+  lacunaCurriculo?: string
+}
+
+export interface ArcoRoteiro { id: string; titulo: string; nivel: Level; resumo: string; semanas: SemanaRoteiro[] }
+
+export interface Roteiro {
+  v: number
+  id: string
+  lang: string
+  titulo: string
+  premissa: string
+  /** Sempre false: o nível sugere suporte, não abre nem fecha porta. */
+  bloqueadoPorNivel: false
+  arcos: ArcoRoteiro[]
+}
+
+export type CodigoRoteiro =
+  | 'esquema' | 'referencia' | 'trava-cefr' | 'escuta-sem-mp3' | 'digitar-nao-e-fala'
+  | 'ajuda-como-dominio' | 'recompensa-sem-evidencia' | 'repeticao' | 'modalidade-unica'
+export interface ErroRoteiro { code: CodigoRoteiro; scope: string; message: string }
+
+export interface ContextoRoteiro {
+  world: WorldDef
+  quests: readonly QuestDef[]
+  curriculo?: CurriculoIdioma
+  audioFiles: readonly string[]
+  itens?: readonly { id: string }[]
+}
+
+const conds = (c?: FlagCond): string[] => !c ? [] : typeof c === 'string' ? [c] : [...c]
+const positivas = (c?: FlagCond) => conds(c).filter(f => !f.startsWith('!'))
+const CHAVES_DE_TRAVA = ['nivelMinimo', 'exigeNivel', 'requerNivel', 'travaNivel']
+
+function escolhasDa(city: CityContent): { nivel: Level; node: string; c: Choice }[] {
+  const out: { nivel: Level; node: string; c: Choice }[] = []
+  for (const nivel of NIVEIS) for (const [node, def] of Object.entries(city.dialog[nivel] ?? {})) for (const c of def.choices ?? []) out.push({ nivel, node, c })
+  return out
+}
+
+/** Valida o roteiro contra o mundo, o currículo, as quests e os áudios reais. Determinístico; lista vazia = ok. */
+export function validarRoteiro(r: Roteiro, ctx: ContextoRoteiro): ErroRoteiro[] {
+  const erros: ErroRoteiro[] = []
+  const err = (code: CodigoRoteiro, scope: string, message: string) => erros.push({ code, scope, message })
+  if (r.v !== ROTEIRO_SCHEMA) err('esquema', r.id, `versão ${r.v} ≠ ${ROTEIRO_SCHEMA}`)
+  if (r.bloqueadoPorNivel !== false) err('trava-cefr', r.id, 'bloqueadoPorNivel precisa ser false')
+  if (!r.arcos?.length) err('esquema', r.id, 'sem arcos')
+  const desafios = new Map<string, ChallengeDef>()
+  for (const q of ctx.quests) for (const d of q.desafios) desafios.set(d.id, d)
+  const curr = new Set((ctx.curriculo?.itens ?? []).filter(i => !i.obsoleto).map(i => i.id))
+  const temB1 = (ctx.curriculo?.itens ?? []).some(i => i.nivel === 'B1')
+  const audios = new Set(ctx.audioFiles)
+  const itens = ctx.itens ? new Set(ctx.itens.map(i => i.id)) : null
+  const ids = new Set<string>()
+  const vistos = new Set<string>()
+  let nAnterior = 0
+  let nivelAnterior = 0
+  for (const arco of r.arcos ?? []) {
+    const ia = NIVEIS.indexOf(arco.nivel)
+    if (ia < 0) err('esquema', arco.id, `nível ${arco.nivel} desconhecido`)
+    if (ia < nivelAnterior) err('esquema', arco.id, 'arcos fora da ordem A1→A2→B1')
+    nivelAnterior = Math.max(nivelAnterior, ia)
+    if (!arco.semanas?.length) err('esquema', arco.id, 'arco sem semanas')
+    for (const s of arco.semanas ?? []) {
+      const sc = `${arco.id}/${s.id}`
+      if (ids.has(s.id)) err('esquema', sc, 'id de semana repetido')
+      ids.add(s.id)
+      if (s.n !== nAnterior + 1) err('esquema', sc, `semana ${s.n} fora da sequência (esperava ${nAnterior + 1})`)
+      nAnterior = s.n
+      if (!NIVEIS.includes(s.nivelSugerido)) err('esquema', sc, `nível ${s.nivelSugerido} desconhecido`)
+      for (const k of CHAVES_DE_TRAVA) if (k in (s as unknown as Record<string, unknown>)) err('trava-cefr', sc, `campo de trava "${k}" proibido: nível é sugestão`)
+      if (!s.gancho?.trim() || !s.titulo?.trim()) err('esquema', sc, 'semana sem título ou convite')
+      const city = ctx.world.cities[s.cidade]?.content
+      if (!city) { err('referencia', sc, `cidade ${s.cidade} não existe no mundo`); continue }
+      if (city.lang !== r.lang && !s.ponte?.trim()) err('referencia', sc, `${s.cidade} fala ${city.lang}: diga a ponte do ${r.lang} nesta cidade`)
+      const npcs = new Set(city.npcs.map(n => n.id))
+      const temNpc = (id: string, onde: string) => { if (!npcs.has(id)) err('referencia', sc, `${onde}: morador ${id} não existe em ${s.cidade}`) }
+      for (const m of s.moradores ?? []) temNpc(m, 'moradores')
+      if (!s.moradores?.length) err('esquema', sc, 'semana sem moradores')
+      if (!s.vocab?.length || !s.estruturas?.length || !s.cenarios?.length) err('esquema', sc, 'falta vocabulário, estrutura ou cenário')
+      // Currículo: ids reais; B1 sem itens exige lacuna declarada.
+      for (const c of s.curriculo ?? []) if (!curr.has(c)) err('referencia', sc, `currículo ${c} não existe`)
+      if (!s.curriculo?.length) err('esquema', sc, 'semana sem item de currículo')
+      if (s.nivelSugerido === 'B1' && !temB1 && !s.lacunaCurriculo?.trim()) err('referencia', sc, 'B1 sem itens no currículo: declare lacunaCurriculo')
+      // Repetição espaçada: reencontro rev: por outro morador e palavras que voltam de semanas anteriores.
+      if (!s.reencontros?.length) err('repeticao', sc, 'semana sem reencontro rev:')
+      for (const re of s.reencontros ?? []) {
+        if (!re.flag.startsWith('rev:')) err('repeticao', sc, `reencontro ${re.flag} precisa ser flag rev:`)
+        temNpc(re.npc, 'reencontro')
+        if (!re.intencao?.trim()) err('repeticao', sc, `reencontro ${re.flag} sem intenção nova`)
+      }
+      for (const v of s.voltam ?? []) if (!vistos.has(v)) err('repeticao', sc, `"${v}" volta, mas nenhuma semana anterior a apresentou`)
+      if (s.n > 1 && !s.voltam?.length) err('repeticao', sc, 'a partir da semana 2, alguma palavra precisa voltar')
+      // Modalidades intercaladas e honestas.
+      const skills = new Set((s.modalidades ?? []).map(m => m.skill))
+      if (skills.size < 2) err('modalidade-unica', sc, 'intercale pelo menos duas habilidades')
+      for (const m of s.modalidades ?? []) {
+        const ch = m.desafio ? desafios.get(m.desafio) : undefined
+        if (m.desafio && !ch) err('referencia', sc, `desafio ${m.desafio} não existe nas quests`)
+        if (s.estado === 'jogavel' && !m.desafio) err('esquema', sc, `semana jogável: ${m.skill} sem desafio`)
+        const escuta = m.skill === 'escuta' || m.modalidade === 'escuta-identificar' || ch?.modalidade === 'escuta-identificar'
+        if (escuta && (!m.audio || !audios.has(m.audio))) err('escuta-sem-mp3', sc, `escuta sem mp3 real (${m.audio ?? 'nenhum'})`)
+        if (m.skill === 'fala' && m.modalidade !== 'fala-livre') err('digitar-nao-e-fala', sc, `fala por ${m.modalidade}: digitar ou escolher não é falar`)
+        if (ch && ch.modalidade === 'escrita-curta' && (ch.skill === 'fala' || ch.skillsSecundarias?.includes('fala'))) err('digitar-nao-e-fala', sc, `${ch.id}: escrita-curta não conta fala`)
+        if (ch && ch.modalidade !== m.modalidade) err('esquema', sc, `${m.desafio}: modalidade declarada ${m.modalidade} ≠ ${ch.modalidade}`)
+        if (m.contaComo === 'demonstrado' && m.modalidade === 'escolha-dialogo') err('ajuda-como-dominio', sc, `${m.skill}: escolher botão é exposição, não domínio`)
+      }
+      for (const qid of [s.quest].filter(Boolean) as string[]) {
+        const q = ctx.quests.find(x => x.id === qid)
+        if (!q) err('referencia', sc, `quest ${qid} não existe`)
+        else if (q.bloqueadaPorNivel !== false) err('trava-cefr', sc, `quest ${qid} trava por nível`)
+      }
+      for (const p of s.praticar ?? []) temNpc(p.npc, 'onde praticar')
+      if (!s.praticar?.length) err('esquema', sc, 'semana sem "onde praticar"')
+      if (s.ritual) temNpc(s.ritual.npc, 'ritual')
+      if (s.marca) temNpc(s.marca.npc, 'marca')
+      if (s.virada) temNpc(s.virada.npc, 'virada')
+      if (s.estado === 'jogavel') validarJogavel(s, sc, city, ctx, desafios, itens, err)
+      for (const v of s.vocab ?? []) vistos.add(v)
+    }
+  }
+  return erros
+}
+
+function validarJogavel(
+  s: SemanaRoteiro, sc: string, city: CityContent, ctx: ContextoRoteiro, desafios: Map<string, ChallengeDef>,
+  itens: Set<string> | null, err: (code: CodigoRoteiro, scope: string, message: string) => void,
+): void {
+  const noEmTodos = (node: string, onde: string) => { for (const n of NIVEIS) if (!city.dialog[n]?.[node]) err('referencia', sc, `${onde}: nó ${node} falta em ${n}`) }
+  if (!s.fio || !s.etapas?.length) err('esquema', sc, 'semana jogável sem fio/etapas')
+  const fio = city.fios?.find(f => f.id === s.fio)
+  if (s.fio && !fio) err('referencia', sc, `fio ${s.fio} não existe em ${s.cidade}`)
+  if (fio && JSON.stringify(fio.etapas.map(e => e.feito)) !== JSON.stringify(s.etapas)) err('referencia', sc, `etapas ≠ fio ${fio.id}`)
+  if (!s.quest) err('esquema', sc, 'semana jogável sem quest')
+  if (s.ritual?.node) noEmTodos(s.ritual.node, 'ritual')
+  else err('esquema', sc, 'semana jogável sem ritual com nó')
+  for (const re of s.reencontros) if (re.node) noEmTodos(re.node, `reencontro ${re.flag}`)
+  const todas = escolhasDa(city)
+  const flagsDeEvidencia = new Set(todas.flatMap(x => x.c.setIfDemonstrated ?? []))
+  // Virada: sem glosa nos três níveis; a flag dela só nasce de produção demonstrada.
+  const v = s.virada
+  if (!v) err('esquema', sc, 'semana jogável sem virada')
+  else {
+    noEmTodos(v.node, 'virada')
+    for (const n of NIVEIS) if (city.dialog[n]?.[v.node] && !city.dialog[n][v.node].semGlosa) err('ajuda-como-dominio', sc, `virada ${v.node} com glosa em ${n}`)
+    for (const x of todas) if (x.c.set?.includes(v.flag) && !x.c.setIfDemonstrated?.includes(v.flag)) err('ajuda-como-dominio', sc, `${x.nivel}/${x.node}: "${x.c.de}" dá ${v.flag} sem produção própria`)
+    if (!flagsDeEvidencia.has(v.flag)) err('ajuda-como-dominio', sc, `nenhuma escolha dá ${v.flag} por evidência`)
+    const ch = v.desafio ? desafios.get(v.desafio) : undefined
+    if (v.desafio && !ch) err('referencia', sc, `desafio da virada ${v.desafio} não existe`)
+    if (ch && (ch.assistPermitida as Assist[]).includes('glosa')) err('ajuda-como-dominio', sc, `${ch.id}: virada não admite glosa`)
+    if (ch && !ch.evidencia.exigeProducao) err('ajuda-como-dominio', sc, `${ch.id}: virada precisa exigir produção`)
+  }
+  // Marca: toda escolha que dá a flag ou o item precisa de evidência (flag de setIfDemonstrated no `if`).
+  const m = s.marca
+  if (!m) { err('esquema', sc, 'semana jogável sem marca no Wanderbuch'); return }
+  if (m.evidencia !== 'demonstrado') err('recompensa-sem-evidencia', sc, 'marca só por evidência demonstrada')
+  if (m.item && itens && !itens.has(m.item)) err('referencia', sc, `item ${m.item} não existe no catálogo`)
+  const dao = todas.filter(x => x.c.set?.includes(m.flag) || (m.item && x.c.reward?.item === m.item))
+  if (!dao.length) err('referencia', sc, `nenhuma cena entrega a marca ${m.flag}`)
+  for (const x of dao) {
+    const porEvidencia = positivas(x.c.if).some(f => flagsDeEvidencia.has(f)) || x.c.setIfDemonstrated?.includes(m.flag)
+    if (!porEvidencia) err('recompensa-sem-evidencia', sc, `${x.nivel}/${x.node}: "${x.c.de}" entrega a marca sem evidência`)
+  }
+}
+
+// ── Progresso: lê flags, itens, perfil e vocabulário. Nunca tranca. ────────────────────────────────
+
+export interface EstadoJogador {
+  flags: readonly string[]
+  items?: Record<string, number>
+  profile?: ProfileByLang
+  vocab?: VocabStore
+  nivel?: Level
+  agora: number
+}
+
+export type EstadoSemanaAval = 'feita' | 'em-curso' | 'aberta' | 'planejada'
+export interface AvaliacaoSemana {
+  id: string
+  n: number
+  arco: string
+  titulo: string
+  nivelSugerido: Level
+  cidade: string
+  estado: EstadoSemanaAval
+  feitas: number
+  total: number
+  marca: boolean
+  virada: 'demonstrada' | 'tentada' | 'pendente' | 'sem-virada'
+  /** Toda semana jogável está aberta, em qualquer nível. */
+  bloqueada: false
+}
+export interface AvaliacaoRoteiro {
+  semanas: AvaliacaoSemana[]
+  atual: string
+  marcas: number
+  viradas: number
+  /** Palavras da revisão espaçada que vencem hoje (voltam por reencontro). */
+  voltamHoje: string[]
+  bloqueado: false
+}
+
+export function avaliarRoteiro(r: Roteiro, e: EstadoJogador): AvaliacaoRoteiro {
+  const f = new Set(e.flags)
+  const semanas: AvaliacaoSemana[] = r.arcos.flatMap(a => a.semanas.map(s => {
+    const total = s.etapas?.length ?? 0
+    const feitas = (s.etapas ?? []).filter(x => f.has(x)).length
+    const marca = !!s.marca && (f.has(s.marca.flag) || (!!s.marca.item && (e.items?.[s.marca.item] ?? 0) > 0))
+    const virada = !s.virada ? 'sem-virada' as const : f.has(s.virada.flag) ? 'demonstrada' as const : s.virada.tentativa && f.has(s.virada.tentativa) ? 'tentada' as const : 'pendente' as const
+    const estado: EstadoSemanaAval = s.estado === 'planejada' ? 'planejada' : total && feitas === total ? 'feita' : feitas > 0 ? 'em-curso' : 'aberta'
+    return { id: s.id, n: s.n, arco: a.id, titulo: s.titulo, nivelSugerido: s.nivelSugerido, cidade: s.cidade, estado, feitas, total, marca, virada, bloqueada: false as const }
+  }))
+  const atual = (semanas.find(s => s.estado === 'em-curso') ?? semanas.find(s => s.estado === 'aberta') ?? semanas.find(s => s.estado === 'planejada') ?? semanas[semanas.length - 1])?.id ?? ''
+  const voltamHoje = Object.values(e.vocab?.entries ?? {}).filter(v => v.lang === r.lang && v.saved && v.due <= e.agora).sort((a, b) => a.due - b.due).map(v => v.termo)
+  return { semanas, atual, marcas: semanas.filter(s => s.marca).length, viradas: semanas.filter(s => s.virada === 'demonstrada').length, voltamHoje, bloqueado: false }
+}
+
+// ── Sugestão adaptativa de suporte: separa o que saiu de você (demonstrado) do que você só viu (exposição). ──
+
+export type FocoSuporte = 'virada' | 'habilidade' | 'reencontro' | 'ritual' | 'semana'
+export interface SugestaoSuporte {
+  nivel: Level
+  /** O nível que o jogador escolheu; a sugestão nunca o troca sozinha. */
+  nivelAtual?: Level
+  foco: FocoSuporte
+  skill?: Skill
+  titulo: string
+  porque: string
+  onde: OndePraticar[]
+  demonstrado: number
+  exposicao: number
+  bloqueia: false
+}
+
+const SKILLS: readonly Skill[] = ['leitura', 'escuta', 'fala', 'escrita', 'gramatica', 'vocabulario']
+const NOME_SKILL: Record<Skill, string> = { leitura: 'leitura', escuta: 'escuta', fala: 'fala', escrita: 'escrita', gramatica: 'gramática', vocabulario: 'vocabulário' }
+const r1 = (x: number) => Math.round(x * 10) / 10
+
+/** Nível de suporte sugerido só pelo demonstrado (exposição nunca sobe nível). */
+export function nivelPorEvidencia(demonstrado: number, producao: number, viradas: number): Level {
+  if (demonstrado >= 8 && producao >= 3 && viradas >= 1) return 'B1'
+  if (demonstrado >= 4 || (demonstrado >= 2 && viradas >= 1)) return 'A2'
+  return 'A1'
+}
+
+export function recomendarSuporte(r: Roteiro, av: AvaliacaoRoteiro, e: EstadoJogador): SugestaoSuporte {
+  const p = e.profile?.[r.lang]
+  const dem = (s: Skill) => p?.[s]?.demonstrado ?? 0
+  const exp = (s: Skill) => p?.[s]?.exposicao ?? 0
+  const demonstrado = r1(SKILLS.reduce((n, s) => n + dem(s), 0))
+  const exposicao = r1(SKILLS.reduce((n, s) => n + exp(s), 0))
+  const nivel = nivelPorEvidencia(demonstrado, dem('fala') + dem('escrita'), av.viradas)
+  const semana = r.arcos.flatMap(a => a.semanas).find(s => s.id === av.atual)
+  const aval = av.semanas.find(s => s.id === av.atual)
+  const base = { nivel, nivelAtual: e.nivel, demonstrado, exposicao, bloqueia: false as const }
+  const onde = semana?.praticar ?? []
+  // 1. Virada tentada com ajuda (ou ainda não feita, com as etapas prontas): produzir sozinho é o próximo passo.
+  if (semana?.virada && aval && (aval.virada === 'tentada' || (aval.virada === 'pendente' && aval.total > 0 && aval.feitas >= aval.total - 1))) {
+    return { ...base, foco: 'virada', titulo: `Virada: ${semana.virada.descricao}`, porque: aval.virada === 'tentada' ? 'Você já tentou com a lacuna à vista. Agora diga a frase inteira, do seu jeito, sem copiar.' : 'As frases emprestadas estão com você. Falta devolvê-las sozinho.', onde: [{ npc: semana.virada.npc, oQue: semana.virada.seErrar }] }
+  }
+  // 2. Habilidade muito vista e pouco produzida: a exposição não vira domínio sem produção.
+  const gap = SKILLS.map(s => ({ s, d: exp(s) - 2 * dem(s) })).filter(x => exp(x.s) >= 1 && x.d > 0.5).sort((a, b) => b.d - a.d)[0]
+  if (gap) {
+    return { ...base, foco: 'habilidade', skill: gap.s, titulo: `${NOME_SKILL[gap.s][0].toUpperCase()}${NOME_SKILL[gap.s].slice(1)}: do visto ao dito`, porque: `Exposição ${r1(exp(gap.s))} · demonstrado ${r1(dem(gap.s))}. Ver muito ajuda, mas só conta quando sai de você.`, onde }
+  }
+  // 3. Palavras vencidas hoje: o reencontro vem por outro morador.
+  if (av.voltamHoje.length) {
+    const re = semana?.reencontros[0]
+    return { ...base, foco: 'reencontro', titulo: `${av.voltamHoje.length} palavra(s) voltam hoje`, porque: `${av.voltamHoje.slice(0, 3).join(', ')}: reencontre-as na rua antes do Caderno.`, onde: re ? [{ npc: re.npc, oQue: re.intencao }] : onde }
+  }
+  // 4. Semana atual feita ou ainda em construção: o ritual da última semana jogável mantém o hábito.
+  if (aval && (aval.estado === 'feita' || aval.estado === 'planejada')) {
+    const jogaveis = r.arcos.flatMap(a => a.semanas).filter(s => s.estado === 'jogavel' && s.ritual && s.n <= (semana?.n ?? 0))
+    const ritual = jogaveis[jogaveis.length - 1]?.ritual
+    if (ritual) return { ...base, foco: 'ritual', titulo: `${ritual.titulo} (${ritual.minutos} min)`, porque: ritual.descricao, onde: [{ npc: ritual.npc, oQue: ritual.titulo }] }
+  }
+  return { ...base, foco: 'semana', titulo: semana?.titulo ?? r.titulo, porque: semana?.gancho ?? r.premissa, onde }
+}
