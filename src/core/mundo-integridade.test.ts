@@ -7,6 +7,7 @@ import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
 import { QUESTS } from '../content/desafios.ts'
+import { ROTEIROS } from '../content/roteiro.ts'
 import { rpg } from '../content/rpg.ts'
 import { CANONICAL_KNOWLEDGE, askGuide, askNpc, npcProfileFor, parseKnowledgeBase } from './conhecimento.ts'
 import { DEFAULT_PROFESSION_CATALOG } from './profissoes.ts'
@@ -37,7 +38,7 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
 
   it('varre todos os JSONs brutos e comprova que nenhum nó, consequência, NPC ou desafio foi perdido/sobrescrito na composição', () => {
     const rawNodes = new Set<string>(), rawNpcs = new Set<string>(), rawStories = new Set<string>()
-    let knowledgeFiles = 0, professionFiles = 0, packs = 0, fixtureFiles = 0
+    let knowledgeFiles = 0, professionFiles = 0, packs = 0, fixtureFiles = 0, roteiroFiles = 0
     for (const file of dataPaths) {
       const raw = JSON.parse(readFileSync(file, 'utf8'))
       if ('intents' in raw) {
@@ -52,6 +53,12 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
       if ('actions' in raw) {
         expect(raw).toEqual(DEFAULT_PROFESSION_CATALOG)
         professionFiles++
+        continue
+      }
+      if ('arcos' in raw) {
+        // Roteiro A1→B1 (#1071): não é pacote de cidade; entra inteiro em ROTEIROS e tem validador próprio (roteiro.test.ts).
+        expect(Object.values(ROTEIROS), file).toContainEqual(raw)
+        roteiroFiles++
         continue
       }
       if ('cenas' in raw) {
@@ -138,7 +145,8 @@ describe('gate #44/#14: integridade completa do conteúdo, flags, desafios, áud
     }
     expect(knowledgeFiles).toBe(Object.keys(CANONICAL_KNOWLEDGE.cities).length + 1) // uma parte por cidade + global
     expect(professionFiles).toBe(1)
-    expect(packs + knowledgeFiles + professionFiles + fixtureFiles).toBe(dataPaths.length)
+    expect(roteiroFiles).toBe(1)
+    expect(packs + knowledgeFiles + professionFiles + fixtureFiles + roteiroFiles).toBe(dataPaths.length)
     expect(packs).toBeGreaterThanOrEqual(3)
   })
 

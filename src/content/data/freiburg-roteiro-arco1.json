@@ -298,9 +298,8 @@
    "mecanismo": "Opa inverte os papéis e faz o turista; o jogador formula a pergunta sozinho, sem glosa. Só a produção própria grava o carimbo; clicar na lacuna conta como contato.",
    "contexto": {
     "quest": "freiburg-roteiro-arco1",
-    "no": "opa_probe",
+    "no": "opa_stempel",
     "nos": [
-     "opa_probe",
      "opa_stempel"
     ],
     "npc": "opa",
@@ -364,7 +363,9 @@
      "opa_wort"
     ],
     "npc": "opa",
-    "fimFlags": [],
+    "fimFlags": [
+     "roteiro:fr:ritual"
+    ],
     "cena": "Semana 1 do roteiro: Palavras emprestadas, entre a oficina do Opa, a Bäckerei Hug, a Werkstatt da Frau Sommer e a Weinstube."
    },
    "porNivel": {
@@ -410,11 +411,7 @@
  "dialog": {
   "A1": {
    "opa_wanderbuch": {
-    "curriculo": [
-     "de.can.falar-de-viagem-e-destinos",
-     "de.can.falar-de-trabalho-e-profissao",
-     "de.gram.deshalb-e-trotzdem"
-    ],
+    "curriculo": [],
     "lines": [
      {
       "who": "opa",
@@ -495,14 +492,13 @@
    },
    "hug_leihwort": {
     "curriculo": [
-     "de.can.perguntar-sobre-coisas",
      "de.gram.perguntas-w"
     ],
     "lines": [
      {
       "who": "hug",
-      "de": "Opa Schreiner schickt dich? Schön!",
-      "pt": "O Opa Schreiner te mandou? Que bom!"
+      "de": "Opa Schreiner schickt dich? Ein Wort leihen? Gern!",
+      "pt": "O Opa Schreiner te mandou? Pegar uma palavra emprestada? Claro!"
      },
      {
       "who": "hug",
@@ -582,8 +578,7 @@
    },
    "sommer_leihwort": {
     "curriculo": [
-     "de.can.pedir-informacao-e-ajuda",
-     "de.can.tratar-por-du-ou-sie"
+     "de.can.pedir-informacao-e-ajuda"
     ],
     "lines": [
      {
@@ -733,8 +728,6 @@
    },
    "opa_probe": {
     "curriculo": [
-     "de.can.perguntar-sobre-coisas",
-     "de.gram.perguntas-indiretas",
      "de.can.pedir-informacao-e-ajuda"
     ],
     "lines": [
@@ -807,10 +800,7 @@
     "semGlosa": true
    },
    "opa_stempel": {
-    "curriculo": [
-     "de.can.despedir-se",
-     "de.can.expressar-agrado-e-desagrado"
-    ],
+    "curriculo": [],
     "lines": [
      {
       "who": "opa",
@@ -904,6 +894,24 @@
       "de": "Eine Uhr aus Holz! Wo hängt das Schild?",
       "pt": "Um relógio de madeira! Onde fica o letreiro?",
       "if": "!rev:brezel"
+     },
+     {
+      "who": "opa",
+      "de": "Sie oder du? Bei Fremden ist Sie höflich.",
+      "pt": "Sie ou du? Com desconhecidos, Sie é educado.",
+      "if": "rev:höflich"
+     },
+     {
+      "who": "opa",
+      "de": "Wörter leihen ist gut. Allein sprechen ist besser.",
+      "pt": "Pegar palavras emprestadas é bom. Falar sozinho é melhor.",
+      "if": "rev:leihen"
+     },
+     {
+      "who": "opa",
+      "de": "Frau Hug hat ein Brötchen für dich. Geh hin!",
+      "pt": "A Frau Hug tem um pãozinho para você. Vá lá!",
+      "if": "rev:brötchen"
      }
     ],
     "choices": [
@@ -931,7 +939,10 @@
       "effect": "fechar",
       "consequences": {
        "affinityDelta": 1
-      }
+      },
+      "set": [
+       "roteiro:fr:ritual"
+      ]
      },
      {
       "de": "An der Werkstatt von Frau Sommer!",
@@ -945,18 +956,17 @@
       "effect": "fechar",
       "consequences": {
        "affinityDelta": 1
-      }
+      },
+      "set": [
+       "roteiro:fr:ritual"
+      ]
      }
     ]
    }
   },
   "A2": {
    "opa_wanderbuch": {
-    "curriculo": [
-     "de.can.falar-de-viagem-e-destinos",
-     "de.can.falar-de-trabalho-e-profissao",
-     "de.gram.deshalb-e-trotzdem"
-    ],
+    "curriculo": [],
     "lines": [
      {
       "who": "opa",
@@ -1037,14 +1047,13 @@
    },
    "hug_leihwort": {
     "curriculo": [
-     "de.can.perguntar-sobre-coisas",
      "de.gram.perguntas-w"
     ],
     "lines": [
      {
       "who": "hug",
-      "de": "Opa Schreiner schickt dich? Das macht er mit allen Gästen. Na gut.",
-      "pt": "O Opa Schreiner te mandou? Ele faz isso com todos os visitantes. Tudo bem."
+      "de": "Opa Schreiner schickt dich? Wörter leihen, das macht er mit allen Gästen. Na gut.",
+      "pt": "O Opa Schreiner te mandou? Pegar palavras emprestadas: ele faz isso com todos os visitantes. Tudo bem."
      },
      {
       "who": "hug",
@@ -1119,8 +1128,7 @@
    },
    "sommer_leihwort": {
     "curriculo": [
-     "de.can.pedir-informacao-e-ajuda",
-     "de.can.tratar-por-du-ou-sie"
+     "de.can.pedir-informacao-e-ajuda"
     ],
     "lines": [
      {
@@ -1270,8 +1278,6 @@
    },
    "opa_probe": {
     "curriculo": [
-     "de.can.perguntar-sobre-coisas",
-     "de.gram.perguntas-indiretas",
      "de.can.pedir-informacao-e-ajuda"
     ],
     "lines": [
@@ -1344,10 +1350,7 @@
     "semGlosa": true
    },
    "opa_stempel": {
-    "curriculo": [
-     "de.can.despedir-se",
-     "de.can.expressar-agrado-e-desagrado"
-    ],
+    "curriculo": [],
     "lines": [
      {
       "who": "opa",
@@ -1441,6 +1444,24 @@
       "de": "Heute ist es eine Uhr aus Holz. Für welche Tür ist das Schild?",
       "pt": "Hoje é um relógio de madeira. Para qual porta é o letreiro?",
       "if": "!rev:brezel"
+     },
+     {
+      "who": "opa",
+      "de": "Weißt du noch? Mit Sie bist du bei Fremden höflich.",
+      "pt": "Lembra? Com Sie você é educado com desconhecidos.",
+      "if": "rev:höflich"
+     },
+     {
+      "who": "opa",
+      "de": "Wörter leihen ist leicht. Sie behalten ist die Arbeit.",
+      "pt": "Pegar palavras emprestadas é fácil. Guardá-las é que dá trabalho.",
+      "if": "rev:leihen"
+     },
+     {
+      "who": "opa",
+      "de": "Hast du bei Frau Hug schon ein Brötchen probiert?",
+      "pt": "Já provou um pãozinho na Frau Hug?",
+      "if": "rev:brötchen"
      }
     ],
     "choices": [
@@ -1468,7 +1489,10 @@
       "effect": "fechar",
       "consequences": {
        "affinityDelta": 1
-      }
+      },
+      "set": [
+       "roteiro:fr:ritual"
+      ]
      },
      {
       "de": "Für die Werkstatt von Frau Sommer!",
@@ -1482,18 +1506,17 @@
       "effect": "fechar",
       "consequences": {
        "affinityDelta": 1
-      }
+      },
+      "set": [
+       "roteiro:fr:ritual"
+      ]
      }
     ]
    }
   },
   "B1": {
    "opa_wanderbuch": {
-    "curriculo": [
-     "de.can.falar-de-viagem-e-destinos",
-     "de.can.falar-de-trabalho-e-profissao",
-     "de.gram.deshalb-e-trotzdem"
-    ],
+    "curriculo": [],
     "lines": [
      {
       "who": "opa",
@@ -1574,7 +1597,6 @@
    },
    "hug_leihwort": {
     "curriculo": [
-     "de.can.perguntar-sobre-coisas",
      "de.gram.perguntas-w"
     ],
     "lines": [
@@ -1661,8 +1683,7 @@
    },
    "sommer_leihwort": {
     "curriculo": [
-     "de.can.pedir-informacao-e-ajuda",
-     "de.can.tratar-por-du-ou-sie"
+     "de.can.pedir-informacao-e-ajuda"
     ],
     "lines": [
      {
@@ -1812,8 +1833,6 @@
    },
    "opa_probe": {
     "curriculo": [
-     "de.can.perguntar-sobre-coisas",
-     "de.gram.perguntas-indiretas",
      "de.can.pedir-informacao-e-ajuda"
     ],
     "lines": [
@@ -1886,10 +1905,7 @@
     "semGlosa": true
    },
    "opa_stempel": {
-    "curriculo": [
-     "de.can.despedir-se",
-     "de.can.expressar-agrado-e-desagrado"
-    ],
+    "curriculo": [],
     "lines": [
      {
       "who": "opa",
@@ -1983,6 +1999,24 @@
       "de": "Heute ist es eine Uhr aus Holz, so wie früher, als viele Leute noch nicht lesen konnten.",
       "pt": "Hoje é um relógio de madeira, como antigamente, quando muita gente ainda não sabia ler.",
       "if": "!rev:brezel"
+     },
+     {
+      "who": "opa",
+      "de": "Und vergiss nicht: Bei Fremden ist Sie höflich, auch wenn hier viele schnell du sagen.",
+      "pt": "E não esqueça: com desconhecidos Sie é educado, mesmo que aqui muita gente passe logo para o du.",
+      "if": "rev:höflich"
+     },
+     {
+      "who": "opa",
+      "de": "Wörter leihen kann jeder; sie zurückgeben, wenn man sie braucht, ist die Kunst.",
+      "pt": "Pegar palavras emprestadas qualquer um faz; devolvê-las quando precisa é que é a arte.",
+      "if": "rev:leihen"
+     },
+     {
+      "who": "opa",
+      "de": "Frau Hug hat übrigens gefragt, ob dir ihr Brötchen geschmeckt hat.",
+      "pt": "A Frau Hug, aliás, perguntou se você gostou do pãozinho dela.",
+      "if": "rev:brötchen"
      }
     ],
     "choices": [
@@ -2010,7 +2044,10 @@
       "effect": "fechar",
       "consequences": {
        "affinityDelta": 1
-      }
+      },
+      "set": [
+       "roteiro:fr:ritual"
+      ]
      },
      {
       "de": "An die Werkstatt von Frau Sommer, weil sie Uhren repariert.",
@@ -2024,7 +2061,10 @@
       "effect": "fechar",
       "consequences": {
        "affinityDelta": 1
-      }
+      },
+      "set": [
+       "roteiro:fr:ritual"
+      ]
      }
     ]
    }

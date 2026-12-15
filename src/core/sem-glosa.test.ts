@@ -113,7 +113,7 @@ describe('cena sem tradução: um morador por vez (11 com capítulos)', () => {
   it('nenhum desafio (ChallengeDef) se ancora numa cena sem tradução nem no ritual que a abre', () => {
     const semGlosa = new Set<string>()
     for (const nivel of ['A1', 'A2', 'B1'] as const) for (const [id, n] of Object.entries(freiburg.dialog[nivel])) if (n.semGlosa) semGlosa.add(id)
-    expect(semGlosa.size).toBe(12) // 11 moradores + hug_ohne
+    expect(semGlosa.size).toBe(13) // 11 moradores + hug_ohne + opa_probe (virada do roteiro, #1071)
     const ancorados = (freiburg.challenges ?? []).flatMap(c => [c.contexto.no, ...(c.contexto.nos ?? [])])
     for (const no of ancorados) {
       expect(semGlosa.has(no), no).toBe(false)
