@@ -6,7 +6,7 @@ import freiburgMundo from '../content/data/freiburg-mundo.json' with { type: 'js
 import { avaliarCloze, criarClozeDeVocab, criarClozeManual } from './cloze.ts'
 import { applyEvidence, emptyLangProfile, scoreEvidence } from './pedagogia.ts'
 import { validateModuleBoundary } from './validar-fronteiras.ts'
-import { emptyVocabStore, review, saveWord, type VocabEntry } from './vocab.ts'
+import { DAY_MS, emptyVocabStore, review, saveWord, type VocabEntry } from './vocab.ts'
 
 const T0 = 1_700_000_000_000
 
@@ -306,13 +306,18 @@ describe('avaliar cloze: chave estrita, evidência e SRS', () => {
     expect(carta?.intervaloDias).toBe(1)
   })
 
-  it('artigo certo na 1ª tentativa credita gramática, não vocabulário', () => {
+  function prepararWaldhonig() {
     const store = emptyVocabStore()
     const palavra = saveWord(store, {
       lang: 'de', termo: 'der Waldhonig', pt: 'o mel silvestre',
       contexto: 'Lukas verkauft den Waldhonig am Kornhaus.', fonte: 'desafio', now: T0,
     })
     const gerado = criarClozeDeVocab(palavra, { modo: 'artigo', desafioId: 'freiburg-lukas-comercio' })!
+    return { store, gerado }
+  }
+
+  it('artigo certo na 1ª tentativa credita gramática, não vocabulário', () => {
+    const { gerado } = prepararWaldhonig()
     const res = avaliarCloze(gerado, 'den', { firstTry: true, t: T0, input: 'fala' })
     expect(res.reviewOutcome).toBe('recuperou')
     expect(res.evidence.skill).toBe('gramatica')
@@ -326,6 +331,53 @@ describe('avaliar cloze: chave estrita, evidência e SRS', () => {
     expect(avaliarCloze(gerado, 'die', { firstTry: true, t: T0 }).ok).toBe(false)
     expect(avaliarCloze(gerado, 'das', { firstTry: true, t: T0 }).feedback).toContain('Waldhonig')
     expect(avaliarCloze(gerado, 'das', { firstTry: true, t: T0 }).feedback.toLowerCase()).not.toContain('den')
+  })
+
+  it('artigo de Waldhonig: crédito gramatical e os três momentos do SRS (1º dia, precoce, vencido)', () => {
+    const { store, gerado } = prepararWaldhonig()
+    const autonomo = (t: number) =>
+      avaliarCloze(gerado, 'den', { firstTry: true, assists: ['nenhuma'], t, input: 'escrita' })
+
+    const res = autonomo(T0)
+    expect(res.ok).toBe(true)
+    expect(res.reviewOutcome).toBe('recuperou')
+    expect(scoreEvidence(res.evidence).demonstrado).toBe(1)
+    const perfil = applyEvidence(emptyLangProfile(), res.evidence)
+    expect(perfil.gramatica.demonstrado).toBe(1)
+    expect(perfil.vocabulario.demonstrado).toBe(0)
+
+    // 1º momento: a primeira recuperação dá um dia.
+    const carta = review(store, gerado.termo!, res.reviewOutcome, { lang: 'de', now: T0 })!
+    expect(carta.recuperacoes).toBe(1)
+    expect(carta.intervaloDias).toBe(1)
+    expect(carta.due).toBe(T0 + DAY_MS)
+    // `review` muta a entrada: o vencimento original vai capturado como valor.
+    const dueOriginal = carta.due
+    const intervaloOriginal = carta.intervaloDias
+    const easeOriginal = carta.ease
+
+    // 2º momento: nova tentativa autônoma, mesmo artigo, antes do vencimento.
+    const tPrecoce = T0 + 6 * 3_600_000
+    expect(tPrecoce).toBeLessThan(dueOriginal)
+    const precoce = autonomo(tPrecoce)
+    expect(precoce.reviewOutcome).toBe('recuperou')
+    const aposPrecoce = review(store, gerado.termo!, precoce.reviewOutcome, { lang: 'de', now: tPrecoce })!
+    expect(aposPrecoce).toBe(carta)
+    expect(aposPrecoce.recuperacoes).toBe(2)
+    expect(aposPrecoce.ultimo).toBe(tPrecoce)
+    expect(aposPrecoce.intervaloDias).toBe(intervaloOriginal)
+    expect(aposPrecoce.due).toBe(dueOriginal)
+    expect(aposPrecoce.ease).toBe(easeOriginal)
+
+    // 3º momento: recuperação depois do vencimento avança a dois dias.
+    const tVencido = dueOriginal + 3_600_000
+    const vencido = autonomo(tVencido)
+    expect(vencido.reviewOutcome).toBe('recuperou')
+    const aposVencido = review(store, gerado.termo!, vencido.reviewOutcome, { lang: 'de', now: tVencido })!
+    expect(aposVencido.recuperacoes).toBe(3)
+    expect(aposVencido.intervaloDias).toBe(2)
+    expect(aposVencido.due).toBe(tVencido + 2 * DAY_MS)
+    expect(aposVencido.due).toBeGreaterThan(dueOriginal)
   })
 
   it('glosa, escolha guiada ou 2ª tentativa não demonstram e não avançam o intervalo', () => {
