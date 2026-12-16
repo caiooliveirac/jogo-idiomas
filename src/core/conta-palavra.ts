@@ -1,0 +1,625 @@
+// Motor puro da mecânica #1: "Conta da palavra" (lousa de fiado + margem do Wanderbuch).
+// Zero DOM, zero Three.js, zero áudio, zero rede, zero `if` de personagem ou cidade.
+// Reutiliza `casamento.ts`, `pedagogia.ts`, `vocab.ts`, `conversa/escrita.ts` e `game.ts`.
+import { answerKey, matchChoice } from './casamento.ts'
+import { fracaoNativa, nomeIdioma, parecePortuguesBr } from './conversa/escrita.ts'
+import {
+  CONTA_PALAVRA_SCHEMA,
+  normalizeContaPalavra,
+  normalizeContasPalavraMap,
+  type ContaPalavraEstado,
+  type ContasPalavraMapa,
+  type ContaStatus,
+} from './conta-palavra-estado.ts'
+import { npcPos, recordEvidence, TALK_RADIUS, type Game } from './game.ts'
+import { dist } from './map.ts'
+import type { Assist, Evidence } from './pedagogia.ts'
+import { emptyNpcMemory } from './storylets.ts'
+import { LEVELS, type Choice, type Level } from './types.ts'
+import { review, saveWord } from './vocab.ts'
+
+export {
+  CONTA_PALAVRA_SCHEMA,
+  normalizeContaPalavra,
+  normalizeContasPalavraMap,
+  type ContaPalavraEstado,
+  type ContasPalavraMapa,
+  type ContaStatus,
+}
+
+export interface ContaPalavraParErrado {
+  id: string
+  /** Formas aceitas para este desvio plausível (ex.: ['der Käse', 'Käse', 'einen Käse']). */
+  producoes: readonly string[]
+  /** Reformulação bem-humorada na boca do morador, contendo a forma certa. */
+  reformulacaoDe: string
+  reformulacaoPt: string
+  /** Tag opcional de memória gravada no morador sem punir afinidade. */
+  tag?: string
+}
+
+export interface ContaPalavraNivelSpec {
+  /** Enunciado curto no balcão (respeita teto 9 / 15 / 24 palavras da jogo-aprender). */
+  situacaoDe: string
+  situacaoPt: string
+  /** Risco/anotação visível na lousa de giz (sem entregar a resposta no B1). */
+  lousa: string
+  /** Dica sob demanda (revelar conta como assistência 'glosa' => exposição, não quita). */
+  dicaPt: string
+  /** Resposta-modelo canônica exibida só na ajuda/reformulação. */
+  formaCerta: string
+  /** Variantes válidas para produção própria (casadas via answerKey/matchChoice). */
+  producoesCertas: readonly string[]
+  /** Prompt específico quando o jogador tenta quitar no 2º morador (transferência). */
+  situacaoTransferenciaDe: string
+  situacaoTransferenciaPt: string
+  /** Variantes válidas na transferência (se omitido, aceita `producoesCertas`). */
+  producoesTransferencia?: readonly string[]
+}
+
+export interface ContaPalavraDef {
+  id: string
+  v: typeof CONTA_PALAVRA_SCHEMA
+  cityId: string
+  lang: string
+  /** Modalidade honesta da fatia: digitar = 'escrita-curta' / skill 'escrita' (nunca 'fala'). */
+  modalidade: 'escrita-curta'
+  skill: 'escrita'
+  /** Termo canônico já presente no lexicon da cidade (ex.: 'die Tüte'). */
+  termo: string
+  termoPt: string
+  /** IDs reais do currículo do idioma (ex.: src/content/curriculo/de.ts). */
+  curriculo: readonly string[]
+  /** Morador/balcão onde a lousa nasce. */
+  donoNpcId: string
+  donoNome: string
+  lugarNome: string
+  /** Moradores alternativos na mesma língua onde a dívida também pode ser quitada (transferência). */
+  transferenciaNpcIds: readonly string[]
+  transferenciaNomes: Readonly<Record<string, string>>
+  /** Item ou benefício cotidiano entregue mesmo se errar/pedir ajuda (nunca tranca). */
+  entregaCotidiana: string
+  /** Fala curta quando o jogador abre a dívida por ajuda ou erro (entrega o pão + risca a lousa). */
+  falaAberturaDe: string
+  falaAberturaPt: string
+  /** Fala curta quando o jogador quita sem ajuda no dono ou por transferência. */
+  falaQuitouDe: string
+  falaQuitouPt: string
+  falaTransferiuDe: string
+  falaTransferiuPt: string
+  /** Fala de reformulação para entrada vazia/irreconhecível (sempre entrega e segue). */
+  falaReformaDe: string
+  falaReformaPt: string
+  /** Pares plausíveis de erro que viram humor + reformulação sem travar. */
+  paresErrados: readonly ContaPalavraParErrado[]
+  /** Graduação A1 / A2 / B1 no mesmo id; nunca bloqueia por nível. */
+  niveis: Record<Level, ContaPalavraNivelSpec>
+}
+
+export type DesfechoConta =
+  | 'quitada-limpa'
+  | 'exposicao-assistida'
+  | 'erro-plausivel'
+  | 'reforma'
+  | 'ponte-pt'
+
+export interface ResultadoTentativaConta {
+  desfecho: DesfechoConta
+  quitou: boolean
+  transferida: boolean
+  /** Invariante T-09: o jogo nunca trava; o item cotidiano sempre sai. */
+  segue: true
+  falaDe: string
+  falaPt: string
+  evidence: Evidence
+  estado: ContaPalavraEstado
+}
+
+export interface ContaProximaMatch {
+  def: ContaPalavraDef
+  npcId: string
+  modo: 'dono' | 'transferencia'
+  label: string
+}
+
+/** Valida uma definição declarativa de Conta da palavra (invariante de honestidade de modalidade e completude A1/A2/B1). */
+export function validarContaDef(def: ContaPalavraDef): { ok: boolean; erros: string[] } {
+  const erros: string[] = []
+  if (def.v !== CONTA_PALAVRA_SCHEMA) erros.push(`versão inválida: ${String(def.v)} (esperado ${CONTA_PALAVRA_SCHEMA})`)
+  if (!def.id?.trim()) erros.push('id ausente')
+  if (!def.cityId?.trim()) erros.push('cityId ausente')
+  if (!def.lang?.trim()) erros.push('lang ausente')
+  if (!def.termo?.trim()) erros.push('termo ausente')
+  if (!def.donoNpcId?.trim()) erros.push('donoNpcId ausente')
+  if (!def.falaReformaDe?.trim()) erros.push('falaReformaDe ausente')
+  if (def.skill !== 'escrita') erros.push(`skill inválida para escrita no teclado: ${String(def.skill)} (esperado 'escrita')`)
+  if (def.modalidade !== 'escrita-curta') erros.push(`modalidade inválida para escrita no teclado: ${String(def.modalidade)} (esperado 'escrita-curta')`)
+  if (!Array.isArray(def.curriculo) || def.curriculo.length === 0) erros.push('curriculo vazio')
+
+  for (const level of LEVELS) {
+    const spec = def.niveis?.[level]
+    if (!spec) {
+      erros.push(`nivel ${level} ausente`)
+      continue
+    }
+    if (!spec.situacaoDe?.trim()) erros.push(`nivel ${level}: situacaoDe ausente`)
+    if (!spec.lousa?.trim()) erros.push(`nivel ${level}: lousa ausente`)
+    if (!spec.formaCerta?.trim()) erros.push(`nivel ${level}: formaCerta ausente`)
+    if (!Array.isArray(spec.producoesCertas) || spec.producoesCertas.length === 0) {
+      erros.push(`nivel ${level}: producoesCertas vazia`)
+    }
+  }
+  return { ok: erros.length === 0, erros }
+}
+
+/** Lista contas abertas para um idioma específico (teto de 1 por idioma). */
+export function contasAbertasDoIdioma(
+  contas: Readonly<ContasPalavraMapa> | undefined,
+  lang: string,
+): ContaPalavraEstado[] {
+  if (!contas) return []
+  const norm = lang.trim().toLowerCase()
+  return Object.values(contas).filter(c => c.status === 'aberta' && c.lang.trim().toLowerCase() === norm)
+}
+
+function nowOf(g: Game, explicit?: number): number {
+  return explicit ?? (g.state.clockBase + Math.round(g.state.t * 1000))
+}
+
+function addNpcTagSemAlterarAfinidade(g: Game, npcId: string, tag: string) {
+  const mem = (g.state.npcMemory[npcId] ??= emptyNpcMemory())
+  if (!mem.tags.includes(tag)) mem.tags.push(tag)
+}
+
+/**
+ * Abre uma conta na lousa de fiado do balcão, respeitando o teto de 1 dívida aberta por idioma.
+ * Integra à fila única de `vocab.ts` (sem SRS paralelo) e grava tag na memória do morador sem punir afinidade.
+ */
+export function abrirContaPalavra(
+  g: Game,
+  def: ContaPalavraDef,
+  opts?: { now?: number; assist?: Assist },
+): { aberta: boolean; motivo?: 'teto-idioma' | 'ja-aberta'; estado: ContaPalavraEstado } {
+  const now = nowOf(g, opts?.now)
+  const lang = def.lang.trim().toLowerCase()
+  const existente = g.state.contas[def.id]
+  if (existente && existente.status === 'aberta') {
+    return { aberta: false, motivo: 'ja-aberta', estado: existente }
+  }
+
+  const abertasMesmoIdioma = contasAbertasDoIdioma(g.state.contas, lang)
+  if (abertasMesmoIdioma.length > 0) {
+    return { aberta: false, motivo: 'teto-idioma', estado: abertasMesmoIdioma[0] }
+  }
+
+  const assistsRodada: Assist[] = opts?.assist && opts.assist !== 'nenhuma' ? [opts.assist] : []
+  const estado: ContaPalavraEstado = {
+    contaId: def.id,
+    lang,
+    status: 'aberta',
+    abertaEm: now,
+    tentativas: 0,
+    assistsRodada,
+    notaMargem: `Devo a ${def.donoNome}: ${def.termo}`,
+  }
+  g.state.contas[def.id] = estado
+
+  saveWord(g.state.vocab, {
+    lang,
+    termo: def.termo,
+    pt: def.termoPt,
+    contexto: def.niveis[g.state.level].situacaoDe,
+    fonte: 'desafio',
+    now,
+    saved: true,
+  })
+  addNpcTagSemAlterarAfinidade(g, def.donoNpcId, `fiado:aberto:${def.id}`)
+  g.state.memoryRevision++
+
+  return { aberta: true, estado }
+}
+
+/**
+ * Registra uso de ajuda/glosa na rodada atual da lousa.
+ * Mantém a regra P-26: gera apenas reconhecimento assistido em `vocab.ts` (intervalo não avança) e impede quitação limpa nesta tentativa.
+ */
+export function registrarAjudaConta(
+  g: Game,
+  def: ContaPalavraDef,
+  assist: Exclude<Assist, 'nenhuma'>,
+  now?: number,
+): ContaPalavraEstado {
+  const t = nowOf(g, now)
+  let estado = g.state.contas[def.id]
+  if (!estado) {
+    const res = abrirContaPalavra(g, def, { now: t, assist })
+    estado = g.state.contas[def.id] ?? res.estado
+  }
+  if (!estado.assistsRodada.includes(assist)) {
+    estado.assistsRodada.push(assist)
+  }
+  review(g.state.vocab, def.termo, 'reconheceu-assistido', { lang: def.lang, now: t })
+  g.state.memoryRevision++
+  return estado
+}
+
+/**
+ * Inicia nova rodada sem ajuda numa visita posterior quando a conta continua aberta.
+ * Mantém `tentativas` histórico honesto para P-26 (só 1ª tentativa limpa conta como recuperação plena).
+ */
+export function novaTentativaSemAjuda(g: Game, def: ContaPalavraDef): ContaPalavraEstado | null {
+  const estado = g.state.contas[def.id]
+  if (!estado || estado.status !== 'aberta') return null
+  estado.assistsRodada = []
+  g.state.memoryRevision++
+  return estado
+}
+
+function avaliarTextoConta(
+  texto: string,
+  def: ContaPalavraDef,
+  spec: ContaPalavraNivelSpec,
+  transferida: boolean,
+): { tipo: 'certa' } | { tipo: 'par-errado'; par: ContaPalavraParErrado } | { tipo: 'nenhum' } {
+  const producoesCertas = transferida && spec.producoesTransferencia?.length
+    ? [...new Set([...spec.producoesTransferencia, ...spec.producoesCertas])]
+    : [...spec.producoesCertas]
+
+  const chave = answerKey(texto, def.lang)
+  if (!chave) return { tipo: 'nenhum' }
+
+  // 1. Checagem exata normalizada primeiro (preserva precisão em DE/FR/EN/JA/ZH/ARZ)
+  for (const p of producoesCertas) {
+    if (answerKey(p, def.lang) === chave) return { tipo: 'certa' }
+  }
+  if (answerKey(spec.formaCerta, def.lang) === chave) return { tipo: 'certa' }
+
+  for (const par of def.paresErrados) {
+    for (const p of par.producoes) {
+      if (answerKey(p, def.lang) === chave) return { tipo: 'par-errado', par }
+    }
+  }
+
+  // 2. Casamento aproximado via `matchChoice` (respeita polaridade, stopwords e contrastes do motor)
+  const escolhaCerta: Choice = {
+    de: spec.formaCerta,
+    pt: def.termoPt,
+    ok: true,
+    producoes: producoesCertas,
+  }
+  const escolhasErradas: Array<{ choice: Choice; par: ContaPalavraParErrado }> = def.paresErrados
+    .filter(par => par.producoes.length > 0)
+    .map(par => ({
+      par,
+      choice: {
+        de: par.producoes[0],
+        pt: par.id,
+        ok: false,
+        producoes: [...par.producoes],
+      },
+    }))
+
+  const todas: Choice[] = [escolhaCerta, ...escolhasErradas.map(x => x.choice)]
+  const casada = matchChoice(texto, todas, def.lang)
+  if (!casada) return { tipo: 'nenhum' }
+  if (casada === escolhaCerta) return { tipo: 'certa' }
+  const err = escolhasErradas.find(x => x.choice === casada)
+  if (err) return { tipo: 'par-errado', par: err.par }
+  return { tipo: 'nenhum' }
+}
+
+/**
+ * Avalia uma tentativa escrita do jogador na lousa de fiado (no dono ou por transferência noutro morador).
+ * Invariante: sempre devolve `segue: true`, nunca trava o jogador nem reduz afinidade.
+ */
+export function tentarQuitarConta(
+  g: Game,
+  def: ContaPalavraDef,
+  input: string,
+  opts?: { npcId?: string; now?: number },
+): ResultadoTentativaConta {
+  const now = nowOf(g, opts?.now)
+  const npcId = opts?.npcId ?? def.donoNpcId
+  const transferida = npcId !== def.donoNpcId
+  const lang = def.lang.trim().toLowerCase()
+
+  let estado = g.state.contas[def.id]
+  if (!estado) {
+    const res = abrirContaPalavra(g, def, { now })
+    estado = g.state.contas[def.id] ?? res.estado
+  }
+
+  // Garante que o termo exista na fila única de vocabulário (idempotente).
+  saveWord(g.state.vocab, {
+    lang,
+    termo: def.termo,
+    pt: def.termoPt,
+    contexto: def.niveis[g.state.level].situacaoDe,
+    fonte: 'desafio',
+    now,
+    saved: true,
+  })
+
+  const semAjuda = estado.assistsRodada.length === 0
+  const primeiraTentativa = estado.tentativas === 0
+  const nivelSpec = def.niveis[g.state.level]
+  const texto = input.trim()
+  const challengeId = `conta:${def.id}`
+
+  // Entrada vazia: reformula sem punir vocabulário nem lançar exceção.
+  if (!texto) {
+    const evidence: Evidence = {
+      challengeId,
+      lang,
+      skill: 'escrita',
+      ok: false,
+      firstTry: primeiraTentativa,
+      assists: semAjuda ? ['nenhuma'] : [...estado.assistsRodada],
+      t: now,
+      modalidade: 'escrita-curta',
+      producaoPropria: false,
+      detalhe: `Entrada vazia na lousa: reformulação com "${def.termo}".`,
+    }
+    return {
+      desfecho: 'reforma',
+      quitou: false,
+      transferida: false,
+      segue: true,
+      falaDe: def.falaReformaDe,
+      falaPt: def.falaReformaPt,
+      evidence,
+      estado,
+    }
+  }
+
+  const avaliacao = avaliarTextoConta(texto, def, nivelSpec, transferida)
+  estado.tentativas++
+
+  if (avaliacao.tipo === 'certa') {
+    if (semAjuda) {
+      const evidence: Evidence = {
+        challengeId,
+        lang,
+        skill: 'escrita',
+        ok: true,
+        firstTry: primeiraTentativa,
+        assists: ['nenhuma'],
+        t: now,
+        modalidade: 'escrita-curta',
+        producaoPropria: true,
+        detalhe: transferida
+          ? `Quitou "${def.termo}" por transferência em ${def.transferenciaNomes[npcId] ?? npcId}.`
+          : `Quitou "${def.termo}" na lousa de ${def.donoNome}.`,
+      }
+      recordEvidence(g, evidence, {
+        alvo: challengeId,
+        cena: challengeId,
+        texto,
+        entrada: 'escrita',
+        palavras: [def.termo],
+      })
+      if (primeiraTentativa) {
+        review(g.state.vocab, def.termo, 'recuperou', { lang, now })
+      } else {
+        review(g.state.vocab, def.termo, 'reconheceu-assistido', { lang, now })
+      }
+      estado.status = 'quitada'
+      estado.quitadaEm = now
+      estado.quitadaEmNpcId = npcId
+      estado.transferida = transferida
+      const localNome = transferida ? (def.transferenciaNomes[npcId] ?? npcId) : def.lugarNome
+      estado.notaMargem = transferida
+        ? `Quitada em ${localNome} (transferida): ${def.termo}`
+        : `Quitada em ${def.lugarNome}: ${def.termo}`
+
+      addNpcTagSemAlterarAfinidade(g, def.donoNpcId, `fiado:quitado:${def.id}`)
+      if (transferida) {
+        addNpcTagSemAlterarAfinidade(g, npcId, `fiado:transferido:${def.id}`)
+      }
+      g.state.memoryRevision++
+
+      return {
+        desfecho: 'quitada-limpa',
+        quitou: true,
+        transferida,
+        segue: true,
+        falaDe: transferida ? def.falaTransferiuDe : def.falaQuitouDe,
+        falaPt: transferida ? def.falaTransferiuPt : def.falaQuitouPt,
+        evidence,
+        estado,
+      }
+    }
+
+    // Acertou com ajuda/glosa: exposição honesta (demonstrado = 0) e lousa permanece aberta.
+    const evidence: Evidence = {
+      challengeId,
+      lang,
+      skill: 'escrita',
+      ok: true,
+      firstTry: false,
+      assists: [...estado.assistsRodada],
+      t: now,
+      modalidade: 'escrita-curta',
+      producaoPropria: false,
+      detalhe: `Reproduziu "${def.termo}" com ajuda (apenas exposição; risco permanece na lousa).`,
+    }
+    recordEvidence(g, evidence, {
+      alvo: challengeId,
+      cena: challengeId,
+      texto,
+      entrada: 'escrita',
+    })
+    review(g.state.vocab, def.termo, 'reconheceu-assistido', { lang, now })
+    g.state.memoryRevision++
+
+    return {
+      desfecho: 'exposicao-assistida',
+      quitou: false,
+      transferida: false,
+      segue: true,
+      falaDe: def.falaAberturaDe,
+      falaPt: def.falaAberturaPt,
+      evidence,
+      estado,
+    }
+  }
+
+  if (avaliacao.tipo === 'par-errado') {
+    const par = avaliacao.par
+    estado.ultimoDesvio = par.id
+    const evidence: Evidence = {
+      challengeId,
+      lang,
+      skill: 'escrita',
+      ok: false,
+      firstTry: primeiraTentativa,
+      assists: semAjuda ? ['nenhuma'] : [...estado.assistsRodada],
+      t: now,
+      modalidade: 'escrita-curta',
+      producaoPropria: false,
+      detalhe: `Desvio plausível (${par.id}): reformulação com "${def.termo}".`,
+    }
+    recordEvidence(g, evidence, {
+      alvo: challengeId,
+      cena: challengeId,
+      texto,
+      entrada: 'escrita',
+    })
+    review(g.state.vocab, def.termo, 'errou', { lang, now })
+    if (par.tag) {
+      addNpcTagSemAlterarAfinidade(g, npcId, par.tag)
+    }
+    g.state.memoryRevision++
+
+    return {
+      desfecho: 'erro-plausivel',
+      quitou: false,
+      transferida: false,
+      segue: true,
+      falaDe: par.reformulacaoDe,
+      falaPt: par.reformulacaoPt,
+      evidence,
+      estado,
+    }
+  }
+
+  // Ponte em português: acolhe com a forma no idioma-alvo sem penalizar como erro lexical.
+  if (parecePortuguesBr(texto, lang) && fracaoNativa(lang, texto) < 0.5) {
+    const assists: Assist[] = [...new Set<Assist>([...estado.assistsRodada, 'glosa'])]
+    const evidence: Evidence = {
+      challengeId,
+      lang,
+      skill: 'escrita',
+      ok: false,
+      firstTry: primeiraTentativa,
+      assists,
+      t: now,
+      modalidade: 'escrita-curta',
+      producaoPropria: false,
+      detalhe: `Ponte em português acolhida com "${nivelSpec.formaCerta}".`,
+    }
+    recordEvidence(g, evidence, {
+      alvo: challengeId,
+      cena: challengeId,
+      texto,
+      entrada: 'escrita',
+    })
+    g.state.memoryRevision++
+
+    return {
+      desfecho: 'ponte-pt',
+      quitou: false,
+      transferida: false,
+      segue: true,
+      falaDe: nivelSpec.formaCerta,
+      falaPt: `Em ${nomeIdioma(lang)} você pode dizer assim: "${nivelSpec.formaCerta}" (${def.termoPt}).`,
+      evidence,
+      estado,
+    }
+  }
+
+  // Entrada não reconhecida: reformula com gentileza e entrega o item cotidiano sem travar.
+  const evidence: Evidence = {
+    challengeId,
+    lang,
+    skill: 'escrita',
+    ok: false,
+    firstTry: primeiraTentativa,
+    assists: semAjuda ? ['nenhuma'] : [...estado.assistsRodada],
+    t: now,
+    modalidade: 'escrita-curta',
+    producaoPropria: false,
+    detalhe: `Reformulação acolhedora com "${def.termo}".`,
+  }
+  recordEvidence(g, evidence, {
+    alvo: challengeId,
+    cena: challengeId,
+    texto,
+    entrada: 'escrita',
+  })
+  g.state.memoryRevision++
+
+  return {
+    desfecho: 'reforma',
+    quitou: false,
+    transferida: false,
+    segue: true,
+    falaDe: def.falaReformaDe,
+    falaPt: def.falaReformaPt,
+    evidence,
+    estado,
+  }
+}
+
+/** Saída explícita sem skill: fecha a lousa sem chamar `errou`, sem tocar afinidade e mantendo o estado atual. */
+export function sairDaContaSemTravar(_g: Game, _def: ContaPalavraDef): { segue: true } {
+  return { segue: true }
+}
+
+function temNpcNaCidade(g: Game, npcId: string): boolean {
+  return Boolean(g.city.npcs?.some(n => n.id === npcId) || g.map.anchors[npcId])
+}
+
+/**
+ * Encontra o ponto de lousa de fiado mais próximo do herói (dono da lousa ou morador de transferência quando aberta).
+ * Sem hardcode de coordenadas ou nomes de personagem no motor.
+ */
+export function contaProxima(
+  g: Game,
+  defs: readonly ContaPalavraDef[],
+  raio = TALK_RADIUS + 0.6,
+): ContaProximaMatch | null {
+  let melhor: { match: ContaProximaMatch; d: number } | null = null
+  const p = g.state.player
+
+  for (const def of defs) {
+    if (def.cityId !== g.city.id) continue
+    const estado = g.state.contas[def.id]
+
+    if (temNpcNaCidade(g, def.donoNpcId)) {
+      const d = dist(p, npcPos(g, def.donoNpcId))
+      if (d <= raio && (!melhor || d < melhor.d)) {
+        const label = estado?.status === 'quitada'
+          ? `Lousa quitada · ${def.donoNome}`
+          : `Lousa de fiado · ${def.donoNome}`
+        melhor = { match: { def, npcId: def.donoNpcId, modo: 'dono', label }, d }
+      }
+    }
+
+    if (estado?.status === 'aberta') {
+      for (const tNpcId of def.transferenciaNpcIds) {
+        if (!temNpcNaCidade(g, tNpcId)) continue
+        const d = dist(p, npcPos(g, tNpcId))
+        if (d <= raio && (!melhor || d < melhor.d)) {
+          const nome = def.transferenciaNomes[tNpcId] ?? tNpcId
+          melhor = {
+            match: { def, npcId: tNpcId, modo: 'transferencia', label: `Quitar lousa · ${nome}` },
+            d,
+          }
+        }
+      }
+    }
+  }
+
+  return melhor?.match ?? null
+}

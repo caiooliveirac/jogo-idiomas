@@ -10,6 +10,7 @@ import { activeChallenge, desafioDeAtividadeEmCurso, npcHasKnowledge, npcStatusA
 import { preservarEmNovaVisita } from '../core/pacote-cidade.ts'
 import { normalizeDiary } from '../core/diario.ts'
 import { captureCityInteriors, clearActiveCityInteriors, type SavedCityInteriors } from '../core/interiores.ts'
+import { normalizeContasPalavraMap } from '../core/conta-palavra-estado.ts'
 import { destinations } from '../core/world.ts'
 import {
   migrate, saveV, sanitizeCityProgress, sanitizeTheoFlags, hasCityProgressData, normalizeDiscoveriesMap, normalizeOrdersMap,
@@ -377,6 +378,9 @@ export function captureMemory(
   const discoveries = normalizeDiscoveriesMap(g.state.discoveries)
   if (Object.keys(discoveries).length > 0) mem.discoveries = discoveries
   else delete mem.discoveries
+  const contas = normalizeContasPalavraMap(g.state.contas)
+  if (Object.keys(contas).length > 0) mem.contas = contas
+  else delete mem.contas
   const tarefas = g.state.tarefas ? normalizarProgressoTarefas(g.state.tarefas) : undefined
   if (tarefas && temProgressoTarefas(tarefas)) mem.tarefas = tarefas
   else delete mem.tarefas
