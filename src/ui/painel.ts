@@ -210,6 +210,10 @@ export interface PainelOpts {
   listaAlvo?(g: Game): string
   /** Abre a prática curta da lista-alvo. */
   praticar?(g: Game): void
+  /** Nota discreta da lousa de fiado na margem do caderno (HTML pronto: ui/conta-palavra.ts). */
+  contaMargem?(g: Game): string
+  /** Abre uma lousa de fiado a partir da margem do caderno. */
+  abrirConta?(g: Game, contaId: string): void
 }
 
 export interface Painel {
@@ -280,8 +284,16 @@ export function createPainel(o: PainelOpts): Painel {
     guias.forEach(b => { const on = b.dataset.aba === abaAtual; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)) })
     menu.dataset.aba = abaAtual
     if (abaAtual === 'caderno') {
-      pagina.innerHTML = renderAbaCadernoHtml(g, agora(g)) + (o.listaAlvo?.(g) ?? '')
+      pagina.innerHTML = renderAbaCadernoHtml(g, agora(g)) + (o.listaAlvo?.(g) ?? '') + (o.contaMargem?.(g) ?? '')
       pagina.querySelector<HTMLButtonElement>('[data-praticar]')?.addEventListener('click', () => { fechar(); o.praticar?.(g) })
+      pagina.querySelectorAll<HTMLButtonElement>('[data-abrir-conta]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.abrirConta
+          if (!cid) return
+          fechar()
+          o.abrirConta?.(g, cid)
+        })
+      })
     }
     else if (abaAtual === 'trilha') pagina.innerHTML = o.trilha(g)
     else if (abaAtual === 'carimbos') pagina.innerHTML = renderAbaCarimbosHtml(g)

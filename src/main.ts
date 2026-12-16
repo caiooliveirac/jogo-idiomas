@@ -4,6 +4,9 @@ import { baseDoRelogio } from './core/tempo.ts'
 import { world } from './content/world.ts'
 import { DISCOVERIES } from './content/descobertas/index.ts'
 import { ORDERS } from './content/encomendas/index.ts'
+import { CONTAS_FREIBURG } from './content/freiburg-contas.ts'
+import { contaProxima } from './core/conta-palavra.ts'
+import { createContaPalavraController, renderContaMargemHtml } from './ui/conta-palavra.ts'
 import { resetStationPanel, stationPanel } from './ui/trem.ts'
 import {
   CANONICAL_KNOWLEDGE, aceitarConvite, encerrarConversa, consultWord, useGloss, saveWordInGame, navigateToReference,
@@ -363,6 +366,14 @@ const discoveryCtrl = createDiscoveryController({
     if (st) routeToStreetPoint(g, st.at)
   },
   onOpenVocab: openVocab,
+  onOpen: () => stopAudio(),
+})
+
+const CONTAS_PALAVRA = CONTAS_FREIBURG
+const contaPalavraCtrl = createContaPalavraController({
+  container: document.querySelector('#conta-palavra') as HTMLElement,
+  getGame: () => ref.current,
+  onPersist: () => saveState(ref.current),
   onOpen: () => stopAudio(),
 })
 
@@ -834,6 +845,8 @@ const hud = createHud(ref, persist, {
     if ('target' in match) discoveryCtrl.openArrival(match.discovery, match.target)
     else discoveryCtrl.openDiscovery(match.discovery, match.point, match.mode)
   },
+  contas: CONTAS_PALAVRA,
+  onOpenConta: match => contaPalavraCtrl.open(match.def, { npcId: match.npcId }),
   onEnterInterior: portal => {
     const g = ref.current
     if (!g) return
@@ -1275,9 +1288,10 @@ const outroAberto = () => vocabCtrl.isOpen()
   || Boolean(conversa?.aberta())
   || orderCtrl.isOpen()
   || discoveryCtrl.isOpen()
+  || contaPalavraCtrl.isOpen()
   || interiorCtrl.isOpen()
   || guideCtrl.isOpen()
-  || ['#missao', '#ficha', '#guia', '#fim', '#encomenda', '#descoberta', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
+  || ['#missao', '#ficha', '#guia', '#fim', '#encomenda', '#descoberta', '#conta-palavra', '#interior-painel'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 const overlayOpen = () => outroAberto() || transicao.cobrindo() || ['#menu', '#mapaGrande', '#atalhos'].some(sel => !(document.querySelector(sel) as HTMLElement).hidden)
 bindAudioLifecycle(window, document, () => { if (jogadorInteragiu) saveState(ref.current) })
 /** Salva e manda o espelho nativo já (o app Apple dispara `jogo:flush-dados` antes de suspender/fechar). */
@@ -1418,6 +1432,7 @@ function start(level: Level) {
       freeExplore: !bot,
       orders: bot ? undefined : saved.orders,
       discoveries: bot ? undefined : saved.discoveries,
+      contas: bot ? undefined : saved.contas,
       interiors: bot ? undefined : saved.interiors?.[cityId],
       relogio: bot ? undefined : baseDoRelogio(saved.relogio, Date.now(), location.search),
       posicao: bot ? undefined : saved.posicao,
@@ -1478,6 +1493,16 @@ function telaInicialOuJogo() {
     void conversa?.abrir(rotaConversa.npc, { voz: rotaConversa.voz, modoTeste: rotaConversa.teste })
     return
   }
+  const contaParam = params.get('conta')?.trim()
+  if (contaParam) {
+    const contaDef = CONTAS_PALAVRA.find(c => c.id === contaParam && c.cityId === cityId)
+    if (contaDef) {
+      ;(document.querySelector('#inicio') as HTMLElement).hidden = true
+      start(pre && LEVELS.includes(pre) ? pre : 'A1')
+      contaPalavraCtrl.open(contaDef)
+      return
+    }
+  }
   if (bot || (pre && LEVELS.includes(pre))) { (document.querySelector('#inicio') as HTMLElement).hidden = true; start(pre && LEVELS.includes(pre) ? pre : 'A1'); return }
   const summary = cityProgressSummary(cityId, saved.progresso[cityId], saved.world?.[cityId])
   startScreen({
@@ -1512,12 +1537,13 @@ function fecharTudo() {
   pratica?.fechar()
   orderCtrl.close()
   discoveryCtrl.close()
+  contaPalavraCtrl.close()
   interiorCtrl.close()
   guideCtrl.close()
   if (conversa?.aberta()) document.querySelector<HTMLButtonElement>('#conversaLivre .cl-fechar')?.click()
   painel.fechar()
   keys.clear()
-  for (const sel of ['#missao', '#ficha', '#fim', '#encomenda', '#descoberta', '#interior-painel']) (document.querySelector(sel) as HTMLElement).hidden = true
+  for (const sel of ['#missao', '#ficha', '#fim', '#encomenda', '#descoberta', '#conta-palavra', '#interior-painel']) (document.querySelector(sel) as HTMLElement).hidden = true
   resetStationPanel()
 }
 
@@ -1656,6 +1682,11 @@ const painel = createPainel({
   },
   listaAlvo: g => { const l = listaDe(g.city.lang); return l ? renderResumoListaHtml(l, progressoLista(l, g.state.vocab)) : '' },
   praticar: g => abrirPratica(g),
+  contaMargem: g => renderContaMargemHtml(CONTAS_PALAVRA, g.state.contas, g.city.id),
+  abrirConta: (_g, cid) => {
+    const def = CONTAS_PALAVRA.find(c => c.id === cid)
+    if (def) contaPalavraCtrl.open(def)
+  },
 })
 addEventListener('blur', () => keys.clear())
 addEventListener('keydown', e => {
@@ -1672,6 +1703,7 @@ addEventListener('keydown', e => {
     pratica?.fechar()
     orderCtrl.close()
     discoveryCtrl.close()
+    contaPalavraCtrl.close()
     interiorCtrl.close()
     guideCtrl.close()
     ;(document.querySelector('#missao') as HTMLElement).hidden = true
@@ -1716,7 +1748,11 @@ addEventListener('keydown', e => {
               } else {
                 const disc = nearbyDiscoveryPoint(g, DISCOVERIES)
                 if (disc) discoveryCtrl.openDiscovery(disc.discovery, disc.point, disc.mode)
-                else if (e.key === ' ') acoesH.tecla(' ', g)
+                else {
+                  const contaMatch = contaProxima(g, CONTAS_PALAVRA)
+                  if (contaMatch) contaPalavraCtrl.open(contaMatch.def, { npcId: contaMatch.npcId })
+                  else if (e.key === ' ') acoesH.tecla(' ', g)
+                }
               }
             }
           }
