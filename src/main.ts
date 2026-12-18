@@ -1682,7 +1682,7 @@ const painel = createPainel({
   },
   listaAlvo: g => { const l = listaDe(g.city.lang); return l ? renderResumoListaHtml(l, progressoLista(l, g.state.vocab)) : '' },
   praticar: g => abrirPratica(g),
-  contaMargem: g => renderContaMargemHtml(CONTAS_PALAVRA, g.state.contas, g.city.id),
+  contaMargem: g => renderContaMargemHtml(CONTAS_PALAVRA, g.state.contas, g.city.id, g.state.level),
   abrirConta: (_g, cid) => {
     const def = CONTAS_PALAVRA.find(c => c.id === cid)
     if (def) contaPalavraCtrl.open(def)

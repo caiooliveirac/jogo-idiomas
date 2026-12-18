@@ -13,16 +13,21 @@ import {
   contasAbertasDoIdioma,
   normalizeContaPalavra,
   normalizeContasPalavraMap,
+  notaMargemConta,
   novaTentativaSemAjuda,
   registrarAjudaConta,
+  respostasDaConta,
   sairDaContaSemTravar,
   tentarQuitarConta,
+  textoEntregaResposta,
   validarContaDef,
   type ContaPalavraDef,
+  type ContaPalavraEstado,
 } from './conta-palavra.ts'
 import { newGame, npcPos, type Game } from './game.ts'
 import { migrate, saveV, scoreEvidence } from './pedagogia.ts'
-import type { Level } from './types.ts'
+import { LEVELS, type Level } from './types.ts'
+import { dueWords } from './vocab.ts'
 import { renderContaMargemHtml, renderContaPalavraHtml } from '../ui/conta-palavra.ts'
 import { esc } from '../ui/vocab.ts'
 
@@ -269,7 +274,9 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     })
     const migAberta = migrate(rawAberta)
     expect(migAberta.contas?.[CONTA_TUETE.id]?.status).toBe('aberta')
-    expect(migAberta.contas?.[CONTA_TUETE.id]?.notaMargem).toContain('die Tüte')
+    // A nota gravada de uma conta aberta copia o risco de giz, nunca a resposta.
+    expect(migAberta.contas?.[CONTA_TUETE.id]?.notaMargem).toContain('Frau Hug')
+    expect(textoEntregaResposta(CONTA_TUETE, 'A1', migAberta.contas?.[CONTA_TUETE.id]?.notaMargem ?? '')).toBeNull()
 
     // Quitar por transferência e testar roundtrip no save + recarga em newGame
     tentarQuitarConta(g, CONTA_TUETE, 'Eine Tüte, bitte.', { npcId: 'yilmaz', now: NOW + 5000 })
@@ -349,7 +356,7 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     expect(html).toContain('data-conta-action="toggle-transfer"')
     expect(html).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u)
 
-    const margemHtml = renderContaMargemHtml([defPerigosa], {}, 'freiburg')
+    const margemHtml = renderContaMargemHtml([defPerigosa], {}, 'freiburg', 'A1')
     expect(margemHtml).not.toContain(payloadXss)
     expect(margemHtml).toContain('data-abrir-conta="freiburg-conta-tuete"')
 
@@ -374,5 +381,179 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     const htmlRtl = renderContaPalavraHtml({ def: defArz, level: 'A1' })
     expect(htmlRtl).toContain('dir="rtl"')
     expect(htmlRtl).toContain('lang="arz"')
+  })
+
+  // --- Correção da revisão (#1128, bloqueador B1): ajuda visível sem registro não pode inflar `demonstrado`. ---
+
+  /** O HTML cru (texto + atributos como placeholder, value, aria-label) com as entidades de `esc()` desfeitas. */
+  function htmlCru(html: string): string {
+    return html
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  }
+  function placeholderDe(html: string): string {
+    return htmlCru(/<input[^>]*\splaceholder="([^"]*)"/.exec(html)?.[1] ?? '')
+  }
+  function contaAbertaLimpa(def: ContaPalavraDef, extra: Partial<ContaPalavraEstado> = {}): ContaPalavraEstado {
+    return {
+      contaId: def.id,
+      lang: def.lang,
+      status: 'aberta',
+      abertaEm: NOW,
+      tentativas: 0,
+      assistsRodada: [],
+      notaMargem: notaMargemConta(def, undefined, 'A1'),
+      ...extra,
+    }
+  }
+
+  it('12. nada que aparece antes da ajuda entrega a resposta: placeholder, lousa, situação, margem do Caderno (A1/A2/B1, dono e transferência)', () => {
+    for (const def of CONTAS_FREIBURG) {
+      for (const level of LEVELS) {
+        // O detector não é vazio: a forma-modelo e o termo são reconhecidos como resposta.
+        expect(textoEntregaResposta(def, level, def.niveis[level].formaCerta)).not.toBeNull()
+        expect(textoEntregaResposta(def, level, `Devo a ${def.donoNome}: ${def.termo}`)).not.toBeNull()
+        expect(respostasDaConta(def, level)).toContain(def.niveis[level].formaCerta)
+
+        for (const npcId of [def.donoNpcId, ...def.transferenciaNpcIds]) {
+          for (const estado of [undefined, contaAbertaLimpa(def)]) {
+            const html = renderContaPalavraHtml({ def, estado, level, npcId })
+            expect(html).not.toContain('conta-ajuda')
+            const ph = placeholderDe(html)
+            expect(ph.length).toBeGreaterThan(0)
+            expect(textoEntregaResposta(def, level, ph), `placeholder ${level}/${npcId}: "${ph}"`).toBeNull()
+            for (const r of respostasDaConta(def, level)) expect(ph).not.toContain(r)
+            expect(textoEntregaResposta(def, level, htmlCru(html)), `cartão ${level}/${npcId} sem ajuda`).toBeNull()
+          }
+        }
+
+        // Com a ajuda aberta a forma aparece (e só ali), e isso fica registrado como assistência.
+        const comAjuda = renderContaPalavraHtml({ def, level, mostrarAjuda: true })
+        expect(comAjuda).toContain('conta-ajuda')
+        expect(textoEntregaResposta(def, level, htmlCru(comAjuda))).not.toBeNull()
+        const semBlocoAjuda = comAjuda.replace(/<div class="conta-ajuda"[\s\S]*?<\/div>/, '')
+        expect(textoEntregaResposta(def, level, htmlCru(semBlocoAjuda)), `fora da ajuda ${level}`).toBeNull()
+
+        // Margem do Caderno: antes de abrir, aberta e até save antigo que gravou o termo numa conta aberta.
+        const saveAntigo = contaAbertaLimpa(def, { notaMargem: `Devo a ${def.donoNome}: ${def.termo}` })
+        for (const contas of [{}, { [def.id]: contaAbertaLimpa(def) }, { [def.id]: saveAntigo }]) {
+          const margem = renderContaMargemHtml(CONTAS_FREIBURG, contas, def.cityId, level)
+          expect(margem).toContain(`data-abrir-conta="${def.id}"`)
+          expect(textoEntregaResposta(def, level, htmlCru(margem)), `margem ${level}`).toBeNull()
+        }
+        // Quitada, a margem guarda o termo conquistado.
+        const quitada = contaAbertaLimpa(def, { status: 'quitada', notaMargem: `Quitada em ${def.lugarNome}: ${def.termo}` })
+        expect(htmlCru(renderContaMargemHtml(CONTAS_FREIBURG, { [def.id]: quitada }, def.cityId, level))).toContain(def.termo)
+      }
+    }
+  })
+
+  it('13. caminho do jogador: copiar o placeholder A1 não quita nem gera demonstrado; recuperação real ainda gera', () => {
+    const g = makeGame('A1')
+    abrirContaPalavra(g, CONTA_TUETE, { now: NOW })
+    const html = renderContaPalavraHtml({ def: CONTA_TUETE, estado: g.state.contas[CONTA_TUETE.id], level: 'A1' })
+    const ph = placeholderDe(html)
+    expect(ph.length).toBeGreaterThan(0)
+
+    // O jogador digita exatamente o que vê no campo (o que o controlador manda para o motor).
+    const copia = tentarQuitarConta(g, CONTA_TUETE, ph, { now: NOW + 1000 })
+    expect(scoreEvidence(copia.evidence).demonstrado, `placeholder copiado: "${ph}"`).toBe(0)
+    expect(copia.quitou).toBe(false)
+    expect(copia.segue).toBe(true)
+    expect(scoreEvidence(copia.evidence).demonstrado).toBe(0)
+    expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+    expect(g.state.contas[CONTA_TUETE.id].status).toBe('aberta')
+
+    // Jogo novo: sem nada na tela que entregue a forma, a 1ª produção própria continua valendo como recuperação plena.
+    const g2 = makeGame('A1')
+    abrirContaPalavra(g2, CONTA_TUETE, { now: NOW })
+    const limpa = tentarQuitarConta(g2, CONTA_TUETE, 'Eine Tüte, bitte.', { now: NOW + 1000 })
+    expect(limpa.desfecho).toBe('quitada-limpa')
+    expect(scoreEvidence(limpa.evidence).demonstrado).toBe(1)
+  })
+
+  it('14. fala que revela a forma (vazio, erro plausível, ponte PT, reformulação) vira ajuda da rodada: digitar em seguida é exposição', () => {
+    const casos: Array<{ nome: string; entrada: string; desfecho: string }> = [
+      { nome: 'vazio', entrada: '   ', desfecho: 'reforma' },
+      { nome: 'Käse', entrada: 'Käse', desfecho: 'erro-plausivel' },
+      { nome: 'ponte PT', entrada: 'um saquinho por favor', desfecho: 'ponte-pt' },
+      { nome: 'ruído', entrada: 'xyz123', desfecho: 'reforma' },
+    ]
+    for (const level of LEVELS) {
+      for (const caso of casos) {
+        const g = makeGame(level)
+        abrirContaPalavra(g, CONTA_TUETE, { now: NOW })
+        const primeiro = tentarQuitarConta(g, CONTA_TUETE, caso.entrada, { now: NOW + 1000 })
+        expect(primeiro.desfecho, `${level}/${caso.nome}`).toBe(caso.desfecho)
+        expect(primeiro.segue).toBe(true)
+        // A fala do morador mostrou a forma...
+        expect(textoEntregaResposta(CONTA_TUETE, level, `${primeiro.falaDe} ${primeiro.falaPt}`)).not.toBeNull()
+        // ...então a rodada fica assistida (inclusive no vazio, que não conta tentativa nem pune vocab).
+        expect(g.state.contas[CONTA_TUETE.id].assistsRodada, `${level}/${caso.nome}`).toContain('glosa')
+
+        const copia = tentarQuitarConta(g, CONTA_TUETE, CONTA_TUETE.niveis[level].formaCerta, { now: NOW + 2000 })
+        expect(copia.desfecho, `${level}/${caso.nome}`).toBe('exposicao-assistida')
+        expect(copia.quitou).toBe(false)
+        expect(scoreEvidence(copia.evidence).demonstrado).toBe(0)
+        expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+        expect(g.state.contas[CONTA_TUETE.id].status).toBe('aberta')
+
+        // Visita seguinte sem ajuda: a lousa apaga, mas não é 1ª tentativa (P-26: 0 demonstrado).
+        novaTentativaSemAjuda(g, CONTA_TUETE)
+        const depois = tentarQuitarConta(g, CONTA_TUETE, CONTA_TUETE.niveis[level].formaCerta, { now: NOW + 86_400_000 })
+        expect(depois.quitou).toBe(true)
+        expect(scoreEvidence(depois.evidence).demonstrado).toBe(0)
+        expect(g.state.profile.de.escrita.demonstrado).toBe(0)
+      }
+    }
+  })
+
+  it('15. abrir a lousa não põe a resposta em "Para dizer de novo" nem conta como ouvida; ajuda e tentativa põem', () => {
+    const g = makeGame('A1')
+    abrirContaPalavra(g, CONTA_TUETE, { now: NOW })
+    const entrada = g.state.vocab.entries['de:tüte']
+    expect(entrada).toBeDefined()
+    expect(entrada.saved).toBe(false)
+    expect(entrada.heard).toBe(0)
+    expect(dueWords(g.state.vocab, { lang: 'de', now: NOW + 60_000 }).map(e => e.key)).not.toContain('de:tüte')
+
+    registrarAjudaConta(g, CONTA_TUETE, 'glosa', NOW + 1000)
+    expect(g.state.vocab.entries['de:tüte'].saved).toBe(true)
+
+    const g2 = makeGame('A1')
+    abrirContaPalavra(g2, CONTA_TUETE, { now: NOW })
+    tentarQuitarConta(g2, CONTA_TUETE, 'Käse', { now: NOW + 1000 })
+    expect(g2.state.vocab.entries['de:tüte'].saved).toBe(true)
+  })
+
+  it('16. validarContaDef recusa dado cuja lousa, situação ou nome entrega a resposta antes da ajuda', () => {
+    const lousaComResposta: ContaPalavraDef = {
+      ...CONTA_TUETE,
+      niveis: { ...CONTA_TUETE.niveis, A1: { ...CONTA_TUETE.niveis.A1, lousa: 'die Tüte (para levar a Brezel)' } },
+    }
+    const r1 = validarContaDef(lousaComResposta)
+    expect(r1.ok).toBe(false)
+    expect(r1.erros.join('\n')).toMatch(/nivel A1: lousa entrega a resposta/)
+
+    const situacaoComResposta: ContaPalavraDef = {
+      ...CONTA_TUETE,
+      niveis: { ...CONTA_TUETE.niveis, B1: { ...CONTA_TUETE.niveis.B1, situacaoTransferenciaDe: 'Wie fragen Sie hier nach der Tüte?' } },
+    }
+    expect(validarContaDef(situacaoComResposta).erros.join('\n')).toMatch(/nivel B1: situacaoTransferenciaDe entrega a resposta/)
+
+    // Japonês (sem espaços): a busca é por caractere contíguo.
+    const defJa: ContaPalavraDef = {
+      ...CONTA_TUETE,
+      id: 'kyoto-conta-fukuro',
+      cityId: 'kyoto',
+      lang: 'ja',
+      termo: '袋',
+      niveis: {
+        A1: { ...CONTA_TUETE.niveis.A1, lousa: '___ (para levar)', formaCerta: '袋をください', producoesCertas: ['袋', '袋をください'], producoesTransferencia: undefined },
+        A2: { ...CONTA_TUETE.niveis.A2, lousa: '___をください', formaCerta: '袋をください', producoesCertas: ['袋をください'] },
+        B1: { ...CONTA_TUETE.niveis.B1, lousa: '—', formaCerta: '袋をいただけますか', producoesCertas: ['袋をいただけますか'] },
+      },
+    }
+    expect(textoEntregaResposta(defJa, 'A1', 'レジ袋はいりますか')).toBe('袋')
+    expect(textoEntregaResposta(defJa, 'A1', 'パンはいりますか')).toBeNull()
   })
 })

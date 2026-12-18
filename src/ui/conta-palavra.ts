@@ -2,6 +2,7 @@
 // Zero emojis novos (usa `ic()` de `src/ui/icones.ts`), 100% escapado com `esc()`, suporte RTL via `rtlAttr()`.
 import {
   abrirContaPalavra,
+  notaMargemConta,
   novaTentativaSemAjuda,
   registrarAjudaConta,
   sairDaContaSemTravar,
@@ -11,6 +12,7 @@ import {
   type ContasPalavraMapa,
   type ResultadoTentativaConta,
 } from '../core/conta-palavra.ts'
+import { nomeIdioma } from '../core/conversa/escrita.ts'
 import type { Game } from '../core/game.ts'
 import { scoreEvidence } from '../core/pedagogia.ts'
 import type { Level } from '../core/types.ts'
@@ -69,8 +71,7 @@ export function renderContaPalavraHtml(opts: RenderContaPalavraOpts): string {
     ? `<span class="conta-badge quitada">Quitada</span>`
     : `<span class="conta-badge aberta">Aberta na lousa</span>`
 
-  const notaMargem = estado?.notaMargem
-    ?? `Devo a ${def.donoNome}: ${def.termo}`
+  const notaMargem = notaMargemConta(def, estado, level)
 
   const ajudaHtml = ajudaAtiva && !quitada
     ? `<div class="conta-ajuda" role="note">
@@ -92,7 +93,7 @@ export function renderContaPalavraHtml(opts: RenderContaPalavraOpts): string {
     feedbackHtml = `<div class="conta-retorno ${classe}" role="status" aria-live="polite">
       <p class="conta-retorno-fala"><b class="conta-falante">${esc(falante)}:</b> <span lang="${esc(def.lang)}"${dirAlvo}>${esc(resultado.falaDe)}</span></p>
       <p class="conta-retorno-pt">${esc(resultado.falaPt)}</p>
-      <p class="conta-retorno-meta">${esc(evLabel)} · Margem do caderno: <em>${esc(resultado.estado.notaMargem)}</em></p>
+      <p class="conta-retorno-meta">${esc(evLabel)} · Margem do caderno: <em>${esc(notaMargemConta(def, resultado.estado, level))}</em></p>
     </div>`
   }
 
@@ -117,7 +118,7 @@ export function renderContaPalavraHtml(opts: RenderContaPalavraOpts): string {
     : `<form class="conta-form" data-conta-form="1" autocomplete="off">
         <label class="conta-label" for="conta-input">Escreva no idioma (${esc(level)} · escrita livre):</label>
         <div class="conta-input-row">
-          <input id="conta-input" class="conta-input alvo-toque" type="text" name="resposta" value="${esc(valorInput)}" placeholder="${esc(level === 'A1' ? 'Ex.: Eine Tüte, bitte.' : 'Digite sua resposta...')}"${dirAlvo} autocomplete="off" spellcheck="false" />
+          <input id="conta-input" class="conta-input alvo-toque" type="text" name="resposta" value="${esc(valorInput)}" placeholder="${esc(`Escreva aqui em ${nomeIdioma(def.lang)}`)}"${dirAlvo} autocomplete="off" spellcheck="false" />
           <button type="submit" class="conta-btn-prim alvo-toque" data-conta-action="submit" aria-label="Enviar resposta">${ic('enviar')} Enviar</button>
         </div>
       </form>
@@ -159,13 +160,15 @@ export function renderContaMargemHtml(
   defs: readonly ContaPalavraDef[],
   contas: Readonly<ContasPalavraMapa>,
   cityId: string,
+  level: Level,
 ): string {
   const daCidade = defs.filter(d => d.cityId === cityId)
   if (!daCidade.length) return ''
   const itens = daCidade.map(def => {
     const est = contas[def.id]
     const status = est?.status === 'quitada' ? 'Quitada' : est?.status === 'aberta' ? 'Aberta' : 'Na padaria'
-    const nota = est?.notaMargem ?? `${def.lugarNome} · ${def.termo}`
+    // Aberta ou ainda na padaria: só o risco de giz do nível, nunca o termo (o Caderno não é cola).
+    const nota = notaMargemConta(def, est, level)
     return `<button type="button" class="conta-margem-btn alvo-toque" data-abrir-conta="${esc(def.id)}">
       <span class="conta-margem-topo"><b>${ic('lapis')} Lousa de fiado</b><small class="conta-margem-st ${est?.status === 'quitada' ? 'quitada' : 'aberta'}">${esc(status)}</small></span>
       <small class="conta-margem-nota">${esc(nota)}</small>
