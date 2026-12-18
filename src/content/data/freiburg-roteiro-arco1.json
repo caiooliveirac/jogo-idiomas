@@ -491,7 +491,8 @@
       ],
       "ok": false
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "hug_leihwort": {
     "curriculo": [
@@ -577,7 +578,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "sommer_leihwort": {
     "curriculo": [
@@ -651,7 +653,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "seidel_leihwort": {
     "curriculo": [
@@ -727,7 +730,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "opa_probe": {
     "curriculo": [
@@ -800,7 +804,8 @@
       "effect": "fechar"
      }
     ],
-    "semGlosa": true
+    "semGlosa": true,
+    "rewardOnly": true
    },
    "opa_stempel": {
     "curriculo": [
@@ -876,7 +881,8 @@
       "if": "!wb:fr:zurueck",
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "opa_wort": {
     "curriculo": [
@@ -967,7 +973,8 @@
        "roteiro:fr:ritual"
       ]
      }
-    ]
+    ],
+    "rewardOnly": true
    }
   },
   "A2": {
@@ -1052,7 +1059,8 @@
       ],
       "ok": false
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "hug_leihwort": {
     "curriculo": [
@@ -1133,7 +1141,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "sommer_leihwort": {
     "curriculo": [
@@ -1207,7 +1216,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "seidel_leihwort": {
     "curriculo": [
@@ -1283,7 +1293,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "opa_probe": {
     "curriculo": [
@@ -1356,7 +1367,8 @@
       "effect": "fechar"
      }
     ],
-    "semGlosa": true
+    "semGlosa": true,
+    "rewardOnly": true
    },
    "opa_stempel": {
     "curriculo": [
@@ -1432,7 +1444,8 @@
       "if": "!wb:fr:zurueck",
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "opa_wort": {
     "curriculo": [
@@ -1523,7 +1536,8 @@
        "roteiro:fr:ritual"
       ]
      }
-    ]
+    ],
+    "rewardOnly": true
    }
   },
   "B1": {
@@ -1608,7 +1622,8 @@
       ],
       "ok": false
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "hug_leihwort": {
     "curriculo": [
@@ -1694,7 +1709,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "sommer_leihwort": {
     "curriculo": [
@@ -1768,7 +1784,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "seidel_leihwort": {
     "curriculo": [
@@ -1844,7 +1861,8 @@
       ],
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "opa_probe": {
     "curriculo": [
@@ -1917,7 +1935,8 @@
       "effect": "fechar"
      }
     ],
-    "semGlosa": true
+    "semGlosa": true,
+    "rewardOnly": true
    },
    "opa_stempel": {
     "curriculo": [
@@ -1993,7 +2012,8 @@
       "if": "!wb:fr:zurueck",
       "effect": "fechar"
      }
-    ]
+    ],
+    "rewardOnly": true
    },
    "opa_wort": {
     "curriculo": [
@@ -2084,7 +2104,8 @@
        "roteiro:fr:ritual"
       ]
      }
-    ]
+    ],
+    "rewardOnly": true
    }
   }
  }
