@@ -49,6 +49,14 @@ describe('feedback corretivo diagnóstico', () => {
     expect(mochte.prompt).toBe('Falta um acento/trema em uma das palavras.')
     semRecast(mochte, 'möchte')
 
+    // Acento a mais não é "falta": o prompt diz a direção do desvio sem soletrar a forma.
+    const kaffee = diagnosticarRespostaLivre('Einen Käffee, bitte.', ['Einen Kaffee, bitte.'], 'de')
+    expect(kaffee.tipo).toBe('ortografia-ou-acento')
+    expect(kaffee.prompt).toBe('Sobrou um acento/trema em uma das palavras.')
+    semRecast(kaffee, 'Kaffee')
+    const fr = diagnosticarRespostaLivre('un café noïr', ['un café noir'], 'fr')
+    expect(fr.prompt).toBe('Sobrou um acento/trema em uma das palavras.')
+
     const ss = diagnosticarRespostaLivre('die Strasse', ['die Straße'], 'de')
     expect(ss.tipo).toBe('ortografia-ou-acento')
     expect(ss.prompt).toBe('Falta um acento/trema em uma das palavras.')
