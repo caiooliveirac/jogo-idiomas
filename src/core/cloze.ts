@@ -8,7 +8,7 @@
 // `fraseCompleta` são gabarito — o feedback da 1ª tentativa não os entrega.
 import { answerKey } from './casamento.ts'
 import { diagnosticarRespostaLivre } from './feedback-corretivo.ts'
-import { SKILLS, type Assist, type Evidence, type Skill } from './pedagogia.ts'
+import { SKILLS, sanitizarConfiancaFala, type Assist, type Evidence, type Skill } from './pedagogia.ts'
 import { cleanTerm, hasLeadingArticle, type ReviewOutcome, type VocabEntry } from './vocab.ts'
 
 export type ClozeModo = 'palavra' | 'artigo' | 'estrutura'
@@ -56,6 +56,11 @@ export interface ClozeEvalOpts {
   assists?: Assist[]
   t: number
   input?: 'escrita' | 'fala'
+  /**
+   * `confidence` do reconhecedor de fala (Web Speech), só quando `input === 'fala'`.
+   * Vai para `Evidence.confiancaFala` como metadado; não muda acerto, outcome nem crédito.
+   */
+  confiancaFala?: number
 }
 
 export interface ClozeResult {
@@ -445,5 +450,8 @@ export function avaliarCloze(ex: ClozeExercise, resposta: string, opts: ClozeEva
     producaoPropria,
     detalhe: detalhe(ex, ok, resposta ?? '', opts.input),
   }
+  // Confiança de ASR só tem sentido em resposta falada; digitada não carrega o campo.
+  const confiancaFala = opts.input === 'fala' ? sanitizarConfiancaFala(opts.confiancaFala) : undefined
+  if (confiancaFala !== undefined) evidence.confiancaFala = confiancaFala
   return { ok, normalizada, evidence, reviewOutcome, feedback }
 }

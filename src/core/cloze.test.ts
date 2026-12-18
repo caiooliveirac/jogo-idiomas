@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import freiburgMundo from '../content/data/freiburg-mundo.json' with { type: 'json' }
 import { avaliarCloze, criarClozeDeVocab, criarClozeManual } from './cloze.ts'
-import { applyEvidence, emptyLangProfile, scoreEvidence } from './pedagogia.ts'
+import { applyEvidence, emptyLangProfile, sanitizeCityProgress, scoreEvidence } from './pedagogia.ts'
 import { validateModuleBoundary } from './validar-fronteiras.ts'
 import { DAY_MS, emptyVocabStore, review, saveWord, type VocabEntry } from './vocab.ts'
 
@@ -378,6 +378,37 @@ describe('avaliar cloze: chave estrita, evidência e SRS', () => {
     expect(aposVencido.intervaloDias).toBe(2)
     expect(aposVencido.due).toBe(tVencido + 2 * DAY_MS)
     expect(aposVencido.due).toBeGreaterThan(dueOriginal)
+  })
+
+  it('confiança da fala vai para a Evidence como metadado, sem mudar acerto, outcome nem crédito', () => {
+    const { gerado } = prepararWaldhonig()
+    const base = { firstTry: true, assists: ['nenhuma' as const], t: T0 }
+    const semConfianca = avaliarCloze(gerado, 'den', { ...base, input: 'fala' })
+    expect('confiancaFala' in semConfianca.evidence).toBe(false)
+
+    // Mesmo resultado pedagógico com confiança alta, baixa ou zerada (decisão 3 da auditoria segue aberta).
+    for (const [bruta, salva] of [[0.83, 0.83], [0.12, 0.12], [0, 0], [1.7, 1], [-0.2, 0]] as const) {
+      const res = avaliarCloze(gerado, 'den', { ...base, input: 'fala', confiancaFala: bruta })
+      expect(res.evidence.confiancaFala).toBe(salva)
+      expect(res.ok).toBe(true)
+      expect(res.reviewOutcome).toBe(semConfianca.reviewOutcome)
+      expect(scoreEvidence(res.evidence)).toEqual(scoreEvidence(semConfianca.evidence))
+    }
+    const errada = avaliarCloze(gerado, 'dem', { ...base, input: 'fala', confiancaFala: 0.95 })
+    expect(errada.reviewOutcome).toBe('errou')
+    expect(errada.evidence.confiancaFala).toBe(0.95)
+
+    // Valor inválido some; resposta digitada não carrega confiança de reconhecedor de fala.
+    for (const invalida of [Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect('confiancaFala' in avaliarCloze(gerado, 'den', { ...base, input: 'fala', confiancaFala: invalida }).evidence).toBe(false)
+    }
+    expect('confiancaFala' in avaliarCloze(gerado, 'den', { ...base, input: 'escrita', confiancaFala: 0.9 }).evidence).toBe(false)
+    expect('confiancaFala' in avaliarCloze(gerado, 'den', { ...base, confiancaFala: 0.9 }).evidence).toBe(false)
+
+    // O save guarda exatamente o que o cloze emitiu (mesma régua de saneamento).
+    const falada = avaliarCloze(gerado, 'den', { ...base, input: 'fala', confiancaFala: 0.83 }).evidence
+    const salvo = sanitizeCityProgress({ flags: [], boat: 'antes', savedByChallenge: {}, choiceReasons: {}, evidence: [falada] })
+    expect(salvo.evidence).toEqual([falada])
   })
 
   it('glosa, escolha guiada ou 2ª tentativa não demonstram e não avançam o intervalo', () => {
