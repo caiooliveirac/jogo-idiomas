@@ -1,0 +1,24 @@
+{"caso":"real","nivel":"A1","no":"opa_wanderbuch","falas":6,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A1","no":"hug_leihwort","falas":5,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A1","no":"sommer_leihwort","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A1","no":"seidel_leihwort","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A1","no":"opa_probe","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A1","no":"opa_stempel","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A1","no":"opa_wort","falas":6,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A2","no":"opa_wanderbuch","falas":6,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A2","no":"hug_leihwort","falas":5,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A2","no":"sommer_leihwort","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A2","no":"seidel_leihwort","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A2","no":"opa_probe","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A2","no":"opa_stempel","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"A2","no":"opa_wort","falas":6,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"B1","no":"opa_wanderbuch","falas":6,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"B1","no":"hug_leihwort","falas":5,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"B1","no":"sommer_leihwort","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"B1","no":"seidel_leihwort","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"B1","no":"opa_probe","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"B1","no":"opa_stempel","falas":4,"achadosEstritos":0,"isencao":null}
+{"caso":"real","nivel":"B1","no":"opa_wort","falas":6,"achadosEstritos":0,"isencao":null}
+{"caso":"real","validarRoteiroComRegua":[]}
+{"caso":"opa_probe em antigos + fala longa A1","npmRunLexico_noNovo":0,"validarRoteiro":["regua: opa_probe: isento da régua (em regua-base.json › antigos); nó de semana jogável passa nela sem exceção","regua: A1/opa_probe · fala-longa: 12 palavras (teto 9): \"Das ist das ist das ist das ist das ist der Hefeteig.\"","regua: A1/opa_probe · rara-sem-glosa: hefeteig"]}
+{"caso":"exceção para hug_leihwort","validarRoteiro":["regua: hug_leihwort: isento da régua (exceção em regua-base.json › excecoes: fala-longa); nó de semana jogável passa nela sem exceção"]}

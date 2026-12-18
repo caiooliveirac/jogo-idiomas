@@ -22,6 +22,7 @@ Um ano de Wanderbuch na fronteira do Reno. Cada mestre empresta uma frase ao cad
 | Recompensa só por evidência | carimbo, item ou XP entregue por qualquer via (`set`, `consequences.setFlags`, `reward`, `consequences.reward`, `collect`, `done` de capítulo) sem `if` numa flag de evidência pura; nó da semana sem `rewardOnly`; virada que nasce por clique, `consequences` ou capítulo; desafio da virada com glosa liberada ou sem `exigeProducao` | `recompensa-sem-evidencia` / `ajuda-como-dominio` |
 | Repetição espaçada | a partir da semana 2, nenhuma palavra que volta; palavra que "volta" sem ter sido apresentada antes; reencontro sem flag `rev:` ou sem intenção | `repeticao` |
 | Variedade | semana com uma habilidade só | `modalidade-unica` |
+| Régua do léxico | nó de semana jogável com achado da régua do `npm run lexico` (fala longa, rara sem glosa, novas demais, sem reencontro, sem fala própria) medido em modo estrito, ou isento dela por `antigos`/`excecoes` em `scripts/dados/regua-base.json` | `regua` |
 | Referências reais | morador, cidade, nó, item, fio, quest ou item do currículo inexistente; cidade de outro idioma sem `ponte`; semana B1 sem `lacunaCurriculo` enquanto o currículo de alemão não tiver B1 | `referencia` / `esquema` |
 
 Semanas `jogavel` passam por uma checagem extra (`validarJogavel`):
@@ -31,6 +32,7 @@ Semanas `jogavel` passam por uma checagem extra (`validarJogavel`):
 - carimbo concedido só em escolha condicionada à flag demonstrada.
 - **Flag pura:** só nasce por `setIfDemonstrated`. Se outra fonte também a dá, ela deixa de servir de porta: `set` sem o filtro, `consequences.setFlags` (o motor não filtra ali) ou `done`/`doneFlag`/`setFlags` fora do diálogo.
 - **Todos os nós da semana são `rewardOnly`:** convite, empréstimos, virada, carimbo, ritual, reencontros e o fecho de `next`. Sem isso, o motor dá +3 XP por escolha limpa, ou seja, XP por clique guiado.
+- **Os mesmos nós passam na régua do léxico sem isenção (#1112):** o `npm run lexico` só mede nós fora de `antigos` e pula exceções, então um nó do arco posto ali sairia da régua em silêncio. O `validar-entrega` (no `npm run check`) injeta a régua (`reguaDoRoteiro`, em `src/core/lexico.ts`) e reprova o achado ou a isenção. O jogo não carrega o léxico: a régua chega pelo contexto do validador.
 
 ## Mapa por nível e por semana
 

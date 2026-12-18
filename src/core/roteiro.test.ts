@@ -1,6 +1,6 @@
 // Roteiro A1→B1 (#1071): esquema, violações bloqueadas pelo validador, adaptação sem trava e o arco 1
 // ("Palavras emprestadas") jogado de ponta a ponta em A1/A2/B1 pelo motor real (newGame/choose/sayFree).
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { curriculoDe } from '../content/curriculo/index.ts'
@@ -11,6 +11,8 @@ import { ROTEIRO_DE } from '../content/roteiro.ts'
 import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import { choose, newGame, openDialogNode, sayFree, visibleChoices, type Game } from './game.ts'
+import { lerRegua } from '../../scripts/dados/regua.mjs'
+import { lerFreq, regua, reguaDoRoteiro, type Base } from './lexico.ts'
 import { emptyLangProfile, type ProfileByLang } from './pedagogia.ts'
 import { xpToNext } from './rpg.ts'
 import { avaliarRoteiro, nivelPorEvidencia, recomendarSuporte, validarRoteiro, type ContextoRoteiro, type Roteiro } from './roteiro.ts'
@@ -179,6 +181,51 @@ function perfil(valores: Partial<Record<'fala' | 'escrita' | 'leitura' | 'escuta
   for (const [k, [demonstrado, exposicao]] of Object.entries(valores)) p[k as 'fala'] = { demonstrado, exposicao, ultimo: 0 }
   return { de: p }
 }
+
+// Régua do `npm run lexico` dentro do validador (#1112): os nós da semana jogável passam nela sem isenção.
+const baseRegua = lerRegua() as Base
+const freqs = { de: lerFreq(readFileSync(join(process.cwd(), 'scripts/dados/freq-de.txt'), 'utf8')) }
+const comRegua = (c: ContextoRoteiro, base: Base = baseRegua): ContextoRoteiro => ({ ...c, regua: reguaDoRoteiro(freqs, base) })
+const NOS_DA_SEMANA_1 = ['opa_wanderbuch', 'hug_leihwort', 'sommer_leihwort', 'seidel_leihwort', 'opa_probe', 'opa_stempel', 'opa_wort']
+const FALA_FORA_DA_REGUA: Record<Level, string> = {
+  A1: 'Das ist das ist das ist das ist das ist der Hefeteig.',
+  A2: 'Das ist das ist das ist das ist das ist das ist das ist das ist der Hefeteig.',
+  B1: 'Das ist das ist das ist das ist das ist das ist das ist das ist das ist das ist das ist das ist der Hefeteig.',
+}
+
+describe('roteiro A1→B1: régua do léxico nos nós da semana jogável', () => {
+  it('o roteiro real passa na régua estrita (sem pular antigos nem exceções) e nenhum nó da semana 1 está isento', () => {
+    expect(validarRoteiro(ROTEIRO_DE, comRegua(ctx))).toEqual([])
+    for (const no of NOS_DA_SEMANA_1) expect(comRegua(ctx).regua!.isencao('freiburg', no), no).toBeUndefined()
+  })
+  it('cada nó da semana 1, em cada nível, é medido: fala longa com palavra rara reprova a entrega', () => {
+    // Uma cópia só, com os 7 nós × 3 níveis alterados: uma passada da régua (rápido) e cada par tem de aparecer.
+    const ruim = comRegua(mundoCom(d => { for (const n of LEVELS) for (const no of NOS_DA_SEMANA_1) d[n][no].lines[0].de = FALA_FORA_DA_REGUA[n] }))
+    const erros = validarRoteiro(ROTEIRO_DE, ruim).filter(e => e.code === 'regua').map(e => e.message)
+    for (const n of LEVELS) for (const no of NOS_DA_SEMANA_1) {
+      expect(erros.some(m => m.startsWith(`${n}/${no} · fala-longa`)), `${n}/${no}: ${erros.join(' | ')}`).toBe(true)
+      expect(erros.some(m => m.startsWith(`${n}/${no} · rara-sem-glosa`) && m.includes('hefeteig')), `${n}/${no}`).toBe(true)
+    }
+  })
+  it('nó do roteiro posto em `antigos` ou com exceção: o `npm run lexico` cala, o validador reprova', () => {
+    const antigos = { ...baseRegua, antigos: { ...baseRegua.antigos, freiburg: [...baseRegua.antigos.freiburg ?? [], 'opa_probe'] } }
+    const excecao = { ...baseRegua, excecoes: [...baseRegua.excecoes, { cidade: 'freiburg', no: 'hug_leihwort', regra: 'fala-longa' as const, motivo: 'tentativa de esconder fala longa do arco' }] }
+    // A régua do CLI (só nós novos) deixa passar: é a brecha que o validador fecha.
+    const longo = mundoCom(d => { d.A1.opa_probe.lines[0].de = FALA_FORA_DA_REGUA.A1 })
+    const fr = longo.world.cities.freiburg.content
+    expect(regua([fr], freqs, antigos).filter(a => a.no === 'opa_probe')).toEqual([])
+    const e1 = validarRoteiro(ROTEIRO_DE, comRegua(longo, antigos)).filter(e => e.code === 'regua').map(e => e.message)
+    expect(e1.some(m => m.startsWith('opa_probe: isento da régua (em regua-base.json › antigos)')), e1.join(' | ')).toBe(true)
+    expect(e1.some(m => m.startsWith('A1/opa_probe · fala-longa')), e1.join(' | ')).toBe(true)
+    const e2 = validarRoteiro(ROTEIRO_DE, comRegua(ctx, excecao)).filter(e => e.code === 'regua').map(e => e.message)
+    expect(e2).toEqual(['hug_leihwort: isento da régua (exceção em regua-base.json › excecoes: fala-longa); nó de semana jogável passa nela sem exceção'])
+  })
+  it('nó fora da semana jogável (MVP antigo) não entra na conta do roteiro', () => {
+    expect(freiburg.dialog.A1.hug_lena, 'nó antigo da Hug').toBeDefined()
+    const fora = comRegua(mundoCom(d => { d.A1.hug_lena.lines[0].de = FALA_FORA_DA_REGUA.A1 }))
+    expect(validarRoteiro(ROTEIRO_DE, fora).filter(e => e.code === 'regua')).toEqual([])
+  })
+})
 
 describe('roteiro A1→B1: adaptação sem trava', () => {
   it('jogador novo: semana 1 aberta, nada bloqueado, suporte A1', () => {
