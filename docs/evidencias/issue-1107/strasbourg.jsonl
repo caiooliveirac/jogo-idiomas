@@ -1,0 +1,3 @@
+{"caso":"roteiroDaCidade(ROTEIROS, strasbourg, fr)","roteiro":"roteiro-de-a1-b1","antesDaCorrecao":"ROTEIROS[fr] = undefined → bloco sumia"}
+{"caso":"Strasbourg só com as flags vivas (como antes da correção)","roteiro":"roteiro-de-a1-b1","atual":"s01","s01":{"estado":"aberta","marca":true,"virada":"pendente"}}
+{"caso":"Strasbourg com flagsPorCidade (Freiburg do progresso salvo)","roteiro":"roteiro-de-a1-b1","atual":"s02","s01":{"estado":"feita","marca":true,"virada":"demonstrada"}}

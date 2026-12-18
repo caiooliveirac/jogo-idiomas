@@ -1,0 +1,60 @@
+ ✓ src/ui/progresso.test.ts > coleção com 5.000 entradas > a busca alcança a coleção inteira e só a página pedida é montada
+ ✓ src/ui/progresso.test.ts > coleção com 5.000 entradas > a busca em 5.000 itens fica abaixo de um quadro de tela
+ ✓ src/ui/progresso.test.ts > coleção com 5.000 entradas > escrita japonesa: kana e kanji buscam como estão; romaji do currículo também acha
+ ✓ src/ui/progresso.test.ts > coleção com 5.000 entradas > árabe: busca sem harakat, texto da direita para a esquerda isolado e campo que acompanha a escrita
+ ✓ src/ui/progresso.test.ts > telas do Caderno > índice: oito áreas navegáveis, cada uma com o que há dentro
+ ✓ src/ui/progresso.test.ts > telas do Caderno > "Pedir uma bebida" aparece como situação do Nico, feita sozinho pela expressão que saiu sem apoio
+ ✓ src/ui/progresso.test.ts > telas do Caderno > ficha: "Como o jogo sabe?", "Onde encontrei isso?" e "De que outro jeito posso dizer?" levam a exemplos concretos
+ ✓ src/ui/progresso.test.ts > telas do Caderno > prática: cena real da cidade, campo pronto para o teclado do celular e ajuda dita como ajuda
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: esquema > o roteiro real passa no validador contra mundo, currículo, quests, itens e mp3
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: esquema > três arcos A1 → A2 → B1, Freiburg → Strasbourg, 12 semanas e a semana 1 jogável
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: esquema > a quest do arco é registrada e não trava por nível
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > trava por nível (global, campo de semana ou quest travada)
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > escuta sem mp3 real
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > digitar não é falar
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > ajuda não é domínio: botão contado como demonstrado, virada com glosa ou flag de virada por clique
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > recompensa só por evidência: o carimbo sem o `if` da produção é bloqueado
+ ✓ src/ui/progresso.test.ts > telas do Caderno > habilidades com poucas amostras dizem isso e apontam uma oportunidade que existe; revisões dizem o porquê
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > carimbo, item ou XP por consequences numa escolha sem prova (cópia em memória) são recusados
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > virada por consequences, por set comum ou por done de capítulo não conta como produção
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > capítulo que fecha com a flag do carimbo entrega a marca sem prova
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > nó da semana sem rewardOnly (clique guiado rende os +3 XP do motor) é recusado em qualquer nível
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > escuta-identificar precisa de pergunta respondida depois do áudio, e conta como demonstrado
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > a resposta certa de cada escuta está no áudio, e as erradas não
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: violações bloqueadas > referências e repetição: morador inexistente, currículo inventado, palavra que "volta" sem ter vindo
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: adaptação sem trava > jogador novo: semana 1 aberta, nada bloqueado, suporte A1
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: adaptação sem trava > exposição alta sem produção não sobe nível: foco na habilidade vista e não dita
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: adaptação sem trava > produção demonstrada sobe a sugestão (A2, depois B1) sem mexer no nível escolhido
+ ✓ src/core/roteiro.test.ts > roteiro A1→B1: adaptação sem trava > virada só tentada (lacuna clicada): o foco é produzir sozinho, e nada fecha
+ ✓ src/core/roteiro.test.ts > arco 1 "Palavras emprestadas" de ponta a ponta > antes do convite, os primeiros encontros do MVP continuam intactos (Hug, Sommer, Seidel)
+ ✓ src/core/roteiro.test.ts > arco 1 "Palavras emprestadas" de ponta a ponta > A1: convite → três frases emprestadas → virada sem glosa por produção própria → carimbo → ritual
+ ✓ src/core/roteiro.test.ts > arco 1 "Palavras emprestadas" de ponta a ponta > A2: convite → três frases emprestadas → virada sem glosa por produção própria → carimbo → ritual
+ ✓ src/core/roteiro.test.ts > arco 1 "Palavras emprestadas" de ponta a ponta > B1: convite → três frases emprestadas → virada sem glosa por produção própria → carimbo → ritual
+ ✓ src/core/roteiro.test.ts > arco 1 "Palavras emprestadas" de ponta a ponta > XP: o caminho guiado (clicar a lacuna e sair) rende 0; o autônomo rende só os 20 do carimbo
+ ✓ src/core/roteiro.test.ts > arco 1 "Palavras emprestadas" de ponta a ponta > clicar na lacuna não dá carimbo nem item; a virada fica aberta para tentar de novo
+ ✓ src/ui/trilha.test.ts > 🧭 trilha > sem evidência: a lição 1 do Irodori é a próxima e mostra onde praticar em Kyoto
+ ✓ src/ui/trilha.test.ts > 🧭 trilha > lição 1 dita sem ajuda fica firme e a sugestão passa para a lição 2
+ ✓ src/ui/trilha.test.ts > 🧭 trilha > Freiburg: renderiza a trilha de alemão com lições reais e mostra onde praticar com moradores e spots
+ ✓ src/ui/trilha.test.ts > 🧭 trilha > Freiburg: "Onde praticar" resolve morador (who → nome) quando a cidade declara o que ele puxa
+ ✓ src/ui/trilha.test.ts > 🧭 trilha > cidade sem currículo avisa em vez de quebrar
+ ✓ src/ui/trilha.test.ts > fr: primeira unidade é a próxima e mostra moradores de Strasbourg
+ ✓ src/ui/trilha.test.ts > fr: Strasbourg aponta onde praticar perguntas (Henri na prova) e apresentação (Théo) e lista as 14 lições medidas, sem id repetido
+ ✓ src/ui/trilha.test.ts > 🧭 roteiro A1→B1 na aba Percurso > sem progresso: cabeçalho, a semana 1 como cartão atual com convite e botões de onde praticar; nada trancado
+ ✓ src/ui/trilha.test.ts > 🧭 roteiro A1→B1 na aba Percurso > arco feito: semana 1 com carimbo e virada, a atual passa adiante e a sugestão vira o ritual (sem trocar o nível)
+ ✓ src/ui/trilha.test.ts > 🧭 roteiro A1→B1 na aba Percurso > semanas de Strasbourg mostram a ponte do alemão e o nome dos moradores de lá, sem botão de procurar em Freiburg
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > novo · 390×844: cabeçalho, semana atual e o arco atual antes de rolar; a aba inteira em ≤ 1,3 tela
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > novo · 1280×800: cabeçalho, semana atual e o arco atual antes de rolar; a aba inteira em ≤ 1,3 tela
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > arco em curso · 390×844: cabeçalho, semana atual e o arco atual antes de rolar; a aba inteira em ≤ 1,3 tela
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > arco em curso · 1280×800: cabeçalho, semana atual e o arco atual antes de rolar; a aba inteira em ≤ 1,3 tela
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > semana 1 feita · 390×844: cabeçalho, semana atual e o arco atual antes de rolar; a aba inteira em ≤ 1,3 tela
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > semana 1 feita · 1280×800: cabeçalho, semana atual e o arco atual antes de rolar; a aba inteira em ≤ 1,3 tela
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > o que fica visível: 4 semanas do arco atual, os outros 2 arcos e as lições numa linha cada; nada de largura fixa
+ ✓ src/ui/trilha.test.ts > 🧭 Percurso cabe na tela (sem navegador) > CSS do roteiro: alvos de 44 px, nada com largura fixa que estoure 390 px
+ ✓ src/ui/trilha.test.ts > 🧭 roteiro em Strasbourg (o Wanderbuch não some) > em Strasbourg o Percurso mostra o roteiro do alemão com o carimbo de Freiburg vindo do progresso salvo
+ ✓ src/ui/trilha.test.ts > 🧭 roteiro em Strasbourg (o Wanderbuch não some) > cidade fora de qualquer roteiro: cai no roteiro do idioma (ou em nenhum)
+ ✓ src/ui/progresso.test.ts > a conta no aparelho > prática sem rede fica "salva neste aparelho", depois "aguardando" e por fim "sincronizada", sem abrir morador
+ ✓ src/ui/progresso.test.ts > a conta no aparelho > fila grande, memória dos moradores e vocabulário sobem em pedidos de menos de 64 KB (limite do servidor)
+ ✓ src/ui/progresso.test.ts > a conta no aparelho > reabrir o jogo recarrega a fila guardada e o livro deste aparelho
+ ✓ src/ui/progresso.test.ts > a conta no aparelho > renderSincronia mostra tempo relativo, aparelhos (plural e singular), origem do progresso e acesso automático
+ Test Files  3 passed (3)
+      Tests  58 passed (58)
