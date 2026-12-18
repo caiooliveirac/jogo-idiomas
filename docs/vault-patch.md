@@ -20,7 +20,7 @@
 ```markdown
 - Escala: validar câmera no ombro e passo 1,45 m/s no celular.
 - P-26 Rigor: 1ª tentativa sem ajuda = demonstrado; ajuda/repetição = exposição; digitado ≠ fala?
-- P-27 `vocab.ts` único, SM-2 até auditar FSRS. Curva/teto diário?
+- P-27 `src/core/vocab.ts` único, SM-2 até auditar FSRS. Curva/teto diário?
 - P-28 Ficha: RPG vs 6 skills + previsão. Nomes/ordem?
 - P-29 Liberdade: 6–7 opções simultâneas? Quantas no 1º pacote de Freiburg?
 - P-30 Agenda: 3 novidades/dia + arco semanal; bônus de assiduidade?

@@ -25,7 +25,7 @@ Base verificável aqui: `main` (`d31fd87` / PR `#12` e `4c204dc`), mandato `#14`
 | Requisito / Origem | Status | Artefato / Quest / Teste / Issue |
 |---|---|---|
 | Escolha dupla, previsão antes / evidência depois, sem bloqueio CEFR (`#1`, PR `#12`) | **Feito** | [`pedagogia.ts`](../src/core/pedagogia.ts), [`desafios.ts`](../src/content/desafios.ts), `pedagogia.test.ts › percurso: dois desafios, previsão antes, evidência depois, vocabulário salvo` |
-| Vocabulário único por idioma sem SRS paralelo (`#1`/`#10`, PR `#12`) | **Parcial** | [`vocab.ts`](../src/core/vocab.ts), [`ui/vocab.ts`](../src/ui/vocab.ts); seleção em qualquer texto e FSRS pendentes |
+| Vocabulário único por idioma sem SRS paralelo (`#1`/`#10`, PR `#12`) | **Parcial** | [`src/core/vocab.ts`](../src/core/vocab.ts), [`src/ui/vocab.ts`](../src/ui/vocab.ts); seleção em qualquer texto e FSRS pendentes |
 | Modalidade honesta (barco textual, escrita ≠ fala, ajuda = exposição) (`#1`, `#4` adendos) | **Feito** | [`desafios.ts`](../src/content/desafios.ts), [`validar-conteudo.ts`](../src/core/validar-conteudo.ts), `validar-conteudo.test.ts › bloqueia desafio de escuta sem .mp3 real e aprova quando todos os .mp3 existem` |
 | Validador de quests/cidades/custos/orçamento no `check` (`#14`, `#16`) | **Feito** | [`validar-conteudo.ts`](../src/core/validar-conteudo.ts), [`validar-entrega.mjs`](../scripts/validar-entrega.mjs), [`peso.mjs`](../scripts/peso.mjs) |
 | Escolha livre e motor de storylets (#1/#4/#21) | **Parcial** | #21 + #143/#144: 16 opções Freiburg, 4 Strasbourg, capítulos e storylets coexistem; barco/corrida legados no core |

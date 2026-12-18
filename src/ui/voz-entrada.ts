@@ -12,7 +12,7 @@ export interface ReconhecedorVoz {
   interimResults: boolean
   maxAlternatives?: number
   continuous?: boolean
-  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string; confidence?: number }>> }) => void) | null
   onerror: ((ev: { error?: string }) => void) | null
   onend: (() => void) | null
   start(): void
@@ -99,7 +99,8 @@ export interface OpcoesEntradaVoz {
   idiomaInicial?: IdiomaVoz
   /** para o áudio do jogo antes de abrir o microfone (senão ele ouve o próprio jogo) */
   pararAudio?: () => void
-  aoTexto: (texto: string, idioma: IdiomaVoz) => void
+  /** `confianca` é o `confidence` do reconhecedor (0..1) quando o navegador informa; metadado para `Evidence.confiancaFala`. */
+  aoTexto: (texto: string, idioma: IdiomaVoz, confianca?: number) => void
   aoEstado?: (ouvindo: boolean) => void
   aoErro?: (mensagem: string, codigo?: string) => void
 }
@@ -160,8 +161,12 @@ export function criarEntradaVoz(o: OpcoesEntradaVoz): EntradaVoz {
     }
     const idiomaDaEscuta = idioma
     r.onresult = ev => {
-      const texto = ev.results?.[0]?.[0]?.transcript?.trim() ?? ''
-      if (texto) o.aoTexto(texto, idiomaDaEscuta)
+      const alt = ev.results?.[0]?.[0]
+      const texto = alt?.transcript?.trim() ?? ''
+      const confianca = typeof alt?.confidence === 'number' && Number.isFinite(alt.confidence) ? alt.confidence : undefined
+      if (!texto) return
+      if (confianca === undefined) o.aoTexto(texto, idiomaDaEscuta)
+      else o.aoTexto(texto, idiomaDaEscuta, confianca)
     }
     r.onerror = ev => {
       const msg = mensagemErroVoz(ev?.error)

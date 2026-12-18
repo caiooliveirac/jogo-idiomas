@@ -1,6 +1,7 @@
 // Máquina da aventura (T-03, T-09). Estado puro + passo de simulação + ações do jogador.
 // Sequência reaproveitável: perder algo → pedir ajuda → esclarecer → devolver → reencontrar.
 import { answerKey, matchChoice, matchExactChoice } from './casamento.ts'
+import { diagnosticarRespostaLivre, type TipoDesvio } from './feedback-corretivo.ts'
 export { matchChoice } from './casamento.ts'
 import { fracaoNativa, parecePortuguesBr } from './conversa/escrita.ts'
 import { diaDe, ehRelogio, relogio } from './relogio.ts'
@@ -27,7 +28,7 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizeCityProgress, sanitizeTheoFlags, scoreEvidence,
+  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizarConfiancaFala, sanitizeCityProgress, sanitizeTheoFlags, scoreEvidence,
   normalizarPosicaoSalva, type PosicaoSalva, type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
@@ -180,6 +181,8 @@ export interface State {
   purchaseError: string | null
   /** A fala atual é uma ponte em português (reformulação acolhedora sem punir como erro). Transitório. */
   pontePt?: boolean
+  /** Diagnóstico da última resposta livre não reconhecida neste nó (src/core/feedback-corretivo.ts). Transitório. */
+  feedbackLivre?: FeedbackLivre | null
   /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
   orders: Record<string, OrderProgress>
   /** Progresso persistível das descobertas de informação orientadas a dados. */
@@ -727,6 +730,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.nodePriorAttempt = priorAttempt(s, id)
   s.purchaseError = null
   s.pontePt = false
+  s.feedbackLivre = null
   s.nodeAssists = []
   if (glossAgora(g) === 'sempre') {
     recordAssist(g, 'glosa')
@@ -763,6 +767,7 @@ function closeDialog(g: Game, near: string) {
   s.shown = []
   s.nodeAssists = []
   s.pontePt = false
+  s.feedbackLivre = null
   s.phase = 'explorar'
   s.conviteFlags = undefined
   if (s.interior) s.interiorClosedNear = near
@@ -872,7 +877,7 @@ export function encerrarConversa(g: Game): boolean {
   return true
 }
 
-export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
+export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita', opts: FalaOpts = {}) {
   const s = g.state
   if (s.phase !== 'dialogo' || !visibleChoices(g).includes(choice)) return
   // Uma escolha paga não pode criar saldo negativo, nem conceder a recompensa antes de pagar.
@@ -891,7 +896,7 @@ export function choose(g: Game, choice: Choice, ownWords?: string, input: 'escri
   const doneCapitulo = capitulo ? capituloAtual(s, capitulo)?.done : undefined
   const interacao = activeInterior(g)?.npcs.find(n => n.id === s.talking)?.interaction
   const doneInterior = interacao?.kind === 'dialog' ? interacao.doneFlag : undefined
-  try { escolher(g, choice, ownWords, input) } finally {
+  try { escolher(g, choice, ownWords, input, opts) } finally {
     if (s.tarefas && flagsAntes) {
       const concluiuFlag = [doneCapitulo, doneInterior, ...(g.city.spots ?? []).map(p => p.doneFlag)]
         .some(f => f && !flagsAntes.has(f) && s.flags.includes(f))
@@ -932,9 +937,10 @@ function conferirElosEMedalhas(g: Game) {
   }
 }
 
-function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita') {
+function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' | 'fala' = 'escrita', opts: FalaOpts = {}) {
   const s = g.state
   s.pontePt = false
+  s.feedbackLivre = null
   s.memoryRevision++
   s.nodeText.push(...visibleChoices(g).map(c => c.de))
   const nodeId = s.node
@@ -958,6 +964,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
     modalidade: ownWords ? (input === 'fala' ? 'fala-livre' : 'escrita-curta') : 'escolha-dialogo',
     producaoPropria: production,
     detalhe: ownWords ? `Resposta: "${ownWords}"` : `Escolheu "${choice.de}"`,
+    ...confiancaDaFala(ownWords ? input : 'escrita', opts),
   }
 
   // Captura o capítulo antes de set/reward: a nova flag pode tornar o seguinte elegível.
@@ -1114,11 +1121,62 @@ function mesmoCapitulo(g: Game, capNode: string | undefined, nodeId: string | nu
   return false
 }
 
+/** Diagnóstico mostrado ao jogador depois de uma resposta livre não reconhecida. */
+export interface FeedbackLivre {
+  tipo: Exclude<TipoDesvio, 'vazia' | 'desconhecida'>
+  /** Elicitação em português; nunca traz a resposta (1ª tentativa). */
+  prompt: string
+  /** Recast de uma resposta visível: na 2ª tentativa errada no nó ou quando o jogo entendeu uma forma desviante. */
+  reformulacao?: string
+  /** true = o casamento aproximado aceitou a resposta e a conversa seguiu; o texto é recast, não erro. */
+  entendeu?: true
+}
+
+/** Metadado da entrada por voz (ex.: `confidence` do SpeechRecognition). */
+export interface FalaOpts {
+  confiancaFala?: number
+}
+
+/** `confiancaFala` só acompanha evidência de fala, saneada pela régua única de pedagogia.ts. */
+function confiancaDaFala(input: 'escrita' | 'fala', opts: FalaOpts): { confiancaFala?: number } {
+  const c = input === 'fala' ? sanitizarConfiancaFala(opts.confiancaFala) : undefined
+  return c === undefined ? {} : { confiancaFala: c }
+}
+
+/**
+ * Feedback corretivo determinístico (sem IA) para a resposta livre que não casou.
+ * Compara só com as respostas visíveis que fazem sentido: nenhuma variante autoral escondida
+ * (`producoes`) vaza no recast. Desvio desconhecido não gera texto: o `wie_bitte` basta.
+ */
+function feedbackDaTentativa(g: Game, text: string, cs: Choice[]): FeedbackLivre | null {
+  const alvo = cs.filter(c => c.ok && !c.info)
+  const esperadas = (alvo.length ? alvo : cs).map(c => c.de)
+  const d = diagnosticarRespostaLivre(text, esperadas, g.city.lang, { tentativa: g.state.nodeMistakes + 1 })
+  if (d.coincide || d.tipo === 'vazia' || d.tipo === 'desconhecida') return null
+  return { tipo: d.tipo, prompt: d.prompt, ...(d.reformulacao ? { reformulacao: d.reformulacao } : {}) }
+}
+
+/**
+ * Recast quando o casamento aproximado aceitou uma forma desviante (artigo, grafia, palavra, ordem):
+ * a conversa segue fluida, sem crédito novo (escolher() já trata isso como reconhecimento), e o
+ * jogador vê a forma da cena. Forma exata ou variante autoral não gera recast.
+ */
+function recastDaAceita(g: Game, text: string, best: Choice): FeedbackLivre | null {
+  const lang = g.city.lang
+  const chave = answerKey(text, lang)
+  if (!chave || answerKey(best.de, lang) === chave || best.producoes?.some(p => answerKey(p, lang) === chave)) return null
+  const d = diagnosticarRespostaLivre(text, [best.de], lang, { tentativa: 2 })
+  if (d.coincide || d.tipo === 'vazia' || d.tipo === 'desconhecida' || !d.reformulacao) return null
+  return { tipo: d.tipo, prompt: `Entendi. ${d.prompt}`, reformulacao: d.reformulacao, entendeu: true }
+}
+
 /** Resposta com as próprias palavras: casa com a escolha mais parecida (sem IA, custo zero). */
-export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escrita'): Choice | null {
+export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escrita', opts: FalaOpts = {}): Choice | null {
   const s = g.state
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
+  s.feedbackLivre = null
+  const confianca = confiancaDaFala(input, opts)
   const cs = visibleChoices(g)
   const emPortugues = fracaoNativa(g.city.lang, text) < 0.3 && parecePortuguesBr(text, g.city.lang)
   // Uma forma exata (opção visível ou produção autoral, inclusive romanizações) tem prioridade
@@ -1138,7 +1196,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
         challengeId: ch?.id ?? `${g.city.id}:${s.node}`, lang: g.city.lang, skill: input,
         ok: false, firstTry: s.nodeMistakes === 0 && !s.nodePriorAttempt, assists: assistsPonte, t: clock(s),
         modalidade: input === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: false,
-        detalhe: `Ponte em português: "${text}"`,
+        detalhe: `Ponte em português: "${text}"`, ...confianca,
       }, { texto: text, entrada: input, cena: s.node ?? undefined })
       s.pontePt = true
       show(g, [ponteEmPortugues(g, text, cs)])
@@ -1146,23 +1204,28 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
       return null
     }
     s.pontePt = false
+    const feedback = feedbackDaTentativa(g, text, cs)
     noteSaid(s.lex, g.city.lexicon, text, s.t)
     recordWordsFromText(g, text, false, false, ch)
     recordEvidence(g, {
       challengeId: ch?.id ?? `${g.city.id}:${s.node}`, lang: g.city.lang, skill: input,
       ok: false, firstTry: s.nodeMistakes === 0 && !s.nodePriorAttempt, assists: [...s.nodeAssists], t: clock(s),
       modalidade: input === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: false,
-      detalhe: `Resposta não reconhecida: "${text}"`,
+      detalhe: feedback ? `Resposta não reconhecida: "${text}" (desvio: ${feedback.tipo})` : `Resposta não reconhecida: "${text}"`,
+      ...confianca,
     }, { texto: text, entrada: input, cena: s.node ?? undefined })
     rememberAttempt(s)
     s.nodeMistakes++
     s.stats.mistakes++
     if (ch?.contexto.evento === 'barco_pego') recordAssist(g, 'escolha-guiada', ch.id)
+    s.feedbackLivre = feedback
     show(g, [g.city.barks[s.level].wie_bitte])
     return null
   }
   logOnce(s, 'Respondeu com as próprias palavras (texto ou voz).')
-  choose(g, best, text, input)
+  const recast = recastDaAceita(g, text, best)
+  choose(g, best, text, input, opts)
+  if (recast && s.phase === 'dialogo') s.feedbackLivre = recast
   return best
 }
 

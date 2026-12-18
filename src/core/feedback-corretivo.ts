@@ -45,6 +45,7 @@ const ARTIGOS: Record<string, ReadonlySet<string>> = {
 }
 
 const PROMPT_ACENTO = 'Falta um acento/trema em uma das palavras.'
+const PROMPT_ACENTO_SOBRA = 'Sobrou um acento/trema em uma das palavras.'
 const PROMPT_LETRA = 'Quase: confira a grafia — uma letra difere.'
 const PROMPT_FALTA = 'Falta uma palavra importante na frase.'
 const PROMPT_ORDEM = 'As palavras estão quase todas; confira a ordem.'
@@ -81,6 +82,17 @@ function foldTok(token: string): string {
     .replace(/ß/g, 'ss')
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
+}
+
+/** Quantos diacríticos (e ß) a frase tem: diz se o desvio de acento é falta ou sobra. */
+function marcas(tokens: readonly string[]): number {
+  const t = tokens.join(' ')
+  return (t.match(/ß/g)?.length ?? 0) + (t.normalize('NFD').match(/\p{M}/gu)?.length ?? 0)
+}
+
+/** "Käffee" diante de "Kaffee" sobra trema; "Tute" diante de "Tüte" falta. Empate fica no texto de falta. */
+function promptAcento(entrada: readonly string[], esperada: readonly string[]): string {
+  return marcas(entrada) > marcas(esperada) ? PROMPT_ACENTO_SOBRA : PROMPT_ACENTO
 }
 
 function tokenizar(texto: string, lang: string): string[] {
@@ -292,7 +304,7 @@ function classificar(entrada: string, esperada: string, lang: string, indice: nu
   const conteudoEstrito = iguais(pA.conteudo, pB.conteudo)
   const conteudoDobrado = conteudoIgual(pA, pB)
   if (conteudoDobrado && !conteudoEstrito && pA.conteudo.length > 0) {
-    return { ...base, tipo: 'ortografia-ou-acento', ordem: 1, prompt: PROMPT_ACENTO }
+    return { ...base, tipo: 'ortografia-ou-acento', ordem: 1, prompt: promptAcento(pA.conteudo, pB.conteudo) }
   }
 
   const artigosDiferem = pA.artigos.join('\0') !== pB.artigos.join('\0')
@@ -302,7 +314,7 @@ function classificar(entrada: string, esperada: string, lang: string, indice: nu
     return { ...base, tipo: 'artigo-ou-genero', ordem: 0, prompt: promptArtigo(falta, nome) }
   }
   if (soAcento(tA, tB)) {
-    return { ...base, tipo: 'ortografia-ou-acento', ordem: 1, prompt: PROMPT_ACENTO }
+    return { ...base, tipo: 'ortografia-ou-acento', ordem: 1, prompt: promptAcento(tA, tB) }
   }
   if (umaLetra(tA, tB)) {
     return { ...base, tipo: 'ortografia-ou-acento', ordem: 1, prompt: PROMPT_LETRA }
