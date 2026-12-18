@@ -16,7 +16,7 @@ import { dist } from './map.ts'
 import type { Assist, Evidence } from './pedagogia.ts'
 import { emptyNpcMemory } from './storylets.ts'
 import { LEVELS, type Choice, type Level } from './types.ts'
-import { review, saveWord } from './vocab.ts'
+import { normalizeTerm, review, saveWord } from './vocab.ts'
 
 export {
   CONTA_PALAVRA_SCHEMA,
@@ -122,6 +122,65 @@ export interface ContaProximaMatch {
   label: string
 }
 
+/** Todas as formas que quitariam a lousa neste nível: forma-modelo, produções certas e produções de transferência. */
+export function respostasDaConta(def: ContaPalavraDef, level: Level): string[] {
+  const spec = def.niveis[level]
+  if (!spec) return []
+  return [...new Set([spec.formaCerta, ...spec.producoesCertas, ...(spec.producoesTransferencia ?? [])])]
+    .filter(r => r?.trim())
+}
+
+function tokensDaChave(texto: string, lang: string): string[] {
+  const chave = answerKey(texto, lang)
+  if (!chave) return []
+  // ja/zh: `answerKey` tira os espaços; cada caractere vira um token para a busca contígua.
+  return /^(ja|zh)\b/.test(lang) ? [...chave] : chave.split(' ').filter(Boolean)
+}
+
+function contemSequencia(texto: readonly string[], alvo: readonly string[]): boolean {
+  if (!alvo.length || alvo.length > texto.length) return false
+  for (let i = 0; i + alvo.length <= texto.length; i++) {
+    if (alvo.every((t, j) => texto[i + j] === t)) return true
+  }
+  return false
+}
+
+/**
+ * Diz se um texto exibido ao jogador entrega a resposta da lousa: o núcleo do termo (sem artigo,
+ * ex.: "Tüte") ou qualquer forma que quitaria a conta neste nível, comparados por palavras inteiras
+ * na chave normalizada do motor (`answerKey`). Devolve a forma encontrada ou `null`.
+ * Serve para três coisas: validar o dado (o que aparece antes da ajuda não pode entregar a resposta),
+ * marcar como assistida a rodada em que uma fala revelou a forma, e testar a interface sem navegador.
+ */
+export function textoEntregaResposta(def: ContaPalavraDef, level: Level, texto: string): string | null {
+  const lang = def.lang.trim().toLowerCase()
+  const tokensTexto = tokensDaChave(texto, lang)
+  if (!tokensTexto.length) return null
+  const nucleo = normalizeTerm(def.termo, lang)
+  for (const resposta of [nucleo, ...respostasDaConta(def, level)]) {
+    if (contemSequencia(tokensTexto, tokensDaChave(resposta, lang))) return resposta
+  }
+  return null
+}
+
+/**
+ * Nota da margem do Wanderbuch para esta conta. Enquanto a lousa está aberta, a margem copia só o
+ * risco de giz do nível (o mesmo apoio i+1 da lousa), nunca o termo no idioma: assim o Caderno não
+ * vira cola sem registro de ajuda. Quitada, a margem guarda o termo conquistado.
+ * Saves antigos que gravaram o termo numa conta aberta são ignorados aqui (a nota é recalculada).
+ */
+export function notaMargemConta(
+  def: ContaPalavraDef,
+  estado: ContaPalavraEstado | undefined,
+  level: Level,
+): string {
+  if (estado?.status === 'quitada') {
+    return estado.notaMargem?.trim() || `Quitada em ${def.lugarNome}: ${def.termo}`
+  }
+  const risco = def.niveis[level]?.lousa ?? ''
+  return estado ? `Devo a ${def.donoNome}: ${risco}` : `${def.lugarNome} · ${risco}`
+}
+
 /** Valida uma definição declarativa de Conta da palavra (invariante de honestidade de modalidade e completude A1/A2/B1). */
 export function validarContaDef(def: ContaPalavraDef): { ok: boolean; erros: string[] } {
   const erros: string[] = []
@@ -147,6 +206,24 @@ export function validarContaDef(def: ContaPalavraDef): { ok: boolean; erros: str
     if (!spec.formaCerta?.trim()) erros.push(`nivel ${level}: formaCerta ausente`)
     if (!Array.isArray(spec.producoesCertas) || spec.producoesCertas.length === 0) {
       erros.push(`nivel ${level}: producoesCertas vazia`)
+      continue
+    }
+    // O que a lousa mostra antes de qualquer ajuda registrada não pode entregar a resposta
+    // (senão a 1ª tentativa vira cópia e infla `demonstrado`).
+    const superficies: Array<[string, string | undefined]> = [
+      ['lousa', spec.lousa],
+      ['situacaoDe', spec.situacaoDe],
+      ['situacaoPt', spec.situacaoPt],
+      ['situacaoTransferenciaDe', spec.situacaoTransferenciaDe],
+      ['situacaoTransferenciaPt', spec.situacaoTransferenciaPt],
+      ['entregaCotidiana', def.entregaCotidiana],
+      ['donoNome', def.donoNome],
+      ['lugarNome', def.lugarNome],
+      ...Object.entries(def.transferenciaNomes ?? {}).map(([id, nome]): [string, string] => [`transferenciaNomes.${id}`, nome]),
+    ]
+    for (const [campo, texto] of superficies) {
+      const vazada = texto ? textoEntregaResposta(def, level, texto) : null
+      if (vazada) erros.push(`nivel ${level}: ${campo} entrega a resposta antes da ajuda ("${vazada}")`)
     }
   }
   return { ok: erros.length === 0, erros }
@@ -200,10 +277,13 @@ export function abrirContaPalavra(
     abertaEm: now,
     tentativas: 0,
     assistsRodada,
-    notaMargem: `Devo a ${def.donoNome}: ${def.termo}`,
+    notaMargem: '',
   }
+  estado.notaMargem = notaMargemConta(def, estado, g.state.level)
   g.state.contas[def.id] = estado
 
+  // Entra na fila única de `vocab.ts` sem ir para "Para dizer de novo" nem contar como ouvida:
+  // a lousa ainda não mostrou a palavra. Vira revisão quando a forma aparece (ajuda, reformulação ou quitação).
   saveWord(g.state.vocab, {
     lang,
     termo: def.termo,
@@ -211,7 +291,8 @@ export function abrirContaPalavra(
     contexto: def.niveis[g.state.level].situacaoDe,
     fonte: 'desafio',
     now,
-    saved: true,
+    saved: false,
+    heard: false,
   })
   addNpcTagSemAlterarAfinidade(g, def.donoNpcId, `fiado:aberto:${def.id}`)
   g.state.memoryRevision++
@@ -238,6 +319,16 @@ export function registrarAjudaConta(
   if (!estado.assistsRodada.includes(assist)) {
     estado.assistsRodada.push(assist)
   }
+  // A ajuda mostra a forma: a palavra passa a valer para revisão.
+  saveWord(g.state.vocab, {
+    lang: def.lang,
+    termo: def.termo,
+    pt: def.termoPt,
+    contexto: def.niveis[g.state.level].situacaoDe,
+    fonte: 'desafio',
+    now: t,
+    saved: true,
+  })
   review(g.state.vocab, def.termo, 'reconheceu-assistido', { lang: def.lang, now: t })
   g.state.memoryRevision++
   return estado
@@ -309,6 +400,20 @@ function avaliarTextoConta(
 }
 
 /**
+ * Fala do morador que mostrou a forma (reformulação, ponte PT) vira ajuda desta rodada:
+ * digitar logo em seguida seria cópia, não recuperação. A lousa só apaga numa rodada nova sem ajuda.
+ */
+function marcarRevelacaoNaRodada(
+  estado: ContaPalavraEstado,
+  def: ContaPalavraDef,
+  level: Level,
+  ...falas: string[]
+): void {
+  if (estado.assistsRodada.includes('glosa')) return
+  if (falas.some(f => textoEntregaResposta(def, level, f))) estado.assistsRodada.push('glosa')
+}
+
+/**
  * Avalia uma tentativa escrita do jogador na lousa de fiado (no dono ou por transferência noutro morador).
  * Invariante: sempre devolve `segue: true`, nunca trava o jogador nem reduz afinidade.
  */
@@ -360,6 +465,8 @@ export function tentarQuitarConta(
       producaoPropria: false,
       detalhe: `Entrada vazia na lousa: reformulação com "${def.termo}".`,
     }
+    marcarRevelacaoNaRodada(estado, def, g.state.level, def.falaReformaDe, def.falaReformaPt)
+    g.state.memoryRevision++
     return {
       desfecho: 'reforma',
       quitou: false,
@@ -486,6 +593,7 @@ export function tentarQuitarConta(
       entrada: 'escrita',
     })
     review(g.state.vocab, def.termo, 'errou', { lang, now })
+    marcarRevelacaoNaRodada(estado, def, g.state.level, par.reformulacaoDe, par.reformulacaoPt)
     if (par.tag) {
       addNpcTagSemAlterarAfinidade(g, npcId, par.tag)
     }
@@ -524,6 +632,7 @@ export function tentarQuitarConta(
       texto,
       entrada: 'escrita',
     })
+    marcarRevelacaoNaRodada(estado, def, g.state.level, nivelSpec.formaCerta)
     g.state.memoryRevision++
 
     return {
@@ -557,6 +666,7 @@ export function tentarQuitarConta(
     texto,
     entrada: 'escrita',
   })
+  marcarRevelacaoNaRodada(estado, def, g.state.level, def.falaReformaDe, def.falaReformaPt)
   g.state.memoryRevision++
 
   return {
