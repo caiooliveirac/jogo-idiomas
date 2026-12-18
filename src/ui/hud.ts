@@ -537,6 +537,10 @@ export function renderDialogHtml(
   const feedbackAviso = fb
     ? `<p class="ajuda feedback-corretivo" role="status" data-desvio="${esc(fb.tipo)}">${esc(fb.prompt)}${fb.reformulacao ? ` Modelo: ${alvo(fb.reformulacao)}` : ''}</p>`
     : ''
+  // Microfone hesitante (pedagogia.ts › avisoConfiancaFala): aviso honesto, sem nota de pronúncia nem crédito.
+  const avisoFala = s.avisoFala
+    ? `<p class="ajuda aviso-fala" role="status">${esc(s.avisoFala)}</p>`
+    : ''
 
   return `<div class="dialogo-topo">
       ${apoioHtml}
@@ -548,6 +552,7 @@ export function renderDialogHtml(
       ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
       ${ponteAviso}
       ${feedbackAviso}
+      ${avisoFala}
       ${s.nodeMistakes >= 2 && gloss !== 'sempre' && !ponteAtiva ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
       ${s.node ? `<div class="escolhas">${choices}${locked}${sair}</div>` : ''}
     </div>

@@ -505,6 +505,24 @@ export function sanitizarConfiancaFala(valor: unknown): number | undefined {
   return Math.min(1, Math.max(0, valor))
 }
 
+/**
+ * Abaixo deste `confidence` o reconhecedor de fala hesitou na transcrição. Régua única do aviso de fala
+ * (diálogo em src/ui/hud.ts e conversa livre em src/ui/conversa-livre.ts).
+ */
+export const CONFIANCA_FALA_BAIXA = 0.6
+
+/**
+ * Aviso honesto quando o microfone transcreveu com pouca certeza, ou `null` quando não há o que avisar.
+ * O jogo não mede pronúncia: o `confidence` do reconhecedor mistura pronúncia, ruído e microfone, então o texto
+ * não dá nota nem diz que a pronúncia está errada; só convida a conferir com o modelo. Não muda crédito.
+ * `0` exato é tratado como "não informado": há navegadores que mandam 0 em todo resultado final.
+ */
+export function avisoConfiancaFala(valor: unknown): string | null {
+  const c = sanitizarConfiancaFala(valor)
+  if (c === undefined || c <= 0 || c >= CONFIANCA_FALA_BAIXA) return null
+  return 'O microfone entendeu, mas com pouca certeza. O jogo não mede pronúncia: ouça o modelo e confira se soou igual.'
+}
+
 export function scoreEvidence(ev: Evidence): EvidenceScore {
   const assistsUsadas = [...new Set(ev.assists.filter((a): a is Exclude<Assist, 'nenhuma'> => a !== 'nenhuma'))]
 
