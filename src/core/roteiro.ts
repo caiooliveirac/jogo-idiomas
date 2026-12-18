@@ -85,6 +85,7 @@ export interface Roteiro {
 export type CodigoRoteiro =
   | 'esquema' | 'referencia' | 'trava-cefr' | 'escuta-sem-mp3' | 'digitar-nao-e-fala'
   | 'ajuda-como-dominio' | 'recompensa-sem-evidencia' | 'repeticao' | 'modalidade-unica' | 'escuta-sem-resposta'
+  | 'regua'
 export interface ErroRoteiro { code: CodigoRoteiro; scope: string; message: string }
 
 export interface ContextoRoteiro {
@@ -93,6 +94,18 @@ export interface ContextoRoteiro {
   curriculo?: CurriculoIdioma
   audioFiles: readonly string[]
   itens?: readonly { id: string }[]
+  /** Régua de autoria (`npm run lexico`) para os nós das semanas jogáveis. Injetada por quem valida (teste e
+   *  validar-entrega) para o léxico não entrar no bundle do jogo; sem ela, a régua não é conferida aqui. */
+  regua?: ReguaDoRoteiro
+}
+
+/** Achado da régua de autoria, no formato de src/core/lexico.ts (`Achado`). */
+export interface AchadoRegua { nivel: Level; no: string; regra: string; detalhe: string }
+export interface ReguaDoRoteiro {
+  /** Achados de todos os nós da cidade, sem pular `antigos` nem `excecoes` (modo estrito). */
+  achados: (city: CityContent) => readonly AchadoRegua[]
+  /** Por que o nó está fora da régua (lista `antigos` ou uma exceção), ou undefined se ela vale para ele. */
+  isencao: (cidade: string, no: string) => string | undefined
 }
 
 const conds = (c?: FlagCond): string[] => !c ? [] : typeof c === 'string' ? [c] : [...c]
@@ -254,7 +267,8 @@ function validarJogavel(
   }
   // XP e prêmio: clique guiado não rende nada. Os nós da semana são rewardOnly (sem os +3 XP por escolha limpa)
   // e qualquer recompensa explícita neles exige a porta de evidência.
-  for (const node of nosDaSemana(s, city, todas)) for (const n of NIVEIS) {
+  const nos = nosDaSemana(s, city, todas)
+  for (const node of nos) for (const n of NIVEIS) {
     const def = city.dialog[n]?.[node]
     if (!def) continue
     if (!def.rewardOnly) err('recompensa-sem-evidencia', sc, `${n}/${node}: sem rewardOnly, cada clique guiado rende XP sem demonstração`)
@@ -262,6 +276,15 @@ function validarJogavel(
       const premio = [c.reward, c.consequences?.reward].some(r => r && (r.xp || (r.money ?? 0) > 0 || r.item || r.collect))
       if (premio && !porta(c)) err('recompensa-sem-evidencia', sc, `${n}/${node}: "${c.de}" dá prêmio sem evidência`)
     }
+  }
+  // Régua do léxico: todo diálogo da semana jogável é conteúdo novo e passa nela sem isenção. Um nó do roteiro em
+  // `antigos` ou em `excecoes` sairia do `npm run lexico` em silêncio; aqui ele reprova a entrega.
+  if (ctx.regua) {
+    for (const node of nos) {
+      const motivo = ctx.regua.isencao(city.id, node)
+      if (motivo) err('regua', sc, `${node}: isento da régua (${motivo}); nó de semana jogável passa nela sem exceção`)
+    }
+    for (const a of ctx.regua.achados(city)) if (nos.has(a.no)) err('regua', sc, `${a.nivel}/${a.no} · ${a.regra}: ${a.detalhe}`)
   }
 }
 
