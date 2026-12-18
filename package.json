@@ -21,6 +21,7 @@
     "consequencias": "node scripts/consequencias.mjs",
     "fatia": "node scripts/fatia.mjs",
     "lexico": "node scripts/lexico.mjs",
+    "integridade": "node scripts/integridade.mjs",
     "nitidez": "node scripts/nitidez.mjs",
     "novo": "node scripts/novo.mjs",
     "curriculo": "node scripts/curriculo.mjs",
