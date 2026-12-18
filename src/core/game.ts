@@ -28,7 +28,7 @@ import {
   review, saveWord, type VocabAudioRef, type VocabSource, type VocabStore,
 } from './vocab.ts'
 import {
-  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, sanitizarConfiancaFala, sanitizeCityProgress, sanitizeTheoFlags, scoreEvidence,
+  applyEvidenceByLang, applyExposureByLang, emptyLangProfile, normalizeDiscoveriesMap, normalizeOrdersMap, normalizeProfiles, avisoConfiancaFala, sanitizarConfiancaFala, sanitizeCityProgress, sanitizeTheoFlags, scoreEvidence,
   normalizarPosicaoSalva, type PosicaoSalva, type Assist, type ChallengeDef, type CityProgress, type DiscoveryProgress, type Evidence, type OrderProgress, type ProfileByLang,
 } from './pedagogia.ts'
 import {
@@ -183,6 +183,8 @@ export interface State {
   pontePt?: boolean
   /** Diagnóstico da última resposta livre não reconhecida neste nó (src/core/feedback-corretivo.ts). Transitório. */
   feedbackLivre?: FeedbackLivre | null
+  /** Aviso honesto da última fala transcrita com pouca certeza (pedagogia.ts › avisoConfiancaFala). Transitório. */
+  avisoFala?: string | null
   /** Progresso persistível das encomendas orientadas a dados (cross-cidade ou mesma cidade). */
   orders: Record<string, OrderProgress>
   /** Progresso persistível das descobertas de informação orientadas a dados. */
@@ -731,6 +733,7 @@ function openNode(g: Game, id: string, prefix: Line[] = [], who?: string) {
   s.purchaseError = null
   s.pontePt = false
   s.feedbackLivre = null
+  s.avisoFala = null
   s.nodeAssists = []
   if (glossAgora(g) === 'sempre') {
     recordAssist(g, 'glosa')
@@ -768,6 +771,7 @@ function closeDialog(g: Game, near: string) {
   s.nodeAssists = []
   s.pontePt = false
   s.feedbackLivre = null
+  s.avisoFala = null
   s.phase = 'explorar'
   s.conviteFlags = undefined
   if (s.interior) s.interiorClosedNear = near
@@ -941,6 +945,7 @@ function escolher(g: Game, choice: Choice, ownWords?: string, input: 'escrita' |
   const s = g.state
   s.pontePt = false
   s.feedbackLivre = null
+  s.avisoFala = null
   s.memoryRevision++
   s.nodeText.push(...visibleChoices(g).map(c => c.de))
   const nodeId = s.node
@@ -1137,6 +1142,11 @@ export interface FalaOpts {
   confiancaFala?: number
 }
 
+/** Aviso de microfone hesitante só para entrada falada (régua única de pedagogia.ts). Não muda crédito. */
+function avisoDaFala(input: 'escrita' | 'fala', opts: FalaOpts): string | null {
+  return input === 'fala' ? avisoConfiancaFala(opts.confiancaFala) : null
+}
+
 /** `confiancaFala` só acompanha evidência de fala, saneada pela régua única de pedagogia.ts. */
 function confiancaDaFala(input: 'escrita' | 'fala', opts: FalaOpts): { confiancaFala?: number } {
   const c = input === 'fala' ? sanitizarConfiancaFala(opts.confiancaFala) : undefined
@@ -1176,6 +1186,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   if (s.phase !== 'dialogo') return null
   s.stats.freeText++
   s.feedbackLivre = null
+  s.avisoFala = null
   const confianca = confiancaDaFala(input, opts)
   const cs = visibleChoices(g)
   const emPortugues = fracaoNativa(g.city.lang, text) < 0.3 && parecePortuguesBr(text, g.city.lang)
@@ -1199,6 +1210,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
         detalhe: `Ponte em português: "${text}"`, ...confianca,
       }, { texto: text, entrada: input, cena: s.node ?? undefined })
       s.pontePt = true
+      s.avisoFala = avisoDaFala(input, opts)
       show(g, [ponteEmPortugues(g, text, cs)])
       logOnce(s, 'Usou português como ponte para ver a forma no idioma da cidade.')
       return null
@@ -1219,6 +1231,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
     s.stats.mistakes++
     if (ch?.contexto.evento === 'barco_pego') recordAssist(g, 'escolha-guiada', ch.id)
     s.feedbackLivre = feedback
+    s.avisoFala = avisoDaFala(input, opts)
     show(g, [g.city.barks[s.level].wie_bitte])
     return null
   }
@@ -1226,6 +1239,7 @@ export function sayFree(g: Game, text: string, input: 'escrita' | 'fala' = 'escr
   const recast = recastDaAceita(g, text, best)
   choose(g, best, text, input, opts)
   if (recast && s.phase === 'dialogo') s.feedbackLivre = recast
+  if (s.phase === 'dialogo') s.avisoFala = avisoDaFala(input, opts)
   return best
 }
 

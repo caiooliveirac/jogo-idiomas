@@ -2,7 +2,7 @@
 // (índice → lista filtrável → ficha → exemplo ou prática), tudo lido da conta no aparelho (ui/conta.ts).
 // Navegar e praticar não chamam modelo: a resposta é conferida pelo motor (core/conversa/fontes.ts).
 // As funções `render*` são puras (HTML em texto) e testadas sem navegador; `criarProgresso` liga os toques.
-import { avaliarPratica, evidenciaDeRevelar, situacoesPara, type ResultadoPratica, type Situacao } from '../core/conversa/fontes.ts'
+import { avaliarPratica, evidenciaDeRevelar, situacaoDeLacuna, situacoesPara, type ResultadoPratica, type Situacao } from '../core/conversa/fontes.ts'
 import {
   APOIO_PT, comoSabe, consultar, consultaVazia, dataCurta, explicarMarco, GRAU_ROTULO, haQuanto, linhasDeHabilidade, linhasDeObjetivos, linhasDeRevisao,
   linhasDoRepertorio, MARCO_ROTULO, outrosJeitos, percursoDoIdioma, POR_PAGINA, TIPO_ROTULO, type Consulta, type Linha, type LinhaObjetivo, type LinhaRevisao, type TipoLinha,
@@ -292,8 +292,9 @@ export function renderRetorno(d: DadosPratica): string {
   const texto = r.veredito === 'sozinho' ? `<b>Saiu de você, sem ajuda.</b> ${alvo(d.rotuloAlvo, d.lang)} conta como ${r.grau === 'reutilizacao' ? 'reutilização: você já tinha dito sozinho em outra situação' : 'recuperação por escrito'}.`
     : r.veredito === 'apoio' ? `<b>Certo, com apoio</b> (${esc(apoio)}). Fica como uso com apoio; para contar como recuperação, tente de novo mais tarde, sem a forma à vista.`
       : r.veredito === 'outra-expressao' ? `<b>Resolveu com outras palavras:</b> ${aceita}. A intenção conta; a evidência de ${alvo(d.rotuloAlvo, d.lang)} continua como estava.`
-        : `<b>Não reconheci como resposta para esta situação.</b> Tente de outro jeito ou revele a resposta (revelar registra ajuda).`
-  return `<div class="pg-retorno-caixa" data-veredito="${r.veredito}"><p>${texto}</p>
+        : d.sit.cloze ? `<b>Ainda não é a palavra da lacuna.</b> Tente de novo mais tarde ou revele a resposta (revelar registra ajuda).`
+          : `<b>Não reconheci como resposta para esta situação.</b> Tente de outro jeito ou revele a resposta (revelar registra ajuda).`
+  return `<div class="pg-retorno-caixa" data-veredito="${r.veredito}"><p>${texto}</p>${r.feedback ? `<p class="pg-feedback-lacuna">${esc(r.feedback)}</p>` : ''}
     <div class="pg-acoes">
       <button type="button" class="pg-botao alvo-toque" data-acao="continuar" data-k="continuar">Continuar praticando</button>
       <button type="button" class="pg-botao sec alvo-toque" data-ir="episodio" data-id="${esc(r.evidencias[0]?.tentativa ?? '')}" data-k="ver-historico">Ver no histórico</button>
@@ -305,10 +306,11 @@ export function renderRetorno(d: DadosPratica): string {
 export function renderPratica(d: DadosPratica): string {
   const s = d.sit
   return `<section class="pg-pratica">
-    <p class="pg-passo">Situação ${d.k + 1} de ${d.total} · ${s.tipo === 'cena' ? 'cena da cidade' : s.tipo === 'oportunidade' ? 'pergunta do morador' : 'de memória'}</p>
+    <p class="pg-passo">Situação ${d.k + 1} de ${d.total} · ${s.tipo === 'cena' ? 'cena da cidade' : s.tipo === 'oportunidade' ? 'pergunta do morador' : s.tipo === 'lacuna' ? 'frase com lacuna' : 'de memória'}</p>
     <p class="pg-pedido">${esc(s.pedido)}</p>
+    ${s.cloze ? `<blockquote class="pg-lacuna"><p>${alvo(s.cloze.frase, d.lang)}</p><small>${esc([s.aceitas[0]?.pt, s.cloze.traducao, s.cloze.pista].filter(Boolean).join(' · '))}</small></blockquote>` : ''}
     ${s.deixa ? `<blockquote class="pg-deixa">${d.temAudio ? '<button type="button" class="pg-mini alvo-toque" data-acao="ouvir" aria-label="Ouvir a fala">🔊 Ouvir</button>' : ''}<p>${d.nomeNpc ? `<b>${esc(d.nomeNpc)}</b> ` : ''}${alvo(s.deixa.orig, d.lang)}</p><small>${esc(s.deixa.pt)}</small></blockquote>` : ''}
-    <form class="pg-form" data-form="pratica"><label><span>Sua resposta, com as suas palavras</span>
+    <form class="pg-form" data-form="pratica"><label><span>${s.cloze ? 'A palavra que falta' : 'Sua resposta, com as suas palavras'}</span>
       <input name="r" type="text" value="${esc(d.texto)}" maxlength="300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="send" lang="${esc(d.lang)}"${rtlAttr(d.lang) || ' dir="auto"'} data-k="resposta"></label>
       <button type="submit" class="pg-botao alvo-toque" data-k="enviar">Enviar</button></form>
     <div class="pg-ajuda">${d.revelada
@@ -484,7 +486,11 @@ export function criarProgresso(d: DepsProgresso) {
   }
   function situacoes(id: string, evitar: readonly string[] = []): Situacao[] {
     const it = porId(id) ?? { id, formas: [rotulo(id)], pt: ind()[id]?.p ?? '', titulo: ind()[id]?.p ?? rotulo(id) }
-    return situacoesPara(it, { lang: lang(), city: d.city(), nivel: d.nivel(), fichas: d.fichas(), evitar, nomeIdioma: d.nomeIdioma() })
+    const sits = situacoesPara(it, { lang: lang(), city: d.city(), nivel: d.nivel(), fichas: d.fichas(), evitar, nomeIdioma: d.nomeIdioma() })
+    // Palavra vencida na revisão espaçada: primeiro a lacuna numa frase que ele já ouviu (cloze), depois o resto.
+    const palavra = id.startsWith('v:') ? d.vencidas().find(e => `v:${e.key}` === id && e.lang === lang()) : undefined
+    const lacuna = palavra ? situacaoDeLacuna(palavra, { cidade: d.city()?.id }) : null
+    return lacuna ? [lacuna, ...sits] : sits
   }
 
   function dadosFicha(tela: Extract<Tela, { t: 'ficha' }>, carregando: boolean) {
