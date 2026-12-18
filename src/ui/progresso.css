@@ -121,25 +121,30 @@
 }
 @media (prefers-reduced-motion: no-preference) { .pg-retorno-caixa { animation: pg-entra .18s ease-out; } }
 @keyframes pg-entra { from { transform: translateY(6px); opacity: 0; } }
-/* 🧭 Roteiro A1→B1 (trilha.ts · renderRoteiroHtml): a semana atual cabe na primeira tela; a lista é compacta. */
-.rt { display: grid; gap: 8px; margin-bottom: 14px; min-width: 0; }
-.rt h3 { margin-top: 2px; } .rt-topo .pg-nota { margin: 0; }
-.rt-atual { min-width: 0; padding: 8px 12px 10px; border: 2px solid var(--tinta); border-radius: var(--raio-m); background: var(--branco); box-shadow: 0 2px 0 rgba(43,36,32,.55); }
-.rt-atual h4 { margin: 2px 0 2px; font-size: 17px; overflow-wrap: anywhere; } .rt-atual > p { overflow-wrap: anywhere; }
-.rt-atual .pg-barra { display: block; margin: 6px 0 2px; }
-.rt-rotulo { margin: 0 !important; font-size: var(--fs-mini); color: var(--tinta-2); }
+/* 🧭 Roteiro A1→B1 (trilha.ts · renderRoteiroHtml): cabeçalho, semana atual e o arco atual cabem na primeira tela;
+   outros arcos e as lições do currículo ficam recolhidos numa linha de 44 px cada. */
+.rt { display: grid; gap: 6px; margin-bottom: 8px; min-width: 0; }
+.rt h3 { margin: 0; } .rt-topo .pg-nota { margin: 0; }
+.rt-atual { min-width: 0; padding: 6px 12px 8px; border: 2px solid var(--tinta); border-radius: var(--raio-m); background: var(--branco); box-shadow: 0 2px 0 rgba(43,36,32,.55); }
+.rt-atual h4 { margin: 0 0 2px; font-size: 17px; overflow-wrap: anywhere; } .rt-atual > p { margin: 2px 0; overflow-wrap: anywhere; }
+.rt-atual .pg-barra { display: block; margin: 4px 0 2px; }
+.rt-rotulo { margin: 0 !important; font-size: var(--fs-mini); color: var(--tinta-2); overflow-wrap: anywhere; }
 .rt-sinais { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 2px 0 !important; font-size: var(--fs-mini); color: var(--tinta-2); }
-.rt-sugestao { margin: 6px 0 4px; padding: 4px 10px; border-left: 4px solid var(--acento); border-radius: var(--raio-p); background: rgba(233,220,195,.35); }
-.rt-sugestao p { margin: 2px 0; overflow-wrap: anywhere; }
-.rt-ondes { margin-top: 6px; }
+.rt-sugestao { margin: 4px 0 2px; padding: 2px 10px; border-left: 4px solid var(--acento); border-radius: var(--raio-p); background: rgba(233,220,195,.35); }
+.rt-sugestao p { margin: 2px 0; overflow-wrap: anywhere; } .rt-sugestao small { color: var(--tinta-2); }
+.rt-ondes { margin-top: 4px; gap: 4px; }
 .rt-onde { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; width: 100%; min-height: 44px; text-align: left; }
 .rt-onde small { font-weight: 400; overflow-wrap: anywhere; }
 .rt-onde-longe { padding: 2px 0; font-size: var(--fs-pequena); overflow-wrap: anywhere; }
-.rt-semanas-t { margin-top: 6px !important; }
-.rt-arcos { gap: 10px; }
+.rt-arcos { gap: 6px; min-width: 0; }
+.rt-arco { min-width: 0; } .rt-arco > details > summary { padding: 0 10px; border: 1.5px solid var(--borda); border-radius: var(--raio-m); background: rgba(255,255,255,.6); }
 .rt-arco-t { margin: 0 0 4px !important; font-size: var(--fs-pequena); overflow-wrap: anywhere; } .rt-arco-t small { color: var(--tinta-2); }
+.rt-semanas { gap: 4px; min-width: 0; }
 .rt-semana { min-width: 0; padding: 0 10px; border: 1.5px solid var(--borda); border-radius: var(--raio-m); background: rgba(255,255,255,.75); }
 .rt-semana.atual { border-color: var(--tinta); } .rt-semana.planejada { border-style: dashed; background: rgba(255,255,255,.4); }
 .rt-semana summary { gap: 6px; } .rt-semana p { overflow-wrap: anywhere; }
 .rt-n { font: 700 12px/1 var(--letra-texto); color: var(--tinta-2); } .rt-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.pg-percurso-t { margin-top: 18px !important; }
+.pg-percurso-licoes { min-width: 0; margin-top: 4px; } .pg-percurso-licoes > summary { padding: 0 10px; border: 1.5px solid var(--borda); border-radius: var(--raio-m); background: rgba(255,255,255,.6); overflow-wrap: anywhere; }
+.pg-percurso-licoes > summary small { color: var(--tinta-2); }
+.rt-arco > details > summary, .pg-percurso-licoes > summary { flex-wrap: wrap; row-gap: 0; padding-top: 4px; padding-bottom: 4px; }
+.rt-arco > details > summary > *, .pg-percurso-licoes > summary > * { min-width: 0; overflow-wrap: anywhere; }

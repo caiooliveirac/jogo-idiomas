@@ -191,7 +191,16 @@
        "skill": "escuta",
        "modalidade": "escuta-identificar",
        "audio": "yilmaz-7qsvv6.mp3",
-       "contaComo": "exposicao"
+       "contaComo": "demonstrado",
+       "resposta": {
+        "pergunta": "Ouça a Frau Yilmaz: o que há de especial hoje na banca?",
+        "opcoes": [
+         "Erdbeeren",
+         "Äpfel",
+         "Kartoffeln"
+        ],
+        "certa": "Erdbeeren"
+       }
       },
       {
        "skill": "fala",
@@ -282,7 +291,16 @@
        "skill": "escuta",
        "modalidade": "escuta-identificar",
        "audio": "passant-1c78hmr.mp3",
-       "contaComo": "exposicao"
+       "contaComo": "demonstrado",
+       "resposta": {
+        "pergunta": "Ouça o passante: onde fica o hospital?",
+        "opcoes": [
+         "hinter dem Bahnhof",
+         "vor dem Rathaus",
+         "neben dem Markt"
+        ],
+        "certa": "hinter dem Bahnhof"
+       }
       },
       {
        "skill": "leitura",
@@ -469,7 +487,16 @@
        "skill": "escuta",
        "modalidade": "escuta-identificar",
        "audio": "passant-19j0422.mp3",
-       "contaComo": "exposicao"
+       "contaComo": "demonstrado",
+       "resposta": {
+        "pergunta": "Ouça o passante: o que mudou desde ontem?",
+        "opcoes": [
+         "Der Fluss hat mehr Wasser.",
+         "Der Markt ist geschlossen.",
+         "Die Straßenbahn fährt nicht."
+        ],
+        "certa": "Der Fluss hat mehr Wasser."
+       }
       },
       {
        "skill": "fala",
@@ -722,7 +749,16 @@
        "skill": "escuta",
        "modalidade": "escuta-identificar",
        "audio": "yilmaz-za7y3t.mp3",
-       "contaComo": "exposicao"
+       "contaComo": "demonstrado",
+       "resposta": {
+        "pergunta": "Ouça a Frau Yilmaz: quando ela espera ver você de novo?",
+        "opcoes": [
+         "am Samstag",
+         "morgen",
+         "nächste Woche"
+        ],
+        "certa": "am Samstag"
+       }
       },
       {
        "skill": "escrita",

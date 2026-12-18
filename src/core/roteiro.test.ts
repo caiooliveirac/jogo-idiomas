@@ -12,6 +12,7 @@ import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import { choose, newGame, openDialogNode, sayFree, visibleChoices, type Game } from './game.ts'
 import { emptyLangProfile, type ProfileByLang } from './pedagogia.ts'
+import { xpToNext } from './rpg.ts'
 import { avaliarRoteiro, nivelPorEvidencia, recomendarSuporte, validarRoteiro, type ContextoRoteiro, type Roteiro } from './roteiro.ts'
 import { capituloAtual, resolveNpcNode } from './storylets.ts'
 import { LEVELS, type CityContent, type Level } from './types.ts'
@@ -29,6 +30,14 @@ function mundoCom(mut: (d: CityContent['dialog']) => void): ContextoRoteiro {
   const fr = world.cities.freiburg
   return { ...ctx, world: { ...world, cities: { ...world.cities, freiburg: { ...fr, content: { ...fr.content, dialog } } } } }
 }
+/** Mundo com Freiburg alterado também fora do diálogo (moradores e capítulos). */
+function cidadeCom(mut: (c: CityContent) => void): ContextoRoteiro {
+  const fr = world.cities.freiburg
+  const content = { ...fr.content, npcs: JSON.parse(JSON.stringify(fr.content.npcs)) as CityContent['npcs'], dialog: JSON.parse(JSON.stringify(fr.content.dialog)) as CityContent['dialog'] }
+  mut(content)
+  return { ...ctx, world: { ...world, cities: { ...world.cities, freiburg: { ...fr, content } } } }
+}
+const lacunaDa = (d: CityContent['dialog'], n: Level) => d[n].opa_probe.choices.find(c => c.setIfDemonstrated?.includes('wb:fr:zurueck'))!
 
 describe('roteiro A1→B1: esquema', () => {
   it('o roteiro real passa no validador contra mundo, currículo, quests, itens e mp3', () => {
@@ -91,6 +100,67 @@ describe('roteiro A1→B1: violações bloqueadas', () => {
     expect(codigos(clone(), semIf)).toContain('recompensa-sem-evidencia')
     const r = clone(); (semana1(r).marca as { evidencia: string }).evidencia = 'exposicao'
     expect(codigos(r)).toContain('recompensa-sem-evidencia')
+  })
+  it('carimbo, item ou XP por consequences numa escolha sem prova (cópia em memória) são recusados', () => {
+    for (const n of LEVELS) {
+      const tudo = mundoCom(d => { lacunaDa(d, n).consequences = { setFlags: ['wb:fr:stempel'], reward: { item: 'wanderbuch-stempel-opa', xp: 20 } } })
+      expect(codigos(clone(), tudo), n).toContain('recompensa-sem-evidencia')
+      const soFlag = mundoCom(d => { lacunaDa(d, n).consequences = { setFlags: ['wb:fr:stempel'] } })
+      expect(codigos(clone(), soFlag), n).toContain('recompensa-sem-evidencia')
+      const soItem = mundoCom(d => { lacunaDa(d, n).consequences = { reward: { item: 'wanderbuch-stempel-opa' } } })
+      expect(codigos(clone(), soItem), n).toContain('recompensa-sem-evidencia')
+      const soXp = mundoCom(d => { d[n].hug_leihwort.choices.find(c => c.ok)!.reward = { xp: 6 } })
+      expect(codigos(clone(), soXp), n).toContain('recompensa-sem-evidencia')
+      const flagComum = mundoCom(d => { (lacunaDa(d, n).set ??= []).push('wb:fr:stempel') })
+      expect(codigos(clone(), flagComum), n).toContain('recompensa-sem-evidencia')
+    }
+  })
+  it('virada por consequences, por set comum ou por done de capítulo não conta como produção', () => {
+    const porCons = mundoCom(d => { d.A1.opa_probe.choices.find(c => c.ok && !c.setIfDemonstrated)!.consequences = { setFlags: ['wb:fr:zurueck'] } })
+    expect(codigos(clone(), porCons)).toContain('ajuda-como-dominio')
+    // (Na lacuna, `set` + `setIfDemonstrated` com a mesma flag é o padrão certo: o motor só a grava se houver prova.)
+    const porSet = mundoCom(d => { d.A2.opa_probe.choices.find(c => !c.setIfDemonstrated && !!c.effect)!.set = ['wb:fr:zurueck'] })
+    expect(codigos(clone(), porSet)).toContain('ajuda-como-dominio')
+    const porDone = cidadeCom(c => { c.npcs.find(x => x.id === 'hug')!.capitulos!.find(k => k.node === 'hug_leihwort')!.done = 'wb:fr:zurueck' })
+    expect(codigos(clone(), porDone)).toContain('ajuda-como-dominio')
+  })
+  it('capítulo que fecha com a flag do carimbo entrega a marca sem prova', () => {
+    const porDone = cidadeCom(c => { c.npcs.find(x => x.id === 'seidel')!.capitulos!.find(k => k.node === 'seidel_leihwort')!.done = 'wb:fr:stempel' })
+    expect(codigos(clone(), porDone)).toContain('recompensa-sem-evidencia')
+  })
+  it('nó da semana sem rewardOnly (clique guiado rende os +3 XP do motor) é recusado em qualquer nível', () => {
+    for (const n of LEVELS) for (const node of ['opa_wanderbuch', 'hug_leihwort', 'opa_probe', 'opa_wort']) {
+      const semRo = mundoCom(d => { delete d[n][node].rewardOnly })
+      expect(codigos(clone(), semRo), `${n}/${node}`).toContain('recompensa-sem-evidencia')
+    }
+    for (const n of LEVELS) for (const node of ['opa_wanderbuch', 'hug_leihwort', 'sommer_leihwort', 'seidel_leihwort', 'opa_probe', 'opa_stempel', 'opa_wort']) expect(freiburg.dialog[n][node].rewardOnly, `${n}/${node}`).toBe(true)
+  })
+  it('escuta-identificar precisa de pergunta respondida depois do áudio, e conta como demonstrado', () => {
+    const escutas = ROTEIRO_DE.arcos.flatMap(a => a.semanas).flatMap(s => s.modalidades.filter(m => m.modalidade === 'escuta-identificar').map(m => ({ s: s.id, m })))
+    expect(escutas.map(e => e.s)).toEqual(['s02', 's03', 's05', 's08'])
+    const r = clone(); delete r.arcos[0].semanas[1].modalidades[0].resposta
+    expect(codigos(r)).toContain('escuta-sem-resposta')
+    const r2 = clone(); r2.arcos[0].semanas[1].modalidades[0].contaComo = 'exposicao'
+    expect(codigos(r2)).toContain('escuta-sem-resposta')
+    const r3 = clone(); r3.arcos[0].semanas[1].modalidades[0].resposta!.certa = 'Bananen'
+    expect(codigos(r3)).toContain('escuta-sem-resposta')
+    const r4 = clone(); r4.arcos[0].semanas[1].modalidades[0].resposta!.opcoes = ['Erdbeeren', 'Äpfel']
+    expect(codigos(r4)).toContain('escuta-sem-resposta')
+  })
+  it('a resposta certa de cada escuta está no áudio, e as erradas não', async () => {
+    const { readFileSync } = await import('node:fs')
+    const clips = (JSON.parse(readFileSync(join(process.cwd(), 'public/voz/manifest/freiburg.json'), 'utf8')) as { clips: { file: string; de: string }[] }).clips
+    // Palavras de 4+ letras (sem artigos): a certa inteira está na fala; cada errada tem ao menos uma que não está.
+    const nomes = (t: string) => t.toLowerCase().split(/[^a-zäöüß]+/).filter(w => w.length >= 4 && !['der', 'die', 'das', 'dem', 'den'].includes(w))
+    for (const s of ROTEIRO_DE.arcos.flatMap(a => a.semanas)) for (const m of s.modalidades.filter(x => x.modalidade === 'escuta-identificar')) {
+      const fala = clips.find(c => c.file === m.audio)?.de
+      expect(fala, m.audio).toBeTruthy()
+      const ditas = new Set(nomes(fala!))
+      const r = m.resposta!
+      expect(nomes(r.certa).length).toBeGreaterThan(0)
+      expect(nomes(r.certa).every(w => ditas.has(w)), `${s.id}: ${r.certa} em "${fala}"`).toBe(true)
+      for (const o of r.opcoes.filter(o => o !== r.certa)) expect(nomes(o).every(w => ditas.has(w)), `${s.id}: ${o}`).toBe(false)
+    }
   })
   it('referências e repetição: morador inexistente, currículo inventado, palavra que "volta" sem ter vindo', () => {
     const r = clone()
@@ -214,6 +284,33 @@ describe('arco 1 "Palavras emprestadas" de ponta a ponta', () => {
       expect(avaliarRoteiro(ROTEIRO_DE, { flags: g.state.flags, items: g.state.hero.items, agora: SEG }).semanas[0]).toMatchObject({ estado: 'feita', marca: true, virada: 'demonstrada' })
     })
   }
+  it('XP: o caminho guiado (clicar a lacuna e sair) rende 0; o autônomo rende só os 20 do carimbo', () => {
+    const xpTotal = (g: Game) => { let t = g.state.hero.xp; for (let l = 1; l < g.state.hero.level; l++) t += xpToNext(l); return t }
+    const linhas: string[] = []
+    for (const level of LEVELS) {
+      // Guiado: as três frases emprestadas são escolhidas (valem a etapa, não XP) e a lacuna é clicada.
+      const g = jogo(level, MVP)
+      const x0 = xpTotal(g)
+      abrir(g, 'opa'); escolher(g, c => c.ok && !c.info && !!c.set?.includes('wb:fr:offen'))
+      for (const [id, flag] of [['hug', 'wb:fr:hug'], ['sommer', 'wb:fr:sommer'], ['seidel', 'wb:fr:seidel']] as const) { abrir(g, id); escolher(g, c => c.ok && !!c.set?.includes(flag)) }
+      abrir(g, 'opa'); escolher(g, c => !!c.setIfDemonstrated?.includes('wb:fr:zurueck')); escolher(g, c => !!c.effect)
+      const guiado = xpTotal(g) - x0
+      expect(g.state.flags).not.toContain('wb:fr:stempel')
+      expect(guiado, `${level} guiado`).toBe(0)
+      // Autônomo: a mesma pergunta digitada sem glosa abre o carimbo (+20) e o item.
+      const x1 = xpTotal(g)
+      g.state.clockBase += DAY_MS
+      expect(abrir(g, 'opa')).toBe('opa_probe')
+      const lacuna = visibleChoices(g).find(c => c.setIfDemonstrated?.includes('wb:fr:zurueck'))!
+      expect(sayFree(g, lacuna.producoes![0])).not.toBeNull()
+      escolher(g, c => !!c.reward?.item)
+      const autonomo = xpTotal(g) - x1
+      expect(autonomo, `${level} autônomo`).toBe(20)
+      expect(g.state.hero.items['wanderbuch-stempel-opa']).toBe(1)
+      linhas.push(JSON.stringify({ nivel: level, xpGuiado: guiado, xpAutonomo: autonomo }))
+    }
+    if (process.env.XP_LOG) console.log(linhas.join('\n'))
+  })
   it('clicar na lacuna não dá carimbo nem item; a virada fica aberta para tentar de novo', () => {
     for (const level of LEVELS) {
       const g = jogo(level, [...MVP, 'wb:fr:offen', 'wb:fr:hug', 'wb:fr:sommer', 'wb:fr:seidel'])

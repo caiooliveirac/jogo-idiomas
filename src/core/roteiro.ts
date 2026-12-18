@@ -21,7 +21,12 @@ export interface ModalidadeSemana {
   audio?: string
   /** `demonstrado` só para produção própria; escolher botão é `exposicao`. */
   contaComo: 'demonstrado' | 'exposicao'
+  /** Escuta-identificar: o que o jogador responde depois de ouvir, sem a transcrição na tela. Sem isso é só exposição. */
+  resposta?: RespostaEscuta
 }
+
+/** Resposta observável de uma escuta: pergunta curta, opções (só depois do áudio, sem o texto dele) e a certa. */
+export interface RespostaEscuta { pergunta: string; opcoes: string[]; certa: string }
 
 export interface RitualRoteiro { id: string; titulo: string; npc: string; node?: string; minutos: number; descricao: string }
 /** Reencontro espaçado: a palavra `rev:` volta pela boca de outro morador, com outra intenção. */
@@ -79,7 +84,7 @@ export interface Roteiro {
 
 export type CodigoRoteiro =
   | 'esquema' | 'referencia' | 'trava-cefr' | 'escuta-sem-mp3' | 'digitar-nao-e-fala'
-  | 'ajuda-como-dominio' | 'recompensa-sem-evidencia' | 'repeticao' | 'modalidade-unica'
+  | 'ajuda-como-dominio' | 'recompensa-sem-evidencia' | 'repeticao' | 'modalidade-unica' | 'escuta-sem-resposta'
 export interface ErroRoteiro { code: CodigoRoteiro; scope: string; message: string }
 
 export interface ContextoRoteiro {
@@ -162,6 +167,12 @@ export function validarRoteiro(r: Roteiro, ctx: ContextoRoteiro): ErroRoteiro[] 
         if (s.estado === 'jogavel' && !m.desafio) err('esquema', sc, `semana jogável: ${m.skill} sem desafio`)
         const escuta = m.skill === 'escuta' || m.modalidade === 'escuta-identificar' || ch?.modalidade === 'escuta-identificar'
         if (escuta && (!m.audio || !audios.has(m.audio))) err('escuta-sem-mp3', sc, `escuta sem mp3 real (${m.audio ?? 'nenhum'})`)
+        if (m.modalidade === 'escuta-identificar') {
+          const p = m.resposta
+          const ok = !!p?.pergunta?.trim() && (p.opcoes?.length ?? 0) >= 3 && new Set(p.opcoes).size === p.opcoes.length && p.opcoes.includes(p.certa)
+          if (!ok) err('escuta-sem-resposta', sc, `${m.audio ?? 'escuta'}: escuta-identificar sem resposta observável (pergunta, 3+ opções distintas, a certa entre elas); só ouvir é exposição`)
+          if (m.contaComo !== 'demonstrado') err('escuta-sem-resposta', sc, `${m.audio ?? 'escuta'}: escuta-identificar com resposta conta como demonstrado (sem ajuda, na 1ª); se é só ouvir, não chame de escuta-identificar`)
+        }
         if (m.skill === 'fala' && m.modalidade !== 'fala-livre') err('digitar-nao-e-fala', sc, `fala por ${m.modalidade}: digitar ou escolher não é falar`)
         if (ch && ch.modalidade === 'escrita-curta' && (ch.skill === 'fala' || ch.skillsSecundarias?.includes('fala'))) err('digitar-nao-e-fala', sc, `${ch.id}: escrita-curta não conta fala`)
         if (ch && ch.modalidade !== m.modalidade) err('esquema', sc, `${m.desafio}: modalidade declarada ${m.modalidade} ≠ ${ch.modalidade}`)
@@ -198,37 +209,107 @@ function validarJogavel(
   else err('esquema', sc, 'semana jogável sem ritual com nó')
   for (const re of s.reencontros) if (re.node) noEmTodos(re.node, `reencontro ${re.flag}`)
   const todas = escolhasDa(city)
-  const flagsDeEvidencia = new Set(todas.flatMap(x => x.c.setIfDemonstrated ?? []))
+  // Flag "pura" de evidência: só nasce por setIfDemonstrated. Se outra fonte (set comum, consequences, done de
+  // capítulo/placa) também a dá, ela não prova nada e não serve de porta para recompensa.
+  const outras = fontesForaDoDialogo(city)
+  const daPorSet = (c: Choice, f: string) => !!c.set?.includes(f)
+  const daPorCons = (c: Choice, f: string) => !!c.consequences?.setFlags?.includes(f)
+  const puras = new Set(todas.flatMap(x => x.c.setIfDemonstrated ?? []).filter(f =>
+    !outras.has(f) && todas.every(x => !daPorCons(x.c, f) && (!daPorSet(x.c, f) || !!x.c.setIfDemonstrated?.includes(f)))))
+  const porta = (c: Choice) => positivas(c.if).some(f => puras.has(f))
   // Virada: sem glosa nos três níveis; a flag dela só nasce de produção demonstrada.
   const v = s.virada
   if (!v) err('esquema', sc, 'semana jogável sem virada')
   else {
     noEmTodos(v.node, 'virada')
     for (const n of NIVEIS) if (city.dialog[n]?.[v.node] && !city.dialog[n][v.node].semGlosa) err('ajuda-como-dominio', sc, `virada ${v.node} com glosa em ${n}`)
-    for (const x of todas) if (x.c.set?.includes(v.flag) && !x.c.setIfDemonstrated?.includes(v.flag)) err('ajuda-como-dominio', sc, `${x.nivel}/${x.node}: "${x.c.de}" dá ${v.flag} sem produção própria`)
-    if (!flagsDeEvidencia.has(v.flag)) err('ajuda-como-dominio', sc, `nenhuma escolha dá ${v.flag} por evidência`)
+    for (const x of todas) {
+      if (daPorSet(x.c, v.flag) && !x.c.setIfDemonstrated?.includes(v.flag)) err('ajuda-como-dominio', sc, `${x.nivel}/${x.node}: "${x.c.de}" dá ${v.flag} sem produção própria`)
+      if (daPorCons(x.c, v.flag)) err('ajuda-como-dominio', sc, `${x.nivel}/${x.node}: "${x.c.de}" dá ${v.flag} por consequences (setIfDemonstrated não vale ali)`)
+    }
+    for (const onde of outras.get(v.flag) ?? []) err('ajuda-como-dominio', sc, `${onde} dá ${v.flag} ao fechar a cena, sem produção`)
+    if (!todas.some(x => x.c.setIfDemonstrated?.includes(v.flag))) err('ajuda-como-dominio', sc, `nenhuma escolha dá ${v.flag} por evidência`)
     const ch = v.desafio ? desafios.get(v.desafio) : undefined
     if (v.desafio && !ch) err('referencia', sc, `desafio da virada ${v.desafio} não existe`)
     if (ch && (ch.assistPermitida as Assist[]).includes('glosa')) err('ajuda-como-dominio', sc, `${ch.id}: virada não admite glosa`)
     if (ch && !ch.evidencia.exigeProducao) err('ajuda-como-dominio', sc, `${ch.id}: virada precisa exigir produção`)
   }
-  // Marca: toda escolha que dá a flag ou o item precisa de evidência (flag de setIfDemonstrated no `if`).
+  // Marca: toda via que dá a flag ou o item (set, consequences, reward, collect, done) precisa de evidência.
   const m = s.marca
-  if (!m) { err('esquema', sc, 'semana jogável sem marca no Wanderbuch'); return }
-  if (m.evidencia !== 'demonstrado') err('recompensa-sem-evidencia', sc, 'marca só por evidência demonstrada')
-  if (m.item && itens && !itens.has(m.item)) err('referencia', sc, `item ${m.item} não existe no catálogo`)
-  const dao = todas.filter(x => x.c.set?.includes(m.flag) || (m.item && x.c.reward?.item === m.item))
-  if (!dao.length) err('referencia', sc, `nenhuma cena entrega a marca ${m.flag}`)
-  for (const x of dao) {
-    const porEvidencia = positivas(x.c.if).some(f => flagsDeEvidencia.has(f)) || x.c.setIfDemonstrated?.includes(m.flag)
-    if (!porEvidencia) err('recompensa-sem-evidencia', sc, `${x.nivel}/${x.node}: "${x.c.de}" entrega a marca sem evidência`)
+  if (!m) err('esquema', sc, 'semana jogável sem marca no Wanderbuch')
+  else {
+    if (m.evidencia !== 'demonstrado') err('recompensa-sem-evidencia', sc, 'marca só por evidência demonstrada')
+    if (m.item && itens && !itens.has(m.item)) err('referencia', sc, `item ${m.item} não existe no catálogo`)
+    const daItem = (c: Choice) => !!m.item && [c.reward, c.consequences?.reward].some(r => r?.item === m.item || r?.collect === m.item)
+    let vias = 0
+    for (const x of todas) {
+      const semPorta = !porta(x.c)
+      const ruim = (daPorSet(x.c, m.flag) && semPorta && !(x.c.setIfDemonstrated?.includes(m.flag) && puras.has(m.flag)))
+        || ((daPorCons(x.c, m.flag) || daItem(x.c)) && semPorta)
+      if (daPorSet(x.c, m.flag) || daPorCons(x.c, m.flag) || daItem(x.c)) vias++
+      if (ruim) err('recompensa-sem-evidencia', sc, `${x.nivel}/${x.node}: "${x.c.de}" entrega a marca sem evidência`)
+    }
+    for (const onde of outras.get(m.flag) ?? []) { vias++; err('recompensa-sem-evidencia', sc, `${onde} entrega a marca ${m.flag} sem evidência`) }
+    if (!vias) err('referencia', sc, `nenhuma cena entrega a marca ${m.flag}`)
   }
+  // XP e prêmio: clique guiado não rende nada. Os nós da semana são rewardOnly (sem os +3 XP por escolha limpa)
+  // e qualquer recompensa explícita neles exige a porta de evidência.
+  for (const node of nosDaSemana(s, city, todas)) for (const n of NIVEIS) {
+    const def = city.dialog[n]?.[node]
+    if (!def) continue
+    if (!def.rewardOnly) err('recompensa-sem-evidencia', sc, `${n}/${node}: sem rewardOnly, cada clique guiado rende XP sem demonstração`)
+    for (const c of def.choices ?? []) {
+      const premio = [c.reward, c.consequences?.reward].some(r => r && (r.xp || (r.money ?? 0) > 0 || r.item || r.collect))
+      if (premio && !porta(c)) err('recompensa-sem-evidencia', sc, `${n}/${node}: "${c.de}" dá prêmio sem evidência`)
+    }
+  }
+}
+
+/** Flags dadas fora das escolhas (done de morador/capítulo/placa, setFlags de storylet etc.): nunca por evidência. */
+function fontesForaDoDialogo(city: CityContent): Map<string, string[]> {
+  const out = new Map<string, string[]>()
+  const add = (f: unknown, onde: string) => { if (typeof f === 'string') out.set(f, [...out.get(f) ?? [], onde]) }
+  const vistos = new Set<object>()
+  const andar = (o: unknown, onde: string): void => {
+    if (!o || typeof o !== 'object' || vistos.has(o)) return
+    vistos.add(o)
+    if (Array.isArray(o)) { o.forEach((x, i) => andar(x, `${onde}[${i}]`)); return }
+    for (const [k, val] of Object.entries(o)) {
+      if (onde === 'cidade' && k === 'dialog') continue
+      if (k === 'done' || k === 'doneFlag') add(val, `${onde}.${k}`)
+      else if (k === 'setFlags' && Array.isArray(val)) for (const f of val) add(f, `${onde}.setFlags`)
+      else andar(val, `${onde}.${k}`)
+    }
+  }
+  andar(city, 'cidade')
+  return out
+}
+
+/** Nós da semana jogável: os que dão etapa, tentativa, virada ou marca, o ritual, a virada, os reencontros e o que vem por `next`. */
+function nosDaSemana(s: SemanaRoteiro, city: CityContent, todas: { node: string; c: Choice }[]): Set<string> {
+  const flags = new Set([...s.etapas ?? [], s.virada?.flag, s.virada?.tentativa, s.marca?.flag].filter(Boolean) as string[])
+  const nos = new Set<string>([s.ritual?.node, s.virada?.node, ...s.reencontros.map(r => r.node)].filter(Boolean) as string[])
+  for (const x of todas) {
+    const dadas = [...x.c.set ?? [], ...x.c.consequences?.setFlags ?? []]
+    const item = s.marca?.item && [x.c.reward, x.c.consequences?.reward].some(r => r?.item === s.marca?.item || r?.collect === s.marca?.item)
+    if (item || dadas.some(f => flags.has(f))) nos.add(x.node)
+  }
+  for (const n of city.npcs) for (const cap of n.capitulos ?? []) if (flags.has(cap.done)) nos.add(cap.node)
+  const fila = [...nos]
+  while (fila.length) {
+    const atual = fila.pop()!
+    for (const nivel of NIVEIS) for (const c of city.dialog[nivel]?.[atual]?.choices ?? []) if (c.next && !nos.has(c.next)) { nos.add(c.next); fila.push(c.next) }
+  }
+  return nos
 }
 
 // ── Progresso: lê flags, itens, perfil e vocabulário. Nunca tranca. ────────────────────────────────
 
 export interface EstadoJogador {
+  /** Flags da cidade em que o jogador está (ou da tela inicial). */
   flags: readonly string[]
+  /** Flags por cidade: o progresso fica salvo por cidade; a semana lê as da cidade dela (Freiburg vista de Strasbourg). */
+  flagsPorCidade?: Readonly<Record<string, readonly string[]>>
   items?: Record<string, number>
   profile?: ProfileByLang
   vocab?: VocabStore
@@ -262,9 +343,34 @@ export interface AvaliacaoRoteiro {
   bloqueado: false
 }
 
+/** Cidades por onde o roteiro passa, na ordem das semanas. */
+export const cidadesDoRoteiro = (r: Roteiro): string[] => [...new Set(r.arcos.flatMap(a => a.semanas.map(s => s.cidade)))]
+
+/**
+ * Roteiro do Percurso nesta cidade: o que passa por ela (o do alemão segue vivo em Strasbourg, fronteira do Reno);
+ * senão, o do idioma da cidade. Entre vários que passam por ela, o do idioma da cidade vem primeiro.
+ */
+export function roteiroDaCidade(roteiros: Readonly<Record<string, Roteiro | undefined>>, cidade: string, lang: string): Roteiro | undefined {
+  const passa = (r?: Roteiro) => !!r && cidadesDoRoteiro(r).includes(cidade)
+  return passa(roteiros[lang]) ? roteiros[lang] : Object.values(roteiros).find(passa) ?? roteiros[lang]
+}
+
+/** Flags de cada cidade do roteiro: a atual vem do estado vivo; as outras, do progresso salvo. */
+export function flagsPorCidadeDoRoteiro(
+  r: Roteiro, cidadeAtual: string, flagsAtuais: readonly string[], progresso?: Readonly<Record<string, { flags?: readonly string[] } | undefined>>,
+): Record<string, readonly string[]> {
+  return Object.fromEntries(cidadesDoRoteiro(r).map(c => [c, c === cidadeAtual ? flagsAtuais : progresso?.[c]?.flags ?? []]))
+}
+
 export function avaliarRoteiro(r: Roteiro, e: EstadoJogador): AvaliacaoRoteiro {
-  const f = new Set(e.flags)
+  const porCidade = new Map<string, Set<string>>()
+  const flagsDe = (cidade: string) => {
+    let f = porCidade.get(cidade)
+    if (!f) porCidade.set(cidade, f = new Set(e.flagsPorCidade?.[cidade] ?? e.flags))
+    return f
+  }
   const semanas: AvaliacaoSemana[] = r.arcos.flatMap(a => a.semanas.map(s => {
+    const f = flagsDe(s.cidade)
     const total = s.etapas?.length ?? 0
     const feitas = (s.etapas ?? []).filter(x => f.has(x)).length
     const marca = !!s.marca && (f.has(s.marca.flag) || (!!s.marca.item && (e.items?.[s.marca.item] ?? 0) > 0))

@@ -56,6 +56,7 @@ import './ui/conversa-livre.css'
 import { FICHAS, PERCURSOS } from './content/conversa/index.ts'
 import { CURRICULOS, curriculoDe } from './content/curriculo/index.ts'
 import { ROTEIROS } from './content/roteiro.ts'
+import { flagsPorCidadeDoRoteiro, roteiroDaCidade } from './core/roteiro.ts'
 import { renderTrilhaHtml } from './ui/trilha.ts'
 import { langDe } from './core/conversa/livro.ts'
 import { niveisPorItem } from './core/conversa/motor.ts'
@@ -1231,13 +1232,17 @@ const progresso = conta ? criarProgresso({
   tocar: l => { playLine(l) },
   irAteMorador: npcId => { if (!ref.current || !city.npcs.some(n => n.id === npcId)) return false; focusStreetNpc(ref.current, npcId); return true },
   roteiro: () => {
-    const roteiro = ROTEIROS[city.lang]
+    // O roteiro que passa por esta cidade (o do alemão continua em Strasbourg), senão o do idioma dela.
+    const roteiro = roteiroDaCidade(ROTEIROS, cityId, city.lang)
     if (!roteiro) return undefined
     // Em jogo: o estado vivo. Na tela inicial: o que está salvo (o Caderno abre antes do herói andar).
+    // Cada semana lê as flags da cidade dela: as de Freiburg ficam no progresso salvo quando você está em Strasbourg.
     const st = ref.current?.state
+    const flags = st ? st.flags : saved.progresso?.[cityId]?.flags ?? []
+    const flagsPorCidade = flagsPorCidadeDoRoteiro(roteiro, cityId, flags, saved.progresso)
     const estado = st
-      ? { flags: st.flags, items: st.hero.items, profile: st.profile, vocab: st.vocab, nivel: st.level, agora: Date.now() }
-      : { flags: saved.progresso?.[cityId]?.flags ?? [], items: saved.hero?.items, profile: saved.profile, vocab: saved.vocab, nivel: saved.level, agora: Date.now() }
+      ? { flags, flagsPorCidade, items: st.hero.items, profile: st.profile, vocab: st.vocab, nivel: st.level, agora: Date.now() }
+      : { flags, flagsPorCidade, items: saved.hero?.items, profile: saved.profile, vocab: saved.vocab, nivel: saved.level, agora: Date.now() }
     return {
       roteiro,
       estado,

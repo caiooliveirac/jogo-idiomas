@@ -385,6 +385,13 @@ export function renderPercurso(p: ReturnType<typeof percursoDoIdioma>, city: Cit
     }).join('')}</ol>`
 }
 
+/** Lições do currículo abaixo do roteiro: uma linha recolhida com o placar; o conteúdo é o mesmo `renderPercurso`. */
+export function renderLicoesRecolhidas(p: ReturnType<typeof percursoDoIdioma> | undefined, licoes: string): string {
+  const medidas = p ? p.licoes.filter(l => l.medidos > 0).length : 0
+  const prox = p?.licoes.find(l => l.proxima && l.medidos > 0)
+  return `<details class="pg-percurso-licoes"><summary class="alvo-toque" data-k="licoes"><b>Lições do currículo (livres)</b> <small>${p ? `${p.firmes}/${medidas} firmes${prox ? ` · próxima: ${esc(prox.secao)}` : ''}` : 'sem currículo nesta cidade'}</small></summary>${licoes}</details>`
+}
+
 /** Caixa do Caderno (cabeçalho, estado da sincronia, índice de áreas e a página). */
 export function renderCasca(nomeIdioma: string): string {
   return `<div class="pg" role="dialog" aria-modal="true" aria-label="Meu progresso" data-tela="indice">
@@ -633,8 +640,10 @@ export function criarProgresso(d: DepsProgresso) {
       const c = d.curriculo()
       const rt = d.roteiro?.()
       const roteiroHtml = rt ? (() => { const av = avaliarRoteiro(rt.roteiro, rt.estado); return renderRoteiroHtml(rt.roteiro, av, recomendarSuporte(rt.roteiro, av, rt.estado), rt.cidades, rt.cidadeAtual) })() : ''
-      const licoes = c ? renderPercurso(percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()), d.city()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>'
-      corpo.innerHTML = roteiroHtml ? `${roteiroHtml}<h3 class="pg-percurso-t">Lições do currículo (livres)</h3>${licoes}` : licoes
+      const pc = c ? percursoDoIdioma(c, niveisPorItem(d.conta.partida().registro, l), d.city()) : undefined
+      const licoes = pc ? renderPercurso(pc, d.city()) : '<p class="pg-vazio">Esta cidade ainda não tem currículo.</p>'
+      // Com roteiro, as lições do currículo ficam numa linha (abrem com um toque): a aba inteira cabe em pouco mais de uma tela.
+      corpo.innerHTML = roteiroHtml ? `${roteiroHtml}${renderLicoesRecolhidas(pc, licoes)}` : licoes
     }
     else if (tela.t === 'historico') desenharHistorico()
     else if (tela.t === 'ajudas') desenharAjudas()
