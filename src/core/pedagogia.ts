@@ -495,6 +495,16 @@ export function forecast(quest: QuestDef, level: Level): QuestForecast {
  * - Recuperação genuína sem assistência na 1ª tentativa: crédito pleno (1.0 demonstrado).
  * - Ajuda ou nova tentativa conta só como exposição, nunca como demonstração autônoma.
  */
+/**
+ * Confiança do reconhecedor de fala em [0, 1], ou `undefined` quando ausente/inválida.
+ * Única régua de saneamento de `Evidence.confiancaFala` (save e motores puros como o cloze).
+ * É metadado de diagnóstico: não entra em `scoreEvidence` enquanto a decisão 3 da auditoria estiver aberta.
+ */
+export function sanitizarConfiancaFala(valor: unknown): number | undefined {
+  if (typeof valor !== 'number' || !Number.isFinite(valor)) return undefined
+  return Math.min(1, Math.max(0, valor))
+}
+
 export function scoreEvidence(ev: Evidence): EvidenceScore {
   const assistsUsadas = [...new Set(ev.assists.filter((a): a is Exclude<Assist, 'nenhuma'> => a !== 'nenhuma'))]
 
@@ -888,9 +898,8 @@ function normalizeEvidence(raw: unknown): Evidence | null {
     ev.modalidade = e.modalidade as Modalidade
   }
   if (typeof e.producaoPropria === 'boolean') ev.producaoPropria = e.producaoPropria
-  if (typeof e.confiancaFala === 'number' && Number.isFinite(e.confiancaFala)) {
-    ev.confiancaFala = Math.min(1, Math.max(0, e.confiancaFala))
-  }
+  const confiancaFala = sanitizarConfiancaFala(e.confiancaFala)
+  if (confiancaFala !== undefined) ev.confiancaFala = confiancaFala
   if (typeof e.detalhe === 'string') ev.detalhe = e.detalhe
   if (typeof e.apenasConclusao === 'boolean') ev.apenasConclusao = e.apenasConclusao
   return ev
