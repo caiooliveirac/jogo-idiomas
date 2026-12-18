@@ -1,6 +1,10 @@
 # Crivo independente, Top 3 finalistas e especificação da fatia #1 (#1070 · parte t3)
 
-Revisão arquitetural e pedagógica independente (issue #1089) sobre as **15 propostas** produzidas em `t1` (`propostas-claude.md`, 8 propostas) e `t2` (`propostas-gemini.md`, 7 propostas).
+Revisão arquitetural e pedagógica independente (issue #1089) sobre as **15 propostas** produzidas em `t1` ([propostas-claude.md](propostas-claude.md), 8 propostas) e `t2` ([propostas-gemini.md](propostas-gemini.md), 7 propostas). O registro para o vault está em [vault-ideias-pendentes.md](vault-ideias-pendentes.md).
+
+> **Procedência, com transparência.** Os nomes `propostas-claude.md` e `propostas-gemini.md` preservam os nomes fixados no contrato `REQ-1` da missão, mas não indicam o modelo que escreveu cada arquivo: os dois foram gerados em **duas rodadas independentes, ambas roteadas a `grok`** (`t1` #1076 e `t2` #1077). O crivo e a especificação (`t3` #1089) e o protótipo (`t4` #1099) foram roteados a `gemini`; os ajustes da revisão (`cor1` #1128) a `claude`; este alinhamento da spec ao código (`r2t6` #1132) também.
+>
+> **Estado (18/12/2026):** a fatia #1 está **implementada** na branch `mission/1070`. As seções 4 e 5 abaixo descrevem o código real depois de `t4` e `cor1` (não mais um contrato futuro).
 
 > **Regra de produto respeitada:** nenhuma issue foi aberta e nenhuma produção em massa nas 6 cidades foi planejada. Todas as propostas ficam em `nova` ou `portar (legado)` aguardando o sim do Caio. `docs/vault-patch.md` permanece intocado.
 
@@ -10,7 +14,7 @@ Revisão arquitetural e pedagógica independente (issue #1089) sobre as **15 pro
 
 Para não aprovar propostas no papel que quebrariam no código real, o crivo conferiu diretamente o repositório:
 
-1. **Acesso ao vault `caiooliveirac/jogo-idiomas-vault`**: indisponível neste container (`gh` ausente; `GIT_TERMINAL_PROMPT=0 git ls-remote` recusado sem credencial). Cruzamento feito contra o espelho `docs/vault-patch.md`, `docs/pedagogia.md`, `.claude/skills/jogo-ideias/SKILL.md`, `docs/inventario/jogo-antigo.json` e o código real de `src/`. Payload completo para colar/empurrar no vault está em `docs/missoes/issue-1070/vault-ideias-pendentes.md`.
+1. **Acesso ao vault `caiooliveirac/jogo-idiomas-vault`**: indisponível neste container (`gh` ausente; `GIT_TERMINAL_PROMPT=0 git ls-remote` recusado sem credencial). Cruzamento feito contra o espelho `docs/vault-patch.md`, `docs/pedagogia.md`, `.claude/skills/jogo-ideias/SKILL.md`, `docs/inventario/jogo-antigo.json` e o código real de `src/`. Payload completo para colar/empurrar no vault está em [vault-ideias-pendentes.md](vault-ideias-pendentes.md).
 2. **Invariante `semGlosa` em Freiburg**: o código tem exatamente **12** nós `semGlosa` (`hoffmann_ohne`, `hug_ohne`, `joris_ohne`, `lenz_ohne`, `meier_ohne`, `mia_ohne`, `nico_ohne`, `seidel_ohne`, `selin_ohne`, `sommer_ohne`, `vogt_ohne`, `yilmaz_ohne`), travados por igualdade exata em `src/core/freiburg-sem-glosa.test.ts`. *(Correção factual sobre `t2`, que citou 13.)*
 3. **Acervo real de áudio `.mp3` em `public/voz/`**: existem apenas **6 arquivos `.mp3`** no repositório inteiro, **todos em Freiburg** (`hug-zjgggl.mp3`, 3 `passant-*`, 2 `yilmaz-*`) e **0** em Strasbourg, Kyoto, Xi'an, Dublin e Cairo. O único clipe de banca da Yilmaz (`yilmaz-7qsvv6.mp3`) tem **14 palavras** (`"Frisches Obst, frisches Gemüse! Was darf’s denn sein? Heute gibt es Erdbeeren aus der Pfalz."`), estourando o teto A1 de 9 palavras e usando termos ausentes de `freiburg.lexicon` (`Obst`, `Gemüse`, `Erdbeeren`, `Pfalz`).
 4. **Léxico e currículo reais de Freiburg** (`src/content/freiburg.ts` e `src/content/curriculo/de.ts`):
@@ -90,29 +94,57 @@ Símbolos na coluna 9-itens: `✓` atende · `~` atende com ressalva/ajuste · `
 
 ---
 
-## 4. Especificação técnica enxuta da fatia jogável da #1 (contrato para `t4`)
+## 4. Especificação técnica da fatia jogável da #1 (implementada em `t4`, corrigida em `cor1`)
 
-> **Escopo estrito de `t4`:** prototipar **apenas a #1 (`Conta da palavra`)** como fatia pequena, isolada, jogável no runtime real de Freiburg e facilmente reversível (sem alterar `src/core/metas.ts`, sem tocar `docs/vault-patch.md`, sem alterar os 12 nós `semGlosa` de Freiburg, sem API paga, sem `.mp3` novo).
+> **Escopo da fatia:** **apenas a #1 (`Conta da palavra`)**, pequena, isolada, jogável no runtime real de Freiburg e reversível (sem alterar `src/core/metas.ts`, sem tocar `docs/vault-patch.md`, sem alterar os 12 nós `semGlosa` de Freiburg, sem API paga, sem `.mp3` novo). Esta seção nasceu como contrato para `t4` e foi reescrita em `r2t6` (#1132) conferindo linha a linha contra [`conta-palavra.ts`](../../../src/core/conta-palavra.ts), [`conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`freiburg-contas.ts`](../../../src/content/freiburg-contas.ts) e [`ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts).
 
-### 4.1. Módulo puro em `src/core/conta-palavra.ts`
+### 4.1. Motor puro em `src/core/conta-palavra.ts` + estado em `src/core/conta-palavra-estado.ts`
 
-**Fronteira arquitetural:** zero DOM, zero Three.js, zero áudio, zero rede, zero `if` de personagem ou cidade. Reusa obrigatoriamente:
-- `answerKey` e `matchChoice` de `src/core/casamento.ts` (nunca reimplementar normalização de DE/FR/EN/JA/ZH/ARZ);
-- `recordEvidence` e `Game` de `src/core/game.ts`;
-- `Evidence`, `Assist`, `scoreEvidence` de `src/core/pedagogia.ts`;
-- `saveWord`, `review`, `vocabKey` de `src/core/vocab.ts`;
-- `parecePortuguesBr` e `fracaoNativa` de `src/core/conversa/escrita.ts` (já usadas em `src/core/game.ts` para ponte em português sem punir como erro lexical).
-- **Atenção a ciclos de importação:** manter os tipos e normalizadores (`ContaPalavraEstado`, `ContasPalavraMapa`, `normalizeContaPalavra`, `normalizeContasPalavraMap`) puros em `src/core/conta-palavra.ts` (ou em tipos leves sem importar runtime de `game.ts` no topo) para que `src/core/pedagogia.ts` possa importá-los sem ciclo com `src/core/game.ts` (ou passar `recordEvidence` / manter `pedagogia.ts` chamando `normalizeContasPalavraMap` de um bloco sem dependência de `game.ts`, exatamente como `interiores.ts` e `conversa/tarefa-estado.ts` fazem).
+**Fronteira arquitetural:** zero DOM, zero Three.js, zero áudio, zero rede, zero `if` de personagem ou cidade. O motor reusa:
+- `answerKey` e `matchChoice` de `src/core/casamento.ts` (nenhuma normalização de DE/FR/EN/JA/ZH/ARZ reimplementada);
+- `recordEvidence`, `npcPos`, `TALK_RADIUS` e `Game` de `src/core/game.ts`; `dist` de `src/core/map.ts`;
+- `Assist` e `Evidence` de `src/core/pedagogia.ts` (a UI usa `scoreEvidence`);
+- `saveWord`, `review` e `normalizeTerm` de `src/core/vocab.ts`;
+- `parecePortuguesBr`, `fracaoNativa` e `nomeIdioma` de `src/core/conversa/escrita.ts`;
+- `emptyNpcMemory` de `src/core/storylets.ts`.
 
-#### Tipos exatos a exportar em `src/core/conta-palavra.ts`
+**Sem ciclo de importação:** `CONTA_PALAVRA_SCHEMA`, `ContaStatus`, `ContaPalavraEstado`, `ContasPalavraMapa`, `normalizeContaPalavra` e `normalizeContasPalavraMap` vivem em [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), que só importa `type { Assist }` de `pedagogia.ts`. `src/core/conta-palavra.ts` os **re-exporta**. Assim `pedagogia.ts` (`SaveInput`/`SavedState`, `saveV`, `migrate`), `game.ts` (`State.contas`, `Memory.contas`, `newGame`) e `ui/pedagogia-bridge.ts` (`captureMemory`) importam o estado sem puxar o runtime de `game.ts` (mesmo padrão de `interiores.ts` e `conversa/tarefa-estado.ts`).
+
+#### Tipos exportados
 
 ```ts
-import type { Assist, Evidence, Skill } from './pedagogia.ts'
-import type { Level, Vec } from './types.ts'
+// src/core/conta-palavra-estado.ts (re-exportado por src/core/conta-palavra.ts)
+import type { Assist } from './pedagogia.ts'
 
 export const CONTA_PALAVRA_SCHEMA = 1 as const
 
 export type ContaStatus = 'aberta' | 'quitada'
+
+export interface ContaPalavraEstado {
+  contaId: string
+  lang: string
+  status: ContaStatus
+  abertaEm: number
+  /** Tentativas na lousa (para distinguir 1ª tentativa limpa vs tentativas seguintes). */
+  tentativas: number
+  /** Assistências usadas na rodada atual (ex.: ['glosa']); impede crédito pleno na mesma tentativa. */
+  assistsRodada: Assist[]
+  /** Último erro plausível registrado (id do par, opcional). */
+  ultimoDesvio?: string
+  quitadaEm?: number
+  quitadaEmNpcId?: string
+  transferida?: boolean
+  /** Nota curta persistida para a margem do Wanderbuch (ver `notaMargemConta`). */
+  notaMargem: string
+}
+
+export type ContasPalavraMapa = Record<string, ContaPalavraEstado>
+```
+
+```ts
+// src/core/conta-palavra.ts
+import type { Assist, Evidence } from './pedagogia.ts'
+import type { Choice, Level } from './types.ts'
 
 export interface ContaPalavraParErrado {
   id: string
@@ -126,22 +158,15 @@ export interface ContaPalavraParErrado {
 }
 
 export interface ContaPalavraNivelSpec {
-  /** Enunciado curto no balcão (respeita teto 9 / 15 / 24 palavras da jogo-aprender). */
-  situacaoDe: string
+  situacaoDe: string          // enunciado curto no balcão (teto 9 / 15 / 24 palavras da jogo-aprender)
   situacaoPt: string
-  /** Risco/anotação visível na lousa de giz (sem entregar a resposta no B1). */
-  lousa: string
-  /** Dica sob demanda (revelar conta como assistência 'glosa' => exposição, não quita). */
-  dicaPt: string
-  /** Resposta-modelo canônica exibida só na ajuda/reformulação. */
-  formaCerta: string
-  /** Variantes válidas para produção própria (casadas via answerKey/matchChoice). */
+  lousa: string               // risco de giz visível; nunca entrega a resposta (ver validarContaDef)
+  dicaPt: string              // só aparece no bloco de ajuda
+  formaCerta: string          // resposta-modelo: só na ajuda e nas falas que reformulam
   producoesCertas: readonly string[]
-  /** Prompt específico quando o jogador tenta quitar no 2º morador (transferência). */
   situacaoTransferenciaDe: string
   situacaoTransferenciaPt: string
-  /** Variantes válidas na transferência (se omitido, aceita `producoesCertas`). */
-  producoesTransferencia?: readonly string[]
+  producoesTransferencia?: readonly string[] // somadas a producoesCertas na transferência
 }
 
 export interface ContaPalavraDef {
@@ -149,148 +174,90 @@ export interface ContaPalavraDef {
   v: typeof CONTA_PALAVRA_SCHEMA
   cityId: string
   lang: string
-  /** Modalidade honesta da fatia: digitar = 'escrita-curta' / skill 'escrita' (nunca 'fala'). */
-  modalidade: 'escrita-curta'
+  modalidade: 'escrita-curta' // digitar = escrita, nunca 'fala'
   skill: 'escrita'
-  /** Termo canônico já presente no lexicon da cidade (ex.: 'die Tüte'). */
-  termo: string
+  termo: string               // termo canônico já presente no léxico da cidade (ex.: 'die Tüte')
   termoPt: string
-  /** IDs reais do currículo do idioma (ex.: src/content/curriculo/de.ts). */
   curriculo: readonly string[]
-  /** Morador/balcão onde a lousa nasce. */
   donoNpcId: string
   donoNome: string
   lugarNome: string
-  /** Moradores alternativos na mesma língua onde a dívida também pode ser quitada (transferência). */
   transferenciaNpcIds: readonly string[]
   transferenciaNomes: Readonly<Record<string, string>>
-  /** Item ou benefício cotidiano entregue mesmo se errar/pedir ajuda (nunca tranca). */
-  entregaCotidiana: string
-  /** Fala curta quando o jogador abre a dívida por ajuda ou erro (entrega o pão + risca a lousa). */
-  falaAberturaDe: string
-  falaAberturaPt: string
-  /** Fala curta quando o jogador quita sem ajuda no dono ou por transferência. */
-  falaQuitouDe: string
-  falaQuitouPt: string
-  falaTransferiuDe: string
-  falaTransferiuPt: string
-  /** Fala de reformulação para entrada vazia/irreconhecível (sempre entrega e segue). */
-  falaReformaDe: string
-  falaReformaPt: string
-  /** Pares plausíveis de erro que viram humor + reformulação sem travar. */
+  entregaCotidiana: string    // o item sai mesmo se errar ou pedir ajuda (nunca tranca)
+  falaAberturaDe: string; falaAberturaPt: string
+  falaQuitouDe: string; falaQuitouPt: string
+  falaTransferiuDe: string; falaTransferiuPt: string
+  falaReformaDe: string; falaReformaPt: string
   paresErrados: readonly ContaPalavraParErrado[]
-  /** Graduação A1 / A2 / B1 no mesmo id; nunca bloqueia por nível. */
-  niveis: Record<Level, ContaPalavraNivelSpec>
+  niveis: Record<Level, ContaPalavraNivelSpec> // A1/A2/B1 no mesmo id; nunca bloqueia por nível
 }
 
-export interface ContaPalavraEstado {
-  contaId: string
-  lang: string
-  status: ContaStatus
-  abertaEm: number
-  /** Tentativas na lousa (para distinguir 1ª tentativa limpa vs tentativas seguintes). */
-  tentativas: number
-  /** Assistências usadas na rodada atual (ex.: ['glosa']); limpa só quando abre nova rodada noutro momento ou permanece bloqueando crédito pleno da rodada atual. */
-  assistsRodada: Assist[]
-  /** Último erro plausível ou texto de reformulação registrado (opcional). */
-  ultimoDesvio?: string
-  quitadaEm?: number
-  quitadaEmNpcId?: string
-  transferida?: boolean
-  /** Nota curta persistida para a margem do Wanderbuch. */
-  notaMargem: string
-}
-
-export type ContasPalavraMapa = Record<string, ContaPalavraEstado>
-
-export type DesfechoConta =
-  | 'quitada-limpa'       // 1ª tentativa (ou tentativa limpa na sessão sem ajuda) -> demonstrado = 1, lousa apaga
-  | 'exposicao-assistida' // acertou com glosa/ajuda -> demonstrado = 0, exposicao = 1, lousa segue aberta
-  | 'erro-plausivel'      // par errado (ex. Käse) -> piada + reformulação, segue = true, lousa segue aberta
-  | 'reforma'             // vazio / irreconhecível -> reformula forma certa, segue = true, lousa segue aberta
-  | 'ponte-pt'            // digitou em português -> acolhe com a forma no idioma, exposicao, sem erro lexical
+export type DesfechoConta = 'quitada-limpa' | 'exposicao-assistida' | 'erro-plausivel' | 'reforma' | 'ponte-pt'
 
 export interface ResultadoTentativaConta {
   desfecho: DesfechoConta
   quitou: boolean
   transferida: boolean
-  /** Invariante T-09: o jogo nunca trava; o pão/item do balcão sempre sai. */
-  segue: true
+  segue: true                 // invariante T-09: o jogo nunca trava; o item do balcão sempre sai
   falaDe: string
   falaPt: string
   evidence: Evidence
   estado: ContaPalavraEstado
 }
+
+export interface ContaProximaMatch {
+  def: ContaPalavraDef
+  npcId: string
+  modo: 'dono' | 'transferencia'
+  label: string
+}
 ```
 
-#### Funções puras obrigatórias em `src/core/conta-palavra.ts`
+#### Funções (como estão no código)
 
-1. **`validarContaDef(def: ContaPalavraDef): { ok: boolean; erros: string[] }`**
-   - Garante `v === CONTA_PALAVRA_SCHEMA`, `id`/`cityId`/`lang`/`termo`/`donoNpcId` preenchidos;
-   - Rejeita qualquer tentativa de cobrar `skill !== 'escrita'` ou `modalidade !== 'escrita-curta'` por teclado (invariante: teclado ≠ fala, sem escuta sem `.mp3`);
-   - Exige os 3 níveis `A1`, `A2`, `B1` preenchidos com `producoesCertas.length > 0`, `situacaoDe`, `lousa`, `formaCerta`, `falaReformaDe`;
-   - Exige `curriculo.length > 0`.
-2. **`normalizeContaPalavra(raw: unknown, fallbackId?: string): ContaPalavraEstado | null`** e **`normalizeContasPalavraMap(raw: unknown): ContasPalavraMapa`**
-   - Normalização conservadora (mesmo padrão de `normalizeOrderProgress` / `normalizeDiscoveryProgress` em `src/core/pedagogia.ts`):
-     - Ignora chaves perigosas (`__proto__`, `constructor`, `prototype`);
-     - Se `status` for inválido ou ausente, cai para `'aberta'` (nunca promove save corrompido a `'quitada'`);
-     - Sanitiza `assistsRodada` contra `ASSISTS` (removendo `'nenhuma'`);
-     - Se o objeto estiver incompleto numa conta `'aberta'`, não inventa demonstração nem zera `assistsRodada` indevidamente.
-3. **`contasAbertasDoIdioma(contas: Readonly<ContasPalavraMapa> | undefined, lang: string): ContaPalavraEstado[]`**
-   - Filtra contas com `status === 'aberta'` e `lang` normalizado.
-4. **`abrirContaPalavra(g: Game, def: ContaPalavraDef, opts?: { now?: number; assist?: Assist }): { aberta: boolean; motivo?: 'teto-idioma' | 'ja-aberta'; estado: ContaPalavraEstado }`**
-   - Enforça o **teto de 1 dívida aberta por idioma** (`lang`): se já houver *outra* conta aberta no mesmo idioma, retorna `{ aberta: false, motivo: 'teto-idioma', estado: existente }` sem punir nem sobrescrever;
-   - Se a mesma `def.id` já estiver aberta, retorna `{ aberta: false, motivo: 'ja-aberta', estado: existente }`;
-   - Caso contrário, cria `ContaPalavraEstado` com `status: 'aberta'`, `tentativas: 0`, `assistsRodada: []`, `notaMargem: \`Devo a ${def.donoNome}: ${def.termo}\``;
-   - Chama `saveWord(g.state.vocab, { lang: def.lang, termo: def.termo, pt: def.termoPt, contexto: def.niveis[g.state.level].situacaoDe, fonte: 'desafio', now, saved: true })` (fila única de `vocab.ts` — sem SRS paralelo!);
-   - Registra tag `fiado:aberto:${def.id}` em `g.state.npcMemory[def.donoNpcId]` sem alterar `affinity`;
-   - Incrementa `g.state.memoryRevision++`.
-5. **`registrarAjudaConta(g: Game, def: ContaPalavraDef, assist: Exclude<Assist, 'nenhuma'>, now?: number): ContaPalavraEstado`**
-   - Garante que a conta exista (se não estiver aberta, abre antes);
-   - Adiciona `assist` em `estado.assistsRodada` (deduplicado) para esta tentativa;
-   - Registra `review(g.state.vocab, def.termo, 'reconheceu-assistido', { lang: def.lang, now })` (intervalo **não** avança);
-   - Incrementa `g.state.memoryRevision++`.
-6. **`novaTentativaSemAjuda(g: Game, def: ContaPalavraDef): ContaPalavraEstado | null`**
-   - Permite que, em um retorno posterior (ex.: depois de fechar a lousa e voltar sem colar), o jogador inicie nova tentativa com `assistsRodada = []` se a conta ainda estiver `'aberta'` — mantendo `tentativas` histórico honesto e garantindo que só **1ª tentativa sem ajuda** (ou primeira tentativa limpa da rodada após ajuda prévia? **Decisão rigorosa P-26:** `firstTry` na `Evidence` é `estado.tentativas === 0 && estado.assistsRodada.length === 0`; após erro ou ajuda na mesma sessão, o jogador ainda pode **quitar a lousa** com produção limpa sem ajuda numa nova visita/sessão limpa — mas o teste verifica explicitamente a diferença entre 1ª tentativa limpa `demonstrado === 1` vs tentativa com glosa `demonstrado === 0` e tentativa pós-erro na mesma sessão!).
-   - *Esclarecimento cristalino para `t4` sem ambiguidade:*
-     - `tentarQuitarConta` avalia `const semAjuda = estado.assistsRodada.length === 0` e `const primeiraTentativa = estado.tentativas === 0`.
-     - **Acertou sem ajuda (`semAjuda === true`)**:
-       - Se `primeiraTentativa`: `evidence = { challengeId: \`conta:${def.id}\`, lang: def.lang, skill: 'escrita', ok: true, firstTry: true, assists: ['nenhuma'], t: now, modalidade: 'escrita-curta', producaoPropria: true }` → `scoreEvidence` dá **`demonstrado: 1, exposicao: 1, nivel: 'recuperacao-plena'`**.
-       - Se não foi a primeira tentativa (errou antes na mesma conta e agora acertou sem ajuda): `firstTry: false` → `scoreEvidence` dá `demonstrado: 0, exposicao: 1` (respeita P-26 ao pé da letra!), **mas a lousa quita** porque o jogador produziu a forma certa sem ajuda e sem travar, e `review(vocab, def.termo, 'recuperou')` só roda se `firstTry && semAjuda` (ou seja, recuperação plena sem pista recente)! Assim nunca existe brecha para "errar/ver reformulação e colar logo em seguida ganhando ponto de recuperação plena"!
-     - **Acertou COM ajuda (`semAjuda === false`)**:
-       - `evidence` leva `assists: [...estado.assistsRodada]`, `producaoPropria: false` → `scoreEvidence` dá **`demonstrado: 0, exposicao: 1, nivel: 'reconhecimento-assistido'`**.
-       - Chama `review(g.state.vocab, def.termo, 'reconheceu-assistido')` (intervalo **não** avança!).
-       - **`quitou: false`** — a lousa permanece `'aberta'` (como especificado na fantasia: ajuda mostra e entrega o pão, mas não apaga o risco de giz!).
-     - **Par errado plausível (`match` contra `def.paresErrados`)**:
-       - `evidence` leva `ok: false, firstTry: primeiraTentativa, assists: ..., producaoPropria: false` → `scoreEvidence` dá **`demonstrado: 0, exposicao: 0.3`**.
-       - Chama `review(g.state.vocab, def.termo, 'errou')`.
-       - Devolve `{ desfecho: 'erro-plausivel', quitou: false, segue: true, falaDe: par.reformulacaoDe, falaPt: par.reformulacaoPt }`.
-       - Grava `par.tag` (se houver) em `npcMemory[npcId]` **sem alterar `affinity`**.
-     - **Ponte em português** (entrada em português detectada sem casar em alemão):
-       - Registra `assists: ['glosa']`, `ok: false`, `producaoPropria: false` (exposição acolhedora, **não** chama `review(..., 'errou')`, **não** baixa afinidade);
-       - Devolve `{ desfecho: 'ponte-pt', quitou: false, segue: true, falaDe: nivelSpec.formaCerta, falaPt: \`Em alemão você pode dizer assim: "${nivelSpec.formaCerta}" (${def.termoPt}).\` }`.
-     - **Vazio ou irreconhecível**:
-       - Nunca lança exceção; se vazio, devolve `reforma` sem penalizar `vocab.ts`; se texto não reconhecido em língua-alvo, registra `ok: false` em `evidence` e devolve `{ desfecho: 'reforma', quitou: false, segue: true, falaDe: def.falaReformaDe, falaPt: def.falaReformaPt }`.
-     - **Quando `quitou === true`**:
-       - Marca `status = 'quitada'`, `quitadaEm = now`, `quitadaEmNpcId = npcId`, `transferida = npcId !== def.donoNpcId`;
-       - Atualiza `notaMargem` (`"Quitada na Bäckerei Hug: die Tüte"` ou `"Quitada na banca da Frau Yilmaz (transferida): die Tüte"`);
-       - Grava tag `fiado:quitado:${def.id}` em `npcMemory[def.donoNpcId]` e, se `transferida`, grava também `fiado:transferido:${def.id}` em `npcMemory[npcId]` — sempre preservando `affinity >= anterior`.
-7. **`sairDaContaSemTravar(g: Game, def: ContaPalavraDef): { segue: true }`**
-   - Saída explícita sem skill: fecha a interação sem chamar `errou`, sem tocar `affinity`, mantendo a lousa exatamente como estava.
-8. **`contaProxima(g: Game, defs: readonly ContaPalavraDef[], raio?: number): { def: ContaPalavraDef; npcId: string; modo: 'dono' | 'transferencia'; label: string } | null`**
-   - Usa a posição atual do herói (`g.state.player`) contra `npcPos` (ou posição do NPC em `g.city.npcs`) para oferecer o ponto da lousa perto da `hug` (ou perto da `yilmaz` quando a conta está aberta!) sem nenhum hardcode de coordenada ou nome no motor.
+1. **`respostasDaConta(def, level): string[]`** — todas as formas que quitariam a lousa no nível: `formaCerta` + `producoesCertas` + `producoesTransferencia` (deduplicadas, sem vazias).
+2. **`textoEntregaResposta(def, level, texto): string | null`** — diz se um texto exibido entrega a resposta. Compara **tokens normalizados inteiros** via `answerKey` (em `ja`/`zh`, onde `answerKey` tira os espaços, cada caractere vira token e a busca é por **caracteres contíguos**) contra o núcleo `normalizeTerm(def.termo, lang)` (ex.: `tüte`, sem artigo) e contra **todas** as respostas de `respostasDaConta`. Devolve a forma encontrada ou `null`. Serve para validar o dado, marcar revelação na rodada e testar a UI sem navegador.
+3. **`notaMargemConta(def, estado, level): string`** — texto da margem do Caderno:
+   - antes de abrir (sem estado): `` `${def.lugarNome} · ${risco}` ``;
+   - aberta: `` `Devo a ${def.donoNome}: ${risco}` ``, onde `risco = def.niveis[level].lousa`. **Nunca** usa `def.termo` numa conta aberta; saves antigos que gravaram o termo são recalculados aqui e ficam mascarados enquanto a conta estiver aberta;
+   - quitada: `estado.notaMargem` persistido (ou `` `Quitada em ${def.lugarNome}: ${def.termo}` `` como fallback).
+4. **`validarContaDef(def): { ok; erros }`**
+   - `v === CONTA_PALAVRA_SCHEMA`; `id`, `cityId`, `lang`, `termo`, `donoNpcId` e `falaReformaDe` preenchidos; `curriculo` não vazio;
+   - recusa teclado desonesto: `skill !== 'escrita'` ou `modalidade !== 'escrita-curta'` (teclado ≠ fala; sem escuta sem `.mp3`);
+   - em cada nível `A1`/`A2`/`B1`: `situacaoDe`, `lousa`, `formaCerta` e `producoesCertas` não vazias;
+   - **anti-vazamento (cor1):** com `textoEntregaResposta`, recusa qualquer superfície mostrada antes da ajuda que contenha o núcleo do termo ou uma resposta aceita: `lousa`, `situacaoDe`, `situacaoPt`, `situacaoTransferenciaDe`, `situacaoTransferenciaPt`, `entregaCotidiana`, `donoNome`, `lugarNome` e cada `transferenciaNomes.<id>` (erro `nivel <N>: <campo> entrega a resposta antes da ajuda ("<forma>")`).
+5. **`normalizeContaPalavra(raw, fallbackId?)`** e **`normalizeContasPalavraMap(raw)`** (em `conta-palavra-estado.ts`)
+   - ignora chaves perigosas (`__proto__`, `constructor`, `prototype`); `contaId` cai para a chave do mapa;
+   - valida `lang` (minúsculas, `/^[a-z-]{2,12}$/`); fora disso a entrada é descartada;
+   - `abertaEm` e `tentativas` viram inteiros não negativos; `assistsRodada` é filtrado contra `glosa`, `repetir`, `devagar`, `seta`, `escolha-guiada`, `painel` (sem `'nenhuma'`, sem duplicatas);
+   - `status: 'quitada'` **só** é aceito quando `tentativas >= 1`, `quitadaEm` é número finito não negativo e `quitadaEmNpcId` não é vazio; caso contrário a conta fica `'aberta'` e os metadados de quitação são descartados (save corrompido nunca vira quitação). Quitada válida zera `assistsRodada`;
+   - `notaMargem` vazia cai para `` `Lousa: ${contaId}` `` (e a UI recalcula com `notaMargemConta`).
+6. **`contasAbertasDoIdioma(contas, lang)`** — contas `'aberta'` com `lang` normalizado.
+7. **`abrirContaPalavra(g, def, opts?: { now?; assist? })`** → `{ aberta; motivo?: 'teto-idioma' | 'ja-aberta'; estado }`
+   - mesma `def.id` já aberta → `ja-aberta`; outra conta aberta no mesmo idioma → `teto-idioma` (sem punir nem sobrescrever);
+   - cria `status: 'aberta'`, `tentativas: 0`, `assistsRodada: []` (ou `[opts.assist]`) e `notaMargem = notaMargemConta(def, estado, level)` — ou seja, `Devo a Frau Hug: <risco do nível>`, nunca o termo;
+   - chama `saveWord(g.state.vocab, { lang, termo: def.termo, pt: def.termoPt, contexto: situacaoDe, fonte: 'desafio', now, saved: false, heard: false })`: entra na fila única de `vocab.ts` **sem** ir para "Para dizer de novo" e **sem** contar como ouvida, porque a lousa ainda não mostrou a palavra. Só `registrarAjudaConta` e `tentarQuitarConta` gravam `saved: true`;
+   - grava a tag `fiado:aberto:${def.id}` na memória do dono sem tocar `affinity`; `memoryRevision++`.
+8. **`registrarAjudaConta(g, def, assist, now?)`** — abre a conta se preciso; acrescenta `assist` em `assistsRodada` (deduplicado); `saveWord(..., saved: true)` (a ajuda mostrou a forma); `review(..., 'reconheceu-assistido')` (intervalo **não** avança); `memoryRevision++`.
+9. **`novaTentativaSemAjuda(g, def)`** — numa visita posterior, se a conta segue `'aberta'`, zera `assistsRodada` e mantém `tentativas` (histórico honesto para P-26). A UI só a chama ao reabrir a lousa depois de uma rodada assistida (ver 4.3).
+10. **`tentarQuitarConta(g, def, input, opts?: { npcId?; now? })`** — sempre devolve `segue: true`. Abre a conta se ainda não existir e grava `saveWord(..., saved: true)`. Calcula `semAjuda = assistsRodada.length === 0` e `primeiraTentativa = tentativas === 0`. Ordem de avaliação: casamento exato por `answerKey` contra as produções certas (na transferência, `producoesTransferencia` + `producoesCertas`) e `formaCerta`; depois exato contra `paresErrados`; depois `matchChoice` com a escolha certa e os pares.
+    - **Vazio:** `reforma` com `falaReformaDe`; não conta tentativa, não chama `recordEvidence` nem `review`.
+    - **Certa e sem ajuda:** `quitada-limpa`, `quitou: true`. Evidência `{ skill: 'escrita', modalidade: 'escrita-curta', ok: true, firstTry: primeiraTentativa, assists: ['nenhuma'], producaoPropria: true }` via `recordEvidence`. Na 1ª tentativa `scoreEvidence` dá `demonstrado: 1` e `review(..., 'recuperou')`; depois de tentativas anteriores dá `demonstrado: 0` e `review(..., 'reconheceu-assistido')` — **a lousa quita mesmo assim** (P-26 ao pé da letra). Marca `status: 'quitada'`, `quitadaEm`, `quitadaEmNpcId`, `transferida`, grava `fiado:quitado:${def.id}` no dono e, se transferida, `fiado:transferido:${def.id}` no morador da transferência.
+    - **Certa com ajuda na rodada:** `exposicao-assistida`, `quitou: false`, `firstTry: false`, `assists: [...assistsRodada]`, `producaoPropria: false` → `demonstrado: 0`; `review(..., 'reconheceu-assistido')`; fala `falaAberturaDe`; a lousa segue aberta.
+    - **Par errado plausível** (`Käse`, `Boot`, `Apfel`): `erro-plausivel`, `ok: false`, `review(..., 'errou')`, `ultimoDesvio = par.id`, fala `par.reformulacaoDe`, `par.tag` gravada no morador da tentativa sem tocar `affinity`.
+    - **Ponte em português** (`parecePortuguesBr` e `fracaoNativa < 0.5`): `ponte-pt`, `assists` inclui `'glosa'`, sem `review` (não pune como erro lexical). `falaDe = nivelSpec.formaCerta` e `` falaPt = `Em ${nomeIdioma(lang)} você pode dizer assim: "${nivelSpec.formaCerta}" (${def.termoPt}).` `` (ex.: `Em alemão você pode dizer assim: ...`).
+    - **Irreconhecível:** `reforma` com `falaReformaDe`, `ok: false` registrado, sem `review`.
+    - **`marcarRevelacaoNaRodada` (cor1):** quando a fala de `erro-plausivel`, `ponte-pt`, entrada vazia (`reforma`) ou `reforma` irreconhecível revela a resposta (checado com `textoEntregaResposta` sobre `falaDe`/`falaPt`), o motor acrescenta `'glosa'` em `assistsRodada`. Digitar a resposta logo em seguida dá `exposicao-assistida` com `quitou: false` e `demonstrado: 0`. A lousa só apaga numa rodada nova (reabrir a lousa → `novaTentativaSemAjuda`), e mesmo aí não é 1ª tentativa (`demonstrado: 0`).
+    - **`notaMargem` quitada:** `` `Quitada em ${def.lugarNome}: ${def.termo}` `` no dono e `` `Quitada em ${localNome} (transferida): ${def.termo}` `` na transferência, com `localNome = def.transferenciaNomes[npcId] ?? npcId` (ex.: `Quitada em Frau Yilmaz · Banca da feira (transferida): die Tüte`).
+11. **`sairDaContaSemTravar(g, def)`** → `{ segue: true }`: saída sem skill, sem `errou`, sem tocar `affinity` nem a lousa.
+12. **`contaProxima(g, defs, raio = TALK_RADIUS + 0.6)`** → `ContaProximaMatch | null`: só considera `def.cityId === g.city.id`; mede `dist(g.state.player, npcPos(g, id))` até o dono (rótulo `Lousa de fiado · ${donoNome}` ou `Lousa quitada · ${donoNome}`) e, com a conta aberta, até cada morador de transferência (`Quitar lousa · ${transferenciaNomes[id]}`). Sem coordenada nem nome fixo no motor.
 
-#### Persistência retrocompatível (3 pontos mínimos no motor)
+#### Persistência retrocompatível
 
-- `src/core/pedagogia.ts`:
-  - Adicionar `contas?: ContasPalavraMapa` (opcional) em `SavedState` e `SaveInput`.
-  - Em `saveV` e `migrate`: normalizar com `normalizeContasPalavraMap(obj.contas)` e incluir `...(Object.keys(contas).length > 0 ? { contas } : {})`.
-  - Saves antigos `v1`, `v2` e `v3` sem o campo `contas` migram sem erro e sem criar dívidas falsas.
-- `src/core/game.ts`:
-  - Adicionar `contas: ContasPalavraMapa` em `State` (inicializado em `newGame` via `normalizeContasPalavraMap(memory.contas)`).
-  - Adicionar `contas?: ContasPalavraMapa` em `Memory`.
-- `src/ui/pedagogia-bridge.ts`:
-  - Em `captureMemory`, copiar `contas` de `g.state.contas` para `saved.contas` (igual a `orders` e `discoveries`).
+- `src/core/pedagogia.ts`: `contas?: ContasPalavraMapa` em `SavedState` e `SaveInput`; `saveV` e `migrate` normalizam com `normalizeContasPalavraMap` e só gravam o campo quando há contas. Saves `v1`/`v2`/`v3` sem `contas` migram sem erro e sem dívida falsa.
+- `src/core/game.ts`: `contas: ContasPalavraMapa` em `State` (em `newGame`, `normalizeContasPalavraMap(memory.contas)`) e `contas?` em `Memory`.
+- `src/ui/pedagogia-bridge.ts`: `captureMemory` copia `g.state.contas` normalizado para `saved.contas` (ou remove o campo quando vazio).
 
 ---
 
@@ -302,7 +269,7 @@ export interface ResultadoTentativaConta {
   - `lang: 'de'`, `cityId: 'freiburg'`, `modalidade: 'escrita-curta'`, `skill: 'escrita'`.
   - `termo: 'die Tüte'` (já existe em `freiburg.lexicon`: `{ de: 'die Tüte', pt: 'o saquinho', re: 'Tüte' }`).
   - `curriculo: ['de.lex.Tüte', 'de.can.fazer-compras-de-alimentos', 'de.gram.acusativo-basico', 'de.can.fazer-pedido-cortes']` (todos existem em `src/content/curriculo/de.ts`!).
-  - `donoNpcId: 'hug'` (`Frau Hug`, `Bäckerei Hug`), `transferenciaNpcIds: ['yilmaz']` (`Frau Yilmaz`, `Banca da feira · Münsterplatz`).
+  - `donoNpcId: 'hug'`, `donoNome: 'Frau Hug'`, `lugarNome: 'Bäckerei Hug'`, `transferenciaNpcIds: ['yilmaz']`, `transferenciaNomes: { yilmaz: 'Frau Yilmaz · Banca da feira' }`.
   - `entregaCotidiana: 'Brezel no papel (mesmo sem acertar a palavra)'`.
   - **Nível A1** (≤ 9 palavras; apoio de traço começado):
     - `situacaoDe`: `"Hier ist die Brezel. Und zum Mitnehmen?"` (7 palavras)
@@ -335,85 +302,84 @@ export interface ResultadoTentativaConta {
     3. `apfel`: `['der Apfel', 'Apfel', 'einen Apfel', 'Äpfel']` → `reformulacaoDe`: `"Äpfel gibt es bei Frau Yilmaz! Für das Brot brauchst du eine Tüte."` (`tag: 'fiado:piada-apfel'`)
   - **Reforma padrão (`falaReformaDe`):** `"Kein Problem! Das heißt: eine Tüte. Nimm deine Brezel mit — der Strich wartet."`
 - **Garantias:**
+  - Passa em `validarContaDef`, inclusive na checagem anti-vazamento: nenhuma lousa, situação, entrega, nome de dono, lugar ou transferência contém `Tüte` nem uma resposta aceita do nível (o risco A1 é `die T___ (para levar a Brezel)`).
   - Não mexe em `freiburg.dialog` nem em `semGlosa` (`freiburg-sem-glosa.test.ts` segue exatamente com 12 nós).
   - Não cria nem referencia `.mp3` ausente.
 
 ---
 
-### 4.3. Gancho mínimo e reversível na interface (`src/ui/`)
+### 4.3. Gancho mínimo e reversível na interface (`src/ui/`, `src/main.ts`, `index.html`)
 
-Para o jogador experimentar o ciclo completo no jogo real **sem poluir o HUD nem quebrar `tema.test.ts` / `seguranca-paineis.test.ts` / layout mobile (`REQ-5`)**:
-
-1. **`index.html`**: adicionar 1 linha `<div id="conta-palavra" class="tela" hidden></div>` logo abaixo de `<div id="descoberta" class="tela" hidden></div>`. (Reversível em 1 linha.)
-2. **`src/ui/conta-palavra.ts`** (novo módulo fino):
-   - Exporta função pura `renderContaPalavraHtml(opts)` (escapando 100% dos textos dinâmicos com `esc()`, usando `ic('lapis')`, `ic('traduzir')`, `ic('enviar')`, `ic('trocar')`, `ic('fechar')` de `src/ui/icones.ts` — **zero emojis novos**!).
-   - Exibe numa única dobra visível em `390×844` e `1280×800`:
-     - Cabeçalho compacto: local (`Bäckerei Hug` ou `Banca da Frau Yilmaz`), nível atual (`A1`/`A2`/`B1`), estado da lousa (`Aberta` / `Quitada`).
-     - Quadro de lousa (`.conta-lousa`) com o risco de giz do nível + fala curta do morador (`lang` e `dir` via `direcao-texto.ts`).
-     - Campo de escrita livre (`<input>` + botão enviar `.alvo-toque` `>= 44px`), sempre acima da dobra.
-     - Linha de ações secundárias (`.alvo-toque` `>= 44px`, `flex-wrap: wrap`):
-       - **Ver ajuda / glosa** (avisa honestamente: *"Mostra o modelo — conta só como exposição e não apaga a lousa"*);
-       - **Tentar na Frau Yilmaz (transferência)** / **Voltar à Frau Hug** (permite testar o pagamento no 2º balcão com 1 toque ou andando até lá na praça!);
-       - **Levar a Brezel e deixar para depois** (saída explícita sem skill, nunca tranca!).
-     - Faixa de retorno (`role="status"`): mostra a reformulação ou a confirmação de quitação + linha gravada na margem do Wanderbuch + resumo honesto de evidência (`demonstrado` vs `exposição`).
-   - Exporta controlador leve `createContaPalavraController(deps)` seguindo exatamente o molde de `src/ui/encomendas.ts` / `src/ui/descobertas.ts`.
-3. **`src/ui/hud.ts` e `src/main.ts`** (gancho mínimo e reversível):
-   - Em `HudPedagogyHooks`: adicionar `contas?: readonly ContaPalavraDef[]` e `onOpenConta?(match)` (idêntico a `orders`/`onOpenOrder` e `discoveries`/`onOpenDiscovery`).
-   - Na praça (`#acao`): quando o jogador chega perto da `hug` (ou `yilmaz` com conta aberta), oferece abrir a lousa sem roubar prioridade de conversas ativas; **e** no menu do Caderno (`src/ui/painel.ts`), mostrar 1 botão discreto *"Lousa de fiado"* (quando em cidade com conta definida, exibindo o estado da margem) + suporte à rota direta `?conta=freiburg-conta-tuete` em `src/main.ts` para o Caio testar em 1 clique no preview!
-   - Adicionar `#conta-palavra` à lista de painéis bloqueantes em `src/main.ts` (mesma linha onde estão `#encomenda`, `#descoberta`, `#interior-painel`).
-4. **`src/ui/painel.css`**:
-   - Adicionar classes com prefixo `.conta-*` usando **exclusivamente variáveis CSS já declaradas em `:root` de `index.html`** (`var(--papel)`, `var(--papel-2)`, `var(--tinta)`, `var(--tinta-2)`, `var(--borda)`, `var(--acento)`, `var(--verde)`, `var(--verde-claro)`, `var(--mostarda)`, `var(--mostarda-claro)`, `var(--ardosia)`, `var(--ardosia-claro)`, `var(--branco)`, `var(--raio-m)`, `var(--raio-g)`, `var(--fs-*)`). **Zero novos códigos `#hex`** (garante `src/ui/tema.test.ts` verde!).
-   - Garantir `width: min(520px, calc(100% - 16px)); max-width: 100%; overflow-wrap: anywhere;` e `min-height: 44px; min-width: 44px` em todos os botões/inputs (garante `scrollWidth <= clientWidth` em `390×844` e `1280×800`).
-
----
-
-### 4.4. Lista exata de testes automatizados que `t4` deve escrever
-
-Arquivo principal: **`src/core/prototipo-pedagogia.test.ts`** (rodando em Vitest sem navegador, cobrindo `REQ-3` e `REQ-4`):
-
-1. **`valida definição de Conta da palavra e rejeita modalidade desonesta`**:
-   - `CONTAS_FREIBURG` passa em `validarContaDef`;
-   - definição com `skill: 'fala'` ou `modalidade: 'fala-livre'` no teclado é rejeitada;
-   - definição sem um dos níveis `A1`/`A2`/`B1` ou sem `curriculo` é rejeitada.
-2. **`A1, A2 e B1 compartilham o mesmo id e nunca bloqueiam por nível`**:
-   - abrir e jogar `freiburg-conta-tuete` em `A1`, `A2` e `B1` funciona sem trava; o texto da lousa e o suporte variam entre os níveis (`die T___` → `Ich hätte gern ___.` → sem legenda).
-3. **`1ª produção limpa sem ajuda quita a lousa e registra evidência honesta em escrita`**:
-   - acertar na 1ª tentativa sem ajuda → `desfecho === 'quitada-limpa'`, `quitou === true`, `scoreEvidence(ev).demonstrado === 1`, `ev.skill === 'escrita'`, `ev.modalidade === 'escrita-curta'`, `ev.producaoPropria === true`;
-   - `profile.de.escrita.demonstrado >= 1`, `profile.de.fala.demonstrado === 0`, `profile.de.escuta.demonstrado === 0`;
-   - `vocab.entries['de:tüte'].recuperacoes >= 1` e `intervaloDias >= 1`.
-4. **`usar glosa/ajuda gera apenas exposição e não quita a lousa nem avança vocab.ts`**:
-   - chamar `registrarAjudaConta(g, def, 'glosa')` e depois enviar a resposta certa → `desfecho === 'exposicao-assistida'`, `quitou === false`, `estado.status === 'aberta'`;
-   - `scoreEvidence(ev).demonstrado === 0`, `scoreEvidence(ev).exposicao === 1`;
-   - `vocab.entries['de:tüte'].intervaloDias === 0` (não avançou).
-5. **`transferência entre moradores: dívida aberta na Hug pode ser quitada na Yilmaz`**:
-   - `abrirContaPalavra` em `hug`, depois `tentarQuitarConta` com `npcId: 'yilmaz'` sem ajuda → `quitou === true`, `transferida === true`, `estado.quitadaEmNpcId === 'yilmaz'`;
-   - `npcMemory.hug.tags` inclui `fiado:quitado:freiburg-conta-tuete` e `npcMemory.yilmaz.tags` inclui `fiado:transferido:freiburg-conta-tuete`.
-6. **`erro plausível (Käse / Boot / Apfel) vira humor com reformulação, segue sem travar e mantém afinidade`**:
-   - enviar `'Käse'` → `desfecho === 'erro-plausivel'`, `quitou === false`, `segue === true`, `falaDe` contém `'Tüte'`, `estado.status === 'aberta'`, `scoreEvidence(ev).demonstrado === 0`;
-   - `affinity` do morador não cai;
-   - enviar `''` (vazio) ou `'xyz123'` → `desfecho === 'reforma'`, `segue === true`, nunca lança exceção.
-7. **`ponte em português acolhe sem punir como erro lexical`**:
-   - enviar `'um saquinho por favor'` → `desfecho === 'ponte-pt'`, `segue === true`, `quitou === false`, devolve forma alemã, `vocab.entries['de:tüte'].erros === 0`.
-8. **`teto de 1 dívida aberta por idioma e ausência nunca pune`**:
-   - segunda conta aberta no mesmo idioma `de` devolve `aberta: false, motivo: 'teto-idioma'`; conta em outro idioma (`fr`) abre normalmente;
-   - simular passagem de dias ou viagem sem chamar `tentarQuitarConta` deixa `affinity`, `vocab.entries['de:tüte'].erros` e `intervaloDias` intactos; `sairDaContaSemTravar` devolve `segue: true` sem punição.
-9. **`persistência via saveV/migrate preserva contas e aceita saves antigos v1/v2/v3`**:
-   - roundtrip `saveV` → `migrate` preserva `contas['freiburg-conta-tuete']` (aberta ou quitada/transferida);
-   - `migrate` em save antigo sem campo `contas` devolve estado válido sem erro;
-   - `normalizeContaPalavra` com payload corrompido/parcial nunca promove conta inválida a `'quitada'`.
-10. **`aderência ao conteúdo real de Freiburg e invariantes do repositório`**:
-    - `freiburg.lexicon` contém `die Tüte`;
-    - todos os IDs em `def.curriculo` existem em `curriculoDe.itens`;
-    - `freiburg.dialog` mantém exatamente 12 nós `semGlosa` (invariante `freiburg-sem-glosa.test.ts` intocado).
-11. **`renderização pura da UI escapa XSS, respeita RTL e traz controles acessíveis (sem navegador)`**:
-    - `renderContaPalavraHtml` escapa `<img src=x onerror=alert(1)>`, inclui `.alvo-toque`, botão de saída sem skill, opção de ajuda honesta e opção de transferência;
-    - com dado sintético `lang: 'arz'`, aplica `dir="rtl"` no texto alvo.
+1. **[`index.html`](../../../index.html)**: 1 linha `<div id="conta-palavra" class="tela" hidden></div>`.
+2. **[`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts)** (HTML puro + controlador DOM leve):
+   - **`renderContaPalavraHtml(opts)`** — função pura, 100% dos textos dinâmicos via `esc()`, `lang`/`dir` via `rtlAttr()`, ícones oficiais `ic('lapis')`, `ic('traduzir')`, `ic('enviar')`, `ic('trocar')`, `ic('fechar')` e `ic('tchau')` (zero emoji novo). Mostra:
+     - cabeçalho: `Lousa de fiado · <lugarNome ou transferenciaNomes[npc]>`, nome de quem fala, nível e selo `Aberta na lousa` / `Quitada`;
+     - lousa (`.conta-lousa`) com o risco do nível e `def.entregaCotidiana` (o item cotidiano vem do conteúdo da cidade);
+     - fala do balcão (`situacaoDe` ou `situacaoTransferenciaDe`); a tradução (`situacaoPt`) aparece em A1 ou quando a ajuda está ativa;
+     - `ajudaAtiva = mostrarAjuda || Boolean(estado?.assistsRodada.length)`: com ajuda ativa e conta não quitada aparece o bloco `.conta-ajuda` (forma-modelo, `termoPt` e `dicaPt`, avisando que conta só como exposição). Por isso, depois de um `Käse`, o cartão já reabre com a ajuda visível (a fala revelou a forma e `marcarRevelacaoNaRodada` pôs `'glosa'` na rodada);
+     - campo `#conta-input` com placeholder **neutro** `` `Escreva aqui em ${nomeIdioma(def.lang)}` `` (ex.: `Escreva aqui em alemão`; nunca a resposta) e botão `Enviar`;
+     - ações secundárias: `Ver ajuda / glosa`, `Tentar em <morador da transferência>` / `Voltar a <dono>` e a saída genérica **`Levar e deixar para depois`** (sem nome de item fixo: serve à Frau Yilmaz e a outras cidades);
+     - retorno (`.conta-retorno`, `role="status"`): fala do morador + tradução + resumo honesto de evidência (`demonstrado em escrita` / `exposição`) + `Margem do caderno: <notaMargemConta>` (ex.: `Devo a Frau Hug: die T___ (para levar a Brezel)` depois de um erro, nunca `die Tüte`);
+     - quitada: `.conta-quitada-box` com `Margem do Wanderbuch: <nota quitada>` e `Voltar para a praça`.
+   - **`renderContaMargemHtml(defs, contas, cityId, level)`** — nota na margem do Caderno, um botão `data-abrir-conta` por conta da cidade, com status genérico `Quitada` / `Aberta` / **`Disponível`** e `notaMargemConta` logo abaixo (ex.: `Bäckerei Hug · die T___ (para levar a Brezel)`); só mostra o termo depois de quitada.
+   - **`createContaPalavraController({ container, getGame, onPersist, onOpen? })`** — molde de `encomendas.ts`/`descobertas.ts`. `open(def, { npcId? })`:
+     - sem estado → `abrirContaPalavra` e ajuda escondida;
+     - **só** quando `prev.status === 'aberta' && prev.tentativas > 0 && prev.assistsRodada.length > 0` → `novaTentativaSemAjuda` (nova visita depois de rodada assistida: limpa a ajuda para tentar sem colar);
+     - nos demais casos, a ajuda fica visível se `prev.assistsRodada.length > 0`.
+     - Botões: `help` → `registrarAjudaConta(..., 'glosa')`; `leave` → `sairDaContaSemTravar`; `toggle-transfer` troca o morador ativo; `close` e toque no fundo fecham. Cada ação chama `onPersist` (save).
+3. **[`src/ui/hud.ts`](../../../src/ui/hud.ts)**: `HudPedagogyHooks.contas` e `onOpenConta(match)`; o botão `#acao` mostra o rótulo de `contaProxima` perto da `hug` (ou da `yilmaz` com conta aberta) sem roubar prioridade de conversa, convite, ação, portal, encomenda ou descoberta.
+4. **[`src/main.ts`](../../../src/main.ts)**: `CONTAS_PALAVRA = CONTAS_FREIBURG`; rota direta **`?conta=freiburg-conta-tuete`** (com `&nivel=A1|A2|B1`, padrão `A1`) que pula o início e abre a lousa; `#conta-palavra` na lista de painéis bloqueantes; tecla de ação abre a lousa próxima; ganchos `contaMargem`/`abrirConta` para o Caderno.
+5. **[`src/ui/painel.ts`](../../../src/ui/painel.ts)**: a aba Caderno anexa `contaMargem(g)` e liga os botões `data-abrir-conta`.
+6. **[`src/ui/painel.css`](../../../src/ui/painel.css)**: classes `.conta-*` só com variáveis de `:root` em `index.html` (zero `#hex` novo, `tema.test.ts` verde), `width: min(520px, calc(100% - 16px))`, `overflow-wrap: anywhere` e alvos `>= 44px`.
 
 ---
 
-## 5. Verificação de segurança contra regressões
+### 4.4. Testes automatizados em `src/core/prototipo-pedagogia.test.ts` (16 testes)
 
-- `docs/vault-patch.md`: **não alterado** (0 bytes adicionados).
-- `src/core/metas.ts`: **não alterado** (nenhum eixo novo antes do sim do Caio).
-- `public/voz/`: **nenhum `.mp3` exigido ou criado**.
-- `npm run zonas`: `t3` toca apenas `docs/missoes/**` e `docs/evidencias/**` (zona `livre`). Na `t4`, o núcleo (`src/core/conta-palavra.ts`, `pedagogia.ts`, `game.ts`, `ui/*`) fica em `motor` e os dados (`src/content/freiburg-contas.ts`) em `cidade:freiburg` — isolados e reversíveis.
+Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) (Vitest, sem navegador; cobre `REQ-3` e `REQ-4`).
+
+1. **valida definição e rejeita modalidade desonesta ou incompleta** — `CONTAS_FREIBURG` passa; `skill: 'fala'`, `modalidade: 'fala-livre'`, nível ausente ou `curriculo` vazio são recusados.
+2. **A1, A2 e B1 no mesmo id, suporte i+1 variando, sem bloqueio por nível** — a lousa vai de `die T___` a `Ich hätte gern ___.` e a risco sem legenda.
+3. **1ª produção limpa sem ajuda quita com evidência honesta em escrita** — `quitada-limpa`, `demonstrado === 1`, `skill: 'escrita'`, `modalidade: 'escrita-curta'`; fala e escuta seguem em 0; `vocab` avança.
+4. **glosa/ajuda gera só exposição** — `exposicao-assistida`, `quitou: false`, `demonstrado === 0`, `intervaloDias` não avança.
+5. **transferência Hug → Yilmaz** — `quitou`, `transferida`, `quitadaEmNpcId === 'yilmaz'`, tags `fiado:quitado:*` na Hug e `fiado:transferido:*` na Yilmaz.
+6. **erro plausível (`Käse`/`Boot`/`Apfel`) vira humor sem travar** — reformulação com `Tüte`, lousa aberta, afinidade intacta; vazio e ruído viram `reforma` sem exceção.
+7. **ponte em português acolhe sem punir** — `ponte-pt`, forma alemã devolvida, `erros === 0`.
+8. **teto de 1 dívida por idioma e ausência nunca pune** — `teto-idioma` em `de`, `fr` abre; o tempo passando não mexe em afinidade nem em vocab.
+9. **persistência `saveV`/`migrate`** — roundtrip de conta aberta e quitada/transferida; saves `v1`/`v2`/`v3` sem `contas`; payload corrompido nunca vira `'quitada'`.
+10. **aderência a Freiburg** — `die Tüte` no léxico, currículo existente, 12 nós `semGlosa`.
+11. **renderização pura da UI** — escapa XSS, `.alvo-toque`, saída sem skill, ajuda e transferência; dado sintético `arz` com `dir="rtl"`. **Sem hardcoding de Freiburg:** com uma conta sintética do Cairo, o cartão traz `Levar e deixar para depois`, a margem traz `Disponível`, e nenhum dos dois contém `Brezel` nem `padaria` (case-insensitive).
+12. **nada antes da ajuda entrega a resposta** — em A1/A2/B1, no dono e na transferência: placeholder, lousa, situação e margem do Caderno passam em `textoEntregaResposta`; só o bloco de ajuda revela; a margem mostra o termo só depois de quitada.
+13. **copiar o placeholder A1 não quita nem gera `demonstrado`** — e a recuperação real em seguida ainda gera.
+14. **fala que revela a forma vira ajuda da rodada** — vazio, `Käse`, ponte PT e ruído, nos 3 níveis: `assistsRodada` recebe `'glosa'`, digitar a forma em seguida é `exposicao-assistida` (`demonstrado: 0`); depois de `novaTentativaSemAjuda` a lousa quita, ainda com `demonstrado: 0`.
+15. **abrir a lousa não põe a palavra em "Para dizer de novo" nem conta como ouvida** — `saved: false`, `heard: 0`, fora de `dueWords`; ajuda e tentativa põem `saved: true`.
+16. **`validarContaDef` recusa dado que vaza a resposta** — lousa, `situacaoTransferenciaDe` e nomes com a resposta são recusados; em japonês a busca é por caractere contíguo (`レジ袋はいりますか` entrega `袋`, `パンはいりますか` não).
+
+---
+
+## 5. Estado da implementação, regressões e o que só o Caio julga
+
+**Implementado** em `mission/1070` (`t4` #1099 + `cor1` #1128 + `r2t6` #1132):
+
+| Parte | Arquivo |
+|---|---|
+| Estado e normalização | [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts) |
+| Motor puro | [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts) |
+| Persistência | [`src/core/pedagogia.ts`](../../../src/core/pedagogia.ts), [`src/core/game.ts`](../../../src/core/game.ts), [`src/ui/pedagogia-bridge.ts`](../../../src/ui/pedagogia-bridge.ts) |
+| Dados de Freiburg | [`src/content/freiburg-contas.ts`](../../../src/content/freiburg-contas.ts) |
+| Interface | [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), [`src/ui/painel.css`](../../../src/ui/painel.css), [`src/ui/hud.ts`](../../../src/ui/hud.ts), [`src/ui/painel.ts`](../../../src/ui/painel.ts), [`src/main.ts`](../../../src/main.ts), [`index.html`](../../../index.html) |
+| Testes (16) | [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) |
+| Capturas e medidas (Chromium, build atual) | [`metricas-ui.json`](../../evidencias/issue-1099/metricas-ui.json), [`conta-390-aberta.jpg`](../../evidencias/issue-1099/conta-390-aberta.jpg), [`conta-390-humor.jpg`](../../evidencias/issue-1099/conta-390-humor.jpg), [`conta-1280-aberta.jpg`](../../evidencias/issue-1099/conta-1280-aberta.jpg), [`conta-1280-quitada.jpg`](../../evidencias/issue-1099/conta-1280-quitada.jpg) |
+
+**Regressões vigiadas:**
+- `docs/vault-patch.md`, `docs/pedagogia.md` e `src/core/metas.ts`: **não alterados** (nenhum eixo novo antes do sim do Caio).
+- `public/`: nenhum ativo nem `.mp3` novo.
+- `npm run zonas`: o motor (`src/core/conta-palavra*.ts`, `pedagogia.ts`, `game.ts`, `src/ui/*`, `src/main.ts`, `index.html`) fica em `motor`; os dados (`src/content/freiburg-contas.ts`) em `cidade:freiburg`; `docs/missoes/**` e `docs/evidencias/**` em `livre`. Tudo isolado e reversível.
+
+**Checklist curto para o julgamento humano do Caio (no preview):**
+- [ ] Abrir `?conta=freiburg-conta-tuete` em `&nivel=A1`, `A2` e `B1`: a lousa e a fala do balcão parecem i+1 em cada nível, e nada na tela entrega `Tüte` antes da ajuda?
+- [ ] Digitar `Käse`: a piada da Frau Hug soa natural e gentil, o pão sai e a lousa continua aberta (sem sensação de punição)?
+- [ ] Tocar `Ver ajuda / glosa`: fica claro que ajuda conta só como exposição e que a lousa só apaga numa visita nova, sem colar?
+- [ ] Fechar, reabrir e tocar `Tentar em Frau Yilmaz`: quitar na banca da feira dá a sensação de "a palavra serviu em outro lugar"?
+- [ ] Abrir o Caderno: a nota da margem (`Disponível` / `Aberta` / `Quitada`) é discreta e útil, sem virar cola?
+- [ ] Tom e ergonomia no celular: o cartão cabe, os botões são fáceis de tocar e o texto em português da interface soa como o resto do jogo?
