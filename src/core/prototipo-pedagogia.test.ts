@@ -360,7 +360,7 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     expect(margemHtml).not.toContain(payloadXss)
     expect(margemHtml).toContain('data-abrir-conta="freiburg-conta-tuete"')
 
-    // Dado sintético em árabe egípcio (RTL)
+    // Dado sintético em árabe egípcio (RTL), sem nenhum dado de Freiburg herdado nos campos visíveis.
     const defArz: ContaPalavraDef = {
       ...CONTA_TUETE,
       id: 'cairo-conta-kis',
@@ -368,12 +368,19 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
       lang: 'arz',
       termo: 'كيس',
       termoPt: 'uma sacola',
+      donoNpcId: 'sayed',
+      donoNome: 'Am Sayed',
+      lugarNome: 'Forno do Am Sayed',
+      transferenciaNpcIds: ['mona'],
+      transferenciaNomes: { mona: 'Mona · Banca de frutas' },
+      entregaCotidiana: 'Pão baladi no papel (mesmo sem acertar a palavra)',
       niveis: {
         ...CONTA_TUETE.niveis,
         A1: {
           ...CONTA_TUETE.niveis.A1,
           lousa: 'ك___',
-          situacaoDe: 'عايز كيس؟',
+          situacaoDe: 'اتفضل العيش. وعايز تشيله إزاي؟',
+          situacaoPt: 'Aqui está o pão. E para levar?',
           formaCerta: 'كيس لو سمحت',
         },
       },
@@ -381,6 +388,16 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     const htmlRtl = renderContaPalavraHtml({ def: defArz, level: 'A1' })
     expect(htmlRtl).toContain('dir="rtl"')
     expect(htmlRtl).toContain('lang="arz"')
+
+    // A UI é genérica: nenhum rótulo fixo de Freiburg (Brezel, padaria) fora do conteúdo da cidade.
+    expect(htmlRtl).toContain('Levar e deixar para depois')
+    expect(htmlRtl).not.toMatch(/brezel/i)
+    expect(htmlRtl).not.toMatch(/padaria/i)
+    const margemArz = renderContaMargemHtml([defArz], {}, 'cairo', 'A1')
+    expect(margemArz).toContain('Disponível')
+    expect(margemArz).toContain('data-abrir-conta="cairo-conta-kis"')
+    expect(margemArz).not.toMatch(/brezel/i)
+    expect(margemArz).not.toMatch(/padaria/i)
   })
 
   // --- Correção da revisão (#1128, bloqueador B1): ajuda visível sem registro não pode inflar `demonstrado`. ---

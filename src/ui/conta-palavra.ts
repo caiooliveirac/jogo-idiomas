@@ -125,7 +125,7 @@ export function renderContaPalavraHtml(opts: RenderContaPalavraOpts): string {
       <div class="conta-acoes-sec">
         <button type="button" class="conta-btn-sec alvo-toque" data-conta-action="help">${ic('traduzir')} Ver ajuda / glosa</button>
         ${transferBtnHtml}
-        <button type="button" class="conta-btn-sair alvo-toque" data-conta-action="leave">${ic('tchau')} Levar a Brezel e deixar para depois</button>
+        <button type="button" class="conta-btn-sair alvo-toque" data-conta-action="leave">${ic('tchau')} Levar e deixar para depois</button>
       </div>`
 
   return `<div class="card conta-card" role="dialog" aria-modal="true" aria-labelledby="conta-titulo">
@@ -166,8 +166,8 @@ export function renderContaMargemHtml(
   if (!daCidade.length) return ''
   const itens = daCidade.map(def => {
     const est = contas[def.id]
-    const status = est?.status === 'quitada' ? 'Quitada' : est?.status === 'aberta' ? 'Aberta' : 'Na padaria'
-    // Aberta ou ainda na padaria: só o risco de giz do nível, nunca o termo (o Caderno não é cola).
+    const status = est?.status === 'quitada' ? 'Quitada' : est?.status === 'aberta' ? 'Aberta' : 'Disponível'
+    // Aberta ou ainda disponível no balcão: só o risco de giz do nível, nunca o termo (o Caderno não é cola).
     const nota = notaMargemConta(def, est, level)
     return `<button type="button" class="conta-margem-btn alvo-toque" data-abrir-conta="${esc(def.id)}">
       <span class="conta-margem-topo"><b>${ic('lapis')} Lousa de fiado</b><small class="conta-margem-st ${est?.status === 'quitada' ? 'quitada' : 'aberta'}">${esc(status)}</small></span>
