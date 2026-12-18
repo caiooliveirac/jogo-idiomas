@@ -1082,7 +1082,8 @@ const novaConversa = (id: string) => {
       const g = ref.current
       if (!g) return
       const agora = Date.now()
-      aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], agora)
+      // A confiança do 🎤 segue como metadado da evidência de fala (core/pedagogia.ts), sem mudar o crédito.
+      aplicarEvidencias(g, r.evidencias, curriculoDe(ficha.lang)?.itens ?? [], agora, { confiancaFala: turno.confiancaFala })
       // Enredo como contrato: a frase (ou a intenção que o morador reconheceu) fecha a cena pendente dele pelo
       // próprio jogo, com as consequências de sempre. Uma compra, uma cobrança: se a conversa vendeu neste turno,
       // o passo pago da cena acontece sem cobrar nem entregar de novo.

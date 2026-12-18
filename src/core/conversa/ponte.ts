@@ -2,6 +2,7 @@
 // evidência e elo (recordEvidence), dinheiro e itens (rpg.ts). Nada de SRS paralelo.
 import type { ItemCurriculo } from '../curriculo.ts'
 import { recordEvidence, type Game } from '../game.ts'
+import { sanitizarConfiancaFala } from '../pedagogia.ts'
 import { applyReward, type Reward } from '../rpg.ts'
 import { dueWords, review, saveWord } from '../vocab.ts'
 import type { Evidencia, ItemCadernoAula, ResultadoTurno } from './tipos.ts'
@@ -20,9 +21,12 @@ export function revisarHoje(g: Game, lang: string, agora: number, teto = 3): str
 /**
  * Cada evidência vira o que o jogo já entende: visto = encontro no vocabulário; assistida = reconhecimento
  * assistido (não avança o intervalo); autônoma = recuperação (avança o intervalo) + evidência para o elo.
+ * `opts.confiancaFala` é o `confidence` do microfone no turno falado: vai como metadado só para evidência de
+ * fala (régua de src/core/pedagogia.ts), sem mudar crédito; turno digitado nunca o carrega.
  */
-export function aplicarEvidencias(g: Game, evs: readonly Evidencia[], itens: readonly ItemCurriculo[], agora: number) {
+export function aplicarEvidencias(g: Game, evs: readonly Evidencia[], itens: readonly ItemCurriculo[], agora: number, opts: { confiancaFala?: number } = {}) {
   const s = g.state
+  const confiancaFala = sanitizarConfiancaFala(opts.confiancaFala)
   for (const e of evs) {
     // Palavra do vocabulário praticada no Caderno (`v:<chave>`): mesma fila de revisão, sem item de currículo.
     if (e.item.startsWith('v:') && e.iniciativa === 'jogador') {
@@ -41,6 +45,7 @@ export function aplicarEvidencias(g: Game, evs: readonly Evidencia[], itens: rea
         // Modalidade real: digitar na conversa é escrita; só conta como fala quando o aparelho de fato ouviu.
         challengeId: `conversa:${e.item}`, lang, skill: e.canal === 'fala' ? 'fala' : 'escrita', ok: true, firstTry: true, assists: ['nenhuma'], t: agora,
         modalidade: e.canal === 'fala' ? 'fala-livre' : 'escrita-curta', producaoPropria: true, detalhe: `${e.nivel === 'reutilizado' ? 'Reutilizou' : 'Recuperou'} ${it.formas[0]} conversando com ${e.npc}.`,
+        ...(e.canal === 'fala' && confiancaFala !== undefined ? { confiancaFala } : {}),
       }, { alvo: `vocab:${entrada.key}`, cena: `conversa:${e.npc}`, frase: e.trecho, palavras: [entrada.key] })
     }
   }

@@ -10,7 +10,7 @@ import { normalizeDiary, type DiaryStore } from './diario.ts'
 import { normalizeInteriorsMap, type SavedCityInteriors } from './interiores.ts'
 import { normalizarProgressoTarefas, temProgressoTarefas, type ProgressoTarefas } from './conversa/tarefa-estado.ts'
 import {
-  cloneVocabStore, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
+  cloneVocabStore, DAY_MS, dueWords, emptyVocabStore, lexToVocab, mergeVocab,
   normalizeVocabStore, normalizeTerm, vocabToLex, type ReviewOutcome, type VocabEntry, type VocabStore,
 } from './vocab.ts'
 
@@ -151,6 +151,8 @@ export interface Evidence {
   t: number
   modalidade?: Modalidade
   producaoPropria?: boolean
+  /** Confiança opcional [0, 1] reportada pelo reconhecedor de fala (metadado de diagnóstico; não fabrica domínio). */
+  confiancaFala?: number
   /** Descrição factual para o cartão; não é usada para pontuar. */
   detalhe?: string
   /** Marca eventos de mera conclusão narrativa sem evidência observável. */
@@ -209,6 +211,40 @@ export interface Priorities {
   fraquezas: SkillWeakness[]
   interesses: string[]
   revisoes: VocabEntry[]
+}
+
+/** Limiar padrão (em dias) para considerar uma habilidade já demonstrada como estagnada. */
+export const ESTAGNACAO_DIAS_PADRAO = 14
+export const SKILLS_COMPREENSAO: readonly Skill[] = ['leitura', 'escuta']
+export const SKILLS_PRODUCAO: readonly Skill[] = ['fala', 'escrita', 'gramatica']
+
+export type EquilibrioPerfil =
+  | 'sem-dados'
+  | 'equilibrado'
+  | 'so-compreensao'
+  | 'so-producao'
+  | 'predominio-compreensao'
+  | 'predominio-producao'
+
+export interface SkillEstagnada {
+  skill: Skill
+  diasSemPratica: number
+  ultimo: number
+  demonstrado: number
+}
+
+export interface DiagnosticoPerfil {
+  totalDemonstrado: number
+  compreensao: number
+  producao: number
+  vocabulario: number
+  /** Fração de produção sobre (compreensão + produção), em [0, 1] (0 se ambos forem 0). */
+  proporcaoProducao: number
+  equilibrio: EquilibrioPerfil
+  /** Habilidades sem nenhuma demonstração autônoma (`demonstrado === 0`). */
+  zeradas: Skill[]
+  /** Habilidades com `demonstrado > 0` porém sem prática há >= limiar em relação a `now`. */
+  estagnadas: SkillEstagnada[]
 }
 
 export interface QuestRecommendation {
@@ -459,6 +495,34 @@ export function forecast(quest: QuestDef, level: Level): QuestForecast {
  * - Recuperação genuína sem assistência na 1ª tentativa: crédito pleno (1.0 demonstrado).
  * - Ajuda ou nova tentativa conta só como exposição, nunca como demonstração autônoma.
  */
+/**
+ * Confiança do reconhecedor de fala em [0, 1], ou `undefined` quando ausente/inválida.
+ * Única régua de saneamento de `Evidence.confiancaFala` (save e motores puros como o cloze).
+ * É metadado de diagnóstico: não entra em `scoreEvidence` enquanto a decisão 3 da auditoria estiver aberta.
+ */
+export function sanitizarConfiancaFala(valor: unknown): number | undefined {
+  if (typeof valor !== 'number' || !Number.isFinite(valor)) return undefined
+  return Math.min(1, Math.max(0, valor))
+}
+
+/**
+ * Abaixo deste `confidence` o reconhecedor de fala hesitou na transcrição. Régua única do aviso de fala
+ * (diálogo em src/ui/hud.ts e conversa livre em src/ui/conversa-livre.ts).
+ */
+export const CONFIANCA_FALA_BAIXA = 0.6
+
+/**
+ * Aviso honesto quando o microfone transcreveu com pouca certeza, ou `null` quando não há o que avisar.
+ * O jogo não mede pronúncia: o `confidence` do reconhecedor mistura pronúncia, ruído e microfone, então o texto
+ * não dá nota nem diz que a pronúncia está errada; só convida a conferir com o modelo. Não muda crédito.
+ * `0` exato é tratado como "não informado": há navegadores que mandam 0 em todo resultado final.
+ */
+export function avisoConfiancaFala(valor: unknown): string | null {
+  const c = sanitizarConfiancaFala(valor)
+  if (c === undefined || c <= 0 || c >= CONFIANCA_FALA_BAIXA) return null
+  return 'O microfone entendeu, mas com pouca certeza. O jogo não mede pronúncia: ouça o modelo e confira se soou igual.'
+}
+
 export function scoreEvidence(ev: Evidence): EvidenceScore {
   const assistsUsadas = [...new Set(ev.assists.filter((a): a is Exclude<Assist, 'nenhuma'> => a !== 'nenhuma'))]
 
@@ -469,9 +533,12 @@ export function scoreEvidence(ev: Evidence): EvidenceScore {
     return { demonstrado: 0, exposicao: 0.3, nivel: 'exposicao', fatorAssistencia: 0, assistsUsadas }
   }
 
+  const exigeProducaoPropria = ev.modalidade === 'fala-livre'
+    || ev.modalidade === 'escrita-curta'
+    || ev.modalidade === 'cloze'
   const assistido = assistsUsadas.length > 0 || ev.producaoPropria === false ||
     ev.modalidade === 'escolha-dialogo' ||
-    ((ev.modalidade === 'fala-livre' || ev.modalidade === 'escrita-curta') && ev.producaoPropria !== true)
+    (exigeProducaoPropria && ev.producaoPropria !== true)
   const pleno = !assistido && ev.firstTry
   return {
     demonstrado: pleno ? 1 : 0,
@@ -655,6 +722,71 @@ export function pedagogicalReward(evidences: Evidence[], lang?: string): Pedagog
 }
 
 /**
+ * Diagnóstico puro do perfil linguístico (nunca diminui `demonstrado`):
+ * reporta equilíbrio compreensão vs produção, habilidades ainda zeradas e habilidades estagnadas em relação a `now`.
+ */
+export function diagnosticoPerfil(
+  profile: LangProfile,
+  now?: number,
+  opts: { estagnacaoDias?: number } = {},
+): DiagnosticoPerfil {
+  const norm = normalizeLangProfile(profile)
+  const compreensao = round2(SKILLS_COMPREENSAO.reduce((sum, s) => sum + norm[s].demonstrado, 0))
+  const producao = round2(SKILLS_PRODUCAO.reduce((sum, s) => sum + norm[s].demonstrado, 0))
+  const vocabulario = round2(norm.vocabulario.demonstrado)
+  const totalDemonstrado = round2(SKILLS.reduce((sum, s) => sum + norm[s].demonstrado, 0))
+  const base = compreensao + producao
+  const proporcaoProducao = base > 0 ? round2(producao / base) : 0
+
+  let equilibrio: EquilibrioPerfil
+  if (compreensao === 0 && producao === 0) equilibrio = 'sem-dados'
+  else if (compreensao > 0 && producao === 0) equilibrio = 'so-compreensao'
+  else if (producao > 0 && compreensao === 0) equilibrio = 'so-producao'
+  else if (proporcaoProducao < 0.35) equilibrio = 'predominio-compreensao'
+  else if (proporcaoProducao > 0.65) equilibrio = 'predominio-producao'
+  else equilibrio = 'equilibrado'
+
+  const zeradas = SKILLS.filter(s => norm[s].demonstrado === 0)
+
+  const estagnadas: SkillEstagnada[] = []
+  const hasNow = typeof now === 'number' && Number.isFinite(now)
+  const limiarDias = Math.max(
+    1,
+    typeof opts.estagnacaoDias === 'number' && Number.isFinite(opts.estagnacaoDias)
+      ? opts.estagnacaoDias
+      : ESTAGNACAO_DIAS_PADRAO,
+  )
+  if (hasNow) {
+    const limiarMs = limiarDias * DAY_MS
+    for (const skill of SKILLS) {
+      const p = norm[skill]
+      if (p.demonstrado <= 0 || p.ultimo <= 0) continue
+      const decorridosMs = now - p.ultimo
+      if (decorridosMs >= limiarMs) {
+        estagnadas.push({
+          skill,
+          diasSemPratica: Math.floor(decorridosMs / DAY_MS),
+          ultimo: p.ultimo,
+          demonstrado: p.demonstrado,
+        })
+      }
+    }
+    estagnadas.sort((a, b) => b.diasSemPratica - a.diasSemPratica || SKILLS.indexOf(a.skill) - SKILLS.indexOf(b.skill))
+  }
+
+  return {
+    totalDemonstrado,
+    compreensao,
+    producao,
+    vocabulario,
+    proporcaoProducao,
+    equilibrio,
+    zeradas,
+    estagnadas,
+  }
+}
+
+/**
  * Calcula prioridades pedagógicas para orientar a escolha de aventuras:
  * - fraquezas: habilidades com menor proficiência demonstrada (priorizando onde há exposição sem demonstração),
  * - interesses: temas escolhidos pelo jogador,
@@ -664,15 +796,27 @@ export function priorities(
   profile: LangProfile,
   vocab: VocabStore,
   interesses: string[] = [],
-  opts: { lang?: string; now?: number; reviewLimit?: number } = {},
+  opts: { lang?: string; now?: number; reviewLimit?: number; estagnacaoDias?: number } = {},
 ): Priorities {
   const norm = normalizeLangProfile(profile)
+  const hasNow = typeof opts.now === 'number' && Number.isFinite(opts.now)
+  const limiarDias = Math.max(
+    1,
+    typeof opts.estagnacaoDias === 'number' && Number.isFinite(opts.estagnacaoDias)
+      ? opts.estagnacaoDias
+      : ESTAGNACAO_DIAS_PADRAO,
+  )
+  const limiarMs = limiarDias * DAY_MS
   const fraquezas: SkillWeakness[] = SKILLS
     .map(skill => {
       const p = norm[skill]
+      const estagnada = hasNow && p.demonstrado > 0 && p.ultimo > 0 && (opts.now! - p.ultimo) >= limiarMs
+      const diasParado = estagnada ? Math.floor((opts.now! - p.ultimo) / DAY_MS) : 0
       let motivo: string
       if (p.demonstrado === 0 && p.exposicao === 0) motivo = 'Ainda não praticada'
       else if (p.demonstrado === 0 && p.exposicao > 0) motivo = 'Só exposição assistida; falta demonstração própria'
+      else if (estagnada && p.exposicao > p.demonstrado * 2) motivo = `Muita exposição assistida e sem prática há ${diasParado} dias`
+      else if (estagnada) motivo = `Sem prática recente (há ${diasParado} dias)`
       else if (p.exposicao > p.demonstrado * 2) motivo = 'Muita exposição assistida em relação ao demonstrado'
       else motivo = 'Menor proficiência demonstrada no perfil'
       return { skill, demonstrado: p.demonstrado, exposicao: p.exposicao, ultimo: p.ultimo, motivo }
@@ -772,6 +916,8 @@ function normalizeEvidence(raw: unknown): Evidence | null {
     ev.modalidade = e.modalidade as Modalidade
   }
   if (typeof e.producaoPropria === 'boolean') ev.producaoPropria = e.producaoPropria
+  const confiancaFala = sanitizarConfiancaFala(e.confiancaFala)
+  if (confiancaFala !== undefined) ev.confiancaFala = confiancaFala
   if (typeof e.detalhe === 'string') ev.detalhe = e.detalhe
   if (typeof e.apenasConclusao === 'boolean') ev.apenasConclusao = e.apenasConclusao
   return ev
