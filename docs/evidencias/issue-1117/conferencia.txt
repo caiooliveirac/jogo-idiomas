@@ -1,0 +1,19 @@
+# 2026-12-18T14:59:29Z · conferência do recibo docs/evidencias/issue-1117/integridade.json
+
+$ npm run integridade -- --conferir docs/evidencias/issue-1117/integridade.json   # HEAD 0f7d60bc, com a evidência commitada
+recibo VALE para HEAD (0f7d60bc): npm run lexico && npm run check && npm run build → exit=0 na mesma árvore (sha256:0ceafbca2ea2a9a819615db4780937b6dbdb39421e2bb7f5988c95f50be55c79)
+  rodado em 8d5e71d0 · 2026-12-18T14:52:13.089Z · lexico 2.6s · check 389.6s · build 19.2s
+  léxico: dentro da régua · testes: 5978 em 337 arquivos · entrega: PASS · builds: 2
+exit=0
+
+$ npm run integridade -- --conferir docs/evidencias/issue-1117/integridade.json --ref fcd669b6   # squash simulado: git commit-tree HEAD^{tree} -p fd8ed9e0
+recibo VALE para fcd669b6c0d8e9ed715d3124c261a0dd23490bc4 (fcd669b6): npm run lexico && npm run check && npm run build → exit=0 na mesma árvore (sha256:0ceafbca2ea2a9a819615db4780937b6dbdb39421e2bb7f5988c95f50be55c79)
+  rodado em 8d5e71d0 · 2026-12-18T14:52:13.089Z · lexico 2.6s · check 389.6s · build 19.2s
+  léxico: dentro da régua · testes: 5978 em 337 arquivos · entrega: PASS · builds: 2
+exit=0
+
+$ npm run integridade -- --conferir docs/evidencias/issue-1117/integridade.json --ref fd8ed9e0   # base da rodada (mission/1068 antes desta correção)
+recibo NÃO vale para fd8ed9e0 (fd8ed9e0):
+  - impressão da árvore sha256:9afe889af1225274c3a55a334158ba6d431749c18f57e16bee71af3042bd1fc6 ≠ recibo sha256:0ceafbca2ea2a9a819615db4780937b6dbdb39421e2bb7f5988c95f50be55c79
+  mudou desde 8d5e71d0 (5): .claude/skills/jogo-verificar/SKILL.md, package.json, scripts/integridade.d.mts, scripts/integridade.mjs, src/core/integridade.test.ts
+exit=1
