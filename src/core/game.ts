@@ -44,6 +44,7 @@ import {
   activeInterior, interiorMapData, interiorNavigationTarget, interiorNpcPosition, restoreInteriorSession,
   type InteriorHistory, type InteriorSession, type SavedCityInteriors,
 } from './interiores.ts'
+import { normalizeContasPalavraMap, type ContasPalavraMapa } from './conta-palavra-estado.ts'
 import {
   avancarJanelaReencontros, normalizarProgressoTarefas, temProgressoTarefas, type ProgressoTarefas,
 } from './conversa/tarefa-estado.ts'
@@ -189,6 +190,8 @@ export interface State {
   orders: Record<string, OrderProgress>
   /** Progresso persistível das descobertas de informação orientadas a dados. */
   discoveries: Record<string, DiscoveryProgress>
+  /** Estado persistível das lousas de fiado ("Conta da palavra"). */
+  contas: ContasPalavraMapa
   /** Sessão ativa de interior (null quando o jogador está na rua). */
   interior: InteriorSession | null
   /** Histórico persistível de interiores visitados e fixtures inspecionadas nesta cidade. */
@@ -259,6 +262,8 @@ export interface Memory {
   orders?: Record<string, OrderProgress>
   /** Progresso persistido das descobertas de informação entre sessões. */
   discoveries?: Record<string, DiscoveryProgress>
+  /** Estado persistido das lousas de fiado ("Conta da palavra"). */
+  contas?: ContasPalavraMapa
   /** Estado persistido de interiores desta cidade ou mapa por cidade (compatível com `{ ...saved }`). */
   interiors?: SavedCityInteriors | Record<string, SavedCityInteriors>
   /** Timestamp base em ms para determinismo em testes. */
@@ -343,6 +348,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
     }
   }
   const discoveries = normalizeDiscoveriesMap(memory.discoveries)
+  const contas = normalizeContasPalavraMap(memory.contas)
   const tarefas = memory.tarefas ? normalizarProgressoTarefas(memory.tarefas) : undefined
   const rawCityInteriors = memory.interiors && typeof memory.interiors === 'object'
     ? ('visited' in memory.interiors || 'inspected' in memory.interiors || 'active' in memory.interiors)
@@ -371,7 +377,7 @@ export function newGame(city: CityContent, map: MapData, level: Level, memory: M
       ausenciaDias: memory.ultimaSessao && clockBase > memory.ultimaSessao ? Math.floor((clockBase - memory.ultimaSessao) / 86_400_000) : 0,
       boatCue: false, memoryRevision: 0, savedByChallenge, orders,
       npcMemory, completedStorylets, activeNpcFocus: null,
-      diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null, discoveries,
+      diary, freeExplore: memory.freeExplore ?? Boolean(savedCity), lastNpcAsk: null, lastProfessionResult: null, purchaseError: null, discoveries, contas,
       interior: restoredInterior.interior, interiorHistory: restoredInterior.history, interiorClosedNear: null,
       guideHighlight: null,
       ...(tarefas && temProgressoTarefas(tarefas) ? { tarefas } : {}),
