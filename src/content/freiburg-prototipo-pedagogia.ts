@@ -1,6 +1,8 @@
-// Dados puros da fatia jogável #1 ("Conta da palavra") em Freiburg.
+// Dados puros da fatia jogável da missão #1070 em Freiburg: finalista #1 do crivo, "Conta da palavra"
+// (lousa de fiado da Frau Hug, quitável também na banca da Frau Yilmaz).
 // Zona cidade:freiburg · zero DOM, zero rede, zero áudio inexistente, zero alteração em `semGlosa`.
-import type { ContaPalavraDef } from '../core/conta-palavra.ts'
+// Contrato e validação do manifesto: `src/core/prototipo-pedagogia.ts`; motor: `src/core/conta-palavra.ts`.
+import type { ContaPalavraDef, PrototipoPedagogiaDef } from '../core/prototipo-pedagogia.ts'
 
 export const CONTAS_FREIBURG: readonly ContaPalavraDef[] = [
   {
@@ -116,3 +118,23 @@ export const CONTAS_FREIBURG: readonly ContaPalavraDef[] = [
     },
   },
 ]
+
+/**
+ * Manifesto da fatia em Freiburg. Para tirar a mecânica do jogo, troque `ativo` para `false`:
+ * a lousa, a nota na margem do Caderno e a rota `?conta=` somem, e as contas salvas ficam intactas.
+ */
+export const PROTOTIPO_PEDAGOGIA_FREIBURG: PrototipoPedagogiaDef = {
+  v: 1,
+  id: 'freiburg-prototipo-conta-palavra',
+  mecanica: 'conta-palavra',
+  missao: 1070,
+  finalista: 1,
+  cityId: 'freiburg',
+  lang: 'de',
+  ativo: true,
+  niveis: ['A1', 'A2', 'B1'],
+  contas: CONTAS_FREIBURG,
+}
+
+/** Manifestos que o jogo lê (hoje só Freiburg; outra cidade entra com o próprio arquivo de dados). */
+export const PROTOTIPOS_PEDAGOGIA: readonly PrototipoPedagogiaDef[] = [PROTOTIPO_PEDAGOGIA_FREIBURG]

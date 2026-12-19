@@ -4,16 +4,24 @@
 // persistência/migração retrocompatível, invariantes de Freiburg e renderização HTML/RTL segura.
 // 17–18 (#1135): teto por idioma sem sobrescrever a conta aberta e o caminho do jogador ponta a ponta
 // por nível (balcão → humor → save → nova visita → quitação noutro morador → save), sem navegador.
+// 19–21 (#1138): manifesto da fatia (`prototipo-pedagogia.ts` + `freiburg-prototipo-pedagogia.ts`) confere com
+// o conteúdo real de Freiburg, recusa dado quebrado e liga/desliga a mecânica sem perder o save.
 import { describe, expect, it } from 'vitest'
-import { CONTAS_FREIBURG } from '../content/freiburg-contas.ts'
+import {
+  CONTAS_FREIBURG,
+  PROTOTIPO_PEDAGOGIA_FREIBURG,
+  PROTOTIPOS_PEDAGOGIA,
+} from '../content/freiburg-prototipo-pedagogia.ts'
 import { curriculoDe } from '../content/curriculo/de.ts'
 import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import {
   abrirContaPalavra,
+  contaDaRota,
   contaProxima,
   contaQueBloqueia,
   contasAbertasDoIdioma,
+  contasAtivas,
   normalizeContaPalavra,
   normalizeContasPalavraMap,
   notaMargemConta,
@@ -24,10 +32,12 @@ import {
   tentarQuitarConta,
   textoEntregaResposta,
   validarContaDef,
+  validarPrototipoPedagogia,
   visitarContaPalavra,
   type ContaPalavraDef,
   type ContaPalavraEstado,
-} from './conta-palavra.ts'
+  type PrototipoPedagogiaDef,
+} from './prototipo-pedagogia.ts'
 import { newGame, npcPos, type Game } from './game.ts'
 import { migrate, saveV, scoreEvidence } from './pedagogia.ts'
 import { LEVELS, type Level } from './types.ts'
@@ -721,5 +731,84 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
       pertoDe(g3, outro)
       expect(contaProxima(g3, CONTAS_FREIBURG)?.modo).not.toBe('transferencia')
     }
+  })
+
+  it('19. manifesto de Freiburg confere com o conteúdo real e é o que o jogo oferece', () => {
+    for (const proto of PROTOTIPOS_PEDAGOGIA) {
+      const city = world.cities[proto.cityId as keyof typeof world.cities]
+      expect(city, proto.id).toBeDefined()
+      expect(validarPrototipoPedagogia(proto, city.content)).toEqual({ ok: true, erros: [] })
+    }
+    expect(PROTOTIPO_PEDAGOGIA_FREIBURG).toMatchObject({ mecanica: 'conta-palavra', missao: 1070, finalista: 1, ativo: true })
+    expect(PROTOTIPO_PEDAGOGIA_FREIBURG.niveis).toEqual([...LEVELS])
+    // O que `main.ts` liga (`contasAtivas(PROTOTIPOS_PEDAGOGIA)`) é exatamente a lousa de Freiburg.
+    expect(contasAtivas(PROTOTIPOS_PEDAGOGIA).map(c => c.id)).toEqual(CONTAS_FREIBURG.map(c => c.id))
+    expect(contaDaRota(PROTOTIPOS_PEDAGOGIA, ` ${CONTA_TUETE.id} `, 'freiburg')).toBe(CONTA_TUETE)
+    expect(contaDaRota(PROTOTIPOS_PEDAGOGIA, CONTA_TUETE.id, 'dublin')).toBeNull()
+    expect(contaDaRota(PROTOTIPOS_PEDAGOGIA, 'conta-inexistente', 'freiburg')).toBeNull()
+    expect(contaDaRota(PROTOTIPOS_PEDAGOGIA, '  ', 'freiburg')).toBeNull()
+    expect(contaDaRota(PROTOTIPOS_PEDAGOGIA, null, 'freiburg')).toBeNull()
+  })
+
+  it('20. validarPrototipoPedagogia recusa manifesto que cita morador, idioma, nível ou termo que não existem', () => {
+    const { content } = world.cities.freiburg
+    const base = PROTOTIPO_PEDAGOGIA_FREIBURG
+    const comConta = (patch: Partial<ContaPalavraDef>): PrototipoPedagogiaDef => ({ ...base, contas: [{ ...CONTA_TUETE, ...patch }] })
+    const erros = (proto: PrototipoPedagogiaDef) => validarPrototipoPedagogia(proto, content).erros.join(' | ')
+
+    expect(erros(comConta({ donoNpcId: 'padeiro-fantasma' }))).toContain('dono "padeiro-fantasma" não mora na cidade')
+    expect(erros(comConta({ transferenciaNpcIds: ['ninguem'], transferenciaNomes: { ninguem: 'Ninguém' } })))
+      .toContain('"ninguem" não mora na cidade')
+    expect(erros(comConta({ transferenciaNpcIds: ['hug'], transferenciaNomes: { hug: 'Frau Hug' } }))).toContain('é o próprio dono')
+    expect(erros(comConta({ transferenciaNomes: {} }))).toContain('sem nome na tela')
+    expect(erros(comConta({ termo: 'das Flugzeug' }))).toContain('fora do léxico da cidade')
+    expect(erros(comConta({ lang: 'en' }))).toContain('idioma en fora do manifesto')
+    expect(erros(comConta({ cityId: 'dublin' }))).toContain('cidade dublin fora do manifesto')
+    expect(erros(comConta({ skill: 'fala' } as unknown as Partial<ContaPalavraDef>))).toContain('skill inválida')
+    expect(erros({ ...base, contas: [CONTA_TUETE, CONTA_TUETE] })).toContain('id repetido')
+    expect(erros({ ...base, contas: [] })).toContain('nenhuma lousa')
+    expect(erros({ ...base, niveis: ['A1', 'A2'] })).toContain('nível B1 fora da fatia')
+    expect(erros({ ...base, lang: 'en' })).toContain('idioma do manifesto (en) difere da cidade (de)')
+    expect(erros({ ...base, cityId: 'dublin' })).toContain('cidade do manifesto (dublin) difere do conteúdo (freiburg)')
+    expect(erros({ ...base, mecanica: 'tarde-no-balcao' } as unknown as PrototipoPedagogiaDef)).toContain('mecânica sem fatia')
+    expect(erros({ ...base, finalista: 4 } as unknown as PrototipoPedagogiaDef)).toContain('finalista fora do Top 3')
+    expect(erros({ ...base, ativo: 'sim' } as unknown as PrototipoPedagogiaDef)).toContain('ativo precisa ser true ou false')
+    expect(validarPrototipoPedagogia({ ...base, v: 2 } as unknown as PrototipoPedagogiaDef, content).ok).toBe(false)
+  })
+
+  it('21. interruptor reversível: ativo=false tira lousa, margem e rota do jogo; religar devolve a mesma conta salva', () => {
+    const desligado: PrototipoPedagogiaDef = { ...PROTOTIPO_PEDAGOGIA_FREIBURG, ativo: false }
+    const dono = CONTA_TUETE.donoNpcId
+    const outro = CONTA_TUETE.transferenciaNpcIds[0]
+    const pertoDe = (g: Game, npcId: string) => {
+      const p = npcPos(g, npcId)
+      g.state.player = { x: p.x, z: p.z }
+    }
+
+    // Jogador abre a lousa com a fatia ligada (erro plausível: humor, item sai, conta aberta).
+    const g = makeGame('A1')
+    pertoDe(g, dono)
+    expect(contaProxima(g, contasAtivas([PROTOTIPO_PEDAGOGIA_FREIBURG]))).toMatchObject({ modo: 'dono' })
+    visitarContaPalavra(g, CONTA_TUETE, { now: NOW })
+    expect(tentarQuitarConta(g, CONTA_TUETE, 'Käse', { npcId: dono, now: NOW + 1000 })).toMatchObject({ segue: true, quitou: false })
+
+    // Desligada: nada se oferece no balcão nem na banca, a margem some e a rota direta não abre.
+    expect(validarPrototipoPedagogia(desligado, world.cities.freiburg.content).ok).toBe(true)
+    expect(contasAtivas([desligado])).toEqual([])
+    expect(contaProxima(g, contasAtivas([desligado]))).toBeNull()
+    pertoDe(g, outro)
+    expect(contaProxima(g, contasAtivas([desligado]))).toBeNull()
+    expect(renderContaMargemHtml(contasAtivas([desligado]), g.state.contas, 'freiburg', 'A1')).toBe('')
+    expect(contaDaRota([desligado], CONTA_TUETE.id, 'freiburg')).toBeNull()
+
+    // O save não depende do interruptor: a conta aberta atravessa saveV → migrate intacta.
+    const salvo = migrate(saveV({ visitas: 1, profile: g.state.profile, vocab: g.state.vocab, contas: g.state.contas }))
+    expect(salvo.contas?.[CONTA_TUETE.id]).toMatchObject({ status: 'aberta', tentativas: 1 })
+
+    // Religada: a mesma lousa volta e pode ser quitada por transferência na banca.
+    const g2 = makeGame('A1', { contas: salvo.contas, vocab: salvo.vocab, profile: salvo.profile })
+    pertoDe(g2, outro)
+    expect(contaProxima(g2, contasAtivas([PROTOTIPO_PEDAGOGIA_FREIBURG]))).toMatchObject({ modo: 'transferencia', npcId: outro })
+    expect(contaDaRota([PROTOTIPO_PEDAGOGIA_FREIBURG], CONTA_TUETE.id, 'freiburg')).toBe(CONTA_TUETE)
   })
 })

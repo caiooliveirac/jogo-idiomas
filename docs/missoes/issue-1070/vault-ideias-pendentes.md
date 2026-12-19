@@ -1,6 +1,6 @@
 # Payload pendente para o vault (`caiooliveirac/jogo-idiomas-vault`) — #1070 (partes t3, t4, cor1 e r2t6)
 
-> **Estado do protótipo (18/12/2026):** a fatia #1 (**Conta da palavra**) está **implementada** em `mission/1070` nos arquivos reais [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts), [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`src/content/freiburg-contas.ts`](../../../src/content/freiburg-contas.ts) e [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), com 18 testes em [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) e capturas em [`docs/evidencias/issue-1099/`](../../evidencias/issue-1099/metricas-ui.json). A spec alinhada ao código está em [`crivo-e-finalistas.md`](crivo-e-finalistas.md) §4–§5.
+> **Estado do protótipo (18/12/2026):** a fatia #1 (**Conta da palavra**) está **implementada** em `mission/1070` nos arquivos reais [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) (entrada da fatia: manifesto, validação e interruptor `ativo`), [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts) (motor), [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`src/content/freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) (dados de Freiburg e manifesto) e [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), com 21 testes em [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) e capturas em [`docs/evidencias/issue-1099/`](../../evidencias/issue-1099/metricas-ui.json). A spec alinhada ao código está em [`crivo-e-finalistas.md`](crivo-e-finalistas.md) §4–§5.
 
 > **Estado do push no vault:** **PENDENTE (não enviado por falta de acesso neste ambiente).**
 >
@@ -80,7 +80,7 @@ Pedido do Caio: gerar mecânicas de aprendizado nativas da aventura (sem cara de
 ## Referências no repositório do jogo
 
 - Crivo completo e spec técnica da fatia #1 (alinhada ao código): `docs/missoes/issue-1070/crivo-e-finalistas.md`
-- Protótipo jogável: `src/core/conta-palavra.ts`, `src/content/freiburg-contas.ts`, `src/ui/conta-palavra.ts`; abrir com `?conta=freiburg-conta-tuete&nivel=A1`
+- Protótipo jogável: `src/core/prototipo-pedagogia.ts`, `src/core/conta-palavra.ts`, `src/content/freiburg-prototipo-pedagogia.ts`, `src/ui/conta-palavra.ts`; abrir com `?conta=freiburg-conta-tuete&nivel=A1`
 ```
 
 ---
@@ -89,8 +89,8 @@ Pedido do Caio: gerar mecânicas de aprendizado nativas da aventura (sem cara de
 
 ```markdown
 - Estado: missão #1070 em `mission/1070`; fatia #1 Conta da palavra implementada (t4 #1099, cor1 #1128, r2t6 #1132); vault sem push neste container.
-- Mudou: crivo das 15 propostas e Top 3 (#1 Conta da palavra, #2 Ferramenta com o nome errado, #3 Tarde no balcão); protótipo em `src/core/conta-palavra.ts`, `src/content/freiburg-contas.ts` e `src/ui/conta-palavra.ts` (rótulos genéricos); spec alinhada em `crivo-e-finalistas.md`.
-- Verificado: 18 testes em `prototipo-pedagogia.test.ts`, `npm run check` e `build` verdes; capturas Chromium em `docs/evidencias/issue-1099/`; `metas.ts`, `vault-patch.md` e `pedagogia.md` intocados.
+- Mudou: crivo das 15 propostas e Top 3 (#1 Conta da palavra, #2 Ferramenta com o nome errado, #3 Tarde no balcão); protótipo em `src/core/prototipo-pedagogia.ts`, `src/core/conta-palavra.ts`, `src/content/freiburg-prototipo-pedagogia.ts` e `src/ui/conta-palavra.ts` (rótulos genéricos); spec alinhada em `crivo-e-finalistas.md`.
+- Verificado: 21 testes em `prototipo-pedagogia.test.ts`, `npm run check` e `build` verdes; capturas Chromium em `docs/evidencias/issue-1099/`; `metas.ts`, `vault-patch.md` e `pedagogia.md` intocados.
 - Próximo: Caio jogar `?conta=freiburg-conta-tuete` (A1/A2/B1) no preview e decidir se escala.
 - Pendências: aplicar este payload em `ideias.md` e `conversas/` com `gh`/Mac; sem issue nem eixo em `metas.ts` antes do sim do Caio.
 ```
