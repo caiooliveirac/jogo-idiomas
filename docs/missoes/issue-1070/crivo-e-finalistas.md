@@ -83,7 +83,7 @@ Símbolos na coluna 9-itens: `✓` atende · `~` atende com ressalva/ajuste · `
 1. **Resolve uma lacuna estrutural do jogo inteiro, não só uma cena avulsa:** hoje, quando o jogador pede glosa ou erra uma palavra, a regra P-26 marca 0 demonstrado e a conversa termina — o jogador não leva um objeto social concreto que o convide a voltar sem culpa. A lousa de fiado transforma P-26 em **fantasia jogável** (o pão sai, o giz fica na lousa e na margem do Wanderbuch).
 2. **Única das 15 que une recuperação espaçada + transferência entre moradores (`reutilizacao`) no mesmo ciclo:** quitar `die Tüte` tanto na Frau Hug (onde abriu) quanto na banca da Frau Yilmaz (outro morador, outra compra!) prova domínio transferível de verdade — usando `vocab.ts` e `pedagogia.ts` reais sem criar SRS paralelo.
 3. **A fantasia funciona 100% já numa fatia pequena e reversível:** diferentemente de #2 (cuja travessia física pela praça pede encenação entre dois locais no 3D para atingir o auge) ou #3 (que precisa de dois diálogos sequenciais de fregueses), a lousa de fiado da #1 é tátil, imediata e divertida num único painel de papel-e-giz ligado à Bäckerei Hug, à banca da Frau Yilmaz e ao Caderno — **e ainda incorpora reformulação bem-humorada quando o jogador erra com um par plausível** (`Käse`, `Boot`, `Apfel`)!
-4. **Arquitetura limpa para "nenhum ganho fica preso a uma cidade" (09/12):** nasce como motor puro e agnóstico em `src/core/conta-palavra.ts` + dado isolado em `src/content/freiburg-contas.ts`, pronto para virar eixo em `src/core/metas.ts` **somente se e quando o Caio aprovar**.
+4. **Arquitetura limpa para "nenhum ganho fica preso a uma cidade" (09/12):** nasce como motor puro e agnóstico em `src/core/conta-palavra.ts` (com a entrada da fatia em `src/core/prototipo-pedagogia.ts`) + dado isolado em `src/content/freiburg-prototipo-pedagogia.ts`, pronto para virar eixo em `src/core/metas.ts` **somente se e quando o Caio aprovar**.
 
 ### Decisões que só o Caio precisa aprovar antes de escalar
 
@@ -263,10 +263,10 @@ export interface ContaProximaMatch {
 
 ---
 
-### 4.2. Dados isolados em `src/content/freiburg-contas.ts`
+### 4.2. Dados isolados em `src/content/freiburg-prototipo-pedagogia.ts`
 
 - **Zona:** `cidade:freiburg` (padrão `src/content/freiburg-*` já listado em `zonas.json`!).
-- **Pureza (`validateContentPurity`):** contém **apenas** `import type { ContaPalavraDef } from '../core/conta-palavra.ts'` e o array constante `CONTAS_FREIBURG: readonly ContaPalavraDef[]`. Zero DOM, zero rede, zero áudio inexistente.
+- **Pureza (`validateContentPurity`):** contém **apenas** `import type { ContaPalavraDef, PrototipoPedagogiaDef } from '../core/prototipo-pedagogia.ts'`, o array constante `CONTAS_FREIBURG: readonly ContaPalavraDef[]` e o manifesto `PROTOTIPO_PEDAGOGIA_FREIBURG` (`mecanica: 'conta-palavra'`, `missao: 1070`, `finalista: 1`, `niveis: ['A1','A2','B1']`, `ativo: true`), listado em `PROTOTIPOS_PEDAGOGIA`. Zero DOM, zero rede, zero áudio inexistente.
 - **1 situação completa em Freiburg nos 3 níveis (`A1`, `A2`, `B1`), mesmo `id: 'freiburg-conta-tuete'`:**
   - `lang: 'de'`, `cityId: 'freiburg'`, `modalidade: 'escrita-curta'`, `skill: 'escrita'`.
   - `termo: 'die Tüte'` (já existe em `freiburg.lexicon`: `{ de: 'die Tüte', pt: 'o saquinho', re: 'Tüte' }`).
@@ -331,13 +331,13 @@ export interface ContaProximaMatch {
      - `abriu: false` (teto por idioma) → o cartão não abre e a conta aberta fica intacta.
      - Botões: `help` → `registrarAjudaConta(..., 'glosa')`; `leave` → `sairDaContaSemTravar`; `toggle-transfer` troca o morador ativo; `close` e toque no fundo fecham. Cada ação chama `onPersist` (save).
 3. **[`src/ui/hud.ts`](../../../src/ui/hud.ts)**: `HudPedagogyHooks.contas` e `onOpenConta(match)`; o botão `#acao` mostra o rótulo de `contaProxima` perto da `hug` (ou da `yilmaz` com conta aberta) sem roubar prioridade de conversa, convite, ação, portal, encomenda ou descoberta.
-4. **[`src/main.ts`](../../../src/main.ts)**: `CONTAS_PALAVRA = CONTAS_FREIBURG`; rota direta **`?conta=freiburg-conta-tuete`** (com `&nivel=A1|A2|B1`, padrão `A1`) que pula o início e abre a lousa; `#conta-palavra` na lista de painéis bloqueantes; tecla de ação abre a lousa próxima; ganchos `contaMargem`/`abrirConta` para o Caderno.
+4. **[`src/main.ts`](../../../src/main.ts)**: `CONTAS_PALAVRA = contasAtivas(PROTOTIPOS_PEDAGOGIA)` (só manifestos com `ativo: true`); rota direta **`?conta=freiburg-conta-tuete`** resolvida por `contaDaRota` (com `&nivel=A1|A2|B1`, padrão `A1`) que pula o início e abre a lousa; `#conta-palavra` na lista de painéis bloqueantes; tecla de ação abre a lousa próxima; ganchos `contaMargem`/`abrirConta` para o Caderno.
 5. **[`src/ui/painel.ts`](../../../src/ui/painel.ts)**: a aba Caderno anexa `contaMargem(g)` e liga os botões `data-abrir-conta`.
 6. **[`src/ui/painel.css`](../../../src/ui/painel.css)**: classes `.conta-*` só com variáveis de `:root` em `index.html` (zero `#hex` novo, `tema.test.ts` verde), `width: min(520px, calc(100% - 16px))`, `overflow-wrap: anywhere` e alvos `>= 44px`.
 
 ---
 
-### 4.4. Testes automatizados em `src/core/prototipo-pedagogia.test.ts` (18 testes)
+### 4.4. Testes automatizados em `src/core/prototipo-pedagogia.test.ts` (21 testes)
 
 Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) (Vitest, sem navegador; cobre `REQ-3` e `REQ-4`).
 
@@ -359,27 +359,31 @@ Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pe
 16. **`validarContaDef` recusa dado que vaza a resposta** — lousa, `situacaoTransferenciaDe` e nomes com a resposta são recusados; em japonês a busca é por caractere contíguo (`レジ袋はいりますか` entrega `袋`, `パンはいりますか` não).
 17. **teto por idioma não sobrescreve a conta aberta (cor2, #1135)** — com a `Tüte` aberta, uma 2ª conta em alemão: `visitarContaPalavra` devolve `abriu: false`; `registrarAjudaConta` devolve `null`; `tentarQuitarConta` com `Eine Tüte, bitte.`, a forma da 2ª, `Käse` e vazio devolve `teto-idioma` sem mudar contas, memória dos moradores, perfil, vocab nem `memoryRevision`; balcão e margem não oferecem a lousa barrada; quitada a 1ª, a 2ª abre. Sem a correção, o teste falha (`quitada-limpa` na conta errada).
 18. **caminho do jogador ponta a ponta, sem navegador, em A1/A2/B1 (cor2, #1135)** — balcão da Hug (`contaProxima` → `visitarContaPalavra` → cartão sem a resposta) → `Käse` vira humor (afinidade igual, 0 demonstrado) → copiar a forma revelada é `exposicao-assistida` → sair sem travar → **save real** (`saveV` → `migrate` → `newGame`) com a conta aberta e a palavra na fila → outro dia, banca da Yilmaz por transferência numa rodada nova sem ajuda → quita com `demonstrado: 0` e exposição > 0 (P-26: não foi a 1ª tentativa) → save de novo: quitada e transferida, cartão sem formulário e com o termo. Controle no mesmo nível: quem acerta de primeira sem ajuda tem `demonstrado: 1`.
+19. **manifesto de Freiburg confere com o conteúdo real (cor3, #1138)** — `validarPrototipoPedagogia(PROTOTIPO_PEDAGOGIA_FREIBURG, freiburg)` sem erros; `contasAtivas(PROTOTIPOS_PEDAGOGIA)` (o que `main.ts` liga) é exatamente a lousa de Freiburg; `contaDaRota` abre só id existente da cidade em jogo.
+20. **manifesto quebrado é recusado (cor3, #1138)** — dono ou morador de transferência que não mora na cidade, transferência para o próprio dono ou sem nome, termo fora do léxico, idioma/cidade divergentes, `skill: 'fala'`, id repetido, lista vazia, nível B1 ausente, mecânica sem fatia, finalista fora do Top 3, `ativo` não booleano e versão errada.
+21. **interruptor reversível (cor3, #1138)** — com `ativo: false`, nem balcão nem banca oferecem a lousa, a margem do Caderno fica vazia e a rota `?conta=` não abre; a conta aberta atravessa `saveV` → `migrate` intacta e, religada, a mesma lousa volta e se oferece por transferência.
 
 ---
 
 ## 5. Estado da implementação, regressões e o que só o Caio julga
 
-**Implementado** em `mission/1070` (`t4` #1099 + `cor1` #1128 + `r2t6` #1132 + `cor2` #1135):
+**Implementado** em `mission/1070` (`t4` #1099 + `cor1` #1128 + `r2t6` #1132 + `cor2` #1135 + `cor3` #1138):
 
 | Parte | Arquivo |
 |---|---|
 | Estado e normalização | [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts) |
 | Motor puro | [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts) |
 | Persistência | [`src/core/pedagogia.ts`](../../../src/core/pedagogia.ts), [`src/core/game.ts`](../../../src/core/game.ts), [`src/ui/pedagogia-bridge.ts`](../../../src/ui/pedagogia-bridge.ts) |
-| Dados de Freiburg | [`src/content/freiburg-contas.ts`](../../../src/content/freiburg-contas.ts) |
+| Entrada da fatia (manifesto, validação, interruptor) | [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) |
+| Dados de Freiburg e manifesto | [`src/content/freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) |
 | Interface | [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), [`src/ui/painel.css`](../../../src/ui/painel.css), [`src/ui/hud.ts`](../../../src/ui/hud.ts), [`src/ui/painel.ts`](../../../src/ui/painel.ts), [`src/main.ts`](../../../src/main.ts), [`index.html`](../../../index.html) |
-| Testes (18) | [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) |
+| Testes (21) | [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) |
 | Capturas e medidas (Chromium, build atual) | [`metricas-ui.json`](../../evidencias/issue-1099/metricas-ui.json), [`conta-390-aberta.jpg`](../../evidencias/issue-1099/conta-390-aberta.jpg), [`conta-390-humor.jpg`](../../evidencias/issue-1099/conta-390-humor.jpg), [`conta-1280-aberta.jpg`](../../evidencias/issue-1099/conta-1280-aberta.jpg), [`conta-1280-quitada.jpg`](../../evidencias/issue-1099/conta-1280-quitada.jpg) |
 
 **Regressões vigiadas:**
 - `docs/vault-patch.md`, `docs/pedagogia.md` e `src/core/metas.ts`: **não alterados** (nenhum eixo novo antes do sim do Caio).
 - `public/`: nenhum ativo nem `.mp3` novo.
-- `npm run zonas`: o motor (`src/core/conta-palavra*.ts`, `pedagogia.ts`, `game.ts`, `src/ui/*`, `src/main.ts`, `index.html`) fica em `motor`; os dados (`src/content/freiburg-contas.ts`) em `cidade:freiburg`; `docs/missoes/**` e `docs/evidencias/**` em `livre`. Tudo isolado e reversível.
+- `npm run zonas`: o motor (`src/core/conta-palavra*.ts`, `src/core/prototipo-pedagogia.ts`, `pedagogia.ts`, `game.ts`, `src/ui/*`, `src/main.ts`, `index.html`) fica em `motor`; os dados (`src/content/freiburg-prototipo-pedagogia.ts`) em `cidade:freiburg`; `docs/missoes/**` e `docs/evidencias/**` em `livre`. Tudo isolado e reversível.
 
 **Checklist curto para o julgamento humano do Caio (no preview):**
 - [ ] Abrir `?conta=freiburg-conta-tuete` em `&nivel=A1`, `A2` e `B1`: a lousa e a fala do balcão parecem i+1 em cada nível, e nada na tela entrega `Tüte` antes da ajuda?

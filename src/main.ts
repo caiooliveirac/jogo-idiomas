@@ -4,8 +4,8 @@ import { baseDoRelogio } from './core/tempo.ts'
 import { world } from './content/world.ts'
 import { DISCOVERIES } from './content/descobertas/index.ts'
 import { ORDERS } from './content/encomendas/index.ts'
-import { CONTAS_FREIBURG } from './content/freiburg-contas.ts'
-import { contaProxima } from './core/conta-palavra.ts'
+import { PROTOTIPOS_PEDAGOGIA } from './content/freiburg-prototipo-pedagogia.ts'
+import { contaDaRota, contaProxima, contasAtivas } from './core/prototipo-pedagogia.ts'
 import { createContaPalavraController, renderContaMargemHtml } from './ui/conta-palavra.ts'
 import { resetStationPanel, stationPanel } from './ui/trem.ts'
 import {
@@ -369,7 +369,8 @@ const discoveryCtrl = createDiscoveryController({
   onOpen: () => stopAudio(),
 })
 
-const CONTAS_PALAVRA = CONTAS_FREIBURG
+// Fatia da missão #1070: só as lousas dos manifestos ligados (`ativo`) entram no jogo.
+const CONTAS_PALAVRA = contasAtivas(PROTOTIPOS_PEDAGOGIA)
 const contaPalavraCtrl = createContaPalavraController({
   container: document.querySelector('#conta-palavra') as HTMLElement,
   getGame: () => ref.current,
@@ -1495,7 +1496,7 @@ function telaInicialOuJogo() {
   }
   const contaParam = params.get('conta')?.trim()
   if (contaParam) {
-    const contaDef = CONTAS_PALAVRA.find(c => c.id === contaParam && c.cityId === cityId)
+    const contaDef = contaDaRota(PROTOTIPOS_PEDAGOGIA, contaParam, cityId)
     if (contaDef) {
       ;(document.querySelector('#inicio') as HTMLElement).hidden = true
       start(pre && LEVELS.includes(pre) ? pre : 'A1')
