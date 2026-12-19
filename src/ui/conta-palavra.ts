@@ -1,12 +1,12 @@
 // Interface HTML pura e controlador DOM da mecânica "Conta da palavra" (#conta-palavra).
 // Zero emojis novos (usa `ic()` de `src/ui/icones.ts`), 100% escapado com `esc()`, suporte RTL via `rtlAttr()`.
 import {
-  abrirContaPalavra,
+  contaQueBloqueia,
   notaMargemConta,
-  novaTentativaSemAjuda,
   registrarAjudaConta,
   sairDaContaSemTravar,
   tentarQuitarConta,
+  visitarContaPalavra,
   type ContaPalavraDef,
   type ContaPalavraEstado,
   type ContasPalavraMapa,
@@ -162,7 +162,8 @@ export function renderContaMargemHtml(
   cityId: string,
   level: Level,
 ): string {
-  const daCidade = defs.filter(d => d.cityId === cityId)
+  // Lousa barrada pelo teto de 1 dívida por idioma não aparece: o botão não abriria nada.
+  const daCidade = defs.filter(d => d.cityId === cityId && !contaQueBloqueia(contas, d))
   if (!daCidade.length) return ''
   const itens = daCidade.map(def => {
     const est = contas[def.id]
@@ -275,22 +276,15 @@ export function createContaPalavraController(deps: ContaPalavraControllerDeps): 
     open(def, opts) {
       const g = deps.getGame()
       if (!g) return
+      // Regra da visita no motor puro (abre, rodada nova sem ajuda ou ajuda ainda à vista).
+      const visita = visitarContaPalavra(g, def)
+      // Teto de 1 dívida por idioma: a lousa não abre e a conta que segue aberta fica intacta.
+      if (!visita.abriu) return
       deps.onOpen?.()
       activeDef = def
       activeNpcId = opts?.npcId ?? def.donoNpcId
       lastResult = null
-      const prev = g.state.contas[def.id]
-      if (!prev) {
-        abrirContaPalavra(g, def)
-        showHelp = false
-      } else if (prev.status === 'aberta' && prev.tentativas > 0 && prev.assistsRodada.length > 0) {
-        // Nova visita após uma rodada assistida anterior: limpa a assistência para tentar sem colar,
-        // mantendo `tentativas` histórico honesto para a regra P-26.
-        novaTentativaSemAjuda(g, def)
-        showHelp = false
-      } else {
-        showHelp = prev.assistsRodada.length > 0
-      }
+      showHelp = visita.mostrarAjuda
       deps.onPersist()
       deps.container.hidden = false
       render()

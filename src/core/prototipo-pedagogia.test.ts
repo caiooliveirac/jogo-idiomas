@@ -2,6 +2,8 @@
 // Cobre contrato de definição, A1/A2/B1 sem bloqueio, evidência honesta (P-26),
 // transferência entre moradores, erro com humor sem trava, ponte PT, teto 1/idioma,
 // persistência/migração retrocompatível, invariantes de Freiburg e renderização HTML/RTL segura.
+// 17–18 (#1135): teto por idioma sem sobrescrever a conta aberta e o caminho do jogador ponta a ponta
+// por nível (balcão → humor → save → nova visita → quitação noutro morador → save), sem navegador.
 import { describe, expect, it } from 'vitest'
 import { CONTAS_FREIBURG } from '../content/freiburg-contas.ts'
 import { curriculoDe } from '../content/curriculo/de.ts'
@@ -10,6 +12,7 @@ import { world } from '../content/world.ts'
 import {
   abrirContaPalavra,
   contaProxima,
+  contaQueBloqueia,
   contasAbertasDoIdioma,
   normalizeContaPalavra,
   normalizeContasPalavraMap,
@@ -21,6 +24,7 @@ import {
   tentarQuitarConta,
   textoEntregaResposta,
   validarContaDef,
+  visitarContaPalavra,
   type ContaPalavraDef,
   type ContaPalavraEstado,
 } from './conta-palavra.ts'
@@ -572,5 +576,150 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     }
     expect(textoEntregaResposta(defJa, 'A1', 'レジ袋はいりますか')).toBe('袋')
     expect(textoEntregaResposta(defJa, 'A1', 'パンはいりますか')).toBeNull()
+  })
+
+  it('17. teto por idioma: tentar a 2ª lousa não abre, não quita nem reescreve a conta que segue aberta', () => {
+    const g = makeGame('A1')
+    abrirContaPalavra(g, CONTA_TUETE, { now: NOW })
+    const segundaDe: ContaPalavraDef = { ...CONTA_TUETE, id: 'freiburg-conta-brot', termo: 'das Brot', termoPt: 'o pão' }
+    expect(contaQueBloqueia(g.state.contas, segundaDe)?.contaId).toBe(CONTA_TUETE.id)
+    expect(contaQueBloqueia(g.state.contas, CONTA_TUETE)).toBeNull()
+
+    const contasAntes = structuredClone(g.state.contas)
+    const memoriaAntes = structuredClone(g.state.npcMemory)
+    const escritaAntes = structuredClone(g.state.profile.de.escrita)
+    const vocabAntes = Object.keys(g.state.vocab.entries).sort()
+    const revisaoAntes = g.state.memoryRevision
+
+    // A visita à lousa barrada não abre nada.
+    expect(visitarContaPalavra(g, segundaDe, { now: NOW + 500 }))
+      .toEqual({ abriu: false, motivo: 'teto-idioma', bloqueadaPor: CONTA_TUETE.id, mostrarAjuda: false })
+    expect(g.state.contas).toEqual(contasAntes)
+
+    // Mesmo chamando o motor direto, a ajuda da lousa barrada não marca a rodada da conta aberta...
+    expect(registrarAjudaConta(g, segundaDe, 'glosa', NOW + 700)).toBeNull()
+    expect(g.state.contas).toEqual(contasAntes)
+    // ...e nenhuma entrada, nem a forma que quitaria a conta aberta, quita ou regrava alguma coisa.
+    for (const entrada of ['Eine Tüte, bitte.', 'Das Brot, bitte.', 'Käse', '']) {
+      const res = tentarQuitarConta(g, segundaDe, entrada, { now: NOW + 1000 })
+      expect(res).toMatchObject({ desfecho: 'teto-idioma', quitou: false, segue: true, bloqueadaPor: CONTA_TUETE.id })
+      expect(scoreEvidence(res.evidence).demonstrado).toBe(0)
+      expect(textoEntregaResposta(CONTA_TUETE, 'A1', `${res.falaDe} ${res.falaPt}`)).toBeNull()
+      expect(g.state.contas, entrada).toEqual(contasAntes)
+      expect(g.state.contas[segundaDe.id]).toBeUndefined()
+    }
+    expect(g.state.contas[CONTA_TUETE.id].status).toBe('aberta')
+    expect(g.state.contas[CONTA_TUETE.id].notaMargem).not.toContain('Brot')
+    expect(g.state.npcMemory).toEqual(memoriaAntes)
+    expect(g.state.profile.de.escrita).toEqual(escritaAntes)
+    expect(Object.keys(g.state.vocab.entries).sort()).toEqual(vocabAntes)
+    expect(g.state.memoryRevision).toBe(revisaoAntes)
+
+    // Nem o balcão nem a margem do Caderno oferecem a lousa barrada (a barrada vem antes de propósito).
+    const defs = [segundaDe, CONTA_TUETE]
+    const pHug = npcPos(g, CONTA_TUETE.donoNpcId)
+    g.state.player = { x: pHug.x, z: pHug.z }
+    expect(contaProxima(g, defs)?.def.id).toBe(CONTA_TUETE.id)
+    const margem = renderContaMargemHtml(defs, g.state.contas, 'freiburg', 'A1')
+    expect(margem).toContain(`data-abrir-conta="${CONTA_TUETE.id}"`)
+    expect(margem).not.toContain(`data-abrir-conta="${segundaDe.id}"`)
+
+    // Quitada a 1ª com a palavra dela, a 2ª abre normalmente.
+    const quita = tentarQuitarConta(g, CONTA_TUETE, 'Eine Tüte, bitte.', { now: NOW + 2000 })
+    expect(quita.desfecho).toBe('quitada-limpa')
+    expect(g.state.contas[CONTA_TUETE.id].notaMargem).toContain(CONTA_TUETE.termo)
+    expect(contaQueBloqueia(g.state.contas, segundaDe)).toBeNull()
+    expect(visitarContaPalavra(g, segundaDe, { now: NOW + 3000 })).toMatchObject({ abriu: true, mostrarAjuda: false })
+    expect(g.state.contas[segundaDe.id].status).toBe('aberta')
+    expect(renderContaMargemHtml(defs, g.state.contas, 'freiburg', 'A1')).toContain(`data-abrir-conta="${segundaDe.id}"`)
+  })
+
+  it('18. caminho do jogador ponta a ponta (A1/A2/B1, sem navegador): balcão → humor → save → nova visita → quita noutro morador → save', () => {
+    const dono = CONTA_TUETE.donoNpcId
+    const outro = CONTA_TUETE.transferenciaNpcIds[0]
+    const pertoDe = (g: Game, npcId: string) => {
+      const p = npcPos(g, npcId)
+      g.state.player = { x: p.x, z: p.z }
+    }
+    // O mesmo caminho do save real: saveV → texto → migrate → newGame.
+    const salvarERecarregar = (g: Game, level: Level, visitas: number): Game => {
+      const salvo = migrate(saveV({ visitas, profile: g.state.profile, vocab: g.state.vocab, contas: g.state.contas }))
+      return makeGame(level, { contas: salvo.contas, vocab: salvo.vocab, profile: salvo.profile })
+    }
+
+    for (const level of LEVELS) {
+      const spec = CONTA_TUETE.niveis[level]
+
+      // Controle honesto: quem acerta de primeira, sem ajuda, demonstra escrita.
+      const limpo = makeGame(level)
+      pertoDe(limpo, dono)
+      expect(visitarContaPalavra(limpo, CONTA_TUETE, { now: NOW })).toMatchObject({ abriu: true, mostrarAjuda: false })
+      const dePrimeira = tentarQuitarConta(limpo, CONTA_TUETE, spec.formaCerta, { npcId: dono, now: NOW + 1000 })
+      expect(dePrimeira.desfecho, level).toBe('quitada-limpa')
+      expect(scoreEvidence(dePrimeira.evidence).demonstrado, level).toBe(1)
+      expect(limpo.state.profile.de.escrita.demonstrado, level).toBe(1)
+
+      // 1. Balcão da dona: a lousa se oferece e abre sem nada na tela que entregue a resposta.
+      const g = makeGame(level)
+      pertoDe(g, dono)
+      const balcao = contaProxima(g, CONTAS_FREIBURG)
+      expect(balcao, level).toMatchObject({ modo: 'dono', npcId: dono })
+      const v1 = visitarContaPalavra(g, CONTA_TUETE, { now: NOW })
+      expect(v1).toMatchObject({ abriu: true, mostrarAjuda: false })
+      expect(v1.estado?.status).toBe('aberta')
+      const cartao1 = renderContaPalavraHtml({ def: CONTA_TUETE, estado: v1.estado, level, npcId: balcao?.npcId, mostrarAjuda: v1.mostrarAjuda })
+      expect(cartao1).toContain('data-conta-form')
+      expect(textoEntregaResposta(CONTA_TUETE, level, htmlCru(cartao1)), level).toBeNull()
+      const afinidade = g.state.npcMemory[dono]?.affinity ?? 0
+
+      // 2. Erro plausível: vira humor, o item sai, a lousa segue aberta, afinidade igual, 0 demonstrado.
+      const humor = tentarQuitarConta(g, CONTA_TUETE, 'Käse', { npcId: dono, now: NOW + 1000 })
+      expect(humor, level).toMatchObject({ desfecho: 'erro-plausivel', quitou: false, segue: true })
+      expect(scoreEvidence(humor.evidence).demonstrado).toBe(0)
+      expect(g.state.npcMemory[dono]?.affinity ?? 0).toBe(afinidade)
+
+      // 3. Ainda no mesmo cartão, copiar a forma que a fala revelou é só exposição: a lousa não apaga.
+      const cartao2 = renderContaPalavraHtml({ def: CONTA_TUETE, estado: g.state.contas[CONTA_TUETE.id], level, npcId: dono, resultado: humor })
+      expect(cartao2).toContain('conta-ajuda')
+      const copia = tentarQuitarConta(g, CONTA_TUETE, spec.formaCerta, { npcId: dono, now: NOW + 2000 })
+      expect(copia, level).toMatchObject({ desfecho: 'exposicao-assistida', quitou: false, segue: true })
+      expect(scoreEvidence(copia.evidence).demonstrado).toBe(0)
+      expect(sairDaContaSemTravar(g, CONTA_TUETE).segue).toBe(true)
+
+      // 4. Fecha o jogo: a conta aberta e a palavra na fila única atravessam o save.
+      const g2 = salvarERecarregar(g, level, 1)
+      expect(g2.state.contas[CONTA_TUETE.id]).toMatchObject({ status: 'aberta', tentativas: 2 })
+      expect(g2.state.vocab.entries['de:tüte']?.saved).toBe(true)
+      expect(g2.state.profile.de.escrita.demonstrado).toBe(0)
+
+      // 5. Outro dia, na banca de outra moradora: a lousa se oferece por transferência numa rodada nova sem ajuda.
+      pertoDe(g2, outro)
+      const banca = contaProxima(g2, CONTAS_FREIBURG)
+      expect(banca, level).toMatchObject({ modo: 'transferencia', npcId: outro })
+      const v2 = visitarContaPalavra(g2, CONTA_TUETE, { now: NOW + 86_400_000 })
+      expect(v2).toMatchObject({ abriu: true, mostrarAjuda: false })
+      expect(v2.estado?.assistsRodada).toEqual([])
+      const cartao3 = renderContaPalavraHtml({ def: CONTA_TUETE, estado: v2.estado, level, npcId: outro, mostrarAjuda: v2.mostrarAjuda })
+      expect(cartao3).not.toContain('conta-ajuda')
+      expect(textoEntregaResposta(CONTA_TUETE, level, htmlCru(cartao3)), level).toBeNull()
+
+      // 6. Quita por transferência; não foi a 1ª tentativa, então é exposição (P-26), não demonstração.
+      const quita = tentarQuitarConta(g2, CONTA_TUETE, spec.formaCerta, { npcId: outro, now: NOW + 86_401_000 })
+      expect(quita, level).toMatchObject({ desfecho: 'quitada-limpa', quitou: true, transferida: true, segue: true })
+      expect(scoreEvidence(quita.evidence).demonstrado).toBe(0)
+      expect(scoreEvidence(quita.evidence).exposicao).toBeGreaterThan(0)
+      expect(g2.state.profile.de.escrita.demonstrado).toBe(0)
+
+      // 7. Save de novo: a quitação persiste; reabrir mostra a margem com o termo, sem formulário nem ajuda.
+      const g3 = salvarERecarregar(g2, level, 2)
+      expect(g3.state.contas[CONTA_TUETE.id]).toMatchObject({ status: 'quitada', transferida: true, quitadaEmNpcId: outro })
+      const v3 = visitarContaPalavra(g3, CONTA_TUETE, { now: NOW + 2 * 86_400_000 })
+      expect(v3).toMatchObject({ abriu: true, mostrarAjuda: false })
+      const cartao4 = renderContaPalavraHtml({ def: CONTA_TUETE, estado: v3.estado, level, npcId: dono })
+      expect(cartao4).not.toContain('data-conta-form')
+      expect(htmlCru(cartao4)).toContain(CONTA_TUETE.termo)
+      pertoDe(g3, outro)
+      expect(contaProxima(g3, CONTAS_FREIBURG)?.modo).not.toBe('transferencia')
+    }
   })
 })

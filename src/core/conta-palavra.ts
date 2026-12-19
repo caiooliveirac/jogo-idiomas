@@ -102,6 +102,8 @@ export type DesfechoConta =
   | 'erro-plausivel'
   | 'reforma'
   | 'ponte-pt'
+  /** Outra conta do mesmo idioma segue aberta: nada abre, nada se grava e o item sai do mesmo jeito. */
+  | 'teto-idioma'
 
 export interface ResultadoTentativaConta {
   desfecho: DesfechoConta
@@ -113,6 +115,8 @@ export interface ResultadoTentativaConta {
   falaPt: string
   evidence: Evidence
   estado: ContaPalavraEstado
+  /** Só em `teto-idioma`: id da conta do mesmo idioma que continua aberta (intacta). */
+  bloqueadaPor?: string
 }
 
 export interface ContaProximaMatch {
@@ -239,6 +243,18 @@ export function contasAbertasDoIdioma(
   return Object.values(contas).filter(c => c.status === 'aberta' && c.lang.trim().toLowerCase() === norm)
 }
 
+/**
+ * Conta do mesmo idioma que impede abrir `def` agora (teto de 1 dívida aberta por idioma).
+ * `null` quando `def` já tem estado próprio (aberta ou quitada) ou quando nenhuma outra está aberta.
+ */
+export function contaQueBloqueia(
+  contas: Readonly<ContasPalavraMapa> | undefined,
+  def: ContaPalavraDef,
+): ContaPalavraEstado | null {
+  if (!contas || contas[def.id]) return null
+  return contasAbertasDoIdioma(contas, def.lang).find(c => c.contaId !== def.id) ?? null
+}
+
 function nowOf(g: Game, explicit?: number): number {
   return explicit ?? (g.state.clockBase + Math.round(g.state.t * 1000))
 }
@@ -303,18 +319,21 @@ export function abrirContaPalavra(
 /**
  * Registra uso de ajuda/glosa na rodada atual da lousa.
  * Mantém a regra P-26: gera apenas reconhecimento assistido em `vocab.ts` (intervalo não avança) e impede quitação limpa nesta tentativa.
+ * Devolve `null` sem mexer em nada quando o teto de 1 dívida por idioma barra esta lousa.
  */
 export function registrarAjudaConta(
   g: Game,
   def: ContaPalavraDef,
   assist: Exclude<Assist, 'nenhuma'>,
   now?: number,
-): ContaPalavraEstado {
+): ContaPalavraEstado | null {
   const t = nowOf(g, now)
   let estado = g.state.contas[def.id]
   if (!estado) {
     const res = abrirContaPalavra(g, def, { now: t, assist })
-    estado = g.state.contas[def.id] ?? res.estado
+    // Teto por idioma: a ajuda desta lousa não pode marcar a rodada da OUTRA conta aberta.
+    if (!res.aberta) return null
+    estado = res.estado
   }
   if (!estado.assistsRodada.includes(assist)) {
     estado.assistsRodada.push(assist)
@@ -414,6 +433,81 @@ function marcarRevelacaoNaRodada(
 }
 
 /**
+ * Tentativa numa lousa que o teto de 1 dívida por idioma não deixa abrir: não grava conta nova, não toca
+ * na conta que segue aberta, não registra evidência nem mexe em vocab ou afinidade. O jogo segue.
+ * `estado` é efêmero (fora de `g.state.contas`), só para a UI ter o que mostrar.
+ */
+function resultadoTetoIdioma(
+  g: Game,
+  def: ContaPalavraDef,
+  bloqueia: ContaPalavraEstado,
+  now: number,
+): ResultadoTentativaConta {
+  const lang = def.lang.trim().toLowerCase()
+  return {
+    desfecho: 'teto-idioma',
+    quitou: false,
+    transferida: false,
+    segue: true,
+    falaDe: '',
+    falaPt: 'Sem fiado novo: a lousa já guarda outra palavra sua neste idioma. O item sai do mesmo jeito.',
+    evidence: {
+      challengeId: `conta:${def.id}`,
+      lang,
+      skill: 'escrita',
+      ok: false,
+      firstTry: false,
+      assists: ['nenhuma'],
+      t: now,
+      modalidade: 'escrita-curta',
+      producaoPropria: false,
+      detalhe: `Teto de 1 dívida por idioma: "${bloqueia.contaId}" segue aberta; nada registrado.`,
+    },
+    estado: {
+      contaId: def.id,
+      lang,
+      status: 'aberta',
+      abertaEm: now,
+      tentativas: 0,
+      assistsRodada: [],
+      notaMargem: notaMargemConta(def, undefined, g.state.level),
+    },
+    bloqueadaPor: bloqueia.contaId,
+  }
+}
+
+/** O que a UI precisa ao abrir a lousa (painel ou balcão). */
+export interface VisitaConta {
+  /** `false` só quando o teto de 1 dívida por idioma impede abrir esta lousa; nada muda no estado. */
+  abriu: boolean
+  motivo?: 'teto-idioma'
+  bloqueadaPor?: string
+  estado?: ContaPalavraEstado
+  /** A ajuda da rodada continua à vista (rodada assistida que ainda não teve tentativa). */
+  mostrarAjuda: boolean
+}
+
+/**
+ * Uma visita à lousa: abre a conta na 1ª vez; depois de uma rodada assistida JÁ tentada, começa rodada
+ * nova sem ajuda (`novaTentativaSemAjuda`, `tentativas` intacto para P-26); se a ajuda foi vista e
+ * ainda não houve tentativa, ela continua à vista. Teto por idioma: devolve `abriu: false` sem mexer em nada.
+ * Regra pura (antes morava no controlador DOM), para o caminho do jogador ser testável sem navegador.
+ */
+export function visitarContaPalavra(g: Game, def: ContaPalavraDef, opts?: { now?: number }): VisitaConta {
+  const prev = g.state.contas[def.id]
+  if (!prev) {
+    const res = abrirContaPalavra(g, def, { now: opts?.now })
+    if (!res.aberta) return { abriu: false, motivo: 'teto-idioma', bloqueadaPor: res.estado.contaId, mostrarAjuda: false }
+    return { abriu: true, estado: res.estado, mostrarAjuda: false }
+  }
+  if (prev.status === 'aberta' && prev.tentativas > 0 && prev.assistsRodada.length > 0) {
+    novaTentativaSemAjuda(g, def)
+    return { abriu: true, estado: prev, mostrarAjuda: false }
+  }
+  return { abriu: true, estado: prev, mostrarAjuda: prev.assistsRodada.length > 0 }
+}
+
+/**
  * Avalia uma tentativa escrita do jogador na lousa de fiado (no dono ou por transferência noutro morador).
  * Invariante: sempre devolve `segue: true`, nunca trava o jogador nem reduz afinidade.
  */
@@ -431,7 +525,9 @@ export function tentarQuitarConta(
   let estado = g.state.contas[def.id]
   if (!estado) {
     const res = abrirContaPalavra(g, def, { now })
-    estado = g.state.contas[def.id] ?? res.estado
+    // Teto por idioma: o estado devolvido é o da OUTRA conta; quitá-la com esta palavra corromperia o save.
+    if (!res.aberta) return resultadoTetoIdioma(g, def, res.estado, now)
+    estado = res.estado
   }
 
   // Garante que o termo exista na fila única de vocabulário (idempotente).
@@ -704,6 +800,8 @@ export function contaProxima(
 
   for (const def of defs) {
     if (def.cityId !== g.city.id) continue
+    // Teto de 1 dívida por idioma: esta lousa não se oferece enquanto outra do mesmo idioma estiver aberta.
+    if (contaQueBloqueia(g.state.contas, def)) continue
     const estado = g.state.contas[def.id]
 
     if (temNpcNaCidade(g, def.donoNpcId)) {
