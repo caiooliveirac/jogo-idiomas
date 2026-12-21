@@ -50,3 +50,5 @@ docs/evidencias/issue-1141/leitura-focal.log
 docs/evidencias/issue-1141/prova-alvo-ausente.log
 docs/evidencias/issue-1141/busca-nome-removido.log
 docs/evidencias/issue-1141/alvo-21-testes.log
+docs/evidencias/issue-1141/check.log
+docs/evidencias/issue-1141/build.log

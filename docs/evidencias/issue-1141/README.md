@@ -21,6 +21,7 @@ O scanner do executor não está neste container (`/dados/agente` ausente; não 
 - [`prova-alvo-ausente.log`](prova-alvo-ausente.log): a mesma leitura com um alvo obrigatório inexistente (`src/content/__alvo_obrigatorio_ausente__.ts`) sai 1.
 - [`busca-nome-removido.log`](busca-nome-removido.log): a busca pelo nome removido na documentação em `docs/`, na lista efetiva e nos arquivos de evidência do gate desta pasta devolve 0.
 - [`alvo-21-testes.log`](alvo-21-testes.log): `npx vitest run src/core/prototipo-pedagogia.test.ts --reporter=verbose`, 21/21, exit 0.
+- [`check.log`](check.log) e [`build.log`](build.log): `npm run check` e `npm run build` no commit `8304da6e6115ea62a11c7cf7fc9e02d7a999661a`. Check: 336 arquivos, 5946 passaram, 1 falha esperada, 4 pulados (5951), exit 0. Build: exit 0. Estes logs são a saída dessa rodada; o SHA que os contém é reconferido fora do Git.
 
 ## Operação impedida
 
