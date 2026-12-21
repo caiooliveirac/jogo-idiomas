@@ -1,0 +1,22 @@
+diff --git a/src/core/conta-palavra.ts b/src/core/conta-palavra.ts
+index 7ecebd91..feb7fcde 100644
+--- a/src/core/conta-palavra.ts
++++ b/src/core/conta-palavra.ts
+@@ -332,7 +332,7 @@ export function registrarAjudaConta(
+   if (!estado) {
+     const res = abrirContaPalavra(g, def, { now: t, assist })
+     // Teto por idioma: a ajuda desta lousa não pode marcar a rodada da OUTRA conta aberta.
+-    if (!res.aberta) return null
++    // (guarda removida para a prova)
+     estado = res.estado
+   }
+   if (!estado.assistsRodada.includes(assist)) {
+@@ -526,7 +526,7 @@ export function tentarQuitarConta(
+   if (!estado) {
+     const res = abrirContaPalavra(g, def, { now })
+     // Teto por idioma: o estado devolvido é o da OUTRA conta; quitá-la com esta palavra corromperia o save.
+-    if (!res.aberta) return resultadoTetoIdioma(g, def, res.estado, now)
++    // (guarda removida para a prova)
+     estado = res.estado
+   }
+ 
