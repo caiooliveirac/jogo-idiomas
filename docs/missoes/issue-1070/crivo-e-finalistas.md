@@ -96,7 +96,7 @@ Símbolos na coluna 9-itens: `✓` atende · `~` atende com ressalva/ajuste · `
 
 ## 4. Especificação técnica da fatia jogável da #1 (implementada em `t4`, corrigida em `cor1`)
 
-> **Escopo da fatia:** **apenas a #1 (`Conta da palavra`)**, pequena, isolada, jogável no runtime real de Freiburg e reversível (sem alterar `src/core/metas.ts`, sem tocar `docs/vault-patch.md`, sem alterar os 12 nós `semGlosa` de Freiburg, sem API paga, sem `.mp3` novo). Esta seção nasceu como contrato para `t4` e foi reescrita em `r2t6` (#1132) conferindo linha a linha contra [`conta-palavra.ts`](../../../src/core/conta-palavra.ts), [`conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`freiburg-contas.ts`](../../../src/content/freiburg-contas.ts) e [`ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts).
+> **Escopo da fatia:** **apenas a #1 (`Conta da palavra`)**, pequena, isolada, jogável no runtime real de Freiburg e reversível (sem alterar `src/core/metas.ts`, sem tocar `docs/vault-patch.md`, sem alterar os 12 nós `semGlosa` de Freiburg, sem API paga, sem `.mp3` novo). Esta seção nasceu como contrato para `t4` e foi reescrita em `r2t6` (#1132) conferindo linha a linha contra [`conta-palavra.ts`](../../../src/core/conta-palavra.ts), [`conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) e [`ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts).
 
 ### 4.1. Motor puro em `src/core/conta-palavra.ts` + estado em `src/core/conta-palavra-estado.ts`
 
