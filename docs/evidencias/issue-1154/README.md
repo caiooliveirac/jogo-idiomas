@@ -11,7 +11,7 @@ Correção do achado real de revisão no motor puro da **Conta da palavra** (`sr
   - Conferência em qualquer commit após squash merge ou commit só de evidência: `npm run integridade -- --conferir docs/evidencias/issue-1154/integridade.json`.
 - [`alvo-23-testes.log`](alvo-23-testes.log): `npx vitest run src/core/prototipo-pedagogia.test.ts --reporter=verbose --no-color`, 23/23 passaram, exit 0.
 - [`escopo-links.log`](escopo-links.log): conferência no HEAD `07bcf18c`:
-  - 0 ocorrências do nome removido `freiburg-contas` em `docs/missoes/issue-1070/` e `src/`;
+  - 0 ocorrências do caminho antigo do dado de Freiburg em `docs/missoes/issue-1070/` e `src/`;
   - 45 links markdown relativos conferidos nos 4 documentos de `docs/missoes/issue-1070/`, 0 quebrados;
   - 52/52 caminhos de `docs/evidencias/issue-1141/lista-efetiva.txt` resolvem no HEAD (0 ausentes);
   - `git merge-tree --write-tree origin/main HEAD` com diff vazio frente a `HEAD` (`merge_tree_diff_empty=true`; `is_ancestor_by_sha=false` devido ao squash merge de #1152).
