@@ -1,0 +1,101 @@
+=== Verificação da issue #1074 ===
+Data: 2026-12-15T21:24:19Z
+
+=== 1. node scripts/peso.mjs ===
+OK  CLAUDE.md: 1023 B / 1024 B
+OK  docs/constituicao.md: 5632 B / 6144 B
+OK  docs/direcao.md: 354 B / 3584 B
+OK  docs/pedagogia.md: 4545 B / 4608 B
+OK  docs/vault-patch.md: 4075 B / 4096 B
+OK  docs/contratos/agenda-recompensas.md: 2518 B / 2560 B
+OK  docs/contratos/mundo-cidade.md: 2549 B / 2560 B
+OK  docs/contratos/narrativa-estado.md: 2430 B / 2560 B
+OK  docs/contratos/npc-knowledge.md: 2042 B / 2560 B
+OK  docs/contratos/pipeline-conteudo.md: 2410 B / 2560 B
+OK  .claude/skills/jogo-aprender/SKILL.md: 2557 B / 2560 B
+OK  .claude/skills/jogo-cena/SKILL.md: 2560 B / 2560 B
+OK  .claude/skills/jogo-cidade-visual/SKILL.md: 2519 B / 2560 B
+OK  .claude/skills/jogo-curso/SKILL.md: 2487 B / 2560 B
+OK  .claude/skills/jogo-decidir/SKILL.md: 1252 B / 2560 B
+OK  .claude/skills/jogo-ideias/SKILL.md: 2528 B / 2560 B
+OK  .claude/skills/jogo-morador/SKILL.md: 2520 B / 2560 B
+OK  .claude/skills/jogo-motor-npc/SKILL.md: 2519 B / 2560 B
+OK  .claude/skills/jogo-movimento/SKILL.md: 2535 B / 2560 B
+OK  .claude/skills/jogo-movimento-criar/SKILL.md: 2145 B / 2560 B
+OK  .claude/skills/jogo-playtest/SKILL.md: 1339 B / 2560 B
+OK  .claude/skills/jogo-premissa/SKILL.md: 2431 B / 2560 B
+OK  .claude/skills/jogo-pronto/SKILL.md: 1806 B / 2560 B
+OK  .claude/skills/jogo-publicar/SKILL.md: 1318 B / 2560 B
+OK  .claude/skills/jogo-semana/SKILL.md: 2377 B / 2560 B
+OK  .claude/skills/jogo-sessao/SKILL.md: 2095 B / 2560 B
+OK  .claude/skills/jogo-verificar/SKILL.md: 2038 B / 2560 B
+OK  .claude/skills/jogo-vocabulario/SKILL.md: 2551 B / 2560 B
+OK  .claude/skills/jogo-vozes/SKILL.md: 1592 B / 2560 B
+Vault real ausente: somente patch auditado (não sincronizado).
+OK  patch/00-decisoes.md: 583 B / 2662 B
+OK  patch/inicio.md: 139 B / 2048 B
+OK  patch/01-pendentes.md: 1218 B / 3072 B
+OK  patch/specs/pedagogia.md: 854 B / 1638 B
+OK  patch/specs/elos-e-conquistas.md: 320 B / 1638 B
+OK  patch/handoffs/2026-12-08-codex-revisao-conversa-737.md: 480 B / 1024 B
+peso fixo por sessão: 7236 B ≈ 2067 tokens (sem contrato sob demanda)
+
+=== 2. npm run lexico ===
+
+> lexico
+> node scripts/lexico.mjs
+
+freiburg A1: 102 cenas, 877 falas, 5.7 palavras/fala, 99.3% na faixa do nível · palavras-alvo em uso: 102, em um lugar só 1, nunca ditas pelo jogador 5
+freiburg A2: 102 cenas, 879 falas, 8.6 palavras/fala, 99% na faixa do nível · palavras-alvo em uso: 107, em um lugar só 1, nunca ditas pelo jogador 1
+freiburg B1: 102 cenas, 881 falas, 11.2 palavras/fala, 98.9% na faixa do nível · palavras-alvo em uso: 106, em um lugar só 0, nunca ditas pelo jogador 3
+strasbourg A1: 87 cenas, 701 falas, 7.1 palavras/fala, 99.5% na faixa do nível · palavras-alvo em uso: 77, em um lugar só 3, nunca ditas pelo jogador 2
+strasbourg A2: 87 cenas, 700 falas, 11 palavras/fala, 99.4% na faixa do nível · palavras-alvo em uso: 76, em um lugar só 1, nunca ditas pelo jogador 1
+strasbourg B1: 87 cenas, 700 falas, 16.3 palavras/fala, 99.1% na faixa do nível · palavras-alvo em uso: 77, em um lugar só 3, nunca ditas pelo jogador 1
+kyoto A1: 91 cenas, 648 falas, 6.1 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 44, em um lugar só 12, nunca ditas pelo jogador 4
+kyoto A2: 91 cenas, 651 falas, 9.1 palavras/fala, 99.9% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 12, nunca ditas pelo jogador 5
+kyoto B1: 91 cenas, 652 falas, 12.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 10, nunca ditas pelo jogador 5
+cairo A1: 45 cenas, 317 falas, 7.8 palavras/fala, 87.7% na faixa do nível · palavras-alvo em uso: 68, em um lugar só 0, nunca ditas pelo jogador 1
+cairo A2: 45 cenas, 317 falas, 11.6 palavras/fala, 87.7% na faixa do nível · palavras-alvo em uso: 68, em um lugar só 0, nunca ditas pelo jogador 1
+cairo B1: 45 cenas, 317 falas, 15.7 palavras/fala, 88.9% na faixa do nível · palavras-alvo em uso: 68, em um lugar só 0, nunca ditas pelo jogador 1
+xian A1: 37 cenas, 344 falas, 5.7 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 2, nunca ditas pelo jogador 3
+xian A2: 37 cenas, 344 falas, 9.5 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 2, nunca ditas pelo jogador 1
+xian B1: 37 cenas, 344 falas, 14.3 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 45, em um lugar só 2, nunca ditas pelo jogador 1
+dublin A1: 35 cenas, 127 falas, 6.2 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 21, em um lugar só 0, nunca ditas pelo jogador 5
+dublin A2: 35 cenas, 127 falas, 10.4 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 21, em um lugar só 0, nunca ditas pelo jogador 3
+dublin B1: 35 cenas, 127 falas, 15 palavras/fala, 100% na faixa do nível · palavras-alvo em uso: 21, em um lugar só 0, nunca ditas pelo jogador 2
+
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+
+=== 3. vitest (arquivos alterados na #1074) ===
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/work/repo[39m
+
+ [32m✓[39m src/core/vocab.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m src/ui/vocab.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m src/core/elos.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 558[2mms[22m[39m
+ [32m✓[39m src/ui/ficha.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 122[2mms[22m[39m
+ [32m✓[39m src/core/pedagogia.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 2260[2mms[22m[39m
+   [32m✓[39m evidência, assistência e separação do XP RPG [2m(7)[22m
+     [33m[2m✓[22m[39m errar barco-isca ou braço do Bächle impede demonstração da pista escrita[33m 879[2mms[22m[39m
+   [32m✓[39m persistência versionada (saveV / migrate) e isolamento por idioma [2m(7)[22m
+     [33m[2m✓[22m[39m newGame carrega profile e vocab salvos via Memory e mantém idiomas isolados entre Freiburg e Strasbourg[33m 356[2mms[22m[39m
+   [32m✓[39m percurso completo nos três níveis [2m(1)[22m
+     [33m[2m✓[22m[39m percurso: dois desafios, previsão antes, evidência depois, vocabulário salvo[33m 786[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m100 passed[39m[22m[90m (100)[39m
+[2m   Start at [22m 18:24:23
+[2m   Duration [22m 4.24s[2m (tests 42%, import 34%, transform 24%)[22m
+
+
+=== 4. Suite completa npm run check && npm run build ===
+Executada em 2026-12-15 (task-56): EXIT_CODE=0
+  - tsc -p .: OK (0 erros)
+  - vitest run: Test Files 335 passed (335) | Tests 5932 passed | 1 expected fail | 4 skipped (5937)
+  - scripts/peso.mjs: OK (docs/pedagogia.md 4545 B / 4608 B; docs/vault-patch.md 4075 B / 4096 B)
+  - scripts/curriculo.mjs --checar: OK
+  - scripts/lista-alvo.mjs de --checar (A1 e A2): OK
+  - scripts/validar-entrega.mjs: OK
+  - scripts/escala.mjs: OK
+  - npm run build: client built in 1.71s; ssr built in 566ms

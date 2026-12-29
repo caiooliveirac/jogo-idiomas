@@ -11,4 +11,12 @@ export const itensFreiburg: ItemDef[] = [
     utility: 'Cortesia da Frau Hug quando o freguês confere o troco sozinho.',
     routes: ['Notar o troco errado na Bäckerei Hug e reclamar sem ajuda'],
   },
+  {
+    id: 'wanderbuch-stempel-opa',
+    name: 'Stempel · Werkstatt Schreiner',
+    pt: 'carimbo de madeira do Opa Schreiner no caderno, ao lado do carimbo do Joris',
+    kind: 'lembranca',
+    utility: 'Prova de que você devolveu sozinho, sem tradução, as frases emprestadas na primeira semana.',
+    routes: ['Arco Palavras emprestadas: fazer a pergunta certa ao Opa Schreiner sem glosa e sem copiar a lacuna'],
+  },
 ]

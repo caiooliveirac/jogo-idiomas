@@ -30,7 +30,7 @@ describe('mapa de consequências', () => {
   it('fios cruzados: o que um morador grava, outro lembra', () => {
     const mapa = mapaConsequencias(cidades)
     const quem = (flag: string) => new Set(mapa.find(f => f.flag === flag)?.reage.map(u => u.quem))
-    expect(quem('wanderbuch')).toEqual(new Set(['meier', 'mia']))
+    expect(quem('wanderbuch')).toEqual(new Set(['meier', 'mia', 'opa'])) // o Opa vê o Wanderbuch e abre o roteiro (#1071)
     expect(quem('joris:sucht').has('yilmaz')).toBe(true)
     expect(quem('pao:boato').size).toBeGreaterThan(0)
     expect(quem('pista:schieber').has('mia')).toBe(true)

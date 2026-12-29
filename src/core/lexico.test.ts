@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { world } from '../content/world.ts'
-import { duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, resumo, temExcecaoFrequencia, type Base, type Freq } from './lexico.ts'
+import { duplicadas, estreiasCurtas, lacunas, lerFreq, lerLemas, mapa, parecida, palavras, postoDe, regua, reguaDoRoteiro, resumo, temExcecaoFrequencia, type Base, type Freq } from './lexico.ts'
 import type { CityContent, Dialog } from './types.ts'
 import { revSemPalavra } from './rev.ts'
 import { lerRegua } from '../../scripts/dados/regua.mjs'
@@ -40,6 +40,18 @@ describe('régua de autoria', () => {
     const ruim: Dialog = { ...boa, c: { lines: [{ who: 'ana', de: 'Hefeteig!', pt: '' }], choices: [] } }
     expect(regras(ruim, { ...vazio, antigos: { t: ['c'] } })).toEqual([])
     expect(regras(ruim, { ...vazio, excecoes: [{ cidade: 't', no: 'c', regra: 'rara-sem-glosa', motivo: 'x' }, { cidade: 't', no: 'c', regra: 'sem-reencontro', motivo: 'x' }] })).toEqual([])
+  })
+  it('régua do roteiro (validarRoteiro): estrita com nó antigo e diz por que ele estava isento', () => {
+    const ruim: Dialog = { ...boa, c: { lines: [{ who: 'ana', de: 'Hefeteig!', pt: '' }], choices: [] } }
+    const comAntigo = { ...vazio, antigos: { t: ['c'] }, excecoes: [{ cidade: 't', no: 'b', regra: 'fala-longa' as const, motivo: 'x' }] }
+    const r = reguaDoRoteiro({ de: freq }, comAntigo)
+    expect(r.achados(cidade(ruim)).filter(a => a.no === 'c').map(a => a.regra)).toEqual(['rara-sem-glosa', 'sem-reencontro'])
+    expect(r.isencao('t', 'c')).toBe('em regua-base.json › antigos')
+    expect(r.isencao('t', 'b')).toBe('exceção em regua-base.json › excecoes: fala-longa')
+    expect(r.isencao('t', 'a')).toBeUndefined()
+    expect(r.isencao('outra', 'c')).toBeUndefined()
+    // Cópia alterada da mesma cidade é medida de novo (o cache é por objeto, não por id).
+    expect(r.achados(cidade(boa)).filter(a => a.no === 'c')).toEqual([])
   })
   it('resumo conta em quantas cenas e vozes cada palavra-alvo aparece e se o jogador a diz', () => {
     const r = resumo(cidade(boa), 'A1', freq)

@@ -1,0 +1,11 @@
+$ (opa_probe acrescentado em regua-base.json › antigos.freiburg, cópia temporária)
+$ npm run lexico
+Nós novos: dentro da régua.
+Planejar vocabulário de um capítulo: npm run lexico -- --mapa (skill jogo-vocabulario).
+exit=0
+
+$ node scripts/validar-entrega.mjs
+Roteiro roteiro-de-a1-b1 validado: 3 arcos · 12 semanas · régua do léxico estrita nas semanas jogáveis · erros: 1
+=== VALIDAÇÃO DE ENTREGA: FAIL ===
+  - [roteiro:regua] a1-primeiras-marcas/s01: opa_probe: isento da régua (em regua-base.json › antigos); nó de semana jogável passa nela sem exceção
+exit=1
