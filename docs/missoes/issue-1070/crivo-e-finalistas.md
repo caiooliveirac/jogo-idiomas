@@ -243,7 +243,7 @@ export interface ContaProximaMatch {
    - grava a tag `fiado:aberto:${def.id}` na memória do dono sem tocar `affinity`; `memoryRevision++`.
 8. **`registrarAjudaConta(g, def, assist, now?)`** — abre a conta se preciso; acrescenta `assist` em `assistsRodada` (deduplicado); `saveWord(..., saved: true)` (a ajuda mostrou a forma); `review(..., 'reconheceu-assistido')` (intervalo **não** avança); `memoryRevision++`.
 9. **`novaTentativaSemAjuda(g, def)`** — numa visita posterior, se a conta segue `'aberta'`, zera `assistsRodada` e mantém `tentativas` (histórico honesto para P-26). Quem decide quando chamá-la é **`visitarContaPalavra(g, def, opts?)`** (cor2, #1135), regra pura que antes morava no controlador DOM: 1ª visita abre a conta; conta aberta com rodada assistida **já tentada** → `novaTentativaSemAjuda`; ajuda vista sem tentativa → segue à vista; lousa barrada pelo teto → `{ abriu: false, motivo: 'teto-idioma', bloqueadaPor }` sem mexer em nada (ver 4.3).
-10. **`tentarQuitarConta(g, def, input, opts?: { npcId?; now? })`** — sempre devolve `segue: true`. Abre a conta se ainda não existir e grava `saveWord(..., saved: true)`. Calcula `semAjuda = assistsRodada.length === 0` e `primeiraTentativa = tentativas === 0`. Ordem de avaliação: casamento exato por `answerKey` contra as produções certas (na transferência, `producoesTransferencia` + `producoesCertas`) e `formaCerta`; depois exato contra `paresErrados`; depois `matchChoice` com a escolha certa e os pares.
+10. **`tentarQuitarConta(g, def, input, opts?: { npcId?; now? })`** — sempre devolve `segue: true`. Primeiro confere **`npcValidoParaConta(def, npcId)`** (cor1x, #1154): se `opts.npcId` foi informado e não é `def.donoNpcId` nem está em `def.transferenciaNpcIds`, devolve `desfecho: 'local-invalido'` (`quitou: false`, `transferida: false`, `segue: true`) sem abrir conta, gravar tag em `npcMemory` nem tocar em evidência, vocab ou afinidade. Validado o local, abre a conta se ainda não existir (ou devolve `teto-idioma`) e grava `saveWord(..., saved: true)`. Calcula `semAjuda = assistsRodada.length === 0` e `primeiraTentativa = tentativas === 0`. Ordem de avaliação: casamento exato por `answerKey` contra as produções certas (na transferência, `producoesTransferencia` + `producoesCertas`) e `formaCerta`; depois exato contra `paresErrados`; depois `matchChoice` com a escolha certa e os pares.
     - **Vazio:** `reforma` com `falaReformaDe`; não conta tentativa, não chama `recordEvidence` nem `review`.
     - **Certa e sem ajuda:** `quitada-limpa`, `quitou: true`. Evidência `{ skill: 'escrita', modalidade: 'escrita-curta', ok: true, firstTry: primeiraTentativa, assists: ['nenhuma'], producaoPropria: true }` via `recordEvidence`. Na 1ª tentativa `scoreEvidence` dá `demonstrado: 1` e `review(..., 'recuperou')`; depois de tentativas anteriores dá `demonstrado: 0` e `review(..., 'reconheceu-assistido')` — **a lousa quita mesmo assim** (P-26 ao pé da letra). Marca `status: 'quitada'`, `quitadaEm`, `quitadaEmNpcId`, `transferida`, grava `fiado:quitado:${def.id}` no dono e, se transferida, `fiado:transferido:${def.id}` no morador da transferência.
     - **Certa com ajuda na rodada:** `exposicao-assistida`, `quitou: false`, `firstTry: false`, `assists: [...assistsRodada]`, `producaoPropria: false` → `demonstrado: 0`; `review(..., 'reconheceu-assistido')`; fala `falaAberturaDe`; a lousa segue aberta.
@@ -329,7 +329,7 @@ export interface ContaProximaMatch {
      - **só** quando `prev.status === 'aberta' && prev.tentativas > 0 && prev.assistsRodada.length > 0` → `novaTentativaSemAjuda` (nova visita depois de rodada assistida: limpa a ajuda para tentar sem colar);
      - nos demais casos, a ajuda fica visível se `prev.assistsRodada.length > 0`;
      - `abriu: false` (teto por idioma) → o cartão não abre e a conta aberta fica intacta.
-     - Botões: `help` → `registrarAjudaConta(..., 'glosa')`; `leave` → `sairDaContaSemTravar`; `toggle-transfer` troca o morador ativo; `close` e toque no fundo fecham. Cada ação chama `onPersist` (save).
+     - Botões: `help` → `registrarAjudaConta(..., 'glosa')`; `leave` → `sairDaContaSemTravar`; `toggle-transfer` troca o morador ativo apenas quando `npcValidoParaConta(activeDef, nextNpc)` é verdadeiro (mesma guarda aplicada em `open`); `close` e toque no fundo fecham. Cada ação chama `onPersist` (save).
 3. **[`src/ui/hud.ts`](../../../src/ui/hud.ts)**: `HudPedagogyHooks.contas` e `onOpenConta(match)`; o botão `#acao` mostra o rótulo de `contaProxima` perto da `hug` (ou da `yilmaz` com conta aberta) sem roubar prioridade de conversa, convite, ação, portal, encomenda ou descoberta.
 4. **[`src/main.ts`](../../../src/main.ts)**: `CONTAS_PALAVRA = contasAtivas(PROTOTIPOS_PEDAGOGIA)` (só manifestos com `ativo: true`); rota direta **`?conta=freiburg-conta-tuete`** resolvida por `contaDaRota` (com `&nivel=A1|A2|B1`, padrão `A1`) que pula o início e abre a lousa; `#conta-palavra` na lista de painéis bloqueantes; tecla de ação abre a lousa próxima; ganchos `contaMargem`/`abrirConta` para o Caderno.
 5. **[`src/ui/painel.ts`](../../../src/ui/painel.ts)**: a aba Caderno anexa `contaMargem(g)` e liga os botões `data-abrir-conta`.
@@ -337,7 +337,7 @@ export interface ContaProximaMatch {
 
 ---
 
-### 4.4. Testes automatizados em `src/core/prototipo-pedagogia.test.ts` (21 testes)
+### 4.4. Testes automatizados em `src/core/prototipo-pedagogia.test.ts` (23 testes)
 
 Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) (Vitest, sem navegador; cobre `REQ-3` e `REQ-4`).
 
@@ -362,12 +362,14 @@ Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pe
 19. **manifesto de Freiburg confere com o conteúdo real (cor3, #1138)** — `validarPrototipoPedagogia(PROTOTIPO_PEDAGOGIA_FREIBURG, freiburg)` sem erros; `contasAtivas(PROTOTIPOS_PEDAGOGIA)` (o que `main.ts` liga) é exatamente a lousa de Freiburg; `contaDaRota` abre só id existente da cidade em jogo.
 20. **manifesto quebrado é recusado (cor3, #1138)** — dono ou morador de transferência que não mora na cidade, transferência para o próprio dono ou sem nome, termo fora do léxico, idioma/cidade divergentes, `skill: 'fala'`, id repetido, lista vazia, nível B1 ausente, mecânica sem fatia, finalista fora do Top 3, `ativo` não booleano e versão errada.
 21. **interruptor reversível (cor3, #1138)** — com `ativo: false`, nem balcão nem banca oferecem a lousa, a margem do Caderno fica vazia e a rota `?conta=` não abre; a conta aberta atravessa `saveV` → `migrate` intacta e, religada, a mesma lousa volta e se oferece por transferência.
+22. **morador fora do dono e de `transferenciaNpcIds` é recusado no motor puro (cor1x, #1154)** — `npcValidoParaConta` e `tentarQuitarConta` com `'sommer'`, `'intruso'`, `''` e `'   '` (antes ou depois de abrir a conta) devolvem `desfecho: 'local-invalido'`, `quitou: false`, `transferida: false`, `segue: true`, `demonstrado === 0`, sem vazar resposta e sem mutar `contas`, `npcMemory`, `profile`, `vocab` nem `memoryRevision`; em seguida a transferência válida (`'yilmaz'`) segue quitando normalmente.
+23. **contrato UI/CSS sem navegador para 390×844 e 1280×800 (cor1x, #1154)** — verifica `#conta-palavra` em `index.html`, contenção horizontal/vertical (`overflow-x: hidden`, `max-width: 100%`, `max-height: calc(100dvh - 20px)`, `overflow-wrap: anywhere`, `min-width: 0`, media query `<= 420px`), alvos táteis `>= 44px`, zero `#hex` solto no bloco da Conta da palavra em `src/ui/painel.css`, e `.alvo-toque` em todos os botões/inputs gerados em A1/A2/B1 (dono, transferência, aberta, quitada e margem).
 
 ---
 
 ## 5. Estado da implementação, regressões e o que só o Caio julga
 
-**Implementado** em `mission/1070` (`t4` #1099 + `cor1` #1128 + `r2t6` #1132 + `cor2` #1135 + `cor3` #1138):
+**Implementado** em `mission/1070` (`t4` #1099 + `cor1` #1128 + `r2t6` #1132 + `cor2` #1135 + `cor3` #1138 + `r3r3t1` #1141 + `r4r4pr` #1151 + `cor1x` #1154):
 
 | Parte | Arquivo |
 |---|---|
@@ -377,8 +379,8 @@ Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pe
 | Entrada da fatia (manifesto, validação, interruptor) | [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) |
 | Dados de Freiburg e manifesto | [`src/content/freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) |
 | Interface | [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), [`src/ui/painel.css`](../../../src/ui/painel.css), [`src/ui/hud.ts`](../../../src/ui/hud.ts), [`src/ui/painel.ts`](../../../src/ui/painel.ts), [`src/main.ts`](../../../src/main.ts), [`index.html`](../../../index.html) |
-| Testes (21) | [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) |
-| Capturas e medidas (Chromium, build atual) | [`metricas-ui.json`](../../evidencias/issue-1099/metricas-ui.json), [`conta-390-aberta.jpg`](../../evidencias/issue-1099/conta-390-aberta.jpg), [`conta-390-humor.jpg`](../../evidencias/issue-1099/conta-390-humor.jpg), [`conta-1280-aberta.jpg`](../../evidencias/issue-1099/conta-1280-aberta.jpg), [`conta-1280-quitada.jpg`](../../evidencias/issue-1099/conta-1280-quitada.jpg) |
+| Testes (23) | [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) |
+| Capturas e medidas (Chromium histórico #1099 + integridade #1154) | [`metricas-ui.json`](../../evidencias/issue-1099/metricas-ui.json), [`conta-390-aberta.jpg`](../../evidencias/issue-1099/conta-390-aberta.jpg), [`conta-390-humor.jpg`](../../evidencias/issue-1099/conta-390-humor.jpg), [`conta-1280-aberta.jpg`](../../evidencias/issue-1099/conta-1280-aberta.jpg), [`conta-1280-quitada.jpg`](../../evidencias/issue-1099/conta-1280-quitada.jpg), [`docs/evidencias/issue-1154/`](../../evidencias/issue-1154/README.md) |
 
 **Regressões vigiadas:**
 - `docs/vault-patch.md`, `docs/pedagogia.md` e `src/core/metas.ts`: **não alterados** (nenhum eixo novo antes do sim do Caio).
