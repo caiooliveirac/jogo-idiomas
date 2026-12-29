@@ -947,4 +947,43 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
       }
     }
   })
+
+  it('24. conta já quitada é idempotente: novas tentativas e ajuda não duplicam evidência nem mutam o estado', () => {
+    const g = makeGame('A1')
+    const quitou = tentarQuitarConta(g, CONTA_TUETE, 'Eine Tüte, bitte.', { npcId: 'hug', now: NOW })
+    expect(quitou).toMatchObject({ desfecho: 'quitada-limpa', quitou: true, transferida: false, segue: true })
+    expect(scoreEvidence(quitou.evidence).demonstrado).toBe(1)
+
+    const contasAntes = structuredClone(g.state.contas)
+    const memoriaAntes = structuredClone(g.state.npcMemory)
+    const escritaAntes = structuredClone(g.state.profile.de.escrita)
+    const vocabAntes = structuredClone(g.state.vocab.entries)
+    const revAntes = g.state.memoryRevision
+
+    for (const [npcId, entrada] of [
+      ['hug', 'Eine Tüte, bitte.'],
+      ['hug', 'Käse'],
+      ['hug', ''],
+      ['yilmaz', 'Eine Tüte, bitte.'],
+    ] as const) {
+      const res = tentarQuitarConta(g, CONTA_TUETE, entrada, { npcId, now: NOW + 5000 })
+      expect(res, `${npcId}/${entrada}`).toMatchObject({
+        desfecho: 'ja-quitada',
+        quitou: false,
+        transferida: false,
+        segue: true,
+      })
+      expect(scoreEvidence(res.evidence).demonstrado).toBe(0)
+    }
+
+    const ajuda = registrarAjudaConta(g, CONTA_TUETE, 'glosa', NOW + 6000)
+    expect(ajuda?.status).toBe('quitada')
+    expect(ajuda?.assistsRodada).toEqual([])
+
+    expect(g.state.contas).toEqual(contasAntes)
+    expect(g.state.npcMemory).toEqual(memoriaAntes)
+    expect(g.state.profile.de.escrita).toEqual(escritaAntes)
+    expect(g.state.vocab.entries).toEqual(vocabAntes)
+    expect(g.state.memoryRevision).toBe(revAntes)
+  })
 })

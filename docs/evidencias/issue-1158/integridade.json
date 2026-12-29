@@ -1,0 +1,46 @@
+{
+  "versao": 1,
+  "comando": "npm run lexico && npm run check && npm run build",
+  "sha": "48ba0957895e27cb9626ca38f1e47c3f237b9d91",
+  "impressao": "sha256:51473eed1d19882082df037acf4e67a606c5d6da51ca57262f651046f54f1811",
+  "arquivosNaImpressao": 1499,
+  "excluidos": [
+    "docs/evidencias/"
+  ],
+  "inicio": "2026-12-29T21:28:50.055Z",
+  "fim": "2026-12-29T21:45:50.741Z",
+  "ambiente": {
+    "node": "v24.23.0",
+    "plataforma": "linux-x64"
+  },
+  "limpoAntes": true,
+  "limpoDepois": true,
+  "etapas": [
+    {
+      "etapa": "lexico",
+      "exit": 0,
+      "segundos": 6
+    },
+    {
+      "etapa": "check",
+      "exit": 0,
+      "segundos": 970.4
+    },
+    {
+      "etapa": "build",
+      "exit": 0,
+      "segundos": 44.2
+    }
+  ],
+  "marcas": {
+    "lexico": "dentro da régua",
+    "arquivosDeTeste": 345,
+    "testes": 6071,
+    "testesFalhos": 0,
+    "roteiro": "Roteiro roteiro-de-a1-b1 validado: 3 arcos · 12 semanas · régua do léxico estrita nas semanas jogáveis · erros: 0",
+    "entrega": "PASS",
+    "builds": 2
+  },
+  "exit": 0,
+  "ok": true
+}
