@@ -220,7 +220,9 @@ function findEntry(store: VocabStore, termo: string, lang?: string): VocabEntry 
 
 /**
  * Registra o resultado de uma revisão/uso de vocabulário.
- * - 'recuperou': recuperação genuína -> avança intervalo e `due`.
+ * - 'recuperou': recuperação genuína -> avança intervalo e `due` quando a palavra está vencida (`now >= due`) ou é nova (`intervaloDias <= 0`).
+ *   Revisão precoce antes do vencimento (`intervaloDias > 0 && now < due`) registra a recuperação (`recuperacoes`, `said`, `ultimo`),
+ *   mas NÃO infla `intervaloDias` nem empurra `due` (anti-cramming / efeito de espaçamento real).
  * - 'reconheceu-assistido': exposição/reconhecimento -> NÃO avança intervalo nem `due`.
  * - 'errou': reseta intervalo para 0 e agenda `due = now`.
  */
@@ -238,11 +240,13 @@ export function review(
     case 'recuperou':
       entry.recuperacoes++
       entry.said++
-      entry.intervaloDias = entry.intervaloDias <= 0
-        ? 1
-        : Math.max(entry.intervaloDias + 1, Math.round(entry.intervaloDias * entry.ease))
-      entry.ease = Math.min(2.5, round2(entry.ease + 0.1))
-      entry.due = now + entry.intervaloDias * DAY_MS
+      if (entry.intervaloDias <= 0 || now >= entry.due) {
+        entry.intervaloDias = entry.intervaloDias <= 0
+          ? 1
+          : Math.max(entry.intervaloDias + 1, Math.round(entry.intervaloDias * entry.ease))
+        entry.ease = Math.min(2.5, round2(entry.ease + 0.1))
+        entry.due = now + entry.intervaloDias * DAY_MS
+      }
       break
     case 'reconheceu-assistido':
       entry.reconhecimentos++
@@ -260,10 +264,43 @@ export function review(
   return entry
 }
 
-/** Devolve entradas vencidas para revisão espaçada (`due <= now`), ordenadas por prioridade. */
+function primaryContextGroup(entry: VocabEntry): string {
+  const enc = entry.encontros[0]
+  if (!enc) return 'sem-contexto'
+  const ctxHead = (enc.contexto.split(':')[0] ?? '').trim().toLowerCase()
+  return `${enc.fonte}:${ctxHead}`
+}
+
+function interleaveByGroup(entries: VocabEntry[]): VocabEntry[] {
+  const groups = new Map<string, VocabEntry[]>()
+  for (const e of entries) {
+    const g = primaryContextGroup(e)
+    const bucket = groups.get(g)
+    if (bucket) bucket.push(e)
+    else groups.set(g, [e])
+  }
+  const queues = [...groups.values()]
+  const out: VocabEntry[] = []
+  let remaining = entries.length
+  while (remaining > 0) {
+    for (const q of queues) {
+      const next = q.shift()
+      if (next) {
+        out.push(next)
+        remaining--
+      }
+    }
+  }
+  return out
+}
+
+/**
+ * Devolve entradas vencidas para revisão espaçada (`due <= now`), ordenadas por prioridade.
+ * Quando `intercalar: true`, alterna entradas por fonte/contexto primário preservando a prioridade dentro de cada grupo.
+ */
 export function dueWords(
   store: VocabStore,
-  opts: { lang?: string; now?: number; limit?: number } = {},
+  opts: { lang?: string; now?: number; limit?: number; intercalar?: boolean } = {},
 ): VocabEntry[] {
   const now = opts.now ?? Date.now()
   const lang = opts.lang?.trim().toLowerCase()
@@ -278,7 +315,31 @@ export function dueWords(
       if (a.due !== b.due) return a.due - b.due
       return a.key.localeCompare(b.key)
     })
-  return opts.limit !== undefined ? list.slice(0, opts.limit) : list
+  const ordered = opts.intercalar ? interleaveByGroup(list) : list
+  return opts.limit !== undefined ? ordered.slice(0, opts.limit) : ordered
+}
+
+/**
+ * Estimativa determinística de retenção em [0, 1] (curva de esquecimento tipo FSRS: R(t, S) = 1 / (1 + t / (9 * S))).
+ * - Em `now <= ultimo`: retorna 1. Em `now = ultimo + intervaloDias`: retorna 0.9.
+ * - Decai monotonicamente com o tempo decorrido; maior `intervaloDias` implica decaimento mais lento.
+ * - Puramente diagnóstica: não altera persistência nem cria SRS paralelo.
+ */
+export function retencaoEstimada(
+  entry: Pick<VocabEntry, 'intervaloDias' | 'ultimo' | 'due' | 'erros'>,
+  now: number,
+): number {
+  if (!Number.isFinite(now)) return 0
+  const ref = entry.ultimo > 0 ? entry.ultimo : entry.due
+  if (ref <= 0) return now <= 0 ? 1 : 0
+  const elapsedMs = now - ref
+  if (elapsedMs <= 0) return 1
+  const elapsedDays = elapsedMs / DAY_MS
+  const estabilidadeDias = entry.intervaloDias > 0
+    ? entry.intervaloDias
+    : (entry.erros > 0 ? 0.15 : 0.25)
+  const r = 1 / (1 + elapsedDays / (9 * estabilidadeDias))
+  return Math.max(0, Math.min(1, r))
 }
 
 /**

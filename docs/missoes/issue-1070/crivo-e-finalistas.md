@@ -15,7 +15,7 @@ Revisão arquitetural e pedagógica independente (issue #1089) sobre as **15 pro
 Para não aprovar propostas no papel que quebrariam no código real, o crivo conferiu diretamente o repositório:
 
 1. **Acesso ao vault `caiooliveirac/jogo-idiomas-vault`**: indisponível neste container (`gh` ausente; `GIT_TERMINAL_PROMPT=0 git ls-remote` recusado sem credencial). Cruzamento feito contra o espelho `docs/vault-patch.md`, `docs/pedagogia.md`, `.claude/skills/jogo-ideias/SKILL.md`, `docs/inventario/jogo-antigo.json` e o código real de `src/`. Payload completo para colar/empurrar no vault está em [vault-ideias-pendentes.md](vault-ideias-pendentes.md).
-2. **Invariante `semGlosa` em Freiburg**: o código tem exatamente **12** nós `semGlosa` (`hoffmann_ohne`, `hug_ohne`, `joris_ohne`, `lenz_ohne`, `meier_ohne`, `mia_ohne`, `nico_ohne`, `seidel_ohne`, `selin_ohne`, `sommer_ohne`, `vogt_ohne`, `yilmaz_ohne`), travados por igualdade exata em `src/core/freiburg-sem-glosa.test.ts`. *(Correção factual sobre `t2`, que citou 13.)*
+2. **Invariante `semGlosa` em Freiburg**: na época do crivo o código tinha exatamente **12** nós `semGlosa` (`hoffmann_ohne`, `hug_ohne`, `joris_ohne`, `lenz_ohne`, `meier_ohne`, `mia_ohne`, `nico_ohne`, `seidel_ohne`, `selin_ohne`, `sommer_ohne`, `vogt_ohne`, `yilmaz_ohne`), travados por igualdade exata em `src/core/freiburg-sem-glosa.test.ts` *(na árvore integrada com a `main` #1150, passou a 12 `*_ohne` + `opa_probe` = 13)*. *(Correção factual sobre `t2`, que citou 13 antes da #1150.)*
 3. **Acervo real de áudio `.mp3` em `public/voz/`**: existem apenas **6 arquivos `.mp3`** no repositório inteiro, **todos em Freiburg** (`hug-zjgggl.mp3`, 3 `passant-*`, 2 `yilmaz-*`) e **0** em Strasbourg, Kyoto, Xi'an, Dublin e Cairo. O único clipe de banca da Yilmaz (`yilmaz-7qsvv6.mp3`) tem **14 palavras** (`"Frisches Obst, frisches Gemüse! Was darf’s denn sein? Heute gibt es Erdbeeren aus der Pfalz."`), estourando o teto A1 de 9 palavras e usando termos ausentes de `freiburg.lexicon` (`Obst`, `Gemüse`, `Erdbeeren`, `Pfalz`).
 4. **Léxico e currículo reais de Freiburg** (`src/content/freiburg.ts` e `src/content/curriculo/de.ts`):
    - **Já existem no léxico e/ou currículo**: `die Tüte` (`de.lex.Tüte`), `die Brezel`, `das Brot`, `der Käse`, `die Kiste`, `das Werkzeug`, `das Holz`, `der Nagel`, `sägen`, `der Apfel`, `die Birne`, `die Traube`, `der Nusszopf`, `das Wanderbuch`, `der Stempel`, `de.can.fazer-compras-de-alimentos`, `de.can.fazer-pedido-cortes`, `de.gram.acusativo-basico`, `de.can.falar-de-oficina-e-conserto`.
@@ -96,7 +96,7 @@ Símbolos na coluna 9-itens: `✓` atende · `~` atende com ressalva/ajuste · `
 
 ## 4. Especificação técnica da fatia jogável da #1 (implementada em `t4`, corrigida em `cor1`)
 
-> **Escopo da fatia:** **apenas a #1 (`Conta da palavra`)**, pequena, isolada, jogável no runtime real de Freiburg e reversível (sem alterar `src/core/metas.ts`, sem tocar `docs/vault-patch.md`, sem alterar os 12 nós `semGlosa` de Freiburg, sem API paga, sem `.mp3` novo). Esta seção nasceu como contrato para `t4` e foi reescrita em `r2t6` (#1132) conferindo linha a linha contra [`conta-palavra.ts`](../../../src/core/conta-palavra.ts), [`conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) e [`ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts).
+> **Escopo da fatia:** **apenas a #1 (`Conta da palavra`)**, pequena, isolada, jogável no runtime real de Freiburg e reversível (sem alterar `src/core/metas.ts`, sem tocar `docs/vault-patch.md`, sem alterar os nós `semGlosa` de Freiburg — 12 `*_ohne` + `opa_probe` na árvore integrada com a `main` —, sem API paga, sem `.mp3` novo). Esta seção nasceu como contrato para `t4` e foi reescrita em `r2t6` (#1132) conferindo linha a linha contra [`conta-palavra.ts`](../../../src/core/conta-palavra.ts), [`conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) e [`ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts).
 
 ### 4.1. Motor puro em `src/core/conta-palavra.ts` + estado em `src/core/conta-palavra-estado.ts`
 
@@ -305,7 +305,7 @@ export interface ContaProximaMatch {
   - **Reforma padrão (`falaReformaDe`):** `"Kein Problem! Das heißt: eine Tüte. Nimm deine Brezel mit — der Strich wartet."`
 - **Garantias:**
   - Passa em `validarContaDef`, inclusive na checagem anti-vazamento: nenhuma lousa, situação, entrega, nome de dono, lugar ou transferência contém `Tüte` nem uma resposta aceita do nível (o risco A1 é `die T___ (para levar a Brezel)`).
-  - Não mexe em `freiburg.dialog` nem em `semGlosa` (`freiburg-sem-glosa.test.ts` segue exatamente com 12 nós).
+  - Não mexe em `freiburg.dialog` nem em `semGlosa` (`freiburg-sem-glosa.test.ts` segue intacto com os 12 `*_ohne` + `opa_probe` da `main` #1150, 13 nós no total).
   - Não cria nem referencia `.mp3` ausente.
 
 ---
@@ -350,7 +350,7 @@ Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pe
 7. **ponte em português acolhe sem punir** — `ponte-pt`, forma alemã devolvida, `erros === 0`.
 8. **teto de 1 dívida por idioma e ausência nunca pune** — `teto-idioma` em `de`, `fr` abre; o tempo passando não mexe em afinidade nem em vocab.
 9. **persistência `saveV`/`migrate`** — roundtrip de conta aberta e quitada/transferida; saves `v1`/`v2`/`v3` sem `contas`; payload corrompido nunca vira `'quitada'`.
-10. **aderência a Freiburg** — `die Tüte` no léxico, currículo existente, 12 nós `semGlosa`.
+10. **aderência a Freiburg** — `die Tüte` no léxico, currículo existente, nós `semGlosa` preservados (12 `*_ohne` + `opa_probe` = 13 na árvore integrada com a `main`).
 11. **renderização pura da UI** — escapa XSS, `.alvo-toque`, saída sem skill, ajuda e transferência; dado sintético `arz` com `dir="rtl"`. **Sem hardcoding de Freiburg:** com uma conta sintética do Cairo, o cartão traz `Levar e deixar para depois`, a margem traz `Disponível`, e nenhum dos dois contém `Brezel` nem `padaria` (case-insensitive).
 12. **nada antes da ajuda entrega a resposta** — em A1/A2/B1, no dono e na transferência: placeholder, lousa, situação e margem do Caderno passam em `textoEntregaResposta`; só o bloco de ajuda revela; a margem mostra o termo só depois de quitada.
 13. **copiar o placeholder A1 não quita nem gera `demonstrado`** — e a recuperação real em seguida ainda gera.

@@ -20,6 +20,7 @@ import { curriculoDe } from '../content/curriculo/index.ts'
 import { caderno } from '../core/conversa/caderno.ts'
 import { emptyVocabStore } from '../core/vocab.ts'
 import { askNpc, CANONICAL_KNOWLEDGE } from '../core/conhecimento.ts'
+import { avisoConfiancaFala } from '../core/pedagogia.ts'
 import { criarConta } from './conta.ts'
 
 const tudo = { orig: true, rom: true, pt: true }
@@ -1481,5 +1482,50 @@ describe('conversa livre (#753): folha de baixo, zero foco automático, sub-pain
     expect(mainSrc).toContain('lexicon: world.cities[id]?.content.lexicon ?? []')
     expect(mainSrc).toContain('onOpenVocab: openVocab')
     expect(mainSrc).toContain('onCloseVocab: () => vocabCtrl.close()')
+  })
+})
+
+describe('conversa livre › confiança do 🎤 chega ao jogo e avisa sem dar nota (#1125)', () => {
+  it('turno falado entrega a confiança e mostra o aviso quando o microfone hesitou; digitado e confiança alta não', async () => {
+    await comDomFalso(async ({ body }) => {
+      type RecFalso = { lang: string; interimResults: boolean; onresult: ((ev: unknown) => void) | null; onerror: null; onend: (() => void) | null; start(): void; stop(): void }
+      const recs: RecFalso[] = []
+      const fabrica = () => { const r: RecFalso = { lang: '', interimResults: true, onresult: null, onerror: null, onend: null, start() {}, stop() { r.onend?.() } }; recs.push(r); return r }
+      const turnos: { entrada: string; canal: string; confiancaFala?: number }[] = []
+      const { cl } = await montarConversaTeste({
+        fabricaVoz: fabrica as unknown as DepsConversaLivre['fabricaVoz'],
+        aoResultado: (_r, _f, t) => { if (t.entrada) turnos.push({ entrada: t.entrada, canal: t.canal, ...(t.confiancaFala !== undefined ? { confiancaFala: t.confiancaFala } : {}) }) },
+      })
+      await cl.abrir('hug')
+      const raiz = body.querySelector('#conversaLivre')!
+      const form = raiz.querySelector('form.cl-form')!
+      const input = form.querySelector('input')!
+      const falar = async (transcript: string, confidence: number) => {
+        form.querySelector('.cl-mic')!.click()
+        const rec = recs[recs.length - 1]!
+        rec.onresult?.({ results: [[{ transcript, confidence }]] })
+        rec.onend?.()
+        await esperarMicrotarefas()
+      }
+
+      await falar('Ohne Milch, bitte', 0.42)
+      expect(turnos).toEqual([{ entrada: 'Ohne Milch, bitte', canal: 'fala', confiancaFala: 0.42 }])
+      const avisos = () => raiz.querySelectorAll('.cl-aviso-fala')
+      expect(avisos()).toHaveLength(1)
+      expect(avisos()[0]!.textContent).toBe(avisoConfiancaFala(0.42))
+      expect(avisos()[0]!.getAttribute('role')).toBe('status')
+
+      // Confiança alta: chega ao jogo, mas sem aviso.
+      await falar('Eine Brezel, bitte', 0.91)
+      expect(turnos[1]).toEqual({ entrada: 'Eine Brezel, bitte', canal: 'fala', confiancaFala: 0.91 })
+      expect(avisos()).toHaveLength(1)
+
+      // Digitado: nunca carrega a confiança da fala anterior.
+      input.value = 'Danke schön'
+      form.requestSubmit()
+      await esperarMicrotarefas()
+      expect(turnos[2]).toEqual({ entrada: 'Danke schön', canal: 'escrita' })
+      expect(avisos()).toHaveLength(1)
+    })
   })
 })

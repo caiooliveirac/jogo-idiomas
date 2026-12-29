@@ -30,7 +30,7 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 |---|---|---|---|---|
 |CEFR|CoE 2020 + `types.ts`|© CoE (citação)|Sim|Régua de suporte, sem bloqueio|
 |i+1|Krashen + legado\*|Aberta / \*|Sim|Aplicar em A1–B1; auditar \*|
-|FSRS|`ts-fsrs` + legado\*|MIT / \*|Sim|SM-2 reduzido em `vocab.ts`; auditar \*|
+|FSRS|`ts-fsrs` + legado\*|MIT / \*|Sim|SM-2 reduzido em `src/core/vocab.ts`; auditar \*|
 |Recuperação ativa|Literatura + `sayFree`|Aberta / próp.|Sim|Peso pleno na evidência|
 |Cloze|Literatura + legado\*|Aberta / \*|Sim|Lacuna guiada no diálogo de Lukas; teste isolado pendente|
 |Escuta|`audio.ts` + legado\*|Próp. / \*|Sim|MP3 local obrigatório; barco textual|
@@ -38,7 +38,7 @@ Todo desafio versionado declara: **modalidade**, **habilidade**, **nível e idio
 |Escrita|`sayFree` + legado\*|Próp. / \*|Parcial|Texto em `sayFree` (≠ fala)|
 |Fala|Web Speech + legado\*|Browser / \*|Parcial|Transcrição opcional, sem medir pronúncia|
 |Gramática|Legado\* (ausente aqui)|Inacessível|A ver|Auditar \* antes de criar|
-|Léxico|`lexicon.ts` + legado\*|Próp. / \*|Sim|Unificar em `vocab.ts` (dedup)|
+|Léxico|`src/core/lexicon.ts` + legado\*|Próp. / \*|Sim|Unificar em `src/core/vocab.ts` (dedup)|
 |Evidências|`game.ts` + legado\*|Próp. / \*|Sim|Formalizar em `pedagogia.ts`|
 |Assistência|`hud.ts` + legado\*|Próp. / \*|Sim|Só exposição com ajuda|
 |Diálogos|`freiburg.ts` + legado\*|Próp. / \*|Sim|Manter MVP; só ler \*|

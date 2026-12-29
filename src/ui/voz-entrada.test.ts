@@ -58,6 +58,16 @@ describe('voz-entrada: reconhecimento de voz do navegador', () => {
     expect(voz.ouvindo()).toBe(false)
     expect(b.attrs['aria-pressed']).toBe('false')
     expect(b.classes.has('on')).toBe(false)
+
+    // `confidence` do reconhecedor segue como 3º argumento (metadado de Evidence.confiancaFala)
+    expect(voz.iniciar()).toBe(true)
+    criados[1].onresult?.({ results: [[{ transcript: 'Ein Brezel, bitte.', confidence: 0.62 }]] })
+    expect(aoTexto).toHaveBeenLastCalledWith('Ein Brezel, bitte.', 'alvo', 0.62)
+    criados[1].onend?.()
+    expect(voz.iniciar()).toBe(true)
+    criados[2].onresult?.({ results: [[{ transcript: 'Danke.', confidence: Number.NaN }]] })
+    expect(aoTexto).toHaveBeenLastCalledWith('Danke.', 'alvo')
+    criados[2].onend?.()
   })
 
   it('troca de idioma: alvo ↔ PT (pt-BR), inclusive em ja/zh/arz', () => {

@@ -1,0 +1,14 @@
+# npm run lexico && npm run check && npm run build (log resumido, 2026-12-18)
+24:Nós novos: dentro da régua.
+28:> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs --indice && tsc -p . && vitest run && node scripts/peso.mjs && node scripts/curriculo.mjs --checar && node scripts/lista-alvo.mjs de --checar && node scripts/lista-alvo.mjs de --nivel A2 --checar && node scripts/validar-entrega.mjs && node scripts/escala.mjs
+37: Test Files  336 passed (336)
+38:      Tests  5963 passed | 1 expected fail | 4 skipped (5968)
+81:peso fixo por sessão: 7236 B ≈ 2067 tokens (sem contrato sob demanda)
+82:matriz do currículo em dia
+83:lista-alvo de A1: em dia
+84:lista-alvo de A2: em dia
+85:Roteiro roteiro-de-a1-b1 validado: 3 arcos · 12 semanas · erros: 0
+125:peso fixo por sessão: 7236 B ≈ 2067 tokens (sem contrato sob demanda)
+315:✓ built in 1.84s
+328:✓ built in 618ms
+329:exit=0

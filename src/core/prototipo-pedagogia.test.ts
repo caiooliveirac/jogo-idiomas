@@ -328,7 +328,7 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     expect(mapaSeguro['conta-quebrada'].status).toBe('aberta')
   })
 
-  it('10. aderência ao conteúdo real de Freiburg e invariantes do repositório (lexicon, currículo e 12 semGlosa)', () => {
+  it('10. aderência ao conteúdo real de Freiburg e invariantes do repositório (lexicon, currículo e semGlosa)', () => {
     const { content } = world.cities.freiburg
     expect(content.lexicon.some(w => w.de === CONTA_TUETE.termo)).toBe(true)
 
@@ -337,8 +337,10 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
       expect(idsCurriculo.has(id), `ID ausente em curriculoDe: ${id}`).toBe(true)
     }
 
+    // 12 cenas *_ohne + opa_probe (virada do roteiro integrada da main, #1150); o protótipo não altera nós semGlosa
     const semGlosaA1 = Object.entries(content.dialog.A1).filter(([, n]) => n.semGlosa).map(([id]) => id)
-    expect(semGlosaA1).toHaveLength(12)
+    expect(semGlosaA1.filter(id => id.endsWith('_ohne'))).toHaveLength(12)
+    expect(semGlosaA1).toHaveLength(13)
   })
 
   it('11. renderização pura da UI escapa XSS, respeita RTL e traz controles acessíveis (sem navegador)', () => {

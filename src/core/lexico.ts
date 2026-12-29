@@ -239,6 +239,25 @@ export function regua(cidades: CityContent[], freqs: Partial<Record<string, Freq
   return out
 }
 
+/** A régua no formato que `validarRoteiro` recebe (ContextoRoteiro.regua): estrita, e diz por que um nó está isento. */
+export function reguaDoRoteiro(freqs: Partial<Record<string, Freq>>, base: Base): {
+  achados: (city: CityContent) => Achado[]
+  isencao: (cidade: string, no: string) => string | undefined
+} {
+  const cache = new WeakMap<CityContent, Achado[]>() // por objeto: uma cópia mutada da cidade é medida de novo
+  return {
+    achados: city => {
+      if (!cache.has(city)) cache.set(city, regua([city], freqs, base, false))
+      return cache.get(city)!
+    },
+    isencao: (cidade, no) => {
+      if ((base.antigos[cidade] ?? []).includes(no)) return 'em regua-base.json › antigos'
+      const ex = base.excecoes.filter(e => e.cidade === cidade && e.no === no)
+      return ex.length ? `exceção em regua-base.json › excecoes: ${ex.map(e => e.regra).join(', ')}` : undefined
+    },
+  }
+}
+
 // ── Mapa de vocabulário: cada palavra-alvo ao longo do jogo (planejar o que repetir, pedir e introduzir). ──
 // Fontes e limites dos números: vault `specs/vocabulario.md`. Conta falas escritas, não o que cada jogador viu.
 
