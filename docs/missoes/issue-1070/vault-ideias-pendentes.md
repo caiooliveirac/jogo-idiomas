@@ -1,6 +1,6 @@
-# Payload pendente para o vault (`caiooliveirac/jogo-idiomas-vault`) — #1070 (partes t3, t4, cor1 e r2t6)
+# Payload pendente para o vault (`caiooliveirac/jogo-idiomas-vault`) — #1070 (atualizado em `cor2x` #1158)
 
-> **Estado do protótipo (29/12/2026):** a fatia #1 (**Conta da palavra**) está **implementada** em `mission/1070` nos arquivos reais [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) (entrada da fatia: manifesto, validação e interruptor `ativo`), [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts) (motor), [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`src/content/freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) (dados de Freiburg e manifesto) e [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), com 23 testes em [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts), capturas em [`docs/evidencias/issue-1099/`](../../evidencias/issue-1099/) e recibo de integridade em [`docs/evidencias/issue-1154/`](../../evidencias/issue-1154/README.md). A spec alinhada ao código está em [`crivo-e-finalistas.md`](crivo-e-finalistas.md) §4–§5.
+> **Estado do protótipo (29/12/2026):** a fatia #1 (**Conta da palavra**) está **implementada** em `mission/1070` nos arquivos reais [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) (entrada da fatia: manifesto, validação e interruptor `ativo`), [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts) (motor), [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`src/content/freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) (dados de Freiburg e manifesto) e [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), com 24 testes em [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts), capturas em [`docs/evidencias/issue-1099/`](../../evidencias/issue-1099/) e recibo de integridade em [`docs/evidencias/issue-1158/`](../../evidencias/issue-1158/README.md). A spec alinhada ao código está em [`crivo-e-finalistas.md`](crivo-e-finalistas.md) §4–§5.
 
 > **Estado do push no vault:** **PENDENTE (não enviado por falta de acesso neste ambiente).**
 >
@@ -19,20 +19,23 @@
 
 ## 1. Bloco pronto para `ideias.md`
 
-> Todas entram como `nova` ou `portar (legado)` — nenhuma vira `aprovada` ou `issue #n` sem o sim do Caio (`jogo-ideias` passo 5). As 2 descartadas (`Vitrine sem legenda`, `Alto-falante de um fôlego`) e as 2 fundidas (`Carta com o ouvido errado`, `Recado de balcão`) ficam registradas apenas na conversa abaixo para não poluir a tabela ativa.
+> Todas entram como `nova` — nenhuma vira `aprovada` ou `issue #n` sem o sim do Caio (`jogo-ideias` passo 5). A proposta fundida (`Carta com o ouvido errado` → #2) fica registrada apenas na conversa abaixo para não poluir a tabela ativa.
 
 ```markdown
 | Conta da palavra (finalista #1) | divida-linguistica | hug / padaria; quitação opcional yilmaz / feira (portável 6/6) | escrita (produção limpa; transferência cross-NPC) | custo: dado + motor pequeno + arte 0 + pago 0 | vocab.ts, pedagogia.ts, casamento.ts, storylets | nova |
 | Ferramenta com o nome errado (finalista #2) | ferramenta-com-nome | sommer / oficina → meier / queijo (portável 6/6; absorve par Kiste/Käse de carta-com-par) | escrita (etiqueta sem ajuda) | custo: dado + motor pequeno + arte 0 + pago 0 | casamento.ts, tags, procedência; conferir legado malentendido.ts/oficina.ts | nova |
 | Tarde no balcão (finalista #3) | turno-no-balcao | hug / balcão com 2 fregueses vizinhos (portável 6/6) | escrita (inversão de papel: atender) | custo: dado + motor 0 + arte 0 + pago 0 | storylets, sayFree; conferir legado emprego.ts | nova |
 | Carimbo pela metade | carimbo-pela-metade | mestre de ofício / bancada (variante Wanderbuch da família dívida) | escrita (linha com caderno dobrado) | custo: dado + motor pequeno + arte 0 + pago 0 | procedência, ELO_INTERVALOS; pode reusar motor da Conta da palavra | nova |
-| Bilhete mit oder ohne | recado-de-balcao | banca / porta (absorve fantasia de recado curto entre vizinhos) | leitura (bilhete) + escrita (pedido) | custo: dado + motor 0 + arte 0 + pago 0 | storylets, inspect; evitar contraste binário chutável | nova |
+| Bilhete mit oder ohne | recado-de-balcao | banca / porta | leitura (bilhete) + escrita (pedido) | custo: dado + motor 0 + arte 0 + pago 0 | storylets, inspect; evitar contraste binário chutável | nova |
 | Caderneta do mestre | caderneta-alheia | dois mestres / mesma mesa (evento único Walz por cidade) | escrita (linha no idioma local) + leitura (capa) | custo: dado + motor 0 + arte 0 + pago 0 | storylets, item wanderbuch | nova |
 | Dedicatória de uma palavra | dedicacao-uma-palavra | mestre que parte / colega na cidade seguinte (cola narrativa pós-tags) | escrita (rascunho e senha com livro fechado) | custo: dado + motor pequeno + arte 0 + pago 0 | tags de outras mecânicas, viagem grátis (#595) | nova |
 | O outro aprendiz | aprendiz-repete | aprendiz visitante / balcão do mestre (efeito protégé) | escrita (papel); escuta só se houver mp3 e papel guardado | custo: dado + motor 0 + arte 0 + pago 0 | storylets, sayFree; ganha força com mp3 futuro | nova |
-| Prova no meio da fila | prova-na-rotina | balcão em compra já aberta (máx. 1/dia por seed `diaDe`, sem banner) | escrita (reencontro curto) | custo: dado + motor pequeno + arte 0 + pago 0 | storylets, relógio, padrão já iniciado em keks-hug | nova |
-| Porta dos fundos | frase-chave-do-lugar | porta lateral de oficina (porta principal sempre aberta) | escrita (bloco conhecido) | custo: dado + motor pequeno + arte de interior se abrir sala + pago 0 | interiores visitáveis (`EIXOS.interiores`), spots, flags | nova |
-| Ronda do relógio | ronda-do-relogio | bancas da manhã e da tarde (`periodo:*`, nunca `feira` fora de Freiburg) | escrita (reencontro de `REV_POR_DIA = 2`) | custo: dado + motor pequeno + arte 0 + pago 0 | `revisao-espacada-enredo` (`revisao/1`), `rev.ts`, `vocab.ts`, `relogio.ts` | portar (legado) |
+| Eco do vizinho | mediacao-presencial | pares de moradores da praça (portável 6/6) | escrita (recontar recado sem cola) | custo: dado + motor pequeno + arte 0 + pago 0 | casamento.ts, storylets, pedagogia.ts | nova |
+| Placa que mudou de manhã | leitura-no-lugar | yilmaz / lenz / placas de praça (`dia:*`/`periodo:*`, 6/6) | leitura (ação conforme aviso curto) | custo: dado + integrador leve + arte 0 + pago 0 | relogio.ts, pedagogia.ts, storylets | nova |
+| Pedido pela metade no balcão | revisao-ativa-rotina | moradores de balcão (máx. 1/dia sobre `vocab.ts`, 6/6) | escrita (revisão ativa sem aviso) | custo: dado + selecionador sobre vocab.ts + arte 0 + pago 0 | vocab.ts, casamento.ts, pedagogia.ts | nova |
+| Quadro de trocas da praça | dilema-bilhetes | pares de moradores no mural da praça (6/6) | leitura + escrita | custo: dado + módulo pequeno + arte 0 + pago 0 | storylets, casamento.ts, pedagogia.ts | nova |
+| Senha da hora certa | costume-habitue | balcão de bairro por período (porta da frente sempre aberta, 6/6) | escrita (reutilização espontânea) | custo: dado + verificador pequeno + arte 0 + pago 0 | relogio.ts, casamento.ts, storylets | nova |
+| Troco de registro | etiqueta-social-registro | hug / lenz / mestres e vizinhos (`du`/`Sie`, `tu`/`vous`, etc., 6/6) | escrita (pragmática e registro) | custo: dado + classificador pequeno + arte 0 + pago 0 | casamento.ts, storylets, pedagogia.ts | nova |
 ```
 
 ---
@@ -55,14 +58,14 @@ Pedido do Caio: gerar mecânicas de aprendizado nativas da aventura (sem cara de
   6. Caderneta do mestre → `banco (nova)` (evento único Walz por cidade)
   7. Dedicatória de uma palavra → `banco (nova)` (cola narrativa entre cidades, depende de tags prévias)
   8. O outro aprendiz → `banco (nova)` (inversão secundária; pede voz gravada para atingir o auge)
-- **Leva t2** (`docs/missoes/issue-1070/propostas-gemini.md`, 7 propostas — mundo vivo, rotina, imersão):
-  1. Conta da palavra → **finalista #1** (`nova`, absorve transferência cross-NPC de `t2#5`)
-  2. Vitrine sem legenda → **descartada** (sobrepõe apoio SVG de `encomendas.ts`, nós `semGlosa` de Freiburg e humor de erro de #2/#3; risco de drill de quitanda)
-  3. Prova no meio da fila → `banco (nova)` (bom tempero de storylet na linha de `keks-hug`)
-  4. Ronda do relógio → **`portar (legado)`** (`revisao-espacada-enredo` / `revisao/1` + `rev.ts`)
-  5. Recado de balcão → **fundida** (transferência cross-NPC em #1; recado curto em `t1#4`)
-  6. Alto-falante de um fôlego → **descartada** no estado atual (só existem 6 `.mp3` no repo, todos em Freiburg — portabilidade 1/6; o clipe `yilmaz-7qsvv6.mp3` tem 14 palavras fora do léxico A1; canal `escuta` sem legenda já existe em `descobertas.ts`)
-  7. Porta dos fundos → `banco (nova)` (boa recompensa espacial para depois dos interiores visitáveis)
+- **Leva Gemini** (`docs/missoes/issue-1070/propostas-gemini.md`, 7 propostas autoradas por Gemini na `cor2x` #1158 — mundo vivo, rotina, imersão):
+  1. Conta da palavra → **finalista #1** (`nova`, âncora da semente *"dívidas de palavras"*, prototipada em Freiburg)
+  2. Eco do vizinho → `banco (nova)` (mediação presencial sem cola à vista; troca plausível vira cena cômica)
+  3. Placa que mudou de manhã → `banco (nova)` (leitura funcional no lugar ligada a `relogio.ts` e `de.can.ler-avisos-e-placas-locais`)
+  4. Pedido pela metade no balcão → `banco (nova)` (revisão ativa surpresa 1/dia sobre `vocab.ts`, sem SRS paralelo)
+  5. Quadro de trocas da praça → `banco (nova)` (dilema social entre 2 moradores no mural com memória dupla)
+  6. Senha da hora certa → `banco (nova)` (costume de habitué por período; porta da frente sempre aberta)
+  7. Troco de registro → `banco (nova)` (etiqueta social `du`/`Sie`, `tu`/`vous`, `teineigo`, `nín`/`nǐ` sem travar)
 
 ## Top 3 finalistas e recomendação ao Caio
 
@@ -88,9 +91,9 @@ Pedido do Caio: gerar mecânicas de aprendizado nativas da aventura (sem cara de
 ## 3. Bloco de handoff pronto para `handoffs/2026-12-15-gemini-crivo-pedagogia.md` (≤ 1 KB)
 
 ```markdown
-- Estado: missão #1070 em `mission/1070`; fatia #1 Conta da palavra implementada (t4–cor1x #1154); vault sem push neste container.
-- Mudou: crivo das 15 propostas e Top 3 (#1 Conta da palavra, #2 Ferramenta com o nome errado, #3 Tarde no balcão); protótipo em `src/core/prototipo-pedagogia.ts`, `src/core/conta-palavra.ts`, `src/content/freiburg-prototipo-pedagogia.ts` e `src/ui/conta-palavra.ts`; spec alinhada em `crivo-e-finalistas.md`.
-- Verificado: 23 testes em `prototipo-pedagogia.test.ts`, recibo `lexico && check && build` verde em `docs/evidencias/issue-1154/`; `metas.ts`, `vault-patch.md` e `pedagogia.md` intocados.
-- Próximo: Caio jogar `?conta=freiburg-conta-tuete` (A1/A2/B1) no preview e decidir se escala.
+- Estado: missão #1070 em `mission/1070`; fatia #1 Conta da palavra implementada (t4–cor2x #1158); `propostas-gemini.md` reescrita por Gemini; vault sem push neste container.
+- Mudou: idempotência de lousa quitada (`ja-quitada`) em `conta-palavra.ts`; leva Gemini genuína (7 propostas) e crivo/vault sincronizados; 24 testes em `prototipo-pedagogia.test.ts`.
+- Verificado: 24/24 testes dedicados, recibo `lexico && check && build` verde em `docs/evidencias/issue-1158/`; `metas.ts`, `vault-patch.md` e `pedagogia.md` intocados.
+- Próximo: Caio jogar `?conta=freiburg-conta-tuete` (A1/A2/B1) no preview e decidir se escala; orquestrador/dono decidir sobre autoria `grok` em `propostas-claude.md` e merge/SHA remoto.
 - Pendências: aplicar este payload em `ideias.md` e `conversas/` com `gh`/Mac; sem issue nem eixo em `metas.ts` antes do sim do Caio.
 ```
