@@ -1,6 +1,6 @@
 # Payload pendente para o vault (`caiooliveirac/jogo-idiomas-vault`) — #1070 (partes t3, t4, cor1 e r2t6)
 
-> **Estado do protótipo (18/12/2026):** a fatia #1 (**Conta da palavra**) está **implementada** em `mission/1070` nos arquivos reais [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) (entrada da fatia: manifesto, validação e interruptor `ativo`), [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts) (motor), [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`src/content/freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) (dados de Freiburg e manifesto) e [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), com 21 testes em [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) e capturas em [`docs/evidencias/issue-1099/`](../../evidencias/issue-1099/). A spec alinhada ao código está em [`crivo-e-finalistas.md`](crivo-e-finalistas.md) §4–§5.
+> **Estado do protótipo (29/12/2026):** a fatia #1 (**Conta da palavra**) está **implementada** em `mission/1070` nos arquivos reais [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) (entrada da fatia: manifesto, validação e interruptor `ativo`), [`src/core/conta-palavra.ts`](../../../src/core/conta-palavra.ts) (motor), [`src/core/conta-palavra-estado.ts`](../../../src/core/conta-palavra-estado.ts), [`src/content/freiburg-prototipo-pedagogia.ts`](../../../src/content/freiburg-prototipo-pedagogia.ts) (dados de Freiburg e manifesto) e [`src/ui/conta-palavra.ts`](../../../src/ui/conta-palavra.ts), com 23 testes em [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts), capturas em [`docs/evidencias/issue-1099/`](../../evidencias/issue-1099/) e recibo de integridade em [`docs/evidencias/issue-1154/`](../../evidencias/issue-1154/README.md). A spec alinhada ao código está em [`crivo-e-finalistas.md`](crivo-e-finalistas.md) §4–§5.
 
 > **Estado do push no vault:** **PENDENTE (não enviado por falta de acesso neste ambiente).**
 >
@@ -88,9 +88,9 @@ Pedido do Caio: gerar mecânicas de aprendizado nativas da aventura (sem cara de
 ## 3. Bloco de handoff pronto para `handoffs/2026-12-15-gemini-crivo-pedagogia.md` (≤ 1 KB)
 
 ```markdown
-- Estado: missão #1070 em `mission/1070`; fatia #1 Conta da palavra implementada (t4 #1099, cor1 #1128, r2t6 #1132); vault sem push neste container.
-- Mudou: crivo das 15 propostas e Top 3 (#1 Conta da palavra, #2 Ferramenta com o nome errado, #3 Tarde no balcão); protótipo em `src/core/prototipo-pedagogia.ts`, `src/core/conta-palavra.ts`, `src/content/freiburg-prototipo-pedagogia.ts` e `src/ui/conta-palavra.ts` (rótulos genéricos); spec alinhada em `crivo-e-finalistas.md`.
-- Verificado: 21 testes em `prototipo-pedagogia.test.ts`, `npm run check` e `build` verdes; capturas Chromium em `docs/evidencias/issue-1099/`; `metas.ts`, `vault-patch.md` e `pedagogia.md` intocados.
+- Estado: missão #1070 em `mission/1070`; fatia #1 Conta da palavra implementada (t4–cor1x #1154); vault sem push neste container.
+- Mudou: crivo das 15 propostas e Top 3 (#1 Conta da palavra, #2 Ferramenta com o nome errado, #3 Tarde no balcão); protótipo em `src/core/prototipo-pedagogia.ts`, `src/core/conta-palavra.ts`, `src/content/freiburg-prototipo-pedagogia.ts` e `src/ui/conta-palavra.ts`; spec alinhada em `crivo-e-finalistas.md`.
+- Verificado: 23 testes em `prototipo-pedagogia.test.ts`, recibo `lexico && check && build` verde em `docs/evidencias/issue-1154/`; `metas.ts`, `vault-patch.md` e `pedagogia.md` intocados.
 - Próximo: Caio jogar `?conta=freiburg-conta-tuete` (A1/A2/B1) no preview e decidir se escala.
 - Pendências: aplicar este payload em `ideias.md` e `conversas/` com `gh`/Mac; sem issue nem eixo em `metas.ts` antes do sim do Caio.
 ```

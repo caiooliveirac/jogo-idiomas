@@ -104,6 +104,8 @@ export type DesfechoConta =
   | 'ponte-pt'
   /** Outra conta do mesmo idioma segue aberta: nada abre, nada se grava e o item sai do mesmo jeito. */
   | 'teto-idioma'
+  /** Morador informado não é o dono da lousa nem está em `transferenciaNpcIds`: nada se grava e o item sai. */
+  | 'local-invalido'
 
 export interface ResultadoTentativaConta {
   desfecho: DesfechoConta
@@ -476,6 +478,61 @@ function resultadoTetoIdioma(
   }
 }
 
+/**
+ * Diz se `npcId` é um local válido para interagir com `def`: o dono da lousa ou um morador declarado
+ * em `def.transferenciaNpcIds`. Evita que o motor puro aceite morador arbitrário como transferência.
+ */
+export function npcValidoParaConta(def: ContaPalavraDef, npcId: string | undefined): boolean {
+  if (typeof npcId !== 'string' || !npcId) return false
+  return npcId === def.donoNpcId || def.transferenciaNpcIds.includes(npcId)
+}
+
+/**
+ * Tentativa com morador fora do dono e de `def.transferenciaNpcIds`: não abre, não quita, não grava
+ * tag em `npcMemory` e não altera evidência, vocab nem afinidade. O jogo segue sem travar.
+ */
+function resultadoLocalInvalido(
+  g: Game,
+  def: ContaPalavraDef,
+  npcId: string,
+  now: number,
+): ResultadoTentativaConta {
+  const lang = def.lang.trim().toLowerCase()
+  const existente = g.state.contas[def.id]
+  const estado: ContaPalavraEstado = existente
+    ? { ...existente, assistsRodada: [...existente.assistsRodada] }
+    : {
+        contaId: def.id,
+        lang,
+        status: 'aberta',
+        abertaEm: now,
+        tentativas: 0,
+        assistsRodada: [],
+        notaMargem: notaMargemConta(def, undefined, g.state.level),
+      }
+  return {
+    desfecho: 'local-invalido',
+    quitou: false,
+    transferida: false,
+    segue: true,
+    falaDe: '',
+    falaPt: 'Esta lousa só pode ser quitada no balcão de origem ou nos locais de transferência previstos.',
+    evidence: {
+      challengeId: `conta:${def.id}`,
+      lang,
+      skill: 'escrita',
+      ok: false,
+      firstTry: false,
+      assists: ['nenhuma'],
+      t: now,
+      modalidade: 'escrita-curta',
+      producaoPropria: false,
+      detalhe: `Local inválido ("${npcId}") para "${def.id}": só dono ou transferenciaNpcIds podem quitar; nada registrado.`,
+    },
+    estado,
+  }
+}
+
 /** O que a UI precisa ao abrir a lousa (painel ou balcão). */
 export interface VisitaConta {
   /** `false` só quando o teto de 1 dívida por idioma impede abrir esta lousa; nada muda no estado. */
@@ -518,7 +575,10 @@ export function tentarQuitarConta(
   opts?: { npcId?: string; now?: number },
 ): ResultadoTentativaConta {
   const now = nowOf(g, opts?.now)
-  const npcId = opts?.npcId ?? def.donoNpcId
+  const npcId = opts?.npcId !== undefined ? opts.npcId : def.donoNpcId
+  if (!npcValidoParaConta(def, npcId)) {
+    return resultadoLocalInvalido(g, def, npcId, now)
+  }
   const transferida = npcId !== def.donoNpcId
   const lang = def.lang.trim().toLowerCase()
 

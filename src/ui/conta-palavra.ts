@@ -3,6 +3,7 @@
 import {
   contaQueBloqueia,
   notaMargemConta,
+  npcValidoParaConta,
   registrarAjudaConta,
   sairDaContaSemTravar,
   tentarQuitarConta,
@@ -48,8 +49,8 @@ export function renderContaPalavraHtml(opts: RenderContaPalavraOpts): string {
     valorInput = '',
   } = opts
 
-  const activeNpcId = opts.npcId && (opts.npcId === def.donoNpcId || def.transferenciaNpcIds.includes(opts.npcId))
-    ? opts.npcId
+  const activeNpcId = npcValidoParaConta(def, opts.npcId)
+    ? opts.npcId!
     : def.donoNpcId
   const emTransferencia = activeNpcId !== def.donoNpcId
   const spec = def.niveis[level]
@@ -258,7 +259,7 @@ export function createContaPalavraController(deps: ContaPalavraControllerDeps): 
         }
         if (act === 'toggle-transfer') {
           const nextNpc = btn.dataset.npc
-          if (nextNpc) {
+          if (npcValidoParaConta(activeDef, nextNpc)) {
             activeNpcId = nextNpc
             lastResult = null
             render()
@@ -282,7 +283,7 @@ export function createContaPalavraController(deps: ContaPalavraControllerDeps): 
       if (!visita.abriu) return
       deps.onOpen?.()
       activeDef = def
-      activeNpcId = opts?.npcId ?? def.donoNpcId
+      activeNpcId = npcValidoParaConta(def, opts?.npcId) ? opts!.npcId : def.donoNpcId
       lastResult = null
       showHelp = visita.mostrarAjuda
       deps.onPersist()

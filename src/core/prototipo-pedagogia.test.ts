@@ -6,6 +6,10 @@
 // por nível (balcão → humor → save → nova visita → quitação noutro morador → save), sem navegador.
 // 19–21 (#1138): manifesto da fatia (`prototipo-pedagogia.ts` + `freiburg-prototipo-pedagogia.ts`) confere com
 // o conteúdo real de Freiburg, recusa dado quebrado e liga/desliga a mecânica sem perder o save.
+// 22–23 (#1154): motor puro recusa morador fora do dono/transferenciaNpcIds (`local-invalido`, sem mutar estado)
+// e contrato de UI/CSS sem navegador garante contenção horizontal/vertical e alvos táteis >= 44px.
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   CONTAS_FREIBURG,
@@ -26,6 +30,7 @@ import {
   normalizeContasPalavraMap,
   notaMargemConta,
   novaTentativaSemAjuda,
+  npcValidoParaConta,
   registrarAjudaConta,
   respostasDaConta,
   sairDaContaSemTravar,
@@ -812,5 +817,134 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     pertoDe(g2, outro)
     expect(contaProxima(g2, contasAtivas([PROTOTIPO_PEDAGOGIA_FREIBURG]))).toMatchObject({ modo: 'transferencia', npcId: outro })
     expect(contaDaRota([PROTOTIPO_PEDAGOGIA_FREIBURG], CONTA_TUETE.id, 'freiburg')).toBe(CONTA_TUETE)
+  })
+
+  it('22. tentarQuitarConta recusa morador fora do dono e de transferenciaNpcIds sem mutar estado nem gravar tag', () => {
+    expect(npcValidoParaConta(CONTA_TUETE, 'hug')).toBe(true)
+    expect(npcValidoParaConta(CONTA_TUETE, 'yilmaz')).toBe(true)
+    expect(npcValidoParaConta(CONTA_TUETE, 'sommer')).toBe(false)
+    expect(npcValidoParaConta(CONTA_TUETE, 'intruso')).toBe(false)
+    expect(npcValidoParaConta(CONTA_TUETE, '')).toBe(false)
+    expect(npcValidoParaConta(CONTA_TUETE, undefined)).toBe(false)
+
+    // 1. Antes mesmo de abrir a conta: morador arbitrário não abre, não quita e não toca no estado.
+    const gNovo = makeGame('A1')
+    const contasAntesNovo = structuredClone(gNovo.state.contas)
+    const memoriaAntesNovo = structuredClone(gNovo.state.npcMemory)
+    const escritaAntesNovo = structuredClone(gNovo.state.profile.de.escrita)
+    const vocabAntesNovo = Object.keys(gNovo.state.vocab.entries).sort()
+    const revAntesNovo = gNovo.state.memoryRevision
+
+    for (const npcInvalido of ['sommer', 'intruso', '', '   ']) {
+      for (const entrada of ['Eine Tüte, bitte.', 'Käse', '']) {
+        const res = tentarQuitarConta(gNovo, CONTA_TUETE, entrada, { npcId: npcInvalido, now: NOW + 1000 })
+        expect(res, `${npcInvalido}/${entrada}`).toMatchObject({
+          desfecho: 'local-invalido',
+          quitou: false,
+          transferida: false,
+          segue: true,
+        })
+        expect(scoreEvidence(res.evidence).demonstrado).toBe(0)
+        expect(textoEntregaResposta(CONTA_TUETE, 'A1', `${res.falaDe} ${res.falaPt}`)).toBeNull()
+      }
+    }
+    expect(gNovo.state.contas).toEqual(contasAntesNovo)
+    expect(gNovo.state.npcMemory).toEqual(memoriaAntesNovo)
+    expect(gNovo.state.npcMemory.sommer).toBeUndefined()
+    expect(gNovo.state.npcMemory.intruso).toBeUndefined()
+    expect(gNovo.state.profile.de.escrita).toEqual(escritaAntesNovo)
+    expect(Object.keys(gNovo.state.vocab.entries).sort()).toEqual(vocabAntesNovo)
+    expect(gNovo.state.memoryRevision).toBe(revAntesNovo)
+
+    // 2. Com a conta já aberta: morador arbitrário não quita nem grava tag de transferência.
+    const gAberto = makeGame('A2')
+    abrirContaPalavra(gAberto, CONTA_TUETE, { now: NOW })
+    const contasAntes = structuredClone(gAberto.state.contas)
+    const memoriaAntes = structuredClone(gAberto.state.npcMemory)
+    const escritaAntes = structuredClone(gAberto.state.profile.de.escrita)
+    const vocabAntes = structuredClone(gAberto.state.vocab.entries)
+    const revAntes = gAberto.state.memoryRevision
+
+    const barrado = tentarQuitarConta(gAberto, CONTA_TUETE, 'Ich hätte gern eine Tüte.', { npcId: 'sommer', now: NOW + 2000 })
+    expect(barrado).toMatchObject({
+      desfecho: 'local-invalido',
+      quitou: false,
+      transferida: false,
+      segue: true,
+    })
+    expect(barrado.estado.status).toBe('aberta')
+    expect(gAberto.state.contas).toEqual(contasAntes)
+    expect(gAberto.state.npcMemory).toEqual(memoriaAntes)
+    expect(gAberto.state.npcMemory.sommer).toBeUndefined()
+    expect(gAberto.state.profile.de.escrita).toEqual(escritaAntes)
+    expect(gAberto.state.vocab.entries).toEqual(vocabAntes)
+    expect(gAberto.state.memoryRevision).toBe(revAntes)
+
+    // 3. Em seguida, quitar na transferência válida (Yilmaz) continua funcionando na 1ª tentativa limpa.
+    const ok = tentarQuitarConta(gAberto, CONTA_TUETE, 'Ich hätte gern eine Tüte.', { npcId: 'yilmaz', now: NOW + 3000 })
+    expect(ok).toMatchObject({ desfecho: 'quitada-limpa', quitou: true, transferida: true, segue: true })
+    expect(scoreEvidence(ok.evidence).demonstrado).toBe(1)
+    expect(gAberto.state.contas[CONTA_TUETE.id].quitadaEmNpcId).toBe('yilmaz')
+  })
+
+  it('23. contrato UI/CSS sem navegador (REQ-5): alvos táteis >= 44px, contenção 390×844 e 1280×800, zero hex solto', () => {
+    const raiz = resolve(process.cwd())
+    const indexHtml = readFileSync(resolve(raiz, 'index.html'), 'utf8')
+    expect(indexHtml).toContain('<div id="conta-palavra" class="tela" hidden></div>')
+
+    const painelCss = readFileSync(resolve(raiz, 'src/ui/painel.css'), 'utf8')
+    const idxInicio = painelCss.indexOf('#conta-palavra {')
+    expect(idxInicio).toBeGreaterThan(-1)
+    const blocoConta = painelCss.slice(idxInicio)
+
+    // Contenção horizontal/vertical (sem estouro em 390×844 nem 1280×800)
+    expect(blocoConta).toContain('width: min(520px, calc(100% - 16px))')
+    expect(blocoConta).toContain('max-width: 100%')
+    expect(blocoConta).toContain('max-height: calc(100dvh - 20px)')
+    expect(blocoConta).toContain('overflow-x: hidden')
+    expect(blocoConta).toContain('overflow-wrap: anywhere')
+    expect(blocoConta).toMatch(/@media\s*\(max-width:\s*420px\)[\s\S]*#conta-palavra\s+\.conta-card\s*\{[^}]*width:\s*100%/)
+    expect(blocoConta).toMatch(/\.conta-input-row\s*\{[^}]*min-width:\s*0/)
+    expect(blocoConta).toMatch(/\.conta-input\s*\{[^}]*min-width:\s*0/)
+
+    // Alvos táteis >= 44px em todos os controles interativos da fatia
+    expect(blocoConta).toMatch(/#conta-palavra\s+\.fechar\s*\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px/)
+    expect(blocoConta).toMatch(/\.conta-input\s*\{[^}]*min-height:\s*44px/)
+    expect(blocoConta).toMatch(/\.conta-btn-prim\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/)
+    expect(blocoConta).toMatch(/\.conta-btn-sec,\s*\.conta-btn-sair\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/)
+    expect(blocoConta).toMatch(/\.conta-margem-btn\s*\{[^}]*width:\s*100%[^}]*min-height:\s*44px/)
+
+    // Zero cor #hex solta no bloco da Conta da palavra (só variáveis :root)
+    expect(blocoConta).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+
+    // Todo botão ou campo emitido pela UI nos 3 níveis e estados carrega `alvo-toque` e mantém controles principais acessíveis
+    for (const level of LEVELS) {
+      for (const npcId of [CONTA_TUETE.donoNpcId, ...CONTA_TUETE.transferenciaNpcIds]) {
+        const htmlAberta = renderContaPalavraHtml({ def: CONTA_TUETE, estado: contaAbertaLimpa(CONTA_TUETE), level, npcId })
+        const controles = [...htmlAberta.matchAll(/<(?:button|input)\b[^>]*>/g)].map(m => m[0])
+        expect(controles.length, `${level}/${npcId} aberta`).toBeGreaterThanOrEqual(5)
+        for (const tag of controles) {
+          expect(tag, `${level}/${npcId} sem alvo-toque`).toContain('alvo-toque')
+        }
+        expect(htmlAberta).toContain('id="conta-input"')
+        expect(htmlAberta).toContain('data-conta-action="submit"')
+        expect(htmlAberta).toContain('data-conta-action="leave"')
+        expect(htmlAberta).toContain('data-conta-action="close"')
+
+        const htmlQuitada = renderContaPalavraHtml({
+          def: CONTA_TUETE,
+          estado: contaAbertaLimpa(CONTA_TUETE, { status: 'quitada', tentativas: 1, quitadaEm: NOW, quitadaEmNpcId: npcId }),
+          level,
+          npcId,
+        })
+        for (const tag of [...htmlQuitada.matchAll(/<(?:button|input)\b[^>]*>/g)].map(m => m[0])) {
+          expect(tag, `${level}/${npcId} quitada sem alvo-toque`).toContain('alvo-toque')
+        }
+      }
+      const margem = renderContaMargemHtml(CONTAS_FREIBURG, {}, 'freiburg', level)
+      for (const tag of [...margem.matchAll(/<button\b[^>]*>/g)].map(m => m[0])) {
+        expect(tag, `margem ${level} sem alvo-toque`).toContain('alvo-toque')
+      }
+    }
   })
 })
