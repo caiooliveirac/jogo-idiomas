@@ -11,6 +11,8 @@ import type { CityContent, Level } from '../types.ts'
 import { LEVELS } from '../types.ts'
 import { contemFrase, idVariante } from './adaptacao.ts'
 import type { Grau } from './livro.ts'
+import { avaliarCloze, criarClozeDeVocab, type ClozeExercise } from '../cloze.ts'
+import type { VocabEntry } from '../vocab.ts'
 
 /** Ajudas que mostram a forma pedida: com elas, produzir não é recuperar. Tradução da fala do morador não mostra. */
 const REVELAM = new Set(['escolha-guiada', 'painel', 'escolha', 'copiou-opcao', 'sugestao', 'eco', 'revelou', 'copiou', 'viu-alvo'])
@@ -92,9 +94,9 @@ export function evidenciaDePalavra(reg: RegistroAprendizado, o: {
 // ───────────────────────── Prática do Caderno ─────────────────────────
 
 export interface Situacao {
-  /** Estável: `<cidade>/<nó>`, `op:<morador>:<objetivo>` ou `item:<id>`. */
+  /** Estável: `<cidade>/<nó>`, `op:<morador>:<objetivo>`, `item:<id>` ou o id do cloze (`lacuna`). */
   id: string
-  tipo: 'cena' | 'oportunidade' | 'traducao'
+  tipo: 'cena' | 'oportunidade' | 'traducao' | 'lacuna'
   cidade: string
   npc: string
   /** O que o morador diz antes (conteúdo real da cidade); nulo quando o pedido é só "diga em…". */
@@ -108,6 +110,26 @@ export interface Situacao {
   quem?: string
   /** Respostas que resolvem a intenção (da cena, da oportunidade ou as formas do item). */
   aceitas: Fala[]
+  /**
+   * Só em `lacuna`: o exercício de cloze (`cloze.ts`) tirado de uma frase real da palavra. A tela mostra
+   * `frase` (com `___`) e `traducao`; o resto é gabarito. A correção é a do cloze: trema e artigo contam.
+   */
+  cloze?: ClozeExercise
+}
+
+/**
+ * Revisão de uma palavra do vocabulário (`v:<chave>`) como lacuna numa frase que o jogador já ouviu ou leu
+ * (fala gravada ou encontro da própria entrada). Sem frase real, devolve nulo: nada de contexto inventado.
+ */
+export function situacaoDeLacuna(entry: VocabEntry, o: { cidade?: string } = {}): Situacao | null {
+  const ex = criarClozeDeVocab(entry)
+  if (!ex) return null
+  const pt = entry.pt || ex.traducao || ''
+  return {
+    id: ex.id, tipo: 'lacuna', cidade: o.cidade ?? '', npc: '', deixa: null,
+    pedido: 'Complete a frase com a palavra que falta.', alvo: `v:${entry.key}`,
+    aceitas: ex.aceitas.map(orig => ({ orig, rom: '', pt })), cloze: ex,
+  }
 }
 
 const comparavel = (lang: string, t: string) => (ehLatino(lang) ? normalizarLatino(t).trim() : normalizar(lang, t))
@@ -187,6 +209,8 @@ export interface ResultadoPratica {
   aceita: Fala | null
   apoios: string[]
   evidencias: Evidencia[]
+  /** Só em `lacuna`: o retorno do cloze (diagnóstico do erro, sem entregar a resposta). */
+  feedback?: string
 }
 
 /** Apoios que estavam em jogo quando ele respondeu: revelar e copiar registram ajuda; ter acabado de ver a forma também. */
@@ -208,15 +232,19 @@ export function avaliarPratica(reg: RegistroAprendizado, sit: Situacao, r: Respo
   const onde = `caderno:${sit.id}`
   const achados = acharItens(o.lang, o.itens, texto).slice(0, 8)
   const alvoItem = o.itens.find(i => i.id === sit.alvo)
-  const usouAlvo = achados.includes(sit.alvo) || (!alvoItem && sit.aceitas.some(a => comparavel(o.lang, a.orig) === comparavel(o.lang, texto)))
-  const cmp = comparavel(o.lang, texto)
-  const aceita = !cmp ? null : sit.aceitas.find(a => comparavel(o.lang, a.orig) === cmp) ?? sit.aceitas.find(a => contemFrase(o.lang, texto, a.orig)) ?? null
-  const resolveu = Boolean(aceita) || usouAlvo
+  let usouAlvo = achados.includes(sit.alvo) || (!alvoItem && sit.aceitas.some(a => comparavel(o.lang, a.orig) === comparavel(o.lang, texto)))
   const assistida = apoios.length > 0
+  // Lacuna: corrige o cloze (trema, artigo e letra trocada contam), não a comparação frouxa das situações.
+  const lacuna = sit.cloze ? avaliarCloze(sit.cloze, texto, { firstTry: true, t: o.t, input: r.canal, assists: assistida ? ['painel'] : [] }) : null
+  if (lacuna) usouAlvo = lacuna.ok
+  const cmp = comparavel(o.lang, texto)
+  const aceita = lacuna ? (lacuna.ok ? sit.aceitas[0] ?? null : null)
+    : !cmp ? null : sit.aceitas.find(a => comparavel(o.lang, a.orig) === cmp) ?? sit.aceitas.find(a => contemFrase(o.lang, texto, a.orig)) ?? null
+  const resolveu = Boolean(aceita) || usouAlvo
   const base = {
     t: o.t, onde, npc, conversa: '', trecho: texto, iniciativa: 'jogador' as const, origem: o.origem, canal: r.canal as CanalEvidencia,
     acao: r.copiou ? 'copiou' : r.canal === 'fala' ? 'falou' : 'escreveu', resolveu, ...(sit.objetivo ? { objetivo: sit.objetivo } : {}),
-    ...(assistida ? { pista: (r.revelou ? sit.aceitas[0]?.orig : alvoItem?.formas?.[0]) ?? sit.aceitas[0]?.orig ?? '' } : sit.deixa ? { pista: sit.deixa.orig } : {}),
+    ...(assistida ? { pista: (r.revelou ? sit.aceitas[0]?.orig : alvoItem?.formas?.[0]) ?? sit.aceitas[0]?.orig ?? '' } : sit.deixa ? { pista: sit.deixa.orig } : sit.cloze ? { pista: sit.cloze.frase } : {}),
   }
   const um = (item: string, extra: Partial<Evidencia> = {}): Evidencia => ({
     ...base, item, apoios,
@@ -243,6 +271,7 @@ export function avaliarPratica(reg: RegistroAprendizado, sit: Situacao, r: Respo
     resolveu, usouAlvo, apoios, aceita: aceita ?? sit.aceitas[0] ?? null,
     grau: !doAlvo ? null : doAlvo.modo === 'assistida' ? 'apoio' : doAlvo.nivel === 'reutilizado' ? 'reutilizacao' : 'recuperacao',
     evidencias: carimbar(evs, o.tentativa),
+    ...(lacuna ? { feedback: lacuna.feedback } : {}),
   }
 }
 

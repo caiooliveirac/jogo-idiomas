@@ -11,8 +11,8 @@ import { strasbourgMapa } from '../content/strasbourg-mapa.ts'
 import { rpg } from '../content/rpg.ts'
 import { DESAFIO_BARCO, DESAFIO_PADARIA, DESAFIOS_FREIBURG, QUEST_FREIBURG, QUESTS } from '../content/desafios.ts'
 import {
-  ASSISTS, CHALLENGE_SCHEMA, MODALIDADES, SAVE_VERSION, SKILLS,
-  applyEvidence, applyEvidenceByLang, canPlayQuest, emptyLangProfile, forecast,
+  ASSISTS, CHALLENGE_SCHEMA, ESTAGNACAO_DIAS_PADRAO, MODALIDADES, SAVE_VERSION, SKILLS,
+  applyEvidence, applyEvidenceByLang, canPlayQuest, diagnosticoPerfil, emptyLangProfile, forecast,
   migrate, pedagogicalReward, priorities, rankQuests, sanitizeCityProgress, saveV, scoreEvidence,
   validateChallenge, vocabReviewEvidence, type Evidence,
 } from './pedagogia.ts'
@@ -540,9 +540,9 @@ describe('regressões adversariais da integração t4', () => {
     return g
   }
 
-  it('nem modalidade de escolha sem tag de ajuda nem fala sem produção própria pontuam', () => {
+  it('nem modalidade de escolha sem tag de ajuda nem fala/escrita/cloze sem produção própria pontuam', () => {
     const base: Evidence = { challengeId: 'x', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: [], t: 1 }
-    for (const modalidade of ['escolha-dialogo', 'fala-livre', 'escrita-curta'] as const) {
+    for (const modalidade of ['escolha-dialogo', 'fala-livre', 'escrita-curta', 'cloze'] as const) {
       expect(scoreEvidence({ ...base, modalidade }).demonstrado).toBe(0)
     }
   })
@@ -679,4 +679,111 @@ it('spec versionada no patch do vault cita testes existentes', () => {
   const refs = [...patch.matchAll(/`(\w+\.test\.ts) › ([^`]+?)`/g)].filter(m => !m[2].includes('nome'))
   expect(refs.length).toBeGreaterThan(2)
   for (const [, file, name] of refs) expect(readFileSync(join(process.cwd(), 'src/core', file), 'utf8')).toContain(name)
+})
+
+describe('endurecimento pedagógico: cloze, confiança de fala, diagnóstico e estagnação (#1074)', () => {
+  it('scoreEvidence exige producaoPropria === true na modalidade cloze para crédito pleno', () => {
+    const base: Evidence = {
+      challengeId: 'freiburg-lukas-comercio',
+      lang: 'de',
+      skill: 'gramatica',
+      modalidade: 'cloze',
+      ok: true,
+      firstTry: true,
+      assists: ['nenhuma'],
+      t: 1000,
+    }
+    expect(scoreEvidence(base)).toMatchObject({ demonstrado: 0, exposicao: 1, nivel: 'reconhecimento-assistido', fatorAssistencia: 0 })
+    expect(scoreEvidence({ ...base, producaoPropria: false })).toMatchObject({ demonstrado: 0, nivel: 'reconhecimento-assistido' })
+    expect(scoreEvidence({ ...base, producaoPropria: true })).toMatchObject({ demonstrado: 1, exposicao: 1, nivel: 'recuperacao-plena', fatorAssistencia: 1 })
+    expect(scoreEvidence({ ...base, producaoPropria: true, assists: ['glosa'] })).toMatchObject({ demonstrado: 0, nivel: 'reconhecimento-assistido' })
+    expect(scoreEvidence({ ...base, producaoPropria: true, firstTry: false })).toMatchObject({ demonstrado: 0, nivel: 'exposicao' })
+    expect(scoreEvidence({ ...base, producaoPropria: true, ok: false })).toMatchObject({ demonstrado: 0, exposicao: 0.3, nivel: 'exposicao' })
+  })
+
+  it('Evidence.confiancaFala é sanitizada para [0, 1] e omitida quando ausente ou inválida sem quebrar saves', () => {
+    const clean = sanitizeCityProgress({
+      flags: [],
+      boat: 'antes',
+      savedByChallenge: {},
+      choiceReasons: {},
+      evidence: [
+        { challengeId: 'c1', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: 10, modalidade: 'fala-livre', producaoPropria: true, confiancaFala: 0.87 },
+        { challengeId: 'c2', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: 20, confiancaFala: 1.8 },
+        { challengeId: 'c3', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: 30, confiancaFala: -0.4 },
+        { challengeId: 'c4', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: 40, confiancaFala: Number.NaN },
+        { challengeId: 'c5', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: 50, confiancaFala: Number.POSITIVE_INFINITY },
+        { challengeId: 'c6', lang: 'de', skill: 'fala', ok: true, firstTry: true, assists: ['nenhuma'], t: 60, confiancaFala: '0.9' },
+        { challengeId: 'c7', lang: 'de', skill: 'escrita', ok: true, firstTry: true, assists: ['nenhuma'], t: 70 },
+      ],
+    })
+    expect(clean.evidence[0].confiancaFala).toBe(0.87)
+    expect(clean.evidence[1].confiancaFala).toBe(1)
+    expect(clean.evidence[2].confiancaFala).toBe(0)
+    expect('confiancaFala' in clean.evidence[3]).toBe(false)
+    expect('confiancaFala' in clean.evidence[4]).toBe(false)
+    expect('confiancaFala' in clean.evidence[5]).toBe(false)
+    expect('confiancaFala' in clean.evidence[6]).toBe(false)
+
+    // Round-trip completo em saveV / migrate preserva confiancaFala válida e mantém idempotência
+    const raw = saveV({ progresso: { freiburg: clean } })
+    const restored = migrate(raw)
+    expect(restored.progresso.freiburg.evidence[0].confiancaFala).toBe(0.87)
+    expect('confiancaFala' in restored.progresso.freiburg.evidence[6]).toBe(false)
+    expect(migrate(saveV(restored))).toEqual(restored)
+  })
+
+  it('diagnosticoPerfil reporta equilíbrio compreensão vs produção, zeradas e estagnadas sem reduzir demonstrado', () => {
+    const t0 = 1_700_000_000_000
+    const vazio = diagnosticoPerfil(emptyLangProfile(), t0)
+    expect(vazio.equilibrio).toBe('sem-dados')
+    expect(vazio.zeradas).toEqual(SKILLS)
+    expect(vazio.estagnadas).toEqual([])
+
+    // Só compreensão (leitura + vocabulário)
+    let p = emptyLangProfile()
+    p = applyEvidence(p, { challengeId: 'c1', lang: 'de', skill: 'leitura', ok: true, firstTry: true, assists: ['nenhuma'], t: t0 })
+    p = applyEvidence(p, { challengeId: 'c2', lang: 'de', skill: 'leitura', ok: true, firstTry: true, assists: ['nenhuma'], t: t0 })
+    p = applyEvidence(p, { challengeId: 'v1', lang: 'de', skill: 'vocabulario', ok: true, firstTry: true, assists: ['nenhuma'], t: t0 })
+    const snapshot = structuredClone(p)
+    const dComp = diagnosticoPerfil(p, t0 + 20 * DAY_MS)
+    expect(p).toEqual(snapshot) // nunca muta nem diminui demonstrado
+    expect(dComp.compreensao).toBe(2)
+    expect(dComp.producao).toBe(0)
+    expect(dComp.vocabulario).toBe(1)
+    expect(dComp.totalDemonstrado).toBe(3)
+    expect(dComp.equilibrio).toBe('so-compreensao')
+    expect(dComp.zeradas).toEqual(['escuta', 'fala', 'escrita', 'gramatica'])
+    expect(dComp.estagnadas.map(e => e.skill)).toEqual(['leitura', 'vocabulario'])
+    expect(dComp.estagnadas[0].diasSemPratica).toBe(20)
+
+    // Sem `now`, não inventa estagnação
+    expect(diagnosticoPerfil(p).estagnadas).toEqual([])
+
+    // Equilibrado com prática recente em produção e estagnação só em leitura
+    p = applyEvidence(p, { challengeId: 'c3', lang: 'de', skill: 'escrita', ok: true, firstTry: true, assists: ['nenhuma'], t: t0 + 18 * DAY_MS, modalidade: 'escrita-curta', producaoPropria: true })
+    p = applyEvidence(p, { challengeId: 'c4', lang: 'de', skill: 'gramatica', ok: true, firstTry: true, assists: ['nenhuma'], t: t0 + 19 * DAY_MS, modalidade: 'cloze', producaoPropria: true })
+    const dEq = diagnosticoPerfil(p, t0 + 20 * DAY_MS)
+    expect(dEq.compreensao).toBe(2)
+    expect(dEq.producao).toBe(2)
+    expect(dEq.proporcaoProducao).toBe(0.5)
+    expect(dEq.equilibrio).toBe('equilibrado')
+    expect(dEq.estagnadas.map(e => e.skill)).toEqual(['leitura', 'vocabulario'])
+    expect(dEq.zeradas).toEqual(['escuta', 'fala'])
+  })
+
+  it('priorities reflete estagnação no motivo quando opts.now indica >= 14 dias sem prática', () => {
+    const t0 = 1_700_000_000_000
+    let p = emptyLangProfile()
+    p = applyEvidence(p, { challengeId: 'c1', lang: 'de', skill: 'leitura', ok: true, firstTry: true, assists: ['nenhuma'], t: t0 })
+    p = applyEvidence(p, { challengeId: 'c2', lang: 'de', skill: 'escrita', ok: true, firstTry: true, assists: ['nenhuma'], t: t0 + 18 * DAY_MS, modalidade: 'escrita-curta', producaoPropria: true })
+
+    const prio = priorities(p, emptyVocabStore(), [], { lang: 'de', now: t0 + (ESTAGNACAO_DIAS_PADRAO + 6) * DAY_MS })
+    const itemLeitura = prio.fraquezas.find(f => f.skill === 'leitura')!
+    const itemEscrita = prio.fraquezas.find(f => f.skill === 'escrita')!
+    expect(itemLeitura.motivo).toContain('20 dias')
+    expect(itemEscrita.motivo).not.toContain('dias')
+    // Habilidades zeradas continuam na frente das demonstradas (ordenação preservada)
+    expect(prio.fraquezas.slice(0, 4).every(f => f.demonstrado === 0)).toBe(true)
+  })
 })

@@ -26,6 +26,7 @@ import {
   renderFaseGanchoHtml, renderFaseMentorHtml, renderFaseReencontroHtml,
 } from './conversa-tarefa.ts'
 import type { VocabStore } from '../core/vocab.ts'
+import { avisoConfiancaFala } from '../core/pedagogia.ts'
 import { classificarFalhaHttp, ehRedirectResposta, type Conta } from './conta.ts'
 import type { Percurso } from '../core/conversa/tipos.ts'
 import type { ItemCurriculo } from '../core/curriculo.ts'
@@ -96,7 +97,8 @@ export interface DepsConversaLivre {
    * Aplica no jogo (vocab, elo, itens, cena que a conversa fechou) e persiste o save local. Recebe o que o
    * jogador disse e por onde; pode devolver uma linha para mostrar na conversa ("a cena aconteceu").
    */
-  aoResultado(r: ResultadoTurno, ficha: Ficha, turno: { entrada: string; canal: 'escrita' | 'fala'; porSugestao?: boolean }): string | void
+  /** `confiancaFala`: `confidence` do microfone no turno falado (metadado de Evidence; não muda crédito). */
+  aoResultado(r: ResultadoTurno, ficha: Ficha, turno: { entrada: string; canal: 'escrita' | 'fala'; porSugestao?: boolean; confiancaFala?: number }): string | void
   aoFechar(): void
   /** A conta no aparelho (ui/conta.ts): espelho da partida, fila de envio e sincronia. */
   conta: Conta
@@ -895,6 +897,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     const historico: { quem: 'jogador' | 'npc'; texto: string }[] = []
     let ultimaEntradaVoz = ''
     let ultimoCanalVoz: 'escrita' | 'fala' = 'fala'
+    /** `confidence` do 🎤 no último turno falado da sessão de voz (a transcrição do servidor não traz). */
+    let ultimaConfiancaVoz: number | undefined
     let vozFalaCtrl: EntradaVoz | null = null
     let vozCidadeCtrl: EntradaVoz | null = null
 
@@ -907,6 +911,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       falaAviso: string
       pedidoOriginal?: PedidoTurno
       porSugestao?: boolean
+      confiancaFala?: number
     }
     let pendente: PerguntaPendente | null = null
 
@@ -1547,6 +1552,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         substituirBloco?: HTMLElement | null
         balaoJogador?: HTMLElement | null
         pedidoOriginal?: PedidoTurno
+        confiancaFala?: number
       } = {},
     ) => {
       const rp = r.resposta
@@ -1588,7 +1594,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         const btnEditar = bloco.querySelector<HTMLButtonElement>('.cl-editar-btn')
         if (btnRetomar) {
           btnRetomar.onclick = () => {
-            void enviar(entrada, { falado: Boolean(opts.falado), retomar: true })
+            void enviar(entrada, { falado: Boolean(opts.falado), retomar: true, ...(opts.confiancaFala !== undefined ? { confiancaFala: opts.confiancaFala } : {}) })
           }
         }
         if (btnEditar) {
@@ -1600,6 +1606,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         pendente = {
           texto: entrada,
           falado: Boolean(opts.falado),
+          ...(opts.falado && opts.confiancaFala !== undefined ? { confiancaFala: opts.confiancaFala } : {}),
           turnoAnterior: r.turno,
           blocoAviso: bloco,
           balaoJogador: opts.balaoJogador ?? null,
@@ -1633,8 +1640,15 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         aulaEl.innerHTML = barraAula
         aulaEl.hidden = !barraAula
       }
-      const aviso = d.aoResultado(r, ficha, { entrada, canal: opts.falado ? 'fala' : 'escrita', ...(opts.porSugestao ? { porSugestao: true } : {}) })
+      const confiancaFala = opts.falado ? opts.confiancaFala : undefined
+      const aviso = d.aoResultado(r, ficha, {
+        entrada, canal: opts.falado ? 'fala' : 'escrita', ...(opts.porSugestao ? { porSugestao: true } : {}),
+        ...(confiancaFala !== undefined ? { confiancaFala } : {}),
+      })
       if (aviso) { const p = document.createElement('p'); p.className = 'cl-evento'; p.textContent = aviso; bloco.append(p) }
+      // Microfone hesitante: aviso honesto (o jogo não mede pronúncia), sem mudar o crédito do turno.
+      const avisoFala = avisoConfiancaFala(confiancaFala)
+      if (avisoFala) { const p = document.createElement('p'); p.className = 'cl-evento cl-aviso-fala'; p.setAttribute('role', 'status'); p.textContent = avisoFala; bloco.append(p) }
       if (d.tarefas) {
         const entradaLimpa = entrada.trim()
         if (entradaLimpa) {
@@ -1708,6 +1722,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
 
     // Modalidade real do turno: a frase que o 🎤 transcreveu foi falada; a digitada, escrita.
     let veioDaVoz = false
+    let confiancaDaVoz: number | undefined
     const unirSugestoes = (a: readonly Fala[], b: readonly Fala[]): Fala[] => [...a, ...b.filter(x => !a.some(y => y.orig === x.orig))]
     /** Sugestões que o jogador tem à vista agora (chips de A1 ou 💡): copiá-las é apoio, nunca domínio. */
     const mostradasAgora = (): Fala[] => {
@@ -1779,10 +1794,13 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         enviarTurno: criarEnvioVoz((ent, fl, t) => pedido(ent, fl, t), transporteVoz),
         aoResposta: rv => {
           if (acionarFallbackSeAula(rv.dados)) return
-          mostrar(rv.dados, { voz: rv.voz, falarAgora: false, entrada: ultimaEntradaVoz, falado: ultimoCanalVoz === 'fala', porSugestao: ultimoPorSugestaoVoz })
+          mostrar(rv.dados, {
+            voz: rv.voz, falarAgora: false, entrada: ultimaEntradaVoz, falado: ultimoCanalVoz === 'fala', porSugestao: ultimoPorSugestaoVoz,
+            ...(ultimoCanalVoz === 'fala' && ultimaConfiancaVoz !== undefined ? { confiancaFala: ultimaConfiancaVoz } : {}),
+          })
         },
         aoEscuta: evs => conta.espelhar(evs),
-        aoTranscricao: t => { ultimaEntradaVoz = t; ultimoCanalVoz = 'fala'; ultimoPorSugestaoVoz = false; historico.push({ quem: 'jogador', texto: t }); meuBalao(t) },
+        aoTranscricao: t => { ultimaEntradaVoz = t; ultimoCanalVoz = 'fala'; ultimaConfiancaVoz = undefined; ultimoPorSugestaoVoz = false; historico.push({ quem: 'jogador', texto: t }); meuBalao(t) },
         aoEstado: (e, msg) => { estadoVoz = e; desenharBarra(); if (msg !== undefined && e !== 'parado') status.textContent = msg },
         aoCorte: (turnoId, i) => {
           const b = balaoDe(turnoId, i)
@@ -1965,7 +1983,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
     })
     const enviar = async (
       textoBruto: string,
-      opts: { falado?: boolean; sugestaoTocada?: Fala; retomar?: boolean; escolhaVariacao?: boolean } = {},
+      opts: { falado?: boolean; confiancaFala?: number; sugestaoTocada?: Fala; retomar?: boolean; escolhaVariacao?: boolean } = {},
     ) => {
       let t = textoBruto.trim()
       if (!t) return
@@ -1975,6 +1993,8 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       if (alvoRetomada) t = alvoRetomada.texto
       const original = alvoRetomada?.pedidoOriginal
       const falado = Boolean(alvoRetomada?.falado ?? opts.falado)
+      // Confiança do microfone só acompanha o turno falado; a retomada reaproveita a da fala original.
+      const confiancaFala = falado ? (alvoRetomada ? alvoRetomada.confiancaFala : opts.confiancaFala) : undefined
       // Sugestão tocada (1 toque) ou à vista neste turno: entra como apoio via `sugestoesMostradas`, nunca domínio.
       const sugMostradas = opts.sugestaoTocada
         ? [opts.sugestaoTocada, ...sugestoes.filter(x => x !== opts.sugestaoTocada)].slice(0, 3)
@@ -1990,6 +2010,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
         chipsEl.hidden = true
         ultimaEntradaVoz = t
         ultimoCanalVoz = falado ? 'fala' : 'escrita'
+        ultimaConfiancaVoz = confiancaFala
         ultimoPorSugestaoVoz = assistida || entradaDeSugestao(ficha.lang, t, sugestoesExpostas(conclVoz?.ajudasDoTurno))
         historico.push({ quem: 'jogador', texto: t })
         meuBalao(t)
@@ -2083,6 +2104,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
             voz: x.voz,
             entrada: t,
             falado,
+            ...(confiancaFala !== undefined ? { confiancaFala } : {}),
             enviadoEm,
             porSugestao,
             escolhaVariacao: opts.escolhaVariacao,
@@ -2101,8 +2123,10 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       ev.preventDefault()
       const t = input.value.trim()
       const falado = veioDaVoz
+      const confiancaFala = falado ? confiancaDaVoz : undefined
       veioDaVoz = false
-      await enviar(t, { falado })
+      confiancaDaVoz = undefined
+      await enviar(t, { falado, ...(confiancaFala !== undefined ? { confiancaFala } : {}) })
     })
     // 🎤 na fala livre: a transcrição vai para o campo e é enviada como um turno normal
     const vozFala = ligarVozEm(formEl, 'cl', {
@@ -2111,7 +2135,7 @@ export function criarConversaLivre(d: DepsConversaLivre) {
       estado: vozEstado,
       // Abrir o microfone corta o morador: senão o aparelho ouviria a própria fala dele.
       pararAudio: () => { sessao?.encerrar(); vozCidadeCtrl?.parar(); d.pararAudio?.(); voz?.destravar(); voz?.parar(); tocador.parar(); pararAmostra() },
-      aoTexto: texto => { input.value = texto; veioDaVoz = true; formEl.requestSubmit() },
+      aoTexto: (texto, _idioma, confianca) => { input.value = texto; veioDaVoz = true; confiancaDaVoz = confianca; formEl.requestSubmit() },
       aoEstado: ouvindo => { if (ouvindo) status.textContent = '🎤 ouvindo…'; else if (status.textContent === '🎤 ouvindo…') status.textContent = '' },
       aoErro: msg => { status.textContent = msg },
     })

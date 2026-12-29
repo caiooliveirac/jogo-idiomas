@@ -532,6 +532,15 @@ export function renderDialogHtml(
   const ponteAviso = ponteAtiva
     ? `<p class="ajuda ponte-pt" role="status">Ponte em português: veja como dizer em ${esc(langDisplayName(g.city.lang))} acima ou toque numa resposta abaixo.</p>`
     : ''
+  // Feedback corretivo da resposta livre (src/core/feedback-corretivo.ts): a pista vem antes; o modelo, só na 2ª tentativa.
+  const fb = !ponteAtiva ? s.feedbackLivre : null
+  const feedbackAviso = fb
+    ? `<p class="ajuda feedback-corretivo" role="status" data-desvio="${esc(fb.tipo)}">${esc(fb.prompt)}${fb.reformulacao ? ` Modelo: ${alvo(fb.reformulacao)}` : ''}</p>`
+    : ''
+  // Microfone hesitante (pedagogia.ts › avisoConfiancaFala): aviso honesto, sem nota de pronúncia nem crédito.
+  const avisoFala = s.avisoFala
+    ? `<p class="ajuda aviso-fala" role="status">${esc(s.avisoFala)}</p>`
+    : ''
 
   return `<div class="dialogo-topo">
       ${apoioHtml}
@@ -542,6 +551,8 @@ export function renderDialogHtml(
       ${motifsHtml}
       ${s.purchaseError ? `<p role="alert">${esc(s.purchaseError)}</p>` : ''}
       ${ponteAviso}
+      ${feedbackAviso}
+      ${avisoFala}
       ${s.nodeMistakes >= 2 && gloss !== 'sempre' && !ponteAtiva ? '<p class="ajuda">Dica: a tradução das respostas apareceu.</p>' : ''}
       ${s.node ? `<div class="escolhas">${choices}${locked}${sair}</div>` : ''}
     </div>
@@ -582,7 +593,7 @@ export interface Hud {
   syncInitialChallenges(g: Game): void
 }
 
-type SR = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; start(): void }
+type SR = { lang: string; interimResults: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string; confidence?: number }>> }) => void; onend: () => void; start(): void }
 
 export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex, ped?: HudPedagogyHooks): Hud {
   let lastShown: Line[] | null = null
@@ -900,10 +911,12 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       mic.classList.add('on')
       r.onresult = ev => {
         if (!currentTurn()) return
-        const text = ev.results[0][0].transcript
+        const alt = ev.results[0][0]
+        const text = alt.transcript
         input.value = text
         stopAudio()
-        sayFree(g, text, 'fala')
+        // A confiança do reconhecedor vai para a evidência como metadado (não muda o crédito).
+        sayFree(g, text, 'fala', { confiancaFala: alt.confidence })
         if (s.purchaseError) renderDialog(g)
         ped?.onDiaryChanged?.()
       }
