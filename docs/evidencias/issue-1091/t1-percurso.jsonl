@@ -1,0 +1,10 @@
+{"nivel":"A1","cenario":"clique","prova":false,"carimbo":false,"totalPercurso":0,"item":0,"deltaXP":6,"escrita":0,"fala":0,"reencontroVirada":"opa_probe","ritual":"opa_probe"}
+{"nivel":"A1","cenario":"erro-e-escrita","prova":false,"carimbo":false,"totalPercurso":0,"item":0,"deltaXP":3,"escrita":0,"fala":0,"reencontroVirada":"opa_probe","ritual":"opa_probe"}
+{"nivel":"A1","cenario":"escrita-autonoma","prova":true,"carimbo":true,"totalPercurso":1,"item":1,"deltaXP":26,"escrita":1,"fala":0,"reencontroVirada":"opa_wort","ritual":"opa_wort","ritualDiaSeguinte":"opa_wort"}
+{"nivel":"A2","cenario":"clique","prova":false,"carimbo":false,"totalPercurso":0,"item":0,"deltaXP":6,"escrita":0,"fala":0,"reencontroVirada":"opa_probe","ritual":"opa_probe"}
+{"nivel":"A2","cenario":"erro-e-escrita","prova":false,"carimbo":false,"totalPercurso":0,"item":0,"deltaXP":3,"escrita":0,"fala":0,"reencontroVirada":"opa_probe","ritual":"opa_probe"}
+{"nivel":"A2","cenario":"escrita-autonoma","prova":true,"carimbo":true,"totalPercurso":1,"item":1,"deltaXP":26,"escrita":1,"fala":0,"reencontroVirada":"opa_wort","ritual":"opa_wort","ritualDiaSeguinte":"opa_wort"}
+{"nivel":"B1","cenario":"clique","prova":false,"carimbo":false,"totalPercurso":0,"item":0,"deltaXP":6,"escrita":0,"fala":0,"reencontroVirada":"opa_probe","ritual":"opa_probe"}
+{"nivel":"B1","cenario":"erro-e-escrita","prova":false,"carimbo":false,"totalPercurso":0,"item":0,"deltaXP":3,"escrita":0,"fala":0,"reencontroVirada":"opa_probe","ritual":"opa_probe"}
+{"nivel":"B1","cenario":"escrita-autonoma","prova":true,"carimbo":true,"totalPercurso":1,"item":1,"deltaXP":26,"escrita":1,"fala":0,"reencontroVirada":"opa_wort","ritual":"opa_wort","ritualDiaSeguinte":"opa_wort"}
+{"htmlRoteiroBytes":14499,"summaries":12,"detailsAbertos":0,"botoes":8,"medianaMsPorRender":0.187,"mp3Locais":["hug-zjgggl.mp3","passant-100m2cr.mp3","passant-19j0422.mp3","passant-1c78hmr.mp3","yilmaz-7qsvv6.mp3","yilmaz-za7y3t.mp3"],"dialogosPorNivel":{"A1":7,"A2":7,"B1":7}}

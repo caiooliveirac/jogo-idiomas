@@ -233,11 +233,16 @@ function mergeNpcs(base: readonly NpcDef[], extra: readonly NpcDef[] | undefined
     if (idx >= 0) {
       const prev = out[idx]
       const storyletIds = [...new Set([...(prev.storyletIds ?? []), ...(incoming.storyletIds ?? [])])]
+      // Capítulos de um pacote somam aos da base (mesmo `node` substitui): um arco novo não apaga os antigos.
+      const capitulos = prev.capitulos && incoming.capitulos
+        ? [...prev.capitulos.filter(c => !incoming.capitulos!.some(i => i.node === c.node)), ...incoming.capitulos]
+        : incoming.capitulos ?? prev.capitulos
       out[idx] = {
         ...prev,
         ...incoming,
         at: incoming.at ? { ...incoming.at } : prev.at,
         ...(storyletIds.length ? { storyletIds } : {}),
+        ...(capitulos ? { capitulos } : {}),
       }
     } else {
       out.push({

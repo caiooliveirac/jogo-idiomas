@@ -148,6 +148,17 @@ export const FIOS_FREIBURG: Fio[] = [
     ],
   },
   {
+    // Semana 1 do roteiro A1→B1 (docs/roteiro-aprendizado.md): três moradores emprestam uma frase; o Opa a recebe de volta sem tradução.
+    id: 'palavras-emprestadas', titulo: 'Palavras emprestadas', abre: ['wanderbuch', 'opa:feito'], paralelo: true,
+    etapas: [
+      { feito: 'wb:fr:offen', objetivo: 'Mostre o Wanderbuch ao Opa Schreiner', onde: 'oficina atrás do Münster' },
+      { feito: 'wb:fr:hug', objetivo: 'Frau Hug: pegue emprestada a frase da manhã', onde: 'Bäckerei Hug' },
+      { feito: 'wb:fr:sommer', objetivo: 'Frau Sommer: pegue emprestada a frase da tarde', onde: 'oficina a leste do Münster' },
+      { feito: 'wb:fr:seidel', objetivo: 'Martina Seidel: pegue emprestada a frase da noite', onde: 'Weinstube' },
+      { feito: 'wb:fr:stempel', objetivo: 'Devolva as frases ao Opa, sem tradução', onde: 'oficina atrás do Münster' },
+    ],
+  },
+  {
     id: 'praca', titulo: 'Gente da praça', paralelo: true,
     etapas: [
       { feito: 'padaria', objetivo: 'Peça uma Brezel à Frau Hug', onde: 'Bäckerei Hug, lado sul da praça' },
