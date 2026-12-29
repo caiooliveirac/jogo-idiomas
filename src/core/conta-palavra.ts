@@ -106,6 +106,8 @@ export type DesfechoConta =
   | 'teto-idioma'
   /** Morador informado não é o dono da lousa nem está em `transferenciaNpcIds`: nada se grava e o item sai. */
   | 'local-invalido'
+  /** Lousa já quitada anteriormente: operação idempotente sem duplicar evidência nem mutar o estado. */
+  | 'ja-quitada'
 
 export interface ResultadoTentativaConta {
   desfecho: DesfechoConta
@@ -337,6 +339,8 @@ export function registrarAjudaConta(
     if (!res.aberta) return null
     estado = res.estado
   }
+  // Lousa já quitada não volta a registrar ajuda nem altera a fila de vocabulário.
+  if (estado.status === 'quitada') return estado
   if (!estado.assistsRodada.includes(assist)) {
     estado.assistsRodada.push(assist)
   }
@@ -533,6 +537,40 @@ function resultadoLocalInvalido(
   }
 }
 
+/**
+ * Tentativa sobre uma lousa já quitada: operação idempotente que preserva estado, evidências,
+ * tags e fila de vocabulário sem duplicar crédito nem sobrescrever a quitação original.
+ */
+function resultadoJaQuitada(
+  def: ContaPalavraDef,
+  estado: ContaPalavraEstado,
+  now: number,
+): ResultadoTentativaConta {
+  const lang = def.lang.trim().toLowerCase()
+  const transferida = Boolean(estado.transferida)
+  return {
+    desfecho: 'ja-quitada',
+    quitou: false,
+    transferida,
+    segue: true,
+    falaDe: transferida ? def.falaTransferiuDe : def.falaQuitouDe,
+    falaPt: transferida ? def.falaTransferiuPt : def.falaQuitouPt,
+    evidence: {
+      challengeId: `conta:${def.id}`,
+      lang,
+      skill: 'escrita',
+      ok: false,
+      firstTry: false,
+      assists: ['nenhuma'],
+      t: now,
+      modalidade: 'escrita-curta',
+      producaoPropria: false,
+      detalhe: `Lousa "${def.id}" já quitada; nova tentativa ignorada sem duplicar evidência.`,
+    },
+    estado: { ...estado, assistsRodada: [...estado.assistsRodada] },
+  }
+}
+
 /** O que a UI precisa ao abrir a lousa (painel ou balcão). */
 export interface VisitaConta {
   /** `false` só quando o teto de 1 dívida por idioma impede abrir esta lousa; nada muda no estado. */
@@ -588,6 +626,9 @@ export function tentarQuitarConta(
     // Teto por idioma: o estado devolvido é o da OUTRA conta; quitá-la com esta palavra corromperia o save.
     if (!res.aberta) return resultadoTetoIdioma(g, def, res.estado, now)
     estado = res.estado
+  }
+  if (estado.status === 'quitada') {
+    return resultadoJaQuitada(def, estado, now)
   }
 
   // Garante que o termo exista na fila única de vocabulário (idempotente).
