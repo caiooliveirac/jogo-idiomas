@@ -1,0 +1,105 @@
+> build
+> node scripts/vozes.mjs --juntar && node scripts/assets-mobile.mjs && vite build && node scripts/escala.mjs --json > dist/escala.json && node scripts/metas.mjs --json > dist/metas.json && vite build -c server/vite.config.ts
+
+manifesto de vozes: 8341 clipes de 6 cidades → public/voz/manifest.json
+assets mobile: 160 ativos (128 geradas, 0 em cache, 0 removidas, encoder=convert, 25540 ms) · desktop 156.64 MB → mobile 59.02 MB (-62.3%)
+vite v8.4.1 building client environment for production...
+transforming...
+[32m✓[0m 441 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[0m[32m2d/index.html                                        [0m[1;2m   13.99 kB[0m[2m │ gzip:   3.43 kB[0m
+[2mdist/[0m[2massets/[0m[32mnunito-latin-ext-700-normal-BWeMsAzO.woff2    [0m[1;2m   15.82 kB[0m
+[2mdist/[0m[2massets/[0m[32mnunito-latin-ext-400-normal-i-8OOpdj.woff2    [0m[1;2m   15.88 kB[0m
+[2mdist/[0m[2massets/[0m[32mnunito-latin-700-normal-Dort48En.woff2        [0m[1;2m   16.22 kB[0m
+[2mdist/[0m[2massets/[0m[32mnunito-latin-400-normal-r8SDr6Up.woff2        [0m[1;2m   16.31 kB[0m
+[2mdist/[0m[2massets/[0m[32mfraunces-latin-ext-600-normal-BtzmzP0X.woff2  [0m[1;2m   17.33 kB[0m
+[2mdist/[0m[2massets/[0m[32mfraunces-latin-600-normal-BFCDtZfi.woff2      [0m[1;2m   18.09 kB[0m
+[2mdist/[0m[32m3d/index.html                                        [0m[1;2m   19.49 kB[0m[2m │ gzip:   4.73 kB[0m
+[2mdist/[0m[32mindex.html                                           [0m[1;2m   61.86 kB[0m[2m │ gzip:  13.88 kB[0m
+[2mdist/[0m[2massets/[0m[35mmain-BBJn4jSI.css                             [0m[1;2m   74.42 kB[0m[2m │ gzip:  14.14 kB[0m
+[2mdist/[0m[2massets/[0m[36mrolldown-runtime-P3Pd_6ND.js                  [0m[1;2m    0.22 kB[0m[2m │ gzip:   0.19 kB[0m
+[2mdist/[0m[2massets/[0m[36mmodulepreload-polyfill-P2Xu9kJm.js            [0m[1;2m    0.67 kB[0m[2m │ gzip:   0.38 kB[0m
+[2mdist/[0m[2massets/[0m[36mcalibracao-ui-QZoYm3e9.js                     [0m[1;2m    2.51 kB[0m[2m │ gzip:   1.44 kB[0m
+[2mdist/[0m[2massets/[0m[36mmain-BO8qlYjH.js                              [0m[1;2m   16.06 kB[0m[2m │ gzip:   6.70 kB[0m
+[2mdist/[0m[2massets/[0m[36mcliente2d-K0UXOQn4.js                         [0m[1;2m   22.97 kB[0m[2m │ gzip:   8.00 kB[0m
+[2mdist/[0m[2massets/[0m[36mzh-a1-v9TBZzuT.js                             [0m[1;2m   35.06 kB[0m[2m │ gzip:  14.07 kB[0m
+[2mdist/[0m[2massets/[0m[36mvi-a1-BpYEkI8z.js                             [0m[1;2m   39.05 kB[0m[2m │ gzip:  14.51 kB[0m
+[2mdist/[0m[2massets/[0m[36mvi-a2-CWZEYPN5.js                             [0m[1;2m   41.37 kB[0m[2m │ gzip:  15.94 kB[0m
+[2mdist/[0m[2massets/[0m[36mko-a1-RLmPXyAZ.js                             [0m[1;2m   42.23 kB[0m[2m │ gzip:  16.25 kB[0m
+[2mdist/[0m[2massets/[0m[36mko-a2-k2VXeCHX.js                             [0m[1;2m   42.79 kB[0m[2m │ gzip:  17.01 kB[0m
+[2mdist/[0m[2massets/[0m[36mth-a1-CbM3v9VH.js                             [0m[1;2m   44.43 kB[0m[2m │ gzip:  14.47 kB[0m
+[2mdist/[0m[2massets/[0m[36mzh-a2-CYisgQQa.js                             [0m[1;2m   47.73 kB[0m[2m │ gzip:  19.32 kB[0m
+[2mdist/[0m[2massets/[0m[36mid-a2-LXgS77Zg.js                             [0m[1;2m   48.60 kB[0m[2m │ gzip:  18.15 kB[0m
+[2mdist/[0m[2massets/[0m[36msr-a1-DJ8F_h0N.js                             [0m[1;2m   49.34 kB[0m[2m │ gzip:  18.09 kB[0m
+[2mdist/[0m[2massets/[0m[36msr-a2-Bqa0JJa4.js                             [0m[1;2m   50.34 kB[0m[2m │ gzip:  18.16 kB[0m
+[2mdist/[0m[2massets/[0m[36mtr-a2-CFpTDv8p.js                             [0m[1;2m   51.70 kB[0m[2m │ gzip:  19.38 kB[0m
+[2mdist/[0m[2massets/[0m[36mth-a2-BGSEpBe9.js                             [0m[1;2m   52.43 kB[0m[2m │ gzip:  17.04 kB[0m
+[2mdist/[0m[2massets/[0m[36mda-a2-CUhMqn8z.js                             [0m[1;2m   53.41 kB[0m[2m │ gzip:  19.92 kB[0m
+[2mdist/[0m[2massets/[0m[36mid-a1-CN8SkLHM.js                             [0m[1;2m   53.42 kB[0m[2m │ gzip:  19.21 kB[0m
+[2mdist/[0m[2massets/[0m[36mcs-a2-CBMtv6kp.js                             [0m[1;2m   53.91 kB[0m[2m │ gzip:  19.82 kB[0m
+[2mdist/[0m[2massets/[0m[36mno-a2-RW8vK-dl.js                             [0m[1;2m   55.11 kB[0m[2m │ gzip:  20.14 kB[0m
+[2mdist/[0m[2massets/[0m[36mhe-a2-Bb9FY0xM.js                             [0m[1;2m   55.56 kB[0m[2m │ gzip:  19.06 kB[0m
+[2mdist/[0m[2massets/[0m[36msv-a2-B0d4yDzW.js                             [0m[1;2m   55.89 kB[0m[2m │ gzip:  20.56 kB[0m
+[2mdist/[0m[2massets/[0m[36mcs-a1-sy42_U52.js                             [0m[1;2m   55.91 kB[0m[2m │ gzip:  20.69 kB[0m
+[2mdist/[0m[2massets/[0m[36mfi-a2-CWapH7G0.js                             [0m[1;2m   58.13 kB[0m[2m │ gzip:  20.60 kB[0m
+[2mdist/[0m[2massets/[0m[36mpl-a2-Aoe2DbNN.js                             [0m[1;2m   59.01 kB[0m[2m │ gzip:  21.70 kB[0m
+[2mdist/[0m[2massets/[0m[36mja-a2-DkRzkyBJ.js                             [0m[1;2m   60.88 kB[0m[2m │ gzip:  24.22 kB[0m
+[2mdist/[0m[2massets/[0m[36mhe-a1-HdlZPnTK.js                             [0m[1;2m   61.46 kB[0m[2m │ gzip:  20.58 kB[0m
+[2mdist/[0m[2massets/[0m[36mno-a1-BdO96y3s.js                             [0m[1;2m   61.51 kB[0m[2m │ gzip:  22.38 kB[0m
+[2mdist/[0m[2massets/[0m[36mda-a1-Dq8UHDrz.js                             [0m[1;2m   61.88 kB[0m[2m │ gzip:  22.77 kB[0m
+[2mdist/[0m[2massets/[0m[36mar-a2-CEo8Ex9B.js                             [0m[1;2m   62.23 kB[0m[2m │ gzip:  20.61 kB[0m
+[2mdist/[0m[2massets/[0m[36mhu-a2-2Fegdnd-.js                             [0m[1;2m   62.24 kB[0m[2m │ gzip:  23.26 kB[0m
+[2mdist/[0m[2massets/[0m[36msv-a1-D2U2mNKy.js                             [0m[1;2m   63.62 kB[0m[2m │ gzip:  23.40 kB[0m
+[2mdist/[0m[2massets/[0m[36mar-a1-bvhPIR1Y.js                             [0m[1;2m   64.10 kB[0m[2m │ gzip:  21.26 kB[0m
+[2mdist/[0m[2massets/[0m[36mel-a2-BxtCktyG.js                             [0m[1;2m   64.38 kB[0m[2m │ gzip:  21.77 kB[0m
+[2mdist/[0m[2massets/[0m[36mfi-a1-21exWp5a.js                             [0m[1;2m   65.57 kB[0m[2m │ gzip:  23.34 kB[0m
+[2mdist/[0m[2massets/[0m[36mtr-a1-DF0tNnm9.js                             [0m[1;2m   65.94 kB[0m[2m │ gzip:  24.32 kB[0m
+[2mdist/[0m[2massets/[0m[36men-a1-BqRh1GM5.js                             [0m[1;2m   67.15 kB[0m[2m │ gzip:  24.00 kB[0m
+[2mdist/[0m[2massets/[0m[36mpl-a1-BuoZPimz.js                             [0m[1;2m   67.29 kB[0m[2m │ gzip:  25.09 kB[0m
+[2mdist/[0m[2massets/[0m[36mja-a1-Btq_m67N.js                             [0m[1;2m   68.08 kB[0m[2m │ gzip:  26.01 kB[0m
+[2mdist/[0m[2massets/[0m[36mit-a2-BpwbUBIW.js                             [0m[1;2m   69.88 kB[0m[2m │ gzip:  24.99 kB[0m
+[2mdist/[0m[2massets/[0m[36mfr-a2-B8lk4v9H.js                             [0m[1;2m   72.67 kB[0m[2m │ gzip:  26.48 kB[0m
+[2mdist/[0m[2massets/[0m[36mnl-a1-C3fP58M0.js                             [0m[1;2m   73.71 kB[0m[2m │ gzip:  27.18 kB[0m
+[2mdist/[0m[2massets/[0m[36mhu-a1-JpHzZJ42.js                             [0m[1;2m   73.77 kB[0m[2m │ gzip:  27.54 kB[0m
+[2mdist/[0m[2massets/[0m[36mnl-a2-t7g2kXAB.js                             [0m[1;2m   73.94 kB[0m[2m │ gzip:  27.23 kB[0m
+[2mdist/[0m[2massets/[0m[36mel-a1-a-e-4dfw.js                             [0m[1;2m   74.35 kB[0m[2m │ gzip:  24.41 kB[0m
+[2mdist/[0m[2massets/[0m[36mfr-a1-BNUoig_-.js                             [0m[1;2m   74.71 kB[0m[2m │ gzip:  27.32 kB[0m
+[2mdist/[0m[2massets/[0m[36men-a2-BgU8PceW.js                             [0m[1;2m   74.87 kB[0m[2m │ gzip:  26.81 kB[0m
+[2mdist/[0m[2massets/[0m[36mit-a1-BUE9A_cr.js                             [0m[1;2m   75.81 kB[0m[2m │ gzip:  27.21 kB[0m
+[2mdist/[0m[2massets/[0m[36mes-a1-B8_lzHmg.js                             [0m[1;2m   76.36 kB[0m[2m │ gzip:  27.25 kB[0m
+[2mdist/[0m[2massets/[0m[36mru-a2-_ltWWc3S.js                             [0m[1;2m   76.40 kB[0m[2m │ gzip:  24.97 kB[0m
+[2mdist/[0m[2massets/[0m[36mde-a2-AnqSYiVn.js                             [0m[1;2m   78.44 kB[0m[2m │ gzip:  28.36 kB[0m
+[2mdist/[0m[2massets/[0m[36mcontroles-CAIUBpni.js                         [0m[1;2m   78.75 kB[0m[2m │ gzip:  25.29 kB[0m
+[2mdist/[0m[2massets/[0m[36mde-a1-BZ4E3Rb9.js                             [0m[1;2m   78.84 kB[0m[2m │ gzip:  27.84 kB[0m
+[2mdist/[0m[2massets/[0m[36mes-a2-CD_zdA1U.js                             [0m[1;2m   79.03 kB[0m[2m │ gzip:  27.75 kB[0m
+[2mdist/[0m[2massets/[0m[36mcliente3d-BMfcxyZi.js                         [0m[1;2m   81.63 kB[0m[2m │ gzip:  27.16 kB[0m
+[2mdist/[0m[2massets/[0m[36mru-a1-uJYzmfAG.js                             [0m[1;2m   83.28 kB[0m[2m │ gzip:  27.53 kB[0m
+[2mdist/[0m[2massets/[0m[36mcaderno-BW1Td75G.js                           [0m[1;2m  335.25 kB[0m[2m │ gzip: 106.77 kB[0m
+[2mdist/[0m[2massets/[0m[36mdublin-desafios-BRp2xjZM.js                   [0m[1;2m  577.16 kB[0m[2m │ gzip: 175.19 kB[0m
+[2mdist/[0m[2massets/[0m[36mthree-D92vStGZ.js                             [0m[1;2m  797.74 kB[0m[2m │ gzip: 225.45 kB[0m
+[2mdist/[0m[2massets/[0m[36minput-Ijq617cW.js                             [0m[33;1m1,186.46 kB[0m[2m │ gzip: 370.46 kB[0m
+[2mdist/[0m[2massets/[0m[36mmain-B0TpqWCO.js                              [0m[33;1m2,731.92 kB[0m[2m │ gzip: 775.04 kB[0m
+
+[plugin builtin:vite-reporter] [33;1m
+(!) Some chunks are larger than 900 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[0m
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/render/modelo.ts is dynamically imported by src/render/bicicleta.ts but also statically imported by src/main.ts, src/render/estacao.ts, src/render/interior.ts, src/render/multidao.ts, src/render/scene.ts, dynamic import will not move module into another chunk.
+
+✓ built in 2.73s
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (server/vite.config.ts:4:9). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building ssr environment for production...
+transforming...
+[32m✓[0m 578 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist-server/[0m[2massets/[0m[36mnode-CRn3wBCo.js  [0m[1;2m    0.72 kB[0m[2m │ gzip:     0.39 kB[0m
+[2mdist-server/[0m[2massets/[0m[36mnode-DCiMQIdU.js  [0m[1;2m  132.02 kB[0m[2m │ gzip:    34.90 kB[0m
+[2mdist-server/[0m[36mconversa.mjs             [0m[33;1m5,821.01 kB[0m[2m │ gzip: 1,390.94 kB[0m
+
+✓ built in 1.06s
+BUILD_EXIT:0

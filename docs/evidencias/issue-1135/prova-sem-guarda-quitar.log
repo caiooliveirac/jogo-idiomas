@@ -1,0 +1,42 @@
+
+ RUN  v5.1.2 /tmp/wt1135
+
+ ❯ src/core/prototipo-pedagogia.test.ts (18 tests | 1 failed) 180ms
+   ❯ protótipo pedagógico #1: Conta da palavra (18)
+     × 17. teto por idioma: tentar a 2ª lousa não abre, não quita nem reescreve a conta que segue aberta 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 17. teto por idioma: tentar a 2ª lousa não abre, não quita nem reescreve a conta que segue aberta
+AssertionError: expected { desfecho: 'quitada-limpa', …(7) } to match object { desfecho: 'teto-idioma', …(3) }
+(25 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "bloqueadaPor": "freiburg-conta-tuete",
+-   "desfecho": "teto-idioma",
+-   "quitou": false,
++   "desfecho": "quitada-limpa",
++   "quitou": true,
+    "segue": true,
+  }
+
+ ❯ src/core/prototipo-pedagogia.test.ts:605:19
+    603|     for (const entrada of ['Eine Tüte, bitte.', 'Das Brot, bitte.', 'K…
+    604|       const res = tentarQuitarConta(g, segundaDe, entrada, { now: NOW …
+    605|       expect(res).toMatchObject({ desfecho: 'teto-idioma', quitou: fal…
+       |                   ^
+    606|       expect(scoreEvidence(res.evidence).demonstrado).toBe(0)
+    607|       expect(textoEntregaResposta(CONTA_TUETE, 'A1', `${res.falaDe} ${…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:44:14
+   Duration  3.51s (transform 48%, import 39%, tests 10%, worker 3%)
+
+exit=1

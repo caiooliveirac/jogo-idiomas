@@ -1,0 +1,45 @@
+
+ RUN  v5.1.2 /tmp/wt1135
+
+ ❯ src/core/prototipo-pedagogia.test.ts (18 tests | 1 failed) 129ms
+   ❯ protótipo pedagógico #1: Conta da palavra (18)
+     × 17. teto por idioma: tentar a 2ª lousa não abre, não quita nem reescreve a conta que segue aberta 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 17. teto por idioma: tentar a 2ª lousa não abre, não quita nem reescreve a conta que segue aberta
+AssertionError: expected { …(7) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "abertaEm": 1760000000000,
+  "assistsRodada": [
+    "glosa",
+  ],
+  "contaId": "freiburg-conta-tuete",
+  "lang": "de",
+  "notaMargem": "Devo a Frau Hug: die T___ (para levar a Brezel)",
+  "status": "aberta",
+  "tentativas": 0,
+}
+
+ ❯ src/core/prototipo-pedagogia.test.ts:600:67
+    598|
+    599|     // Mesmo chamando o motor direto, a ajuda da lousa barrada não mar…
+    600|     expect(registrarAjudaConta(g, segundaDe, 'glosa', NOW + 700)).toBe…
+       |                                                                   ^
+    601|     expect(g.state.contas).toEqual(contasAntes)
+    602|     // ...e nenhuma entrada, nem a forma que quitaria a conta aberta, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:44:09
+   Duration  3.34s (transform 47%, import 44%, tests 8%)
+
+exit=1

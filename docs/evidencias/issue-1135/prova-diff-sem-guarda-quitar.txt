@@ -1,0 +1,13 @@
+diff --git a/src/core/conta-palavra.ts b/src/core/conta-palavra.ts
+index 7ecebd91..51d0ed40 100644
+--- a/src/core/conta-palavra.ts
++++ b/src/core/conta-palavra.ts
+@@ -526,7 +526,7 @@ export function tentarQuitarConta(
+   if (!estado) {
+     const res = abrirContaPalavra(g, def, { now })
+     // Teto por idioma: o estado devolvido é o da OUTRA conta; quitá-la com esta palavra corromperia o save.
+-    if (!res.aberta) return resultadoTetoIdioma(g, def, res.estado, now)
++    // (guarda removida para a prova)
+     estado = res.estado
+   }
+ 

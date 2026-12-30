@@ -1,0 +1,36 @@
+(node:576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.1.2 /work/repo
+
+(node:620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 1. valida definição de Conta da palavra e rejeita modalidade desonesta ou incompleta 8ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 2. A1, A2 e B1 compartilham o mesmo id, variam o suporte i+1 e nunca bloqueiam por nível 9ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 3. 1ª produção limpa sem ajuda quita a lousa e registra evidência honesta em escrita 4ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 4. usar glosa/ajuda gera apenas exposição, não quita a lousa e não avança intervalo em vocab.ts 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 5. transferência entre moradores: dívida aberta na Hug pode ser quitada na Yilmaz 6ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 6. erro plausível (Käse / Boot / Apfel) vira humor com reformulação, segue sem travar e mantém afinidade 8ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 7. ponte em português acolhe sem punir como erro lexical 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 8. teto de 1 dívida aberta por idioma e ausência nunca pune 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 9. persistência via saveV/migrate preserva contas e aceita saves antigos v1/v2/v3 sem corrupção 10ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 10. aderência ao conteúdo real de Freiburg e invariantes do repositório (lexicon, currículo e 12 semGlosa) 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 11. renderização pura da UI escapa XSS, respeita RTL e traz controles acessíveis (sem navegador) 4ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 12. nada que aparece antes da ajuda entrega a resposta: placeholder, lousa, situação, margem do Caderno (A1/A2/B1, dono e transferência) 30ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 13. caminho do jogador: copiar o placeholder A1 não quita nem gera demonstrado; recuperação real ainda gera 3ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 14. fala que revela a forma (vazio, erro plausível, ponte PT, reformulação) vira ajuda da rodada: digitar em seguida é exposição 13ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 15. abrir a lousa não põe a resposta em "Para dizer de novo" nem conta como ouvida; ajuda e tentativa põem 3ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 16. validarContaDef recusa dado cuja lousa, situação ou nome entrega a resposta antes da ajuda 4ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 17. teto por idioma: tentar a 2ª lousa não abre, não quita nem reescreve a conta que segue aberta 5ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 18. caminho do jogador ponta a ponta (A1/A2/B1, sem navegador): balcão → humor → save → nova visita → quita noutro morador → save 26ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 19. manifesto de Freiburg confere com o conteúdo real e é o que o jogo oferece 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 20. validarPrototipoPedagogia recusa manifesto que cita morador, idioma, nível ou termo que não existem 21ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 21. interruptor reversível: ativo=false tira lousa, margem e rota do jogo; religar devolve a mesma conta salva 3ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  14:17:37
+   Duration  6.90s (transform 84%, import 12%, tests 3%)
+

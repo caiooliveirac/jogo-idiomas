@@ -24,6 +24,7 @@ import {
   activeInterior, interiorLabels, nearbyInteriorAction, nearbyPortal,
   type NearbyInteriorAction, type NearbyPortalMatch,
 } from '../core/interiores.ts'
+import { contaProxima, type ContaPalavraDef, type ContaProximaMatch } from '../core/conta-palavra.ts'
 import { renderInteriorBannerHtml } from './interior.ts'
 import type { CityContent, LevelTuning, Level, Line } from '../core/types.ts'
 import { LEVELS } from '../core/types.ts'
@@ -575,6 +576,8 @@ export interface HudPedagogyHooks {
   onOpenOrder?: (match: NearbyOrderMatch) => void
   discoveries?: readonly DiscoveryDef[]
   onOpenDiscovery?: (match: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch) => void
+  contas?: readonly ContaPalavraDef[]
+  onOpenConta?: (match: ContaProximaMatch) => void
   /** jogador saiu da conversa (✕, despedida) */
   onSairConversa?: () => void
   onEnterInterior?: (portal: NearbyPortalMatch) => void
@@ -639,6 +642,7 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
 
   let activeNearbyOrder: NearbyOrderMatch | null = null
   let activeNearbyDiscovery: NearbyDiscoveryPointMatch | NearbyDiscoveryArrivalMatch | null = null
+  let activeNearbyConta: ContaProximaMatch | null = null
   let activeNearbyPortal: NearbyPortalMatch | null = null
   let activeInteriorAct: NearbyInteriorAction | null = null
   let lastBannerInteriorId = ''
@@ -674,6 +678,11 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
         : !('target' in activeNearbyDiscovery))
     ) {
       ped?.onOpenDiscovery?.(discovery)
+      return
+    }
+    const contaMatch = ped?.contas?.length ? contaProxima(g, ped.contas) : null
+    if (contaMatch && activeNearbyConta?.def.id === contaMatch.def.id && activeNearbyConta.npcId === contaMatch.npcId) {
+      ped?.onOpenConta?.(contaMatch)
     }
   }
 
@@ -1037,18 +1046,22 @@ export function createHud(ref: { current: Game | null }, onEnd: (g: Game) => Lex
       const nearDiscovery = !inside && !c && !nearPortal && !nearOrder && s.phase === 'explorar' && ped?.discoveries?.length
         ? (nearbyDiscoveryArrival(g, ped.discoveries) ?? nearbyDiscoveryPoint(g, ped.discoveries))
         : null
+      const convite = !c && s.phase === 'explorar' ? s.convite : null
+      const nearConta = !inside && !c && !convite && !nearPortal && !nearOrder && !nearDiscovery && s.phase === 'explorar' && ped?.contas?.length
+        ? contaProxima(g, ped.contas)
+        : null
       activeInteriorAct = nearAct
       activeNearbyPortal = nearPortal
       activeNearbyOrder = nearOrder
       activeNearbyDiscovery = nearDiscovery
+      activeNearbyConta = nearConta
       const btn = $('#acao')
-      const convite = !c && s.phase === 'explorar' ? s.convite : null
-      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery
+      btn.hidden = !c && !convite && !nearAct && !nearPortal && !nearOrder && !nearDiscovery && !nearConta
       btn.classList?.toggle('falar', Boolean(convite))
       // convite ganha o ícone de conversa; o HTML só é refeito quando o rótulo muda (isto roda a cada quadro)
       const rotuloAcao = c ? interacaoAtividade(g)?.rotulo ?? 'Pegar'
         : convite ? g.city.speakers[convite.quem] ?? g.city.spots?.find(x => x.id === convite.quem)?.label ?? 'Falar'
-        : nearAct ? nearAct.label : nearPortal ? nearPortal.label : nearOrder ? nearOrder.actionLabel : nearDiscovery ? nearDiscovery.actionLabel : null
+        : nearAct ? nearAct.label : nearPortal ? nearPortal.label : nearOrder ? nearOrder.actionLabel : nearDiscovery ? nearDiscovery.actionLabel : nearConta ? nearConta.label : null
       const chaveAcao = rotuloAcao === null ? null : `${convite ? 'c' : 't'}:${rotuloAcao}`
       if (chaveAcao !== null && btn.dataset.rotulo !== chaveAcao) {
         btn.dataset.rotulo = chaveAcao

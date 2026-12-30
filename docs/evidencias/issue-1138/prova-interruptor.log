@@ -1,0 +1,30 @@
+# Mutação: contasAtivas ignora `ativo`
+diff --git a/src/core/prototipo-pedagogia.ts b/src/core/prototipo-pedagogia.ts
+index f712ae00..0b26f03b 100644
+--- a/src/core/prototipo-pedagogia.ts
++++ b/src/core/prototipo-pedagogia.ts
+@@ -143,7 +143,7 @@ export function validarPrototipoPedagogia(
+ 
+ /** Lousas que o jogo oferece: só as dos manifestos ligados (`ativo: true`). */
+ export function contasAtivas(protos: readonly PrototipoPedagogiaDef[]): ContaPalavraDef[] {
+-  return protos.filter(p => p.ativo === true).flatMap(p => p.contas)
++  return protos.flatMap(p => p.contas)
+ }
+ 
+ /** Rota direta `?conta=<id>`: abre a lousa só se ela estiver ligada e for da cidade em jogo. */
+
+# npx vitest run src/core/prototipo-pedagogia.test.ts (com a mutação)
+     × 21. interruptor reversível: ativo=false tira lousa, margem e rota do jogo; religar devolve a mesma conta salva 15ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 21. interruptor reversível: ativo=false tira lousa, margem e rota do jogo; religar devolve a mesma conta salva
+AssertionError: expected [ { …(25) } ] to deeply equal []
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+EXIT_MUTACAO:1
+
+# Sem a mutação (código entregue)
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+EXIT:0

@@ -1,0 +1,28 @@
+
+ RUN  v5.1.2 /work/repo
+
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 1. valida definição de Conta da palavra e rejeita modalidade desonesta ou incompleta 63ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 2. A1, A2 e B1 compartilham o mesmo id, variam o suporte i+1 e nunca bloqueiam por nível 7ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 3. 1ª produção limpa sem ajuda quita a lousa e registra evidência honesta em escrita 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 4. usar glosa/ajuda gera apenas exposição, não quita a lousa e não avança intervalo em vocab.ts 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 5. transferência entre moradores: dívida aberta na Hug pode ser quitada na Yilmaz 3ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 6. erro plausível (Käse / Boot / Apfel) vira humor com reformulação, segue sem travar e mantém afinidade 5ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 7. ponte em português acolhe sem punir como erro lexical 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 8. teto de 1 dívida aberta por idioma e ausência nunca pune 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 9. persistência via saveV/migrate preserva contas e aceita saves antigos v1/v2/v3 sem corrupção 6ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 10. aderência ao conteúdo real de Freiburg e invariantes do repositório (lexicon, currículo e 12 semGlosa) 1ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 11. renderização pura da UI escapa XSS, respeita RTL e traz controles acessíveis (sem navegador) 2ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 12. nada que aparece antes da ajuda entrega a resposta: placeholder, lousa, situação, margem do Caderno (A1/A2/B1, dono e transferência) 20ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 13. caminho do jogador: copiar o placeholder A1 não quita nem gera demonstrado; recuperação real ainda gera 1ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 14. fala que revela a forma (vazio, erro plausível, ponte PT, reformulação) vira ajuda da rodada: digitar em seguida é exposição 19ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 15. abrir a lousa não põe a resposta em "Para dizer de novo" nem conta como ouvida; ajuda e tentativa põem 1ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 16. validarContaDef recusa dado cuja lousa, situação ou nome entrega a resposta antes da ajuda 3ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 17. teto por idioma: tentar a 2ª lousa não abre, não quita nem reescreve a conta que segue aberta 21ms
+ ✓ src/core/prototipo-pedagogia.test.ts > protótipo pedagógico #1: Conta da palavra > 18. caminho do jogador ponta a ponta (A1/A2/B1, sem navegador): balcão → humor → save → nova visita → quita noutro morador → save 14ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:44:24
+   Duration  3.79s (transform 53%, import 38%, tests 9%)
+
+exit=0
