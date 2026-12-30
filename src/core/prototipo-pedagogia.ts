@@ -178,21 +178,46 @@ export const ARQUIVOS_FATIA_CONTA_PALAVRA = [
 export interface RenomeCaminho {
   de: string
   para: string
+  /** Cópia (`C` no git) preserva a origem no disco e não deve reescrevê-la. */
+  copia?: boolean
 }
 
 export interface RequisitoCaminhosAceite {
+  id?: string
   evidencias_esperadas?: readonly string[]
+}
+
+export interface EscopoAceiteSnapshot {
+  alvos_runtime?: readonly string[]
+  ativos_esperados: readonly string[]
+  requisitos: readonly RequisitoCaminhosAceite[]
+}
+
+export interface DiffEscopoAceite {
+  mudou: boolean
+  alvosMudaram: boolean
+  ativosMudaram: boolean
+  evidenciasMudaram: string[]
+}
+
+function caminhoRelativoSeguro(caminho: string): boolean {
+  if (!caminho || caminho.trim() !== caminho) return false
+  if (caminho.startsWith('/') || caminho.includes('\\') || caminho.includes('\0')) return false
+  return !caminho.split('/').includes('..')
 }
 
 /**
  * Troca cada origem de `renomes` pelo destino vigente, seguindo cadeia (a→b→c vira c).
  * Ciclo (a→b→a) devolve o caminho original: a lista não pode ser apagada por um diff quebrado.
+ * Ignora caminhos inseguros (`..`, absolutos, barra invertida) e cópias (`copia: true`, que não apagam a origem).
  * Comparação exata: um sufixo ou um prefixo do caminho não é outro arquivo.
  */
 export function destinoVigente(caminho: string, renomes: readonly RenomeCaminho[]): string {
   const mapa = new Map<string, string>()
   for (const renome of renomes) {
-    if (!renome.de || !renome.para || renome.de === renome.para) continue
+    if (renome.copia === true) continue
+    if (!caminhoRelativoSeguro(renome.de) || !caminhoRelativoSeguro(renome.para)) continue
+    if (renome.de === renome.para) continue
     if (!mapa.has(renome.de)) mapa.set(renome.de, renome.para)
   }
   let atual = caminho
@@ -242,5 +267,49 @@ export function reescreverCaminhosRenomeados<R extends RequisitoCaminhosAceite>(
       }
       return { ...req, evidencias_esperadas: lista(req.evidencias_esperadas) }
     }),
+  }
+}
+
+/**
+ * Compara `alvos_runtime`, `ativos_esperados` e `requisitos[].evidencias_esperadas` (por ID)
+ * para saber se uma reescrita ou releitura invalidou o escopo confirmado — inclusive quando
+ * `alvos_runtime` não mudou mas um ativo ou evidência de requisito mudou.
+ */
+export function compararEscopoAceite(
+  antes: EscopoAceiteSnapshot,
+  depois: EscopoAceiteSnapshot,
+): DiffEscopoAceite {
+  const iguais = (a?: readonly string[], b?: readonly string[]): boolean => {
+    const la = a ?? []
+    const lb = b ?? []
+    return la.length === lb.length && la.every((item, i) => item === lb[i])
+  }
+  const mapearEvidencias = (reqs: readonly RequisitoCaminhosAceite[]) => {
+    const mapa = new Map<string, readonly string[] | undefined>()
+    reqs.forEach((req, idx) => {
+      const chave = req.id?.trim() || `#${idx}`
+      mapa.set(chave, req.evidencias_esperadas)
+    })
+    return mapa
+  }
+
+  const alvosMudaram = !iguais(antes.alvos_runtime, depois.alvos_runtime)
+  const ativosMudaram = !iguais(antes.ativos_esperados, depois.ativos_esperados)
+  const evAntes = mapearEvidencias(antes.requisitos)
+  const evDepois = mapearEvidencias(depois.requisitos)
+  const chaves = new Set<string>([...evAntes.keys(), ...evDepois.keys()])
+  const evidenciasMudaram: string[] = []
+  for (const chave of chaves) {
+    const a = evAntes.get(chave)
+    const b = evDepois.get(chave)
+    if ((a === undefined) !== (b === undefined) || (a !== undefined && b !== undefined && !iguais(a, b))) {
+      evidenciasMudaram.push(chave)
+    }
+  }
+  return {
+    mudou: alvosMudaram || ativosMudaram || evidenciasMudaram.length > 0,
+    alvosMudaram,
+    ativosMudaram,
+    evidenciasMudaram,
   }
 }

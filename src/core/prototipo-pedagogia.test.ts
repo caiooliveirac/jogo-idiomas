@@ -9,6 +9,8 @@
 // 22–23 (#1154): motor puro recusa morador fora do dono/transferenciaNpcIds (`local-invalido`, sem mutar estado)
 // e contrato de UI/CSS sem navegador garante contenção horizontal/vertical e alvos táteis >= 44px.
 // 25 (#1166): renome do dado reescreve ativos_esperados e evidencias_esperadas sem duplicar nem cobrar a origem.
+// 26 (#1170): caminhos inseguros (`..`, absolutos) e cópias são ignorados; `compararEscopoAceite` invalida
+// isoladamente alvos, ativos e evidências por ID e confirma idempotência na repetição.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
@@ -25,6 +27,7 @@ import { world } from '../content/world.ts'
 import {
   ARQUIVOS_FATIA_CONTA_PALAVRA,
   abrirContaPalavra,
+  compararEscopoAceite,
   contaDaRota,
   destinoVigente,
   reescreverCaminhosRenomeados,
@@ -1080,5 +1083,98 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     const grep = spawnSync('git', ['grep', '-inE', 'freiburg[-_]contas', '--', '.'], { cwd: raiz, encoding: 'utf8' })
     expect(grep.status, grep.stdout).toBe(1)
     expect(grep.stdout ?? '').toBe('')
+  })
+
+  it('26. caminhos inseguros/cópias são ignorados e compararEscopoAceite detecta mudança isolada por campo e idempotência (#1170)', () => {
+    const origem = ['src/content/freiburg-', 'contas.ts'].join('')
+    const destino = 'src/content/freiburg-prototipo-pedagogia.ts'
+
+    // Caminhos com `..`, absolutos, barra invertida ou espaços são ignorados; cópia preserva a origem.
+    expect(destinoVigente(origem, [{ de: origem, para: '../fora.ts' }])).toBe(origem)
+    expect(destinoVigente(origem, [{ de: origem, para: 'src/../fora.ts' }])).toBe(origem)
+    expect(destinoVigente(origem, [{ de: origem, para: '/etc/passwd' }])).toBe(origem)
+    expect(destinoVigente(origem, [{ de: origem, para: 'src\\content\\novo.ts' }])).toBe(origem)
+    expect(destinoVigente(origem, [{ de: origem, para: '   ' }])).toBe(origem)
+    expect(destinoVigente(origem, [{ de: origem, para: destino, copia: true }])).toBe(origem)
+    // Em cadeia A → B → ../fora.ts, o elo inseguro é ignorado e para no destino seguro B.
+    expect(destinoVigente(origem, [
+      { de: origem, para: destino },
+      { de: destino, para: '../fora.ts' },
+    ])).toBe(destino)
+
+    // Cenário de escopo: alvo já está em B, mas ativo e evidência de REQ-1 ainda apontam para A.
+    const renome = [{ de: origem, para: destino }]
+    const base = {
+      alvos_runtime: [destino],
+      ativos_esperados: [origem],
+      requisitos: [
+        { id: 'REQ-1', evidencias_esperadas: [origem] },
+        { id: 'REQ-2', evidencias_esperadas: ['docs/missoes/issue-1070/crivo-e-finalistas.md'] },
+      ],
+    }
+    const reescrito = {
+      alvos_runtime: [...base.alvos_runtime],
+      ...reescreverCaminhosRenomeados(base, renome),
+    }
+    expect(compararEscopoAceite(base, reescrito)).toEqual({
+      mudou: true,
+      alvosMudaram: false,
+      ativosMudaram: true,
+      evidenciasMudaram: ['REQ-1'],
+    })
+
+    // Repetição idempotente no escopo já reescrito não dispara nova invalidação.
+    const segundaPassada = {
+      alvos_runtime: [...reescrito.alvos_runtime],
+      ...reescreverCaminhosRenomeados(reescrito, renome),
+    }
+    expect(compararEscopoAceite(reescrito, segundaPassada)).toEqual({
+      mudou: false,
+      alvosMudaram: false,
+      ativosMudaram: false,
+      evidenciasMudaram: [],
+    })
+
+    // Invalidação isolada de cada campo: só alvos, só ativos, só evidências de um requisito por ID.
+    expect(compararEscopoAceite(reescrito, {
+      ...reescrito,
+      alvos_runtime: [destino, 'src/core/prototipo-pedagogia.ts'],
+    })).toEqual({
+      mudou: true,
+      alvosMudaram: true,
+      ativosMudaram: false,
+      evidenciasMudaram: [],
+    })
+    expect(compararEscopoAceite(reescrito, {
+      ...reescrito,
+      ativos_esperados: [destino, 'src/ui/conta-palavra.ts'],
+    })).toEqual({
+      mudou: true,
+      alvosMudaram: false,
+      ativosMudaram: true,
+      evidenciasMudaram: [],
+    })
+    expect(compararEscopoAceite(reescrito, {
+      ...reescrito,
+      requisitos: [
+        { id: 'REQ-2', evidencias_esperadas: ['docs/missoes/issue-1070/crivo-e-finalistas.md'] },
+        { id: 'REQ-1', evidencias_esperadas: [destino, 'docs/evidencias/issue-1070/integridade.json'] },
+      ],
+    })).toEqual({
+      mudou: true,
+      alvosMudaram: false,
+      ativosMudaram: false,
+      evidenciasMudaram: ['REQ-1'],
+    })
+    // Reordenar requisitos mantendo os mesmos IDs e evidências não conta como mudança.
+    expect(compararEscopoAceite(reescrito, {
+      ...reescrito,
+      requisitos: [...reescrito.requisitos].reverse(),
+    })).toEqual({
+      mudou: false,
+      alvosMudaram: false,
+      ativosMudaram: false,
+      evidenciasMudaram: [],
+    })
   })
 })
