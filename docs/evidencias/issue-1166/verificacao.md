@@ -35,7 +35,7 @@ Números da medição (já em `docs/evidencias/issue-1070/metricas-ui.json`): `s
 
 ## Paridade com `origin/main`
 
-Ver [`ancestralidade.txt`](ancestralidade.txt), conferido em `6b7b1228` antes deste commit:
+Ver [`ancestralidade.txt`](ancestralidade.txt). Na base `6b7b1228` e de novo no commit `4e214392`:
 
 - `origin/main` = `fd9d09462aa12431a74be91acd6af834506df67d`
 - `git merge-base --is-ancestor origin/main HEAD` sai **1** (squash de #1152 tirou o segundo pai). Esta parte não faz merge.

@@ -1,4 +1,11 @@
-HEAD 6b7b1228f10b2b70ff2980b1fe8383fd37497863
+# Conferido de novo depois do commit da correção (a árvore nova continua igual ao merge com origin/main).
+HEAD 4e214392
+merge_tree_pos_commit 0e49c182d7ab3cb2c9811adb57fcf34dea49f598
+head_tree_pos_commit 0e49c182d7ab3cb2c9811adb57fcf34dea49f598
+is_ancestor_pos_commit 1
+
+# Base anterior a este commit:
+HEAD_base 6b7b1228f10b2b70ff2980b1fe8383fd37497863
 origin/main fd9d09462aa12431a74be91acd6af834506df67d
 is_ancestor_exit 1
 merge_tree a556d921e88d1a794505c4c4c16974ea2cff3212
