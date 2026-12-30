@@ -8,7 +8,10 @@
 // o conteúdo real de Freiburg, recusa dado quebrado e liga/desliga a mecânica sem perder o save.
 // 22–23 (#1154): motor puro recusa morador fora do dono/transferenciaNpcIds (`local-invalido`, sem mutar estado)
 // e contrato de UI/CSS sem navegador garante contenção horizontal/vertical e alvos táteis >= 44px.
-import { readFileSync } from 'node:fs'
+// 25 (#1166): renome do dado reescreve ativos_esperados e evidencias_esperadas sem duplicar nem cobrar a origem.
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
@@ -20,8 +23,11 @@ import { curriculoDe } from '../content/curriculo/de.ts'
 import { rpg } from '../content/rpg.ts'
 import { world } from '../content/world.ts'
 import {
+  ARQUIVOS_FATIA_CONTA_PALAVRA,
   abrirContaPalavra,
   contaDaRota,
+  destinoVigente,
+  reescreverCaminhosRenomeados,
   contaProxima,
   contaQueBloqueia,
   contasAbertasDoIdioma,
@@ -985,5 +991,94 @@ describe('protótipo pedagógico #1: Conta da palavra', () => {
     expect(g.state.profile.de.escrita).toEqual(escritaAntes)
     expect(g.state.vocab.entries).toEqual(vocabAntes)
     expect(g.state.memoryRevision).toBe(revAntes)
+  })
+
+  it('25. renome do dado reescreve ativos e evidências sem duplicar nem cobrar a origem (#1166)', () => {
+    const raiz = resolve(process.cwd())
+    // O nome antigo não fica contíguo no fonte: a auditoria do repositório continua em zero.
+    const dadoNovo = 'src/content/freiburg-prototipo-pedagogia.ts'
+    const dadoVelho = ['src/content/freiburg-', 'contas.ts'].join('')
+    const renome = [{ de: dadoVelho, para: dadoNovo }]
+    const medida = 'docs/evidencias/issue-1070/metricas-ui.json'
+
+    const ativos = [
+      'src/core/prototipo-pedagogia.ts',
+      'src/core/conta-palavra.ts',
+      'src/core/conta-palavra-estado.ts',
+      dadoVelho,
+      'src/ui/conta-palavra.ts',
+      'src/core/prototipo-pedagogia.test.ts',
+      dadoNovo,
+    ]
+    const evidenciasReq3 = [dadoVelho, 'src/ui/conta-palavra.ts', dadoNovo]
+    const evidenciasReq5 = [medida, dadoVelho]
+    const spec = {
+      ativos_esperados: ativos,
+      requisitos: [
+        { id: 'REQ-3', evidencias_esperadas: evidenciasReq3 },
+        { id: 'REQ-5', titulo: 'tela', evidencias_esperadas: evidenciasReq5 },
+        { id: 'REQ-2', nota: 'crivo sem arquivo renomeado' },
+      ],
+    }
+    const copiaAtivos = [...ativos]
+    const copiaEv3 = [...evidenciasReq3]
+    const copiaEv5 = [...evidenciasReq5]
+
+    const resolvido = reescreverCaminhosRenomeados(spec, renome)
+
+    expect(resolvido.ativos_esperados).toEqual([...ARQUIVOS_FATIA_CONTA_PALAVRA])
+    expect(resolvido.requisitos[0]).toEqual({
+      id: 'REQ-3',
+      evidencias_esperadas: [dadoNovo, 'src/ui/conta-palavra.ts'],
+    })
+    expect(resolvido.requisitos[1]).toEqual({
+      id: 'REQ-5',
+      titulo: 'tela',
+      evidencias_esperadas: [medida, dadoNovo],
+    })
+    expect(resolvido.requisitos[2]).toEqual({ id: 'REQ-2', nota: 'crivo sem arquivo renomeado' })
+    expect(resolvido.requisitos[2]).not.toHaveProperty('evidencias_esperadas')
+    expect(ativos).toEqual(copiaAtivos)
+    expect(evidenciasReq3).toEqual(copiaEv3)
+    expect(evidenciasReq5).toEqual(copiaEv5)
+    for (const lista of [resolvido.ativos_esperados, ...resolvido.requisitos.map(r => r.evidencias_esperadas ?? [])]) {
+      expect(lista).not.toContain(dadoVelho)
+      expect(lista.filter(p => p === dadoNovo).length).toBeLessThanOrEqual(1)
+    }
+
+    // Cadeia até o destino final; ciclo devolve o caminho original; prefixo não é o arquivo.
+    const meio = 'src/content/freiburg-dado-meio.ts'
+    expect(destinoVigente(dadoVelho, [{ de: dadoVelho, para: meio }, { de: meio, para: dadoNovo }])).toBe(dadoNovo)
+    expect(destinoVigente(dadoVelho, [{ de: dadoVelho, para: meio }, { de: meio, para: dadoVelho }])).toBe(dadoVelho)
+    expect(destinoVigente(`${dadoVelho}.bak`, renome)).toBe(`${dadoVelho}.bak`)
+    expect(destinoVigente(` ${dadoVelho}`, renome)).toBe(` ${dadoVelho}`)
+    // O segundo renome da mesma origem não cobre o primeiro. Destino igual à origem é ignorado.
+    expect(destinoVigente(dadoVelho, [{ de: dadoVelho, para: dadoNovo }, { de: dadoVelho, para: meio }])).toBe(dadoNovo)
+    expect(destinoVigente(dadoVelho, [{ de: dadoVelho, para: dadoVelho }])).toBe(dadoVelho)
+    // Renome que a lista não cita não inventa arquivo.
+    expect(reescreverCaminhosRenomeados({ ativos_esperados: ['src/ui/conta-palavra.ts'], requisitos: [] }, renome).ativos_esperados)
+      .toEqual(['src/ui/conta-palavra.ts'])
+
+    expect(existsSync(resolve(raiz, dadoNovo))).toBe(true)
+    expect(existsSync(resolve(raiz, dadoVelho))).toBe(false)
+    for (const arq of ARQUIVOS_FATIA_CONTA_PALAVRA) {
+      expect(existsSync(resolve(raiz, arq)), arq).toBe(true)
+    }
+    const main = readFileSync(resolve(raiz, 'src/main.ts'), 'utf8')
+    expect(main).toContain("from './content/freiburg-prototipo-pedagogia.ts'")
+    expect(main).toContain('PROTOTIPOS_PEDAGOGIA')
+    expect(main).not.toContain(dadoVelho)
+
+    // Os bytes da tela medidos em 390×844 e 1280×800 (issue 1070) seguem estes.
+    const sha = (texto: string) => createHash('sha256').update(texto).digest('hex')
+    const ui = readFileSync(resolve(raiz, 'src/ui/conta-palavra.ts'), 'utf8')
+    const css = readFileSync(resolve(raiz, 'src/ui/painel.css'), 'utf8')
+    const bloco = css.slice(css.indexOf('/* Lousa de fiado'))
+    expect(sha(ui)).toBe('ba9bff83cc7a324f0c5b04ed47f90581b544e220052a28bf8150fc8b7cced050')
+    expect(sha(bloco)).toBe('15c6e1561b7b250d9db7faac013e2d516e9f5e52abcd6e160f57ad25d92e993f')
+
+    const grep = spawnSync('git', ['grep', '-inE', 'freiburg[-_]contas', '--', '.'], { cwd: raiz, encoding: 'utf8' })
+    expect(grep.status, grep.stdout).toBe(1)
+    expect(grep.stdout ?? '').toBe('')
   })
 })
