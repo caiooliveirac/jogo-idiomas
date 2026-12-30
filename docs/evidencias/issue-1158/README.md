@@ -15,7 +15,7 @@ Rodada 2 de 2 de ajustes sobre a missão #1070 (**Faíscas criativas de pedagogi
   - Conferência em qualquer commit após commit só de evidência ou squash merge: `npm run integridade -- --conferir docs/evidencias/issue-1158/integridade.json`.
 - [`alvo-24-testes.log`](alvo-24-testes.log): `npx vitest run src/core/prototipo-pedagogia.test.ts --reporter=verbose --no-color`, 24/24 passaram, exit 0.
 - [`escopo-links.log`](escopo-links.log): conferência sobre o commit `48ba0957`:
-  - `freiburg_contas_hits=0` em `docs/missoes/issue-1070/` e `src/`;
+  - `caminho_antigo_dado_freiburg_hits=0` em `docs/missoes/issue-1070/` e `src/`;
   - `markdown_links_total=48`, `broken=0` nos 4 arquivos de `docs/missoes/issue-1070/`;
   - `lista_efetiva_ok=52/52` (`missing=0`) em `docs/evidencias/issue-1141/lista-efetiva.txt`;
   - `merge_tree_diff_empty=true` frente a `origin/main` (`fd9d0946`; `is_ancestor_by_sha=false` em função do squash merge de #1152).
