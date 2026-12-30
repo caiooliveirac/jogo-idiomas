@@ -333,10 +333,11 @@ export interface ContaProximaMatch {
 4. **[`src/main.ts`](../../../src/main.ts)**: `CONTAS_PALAVRA = contasAtivas(PROTOTIPOS_PEDAGOGIA)` (só manifestos com `ativo: true`); rota direta **`?conta=freiburg-conta-tuete`** resolvida por `contaDaRota` (com `&nivel=A1|A2|B1`, padrão `A1`) que pula o início e abre a lousa; `#conta-palavra` na lista de painéis bloqueantes; tecla de ação abre a lousa próxima; ganchos `contaMargem`/`abrirConta` para o Caderno.
 5. **[`src/ui/painel.ts`](../../../src/ui/painel.ts)**: a aba Caderno anexa `contaMargem(g)` e liga os botões `data-abrir-conta`.
 6. **[`src/ui/painel.css`](../../../src/ui/painel.css)**: classes `.conta-*` só com variáveis de `:root` em `index.html` (zero `#hex` novo, `tema.test.ts` verde), `width: min(520px, calc(100% - 16px))`, `overflow-wrap: anywhere` e alvos `>= 44px`.
+7. **`reescreverCaminhosRenomeados`** em [`src/core/prototipo-pedagogia.ts`](../../../src/core/prototipo-pedagogia.ts) (cor1xx, #1166): para cada renome do diff candidato, troca a origem pelo destino vigente em `ativos_esperados` e em cada `requisitos[].evidencias_esperadas`. Não duplica o destino, não mantém a origem ausente, segue cadeia e, em ciclo, devolve o caminho original. `ARQUIVOS_FATIA_CONTA_PALAVRA` é a lista vigente da fatia. O jogo não ramifica nessa função: quem liga a lousa continua sendo `contasAtivas(PROTOTIPOS_PEDAGOGIA)` em `main.ts`, que importa o arquivo vigente do dado.
 
 ---
 
-### 4.4. Testes automatizados em `src/core/prototipo-pedagogia.test.ts` (24 testes)
+### 4.4. Testes automatizados em `src/core/prototipo-pedagogia.test.ts` (25 testes)
 
 Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pedagogia.test.ts) (Vitest, sem navegador; cobre `REQ-3` e `REQ-4`).
 
@@ -364,12 +365,13 @@ Arquivo: [`src/core/prototipo-pedagogia.test.ts`](../../../src/core/prototipo-pe
 22. **morador fora do dono e de `transferenciaNpcIds` é recusado no motor puro (cor1x, #1154)** — `npcValidoParaConta` e `tentarQuitarConta` com `'sommer'`, `'intruso'`, `''` e `'   '` (antes ou depois de abrir a conta) devolvem `desfecho: 'local-invalido'`, `quitou: false`, `transferida: false`, `segue: true`, `demonstrado === 0`, sem vazar resposta e sem mutar `contas`, `npcMemory`, `profile`, `vocab` nem `memoryRevision`; em seguida a transferência válida (`'yilmaz'`) segue quitando normalmente.
 23. **contrato UI/CSS sem navegador para 390×844 e 1280×800 (cor1x, #1154)** — verifica `#conta-palavra` em `index.html`, contenção horizontal/vertical (`overflow-x: hidden`, `max-width: 100%`, `max-height: calc(100dvh - 20px)`, `overflow-wrap: anywhere`, `min-width: 0`, media query `<= 420px`), alvos táteis `>= 44px`, zero `#hex` solto no bloco da Conta da palavra em `src/ui/painel.css`, e `.alvo-toque` em todos os botões/inputs gerados em A1/A2/B1 (dono, transferência, aberta, quitada e margem).
 24. **idempotência em conta já quitada (cor2x, #1158)** — depois de quitada, novas chamadas a `tentarQuitarConta` (acerto, `Käse`, vazio, transferência) devolvem `desfecho: 'ja-quitada'`, `quitou: false`, `segue: true`, `demonstrado === 0`, e `registrarAjudaConta` retorna a conta intacta sem mutar `contas`, `npcMemory`, `profile`, `vocab` nem `memoryRevision`.
+25. **renome do dado nos dois campos do aceite (cor1xx, #1166)** — `reescreverCaminhosRenomeados` troca a origem pelo destino vigente em `ativos_esperados` e em `requisitos[].evidencias_esperadas`, sem duplicar e sem deixar a origem; requisito sem evidências não ganha o campo; a lista de entrada não é mutada; cadeia resolve até o fim; ciclo e prefixo não reescrevem; o arquivo vigente existe, a origem não, e `main.ts` importa `PROTOTIPOS_PEDAGOGIA` do arquivo vigente. Os bytes de `src/ui/conta-palavra.ts` e do bloco da lousa em `painel.css` permanecem os da medição 390×844 / 1280×800.
 
 ---
 
 ## 5. Estado da implementação, regressões e o que só o Caio julga
 
-**Implementado** em `mission/1070` (`t4` #1099 + `cor1` #1128 + `r2t6` #1132 + `cor2` #1135 + `cor3` #1138 + `r3r3t1` #1141 + `r4r4pr` #1151 + `cor1x` #1154 + `cor2x` #1158 + `r5r5jogo` #1162):
+**Implementado** em `mission/1070` (`t4` #1099 + `cor1` #1128 + `r2t6` #1132 + `cor2` #1135 + `cor3` #1138 + `r3r3t1` #1141 + `r4r4pr` #1151 + `cor1x` #1154 + `cor2x` #1158 + `r5r5jogo` #1162 + `cor1xx` #1166):
 
 > **Decisão formal de aceite (`REQ-1 -> REQ-A3`, 29/12/2026):** por autonomia delegada pelo Caio, o orquestrador substituiu formalmente `REQ-1` por `REQ-A3`, dando o requisito como atendido pelos dois conjuntos de propostas em partes/sessões independentes (`t1` #1076 e `t2` #1077, com reescrita Gemini em `cor2x` #1158) somados ao crivo independente por outra IA (`t3` #1089), sem exigir literalmente *"Claude e Gemini"*.
 

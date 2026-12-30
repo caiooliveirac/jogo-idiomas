@@ -9,6 +9,8 @@
 // - motor da mecânica: `conta-palavra.ts` (abrir, ajuda, quitar, transferência, humor, teto 1/idioma),
 //   com o estado salvo em `conta-palavra-estado.ts`; a API dele é reexportada aqui;
 // - tela: `src/ui/conta-palavra.ts` (lousa `#conta-palavra` e nota na margem do Caderno), ligada em `src/main.ts`.
+// - `reescreverCaminhosRenomeados`: quando o diff do candidato renomeia um arquivo da fatia,
+//   a lista de ativos e as evidências de cada requisito passam a citar só o destino vigente.
 import {
   abrirContaPalavra,
   contaProxima,
@@ -157,4 +159,88 @@ export function contaDaRota(
   const id = contaId?.trim()
   if (!id) return null
   return contasAtivas(protos).find(c => c.id === id && c.cityId === cityId) ?? null
+}
+
+/**
+ * Arquivos vigentes da fatia #1, na ordem em que o aceite os espera.
+ * O dado de Freiburg entra só pelo nome atual (`freiburg-prototipo-pedagogia.ts`).
+ */
+export const ARQUIVOS_FATIA_CONTA_PALAVRA = [
+  'src/core/prototipo-pedagogia.ts',
+  'src/core/conta-palavra.ts',
+  'src/core/conta-palavra-estado.ts',
+  'src/content/freiburg-prototipo-pedagogia.ts',
+  'src/ui/conta-palavra.ts',
+  'src/core/prototipo-pedagogia.test.ts',
+] as const
+
+/** Um renome visto no diff do candidato: a origem some e o destino vigente fica. */
+export interface RenomeCaminho {
+  de: string
+  para: string
+}
+
+export interface RequisitoCaminhosAceite {
+  evidencias_esperadas?: readonly string[]
+}
+
+/**
+ * Troca cada origem de `renomes` pelo destino vigente, seguindo cadeia (a→b→c vira c).
+ * Ciclo (a→b→a) devolve o caminho original: a lista não pode ser apagada por um diff quebrado.
+ * Comparação exata: um sufixo ou um prefixo do caminho não é outro arquivo.
+ */
+export function destinoVigente(caminho: string, renomes: readonly RenomeCaminho[]): string {
+  const mapa = new Map<string, string>()
+  for (const renome of renomes) {
+    if (!renome.de || !renome.para || renome.de === renome.para) continue
+    if (!mapa.has(renome.de)) mapa.set(renome.de, renome.para)
+  }
+  let atual = caminho
+  const vistos = new Set<string>()
+  while (mapa.has(atual)) {
+    if (vistos.has(atual)) return caminho
+    vistos.add(atual)
+    const proximo = mapa.get(atual)!
+    if (vistos.has(proximo)) return caminho
+    atual = proximo
+    if (vistos.size > mapa.size) return caminho
+  }
+  return atual
+}
+
+/**
+ * Aplica os renomes do diff candidato nos dois campos que o gate lê:
+ * `ativos_esperados` e cada `requisitos[].evidencias_esperadas`.
+ * O destino não se repete. A origem ausente não permanece na lista.
+ * Requisito sem evidências continua sem o campo. Os outros campos do requisito ficam.
+ * Não altera o objeto recebido.
+ */
+export function reescreverCaminhosRenomeados<R extends RequisitoCaminhosAceite>(
+  spec: { ativos_esperados: readonly string[]; requisitos: readonly R[] },
+  renomes: readonly RenomeCaminho[],
+): {
+  ativos_esperados: string[]
+  requisitos: Array<Omit<R, 'evidencias_esperadas'> & { evidencias_esperadas?: string[] }>
+} {
+  const lista = (caminhos: readonly string[]): string[] => {
+    const saida: string[] = []
+    const ja = new Set<string>()
+    for (const caminho of caminhos) {
+      const destino = destinoVigente(caminho, renomes)
+      if (ja.has(destino)) continue
+      ja.add(destino)
+      saida.push(destino)
+    }
+    return saida
+  }
+  return {
+    ativos_esperados: lista(spec.ativos_esperados),
+    requisitos: spec.requisitos.map(req => {
+      if (req.evidencias_esperadas === undefined) {
+        const { evidencias_esperadas: _ausente, ...resto } = req
+        return resto
+      }
+      return { ...req, evidencias_esperadas: lista(req.evidencias_esperadas) }
+    }),
+  }
 }
