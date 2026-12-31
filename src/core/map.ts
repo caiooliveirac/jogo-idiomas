@@ -164,14 +164,24 @@ function walkBarriers(m: MapData) {
   return solids
 }
 
+const blockingProps = new WeakMap<MapData, MapData['props']>()
+function walkProps(m: MapData) {
+  let props = blockingProps.get(m)
+  if (!props) {
+    props = m.props.filter(o => o.kind === 'fonte' || o.kind === 'arvore')
+    blockingProps.set(m, props)
+  }
+  return props
+}
+
 function blocked(m: MapData, p: Vec) {
   const b = m.bounds
   if (p.x < b.minX + R || p.x > b.maxX - R || p.z < b.minZ + R || p.z > b.maxZ - R) return true
   for (const o of walkBarriers(m)) {
     if (Math.abs(p.x - o.x) < o.w / 2 + R && Math.abs(p.z - o.z) < o.d / 2 + R) return true
   }
-  for (const o of m.props) {
-    if ((o.kind === 'fonte' || o.kind === 'arvore') && dist(p, o) < (o.r ?? 0.6) + R) return true
+  for (const o of walkProps(m)) {
+    if (dist(p, o) < (o.r ?? 0.6) + R) return true
   }
   return false
 }
@@ -195,6 +205,26 @@ export function isBlocked(m: MapData, p: Vec) { return blocked(m, p) }
  * ligações verificadas contra os mesmos obstáculos do movimento; não simula
  * teleporte nem depende da geometria do renderizador.
  */
+const MAX_GRID_CELLS = 4_000_000
+interface RouteGrid {
+  x0: number; z0: number; w: number; h: number
+  cell: Uint8Array // 0 desconhecido, 1 livre, 2 bloqueado (ponto da grade)
+  edgeX: Uint8Array // aresta (x,z)->(x+1,z): 0 desconhecido, 1 livre, 2 bloqueada
+  edgeZ: Uint8Array // aresta (x,z)->(x,z+1)
+}
+const routeGrids = new WeakMap<MapData, RouteGrid | null>()
+function routeGrid(m: MapData): RouteGrid | null {
+  if (routeGrids.has(m)) return routeGrids.get(m)!
+  const b = m.bounds
+  const x0 = Math.floor(b.minX), z0 = Math.floor(b.minZ)
+  const w = Math.ceil(b.maxX) - x0 + 1, h = Math.ceil(b.maxZ) - z0 + 1
+  const grid = w > 0 && h > 0 && w * h <= MAX_GRID_CELLS
+    ? { x0, z0, w, h, cell: new Uint8Array(w * h), edgeX: new Uint8Array(w * h), edgeZ: new Uint8Array(w * h) }
+    : null
+  routeGrids.set(m, grid)
+  return grid
+}
+
 export function walkingRoute(m: MapData, from: Vec, to: Vec, avoid?: (p: Vec) => boolean): Vec[] {
   const clear = (a: Vec, b: Vec) => {
     const n = Math.max(1, Math.ceil(dist(a, b) / 0.2))
@@ -205,13 +235,141 @@ export function walkingRoute(m: MapData, from: Vec, to: Vec, avoid?: (p: Vec) =>
     return true
   }
   if (clear(from, to)) return [to]
+  const G = routeGrid(m)
+  if (!G) return walkingRouteBfs(m, from, to, clear)
+  const { x0, z0, w, h } = G
+  const total = w * h
+  const gx = (i: number) => x0 + (i % w), gz = (i: number) => z0 + Math.floor(i / w)
+  const staticEdge = (arr: Uint8Array, i: number, dx: number, dz: number) => {
+    let v = arr[i]
+    if (v) return v === 1
+    const ax = gx(i), az = gz(i)
+    v = 1
+    for (let k = 1; k <= 5; k++) {
+      if (blocked(m, { x: ax + dx * k / 5, z: az + dz * k / 5 })) { v = 2; break }
+    }
+    arr[i] = v
+    return v === 1
+  }
+  const avoidCell = avoid ? new Int8Array(total) : null // 0 desconhecido, 1 evitar, -1 livre
+  const avoids = (i: number) => {
+    let v = avoidCell![i]
+    if (!v) { v = avoid!({ x: gx(i), z: gz(i) }) ? 1 : -1; avoidCell![i] = v }
+    return v === 1
+  }
+  /** Aresta de 1 m entre pontos da grade vizinhos (a = origem do índice da aresta). */
+  const edgeClear = (lo: number, horizontal: boolean, hi: number, reverse: boolean) => {
+    if (!(horizontal ? staticEdge(G.edgeX, lo, 1, 0) : staticEdge(G.edgeZ, lo, 0, 1))) return false
+    if (!avoid) return true
+    // destino da caminhada (hi se vai para frente; lo se vem de trás)
+    const dstI = reverse ? lo : hi
+    if (avoids(dstI)) return false
+    const dxy = horizontal ? [1, 0] : [0, 1]
+    const sI = reverse ? hi : lo
+    const px = gx(sI), pz = gz(sI)
+    const ddx = (reverse ? -1 : 1) * dxy[0], ddz = (reverse ? -1 : 1) * dxy[1]
+    for (let k = 1; k < 5; k++) {
+      if (avoid({ x: px + ddx * k / 5, z: pz + ddz * k / 5 })) return false
+    }
+    return true
+  }
+  const inGrid = (x: number, z: number) => x >= x0 && x < x0 + w && z >= z0 && z < z0 + h
+  const hOf = (i: number) => Math.hypot(gx(i) - to.x, gz(i) - to.z)
+  const START = -2
+  const prev = new Int32Array(total).fill(-1)
+  const gScore = new Int32Array(total)
+  const closed = new Uint8Array(total)
+  // min-heap por f
+  const heapI: number[] = [], heapF: number[] = []
+  const push = (i: number, f: number) => {
+    let c = heapI.length
+    heapI.push(i); heapF.push(f)
+    while (c > 0) {
+      const p = (c - 1) >> 1
+      if (heapF[p] <= f) break
+      heapI[c] = heapI[p]; heapF[c] = heapF[p]; c = p
+    }
+    heapI[c] = i; heapF[c] = f
+  }
+  const pop = () => {
+    const top = heapI[0]
+    const li = heapI.pop()!, lf = heapF.pop()!
+    const n = heapI.length
+    if (n > 0) {
+      let c = 0
+      for (;;) {
+        let k = 2 * c + 1
+        if (k >= n) break
+        if (k + 1 < n && heapF[k + 1] < heapF[k]) k++
+        if (heapF[k] >= lf) break
+        heapI[c] = heapI[k]; heapF[c] = heapF[k]; c = k
+      }
+      heapI[c] = li; heapF[c] = lf
+    }
+    return top
+  }
+  const sx = Math.round(from.x), sz = Math.round(from.z)
+  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+    const x = sx + dx, z = sz + dz
+    if (!inGrid(x, z)) continue
+    if (!clear(from, { x, z })) continue
+    const i = (x - x0) + (z - z0) * w
+    if (prev[i] !== -1) continue
+    prev[i] = START
+    gScore[i] = 0
+    push(i, hOf(i))
+  }
+  let best = -1
+  let bestD = dist(from, to)
+  while (heapI.length) {
+    const i = pop()
+    if (closed[i]) continue
+    closed[i] = 1
+    const p = { x: gx(i), z: gz(i) }
+    const d = dist(p, to)
+    if (d < bestD) { bestD = d; best = i }
+    if (d <= 2 && clear(p, to)) { best = i; break }
+    const px = i % w, pz = (i - px) / w
+    for (let k = 0; k < 4; k++) {
+      const nx = px + (k === 0 ? 1 : k === 1 ? -1 : 0), nz = pz + (k === 2 ? 1 : k === 3 ? -1 : 0)
+      if (nx < 0 || nx >= w || nz < 0 || nz >= h) continue
+      const j = nx + nz * w
+      if (closed[j]) continue
+      const ok = k === 0 ? edgeClear(i, true, j, false)
+        : k === 1 ? edgeClear(j, true, i, true)
+        : k === 2 ? edgeClear(i, false, j, false)
+        : edgeClear(j, false, i, true)
+      if (!ok) continue
+      const ng = gScore[i] + 1
+      if (prev[j] !== -1 && gScore[j] <= ng) continue
+      prev[j] = i
+      gScore[j] = ng
+      push(j, ng + hOf(j))
+    }
+  }
+  const bestV = best < 0 ? from : { x: gx(best), z: gz(best) }
+  const path = clear(bestV, to) ? [to] : []
+  for (let i = best; i >= 0; i = prev[i]) path.unshift({ x: gx(i), z: gz(i) })
+  // Retira degraus da grade quando há linha de visão caminhável.
+  const result: Vec[] = []
+  let at = from
+  for (let i = 0; i < path.length;) {
+    let j = i
+    while (j + 1 < path.length && clear(at, path[j + 1])) j++
+    result.push(path[j])
+    at = path[j]
+    i = j + 1
+  }
+  return result
+}
+
+function walkingRouteBfs(m: MapData, from: Vec, to: Vec, clear: (a: Vec, b: Vec) => boolean): Vec[] {
+  void m
   const key = (p: Vec) => `${p.x},${p.z}`
   const grid = (p: Vec) => ({ x: Math.round(p.x), z: Math.round(p.z) })
   const start = grid(from)
   const queue: Vec[] = []
   const previous = new Map<string, Vec>()
-  // A posição real pode estar junto à borda de um obstáculo; só conecta
-  // a pontos da grade alcançáveis por um trecho caminhável.
   for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
     const p = { x: start.x + dx, z: start.z + dz }
     if (!clear(from, p)) continue
@@ -232,7 +390,6 @@ export function walkingRoute(m: MapData, from: Vec, to: Vec, avoid?: (p: Vec) =>
   }
   const path = clear(best, to) ? [to] : []
   for (let p = best; p !== from; p = previous.get(key(p))!) path.unshift(p)
-  // Retira degraus da grade quando há linha de visão caminhável.
   const result: Vec[] = []
   let at = from
   for (let i = 0; i < path.length;) {
