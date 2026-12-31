@@ -89,7 +89,16 @@ const { curriculoDe: curriculoDoRoteiro } = await import('../src/content/curricu
 const { lerFreq, reguaDoRoteiro } = await import('../src/core/lexico.ts')
 const { lerRegua } = await import('./dados/regua.mjs')
 const freqsRoteiro = {}
-for (const lang of new Set(Object.values(world.cities).map(c => c.content.lang))) {
+// Só os idiomas que os roteiros usam (o próprio e o das cidades das semanas): ler os demais não muda nenhuma checagem.
+const langsRoteiro = new Set()
+for (const r of Object.values(ROTEIROS)) {
+  langsRoteiro.add(r.lang)
+  for (const a of r.arcos) for (const s of a.semanas) {
+    const l = world.cities[s.cidade]?.content.lang
+    if (l) langsRoteiro.add(l)
+  }
+}
+for (const lang of langsRoteiro) {
   const f = join(root, 'scripts/dados', `freq-${lang}.txt`)
   if (existsSync(f)) freqsRoteiro[lang] = lerFreq(readFileSync(f, 'utf8'))
 }
