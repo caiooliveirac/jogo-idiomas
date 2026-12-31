@@ -694,43 +694,73 @@ export function walkToDiscovery(g: Game, dest: Vec): void {
   }
   const zonas = zonasDeAtividade(g)
   const personClearance = TALK_RADIUS + 0.6
+  const player = g.state.player
+  // Invariantes da chamada, calculados uma única vez.
+  const staticNpcs = g.city.npcs
+    .filter(n => !zonas.some(z => z.npcId === n.id))
+    .map(n => { const c = clearanceOf(n); return { x: n.at.x, z: n.at.z, r2: c * c } })
+  const activeSpots = (g.city.spots ?? []).filter(sp =>
+    dist(player, sp.at) >= personClearance && dist(dest, sp.at) >= personClearance)
+  const activeZonas = zonas.filter(z =>
+    !(dist(player, z.pos) < personClearance || dist(dest, z.pos) < personClearance))
+  const activeBands = activeZonas
+    .flatMap(z => z.band && distToPath(player, z.band) >= personClearance
+      && distToPath(dest, z.band) >= personClearance ? [z.band] : [])
   const avoidStatic = (p: Vec) => {
-    if (g.city.npcs.some(n => !zonas.some(z => z.npcId === n.id) && dist(p, n.at) < clearanceOf(n))) return true
-    if (g.city.spots?.some(sp => dist(g.state.player, sp.at) >= personClearance && dist(dest, sp.at) >= personClearance && dist(p, sp.at) < personClearance)) {
-      return true
+    for (const n of staticNpcs) {
+      const dx = p.x - n.x, dz = p.z - n.z
+      if (dx * dx + dz * dz < n.r2) return true
     }
-    for (const personZone of zonas) {
-      if (dist(g.state.player, personZone.pos) < personClearance || dist(dest, personZone.pos) < personClearance) continue
-      if (dist(p, personZone.pos) < personClearance) return true
-      if (personZone.band
-        && distToPath(g.state.player, personZone.band) >= personClearance
-        && distToPath(dest, personZone.band) >= personClearance
-        && distToPath(p, personZone.band) < personClearance) {
-        return true
-      }
-    }
+    for (const sp of activeSpots) if (dist(p, sp.at) < personClearance) return true
+    for (const z of activeZonas) if (dist(p, z.pos) < personClearance) return true
+    for (const band of activeBands) if (distToPath(p, band) < personClearance) return true
     return false
   }
-  const patrolNpcs = g.city.npcs.filter(n => Boolean(n.ronda))
-  const hitsCycle = (n: CityContent['npcs'][number], p: Vec) =>
-    Boolean(n.ronda && distToPath(p, [...n.ronda.pontos, n.ronda.pontos[0]]) < clearanceOf(n))
-  const hitsLive = (n: CityContent['npcs'][number], p: Vec) =>
-    Boolean(n.ronda && dist(p, npcPos(g, n.id)) < clearanceOf(n))
+  const patrols = g.city.npcs.filter(n => Boolean(n.ronda)).map(n => {
+    const cycle = [...n.ronda!.pontos, n.ronda!.pontos[0]]
+    const clearance = clearanceOf(n)
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity
+    for (const q of cycle) {
+      minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x)
+      minZ = Math.min(minZ, q.z); maxZ = Math.max(maxZ, q.z)
+    }
+    return {
+      id: n.id, cycle, clearance, clearance2: clearance * clearance, live: npcPos(g, n.id),
+      minX: minX - clearance, maxX: maxX + clearance, minZ: minZ - clearance, maxZ: maxZ + clearance,
+    }
+  })
+  type Patrol = typeof patrols[number]
+  const hitsCycle = (n: Patrol, p: Vec) =>
+    p.x >= n.minX && p.x <= n.maxX && p.z >= n.minZ && p.z <= n.maxZ
+    && distToPath(p, n.cycle) < n.clearance
+  const hitsLive = (n: Patrol, p: Vec) => {
+    const dx = p.x - n.live.x, dz = p.z - n.live.z
+    return dx * dx + dz * dz < n.clearance2
+  }
 
-  // 1. Tenta evitar moradores estáticos + todos os circuitos inteiros de ronda.
-  walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n => hitsCycle(n, p)))
+  // 1. Tenta evitar moradores estáticos + todos os circuitos inteiros de ronda,
+  //    anotando quais rondas de fato bloquearam algum ponto testado.
+  const touched = new Set<string>()
+  walkTo(g, dest, p => {
+    if (avoidStatic(p)) return true
+    let hit = false
+    for (const n of patrols) if (hitsCycle(n, p)) { touched.add(n.id); hit = true }
+    return hit
+  })
   if (reachesDest()) return
 
   // 2. Se um circuito fechado cerca o destino/origem, relaxa apenas essa ronda
   //    para a posição viva atual, preservando o circuito inteiro das demais.
-  for (const cand of patrolNpcs) {
-    walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n =>
+  //    Ronda nunca tocada pela exploração do passo 1 não pode destravar o destino.
+  for (const cand of patrols) {
+    if (!touched.has(cand.id)) continue
+    walkTo(g, dest, p => avoidStatic(p) || patrols.some(n =>
       n.id === cand.id ? hitsLive(n, p) : hitsCycle(n, p)))
     if (reachesDest()) return
   }
 
   // 3. Recuo geral: evita moradores estáticos + posição viva de todas as rondas.
-  walkTo(g, dest, p => avoidStatic(p) || patrolNpcs.some(n => hitsLive(n, p)))
+  walkTo(g, dest, p => avoidStatic(p) || patrols.some(n => hitsLive(n, p)))
   if (reachesDest()) return
 
   // 4. Último recuo: evita apenas moradores estáticos (ou rota livre).

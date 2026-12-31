@@ -55,7 +55,12 @@ describe('convivência de descobertas após merge', () => {
         const route = walkingRoute(map, from, at)
         expect(route.at(-1)).toEqual(at)
         const nonEnclosingPatrols = patrols.filter(patrol => {
-          const r = walkingRoute(map, from, at, p => distToPath(p, patrol.cycle) < patrol.clearance)
+          const box = patrol.cycle.reduce((b, q) => ({ minX: Math.min(b.minX, q.x), maxX: Math.max(b.maxX, q.x), minZ: Math.min(b.minZ, q.z), maxZ: Math.max(b.maxZ, q.z) }),
+            { minX: Infinity, maxX: -Infinity, minZ: Infinity, maxZ: -Infinity })
+          const r = walkingRoute(map, from, at, p =>
+            p.x >= box.minX - patrol.clearance && p.x <= box.maxX + patrol.clearance
+            && p.z >= box.minZ - patrol.clearance && p.z <= box.maxZ + patrol.clearance
+            && distToPath(p, patrol.cycle) < patrol.clearance)
           const end = r.at(-1) ?? from
           return dist(end, at) <= 0.2
         })
@@ -73,7 +78,12 @@ describe('convivência de descobertas após merge', () => {
           expect(dist(before,g.state.player)).toBeLessThanOrEqual(4.5*0.05+1e-8)
           for (const n of content.npcs) minima[n.id] = Math.min(minima[n.id]??Infinity,dist(g.state.player,n.at))
           for (const patrol of nonEnclosingPatrols) {
-            minima[patrol.id+'-ciclo'] = Math.min(minima[patrol.id+'-ciclo']??Infinity,...patrol.positions.map(p=>dist(g.state.player,p)))
+            let cur = minima[patrol.id+'-ciclo']??Infinity
+            // todas as amostras pertencem à polilinha do ciclo: se ela está longe, nenhuma melhora o mínimo
+            if (distToPath(g.state.player, patrol.cycle) < cur) {
+              for (const p of patrol.positions) cur = Math.min(cur, dist(g.state.player, p))
+            }
+            minima[patrol.id+'-ciclo'] = cur
           }
           for (const patrol of patrols) {
             minima[patrol.id+'-vivo'] = Math.min(minima[patrol.id+'-vivo']??Infinity, dist(g.state.player, npcPos(g, patrol.id)))
